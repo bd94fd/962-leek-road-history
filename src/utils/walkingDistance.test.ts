@@ -17,7 +17,7 @@ describe('walkingDistance utility', () => {
     expect(info.band).toBe('doorstep');
   });
 
-  it('computes realistic walking times and formatted labels across all 36 MAP_LANDMARKS', () => {
+  it('computes realistic walking times and formatted labels across all 40 MAP_LANDMARKS', () => {
     for (const landmark of MAP_LANDMARKS) {
       const info = getWalkingDistanceFromHome(landmark.lat, landmark.lon);
       expect(info.meters).toBeGreaterThanOrEqual(0);
