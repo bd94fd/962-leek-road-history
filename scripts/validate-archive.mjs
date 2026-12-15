@@ -436,15 +436,17 @@ if (!galleryCategoryBlock) {
   }
 }
 
-const navLineMatch = designContent.match(/^.*Sticky top navigation bar.*$/m);
+const navLineMatch = designContent.match(/^.*sticky top navigation bar.*$/im);
 if (!navLineMatch) {
   addError('DESIGN.md: missing sticky top navigation bar description');
 } else {
   const navLine = navLineMatch[0];
   if (/(?:,\s*|\b)Videos(?:\s*,|\b)/.test(navLine)) {
-    addError('DESIGN.md: sticky navigation bar must not list a standalone "Videos" tab (Archival & Local Films renders inside Overview)');
+    addError('DESIGN.md: sticky navigation bar must not list a standalone "Videos" tab (Archival & Local Films renders inside Explore & Overview)');
   }
   for (const requiredTab of [
+    'Explore',
+    'Our House',
     'Overview',
     'Timeline',
     'Terrace',
@@ -455,7 +457,7 @@ if (!navLineMatch) {
     'Archive Checklist',
   ]) {
     if (!navLine.includes(requiredTab)) {
-      addError(`DESIGN.md: sticky navigation bar description is missing active tab "${requiredTab}"`);
+      addError(`DESIGN.md: sticky navigation bar description is missing active section "${requiredTab}"`);
     }
   }
 }

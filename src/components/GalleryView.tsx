@@ -116,7 +116,7 @@ const GalleryView = memo(function GalleryView({
           </div>
 
           <div
-            className="flex flex-wrap gap-1.5"
+            className="flex flex-nowrap overflow-x-auto no-scrollbar sm:flex-wrap gap-1.5 pb-0.5"
             role="group"
             aria-label="Filter gallery by category"
           >
@@ -129,7 +129,7 @@ const GalleryView = memo(function GalleryView({
                   type="button"
                   aria-pressed={active}
                   onClick={() => handleCategoryChange(cat)}
-                  className={`px-3 py-1.5 min-h-[36px] rounded-full text-xs font-medium border cursor-pointer transition-colors ${
+                  className={`shrink-0 whitespace-nowrap px-3.5 py-2 min-h-[40px] rounded-full text-xs font-medium border cursor-pointer transition-colors ${
                     active
                       ? 'bg-[#2B3A4A] text-white border-[#2B3A4A]'
                       : 'bg-[#EFEAE0] text-[#1E1C1A] border-[#8C8377] hover:bg-[#DFD8CC]'
@@ -200,10 +200,15 @@ const GalleryView = memo(function GalleryView({
                   id={captionId}
                   className="p-3.5 space-y-1.5 border-t border-[#DFD8CC]/80"
                 >
-                  <span className="inline-block text-xs font-mono-ref uppercase tracking-wider px-2 py-0.5 rounded bg-[#EFEAE0] text-[#2B3A4A]">
-                    {item.category}
-                  </span>
-                  <p className="text-sm text-[#1E1C1A] leading-snug">{item.caption}</p>
+                  <div className="flex flex-wrap items-center justify-between gap-1.5">
+                    <span className="inline-block text-xs font-mono-ref uppercase tracking-wider px-2 py-0.5 rounded bg-[#EFEAE0] text-[#2B3A4A]">
+                      {item.category}
+                    </span>
+                    <span className="text-[11px] font-mono-ref text-[#9E3B2E] font-medium">
+                      {item.date}
+                    </span>
+                  </div>
+                  <p className="text-sm font-medium text-[#1E1C1A] leading-snug">{item.caption}</p>
                   <p className="text-xs font-mono-ref text-[#57524C]">
                     {item.source} · {item.date}
                   </p>

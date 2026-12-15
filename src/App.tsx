@@ -13,15 +13,19 @@ import {
   BookOpen,
   Building2,
   Clock,
+  Compass,
   ExternalLink,
   Film,
+  Home,
   Image as ImageIcon,
   Map as MapIcon,
   MapPin,
   Pickaxe,
   Printer,
+  Search,
   TrendingUp,
   Users,
+  X,
 } from 'lucide-react';
 import {
   AUDIT_CORRECTIONS,
@@ -36,10 +40,20 @@ import type { GalleryCategory, GalleryItem } from './data/types';
 import { ArchiveSearch } from './components/ArchiveSearch';
 import { CitationList, PrintModeContext } from './components/CitationList';
 import { EvidencePills } from './components/EvidencePills';
+import ExploreTab from './components/ExploreTab';
 import { ResponsivePicture } from './components/ResponsivePicture';
 import { TabErrorBoundary } from './components/TabErrorBoundary';
 import type { ArchiveSearchHit } from './utils/archiveSearch';
-import { buildHashState, parseHashState, type TabId } from './utils/hashState';
+import {
+  buildHashState,
+  getHouseSubTab,
+  getPrimaryNavId,
+  isHouseTab,
+  parseHashState,
+  type HouseSubTabId,
+  type PrimaryNavId,
+  type TabId,
+} from './utils/hashState';
 import { prefersReducedMotion } from './utils/motion';
 
 const loadTimelineTab = () => import('./components/TimelineTab');
@@ -69,21 +83,75 @@ const GalleryView = lazy(loadGalleryView);
 const HistoricMapTab = lazy(loadHistoricMapTab);
 const ChecklistTab = lazy(loadChecklistTab);
 
-const TABS: { id: TabId; label: string; fullTitle: string; icon: typeof BookOpen }[] = [
-  { id: 'overview', label: 'Overview', fullTitle: 'Overview & Audit', icon: BookOpen },
-  { id: 'timeline', label: 'Timeline', fullTitle: 'Timeline (1066–2026)', icon: Clock },
-  { id: 'terrace', label: 'Terrace', fullTitle: 'Terrace & Architecture', icon: Building2 },
-  { id: 'residents', label: 'Residents', fullTitle: 'Residents', icon: Users },
-  { id: 'prices', label: 'Sold Prices', fullTitle: 'Sold Prices (1995–2026)', icon: TrendingUp },
+const PRIMARY_TABS: {
+  id: PrimaryNavId;
+  label: string;
+  mobileLabel: string;
+  fullTitle: string;
+  icon: typeof Compass;
+}[] = [
+  {
+    id: 'explore',
+    label: 'Explore',
+    mobileLabel: 'Explore',
+    fullTitle: 'Explore Local History Within Walking Distance',
+    icon: Compass,
+  },
+  {
+    id: 'map',
+    label: 'Map',
+    mobileLabel: 'Map',
+    fullTitle: 'Interactive Historic Map',
+    icon: MapIcon,
+  },
   {
     id: 'gallery',
-    label: `Gallery (${GALLERY_COUNT})`,
-    fullTitle: `Archive Gallery (${GALLERY_COUNT} Images)`,
+    label: `Pictures (${GALLERY_COUNT})`,
+    mobileLabel: 'Pictures',
+    fullTitle: `Archive Pictures (${GALLERY_COUNT} Images)`,
     icon: ImageIcon,
   },
-  { id: 'map', label: 'Historic Map', fullTitle: 'Interactive Historic Map', icon: MapIcon },
+  {
+    id: 'timeline',
+    label: 'Timeline',
+    mobileLabel: 'Timeline',
+    fullTitle: 'Timeline (1066–2026)',
+    icon: Clock,
+  },
+  {
+    id: 'house',
+    label: 'Our House',
+    mobileLabel: 'House',
+    fullTitle: 'Our House — 962 Leek Road / Trent Terrace',
+    icon: Home,
+  },
+];
+
+const HOUSE_SUB_TABS: {
+  id: HouseSubTabId;
+  label: string;
+  fullTitle: string;
+  icon: typeof BookOpen;
+}[] = [
+  { id: 'overview', label: 'Overview & Audit', fullTitle: 'Overview & Audit', icon: BookOpen },
+  { id: 'terrace', label: 'Terrace (41 Bays)', fullTitle: 'Terrace & Architecture', icon: Building2 },
+  { id: 'residents', label: 'Residents', fullTitle: 'Residents', icon: Users },
+  { id: 'prices', label: 'Sold Prices', fullTitle: 'Sold Prices (1995–2026)', icon: TrendingUp },
   { id: 'checklist', label: 'Checklist', fullTitle: 'Archive Checklist', icon: Archive },
 ];
+
+const TAB_TITLES: Record<TabId, string> = {
+  explore: 'Explore Local History Within Walking Distance',
+  map: 'Interactive Historic Map',
+  gallery: `Archive Pictures (${GALLERY_COUNT} Images)`,
+  timeline: 'Timeline (1066–2026)',
+  house: 'Our House — Overview & Audit',
+  overview: 'Our House — Overview & Audit',
+  terrace: 'Our House — Terrace & Architecture',
+  residents: 'Our House — Residents',
+  prices: 'Our House — Sold Prices (1995–2026)',
+  checklist: 'Our House — Archive Checklist',
+};
 
 const HERO_SIZES = '(min-width: 1024px) 672px, 100vw';
 
@@ -112,17 +180,22 @@ function TabLoadingFallback() {
 export default function App() {
   const initialUrlState = useMemo(() => {
     if (typeof window === 'undefined') {
-      return { tab: 'overview' as TabId, cat: 'All' as const, img: null, item: null, q: null };
+      return { tab: 'explore' as TabId, cat: 'All' as const, img: null, item: null, q: null };
     }
     return parseHashState(window.location.hash);
   }, []);
 
   const [activeTab, setActiveTab] = useState<TabId>(initialUrlState.tab);
+  const [lastHouseSubTab, setLastHouseSubTab] = useState<HouseSubTabId>(() =>
+    getHouseSubTab(initialUrlState.tab)
+  );
   const [galleryCategory, setGalleryCategory] = useState<'All' | GalleryCategory>(
     initialUrlState.cat
   );
   const [focusedItemId, setFocusedItemId] = useState<string | null>(initialUrlState.item ?? null);
   const [sectionQuery, setSectionQuery] = useState<string | null>(initialUrlState.q ?? null);
+  const [autoStartMapTour, setAutoStartMapTour] = useState(false);
+  const [mobileSearchOpen, setMobileSearchOpen] = useState(false);
   const [lightboxState, setLightboxState] = useState<{
     item: GalleryItem;
     items?: GalleryItem[];
@@ -133,16 +206,36 @@ export default function App() {
   const isMountedRef = useRef(true);
   const stickyNavRef = useRef<HTMLDivElement | null>(null);
   const navRef = useRef<HTMLElement | null>(null);
-  const tabRefs = useRef<Partial<Record<TabId, HTMLButtonElement | null>>>({});
+  const primaryTabRefs = useRef<Partial<Record<PrimaryNavId, HTMLButtonElement | null>>>({});
+  const houseSubTabRefs = useRef<Partial<Record<HouseSubTabId, HTMLButtonElement | null>>>({});
   const deepLinkRequestRef = useRef(0);
-  const [canScrollLeft, setCanScrollLeft] = useState(false);
-  const [canScrollRight, setCanScrollRight] = useState(false);
+
+  const activePrimaryNav = getPrimaryNavId(activeTab);
+  const activeHouseSubTab = getHouseSubTab(activeTab);
+  const showingHouse = isHouseTab(activeTab);
 
   useEffect(() => {
     isMountedRef.current = true;
     return () => {
       isMountedRef.current = false;
     };
+  }, []);
+
+  useEffect(() => {
+    if (isHouseTab(activeTab)) {
+      setLastHouseSubTab(getHouseSubTab(activeTab));
+    }
+  }, [activeTab]);
+
+  // Ensure Ctrl+K / Cmd+K also expands the mobile search bar if collapsed
+  useEffect(() => {
+    const handleShortcut = (event: KeyboardEvent) => {
+      if ((event.metaKey || event.ctrlKey) && !event.altKey && event.key.toLowerCase() === 'k') {
+        setMobileSearchOpen(true);
+      }
+    };
+    window.addEventListener('keydown', handleShortcut);
+    return () => window.removeEventListener('keydown', handleShortcut);
   }, []);
 
   const resolveDeepLinkImage = useCallback((imgFile: string | null) => {
@@ -193,10 +286,8 @@ export default function App() {
 
   // Sync document title with active tab
   useEffect(() => {
-    const activeTabMeta = TABS.find((t) => t.id === activeTab);
-    if (activeTabMeta) {
-      document.title = `962 Leek Road — ${activeTabMeta.fullTitle}`;
-    }
+    const subtitle = TAB_TITLES[activeTab] ?? TAB_TITLES.explore;
+    document.title = `962 Leek Road — ${subtitle}`;
   }, [activeTab]);
 
   // Listen to browser hashchange & popstate for back/forward and deep links
@@ -207,6 +298,7 @@ export default function App() {
       setGalleryCategory(parsed.cat);
       setFocusedItemId(parsed.item ?? null);
       setSectionQuery(parsed.q ?? null);
+      setAutoStartMapTour(false);
       resolveDeepLinkImage(parsed.img);
     };
 
@@ -316,31 +408,10 @@ export default function App() {
     };
   }, []);
 
-  // Horizontal scroll fade cues on sticky navigation bar
-  const updateScrollFades = useCallback(() => {
-    const el = navRef.current;
-    if (!el) return;
-    const overflow = el.scrollWidth > el.clientWidth + 1;
-    setCanScrollLeft(overflow && el.scrollLeft > 4);
-    setCanScrollRight(overflow && el.scrollLeft + el.clientWidth < el.scrollWidth - 4);
-  }, []);
-
-  useEffect(() => {
-    updateScrollFades();
-    const el = navRef.current;
-    if (!el) return;
-    el.addEventListener('scroll', updateScrollFades, { passive: true });
-    window.addEventListener('resize', updateScrollFades);
-    return () => {
-      el.removeEventListener('scroll', updateScrollFades);
-      window.removeEventListener('resize', updateScrollFades);
-    };
-  }, [updateScrollFades]);
-
-  // Center active tab smoothly when nav overflows on narrow viewports
+  // Center active desktop tab smoothly when nav overflows on narrow viewports
   useEffect(() => {
     const navEl = navRef.current;
-    const activeEl = tabRefs.current[activeTab];
+    const activeEl = primaryTabRefs.current[activePrimaryNav];
     if (navEl && activeEl && navEl.scrollWidth > navEl.clientWidth + 1) {
       activeEl.scrollIntoView?.({
         behavior: prefersReducedMotion() ? 'auto' : 'smooth',
@@ -348,22 +419,55 @@ export default function App() {
         block: 'nearest',
       });
     }
-  }, [activeTab]);
+  }, [activePrimaryNav]);
 
   const handleSelectTab = useCallback(
     (tab: TabId) => {
-      setActiveTab(tab);
+      const resolvedTab: TabId = tab === 'house' ? lastHouseSubTab : tab;
+      setActiveTab(resolvedTab);
       setFocusedItemId(null);
       setSectionQuery(null);
+      setAutoStartMapTour(false);
       pushUrlHash({
-        tab,
+        tab: resolvedTab,
         cat: galleryCategory,
         img: lightboxState?.item.file ?? null,
         item: null,
         q: null,
       });
     },
-    [galleryCategory, lightboxState, pushUrlHash]
+    [galleryCategory, lastHouseSubTab, lightboxState, pushUrlHash]
+  );
+
+  const handleStartGuidedWalk = useCallback(() => {
+    setActiveTab('map');
+    setFocusedItemId(null);
+    setSectionQuery(null);
+    setAutoStartMapTour(true);
+    pushUrlHash({
+      tab: 'map',
+      cat: galleryCategory,
+      img: null,
+      item: null,
+      q: null,
+    });
+  }, [galleryCategory, pushUrlHash]);
+
+  const handleJumpToMapLandmark = useCallback(
+    (landmarkId: string) => {
+      setActiveTab('map');
+      setFocusedItemId(landmarkId);
+      setSectionQuery(null);
+      setAutoStartMapTour(false);
+      pushUrlHash({
+        tab: 'map',
+        cat: galleryCategory,
+        img: null,
+        item: landmarkId,
+        q: null,
+      });
+    },
+    [galleryCategory, pushUrlHash]
   );
 
   const handleSelectSearchHit = useCallback(
@@ -371,6 +475,8 @@ export default function App() {
       setActiveTab(hit.tab);
       setFocusedItemId(hit.id);
       setSectionQuery(null);
+      setAutoStartMapTour(false);
+      setMobileSearchOpen(false);
       pushUrlHash({
         tab: hit.tab,
         cat: galleryCategory,
@@ -388,6 +494,8 @@ export default function App() {
       setActiveTab(tab);
       setFocusedItemId(null);
       setSectionQuery(trimmed);
+      setAutoStartMapTour(false);
+      setMobileSearchOpen(false);
       pushUrlHash({
         tab,
         cat: galleryCategory,
@@ -463,6 +571,7 @@ export default function App() {
 
   const openSearchGalleryItem = useCallback(
     (item: GalleryItem) => {
+      setMobileSearchOpen(false);
       openLightbox(item);
       import('./data/galleryData')
         .then(({ GALLERY_ITEMS }) => {
@@ -507,24 +616,47 @@ export default function App() {
     openLightbox(HERO_GALLERY_ITEM);
   }, [openLightbox]);
 
-  const handleTabKeyDown = useCallback(
+  const handlePrimaryTabKeyDown = useCallback(
     (event: ReactKeyboardEvent<HTMLButtonElement>, currentIndex: number) => {
       let nextIndex: number | null = null;
       if (event.key === 'ArrowRight') {
-        nextIndex = (currentIndex + 1) % TABS.length;
+        nextIndex = (currentIndex + 1) % PRIMARY_TABS.length;
       } else if (event.key === 'ArrowLeft') {
-        nextIndex = (currentIndex - 1 + TABS.length) % TABS.length;
+        nextIndex = (currentIndex - 1 + PRIMARY_TABS.length) % PRIMARY_TABS.length;
       } else if (event.key === 'Home') {
         nextIndex = 0;
       } else if (event.key === 'End') {
-        nextIndex = TABS.length - 1;
+        nextIndex = PRIMARY_TABS.length - 1;
       }
 
       if (nextIndex !== null) {
         event.preventDefault();
-        const nextTab = TABS[nextIndex].id;
-        handleSelectTab(nextTab);
-        tabRefs.current[nextTab]?.focus();
+        const nextPrimary = PRIMARY_TABS[nextIndex].id;
+        handleSelectTab(nextPrimary);
+        primaryTabRefs.current[nextPrimary]?.focus();
+      }
+    },
+    [handleSelectTab]
+  );
+
+  const handleHouseSubTabKeyDown = useCallback(
+    (event: ReactKeyboardEvent<HTMLButtonElement>, currentIndex: number) => {
+      let nextIndex: number | null = null;
+      if (event.key === 'ArrowRight') {
+        nextIndex = (currentIndex + 1) % HOUSE_SUB_TABS.length;
+      } else if (event.key === 'ArrowLeft') {
+        nextIndex = (currentIndex - 1 + HOUSE_SUB_TABS.length) % HOUSE_SUB_TABS.length;
+      } else if (event.key === 'Home') {
+        nextIndex = 0;
+      } else if (event.key === 'End') {
+        nextIndex = HOUSE_SUB_TABS.length - 1;
+      }
+
+      if (nextIndex !== null) {
+        event.preventDefault();
+        const nextSub = HOUSE_SUB_TABS[nextIndex].id;
+        handleSelectTab(nextSub);
+        houseSubTabRefs.current[nextSub]?.focus();
       }
     },
     [handleSelectTab]
@@ -684,285 +816,394 @@ export default function App() {
 
   return (
     <PrintModeContext.Provider value={isPrinting}>
-      <div id="top" className="min-h-screen bg-[#F7F4EE] text-[#1E1C1A] flex flex-col">
-      {/* Skip to Main Content Link */}
-      <a
-        href="#main-content"
-        className="print-hidden sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2.5 focus:rounded-lg focus:bg-[#2B3A4A] focus:text-white focus:text-sm focus:font-semibold focus:shadow-lg"
-      >
-        Skip to main content
-      </a>
+      <div id="top" className="min-h-screen bg-[#F7F4EE] text-[#1E1C1A] flex flex-col overflow-x-clip">
+        {/* Skip to Main Content Link */}
+        <a
+          href="#main-content"
+          className="print-hidden sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2.5 focus:rounded-lg focus:bg-[#2B3A4A] focus:text-white focus:text-sm focus:font-semibold focus:shadow-lg"
+        >
+          Skip to main content
+        </a>
 
-      {/* Non-Sticky Editorial Masthead */}
-      <header className="border-b border-[#DFD8CC] bg-white">
-        <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-2.5 sm:py-3">
-          <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2">
-            <div className="min-w-0">
-              <div className="flex items-center gap-1.5 text-xs font-mono-ref uppercase tracking-wider text-[#9E3B2E]">
-                <MapPin className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                <span className="truncate">
-                  Bucknall / Hanley · Stoke-on-Trent · ST1 6AT
-                  <span className="hidden sm:inline print:inline"> · OS Sheet XII.14</span>
-                </span>
+        {/* Compact Editorial Masthead */}
+        <header className="border-b border-[#DFD8CC] bg-white">
+          <div className="max-w-[1200px] mx-auto px-3.5 sm:px-6 lg:px-8 py-2.5 sm:py-3">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="min-w-0 flex-1">
+                <div className="flex items-center gap-1.5 text-[11px] sm:text-xs font-mono-ref uppercase tracking-wider text-[#9E3B2E]">
+                  <MapPin className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                  <span className="truncate">
+                    Bucknall / Hanley · Stoke-on-Trent · ST1 6AT
+                    <span className="hidden sm:inline print:inline"> · OS Sheet XII.14</span>
+                  </span>
+                </div>
+                <h1 className="text-lg sm:text-2xl font-bold tracking-tight text-[#1E1C1A] leading-tight truncate">
+                  962 Leek Road{' '}
+                  <span className="font-sans font-normal italic text-sm sm:text-lg text-[#57524C]">
+                    (formerly Trent Terrace)
+                  </span>
+                </h1>
               </div>
-              <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-[#1E1C1A] leading-tight lg:whitespace-nowrap">
-                962 Leek Road{' '}
-                <span className="font-sans font-normal italic text-base sm:text-lg text-[#57524C]">
-                  (formerly Trent Terrace)
-                </span>
-              </h1>
-            </div>
 
-            <div className="flex items-center gap-2 w-full lg:w-auto">
-              <ArchiveSearch
-                onSelectHit={handleSelectSearchHit}
-                onViewAllInSection={handleViewAllInSection}
-                onSelectGalleryItem={openSearchGalleryItem}
-              />
-              <button
-                type="button"
-                disabled={isPreparingPrint}
-                aria-busy={isPreparingPrint || undefined}
-                onClick={handlePrintDossier}
-                className="print-hidden shrink-0 inline-flex items-center justify-center gap-1.5 px-3 py-2 min-h-[40px] rounded-lg text-xs font-sans font-semibold bg-[#F7F4EE] text-[#2B3A4A] border border-[#8C8377] hover:bg-[#2B3A4A] hover:text-white transition-colors cursor-pointer disabled:opacity-60 disabled:cursor-wait"
-              >
-                <Printer className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                <span>
-                  {isPreparingPrint ? (
-                    'Preparing…'
+              {/* Mobile Compact Action Buttons + Desktop Print */}
+              <div className="flex items-center gap-1.5 sm:gap-2 shrink-0 md:order-3">
+                <button
+                  type="button"
+                  onClick={() => setMobileSearchOpen((prev) => !prev)}
+                  aria-expanded={mobileSearchOpen}
+                  aria-label={mobileSearchOpen ? 'Hide archive search' : 'Open archive search'}
+                  className="md:hidden print-hidden inline-flex items-center justify-center min-w-[44px] min-h-[44px] rounded-xl bg-[#F7F4EE] text-[#2B3A4A] border border-control-border hover:bg-[#EFEAE0] transition-colors cursor-pointer"
+                >
+                  {mobileSearchOpen ? (
+                    <X className="w-4 h-4" aria-hidden="true" />
                   ) : (
-                    <>
-                      Print<span className="sr-only sm:not-sr-only"> Dossier</span>
-                    </>
+                    <Search className="w-4 h-4" aria-hidden="true" />
                   )}
-                </span>
-              </button>
+                </button>
+
+                <button
+                  type="button"
+                  disabled={isPreparingPrint}
+                  aria-busy={isPreparingPrint || undefined}
+                  onClick={handlePrintDossier}
+                  className="print-hidden shrink-0 inline-flex items-center justify-center gap-1.5 px-2.5 sm:px-3 py-2 min-w-[44px] min-h-[44px] sm:min-h-[40px] rounded-xl sm:rounded-lg text-xs font-sans font-semibold bg-[#F7F4EE] text-[#2B3A4A] border border-[#8C8377] hover:bg-[#2B3A4A] hover:text-white transition-colors cursor-pointer disabled:opacity-60 disabled:cursor-wait"
+                >
+                  <Printer className="w-4 h-4 sm:w-3.5 sm:h-3.5 shrink-0" aria-hidden="true" />
+                  <span className="sr-only sm:not-sr-only">
+                    {isPreparingPrint ? 'Preparing…' : 'Print Dossier'}
+                  </span>
+                </button>
+              </div>
+
+              {/* Single-instance Archive Search: inline on desktop, collapsible full-width row on mobile */}
+              <div
+                className={
+                  mobileSearchOpen
+                    ? 'print-hidden w-full pt-1 md:pt-0 md:w-auto md:order-2'
+                    : 'print-hidden hidden md:block md:order-2'
+                }
+              >
+                <ArchiveSearch
+                  onSelectHit={handleSelectSearchHit}
+                  onViewAllInSection={handleViewAllInSection}
+                  onSelectGalleryItem={openSearchGalleryItem}
+                />
+              </div>
             </div>
           </div>
-        </div>
-      </header>
+        </header>
 
-      {/* Compact Sticky Navigation Bar */}
-      <div
-        ref={stickyNavRef}
-        className="print-hidden sticky top-0 z-30 border-b border-surface-divider bg-white/95 backdrop-blur-md"
-      >
-        <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 relative">
-          <nav
-            ref={navRef}
-            aria-label="Archive sections"
-            className="no-scrollbar overflow-x-auto py-1.5"
-          >
-            <div
-              role="tablist"
+        {/* Streamlined Sticky Top Navigation Bar (Desktop & Tablet >= md) */}
+        <div
+          ref={stickyNavRef}
+          className="print-hidden hidden md:block sticky top-0 z-30 border-b border-surface-divider bg-white/95 backdrop-blur-md"
+        >
+          <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 relative">
+            <nav
+              ref={navRef}
               aria-label="Archive sections"
-              className="flex items-center gap-1.5 w-max lg:w-full"
+              className="no-scrollbar overflow-x-auto py-1.5"
             >
-              {TABS.map(({ id, label, fullTitle, icon: Icon }, index) => {
-                const active = activeTab === id;
-                return (
-                  <button
-                    key={id}
-                    ref={(el) => {
-                      tabRefs.current[id] = el;
-                    }}
-                    id={`tab-${id}`}
-                    role="tab"
-                    type="button"
-                    title={fullTitle}
-                    aria-selected={active}
-                    aria-controls={`panel-${id}`}
-                    tabIndex={active ? 0 : -1}
-                    onClick={() => handleSelectTab(id)}
-                    onKeyDown={(e) => handleTabKeyDown(e, index)}
-                    className={`inline-flex items-center gap-1.5 shrink-0 min-h-[44px] px-3.5 py-2 rounded-full text-sm font-medium whitespace-nowrap transition-colors cursor-pointer ${
-                      active
-                        ? 'bg-[#9E3B2E] text-white shadow-xs'
-                        : 'bg-[#F7F4EE]/85 text-[#57524C] border border-control-border hover:bg-[#EFEAE0] hover:text-[#1E1C1A]'
-                    }`}
-                  >
-                    <Icon className="w-4 h-4 shrink-0" aria-hidden="true" />
-                    <span>{label}</span>
-                  </button>
-                );
-              })}
-            </div>
-          </nav>
-
-          {/* Conditional Horizontal Scroll Edge Fade Cues */}
-          {canScrollLeft && (
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute left-0 top-0 bottom-0 w-10 bg-gradient-to-r from-white via-white/85 to-transparent"
-            />
-          )}
-          {canScrollRight && (
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute right-0 top-0 bottom-0 w-10 bg-gradient-to-l from-white via-white/85 to-transparent"
-            />
-          )}
-        </div>
-      </div>
-
-      {/* Main Content Landmark */}
-      <main
-        id="main-content"
-        tabIndex={-1}
-        className="flex-1 w-full max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8 focus:outline-none"
-      >
-        {isPrinting ? (
-          <div className="space-y-8">
-            <div className="print-section">{renderOverviewContent()}</div>
-            <div className="print-section">
-              <TabErrorBoundary resetKey="print-timeline">
-                <Suspense fallback={<TabLoadingFallback />}>
-                  <TimelineTab onSelectImage={openLightbox} />
-                </Suspense>
-              </TabErrorBoundary>
-            </div>
-            <div className="print-section">
-              <TabErrorBoundary resetKey="print-terrace">
-                <Suspense fallback={<TabLoadingFallback />}>
-                  <TerraceTab onSelectImage={openLightbox} />
-                </Suspense>
-              </TabErrorBoundary>
-            </div>
-            <div className="print-section">
-              <TabErrorBoundary resetKey="print-residents">
-                <Suspense fallback={<TabLoadingFallback />}>
-                  <ResidentsTab onSelectImage={openLightbox} />
-                </Suspense>
-              </TabErrorBoundary>
-            </div>
-            <div className="print-section">
-              <TabErrorBoundary resetKey="print-prices">
-                <Suspense fallback={<TabLoadingFallback />}>
-                  <PricesTab />
-                </Suspense>
-              </TabErrorBoundary>
-            </div>
-            <div className="print-section">
-              <TabErrorBoundary resetKey="print-gallery">
-                <Suspense fallback={<TabLoadingFallback />}>
-                  <GalleryView
-                    category={galleryCategory}
-                    onCategoryChange={handleGalleryCategoryChange}
-                    onSelectImage={openLightbox}
-                  />
-                </Suspense>
-              </TabErrorBoundary>
-            </div>
-            <div className="print-section">
-              <TabErrorBoundary resetKey="print-map">
-                <Suspense fallback={<TabLoadingFallback />}>
-                  <HistoricMapTab
-                    onSelectImage={openLightbox}
-                    onJumpToGallery={() => handleSelectTab('gallery')}
-                  />
-                </Suspense>
-              </TabErrorBoundary>
-            </div>
-            <div className="print-section">
-              <TabErrorBoundary resetKey="print-checklist">
-                <Suspense fallback={<TabLoadingFallback />}>
-                  <ChecklistTab />
-                </Suspense>
-              </TabErrorBoundary>
-            </div>
+              <div
+                role="tablist"
+                aria-label="Archive sections"
+                className="flex items-center gap-2 w-max md:w-full"
+              >
+                {PRIMARY_TABS.map(({ id, label, fullTitle, icon: Icon }, index) => {
+                  const active = activePrimaryNav === id;
+                  return (
+                    <button
+                      key={id}
+                      ref={(el) => {
+                        primaryTabRefs.current[id] = el;
+                      }}
+                      id={`tab-${id}`}
+                      role="tab"
+                      type="button"
+                      title={fullTitle}
+                      aria-selected={active}
+                      aria-controls={`panel-${id}`}
+                      tabIndex={active ? 0 : -1}
+                      onClick={() => handleSelectTab(id)}
+                      onKeyDown={(e) => handlePrimaryTabKeyDown(e, index)}
+                      className={`inline-flex items-center gap-2 shrink-0 min-h-[44px] px-4 py-2 rounded-full text-sm font-medium whitespace-nowrap transition-colors cursor-pointer ${
+                        active
+                          ? 'bg-[#9E3B2E] text-white shadow-xs'
+                          : 'bg-[#F7F4EE]/85 text-[#57524C] border border-control-border hover:bg-[#EFEAE0] hover:text-[#1E1C1A]'
+                      }`}
+                    >
+                      <Icon className="w-4 h-4 shrink-0" aria-hidden="true" />
+                      <span>{label}</span>
+                    </button>
+                  );
+                })}
+              </div>
+            </nav>
           </div>
-        ) : (
-          <div
-            role="tabpanel"
-            id={`panel-${activeTab}`}
-            aria-labelledby={`tab-${activeTab}`}
-          >
-            <div key={activeTab} className="view-reveal">
-              {activeTab === 'overview' && renderOverviewContent()}
+        </div>
 
-              {activeTab !== 'overview' && (
-                <TabErrorBoundary resetKey={activeTab}>
+        {/* Main Content Landmark */}
+        <main
+          id="main-content"
+          tabIndex={-1}
+          className="flex-1 w-full max-w-[1200px] mx-auto px-3.5 sm:px-6 lg:px-8 py-5 sm:py-7 pb-24 md:pb-8 space-y-6 focus:outline-none"
+        >
+          {isPrinting ? (
+            <div className="space-y-8">
+              <div className="print-section">{renderOverviewContent()}</div>
+              <div className="print-section">
+                <TabErrorBoundary resetKey="print-timeline">
                   <Suspense fallback={<TabLoadingFallback />}>
-                    {activeTab === 'timeline' && (
-                      <TimelineTab
-                        onSelectImage={openLightbox}
-                        focusedItemId={focusedItemId}
-                        initialQuery={sectionQuery}
-                        onClearFocus={handleClearFocus}
-                      />
-                    )}
-                    {activeTab === 'terrace' && <TerraceTab onSelectImage={openLightbox} />}
-                    {activeTab === 'residents' && (
-                      <ResidentsTab
-                        onSelectImage={openLightbox}
-                        focusedItemId={focusedItemId}
-                        initialQuery={sectionQuery}
-                        onClearFocus={handleClearFocus}
-                      />
-                    )}
-                    {activeTab === 'prices' && (
-                      <PricesTab
-                        focusedItemId={focusedItemId}
-                        initialQuery={sectionQuery}
-                        onClearFocus={handleClearFocus}
-                      />
-                    )}
-                    {activeTab === 'gallery' && (
-                      <GalleryView
-                        category={galleryCategory}
-                        onCategoryChange={handleGalleryCategoryChange}
-                        onSelectImage={openLightbox}
-                        initialQuery={sectionQuery}
-                      />
-                    )}
-                    {activeTab === 'map' && (
-                      <HistoricMapTab
-                        onSelectImage={openLightbox}
-                        onJumpToGallery={() => handleSelectTab('gallery')}
-                        focusedItemId={focusedItemId}
-                        onClearFocus={handleClearFocus}
-                      />
-                    )}
-                    {activeTab === 'checklist' && (
-                      <ChecklistTab
-                        focusedItemId={focusedItemId}
-                        onClearFocus={handleClearFocus}
-                      />
-                    )}
+                    <TimelineTab onSelectImage={openLightbox} />
                   </Suspense>
                 </TabErrorBoundary>
-              )}
+              </div>
+              <div className="print-section">
+                <TabErrorBoundary resetKey="print-terrace">
+                  <Suspense fallback={<TabLoadingFallback />}>
+                    <TerraceTab onSelectImage={openLightbox} />
+                  </Suspense>
+                </TabErrorBoundary>
+              </div>
+              <div className="print-section">
+                <TabErrorBoundary resetKey="print-residents">
+                  <Suspense fallback={<TabLoadingFallback />}>
+                    <ResidentsTab onSelectImage={openLightbox} />
+                  </Suspense>
+                </TabErrorBoundary>
+              </div>
+              <div className="print-section">
+                <TabErrorBoundary resetKey="print-prices">
+                  <Suspense fallback={<TabLoadingFallback />}>
+                    <PricesTab />
+                  </Suspense>
+                </TabErrorBoundary>
+              </div>
+              <div className="print-section">
+                <TabErrorBoundary resetKey="print-gallery">
+                  <Suspense fallback={<TabLoadingFallback />}>
+                    <GalleryView
+                      category={galleryCategory}
+                      onCategoryChange={handleGalleryCategoryChange}
+                      onSelectImage={openLightbox}
+                    />
+                  </Suspense>
+                </TabErrorBoundary>
+              </div>
+              <div className="print-section">
+                <TabErrorBoundary resetKey="print-map">
+                  <Suspense fallback={<TabLoadingFallback />}>
+                    <HistoricMapTab
+                      onSelectImage={openLightbox}
+                      onJumpToGallery={() => handleSelectTab('gallery')}
+                    />
+                  </Suspense>
+                </TabErrorBoundary>
+              </div>
+              <div className="print-section">
+                <TabErrorBoundary resetKey="print-checklist">
+                  <Suspense fallback={<TabLoadingFallback />}>
+                    <ChecklistTab />
+                  </Suspense>
+                </TabErrorBoundary>
+              </div>
             </div>
+          ) : (
+            <div
+              role="tabpanel"
+              id={`panel-${activePrimaryNav}`}
+              aria-labelledby={`tab-${activePrimaryNav}`}
+              className="space-y-5"
+            >
+              {/* Dedicated Our House Sub-Navigation Bar (kept mounted across sub-tab switches) */}
+              {showingHouse && (
+                <section
+                  aria-label="Our House section navigation"
+                  className="print-hidden bg-white rounded-2xl border border-[#DFD8CC] p-3.5 sm:p-4 space-y-3 shadow-xs"
+                >
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div className="flex items-center gap-2">
+                      <span className="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-[#9E3B2E]/10 text-[#9E3B2E]">
+                        <Home className="w-4 h-4" aria-hidden="true" />
+                      </span>
+                      <div>
+                        <p className="text-sm font-bold text-[#1E1C1A] leading-tight">
+                          Our House: 962 Leek Road / Trent Terrace
+                        </p>
+                        <p className="text-xs text-[#57524C]">
+                          Dedicated house research, 41-bay terrace, residents, prices &amp; checklist
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div
+                    role="tablist"
+                    aria-label="Our House sections"
+                    className="flex flex-nowrap overflow-x-auto no-scrollbar sm:flex-wrap gap-1.5 pb-0.5"
+                  >
+                    {HOUSE_SUB_TABS.map(({ id, label, fullTitle, icon: Icon }, idx) => {
+                      const active = activeHouseSubTab === id;
+                      return (
+                        <button
+                          key={id}
+                          ref={(el) => {
+                            houseSubTabRefs.current[id] = el;
+                          }}
+                          id={`house-tab-${id}`}
+                          role="tab"
+                          type="button"
+                          title={fullTitle}
+                          aria-selected={active}
+                          tabIndex={active ? 0 : -1}
+                          onClick={() => handleSelectTab(id)}
+                          onKeyDown={(e) => handleHouseSubTabKeyDown(e, idx)}
+                          className={`inline-flex items-center gap-1.5 shrink-0 whitespace-nowrap min-h-[40px] px-3.5 py-2 rounded-full text-xs sm:text-sm font-medium transition-colors cursor-pointer ${
+                            active
+                              ? 'bg-[#2B3A4A] text-white shadow-xs'
+                              : 'bg-[#F7F4EE] text-[#57524C] border border-control-border hover:bg-[#EFEAE0] hover:text-[#1E1C1A]'
+                          }`}
+                        >
+                          <Icon className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                          <span>{label}</span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </section>
+              )}
+
+              <div key={activeTab} className="view-reveal">
+
+                {activeTab === 'explore' && (
+                  <ExploreTab
+                    onSelectTab={handleSelectTab}
+                    onStartGuidedWalk={handleStartGuidedWalk}
+                    onJumpToMapLandmark={handleJumpToMapLandmark}
+                    onSelectImage={openLightbox}
+                  />
+                )}
+
+                {(activeTab === 'overview' || activeTab === 'house') && renderOverviewContent()}
+
+                {activeTab !== 'explore' && activeTab !== 'overview' && activeTab !== 'house' && (
+                  <TabErrorBoundary resetKey={activeTab}>
+                    <Suspense fallback={<TabLoadingFallback />}>
+                      {activeTab === 'timeline' && (
+                        <TimelineTab
+                          onSelectImage={openLightbox}
+                          onJumpToMap={handleJumpToMapLandmark}
+                          focusedItemId={focusedItemId}
+                          initialQuery={sectionQuery}
+                          onClearFocus={handleClearFocus}
+                        />
+                      )}
+                      {activeTab === 'terrace' && <TerraceTab onSelectImage={openLightbox} />}
+                      {activeTab === 'residents' && (
+                        <ResidentsTab
+                          onSelectImage={openLightbox}
+                          focusedItemId={focusedItemId}
+                          initialQuery={sectionQuery}
+                          onClearFocus={handleClearFocus}
+                        />
+                      )}
+                      {activeTab === 'prices' && (
+                        <PricesTab
+                          focusedItemId={focusedItemId}
+                          initialQuery={sectionQuery}
+                          onClearFocus={handleClearFocus}
+                        />
+                      )}
+                      {activeTab === 'gallery' && (
+                        <GalleryView
+                          category={galleryCategory}
+                          onCategoryChange={handleGalleryCategoryChange}
+                          onSelectImage={openLightbox}
+                          initialQuery={sectionQuery}
+                        />
+                      )}
+                      {activeTab === 'map' && (
+                        <HistoricMapTab
+                          onSelectImage={openLightbox}
+                          onJumpToGallery={() => handleSelectTab('gallery')}
+                          focusedItemId={focusedItemId}
+                          onClearFocus={handleClearFocus}
+                          autoStartTour={autoStartMapTour}
+                        />
+                      )}
+                      {activeTab === 'checklist' && (
+                        <ChecklistTab
+                          focusedItemId={focusedItemId}
+                          onClearFocus={handleClearFocus}
+                        />
+                      )}
+                    </Suspense>
+                  </TabErrorBoundary>
+                )}
+              </div>
+            </div>
+          )}
+        </main>
+
+        {/* Archival Footer Landmark */}
+        <footer className="border-t border-[#DFD8CC] bg-white mt-4 pb-20 md:pb-0">
+          <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 text-xs text-[#57524C]">
+            <p className="font-mono-ref">
+              Verified sources: Stoke-on-Trent City Archives · HM Land Registry · The National Archives · BGS · Mining Remediation Authority · OS Sheet XII.14 · ST1 6AT
+            </p>
+            <a
+              href="#top"
+              className="print-hidden font-mono-ref text-[#2B3A4A] hover:text-[#9E3B2E] underline shrink-0"
+            >
+              Back to top ↑
+            </a>
           </div>
+        </footer>
+
+        {/* Thumb-Friendly Mobile Bottom Navigation Bar (< md) */}
+        <nav
+          aria-label="Mobile navigation"
+          className="print-hidden md:hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur-md border-t border-[#DFD8CC] shadow-[0_-2px_10px_rgba(30,28,26,0.06)] pb-[env(safe-area-inset-bottom)]"
+        >
+          <div className="grid grid-cols-5 max-w-lg mx-auto">
+            {PRIMARY_TABS.map(({ id, mobileLabel, fullTitle, icon: Icon }) => {
+              const active = activePrimaryNav === id;
+              return (
+                <button
+                  key={id}
+                  type="button"
+                  title={fullTitle}
+                  aria-current={active ? 'page' : undefined}
+                  onClick={() => handleSelectTab(id)}
+                  className={`flex flex-col items-center justify-center gap-0.5 py-2 px-1 min-h-[58px] text-[11px] font-semibold transition-colors cursor-pointer relative ${
+                    active ? 'text-[#9E3B2E]' : 'text-[#57524C] hover:text-[#1E1C1A]'
+                  }`}
+                >
+                  {active && (
+                    <span
+                      aria-hidden="true"
+                      className="absolute top-0 inset-x-3 h-0.5 rounded-full bg-[#9E3B2E]"
+                    />
+                  )}
+                  <Icon className="w-5 h-5 shrink-0" aria-hidden="true" />
+                  <span className="truncate max-w-full">{mobileLabel}</span>
+                </button>
+              );
+            })}
+          </div>
+        </nav>
+
+        {/* Accessible Native-Dialog Lightbox Modal (lazy-loaded on demand) */}
+        {lightboxState && (
+          <Suspense fallback={null}>
+            <LightboxModal
+              item={lightboxState.item}
+              items={lightboxState.items}
+              onNavigate={navigateLightbox}
+              onClose={closeLightbox}
+            />
+          </Suspense>
         )}
-      </main>
-
-      {/* Archival Footer Landmark */}
-      <footer className="border-t border-[#DFD8CC] bg-white mt-8">
-        <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 text-xs text-[#57524C]">
-          <p className="font-mono-ref">
-            Verified sources: Stoke-on-Trent City Archives · HM Land Registry · The National Archives · BGS · Mining Remediation Authority · OS Sheet XII.14 · ST1 6AT
-          </p>
-          <a
-            href="#top"
-            className="print-hidden font-mono-ref text-[#2B3A4A] hover:text-[#9E3B2E] underline shrink-0"
-          >
-            Back to top ↑
-          </a>
-        </div>
-      </footer>
-
-      {/* Accessible Native-Dialog Lightbox Modal (lazy-loaded on demand) */}
-      {lightboxState && (
-        <Suspense fallback={null}>
-          <LightboxModal
-            item={lightboxState.item}
-            items={lightboxState.items}
-            onNavigate={navigateLightbox}
-            onClose={closeLightbox}
-          />
-        </Suspense>
-      )}
       </div>
     </PrintModeContext.Provider>
   );
