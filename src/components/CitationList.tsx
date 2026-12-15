@@ -1,6 +1,7 @@
 import { createContext, useContext, useId, useState, type KeyboardEvent as ReactKeyboardEvent } from 'react';
 import { ChevronDown, ChevronUp, ExternalLink, Info } from 'lucide-react';
-import { SOURCES, type SourceId, type SourceRecord, type SourceTier } from '../data/sources';
+import { OVERVIEW_SOURCES } from '../data/overviewSources';
+import type { SourceId, SourceRecord, SourceTier } from '../data/sources';
 
 export const PrintModeContext = createContext(false);
 
@@ -22,9 +23,11 @@ const TIER_META: Record<SourceTier, { label: string; className: string }> = {
 export function CitationList({
   sourceIds,
   compact = false,
+  sources = OVERVIEW_SOURCES,
 }: {
   sourceIds: SourceId[];
   compact?: boolean;
+  sources?: Partial<Record<SourceId, SourceRecord>>;
 }) {
   const isPrinting = useContext(PrintModeContext);
   const instanceId = useId();
@@ -40,11 +43,13 @@ export function CitationList({
     }
   };
 
-  const visibleNotes = sourceIds
-    .map((id): SourceRecord => SOURCES[id])
-    .filter((src): src is SourceRecord & { accessNote: string } =>
-      Boolean(src.accessNote && (isPrinting || expandedIds[src.id]))
-    );
+  const resolvedRecords = sourceIds
+    .map((id) => sources[id])
+    .filter((src): src is SourceRecord => Boolean(src));
+
+  const visibleNotes = resolvedRecords.filter((src): src is SourceRecord & { accessNote: string } =>
+    Boolean(src.accessNote && (isPrinting || expandedIds[src.id]))
+  );
 
   return (
     <span
@@ -54,8 +59,8 @@ export function CitationList({
       } font-mono-ref text-[#57524C]`}
     >
       <span className="inline-flex flex-wrap items-center gap-1.5">
-        {sourceIds.map((id) => {
-          const src: SourceRecord = SOURCES[id];
+        {resolvedRecords.map((src) => {
+          const id = src.id;
           const tier = TIER_META[src.sourceTier];
           const isExpanded = Boolean(expandedIds[id]);
           const notePanelId = `${instanceId}-note-${id}`;
@@ -98,7 +103,7 @@ export function CitationList({
                   aria-controls={notePanelId}
                   aria-label={`${isExpanded ? 'Hide' : 'Show'} verification note for ${src.label}`}
                   onClick={() => toggleNote(id)}
-                  className={`print-hidden inline-flex items-center gap-1 px-1.5 py-0.5 rounded border text-[11px] font-medium transition-colors cursor-pointer ${
+                  className={`print-hidden inline-flex items-center gap-1 px-1.5 py-0.5 rounded border text-[11px] font-normal transition-colors cursor-pointer ${
                     isExpanded
                       ? 'bg-[#2B3A4A] text-white border-[#2B3A4A]'
                       : 'bg-white text-[#2B3A4A] border-[#8C8377] hover:bg-[#EFEAE0]'

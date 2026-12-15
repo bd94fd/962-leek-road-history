@@ -9,6 +9,7 @@ const ROOT = path.resolve(__dirname, '..');
 export const DEFAULT_SCHEMA_PATH = path.join(ROOT, 'src', 'data', 'archivalRecords.schema.json');
 export const DEFAULT_DATA_PATH = path.join(ROOT, 'src', 'data', 'archivalRecords.json');
 export const DEFAULT_SOURCES_PATH = path.join(ROOT, 'src', 'data', 'sources.ts');
+export const DEFAULT_OVERVIEW_DATA_PATH = path.join(ROOT, 'src', 'data', 'overviewData.ts');
 
 const EXCLUDED_HOMONYM_REGEX = /\bST6\s*8PE\b|\bNorton\s+Green\b|\bBall\s+Lane\b/i;
 const UNCITED_LEGACY_SPAN_REGEX = /1911[-–]1934\+|c\.\s*1912[-–]1947/i;
@@ -362,6 +363,45 @@ function runCli() {
 
   const definedSourceIds = loadDefinedSourceIds(DEFAULT_SOURCES_PATH);
   const errors = validateArchivalDataset(dataset, schema, definedSourceIds);
+
+  // Verify precomputed Overview summary values stay in sync with canonical archivalRecords.json
+  if (path.resolve(targetPath) === path.resolve(DEFAULT_DATA_PATH) && fs.existsSync(DEFAULT_OVERVIEW_DATA_PATH)) {
+    const overviewContent = fs.readFileSync(DEFAULT_OVERVIEW_DATA_PATH, 'utf8');
+    const verifiedResidentRecords = (dataset.transcriptions ?? []).filter(
+      (r) =>
+        r.recordType === 'resident_attestation' &&
+        r.transcriptionStatus === 'verified' &&
+        r.evidenceConfidence === 'verified' &&
+        typeof r.historicAddress?.numericOrder === 'number'
+    );
+    const nums = verifiedResidentRecords.map((r) => r.historicAddress.numericOrder);
+    const expectedCount = verifiedResidentRecords.length;
+    const expectedMin = nums.length > 0 ? Math.min(...nums) : 0;
+    const expectedMax = nums.length > 0 ? Math.max(...nums) : 0;
+    const summaryMatch = overviewContent.match(
+      /export const RESIDENT_SUMMARY\s*=\s*\{\s*count:\s*(\d+)\s*,\s*minNo:\s*(\d+)\s*,\s*maxNo:\s*(\d+)\s*,?\s*\}/
+    );
+    if (!summaryMatch) {
+      errors.push('src/data/overviewData.ts: missing precomputed RESIDENT_SUMMARY literal');
+    } else if (
+      Number(summaryMatch[1]) !== expectedCount ||
+      Number(summaryMatch[2]) !== expectedMin ||
+      Number(summaryMatch[3]) !== expectedMax
+    ) {
+      errors.push(
+        `src/data/overviewData.ts: RESIDENT_SUMMARY ({ count: ${summaryMatch[1]}, minNo: ${summaryMatch[2]}, maxNo: ${summaryMatch[3]} }) is out of sync with archivalRecords.json ({ count: ${expectedCount}, minNo: ${expectedMin}, maxNo: ${expectedMax} })`
+      );
+    }
+
+    const expectedAddress = dataset.property?.modernAddress;
+    const expectedOsSheet = dataset.property?.osSheet;
+    if (expectedAddress && !overviewContent.includes(`'${expectedAddress}'`)) {
+      errors.push(`src/data/overviewData.ts: KEY_FACTS Modern Address out of sync with "${expectedAddress}"`);
+    }
+    if (expectedOsSheet && !overviewContent.includes(`'${expectedOsSheet}'`)) {
+      errors.push(`src/data/overviewData.ts: KEY_FACTS OS 25-inch Sheet out of sync with "${expectedOsSheet}"`);
+    }
+  }
 
   if (errors.length > 0) {
     console.error(`Archival records validation failed with ${errors.length} error(s):`);

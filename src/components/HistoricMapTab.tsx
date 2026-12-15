@@ -36,6 +36,7 @@ import {
   type MapPinCategory,
 } from '../data/mapData';
 import { GALLERY_ITEMS } from '../data/galleryData';
+import { SOURCES } from '../data/sources';
 import type { GalleryItem } from '../data/types';
 import { CitationList, PrintModeContext } from './CitationList';
 import { ResponsivePicture } from './ResponsivePicture';
@@ -839,7 +840,7 @@ export default function HistoricMapTab({ onSelectImage, onJumpToGallery }: Histo
           )}
 
           <div className="pt-2 border-t border-[#DFD8CC]">
-            <CitationList sourceIds={activeTourStop.sourceIds} compact />
+            <CitationList sourceIds={activeTourStop.sourceIds} sources={SOURCES} compact />
           </div>
         </section>
       )}
@@ -1022,7 +1023,7 @@ export default function HistoricMapTab({ onSelectImage, onJumpToGallery }: Histo
 
             {/* Verified Archival Citations */}
             <div className="pt-3 border-t border-[#DFD8CC]">
-              <CitationList sourceIds={selectedLandmark.sourceIds} compact />
+              <CitationList sourceIds={selectedLandmark.sourceIds} sources={SOURCES} compact />
             </div>
           </div>
         </aside>

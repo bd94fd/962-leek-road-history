@@ -6,6 +6,7 @@ import {
   TERRACE_EVIDENCE,
 } from '../data/evidenceLinks';
 import { TERRACE_SALES } from '../data/pricesData';
+import { SOURCES } from '../data/sources';
 import { NORTH_BLOCK, SOUTH_BLOCK, TARGET_BAY, TERRACE_BAYS } from '../data/terraceLedger';
 import type { GalleryItem, TerraceSale } from '../data/types';
 import { CitationList } from './CitationList';
@@ -229,7 +230,7 @@ export default function TerraceTab({ onSelectImage }: TerraceTabProps) {
               </p>
               <div className="flex items-center gap-1.5 flex-wrap">
                 <span className="text-xs font-mono-ref text-[#57524C]">Sources:</span>
-                <CitationList sourceIds={selectedSale.sourceIds} compact />
+                <CitationList sourceIds={selectedSale.sourceIds} sources={SOURCES} compact />
               </div>
             </div>
           ) : (
@@ -280,7 +281,10 @@ export default function TerraceTab({ onSelectImage }: TerraceTabProps) {
           )}
         </div>
 
-        <EvidencePills files={TERRACE_EVIDENCE.geometry} onSelectImage={onSelectImage} />
+        <EvidencePills
+          items={resolveEvidenceItems(TERRACE_EVIDENCE.geometry)}
+          onSelectImage={onSelectImage}
+        />
       </section>
 
       <section className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -292,7 +296,10 @@ export default function TerraceTab({ onSelectImage }: TerraceTabProps) {
             <li><strong>Mirrored pair:</strong> 962’s front door sits on its south side paired with 960’s; 964 and 962 meet window-to-window.</li>
             <li>Narrow first-floor window directly over the front door lights Bedroom 3 above the hall.</li>
           </ul>
-          <EvidencePills files={TERRACE_EVIDENCE.elevation} onSelectImage={onSelectImage} />
+          <EvidencePills
+            items={resolveEvidenceItems(TERRACE_EVIDENCE.elevation)}
+            onSelectImage={onSelectImage}
+          />
         </div>
         <div className="bg-white rounded-xl border border-[#DFD8CC] p-6 space-y-3">
           <h3 className="text-xl font-bold">Comparable Interior Layouts (Nos. 956 &amp; 1018)</h3>
@@ -306,8 +313,15 @@ export default function TerraceTab({ onSelectImage }: TerraceTabProps) {
             <li>Rear elevation of 956 is in English Garden Wall bond with a canted bay and an original red-brick, slate-roofed double outbuilding at the garden foot.</li>
           </ul>
           <div className="pt-2 border-t border-[#DFD8CC] space-y-2">
-            <CitationList sourceIds={['epc_962', 'property_956_listing', 'epc_1018', 'property_1018_listing']} compact />
-            <EvidencePills files={TERRACE_EVIDENCE.comparables} onSelectImage={onSelectImage} />
+            <CitationList
+              sourceIds={['epc_962', 'property_956_listing', 'epc_1018', 'property_1018_listing']}
+              sources={SOURCES}
+              compact
+            />
+            <EvidencePills
+              items={resolveEvidenceItems(TERRACE_EVIDENCE.comparables)}
+              onSelectImage={onSelectImage}
+            />
           </div>
         </div>
       </section>

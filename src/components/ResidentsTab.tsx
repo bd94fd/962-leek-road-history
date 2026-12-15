@@ -1,7 +1,8 @@
 import { useMemo, useState } from 'react';
 import { Search, X } from 'lucide-react';
-import { RESIDENT_EVIDENCE } from '../data/evidenceLinks';
+import { RESIDENT_EVIDENCE, resolveEvidenceItems } from '../data/evidenceLinks';
 import { RESIDENTS } from '../data/residentsData';
+import { SOURCES } from '../data/sources';
 import type { GalleryItem } from '../data/types';
 import { CitationList } from './CitationList';
 import { EvidencePills } from './EvidencePills';
@@ -117,10 +118,13 @@ export default function ResidentsTab({ onSelectImage }: ResidentsTabProps) {
                 <div className="pt-2 border-t border-[#DFD8CC] space-y-1.5">
                   <div className="flex items-center gap-1.5 flex-wrap">
                     <span className="text-xs font-mono-ref text-[#57524C]">Sources:</span>
-                    <CitationList sourceIds={r.sourceIds} compact />
+                    <CitationList sourceIds={r.sourceIds} sources={SOURCES} compact />
                   </div>
                   {evidenceFiles.length > 0 && (
-                    <EvidencePills files={evidenceFiles} onSelectImage={onSelectImage} />
+                    <EvidencePills
+                      items={resolveEvidenceItems(evidenceFiles)}
+                      onSelectImage={onSelectImage}
+                    />
                   )}
                 </div>
               </article>

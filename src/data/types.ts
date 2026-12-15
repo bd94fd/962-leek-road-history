@@ -84,6 +84,7 @@ export interface ImageVariant {
   full: string;
   w480?: string;
   w800?: string;
+  w1600?: string;
 }
 
 export interface GalleryItem {

@@ -1,11 +1,14 @@
-import { deriveKeyFacts, deriveResidentSummary } from './deriveHistory';
 import heroVariant from './heroVariant.json';
-import { RESIDENTS } from './residentsData';
 import type { AuditCorrection, GalleryItem, ImageVariant, KeyFact, VideoLink } from './types';
 
 export const GALLERY_COUNT = 77;
 
-export const RESIDENT_SUMMARY = deriveResidentSummary(RESIDENTS);
+/**
+ * Precomputed from src/data/archivalRecords.json so the Overview entry chunk does not
+ * hoist deriveHistory.ts or archivalRecords.json. Validated for exact parity in
+ * scripts/validate-records.mjs and src/data/archivalRecords.test.ts.
+ */
+export const RESIDENT_SUMMARY = { count: 8, minNo: 16, maxNo: 81 };
 
 export const HERO_GALLERY_ITEM: GalleryItem = {
   file: 'facade_966_964_962_leek_road.png',
@@ -21,7 +24,38 @@ export const HERO_GALLERY_ITEM: GalleryItem = {
   variant: heroVariant as ImageVariant,
 };
 
-export const KEY_FACTS: KeyFact[] = deriveKeyFacts();
+export const KEY_FACTS: KeyFact[] = [
+  {
+    label: 'Modern Address',
+    value: '962 Leek Road, ST1 6AT',
+    sourceIds: ['epc_962', 'hmlr_price_paid'],
+  },
+  {
+    label: 'Historic Name',
+    value: 'Trent Terrace (renamed early 1950s)',
+    sourceIds: ['thepotteries_renaming', 'stoke_archives_renumbering'],
+  },
+  {
+    label: 'Pre-1950s Number',
+    value: 'Unproven (awaiting IR 58 / 1950s schedule / HMLR Title)',
+    sourceIds: ['tna_ir58_valuation', 'stoke_archives_renumbering', 'hmlr_search_service'],
+  },
+  {
+    label: 'Terrace Position',
+    value: '13th bay from River Trent bridge · 12th north of 940 · 9th S of passage',
+    sourceIds: ['epc_census_st1_6at', 'osm_terrace'],
+  },
+  {
+    label: 'OS 25-inch Sheet',
+    value: 'Staffordshire XII.14 (SJ 898 477)',
+    sourceIds: ['tna_ir132_plan', 'alan_godfrey_12_14'],
+  },
+  {
+    label: 'EPC & Floor Area',
+    value: 'Band D (64) · 76 m² (EPC 0857-2826-7964-9103-2761; interior uninspected)',
+    sourceIds: ['epc_962'],
+  },
+];
 
 export const AUDIT_CORRECTIONS: AuditCorrection[] = [
   {
