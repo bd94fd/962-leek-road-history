@@ -117,14 +117,16 @@ A verified, citation-backed local history and historical GIS dataset tracing **9
 - All archival citations are cross-checked against \`src/data/sources.ts\` and \`src/data/archivalRecords.json\` via \`npm run verify\`.
 - Primary & official repositories cited include The National Archives (Kew), Staffordshire Record Office, Stoke-on-Trent City Archives, HM Land Registry, British Geological Survey (OGL v3.0), Mining Remediation Authority, Commonwealth War Graves Commission, and the National Library of Scotland.
 
-## Optional Upload to Hugging Face Hub
+## Publishing to Hugging Face Hub
 
-This script does **not** publish automatically. To upload manually to your own Hugging Face dataset repository:
+This repository automatically publishes this structured dataset to [\`Bd94/962-leek-road-history-archive\`](https://huggingface.co/datasets/Bd94/962-leek-road-history-archive) via \`.github/workflows/publish-hf-dataset.yml\` when \`HF_TOKEN\` is configured in GitHub Actions secrets.
+
+Running \`npm run export:hf-dataset\` locally does **not** publish automatically. To upload manually:
 
 \`\`\`bash
 pip install huggingface_hub
 huggingface-cli login
-huggingface-cli upload <your-username>/962-leek-road-history dist/hf-dataset . --repo-type dataset
+huggingface-cli upload Bd94/962-leek-road-history-archive dist/hf-dataset . --repo-type dataset
 \`\`\`
 
 ## Citation

@@ -1,0 +1,137 @@
+name: Publish Hugging Face Dataset
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publish-hf-dataset
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    name: Export & Publish Open Dataset to Hugging Face
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check Hugging Face credentials
+        id: hf-check
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: |
+          if [ -n "$HF_TOKEN" ]; then
+            echo "configured=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "configured=false" >> "$GITHUB_OUTPUT"
+            echo "::notice title=Hugging Face dataset publish skipped::HF_TOKEN secret is not configured. Add a Hugging Face write token as HF_TOKEN in Repository Settings -> Secrets and variables -> Actions to enable automated dataset publishing."
+            {
+              echo "### Hugging Face Dataset Publish Skipped"
+              echo ""
+              echo "The \`HF_TOKEN\` GitHub Actions secret is not yet configured."
+              echo ""
+              echo "To enable automated publishing to [\`Bd94/962-leek-road-history-archive\`](https://huggingface.co/datasets/Bd94/962-leek-road-history-archive), add a Hugging Face access token with **Write** permission as \`HF_TOKEN\` under **Settings → Secrets and variables → Actions**."
+            } >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Checkout repository
+        if: steps.hf-check.outputs.configured == 'true'
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        if: steps.hf-check.outputs.configured == 'true'
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install Node dependencies
+        if: steps.hf-check.outputs.configured == 'true'
+        run: npm ci
+
+      - name: Export open structured dataset
+        if: steps.hf-check.outputs.configured == 'true'
+        run: npm run export:hf-dataset
+
+      - name: Verify exported dataset contains no binary image or PDF files
+        if: steps.hf-check.outputs.configured == 'true'
+        run: |
+          set -euo pipefail
+          FORBIDDEN=$(find dist/hf-dataset -type f \( \
+            -iname '*.jpg' -o \
+            -iname '*.jpeg' -o \
+            -iname '*.png' -o \
+            -iname '*.webp' -o \
+            -iname '*.gif' -o \
+            -iname '*.pdf' \
+          \))
+          if [ -n "$FORBIDDEN" ]; then
+            echo "::error::Refusing to publish: forbidden binary file(s) detected in dist/hf-dataset/:"
+            echo "$FORBIDDEN"
+            exit 1
+          fi
+          for required in terrace_ledger.jsonl timeline.jsonl residents.jsonl sources.jsonl landmarks.jsonl README.md; do
+            if [ ! -s "dist/hf-dataset/$required" ]; then
+              echo "::error::Expected exported file missing or empty: dist/hf-dataset/$required"
+              exit 1
+            fi
+          done
+          echo "Safety check passed: dist/hf-dataset/ contains only expected structured text files and no image/PDF binaries."
+
+      - name: Setup Python
+        if: steps.hf-check.outputs.configured == 'true'
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install huggingface_hub
+        if: steps.hf-check.outputs.configured == 'true'
+        run: python -m pip install --upgrade huggingface_hub
+
+      - name: Publish dataset to Hugging Face Hub
+        if: steps.hf-check.outputs.configured == 'true'
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          HF_REPO_ID: Bd94/962-leek-road-history-archive
+        run: |
+          python - <<'PY'
+          import os
+          from huggingface_hub import HfApi
+
+          repo_id = os.environ["HF_REPO_ID"]
+          token = os.environ["HF_TOKEN"]
+          short_sha = os.environ.get("GITHUB_SHA", "manual")[:7]
+
+          api = HfApi(token=token)
+          api.create_repo(
+              repo_id=repo_id,
+              repo_type="dataset",
+              private=False,
+              exist_ok=True,
+          )
+          commit_info = api.upload_folder(
+              folder_path="dist/hf-dataset",
+              repo_id=repo_id,
+              repo_type="dataset",
+              commit_message=f"Sync open structured dataset from {short_sha}",
+              delete_patterns=["*.jsonl", "README.md"],
+          )
+          print(f"Published dataset to https://huggingface.co/datasets/{repo_id}")
+          if getattr(commit_info, "commit_url", None):
+              print(f"Commit URL: {commit_info.commit_url}")
+          PY
+
+      - name: Write job summary
+        if: steps.hf-check.outputs.configured == 'true'
+        run: |
+          SHORT_SHA="${GITHUB_SHA:0:7}"
+          {
+            echo "### Hugging Face Dataset Published"
+            echo ""
+            echo "- **Dataset:** [Bd94/962-leek-road-history-archive](https://huggingface.co/datasets/Bd94/962-leek-road-history-archive)"
+            echo "- **Source commit:** \`${SHORT_SHA}\`"
+            echo "- **Files:** \`terrace_ledger.jsonl\`, \`timeline.jsonl\`, \`residents.jsonl\`, \`sources.jsonl\`, \`landmarks.jsonl\`, \`README.md\` (no image binaries)"
+          } >> "$GITHUB_STEP_SUMMARY"
