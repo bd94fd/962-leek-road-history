@@ -13,6 +13,8 @@ const TIMELINE_DATA_PATH = path.join(ROOT, 'src', 'data', 'timelineData.ts');
 const RESIDENTS_DATA_PATH = path.join(ROOT, 'src', 'data', 'residentsData.ts');
 const PRICES_DATA_PATH = path.join(ROOT, 'src', 'data', 'pricesData.ts');
 const CHECKLIST_DATA_PATH = path.join(ROOT, 'src', 'data', 'checklistData.ts');
+const MAP_DATA_PATH = path.join(ROOT, 'src', 'data', 'mapData.ts');
+const EVIDENCE_LINKS_PATH = path.join(ROOT, 'src', 'data', 'evidenceLinks.ts');
 const LEDGER_PATH = path.join(ROOT, 'src', 'data', 'terraceLedger.ts');
 const DERIVE_HISTORY_PATH = path.join(ROOT, 'src', 'data', 'deriveHistory.ts');
 const TYPES_PATH = path.join(ROOT, 'src', 'data', 'types.ts');
@@ -36,6 +38,8 @@ const timelineContent = fs.readFileSync(TIMELINE_DATA_PATH, 'utf8');
 const residentsContent = fs.readFileSync(RESIDENTS_DATA_PATH, 'utf8');
 const pricesContent = fs.readFileSync(PRICES_DATA_PATH, 'utf8');
 const checklistContent = fs.readFileSync(CHECKLIST_DATA_PATH, 'utf8');
+const mapDataContent = fs.readFileSync(MAP_DATA_PATH, 'utf8');
+const evidenceLinksContent = fs.readFileSync(EVIDENCE_LINKS_PATH, 'utf8');
 const ledgerContent = fs.readFileSync(LEDGER_PATH, 'utf8');
 const deriveHistoryContent = fs.readFileSync(DERIVE_HISTORY_PATH, 'utf8');
 const typesContent = fs.readFileSync(TYPES_PATH, 'utf8');
@@ -52,6 +56,7 @@ const dataModules = [
   ['src/data/residentsData.ts', residentsContent],
   ['src/data/pricesData.ts', pricesContent],
   ['src/data/checklistData.ts', checklistContent],
+  ['src/data/mapData.ts', mapDataContent],
 ];
 
 const componentFiles = fs.existsSync(COMPONENTS_DIR)
@@ -218,6 +223,125 @@ for (const noEpcHouse of ['958', '1012']) {
   }
 }
 
+// 6b. Enforce epcValidUntil on all active/expired TERRACE_SALES rows & Dossier Section 15 parity
+const terraceSalesMatch = pricesContent.match(/export const TERRACE_SALES[\s\S]*?=\s*\[([\s\S]*?)\];/);
+const terraceSalesRows = new Map();
+if (!terraceSalesMatch) {
+  addError('src/data/pricesData.ts: could not locate TERRACE_SALES array');
+} else {
+  const rowBlocks = terraceSalesMatch[1].match(/\{[\s\S]*?\}/g) ?? [];
+  for (const block of rowBlocks) {
+    const houseMatch = block.match(/houseNo:\s*'([^']+)'/);
+    if (!houseMatch) continue;
+    const houseNo = houseMatch[1];
+    const epcStatus = block.match(/epcStatus:\s*'([^']+)'/)?.[1];
+    const epcValidUntil = block.match(/epcValidUntil:\s*'([^']+)'/)?.[1];
+    terraceSalesRows.set(houseNo, { epcStatus, epcValidUntil });
+
+    if ((epcStatus === 'active' || epcStatus === 'expired') && !epcValidUntil) {
+      addError(
+        `src/data/pricesData.ts: TERRACE_SALES entry for ${houseNo} (epcStatus: '${epcStatus}') must declare non-empty epcValidUntil`
+      );
+    }
+  }
+}
+
+const section15Match = dossierContent.match(
+  /### Full Terrace Benchmark[\s\S]*?(\| House No\.[\s\S]*?)(?:\n\*\(Note:|\n---)/
+);
+if (!section15Match) {
+  addError('docs/962_leek_road_dossier.md: could not locate Section 15 Full Terrace Benchmark table');
+} else {
+  const dossierHouses = new Map();
+  const tableLines = section15Match[1].split(/\r?\n/);
+  for (const line of tableLines) {
+    const rowMatch = line.match(/^\|\s*\*\*(\d+[a-z]?)\*\*\s*\|([^|]*)\|/);
+    if (!rowMatch) continue;
+    dossierHouses.set(rowMatch[1], rowMatch[2].trim());
+  }
+
+  for (const [houseNo, meta] of terraceSalesRows.entries()) {
+    const epcCell = dossierHouses.get(houseNo);
+    if (epcCell === undefined) {
+      addError(
+        `docs/962_leek_road_dossier.md: Section 15 benchmark table is missing TERRACE_SALES house "${houseNo}"`
+      );
+      continue;
+    }
+    if (meta.epcStatus === 'expired' && !/expired/i.test(epcCell)) {
+      addError(
+        `docs/962_leek_road_dossier.md: Section 15 row for house "${houseNo}" must mark EPC as expired`
+      );
+    }
+    const dateInCell = epcCell.match(/(?:valid until|expired\*\*)\s+(\d{1,2}\s+[A-Z][a-z]{2}\s+\d{4})/i)?.[1];
+    if (dateInCell && meta.epcValidUntil && dateInCell !== meta.epcValidUntil) {
+      addError(
+        `EPC date mismatch for house ${houseNo}: dossier Section 15 has "${dateInCell}" but pricesData.ts has "${meta.epcValidUntil}"`
+      );
+    }
+  }
+  for (const houseNo of dossierHouses.keys()) {
+    if (!terraceSalesRows.has(houseNo)) {
+      addError(
+        `src/data/pricesData.ts: TERRACE_SALES is missing Dossier Section 15 house "${houseNo}"`
+      );
+    }
+  }
+}
+
+// 6c. Validate mapData.ts gridRef <-> gridSquare consistency
+function deriveGridSquare(gridRef) {
+  const m = String(gridRef || '')
+    .trim()
+    .match(/^([A-Z]{2})\s*(\d{3,5})\s*(\d{3,5})$/);
+  if (!m) return null;
+  return `${m[1]}${m[2].slice(0, 2)}${m[3].slice(0, 2)}`;
+}
+
+const mapGridPairRegex = /gridRef:\s*'([^']+)'[\s\S]{0,160}?gridSquare:\s*'([^']+)'/g;
+let mapGridCount = 0;
+let gridMatch;
+while ((gridMatch = mapGridPairRegex.exec(mapDataContent)) !== null) {
+  mapGridCount += 1;
+  const [, gridRef, gridSquare] = gridMatch;
+  const expectedSquare = deriveGridSquare(gridRef);
+  if (!expectedSquare) {
+    addError(`src/data/mapData.ts: invalid OS gridRef "${gridRef}"`);
+  } else if (gridSquare !== expectedSquare) {
+    addError(
+      `src/data/mapData.ts: gridSquare "${gridSquare}" does not match gridRef "${gridRef}" (expected "${expectedSquare}")`
+    );
+  }
+}
+if (mapGridCount === 0) {
+  addError('src/data/mapData.ts: expected at least one gridRef/gridSquare pair');
+}
+
+// 6d. Validate TIMELINE_EVIDENCE keys against TIMELINE and evidenceLinks.ts filenames against imageManifest.json
+const timelineKeySet = new Set();
+const timelineEntryRegex = /year:\s*'([^']+)'[\s\S]{0,200}?title:\s*'([^']+)'/g;
+let tlMatch;
+while ((tlMatch = timelineEntryRegex.exec(timelineContent)) !== null) {
+  timelineKeySet.add(`${tlMatch[1]}::${tlMatch[2]}`);
+}
+
+const timelineEvidenceBlock = evidenceLinksContent.match(
+  /export const TIMELINE_EVIDENCE[\s\S]*?=\s*\{([\s\S]*?)\n\};/
+);
+if (!timelineEvidenceBlock) {
+  addError('src/data/evidenceLinks.ts: could not locate TIMELINE_EVIDENCE');
+} else {
+  const keyRegex = /^\s*'([^']+::[^']+)'\s*:/gm;
+  let kMatch;
+  while ((kMatch = keyRegex.exec(timelineEvidenceBlock[1])) !== null) {
+    if (!timelineKeySet.has(kMatch[1])) {
+      addError(
+        `src/data/evidenceLinks.ts: TIMELINE_EVIDENCE key "${kMatch[1]}" does not match any entry in TIMELINE`
+      );
+    }
+  }
+}
+
 for (const [label, text] of [
   ...dataModules,
   ['docs/962_leek_road_dossier.md', dossierContent],
@@ -255,6 +379,28 @@ if (!fs.existsSync(ARCHIVAL_RECORDS_PATH)) {
     if (!/RESIDENT_SUMMARY\s*=/.test(overviewContent)) {
       addError('src/data/overviewData.ts: missing RESIDENT_SUMMARY export');
     }
+
+    // Dynamic resident span parity across overviewData.ts and dossier
+    const spanYears = [];
+    for (const r of verifiedResidents) {
+      const s = String(r.resident?.earliestAttested ?? '').match(/^(\d{4})\b/)?.[1];
+      const e = String(r.resident?.latestAttested ?? '').match(/^(\d{4})\b/)?.[1];
+      if (s) spanYears.push(Number(s));
+      if (e) spanYears.push(Number(e));
+    }
+    if (spanYears.length > 0) {
+      const expectedSpan = `${Math.min(...spanYears)}–${Math.max(...spanYears)}`;
+      if (!overviewContent.includes(expectedSpan)) {
+        addError(
+          `src/data/overviewData.ts: missing expected verified resident date span "${expectedSpan}"`
+        );
+      }
+      if (!dossierContent.includes(expectedSpan)) {
+        addError(
+          `docs/962_leek_road_dossier.md: missing expected verified resident date span "${expectedSpan}"`
+        );
+      }
+    }
   } catch (err) {
     addError(`src/data/archivalRecords.json: failed to parse JSON (${err.message})`);
   }
@@ -280,8 +426,9 @@ for (const [label, text] of [
   }
 }
 
-// 9. Parse SOURCES records for bare-homepage check and manifest URL parity
+// 9. Parse SOURCES records for bare-homepage check and manifest foreign-key parity
 const sourceMetaById = new Map();
+const sourceIdsByUrl = new Map();
 const sourceBlocks = sourcesContent.split(/\n  (?=[a-z0-9_]+:\s*\{)/);
 for (const block of sourceBlocks.slice(1)) {
   const idMatch = block.match(/^([a-z0-9_]+)\s*:/);
@@ -289,9 +436,16 @@ for (const block of sourceBlocks.slice(1)) {
   const id = idMatch[1];
   const urlMatch = block.match(/\burl\s*:\s*['"]([^'"]+)['"]/);
   const accessNoteMatch = block.match(/\baccessNote\s*:\s*['"]([^'"]+)['"]/);
+  const archiveRefMatch = block.match(/\barchiveRef\s*:\s*['"]([^'"]+)['"]/);
   const url = urlMatch ? urlMatch[1].trim() : null;
   const accessNote = accessNoteMatch ? accessNoteMatch[1].trim() : null;
-  sourceMetaById.set(id, { url, accessNote });
+  const archiveRef = archiveRefMatch ? archiveRefMatch[1].trim() : null;
+  sourceMetaById.set(id, { url, accessNote, archiveRef });
+  if (url) {
+    const existingIds = sourceIdsByUrl.get(url) ?? [];
+    existingIds.push(id);
+    sourceIdsByUrl.set(url, existingIds);
+  }
 
   if (url) {
     try {
@@ -308,44 +462,69 @@ for (const block of sourceBlocks.slice(1)) {
   }
 }
 
-// 10. URL parity between src/data/sources.ts and src/data/imageManifest.json for shared archival items
+// 10. Automatic sourceId foreign-key, URL, and archiveRef parity between imageManifest.json and sources.ts
+function normalizeArchiveRef(ref) {
+  return String(ref || '')
+    .toLowerCase()
+    .replace(/[^a-z0-9/]+/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function archiveRefsCompatible(manifestRef, sourceRef) {
+  const m = normalizeArchiveRef(manifestRef);
+  const s = normalizeArchiveRef(sourceRef);
+  if (!m || !s) return true;
+  if (m === s || s.includes(m) || m.includes(s)) return true;
+  // Compare significant alphanumeric tokens (e.g., reference codes like "96156552", "35675", "ir 132/6/128")
+  const mTokens = m.split(' ').filter((t) => /\d/.test(t) || t.length >= 4);
+  const sTokens = s.split(' ').filter((t) => /\d/.test(t) || t.length >= 4);
+  return mTokens.some((t) => sTokens.includes(t));
+}
+
 try {
   const manifestEntries = JSON.parse(manifestContent);
-  const manifestByFile = new Map(manifestEntries.map((entry) => [entry.file, entry]));
-  const sharedUrlPairs = [
-    ['tna_ir132_6_bucknall.png', 'tna_ir132_plan'],
-    ['potteries_1898_map_finney_gardens.png', 'thepotteries_hanley_bucknall'],
-    ['ia_1913_john_bull_16_trent_terrace.png', 'ia_john_bull_1913'],
-    ['ia_1914_john_bull_41_trent_terrace.png', 'ia_john_bull_1914'],
-    ['ia_1925_ceramic_society_38_trent_terrace.png', 'ia_ceramic_soc_v24'],
-    ['ia_1930_builder_trent_terrace_repairs.png', 'ia_builder_1930_trent_terrace'],
-    ['pasttrack_1942_bomb_damage_heath_house_lane.png', 'pasttrack_21244'],
-    ['pasttrack_1963_bucknall_station_35675.png', 'pasttrack_35675'],
-    ['bgs_geology_st1_6at.png', 'bgs_geology'],
-    ['coal_mine_entries_2026.png', 'coal_authority_2026'],
-    ['coal_shallow_workings_2026.png', 'coal_authority_2026'],
-    ['potteries_goodwin_foundry_casting.jpg', 'thepotteries_goodwin'],
-    ['tithe_1840s_finney_plots.png', 'tna_tithe_1845'],
-  ];
-  for (const [file, sourceId] of sharedUrlPairs) {
-    const manifestEntry = manifestByFile.get(file);
-    const sourceEntry = sourceMetaById.get(sourceId);
-    if (!manifestEntry) {
-      addError(`src/data/imageManifest.json: missing expected entry "${file}" for URL parity check`);
-      continue;
-    }
-    if (!sourceEntry?.url) {
-      addError(`src/data/sources.ts: missing expected URL on "${sourceId}" for URL parity check`);
-      continue;
-    }
-    if (manifestEntry.sourceUrl !== sourceEntry.url) {
+  const manifestFiles = new Set(manifestEntries.map((entry) => entry.file));
+
+  // Verify every image filename literal in src/data/evidenceLinks.ts exists in imageManifest.json
+  const evidenceFileRegex = /['"]([a-z0-9_.-]+\.(?:png|jpg))['"]/gi;
+  let evMatch;
+  while ((evMatch = evidenceFileRegex.exec(evidenceLinksContent)) !== null) {
+    if (!manifestFiles.has(evMatch[1])) {
       addError(
-        `URL parity mismatch: imageManifest.json (${file}) has "${manifestEntry.sourceUrl}" but sources.ts (${sourceId}) has "${sourceEntry.url}"`
+        `src/data/evidenceLinks.ts: referenced image "${evMatch[1]}" does not exist in src/data/imageManifest.json`
+      );
+    }
+  }
+
+  for (const entry of manifestEntries) {
+    if (entry.sourceId) {
+      if (!definedSourceIds.has(entry.sourceId)) {
+        addError(
+          `src/data/imageManifest.json (${entry.file}): unknown sourceId "${entry.sourceId}" not defined in src/data/sources.ts`
+        );
+        continue;
+      }
+      const sourceEntry = sourceMetaById.get(entry.sourceId);
+      if (sourceEntry?.url && entry.sourceUrl !== sourceEntry.url) {
+        addError(
+          `URL parity mismatch: imageManifest.json (${entry.file}) has "${entry.sourceUrl}" but sources.ts (${entry.sourceId}) has "${sourceEntry.url}"`
+        );
+      }
+      if (entry.archiveRef && sourceEntry?.archiveRef && !archiveRefsCompatible(entry.archiveRef, sourceEntry.archiveRef)) {
+        addError(
+          `archiveRef parity mismatch: imageManifest.json (${entry.file}) has "${entry.archiveRef}" but sources.ts (${entry.sourceId}) has "${sourceEntry.archiveRef}"`
+        );
+      }
+    } else if (entry.sourceUrl && sourceIdsByUrl.has(entry.sourceUrl)) {
+      const candidateIds = sourceIdsByUrl.get(entry.sourceUrl).join(', ');
+      addError(
+        `src/data/imageManifest.json (${entry.file}): shares sourceUrl "${entry.sourceUrl}" with sources.ts (${candidateIds}) but omits "sourceId"`
       );
     }
   }
 } catch (err) {
-  addError(`src/data/imageManifest.json: failed to parse JSON for URL parity check (${err.message})`);
+  addError(`src/data/imageManifest.json: failed to parse JSON for foreign-key parity check (${err.message})`);
 }
 
 // 11. Bidirectional Section 5 video URL parity between docs/962_leek_road_dossier.md and src/data/overviewData.ts
@@ -459,6 +638,50 @@ if (!navLineMatch) {
     if (!navLine.includes(requiredTab)) {
       addError(`DESIGN.md: sticky navigation bar description is missing active section "${requiredTab}"`);
     }
+  }
+}
+
+// 13. Map landmark / tour stop counts in README.md & DESIGN.md + verified TNA/SRO/SCA citations parity
+const coreLandmarkCount = (mapDataContent.match(/isCoreLandmark:\s*true/g) ?? []).length;
+const additionalLandmarkCount = (mapDataContent.match(/isCoreLandmark:\s*false/g) ?? []).length;
+const totalLandmarkCount = coreLandmarkCount + additionalLandmarkCount;
+const tourBlockMatch = mapDataContent.match(/export const GUIDED_TOUR_STOPS[\s\S]*?=\s*\[([\s\S]*?)\n\];/);
+const tourStopCount = tourBlockMatch ? (tourBlockMatch[1].match(/\bid:\s*'[^']+'/g) ?? []).length : 0;
+
+if (!readmeContent.includes(`${totalLandmarkCount} map landmarks`) && !readmeContent.includes(`${totalLandmarkCount} landmarks`)) {
+  addError(`README.md: missing expected map landmark total count (${totalLandmarkCount})`);
+}
+if (!readmeContent.includes(`${coreLandmarkCount} core`) || !readmeContent.includes(`${additionalLandmarkCount} geo-tagged`)) {
+  addError(
+    `README.md: missing expected map landmark breakdown (${coreLandmarkCount} core + ${additionalLandmarkCount} geo-tagged)`
+  );
+}
+if (!readmeContent.includes(`${tourStopCount}-stop`)) {
+  addError(`README.md: missing expected Guided Era Tour stop count (${tourStopCount}-stop)`);
+}
+if (!designContent.includes(`${totalLandmarkCount}`) || !designContent.includes(`${tourStopCount}-stop`)) {
+  addError(
+    `DESIGN.md: missing expected Interactive Historic Map (${totalLandmarkCount} landmarks) or Guided Era Tour (${tourStopCount}-stop) summary`
+  );
+}
+
+for (const requiredCitation of [
+  'SD4842/42/72',
+  'D4452/2/3/1/3',
+  'D4452/2/3/1/13',
+  'D4452/2/3/1/15',
+  'D4452/2/3/1/16',
+]) {
+  if (!dossierContent.includes(requiredCitation)) {
+    addError(`docs/962_leek_road_dossier.md: missing verified archival citation "${requiredCitation}"`);
+  }
+}
+if (!sourcesContent.includes('SD4842/42/72')) {
+  addError('src/data/sources.ts: missing verified archival citation "SD4842/42/72"');
+}
+for (const deedSuffix of ['/1/3', '/1/13', '/1/15', '/1/16']) {
+  if (!sourcesContent.includes(deedSuffix)) {
+    addError(`src/data/sources.ts: staffs_ro_d4452 archiveRef is missing verified deed suffix "${deedSuffix}"`);
   }
 }
 

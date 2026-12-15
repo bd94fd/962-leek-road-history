@@ -2,7 +2,7 @@ import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { escapeMarkdownAlt } from './sync-dossier-captions.mjs';
+import { escapeMarkdownAlt, extractSection4dSlideFiles } from './sync-dossier-captions.mjs';
 import { validateAgainstSchema } from './validate-records.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -13,10 +13,13 @@ const PUBLIC_IMAGES_DIR = path.join(ROOT, 'public', 'images');
 const OPTIMIZED_IMAGES_DIR = path.join(PUBLIC_IMAGES_DIR, 'optimized');
 const MANIFEST_PATH = path.join(ROOT, 'src', 'data', 'imageManifest.json');
 const MANIFEST_SCHEMA_PATH = path.join(ROOT, 'src', 'data', 'imageManifest.schema.json');
+const COMMONS_SOURCES_PATH = path.join(ROOT, 'src', 'data', 'commonsSources.json');
 const VARIANTS_PATH = path.join(ROOT, 'src', 'data', 'imageVariants.json');
 const HERO_VARIANT_PATH = path.join(ROOT, 'src', 'data', 'heroVariant.json');
 const OVERVIEW_DATA_PATH = path.join(ROOT, 'src', 'data', 'overviewData.ts');
 const OVERVIEW_EVIDENCE_PATH = path.join(ROOT, 'src', 'data', 'overviewEvidence.ts');
+const EVIDENCE_LINKS_PATH = path.join(ROOT, 'src', 'data', 'evidenceLinks.ts');
+const COMPONENTS_DIR = path.join(ROOT, 'src', 'components');
 const INDEX_HTML_PATH = path.join(ROOT, 'index.html');
 const APP_PATH = path.join(ROOT, 'src', 'App.tsx');
 const DOSSIER_PATH = path.join(ROOT, 'docs', '962_leek_road_dossier.md');
@@ -33,7 +36,31 @@ const VALID_CATEGORIES = new Set([
   'Archive Records',
   'Geology & Mining',
 ]);
-const REQUIRED_PROVENANCE_FIELDS = ['caption', 'alt', 'category', 'source', 'date', 'license'];
+const REQUIRED_PROVENANCE_FIELDS = [
+  'caption',
+  'alt',
+  'category',
+  'source',
+  'date',
+  'creator',
+  'license',
+];
+const CANONICAL_LICENSE_URLS = new Map([
+  ['CC BY-SA 2.0', 'https://creativecommons.org/licenses/by-sa/2.0/'],
+  ['CC BY-SA 4.0', 'https://creativecommons.org/licenses/by-sa/4.0/'],
+  [
+    'Open Government Licence v1.0',
+    'https://www.nationalarchives.gov.uk/doc/open-government-licence/version/1/',
+  ],
+  [
+    'Open Government Licence v3.0',
+    'https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/',
+  ],
+  ['ODbL 1.0 / CC BY-SA 2.0', 'https://www.openstreetmap.org/copyright'],
+  ['No restrictions', 'https://www.flickr.com/commons/usage/'],
+]);
+const UK_ARCHIVAL_DATE_REGEX =
+  /^(?:(?:[1-9]|[12][0-9]|3[01]) (?:January|February|March|April|May|June|July|August|September|October|November|December) (?:1[6-9][0-9]{2}|20[0-9]{2})|(?:January|February|March|April|May|June|July|August|September|October|November|December) (?:1[6-9][0-9]{2}|20[0-9]{2})|(?:1[6-9][0-9]{2}|20[0-9]{2})(?:–(?:1[6-9][0-9]{2}|20[0-9]{2}))?|c\.(?:1[6-9][0-9]{2}|20[0-9]{2})s?)$/;
 const MIN_ALT_LENGTH = 40;
 
 const errors = [];
@@ -196,7 +223,68 @@ manifestEntries.forEach((entry, index) => {
 
   validateOptionalHttpsUrl(entry.sourceUrl, 'sourceUrl', `${ctx} (${file || 'unknown'})`);
   validateOptionalHttpsUrl(entry.licenseUrl, 'licenseUrl', `${ctx} (${file || 'unknown'})`);
+
+  const expectedLicenseUrl =
+    typeof entry.license === 'string' ? CANONICAL_LICENSE_URLS.get(entry.license.trim()) : undefined;
+  if (expectedLicenseUrl && entry.licenseUrl !== expectedLicenseUrl) {
+    addError(
+      `${ctx} (${file || 'unknown'}): license "${entry.license}" must use canonical licenseUrl "${expectedLicenseUrl}" (got "${entry.licenseUrl ?? 'undefined'}")`
+    );
+  }
 });
+
+// 2a. Validate src/data/commonsSources.json parity with commons_* manifest files
+if (!fs.existsSync(COMMONS_SOURCES_PATH)) {
+  addError('Missing catalog file: src/data/commonsSources.json');
+} else {
+  try {
+    const commonsCatalog = JSON.parse(fs.readFileSync(COMMONS_SOURCES_PATH, 'utf8'));
+    if (!Array.isArray(commonsCatalog)) {
+      addError('src/data/commonsSources.json must be a JSON array');
+    } else {
+      const catalogFiles = new Set();
+      commonsCatalog.forEach((entry, idx) => {
+        const ctx = `src/data/commonsSources.json[${idx}]`;
+        const file = typeof entry?.file === 'string' ? entry.file.trim() : '';
+        if (!file) {
+          addError(`${ctx}: missing or empty "file"`);
+          return;
+        }
+        if (catalogFiles.has(file)) {
+          addError(`${ctx}: duplicate catalog entry "${file}"`);
+        }
+        catalogFiles.add(file);
+        if (!manifestFiles.has(file)) {
+          addError(`${ctx}: catalog file "${file}" is missing from src/data/imageManifest.json`);
+        }
+        if (typeof entry.dateFallback !== 'string' || !UK_ARCHIVAL_DATE_REGEX.test(entry.dateFallback.trim())) {
+          addError(
+            `${ctx} (${file}): dateFallback "${entry.dateFallback}" must match UkArchivalDate format`
+          );
+        }
+        const expectedLicUrl =
+          typeof entry.licenseFallback === 'string'
+            ? CANONICAL_LICENSE_URLS.get(entry.licenseFallback.trim())
+            : undefined;
+        if (expectedLicUrl && entry.licenseUrlFallback !== expectedLicUrl) {
+          addError(
+            `${ctx} (${file}): licenseFallback "${entry.licenseFallback}" must use canonical licenseUrlFallback "${expectedLicUrl}" (got "${entry.licenseUrlFallback ?? 'undefined'}")`
+          );
+        }
+      });
+
+      for (const file of manifestFiles) {
+        if (file.startsWith('commons_') && !catalogFiles.has(file)) {
+          addError(
+            `src/data/commonsSources.json: missing catalog entry for commons manifest file "${file}"`
+          );
+        }
+      }
+    }
+  } catch (err) {
+    addError(`Failed to read/parse src/data/commonsSources.json: ${err.message}`);
+  }
+}
 
 // Check for orphaned files on disk not in manifest
 for (const file of diskFiles) {
@@ -330,7 +418,7 @@ if (fs.existsSync(OVERVIEW_DATA_PATH)) {
   }
   if (/from\s+['"]\.\/imageManifest\.json['"]/.test(overviewContent)) {
     addError(
-      'src/data/overviewData.ts: must not statically import ./imageManifest.json (keep Overview entry chunk decoupled from the 77-image manifest)'
+      'src/data/overviewData.ts: must not statically import ./imageManifest.json (keep Overview entry chunk decoupled from the image manifest)'
     );
   }
 
@@ -344,7 +432,19 @@ if (fs.existsSync(OVERVIEW_DATA_PATH)) {
     addError('src/data/overviewData.ts: missing HERO_GALLERY_ITEM export');
   } else {
     const heroBlock = heroBlockMatch[1];
-    for (const field of ['file', 'caption', 'alt', 'category', 'source', 'archiveRef', 'date', 'license', 'sourceUrl']) {
+    for (const field of [
+      'file',
+      'caption',
+      'alt',
+      'category',
+      'source',
+      'sourceId',
+      'archiveRef',
+      'date',
+      'creator',
+      'license',
+      'sourceUrl',
+    ]) {
       const expected = canonicalHero[field];
       if (expected !== undefined && !heroBlock.includes(expected)) {
         addError(
@@ -427,14 +527,65 @@ if (!fs.existsSync(DOSSIER_PATH)) {
       addError(`Image public/images/${file} is not referenced in docs/962_leek_road_dossier.md`);
     }
   }
+
+  // Verify dossier total image count & Section 4D numbered credits parity
+  const dossierCountMatch = dossierContent.match(/\*\*(\d+)\s+verified images total\*\*/i);
+  if (!dossierCountMatch) {
+    addError('docs/962_leek_road_dossier.md: missing "**N verified images total**" count in Section 4D');
+  } else if (Number(dossierCountMatch[1]) !== manifestFiles.size) {
+    addError(
+      `docs/962_leek_road_dossier.md: Section 4D image count (${dossierCountMatch[1]}) does not match imageManifest.json (${manifestFiles.size}) — run "npm run sync:dossier"`
+    );
+  }
+
+  const creditsBlockMatch = dossierContent.match(
+    /<!-- sync:section-4d-credits:start -->([\s\S]*?)<!-- sync:section-4d-credits:end -->/
+  );
+  const section4dSlides = extractSection4dSlideFiles(dossierContent);
+  if (!creditsBlockMatch) {
+    addError('docs/962_leek_road_dossier.md: missing sync:section-4d-credits markers in Section 4D');
+  } else {
+    const creditEntries = creditsBlockMatch[1]
+      .split(/\r?\n/)
+      .map((l) => l.trim())
+      .filter((l) => /^\d+\.\s+/.test(l));
+    if (creditEntries.length !== section4dSlides.length) {
+      addError(
+        `docs/962_leek_road_dossier.md: Section 4D has ${creditEntries.length} numbered credit(s) for ${section4dSlides.length} carousel slide(s) — run "npm run sync:dossier"`
+      );
+    }
+  }
 }
 
-// 4. Validate static image references in src/App.tsx and src/data/overviewData.ts
+// 4. Validate static image references in src/App.tsx, src/data/overviewData.ts, src/data/evidenceLinks.ts, and non-test src/components/
+function collectNonTestComponentFiles(dir, prefix = 'src/components') {
+  if (!fs.existsSync(dir)) return [];
+  const results = [];
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const full = path.join(dir, entry.name);
+    const label = `${prefix}/${entry.name}`;
+    if (entry.isDirectory()) {
+      results.push(...collectNonTestComponentFiles(full, label));
+    } else if (
+      entry.isFile() &&
+      /\.(?:ts|tsx)$/.test(entry.name) &&
+      !/\.(?:test|spec)\.(?:ts|tsx)$/.test(entry.name)
+    ) {
+      results.push([label, full]);
+    }
+  }
+  return results;
+}
+
 const appReferencedFiles = new Set();
-for (const [label, filePath] of [
+const staticScanTargets = [
   ['src/App.tsx', APP_PATH],
   ['src/data/overviewData.ts', OVERVIEW_DATA_PATH],
-]) {
+  ['src/data/evidenceLinks.ts', EVIDENCE_LINKS_PATH],
+  ...collectNonTestComponentFiles(COMPONENTS_DIR),
+];
+
+for (const [label, filePath] of staticScanTargets) {
   if (!fs.existsSync(filePath)) {
     addError(`Missing application file: ${label}`);
     continue;
@@ -443,6 +594,7 @@ for (const [label, filePath] of [
   const lines = content.split(/\r?\n/);
   const staticImgPathRegex = /['"`]\/images\/([^'"`${}]+)['"`]/g;
   const filePropRegex = /(?:\bfile\s*:\s*|\bHERO_FILE\s*=\s*)['"]([^'"]+\.(?:png|jpg))['"]/gi;
+  const evidenceFileLiteralRegex = /['"]([a-z0-9_.-]+\.(?:png|jpg))['"]/gi;
 
   lines.forEach((line, idx) => {
     const lineNum = idx + 1;
@@ -466,6 +618,18 @@ for (const [label, filePath] of [
       }
       if (!manifestFiles.has(filename)) {
         addError(`${label}:${lineNum}: referenced file "${filename}" is missing from src/data/imageManifest.json`);
+      }
+    }
+    if (label === 'src/data/evidenceLinks.ts') {
+      while ((match = evidenceFileLiteralRegex.exec(line)) !== null) {
+        const filename = match[1].trim();
+        appReferencedFiles.add(filename);
+        if (!diskFiles.has(filename)) {
+          addError(`${label}:${lineNum}: referenced evidence file "${filename}" does not exist in public/images/`);
+        }
+        if (!manifestFiles.has(filename)) {
+          addError(`${label}:${lineNum}: referenced evidence file "${filename}" is missing from src/data/imageManifest.json`);
+        }
       }
     }
   });

@@ -52,6 +52,10 @@ jobs:
         if: steps.hf-check.outputs.configured == 'true'
         run: npm ci
 
+      - name: Run verification suite
+        if: steps.hf-check.outputs.configured == 'true'
+        run: npm run verify
+
       - name: Export open structured dataset
         if: steps.hf-check.outputs.configured == 'true'
         run: npm run export:hf-dataset
@@ -73,7 +77,7 @@ jobs:
             echo "$FORBIDDEN"
             exit 1
           fi
-          for required in terrace_ledger.jsonl timeline.jsonl residents.jsonl sources.jsonl landmarks.jsonl README.md; do
+          for required in terrace_ledger.jsonl timeline.jsonl residents.jsonl sources.jsonl landmarks.jsonl prices.jsonl guided_tour.jsonl image_manifest.jsonl README.md; do
             if [ ! -s "dist/hf-dataset/$required" ]; then
               echo "::error::Expected exported file missing or empty: dist/hf-dataset/$required"
               exit 1
@@ -133,5 +137,5 @@ jobs:
             echo ""
             echo "- **Dataset:** [Bd94/962-leek-road-history-archive](https://huggingface.co/datasets/Bd94/962-leek-road-history-archive)"
             echo "- **Source commit:** \`${SHORT_SHA}\`"
-            echo "- **Files:** \`terrace_ledger.jsonl\`, \`timeline.jsonl\`, \`residents.jsonl\`, \`sources.jsonl\`, \`landmarks.jsonl\`, \`README.md\` (no image binaries)"
+            echo "- **Files:** \`terrace_ledger.jsonl\`, \`timeline.jsonl\`, \`residents.jsonl\`, \`sources.jsonl\`, \`landmarks.jsonl\`, \`prices.jsonl\`, \`guided_tour.jsonl\`, \`image_manifest.jsonl\`, \`README.md\` (no image binaries)"
           } >> "$GITHUB_STEP_SUMMARY"

@@ -88,7 +88,7 @@ export const CORRIDOR_CENTER = {
   lon: -2.15276,
   zoom: 16,
   gridRef: 'SJ 898 477',
-  gridSquare: 'SJ9047',
+  gridSquare: 'SJ8947',
   postcode: 'ST1 6AT',
 } as const;
 
@@ -768,7 +768,7 @@ export const MAP_LANDMARKS: readonly MapLandmark[] = [
   },
   {
     id: 'across-trent-valley-ridge',
-    title: 'Across the Trent Valley towards Bucknall Ridge (2017)',
+    title: 'Across the Trent Valley towards Bucknall Ridge (2015)',
     shortTitle: 'Trent Valley Panorama',
     category: 'Historic Photo',
     isCoreLandmark: false,
@@ -776,9 +776,9 @@ export const MAP_LANDMARKS: readonly MapLandmark[] = [
     lon: -2.15175,
     gridRef: 'SJ 899 482',
     gridSquare: 'SJ8948',
-    era: '2017 (Geograph 5579837)',
+    era: '31 July 2015 (Geograph 5579837)',
     summary:
-      'Wide 2017 panorama looking across the green Trent Valley floor towards the Bucknall and Abbey Hulton urban ridge (Geograph 5579837).',
+      'Wide 31 July 2015 panorama looking across the green Trent Valley floor towards the Bucknall and Abbey Hulton urban ridge (Geograph 5579837).',
     imageFile: 'commons_2017_across_trent_valley_5579837.jpg',
     sourceIds: ['bgs_geology', 'ea_flood_warning'],
   },

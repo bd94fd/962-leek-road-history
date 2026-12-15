@@ -3,11 +3,14 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
-import archivalRecordsJson from './archivalRecords.json';
+import { ARCHIVAL_DATASET, deriveResidents } from './deriveHistory';
+import imageManifestJson from './imageManifest.json';
+import { GUIDED_TOUR_STOPS, MAP_LANDMARKS } from './mapData';
+import { SOLD_PRICES_962, TERRACE_SALES } from './pricesData';
 import { TIMELINE } from './timelineData';
 
 describe('Hugging Face open dataset export (offline)', () => {
-  it('exports valid JSONL splits and Dataset Card YAML frontmatter without private image binaries', () => {
+  it('exports all 8 JSONL splits and Dataset Card YAML frontmatter without private image binaries', () => {
     const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'leek962-hf-export-'));
     try {
       const scriptPath = path.resolve(process.cwd(), 'scripts', 'export-hf-dataset.mjs');
@@ -22,6 +25,9 @@ describe('Hugging Face open dataset export (offline)', () => {
         'residents.jsonl',
         'sources.jsonl',
         'landmarks.jsonl',
+        'prices.jsonl',
+        'guided_tour.jsonl',
+        'image_manifest.jsonl',
         'README.md',
       ];
       const producedFiles = fs.readdirSync(tmpDir);
@@ -32,40 +38,63 @@ describe('Hugging Face open dataset export (offline)', () => {
         expect(file).not.toMatch(/\.(png|jpg|jpeg|webp)$/i);
       }
 
-      // Validate every JSONL file parses cleanly line-by-line and has expected counts
-      const counts: Record<string, number> = {};
+      // Validate every JSONL file parses cleanly line-by-line and collect parsed rows
+      const rowsByFile: Record<string, Record<string, unknown>[]> = {};
       for (const jsonlFile of expectedFiles.filter((f) => f.endsWith('.jsonl'))) {
         const raw = fs.readFileSync(path.join(tmpDir, jsonlFile), 'utf8').trim();
         const lines = raw.split('\n');
         expect(lines.length).toBeGreaterThan(0);
-        counts[jsonlFile] = lines.length;
-        for (const line of lines) {
-          const parsed = JSON.parse(line);
+        rowsByFile[jsonlFile] = lines.map((line) => {
+          const parsed = JSON.parse(line) as Record<string, unknown>;
           expect(typeof parsed).toBe('object');
           expect(parsed).not.toBeNull();
-        }
+          return parsed;
+        });
       }
 
-      const expectedResidentCount = archivalRecordsJson.transcriptions.filter(
-        (rec) => rec.recordType === 'resident_attestation'
-      ).length;
+      const verifiedResidents = deriveResidents(ARCHIVAL_DATASET);
+      expect(rowsByFile['terrace_ledger.jsonl']).toHaveLength(41);
+      expect(rowsByFile['timeline.jsonl']).toHaveLength(TIMELINE.length);
+      expect(rowsByFile['residents.jsonl']).toHaveLength(verifiedResidents.length);
+      expect(rowsByFile['sources.jsonl'].length).toBeGreaterThanOrEqual(100);
+      expect(rowsByFile['landmarks.jsonl']).toHaveLength(MAP_LANDMARKS.length);
+      expect(rowsByFile['prices.jsonl']).toHaveLength(
+        SOLD_PRICES_962.length + TERRACE_SALES.length
+      );
+      expect(rowsByFile['guided_tour.jsonl']).toHaveLength(GUIDED_TOUR_STOPS.length);
+      expect(rowsByFile['image_manifest.jsonl']).toHaveLength(imageManifestJson.length);
 
-      expect(counts['terrace_ledger.jsonl']).toBe(41);
-      expect(counts['timeline.jsonl']).toBe(TIMELINE.length);
-      expect(counts['timeline.jsonl']).toBeGreaterThanOrEqual(22);
-      expect(counts['residents.jsonl']).toBe(expectedResidentCount);
-      expect(counts['residents.jsonl']).toBeGreaterThanOrEqual(7);
-      expect(counts['sources.jsonl']).toBeGreaterThanOrEqual(100);
-      expect(counts['landmarks.jsonl']).toBeGreaterThanOrEqual(6);
+      // Residents split must have non-null dates, earliest_attested, latest_attested matching deriveResidents()
+      for (const row of rowsByFile['residents.jsonl']) {
+        expect(typeof row.dates).toBe('string');
+        expect(String(row.dates).length).toBeGreaterThan(0);
+        expect(typeof row.earliest_attested).toBe('string');
+        expect(typeof row.latest_attested).toBe('string');
+        expect(row.transcription_status).toBe('verified');
+        expect(row.evidence_confidence).toBe('verified');
+      }
 
-      // Validate Dataset Card YAML frontmatter & required keys
+      // Prices split includes both 962_leek_road and terrace_comparable scopes
+      const scopes = new Set(rowsByFile['prices.jsonl'].map((r) => r.scope));
+      expect(scopes).toEqual(new Set(['962_leek_road', 'terrace_comparable']));
+
+      // Image manifest split includes required non-binary creator metadata
+      for (const row of rowsByFile['image_manifest.jsonl']) {
+        expect(typeof row.creator).toBe('string');
+        expect(String(row.creator).length).toBeGreaterThan(0);
+      }
+
+      // Validate Dataset Card YAML frontmatter, dynamic resident span (1911–1960), and all 8 splits
       const readme = fs.readFileSync(path.join(tmpDir, 'README.md'), 'utf8');
       expect(readme.startsWith('---\n')).toBe(true);
       expect(readme).toContain('configs:');
       expect(readme).toContain('data_files:');
       expect(readme).toContain('license: cc-by-4.0');
-      expect(readme).toContain('terrace_ledger.jsonl');
-      expect(readme).toContain('landmarks.jsonl');
+      expect(readme).toContain('1911–1960');
+      expect(readme).not.toContain('1911–1946');
+      for (const splitFile of expectedFiles.filter((f) => f.endsWith('.jsonl'))) {
+        expect(readme).toContain(splitFile);
+      }
       expect(readme).toContain('huggingface-cli upload');
     } finally {
       fs.rmSync(tmpDir, { recursive: true, force: true });

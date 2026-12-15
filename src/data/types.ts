@@ -108,9 +108,10 @@ export interface GalleryItem {
   category: GalleryCategory;
   source: string;
   date: string;
+  creator: string;
   license: ImageLicense;
   archiveRef?: string;
-  creator?: string;
+  sourceId?: SourceId;
   licenseUrl?: string;
   sourceUrl?: string;
   variant?: ImageVariant;

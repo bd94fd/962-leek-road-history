@@ -386,4 +386,22 @@ describe('Schema-validated archival transcription dataset & deriveHistory', () =
     expect(remainingUnproven).toHaveLength(39);
     expect(remainingUnproven.every((b) => b.numberingBridge.status === 'unproven')).toBe(true);
   });
+
+  it('rejects prose in latestAttested and mismatched resident ID year suffixes', () => {
+    const proseDataset = cloneDataset();
+    const leese = proseDataset.transcriptions.find((r) => r.id === 'res-no24-leese-1918');
+    expect(leese?.resident).toBeDefined();
+    leese!.resident!.latestAttested = '1918 (killed in action)';
+    const proseResult = runValidatorCli(proseDataset);
+    expect(proseResult.status).not.toBe(0);
+    expect(proseResult.output).toMatch(/latestAttested|pattern/i);
+
+    const suffixDataset = cloneDataset();
+    const timmis = suffixDataset.transcriptions.find((r) => r.id === 'res-no61-timmis-1911-1960');
+    expect(timmis).toBeDefined();
+    timmis!.id = 'res-no61-timmis-1911-1946';
+    const suffixResult = runValidatorCli(suffixDataset);
+    expect(suffixResult.status).not.toBe(0);
+    expect(suffixResult.output).toMatch(/year-suffix/i);
+  });
 });

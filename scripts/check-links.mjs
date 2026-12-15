@@ -71,16 +71,205 @@ export function buildUniqueLinksMap(links) {
   return uniqueByUrl;
 }
 
+export function findUnusedAllowlistDomains(externalLinks, allowlistDomains) {
+  const hostnames = new Set(externalLinks.map((item) => String(item.hostname ?? '').toLowerCase()));
+  return allowlistDomains.filter((entry) => {
+    for (const host of hostnames) {
+      if (host === entry.domain || host.endsWith(`.${entry.domain}`)) {
+        return false;
+      }
+    }
+    return true;
+  });
+}
+
+export function slugifyGithubHeading(headingText) {
+  const plain = String(headingText)
+    .replace(/!\[([^\]]*)\]\([^)]*\)/g, '$1')
+    .replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')
+    .replace(/[`*_~]/g, '')
+    .replace(/<[^>]+>/g, '')
+    .trim()
+    .toLowerCase();
+
+  return plain
+    .replace(/[^\p{L}\p{N}\s-]/gu, '')
+    .replace(/ /g, '-');
+}
+
+export function extractMarkdownHeadings(markdownContent) {
+  const slugs = new Set();
+  const seenCounts = new Map();
+  const lines = String(markdownContent).split(/\r?\n/);
+  let inFence = false;
+  let fenceChar = '';
+  let fenceLen = 0;
+
+  for (const line of lines) {
+    const fenceMatch = line.match(/^\s*(`{3,}|~{3,})/);
+    if (fenceMatch) {
+      const marker = fenceMatch[1];
+      if (!inFence) {
+        inFence = true;
+        fenceChar = marker[0];
+        fenceLen = marker.length;
+      } else if (marker[0] === fenceChar && marker.length >= fenceLen) {
+        inFence = false;
+      }
+      continue;
+    }
+    if (inFence) continue;
+
+    const headingMatch = line.match(/^#{1,6}\s+(.+?)\s*#*$/);
+    if (!headingMatch) continue;
+    const baseSlug = slugifyGithubHeading(headingMatch[1]);
+    if (!baseSlug) continue;
+    const prevCount = seenCounts.get(baseSlug) ?? 0;
+    seenCounts.set(baseSlug, prevCount + 1);
+    const finalSlug = prevCount === 0 ? baseSlug : `${baseSlug}-${prevCount}`;
+    slugs.add(finalSlug);
+  }
+  return slugs;
+}
+
+export function scanMarkdownDocument({
+  filePath,
+  label,
+  validateExternalUrl,
+  addError,
+}) {
+  if (!fs.existsSync(filePath)) {
+    addError(`Missing ${label}`);
+    return 0;
+  }
+
+  const content = fs.readFileSync(filePath, 'utf8');
+  const ownHeadings = extractMarkdownHeadings(content);
+  const headingCache = new Map([[path.resolve(filePath), ownHeadings]]);
+  const lines = content.split(/\r?\n/);
+  let urlCount = 0;
+  let inFence = false;
+  let fenceChar = '';
+  let fenceLen = 0;
+
+  lines.forEach((line, idx) => {
+    const fenceMatch = line.match(/^\s*(`{3,}|~{3,})/);
+    if (fenceMatch) {
+      const marker = fenceMatch[1];
+      if (!inFence) {
+        inFence = true;
+        fenceChar = marker[0];
+        fenceLen = marker.length;
+      } else if (marker[0] === fenceChar && marker.length >= fenceLen) {
+        inFence = false;
+      }
+      return;
+    }
+    if (inFence) return;
+
+    const lineNum = idx + 1;
+    const loc = `${label}:${lineNum}`;
+
+    // Match markdown links [text](dest), supporting balanced parentheses inside URLs
+    const mdLinkRegex = /(?<!!)\[([^\]]*)\]\(((?:[^()\\]|\\.|(?:\([^()]*\)))*)\)/g;
+    let match;
+    while ((match = mdLinkRegex.exec(line)) !== null) {
+      const linkLabel = match[1].trim();
+      const dest = match[2].trim();
+
+      if (!linkLabel) {
+        addError(`${loc}: markdown link has empty label for destination "${dest}"`);
+      }
+      if (!dest) {
+        addError(`${loc}: markdown link "[${linkLabel}]()" has empty destination`);
+        continue;
+      }
+
+      if (/^(?:mailto|tel):/i.test(dest)) {
+        continue;
+      }
+
+      if (dest.startsWith('#')) {
+        const anchor = decodeURIComponent(dest.slice(1)).toLowerCase();
+        if (!ownHeadings.has(anchor)) {
+          addError(`${loc}: broken internal heading anchor "${dest}"`);
+        }
+        continue;
+      }
+
+      if (/^https?:\/\//i.test(dest) || dest.startsWith('//')) {
+        urlCount += 1;
+        validateExternalUrl(dest, loc);
+        continue;
+      }
+
+      // Local relative path (optionally with #anchor)
+      const [rawTarget, rawFragment] = dest.split('#');
+      const targetWithoutQuery = rawTarget.split('?')[0];
+      const resolvedPath = path.resolve(path.dirname(filePath), decodeURIComponent(targetWithoutQuery));
+      if (!fs.existsSync(resolvedPath)) {
+        addError(`${loc}: broken relative link "${dest}" (resolved to ${resolvedPath})`);
+        continue;
+      }
+      if (rawFragment && resolvedPath.toLowerCase().endsWith('.md')) {
+        let targetHeadings = headingCache.get(resolvedPath);
+        if (!targetHeadings) {
+          targetHeadings = extractMarkdownHeadings(fs.readFileSync(resolvedPath, 'utf8'));
+          headingCache.set(resolvedPath, targetHeadings);
+        }
+        const anchor = decodeURIComponent(rawFragment).toLowerCase();
+        if (!targetHeadings.has(anchor)) {
+          addError(`${loc}: broken cross-document anchor "${dest}"`);
+        }
+      }
+    }
+
+    const withoutMdLinks = line.replace(/!?\[[^\]]*\]\(((?:[^()\\]|\\.|(?:\([^()]*\)))*)\)/g, '');
+    const bareUrlRegex = /\bhttps?:\/\/[^\s)>"'`]+/gi;
+    while ((match = bareUrlRegex.exec(withoutMdLinks)) !== null) {
+      urlCount += 1;
+      validateExternalUrl(match[0], loc);
+    }
+  });
+
+  return urlCount;
+}
+
+function collectNonTestTsFiles(dir, prefix) {
+  if (!fs.existsSync(dir)) return [];
+  const results = [];
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const full = path.join(dir, entry.name);
+    const label = `${prefix}/${entry.name}`;
+    if (entry.isDirectory()) {
+      results.push(...collectNonTestTsFiles(full, label));
+    } else if (
+      entry.isFile() &&
+      /\.(?:ts|tsx)$/.test(entry.name) &&
+      !/\.(?:test|spec)\.(?:ts|tsx)$/.test(entry.name)
+    ) {
+      results.push([label, full]);
+    }
+  }
+  return results;
+}
+
 /**
  * Extracts and validates all external URLs from repository sources.
  */
 export function collectRepoExternalLinks(rootDir = ROOT) {
   const dossierPath = path.join(rootDir, 'docs', '962_leek_road_dossier.md');
+  const readmePath = path.join(rootDir, 'README.md');
+  const designPath = path.join(rootDir, 'DESIGN.md');
   const overviewDataPath = path.join(rootDir, 'src', 'data', 'overviewData.ts');
+  const overviewSourcesPath = path.join(rootDir, 'src', 'data', 'overviewSources.ts');
+  const mapDataPath = path.join(rootDir, 'src', 'data', 'mapData.ts');
   const sourcesPath = path.join(rootDir, 'src', 'data', 'sources.ts');
   const manifestPath = path.join(rootDir, 'src', 'data', 'imageManifest.json');
+  const commonsSourcesPath = path.join(rootDir, 'src', 'data', 'commonsSources.json');
   const archivalRecordsPath = path.join(rootDir, 'src', 'data', 'archivalRecords.json');
   const appPath = path.join(rootDir, 'src', 'App.tsx');
+  const componentsDir = path.join(rootDir, 'src', 'components');
   const indexHtmlPath = path.join(rootDir, 'index.html');
 
   const errors = [];
@@ -91,7 +280,7 @@ export function collectRepoExternalLinks(rootDir = ROOT) {
     errors.push(message);
   }
 
-  function validateExternalUrl(rawUrl, location) {
+  function validateExternalUrl(rawUrl, location, options = {}) {
     const trimmed = rawUrl.trim();
     if (!trimmed) {
       addError(`${location}: empty URL`);
@@ -101,9 +290,17 @@ export function collectRepoExternalLinks(rootDir = ROOT) {
       addError(`${location}: URL contains whitespace: "${trimmed}"`);
       return;
     }
+    const normalizedForParse = options.normalizeTemplate
+      ? trimmed
+          .replace(/\{z\}/g, '15')
+          .replace(/\{x\}/g, '16188')
+          .replace(/\{y\}/g, '10670')
+          .replace(/\{s\}/g, 'a')
+          .replace(/\$\{[^}]+\}/g, 'placeholder')
+      : trimmed;
     let parsed;
     try {
-      parsed = new URL(trimmed);
+      parsed = new URL(normalizedForParse);
     } catch {
       addError(`${location}: malformed URL "${trimmed}"`);
       return;
@@ -123,54 +320,39 @@ export function collectRepoExternalLinks(rootDir = ROOT) {
         return;
       }
     }
-    externalLinks.push({ url: trimmed, hostname, location });
+    const skipLive =
+      Boolean(options.skipLive) ||
+      /\{[zxy]\}|\$\{/.test(trimmed) ||
+      /\/WMSServer\/?$/i.test(parsed.pathname);
+    externalLinks.push({ url: trimmed, hostname, location, skipLive });
   }
 
-  // 1. Parse docs/962_leek_road_dossier.md
-  let dossierUrlCount = 0;
-  if (!fs.existsSync(dossierPath)) {
-    addError('Missing docs/962_leek_road_dossier.md');
-  } else {
-    const content = fs.readFileSync(dossierPath, 'utf8');
-    const lines = content.split(/\r?\n/);
-
-    lines.forEach((line, idx) => {
-      const lineNum = idx + 1;
-      const loc = `docs/962_leek_road_dossier.md:${lineNum}`;
-
-      // Match markdown links [text](dest), supporting balanced parentheses inside URLs
-      const mdLinkRegex = /(?<!!)\[([^\]]*)\]\(((?:[^()\\]|\\.|(?:\([^()]*\)))*)\)/g;
-      let match;
-      while ((match = mdLinkRegex.exec(line)) !== null) {
-        const label = match[1].trim();
-        const dest = match[2].trim();
-
-        if (!label) {
-          addError(`${loc}: markdown link has empty label for destination "${dest}"`);
-        }
-        if (!dest) {
-          addError(`${loc}: markdown link "[${label}]()" has empty destination`);
-          continue;
-        }
-
-        if (dest.startsWith('#') || dest.startsWith('./') || dest.startsWith('../') || dest.startsWith('/')) {
-          continue;
-        }
-
-        dossierUrlCount += 1;
-        validateExternalUrl(dest, loc);
-      }
-
-      const withoutMdLinks = line.replace(/!?\[[^\]]*\]\([^)]*\)/g, '');
-      const bareUrlRegex = /\bhttps?:\/\/[^\s)>"'`]+/gi;
-      while ((match = bareUrlRegex.exec(withoutMdLinks)) !== null) {
-        dossierUrlCount += 1;
-        validateExternalUrl(match[0], loc);
-      }
+  // 1. Parse docs/962_leek_road_dossier.md, README.md, and DESIGN.md
+  const dossierUrlCount = scanMarkdownDocument({
+    filePath: dossierPath,
+    label: 'docs/962_leek_road_dossier.md',
+    validateExternalUrl,
+    addError,
+  });
+  let docsUrlCount = 0;
+  if (fs.existsSync(readmePath)) {
+    docsUrlCount += scanMarkdownDocument({
+      filePath: readmePath,
+      label: 'README.md',
+      validateExternalUrl,
+      addError,
+    });
+  }
+  if (fs.existsSync(designPath)) {
+    docsUrlCount += scanMarkdownDocument({
+      filePath: designPath,
+      label: 'DESIGN.md',
+      validateExternalUrl,
+      addError,
     });
   }
 
-  // 2. Parse src/data/overviewData.ts (VIDEOS) and src/data/archivalRecords.json
+  // 2. Parse src/data/overviewData.ts (VIDEOS + all literal URLs) and src/data/archivalRecords.json
   let videoUrlCount = 0;
   let checklistRefCount = 0;
   if (!fs.existsSync(overviewDataPath)) {
@@ -178,6 +360,7 @@ export function collectRepoExternalLinks(rootDir = ROOT) {
   } else {
     const content = fs.readFileSync(overviewDataPath, 'utf8');
     const videosMatch = content.match(/export const VIDEOS:\s*VideoLink\[\]\s*=\s*\[([\s\S]*?)\];/);
+    const seenVideoUrls = new Set();
     if (!videosMatch) {
       addError('src/data/overviewData.ts: could not locate VIDEOS array');
     } else {
@@ -186,12 +369,54 @@ export function collectRepoExternalLinks(rootDir = ROOT) {
       let match;
       while ((match = urlPropRegex.exec(videosBlock)) !== null) {
         videoUrlCount += 1;
+        seenVideoUrls.add(match[1].trim());
         validateExternalUrl(match[1], `src/data/overviewData.ts (VIDEOS[${videoUrlCount - 1}])`);
       }
       if (videoUrlCount === 0) {
         addError('src/data/overviewData.ts: VIDEOS array contains no url entries');
       }
     }
+
+    const lines = content.split(/\r?\n/);
+    const literalUrlRegex = /\bhttps?:\/\/[^\s'"`<>)]+/gi;
+    lines.forEach((line, idx) => {
+      let match;
+      while ((match = literalUrlRegex.exec(line)) !== null) {
+        if (!seenVideoUrls.has(match[0].trim())) {
+          validateExternalUrl(match[0], `src/data/overviewData.ts:${idx + 1}`);
+        }
+      }
+    });
+  }
+
+  // 2b. Parse src/data/overviewSources.ts
+  if (fs.existsSync(overviewSourcesPath)) {
+    const content = fs.readFileSync(overviewSourcesPath, 'utf8');
+    const lines = content.split(/\r?\n/);
+    const urlPropRegex = /\burl\s*:\s*['"`]([^'"`]*)['"`]/g;
+    lines.forEach((line, idx) => {
+      let match;
+      while ((match = urlPropRegex.exec(line)) !== null) {
+        validateExternalUrl(match[1], `src/data/overviewSources.ts:${idx + 1}`);
+      }
+    });
+  }
+
+  // 2c. Parse src/data/mapData.ts (tile templates, WMS URLs, deep-link builders)
+  let mapUrlCount = 0;
+  if (fs.existsSync(mapDataPath)) {
+    const content = fs.readFileSync(mapDataPath, 'utf8');
+    const lines = content.split(/\r?\n/);
+    const literalUrlRegex = /\bhttps?:\/\/[^\s'"`<>)]+/gi;
+    lines.forEach((line, idx) => {
+      let match;
+      while ((match = literalUrlRegex.exec(line)) !== null) {
+        mapUrlCount += 1;
+        validateExternalUrl(match[0], `src/data/mapData.ts:${idx + 1}`, {
+          normalizeTemplate: true,
+        });
+      }
+    });
   }
 
   if (!fs.existsSync(archivalRecordsPath)) {
@@ -259,7 +484,7 @@ export function collectRepoExternalLinks(rootDir = ROOT) {
     }
   }
 
-  // 4. Parse src/data/imageManifest.json for sourceUrl and licenseUrl
+  // 4. Parse src/data/imageManifest.json and src/data/commonsSources.json
   let manifestUrlCount = 0;
   if (!fs.existsSync(manifestPath)) {
     addError('Missing src/data/imageManifest.json');
@@ -283,17 +508,44 @@ export function collectRepoExternalLinks(rootDir = ROOT) {
     }
   }
 
-  // 5. Parse src/App.tsx for external links
-  if (!fs.existsSync(appPath)) {
-    addError('Missing src/App.tsx');
-  } else {
-    const content = fs.readFileSync(appPath, 'utf8');
+  if (fs.existsSync(commonsSourcesPath)) {
+    try {
+      const commons = JSON.parse(fs.readFileSync(commonsSourcesPath, 'utf8'));
+      if (Array.isArray(commons)) {
+        commons.forEach((entry, idx) => {
+          if (entry?.sourceUrl) {
+            validateExternalUrl(entry.sourceUrl, `src/data/commonsSources.json[${idx}].sourceUrl`);
+          }
+          if (entry?.licenseUrlFallback) {
+            validateExternalUrl(
+              entry.licenseUrlFallback,
+              `src/data/commonsSources.json[${idx}].licenseUrlFallback`
+            );
+          }
+        });
+      }
+    } catch (err) {
+      addError(`Failed to parse src/data/commonsSources.json: ${err.message}`);
+    }
+  }
+
+  // 5. Parse src/App.tsx and non-test src/components/ for external links
+  const appAndComponentTargets = [
+    ['src/App.tsx', appPath],
+    ...collectNonTestTsFiles(componentsDir, 'src/components'),
+  ];
+  for (const [label, filePath] of appAndComponentTargets) {
+    if (!fs.existsSync(filePath)) {
+      if (label === 'src/App.tsx') addError('Missing src/App.tsx');
+      continue;
+    }
+    const content = fs.readFileSync(filePath, 'utf8');
     const lines = content.split(/\r?\n/);
     const literalUrlRegex = /\bhttps?:\/\/[^\s'"`<>)]+/gi;
     lines.forEach((line, idx) => {
       let match;
       while ((match = literalUrlRegex.exec(line)) !== null) {
-        validateExternalUrl(match[0], `src/App.tsx:${idx + 1}`);
+        validateExternalUrl(match[0], `${label}:${idx + 1}`);
       }
     });
   }
@@ -321,6 +573,8 @@ export function collectRepoExternalLinks(rootDir = ROOT) {
     sourceArchiveRefsByUrl,
     counts: {
       dossierUrlCount,
+      docsUrlCount,
+      mapUrlCount,
       sourceUrlCount,
       manifestUrlCount,
       videoUrlCount,
@@ -436,6 +690,21 @@ async function runCli() {
   const liveMode = process.argv.includes('--live');
   const { errors, externalLinks, sourceArchiveRefsByUrl, counts } = collectRepoExternalLinks(ROOT);
 
+  let allowlistDomains = [];
+  try {
+    allowlistDomains = loadAllowlistDomains(ALLOWLIST_PATH);
+  } catch (err) {
+    console.error(`Failed to load scripts/link-allowlist.json: ${err.message}`);
+    process.exit(1);
+  }
+
+  const unusedAllowlist = findUnusedAllowlistDomains(externalLinks, allowlistDomains);
+  for (const unused of unusedAllowlist) {
+    errors.push(
+      `scripts/link-allowlist.json: allowlisted domain "${unused.domain}" matches 0 repository URLs (prune unused entry)`
+    );
+  }
+
   if (errors.length > 0) {
     console.error(`Link verification failed with ${errors.length} error(s):`);
     for (const err of errors) {
@@ -445,19 +714,11 @@ async function runCli() {
   }
 
   console.log(
-    `Offline link check passed: ${counts.dossierUrlCount} dossier URL(s), ${counts.sourceUrlCount} sources.ts URL(s), ${counts.manifestUrlCount} manifest URL(s), ${counts.videoUrlCount} VIDEOS URL(s), ${counts.indexHtmlUrlCount} index.html URL(s), and ${counts.checklistRefCount} CHECKLIST reference(s) verified.`
+    `Offline link check passed: ${counts.dossierUrlCount} dossier URL(s), ${counts.docsUrlCount} README/DESIGN URL(s), ${counts.mapUrlCount} mapData URL(s), ${counts.sourceUrlCount} sources.ts URL(s), ${counts.manifestUrlCount} manifest URL(s), ${counts.videoUrlCount} VIDEOS URL(s), ${counts.indexHtmlUrlCount} index.html URL(s), and ${counts.checklistRefCount} CHECKLIST reference(s) verified.`
   );
 
   if (!liveMode) {
     process.exit(0);
-  }
-
-  let allowlistDomains = [];
-  try {
-    allowlistDomains = loadAllowlistDomains(ALLOWLIST_PATH);
-  } catch (err) {
-    console.error(`Failed to load scripts/link-allowlist.json: ${err.message}`);
-    process.exit(1);
   }
 
   const uniqueByUrl = buildUniqueLinksMap(externalLinks);
@@ -465,6 +726,10 @@ async function runCli() {
   const toCheck = [];
   const skipped = [];
   for (const item of uniqueByUrl.values()) {
+    if (item.skipLive) {
+      skipped.push({ ...item, reason: 'Tile template or bare WMS endpoint' });
+      continue;
+    }
     const match = findAllowlistMatch(item.hostname, allowlistDomains);
     if (match) {
       skipped.push({ ...item, reason: match.reason });

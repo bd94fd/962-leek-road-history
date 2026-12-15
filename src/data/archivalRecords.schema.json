@@ -302,8 +302,14 @@
                 "pattern": "1911[-–]1934\\+|c\\.\\s*1912[-–]1947"
               }
             },
-            "earliestAttested": { "type": "string", "minLength": 4 },
-            "latestAttested": { "type": "string", "minLength": 4 },
+            "earliestAttested": {
+              "type": "string",
+              "pattern": "^[0-9]{4}(?:-(?:0[1-9]|1[0-2])(?:-(?:0[1-9]|[12][0-9]|3[01]))?)?$"
+            },
+            "latestAttested": {
+              "type": "string",
+              "pattern": "^[0-9]{4}(?:-(?:0[1-9]|1[0-2])(?:-(?:0[1-9]|[12][0-9]|3[01]))?)?$"
+            },
             "tradeOrRole": { "type": "string", "minLength": 3 },
             "biography": { "type": "string", "minLength": 10 },
             "highlight": { "type": "string", "minLength": 2 }

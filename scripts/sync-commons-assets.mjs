@@ -81,34 +81,69 @@ export function normalizeLicense(rawLicense, fallbackLicense) {
   return candidate;
 }
 
-function normalizeLicenseUrl(rawUrl, fallbackUrl) {
+export function normalizeLicenseUrl(rawUrl, fallbackUrl) {
   const candidate = String(rawUrl || fallbackUrl || '').trim();
   if (!candidate) return undefined;
   const httpsUrl = candidate.replace(/^http:\/\//i, 'https://');
   try {
     const parsed = new URL(httpsUrl);
-    if (parsed.protocol === 'https:') {
-      return httpsUrl;
+    if (parsed.protocol !== 'https:') {
+      return undefined;
     }
+    const host = parsed.hostname.toLowerCase();
+    let pathname = parsed.pathname;
+    if (
+      (host === 'creativecommons.org' && /^\/licenses\/by-sa\/(?:2\.0|3\.0|4\.0)$/i.test(pathname)) ||
+      (host === 'www.nationalarchives.gov.uk' &&
+        /^\/doc\/open-government-licence\/version\/(?:1|3)$/i.test(pathname)) ||
+      (host === 'www.flickr.com' && /^\/commons\/usage$/i.test(pathname))
+    ) {
+      pathname = `${pathname}/`;
+    } else if (host === 'www.openstreetmap.org' && /^\/copyright\/$/i.test(pathname)) {
+      pathname = '/copyright';
+    }
+    parsed.pathname = pathname;
+    return parsed.toString();
   } catch {
     // Ignore invalid URL
   }
   return undefined;
 }
 
+function formatIsoDateToUk(isoText) {
+  const isoMatch = String(isoText || '').match(/\b(\d{4})-(\d{2})-(\d{2})\b/);
+  if (!isoMatch) return null;
+  const [, year, monthStr, dayStr] = isoMatch;
+  const monthIndex = Number(monthStr) - 1;
+  const day = Number(dayStr);
+  if (monthIndex >= 0 && monthIndex < 12 && day >= 1 && day <= 31) {
+    return `${day} ${UK_MONTHS[monthIndex]} ${year}`;
+  }
+  return null;
+}
+
+function normalizeFallbackDate(fallbackDate) {
+  if (!fallbackDate) return fallbackDate;
+  const trimmed = String(fallbackDate).trim();
+  if (UK_ARCHIVAL_DATE_REGEX.test(trimmed)) return trimmed;
+  const converted = formatIsoDateToUk(trimmed);
+  return converted ?? trimmed;
+}
+
 export function normalizeDate(rawDate, fallbackDate) {
+  const normalizedFallback = normalizeFallbackDate(fallbackDate);
   const cleaned = stripHtml(rawDate);
-  if (!cleaned) return fallbackDate;
+  if (!cleaned) return normalizedFallback;
   const isoMatch = cleaned.match(/\b(\d{4})-(\d{2})-(\d{2})\b/);
   if (isoMatch) {
     const [, year, monthStr, dayStr] = isoMatch;
     if (
       monthStr === '12' &&
       dayStr === '31' &&
-      fallbackDate &&
-      /^\d{4}(?:–\d{4})?$/.test(fallbackDate.trim())
+      normalizedFallback &&
+      /^\d{4}(?:–\d{4})?$/.test(normalizedFallback)
     ) {
-      return fallbackDate.trim();
+      return normalizedFallback;
     }
     const monthIndex = Number(monthStr) - 1;
     const day = Number(dayStr);
@@ -121,12 +156,12 @@ export function normalizeDate(rawDate, fallbackDate) {
   }
   const yearMatch = cleaned.match(/\b(1[6-9]\d{2}|20\d{2})\b/);
   if (yearMatch) {
-    if (fallbackDate && UK_ARCHIVAL_DATE_REGEX.test(fallbackDate.trim())) {
-      return fallbackDate.trim();
+    if (normalizedFallback && UK_ARCHIVAL_DATE_REGEX.test(normalizedFallback)) {
+      return normalizedFallback;
     }
     return yearMatch[1];
   }
-  return fallbackDate;
+  return normalizedFallback;
 }
 
 export function chunkArray(items, chunkSize) {

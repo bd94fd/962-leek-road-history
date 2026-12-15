@@ -447,7 +447,7 @@ export const SOURCES = {
     label: 'Staffordshire RO Abbey Rd / Leek Rd Deeds (1917–1970)',
     repository: 'Staffordshire Record Office (via TNA Discovery)',
     sourceTier: 'primary',
-    archiveRef: 'D4452/2/3/1/2; D4452/2/3/1/1–19 (incl. /1/1, /1/9, /1/10, /1/11, /1/15, /1/18, /1/19)',
+    archiveRef: 'D4452/2/3/1/2; D4452/2/3/1/1–19 (incl. /1/1, /1/3, /1/9, /1/10, /1/11, /1/13, /1/14, /1/15, /1/16, /1/17, /1/18, /1/19)',
     url: 'https://discovery.nationalarchives.gov.uk/details/r/4d86ffa9-b175-4839-a23d-c591766a8554',
     accessNote: 'Offline deeds at Staffordshire History Centre, Stafford. Deeds D4452/2/3/1/10 (31 Jan 1963) and D4452/2/3/1/11 (15 May 1964) bracket the 1963–1964 Abbey Road to Leek Road renaming window; series runs through D4452/2/3/1/19 (1970).',
   },
