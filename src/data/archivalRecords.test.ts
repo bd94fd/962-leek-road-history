@@ -1,0 +1,256 @@
+import { execFileSync } from 'node:child_process';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { describe, expect, it } from 'vitest';
+import {
+  ARCHIVAL_DATASET,
+  deriveChecklist,
+  deriveKeyFacts,
+  deriveRepositoryCompletedChecklistIds,
+  deriveResidents,
+  deriveResidentSummary,
+  type ArchivalDataset,
+} from './deriveHistory';
+
+const REPO_ROOT = path.resolve(__dirname, '..', '..');
+const VALIDATOR_SCRIPT = path.join(REPO_ROOT, 'scripts', 'validate-records.mjs');
+
+function cloneDataset(): ArchivalDataset {
+  return JSON.parse(JSON.stringify(ARCHIVAL_DATASET)) as ArchivalDataset;
+}
+
+function runValidatorCli(dataset: unknown): { status: number; output: string } {
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'archival-records-test-'));
+  const tmpFile = path.join(tmpDir, 'test-records.json');
+  fs.writeFileSync(tmpFile, JSON.stringify(dataset, null, 2), 'utf8');
+  try {
+    const stdout = execFileSync(process.execPath, [VALIDATOR_SCRIPT, tmpFile], {
+      encoding: 'utf8',
+      stdio: ['ignore', 'pipe', 'pipe'],
+    });
+    return { status: 0, output: stdout };
+  } catch (err: unknown) {
+    const error = err as { status?: number; stdout?: string; stderr?: string };
+    return {
+      status: error.status ?? 1,
+      output: `${error.stdout ?? ''}\n${error.stderr ?? ''}`,
+    };
+  } finally {
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  }
+}
+
+describe('Schema-validated archival transcription dataset & deriveHistory', () => {
+  it('passes CLI schema and provenance validation on the canonical archivalRecords.json', () => {
+    const stdout = execFileSync(process.execPath, [VALIDATOR_SCRIPT], {
+      encoding: 'utf8',
+    });
+    expect(stdout).toContain('Archival records validation passed');
+  });
+
+  it('seeds pending templates for all decisive offline archives and 4 online follow-ups', () => {
+    const allArchiveRefs = ARCHIVAL_DATASET.archives
+      .flatMap((a) => [a.archiveReference, ...a.archiveReferences])
+      .join(' | ');
+
+    expect(allArchiveRefs).toMatch(/IR 58\/79861-79936/i);
+    expect(allArchiveRefs).toMatch(/IR 58\/79937-80011/i);
+    expect(allArchiveRefs).toMatch(/IR 132\/6\/128/i);
+    expect(allArchiveRefs).toMatch(/SD 1085/i);
+    expect(allArchiveRefs).toMatch(/SD 1222/i);
+    expect(allArchiveRefs).toMatch(/HMLR Title Register/i);
+    expect(allArchiveRefs).toMatch(/D4452\/2\/3\/1\/15/i);
+    expect(allArchiveRefs).toMatch(/1911 Census.*RG 14/i);
+
+    for (const archive of ARCHIVAL_DATASET.archives) {
+      expect(archive.transcriptionStatus).toBe('pending');
+    }
+
+    const followUpSubjects = ARCHIVAL_DATASET.followUpTasks.map((t) => t.subject).join(' | ');
+    expect(followUpSubjects).toMatch(/Brereton/i);
+    expect(followUpSubjects).toMatch(/Cooper/i);
+    expect(followUpSubjects).toMatch(/Leslie Timmis/i);
+    expect(followUpSubjects).toMatch(/Ceramic Society/i);
+    expect(ARCHIVAL_DATASET.followUpTasks.every((t) => t.transcriptionStatus === 'pending')).toBe(
+      true
+    );
+  });
+
+  it('derives all 7 verified residents with attested dates, Procter BMD variant, and excludes unconfirmed leads', () => {
+    const residents = deriveResidents(ARCHIVAL_DATASET);
+    const summary = deriveResidentSummary(residents);
+
+    expect(residents).toHaveLength(7);
+    expect(summary).toEqual({ count: 7, minNo: 24, maxNo: 81 });
+
+    // No uncited legacy date spans
+    for (const resident of residents) {
+      expect(resident.dates).not.toMatch(/1911[-–]1934\+|c\.\s*1912[-–]1947/i);
+      expect(resident.biography).not.toMatch(/1911[-–]1934\+|c\.\s*1912[-–]1947/i);
+    }
+
+    // No. 77 displays Procter BMD surname variant (LGN/12B/093)
+    const no77 = residents.find((r) => r.oldNo === 'No. 77');
+    expect(no77).toBeDefined();
+    expect(no77?.name).toContain('Procter');
+    expect(no77?.biography).toContain('LGN/12B/093');
+
+    // Unconfirmed leads (e.g. Shelton Iron & Steel) do not leak into verified RESIDENTS
+    const serialized = JSON.stringify(residents);
+    expect(serialized).not.toContain('Shelton Iron');
+  });
+
+  it('keeps 962 pre-1950s number unproven until a verified numbering-bridge links bay 13, then resolves automatically', () => {
+    const baselineFacts = deriveKeyFacts(ARCHIVAL_DATASET);
+    const baselinePre1950s = baselineFacts.find((f) => f.label === 'Pre-1950s Number');
+    expect(baselinePre1950s?.value).toBe('Unproven (awaiting IR 58 / 1950s schedule / HMLR Title)');
+
+    // Adding an unconfirmed bridge must NOT resolve 962's pre-1950s number
+    const unconfirmedDataset = cloneDataset();
+    unconfirmedDataset.transcriptions.push({
+      id: 'bridge-bay13-unconfirmed',
+      recordType: 'numbering_bridge',
+      repositoryCode: 'TNA',
+      archiveReference: 'IR 58/79861 + IR 132/6/128',
+      transcriptionStatus: 'transcribed',
+      evidenceConfidence: 'unconfirmed',
+      sourceCitation: 'Draft working note awaiting confirmation.',
+      sourceIds: ['tna_ir58_valuation', 'tna_ir132_plan'],
+      relatedArchiveId: 'ir58',
+      historicAddress: {
+        pre1950sNumber: 'No. 25',
+        numericOrder: 25,
+        addressAsRecorded: '25 Trent Terrace, Hanley',
+        parish: 'Hanley',
+      },
+      modernBayLink: {
+        bayIndexFromRiver: 13,
+        modernAddress: '962 Leek Road',
+        bridgeArchiveType: 'tna_ir58_ir132',
+      },
+    });
+    expect(
+      deriveKeyFacts(unconfirmedDataset).find((f) => f.label === 'Pre-1950s Number')?.value
+    ).toBe('Unproven (awaiting IR 58 / 1950s schedule / HMLR Title)');
+    expect(deriveRepositoryCompletedChecklistIds(unconfirmedDataset)).toEqual([]);
+
+    // Promoting that numbering bridge to verified resolves KEY_FACTS and marks ir58 repository-completed
+    const verifiedDataset = cloneDataset();
+    verifiedDataset.transcriptions.push({
+      id: 'bridge-bay13-verified',
+      recordType: 'numbering_bridge',
+      repositoryCode: 'TNA',
+      archiveReference: 'IR 58/79861 + IR 132/6/128',
+      transcriptionStatus: 'verified',
+      evidenceConfidence: 'verified',
+      sourceCitation: 'TNA IR 58/79861 assessment paired with IR 132/6/128 plot 13.',
+      sourceIds: ['tna_ir58_valuation', 'tna_ir132_plan'],
+      relatedArchiveId: 'ir58',
+      historicAddress: {
+        pre1950sNumber: 'No. 25',
+        numericOrder: 25,
+        addressAsRecorded: '25 Trent Terrace, Hanley',
+        parish: 'Hanley',
+      },
+      modernBayLink: {
+        bayIndexFromRiver: 13,
+        modernAddress: '962 Leek Road',
+        bridgeArchiveType: 'tna_ir58_ir132',
+      },
+    });
+
+    const cliResult = runValidatorCli(verifiedDataset);
+    expect(cliResult.status).toBe(0);
+
+    const resolvedFact = deriveKeyFacts(verifiedDataset).find(
+      (f) => f.label === 'Pre-1950s Number'
+    );
+    expect(resolvedFact?.value).toBe('No. 25 Trent Terrace (IR 58/79861 + IR 132/6/128)');
+    expect(deriveRepositoryCompletedChecklistIds(verifiedDataset)).toEqual(['ir58']);
+    expect(deriveChecklist(verifiedDataset).find((c) => c.id === 'ir58')?.repositoryStatus).toBe(
+      'verified'
+    );
+  });
+
+  it('rejects records that omit a source citation with non-zero exit code', () => {
+    const badDataset = cloneDataset();
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    delete (badDataset.transcriptions[0] as any).sourceCitation;
+
+    const result = runValidatorCli(badDataset);
+    expect(result.status).not.toBe(0);
+    expect(result.output).toMatch(/sourceCitation/i);
+  });
+
+  it('rejects records containing an ST6 8PE Norton Green address with non-zero exit code', () => {
+    const badDataset = cloneDataset();
+    badDataset.transcriptions.push({
+      id: 'bad-norton-green-record',
+      recordType: 'resident_attestation',
+      repositoryCode: 'TNA',
+      archiveReference: 'TNA RG 14/99999',
+      transcriptionStatus: 'verified',
+      evidenceConfidence: 'verified',
+      sourceCitation: '1911 Census test entry.',
+      sourceIds: ['tna_1911_census_rg14'],
+      historicAddress: {
+        pre1950sNumber: 'No. 12',
+        numericOrder: 12,
+        addressAsRecorded: '12 Trent Terrace, Ball Lane, Norton Green, ST6 8PE',
+        parish: 'Bucknall',
+      },
+      resident: {
+        name: 'Test Resident',
+        surnameVariants: ['Resident'],
+        attestedDateDisplay: '1911',
+        earliestAttested: '1911',
+        latestAttested: '1911',
+        tradeOrRole: 'Miner',
+        biography: 'Test Norton Green record that must be rejected.',
+      },
+    });
+
+    const result = runValidatorCli(badDataset);
+    expect(result.status).not.toBe(0);
+    expect(result.output).toMatch(/Norton Green|ST6 8PE|disallowed "not" schema/i);
+  });
+
+  it('rejects a verified 962 pre-1950s number without a numbering-bridge source with non-zero exit code', () => {
+    const badDataset = cloneDataset();
+    badDataset.transcriptions.push({
+      id: 'bad-unbridged-962-claim',
+      recordType: 'resident_attestation',
+      repositoryCode: 'IA',
+      archiveReference: 'John Bull #440',
+      transcriptionStatus: 'verified',
+      evidenceConfidence: 'verified',
+      sourceCitation: 'John Bull 7 Nov 1914 (not a numbering bridge).',
+      sourceIds: ['ia_john_bull_1914'],
+      historicAddress: {
+        pre1950sNumber: 'No. 41',
+        numericOrder: 41,
+        addressAsRecorded: '41 Trent Terrace, Abbey Rd., Hanley',
+        parish: 'Hanley',
+      },
+      modernBayLink: {
+        bayIndexFromRiver: 13,
+        modernAddress: '962 Leek Road',
+        bridgeArchiveType: 'tna_ir58_ir132',
+      },
+      resident: {
+        name: 'Sam Brereton',
+        surnameVariants: ['Brereton'],
+        attestedDateDisplay: '7 Nov 1914',
+        earliestAttested: '1914-11-07',
+        latestAttested: '1914-11-07',
+        tradeOrRole: 'Resident',
+        biography: 'Speculative bay 13 link without a numbering-bridge source.',
+      },
+    });
+
+    const result = runValidatorCli(badDataset);
+    expect(result.status).not.toBe(0);
+    expect(result.output).toMatch(/numbering_bridge|numbering-bridge/i);
+  });
+});

@@ -67,6 +67,7 @@ export interface ChecklistItem {
   reference: string;
   detail: string;
   sourceIds: SourceId[];
+  repositoryStatus?: 'pending' | 'transcribed' | 'verified';
 }
 
 export type GalleryCategory =

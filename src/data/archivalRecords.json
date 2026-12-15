@@ -1,0 +1,613 @@
+{
+  "$schema": "./archivalRecords.schema.json",
+  "datasetVersion": "1.0.0",
+  "property": {
+    "modernAddress": "962 Leek Road, ST1 6AT",
+    "postcode": "ST1 6AT",
+    "historicTerraceName": "Trent Terrace",
+    "totalBays": 41,
+    "targetBayIndexFromRiver": 13,
+    "targetPositionSouthOfPassage": 9,
+    "osSheet": "Staffordshire XII.14 (SJ 898 477)"
+  },
+  "excludedHomonyms": [
+    {
+      "name": "Trent Terrace, Ball Lane",
+      "location": "Norton Green, Stoke-on-Trent",
+      "postcode": "ST6 8PE",
+      "reason": "Distinct terrace ~2.5 km north-north-east in Norton Green; strictly excluded from all Bucknall / Hanley / ST1 6AT transcriptions, census walks, and directory records."
+    }
+  ],
+  "archives": [
+    {
+      "id": "ir58",
+      "priority": "Priority 1",
+      "title": "Order TNA 1910 Valuation Survey (Field Book + Plot Map)",
+      "repositoryCode": "TNA",
+      "archiveReference": "TNA IR 58/79861–80011 + IR 132/6/128 (Staffs XII.14 SE)",
+      "archiveReferences": [
+        "IR 58/79861-79936",
+        "IR 58/79937-80011",
+        "IR 132/6/128"
+      ],
+      "detail": "Strongest single route to 962’s original Trent Terrace number: match assessment numbers on IR 132/6/128 (13th bay from the River Trent bridge; 12th house north of 940) directly to owner, occupier and house number in the IR 58 field book.",
+      "transcriptionStatus": "pending",
+      "evidenceConfidence": "unconfirmed",
+      "sourceCitation": "The National Archives, IR 58/79861–79936 (Hanley North), IR 58/79937–80011 (Hanley South), and Valuation Office Record Plan IR 132/6/128 (Staffordshire XII.14 SE, Bucknall).",
+      "sourceUrl": "https://discovery.nationalarchives.gov.uk/details/r/C1657094",
+      "sourceIds": ["tna_ir58_valuation", "tna_ir132_plan"],
+      "providesNumberingBridge": true,
+      "expectedFields": [
+        "assessmentNumber",
+        "hereditamentAddress",
+        "pre1950sNumber",
+        "bayIndexFromRiver",
+        "ownerName",
+        "occupierName",
+        "grossValue"
+      ]
+    },
+    {
+      "id": "archives",
+      "priority": "Priority 1",
+      "title": "Send Enquiry to Stoke-on-Trent City Archives",
+      "repositoryCode": "SCA",
+      "archiveReference": "stoke.archives@stoke.gov.uk · SD 1085 / SD 1222 / SD 1680/3/1",
+      "archiveReferences": [
+        "SD 1085",
+        "SD 1222",
+        "SD 1680/3/1",
+        "GB169_AL02"
+      ],
+      "detail": "Request the early-1950s street-renumbering schedule (Trent Terrace → 938–1018 Leek Road), 1950 vs 1955 electoral registers, and c.1900–1920 building plans / rate books to lock surnames across the renaming.",
+      "transcriptionStatus": "pending",
+      "evidenceConfidence": "unconfirmed",
+      "sourceCitation": "Stoke-on-Trent City Archives SD 1085, SD 1222 (renumbering schedule and electoral registers) & Staffordshire History Centre GB169_AL02.",
+      "sourceUrl": "https://www.staffordshirehistory.org.uk/collections/getrecord/GB169_AL02",
+      "sourceIds": ["stoke_archives_renumbering", "staffs_history_centre"],
+      "providesNumberingBridge": true,
+      "expectedFields": [
+        "oldTrentTerraceNumber",
+        "newLeekRoadNumber",
+        "bayIndexFromRiver",
+        "electorSurnames1950",
+        "electorSurnames1955"
+      ]
+    },
+    {
+      "id": "hmlr",
+      "priority": "Priority 1",
+      "title": "Download £7 HM Land Registry Title Register & Title Plan",
+      "repositoryCode": "HMLR",
+      "archiveReference": "gov.uk/search-property-information-land-registry (Neighbour 988 = SF419010)",
+      "archiveReferences": [
+        "HMLR Title Register (962 Leek Road, ST1 6AT)",
+        "HMLR Title Plan (962 Leek Road, ST1 6AT)"
+      ],
+      "detail": "Check the Property and Charges Registers of 962 Leek Road, ST1 6AT for the original 1900–1910 conveyance deed, builder/estate covenants, and any cited Trent Terrace plot number.",
+      "transcriptionStatus": "pending",
+      "evidenceConfidence": "unconfirmed",
+      "sourceCitation": "HM Land Registry Search for Land and Property Information — Title Register & Title Plan for 962 Leek Road, ST1 6AT (neighbouring 988 = SF419010).",
+      "sourceUrl": "https://www.gov.uk/search-property-information-land-registry",
+      "sourceIds": ["hmlr_search_service", "companies_house"],
+      "providesNumberingBridge": true,
+      "expectedFields": [
+        "titleNumber",
+        "rootConveyanceDate",
+        "builderOrVendor",
+        "citedTrentTerracePlotOrNumber",
+        "covenantSummary"
+      ]
+    },
+    {
+      "id": "nls-maps",
+      "priority": "Priority 2",
+      "title": "Inspect OS 25-inch Staffordshire XII.14 (1900, 1924, 1940) on NLS",
+      "repositoryCode": "NLS",
+      "archiveReference": "maps.nls.uk · Staffordshire Sheet XII.14 (or Alan Godfrey 12.14)",
+      "archiveReferences": [
+        "OS 25-inch Staffs XII.14 (1900)",
+        "OS 25-inch Staffs XII.14 (1924)",
+        "OS 25-inch Staffs XII.14 (1940)"
+      ],
+      "detail": "Count the 41 physical bays along the east side from River Trent Bridge (bay 1 = 938/938a) to Heath House Lane (bay 41 = 1018), confirming bay 13 (962) and the dividing passage between 978 and 980.",
+      "transcriptionStatus": "pending",
+      "evidenceConfidence": "unconfirmed",
+      "sourceCitation": "National Library of Scotland OS 25-inch Staffordshire Sheet XII.14 (1900, 1924, 1940) and Alan Godfrey Maps Sheet 12.14.",
+      "sourceUrl": "https://maps.nls.uk/",
+      "sourceIds": ["nls_os_maps", "alan_godfrey_12_14"],
+      "providesNumberingBridge": false,
+      "expectedFields": [
+        "editionYear",
+        "southernBlockBayCount",
+        "northernBlockBayCount",
+        "passageConfirmed",
+        "outbuildingsNoted"
+      ]
+    },
+    {
+      "id": "staffs-ro",
+      "priority": "Priority 2",
+      "title": "Check Staffordshire Record Office Abbey Road / Leek Road Deeds",
+      "repositoryCode": "SRO",
+      "archiveReference": "Staffs RO D4452/2/3/1/1–19 (1917–1970, incl. /1/1 1917, /1/2 1917, /1/9 1938, /1/10 1963, /1/11 1964, /1/15 1967, /1/18 1969, /1/19 1970)",
+      "archiveReferences": [
+        "D4452/2/3/1/1",
+        "D4452/2/3/1/2",
+        "D4452/2/3/1/9",
+        "D4452/2/3/1/10",
+        "D4452/2/3/1/11",
+        "D4452/2/3/1/15",
+        "D4452/2/3/1/18",
+        "D4452/2/3/1/19"
+      ],
+      "detail": "Verify whether the 1917–1970 \"Leek Road (formerly Abbey Road), Bucknall\" deeds (D4452/2/3/1/1–19, including the July 1917 Cadman lease, 1938 dedication deed, 1963–1964 Abbey Road / Leek Road conveyances, and 1970 deed) and 1980–1981 liquidation records cover part of the 938–1018 run.",
+      "transcriptionStatus": "pending",
+      "evidenceConfidence": "unconfirmed",
+      "sourceCitation": "Staffordshire Record Office D4452/2/3/1/1–19 (including D4452/2/3/1/15, 1967) via TNA Discovery.",
+      "sourceUrl": "https://discovery.nationalarchives.gov.uk/details/r/4d86ffa9-b175-4839-a23d-c591766a8554",
+      "sourceIds": [
+        "staffs_ro_d4452",
+        "tna_d4452_1_1",
+        "tna_d4452_1_10",
+        "tna_d4452_1_11",
+        "tna_d4452_1_19",
+        "london_gazette_1980_liquidation"
+      ],
+      "providesNumberingBridge": false,
+      "expectedFields": [
+        "deedReference",
+        "deedDate",
+        "parties",
+        "propertyDescription",
+        "overlaps938to1018"
+      ]
+    },
+    {
+      "id": "census",
+      "priority": "Priority 2",
+      "title": "Walk the 1911 & 1921 Censuses + 1939 Register on Findmypast / Ancestry",
+      "repositoryCode": "TNA",
+      "archiveReference": "Trent Terrace, Bucknall / Hanley (exclude Norton Green ST6 8PE)",
+      "archiveReferences": [
+        "1911 Census (TNA RG 14)",
+        "1921 Census (TNA RG 15)",
+        "1939 Register (TNA RG 101)"
+      ],
+      "detail": "Locate anchor households No. 24 (Leese), No. 38 (Cooper), No. 41 (Brereton), No. 57 (Matthews — verify RG 14 piece), No. 61 (Timmis), No. 77 (Proctor/Procter) and No. 81 (Dutton) in enumerator order, then count to the 13th bay from the River Trent bridge (12th house north of 940).",
+      "transcriptionStatus": "pending",
+      "evidenceConfidence": "unconfirmed",
+      "sourceCitation": "The National Archives 1911 Census (RG 14), 1921 Census (RG 15), and 1939 Register (RG 101) for Trent Terrace, Bucknall / Hanley.",
+      "sourceUrl": "https://discovery.nationalarchives.gov.uk/details/r/C13339",
+      "sourceIds": ["tna_1911_census_rg14", "london_gazette_1923_dutton"],
+      "providesNumberingBridge": false,
+      "expectedFields": [
+        "censusYear",
+        "pieceAndSchedule",
+        "enumeratorSequence",
+        "pre1950sNumber",
+        "householderName",
+        "occupation"
+      ]
+    },
+    {
+      "id": "tithe-aerials",
+      "priority": "Priority 3",
+      "title": "Check Historic England Aerial Photo Explorer & TNA Tithe Originals",
+      "repositoryCode": "HE",
+      "archiveReference": "Historic England SJ 898 477 · TNA IR 29/32/43 & IR 30/32/43",
+      "archiveReferences": [
+        "Historic England SJ 898 477",
+        "TNA IR 29/32/43",
+        "TNA IR 30/32/43"
+      ],
+      "detail": "Search Historic England for 1940s RAF and 1960s OS vertical aerials over SJ 898 477, and inspect TNA tithe originals for pre-development Finney field boundaries.",
+      "transcriptionStatus": "pending",
+      "evidenceConfidence": "unconfirmed",
+      "sourceCitation": "Historic England Aerial Photo Explorer (SJ 898 477) and TNA Tithe Apportionment IR 29/32/43 & Map IR 30/32/43.",
+      "sourceUrl": "https://historicengland.org.uk/images-books/archive/collections/aerial-photos/",
+      "sourceIds": ["historic_england_aerials", "tna_tithe_1845"],
+      "providesNumberingBridge": false,
+      "expectedFields": [
+        "sortieOrTithePlot",
+        "dateTaken",
+        "fieldBoundaryNotes"
+      ]
+    },
+    {
+      "id": "mining",
+      "priority": "Priority 3",
+      "title": "Order CON29M Coal Mining Search & Verify 962 Interior",
+      "repositoryCode": "MRA",
+      "archiveReference": "Mining Remediation Authority 2026 Layers · EA Flood 033FWF3TRENT03",
+      "archiveReferences": [
+        "CON29M Coal Mining Search (962 Leek Road)",
+        "EA Flood Warning Area 033FWF3TRENT03"
+      ],
+      "detail": "No mine entry is recorded at 962, but dense shafts lie east and west and the terrace sits between bands of probable shallow workings. Also confirm physically whether 962 has a cellar (956 has one; 1018 does not).",
+      "transcriptionStatus": "pending",
+      "evidenceConfidence": "unconfirmed",
+      "sourceCitation": "Mining Remediation Authority 2026 interactive layers (CON29M recommended) and Environment Agency Flood Warning Area 033FWF3TRENT03.",
+      "sourceUrl": "https://ukerc.rl.ac.uk/TOOLS/MiningRemediationMap/index.html",
+      "sourceIds": ["coal_authority_2026", "ea_flood_warning"],
+      "providesNumberingBridge": false,
+      "expectedFields": [
+        "con29mRef",
+        "shallowWorkingsRisk",
+        "cellarConfirmed"
+      ]
+    }
+  ],
+  "transcriptions": [
+    {
+      "id": "res-no24-leese-1918",
+      "recordType": "resident_attestation",
+      "repositoryCode": "CWGC",
+      "archiveReference": "CWGC Casualty 782781 (Arras Memorial, Bay 7–8)",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "Commonwealth War Graves Commission Casualty Details 782781 (Private Francis James Leese, d. 21 March 1918); Staffordshire BMD.",
+      "sourceUrl": "https://www.cwgc.org/find-records/find-war-dead/casualty-details/782781/francis-james-leese/",
+      "sourceIds": ["cwgc_leese", "staffs_bmd"],
+      "historicAddress": {
+        "pre1950sNumber": "No. 24",
+        "numericOrder": 24,
+        "addressAsRecorded": "24 Trent Terrace, Abbey Road, Hanley",
+        "parish": "Hanley"
+      },
+      "resident": {
+        "name": "Private Francis James Leese & Louisa Emma Leese",
+        "surnameVariants": ["Leese"],
+        "attestedDateDisplay": "Attested 1918 (CWGC)",
+        "earliestAttested": "1918-03-21",
+        "latestAttested": "1918 (post-war CWGC register)",
+        "tradeOrRole": "2nd/5th Bn North Staffordshire Regiment (WWI Fallen)",
+        "biography": "Son of Thomas and Frances Leese; husband of Louisa Emma Leese of 24 Trent Terrace, Abbey Road, Hanley. Killed in action on 21 March 1918 (opening day of Operation Michael), aged 33. Commemorated on the Arras Memorial, Bay 7–8. CWGC records Louisa Emma Leese as resident at No. 24 after the war.",
+        "highlight": "WWI Fallen (21 Mar 1918)"
+      },
+      "transcriptionText": "LEESE, Private, FRANCIS JAMES, 2nd/5th Bn., North Staffordshire Regiment. 21st March 1918. Age 33. Son of Thomas and Frances Leese; husband of Louisa Emma Leese, of 24, Trent Terrace, Abbey Road, Hanley."
+    },
+    {
+      "id": "res-no38-cooper-1921-1925",
+      "recordType": "resident_attestation",
+      "repositoryCode": "IA",
+      "archiveReference": "Transactions of the Ceramic Society Vols. 21–24 (1921–1925, incl. Vol. 24 p. xii)",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "Transactions of the Ceramic Society Vols. 21 (1921–22), 22 (1922–23), 23 (1923–24), and 24 (1925, p. xii), Internet Archive.",
+      "sourceUrl": "https://archive.org/details/transactionsofce24stok/page/n17/mode/1up?q=%22Trent+Terrace%22",
+      "sourceIds": [
+        "ia_ceramic_soc_v21",
+        "ia_ceramic_soc_v22",
+        "ia_ceramic_soc_v23",
+        "ia_ceramic_soc_v24"
+      ],
+      "historicAddress": {
+        "pre1950sNumber": "No. 38",
+        "numericOrder": 38,
+        "addressAsRecorded": "38 Trent Terrace, Hanley",
+        "parish": "Hanley"
+      },
+      "resident": {
+        "name": "H. F. Cooper",
+        "surnameVariants": ["Cooper"],
+        "attestedDateDisplay": "1921–1925 (Vols. 21–24)",
+        "earliestAttested": "1921",
+        "latestAttested": "1925",
+        "tradeOrRole": "Member of the Ceramic Society (from 1921–22)",
+        "biography": "Listed continuously at 38 Trent Terrace, Hanley across Transactions of the Ceramic Society Vols. 21–24 (1921–1925, including Vol. 21, Vol. 22, Vol. 23, and Vol. 24 p. xii)."
+      },
+      "transcriptionText": "Cooper, H. F., 38, Trent Terrace, Hanley (1921–22)."
+    },
+    {
+      "id": "res-no41-brereton-1914",
+      "recordType": "resident_attestation",
+      "repositoryCode": "IA",
+      "archiveReference": "John Bull #440, Vol. 17 (7 Nov 1914), p. n30",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "John Bull, Issue #440 Vol. 17 (7 November 1914), Internet Archive (BNA scan).",
+      "sourceUrl": "https://archive.org/details/john-bull/1910-1919/1914/John%20Bull%20%230440v017%20%281914-11-07%29%20%28BNA%29/page/n30/mode/1up?q=%22Trent+Terrace%22",
+      "sourceIds": ["ia_john_bull_1914"],
+      "historicAddress": {
+        "pre1950sNumber": "No. 41",
+        "numericOrder": 41,
+        "addressAsRecorded": "41 Trent Terrace, Abbey Rd., Hanley",
+        "parish": "Hanley"
+      },
+      "resident": {
+        "name": "Sam Brereton",
+        "surnameVariants": ["Brereton"],
+        "attestedDateDisplay": "7 Nov 1914",
+        "earliestAttested": "1914-11-07",
+        "latestAttested": "1914-11-07",
+        "tradeOrRole": "Resident at 41 Trent Terrace, Abbey Road, Hanley",
+        "biography": "Published in John Bull (#440, Vol. 17, 7 Nov 1914) with full early address \"41 Trent Terrace, Abbey Rd., Hanley\" — confirming Trent Terrace sat along Abbey Road prior to the 1950s Leek Road consolidation."
+      },
+      "transcriptionText": "Sam Brereton, 41, Trent Terrace, Abbey Rd., Hanley."
+    },
+    {
+      "id": "res-no57-matthews-1911-1919",
+      "recordType": "resident_attestation",
+      "repositoryCode": "TNA",
+      "archiveReference": "TNA RG 14 (1911 Census transcription) & Staffs BMD HAN/096/063",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "1911 Census of England & Wales (TNA RG 14 transcription, awaiting direct piece check) and Staffordshire BMD death index HAN/096/063 (1919).",
+      "sourceUrl": "https://discovery.nationalarchives.gov.uk/details/r/C13339",
+      "sourceIds": ["tna_1911_census_rg14", "staffs_bmd"],
+      "historicAddress": {
+        "pre1950sNumber": "No. 57",
+        "numericOrder": 57,
+        "addressAsRecorded": "57 Leek Road Trent Terrace, Bucknall",
+        "parish": "Bucknall"
+      },
+      "resident": {
+        "name": "John Frederick & Annie Maude Mary Matthews",
+        "surnameVariants": ["Matthews"],
+        "attestedDateDisplay": "1911–1919",
+        "earliestAttested": "1911-04-02",
+        "latestAttested": "1919",
+        "tradeOrRole": "1911 Census Household (with son Charles)",
+        "biography": "Recorded in a 1911 Census (TNA RG 14) transcription at \"57 Leek Road Trent Terrace, Bucknall\" (awaiting direct RG 14 piece check). Annie born c.1865 in Caverswall. John Frederick Matthews died in 1919 aged 55 in Hanley (Staffordshire BMD HAN/096/063)."
+      },
+      "transcriptionText": "John Frederick Matthews and Annie Maude Mary Matthews (with son Charles), 57 Leek Road Trent Terrace, Bucknall (1911); death of John Frederick Matthews aged 55 registered in Hanley, 1919 (HAN/096/063)."
+    },
+    {
+      "id": "res-no61-timmis-1911-1946",
+      "recordType": "resident_attestation",
+      "repositoryCode": "SCA",
+      "archiveReference": "Who's Who in Staffordshire (1934); SCA SD 1680/3/1 (Jun 1938); London Gazette 37617 pp. 3119 & 3124 (24 Jun 1946); TNA RG 14 (XW76-CBT); Staffs BMD STO/08C/049",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "Who's Who in Staffordshire (1934), Stoke City Archives Michelin Index SD 1680/3/1 (June 1938), The London Gazette Issue 37617 pp. 3119 & 3124 (24 June 1946), TNA RG 14 (FamilySearch ARK XW76-CBT), and Staffordshire BMD STO/08C/049.",
+      "sourceUrl": "https://www.thegazette.co.uk/London/issue/37617/supplement/3124",
+      "sourceIds": [
+        "thepotteries_timmis",
+        "stoke_archives_michelin",
+        "london_gazette_1946_timmis_obe",
+        "tna_1911_census_timmis",
+        "staffs_bmd"
+      ],
+      "historicAddress": {
+        "pre1950sNumber": "No. 61",
+        "numericOrder": 61,
+        "addressAsRecorded": "61 Trent Terrace, Hanley",
+        "parish": "Hanley"
+      },
+      "resident": {
+        "name": "Alderman George James Timmis, J.P., O.B.E. & Gladys Timmis",
+        "surnameVariants": ["Timmis"],
+        "attestedDateDisplay": "1911 (Bucknall) · 1934–1946 (attested)",
+        "earliestAttested": "1911",
+        "latestAttested": "1946-06-24",
+        "tradeOrRole": "Trade Union District Secretary, J.P., O.B.E. · Lord Mayor of Stoke-on-Trent (1937–38)",
+        "biography": "Born 1881 in Hanley (son of Samuel Timmis & Matilda Steventon), educated at Bucknall & Hanley, married Gladys Jones (1905; d. 1960 aged 74, STO/08C/049). Listed in Bucknall (Stoke Rural) in 1911 and at 61 Trent Terrace in 1934. Stoke RDC (1918–21), Stoke City Council (from 1921), Chairman of Juvenile Employment (1924), Water Board, J.P., Lord Mayor of Stoke-on-Trent (1937–38), and appointed O.B.E. on 24 June 1946.",
+        "highlight": "Lord Mayor (1937–38) · O.B.E. (1946)"
+      },
+      "transcriptionText": "Timmis, Alderman George James, J.P., O.B.E., 61 Trent Terrace, Hanley (1934); Lord Mayor of Stoke-on-Trent 1937–38 (SD 1680/3/1); O.B.E. Birthday Honours 24 June 1946 (London Gazette 37617)."
+    },
+    {
+      "id": "res-no77-proctor-1918-1947",
+      "recordType": "resident_attestation",
+      "repositoryCode": "FRP",
+      "archiveReference": "Fallen Railwaymen 47800 / Service No. 41423; Staffs BMD LGN/12B/093",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "Fallen Railwaymen Project Item 47800 (Pte Frank Proctor, 41423), Findmypast WWI Memorials (41423), and Staffordshire BMD Longton death index LGN/12B/093 (Mar 1947, registered as 'Procter').",
+      "sourceUrl": "https://fallenrailwaymen.omeka.net/items/show/47800",
+      "sourceIds": [
+        "fallen_railwaymen_proctor",
+        "findmypast_proctor",
+        "staffs_bmd"
+      ],
+      "historicAddress": {
+        "pre1950sNumber": "No. 77",
+        "numericOrder": 77,
+        "addressAsRecorded": "77 Trent Terrace, Leek Road, Hanley",
+        "parish": "Hanley"
+      },
+      "resident": {
+        "name": "Frank, Amy & Private Frank Proctor (Procter)",
+        "surnameVariants": ["Proctor", "Procter"],
+        "attestedDateDisplay": "Attested 1918 (WWI) · father d. 1947",
+        "earliestAttested": "1918-08-15",
+        "latestAttested": "1947-03",
+        "tradeOrRole": "Potter's Decorator (father) · NSR Apprentice Fitter (son, WWI Fallen)",
+        "biography": "Lived at 28 Heathcote Street in the 1911 Census and moved to 77 Trent Terrace by 1918. Son Frank (b. 1900, sisters Dorothy & Gladys) worked as an Apprentice Fitter on the North Staffordshire Railway, enlisted in the 4th Reserve Bn Dorsetshire Regt (41423), and died 15 Aug 1918 aged 18 (Londonderry City Cemetery). Father Frank died Mar 1947 aged 74 (registered as \"Procter\", LGN/12B/093).",
+        "highlight": "WWI Fallen (15 Aug 1918)"
+      },
+      "transcriptionText": "Private Frank Proctor (41423), 4th Reserve Bn Dorsetshire Regt, of 77 Trent Terrace, Leek Road, Hanley, died 15 August 1918 aged 18. Father Frank Procter died March 1947 aged 74, Longton (LGN/12B/093)."
+    },
+    {
+      "id": "res-no81-dutton-1923",
+      "recordType": "resident_attestation",
+      "repositoryCode": "GAZETTE",
+      "archiveReference": "The London Gazette, Issue 32813, p. 2696 (10 Apr 1923)",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "The London Gazette, Issue 32813, p. 2696 (10 April 1923).",
+      "sourceUrl": "https://www.thegazette.co.uk/London/issue/32813/page/2696",
+      "sourceIds": ["london_gazette_1923_dutton"],
+      "historicAddress": {
+        "pre1950sNumber": "No. 81",
+        "numericOrder": 81,
+        "addressAsRecorded": "81 Trent Terrace, Hanley",
+        "parish": "Hanley"
+      },
+      "resident": {
+        "name": "George Henry Dutton",
+        "surnameVariants": ["Dutton"],
+        "attestedDateDisplay": "10 Apr 1923",
+        "earliestAttested": "1923-04-10",
+        "latestAttested": "1923-04-10",
+        "tradeOrRole": "Grocer, 81 Trent Terrace, Hanley",
+        "biography": "Recorded in The London Gazette (Issue 32813, p. 2696, 10 April 1923) as a grocer at 81 Trent Terrace. Establishes No. 81 as the highest attested pre-1950s house number and proves retail use on Trent Terrace.",
+        "highlight": "Highest Pre-1950s No. (81) · Retail"
+      },
+      "transcriptionText": "Dutton, George Henry, 81, Trent-terrace, Hanley, Stoke-on-Trent, Grocer (London Gazette Issue 32813, p. 2696, 10 April 1923)."
+    },
+    {
+      "id": "slot-tna-ir58-hanley-north",
+      "recordType": "archive_slot",
+      "repositoryCode": "TNA",
+      "archiveReference": "IR 58/79861-79936",
+      "transcriptionStatus": "pending",
+      "evidenceConfidence": "unconfirmed",
+      "sourceCitation": "The National Archives, 1910 Valuation Survey Field Books IR 58/79861–79936 (Hanley North) paired with Record Plan IR 132/6/128.",
+      "sourceUrl": "https://discovery.nationalarchives.gov.uk/details/r/C1657094",
+      "sourceIds": ["tna_ir58_valuation", "tna_ir132_plan"],
+      "relatedArchiveId": "ir58",
+      "notes": "Pending offline transcription slot for Hanley North IR 58 field books covering Trent Terrace, Abbey Road. Convert to verified numbering_bridge records upon receipt."
+    },
+    {
+      "id": "slot-tna-ir58-hanley-south",
+      "recordType": "archive_slot",
+      "repositoryCode": "TNA",
+      "archiveReference": "IR 58/79937-80011",
+      "transcriptionStatus": "pending",
+      "evidenceConfidence": "unconfirmed",
+      "sourceCitation": "The National Archives, 1910 Valuation Survey Field Books IR 58/79937–80011 (Hanley South) paired with Record Plan IR 132/6/128.",
+      "sourceUrl": "https://discovery.nationalarchives.gov.uk/details/r/C1657094",
+      "sourceIds": ["tna_ir58_valuation", "tna_ir132_plan"],
+      "relatedArchiveId": "ir58",
+      "notes": "Pending offline transcription slot for Hanley South IR 58 field books if Trent Terrace falls in the southern division."
+    },
+    {
+      "id": "slot-sca-renumbering-sd1085-sd1222",
+      "recordType": "archive_slot",
+      "repositoryCode": "SCA",
+      "archiveReference": "SD 1085 / SD 1222",
+      "transcriptionStatus": "pending",
+      "evidenceConfidence": "unconfirmed",
+      "sourceCitation": "Stoke-on-Trent City Archives SD 1085 and SD 1222 (early-1950s renumbering schedule and 1950/1955 electoral registers).",
+      "sourceUrl": "https://www.staffordshirehistory.org.uk/collections/getrecord/GB169_AL02",
+      "sourceIds": ["stoke_archives_renumbering", "staffs_history_centre"],
+      "relatedArchiveId": "archives",
+      "notes": "Pending offline transcription slot for the early-1950s Trent Terrace -> 938–1018 Leek Road renumbering schedule."
+    },
+    {
+      "id": "slot-hmlr-title-962",
+      "recordType": "archive_slot",
+      "repositoryCode": "HMLR",
+      "archiveReference": "HMLR Title Register (962 Leek Road, ST1 6AT)",
+      "transcriptionStatus": "pending",
+      "evidenceConfidence": "unconfirmed",
+      "sourceCitation": "HM Land Registry Title Register & Title Plan for 962 Leek Road, ST1 6AT.",
+      "sourceUrl": "https://www.gov.uk/search-property-information-land-registry",
+      "sourceIds": ["hmlr_search_service"],
+      "relatedArchiveId": "hmlr",
+      "notes": "Pending £7 digital download of 962 Leek Road Title Register & Plan to check root 1900–1910 conveyance for cited Trent Terrace number."
+    },
+    {
+      "id": "slot-sro-d4452-deed-15",
+      "recordType": "archive_slot",
+      "repositoryCode": "SRO",
+      "archiveReference": "D4452/2/3/1/15 (within D4452/2/3/1/1–19)",
+      "transcriptionStatus": "pending",
+      "evidenceConfidence": "unconfirmed",
+      "sourceCitation": "Staffordshire Record Office D4452/2/3/1/15 (1967) and companion deeds D4452/2/3/1/1–19 (1917–1970).",
+      "sourceUrl": "https://discovery.nationalarchives.gov.uk/details/r/4d86ffa9-b175-4839-a23d-c591766a8554",
+      "sourceIds": ["staffs_ro_d4452"],
+      "relatedArchiveId": "staffs-ro",
+      "notes": "Pending offline inspection of D4452/2/3/1/1–19 to verify whether any deed covers part of the 938–1018 terrace run."
+    },
+    {
+      "id": "slot-tna-censuses-1911-1939",
+      "recordType": "archive_slot",
+      "repositoryCode": "TNA",
+      "archiveReference": "TNA RG 14 (1911) / RG 15 (1921) / RG 101 (1939)",
+      "transcriptionStatus": "pending",
+      "evidenceConfidence": "unconfirmed",
+      "sourceCitation": "The National Archives 1911 Census (RG 14), 1921 Census (RG 15), and 1939 Register (RG 101) for Trent Terrace, Bucknall / Hanley.",
+      "sourceUrl": "https://discovery.nationalarchives.gov.uk/details/r/C13339",
+      "sourceIds": ["tna_1911_census_rg14"],
+      "relatedArchiveId": "census",
+      "notes": "Pending enumerator-order walk of 1911, 1921, and 1939 returns for all 41 bays."
+    },
+    {
+      "id": "lead-cooper-shelton-iron-steel",
+      "recordType": "unconfirmed_lead",
+      "repositoryCode": "IA",
+      "archiveReference": "Transactions of the Ceramic Society (unconfirmed employment lead)",
+      "transcriptionStatus": "pending",
+      "evidenceConfidence": "unconfirmed",
+      "sourceCitation": "Unconfirmed lead from Ceramic Society membership context; not verified as H. F. Cooper of 38 Trent Terrace.",
+      "sourceUrl": "https://archive.org/details/transactionsofce24stok/page/n17/mode/1up?q=%22Trent+Terrace%22",
+      "sourceIds": ["ia_ceramic_soc_v24"],
+      "historicAddress": {
+        "pre1950sNumber": "No. 38",
+        "numericOrder": 38,
+        "addressAsRecorded": "38 Trent Terrace, Hanley",
+        "parish": "Hanley"
+      },
+      "notes": "Unconfirmed hypothesis linking H. F. Cooper to Shelton Iron, Steel & Coal Co. Strictly excluded from verified resident biographies until primary employment or 1921 Census confirmation."
+    },
+    {
+      "id": "lead-unproven-death-candidates",
+      "recordType": "unconfirmed_lead",
+      "repositoryCode": "SBMD",
+      "archiveReference": "Staffordshire BMD / GRO candidate index entries (unverified)",
+      "transcriptionStatus": "pending",
+      "evidenceConfidence": "unconfirmed",
+      "sourceCitation": "Unproven civil registration death candidates for Louisa Emma Leese (No. 24) and George James Timmis (No. 61); requires certificate or probate confirmation.",
+      "sourceUrl": "https://www.staffordshirebmd.org.uk/",
+      "sourceIds": ["staffs_bmd"],
+      "notes": "Retained strictly as unconfirmed leads; excluded from verified date spans until GRO certificate or probate verification."
+    }
+  ],
+  "followUpTasks": [
+    {
+      "id": "followup-brereton-vital-records",
+      "relatedOldNo": "No. 41",
+      "subject": "Sam Brereton — 1911/1921 Census and civil BMD vital-record lookups",
+      "repositoryCode": "IA",
+      "archiveReference": "John Bull #440 Vol. 17 (7 Nov 1914) -> TNA RG 14 / RG 15 & Staffs BMD",
+      "transcriptionStatus": "pending",
+      "evidenceConfidence": "unconfirmed",
+      "sourceCitation": "John Bull, Issue #440 Vol. 17 (7 Nov 1914), Internet Archive; follow-up against 1911/1921 Censuses and Staffordshire BMD.",
+      "sourceUrl": "https://archive.org/details/john-bull/1910-1919/1914/John%20Bull%20%230440v017%20%281914-11-07%29%20%28BNA%29/page/n30/mode/1up?q=%22Trent+Terrace%22",
+      "sourceIds": ["ia_john_bull_1914", "staffs_bmd"],
+      "notes": "Verify Sam Brereton's household composition, occupation, and birth/death registrations at 41 Trent Terrace, Abbey Road, Hanley."
+    },
+    {
+      "id": "followup-cooper-vital-records",
+      "relatedOldNo": "No. 38",
+      "subject": "H. F. Cooper — full forenames, occupation, and vital-record lookups",
+      "repositoryCode": "IA",
+      "archiveReference": "Transactions of the Ceramic Society Vol. 24 p. xii -> 1921 Census & Staffs BMD",
+      "transcriptionStatus": "pending",
+      "evidenceConfidence": "unconfirmed",
+      "sourceCitation": "Transactions of the Ceramic Society Vol. 24 (1925, p. xii), Internet Archive; follow-up against 1921 Census and Staffordshire BMD.",
+      "sourceUrl": "https://archive.org/details/transactionsofce24stok/page/n17/mode/1up?q=%22Trent+Terrace%22",
+      "sourceIds": ["ia_ceramic_soc_v24", "staffs_bmd"],
+      "notes": "Confirm H. F. Cooper's full forenames, employer, and civil BMD dates at 38 Trent Terrace, Hanley without conflating unconfirmed industrial leads."
+    },
+    {
+      "id": "followup-leslie-timmis",
+      "relatedOldNo": "No. 61",
+      "subject": "Leslie Timmis (b. 1908) & G. J. Timmis post-1946 residence / death registration",
+      "repositoryCode": "TNA",
+      "archiveReference": "TNA RG 14 (FamilySearch XW76-CBT) -> 1921 Census / 1939 Register / GRO",
+      "transcriptionStatus": "pending",
+      "evidenceConfidence": "unconfirmed",
+      "sourceCitation": "1911 Census (TNA RG 14, FamilySearch XW76-CBT), Who's Who in Staffordshire (1934), and Staffordshire BMD.",
+      "sourceUrl": "https://www.thepotteries.org/people/timmis_geo.htm",
+      "sourceIds": ["tna_1911_census_timmis", "thepotteries_timmis", "staffs_bmd"],
+      "notes": "Trace Leslie Timmis (b. 1908, son of Alderman G. J. Timmis) and confirm exact date George James Timmis left 61 Trent Terrace plus verified GRO death registration."
+    },
+    {
+      "id": "followup-ceramic-society-later-vols",
+      "relatedOldNo": "No. 38",
+      "subject": "Later Transactions of the Ceramic Society volumes (Vol. 25+, 1926 onwards)",
+      "repositoryCode": "IA",
+      "archiveReference": "Transactions of the Ceramic Society Vol. 25+ (1926+)",
+      "transcriptionStatus": "pending",
+      "evidenceConfidence": "unconfirmed",
+      "sourceCitation": "Transactions of the Ceramic Society Vols. 25+ (continuation of Vols. 21–24 membership lists on Internet Archive / library holdings).",
+      "sourceUrl": "https://archive.org/details/transactionsofce24stok/page/n17/mode/1up?q=%22Trent+Terrace%22",
+      "sourceIds": ["ia_ceramic_soc_v24"],
+      "notes": "Check Vol. 25 (1925–26) and later annual membership lists to establish the final attested year of H. F. Cooper at 38 Trent Terrace, Hanley."
+    }
+  ]
+}

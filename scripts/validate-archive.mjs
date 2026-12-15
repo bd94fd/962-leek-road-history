@@ -188,33 +188,36 @@ for (const [label, text] of [
   }
 }
 
-// 7. Verify no ST6 8PE / Norton Green records in verified RESIDENTS & RESIDENT_SUMMARY parity
-const residentsMatch = residentsContent.match(/export const RESIDENTS:\s*ResidentRecord\[\]\s*=\s*\[([\s\S]*?)\];/);
-if (!residentsMatch) {
-  addError('src/data/residentsData.ts: could not locate RESIDENTS array');
+// 7. Verify no ST6 8PE / Norton Green records in verified RESIDENTS & archivalRecords.json parity
+const ARCHIVAL_RECORDS_PATH = path.join(ROOT, 'src', 'data', 'archivalRecords.json');
+if (!fs.existsSync(ARCHIVAL_RECORDS_PATH)) {
+  addError('src/data/archivalRecords.json: missing canonical archival dataset');
 } else {
-  if (/ST6\s*8PE|Norton Green/i.test(residentsMatch[1])) {
-    addError('src/data/residentsData.ts: verified RESIDENTS must not include Norton Green (ST6 8PE) records');
-  }
-  const residentEntries = [...residentsMatch[1].matchAll(/oldNo:\s*'No\.\s*(\d+)'/g)].map((x) => Number(x[1]));
-  if (residentEntries.length !== 7 || !residentEntries.includes(81)) {
-    addError(`src/data/residentsData.ts: expected 7 verified RESIDENTS including No. 81, got [${residentEntries.join(', ')}]`);
-  }
-  const minNo = Math.min(...residentEntries);
-  const maxNo = Math.max(...residentEntries);
-  const summaryMatch = overviewContent.match(
-    /RESIDENT_SUMMARY\s*=\s*\{\s*count:\s*(\d+),\s*minNo:\s*(\d+),\s*maxNo:\s*(\d+)/
-  );
-  if (!summaryMatch) {
-    addError('src/data/overviewData.ts: missing RESIDENT_SUMMARY export');
-  } else if (
-    Number(summaryMatch[1]) !== residentEntries.length ||
-    Number(summaryMatch[2]) !== minNo ||
-    Number(summaryMatch[3]) !== maxNo
-  ) {
-    addError(
-      `src/data/overviewData.ts: RESIDENT_SUMMARY (${summaryMatch[1]}, ${summaryMatch[2]}–${summaryMatch[3]}) does not match RESIDENTS (${residentEntries.length}, ${minNo}–${maxNo})`
+  try {
+    const archivalDataset = JSON.parse(fs.readFileSync(ARCHIVAL_RECORDS_PATH, 'utf8'));
+    const verifiedResidents = (archivalDataset.transcriptions ?? []).filter(
+      (r) =>
+        r.recordType === 'resident_attestation' &&
+        r.transcriptionStatus === 'verified' &&
+        r.evidenceConfidence === 'verified'
     );
+    const residentNumbers = verifiedResidents.map((r) => Number(r.historicAddress?.numericOrder));
+    if (residentNumbers.length !== 7 || !residentNumbers.includes(81)) {
+      addError(
+        `src/data/archivalRecords.json: expected 7 verified resident_attestation records including No. 81, got [${residentNumbers.join(', ')}]`
+      );
+    }
+    for (const r of verifiedResidents) {
+      const combined = `${r.historicAddress?.addressAsRecorded ?? ''} ${r.transcriptionText ?? ''} ${r.resident?.biography ?? ''}`;
+      if (/ST6\s*8PE|Norton Green/i.test(combined)) {
+        addError(`src/data/archivalRecords.json (${r.id}): verified resident must not include Norton Green (ST6 8PE)`);
+      }
+    }
+    if (!/RESIDENT_SUMMARY\s*=/.test(overviewContent)) {
+      addError('src/data/overviewData.ts: missing RESIDENT_SUMMARY export');
+    }
+  } catch (err) {
+    addError(`src/data/archivalRecords.json: failed to parse JSON (${err.message})`);
   }
 }
 

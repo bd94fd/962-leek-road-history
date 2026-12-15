@@ -1,0 +1,392 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/bd94fd/962-leek-road-history/src/data/archivalRecords.schema.json",
+  "title": "962 Leek Road / Trent Terrace Archival Transcription Dataset",
+  "description": "Schema-validated primary-source transcription dataset for all 41 physical bays of Trent Terrace (modern 938–1018 Leek Road, Bucknall / Hanley, Stoke-on-Trent, ST1 6AT). Strictly excludes Ball Lane, Norton Green (ST6 8PE).",
+  "type": "object",
+  "required": [
+    "datasetVersion",
+    "property",
+    "excludedHomonyms",
+    "archives",
+    "transcriptions",
+    "followUpTasks"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "datasetVersion": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "property": {
+      "type": "object",
+      "required": [
+        "modernAddress",
+        "postcode",
+        "historicTerraceName",
+        "totalBays",
+        "targetBayIndexFromRiver",
+        "targetPositionSouthOfPassage",
+        "osSheet"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "modernAddress": {
+          "type": "string",
+          "const": "962 Leek Road, ST1 6AT"
+        },
+        "postcode": {
+          "type": "string",
+          "const": "ST1 6AT"
+        },
+        "historicTerraceName": {
+          "type": "string",
+          "const": "Trent Terrace"
+        },
+        "totalBays": {
+          "type": "integer",
+          "const": 41
+        },
+        "targetBayIndexFromRiver": {
+          "type": "integer",
+          "const": 13
+        },
+        "targetPositionSouthOfPassage": {
+          "type": "integer",
+          "const": 9
+        },
+        "osSheet": {
+          "type": "string",
+          "const": "Staffordshire XII.14 (SJ 898 477)"
+        }
+      }
+    },
+    "excludedHomonyms": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["name", "location", "postcode", "reason"],
+        "additionalProperties": false,
+        "properties": {
+          "name": { "type": "string", "minLength": 1 },
+          "location": { "type": "string", "minLength": 1 },
+          "postcode": { "type": "string", "minLength": 1 },
+          "reason": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "archives": {
+      "type": "array",
+      "minItems": 6,
+      "items": { "$ref": "#/$defs/ArchiveIngestionTemplate" }
+    },
+    "transcriptions": {
+      "type": "array",
+      "minItems": 7,
+      "items": { "$ref": "#/$defs/TranscriptionRecord" }
+    },
+    "followUpTasks": {
+      "type": "array",
+      "minItems": 4,
+      "items": { "$ref": "#/$defs/FollowUpTask" }
+    }
+  },
+  "$defs": {
+    "RepositoryCode": {
+      "type": "string",
+      "enum": [
+        "TNA",
+        "SCA",
+        "HMLR",
+        "SRO",
+        "SHC",
+        "CWGC",
+        "IA",
+        "GAZETTE",
+        "SBMD",
+        "FRP",
+        "FMP",
+        "NLS",
+        "HE",
+        "MRA",
+        "POTTERIES",
+        "PASTTRACK"
+      ]
+    },
+    "TranscriptionStatus": {
+      "type": "string",
+      "enum": ["pending", "transcribed", "verified"]
+    },
+    "EvidenceConfidence": {
+      "type": "string",
+      "enum": ["verified", "unconfirmed"]
+    },
+    "BridgeArchiveType": {
+      "type": "string",
+      "enum": [
+        "tna_ir58_ir132",
+        "stoke_renumbering_schedule",
+        "hmlr_title_register"
+      ]
+    },
+    "HistoricAddress": {
+      "type": "object",
+      "required": ["addressAsRecorded", "parish"],
+      "additionalProperties": false,
+      "properties": {
+        "pre1950sNumber": {
+          "type": "string",
+          "pattern": "^No\\.\\s+[0-9]+[A-Za-z]?$"
+        },
+        "numericOrder": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 200
+        },
+        "addressAsRecorded": {
+          "type": "string",
+          "minLength": 3,
+          "not": {
+            "pattern": "[Ss][Tt]6\\s*8[Pp][Ee]|[Nn][Oo][Rr][Tt][Oo][Nn]\\s+[Gg][Rr][Ee][Ee][Nn]|[Bb][Aa][Ll][Ll]\\s+[Ll][Aa][Nn][Ee]"
+          }
+        },
+        "parish": {
+          "type": "string",
+          "enum": ["Bucknall", "Hanley", "Bucknall / Hanley", "Stoke-on-Trent"]
+        },
+        "postcode": {
+          "type": "string",
+          "const": "ST1 6AT"
+        }
+      }
+    },
+    "ModernBayLink": {
+      "type": "object",
+      "required": ["bayIndexFromRiver", "modernAddress", "bridgeArchiveType"],
+      "additionalProperties": false,
+      "properties": {
+        "bayIndexFromRiver": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 41
+        },
+        "modernAddress": {
+          "type": "string",
+          "pattern": "^(938/938a|938a?|9[4-9][02468]|100[02468]|101[02468])\\s+Leek\\s+Road$"
+        },
+        "bridgeArchiveType": { "$ref": "#/$defs/BridgeArchiveType" }
+      }
+    },
+    "ArchiveIngestionTemplate": {
+      "type": "object",
+      "required": [
+        "id",
+        "priority",
+        "title",
+        "repositoryCode",
+        "archiveReference",
+        "archiveReferences",
+        "detail",
+        "transcriptionStatus",
+        "evidenceConfidence",
+        "sourceCitation",
+        "sourceIds",
+        "expectedFields"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "minLength": 2 },
+        "priority": {
+          "type": "string",
+          "enum": ["Priority 1", "Priority 2", "Priority 3"]
+        },
+        "title": { "type": "string", "minLength": 5 },
+        "repositoryCode": { "$ref": "#/$defs/RepositoryCode" },
+        "archiveReference": { "type": "string", "minLength": 3 },
+        "archiveReferences": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "minLength": 2 }
+        },
+        "detail": { "type": "string", "minLength": 10 },
+        "transcriptionStatus": { "$ref": "#/$defs/TranscriptionStatus" },
+        "evidenceConfidence": { "$ref": "#/$defs/EvidenceConfidence" },
+        "sourceCitation": { "type": "string", "minLength": 5 },
+        "sourceUrl": {
+          "type": "string",
+          "pattern": "^https://"
+        },
+        "sourceIds": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "pattern": "^[a-z0-9_]+$" }
+        },
+        "providesNumberingBridge": { "type": "boolean" },
+        "expectedFields": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "TranscriptionRecord": {
+      "type": "object",
+      "required": [
+        "id",
+        "recordType",
+        "repositoryCode",
+        "archiveReference",
+        "transcriptionStatus",
+        "evidenceConfidence",
+        "sourceCitation",
+        "sourceIds"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "minLength": 3 },
+        "recordType": {
+          "type": "string",
+          "enum": [
+            "resident_attestation",
+            "numbering_bridge",
+            "archive_slot",
+            "unconfirmed_lead"
+          ]
+        },
+        "repositoryCode": { "$ref": "#/$defs/RepositoryCode" },
+        "archiveReference": { "type": "string", "minLength": 3 },
+        "transcriptionStatus": { "$ref": "#/$defs/TranscriptionStatus" },
+        "evidenceConfidence": { "$ref": "#/$defs/EvidenceConfidence" },
+        "sourceCitation": { "type": "string", "minLength": 5 },
+        "sourceUrl": {
+          "type": "string",
+          "pattern": "^https://"
+        },
+        "sourceIds": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "pattern": "^[a-z0-9_]+$" }
+        },
+        "relatedArchiveId": { "type": "string", "minLength": 2 },
+        "historicAddress": { "$ref": "#/$defs/HistoricAddress" },
+        "modernBayLink": { "$ref": "#/$defs/ModernBayLink" },
+        "resident": {
+          "type": "object",
+          "required": [
+            "name",
+            "surnameVariants",
+            "attestedDateDisplay",
+            "earliestAttested",
+            "latestAttested",
+            "tradeOrRole",
+            "biography"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "name": { "type": "string", "minLength": 2 },
+            "surnameVariants": {
+              "type": "array",
+              "minItems": 1,
+              "items": { "type": "string", "minLength": 1 }
+            },
+            "attestedDateDisplay": {
+              "type": "string",
+              "minLength": 4,
+              "not": {
+                "pattern": "1911[-–]1934\\+|c\\.\\s*1912[-–]1947"
+              }
+            },
+            "earliestAttested": { "type": "string", "minLength": 4 },
+            "latestAttested": { "type": "string", "minLength": 4 },
+            "tradeOrRole": { "type": "string", "minLength": 3 },
+            "biography": { "type": "string", "minLength": 10 },
+            "highlight": { "type": "string", "minLength": 2 }
+          }
+        },
+        "transcriptionText": {
+          "type": "string",
+          "not": {
+            "pattern": "[Ss][Tt]6\\s*8[Pp][Ee]|[Nn][Oo][Rr][Tt][Oo][Nn]\\s+[Gg][Rr][Ee][Ee][Nn]"
+          }
+        },
+        "notes": { "type": "string" }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": { "recordType": { "const": "resident_attestation" } }
+          },
+          "then": {
+            "required": ["historicAddress", "resident"]
+          }
+        },
+        {
+          "if": {
+            "properties": { "recordType": { "const": "numbering_bridge" } }
+          },
+          "then": {
+            "required": ["historicAddress", "modernBayLink"]
+          }
+        },
+        {
+          "if": {
+            "properties": { "recordType": { "const": "unconfirmed_lead" } }
+          },
+          "then": {
+            "properties": {
+              "evidenceConfidence": { "const": "unconfirmed" }
+            }
+          }
+        }
+      ]
+    },
+    "FollowUpTask": {
+      "type": "object",
+      "required": [
+        "id",
+        "subject",
+        "repositoryCode",
+        "archiveReference",
+        "transcriptionStatus",
+        "evidenceConfidence",
+        "sourceCitation",
+        "sourceIds",
+        "notes"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "minLength": 3 },
+        "relatedOldNo": {
+          "type": "string",
+          "pattern": "^No\\.\\s+[0-9]+[A-Za-z]?$"
+        },
+        "subject": { "type": "string", "minLength": 3 },
+        "repositoryCode": { "$ref": "#/$defs/RepositoryCode" },
+        "archiveReference": { "type": "string", "minLength": 3 },
+        "transcriptionStatus": { "$ref": "#/$defs/TranscriptionStatus" },
+        "evidenceConfidence": { "$ref": "#/$defs/EvidenceConfidence" },
+        "sourceCitation": { "type": "string", "minLength": 5 },
+        "sourceUrl": {
+          "type": "string",
+          "pattern": "^https://"
+        },
+        "sourceIds": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "pattern": "^[a-z0-9_]+$" }
+        },
+        "notes": {
+          "type": "string",
+          "minLength": 10,
+          "not": {
+            "pattern": "[Ss][Tt]6\\s*8[Pp][Ee]|[Nn][Oo][Rr][Tt][Oo][Nn]\\s+[Gg][Rr][Ee][Ee][Nn]"
+          }
+        }
+      }
+    }
+  }
+}
