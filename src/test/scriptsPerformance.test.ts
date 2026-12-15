@@ -485,3 +485,332 @@ describe('scripts/research/* — bounded concurrency and deterministic ordering'
     }
   });
 });
+
+describe('scripts/lib/canonical-url.mjs & scripts/lib/http-cache.mjs — canonicalization, TTL cache, coalescing, and check-links deduplication', () => {
+  it('canonicalizes scheme, host, default ports, fragments, tracking params, query order, and trailing slashes', async () => {
+    const { canonicalizeUrl } = await importScript('scripts/lib/canonical-url.mjs');
+
+    expect(
+      canonicalizeUrl(
+        'HTTPS://CreativeCommons.ORG:443/licenses/by-sa/2.0/?utm_source=x&fbclid=abc&b=2&a=1#section'
+      )
+    ).toBe('https://creativecommons.org/licenses/by-sa/2.0?a=1&b=2');
+
+    expect(canonicalizeUrl('https://creativecommons.org/licenses/by-sa/2.0/')).toBe(
+      canonicalizeUrl('https://creativecommons.org/licenses/by-sa/2.0')
+    );
+
+    expect(canonicalizeUrl('http://Example.COM:80/')).toBe('http://example.com/');
+  });
+
+  it('caches 2xx responses on disk, respects TTL expiry and noCache, coalesces in-flight requests, and recovers from corrupted cache files', async () => {
+    const { createHttpCache } = await importScript('scripts/lib/http-cache.mjs');
+    const cacheDir = makeTempDir('http-cache-test-');
+    let nowMs = Date.parse('2026-06-15T12:00:00Z');
+    let networkCalls = 0;
+
+    const cache = createHttpCache({
+      cacheDir,
+      defaultTtlSeconds: 60,
+      now: () => nowMs,
+    });
+
+    const fetcher = async () => {
+      networkCalls += 1;
+      await new Promise((r) => setTimeout(r, 15));
+      return { status: 200, headers: { 'content-type': 'application/json' }, body: { call: networkCalls } };
+    };
+
+    // Concurrent identical requests coalesce into 1 network call
+    const [r1, r2] = await Promise.all([
+      cache.getOrFetch('https://example.test/data/?b=2&a=1&utm_medium=email', fetcher),
+      cache.getOrFetch('https://example.test/data?a=1&b=2', fetcher),
+    ]);
+    expect(networkCalls).toBe(1);
+    expect(r1.body).toEqual({ call: 1 });
+    expect(r2.body).toEqual({ call: 1 });
+
+    // Repeat call within TTL hits disk cache
+    const r3 = await cache.getOrFetch('https://example.test/data?a=1&b=2', fetcher);
+    expect(r3.fromCache).toBe(true);
+    expect(networkCalls).toBe(1);
+
+    // Corrupted JSON file falls back cleanly to live fetch and overwrites
+    fs.writeFileSync(cache.entryPath(r3.cacheKey), '{corrupted-json', 'utf8');
+    const r4 = await cache.getOrFetch('https://example.test/data?a=1&b=2', fetcher);
+    expect(r4.fromCache).toBe(false);
+    expect(networkCalls).toBe(2);
+
+    // Advancing clock past expiresAt triggers fresh fetch
+    nowMs += 61_000;
+    const r5 = await cache.getOrFetch('https://example.test/data?a=1&b=2', fetcher);
+    expect(r5.fromCache).toBe(false);
+    expect(networkCalls).toBe(3);
+
+    // noCache bypasses fresh cache
+    const r6 = await cache.getOrFetch('https://example.test/data?a=1&b=2', fetcher, { noCache: true });
+    expect(r6.fromCache).toBe(false);
+    expect(networkCalls).toBe(4);
+  });
+
+  it('caches research scripts across repeat runs, deduplicates inputs/outputs, and collapses trailing-slash URLs in check-links.mjs', async () => {
+    const { querySquares } = await importScript('scripts/research/query-geograph.mjs');
+    const { searchQueries } = await importScript('scripts/research/query-internet-archive.mjs');
+    const { queryTnaDiscovery, queryPlanningData, queryLondonGazette } = await importScript(
+      'scripts/research/query-uk-open-data.mjs'
+    );
+    const { buildUniqueLinksMap } = await importScript('scripts/check-links.mjs');
+
+    let requestCount = 0;
+    const mock = await startMockServer((req, res) => {
+      requestCount += 1;
+      const parsed = new URL(req.url!, 'http://127.0.0.1');
+      res.writeHead(200, { 'content-type': 'application/json' });
+      if (parsed.pathname === '/geograph') {
+        const sq = parsed.searchParams.get('text') ?? '';
+        res.end(JSON.stringify({ items: [{ guid: sq, title: `Photo ${sq}`, author: 'Tester' }] }));
+        return;
+      }
+      if (parsed.pathname === '/ia') {
+        res.end(
+          JSON.stringify({
+            response: { numFound: 1, docs: [{ identifier: 'ia-1', title: 'Bucknall Directory' }] },
+          })
+        );
+        return;
+      }
+      if (parsed.pathname === '/tna') {
+        // Both queries return the same record ID to verify output deduplication
+        res.end(JSON.stringify({ records: [{ id: 'C999', title: 'Shared TNA Record' }] }));
+        return;
+      }
+      if (parsed.pathname === '/planning') {
+        res.end(JSON.stringify({ entities: [{ entity: 'E1', name: 'Bucknall Site' }] }));
+        return;
+      }
+      if (parsed.pathname === '/gazette') {
+        res.end(JSON.stringify({ entry: [{ id: 'G999', title: 'Shared Gazette Notice' }] }));
+        return;
+      }
+      res.writeHead(404);
+      res.end();
+    });
+
+    const cacheDir = makeTempDir('research-cache-test-');
+    let nowMs = Date.parse('2026-06-15T12:00:00Z');
+    const common = { cacheDir, cacheTtlSeconds: 120, now: () => nowMs, sleep: async () => {} };
+
+    try {
+      // Duplicate grid squares collapse to 1 request
+      await querySquares(['SJ9047', 'sj9047'], 5, { apiBaseUrl: `${mock.url}/geograph`, ...common });
+      expect(requestCount).toBe(1);
+      // Repeat run within TTL makes 0 requests
+      await querySquares(['SJ9047'], 5, { apiBaseUrl: `${mock.url}/geograph`, ...common });
+      expect(requestCount).toBe(1);
+
+      // Duplicate IA queries collapse to 1 request, repeat run makes 0 requests
+      await searchQueries(['"Trent Terrace"', '"Trent Terrace"'], 5, {
+        apiBaseUrl: `${mock.url}/ia`,
+        ...common,
+      });
+      expect(requestCount).toBe(2);
+      await searchQueries(['"Trent Terrace"'], 5, { apiBaseUrl: `${mock.url}/ia`, ...common });
+      expect(requestCount).toBe(2);
+
+      // TNA, Planning, Gazette deduplicate outputs & hit cache on repeat run
+      const tna1 = await queryTnaDiscovery({
+        apiBaseUrl: `${mock.url}/tna`,
+        queries: ['"Trent Terrace"', '"Bucknall Saw Mills"'],
+        ...common,
+      });
+      expect(tna1.records).toHaveLength(1);
+      const countAfterTna = requestCount;
+      await queryTnaDiscovery({
+        apiBaseUrl: `${mock.url}/tna`,
+        queries: ['"Trent Terrace"', '"Bucknall Saw Mills"'],
+        ...common,
+      });
+      expect(requestCount).toBe(countAfterTna);
+
+      const planning1 = await queryPlanningData({ apiBaseUrl: `${mock.url}/planning`, ...common });
+      expect(planning1.entities).toHaveLength(3);
+      const countAfterPlanning = requestCount;
+      await queryPlanningData({ apiBaseUrl: `${mock.url}/planning`, ...common });
+      expect(requestCount).toBe(countAfterPlanning);
+
+      const gaz1 = await queryLondonGazette({
+        apiBaseUrl: `${mock.url}/gazette`,
+        queries: ['"Trent Terrace"', '"Leek Road, Bucknall"'],
+        ...common,
+      });
+      expect(gaz1.notices).toHaveLength(1);
+      const countAfterGaz = requestCount;
+      await queryLondonGazette({
+        apiBaseUrl: `${mock.url}/gazette`,
+        queries: ['"Trent Terrace"', '"Leek Road, Bucknall"'],
+        ...common,
+      });
+      expect(requestCount).toBe(countAfterGaz);
+
+      // check-links.mjs collapses trailing-slash license variants into one canonical entry
+      const uniqueMap = buildUniqueLinksMap([
+        { url: 'https://creativecommons.org/licenses/by-sa/2.0/', hostname: 'creativecommons.org', location: 'a' },
+        { url: 'https://creativecommons.org/licenses/by-sa/2.0', hostname: 'creativecommons.org', location: 'b' },
+      ]);
+      expect(uniqueMap.size).toBe(1);
+      expect(uniqueMap.has('https://creativecommons.org/licenses/by-sa/2.0')).toBe(true);
+    } finally {
+      await mock.close();
+    }
+  });
+});
+
+describe('scripts/lib/firecrawl-guard.mjs — concurrency cap <= 2, quota ledger, crawl caps, and HTTP 402/429 circuit breaker', () => {
+  it('enforces peak concurrency <= 2 across parallel stages in query-uk-open-data.mjs', async () => {
+    const { mapWithFirecrawlConcurrency, createSlotPool } = await importScript(
+      'scripts/lib/firecrawl-guard.mjs'
+    );
+    const { queryTnaDiscovery, queryPlanningData, queryLondonGazette } = await importScript(
+      'scripts/research/query-uk-open-data.mjs'
+    );
+
+    await expect(mapWithFirecrawlConcurrency([1, 2, 3], 3, (x: number) => x)).rejects.toThrow(
+      RangeError
+    );
+
+    let active = 0;
+    let peakActive = 0;
+    const mock = await startMockServer((_req, res) => {
+      active += 1;
+      peakActive = Math.max(peakActive, active);
+      setTimeout(() => {
+        active -= 1;
+        res.writeHead(200, { 'content-type': 'application/json' });
+        res.end(JSON.stringify({ records: [], entities: [], entry: [] }));
+      }, 20);
+    });
+
+    const pool = createSlotPool(2);
+    const cacheDir = makeTempDir('guard-pool-cache-');
+    try {
+      await Promise.all([
+        queryTnaDiscovery({ apiBaseUrl: `${mock.url}/tna`, cacheDir, pool }),
+        queryPlanningData({ apiBaseUrl: `${mock.url}/planning`, cacheDir, pool }),
+        queryLondonGazette({ apiBaseUrl: `${mock.url}/gazette`, cacheDir, pool }),
+      ]);
+      expect(peakActive).toBeLessThanOrEqual(2);
+      expect(peakActive).toBe(2);
+    } finally {
+      await mock.close();
+    }
+  });
+
+  it('persists quota ledger across runs, rolls over on new billing period, enforces caps, and trips circuit breaker on HTTP 402/429', async () => {
+    const {
+      createQuotaLedger,
+      createCircuitBreaker,
+      fetchWithGuard,
+      validateCrawlOptions,
+    } = await importScript('scripts/lib/firecrawl-guard.mjs');
+
+    // Crawl-cap validation
+    expect(validateCrawlOptions()).toEqual({ mode: 'scrape', maxPages: 1, maxDepth: 0 });
+    expect(validateCrawlOptions({ mode: 'crawl', maxPages: 5, maxDepth: 1 })).toEqual({
+      mode: 'crawl',
+      maxPages: 5,
+      maxDepth: 1,
+    });
+    expect(() => validateCrawlOptions({ mode: 'crawl' })).toThrow(/Uncapped crawl rejected/i);
+    expect(() => validateCrawlOptions({ mode: 'crawl', maxPages: 6, maxDepth: 1 })).toThrow(
+      /Invalid crawl maxPages/i
+    );
+    expect(() => validateCrawlOptions({ mode: 'crawl', maxPages: 3, maxDepth: 2 })).toThrow(
+      /Invalid crawl maxDepth/i
+    );
+
+    // Persistent ledger + billing period rollover
+    const ledgerPath = path.join(makeTempDir('ledger-test-'), 'quota-ledger.json');
+    let nowMs = Date.parse('2026-06-15T12:00:00Z');
+
+    const ledger1 = createQuotaLedger({
+      ledgerPath,
+      monthlyPlanCredits: 10,
+      maxRunCredits: 5,
+      safetyReserveCredits: 2,
+      now: () => nowMs,
+    });
+    ledger1.recordUsage({ credits: 4, extractTokens: 200 });
+    expect(ledger1.getSummary().creditsUsed).toBe(4);
+    expect(ledger1.getSummary().creditsRemaining).toBe(4); // 10 - 2 reserve - 4 used
+    expect(() => ledger1.checkBudget({ credits: 2 })).toThrow(/Per-run credit cap/i);
+
+    // Second run loads persisted state
+    const ledger2 = createQuotaLedger({
+      ledgerPath,
+      monthlyPlanCredits: 10,
+      maxRunCredits: 10,
+      safetyReserveCredits: 2,
+      now: () => nowMs,
+    });
+    expect(ledger2.getSummary().creditsUsed).toBe(4);
+    expect(() => ledger2.checkBudget({ credits: 5 })).toThrow(/Monthly free-tier credit budget/i);
+
+    // Advance into July -> billing period rolls over cleanly
+    nowMs = Date.parse('2026-07-01T00:00:01Z');
+    expect(ledger2.getSummary().creditsUsed).toBe(0);
+    expect(ledger2.getSummary().creditsRemaining).toBe(8);
+
+    // HTTP 402 & sustained HTTP 429 against local mock server
+    let statusToReturn = 402;
+    let hits = 0;
+    const mock = await startMockServer((_req, res) => {
+      hits += 1;
+      if (statusToReturn === 429) {
+        res.writeHead(429, { 'retry-after': '0' });
+        res.end('Too Many Requests');
+        return;
+      }
+      res.writeHead(statusToReturn);
+      res.end('Payment Required');
+    });
+
+    try {
+      const cb402 = createCircuitBreaker();
+      await expect(
+        fetchWithGuard(mock.url, {}, { circuitBreaker: cb402, sleep: async () => {}, maxRetries: 2 })
+      ).rejects.toThrow(/402/);
+      expect(hits).toBe(1); // zero retries on 402
+      expect(cb402.isOpen).toBe(true);
+
+      // Subsequent call is blocked immediately without hitting server
+      await expect(
+        fetchWithGuard(mock.url, {}, { circuitBreaker: cb402, sleep: async () => {} })
+      ).rejects.toThrow(/Circuit breaker open/i);
+      expect(hits).toBe(1);
+
+      // Sustained HTTP 429 retries with backoff and trips breaker after 2 consecutive rate-limited requests
+      statusToReturn = 429;
+      hits = 0;
+      const cb429 = createCircuitBreaker({ maxConsecutiveRateLimits: 2 });
+      const res1 = await fetchWithGuard(
+        mock.url,
+        {},
+        { circuitBreaker: cb429, sleep: async () => {}, maxRetries: 2 }
+      );
+      expect(res1.status).toBe(429);
+      expect(hits).toBe(3); // 1 initial + 2 retries
+      expect(cb429.isOpen).toBe(false);
+
+      const res2 = await fetchWithGuard(
+        mock.url,
+        {},
+        { circuitBreaker: cb429, sleep: async () => {}, maxRetries: 2 }
+      );
+      expect(res2.status).toBe(429);
+      expect(cb429.isOpen).toBe(true);
+    } finally {
+      await mock.close();
+    }
+  });
+});
+

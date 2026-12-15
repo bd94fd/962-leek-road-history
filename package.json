@@ -20,6 +20,7 @@
     "research:ia": "node scripts/research/query-internet-archive.mjs",
     "research:uk-gov": "node scripts/research/query-uk-open-data.mjs",
     "research:ocr": "node scripts/research/ocr-archival-scan.mjs",
+    "research:firecrawl": "node scripts/research/crawl-firecrawl.mjs",
     "export:hf-dataset": "node scripts/export-hf-dataset.mjs",
     "verify": "npm run validate:records && npm run lint && npm run check:assets && npm run check:links && npm run check:archive && npm test && npm run build",
     "preview": "vite preview"

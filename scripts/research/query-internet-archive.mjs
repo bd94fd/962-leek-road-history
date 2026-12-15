@@ -9,7 +9,18 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { mapWithConcurrency } from '../lib/concurrency.mjs';
+import {
+  FIRECRAWL_MAX_CONCURRENCY,
+  defaultFirecrawlPool,
+  fetchWithGuard,
+  mapWithFirecrawlConcurrency,
+} from '../lib/firecrawl-guard.mjs';
+import {
+  DEFAULT_CACHE_TTL_SECONDS,
+  DEFAULT_HTTP_CACHE_DIR,
+  createHttpCache,
+} from '../lib/http-cache.mjs';
+import { filterResearchRecords } from '../lib/ingestion-gate.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const USER_AGENT =
@@ -22,7 +33,7 @@ const DEFAULT_QUERIES = [
 ];
 const DEFAULT_API_BASE_URL = 'https://archive.org/advancedsearch.php';
 const REQUEST_TIMEOUT_MS = 15_000;
-export const INTERNET_ARCHIVE_CONCURRENCY = 4;
+export const INTERNET_ARCHIVE_CONCURRENCY = FIRECRAWL_MAX_CONCURRENCY;
 
 function printHelp() {
   console.log(`Usage: node scripts/research/query-internet-archive.mjs [options]
@@ -32,11 +43,13 @@ trade journals, and newspapers mentioning Trent Terrace or the Bucknall/Hanley c
 returning direct BookReader and IIIF manifest URLs.
 
 Options:
-  --query <phrase>   Add/override search query (repeatable; defaults to 4 corridor phrases)
-  --rows <n>         Max hits per query (default: 15)
-  --json             Print full JSON output to stdout
-  --out <path>       Write structured JSON results to file
-  --help, -h         Show this help message
+  --query <phrase>     Add/override search query (repeatable; defaults to 4 corridor phrases)
+  --rows <n>           Max hits per query (default: 15)
+  --no-cache           Bypass local disk cache (.cache/research-http/)
+  --cache-ttl <sec>    Disk cache TTL in seconds (default: ${DEFAULT_CACHE_TTL_SECONDS})
+  --json               Print full JSON output to stdout
+  --out <path>         Write structured JSON results to file
+  --help, -h           Show this help message
 
 Examples:
   npm run research:ia
@@ -49,6 +62,8 @@ function parseArgs(argv) {
   const opts = {
     queries: [...DEFAULT_QUERIES],
     rows: 15,
+    noCache: false,
+    cacheTtlSeconds: DEFAULT_CACHE_TTL_SECONDS,
     json: false,
     out: null,
     help: false,
@@ -60,6 +75,8 @@ function parseArgs(argv) {
       opts.help = true;
     } else if (arg === '--json') {
       opts.json = true;
+    } else if (arg === '--no-cache') {
+      opts.noCache = true;
     } else if (arg === '--out' && argv[i + 1]) {
       opts.out = argv[++i];
     } else if (arg === '--query' && argv[i + 1]) {
@@ -67,6 +84,9 @@ function parseArgs(argv) {
     } else if (arg === '--rows' && argv[i + 1]) {
       const parsed = Number.parseInt(argv[++i], 10);
       if (Number.isFinite(parsed) && parsed > 0) opts.rows = parsed;
+    } else if (arg === '--cache-ttl' && argv[i + 1]) {
+      const parsed = Number.parseInt(argv[++i], 10);
+      if (Number.isFinite(parsed) && parsed >= 0) opts.cacheTtlSeconds = parsed;
     }
   }
   if (customQueries.length > 0) {
@@ -75,7 +95,24 @@ function parseArgs(argv) {
   return opts;
 }
 
-export async function searchInternetArchive(query, rows, apiBaseUrl = DEFAULT_API_BASE_URL) {
+export async function searchInternetArchive(
+  query,
+  rows,
+  apiBaseUrl = DEFAULT_API_BASE_URL,
+  {
+    cache = null,
+    cacheDir = DEFAULT_HTTP_CACHE_DIR,
+    noCache = false,
+    cacheTtlSeconds = DEFAULT_CACHE_TTL_SECONDS,
+    now,
+    sleep,
+    circuitBreaker = null,
+    fetchImpl,
+  } = {}
+) {
+  const activeCache =
+    cache ?? createHttpCache({ cacheDir, defaultTtlSeconds: cacheTtlSeconds, ...(now ? { now } : {}) });
+
   const params = new URLSearchParams();
   params.set('q', `${query} AND mediatype:(texts)`);
   for (const field of ['identifier', 'title', 'date', 'year', 'creator', 'publisher', 'collection']) {
@@ -86,19 +123,41 @@ export async function searchInternetArchive(query, rows, apiBaseUrl = DEFAULT_AP
   params.set('output', 'json');
 
   const url = `${apiBaseUrl}?${params.toString()}`;
-  const res = await fetch(url, {
-    headers: { 'user-agent': USER_AGENT, accept: 'application/json' },
-    signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
-  });
-  if (!res.ok) {
-    throw new Error(`Internet Archive HTTP ${res.status} for ${query}`);
-  }
-  const data = await res.json();
+  const cachedRes = await activeCache.getOrFetch(
+    url,
+    async (canonicalUrl) => {
+      const res = await fetchWithGuard(
+        canonicalUrl,
+        {
+          headers: { 'user-agent': USER_AGENT, accept: 'application/json' },
+        },
+        {
+          timeoutMs: REQUEST_TIMEOUT_MS,
+          maxRetries: 2,
+          circuitBreaker,
+          ...(sleep ? { sleep } : {}),
+          ...(fetchImpl ? { fetchImpl } : {}),
+        }
+      );
+      if (!res.ok) {
+        throw new Error(`Internet Archive HTTP ${res.status} for ${query}`);
+      }
+      const data = await res.json();
+      return {
+        status: res.status,
+        headers: { 'content-type': res.headers?.get?.('content-type') ?? 'application/json' },
+        body: data,
+      };
+    },
+    { ttlSeconds: cacheTtlSeconds, noCache }
+  );
+
+  const data = cachedRes.body;
   const docs = Array.isArray(data?.response?.docs) ? data.response.docs : [];
   const numFound = Number(data?.response?.numFound ?? docs.length);
   const cleanSearchParam = query.replace(/^"|"$/g, '');
 
-  const hits = docs.map((doc) => {
+  const rawHits = docs.map((doc) => {
     const id = String(doc.identifier ?? '');
     return {
       query,
@@ -114,32 +173,67 @@ export async function searchInternetArchive(query, rows, apiBaseUrl = DEFAULT_AP
     };
   });
 
-  return { query, numFound, returned: hits.length, hits };
+  const { accepted: hits, rejected } = filterResearchRecords(rawHits);
+
+  return { query, numFound, returned: hits.length, fromCache: cachedRes.fromCache, hits, rejected };
 }
 
 export async function searchQueries(
   queries,
   rows,
-  { apiBaseUrl = DEFAULT_API_BASE_URL, concurrency = INTERNET_ARCHIVE_CONCURRENCY } = {}
+  {
+    apiBaseUrl = DEFAULT_API_BASE_URL,
+    concurrency = INTERNET_ARCHIVE_CONCURRENCY,
+    cacheDir = DEFAULT_HTTP_CACHE_DIR,
+    noCache = false,
+    cacheTtlSeconds = DEFAULT_CACHE_TTL_SECONDS,
+    now,
+    sleep,
+    pool = defaultFirecrawlPool,
+    circuitBreaker = null,
+    fetchImpl,
+  } = {}
 ) {
-  const outcomes = await mapWithConcurrency(queries, concurrency, async (query) => {
-    try {
-      return { ok: true, group: await searchInternetArchive(query, rows, apiBaseUrl) };
-    } catch (err) {
-      return { ok: false, query, error: err instanceof Error ? err.message : String(err) };
-    }
-  });
+  const cache = createHttpCache({ cacheDir, defaultTtlSeconds: cacheTtlSeconds, ...(now ? { now } : {}) });
+  const uniqueQueries = Array.from(new Set(queries.map((q) => String(q).trim()).filter(Boolean)));
+
+  const outcomes = await mapWithFirecrawlConcurrency(
+    uniqueQueries,
+    concurrency,
+    async (query) => {
+      try {
+        return {
+          ok: true,
+          group: await searchInternetArchive(query, rows, apiBaseUrl, {
+            cache,
+            noCache,
+            cacheTtlSeconds,
+            sleep,
+            circuitBreaker,
+            fetchImpl,
+          }),
+        };
+      } catch (err) {
+        return { ok: false, query, error: err instanceof Error ? err.message : String(err) };
+      }
+    },
+    { pool }
+  );
 
   const groups = [];
+  const rejected = [];
   const errors = [];
   for (const outcome of outcomes) {
     if (outcome.ok) {
       groups.push(outcome.group);
+      if (Array.isArray(outcome.group.rejected)) {
+        rejected.push(...outcome.group.rejected);
+      }
     } else {
       errors.push({ query: outcome.query, error: outcome.error });
     }
   }
-  return { groups, errors };
+  return { groups, rejected, errors };
 }
 
 async function main() {
@@ -149,7 +243,10 @@ async function main() {
     return;
   }
 
-  const { groups, errors } = await searchQueries(opts.queries, opts.rows);
+  const { groups, rejected, errors } = await searchQueries(opts.queries, opts.rows, {
+    noCache: opts.noCache,
+    cacheTtlSeconds: opts.cacheTtlSeconds,
+  });
 
   const deduped = new Map();
   for (const g of groups) {
@@ -168,6 +265,7 @@ async function main() {
     queries: groups.map((g) => ({ query: g.query, numFound: g.numFound, returned: g.returned })),
     totalUniqueItems: deduped.size,
     errors,
+    rejected,
     items: [...deduped.values()],
   };
 
@@ -186,7 +284,7 @@ async function main() {
   for (const q of payload.queries) {
     console.log(`  - ${q.query}: ${q.numFound} total match(es) (fetched ${q.returned})`);
   }
-  console.log(`Total unique candidate texts: ${payload.totalUniqueItems}`);
+  console.log(`Total unique candidate texts: ${payload.totalUniqueItems} (${rejected.length} rejected by governance gate)`);
   if (payload.items.length > 0) {
     console.log('\nTop candidate hits:');
     for (const item of payload.items.slice(0, 10)) {

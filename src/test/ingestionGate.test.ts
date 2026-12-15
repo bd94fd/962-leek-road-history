@@ -1,0 +1,271 @@
+import http from 'node:http';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { pathToFileURL } from 'node:url';
+import { afterEach, describe, expect, it } from 'vitest';
+
+const REPO_ROOT = path.resolve(__dirname, '..', '..');
+
+async function importScript(relPath: string) {
+  return import(pathToFileURL(path.join(REPO_ROOT, relPath)).href);
+}
+
+async function startMockServer(
+  handler: (req: http.IncomingMessage, res: http.ServerResponse) => void
+): Promise<{ url: string; close: () => Promise<void> }> {
+  const server = http.createServer((req, res) => {
+    res.setHeader('access-control-allow-origin', '*');
+    res.setHeader('access-control-allow-headers', '*');
+    if (req.method === 'OPTIONS') {
+      res.writeHead(204);
+      res.end();
+      return;
+    }
+    handler(req, res);
+  });
+  await new Promise<void>((resolve) => server.listen(0, '127.0.0.1', () => resolve()));
+  const address = server.address();
+  if (!address || typeof address === 'string') {
+    throw new Error('Failed to bind local mock HTTP server');
+  }
+  return {
+    url: `http://127.0.0.1:${address.port}`,
+    close: () =>
+      new Promise<void>((resolve, reject) =>
+        server.close((err) => (err ? reject(err) : resolve()))
+      ),
+  };
+}
+
+const tempDirs: string[] = [];
+function makeTempDir(prefix: string): string {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), prefix));
+  tempDirs.push(dir);
+  return dir;
+}
+
+afterEach(() => {
+  while (tempDirs.length > 0) {
+    const dir = tempDirs.pop()!;
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+describe('scripts/lib/ingestion-gate.mjs — homonym, domain, and candidate schema governance', () => {
+  it('detects Norton Green / Ball Lane / ST6 8PE homonyms across case and whitespace variants safely', async () => {
+    const { isExcludedHomonym } = await importScript('scripts/lib/ingestion-gate.mjs');
+
+    expect(isExcludedHomonym('Trent Terrace, Norton Green')).toBe(true);
+    expect(isExcludedHomonym('Trent Terrace, Norton   Green, Stoke')).toBe(true);
+    expect(isExcludedHomonym('14 Ball Lane, Stoke-on-Trent')).toBe(true);
+    expect(isExcludedHomonym('Postcode st68pe')).toBe(true);
+    expect(isExcludedHomonym('Postcode ST6 8PE')).toBe(true);
+
+    expect(isExcludedHomonym('962 Leek Road, Bucknall, ST1 6AT')).toBe(false);
+    expect(isExcludedHomonym('')).toBe(false);
+    expect(isExcludedHomonym(null)).toBe(false);
+    expect(isExcludedHomonym(undefined)).toBe(false);
+    expect(isExcludedHomonym(12345)).toBe(false);
+  });
+
+  it('rejects disallowed domains and subdomains while allowing primary archival domains', async () => {
+    const { isDisallowedUrl, DISALLOWED_DOMAINS } = await importScript(
+      'scripts/lib/ingestion-gate.mjs'
+    );
+
+    expect(DISALLOWED_DOMAINS).toEqual(['wikipedia.org', 'geni.com']);
+    expect(isDisallowedUrl('https://wikipedia.org/wiki/Bucknall')).toBe(true);
+    expect(isDisallowedUrl('https://en.wikipedia.org/wiki/Bucknall')).toBe(true);
+    expect(isDisallowedUrl('https://www.geni.com/people/John-Doe/1234')).toBe(true);
+    expect(isDisallowedUrl('https://geni.com/surnames/leese')).toBe(true);
+
+    expect(isDisallowedUrl('https://discovery.nationalarchives.gov.uk/details/r/C1657094')).toBe(
+      false
+    );
+    expect(isDisallowedUrl('https://www.thegazette.co.uk/London/issue/29000')).toBe(false);
+    expect(isDisallowedUrl(null)).toBe(false);
+    expect(isDisallowedUrl(undefined)).toBe(false);
+    expect(isDisallowedUrl('not-a-url')).toBe(false);
+  });
+
+  it('splits raw research hits into accepted and rejected arrays with explicit reasons', async () => {
+    const { filterResearchRecords } = await importScript('scripts/lib/ingestion-gate.mjs');
+
+    const records = [
+      {
+        id: 'ok-1',
+        title: 'Trent Terrace, Leek Road, Bucknall (ST1 6AT)',
+        url: 'https://discovery.nationalarchives.gov.uk/details/r/C1657094',
+      },
+      {
+        id: 'bad-homonym',
+        title: 'Trent Terrace, Ball Lane, Norton  Green (st68pe)',
+        url: 'https://archive.org/details/sample',
+      },
+      {
+        id: 'bad-domain',
+        title: 'Bucknall article',
+        url: 'https://en.wikipedia.org/wiki/Bucknall,_Staffordshire',
+      },
+      null,
+    ];
+
+    const { accepted, rejected } = filterResearchRecords(records);
+    expect(accepted).toHaveLength(1);
+    expect(accepted[0].id).toBe('ok-1');
+    expect(rejected).toHaveLength(3);
+    expect(rejected[0].reasons.some((r: string) => r.includes('excluded_homonym'))).toBe(true);
+    expect(rejected[1].reasons.some((r: string) => r.includes('disallowed_domain'))).toBe(true);
+    expect(rejected[2].reasons.some((r: string) => r.includes('malformed_record'))).toBe(true);
+  });
+
+  it('validates candidate drafts against #/$defs/TranscriptionRecord and enforces unconfirmed_lead rules', async () => {
+    const { validateCandidateTranscription } = await importScript(
+      'scripts/lib/ingestion-gate.mjs'
+    );
+
+    const validDraft = {
+      id: 'firecrawl_lead_test01',
+      recordType: 'unconfirmed_lead',
+      repositoryCode: 'GAZETTE',
+      archiveReference: 'London Gazette Issue 29000',
+      transcriptionStatus: 'pending',
+      evidenceConfidence: 'unconfirmed',
+      sourceCitation: 'London Gazette Issue 29000, Bucknall, Stoke-on-Trent',
+      sourceUrl: 'https://www.thegazette.co.uk/London/issue/29000',
+      sourceIds: ['firecrawl_unverified_lead'],
+      transcriptionText: 'Notice mentioning Trent Terrace, Leek Road, Bucknall.',
+      notes: 'Requires primary archive verification.',
+    };
+
+    expect(validateCandidateTranscription(validDraft)).toEqual({ valid: true, errors: [] });
+
+    // unconfirmed_lead cannot claim evidenceConfidence: 'verified'
+    const badConfidence = validateCandidateTranscription({
+      ...validDraft,
+      evidenceConfidence: 'verified',
+    });
+    expect(badConfidence.valid).toBe(false);
+    expect(badConfidence.errors.some((e: string) => e.includes('evidenceConfidence'))).toBe(true);
+
+    // Homonym in transcriptionText fails
+    const badHomonym = validateCandidateTranscription({
+      ...validDraft,
+      transcriptionText: 'Located at Ball Lane, Norton Green, ST6 8PE.',
+    });
+    expect(badHomonym.valid).toBe(false);
+    expect(badHomonym.errors.some((e: string) => e.includes('homonym') || e.includes('not'))).toBe(
+      true
+    );
+
+    // Disallowed domain in sourceUrl fails
+    const badDomain = validateCandidateTranscription({
+      ...validDraft,
+      sourceUrl: 'https://en.wikipedia.org/wiki/Trent_Terrace',
+    });
+    expect(badDomain.valid).toBe(false);
+    expect(badDomain.errors.some((e: string) => e.includes('disallowed secondary domain'))).toBe(
+      true
+    );
+  });
+
+  it('filters homonym and disallowed-domain hits end-to-end in queryTnaDiscovery, queryLondonGazette, and searchQueries', async () => {
+    const { queryTnaDiscovery, queryLondonGazette } = await importScript(
+      'scripts/research/query-uk-open-data.mjs'
+    );
+    const { searchQueries } = await importScript('scripts/research/query-internet-archive.mjs');
+
+    const mock = await startMockServer((req, res) => {
+      const parsed = new URL(req.url!, 'http://127.0.0.1');
+      res.writeHead(200, { 'content-type': 'application/json' });
+
+      if (parsed.pathname === '/tna') {
+        res.end(
+          JSON.stringify({
+            records: [
+              { id: 'C100', reference: 'IR 58/1', title: 'Trent Terrace, Bucknall, ST1 6AT' },
+              { id: 'C101', reference: 'IR 58/2', title: 'Trent Terrace, Norton Green, ST6 8PE' },
+            ],
+          })
+        );
+        return;
+      }
+
+      if (parsed.pathname === '/gazette') {
+        res.end(
+          JSON.stringify({
+            entry: [
+              {
+                id: 'gaz-1',
+                title: 'Leek Road, Bucknall notice',
+                link: [{ '@rel': 'alternate', '@href': 'https://www.thegazette.co.uk/notice/1' }],
+              },
+              {
+                id: 'gaz-2',
+                title: 'Ball Lane property notice',
+                link: [{ '@rel': 'alternate', '@href': 'https://www.thegazette.co.uk/notice/2' }],
+              },
+              {
+                id: 'gaz-3',
+                title: 'Secondary mirror',
+                link: [{ '@rel': 'alternate', '@href': 'https://en.wikipedia.org/wiki/Notice' }],
+              },
+            ],
+          })
+        );
+        return;
+      }
+
+      if (parsed.pathname === '/ia') {
+        res.end(
+          JSON.stringify({
+            response: {
+              numFound: 2,
+              docs: [
+                { identifier: 'bucknall-1913', title: 'John Bull 1913 - 16 Trent Terrace Bucknall' },
+                { identifier: 'norton-1914', title: 'Directory - 5 Trent Terrace, Norton Green' },
+              ],
+            },
+          })
+        );
+        return;
+      }
+
+      res.writeHead(404);
+      res.end();
+    });
+
+    const cacheDir = makeTempDir('ingestion-gate-cache-');
+    try {
+      const tna = await queryTnaDiscovery({
+        apiBaseUrl: `${mock.url}/tna`,
+        queries: ['"Trent Terrace"'],
+        cacheDir,
+      });
+      expect(tna.records.map((r: { id: string }) => r.id)).toEqual(['C100']);
+      expect(tna.rejected).toHaveLength(1);
+      expect(tna.rejected[0].record.id).toBe('C101');
+
+      const gazette = await queryLondonGazette({
+        apiBaseUrl: `${mock.url}/gazette`,
+        queries: ['"Trent Terrace"'],
+        cacheDir,
+      });
+      expect(gazette.notices.map((n: { id: string }) => n.id)).toEqual(['gaz-1']);
+      expect(gazette.rejected).toHaveLength(2);
+
+      const ia = await searchQueries(['"Trent Terrace"'], 10, {
+        apiBaseUrl: `${mock.url}/ia`,
+        cacheDir,
+      });
+      expect(ia.groups[0].hits.map((h: { identifier: string }) => h.identifier)).toEqual([
+        'bucknall-1913',
+      ]);
+      expect(ia.rejected).toHaveLength(1);
+      expect(ia.rejected[0].record.identifier).toBe('norton-1914');
+    } finally {
+      await mock.close();
+    }
+  });
+});

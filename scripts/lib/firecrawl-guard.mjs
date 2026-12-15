@@ -1,0 +1,552 @@
+/**
+ * Shared Firecrawl guard module and persistent quota ledger.
+ *
+ * Enforces free-tier Firecrawl guardrails:
+ *  - Hard max concurrency of 2 (matching live free-tier maxConcurrency: 2)
+ *  - Shared process-wide concurrency slot pool across parallel stages
+ *  - Persistent atomic JSON quota ledger under .cache/firecrawl/quota-ledger.json
+ *  - Per-run caps (default 20 credits, 1000 extract tokens) & monthly ceilings
+ *    (1000 plan credits, 15000 extract tokens) with configurable safety reserve
+ *  - Explicit crawl caps (maxPages <= 5, maxDepth <= 1); defaults to single-page scrape
+ *  - Fail-closed circuit breaker & bounded retry helper (immediate halt on HTTP 402;
+ *    Retry-After / exponential backoff on HTTP 429 & 5xx up to 2 retries / 3 attempts)
+ */
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { mapWithConcurrency } from './concurrency.mjs';
+import { writeJsonAtomic } from './http-cache.mjs';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+const REPO_ROOT = path.resolve(__dirname, '..', '..');
+
+export const FIRECRAWL_MAX_CONCURRENCY = 2;
+export const MONTHLY_PLAN_CREDITS = 1000;
+export const MONTHLY_EXTRACT_TOKENS = 15_000;
+export const DEFAULT_PER_RUN_CREDITS = 20;
+export const DEFAULT_PER_RUN_EXTRACT_TOKENS = 1000;
+export const MAX_CRAWL_PAGES = 5;
+export const MAX_CRAWL_DEPTH = 1;
+export const DEFAULT_LEDGER_PATH = path.join(REPO_ROOT, '.cache', 'firecrawl', 'quota-ledger.json');
+
+const TRANSIENT_STATUSES = new Set([429, 500, 502, 503, 504]);
+
+export class QuotaError extends Error {
+  constructor(message, { code = 'QUOTA_EXCEEDED', status = null } = {}) {
+    super(message);
+    this.name = 'QuotaError';
+    this.code = code;
+    this.status = status;
+  }
+}
+
+export class CircuitBreakerOpenError extends Error {
+  constructor(reason) {
+    super(`Circuit breaker open: ${reason}`);
+    this.name = 'CircuitBreakerOpenError';
+    this.code = 'CIRCUIT_OPEN';
+    this.reason = reason;
+  }
+}
+
+/**
+ * Creates a bounded concurrency slot pool. When `enforceFirecrawlCap` is true
+ * (default), rejects any `maxConcurrency > 2`.
+ *
+ * @param {number} [maxConcurrency=2]
+ * @param {{ enforceFirecrawlCap?: boolean }} [options]
+ */
+export function createSlotPool(
+  maxConcurrency = FIRECRAWL_MAX_CONCURRENCY,
+  { enforceFirecrawlCap = true } = {}
+) {
+  if (!Number.isInteger(maxConcurrency) || maxConcurrency < 1) {
+    throw new RangeError(
+      `Invalid concurrency limit "${maxConcurrency}": expected an integer >= 1`
+    );
+  }
+  if (enforceFirecrawlCap && maxConcurrency > FIRECRAWL_MAX_CONCURRENCY) {
+    throw new RangeError(
+      `Concurrency ${maxConcurrency} exceeds Firecrawl free-tier maximum of ${FIRECRAWL_MAX_CONCURRENCY}`
+    );
+  }
+
+  let active = 0;
+  const waiters = [];
+
+  async function acquire() {
+    if (active < maxConcurrency) {
+      active += 1;
+      return;
+    }
+    await new Promise((resolve) => waiters.push(resolve));
+    active += 1;
+  }
+
+  function release() {
+    active -= 1;
+    const next = waiters.shift();
+    if (next) next();
+  }
+
+  async function run(fn) {
+    await acquire();
+    try {
+      return await fn();
+    } finally {
+      release();
+    }
+  }
+
+  return {
+    maxConcurrency,
+    get activeCount() {
+      return active;
+    },
+    run,
+  };
+}
+
+/**
+ * Shared process-wide concurrency slot pool (max 2) so parallel stages
+ * such as Promise.all in query-uk-open-data.mjs never exceed 2 active jobs.
+ */
+export const defaultFirecrawlPool = createSlotPool(FIRECRAWL_MAX_CONCURRENCY);
+
+/**
+ * Wraps `mapWithConcurrency` while rejecting any concurrency > 2 and
+ * routing work through a shared concurrency slot pool.
+ *
+ * @template T, R
+ * @param {Iterable<T>} items
+ * @param {number} concurrency
+ * @param {(item: T, index: number) => Promise<R> | R} workerFn
+ * @param {{ pool?: ReturnType<typeof createSlotPool> }} [options]
+ * @returns {Promise<R[]>}
+ */
+export async function mapWithFirecrawlConcurrency(
+  items,
+  concurrency = FIRECRAWL_MAX_CONCURRENCY,
+  workerFn,
+  { pool = defaultFirecrawlPool } = {}
+) {
+  if (!Number.isInteger(concurrency) || concurrency < 1) {
+    throw new RangeError(
+      `Invalid Firecrawl concurrency "${concurrency}": expected an integer between 1 and ${FIRECRAWL_MAX_CONCURRENCY}`
+    );
+  }
+  if (concurrency > FIRECRAWL_MAX_CONCURRENCY) {
+    throw new RangeError(
+      `Concurrency ${concurrency} exceeds Firecrawl free-tier maximum of ${FIRECRAWL_MAX_CONCURRENCY}`
+    );
+  }
+
+  return mapWithConcurrency(items, concurrency, (item, index) =>
+    pool.run(() => workerFn(item, index))
+  );
+}
+
+/**
+ * Validates Firecrawl crawl/scrape request options.
+ * Defaults to single-page `scrape` mode and rejects any multi-page `crawl`
+ * request that lacks explicit `maxPages <= 5` and `maxDepth <= 1`.
+ *
+ * @param {{ mode?: string, maxPages?: number, maxDepth?: number }} [options]
+ */
+export function validateCrawlOptions(options = {}) {
+  const mode = options.mode ?? 'scrape';
+  if (!['scrape', 'extract', 'crawl'].includes(mode)) {
+    throw new RangeError(`Unsupported Firecrawl mode "${mode}": expected scrape, extract, or crawl`);
+  }
+
+  if (mode === 'crawl') {
+    if (options.maxPages === undefined || options.maxPages === null) {
+      throw new RangeError(
+        `Uncapped crawl rejected: explicit maxPages (1..${MAX_CRAWL_PAGES}) is required`
+      );
+    }
+    if (!Number.isInteger(options.maxPages) || options.maxPages < 1 || options.maxPages > MAX_CRAWL_PAGES) {
+      throw new RangeError(
+        `Invalid crawl maxPages "${options.maxPages}": must be an integer between 1 and ${MAX_CRAWL_PAGES}`
+      );
+    }
+    if (options.maxDepth === undefined || options.maxDepth === null) {
+      throw new RangeError(
+        `Uncapped crawl rejected: explicit maxDepth (0..${MAX_CRAWL_DEPTH}) is required`
+      );
+    }
+    if (!Number.isInteger(options.maxDepth) || options.maxDepth < 0 || options.maxDepth > MAX_CRAWL_DEPTH) {
+      throw new RangeError(
+        `Invalid crawl maxDepth "${options.maxDepth}": must be an integer between 0 and ${MAX_CRAWL_DEPTH}`
+      );
+    }
+    return { mode, maxPages: options.maxPages, maxDepth: options.maxDepth };
+  }
+
+  // Even in scrape/extract mode, validate optional page/depth bounds if provided
+  if (options.maxPages !== undefined) {
+    if (!Number.isInteger(options.maxPages) || options.maxPages < 1 || options.maxPages > MAX_CRAWL_PAGES) {
+      throw new RangeError(
+        `Invalid maxPages "${options.maxPages}": must be an integer between 1 and ${MAX_CRAWL_PAGES}`
+      );
+    }
+  }
+  if (options.maxDepth !== undefined) {
+    if (!Number.isInteger(options.maxDepth) || options.maxDepth < 0 || options.maxDepth > MAX_CRAWL_DEPTH) {
+      throw new RangeError(
+        `Invalid maxDepth "${options.maxDepth}": must be an integer between 0 and ${MAX_CRAWL_DEPTH}`
+      );
+    }
+  }
+
+  return {
+    mode,
+    maxPages: options.maxPages ?? 1,
+    maxDepth: options.maxDepth ?? 0,
+  };
+}
+
+function getBillingPeriodBounds(timestampMs) {
+  const date = new Date(timestampMs);
+  const start = new Date(Date.UTC(date.getUTCFullYear(), date.getUTCMonth(), 1, 0, 0, 0, 0));
+  const end = new Date(Date.UTC(date.getUTCFullYear(), date.getUTCMonth() + 1, 1, 0, 0, 0, 0));
+  return {
+    billingPeriodStart: start.toISOString(),
+    billingPeriodEnd: end.toISOString(),
+  };
+}
+
+/**
+ * Persistent atomic JSON quota ledger with per-run and monthly free-tier ceilings
+ * and automatic billing-period rollover.
+ */
+export function createQuotaLedger({
+  ledgerPath = DEFAULT_LEDGER_PATH,
+  monthlyPlanCredits = MONTHLY_PLAN_CREDITS,
+  monthlyExtractTokens = MONTHLY_EXTRACT_TOKENS,
+  maxRunCredits = DEFAULT_PER_RUN_CREDITS,
+  maxRunExtractTokens = DEFAULT_PER_RUN_EXTRACT_TOKENS,
+  safetyReserveCredits = 0,
+  safetyReserveTokens = 0,
+  now = () => Date.now(),
+} = {}) {
+  const resolvedPath = path.resolve(ledgerPath);
+  let runCreditsUsed = 0;
+  let runExtractTokensUsed = 0;
+
+  function freshState(nowMs) {
+    const { billingPeriodStart, billingPeriodEnd } = getBillingPeriodBounds(nowMs);
+    return {
+      version: 1,
+      billingPeriodStart,
+      billingPeriodEnd,
+      monthlyPlanCredits,
+      monthlyExtractTokens,
+      creditsUsed: 0,
+      extractTokensUsed: 0,
+      lastReconciledAt: null,
+      updatedAt: new Date(nowMs).toISOString(),
+    };
+  }
+
+  function loadState() {
+    const nowMs = now();
+    let state = null;
+    if (fs.existsSync(resolvedPath)) {
+      try {
+        const parsed = JSON.parse(fs.readFileSync(resolvedPath, 'utf8'));
+        if (parsed && typeof parsed === 'object' && typeof parsed.billingPeriodEnd === 'string') {
+          state = parsed;
+        }
+      } catch {
+        state = null;
+      }
+    }
+
+    if (!state) {
+      return freshState(nowMs);
+    }
+
+    const endMs = Date.parse(state.billingPeriodEnd);
+    if (!Number.isFinite(endMs) || nowMs >= endMs) {
+      // New billing period started — roll over totals cleanly
+      return freshState(nowMs);
+    }
+
+    return {
+      ...freshState(nowMs),
+      ...state,
+      monthlyPlanCredits,
+      monthlyExtractTokens,
+    };
+  }
+
+  function saveState(state) {
+    writeJsonAtomic(resolvedPath, {
+      ...state,
+      updatedAt: new Date(now()).toISOString(),
+    });
+  }
+
+  function getSummary() {
+    const state = loadState();
+    const effectiveMonthlyCredits = Math.max(0, monthlyPlanCredits - safetyReserveCredits);
+    const effectiveMonthlyTokens = Math.max(0, monthlyExtractTokens - safetyReserveTokens);
+    return {
+      ledgerPath: resolvedPath,
+      billingPeriodStart: state.billingPeriodStart,
+      billingPeriodEnd: state.billingPeriodEnd,
+      monthlyPlanCredits,
+      monthlyExtractTokens,
+      safetyReserveCredits,
+      safetyReserveTokens,
+      creditsUsed: state.creditsUsed,
+      creditsRemaining: Math.max(0, effectiveMonthlyCredits - state.creditsUsed),
+      extractTokensUsed: state.extractTokensUsed,
+      extractTokensRemaining: Math.max(0, effectiveMonthlyTokens - state.extractTokensUsed),
+      runCreditsUsed,
+      runCreditsRemaining: Math.max(0, maxRunCredits - runCreditsUsed),
+      runExtractTokensUsed,
+      runExtractTokensRemaining: Math.max(0, maxRunExtractTokens - runExtractTokensUsed),
+      lastReconciledAt: state.lastReconciledAt,
+      updatedAt: state.updatedAt,
+    };
+  }
+
+  function checkBudget({ credits = 1, extractTokens = 0 } = {}) {
+    const summary = getSummary();
+    if (credits > 0 && runCreditsUsed + credits > maxRunCredits) {
+      throw new QuotaError(
+        `Per-run credit cap exceeded: requested ${credits} credit(s), used ${runCreditsUsed}/${maxRunCredits} in this run`,
+        { code: 'PER_RUN_CREDIT_CAP' }
+      );
+    }
+    if (credits > 0 && credits > summary.creditsRemaining) {
+      throw new QuotaError(
+        `Monthly free-tier credit budget exceeded: requested ${credits} credit(s), only ${summary.creditsRemaining} remaining (used ${summary.creditsUsed}/${monthlyPlanCredits}, safety reserve ${safetyReserveCredits})`,
+        { code: 'MONTHLY_CREDIT_CAP' }
+      );
+    }
+    if (extractTokens > 0 && runExtractTokensUsed + extractTokens > maxRunExtractTokens) {
+      throw new QuotaError(
+        `Per-run extract token cap exceeded: requested ${extractTokens} token(s), used ${runExtractTokensUsed}/${maxRunExtractTokens} in this run`,
+        { code: 'PER_RUN_TOKEN_CAP' }
+      );
+    }
+    if (extractTokens > 0 && extractTokens > summary.extractTokensRemaining) {
+      throw new QuotaError(
+        `Monthly extract token budget exceeded: requested ${extractTokens} token(s), only ${summary.extractTokensRemaining} remaining (used ${summary.extractTokensUsed}/${monthlyExtractTokens}, safety reserve ${safetyReserveTokens})`,
+        { code: 'MONTHLY_TOKEN_CAP' }
+      );
+    }
+    return summary;
+  }
+
+  function recordUsage({ credits = 1, extractTokens = 0 } = {}) {
+    const state = loadState();
+    state.creditsUsed += credits;
+    state.extractTokensUsed += extractTokens;
+    runCreditsUsed += credits;
+    runExtractTokensUsed += extractTokens;
+    saveState(state);
+    return getSummary();
+  }
+
+  function reconcileLiveQuota({ remainingCredits, planCredits, remainingTokens, planTokens } = {}) {
+    const state = loadState();
+    if (typeof remainingCredits === 'number' && Number.isFinite(remainingCredits)) {
+      const effectivePlan = typeof planCredits === 'number' ? planCredits : monthlyPlanCredits;
+      const impliedUsed = Math.max(0, effectivePlan - remainingCredits);
+      state.creditsUsed = Math.max(state.creditsUsed, impliedUsed);
+    }
+    if (typeof remainingTokens === 'number' && Number.isFinite(remainingTokens)) {
+      const effectiveTokenPlan = typeof planTokens === 'number' ? planTokens : monthlyExtractTokens;
+      const impliedTokensUsed = Math.max(0, effectiveTokenPlan - remainingTokens);
+      state.extractTokensUsed = Math.max(state.extractTokensUsed, impliedTokensUsed);
+    }
+    state.lastReconciledAt = new Date(now()).toISOString();
+    saveState(state);
+    return getSummary();
+  }
+
+  return {
+    ledgerPath: resolvedPath,
+    loadState,
+    getSummary,
+    checkBudget,
+    recordUsage,
+    reconcileLiveQuota,
+  };
+}
+
+/**
+ * Fail-closed circuit breaker for quota exhaustion (HTTP 402) and sustained
+ * rate limiting (HTTP 429).
+ */
+export function createCircuitBreaker({ maxConsecutiveRateLimits = 2 } = {}) {
+  let open = false;
+  let openReason = null;
+  let consecutiveRateLimits = 0;
+
+  function trip(reason) {
+    open = true;
+    openReason = reason;
+  }
+
+  function assertClosed() {
+    if (open) {
+      throw new CircuitBreakerOpenError(openReason ?? 'circuit tripped');
+    }
+  }
+
+  function recordSuccess() {
+    consecutiveRateLimits = 0;
+  }
+
+  function recordRateLimit(detail = 'Sustained HTTP 429 rate limiting') {
+    consecutiveRateLimits += 1;
+    if (consecutiveRateLimits >= maxConsecutiveRateLimits) {
+      trip(detail);
+    }
+  }
+
+  function reset() {
+    open = false;
+    openReason = null;
+    consecutiveRateLimits = 0;
+  }
+
+  return {
+    get isOpen() {
+      return open;
+    },
+    get reason() {
+      return openReason;
+    },
+    get consecutiveRateLimits() {
+      return consecutiveRateLimits;
+    },
+    trip,
+    assertClosed,
+    recordSuccess,
+    recordRateLimit,
+    reset,
+  };
+}
+
+function defaultSleep(ms) {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
+function parseRetryAfterMs(headerValue, nowMs = Date.now(), maxDelayMs = 30_000) {
+  if (!headerValue) return null;
+  const trimmed = String(headerValue).trim();
+  const seconds = Number(trimmed);
+  if (Number.isFinite(seconds) && seconds >= 0) {
+    return Math.min(seconds * 1000, maxDelayMs);
+  }
+  const dateMs = Date.parse(trimmed);
+  if (Number.isFinite(dateMs)) {
+    return Math.min(Math.max(0, dateMs - nowMs), maxDelayMs);
+  }
+  return null;
+}
+
+/**
+ * Shared fail-closed HTTP fetch helper with AbortSignal.timeout, Retry-After /
+ * exponential backoff on HTTP 429 & 5xx (up to maxRetries), and immediate
+ * zero-retry circuit-breaker tripping on HTTP 402.
+ */
+export async function fetchWithGuard(
+  url,
+  fetchOptions = {},
+  {
+    timeoutMs = 15_000,
+    maxRetries = 2,
+    baseDelayMs = 500,
+    maxDelayMs = 30_000,
+    circuitBreaker = null,
+    fetchImpl = globalThis.fetch,
+    sleep = defaultSleep,
+    now = () => Date.now(),
+    throwOnRateLimit = false,
+  } = {}
+) {
+  if (circuitBreaker) {
+    circuitBreaker.assertClosed();
+  }
+
+  const maxAttempts = Math.max(1, maxRetries + 1);
+  let lastRes = null;
+  let lastErr = null;
+
+  for (let attempt = 1; attempt <= maxAttempts; attempt += 1) {
+    if (circuitBreaker) {
+      circuitBreaker.assertClosed();
+    }
+
+    try {
+      const res = await fetchImpl(url, {
+        ...fetchOptions,
+        signal: fetchOptions.signal ?? AbortSignal.timeout(timeoutMs),
+      });
+      lastRes = res;
+
+      // Immediate fail-closed halt on HTTP 402 (zero retries)
+      if (res.status === 402) {
+        const msg = `HTTP 402 Payment Required / Quota Exhausted for ${url}`;
+        if (circuitBreaker) {
+          circuitBreaker.trip(msg);
+        }
+        throw new QuotaError(msg, { code: 'HTTP_402', status: 402 });
+      }
+
+      if (!TRANSIENT_STATUSES.has(res.status)) {
+        if (circuitBreaker) {
+          circuitBreaker.recordSuccess();
+        }
+        return res;
+      }
+
+      // Transient HTTP 429 or 5xx
+      if (attempt < maxAttempts) {
+        const retryAfterHeader = res.headers?.get?.('retry-after') ?? null;
+        const retryAfterMs = parseRetryAfterMs(retryAfterHeader, now(), maxDelayMs);
+        const backoffMs =
+          retryAfterMs !== null
+            ? retryAfterMs
+            : Math.min(baseDelayMs * 2 ** (attempt - 1), maxDelayMs);
+        await sleep(backoffMs);
+        continue;
+      }
+
+      // Exhausted retries on transient status
+      if (res.status === 429) {
+        if (circuitBreaker) {
+          circuitBreaker.recordRateLimit(`HTTP 429 persisted after ${maxAttempts} attempts for ${url}`);
+        }
+        if (throwOnRateLimit) {
+          throw new QuotaError(`HTTP 429 Rate Limited after ${maxAttempts} attempts for ${url}`, {
+            code: 'RATE_LIMITED',
+            status: 429,
+          });
+        }
+      }
+      return res;
+    } catch (err) {
+      if (err instanceof QuotaError || err instanceof CircuitBreakerOpenError) {
+        throw err;
+      }
+      lastErr = err;
+      if (attempt >= maxAttempts) {
+        throw err;
+      }
+      const backoffMs = Math.min(baseDelayMs * 2 ** (attempt - 1), maxDelayMs);
+      await sleep(backoffMs);
+    }
+  }
+
+  if (lastRes) return lastRes;
+  throw lastErr;
+}
