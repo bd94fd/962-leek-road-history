@@ -11,13 +11,17 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { mapWithConcurrency } from '../lib/concurrency.mjs';
 
+const __filename = fileURLToPath(import.meta.url);
 const USER_AGENT =
   '962-leek-road-history/1.0 (+https://github.com/bd94fd/962-leek-road-history; polite-research-script)';
 const CORRIDOR_LAT = 53.02656;
 const CORRIDOR_LON = -2.15276;
 const POSTCODE = 'ST1 6AT';
 const REQUEST_TIMEOUT_MS = 15_000;
+export const UK_OPEN_DATA_CONCURRENCY = 3;
 
 function printHelp() {
   console.log(`Usage: node scripts/research/query-uk-open-data.mjs [options]
@@ -50,13 +54,13 @@ function parseArgs(argv) {
   return opts;
 }
 
-async function queryTnaDiscovery() {
+export async function queryTnaDiscovery({
+  apiBaseUrl = 'https://discovery.nationalarchives.gov.uk/API/search/v1/records',
+  concurrency = UK_OPEN_DATA_CONCURRENCY,
+} = {}) {
   const queries = ['"Trent Terrace"', '"Hanley and Bucknall Colliery"', '"Bucknall Saw Mills"'];
-  const records = [];
-  const errors = [];
-
-  for (const q of queries) {
-    const url = `https://discovery.nationalarchives.gov.uk/API/search/v1/records?sps.searchQuery=${encodeURIComponent(q)}&sps.resultsPageSize=10`;
+  const outcomes = await mapWithConcurrency(queries, concurrency, async (q) => {
+    const url = `${apiBaseUrl}?sps.searchQuery=${encodeURIComponent(q)}&sps.resultsPageSize=10`;
     try {
       const res = await fetch(url, {
         headers: { 'user-agent': USER_AGENT, accept: 'application/json' },
@@ -65,8 +69,9 @@ async function queryTnaDiscovery() {
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const data = await res.json();
       const hits = Array.isArray(data?.records) ? data.records : [];
-      for (const rec of hits) {
-        records.push({
+      return {
+        ok: true,
+        records: hits.map((rec) => ({
           query: q,
           id: rec.id ?? null,
           reference: rec.reference ?? null,
@@ -74,23 +79,30 @@ async function queryTnaDiscovery() {
           coveringDates: rec.coveringDates ?? null,
           heldBy: Array.isArray(rec.heldBy) ? rec.heldBy.join('; ') : (rec.heldBy ?? null),
           url: rec.id ? `https://discovery.nationalarchives.gov.uk/details/r/${rec.id}` : null,
-        });
-      }
+        })),
+      };
     } catch (err) {
-      errors.push({ query: q, error: err instanceof Error ? err.message : String(err) });
+      return { ok: false, query: q, error: err instanceof Error ? err.message : String(err) };
     }
+  });
+
+  const records = [];
+  const errors = [];
+  for (const outcome of outcomes) {
+    if (outcome.ok) records.push(...outcome.records);
+    else errors.push({ query: outcome.query, error: outcome.error });
   }
   return { records, errors };
 }
 
-async function queryPlanningData() {
+export async function queryPlanningData({
+  apiBaseUrl = 'https://www.planning.data.gov.uk/entity.json',
+  concurrency = UK_OPEN_DATA_CONCURRENCY,
+} = {}) {
   const pointWkt = `POINT(${CORRIDOR_LON} ${CORRIDOR_LAT})`;
   const datasets = ['brownfield-land', 'conservation-area', 'listed-building'];
-  const entities = [];
-  const errors = [];
-
-  for (const dataset of datasets) {
-    const url = `https://www.planning.data.gov.uk/entity.json?dataset=${encodeURIComponent(dataset)}&geometry=${encodeURIComponent(pointWkt)}&geometry_relation=intersects&limit=20`;
+  const outcomes = await mapWithConcurrency(datasets, concurrency, async (dataset) => {
+    const url = `${apiBaseUrl}?dataset=${encodeURIComponent(dataset)}&geometry=${encodeURIComponent(pointWkt)}&geometry_relation=intersects&limit=20`;
     try {
       const res = await fetch(url, {
         headers: { 'user-agent': USER_AGENT, accept: 'application/json' },
@@ -99,30 +111,38 @@ async function queryPlanningData() {
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const data = await res.json();
       const rows = Array.isArray(data?.entities) ? data.entities : [];
-      for (const e of rows) {
-        entities.push({
+      return {
+        ok: true,
+        entities: rows.map((e) => ({
           dataset,
           entity: e.entity ?? null,
           reference: e.reference ?? null,
           name: e.name ?? e['site-address'] ?? '',
           entryDate: e['entry-date'] ?? null,
           url: e.entity ? `https://www.planning.data.gov.uk/entity/${e.entity}` : null,
-        });
-      }
+        })),
+      };
     } catch (err) {
-      errors.push({ dataset, error: err instanceof Error ? err.message : String(err) });
+      return { ok: false, dataset, error: err instanceof Error ? err.message : String(err) };
     }
+  });
+
+  const entities = [];
+  const errors = [];
+  for (const outcome of outcomes) {
+    if (outcome.ok) entities.push(...outcome.entities);
+    else errors.push({ dataset: outcome.dataset, error: outcome.error });
   }
   return { pointWkt, entities, errors };
 }
 
-async function queryLondonGazette() {
+export async function queryLondonGazette({
+  apiBaseUrl = 'https://www.thegazette.co.uk/all-notices/notice/data.json',
+  concurrency = UK_OPEN_DATA_CONCURRENCY,
+} = {}) {
   const queries = ['"Trent Terrace"', '"Leek Road, Bucknall"'];
-  const notices = [];
-  const errors = [];
-
-  for (const q of queries) {
-    const url = `https://www.thegazette.co.uk/all-notices/notice/data.json?text=${encodeURIComponent(q)}&results-page-size=10`;
+  const outcomes = await mapWithConcurrency(queries, concurrency, async (q) => {
+    const url = `${apiBaseUrl}?text=${encodeURIComponent(q)}&results-page-size=10`;
     try {
       const res = await fetch(url, {
         headers: { 'user-agent': USER_AGENT, accept: 'application/json' },
@@ -135,21 +155,28 @@ async function queryLondonGazette() {
         : data?.entry
           ? [data.entry]
           : [];
-      for (const entry of entries) {
-        notices.push({
+      return {
+        ok: true,
+        notices: entries.map((entry) => ({
           query: q,
           id: entry.id ?? null,
           title: entry.title ?? '',
           published: entry.published ?? entry.updated ?? null,
-          url:
-            Array.isArray(entry.link)
-              ? (entry.link.find((l) => l['@rel'] === 'alternate')?.['@href'] ?? entry.id ?? null)
-              : (entry.id ?? null),
-        });
-      }
+          url: Array.isArray(entry.link)
+            ? (entry.link.find((l) => l['@rel'] === 'alternate')?.['@href'] ?? entry.id ?? null)
+            : (entry.id ?? null),
+        })),
+      };
     } catch (err) {
-      errors.push({ query: q, error: err instanceof Error ? err.message : String(err) });
+      return { ok: false, query: q, error: err instanceof Error ? err.message : String(err) };
     }
+  });
+
+  const notices = [];
+  const errors = [];
+  for (const outcome of outcomes) {
+    if (outcome.ok) notices.push(...outcome.notices);
+    else errors.push({ query: outcome.query, error: outcome.error });
   }
   return { notices, errors };
 }
@@ -251,7 +278,9 @@ async function main() {
   }
 }
 
-main().catch((err) => {
-  console.error(`UK Open Data query failed: ${err instanceof Error ? err.message : String(err)}`);
-  process.exit(1);
-});
+if (process.argv[1] && path.resolve(process.argv[1]) === __filename) {
+  main().catch((err) => {
+    console.error(`UK Open Data query failed: ${err instanceof Error ? err.message : String(err)}`);
+    process.exit(1);
+  });
+}

@@ -161,7 +161,7 @@ export function CitationList({
               role="note"
               className="block px-2.5 py-1.5 rounded bg-[#EFEAE0] border-l-2 border-[#9E3B2E] text-[12px] font-sans leading-relaxed text-[#1E1C1A]"
             >
-              <strong className="font-mono-ref text-[11px] text-[#2B3A4A]">
+              <strong className="font-mono-ref font-semibold text-[11px] text-[#2B3A4A]">
                 {src.repository}
               </strong>
               {' — '}

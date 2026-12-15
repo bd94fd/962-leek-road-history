@@ -16,6 +16,7 @@ const MANIFEST_SCHEMA_PATH = path.join(ROOT, 'src', 'data', 'imageManifest.schem
 const VARIANTS_PATH = path.join(ROOT, 'src', 'data', 'imageVariants.json');
 const HERO_VARIANT_PATH = path.join(ROOT, 'src', 'data', 'heroVariant.json');
 const OVERVIEW_DATA_PATH = path.join(ROOT, 'src', 'data', 'overviewData.ts');
+const OVERVIEW_EVIDENCE_PATH = path.join(ROOT, 'src', 'data', 'overviewEvidence.ts');
 const INDEX_HTML_PATH = path.join(ROOT, 'index.html');
 const APP_PATH = path.join(ROOT, 'src', 'App.tsx');
 const DOSSIER_PATH = path.join(ROOT, 'docs', '962_leek_road_dossier.md');
@@ -316,22 +317,63 @@ if (variantsMap) {
   }
 }
 
-// Validate GALLERY_COUNT matches manifest length (derived from manifest or matching literal)
+// Validate GALLERY_COUNT, HERO_GALLERY_ITEM, and OVERVIEW_EVIDENCE_STUBS parity with imageManifest.json
 if (fs.existsSync(OVERVIEW_DATA_PATH)) {
   const overviewContent = fs.readFileSync(OVERVIEW_DATA_PATH, 'utf8');
-  const derivedCountMatch = overviewContent.match(
-    /export const GALLERY_COUNT\s*=\s*(?:manifestItems|imageManifest)\.length\s*;/
-  );
   const literalCountMatch = overviewContent.match(/export const GALLERY_COUNT\s*=\s*(\d+)\s*;/);
-  if (!derivedCountMatch && !literalCountMatch) {
-    addError('src/data/overviewData.ts: missing GALLERY_COUNT export');
-  } else if (literalCountMatch && Number(literalCountMatch[1]) !== manifestFiles.size) {
+  if (!literalCountMatch) {
+    addError('src/data/overviewData.ts: missing static literal GALLERY_COUNT export');
+  } else if (Number(literalCountMatch[1]) !== manifestFiles.size) {
     addError(
       `src/data/overviewData.ts: GALLERY_COUNT (${literalCountMatch[1]}) does not match imageManifest.json count (${manifestFiles.size})`
     );
   }
-  if (!overviewContent.includes('imageManifest.json')) {
-    addError('src/data/overviewData.ts: HERO_GALLERY_ITEM and GALLERY_COUNT must derive from ./imageManifest.json');
+  if (/from\s+['"]\.\/imageManifest\.json['"]/.test(overviewContent)) {
+    addError(
+      'src/data/overviewData.ts: must not statically import ./imageManifest.json (keep Overview entry chunk decoupled from the 77-image manifest)'
+    );
+  }
+
+  const canonicalHero = manifestEntries.find((entry) => entry.file === HERO_FILE);
+  const heroBlockMatch = overviewContent.match(
+    /export const HERO_GALLERY_ITEM:\s*GalleryItem\s*=\s*\{([\s\S]*?)\};/
+  );
+  if (!canonicalHero) {
+    addError(`src/data/imageManifest.json: missing canonical hero entry "${HERO_FILE}"`);
+  } else if (!heroBlockMatch) {
+    addError('src/data/overviewData.ts: missing HERO_GALLERY_ITEM export');
+  } else {
+    const heroBlock = heroBlockMatch[1];
+    for (const field of ['file', 'caption', 'alt', 'category', 'source', 'archiveRef', 'date', 'license', 'sourceUrl']) {
+      const expected = canonicalHero[field];
+      if (expected !== undefined && !heroBlock.includes(expected)) {
+        addError(
+          `src/data/overviewData.ts: HERO_GALLERY_ITEM.${field} is out of sync with imageManifest.json["${HERO_FILE}"]`
+        );
+      }
+    }
+  }
+}
+
+if (fs.existsSync(OVERVIEW_EVIDENCE_PATH)) {
+  const evidenceContent = fs.readFileSync(OVERVIEW_EVIDENCE_PATH, 'utf8');
+  const manifestByFile = new Map(manifestEntries.map((entry) => [entry.file, entry]));
+  const stubFileMatches = [...evidenceContent.matchAll(/file:\s*'([^']+)'/g)].map((m) => m[1]);
+  if (stubFileMatches.length === 0) {
+    addError('src/data/overviewEvidence.ts: no Overview evidence stubs found');
+  }
+  for (const stubFile of stubFileMatches) {
+    const canonical = manifestByFile.get(stubFile);
+    if (!canonical) {
+      addError(`src/data/overviewEvidence.ts: stub file "${stubFile}" does not exist in src/data/imageManifest.json`);
+      continue;
+    }
+    if (!evidenceContent.includes(canonical.caption)) {
+      addError(`src/data/overviewEvidence.ts: caption for "${stubFile}" is out of sync with imageManifest.json`);
+    }
+    if (canonical.archiveRef && !evidenceContent.includes(canonical.archiveRef)) {
+      addError(`src/data/overviewEvidence.ts: archiveRef for "${stubFile}" is out of sync with imageManifest.json`);
+    }
   }
 }
 

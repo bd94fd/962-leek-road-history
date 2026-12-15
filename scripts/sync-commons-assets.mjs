@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
+import { mapWithConcurrency } from './lib/concurrency.mjs';
 import { syncDossierCaptions } from './sync-dossier-captions.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -12,11 +13,13 @@ const COMMONS_CATALOG_PATH = path.join(ROOT, 'src', 'data', 'commonsSources.json
 const MANIFEST_PATH = path.join(ROOT, 'src', 'data', 'imageManifest.json');
 const PUBLIC_IMAGES_DIR = path.join(ROOT, 'public', 'images');
 
+const DEFAULT_API_BASE_URL = 'https://commons.wikimedia.org/w/api.php';
 const USER_AGENT =
   '962-leek-road-history-asset-sync/1.0 (+https://github.com/bd94fd/962-leek-road-history)';
 const MAX_EDGE_PX = 4096;
-const RATE_LIMIT_MS = 350;
 const REQUEST_TIMEOUT_MS = 30_000;
+export const MEDIAWIKI_MAX_TITLES_PER_QUERY = 50;
+export const DEFAULT_DOWNLOAD_CONCURRENCY = 4;
 
 const APPROVED_LICENSE_PATTERNS = [
   /^public domain$/i,
@@ -61,7 +64,7 @@ const UK_MONTHS = [
 const UK_ARCHIVAL_DATE_REGEX =
   /^(?:(?:[1-9]|[12][0-9]|3[01]) (?:January|February|March|April|May|June|July|August|September|October|November|December) (?:1[6-9][0-9]{2}|20[0-9]{2})|(?:January|February|March|April|May|June|July|August|September|October|November|December) (?:1[6-9][0-9]{2}|20[0-9]{2})|(?:1[6-9][0-9]{2}|20[0-9]{2})(?:–(?:1[6-9][0-9]{2}|20[0-9]{2}))?|c\.(?:1[6-9][0-9]{2}|20[0-9]{2})s?)$/;
 
-function isApprovedLicense(licenseName) {
+export function isApprovedLicense(licenseName) {
   const normalized = String(licenseName || '').trim();
   return APPROVED_LICENSE_PATTERNS.some((pattern) => pattern.test(normalized));
 }
@@ -99,7 +102,12 @@ export function normalizeDate(rawDate, fallbackDate) {
   const isoMatch = cleaned.match(/\b(\d{4})-(\d{2})-(\d{2})\b/);
   if (isoMatch) {
     const [, year, monthStr, dayStr] = isoMatch;
-    if (monthStr === '12' && dayStr === '31' && fallbackDate && /^\d{4}(?:–\d{4})?$/.test(fallbackDate.trim())) {
+    if (
+      monthStr === '12' &&
+      dayStr === '31' &&
+      fallbackDate &&
+      /^\d{4}(?:–\d{4})?$/.test(fallbackDate.trim())
+    ) {
       return fallbackDate.trim();
     }
     const monthIndex = Number(monthStr) - 1;
@@ -121,11 +129,22 @@ export function normalizeDate(rawDate, fallbackDate) {
   return fallbackDate;
 }
 
-async function fetchWithRetry(url, attempts = 3) {
+export function chunkArray(items, chunkSize) {
+  if (!Number.isInteger(chunkSize) || chunkSize < 1) {
+    throw new RangeError(`Invalid chunkSize "${chunkSize}": expected an integer >= 1`);
+  }
+  const chunks = [];
+  for (let i = 0; i < items.length; i += chunkSize) {
+    chunks.push(items.slice(i, i + chunkSize));
+  }
+  return chunks;
+}
+
+async function fetchWithRetry(url, attempts = 3, fetchImpl = fetch) {
   let lastErr = null;
   for (let attempt = 1; attempt <= attempts; attempt += 1) {
     try {
-      const res = await fetch(url, {
+      const res = await fetchImpl(url, {
         headers: { 'User-Agent': USER_AGENT },
         redirect: 'follow',
         signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
@@ -145,27 +164,89 @@ async function fetchWithRetry(url, attempts = 3) {
   throw lastErr;
 }
 
-async function queryCommonsImageInfo(commonsTitle) {
-  const params = new URLSearchParams({
-    action: 'query',
-    titles: commonsTitle,
-    prop: 'imageinfo',
-    iiprop: 'url|size|extmetadata',
-    format: 'json',
-    formatversion: '2',
-  });
-  const apiUrl = `https://commons.wikimedia.org/w/api.php?${params.toString()}`;
-  const res = await fetchWithRetry(apiUrl);
-  const json = await res.json();
-  const page = json?.query?.pages?.[0];
-  if (!page || page.missing || !Array.isArray(page.imageinfo) || page.imageinfo.length === 0) {
-    throw new Error(`Wikimedia Commons image not found for "${commonsTitle}"`);
+/**
+ * Batch-fetches MediaWiki `action=query` imageinfo metadata in chunks of up to 50 titles,
+ * reconciling `query.normalized` and `query.redirects` back to each requested title.
+ *
+ * @param {string[]} titles
+ * @param {{ apiBaseUrl?: string; fetchImpl?: typeof fetch; chunkSize?: number }} [options]
+ * @returns {Promise<Map<string, any>>}
+ */
+export async function queryCommonsImageInfoBatch(titles, options = {}) {
+  const {
+    apiBaseUrl = DEFAULT_API_BASE_URL,
+    fetchImpl = fetch,
+    chunkSize = MEDIAWIKI_MAX_TITLES_PER_QUERY,
+  } = options;
+
+  const infoByRequestedTitle = new Map();
+  const uniqueTitles = [...new Set(titles)];
+  const chunks = chunkArray(uniqueTitles, chunkSize);
+
+  for (const chunk of chunks) {
+    const params = new URLSearchParams({
+      action: 'query',
+      titles: chunk.join('|'),
+      prop: 'imageinfo',
+      iiprop: 'url|size|extmetadata',
+      redirects: '1',
+      format: 'json',
+      formatversion: '2',
+    });
+    const apiUrl = `${apiBaseUrl}?${params.toString()}`;
+    const res = await fetchWithRetry(apiUrl, 3, fetchImpl);
+    const json = await res.json();
+
+    const normalizedMap = new Map();
+    for (const entry of json?.query?.normalized ?? []) {
+      if (entry?.from && entry?.to) {
+        normalizedMap.set(entry.from, entry.to);
+      }
+    }
+
+    const redirectMap = new Map();
+    for (const entry of json?.query?.redirects ?? []) {
+      if (entry?.from && entry?.to) {
+        redirectMap.set(entry.from, entry.to);
+      }
+    }
+
+    const pagesByTitle = new Map();
+    for (const page of json?.query?.pages ?? []) {
+      if (page?.title) {
+        pagesByTitle.set(page.title, page);
+      }
+    }
+
+    for (const requestedTitle of chunk) {
+      let resolvedTitle = requestedTitle;
+      for (let hop = 0; hop < 5; hop += 1) {
+        const nextNormalized = normalizedMap.get(resolvedTitle);
+        if (nextNormalized && nextNormalized !== resolvedTitle) {
+          resolvedTitle = nextNormalized;
+          continue;
+        }
+        const nextRedirect = redirectMap.get(resolvedTitle);
+        if (nextRedirect && nextRedirect !== resolvedTitle) {
+          resolvedTitle = nextRedirect;
+          continue;
+        }
+        break;
+      }
+
+      const page = pagesByTitle.get(resolvedTitle);
+      if (!page || page.missing || !Array.isArray(page.imageinfo) || page.imageinfo.length === 0) {
+        throw new Error(`Wikimedia Commons image not found for "${requestedTitle}"`);
+      }
+      infoByRequestedTitle.set(requestedTitle, page.imageinfo[0]);
+    }
   }
-  return page.imageinfo[0];
+
+  return infoByRequestedTitle;
 }
 
-async function downloadAndNormalizeImage(imageUrl, outputPath) {
-  const res = await fetchWithRetry(imageUrl);
+async function downloadAndNormalizeImage(imageUrl, outputPath, fetchImpl = fetch) {
+  const res = await fetchWithRetry(imageUrl, 3, fetchImpl);
   const rawBuffer = Buffer.from(await res.arrayBuffer());
   const metadata = await sharp(rawBuffer, { limitInputPixels: false }).metadata();
   if (!metadata.width || !metadata.height) {
@@ -196,7 +277,7 @@ async function downloadAndNormalizeImage(imageUrl, outputPath) {
     finalHeight = outMeta.height ?? finalHeight;
   }
 
-  fs.writeFileSync(outputPath, outBuffer);
+  await fs.promises.writeFile(outputPath, outBuffer);
   return {
     originalWidth: metadata.width,
     originalHeight: metadata.height,
@@ -207,29 +288,39 @@ async function downloadAndNormalizeImage(imageUrl, outputPath) {
   };
 }
 
-async function run() {
-  const catalog = JSON.parse(fs.readFileSync(COMMONS_CATALOG_PATH, 'utf8'));
+export async function syncCommonsAssets(options = {}) {
+  const {
+    catalogPath = COMMONS_CATALOG_PATH,
+    manifestPath = MANIFEST_PATH,
+    publicImagesDir = PUBLIC_IMAGES_DIR,
+    apiBaseUrl = DEFAULT_API_BASE_URL,
+    fetchImpl = fetch,
+    concurrency = DEFAULT_DOWNLOAD_CONCURRENCY,
+    syncDossier = true,
+    silent = false,
+  } = options;
+
+  const catalog = JSON.parse(fs.readFileSync(catalogPath, 'utf8'));
   if (!Array.isArray(catalog) || catalog.length === 0) {
     throw new Error('src/data/commonsSources.json must be a non-empty array');
   }
 
-  const manifest = JSON.parse(fs.readFileSync(MANIFEST_PATH, 'utf8'));
+  const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
   if (!Array.isArray(manifest)) {
     throw new Error('src/data/imageManifest.json must be a JSON array');
   }
 
-  fs.mkdirSync(PUBLIC_IMAGES_DIR, { recursive: true });
+  await fs.promises.mkdir(publicImagesDir, { recursive: true });
 
-  const manifestIndexByFile = new Map(manifest.map((entry, idx) => [entry.file, idx]));
-  let syncedCount = 0;
+  // 1. Batch-fetch MediaWiki imageinfo metadata in chunks of up to 50 titles
+  const infoByTitle = await queryCommonsImageInfoBatch(
+    catalog.map((item) => item.commonsTitle),
+    { apiBaseUrl, fetchImpl }
+  );
 
-  for (let i = 0; i < catalog.length; i += 1) {
-    const item = catalog[i];
-    if (i > 0) {
-      await sleep(RATE_LIMIT_MS);
-    }
-
-    const info = await queryCommonsImageInfo(item.commonsTitle);
+  // 2. Validate ALL licences fail-closed BEFORE downloading any image
+  const preparedItems = catalog.map((item) => {
+    const info = infoByTitle.get(item.commonsTitle);
     const meta = info.extmetadata ?? {};
 
     const rawApiLicense = stripHtml(meta.LicenseShortName?.value) || item.licenseFallback || '';
@@ -246,50 +337,72 @@ async function run() {
     const date = normalizeDate(meta.DateTimeOriginal?.value, item.dateFallback);
     const licenseUrl = normalizeLicenseUrl(meta.LicenseUrl?.value, item.licenseUrlFallback);
 
-    const outputPath = path.join(PUBLIC_IMAGES_DIR, item.file);
-    const dl = await downloadAndNormalizeImage(info.url, outputPath);
-
-    const manifestEntry = {
-      file: item.file,
-      caption: item.caption,
-      alt: item.alt,
-      category: item.category,
-      source: item.source,
-      archiveRef: item.archiveRef,
-      date,
-      creator,
-      license: apiLicense,
-      ...(licenseUrl ? { licenseUrl } : {}),
-      sourceUrl: item.sourceUrl,
+    return {
+      item,
+      imageUrl: info.url,
+      apiLicense,
+      manifestEntry: {
+        file: item.file,
+        caption: item.caption,
+        alt: item.alt,
+        category: item.category,
+        source: item.source,
+        archiveRef: item.archiveRef,
+        date,
+        creator,
+        license: apiLicense,
+        ...(licenseUrl ? { licenseUrl } : {}),
+        sourceUrl: item.sourceUrl,
+      },
     };
+  });
 
-    const existingIdx = manifestIndexByFile.get(item.file);
+  // 3. Download and normalize images with bounded concurrency while preserving catalog order
+  let completedCount = 0;
+  const downloadedItems = await mapWithConcurrency(
+    preparedItems,
+    concurrency,
+    async (prepared) => {
+      const outputPath = path.join(publicImagesDir, prepared.item.file);
+      const dl = await downloadAndNormalizeImage(prepared.imageUrl, outputPath, fetchImpl);
+      completedCount += 1;
+      if (!silent) {
+        const resizeNote = dl.resized
+          ? ` (downscaled ${dl.originalWidth}x${dl.originalHeight} -> ${dl.finalWidth}x${dl.finalHeight})`
+          : ` (${dl.finalWidth}x${dl.finalHeight})`;
+        console.log(
+          `[${completedCount}/${catalog.length}] ${prepared.item.file}${resizeNote} · ${(dl.bytes / 1024).toFixed(0)} KiB · ${prepared.apiLicense}`
+        );
+      }
+      return prepared.manifestEntry;
+    }
+  );
+
+  // 4. Merge completed entries into imageManifest.json in original catalog order
+  const manifestIndexByFile = new Map(manifest.map((entry, idx) => [entry.file, idx]));
+  for (const manifestEntry of downloadedItems) {
+    const existingIdx = manifestIndexByFile.get(manifestEntry.file);
     if (existingIdx !== undefined) {
       manifest[existingIdx] = manifestEntry;
     } else {
-      manifestIndexByFile.set(item.file, manifest.length);
+      manifestIndexByFile.set(manifestEntry.file, manifest.length);
       manifest.push(manifestEntry);
     }
-
-    syncedCount += 1;
-    const resizeNote = dl.resized
-      ? ` (downscaled ${dl.originalWidth}x${dl.originalHeight} -> ${dl.finalWidth}x${dl.finalHeight})`
-      : ` (${dl.finalWidth}x${dl.finalHeight})`;
-    console.log(
-      `[${syncedCount}/${catalog.length}] ${item.file}${resizeNote} · ${(dl.bytes / 1024).toFixed(0)} KiB · ${apiLicense}`
-    );
   }
 
-  fs.writeFileSync(MANIFEST_PATH, `${JSON.stringify(manifest, null, 2)}\n`, 'utf8');
-  const dossierSync = syncDossierCaptions();
-  console.log(
-    `Synced ${syncedCount} Wikimedia Commons assets into public/images/, merged provenance into src/data/imageManifest.json (${manifest.length} total entries), and synced ${dossierSync.updatedCount} dossier caption(s).`
-  );
-  console.log('Next step: run "npm run optimize:images" to regenerate WebP derivatives.');
+  await fs.promises.writeFile(manifestPath, `${JSON.stringify(manifest, null, 2)}\n`, 'utf8');
+  const dossierSync = syncDossier ? syncDossierCaptions() : { updatedCount: 0 };
+  if (!silent) {
+    console.log(
+      `Synced ${downloadedItems.length} Wikimedia Commons assets into public/images/, merged provenance into src/data/imageManifest.json (${manifest.length} total entries), and synced ${dossierSync.updatedCount} dossier caption(s).`
+    );
+    console.log('Next step: run "npm run optimize:images" to regenerate WebP derivatives.');
+  }
+  return { syncedCount: downloadedItems.length, manifest };
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === __filename) {
-  run().catch((err) => {
+  syncCommonsAssets().catch((err) => {
     console.error(`Commons asset sync failed: ${err.message}`);
     process.exit(1);
   });

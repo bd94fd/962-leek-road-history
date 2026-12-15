@@ -382,7 +382,7 @@ export default function PricesTab({
                   }`}
                 >
                   <div className="flex items-center justify-between gap-2">
-                    <h3 className="font-mono-ref text-base font-bold text-[#1E1C1A] tabular-nums">
+                    <h3 className="font-mono-ref text-base font-semibold text-[#1E1C1A] tabular-nums">
                       No. {row.houseNo} Leek Road
                       {row.isTarget && (
                         <span className="ml-2 text-xs px-2 py-0.5 rounded bg-[#9E3B2E] text-white">

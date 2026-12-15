@@ -1125,18 +1125,33 @@ describe('962 Leek Road House History Archive — Bundle 4 & regression tests', 
     }
   });
 
-  it('declares all self-hosted WOFF2 fonts, @theme font tokens, WebKit search cancel hiding, and reduced-motion CSS in src/index.css', () => {
+  it('declares streamlined self-hosted WOFF2 fonts, Linux serif fallback, @theme font tokens, WebKit search cancel hiding, and reduced-motion CSS in src/index.css', () => {
     const css = readFileSync(resolve(process.cwd(), 'src/index.css'), 'utf-8');
+    expect(css).toContain('inter-latin-wght-normal.woff2');
     expect(css).toContain('inter-latin-wght-italic.woff2');
-    expect(css).toContain('newsreader-latin-600-normal.woff2');
+    expect(css).toContain('newsreader-latin-700-normal.woff2');
+    expect(css).toContain('jetbrains-mono-latin-400-normal.woff2');
     expect(css).toContain('jetbrains-mono-latin-600-normal.woff2');
-    expect(css).toContain('jetbrains-mono-latin-700-normal.woff2');
+    // Unused initial faces are pruned to minimize transfer
+    expect(css).not.toContain('newsreader-latin-600-normal.woff2');
+    expect(css).not.toContain('jetbrains-mono-latin-700-normal.woff2');
     expect(css).not.toMatch(/\.woff['")\s]/);
+    expect(css).toContain("local('Liberation Serif')");
     expect(css).toContain('--font-sans:');
     expect(css).toContain('--font-serif:');
     expect(css).toContain('--font-mono:');
     expect(css).toContain('::-webkit-search-cancel-button');
     expect(css).toContain('@media (prefers-reduced-motion: reduce)');
+  });
+
+  it('keeps overviewData.ts decoupled from imageManifest.json and resolves hero #img= deep link synchronously', async () => {
+    const overviewSrc = readFileSync(resolve(process.cwd(), 'src/data/overviewData.ts'), 'utf-8');
+    expect(overviewSrc).not.toMatch(/from\s+['"]\.\/imageManifest\.json['"]/);
+
+    window.history.replaceState(null, '', `/#img=${HERO_GALLERY_ITEM.file}`);
+    render(<App />);
+    const dialog = await screen.findByRole('dialog');
+    expect(dialog.textContent).toContain(HERO_GALLERY_ITEM.caption);
   });
 
   it('respects prefersReducedMotion() for utility checks and mobile tab scrollIntoView', async () => {

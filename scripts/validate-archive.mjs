@@ -7,6 +7,7 @@ const __dirname = path.dirname(__filename);
 const ROOT = path.resolve(__dirname, '..');
 
 const SOURCES_PATH = path.join(ROOT, 'src', 'data', 'sources.ts');
+const OVERVIEW_SOURCES_PATH = path.join(ROOT, 'src', 'data', 'overviewSources.ts');
 const OVERVIEW_DATA_PATH = path.join(ROOT, 'src', 'data', 'overviewData.ts');
 const TIMELINE_DATA_PATH = path.join(ROOT, 'src', 'data', 'timelineData.ts');
 const RESIDENTS_DATA_PATH = path.join(ROOT, 'src', 'data', 'residentsData.ts');
@@ -29,6 +30,7 @@ function addError(msg) {
 }
 
 const sourcesContent = fs.readFileSync(SOURCES_PATH, 'utf8');
+const overviewSourcesContent = fs.readFileSync(OVERVIEW_SOURCES_PATH, 'utf8');
 const overviewContent = fs.readFileSync(OVERVIEW_DATA_PATH, 'utf8');
 const timelineContent = fs.readFileSync(TIMELINE_DATA_PATH, 'utf8');
 const residentsContent = fs.readFileSync(RESIDENTS_DATA_PATH, 'utf8');
@@ -70,6 +72,19 @@ if (definedSourceIds.size === 0) {
   addError('src/data/sources.ts: no SourceId entries found in SOURCES');
 }
 
+// 1b. Verify every key in src/data/overviewSources.ts is defined in src/data/sources.ts
+const overviewSourceKeyRegex = /^\s{2}([a-z0-9_]+)\s*:\s*\{/gm;
+let overviewSourceCount = 0;
+while ((match = overviewSourceKeyRegex.exec(overviewSourcesContent)) !== null) {
+  overviewSourceCount += 1;
+  if (!definedSourceIds.has(match[1])) {
+    addError(`src/data/overviewSources.ts: SourceId "${match[1]}" is not defined in src/data/sources.ts`);
+  }
+}
+if (overviewSourceCount === 0) {
+  addError('src/data/overviewSources.ts: no SourceId entries found in OVERVIEW_SOURCES');
+}
+
 // 2. Verify every SourceId referenced in data modules and terraceLedger.ts exists in SOURCES
 function checkSourceIdReferences(content, fileLabel) {
   const arrayRegex = /\b(?:sourceIds|pendingSources)\s*:\s*\[([\s\S]*?)\]/g;
@@ -101,6 +116,7 @@ for (const [label, content] of dataModules) {
 const forbiddenDomainRegex = /\bhttps?:\/\/(?:[a-z0-9-]+\.)*(?:wikipedia\.org|geni\.com)\b/gi;
 for (const [label, text] of [
   ['src/data/sources.ts', sourcesContent],
+  ['src/data/overviewSources.ts', overviewSourcesContent],
   ...dataModules,
   ['src/data/terraceLedger.ts', ledgerContent],
   ['docs/962_leek_road_dossier.md', dossierContent],
@@ -252,6 +268,7 @@ const disprovenRefPatterns = [
 ];
 for (const [label, text] of [
   ['src/data/sources.ts', sourcesContent],
+  ['src/data/overviewSources.ts', overviewSourcesContent],
   ['src/data/imageManifest.json', manifestContent],
   ...dataModules,
   ['docs/962_leek_road_dossier.md', dossierContent],
