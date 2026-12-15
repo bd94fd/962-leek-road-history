@@ -13,10 +13,15 @@ const RESIDENTS_DATA_PATH = path.join(ROOT, 'src', 'data', 'residentsData.ts');
 const PRICES_DATA_PATH = path.join(ROOT, 'src', 'data', 'pricesData.ts');
 const CHECKLIST_DATA_PATH = path.join(ROOT, 'src', 'data', 'checklistData.ts');
 const LEDGER_PATH = path.join(ROOT, 'src', 'data', 'terraceLedger.ts');
+const DERIVE_HISTORY_PATH = path.join(ROOT, 'src', 'data', 'deriveHistory.ts');
+const TYPES_PATH = path.join(ROOT, 'src', 'data', 'types.ts');
 const MANIFEST_PATH = path.join(ROOT, 'src', 'data', 'imageManifest.json');
 const APP_PATH = path.join(ROOT, 'src', 'App.tsx');
 const COMPONENTS_DIR = path.join(ROOT, 'src', 'components');
 const DOSSIER_PATH = path.join(ROOT, 'docs', '962_leek_road_dossier.md');
+const PACKAGE_JSON_PATH = path.join(ROOT, 'package.json');
+const README_PATH = path.join(ROOT, 'README.md');
+const DESIGN_PATH = path.join(ROOT, 'DESIGN.md');
 
 const errors = [];
 function addError(msg) {
@@ -30,9 +35,14 @@ const residentsContent = fs.readFileSync(RESIDENTS_DATA_PATH, 'utf8');
 const pricesContent = fs.readFileSync(PRICES_DATA_PATH, 'utf8');
 const checklistContent = fs.readFileSync(CHECKLIST_DATA_PATH, 'utf8');
 const ledgerContent = fs.readFileSync(LEDGER_PATH, 'utf8');
+const deriveHistoryContent = fs.readFileSync(DERIVE_HISTORY_PATH, 'utf8');
+const typesContent = fs.readFileSync(TYPES_PATH, 'utf8');
 const manifestContent = fs.readFileSync(MANIFEST_PATH, 'utf8');
 const appContent = fs.readFileSync(APP_PATH, 'utf8');
 const dossierContent = fs.readFileSync(DOSSIER_PATH, 'utf8');
+const packageJsonContent = fs.readFileSync(PACKAGE_JSON_PATH, 'utf8');
+const readmeContent = fs.readFileSync(README_PATH, 'utf8');
+const designContent = fs.readFileSync(DESIGN_PATH, 'utf8');
 
 const dataModules = [
   ['src/data/overviewData.ts', overviewContent],
@@ -80,7 +90,9 @@ function checkSourceIdReferences(content, fileLabel) {
   return blockCount;
 }
 
-let totalSourceBlocks = checkSourceIdReferences(ledgerContent, 'src/data/terraceLedger.ts');
+let totalSourceBlocks =
+  checkSourceIdReferences(ledgerContent, 'src/data/terraceLedger.ts') +
+  checkSourceIdReferences(deriveHistoryContent, 'src/data/deriveHistory.ts');
 for (const [label, content] of dataModules) {
   totalSourceBlocks += checkSourceIdReferences(content, label);
 }
@@ -117,6 +129,17 @@ if (!southMatch || !northMatch) {
   if (idx962 !== 12) {
     addError(`src/data/terraceLedger.ts: expected 962 at 0-based index 12 (bay 13 from river), got ${idx962}`);
   }
+}
+
+// 4b. Terrace ledger single-source-of-truth invariants
+if (/\bUNMAPPED_PRE1950S_HOUSEHOLDS\b/.test(ledgerContent)) {
+  addError('src/data/terraceLedger.ts: must not reintroduce duplicate UNMAPPED_PRE1950S_HOUSEHOLDS array (use archivalRecords.json via deriveHistory.ts)');
+}
+if (/\bEXCLUDED_HOMONYMS\b/.test(ledgerContent)) {
+  addError('src/data/terraceLedger.ts: must not reintroduce duplicate EXCLUDED_HOMONYMS array (use archivalRecords.json via deriveHistory.ts)');
+}
+if (!/from\s+['"]\.\/deriveHistory['"]/.test(ledgerContent) || !/\bderiveBayNumberingBridge\s*\(/.test(ledgerContent)) {
+  addError('src/data/terraceLedger.ts: must derive bay numbering bridges via deriveBayNumberingBridge from ./deriveHistory');
 }
 
 // 5. No stale off-by-one river-end counting phrases (outside disproven audit premise lines)
@@ -285,6 +308,7 @@ try {
     ['coal_mine_entries_2026.png', 'coal_authority_2026'],
     ['coal_shallow_workings_2026.png', 'coal_authority_2026'],
     ['potteries_goodwin_foundry_casting.jpg', 'thepotteries_goodwin'],
+    ['tithe_1840s_finney_plots.png', 'tna_tithe_1845'],
   ];
   for (const [file, sourceId] of sharedUrlPairs) {
     const manifestEntry = manifestByFile.get(file);
@@ -305,6 +329,118 @@ try {
   }
 } catch (err) {
   addError(`src/data/imageManifest.json: failed to parse JSON for URL parity check (${err.message})`);
+}
+
+// 11. Bidirectional Section 5 video URL parity between docs/962_leek_road_dossier.md and src/data/overviewData.ts
+const section5Match = dossierContent.match(/## 5\. Videos & Archival Films([\s\S]*?)(?:\n## \d+\.|\n---\s*\n## )/);
+if (!section5Match) {
+  addError('docs/962_leek_road_dossier.md: could not locate "## 5. Videos & Archival Films" section');
+} else {
+  const section5Text = section5Match[1];
+  const dossierVideoUrls = new Set();
+  const mdUrlRegex = /\((https?:\/\/[^)\s]+)\)/g;
+  let urlMatch;
+  while ((urlMatch = mdUrlRegex.exec(section5Text)) !== null) {
+    const rawUrl = urlMatch[1].trim();
+    try {
+      const parsed = new URL(rawUrl);
+      // Exclude companion BFI mirror links
+      if (parsed.hostname === 'player.bfi.org.uk') {
+        continue;
+      }
+      if (
+        parsed.hostname.endsWith('macearchive.org') ||
+        parsed.hostname.endsWith('youtube.com') ||
+        parsed.hostname === 'youtu.be'
+      ) {
+        dossierVideoUrls.add(rawUrl);
+      }
+    } catch {
+      // Invalid URL syntax is reported by check-links.mjs
+    }
+  }
+
+  const videosMatch = overviewContent.match(/export const VIDEOS:\s*VideoLink\[\]\s*=\s*\[([\s\S]*?)\];/);
+  if (!videosMatch) {
+    addError('src/data/overviewData.ts: could not locate VIDEOS array for dossier parity check');
+  } else {
+    const appVideoUrls = new Set();
+    const urlPropRegex = /\burl\s*:\s*['"`]([^'"`]*)['"`]/g;
+    let appMatch;
+    while ((appMatch = urlPropRegex.exec(videosMatch[1])) !== null) {
+      const videoUrl = appMatch[1].trim();
+      if (appVideoUrls.has(videoUrl)) {
+        addError(`src/data/overviewData.ts: duplicate URL in VIDEOS: "${videoUrl}"`);
+      }
+      appVideoUrls.add(videoUrl);
+    }
+
+    for (const url of dossierVideoUrls) {
+      if (!appVideoUrls.has(url)) {
+        addError(`src/data/overviewData.ts: VIDEOS is missing curated dossier Section 5 URL "${url}"`);
+      }
+    }
+    for (const url of appVideoUrls) {
+      if (!dossierVideoUrls.has(url)) {
+        addError(`docs/962_leek_road_dossier.md: Section 5 is missing VIDEOS URL "${url}"`);
+      }
+    }
+  }
+}
+
+// 12. README.md and DESIGN.md metadata parity (npm scripts, active tabs, GalleryCategory labels)
+try {
+  const pkg = JSON.parse(packageJsonContent);
+  const scriptNames = Object.keys(pkg.scripts ?? {});
+  for (const scriptName of scriptNames) {
+    const documented =
+      readmeContent.includes(`npm run ${scriptName}`) ||
+      (scriptName === 'test' && readmeContent.includes('npm test'));
+    if (!documented) {
+      addError(`README.md: missing documentation for package.json script "${scriptName}"`);
+    }
+  }
+} catch (err) {
+  addError(`package.json: failed to parse JSON (${err.message})`);
+}
+
+const galleryCategoryBlock = typesContent.match(/export type GalleryCategory\s*=([\s\S]*?);/);
+if (!galleryCategoryBlock) {
+  addError('src/data/types.ts: could not locate GalleryCategory union type');
+} else {
+  const categories = [...galleryCategoryBlock[1].matchAll(/'([^']+)'/g)].map((m) => m[1]);
+  if (categories.length === 0) {
+    addError('src/data/types.ts: GalleryCategory union type contains no categories');
+  }
+  for (const cat of categories) {
+    if (!designContent.includes(cat)) {
+      addError(`DESIGN.md: missing active GalleryCategory label "${cat}" from src/data/types.ts`);
+    }
+  }
+}
+
+const navLineMatch = designContent.match(/^.*Sticky top navigation bar.*$/m);
+if (!navLineMatch) {
+  addError('DESIGN.md: missing sticky top navigation bar description');
+} else {
+  const navLine = navLineMatch[0];
+  if (/(?:,\s*|\b)Videos(?:\s*,|\b)/.test(navLine)) {
+    addError('DESIGN.md: sticky navigation bar must not list a standalone "Videos" tab (Archival & Local Films renders inside Overview)');
+  }
+  for (const requiredTab of [
+    'Overview',
+    'Timeline',
+    'Terrace',
+    'Residents',
+    'Sold Prices',
+    'Gallery',
+    'Historic Map',
+    'Archive Checklist',
+  ]) {
+    if (!navLine.includes(requiredTab)) {
+      addError(`DESIGN.md: sticky navigation bar description is missing active tab "${requiredTab}"`);
+    }
+  }
 }
 
 if (errors.length > 0) {

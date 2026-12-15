@@ -2,6 +2,8 @@ import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { escapeMarkdownAlt } from './sync-dossier-captions.mjs';
+import { validateAgainstSchema } from './validate-records.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -10,12 +12,15 @@ const ROOT = path.resolve(__dirname, '..');
 const PUBLIC_IMAGES_DIR = path.join(ROOT, 'public', 'images');
 const OPTIMIZED_IMAGES_DIR = path.join(PUBLIC_IMAGES_DIR, 'optimized');
 const MANIFEST_PATH = path.join(ROOT, 'src', 'data', 'imageManifest.json');
+const MANIFEST_SCHEMA_PATH = path.join(ROOT, 'src', 'data', 'imageManifest.schema.json');
 const VARIANTS_PATH = path.join(ROOT, 'src', 'data', 'imageVariants.json');
 const HERO_VARIANT_PATH = path.join(ROOT, 'src', 'data', 'heroVariant.json');
 const OVERVIEW_DATA_PATH = path.join(ROOT, 'src', 'data', 'overviewData.ts');
 const INDEX_HTML_PATH = path.join(ROOT, 'index.html');
 const APP_PATH = path.join(ROOT, 'src', 'App.tsx');
 const DOSSIER_PATH = path.join(ROOT, 'docs', '962_leek_road_dossier.md');
+const README_PATH = path.join(ROOT, 'README.md');
+const DESIGN_PATH = path.join(ROOT, 'DESIGN.md');
 const HERO_FILE = 'facade_966_964_962_leek_road.png';
 
 const ALLOWED_EXTENSIONS = new Set(['.png', '.jpg']);
@@ -92,8 +97,9 @@ if (fs.existsSync(PUBLIC_IMAGES_DIR)) {
   }
 }
 
-// 2. Validate src/data/imageManifest.json + structured provenance
+// 2. Validate src/data/imageManifest.json against Draft 2020-12 JSON Schema + structured provenance
 const manifestFiles = new Set();
+const manifestCaptionByFile = new Map();
 const seenArchiveRefs = new Map();
 let manifestEntries = [];
 try {
@@ -106,6 +112,25 @@ try {
   }
 } catch (err) {
   addError(`Failed to read/parse src/data/imageManifest.json: ${err.message}`);
+}
+
+if (!fs.existsSync(MANIFEST_SCHEMA_PATH)) {
+  addError('Missing JSON Schema: src/data/imageManifest.schema.json');
+} else if (manifestEntries.length > 0) {
+  try {
+    const manifestSchema = JSON.parse(fs.readFileSync(MANIFEST_SCHEMA_PATH, 'utf8'));
+    const schemaErrors = validateAgainstSchema(
+      manifestEntries,
+      manifestSchema,
+      manifestSchema,
+      'src/data/imageManifest.json'
+    );
+    for (const schemaErr of schemaErrors) {
+      addError(schemaErr);
+    }
+  } catch (err) {
+    addError(`Failed to read/validate src/data/imageManifest.schema.json: ${err.message}`);
+  }
 }
 
 manifestEntries.forEach((entry, index) => {
@@ -123,6 +148,9 @@ manifestEntries.forEach((entry, index) => {
       addError(`${ctx}: duplicate file entry "${file}"`);
     }
     manifestFiles.add(file);
+    if (typeof entry.caption === 'string' && entry.caption.trim()) {
+      manifestCaptionByFile.set(file, escapeMarkdownAlt(entry.caption.trim()));
+    }
     if (!diskFiles.has(file)) {
       addError(`${ctx}: file "${file}" not found in public/images/`);
     }
@@ -288,32 +316,39 @@ if (variantsMap) {
   }
 }
 
-// Validate GALLERY_COUNT matches manifest length
+// Validate GALLERY_COUNT matches manifest length (derived from manifest or matching literal)
 if (fs.existsSync(OVERVIEW_DATA_PATH)) {
   const overviewContent = fs.readFileSync(OVERVIEW_DATA_PATH, 'utf8');
-  const countMatch = overviewContent.match(/export const GALLERY_COUNT\s*=\s*(\d+)\s*;/);
-  if (!countMatch) {
+  const derivedCountMatch = overviewContent.match(
+    /export const GALLERY_COUNT\s*=\s*(?:manifestItems|imageManifest)\.length\s*;/
+  );
+  const literalCountMatch = overviewContent.match(/export const GALLERY_COUNT\s*=\s*(\d+)\s*;/);
+  if (!derivedCountMatch && !literalCountMatch) {
     addError('src/data/overviewData.ts: missing GALLERY_COUNT export');
-  } else if (Number(countMatch[1]) !== manifestFiles.size) {
+  } else if (literalCountMatch && Number(literalCountMatch[1]) !== manifestFiles.size) {
     addError(
-      `src/data/overviewData.ts: GALLERY_COUNT (${countMatch[1]}) does not match imageManifest.json count (${manifestFiles.size})`
+      `src/data/overviewData.ts: GALLERY_COUNT (${literalCountMatch[1]}) does not match imageManifest.json count (${manifestFiles.size})`
     );
+  }
+  if (!overviewContent.includes('imageManifest.json')) {
+    addError('src/data/overviewData.ts: HERO_GALLERY_ITEM and GALLERY_COUNT must derive from ./imageManifest.json');
   }
 }
 
-// 3. Validate docs/962_leek_road_dossier.md image references
+// 3. Validate docs/962_leek_road_dossier.md image references & caption parity
 const dossierFiles = new Set();
 if (!fs.existsSync(DOSSIER_PATH)) {
   addError(`Missing dossier file: docs/962_leek_road_dossier.md`);
 } else {
   const dossierContent = fs.readFileSync(DOSSIER_PATH, 'utf8');
   const lines = dossierContent.split(/\r?\n/);
-  const mdImageRegex = /!\[([^\]]*)\]\(([^)]+)\)/g;
+  const mdImageRegex = /!\[((?:\\.|[^\]])*)\]\(([^)]+)\)/g;
 
   lines.forEach((line, idx) => {
     const lineNum = idx + 1;
     let match;
     while ((match = mdImageRegex.exec(line)) !== null) {
+      const currentAlt = match[1];
       const target = match[2].trim();
       if (/^https?:\/\//i.test(target)) {
         continue;
@@ -333,6 +368,13 @@ if (!fs.existsSync(DOSSIER_PATH)) {
       }
       if (!manifestFiles.has(filename)) {
         addError(`docs/962_leek_road_dossier.md:${lineNum}: referenced image "${filename}" is missing from src/data/imageManifest.json`);
+      } else {
+        const expectedCaption = manifestCaptionByFile.get(filename);
+        if (expectedCaption !== undefined && currentAlt !== expectedCaption) {
+          addError(
+            `docs/962_leek_road_dossier.md:${lineNum}: caption mismatch for "${filename}" (run "npm run sync:dossier")\n      expected: ${expectedCaption}\n      actual:   ${currentAlt}`
+          );
+        }
       }
     }
   });
@@ -358,7 +400,7 @@ for (const [label, filePath] of [
   const content = fs.readFileSync(filePath, 'utf8');
   const lines = content.split(/\r?\n/);
   const staticImgPathRegex = /['"`]\/images\/([^'"`${}]+)['"`]/g;
-  const filePropRegex = /\bfile\s*:\s*['"]([^'"]+\.(?:png|jpg))['"]/gi;
+  const filePropRegex = /(?:\bfile\s*:\s*|\bHERO_FILE\s*=\s*)['"]([^'"]+\.(?:png|jpg))['"]/gi;
 
   lines.forEach((line, idx) => {
     const lineNum = idx + 1;
@@ -387,8 +429,44 @@ for (const [label, filePath] of [
   });
 }
 
+if (!diskFiles.has(HERO_FILE) || !manifestFiles.has(HERO_FILE)) {
+  addError(`Hero image "${HERO_FILE}" must exist in both public/images/ and src/data/imageManifest.json`);
+}
+
 if (appReferencedFiles.size === 0) {
   addError(`src/App.tsx / src/data/overviewData.ts: expected at least one static image reference`);
+}
+
+// 5. Verify README.md and DESIGN.md image-count references match src/data/imageManifest.json
+const docImageCountRegex =
+  /(?:\b(\d+)-image\b|\ball\s+\*{0,2}(\d+)\s+(?:verified\s+)?(?:historic\s+photographs|images)\b)/gi;
+for (const [docLabel, docPath] of [
+  ['README.md', README_PATH],
+  ['DESIGN.md', DESIGN_PATH],
+]) {
+  if (!fs.existsSync(docPath)) {
+    addError(`Missing documentation file: ${docLabel}`);
+    continue;
+  }
+  const docContent = fs.readFileSync(docPath, 'utf8');
+  const lines = docContent.split(/\r?\n/);
+  let foundCountRef = 0;
+  lines.forEach((line, idx) => {
+    const lineNum = idx + 1;
+    let match;
+    while ((match = docImageCountRegex.exec(line)) !== null) {
+      foundCountRef += 1;
+      const reportedCount = Number(match[1] ?? match[2]);
+      if (reportedCount !== manifestFiles.size) {
+        addError(
+          `${docLabel}:${lineNum}: image count (${reportedCount}) does not match src/data/imageManifest.json (${manifestFiles.size})`
+        );
+      }
+    }
+  });
+  if (foundCountRef === 0) {
+    addError(`${docLabel}: expected at least one image-count reference matching ${manifestFiles.size} images`);
+  }
 }
 
 if (errors.length > 0) {

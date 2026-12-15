@@ -9,6 +9,19 @@ export type BridgeArchiveType =
   | 'stoke_renumbering_schedule'
   | 'hmlr_title_register';
 
+export type NumberingBridge =
+  | {
+      status: 'unproven';
+      reason: string;
+      pendingSources: SourceId[];
+    }
+  | {
+      status: 'proven';
+      pre1950sNumber: string;
+      primaryArchiveRef: string;
+      sourceId: SourceId;
+    };
+
 export interface HistoricAddress {
   pre1950sNumber?: string;
   numericOrder?: number;
@@ -175,24 +188,71 @@ export function deriveResidentSummary(
   };
 }
 
+const UNPROVEN_NUMBERING_BRIDGE: NumberingBridge = {
+  status: 'unproven',
+  reason:
+    'Pre-1950s Trent Terrace used low mixed odd-and-even numbers (attested Nos. 16–81); mapping to modern 938–1018 Leek Road requires TNA IR 58 / IR 132/6/128, Stoke City Archives SD 1085 / SD 1222 renumbering schedules, or the HMLR Title Register.',
+  pendingSources: [
+    'tna_ir58_valuation',
+    'tna_ir132_plan',
+    'stoke_archives_renumbering',
+    'hmlr_search_service',
+  ],
+};
+
+function isVerifiedNumberingBridgeForBay(
+  record: TranscriptionRecord,
+  bayIndexFromRiver: number
+): record is TranscriptionRecord & {
+  historicAddress: HistoricAddress & { pre1950sNumber: string };
+  modernBayLink: ModernBayLink;
+} {
+  return (
+    record.recordType === 'numbering_bridge' &&
+    record.transcriptionStatus === 'verified' &&
+    record.evidenceConfidence === 'verified' &&
+    Boolean(record.sourceCitation.trim()) &&
+    record.sourceIds.length > 0 &&
+    record.modernBayLink?.bayIndexFromRiver === bayIndexFromRiver &&
+    VALID_BRIDGE_TYPES.has(record.modernBayLink.bridgeArchiveType) &&
+    Boolean(record.historicAddress?.pre1950sNumber?.trim()) &&
+    !isExcludedHomonymText(record.historicAddress?.addressAsRecorded) &&
+    !isExcludedHomonymText(record.transcriptionText) &&
+    !isExcludedHomonymText(record.sourceCitation) &&
+    !isExcludedHomonymText(record.archiveReference) &&
+    !isExcludedHomonymText(record.notes)
+  );
+}
+
+export function deriveBayNumberingBridge(
+  bayIndexFromRiver: number,
+  dataset: ArchivalDataset = ARCHIVAL_DATASET
+): NumberingBridge {
+  const verifiedBridge = dataset.transcriptions.find((record) =>
+    isVerifiedNumberingBridgeForBay(record, bayIndexFromRiver)
+  );
+
+  if (verifiedBridge) {
+    return {
+      status: 'proven',
+      pre1950sNumber: verifiedBridge.historicAddress.pre1950sNumber,
+      primaryArchiveRef: verifiedBridge.archiveReference,
+      sourceId: verifiedBridge.sourceIds[0],
+    };
+  }
+
+  return UNPROVEN_NUMBERING_BRIDGE;
+}
+
 export function deriveTargetPre1950sNumberFact(
   dataset: ArchivalDataset = ARCHIVAL_DATASET
 ): KeyFact {
   const targetBay = dataset.property.targetBayIndexFromRiver;
-  const verifiedBridge = dataset.transcriptions.find(
-    (record) =>
-      record.recordType === 'numbering_bridge' &&
-      record.transcriptionStatus === 'verified' &&
-      record.evidenceConfidence === 'verified' &&
-      Boolean(record.sourceCitation.trim()) &&
-      record.sourceIds.length > 0 &&
-      record.modernBayLink?.bayIndexFromRiver === targetBay &&
-      VALID_BRIDGE_TYPES.has(record.modernBayLink.bridgeArchiveType) &&
-      Boolean(record.historicAddress?.pre1950sNumber) &&
-      !isExcludedHomonymText(record.historicAddress?.addressAsRecorded)
+  const verifiedBridge = dataset.transcriptions.find((record) =>
+    isVerifiedNumberingBridgeForBay(record, targetBay)
   );
 
-  if (verifiedBridge?.historicAddress?.pre1950sNumber) {
+  if (verifiedBridge) {
     return {
       label: 'Pre-1950s Number',
       value: `${verifiedBridge.historicAddress.pre1950sNumber} Trent Terrace (${verifiedBridge.archiveReference})`,

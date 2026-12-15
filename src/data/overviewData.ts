@@ -1,7 +1,16 @@
 import heroVariant from './heroVariant.json';
+import imageManifest from './imageManifest.json';
 import type { AuditCorrection, GalleryItem, ImageVariant, KeyFact, VideoLink } from './types';
 
-export const GALLERY_COUNT = 77;
+const HERO_FILE = 'facade_966_964_962_leek_road.png';
+
+const manifestItems = imageManifest as GalleryItem[];
+const heroManifestEntry = manifestItems.find((item) => item.file === HERO_FILE);
+if (!heroManifestEntry) {
+  throw new Error(`Missing hero image "${HERO_FILE}" in src/data/imageManifest.json`);
+}
+
+export const GALLERY_COUNT = manifestItems.length;
 
 /**
  * Precomputed from src/data/archivalRecords.json so the Overview entry chunk does not
@@ -11,16 +20,7 @@ export const GALLERY_COUNT = 77;
 export const RESIDENT_SUMMARY = { count: 8, minNo: 16, maxNo: 81 };
 
 export const HERO_GALLERY_ITEM: GalleryItem = {
-  file: 'facade_966_964_962_leek_road.png',
-  caption:
-    'Facade of 966, 964 and 962 Leek Road — the "962" number plaque is visible at the right edge (OnTheMarket listing for 964)',
-  alt: 'Street-level colour photograph of Edwardian red-brick terraced houses at 966, 964 and 962 Leek Road with white-painted keystone lintels, Staffordshire blue-brick plinth and the 962 door plaque visible at the right edge',
-  category: 'Architecture & 962',
-  source: 'OnTheMarket property listing (964 Leek Road)',
-  archiveRef: 'OnTheMarket 12615548 (facade)',
-  date: '2022–2023',
-  license: 'Private archive copy (property-listing photograph, attributed)',
-  sourceUrl: 'https://www.onthemarket.com/details/12615548/',
+  ...heroManifestEntry,
   variant: heroVariant as ImageVariant,
 };
 
@@ -136,6 +136,90 @@ export const VIDEOS: VideoLink[] = [
     channel: '@GLovesTrains (YouTube)',
     url: 'https://www.youtube.com/watch?v=x901bsel244',
     description: 'Full trackbed walk tracing the southern continuation through Bucknall & Northwood towards Fenton Manor and Stoke.',
+    sourceIds: ['youtube_local_films'],
+  },
+  {
+    title: 'Stoke to Leek Mothballed Railway Line (Drone & Historic Photos)',
+    channel: '@cowboyonrail (YouTube)',
+    url: 'https://www.youtube.com/watch?v=iAAhVvActs4',
+    description: 'DJI Mini 3 Pro drone flight with historical photos; chapter 8:40 covers Bucknall & Northwood Station and tracks the mothballed embankment directly behind 940–1018 Leek Road.',
+    sourceIds: ['youtube_local_films'],
+  },
+  {
+    title: 'Bucknall Park & Abbey Hulton Flyby — Part 1',
+    channel: 'FLYBYPHIL (YouTube)',
+    url: 'https://www.youtube.com/watch?v=csTu0OtPNrM',
+    description: 'Aerial drone flyby over Bucknall Park and Abbey Hulton directly behind Trent Terrace.',
+    sourceIds: ['youtube_local_films'],
+  },
+  {
+    title: "Bucknall 60's Stoke-on-Trent in Pictures (Remastered)",
+    channel: '@destinationdiscoveryuk (YouTube)',
+    url: 'https://www.youtube.com/watch?v=IZLZKK2m8tw',
+    description: 'Remastered Bert Bentley 1960s Bucknall sequence covering Finney Gardens, Eaves Lane, and Werrington Road context.',
+    sourceIds: ['youtube_local_films'],
+  },
+  {
+    title: 'Exploring the Abandoned Bucknall & Northwood Station',
+    channel: '@HenrysAdventures (YouTube)',
+    url: 'https://www.youtube.com/watch?v=5JNdidErbiw',
+    description: 'Ground-level exploration of the abandoned Bucknall & Northwood station site immediately south of Trent Terrace.',
+    sourceIds: ['youtube_local_films'],
+  },
+  {
+    title: 'Discovering the Old Milton Junction on the Leek to Stoke-on-Trent Line',
+    channel: '@HenrysAdventures (YouTube)',
+    url: 'https://www.youtube.com/watch?v=Qyi4LJoEyBY',
+    description: 'Walk exploring the former Milton Junction north of Abbey Hulton along the Stoke-to-Leek railway corridor.',
+    sourceIds: ['youtube_local_films'],
+  },
+  {
+    title: 'Staffordshire Walk: Along the Caldon Canal (Botany Bay Rd to Birches Head Rd)',
+    channel: '@JohnJoss1 (YouTube)',
+    url: 'https://www.youtube.com/watch?v=ZaE3eIv60Ls',
+    description: 'Towpath walk along the parallel Caldon Canal immediately west across Leek Road.',
+    sourceIds: ['youtube_local_films'],
+  },
+  {
+    title: '(Is This The Way To) Abbey Hulton',
+    channel: 'YouTube Local Archive',
+    url: 'https://www.youtube.com/watch?v=k7JFFtv_K4o',
+    description: 'Local area overview video covering Abbey Hulton and the surrounding Leek Road corridor.',
+    sourceIds: ['youtube_local_films'],
+  },
+  {
+    title: '4609 Telent Toucan Crossing in A5009 Leek Road, Whitehouse',
+    channel: 'YouTube Local Archive',
+    url: 'https://www.youtube.com/watch?v=XnPRUdPZbRA',
+    description: 'Roadside clip documenting the A5009 Leek Road Toucan crossing at Whitehouse near Abbey Hulton.',
+    sourceIds: ['youtube_local_films'],
+  },
+  {
+    title: 'A5009 Leek Road Crossing Clip',
+    channel: 'YouTube Local Archive',
+    url: 'https://www.youtube.com/watch?v=8xGR2boyymg',
+    description: 'Short street-level footage of the A5009 Leek Road crossing along the Abbey Hulton and Bucknall corridor.',
+    sourceIds: ['youtube_local_films'],
+  },
+  {
+    title: 'Mahonsters Leaflet Distribution (964 Leek Road, 2012)',
+    channel: '@yell (YouTube)',
+    url: 'https://www.youtube.com/watch?v=xyDcDSQwNAU',
+    description: '2012 business clip for Mahonsters Leaflet Distribution registered next door at 964 Leek Road, ST1 6AT.',
+    sourceIds: ['youtube_local_films'],
+  },
+  {
+    title: '1051 Leek Road Virtual Viewing',
+    channel: '@austerberryestateagents (YouTube)',
+    url: 'https://www.youtube.com/watch?v=MwNUbswGAmA',
+    description: 'Estate-agent property walkthrough of 1051 Leek Road just north of Trent Terrace.',
+    sourceIds: ['youtube_local_films'],
+  },
+  {
+    title: "What's Really Inside Stoke-on-Trent Archives? Behind the Scenes",
+    channel: '@PotteriesAuthor (YouTube)',
+    url: 'https://www.youtube.com/watch?v=ALHJnWncT2I',
+    description: 'Behind-the-scenes Hanley strongroom tour with City Archivist Rebecca Jackson showing the Bert Bentley collection, plans, and reading room.',
     sourceIds: ['youtube_local_films'],
   },
 ];

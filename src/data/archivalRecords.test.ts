@@ -5,6 +5,7 @@ import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import {
   ARCHIVAL_DATASET,
+  deriveBayNumberingBridge,
   deriveChecklist,
   deriveKeyFacts,
   deriveRepositoryCompletedChecklistIds,
@@ -12,6 +13,7 @@ import {
   deriveResidentSummary,
   type ArchivalDataset,
 } from './deriveHistory';
+import { buildTerraceBays, TERRACE_BAYS } from './terraceLedger';
 
 const REPO_ROOT = path.resolve(__dirname, '..', '..');
 const VALIDATOR_SCRIPT = path.join(REPO_ROOT, 'scripts', 'validate-records.mjs');
@@ -257,5 +259,131 @@ describe('Schema-validated archival transcription dataset & deriveHistory', () =
     const result = runValidatorCli(badDataset);
     expect(result.status).not.toBe(0);
     expect(result.output).toMatch(/numbering_bridge|numbering-bridge/i);
+  });
+
+  it('derives TERRACE_BAYS numbering bridges from ARCHIVAL_DATASET and resolves verified bay bridges automatically', () => {
+    // Baseline: all 41 bays are unproven
+    expect(TERRACE_BAYS).toHaveLength(41);
+    expect(TERRACE_BAYS.every((bay) => bay.numberingBridge.status === 'unproven')).toBe(true);
+
+    // Unconfirmed bridge must keep all 41 bays unproven
+    const unconfirmedDataset = cloneDataset();
+    unconfirmedDataset.transcriptions.push({
+      id: 'bridge-bay13-draft',
+      recordType: 'numbering_bridge',
+      repositoryCode: 'TNA',
+      archiveReference: 'IR 58/79861 + IR 132/6/128',
+      transcriptionStatus: 'transcribed',
+      evidenceConfidence: 'unconfirmed',
+      sourceCitation: 'Draft working note awaiting verification.',
+      sourceIds: ['tna_ir58_valuation', 'tna_ir132_plan'],
+      historicAddress: {
+        pre1950sNumber: 'No. 25',
+        numericOrder: 25,
+        addressAsRecorded: '25 Trent Terrace, Hanley',
+        parish: 'Hanley',
+      },
+      modernBayLink: {
+        bayIndexFromRiver: 13,
+        modernAddress: '962 Leek Road',
+        bridgeArchiveType: 'tna_ir58_ir132',
+      },
+    });
+    const unconfirmedBays = buildTerraceBays(unconfirmedDataset);
+    expect(unconfirmedBays).toHaveLength(41);
+    expect(unconfirmedBays.every((bay) => bay.numberingBridge.status === 'unproven')).toBe(true);
+
+    // Norton Green (ST6 8PE) homonym bridge must be rejected even if marked verified
+    const homonymDataset = cloneDataset();
+    homonymDataset.transcriptions.push({
+      id: 'bridge-norton-green-rejected',
+      recordType: 'numbering_bridge',
+      repositoryCode: 'TNA',
+      archiveReference: 'IR 58/99999',
+      transcriptionStatus: 'verified',
+      evidenceConfidence: 'verified',
+      sourceCitation: 'Norton Green Ball Lane ST6 8PE homonym test.',
+      sourceIds: ['tna_ir58_valuation'],
+      historicAddress: {
+        pre1950sNumber: 'No. 12',
+        numericOrder: 12,
+        addressAsRecorded: '12 Trent Terrace, Ball Lane, Norton Green, ST6 8PE',
+        parish: 'Bucknall',
+      },
+      modernBayLink: {
+        bayIndexFromRiver: 13,
+        modernAddress: '962 Leek Road',
+        bridgeArchiveType: 'tna_ir58_ir132',
+      },
+    });
+    expect(deriveBayNumberingBridge(13, homonymDataset).status).toBe('unproven');
+
+    // Verified bridge for bay 13 (No. 962) and bay 25 (No. 986) resolves only those bays
+    const verifiedDataset = cloneDataset();
+    verifiedDataset.transcriptions.push(
+      {
+        id: 'bridge-bay13-verified',
+        recordType: 'numbering_bridge',
+        repositoryCode: 'TNA',
+        archiveReference: 'IR 58/79861 + IR 132/6/128',
+        transcriptionStatus: 'verified',
+        evidenceConfidence: 'verified',
+        sourceCitation: 'TNA IR 58/79861 paired with IR 132/6/128 plot 13.',
+        sourceIds: ['tna_ir58_valuation', 'tna_ir132_plan'],
+        historicAddress: {
+          pre1950sNumber: 'No. 25',
+          numericOrder: 25,
+          addressAsRecorded: '25 Trent Terrace, Hanley',
+          parish: 'Hanley',
+        },
+        modernBayLink: {
+          bayIndexFromRiver: 13,
+          modernAddress: '962 Leek Road',
+          bridgeArchiveType: 'tna_ir58_ir132',
+        },
+      },
+      {
+        id: 'bridge-bay25-verified',
+        recordType: 'numbering_bridge',
+        repositoryCode: 'STOKE_ARCHIVES',
+        archiveReference: 'SD 1085 / SD 1222',
+        transcriptionStatus: 'verified',
+        evidenceConfidence: 'verified',
+        sourceCitation: 'Stoke-on-Trent early-1950s street renumbering schedule.',
+        sourceIds: ['stoke_archives_renumbering'],
+        historicAddress: {
+          pre1950sNumber: 'No. 57',
+          numericOrder: 57,
+          addressAsRecorded: '57 Trent Terrace, Bucknall',
+          parish: 'Bucknall',
+        },
+        modernBayLink: {
+          bayIndexFromRiver: 25,
+          modernAddress: '986 Leek Road',
+          bridgeArchiveType: 'stoke_renumbering_schedule',
+        },
+      }
+    );
+
+    const resolvedBays = buildTerraceBays(verifiedDataset);
+    const bay13 = resolvedBays.find((b) => b.bayIndexFromRiver === 13)!;
+    const bay25 = resolvedBays.find((b) => b.bayIndexFromRiver === 25)!;
+    expect(bay13.numberingBridge).toEqual({
+      status: 'proven',
+      pre1950sNumber: 'No. 25',
+      primaryArchiveRef: 'IR 58/79861 + IR 132/6/128',
+      sourceId: 'tna_ir58_valuation',
+    });
+    expect(bay25.numberingBridge).toEqual({
+      status: 'proven',
+      pre1950sNumber: 'No. 57',
+      primaryArchiveRef: 'SD 1085 / SD 1222',
+      sourceId: 'stoke_archives_renumbering',
+    });
+    const remainingUnproven = resolvedBays.filter(
+      (b) => b.bayIndexFromRiver !== 13 && b.bayIndexFromRiver !== 25
+    );
+    expect(remainingUnproven).toHaveLength(39);
+    expect(remainingUnproven.every((b) => b.numberingBridge.status === 'unproven')).toBe(true);
   });
 });
