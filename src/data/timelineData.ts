@@ -36,24 +36,43 @@ export const TIMELINE: TimelineEvent[] = [
     era: 'Victorian',
     title: 'Bucknall School Endowment & Rebuilding',
     detail:
-      'Endowed in 1719 under William Shallcross’s will for 12 poor children (charged on Blakeloe farm by 1825) and rebuilt in 1868 by Henry Ward (architect of Stoke Town Hall); Bucknall-cum-Bagnall chapelry is profiled in the 1870–72 Imperial Gazetteer.',
-    sourceIds: ['vch_staffs_vol8_schools', 'vision_of_britain_bucknall', 'vch_staffs_vol8', 'pasttrack_21120'],
+      'Endowed in 1719 under William Shallcross’s will for 12 poor children (charged on Blakelow Farm, whose 1715–1891 title deeds survive in Staffs RO D3272/1/21/2/1-15) and rebuilt in 1868 by Henry Ward (architect of Stoke Town Hall). Primary Education Department and Board of Education files (TNA ED 2/294/13, ED 21/10857, ED 21/15920, ED 21/39686, and ED 21/61010) trace Bucknall Parish and Council School from 1870 to 1939 alongside St Mary the Virgin parish church and the 1870–72 Imperial Gazetteer.',
+    sourceIds: [
+      'sro_d3272_1_21_2',
+      'tna_ed2_294_13',
+      'tna_ed21_10857',
+      'tna_ed21_15920',
+      'tna_ed21_39686',
+      'tna_ed21_61010',
+      'vch_staffs_vol8_schools',
+      'vision_of_britain_bucknall',
+      'vch_staffs_vol8',
+      'pasttrack_21120',
+    ],
   },
   {
     year: '1798',
     era: 'Victorian',
     title: 'Bucknall Land Tax Assessment',
     detail:
-      'Bucknall parish landholdings recorded in the 1798 Land Tax Redemption Office quotas and assessments (TNA IR 23/79/16).',
-    sourceIds: ['tna_ir23_1798'],
+      'Bucknall parish landholdings recorded in the 1798 Land Tax Redemption Office quotas and assessments (TNA IR 23/79/16) and the continuous 1781–1831 Staffordshire Quarter Sessions Land Tax series (Staffs RO Q/RPL/5/22).',
+    sourceIds: ['tna_ir23_1798', 'sro_qrpl_5_22'],
+  },
+  {
+    year: '1777–1964',
+    era: 'Victorian',
+    title: 'Caldon Canal Corridor — Early Plan & 1963–64 Closure File',
+    detail:
+      'Running parallel to Leek Road immediately west of Trent Terrace through Northwood and Birches Head, the Caldon Canal branch of the Trent & Mersey Canal is documented in an early 19th-century canal plan (Staffs RO D3191/1/2) and in The National Archives 1963–1964 closure and preservation file (TNA COU 1/231). Historic infrastructure including Cromer Road Bridge, an old towpath milemarker, and the Birches Head winding hole survives within 450 m of 962 Leek Road.',
+    sourceIds: ['sro_d3191_1_2', 'tna_cou1_231', 'vch_staffs_vol8'],
   },
   {
     year: '1840–1842',
     era: 'Victorian',
     title: 'Leek Road Turnpike Act (3 & 4 Vict. c. 116)',
     detail:
-      'Parliamentary Turnpike Act 3 & 4 Vict. c. 116 authorised the improved Hanley–Bucknall–Leek turnpike corridor along what later became Abbey Road and Leek Road, establishing the highway frontage along which Trent Terrace was subsequently built.',
-    sourceIds: ['vch_staffs_vol8_turnpike'],
+      'Enacted Parliamentary Turnpike Act — Newcastle-under-Lyme Roads Act 1840 (3 & 4 Vict. c. 116) — authorised the improved Hanley–Bucknall–Leek turnpike corridor along what later became Abbey Road and Leek Road, establishing the highway frontage along which Trent Terrace was subsequently built.',
+    sourceIds: ['ukla_1840_turnpike', 'vch_staffs_vol8_turnpike'],
   },
   {
     year: '1845–1846',
@@ -64,12 +83,41 @@ export const TIMELINE: TimelineEvent[] = [
     sourceIds: ['tna_tithe_1845'],
   },
   {
+    year: '1556–1964',
+    era: 'Victorian',
+    title: 'Bucknall Water-Mills & George Edwards’ Flint Mill',
+    detail:
+      'Water-milling in Bucknall is documented from Tudor Chancery proceedings (TNA C 1/1402/86-89, 1556–1558, Bucknall v Bucknall over a water-mill drowning a coalmine) and a 1608 licence to alienate a water mill and lands across Abbey Hulton, Bucknall, and Milton (Staffs RO D1798/H.M.ASTON/18/14). By 1846 Ridgway/Kinnersley deeds (D3272/1/9/12/1-40) record the Bucknall watermill used for grinding flint, its dam, and Wheatley close, followed by 1854–1862 Bucknall Mill flint-mill leases among Ridgway, Taylor & Pearl, Rigby & Co, and Meakin detailing Pool Bank, Mill Pool, and labourer cottages (D3272/1/15/2/3-5). Later 19th–20th century business records of Geoffrey Edwards & Son, flint grinders (Stoke-on-Trent City Archives SD 1395), link directly to George Edwards’ Flint Mill on the River Trent mill race near Finney Gardens, photographed c.1964 before road realignment.',
+    sourceIds: [
+      'tna_c1_1402_86_89',
+      'sro_d1798_aston_18_14',
+      'sro_d3272_1_9_12',
+      'sro_d3272_1_15_2_3_5',
+      'sca_sd1395_edwards',
+    ],
+  },
+  {
     year: '1859 / 1860 / 1864',
     era: 'Victorian',
     title: 'Biddulph Valley Railway & Bucknall & Northwood Station',
     detail:
-      'North Staffordshire Railway’s Biddulph Valley mineral line behind the future terrace had a partial ceremonial opening on 3 August 1859, opened fully to mineral traffic in 1860, and opened to passenger services on 1 June 1864.',
-    sourceIds: ['cheshire_east_biddulph', 'thepotteries_hanley_bucknall', 'pasttrack_35675'],
+      'North Staffordshire Railway’s Biddulph Valley mineral line behind the future terrace had a partial ceremonial opening on 3 August 1859, opened fully to mineral traffic in 1860, and opened to passenger services on 1 June 1864. Statutory transfer and operational history are anchored by the enacted Longton, Adderley Green and Bucknall Railway (Transfer) Act 1894 (57 & 58 Vict. c. xciii), Parliamentary Archives plans and Acts (YHL/PO/PB/3/plan1866/L8; YHL/PO/PB/1/1894/57and58V1n145), and TNA BT, MT 6, and RAIL series files.',
+    sourceIds: [
+      'ukla_1894_railway_transfer',
+      'tna_bt41_786_4249',
+      'yhl_po_pb_1866_l8',
+      'tna_bt285_274',
+      'tna_mt6_76_5',
+      'tna_mt6_457_16',
+      'yhl_po_pb_1894_n145',
+      'tna_mt6_975_1',
+      'tna_mt6_2565_10',
+      'tna_rail532_47',
+      'tna_rail1057_3039',
+      'cheshire_east_biddulph',
+      'thepotteries_hanley_bucknall',
+      'pasttrack_35675',
+    ],
   },
   {
     year: '1864–1935',
@@ -183,6 +231,14 @@ export const TIMELINE: TimelineEvent[] = [
     detail:
       'Stoke-on-Trent Town Council invited tenders (closing 14 January 1931) issued by Town Clerk E. B. Sharpley for municipal repairs to houses at "Trent-terr., Bucknall" (The Builder, 26 Dec 1930 p. 1100 & 2 Jan 1931 p. 30) — the first primary-source record of municipal repair works at Trent Terrace, confirming "Trent Terrace, Bucknall" remained in official civic use in 1931.',
     sourceIds: ['ia_builder_1930_trent_terrace', 'ia_builder_1931_trent_terrace'],
+  },
+  {
+    year: '1933–1964',
+    era: 'Interwar & WWII',
+    title: 'Sutton Dwellings Trust Estate at Abbey Hulton',
+    detail:
+      'The William Richard Sutton Dwellings Trust established a major model charitable housing estate at Abbey Hulton immediately north-east of Trent Terrace. Estate administration, construction, and tenancy records across 1933–1964 are preserved at The London Archives (ACC/2983/219 and ACC/2983/255/1-46).',
+    sourceIds: ['tla_acc2983_219', 'tla_acc2983_255', 'vch_staffs_vol8_county_borough'],
   },
   {
     year: '1935–1939',

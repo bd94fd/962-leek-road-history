@@ -22,9 +22,22 @@ export const TIMELINE_EVIDENCE: Record<string, readonly string[]> = {
     'commons_2017_hulton_abbey_5487625.jpg',
     'commons_2015_hulton_abbey_ruins_4393300.jpg',
   ],
+  '1719 / 1868::Bucknall School Endowment & Rebuilding': [
+    'commons_2020_st_mary_church_bucknall_6493201.jpg',
+  ],
+  '1777–1964::Caldon Canal Corridor — Early Plan & 1963–64 Closure File': [
+    'commons_2019_caldon_canal_east_northwood_6342032.jpg',
+    'commons_2011_caldon_canal_near_northwood_2483474.jpg',
+    'commons_2011_cromer_road_bridge_northwood_2483507.jpg',
+    'commons_2019_caldon_canal_old_milemarker_6077232.jpg',
+    'commons_2019_winding_hole_birches_head_6370349.jpg',
+  ],
   '1845–1846::Tithe Apportionment — Finney Fields & Bucknall Plots': [
     'tithe_1840s_finney_plots.png',
     'commons_1836_osd_346_stoke.jpg',
+  ],
+  '1556–1964::Bucknall Water-Mills & George Edwards’ Flint Mill': [
+    'pasttrack_1964_bucknall_flint_mill_38988.png',
   ],
   '1859 / 1860 / 1864::Biddulph Valley Railway & Bucknall & Northwood Station': [
     'commons_1883_1894_os_six_inch_staffs_012_sw.jpg',
