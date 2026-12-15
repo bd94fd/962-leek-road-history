@@ -30,3 +30,19 @@ npm run verify
 - `npm run check:links:live` — Live HTTP probe of non-allowlisted external URLs (skips bot-blocked domains in `scripts/link-allowlist.json`).
 - `npm test` — Run the Vitest UI smoke test suite.
 - `npm run build` — Run TypeScript typecheck and Vite production build.
+
+## Deployment (Cloudflare Pages)
+Pushes to `main` (and manual runs via **Actions → Deploy to Cloudflare Pages**) automatically build `dist/` and deploy to Cloudflare Pages via `.github/workflows/deploy-cloudflare-pages.yml`. If the required secrets are not yet configured, the workflow skips the deploy step cleanly without failing `main` builds.
+
+One-time setup to host the private archive for mobile and desktop viewing:
+1. **Create the Cloudflare Pages project:**
+   - In the Cloudflare dashboard (**Workers & Pages → Create → Pages → Direct Upload**), create a project named `962-leek-road-history` (or let Wrangler deploy to `962-leek-road-history` / a custom name set via `CLOUDFLARE_PAGES_PROJECT`).
+2. **Add GitHub Actions secrets (and optional variable):**
+   - In this repository, open **Settings → Secrets and variables → Actions**.
+   - Under **Secrets**, add:
+     - `CLOUDFLARE_API_TOKEN` — a Cloudflare API token with **Account → Cloudflare Pages → Edit** permission.
+     - `CLOUDFLARE_ACCOUNT_ID` — your Cloudflare Account ID (visible in the Cloudflare dashboard URL or Workers & Pages overview).
+   - *(Optional)* Under **Variables**, add `CLOUDFLARE_PAGES_PROJECT` if your Cloudflare Pages project name differs from the default `962-leek-road-history`.
+3. **Protect the private archive with Cloudflare Access (Zero Trust):**
+   - Open your Pages project in the Cloudflare dashboard → **Settings → General → Enable Access policy** (Cloudflare Zero Trust).
+   - Restrict access to your email address/account (e.g. one-time PIN or identity provider) so the archive stays private while remaining easy to open on mobile and desktop.
