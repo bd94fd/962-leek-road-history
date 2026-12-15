@@ -1,0 +1,233 @@
+import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { render, screen, within } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import imageManifest from '../data/imageManifest.json';
+import { GUIDED_TOUR_STOPS, MAP_LANDMARKS } from '../data/mapData';
+import { SOURCES } from '../data/sources';
+
+const { flyToMock, setViewMock, wmsLayerInstances, tileLayerInstances } = vi.hoisted(() => ({
+  flyToMock: vi.fn(),
+  setViewMock: vi.fn(),
+  wmsLayerInstances: [] as Array<{ url: string; options: Record<string, unknown> }>,
+  tileLayerInstances: [] as Array<{ url: string; options: Record<string, unknown>; opacity: number }>,
+}));
+
+vi.mock('leaflet', () => {
+  const createLayerGroup = () => ({
+    addTo: vi.fn().mockReturnThis(),
+    clearLayers: vi.fn(),
+  });
+
+  const mapMock = {
+    flyTo: flyToMock,
+    setView: setViewMock,
+    getZoom: vi.fn(() => 16),
+    removeLayer: vi.fn(),
+    remove: vi.fn(),
+  };
+
+  const tileLayer = Object.assign(
+    vi.fn((url: string, options: Record<string, unknown> = {}) => {
+      const record = {
+        url,
+        options,
+        opacity: typeof options.opacity === 'number' ? options.opacity : 1,
+      };
+      tileLayerInstances.push(record);
+      return {
+        addTo: vi.fn().mockReturnThis(),
+        bringToBack: vi.fn().mockReturnThis(),
+        setOpacity: vi.fn((val: number) => {
+          record.opacity = val;
+        }),
+        on: vi.fn(),
+      };
+    }),
+    {
+      wms: vi.fn((url: string, options: Record<string, unknown> = {}) => {
+        wmsLayerInstances.push({ url, options });
+        return {
+          addTo: vi.fn().mockReturnThis(),
+          on: vi.fn(),
+        };
+      }),
+    }
+  );
+
+  const marker = vi.fn(() => ({
+    bindTooltip: vi.fn().mockReturnThis(),
+    on: vi.fn(),
+    addTo: vi.fn().mockReturnThis(),
+  }));
+
+  const polyline = vi.fn(() => ({
+    bindTooltip: vi.fn().mockReturnThis(),
+    addTo: vi.fn().mockReturnThis(),
+  }));
+
+  const divIcon = vi.fn((opts: Record<string, unknown>) => opts);
+
+  return {
+    default: {
+      map: vi.fn(() => mapMock),
+      layerGroup: vi.fn(createLayerGroup),
+      tileLayer,
+      marker,
+      polyline,
+      divIcon,
+    },
+  };
+});
+
+import HistoricMapTab from '../components/HistoricMapTab';
+import { PrintModeContext } from '../components/CitationList';
+
+describe('MAP_LANDMARKS & GUIDED_TOUR_STOPS data integrity', () => {
+  it('ensures every landmark and guided tour stop references valid imageManifest.json files and SOURCES IDs', () => {
+    const manifestFiles = new Set(imageManifest.map((entry) => entry.file));
+    const sourceIds = new Set(Object.keys(SOURCES));
+    const landmarkIds = new Set(MAP_LANDMARKS.map((lm) => lm.id));
+
+    expect(manifestFiles.size).toBe(77);
+    expect(MAP_LANDMARKS.length).toBeGreaterThanOrEqual(31);
+    expect(GUIDED_TOUR_STOPS).toHaveLength(6);
+
+    const referencedFiles = new Set<string>();
+    for (const lm of MAP_LANDMARKS) {
+      expect(manifestFiles.has(lm.imageFile)).toBe(true);
+      referencedFiles.add(lm.imageFile);
+      for (const extra of lm.secondaryImageFiles ?? []) {
+        expect(manifestFiles.has(extra)).toBe(true);
+        referencedFiles.add(extra);
+      }
+      expect(lm.sourceIds.length).toBeGreaterThan(0);
+      for (const sid of lm.sourceIds) {
+        expect(sourceIds.has(sid)).toBe(true);
+      }
+    }
+    // Expanded photo geo-tagging covers 55+ of the 77 gallery images
+    expect(referencedFiles.size).toBeGreaterThanOrEqual(55);
+
+    // Every guided tour stop references valid landmarkId, manifest images, and SourceIds
+    GUIDED_TOUR_STOPS.forEach((stop, idx) => {
+      expect(stop.stepNumber).toBe(idx + 1);
+      expect(landmarkIds.has(stop.landmarkId)).toBe(true);
+      expect(stop.imageFiles.length).toBeGreaterThan(0);
+      for (const file of stop.imageFiles) {
+        expect(manifestFiles.has(file)).toBe(true);
+      }
+      expect(stop.sourceIds.length).toBeGreaterThan(0);
+      for (const sid of stop.sourceIds) {
+        expect(sourceIds.has(sid)).toBe(true);
+      }
+    });
+  });
+
+  it('includes the 5 newly verified TNA Discovery primary records in SOURCES', () => {
+    for (const id of [
+      'tna_sd4842_42_72',
+      'tna_d4452_1_3',
+      'tna_d4452_1_13',
+      'tna_d4452_1_15',
+      'tna_d4452_1_16',
+    ] as const) {
+      expect(SOURCES[id]).toBeDefined();
+      expect(SOURCES[id].sourceTier).toBe('primary');
+      expect(SOURCES[id].url).toMatch(/^https:\/\/discovery\.nationalarchives\.gov\.uk\/details\/r\//);
+    }
+  });
+});
+
+describe('Guided Era Tour interaction in HistoricMapTab', () => {
+  beforeEach(() => {
+    flyToMock.mockClear();
+    setViewMock.mockClear();
+    wmsLayerInstances.length = 0;
+    tileLayerInstances.length = 0;
+  });
+
+  it('starts, steps through via Next/Previous/Stop pills, updates era layers/opacity/landmark, opens Lightbox, and exits cleanly', async () => {
+    const user = userEvent.setup();
+    const onSelectImage = vi.fn();
+
+    render(<HistoricMapTab onSelectImage={onSelectImage} />);
+
+    // Tour is inactive initially
+    expect(screen.queryByRole('region', { name: 'Guided Era Tour' })).toBeNull();
+
+    // Start the Guided Era Tour
+    const tourToggleBtn = screen.getByRole('button', { name: 'Guided Era Tour' });
+    await user.click(tourToggleBtn);
+
+    const tourRegion = screen.getByRole('region', { name: 'Guided Era Tour' });
+    expect(tourRegion).toBeTruthy();
+
+    // Stop 1: 1840-1845 Finney Gardens, NLS 1-inch @ 85%, OSM, no WMS
+    expect(within(tourRegion).getByRole('heading', { level: 3, name: /Pre-Terrace Turnpike & Tithe Meadow/i })).toBeTruthy();
+    const slider = screen.getByLabelText(/Time-Travel Opacity/i) as HTMLInputElement;
+    const historicSelect = screen.getByLabelText(/Historic OS Map Overlay/i) as HTMLSelectElement;
+    expect(slider.value).toBe('85');
+    expect(historicSelect.value).toBe('nls-1inch');
+    expect(flyToMock).toHaveBeenCalledTimes(1);
+
+    const inspector = screen.getByRole('complementary', { name: 'Selected map landmark details' });
+    expect(within(inspector).getByRole('heading', { level: 3, name: /Finney Gardens/i })).toBeTruthy();
+
+    // Step Next -> Stop 2: 1859-1892 Colliery, NLS 6-inch @ 75% + BGS Coal Seams & Artificial Ground WMS
+    await user.click(within(tourRegion).getByRole('button', { name: 'Next' }));
+    expect(within(tourRegion).getByRole('heading', { level: 3, name: /Biddulph Valley Railway & Hanley–Bucknall Colliery/i })).toBeTruthy();
+    expect(slider.value).toBe('75');
+    expect(historicSelect.value).toBe('nls-6inch');
+    expect(screen.getByRole('button', { name: /Coal Seams & Faults/i }).getAttribute('aria-pressed')).toBe('true');
+    expect(screen.getByRole('button', { name: /Colliery Spoil & Made Ground/i }).getAttribute('aria-pressed')).toBe('true');
+    expect(within(inspector).getByRole('heading', { level: 3, name: /Hanley & Bucknall Colliery/i })).toBeTruthy();
+
+    // Jump directly via Stop pill 3 (c.1900-1914 Trent Terrace, zoom 17, NLS 25-inch @ 80%, Terrace outline ON)
+    const stop3Pill = within(tourRegion).getByRole('button', { name: /3\.\s*c\.1900–1914/i });
+    await user.click(stop3Pill);
+    expect(stop3Pill.getAttribute('aria-current')).toBe('step');
+    expect(slider.value).toBe('80');
+    expect(historicSelect.value).toBe('nls-25inch');
+    expect(screen.getByRole('button', { name: /Trent Terrace Footprint/i }).getAttribute('aria-pressed')).toBe('true');
+    expect(within(inspector).getByRole('heading', { level: 3, name: /962 Leek Road \/ Trent Terrace/i })).toBeTruthy();
+
+    // Clicking an era plate thumbnail opens Lightbox
+    const firstPlateBtn = within(tourRegion).getAllByRole('button', { name: /Inspect era plate:/i })[0];
+    await user.click(firstPlateBtn);
+    expect(onSelectImage).toHaveBeenCalledTimes(1);
+    expect(onSelectImage.mock.calls[0][0].file).toBe('facade_966_964_962_leek_road.png');
+
+    // Step Previous -> back to Stop 2
+    await user.click(within(tourRegion).getByRole('button', { name: 'Previous' }));
+    expect(within(tourRegion).getByRole('heading', { level: 3, name: /Biddulph Valley Railway & Hanley–Bucknall Colliery/i })).toBeTruthy();
+
+    // Jump to Stop 6 (2009-2026 Modern Corridor: Esri Aerial, 0% historic opacity)
+    const stop6Pill = within(tourRegion).getByRole('button', { name: /6\.\s*2009–2026/i });
+    await user.click(stop6Pill);
+    expect(slider.value).toBe('0');
+    expect(screen.getByRole('button', { name: 'Aerial Satellite' }).getAttribute('aria-pressed')).toBe('true');
+    expect(within(tourRegion).getByRole('button', { name: 'Next' }).hasAttribute('disabled')).toBe(true);
+
+    // Exit the Guided Era Tour
+    await user.click(within(tourRegion).getByRole('button', { name: 'Exit Guided Era Tour' }));
+    expect(screen.queryByRole('region', { name: 'Guided Era Tour' })).toBeNull();
+  });
+
+  it('includes the 6 Guided Era Tour stops in the PrintModeContext fallback', () => {
+    render(
+      <PrintModeContext.Provider value={true}>
+        <HistoricMapTab onSelectImage={vi.fn()} />
+      </PrintModeContext.Provider>
+    );
+
+    expect(
+      screen.getByRole('heading', {
+        level: 3,
+        name: /Guided Era Tour — Chronological Corridor Walkthrough \(6 Stops\)/i,
+      })
+    ).toBeTruthy();
+    for (const stop of GUIDED_TOUR_STOPS) {
+      expect(screen.getByText(new RegExp(stop.title))).toBeTruthy();
+    }
+  });
+});

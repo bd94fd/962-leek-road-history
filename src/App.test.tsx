@@ -226,7 +226,7 @@ describe('962 Leek Road House History Archive — Bundle 4 & regression tests', 
       const countByCat = (cat: string) => GALLERY_ITEMS.filter((item) => item.category === cat).length;
 
       // Verify all manifest items have distinct alt >= 40 chars
-      expect(totalGallery).toBe(76);
+      expect(totalGallery).toBe(77);
       for (const item of GALLERY_ITEMS) {
         expect(item.alt.trim().length).toBeGreaterThanOrEqual(40);
         expect(item.alt.trim().toLowerCase()).not.toBe(item.caption.trim().toLowerCase());

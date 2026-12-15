@@ -3,7 +3,7 @@ import heroVariant from './heroVariant.json';
 import { RESIDENTS } from './residentsData';
 import type { AuditCorrection, GalleryItem, ImageVariant, KeyFact, VideoLink } from './types';
 
-export const GALLERY_COUNT = 76;
+export const GALLERY_COUNT = 77;
 
 export const RESIDENT_SUMMARY = deriveResidentSummary(RESIDENTS);
 

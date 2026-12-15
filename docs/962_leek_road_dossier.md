@@ -261,6 +261,8 @@ Added alongside the existing archive images with full structured provenance (**7
 ![Course of disused railway near Bucknall (Geograph 2483684, CC BY-SA 2.0)](../public/images/commons_2011_course_disused_railway_bucknall_2483684.jpg)
 <!-- slide -->
 ![Leek Road (A5009), Abbey Hulton, 16 July 2014 (Geograph 4074856, CC BY-SA 2.0)](../public/images/commons_2014_leek_road_a5009_abbey_hulton_4074856.jpg)
+<!-- slide -->
+![Ivy House Lift Bridge near Hanley, Stoke-on-Trent (Geograph 6868887, CC BY-SA 2.0)](../public/images/commons_2021_ivy_house_lift_bridge_6868887.jpg)
 ````
 
 ---

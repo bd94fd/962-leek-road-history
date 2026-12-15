@@ -3,6 +3,8 @@ import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 import {
   AlertTriangle,
+  ChevronLeft,
+  ChevronRight,
   Compass,
   ExternalLink,
   Eye,
@@ -10,14 +12,17 @@ import {
   Layers,
   Map as MapIcon,
   MapPin,
+  Navigation,
   Pickaxe,
   RotateCcw,
+  X,
 } from 'lucide-react';
 import {
   BASE_LAYERS,
   CORRIDOR_CENTER,
   CORRIDOR_HIGHLIGHTS,
   GEOLOGY_WMS_OVERLAYS,
+  GUIDED_TOUR_STOPS,
   HISTORIC_OVERLAYS,
   MAP_LANDMARKS,
   buildGeographUrl,
@@ -93,6 +98,8 @@ export default function HistoricMapTab({ onSelectImage, onJumpToGallery }: Histo
   const [pinFilter, setPinFilter] = useState<PinFilter>('All');
   const [selectedId, setSelectedId] = useState<string>(MAP_LANDMARKS[0].id);
   const [tileErrors, setTileErrors] = useState<string[]>([]);
+  const [tourActive, setTourActive] = useState<boolean>(false);
+  const [tourStepIndex, setTourStepIndex] = useState<number>(0);
 
   const mapContainerRef = useRef<HTMLDivElement | null>(null);
   const mapInstanceRef = useRef<L.Map | null>(null);
@@ -125,6 +132,57 @@ export default function HistoricMapTab({ onSelectImage, onJumpToGallery }: Histo
       .map((f) => GALLERY_BY_FILE.get(f))
       .filter((item): item is GalleryItem => Boolean(item));
   }, [selectedLandmark]);
+
+  const activeTourStop = GUIDED_TOUR_STOPS[tourStepIndex] ?? GUIDED_TOUR_STOPS[0];
+
+  const activeTourGalleryItems = useMemo(() => {
+    return activeTourStop.imageFiles
+      .map((f) => GALLERY_BY_FILE.get(f))
+      .filter((item): item is GalleryItem => Boolean(item));
+  }, [activeTourStop]);
+
+  const applyTourStop = useCallback((index: number) => {
+    const clamped = Math.max(0, Math.min(GUIDED_TOUR_STOPS.length - 1, index));
+    const stop = GUIDED_TOUR_STOPS[clamped];
+    const targetLandmark =
+      MAP_LANDMARKS.find((lm) => lm.id === stop.landmarkId) ?? MAP_LANDMARKS[0];
+
+    setTourStepIndex(clamped);
+    setPinFilter('All');
+    setSelectedId(targetLandmark.id);
+    setBaseLayerId(stop.baseLayerId);
+    setHistoricLayerId(stop.historicLayerId);
+    setHistoricOpacity(stop.historicOpacity);
+    setActiveWmsIds([...stop.activeWmsIds]);
+    setShowTerraceOutline(stop.showTerraceOutline);
+
+    const map = mapInstanceRef.current;
+    if (map) {
+      if (typeof map.flyTo === 'function') {
+        map.flyTo([targetLandmark.lat, targetLandmark.lon], stop.zoom, {
+          animate: true,
+          duration: 0.85,
+        });
+      } else if (typeof map.setView === 'function') {
+        map.setView([targetLandmark.lat, targetLandmark.lon], stop.zoom, {
+          animate: true,
+        });
+      }
+    }
+  }, []);
+
+  const handleToggleTour = useCallback(() => {
+    if (tourActive) {
+      setTourActive(false);
+    } else {
+      setTourActive(true);
+      applyTourStop(0);
+    }
+  }, [tourActive, applyTourStop]);
+
+  const handleExitTour = useCallback(() => {
+    setTourActive(false);
+  }, []);
 
   const recordTileError = useCallback((layerLabel: string) => {
     setTileErrors((prev) => (prev.includes(layerLabel) ? prev : [...prev, layerLabel]));
@@ -353,6 +411,25 @@ export default function HistoricMapTab({ onSelectImage, onJumpToGallery }: Histo
             ))}
           </tbody>
         </table>
+
+        <div className="pt-4 border-t border-[#DFD8CC] space-y-3">
+          <h3 className="text-base font-bold text-[#1E1C1A]">
+            Guided Era Tour — Chronological Corridor Walkthrough ({GUIDED_TOUR_STOPS.length} Stops)
+          </h3>
+          <ol className="space-y-2.5 text-xs text-[#1E1C1A]">
+            {GUIDED_TOUR_STOPS.map((stop) => (
+              <li key={stop.id} className="border-l-2 border-[#9E3B2E] pl-3 space-y-0.5">
+                <p className="font-semibold">
+                  {stop.stepNumber}. {stop.era} · {stop.title}
+                </p>
+                <p className="text-[#57524C]">{stop.narrative}</p>
+                <p className="font-mono-ref text-[11px] text-[#57524C]">
+                  Map Preset: {stop.layerNote}
+                </p>
+              </li>
+            ))}
+          </ol>
+        </div>
       </section>
     );
   }
@@ -382,6 +459,19 @@ export default function HistoricMapTab({ onSelectImage, onJumpToGallery }: Histo
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              aria-pressed={tourActive}
+              onClick={handleToggleTour}
+              className={`inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[40px] rounded-lg text-xs font-semibold transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2B3A4A] ${
+                tourActive
+                  ? 'bg-[#1E1C1A] text-white hover:bg-[#2B3A4A]'
+                  : 'bg-[#9E3B2E] text-white hover:bg-[#7F2E24]'
+              }`}
+            >
+              <Navigation className="w-3.5 h-3.5" aria-hidden="true" />
+              <span>{tourActive ? 'Exit Era Tour' : 'Guided Era Tour'}</span>
+            </button>
             <button
               type="button"
               onClick={handleRecenter}
@@ -629,6 +719,130 @@ export default function HistoricMapTab({ onSelectImage, onJumpToGallery }: Histo
           </div>
         )}
       </section>
+
+      {/* Interactive Guided Era Tour Walkthrough Card */}
+      {tourActive && (
+        <section
+          aria-label="Guided Era Tour"
+          className="bg-[#F7F4EE] rounded-xl border-2 border-[#9E3B2E] p-5 sm:p-6 space-y-4 shadow-xs"
+        >
+          <div className="sr-only" role="status" aria-live="polite">
+            Stop {activeTourStop.stepNumber} of {GUIDED_TOUR_STOPS.length}: {activeTourStop.era}{' '}
+            {activeTourStop.title}. {activeTourStop.layerNote}.
+          </div>
+
+          <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-3">
+            <div className="space-y-1">
+              <div className="flex flex-wrap items-center gap-2 text-xs font-mono-ref">
+                <span className="px-2 py-0.5 rounded bg-[#9E3B2E] text-white font-semibold">
+                  Stop {activeTourStop.stepNumber} of {GUIDED_TOUR_STOPS.length}
+                </span>
+                <span className="px-2 py-0.5 rounded bg-[#2B3A4A] text-white font-semibold">
+                  {activeTourStop.era}
+                </span>
+                <span className="text-[#57524C]">{activeTourStop.layerNote}</span>
+              </div>
+              <h3 className="text-xl font-bold text-[#1E1C1A]">{activeTourStop.title}</h3>
+            </div>
+
+            <div className="flex items-center gap-2 shrink-0">
+              <button
+                type="button"
+                onClick={() => applyTourStop(tourStepIndex - 1)}
+                disabled={tourStepIndex === 0}
+                className="inline-flex items-center gap-1 px-3 py-2 min-h-[38px] rounded-lg bg-white text-[#1E1C1A] border border-[#DFD8CC] hover:bg-[#EFEAE0] disabled:opacity-45 disabled:cursor-not-allowed text-xs font-semibold cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2B3A4A]"
+              >
+                <ChevronLeft className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>Previous</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => applyTourStop(tourStepIndex + 1)}
+                disabled={tourStepIndex === GUIDED_TOUR_STOPS.length - 1}
+                className="inline-flex items-center gap-1 px-3 py-2 min-h-[38px] rounded-lg bg-[#9E3B2E] text-white hover:bg-[#7F2E24] disabled:opacity-45 disabled:cursor-not-allowed text-xs font-semibold cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2B3A4A]"
+              >
+                <span>Next</span>
+                <ChevronRight className="w-3.5 h-3.5" aria-hidden="true" />
+              </button>
+              <button
+                type="button"
+                onClick={handleExitTour}
+                aria-label="Exit Guided Era Tour"
+                className="inline-flex items-center justify-center p-2 min-h-[38px] min-w-[38px] rounded-lg bg-white text-[#2B3A4A] border border-[#DFD8CC] hover:bg-[#EFEAE0] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2B3A4A]"
+              >
+                <X className="w-4 h-4" aria-hidden="true" />
+              </button>
+            </div>
+          </div>
+
+          {/* Clickable Stop Pills 1..6 */}
+          <nav aria-label="Guided Era Tour stops" className="flex flex-wrap gap-1.5">
+            {GUIDED_TOUR_STOPS.map((stop, idx) => {
+              const isCurrent = idx === tourStepIndex;
+              return (
+                <button
+                  key={stop.id}
+                  type="button"
+                  aria-current={isCurrent ? 'step' : undefined}
+                  onClick={() => applyTourStop(idx)}
+                  className={`px-3 py-1.5 rounded-full text-xs font-semibold border transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2B3A4A] ${
+                    isCurrent
+                      ? 'bg-[#9E3B2E] text-white border-[#9E3B2E]'
+                      : 'bg-white text-[#1E1C1A] border-[#DFD8CC] hover:bg-[#EFEAE0]'
+                  }`}
+                >
+                  <span className="font-mono-ref mr-1">{stop.stepNumber}.</span>
+                  <span>{stop.era}</span>
+                  <span className="hidden sm:inline"> · {stop.shortTitle}</span>
+                </button>
+              );
+            })}
+          </nav>
+
+          <p className="prose-measure text-sm text-[#1E1C1A] leading-relaxed">
+            {activeTourStop.narrative}
+          </p>
+
+          {/* Linked Archival Photo Thumbnails */}
+          {activeTourGalleryItems.length > 0 && (
+            <div className="space-y-2">
+              <span className="block text-xs font-mono-ref uppercase tracking-wider text-[#57524C]">
+                Era Evidence Plates ({activeTourGalleryItems.length} — click to inspect in Lightbox)
+              </span>
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                {activeTourGalleryItems.map((item) => (
+                  <button
+                    key={item.file}
+                    type="button"
+                    onClick={() => onSelectImage(item, activeTourGalleryItems)}
+                    aria-label={`Inspect era plate: ${item.caption}`}
+                    className="group text-left bg-white rounded-lg border border-[#DFD8CC] overflow-hidden hover:border-[#9E3B2E] transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2B3A4A]"
+                  >
+                    <div className="h-24 bg-[#2B3A4A] overflow-hidden">
+                      <ResponsivePicture
+                        file={item.file}
+                        alt={item.alt}
+                        variant={item.variant}
+                        mode="responsive"
+                        sizes="(min-width: 640px) 220px, 45vw"
+                        loading="eager"
+                        className="w-full h-full object-cover group-hover:scale-105 transition-transform"
+                      />
+                    </div>
+                    <p className="p-2 text-[11px] font-medium text-[#1E1C1A] leading-snug">
+                      {item.archiveRef || item.date}
+                    </p>
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
+
+          <div className="pt-2 border-t border-[#DFD8CC]">
+            <CitationList sourceIds={activeTourStop.sourceIds} compact />
+          </div>
+        </section>
+      )}
 
       {/* Main Map Canvas + Selected Landmark Inspector Drawer */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">

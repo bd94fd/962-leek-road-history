@@ -84,13 +84,14 @@ export const TIMELINE: TimelineEvent[] = [
     era: 'Victorian',
     title: 'Hanley & Bucknall Colliery & Goodwin’s Foundry (1883)',
     detail:
-      'Primary parliamentary, corporate, statutory, trade, and geological records trace Hanley & Bucknall Colliery (Fellbrook) from the 1869 House of Commons Return through company registrations (TNA BT 31/1963/8315 in 1874; BT 31/2725/14734 in 1880), London Gazette notices (1879, 1899, 1905), The Mining Journal (1885), and Wheelton Hind’s 1894 Coal Measures monograph. Nearby, R. Goodwin & Sons opened Ivy House Foundry in 1883; its first casting (20 Apr 1883) supplied 15 cage guides and 3 gig pulleys to Hanley Colliery Co.',
+      'Primary parliamentary, corporate, statutory, trade, and geological records trace Hanley & Bucknall Colliery (Fellbrook) from the 1869 House of Commons Return through company registrations (TNA BT 31/1963/8315 in 1874; BT 31/2725/14734 in 1880), London Gazette notices (1879, 1899, 1905), The Mining Journal (1885), an 1892 legal lease opinion between J. & J. Alcock (Hanley) and Bucknall Colliery (Stoke-on-Trent City Archives SD4842/42/72), and Wheelton Hind’s 1894 Coal Measures monograph. Nearby, R. Goodwin & Sons opened Ivy House Foundry in 1883; its first casting (20 Apr 1883) supplied 15 cage guides and 3 gig pulleys to Hanley Colliery Co.',
     sourceIds: [
       'hoc_return_1869_colliery',
       'tna_bt31_1963_8315',
       'london_gazette_1879_colliery',
       'tna_bt31_2725_14734',
       'mining_journal_1885_colliery',
+      'tna_sd4842_42_72',
       'wheelton_hind_1894',
       'london_gazette_1899_colliery',
       'london_gazette_1905_colliery',
@@ -134,12 +135,16 @@ export const TIMELINE: TimelineEvent[] = [
     era: 'Interwar & WWII',
     title: 'Staffordshire Record Office Abbey Road / Leek Road Deeds & Liquidation',
     detail:
-      'Deed series D4452/2/3/1/1–19 covering Bucknall Saw Mills and Abbey Road / Leek Road, Bucknall: the July 1917 Cadman lease (/1/1) and 1917 lease (/1/2), 28 July 1938 dedication deed (/1/9), 31 January 1963 Abbey Road conveyance (/1/10), 15 May 1964 Leek Road conveyance (/1/11) bracketing the street-renaming window, 1967/1969 conveyances (/1/15 & /1/18) describing "Leek Road (formerly Abbey Road), Bucknall", the 1970 deed (/1/19), and the 1980–1981 company liquidation (London Gazette Issue 48276, p. 11450).',
+      'Deed series D4452/2/3/1/1–19 covering Bucknall Saw Mills and Abbey Road / Leek Road, Bucknall: the July 1917 Cadman lease (/1/1) and 1917 lease (/1/2), 1924–1938 deed schedules (/1/3, Homer/Cadman/Cowlishaw/Bucknall Saw Mills Ltd), 28 July 1938 dedication deed (/1/9), 31 January 1963 Abbey Road conveyance (/1/10), 15 May 1964 Leek Road conveyance (/1/11) bracketing the street-renaming window, 1 October 1965 conveyance to B. D. Bridgwood (£2,400, /1/13), 10 June 1967 conveyance to B. Kelsall (£1,375, /1/16, plan incorporated), 29 December 1967 conveyance to G. A. Hardy (£2,588, /1/15, explicitly reciting "Leek Road (formerly Abbey Road)"), 1969/1970 deeds (/1/18 & /1/19), and the 1980–1981 company liquidation (London Gazette Issue 48276, p. 11450).',
     sourceIds: [
       'staffs_ro_d4452',
       'tna_d4452_1_1',
+      'tna_d4452_1_3',
       'tna_d4452_1_10',
       'tna_d4452_1_11',
+      'tna_d4452_1_13',
+      'tna_d4452_1_16',
+      'tna_d4452_1_15',
       'tna_d4452_1_19',
       'london_gazette_1980_liquidation',
     ],
