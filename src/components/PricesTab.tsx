@@ -30,7 +30,7 @@ export default function PricesTab() {
     const q = keyword.trim().toLowerCase();
     const filtered = q
       ? TERRACE_SALES.filter((row) =>
-          `${row.houseNo} ${row.area} ${row.epc} ${row.earliest} ${row.latest} ${row.notes}`
+          `${row.houseNo} ${row.area} ${row.epc} ${row.epcStatus ?? ''} ${row.epcValidUntil ?? ''} ${row.earliest} ${row.latest} ${row.notes}`
             .toLowerCase()
             .includes(q)
         )
@@ -239,7 +239,16 @@ export default function PricesTab() {
                         {row.houseNo}
                       </th>
                       <td className="py-2.5 px-3 text-xs tabular-nums">
-                        {row.area} · {row.epc}
+                        <span className="inline-flex flex-wrap items-center gap-1.5">
+                          <span>
+                            {row.area} · {row.epc}
+                          </span>
+                          {row.epcStatus === 'expired' && (
+                            <span className="inline-flex items-center px-1.5 py-0.5 rounded text-[11px] font-mono-ref font-semibold bg-[#9E3B2E]/12 text-[#9E3B2E] border border-[#9E3B2E]/35">
+                              Expired{row.epcValidUntil ? ` (${row.epcValidUntil})` : ''}
+                            </span>
+                          )}
+                        </span>
                       </td>
                       <td className="py-2.5 px-3 font-mono-ref text-xs tabular-nums">{row.earliest}</td>
                       <td className="py-2.5 px-3 font-mono-ref text-xs tabular-nums">{row.latest}</td>
@@ -273,8 +282,15 @@ export default function PricesTab() {
                         </span>
                       )}
                     </h3>
-                    <span className="text-xs font-mono-ref text-[#2B3A4A] bg-white px-2 py-0.5 rounded border border-[#DFD8CC]">
-                      EPC {row.epc}
+                    <span className="inline-flex flex-wrap items-center justify-end gap-1">
+                      <span className="text-xs font-mono-ref text-[#2B3A4A] bg-white px-2 py-0.5 rounded border border-[#DFD8CC]">
+                        EPC {row.epc}
+                      </span>
+                      {row.epcStatus === 'expired' && (
+                        <span className="text-[11px] font-mono-ref font-semibold px-1.5 py-0.5 rounded bg-[#9E3B2E]/12 text-[#9E3B2E] border border-[#9E3B2E]/35">
+                          Expired
+                        </span>
+                      )}
                     </span>
                   </div>
                   <p className="text-xs text-[#57524C] tabular-nums">

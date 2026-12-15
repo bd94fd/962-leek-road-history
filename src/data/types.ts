@@ -43,6 +43,8 @@ export interface TerraceSale {
   houseNo: string;
   area: string;
   epc: string;
+  epcStatus?: 'active' | 'expired' | 'none';
+  epcValidUntil?: string;
   earliest: string;
   latest: string;
   notes: string;

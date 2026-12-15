@@ -202,8 +202,13 @@ export default function TerraceTab({ onSelectImage }: TerraceTabProps) {
                 </div>
                 <div className="bg-white rounded-lg p-3 border border-[#DFD8CC]">
                   <dt className="text-xs uppercase tracking-wider text-[#57524C]">EPC Band</dt>
-                  <dd className="text-sm font-semibold font-mono-ref text-[#1E1C1A] mt-0.5">
-                    {selectedSale.epc}
+                  <dd className="text-sm font-semibold font-mono-ref text-[#1E1C1A] mt-0.5 flex flex-wrap items-center gap-1.5">
+                    <span>{selectedSale.epc}</span>
+                    {selectedSale.epcStatus === 'expired' && (
+                      <span className="text-[11px] font-semibold px-1.5 py-0.5 rounded bg-[#9E3B2E]/12 text-[#9E3B2E] border border-[#9E3B2E]/35">
+                        Expired{selectedSale.epcValidUntil ? ` (${selectedSale.epcValidUntil})` : ''}
+                      </span>
+                    )}
                   </dd>
                 </div>
                 <div className="bg-white rounded-lg p-3 border border-[#DFD8CC]">

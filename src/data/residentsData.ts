@@ -19,8 +19,8 @@ export const RESIDENTS: ResidentRecord[] = [
     dates: '1921–1925 (Vols. 21–24)',
     tradeOrRole: 'Member of the Ceramic Society (from 1921–22)',
     biography:
-      'Listed continuously at 38 Trent Terrace, Hanley across Transactions of the Ceramic Society Vols. 21–24 (1921–1925, including Vol. 21 and Vol. 24 p. xii).',
-    sourceIds: ['ia_ceramic_soc_v21', 'ia_ceramic_soc_v24'],
+      'Listed continuously at 38 Trent Terrace, Hanley across Transactions of the Ceramic Society Vols. 21–24 (1921–1925, including Vol. 21, Vol. 22, Vol. 23, and Vol. 24 p. xii).',
+    sourceIds: ['ia_ceramic_soc_v21', 'ia_ceramic_soc_v22', 'ia_ceramic_soc_v23', 'ia_ceramic_soc_v24'],
   },
   {
     oldNo: 'No. 41',

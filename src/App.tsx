@@ -34,7 +34,7 @@ import { OVERVIEW_EVIDENCE } from './data/evidenceLinks';
 import { GALLERY_ITEMS } from './data/galleryData';
 import type { GalleryCategory, GalleryItem } from './data/types';
 import { ArchiveSearch } from './components/ArchiveSearch';
-import { CitationList } from './components/CitationList';
+import { CitationList, PrintModeContext } from './components/CitationList';
 import { EvidencePills } from './components/EvidencePills';
 import { LightboxModal } from './components/LightboxModal';
 import { ResponsivePicture } from './components/ResponsivePicture';
@@ -425,6 +425,9 @@ export default function App() {
                 </a>
                 <p className="text-xs font-mono-ref text-[#9E3B2E]">{v.channel}</p>
                 <p className="text-sm text-[#57524C]">{v.description}</p>
+                <div className="pt-1">
+                  <CitationList sourceIds={v.sourceIds} compact />
+                </div>
               </li>
             ))}
           </ul>
@@ -434,7 +437,8 @@ export default function App() {
   );
 
   return (
-    <div id="top" className="min-h-screen bg-[#F7F4EE] text-[#1E1C1A] flex flex-col">
+    <PrintModeContext.Provider value={isPrinting}>
+      <div id="top" className="min-h-screen bg-[#F7F4EE] text-[#1E1C1A] flex flex-col">
       {/* Skip to Main Content Link */}
       <a
         href="#main-content"
@@ -630,6 +634,7 @@ export default function App() {
         onNavigate={navigateLightbox}
         onClose={closeLightbox}
       />
-    </div>
+      </div>
+    </PrintModeContext.Provider>
   );
 }

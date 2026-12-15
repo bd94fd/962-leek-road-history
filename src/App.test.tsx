@@ -536,4 +536,119 @@ describe('962 Leek Road House History Archive — Bundle 4 & regression tests', 
       }
     }
   );
+
+  it('renders 994 official EPC, Expired badges in PricesTab and TerraceTab, and supports filtering by expired status', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+
+    await user.click(screen.getByRole('tab', { name: 'Sold Prices' }));
+    const table = await screen.findByRole('table');
+
+    // 994 row renders 76 m², E (53), Expired badge, and direct epc_994 link
+    const row994Header = within(table).getByRole('rowheader', { name: '994' });
+    const row994 = row994Header.closest('tr')!;
+    expect(row994.textContent).toContain('76 m²');
+    expect(row994.textContent).toContain('E (53)');
+    expect(row994.textContent).toContain('Expired (7 May 2022)');
+    const epc994Link = within(row994).getByRole('link', {
+      name: /994 Leek Road EPC \(2478-7067-6214-9172-8980, expired\)/i,
+    });
+    expect(epc994Link.getAttribute('href')).toBe(
+      'https://find-energy-certificate.service.gov.uk/energy-certificate/2478-7067-6214-9172-8980'
+    );
+
+    // 958 has no EPC and must not display an Expired badge
+    const row958 = within(table).getByRole('rowheader', { name: '958' }).closest('tr')!;
+    expect(row958.textContent).toContain('No EPC · —');
+    expect(row958.textContent).not.toContain('Expired');
+
+    // Filtering by "expired" matches all 6 expired TERRACE_SALES rows (940, 968, 972, 978, 982, 994) plus 1018 (notes mention prior 2013 expired EPC)
+    await user.type(screen.getByLabelText(/Filter sold prices/i), 'expired');
+    const filteredRows = [...table.querySelectorAll('tbody tr')];
+    const filteredHouseNos = filteredRows.map((r) =>
+      r.querySelector('th[scope="row"]')?.textContent?.trim()
+    );
+    for (const houseNo of ['940', '968', '972', '978', '982', '994']) {
+      expect(filteredHouseNos).toContain(houseNo);
+      const row = within(table).getByRole('rowheader', { name: houseNo }).closest('tr')!;
+      expect(row.textContent).toContain('Expired');
+    }
+    const row1018 = within(table).getByRole('rowheader', { name: '1018' }).closest('tr')!;
+    expect(row1018.querySelector('td')?.textContent).not.toContain('Expired');
+
+    // Terrace bay inspector also renders Expired badge for No. 994
+    await user.click(screen.getByRole('tab', { name: 'Terrace' }));
+    const bay994Btn = await screen.findByRole('button', { name: /No\. 994, Comparable/i });
+    await user.click(bay994Btn);
+    const inspector = screen.getByLabelText('Selected terrace bay inspector');
+    expect(inspector.textContent).toContain('E (53)');
+    expect(inspector.textContent).toContain('Expired (7 May 2022)');
+  });
+
+  it('surfaces Primary/Official/Secondary tier badges, keyboard-accessible caveat disclosures, print-expanded footnotes, and VIDEOS citations', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+
+    // Tier labels render on Overview citations
+    expect(screen.getAllByText('Primary').length).toBeGreaterThan(0);
+    expect(screen.getAllByText('Official').length).toBeGreaterThan(0);
+    expect(screen.getAllByText('Secondary').length).toBeGreaterThan(0);
+
+    // All 8 VIDEOS cards render their attributed MACE (Primary) or YouTube (Secondary) citation chips
+    const filmsHeading = screen.getByRole('heading', { level: 2, name: 'Archival & Local Films' });
+    const filmsSection = filmsHeading.closest('section')!;
+    const filmItems = within(filmsSection).getAllByRole('listitem');
+    expect(filmItems).toHaveLength(8);
+    const maceCitations = within(filmsSection).getAllByRole('link', {
+      name: /Media Archive for Central England \(MACE\) \/ BFI/i,
+    });
+    const youtubeCitations = within(filmsSection).getAllByRole('link', {
+      name: /YouTube Archival & Local Walkthrough Footage/i,
+    });
+    expect(maceCitations).toHaveLength(5);
+    expect(youtubeCitations).toHaveLength(3);
+
+    // No citation chip relies on hover-only title attribute for accessNote
+    const censusTab = screen.getByRole('tab', { name: 'Residents' });
+    await user.click(censusTab);
+    const rg14Link = await screen.findByRole('link', {
+      name: /1911 Census of England & Wales \(RG 14\)/i,
+    });
+    expect(rg14Link.getAttribute('title')).toBeNull();
+
+    // Keyboard toggle (Enter / Escape) reveals and hides tna_1911_census_rg14 accessNote inline
+    const rg14Toggle = screen.getByRole('button', {
+      name: /Show verification note for 1911 Census of England & Wales \(RG 14\)/i,
+    });
+    expect(rg14Toggle.getAttribute('aria-expanded')).toBe('false');
+    expect(rg14Toggle.className).toContain('print-hidden');
+    expect(
+      screen.queryByText(/awaiting direct RG 14 piece\/schedule verification/i)
+    ).toBeNull();
+
+    rg14Toggle.focus();
+    await user.keyboard('{Enter}');
+    expect(rg14Toggle.getAttribute('aria-expanded')).toBe('true');
+    const noteEl = screen.getByText(/awaiting direct RG 14 piece\/schedule verification/i);
+    expect(noteEl.closest('[role="note"]')).toBeTruthy();
+
+    await user.keyboard('{Escape}');
+    expect(rg14Toggle.getAttribute('aria-expanded')).toBe('false');
+    expect(
+      screen.queryByText(/awaiting direct RG 14 piece\/schedule verification/i)
+    ).toBeNull();
+
+    // Print mode automatically expands all caveats as visible footnotes
+    act(() => {
+      window.dispatchEvent(new Event('beforeprint'));
+    });
+    expect(
+      await screen.findAllByText(/awaiting direct RG 14 piece\/schedule verification/i)
+    ).toBeTruthy();
+    expect(screen.getAllByRole('note').length).toBeGreaterThan(0);
+
+    act(() => {
+      window.dispatchEvent(new Event('afterprint'));
+    });
+  });
 });

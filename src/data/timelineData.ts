@@ -78,7 +78,7 @@ export const TIMELINE: TimelineEvent[] = [
     era: 'Edwardian & WWI',
     title: 'Trent Terrace Construction (41 Bays)',
     detail:
-      '41 terraced bays built between Leek Road and the Biddulph Valley line in Flemish bond with Staffordshire blue-brick plinths, chequer string courses, dentil eaves and keystone-and-bracket hood lintels. Measured EPC floor areas average ~77 m² across 28 certificated houses.',
+      '41 terraced bays built between Leek Road and the Biddulph Valley line in Flemish bond with Staffordshire blue-brick plinths, chequer string courses, dentil eaves and keystone-and-bracket hood lintels. Measured EPC floor areas average ~77 m² across 28 certificated properties (26 houses, 1 top-floor flat at 938a, and 1 commercial shop at 938).',
     sourceIds: ['epc_census_st1_6at', 'property_964_listing'],
   },
   {
@@ -102,7 +102,7 @@ export const TIMELINE: TimelineEvent[] = [
     era: 'Interwar & WWII',
     title: 'Staffordshire Record Office Abbey Road / Leek Road Deeds',
     detail:
-      'Deed series D4452/2/3/2 (1917 lease) and D4452/2/3/1/1–18 covering Abbey Road / Leek Road, Bucknall, including the 28 July 1938 dedication deed (D4452/2/3/1/9) and 1967/1969 conveyances (/1/15 & /1/18) describing "Leek Road (formerly Abbey Road), Bucknall".',
+      'Deed series D4452/2/3/1/2 (1917 lease) and D4452/2/3/1/1–19 covering Abbey Road / Leek Road, Bucknall, including the 28 July 1938 dedication deed (D4452/2/3/1/9), deeds D4452/2/3/1/10 (31 Jan 1963) and D4452/2/3/1/11 (15 May 1964) bracketing the Abbey Road to Leek Road renaming window, and 1967/1969 conveyances (/1/15 & /1/18) describing "Leek Road (formerly Abbey Road), Bucknall".',
     sourceIds: ['staffs_ro_d4452'],
   },
   {

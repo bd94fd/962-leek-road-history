@@ -74,8 +74,8 @@ if (!fs.existsSync(DOSSIER_PATH)) {
     const lineNum = idx + 1;
     const loc = `docs/962_leek_road_dossier.md:${lineNum}`;
 
-    // Match markdown links [text](dest), skipping image links ![alt](dest)
-    const mdLinkRegex = /(?<!!)\[([^\]]*)\]\(([^)]*)\)/g;
+    // Match markdown links [text](dest), supporting balanced parentheses inside URLs (e.g. Wikimedia Commons filenames)
+    const mdLinkRegex = /(?<!!)\[([^\]]*)\]\(((?:[^()\\]|\\.|(?:\([^()]*\)))*)\)/g;
     let match;
     while ((match = mdLinkRegex.exec(line)) !== null) {
       const label = match[1].trim();
@@ -156,8 +156,9 @@ if (!fs.existsSync(CHECKLIST_DATA_PATH)) {
   }
 }
 
-// 3. Parse src/data/sources.ts for external URLs
+// 3. Parse src/data/sources.ts for external URLs (and map URL -> archiveRefs for live TNA API checks)
 let sourceUrlCount = 0;
+const sourceArchiveRefsByUrl = new Map();
 if (!fs.existsSync(SOURCES_PATH)) {
   addError('Missing src/data/sources.ts');
 } else {
@@ -171,6 +172,18 @@ if (!fs.existsSync(SOURCES_PATH)) {
       validateExternalUrl(match[1], `src/data/sources.ts:${idx + 1}`);
     }
   });
+
+  const blocks = content.split(/\n  (?=[a-z0-9_]+:\s*\{)/);
+  for (const block of blocks.slice(1)) {
+    const urlMatch = block.match(/\burl\s*:\s*['"]([^'"]+)['"]/);
+    const refMatch = block.match(/\barchiveRef\s*:\s*['"]([^'"]+)['"]/);
+    if (urlMatch && refMatch) {
+      const urlKey = urlMatch[1].trim();
+      const existing = sourceArchiveRefsByUrl.get(urlKey) ?? [];
+      existing.push(refMatch[1].trim());
+      sourceArchiveRefsByUrl.set(urlKey, existing);
+    }
+  }
 }
 
 // 4. Parse src/data/imageManifest.json for sourceUrl and licenseUrl
@@ -286,6 +299,90 @@ for (const item of uniqueByUrl.values()) {
   }
 }
 
+const TNA_DETAILS_REGEX = /^https:\/\/discovery\.nationalarchives\.gov\.uk\/details\/r\/([A-Za-z0-9-]+)\/?$/;
+const TNA_RATE_LIMIT_DELAY_MS = 250;
+const TRANSIENT_STATUSES = new Set([429, 502, 503, 504]);
+const MAX_RETRY_ATTEMPTS = 3;
+
+function sleep(ms) {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
+function citableRefMatchesArchiveRef(citableReference, archiveRef) {
+  const norm = (s) => s.toLowerCase().replace(/\s+/g, ' ').trim();
+  const c = norm(citableReference);
+  const a = norm(archiveRef);
+  if (!c) return false;
+  if (a.includes(c)) return true;
+  // Support compact deed series notation e.g. citableReference "D4452/2/3/1/15" vs archiveRef "D4452/2/3/1/1–19 (incl. .../1/15...)"
+  const parts = c.split('/');
+  if (parts.length >= 3) {
+    const seriesPrefix = parts.slice(0, -1).join('/');
+    const leaf = parts[parts.length - 1];
+    if (a.includes(seriesPrefix) && a.includes(`/${leaf}`)) {
+      return true;
+    }
+  }
+  return false;
+}
+
+async function fetchWithRetry(url, options) {
+  let lastRes = null;
+  let lastErr = null;
+  for (let attempt = 1; attempt <= MAX_RETRY_ATTEMPTS; attempt += 1) {
+    try {
+      const res = await fetch(url, {
+        ...options,
+        signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
+      });
+      lastRes = res;
+      if (!TRANSIENT_STATUSES.has(res.status) || attempt === MAX_RETRY_ATTEMPTS) {
+        return res;
+      }
+    } catch (err) {
+      lastErr = err;
+      if (attempt === MAX_RETRY_ATTEMPTS) {
+        throw err;
+      }
+    }
+    await sleep(attempt * 1000);
+  }
+  if (lastRes) return lastRes;
+  throw lastErr;
+}
+
+async function probeTnaDiscoveryUrl(item, recordId) {
+  const apiUrl = `https://discovery.nationalarchives.gov.uk/API/records/v1/details/${recordId}`;
+  const headers = {
+    'user-agent': '962-leek-road-history-link-checker/1.0 (+https://github.com/bd94fd/962-leek-road-history)',
+    accept: 'application/json',
+  };
+  try {
+    const res = await fetchWithRetry(apiUrl, { method: 'GET', redirect: 'follow', headers });
+    if (!res.ok) {
+      return { ok: false, status: res.status, error: `TNA API HTTP ${res.status} (${apiUrl})` };
+    }
+    const data = await res.json();
+    const citableRef = String(data?.citableReference || '').trim();
+    if (!citableRef) {
+      return { ok: false, status: res.status, error: `TNA API returned empty citableReference for ${recordId}` };
+    }
+    const declaredRefs = sourceArchiveRefsByUrl.get(item.url) ?? [];
+    for (const declared of declaredRefs) {
+      if (!citableRefMatchesArchiveRef(citableRef, declared)) {
+        return {
+          ok: false,
+          status: res.status,
+          error: `TNA Discovery ${recordId} citableReference "${citableRef}" does not match declared archiveRef "${declared}"`,
+        };
+      }
+    }
+    return { ok: true, status: res.status };
+  } catch (err) {
+    return { ok: false, status: 0, error: `TNA API error: ${err.message}` };
+  }
+}
+
 async function probeUrl(url) {
   const headers = {
     'user-agent': '962-leek-road-history-link-checker/1.0 (+https://github.com/bd94fd/962-leek-road-history)',
@@ -293,21 +390,19 @@ async function probeUrl(url) {
   };
 
   try {
-    const headRes = await fetch(url, {
+    const headRes = await fetchWithRetry(url, {
       method: 'HEAD',
       redirect: 'follow',
       headers,
-      signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
     });
     if (headRes.ok) {
       return { ok: true, status: headRes.status };
     }
     if (![403, 405, 501].includes(headRes.status)) {
-      const getRes = await fetch(url, {
+      const getRes = await fetchWithRetry(url, {
         method: 'GET',
         redirect: 'follow',
         headers,
-        signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
       });
       return { ok: getRes.ok, status: getRes.status };
     }
@@ -316,15 +411,25 @@ async function probeUrl(url) {
   }
 
   try {
-    const getRes = await fetch(url, {
+    const getRes = await fetchWithRetry(url, {
       method: 'GET',
       redirect: 'follow',
       headers,
-      signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
     });
     return { ok: getRes.ok, status: getRes.status };
   } catch (err) {
     return { ok: false, status: 0, error: err.message };
+  }
+}
+
+const tnaToCheck = [];
+const standardToCheck = [];
+for (const item of toCheck) {
+  const tnaMatch = item.url.match(TNA_DETAILS_REGEX);
+  if (tnaMatch) {
+    tnaToCheck.push({ item, recordId: tnaMatch[1] });
+  } else {
+    standardToCheck.push(item);
   }
 }
 
@@ -333,9 +438,9 @@ const failed = [];
 let cursor = 0;
 
 async function worker() {
-  while (cursor < toCheck.length) {
+  while (cursor < standardToCheck.length) {
     const idx = cursor++;
-    const item = toCheck[idx];
+    const item = standardToCheck[idx];
     const result = await probeUrl(item.url);
     if (result.ok) {
       passed.push({ ...item, status: result.status });
@@ -345,7 +450,21 @@ async function worker() {
   }
 }
 
-await Promise.all(Array.from({ length: Math.min(CONCURRENCY, toCheck.length) }, () => worker()));
+await Promise.all(Array.from({ length: Math.min(CONCURRENCY, standardToCheck.length) }, () => worker()));
+
+// Validate TNA Discovery records sequentially with polite rate limiting
+for (let i = 0; i < tnaToCheck.length; i += 1) {
+  const { item, recordId } = tnaToCheck[i];
+  if (i > 0) {
+    await sleep(TNA_RATE_LIMIT_DELAY_MS);
+  }
+  const result = await probeTnaDiscoveryUrl(item, recordId);
+  if (result.ok) {
+    passed.push({ ...item, status: result.status });
+  } else {
+    failed.push({ ...item, status: result.status, error: result.error });
+  }
+}
 
 console.log(
   `Live link check summary: ${passed.length} passed, ${skipped.length} skipped (allowlisted), ${failed.length} failed (out of ${uniqueByUrl.size} unique URLs).`

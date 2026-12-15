@@ -60,7 +60,7 @@ export function searchArchive(rawQuery: string): ArchiveSearchGroup[] {
   }
 
   const priceHits: ArchiveSearchHit[] = TERRACE_SALES.filter((row) =>
-    `${row.houseNo} ${row.area} ${row.epc} ${row.earliest} ${row.latest} ${row.notes}`
+    `${row.houseNo} ${row.area} ${row.epc} ${row.epcStatus ?? ''} ${row.epcValidUntil ?? ''} ${row.earliest} ${row.latest} ${row.notes}`
       .toLowerCase()
       .includes(q)
   ).map((row) => ({
