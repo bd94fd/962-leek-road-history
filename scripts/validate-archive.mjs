@@ -145,6 +145,13 @@ if (!row1018Match || !row1018Match[0].includes('81 m²')) {
   addError("src/data/pricesData.ts: TERRACE_SALES entry for 1018 must state '81 m²' official EPC area");
 }
 
+for (const requiredHouse of ['990', '994', '996', '1000', '1012']) {
+  const reqMatch = pricesContent.match(new RegExp(`houseNo:\\s*'${requiredHouse}'[\\s\\S]*?\\}`));
+  if (!reqMatch) {
+    addError(`src/data/pricesData.ts: TERRACE_SALES must include HMLR-recorded house ${requiredHouse}`);
+  }
+}
+
 const row994Match = pricesContent.match(/houseNo:\s*'994'[\s\S]*?\}/);
 if (
   !row994Match ||
@@ -158,16 +165,18 @@ if (
   );
 }
 
-for (const expiredHouse of ['940', '968', '972', '978', '982', '994']) {
+for (const expiredHouse of ['940', '968', '972', '978', '982', '994', '996', '1000']) {
   const rowMatch = pricesContent.match(new RegExp(`houseNo:\\s*'${expiredHouse}'[\\s\\S]*?\\}`));
   if (!rowMatch || !/epcStatus:\s*'expired'/.test(rowMatch[0])) {
     addError(`src/data/pricesData.ts: TERRACE_SALES entry for ${expiredHouse} must set epcStatus: 'expired'`);
   }
 }
 
-const row958Match = pricesContent.match(/houseNo:\s*'958'[\s\S]*?\}/);
-if (!row958Match || !/epcStatus:\s*'none'/.test(row958Match[0])) {
-  addError("src/data/pricesData.ts: TERRACE_SALES entry for 958 must set epcStatus: 'none'");
+for (const noEpcHouse of ['958', '1012']) {
+  const noEpcMatch = pricesContent.match(new RegExp(`houseNo:\\s*'${noEpcHouse}'[\\s\\S]*?\\}`));
+  if (!noEpcMatch || !/epcStatus:\s*'none'/.test(noEpcMatch[0])) {
+    addError(`src/data/pricesData.ts: TERRACE_SALES entry for ${noEpcHouse} must set epcStatus: 'none'`);
+  }
 }
 
 for (const [label, text] of [

@@ -39,6 +39,21 @@
     "w480": "/images/optimized/coal_shallow_workings_2026.480w.366fe8a3.webp",
     "w800": "/images/optimized/coal_shallow_workings_2026.800w.d97427d2.webp"
   },
+  "commons_1775_yates_north_staffordshire.jpg": {
+    "width": 750,
+    "height": 843,
+    "profile": "photo",
+    "full": "/images/optimized/commons_1775_yates_north_staffordshire.full.3fae9124.webp",
+    "w480": "/images/optimized/commons_1775_yates_north_staffordshire.480w.d3024447.webp"
+  },
+  "commons_1818_1819_greenwood_walker_staffordshire.jpg": {
+    "width": 4096,
+    "height": 3119,
+    "profile": "photo",
+    "full": "/images/optimized/commons_1818_1819_greenwood_walker_staffordshire.full.af070a55.webp",
+    "w480": "/images/optimized/commons_1818_1819_greenwood_walker_staffordshire.480w.2ef8689b.webp",
+    "w800": "/images/optimized/commons_1818_1819_greenwood_walker_staffordshire.800w.fd8ade4e.webp"
+  },
   "commons_1836_osd_346_stoke.jpg": {
     "width": 1920,
     "height": 2575,
@@ -55,6 +70,14 @@
     "w480": "/images/optimized/commons_1883_1894_os_six_inch_staffs_012_sw.480w.c6db1f2c.webp",
     "w800": "/images/optimized/commons_1883_1894_os_six_inch_staffs_012_sw.800w.ce4b069e.webp"
   },
+  "commons_1913_wedgwood_staffordshire_pottery_map.jpg": {
+    "width": 2664,
+    "height": 3068,
+    "profile": "photo",
+    "full": "/images/optimized/commons_1913_wedgwood_staffordshire_pottery_map.full.e29562a3.webp",
+    "w480": "/images/optimized/commons_1913_wedgwood_staffordshire_pottery_map.480w.b4c06eb1.webp",
+    "w800": "/images/optimized/commons_1913_wedgwood_staffordshire_pottery_map.800w.4e0d416d.webp"
+  },
   "commons_1947_os_one_inch_sheet_110.jpg": {
     "width": 1920,
     "height": 2248,
@@ -69,6 +92,14 @@
     "profile": "photo",
     "full": "/images/optimized/commons_1962_bucknall_northwood_station.full.dfd215f5.webp",
     "w480": "/images/optimized/commons_1962_bucknall_northwood_station.480w.54140503.webp"
+  },
+  "commons_1962_os_one_inch_sheet_110.jpg": {
+    "width": 3399,
+    "height": 4096,
+    "profile": "photo",
+    "full": "/images/optimized/commons_1962_os_one_inch_sheet_110.full.fc6aa8b3.webp",
+    "w480": "/images/optimized/commons_1962_os_one_inch_sheet_110.480w.cbc297bd.webp",
+    "w800": "/images/optimized/commons_1962_os_one_inch_sheet_110.800w.9d715709.webp"
   },
   "commons_1979_stoniers_bus_ivy_house_bridge_7449824.jpg": {
     "width": 1280,
@@ -85,12 +116,54 @@
     "full": "/images/optimized/commons_2009_disused_railway_bridge_river_trent_1500192.full.0f8ca0d3.webp",
     "w480": "/images/optimized/commons_2009_disused_railway_bridge_river_trent_1500192.480w.2c8786dd.webp"
   },
+  "commons_2009_river_trent_bucknall_park_1501636.jpg": {
+    "width": 640,
+    "height": 480,
+    "profile": "photo",
+    "full": "/images/optimized/commons_2009_river_trent_bucknall_park_1501636.full.630637d9.webp",
+    "w480": "/images/optimized/commons_2009_river_trent_bucknall_park_1501636.480w.8f78cea0.webp"
+  },
+  "commons_2009_river_trent_downstream_finney_gardens_1501736.jpg": {
+    "width": 640,
+    "height": 480,
+    "profile": "photo",
+    "full": "/images/optimized/commons_2009_river_trent_downstream_finney_gardens_1501736.full.31a39820.webp",
+    "w480": "/images/optimized/commons_2009_river_trent_downstream_finney_gardens_1501736.480w.2e8a6a4a.webp"
+  },
+  "commons_2009_river_trent_leaving_bucknall_park_1501676.jpg": {
+    "width": 640,
+    "height": 480,
+    "profile": "photo",
+    "full": "/images/optimized/commons_2009_river_trent_leaving_bucknall_park_1501676.full.47e578af.webp",
+    "w480": "/images/optimized/commons_2009_river_trent_leaving_bucknall_park_1501676.480w.55d99562.webp"
+  },
+  "commons_2009_river_trent_waterside_park_1500142.jpg": {
+    "width": 480,
+    "height": 640,
+    "profile": "photo",
+    "full": "/images/optimized/commons_2009_river_trent_waterside_park_1500142.full.d5495ff1.webp"
+  },
   "commons_2010_new_finney_gardens_1878497.jpg": {
     "width": 640,
     "height": 480,
     "profile": "photo",
     "full": "/images/optimized/commons_2010_new_finney_gardens_1878497.full.cf2b3202.webp",
     "w480": "/images/optimized/commons_2010_new_finney_gardens_1878497.480w.be670c89.webp"
+  },
+  "commons_2011_course_disused_railway_bucknall_2483684.jpg": {
+    "width": 800,
+    "height": 587,
+    "profile": "photo",
+    "full": "/images/optimized/commons_2011_course_disused_railway_bucknall_2483684.full.3a76b6b0.webp",
+    "w480": "/images/optimized/commons_2011_course_disused_railway_bucknall_2483684.480w.7b85f158.webp"
+  },
+  "commons_2011_goodwin_castings_heat_treatment.jpg": {
+    "width": 4096,
+    "height": 2956,
+    "profile": "photo",
+    "full": "/images/optimized/commons_2011_goodwin_castings_heat_treatment.full.c43f6cfa.webp",
+    "w480": "/images/optimized/commons_2011_goodwin_castings_heat_treatment.480w.305465ca.webp",
+    "w800": "/images/optimized/commons_2011_goodwin_castings_heat_treatment.800w.c2f36e3c.webp"
   },
   "commons_2011_goodwin_filling_the_ladle.jpg": {
     "width": 1280,
@@ -100,6 +173,68 @@
     "w480": "/images/optimized/commons_2011_goodwin_filling_the_ladle.480w.1199b9f6.webp",
     "w800": "/images/optimized/commons_2011_goodwin_filling_the_ladle.800w.4d83a515.webp"
   },
+  "commons_2011_goodwin_transferring_molten_metal.jpg": {
+    "width": 3056,
+    "height": 2292,
+    "profile": "photo",
+    "full": "/images/optimized/commons_2011_goodwin_transferring_molten_metal.full.6a10b015.webp",
+    "w480": "/images/optimized/commons_2011_goodwin_transferring_molten_metal.480w.404ca784.webp",
+    "w800": "/images/optimized/commons_2011_goodwin_transferring_molten_metal.800w.e4f5e4ee.webp"
+  },
+  "commons_2014_a5009_junction_a52_4074863.jpg": {
+    "width": 1024,
+    "height": 768,
+    "profile": "photo",
+    "full": "/images/optimized/commons_2014_a5009_junction_a52_4074863.full.a1b92825.webp",
+    "w480": "/images/optimized/commons_2014_a5009_junction_a52_4074863.480w.43f5efbd.webp",
+    "w800": "/images/optimized/commons_2014_a5009_junction_a52_4074863.800w.5d07cb50.webp"
+  },
+  "commons_2014_course_disused_railway_4068618.jpg": {
+    "width": 640,
+    "height": 480,
+    "profile": "photo",
+    "full": "/images/optimized/commons_2014_course_disused_railway_4068618.full.8d7c044f.webp",
+    "w480": "/images/optimized/commons_2014_course_disused_railway_4068618.480w.dc70b4b9.webp"
+  },
+  "commons_2015_werrington_road_a52_4578288.jpg": {
+    "width": 640,
+    "height": 480,
+    "profile": "photo",
+    "full": "/images/optimized/commons_2015_werrington_road_a52_4578288.full.cfeac23b.webp",
+    "w480": "/images/optimized/commons_2015_werrington_road_a52_4578288.480w.5036dc77.webp"
+  },
+  "commons_2017_across_trent_valley_5579837.jpg": {
+    "width": 1280,
+    "height": 960,
+    "profile": "photo",
+    "full": "/images/optimized/commons_2017_across_trent_valley_5579837.full.41c5b866.webp",
+    "w480": "/images/optimized/commons_2017_across_trent_valley_5579837.480w.474c6262.webp",
+    "w800": "/images/optimized/commons_2017_across_trent_valley_5579837.800w.f8246b56.webp"
+  },
+  "commons_2018_bucknall_northwood_station_site.jpg": {
+    "width": 960,
+    "height": 720,
+    "profile": "photo",
+    "full": "/images/optimized/commons_2018_bucknall_northwood_station_site.full.78241859.webp",
+    "w480": "/images/optimized/commons_2018_bucknall_northwood_station_site.480w.faa6ffda.webp",
+    "w800": "/images/optimized/commons_2018_bucknall_northwood_station_site.800w.912bd1d2.webp"
+  },
+  "commons_2018_river_trent_northwood_abbey_hulton_5748224.jpg": {
+    "width": 3776,
+    "height": 2520,
+    "profile": "photo",
+    "full": "/images/optimized/commons_2018_river_trent_northwood_abbey_hulton_5748224.full.109246d6.webp",
+    "w480": "/images/optimized/commons_2018_river_trent_northwood_abbey_hulton_5748224.480w.a5e7ec44.webp",
+    "w800": "/images/optimized/commons_2018_river_trent_northwood_abbey_hulton_5748224.800w.6ae2ce22.webp"
+  },
+  "commons_2019_disused_railway_bridge_canal_6080362.jpg": {
+    "width": 2000,
+    "height": 1500,
+    "profile": "photo",
+    "full": "/images/optimized/commons_2019_disused_railway_bridge_canal_6080362.full.2c60c8dc.webp",
+    "w480": "/images/optimized/commons_2019_disused_railway_bridge_canal_6080362.480w.a3f0ab26.webp",
+    "w800": "/images/optimized/commons_2019_disused_railway_bridge_canal_6080362.800w.ac474bb9.webp"
+  },
   "commons_2020_bucknall_northwood_station_6486867.jpg": {
     "width": 1280,
     "height": 853,
@@ -107,6 +242,14 @@
     "full": "/images/optimized/commons_2020_bucknall_northwood_station_6486867.full.0ceb690e.webp",
     "w480": "/images/optimized/commons_2020_bucknall_northwood_station_6486867.480w.f6f67162.webp",
     "w800": "/images/optimized/commons_2020_bucknall_northwood_station_6486867.800w.07672e71.webp"
+  },
+  "commons_2024_aerial_bucknall_park_pond.jpg": {
+    "width": 4000,
+    "height": 2250,
+    "profile": "photo",
+    "full": "/images/optimized/commons_2024_aerial_bucknall_park_pond.full.67f9a954.webp",
+    "w480": "/images/optimized/commons_2024_aerial_bucknall_park_pond.480w.3a895f56.webp",
+    "w800": "/images/optimized/commons_2024_aerial_bucknall_park_pond.800w.a1656862.webp"
   },
   "epc_962_leek_road.png": {
     "width": 1280,

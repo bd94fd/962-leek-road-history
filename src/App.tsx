@@ -388,11 +388,11 @@ export default function App() {
             <strong>Mining Remediation Authority (2026):</strong> No recorded mine entry at No. 962, but dense shafts lie east and west (Hanley &amp; Bucknall Colliery) and the terrace sits in a narrow gap between bands of probable shallow workings. A <strong>CON29M</strong> search is recommended before purchase or remortgage.
           </p>
           <p className="prose-measure text-[#57524C]">
-            <strong>Flood &amp; Planning References:</strong> Inside/adjacent to Environment Agency Flood Warning Area <strong>033FWF3TRENT03</strong> (<em>River Trent at Abbey Hulton and Bucknall</em>); nearby land off Leek Road is logged as Brownfield Land Register Site <strong>0363</strong> (0.31 ha).
+            <strong>Flood &amp; Planning References:</strong> Inside/adjacent to Environment Agency Flood Warning Area <strong>033FWF3TRENT03</strong> (<em>River Trent at Abbey Hulton and Bucknall</em>); nearby land off Leek Road (0.31 ha) is logged on the Brownfield Land Register as ref <strong>61283</strong> (<code>2022-04-01</code>, <code>not-permissioned</code>, <em>Permission Expired</em>), superseding earlier site <strong>0363</strong>.
           </p>
           <div className="pt-2 border-t border-[#DFD8CC] space-y-2">
             <CitationList
-              sourceIds={['bgs_geology', 'coal_authority_2026', 'ea_flood_warning', 'brownfield_0363']}
+              sourceIds={['bgs_geology', 'coal_authority_2026', 'ea_flood_warning', 'brownfield_61283', 'brownfield_0363']}
               compact
             />
             <EvidencePills

@@ -1,7 +1,7 @@
 import heroVariant from './heroVariant.json';
 import type { AuditCorrection, GalleryItem, ImageVariant, KeyFact, VideoLink } from './types';
 
-export const GALLERY_COUNT = 53;
+export const GALLERY_COUNT = 72;
 
 export const RESIDENT_SUMMARY = {
   count: 7,

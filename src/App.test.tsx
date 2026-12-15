@@ -9,6 +9,7 @@ import {
   HERO_GALLERY_ITEM,
   KEY_FACTS,
   RESIDENTS,
+  TIMELINE,
   VIDEOS,
 } from './data/historyData';
 
@@ -65,6 +66,13 @@ describe('962 Leek Road House History Archive — Bundle 4 & regression tests', 
     ).toBeTruthy();
     expect(screen.getByText(/Pennine Middle Coal Measures/i)).toBeTruthy();
     expect(screen.getAllByText(/033FWF3TRENT03/i).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/61283/i).length).toBeGreaterThan(0);
+    const brownfield61283Link = screen.getByRole('link', {
+      name: /Brownfield Land Register Ref 61283/i,
+    });
+    expect(brownfield61283Link.getAttribute('href')).toBe(
+      'https://www.planning.data.gov.uk/entity/1715889'
+    );
 
     expect(
       screen.getByRole('heading', { level: 2, name: 'Archival & Local Films' })
@@ -210,23 +218,26 @@ describe('962 Leek Road House History Archive — Bundle 4 & regression tests', 
       const user = userEvent.setup();
       render(<App />);
 
-      // Verify all 53 manifest items have distinct alt >= 40 chars
-      expect(GALLERY_ITEMS).toHaveLength(53);
+      const totalGallery = GALLERY_ITEMS.length;
+      const countByCat = (cat: string) => GALLERY_ITEMS.filter((item) => item.category === cat).length;
+
+      // Verify all manifest items have distinct alt >= 40 chars
+      expect(totalGallery).toBe(72);
       for (const item of GALLERY_ITEMS) {
         expect(item.alt.trim().length).toBeGreaterThanOrEqual(40);
         expect(item.alt.trim().toLowerCase()).not.toBe(item.caption.trim().toLowerCase());
       }
 
-      await user.click(screen.getByRole('tab', { name: `Gallery (${GALLERY_ITEMS.length})` }));
-      await screen.findByRole('button', { name: 'All (53)' });
+      await user.click(screen.getByRole('tab', { name: `Gallery (${totalGallery})` }));
+      await screen.findByRole('button', { name: `All (${totalGallery})` });
 
       const categoryCounts: [string, number][] = [
-        ['All (53)', 53],
-        ['Architecture & 962 (10)', 10],
-        ['Historic Photographs (19)', 19],
-        ['Maps & Aerials (16)', 16],
-        ['Archive Records (5)', 5],
-        ['Geology & Mining (3)', 3],
+        [`All (${totalGallery})`, totalGallery],
+        [`Architecture & 962 (${countByCat('Architecture & 962')})`, countByCat('Architecture & 962')],
+        [`Historic Photographs (${countByCat('Historic Photographs')})`, countByCat('Historic Photographs')],
+        [`Maps & Aerials (${countByCat('Maps & Aerials')})`, countByCat('Maps & Aerials')],
+        [`Archive Records (${countByCat('Archive Records')})`, countByCat('Archive Records')],
+        [`Geology & Mining (${countByCat('Geology & Mining')})`, countByCat('Geology & Mining')],
       ];
 
       for (const [buttonLabel, expectedCount] of categoryCounts) {
@@ -250,10 +261,10 @@ describe('962 Leek Road House History Archive — Bundle 4 & regression tests', 
       }
 
       // Keyword search inside Gallery
-      await user.click(screen.getByRole('button', { name: 'All (53)' }));
+      await user.click(screen.getByRole('button', { name: `All (${totalGallery})` }));
       await user.type(screen.getByLabelText(/Search gallery/i), 'Bentley');
       expect(screen.getAllByRole('figure').length).toBeGreaterThan(0);
-      expect(screen.getAllByRole('figure').length).toBeLessThan(53);
+      expect(screen.getAllByRole('figure').length).toBeLessThan(totalGallery);
     } finally {
       vi.unstubAllGlobals();
     }
@@ -282,8 +293,11 @@ describe('962 Leek Road House History Archive — Bundle 4 & regression tests', 
       const user = userEvent.setup();
       render(<App />);
 
-      await user.click(screen.getByRole('tab', { name: `Gallery (${GALLERY_ITEMS.length})` }));
-      await screen.findByRole('button', { name: 'All (53)' });
+      const totalGallery = GALLERY_ITEMS.length;
+      const historicCount = GALLERY_ITEMS.filter((item) => item.category === 'Historic Photographs').length;
+
+      await user.click(screen.getByRole('tab', { name: `Gallery (${totalGallery})` }));
+      await screen.findByRole('button', { name: `All (${totalGallery})` });
 
       expect(screen.getAllByRole('figure')).toHaveLength(9);
       expect(screen.getByTestId('gallery-load-sentinel')).toBeTruthy();
@@ -297,24 +311,20 @@ describe('962 Leek Road House History Archive — Bundle 4 & regression tests', 
       });
       expect(screen.getAllByRole('figure')).toHaveLength(18);
 
-      await user.click(screen.getByRole('button', { name: 'Historic Photographs (19)' }));
+      await user.click(screen.getByRole('button', { name: `Historic Photographs (${historicCount})` }));
       expect(screen.getAllByRole('figure')).toHaveLength(9);
 
-      act(() => {
-        observerCallback?.(
-          [{ isIntersecting: true } as IntersectionObserverEntry],
-          {} as IntersectionObserver
-        );
-      });
-      expect(screen.getAllByRole('figure')).toHaveLength(18);
-
-      act(() => {
-        observerCallback?.(
-          [{ isIntersecting: true } as IntersectionObserverEntry],
-          {} as IntersectionObserver
-        );
-      });
-      expect(screen.getAllByRole('figure')).toHaveLength(19);
+      let mounted = 9;
+      while (mounted < historicCount) {
+        act(() => {
+          observerCallback?.(
+            [{ isIntersecting: true } as IntersectionObserverEntry],
+            {} as IntersectionObserver
+          );
+        });
+        mounted = Math.min(mounted + 9, historicCount);
+        expect(screen.getAllByRole('figure')).toHaveLength(mounted);
+      }
       expect(screen.queryByTestId('gallery-load-sentinel')).toBeNull();
     } finally {
       vi.unstubAllGlobals();
@@ -353,20 +363,21 @@ describe('962 Leek Road House History Archive — Bundle 4 & regression tests', 
     expect(document.activeElement).toBe(heroTrigger);
 
     // Open from Archive Gallery card and navigate with ArrowRight / ArrowLeft
-    await user.click(screen.getByRole('tab', { name: `Gallery (${GALLERY_ITEMS.length})` }));
-    await screen.findByRole('button', { name: 'All (53)' });
+    const totalGallery = GALLERY_ITEMS.length;
+    await user.click(screen.getByRole('tab', { name: `Gallery (${totalGallery})` }));
+    await screen.findByRole('button', { name: `All (${totalGallery})` });
     const firstCardBtn = screen.getAllByRole('figure')[0].querySelector('button')!;
     await user.click(firstCardBtn);
 
     expect(screen.getByText('epc_962_leek_road.png')).toBeTruthy();
-    expect(screen.getByText('1 of 53')).toBeTruthy();
+    expect(screen.getByText(`1 of ${totalGallery}`)).toBeTruthy();
 
     await user.keyboard('{ArrowRight}');
-    expect(screen.getByText('2 of 53')).toBeTruthy();
+    expect(screen.getByText(`2 of ${totalGallery}`)).toBeTruthy();
     expect(screen.getByText(GALLERY_ITEMS[1].file)).toBeTruthy();
 
     await user.keyboard('{ArrowLeft}');
-    expect(screen.getByText('1 of 53')).toBeTruthy();
+    expect(screen.getByText(`1 of ${totalGallery}`)).toBeTruthy();
 
     // Verify full-res WebP <source> inside dialog
     const openDialog = screen.getByRole('button', { name: 'Close lightbox' }).closest('dialog')!;
@@ -403,10 +414,23 @@ describe('962 Leek Road House History Archive — Bundle 4 & regression tests', 
     ).toBeTruthy();
 
     // Timeline era filter & keyword search
-    const edwardianBtn = screen.getByRole('button', { name: /Edwardian & WWI \(3\)/i });
+    const edwardianCount = TIMELINE.filter((ev) => ev.era === 'Edwardian & WWI').length;
+    expect(TIMELINE).toHaveLength(22);
+    expect(edwardianCount).toBe(4);
+    const edwardianBtn = screen.getByRole('button', {
+      name: new RegExp(`Edwardian & WWI \\(${edwardianCount}\\)`, 'i'),
+    });
     await user.click(edwardianBtn);
     expect(edwardianBtn.getAttribute('aria-pressed')).toBe('true');
-    expect(screen.getByText(/Showing 3 of 20 chronological entries/i)).toBeTruthy();
+    expect(
+      screen.getByText(new RegExp(`Showing ${edwardianCount} of ${TIMELINE.length} chronological entries`, 'i'))
+    ).toBeTruthy();
+    expect(
+      screen.getByRole('heading', {
+        level: 3,
+        name: /WWI National Poison Gas Cylinder Depot at Bucknall Saw Mills/i,
+      })
+    ).toBeTruthy();
 
     // Inline evidence pill on Timeline opens Lightbox directly
     await user.click(screen.getByRole('button', { name: /TNA IR 132\/6\/128/i }));
@@ -557,18 +581,31 @@ describe('962 Leek Road House History Archive — Bundle 4 & regression tests', 
       'https://find-energy-certificate.service.gov.uk/energy-certificate/2478-7067-6214-9172-8980'
     );
 
-    // 958 has no EPC and must not display an Expired badge
+    // 958 and 1012 have no EPC and must not display an Expired badge
     const row958 = within(table).getByRole('rowheader', { name: '958' }).closest('tr')!;
     expect(row958.textContent).toContain('No EPC · —');
     expect(row958.textContent).not.toContain('Expired');
 
-    // Filtering by "expired" matches all 6 expired TERRACE_SALES rows (940, 968, 972, 978, 982, 994) plus 1018 (notes mention prior 2013 expired EPC)
+    const row1012 = within(table).getByRole('rowheader', { name: '1012' }).closest('tr')!;
+    expect(row1012.textContent).toContain('No EPC · —');
+    expect(row1012.textContent).toContain('26 Jun 1998 (£29,000)');
+    expect(row1012.textContent).not.toContain('Expired');
+
+    // Newly restored HMLR rows (990, 996, 1000) and EPC-only census note (942, 1004)
+    expect(within(table).getByRole('rowheader', { name: '990' }).closest('tr')?.textContent).toContain('75 m²');
+    expect(within(table).getByRole('rowheader', { name: '996' }).closest('tr')?.textContent).toContain('C (69)');
+    expect(within(table).getByRole('rowheader', { name: '1000' }).closest('tr')?.textContent).toContain('D (60)');
+    expect(screen.getByText(/EPC-only terrace houses \(zero HMLR sales\)/i)).toBeTruthy();
+    expect(screen.getAllByText(/0532-8320-1209-0431-1296/).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/9537-2724-3200-0227-5206/).length).toBeGreaterThan(0);
+
+    // Filtering by "expired" matches all 8 expired TERRACE_SALES rows (940, 968, 972, 978, 982, 994, 996, 1000) plus 1018 (notes mention prior 2013 expired EPC)
     await user.type(screen.getByLabelText(/Filter sold prices/i), 'expired');
     const filteredRows = [...table.querySelectorAll('tbody tr')];
     const filteredHouseNos = filteredRows.map((r) =>
       r.querySelector('th[scope="row"]')?.textContent?.trim()
     );
-    for (const houseNo of ['940', '968', '972', '978', '982', '994']) {
+    for (const houseNo of ['940', '968', '972', '978', '982', '994', '996', '1000']) {
       expect(filteredHouseNos).toContain(houseNo);
       const row = within(table).getByRole('rowheader', { name: houseNo }).closest('tr')!;
       expect(row.textContent).toContain('Expired');

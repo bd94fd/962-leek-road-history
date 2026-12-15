@@ -42,6 +42,14 @@ export const TIMELINE: TimelineEvent[] = [
     sourceIds: ['tna_ir23_1798'],
   },
   {
+    year: '1840–1842',
+    era: 'Victorian',
+    title: 'Leek Road Turnpike Act (3 & 4 Vict. c. 116)',
+    detail:
+      'Parliamentary Turnpike Act 3 & 4 Vict. c. 116 authorised the improved Hanley–Bucknall–Leek turnpike corridor along what later became Abbey Road and Leek Road, establishing the highway frontage along which Trent Terrace was subsequently built.',
+    sourceIds: ['vch_staffs_vol8_turnpike'],
+  },
+  {
     year: '1845–1846',
     era: 'Victorian',
     title: 'Tithe Apportionment — Finney Fields & Bucknall Plots',
@@ -58,27 +66,43 @@ export const TIMELINE: TimelineEvent[] = [
     sourceIds: ['cheshire_east_biddulph', 'thepotteries_hanley_bucknall', 'pasttrack_35675'],
   },
   {
-    year: '1864–1890',
+    year: '1864–1935',
     era: 'Victorian',
-    title: 'Finney Gardens Pleasure Grounds & 1890 Gazette Notice',
+    title: 'Finney Gardens Pleasure Grounds, Events & 1935 Controlled Tipping',
     detail:
-      'Theophilus Cartlidge developed his 16-acre nursery into Finney Gardens with rose shows, brass bands, athletic grounds and cricket matches. Formal statutory notice referencing Finney Gardens appears in The London Gazette (Issue 26088, p. 5028, 16 September 1890).',
-    sourceIds: ['thepotteries_hanley_bucknall', 'london_gazette_1890_finney'],
+      'Theophilus Cartlidge developed his 16-acre nursery into Finney Gardens with rose shows, athletic grounds, and cricket matches, hosting a major brass band contest reported in The Musical Times (1 Aug 1877), appearing in The London Gazette (Issue 26088, p. 5028, 16 Sep 1890) and The Builder (29 Jul 1899), and later receiving 3,668 tons of controlled municipal tipping recorded in the 1935 Stoke-on-Trent Annual Report.',
+    sourceIds: [
+      'musical_times_1877_finney',
+      'london_gazette_1890_finney',
+      'the_builder_1899_finney',
+      'stoke_annual_report_1935',
+      'thepotteries_hanley_bucknall',
+    ],
   },
   {
-    year: '1875–1890',
+    year: '1869–1905',
     era: 'Victorian',
     title: 'Hanley & Bucknall Colliery & Goodwin’s Foundry (1883)',
     detail:
-      'Hanley & Bucknall Colliery operated immediately behind the site (Fellbrook). R. Goodwin & Sons opened Ivy House Foundry in 1883; its first casting (20 April 1883) supplied 15 cage guides and 3 gig pulleys to Hanley Colliery Co.',
-    sourceIds: ['mindat_hanley_colliery', 'thepotteries_goodwin'],
+      'Primary parliamentary, corporate, statutory, trade, and geological records trace Hanley & Bucknall Colliery (Fellbrook) from the 1869 House of Commons Return through company registrations (TNA BT 31/1963/8315 in 1874; BT 31/2725/14734 in 1880), London Gazette notices (1879, 1899, 1905), The Mining Journal (1885), and Wheelton Hind’s 1894 Coal Measures monograph. Nearby, R. Goodwin & Sons opened Ivy House Foundry in 1883; its first casting (20 Apr 1883) supplied 15 cage guides and 3 gig pulleys to Hanley Colliery Co.',
+    sourceIds: [
+      'hoc_return_1869_colliery',
+      'tna_bt31_1963_8315',
+      'london_gazette_1879_colliery',
+      'tna_bt31_2725_14734',
+      'mining_journal_1885_colliery',
+      'wheelton_hind_1894',
+      'london_gazette_1899_colliery',
+      'london_gazette_1905_colliery',
+      'thepotteries_goodwin',
+    ],
   },
   {
     year: 'c.1900–1910',
     era: 'Edwardian & WWI',
     title: 'Trent Terrace Construction (41 Bays)',
     detail:
-      '41 terraced bays built between Leek Road and the Biddulph Valley line in Flemish bond with Staffordshire blue-brick plinths, chequer string courses, dentil eaves and keystone-and-bracket hood lintels. Measured EPC floor areas average ~77 m² across 28 certificated properties (26 houses, 1 top-floor flat at 938a, and 1 commercial shop at 938).',
+      '41 terraced bays built between Leek Road and the Biddulph Valley line in Flemish bond with Staffordshire blue-brick plinths, chequer string courses, dentil eaves and keystone-and-bracket hood lintels. Measured EPC floor areas average ~77 m² across 28 certificates across 27 bays (26 houses, flat 938a, and shop 938).',
     sourceIds: ['epc_census_st1_6at', 'property_964_listing'],
   },
   {
@@ -98,12 +122,27 @@ export const TIMELINE: TimelineEvent[] = [
     sourceIds: ['ia_john_bull_1914', 'cwgc_leese', 'fallen_railwaymen_proctor'],
   },
   {
-    year: '1917–1969',
-    era: 'Interwar & WWII',
-    title: 'Staffordshire Record Office Abbey Road / Leek Road Deeds',
+    year: '1917',
+    era: 'Edwardian & WWI',
+    title: 'WWI National Poison Gas Cylinder Depot at Bucknall Saw Mills',
     detail:
-      'Deed series D4452/2/3/1/2 (1917 lease) and D4452/2/3/1/1–19 covering Abbey Road / Leek Road, Bucknall, including the 28 July 1938 dedication deed (D4452/2/3/1/9), deeds D4452/2/3/1/10 (31 Jan 1963) and D4452/2/3/1/11 (15 May 1964) bracketing the Abbey Road to Leek Road renaming window, and 1967/1969 conveyances (/1/15 & /1/18) describing "Leek Road (formerly Abbey Road), Bucknall".',
-    sourceIds: ['staffs_ro_d4452'],
+      'During the First World War, the Ministry of Munitions operated a National Poison Gas Cylinder Depot at Bucknall Saw Mills on the Abbey Road / Leek Road corridor (July 1917 Cadman lease, Staffs RO D4452/2/3/1/1). HMSO History of the Ministry of Munitions (Vol. 11) records 459 gas-escape incidents at the Bucknall depot.',
+    sourceIds: ['hmso_munitions_vol11', 'tna_d4452_1_1'],
+  },
+  {
+    year: '1917–1981',
+    era: 'Interwar & WWII',
+    title: 'Staffordshire Record Office Abbey Road / Leek Road Deeds & Liquidation',
+    detail:
+      'Deed series D4452/2/3/1/1–19 covering Bucknall Saw Mills and Abbey Road / Leek Road, Bucknall: the July 1917 Cadman lease (/1/1) and 1917 lease (/1/2), 28 July 1938 dedication deed (/1/9), 31 January 1963 Abbey Road conveyance (/1/10), 15 May 1964 Leek Road conveyance (/1/11) bracketing the street-renaming window, 1967/1969 conveyances (/1/15 & /1/18) describing "Leek Road (formerly Abbey Road), Bucknall", the 1970 deed (/1/19), and the 1980–1981 company liquidation (London Gazette Issue 48276, p. 11450).',
+    sourceIds: [
+      'staffs_ro_d4452',
+      'tna_d4452_1_1',
+      'tna_d4452_1_10',
+      'tna_d4452_1_11',
+      'tna_d4452_1_19',
+      'london_gazette_1980_liquidation',
+    ],
   },
   {
     year: '1923',
