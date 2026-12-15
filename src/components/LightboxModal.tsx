@@ -292,6 +292,15 @@ export const LightboxModal = memo(function LightboxModal({
     };
   }, [item, items, currentIndex, loadedFile]);
 
+  // Reset scroll position when zoom state or active image changes
+  useEffect(() => {
+    const stage = stageRef.current;
+    if (stage) {
+      stage.scrollLeft = 0;
+      stage.scrollTop = 0;
+    }
+  }, [zoomed, item?.file]);
+
   if (!item) return null;
 
   return (
@@ -312,11 +321,11 @@ export const LightboxModal = memo(function LightboxModal({
       className="lightbox-dialog lightbox-surface fixed inset-0 z-50 m-0 h-full w-full max-h-none max-w-none bg-black/85 p-3 sm:p-6 flex items-center justify-center border-0"
     >
       <div
-        className="max-w-5xl w-full bg-[#1E1C1A] rounded-xl overflow-hidden border border-white/20 shadow-2xl flex flex-col max-h-[92vh]"
+        className="lightbox-panel-reveal max-w-5xl w-full bg-[#1E1C1A] rounded-xl overflow-hidden border border-white/20 shadow-2xl flex flex-col max-h-[92vh]"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Top bar */}
-        <div className="flex items-center justify-between gap-2 px-4 py-3 border-b border-white/15 text-white">
+        <div className="shrink-0 flex items-center justify-between gap-2 px-4 py-3 border-b border-white/15 text-white">
           <div className="flex items-center gap-3 min-w-0">
             <span className="text-xs font-mono-ref uppercase text-[#DFD8CC] truncate">
               {item.category}
@@ -364,18 +373,8 @@ export const LightboxModal = memo(function LightboxModal({
           </div>
         </div>
 
-        {/* Stage with flanking Previous/Next controls */}
-        <div
-          ref={stageRef}
-          data-testid="lightbox-stage"
-          tabIndex={zoomed ? 0 : undefined}
-          role={zoomed ? 'region' : undefined}
-          aria-label={zoomed ? `Zoomed image stage: ${item.caption}. Use arrow keys to pan.` : undefined}
-          onKeyDown={handleStageKeyDown}
-          className={`relative flex-1 min-h-0 overflow-auto flex bg-black p-2 sm:p-4 focus-visible:outline-2 focus-visible:outline-[#F7F4EE] focus-visible:outline-offset-[-2px] ${
-            zoomed ? 'items-start justify-start' : 'items-center justify-center'
-          }`}
-        >
+        {/* Stage wrapper with pinned flanking Previous/Next controls */}
+        <div className="relative flex-1 min-h-0 bg-black">
           {hasGalleryNav && (
             <button
               type="button"
@@ -388,25 +387,31 @@ export const LightboxModal = memo(function LightboxModal({
           )}
 
           <div
-            className={
-              zoomed ? 'w-[180%] max-w-none m-auto flex justify-center' : 'flex justify-center'
-            }
+            ref={stageRef}
+            data-testid="lightbox-stage"
+            tabIndex={zoomed ? 0 : undefined}
+            role={zoomed ? 'region' : undefined}
+            aria-label={zoomed ? `Zoomed image stage: ${item.caption}. Use arrow keys to pan.` : undefined}
+            onKeyDown={handleStageKeyDown}
+            className="h-full w-full overflow-auto flex p-2 sm:p-4 focus-visible:outline-2 focus-visible:outline-[#F7F4EE] focus-visible:outline-offset-[-2px]"
           >
-            <ResponsivePicture
-              file={item.file}
-              alt={item.alt}
-              variant={item.variant}
-              mode={zoomed ? 'full' : 'display'}
-              sizes={LIGHTBOX_SIZES}
-              decoding="async"
-              fetchPriority="high"
-              onLoad={() => setLoadedFile(item.file)}
-              className={
-                zoomed
-                  ? 'w-auto max-w-none h-auto object-contain'
-                  : 'max-h-[60vh] w-auto object-contain'
-              }
-            />
+            <div className="m-auto shrink-0">
+              <ResponsivePicture
+                file={item.file}
+                alt={item.alt}
+                variant={item.variant}
+                mode={zoomed ? 'full' : 'display'}
+                sizes={LIGHTBOX_SIZES}
+                decoding="async"
+                fetchPriority="high"
+                onLoad={() => setLoadedFile(item.file)}
+                className={
+                  zoomed
+                    ? 'w-auto max-w-none h-auto object-contain block'
+                    : 'max-h-[60vh] w-auto object-contain block'
+                }
+              />
+            </div>
           </div>
 
           {hasGalleryNav && (
@@ -422,7 +427,7 @@ export const LightboxModal = memo(function LightboxModal({
         </div>
 
         {/* Caption, Provenance & Keyboard Hint */}
-        <div className="px-4 py-3 text-sm text-[#F7F4EE] border-t border-white/15 space-y-2 overflow-y-auto max-h-[30vh]">
+        <div className="shrink-0 px-4 py-3 text-sm text-[#F7F4EE] border-t border-white/15 space-y-2 overflow-y-auto max-h-[30vh]">
           <p id="lightbox-caption" className="text-base leading-snug text-white">
             {item.caption}
           </p>

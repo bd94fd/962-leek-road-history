@@ -1,18 +1,43 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Search, X } from 'lucide-react';
 import { RESIDENT_EVIDENCE, resolveEvidenceItems } from '../data/evidenceLinks';
 import { RESIDENTS } from '../data/residentsData';
 import { SOURCES } from '../data/sources';
 import type { GalleryItem } from '../data/types';
+import { prefersReducedMotion } from '../utils/motion';
+import { getResidentRecordId } from '../utils/recordIds';
 import { CitationList } from './CitationList';
 import { EvidencePills } from './EvidencePills';
 
 interface ResidentsTabProps {
   onSelectImage?: (item: GalleryItem, items?: GalleryItem[]) => void;
+  focusedItemId?: string | null;
+  initialQuery?: string | null;
+  onClearFocus?: () => void;
 }
 
-export default function ResidentsTab({ onSelectImage }: ResidentsTabProps) {
-  const [keyword, setKeyword] = useState('');
+export default function ResidentsTab({
+  onSelectImage,
+  focusedItemId,
+  initialQuery,
+  onClearFocus,
+}: ResidentsTabProps) {
+  const [keyword, setKeyword] = useState(initialQuery ?? '');
+  const listRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    if (initialQuery != null) {
+      setKeyword(initialQuery);
+    }
+  }, [initialQuery]);
+
+  const focusedResident = useMemo(
+    () =>
+      focusedItemId
+        ? RESIDENTS.find((r) => getResidentRecordId(r.oldNo, r.name) === focusedItemId) ?? null
+        : null,
+    [focusedItemId]
+  );
 
   const residentStats = useMemo(() => {
     const nums = RESIDENTS.map((r) => r.numericOrder).sort((a, b) => a - b);
@@ -33,6 +58,35 @@ export default function ResidentsTab({ onSelectImage }: ResidentsTabProps) {
         .includes(q)
     );
   }, [keyword]);
+
+  const lastHandledFocusRef = useRef<string | null>(null);
+
+  useEffect(() => {
+    if (!focusedItemId) {
+      lastHandledFocusRef.current = null;
+      return;
+    }
+    if (lastHandledFocusRef.current === focusedItemId || !focusedResident) return;
+    const isVisible = filteredResidents.some(
+      (r) => getResidentRecordId(r.oldNo, r.name) === focusedItemId
+    );
+    if (!isVisible) {
+      setKeyword('');
+      return;
+    }
+    lastHandledFocusRef.current = focusedItemId;
+    if (!listRef.current) return;
+    const nodes = listRef.current.querySelectorAll<HTMLElement>('[data-record-id]');
+    for (const node of nodes) {
+      if (node.dataset.recordId === focusedItemId) {
+        node.scrollIntoView?.({
+          behavior: prefersReducedMotion() ? 'auto' : 'smooth',
+          block: 'center',
+        });
+        break;
+      }
+    }
+  }, [focusedResident, focusedItemId, filteredResidents]);
 
   return (
     <section className="space-y-4">
@@ -78,6 +132,29 @@ export default function ResidentsTab({ onSelectImage }: ResidentsTabProps) {
         </div>
       </div>
 
+      {focusedResident && (
+        <div
+          role="status"
+          className="print-hidden flex flex-wrap items-center justify-between gap-2 px-3.5 py-2 rounded-lg bg-[#9E3B2E]/10 border border-[#9E3B2E]/35 text-xs text-[#1E1C1A]"
+        >
+          <span>
+            Showing search match:{' '}
+            <strong>
+              {focusedResident.oldNo} Trent Terrace — {focusedResident.name}
+            </strong>
+          </span>
+          {onClearFocus && (
+            <button
+              type="button"
+              onClick={onClearFocus}
+              className="font-semibold text-[#9E3B2E] hover:underline cursor-pointer"
+            >
+              Dismiss highlight
+            </button>
+          )}
+        </div>
+      )}
+
       {filteredResidents.length === 0 ? (
         <div className="bg-white rounded-xl border border-[#8C8377] p-6 text-center space-y-3">
           <p className="text-base text-[#57524C]">
@@ -92,13 +169,20 @@ export default function ResidentsTab({ onSelectImage }: ResidentsTabProps) {
           </button>
         </div>
       ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div ref={listRef} className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {filteredResidents.map((r) => {
             const evidenceFiles = RESIDENT_EVIDENCE[r.oldNo] ?? [];
+            const recordId = getResidentRecordId(r.oldNo, r.name);
+            const isFocused = focusedItemId === recordId;
             return (
               <article
                 key={r.oldNo + r.name}
-                className="bg-white rounded-xl border border-[#DFD8CC] p-5 space-y-2.5"
+                data-record-id={recordId}
+                className={`scroll-target-record rounded-xl border p-5 space-y-2.5 transition-colors ${
+                  isFocused
+                    ? 'bg-[#9E3B2E]/10 border-[#9E3B2E] ring-2 ring-[#9E3B2E]'
+                    : 'bg-white border-[#DFD8CC]'
+                }`}
               >
                 <div className="flex items-center justify-between gap-2 flex-wrap">
                   <span className="font-mono-ref text-xs font-bold px-2.5 py-1 rounded bg-[#2B3A4A] text-white">

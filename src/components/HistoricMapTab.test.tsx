@@ -395,4 +395,51 @@ describe('HistoricMapTab component', () => {
     expect(table).toBeTruthy();
     expect(within(table).getByText(/962 Leek Road \/ Trent Terrace/i)).toBeTruthy();
   });
+
+  it('guards Leaflet camera calls with animate: false under prefers-reduced-motion and focuses deep-linked landmarks', async () => {
+    const originalMatchMedia = window.matchMedia;
+    window.matchMedia = vi.fn().mockReturnValue({ matches: true }) as typeof window.matchMedia;
+
+    try {
+      const user = userEvent.setup();
+      const target = MAP_LANDMARKS.find((lm) => lm.id !== MAP_LANDMARKS[0].id)!;
+      const onClearFocus = vi.fn();
+
+      render(
+        <HistoricMapTab
+          onSelectImage={vi.fn()}
+          focusedItemId={target.id}
+          onClearFocus={onClearFocus}
+        />
+      );
+
+      const inspector = screen.getByRole('complementary', {
+        name: 'Selected map landmark details',
+      });
+      expect(within(inspector).getByRole('heading', { level: 3, name: target.title })).toBeTruthy();
+      expect(setViewMock).toHaveBeenCalledWith(
+        [target.lat, target.lon],
+        expect.any(Number),
+        { animate: false }
+      );
+
+      setViewMock.mockClear();
+      await user.click(screen.getByRole('button', { name: 'Center on 962' }));
+      expect(setViewMock).toHaveBeenCalledWith(
+        [CORRIDOR_CENTER.lat, CORRIDOR_CENTER.lon],
+        CORRIDOR_CENTER.zoom,
+        { animate: false }
+      );
+
+      setViewMock.mockClear();
+      await user.click(screen.getByRole('button', { name: 'Guided Era Tour' }));
+      expect(setViewMock).toHaveBeenCalledWith(
+        expect.any(Array),
+        expect.any(Number),
+        { animate: false }
+      );
+    } finally {
+      window.matchMedia = originalMatchMedia;
+    }
+  });
 });

@@ -1,14 +1,21 @@
 import { CHECKLIST } from '../data/checklistData';
 import { GALLERY_ITEMS } from '../data/galleryData';
+import { MAP_LANDMARKS } from '../data/mapData';
 import { TERRACE_SALES } from '../data/pricesData';
 import { RESIDENTS } from '../data/residentsData';
 import { TIMELINE } from '../data/timelineData';
 import type { GalleryItem } from '../data/types';
 import type { TabId } from './hashState';
+import {
+  getChecklistRecordId,
+  getPriceRecordId,
+  getResidentRecordId,
+  getTimelineRecordId,
+} from './recordIds';
 
 export interface ArchiveSearchHit {
   id: string;
-  section: 'Timeline' | 'Residents' | 'Sold Prices' | 'Gallery' | 'Checklist';
+  section: 'Timeline' | 'Residents' | 'Sold Prices' | 'Gallery' | 'Historic Map' | 'Checklist';
   tab: TabId;
   title: string;
   subtitle: string;
@@ -34,7 +41,7 @@ export function searchArchive(rawQuery: string): ArchiveSearchGroup[] {
   const timelineHits: ArchiveSearchHit[] = TIMELINE.filter((ev) =>
     `${ev.year} ${ev.era} ${ev.title} ${ev.detail}`.toLowerCase().includes(q)
   ).map((ev) => ({
-    id: `timeline-${ev.year}-${ev.title}`,
+    id: getTimelineRecordId(ev.year, ev.title),
     section: 'Timeline',
     tab: 'timeline',
     title: ev.title,
@@ -49,7 +56,7 @@ export function searchArchive(rawQuery: string): ArchiveSearchGroup[] {
       .toLowerCase()
       .includes(q)
   ).map((r) => ({
-    id: `resident-${r.oldNo}-${r.name}`,
+    id: getResidentRecordId(r.oldNo, r.name),
     section: 'Residents',
     tab: 'residents',
     title: `${r.oldNo} Trent Terrace — ${r.name}`,
@@ -64,7 +71,7 @@ export function searchArchive(rawQuery: string): ArchiveSearchGroup[] {
       .toLowerCase()
       .includes(q)
   ).map((row) => ({
-    id: `price-${row.houseNo}`,
+    id: getPriceRecordId(row.houseNo),
     section: 'Sold Prices',
     tab: 'prices',
     title: `${row.houseNo} Leek Road (${row.area})`,
@@ -90,10 +97,25 @@ export function searchArchive(rawQuery: string): ArchiveSearchGroup[] {
     groups.push({ section: 'Gallery', tab: 'gallery', hits: galleryHits });
   }
 
+  const mapHits: ArchiveSearchHit[] = MAP_LANDMARKS.filter((landmark) =>
+    `${landmark.title} ${landmark.shortTitle} ${landmark.category} ${landmark.gridRef} ${landmark.era} ${landmark.summary}`
+      .toLowerCase()
+      .includes(q)
+  ).map((landmark) => ({
+    id: landmark.id,
+    section: 'Historic Map',
+    tab: 'map',
+    title: landmark.title,
+    subtitle: `${landmark.era} · ${landmark.gridRef} · ${landmark.category}`,
+  }));
+  if (mapHits.length > 0) {
+    groups.push({ section: 'Historic Map', tab: 'map', hits: mapHits });
+  }
+
   const checklistHits: ArchiveSearchHit[] = CHECKLIST.filter((item) =>
     `${item.priority} ${item.title} ${item.reference} ${item.detail}`.toLowerCase().includes(q)
   ).map((item) => ({
-    id: `checklist-${item.id}`,
+    id: getChecklistRecordId(item.id),
     section: 'Checklist',
     tab: 'checklist',
     title: item.title,

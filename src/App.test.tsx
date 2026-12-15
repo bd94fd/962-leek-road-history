@@ -1,5 +1,7 @@
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { act, fireEvent, render, screen, within } from '@testing-library/react';
+import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import App from './App';
 import { LightboxModal, selectNeighborPreloadUrl, shouldSkipNeighborPreload } from './components/LightboxModal';
@@ -16,10 +18,14 @@ import {
   TIMELINE,
   VIDEOS,
 } from './data/historyData';
+import { MAP_LANDMARKS } from './data/mapData';
 import { OVERVIEW_EVIDENCE_STUBS } from './data/overviewEvidence';
 import { OVERVIEW_SOURCES } from './data/overviewSources';
 import { SOURCES, type SourceId } from './data/sources';
 import type { GalleryItem, ImageVariant } from './data/types';
+import { searchArchive } from './utils/archiveSearch';
+import { buildHashState, parseHashState } from './utils/hashState';
+import { prefersReducedMotion } from './utils/motion';
 
 describe('962 Leek Road House History Archive — Bundle 4 & regression tests', () => {
   beforeEach(() => {
@@ -392,15 +398,15 @@ describe('962 Leek Road House History Archive — Bundle 4 & regression tests', 
     // Unified header search for "Timmis" returns grouped matches across Timeline, Residents, Sold Prices, Gallery
     const globalSearch = screen.getByLabelText('Search entire archive');
     await user.type(globalSearch, 'Timmis');
-    const resultsRegion = screen.getByRole('region', { name: 'Archive search results' });
-    expect(await within(resultsRegion).findByText('Timeline')).toBeTruthy();
-    expect(within(resultsRegion).getByText('Residents')).toBeTruthy();
-    expect(within(resultsRegion).getByText('Sold Prices')).toBeTruthy();
-    expect(within(resultsRegion).getByText('Gallery')).toBeTruthy();
+    const resultsListbox = screen.getByRole('listbox', { name: 'Archive search results' });
+    expect(await within(resultsListbox).findByText('Timeline')).toBeTruthy();
+    expect(within(resultsListbox).getByText('Residents')).toBeTruthy();
+    expect(within(resultsListbox).getByText('Sold Prices')).toBeTruthy();
+    expect(within(resultsListbox).getByText('Gallery')).toBeTruthy();
 
-    // Selecting a Timeline hit jumps straight to Timeline tab
+    // Selecting a Timeline hit jumps straight to Timeline tab and highlights the record
     await user.click(
-      within(resultsRegion).getByRole('button', {
+      within(resultsListbox).getByRole('option', {
         name: /Resident G\. J\. Timmis Serves as Lord Mayor/i,
       })
     );
@@ -832,12 +838,13 @@ describe('962 Leek Road House History Archive — Bundle 4 & regression tests', 
     }
   });
 
-  it('enforces native searchbox ARIA and Ctrl+K / Cmd+K shortcut without hijacking bare slash', async () => {
+  it('enforces WAI-ARIA combobox/listbox semantics and Ctrl+K / Cmd+K shortcut without hijacking bare slash', async () => {
     const user = userEvent.setup();
     render(<App />);
 
-    const searchInput = screen.getByRole('searchbox', { name: 'Search entire archive' });
-    expect(searchInput.hasAttribute('aria-expanded')).toBe(false);
+    const searchInput = screen.getByRole('combobox', { name: 'Search entire archive' });
+    expect(searchInput.getAttribute('aria-expanded')).toBe('false');
+    expect(searchInput.getAttribute('aria-autocomplete')).toBe('list');
     expect(searchInput.hasAttribute('aria-controls')).toBe(false);
     expect(searchInput.getAttribute('placeholder')).toContain('Ctrl+K');
 
@@ -855,14 +862,20 @@ describe('962 Leek Road House History Archive — Bundle 4 & regression tests', 
     fireEvent.keyDown(window, { key: 'k', metaKey: true });
     expect(document.activeElement).toBe(searchInput);
 
-    // Typing opens results and binds aria-controls
+    // Typing opens listbox and binds aria-controls & aria-activedescendant
     await user.type(searchInput, 'Timmis');
+    expect(searchInput.getAttribute('aria-expanded')).toBe('true');
     expect(searchInput.getAttribute('aria-controls')).toBe('global-archive-search-results');
-    expect(screen.getByRole('region', { name: 'Archive search results' })).toBeTruthy();
+    const listbox = screen.getByRole('listbox', { name: 'Archive search results' });
+    expect(await within(listbox).findByText('Timeline')).toBeTruthy();
+    await waitFor(() => {
+      expect(searchInput.getAttribute('aria-activedescendant')).toBe('archive-search-opt-0');
+    });
 
-    // Escape closes results and removes aria-controls
+    // Escape closes listbox and removes aria-controls
     await user.keyboard('{Escape}');
-    expect(screen.queryByRole('region', { name: 'Archive search results' })).toBeNull();
+    expect(screen.queryByRole('listbox', { name: 'Archive search results' })).toBeNull();
+    expect(searchInput.getAttribute('aria-expanded')).toBe('false');
     expect(searchInput.hasAttribute('aria-controls')).toBe(false);
   });
 
@@ -1039,5 +1052,212 @@ describe('962 Leek Road House History Archive — Bundle 4 & regression tests', 
       rectSpy.mockRestore();
       vi.unstubAllGlobals();
     }
+  });
+
+  it('preloads all 7 lazy tabs before window.print() and cleans up on afterprint', async () => {
+    const user = userEvent.setup();
+    let sectionsAtPrint = 0;
+    let fallbacksAtPrint = -1;
+    const originalPrint = window.print;
+    const printSpy = vi.fn(() => {
+      sectionsAtPrint = document.querySelectorAll('.print-section').length;
+      fallbacksAtPrint = document.querySelectorAll('[data-testid="tab-loading-fallback"]').length;
+    });
+    Object.defineProperty(window, 'print', {
+      configurable: true,
+      writable: true,
+      value: printSpy,
+    });
+
+    try {
+      render(<App />);
+      const printBtn = screen.getByRole('button', { name: 'Print Dossier' });
+      await user.click(printBtn);
+
+      await waitFor(
+        () => {
+          expect(printSpy).toHaveBeenCalledTimes(1);
+        },
+        { timeout: 5000 }
+      );
+      expect(sectionsAtPrint).toBe(8);
+      expect(fallbacksAtPrint).toBe(0);
+
+      // Dispatch afterprint and confirm return to single-tab interactive mode
+      act(() => {
+        window.dispatchEvent(new Event('afterprint'));
+      });
+      await waitFor(() => {
+        expect(document.querySelectorAll('.print-section')).toHaveLength(0);
+      });
+      expect(screen.getByRole('tabpanel')).toBeTruthy();
+      expect(printBtn.hasAttribute('disabled')).toBe(false);
+    } finally {
+      Object.defineProperty(window, 'print', {
+        configurable: true,
+        writable: true,
+        value: originalPrint,
+      });
+    }
+  });
+
+  it('streamlines the masthead and places 6 Key Facts in a full-width 3-column lower hero band with truncated hero citations', () => {
+    render(<App />);
+
+    const header = screen.getByRole('banner');
+    // Inline OS Sheet XII.14 in eyebrow; static pill badges removed from header
+    expect(header.textContent).toContain('OS Sheet XII.14');
+    expect(header.textContent).not.toContain('77 Verified Images');
+    expect(within(header).getByRole('button', { name: 'Print Dossier' })).toBeTruthy();
+
+    // Overview hero Key Facts <dl> uses 3-column desktop grid in lower band
+    const keyFactsDl = document.querySelector('main dl')!;
+    expect(keyFactsDl.className).toContain('grid-cols-1');
+    expect(keyFactsDl.className).toContain('sm:grid-cols-2');
+    expect(keyFactsDl.className).toContain('lg:grid-cols-3');
+
+    // Hero citation links set title for truncated display while keeping full accessible text
+    const heroLinks = within(keyFactsDl as HTMLElement).getAllByRole('link');
+    expect(heroLinks.length).toBeGreaterThan(0);
+    for (const link of heroLinks) {
+      expect(link.getAttribute('title')).toBeTruthy();
+      expect(link.querySelector('.truncate')).toBeTruthy();
+    }
+  });
+
+  it('declares all self-hosted WOFF2 fonts, @theme font tokens, WebKit search cancel hiding, and reduced-motion CSS in src/index.css', () => {
+    const css = readFileSync(resolve(process.cwd(), 'src/index.css'), 'utf-8');
+    expect(css).toContain('inter-latin-wght-italic.woff2');
+    expect(css).toContain('newsreader-latin-600-normal.woff2');
+    expect(css).toContain('jetbrains-mono-latin-600-normal.woff2');
+    expect(css).toContain('jetbrains-mono-latin-700-normal.woff2');
+    expect(css).not.toMatch(/\.woff['")\s]/);
+    expect(css).toContain('--font-sans:');
+    expect(css).toContain('--font-serif:');
+    expect(css).toContain('--font-mono:');
+    expect(css).toContain('::-webkit-search-cancel-button');
+    expect(css).toContain('@media (prefers-reduced-motion: reduce)');
+  });
+
+  it('respects prefersReducedMotion() for utility checks and mobile tab scrollIntoView', async () => {
+    const originalMatchMedia = window.matchMedia;
+    const scrollIntoViewMock = vi.fn();
+    const originalScrollIntoView = Element.prototype.scrollIntoView;
+    Element.prototype.scrollIntoView = scrollIntoViewMock;
+
+    try {
+      // Default motion
+      window.matchMedia = vi.fn().mockReturnValue({ matches: false }) as typeof window.matchMedia;
+      expect(prefersReducedMotion()).toBe(false);
+
+      // Reduced motion
+      window.matchMedia = vi.fn().mockReturnValue({ matches: true }) as typeof window.matchMedia;
+      expect(prefersReducedMotion()).toBe(true);
+
+      const user = userEvent.setup();
+      render(<App />);
+      const nav = screen.getByRole('navigation', { name: 'Archive sections' });
+      Object.defineProperty(nav, 'scrollWidth', { configurable: true, value: 900 });
+      Object.defineProperty(nav, 'clientWidth', { configurable: true, value: 360 });
+
+      scrollIntoViewMock.mockClear();
+      await user.click(screen.getByRole('tab', { name: 'Timeline' }));
+      expect(scrollIntoViewMock).toHaveBeenCalledWith(
+        expect.objectContaining({ behavior: 'auto' })
+      );
+    } finally {
+      window.matchMedia = originalMatchMedia;
+      Element.prototype.scrollIntoView = originalScrollIntoView;
+    }
+  });
+
+  it('splits LightboxModal stage with pinned controls, safe m-auto centering, shrink-0 chrome bars, and scroll reset on zoom toggle', async () => {
+    const user = userEvent.setup();
+    const first = GALLERY_ITEMS[0];
+    const second = GALLERY_ITEMS[1];
+
+    render(
+      <LightboxModal
+        item={first}
+        items={[first, second]}
+        onNavigate={() => {}}
+        onClose={() => {}}
+      />
+    );
+
+    const stage = screen.getByTestId('lightbox-stage');
+    expect(stage.className).not.toContain('items-center');
+    expect(stage.className).not.toContain('justify-center');
+    expect(stage.className).toContain('overflow-auto');
+
+    const imgWrapper = stage.firstElementChild as HTMLElement;
+    expect(imgWrapper.className).toContain('m-auto');
+    expect(imgWrapper.className).toContain('shrink-0');
+    expect(imgWrapper.className).not.toContain('w-[180%]');
+
+    // Prev/Next controls render as siblings outside the scroll container
+    const prevBtn = screen.getByRole('button', { name: 'Previous image' });
+    const nextBtn = screen.getByRole('button', { name: 'Next image' });
+    expect(stage.contains(prevBtn)).toBe(false);
+    expect(stage.contains(nextBtn)).toBe(false);
+
+    // Scroll resets to (0, 0) when toggling zoom
+    stage.scrollLeft = 120;
+    stage.scrollTop = 85;
+    await user.click(screen.getByRole('button', { name: /Zoom image to 200%/i }));
+    expect(stage.scrollLeft).toBe(0);
+    expect(stage.scrollTop).toBe(0);
+  });
+
+  it('indexes all 32 MAP_LANDMARKS, supports combobox keyboard navigation, and deep-links to focused records with highlight', async () => {
+    // All 32 landmarks are searchable under Historic Map
+    expect(MAP_LANDMARKS).toHaveLength(32);
+    const ivyGroups = searchArchive('Ivy House');
+    const mapGroup = ivyGroups.find((g) => g.section === 'Historic Map');
+    expect(mapGroup).toBeTruthy();
+    expect(mapGroup!.hits.length).toBeGreaterThan(0);
+
+    // Hash state round-trips item and q parameters
+    const hash = buildHashState({ tab: 'prices', cat: 'All', img: null, item: 'price-956' });
+    expect(hash).toBe('#tab=prices&item=price-956');
+    expect(parseHashState(hash)).toEqual({
+      tab: 'prices',
+      cat: 'All',
+      img: null,
+      item: 'price-956',
+      q: null,
+    });
+
+    const user = userEvent.setup();
+    render(<App />);
+
+    const searchInput = screen.getByRole('combobox', { name: 'Search entire archive' });
+    await user.type(searchInput, '956');
+    const listbox = await screen.findByRole('listbox', { name: 'Archive search results' });
+    const priceOption = await within(listbox).findByRole('option', {
+      name: /956 Leek Road \(.*79 m²/i,
+    });
+
+    // Keyboard navigation moves aria-activedescendant across options
+    await user.keyboard('{End}');
+    const allOptions = within(listbox).getAllByRole('option');
+    expect(searchInput.getAttribute('aria-activedescendant')).toBe(
+      allOptions[allOptions.length - 1].getAttribute('id')
+    );
+    await user.keyboard('{Home}');
+    expect(searchInput.getAttribute('aria-activedescendant')).toBe(allOptions[0].getAttribute('id'));
+
+    // Clicking the Sold Prices hit navigates to #tab=prices&item=price-956 and highlights row 956
+    await user.click(priceOption);
+    expect(window.location.hash).toBe('#tab=prices&item=price-956');
+    const table = await screen.findByRole('table');
+    const row956 = table.querySelector('tr[data-record-id="price-956"]') as HTMLElement;
+    expect(row956).toBeTruthy();
+    expect(row956.className).toContain('ring-[#9E3B2E]');
+    // Neighboring terrace rows remain visible
+    expect(table.querySelectorAll('tbody tr').length).toBeGreaterThan(10);
+    // Dismissible highlight banner clears focus
+    await user.click(screen.getByRole('button', { name: 'Dismiss highlight' }));
+    expect(window.location.hash).not.toContain('item=');
   });
 });

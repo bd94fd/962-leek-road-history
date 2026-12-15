@@ -1,4 +1,4 @@
-import { memo, startTransition, useId, useMemo, useState } from 'react';
+import { memo, startTransition, useEffect, useId, useMemo, useState } from 'react';
 import { Search, X } from 'lucide-react';
 import { GALLERY_ITEMS } from '../data/galleryData';
 import type { GalleryCategory, GalleryItem } from '../data/types';
@@ -20,18 +20,26 @@ interface GalleryViewProps {
   category?: 'All' | GalleryCategory;
   onCategoryChange?: (cat: 'All' | GalleryCategory) => void;
   onSelectImage: (item: GalleryItem, contextItems: GalleryItem[]) => void;
+  initialQuery?: string | null;
 }
 
 const GalleryView = memo(function GalleryView({
   category,
   onCategoryChange,
   onSelectImage,
+  initialQuery,
 }: GalleryViewProps) {
   const galleryId = useId();
   const [internalCategory, setInternalCategory] = useState<'All' | GalleryCategory>('All');
   const galleryCategory = category ?? internalCategory;
 
-  const [keyword, setKeyword] = useState('');
+  const [keyword, setKeyword] = useState(initialQuery ?? '');
+
+  useEffect(() => {
+    if (initialQuery != null) {
+      setKeyword(initialQuery);
+    }
+  }, [initialQuery]);
 
   const categoryCounts = useMemo(() => {
     const counts = new Map<string, number>();
@@ -184,7 +192,7 @@ const GalleryView = memo(function GalleryView({
                       loading="lazy"
                       decoding="async"
                       pictureClassName="block w-full"
-                      className="w-full h-auto object-contain group-hover:scale-[1.01] transition-transform duration-200"
+                      className="w-full h-auto object-contain group-hover:scale-[1.01] transition-transform duration-200 motion-reduce:transform-none motion-reduce:transition-none"
                     />
                   </span>
                 </PlateTriggerButton>
