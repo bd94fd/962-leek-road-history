@@ -1,5 +1,23 @@
-import { ExternalLink } from 'lucide-react';
-import { SOURCES, type SourceId, type SourceRecord } from '../data/sources';
+import { createContext, useContext, useId, useState, type KeyboardEvent as ReactKeyboardEvent } from 'react';
+import { ChevronDown, ChevronUp, ExternalLink, Info } from 'lucide-react';
+import { SOURCES, type SourceId, type SourceRecord, type SourceTier } from '../data/sources';
+
+export const PrintModeContext = createContext(false);
+
+const TIER_META: Record<SourceTier, { label: string; className: string }> = {
+  primary: {
+    label: 'Primary',
+    className: 'bg-[#9E3B2E] text-white',
+  },
+  official: {
+    label: 'Official',
+    className: 'bg-[#2B3A4A] text-white',
+  },
+  secondary: {
+    label: 'Secondary',
+    className: 'bg-[#EFEAE0] text-[#57524C] border border-[#8C8377]/70',
+  },
+};
 
 export function CitationList({
   sourceIds,
@@ -8,41 +26,116 @@ export function CitationList({
   sourceIds: SourceId[];
   compact?: boolean;
 }) {
+  const isPrinting = useContext(PrintModeContext);
+  const instanceId = useId();
+  const [expandedIds, setExpandedIds] = useState<Record<string, boolean>>({});
+
+  const toggleNote = (id: string) => {
+    setExpandedIds((prev) => ({ ...prev, [id]: !prev[id] }));
+  };
+
+  const handleKeyDown = (event: ReactKeyboardEvent<HTMLSpanElement>) => {
+    if (event.key === 'Escape') {
+      setExpandedIds({});
+    }
+  };
+
+  const visibleNotes = sourceIds
+    .map((id): SourceRecord => SOURCES[id])
+    .filter((src): src is SourceRecord & { accessNote: string } =>
+      Boolean(src.accessNote && (isPrinting || expandedIds[src.id]))
+    );
+
   return (
     <span
-      className={`inline-flex flex-wrap items-center gap-1.5 text-xs ${
+      onKeyDown={handleKeyDown}
+      className={`inline-flex flex-col gap-1.5 max-w-full text-xs ${
         compact ? 'leading-snug' : 'leading-normal'
       } font-mono-ref text-[#57524C]`}
     >
-      {sourceIds.map((id) => {
-        const src: SourceRecord = SOURCES[id];
-        const displayLabel = src.label;
-        if (src.url) {
+      <span className="inline-flex flex-wrap items-center gap-1.5">
+        {sourceIds.map((id) => {
+          const src: SourceRecord = SOURCES[id];
+          const tier = TIER_META[src.sourceTier];
+          const isExpanded = Boolean(expandedIds[id]);
+          const notePanelId = `${instanceId}-note-${id}`;
+
           return (
-            <a
-              key={id}
-              href={src.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              title={src.accessNote ? `${src.repository} — ${src.accessNote}` : src.repository}
-              className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-[#EFEAE0] text-[#2B3A4A] border border-[#8C8377]/70 hover:bg-[#9E3B2E] hover:text-white hover:border-[#9E3B2E] transition-colors"
-            >
-              <span>{displayLabel}</span>
-              <ExternalLink className="w-3 h-3 shrink-0" aria-hidden="true" />
-              <span className="sr-only"> (opens in new tab)</span>
-            </a>
+            <span key={id} className="inline-flex flex-wrap items-center gap-1 max-w-full">
+              {src.url ? (
+                <a
+                  href={src.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-[#EFEAE0] text-[#2B3A4A] border border-[#8C8377] hover:bg-[#9E3B2E] hover:text-white hover:border-[#9E3B2E] transition-colors group max-w-full"
+                >
+                  <span
+                    className={`px-1.5 py-px rounded text-[10px] uppercase tracking-wider font-semibold shrink-0 ${tier.className}`}
+                  >
+                    {tier.label}
+                  </span>
+                  <span className="min-w-0 break-words">{src.label}</span>
+                  <ExternalLink className="w-3 h-3 shrink-0" aria-hidden="true" />
+                  <span className="sr-only"> (opens in new tab)</span>
+                </a>
+              ) : (
+                <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-[#EFEAE0]/80 text-[#57524C] border border-[#DFD8CC] max-w-full">
+                  <span
+                    className={`px-1.5 py-px rounded text-[10px] uppercase tracking-wider font-semibold shrink-0 ${tier.className}`}
+                  >
+                    {tier.label}
+                  </span>
+                  <span className="min-w-0 break-words">
+                    {src.archiveRef ? `${src.label} [${src.archiveRef}]` : src.label}
+                  </span>
+                </span>
+              )}
+
+              {src.accessNote && (
+                <button
+                  type="button"
+                  aria-expanded={isExpanded}
+                  aria-controls={notePanelId}
+                  aria-label={`${isExpanded ? 'Hide' : 'Show'} verification note for ${src.label}`}
+                  onClick={() => toggleNote(id)}
+                  className={`print-hidden inline-flex items-center gap-1 px-1.5 py-0.5 rounded border text-[11px] font-medium transition-colors cursor-pointer ${
+                    isExpanded
+                      ? 'bg-[#2B3A4A] text-white border-[#2B3A4A]'
+                      : 'bg-white text-[#2B3A4A] border-[#8C8377] hover:bg-[#EFEAE0]'
+                  }`}
+                >
+                  <Info className="w-3 h-3 shrink-0" aria-hidden="true" />
+                  <span>Note</span>
+                  {isExpanded ? (
+                    <ChevronUp className="w-3 h-3 shrink-0" aria-hidden="true" />
+                  ) : (
+                    <ChevronDown className="w-3 h-3 shrink-0" aria-hidden="true" />
+                  )}
+                </button>
+              )}
+            </span>
           );
-        }
-        return (
-          <span
-            key={id}
-            title={src.accessNote ? `${src.repository} — ${src.accessNote}` : src.repository}
-            className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-[#EFEAE0]/80 text-[#57524C] border border-[#DFD8CC]"
-          >
-            {src.archiveRef ? `${src.label} [${src.archiveRef}]` : src.label}
-          </span>
-        );
-      })}
+        })}
+      </span>
+
+      {visibleNotes.length > 0 && (
+        <span className="flex flex-col gap-1">
+          {visibleNotes.map((src) => (
+            <span
+              key={src.id}
+              id={`${instanceId}-note-${src.id}`}
+              role="note"
+              className="block px-2.5 py-1.5 rounded bg-[#EFEAE0] border-l-2 border-[#9E3B2E] text-[12px] font-sans leading-relaxed text-[#1E1C1A]"
+            >
+              <strong className="font-mono-ref text-[11px] text-[#2B3A4A]">
+                {src.repository}
+              </strong>
+              {' — '}
+              <span>{src.accessNote}</span>
+            </span>
+          ))}
+        </span>
+      )}
     </span>
   );
 }

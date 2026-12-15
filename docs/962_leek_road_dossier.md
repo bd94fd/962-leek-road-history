@@ -254,11 +254,13 @@ Pulled from 28 official EPC certificates along the even run (**41 physical bays*
 
 | No. | Floor area | EPC | Notes |
 | :--- | :--- | :--- | :--- |
-| **962** | **76 m²** | **D (64)** | Target property (EPC `0857-2826-7964-9103-2761`; interior uninspected) |
-| 964 | 78 m² | C (73) | Next-door neighbour (EPC `0255-2852-6020-2620-9531`; shares window-to-window party wall) |
+| **962** | **76 m²** | **D (64)** | Target property (EPC `0857-2826-7964-9103-2761`, valid until 5 Jun 2027; interior uninspected) |
+| 964 | 78 m² | C (73) | Next-door neighbour (EPC `0255-2852-6020-2620-9531`, valid until 21 Feb 2030; shares window-to-window party wall) |
 | 956 | 79 m² EPC | D (59) | Auction 19 Jan 2027; comparable with cellar (76.0 m² above-ground floorplan + 18.9 m² gross cellar) |
-| 978 | 77 m² | F (31, expired) | South block end-terrace |
+| 978 | 77 m² | F (31, **expired** 2 Dec 2023) | South block end-terrace (EPC `0478-2990-7202-1577-2930`) |
+| 994 | 76 m² | E (53, **expired** 7 May 2022) | Mid-terrace (EPC [`2478-7067-6214-9172-8980`](https://find-energy-certificate.service.gov.uk/energy-certificate/2478-7067-6214-9172-8980)) |
 | 1018 | 81 m² EPC | D (67, 22 Dec 2025–2035) | North block end-terrace (EPC `6735-5622-1509-0962-7222`; 72 m² agent floorplan; no cellar) |
+| Expired EPCs (8 total) | — | **Expired** | `940` (D, 22 Oct 2022), `968` (C, 18 Dec 2025), `972` (C, 28 Feb 2022), `978` (F 31, 2 Dec 2023), `982` (D, 11 May 2025), `994` (E 53, 7 May 2022), `996` (C, 18 Mar 2024), `1000` (D, 9 May 2023) |
 | No EPC | — | — | 944, 946, 948, 958, 960, 992, 998, 1002, 1006–1016 |
 
 > [!TIP]
@@ -305,20 +307,20 @@ Street-level imagery: Mapillary has **no coverage** of this stretch of Leek Road
 
 | Date | Event | Primary / Official Source |
 | :--- | :--- | :--- |
-| **1798** | Land tax assessment, Bucknall | TNA `IR 23/79/16` |
-| **1845–46** | Tithe apportionment (29 May 1845) and map (1846) for Bucknall, Bagnall & Eaves (`B/A/15/420`) and Hanley & Shelton (`B/A/15/515`). Lists the **"Finney" fields** (plots 227–251: *Sandy Finney*, *Big Finney*) owned by **Richard Mountford Baddeley**, with **John Leese** occupying plots 250–251; in Bucknall, **John Timmis** occupies 24 plots and plot 207, *Heath Lane*, belongs to John Coates (occupier Ellen Heath). | TNA `IR 29/32/43`, `IR 30/32/43`; Staffs Tithe Index `B/A/15/420`, `B/A/15/515` |
-| **1859 / 1860 / 1864** | The North Staffordshire Railway's Biddulph Valley line behind the future terrace has a partial ceremonial opening on **3 August 1859**, opens fully to mineral traffic in **1860**, and opens to passenger services on **1 June 1864** (Bucknall & Northwood Station). | [Cheshire East Council](https://www.cheshireeast.gov.uk/leisure,_culture_and_tourism/ranger_service/countryside_sites/the_biddulph_valley_way/the_biddulph_valley_way.aspx); [ThePotteries.org](https://www.thepotteries.org/local/Hanley_Bucknall.htm); [Past Track `35675`](https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=35675) |
-| **1864–1890** | **Finney Gardens**: Theophilus Cartlidge's 16-acre nursery and pleasure ground, with galas, a bandstand and athletic grounds; statutory notice referencing Finney Gardens published 16 Sep 1890. | [ThePotteries.org `Hanley_Bucknall.htm`](https://www.thepotteries.org/local/Hanley_Bucknall.htm); [London Gazette `26088` p. 5028](https://www.thegazette.co.uk/London/issue/26088/page/5028) |
+| **1798** | Land tax assessment, Bucknall | [TNA `IR 23/79/16`](https://discovery.nationalarchives.gov.uk/details/r/C11824176) |
+| **1845–46** | Tithe apportionment (29 May 1845) and map (1846) for Bucknall, Bagnall & Eaves (`B/A/15/420`) and Hanley & Shelton (`B/A/15/515`). Lists the **"Finney" fields** (plots 227–251: *Sandy Finney*, *Big Finney*) owned by **Richard Mountford Baddeley**, with **John Leese** occupying plots 250–251; in Bucknall, **John Timmis** occupies 24 plots and plot 207, *Heath Lane*, belongs to John Coates (occupier Ellen Heath). | [TNA `IR 29/32/43`](https://discovery.nationalarchives.gov.uk/details/r/C2294583), [TNA `IR 30/32/43`](https://discovery.nationalarchives.gov.uk/details/r/C2306442); Staffs Tithe Index `B/A/15/420`, `B/A/15/515` |
+| **1859 / 1860 / 1864** | The North Staffordshire Railway's Biddulph Valley line behind the future terrace has a partial ceremonial opening on **3 August 1859**, opens fully to mineral traffic in **1860**, and opens to passenger services on **1 June 1864** (Bucknall & Northwood Station). | [Cheshire East Council](https://www.cheshireeast.gov.uk/leisure-culture-and-tourism/ranger-service/countryside-sites/biddulph-valley-way); [ThePotteries.org](https://www.thepotteries.org/photo_wk/153.htm); [Past Track `35675`](https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=35675) |
+| **1864–1890** | **Finney Gardens**: Theophilus Cartlidge's 16-acre nursery and pleasure ground, with galas, a bandstand and athletic grounds; statutory notice referencing Finney Gardens published 16 Sep 1890. | [ThePotteries.org `photo_wk/153.htm`](https://www.thepotteries.org/photo_wk/153.htm); [London Gazette `26088` p. 5028](https://www.thegazette.co.uk/London/issue/26088/page/5028) |
 | **1880** | OS XII.14 shows the Hanley & Bucknall Colliery, Fellbrook, shafts and Heath House around the future terrace site | 1880 OS XII.14 extract |
 | **1883** | R. Goodwin & Sons (Ivy House Foundry) established nearby; first casting 20 Apr 1883 supplies cage guides and gig pulleys to Hanley Colliery Co. | [ThePotteries.org `photo_wk/067.htm`](https://www.thepotteries.org/photo_wk/067.htm) |
 | **1898** | OS map shows Finney Gardens (bandstand, athletic grounds) and Bucknall & Northwood station. | 1898 OS extract |
 | **c.1900–1910** | **Trent Terrace built** (41 bays between Leek Road and the Biddulph Valley line with Edwardian Flemish-bond elevations). | EPC census + facade inspection |
-| **1910–15** | **Lloyd George "Domesday" Valuation.** Record plan: **`IR 132/6/128` (Staffordshire XII.14 SE, Bucknall)**. Field books: **`IR 58/79861–79936` (Hanley North)** or **`IR 58/79937–80011` (Hanley South)**. | [TNA Discovery `IR 132/6`](https://discovery.nationalarchives.gov.uk/details/r/C10467) |
+| **1910–15** | **Lloyd George "Domesday" Valuation.** Record plan: **`IR 132/6/128` (Staffordshire XII.14 SE, Bucknall)**. Field books: **`IR 58/79861–79936` (Hanley North)** or **`IR 58/79937–80011` (Hanley South)**. | [TNA Discovery `IR 132/6/128`](https://discovery.nationalarchives.gov.uk/details/r/C1657094) |
 | **7 Nov 1914** | **Sam Brereton, 41 Trent Terrace, Abbey Rd., Hanley** is named in *John Bull* | [Internet Archive](https://archive.org/details/john-bull/1910-1919/1914/John%20Bull%20%230440v017%20%281914-11-07%29%20%28BNA%29/page/n30/mode/1up?q=%22Trent+Terrace%22) |
 | **1916–1917** | *Sentinel* Great War Index lists F. Proctor (May, Jun, Aug 1916), F. Leese (27 Jan 1917) and J. Matthews (23 Sep 1916) (initials only). | Staffs Name Indexes |
-| **1917–1969** | Abbey Road / Leek Road, Bucknall deed series: 1917 lease (`D4452/2/3/2`), 28 July 1938 dedication deed (`D4452/2/3/1/9`), and 1967/1969 deeds (`D4452/2/3/1/15`, `/1/18`) for "Leek Road (formerly Abbey Road), Bucknall". | [Staffs RO `D4452` (TNA Discovery)](https://discovery.nationalarchives.gov.uk/details/r/4d86ffa9-b175-4839-a23d-c591766a8554) |
+| **1917–1969** | Abbey Road / Leek Road, Bucknall deed series: 1917 lease (`D4452/2/3/1/2`), 28 July 1938 dedication deed (`D4452/2/3/1/9`), deeds `D4452/2/3/1/10` (31 Jan 1963) and `D4452/2/3/1/11` (15 May 1964) bracketing the 1963–1964 Abbey Road to Leek Road renaming window, and 1967/1969 deeds (`D4452/2/3/1/15`, `/1/18`) in series `D4452/2/3/1/1–19` for "Leek Road (formerly Abbey Road), Bucknall". | [Staffs RO `D4452` (TNA Discovery)](https://discovery.nationalarchives.gov.uk/details/r/4d86ffa9-b175-4839-a23d-c591766a8554) |
 | **1919** | John Frederick Matthews dies, aged 55, Hanley (`HAN/096/063`) | [Staffordshire BMD](https://www.staffordshirebmd.org.uk/) |
-| **1921–25** | **H. F. Cooper, 38 Trent Terrace, Hanley**, continuous member of the Ceramic Society across Vols. 21–24 | [Ceramic Society Vol. 21](https://archive.org/details/transactionsofce21stok/page/n17); [Vol. 24](https://archive.org/details/transactionsofce24stok/page/n17/mode/1up?q=%22Trent+Terrace%22) |
+| **1921–25** | **H. F. Cooper, 38 Trent Terrace, Hanley**, continuous member of the Ceramic Society across Vols. 21–24 | [Ceramic Society Vol. 21](https://archive.org/details/transactionsofce21stok/page/n17); [Vol. 22](https://archive.org/details/transactionsofce22stok/page/n81/mode/1up?q=%22Trent+Terrace%22); [Vol. 23](https://archive.org/details/transactionsofce23stok/page/n17/mode/1up?q=%22Trent+Terrace%22); [Vol. 24](https://archive.org/details/transactionsofce24stok/page/n17/mode/1up?q=%22Trent+Terrace%22) |
 | **10 Apr 1923** | **George Henry Dutton, grocer, 81 Trent Terrace** recorded in *The London Gazette* (establishes No. 81 as highest pre-1950s number and confirms retail use) | [London Gazette `32813` p. 2696](https://www.thegazette.co.uk/London/issue/32813/page/2696) |
 | **1937–1938** | **Alderman G. J. Timmis (61 Trent Terrace)** serves as **Lord Mayor of Stoke-on-Trent (1937–38)**, attending the Michelin Athletic Club Sports Day in June 1938 | Michelin Index `SD 1680/3/1`, Stoke City Archives |
 | **23 Aug 1942** | **WWII bomb damage behind Heath House Lane** immediately north of Trent Terrace; houses damaged with no recorded casualties | [Staffordshire Past Track `21244`](https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=21244) |
@@ -375,7 +377,7 @@ Street-level imagery: Mapillary has **no coverage** of this stretch of Leek Road
 ![TNA Discovery — IR 132/6 Valuation Office record plans, Staffordshire XII.14](../public/images/tna_ir132_6_bucknall.png)
 ````
 
-Links: [John Bull 1914 (IA)](https://archive.org/details/john-bull/1910-1919/1914/John%20Bull%20%230440v017%20%281914-11-07%29%20%28BNA%29/page/n30/mode/1up?q=%22Trent+Terrace%22) · [Ceramic Society Vol. 21 (IA)](https://archive.org/details/transactionsofce21stok/page/n17) · [Ceramic Society Vol. 24 (IA)](https://archive.org/details/transactionsofce24stok/page/n17/mode/1up?q=%22Trent+Terrace%22)
+Links: [John Bull 1914 (IA)](https://archive.org/details/john-bull/1910-1919/1914/John%20Bull%20%230440v017%20%281914-11-07%29%20%28BNA%29/page/n30/mode/1up?q=%22Trent+Terrace%22) · [Ceramic Society Vol. 21 (IA)](https://archive.org/details/transactionsofce21stok/page/n17) · [Ceramic Society Vol. 22 (IA)](https://archive.org/details/transactionsofce22stok/page/n81/mode/1up?q=%22Trent+Terrace%22) · [Ceramic Society Vol. 23 (IA)](https://archive.org/details/transactionsofce23stok/page/n17/mode/1up?q=%22Trent+Terrace%22) · [Ceramic Society Vol. 24 (IA)](https://archive.org/details/transactionsofce24stok/page/n17/mode/1up?q=%22Trent+Terrace%22)
 
 > [!IMPORTANT]
 > The **1910 Valuation field book** is the strongest single source still unused. It lists every hereditament on Trent Terrace by assessment number, with owner (often the builder or landlord), occupier, rent and a description. The matching **`IR 132/6/128`** record plan has those assessment numbers drawn on each plot. Reading the two together lets you **count to the 13th bay from the River Trent bridge (12th house north of `940`) and read off its 1910 Trent Terrace number**, with no need to wait for the 1950s renumbering schedule.
@@ -398,7 +400,7 @@ Links: [John Bull 1914 (IA)](https://archive.org/details/john-bull/1910-1919/191
 **Order or view (in priority order):**
 1. **TNA `IR 58` field book** for Trent Terrace (Hanley North `79861–79936` / South `79937–80011`) and **`IR 132/6/128`** (XII.14 SE). Viewable at Kew or by copy order. Ask TNA which volume covers "Trent Terrace, Abbey Road".
 2. **Stoke City Archives:** the early-1950s renumbering schedule, the 1950/1955 electoral registers (`SD 1085`, `SD 1222`), and `SD 1680/3/1` (Michelin, for Timmis context).
-3. **Staffordshire RO `D4452/2/3/2` (1917) & `D4452/2/3/1/1–18`** (incl. 28 Jul 1938 dedication deed `/1/9`, 1967 deed `/1/15`, and 1969 deed `/1/18`, "Leek Road formerly Abbey Road, Bucknall"). Check whether they cover part of the 938–1018 run.
+3. **Staffordshire RO `D4452/2/3/1/2` (1917) & `D4452/2/3/1/1–19`** (incl. 28 Jul 1938 dedication deed `/1/9`, 31 Jan 1963 `/1/10` & 15 May 1964 `/1/11` bracketing the Abbey Road → Leek Road renaming window, 1967 deed `/1/15`, and 1969 deed `/1/18`, "Leek Road formerly Abbey Road, Bucknall"). Check whether they cover part of the 938–1018 run.
 4. **HMLR Title Register for 962.** Neighbour 988 is `SF419010`, so 962's title is likely in the same `SF` range.
 5. **TNA tithe `IR 29/32/43` / `IR 30/32/43`** and Staffs RO `B/A/15/420` / `B/A/15/515` for pre-development field boundaries.
 
@@ -412,12 +414,12 @@ Before Trent Terrace was built around 1900–1910, the narrow valley strip betwe
 
 - **1066 & 1086 (Domesday Book):** Bucknall appears as *Buchenole* (Pirehill Hundred), held in 1066 by **Ketil of Bucknall** and by 1086 directly by **King William** (**0.33 geld units**, **3 ploughlands**, Phillimore `1,34`; [Open Domesday](https://opendomesday.org/place/SJ9047/bucknall/)).
 - **1223–1538 (Hulton Abbey):** Cistercian monks at nearby Hulton Abbey worked surface coal outcrops around Bucknall and maintained fishponds along the River Trent ([VCH Staffordshire Vol. 8](https://www.british-history.ac.uk/vch/staffs/vol8)).
-- **1327–1666 (Early Village Tax Rolls):** The 1327 Lay Subsidy (`TNA E 179/177/1`, *Buckenale*) lists 18 taxpayers; the 1666 Hearth Tax (`TNA E 179/256/31`) records 41 chargeable households (largest: John Beech, five hearths) plus 29 non-chargeable ([Past Track `21120`](https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=21120)).
+- **1327–1666 (Early Village Tax Rolls):** The 1327 Lay Subsidy ([`TNA E 179/177/1`](https://discovery.nationalarchives.gov.uk/details/r/C4324862), *Buckenale*) lists 18 taxpayers; the 1666 Hearth Tax ([`TNA E 179/256/31`](https://discovery.nationalarchives.gov.uk/details/r/C4331853)) records 41 chargeable households (largest: John Beech, five hearths) plus 29 non-chargeable ([Past Track `21120`](https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=21120)).
 - **1718–1868 (Church & School):** St Mary the Virgin church (1718; rebuilt 1856 by Ward & Son of Hanley) and Bucknall School (endowed 1719 under William Shallcross's will for 12 poor children; rebuilt 1868 by Henry Ward, architect of Stoke Town Hall). By 1841 the parish held 1,608 people (638 in Bucknall village).
 - **George Edwards' Flint Mill (Bucknall Flint Mill):** Stood on a water-powered mill race drawn off the River Trent right by Finney Gardens, with two calcining kilns roasting flint and bone for the pottery industry. Demolished in the 1960s when the Ruxley Road / Werrington Road junction was realigned.
 - **Hanley & Bucknall Colliery (Fellbrook):** Worked immediately behind the terrace site by the New Hanley & Bucknall Co. (1875–80) and Hanley & Bucknall Co. (1890); largely worked out by 1900 and marked *disused* by 1924.
 - **R. Goodwin & Sons (Ivy House Foundry, est. 1883):** Built alongside the Caldon Canal opposite J & G Meakin's Eagle Works (1859). Its first day's casting on **20 April 1883** supplied **15 cage guides, 3 gig pulleys and hammer heads to Hanley Colliery Co.** Goodwin grew to 400 employees by 1961 and remains Goodwin PLC today.
-- **Bucknall & Northwood Railway Station (operational dates):** Directly behind the terrace on the North Staffordshire Railway's Biddulph Valley & Leek branch. Partial ceremonial opening **3 August 1859**, full mineral opening **1860** ([Cheshire East Council](https://www.cheshireeast.gov.uk/leisure,_culture_and_tourism/ranger_service/countryside_sites/the_biddulph_valley_way/the_biddulph_valley_way.aspx)), passenger services **1 June 1864**; Biddulph passenger trains ended **11 July 1927**; regular Leek passenger trains ended **7 May 1956**; complete closure (excursions & goods) **4 June 1962**; Biddulph mineral traffic ran until **1977** and Leek limestone trains until **1988**.
+- **Bucknall & Northwood Railway Station (operational dates):** Directly behind the terrace on the North Staffordshire Railway's Biddulph Valley & Leek branch. Partial ceremonial opening **3 August 1859**, full mineral opening **1860** ([Cheshire East Council](https://www.cheshireeast.gov.uk/leisure-culture-and-tourism/ranger-service/countryside-sites/biddulph-valley-way)), passenger services **1 June 1864**; Biddulph passenger trains ended **11 July 1927**; regular Leek passenger trains ended **7 May 1956**; complete closure (excursions & goods) **4 June 1962**; Biddulph mineral traffic ran until **1977** and Leek limestone trains until **1988**.
 
 ````carousel
 ![1900 OS 25-inch extract (ThePotteries.org): Leek Road, Biddulph Valley Branch, Abbey Terrace, Abbey Villas & Abbey Works](../public/images/potteries_1900_os_abbey_hulton.jpg)
@@ -472,28 +474,29 @@ From the full HM Land Registry Price Paid dataset for `ST1 6AT` (115 transaction
 ### Full Terrace Benchmark (`938–1018 Leek Road`, Selected Key Sales)
 | House No. | Floor Area / EPC | Earliest Sale | Most Recent Sale | Notable Details |
 | :--- | :--- | :--- | :--- | :--- |
-| **938** | 107 m² (CEPC D) | Jun 2000 (£29,000) | Jun 2000 (£29,000) | Bay 1 corner florist shop (with 938a flat) abutting 940 |
-| **940** | 71 m² (D) | Oct 2005 (£69,500) | Nov 2018 (£71,000) | Mid-terrace (bay 2, abuts 938/938a) |
+| **938** | 107 m² (CEPC D, valid until 5 Dec 2027) | Jun 2000 (£29,000) | Jun 2000 (£29,000) | Bay 1 corner florist shop (with 938a flat) abutting 940; CEPC `9020-4945-0303-6430-5060` |
+| **940** | 71 m² (D, **expired** 22 Oct 2022) | Oct 2005 (£69,500) | Nov 2018 (£71,000) | Mid-terrace (bay 2, abuts 938/938a); EPC `8202-7620-0259-0212-6922` |
 | **950** | 78 m² (D) | Feb 2001 (£29,500) | May 2021 (£78,500) | — |
 | **952** | 78 m² (D) | Dec 1998 (£14,000) | Oct 2020 (£79,000) | 4 sales |
 | **954** | 80 m² (C) | Mar 2001 (£10,000) | Oct 2017 (£68,000) | Peaked £85k in Apr 2007 |
 | **956** | 79 m² EPC (D) | Jun 2013 (£61,000) | Jun 2013 (£61,000) | Auction 19 Jan 2027 (guide £29k); 76.0 m² above-ground floorplan + 18.9 m² gross cellar (main room 15.57 m²) |
-| **958** | — | Oct 1999 (£10,500) | May 2002 (£20,000) | 3 sales in 1999–2002 |
+| **958** | — | Oct 1999 (£10,500) | May 2002 (£20,000) | 3 sales in 1999–2002; no EPC |
 | **962** | **76 m² (D 64)** | **26 Oct 1998 (£13,500)** | **15 Jan 2007 (£65,000)** | **Target property — 13th bay from River Trent bridge (4 sales; EPC `0857-2826-7964-9103-2761`)** |
 | **964** | 78 m² (C 73) | Jun 2000 (£19,000) | Mar 2023 (£69,000) | EPC `0255-2852-6020-2620-9531`; Bond Wolfe auction Dec 2022 (£68.5k); 2.73 m ceilings; Band A |
 | **966** | 78 m² (C) | Sep 2002 (£33,500) | **10 Mar 2026 (£85,500)** | Recent comparable next door-but-one |
-| **968** | 78 m² (C) | Jun 2021 (£78,000) | Jun 2021 (£78,000) | — |
+| **968** | 78 m² (C, **expired** 18 Dec 2025) | Jun 2021 (£78,000) | Jun 2021 (£78,000) | EPC `9543-2811-7726-9495-3385` |
 | **970** | 75 m² (D) | Feb 2003 (£17,500) | **19 Jun 2026 (£110,000)** | Highest 2026 sale on the terrace |
-| **972** | 77 m² (C) | Aug 2002 (£33,950) | Aug 2016 (£72,000) | — |
+| **972** | 77 m² (C, **expired** 28 Feb 2022) | Aug 2002 (£33,950) | Aug 2016 (£72,000) | EPC `8002-6029-9020-3510-0922` |
 | **974** | 83 m² (C) | Dec 2003 (£54,000) | **17 Feb 2026 (£83,000)** | Bought by Noni's Properties Ltd (charge `1607 4040 0001`) |
 | **976** | 75 m² (E) | May 2002 (£27,500) | Dec 2019 (£68,000) | 4 sales |
-| **978** | 77 m² (F) | Feb 2014 (£45,000) | Sep 2022 (£112,000) | All-time terrace high; south block end-terrace |
+| **978** | 77 m² (F 31, **expired** 2 Dec 2023) | Feb 2014 (£45,000) | Sep 2022 (£112,000) | All-time terrace high; south block end-terrace; EPC `0478-2990-7202-1577-2930` |
 | **980** | 77 m² (D) | Aug 2002 (£28,000) | Sep 2003 (£39,950) | Blissful Legacy Ltd charge `1514 1196 0001` (Jul 2026) |
-| **982** | 70 m² (D) | Nov 1998 (£32,631) | Nov 2015 (£65,000) | Peaked £82k in Dec 2006 |
+| **982** | 70 m² (D, **expired** 11 May 2025) | Nov 1998 (£32,631) | Nov 2015 (£65,000) | Peaked £82k in Dec 2006; EPC `9828-8004-7205-3855-8970` |
 | **984** | 78 m² (D) | Aug 2002 (£31,500) | Jul 2022 (£98,000) | — |
 | **986** | 76 m² (D) | Feb 2022 (£66,000) | Feb 2022 (£66,000) | — |
 | **988** | 76 m² (C) | Nov 1999 (£15,000) | Nov 2024 (£103,000) | 7 sales; HMLR Title **`SF419010`** |
-| **990–1018** | 73–81 m² | Apr 1995 (994, £33k) | Aug 2020 (994, £71k) | `1018` EPC `6735-5622-1509-0962-7222` (22 Dec 2025, `81 m²`; `72 m²` agent floorplan), last sold Dec 2009 (£64k), Sold STC 2026 |
+| **994** | 76 m² (E 53, **expired** 7 May 2022) | Apr 1995 (£33,000) | Aug 2020 (£71,000) | Earliest logged sale in northern block (1995); EPC [`2478-7067-6214-9172-8980`](https://find-energy-certificate.service.gov.uk/energy-certificate/2478-7067-6214-9172-8980) |
+| **990–1018 (other)** | 73–81 m² | Dec 2009 (1018, £64k) | Dec 2009 (1018, £64k) | `1018` EPC `6735-5622-1509-0962-7222` (22 Dec 2025, `81 m²`; `72 m²` agent floorplan), Sold STC 2026; unlogged-sale neighbours `996` (C, **expired** 18 Mar 2024) and `1000` (D, **expired** 9 May 2023) also hold expired EPCs on GOV.UK |
 
 *(Note: Parklands flats `1026–1042A Leek Road`, immediately north of Heath House Lane, were all sold as leasehold new builds between **Nov 1999 and Oct 2002** at £29,950–£48,495.)*
 

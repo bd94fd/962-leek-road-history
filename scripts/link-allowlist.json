@@ -61,12 +61,28 @@
       "reason": "Paywalled / bot-blocked genealogy portal"
     },
     {
-      "domain": "discovery.nationalarchives.gov.uk",
-      "reason": "TNA Discovery intermittently rate-limits automated CI link checks"
-    },
-    {
       "domain": "british-history.ac.uk",
       "reason": "British History Online intermittently blocks automated HEAD/GET bots"
+    },
+    {
+      "domain": "192.com",
+      "reason": "Bot-blocked directory site (HTTP 403)"
+    },
+    {
+      "domain": "propertyauctions.io",
+      "reason": "Bot-blocked property auction listing site (HTTP 403)"
+    },
+    {
+      "domain": "housesforsaletorent.co.uk",
+      "reason": "Bot-blocked property listing site (HTTP 403)"
+    },
+    {
+      "domain": "plota.co.uk",
+      "reason": "Bot-blocked planning application aggregator (HTTP 403)"
+    },
+    {
+      "domain": "mindat.org",
+      "reason": "Mindat blocks automated link checkers (HTTP 403)"
     }
   ]
 }
