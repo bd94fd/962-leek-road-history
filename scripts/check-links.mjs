@@ -7,7 +7,8 @@ const __dirname = path.dirname(__filename);
 const ROOT = path.resolve(__dirname, '..');
 
 const DOSSIER_PATH = path.join(ROOT, 'docs', '962_leek_road_dossier.md');
-const HISTORY_DATA_PATH = path.join(ROOT, 'src', 'data', 'historyData.ts');
+const OVERVIEW_DATA_PATH = path.join(ROOT, 'src', 'data', 'overviewData.ts');
+const CHECKLIST_DATA_PATH = path.join(ROOT, 'src', 'data', 'checklistData.ts');
 const SOURCES_PATH = path.join(ROOT, 'src', 'data', 'sources.ts');
 const MANIFEST_PATH = path.join(ROOT, 'src', 'data', 'imageManifest.json');
 const APP_PATH = path.join(ROOT, 'src', 'App.tsx');
@@ -105,33 +106,39 @@ if (!fs.existsSync(DOSSIER_PATH)) {
   });
 }
 
-// 2. Parse src/data/historyData.ts (VIDEOS and CHECKLIST)
+// 2. Parse src/data/overviewData.ts (VIDEOS) and src/data/checklistData.ts (CHECKLIST)
 let videoUrlCount = 0;
 let checklistRefCount = 0;
-if (!fs.existsSync(HISTORY_DATA_PATH)) {
-  addError('Missing src/data/historyData.ts');
+if (!fs.existsSync(OVERVIEW_DATA_PATH)) {
+  addError('Missing src/data/overviewData.ts');
 } else {
-  const content = fs.readFileSync(HISTORY_DATA_PATH, 'utf8');
+  const content = fs.readFileSync(OVERVIEW_DATA_PATH, 'utf8');
 
   const videosMatch = content.match(/export const VIDEOS:\s*VideoLink\[\]\s*=\s*\[([\s\S]*?)\];/);
   if (!videosMatch) {
-    addError('src/data/historyData.ts: could not locate VIDEOS array');
+    addError('src/data/overviewData.ts: could not locate VIDEOS array');
   } else {
     const videosBlock = videosMatch[1];
     const urlPropRegex = /\burl\s*:\s*['"`]([^'"`]*)['"`]/g;
     let match;
     while ((match = urlPropRegex.exec(videosBlock)) !== null) {
       videoUrlCount += 1;
-      validateExternalUrl(match[1], `src/data/historyData.ts (VIDEOS[${videoUrlCount - 1}])`);
+      validateExternalUrl(match[1], `src/data/overviewData.ts (VIDEOS[${videoUrlCount - 1}])`);
     }
     if (videoUrlCount === 0) {
-      addError('src/data/historyData.ts: VIDEOS array contains no url entries');
+      addError('src/data/overviewData.ts: VIDEOS array contains no url entries');
     }
   }
+}
+
+if (!fs.existsSync(CHECKLIST_DATA_PATH)) {
+  addError('Missing src/data/checklistData.ts');
+} else {
+  const content = fs.readFileSync(CHECKLIST_DATA_PATH, 'utf8');
 
   const checklistMatch = content.match(/export const CHECKLIST:\s*ChecklistItem\[\]\s*=\s*\[([\s\S]*?)\];/);
   if (!checklistMatch) {
-    addError('src/data/historyData.ts: could not locate CHECKLIST array');
+    addError('src/data/checklistData.ts: could not locate CHECKLIST array');
   } else {
     const checklistBlock = checklistMatch[1];
     const refPropRegex = /\breference\s*:\s*(['"`])((?:\\.|(?!\1).)*)\1/g;
@@ -140,11 +147,11 @@ if (!fs.existsSync(HISTORY_DATA_PATH)) {
       checklistRefCount += 1;
       const refValue = match[2].trim();
       if (!refValue) {
-        addError(`src/data/historyData.ts (CHECKLIST[${checklistRefCount - 1}]): empty reference string`);
+        addError(`src/data/checklistData.ts (CHECKLIST[${checklistRefCount - 1}]): empty reference string`);
       }
     }
     if (checklistRefCount === 0) {
-      addError('src/data/historyData.ts: CHECKLIST array contains no reference entries');
+      addError('src/data/checklistData.ts: CHECKLIST array contains no reference entries');
     }
   }
 }
@@ -205,7 +212,7 @@ if (!fs.existsSync(APP_PATH)) {
   });
 }
 
-// 6. Parse index.html for external <link href="...">
+// 6. Parse index.html for any external <link href="..."> (fonts are self-hosted via @fontsource)
 let indexHtmlUrlCount = 0;
 if (!fs.existsSync(INDEX_HTML_PATH)) {
   addError('Missing index.html');
@@ -219,9 +226,6 @@ if (!fs.existsSync(INDEX_HTML_PATH)) {
       indexHtmlUrlCount += 1;
       validateExternalUrl(href, 'index.html');
     }
-  }
-  if (indexHtmlUrlCount === 0) {
-    addError('index.html: expected external font <link> URLs');
   }
 }
 
