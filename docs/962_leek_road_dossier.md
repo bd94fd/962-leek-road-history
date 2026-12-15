@@ -74,7 +74,7 @@ To test whether any long-lived anchor resident died **after** the early-1950s re
   - **Floor Area Discrepancy:** **Official EPC = `76 m²`** *(note: third-party portals display `88 m²`; always treat `76 m²` as the measured EPC internal area; interior uninspected)*.
   - **Fabric & Services (from certificate):** Built form **Mid-terrace house**; **Solid brick walls, as built, no insulation (assumed)** (*Poor*); **Pitched roof, no insulation (assumed)** (*Very poor*); **Solid floor, no insulation (assumed)**; **Fully double glazed windows**; **Mains gas boiler & radiators** with programmer, TRVs & bypass (*Good*); **88% low-energy lighting**; no secondary heating; est. heating demand `10,972 kWh/yr` + hot water `2,070 kWh/yr`. Assessor: Darren Roberts (`STRO010905`).
 
-![Official GOV.UK EPC Certificate for 962 Leek Road, ST1 6AT](../public/images/epc_962_leek_road.png)
+![Official GOV.UK EPC Certificate for 962 Leek Road, ST1 6AT (Band D 64, 76 m²)](../public/images/epc_962_leek_road.png)
 
 ### Adjacent Row Architecture & Comparable Properties
 Comparing `962`'s neighbours documents the Edwardian terrace fabric (note that `962`'s own interior has not been inspected):
@@ -131,7 +131,7 @@ Comparing `962`'s neighbours documents the Edwardian terrace fabric (note that `
    - Links: [Past Track record](https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=38887) | [Direct JPG](https://cdn.staffordshire.gov.uk/pasttrack/204/249/Resource/38887-0.jpg)
    - Visual details: Captured by Bert Bentley in the same October 1964 Bucknall survey as `38886` and `38889`, looking along Holdcroft Road beside the Leek Road (`ST1 6AT`) commercial junction immediately south of the River Trent bridge and Trent Terrace.
 
-![October 1964 Bert Bentley view of Holdcroft Road, Bucknall, immediately south of Trent Terrace (Past Track 38887)](../public/images/pasttrack_1964_holdcroft_road_38887.jpg)
+![October 1964 Bert Bentley view along Holdcroft Road, Bucknall, immediately west of the Leek Road / Trent Terrace corridor (Past Track 38887)](../public/images/pasttrack_1964_holdcroft_road_38887.jpg)
 
 7. **Additional Related Staffordshire Past Track Records & Local Galleries:**
    - [`ResourceID 33007`](https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=33007) (`SD1480/024-23`, Oct 1964, [direct JPG](https://cdn.staffordshire.gov.uk/pasttrack/204/229/Resource/33007-0.jpg)): River Trent just north of Heath House Lane with Leek Road hipped semis on skyline.
@@ -206,63 +206,63 @@ Added alongside the existing archive images with full structured provenance (**7
 28. **Leek Road (A5009), Abbey Hulton (16 Jul 2014, Geograph `4074856`)** — Steve Fareham, CC BY-SA 2.0 ([Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Leek_Road_A5009_Abbey_Hulton_-_geograph.org.uk_-_4074856.jpg)).
 
 ````carousel
-![1836 Ordnance Survey Drawing — City of Stoke-on-Trent (OSD 346, OGL v1.0)](../public/images/commons_1836_osd_346_stoke.jpg)
+![1836 Ordnance Survey Drawing — City of Stoke-on-Trent (OSD 346, pre-railway Bucknall & Hanley corridor)](../public/images/commons_1836_osd_346_stoke.jpg)
 <!-- slide -->
-![1883–1894 Ordnance Survey Six-Inch Sheet Staffordshire 012-SW (Public domain)](../public/images/commons_1883_1894_os_six_inch_staffs_012_sw.jpg)
+![1883–1894 Ordnance Survey Six-Inch Sheet Staffordshire 012-SW (Hanley, Bucknall & Biddulph Valley line)](../public/images/commons_1883_1894_os_six_inch_staffs_012_sw.jpg)
 <!-- slide -->
-![1947 Ordnance Survey One-Inch Sheet 110 Stoke-on-Trent (Public domain)](../public/images/commons_1947_os_one_inch_sheet_110.jpg)
+![1947 Ordnance Survey One-Inch Sheet 110 (Stoke-on-Trent) showing Leek Road corridor prior to 1950s renumbering](../public/images/commons_1947_os_one_inch_sheet_110.jpg)
 <!-- slide -->
-![July 1979 Stoniers bus at Ivy House Bridge (Geograph 7449824, CC BY-SA 2.0)](../public/images/commons_1979_stoniers_bus_ivy_house_bridge_7449824.jpg)
+![July 1979 Stoniers bus breasting the rise at Ivy House Bridge on the Leek Road corridor (Geograph 7449824)](../public/images/commons_1979_stoniers_bus_ivy_house_bridge_7449824.jpg)
 <!-- slide -->
-![Disused railway bridge over the River Trent, 2009 (Geograph 1500192, CC BY-SA 2.0)](../public/images/commons_2009_disused_railway_bridge_river_trent_1500192.jpg)
+![Disused Biddulph Valley railway bridge over the River Trent near Bucknall Park (Geograph 1500192)](../public/images/commons_2009_disused_railway_bridge_river_trent_1500192.jpg)
 <!-- slide -->
-![The New Finney Gardens, Bucknall, 2010 (Geograph 1878497, CC BY-SA 2.0)](../public/images/commons_2010_new_finney_gardens_1878497.jpg)
+![The New Finney Gardens public house, Bucknall, adjacent to the historic Finney Gardens site (Geograph 1878497)](../public/images/commons_2010_new_finney_gardens_1878497.jpg)
 <!-- slide -->
-![Filling the ladle at Goodwin Steel Castings, 2011 (CC BY-SA 2.0)](../public/images/commons_2011_goodwin_filling_the_ladle.jpg)
+![Filling the ladle at Goodwin Steel Castings (Ivy House Foundry, Hanley — established 1883)](../public/images/commons_2011_goodwin_filling_the_ladle.jpg)
 <!-- slide -->
-![Bucknall & Northwood Station (Disused), May 2020 (Geograph 6486867, CC BY-SA 2.0)](../public/images/commons_2020_bucknall_northwood_station_6486867.jpg)
+![Bucknall & Northwood Station (disused) trackbed behind Trent Terrace, May 2020 (Geograph 6486867)](../public/images/commons_2020_bucknall_northwood_station_6486867.jpg)
 <!-- slide -->
-![1775 William Yates Map of North Staffordshire (Public domain)](../public/images/commons_1775_yates_north_staffordshire.jpg)
+![1775 William Yates Map of North Staffordshire showing the pre-turnpike Bucknall, Hanley and River Trent corridor](../public/images/commons_1775_yates_north_staffordshire.jpg)
 <!-- slide -->
-![1818–1819 Greenwood & Walker Map of the County of Stafford (Public domain)](../public/images/commons_1818_1819_greenwood_walker_staffordshire.jpg)
+![1818–1819 Greenwood & Walker Map of the County of Stafford surveying the Potteries, Bucknall and Trent Valley corridor](../public/images/commons_1818_1819_greenwood_walker_staffordshire.jpg)
 <!-- slide -->
-![1913 Wedgwood Staffordshire Pottery and its History map (No restrictions)](../public/images/commons_1913_wedgwood_staffordshire_pottery_map.jpg)
+![1913 Josiah C. Wedgwood historical map from Staffordshire Pottery and its History illustrating the Six Towns and Bucknall hinterland](../public/images/commons_1913_wedgwood_staffordshire_pottery_map.jpg)
 <!-- slide -->
-![1962 Ordnance Survey One-Inch Sheet 110 Stoke-on-Trent (Public domain)](../public/images/commons_1962_os_one_inch_sheet_110.jpg)
+![1962 Ordnance Survey One-Inch Sheet 110 (Stoke-on-Trent) showing Leek Road, Bucknall Park and the Biddulph Valley line in its final passenger year](../public/images/commons_1962_os_one_inch_sheet_110.jpg)
 <!-- slide -->
-![Aerial view of Bucknall Park Pond, September 2024 (CC BY-SA 4.0)](../public/images/commons_2024_aerial_bucknall_park_pond.jpg)
+![Aerial view of Bucknall Park Pond (3 September 2024) directly behind the Leek Road terrace and Biddulph Valley corridor](../public/images/commons_2024_aerial_bucknall_park_pond.jpg)
 <!-- slide -->
-![River Trent in Bucknall Park (Geograph 1501636, CC BY-SA 2.0)](../public/images/commons_2009_river_trent_bucknall_park_1501636.jpg)
+![River Trent flowing through Bucknall Park immediately east of Trent Terrace (Geograph 1501636)](../public/images/commons_2009_river_trent_bucknall_park_1501636.jpg)
 <!-- slide -->
-![River Trent leaving Waterside Park (Geograph 1500142, CC BY-SA 2.0)](../public/images/commons_2009_river_trent_waterside_park_1500142.jpg)
+![River Trent leaving Waterside Park along the Bucknall valley corridor (Geograph 1500142)](../public/images/commons_2009_river_trent_waterside_park_1500142.jpg)
 <!-- slide -->
-![River Trent between Northwood and Abbey Hulton (Geograph 5748224, CC BY-SA 2.0)](../public/images/commons_2018_river_trent_northwood_abbey_hulton_5748224.jpg)
+![The River Trent valley corridor between Northwood and Abbey Hulton, Stoke-on-Trent (Geograph 5748224)](../public/images/commons_2018_river_trent_northwood_abbey_hulton_5748224.jpg)
 <!-- slide -->
-![Werrington Road (A52) at Bucknall (Geograph 4578288, CC BY-SA 2.0)](../public/images/commons_2015_werrington_road_a52_4578288.jpg)
+![Werrington Road (A52) at Bucknall near the historic Finney Gardens and Ruxley Road corridor (Geograph 4578288)](../public/images/commons_2015_werrington_road_a52_4578288.jpg)
 <!-- slide -->
-![A5009 Leek Road junction with A52 (Geograph 4074863, CC BY-SA 2.0)](../public/images/commons_2014_a5009_junction_a52_4074863.jpg)
+![A5009 Leek Road junction with the A52 at Bucknall, Stoke-on-Trent (Geograph 4074863)](../public/images/commons_2014_a5009_junction_a52_4074863.jpg)
 <!-- slide -->
-![Course of disused Biddulph Valley railway (Geograph 4068618, CC BY-SA 2.0)](../public/images/commons_2014_course_disused_railway_4068618.jpg)
+![Course of the disused Biddulph Valley railway behind the Leek Road corridor (Geograph 4068618)](../public/images/commons_2014_course_disused_railway_4068618.jpg)
 <!-- slide -->
-![Disused railway bridge crossing the Caldon Canal (Geograph 6080362, CC BY-SA 2.0)](../public/images/commons_2019_disused_railway_bridge_canal_6080362.jpg)
+![Disused Biddulph Valley railway bridge crossing the Caldon Canal near Hanley and Bucknall (Geograph 6080362)](../public/images/commons_2019_disused_railway_bridge_canal_6080362.jpg)
 <!-- slide -->
-![Bucknall and Northwood station site (overgrown) in 2018 (CC BY-SA 4.0)](../public/images/commons_2018_bucknall_northwood_station_site.jpg)
+![Overgrown site of Bucknall and Northwood railway station in 2018, immediately south of Trent Terrace](../public/images/commons_2018_bucknall_northwood_station_site.jpg)
 <!-- slide -->
-![Transferring molten metal from furnace to ladle at Goodwin Steel Castings (CC BY-SA 2.0)](../public/images/commons_2011_goodwin_transferring_molten_metal.jpg)
+![Transferring molten metal from furnace to ladle at Goodwin Steel Castings, Ivy House Foundry, Hanley](../public/images/commons_2011_goodwin_transferring_molten_metal.jpg)
 <!-- slide -->
-![Castings fresh from the heat treatment furnace at Goodwin Steel Castings (CC BY-SA 2.0)](../public/images/commons_2011_goodwin_castings_heat_treatment.jpg)
+![Heavy steel castings fresh from the heat treatment furnace at Goodwin Steel Castings, Ivy House Foundry, Hanley](../public/images/commons_2011_goodwin_castings_heat_treatment.jpg)
 <!-- slide -->
-![River Trent leaving Bucknall Park (Geograph 1501676, CC BY-SA 2.0)](../public/images/commons_2009_river_trent_leaving_bucknall_park_1501676.jpg)
+![River Trent leaving Bucknall Park towards the River Trent Bridge at the south end of Trent Terrace (Geograph 1501676)](../public/images/commons_2009_river_trent_leaving_bucknall_park_1501676.jpg)
 <!-- slide -->
-![River Trent downstream of Finney Gardens (Geograph 1501736, CC BY-SA 2.0)](../public/images/commons_2009_river_trent_downstream_finney_gardens_1501736.jpg)
+![River Trent downstream of Finney Gardens along the Bucknall valley floor (Geograph 1501736)](../public/images/commons_2009_river_trent_downstream_finney_gardens_1501736.jpg)
 <!-- slide -->
-![Across the Trent Valley near Stoke-on-Trent (Geograph 5579837, CC BY-SA 2.0)](../public/images/commons_2017_across_trent_valley_5579837.jpg)
+![View across the Trent Valley near Stoke-on-Trent overlooking the Bucknall and Abbey Hulton ridge (Geograph 5579837)](../public/images/commons_2017_across_trent_valley_5579837.jpg)
 <!-- slide -->
-![Course of disused railway near Bucknall (Geograph 2483684, CC BY-SA 2.0)](../public/images/commons_2011_course_disused_railway_bucknall_2483684.jpg)
+![Course of the disused Biddulph Valley railway near Bucknall, Stoke-on-Trent (Geograph 2483684)](../public/images/commons_2011_course_disused_railway_bucknall_2483684.jpg)
 <!-- slide -->
-![Leek Road (A5009), Abbey Hulton, 16 July 2014 (Geograph 4074856, CC BY-SA 2.0)](../public/images/commons_2014_leek_road_a5009_abbey_hulton_4074856.jpg)
+![Leek Road (A5009) at Abbey Hulton looking along the modern corridor immediately north of Trent Terrace (Geograph 4074856)](../public/images/commons_2014_leek_road_a5009_abbey_hulton_4074856.jpg)
 <!-- slide -->
-![Ivy House Lift Bridge near Hanley, Stoke-on-Trent (Geograph 6868887, CC BY-SA 2.0)](../public/images/commons_2021_ivy_house_lift_bridge_6868887.jpg)
+![Ivy House Lift Bridge on the Caldon Canal directly beside Goodwin's Ivy House Foundry at the southern gateway of the Leek Road corridor (Geograph 6868887)](../public/images/commons_2021_ivy_house_lift_bridge_6868887.jpg)
 ````
 
 ---
@@ -361,19 +361,19 @@ Pulled from 28 official EPC certificates along the even run (**41 physical bays*
   - Official 2025 EPC [`6735-5622-1509-0962-7222`](https://find-energy-certificate.service.gov.uk/energy-certificate/6735-5622-1509-0962-7222) = **`81 m²`** (Band D 67); Debra Timmis agent floorplan = **`72 m²`**, 2 bedrooms, **no cellar**.
 
 ````carousel
-![958 / 956 / 954 facade](../public/images/facade_958_956_954.png)
+![958 / 956 / 954 Leek Road front elevation (comparable mid-terrace bays)](../public/images/facade_958_956_954.png)
 <!-- slide -->
-![956 rear elevation with canted bay](../public/images/rear_elevation_956.png)
+![956 Leek Road rear elevation in English Garden Wall bond with canted bay](../public/images/rear_elevation_956.png)
 <!-- slide -->
-![956 original Victorian brick outbuilding, slate roof](../public/images/outbuilding_956_rear_garden.png)
+![956 Leek Road original red-brick double outbuilding with pitched slate roof at rear garden foot](../public/images/outbuilding_956_rear_garden.png)
 <!-- slide -->
-![956 floorplan including 18.9 m² gross cellar (main room 15.57 m²)](../public/images/floorplan_956_cellar.png)
+![956 Leek Road agent floorplan — 76.0 m² above ground plus 18.9 m² gross cellar (main room 4.50 × 3.46 m = 15.57 m²)](../public/images/floorplan_956_cellar.png)
 <!-- slide -->
-![1018 end-terrace front (splayed north gable, railings, arched gate)](../public/images/facade_1018_end_terrace.png)
+![1018 Leek Road north end-terrace front (splayed north gable, railings, arched gate)](../public/images/facade_1018_end_terrace.png)
 <!-- slide -->
-![1018 rear yard and lean-to kitchen offshoot](../public/images/rear_yard_1018.png)
+![1018 Leek Road rear yard and lean-to kitchen offshoot](../public/images/rear_yard_1018.png)
 <!-- slide -->
-![1018 floorplan — 72 m² agent area (81 m² official 2025 EPC), 2 bed, no cellar](../public/images/floorplan_1018.png)
+![1018 Leek Road agent floorplan — 72 m² (official 2025 EPC: 81 m²), 2 bed, no cellar](../public/images/floorplan_1018.png)
 ````
 
 Street-level imagery: Mapillary has **no coverage** of this stretch of Leek Road.
@@ -418,19 +418,19 @@ Street-level imagery: Mapillary has **no coverage** of this stretch of Leek Road
 <!-- slide -->
 ![c.1950s aerial: Leek Road and Finney Gardens](../public/images/potteries_1950s_aerial_leek_road_finney.png)
 <!-- slide -->
-![1898 map: Finney Gardens and Bucknall & Northwood station](../public/images/potteries_1898_map_finney_gardens.png)
+![1898 OS map extract: Finney Gardens and Bucknall & Northwood station](../public/images/potteries_1898_map_finney_gardens.png)
 <!-- slide -->
-![1880 OS XII.14: Hanley & Bucknall Colliery](../public/images/potteries_1880_os_hanley_bucknall_colliery.png)
+![1880 OS XII.14 extract: Hanley & Bucknall Colliery and Fellbrook](../public/images/potteries_1880_os_hanley_bucknall_colliery.png)
 <!-- slide -->
-![1942 bomb crater behind Heath House Lane](../public/images/pasttrack_1942_bomb_damage_heath_house_lane.png)
+![23 August 1942 WWII bomb crater behind Heath House Lane, Bucknall (Past Track 21244)](../public/images/pasttrack_1942_bomb_damage_heath_house_lane.png)
 <!-- slide -->
-![OS 1:25k SJ84, March 1951](../public/images/sabre_1951_os25k_leek_road.png)
+![OS 1:25,000 First Series Sheet SJ84 (Rev B), March 1951](../public/images/sabre_1951_os25k_leek_road.png)
 <!-- slide -->
-![OS One-Inch sheet 110, 1960](../public/images/sabre_1960_one_inch.png)
+![OS One-Inch Sheet 110 (Stoke-on-Trent), 1960](../public/images/sabre_1960_one_inch.png)
 <!-- slide -->
-![Past Track 35675: Bucknall & Northwood station, Sep 1963](../public/images/pasttrack_1963_bucknall_station_35675.png)
+![Past Track 35675: Bucknall & Northwood station, September 1963](../public/images/pasttrack_1963_bucknall_station_35675.png)
 <!-- slide -->
-![Past Track 38858: Finney Gardens police ground, Oct 1964](../public/images/pasttrack_1964_finney_gardens_police_ground.png)
+![Past Track 38858: Finney Gardens police athletic ground, October 1964](../public/images/pasttrack_1964_finney_gardens_police_ground.png)
 ````
 
 ## 10. Trent Terrace Residents — Expanded Table (8 Confirmed Pre-1950s Households)
@@ -447,19 +447,19 @@ Street-level imagery: Mapillary has **no coverage** of this stretch of Leek Road
 | **81** | **George Henry Dutton** | 10 Apr 1923 | *The London Gazette* `32813` p. 2696 | Grocer at 81 Trent Terrace; establishes No. 81 as highest pre-1950s number and confirms retail use. |
 
 ````carousel
-![John Bull, 19 Jul 1913 — W. Callear, 16, Trent-terr., Hanley](../public/images/ia_1913_john_bull_16_trent_terrace.png)
+![John Bull, 19 Jul 1913 (p. 107) — W. Callear, 16, Trent-terr., Hanley (earliest exact-date Hanley attestation)](../public/images/ia_1913_john_bull_16_trent_terrace.png)
 <!-- slide -->
 ![John Bull, 7 Nov 1914 — Sam Brereton, 41 Trent Terrace, Abbey Rd., Hanley](../public/images/ia_1914_john_bull_41_trent_terrace.png)
 <!-- slide -->
-![Transactions of the Ceramic Society v24 (1925) — H. F. Cooper, 38 Trent Terrace](../public/images/ia_1925_ceramic_society_38_trent_terrace.png)
+![Transactions of the Ceramic Society Vol. 24 (1925, p. xii) — H. F. Cooper, 38 Trent Terrace](../public/images/ia_1925_ceramic_society_38_trent_terrace.png)
 <!-- slide -->
-![The Builder, 26 Dec 1930 — Stoke-on-Trent Town Council repairs tender for houses at Trent-terr., Bucknall](../public/images/ia_1930_builder_trent_terrace_repairs.png)
+![The Builder, 26 Dec 1930 (p. 1100) — Stoke-on-Trent Town Council repairs tender for houses at Trent-terr., Bucknall](../public/images/ia_1930_builder_trent_terrace_repairs.png)
 <!-- slide -->
-![Michelin Index — Timmis, G. J., Mayor, Stoke, June 1938 (SD 1680/3/1)](../public/images/michelin_1938_mayor_timmis.png)
+![Michelin Index — Timmis, G. J., Lord Mayor of Stoke-on-Trent, June 1938 (SD 1680/3/1)](../public/images/michelin_1938_mayor_timmis.png)
 <!-- slide -->
-![Staffordshire Tithe Awards Index — "Finney" plots, Baddeley / Leese](../public/images/tithe_1840s_finney_plots.png)
+![Staffordshire Tithe Awards Index — "Finney" plots, Baddeley / Leese (B/A/15/515)](../public/images/tithe_1840s_finney_plots.png)
 <!-- slide -->
-![TNA Discovery — IR 132/6 Valuation Office record plans, Staffordshire XII.14](../public/images/tna_ir132_6_bucknall.png)
+![TNA Discovery — IR 132/6 Valuation Office record plans, Staffordshire XII.14 SE (Bucknall)](../public/images/tna_ir132_6_bucknall.png)
 ````
 
 Links: [John Bull 1913 (IA)](https://archive.org/details/john-bull/1910-1919/1913/John%20Bull%20%230372v015%20%281913-07-19%29%20%28BNA%29/page/n35/mode/1up?q=%22Trent-terr%22) · [John Bull 1914 (IA)](https://archive.org/details/john-bull/1910-1919/1914/John%20Bull%20%230440v017%20%281914-11-07%29%20%28BNA%29/page/n30/mode/1up?q=%22Trent+Terrace%22) · [Ceramic Society Vol. 21 (IA)](https://archive.org/details/transactionsofce21stok/page/n17) · [Ceramic Society Vol. 22 (IA)](https://archive.org/details/transactionsofce22stok/page/n82) · [Ceramic Society Vol. 23 (IA)](https://archive.org/details/transactionsofce23stok/page/n20) · [Ceramic Society Vol. 24 (IA)](https://archive.org/details/transactionsofce24stok/page/n17/mode/1up?q=%22Trent+Terrace%22) · [The Builder Dec 1930 (IA)](https://archive.org/details/sim_building-uk_1930-12-26_139_4586/page/1100/mode/1up?q=%22Trent-terr%22) · [The Builder Jan 1931 (IA)](https://archive.org/details/sim_building-uk_1931-01-02_140_4587/page/30/mode/1up?q=%22Trent-terr%22)
@@ -473,11 +473,11 @@ Links: [John Bull 1913 (IA)](https://archive.org/details/john-bull/1910-1919/191
 - **Mining Remediation Authority (formerly Coal Authority) 2026 layers:** **no recorded mine entry at the property**, but dense shafts lie to the west and east (Hanley & Bucknall Colliery). 962 sits **in a gap between two bands of probable shallow workings**. The Development High Risk Area layer requires a conveyancer login; order a CON29M mining search before purchase or remortgage.
 
 ````carousel
-![BGS geology at ST1 6AT](../public/images/bgs_geology_st1_6at.png)
+![BGS 1:50,000 bedrock and superficial geology at ST1 6AT](../public/images/bgs_geology_st1_6at.png)
 <!-- slide -->
-![Mining Remediation Authority: mine entries (2026)](../public/images/coal_mine_entries_2026.png)
+![Mining Remediation Authority (formerly Coal Authority): recorded mine entries around ST1 6AT (2026)](../public/images/coal_mine_entries_2026.png)
 <!-- slide -->
-![Mining Remediation Authority: probable shallow workings (2026)](../public/images/coal_shallow_workings_2026.png)
+![Mining Remediation Authority: probable shallow coal workings around ST1 6AT (2026)](../public/images/coal_shallow_workings_2026.png)
 ````
 
 ## 12. Updated Archive Order List & Source Status
@@ -514,15 +514,15 @@ Before Trent Terrace was built around 1900–1910, the narrow valley strip betwe
 <!-- slide -->
 ![Historic casting at R. Goodwin & Sons, Engineers, Hanley (Ivy House Foundry, est. 1883)](../public/images/potteries_goodwin_foundry_casting.jpg)
 <!-- slide -->
-![Bucknall & Northwood Station (remains), 3 August 1962 — Ben Brooksbank (Wikimedia Commons / Geograph, CC BY-SA 2.0)](../public/images/commons_1962_bucknall_northwood_station.jpg)
+![Bucknall & Northwood Station (remains), 3 August 1962 — Ben Brooksbank (Wikimedia Commons / Geograph)](../public/images/commons_1962_bucknall_northwood_station.jpg)
 <!-- slide -->
 ![George Edwards' Flint Mill on the River Trent mill race near Finney Gardens, c.1964 (Past Track 38988)](../public/images/pasttrack_1964_bucknall_flint_mill_38988.png)
 <!-- slide -->
-![Abbey Lane looking north from Heath House Lane — old Hanley & Bucknall Colliery ground on right, c.1964 (Past Track 38824)](../public/images/pasttrack_1964_abbey_lane_38824.png)
+![Abbey Lane looking north from Heath House Lane — old Hanley & Bucknall Colliery ground on right, October 1964 (Past Track 38824)](../public/images/pasttrack_1964_abbey_lane_38824.png)
 <!-- slide -->
 ![Western end of Werrington Road with Finney Gardens behind hoardings on left, c.1964 (Past Track 39146)](../public/images/pasttrack_1964_werrington_rd_finney_39146.png)
 <!-- slide -->
-![River Trent meandering south towards Bucknall from the Leek Road railway bridge, c.1964 (Past Track 33078)](../public/images/pasttrack_1964_river_trent_33078.png)
+![River Trent meandering south towards Bucknall from the Leek Road railway bridge, June 1964 (Past Track 33078)](../public/images/pasttrack_1964_river_trent_33078.png)
 ````
 
 *(Note: Past Track `38374`, Bucknall & Northwood Station looking south towards Berry Hill spoil tip, is embedded in Section 4A item 5.)*

@@ -1,10 +1,10 @@
 # 962 Leek Road (formerly Trent Terrace), Stoke-on-Trent, ST1 6AT — House History Archive
 
-An interactive house-history web application, 53-image archival gallery, and complete 15-section research dossier tracing **962 Leek Road** (formerly **Trent Terrace**, Bucknall / Hanley, Stoke-on-Trent, `ST1 6AT`) from Domesday (`1066`) to `2026`.
+An interactive house-history web application, 77-image archival gallery, and complete 15-section research dossier tracing **962 Leek Road** (formerly **Trent Terrace**, Bucknall / Hanley, Stoke-on-Trent, `ST1 6AT`) from Domesday (`1066`) to `2026`.
 
 ## What's Inside
-- **`src/`** — React 19 + TypeScript + Vite + Tailwind CSS v4 interactive archive web app (Timeline 1066–2026, Terrace 21+20 Block Visualiser, WWI & Civic Resident Biographies, 31-Year HM Land Registry Sold-Price Tracker, 53-Image Lightbox Gallery with Structured Provenance, Archival Videos, and Interactive Archive Checklist)
-- **`public/images/`** — All **53 verified historic photographs, Ordnance Survey maps, aerials, floorplans, geology/mining layers, and archive screenshots**
+- **`src/`** — React 19 + TypeScript + Vite + Tailwind CSS v4 interactive archive web app (Overview with embedded Archival & Local Films, Timeline 1066–2026, Terrace 21+20 Block Visualiser, WWI & Civic Resident Biographies, 31-Year HM Land Registry Sold-Price Tracker, 77-Image Lightbox Gallery with Structured Provenance, Interactive Historic Map, and Archive Checklist)
+- **`public/images/`** — All **77 verified historic photographs, Ordnance Survey maps, aerials, floorplans, geology/mining layers, and archive screenshots**
 - **`docs/962_leek_road_dossier.md`** — Complete Deep Historical Edition dossier
 - **`DESIGN.md`** — Native **Google Stitch** design-system specification
 
@@ -22,14 +22,21 @@ npm run dev
 npm run verify
 ```
 
-### Verification & Test Commands
+### Verification, Asset & Build Commands
+- `npm run dev` — Start the Vite local development server.
+- `npm run preview` — Preview the production Vite build locally.
 - `npm run verify` — Run the full CI verification gate locally (`validate:records`, `lint`, `check:assets`, `check:links`, `check:archive`, `test`, and `build`) — 100% deterministic offline.
+- `npm run validate:records` — Validate `src/data/archivalRecords.json` against `src/data/archivalRecords.schema.json` and provenance guardrails.
 - `npm run lint` — TypeScript typecheck (`tsc --noEmit`).
-- `npm run check:assets` — Verify parity across `public/images/`, `src/data/imageManifest.json`, `src/App.tsx`, and `docs/962_leek_road_dossier.md`.
+- `npm run check:assets` — Validate `src/data/imageManifest.json` against `src/data/imageManifest.schema.json` and verify parity across `public/images/`, `public/images/optimized/`, `src/data/imageVariants.json`, `src/data/overviewData.ts`, `docs/962_leek_road_dossier.md` captions, `README.md`, and `DESIGN.md`.
 - `npm run check:links` — Offline validation of external HTTPS URLs, markdown links, and checklist references.
 - `npm run check:links:live` — Live HTTP probe of non-allowlisted external URLs (skips bot-blocked domains in `scripts/link-allowlist.json`).
-- `npm test` — Run the Vitest UI & data test suite.
-- `npm run build` — Run TypeScript typecheck and Vite production build.
+- `npm run check:archive` — Validate source IDs, forbidden domains, 41-bay terrace geometry, EPC/HMLR invariants, dossier-to-app video parity, and `README.md` / `DESIGN.md` metadata parity.
+- `npm run optimize:images` — Generate responsive WebP derivatives in `public/images/optimized/` and update `src/data/imageVariants.json` and `src/data/heroVariant.json`.
+- `npm run sync:commons` — Download and normalize Wikimedia Commons assets from `src/data/commonsSources.json` into `public/images/`, update `src/data/imageManifest.json` with UK dates and canonical licences, and sync dossier captions.
+- `npm run sync:dossier` — Synchronise local image alt captions in `docs/962_leek_road_dossier.md` in place from `src/data/imageManifest.json`.
+- `npm test` (`npm run test`) — Run the Vitest UI & data test suite.
+- `npm run build` — Run `npm run validate:records`, TypeScript typecheck (`tsc --noEmit`), and Vite production build.
 
 ## Interactive Historic Map (`#tab=map`)
 The lazy-loaded **Historic Map** tab uses **Leaflet** with 100% free, no-API-key open map infrastructure centred on **962 Leek Road / Trent Terrace** (`53.02656°N, -2.15276°W` · OS Grid `SJ 898 477` · `ST1 6AT`):

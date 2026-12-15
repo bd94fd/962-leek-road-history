@@ -626,11 +626,11 @@ describe('962 Leek Road House History Archive — Bundle 4 & regression tests', 
     expect(screen.getAllByText('Official').length).toBeGreaterThan(0);
     expect(screen.getAllByText('Secondary').length).toBeGreaterThan(0);
 
-    // All 8 VIDEOS cards render their attributed MACE (Primary) or YouTube (Secondary) citation chips
+    // All 20 VIDEOS cards render their attributed MACE (Primary) or YouTube (Secondary) citation chips
     const filmsHeading = screen.getByRole('heading', { level: 2, name: 'Archival & Local Films' });
     const filmsSection = filmsHeading.closest('section')!;
     const filmItems = within(filmsSection).getAllByRole('listitem');
-    expect(filmItems).toHaveLength(8);
+    expect(filmItems).toHaveLength(20);
     const maceCitations = within(filmsSection).getAllByRole('link', {
       name: /Media Archive for Central England \(MACE\) \/ BFI/i,
     });
@@ -638,7 +638,7 @@ describe('962 Leek Road House History Archive — Bundle 4 & regression tests', 
       name: /YouTube Archival & Local Walkthrough Footage/i,
     });
     expect(maceCitations).toHaveLength(5);
-    expect(youtubeCitations).toHaveLength(3);
+    expect(youtubeCitations).toHaveLength(15);
 
     // No citation chip relies on hover-only title attribute for accessNote
     const censusTab = screen.getByRole('tab', { name: 'Residents' });

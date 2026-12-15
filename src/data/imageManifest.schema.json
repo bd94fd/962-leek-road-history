@@ -1,0 +1,138 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/bd94fd/962-leek-road-history/src/data/imageManifest.schema.json",
+  "title": "962 Leek Road / Trent Terrace Image Manifest",
+  "description": "Schema-validated provenance manifest for all archival photographs, maps, aerials, plans, and documents in public/images/.",
+  "type": "array",
+  "minItems": 1,
+  "items": {
+    "$ref": "#/$defs/ImageManifestEntry"
+  },
+  "$defs": {
+    "GalleryCategory": {
+      "type": "string",
+      "enum": [
+        "Architecture & 962",
+        "Historic Photographs",
+        "Maps & Aerials",
+        "Archive Records",
+        "Geology & Mining"
+      ]
+    },
+    "OpenLicense": {
+      "type": "string",
+      "enum": [
+        "CC BY-SA 2.0",
+        "CC BY-SA 4.0",
+        "ODbL 1.0 / CC BY-SA 2.0",
+        "Open Government Licence v1.0",
+        "Open Government Licence v3.0",
+        "No restrictions"
+      ]
+    },
+    "ImageLicense": {
+      "type": "string",
+      "enum": [
+        "CC BY-SA 2.0",
+        "CC BY-SA 4.0",
+        "ODbL 1.0 / CC BY-SA 2.0",
+        "Open Government Licence v1.0",
+        "Open Government Licence v3.0",
+        "No restrictions",
+        "Public domain",
+        "Private archive copy (attributed)",
+        "Private archive copy (property-listing photograph, attributed)",
+        "Private archive copy (property-listing floorplan, attributed)",
+        "Private archive copy (property-listing plan, attributed)",
+        "Private research extract (attributed)"
+      ]
+    },
+    "HttpsUrl": {
+      "type": "string",
+      "pattern": "^https://[^\\s]+$"
+    },
+    "UkArchivalDate": {
+      "type": "string",
+      "pattern": "^(?:(?:[1-9]|[12][0-9]|3[01]) (?:January|February|March|April|May|June|July|August|September|October|November|December) (?:1[6-9][0-9]{2}|20[0-9]{2})|(?:January|February|March|April|May|June|July|August|September|October|November|December) (?:1[6-9][0-9]{2}|20[0-9]{2})|(?:1[6-9][0-9]{2}|20[0-9]{2})(?:–(?:1[6-9][0-9]{2}|20[0-9]{2}))?|c\\.(?:1[6-9][0-9]{2}|20[0-9]{2})s?)$"
+    },
+    "ImageManifestEntry": {
+      "type": "object",
+      "required": [
+        "file",
+        "caption",
+        "alt",
+        "category",
+        "source",
+        "date",
+        "license"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "file": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9._-]*\\.(?:png|jpg)$"
+        },
+        "caption": {
+          "type": "string",
+          "minLength": 1
+        },
+        "alt": {
+          "type": "string",
+          "minLength": 40
+        },
+        "category": {
+          "$ref": "#/$defs/GalleryCategory"
+        },
+        "source": {
+          "type": "string",
+          "minLength": 1
+        },
+        "archiveRef": {
+          "type": "string",
+          "minLength": 1
+        },
+        "creator": {
+          "type": "string",
+          "minLength": 1
+        },
+        "date": {
+          "$ref": "#/$defs/UkArchivalDate"
+        },
+        "license": {
+          "$ref": "#/$defs/ImageLicense"
+        },
+        "licenseUrl": {
+          "$ref": "#/$defs/HttpsUrl"
+        },
+        "sourceUrl": {
+          "$ref": "#/$defs/HttpsUrl"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "license": {
+                "$ref": "#/$defs/OpenLicense"
+              }
+            },
+            "required": ["license"]
+          },
+          "then": {
+            "required": ["licenseUrl"]
+          }
+        },
+        {
+          "if": {
+            "not": {
+              "required": ["sourceUrl"]
+            }
+          },
+          "then": {
+            "required": ["archiveRef"]
+          }
+        }
+      ]
+    }
+  }
+}

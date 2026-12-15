@@ -87,6 +87,20 @@ export interface ImageVariant {
   w1600?: string;
 }
 
+export type ImageLicense =
+  | 'CC BY-SA 2.0'
+  | 'CC BY-SA 4.0'
+  | 'ODbL 1.0 / CC BY-SA 2.0'
+  | 'Open Government Licence v1.0'
+  | 'Open Government Licence v3.0'
+  | 'No restrictions'
+  | 'Public domain'
+  | 'Private archive copy (attributed)'
+  | 'Private archive copy (property-listing photograph, attributed)'
+  | 'Private archive copy (property-listing floorplan, attributed)'
+  | 'Private archive copy (property-listing plan, attributed)'
+  | 'Private research extract (attributed)';
+
 export interface GalleryItem {
   file: string;
   caption: string;
@@ -94,7 +108,7 @@ export interface GalleryItem {
   category: GalleryCategory;
   source: string;
   date: string;
-  license: string;
+  license: ImageLicense;
   archiveRef?: string;
   creator?: string;
   licenseUrl?: string;

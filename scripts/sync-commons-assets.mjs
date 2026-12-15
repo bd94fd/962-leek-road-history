@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
+import { syncDossierCaptions } from './sync-dossier-captions.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -42,9 +43,39 @@ function stripHtml(value) {
     .trim();
 }
 
+const UK_MONTHS = [
+  'January',
+  'February',
+  'March',
+  'April',
+  'May',
+  'June',
+  'July',
+  'August',
+  'September',
+  'October',
+  'November',
+  'December',
+];
+
+const UK_ARCHIVAL_DATE_REGEX =
+  /^(?:(?:[1-9]|[12][0-9]|3[01]) (?:January|February|March|April|May|June|July|August|September|October|November|December) (?:1[6-9][0-9]{2}|20[0-9]{2})|(?:January|February|March|April|May|June|July|August|September|October|November|December) (?:1[6-9][0-9]{2}|20[0-9]{2})|(?:1[6-9][0-9]{2}|20[0-9]{2})(?:–(?:1[6-9][0-9]{2}|20[0-9]{2}))?|c\.(?:1[6-9][0-9]{2}|20[0-9]{2})s?)$/;
+
 function isApprovedLicense(licenseName) {
   const normalized = String(licenseName || '').trim();
   return APPROVED_LICENSE_PATTERNS.some((pattern) => pattern.test(normalized));
+}
+
+export function normalizeLicense(rawLicense, fallbackLicense) {
+  const candidate = String(rawLicense || fallbackLicense || '').trim();
+  if (/^cc[- ]by-sa\s*2\.0\b/i.test(candidate)) return 'CC BY-SA 2.0';
+  if (/^cc[- ]by-sa\s*4\.0\b/i.test(candidate)) return 'CC BY-SA 4.0';
+  if (/^odbl\s*1\.0/i.test(candidate)) return 'ODbL 1.0 / CC BY-SA 2.0';
+  if (/^open government licence\s*v?1\.0\b/i.test(candidate)) return 'Open Government Licence v1.0';
+  if (/^open government licence\s*v?3\.0\b/i.test(candidate)) return 'Open Government Licence v3.0';
+  if (/^no restrictions$/i.test(candidate)) return 'No restrictions';
+  if (/^(?:public domain|pd\b|cc0\b)/i.test(candidate)) return 'Public domain';
+  return candidate;
 }
 
 function normalizeLicenseUrl(rawUrl, fallbackUrl) {
@@ -62,16 +93,32 @@ function normalizeLicenseUrl(rawUrl, fallbackUrl) {
   return undefined;
 }
 
-function normalizeDate(rawDate, fallbackDate) {
+export function normalizeDate(rawDate, fallbackDate) {
   const cleaned = stripHtml(rawDate);
   if (!cleaned) return fallbackDate;
-  const isoMatch = cleaned.match(/\b(\d{4}-\d{2}-\d{2})\b/);
-  if (isoMatch) return isoMatch[1];
-  const yearMatch = cleaned.match(/\b(1[6-9]\d{2}|20\d{2})\b/);
-  if (yearMatch && fallbackDate && fallbackDate.length > 4) {
-    return fallbackDate;
+  const isoMatch = cleaned.match(/\b(\d{4})-(\d{2})-(\d{2})\b/);
+  if (isoMatch) {
+    const [, year, monthStr, dayStr] = isoMatch;
+    if (monthStr === '12' && dayStr === '31' && fallbackDate && /^\d{4}(?:–\d{4})?$/.test(fallbackDate.trim())) {
+      return fallbackDate.trim();
+    }
+    const monthIndex = Number(monthStr) - 1;
+    const day = Number(dayStr);
+    if (monthIndex >= 0 && monthIndex < 12 && day >= 1 && day <= 31) {
+      return `${day} ${UK_MONTHS[monthIndex]} ${year}`;
+    }
   }
-  return cleaned.length <= 40 ? cleaned : fallbackDate;
+  if (UK_ARCHIVAL_DATE_REGEX.test(cleaned)) {
+    return cleaned;
+  }
+  const yearMatch = cleaned.match(/\b(1[6-9]\d{2}|20\d{2})\b/);
+  if (yearMatch) {
+    if (fallbackDate && UK_ARCHIVAL_DATE_REGEX.test(fallbackDate.trim())) {
+      return fallbackDate.trim();
+    }
+    return yearMatch[1];
+  }
+  return fallbackDate;
 }
 
 async function fetchWithRetry(url, attempts = 3) {
@@ -185,12 +232,13 @@ async function run() {
     const info = await queryCommonsImageInfo(item.commonsTitle);
     const meta = info.extmetadata ?? {};
 
-    const apiLicense = stripHtml(meta.LicenseShortName?.value) || item.licenseFallback || '';
-    if (!isApprovedLicense(apiLicense)) {
+    const rawApiLicense = stripHtml(meta.LicenseShortName?.value) || item.licenseFallback || '';
+    if (!isApprovedLicense(rawApiLicense)) {
       throw new Error(
-        `Fail-closed licence check: "${item.commonsTitle}" has unapproved licence "${apiLicense}"`
+        `Fail-closed licence check: "${item.commonsTitle}" has unapproved licence "${rawApiLicense}"`
       );
     }
+    const apiLicense = normalizeLicense(rawApiLicense, item.licenseFallback);
 
     const apiCreator = stripHtml(meta.Artist?.value) || item.creatorFallback || 'Unknown';
     const creator =
@@ -233,13 +281,16 @@ async function run() {
   }
 
   fs.writeFileSync(MANIFEST_PATH, `${JSON.stringify(manifest, null, 2)}\n`, 'utf8');
+  const dossierSync = syncDossierCaptions();
   console.log(
-    `Synced ${syncedCount} Wikimedia Commons assets into public/images/ and merged provenance into src/data/imageManifest.json (${manifest.length} total entries).`
+    `Synced ${syncedCount} Wikimedia Commons assets into public/images/, merged provenance into src/data/imageManifest.json (${manifest.length} total entries), and synced ${dossierSync.updatedCount} dossier caption(s).`
   );
   console.log('Next step: run "npm run optimize:images" to regenerate WebP derivatives.');
 }
 
-run().catch((err) => {
-  console.error(`Commons asset sync failed: ${err.message}`);
-  process.exit(1);
-});
+if (process.argv[1] && path.resolve(process.argv[1]) === __filename) {
+  run().catch((err) => {
+    console.error(`Commons asset sync failed: ${err.message}`);
+    process.exit(1);
+  });
+}

@@ -26,19 +26,19 @@
 
 ## 4. Layout & Spacing
 - Max container width `1200px` (`max-w-6xl`), generous editorial margins (`px-4 sm:px-6 lg:px-8`).
-- Sticky top navigation bar with clear section switching: Overview, Timeline (1066–2026), Terrace & Architecture, Residents, Sold Prices (1995–2026), 46-Image Gallery, Videos, Archive Checklist.
+- Sticky top navigation bar with clear section switching across 8 tabs: Overview (with embedded Archival & Local Films), Timeline (1066–2026), Terrace & Architecture, Residents, Sold Prices (1995–2026), 77-Image Gallery, Historic Map, Archive Checklist.
 - Cards use `rounded-xl`, `1px solid #DFD8CC`, minimal shadow (`shadow-xs`), and clean internal padding (`p-5` / `p-6`).
 
 ## 5. Key Components
 - **Hero Evidence Banner:** Full-bleed split layout pairing the verified facade photograph showing the `"962"` number plaque with key property metadata (`ST1 6AT`, OS Sheet `XII.14`, 12th house from 940, EPC `D 64 / 76 m²`).
 - **Interactive Terrace Diagram:** Visual 21 + 20 bay strip (`938/938a + 940–978`, central passage, `980–1018`) highlighting No. 962 and neighbouring comparables.
 - **Chronological Timeline:** Vertical editorial rail from Domesday (`1066`) to `2026` with era badges and primary-source citations.
-- **Archive Image Gallery + Lightbox:** Filterable grid across all 46 verified images (Facade & Architecture, 1963–64 Bert Bentley / Past Track, Historic Maps & Aerials, Archive Documents, Geology & Mining) with full-resolution lightbox inspection.
+- **Archive Image Gallery + Lightbox:** Filterable grid across all 77 verified images (`Architecture & 962`, `Historic Photographs`, `Maps & Aerials`, `Archive Records`, `Geology & Mining`) with full-resolution lightbox inspection.
 - **Action Checklist:** Interactive local-storage checklist tracking the decisive offline steps (TNA `IR 58` / `IR 132/6/128`, Stoke City Archives, £7 HMLR Title Register).
 
 ## 6. Do's & Don'ts for Stitch / Stitch Loop
 - **DO** preserve UK English spelling (`renumbering`, `councillor`, `programme`, `neighbourhood`, `£`).
-- **DO** keep all 46 images in `public/images/` accurately captioned and attributed (Past Track / Stoke City Archives, Ben Brooksbank CC BY-SA 2.0, ThePotteries.org, BGS, Coal Authority, TNA).
+- **DO** keep all 77 images in `public/images/` accurately captioned and attributed (Past Track / Stoke City Archives, Ben Brooksbank CC BY-SA 2.0, ThePotteries.org, BGS, Coal Authority, TNA).
 - **DO** keep No. 962's pre-1950s Trent Terrace number explicitly marked as *Unproven — awaiting IR 58 / 1950s schedule* until verified.
 - **DON'T** confuse this terrace with the other Trent Terrace on Ball Lane, Norton Green (`ST6 8PE`), or The Terrace Inn (`185 Leek Road`).
 - **DON'T** introduce dark neon cyberpunk styling or generic stock photography.
