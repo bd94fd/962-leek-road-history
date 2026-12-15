@@ -41,10 +41,17 @@ export const CHECKLIST: ChecklistItem[] = [
     id: 'staffs-ro',
     priority: 'Priority 2',
     title: 'Check Staffordshire Record Office Abbey Road / Leek Road Deeds',
-    reference: 'Staffs RO D4452/2/3/1/2 (1917); D4452/2/3/1/1–19 (incl. /1/9 1938, /1/10 1963, /1/11 1964, /1/15 1967, /1/18 1969)',
+    reference: 'Staffs RO D4452/2/3/1/1–19 (1917–1970, incl. /1/1 1917, /1/2 1917, /1/9 1938, /1/10 1963, /1/11 1964, /1/15 1967, /1/18 1969, /1/19 1970)',
     detail:
-      'Verify whether the 1917–1969 "Leek Road (formerly Abbey Road), Bucknall" deeds and 28 July 1938 dedication deed cover part of the 938–1018 run.',
-    sourceIds: ['staffs_ro_d4452'],
+      'Verify whether the 1917–1970 "Leek Road (formerly Abbey Road), Bucknall" deeds (D4452/2/3/1/1–19, including the July 1917 Cadman lease, 1938 dedication deed, 1963–1964 Abbey Road / Leek Road conveyances, and 1970 deed) and 1980–1981 liquidation records cover part of the 938–1018 run.',
+    sourceIds: [
+      'staffs_ro_d4452',
+      'tna_d4452_1_1',
+      'tna_d4452_1_10',
+      'tna_d4452_1_11',
+      'tna_d4452_1_19',
+      'london_gazette_1980_liquidation',
+    ],
   },
   {
     id: 'census',

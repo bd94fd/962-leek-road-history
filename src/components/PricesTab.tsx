@@ -99,8 +99,20 @@ export default function PricesTab() {
           <h2 className="text-xl font-bold mb-1">Full Terrace Sold-Price Benchmark (ST1 6AT, 115 Sales)</h2>
           <p className="prose-measure text-[#57524C]">
             2026 postcode average: <strong className="tabular-nums">£92,833</strong> · 3-year terraced average:{' '}
-            <strong className="tabular-nums">£90,100</strong>.
+            <strong className="tabular-nums">£90,100</strong>. Covers all{' '}
+            <strong className="tabular-nums">{TERRACE_SALES.length}</strong> HMLR-recorded terrace houses.
           </p>
+          <div className="mt-3 rounded-lg bg-[#F7F4EE] border border-[#DFD8CC] px-3.5 py-2.5 text-xs text-[#57524C] space-y-1.5">
+            <p>
+              <strong>EPC-only terrace houses (zero HMLR sales):</strong> No.{' '}
+              <strong className="font-mono-ref text-[#1E1C1A]">942</strong> (76 m², Band C (74), EPC{' '}
+              <span className="font-mono-ref">0532-8320-1209-0431-1296</span>) and No.{' '}
+              <strong className="font-mono-ref text-[#1E1C1A]">1004</strong> (79 m², Band C (70), EPC{' '}
+              <span className="font-mono-ref">9537-2724-3200-0227-5206</span>) hold official GOV.UK EPCs
+              with no logged Land Registry sales since 1995 (completing the 28 certificates across 27 bays).
+            </p>
+            <CitationList sourceIds={['epc_942', 'epc_1004', 'epc_census_st1_6at']} compact />
+          </div>
         </div>
 
         {/* Filter & Sort Controls */}

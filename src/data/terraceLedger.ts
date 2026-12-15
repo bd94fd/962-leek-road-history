@@ -163,7 +163,7 @@ export const UNMAPPED_PRE1950S_HOUSEHOLDS: UnmappedHousehold[] = [
       note: 'Continuous member listing across Transactions of the Ceramic Society Vols. 21–24.',
     },
     addressAsRecorded: '38 Trent Terrace, Hanley',
-    sourceIds: ['ia_ceramic_soc_v21', 'ia_ceramic_soc_v24'],
+    sourceIds: ['ia_ceramic_soc_v21', 'ia_ceramic_soc_v22', 'ia_ceramic_soc_v23', 'ia_ceramic_soc_v24'],
     openFollowUps: [
       'Check later Transactions of the Ceramic Society volumes (Vol. 25+) for continued membership.',
       'Check 1921 Census and BMD records for H. F. Cooper’s full forenames and occupation.',

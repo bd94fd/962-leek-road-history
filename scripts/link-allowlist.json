@@ -79,10 +79,6 @@
     {
       "domain": "plota.co.uk",
       "reason": "Bot-blocked planning application aggregator (HTTP 403)"
-    },
-    {
-      "domain": "mindat.org",
-      "reason": "Mindat blocks automated link checkers (HTTP 403)"
     }
   ]
 }

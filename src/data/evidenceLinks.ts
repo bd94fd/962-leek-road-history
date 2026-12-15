@@ -45,12 +45,12 @@ export const TIMELINE_EVIDENCE: Record<string, readonly string[]> = {
     'pasttrack_1963_bucknall_station_35675.png',
     'commons_1962_bucknall_northwood_station.jpg',
   ],
-  '1864–1890::Finney Gardens Pleasure Grounds & 1890 Gazette Notice': [
+  '1864–1935::Finney Gardens Pleasure Grounds, Events & 1935 Controlled Tipping': [
     'potteries_1898_map_finney_gardens.png',
     'pasttrack_1964_finney_gardens_police_ground.png',
     'commons_2010_new_finney_gardens_1878497.jpg',
   ],
-  '1875–1890::Hanley & Bucknall Colliery & Goodwin’s Foundry (1883)': [
+  '1869–1905::Hanley & Bucknall Colliery & Goodwin’s Foundry (1883)': [
     'potteries_1880_os_hanley_bucknall_colliery.png',
     'potteries_goodwin_foundry_casting.jpg',
     'commons_2011_goodwin_filling_the_ladle.jpg',
