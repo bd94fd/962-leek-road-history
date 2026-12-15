@@ -1,0 +1,17 @@
+@import "tailwindcss";
+
+@layer base {
+  body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background-color: #f7f4ee;
+    color: #1e1c1a;
+  }
+
+  h1, h2, h3, .font-serif-display {
+    font-family: 'Newsreader', Georgia, serif;
+  }
+
+  .font-mono-ref {
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+  }
+}
