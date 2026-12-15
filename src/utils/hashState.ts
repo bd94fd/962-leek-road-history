@@ -7,6 +7,7 @@ export type TabId =
   | 'residents'
   | 'prices'
   | 'gallery'
+  | 'map'
   | 'checklist';
 
 export const VALID_TABS: readonly TabId[] = [
@@ -16,6 +17,7 @@ export const VALID_TABS: readonly TabId[] = [
   'residents',
   'prices',
   'gallery',
+  'map',
   'checklist',
 ];
 

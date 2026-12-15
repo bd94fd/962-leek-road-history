@@ -16,6 +16,7 @@ import {
   ExternalLink,
   Film,
   Image as ImageIcon,
+  Map as MapIcon,
   MapPin,
   Pickaxe,
   Printer,
@@ -46,6 +47,7 @@ const TerraceTab = lazy(() => import('./components/TerraceTab'));
 const ResidentsTab = lazy(() => import('./components/ResidentsTab'));
 const PricesTab = lazy(() => import('./components/PricesTab'));
 const GalleryView = lazy(() => import('./components/GalleryView'));
+const HistoricMapTab = lazy(() => import('./components/HistoricMapTab'));
 const ChecklistTab = lazy(() => import('./components/ChecklistTab'));
 
 const TABS: { id: TabId; label: string; fullTitle: string; icon: typeof BookOpen }[] = [
@@ -60,6 +62,7 @@ const TABS: { id: TabId; label: string; fullTitle: string; icon: typeof BookOpen
     fullTitle: `Archive Gallery (${GALLERY_COUNT} Images)`,
     icon: ImageIcon,
   },
+  { id: 'map', label: 'Historic Map', fullTitle: 'Interactive Historic Map', icon: MapIcon },
   { id: 'checklist', label: 'Checklist', fullTitle: 'Archive Checklist', icon: Archive },
 ];
 
@@ -578,6 +581,12 @@ export default function App() {
                 />
               </div>
               <div className="print-section">
+                <HistoricMapTab
+                  onSelectImage={openLightbox}
+                  onJumpToGallery={() => handleSelectTab('gallery')}
+                />
+              </div>
+              <div className="print-section">
                 <ChecklistTab />
               </div>
             </Suspense>
@@ -602,6 +611,12 @@ export default function App() {
                       category={galleryCategory}
                       onCategoryChange={handleGalleryCategoryChange}
                       onSelectImage={openLightbox}
+                    />
+                  )}
+                  {activeTab === 'map' && (
+                    <HistoricMapTab
+                      onSelectImage={openLightbox}
+                      onJumpToGallery={() => handleSelectTab('gallery')}
                     />
                   )}
                   {activeTab === 'checklist' && <ChecklistTab />}

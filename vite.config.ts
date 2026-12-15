@@ -16,6 +16,9 @@ export default defineConfig({
           ) {
             return 'react-vendor';
           }
+          if (id.includes('node_modules/leaflet/')) {
+            return 'leaflet-vendor';
+          }
         },
       },
     },
