@@ -52,7 +52,7 @@ export interface ExcludedHomonym {
 const UNPROVEN_BRIDGE: NumberingBridge = {
   status: 'unproven',
   reason:
-    'Pre-1950s Trent Terrace used low mixed odd-and-even numbers (attested Nos. 24–81); mapping to modern 938–1018 Leek Road requires TNA IR 58 / IR 132/6/128, Stoke City Archives SD 1085 / SD 1222 renumbering schedules, or the HMLR Title Register.',
+    'Pre-1950s Trent Terrace used low mixed odd-and-even numbers (attested Nos. 16–81); mapping to modern 938–1018 Leek Road requires TNA IR 58 / IR 132/6/128, Stoke City Archives SD 1085 / SD 1222 renumbering schedules, or the HMLR Title Register.',
   pendingSources: ['tna_ir58_valuation', 'tna_ir132_plan', 'stoke_archives_renumbering', 'hmlr_search_service'],
 };
 
@@ -137,15 +137,32 @@ export const TARGET_BAY = TERRACE_BAYS.find((bay) => bay.isTarget)!;
 
 export const UNMAPPED_PRE1950S_HOUSEHOLDS: UnmappedHousehold[] = [
   {
+    pre1950sNumber: 'No. 16',
+    numericOrder: 16,
+    householders: 'W. Callear',
+    surnameVariants: ['Callear'],
+    attestedSpan: {
+      earliestAttested: '19 July 1913',
+      latestAttested: '19 July 1913',
+      precision: 'exact-date',
+      note: 'Earliest exact-date Hanley postal attestation for Trent Terrace (16 months before Sam Brereton’s 7 Nov 1914 entry), lowering the attested pre-1950s numbering floor from No. 24 to No. 16.',
+    },
+    addressAsRecorded: '16, Trent-terr., Hanley',
+    sourceIds: ['ia_john_bull_1913'],
+    openFollowUps: [
+      'Confirm W. Callear’s full forename and household in the 1911/1921 Censuses and civil BMD records.',
+    ],
+  },
+  {
     pre1950sNumber: 'No. 24',
     numericOrder: 24,
-    householders: 'Private Francis James Leese & Louisa Emma Leese',
+    householders: 'Private Francis James Leese & Louisa Emma Leese (née Bentley)',
     surnameVariants: ['Leese'],
     attestedSpan: {
       earliestAttested: '21 March 1918',
       latestAttested: '1918 (post-war CWGC register)',
       precision: 'exact-date',
-      note: 'CWGC 782781 records Louisa Emma Leese at 24 Trent Terrace following Francis James Leese’s death on 21 March 1918.',
+      note: 'Married Louisa Emma Bentley in 1907 (Stoke civil marriage, SRO/48/092); children Dorothea (1908, HAN/135/071) and Edward (1914, Stoke Rural/Bucknall, SR/004/047). CWGC 782781 records Louisa Emma Leese at 24 Trent Terrace following Francis James Leese’s death on 21 March 1918.',
     },
     addressAsRecorded: '24 Trent Terrace, Abbey Road, Hanley',
     sourceIds: ['cwgc_leese', 'staffs_bmd'],
@@ -160,7 +177,7 @@ export const UNMAPPED_PRE1950S_HOUSEHOLDS: UnmappedHousehold[] = [
       earliestAttested: '1921–22 (Vol. 21)',
       latestAttested: '1925 (Vol. 24)',
       precision: 'period',
-      note: 'Continuous member listing across Transactions of the Ceramic Society Vols. 21–24.',
+      note: 'Continuous member listing across Transactions of the Ceramic Society Vols. 21–24; confirmed absent from Vols. 17, 19, and 20 on Internet Archive, proving membership commenced in Vol. 21 (1921–22).',
     },
     addressAsRecorded: '38 Trent Terrace, Hanley',
     sourceIds: ['ia_ceramic_soc_v21', 'ia_ceramic_soc_v22', 'ia_ceramic_soc_v23', 'ia_ceramic_soc_v24'],
@@ -204,33 +221,34 @@ export const UNMAPPED_PRE1950S_HOUSEHOLDS: UnmappedHousehold[] = [
     surnameVariants: ['Timmis'],
     attestedSpan: {
       earliestAttested: '1934 (61 Trent Terrace); 1911 (Bucknall)',
-      latestAttested: '24 June 1946 (O.B.E.)',
+      latestAttested: 'December 1960 (Health Committee); 24 June 1946 (O.B.E.)',
       precision: 'exact-date',
-      note: '1911 Census records Bucknall, Stoke Rural; 61 Trent Terrace explicitly attested in 1934 Who’s Who; Lord Mayor 1937–38; O.B.E. 24 June 1946.',
+      note: 'Birth confirmed 1881 Hanley (HAN/062/040, mmn STEVENTON); married Gladys Jones 1905 (SRO/46/046); son George Leslie Timmis born 1909 Stoke Rural (SR/002/090) and married Gertrude Mountford 1932 at Bucknall Ebenezer Methodist Church (235/01/007). Served on Stoke-on-Trent Health Committee through Dec 1960 (absent 1961–1964, following Gladys’s 1960 death STO/08C/049) and as Vice-President of the National Smoke Abatement Society (1949).',
     },
     addressAsRecorded: '61 Trent Terrace, Hanley',
     sourceIds: [
       'thepotteries_timmis',
       'stoke_archives_michelin',
       'london_gazette_1946_timmis_obe',
+      'wellcome_smokeless_air_1949',
+      'wellcome_stoke_health_1960',
       'tna_1911_census_timmis',
       'staffs_bmd',
     ],
     openFollowUps: [
-      'Trace son Leslie Timmis (b. 1908) and confirm exact date George James Timmis left 61 Trent Terrace.',
-      'Confirm George James Timmis’s death registration via GRO/BMD.',
+      'Confirm exact date George James Timmis left 61 Trent Terrace and verify his death registration via GRO/BMD.',
     ],
   },
   {
     pre1950sNumber: 'No. 77',
     numericOrder: 77,
-    householders: 'Frank, Amy & Private Frank Proctor',
+    householders: 'Frank, Amy (née Smart) & Private Frank Proctor',
     surnameVariants: ['Proctor', 'Procter'],
     attestedSpan: {
       earliestAttested: '15 August 1918',
       latestAttested: '1918 (WWI memorial); father died Mar 1947 (LGN/12B/093)',
       precision: 'exact-date',
-      note: 'Family lived at 28 Heathcote Street in the 1911 Census and moved to 77 Trent Terrace by 1918. Surname spelled "Procter" on 1947 Longton death index LGN/12B/093.',
+      note: 'Frank Proctor married Amy Smart in 1897 (Stoke civil marriage, SRO/35/011). Family lived at 28 Heathcote Street in the 1911 Census and moved to 77 Trent Terrace by 1918. Surname spelled "Procter" on 1947 Longton death index LGN/12B/093.',
     },
     addressAsRecorded: '77 Trent Terrace, Leek Road, Hanley',
     sourceIds: ['fallen_railwaymen_proctor', 'findmypast_proctor', 'staffs_bmd'],

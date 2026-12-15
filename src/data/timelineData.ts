@@ -114,20 +114,20 @@ export const TIMELINE: TimelineEvent[] = [
     sourceIds: ['tna_ir58_valuation', 'tna_ir132_plan'],
   },
   {
-    year: '1914–1918',
+    year: '1913–1918',
     era: 'Edwardian & WWI',
-    title: 'First World War — Two Confirmed Fallen from Trent Terrace',
+    title: 'Earliest Hanley Attestation & Two Confirmed WWI Fallen',
     detail:
-      'Sam Brereton (No. 41) named in John Bull (7 Nov 1914). Pte Francis James Leese (No. 24) killed in action 21 Mar 1918 (Arras Memorial). Pte Frank Proctor (No. 77, NSR apprentice fitter) died 15 Aug 1918 aged 18 (Londonderry City Cemetery).',
-    sourceIds: ['ia_john_bull_1914', 'cwgc_leese', 'fallen_railwaymen_proctor'],
+      'W. Callear (16, Trent-terr., Hanley) appears in John Bull on 19 Jul 1913 — the earliest exact-date Hanley postal attestation, lowering the attested floor to No. 16 — followed by Sam Brereton (No. 41, 7 Nov 1914). Pte Francis James Leese (No. 24) was killed in action 21 Mar 1918 (Arras Memorial) and Pte Frank Proctor (No. 77, NSR apprentice fitter) died 15 Aug 1918 aged 18 (Londonderry City Cemetery).',
+    sourceIds: ['ia_john_bull_1913', 'ia_john_bull_1914', 'cwgc_leese', 'fallen_railwaymen_proctor'],
   },
   {
-    year: '1917',
+    year: '1917–1920',
     era: 'Edwardian & WWI',
     title: 'WWI National Poison Gas Cylinder Depot at Bucknall Saw Mills',
     detail:
-      'During the First World War, the Ministry of Munitions operated a National Poison Gas Cylinder Depot at Bucknall Saw Mills on the Abbey Road / Leek Road corridor (July 1917 Cadman lease, Staffs RO D4452/2/3/1/1). HMSO History of the Ministry of Munitions (Vol. 11) records 459 gas-escape incidents at the Bucknall depot.',
-    sourceIds: ['hmso_munitions_vol11', 'tna_d4452_1_1'],
+      'During the First World War, the Ministry of Munitions operated a National Poison Gas Cylinder Depot at Bucknall Saw Mills on the Abbey Road / Leek Road corridor (July 1917 Cadman lease, Staffs RO D4452/2/3/1/1). HMSO History of the Ministry of Munitions (Vol. 11) records 459 gas-escape incidents at Bucknall, and The Builder (9 Jan 1920, p. 32) advertises Government surplus cylinders lying at "Cylinder Depot, Abbey-road, Hanley, Staffs."',
+    sourceIds: ['hmso_munitions_vol11', 'tna_d4452_1_1', 'ia_builder_1920_cylinder_depot'],
   },
   {
     year: '1917–1981',
@@ -151,6 +151,22 @@ export const TIMELINE: TimelineEvent[] = [
     detail:
       'The London Gazette (10 April 1923, Issue 32813, p. 2696) records George Henry Dutton, grocer, at 81 Trent Terrace — establishing No. 81 as the highest attested pre-1950s house number and confirming retail use on the terrace.',
     sourceIds: ['london_gazette_1923_dutton'],
+  },
+  {
+    year: '1930–1931',
+    era: 'Interwar & WWII',
+    title: 'Stoke-on-Trent Town Council Repairs Tender for Trent Terrace, Bucknall',
+    detail:
+      'Stoke-on-Trent Town Council invited tenders (closing 14 January 1931) issued by Town Clerk E. B. Sharpley for municipal repairs to houses at "Trent-terr., Bucknall" (The Builder, 26 Dec 1930 p. 1100 & 2 Jan 1931 p. 30) — the first primary-source record of municipal repair works at Trent Terrace, confirming "Trent Terrace, Bucknall" remained in official civic use in 1931.',
+    sourceIds: ['ia_builder_1930_trent_terrace', 'ia_builder_1931_trent_terrace'],
+  },
+  {
+    year: '1935–1939',
+    era: 'Interwar & WWII',
+    title: 'Interwar Leek Road Housing & Abbey Road Electricity Mains Diversion',
+    detail:
+      'The Electrical Review records 86 houses approved on Leek Road, Bucknall for J. Withington (8 Mar 1935, p. 35) and a £2,300 diversion of electricity mains in Abbey Road, Hanley (3 Mar 1939, p. 27), documenting rapid interwar expansion along the corridor.',
+    sourceIds: ['ia_electrical_review_1935', 'ia_electrical_review_1939'],
   },
   {
     year: '1937–1938',
@@ -177,12 +193,12 @@ export const TIMELINE: TimelineEvent[] = [
     sourceIds: ['london_gazette_1946_timmis_obe'],
   },
   {
-    year: 'Early 1950s',
+    year: 'Early 1950s (by Nov 1953)',
     era: 'Post-War',
     title: 'Renumbering into Leek Road (938–1018)',
     detail:
-      'Stoke-on-Trent’s city-wide street renaming programme absorbed Trent Terrace, Abbey Terrace and Abbey Road into Leek Road and renumbered all houses.',
-    sourceIds: ['thepotteries_renaming', 'stoke_archives_renumbering'],
+      'Stoke-on-Trent’s city-wide street renaming programme absorbed Trent Terrace, Abbey Terrace and Abbey Road into Leek Road and renumbered all houses. Journal of the British Interplanetary Society (Nov 1953, p. 68) already lists member #2157 George Ronald Bourne at "1039, Leek Road, Bucknall, Stoke-on-Trent, Staffs.", establishing a dated November 1953 terminus ante quem for the 1000s Leek Road numbering immediately north of Trent Terrace.',
+    sourceIds: ['thepotteries_renaming', 'stoke_archives_renumbering', 'ia_jbis_1953_1039_leek_road'],
   },
   {
     year: '1956–1964',

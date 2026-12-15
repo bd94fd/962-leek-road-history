@@ -77,12 +77,17 @@ describe('Schema-validated archival transcription dataset & deriveHistory', () =
     );
   });
 
-  it('derives all 7 verified residents with attested dates, Procter BMD variant, and excludes unconfirmed leads', () => {
+  it('derives all 8 verified residents with attested dates, No. 16 Callear, Procter BMD variant, and excludes unconfirmed leads', () => {
     const residents = deriveResidents(ARCHIVAL_DATASET);
     const summary = deriveResidentSummary(residents);
 
-    expect(residents).toHaveLength(7);
-    expect(summary).toEqual({ count: 7, minNo: 24, maxNo: 81 });
+    expect(residents).toHaveLength(8);
+    expect(summary).toEqual({ count: 8, minNo: 16, maxNo: 81 });
+
+    // No. 16 W. Callear (19 Jul 1913 John Bull) lowers pre-1950s floor to No. 16
+    const no16 = residents.find((r) => r.oldNo === 'No. 16');
+    expect(no16).toBeDefined();
+    expect(no16?.name).toBe('W. Callear');
 
     // No uncited legacy date spans
     for (const resident of residents) {

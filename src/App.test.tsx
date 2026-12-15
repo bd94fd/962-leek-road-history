@@ -33,7 +33,7 @@ describe('962 Leek Road House History Archive — Bundle 4 & regression tests', 
 
     expect(screen.getByRole('heading', { level: 1, name: /962 Leek Road/i })).toBeTruthy();
     expect(screen.getByRole('heading', { level: 2, name: 'Executive Headline' })).toBeTruthy();
-    expect(screen.getAllByText(/Nos\. 24–81/i).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/Nos\. 16–81/i).length).toBeGreaterThan(0);
 
     for (const fact of KEY_FACTS) {
       expect(screen.getByText(fact.label)).toBeTruthy();
@@ -165,9 +165,9 @@ describe('962 Leek Road House History Archive — Bundle 4 & regression tests', 
     }
 
     await user.click(within(tablist).getByRole('tab', { name: 'Residents' }));
-    expect(RESIDENTS).toHaveLength(7);
-    expect(await screen.findByText(/7 confirmed anchor households/i)).toBeTruthy();
-    expect(screen.getByText(/Nos\. 24–81/i)).toBeTruthy();
+    expect(RESIDENTS).toHaveLength(8);
+    expect(await screen.findByText(/8 confirmed anchor households/i)).toBeTruthy();
+    expect(screen.getByText(/Nos\. 16–81/i)).toBeTruthy();
     expect(screen.getByText(/No\. 81 Trent Terrace/i)).toBeTruthy();
   });
 
@@ -187,7 +187,7 @@ describe('962 Leek Road House History Archive — Bundle 4 & regression tests', 
         name: `Verified Archive Gallery (${GALLERY_ITEMS.length} Images)`,
       })
     ).toBeTruthy();
-    expect(screen.getByRole('button', { name: 'Archive Records (5)' }).getAttribute('aria-pressed')).toBe('true');
+    expect(screen.getByRole('button', { name: 'Archive Records (7)' }).getAttribute('aria-pressed')).toBe('true');
     expect(screen.getByRole('button', { name: 'Close lightbox' })).toBeTruthy();
     expect(screen.getByText('ia_1914_john_bull_41_trent_terrace.png')).toBeTruthy();
 
@@ -226,7 +226,7 @@ describe('962 Leek Road House History Archive — Bundle 4 & regression tests', 
       const countByCat = (cat: string) => GALLERY_ITEMS.filter((item) => item.category === cat).length;
 
       // Verify all manifest items have distinct alt >= 40 chars
-      expect(totalGallery).toBe(72);
+      expect(totalGallery).toBe(76);
       for (const item of GALLERY_ITEMS) {
         expect(item.alt.trim().length).toBeGreaterThanOrEqual(40);
         expect(item.alt.trim().toLowerCase()).not.toBe(item.caption.trim().toLowerCase());
@@ -419,7 +419,7 @@ describe('962 Leek Road House History Archive — Bundle 4 & regression tests', 
 
     // Timeline era filter & keyword search
     const edwardianCount = TIMELINE.filter((ev) => ev.era === 'Edwardian & WWI').length;
-    expect(TIMELINE).toHaveLength(22);
+    expect(TIMELINE).toHaveLength(24);
     expect(edwardianCount).toBe(4);
     const edwardianBtn = screen.getByRole('button', {
       name: new RegExp(`Edwardian & WWI \\(${edwardianCount}\\)`, 'i'),
@@ -446,7 +446,7 @@ describe('962 Leek Road House History Archive — Bundle 4 & regression tests', 
     await user.click(screen.getByRole('tab', { name: 'Residents' }));
     await screen.findByLabelText(/Filter residents/i);
     await user.type(screen.getByLabelText(/Filter residents/i), 'Cooper');
-    expect(screen.getByText(/Showing 1 of 7 verified households/i)).toBeTruthy();
+    expect(screen.getByText(/Showing 1 of 8 verified households/i)).toBeTruthy();
     expect(screen.getByText('H. F. Cooper')).toBeTruthy();
 
     // Sold Prices table semantics & numeric sorting
