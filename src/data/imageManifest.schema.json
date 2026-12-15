@@ -63,6 +63,7 @@
         "alt",
         "category",
         "source",
+        "creator",
         "date",
         "license"
       ],
@@ -90,6 +91,10 @@
         "archiveRef": {
           "type": "string",
           "minLength": 1
+        },
+        "sourceId": {
+          "type": "string",
+          "pattern": "^[a-z0-9_]+$"
         },
         "creator": {
           "type": "string",

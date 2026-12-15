@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { fireEvent, render, screen, within } from '@testing-library/react';
+import { act, fireEvent, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import {
   BASE_LAYERS,
@@ -189,6 +189,27 @@ describe('mapData integrity', () => {
       const parsed = new URL(raw);
       expect(parsed.protocol).toBe('https:');
     }
+  });
+
+  it('keeps CORRIDOR_CENTER and all landmark gridSquares consistent with gridRef and dates across-trent-valley-ridge to 2015', () => {
+    const deriveSquare = (gridRef: string) => {
+      const m = gridRef.trim().match(/^([A-Z]{2})\s*(\d{3,5})\s*(\d{3,5})$/);
+      expect(m, `Invalid gridRef: ${gridRef}`).not.toBeNull();
+      return `${m![1]}${m![2].slice(0, 2)}${m![3].slice(0, 2)}`;
+    };
+
+    expect(CORRIDOR_CENTER.gridSquare).toBe('SJ8947');
+    expect(CORRIDOR_CENTER.gridSquare).toBe(deriveSquare(CORRIDOR_CENTER.gridRef));
+
+    for (const landmark of MAP_LANDMARKS) {
+      expect(landmark.gridSquare).toBe(deriveSquare(landmark.gridRef));
+    }
+
+    const ridge = MAP_LANDMARKS.find((lm) => lm.id === 'across-trent-valley-ridge');
+    expect(ridge).toBeDefined();
+    expect(ridge?.title).toContain('2015');
+    expect(ridge?.era).toContain('31 July 2015');
+    expect(ridge?.summary).toContain('31 July 2015');
   });
 });
 
@@ -487,5 +508,62 @@ describe('HistoricMapTab component', () => {
     const geologyFilter = screen.getByRole('button', { name: /^Geology & Mining \(\d+\)$/i });
     await user.click(geologyFilter);
     expect(markerMock.mock.calls.length).toBeGreaterThan(initialMarkerCalls);
+  });
+
+  it('surfaces deduplicated tileerror warnings for base, NLS historic, and BGS WMS layers and dismisses cleanly', async () => {
+    const user = userEvent.setup();
+    render(<HistoricMapTab onSelectImage={vi.fn()} />);
+
+    // Enable BGS Bedrock WMS overlay so a WMS layer is mounted
+    await user.click(screen.getByRole('button', { name: /Bedrock \(Coal Measures\)/i }));
+
+    expect(tileLayerInstances.length).toBeGreaterThanOrEqual(2);
+    expect(wmsLayerInstances.length).toBeGreaterThanOrEqual(1);
+
+    const baseLayer = tileLayerInstances[0];
+    const historicLayer = tileLayerInstances[1];
+    const wmsLayer = wmsLayerInstances[0];
+
+    act(() => {
+      baseLayer.handlers.tileerror?.forEach((cb) => cb());
+      baseLayer.handlers.tileerror?.forEach((cb) => cb()); // duplicate should deduplicate
+      historicLayer.handlers.tileerror?.forEach((cb) => cb());
+      wmsLayer.handlers.tileerror?.forEach((cb) => cb());
+    });
+
+    const alertText = screen.getByText(/Affected layer\(s\):/i);
+    expect(alertText.textContent).toContain(BASE_LAYERS[0].label);
+    expect(alertText.textContent).toContain(HISTORIC_OVERLAYS[0].label);
+    expect(alertText.textContent).toContain(GEOLOGY_WMS_OVERLAYS[0].label);
+    // Deduplication: base layer label should appear only once
+    const occurrences = alertText.textContent?.split(BASE_LAYERS[0].label).length ?? 0;
+    expect(occurrences).toBe(2);
+
+    await user.click(screen.getByRole('button', { name: 'Dismiss' }));
+    expect(screen.queryByText(/Affected layer\(s\):/i)).toBeNull();
+  });
+
+  it('updates the inspector and switches out of the Guided Era Tour rail when a Leaflet marker is clicked directly', async () => {
+    const user = userEvent.setup();
+    render(<HistoricMapTab onSelectImage={vi.fn()} />);
+
+    // Enter Guided Era Tour mode first (docked rail switches from landmark inspector to tour panel)
+    await user.click(screen.getByRole('button', { name: 'Guided Era Tour' }));
+    const inspector = screen.getByRole('complementary', {
+      name: 'Selected map landmark details',
+    });
+    expect(within(inspector).getByText(/Era Evidence Plates/i)).toBeTruthy();
+
+    // Trigger Leaflet marker click on the 3rd landmark directly
+    const targetIndex = 2;
+    const targetLandmark = MAP_LANDMARKS[targetIndex];
+    act(() => {
+      markerInstances[targetIndex].handlers.click?.forEach((cb) => cb());
+    });
+
+    expect(within(inspector).queryByText(/Era Evidence Plates/i)).toBeNull();
+    expect(
+      within(inspector).getByRole('heading', { level: 3, name: targetLandmark.title })
+    ).toBeTruthy();
   });
 });

@@ -55,7 +55,7 @@ function writeJsonl(filePath, records) {
   fs.writeFileSync(filePath, `${lines.join('\n')}\n`, 'utf8');
 }
 
-function buildDatasetCard({ counts, exportedAt }) {
+function buildDatasetCard({ counts, residentSpan, exportedAt }) {
   return `---
 pretty_name: "962 Leek Road (formerly Trent Terrace), Stoke-on-Trent — House History Archive"
 license: cc-by-4.0
@@ -93,6 +93,18 @@ configs:
     data_files:
       - split: train
         path: landmarks.jsonl
+  - config_name: prices
+    data_files:
+      - split: train
+        path: prices.jsonl
+  - config_name: guided_tour
+    data_files:
+      - split: train
+        path: guided_tour.jsonl
+  - config_name: image_manifest
+    data_files:
+      - split: train
+        path: image_manifest.jsonl
 ---
 
 # 962 Leek Road (formerly Trent Terrace), Stoke-on-Trent, ST1 6AT — Structured Historical Dataset
@@ -107,9 +119,12 @@ A verified, citation-backed local history and historical GIS dataset tracing **9
 | --- | ---: | --- |
 | \`terrace_ledger.jsonl\` | ${counts.terraceLedger} | Complete 41-bay architectural & numbering ledger (21 southern bays 938/938a–978, central passage, 20 northern bays 980–1018) with pre-1950s Trent Terrace numbering bridge status. |
 | \`timeline.jsonl\` | ${counts.timeline} | Chronological history from Domesday (\`1066/1086\`) through turnpike, railway, colliery, WWI Gas Depot, WWII bomb damage, and modern HMLR records (\`2026\`). |
-| \`residents.jsonl\` | ${counts.residents} | Verified pre-1950s Trent Terrace resident attestations (\`1911–1946\`) from primary census, Gazette, CWGC, and Ceramic Society sources (excluding the Norton Green \`ST6 8PE\` homonym). |
+| \`residents.jsonl\` | ${counts.residents} | Verified pre-1950s Trent Terrace resident attestations (\`${residentSpan}\`) from primary census, Gazette, CWGC, and Ceramic Society sources (excluding the Norton Green \`ST6 8PE\` homonym). |
 | \`sources.jsonl\` | ${counts.sources} | Full provenance registry with \`sourceTier\` (\`primary\`, \`official\`, \`secondary\`), repository, archive reference, and deep links. |
 | \`landmarks.jsonl\` | ${counts.landmarks} | Geo-tagged Bucknall / Hanley corridor landmarks and archive photo coordinates (\`WGS84\` + OS Grid Reference) joined with non-binary manifest metadata. |
+| \`prices.jsonl\` | ${counts.prices} | Verified HM Land Registry Price Paid records and official GOV.UK EPC metrics for 962 Leek Road and neighbouring Trent Terrace comparables (\`scope\`: \`962_leek_road\` / \`terrace_comparable\`). |
+| \`guided_tour.jsonl\` | ${counts.guidedTour} | Curated 6-stop chronological Guided Era Tour waypoints with historic OS overlay presets and camera coordinates. |
+| \`image_manifest.jsonl\` | ${counts.imageManifest} | Non-binary provenance metadata (caption, alt text, creator, date, archive reference, licence, source URL) for all ${counts.imageManifest} verified archive plates. |
 
 ## Provenance & Verification
 
@@ -136,21 +151,52 @@ huggingface-cli upload Bd94/962-leek-road-history-archive dist/hf-dataset . --re
   title     = {962 Leek Road (formerly Trent Terrace), Stoke-on-Trent, ST1 6AT — Structured House History Archive},
   year      = {2026},
   url       = {https://github.com/bd94fd/962-leek-road-history},
-  note      = {Structured historical ledger, timeline, resident attestations, citations, and corridor GIS metadata (no image binaries)}
+  note      = {Structured historical ledger, timeline, resident attestations, citations, prices, guided tour, and corridor GIS metadata (no image binaries)}
 }
 \`\`\`
 `;
+}
+
+const EXCLUDED_HOMONYM_REGEX = /ST6\s*8PE|Norton\s+Green|Ball\s+Lane/i;
+
+function isVerifiedResidentRecord(rec) {
+  if (
+    rec?.recordType !== 'resident_attestation' ||
+    rec?.transcriptionStatus !== 'verified' ||
+    rec?.evidenceConfidence !== 'verified' ||
+    !rec?.resident ||
+    !rec?.historicAddress
+  ) {
+    return false;
+  }
+  const combined = `${rec.historicAddress.addressAsRecorded ?? ''} ${rec.historicAddress.postcode ?? ''} ${rec.transcriptionText ?? ''} ${rec.resident.biography ?? ''}`;
+  return !EXCLUDED_HOMONYM_REGEX.test(combined);
+}
+
+function computeResidentSpan(residentRows) {
+  const years = [];
+  for (const row of residentRows) {
+    const start = String(row.earliest_attested ?? '').match(/^(\d{4})\b/)?.[1];
+    const end = String(row.latest_attested ?? '').match(/^(\d{4})\b/)?.[1];
+    if (start) years.push(Number(start));
+    if (end) years.push(Number(end));
+  }
+  if (years.length === 0) return 'unattested';
+  const minYear = Math.min(...years);
+  const maxYear = Math.max(...years);
+  return minYear === maxYear ? `${minYear}` : `${minYear}–${maxYear}`;
 }
 
 export async function exportHfDataset({ outDir = DEFAULT_OUT_DIR } = {}) {
   const resolvedOutDir = path.resolve(outDir);
   fs.mkdirSync(resolvedOutDir, { recursive: true });
 
-  const [terraceMod, timelineMod, sourcesMod, mapMod] = await Promise.all([
+  const [terraceMod, timelineMod, sourcesMod, mapMod, pricesMod] = await Promise.all([
     importTsModule(path.join(ROOT, 'src', 'data', 'terraceLedger.ts')),
     importTsModule(path.join(ROOT, 'src', 'data', 'timelineData.ts')),
     importTsModule(path.join(ROOT, 'src', 'data', 'sources.ts')),
     importTsModule(path.join(ROOT, 'src', 'data', 'mapData.ts')),
+    importTsModule(path.join(ROOT, 'src', 'data', 'pricesData.ts')),
   ]);
 
   const archivalRecords = JSON.parse(
@@ -191,9 +237,10 @@ export async function exportHfDataset({ outDir = DEFAULT_OUT_DIR } = {}) {
     source_ids: ev.sourceIds,
   }));
 
-  // 3. Residents split (from archivalRecords.json transcriptions)
+  // 3. Residents split (verified attestations only, matching deriveResidents())
   const residentRows = (archivalRecords.transcriptions ?? [])
-    .filter((rec) => rec.recordType === 'resident_attestation')
+    .filter(isVerifiedResidentRecord)
+    .sort((a, b) => (a.historicAddress?.numericOrder ?? 0) - (b.historicAddress?.numericOrder ?? 0))
     .map((rec) => ({
       id: rec.id,
       transcription_status: rec.transcriptionStatus,
@@ -202,7 +249,9 @@ export async function exportHfDataset({ outDir = DEFAULT_OUT_DIR } = {}) {
       numeric_order: rec.historicAddress?.numericOrder ?? null,
       address_as_recorded: rec.historicAddress?.addressAsRecorded ?? null,
       name: rec.resident?.name ?? null,
-      dates: rec.resident?.dates ?? null,
+      dates: rec.resident?.attestedDateDisplay ?? null,
+      earliest_attested: rec.resident?.earliestAttested ?? null,
+      latest_attested: rec.resident?.latestAttested ?? null,
       trade_or_role: rec.resident?.tradeOrRole ?? null,
       biography: rec.resident?.biography ?? null,
       transcription_text: rec.transcriptionText ?? null,
@@ -245,6 +294,7 @@ export async function exportHfDataset({ outDir = DEFAULT_OUT_DIR } = {}) {
             category: meta.category,
             source: meta.source,
             date: meta.date,
+            creator: meta.creator,
             license: meta.license,
             archive_ref: meta.archiveRef ?? null,
             source_url: meta.sourceUrl ?? null,
@@ -253,11 +303,85 @@ export async function exportHfDataset({ outDir = DEFAULT_OUT_DIR } = {}) {
     };
   });
 
+  // 6. Prices split (962 Leek Road history + neighbouring terrace comparables)
+  const priceRows = [
+    ...(pricesMod.SOLD_PRICES_962 ?? []).map((sale) => ({
+      scope: '962_leek_road',
+      house_no: '962',
+      date: sale.date,
+      price_display: sale.price,
+      price_gbp: sale.numeric,
+      type: sale.type,
+      tenure: sale.tenure,
+      epc_rating: null,
+      epc_status: null,
+      epc_valid_until: null,
+      floor_area: null,
+      notes: sale.notes ?? null,
+      source_ids: sale.sourceIds ?? [],
+    })),
+    ...(pricesMod.TERRACE_SALES ?? []).map((row) => ({
+      scope: 'terrace_comparable',
+      house_no: row.houseNo,
+      date: row.latest,
+      earliest_sale: row.earliest,
+      price_display: row.latest,
+      price_gbp: null,
+      type: 'Terraced',
+      tenure: null,
+      epc_rating: row.epc,
+      epc_status: row.epcStatus,
+      epc_valid_until: row.epcValidUntil ?? null,
+      floor_area: row.area,
+      notes: row.notes ?? null,
+      source_ids: row.sourceIds ?? [],
+    })),
+  ];
+
+  // 7. Guided Era Tour split
+  const guidedTourRows = (mapMod.GUIDED_TOUR_STOPS ?? []).map((stop) => ({
+    step_number: stop.stepNumber,
+    id: stop.id,
+    era: stop.era,
+    title: stop.title,
+    short_title: stop.shortTitle,
+    landmark_id: stop.landmarkId,
+    zoom: stop.zoom,
+    base_layer_id: stop.baseLayerId,
+    historic_layer_id: stop.historicLayerId,
+    historic_opacity: stop.historicOpacity,
+    active_wms_ids: stop.activeWmsIds ?? [],
+    show_terrace_outline: Boolean(stop.showTerraceOutline),
+    narrative: stop.narrative,
+    layer_note: stop.layerNote,
+    image_files: stop.imageFiles ?? [],
+    source_ids: stop.sourceIds ?? [],
+  }));
+
+  // 8. Image Manifest metadata split (non-binary)
+  const imageManifestRows = imageManifest.map((entry) => ({
+    file_id: entry.file,
+    caption: entry.caption,
+    alt: entry.alt,
+    category: entry.category,
+    source: entry.source,
+    source_id: entry.sourceId ?? null,
+    archive_ref: entry.archiveRef ?? null,
+    date: entry.date,
+    creator: entry.creator,
+    license: entry.license,
+    license_url: entry.licenseUrl ?? null,
+    source_url: entry.sourceUrl ?? null,
+  }));
+
   writeJsonl(path.join(resolvedOutDir, 'terrace_ledger.jsonl'), terraceRows);
   writeJsonl(path.join(resolvedOutDir, 'timeline.jsonl'), timelineRows);
   writeJsonl(path.join(resolvedOutDir, 'residents.jsonl'), residentRows);
   writeJsonl(path.join(resolvedOutDir, 'sources.jsonl'), sourceRows);
   writeJsonl(path.join(resolvedOutDir, 'landmarks.jsonl'), landmarkRows);
+  writeJsonl(path.join(resolvedOutDir, 'prices.jsonl'), priceRows);
+  writeJsonl(path.join(resolvedOutDir, 'guided_tour.jsonl'), guidedTourRows);
+  writeJsonl(path.join(resolvedOutDir, 'image_manifest.jsonl'), imageManifestRows);
 
   const counts = {
     terraceLedger: terraceRows.length,
@@ -265,16 +389,20 @@ export async function exportHfDataset({ outDir = DEFAULT_OUT_DIR } = {}) {
     residents: residentRows.length,
     sources: sourceRows.length,
     landmarks: landmarkRows.length,
+    prices: priceRows.length,
+    guidedTour: guidedTourRows.length,
+    imageManifest: imageManifestRows.length,
   };
+  const residentSpan = computeResidentSpan(residentRows);
 
   const exportedAt = new Date().toISOString();
   fs.writeFileSync(
     path.join(resolvedOutDir, 'README.md'),
-    buildDatasetCard({ counts, exportedAt }),
+    buildDatasetCard({ counts, residentSpan, exportedAt }),
     'utf8'
   );
 
-  return { outDir: resolvedOutDir, counts, exportedAt };
+  return { outDir: resolvedOutDir, counts, residentSpan, exportedAt };
 }
 
 function parseCliArgs(argv) {
@@ -296,7 +424,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === __filename) {
       .then(({ outDir, counts }) => {
         console.log(`Hugging Face dataset export complete -> ${outDir}`);
         console.log(
-          `  Splits: terrace_ledger (${counts.terraceLedger}), timeline (${counts.timeline}), residents (${counts.residents}), sources (${counts.sources}), landmarks (${counts.landmarks})`
+          `  Splits: terrace_ledger (${counts.terraceLedger}), timeline (${counts.timeline}), residents (${counts.residents}), sources (${counts.sources}), landmarks (${counts.landmarks}), prices (${counts.prices}), guided_tour (${counts.guidedTour}), image_manifest (${counts.imageManifest})`
         );
         console.log('  Dataset Card: README.md (private image binaries excluded)');
       })

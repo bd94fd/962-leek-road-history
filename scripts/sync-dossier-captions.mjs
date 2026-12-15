@@ -13,6 +13,36 @@ export function escapeMarkdownAlt(caption) {
   return String(caption).replace(/\[/g, '\\[').replace(/\]/g, '\\]');
 }
 
+export function extractSection4dSlideFiles(dossierContent) {
+  const markerEnd = dossierContent.indexOf('<!-- sync:section-4d-credits:end -->');
+  const searchArea = markerEnd !== -1 ? dossierContent.slice(markerEnd) : dossierContent;
+  const carouselMatch = searchArea.match(/````carousel\r?\n([\s\S]*?)````/);
+  if (!carouselMatch) return [];
+  const files = [];
+  const imgRegex = /!\[(?:\\.|[^\]])*\]\(\.\.\/public\/images\/([^)\s]+)\)/g;
+  let match;
+  while ((match = imgRegex.exec(carouselMatch[1])) !== null) {
+    files.push(match[1]);
+  }
+  return files;
+}
+
+export function formatSection4dCreditLine(entry, index) {
+  const caption = String(entry.caption ?? '').trim();
+  const creator = String(entry.creator ?? '').trim();
+  const license = String(entry.license ?? '').trim();
+  const sourceUrl = String(entry.sourceUrl ?? '').trim();
+  const licenseUrl = typeof entry.licenseUrl === 'string' ? entry.licenseUrl.trim() : '';
+
+  const linkLabel = sourceUrl.includes('commons.wikimedia.org') ? 'Wikimedia Commons' : entry.source;
+  let links = `[${linkLabel}](${sourceUrl})`;
+  if (licenseUrl && license !== 'CC BY-SA 2.0' && license !== 'Public domain') {
+    const licenseLinkLabel = license === 'No restrictions' ? 'Flickr Commons usage' : license;
+    links += ` | [${licenseLinkLabel}](${licenseUrl})`;
+  }
+  return `${index + 1}. **${caption}** — ${creator}, ${license} (${links}).`;
+}
+
 export function syncDossierCaptions({
   manifestPath = DEFAULT_MANIFEST_PATH,
   dossierPath = DEFAULT_DOSSIER_PATH,
@@ -23,9 +53,12 @@ export function syncDossierCaptions({
   }
 
   const captionByFile = new Map();
+  const entryByFile = new Map();
   for (const entry of manifest) {
     if (entry && typeof entry.file === 'string' && typeof entry.caption === 'string') {
-      captionByFile.set(entry.file.trim(), escapeMarkdownAlt(entry.caption.trim()));
+      const file = entry.file.trim();
+      captionByFile.set(file, escapeMarkdownAlt(entry.caption.trim()));
+      entryByFile.set(file, entry);
     }
   }
 
@@ -34,7 +67,7 @@ export function syncDossierCaptions({
   let updatedCount = 0;
   const missingFiles = [];
 
-  const updated = original.replace(
+  let updated = original.replace(
     /!\[((?:\\.|[^\]])*)\]\((\.\.\/public\/images\/([^)\s]+))\)/g,
     (fullMatch, currentAlt, targetPath, filename) => {
       totalEmbeds += 1;
@@ -57,16 +90,48 @@ export function syncDossierCaptions({
     );
   }
 
+  // Sync <!-- sync:image-count:start -->...<!-- sync:image-count:end -->
+  let countSynced = false;
+  updated = updated.replace(
+    /<!-- sync:image-count:start -->[\s\S]*?<!-- sync:image-count:end -->/,
+    (fullMatch) => {
+      const replacement = `<!-- sync:image-count:start -->**${manifest.length} verified images total**<!-- sync:image-count:end -->`;
+      if (fullMatch !== replacement) countSynced = true;
+      return replacement;
+    }
+  );
+
+  // Sync <!-- sync:section-4d-credits:start -->...<!-- sync:section-4d-credits:end -->
+  let creditsSynced = 0;
+  const slideFiles = extractSection4dSlideFiles(updated);
+  if (slideFiles.length > 0) {
+    const creditLines = slideFiles.map((file, idx) => {
+      const entry = entryByFile.get(file);
+      if (!entry) {
+        throw new Error(`Section 4D slide "${file}" is missing from imageManifest.json`);
+      }
+      return formatSection4dCreditLine(entry, idx);
+    });
+    const replacementBlock = `<!-- sync:section-4d-credits:start -->\n${creditLines.join('\n')}\n<!-- sync:section-4d-credits:end -->`;
+    updated = updated.replace(
+      /<!-- sync:section-4d-credits:start -->[\s\S]*?<!-- sync:section-4d-credits:end -->/,
+      (fullMatch) => {
+        if (fullMatch !== replacementBlock) creditsSynced = creditLines.length;
+        return replacementBlock;
+      }
+    );
+  }
+
   if (updated !== original) {
     fs.writeFileSync(dossierPath, updated, 'utf8');
   }
 
-  return { totalEmbeds, updatedCount };
+  return { totalEmbeds, updatedCount, countSynced, creditsSynced };
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === __filename) {
-  const { totalEmbeds, updatedCount } = syncDossierCaptions();
+  const { totalEmbeds, updatedCount, countSynced, creditsSynced } = syncDossierCaptions();
   console.log(
-    `Dossier caption sync complete: ${updatedCount} updated across ${totalEmbeds} local image embed(s) in docs/962_leek_road_dossier.md.`
+    `Dossier caption sync complete: ${updatedCount} caption(s) updated across ${totalEmbeds} local image embed(s), image-count ${countSynced ? 'updated' : 'unchanged'}, Section 4D credits ${creditsSynced ? `regenerated (${creditsSynced})` : 'unchanged'} in docs/962_leek_road_dossier.md.`
   );
 }

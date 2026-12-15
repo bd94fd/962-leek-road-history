@@ -54,9 +54,9 @@ jobs:
         if: steps.cf-check.outputs.configured == 'true'
         run: npm ci
 
-      - name: Build application
+      - name: Verify & build application
         if: steps.cf-check.outputs.configured == 'true'
-        run: npm run build
+        run: npm run verify
 
       - name: Deploy to Cloudflare Pages
         if: steps.cf-check.outputs.configured == 'true'

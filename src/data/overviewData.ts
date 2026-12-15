@@ -23,7 +23,9 @@ export const HERO_GALLERY_ITEM: GalleryItem = {
   category: 'Architecture & 962',
   source: 'OnTheMarket property listing (964 Leek Road)',
   archiveRef: 'OnTheMarket 12615548 (facade)',
+  sourceId: 'property_964_listing',
   date: '2022–2023',
+  creator: 'OnTheMarket (964 Leek Road listing)',
   license: 'Private archive copy (property-listing photograph, attributed)',
   sourceUrl: 'https://www.onthemarket.com/details/12615548/',
   variant: heroVariant as ImageVariant,
@@ -67,7 +69,7 @@ export const AUDIT_CORRECTIONS: AuditCorrection[] = [
     premise: '900s even numbering was active in the 1930s (1939 Register under 962 Leek Road)',
     verdict: 'Disproven',
     reality:
-      'Stoke-on-Trent street-renaming tables prove Trent Terrace, Abbey Terrace, Abbey Road and Winton Terrace were absorbed into Leek Road and renumbered (R) in the early 1950s. Eight confirmed 1911–1946 residents carried low mixed odd/even numbers spanning Nos. 16–81.',
+      'Stoke-on-Trent street-renaming tables prove Trent Terrace, Abbey Terrace, Abbey Road and Winton Terrace were absorbed into Leek Road and renumbered (R) in the early 1950s. Eight confirmed 1911–1960 residents carried low mixed odd/even numbers spanning Nos. 16–81.',
     sourceIds: ['thepotteries_renaming', 'ia_john_bull_1913', 'london_gazette_1923_dutton', 'stoke_archives_renumbering'],
   },
   {

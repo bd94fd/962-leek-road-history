@@ -13,18 +13,18 @@ const OVERVIEW_STUB_BY_FILE: Record<string, OverviewEvidenceStub> = {
     file: 'ia_1913_john_bull_16_trent_terrace.png',
     caption:
       'John Bull, 19 Jul 1913 (p. 107) — W. Callear, 16, Trent-terr., Hanley (earliest exact-date Hanley attestation)',
-    archiveRef: 'John Bull Vol. 15 #372 p. 107',
+    archiveRef: 'John Bull Vol. 15, #372 (19 Jul 1913), p. 107',
   },
   'ia_1914_john_bull_41_trent_terrace.png': {
     file: 'ia_1914_john_bull_41_trent_terrace.png',
     caption: 'John Bull, 7 Nov 1914 — Sam Brereton, 41 Trent Terrace, Abbey Rd., Hanley',
-    archiveRef: 'John Bull Vol. 17 #440',
+    archiveRef: 'John Bull Vol. 17, #440 (7 Nov 1914)',
   },
   'ia_1925_ceramic_society_38_trent_terrace.png': {
     file: 'ia_1925_ceramic_society_38_trent_terrace.png',
     caption:
       'Transactions of the Ceramic Society Vol. 24 (1925, p. xii) — H. F. Cooper, 38 Trent Terrace',
-    archiveRef: 'Trans. Ceramic Soc. Vol. 24 p. xii',
+    archiveRef: 'Trans. Ceramic Soc. Vol. 24 (1925), p. xii',
   },
   'michelin_1938_mayor_timmis.png': {
     file: 'michelin_1938_mayor_timmis.png',

@@ -173,18 +173,55 @@ export function validateArchivalDataset(dataset, schema, definedSourceIds) {
         }
       }
 
-      // Guardrail: no uncited legacy spans in verified resident records
-      if (
-        record?.recordType === 'resident_attestation' &&
-        record?.evidenceConfidence === 'verified' &&
-        record?.resident
-      ) {
-        for (const field of ['attestedDateDisplay', 'earliestAttested', 'latestAttested', 'biography']) {
-          if (
-            typeof record.resident[field] === 'string' &&
-            UNCITED_LEGACY_SPAN_REGEX.test(record.resident[field])
-          ) {
-            errors.push(`${loc}.resident.${field}: contains uncited legacy date span`);
+      // Guardrail: no uncited legacy spans in verified resident records & ID year-suffix parity
+      if (record?.recordType === 'resident_attestation' && record?.resident) {
+        if (record?.evidenceConfidence === 'verified') {
+          for (const field of ['attestedDateDisplay', 'earliestAttested', 'latestAttested', 'biography']) {
+            if (
+              typeof record.resident[field] === 'string' &&
+              UNCITED_LEGACY_SPAN_REGEX.test(record.resident[field])
+            ) {
+              errors.push(`${loc}.resident.${field}: contains uncited legacy date span`);
+            }
+          }
+        }
+
+        if (typeof record.id === 'string') {
+          const earliestYear =
+            typeof record.resident.earliestAttested === 'string'
+              ? record.resident.earliestAttested.match(/^(\d{4})\b/)?.[1]
+              : undefined;
+          const latestYear =
+            typeof record.resident.latestAttested === 'string'
+              ? record.resident.latestAttested.match(/^(\d{4})\b/)?.[1]
+              : undefined;
+          const suffixRangeMatch = record.id.match(/-(\d{4})-(\d{4})$/);
+          const suffixSingleMatch = !suffixRangeMatch ? record.id.match(/-(\d{4})$/) : null;
+
+          if (suffixRangeMatch) {
+            const [, idStart, idEnd] = suffixRangeMatch;
+            if (earliestYear && idStart !== earliestYear) {
+              errors.push(
+                `${loc}: resident id year-suffix start (${idStart}) does not match earliestAttested year (${earliestYear})`
+              );
+            }
+            if (latestYear && idEnd !== latestYear) {
+              errors.push(
+                `${loc}: resident id year-suffix end (${idEnd}) does not match latestAttested year (${latestYear})`
+              );
+            }
+          } else if (suffixSingleMatch) {
+            const [, idYear] = suffixSingleMatch;
+            if (earliestYear && idYear !== earliestYear) {
+              errors.push(
+                `${loc}: resident id year-suffix (${idYear}) does not match earliestAttested year (${earliestYear})`
+              );
+            }
+            if (latestYear && idYear !== latestYear) {
+              errors.push(
+                `${loc}: resident id year-suffix (${idYear}) does not match latestAttested year (${latestYear})`
+              );
+            }
           }
         }
       }

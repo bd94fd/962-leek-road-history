@@ -264,6 +264,7 @@ export const TERRACE_SALES: TerraceSale[] = [
     area: '75 m²',
     epc: 'C (72)',
     epcStatus: 'active',
+    epcValidUntil: '8 Nov 2033',
     earliest: '27 May 2005 (£70,000)',
     latest: '18 Mar 2016 (£61,000)',
     notes: '2 HMLR sales logged; EPC 2135-3842-1197-2816-1511',

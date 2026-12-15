@@ -34,6 +34,7 @@
 - **Interactive Terrace Diagram:** Visual 21 + 20 bay strip (`938/938a + 940–978`, central passage, `980–1018`) highlighting No. 962 and neighbouring comparables.
 - **Chronological Timeline:** Vertical editorial rail from Domesday (`1066`) to `2026` with era badges and primary-source citations.
 - **Archive Image Gallery + Lightbox:** Filterable grid across all 90 verified images (`Architecture & 962`, `Historic Photographs`, `Maps & Aerials`, `Archive Records`, `Geology & Mining`) with full-resolution lightbox inspection.
+- **Interactive Historic Map & Guided Era Tour:** Leaflet corridor map plotting 40 map landmarks (6 core landmarks and 34 geo-tagged archive pins), NLS historic OS overlays with time-travel opacity slider, BGS 1:50,000 geology WMS layers, and a 6-stop Guided Era Tour.
 - **Action Checklist:** Interactive local-storage checklist tracking the decisive offline steps (TNA `IR 58` / `IR 132/6/128`, Stoke City Archives, £7 HMLR Title Register).
 
 ## 6. Do's & Don'ts for Stitch / Stitch Loop
