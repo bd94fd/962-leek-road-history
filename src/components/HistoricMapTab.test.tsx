@@ -200,7 +200,24 @@ describe('HistoricMapTab component', () => {
     expect(
       screen.getByRole('heading', { level: 2, name: /Interactive Historic Map & Subsurface Corridor/i })
     ).toBeTruthy();
-    expect(screen.getByTestId('historic-map-canvas')).toBeTruthy();
+    const mapCanvas = screen.getByTestId('historic-map-canvas');
+    expect(mapCanvas.getAttribute('role')).toBe('region');
+    expect(mapCanvas.getAttribute('aria-label')).toContain('Interactive corridor map canvas');
+
+    // Interactive controls use border-control-border (>= 3:1 contrast) rather than border-[#DFD8CC]
+    const recenterBtn = screen.getByRole('button', { name: 'Center on 962' });
+    expect(recenterBtn.className).toContain('border-control-border');
+    expect(recenterBtn.className).not.toContain('border-[#DFD8CC]');
+
+    // Inspector hero button uses visible "Inspect Plate" label without aria-label override
+    const initialInspector = screen.getByRole('complementary', {
+      name: 'Selected map landmark details',
+    });
+    const heroPlateBtn = within(initialInspector).getByRole('button', {
+      name: /^Inspect Plate\s*:/i,
+    });
+    expect(heroPlateBtn.hasAttribute('aria-label')).toBe(false);
+    expect(heroPlateBtn.querySelector('img')?.getAttribute('alt')).toBe('');
 
     // Base layer toggle switches from OSM to Esri World Imagery
     const aerialBtn = screen.getByRole('button', { name: 'Aerial Satellite' });

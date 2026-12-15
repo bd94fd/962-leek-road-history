@@ -191,8 +191,12 @@ describe('Guided Era Tour interaction in HistoricMapTab', () => {
     expect(screen.getByRole('button', { name: /Trent Terrace Footprint/i }).getAttribute('aria-pressed')).toBe('true');
     expect(within(inspector).getByRole('heading', { level: 3, name: /962 Leek Road \/ Trent Terrace/i })).toBeTruthy();
 
-    // Clicking an era plate thumbnail opens Lightbox
-    const firstPlateBtn = within(tourRegion).getAllByRole('button', { name: /Inspect era plate:/i })[0];
+    // Clicking an era plate thumbnail opens Lightbox (accessible name starts with visible archiveRef/date, no aria-label override)
+    const firstPlateBtn = within(tourRegion).getByRole('button', {
+      name: /OnTheMarket 12615548 \(facade\)/i,
+    });
+    expect(firstPlateBtn.hasAttribute('aria-label')).toBe(false);
+    expect(firstPlateBtn.querySelector('img')?.getAttribute('alt')).toBe('');
     await user.click(firstPlateBtn);
     expect(onSelectImage).toHaveBeenCalledTimes(1);
     expect(onSelectImage.mock.calls[0][0].file).toBe('facade_966_964_962_leek_road.png');

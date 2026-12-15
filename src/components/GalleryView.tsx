@@ -1,7 +1,8 @@
-import { memo, startTransition, useMemo, useState } from 'react';
+import { memo, startTransition, useId, useMemo, useState } from 'react';
 import { Search, X } from 'lucide-react';
 import { GALLERY_ITEMS } from '../data/galleryData';
 import type { GalleryCategory, GalleryItem } from '../data/types';
+import { PlateTriggerButton } from './PlateTriggerButton';
 import { ResponsivePicture } from './ResponsivePicture';
 
 const GALLERY_CATEGORIES: ('All' | GalleryCategory)[] = [
@@ -26,6 +27,7 @@ const GalleryView = memo(function GalleryView({
   onCategoryChange,
   onSelectImage,
 }: GalleryViewProps) {
+  const galleryId = useId();
   const [internalCategory, setInternalCategory] = useState<'All' | GalleryCategory>('All');
   const galleryCategory = category ?? internalCategory;
 
@@ -151,29 +153,29 @@ const GalleryView = memo(function GalleryView({
         </div>
       ) : (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 items-start">
-          {filteredGallery.map((item) => {
+          {filteredGallery.map((item, idx) => {
             const isDocument = item.variant?.profile === 'document-lossless';
+            const captionId = `${galleryId}-caption-${idx}`;
             return (
               <figure
                 key={item.file}
-                className="gallery-card bg-white rounded-xl border border-[#8C8377] overflow-hidden group hover:border-[#9E3B2E] transition-colors"
+                className="gallery-card relative bg-white rounded-xl border border-[#8C8377] overflow-hidden group hover:border-[#9E3B2E] transition-colors"
               >
-                <button
-                  type="button"
+                <PlateTriggerButton
                   onClick={() => onSelectImage(item, filteredGallery)}
-                  aria-label={`Inspect archival plate: ${item.caption}`}
-                  className="w-full text-left block cursor-pointer focus-visible:outline-offset-[-2px]"
+                  ariaLabelledBy={captionId}
+                  className="w-full text-left block cursor-pointer focus-visible:outline-offset-[-2px] after:absolute after:inset-0 after:content-['']"
                 >
-                  <div
+                  <span
                     className={
                       isDocument
                         ? 'bg-[#EFEAE0]/70 p-2 flex items-center justify-center'
-                        : 'bg-[#EFEAE0] overflow-hidden'
+                        : 'block bg-[#EFEAE0] overflow-hidden'
                     }
                   >
                     <ResponsivePicture
                       file={item.file}
-                      alt={item.alt}
+                      alt=""
                       variant={item.variant}
                       mode="responsive"
                       sizes={GALLERY_CARD_SIZES}
@@ -184,17 +186,20 @@ const GalleryView = memo(function GalleryView({
                       pictureClassName="block w-full"
                       className="w-full h-auto object-contain group-hover:scale-[1.01] transition-transform duration-200"
                     />
-                  </div>
-                  <figcaption className="p-3.5 space-y-1.5 border-t border-[#DFD8CC]/80">
-                    <span className="inline-block text-xs font-mono-ref uppercase tracking-wider px-2 py-0.5 rounded bg-[#EFEAE0] text-[#2B3A4A]">
-                      {item.category}
-                    </span>
-                    <p className="text-sm text-[#1E1C1A] leading-snug">{item.caption}</p>
-                    <p className="text-xs font-mono-ref text-[#57524C]">
-                      {item.source} · {item.date}
-                    </p>
-                  </figcaption>
-                </button>
+                  </span>
+                </PlateTriggerButton>
+                <figcaption
+                  id={captionId}
+                  className="p-3.5 space-y-1.5 border-t border-[#DFD8CC]/80"
+                >
+                  <span className="inline-block text-xs font-mono-ref uppercase tracking-wider px-2 py-0.5 rounded bg-[#EFEAE0] text-[#2B3A4A]">
+                    {item.category}
+                  </span>
+                  <p className="text-sm text-[#1E1C1A] leading-snug">{item.caption}</p>
+                  <p className="text-xs font-mono-ref text-[#57524C]">
+                    {item.source} · {item.date}
+                  </p>
+                </figcaption>
               </figure>
             );
           })}

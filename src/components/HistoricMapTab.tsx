@@ -39,6 +39,7 @@ import { GALLERY_ITEMS } from '../data/galleryData';
 import { SOURCES } from '../data/sources';
 import type { GalleryItem } from '../data/types';
 import { CitationList, PrintModeContext } from './CitationList';
+import { PlateTriggerButton } from './PlateTriggerButton';
 import { ResponsivePicture } from './ResponsivePicture';
 
 interface HistoricMapTabProps {
@@ -438,7 +439,7 @@ export default function HistoricMapTab({ onSelectImage, onJumpToGallery }: Histo
   return (
     <div className="space-y-6">
       {/* Header & Time-Travel Controls */}
-      <section className="bg-white rounded-xl border border-[#DFD8CC] p-5 sm:p-6 space-y-5 shadow-xs">
+      <section className="bg-white rounded-xl border border-surface-divider p-5 sm:p-6 space-y-5 shadow-xs">
         <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
           <div>
             <div className="flex items-center gap-2 text-xs font-mono-ref uppercase tracking-wider text-[#9E3B2E]">
@@ -476,7 +477,7 @@ export default function HistoricMapTab({ onSelectImage, onJumpToGallery }: Histo
             <button
               type="button"
               onClick={handleRecenter}
-              className="inline-flex items-center gap-1.5 px-3 py-2 min-h-[40px] rounded-lg bg-[#F7F4EE] text-[#2B3A4A] border border-[#DFD8CC] hover:bg-[#EFEAE0] text-xs font-semibold cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3 py-2 min-h-[40px] rounded-lg bg-[#F7F4EE] text-[#2B3A4A] border border-control-border hover:bg-[#EFEAE0] text-xs font-semibold cursor-pointer"
             >
               <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
               <span>Center on 962</span>
@@ -495,7 +496,7 @@ export default function HistoricMapTab({ onSelectImage, onJumpToGallery }: Histo
         </div>
 
         {/* Control Deck: Base Map, Historic OS Edition, and Time-Travel Slider */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 pt-3 border-t border-[#DFD8CC]">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 pt-3 border-t border-surface-divider">
           {/* Base Map Toggle */}
           <div className="lg:col-span-3 space-y-1.5">
             <span className="block text-xs font-mono-ref uppercase tracking-wider text-[#57524C]">
@@ -513,7 +514,7 @@ export default function HistoricMapTab({ onSelectImage, onJumpToGallery }: Histo
                     className={`flex-1 px-2.5 py-2 rounded-lg text-xs font-semibold border transition-colors cursor-pointer ${
                       active
                         ? 'bg-[#2B3A4A] text-white border-[#2B3A4A]'
-                        : 'bg-[#F7F4EE] text-[#57524C] border-[#DFD8CC] hover:bg-[#EFEAE0]'
+                        : 'bg-[#F7F4EE] text-[#57524C] border-control-border hover:bg-[#EFEAE0]'
                     }`}
                   >
                     {layer.shortLabel}
@@ -535,7 +536,7 @@ export default function HistoricMapTab({ onSelectImage, onJumpToGallery }: Histo
               id="historic-os-select"
               value={historicLayerId}
               onChange={(e) => setHistoricLayerId(e.target.value as HistoricOverlayLayer['id'])}
-              className="w-full px-3 py-2 rounded-lg text-xs font-semibold bg-[#F7F4EE] text-[#1E1C1A] border border-[#DFD8CC] focus:border-[#2B3A4A]"
+              className="w-full px-3 py-2 rounded-lg text-xs font-semibold bg-[#F7F4EE] text-[#1E1C1A] border border-control-border focus:border-[#2B3A4A]"
             >
               {HISTORIC_OVERLAYS.map((layer) => (
                 <option key={layer.id} value={layer.id}>
@@ -568,7 +569,7 @@ export default function HistoricMapTab({ onSelectImage, onJumpToGallery }: Histo
                     className={`px-2 py-0.5 rounded text-[11px] font-mono-ref border cursor-pointer transition-colors ${
                       historicOpacity === preset.value
                         ? 'bg-[#9E3B2E] text-white border-[#9E3B2E]'
-                        : 'bg-[#F7F4EE] text-[#57524C] border-[#DFD8CC] hover:bg-[#EFEAE0]'
+                        : 'bg-[#F7F4EE] text-[#57524C] border-control-border hover:bg-[#EFEAE0]'
                     }`}
                   >
                     {preset.label}
@@ -591,7 +592,7 @@ export default function HistoricMapTab({ onSelectImage, onJumpToGallery }: Histo
         </div>
 
         {/* Underground Colliery & BGS Geology Layer Toggles */}
-        <div className="pt-3 border-t border-[#DFD8CC] space-y-2">
+        <div className="pt-3 border-t border-surface-divider space-y-2">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-1.5 text-xs font-mono-ref uppercase tracking-wider text-[#2B3A4A]">
               <Pickaxe className="w-3.5 h-3.5" aria-hidden="true" />
@@ -631,7 +632,7 @@ export default function HistoricMapTab({ onSelectImage, onJumpToGallery }: Histo
                   className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium border transition-colors cursor-pointer ${
                     enabled
                       ? 'bg-[#2B3A4A] text-white border-[#2B3A4A]'
-                      : 'bg-[#F7F4EE] text-[#1E1C1A] border-[#DFD8CC] hover:bg-[#EFEAE0]'
+                      : 'bg-[#F7F4EE] text-[#1E1C1A] border-control-border hover:bg-[#EFEAE0]'
                   }`}
                 >
                   <span
@@ -651,7 +652,7 @@ export default function HistoricMapTab({ onSelectImage, onJumpToGallery }: Histo
               className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium border transition-colors cursor-pointer ${
                 showTerraceOutline
                   ? 'bg-[#9E3B2E] text-white border-[#9E3B2E]'
-                  : 'bg-[#F7F4EE] text-[#1E1C1A] border-[#DFD8CC] hover:bg-[#EFEAE0]'
+                  : 'bg-[#F7F4EE] text-[#1E1C1A] border-control-border hover:bg-[#EFEAE0]'
               }`}
             >
               <Layers className="w-3.5 h-3.5" aria-hidden="true" />
@@ -661,7 +662,7 @@ export default function HistoricMapTab({ onSelectImage, onJumpToGallery }: Histo
         </div>
 
         {/* Pin Category Filters */}
-        <div className="flex flex-wrap items-center gap-2 pt-3 border-t border-[#DFD8CC]">
+        <div className="flex flex-wrap items-center gap-2 pt-3 border-t border-surface-divider">
           <span className="text-xs font-mono-ref uppercase tracking-wider text-[#57524C] mr-1">
             Map Pins:
           </span>
@@ -682,7 +683,7 @@ export default function HistoricMapTab({ onSelectImage, onJumpToGallery }: Histo
                 className={`px-3 py-1 rounded-full text-xs font-medium border transition-colors cursor-pointer ${
                   active
                     ? 'bg-[#9E3B2E] text-white border-[#9E3B2E]'
-                    : 'bg-[#F7F4EE] text-[#57524C] border-[#DFD8CC] hover:bg-[#EFEAE0]'
+                    : 'bg-[#F7F4EE] text-[#57524C] border-control-border hover:bg-[#EFEAE0]'
                 }`}
               >
                 {filter} ({count})
@@ -751,7 +752,7 @@ export default function HistoricMapTab({ onSelectImage, onJumpToGallery }: Histo
                 type="button"
                 onClick={() => applyTourStop(tourStepIndex - 1)}
                 disabled={tourStepIndex === 0}
-                className="inline-flex items-center gap-1 px-3 py-2 min-h-[38px] rounded-lg bg-white text-[#1E1C1A] border border-[#DFD8CC] hover:bg-[#EFEAE0] disabled:opacity-45 disabled:cursor-not-allowed text-xs font-semibold cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2B3A4A]"
+                className="inline-flex items-center gap-1 px-3 py-2 min-h-[38px] rounded-lg bg-white text-[#1E1C1A] border border-control-border hover:bg-[#EFEAE0] disabled:opacity-45 disabled:cursor-not-allowed text-xs font-semibold cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2B3A4A]"
               >
                 <ChevronLeft className="w-3.5 h-3.5" aria-hidden="true" />
                 <span>Previous</span>
@@ -769,7 +770,7 @@ export default function HistoricMapTab({ onSelectImage, onJumpToGallery }: Histo
                 type="button"
                 onClick={handleExitTour}
                 aria-label="Exit Guided Era Tour"
-                className="inline-flex items-center justify-center p-2 min-h-[38px] min-w-[38px] rounded-lg bg-white text-[#2B3A4A] border border-[#DFD8CC] hover:bg-[#EFEAE0] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2B3A4A]"
+                className="inline-flex items-center justify-center p-2 min-h-[38px] min-w-[38px] rounded-lg bg-white text-[#2B3A4A] border border-control-border hover:bg-[#EFEAE0] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2B3A4A]"
               >
                 <X className="w-4 h-4" aria-hidden="true" />
               </button>
@@ -789,7 +790,7 @@ export default function HistoricMapTab({ onSelectImage, onJumpToGallery }: Histo
                   className={`px-3 py-1.5 rounded-full text-xs font-semibold border transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2B3A4A] ${
                     isCurrent
                       ? 'bg-[#9E3B2E] text-white border-[#9E3B2E]'
-                      : 'bg-white text-[#1E1C1A] border-[#DFD8CC] hover:bg-[#EFEAE0]'
+                      : 'bg-white text-[#1E1C1A] border-control-border hover:bg-[#EFEAE0]'
                   }`}
                 >
                   <span className="font-mono-ref mr-1">{stop.stepNumber}.</span>
@@ -812,34 +813,33 @@ export default function HistoricMapTab({ onSelectImage, onJumpToGallery }: Histo
               </span>
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
                 {activeTourGalleryItems.map((item) => (
-                  <button
+                  <PlateTriggerButton
                     key={item.file}
-                    type="button"
                     onClick={() => onSelectImage(item, activeTourGalleryItems)}
-                    aria-label={`Inspect era plate: ${item.caption}`}
-                    className="group text-left bg-white rounded-lg border border-[#DFD8CC] overflow-hidden hover:border-[#9E3B2E] transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2B3A4A]"
+                    srOnlyText={`, ${item.caption}`}
+                    className="group text-left bg-white rounded-lg border border-control-border overflow-hidden hover:border-[#9E3B2E] transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2B3A4A]"
                   >
-                    <div className="h-24 bg-[#2B3A4A] overflow-hidden">
+                    <span className="block h-24 bg-[#2B3A4A] overflow-hidden">
                       <ResponsivePicture
                         file={item.file}
-                        alt={item.alt}
+                        alt=""
                         variant={item.variant}
                         mode="responsive"
                         sizes="(min-width: 640px) 220px, 45vw"
                         loading="eager"
                         className="w-full h-full object-cover group-hover:scale-105 transition-transform"
                       />
-                    </div>
-                    <p className="p-2 text-[11px] font-medium text-[#1E1C1A] leading-snug">
+                    </span>
+                    <span className="block p-2 text-[11px] font-medium text-[#1E1C1A] leading-snug">
                       {item.archiveRef || item.date}
-                    </p>
-                  </button>
+                    </span>
+                  </PlateTriggerButton>
                 ))}
               </div>
             </div>
           )}
 
-          <div className="pt-2 border-t border-[#DFD8CC]">
+          <div className="pt-2 border-t border-surface-divider">
             <CitationList sourceIds={activeTourStop.sourceIds} sources={SOURCES} compact />
           </div>
         </section>
@@ -849,16 +849,18 @@ export default function HistoricMapTab({ onSelectImage, onJumpToGallery }: Histo
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         <section
           aria-label="Interactive corridor map"
-          className="lg:col-span-8 bg-white rounded-xl border border-[#DFD8CC] overflow-hidden shadow-xs"
+          className="lg:col-span-8 bg-white rounded-xl border border-surface-divider overflow-hidden shadow-xs"
         >
           <div
             ref={mapContainerRef}
             data-testid="historic-map-canvas"
+            role="region"
+            aria-label="Interactive corridor map canvas centred on 962 Leek Road"
             className="w-full h-[460px] sm:h-[520px] lg:h-[580px] bg-[#EFEAE0] relative z-10"
           />
 
           {/* Legend & Attribution Strip */}
-          <div className="px-4 py-3 bg-[#F7F4EE] border-t border-[#DFD8CC] flex flex-wrap items-center justify-between gap-2 text-xs text-[#57524C]">
+          <div className="px-4 py-3 bg-[#F7F4EE] border-t border-surface-divider flex flex-wrap items-center justify-between gap-2 text-xs text-[#57524C]">
             <div className="flex flex-wrap items-center gap-3">
               <span className="inline-flex items-center gap-1.5">
                 <span className="w-2.5 h-2.5 rounded-full bg-[#9E3B2E]" aria-hidden="true" />
@@ -886,18 +888,17 @@ export default function HistoricMapTab({ onSelectImage, onJumpToGallery }: Histo
         {/* Rich Selected-Landmark Inspector Panel */}
         <aside
           aria-label="Selected map landmark details"
-          className="lg:col-span-4 bg-white rounded-xl border border-[#DFD8CC] overflow-hidden shadow-xs"
+          className="lg:col-span-4 bg-white rounded-xl border border-surface-divider overflow-hidden shadow-xs"
         >
           {selectedGalleryItem && (
-            <button
-              type="button"
+            <PlateTriggerButton
               onClick={() => onSelectImage(selectedGalleryItem, GALLERY_ITEMS)}
-              aria-label={`Open full resolution image: ${selectedGalleryItem.caption}`}
+              srOnlyText={`: ${selectedGalleryItem.caption}`}
               className="block w-full bg-[#2B3A4A] relative group cursor-pointer focus-visible:outline-[#F7F4EE] focus-visible:outline-offset-[-3px]"
             >
               <ResponsivePicture
                 file={selectedGalleryItem.file}
-                alt={selectedGalleryItem.alt}
+                alt=""
                 variant={selectedGalleryItem.variant}
                 mode="responsive"
                 sizes="(min-width: 1024px) 380px, 100vw"
@@ -908,7 +909,7 @@ export default function HistoricMapTab({ onSelectImage, onJumpToGallery }: Histo
                 <Eye className="w-3.5 h-3.5" aria-hidden="true" />
                 <span>Inspect Plate</span>
               </span>
-            </button>
+            </PlateTriggerButton>
           )}
 
           <div className="p-5 space-y-4">
@@ -944,7 +945,7 @@ export default function HistoricMapTab({ onSelectImage, onJumpToGallery }: Histo
                 <button
                   type="button"
                   onClick={onJumpToGallery}
-                  className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-[#F7F4EE] text-[#2B3A4A] border border-[#DFD8CC] hover:bg-[#EFEAE0] text-xs font-semibold cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-[#F7F4EE] text-[#2B3A4A] border border-control-border hover:bg-[#EFEAE0] text-xs font-semibold cursor-pointer"
                 >
                   <span>Browse Full Gallery</span>
                 </button>
@@ -952,7 +953,7 @@ export default function HistoricMapTab({ onSelectImage, onJumpToGallery }: Histo
             </div>
 
             {secondaryGalleryItems.length > 0 && (
-              <div className="space-y-1.5 pt-2 border-t border-[#DFD8CC]">
+              <div className="space-y-1.5 pt-2 border-t border-surface-divider">
                 <span className="block text-xs font-mono-ref uppercase tracking-wider text-[#57524C]">
                   Linked Archival Plates ({secondaryGalleryItems.length})
                 </span>
@@ -962,7 +963,7 @@ export default function HistoricMapTab({ onSelectImage, onJumpToGallery }: Histo
                       key={item.file}
                       type="button"
                       onClick={() => onSelectImage(item, GALLERY_ITEMS)}
-                      className="text-left text-xs px-2.5 py-1 rounded bg-[#F7F4EE] text-[#2B3A4A] border border-[#DFD8CC] hover:border-[#9E3B2E] hover:text-[#9E3B2E] cursor-pointer"
+                      className="text-left text-xs px-2.5 py-1 rounded bg-[#F7F4EE] text-[#2B3A4A] border border-control-border hover:border-[#9E3B2E] hover:text-[#9E3B2E] cursor-pointer"
                     >
                       {item.file.replace(/\.(png|jpg)$/i, '').replace(/_/g, ' ')}
                     </button>
@@ -972,7 +973,7 @@ export default function HistoricMapTab({ onSelectImage, onJumpToGallery }: Histo
             )}
 
             {/* Open Street-Level & Historic Map Deep Links */}
-            <div className="space-y-2 pt-3 border-t border-[#DFD8CC]">
+            <div className="space-y-2 pt-3 border-t border-surface-divider">
               <div className="flex items-center gap-1.5 text-xs font-mono-ref uppercase tracking-wider text-[#57524C]">
                 <Compass className="w-3.5 h-3.5" aria-hidden="true" />
                 <span>Free Open Street-Level &amp; Map Views</span>
@@ -982,7 +983,7 @@ export default function HistoricMapTab({ onSelectImage, onJumpToGallery }: Histo
                   href={buildPanoramaxUrl(selectedLandmark.lat, selectedLandmark.lon)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-between px-2.5 py-2 rounded-lg bg-[#F7F4EE] border border-[#DFD8CC] text-[#2B3A4A] hover:border-[#2B3A4A] font-medium"
+                  className="inline-flex items-center justify-between px-2.5 py-2 rounded-lg bg-[#F7F4EE] border border-control-border text-[#2B3A4A] hover:border-[#2B3A4A] font-medium"
                 >
                   <span>Panoramax</span>
                   <ExternalLink className="w-3 h-3 shrink-0" aria-hidden="true" />
@@ -992,7 +993,7 @@ export default function HistoricMapTab({ onSelectImage, onJumpToGallery }: Histo
                   href={buildMapillaryUrl(selectedLandmark.lat, selectedLandmark.lon)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-between px-2.5 py-2 rounded-lg bg-[#F7F4EE] border border-[#DFD8CC] text-[#2B3A4A] hover:border-[#2B3A4A] font-medium"
+                  className="inline-flex items-center justify-between px-2.5 py-2 rounded-lg bg-[#F7F4EE] border border-control-border text-[#2B3A4A] hover:border-[#2B3A4A] font-medium"
                 >
                   <span>Mapillary</span>
                   <ExternalLink className="w-3 h-3 shrink-0" aria-hidden="true" />
@@ -1002,7 +1003,7 @@ export default function HistoricMapTab({ onSelectImage, onJumpToGallery }: Histo
                   href={buildGeographUrl(selectedLandmark.gridSquare)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-between px-2.5 py-2 rounded-lg bg-[#F7F4EE] border border-[#DFD8CC] text-[#2B3A4A] hover:border-[#2B3A4A] font-medium"
+                  className="inline-flex items-center justify-between px-2.5 py-2 rounded-lg bg-[#F7F4EE] border border-control-border text-[#2B3A4A] hover:border-[#2B3A4A] font-medium"
                 >
                   <span>Geograph {selectedLandmark.gridSquare}</span>
                   <ExternalLink className="w-3 h-3 shrink-0" aria-hidden="true" />
@@ -1012,7 +1013,7 @@ export default function HistoricMapTab({ onSelectImage, onJumpToGallery }: Histo
                   href={buildNlsSideBySideUrl(selectedLandmark.lat, selectedLandmark.lon)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-between px-2.5 py-2 rounded-lg bg-[#F7F4EE] border border-[#DFD8CC] text-[#2B3A4A] hover:border-[#2B3A4A] font-medium"
+                  className="inline-flex items-center justify-between px-2.5 py-2 rounded-lg bg-[#F7F4EE] border border-control-border text-[#2B3A4A] hover:border-[#2B3A4A] font-medium"
                 >
                   <span>NLS Side-by-Side</span>
                   <ExternalLink className="w-3 h-3 shrink-0" aria-hidden="true" />
@@ -1022,7 +1023,7 @@ export default function HistoricMapTab({ onSelectImage, onJumpToGallery }: Histo
             </div>
 
             {/* Verified Archival Citations */}
-            <div className="pt-3 border-t border-[#DFD8CC]">
+            <div className="pt-3 border-t border-surface-divider">
               <CitationList sourceIds={selectedLandmark.sourceIds} sources={SOURCES} compact />
             </div>
           </div>
@@ -1030,7 +1031,7 @@ export default function HistoricMapTab({ onSelectImage, onJumpToGallery }: Histo
       </div>
 
       {/* Accessible Keyboard-Navigable Landmark & Corridor Photo Directory */}
-      <section className="bg-white rounded-xl border border-[#DFD8CC] p-5 sm:p-6 space-y-4">
+      <section className="bg-white rounded-xl border border-surface-divider p-5 sm:p-6 space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
           <div>
             <h3 className="text-lg font-bold text-[#1E1C1A]">
@@ -1055,7 +1056,7 @@ export default function HistoricMapTab({ onSelectImage, onJumpToGallery }: Histo
                   className={`w-full text-left p-3.5 rounded-lg border transition-colors cursor-pointer space-y-1 ${
                     active
                       ? 'bg-[#EFEAE0] border-[#9E3B2E] ring-1 ring-[#9E3B2E]'
-                      : 'bg-[#F7F4EE] border-[#DFD8CC] hover:bg-[#EFEAE0]/70'
+                      : 'bg-[#F7F4EE] border-control-border hover:bg-[#EFEAE0]/70'
                   }`}
                 >
                   <div className="flex items-center justify-between gap-2">

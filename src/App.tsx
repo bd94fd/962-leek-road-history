@@ -106,6 +106,7 @@ export default function App() {
   } | null>(null);
   const [isPrinting, setIsPrinting] = useState(false);
 
+  const stickyNavRef = useRef<HTMLDivElement | null>(null);
   const navRef = useRef<HTMLElement | null>(null);
   const tabRefs = useRef<Partial<Record<TabId, HTMLButtonElement | null>>>({});
   const deepLinkRequestRef = useRef(0);
@@ -182,6 +183,34 @@ export default function App() {
     return () => {
       window.removeEventListener('beforeprint', handleBeforePrint);
       window.removeEventListener('afterprint', handleAfterPrint);
+    };
+  }, []);
+
+  // Sync CSS custom property --sticky-nav-height with sticky navigation bar height (WCAG 2.4.11)
+  useEffect(() => {
+    const navWrapper = stickyNavRef.current;
+    if (!navWrapper || typeof document === 'undefined') return;
+
+    const syncStickyNavHeight = () => {
+      const measured = Math.ceil(navWrapper.getBoundingClientRect().height);
+      if (measured > 0) {
+        document.documentElement.style.setProperty('--sticky-nav-height', `${measured}px`);
+      }
+    };
+
+    syncStickyNavHeight();
+
+    let observer: ResizeObserver | null = null;
+    if (typeof ResizeObserver !== 'undefined') {
+      observer = new ResizeObserver(syncStickyNavHeight);
+      observer.observe(navWrapper);
+    }
+    window.addEventListener('resize', syncStickyNavHeight);
+
+    return () => {
+      observer?.disconnect();
+      window.removeEventListener('resize', syncStickyNavHeight);
+      document.documentElement.style.removeProperty('--sticky-nav-height');
     };
   }, []);
 
@@ -387,9 +416,9 @@ export default function App() {
               >
                 <dt className="text-xs uppercase tracking-wider text-[#57524C]">{f.label}</dt>
                 <dd className="text-sm font-semibold text-[#1E1C1A]">{f.value}</dd>
-                <div>
+                <dd>
                   <CitationList sourceIds={f.sourceIds} compact />
-                </div>
+                </dd>
               </div>
             ))}
           </dl>
@@ -544,7 +573,10 @@ export default function App() {
       </header>
 
       {/* Compact Sticky Navigation Bar */}
-      <div className="print-hidden sticky top-0 z-30 border-b border-[#DFD8CC] bg-white/95 backdrop-blur-md">
+      <div
+        ref={stickyNavRef}
+        className="print-hidden sticky top-0 z-30 border-b border-surface-divider bg-white/95 backdrop-blur-md"
+      >
         <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 relative">
           <nav
             ref={navRef}
@@ -576,7 +608,7 @@ export default function App() {
                     className={`inline-flex items-center gap-1.5 shrink-0 min-h-[44px] px-3.5 py-2 rounded-full text-sm font-medium whitespace-nowrap transition-colors cursor-pointer ${
                       active
                         ? 'bg-[#9E3B2E] text-white shadow-xs'
-                        : 'bg-[#F7F4EE]/85 text-[#57524C] border border-[#8C8377]/70 hover:bg-[#EFEAE0] hover:text-[#1E1C1A]'
+                        : 'bg-[#F7F4EE]/85 text-[#57524C] border border-control-border hover:bg-[#EFEAE0] hover:text-[#1E1C1A]'
                     }`}
                   >
                     <Icon className="w-4 h-4 shrink-0" aria-hidden="true" />
