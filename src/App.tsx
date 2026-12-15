@@ -60,7 +60,11 @@ export default function App() {
   const [doneIds, setDoneIds] = useState<string[]>(() => {
     try {
       const saved = localStorage.getItem('leek962-checklist');
-      return saved ? JSON.parse(saved) : [];
+      if (!saved) return [];
+      const parsed: unknown = JSON.parse(saved);
+      return Array.isArray(parsed)
+        ? parsed.filter((id): id is string => typeof id === 'string')
+        : [];
     } catch {
       return [];
     }
