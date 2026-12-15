@@ -31,16 +31,23 @@ export default function ChecklistTab() {
     }
   }, [doneIds]);
 
+  const isItemCompleted = (itemId: string) => {
+    const item = CHECKLIST.find((entry) => entry.id === itemId);
+    return item?.repositoryStatus === 'verified' || doneIds.includes(itemId);
+  };
+
   const toggleChecklist = (id: string) => {
+    const item = CHECKLIST.find((entry) => entry.id === id);
+    if (item?.repositoryStatus === 'verified') return;
     setDoneIds((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]));
   };
 
-  const completedCount = doneIds.filter((id) => CHECKLIST.some((item) => item.id === id)).length;
+  const completedCount = CHECKLIST.filter((item) => isItemCompleted(item.id)).length;
   const remainingCount = CHECKLIST.length - completedCount;
 
   const filteredItems = useMemo(() => {
     return CHECKLIST.filter((item) => {
-      const checked = doneIds.includes(item.id);
+      const checked = item.repositoryStatus === 'verified' || doneIds.includes(item.id);
       if (statusFilter === 'completed') return checked;
       if (statusFilter === 'remaining') return !checked;
       return true;
@@ -116,7 +123,8 @@ export default function ChecklistTab() {
       ) : (
         <div className="space-y-3">
           {filteredItems.map((item) => {
-            const checked = doneIds.includes(item.id);
+            const isRepoVerified = item.repositoryStatus === 'verified';
+            const checked = isRepoVerified || doneIds.includes(item.id);
             return (
               <div
                 key={item.id}

@@ -131,28 +131,40 @@ if (!fs.existsSync(OVERVIEW_DATA_PATH)) {
   }
 }
 
-if (!fs.existsSync(CHECKLIST_DATA_PATH)) {
-  addError('Missing src/data/checklistData.ts');
+const ARCHIVAL_RECORDS_PATH = path.join(ROOT, 'src', 'data', 'archivalRecords.json');
+if (!fs.existsSync(ARCHIVAL_RECORDS_PATH)) {
+  addError('Missing src/data/archivalRecords.json');
 } else {
-  const content = fs.readFileSync(CHECKLIST_DATA_PATH, 'utf8');
-
-  const checklistMatch = content.match(/export const CHECKLIST:\s*ChecklistItem\[\]\s*=\s*\[([\s\S]*?)\];/);
-  if (!checklistMatch) {
-    addError('src/data/checklistData.ts: could not locate CHECKLIST array');
-  } else {
-    const checklistBlock = checklistMatch[1];
-    const refPropRegex = /\breference\s*:\s*(['"`])((?:\\.|(?!\1).)*)\1/g;
-    let match;
-    while ((match = refPropRegex.exec(checklistBlock)) !== null) {
+  try {
+    const dataset = JSON.parse(fs.readFileSync(ARCHIVAL_RECORDS_PATH, 'utf8'));
+    const archives = Array.isArray(dataset.archives) ? dataset.archives : [];
+    archives.forEach((item, idx) => {
       checklistRefCount += 1;
-      const refValue = match[2].trim();
+      const refValue = String(item?.archiveReference ?? '').trim();
       if (!refValue) {
-        addError(`src/data/checklistData.ts (CHECKLIST[${checklistRefCount - 1}]): empty reference string`);
+        addError(`src/data/archivalRecords.json (archives[${idx}]): empty archiveReference string`);
       }
-    }
+      if (item?.sourceUrl) {
+        validateExternalUrl(item.sourceUrl, `src/data/archivalRecords.json (archives[${idx}].sourceUrl)`);
+      }
+    });
     if (checklistRefCount === 0) {
-      addError('src/data/checklistData.ts: CHECKLIST array contains no reference entries');
+      addError('src/data/archivalRecords.json: archives array contains no reference entries');
     }
+    const transcriptions = Array.isArray(dataset.transcriptions) ? dataset.transcriptions : [];
+    transcriptions.forEach((rec, idx) => {
+      if (rec?.sourceUrl) {
+        validateExternalUrl(rec.sourceUrl, `src/data/archivalRecords.json (transcriptions[${idx}].sourceUrl)`);
+      }
+    });
+    const followUps = Array.isArray(dataset.followUpTasks) ? dataset.followUpTasks : [];
+    followUps.forEach((task, idx) => {
+      if (task?.sourceUrl) {
+        validateExternalUrl(task.sourceUrl, `src/data/archivalRecords.json (followUpTasks[${idx}].sourceUrl)`);
+      }
+    });
+  } catch (err) {
+    addError(`Failed to parse src/data/archivalRecords.json: ${err.message}`);
   }
 }
 
