@@ -8,11 +8,18 @@ const __dirname = path.dirname(__filename);
 const ROOT = path.resolve(__dirname, '..');
 
 const PUBLIC_IMAGES_DIR = path.join(ROOT, 'public', 'images');
+const OPTIMIZED_IMAGES_DIR = path.join(PUBLIC_IMAGES_DIR, 'optimized');
 const MANIFEST_PATH = path.join(ROOT, 'src', 'data', 'imageManifest.json');
+const VARIANTS_PATH = path.join(ROOT, 'src', 'data', 'imageVariants.json');
+const HERO_VARIANT_PATH = path.join(ROOT, 'src', 'data', 'heroVariant.json');
+const OVERVIEW_DATA_PATH = path.join(ROOT, 'src', 'data', 'overviewData.ts');
+const INDEX_HTML_PATH = path.join(ROOT, 'index.html');
 const APP_PATH = path.join(ROOT, 'src', 'App.tsx');
 const DOSSIER_PATH = path.join(ROOT, 'docs', '962_leek_road_dossier.md');
+const HERO_FILE = 'facade_966_964_962_leek_road.png';
 
 const ALLOWED_EXTENSIONS = new Set(['.png', '.jpg']);
+const VALID_PROFILES = new Set(['photo', 'document-lossless']);
 const VALID_CATEGORIES = new Set([
   'Architecture & 962',
   'Historic Photographs',
@@ -44,7 +51,7 @@ function validateOptionalHttpsUrl(value, fieldName, context) {
   }
 }
 
-// 1. Validate public/images/ directory + duplicate SHA-256 detection
+// 1. Validate public/images/ directory + duplicate SHA-256 detection (allowing public/images/optimized/)
 if (!fs.existsSync(PUBLIC_IMAGES_DIR)) {
   addError(`Missing directory: ${path.relative(ROOT, PUBLIC_IMAGES_DIR)}`);
 }
@@ -55,6 +62,9 @@ if (fs.existsSync(PUBLIC_IMAGES_DIR)) {
   const entries = fs.readdirSync(PUBLIC_IMAGES_DIR, { withFileTypes: true });
   for (const entry of entries) {
     const relPath = path.join('public', 'images', entry.name);
+    if (entry.isDirectory() && entry.name === 'optimized') {
+      continue;
+    }
     if (!entry.isFile()) {
       addError(`Unexpected non-file entry in public/images/: ${relPath}`);
       continue;
@@ -152,6 +162,130 @@ for (const file of diskFiles) {
   }
 }
 
+// 2b. Validate public/images/optimized/ and src/data/imageVariants.json parity
+const optimizedDiskFiles = new Set();
+if (!fs.existsSync(OPTIMIZED_IMAGES_DIR)) {
+  addError('Missing directory: public/images/optimized (run npm run optimize:images)');
+} else {
+  for (const entry of fs.readdirSync(OPTIMIZED_IMAGES_DIR, { withFileTypes: true })) {
+    const relPath = path.join('public', 'images', 'optimized', entry.name);
+    if (!entry.isFile()) {
+      addError(`Unexpected non-file entry in public/images/optimized/: ${relPath}`);
+      continue;
+    }
+    if (path.extname(entry.name).toLowerCase() !== '.webp') {
+      addError(`Unexpected non-WebP file in public/images/optimized/: ${relPath}`);
+      continue;
+    }
+    const stat = fs.statSync(path.join(OPTIMIZED_IMAGES_DIR, entry.name));
+    if (stat.size === 0) {
+      addError(`Empty WebP derivative (0 bytes): ${relPath}`);
+    }
+    optimizedDiskFiles.add(entry.name);
+  }
+}
+
+let variantsMap = null;
+const referencedOptimizedFiles = new Set();
+try {
+  variantsMap = JSON.parse(fs.readFileSync(VARIANTS_PATH, 'utf8'));
+  if (!variantsMap || typeof variantsMap !== 'object' || Array.isArray(variantsMap)) {
+    addError('src/data/imageVariants.json must be a JSON object keyed by filename');
+    variantsMap = null;
+  }
+} catch (err) {
+  addError(`Failed to read/parse src/data/imageVariants.json: ${err.message}`);
+}
+
+if (variantsMap) {
+  for (const file of manifestFiles) {
+    const variant = variantsMap[file];
+    if (!variant || typeof variant !== 'object') {
+      addError(`src/data/imageVariants.json: missing variant entry for "${file}"`);
+      continue;
+    }
+    if (!Number.isInteger(variant.width) || variant.width <= 0) {
+      addError(`src/data/imageVariants.json["${file}"]: invalid width "${variant.width}"`);
+    }
+    if (!Number.isInteger(variant.height) || variant.height <= 0) {
+      addError(`src/data/imageVariants.json["${file}"]: invalid height "${variant.height}"`);
+    }
+    if (!VALID_PROFILES.has(variant.profile)) {
+      addError(`src/data/imageVariants.json["${file}"]: invalid profile "${variant.profile}"`);
+    }
+
+    const checkDerivativePath = (fieldName, required) => {
+      const value = variant[fieldName];
+      if (value === undefined) {
+        if (required) {
+          addError(`src/data/imageVariants.json["${file}"]: missing required "${fieldName}" path`);
+        }
+        return;
+      }
+      if (typeof value !== 'string' || !value.startsWith('/images/optimized/') || !value.endsWith('.webp')) {
+        addError(`src/data/imageVariants.json["${file}"].${fieldName}: invalid optimized WebP path "${value}"`);
+        return;
+      }
+      const basename = value.slice('/images/optimized/'.length);
+      if (!basename || basename.includes('/')) {
+        addError(`src/data/imageVariants.json["${file}"].${fieldName}: invalid filename "${value}"`);
+        return;
+      }
+      referencedOptimizedFiles.add(basename);
+      if (!optimizedDiskFiles.has(basename)) {
+        addError(`src/data/imageVariants.json["${file}"].${fieldName}: missing file public/images/optimized/${basename}`);
+      }
+    };
+
+    checkDerivativePath('full', true);
+    checkDerivativePath('w480', false);
+    checkDerivativePath('w800', false);
+  }
+
+  for (const key of Object.keys(variantsMap)) {
+    if (!manifestFiles.has(key)) {
+      addError(`src/data/imageVariants.json: stale key "${key}" not present in src/data/imageManifest.json`);
+    }
+  }
+
+  for (const webpFile of optimizedDiskFiles) {
+    if (!referencedOptimizedFiles.has(webpFile)) {
+      addError(`Orphaned WebP derivative public/images/optimized/${webpFile} is not referenced in src/data/imageVariants.json`);
+    }
+  }
+
+  // Validate heroVariant.json and index.html hero preload match imageVariants.json
+  try {
+    const heroVariant = JSON.parse(fs.readFileSync(HERO_VARIANT_PATH, 'utf8'));
+    if (JSON.stringify(heroVariant) !== JSON.stringify(variantsMap[HERO_FILE])) {
+      addError(`src/data/heroVariant.json is out of sync with src/data/imageVariants.json["${HERO_FILE}"]`);
+    }
+    if (fs.existsSync(INDEX_HTML_PATH)) {
+      const html = fs.readFileSync(INDEX_HTML_PATH, 'utf8');
+      for (const expectedPath of [heroVariant.w480, heroVariant.w800, heroVariant.full].filter(Boolean)) {
+        if (!html.includes(expectedPath)) {
+          addError(`index.html: hero WebP preload is missing "${expectedPath}"`);
+        }
+      }
+    }
+  } catch (err) {
+    addError(`Failed to validate src/data/heroVariant.json: ${err.message}`);
+  }
+}
+
+// Validate GALLERY_COUNT matches manifest length
+if (fs.existsSync(OVERVIEW_DATA_PATH)) {
+  const overviewContent = fs.readFileSync(OVERVIEW_DATA_PATH, 'utf8');
+  const countMatch = overviewContent.match(/export const GALLERY_COUNT\s*=\s*(\d+)\s*;/);
+  if (!countMatch) {
+    addError('src/data/overviewData.ts: missing GALLERY_COUNT export');
+  } else if (Number(countMatch[1]) !== manifestFiles.size) {
+    addError(
+      `src/data/overviewData.ts: GALLERY_COUNT (${countMatch[1]}) does not match imageManifest.json count (${manifestFiles.size})`
+    );
+  }
+}
+
 // 3. Validate docs/962_leek_road_dossier.md image references
 const dossierFiles = new Set();
 if (!fs.existsSync(DOSSIER_PATH)) {
@@ -196,13 +330,18 @@ if (!fs.existsSync(DOSSIER_PATH)) {
   }
 }
 
-// 4. Validate src/App.tsx static image references
+// 4. Validate static image references in src/App.tsx and src/data/overviewData.ts
 const appReferencedFiles = new Set();
-if (!fs.existsSync(APP_PATH)) {
-  addError(`Missing application file: src/App.tsx`);
-} else {
-  const appContent = fs.readFileSync(APP_PATH, 'utf8');
-  const lines = appContent.split(/\r?\n/);
+for (const [label, filePath] of [
+  ['src/App.tsx', APP_PATH],
+  ['src/data/overviewData.ts', OVERVIEW_DATA_PATH],
+]) {
+  if (!fs.existsSync(filePath)) {
+    addError(`Missing application file: ${label}`);
+    continue;
+  }
+  const content = fs.readFileSync(filePath, 'utf8');
+  const lines = content.split(/\r?\n/);
   const staticImgPathRegex = /['"`]\/images\/([^'"`${}]+)['"`]/g;
   const filePropRegex = /\bfile\s*:\s*['"]([^'"]+\.(?:png|jpg))['"]/gi;
 
@@ -211,29 +350,30 @@ if (!fs.existsSync(APP_PATH)) {
     let match;
     while ((match = staticImgPathRegex.exec(line)) !== null) {
       const filename = match[1].trim();
+      if (filename.startsWith('optimized/')) continue;
       appReferencedFiles.add(filename);
       if (!diskFiles.has(filename)) {
-        addError(`src/App.tsx:${lineNum}: referenced "/images/${filename}" does not exist in public/images/`);
+        addError(`${label}:${lineNum}: referenced "/images/${filename}" does not exist in public/images/`);
       }
       if (!manifestFiles.has(filename)) {
-        addError(`src/App.tsx:${lineNum}: referenced "/images/${filename}" is missing from src/data/imageManifest.json`);
+        addError(`${label}:${lineNum}: referenced "/images/${filename}" is missing from src/data/imageManifest.json`);
       }
     }
     while ((match = filePropRegex.exec(line)) !== null) {
       const filename = match[1].trim();
       appReferencedFiles.add(filename);
       if (!diskFiles.has(filename)) {
-        addError(`src/App.tsx:${lineNum}: referenced file "${filename}" does not exist in public/images/`);
+        addError(`${label}:${lineNum}: referenced file "${filename}" does not exist in public/images/`);
       }
       if (!manifestFiles.has(filename)) {
-        addError(`src/App.tsx:${lineNum}: referenced file "${filename}" is missing from src/data/imageManifest.json`);
+        addError(`${label}:${lineNum}: referenced file "${filename}" is missing from src/data/imageManifest.json`);
       }
     }
   });
+}
 
-  if (appReferencedFiles.size === 0) {
-    addError(`src/App.tsx: expected at least one static /images/ reference`);
-  }
+if (appReferencedFiles.size === 0) {
+  addError(`src/App.tsx / src/data/overviewData.ts: expected at least one static image reference`);
 }
 
 if (errors.length > 0) {
@@ -245,5 +385,5 @@ if (errors.length > 0) {
 }
 
 console.log(
-  `Asset verification passed: ${diskFiles.size} unique images (0 SHA-256 duplicates, ${seenArchiveRefs.size} unique archiveRefs) verified across public/images/, src/data/imageManifest.json, docs/962_leek_road_dossier.md, and src/App.tsx (${appReferencedFiles.size} static app reference(s)).`
+  `Asset verification passed: ${diskFiles.size} unique images (0 SHA-256 duplicates, ${seenArchiveRefs.size} unique archiveRefs) + ${optimizedDiskFiles.size} optimized WebP derivatives verified across public/images/, src/data/imageManifest.json, src/data/imageVariants.json, docs/962_leek_road_dossier.md, and app sources (${appReferencedFiles.size} static app reference(s)).`
 );
