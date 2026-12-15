@@ -19,5 +19,14 @@ An interactive house-history web application, 46-image archival gallery, and com
 ```bash
 npm install
 npm run dev
-npm run build
+npm run verify
 ```
+
+### Verification & Test Commands
+- `npm run verify` — Run the full CI verification gate locally (`lint`, `check:assets`, `check:links`, `test`, and `build`).
+- `npm run lint` — TypeScript typecheck (`tsc --noEmit`).
+- `npm run check:assets` — Verify parity across `public/images/`, `src/data/imageManifest.json`, `src/App.tsx`, and `docs/962_leek_road_dossier.md`.
+- `npm run check:links` — Offline validation of external HTTPS URLs, markdown links, and checklist references.
+- `npm run check:links:live` — Live HTTP probe of non-allowlisted external URLs (skips bot-blocked domains in `scripts/link-allowlist.json`).
+- `npm test` — Run the Vitest UI smoke test suite.
+- `npm run build` — Run TypeScript typecheck and Vite production build.

@@ -1,0 +1,312 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+const ROOT = path.resolve(__dirname, '..');
+
+const DOSSIER_PATH = path.join(ROOT, 'docs', '962_leek_road_dossier.md');
+const HISTORY_DATA_PATH = path.join(ROOT, 'src', 'data', 'historyData.ts');
+const APP_PATH = path.join(ROOT, 'src', 'App.tsx');
+const INDEX_HTML_PATH = path.join(ROOT, 'index.html');
+const ALLOWLIST_PATH = path.join(ROOT, 'scripts', 'link-allowlist.json');
+
+const LIVE_MODE = process.argv.includes('--live');
+const CONCURRENCY = 6;
+const REQUEST_TIMEOUT_MS = 10_000;
+
+const errors = [];
+const externalLinks = [];
+
+function addError(message) {
+  errors.push(message);
+}
+
+function validateExternalUrl(rawUrl, location) {
+  const trimmed = rawUrl.trim();
+  if (!trimmed) {
+    addError(`${location}: empty URL`);
+    return;
+  }
+  if (/\s/.test(trimmed)) {
+    addError(`${location}: URL contains whitespace: "${trimmed}"`);
+    return;
+  }
+  let parsed;
+  try {
+    parsed = new URL(trimmed);
+  } catch {
+    addError(`${location}: malformed URL "${trimmed}"`);
+    return;
+  }
+  if (parsed.protocol !== 'https:') {
+    addError(`${location}: external URL must use https: scheme (got "${parsed.protocol}"): ${trimmed}`);
+    return;
+  }
+  if (!parsed.hostname || !parsed.hostname.includes('.')) {
+    addError(`${location}: invalid hostname in URL "${trimmed}"`);
+    return;
+  }
+  externalLinks.push({ url: trimmed, hostname: parsed.hostname.toLowerCase(), location });
+}
+
+// 1. Parse docs/962_leek_road_dossier.md
+let dossierUrlCount = 0;
+if (!fs.existsSync(DOSSIER_PATH)) {
+  addError('Missing docs/962_leek_road_dossier.md');
+} else {
+  const content = fs.readFileSync(DOSSIER_PATH, 'utf8');
+  const lines = content.split(/\r?\n/);
+
+  lines.forEach((line, idx) => {
+    const lineNum = idx + 1;
+    const loc = `docs/962_leek_road_dossier.md:${lineNum}`;
+
+    // Match markdown links [text](dest), skipping image links ![alt](dest)
+    const mdLinkRegex = /(?<!!)\[([^\]]*)\]\(([^)]*)\)/g;
+    let match;
+    while ((match = mdLinkRegex.exec(line)) !== null) {
+      const label = match[1].trim();
+      const dest = match[2].trim();
+
+      if (!label) {
+        addError(`${loc}: markdown link has empty label for destination "${dest}"`);
+      }
+      if (!dest) {
+        addError(`${loc}: markdown link "[${label}]()" has empty destination`);
+        continue;
+      }
+
+      // Skip anchor or relative links
+      if (dest.startsWith('#') || dest.startsWith('./') || dest.startsWith('../') || dest.startsWith('/')) {
+        continue;
+      }
+
+      // Any markdown link destination that isn't relative/anchor must be a valid https URL
+      dossierUrlCount += 1;
+      validateExternalUrl(dest, loc);
+    }
+
+    // Also catch bare http:// or https:// URLs outside markdown links on the line
+    const withoutMdLinks = line.replace(/!?\[[^\]]*\]\([^)]*\)/g, '');
+    const bareUrlRegex = /\bhttps?:\/\/[^\s)>"'`]+/gi;
+    while ((match = bareUrlRegex.exec(withoutMdLinks)) !== null) {
+      dossierUrlCount += 1;
+      validateExternalUrl(match[0], loc);
+    }
+  });
+}
+
+// 2. Parse src/data/historyData.ts (VIDEOS and CHECKLIST)
+let videoUrlCount = 0;
+let checklistRefCount = 0;
+if (!fs.existsSync(HISTORY_DATA_PATH)) {
+  addError('Missing src/data/historyData.ts');
+} else {
+  const content = fs.readFileSync(HISTORY_DATA_PATH, 'utf8');
+
+  // Extract VIDEOS block
+  const videosMatch = content.match(/export const VIDEOS:\s*VideoLink\[\]\s*=\s*\[([\s\S]*?)\];/);
+  if (!videosMatch) {
+    addError('src/data/historyData.ts: could not locate VIDEOS array');
+  } else {
+    const videosBlock = videosMatch[1];
+    const urlPropRegex = /\burl\s*:\s*['"`]([^'"`]*)['"`]/g;
+    let match;
+    while ((match = urlPropRegex.exec(videosBlock)) !== null) {
+      videoUrlCount += 1;
+      validateExternalUrl(match[1], `src/data/historyData.ts (VIDEOS[${videoUrlCount - 1}])`);
+    }
+    if (videoUrlCount === 0) {
+      addError('src/data/historyData.ts: VIDEOS array contains no url entries');
+    }
+  }
+
+  // Extract CHECKLIST block and ensure every reference string is non-empty
+  const checklistMatch = content.match(/export const CHECKLIST:\s*ChecklistItem\[\]\s*=\s*\[([\s\S]*?)\];/);
+  if (!checklistMatch) {
+    addError('src/data/historyData.ts: could not locate CHECKLIST array');
+  } else {
+    const checklistBlock = checklistMatch[1];
+    const refPropRegex = /\breference\s*:\s*(['"`])((?:\\.|(?!\1).)*)\1/g;
+    let match;
+    while ((match = refPropRegex.exec(checklistBlock)) !== null) {
+      checklistRefCount += 1;
+      const refValue = match[2].trim();
+      if (!refValue) {
+        addError(`src/data/historyData.ts (CHECKLIST[${checklistRefCount - 1}]): empty reference string`);
+      }
+    }
+    if (checklistRefCount === 0) {
+      addError('src/data/historyData.ts: CHECKLIST array contains no reference entries');
+    }
+  }
+}
+
+// 3. Parse src/App.tsx for external links
+if (!fs.existsSync(APP_PATH)) {
+  addError('Missing src/App.tsx');
+} else {
+  const content = fs.readFileSync(APP_PATH, 'utf8');
+  const lines = content.split(/\r?\n/);
+  const literalUrlRegex = /\bhttps?:\/\/[^\s'"`<>)]+/gi;
+  lines.forEach((line, idx) => {
+    let match;
+    while ((match = literalUrlRegex.exec(line)) !== null) {
+      validateExternalUrl(match[0], `src/App.tsx:${idx + 1}`);
+    }
+  });
+}
+
+// 4. Parse index.html for external <link href="...">
+let indexHtmlUrlCount = 0;
+if (!fs.existsSync(INDEX_HTML_PATH)) {
+  addError('Missing index.html');
+} else {
+  const content = fs.readFileSync(INDEX_HTML_PATH, 'utf8');
+  const linkHrefRegex = /<link\b[^>]*\bhref\s*=\s*["']([^"']+)["'][^>]*>/gi;
+  let match;
+  while ((match = linkHrefRegex.exec(content)) !== null) {
+    const href = match[1].trim();
+    if (/^https?:\/\//i.test(href) || href.startsWith('//')) {
+      indexHtmlUrlCount += 1;
+      validateExternalUrl(href, 'index.html');
+    }
+  }
+  if (indexHtmlUrlCount === 0) {
+    addError('index.html: expected external font <link> URLs');
+  }
+}
+
+if (errors.length > 0) {
+  console.error(`Link verification failed with ${errors.length} error(s):`);
+  for (const err of errors) {
+    console.error(`  - ${err}`);
+  }
+  process.exit(1);
+}
+
+console.log(
+  `Offline link check passed: ${dossierUrlCount} dossier URL(s), ${videoUrlCount} VIDEOS URL(s), ${indexHtmlUrlCount} index.html URL(s), and ${checklistRefCount} CHECKLIST reference(s) verified.`
+);
+
+if (!LIVE_MODE) {
+  process.exit(0);
+}
+
+// Live mode: load allowlist and probe unique external HTTPS URLs
+let allowlistDomains = [];
+try {
+  const raw = fs.readFileSync(ALLOWLIST_PATH, 'utf8');
+  const parsed = JSON.parse(raw);
+  if (!parsed || !Array.isArray(parsed.domains)) {
+    throw new Error('Expected { "domains": [...] }');
+  }
+  allowlistDomains = parsed.domains.map((d) => ({
+    domain: String(d.domain).toLowerCase(),
+    reason: String(d.reason || 'Allowlisted'),
+  }));
+} catch (err) {
+  console.error(`Failed to load scripts/link-allowlist.json: ${err.message}`);
+  process.exit(1);
+}
+
+function findAllowlistMatch(hostname) {
+  return allowlistDomains.find(
+    (entry) => hostname === entry.domain || hostname.endsWith(`.${entry.domain}`)
+  );
+}
+
+const uniqueByUrl = new Map();
+for (const item of externalLinks) {
+  if (!uniqueByUrl.has(item.url)) {
+    uniqueByUrl.set(item.url, item);
+  }
+}
+
+const toCheck = [];
+const skipped = [];
+for (const item of uniqueByUrl.values()) {
+  const match = findAllowlistMatch(item.hostname);
+  if (match) {
+    skipped.push({ ...item, reason: match.reason });
+  } else {
+    toCheck.push(item);
+  }
+}
+
+async function probeUrl(url) {
+  const headers = {
+    'user-agent': '962-leek-road-history-link-checker/1.0 (+https://github.com/bd94fd/962-leek-road-history)',
+    accept: 'text/html,application/xhtml+xml,*/*;q=0.8',
+  };
+
+  try {
+    const headRes = await fetch(url, {
+      method: 'HEAD',
+      redirect: 'follow',
+      headers,
+      signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
+    });
+    if (headRes.ok) {
+      return { ok: true, status: headRes.status };
+    }
+    if (![403, 405, 501].includes(headRes.status)) {
+      // Fallback to GET for servers that reject HEAD with other 4xx/5xx
+      const getRes = await fetch(url, {
+        method: 'GET',
+        redirect: 'follow',
+        headers,
+        signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
+      });
+      return { ok: getRes.ok, status: getRes.status };
+    }
+  } catch {
+    // Fall through to GET
+  }
+
+  try {
+    const getRes = await fetch(url, {
+      method: 'GET',
+      redirect: 'follow',
+      headers,
+      signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
+    });
+    return { ok: getRes.ok, status: getRes.status };
+  } catch (err) {
+    return { ok: false, status: 0, error: err.message };
+  }
+}
+
+const passed = [];
+const failed = [];
+let cursor = 0;
+
+async function worker() {
+  while (cursor < toCheck.length) {
+    const idx = cursor++;
+    const item = toCheck[idx];
+    const result = await probeUrl(item.url);
+    if (result.ok) {
+      passed.push({ ...item, status: result.status });
+    } else {
+      failed.push({ ...item, status: result.status, error: result.error });
+    }
+  }
+}
+
+await Promise.all(Array.from({ length: Math.min(CONCURRENCY, toCheck.length) }, () => worker()));
+
+console.log(
+  `Live link check summary: ${passed.length} passed, ${skipped.length} skipped (allowlisted), ${failed.length} failed (out of ${uniqueByUrl.size} unique URLs).`
+);
+
+if (failed.length > 0) {
+  console.error('Failed URLs:');
+  for (const item of failed) {
+    const detail = item.error ? item.error : `HTTP ${item.status}`;
+    console.error(`  - [${detail}] ${item.url} (${item.location})`);
+  }
+  process.exit(1);
+}

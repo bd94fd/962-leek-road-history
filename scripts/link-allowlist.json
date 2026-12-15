@@ -1,0 +1,60 @@
+{
+  "domains": [
+    {
+      "domain": "thegazette.co.uk",
+      "reason": "Bot-blocked official archive (The London Gazette)"
+    },
+    {
+      "domain": "cwgc.org",
+      "reason": "Bot-blocked archive (Commonwealth War Graves Commission)"
+    },
+    {
+      "domain": "rootschat.com",
+      "reason": "Bot-blocked genealogy forum"
+    },
+    {
+      "domain": "britishnewspaperarchive.co.uk",
+      "reason": "Bot-blocked and paywalled newspaper archive"
+    },
+    {
+      "domain": "specialcollections.le.ac.uk",
+      "reason": "Bot-blocked archive (University of Leicester Historical Directories)"
+    },
+    {
+      "domain": "heritagegateway.org.uk",
+      "reason": "Bot-blocked heritage archive (Heritage Gateway)"
+    },
+    {
+      "domain": "underthehammer.com",
+      "reason": "Bot-blocked property auction listing site"
+    },
+    {
+      "domain": "maps.nls.uk",
+      "reason": "National Library of Scotland maps returns HTTP 405 bot check"
+    },
+    {
+      "domain": "search-property-information.service.gov.uk",
+      "reason": "HM Land Registry search service blocked by Cloudflare (HTTP 403)"
+    },
+    {
+      "domain": "staffordshirehistory.org.uk",
+      "reason": "Bot-blocked Staffordshire History Centre archive search"
+    },
+    {
+      "domain": "historicengland.org.uk",
+      "reason": "Historic England aerial archive blocked by Cloudflare (HTTP 403)"
+    },
+    {
+      "domain": "geograph.org.uk",
+      "reason": "Geograph UK returns slider bot check (HTTP 403)"
+    },
+    {
+      "domain": "planning.stoke.gov.uk",
+      "reason": "Stoke-on-Trent planning portal blocks/times out automated requests"
+    },
+    {
+      "domain": "groundstability.com",
+      "reason": "Coal Authority / Mining Remediation Authority DHRA layer requires login"
+    }
+  ]
+}
