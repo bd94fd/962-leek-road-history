@@ -3,6 +3,8 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
+import archivalRecordsJson from './archivalRecords.json';
+import { TIMELINE } from './timelineData';
 
 describe('Hugging Face open dataset export (offline)', () => {
   it('exports valid JSONL splits and Dataset Card YAML frontmatter without private image binaries', () => {
@@ -44,9 +46,15 @@ describe('Hugging Face open dataset export (offline)', () => {
         }
       }
 
+      const expectedResidentCount = archivalRecordsJson.transcriptions.filter(
+        (rec) => rec.recordType === 'resident_attestation'
+      ).length;
+
       expect(counts['terrace_ledger.jsonl']).toBe(41);
-      expect(counts['timeline.jsonl']).toBe(22);
-      expect(counts['residents.jsonl']).toBe(7);
+      expect(counts['timeline.jsonl']).toBe(TIMELINE.length);
+      expect(counts['timeline.jsonl']).toBeGreaterThanOrEqual(22);
+      expect(counts['residents.jsonl']).toBe(expectedResidentCount);
+      expect(counts['residents.jsonl']).toBeGreaterThanOrEqual(7);
       expect(counts['sources.jsonl']).toBeGreaterThanOrEqual(100);
       expect(counts['landmarks.jsonl']).toBeGreaterThanOrEqual(6);
 
