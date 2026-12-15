@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { Search, X } from 'lucide-react';
-import { TIMELINE_EVIDENCE } from '../data/evidenceLinks';
+import { resolveEvidenceItems, TIMELINE_EVIDENCE } from '../data/evidenceLinks';
+import { SOURCES } from '../data/sources';
 import { TIMELINE } from '../data/timelineData';
 import type { GalleryItem, TimelineEvent } from '../data/types';
 import { CitationList } from './CitationList';
@@ -152,10 +153,13 @@ export default function TimelineTab({ onSelectImage }: TimelineTabProps) {
                 <p className="prose-measure text-[#57524C] mt-1">{ev.detail}</p>
                 <div className="mt-2 flex items-center gap-1.5 flex-wrap">
                   <span className="text-xs font-mono-ref text-[#57524C]">Sources:</span>
-                  <CitationList sourceIds={ev.sourceIds} />
+                  <CitationList sourceIds={ev.sourceIds} sources={SOURCES} />
                 </div>
                 {evidenceFiles.length > 0 && (
-                  <EvidencePills files={evidenceFiles} onSelectImage={onSelectImage} />
+                  <EvidencePills
+                    items={resolveEvidenceItems(evidenceFiles)}
+                    onSelectImage={onSelectImage}
+                  />
                 )}
               </article>
             );

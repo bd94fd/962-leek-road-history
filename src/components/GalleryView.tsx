@@ -1,10 +1,8 @@
-import { memo, startTransition, useEffect, useMemo, useRef, useState } from 'react';
+import { memo, startTransition, useMemo, useState } from 'react';
 import { Search, X } from 'lucide-react';
 import { GALLERY_ITEMS } from '../data/galleryData';
 import type { GalleryCategory, GalleryItem } from '../data/types';
 import { ResponsivePicture } from './ResponsivePicture';
-
-export const GALLERY_BATCH_SIZE = 9;
 
 const GALLERY_CATEGORIES: ('All' | GalleryCategory)[] = [
   'All',
@@ -32,11 +30,6 @@ const GalleryView = memo(function GalleryView({
   const galleryCategory = category ?? internalCategory;
 
   const [keyword, setKeyword] = useState('');
-  const supportsObserver = typeof IntersectionObserver !== 'undefined';
-  const [visibleCount, setVisibleCount] = useState<number>(() =>
-    supportsObserver ? GALLERY_BATCH_SIZE : GALLERY_ITEMS.length
-  );
-  const sentinelRef = useRef<HTMLDivElement | null>(null);
 
   const categoryCounts = useMemo(() => {
     const counts = new Map<string, number>();
@@ -58,40 +51,6 @@ const GalleryView = memo(function GalleryView({
     });
   }, [galleryCategory, keyword]);
 
-  // Reset batch count when external category changes
-  useEffect(() => {
-    setVisibleCount(supportsObserver ? GALLERY_BATCH_SIZE : GALLERY_ITEMS.length);
-  }, [galleryCategory, keyword, supportsObserver]);
-
-  const effectiveVisibleCount = supportsObserver
-    ? Math.min(visibleCount, filteredGallery.length)
-    : filteredGallery.length;
-
-  const visibleItems = useMemo(
-    () => filteredGallery.slice(0, effectiveVisibleCount),
-    [filteredGallery, effectiveVisibleCount]
-  );
-
-  const hasMore = effectiveVisibleCount < filteredGallery.length;
-
-  useEffect(() => {
-    if (!supportsObserver || !hasMore) return;
-    const sentinel = sentinelRef.current;
-    if (!sentinel) return;
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (entries.some((entry) => entry.isIntersecting)) {
-          setVisibleCount((prev) => Math.min(prev + GALLERY_BATCH_SIZE, filteredGallery.length));
-        }
-      },
-      { rootMargin: '200px' }
-    );
-
-    observer.observe(sentinel);
-    return () => observer.disconnect();
-  }, [supportsObserver, hasMore, effectiveVisibleCount, filteredGallery.length]);
-
   const handleCategoryChange = (cat: 'All' | GalleryCategory) => {
     startTransition(() => {
       if (onCategoryChange) {
@@ -99,7 +58,6 @@ const GalleryView = memo(function GalleryView({
       } else {
         setInternalCategory(cat);
       }
-      setVisibleCount(supportsObserver ? GALLERY_BATCH_SIZE : GALLERY_ITEMS.length);
     });
   };
 
@@ -192,13 +150,13 @@ const GalleryView = memo(function GalleryView({
           </button>
         </div>
       ) : (
-        <div className="columns-1 sm:columns-2 lg:columns-3 gap-4">
-          {visibleItems.map((item) => {
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 items-start">
+          {filteredGallery.map((item) => {
             const isDocument = item.variant?.profile === 'document-lossless';
             return (
               <figure
                 key={item.file}
-                className="gallery-card break-inside-avoid mb-4 bg-white rounded-xl border border-[#8C8377] overflow-hidden group hover:border-[#9E3B2E] transition-colors"
+                className="gallery-card bg-white rounded-xl border border-[#8C8377] overflow-hidden group hover:border-[#9E3B2E] transition-colors"
               >
                 <button
                   type="button"
@@ -241,15 +199,6 @@ const GalleryView = memo(function GalleryView({
             );
           })}
         </div>
-      )}
-
-      {hasMore && (
-        <div
-          ref={sentinelRef}
-          data-testid="gallery-load-sentinel"
-          className="h-4 w-full"
-          aria-hidden="true"
-        />
       )}
     </section>
   );

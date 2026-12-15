@@ -10,6 +10,31 @@ interface LightboxModalProps {
   onClose: () => void;
 }
 
+const LIGHTBOX_SIZES = '(min-width: 1024px) 960px, 92vw';
+const SLOW_EFFECTIVE_TYPES = new Set(['slow-2g', '2g', '3g']);
+
+interface NetworkInformationLike {
+  saveData?: boolean;
+  effectiveType?: string;
+}
+
+export function shouldSkipNeighborPreload(): boolean {
+  if (typeof navigator === 'undefined') return false;
+  const connection = (navigator as Navigator & { connection?: NetworkInformationLike }).connection;
+  if (!connection) return false;
+  if (connection.saveData) return true;
+  if (connection.effectiveType && SLOW_EFFECTIVE_TYPES.has(connection.effectiveType)) return true;
+  return false;
+}
+
+export function selectNeighborPreloadUrl(item: GalleryItem, viewportWidth: number): string {
+  const variant = item.variant;
+  if (viewportWidth < 768) {
+    return variant?.w800 ?? variant?.full ?? `/images/${item.file}`;
+  }
+  return variant?.w1600 ?? variant?.w800 ?? variant?.full ?? `/images/${item.file}`;
+}
+
 export const LightboxModal = memo(function LightboxModal({
   item,
   items,
@@ -21,6 +46,7 @@ export const LightboxModal = memo(function LightboxModal({
   const previouslyFocusedRef = useRef<HTMLElement | null>(null);
   const wasOpenRef = useRef(false);
   const [zoomed, setZoomed] = useState(false);
+  const [loadedFile, setLoadedFile] = useState<string | null>(null);
 
   const currentIndex =
     item && items && items.length > 0
@@ -96,6 +122,20 @@ export const LightboxModal = memo(function LightboxModal({
     }
   }, [item]);
 
+  // Restore focus on unmount if closed via unmounting (e.g. React.lazy conditional render)
+  useEffect(() => {
+    return () => {
+      if (wasOpenRef.current) {
+        wasOpenRef.current = false;
+        const target = previouslyFocusedRef.current;
+        previouslyFocusedRef.current = null;
+        if (target && typeof target.focus === 'function' && target.isConnected) {
+          target.focus();
+        }
+      }
+    };
+  }, []);
+
   // Keyboard navigation (Escape, ArrowLeft, ArrowRight, Home, End)
   useEffect(() => {
     if (!item) return;
@@ -123,20 +163,59 @@ export const LightboxModal = memo(function LightboxModal({
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [item, hasGalleryNav, goPrev, goNext, goFirst, goLast, onClose]);
 
-  // Preload adjacent full-res WebP images
+  // Gate neighbor preloading behind active image load, idle callback, viewport tier, and NetworkInformation
   useEffect(() => {
     if (!item || !items || items.length < 2) return;
     if (currentIndex === -1) return;
+    if (loadedFile !== item.file) return;
+    if (shouldSkipNeighborPreload()) return;
 
     const neighbors: GalleryItem[] = [];
     if (currentIndex > 0) neighbors.push(items[currentIndex - 1]);
     if (currentIndex < items.length - 1) neighbors.push(items[currentIndex + 1]);
+    if (neighbors.length === 0) return;
 
-    for (const neighbor of neighbors) {
-      const preloader = new Image();
-      preloader.src = neighbor.variant?.full ?? `/images/${neighbor.file}`;
+    let cancelled = false;
+    const preloaders: HTMLImageElement[] = [];
+
+    const runPreload = () => {
+      if (cancelled || shouldSkipNeighborPreload()) return;
+      const viewportWidth = typeof window !== 'undefined' ? window.innerWidth : 1280;
+      for (const neighbor of neighbors) {
+        const preloader = new Image();
+        preloader.decoding = 'async';
+        preloader.src = selectNeighborPreloadUrl(neighbor, viewportWidth);
+        preloaders.push(preloader);
+      }
+    };
+
+    const win = window as Window & {
+      requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
+      cancelIdleCallback?: (handle: number) => void;
+    };
+
+    let idleHandle: number | null = null;
+    let timeoutHandle: ReturnType<typeof setTimeout> | null = null;
+
+    if (typeof win.requestIdleCallback === 'function') {
+      idleHandle = win.requestIdleCallback(runPreload, { timeout: 1500 });
+    } else {
+      timeoutHandle = setTimeout(runPreload, 150);
     }
-  }, [item, items, currentIndex]);
+
+    return () => {
+      cancelled = true;
+      if (idleHandle !== null && typeof win.cancelIdleCallback === 'function') {
+        win.cancelIdleCallback(idleHandle);
+      }
+      if (timeoutHandle !== null) {
+        clearTimeout(timeoutHandle);
+      }
+      for (const preloader of preloaders) {
+        preloader.src = '';
+      }
+    };
+  }, [item, items, currentIndex, loadedFile]);
 
   if (!item) return null;
 
@@ -227,8 +306,11 @@ export const LightboxModal = memo(function LightboxModal({
               file={item.file}
               alt={item.alt}
               variant={item.variant}
-              mode="full"
+              mode={zoomed ? 'full' : 'display'}
+              sizes={LIGHTBOX_SIZES}
               decoding="async"
+              fetchPriority="high"
+              onLoad={() => setLoadedFile(item.file)}
               className={
                 zoomed
                   ? 'w-auto max-w-none h-auto object-contain'
@@ -331,3 +413,5 @@ export const LightboxModal = memo(function LightboxModal({
     </dialog>
   );
 });
+
+export default LightboxModal;

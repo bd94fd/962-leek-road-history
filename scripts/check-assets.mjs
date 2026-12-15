@@ -254,6 +254,7 @@ if (variantsMap) {
     checkDerivativePath('full', true);
     checkDerivativePath('w480', false);
     checkDerivativePath('w800', false);
+    checkDerivativePath('w1600', false);
   }
 
   for (const key of Object.keys(variantsMap)) {

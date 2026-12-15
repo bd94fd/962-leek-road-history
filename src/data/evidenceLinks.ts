@@ -15,25 +15,6 @@ export function resolveEvidenceItems(files: readonly string[]): GalleryItem[] {
 }
 
 /**
- * Verified archival plate links for Overview sections.
- */
-export const OVERVIEW_EVIDENCE: Record<string, readonly string[]> = {
-  audit_numbering: [
-    'ia_1913_john_bull_16_trent_terrace.png',
-    'ia_1914_john_bull_41_trent_terrace.png',
-    'ia_1925_ceramic_society_38_trent_terrace.png',
-    'michelin_1938_mayor_timmis.png',
-  ],
-  audit_os_sheet: ['tna_ir132_6_bucknall.png', 'potteries_1940_os_abbey_hulton.png'],
-  audit_terrace_bays: ['osm_terrace_blocks_zoom.png', 'epc_962_leek_road.png'],
-  geology_mining: [
-    'bgs_geology_st1_6at.png',
-    'coal_mine_entries_2026.png',
-    'coal_shallow_workings_2026.png',
-  ],
-};
-
-/**
  * Verified archival plate links for Timeline events, keyed by `${ev.year}::${ev.title}`.
  */
 export const TIMELINE_EVIDENCE: Record<string, readonly string[]> = {

@@ -1,9 +1,11 @@
-import type { MouseEventHandler } from 'react';
+import type { MouseEventHandler, ReactEventHandler } from 'react';
 import type { ImageVariant } from '../data/types';
+
+export type PictureMode = 'responsive' | 'display' | 'full';
 
 export function buildWebpSrcSet(
   variant?: ImageVariant,
-  mode: 'responsive' | 'full' = 'responsive'
+  mode: PictureMode = 'responsive'
 ): string | undefined {
   if (!variant) return undefined;
   if (mode === 'full') return variant.full;
@@ -11,7 +13,10 @@ export function buildWebpSrcSet(
   const entries: string[] = [];
   if (variant.w480) entries.push(`${variant.w480} 480w`);
   if (variant.w800) entries.push(`${variant.w800} 800w`);
-  entries.push(`${variant.full} ${variant.width}w`);
+  if (variant.w1600) entries.push(`${variant.w1600} 1600w`);
+  if (mode === 'responsive' || !variant.w1600) {
+    entries.push(`${variant.full} ${variant.width}w`);
+  }
   return entries.join(', ');
 }
 
@@ -19,7 +24,7 @@ interface ResponsivePictureProps {
   file: string;
   alt: string;
   variant?: ImageVariant;
-  mode?: 'responsive' | 'full';
+  mode?: PictureMode;
   sizes?: string;
   width?: number;
   height?: number;
@@ -29,6 +34,7 @@ interface ResponsivePictureProps {
   className?: string;
   pictureClassName?: string;
   onClick?: MouseEventHandler<HTMLImageElement>;
+  onLoad?: ReactEventHandler<HTMLImageElement>;
 }
 
 export function ResponsivePicture({
@@ -45,6 +51,7 @@ export function ResponsivePicture({
   className,
   pictureClassName,
   onClick,
+  onLoad,
 }: ResponsivePictureProps) {
   const srcSet = buildWebpSrcSet(variant, mode);
   const resolvedWidth = width ?? variant?.width;
@@ -56,7 +63,7 @@ export function ResponsivePicture({
         <source
           type="image/webp"
           srcSet={srcSet}
-          sizes={mode === 'responsive' ? sizes : undefined}
+          sizes={mode === 'full' ? undefined : sizes}
         />
       )}
       <img
@@ -69,6 +76,7 @@ export function ResponsivePicture({
         fetchPriority={fetchPriority}
         className={className}
         onClick={onClick}
+        onLoad={onLoad}
       />
     </picture>
   );

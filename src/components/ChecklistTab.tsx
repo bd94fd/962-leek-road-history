@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { CheckCircle2, Circle } from 'lucide-react';
 import { CHECKLIST } from '../data/checklistData';
+import { SOURCES } from '../data/sources';
 import { CitationList } from './CitationList';
 
 const STORAGE_KEY = 'leek962-checklist';
@@ -167,7 +168,7 @@ export default function ChecklistTab() {
                   </div>
                 </button>
                 <div className="px-4 pb-3 pl-12 flex items-center gap-1.5 flex-wrap">
-                  <CitationList sourceIds={item.sourceIds} compact />
+                  <CitationList sourceIds={item.sourceIds} sources={SOURCES} compact />
                 </div>
               </div>
             );

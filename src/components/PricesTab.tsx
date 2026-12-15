@@ -1,12 +1,13 @@
 import { useMemo, useState } from 'react';
 import { ArrowDown, ArrowUp, ArrowUpDown, Search, X } from 'lucide-react';
 import { SOLD_PRICES_962, TERRACE_SALES } from '../data/pricesData';
+import { SOURCES } from '../data/sources';
 import {
   parseAreaSqm,
   parseHouseNumber,
   parsePoundPrice,
   parseSaleTimestamp,
-} from '../utils/archiveSearch';
+} from '../utils/priceParsers';
 import { CitationList } from './CitationList';
 
 type SortKey = 'house' | 'area' | 'earliest' | 'latest' | 'latestDate';
@@ -87,7 +88,7 @@ export default function PricesTab() {
               </div>
               <div className="text-xs text-[#57524C]">{s.note}</div>
               <div className="pt-1">
-                <CitationList sourceIds={s.sourceIds} compact />
+                <CitationList sourceIds={s.sourceIds} sources={SOURCES} compact />
               </div>
             </div>
           ))}
@@ -111,7 +112,11 @@ export default function PricesTab() {
               <span className="font-mono-ref">9537-2724-3200-0227-5206</span>) hold official GOV.UK EPCs
               with no logged Land Registry sales since 1995 (completing the 28 certificates across 27 bays).
             </p>
-            <CitationList sourceIds={['epc_942', 'epc_1004', 'epc_census_st1_6at']} compact />
+            <CitationList
+              sourceIds={['epc_942', 'epc_1004', 'epc_census_st1_6at']}
+              sources={SOURCES}
+              compact
+            />
           </div>
         </div>
 
@@ -266,7 +271,7 @@ export default function PricesTab() {
                       <td className="py-2.5 px-3 font-mono-ref text-xs tabular-nums">{row.latest}</td>
                       <td className="py-2.5 px-3 text-xs text-[#57524C] space-y-1">
                         <div>{row.notes}</div>
-                        <CitationList sourceIds={row.sourceIds} compact />
+                        <CitationList sourceIds={row.sourceIds} sources={SOURCES} compact />
                       </td>
                     </tr>
                   ))}
@@ -323,7 +328,7 @@ export default function PricesTab() {
                     </div>
                   </dl>
                   <p className="text-sm text-[#57524C] leading-relaxed">{row.notes}</p>
-                  <CitationList sourceIds={row.sourceIds} compact />
+                  <CitationList sourceIds={row.sourceIds} sources={SOURCES} compact />
                 </article>
               ))}
             </div>

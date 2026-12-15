@@ -1,7 +1,10 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { act, render, screen, within } from '@testing-library/react';
+import { act, fireEvent, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import App from './App';
+import { LightboxModal, selectNeighborPreloadUrl, shouldSkipNeighborPreload } from './components/LightboxModal';
+import { buildWebpSrcSet } from './components/ResponsivePicture';
+import { deriveKeyFacts, deriveResidentSummary } from './data/deriveHistory';
 import {
   AUDIT_CORRECTIONS,
   CHECKLIST,
@@ -9,9 +12,14 @@ import {
   HERO_GALLERY_ITEM,
   KEY_FACTS,
   RESIDENTS,
+  RESIDENT_SUMMARY,
   TIMELINE,
   VIDEOS,
 } from './data/historyData';
+import { OVERVIEW_EVIDENCE_STUBS } from './data/overviewEvidence';
+import { OVERVIEW_SOURCES } from './data/overviewSources';
+import { SOURCES, type SourceId } from './data/sources';
+import type { GalleryItem, ImageVariant } from './data/types';
 
 describe('962 Leek Road House History Archive — Bundle 4 & regression tests', () => {
   beforeEach(() => {
@@ -133,7 +141,13 @@ describe('962 Leek Road House History Archive — Bundle 4 & regression tests', 
 
     await user.keyboard('{ArrowLeft}');
     expect(document.activeElement).toBe(tabs[5]);
-    expect(await screen.findByRole('heading', { level: 2, name: `Verified Archive Gallery (${GALLERY_ITEMS.length} Images)` })).toBeTruthy();
+    expect(
+      await screen.findByRole(
+        'heading',
+        { level: 2, name: `Verified Archive Gallery (${GALLERY_ITEMS.length} Images)` },
+        { timeout: 3000 }
+      )
+    ).toBeTruthy();
 
     await user.keyboard('{Home}');
     expect(document.activeElement).toBe(tabs[0]);
@@ -188,7 +202,7 @@ describe('962 Leek Road House History Archive — Bundle 4 & regression tests', 
       })
     ).toBeTruthy();
     expect(screen.getByRole('button', { name: 'Archive Records (7)' }).getAttribute('aria-pressed')).toBe('true');
-    expect(screen.getByRole('button', { name: 'Close lightbox' })).toBeTruthy();
+    expect(await screen.findByRole('button', { name: 'Close lightbox' })).toBeTruthy();
     expect(screen.getByText('ia_1914_john_bull_41_trent_terrace.png')).toBeTruthy();
 
     // Closing lightbox clears img from hash while preserving tab & cat
@@ -274,65 +288,42 @@ describe('962 Leek Road House History Archive — Bundle 4 & regression tests', 
     }
   });
 
-  it('mounts Archive Gallery cards in scroll-gated batches of 9 with IntersectionObserver and resets on category switch', async () => {
-    let observerCallback: IntersectionObserverCallback | null = null;
-    const observeMock = vi.fn();
-    const disconnectMock = vi.fn();
+  it('renders all Archive Gallery cards immediately in a row-major CSS Grid with lazy image attributes and category filtering', async () => {
+    const user = userEvent.setup();
+    render(<App />);
 
-    class MockIntersectionObserver implements IntersectionObserver {
-      readonly root = null;
-      readonly rootMargin = '200px';
-      readonly thresholds = [0];
-      constructor(callback: IntersectionObserverCallback) {
-        observerCallback = callback;
-      }
-      observe = observeMock;
-      unobserve = vi.fn();
-      disconnect = disconnectMock;
-      takeRecords = () => [];
+    const totalGallery = GALLERY_ITEMS.length;
+    const historicCount = GALLERY_ITEMS.filter((item) => item.category === 'Historic Photographs').length;
+
+    await user.click(screen.getByRole('tab', { name: `Gallery (${totalGallery})` }));
+    await screen.findByRole('button', { name: `All (${totalGallery})` });
+
+    const allFigures = screen.getAllByRole('figure');
+    expect(allFigures).toHaveLength(totalGallery);
+    expect(screen.queryByTestId('gallery-load-sentinel')).toBeNull();
+
+    const gridContainer = allFigures[0].parentElement!;
+    expect(gridContainer.className).toContain('grid');
+    expect(gridContainer.className).toContain('lg:grid-cols-3');
+    expect(gridContainer.className).toContain('items-start');
+    expect(gridContainer.className).not.toContain('columns-1');
+    expect(allFigures[0].className).not.toContain('break-inside-avoid');
+    expect(allFigures[0].className).not.toContain('mb-4');
+
+    // Every gallery img retains native lazy loading, async decoding, explicit dimensions, and WebP srcset
+    for (const fig of allFigures) {
+      const img = fig.querySelector('img');
+      const source = fig.querySelector('picture > source[type="image/webp"]');
+      expect(img?.getAttribute('loading')).toBe('lazy');
+      expect(img?.getAttribute('decoding')).toBe('async');
+      expect(img?.getAttribute('width')).toBeTruthy();
+      expect(img?.getAttribute('height')).toBeTruthy();
+      expect(source?.getAttribute('srcset')).toContain('/images/optimized/');
     }
 
-    vi.stubGlobal('IntersectionObserver', MockIntersectionObserver);
-    try {
-      const user = userEvent.setup();
-      render(<App />);
-
-      const totalGallery = GALLERY_ITEMS.length;
-      const historicCount = GALLERY_ITEMS.filter((item) => item.category === 'Historic Photographs').length;
-
-      await user.click(screen.getByRole('tab', { name: `Gallery (${totalGallery})` }));
-      await screen.findByRole('button', { name: `All (${totalGallery})` });
-
-      expect(screen.getAllByRole('figure')).toHaveLength(9);
-      expect(screen.getByTestId('gallery-load-sentinel')).toBeTruthy();
-      expect(observeMock).toHaveBeenCalled();
-
-      act(() => {
-        observerCallback?.(
-          [{ isIntersecting: true } as IntersectionObserverEntry],
-          {} as IntersectionObserver
-        );
-      });
-      expect(screen.getAllByRole('figure')).toHaveLength(18);
-
-      await user.click(screen.getByRole('button', { name: `Historic Photographs (${historicCount})` }));
-      expect(screen.getAllByRole('figure')).toHaveLength(9);
-
-      let mounted = 9;
-      while (mounted < historicCount) {
-        act(() => {
-          observerCallback?.(
-            [{ isIntersecting: true } as IntersectionObserverEntry],
-            {} as IntersectionObserver
-          );
-        });
-        mounted = Math.min(mounted + 9, historicCount);
-        expect(screen.getAllByRole('figure')).toHaveLength(mounted);
-      }
-      expect(screen.queryByTestId('gallery-load-sentinel')).toBeNull();
-    } finally {
-      vi.unstubAllGlobals();
-    }
+    await user.click(screen.getByRole('button', { name: `Historic Photographs (${historicCount})` }));
+    expect(screen.getAllByRole('figure')).toHaveLength(historicCount);
+    expect(screen.queryByTestId('gallery-load-sentinel')).toBeNull();
   });
 
   it('opens and closes accessible native <dialog> Lightbox with Escape, ArrowLeft/ArrowRight, zoom, backdrop click, and focus restoration', async () => {
@@ -345,7 +336,7 @@ describe('962 Leek Road House History Archive — Bundle 4 & regression tests', 
     heroTrigger.focus();
     await user.click(heroTrigger);
 
-    const closeBtn = screen.getByRole('button', { name: 'Close lightbox' });
+    const closeBtn = await screen.findByRole('button', { name: 'Close lightbox' });
     expect(closeBtn).toBeTruthy();
     const dialog = closeBtn.closest('dialog');
     expect(dialog).toBeTruthy();
@@ -402,7 +393,7 @@ describe('962 Leek Road House History Archive — Bundle 4 & regression tests', 
     const globalSearch = screen.getByLabelText('Search entire archive');
     await user.type(globalSearch, 'Timmis');
     const resultsRegion = screen.getByRole('region', { name: 'Archive search results' });
-    expect(within(resultsRegion).getByText('Timeline')).toBeTruthy();
+    expect(await within(resultsRegion).findByText('Timeline')).toBeTruthy();
     expect(within(resultsRegion).getByText('Residents')).toBeTruthy();
     expect(within(resultsRegion).getByText('Sold Prices')).toBeTruthy();
     expect(within(resultsRegion).getByText('Gallery')).toBeTruthy();
@@ -438,7 +429,7 @@ describe('962 Leek Road House History Archive — Bundle 4 & regression tests', 
 
     // Inline evidence pill on Timeline opens Lightbox directly
     await user.click(screen.getByRole('button', { name: /TNA IR 132\/6\/128/i }));
-    expect(screen.getByRole('button', { name: 'Close lightbox' })).toBeTruthy();
+    expect(await screen.findByRole('button', { name: 'Close lightbox' })).toBeTruthy();
     expect(screen.getByText('tna_ir132_6_bucknall.png')).toBeTruthy();
     await user.keyboard('{Escape}');
 
@@ -691,5 +682,152 @@ describe('962 Leek Road House History Archive — Bundle 4 & regression tests', 
     act(() => {
       window.dispatchEvent(new Event('afterprint'));
     });
+  });
+
+  it('builds responsive, display-capped (1600w), and full WebP srcSets in ResponsivePicture', () => {
+    const highResMap: ImageVariant = {
+      width: 3399,
+      height: 4096,
+      profile: 'photo',
+      full: '/images/optimized/map.full.aaaa1111.webp',
+      w480: '/images/optimized/map.480w.bbbb2222.webp',
+      w800: '/images/optimized/map.800w.cccc3333.webp',
+      w1600: '/images/optimized/map.1600w.dddd4444.webp',
+    };
+    const standardPhoto: ImageVariant = {
+      width: 1280,
+      height: 712,
+      profile: 'photo',
+      full: '/images/optimized/facade.full.1111aaaa.webp',
+      w480: '/images/optimized/facade.480w.2222bbbb.webp',
+      w800: '/images/optimized/facade.800w.3333cccc.webp',
+    };
+
+    // display mode caps high-res images at w1600 and omits .full.webp
+    const displayHighRes = buildWebpSrcSet(highResMap, 'display');
+    expect(displayHighRes).toContain('480w');
+    expect(displayHighRes).toContain('800w');
+    expect(displayHighRes).toContain('/images/optimized/map.1600w.dddd4444.webp 1600w');
+    expect(displayHighRes).not.toContain('.full.');
+
+    // display mode falls back to full when image width <= 1600px (no w1600)
+    const displayStandard = buildWebpSrcSet(standardPhoto, 'display');
+    expect(displayStandard).toContain('/images/optimized/facade.full.1111aaaa.webp 1280w');
+
+    // responsive mode includes w1600 plus full native width
+    const responsiveHighRes = buildWebpSrcSet(highResMap, 'responsive');
+    expect(responsiveHighRes).toContain('1600w');
+    expect(responsiveHighRes).toContain('3399w');
+
+    // full mode returns native .full.webp only
+    expect(buildWebpSrcSet(highResMap, 'full')).toBe('/images/optimized/map.full.aaaa1111.webp');
+  });
+
+  it('upgrades LightboxModal from display (1600w) to full on 200% zoom and gates neighbor preloading behind onLoad and Save-Data', async () => {
+    const map1962 = GALLERY_ITEMS.find((i) => i.file === 'commons_1962_os_one_inch_sheet_110.jpg')!;
+    const neighborMap = GALLERY_ITEMS.find((i) => i.file === 'commons_1947_os_one_inch_sheet_110.jpg')!;
+    expect(map1962.variant?.w1600).toBeTruthy();
+    expect(neighborMap.variant?.w1600).toBeTruthy();
+
+    const createdPreloads: string[] = [];
+    const OriginalImage = globalThis.Image;
+    class TrackingImage {
+      decoding = 'async';
+      private _src = '';
+      set src(val: string) {
+        this._src = val;
+        if (val) createdPreloads.push(val);
+      }
+      get src() {
+        return this._src;
+      }
+    }
+
+    vi.stubGlobal('Image', TrackingImage);
+    vi.stubGlobal('requestIdleCallback', (cb: () => void) => {
+      cb();
+      return 1;
+    });
+    vi.stubGlobal('cancelIdleCallback', vi.fn());
+
+    try {
+      const user = userEvent.setup();
+      const { rerender, unmount } = render(
+        <LightboxModal item={map1962} items={[map1962, neighborMap]} onClose={() => {}} />
+      );
+
+      // Unzoomed 100% view uses display mode (capped at 1600w, no .full.webp), lightbox sizes, and fetchPriority="high"
+      const dialog = screen.getByRole('button', { name: 'Close lightbox' }).closest('dialog')!;
+      const source = dialog.querySelector('picture > source[type="image/webp"]')!;
+      const img = dialog.querySelector('picture > img')!;
+      expect(source.getAttribute('srcset')).toContain('.1600w.');
+      expect(source.getAttribute('srcset')).not.toContain('.full.');
+      expect(source.getAttribute('sizes')).toBe('(min-width: 1024px) 960px, 92vw');
+      expect(img.getAttribute('fetchpriority')).toBe('high');
+
+      // No neighbor preload before active image fires onLoad
+      expect(createdPreloads).toHaveLength(0);
+
+      // Firing onLoad triggers idle neighbor preload using display tier (never .full.webp for >1600px images)
+      fireEvent.load(img);
+      expect(createdPreloads).toHaveLength(1);
+      expect(createdPreloads[0]).not.toContain('.full.');
+
+      // Viewport-tier URL helper selects w800 on <768px and w1600 on >=768px
+      expect(selectNeighborPreloadUrl(neighborMap, 390)).toBe(neighborMap.variant?.w800);
+      expect(selectNeighborPreloadUrl(neighborMap, 1280)).toBe(neighborMap.variant?.w1600);
+
+      // Toggling 200% zoom upgrades <source> to native .full.webp
+      await user.click(screen.getByRole('button', { name: /Zoom image to 200%/i }));
+      expect(source.getAttribute('srcset')).toBe(map1962.variant?.full);
+
+      // Save-Data / slow cellular connections suppress neighbor preloading
+      Object.defineProperty(navigator, 'connection', {
+        configurable: true,
+        value: { saveData: true, effectiveType: '4g' },
+      });
+      expect(shouldSkipNeighborPreload()).toBe(true);
+
+      createdPreloads.length = 0;
+      rerender(<LightboxModal item={neighborMap} items={[map1962, neighborMap]} onClose={() => {}} />);
+      fireEvent.load(dialog.querySelector('picture > img')!);
+      expect(createdPreloads).toHaveLength(0);
+
+      Object.defineProperty(navigator, 'connection', {
+        configurable: true,
+        value: { saveData: false, effectiveType: '3g' },
+      });
+      expect(shouldSkipNeighborPreload()).toBe(true);
+
+      Object.defineProperty(navigator, 'connection', {
+        configurable: true,
+        value: undefined,
+      });
+      expect(shouldSkipNeighborPreload()).toBe(false);
+
+      unmount();
+    } finally {
+      vi.stubGlobal('Image', OriginalImage);
+      vi.unstubAllGlobals();
+    }
+  });
+
+  it('keeps decoupled Overview data, citations, and evidence stubs in sync with canonical archive modules', () => {
+    expect(RESIDENT_SUMMARY).toEqual(deriveResidentSummary(RESIDENTS));
+    expect(KEY_FACTS).toEqual(deriveKeyFacts());
+
+    for (const [id, record] of Object.entries(OVERVIEW_SOURCES)) {
+      expect(record).toEqual(SOURCES[id as SourceId]);
+    }
+
+    const galleryByFile = new Map(GALLERY_ITEMS.map((item) => [item.file, item]));
+    for (const stubs of Object.values(OVERVIEW_EVIDENCE_STUBS)) {
+      for (const stub of stubs) {
+        const canonical = galleryByFile.get(stub.file);
+        expect(canonical).toBeDefined();
+        expect(stub.caption).toBe(canonical?.caption);
+        expect(stub.archiveRef).toBe(canonical?.archiveRef);
+      }
+    }
   });
 });

@@ -31,17 +31,16 @@ import {
   RESIDENT_SUMMARY,
   VIDEOS,
 } from './data/overviewData';
-import { OVERVIEW_EVIDENCE } from './data/evidenceLinks';
-import { GALLERY_ITEMS } from './data/galleryData';
+import { OVERVIEW_EVIDENCE_STUBS, type OverviewEvidenceStub } from './data/overviewEvidence';
 import type { GalleryCategory, GalleryItem } from './data/types';
 import { ArchiveSearch } from './components/ArchiveSearch';
 import { CitationList, PrintModeContext } from './components/CitationList';
 import { EvidencePills } from './components/EvidencePills';
-import { LightboxModal } from './components/LightboxModal';
 import { ResponsivePicture } from './components/ResponsivePicture';
 import { TabErrorBoundary } from './components/TabErrorBoundary';
 import { buildHashState, parseHashState, type TabId } from './utils/hashState';
 
+const LightboxModal = lazy(() => import('./components/LightboxModal'));
 const TimelineTab = lazy(() => import('./components/TimelineTab'));
 const TerraceTab = lazy(() => import('./components/TerraceTab'));
 const ResidentsTab = lazy(() => import('./components/ResidentsTab'));
@@ -67,11 +66,6 @@ const TABS: { id: TabId; label: string; fullTitle: string; icon: typeof BookOpen
 ];
 
 const HERO_SIZES = '(min-width: 1024px) 672px, 100vw';
-
-const GALLERY_BY_FILE = new Map<string, GalleryItem>(
-  GALLERY_ITEMS.map((item) => [item.file, item])
-);
-const VALID_FILES = new Set<string>(GALLERY_BY_FILE.keys());
 
 const AUDIT_EVIDENCE_KEYS = ['audit_numbering', 'audit_os_sheet', 'audit_terrace_bays'] as const;
 
@@ -99,7 +93,7 @@ export default function App() {
     if (typeof window === 'undefined') {
       return { tab: 'overview' as TabId, cat: 'All' as const, img: null };
     }
-    return parseHashState(window.location.hash, VALID_FILES);
+    return parseHashState(window.location.hash);
   }, []);
 
   const [activeTab, setActiveTab] = useState<TabId>(initialUrlState.tab);
@@ -109,18 +103,39 @@ export default function App() {
   const [lightboxState, setLightboxState] = useState<{
     item: GalleryItem;
     items?: GalleryItem[];
-  } | null>(() => {
-    if (!initialUrlState.img) return null;
-    const found = GALLERY_BY_FILE.get(initialUrlState.img);
-    if (!found) return null;
-    return { item: found, items: GALLERY_ITEMS };
-  });
+  } | null>(null);
   const [isPrinting, setIsPrinting] = useState(false);
 
   const navRef = useRef<HTMLElement | null>(null);
   const tabRefs = useRef<Partial<Record<TabId, HTMLButtonElement | null>>>({});
+  const deepLinkRequestRef = useRef(0);
   const [canScrollLeft, setCanScrollLeft] = useState(false);
   const [canScrollRight, setCanScrollRight] = useState(false);
+
+  const resolveDeepLinkImage = useCallback((imgFile: string | null) => {
+    const requestId = ++deepLinkRequestRef.current;
+    if (!imgFile) {
+      setLightboxState(null);
+      return;
+    }
+    import('./data/galleryData')
+      .then(({ GALLERY_ITEMS }) => {
+        if (deepLinkRequestRef.current !== requestId) return;
+        const found = GALLERY_ITEMS.find((entry) => entry.file === imgFile);
+        setLightboxState(found ? { item: found, items: GALLERY_ITEMS } : null);
+      })
+      .catch(() => {
+        if (deepLinkRequestRef.current !== requestId) return;
+        setLightboxState(null);
+      });
+  }, []);
+
+  // Resolve initial #img=... deep link asynchronously without hoisting GALLERY_ITEMS into entry chunk
+  useEffect(() => {
+    if (initialUrlState.img) {
+      resolveDeepLinkImage(initialUrlState.img);
+    }
+  }, [initialUrlState.img, resolveDeepLinkImage]);
 
   const pushUrlHash = useCallback(
     (next: { tab: TabId; cat: 'All' | GalleryCategory; img: string | null }) => {
@@ -144,15 +159,10 @@ export default function App() {
   // Listen to browser hashchange & popstate for back/forward and deep links
   useEffect(() => {
     const syncFromUrl = () => {
-      const parsed = parseHashState(window.location.hash, VALID_FILES);
+      const parsed = parseHashState(window.location.hash);
       setActiveTab(parsed.tab);
       setGalleryCategory(parsed.cat);
-      if (parsed.img) {
-        const found = GALLERY_BY_FILE.get(parsed.img);
-        setLightboxState(found ? { item: found, items: GALLERY_ITEMS } : null);
-      } else {
-        setLightboxState(null);
-      }
+      resolveDeepLinkImage(parsed.img);
     };
 
     window.addEventListener('hashchange', syncFromUrl);
@@ -161,7 +171,7 @@ export default function App() {
       window.removeEventListener('hashchange', syncFromUrl);
       window.removeEventListener('popstate', syncFromUrl);
     };
-  }, []);
+  }, [resolveDeepLinkImage]);
 
   // Print dossier mode hooks
   useEffect(() => {
@@ -231,6 +241,7 @@ export default function App() {
 
   const openLightbox = useCallback(
     (item: GalleryItem, items?: GalleryItem[]) => {
+      deepLinkRequestRef.current += 1;
       setLightboxState({ item, items });
       pushUrlHash({
         tab: activeTab,
@@ -239,6 +250,44 @@ export default function App() {
       });
     },
     [activeTab, galleryCategory, pushUrlHash]
+  );
+
+  const openOverviewEvidence = useCallback(
+    (stub: OverviewEvidenceStub, stubs?: OverviewEvidenceStub[]) => {
+      const requestId = ++deepLinkRequestRef.current;
+      const groupFiles = stubs ? stubs.map((entry) => entry.file) : [stub.file];
+      import('./data/galleryData')
+        .then(({ GALLERY_ITEMS }) => {
+          if (deepLinkRequestRef.current !== requestId) return;
+          const byFile = new Map(GALLERY_ITEMS.map((entry) => [entry.file, entry]));
+          const target = byFile.get(stub.file);
+          if (!target) return;
+          const groupItems = groupFiles
+            .map((file) => byFile.get(file))
+            .filter((entry): entry is GalleryItem => Boolean(entry));
+          openLightbox(target, groupItems.length > 0 ? groupItems : GALLERY_ITEMS);
+        })
+        .catch(() => {
+          // ignore load error
+        });
+    },
+    [openLightbox]
+  );
+
+  const openSearchGalleryItem = useCallback(
+    (item: GalleryItem) => {
+      openLightbox(item);
+      import('./data/galleryData')
+        .then(({ GALLERY_ITEMS }) => {
+          setLightboxState((prev) =>
+            prev && prev.item.file === item.file ? { ...prev, items: GALLERY_ITEMS } : prev
+          );
+        })
+        .catch(() => {
+          // keep single-item lightbox open
+        });
+    },
+    [openLightbox]
   );
 
   const navigateLightbox = useCallback(
@@ -254,6 +303,7 @@ export default function App() {
   );
 
   const closeLightbox = useCallback(() => {
+    deepLinkRequestRef.current += 1;
     setLightboxState(null);
     pushUrlHash({
       tab: activeTab,
@@ -352,7 +402,7 @@ export default function App() {
         <div className="space-y-3">
           {AUDIT_CORRECTIONS.map((row, idx) => {
             const evidenceKey = AUDIT_EVIDENCE_KEYS[idx];
-            const evidenceFiles = evidenceKey ? OVERVIEW_EVIDENCE[evidenceKey] : [];
+            const evidenceItems = evidenceKey ? OVERVIEW_EVIDENCE_STUBS[evidenceKey] : [];
             return (
               <div
                 key={row.premise}
@@ -367,8 +417,8 @@ export default function App() {
                 <div className="md:col-span-8 space-y-2">
                   <p className="prose-measure text-[#57524C]">{row.reality}</p>
                   <CitationList sourceIds={row.sourceIds} compact />
-                  {evidenceFiles.length > 0 && (
-                    <EvidencePills files={evidenceFiles} onSelectImage={openLightbox} />
+                  {evidenceItems.length > 0 && (
+                    <EvidencePills items={evidenceItems} onSelectImage={openOverviewEvidence} />
                   )}
                 </div>
               </div>
@@ -399,8 +449,8 @@ export default function App() {
               compact
             />
             <EvidencePills
-              files={OVERVIEW_EVIDENCE.geology_mining}
-              onSelectImage={openLightbox}
+              items={OVERVIEW_EVIDENCE_STUBS.geology_mining}
+              onSelectImage={openOverviewEvidence}
             />
           </div>
         </section>
@@ -461,14 +511,16 @@ export default function App() {
               </div>
               <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#1E1C1A]">
                 962 Leek Road{' '}
-                <span className="font-normal italic text-[#57524C]">(formerly Trent Terrace)</span>
+                <span className="font-sans font-normal italic text-[#57524C]">
+                  (formerly Trent Terrace)
+                </span>
               </h1>
             </div>
 
             <div className="flex flex-col sm:flex-row sm:items-center gap-2.5">
               <ArchiveSearch
                 onNavigateTab={handleSelectTab}
-                onSelectGalleryItem={(item) => openLightbox(item, GALLERY_ITEMS)}
+                onSelectGalleryItem={openSearchGalleryItem}
               />
               <div className="flex flex-wrap items-center gap-2 text-xs font-mono-ref">
                 <span className="px-2.5 py-1 rounded-full bg-[#EFEAE0] text-[#2B3A4A] border border-[#DFD8CC]">
@@ -642,13 +694,17 @@ export default function App() {
         </div>
       </footer>
 
-      {/* Accessible Native-Dialog Lightbox Modal */}
-      <LightboxModal
-        item={lightboxState?.item ?? null}
-        items={lightboxState?.items}
-        onNavigate={navigateLightbox}
-        onClose={closeLightbox}
-      />
+      {/* Accessible Native-Dialog Lightbox Modal (lazy-loaded on demand) */}
+      {lightboxState && (
+        <Suspense fallback={null}>
+          <LightboxModal
+            item={lightboxState.item}
+            items={lightboxState.items}
+            onNavigate={navigateLightbox}
+            onClose={closeLightbox}
+          />
+        </Suspense>
+      )}
       </div>
     </PrintModeContext.Provider>
   );

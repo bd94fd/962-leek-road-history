@@ -1,8 +1,10 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Search, X } from 'lucide-react';
 import type { GalleryItem } from '../data/types';
-import { searchArchive, type ArchiveSearchHit } from '../utils/archiveSearch';
+import type { ArchiveSearchGroup, ArchiveSearchHit } from '../utils/archiveSearch';
 import type { TabId } from '../utils/hashState';
+
+type SearchArchiveFn = (rawQuery: string) => ArchiveSearchGroup[];
 
 interface ArchiveSearchProps {
   onNavigateTab: (tab: TabId) => void;
@@ -12,10 +14,31 @@ interface ArchiveSearchProps {
 export function ArchiveSearch({ onNavigateTab, onSelectGalleryItem }: ArchiveSearchProps) {
   const [query, setQuery] = useState('');
   const [open, setOpen] = useState(false);
+  const [searchFn, setSearchFn] = useState<SearchArchiveFn | null>(null);
+  const [isLoadingSearch, setIsLoadingSearch] = useState(false);
+  const loadPromiseRef = useRef<Promise<SearchArchiveFn> | null>(null);
   const containerRef = useRef<HTMLDivElement | null>(null);
   const inputRef = useRef<HTMLInputElement | null>(null);
 
-  const groups = useMemo(() => searchArchive(query), [query]);
+  const ensureSearchLoaded = useCallback(() => {
+    if (searchFn) return;
+    if (!loadPromiseRef.current) {
+      setIsLoadingSearch(true);
+      loadPromiseRef.current = import('../utils/archiveSearch')
+        .then((mod) => {
+          setSearchFn(() => mod.searchArchive);
+          setIsLoadingSearch(false);
+          return mod.searchArchive;
+        })
+        .catch((err) => {
+          loadPromiseRef.current = null;
+          setIsLoadingSearch(false);
+          throw err;
+        });
+    }
+  }, [searchFn]);
+
+  const groups = useMemo(() => (searchFn ? searchFn(query) : []), [searchFn, query]);
   const totalHits = useMemo(
     () => groups.reduce((sum, group) => sum + group.hits.length, 0),
     [groups]
@@ -30,6 +53,7 @@ export function ArchiveSearch({ onNavigateTab, onSelectGalleryItem }: ArchiveSea
           return;
         }
         event.preventDefault();
+        ensureSearchLoaded();
         inputRef.current?.focus();
         setOpen(true);
       } else if (event.key === 'Escape' && open) {
@@ -39,7 +63,7 @@ export function ArchiveSearch({ onNavigateTab, onSelectGalleryItem }: ArchiveSea
     };
     window.addEventListener('keydown', handleGlobalKey);
     return () => window.removeEventListener('keydown', handleGlobalKey);
-  }, [open]);
+  }, [open, ensureSearchLoaded]);
 
   useEffect(() => {
     if (!open) return;
@@ -62,6 +86,7 @@ export function ArchiveSearch({ onNavigateTab, onSelectGalleryItem }: ArchiveSea
   };
 
   const hasQuery = query.trim().length > 0;
+  const waitingForSearch = hasQuery && !searchFn;
 
   return (
     <div ref={containerRef} className="print-hidden relative w-full sm:w-72 lg:w-80">
@@ -78,8 +103,12 @@ export function ArchiveSearch({ onNavigateTab, onSelectGalleryItem }: ArchiveSea
           id="global-archive-search"
           type="search"
           value={query}
-          onFocus={() => setOpen(true)}
+          onFocus={() => {
+            ensureSearchLoaded();
+            setOpen(true);
+          }}
           onChange={(e) => {
+            ensureSearchLoaded();
             setQuery(e.target.value);
             setOpen(true);
           }}
@@ -106,11 +135,13 @@ export function ArchiveSearch({ onNavigateTab, onSelectGalleryItem }: ArchiveSea
       </div>
 
       <div className="sr-only" aria-live="polite" role="status">
-        {hasQuery
-          ? `${totalHits} ${totalHits === 1 ? 'result' : 'results'} across ${groups.length} ${
-              groups.length === 1 ? 'section' : 'sections'
-            } for ${query.trim()}`
-          : ''}
+        {waitingForSearch || isLoadingSearch
+          ? 'Loading archive search index…'
+          : hasQuery
+            ? `${totalHits} ${totalHits === 1 ? 'result' : 'results'} across ${groups.length} ${
+                groups.length === 1 ? 'section' : 'sections'
+              } for ${query.trim()}`
+            : ''}
       </div>
 
       {open && hasQuery && (
@@ -120,56 +151,64 @@ export function ArchiveSearch({ onNavigateTab, onSelectGalleryItem }: ArchiveSea
           aria-label="Archive search results"
           className="absolute right-0 mt-1.5 w-full sm:w-[26rem] max-h-[26rem] overflow-y-auto rounded-xl bg-white border border-[#8C8377] shadow-lg z-40 divide-y divide-[#DFD8CC]"
         >
-          <div className="px-3.5 py-2 bg-[#EFEAE0] flex items-center justify-between text-xs font-mono-ref text-[#2B3A4A]">
-            <span>
-              {totalHits} {totalHits === 1 ? 'match' : 'matches'} for “{query.trim()}”
-            </span>
-            <span>Esc to close</span>
-          </div>
-
-          {groups.length === 0 ? (
-            <div className="p-4 text-sm text-[#57524C]">
-              No verified records match “{query.trim()}”. Try a surname (e.g. Timmis), house number (e.g. 956), or year (e.g. 1964).
+          {waitingForSearch ? (
+            <div className="p-4 text-sm text-[#57524C]" role="status" aria-live="polite">
+              Loading archive search index…
             </div>
           ) : (
-            groups.map((group) => (
-              <div key={group.section} className="p-2">
-                <div className="px-2 py-1 text-xs font-mono-ref uppercase tracking-wider text-[#9E3B2E] flex items-center justify-between">
-                  <span>{group.section}</span>
-                  <span>{group.hits.length}</span>
-                </div>
-                <ul className="space-y-0.5">
-                  {group.hits.slice(0, 6).map((hit) => (
-                    <li key={hit.id}>
-                      <button
-                        type="button"
-                        onClick={() => handleSelectHit(hit)}
-                        className="w-full text-left px-2.5 py-2 rounded-lg hover:bg-[#F7F4EE] transition-colors cursor-pointer"
-                      >
-                        <div className="text-sm font-semibold text-[#1E1C1A] leading-snug">
-                          {hit.title}
-                        </div>
-                        <div className="text-xs text-[#57524C] truncate mt-0.5">{hit.subtitle}</div>
-                      </button>
-                    </li>
-                  ))}
-                  {group.hits.length > 6 && (
-                    <li>
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setOpen(false);
-                          onNavigateTab(group.tab);
-                        }}
-                        className="w-full text-left px-2.5 py-1.5 text-xs font-mono-ref text-[#2B3A4A] hover:underline cursor-pointer"
-                      >
-                        View all {group.hits.length} matches in {group.section} →
-                      </button>
-                    </li>
-                  )}
-                </ul>
+            <>
+              <div className="px-3.5 py-2 bg-[#EFEAE0] flex items-center justify-between text-xs font-mono-ref text-[#2B3A4A]">
+                <span>
+                  {totalHits} {totalHits === 1 ? 'match' : 'matches'} for “{query.trim()}”
+                </span>
+                <span>Esc to close</span>
               </div>
-            ))
+
+              {groups.length === 0 ? (
+                <div className="p-4 text-sm text-[#57524C]">
+                  No verified records match “{query.trim()}”. Try a surname (e.g. Timmis), house number (e.g. 956), or year (e.g. 1964).
+                </div>
+              ) : (
+                groups.map((group) => (
+                  <div key={group.section} className="p-2">
+                    <div className="px-2 py-1 text-xs font-mono-ref uppercase tracking-wider text-[#9E3B2E] flex items-center justify-between">
+                      <span>{group.section}</span>
+                      <span>{group.hits.length}</span>
+                    </div>
+                    <ul className="space-y-0.5">
+                      {group.hits.slice(0, 6).map((hit) => (
+                        <li key={hit.id}>
+                          <button
+                            type="button"
+                            onClick={() => handleSelectHit(hit)}
+                            className="w-full text-left px-2.5 py-2 rounded-lg hover:bg-[#F7F4EE] transition-colors cursor-pointer"
+                          >
+                            <div className="text-sm font-semibold text-[#1E1C1A] leading-snug">
+                              {hit.title}
+                            </div>
+                            <div className="text-xs text-[#57524C] truncate mt-0.5">{hit.subtitle}</div>
+                          </button>
+                        </li>
+                      ))}
+                      {group.hits.length > 6 && (
+                        <li>
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setOpen(false);
+                              onNavigateTab(group.tab);
+                            }}
+                            className="w-full text-left px-2.5 py-1.5 text-xs font-mono-ref text-[#2B3A4A] hover:underline cursor-pointer"
+                          >
+                            View all {group.hits.length} matches in {group.section} →
+                          </button>
+                        </li>
+                      )}
+                    </ul>
+                  </div>
+                ))
+              )}
+            </>
           )}
         </div>
       )}

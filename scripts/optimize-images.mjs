@@ -29,7 +29,7 @@ const LOSSLESS_DOCUMENTS = new Set([
   'tna_ir132_6_bucknall.png',
 ]);
 
-const THUMB_WIDTHS = [480, 800];
+const THUMB_WIDTHS = [480, 800, 1600];
 const THUMB_QUALITY = 78;
 const PHOTO_FULL_QUALITY = 82;
 const WEBP_EFFORT = 6;
@@ -52,6 +52,7 @@ async function run() {
   let totalFullWebpBytes = 0;
   let total480Bytes = 0;
   let total800Bytes = 0;
+  let total1600Bytes = 0;
 
   for (const entry of manifest) {
     const file = entry.file;
@@ -114,11 +115,16 @@ async function run() {
         } else if (targetWidth === 800) {
           record.w800 = `/images/optimized/${thumbFilename}`;
           total800Bytes += thumbBuffer.length;
+        } else if (targetWidth === 1600) {
+          record.w1600 = `/images/optimized/${thumbFilename}`;
+          total1600Bytes += thumbBuffer.length;
         }
       } else if (targetWidth === 480) {
         total480Bytes += fullBuffer.length;
       } else if (targetWidth === 800) {
         total800Bytes += fullBuffer.length;
+      } else if (targetWidth === 1600) {
+        total1600Bytes += fullBuffer.length;
       }
     }
 
@@ -154,7 +160,7 @@ async function run() {
     `Optimized ${manifest.length} images -> ${generatedFiles.size} WebP derivatives in public/images/optimized/ (pruned ${prunedCount} stale).`
   );
   console.log(
-    `Size summary: originals ${mb(totalOriginalBytes)} MiB | full WebP ${mb(totalFullWebpBytes)} MiB | 800w set ${mb(total800Bytes)} MiB | 480w set ${mb(total480Bytes)} MiB`
+    `Size summary: originals ${mb(totalOriginalBytes)} MiB | full WebP ${mb(totalFullWebpBytes)} MiB | 1600w set ${mb(total1600Bytes)} MiB | 800w set ${mb(total800Bytes)} MiB | 480w set ${mb(total480Bytes)} MiB`
   );
   console.log(`Hero variant: ${JSON.stringify(sortedVariants[HERO_FILE])}`);
 }
