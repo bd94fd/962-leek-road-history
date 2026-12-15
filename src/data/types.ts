@@ -86,6 +86,7 @@ export interface ImageVariant {
 export interface GalleryItem {
   file: string;
   caption: string;
+  alt: string;
   category: GalleryCategory;
   source: string;
   date: string;

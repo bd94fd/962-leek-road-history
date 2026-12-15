@@ -27,7 +27,8 @@ const VALID_CATEGORIES = new Set([
   'Archive Records',
   'Geology & Mining',
 ]);
-const REQUIRED_PROVENANCE_FIELDS = ['caption', 'category', 'source', 'date', 'license'];
+const REQUIRED_PROVENANCE_FIELDS = ['caption', 'alt', 'category', 'source', 'date', 'license'];
+const MIN_ALT_LENGTH = 40;
 
 const errors = [];
 
@@ -131,6 +132,19 @@ manifestEntries.forEach((entry, index) => {
     const val = typeof entry[field] === 'string' ? entry[field].trim() : '';
     if (!val) {
       addError(`${ctx} (${file || 'unknown'}): missing or empty required provenance field "${field}"`);
+    }
+  }
+
+  if (typeof entry.alt === 'string' && entry.alt.trim()) {
+    const trimmedAlt = entry.alt.trim();
+    const trimmedCaption = typeof entry.caption === 'string' ? entry.caption.trim() : '';
+    if (trimmedAlt.length < MIN_ALT_LENGTH) {
+      addError(
+        `${ctx} (${file || 'unknown'}): "alt" must be at least ${MIN_ALT_LENGTH} characters (got ${trimmedAlt.length})`
+      );
+    }
+    if (trimmedCaption && trimmedAlt.toLowerCase() === trimmedCaption.toLowerCase()) {
+      addError(`${ctx} (${file || 'unknown'}): "alt" must be distinct from "caption"`);
     }
   }
 

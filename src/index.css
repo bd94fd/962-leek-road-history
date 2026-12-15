@@ -30,20 +30,93 @@
 @layer base {
   body {
     font-family: 'Inter', 'Inter Fallback', system-ui, -apple-system, sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
     background-color: #f7f4ee;
     color: #1e1c1a;
   }
 
   h1, h2, h3, .font-serif-display {
     font-family: 'Newsreader', 'Newsreader Fallback', Georgia, serif;
+    letter-spacing: -0.02em;
   }
 
   .font-mono-ref {
     font-family: 'JetBrains Mono', 'JetBrains Mono Fallback', ui-monospace, monospace;
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
   }
+
+  :focus-visible {
+    outline: 2px solid #2b3a4a;
+    outline-offset: 2px;
+  }
+}
+
+.prose-measure {
+  max-width: 65ch;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.lightbox-surface :focus-visible,
+dialog.lightbox-surface:focus-visible {
+  outline: 2px solid #f7f4ee;
+  outline-offset: 2px;
+}
+
+dialog.lightbox-dialog::backdrop {
+  background-color: rgba(0, 0, 0, 0.85);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }
 
 .gallery-card {
   content-visibility: auto;
   contain-intrinsic-size: auto 340px;
+}
+
+@media print {
+  @page {
+    margin: 14mm;
+  }
+
+  body {
+    background-color: #ffffff !important;
+    color: #1e1c1a !important;
+    font-size: 11pt;
+    line-height: 1.5;
+  }
+
+  .print-hidden,
+  dialog {
+    display: none !important;
+  }
+
+  .print-only-block {
+    display: block !important;
+  }
+
+  .print-section {
+    break-before: auto;
+    page-break-inside: auto;
+    margin-bottom: 1.5rem;
+  }
+
+  section,
+  article,
+  figure {
+    box-shadow: none !important;
+    break-inside: avoid;
+  }
+
+  .gallery-card {
+    content-visibility: visible !important;
+  }
 }

@@ -1,0 +1,100 @@
+import type { GalleryCategory } from '../data/types';
+
+export type TabId =
+  | 'overview'
+  | 'timeline'
+  | 'terrace'
+  | 'residents'
+  | 'prices'
+  | 'gallery'
+  | 'checklist';
+
+export const VALID_TABS: readonly TabId[] = [
+  'overview',
+  'timeline',
+  'terrace',
+  'residents',
+  'prices',
+  'gallery',
+  'checklist',
+];
+
+export const VALID_GALLERY_CATEGORIES: readonly ('All' | GalleryCategory)[] = [
+  'All',
+  'Architecture & 962',
+  'Historic Photographs',
+  'Maps & Aerials',
+  'Archive Records',
+  'Geology & Mining',
+];
+
+export interface ArchiveUrlState {
+  tab: TabId;
+  cat: 'All' | GalleryCategory;
+  img: string | null;
+}
+
+function isValidTab(value: string | null): value is TabId {
+  return value !== null && (VALID_TABS as readonly string[]).includes(value);
+}
+
+function isValidCategory(value: string | null): value is 'All' | GalleryCategory {
+  return value !== null && (VALID_GALLERY_CATEGORIES as readonly string[]).includes(value);
+}
+
+/**
+ * Parses URL hash parameters into validated archive state.
+ * Supports canonical `#tab=gallery&cat=...&img=...` as well as
+ * `#/gallery?category=...&image=...` and shorthand `#residents`.
+ */
+export function parseHashState(hash: string, validFiles?: ReadonlySet<string>): ArchiveUrlState {
+  const cleaned = hash.replace(/^#/, '').trim();
+  if (!cleaned) {
+    return { tab: 'overview', cat: 'All', img: null };
+  }
+
+  let rawTab: string | null = null;
+  let rawCat: string | null = null;
+  let rawImg: string | null = null;
+
+  if (cleaned.includes('=') && !cleaned.startsWith('/') && !cleaned.includes('?')) {
+    const params = new URLSearchParams(cleaned);
+    rawTab = params.get('tab');
+    rawCat = params.get('cat') ?? params.get('category');
+    rawImg = params.get('img') ?? params.get('image') ?? params.get('file');
+  } else {
+    const [pathPart, queryPart] = cleaned.split('?');
+    const normalizedPath = pathPart.replace(/^\/+/, '').toLowerCase();
+    rawTab = normalizedPath || null;
+    if (queryPart) {
+      const params = new URLSearchParams(queryPart);
+      rawCat = params.get('cat') ?? params.get('category');
+      rawImg = params.get('img') ?? params.get('image') ?? params.get('file');
+    }
+  }
+
+  const tab: TabId = isValidTab(rawTab) ? rawTab : 'overview';
+  const cat: 'All' | GalleryCategory = isValidCategory(rawCat) ? rawCat : 'All';
+  const img =
+    rawImg && (!validFiles || validFiles.has(rawImg)) ? rawImg : null;
+
+  return { tab, cat, img };
+}
+
+/**
+ * Serializes archive state to a canonical URL hash string.
+ */
+export function buildHashState(state: ArchiveUrlState): string {
+  const params = new URLSearchParams();
+  if (state.tab !== 'overview' || state.cat !== 'All' || state.img) {
+    params.set('tab', state.tab);
+  }
+  if (state.tab === 'gallery' && state.cat !== 'All') {
+    params.set('cat', state.cat);
+  }
+  if (state.img) {
+    params.set('img', state.img);
+  }
+  const serialized = params.toString();
+  return serialized ? `#${serialized}` : '';
+}

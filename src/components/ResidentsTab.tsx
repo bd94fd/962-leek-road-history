@@ -1,8 +1,18 @@
-import { useMemo } from 'react';
+import { useMemo, useState } from 'react';
+import { Search, X } from 'lucide-react';
+import { RESIDENT_EVIDENCE } from '../data/evidenceLinks';
 import { RESIDENTS } from '../data/residentsData';
+import type { GalleryItem } from '../data/types';
 import { CitationList } from './CitationList';
+import { EvidencePills } from './EvidencePills';
 
-export default function ResidentsTab() {
+interface ResidentsTabProps {
+  onSelectImage?: (item: GalleryItem, items?: GalleryItem[]) => void;
+}
+
+export default function ResidentsTab({ onSelectImage }: ResidentsTabProps) {
+  const [keyword, setKeyword] = useState('');
+
   const residentStats = useMemo(() => {
     const nums = RESIDENTS.map((r) => r.numericOrder).sort((a, b) => a - b);
     return {
@@ -13,39 +23,111 @@ export default function ResidentsTab() {
     };
   }, []);
 
+  const filteredResidents = useMemo(() => {
+    const q = keyword.trim().toLowerCase();
+    if (!q) return RESIDENTS;
+    return RESIDENTS.filter((r) =>
+      `${r.oldNo} ${r.name} ${r.dates} ${r.tradeOrRole} ${r.biography} ${r.highlight ?? ''}`
+        .toLowerCase()
+        .includes(q)
+    );
+  }, [keyword]);
+
   return (
     <section className="space-y-4">
-      <div className="bg-white rounded-xl border border-[#DFD8CC] p-6">
-        <h2 className="text-2xl font-bold mb-1">Verified Pre-1950s Trent Terrace Residents</h2>
-        <p className="text-sm text-[#57524C]">
-          <strong>{residentStats.count} confirmed anchor households</strong> across low mixed odd-and-even numbers spanning <strong>Nos. {residentStats.minNo}–{residentStats.maxNo}</strong> (<strong>{residentStats.numbersList}</strong>). Use these surnames to orient the 1911/1921 Census enumerator walk and 1910 IR 58 field book (strictly excluding Ball Lane, Norton Green, ST6 8PE).
-        </p>
+      <div className="bg-white rounded-xl border border-[#DFD8CC] p-6 space-y-4">
+        <div>
+          <h2 className="text-2xl font-bold mb-1">Verified Pre-1950s Trent Terrace Residents</h2>
+          <p className="prose-measure text-[#57524C]">
+            <strong>{residentStats.count} confirmed anchor households</strong> across low mixed odd-and-even numbers spanning <strong>Nos. {residentStats.minNo}–{residentStats.maxNo}</strong> (<strong>{residentStats.numbersList}</strong>). Use these surnames to orient the 1911/1921 Census enumerator walk and 1910 IR 58 field book (strictly excluding Ball Lane, Norton Green, ST6 8PE).
+          </p>
+        </div>
+
+        <div className="print-hidden flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2 border-t border-[#DFD8CC]">
+          <div className="relative w-full sm:max-w-sm">
+            <label htmlFor="residents-search" className="sr-only">
+              Filter residents by surname, house number or trade
+            </label>
+            <Search
+              className="w-4 h-4 text-[#57524C] pointer-events-none absolute left-3 top-1/2 -translate-y-1/2"
+              aria-hidden="true"
+            />
+            <input
+              id="residents-search"
+              type="search"
+              value={keyword}
+              onChange={(e) => setKeyword(e.target.value)}
+              placeholder="Filter residents by surname, number or trade…"
+              className="w-full min-h-[40px] pl-9 pr-8 py-1.5 rounded-lg bg-[#F7F4EE] border border-[#8C8377] text-sm text-[#1E1C1A] placeholder:text-[#57524C]"
+            />
+            {keyword && (
+              <button
+                type="button"
+                onClick={() => setKeyword('')}
+                aria-label="Clear resident filter"
+                className="absolute right-2 top-1/2 -translate-y-1/2 p-1 text-[#57524C] hover:text-[#1E1C1A] cursor-pointer"
+              >
+                <X className="w-4 h-4" aria-hidden="true" />
+              </button>
+            )}
+          </div>
+          <p className="text-xs font-mono-ref text-[#57524C]" aria-live="polite" role="status">
+            Showing {filteredResidents.length} of {RESIDENTS.length} verified households
+          </p>
+        </div>
       </div>
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        {RESIDENTS.map((r) => (
-          <article key={r.oldNo + r.name} className="bg-white rounded-xl border border-[#DFD8CC] p-5 space-y-2.5">
-            <div className="flex items-center justify-between gap-2">
-              <span className="font-mono-ref text-xs font-bold px-2.5 py-1 rounded bg-[#2B3A4A] text-white">
-                {r.oldNo} Trent Terrace
-              </span>
-              {r.highlight && (
-                <span className="text-xs font-semibold px-2.5 py-1 rounded bg-[#B08434]/15 text-[#8A6420]">
-                  {r.highlight}
-                </span>
-              )}
-            </div>
-            <h3 className="text-lg font-bold">{r.name}</h3>
-            <p className="text-xs font-medium text-[#9E3B2E]">
-              {r.dates} · {r.tradeOrRole}
-            </p>
-            <p className="text-sm text-[#57524C] leading-relaxed">{r.biography}</p>
-            <div className="pt-2 border-t border-[#DFD8CC] flex items-center gap-1.5 flex-wrap">
-              <span className="text-[11px] font-mono-ref text-[#57524C]/80">Sources:</span>
-              <CitationList sourceIds={r.sourceIds} compact />
-            </div>
-          </article>
-        ))}
-      </div>
+
+      {filteredResidents.length === 0 ? (
+        <div className="bg-white rounded-xl border border-[#8C8377] p-6 text-center space-y-3">
+          <p className="text-base text-[#57524C]">
+            No verified resident records match “{keyword.trim()}”.
+          </p>
+          <button
+            type="button"
+            onClick={() => setKeyword('')}
+            className="px-4 py-2 min-h-[40px] rounded-lg bg-[#9E3B2E] text-white text-sm font-medium cursor-pointer hover:bg-[#822E23]"
+          >
+            Reset resident filter
+          </button>
+        </div>
+      ) : (
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          {filteredResidents.map((r) => {
+            const evidenceFiles = RESIDENT_EVIDENCE[r.oldNo] ?? [];
+            return (
+              <article
+                key={r.oldNo + r.name}
+                className="bg-white rounded-xl border border-[#DFD8CC] p-5 space-y-2.5"
+              >
+                <div className="flex items-center justify-between gap-2 flex-wrap">
+                  <span className="font-mono-ref text-xs font-bold px-2.5 py-1 rounded bg-[#2B3A4A] text-white">
+                    {r.oldNo} Trent Terrace
+                  </span>
+                  {r.highlight && (
+                    <span className="text-xs font-semibold px-2.5 py-1 rounded bg-[#B08434]/15 text-[#755318]">
+                      {r.highlight}
+                    </span>
+                  )}
+                </div>
+                <h3 className="text-lg font-bold">{r.name}</h3>
+                <p className="text-xs font-medium text-[#9E3B2E]">
+                  {r.dates} · {r.tradeOrRole}
+                </p>
+                <p className="prose-measure text-[#57524C]">{r.biography}</p>
+                <div className="pt-2 border-t border-[#DFD8CC] space-y-1.5">
+                  <div className="flex items-center gap-1.5 flex-wrap">
+                    <span className="text-xs font-mono-ref text-[#57524C]">Sources:</span>
+                    <CitationList sourceIds={r.sourceIds} compact />
+                  </div>
+                  {evidenceFiles.length > 0 && (
+                    <EvidencePills files={evidenceFiles} onSelectImage={onSelectImage} />
+                  )}
+                </div>
+              </article>
+            );
+          })}
+        </div>
+      )}
     </section>
   );
 }

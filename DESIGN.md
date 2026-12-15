@@ -16,7 +16,8 @@
 | `potteries-brick` | `#9E3B2E` | Primary accent (Edwardian red brick, active tabs, highlights for No. 962) |
 | `blue-brick` | `#2B3A4A` | Secondary accent (Staffordshire blue-brick plinth, archive reference badges) |
 | `brass-gold` | `#B08434` | Heritage accents, WWI / civic callouts |
-| `border-hairline` | `#DFD8CC` | 1px editorial dividers and card borders |
+| `border-hairline` | `#DFD8CC` | 1px editorial dividers and passive card borders |
+| `border-interactive` | `#8C8377` | WCAG 1.4.11 (>= 3:1) borders on interactive controls, inputs, buttons and cards |
 
 ## 3. Typography
 - **Display / Headings:** `Newsreader` (serif), weights 600–700, tight tracking (`-0.02em`).
