@@ -14,8 +14,14 @@ export const TIMELINE: TimelineEvent[] = [
     era: 'Medieval',
     title: 'Hulton Abbey Cistercian Coal & Fishponds',
     detail:
-      'Cistercian monks of Hulton Abbey worked surface coal outcrops around Bucknall and maintained fishponds along the River Trent.',
-    sourceIds: ['vch_staffs_vol8', 'thepotteries_hanley_bucknall'],
+      'Founded in 1223 by Henry de Audley with Bucknall lands (royal confirmation 1256 citing a mill and fishery); Cistercian monks of Hulton Abbey (Scheduled Monument 1021284) worked surface coal outcrops around Bucknall and maintained fishponds along the River Trent. Later Hulton manor court frankpledge (1611) covered Bucknall, and "Abbey Bridge" carried the Hanley road over the Trent by 1733.',
+    sourceIds: [
+      'historic_england_hulton_abbey',
+      'vch_staffs_vol3_hulton_abbey',
+      'vch_staffs_vol8_hulton',
+      'vch_staffs_vol8',
+      'thepotteries_hanley_bucknall',
+    ],
   },
   {
     year: '1327–1666',
@@ -30,8 +36,8 @@ export const TIMELINE: TimelineEvent[] = [
     era: 'Victorian',
     title: 'Bucknall School Endowment & Rebuilding',
     detail:
-      'Endowed in 1719 under William Shallcross’s will for 12 poor children; rebuilt in 1868 by Henry Ward (architect of Stoke Town Hall).',
-    sourceIds: ['vch_staffs_vol8', 'pasttrack_21120'],
+      'Endowed in 1719 under William Shallcross’s will for 12 poor children (charged on Blakeloe farm by 1825) and rebuilt in 1868 by Henry Ward (architect of Stoke Town Hall); Bucknall-cum-Bagnall chapelry is profiled in the 1870–72 Imperial Gazetteer.',
+    sourceIds: ['vch_staffs_vol8_schools', 'vision_of_britain_bucknall', 'vch_staffs_vol8', 'pasttrack_21120'],
   },
   {
     year: '1798',
@@ -99,6 +105,14 @@ export const TIMELINE: TimelineEvent[] = [
     ],
   },
   {
+    year: '2 Sep 1884',
+    era: 'Victorian',
+    title: 'Earliest Verified Abbey Road Tradesman — Elijah Brookes (29 Abbey Road)',
+    detail:
+      'Elijah Brookes, Machinist, of 29 Abbey Road, Hanley registered Design No. 12184 (Class 1 metal goods: toasting forks) on 2 September 1884 (TNA BT 51/7/12184 / C10158607) — the earliest verified National Archives primary tradesman/resident record along the Abbey Road corridor.',
+    sourceIds: ['tna_bt51_12184'],
+  },
+  {
     year: 'c.1900–1910',
     era: 'Edwardian & WWI',
     title: 'Trent Terrace Construction (41 Bays)',
@@ -135,18 +149,23 @@ export const TIMELINE: TimelineEvent[] = [
     era: 'Interwar & WWII',
     title: 'Staffordshire Record Office Abbey Road / Leek Road Deeds & Liquidation',
     detail:
-      'Deed series D4452/2/3/1/1–19 covering Bucknall Saw Mills and Abbey Road / Leek Road, Bucknall: the July 1917 Cadman lease (/1/1) and 1917 lease (/1/2), 1924–1938 deed schedules (/1/3, Homer/Cadman/Cowlishaw/Bucknall Saw Mills Ltd), 28 July 1938 dedication deed (/1/9), 31 January 1963 Abbey Road conveyance (/1/10), 15 May 1964 Leek Road conveyance (/1/11) bracketing the street-renaming window, 1 October 1965 conveyance to B. D. Bridgwood (£2,400, /1/13), 10 June 1967 conveyance to B. Kelsall (£1,375, /1/16, plan incorporated), 29 December 1967 conveyance to G. A. Hardy (£2,588, /1/15, explicitly reciting "Leek Road (formerly Abbey Road)"), 1969/1970 deeds (/1/18 & /1/19), and the 1980–1981 company liquidation (London Gazette Issue 48276, p. 11450).',
+      'Deed series D4452/2/3/1/1–19 covering Bucknall Saw Mills and Abbey Road / Leek Road, Bucknall: the July 1917 Cadman lease (/1/1) and 1917 lease (/1/2), 1924–1938 deed schedules (/1/3, Homer/Cadman/Cowlishaw/Bucknall Saw Mills Ltd), 28 July 1938 Abbey Road dedication deed to Stoke-on-Trent Corporation (£21, /1/9), 31 January 1963 Abbey Road conveyance (/1/10), 15 May 1964 Leek Road conveyance (/1/11) bracketing the street-renaming window, 1 October 1965 conveyance to B. D. Bridgwood (£2,400, /1/13), 17 January 1967 conveyance to Clover Dairies (Staffs) Ltd (£6,969, /1/14), 10 June 1967 conveyance to B. Kelsall (£1,375, /1/16), 29 December 1967 conveyance to G. A. Hardy (£2,588, /1/15, explicitly reciting "Leek Road (formerly Abbey Road)"), 29 August 1969 conveyance to N. C. Tunstall (£1,440, /1/17), 1969/1970 deeds (/1/18 & /1/19), and the 1980–1981 company liquidation (London Gazette Issue 48276 pp. 11450 & 11453; Final General Meeting Supplement 48542 p. 3117, 3 March 1981).',
     sourceIds: [
       'staffs_ro_d4452',
       'tna_d4452_1_1',
       'tna_d4452_1_3',
+      'tna_d4452_1_9',
       'tna_d4452_1_10',
       'tna_d4452_1_11',
       'tna_d4452_1_13',
+      'tna_d4452_1_14',
       'tna_d4452_1_16',
       'tna_d4452_1_15',
+      'tna_d4452_1_17',
       'tna_d4452_1_19',
       'london_gazette_1980_liquidation',
+      'london_gazette_1980_liquidator',
+      'london_gazette_1981_sawmills_final',
     ],
   },
   {
@@ -170,16 +189,22 @@ export const TIMELINE: TimelineEvent[] = [
     era: 'Interwar & WWII',
     title: 'Interwar Leek Road Housing & Abbey Road Electricity Mains Diversion',
     detail:
-      'The Electrical Review records 86 houses approved on Leek Road, Bucknall for J. Withington (8 Mar 1935, p. 35) and a £2,300 diversion of electricity mains in Abbey Road, Hanley (3 Mar 1939, p. 27), documenting rapid interwar expansion along the corridor.',
-    sourceIds: ['ia_electrical_review_1935', 'ia_electrical_review_1939'],
+      'The Electrical Review records 86 houses approved on Leek Road, Bucknall for J. Withington (8 Mar 1935, p. 35) and a £2,300 diversion of electricity mains in Abbey Road, Hanley (3 Mar 1939, p. 27), alongside interwar municipal estates along the corridor (Leek Road, Hanley: 172 houses; Newhouse Farm, Bucknall: 508; Townsend, Bucknall: 262), Trent (formerly Leek Road) Council Infants’ School (opened 1913), branch libraries at Abbey Hulton (1938) and Bucknall (1955), and Lawn Cemetery on Leek Road (1940).',
+    sourceIds: [
+      'ia_electrical_review_1935',
+      'ia_electrical_review_1939',
+      'vch_staffs_vol8_county_borough',
+      'vch_staffs_vol8_schools',
+      'vch_staffs_vol8_hulton',
+    ],
   },
   {
     year: '1937–1938',
     era: 'Interwar & WWII',
     title: 'Resident G. J. Timmis Serves as Lord Mayor of Stoke-on-Trent',
     detail:
-      'Alderman George James Timmis, J.P. (61 Trent Terrace) served as Lord Mayor of Stoke-on-Trent for 1937–38, attending the Michelin Athletic Club Sports Day in June 1938.',
-    sourceIds: ['stoke_archives_michelin', 'thepotteries_timmis'],
+      'Alderman George James Timmis, J.P. (61 Trent Terrace) served as Lord Mayor of Stoke-on-Trent for 1937–38, attending the Michelin Athletic Club Sports Day in June 1938; the 28 July 1938 Abbey Road land dedication deed (D4452/2/3/1/9) was executed during his mayoral term.',
+    sourceIds: ['stoke_archives_michelin', 'thepotteries_timmis', 'tna_d4452_1_9'],
   },
   {
     year: '23 Aug 1942',

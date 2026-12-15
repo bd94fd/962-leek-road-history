@@ -246,7 +246,7 @@ describe('962 Leek Road House History Archive — Bundle 4 & regression tests', 
       const countByCat = (cat: string) => GALLERY_ITEMS.filter((item) => item.category === cat).length;
 
       // Verify all manifest items have distinct alt >= 40 chars
-      expect(totalGallery).toBe(77);
+      expect(totalGallery).toBe(84);
       for (const item of GALLERY_ITEMS) {
         expect(item.alt.trim().length).toBeGreaterThanOrEqual(40);
         expect(item.alt.trim().toLowerCase()).not.toBe(item.caption.trim().toLowerCase());
@@ -416,7 +416,7 @@ describe('962 Leek Road House History Archive — Bundle 4 & regression tests', 
 
     // Timeline era filter & keyword search
     const edwardianCount = TIMELINE.filter((ev) => ev.era === 'Edwardian & WWI').length;
-    expect(TIMELINE).toHaveLength(24);
+    expect(TIMELINE).toHaveLength(25);
     expect(edwardianCount).toBe(4);
     const edwardianBtn = screen.getByRole('button', {
       name: new RegExp(`Edwardian & WWI \\(${edwardianCount}\\)`, 'i'),
@@ -1224,9 +1224,9 @@ describe('962 Leek Road House History Archive — Bundle 4 & regression tests', 
     expect(stage.scrollTop).toBe(0);
   });
 
-  it('indexes all 32 MAP_LANDMARKS, supports combobox keyboard navigation, and deep-links to focused records with highlight', async () => {
-    // All 32 landmarks are searchable under Historic Map
-    expect(MAP_LANDMARKS).toHaveLength(32);
+  it('indexes all 36 MAP_LANDMARKS, supports combobox keyboard navigation, and deep-links to focused records with highlight', async () => {
+    // All 36 landmarks are searchable under Historic Map
+    expect(MAP_LANDMARKS).toHaveLength(36);
     const ivyGroups = searchArchive('Ivy House');
     const mapGroup = ivyGroups.find((g) => g.section === 'Historic Map');
     expect(mapGroup).toBeTruthy();
