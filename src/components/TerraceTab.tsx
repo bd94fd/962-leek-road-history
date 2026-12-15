@@ -1,77 +1,297 @@
+import { useMemo, useState } from 'react';
 import { Layers } from 'lucide-react';
-import { NORTH_BLOCK, SOUTH_BLOCK, TARGET_BAY } from '../data/terraceLedger';
+import {
+  HOUSE_GALLERY_FILES,
+  resolveEvidenceItems,
+  TERRACE_EVIDENCE,
+} from '../data/evidenceLinks';
+import { TERRACE_SALES } from '../data/pricesData';
+import { NORTH_BLOCK, SOUTH_BLOCK, TARGET_BAY, TERRACE_BAYS } from '../data/terraceLedger';
+import type { GalleryItem, TerraceSale } from '../data/types';
 import { CitationList } from './CitationList';
+import { EvidencePills } from './EvidencePills';
+import { ResponsivePicture } from './ResponsivePicture';
 
-export default function TerraceTab() {
+interface TerraceTabProps {
+  onSelectImage?: (item: GalleryItem, items?: GalleryItem[]) => void;
+}
+
+function normalizeBayHouseNo(displayLabel: string): string {
+  return displayLabel === '938/a' ? '938' : displayLabel;
+}
+
+export default function TerraceTab({ onSelectImage }: TerraceTabProps) {
+  const [selectedHouse, setSelectedHouse] = useState<string>('962');
+
+  const salesByHouse = useMemo(() => {
+    const map = new Map<string, TerraceSale>();
+    for (const row of TERRACE_SALES) {
+      map.set(row.houseNo, row);
+    }
+    return map;
+  }, []);
+
+  const southBays = useMemo(
+    () => TERRACE_BAYS.filter((bay) => bay.block === 'south'),
+    []
+  );
+  const northBays = useMemo(
+    () => TERRACE_BAYS.filter((bay) => bay.block === 'north'),
+    []
+  );
+
+  const selectedBay = useMemo(
+    () => TERRACE_BAYS.find((bay) => bay.displayLabel === selectedHouse) ?? TARGET_BAY,
+    [selectedHouse]
+  );
+
+  const normalizedSelected = normalizeBayHouseNo(selectedBay.displayLabel);
+  const selectedSale = salesByHouse.get(normalizedSelected);
+  const selectedHouseImages = useMemo(
+    () => resolveEvidenceItems(HOUSE_GALLERY_FILES[normalizedSelected] ?? []),
+    [normalizedSelected]
+  );
+
+  const renderBayButton = (bay: (typeof TERRACE_BAYS)[number]) => {
+    const normalized = normalizeBayHouseNo(bay.displayLabel);
+    const hasComparable = salesByHouse.has(normalized);
+    const isTarget = Boolean(bay.isTarget);
+    const isSelected = selectedBay.displayLabel === bay.displayLabel;
+    const roleLabel = isTarget
+      ? 'Target property'
+      : hasComparable
+        ? 'Comparable with sales data'
+        : 'Standard terrace bay';
+
+    return (
+      <button
+        key={bay.displayLabel}
+        type="button"
+        aria-pressed={isSelected}
+        aria-label={`No. ${bay.postalAddresses.join('/')}, ${roleLabel}, Bay ${bay.bayIndexFromRiver} of 41`}
+        onClick={() => setSelectedHouse(bay.displayLabel)}
+        className={`shrink-0 min-w-[46px] min-h-[44px] px-1.5 py-1.5 rounded text-xs font-mono-ref flex flex-col items-center justify-center gap-0.5 cursor-pointer transition-all ${
+          isTarget
+            ? 'bg-[#9E3B2E] text-white font-bold border-2 border-[#9E3B2E] shadow-xs'
+            : hasComparable
+              ? 'bg-[#2B3A4A]/12 text-[#2B3A4A] font-semibold border border-dashed border-[#2B3A4A]'
+              : 'bg-[#F7F4EE] text-[#1E1C1A] border border-[#8C8377] hover:bg-[#EFEAE0]'
+        } ${isSelected ? 'ring-2 ring-[#9E3B2E] ring-offset-2' : ''}`}
+      >
+        <span>{bay.displayLabel}</span>
+        <span aria-hidden="true" className="text-xs leading-none">
+          {isTarget ? '★' : hasComparable ? '◆' : '·'}
+        </span>
+      </button>
+    );
+  };
+
   return (
     <div className="space-y-6">
       <section className="bg-white rounded-xl border border-[#DFD8CC] p-6 space-y-4">
         <div className="flex items-center gap-2">
-          <Layers className="w-5 h-5 text-[#9E3B2E]" />
+          <Layers className="w-5 h-5 text-[#9E3B2E]" aria-hidden="true" />
           <h2 className="text-2xl font-bold">Terrace Block Geometry (21 + 20 Bays)</h2>
         </div>
-        <p className="text-sm text-[#57524C]">
+        <p className="prose-measure text-[#57524C]">
           Verified from 28 official EPCs across <strong>41 physical bays</strong> (42 postal addresses, since <strong>938</strong> and <strong>938a</strong> occupy bay 1). The southern block runs <strong>938/938a + 940–978</strong> ({SOUTH_BLOCK.length} bays, mean 77.3 m²), separated by a central passage from the northern block <strong>980–1018</strong> ({NORTH_BLOCK.length} houses, mean 76.2 m²). <strong>No. 962</strong> is bay <strong>{TARGET_BAY.bayIndexFromRiver}</strong> from the River Trent bridge (12th house north of 940 and {TARGET_BAY.positionFromPassage}th bay south of the central passage).
         </p>
 
-        <div className="space-y-3 pt-2">
+        {/* Non-colour 3-item legend */}
+        <div
+          className="flex flex-wrap items-center gap-4 pt-1 text-xs text-[#1E1C1A]"
+          aria-label="Terrace bay legend"
+        >
+          <span className="inline-flex items-center gap-2">
+            <span
+              aria-hidden="true"
+              className="inline-flex items-center justify-center w-6 h-6 rounded bg-[#9E3B2E] text-white font-bold border-2 border-[#9E3B2E]"
+            >
+              ★
+            </span>
+            <span>Target property (No. 962)</span>
+          </span>
+          <span className="inline-flex items-center gap-2">
+            <span
+              aria-hidden="true"
+              className="inline-flex items-center justify-center w-6 h-6 rounded bg-[#2B3A4A]/12 text-[#2B3A4A] font-semibold border border-dashed border-[#2B3A4A]"
+            >
+              ◆
+            </span>
+            <span>Comparable with sales / EPC data ({TERRACE_SALES.length - 1} bays)</span>
+          </span>
+          <span className="inline-flex items-center gap-2">
+            <span
+              aria-hidden="true"
+              className="inline-flex items-center justify-center w-6 h-6 rounded bg-[#F7F4EE] text-[#1E1C1A] border border-[#8C8377]"
+            >
+              ·
+            </span>
+            <span>Standard terrace bay</span>
+          </span>
+        </div>
+
+        <p className="print-hidden text-xs text-[#57524C]">
+          Select any bay to inspect its block geometry, Land Registry comparables, and linked archival plates. Scroll horizontally on narrow screens to follow linear street order.
+        </p>
+
+        {/* Interactive Linear Terrace Strip with Explicit Central Passage Divider */}
+        <div className="space-y-4 pt-1">
           <div>
             <p className="text-xs font-mono-ref uppercase text-[#57524C] mb-1.5">
               Southern Block · River Trent Bridge End → Central Passage ({SOUTH_BLOCK.length} bays)
             </p>
-            <div className="grid grid-cols-7 sm:grid-cols-11 md:grid-cols-21 gap-1">
-              {SOUTH_BLOCK.map((num) => (
-                <div
-                  key={num}
-                  className={`text-center py-2 rounded text-[11px] font-mono-ref border ${
-                    num === '962'
-                      ? 'bg-[#9E3B2E] text-white font-bold border-[#9E3B2E] shadow-xs'
-                      : num === '956' || num === '964'
-                        ? 'bg-[#2B3A4A]/10 text-[#2B3A4A] border-[#2B3A4A]/30 font-semibold'
-                        : 'bg-[#F7F4EE] text-[#57524C] border-[#DFD8CC]'
-                  }`}
-                >
-                  {num}
-                </div>
-              ))}
+            <div className="overflow-x-auto pb-2">
+              <div className="flex items-stretch gap-1.5 w-max lg:w-full lg:grid lg:grid-cols-21">
+                {southBays.map(renderBayButton)}
+              </div>
             </div>
+          </div>
+
+          {/* Explicit Central Passage Divider */}
+          <div className="flex items-center gap-3 py-1" role="separator" aria-label="Central Passage between 978 and 980">
+            <div className="h-px flex-1 bg-[#8C8377]/60" />
+            <span className="text-xs font-mono-ref uppercase tracking-wider px-3 py-1 rounded-full bg-[#EFEAE0] text-[#2B3A4A] border border-[#8C8377]">
+              Central Passage · Between No. 978 &amp; No. 980
+            </span>
+            <div className="h-px flex-1 bg-[#8C8377]/60" />
           </div>
 
           <div>
             <p className="text-xs font-mono-ref uppercase text-[#57524C] mb-1.5">
               Northern Block · Central Passage → Heath House Lane ({NORTH_BLOCK.length} houses)
             </p>
-            <div className="grid grid-cols-7 sm:grid-cols-10 md:grid-cols-20 gap-1">
-              {NORTH_BLOCK.map((num) => (
-                <div
-                  key={num}
-                  className={`text-center py-2 rounded text-[11px] font-mono-ref border ${
-                    num === '988' || num === '1018'
-                      ? 'bg-[#2B3A4A]/10 text-[#2B3A4A] border-[#2B3A4A]/30 font-semibold'
-                      : 'bg-[#F7F4EE] text-[#57524C] border-[#DFD8CC]'
-                  }`}
-                >
-                  {num}
-                </div>
-              ))}
+            <div className="overflow-x-auto pb-2">
+              <div className="flex items-stretch gap-1.5 w-max lg:w-full lg:grid lg:grid-cols-20">
+                {northBays.map(renderBayButton)}
+              </div>
             </div>
           </div>
         </div>
+
+        {/* Inline Bay Inspector Panel */}
+        <div
+          aria-live="polite"
+          aria-label="Selected terrace bay inspector"
+          className="rounded-xl bg-[#F7F4EE] border border-[#8C8377] p-5 space-y-4"
+        >
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#DFD8CC] pb-3">
+            <div>
+              <span className="text-xs font-mono-ref uppercase tracking-wider text-[#9E3B2E]">
+                Bay Inspector · {selectedBay.block === 'south' ? 'Southern Block' : 'Northern Block'}
+              </span>
+              <h3 className="text-xl font-bold text-[#1E1C1A]">
+                {selectedBay.postalAddresses.join(' / ')} Leek Road
+                {selectedBay.isTarget && ' (Target Property)'}
+              </h3>
+            </div>
+            <span className="text-xs font-mono-ref px-2.5 py-1 rounded bg-[#2B3A4A] text-white">
+              Bay {selectedBay.bayIndexFromRiver} of 41 · {selectedBay.positionFromPassage}
+              {selectedBay.block === 'south' ? ' S of passage' : ' N of passage'}
+            </span>
+          </div>
+
+          {selectedSale ? (
+            <div className="space-y-3">
+              <dl className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                <div className="bg-white rounded-lg p-3 border border-[#DFD8CC]">
+                  <dt className="text-xs uppercase tracking-wider text-[#57524C]">Floor Area</dt>
+                  <dd className="text-sm font-semibold font-mono-ref text-[#1E1C1A] mt-0.5">
+                    {selectedSale.area}
+                  </dd>
+                </div>
+                <div className="bg-white rounded-lg p-3 border border-[#DFD8CC]">
+                  <dt className="text-xs uppercase tracking-wider text-[#57524C]">EPC Band</dt>
+                  <dd className="text-sm font-semibold font-mono-ref text-[#1E1C1A] mt-0.5">
+                    {selectedSale.epc}
+                  </dd>
+                </div>
+                <div className="bg-white rounded-lg p-3 border border-[#DFD8CC]">
+                  <dt className="text-xs uppercase tracking-wider text-[#57524C]">Earliest Sale</dt>
+                  <dd className="text-sm font-semibold font-mono-ref text-[#1E1C1A] mt-0.5">
+                    {selectedSale.earliest}
+                  </dd>
+                </div>
+                <div className="bg-white rounded-lg p-3 border border-[#DFD8CC]">
+                  <dt className="text-xs uppercase tracking-wider text-[#57524C]">Most Recent Sale</dt>
+                  <dd className="text-sm font-semibold font-mono-ref text-[#9E3B2E] mt-0.5">
+                    {selectedSale.latest}
+                  </dd>
+                </div>
+              </dl>
+              <p className="prose-measure text-[#57524C]">
+                <strong>Archive notes:</strong> {selectedSale.notes}
+              </p>
+              <div className="flex items-center gap-1.5 flex-wrap">
+                <span className="text-xs font-mono-ref text-[#57524C]">Sources:</span>
+                <CitationList sourceIds={selectedSale.sourceIds} compact />
+              </div>
+            </div>
+          ) : (
+            <p className="prose-measure text-[#57524C]">
+              No individual HM Land Registry comparable record is logged for{' '}
+              <strong>No. {selectedBay.postalAddresses.join('/')}</strong> in the current benchmark table. It occupies bay {selectedBay.bayIndexFromRiver} from the River Trent bridge in the {selectedBay.block === 'south' ? 'southern' : 'northern'} block.
+            </p>
+          )}
+
+          <p className="text-xs text-[#57524C] border-t border-[#DFD8CC] pt-2.5">
+            <strong>Pre-1950s Trent Terrace number:</strong>{' '}
+            {selectedBay.numberingBridge.status === 'unproven'
+              ? 'Unproven — awaiting TNA IR 58 / 1950s renumbering schedule.'
+              : selectedBay.numberingBridge.pre1950sNumber}
+          </p>
+
+          {selectedHouseImages.length > 0 && (
+            <div className="space-y-2 pt-2 border-t border-[#DFD8CC]">
+              <p className="text-xs font-mono-ref uppercase tracking-wider text-[#2B3A4A]">
+                Linked Archival Plates for No. {normalizedSelected} ({selectedHouseImages.length})
+              </p>
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                {selectedHouseImages.map((img) => (
+                  <button
+                    key={img.file}
+                    type="button"
+                    onClick={() => onSelectImage?.(img, selectedHouseImages)}
+                    className="group text-left bg-white rounded-lg border border-[#8C8377] overflow-hidden hover:border-[#9E3B2E] transition-colors cursor-pointer"
+                  >
+                    <div className="bg-[#EFEAE0] p-1.5 flex items-center justify-center h-28">
+                      <ResponsivePicture
+                        file={img.file}
+                        alt={img.alt}
+                        variant={img.variant}
+                        mode="responsive"
+                        sizes="240px"
+                        loading="lazy"
+                        className="max-h-full w-auto object-contain"
+                      />
+                    </div>
+                    <div className="p-2 text-xs text-[#1E1C1A] leading-snug">
+                      {img.caption}
+                    </div>
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
+        </div>
+
+        <EvidencePills files={TERRACE_EVIDENCE.geometry} onSelectImage={onSelectImage} />
       </section>
 
       <section className="grid grid-cols-1 md:grid-cols-2 gap-6">
         <div className="bg-white rounded-xl border border-[#DFD8CC] p-6 space-y-3">
           <h3 className="text-xl font-bold">Edwardian Elevation &amp; Handed Pairing</h3>
-          <ul className="text-sm text-[#57524C] space-y-2 list-disc pl-5">
+          <ul className="prose-measure text-[#57524C] space-y-2 list-disc pl-5">
             <li>Flush-to-pavement frontage in <strong>Flemish bond</strong> over a Staffordshire <strong>blue-brick plinth</strong>.</li>
             <li>Cream-and-black chequer string course, dentilled eaves, and keystone-and-bracket hood lintels (painted white on No. 962).</li>
             <li><strong>Mirrored pair:</strong> 962’s front door sits on its south side paired with 960’s; 964 and 962 meet window-to-window.</li>
             <li>Narrow first-floor window directly over the front door lights Bedroom 3 above the hall.</li>
           </ul>
+          <EvidencePills files={TERRACE_EVIDENCE.elevation} onSelectImage={onSelectImage} />
         </div>
         <div className="bg-white rounded-xl border border-[#DFD8CC] p-6 space-y-3">
           <h3 className="text-xl font-bold">Comparable Interior Layouts (Nos. 956 &amp; 1018)</h3>
-          <ul className="text-sm text-[#57524C] space-y-2 list-disc pl-5">
+          <ul className="prose-measure text-[#57524C] space-y-2 list-disc pl-5">
             <li>
               Mid-terrace comparable <strong>956 Leek Road</strong> (auction 19 Jan 2027) has an official EPC area of <strong>79 m²</strong> and an agent floorplan measuring <strong>76.0 m²</strong> above ground (ground floor 38.3 m², first floor 37.7 m²) plus an <strong>18.9 m² gross cellar</strong> (main cellar room 4.50 × 3.46 m = <strong>15.57 m²</strong>).
             </li>
@@ -80,8 +300,9 @@ export default function TerraceTab() {
             </li>
             <li>Rear elevation of 956 is in English Garden Wall bond with a canted bay and an original red-brick, slate-roofed double outbuilding at the garden foot.</li>
           </ul>
-          <div className="pt-2 border-t border-[#DFD8CC]">
+          <div className="pt-2 border-t border-[#DFD8CC] space-y-2">
             <CitationList sourceIds={['epc_962', 'property_956_listing', 'epc_1018', 'property_1018_listing']} compact />
+            <EvidencePills files={TERRACE_EVIDENCE.comparables} onSelectImage={onSelectImage} />
           </div>
         </div>
       </section>

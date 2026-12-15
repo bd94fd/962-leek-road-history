@@ -1,4 +1,4 @@
-import { describe, expect, it, vi } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { act, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import App from './App';
@@ -6,14 +6,29 @@ import {
   AUDIT_CORRECTIONS,
   CHECKLIST,
   GALLERY_ITEMS,
+  HERO_GALLERY_ITEM,
   KEY_FACTS,
   RESIDENTS,
   VIDEOS,
 } from './data/historyData';
 
-describe('962 Leek Road House History Archive smoke tests', () => {
-  it('renders the initial Overview tab with key facts, clickable citations, audit rows, geology/environment, films, and responsive WebP hero image', () => {
+describe('962 Leek Road House History Archive — Bundle 4 & regression tests', () => {
+  beforeEach(() => {
+    window.history.replaceState(null, '', '/');
+    localStorage.clear();
+  });
+
+  it('renders skip link, 4 semantic landmarks, Overview key facts, citations, films with new-tab notices, and distinct hero alt text', () => {
     render(<App />);
+
+    // Skip link & 4 landmarks
+    const skipLink = screen.getByRole('link', { name: 'Skip to main content' });
+    expect(skipLink.getAttribute('href')).toBe('#main-content');
+    expect(screen.getByRole('banner')).toBeTruthy();
+    expect(screen.getByRole('navigation', { name: 'Archive sections' })).toBeTruthy();
+    const main = screen.getByRole('main');
+    expect(main.getAttribute('id')).toBe('main-content');
+    expect(screen.getByRole('contentinfo')).toBeTruthy();
 
     expect(screen.getByRole('heading', { level: 1, name: /962 Leek Road/i })).toBeTruthy();
     expect(screen.getByRole('heading', { level: 2, name: 'Executive Headline' })).toBeTruthy();
@@ -24,7 +39,7 @@ describe('962 Leek Road House History Archive smoke tests', () => {
       expect(screen.getByText(fact.value)).toBeTruthy();
     }
 
-    // Clickable inline citation check (e.g. 962 EPC certificate)
+    // Clickable inline citation check (e.g. 962 EPC certificate) with new-tab notice
     const epcCitationLink = screen.getAllByRole('link', {
       name: /962 Leek Road EPC \(0857-2826-7964-9103-2761\)/i,
     })[0];
@@ -32,6 +47,8 @@ describe('962 Leek Road House History Archive smoke tests', () => {
       'https://find-energy-certificate.service.gov.uk/energy-certificate/0857-2826-7964-9103-2761'
     );
     expect(epcCitationLink.getAttribute('target')).toBe('_blank');
+    expect(epcCitationLink.getAttribute('rel')).toContain('noopener');
+    expect(epcCitationLink.textContent).toContain('(opens in new tab)');
 
     expect(
       screen.getByRole('heading', {
@@ -53,13 +70,17 @@ describe('962 Leek Road House History Archive smoke tests', () => {
       screen.getByRole('heading', { level: 2, name: 'Archival & Local Films' })
     ).toBeTruthy();
     for (const video of VIDEOS) {
-      const link = screen.getByRole('link', { name: video.title });
+      const link = screen.getByRole('link', {
+        name: new RegExp(video.title.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i'),
+      });
       expect(link.getAttribute('href')).toBe(video.url);
+      expect(link.getAttribute('rel')).toContain('noopener');
+      expect(link.textContent).toContain('(opens in new tab)');
     }
 
-    const heroImage = screen.getByAltText(
-      'Facade of 966, 964 and 962 Leek Road with 962 plaque visible'
-    );
+    // Hero image uses distinct descriptive alt inside a semantic <button>
+    const heroImage = screen.getByAltText(HERO_GALLERY_ITEM.alt);
+    expect(heroImage.closest('button')).toBeTruthy();
     expect(heroImage.getAttribute('src')).toBe('/images/facade_966_964_962_leek_road.png');
     expect(heroImage.getAttribute('width')).toBe('1280');
     expect(heroImage.getAttribute('height')).toBe('712');
@@ -75,20 +96,41 @@ describe('962 Leek Road House History Archive smoke tests', () => {
     expect(webpSource!.getAttribute('sizes')).toBe('(min-width: 1024px) 672px, 100vw');
   });
 
-  it('switches across all 7 archive tabs (including React.lazy tabs) and renders each section heading and content including 7 residents', async () => {
+  it('supports WAI-ARIA tablist keyboard navigation (ArrowRight/ArrowLeft/Home/End) and switches all 7 tabs', async () => {
     const user = userEvent.setup();
     render(<App />);
 
-    const nav = screen.getByRole('navigation', { name: 'Archive sections' });
+    const tablist = screen.getByRole('tablist', { name: 'Archive sections' });
+    const tabs = within(tablist).getAllByRole('tab');
+    expect(tabs).toHaveLength(7);
+    expect(tabs[0].getAttribute('aria-selected')).toBe('true');
+    expect(tabs[0].getAttribute('tabindex')).toBe('0');
+    expect(tabs[1].getAttribute('tabindex')).toBe('-1');
 
+    // Keyboard roving tabindex: ArrowRight -> Timeline, End -> Checklist, Home -> Overview
+    tabs[0].focus();
+    await user.keyboard('{ArrowRight}');
+    expect(document.activeElement).toBe(tabs[1]);
+    expect(tabs[1].getAttribute('aria-selected')).toBe('true');
+    expect(await screen.findByRole('heading', { level: 2, name: 'Chronological History: 1066–2026' })).toBeTruthy();
+
+    await user.keyboard('{End}');
+    expect(document.activeElement).toBe(tabs[6]);
+    expect(tabs[6].getAttribute('aria-selected')).toBe('true');
+    expect(await screen.findByRole('heading', { level: 2, name: 'Decisive Offline Archive Checklist' })).toBeTruthy();
+
+    await user.keyboard('{ArrowLeft}');
+    expect(document.activeElement).toBe(tabs[5]);
+    expect(await screen.findByRole('heading', { level: 2, name: `Verified Archive Gallery (${GALLERY_ITEMS.length} Images)` })).toBeTruthy();
+
+    await user.keyboard('{Home}');
+    expect(document.activeElement).toBe(tabs[0]);
+    expect(screen.getByRole('tabpanel')).toBeTruthy();
+
+    // Click through remaining tabs to verify lazy loads & 7 residents
     const tabExpectations: { tabName: string; heading: string; content: RegExp }[] = [
       {
-        tabName: 'Timeline (1066–2026)',
-        heading: 'Chronological History: 1066–2026',
-        content: /Domesday Book — Bucknall/i,
-      },
-      {
-        tabName: 'Terrace & Architecture',
+        tabName: 'Terrace',
         heading: 'Terrace Block Geometry (21 + 20 Bays)',
         content: /Edwardian Elevation & Handed Pairing/i,
       },
@@ -102,60 +144,102 @@ describe('962 Leek Road House History Archive smoke tests', () => {
         heading: '962 Leek Road — Complete 4-Sale Record',
         content: /Full Terrace Sold-Price Benchmark/i,
       },
-      {
-        tabName: `Archive Gallery (${GALLERY_ITEMS.length})`,
-        heading: `Verified Archive Gallery (${GALLERY_ITEMS.length} Images)`,
-        content: /Click any photograph, map, floorplan or document/i,
-      },
-      {
-        tabName: 'Archive Checklist',
-        heading: 'Decisive Offline Archive Checklist',
-        content: new RegExp(`0 / ${CHECKLIST.length} completed`, 'i'),
-      },
-      {
-        tabName: 'Overview & Audit',
-        heading: 'Executive Headline',
-        content: /Research Audit: Original Brief vs Verified Reality/i,
-      },
     ];
 
     for (const { tabName, heading, content } of tabExpectations) {
-      await user.click(within(nav).getByRole('button', { name: tabName }));
+      await user.click(within(tablist).getByRole('tab', { name: tabName }));
       expect(await screen.findByRole('heading', { level: 2, name: heading })).toBeTruthy();
       expect(screen.getAllByText(content).length).toBeGreaterThan(0);
     }
 
-    // Verify all 7 residents render in Residents tab
-    await user.click(within(nav).getByRole('button', { name: 'Residents' }));
+    await user.click(within(tablist).getByRole('tab', { name: 'Residents' }));
     expect(RESIDENTS).toHaveLength(7);
     expect(await screen.findByText(/7 confirmed anchor households/i)).toBeTruthy();
     expect(screen.getByText(/Nos\. 24–81/i)).toBeTruthy();
     expect(screen.getByText(/No\. 81 Trent Terrace/i)).toBeTruthy();
   });
 
-  it('filters the Archive Gallery across all 6 categories with exact expected image counts when IntersectionObserver is unavailable', async () => {
+  it('synchronises activeTab, galleryCategory, and open lightbox image with URL hash parameters and handles hashchange', async () => {
+    window.history.replaceState(
+      null,
+      '',
+      '/#tab=gallery&cat=Archive+Records&img=ia_1914_john_bull_41_trent_terrace.png'
+    );
+    const user = userEvent.setup();
+    render(<App />);
+
+    // Restores gallery tab, category filter, and open lightbox directly from URL hash
+    expect(
+      await screen.findByRole('heading', {
+        level: 2,
+        name: `Verified Archive Gallery (${GALLERY_ITEMS.length} Images)`,
+      })
+    ).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Archive Records (5)' }).getAttribute('aria-pressed')).toBe('true');
+    expect(screen.getByRole('button', { name: 'Close lightbox' })).toBeTruthy();
+    expect(screen.getByText('ia_1914_john_bull_41_trent_terrace.png')).toBeTruthy();
+
+    // Closing lightbox clears img from hash while preserving tab & cat
+    await user.click(screen.getByRole('button', { name: 'Close lightbox' }));
+    expect(window.location.hash).toContain('tab=gallery');
+    expect(window.location.hash).not.toContain('img=');
+
+    // Simulating hashchange navigates to Residents tab
+    act(() => {
+      window.location.hash = '#tab=residents';
+      window.dispatchEvent(new HashChangeEvent('hashchange'));
+    });
+    expect(
+      await screen.findByRole('heading', {
+        level: 2,
+        name: 'Verified Pre-1950s Trent Terrace Residents',
+      })
+    ).toBeTruthy();
+
+    // Invalid hash falls back safely to Overview
+    act(() => {
+      window.location.hash = '#tab=nonexistent&img=does_not_exist.png';
+      window.dispatchEvent(new HashChangeEvent('hashchange'));
+    });
+    expect(await screen.findByRole('heading', { level: 2, name: 'Executive Headline' })).toBeTruthy();
+  });
+
+  it('filters the Archive Gallery across all 6 categories with exact counts, distinct alt text, no line-clamp-2, and keyword search', async () => {
     vi.stubGlobal('IntersectionObserver', undefined);
     try {
       const user = userEvent.setup();
       render(<App />);
 
-      await user.click(screen.getByRole('button', { name: `Archive Gallery (${GALLERY_ITEMS.length})` }));
-      await screen.findByRole('button', { name: 'All' });
+      // Verify all 53 manifest items have distinct alt >= 40 chars
+      expect(GALLERY_ITEMS).toHaveLength(53);
+      for (const item of GALLERY_ITEMS) {
+        expect(item.alt.trim().length).toBeGreaterThanOrEqual(40);
+        expect(item.alt.trim().toLowerCase()).not.toBe(item.caption.trim().toLowerCase());
+      }
+
+      await user.click(screen.getByRole('tab', { name: `Gallery (${GALLERY_ITEMS.length})` }));
+      await screen.findByRole('button', { name: 'All (53)' });
 
       const categoryCounts: [string, number][] = [
-        ['All', 53],
-        ['Architecture & 962', 10],
-        ['Historic Photographs', 19],
-        ['Maps & Aerials', 16],
-        ['Archive Records', 5],
-        ['Geology & Mining', 3],
+        ['All (53)', 53],
+        ['Architecture & 962 (10)', 10],
+        ['Historic Photographs (19)', 19],
+        ['Maps & Aerials (16)', 16],
+        ['Archive Records (5)', 5],
+        ['Geology & Mining (3)', 3],
       ];
 
-      for (const [category, expectedCount] of categoryCounts) {
-        await user.click(screen.getByRole('button', { name: category }));
+      for (const [buttonLabel, expectedCount] of categoryCounts) {
+        const filterBtn = screen.getByRole('button', { name: buttonLabel });
+        await user.click(filterBtn);
+        expect(filterBtn.getAttribute('aria-pressed')).toBe('true');
+
         const figures = screen.getAllByRole('figure');
         expect(figures).toHaveLength(expectedCount);
         expect(figures[0].className).toContain('gallery-card');
+        expect(figures[0].querySelector('button[type="button"]')).toBeTruthy();
+        expect(figures[0].innerHTML).not.toContain('line-clamp-2');
+
         const img = figures[0].querySelector('img');
         const source = figures[0].querySelector('picture > source[type="image/webp"]');
         expect(img?.getAttribute('loading')).toBe('lazy');
@@ -164,6 +248,12 @@ describe('962 Leek Road House History Archive smoke tests', () => {
         expect(img?.getAttribute('height')).toBeTruthy();
         expect(source?.getAttribute('srcset')).toContain('/images/optimized/');
       }
+
+      // Keyword search inside Gallery
+      await user.click(screen.getByRole('button', { name: 'All (53)' }));
+      await user.type(screen.getByLabelText(/Search gallery/i), 'Bentley');
+      expect(screen.getAllByRole('figure').length).toBeGreaterThan(0);
+      expect(screen.getAllByRole('figure').length).toBeLessThan(53);
     } finally {
       vi.unstubAllGlobals();
     }
@@ -192,15 +282,13 @@ describe('962 Leek Road House History Archive smoke tests', () => {
       const user = userEvent.setup();
       render(<App />);
 
-      await user.click(screen.getByRole('button', { name: `Archive Gallery (${GALLERY_ITEMS.length})` }));
-      await screen.findByRole('button', { name: 'All' });
+      await user.click(screen.getByRole('tab', { name: `Gallery (${GALLERY_ITEMS.length})` }));
+      await screen.findByRole('button', { name: 'All (53)' });
 
-      // Initial batch is 9 cards
       expect(screen.getAllByRole('figure')).toHaveLength(9);
       expect(screen.getByTestId('gallery-load-sentinel')).toBeTruthy();
       expect(observeMock).toHaveBeenCalled();
 
-      // Trigger intersection to load next batch -> 18 cards
       act(() => {
         observerCallback?.(
           [{ isIntersecting: true } as IntersectionObserverEntry],
@@ -209,11 +297,9 @@ describe('962 Leek Road House History Archive smoke tests', () => {
       });
       expect(screen.getAllByRole('figure')).toHaveLength(18);
 
-      // Switching category resets visible batch to 9
-      await user.click(screen.getByRole('button', { name: 'Historic Photographs' }));
+      await user.click(screen.getByRole('button', { name: 'Historic Photographs (19)' }));
       expect(screen.getAllByRole('figure')).toHaveLength(9);
 
-      // Triggering intersection twice loads all 19 Historic Photographs and removes sentinel
       act(() => {
         observerCallback?.(
           [{ isIntersecting: true } as IntersectionObserverEntry],
@@ -235,68 +321,189 @@ describe('962 Leek Road House History Archive smoke tests', () => {
     }
   });
 
-  it('opens and closes the Lightbox with Escape, body scroll lock, WebP full-res source, and structured provenance', async () => {
+  it('opens and closes accessible native <dialog> Lightbox with Escape, ArrowLeft/ArrowRight, zoom, backdrop click, and focus restoration', async () => {
     const user = userEvent.setup();
     document.body.style.overflow = 'auto';
     render(<App />);
 
-    // Open from Overview hero image — resolves full provenance
-    await user.click(
-      screen.getByAltText('Facade of 966, 964 and 962 Leek Road with 962 plaque visible')
-    );
-    expect(screen.getByRole('button', { name: 'Close lightbox' })).toBeTruthy();
+    // Open from Overview hero button trigger
+    const heroTrigger = screen.getByAltText(HERO_GALLERY_ITEM.alt).closest('button')!;
+    heroTrigger.focus();
+    await user.click(heroTrigger);
+
+    const closeBtn = screen.getByRole('button', { name: 'Close lightbox' });
+    expect(closeBtn).toBeTruthy();
+    const dialog = closeBtn.closest('dialog');
+    expect(dialog).toBeTruthy();
+    expect(dialog?.getAttribute('aria-modal')).toBe('true');
+    expect(document.activeElement).toBe(closeBtn);
     expect(document.body.style.overflow).toBe('hidden');
-    const filenameLabel = screen.getByText('facade_966_964_962_leek_road.png');
-    expect(filenameLabel).toBeTruthy();
+    expect(screen.getByText('facade_966_964_962_leek_road.png')).toBeTruthy();
     expect(screen.getByText('OnTheMarket 12615548 (facade)')).toBeTruthy();
-    expect(screen.getByRole('link', { name: /View original record/i }).getAttribute('href')).toBe(
-      'https://www.onthemarket.com/details/12615548/'
-    );
 
-    // Inner content click keeps lightbox open
-    await user.click(filenameLabel);
-    expect(screen.getByRole('button', { name: 'Close lightbox' })).toBeTruthy();
+    // Toggle zoom button
+    const zoomBtn = screen.getByRole('button', { name: /Zoom image to 200%/i });
+    await user.click(zoomBtn);
+    expect(screen.getByRole('button', { name: /Reset zoom to 100%/i }).getAttribute('aria-pressed')).toBe('true');
 
-    // Close via Escape key and verify body overflow is restored
+    // Close via Escape and verify focus returns to hero trigger & scroll lock restores
     await user.keyboard('{Escape}');
     expect(screen.queryByRole('button', { name: 'Close lightbox' })).toBeNull();
     expect(document.body.style.overflow).toBe('auto');
+    expect(document.activeElement).toBe(heroTrigger);
 
-    // Open from a Gallery card (EPC lossless document)
-    await user.click(screen.getByRole('button', { name: `Archive Gallery (${GALLERY_ITEMS.length})` }));
-    await screen.findByRole('button', { name: 'All' });
-    const figures = screen.getAllByRole('figure');
-    await user.click(figures[0]);
-    const closeButton = screen.getByRole('button', { name: 'Close lightbox' });
-    expect(closeButton).toBeTruthy();
-    expect(document.body.style.overflow).toBe('hidden');
-    expect(screen.getByText('0857-2826-7964-9103-2761')).toBeTruthy();
+    // Open from Archive Gallery card and navigate with ArrowRight / ArrowLeft
+    await user.click(screen.getByRole('tab', { name: `Gallery (${GALLERY_ITEMS.length})` }));
+    await screen.findByRole('button', { name: 'All (53)' });
+    const firstCardBtn = screen.getAllByRole('figure')[0].querySelector('button')!;
+    await user.click(firstCardBtn);
 
-    // Verify full-res WebP <source> inside lightbox
-    const backdrop = closeButton.closest('.fixed');
-    expect(backdrop).toBeTruthy();
-    const lightboxWebpSource = backdrop!.querySelector('picture > source[type="image/webp"]');
+    expect(screen.getByText('epc_962_leek_road.png')).toBeTruthy();
+    expect(screen.getByText('1 of 53')).toBeTruthy();
+
+    await user.keyboard('{ArrowRight}');
+    expect(screen.getByText('2 of 53')).toBeTruthy();
+    expect(screen.getByText(GALLERY_ITEMS[1].file)).toBeTruthy();
+
+    await user.keyboard('{ArrowLeft}');
+    expect(screen.getByText('1 of 53')).toBeTruthy();
+
+    // Verify full-res WebP <source> inside dialog
+    const openDialog = screen.getByRole('button', { name: 'Close lightbox' }).closest('dialog')!;
+    const lightboxWebpSource = openDialog.querySelector('picture > source[type="image/webp"]');
     expect(lightboxWebpSource?.getAttribute('srcset')).toContain('/images/optimized/epc_962_leek_road.full.');
 
-    // Close via backdrop click and verify scroll lock restoration
-    await user.click(backdrop!);
+    // Close via backdrop click
+    await user.click(openDialog);
     expect(screen.queryByRole('button', { name: 'Close lightbox' })).toBeNull();
     expect(document.body.style.overflow).toBe('auto');
   });
 
-  it('toggles Archive Checklist items, persists to localStorage, and rehydrates on fresh mount', async () => {
+  it('supports unified cross-archive search and per-section filters & numeric sorting', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+
+    // Unified header search for "Timmis" returns grouped matches across Timeline, Residents, Sold Prices, Gallery
+    const globalSearch = screen.getByLabelText('Search entire archive');
+    await user.type(globalSearch, 'Timmis');
+    const resultsRegion = screen.getByRole('region', { name: 'Archive search results' });
+    expect(within(resultsRegion).getByText('Timeline')).toBeTruthy();
+    expect(within(resultsRegion).getByText('Residents')).toBeTruthy();
+    expect(within(resultsRegion).getByText('Sold Prices')).toBeTruthy();
+    expect(within(resultsRegion).getByText('Gallery')).toBeTruthy();
+
+    // Selecting a Timeline hit jumps straight to Timeline tab
+    await user.click(
+      within(resultsRegion).getByRole('button', {
+        name: /Resident G\. J\. Timmis Serves as Lord Mayor/i,
+      })
+    );
+    expect(
+      await screen.findByRole('heading', { level: 2, name: 'Chronological History: 1066–2026' })
+    ).toBeTruthy();
+
+    // Timeline era filter & keyword search
+    const edwardianBtn = screen.getByRole('button', { name: /Edwardian & WWI \(3\)/i });
+    await user.click(edwardianBtn);
+    expect(edwardianBtn.getAttribute('aria-pressed')).toBe('true');
+    expect(screen.getByText(/Showing 3 of 20 chronological entries/i)).toBeTruthy();
+
+    // Inline evidence pill on Timeline opens Lightbox directly
+    await user.click(screen.getByRole('button', { name: /TNA IR 132\/6\/128/i }));
+    expect(screen.getByRole('button', { name: 'Close lightbox' })).toBeTruthy();
+    expect(screen.getByText('tna_ir132_6_bucknall.png')).toBeTruthy();
+    await user.keyboard('{Escape}');
+
+    // Residents keyword search
+    await user.click(screen.getByRole('tab', { name: 'Residents' }));
+    await screen.findByLabelText(/Filter residents/i);
+    await user.type(screen.getByLabelText(/Filter residents/i), 'Cooper');
+    expect(screen.getByText(/Showing 1 of 7 verified households/i)).toBeTruthy();
+    expect(screen.getByText('H. F. Cooper')).toBeTruthy();
+
+    // Sold Prices table semantics & numeric sorting
+    await user.click(screen.getByRole('tab', { name: 'Sold Prices' }));
+    const table = await screen.findByRole('table');
+    expect(table.querySelector('caption')).toBeTruthy();
+    expect(table.querySelectorAll('th[scope="col"]')).toHaveLength(5);
+
+    const mostRecentHeaderBtn = within(table).getByRole('button', { name: /Most Recent/i });
+    await user.click(mostRecentHeaderBtn);
+    expect(mostRecentHeaderBtn.closest('th')?.getAttribute('aria-sort')).toBe('descending');
+    // Highest sale (£112,000 at No. 978) should now be first row
+    const firstRowHouse = table.querySelector('tbody tr th[scope="row"]')?.textContent?.trim();
+    expect(firstRowHouse).toBe('978');
+  });
+
+  it('provides interactive Terrace bay buttons, legend, passage divider, and inline bay inspector with thumbnails', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+
+    await user.click(screen.getByRole('tab', { name: 'Terrace' }));
+    expect(
+      await screen.findByRole('heading', { level: 2, name: 'Terrace Block Geometry (21 + 20 Bays)' })
+    ).toBeTruthy();
+
+    // Legend & Central Passage divider
+    expect(screen.getByText(/Target property \(No\. 962\)/i)).toBeTruthy();
+    expect(screen.getByRole('separator', { name: /Central Passage/i })).toBeTruthy();
+
+    // Default inspector shows No. 962
+    const bay962Btn = screen.getByRole('button', { name: /No\. 962, Target property/i });
+    expect(bay962Btn.getAttribute('aria-pressed')).toBe('true');
+    expect(screen.getByRole('heading', { level: 3, name: /962 Leek Road \(Target Property\)/i })).toBeTruthy();
+
+    // Clicking bay 938/a normalizes lookup to 938 sales record
+    const bay938Btn = screen.getByRole('button', { name: /No\. 938\/938a/i });
+    await user.click(bay938Btn);
+    expect(bay938Btn.getAttribute('aria-pressed')).toBe('true');
+    expect(screen.getByText(/Bay 1 corner florist shop/i)).toBeTruthy();
+
+    // Clicking bay 956 shows sales data & clickable thumbnails that open lightbox
+    const bay956Btn = screen.getByRole('button', { name: /No\. 956, Comparable/i });
+    await user.click(bay956Btn);
+    expect(screen.getByText(/Linked Archival Plates for No\. 956/i)).toBeTruthy();
+    await user.click(screen.getByRole('button', { name: /956 Leek Road agent floorplan/i }));
+    expect(screen.getByRole('button', { name: 'Close lightbox' })).toBeTruthy();
+    expect(screen.getByText('floorplan_956_cellar.png')).toBeTruthy();
+    await user.keyboard('{Escape}');
+
+    // Clicking an unrecorded bay (942) shows concise archival fallback
+    const bay942Btn = screen.getByRole('button', { name: /No\. 942, Standard terrace bay/i });
+    await user.click(bay942Btn);
+    expect(screen.getByText(/No individual HM Land Registry comparable record is logged/i)).toBeTruthy();
+  });
+
+  it('toggles Archive Checklist items with WCAG AA full-opacity contrast, status filters, and localStorage persistence', async () => {
     const user = userEvent.setup();
     const { unmount } = render(<App />);
 
-    await user.click(screen.getByRole('button', { name: 'Archive Checklist' }));
+    await user.click(screen.getByRole('tab', { name: 'Checklist' }));
     expect(await screen.findByText(`0 / ${CHECKLIST.length} completed`)).toBeTruthy();
 
-    const firstItemButton = screen.getByRole('button', {
+    const firstItemCheckbox = screen.getByRole('checkbox', {
       name: /Order TNA 1910 Valuation Survey/i,
     });
+    expect(firstItemCheckbox.getAttribute('aria-checked')).toBe('false');
 
-    await user.click(firstItemButton);
+    await user.click(firstItemCheckbox);
+    expect(firstItemCheckbox.getAttribute('aria-checked')).toBe('true');
     expect(screen.getByText(`1 / ${CHECKLIST.length} completed`)).toBeTruthy();
+
+    // Completed card must NOT use opacity-75 dimming and uses high-contrast solid parchment + brick left bar
+    const completedCard = firstItemCheckbox.closest('[data-completed="true"]')!;
+    expect(completedCard.className).not.toContain('opacity-75');
+    expect(completedCard.className).toContain('bg-[#EFEAE0]');
+    expect(completedCard.className).toContain('border-l-[#9E3B2E]');
+
+    // Status filter: Completed shows 1, Remaining shows N-1
+    await user.click(screen.getByRole('button', { name: 'Completed (1)' }));
+    expect(screen.getAllByRole('checkbox')).toHaveLength(1);
+    await user.click(screen.getByRole('button', { name: `Remaining (${CHECKLIST.length - 1})` }));
+    expect(screen.getAllByRole('checkbox')).toHaveLength(CHECKLIST.length - 1);
+    await user.click(screen.getByRole('button', { name: `All (${CHECKLIST.length})` }));
+    expect(screen.getAllByRole('checkbox')).toHaveLength(CHECKLIST.length);
+
     expect(JSON.parse(localStorage.getItem('leek962-checklist') ?? '[]')).toEqual([
       CHECKLIST[0].id,
     ]);
@@ -304,12 +511,12 @@ describe('962 Leek Road House History Archive smoke tests', () => {
     // Unmount and re-mount to verify localStorage rehydration
     unmount();
     render(<App />);
-    await user.click(screen.getByRole('button', { name: 'Archive Checklist' }));
+    await user.click(screen.getByRole('tab', { name: 'Checklist' }));
     expect(await screen.findByText(`1 / ${CHECKLIST.length} completed`)).toBeTruthy();
 
     // Toggle back to 0
     await user.click(
-      screen.getByRole('button', { name: /Order TNA 1910 Valuation Survey/i })
+      screen.getByRole('checkbox', { name: /Order TNA 1910 Valuation Survey/i })
     );
     expect(screen.getByText(`0 / ${CHECKLIST.length} completed`)).toBeTruthy();
     expect(JSON.parse(localStorage.getItem('leek962-checklist') ?? '[]')).toEqual([]);
@@ -322,7 +529,7 @@ describe('962 Leek Road House History Archive smoke tests', () => {
       const user = userEvent.setup();
       render(<App />);
 
-      await user.click(screen.getByRole('button', { name: 'Archive Checklist' }));
+      await user.click(screen.getByRole('tab', { name: 'Checklist' }));
       expect(await screen.findByText(`0 / ${CHECKLIST.length} completed`)).toBeTruthy();
       for (const item of CHECKLIST) {
         expect(screen.getByText(item.title)).toBeTruthy();

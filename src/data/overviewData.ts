@@ -13,6 +13,7 @@ export const HERO_GALLERY_ITEM: GalleryItem = {
   file: 'facade_966_964_962_leek_road.png',
   caption:
     'Facade of 966, 964 and 962 Leek Road — the "962" number plaque is visible at the right edge (OnTheMarket listing for 964)',
+  alt: 'Street-level colour photograph of Edwardian red-brick terraced houses at 966, 964 and 962 Leek Road with white-painted keystone lintels, Staffordshire blue-brick plinth and the 962 door plaque visible at the right edge',
   category: 'Architecture & 962',
   source: 'OnTheMarket property listing (964 Leek Road)',
   archiveRef: 'OnTheMarket 12615548 (facade)',
