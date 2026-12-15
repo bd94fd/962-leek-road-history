@@ -18,6 +18,10 @@ export function resolveEvidenceItems(files: readonly string[]): GalleryItem[] {
  * Verified archival plate links for Timeline events, keyed by `${ev.year}::${ev.title}`.
  */
 export const TIMELINE_EVIDENCE: Record<string, readonly string[]> = {
+  '1223–1538::Hulton Abbey Cistercian Coal & Fishponds': [
+    'commons_2017_hulton_abbey_5487625.jpg',
+    'commons_2015_hulton_abbey_ruins_4393300.jpg',
+  ],
   '1845–1846::Tithe Apportionment — Finney Fields & Bucknall Plots': [
     'tithe_1840s_finney_plots.png',
     'commons_1836_osd_346_stoke.jpg',
@@ -67,6 +71,9 @@ export const TIMELINE_EVIDENCE: Record<string, readonly string[]> = {
     'pasttrack_1964_bucknall_park_view.png',
     'pasttrack_1964_bowling_greens_terrace.png',
     'pasttrack_1963_bucknall_station_south_38374.jpg',
+    'pasttrack_1964_river_trent_33007.jpg',
+    'pasttrack_1964_trent_valley_33008.jpg',
+    'pasttrack_1964_fishpond_way_33013.jpg',
   ],
   '1998–2026::31-Year Land Registry Record & Recent Terrace Activity': [
     'epc_962_leek_road.png',

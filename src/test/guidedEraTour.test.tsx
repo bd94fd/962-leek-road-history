@@ -90,8 +90,8 @@ describe('MAP_LANDMARKS & GUIDED_TOUR_STOPS data integrity', () => {
     const sourceIds = new Set(Object.keys(SOURCES));
     const landmarkIds = new Set(MAP_LANDMARKS.map((lm) => lm.id));
 
-    expect(manifestFiles.size).toBe(77);
-    expect(MAP_LANDMARKS.length).toBeGreaterThanOrEqual(31);
+    expect(manifestFiles.size).toBe(84);
+    expect(MAP_LANDMARKS.length).toBeGreaterThanOrEqual(36);
     expect(GUIDED_TOUR_STOPS).toHaveLength(6);
 
     const referencedFiles = new Set<string>();
@@ -136,6 +136,37 @@ describe('MAP_LANDMARKS & GUIDED_TOUR_STOPS data integrity', () => {
       expect(SOURCES[id]).toBeDefined();
       expect(SOURCES[id].sourceTier).toBe('primary');
       expect(SOURCES[id].url).toMatch(/^https:\/\/discovery\.nationalarchives\.gov\.uk\/details\/r\//);
+    }
+  });
+
+  it('includes the 12 newly verified archival/official/secondary sources and 4 new map landmarks', () => {
+    const expectedSources = [
+      'tna_bt51_12184',
+      'tna_d4452_1_9',
+      'tna_d4452_1_14',
+      'tna_d4452_1_17',
+      'london_gazette_1980_liquidator',
+      'london_gazette_1981_sawmills_final',
+      'historic_england_hulton_abbey',
+      'vch_staffs_vol3_hulton_abbey',
+      'vch_staffs_vol8_hulton',
+      'vch_staffs_vol8_county_borough',
+      'vch_staffs_vol8_schools',
+      'vision_of_britain_bucknall',
+    ] as const;
+    for (const id of expectedSources) {
+      expect(SOURCES[id]).toBeDefined();
+      expect(SOURCES[id].url).toMatch(/^https:\/\//);
+    }
+
+    const landmarkIds = new Set(MAP_LANDMARKS.map((lm) => lm.id));
+    for (const id of [
+      'hulton-abbey-scheduled-monument',
+      'trent-valley-abbey-hulton-1964',
+      'bridge-near-abbey-hulton-2014',
+      'leek-road-corridor-south-2014',
+    ]) {
+      expect(landmarkIds.has(id)).toBe(true);
     }
   });
 });

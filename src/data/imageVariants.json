@@ -197,6 +197,14 @@
     "w480": "/images/optimized/commons_2014_a5009_junction_a52_4074863.480w.43f5efbd.webp",
     "w800": "/images/optimized/commons_2014_a5009_junction_a52_4074863.800w.5d07cb50.webp"
   },
+  "commons_2014_bridge_abbey_hulton_3855954.jpg": {
+    "width": 1600,
+    "height": 1200,
+    "profile": "photo",
+    "full": "/images/optimized/commons_2014_bridge_abbey_hulton_3855954.full.a260a59b.webp",
+    "w480": "/images/optimized/commons_2014_bridge_abbey_hulton_3855954.480w.fcfb746d.webp",
+    "w800": "/images/optimized/commons_2014_bridge_abbey_hulton_3855954.800w.a085a814.webp"
+  },
   "commons_2014_course_disused_railway_4068618.jpg": {
     "width": 640,
     "height": 480,
@@ -212,6 +220,22 @@
     "w480": "/images/optimized/commons_2014_leek_road_a5009_abbey_hulton_4074856.480w.6cbeabde.webp",
     "w800": "/images/optimized/commons_2014_leek_road_a5009_abbey_hulton_4074856.800w.e6951d56.webp"
   },
+  "commons_2014_leek_road_garage_4068583.jpg": {
+    "width": 640,
+    "height": 480,
+    "profile": "photo",
+    "full": "/images/optimized/commons_2014_leek_road_garage_4068583.full.08ac7249.webp",
+    "w480": "/images/optimized/commons_2014_leek_road_garage_4068583.480w.a611b495.webp"
+  },
+  "commons_2015_hulton_abbey_ruins_4393300.jpg": {
+    "width": 3648,
+    "height": 2736,
+    "profile": "photo",
+    "full": "/images/optimized/commons_2015_hulton_abbey_ruins_4393300.full.dfcc4dee.webp",
+    "w480": "/images/optimized/commons_2015_hulton_abbey_ruins_4393300.480w.73770e77.webp",
+    "w800": "/images/optimized/commons_2015_hulton_abbey_ruins_4393300.800w.92d279a3.webp",
+    "w1600": "/images/optimized/commons_2015_hulton_abbey_ruins_4393300.1600w.7926dad8.webp"
+  },
   "commons_2015_werrington_road_a52_4578288.jpg": {
     "width": 640,
     "height": 480,
@@ -226,6 +250,15 @@
     "full": "/images/optimized/commons_2017_across_trent_valley_5579837.full.41c5b866.webp",
     "w480": "/images/optimized/commons_2017_across_trent_valley_5579837.480w.474c6262.webp",
     "w800": "/images/optimized/commons_2017_across_trent_valley_5579837.800w.f8246b56.webp"
+  },
+  "commons_2017_hulton_abbey_5487625.jpg": {
+    "width": 4032,
+    "height": 3024,
+    "profile": "photo",
+    "full": "/images/optimized/commons_2017_hulton_abbey_5487625.full.9d5c0468.webp",
+    "w480": "/images/optimized/commons_2017_hulton_abbey_5487625.480w.7a61ad66.webp",
+    "w800": "/images/optimized/commons_2017_hulton_abbey_5487625.800w.ef0a0bcc.webp",
+    "w1600": "/images/optimized/commons_2017_hulton_abbey_5487625.1600w.1db7224a.webp"
   },
   "commons_2018_bucknall_northwood_station_site.jpg": {
     "width": 960,
@@ -458,12 +491,26 @@
     "w480": "/images/optimized/pasttrack_1964_finney_gardens_police_ground.480w.e53884a5.webp",
     "w800": "/images/optimized/pasttrack_1964_finney_gardens_police_ground.800w.a5850aa3.webp"
   },
+  "pasttrack_1964_fishpond_way_33013.jpg": {
+    "width": 720,
+    "height": 480,
+    "profile": "photo",
+    "full": "/images/optimized/pasttrack_1964_fishpond_way_33013.full.bc180648.webp",
+    "w480": "/images/optimized/pasttrack_1964_fishpond_way_33013.480w.5e5b31b1.webp"
+  },
   "pasttrack_1964_holdcroft_road_38887.jpg": {
     "width": 720,
     "height": 480,
     "profile": "photo",
     "full": "/images/optimized/pasttrack_1964_holdcroft_road_38887.full.a8528931.webp",
     "w480": "/images/optimized/pasttrack_1964_holdcroft_road_38887.480w.d2bef161.webp"
+  },
+  "pasttrack_1964_river_trent_33007.jpg": {
+    "width": 720,
+    "height": 480,
+    "profile": "photo",
+    "full": "/images/optimized/pasttrack_1964_river_trent_33007.full.842cc726.webp",
+    "w480": "/images/optimized/pasttrack_1964_river_trent_33007.480w.4eca3be4.webp"
   },
   "pasttrack_1964_river_trent_33078.png": {
     "width": 1280,
@@ -488,6 +535,13 @@
     "full": "/images/optimized/pasttrack_1964_trent_terrace_rear.full.57d37043.webp",
     "w480": "/images/optimized/pasttrack_1964_trent_terrace_rear.480w.b1bd41d6.webp",
     "w800": "/images/optimized/pasttrack_1964_trent_terrace_rear.800w.a0ba087e.webp"
+  },
+  "pasttrack_1964_trent_valley_33008.jpg": {
+    "width": 720,
+    "height": 480,
+    "profile": "photo",
+    "full": "/images/optimized/pasttrack_1964_trent_valley_33008.full.c4f2ccbf.webp",
+    "w480": "/images/optimized/pasttrack_1964_trent_valley_33008.480w.60f11730.webp"
   },
   "pasttrack_1964_werrington_rd_finney_39146.png": {
     "width": 1280,
