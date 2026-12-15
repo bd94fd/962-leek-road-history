@@ -104,18 +104,18 @@ describe('962 Leek Road House History Archive — Bundle 4 & regression tests', 
     expect(webpSource!.getAttribute('sizes')).toBe('(min-width: 1024px) 672px, 100vw');
   });
 
-  it('supports WAI-ARIA tablist keyboard navigation (ArrowRight/ArrowLeft/Home/End) and switches all 7 tabs', async () => {
+  it('supports WAI-ARIA tablist keyboard navigation (ArrowRight/ArrowLeft/Home/End) and switches all 8 tabs', async () => {
     const user = userEvent.setup();
     render(<App />);
 
     const tablist = screen.getByRole('tablist', { name: 'Archive sections' });
     const tabs = within(tablist).getAllByRole('tab');
-    expect(tabs).toHaveLength(7);
+    expect(tabs).toHaveLength(8);
     expect(tabs[0].getAttribute('aria-selected')).toBe('true');
     expect(tabs[0].getAttribute('tabindex')).toBe('0');
     expect(tabs[1].getAttribute('tabindex')).toBe('-1');
 
-    // Keyboard roving tabindex: ArrowRight -> Timeline, End -> Checklist, Home -> Overview
+    // Keyboard roving tabindex: ArrowRight -> Timeline, End -> Checklist, ArrowLeft -> Historic Map, Home -> Overview
     tabs[0].focus();
     await user.keyboard('{ArrowRight}');
     expect(document.activeElement).toBe(tabs[1]);
@@ -123,9 +123,13 @@ describe('962 Leek Road House History Archive — Bundle 4 & regression tests', 
     expect(await screen.findByRole('heading', { level: 2, name: 'Chronological History: 1066–2026' })).toBeTruthy();
 
     await user.keyboard('{End}');
-    expect(document.activeElement).toBe(tabs[6]);
-    expect(tabs[6].getAttribute('aria-selected')).toBe('true');
+    expect(document.activeElement).toBe(tabs[7]);
+    expect(tabs[7].getAttribute('aria-selected')).toBe('true');
     expect(await screen.findByRole('heading', { level: 2, name: 'Decisive Offline Archive Checklist' })).toBeTruthy();
+
+    await user.keyboard('{ArrowLeft}');
+    expect(document.activeElement).toBe(tabs[6]);
+    expect(await screen.findByRole('heading', { level: 2, name: /Interactive Historic Map & Subsurface Corridor/i })).toBeTruthy();
 
     await user.keyboard('{ArrowLeft}');
     expect(document.activeElement).toBe(tabs[5]);

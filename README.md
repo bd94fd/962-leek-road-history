@@ -23,13 +23,30 @@ npm run verify
 ```
 
 ### Verification & Test Commands
-- `npm run verify` — Run the full CI verification gate locally (`lint`, `check:assets`, `check:links`, `test`, and `build`).
+- `npm run verify` — Run the full CI verification gate locally (`validate:records`, `lint`, `check:assets`, `check:links`, `check:archive`, `test`, and `build`) — 100% deterministic offline.
 - `npm run lint` — TypeScript typecheck (`tsc --noEmit`).
 - `npm run check:assets` — Verify parity across `public/images/`, `src/data/imageManifest.json`, `src/App.tsx`, and `docs/962_leek_road_dossier.md`.
 - `npm run check:links` — Offline validation of external HTTPS URLs, markdown links, and checklist references.
 - `npm run check:links:live` — Live HTTP probe of non-allowlisted external URLs (skips bot-blocked domains in `scripts/link-allowlist.json`).
-- `npm test` — Run the Vitest UI smoke test suite.
+- `npm test` — Run the Vitest UI & data test suite.
 - `npm run build` — Run TypeScript typecheck and Vite production build.
+
+## Interactive Historic Map (`#tab=map`)
+The lazy-loaded **Historic Map** tab uses **Leaflet** with 100% free, no-API-key open map infrastructure centred on **962 Leek Road / Trent Terrace** (`53.02656°N, -2.15276°W` · OS Grid `SJ 898 477` · `ST1 6AT`):
+- **Modern Base Layers:** OpenStreetMap Standard (`© OpenStreetMap contributors`) and Esri World Imagery aerial photography (`© Esri, Maxar, Earthstar Geographics`).
+- **Historic Ordnance Survey Overlays & Time-Travel Slider:** Smooth 0%–100% opacity fading (with Modern 0%, Split 50%, Historic 100% presets) across **National Library of Scotland (NLS)** open historic OS tiles (`OS 6-inch 1888–1913`, `OS 25-inch GB 1892–1914`, `OS One-Inch 1898–1904`).
+- **Underground Colliery & Geology Overlays:** Toggleable live **British Geological Survey (BGS)** 1:50,000 WMS layers (`Bedrock / Pennine Middle Coal Measures`, `Superficial Deposits / River Trent Alluvium`, `Coal Seams & Faults`, `Artificial & Worked Ground`; *Contains British Geological Survey materials © UKRI, OGL v3.0*), plus the 41-bay Trent Terrace footprint and direct lightbox buttons for the 2026 **Mining Remediation Authority** plates.
+- **Geo-Tagged Landmarks & Open Street Views:** Plots 6 core corridor landmarks and 9 geo-tagged archive photographs with an accessible keyboard directory, WebP plate previews, Lightbox integration, and free deep links to **Panoramax**, **Mapillary**, **Geograph UK**, and **NLS Side-by-Side**.
+
+## On-Demand Open-Archive Research Pipelines
+Lightweight Node ESM scripts under `scripts/research/` query free public UK & archival APIs on demand (never executed during offline CI `npm run verify`). Every script supports `--help`, `--json`, and `--out <path>`:
+- `npm run research:geograph` (`scripts/research/query-geograph.mjs`) — Queries the Geograph UK GeoJSON API across OS grid squares `SJ9047`, `SJ8947`, `SJ9046`, `SJ9048`, and `SJ9147` for CC-licensed corridor photography.
+- `npm run research:ia` (`scripts/research/query-internet-archive.mjs`) — Queries Internet Archive Advanced Search for `"Trent Terrace"`, `"Trent-terr"`, `"Leek Road, Bucknall"`, and `"Abbey Road, Hanley"`, outputting direct BookReader & IIIF manifest URLs.
+- `npm run research:uk-gov` (`scripts/research/query-uk-open-data.mjs`) — Queries The National Archives (TNA) Discovery API, `planning.data.gov.uk` (brownfield/conservation/heritage entities near `ST1 6AT`), The London Gazette public JSON feed, and optional GOV.UK EPC Open Data API (when `EPC_API_EMAIL` and `EPC_API_KEY` are set).
+
+## Hugging Face Open Dataset Export & Archival OCR Helper
+- `npm run export:hf-dataset` (`scripts/export-hf-dataset.mjs`) — Offline exporter that writes normalized `.jsonl` splits (`terrace_ledger.jsonl`, `timeline.jsonl`, `residents.jsonl`, `sources.jsonl`, `landmarks.jsonl`) and a complete Hugging Face Dataset Card (`README.md` with YAML frontmatter) into `dist/hf-dataset/` (gitignored). **Private image binaries under `public/images/` are strictly excluded** and nothing is auto-published; optional manual upload instructions via `huggingface-cli` are included in the generated Dataset Card.
+- `npm run research:ocr -- --input <scan.png> --archive-ref "<ref>" --out draft.json` (`scripts/research/ocr-archival-scan.mjs`) — On-demand archival OCR helper supporting the free **Hugging Face Inference API** (set `HF_TOKEN`; defaults to `Qwen/Qwen2.5-VL-7B-Instruct`, also supports `microsoft/trocr-base-printed`) with a `--local` fallback for open-source `tesseract` OCR, outputting structured JSON transcription drafts compatible with `src/data/archivalRecords.json`.
 
 ## Deployment (Cloudflare Pages)
 Pushes to `main` (and manual runs via **Actions → Deploy to Cloudflare Pages**) automatically build `dist/` and deploy to Cloudflare Pages via `.github/workflows/deploy-cloudflare-pages.yml`. If the required secrets are not yet configured, the workflow skips the deploy step cleanly without failing `main` builds.
