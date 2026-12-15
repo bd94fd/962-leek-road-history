@@ -1,186 +1,574 @@
 [
   {
     "file": "epc_962_leek_road.png",
-    "caption": "Official GOV.UK EPC Certificate for 962 Leek Road, ST1 6AT"
+    "caption": "Official GOV.UK EPC Certificate for 962 Leek Road, ST1 6AT (Band D 64, 76 m²)",
+    "category": "Architecture & 962",
+    "source": "GOV.UK EPC Register",
+    "archiveRef": "0857-2826-7964-9103-2761",
+    "date": "6 June 2017",
+    "creator": "Darren Roberts (STRO010905)",
+    "license": "Open Government Licence v3.0",
+    "licenseUrl": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+    "sourceUrl": "https://find-energy-certificate.service.gov.uk/energy-certificate/0857-2826-7964-9103-2761"
   },
   {
     "file": "pasttrack_1964_trent_terrace_front.png",
-    "caption": "October 1964 Bert Bentley front view of Trent Terrace looking south from Heath House Lane (38889)"
+    "caption": "October 1964 Bert Bentley front view of Trent Terrace looking south from Heath House Lane (38889)",
+    "category": "Historic Photographs",
+    "source": "Stoke-on-Trent City Archives / Staffordshire Past Track",
+    "archiveRef": "Past Track 38889 (SD1480/191-21)",
+    "date": "October 1964",
+    "creator": "Bert Bentley",
+    "license": "Private archive copy (attributed to Stoke-on-Trent City Archives)",
+    "sourceUrl": "https://potteries.staffspasttrack.org.uk/Details.aspx?&ResourceID=38889&PageIndex=35&SearchType=3"
   },
   {
     "file": "pasttrack_1964_trent_terrace_rear.png",
-    "caption": "October 1964 Bert Bentley rear view of Trent Terrace and railway from Heath House Lane bridge (38886)"
+    "caption": "October 1964 Bert Bentley rear view of Trent Terrace and railway from Heath House Lane bridge (38886)",
+    "category": "Historic Photographs",
+    "source": "Stoke-on-Trent City Archives / Staffordshire Past Track",
+    "archiveRef": "Past Track 38886 (SD1480/191-10)",
+    "date": "October 1964",
+    "creator": "Bert Bentley",
+    "license": "Private archive copy (attributed to Stoke-on-Trent City Archives)",
+    "sourceUrl": "https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=38886&PageIndex=6&SearchType=2&ThemeID=308"
   },
   {
     "file": "pasttrack_1964_bucknall_park_view.png",
-    "caption": "October 1964 Bert Bentley view west from Bucknall Park toward Trent Terrace rear (38931)"
+    "caption": "October 1964 Bert Bentley view west from Bucknall Park toward Trent Terrace rear (38931)",
+    "category": "Historic Photographs",
+    "source": "Stoke-on-Trent City Archives / Staffordshire Past Track",
+    "archiveRef": "Past Track 38931 (SD1480/193-13)",
+    "date": "October 1964",
+    "creator": "Bert Bentley",
+    "license": "Private archive copy (attributed to Stoke-on-Trent City Archives)",
+    "sourceUrl": "https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=38931"
   },
   {
     "file": "pasttrack_1964_bowling_greens_terrace.png",
-    "caption": "October 1964 Bert Bentley Bucknall Park bowling greens showing Trent Terrace rear roofline (38893)"
-  },
-  {
-    "file": "pasttrack_1963_bucknall_station.png",
-    "caption": "September 1963 Bert Bentley view of Bucknall and Northwood Station (38374)"
+    "caption": "October 1964 Bert Bentley Bucknall Park bowling greens showing Trent Terrace rear roofline (38893)",
+    "category": "Historic Photographs",
+    "source": "Stoke-on-Trent City Archives / Staffordshire Past Track",
+    "archiveRef": "Past Track 38893 (SD1480/193-10)",
+    "date": "October 1964",
+    "creator": "Bert Bentley",
+    "license": "Private archive copy (attributed to Stoke-on-Trent City Archives)",
+    "sourceUrl": "https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=38893"
   },
   {
     "file": "bfa_1931_epw036109_hanley.png",
-    "caption": "Britain from Above July 1931 EPW036109 looking E/NE across Hanley toward Bucknall ridge"
+    "caption": "Britain from Above July 1931 EPW036109 looking E/NE across Hanley toward Bucknall ridge",
+    "category": "Maps & Aerials",
+    "source": "Historic England / Britain from Above (Aerofilms)",
+    "archiveRef": "EPW036109",
+    "date": "July 1931",
+    "creator": "Aerofilms Ltd",
+    "license": "Private archive copy (attributed to Historic England)",
+    "sourceUrl": "https://www.britainfromabove.org.uk/image/epw036109?ref=22474"
   },
   {
     "file": "bfa_map_sj898477_coverage.png",
-    "caption": "Britain from Above map search around SJ898477 showing Aerofilms pins stopping west of Leek Road"
+    "caption": "Britain from Above map search around SJ898477 showing Aerofilms pins stopping west of Leek Road",
+    "category": "Maps & Aerials",
+    "source": "Historic England / Britain from Above",
+    "archiveRef": "BFA SJ898477 coverage",
+    "date": "December 2026",
+    "license": "Private archive screenshot (attributed to Historic England)",
+    "sourceUrl": "https://www.britainfromabove.org.uk/"
   },
   {
     "file": "potteries_1950s_aerial_goodwin.png",
-    "caption": "1950s aerial photo of Leek Road and Ivy House Road just southwest of Holdcroft (ThePotteries.org)"
+    "caption": "1950s aerial photo of Leek Road and Ivy House Road just southwest of Holdcroft (ThePotteries.org)",
+    "category": "Maps & Aerials",
+    "source": "ThePotteries.org Local Archive",
+    "archiveRef": "ThePotteries.org photo_wk/067",
+    "date": "c.1950s",
+    "license": "Private archive copy (attributed to ThePotteries.org)",
+    "sourceUrl": "https://www.thepotteries.org/photo_wk/067.htm"
   },
   {
     "file": "potteries_1940_os_abbey_hulton.png",
-    "caption": "1940 OS extract of Abbey Terrace and Leek Road immediately north of Trent Terrace (ThePotteries.org)"
+    "caption": "1940 OS extract of Abbey Terrace and Leek Road immediately north of Trent Terrace (ThePotteries.org)",
+    "category": "Maps & Aerials",
+    "source": "Ordnance Survey / ThePotteries.org",
+    "archiveRef": "OS 25-inch XII.14 (1940 extract)",
+    "date": "1940",
+    "creator": "Ordnance Survey",
+    "license": "Public domain (Crown copyright expired; via ThePotteries.org)",
+    "sourceUrl": "https://thepotteries.org/streets/abbey_hulton.htm"
   },
   {
     "file": "osm_corridor_overview.png",
-    "caption": "OpenStreetMap overview from Holdcroft and River Trent Bridge to Heath House Lane and Bucknall Park"
+    "caption": "OpenStreetMap overview from Holdcroft and River Trent Bridge to Heath House Lane and Bucknall Park",
+    "category": "Maps & Aerials",
+    "source": "OpenStreetMap Contributors",
+    "archiveRef": "OSM SJ 898 477 corridor",
+    "date": "December 2026",
+    "creator": "OpenStreetMap contributors",
+    "license": "ODbL 1.0 / CC BY-SA 2.0",
+    "licenseUrl": "https://www.openstreetmap.org/copyright",
+    "sourceUrl": "https://www.openstreetmap.org/"
   },
   {
     "file": "osm_terrace_blocks_zoom.png",
-    "caption": "Zoomed OpenStreetMap view of the east-side terrace polygons and dividing passage on Leek Road"
+    "caption": "Zoomed OpenStreetMap view of the east-side terrace polygons and dividing passage on Leek Road",
+    "category": "Maps & Aerials",
+    "source": "OpenStreetMap Contributors",
+    "archiveRef": "OSM Ways 556817736 & 556817735",
+    "date": "December 2026",
+    "creator": "OpenStreetMap contributors",
+    "license": "ODbL 1.0 / CC BY-SA 2.0",
+    "licenseUrl": "https://www.openstreetmap.org/copyright",
+    "sourceUrl": "https://www.openstreetmap.org/"
   },
   {
     "file": "facade_966_964_962_leek_road.png",
-    "caption": "Facade of 966, 964 and 962 Leek Road \u2014 the \"962\" number plaque is visible at the right edge (OnTheMarket listing for 964)"
+    "caption": "Facade of 966, 964 and 962 Leek Road — the \"962\" number plaque is visible at the right edge (OnTheMarket listing for 964)",
+    "category": "Architecture & 962",
+    "source": "OnTheMarket property listing (964 Leek Road)",
+    "archiveRef": "OnTheMarket 12615548 (facade)",
+    "date": "2022–2023",
+    "license": "Private archive copy (property-listing photograph, attributed)",
+    "sourceUrl": "https://www.onthemarket.com/details/12615548/"
   },
   {
     "file": "os_plan_964_962.png",
-    "caption": "OS plan from the 964 listing \u2014 plots back onto the former \"Mineral Railway\" (Biddulph Valley line)"
+    "caption": "OS plan from the 964 listing — plots back onto the former \"Mineral Railway\" (Biddulph Valley line)",
+    "category": "Architecture & 962",
+    "source": "OnTheMarket property listing (964 Leek Road)",
+    "archiveRef": "OnTheMarket 12615548 (OS plan)",
+    "date": "2022–2023",
+    "license": "Private archive copy (property-listing plan, attributed)",
+    "sourceUrl": "https://www.onthemarket.com/details/12615548/"
   },
   {
     "file": "facade_958_956_954.png",
-    "caption": "958 / 956 / 954 facade"
+    "caption": "958 / 956 / 954 Leek Road front elevation (comparable mid-terrace bays)",
+    "category": "Architecture & 962",
+    "source": "Rightmove / Under The Hammer (956 Leek Road listing)",
+    "archiveRef": "Rightmove 96156552 (facade)",
+    "date": "2026",
+    "license": "Private archive copy (property-listing photograph, attributed)",
+    "sourceUrl": "https://www.rightmove.co.uk/properties/96156552"
   },
   {
     "file": "rear_elevation_956.png",
-    "caption": "956 rear elevation with canted bay"
+    "caption": "956 Leek Road rear elevation in English Garden Wall bond with canted bay",
+    "category": "Architecture & 962",
+    "source": "Rightmove / Under The Hammer (956 Leek Road listing)",
+    "archiveRef": "Rightmove 96156552 (rear)",
+    "date": "2026",
+    "license": "Private archive copy (property-listing photograph, attributed)",
+    "sourceUrl": "https://www.rightmove.co.uk/properties/96156552"
   },
   {
     "file": "outbuilding_956_rear_garden.png",
-    "caption": "956 original Victorian brick outbuilding, slate roof"
+    "caption": "956 Leek Road original red-brick double outbuilding with pitched slate roof at rear garden foot",
+    "category": "Architecture & 962",
+    "source": "Rightmove / Under The Hammer (956 Leek Road listing)",
+    "archiveRef": "Rightmove 96156552 (outbuilding)",
+    "date": "2026",
+    "license": "Private archive copy (property-listing photograph, attributed)",
+    "sourceUrl": "https://www.rightmove.co.uk/properties/96156552"
   },
   {
     "file": "floorplan_956_cellar.png",
-    "caption": "956 floorplan including 18.9 m\u00b2 cellar"
+    "caption": "956 Leek Road agent floorplan — 76.0 m² above ground plus 18.9 m² gross cellar (main room 4.50 × 3.46 m = 15.57 m²)",
+    "category": "Architecture & 962",
+    "source": "Rightmove / Under The Hammer (956 Leek Road listing)",
+    "archiveRef": "Rightmove 96156552 (floorplan)",
+    "date": "2026",
+    "license": "Private archive copy (property-listing floorplan, attributed)",
+    "sourceUrl": "https://www.rightmove.co.uk/properties/96156552"
   },
   {
     "file": "facade_1018_end_terrace.png",
-    "caption": "1018 end-terrace front (splayed north gable, railings, arched gate)"
+    "caption": "1018 Leek Road north end-terrace front (splayed north gable, railings, arched gate)",
+    "category": "Architecture & 962",
+    "source": "Debra Timmis Estate Agents (1018 Leek Road listing)",
+    "archiveRef": "Debra Timmis 34896866 (facade)",
+    "date": "2026",
+    "license": "Private archive copy (property-listing photograph, attributed)",
+    "sourceUrl": "https://www.debratimmis.co.uk/properties-for-sale/property/34896866-leek-road-stoke-on-trent"
   },
   {
     "file": "rear_yard_1018.png",
-    "caption": "1018 rear yard and lean-to kitchen offshoot"
+    "caption": "1018 Leek Road rear yard and lean-to kitchen offshoot",
+    "category": "Architecture & 962",
+    "source": "Debra Timmis Estate Agents (1018 Leek Road listing)",
+    "archiveRef": "Debra Timmis 34896866 (rear yard)",
+    "date": "2026",
+    "license": "Private archive copy (property-listing photograph, attributed)",
+    "sourceUrl": "https://www.debratimmis.co.uk/properties-for-sale/property/34896866-leek-road-stoke-on-trent"
   },
   {
     "file": "floorplan_1018.png",
-    "caption": "1018 floorplan \u2014 72 m\u00b2, 2 bed, no cellar"
+    "caption": "1018 Leek Road agent floorplan — 72 m² (official 2025 EPC: 81 m²), 2 bed, no cellar",
+    "category": "Architecture & 962",
+    "source": "Debra Timmis Estate Agents (1018 Leek Road listing)",
+    "archiveRef": "Debra Timmis 34896866 (floorplan)",
+    "date": "2026",
+    "license": "Private archive copy (property-listing floorplan, attributed)",
+    "sourceUrl": "https://www.debratimmis.co.uk/properties-for-sale/property/34896866-leek-road-stoke-on-trent"
   },
   {
     "file": "potteries_1950s_aerial_limekiln_leek_road.png",
-    "caption": "c.1950s aerial from Limekiln Bank looking NNE up Leek Road"
+    "caption": "c.1950s aerial from Limekiln Bank looking NNE up Leek Road",
+    "category": "Maps & Aerials",
+    "source": "ThePotteries.org Local Archive",
+    "archiveRef": "ThePotteries.org photo_wk/153 (Limekiln)",
+    "date": "c.1950s",
+    "license": "Private archive copy (attributed to ThePotteries.org)",
+    "sourceUrl": "https://www.thepotteries.org/photo_wk/153.htm"
   },
   {
     "file": "potteries_1950s_aerial_leek_road_finney.png",
-    "caption": "c.1950s aerial: Leek Road and Finney Gardens"
+    "caption": "c.1950s aerial: Leek Road and Finney Gardens",
+    "category": "Maps & Aerials",
+    "source": "ThePotteries.org Local Archive",
+    "archiveRef": "ThePotteries.org photo_wk/153 (Finney)",
+    "date": "c.1950s",
+    "license": "Private archive copy (attributed to ThePotteries.org)",
+    "sourceUrl": "https://www.thepotteries.org/photo_wk/153.htm"
   },
   {
     "file": "potteries_1898_map_finney_gardens.png",
-    "caption": "1898 map: Finney Gardens and Bucknall & Northwood station"
+    "caption": "1898 OS map extract: Finney Gardens and Bucknall & Northwood station",
+    "category": "Maps & Aerials",
+    "source": "Ordnance Survey / ThePotteries.org",
+    "archiveRef": "OS 1898 Finney Gardens extract",
+    "date": "1898",
+    "creator": "Ordnance Survey",
+    "license": "Public domain (Crown copyright expired; via ThePotteries.org)",
+    "sourceUrl": "https://www.thepotteries.org/local/Hanley_Bucknall.htm"
   },
   {
     "file": "potteries_1880_os_hanley_bucknall_colliery.png",
-    "caption": "1880 OS XII.14: Hanley & Bucknall Colliery"
+    "caption": "1880 OS XII.14 extract: Hanley & Bucknall Colliery and Fellbrook",
+    "category": "Maps & Aerials",
+    "source": "Ordnance Survey / ThePotteries.org",
+    "archiveRef": "OS 25-inch Staffs XII.14 (1880 extract)",
+    "date": "1880",
+    "creator": "Ordnance Survey",
+    "license": "Public domain (Crown copyright expired; via ThePotteries.org)",
+    "sourceUrl": "https://thepotteries.org/streets/abbey_hulton.htm"
   },
   {
     "file": "pasttrack_1942_bomb_damage_heath_house_lane.png",
-    "caption": "1942 bomb crater behind Heath House Lane"
+    "caption": "23 August 1942 WWII bomb crater behind Heath House Lane, Bucknall (Past Track 21244)",
+    "category": "Historic Photographs",
+    "source": "Staffordshire Past Track",
+    "archiveRef": "Past Track 21244",
+    "date": "23 August 1942",
+    "license": "Private archive copy (attributed to Staffordshire Past Track)",
+    "sourceUrl": "https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=21244"
   },
   {
     "file": "sabre_1951_os25k_leek_road.png",
-    "caption": "OS 1:25k SJ84, March 1951"
+    "caption": "OS 1:25,000 First Series Sheet SJ84 (Rev B), March 1951",
+    "category": "Maps & Aerials",
+    "source": "Ordnance Survey / SABRE Maps",
+    "archiveRef": "OS 1:25,000 SJ84 Rev B (Mar 1951)",
+    "date": "March 1951",
+    "creator": "Ordnance Survey",
+    "license": "Public domain (Crown copyright expired; via SABRE Maps)",
+    "sourceUrl": "https://www.sabre-roads.org.uk/maps/"
   },
   {
     "file": "sabre_1960_one_inch.png",
-    "caption": "OS One-Inch sheet 110, 1960"
+    "caption": "OS One-Inch Sheet 110 (Stoke-on-Trent), 1960",
+    "category": "Maps & Aerials",
+    "source": "Ordnance Survey / SABRE Maps",
+    "archiveRef": "OS One-Inch Sheet 110 (1960)",
+    "date": "1960",
+    "creator": "Ordnance Survey",
+    "license": "Public domain (Crown copyright expired; via SABRE Maps)",
+    "sourceUrl": "https://www.sabre-roads.org.uk/maps/"
   },
   {
     "file": "pasttrack_1963_bucknall_station_35675.png",
-    "caption": "Past Track 35675: Bucknall & Northwood station, Sep 1963"
+    "caption": "Past Track 35675: Bucknall & Northwood station, September 1963",
+    "category": "Historic Photographs",
+    "source": "Stoke-on-Trent City Archives / Staffordshire Past Track",
+    "archiveRef": "Past Track 35675",
+    "date": "September 1963",
+    "creator": "Bert Bentley",
+    "license": "Private archive copy (attributed to Stoke-on-Trent City Archives)",
+    "sourceUrl": "https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=35675"
   },
   {
     "file": "pasttrack_1964_finney_gardens_police_ground.png",
-    "caption": "Past Track 38858: Finney Gardens police ground, Oct 1964"
+    "caption": "Past Track 38858: Finney Gardens police athletic ground, October 1964",
+    "category": "Historic Photographs",
+    "source": "Stoke-on-Trent City Archives / Staffordshire Past Track",
+    "archiveRef": "Past Track 38858",
+    "date": "October 1964",
+    "creator": "Bert Bentley",
+    "license": "Private archive copy (attributed to Stoke-on-Trent City Archives)",
+    "sourceUrl": "https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=38858"
   },
   {
     "file": "ia_1914_john_bull_41_trent_terrace.png",
-    "caption": "John Bull, 7 Nov 1914 \u2014 Sam Brereton, 41 Trent Terrace, Abbey Rd., Hanley"
+    "caption": "John Bull, 7 Nov 1914 — Sam Brereton, 41 Trent Terrace, Abbey Rd., Hanley",
+    "category": "Archive Records",
+    "source": "Internet Archive (British Newspaper Archive scan)",
+    "archiveRef": "John Bull Vol. 17 #440",
+    "date": "7 November 1914",
+    "license": "Private research extract (attributed to Internet Archive)",
+    "sourceUrl": "https://archive.org/details/john-bull/1910-1919/1914/John%20Bull%20%230440v017%20%281914-11-07%29%20%28BNA%29/page/n30/mode/1up?q=%22Trent+Terrace%22"
   },
   {
     "file": "ia_1925_ceramic_society_38_trent_terrace.png",
-    "caption": "Transactions of the Ceramic Society v24 (1925) \u2014 H. F. Cooper, 38 Trent Terrace"
+    "caption": "Transactions of the Ceramic Society Vol. 24 (1925, p. xii) — H. F. Cooper, 38 Trent Terrace",
+    "category": "Archive Records",
+    "source": "Internet Archive (Ceramic Society)",
+    "archiveRef": "Trans. Ceramic Soc. Vol. 24 p. xii",
+    "date": "1925",
+    "license": "Public domain / Internet Archive",
+    "sourceUrl": "https://archive.org/details/transactionsofce24stok/page/n17/mode/1up?q=%22Trent+Terrace%22"
   },
   {
     "file": "michelin_1938_mayor_timmis.png",
-    "caption": "Michelin Index \u2014 Timmis, G. J., Mayor, Stoke, June 1938 (SD 1680/3/1)"
+    "caption": "Michelin Index — Timmis, G. J., Lord Mayor of Stoke-on-Trent, June 1938 (SD 1680/3/1)",
+    "category": "Archive Records",
+    "source": "Stoke-on-Trent City Archives (Michelin Index)",
+    "archiveRef": "SD 1680/3/1",
+    "date": "June 1938",
+    "license": "Private research screenshot (attributed to Stoke-on-Trent City Archives)"
   },
   {
     "file": "tithe_1840s_finney_plots.png",
-    "caption": "Staffordshire Tithe Awards Index \u2014 \"Finney\" plots, Baddeley / Leese"
+    "caption": "Staffordshire Tithe Awards Index — \"Finney\" plots, Baddeley / Leese (B/A/15/515)",
+    "category": "Archive Records",
+    "source": "Staffordshire Record Office (Tithe Awards Index)",
+    "archiveRef": "Staffs Tithe Index B/A/15/515",
+    "date": "1845–1846",
+    "license": "Private research screenshot (attributed to Staffordshire Record Office)"
   },
   {
     "file": "tna_ir132_6_bucknall.png",
-    "caption": "TNA Discovery \u2014 IR 132/6 Valuation Office record plans, Staffordshire XII.14"
+    "caption": "TNA Discovery — IR 132/6 Valuation Office record plans, Staffordshire XII.14 SE (Bucknall)",
+    "category": "Archive Records",
+    "source": "The National Archives Discovery",
+    "archiveRef": "TNA IR 132/6/128",
+    "date": "1910–1915",
+    "license": "Open Government Licence v3.0",
+    "licenseUrl": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+    "sourceUrl": "https://discovery.nationalarchives.gov.uk/details/r/C10467"
   },
   {
     "file": "bgs_geology_st1_6at.png",
-    "caption": "BGS geology at ST1 6AT"
+    "caption": "BGS 1:50,000 bedrock and superficial geology at ST1 6AT",
+    "category": "Geology & Mining",
+    "source": "British Geological Survey (BGS)",
+    "archiveRef": "BGS 1:50,000 ST1 6AT",
+    "date": "December 2026",
+    "license": "Open Government Licence v3.0 (BGS)",
+    "licenseUrl": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+    "sourceUrl": "https://geologyviewer.bgs.ac.uk/"
   },
   {
     "file": "coal_mine_entries_2026.png",
-    "caption": "Coal Authority: mine entries (2026)"
+    "caption": "Mining Remediation Authority (formerly Coal Authority): recorded mine entries around ST1 6AT (2026)",
+    "category": "Geology & Mining",
+    "source": "Mining Remediation Authority",
+    "archiveRef": "MRA Mine Entries 2026 (ST1 6AT)",
+    "date": "2026",
+    "license": "Open Government Licence v3.0",
+    "licenseUrl": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+    "sourceUrl": "https://ukerc.rl.ac.uk/TOOLS/MiningRemediationMap/index.html"
   },
   {
     "file": "coal_shallow_workings_2026.png",
-    "caption": "Coal Authority: probable shallow workings (2026)"
+    "caption": "Mining Remediation Authority: probable shallow coal workings around ST1 6AT (2026)",
+    "category": "Geology & Mining",
+    "source": "Mining Remediation Authority",
+    "archiveRef": "MRA Shallow Workings 2026 (ST1 6AT)",
+    "date": "2026",
+    "license": "Open Government Licence v3.0",
+    "licenseUrl": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+    "sourceUrl": "https://ukerc.rl.ac.uk/TOOLS/MiningRemediationMap/index.html"
   },
   {
     "file": "potteries_1900_os_abbey_hulton.jpg",
-    "caption": "1900 OS 25-inch extract (ThePotteries.org): Leek Road, Biddulph Valley Branch, Abbey Terrace, Abbey Villas & Abbey Works"
+    "caption": "1900 OS 25-inch extract (ThePotteries.org): Leek Road, Biddulph Valley Branch, Abbey Terrace, Abbey Villas & Abbey Works",
+    "category": "Maps & Aerials",
+    "source": "Ordnance Survey / ThePotteries.org",
+    "archiveRef": "OS 25-inch XII.14 (1900 extract)",
+    "date": "1900",
+    "creator": "Ordnance Survey",
+    "license": "Public domain (Crown copyright expired; via ThePotteries.org)",
+    "sourceUrl": "https://thepotteries.org/streets/abbey_hulton.htm"
   },
   {
     "file": "potteries_goodwin_foundry_casting.jpg",
-    "caption": "Historic casting at R. Goodwin & Sons, Engineers, Hanley (Ivy House Foundry, est. 1883)"
+    "caption": "Historic casting at R. Goodwin & Sons, Engineers, Hanley (Ivy House Foundry, est. 1883)",
+    "category": "Historic Photographs",
+    "source": "ThePotteries.org Local Archive",
+    "archiveRef": "ThePotteries.org Goodwin Foundry",
+    "date": "Historic (est. 1883)",
+    "license": "Private archive copy (attributed to ThePotteries.org)",
+    "sourceUrl": "https://www.thepotteries.org/photo_wk/067.htm"
   },
   {
     "file": "commons_1962_bucknall_northwood_station.jpg",
-    "caption": "Bucknall & Northwood Station (remains), 3 August 1962 \u2014 Ben Brooksbank (Wikimedia Commons / Geograph, CC BY-SA 2.0)"
+    "caption": "Bucknall & Northwood Station (remains), 3 August 1962 — Ben Brooksbank (Wikimedia Commons / Geograph)",
+    "category": "Historic Photographs",
+    "source": "Wikimedia Commons / Geograph",
+    "archiveRef": "Geograph 1933424",
+    "date": "3 August 1962",
+    "creator": "Ben Brooksbank",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bucknall_%26_Northwood_Station_1933424_71025ab9.jpg"
   },
   {
     "file": "pasttrack_1963_bucknall_station_south_38374.jpg",
-    "caption": "Bucknall & Northwood Station looking south towards Berry Hill spoil tip, c.1963 (Past Track 38374)"
+    "caption": "Bucknall & Northwood Station looking south towards Berry Hill spoil tip, September 1963 (Past Track 38374)",
+    "category": "Historic Photographs",
+    "source": "Stoke-on-Trent City Archives / Staffordshire Past Track",
+    "archiveRef": "Past Track 38374",
+    "date": "September 1963",
+    "creator": "Bert Bentley",
+    "license": "Private archive copy (attributed to Stoke-on-Trent City Archives)",
+    "sourceUrl": "https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=38374"
   },
   {
     "file": "pasttrack_1964_bucknall_flint_mill_38988.png",
-    "caption": "George Edwards' Flint Mill on the River Trent mill race near Finney Gardens, c.1964 (Past Track 38988)"
+    "caption": "George Edwards' Flint Mill on the River Trent mill race near Finney Gardens, c.1964 (Past Track 38988)",
+    "category": "Historic Photographs",
+    "source": "Stoke-on-Trent City Archives / Staffordshire Past Track",
+    "archiveRef": "Past Track 38988",
+    "date": "c.1964",
+    "creator": "Bert Bentley",
+    "license": "Private archive copy (attributed to Stoke-on-Trent City Archives)",
+    "sourceUrl": "https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=38988"
   },
   {
     "file": "pasttrack_1964_abbey_lane_38824.png",
-    "caption": "Abbey Lane looking north from Heath House Lane \u2014 old Hanley & Bucknall Colliery ground on right, c.1964 (Past Track 38824)"
+    "caption": "Abbey Lane looking north from Heath House Lane — old Hanley & Bucknall Colliery ground on right, October 1964 (Past Track 38824)",
+    "category": "Historic Photographs",
+    "source": "Stoke-on-Trent City Archives / Staffordshire Past Track",
+    "archiveRef": "Past Track 38824",
+    "date": "October 1964",
+    "creator": "Bert Bentley",
+    "license": "Private archive copy (attributed to Stoke-on-Trent City Archives)",
+    "sourceUrl": "https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=38824"
   },
   {
     "file": "pasttrack_1964_werrington_rd_finney_39146.png",
-    "caption": "Western end of Werrington Road with Finney Gardens behind hoardings on left, c.1964 (Past Track 39146)"
+    "caption": "Western end of Werrington Road with Finney Gardens behind hoardings on left, c.1964 (Past Track 39146)",
+    "category": "Historic Photographs",
+    "source": "Stoke-on-Trent City Archives / Staffordshire Past Track",
+    "archiveRef": "Past Track 39146",
+    "date": "c.1964",
+    "creator": "Bert Bentley",
+    "license": "Private archive copy (attributed to Stoke-on-Trent City Archives)",
+    "sourceUrl": "https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=39146"
   },
   {
     "file": "pasttrack_1964_river_trent_33078.png",
-    "caption": "River Trent meandering south towards Bucknall from the Leek Road railway bridge, c.1964 (Past Track 33078)"
+    "caption": "River Trent meandering south towards Bucknall from the Leek Road railway bridge, June 1964 (Past Track 33078)",
+    "category": "Historic Photographs",
+    "source": "Stoke-on-Trent City Archives / Staffordshire Past Track",
+    "archiveRef": "Past Track 33078 (SD1480/029-08)",
+    "date": "June 1964",
+    "creator": "Bert Bentley",
+    "license": "Private archive copy (attributed to Stoke-on-Trent City Archives)",
+    "sourceUrl": "https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=33078"
+  },
+  {
+    "file": "commons_1836_osd_346_stoke.jpg",
+    "caption": "1836 Ordnance Survey Drawing — City of Stoke-on-Trent (OSD 346, pre-railway Bucknall & Hanley corridor)",
+    "category": "Maps & Aerials",
+    "source": "British Library / Wikimedia Commons",
+    "archiveRef": "British Library OSD 346",
+    "date": "1836",
+    "creator": "Henry Stevens (Ordnance Survey Draughtsman)",
+    "license": "Open Government Licence v1.0",
+    "licenseUrl": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/1/",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ordnance_Survey_Drawings_-_City_Of_Stoke_On_Trent_(OSD_346).jpg"
+  },
+  {
+    "file": "commons_1883_1894_os_six_inch_staffs_012_sw.jpg",
+    "caption": "1883–1894 Ordnance Survey Six-Inch Sheet Staffordshire 012-SW (Hanley, Bucknall & Biddulph Valley line)",
+    "category": "Maps & Aerials",
+    "source": "Ordnance Survey / Wikimedia Commons",
+    "archiveRef": "OS Six-Inch Staffordshire 012-SW",
+    "date": "1883–1894",
+    "creator": "Ordnance Survey",
+    "license": "Public domain",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Map_of_Staffordshire_OS_Map_name_012-SW,_Ordnance_Survey,_1883-1894.tiff"
+  },
+  {
+    "file": "commons_1947_os_one_inch_sheet_110.jpg",
+    "caption": "1947 Ordnance Survey One-Inch Sheet 110 (Stoke-on-Trent) showing Leek Road corridor prior to 1950s renumbering",
+    "category": "Maps & Aerials",
+    "source": "Ordnance Survey / Wikimedia Commons",
+    "archiveRef": "OS One-Inch Sheet 110 (1947)",
+    "date": "1947",
+    "creator": "Director General of the Ordnance Survey, UK",
+    "license": "Public domain",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ordnance_Survey_One-Inch_Sheet_110_Stoke_on_Trent,_Published_1947.jpg"
+  },
+  {
+    "file": "commons_1979_stoniers_bus_ivy_house_bridge_7449824.jpg",
+    "caption": "July 1979 Stoniers bus breasting the rise at Ivy House Bridge on the Leek Road corridor (Geograph 7449824)",
+    "category": "Historic Photographs",
+    "source": "Wikimedia Commons / Geograph",
+    "archiveRef": "Geograph 7449824",
+    "date": "July 1979",
+    "creator": "Alan Murray-Rust",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Breasting_the_rise_%E2%80%93_1979_-_geograph.org.uk_-_7449824.jpg"
+  },
+  {
+    "file": "commons_2009_disused_railway_bridge_river_trent_1500192.jpg",
+    "caption": "Disused Biddulph Valley railway bridge over the River Trent near Bucknall Park (Geograph 1500192)",
+    "category": "Historic Photographs",
+    "source": "Wikimedia Commons / Geograph",
+    "archiveRef": "Geograph 1500192",
+    "date": "20 September 2009",
+    "creator": "John M",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Disused_railway_bridge_over_the_River_Trent_-_geograph.org.uk_-_1500192.jpg"
+  },
+  {
+    "file": "commons_2010_new_finney_gardens_1878497.jpg",
+    "caption": "The New Finney Gardens public house, Bucknall, adjacent to the historic Finney Gardens site (Geograph 1878497)",
+    "category": "Historic Photographs",
+    "source": "Wikimedia Commons / Geograph",
+    "archiveRef": "Geograph 1878497",
+    "date": "4 April 2010",
+    "creator": "Maigheach-gheal",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_New_Finney_Gardens,_Bucknall_-_geograph.org.uk_-_1878497.jpg"
+  },
+  {
+    "file": "commons_2011_goodwin_filling_the_ladle.jpg",
+    "caption": "Filling the ladle at Goodwin Steel Castings (Ivy House Foundry, Hanley — established 1883)",
+    "category": "Historic Photographs",
+    "source": "Wikimedia Commons",
+    "archiveRef": "Commons: Filling the ladle.jpg",
+    "date": "26 January 2011",
+    "creator": "Goodwin Steel Castings",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Filling_the_ladle.jpg"
+  },
+  {
+    "file": "commons_2020_bucknall_northwood_station_6486867.jpg",
+    "caption": "Bucknall & Northwood Station (disused) trackbed behind Trent Terrace, May 2020 (Geograph 6486867)",
+    "category": "Historic Photographs",
+    "source": "Wikimedia Commons / Geograph",
+    "archiveRef": "Geograph 6486867",
+    "date": "20 May 2020",
+    "creator": "Brian Deegan",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bucknall_%26_Northwood_Station_(Disused)_(geograph_6486867).jpg"
   }
 ]

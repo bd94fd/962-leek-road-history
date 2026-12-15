@@ -2,19 +2,36 @@ import { describe, expect, it } from 'vitest';
 import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import App from './App';
-import { AUDIT_CORRECTIONS, CHECKLIST, KEY_FACTS, VIDEOS } from './data/historyData';
+import {
+  AUDIT_CORRECTIONS,
+  CHECKLIST,
+  GALLERY_ITEMS,
+  KEY_FACTS,
+  RESIDENTS,
+  VIDEOS,
+} from './data/historyData';
 
 describe('962 Leek Road House History Archive smoke tests', () => {
-  it('renders the initial Overview tab with key facts, audit rows, geology, films, and hero image', () => {
+  it('renders the initial Overview tab with key facts, clickable citations, audit rows, geology/environment, films, and hero image', () => {
     render(<App />);
 
     expect(screen.getByRole('heading', { level: 1, name: /962 Leek Road/i })).toBeTruthy();
     expect(screen.getByRole('heading', { level: 2, name: 'Executive Headline' })).toBeTruthy();
+    expect(screen.getAllByText(/Nos\. 24–81/i).length).toBeGreaterThan(0);
 
     for (const fact of KEY_FACTS) {
       expect(screen.getByText(fact.label)).toBeTruthy();
       expect(screen.getByText(fact.value)).toBeTruthy();
     }
+
+    // Clickable inline citation check (e.g. 962 EPC certificate)
+    const epcCitationLink = screen.getAllByRole('link', {
+      name: /962 Leek Road EPC \(0857-2826-7964-9103-2761\)/i,
+    })[0];
+    expect(epcCitationLink.getAttribute('href')).toBe(
+      'https://find-energy-certificate.service.gov.uk/energy-certificate/0857-2826-7964-9103-2761'
+    );
+    expect(epcCitationLink.getAttribute('target')).toBe('_blank');
 
     expect(
       screen.getByRole('heading', {
@@ -27,9 +44,10 @@ describe('962 Leek Road House History Archive smoke tests', () => {
     }
 
     expect(
-      screen.getByRole('heading', { level: 2, name: 'Geology & Coal Mining Context' })
+      screen.getByRole('heading', { level: 2, name: 'Geology, Mining & Environmental Context' })
     ).toBeTruthy();
     expect(screen.getByText(/Pennine Middle Coal Measures/i)).toBeTruthy();
+    expect(screen.getAllByText(/033FWF3TRENT03/i).length).toBeGreaterThan(0);
 
     expect(
       screen.getByRole('heading', { level: 2, name: 'Archival & Local Films' })
@@ -45,7 +63,7 @@ describe('962 Leek Road House History Archive smoke tests', () => {
     expect(heroImage.getAttribute('src')).toBe('/images/facade_966_964_962_leek_road.png');
   });
 
-  it('switches across all 7 archive tabs and renders each section heading and content', async () => {
+  it('switches across all 7 archive tabs and renders each section heading and content including 7 residents', async () => {
     const user = userEvent.setup();
     render(<App />);
 
@@ -65,7 +83,7 @@ describe('962 Leek Road House History Archive smoke tests', () => {
       {
         tabName: 'Residents',
         heading: 'Verified Pre-1950s Trent Terrace Residents',
-        content: /Private Francis James Leese & Louisa Emma Leese/i,
+        content: /George Henry Dutton/i,
       },
       {
         tabName: 'Sold Prices',
@@ -73,14 +91,14 @@ describe('962 Leek Road House History Archive smoke tests', () => {
         content: /Full Terrace Sold-Price Benchmark/i,
       },
       {
-        tabName: 'Archive Gallery (46)',
-        heading: 'Verified Archive Gallery (46 Images)',
+        tabName: `Archive Gallery (${GALLERY_ITEMS.length})`,
+        heading: `Verified Archive Gallery (${GALLERY_ITEMS.length} Images)`,
         content: /Click any photograph, map, floorplan or document/i,
       },
       {
         tabName: 'Archive Checklist',
         heading: 'Decisive Offline Archive Checklist',
-        content: /0 \/ 6 completed/i,
+        content: new RegExp(`0 / ${CHECKLIST.length} completed`, 'i'),
       },
       {
         tabName: 'Overview & Audit',
@@ -92,21 +110,28 @@ describe('962 Leek Road House History Archive smoke tests', () => {
     for (const { tabName, heading, content } of tabExpectations) {
       await user.click(within(nav).getByRole('button', { name: tabName }));
       expect(screen.getByRole('heading', { level: 2, name: heading })).toBeTruthy();
-      expect(screen.getByText(content)).toBeTruthy();
+      expect(screen.getAllByText(content).length).toBeGreaterThan(0);
     }
+
+    // Verify all 7 residents render in Residents tab
+    await user.click(within(nav).getByRole('button', { name: 'Residents' }));
+    expect(RESIDENTS).toHaveLength(7);
+    expect(screen.getByText(/7 confirmed anchor households/i)).toBeTruthy();
+    expect(screen.getByText(/Nos\. 24–81/i)).toBeTruthy();
+    expect(screen.getByText(/No\. 81 Trent Terrace/i)).toBeTruthy();
   });
 
   it('filters the Archive Gallery across all 6 categories with exact expected image counts', async () => {
     const user = userEvent.setup();
     render(<App />);
 
-    await user.click(screen.getByRole('button', { name: 'Archive Gallery (46)' }));
+    await user.click(screen.getByRole('button', { name: `Archive Gallery (${GALLERY_ITEMS.length})` }));
 
     const categoryCounts: [string, number][] = [
-      ['All', 46],
+      ['All', 53],
       ['Architecture & 962', 10],
-      ['1960s Past Track', 15],
-      ['Maps & Aerials', 13],
+      ['Historic Photographs', 19],
+      ['Maps & Aerials', 16],
       ['Archive Records', 5],
       ['Geology & Mining', 3],
     ];
@@ -117,17 +142,21 @@ describe('962 Leek Road House History Archive smoke tests', () => {
     }
   });
 
-  it('opens and closes the Lightbox from Overview hero and Gallery cards while retaining open state on inner click', async () => {
+  it('opens and closes the Lightbox from Overview hero and Gallery cards with structured provenance', async () => {
     const user = userEvent.setup();
     render(<App />);
 
-    // Open from Overview hero image
+    // Open from Overview hero image — resolves full provenance from GALLERY_ITEMS
     await user.click(
       screen.getByAltText('Facade of 966, 964 and 962 Leek Road with 962 plaque visible')
     );
     expect(screen.getByRole('button', { name: 'Close lightbox' })).toBeTruthy();
     const filenameLabel = screen.getByText('facade_966_964_962_leek_road.png');
     expect(filenameLabel).toBeTruthy();
+    expect(screen.getByText('OnTheMarket 12615548 (facade)')).toBeTruthy();
+    expect(screen.getByRole('link', { name: /View original record/i }).getAttribute('href')).toBe(
+      'https://www.onthemarket.com/details/12615548/'
+    );
 
     // Inner content click keeps lightbox open
     await user.click(filenameLabel);
@@ -138,11 +167,12 @@ describe('962 Leek Road House History Archive smoke tests', () => {
     expect(screen.queryByRole('button', { name: 'Close lightbox' })).toBeNull();
 
     // Open from a Gallery card
-    await user.click(screen.getByRole('button', { name: 'Archive Gallery (46)' }));
+    await user.click(screen.getByRole('button', { name: `Archive Gallery (${GALLERY_ITEMS.length})` }));
     const figures = screen.getAllByRole('figure');
     await user.click(figures[0]);
     const closeButton = screen.getByRole('button', { name: 'Close lightbox' });
     expect(closeButton).toBeTruthy();
+    expect(screen.getByText('0857-2826-7964-9103-2761')).toBeTruthy();
 
     // Close via backdrop click
     const backdrop = closeButton.closest('.fixed');
@@ -156,14 +186,14 @@ describe('962 Leek Road House History Archive smoke tests', () => {
     const { unmount } = render(<App />);
 
     await user.click(screen.getByRole('button', { name: 'Archive Checklist' }));
-    expect(screen.getByText('0 / 6 completed')).toBeTruthy();
+    expect(screen.getByText(`0 / ${CHECKLIST.length} completed`)).toBeTruthy();
 
     const firstItemButton = screen.getByRole('button', {
       name: /Order TNA 1910 Valuation Survey/i,
     });
 
     await user.click(firstItemButton);
-    expect(screen.getByText('1 / 6 completed')).toBeTruthy();
+    expect(screen.getByText(`1 / ${CHECKLIST.length} completed`)).toBeTruthy();
     expect(JSON.parse(localStorage.getItem('leek962-checklist') ?? '[]')).toEqual([
       CHECKLIST[0].id,
     ]);
@@ -172,13 +202,13 @@ describe('962 Leek Road House History Archive smoke tests', () => {
     unmount();
     render(<App />);
     await user.click(screen.getByRole('button', { name: 'Archive Checklist' }));
-    expect(screen.getByText('1 / 6 completed')).toBeTruthy();
+    expect(screen.getByText(`1 / ${CHECKLIST.length} completed`)).toBeTruthy();
 
-    // Toggle back to 0 / 6
+    // Toggle back to 0
     await user.click(
       screen.getByRole('button', { name: /Order TNA 1910 Valuation Survey/i })
     );
-    expect(screen.getByText('0 / 6 completed')).toBeTruthy();
+    expect(screen.getByText(`0 / ${CHECKLIST.length} completed`)).toBeTruthy();
     expect(JSON.parse(localStorage.getItem('leek962-checklist') ?? '[]')).toEqual([]);
   });
 
@@ -190,7 +220,7 @@ describe('962 Leek Road House History Archive smoke tests', () => {
       render(<App />);
 
       await user.click(screen.getByRole('button', { name: 'Archive Checklist' }));
-      expect(screen.getByText('0 / 6 completed')).toBeTruthy();
+      expect(screen.getByText(`0 / ${CHECKLIST.length} completed`)).toBeTruthy();
       for (const item of CHECKLIST) {
         expect(screen.getByText(item.title)).toBeTruthy();
       }
