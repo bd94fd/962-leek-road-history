@@ -19,6 +19,7 @@ const {
   tileLayerInstances,
   wmsLayerInstances,
   markerInstances,
+  markerMock,
   setViewMock,
   removeMapMock,
   removeLayerMock,
@@ -38,7 +39,10 @@ const {
     latlng: [number, number];
     options: Record<string, unknown>;
     handlers: Record<string, (() => void)[]>;
+    setIcon: ReturnType<typeof vi.fn>;
+    setZIndexOffset: ReturnType<typeof vi.fn>;
   }>,
+  markerMock: vi.fn(),
   setViewMock: vi.fn(),
   removeMapMock: vi.fn(),
   removeLayerMock: vi.fn(),
@@ -97,22 +101,30 @@ vi.mock('leaflet', () => {
     }
   );
 
-  const marker = vi.fn((latlng: [number, number], options: Record<string, unknown> = {}) => {
-    const record = {
-      latlng,
-      options,
-      handlers: {} as Record<string, (() => void)[]>,
-    };
-    markerInstances.push(record);
-    return {
-      bindTooltip: vi.fn().mockReturnThis(),
-      on: vi.fn((event: string, cb: () => void) => {
-        record.handlers[event] = record.handlers[event] ?? [];
-        record.handlers[event].push(cb);
-      }),
-      addTo: vi.fn().mockReturnThis(),
-    };
-  });
+  const marker = markerMock.mockImplementation(
+    (latlng: [number, number], options: Record<string, unknown> = {}) => {
+      const setIcon = vi.fn().mockReturnThis();
+      const setZIndexOffset = vi.fn().mockReturnThis();
+      const record = {
+        latlng,
+        options,
+        handlers: {} as Record<string, (() => void)[]>,
+        setIcon,
+        setZIndexOffset,
+      };
+      markerInstances.push(record);
+      return {
+        bindTooltip: vi.fn().mockReturnThis(),
+        on: vi.fn((event: string, cb: () => void) => {
+          record.handlers[event] = record.handlers[event] ?? [];
+          record.handlers[event].push(cb);
+        }),
+        setIcon,
+        setZIndexOffset,
+        addTo: vi.fn().mockReturnThis(),
+      };
+    }
+  );
 
   const polyline = vi.fn(() => ({
     bindTooltip: vi.fn().mockReturnThis(),
@@ -185,6 +197,7 @@ describe('HistoricMapTab component', () => {
     tileLayerInstances.length = 0;
     wmsLayerInstances.length = 0;
     markerInstances.length = 0;
+    markerMock.mockClear();
     setViewMock.mockClear();
     removeMapMock.mockClear();
     removeLayerMock.mockClear();
@@ -441,5 +454,38 @@ describe('HistoricMapTab component', () => {
     } finally {
       window.matchMedia = originalMatchMedia;
     }
+  });
+
+  it('updates only previously-selected and newly-selected markers in place without calling L.marker again', async () => {
+    const user = userEvent.setup();
+    render(<HistoricMapTab onSelectImage={vi.fn()} />);
+
+    expect(markerInstances).toHaveLength(MAP_LANDMARKS.length);
+    const initialMarkerCalls = markerMock.mock.calls.length;
+    expect(initialMarkerCalls).toBe(MAP_LANDMARKS.length);
+
+    // Selecting a different landmark from the directory must NOT recreate markers
+    const nextLandmark = MAP_LANDMARKS[1];
+    const dirBtn = screen.getByRole('button', {
+      name: new RegExp(nextLandmark.shortTitle.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')),
+    });
+    await user.click(dirBtn);
+
+    expect(markerMock).toHaveBeenCalledTimes(initialMarkerCalls);
+    expect(markerInstances).toHaveLength(MAP_LANDMARKS.length);
+
+    const updatedIconMarkers = markerInstances.filter((m) => m.setIcon.mock.calls.length > 0);
+    const updatedZMarkers = markerInstances.filter((m) => m.setZIndexOffset.mock.calls.length > 0);
+    expect(updatedIconMarkers).toHaveLength(2);
+    expect(updatedZMarkers).toHaveLength(2);
+
+    // Previously selected target landmark (index 0) drops to zIndexOffset 300; newly selected rises to 500
+    expect(markerInstances[0].setZIndexOffset).toHaveBeenCalledWith(300);
+    expect(markerInstances[1].setZIndexOffset).toHaveBeenCalledWith(500);
+
+    // Filtering out the currently selected landmark still works without throwing
+    const geologyFilter = screen.getByRole('button', { name: /^Geology & Mining \(\d+\)$/i });
+    await user.click(geologyFilter);
+    expect(markerMock.mock.calls.length).toBeGreaterThan(initialMarkerCalls);
   });
 });

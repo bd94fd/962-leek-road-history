@@ -1,16 +1,12 @@
 import heroVariant from './heroVariant.json';
-import imageManifest from './imageManifest.json';
 import type { AuditCorrection, GalleryItem, ImageVariant, KeyFact, VideoLink } from './types';
 
-const HERO_FILE = 'facade_966_964_962_leek_road.png';
-
-const manifestItems = imageManifest as GalleryItem[];
-const heroManifestEntry = manifestItems.find((item) => item.file === HERO_FILE);
-if (!heroManifestEntry) {
-  throw new Error(`Missing hero image "${HERO_FILE}" in src/data/imageManifest.json`);
-}
-
-export const GALLERY_COUNT = manifestItems.length;
+/**
+ * Precomputed from src/data/imageManifest.json so the Overview entry chunk does not
+ * hoist all 77 gallery records. Validated for exact canonical parity in
+ * scripts/check-assets.mjs and src/App.test.tsx.
+ */
+export const GALLERY_COUNT = 77;
 
 /**
  * Precomputed from src/data/archivalRecords.json so the Overview entry chunk does not
@@ -20,7 +16,16 @@ export const GALLERY_COUNT = manifestItems.length;
 export const RESIDENT_SUMMARY = { count: 8, minNo: 16, maxNo: 81 };
 
 export const HERO_GALLERY_ITEM: GalleryItem = {
-  ...heroManifestEntry,
+  file: 'facade_966_964_962_leek_road.png',
+  caption:
+    'Facade of 966, 964 and 962 Leek Road — the "962" number plaque is visible at the right edge (OnTheMarket listing for 964)',
+  alt: 'Street-level colour photograph of Edwardian red-brick terraced houses at 966, 964 and 962 Leek Road with white-painted keystone lintels, Staffordshire blue-brick plinth and the 962 door plaque visible at the right edge',
+  category: 'Architecture & 962',
+  source: 'OnTheMarket property listing (964 Leek Road)',
+  archiveRef: 'OnTheMarket 12615548 (facade)',
+  date: '2022–2023',
+  license: 'Private archive copy (property-listing photograph, attributed)',
+  sourceUrl: 'https://www.onthemarket.com/details/12615548/',
   variant: heroVariant as ImageVariant,
 };
 

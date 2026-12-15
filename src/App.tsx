@@ -151,6 +151,10 @@ export default function App() {
       setLightboxState(null);
       return;
     }
+    if (imgFile === HERO_GALLERY_ITEM.file) {
+      setLightboxState({ item: HERO_GALLERY_ITEM });
+      return;
+    }
     import('./data/galleryData')
       .then(({ GALLERY_ITEMS }) => {
         if (deepLinkRequestRef.current !== requestId) return;

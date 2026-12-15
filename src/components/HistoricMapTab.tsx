@@ -127,6 +127,9 @@ export default function HistoricMapTab({
   const wmsLayersRef = useRef<Map<string, L.TileLayer.WMS>>(new Map());
   const outlineLayerRef = useRef<L.LayerGroup | null>(null);
   const markersLayerRef = useRef<L.LayerGroup | null>(null);
+  const markerByIdRef = useRef<Map<string, { marker: L.Marker; landmark: MapLandmark }>>(new Map());
+  const prevSelectedIdRef = useRef<string | null>(null);
+  const selectedIdRef = useRef<string>(MAP_LANDMARKS[0].id);
   const inspectorTabRefs = useRef<Record<string, HTMLButtonElement | null>>({});
 
   const filteredLandmarks = useMemo(() => {
@@ -144,6 +147,8 @@ export default function HistoricMapTab({
       MAP_LANDMARKS[0]
     );
   }, [filteredLandmarks, selectedId]);
+
+  selectedIdRef.current = selectedLandmark.id;
 
   const selectedGalleryItem = GALLERY_BY_FILE.get(selectedLandmark.imageFile) ?? null;
 
@@ -299,6 +304,8 @@ export default function HistoricMapTab({
       historicTileRef.current = null;
       outlineLayerRef.current = null;
       markersLayerRef.current = null;
+      markerByIdRef.current.clear();
+      prevSelectedIdRef.current = null;
       map.remove();
       mapInstanceRef.current = null;
     };
@@ -423,14 +430,17 @@ export default function HistoricMapTab({
     }
   }, [showTerraceOutline]);
 
-  // Sync landmark & photo markers
+  // Rebuild landmark & photo markers only when filter set or print mode changes
   useEffect(() => {
+    if (isPrinting) return;
     const group = markersLayerRef.current;
     if (!group) return;
     group.clearLayers();
+    markerByIdRef.current.clear();
 
+    const activeSelectedId = selectedIdRef.current;
     for (const landmark of filteredLandmarks) {
-      const isSelected = landmark.id === selectedLandmark.id;
+      const isSelected = landmark.id === activeSelectedId;
       const marker = L.marker([landmark.lat, landmark.lon], {
         icon: createPinIcon(landmark, isSelected),
         title: landmark.title,
@@ -449,8 +459,38 @@ export default function HistoricMapTab({
       });
 
       marker.addTo(group);
+      markerByIdRef.current.set(landmark.id, { marker, landmark });
     }
-  }, [filteredLandmarks, selectedLandmark.id]);
+
+    prevSelectedIdRef.current = markerByIdRef.current.has(activeSelectedId)
+      ? activeSelectedId
+      : null;
+  }, [filteredLandmarks, isPrinting]);
+
+  // Update only previously-selected and newly-selected markers in place on selection change
+  useEffect(() => {
+    if (isPrinting) return;
+    const prevId = prevSelectedIdRef.current;
+    const nextId = selectedLandmark.id;
+    if (prevId === nextId) return;
+
+    if (prevId) {
+      const prevEntry = markerByIdRef.current.get(prevId);
+      if (prevEntry) {
+        prevEntry.marker.setIcon(createPinIcon(prevEntry.landmark, false));
+        prevEntry.marker.setZIndexOffset(prevEntry.landmark.isTarget ? 300 : 100);
+      }
+    }
+
+    const nextEntry = markerByIdRef.current.get(nextId);
+    if (nextEntry) {
+      nextEntry.marker.setIcon(createPinIcon(nextEntry.landmark, true));
+      nextEntry.marker.setZIndexOffset(500);
+      prevSelectedIdRef.current = nextId;
+    } else {
+      prevSelectedIdRef.current = null;
+    }
+  }, [selectedLandmark.id, isPrinting]);
 
   const openPlateByFilename = useCallback(
     (filename: string) => {

@@ -1,0 +1,487 @@
+import http from 'node:http';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { pathToFileURL } from 'node:url';
+import sharp from 'sharp';
+import { afterEach, describe, expect, it } from 'vitest';
+
+const REPO_ROOT = path.resolve(__dirname, '..', '..');
+
+async function importScript(relPath: string) {
+  return import(pathToFileURL(path.join(REPO_ROOT, relPath)).href);
+}
+
+async function startMockServer(
+  handler: (req: http.IncomingMessage, res: http.ServerResponse) => void
+): Promise<{ url: string; close: () => Promise<void> }> {
+  const server = http.createServer((req, res) => {
+    res.setHeader('access-control-allow-origin', '*');
+    res.setHeader('access-control-allow-headers', '*');
+    if (req.method === 'OPTIONS') {
+      res.writeHead(204);
+      res.end();
+      return;
+    }
+    handler(req, res);
+  });
+  await new Promise<void>((resolve) => server.listen(0, '127.0.0.1', () => resolve()));
+  const address = server.address();
+  if (!address || typeof address === 'string') {
+    throw new Error('Failed to bind local mock HTTP server');
+  }
+  return {
+    url: `http://127.0.0.1:${address.port}`,
+    close: () => new Promise<void>((resolve, reject) => server.close((err) => (err ? reject(err) : resolve()))),
+  };
+}
+
+const tempDirs: string[] = [];
+function makeTempDir(prefix: string): string {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), prefix));
+  tempDirs.push(dir);
+  return dir;
+}
+
+afterEach(() => {
+  while (tempDirs.length > 0) {
+    const dir = tempDirs.pop()!;
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+describe('scripts/lib/concurrency.mjs — mapWithConcurrency', () => {
+  it('enforces bounded concurrency and returns results in exact deterministic input order', async () => {
+    const { mapWithConcurrency } = await importScript('scripts/lib/concurrency.mjs');
+    const items = [0, 1, 2, 3, 4, 5, 6, 7, 8];
+    let active = 0;
+    let peakActive = 0;
+
+    const results = await mapWithConcurrency(items, 3, async (item: number) => {
+      active += 1;
+      peakActive = Math.max(peakActive, active);
+      // Reverse delay so later items finish sooner than earlier items
+      await new Promise((r) => setTimeout(r, (items.length - item) * 5));
+      active -= 1;
+      return `item-${item}`;
+    });
+
+    expect(peakActive).toBeGreaterThan(1);
+    expect(peakActive).toBeLessThanOrEqual(3);
+    expect(results).toEqual(items.map((n) => `item-${n}`));
+  });
+
+  it('handles empty inputs, rejects invalid concurrency limits, and propagates errors', async () => {
+    const { mapWithConcurrency } = await importScript('scripts/lib/concurrency.mjs');
+
+    expect(await mapWithConcurrency([], 4, (x: unknown) => x)).toEqual([]);
+    await expect(mapWithConcurrency([1], 0, (x: unknown) => x)).rejects.toThrow(RangeError);
+    await expect(mapWithConcurrency([1], -2, (x: unknown) => x)).rejects.toThrow(RangeError);
+    await expect(mapWithConcurrency([1], 1.5, (x: unknown) => x)).rejects.toThrow(RangeError);
+    await expect(
+      mapWithConcurrency([1, 2, 3], 2, async (x: number) => {
+        if (x === 2) throw new Error('boom');
+        return x;
+      })
+    ).rejects.toThrow('boom');
+  });
+});
+
+describe('scripts/sync-commons-assets.mjs — MediaWiki batching, normalization, and fail-closed sync', () => {
+  it('chunks 52 titles into 2 MediaWiki requests and reconciles normalized + redirected titles', async () => {
+    const { queryCommonsImageInfoBatch } = await importScript('scripts/sync-commons-assets.mjs');
+    const requests: string[][] = [];
+
+    const mock = await startMockServer((req, res) => {
+      const parsed = new URL(req.url!, 'http://127.0.0.1');
+      const titlesParam = parsed.searchParams.get('titles') ?? '';
+      const titles = titlesParam.split('|').filter(Boolean);
+      requests.push(titles);
+
+      const normalized: Array<{ from: string; to: string }> = [];
+      const redirects: Array<{ from: string; to: string }> = [];
+      const pages: Array<Record<string, unknown>> = [];
+
+      for (const t of titles) {
+        const normTitle = t.replace(/_/g, ' ');
+        if (normTitle !== t) {
+          normalized.push({ from: t, to: normTitle });
+        }
+        let finalTitle = normTitle;
+        if (normTitle === 'File:Redirect Source.jpg') {
+          finalTitle = 'File:Redirect Target.jpg';
+          redirects.push({ from: normTitle, to: finalTitle });
+        }
+        pages.push({
+          title: finalTitle,
+          imageinfo: [
+            {
+              url: `https://example.test/${encodeURIComponent(finalTitle)}`,
+              extmetadata: { LicenseShortName: { value: 'Public domain' } },
+            },
+          ],
+        });
+      }
+
+      res.writeHead(200, { 'content-type': 'application/json' });
+      res.end(JSON.stringify({ query: { normalized, redirects, pages } }));
+    });
+
+    try {
+      const titles = [
+        'File:Underscore_Example.jpg',
+        'File:Redirect_Source.jpg',
+        ...Array.from({ length: 50 }, (_, i) => `File:Asset ${i + 1}.jpg`),
+      ];
+      const map = await queryCommonsImageInfoBatch(titles, { apiBaseUrl: mock.url });
+
+      expect(requests).toHaveLength(2);
+      expect(requests[0]).toHaveLength(50);
+      expect(requests[1]).toHaveLength(2);
+      expect(map.size).toBe(52);
+      expect(map.get('File:Underscore_Example.jpg')?.url).toContain('Underscore%20Example');
+      expect(map.get('File:Redirect_Source.jpg')?.url).toContain('Redirect%20Target');
+    } finally {
+      await mock.close();
+    }
+  });
+
+  it('fails closed on missing Commons page and rejects unapproved licenses before any image download', async () => {
+    const { queryCommonsImageInfoBatch, syncCommonsAssets } = await importScript(
+      'scripts/sync-commons-assets.mjs'
+    );
+
+    let downloadRequests = 0;
+    const sampleJpeg = await sharp({
+      create: { width: 32, height: 24, channels: 3, background: { r: 120, g: 80, b: 60 } },
+    })
+      .jpeg()
+      .toBuffer();
+
+    let apiCalls = 0;
+    const mock = await startMockServer((req, res) => {
+      const parsed = new URL(req.url!, 'http://127.0.0.1');
+      if (parsed.pathname.startsWith('/img/')) {
+        downloadRequests += 1;
+        res.writeHead(200, { 'content-type': 'image/jpeg' });
+        res.end(sampleJpeg);
+        return;
+      }
+
+      apiCalls += 1;
+      const titles = (parsed.searchParams.get('titles') ?? '').split('|').filter(Boolean);
+      const pages = titles.map((t) => {
+        if (t.includes('Missing')) {
+          return { title: t, missing: true };
+        }
+        const license = t.includes('Unapproved') ? 'All rights reserved' : 'CC BY-SA 4.0';
+        return {
+          title: t,
+          imageinfo: [
+            {
+              url: `${mock.url}/img/${encodeURIComponent(t)}`,
+              extmetadata: {
+                LicenseShortName: { value: license },
+                Artist: { value: 'Archive Photographer' },
+                DateTimeOriginal: { value: '1964-10-12' },
+              },
+            },
+          ],
+        };
+      });
+
+      res.writeHead(200, { 'content-type': 'application/json' });
+      res.end(JSON.stringify({ query: { pages } }));
+    });
+
+    try {
+      await expect(
+        queryCommonsImageInfoBatch(['File:Missing.jpg'], { apiBaseUrl: mock.url })
+      ).rejects.toThrow(/not found/i);
+
+      const dir = makeTempDir('commons-sync-test-');
+      const catalogPath = path.join(dir, 'commonsSources.json');
+      const manifestPath = path.join(dir, 'imageManifest.json');
+      const publicImagesDir = path.join(dir, 'images');
+
+      // 1. Unapproved license fails closed with ZERO image downloads
+      fs.writeFileSync(
+        catalogPath,
+        JSON.stringify([
+          {
+            file: 'good.jpg',
+            commonsTitle: 'File:Good.jpg',
+            caption: 'Good caption',
+            alt: 'Good alt text',
+            category: 'Historic Photographs',
+            source: 'Wikimedia Commons',
+            archiveRef: 'REF-1',
+            dateFallback: '1964',
+            licenseFallback: 'CC BY-SA 4.0',
+            sourceUrl: 'https://commons.wikimedia.org/wiki/File:Good.jpg',
+          },
+          {
+            file: 'bad.jpg',
+            commonsTitle: 'File:Unapproved.jpg',
+            caption: 'Bad caption',
+            alt: 'Bad alt text',
+            category: 'Historic Photographs',
+            source: 'Wikimedia Commons',
+            archiveRef: 'REF-2',
+            dateFallback: '1964',
+            licenseFallback: 'All rights reserved',
+            sourceUrl: 'https://commons.wikimedia.org/wiki/File:Unapproved.jpg',
+          },
+        ])
+      );
+      fs.writeFileSync(manifestPath, '[]');
+
+      await expect(
+        syncCommonsAssets({
+          catalogPath,
+          manifestPath,
+          publicImagesDir,
+          apiBaseUrl: mock.url,
+          syncDossier: false,
+          silent: true,
+        })
+      ).rejects.toThrow(/unapproved licence/i);
+      expect(downloadRequests).toBe(0);
+
+      // 2. Approved catalog issues 1 batched API call + N image downloads and preserves catalog order
+      apiCalls = 0;
+      fs.writeFileSync(
+        catalogPath,
+        JSON.stringify([
+          {
+            file: 'first.jpg',
+            commonsTitle: 'File:First.jpg',
+            caption: 'First',
+            alt: 'First alt',
+            category: 'Historic Photographs',
+            source: 'Wikimedia Commons',
+            archiveRef: 'REF-A',
+            dateFallback: '1964',
+            licenseFallback: 'CC BY-SA 4.0',
+            sourceUrl: 'https://commons.wikimedia.org/wiki/File:First.jpg',
+          },
+          {
+            file: 'second.jpg',
+            commonsTitle: 'File:Second.jpg',
+            caption: 'Second',
+            alt: 'Second alt',
+            category: 'Historic Photographs',
+            source: 'Wikimedia Commons',
+            archiveRef: 'REF-B',
+            dateFallback: '1964',
+            licenseFallback: 'CC BY-SA 4.0',
+            sourceUrl: 'https://commons.wikimedia.org/wiki/File:Second.jpg',
+          },
+        ])
+      );
+
+      const res = await syncCommonsAssets({
+        catalogPath,
+        manifestPath,
+        publicImagesDir,
+        apiBaseUrl: mock.url,
+        syncDossier: false,
+        silent: true,
+      });
+
+      expect(apiCalls).toBe(1);
+      expect(downloadRequests).toBe(2);
+      expect(res.syncedCount).toBe(2);
+      const savedManifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
+      expect(savedManifest.map((e: { file: string }) => e.file)).toEqual(['first.jpg', 'second.jpg']);
+    } finally {
+      await mock.close();
+    }
+  });
+});
+
+describe('scripts/optimize-images.mjs — concurrency, incremental cache, --force, and stale pruning', () => {
+  it('validates CLI flags and supports incremental caching, --force rebuild, invalidation, and stale pruning', async () => {
+    const { parseArgs, optimizeImages } = await importScript('scripts/optimize-images.mjs');
+
+    expect(parseArgs(['--concurrency', '2', '--force'])).toEqual({ concurrency: 2, force: true });
+    expect(parseArgs(['--concurrency=3'])).toEqual({ concurrency: 3, force: false });
+    expect(() => parseArgs(['--concurrency', '0'])).toThrow(/Invalid --concurrency/);
+    expect(() => parseArgs(['--concurrency', 'abc'])).toThrow(/Invalid --concurrency/);
+    expect(() => parseArgs(['--unknown'])).toThrow(/Unknown argument/);
+
+    const dir = makeTempDir('optimize-images-test-');
+    const publicImagesDir = path.join(dir, 'public', 'images');
+    const optimizedDir = path.join(publicImagesDir, 'optimized');
+    const manifestPath = path.join(dir, 'imageManifest.json');
+    const variantsPath = path.join(dir, 'imageVariants.json');
+    const heroVariantPath = path.join(dir, 'heroVariant.json');
+    const cachePath = path.join(dir, 'cache', 'optimize-images-cache.json');
+
+    fs.mkdirSync(publicImagesDir, { recursive: true });
+    const heroFile = 'facade_966_964_962_leek_road.png';
+    const docFile = 'epc_962_leek_road.png';
+
+    await sharp({
+      create: { width: 900, height: 600, channels: 3, background: { r: 160, g: 90, b: 70 } },
+    })
+      .png()
+      .toFile(path.join(publicImagesDir, heroFile));
+
+    await sharp({
+      create: { width: 600, height: 400, channels: 3, background: { r: 240, g: 235, b: 225 } },
+    })
+      .png()
+      .toFile(path.join(publicImagesDir, docFile));
+
+    fs.writeFileSync(manifestPath, JSON.stringify([{ file: heroFile }, { file: docFile }]));
+
+    const opts = {
+      publicImagesDir,
+      optimizedDir,
+      manifestPath,
+      variantsPath,
+      heroVariantPath,
+      cachePath,
+      heroFile,
+      concurrency: 2,
+      silent: true,
+    };
+
+    // First run encodes both images
+    const run1 = await optimizeImages(opts);
+    expect(run1.encodedCount).toBe(2);
+    expect(run1.cachedCount).toBe(0);
+    expect(fs.existsSync(cachePath)).toBe(true);
+    // Cache file must never live inside optimizedDir
+    expect(fs.readdirSync(optimizedDir).every((f) => f.endsWith('.webp'))).toBe(true);
+
+    // Plant a stale file inside optimizedDir and rerun — cache hits AND stale file is pruned
+    fs.writeFileSync(path.join(optimizedDir, 'stale.full.00000000.webp'), 'stale');
+    const run2 = await optimizeImages(opts);
+    expect(run2.encodedCount).toBe(0);
+    expect(run2.cachedCount).toBe(2);
+    expect(run2.prunedCount).toBe(1);
+    expect(fs.existsSync(path.join(optimizedDir, 'stale.full.00000000.webp'))).toBe(false);
+
+    // Deleting a cached WebP derivative invalidates only that entry
+    const docFullFilename = run2.variants[docFile].full.slice('/images/optimized/'.length);
+    fs.unlinkSync(path.join(optimizedDir, docFullFilename));
+    const run3 = await optimizeImages(opts);
+    expect(run3.encodedCount).toBe(1);
+    expect(run3.cachedCount).toBe(1);
+
+    // --force re-encodes all entries even when cache is warm
+    const run4 = await optimizeImages({ ...opts, force: true });
+    expect(run4.encodedCount).toBe(2);
+    expect(run4.cachedCount).toBe(0);
+  });
+});
+
+describe('scripts/research/* — bounded concurrency and deterministic ordering', () => {
+  it('runs Geograph, Internet Archive, and UK Open Data queries concurrently while preserving input order', async () => {
+    const { querySquares } = await importScript('scripts/research/query-geograph.mjs');
+    const { searchQueries } = await importScript('scripts/research/query-internet-archive.mjs');
+    const { queryTnaDiscovery, queryPlanningData, queryLondonGazette } = await importScript(
+      'scripts/research/query-uk-open-data.mjs'
+    );
+
+    let active = 0;
+    let peakActive = 0;
+
+    const mock = await startMockServer((req, res) => {
+      active += 1;
+      peakActive = Math.max(peakActive, active);
+      const parsed = new URL(req.url!, 'http://127.0.0.1');
+
+      setTimeout(() => {
+        active -= 1;
+        if (parsed.pathname === '/geograph') {
+          const sq = parsed.searchParams.get('text') ?? '';
+          if (sq === 'FAIL_SQ') {
+            res.writeHead(500);
+            res.end('error');
+            return;
+          }
+          res.writeHead(200, { 'content-type': 'application/json' });
+          res.end(JSON.stringify({ items: [{ guid: sq, title: `Photo ${sq}`, author: 'Test' }] }));
+          return;
+        }
+        if (parsed.pathname === '/ia') {
+          const q = parsed.searchParams.get('q') ?? '';
+          res.writeHead(200, { 'content-type': 'application/json' });
+          res.end(
+            JSON.stringify({
+              response: { numFound: 1, docs: [{ identifier: `id-${q.slice(0, 8)}`, title: q }] },
+            })
+          );
+          return;
+        }
+        if (parsed.pathname === '/tna') {
+          const q = parsed.searchParams.get('sps.searchQuery') ?? '';
+          res.writeHead(200, { 'content-type': 'application/json' });
+          res.end(JSON.stringify({ records: [{ id: q, title: `TNA ${q}` }] }));
+          return;
+        }
+        if (parsed.pathname === '/planning') {
+          const ds = parsed.searchParams.get('dataset') ?? '';
+          res.writeHead(200, { 'content-type': 'application/json' });
+          res.end(JSON.stringify({ entities: [{ entity: ds, name: `Entity ${ds}` }] }));
+          return;
+        }
+        if (parsed.pathname === '/gazette') {
+          const q = parsed.searchParams.get('text') ?? '';
+          res.writeHead(200, { 'content-type': 'application/json' });
+          res.end(JSON.stringify({ entry: [{ id: q, title: `Notice ${q}` }] }));
+          return;
+        }
+        res.writeHead(404);
+        res.end();
+      }, 25);
+    });
+
+    try {
+      const geo = await querySquares(['SJ9047', 'FAIL_SQ', 'SJ8947', 'SJ9046'], 5, {
+        apiBaseUrl: `${mock.url}/geograph`,
+      });
+      expect(geo.results.map((r: { square: string }) => r.square)).toEqual([
+        'SJ9047',
+        'SJ8947',
+        'SJ9046',
+      ]);
+      expect(geo.errors.map((e: { square: string }) => e.square)).toEqual(['FAIL_SQ']);
+      expect(peakActive).toBeGreaterThan(1);
+
+      const ia = await searchQueries(['"Trent Terrace"', '"Trent-terr"', '"Leek Road"'], 5, {
+        apiBaseUrl: `${mock.url}/ia`,
+      });
+      expect(ia.groups.map((g: { query: string }) => g.query)).toEqual([
+        '"Trent Terrace"',
+        '"Trent-terr"',
+        '"Leek Road"',
+      ]);
+
+      const [tna, planning, gazette] = await Promise.all([
+        queryTnaDiscovery({ apiBaseUrl: `${mock.url}/tna` }),
+        queryPlanningData({ apiBaseUrl: `${mock.url}/planning` }),
+        queryLondonGazette({ apiBaseUrl: `${mock.url}/gazette` }),
+      ]);
+      expect(tna.records.map((r: { query: string }) => r.query)).toEqual([
+        '"Trent Terrace"',
+        '"Hanley and Bucknall Colliery"',
+        '"Bucknall Saw Mills"',
+      ]);
+      expect(planning.entities.map((e: { dataset: string }) => e.dataset)).toEqual([
+        'brownfield-land',
+        'conservation-area',
+        'listed-building',
+      ]);
+      expect(gazette.notices.map((n: { query: string }) => n.query)).toEqual([
+        '"Trent Terrace"',
+        '"Leek Road, Bucknall"',
+      ]);
+    } finally {
+      await mock.close();
+    }
+  });
+});

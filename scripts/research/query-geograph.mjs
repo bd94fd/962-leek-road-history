@@ -8,11 +8,16 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { mapWithConcurrency } from '../lib/concurrency.mjs';
 
+const __filename = fileURLToPath(import.meta.url);
 const USER_AGENT =
   '962-leek-road-history/1.0 (+https://github.com/bd94fd/962-leek-road-history; polite-research-script)';
 const DEFAULT_SQUARES = ['SJ9047', 'SJ8947', 'SJ9046', 'SJ9048', 'SJ9147'];
+const DEFAULT_API_BASE_URL = 'https://api.geograph.org.uk/syndicator.php';
 const REQUEST_TIMEOUT_MS = 15_000;
+export const GEOGRAPH_CONCURRENCY = 4;
 
 function printHelp() {
   console.log(`Usage: node scripts/research/query-geograph.mjs [options]
@@ -63,8 +68,8 @@ function parseArgs(argv) {
   return opts;
 }
 
-async function queryGridSquare(square, limit) {
-  const url = `https://api.geograph.org.uk/syndicator.php?text=${encodeURIComponent(square)}&format=JSON`;
+export async function queryGridSquare(square, limit, apiBaseUrl = DEFAULT_API_BASE_URL) {
+  const url = `${apiBaseUrl}?text=${encodeURIComponent(square)}&format=JSON`;
   const res = await fetch(url, {
     headers: {
       'user-agent': USER_AGENT,
@@ -111,6 +116,31 @@ async function queryGridSquare(square, limit) {
   return { square, count: items.length, url, items };
 }
 
+export async function querySquares(
+  squares,
+  limit,
+  { apiBaseUrl = DEFAULT_API_BASE_URL, concurrency = GEOGRAPH_CONCURRENCY } = {}
+) {
+  const outcomes = await mapWithConcurrency(squares, concurrency, async (square) => {
+    try {
+      return { ok: true, result: await queryGridSquare(square, limit, apiBaseUrl) };
+    } catch (err) {
+      return { ok: false, square, error: err instanceof Error ? err.message : String(err) };
+    }
+  });
+
+  const results = [];
+  const errors = [];
+  for (const outcome of outcomes) {
+    if (outcome.ok) {
+      results.push(outcome.result);
+    } else {
+      errors.push({ square: outcome.square, error: outcome.error });
+    }
+  }
+  return { results, errors };
+}
+
 async function main() {
   const opts = parseArgs(process.argv.slice(2));
   if (opts.help) {
@@ -118,17 +148,7 @@ async function main() {
     return;
   }
 
-  const results = [];
-  const errors = [];
-
-  for (const square of opts.squares) {
-    try {
-      const squareResult = await queryGridSquare(square, opts.limit);
-      results.push(squareResult);
-    } catch (err) {
-      errors.push({ square, error: err instanceof Error ? err.message : String(err) });
-    }
-  }
+  const { results, errors } = await querySquares(opts.squares, opts.limit);
 
   const deduped = new Map();
   for (const group of results) {
@@ -180,7 +200,9 @@ async function main() {
   }
 }
 
-main().catch((err) => {
-  console.error(`Geograph query failed: ${err instanceof Error ? err.message : String(err)}`);
-  process.exit(1);
-});
+if (process.argv[1] && path.resolve(process.argv[1]) === __filename) {
+  main().catch((err) => {
+    console.error(`Geograph query failed: ${err instanceof Error ? err.message : String(err)}`);
+    process.exit(1);
+  });
+}

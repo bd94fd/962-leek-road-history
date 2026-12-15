@@ -57,6 +57,8 @@ vi.mock('leaflet', () => {
   const marker = vi.fn(() => ({
     bindTooltip: vi.fn().mockReturnThis(),
     on: vi.fn(),
+    setIcon: vi.fn().mockReturnThis(),
+    setZIndexOffset: vi.fn().mockReturnThis(),
     addTo: vi.fn().mockReturnThis(),
   }));
 

@@ -8,7 +8,10 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { mapWithConcurrency } from '../lib/concurrency.mjs';
 
+const __filename = fileURLToPath(import.meta.url);
 const USER_AGENT =
   '962-leek-road-history/1.0 (+https://github.com/bd94fd/962-leek-road-history; polite-research-script)';
 const DEFAULT_QUERIES = [
@@ -17,7 +20,9 @@ const DEFAULT_QUERIES = [
   '"Leek Road, Bucknall"',
   '"Abbey Road, Hanley"',
 ];
+const DEFAULT_API_BASE_URL = 'https://archive.org/advancedsearch.php';
 const REQUEST_TIMEOUT_MS = 15_000;
+export const INTERNET_ARCHIVE_CONCURRENCY = 4;
 
 function printHelp() {
   console.log(`Usage: node scripts/research/query-internet-archive.mjs [options]
@@ -70,7 +75,7 @@ function parseArgs(argv) {
   return opts;
 }
 
-async function searchInternetArchive(query, rows) {
+export async function searchInternetArchive(query, rows, apiBaseUrl = DEFAULT_API_BASE_URL) {
   const params = new URLSearchParams();
   params.set('q', `${query} AND mediatype:(texts)`);
   for (const field of ['identifier', 'title', 'date', 'year', 'creator', 'publisher', 'collection']) {
@@ -80,7 +85,7 @@ async function searchInternetArchive(query, rows) {
   params.set('page', '1');
   params.set('output', 'json');
 
-  const url = `https://archive.org/advancedsearch.php?${params.toString()}`;
+  const url = `${apiBaseUrl}?${params.toString()}`;
   const res = await fetch(url, {
     headers: { 'user-agent': USER_AGENT, accept: 'application/json' },
     signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
@@ -112,6 +117,31 @@ async function searchInternetArchive(query, rows) {
   return { query, numFound, returned: hits.length, hits };
 }
 
+export async function searchQueries(
+  queries,
+  rows,
+  { apiBaseUrl = DEFAULT_API_BASE_URL, concurrency = INTERNET_ARCHIVE_CONCURRENCY } = {}
+) {
+  const outcomes = await mapWithConcurrency(queries, concurrency, async (query) => {
+    try {
+      return { ok: true, group: await searchInternetArchive(query, rows, apiBaseUrl) };
+    } catch (err) {
+      return { ok: false, query, error: err instanceof Error ? err.message : String(err) };
+    }
+  });
+
+  const groups = [];
+  const errors = [];
+  for (const outcome of outcomes) {
+    if (outcome.ok) {
+      groups.push(outcome.group);
+    } else {
+      errors.push({ query: outcome.query, error: outcome.error });
+    }
+  }
+  return { groups, errors };
+}
+
 async function main() {
   const opts = parseArgs(process.argv.slice(2));
   if (opts.help) {
@@ -119,15 +149,7 @@ async function main() {
     return;
   }
 
-  const groups = [];
-  const errors = [];
-  for (const query of opts.queries) {
-    try {
-      groups.push(await searchInternetArchive(query, opts.rows));
-    } catch (err) {
-      errors.push({ query, error: err instanceof Error ? err.message : String(err) });
-    }
-  }
+  const { groups, errors } = await searchQueries(opts.queries, opts.rows);
 
   const deduped = new Map();
   for (const g of groups) {
@@ -182,7 +204,9 @@ async function main() {
   }
 }
 
-main().catch((err) => {
-  console.error(`Internet Archive query failed: ${err instanceof Error ? err.message : String(err)}`);
-  process.exit(1);
-});
+if (process.argv[1] && path.resolve(process.argv[1]) === __filename) {
+  main().catch((err) => {
+    console.error(`Internet Archive query failed: ${err instanceof Error ? err.message : String(err)}`);
+    process.exit(1);
+  });
+}
