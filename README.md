@@ -3,7 +3,7 @@
 An interactive house-history web application, 90-image archival gallery, and complete 15-section research dossier tracing **962 Leek Road** (formerly **Trent Terrace**, Bucknall / Hanley, Stoke-on-Trent, `ST1 6AT`) from Domesday (`1066`) to `2026`.
 
 ## What's Inside
-- **`src/`** — React 19 + TypeScript + Vite + Tailwind CSS v4 interactive archive web app (Overview with embedded Archival & Local Films, Timeline 1066–2026, Terrace 21+20 Block Visualiser, WWI & Civic Resident Biographies, 31-Year HM Land Registry Sold-Price Tracker, 90-Image Lightbox Gallery with Structured Provenance, Interactive Historic Map, and Archive Checklist)
+- **`src/`** — React 19 + TypeScript + Vite + Tailwind CSS v4 mobile-first local history & house-archive web app featuring an **Explore** walking-distance landing view, **Interactive Historic Map** with Guided Era Walk, **90-Image Pictures Gallery** with Lightbox, illustrated **Timeline (1066–2026)**, and a dedicated **Our House** section for 962 Leek Road / Trent Terrace (Overview & Audit with Archival Films, 41-Bay Terrace Visualiser, WWI & Civic Resident Biographies, 31-Year HM Land Registry Sold-Price Tracker, and Archive Checklist)
 - **`public/images/`** — All **90 verified historic photographs, Ordnance Survey maps, aerials, floorplans, geology/mining layers, and archive screenshots**
 - **`docs/962_leek_road_dossier.md`** — Complete Deep Historical Edition dossier
 - **`DESIGN.md`** — Native **Google Stitch** design-system specification

@@ -16,6 +16,7 @@ import {
   Compass,
   ExternalLink,
   Eye,
+  Footprints,
   Image as ImageIcon,
   Layers,
   MapPin,
@@ -49,12 +50,14 @@ import { CitationList, PrintModeContext } from './CitationList';
 import { PlateTriggerButton } from './PlateTriggerButton';
 import { ResponsivePicture } from './ResponsivePicture';
 import { prefersReducedMotion } from '../utils/motion';
+import { getWalkingDistanceFromHome } from '../utils/walkingDistance';
 
 interface HistoricMapTabProps {
   onSelectImage: (item: GalleryItem, items?: GalleryItem[]) => void;
   onJumpToGallery?: () => void;
   focusedItemId?: string | null;
   onClearFocus?: () => void;
+  autoStartTour?: boolean;
 }
 
 type PinFilter = 'All' | 'Core Landmarks' | MapPinCategory;
@@ -104,6 +107,7 @@ export default function HistoricMapTab({
   onJumpToGallery,
   focusedItemId,
   onClearFocus,
+  autoStartTour = false,
 }: HistoricMapTabProps) {
   const isPrinting = useContext(PrintModeContext);
 
@@ -195,7 +199,17 @@ export default function HistoricMapTab({
     [inspectorTabs]
   );
 
+  const selectedLandmarkWalk = useMemo(
+    () => getWalkingDistanceFromHome(selectedLandmark.lat, selectedLandmark.lon),
+    [selectedLandmark.lat, selectedLandmark.lon]
+  );
+
   const activeTourStop = GUIDED_TOUR_STOPS[tourStepIndex] ?? GUIDED_TOUR_STOPS[0];
+
+  const activeTourLandmarkWalk = useMemo(() => {
+    const lm = MAP_LANDMARKS.find((item) => item.id === activeTourStop.landmarkId) ?? MAP_LANDMARKS[0];
+    return getWalkingDistanceFromHome(lm.lat, lm.lon);
+  }, [activeTourStop.landmarkId]);
 
   const activeTourGalleryItems = useMemo(() => {
     return activeTourStop.imageFiles
@@ -310,6 +324,17 @@ export default function HistoricMapTab({
       mapInstanceRef.current = null;
     };
   }, [isPrinting]);
+
+  // Auto-start Guided Era Tour when launched from Explore "Start Guided Walk"
+  const autoStartHandledRef = useRef(false);
+  useEffect(() => {
+    if (autoStartTour && !isPrinting && !autoStartHandledRef.current) {
+      autoStartHandledRef.current = true;
+      setTourActive(true);
+      setRailMode('tour');
+      applyTourStop(0);
+    }
+  }, [autoStartTour, isPrinting, applyTourStop]);
 
   // Focus & center map when navigated from global search or URL #tab=map&item=<landmark_id>
   useEffect(() => {
@@ -448,7 +473,8 @@ export default function HistoricMapTab({
         zIndexOffset: isSelected ? 500 : landmark.isTarget ? 300 : 100,
       });
 
-      marker.bindTooltip(`${landmark.shortTitle} (${landmark.era})`, {
+      const walk = getWalkingDistanceFromHome(landmark.lat, landmark.lon);
+      marker.bindTooltip(`${landmark.shortTitle} (${landmark.era}) · ${walk.shortLabel}`, {
         direction: 'top',
         offset: [0, -24],
       });
@@ -577,12 +603,12 @@ export default function HistoricMapTab({
             </p>
           </div>
 
-          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0 overflow-x-auto no-scrollbar">
+          <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 shrink-0">
             <button
               type="button"
               aria-pressed={tourActive}
               onClick={handleToggleTour}
-              className={`inline-flex items-center justify-center gap-1.5 px-2.5 sm:px-3 py-1.5 min-h-[34px] sm:min-w-[138px] rounded-lg text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2B3A4A] ${
+              className={`inline-flex items-center justify-center gap-1.5 px-3 py-2 min-h-[40px] sm:min-h-[36px] sm:min-w-[138px] rounded-lg text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2B3A4A] ${
                 tourActive
                   ? 'bg-[#1E1C1A] text-white hover:bg-[#2B3A4A]'
                   : 'bg-[#9E3B2E] text-white hover:bg-[#7F2E24]'
@@ -598,7 +624,7 @@ export default function HistoricMapTab({
             <button
               type="button"
               onClick={handleRecenter}
-              className="inline-flex items-center justify-center gap-1.5 px-2.5 sm:px-3 py-1.5 min-h-[34px] rounded-lg bg-[#F7F4EE] text-[#2B3A4A] border border-control-border hover:bg-[#EFEAE0] text-xs font-semibold whitespace-nowrap cursor-pointer"
+              className="inline-flex items-center justify-center gap-1.5 px-3 py-2 min-h-[40px] sm:min-h-[36px] rounded-lg bg-[#F7F4EE] text-[#2B3A4A] border border-control-border hover:bg-[#EFEAE0] text-xs font-semibold whitespace-nowrap cursor-pointer"
             >
               <RotateCcw className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
               <span>Center on 962</span>
@@ -607,7 +633,7 @@ export default function HistoricMapTab({
               href={buildNlsSideBySideUrl(CORRIDOR_CENTER.lat, CORRIDOR_CENTER.lon)}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-1.5 px-2.5 sm:px-3 py-1.5 min-h-[34px] rounded-lg bg-[#2B3A4A] text-white hover:bg-[#1E1C1A] text-xs font-semibold whitespace-nowrap"
+              className="inline-flex items-center justify-center gap-1.5 px-3 py-2 min-h-[40px] sm:min-h-[36px] rounded-lg bg-[#2B3A4A] text-white hover:bg-[#1E1C1A] text-xs font-semibold whitespace-nowrap"
             >
               <span>NLS Side-by-Side</span>
               <ExternalLink className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
@@ -756,14 +782,14 @@ export default function HistoricMapTab({
             data-testid="historic-map-canvas"
             role="region"
             aria-label="Interactive corridor map canvas centred on 962 Leek Road"
-            className="w-full h-[460px] sm:h-[520px] lg:h-[580px] lg:flex-1 bg-[#EFEAE0] relative z-10"
+            className="w-full h-[340px] sm:h-[480px] lg:h-[580px] lg:flex-1 bg-[#EFEAE0] relative z-10"
           />
 
           {/* Compact Mobile Tour Stepper directly below map canvas on < lg */}
           {tourActive && (
             <div
               aria-label="Mobile era tour controls"
-              className="lg:hidden px-3 py-2 bg-[#F7F4EE] border-t-2 border-[#9E3B2E] flex items-center justify-between gap-2"
+              className="lg:hidden px-3 py-2.5 bg-[#F7F4EE] border-t-2 border-[#9E3B2E] flex items-center justify-between gap-2"
             >
               <div className="min-w-0 flex items-center gap-1.5 text-xs font-mono-ref">
                 <span className="px-2 py-0.5 rounded bg-[#9E3B2E] text-white font-semibold whitespace-nowrap">
@@ -779,9 +805,9 @@ export default function HistoricMapTab({
                   onClick={() => applyTourStop(tourStepIndex - 1)}
                   disabled={tourStepIndex === 0}
                   aria-label="Previous tour stop"
-                  className="inline-flex items-center gap-0.5 px-2.5 py-1.5 rounded-lg bg-white text-[#1E1C1A] border border-control-border hover:bg-[#EFEAE0] disabled:opacity-45 disabled:cursor-not-allowed text-xs font-semibold cursor-pointer"
+                  className="inline-flex items-center gap-0.5 px-3 py-2 min-h-[44px] rounded-lg bg-white text-[#1E1C1A] border border-control-border hover:bg-[#EFEAE0] disabled:opacity-45 disabled:cursor-not-allowed text-xs font-semibold cursor-pointer"
                 >
-                  <ChevronLeft className="w-3.5 h-3.5" aria-hidden="true" />
+                  <ChevronLeft className="w-4 h-4" aria-hidden="true" />
                   <span>Prev</span>
                 </button>
                 <button
@@ -789,10 +815,10 @@ export default function HistoricMapTab({
                   onClick={() => applyTourStop(tourStepIndex + 1)}
                   disabled={tourStepIndex === GUIDED_TOUR_STOPS.length - 1}
                   aria-label="Next tour stop"
-                  className="inline-flex items-center gap-0.5 px-2.5 py-1.5 rounded-lg bg-[#9E3B2E] text-white hover:bg-[#7F2E24] disabled:opacity-45 disabled:cursor-not-allowed text-xs font-semibold cursor-pointer"
+                  className="inline-flex items-center gap-0.5 px-3 py-2 min-h-[44px] rounded-lg bg-[#9E3B2E] text-white hover:bg-[#7F2E24] disabled:opacity-45 disabled:cursor-not-allowed text-xs font-semibold cursor-pointer"
                 >
                   <span>Next</span>
-                  <ChevronRight className="w-3.5 h-3.5" aria-hidden="true" />
+                  <ChevronRight className="w-4 h-4" aria-hidden="true" />
                 </button>
               </div>
             </div>
@@ -922,6 +948,11 @@ export default function HistoricMapTab({
                   {activeTourStop.title}
                 </h3>
 
+                <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#F7F4EE] border border-surface-divider text-xs font-mono-ref text-[#2B3A4A]">
+                  <Footprints className="w-3.5 h-3.5 text-[#9E3B2E] shrink-0" aria-hidden="true" />
+                  <span>{activeTourLandmarkWalk.label} from 962</span>
+                </div>
+
                 {/* Clickable Compact Numbered Stop Pills 1..6 */}
                 <nav aria-label="Guided Era Tour stops" className="flex flex-wrap items-center gap-1.5">
                   {GUIDED_TOUR_STOPS.map((stop, idx) => {
@@ -1021,16 +1052,17 @@ export default function HistoricMapTab({
                     )}
                   </div>
                 )}
-                <div className="space-y-1">
+                <div className="space-y-1.5">
                   <div className="flex flex-wrap items-center gap-1.5 text-[11px] font-mono-ref">
+                    <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#2B3A4A] text-white font-semibold">
+                      <Footprints className="w-3 h-3 shrink-0" aria-hidden="true" />
+                      <span>{selectedLandmarkWalk.label}</span>
+                    </span>
                     <span className="px-2 py-0.5 rounded bg-[#9E3B2E]/10 text-[#9E3B2E]">
                       {selectedLandmark.era}
                     </span>
                     <span className="px-2 py-0.5 rounded bg-[#EFEAE0] text-[#2B3A4A]">
                       {selectedLandmark.gridRef}
-                    </span>
-                    <span className="text-[#57524C]">
-                      {selectedLandmark.lat.toFixed(5)}°N, {Math.abs(selectedLandmark.lon).toFixed(5)}°W
                     </span>
                   </div>
                   <h3 className="text-base font-bold text-[#1E1C1A] leading-snug">
@@ -1368,27 +1400,34 @@ export default function HistoricMapTab({
         <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
           {filteredLandmarks.map((landmark) => {
             const active = landmark.id === selectedLandmark.id;
+            const walk = getWalkingDistanceFromHome(landmark.lat, landmark.lon);
             return (
               <li key={landmark.id}>
                 <button
                   type="button"
                   aria-pressed={active}
                   onClick={() => handleSelectLandmark(landmark)}
-                  className={`w-full text-left p-3.5 rounded-lg border transition-colors cursor-pointer space-y-1 ${
+                  className={`w-full text-left p-3.5 rounded-lg border transition-colors cursor-pointer space-y-1.5 ${
                     active
                       ? 'bg-[#EFEAE0] border-[#9E3B2E] ring-1 ring-[#9E3B2E]'
                       : 'bg-[#F7F4EE] border-control-border hover:bg-[#EFEAE0]/70'
                   }`}
                 >
                   <div className="flex items-center justify-between gap-2">
-                    <span className="inline-flex items-center gap-1 text-xs font-mono-ref text-[#9E3B2E]">
-                      <MapPin className="w-3 h-3 shrink-0" aria-hidden="true" />
-                      <span>{landmark.gridRef}</span>
+                    <span className="inline-flex items-center gap-1 text-xs font-mono-ref text-[#2B3A4A] font-semibold">
+                      <Footprints className="w-3 h-3 shrink-0 text-[#9E3B2E]" aria-hidden="true" />
+                      <span>{walk.label}</span>
                     </span>
                     <span className="text-[11px] font-mono-ref text-[#57524C]">{landmark.era}</span>
                   </div>
                   <p className="text-sm font-semibold text-[#1E1C1A]">{landmark.shortTitle}</p>
-                  <p className="text-xs text-[#57524C]">{landmark.category}</p>
+                  <div className="flex items-center justify-between gap-2 text-xs text-[#57524C]">
+                    <span>{landmark.category}</span>
+                    <span className="inline-flex items-center gap-0.5 font-mono-ref text-[11px]">
+                      <MapPin className="w-3 h-3 shrink-0" aria-hidden="true" />
+                      {landmark.gridRef}
+                    </span>
+                  </div>
                 </button>
               </li>
             );

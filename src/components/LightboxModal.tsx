@@ -49,6 +49,7 @@ export const LightboxModal = memo(function LightboxModal({
   const wasOpenRef = useRef(false);
   const [zoomed, setZoomed] = useState(false);
   const [loadedFile, setLoadedFile] = useState<string | null>(null);
+  const touchStartXRef = useRef<number | null>(null);
 
   const currentIndex =
     item && items && items.length > 0
@@ -345,7 +346,7 @@ export const LightboxModal = memo(function LightboxModal({
               type="button"
               onClick={() => setZoomed((z) => !z)}
               aria-pressed={zoomed}
-              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 min-h-[36px] rounded text-xs font-mono-ref text-[#F7F4EE] bg-white/10 hover:bg-white/20 cursor-pointer transition-colors"
+              className="inline-flex items-center gap-1.5 px-3 py-2 min-h-[44px] sm:min-h-[36px] rounded text-xs font-mono-ref text-[#F7F4EE] bg-white/10 hover:bg-white/20 cursor-pointer transition-colors"
             >
               {zoomed ? (
                 <>
@@ -365,7 +366,7 @@ export const LightboxModal = memo(function LightboxModal({
               ref={closeButtonRef}
               type="button"
               onClick={onClose}
-              className="p-2 min-w-[36px] min-h-[36px] rounded text-white hover:bg-white/15 cursor-pointer flex items-center justify-center focus-visible:outline-[#F7F4EE]"
+              className="p-2 min-w-[44px] min-h-[44px] sm:min-w-[36px] sm:min-h-[36px] rounded text-white hover:bg-white/15 cursor-pointer flex items-center justify-center focus-visible:outline-[#F7F4EE]"
               aria-label="Close lightbox"
             >
               <X className="w-5 h-5" aria-hidden="true" />
@@ -393,6 +394,21 @@ export const LightboxModal = memo(function LightboxModal({
             role={zoomed ? 'region' : undefined}
             aria-label={zoomed ? `Zoomed image stage: ${item.caption}. Use arrow keys to pan.` : undefined}
             onKeyDown={handleStageKeyDown}
+            onTouchStart={(e) => {
+              if (!zoomed && hasGalleryNav && e.touches.length === 1) {
+                touchStartXRef.current = e.touches[0].clientX;
+              }
+            }}
+            onTouchEnd={(e) => {
+              if (!zoomed && hasGalleryNav && touchStartXRef.current !== null && e.changedTouches.length === 1) {
+                const deltaX = e.changedTouches[0].clientX - touchStartXRef.current;
+                touchStartXRef.current = null;
+                if (deltaX > 50) goPrev();
+                else if (deltaX < -50) goNext();
+              } else {
+                touchStartXRef.current = null;
+              }
+            }}
             className="h-full w-full overflow-auto flex p-2 sm:p-4 focus-visible:outline-2 focus-visible:outline-[#F7F4EE] focus-visible:outline-offset-[-2px]"
           >
             <div className="m-auto shrink-0">

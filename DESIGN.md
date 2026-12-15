@@ -26,7 +26,7 @@
 
 ## 4. Layout & Spacing
 - Max container width `1200px` (`max-w-6xl`), generous editorial margins (`px-4 sm:px-6 lg:px-8`).
-- Sticky top navigation bar with clear section switching across 8 tabs: Overview (with embedded Archival & Local Films), Timeline (1066–2026), Terrace & Architecture, Residents, Sold Prices (1995–2026), 90-Image Gallery, Historic Map, Archive Checklist.
+- Mobile-first navigation: fixed bottom navigation bar on phones (`< md`) and sticky top navigation bar on desktop across 5 primary destinations: Explore (walking-distance local history with curated Archival & Local Films), Historic Map, 90-Image Gallery (Pictures), Timeline (1066–2026), and Our House (dedicated 962 Leek Road section with sub-tabs for Overview, Terrace & Architecture, Residents, Sold Prices, and Archive Checklist).
 - Cards use `rounded-xl`, `1px solid #DFD8CC`, minimal shadow (`shadow-xs`), and clean internal padding (`p-5` / `p-6`).
 
 ## 5. Key Components

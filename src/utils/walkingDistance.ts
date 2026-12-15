@@ -1,0 +1,101 @@
+import { CORRIDOR_CENTER } from '../data/mapData';
+
+export const HOME_COORDS = {
+  lat: CORRIDOR_CENTER.lat,
+  lon: CORRIDOR_CENTER.lon,
+  label: '962 Leek Road',
+} as const;
+
+export type WalkingProximityBand = 'doorstep' | 'short' | 'adventure';
+
+export interface WalkingDistanceInfo {
+  /** Straight-line Haversine distance in metres from 962 Leek Road */
+  meters: number;
+  /** Estimated walking time in minutes (accounting for street/path routing at ~4.8 km/h) */
+  minutes: number;
+  /** Human-readable badge label, e.g. "Right outside", "4 min walk · 260 m", "19 min walk · 1.5 km" */
+  label: string;
+  /** Compact badge label for tight spaces, e.g. "Right outside", "4 min walk" */
+  shortLabel: string;
+  /** Formatted distance string, e.g. "Right outside", "260 m", "1.5 km" */
+  distanceLabel: string;
+  /** Proximity bucket for quick filtering */
+  band: WalkingProximityBand;
+}
+
+const EARTH_RADIUS_METERS = 6_371_000;
+/** Modest footpath/street routing multiplier over straight-line Haversine distance */
+const WALK_ROUTE_FACTOR = 1.15;
+/** Comfortable family walking pace (~4.6 km/h ≈ 77 m/min) */
+const WALKING_METERS_PER_MIN = 77;
+
+function toRadians(deg: number): number {
+  return (deg * Math.PI) / 180;
+}
+
+/**
+ * Computes great-circle distance in metres between two WGS84 coordinates using the Haversine formula.
+ */
+export function computeDistanceMeters(
+  lat1: number,
+  lon1: number,
+  lat2: number,
+  lon2: number
+): number {
+  const dLat = toRadians(lat2 - lat1);
+  const dLon = toRadians(lon2 - lon1);
+  const a =
+    Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+    Math.cos(toRadians(lat1)) *
+      Math.cos(toRadians(lat2)) *
+      Math.sin(dLon / 2) *
+      Math.sin(dLon / 2);
+  const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+  return EARTH_RADIUS_METERS * c;
+}
+
+/**
+ * Formats a distance in metres to clean UK walking notation (rounded to 10 m below 1 km, 0.1 km at/above 1 km).
+ */
+export function formatDistanceLabel(meters: number): string {
+  if (meters < 40) return 'Right outside';
+  if (meters < 1000) {
+    const rounded = Math.max(10, Math.round(meters / 10) * 10);
+    return `${rounded} m`;
+  }
+  const km = meters / 1000;
+  return `${km.toFixed(1)} km`;
+}
+
+/**
+ * Computes walking distance and approximate walking time from 962 Leek Road to any verified coordinate.
+ */
+export function getWalkingDistanceFromHome(lat: number, lon: number): WalkingDistanceInfo {
+  const meters = Math.round(computeDistanceMeters(HOME_COORDS.lat, HOME_COORDS.lon, lat, lon));
+  if (meters < 40) {
+    return {
+      meters,
+      minutes: 0,
+      label: 'Right outside',
+      shortLabel: 'Right outside',
+      distanceLabel: 'Right outside',
+      band: 'doorstep',
+    };
+  }
+
+  const minutes = Math.max(1, Math.round((meters * WALK_ROUTE_FACTOR) / WALKING_METERS_PER_MIN));
+  const distanceLabel = formatDistanceLabel(meters);
+  const shortLabel = `${minutes} min walk`;
+  const label = `${shortLabel} · ${distanceLabel}`;
+  const band: WalkingProximityBand =
+    minutes <= 5 ? 'doorstep' : minutes <= 10 ? 'short' : 'adventure';
+
+  return {
+    meters,
+    minutes,
+    label,
+    shortLabel,
+    distanceLabel,
+    band,
+  };
+}

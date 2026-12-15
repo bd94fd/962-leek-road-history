@@ -1,6 +1,11 @@
 import type { GalleryCategory } from '../data/types';
 
+export type PrimaryNavId = 'explore' | 'map' | 'gallery' | 'timeline' | 'house';
+
+export type HouseSubTabId = 'overview' | 'terrace' | 'residents' | 'prices' | 'checklist';
+
 export type TabId =
+  | 'explore'
   | 'overview'
   | 'timeline'
   | 'terrace'
@@ -8,9 +13,11 @@ export type TabId =
   | 'prices'
   | 'gallery'
   | 'map'
-  | 'checklist';
+  | 'checklist'
+  | 'house';
 
 export const VALID_TABS: readonly TabId[] = [
+  'explore',
   'overview',
   'timeline',
   'terrace',
@@ -19,7 +26,41 @@ export const VALID_TABS: readonly TabId[] = [
   'gallery',
   'map',
   'checklist',
+  'house',
 ];
+
+export const HOUSE_SUB_TABS: readonly HouseSubTabId[] = [
+  'overview',
+  'terrace',
+  'residents',
+  'prices',
+  'checklist',
+];
+
+export function isHouseTab(tab: TabId): boolean {
+  return (
+    tab === 'house' ||
+    tab === 'overview' ||
+    tab === 'terrace' ||
+    tab === 'residents' ||
+    tab === 'prices' ||
+    tab === 'checklist'
+  );
+}
+
+export function getPrimaryNavId(tab: TabId): PrimaryNavId {
+  if (tab === 'explore' || tab === 'map' || tab === 'gallery' || tab === 'timeline') {
+    return tab;
+  }
+  return 'house';
+}
+
+export function getHouseSubTab(tab: TabId): HouseSubTabId {
+  if (tab === 'terrace' || tab === 'residents' || tab === 'prices' || tab === 'checklist') {
+    return tab;
+  }
+  return 'overview';
+}
 
 export const VALID_GALLERY_CATEGORIES: readonly ('All' | GalleryCategory)[] = [
   'All',
@@ -54,7 +95,7 @@ function isValidCategory(value: string | null): value is 'All' | GalleryCategory
 export function parseHashState(hash: string, validFiles?: ReadonlySet<string>): ArchiveUrlState {
   const cleaned = hash.replace(/^#/, '').trim();
   if (!cleaned) {
-    return { tab: 'overview', cat: 'All', img: null, item: null, q: null };
+    return { tab: 'explore', cat: 'All', img: null, item: null, q: null };
   }
 
   let rawTab: string | null = null;
@@ -83,7 +124,12 @@ export function parseHashState(hash: string, validFiles?: ReadonlySet<string>): 
     }
   }
 
-  const tab: TabId = isValidTab(rawTab) ? rawTab : 'overview';
+  const normalizedTab: TabId = isValidTab(rawTab)
+    ? rawTab === 'house'
+      ? 'overview'
+      : rawTab
+    : 'explore';
+  const tab: TabId = normalizedTab;
   const cat: 'All' | GalleryCategory = isValidCategory(rawCat) ? rawCat : 'All';
   const img =
     rawImg && (!validFiles || validFiles.has(rawImg)) ? rawImg : null;
@@ -101,8 +147,9 @@ export function buildHashState(state: ArchiveUrlState): string {
   const item = state.item?.trim() || null;
   const q = state.q?.trim() || null;
 
-  if (state.tab !== 'overview' || state.cat !== 'All' || state.img || item || q) {
-    params.set('tab', state.tab);
+  const effectiveTab: TabId = state.tab === 'house' ? 'overview' : state.tab;
+  if (effectiveTab !== 'explore' || state.cat !== 'All' || state.img || item || q) {
+    params.set('tab', effectiveTab);
   }
   if (state.tab === 'gallery' && state.cat !== 'All') {
     params.set('cat', state.cat);
