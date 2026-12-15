@@ -46,7 +46,7 @@ export function ArchiveSearch({ onNavigateTab, onSelectGalleryItem }: ArchiveSea
 
   useEffect(() => {
     const handleGlobalKey = (event: KeyboardEvent) => {
-      if (event.key === '/' && !event.metaKey && !event.ctrlKey && !event.altKey) {
+      if ((event.metaKey || event.ctrlKey) && !event.altKey && event.key.toLowerCase() === 'k') {
         const target = event.target as HTMLElement | null;
         const tag = target?.tagName;
         if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || target?.isContentEditable) {
@@ -112,9 +112,8 @@ export function ArchiveSearch({ onNavigateTab, onSelectGalleryItem }: ArchiveSea
             setQuery(e.target.value);
             setOpen(true);
           }}
-          placeholder="Search archive… (press /)"
-          aria-expanded={open && hasQuery}
-          aria-controls="global-archive-search-results"
+          placeholder="Search archive… (Ctrl+K)"
+          aria-controls={open && hasQuery ? 'global-archive-search-results' : undefined}
           autoComplete="off"
           className="w-full min-h-[40px] pl-9 pr-9 py-1.5 rounded-lg bg-[#F7F4EE] border border-[#8C8377] text-sm text-[#1E1C1A] placeholder:text-[#57524C]"
         />

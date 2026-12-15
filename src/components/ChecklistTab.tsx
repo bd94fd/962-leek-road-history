@@ -167,7 +167,7 @@ export default function ChecklistTab() {
                     <p className="prose-measure text-[#57524C]">{item.detail}</p>
                   </div>
                 </button>
-                <div className="px-4 pb-3 pl-12 flex items-center gap-1.5 flex-wrap">
+                <div className="px-4 pt-1.5 pb-3 pl-12 flex items-center gap-1.5 flex-wrap">
                   <CitationList sourceIds={item.sourceIds} sources={SOURCES} compact />
                 </div>
               </div>

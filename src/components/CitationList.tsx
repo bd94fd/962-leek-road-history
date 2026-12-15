@@ -72,7 +72,7 @@ export function CitationList({
                   href={src.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-[#EFEAE0] text-[#2B3A4A] border border-[#8C8377] hover:bg-[#9E3B2E] hover:text-white hover:border-[#9E3B2E] transition-colors group max-w-full"
+                  className="inline-flex items-center gap-1.5 min-h-[24px] min-w-[24px] px-2 py-0.5 rounded bg-[#EFEAE0] text-[#2B3A4A] border border-[#8C8377] hover:bg-[#9E3B2E] hover:text-white hover:border-[#9E3B2E] transition-colors group max-w-full"
                 >
                   <span
                     className={`px-1.5 py-px rounded text-[10px] uppercase tracking-wider font-semibold shrink-0 ${tier.className}`}
@@ -84,7 +84,7 @@ export function CitationList({
                   <span className="sr-only"> (opens in new tab)</span>
                 </a>
               ) : (
-                <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-[#EFEAE0]/80 text-[#57524C] border border-[#DFD8CC] max-w-full">
+                <span className="inline-flex items-center gap-1.5 min-h-[24px] px-2 py-0.5 rounded bg-[#EFEAE0]/80 text-[#57524C] border border-[#DFD8CC] max-w-full">
                   <span
                     className={`px-1.5 py-px rounded text-[10px] uppercase tracking-wider font-semibold shrink-0 ${tier.className}`}
                   >
@@ -103,7 +103,7 @@ export function CitationList({
                   aria-controls={notePanelId}
                   aria-label={`${isExpanded ? 'Hide' : 'Show'} verification note for ${src.label}`}
                   onClick={() => toggleNote(id)}
-                  className={`print-hidden inline-flex items-center gap-1 px-1.5 py-0.5 rounded border text-[11px] font-normal transition-colors cursor-pointer ${
+                  className={`print-hidden inline-flex items-center justify-center gap-1 min-h-[24px] min-w-[24px] px-1.5 py-0.5 rounded border text-[11px] font-normal transition-colors cursor-pointer ${
                     isExpanded
                       ? 'bg-[#2B3A4A] text-white border-[#2B3A4A]'
                       : 'bg-white text-[#2B3A4A] border-[#8C8377] hover:bg-[#EFEAE0]'

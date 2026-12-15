@@ -64,12 +64,14 @@ export default function TerraceTab({ onSelectImage }: TerraceTabProps) {
         ? 'Comparable with sales data'
         : 'Standard terrace bay';
 
+    const postalText = bay.postalAddresses.join('/');
+    const postalSuffix = postalText !== bay.displayLabel ? ` (No. ${postalText})` : '';
+
     return (
       <button
         key={bay.displayLabel}
         type="button"
         aria-pressed={isSelected}
-        aria-label={`No. ${bay.postalAddresses.join('/')}, ${roleLabel}, Bay ${bay.bayIndexFromRiver} of 41`}
         onClick={() => setSelectedHouse(bay.displayLabel)}
         className={`shrink-0 min-w-[46px] min-h-[44px] px-1.5 py-1.5 rounded text-xs font-mono-ref flex flex-col items-center justify-center gap-0.5 cursor-pointer transition-all ${
           isTarget
@@ -80,6 +82,9 @@ export default function TerraceTab({ onSelectImage }: TerraceTabProps) {
         } ${isSelected ? 'ring-2 ring-[#9E3B2E] ring-offset-2' : ''}`}
       >
         <span>{bay.displayLabel}</span>
+        <span className="sr-only">
+          {`${postalSuffix} Leek Road, ${roleLabel}, Bay ${bay.bayIndexFromRiver} of 41`}
+        </span>
         <span aria-hidden="true" className="text-xs leading-none">
           {isTarget ? '★' : hasComparable ? '◆' : '·'}
         </span>

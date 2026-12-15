@@ -1,4 +1,4 @@
-import { memo, useCallback, useEffect, useRef, useState } from 'react';
+import { memo, useCallback, useEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent } from 'react';
 import { ChevronLeft, ChevronRight, ExternalLink, X, ZoomIn, ZoomOut } from 'lucide-react';
 import type { GalleryItem } from '../data/types';
 import { ResponsivePicture } from './ResponsivePicture';
@@ -11,6 +11,7 @@ interface LightboxModalProps {
 }
 
 const LIGHTBOX_SIZES = '(min-width: 1024px) 960px, 92vw';
+const PAN_STEP_PX = 60;
 const SLOW_EFFECTIVE_TYPES = new Set(['slow-2g', '2g', '3g']);
 
 interface NetworkInformationLike {
@@ -42,6 +43,7 @@ export const LightboxModal = memo(function LightboxModal({
   onClose,
 }: LightboxModalProps) {
   const dialogRef = useRef<HTMLDialogElement | null>(null);
+  const stageRef = useRef<HTMLDivElement | null>(null);
   const closeButtonRef = useRef<HTMLButtonElement | null>(null);
   const previouslyFocusedRef = useRef<HTMLElement | null>(null);
   const wasOpenRef = useRef(false);
@@ -144,7 +146,26 @@ export const LightboxModal = memo(function LightboxModal({
       if (event.key === 'Escape') {
         event.preventDefault();
         onClose();
-      } else if (event.key === 'ArrowLeft' && hasGalleryNav) {
+        return;
+      }
+
+      const stage = stageRef.current;
+      const isZoomedStageFocused =
+        zoomed &&
+        stage !== null &&
+        (document.activeElement === stage || stage.contains(document.activeElement));
+
+      if (
+        isZoomedStageFocused &&
+        (event.key === 'ArrowLeft' ||
+          event.key === 'ArrowRight' ||
+          event.key === 'Home' ||
+          event.key === 'End')
+      ) {
+        return;
+      }
+
+      if (event.key === 'ArrowLeft' && hasGalleryNav) {
         event.preventDefault();
         goPrev();
       } else if (event.key === 'ArrowRight' && hasGalleryNav) {
@@ -161,7 +182,61 @@ export const LightboxModal = memo(function LightboxModal({
 
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [item, hasGalleryNav, goPrev, goNext, goFirst, goLast, onClose]);
+  }, [item, zoomed, hasGalleryNav, goPrev, goNext, goFirst, goLast, onClose]);
+
+  const handleStageKeyDown = useCallback(
+    (event: ReactKeyboardEvent<HTMLDivElement>) => {
+      if (!zoomed) return;
+      const stage = stageRef.current;
+      if (!stage) return;
+
+      const panBy = (left: number, top: number) => {
+        if (typeof stage.scrollBy === 'function') {
+          stage.scrollBy({ left, top, behavior: 'auto' });
+        } else {
+          stage.scrollLeft += left;
+          stage.scrollTop += top;
+        }
+      };
+
+      if (event.key === 'ArrowUp') {
+        event.preventDefault();
+        event.stopPropagation();
+        panBy(0, -PAN_STEP_PX);
+      } else if (event.key === 'ArrowDown') {
+        event.preventDefault();
+        event.stopPropagation();
+        panBy(0, PAN_STEP_PX);
+      } else if (event.key === 'ArrowLeft') {
+        event.preventDefault();
+        event.stopPropagation();
+        panBy(-PAN_STEP_PX, 0);
+      } else if (event.key === 'ArrowRight') {
+        event.preventDefault();
+        event.stopPropagation();
+        panBy(PAN_STEP_PX, 0);
+      } else if (event.key === 'Home') {
+        event.preventDefault();
+        event.stopPropagation();
+        if (typeof stage.scrollTo === 'function') {
+          stage.scrollTo({ left: 0, top: 0, behavior: 'auto' });
+        } else {
+          stage.scrollLeft = 0;
+          stage.scrollTop = 0;
+        }
+      } else if (event.key === 'End') {
+        event.preventDefault();
+        event.stopPropagation();
+        if (typeof stage.scrollTo === 'function') {
+          stage.scrollTo({ left: stage.scrollWidth, top: stage.scrollHeight, behavior: 'auto' });
+        } else {
+          stage.scrollLeft = stage.scrollWidth;
+          stage.scrollTop = stage.scrollHeight;
+        }
+      }
+    },
+    [zoomed]
+  );
 
   // Gate neighbor preloading behind active image load, idle callback, viewport tier, and NetworkInformation
   useEffect(() => {
@@ -247,11 +322,11 @@ export const LightboxModal = memo(function LightboxModal({
               {item.category}
             </span>
             {hasGalleryNav && items && (
-              <span
-                className="text-xs font-mono-ref px-2 py-0.5 rounded bg-white/10 text-[#F7F4EE] shrink-0"
-                aria-label={`Image ${currentIndex + 1} of ${items.length}`}
-              >
-                {currentIndex + 1} of {items.length}
+              <span className="text-xs font-mono-ref px-2 py-0.5 rounded bg-white/10 text-[#F7F4EE] shrink-0">
+                <span className="sr-only">Image </span>
+                <span>
+                  {currentIndex + 1} of {items.length}
+                </span>
               </span>
             )}
           </div>
@@ -261,18 +336,19 @@ export const LightboxModal = memo(function LightboxModal({
               type="button"
               onClick={() => setZoomed((z) => !z)}
               aria-pressed={zoomed}
-              aria-label={zoomed ? 'Reset zoom to 100%' : 'Zoom image to 200%'}
               className="inline-flex items-center gap-1.5 px-2.5 py-1.5 min-h-[36px] rounded text-xs font-mono-ref text-[#F7F4EE] bg-white/10 hover:bg-white/20 cursor-pointer transition-colors"
             >
               {zoomed ? (
                 <>
                   <ZoomOut className="w-4 h-4" aria-hidden="true" />
                   <span>200%</span>
+                  <span className="sr-only">, reset zoom to 100%</span>
                 </>
               ) : (
                 <>
                   <ZoomIn className="w-4 h-4" aria-hidden="true" />
                   <span>100%</span>
+                  <span className="sr-only">, zoom image to 200%</span>
                 </>
               )}
             </button>
@@ -289,7 +365,17 @@ export const LightboxModal = memo(function LightboxModal({
         </div>
 
         {/* Stage with flanking Previous/Next controls */}
-        <div className="relative flex-1 min-h-0 overflow-auto flex items-center justify-center bg-black p-2 sm:p-4">
+        <div
+          ref={stageRef}
+          data-testid="lightbox-stage"
+          tabIndex={zoomed ? 0 : undefined}
+          role={zoomed ? 'region' : undefined}
+          aria-label={zoomed ? `Zoomed image stage: ${item.caption}. Use arrow keys to pan.` : undefined}
+          onKeyDown={handleStageKeyDown}
+          className={`relative flex-1 min-h-0 overflow-auto flex bg-black p-2 sm:p-4 focus-visible:outline-2 focus-visible:outline-[#F7F4EE] focus-visible:outline-offset-[-2px] ${
+            zoomed ? 'items-start justify-start' : 'items-center justify-center'
+          }`}
+        >
           {hasGalleryNav && (
             <button
               type="button"
@@ -301,7 +387,11 @@ export const LightboxModal = memo(function LightboxModal({
             </button>
           )}
 
-          <div className={zoomed ? 'w-[180%] max-w-none flex justify-center' : 'flex justify-center'}>
+          <div
+            className={
+              zoomed ? 'w-[180%] max-w-none m-auto flex justify-center' : 'flex justify-center'
+            }
+          >
             <ResponsivePicture
               file={item.file}
               alt={item.alt}
@@ -400,7 +490,13 @@ export const LightboxModal = memo(function LightboxModal({
               <span />
             )}
             <span className="text-xs font-mono-ref text-[#DFD8CC]/80">
-              {hasGalleryNav ? '← / → Navigate · Esc Close' : 'Esc Close'}
+              {zoomed
+                ? hasGalleryNav
+                  ? 'Tab to stage · Arrows Pan · ← / → Navigate · Esc Close'
+                  : 'Tab to stage · Arrows Pan · Esc Close'
+                : hasGalleryNav
+                  ? '← / → Navigate · Esc Close'
+                  : 'Esc Close'}
             </span>
           </div>
           <div className="sr-only" aria-live="polite" role="status">

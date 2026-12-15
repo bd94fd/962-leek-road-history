@@ -468,18 +468,19 @@ describe('962 Leek Road House History Archive — Bundle 4 & regression tests', 
     expect(screen.getByRole('separator', { name: /Central Passage/i })).toBeTruthy();
 
     // Default inspector shows No. 962
-    const bay962Btn = screen.getByRole('button', { name: /No\. 962, Target property/i });
+    const bay962Btn = screen.getByRole('button', { name: /^962 Leek Road, Target property/i });
     expect(bay962Btn.getAttribute('aria-pressed')).toBe('true');
+    expect(bay962Btn.hasAttribute('aria-label')).toBe(false);
     expect(screen.getByRole('heading', { level: 3, name: /962 Leek Road \(Target Property\)/i })).toBeTruthy();
 
     // Clicking bay 938/a normalizes lookup to 938 sales record
-    const bay938Btn = screen.getByRole('button', { name: /No\. 938\/938a/i });
+    const bay938Btn = screen.getByRole('button', { name: /^938\/a \(No\. 938\/938a\)/i });
     await user.click(bay938Btn);
     expect(bay938Btn.getAttribute('aria-pressed')).toBe('true');
     expect(screen.getByText(/Bay 1 corner florist shop/i)).toBeTruthy();
 
     // Clicking bay 956 shows sales data & clickable thumbnails that open lightbox
-    const bay956Btn = screen.getByRole('button', { name: /No\. 956, Comparable/i });
+    const bay956Btn = screen.getByRole('button', { name: /^956 Leek Road, Comparable/i });
     await user.click(bay956Btn);
     expect(screen.getByText(/Linked Archival Plates for No\. 956/i)).toBeTruthy();
     await user.click(screen.getByRole('button', { name: /956 Leek Road agent floorplan/i }));
@@ -488,7 +489,7 @@ describe('962 Leek Road House History Archive — Bundle 4 & regression tests', 
     await user.keyboard('{Escape}');
 
     // Clicking an unrecorded bay (942) shows concise archival fallback
-    const bay942Btn = screen.getByRole('button', { name: /No\. 942, Standard terrace bay/i });
+    const bay942Btn = screen.getByRole('button', { name: /^942 Leek Road, Standard terrace bay/i });
     await user.click(bay942Btn);
     expect(screen.getByText(/No individual HM Land Registry comparable record is logged/i)).toBeTruthy();
   });
@@ -610,7 +611,7 @@ describe('962 Leek Road House History Archive — Bundle 4 & regression tests', 
 
     // Terrace bay inspector also renders Expired badge for No. 994
     await user.click(screen.getByRole('tab', { name: 'Terrace' }));
-    const bay994Btn = await screen.findByRole('button', { name: /No\. 994, Comparable/i });
+    const bay994Btn = await screen.findByRole('button', { name: /^994 Leek Road, Comparable/i });
     await user.click(bay994Btn);
     const inspector = screen.getByLabelText('Selected terrace bay inspector');
     expect(inspector.textContent).toContain('E (53)');
@@ -828,6 +829,215 @@ describe('962 Leek Road House History Archive — Bundle 4 & regression tests', 
         expect(stub.caption).toBe(canonical?.caption);
         expect(stub.archiveRef).toBe(canonical?.archiveRef);
       }
+    }
+  });
+
+  it('enforces native searchbox ARIA and Ctrl+K / Cmd+K shortcut without hijacking bare slash', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+
+    const searchInput = screen.getByRole('searchbox', { name: 'Search entire archive' });
+    expect(searchInput.hasAttribute('aria-expanded')).toBe(false);
+    expect(searchInput.hasAttribute('aria-controls')).toBe(false);
+    expect(searchInput.getAttribute('placeholder')).toContain('Ctrl+K');
+
+    // Bare '/' outside inputs must not steal focus
+    document.body.focus();
+    fireEvent.keyDown(window, { key: '/' });
+    expect(document.activeElement).not.toBe(searchInput);
+
+    // Ctrl+K focuses search input
+    fireEvent.keyDown(window, { key: 'k', ctrlKey: true });
+    expect(document.activeElement).toBe(searchInput);
+
+    // Meta+K (Cmd+K) also focuses search input
+    searchInput.blur();
+    fireEvent.keyDown(window, { key: 'k', metaKey: true });
+    expect(document.activeElement).toBe(searchInput);
+
+    // Typing opens results and binds aria-controls
+    await user.type(searchInput, 'Timmis');
+    expect(searchInput.getAttribute('aria-controls')).toBe('global-archive-search-results');
+    expect(screen.getByRole('region', { name: 'Archive search results' })).toBeTruthy();
+
+    // Escape closes results and removes aria-controls
+    await user.keyboard('{Escape}');
+    expect(screen.queryByRole('region', { name: 'Archive search results' })).toBeNull();
+    expect(searchInput.hasAttribute('aria-controls')).toBe(false);
+  });
+
+  it('uses valid <dl> content model, solid control borders on inactive tabs, and 24x24px target size classes on citations and checklist', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+
+    // Overview <dl> groups contain only <dt> and <dd> children
+    const keyFactsDl = document.querySelector('main dl');
+    expect(keyFactsDl).toBeTruthy();
+    const groups = keyFactsDl!.querySelectorAll(':scope > div');
+    expect(groups.length).toBe(KEY_FACTS.length);
+    for (const group of groups) {
+      const childTags = [...group.children].map((el) => el.tagName.toLowerCase());
+      expect(childTags.every((tag) => tag === 'dt' || tag === 'dd')).toBe(true);
+    }
+
+    // Inactive navigation tabs use solid border-control-border without /70 opacity modifier
+    const tabs = within(screen.getByRole('tablist', { name: 'Archive sections' })).getAllByRole('tab');
+    const inactiveTabs = tabs.filter((t) => t.getAttribute('aria-selected') === 'false');
+    expect(inactiveTabs.length).toBe(7);
+    for (const tab of inactiveTabs) {
+      expect(tab.className).toContain('border-control-border');
+      expect(tab.className).not.toContain('border-[#8C8377]/70');
+    }
+
+    // CitationList links and Note buttons enforce 24x24px minimum target size classes
+    const epcLink = screen.getAllByRole('link', {
+      name: /962 Leek Road EPC/i,
+    })[0];
+    expect(epcLink.className).toContain('min-h-[24px]');
+    expect(epcLink.className).toContain('min-w-[24px]');
+
+    // ChecklistTab adds top separation above CitationList and Note buttons have min 24x24px classes
+    await user.click(screen.getByRole('tab', { name: 'Checklist' }));
+    const firstCheckbox = await screen.findByRole('checkbox', {
+      name: /Order TNA 1910 Valuation Survey/i,
+    });
+    const citationWrapper = firstCheckbox.nextElementSibling as HTMLElement;
+    expect(citationWrapper.className).toContain('pt-1.5');
+    const noteButtons = screen.getAllByRole('button', { name: /Show verification note for/i });
+    expect(noteButtons.length).toBeGreaterThan(0);
+    for (const btn of noteButtons) {
+      expect(btn.className).toContain('min-h-[24px]');
+      expect(btn.className).toContain('min-w-[24px]');
+    }
+  });
+
+  it('renders valid Gallery <figure>/<figcaption> markup with aria-labelledby and decorative thumbnails', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+
+    await user.click(screen.getByRole('tab', { name: `Gallery (${GALLERY_ITEMS.length})` }));
+    await screen.findByRole('button', { name: `All (${GALLERY_ITEMS.length})` });
+
+    const figures = screen.getAllByRole('figure');
+    const firstFigure = figures[0];
+    const button = firstFigure.querySelector('button[type="button"]')!;
+    const figcaption = firstFigure.querySelector(':scope > figcaption')!;
+
+    expect(figcaption).toBeTruthy();
+    expect(button.contains(figcaption)).toBe(false);
+    expect(button.hasAttribute('aria-label')).toBe(false);
+    expect(button.getAttribute('aria-labelledby')).toBe(figcaption.getAttribute('id'));
+    expect(button.querySelector('div, p, figcaption')).toBeNull();
+    expect(button.querySelector('img')?.getAttribute('alt')).toBe('');
+  });
+
+  it('supports accessible counter text, label-in-name zoom button, and keyboard panning when zoomed in LightboxModal', async () => {
+    const user = userEvent.setup();
+    const onNavigate = vi.fn();
+    const first = GALLERY_ITEMS[0];
+    const second = GALLERY_ITEMS[1];
+
+    render(
+      <LightboxModal
+        item={first}
+        items={[first, second]}
+        onNavigate={onNavigate}
+        onClose={() => {}}
+      />
+    );
+
+    // Counter badge has no aria-label on generic span and exposes sr-only "Image " prefix
+    const counterText = screen.getByText('1 of 2');
+    const counterContainer = counterText.parentElement!;
+    expect(counterContainer.hasAttribute('aria-label')).toBe(false);
+    expect(counterContainer.textContent).toBe('Image 1 of 2');
+
+    // Zoom button has no aria-label and accessible name starts with visible percentage
+    const zoomBtn = screen.getByRole('button', { name: /^100%\s*, zoom image to 200%$/i });
+    expect(zoomBtn.hasAttribute('aria-label')).toBe(false);
+    expect(zoomBtn.getAttribute('aria-pressed')).toBe('false');
+
+    const stage = screen.getByTestId('lightbox-stage');
+    expect(stage.hasAttribute('tabindex')).toBe(false);
+    expect(stage.hasAttribute('role')).toBe(false);
+
+    // Zoom to 200%
+    await user.click(zoomBtn);
+    const resetZoomBtn = screen.getByRole('button', { name: /^200%\s*, reset zoom to 100%$/i });
+    expect(resetZoomBtn.getAttribute('aria-pressed')).toBe('true');
+
+    expect(stage.getAttribute('tabindex')).toBe('0');
+    expect(stage.getAttribute('role')).toBe('region');
+    expect(stage.getAttribute('aria-label')).toContain(first.caption);
+    expect(screen.getByText(/Arrows Pan/i)).toBeTruthy();
+
+    // Focusing the zoomed stage allows arrow-key panning without switching slides
+    const scrollByMock = vi.fn();
+    Object.defineProperty(stage, 'scrollBy', { configurable: true, value: scrollByMock });
+    stage.focus();
+    fireEvent.keyDown(stage, { key: 'ArrowRight' });
+    fireEvent.keyDown(stage, { key: 'ArrowDown' });
+    expect(scrollByMock).toHaveBeenCalledWith({ left: 60, top: 0, behavior: 'auto' });
+    expect(scrollByMock).toHaveBeenCalledWith({ left: 0, top: 60, behavior: 'auto' });
+    expect(onNavigate).not.toHaveBeenCalled();
+  });
+
+  it('syncs --sticky-nav-height via ResizeObserver and cleans up on unmount', () => {
+    let resizeCallback: ResizeObserverCallback | null = null;
+    const disconnectMock = vi.fn();
+    const observeMock = vi.fn();
+
+    class MockResizeObserver {
+      constructor(cb: ResizeObserverCallback) {
+        resizeCallback = cb;
+      }
+      observe = observeMock;
+      unobserve = vi.fn();
+      disconnect = disconnectMock;
+    }
+
+    vi.stubGlobal('ResizeObserver', MockResizeObserver);
+    const rectSpy = vi
+      .spyOn(HTMLElement.prototype, 'getBoundingClientRect')
+      .mockReturnValue({
+        width: 1200,
+        height: 64,
+        top: 0,
+        left: 0,
+        bottom: 64,
+        right: 1200,
+        x: 0,
+        y: 0,
+        toJSON: () => ({}),
+      });
+
+    try {
+      const { unmount } = render(<App />);
+      expect(observeMock).toHaveBeenCalledTimes(1);
+      expect(document.documentElement.style.getPropertyValue('--sticky-nav-height')).toBe('64px');
+
+      rectSpy.mockReturnValue({
+        width: 1200,
+        height: 78,
+        top: 0,
+        left: 0,
+        bottom: 78,
+        right: 1200,
+        x: 0,
+        y: 0,
+        toJSON: () => ({}),
+      });
+      act(() => {
+        resizeCallback?.([], {} as ResizeObserver);
+      });
+      expect(document.documentElement.style.getPropertyValue('--sticky-nav-height')).toBe('78px');
+
+      unmount();
+      expect(disconnectMock).toHaveBeenCalledTimes(1);
+      expect(document.documentElement.style.getPropertyValue('--sticky-nav-height')).toBe('');
+    } finally {
+      rectSpy.mockRestore();
+      vi.unstubAllGlobals();
     }
   });
 });
