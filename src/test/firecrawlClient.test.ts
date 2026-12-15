@@ -32,13 +32,18 @@ function makeJsonResponse(body: unknown, status = 200, headers: Record<string, s
 }
 
 describe('scripts/lib/firecrawl/ & scripts/research/crawl-firecrawl.mjs', () => {
-  it('supports --help and --allowlisted --dry-run identifying all 19 bot-blocked URLs with zero network calls', async () => {
-    const { runFirecrawlCli } = await importScript('scripts/research/crawl-firecrawl.mjs');
+  it('supports --help and --allowlisted --dry-run identifying all allowlisted bot-blocked URLs with zero network calls', async () => {
+    const { collectAllowlistedRepoUrls, runFirecrawlCli } = await importScript(
+      'scripts/research/crawl-firecrawl.mjs'
+    );
     const cacheDir = makeTempDir('firecrawl-cli-dry-');
     const mockFetch = vi.fn();
 
     const helpRes = await runFirecrawlCli(['--help'], { silent: true });
     expect(helpRes.help).toBe(true);
+
+    const expectedAllowlisted = collectAllowlistedRepoUrls();
+    expect(expectedAllowlisted.length).toBeGreaterThanOrEqual(19);
 
     const dryRun = await runFirecrawlCli(['--allowlisted', '--dry-run'], {
       cacheDir,
@@ -47,10 +52,14 @@ describe('scripts/lib/firecrawl/ & scripts/research/crawl-firecrawl.mjs', () => 
     });
 
     expect(dryRun.dryRun).toBe(true);
-    expect(dryRun.canonicalUrls).toHaveLength(19);
+    expect(dryRun.allowlistedCount).toBe(expectedAllowlisted.length);
+    expect(dryRun.canonicalUrls.length).toBeGreaterThanOrEqual(19);
+    expect(dryRun.canonicalUrls.length + dryRun.duplicatesRemoved + dryRun.rejected.length).toBe(
+      expectedAllowlisted.length
+    );
     expect(dryRun.cacheHits).toBe(0);
-    expect(dryRun.uncachedCount).toBe(19);
-    expect(dryRun.estimatedCredits).toBe(19);
+    expect(dryRun.uncachedCount).toBe(dryRun.canonicalUrls.length);
+    expect(dryRun.estimatedCredits).toBe(dryRun.canonicalUrls.length);
     expect(dryRun.budget.monthlyPlanCredits).toBe(1000);
     expect(mockFetch).not.toHaveBeenCalled();
   });
