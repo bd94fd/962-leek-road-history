@@ -73,7 +73,7 @@ export default function TerraceTab({ onSelectImage }: TerraceTabProps) {
         type="button"
         aria-pressed={isSelected}
         onClick={() => setSelectedHouse(bay.displayLabel)}
-        className={`shrink-0 min-w-[46px] min-h-[44px] px-1.5 py-1.5 rounded text-xs font-mono-ref flex flex-col items-center justify-center gap-0.5 cursor-pointer transition-all ${
+        className={`shrink-0 min-w-[46px] min-h-[44px] px-1.5 py-1.5 rounded text-xs font-mono-ref flex flex-col items-center justify-center gap-0.5 cursor-pointer transition-colors ${
           isTarget
             ? 'bg-[#9E3B2E] text-white font-bold border-2 border-[#9E3B2E] shadow-xs'
             : hasComparable
@@ -179,8 +179,9 @@ export default function TerraceTab({ onSelectImage }: TerraceTabProps) {
         <div
           aria-live="polite"
           aria-label="Selected terrace bay inspector"
-          className="rounded-xl bg-[#F7F4EE] border border-[#8C8377] p-5 space-y-4"
+          className="rounded-xl bg-[#F7F4EE] border border-[#8C8377] p-5"
         >
+          <div key={selectedBay.displayLabel} className="view-reveal space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#DFD8CC] pb-3">
             <div>
               <span className="text-xs font-mono-ref uppercase tracking-wider text-[#9E3B2E]">
@@ -284,6 +285,7 @@ export default function TerraceTab({ onSelectImage }: TerraceTabProps) {
               </div>
             </div>
           )}
+          </div>
         </div>
 
         <EvidencePills

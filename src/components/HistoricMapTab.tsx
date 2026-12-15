@@ -48,10 +48,13 @@ import type { GalleryItem } from '../data/types';
 import { CitationList, PrintModeContext } from './CitationList';
 import { PlateTriggerButton } from './PlateTriggerButton';
 import { ResponsivePicture } from './ResponsivePicture';
+import { prefersReducedMotion } from '../utils/motion';
 
 interface HistoricMapTabProps {
   onSelectImage: (item: GalleryItem, items?: GalleryItem[]) => void;
   onJumpToGallery?: () => void;
+  focusedItemId?: string | null;
+  onClearFocus?: () => void;
 }
 
 type PinFilter = 'All' | 'Core Landmarks' | MapPinCategory;
@@ -96,7 +99,12 @@ function createPinIcon(landmark: MapLandmark, isSelected: boolean): L.DivIcon {
   });
 }
 
-export default function HistoricMapTab({ onSelectImage, onJumpToGallery }: HistoricMapTabProps) {
+export default function HistoricMapTab({
+  onSelectImage,
+  onJumpToGallery,
+  focusedItemId,
+  onClearFocus,
+}: HistoricMapTabProps) {
   const isPrinting = useContext(PrintModeContext);
 
   const [baseLayerId, setBaseLayerId] = useState<MapBaseLayer['id']>('osm');
@@ -207,14 +215,15 @@ export default function HistoricMapTab({ onSelectImage, onJumpToGallery }: Histo
 
     const map = mapInstanceRef.current;
     if (map) {
-      if (typeof map.flyTo === 'function') {
+      const reducedMotion = prefersReducedMotion();
+      if (!reducedMotion && typeof map.flyTo === 'function') {
         map.flyTo([targetLandmark.lat, targetLandmark.lon], stop.zoom, {
           animate: true,
           duration: 0.85,
         });
       } else if (typeof map.setView === 'function') {
         map.setView([targetLandmark.lat, targetLandmark.lon], stop.zoom, {
-          animate: true,
+          animate: !reducedMotion,
         });
       }
     }
@@ -252,7 +261,7 @@ export default function HistoricMapTab({ onSelectImage, onJumpToGallery }: Histo
     const map = mapInstanceRef.current;
     if (map && typeof map.setView === 'function') {
       map.setView([landmark.lat, landmark.lon], Math.max(map.getZoom?.() ?? CORRIDOR_CENTER.zoom, 16), {
-        animate: true,
+        animate: !prefersReducedMotion(),
       });
     }
   }, []);
@@ -263,7 +272,7 @@ export default function HistoricMapTab({ onSelectImage, onJumpToGallery }: Histo
     const map = mapInstanceRef.current;
     if (map && typeof map.setView === 'function') {
       map.setView([CORRIDOR_CENTER.lat, CORRIDOR_CENTER.lon], CORRIDOR_CENTER.zoom, {
-        animate: true,
+        animate: !prefersReducedMotion(),
       });
     }
   }, []);
@@ -294,6 +303,29 @@ export default function HistoricMapTab({ onSelectImage, onJumpToGallery }: Histo
       mapInstanceRef.current = null;
     };
   }, [isPrinting]);
+
+  // Focus & center map when navigated from global search or URL #tab=map&item=<landmark_id>
+  useEffect(() => {
+    if (!focusedItemId || isPrinting) return;
+    const landmark = MAP_LANDMARKS.find((lm) => lm.id === focusedItemId);
+    if (!landmark) return;
+
+    setPinFilter((prev) => {
+      if (prev === 'All') return prev;
+      if (prev === 'Core Landmarks' && landmark.isCoreLandmark) return prev;
+      if (landmark.category === prev) return prev;
+      return 'All';
+    });
+    setSelectedId(landmark.id);
+    setRailMode('landmark');
+
+    const map = mapInstanceRef.current;
+    if (map && typeof map.setView === 'function') {
+      map.setView([landmark.lat, landmark.lon], Math.max(map.getZoom?.() ?? CORRIDOR_CENTER.zoom, 16), {
+        animate: !prefersReducedMotion(),
+      });
+    }
+  }, [focusedItemId, isPrinting]);
 
   // Sync base layer
   useEffect(() => {
@@ -908,7 +940,7 @@ export default function HistoricMapTab({ onSelectImage, onJumpToGallery }: Histo
                               sizes="(min-width: 1024px) 180px, 45vw"
                               loading="eager"
                               pictureClassName="flex items-center justify-center w-full h-full"
-                              className="max-w-full max-h-full w-auto h-auto object-contain group-hover:scale-[1.02] transition-transform"
+                              className="max-w-full max-h-full w-auto h-auto object-contain group-hover:scale-[1.02] transition-transform motion-reduce:transform-none motion-reduce:transition-none"
                             />
                           </span>
                           <span className="block p-2 text-[11px] font-medium text-[#1E1C1A] leading-snug">
@@ -930,6 +962,25 @@ export default function HistoricMapTab({ onSelectImage, onJumpToGallery }: Histo
             <div className="flex-1 min-h-0 flex flex-col overflow-hidden">
               {/* Fixed Landmark Header & Tablist */}
               <div className="shrink-0 px-4 pt-3.5 pb-2.5 border-b border-surface-divider space-y-2.5 bg-white">
+                {focusedItemId && focusedItemId === selectedLandmark.id && (
+                  <div
+                    role="status"
+                    className="print-hidden flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg bg-[#9E3B2E]/10 border border-[#9E3B2E]/35 text-xs text-[#1E1C1A]"
+                  >
+                    <span>
+                      Focused landmark: <strong>{selectedLandmark.shortTitle}</strong>
+                    </span>
+                    {onClearFocus && (
+                      <button
+                        type="button"
+                        onClick={onClearFocus}
+                        className="text-xs font-semibold text-[#9E3B2E] hover:underline shrink-0 cursor-pointer"
+                      >
+                        Dismiss
+                      </button>
+                    )}
+                  </div>
+                )}
                 <div className="space-y-1">
                   <div className="flex flex-wrap items-center gap-1.5 text-[11px] font-mono-ref">
                     <span className="px-2 py-0.5 rounded bg-[#9E3B2E]/10 text-[#9E3B2E]">

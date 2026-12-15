@@ -1,9 +1,11 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Search, X } from 'lucide-react';
 import { resolveEvidenceItems, TIMELINE_EVIDENCE } from '../data/evidenceLinks';
 import { SOURCES } from '../data/sources';
 import { TIMELINE } from '../data/timelineData';
 import type { GalleryItem, TimelineEvent } from '../data/types';
+import { prefersReducedMotion } from '../utils/motion';
+import { getTimelineRecordId } from '../utils/recordIds';
 import { CitationList } from './CitationList';
 import { EvidencePills } from './EvidencePills';
 
@@ -19,11 +21,35 @@ const ERAS: ('All' | TimelineEvent['era'])[] = [
 
 interface TimelineTabProps {
   onSelectImage?: (item: GalleryItem, items?: GalleryItem[]) => void;
+  focusedItemId?: string | null;
+  initialQuery?: string | null;
+  onClearFocus?: () => void;
 }
 
-export default function TimelineTab({ onSelectImage }: TimelineTabProps) {
+export default function TimelineTab({
+  onSelectImage,
+  focusedItemId,
+  initialQuery,
+  onClearFocus,
+}: TimelineTabProps) {
   const [selectedEra, setSelectedEra] = useState<'All' | TimelineEvent['era']>('All');
-  const [keyword, setKeyword] = useState('');
+  const [keyword, setKeyword] = useState(initialQuery ?? '');
+  const listRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    if (initialQuery != null) {
+      setSelectedEra('All');
+      setKeyword(initialQuery);
+    }
+  }, [initialQuery]);
+
+  const focusedEvent = useMemo(
+    () =>
+      focusedItemId
+        ? TIMELINE.find((ev) => getTimelineRecordId(ev.year, ev.title) === focusedItemId) ?? null
+        : null,
+    [focusedItemId]
+  );
 
   const eraCounts = useMemo(() => {
     const counts = new Map<string, number>();
@@ -42,6 +68,37 @@ export default function TimelineTab({ onSelectImage }: TimelineTabProps) {
       return `${ev.year} ${ev.era} ${ev.title} ${ev.detail}`.toLowerCase().includes(q);
     });
   }, [selectedEra, keyword]);
+
+  const lastHandledFocusRef = useRef<string | null>(null);
+
+  // Auto-clear conflicting local filters once when a new focusedItemId arrives
+  useEffect(() => {
+    if (!focusedItemId) {
+      lastHandledFocusRef.current = null;
+      return;
+    }
+    if (lastHandledFocusRef.current === focusedItemId || !focusedEvent) return;
+    const isVisible = filteredEvents.some(
+      (ev) => getTimelineRecordId(ev.year, ev.title) === focusedItemId
+    );
+    if (!isVisible) {
+      setSelectedEra('All');
+      setKeyword('');
+      return;
+    }
+    lastHandledFocusRef.current = focusedItemId;
+    if (!listRef.current) return;
+    const nodes = listRef.current.querySelectorAll<HTMLElement>('[data-record-id]');
+    for (const node of nodes) {
+      if (node.dataset.recordId === focusedItemId) {
+        node.scrollIntoView?.({
+          behavior: prefersReducedMotion() ? 'auto' : 'smooth',
+          block: 'center',
+        });
+        break;
+      }
+    }
+  }, [focusedEvent, focusedItemId, filteredEvents]);
 
   const hasFilters = selectedEra !== 'All' || keyword.trim().length > 0;
 
@@ -112,6 +169,26 @@ export default function TimelineTab({ onSelectImage }: TimelineTabProps) {
         </div>
       </div>
 
+      {focusedEvent && (
+        <div
+          role="status"
+          className="print-hidden flex flex-wrap items-center justify-between gap-2 px-3.5 py-2 rounded-lg bg-[#9E3B2E]/10 border border-[#9E3B2E]/35 text-xs text-[#1E1C1A]"
+        >
+          <span>
+            Showing search match: <strong>{focusedEvent.year} — {focusedEvent.title}</strong>
+          </span>
+          {onClearFocus && (
+            <button
+              type="button"
+              onClick={onClearFocus}
+              className="font-semibold text-[#9E3B2E] hover:underline cursor-pointer"
+            >
+              Dismiss highlight
+            </button>
+          )}
+        </div>
+      )}
+
       {filteredEvents.length === 0 ? (
         <div className="rounded-lg bg-[#F7F4EE] border border-[#8C8377] p-6 text-center space-y-3">
           <p className="text-base text-[#57524C]">
@@ -131,12 +208,20 @@ export default function TimelineTab({ onSelectImage }: TimelineTabProps) {
           )}
         </div>
       ) : (
-        <div className="relative border-l-2 border-[#DFD8CC] ml-3 space-y-6 pl-6">
+        <div ref={listRef} className="relative border-l-2 border-[#DFD8CC] ml-3 space-y-6 pl-6">
           {filteredEvents.map((ev) => {
             const key = `${ev.year}::${ev.title}`;
+            const recordId = getTimelineRecordId(ev.year, ev.title);
+            const isFocused = focusedItemId === recordId;
             const evidenceFiles = TIMELINE_EVIDENCE[key] ?? [];
             return (
-              <article key={ev.year + ev.title} className="relative">
+              <article
+                key={ev.year + ev.title}
+                data-record-id={recordId}
+                className={`relative scroll-target-record rounded-lg transition-colors ${
+                  isFocused ? 'bg-[#9E3B2E]/10 ring-2 ring-[#9E3B2E] p-3 -mx-3' : ''
+                }`}
+              >
                 <span
                   aria-hidden="true"
                   className="absolute -left-[33px] top-1.5 w-3.5 h-3.5 rounded-full bg-[#9E3B2E] ring-4 ring-white"

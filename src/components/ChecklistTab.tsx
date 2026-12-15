@@ -1,14 +1,21 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { CheckCircle2, Circle } from 'lucide-react';
 import { CHECKLIST } from '../data/checklistData';
 import { SOURCES } from '../data/sources';
+import { prefersReducedMotion } from '../utils/motion';
+import { getChecklistRecordId } from '../utils/recordIds';
 import { CitationList } from './CitationList';
 
 const STORAGE_KEY = 'leek962-checklist';
 
 type StatusFilter = 'all' | 'remaining' | 'completed';
 
-export default function ChecklistTab() {
+interface ChecklistTabProps {
+  focusedItemId?: string | null;
+  onClearFocus?: () => void;
+}
+
+export default function ChecklistTab({ focusedItemId, onClearFocus }: ChecklistTabProps) {
   const [doneIds, setDoneIds] = useState<string[]>(() => {
     try {
       const saved = localStorage.getItem(STORAGE_KEY);
@@ -23,6 +30,15 @@ export default function ChecklistTab() {
   });
 
   const [statusFilter, setStatusFilter] = useState<StatusFilter>('all');
+  const listRef = useRef<HTMLDivElement | null>(null);
+
+  const focusedTask = useMemo(
+    () =>
+      focusedItemId
+        ? CHECKLIST.find((item) => getChecklistRecordId(item.id) === focusedItemId) ?? null
+        : null,
+    [focusedItemId]
+  );
 
   useEffect(() => {
     try {
@@ -54,6 +70,35 @@ export default function ChecklistTab() {
       return true;
     });
   }, [doneIds, statusFilter]);
+
+  const lastHandledFocusRef = useRef<string | null>(null);
+
+  useEffect(() => {
+    if (!focusedItemId) {
+      lastHandledFocusRef.current = null;
+      return;
+    }
+    if (lastHandledFocusRef.current === focusedItemId || !focusedTask) return;
+    const isVisible = filteredItems.some(
+      (item) => getChecklistRecordId(item.id) === focusedItemId
+    );
+    if (!isVisible) {
+      setStatusFilter('all');
+      return;
+    }
+    lastHandledFocusRef.current = focusedItemId;
+    if (!listRef.current) return;
+    const nodes = listRef.current.querySelectorAll<HTMLElement>('[data-record-id]');
+    for (const node of nodes) {
+      if (node.dataset.recordId === focusedItemId) {
+        node.scrollIntoView?.({
+          behavior: prefersReducedMotion() ? 'auto' : 'smooth',
+          block: 'center',
+        });
+        break;
+      }
+    }
+  }, [focusedTask, focusedItemId, filteredItems]);
 
   return (
     <section className="bg-white rounded-xl border border-[#DFD8CC] p-6 space-y-4">
@@ -106,6 +151,26 @@ export default function ChecklistTab() {
         </p>
       </div>
 
+      {focusedTask && (
+        <div
+          role="status"
+          className="print-hidden flex flex-wrap items-center justify-between gap-2 px-3.5 py-2 rounded-lg bg-[#9E3B2E]/10 border border-[#9E3B2E]/35 text-xs text-[#1E1C1A]"
+        >
+          <span>
+            Showing search match: <strong>{focusedTask.title}</strong>
+          </span>
+          {onClearFocus && (
+            <button
+              type="button"
+              onClick={onClearFocus}
+              className="font-semibold text-[#9E3B2E] hover:underline cursor-pointer"
+            >
+              Dismiss highlight
+            </button>
+          )}
+        </div>
+      )}
+
       {filteredItems.length === 0 ? (
         <div className="rounded-lg bg-[#F7F4EE] border border-[#8C8377] p-6 text-center space-y-3">
           <p className="text-base text-[#57524C]">
@@ -122,18 +187,23 @@ export default function ChecklistTab() {
           </button>
         </div>
       ) : (
-        <div className="space-y-3">
+        <div ref={listRef} className="space-y-3">
           {filteredItems.map((item) => {
             const isRepoVerified = item.repositoryStatus === 'verified';
             const checked = isRepoVerified || doneIds.includes(item.id);
+            const recordId = getChecklistRecordId(item.id);
+            const isFocused = focusedItemId === recordId;
             return (
               <div
                 key={item.id}
+                data-record-id={recordId}
                 data-completed={checked ? 'true' : 'false'}
-                className={`rounded-xl border transition-colors ${
-                  checked
-                    ? 'bg-[#EFEAE0] border-[#8C8377] border-l-4 border-l-[#9E3B2E]'
-                    : 'bg-[#F7F4EE] border-[#8C8377] hover:border-[#9E3B2E]'
+                className={`scroll-target-record rounded-xl border transition-colors ${
+                  isFocused
+                    ? 'bg-[#9E3B2E]/10 border-[#9E3B2E] ring-2 ring-[#9E3B2E]'
+                    : checked
+                      ? 'bg-[#EFEAE0] border-[#8C8377] border-l-4 border-l-[#9E3B2E]'
+                      : 'bg-[#F7F4EE] border-[#8C8377] hover:border-[#9E3B2E]'
                 }`}
               >
                 <button

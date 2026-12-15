@@ -34,6 +34,8 @@ export interface ArchiveUrlState {
   tab: TabId;
   cat: 'All' | GalleryCategory;
   img: string | null;
+  item?: string | null;
+  q?: string | null;
 }
 
 function isValidTab(value: string | null): value is TabId {
@@ -46,24 +48,28 @@ function isValidCategory(value: string | null): value is 'All' | GalleryCategory
 
 /**
  * Parses URL hash parameters into validated archive state.
- * Supports canonical `#tab=gallery&cat=...&img=...` as well as
+ * Supports canonical `#tab=gallery&cat=...&img=...&item=...&q=...` as well as
  * `#/gallery?category=...&image=...` and shorthand `#residents`.
  */
 export function parseHashState(hash: string, validFiles?: ReadonlySet<string>): ArchiveUrlState {
   const cleaned = hash.replace(/^#/, '').trim();
   if (!cleaned) {
-    return { tab: 'overview', cat: 'All', img: null };
+    return { tab: 'overview', cat: 'All', img: null, item: null, q: null };
   }
 
   let rawTab: string | null = null;
   let rawCat: string | null = null;
   let rawImg: string | null = null;
+  let rawItem: string | null = null;
+  let rawQuery: string | null = null;
 
   if (cleaned.includes('=') && !cleaned.startsWith('/') && !cleaned.includes('?')) {
     const params = new URLSearchParams(cleaned);
     rawTab = params.get('tab');
     rawCat = params.get('cat') ?? params.get('category');
     rawImg = params.get('img') ?? params.get('image') ?? params.get('file');
+    rawItem = params.get('item');
+    rawQuery = params.get('q');
   } else {
     const [pathPart, queryPart] = cleaned.split('?');
     const normalizedPath = pathPart.replace(/^\/+/, '').toLowerCase();
@@ -72,6 +78,8 @@ export function parseHashState(hash: string, validFiles?: ReadonlySet<string>): 
       const params = new URLSearchParams(queryPart);
       rawCat = params.get('cat') ?? params.get('category');
       rawImg = params.get('img') ?? params.get('image') ?? params.get('file');
+      rawItem = params.get('item');
+      rawQuery = params.get('q');
     }
   }
 
@@ -79,8 +87,10 @@ export function parseHashState(hash: string, validFiles?: ReadonlySet<string>): 
   const cat: 'All' | GalleryCategory = isValidCategory(rawCat) ? rawCat : 'All';
   const img =
     rawImg && (!validFiles || validFiles.has(rawImg)) ? rawImg : null;
+  const item = rawItem && rawItem.trim().length > 0 ? rawItem.trim() : null;
+  const q = rawQuery && rawQuery.trim().length > 0 ? rawQuery.trim() : null;
 
-  return { tab, cat, img };
+  return { tab, cat, img, item, q };
 }
 
 /**
@@ -88,7 +98,10 @@ export function parseHashState(hash: string, validFiles?: ReadonlySet<string>): 
  */
 export function buildHashState(state: ArchiveUrlState): string {
   const params = new URLSearchParams();
-  if (state.tab !== 'overview' || state.cat !== 'All' || state.img) {
+  const item = state.item?.trim() || null;
+  const q = state.q?.trim() || null;
+
+  if (state.tab !== 'overview' || state.cat !== 'All' || state.img || item || q) {
     params.set('tab', state.tab);
   }
   if (state.tab === 'gallery' && state.cat !== 'All') {
@@ -96,6 +109,12 @@ export function buildHashState(state: ArchiveUrlState): string {
   }
   if (state.img) {
     params.set('img', state.img);
+  }
+  if (item) {
+    params.set('item', item);
+  }
+  if (q) {
+    params.set('q', q);
   }
   const serialized = params.toString();
   return serialized ? `#${serialized}` : '';

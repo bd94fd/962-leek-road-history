@@ -1,22 +1,49 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowDown, ArrowUp, ArrowUpDown, Search, X } from 'lucide-react';
 import { SOLD_PRICES_962, TERRACE_SALES } from '../data/pricesData';
 import { SOURCES } from '../data/sources';
+import { prefersReducedMotion } from '../utils/motion';
 import {
   parseAreaSqm,
   parseHouseNumber,
   parsePoundPrice,
   parseSaleTimestamp,
 } from '../utils/priceParsers';
+import { getPriceRecordId } from '../utils/recordIds';
 import { CitationList } from './CitationList';
 
 type SortKey = 'house' | 'area' | 'earliest' | 'latest' | 'latestDate';
 type SortDir = 'asc' | 'desc';
 
-export default function PricesTab() {
-  const [keyword, setKeyword] = useState('');
+interface PricesTabProps {
+  focusedItemId?: string | null;
+  initialQuery?: string | null;
+  onClearFocus?: () => void;
+}
+
+export default function PricesTab({
+  focusedItemId,
+  initialQuery,
+  onClearFocus,
+}: PricesTabProps) {
+  const [keyword, setKeyword] = useState(initialQuery ?? '');
   const [sortKey, setSortKey] = useState<SortKey>('house');
   const [sortDir, setSortDir] = useState<SortDir>('asc');
+  const benchmarkRef = useRef<HTMLElement | null>(null);
+
+  useEffect(() => {
+    if (initialQuery != null) {
+      setKeyword(initialQuery);
+    }
+  }, [initialQuery]);
+
+  const focusedSale = useMemo(
+    () =>
+      focusedItemId
+        ? TERRACE_SALES.find((row) => getPriceRecordId(row.houseNo) === focusedItemId) ?? null
+        : null,
+    [focusedItemId]
+  );
 
   const handleSort = (key: SortKey) => {
     if (sortKey === key) {
@@ -58,6 +85,33 @@ export default function PricesTab() {
     });
   }, [keyword, sortKey, sortDir]);
 
+  const lastHandledFocusRef = useRef<string | null>(null);
+
+  useEffect(() => {
+    if (!focusedItemId) {
+      lastHandledFocusRef.current = null;
+      return;
+    }
+    if (lastHandledFocusRef.current === focusedItemId || !focusedSale) return;
+    const isVisible = filteredAndSorted.some(
+      (row) => getPriceRecordId(row.houseNo) === focusedItemId
+    );
+    if (!isVisible) {
+      setKeyword('');
+      return;
+    }
+    lastHandledFocusRef.current = focusedItemId;
+    if (!benchmarkRef.current) return;
+    const matches = Array.from(
+      benchmarkRef.current.querySelectorAll<HTMLElement>('[data-record-id]')
+    ).filter((node) => node.dataset.recordId === focusedItemId);
+    const target = matches.find((node) => node.offsetParent !== null) ?? matches[0];
+    target?.scrollIntoView?.({
+      behavior: prefersReducedMotion() ? 'auto' : 'smooth',
+      block: 'center',
+    });
+  }, [focusedSale, focusedItemId, filteredAndSorted]);
+
   const ariaSortFor = (key: SortKey): 'ascending' | 'descending' | 'none' => {
     if (sortKey !== key) return 'none';
     return sortDir === 'asc' ? 'ascending' : 'descending';
@@ -95,7 +149,7 @@ export default function PricesTab() {
         </div>
       </section>
 
-      <section className="bg-white rounded-xl border border-[#DFD8CC] p-6 space-y-4">
+      <section ref={benchmarkRef} className="bg-white rounded-xl border border-[#DFD8CC] p-6 space-y-4">
         <div>
           <h2 className="text-xl font-bold mb-1">Full Terrace Sold-Price Benchmark (ST1 6AT, 115 Sales)</h2>
           <p className="prose-measure text-[#57524C]">
@@ -178,6 +232,26 @@ export default function PricesTab() {
           </div>
         </div>
 
+        {focusedSale && (
+          <div
+            role="status"
+            className="print-hidden flex flex-wrap items-center justify-between gap-2 px-3.5 py-2 rounded-lg bg-[#9E3B2E]/10 border border-[#9E3B2E]/35 text-xs text-[#1E1C1A]"
+          >
+            <span>
+              Showing search match: <strong>No. {focusedSale.houseNo} Leek Road</strong> ({focusedSale.latest})
+            </span>
+            {onClearFocus && (
+              <button
+                type="button"
+                onClick={onClearFocus}
+                className="font-semibold text-[#9E3B2E] hover:underline cursor-pointer"
+              >
+                Dismiss highlight
+              </button>
+            )}
+          </div>
+        )}
+
         {filteredAndSorted.length === 0 ? (
           <div className="rounded-lg bg-[#F7F4EE] border border-[#8C8377] p-6 text-center space-y-3">
             <p className="text-base text-[#57524C]">
@@ -247,10 +321,20 @@ export default function PricesTab() {
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-[#DFD8CC]">
-                  {filteredAndSorted.map((row) => (
+                  {filteredAndSorted.map((row) => {
+                    const recordId = getPriceRecordId(row.houseNo);
+                    const isFocused = focusedItemId === recordId;
+                    return (
                     <tr
                       key={row.houseNo}
-                      className={row.isTarget ? 'bg-[#9E3B2E]/10 font-semibold' : 'hover:bg-[#F7F4EE]'}
+                      data-record-id={recordId}
+                      className={`scroll-target-record transition-colors ${
+                        isFocused
+                          ? 'bg-[#9E3B2E]/15 ring-2 ring-inset ring-[#9E3B2E] font-semibold'
+                          : row.isTarget
+                            ? 'bg-[#9E3B2E]/10 font-semibold'
+                            : 'hover:bg-[#F7F4EE]'
+                      }`}
                     >
                       <th scope="row" className="py-2.5 px-3 font-mono-ref tabular-nums font-semibold">
                         {row.houseNo}
@@ -274,20 +358,27 @@ export default function PricesTab() {
                         <CitationList sourceIds={row.sourceIds} sources={SOURCES} compact />
                       </td>
                     </tr>
-                  ))}
+                    );
+                  })}
                 </tbody>
               </table>
             </div>
 
             {/* Mobile Stacked Cards (< 768px) */}
             <div className="md:hidden space-y-3" aria-label="Sold price comparables cards">
-              {filteredAndSorted.map((row) => (
+              {filteredAndSorted.map((row) => {
+                const recordId = getPriceRecordId(row.houseNo);
+                const isFocused = focusedItemId === recordId;
+                return (
                 <article
                   key={row.houseNo}
-                  className={`rounded-xl border p-4 space-y-2.5 ${
-                    row.isTarget
-                      ? 'bg-[#9E3B2E]/10 border-[#9E3B2E] border-l-4'
-                      : 'bg-[#F7F4EE] border-[#8C8377]'
+                  data-record-id={recordId}
+                  className={`scroll-target-record rounded-xl border p-4 space-y-2.5 transition-colors ${
+                    isFocused
+                      ? 'bg-[#9E3B2E]/15 border-[#9E3B2E] ring-2 ring-[#9E3B2E]'
+                      : row.isTarget
+                        ? 'bg-[#9E3B2E]/10 border-[#9E3B2E] border-l-4'
+                        : 'bg-[#F7F4EE] border-[#8C8377]'
                   }`}
                 >
                   <div className="flex items-center justify-between gap-2">
@@ -330,7 +421,8 @@ export default function PricesTab() {
                   <p className="text-sm text-[#57524C] leading-relaxed">{row.notes}</p>
                   <CitationList sourceIds={row.sourceIds} sources={SOURCES} compact />
                 </article>
-              ))}
+                );
+              })}
             </div>
           </>
         )}
