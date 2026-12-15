@@ -1,11 +1,11 @@
 # 962 Leek Road (formerly Trent Terrace), Stoke-on-Trent, ST1 6AT — House History Archive
 
-An interactive house-history web application, 46-image archival gallery, and complete 16-section research dossier tracing **962 Leek Road** (formerly **Trent Terrace**, Bucknall / Hanley, Stoke-on-Trent, `ST1 6AT`) from Domesday (`1066`) to `2026`.
+An interactive house-history web application, 53-image archival gallery, and complete 15-section research dossier tracing **962 Leek Road** (formerly **Trent Terrace**, Bucknall / Hanley, Stoke-on-Trent, `ST1 6AT`) from Domesday (`1066`) to `2026`.
 
 ## What's Inside
-- **`src/`** — React 19 + TypeScript + Vite + Tailwind CSS v4 interactive archive web app (Timeline 1066–2026, Terrace 21+20 Block Visualiser, WWI & Civic Resident Biographies, 31-Year HM Land Registry Sold-Price Tracker, 46-Image Lightbox Gallery, Archival Videos, and Interactive Archive Checklist)
-- **`public/images/`** — All **46 verified historic photographs, Ordnance Survey maps, aerials, floorplans, geology/mining layers, and archive screenshots**
-- **`docs/962_leek_road_dossier.md`** — Complete 16-section Deep Historical Edition dossier
+- **`src/`** — React 19 + TypeScript + Vite + Tailwind CSS v4 interactive archive web app (Timeline 1066–2026, Terrace 21+20 Block Visualiser, WWI & Civic Resident Biographies, 31-Year HM Land Registry Sold-Price Tracker, 53-Image Lightbox Gallery with Structured Provenance, Archival Videos, and Interactive Archive Checklist)
+- **`public/images/`** — All **53 verified historic photographs, Ordnance Survey maps, aerials, floorplans, geology/mining layers, and archive screenshots**
+- **`docs/962_leek_road_dossier.md`** — Complete Deep Historical Edition dossier
 - **`DESIGN.md`** — Native **Google Stitch** design-system specification
 
 ## Connecting to Google Stitch & Stitch Loop

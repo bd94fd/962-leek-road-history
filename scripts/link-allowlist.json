@@ -55,6 +55,18 @@
     {
       "domain": "groundstability.com",
       "reason": "Coal Authority / Mining Remediation Authority DHRA layer requires login"
+    },
+    {
+      "domain": "findmypast.co.uk",
+      "reason": "Paywalled / bot-blocked genealogy portal"
+    },
+    {
+      "domain": "discovery.nationalarchives.gov.uk",
+      "reason": "TNA Discovery intermittently rate-limits automated CI link checks"
+    },
+    {
+      "domain": "british-history.ac.uk",
+      "reason": "British History Online intermittently blocks automated HEAD/GET bots"
     }
   ]
 }

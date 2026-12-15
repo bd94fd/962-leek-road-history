@@ -1,3 +1,4 @@
+import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -12,18 +13,44 @@ const APP_PATH = path.join(ROOT, 'src', 'App.tsx');
 const DOSSIER_PATH = path.join(ROOT, 'docs', '962_leek_road_dossier.md');
 
 const ALLOWED_EXTENSIONS = new Set(['.png', '.jpg']);
+const VALID_CATEGORIES = new Set([
+  'Architecture & 962',
+  'Historic Photographs',
+  'Maps & Aerials',
+  'Archive Records',
+  'Geology & Mining',
+]);
+const REQUIRED_PROVENANCE_FIELDS = ['caption', 'category', 'source', 'date', 'license'];
+
 const errors = [];
 
 function addError(message) {
   errors.push(message);
 }
 
-// 1. Validate public/images/ directory
+function validateOptionalHttpsUrl(value, fieldName, context) {
+  if (value === undefined) return;
+  if (typeof value !== 'string' || !value.trim()) {
+    addError(`${context}: "${fieldName}" must be a non-empty string if provided`);
+    return;
+  }
+  try {
+    const parsed = new URL(value.trim());
+    if (parsed.protocol !== 'https:') {
+      addError(`${context}: "${fieldName}" must use https: (got "${parsed.protocol}")`);
+    }
+  } catch {
+    addError(`${context}: "${fieldName}" is not a valid URL ("${value}")`);
+  }
+}
+
+// 1. Validate public/images/ directory + duplicate SHA-256 detection
 if (!fs.existsSync(PUBLIC_IMAGES_DIR)) {
   addError(`Missing directory: ${path.relative(ROOT, PUBLIC_IMAGES_DIR)}`);
 }
 
 const diskFiles = new Set();
+const sha256Map = new Map();
 if (fs.existsSync(PUBLIC_IMAGES_DIR)) {
   const entries = fs.readdirSync(PUBLIC_IMAGES_DIR, { withFileTypes: true });
   for (const entry of entries) {
@@ -36,16 +63,27 @@ if (fs.existsSync(PUBLIC_IMAGES_DIR)) {
     if (!ALLOWED_EXTENSIONS.has(ext)) {
       addError(`Disallowed image extension (${ext || 'none'}) in ${relPath}; allowed: .png, .jpg`);
     }
-    const stat = fs.statSync(path.join(PUBLIC_IMAGES_DIR, entry.name));
+    const fullPath = path.join(PUBLIC_IMAGES_DIR, entry.name);
+    const stat = fs.statSync(fullPath);
     if (stat.size === 0) {
       addError(`Empty image file (0 bytes): ${relPath}`);
+    } else {
+      const hash = crypto.createHash('sha256').update(fs.readFileSync(fullPath)).digest('hex');
+      if (sha256Map.has(hash)) {
+        addError(
+          `Duplicate image binary (SHA-256 ${hash.slice(0, 12)}): "${entry.name}" duplicates "${sha256Map.get(hash)}"`
+        );
+      } else {
+        sha256Map.set(hash, entry.name);
+      }
     }
     diskFiles.add(entry.name);
   }
 }
 
-// 2. Validate src/data/imageManifest.json
+// 2. Validate src/data/imageManifest.json + structured provenance
 const manifestFiles = new Set();
+const seenArchiveRefs = new Map();
 let manifestEntries = [];
 try {
   const raw = fs.readFileSync(MANIFEST_PATH, 'utf8');
@@ -60,28 +98,51 @@ try {
 }
 
 manifestEntries.forEach((entry, index) => {
+  const ctx = `src/data/imageManifest.json[${index}]`;
   if (!entry || typeof entry !== 'object') {
-    addError(`src/data/imageManifest.json[${index}]: entry must be an object`);
+    addError(`${ctx}: entry must be an object`);
     return;
   }
   const file = typeof entry.file === 'string' ? entry.file.trim() : '';
-  const caption = typeof entry.caption === 'string' ? entry.caption.trim() : '';
 
   if (!file) {
-    addError(`src/data/imageManifest.json[${index}]: missing or empty "file"`);
+    addError(`${ctx}: missing or empty "file"`);
   } else {
     if (manifestFiles.has(file)) {
-      addError(`src/data/imageManifest.json[${index}]: duplicate file entry "${file}"`);
+      addError(`${ctx}: duplicate file entry "${file}"`);
     }
     manifestFiles.add(file);
     if (!diskFiles.has(file)) {
-      addError(`src/data/imageManifest.json[${index}]: file "${file}" not found in public/images/`);
+      addError(`${ctx}: file "${file}" not found in public/images/`);
     }
   }
 
-  if (!caption) {
-    addError(`src/data/imageManifest.json[${index}]: missing or empty "caption" for "${file || '(unknown)'}"`);
+  for (const field of REQUIRED_PROVENANCE_FIELDS) {
+    const val = typeof entry[field] === 'string' ? entry[field].trim() : '';
+    if (!val) {
+      addError(`${ctx} (${file || 'unknown'}): missing or empty required provenance field "${field}"`);
+    }
   }
+
+  if (typeof entry.category === 'string' && entry.category.trim() && !VALID_CATEGORIES.has(entry.category.trim())) {
+    addError(`${ctx} (${file || 'unknown'}): invalid category "${entry.category}"`);
+  }
+
+  if (entry.archiveRef !== undefined) {
+    const ref = typeof entry.archiveRef === 'string' ? entry.archiveRef.trim() : '';
+    if (!ref) {
+      addError(`${ctx} (${file || 'unknown'}): "archiveRef" must be non-empty when present`);
+    } else if (seenArchiveRefs.has(ref)) {
+      addError(
+        `${ctx} (${file || 'unknown'}): duplicate archiveRef "${ref}" (already used by "${seenArchiveRefs.get(ref)}")`
+      );
+    } else {
+      seenArchiveRefs.set(ref, file);
+    }
+  }
+
+  validateOptionalHttpsUrl(entry.sourceUrl, 'sourceUrl', `${ctx} (${file || 'unknown'})`);
+  validateOptionalHttpsUrl(entry.licenseUrl, 'licenseUrl', `${ctx} (${file || 'unknown'})`);
 });
 
 // Check for orphaned files on disk not in manifest
@@ -142,9 +203,7 @@ if (!fs.existsSync(APP_PATH)) {
 } else {
   const appContent = fs.readFileSync(APP_PATH, 'utf8');
   const lines = appContent.split(/\r?\n/);
-  // Match static "/images/<file>" paths (excluding template literals with ${...})
   const staticImgPathRegex = /['"`]\/images\/([^'"`${}]+)['"`]/g;
-  // Match object literal file: '<file>.(png|jpg)'
   const filePropRegex = /\bfile\s*:\s*['"]([^'"]+\.(?:png|jpg))['"]/gi;
 
   lines.forEach((line, idx) => {
@@ -186,5 +245,5 @@ if (errors.length > 0) {
 }
 
 console.log(
-  `Asset verification passed: ${diskFiles.size} images verified across public/images/, src/data/imageManifest.json, docs/962_leek_road_dossier.md, and src/App.tsx (${appReferencedFiles.size} static app reference(s)).`
+  `Asset verification passed: ${diskFiles.size} unique images (0 SHA-256 duplicates, ${seenArchiveRefs.size} unique archiveRefs) verified across public/images/, src/data/imageManifest.json, docs/962_leek_road_dossier.md, and src/App.tsx (${appReferencedFiles.size} static app reference(s)).`
 );

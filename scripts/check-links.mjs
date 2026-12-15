@@ -8,6 +8,8 @@ const ROOT = path.resolve(__dirname, '..');
 
 const DOSSIER_PATH = path.join(ROOT, 'docs', '962_leek_road_dossier.md');
 const HISTORY_DATA_PATH = path.join(ROOT, 'src', 'data', 'historyData.ts');
+const SOURCES_PATH = path.join(ROOT, 'src', 'data', 'sources.ts');
+const MANIFEST_PATH = path.join(ROOT, 'src', 'data', 'imageManifest.json');
 const APP_PATH = path.join(ROOT, 'src', 'App.tsx');
 const INDEX_HTML_PATH = path.join(ROOT, 'index.html');
 const ALLOWLIST_PATH = path.join(ROOT, 'scripts', 'link-allowlist.json');
@@ -15,6 +17,7 @@ const ALLOWLIST_PATH = path.join(ROOT, 'scripts', 'link-allowlist.json');
 const LIVE_MODE = process.argv.includes('--live');
 const CONCURRENCY = 6;
 const REQUEST_TIMEOUT_MS = 10_000;
+const DISALLOWED_DOMAINS = ['wikipedia.org', 'geni.com'];
 
 const errors = [];
 const externalLinks = [];
@@ -48,7 +51,14 @@ function validateExternalUrl(rawUrl, location) {
     addError(`${location}: invalid hostname in URL "${trimmed}"`);
     return;
   }
-  externalLinks.push({ url: trimmed, hostname: parsed.hostname.toLowerCase(), location });
+  const hostname = parsed.hostname.toLowerCase();
+  for (const blocked of DISALLOWED_DOMAINS) {
+    if (hostname === blocked || hostname.endsWith(`.${blocked}`)) {
+      addError(`${location}: disallowed secondary source domain "${blocked}" in URL "${trimmed}"`);
+      return;
+    }
+  }
+  externalLinks.push({ url: trimmed, hostname, location });
 }
 
 // 1. Parse docs/962_leek_road_dossier.md
@@ -78,17 +88,14 @@ if (!fs.existsSync(DOSSIER_PATH)) {
         continue;
       }
 
-      // Skip anchor or relative links
       if (dest.startsWith('#') || dest.startsWith('./') || dest.startsWith('../') || dest.startsWith('/')) {
         continue;
       }
 
-      // Any markdown link destination that isn't relative/anchor must be a valid https URL
       dossierUrlCount += 1;
       validateExternalUrl(dest, loc);
     }
 
-    // Also catch bare http:// or https:// URLs outside markdown links on the line
     const withoutMdLinks = line.replace(/!?\[[^\]]*\]\([^)]*\)/g, '');
     const bareUrlRegex = /\bhttps?:\/\/[^\s)>"'`]+/gi;
     while ((match = bareUrlRegex.exec(withoutMdLinks)) !== null) {
@@ -106,7 +113,6 @@ if (!fs.existsSync(HISTORY_DATA_PATH)) {
 } else {
   const content = fs.readFileSync(HISTORY_DATA_PATH, 'utf8');
 
-  // Extract VIDEOS block
   const videosMatch = content.match(/export const VIDEOS:\s*VideoLink\[\]\s*=\s*\[([\s\S]*?)\];/);
   if (!videosMatch) {
     addError('src/data/historyData.ts: could not locate VIDEOS array');
@@ -123,7 +129,6 @@ if (!fs.existsSync(HISTORY_DATA_PATH)) {
     }
   }
 
-  // Extract CHECKLIST block and ensure every reference string is non-empty
   const checklistMatch = content.match(/export const CHECKLIST:\s*ChecklistItem\[\]\s*=\s*\[([\s\S]*?)\];/);
   if (!checklistMatch) {
     addError('src/data/historyData.ts: could not locate CHECKLIST array');
@@ -144,7 +149,48 @@ if (!fs.existsSync(HISTORY_DATA_PATH)) {
   }
 }
 
-// 3. Parse src/App.tsx for external links
+// 3. Parse src/data/sources.ts for external URLs
+let sourceUrlCount = 0;
+if (!fs.existsSync(SOURCES_PATH)) {
+  addError('Missing src/data/sources.ts');
+} else {
+  const content = fs.readFileSync(SOURCES_PATH, 'utf8');
+  const lines = content.split(/\r?\n/);
+  const urlPropRegex = /\burl\s*:\s*['"`]([^'"`]*)['"`]/g;
+  lines.forEach((line, idx) => {
+    let match;
+    while ((match = urlPropRegex.exec(line)) !== null) {
+      sourceUrlCount += 1;
+      validateExternalUrl(match[1], `src/data/sources.ts:${idx + 1}`);
+    }
+  });
+}
+
+// 4. Parse src/data/imageManifest.json for sourceUrl and licenseUrl
+let manifestUrlCount = 0;
+if (!fs.existsSync(MANIFEST_PATH)) {
+  addError('Missing src/data/imageManifest.json');
+} else {
+  try {
+    const manifest = JSON.parse(fs.readFileSync(MANIFEST_PATH, 'utf8'));
+    if (Array.isArray(manifest)) {
+      manifest.forEach((entry, idx) => {
+        if (entry?.sourceUrl) {
+          manifestUrlCount += 1;
+          validateExternalUrl(entry.sourceUrl, `src/data/imageManifest.json[${idx}].sourceUrl`);
+        }
+        if (entry?.licenseUrl) {
+          manifestUrlCount += 1;
+          validateExternalUrl(entry.licenseUrl, `src/data/imageManifest.json[${idx}].licenseUrl`);
+        }
+      });
+    }
+  } catch (err) {
+    addError(`Failed to parse src/data/imageManifest.json: ${err.message}`);
+  }
+}
+
+// 5. Parse src/App.tsx for external links
 if (!fs.existsSync(APP_PATH)) {
   addError('Missing src/App.tsx');
 } else {
@@ -159,7 +205,7 @@ if (!fs.existsSync(APP_PATH)) {
   });
 }
 
-// 4. Parse index.html for external <link href="...">
+// 6. Parse index.html for external <link href="...">
 let indexHtmlUrlCount = 0;
 if (!fs.existsSync(INDEX_HTML_PATH)) {
   addError('Missing index.html');
@@ -188,7 +234,7 @@ if (errors.length > 0) {
 }
 
 console.log(
-  `Offline link check passed: ${dossierUrlCount} dossier URL(s), ${videoUrlCount} VIDEOS URL(s), ${indexHtmlUrlCount} index.html URL(s), and ${checklistRefCount} CHECKLIST reference(s) verified.`
+  `Offline link check passed: ${dossierUrlCount} dossier URL(s), ${sourceUrlCount} sources.ts URL(s), ${manifestUrlCount} manifest URL(s), ${videoUrlCount} VIDEOS URL(s), ${indexHtmlUrlCount} index.html URL(s), and ${checklistRefCount} CHECKLIST reference(s) verified.`
 );
 
 if (!LIVE_MODE) {
@@ -253,7 +299,6 @@ async function probeUrl(url) {
       return { ok: true, status: headRes.status };
     }
     if (![403, 405, 501].includes(headRes.status)) {
-      // Fallback to GET for servers that reject HEAD with other 4xx/5xx
       const getRes = await fetch(url, {
         method: 'GET',
         redirect: 'follow',
