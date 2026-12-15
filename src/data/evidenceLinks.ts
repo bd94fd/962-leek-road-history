@@ -19,6 +19,7 @@ export function resolveEvidenceItems(files: readonly string[]): GalleryItem[] {
  */
 export const OVERVIEW_EVIDENCE: Record<string, readonly string[]> = {
   audit_numbering: [
+    'ia_1913_john_bull_16_trent_terrace.png',
     'ia_1914_john_bull_41_trent_terrace.png',
     'ia_1925_ceramic_society_38_trent_terrace.png',
     'michelin_1938_mayor_timmis.png',
@@ -61,8 +62,12 @@ export const TIMELINE_EVIDENCE: Record<string, readonly string[]> = {
     'os_plan_964_962.png',
   ],
   '1910–1915::Lloyd George "Domesday" Valuation Survey': ['tna_ir132_6_bucknall.png'],
-  '1914–1918::First World War — Two Confirmed Fallen from Trent Terrace': [
+  '1913–1918::Earliest Hanley Attestation & Two Confirmed WWI Fallen': [
+    'ia_1913_john_bull_16_trent_terrace.png',
     'ia_1914_john_bull_41_trent_terrace.png',
+  ],
+  '1930–1931::Stoke-on-Trent Town Council Repairs Tender for Trent Terrace, Bucknall': [
+    'ia_1930_builder_trent_terrace_repairs.png',
   ],
   '1937–1938::Resident G. J. Timmis Serves as Lord Mayor of Stoke-on-Trent': [
     'michelin_1938_mayor_timmis.png',
@@ -70,7 +75,7 @@ export const TIMELINE_EVIDENCE: Record<string, readonly string[]> = {
   '23 Aug 1942::WWII Bomb Damage Behind Heath House Lane': [
     'pasttrack_1942_bomb_damage_heath_house_lane.png',
   ],
-  'Early 1950s::Renumbering into Leek Road (938–1018)': [
+  'Early 1950s (by Nov 1953)::Renumbering into Leek Road (938–1018)': [
     'commons_1947_os_one_inch_sheet_110.jpg',
     'sabre_1951_os25k_leek_road.png',
     'potteries_1950s_aerial_goodwin.png',
@@ -93,6 +98,7 @@ export const TIMELINE_EVIDENCE: Record<string, readonly string[]> = {
  * Verified archival plate links for Residents, keyed by `oldNo`.
  */
 export const RESIDENT_EVIDENCE: Record<string, readonly string[]> = {
+  'No. 16': ['ia_1913_john_bull_16_trent_terrace.png'],
   'No. 38': ['ia_1925_ceramic_society_38_trent_terrace.png'],
   'No. 41': ['ia_1914_john_bull_41_trent_terrace.png'],
   'No. 61': ['michelin_1938_mayor_timmis.png'],

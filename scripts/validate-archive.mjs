@@ -202,9 +202,9 @@ if (!fs.existsSync(ARCHIVAL_RECORDS_PATH)) {
         r.evidenceConfidence === 'verified'
     );
     const residentNumbers = verifiedResidents.map((r) => Number(r.historicAddress?.numericOrder));
-    if (residentNumbers.length !== 7 || !residentNumbers.includes(81)) {
+    if (residentNumbers.length !== 8 || !residentNumbers.includes(16) || !residentNumbers.includes(81)) {
       addError(
-        `src/data/archivalRecords.json: expected 7 verified resident_attestation records including No. 81, got [${residentNumbers.join(', ')}]`
+        `src/data/archivalRecords.json: expected 8 verified resident_attestation records including Nos. 16 and 81, got [${residentNumbers.join(', ')}]`
       );
     }
     for (const r of verifiedResidents) {
@@ -275,8 +275,10 @@ try {
   const sharedUrlPairs = [
     ['tna_ir132_6_bucknall.png', 'tna_ir132_plan'],
     ['potteries_1898_map_finney_gardens.png', 'thepotteries_hanley_bucknall'],
+    ['ia_1913_john_bull_16_trent_terrace.png', 'ia_john_bull_1913'],
     ['ia_1914_john_bull_41_trent_terrace.png', 'ia_john_bull_1914'],
     ['ia_1925_ceramic_society_38_trent_terrace.png', 'ia_ceramic_soc_v24'],
+    ['ia_1930_builder_trent_terrace_repairs.png', 'ia_builder_1930_trent_terrace'],
     ['pasttrack_1942_bomb_damage_heath_house_lane.png', 'pasttrack_21244'],
     ['pasttrack_1963_bucknall_station_35675.png', 'pasttrack_35675'],
     ['bgs_geology_st1_6at.png', 'bgs_geology'],

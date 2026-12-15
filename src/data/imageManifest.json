@@ -867,5 +867,52 @@
     "license": "CC BY-SA 2.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Course_of_disused_railway_near_Bucknall,_Stoke-on-Trent_-_geograph.org.uk_-_2483684.jpg"
+  },
+  {
+    "file": "ia_1913_john_bull_16_trent_terrace.png",
+    "caption": "John Bull, 19 Jul 1913 (p. 107) — W. Callear, 16, Trent-terr., Hanley (earliest exact-date Hanley attestation)",
+    "alt": "Cropped newsprint column from the 19 July 1913 issue of John Bull under Selection from List of 4,000 Special Prizes printing Callear, W., 16, Trent-terr., Hanley",
+    "category": "Archive Records",
+    "source": "Internet Archive (British Newspaper Archive scan)",
+    "archiveRef": "John Bull Vol. 15 #372 p. 107",
+    "date": "19 July 1913",
+    "license": "Public domain / Internet Archive",
+    "sourceUrl": "https://archive.org/details/john-bull/1910-1919/1913/John%20Bull%20%230372v015%20%281913-07-19%29%20%28BNA%29/page/n35/mode/1up?q=%22Trent-terr%22"
+  },
+  {
+    "file": "ia_1930_builder_trent_terrace_repairs.png",
+    "caption": "The Builder, 26 Dec 1930 (p. 1100) — Stoke-on-Trent Town Council repairs tender for houses at Trent-terr., Bucknall",
+    "alt": "Cropped tender notice column from the 26 December 1930 issue of The Builder listing January 14 Stoke-on-Trent repairs to houses at Trent-terr., Bucknall, for Town Council by E. B. Sharpley, Town Clerk",
+    "category": "Archive Records",
+    "source": "Internet Archive (The Builder)",
+    "archiveRef": "The Builder Vol. 139 #4586 p. 1100",
+    "date": "26 December 1930",
+    "license": "Public domain / Internet Archive",
+    "sourceUrl": "https://archive.org/details/sim_building-uk_1930-12-26_139_4586/page/1100/mode/1up"
+  },
+  {
+    "file": "pasttrack_1964_holdcroft_road_38887.jpg",
+    "caption": "October 1964 Bert Bentley view along Holdcroft Road, Bucknall, immediately west of the Leek Road / Trent Terrace corridor (Past Track 38887)",
+    "alt": "Monochrome October 1964 street photograph by Bert Bentley looking along Holdcroft Road in Bucknall lined with interwar brick houses, front hedges, streetlights and parked vehicle",
+    "category": "Historic Photographs",
+    "source": "Stoke-on-Trent City Archives / Staffordshire Past Track",
+    "archiveRef": "Past Track 38887",
+    "date": "October 1964",
+    "creator": "Bert Bentley",
+    "license": "Private archive copy (attributed to Stoke-on-Trent City Archives)",
+    "sourceUrl": "https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=38887"
+  },
+  {
+    "file": "commons_2014_leek_road_a5009_abbey_hulton_4074856.jpg",
+    "caption": "Leek Road (A5009) at Abbey Hulton looking along the modern corridor immediately north of Trent Terrace (Geograph 4074856)",
+    "alt": "Colour street-level photograph looking along the tree-lined A5009 Leek Road corridor in Abbey Hulton with flanking red-brick houses and residential verges",
+    "category": "Historic Photographs",
+    "source": "Wikimedia Commons / Geograph",
+    "archiveRef": "Geograph 4074856",
+    "date": "2014-07-16",
+    "creator": "Steve Fareham",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Leek_Road_A5009_Abbey_Hulton_-_geograph.org.uk_-_4074856.jpg"
   }
 ]

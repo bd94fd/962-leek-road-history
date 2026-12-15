@@ -3,7 +3,7 @@ import heroVariant from './heroVariant.json';
 import { RESIDENTS } from './residentsData';
 import type { AuditCorrection, GalleryItem, ImageVariant, KeyFact, VideoLink } from './types';
 
-export const GALLERY_COUNT = 72;
+export const GALLERY_COUNT = 76;
 
 export const RESIDENT_SUMMARY = deriveResidentSummary(RESIDENTS);
 
@@ -28,8 +28,8 @@ export const AUDIT_CORRECTIONS: AuditCorrection[] = [
     premise: '900s even numbering was active in the 1930s (1939 Register under 962 Leek Road)',
     verdict: 'Disproven',
     reality:
-      'Stoke-on-Trent street-renaming tables prove Trent Terrace, Abbey Terrace, Abbey Road and Winton Terrace were absorbed into Leek Road and renumbered (R) in the early 1950s. Seven confirmed 1911–1946 residents carried low mixed odd/even numbers spanning Nos. 24–81.',
-    sourceIds: ['thepotteries_renaming', 'london_gazette_1923_dutton', 'stoke_archives_renumbering'],
+      'Stoke-on-Trent street-renaming tables prove Trent Terrace, Abbey Terrace, Abbey Road and Winton Terrace were absorbed into Leek Road and renumbered (R) in the early 1950s. Eight confirmed 1911–1946 residents carried low mixed odd/even numbers spanning Nos. 16–81.',
+    sourceIds: ['thepotteries_renaming', 'ia_john_bull_1913', 'london_gazette_1923_dutton', 'stoke_archives_renumbering'],
   },
   {
     premise: 'OS 25-inch Staffordshire Sheet XVIII.2',

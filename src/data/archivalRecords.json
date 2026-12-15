@@ -174,7 +174,7 @@
         "1921 Census (TNA RG 15)",
         "1939 Register (TNA RG 101)"
       ],
-      "detail": "Locate anchor households No. 24 (Leese), No. 38 (Cooper), No. 41 (Brereton), No. 57 (Matthews — verify RG 14 piece), No. 61 (Timmis), No. 77 (Proctor/Procter) and No. 81 (Dutton) in enumerator order, then count to the 13th bay from the River Trent bridge (12th house north of 940).",
+      "detail": "Locate anchor households No. 16 (Callear), No. 24 (Leese), No. 38 (Cooper), No. 41 (Brereton), No. 57 (Matthews — verify RG 14 piece), No. 61 (Timmis), No. 77 (Proctor/Procter) and No. 81 (Dutton) in enumerator order, then count to the 13th bay from the River Trent bridge (12th house north of 940).",
       "transcriptionStatus": "pending",
       "evidenceConfidence": "unconfirmed",
       "sourceCitation": "The National Archives 1911 Census (RG 14), 1921 Census (RG 15), and 1939 Register (RG 101) for Trent Terrace, Bucknall / Hanley.",
@@ -240,13 +240,41 @@
   ],
   "transcriptions": [
     {
+      "id": "res-no16-callear-1913",
+      "recordType": "resident_attestation",
+      "repositoryCode": "IA",
+      "archiveReference": "John Bull #372, Vol. 15 (19 Jul 1913), p. 107 (leaf n35)",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "John Bull, Vol. 15, Issue #372 (19 July 1913), p. 107 (leaf n35), under 'RESULT OF 39TH BULLETS COMPETITION — Selection from List of 4,000 Special Prizes', Internet Archive (BNA scan).",
+      "sourceUrl": "https://archive.org/details/john-bull/1910-1919/1913/John%20Bull%20%230372v015%20%281913-07-19%29%20%28BNA%29/page/n35/mode/1up?q=%22Trent-terr%22",
+      "sourceIds": ["ia_john_bull_1913"],
+      "historicAddress": {
+        "pre1950sNumber": "No. 16",
+        "numericOrder": 16,
+        "addressAsRecorded": "16, Trent-terr., Hanley",
+        "parish": "Hanley"
+      },
+      "resident": {
+        "name": "W. Callear",
+        "surnameVariants": ["Callear"],
+        "attestedDateDisplay": "19 Jul 1913",
+        "earliestAttested": "1913-07-19",
+        "latestAttested": "1913-07-19",
+        "tradeOrRole": "Resident at 16 Trent Terrace, Hanley (39th Bullets Competition winner)",
+        "biography": "Named in John Bull (Vol. 15, #372, 19 July 1913, p. 107) under 'RESULT OF 39TH BULLETS COMPETITION — Selection from List of 4,000 Special Prizes' at 16, Trent-terr., Hanley. Provides the earliest exact-date Hanley postal attestation for Trent Terrace (16 months before Sam Brereton's 7 Nov 1914 entry) and lowers the attested pre-1950s numbering floor from No. 24 to No. 16.",
+        "highlight": "Lowest Pre-1950s No. (16) · Earliest Exact Date"
+      },
+      "transcriptionText": "Callear, W., 16, Trent-terr., Hanley."
+    },
+    {
       "id": "res-no24-leese-1918",
       "recordType": "resident_attestation",
       "repositoryCode": "CWGC",
-      "archiveReference": "CWGC Casualty 782781 (Arras Memorial, Bay 7–8)",
+      "archiveReference": "CWGC Casualty 782781 (Arras Memorial, Bay 7–8); Staffs BMD SRO/48/092, HAN/135/071, SR/004/047",
       "transcriptionStatus": "verified",
       "evidenceConfidence": "verified",
-      "sourceCitation": "Commonwealth War Graves Commission Casualty Details 782781 (Private Francis James Leese, d. 21 March 1918); Staffordshire BMD.",
+      "sourceCitation": "Commonwealth War Graves Commission Casualty Details 782781 (Private Francis James Leese, d. 21 March 1918); Staffordshire BMD (SRO/48/092 marriage 1907; HAN/135/071 Dorothea 1908; SR/004/047 Edward 1914).",
       "sourceUrl": "https://www.cwgc.org/find-records/find-war-dead/casualty-details/782781/francis-james-leese/",
       "sourceIds": ["cwgc_leese", "staffs_bmd"],
       "historicAddress": {
@@ -256,13 +284,13 @@
         "parish": "Hanley"
       },
       "resident": {
-        "name": "Private Francis James Leese & Louisa Emma Leese",
+        "name": "Private Francis James Leese & Louisa Emma Leese (née Bentley)",
         "surnameVariants": ["Leese"],
-        "attestedDateDisplay": "Attested 1918 (CWGC)",
+        "attestedDateDisplay": "Attested 1918 (CWGC) · m. 1907",
         "earliestAttested": "1918-03-21",
         "latestAttested": "1918 (post-war CWGC register)",
         "tradeOrRole": "2nd/5th Bn North Staffordshire Regiment (WWI Fallen)",
-        "biography": "Son of Thomas and Frances Leese; husband of Louisa Emma Leese of 24 Trent Terrace, Abbey Road, Hanley. Killed in action on 21 March 1918 (opening day of Operation Michael), aged 33. Commemorated on the Arras Memorial, Bay 7–8. CWGC records Louisa Emma Leese as resident at No. 24 after the war.",
+        "biography": "Son of Thomas and Frances Leese; married Louisa Emma Bentley in 1907 (Stoke civil marriage, SRO/48/092), with children Dorothea Leese (b. 1908, Hanley, HAN/135/071) and Edward Leese (b. 1914, Stoke Rural/Bucknall sub-district, SR/004/047). Killed in action on 21 March 1918 (opening day of Operation Michael), aged 33, and commemorated on the Arras Memorial, Bay 7–8. CWGC records Louisa Emma Leese as resident at 24 Trent Terrace, Abbey Road, Hanley after the war.",
         "highlight": "WWI Fallen (21 Mar 1918)"
       },
       "transcriptionText": "LEESE, Private, FRANCIS JAMES, 2nd/5th Bn., North Staffordshire Regiment. 21st March 1918. Age 33. Son of Thomas and Frances Leese; husband of Louisa Emma Leese, of 24, Trent Terrace, Abbey Road, Hanley."
@@ -271,10 +299,10 @@
       "id": "res-no38-cooper-1921-1925",
       "recordType": "resident_attestation",
       "repositoryCode": "IA",
-      "archiveReference": "Transactions of the Ceramic Society Vols. 21–24 (1921–1925, incl. Vol. 24 p. xii)",
+      "archiveReference": "Transactions of the Ceramic Society Vols. 21–24 (1921–1925, incl. Vol. 24 p. xii; absent Vols. 17, 19, 20)",
       "transcriptionStatus": "verified",
       "evidenceConfidence": "verified",
-      "sourceCitation": "Transactions of the Ceramic Society Vols. 21 (1921–22), 22 (1922–23), 23 (1923–24), and 24 (1925, p. xii), Internet Archive.",
+      "sourceCitation": "Transactions of the Ceramic Society Vols. 21 (1921–22), 22 (1922–23), 23 (1923–24), and 24 (1925, p. xii), Internet Archive; confirmed absent from Vols. 17, 19, and 20.",
       "sourceUrl": "https://archive.org/details/transactionsofce24stok/page/n17/mode/1up?q=%22Trent+Terrace%22",
       "sourceIds": [
         "ia_ceramic_soc_v21",
@@ -294,8 +322,8 @@
         "attestedDateDisplay": "1921–1925 (Vols. 21–24)",
         "earliestAttested": "1921",
         "latestAttested": "1925",
-        "tradeOrRole": "Member of the Ceramic Society (from 1921–22)",
-        "biography": "Listed continuously at 38 Trent Terrace, Hanley across Transactions of the Ceramic Society Vols. 21–24 (1921–1925, including Vol. 21, Vol. 22, Vol. 23, and Vol. 24 p. xii)."
+        "tradeOrRole": "Member of the Ceramic Society (commenced Vol. 21, 1921–22)",
+        "biography": "Listed continuously at 38 Trent Terrace, Hanley across Transactions of the Ceramic Society Vols. 21–24 (1921–1925, including Vol. 21, Vol. 22, Vol. 23, and Vol. 24 p. xii). Confirmed absent from Vols. 17, 19, and 20 on Internet Archive, proving his membership commenced in Vol. 21 (1921–22)."
       },
       "transcriptionText": "Cooper, H. F., 38, Trent Terrace, Hanley (1921–22)."
     },
@@ -357,15 +385,17 @@
       "id": "res-no61-timmis-1911-1946",
       "recordType": "resident_attestation",
       "repositoryCode": "SCA",
-      "archiveReference": "Who's Who in Staffordshire (1934); SCA SD 1680/3/1 (Jun 1938); London Gazette 37617 pp. 3119 & 3124 (24 Jun 1946); TNA RG 14 (XW76-CBT); Staffs BMD STO/08C/049",
+      "archiveReference": "Who's Who in Staffordshire (1934); SCA SD 1680/3/1 (Jun 1938); London Gazette 37617 pp. 3119 & 3124 (24 Jun 1946); Smokeless Air (1949); Stoke Health Report (1960); TNA RG 14 (XW76-CBT); Staffs BMD HAN/062/040, SRO/46/046, SR/002/090, 235/01/007, STO/08C/049",
       "transcriptionStatus": "verified",
       "evidenceConfidence": "verified",
-      "sourceCitation": "Who's Who in Staffordshire (1934), Stoke City Archives Michelin Index SD 1680/3/1 (June 1938), The London Gazette Issue 37617 pp. 3119 & 3124 (24 June 1946), TNA RG 14 (FamilySearch ARK XW76-CBT), and Staffordshire BMD STO/08C/049.",
+      "sourceCitation": "Who's Who in Staffordshire (1934), Stoke City Archives Michelin Index SD 1680/3/1 (June 1938), The London Gazette Issue 37617 pp. 3119 & 3124 (24 June 1946), Smokeless Air (1949, p. 535), Stoke-on-Trent Annual Health Report (1960, p. 10), TNA RG 14 (FamilySearch ARK XW76-CBT), and Staffordshire BMD (HAN/062/040, SRO/46/046, SR/002/090, 235/01/007, STO/08C/049).",
       "sourceUrl": "https://www.thegazette.co.uk/London/issue/37617/supplement/3124",
       "sourceIds": [
         "thepotteries_timmis",
         "stoke_archives_michelin",
         "london_gazette_1946_timmis_obe",
+        "wellcome_smokeless_air_1949",
+        "wellcome_stoke_health_1960",
         "tna_1911_census_timmis",
         "staffs_bmd"
       ],
@@ -378,23 +408,23 @@
       "resident": {
         "name": "Alderman George James Timmis, J.P., O.B.E. & Gladys Timmis",
         "surnameVariants": ["Timmis"],
-        "attestedDateDisplay": "1911 (Bucknall) · 1934–1946 (attested)",
+        "attestedDateDisplay": "1911 (Bucknall) · 1934–1960 (civic record)",
         "earliestAttested": "1911",
-        "latestAttested": "1946-06-24",
+        "latestAttested": "1960-12",
         "tradeOrRole": "Trade Union District Secretary, J.P., O.B.E. · Lord Mayor of Stoke-on-Trent (1937–38)",
-        "biography": "Born 1881 in Hanley (son of Samuel Timmis & Matilda Steventon), educated at Bucknall & Hanley, married Gladys Jones (1905; d. 1960 aged 74, STO/08C/049). Listed in Bucknall (Stoke Rural) in 1911 and at 61 Trent Terrace in 1934. Stoke RDC (1918–21), Stoke City Council (from 1921), Chairman of Juvenile Employment (1924), Water Board, J.P., Lord Mayor of Stoke-on-Trent (1937–38), and appointed O.B.E. on 24 June 1946.",
+        "biography": "Born 1881 in Hanley (HAN/062/040, mother's maiden name Steventon), educated at Bucknall & Hanley, married Gladys Jones in 1905 (Stoke civil marriage, SRO/46/046; Gladys d. 1960 aged 74, STO/08C/049). Son George Leslie Timmis was born in 1909 in Stoke Rural (SR/002/090) and married Gertrude Mountford in 1932 at Bucknall Ebenezer Methodist Church, Ruxley Road (235/01/007). Listed in Bucknall in 1911 and at 61 Trent Terrace in 1934. Stoke RDC (1918–21), Stoke City Council (from 1921), Chairman of Juvenile Employment (1924), J.P., Lord Mayor of Stoke-on-Trent (1937–38), appointed O.B.E. (24 June 1946), Vice-President of the National Smoke Abatement Society (chaired Hanley Town Hall meeting, 1949), and served continuously on Stoke-on-Trent's Health Committee through December 1960 (absent from 1961–1964 reports).",
         "highlight": "Lord Mayor (1937–38) · O.B.E. (1946)"
       },
-      "transcriptionText": "Timmis, Alderman George James, J.P., O.B.E., 61 Trent Terrace, Hanley (1934); Lord Mayor of Stoke-on-Trent 1937–38 (SD 1680/3/1); O.B.E. Birthday Honours 24 June 1946 (London Gazette 37617)."
+      "transcriptionText": "Timmis, Alderman George James, J.P., O.B.E., 61 Trent Terrace, Hanley (1934); Lord Mayor of Stoke-on-Trent 1937–38 (SD 1680/3/1); O.B.E. Birthday Honours 24 June 1946 (London Gazette 37617); Health Committee through December 1960 (Stoke-on-Trent Annual Health Report 1960, p. 10)."
     },
     {
       "id": "res-no77-proctor-1918-1947",
       "recordType": "resident_attestation",
       "repositoryCode": "FRP",
-      "archiveReference": "Fallen Railwaymen 47800 / Service No. 41423; Staffs BMD LGN/12B/093",
+      "archiveReference": "Fallen Railwaymen 47800 / Service No. 41423; Staffs BMD SRO/35/011 & LGN/12B/093",
       "transcriptionStatus": "verified",
       "evidenceConfidence": "verified",
-      "sourceCitation": "Fallen Railwaymen Project Item 47800 (Pte Frank Proctor, 41423), Findmypast WWI Memorials (41423), and Staffordshire BMD Longton death index LGN/12B/093 (Mar 1947, registered as 'Procter').",
+      "sourceCitation": "Fallen Railwaymen Project Item 47800 (Pte Frank Proctor, 41423), Findmypast WWI Memorials (41423), and Staffordshire BMD (SRO/35/011 marriage 1897; Longton death index LGN/12B/093 Mar 1947, registered as 'Procter').",
       "sourceUrl": "https://fallenrailwaymen.omeka.net/items/show/47800",
       "sourceIds": [
         "fallen_railwaymen_proctor",
@@ -408,16 +438,16 @@
         "parish": "Hanley"
       },
       "resident": {
-        "name": "Frank, Amy & Private Frank Proctor (Procter)",
+        "name": "Frank, Amy (née Smart) & Private Frank Proctor (Procter)",
         "surnameVariants": ["Proctor", "Procter"],
-        "attestedDateDisplay": "Attested 1918 (WWI) · father d. 1947",
+        "attestedDateDisplay": "Attested 1918 (WWI) · m. 1897 · father d. 1947",
         "earliestAttested": "1918-08-15",
         "latestAttested": "1947-03",
         "tradeOrRole": "Potter's Decorator (father) · NSR Apprentice Fitter (son, WWI Fallen)",
-        "biography": "Lived at 28 Heathcote Street in the 1911 Census and moved to 77 Trent Terrace by 1918. Son Frank (b. 1900, sisters Dorothy & Gladys) worked as an Apprentice Fitter on the North Staffordshire Railway, enlisted in the 4th Reserve Bn Dorsetshire Regt (41423), and died 15 Aug 1918 aged 18 (Londonderry City Cemetery). Father Frank died Mar 1947 aged 74 (registered as \"Procter\", LGN/12B/093).",
+        "biography": "Frank Proctor married Amy Smart in 1897 (Stoke civil marriage, SRO/35/011). The family lived at 28 Heathcote Street in the 1911 Census and moved to 77 Trent Terrace by 1918. Son Frank (b. 1900, sisters Dorothy & Gladys) worked as an Apprentice Fitter on the North Staffordshire Railway, enlisted in the 4th Reserve Bn Dorsetshire Regt (41423), and died 15 Aug 1918 aged 18 (Londonderry City Cemetery). Father Frank died Mar 1947 aged 74 (registered as \"Procter\", LGN/12B/093).",
         "highlight": "WWI Fallen (15 Aug 1918)"
       },
-      "transcriptionText": "Private Frank Proctor (41423), 4th Reserve Bn Dorsetshire Regt, of 77 Trent Terrace, Leek Road, Hanley, died 15 August 1918 aged 18. Father Frank Procter died March 1947 aged 74, Longton (LGN/12B/093)."
+      "transcriptionText": "Private Frank Proctor (41423), 4th Reserve Bn Dorsetshire Regt, of 77 Trent Terrace, Leek Road, Hanley, died 15 August 1918 aged 18. Parents Frank Proctor & Amy Smart married 1897 (SRO/35/011); father Frank Procter died March 1947 aged 74, Longton (LGN/12B/093)."
     },
     {
       "id": "res-no81-dutton-1923",
@@ -586,15 +616,15 @@
     {
       "id": "followup-leslie-timmis",
       "relatedOldNo": "No. 61",
-      "subject": "Leslie Timmis (b. 1908) & G. J. Timmis post-1946 residence / death registration",
+      "subject": "G. J. Timmis post-1960 exit from 61 Trent Terrace & death registration (son George Leslie Timmis resolved)",
       "repositoryCode": "TNA",
-      "archiveReference": "TNA RG 14 (FamilySearch XW76-CBT) -> 1921 Census / 1939 Register / GRO",
+      "archiveReference": "Stoke Health Report 1960 (b30139715) -> 1939 Register / Electoral Registers / GRO",
       "transcriptionStatus": "pending",
       "evidenceConfidence": "unconfirmed",
-      "sourceCitation": "1911 Census (TNA RG 14, FamilySearch XW76-CBT), Who's Who in Staffordshire (1934), and Staffordshire BMD.",
-      "sourceUrl": "https://www.thepotteries.org/people/timmis_geo.htm",
-      "sourceIds": ["tna_1911_census_timmis", "thepotteries_timmis", "staffs_bmd"],
-      "notes": "Trace Leslie Timmis (b. 1908, son of Alderman G. J. Timmis) and confirm exact date George James Timmis left 61 Trent Terrace plus verified GRO death registration."
+      "sourceCitation": "Stoke-on-Trent Annual Health Report (1960, p. 10), Who's Who in Staffordshire (1934), and Staffordshire BMD (SR/002/090; 235/01/007).",
+      "sourceUrl": "https://archive.org/details/b30139715/page/10/mode/1up",
+      "sourceIds": ["wellcome_stoke_health_1960", "thepotteries_timmis", "staffs_bmd"],
+      "notes": "Son George Leslie Timmis resolved (b. 1909 Stoke Rural, SR/002/090; m. Gertrude Mountford 1932 at Bucknall Ebenezer Methodist Church, 235/01/007). Remaining offline check: confirm exact date Alderman G. J. Timmis left 61 Trent Terrace and verify his post-1960 GRO death registration."
     },
     {
       "id": "followup-ceramic-society-later-vols",
