@@ -1,6 +1,10 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { DISALLOWED_DOMAIN_REGEX, EXCLUDED_HOMONYM_REGEX } from './lib/ingestion-gate.mjs';
+import { validateAgainstSchema } from './lib/schema-validator.mjs';
+
+export { validateAgainstSchema };
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -11,9 +15,7 @@ export const DEFAULT_DATA_PATH = path.join(ROOT, 'src', 'data', 'archivalRecords
 export const DEFAULT_SOURCES_PATH = path.join(ROOT, 'src', 'data', 'sources.ts');
 export const DEFAULT_OVERVIEW_DATA_PATH = path.join(ROOT, 'src', 'data', 'overviewData.ts');
 
-const EXCLUDED_HOMONYM_REGEX = /\bST6\s*8PE\b|\bNorton\s+Green\b|\bBall\s+Lane\b/i;
 const UNCITED_LEGACY_SPAN_REGEX = /1911[-–]1934\+|c\.\s*1912[-–]1947/i;
-const DISALLOWED_DOMAIN_REGEX = /\bhttps?:\/\/(?:[a-z0-9-]+\.)*(?:wikipedia\.org|geni\.com)\b/i;
 
 const VALID_BRIDGE_TYPES = new Set([
   'tna_ir58_ir132',
@@ -48,137 +50,6 @@ export function loadDefinedSourceIds(sourcesPath = DEFAULT_SOURCES_PATH) {
     defined.add(match[1]);
   }
   return defined;
-}
-
-function resolveRef(ref, rootSchema) {
-  if (!ref.startsWith('#/')) {
-    throw new Error(`Unsupported $ref "${ref}"`);
-  }
-  const parts = ref.slice(2).split('/');
-  let current = rootSchema;
-  for (const part of parts) {
-    if (current == null || typeof current !== 'object' || !(part in current)) {
-      throw new Error(`Unresolvable $ref "${ref}"`);
-    }
-    current = current[part];
-  }
-  return current;
-}
-
-function matchesType(value, expectedType) {
-  if (expectedType === 'array') return Array.isArray(value);
-  if (expectedType === 'object') return value !== null && typeof value === 'object' && !Array.isArray(value);
-  if (expectedType === 'integer') return typeof value === 'number' && Number.isInteger(value);
-  if (expectedType === 'number') return typeof value === 'number' && !Number.isNaN(value);
-  if (expectedType === 'null') return value === null;
-  return typeof value === expectedType;
-}
-
-export function validateAgainstSchema(value, schemaNode, rootSchema, instancePath = '$') {
-  const errors = [];
-  if (!schemaNode || typeof schemaNode !== 'object') return errors;
-
-  const node = schemaNode.$ref ? resolveRef(schemaNode.$ref, rootSchema) : schemaNode;
-
-  if (node.type !== undefined) {
-    const allowedTypes = Array.isArray(node.type) ? node.type : [node.type];
-    if (!allowedTypes.some((t) => matchesType(value, t))) {
-      errors.push(`${instancePath}: expected type ${allowedTypes.join(' | ')}, got ${Array.isArray(value) ? 'array' : typeof value}`);
-      return errors;
-    }
-  }
-
-  if ('const' in node && value !== node.const) {
-    errors.push(`${instancePath}: expected constant value ${JSON.stringify(node.const)}, got ${JSON.stringify(value)}`);
-  }
-
-  if (Array.isArray(node.enum) && !node.enum.includes(value)) {
-    errors.push(`${instancePath}: value ${JSON.stringify(value)} is not in enum [${node.enum.join(', ')}]`);
-  }
-
-  if (typeof value === 'string') {
-    if (typeof node.minLength === 'number' && value.length < node.minLength) {
-      errors.push(`${instancePath}: string length ${value.length} is shorter than minLength ${node.minLength}`);
-    }
-    if (typeof node.pattern === 'string') {
-      const re = new RegExp(node.pattern);
-      if (!re.test(value)) {
-        errors.push(`${instancePath}: string ${JSON.stringify(value)} does not match pattern ${node.pattern}`);
-      }
-    }
-  }
-
-  if (typeof value === 'number') {
-    if (typeof node.minimum === 'number' && value < node.minimum) {
-      errors.push(`${instancePath}: value ${value} is less than minimum ${node.minimum}`);
-    }
-    if (typeof node.maximum === 'number' && value > node.maximum) {
-      errors.push(`${instancePath}: value ${value} exceeds maximum ${node.maximum}`);
-    }
-  }
-
-  if (Array.isArray(value)) {
-    if (typeof node.minItems === 'number' && value.length < node.minItems) {
-      errors.push(`${instancePath}: array length ${value.length} is less than minItems ${node.minItems}`);
-    }
-    if (node.items) {
-      value.forEach((item, idx) => {
-        errors.push(...validateAgainstSchema(item, node.items, rootSchema, `${instancePath}[${idx}]`));
-      });
-    }
-  }
-
-  if (value !== null && typeof value === 'object' && !Array.isArray(value)) {
-    if (Array.isArray(node.required)) {
-      for (const reqKey of node.required) {
-        if (!(reqKey in value)) {
-          errors.push(`${instancePath}: missing required property "${reqKey}"`);
-        }
-      }
-    }
-
-    if (node.properties) {
-      for (const [propKey, propSchema] of Object.entries(node.properties)) {
-        if (propKey in value) {
-          errors.push(
-            ...validateAgainstSchema(value[propKey], propSchema, rootSchema, `${instancePath}.${propKey}`)
-          );
-        }
-      }
-    }
-
-    if (node.additionalProperties === false && node.properties) {
-      for (const actualKey of Object.keys(value)) {
-        if (!(actualKey in node.properties)) {
-          errors.push(`${instancePath}: unexpected additional property "${actualKey}"`);
-        }
-      }
-    }
-  }
-
-  if (node.not) {
-    const subErrors = validateAgainstSchema(value, node.not, rootSchema, instancePath);
-    if (subErrors.length === 0) {
-      errors.push(`${instancePath}: value ${JSON.stringify(value)} matched disallowed "not" schema`);
-    }
-  }
-
-  if (Array.isArray(node.allOf)) {
-    for (const subSchema of node.allOf) {
-      errors.push(...validateAgainstSchema(value, subSchema, rootSchema, instancePath));
-    }
-  }
-
-  if (node.if) {
-    const ifErrors = validateAgainstSchema(value, node.if, rootSchema, instancePath);
-    if (ifErrors.length === 0 && node.then) {
-      errors.push(...validateAgainstSchema(value, node.then, rootSchema, instancePath));
-    } else if (ifErrors.length > 0 && node.else) {
-      errors.push(...validateAgainstSchema(value, node.else, rootSchema, instancePath));
-    }
-  }
-
-  return errors;
 }
 
 export function validateArchivalDataset(dataset, schema, definedSourceIds) {

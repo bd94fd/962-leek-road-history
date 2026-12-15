@@ -9,7 +9,18 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { mapWithConcurrency } from '../lib/concurrency.mjs';
+import { canonicalizeUrl } from '../lib/canonical-url.mjs';
+import {
+  FIRECRAWL_MAX_CONCURRENCY,
+  defaultFirecrawlPool,
+  fetchWithGuard,
+  mapWithFirecrawlConcurrency,
+} from '../lib/firecrawl-guard.mjs';
+import {
+  DEFAULT_CACHE_TTL_SECONDS,
+  DEFAULT_HTTP_CACHE_DIR,
+  createHttpCache,
+} from '../lib/http-cache.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const USER_AGENT =
@@ -17,7 +28,7 @@ const USER_AGENT =
 const DEFAULT_SQUARES = ['SJ9047', 'SJ8947', 'SJ9046', 'SJ9048', 'SJ9147'];
 const DEFAULT_API_BASE_URL = 'https://api.geograph.org.uk/syndicator.php';
 const REQUEST_TIMEOUT_MS = 15_000;
-export const GEOGRAPH_CONCURRENCY = 4;
+export const GEOGRAPH_CONCURRENCY = FIRECRAWL_MAX_CONCURRENCY;
 
 function printHelp() {
   console.log(`Usage: node scripts/research/query-geograph.mjs [options]
@@ -26,11 +37,13 @@ Queries the free Geograph UK public GeoJSON API for CC-licensed photographs
 across the Trent Terrace / Bucknall OS grid squares.
 
 Options:
-  --squares <list>   Comma-separated OS 1km grid squares (default: ${DEFAULT_SQUARES.join(',')})
-  --limit <n>        Max items per grid square (default: 20)
-  --json             Print full JSON output to stdout
-  --out <path>       Write structured JSON results to file
-  --help, -h         Show this help message
+  --squares <list>     Comma-separated OS 1km grid squares (default: ${DEFAULT_SQUARES.join(',')})
+  --limit <n>          Max items per grid square (default: 20)
+  --no-cache           Bypass local disk cache (.cache/research-http/)
+  --cache-ttl <sec>    Disk cache TTL in seconds (default: ${DEFAULT_CACHE_TTL_SECONDS})
+  --json               Print full JSON output to stdout
+  --out <path>         Write structured JSON results to file
+  --help, -h           Show this help message
 
 Examples:
   npm run research:geograph
@@ -42,6 +55,8 @@ function parseArgs(argv) {
   const opts = {
     squares: [...DEFAULT_SQUARES],
     limit: 20,
+    noCache: false,
+    cacheTtlSeconds: DEFAULT_CACHE_TTL_SECONDS,
     json: false,
     out: null,
     help: false,
@@ -53,6 +68,8 @@ function parseArgs(argv) {
       opts.help = true;
     } else if (arg === '--json') {
       opts.json = true;
+    } else if (arg === '--no-cache') {
+      opts.noCache = true;
     } else if (arg === '--out' && argv[i + 1]) {
       opts.out = argv[++i];
     } else if (arg === '--squares' && argv[i + 1]) {
@@ -63,26 +80,68 @@ function parseArgs(argv) {
     } else if (arg === '--limit' && argv[i + 1]) {
       const parsed = Number.parseInt(argv[++i], 10);
       if (Number.isFinite(parsed) && parsed > 0) opts.limit = parsed;
+    } else if (arg === '--cache-ttl' && argv[i + 1]) {
+      const parsed = Number.parseInt(argv[++i], 10);
+      if (Number.isFinite(parsed) && parsed >= 0) opts.cacheTtlSeconds = parsed;
     }
   }
   return opts;
 }
 
-export async function queryGridSquare(square, limit, apiBaseUrl = DEFAULT_API_BASE_URL) {
+export async function queryGridSquare(
+  square,
+  limit,
+  apiBaseUrl = DEFAULT_API_BASE_URL,
+  {
+    cache = null,
+    cacheDir = DEFAULT_HTTP_CACHE_DIR,
+    noCache = false,
+    cacheTtlSeconds = DEFAULT_CACHE_TTL_SECONDS,
+    now,
+    sleep,
+    circuitBreaker = null,
+    fetchImpl,
+  } = {}
+) {
+  const activeCache =
+    cache ?? createHttpCache({ cacheDir, defaultTtlSeconds: cacheTtlSeconds, ...(now ? { now } : {}) });
   const url = `${apiBaseUrl}?text=${encodeURIComponent(square)}&format=JSON`;
-  const res = await fetch(url, {
-    headers: {
-      'user-agent': USER_AGENT,
-      accept: 'application/json',
+
+  const cachedRes = await activeCache.getOrFetch(
+    url,
+    async (canonicalUrl) => {
+      const res = await fetchWithGuard(
+        canonicalUrl,
+        {
+          headers: {
+            'user-agent': USER_AGENT,
+            accept: 'application/json',
+          },
+        },
+        {
+          timeoutMs: REQUEST_TIMEOUT_MS,
+          maxRetries: 2,
+          circuitBreaker,
+          ...(sleep ? { sleep } : {}),
+          ...(fetchImpl ? { fetchImpl } : {}),
+        }
+      );
+
+      if (!res.ok) {
+        throw new Error(`Geograph HTTP ${res.status} for ${square}`);
+      }
+
+      const data = await res.json();
+      return {
+        status: res.status,
+        headers: { 'content-type': res.headers?.get?.('content-type') ?? 'application/json' },
+        body: data,
+      };
     },
-    signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
-  });
+    { ttlSeconds: cacheTtlSeconds, noCache }
+  );
 
-  if (!res.ok) {
-    throw new Error(`Geograph HTTP ${res.status} for ${square}`);
-  }
-
-  const data = await res.json();
+  const data = cachedRes.body;
   const rawItems = Array.isArray(data?.items) ? data.items : [];
   const items = rawItems.slice(0, limit).map((item) => {
     const id = item.guid ?? null;
@@ -113,21 +172,52 @@ export async function queryGridSquare(square, limit, apiBaseUrl = DEFAULT_API_BA
     };
   });
 
-  return { square, count: items.length, url, items };
+  return { square, count: items.length, url: cachedRes.canonicalUrl, fromCache: cachedRes.fromCache, items };
 }
 
 export async function querySquares(
   squares,
   limit,
-  { apiBaseUrl = DEFAULT_API_BASE_URL, concurrency = GEOGRAPH_CONCURRENCY } = {}
+  {
+    apiBaseUrl = DEFAULT_API_BASE_URL,
+    concurrency = GEOGRAPH_CONCURRENCY,
+    cacheDir = DEFAULT_HTTP_CACHE_DIR,
+    noCache = false,
+    cacheTtlSeconds = DEFAULT_CACHE_TTL_SECONDS,
+    now,
+    sleep,
+    pool = defaultFirecrawlPool,
+    circuitBreaker = null,
+    fetchImpl,
+  } = {}
 ) {
-  const outcomes = await mapWithConcurrency(squares, concurrency, async (square) => {
-    try {
-      return { ok: true, result: await queryGridSquare(square, limit, apiBaseUrl) };
-    } catch (err) {
-      return { ok: false, square, error: err instanceof Error ? err.message : String(err) };
-    }
-  });
+  const cache = createHttpCache({ cacheDir, defaultTtlSeconds: cacheTtlSeconds, ...(now ? { now } : {}) });
+  const uniqueSquares = Array.from(
+    new Set(squares.map((s) => String(s).trim().toUpperCase()).filter(Boolean))
+  );
+
+  const outcomes = await mapWithFirecrawlConcurrency(
+    uniqueSquares,
+    concurrency,
+    async (square) => {
+      try {
+        return {
+          ok: true,
+          result: await queryGridSquare(square, limit, apiBaseUrl, {
+            cache,
+            noCache,
+            cacheTtlSeconds,
+            sleep,
+            circuitBreaker,
+            fetchImpl,
+          }),
+        };
+      } catch (err) {
+        return { ok: false, square, error: err instanceof Error ? err.message : String(err) };
+      }
+    },
+    { pool }
+  );
 
   const results = [];
   const errors = [];
@@ -148,12 +238,24 @@ async function main() {
     return;
   }
 
-  const { results, errors } = await querySquares(opts.squares, opts.limit);
+  const { results, errors } = await querySquares(opts.squares, opts.limit, {
+    noCache: opts.noCache,
+    cacheTtlSeconds: opts.cacheTtlSeconds,
+  });
 
   const deduped = new Map();
   for (const group of results) {
     for (const item of group.items) {
-      const key = item.pageUrl ?? `${item.gridSquare}:${item.title}`;
+      let key;
+      if (item.pageUrl) {
+        try {
+          key = canonicalizeUrl(item.pageUrl);
+        } catch {
+          key = item.pageUrl;
+        }
+      } else {
+        key = `${item.gridSquare}:${item.title}`;
+      }
       if (!deduped.has(key)) deduped.set(key, item);
     }
   }
