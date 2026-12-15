@@ -170,50 +170,73 @@ describe('Guided Era Tour interaction in HistoricMapTab', () => {
     expect(historicSelect.value).toBe('nls-1inch');
     expect(flyToMock).toHaveBeenCalledTimes(1);
 
+    // Right rail docks the tour with Era Tour / Landmark Details mode switcher
     const inspector = screen.getByRole('complementary', { name: 'Selected map landmark details' });
+    const eraTourModeBtn = within(inspector).getByRole('button', { name: 'Era Tour' });
+    const landmarkDetailsModeBtn = within(inspector).getByRole('button', { name: 'Landmark Details' });
+    expect(eraTourModeBtn.getAttribute('aria-pressed')).toBe('true');
+    expect(landmarkDetailsModeBtn.getAttribute('aria-pressed')).toBe('false');
+
+    // Switch to Landmark Details without exiting tour to verify Stop 1 landmark
+    await user.click(landmarkDetailsModeBtn);
+    expect(landmarkDetailsModeBtn.getAttribute('aria-pressed')).toBe('true');
     expect(within(inspector).getByRole('heading', { level: 3, name: /Finney Gardens/i })).toBeTruthy();
+    await user.click(eraTourModeBtn);
 
     // Step Next -> Stop 2: 1859-1892 Colliery, NLS 6-inch @ 75% + BGS Coal Seams & Artificial Ground WMS
-    await user.click(within(tourRegion).getByRole('button', { name: 'Next' }));
-    expect(within(tourRegion).getByRole('heading', { level: 3, name: /Biddulph Valley Railway & Hanley–Bucknall Colliery/i })).toBeTruthy();
+    const activeTourRegion = screen.getByRole('region', { name: 'Guided Era Tour' });
+    await user.click(within(activeTourRegion).getByRole('button', { name: 'Next' }));
+    expect(within(activeTourRegion).getByRole('heading', { level: 3, name: /Biddulph Valley Railway & Hanley–Bucknall Colliery/i })).toBeTruthy();
     expect(slider.value).toBe('75');
     expect(historicSelect.value).toBe('nls-6inch');
     expect(screen.getByRole('button', { name: /Coal Seams & Faults/i }).getAttribute('aria-pressed')).toBe('true');
     expect(screen.getByRole('button', { name: /Colliery Spoil & Made Ground/i }).getAttribute('aria-pressed')).toBe('true');
+
+    await user.click(landmarkDetailsModeBtn);
     expect(within(inspector).getByRole('heading', { level: 3, name: /Hanley & Bucknall Colliery/i })).toBeTruthy();
+    await user.click(eraTourModeBtn);
 
     // Jump directly via Stop pill 3 (c.1900-1914 Trent Terrace, zoom 17, NLS 25-inch @ 80%, Terrace outline ON)
-    const stop3Pill = within(tourRegion).getByRole('button', { name: /3\.\s*c\.1900–1914/i });
+    const tourAfterReturn = screen.getByRole('region', { name: 'Guided Era Tour' });
+    const stop3Pill = within(tourAfterReturn).getByRole('button', { name: /3\.\s*c\.1900–1914/i });
     await user.click(stop3Pill);
     expect(stop3Pill.getAttribute('aria-current')).toBe('step');
     expect(slider.value).toBe('80');
     expect(historicSelect.value).toBe('nls-25inch');
     expect(screen.getByRole('button', { name: /Trent Terrace Footprint/i }).getAttribute('aria-pressed')).toBe('true');
-    expect(within(inspector).getByRole('heading', { level: 3, name: /962 Leek Road \/ Trent Terrace/i })).toBeTruthy();
 
-    // Clicking an era plate thumbnail opens Lightbox (accessible name starts with visible archiveRef/date, no aria-label override)
-    const firstPlateBtn = within(tourRegion).getByRole('button', {
+    // Clicking an era plate thumbnail opens Lightbox and uses uncropped object-contain framing
+    const firstPlateBtn = within(tourAfterReturn).getByRole('button', {
       name: /OnTheMarket 12615548 \(facade\)/i,
     });
     expect(firstPlateBtn.hasAttribute('aria-label')).toBe(false);
-    expect(firstPlateBtn.querySelector('img')?.getAttribute('alt')).toBe('');
+    const thumbImg = firstPlateBtn.querySelector('img');
+    expect(thumbImg?.getAttribute('alt')).toBe('');
+    expect(thumbImg?.className).toContain('object-contain');
+    expect(thumbImg?.className).not.toContain('object-cover');
+    expect(firstPlateBtn.querySelector('span')?.className).toContain('bg-[#EFEAE0]');
     await user.click(firstPlateBtn);
     expect(onSelectImage).toHaveBeenCalledTimes(1);
     expect(onSelectImage.mock.calls[0][0].file).toBe('facade_966_964_962_leek_road.png');
 
+    await user.click(landmarkDetailsModeBtn);
+    expect(within(inspector).getByRole('heading', { level: 3, name: /962 Leek Road \/ Trent Terrace/i })).toBeTruthy();
+    await user.click(eraTourModeBtn);
+
     // Step Previous -> back to Stop 2
-    await user.click(within(tourRegion).getByRole('button', { name: 'Previous' }));
-    expect(within(tourRegion).getByRole('heading', { level: 3, name: /Biddulph Valley Railway & Hanley–Bucknall Colliery/i })).toBeTruthy();
+    const tourBeforePrev = screen.getByRole('region', { name: 'Guided Era Tour' });
+    await user.click(within(tourBeforePrev).getByRole('button', { name: 'Previous' }));
+    expect(within(tourBeforePrev).getByRole('heading', { level: 3, name: /Biddulph Valley Railway & Hanley–Bucknall Colliery/i })).toBeTruthy();
 
     // Jump to Stop 6 (2009-2026 Modern Corridor: Esri Aerial, 0% historic opacity)
-    const stop6Pill = within(tourRegion).getByRole('button', { name: /6\.\s*2009–2026/i });
+    const stop6Pill = within(tourBeforePrev).getByRole('button', { name: /6\.\s*2009–2026/i });
     await user.click(stop6Pill);
     expect(slider.value).toBe('0');
     expect(screen.getByRole('button', { name: 'Aerial Satellite' }).getAttribute('aria-pressed')).toBe('true');
-    expect(within(tourRegion).getByRole('button', { name: 'Next' }).hasAttribute('disabled')).toBe(true);
+    expect(within(tourBeforePrev).getByRole('button', { name: 'Next' }).hasAttribute('disabled')).toBe(true);
 
     // Exit the Guided Era Tour
-    await user.click(within(tourRegion).getByRole('button', { name: 'Exit Guided Era Tour' }));
+    await user.click(within(tourBeforePrev).getByRole('button', { name: 'Exit Guided Era Tour' }));
     expect(screen.queryByRole('region', { name: 'Guided Era Tour' })).toBeNull();
   });
 

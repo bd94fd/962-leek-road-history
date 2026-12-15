@@ -283,6 +283,106 @@ describe('HistoricMapTab component', () => {
     ).toBeTruthy();
   });
 
+  it('uses uncropped object-contain framing in inspector preview, single-line opacity presets, and WCAG AA middot separator', async () => {
+    const user = userEvent.setup();
+    const onSelectImage = vi.fn();
+
+    render(<HistoricMapTab onSelectImage={onSelectImage} />);
+
+    // Opacity presets prevent wrapping
+    for (const label of ['Modern 0%', 'Split 50%', 'Historic 100%']) {
+      const btn = screen.getByRole('button', { name: label });
+      expect(btn.className).toContain('whitespace-nowrap');
+    }
+
+    // Middot separator between 2026 MRA plate buttons uses high-contrast #57524C
+    const mineEntriesBtn = screen.getByRole('button', { name: 'View 2026 MRA Mine Entries Plate' });
+    const separator = mineEntriesBtn.nextElementSibling;
+    expect(separator?.textContent?.trim()).toBe('·');
+    expect(separator?.className).toContain('text-[#57524C]');
+    expect(separator?.className).not.toContain('text-[#DFD8CC]');
+
+    // Inspector hero preview uses object-contain inside warm archival matte and invokes onSelectImage
+    const inspector = screen.getByRole('complementary', {
+      name: 'Selected map landmark details',
+    });
+    const heroPlateBtn = within(inspector).getByRole('button', {
+      name: /^Inspect Plate\s*:/i,
+    });
+    expect(heroPlateBtn.className).toContain('bg-[#EFEAE0]');
+    const heroImg = heroPlateBtn.querySelector('img');
+    expect(heroImg?.className).toContain('object-contain');
+    expect(heroImg?.className).not.toContain('object-cover');
+
+    await user.click(heroPlateBtn);
+    expect(onSelectImage).toHaveBeenCalledTimes(1);
+    expect(onSelectImage.mock.calls[0][0].file).toBe(MAP_LANDMARKS[0].imageFile);
+  });
+
+  it('provides height-matched inspector tabs (Overview, Plates, Sources) with WAI-ARIA keyboard nav, archiveRef plate labels, and reset on landmark change', async () => {
+    const user = userEvent.setup();
+    const onSelectImage = vi.fn();
+
+    render(<HistoricMapTab onSelectImage={onSelectImage} />);
+
+    const inspector = screen.getByRole('complementary', {
+      name: 'Selected map landmark details',
+    });
+    expect(inspector.className).toContain('lg:max-h-[646px]');
+
+    // Default landmark (962 Leek Road) has secondary plates and sources
+    const tablist = within(inspector).getByRole('tablist', { name: 'Landmark inspector sections' });
+    const overviewTab = within(tablist).getByRole('tab', { name: 'Overview' });
+    const platesTab = within(tablist).getByRole('tab', { name: /^Plates \(\d+\)$/ });
+    const sourcesTab = within(tablist).getByRole('tab', { name: /^Sources \(\d+\)$/ });
+
+    expect(overviewTab.getAttribute('aria-selected')).toBe('true');
+    expect(platesTab.getAttribute('aria-selected')).toBe('false');
+    expect(sourcesTab.getAttribute('aria-selected')).toBe('false');
+
+    // Keyboard ArrowRight moves to Plates tab
+    overviewTab.focus();
+    await user.keyboard('{ArrowRight}');
+    expect(platesTab.getAttribute('aria-selected')).toBe('true');
+
+    const platesPanel = within(inspector).getByRole('tabpanel');
+    const plateButtons = within(platesPanel).getAllByRole('button');
+    expect(plateButtons.length).toBeGreaterThan(0);
+
+    // Plates render archiveRef || date and caption with zero raw underscore filenames or file extensions
+    for (const btn of plateButtons) {
+      expect(btn.textContent).not.toMatch(/\.(png|jpg|jpeg|webp)/i);
+      expect(btn.textContent).not.toMatch(/[a-z0-9]+_[a-z0-9]+/i);
+    }
+
+    // Clicking first linked plate opens Lightbox with that exact gallery item
+    await user.click(plateButtons[0]);
+    expect(onSelectImage).toHaveBeenCalledTimes(1);
+    expect(onSelectImage.mock.calls[0][0].file).toBe(MAP_LANDMARKS[0].secondaryImageFiles?.[0]);
+
+    // Keyboard End moves to Sources tab and displays citations
+    platesTab.focus();
+    await user.keyboard('{End}');
+    expect(sourcesTab.getAttribute('aria-selected')).toBe('true');
+    const sourcesPanel = within(inspector).getByRole('tabpanel');
+    expect(sourcesPanel.textContent).toMatch(/Sources|Primary|Official|Secondary/i);
+
+    // Selecting a landmark without secondaryImageFiles hides Plates tab and resets to Overview
+    const landmarkWithoutSecondary = MAP_LANDMARKS.find(
+      (lm) => !lm.secondaryImageFiles || lm.secondaryImageFiles.length === 0
+    );
+    expect(landmarkWithoutSecondary).toBeDefined();
+    const dirBtn = screen.getByRole('button', {
+      name: new RegExp(landmarkWithoutSecondary!.shortTitle.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')),
+    });
+    await user.click(dirBtn);
+
+    expect(
+      within(inspector).getByRole('tab', { name: 'Overview' }).getAttribute('aria-selected')
+    ).toBe('true');
+    expect(within(inspector).queryByRole('tab', { name: /^Plates/ })).toBeNull();
+  });
+
   it('renders a clean static landmark summary table in PrintModeContext', () => {
     render(
       <PrintModeContext.Provider value={true}>

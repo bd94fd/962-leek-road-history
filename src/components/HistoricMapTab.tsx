@@ -1,4 +1,12 @@
-import { useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
+import {
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type KeyboardEvent,
+} from 'react';
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 import {
@@ -10,7 +18,6 @@ import {
   Eye,
   Image as ImageIcon,
   Layers,
-  Map as MapIcon,
   MapPin,
   Navigation,
   Pickaxe,
@@ -102,6 +109,8 @@ export default function HistoricMapTab({ onSelectImage, onJumpToGallery }: Histo
   const [tileErrors, setTileErrors] = useState<string[]>([]);
   const [tourActive, setTourActive] = useState<boolean>(false);
   const [tourStepIndex, setTourStepIndex] = useState<number>(0);
+  const [railMode, setRailMode] = useState<'tour' | 'landmark'>('landmark');
+  const [inspectorTab, setInspectorTab] = useState<'overview' | 'plates' | 'sources'>('overview');
 
   const mapContainerRef = useRef<HTMLDivElement | null>(null);
   const mapInstanceRef = useRef<L.Map | null>(null);
@@ -110,6 +119,7 @@ export default function HistoricMapTab({ onSelectImage, onJumpToGallery }: Histo
   const wmsLayersRef = useRef<Map<string, L.TileLayer.WMS>>(new Map());
   const outlineLayerRef = useRef<L.LayerGroup | null>(null);
   const markersLayerRef = useRef<L.LayerGroup | null>(null);
+  const inspectorTabRefs = useRef<Record<string, HTMLButtonElement | null>>({});
 
   const filteredLandmarks = useMemo(() => {
     if (pinFilter === 'All') return MAP_LANDMARKS;
@@ -134,6 +144,43 @@ export default function HistoricMapTab({ onSelectImage, onJumpToGallery }: Histo
       .map((f) => GALLERY_BY_FILE.get(f))
       .filter((item): item is GalleryItem => Boolean(item));
   }, [selectedLandmark]);
+
+  const inspectorTabs = useMemo(() => {
+    const tabs: Array<{ id: 'overview' | 'plates' | 'sources'; label: string }> = [
+      { id: 'overview', label: 'Overview' },
+    ];
+    if (secondaryGalleryItems.length > 0) {
+      tabs.push({ id: 'plates', label: `Plates (${secondaryGalleryItems.length})` });
+    }
+    tabs.push({ id: 'sources', label: `Sources (${selectedLandmark.sourceIds.length})` });
+    return tabs;
+  }, [secondaryGalleryItems.length, selectedLandmark.sourceIds.length]);
+
+  useEffect(() => {
+    setInspectorTab('overview');
+  }, [selectedLandmark.id]);
+
+  const handleInspectorTabKeyDown = useCallback(
+    (event: KeyboardEvent<HTMLButtonElement>, currentIndex: number) => {
+      let nextIndex: number | null = null;
+      if (event.key === 'ArrowRight') {
+        nextIndex = (currentIndex + 1) % inspectorTabs.length;
+      } else if (event.key === 'ArrowLeft') {
+        nextIndex = (currentIndex - 1 + inspectorTabs.length) % inspectorTabs.length;
+      } else if (event.key === 'Home') {
+        nextIndex = 0;
+      } else if (event.key === 'End') {
+        nextIndex = inspectorTabs.length - 1;
+      }
+      if (nextIndex !== null) {
+        event.preventDefault();
+        const nextTab = inspectorTabs[nextIndex];
+        setInspectorTab(nextTab.id);
+        inspectorTabRefs.current[nextTab.id]?.focus();
+      }
+    },
+    [inspectorTabs]
+  );
 
   const activeTourStop = GUIDED_TOUR_STOPS[tourStepIndex] ?? GUIDED_TOUR_STOPS[0];
 
@@ -176,14 +223,17 @@ export default function HistoricMapTab({ onSelectImage, onJumpToGallery }: Histo
   const handleToggleTour = useCallback(() => {
     if (tourActive) {
       setTourActive(false);
+      setRailMode('landmark');
     } else {
       setTourActive(true);
+      setRailMode('tour');
       applyTourStop(0);
     }
   }, [tourActive, applyTourStop]);
 
   const handleExitTour = useCallback(() => {
     setTourActive(false);
+    setRailMode('landmark');
   }, []);
 
   const recordTileError = useCallback((layerLabel: string) => {
@@ -198,6 +248,7 @@ export default function HistoricMapTab({ onSelectImage, onJumpToGallery }: Histo
 
   const handleSelectLandmark = useCallback((landmark: MapLandmark) => {
     setSelectedId(landmark.id);
+    setRailMode('landmark');
     const map = mapInstanceRef.current;
     if (map && typeof map.setView === 'function') {
       map.setView([landmark.lat, landmark.lon], Math.max(map.getZoom?.() ?? CORRIDOR_CENTER.zoom, 16), {
@@ -362,6 +413,7 @@ export default function HistoricMapTab({ onSelectImage, onJumpToGallery }: Histo
 
       marker.on('click', () => {
         setSelectedId(landmark.id);
+        setRailMode('landmark');
       });
 
       marker.addTo(group);
@@ -437,125 +489,125 @@ export default function HistoricMapTab({ onSelectImage, onJumpToGallery }: Histo
   }
 
   return (
-    <div className="space-y-6">
-      {/* Header & Time-Travel Controls */}
-      <section className="bg-white rounded-xl border border-surface-divider p-5 sm:p-6 space-y-5 shadow-xs">
-        <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
-          <div>
-            <div className="flex items-center gap-2 text-xs font-mono-ref uppercase tracking-wider text-[#9E3B2E]">
-              <MapIcon className="w-3.5 h-3.5" aria-hidden="true" />
-              <span>
-                Free Open Infrastructure · OS Grid {CORRIDOR_CENTER.gridRef} ·{' '}
-                {CORRIDOR_CENTER.postcode}
-              </span>
-            </div>
-            <h2 className="text-2xl font-bold text-[#1E1C1A]">
+    <div className="space-y-3">
+      {/* Slim Two-Row Map Toolbar */}
+      <section className="bg-white rounded-xl border border-surface-divider px-3.5 py-2.5 sm:px-4 sm:py-2.5 space-y-2 shadow-xs">
+        {/* Row 1: Heading + 1-line subtitle on left, single-row non-wrapping CTAs on right */}
+        <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2 pb-2 border-b border-surface-divider">
+          <div className="min-w-0">
+            <h2 className="text-base sm:text-lg font-bold text-[#1E1C1A] leading-snug">
               Interactive Historic Map &amp; Subsurface Corridor
             </h2>
-            <p className="prose-measure text-sm text-[#57524C] mt-1">
-              Fade between historic National Library of Scotland Ordnance Survey maps (1888–1914)
-              and modern street or aerial imagery, toggle live British Geological Survey Coal
-              Measures layers, and inspect {MAP_LANDMARKS.length} geo-tagged corridor landmarks and
-              archive photographs.
+            <p className="hidden sm:block text-xs text-[#57524C] truncate">
+              Fade between historic NLS Ordnance Survey maps (1888–1914) and modern imagery along
+              the Leek Road corridor ({MAP_LANDMARKS.length} landmarks · OS Grid{' '}
+              {CORRIDOR_CENTER.gridRef}).
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0 overflow-x-auto no-scrollbar">
             <button
               type="button"
               aria-pressed={tourActive}
               onClick={handleToggleTour}
-              className={`inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[40px] rounded-lg text-xs font-semibold transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2B3A4A] ${
+              className={`inline-flex items-center justify-center gap-1.5 px-2.5 sm:px-3 py-1.5 min-h-[34px] sm:min-w-[138px] rounded-lg text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2B3A4A] ${
                 tourActive
                   ? 'bg-[#1E1C1A] text-white hover:bg-[#2B3A4A]'
                   : 'bg-[#9E3B2E] text-white hover:bg-[#7F2E24]'
               }`}
             >
-              <Navigation className="w-3.5 h-3.5" aria-hidden="true" />
+              {tourActive ? (
+                <X className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+              ) : (
+                <Navigation className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+              )}
               <span>{tourActive ? 'Exit Era Tour' : 'Guided Era Tour'}</span>
             </button>
             <button
               type="button"
               onClick={handleRecenter}
-              className="inline-flex items-center gap-1.5 px-3 py-2 min-h-[40px] rounded-lg bg-[#F7F4EE] text-[#2B3A4A] border border-control-border hover:bg-[#EFEAE0] text-xs font-semibold cursor-pointer"
+              className="inline-flex items-center justify-center gap-1.5 px-2.5 sm:px-3 py-1.5 min-h-[34px] rounded-lg bg-[#F7F4EE] text-[#2B3A4A] border border-control-border hover:bg-[#EFEAE0] text-xs font-semibold whitespace-nowrap cursor-pointer"
             >
-              <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
+              <RotateCcw className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
               <span>Center on 962</span>
             </button>
             <a
               href={buildNlsSideBySideUrl(CORRIDOR_CENTER.lat, CORRIDOR_CENTER.lon)}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 px-3 py-2 min-h-[40px] rounded-lg bg-[#2B3A4A] text-white hover:bg-[#1E1C1A] text-xs font-semibold"
+              className="inline-flex items-center justify-center gap-1.5 px-2.5 sm:px-3 py-1.5 min-h-[34px] rounded-lg bg-[#2B3A4A] text-white hover:bg-[#1E1C1A] text-xs font-semibold whitespace-nowrap"
             >
               <span>NLS Side-by-Side</span>
-              <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
+              <ExternalLink className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
               <span className="sr-only"> (opens in new tab)</span>
             </a>
           </div>
         </div>
 
-        {/* Control Deck: Base Map, Historic OS Edition, and Time-Travel Slider */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 pt-3 border-t border-surface-divider">
-          {/* Base Map Toggle */}
-          <div className="lg:col-span-3 space-y-1.5">
-            <span className="block text-xs font-mono-ref uppercase tracking-wider text-[#57524C]">
-              Modern Base Layer
-            </span>
-            <div className="flex gap-1.5" role="group" aria-label="Modern base layer">
-              {BASE_LAYERS.map((layer) => {
-                const active = baseLayerId === layer.id;
-                return (
-                  <button
-                    key={layer.id}
-                    type="button"
-                    aria-pressed={active}
-                    onClick={() => setBaseLayerId(layer.id)}
-                    className={`flex-1 px-2.5 py-2 rounded-lg text-xs font-semibold border transition-colors cursor-pointer ${
-                      active
-                        ? 'bg-[#2B3A4A] text-white border-[#2B3A4A]'
-                        : 'bg-[#F7F4EE] text-[#57524C] border-control-border hover:bg-[#EFEAE0]'
-                    }`}
-                  >
-                    {layer.shortLabel}
-                  </button>
-                );
-              })}
+        {/* Row 2: Base Map, Historic OS Edition, and Time-Travel Slider */}
+        <div className="flex flex-col lg:flex-row lg:items-end gap-2 lg:gap-3">
+          {/* Base Map Toggle + Historic OS Layer Selector */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:flex lg:items-end gap-2 lg:gap-3 lg:shrink-0">
+            {/* Base Map Toggle */}
+            <div className="space-y-1 lg:shrink-0">
+              <span className="block text-[10px] font-mono-ref uppercase tracking-wider text-[#57524C]">
+                Modern Base Layer
+              </span>
+              <div className="flex gap-1" role="group" aria-label="Modern base layer">
+                {BASE_LAYERS.map((layer) => {
+                  const active = baseLayerId === layer.id;
+                  return (
+                    <button
+                      key={layer.id}
+                      type="button"
+                      aria-pressed={active}
+                      onClick={() => setBaseLayerId(layer.id)}
+                      className={`flex-1 lg:flex-none px-2.5 py-1 rounded-lg text-xs font-semibold border whitespace-nowrap transition-colors cursor-pointer ${
+                        active
+                          ? 'bg-[#2B3A4A] text-white border-[#2B3A4A]'
+                          : 'bg-[#F7F4EE] text-[#57524C] border-control-border hover:bg-[#EFEAE0]'
+                      }`}
+                    >
+                      {layer.shortLabel}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* Historic OS Layer Selector */}
+            <div className="space-y-1 lg:w-[270px]">
+              <label
+                htmlFor="historic-os-select"
+                className="block text-[10px] font-mono-ref uppercase tracking-wider text-[#57524C]"
+              >
+                Historic OS Map Overlay (NLS)
+              </label>
+              <select
+                id="historic-os-select"
+                value={historicLayerId}
+                onChange={(e) => setHistoricLayerId(e.target.value as HistoricOverlayLayer['id'])}
+                className="w-full px-2.5 py-1 rounded-lg text-xs font-semibold bg-[#F7F4EE] text-[#1E1C1A] border border-control-border focus:border-[#2B3A4A]"
+              >
+                {HISTORIC_OVERLAYS.map((layer) => (
+                  <option key={layer.id} value={layer.id}>
+                    {layer.label}
+                  </option>
+                ))}
+              </select>
             </div>
           </div>
 
-          {/* Historic OS Layer Selector */}
-          <div className="lg:col-span-4 space-y-1.5">
-            <label
-              htmlFor="historic-os-select"
-              className="block text-xs font-mono-ref uppercase tracking-wider text-[#57524C]"
-            >
-              Historic OS Map Overlay (NLS)
-            </label>
-            <select
-              id="historic-os-select"
-              value={historicLayerId}
-              onChange={(e) => setHistoricLayerId(e.target.value as HistoricOverlayLayer['id'])}
-              className="w-full px-3 py-2 rounded-lg text-xs font-semibold bg-[#F7F4EE] text-[#1E1C1A] border border-control-border focus:border-[#2B3A4A]"
-            >
-              {HISTORIC_OVERLAYS.map((layer) => (
-                <option key={layer.id} value={layer.id}>
-                  {layer.label}
-                </option>
-              ))}
-            </select>
-          </div>
-
           {/* Time-Travel Opacity Slider */}
-          <div className="lg:col-span-5 space-y-1.5">
-            <div className="flex items-center justify-between">
+          <div className="flex-1 min-w-0 space-y-1">
+            <div className="flex flex-wrap sm:flex-nowrap items-center justify-between gap-1.5">
               <label
                 htmlFor="time-travel-slider"
-                className="text-xs font-mono-ref uppercase tracking-wider text-[#57524C]"
+                className="text-[10px] font-mono-ref uppercase tracking-wider text-[#57524C] whitespace-nowrap"
               >
                 Time-Travel Opacity: <strong className="text-[#9E3B2E]">{historicOpacity}%</strong>
               </label>
-              <div className="flex items-center gap-1" role="group" aria-label="Opacity presets">
+              <div className="flex items-center gap-1 shrink-0" role="group" aria-label="Opacity presets">
                 {[
                   { label: 'Modern 0%', value: 0 },
                   { label: 'Split 50%', value: 50 },
@@ -566,7 +618,7 @@ export default function HistoricMapTab({ onSelectImage, onJumpToGallery }: Histo
                     type="button"
                     onClick={() => setHistoricOpacity(preset.value)}
                     aria-pressed={historicOpacity === preset.value}
-                    className={`px-2 py-0.5 rounded text-[11px] font-mono-ref border cursor-pointer transition-colors ${
+                    className={`px-1.5 py-0.5 rounded text-[11px] font-mono-ref border whitespace-nowrap cursor-pointer transition-colors ${
                       historicOpacity === preset.value
                         ? 'bg-[#9E3B2E] text-white border-[#9E3B2E]'
                         : 'bg-[#F7F4EE] text-[#57524C] border-control-border hover:bg-[#EFEAE0]'
@@ -591,8 +643,523 @@ export default function HistoricMapTab({ onSelectImage, onJumpToGallery }: Histo
           </div>
         </div>
 
-        {/* Underground Colliery & BGS Geology Layer Toggles */}
-        <div className="pt-3 border-t border-surface-divider space-y-2">
+        {/* Graceful Fallback Notice if an External Tile/WMS Endpoint Fails */}
+        {tileErrors.length > 0 && (
+          <div
+            role="status"
+            aria-live="polite"
+            className="flex items-start justify-between gap-3 p-3 rounded-lg bg-[#FDF3E7] border border-[#D4A373] text-xs text-[#5C3A14]"
+          >
+            <div className="flex items-start gap-2">
+              <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5 text-[#9E3B2E]" aria-hidden="true" />
+              <div>
+                <p className="font-semibold">
+                  External map tile service temporarily unavailable or blocked offline
+                </p>
+                <p className="mt-0.5">
+                  Affected layer(s): {tileErrors.join(', ')}. All local corridor landmarks, archival
+                  photographs, and 2026 Mining Remediation Authority plates remain available offline.
+                </p>
+              </div>
+            </div>
+            <button
+              type="button"
+              onClick={() => setTileErrors([])}
+              className="text-xs font-semibold underline shrink-0 cursor-pointer"
+            >
+              Dismiss
+            </button>
+          </div>
+        )}
+      </section>
+
+      {/* Main Map Canvas + Height-Matched Docked Right Rail (Era Tour / Landmark Inspector) */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+        <section
+          aria-label="Interactive corridor map"
+          className="lg:col-span-8 bg-white rounded-xl border border-surface-divider overflow-hidden shadow-xs flex flex-col lg:h-[646px]"
+        >
+          <div
+            ref={mapContainerRef}
+            data-testid="historic-map-canvas"
+            role="region"
+            aria-label="Interactive corridor map canvas centred on 962 Leek Road"
+            className="w-full h-[460px] sm:h-[520px] lg:h-[580px] lg:flex-1 bg-[#EFEAE0] relative z-10"
+          />
+
+          {/* Compact Mobile Tour Stepper directly below map canvas on < lg */}
+          {tourActive && (
+            <div
+              aria-label="Mobile era tour controls"
+              className="lg:hidden px-3 py-2 bg-[#F7F4EE] border-t-2 border-[#9E3B2E] flex items-center justify-between gap-2"
+            >
+              <div className="min-w-0 flex items-center gap-1.5 text-xs font-mono-ref">
+                <span className="px-2 py-0.5 rounded bg-[#9E3B2E] text-white font-semibold whitespace-nowrap">
+                  Stop {activeTourStop.stepNumber}/{GUIDED_TOUR_STOPS.length}
+                </span>
+                <span className="text-[#1E1C1A] font-semibold truncate">
+                  {activeTourStop.era}
+                </span>
+              </div>
+              <div className="flex items-center gap-1.5 shrink-0">
+                <button
+                  type="button"
+                  onClick={() => applyTourStop(tourStepIndex - 1)}
+                  disabled={tourStepIndex === 0}
+                  aria-label="Previous tour stop"
+                  className="inline-flex items-center gap-0.5 px-2.5 py-1.5 rounded-lg bg-white text-[#1E1C1A] border border-control-border hover:bg-[#EFEAE0] disabled:opacity-45 disabled:cursor-not-allowed text-xs font-semibold cursor-pointer"
+                >
+                  <ChevronLeft className="w-3.5 h-3.5" aria-hidden="true" />
+                  <span>Prev</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => applyTourStop(tourStepIndex + 1)}
+                  disabled={tourStepIndex === GUIDED_TOUR_STOPS.length - 1}
+                  aria-label="Next tour stop"
+                  className="inline-flex items-center gap-0.5 px-2.5 py-1.5 rounded-lg bg-[#9E3B2E] text-white hover:bg-[#7F2E24] disabled:opacity-45 disabled:cursor-not-allowed text-xs font-semibold cursor-pointer"
+                >
+                  <span>Next</span>
+                  <ChevronRight className="w-3.5 h-3.5" aria-hidden="true" />
+                </button>
+              </div>
+            </div>
+          )}
+
+          {/* Legend & Attribution Strip */}
+          <div className="shrink-0 px-4 py-3 bg-[#F7F4EE] border-t border-surface-divider flex flex-wrap items-center justify-between gap-2 text-xs text-[#57524C]">
+            <div className="flex flex-wrap items-center gap-3">
+              <span className="inline-flex items-center gap-1.5">
+                <span className="w-2.5 h-2.5 rounded-full bg-[#9E3B2E]" aria-hidden="true" />
+                <span>962 Target</span>
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <span className="w-2.5 h-2.5 rounded-full bg-[#2B3A4A]" aria-hidden="true" />
+                <span>Core Landmark</span>
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <span className="w-2.5 h-2.5 rounded-full bg-[#4A6378]" aria-hidden="true" />
+                <span>Corridor Photo</span>
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <span className="w-2.5 h-2.5 rounded-full bg-[#7C5A3B]" aria-hidden="true" />
+                <span>Colliery / Mining</span>
+              </span>
+            </div>
+            <span className="font-mono-ref text-[11px]">
+              Tiles: OSM · Esri · NLS Historic OS · BGS WMS (OGL v3.0)
+            </span>
+          </div>
+        </section>
+
+        {/* Height-Matched Right Rail: Docked Guided Era Tour or Selected-Landmark Inspector */}
+        <aside
+          aria-label="Selected map landmark details"
+          className="lg:col-span-4 bg-white rounded-xl border border-surface-divider overflow-hidden shadow-xs flex flex-col lg:h-[646px] lg:max-h-[646px] print:h-auto print:max-h-none print:overflow-visible"
+        >
+          {/* Compact Rail Mode Switcher when Guided Era Tour is Active */}
+          {tourActive && (
+            <div className="shrink-0 p-2.5 bg-[#F7F4EE] border-b border-surface-divider">
+              <div
+                role="group"
+                aria-label="Side rail mode"
+                className="grid grid-cols-2 gap-1 p-1 bg-[#EFEAE0] rounded-lg border border-surface-divider"
+              >
+                <button
+                  type="button"
+                  aria-pressed={railMode === 'tour'}
+                  onClick={() => setRailMode('tour')}
+                  className={`py-1.5 px-2 text-xs font-semibold rounded-md transition-colors cursor-pointer ${
+                    railMode === 'tour'
+                      ? 'bg-[#9E3B2E] text-white shadow-xs'
+                      : 'text-[#1E1C1A] hover:bg-white/70'
+                  }`}
+                >
+                  Era Tour
+                </button>
+                <button
+                  type="button"
+                  aria-pressed={railMode === 'landmark'}
+                  onClick={() => setRailMode('landmark')}
+                  className={`py-1.5 px-2 text-xs font-semibold rounded-md transition-colors cursor-pointer ${
+                    railMode === 'landmark'
+                      ? 'bg-[#2B3A4A] text-white shadow-xs'
+                      : 'text-[#1E1C1A] hover:bg-white/70'
+                  }`}
+                >
+                  Landmark Details
+                </button>
+              </div>
+            </div>
+          )}
+
+          {tourActive && railMode === 'tour' ? (
+            /* Docked Guided Era Tour Panel */
+            <section
+              aria-label="Guided Era Tour"
+              className="flex-1 min-h-0 flex flex-col overflow-hidden"
+            >
+              <div className="sr-only" role="status" aria-live="polite">
+                Stop {activeTourStop.stepNumber} of {GUIDED_TOUR_STOPS.length}: {activeTourStop.era}{' '}
+                {activeTourStop.title}. {activeTourStop.layerNote}.
+              </div>
+
+              {/* Fixed Tour Header & Stepper Controls */}
+              <div className="shrink-0 p-4 pb-3 border-b border-surface-divider space-y-2.5">
+                <div className="flex items-center justify-between gap-1.5">
+                  <div className="flex items-center gap-1 text-[11px] font-mono-ref min-w-0">
+                    <span className="px-1.5 py-0.5 rounded bg-[#9E3B2E] text-white font-semibold whitespace-nowrap">
+                      Stop {activeTourStop.stepNumber} of {GUIDED_TOUR_STOPS.length}
+                    </span>
+                    <span className="px-1.5 py-0.5 rounded bg-[#EFEAE0] text-[#2B3A4A] font-semibold whitespace-nowrap truncate">
+                      {activeTourStop.era}
+                    </span>
+                  </div>
+
+                  <div className="flex items-center gap-1 shrink-0">
+                    <button
+                      type="button"
+                      onClick={() => applyTourStop(tourStepIndex - 1)}
+                      disabled={tourStepIndex === 0}
+                      className="inline-flex items-center gap-0.5 px-1.5 py-1 min-h-[28px] rounded-md bg-white text-[#1E1C1A] border border-control-border hover:bg-[#EFEAE0] disabled:opacity-45 disabled:cursor-not-allowed text-[11px] font-semibold cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2B3A4A]"
+                    >
+                      <ChevronLeft className="w-3 h-3" aria-hidden="true" />
+                      <span>Previous</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => applyTourStop(tourStepIndex + 1)}
+                      disabled={tourStepIndex === GUIDED_TOUR_STOPS.length - 1}
+                      className="inline-flex items-center gap-0.5 px-1.5 py-1 min-h-[28px] rounded-md bg-[#9E3B2E] text-white hover:bg-[#7F2E24] disabled:opacity-45 disabled:cursor-not-allowed text-[11px] font-semibold cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2B3A4A]"
+                    >
+                      <span>Next</span>
+                      <ChevronRight className="w-3 h-3" aria-hidden="true" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={handleExitTour}
+                      aria-label="Exit Guided Era Tour"
+                      className="inline-flex items-center justify-center p-1 min-h-[28px] min-w-[28px] rounded-md bg-white text-[#2B3A4A] border border-control-border hover:bg-[#EFEAE0] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2B3A4A]"
+                    >
+                      <X className="w-3.5 h-3.5" aria-hidden="true" />
+                    </button>
+                  </div>
+                </div>
+
+                <h3 className="text-base font-bold text-[#1E1C1A] leading-snug">
+                  {activeTourStop.title}
+                </h3>
+
+                {/* Clickable Compact Numbered Stop Pills 1..6 */}
+                <nav aria-label="Guided Era Tour stops" className="flex flex-wrap items-center gap-1.5">
+                  {GUIDED_TOUR_STOPS.map((stop, idx) => {
+                    const isCurrent = idx === tourStepIndex;
+                    return (
+                      <button
+                        key={stop.id}
+                        type="button"
+                        aria-current={isCurrent ? 'step' : undefined}
+                        onClick={() => applyTourStop(idx)}
+                        title={`${stop.stepNumber}. ${stop.era} · ${stop.shortTitle}`}
+                        className={`w-7 h-7 rounded-full text-xs font-semibold font-mono-ref border transition-colors cursor-pointer flex items-center justify-center focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2B3A4A] ${
+                          isCurrent
+                            ? 'bg-[#9E3B2E] text-white border-[#9E3B2E]'
+                            : 'bg-[#F7F4EE] text-[#1E1C1A] border-control-border hover:bg-[#EFEAE0]'
+                        }`}
+                      >
+                        <span aria-hidden="true">{stop.stepNumber}</span>
+                        <span className="sr-only">
+                          {stop.stepNumber}. {stop.era} · {stop.shortTitle}
+                        </span>
+                      </button>
+                    );
+                  })}
+                </nav>
+              </div>
+
+              {/* Internally Scrollable Tour Narrative, Plates & Citations */}
+              <div className="flex-1 min-h-0 overflow-y-auto p-4 space-y-4">
+                <p className="text-xs font-mono-ref text-[#57524C] bg-[#F7F4EE] px-2.5 py-1.5 rounded border border-surface-divider">
+                  {activeTourStop.layerNote}
+                </p>
+
+                <p className="text-sm text-[#1E1C1A] leading-relaxed">{activeTourStop.narrative}</p>
+
+                {/* Linked Archival Photo Thumbnails (Uncropped object-contain) */}
+                {activeTourGalleryItems.length > 0 && (
+                  <div className="space-y-2 pt-2 border-t border-surface-divider">
+                    <span className="block text-[11px] font-mono-ref uppercase tracking-wider text-[#57524C]">
+                      Era Evidence Plates ({activeTourGalleryItems.length})
+                    </span>
+                    <div className="grid grid-cols-2 gap-2.5">
+                      {activeTourGalleryItems.map((item) => (
+                        <PlateTriggerButton
+                          key={item.file}
+                          onClick={() => onSelectImage(item, activeTourGalleryItems)}
+                          srOnlyText={`, ${item.caption}`}
+                          className="group text-left bg-white rounded-lg border border-control-border overflow-hidden hover:border-[#9E3B2E] transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2B3A4A]"
+                        >
+                          <span className="h-36 bg-[#EFEAE0] p-1.5 flex items-center justify-center overflow-hidden">
+                            <ResponsivePicture
+                              file={item.file}
+                              alt=""
+                              variant={item.variant}
+                              mode="responsive"
+                              sizes="(min-width: 1024px) 180px, 45vw"
+                              loading="eager"
+                              pictureClassName="flex items-center justify-center w-full h-full"
+                              className="max-w-full max-h-full w-auto h-auto object-contain group-hover:scale-[1.02] transition-transform"
+                            />
+                          </span>
+                          <span className="block p-2 text-[11px] font-medium text-[#1E1C1A] leading-snug">
+                            {item.archiveRef || item.date}
+                          </span>
+                        </PlateTriggerButton>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                <div className="pt-2 border-t border-surface-divider">
+                  <CitationList sourceIds={activeTourStop.sourceIds} sources={SOURCES} compact />
+                </div>
+              </div>
+            </section>
+          ) : (
+            /* Selected-Landmark Inspector with Fixed Header, 3-Tab Switcher & Scrollable Body */
+            <div className="flex-1 min-h-0 flex flex-col overflow-hidden">
+              {/* Fixed Landmark Header & Tablist */}
+              <div className="shrink-0 px-4 pt-3.5 pb-2.5 border-b border-surface-divider space-y-2.5 bg-white">
+                <div className="space-y-1">
+                  <div className="flex flex-wrap items-center gap-1.5 text-[11px] font-mono-ref">
+                    <span className="px-2 py-0.5 rounded bg-[#9E3B2E]/10 text-[#9E3B2E]">
+                      {selectedLandmark.era}
+                    </span>
+                    <span className="px-2 py-0.5 rounded bg-[#EFEAE0] text-[#2B3A4A]">
+                      {selectedLandmark.gridRef}
+                    </span>
+                    <span className="text-[#57524C]">
+                      {selectedLandmark.lat.toFixed(5)}°N, {Math.abs(selectedLandmark.lon).toFixed(5)}°W
+                    </span>
+                  </div>
+                  <h3 className="text-base font-bold text-[#1E1C1A] leading-snug">
+                    {selectedLandmark.title}
+                  </h3>
+                </div>
+
+                {/* WAI-ARIA 3-Tab Switcher: Overview / Plates (N) / Sources (N) */}
+                <div
+                  role="tablist"
+                  aria-label="Landmark inspector sections"
+                  className="flex items-center gap-1 p-1 bg-[#F7F4EE] rounded-lg border border-surface-divider"
+                >
+                  {inspectorTabs.map((tab, idx) => {
+                    const active = inspectorTab === tab.id;
+                    return (
+                      <button
+                        key={tab.id}
+                        ref={(el) => {
+                          inspectorTabRefs.current[tab.id] = el;
+                        }}
+                        type="button"
+                        role="tab"
+                        id={`inspector-tab-${tab.id}`}
+                        aria-selected={active}
+                        aria-controls={`inspector-panel-${tab.id}`}
+                        tabIndex={active ? 0 : -1}
+                        onClick={() => setInspectorTab(tab.id)}
+                        onKeyDown={(e) => handleInspectorTabKeyDown(e, idx)}
+                        className={`flex-1 py-1.5 px-2 rounded-md text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2B3A4A] ${
+                          active
+                            ? 'bg-[#2B3A4A] text-white shadow-xs'
+                            : 'text-[#57524C] hover:text-[#1E1C1A] hover:bg-white/70'
+                        }`}
+                      >
+                        {tab.label}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              {/* Internally Scrollable Tab Panel Content */}
+              <div className="flex-1 min-h-0 overflow-y-auto print:overflow-visible">
+                {inspectorTab === 'overview' && (
+                  <div
+                    role="tabpanel"
+                    id="inspector-panel-overview"
+                    aria-labelledby="inspector-tab-overview"
+                  >
+                    {selectedGalleryItem && (
+                      <PlateTriggerButton
+                        onClick={() => onSelectImage(selectedGalleryItem, GALLERY_ITEMS)}
+                        srOnlyText={`: ${selectedGalleryItem.caption}`}
+                        className="flex items-center justify-center w-full bg-[#EFEAE0] p-2 border-b border-[#DFD8CC] relative group cursor-pointer focus-visible:outline-[#2B3A4A] focus-visible:outline-offset-[-3px]"
+                      >
+                        <ResponsivePicture
+                          file={selectedGalleryItem.file}
+                          alt=""
+                          variant={selectedGalleryItem.variant}
+                          mode="responsive"
+                          sizes="(min-width: 1024px) 380px, 100vw"
+                          loading="eager"
+                          pictureClassName="flex items-center justify-center w-full"
+                          className="max-w-full max-h-72 w-auto h-auto object-contain group-hover:opacity-95 transition-opacity"
+                        />
+                        <span className="absolute bottom-2 right-2 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#1E1C1A]/85 text-[#F7F4EE] text-xs font-medium">
+                          <Eye className="w-3.5 h-3.5" aria-hidden="true" />
+                          <span>Inspect Plate</span>
+                        </span>
+                      </PlateTriggerButton>
+                    )}
+
+                    <div className="p-4 space-y-3.5">
+                      <p className="text-sm text-[#57524C] leading-relaxed">
+                        {selectedLandmark.summary}
+                      </p>
+
+                      {/* Primary Lightbox & Gallery Buttons */}
+                      <div className="flex flex-wrap gap-2">
+                        {selectedGalleryItem && (
+                          <button
+                            type="button"
+                            onClick={() => onSelectImage(selectedGalleryItem, GALLERY_ITEMS)}
+                            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#9E3B2E] text-white hover:bg-[#7F2E24] text-xs font-semibold cursor-pointer"
+                          >
+                            <ImageIcon className="w-3.5 h-3.5" aria-hidden="true" />
+                            <span>Open in Lightbox</span>
+                          </button>
+                        )}
+                        {onJumpToGallery && (
+                          <button
+                            type="button"
+                            onClick={onJumpToGallery}
+                            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#F7F4EE] text-[#2B3A4A] border border-control-border hover:bg-[#EFEAE0] text-xs font-semibold cursor-pointer"
+                          >
+                            <span>Browse Full Gallery</span>
+                          </button>
+                        )}
+                      </div>
+
+                      {/* Open Street-Level & Historic Map Deep Links */}
+                      <div className="space-y-2 pt-3 border-t border-surface-divider">
+                        <div className="flex items-center gap-1.5 text-[11px] font-mono-ref uppercase tracking-wider text-[#57524C]">
+                          <Compass className="w-3.5 h-3.5" aria-hidden="true" />
+                          <span>Free Open Street-Level &amp; Map Views</span>
+                        </div>
+                        <div className="grid grid-cols-2 gap-2 text-xs">
+                          <a
+                            href={buildPanoramaxUrl(selectedLandmark.lat, selectedLandmark.lon)}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center justify-between px-2.5 py-2 rounded-lg bg-[#F7F4EE] border border-control-border text-[#2B3A4A] hover:border-[#2B3A4A] font-medium"
+                          >
+                            <span>Panoramax</span>
+                            <ExternalLink className="w-3 h-3 shrink-0" aria-hidden="true" />
+                            <span className="sr-only"> (opens in new tab)</span>
+                          </a>
+                          <a
+                            href={buildMapillaryUrl(selectedLandmark.lat, selectedLandmark.lon)}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center justify-between px-2.5 py-2 rounded-lg bg-[#F7F4EE] border border-control-border text-[#2B3A4A] hover:border-[#2B3A4A] font-medium"
+                          >
+                            <span>Mapillary</span>
+                            <ExternalLink className="w-3 h-3 shrink-0" aria-hidden="true" />
+                            <span className="sr-only"> (opens in new tab)</span>
+                          </a>
+                          <a
+                            href={buildGeographUrl(selectedLandmark.gridSquare)}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center justify-between px-2.5 py-2 rounded-lg bg-[#F7F4EE] border border-control-border text-[#2B3A4A] hover:border-[#2B3A4A] font-medium"
+                          >
+                            <span>Geograph {selectedLandmark.gridSquare}</span>
+                            <ExternalLink className="w-3 h-3 shrink-0" aria-hidden="true" />
+                            <span className="sr-only"> (opens in new tab)</span>
+                          </a>
+                          <a
+                            href={buildNlsSideBySideUrl(selectedLandmark.lat, selectedLandmark.lon)}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center justify-between px-2.5 py-2 rounded-lg bg-[#F7F4EE] border border-control-border text-[#2B3A4A] hover:border-[#2B3A4A] font-medium"
+                          >
+                            <span>NLS Side-by-Side</span>
+                            <ExternalLink className="w-3 h-3 shrink-0" aria-hidden="true" />
+                            <span className="sr-only"> (opens in new tab)</span>
+                          </a>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                )}
+
+                {inspectorTab === 'plates' && secondaryGalleryItems.length > 0 && (
+                  <div
+                    role="tabpanel"
+                    id="inspector-panel-plates"
+                    aria-labelledby="inspector-tab-plates"
+                    className="p-4 space-y-2.5"
+                  >
+                    <p className="text-[11px] font-mono-ref uppercase tracking-wider text-[#57524C]">
+                      Linked Archival Plates ({secondaryGalleryItems.length})
+                    </p>
+                    <div className="space-y-2">
+                      {secondaryGalleryItems.map((item) => (
+                        <button
+                          key={item.file}
+                          type="button"
+                          onClick={() => onSelectImage(item, GALLERY_ITEMS)}
+                          className="w-full text-left flex items-center gap-3 p-2 rounded-lg bg-[#F7F4EE] border border-control-border hover:border-[#9E3B2E] hover:bg-[#EFEAE0]/70 transition-colors cursor-pointer group focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2B3A4A]"
+                        >
+                          <span className="w-16 h-12 shrink-0 rounded bg-[#EFEAE0] p-0.5 flex items-center justify-center overflow-hidden border border-surface-divider">
+                            <ResponsivePicture
+                              file={item.file}
+                              alt=""
+                              variant={item.variant}
+                              mode="responsive"
+                              sizes="64px"
+                              loading="lazy"
+                              pictureClassName="flex items-center justify-center w-full h-full"
+                              className="max-w-full max-h-full w-auto h-auto object-contain"
+                            />
+                          </span>
+                          <span className="min-w-0 flex-1 space-y-0.5">
+                            <span className="block text-xs font-semibold text-[#1E1C1A] group-hover:text-[#9E3B2E] truncate">
+                              {item.archiveRef || item.date}
+                            </span>
+                            <span className="block text-[11px] text-[#57524C] line-clamp-2 leading-snug">
+                              {item.caption}
+                            </span>
+                          </span>
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                {inspectorTab === 'sources' && (
+                  <div
+                    role="tabpanel"
+                    id="inspector-panel-sources"
+                    aria-labelledby="inspector-tab-sources"
+                    className="p-4"
+                  >
+                    <CitationList sourceIds={selectedLandmark.sourceIds} sources={SOURCES} compact />
+                  </div>
+                )}
+              </div>
+            </div>
+          )}
+        </aside>
+      </div>
+
+      {/* Underground Colliery & BGS Geology Layer Toggles + Pin Category Filters */}
+      <section
+        aria-label="Underground layers and map pin filters"
+        className="bg-white rounded-xl border border-surface-divider p-4 sm:p-5 space-y-3.5 shadow-xs"
+      >
+        <div className="space-y-2">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-1.5 text-xs font-mono-ref uppercase tracking-wider text-[#2B3A4A]">
               <Pickaxe className="w-3.5 h-3.5" aria-hidden="true" />
@@ -606,7 +1173,7 @@ export default function HistoricMapTab({ onSelectImage, onJumpToGallery }: Histo
               >
                 View 2026 MRA Mine Entries Plate
               </button>
-              <span aria-hidden="true" className="text-[#DFD8CC]">
+              <span aria-hidden="true" className="text-[#57524C]">
                 ·
               </span>
               <button
@@ -691,344 +1258,7 @@ export default function HistoricMapTab({ onSelectImage, onJumpToGallery }: Histo
             );
           })}
         </div>
-
-        {/* Graceful Fallback Notice if an External Tile/WMS Endpoint Fails */}
-        {tileErrors.length > 0 && (
-          <div
-            role="status"
-            aria-live="polite"
-            className="flex items-start justify-between gap-3 p-3 rounded-lg bg-[#FDF3E7] border border-[#D4A373] text-xs text-[#5C3A14]"
-          >
-            <div className="flex items-start gap-2">
-              <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5 text-[#9E3B2E]" aria-hidden="true" />
-              <div>
-                <p className="font-semibold">
-                  External map tile service temporarily unavailable or blocked offline
-                </p>
-                <p className="mt-0.5">
-                  Affected layer(s): {tileErrors.join(', ')}. All local corridor landmarks, archival
-                  photographs, and 2026 Mining Remediation Authority plates remain available offline.
-                </p>
-              </div>
-            </div>
-            <button
-              type="button"
-              onClick={() => setTileErrors([])}
-              className="text-xs font-semibold underline shrink-0 cursor-pointer"
-            >
-              Dismiss
-            </button>
-          </div>
-        )}
       </section>
-
-      {/* Interactive Guided Era Tour Walkthrough Card */}
-      {tourActive && (
-        <section
-          aria-label="Guided Era Tour"
-          className="bg-[#F7F4EE] rounded-xl border-2 border-[#9E3B2E] p-5 sm:p-6 space-y-4 shadow-xs"
-        >
-          <div className="sr-only" role="status" aria-live="polite">
-            Stop {activeTourStop.stepNumber} of {GUIDED_TOUR_STOPS.length}: {activeTourStop.era}{' '}
-            {activeTourStop.title}. {activeTourStop.layerNote}.
-          </div>
-
-          <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-3">
-            <div className="space-y-1">
-              <div className="flex flex-wrap items-center gap-2 text-xs font-mono-ref">
-                <span className="px-2 py-0.5 rounded bg-[#9E3B2E] text-white font-semibold">
-                  Stop {activeTourStop.stepNumber} of {GUIDED_TOUR_STOPS.length}
-                </span>
-                <span className="px-2 py-0.5 rounded bg-[#2B3A4A] text-white font-semibold">
-                  {activeTourStop.era}
-                </span>
-                <span className="text-[#57524C]">{activeTourStop.layerNote}</span>
-              </div>
-              <h3 className="text-xl font-bold text-[#1E1C1A]">{activeTourStop.title}</h3>
-            </div>
-
-            <div className="flex items-center gap-2 shrink-0">
-              <button
-                type="button"
-                onClick={() => applyTourStop(tourStepIndex - 1)}
-                disabled={tourStepIndex === 0}
-                className="inline-flex items-center gap-1 px-3 py-2 min-h-[38px] rounded-lg bg-white text-[#1E1C1A] border border-control-border hover:bg-[#EFEAE0] disabled:opacity-45 disabled:cursor-not-allowed text-xs font-semibold cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2B3A4A]"
-              >
-                <ChevronLeft className="w-3.5 h-3.5" aria-hidden="true" />
-                <span>Previous</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => applyTourStop(tourStepIndex + 1)}
-                disabled={tourStepIndex === GUIDED_TOUR_STOPS.length - 1}
-                className="inline-flex items-center gap-1 px-3 py-2 min-h-[38px] rounded-lg bg-[#9E3B2E] text-white hover:bg-[#7F2E24] disabled:opacity-45 disabled:cursor-not-allowed text-xs font-semibold cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2B3A4A]"
-              >
-                <span>Next</span>
-                <ChevronRight className="w-3.5 h-3.5" aria-hidden="true" />
-              </button>
-              <button
-                type="button"
-                onClick={handleExitTour}
-                aria-label="Exit Guided Era Tour"
-                className="inline-flex items-center justify-center p-2 min-h-[38px] min-w-[38px] rounded-lg bg-white text-[#2B3A4A] border border-control-border hover:bg-[#EFEAE0] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2B3A4A]"
-              >
-                <X className="w-4 h-4" aria-hidden="true" />
-              </button>
-            </div>
-          </div>
-
-          {/* Clickable Stop Pills 1..6 */}
-          <nav aria-label="Guided Era Tour stops" className="flex flex-wrap gap-1.5">
-            {GUIDED_TOUR_STOPS.map((stop, idx) => {
-              const isCurrent = idx === tourStepIndex;
-              return (
-                <button
-                  key={stop.id}
-                  type="button"
-                  aria-current={isCurrent ? 'step' : undefined}
-                  onClick={() => applyTourStop(idx)}
-                  className={`px-3 py-1.5 rounded-full text-xs font-semibold border transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2B3A4A] ${
-                    isCurrent
-                      ? 'bg-[#9E3B2E] text-white border-[#9E3B2E]'
-                      : 'bg-white text-[#1E1C1A] border-control-border hover:bg-[#EFEAE0]'
-                  }`}
-                >
-                  <span className="font-mono-ref mr-1">{stop.stepNumber}.</span>
-                  <span>{stop.era}</span>
-                  <span className="hidden sm:inline"> · {stop.shortTitle}</span>
-                </button>
-              );
-            })}
-          </nav>
-
-          <p className="prose-measure text-sm text-[#1E1C1A] leading-relaxed">
-            {activeTourStop.narrative}
-          </p>
-
-          {/* Linked Archival Photo Thumbnails */}
-          {activeTourGalleryItems.length > 0 && (
-            <div className="space-y-2">
-              <span className="block text-xs font-mono-ref uppercase tracking-wider text-[#57524C]">
-                Era Evidence Plates ({activeTourGalleryItems.length} — click to inspect in Lightbox)
-              </span>
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-                {activeTourGalleryItems.map((item) => (
-                  <PlateTriggerButton
-                    key={item.file}
-                    onClick={() => onSelectImage(item, activeTourGalleryItems)}
-                    srOnlyText={`, ${item.caption}`}
-                    className="group text-left bg-white rounded-lg border border-control-border overflow-hidden hover:border-[#9E3B2E] transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2B3A4A]"
-                  >
-                    <span className="block h-24 bg-[#2B3A4A] overflow-hidden">
-                      <ResponsivePicture
-                        file={item.file}
-                        alt=""
-                        variant={item.variant}
-                        mode="responsive"
-                        sizes="(min-width: 640px) 220px, 45vw"
-                        loading="eager"
-                        className="w-full h-full object-cover group-hover:scale-105 transition-transform"
-                      />
-                    </span>
-                    <span className="block p-2 text-[11px] font-medium text-[#1E1C1A] leading-snug">
-                      {item.archiveRef || item.date}
-                    </span>
-                  </PlateTriggerButton>
-                ))}
-              </div>
-            </div>
-          )}
-
-          <div className="pt-2 border-t border-surface-divider">
-            <CitationList sourceIds={activeTourStop.sourceIds} sources={SOURCES} compact />
-          </div>
-        </section>
-      )}
-
-      {/* Main Map Canvas + Selected Landmark Inspector Drawer */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        <section
-          aria-label="Interactive corridor map"
-          className="lg:col-span-8 bg-white rounded-xl border border-surface-divider overflow-hidden shadow-xs"
-        >
-          <div
-            ref={mapContainerRef}
-            data-testid="historic-map-canvas"
-            role="region"
-            aria-label="Interactive corridor map canvas centred on 962 Leek Road"
-            className="w-full h-[460px] sm:h-[520px] lg:h-[580px] bg-[#EFEAE0] relative z-10"
-          />
-
-          {/* Legend & Attribution Strip */}
-          <div className="px-4 py-3 bg-[#F7F4EE] border-t border-surface-divider flex flex-wrap items-center justify-between gap-2 text-xs text-[#57524C]">
-            <div className="flex flex-wrap items-center gap-3">
-              <span className="inline-flex items-center gap-1.5">
-                <span className="w-2.5 h-2.5 rounded-full bg-[#9E3B2E]" aria-hidden="true" />
-                <span>962 Target</span>
-              </span>
-              <span className="inline-flex items-center gap-1.5">
-                <span className="w-2.5 h-2.5 rounded-full bg-[#2B3A4A]" aria-hidden="true" />
-                <span>Core Landmark</span>
-              </span>
-              <span className="inline-flex items-center gap-1.5">
-                <span className="w-2.5 h-2.5 rounded-full bg-[#4A6378]" aria-hidden="true" />
-                <span>Corridor Photo</span>
-              </span>
-              <span className="inline-flex items-center gap-1.5">
-                <span className="w-2.5 h-2.5 rounded-full bg-[#7C5A3B]" aria-hidden="true" />
-                <span>Colliery / Mining</span>
-              </span>
-            </div>
-            <span className="font-mono-ref text-[11px]">
-              Tiles: OSM · Esri · NLS Historic OS · BGS WMS (OGL v3.0)
-            </span>
-          </div>
-        </section>
-
-        {/* Rich Selected-Landmark Inspector Panel */}
-        <aside
-          aria-label="Selected map landmark details"
-          className="lg:col-span-4 bg-white rounded-xl border border-surface-divider overflow-hidden shadow-xs"
-        >
-          {selectedGalleryItem && (
-            <PlateTriggerButton
-              onClick={() => onSelectImage(selectedGalleryItem, GALLERY_ITEMS)}
-              srOnlyText={`: ${selectedGalleryItem.caption}`}
-              className="block w-full bg-[#2B3A4A] relative group cursor-pointer focus-visible:outline-[#F7F4EE] focus-visible:outline-offset-[-3px]"
-            >
-              <ResponsivePicture
-                file={selectedGalleryItem.file}
-                alt=""
-                variant={selectedGalleryItem.variant}
-                mode="responsive"
-                sizes="(min-width: 1024px) 380px, 100vw"
-                loading="eager"
-                className="w-full h-52 object-cover group-hover:opacity-95 transition-opacity"
-              />
-              <span className="absolute bottom-2 right-2 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#1E1C1A]/85 text-[#F7F4EE] text-xs font-medium">
-                <Eye className="w-3.5 h-3.5" aria-hidden="true" />
-                <span>Inspect Plate</span>
-              </span>
-            </PlateTriggerButton>
-          )}
-
-          <div className="p-5 space-y-4">
-            <div className="space-y-1.5">
-              <div className="flex flex-wrap items-center gap-1.5 text-xs font-mono-ref">
-                <span className="px-2 py-0.5 rounded bg-[#9E3B2E]/10 text-[#9E3B2E]">
-                  {selectedLandmark.era}
-                </span>
-                <span className="px-2 py-0.5 rounded bg-[#EFEAE0] text-[#2B3A4A]">
-                  {selectedLandmark.gridRef}
-                </span>
-                <span className="text-[#57524C]">
-                  {selectedLandmark.lat.toFixed(5)}°N, {Math.abs(selectedLandmark.lon).toFixed(5)}°W
-                </span>
-              </div>
-              <h3 className="text-lg font-bold text-[#1E1C1A]">{selectedLandmark.title}</h3>
-              <p className="text-sm text-[#57524C] leading-relaxed">{selectedLandmark.summary}</p>
-            </div>
-
-            {/* Primary & Secondary Image Lightbox Buttons */}
-            <div className="flex flex-wrap gap-2">
-              {selectedGalleryItem && (
-                <button
-                  type="button"
-                  onClick={() => onSelectImage(selectedGalleryItem, GALLERY_ITEMS)}
-                  className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-[#9E3B2E] text-white hover:bg-[#7F2E24] text-xs font-semibold cursor-pointer"
-                >
-                  <ImageIcon className="w-3.5 h-3.5" aria-hidden="true" />
-                  <span>Open in Lightbox</span>
-                </button>
-              )}
-              {onJumpToGallery && (
-                <button
-                  type="button"
-                  onClick={onJumpToGallery}
-                  className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-[#F7F4EE] text-[#2B3A4A] border border-control-border hover:bg-[#EFEAE0] text-xs font-semibold cursor-pointer"
-                >
-                  <span>Browse Full Gallery</span>
-                </button>
-              )}
-            </div>
-
-            {secondaryGalleryItems.length > 0 && (
-              <div className="space-y-1.5 pt-2 border-t border-surface-divider">
-                <span className="block text-xs font-mono-ref uppercase tracking-wider text-[#57524C]">
-                  Linked Archival Plates ({secondaryGalleryItems.length})
-                </span>
-                <div className="flex flex-wrap gap-1.5">
-                  {secondaryGalleryItems.map((item) => (
-                    <button
-                      key={item.file}
-                      type="button"
-                      onClick={() => onSelectImage(item, GALLERY_ITEMS)}
-                      className="text-left text-xs px-2.5 py-1 rounded bg-[#F7F4EE] text-[#2B3A4A] border border-control-border hover:border-[#9E3B2E] hover:text-[#9E3B2E] cursor-pointer"
-                    >
-                      {item.file.replace(/\.(png|jpg)$/i, '').replace(/_/g, ' ')}
-                    </button>
-                  ))}
-                </div>
-              </div>
-            )}
-
-            {/* Open Street-Level & Historic Map Deep Links */}
-            <div className="space-y-2 pt-3 border-t border-surface-divider">
-              <div className="flex items-center gap-1.5 text-xs font-mono-ref uppercase tracking-wider text-[#57524C]">
-                <Compass className="w-3.5 h-3.5" aria-hidden="true" />
-                <span>Free Open Street-Level &amp; Map Views</span>
-              </div>
-              <div className="grid grid-cols-2 gap-2 text-xs">
-                <a
-                  href={buildPanoramaxUrl(selectedLandmark.lat, selectedLandmark.lon)}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center justify-between px-2.5 py-2 rounded-lg bg-[#F7F4EE] border border-control-border text-[#2B3A4A] hover:border-[#2B3A4A] font-medium"
-                >
-                  <span>Panoramax</span>
-                  <ExternalLink className="w-3 h-3 shrink-0" aria-hidden="true" />
-                  <span className="sr-only"> (opens in new tab)</span>
-                </a>
-                <a
-                  href={buildMapillaryUrl(selectedLandmark.lat, selectedLandmark.lon)}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center justify-between px-2.5 py-2 rounded-lg bg-[#F7F4EE] border border-control-border text-[#2B3A4A] hover:border-[#2B3A4A] font-medium"
-                >
-                  <span>Mapillary</span>
-                  <ExternalLink className="w-3 h-3 shrink-0" aria-hidden="true" />
-                  <span className="sr-only"> (opens in new tab)</span>
-                </a>
-                <a
-                  href={buildGeographUrl(selectedLandmark.gridSquare)}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center justify-between px-2.5 py-2 rounded-lg bg-[#F7F4EE] border border-control-border text-[#2B3A4A] hover:border-[#2B3A4A] font-medium"
-                >
-                  <span>Geograph {selectedLandmark.gridSquare}</span>
-                  <ExternalLink className="w-3 h-3 shrink-0" aria-hidden="true" />
-                  <span className="sr-only"> (opens in new tab)</span>
-                </a>
-                <a
-                  href={buildNlsSideBySideUrl(selectedLandmark.lat, selectedLandmark.lon)}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center justify-between px-2.5 py-2 rounded-lg bg-[#F7F4EE] border border-control-border text-[#2B3A4A] hover:border-[#2B3A4A] font-medium"
-                >
-                  <span>NLS Side-by-Side</span>
-                  <ExternalLink className="w-3 h-3 shrink-0" aria-hidden="true" />
-                  <span className="sr-only"> (opens in new tab)</span>
-                </a>
-              </div>
-            </div>
-
-            {/* Verified Archival Citations */}
-            <div className="pt-3 border-t border-surface-divider">
-              <CitationList sourceIds={selectedLandmark.sourceIds} sources={SOURCES} compact />
-            </div>
-          </div>
-        </aside>
-      </div>
 
       {/* Accessible Keyboard-Navigable Landmark & Corridor Photo Directory */}
       <section className="bg-white rounded-xl border border-surface-divider p-5 sm:p-6 space-y-4">
