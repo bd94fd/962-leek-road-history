@@ -217,13 +217,17 @@ describe('Wave 8 utilities', () => {
   it('exposes modular ARCHIVE_SEARCH_PROVIDERS indexing Guided Tours and gallery licences', () => {
     expect(ARCHIVE_SEARCH_PROVIDERS.length).toBeGreaterThanOrEqual(10);
     expect(GUIDED_TOURS).toHaveLength(2);
-    expect(MAP_LANDMARKS).toHaveLength(50);
+    expect(MAP_LANDMARKS).toHaveLength(53);
     expect(Object.keys(LOCAL_MAP_PLATES)).toEqual(
       expect.arrayContaining([
         'osm',
         'esri-aerial',
         'nls-6inch',
+        'nls-6inch-1st',
+        'nls-25inch',
         'nls-1inch',
+        'nls-25k',
+        'nls-natgrid-10k',
         'bucknall-hospital-1902',
       ])
     );
@@ -344,7 +348,7 @@ describe('Wave 8 UI components', () => {
       screen.getByRole('button', { name: /Clear licence filter \(Open & reusable\)/i })
     ).toBeTruthy();
     await user.click(screen.getByRole('button', { name: /1950s-1960s/i }));
-    expect(screen.getByText(/\d+ of 180 pictures/i)).toBeTruthy();
+    expect(screen.getByText(/\d+ of 232 pictures/i)).toBeTruthy();
 
     await user.click(screen.getByRole('button', { name: /All eras/i }));
     await user.click(screen.getByRole('button', { name: /Georeferenced only/i }));
@@ -390,8 +394,8 @@ describe('Wave 8 UI components', () => {
     await user.click(expandBentleyBtn);
     expect(screen.getByRole('button', { name: /Show fewer plates/i })).toBeTruthy();
 
-    // Caldon Canal 20-plate event also collapses to 6 pills with +14 hidden
-    const expandCaldonBtn = screen.getByRole('button', { name: /Show all 20 plates \(\+14\)/i });
+    // Caldon Canal 26-plate event also collapses to 6 pills with +20 hidden
+    const expandCaldonBtn = screen.getByRole('button', { name: /Show all 26 plates \(\+20\)/i });
     expect(expandCaldonBtn.getAttribute('aria-expanded')).toBe('false');
   });
 

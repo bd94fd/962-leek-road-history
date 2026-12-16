@@ -17,12 +17,20 @@ export interface MapBaseLayer {
 }
 
 export interface HistoricOverlayLayer {
-  id: 'nls-6inch' | 'nls-1inch' | 'bucknall-hospital-1902';
+  id:
+    | 'nls-6inch'
+    | 'nls-6inch-1st'
+    | 'nls-25inch'
+    | 'nls-1inch'
+    | 'nls-25k'
+    | 'nls-natgrid-10k'
+    | 'bucknall-hospital-1902';
   label: string;
   shortLabel: string;
   era: string;
   description: string;
   url?: string;
+  tms?: boolean;
   attribution: string;
   maxZoom: number;
   maxNativeZoom: number;
@@ -183,6 +191,24 @@ export const LOCAL_MAP_PLATES: Readonly<Record<LocalMapPlate['layerId'], LocalMa
       },
     ],
   },
+  'nls-6inch-1st': {
+    layerId: 'nls-6inch-1st',
+    label: 'Local 1883–1894 OS Six-Inch Sheet Staffs 012-SW Fallback Plate',
+    imageFile: 'commons_1883_1894_os_six_inch_staffs_012_sw.jpg',
+    bounds: [
+      [53.0185, -2.1675],
+      [53.0355, -2.1385],
+    ],
+  },
+  'nls-25inch': {
+    layerId: 'nls-25inch',
+    label: 'Local c.1900 OS 25-inch Abbey Hulton & Leek Road Fallback Plate',
+    imageFile: 'potteries_1900_os_abbey_hulton.jpg',
+    bounds: [
+      [53.0225, -2.1595],
+      [53.0325, -2.1425],
+    ],
+  },
   'nls-1inch': {
     layerId: 'nls-1inch',
     label: 'Local 1947 OS One-Inch Sheet 110 Plate',
@@ -190,6 +216,24 @@ export const LOCAL_MAP_PLATES: Readonly<Record<LocalMapPlate['layerId'], LocalMa
     bounds: [
       [53.0155, -2.1725],
       [53.0385, -2.1325],
+    ],
+  },
+  'nls-25k': {
+    layerId: 'nls-25k',
+    label: 'Local 1951 OS 1:25,000 First Series Corridor Fallback Plate (SJ 84/94)',
+    imageFile: 'sabre_1951_os25k_leek_road.png',
+    bounds: [
+      [53.0175, -2.1695],
+      [53.0365, -2.1355],
+    ],
+  },
+  'nls-natgrid-10k': {
+    layerId: 'nls-natgrid-10k',
+    label: 'Local 1951 OS National Grid Corridor Fallback Plate (SJ 84NE / SJ 94NW)',
+    imageFile: 'sabre_1951_os25k_leek_road.png',
+    bounds: [
+      [53.0175, -2.1695],
+      [53.0365, -2.1355],
     ],
   },
   'bucknall-hospital-1902': {
@@ -236,7 +280,33 @@ export const HISTORIC_OVERLAYS: readonly HistoricOverlayLayer[] = [
     attribution:
       'Historic Map: <a href="https://maps.nls.uk/" target="_blank" rel="noopener noreferrer">National Library of Scotland<span class="sr-only"> (opens in new tab)</span></a> (OS 6-inch, 1888–1913)',
     maxZoom: 18,
-    maxNativeZoom: 16,
+    maxNativeZoom: 17,
+  },
+  {
+    id: 'nls-6inch-1st',
+    label: 'OS 6-inch 1st Ed. Staffordshire (1874–1890)',
+    shortLabel: 'OS 6-inch 1st Ed. (1874–1890)',
+    era: '1874–1890',
+    description:
+      'First Edition Ordnance Survey Six-inch Staffordshire sheet (Staffs XII.SW) showing Bucknall, Abbey Hulton, and Leek Road before Trent Terrace was built.',
+    url: 'https://mapseries-tilesets.s3.amazonaws.com/os/six-inch-staffordshire/{z}/{x}/{y}.png',
+    attribution:
+      'Historic Map: <a href="https://maps.nls.uk/" target="_blank" rel="noopener noreferrer">National Library of Scotland<span class="sr-only"> (opens in new tab)</span></a> (OS 6-inch 1st Ed., 1874–1890)',
+    maxZoom: 18,
+    maxNativeZoom: 17,
+  },
+  {
+    id: 'nls-25inch',
+    label: 'OS 25-inch Staffordshire (1898–1900)',
+    shortLabel: 'OS 25-inch (1898–1900)',
+    era: '1898–1900',
+    description:
+      'Large-scale 1:2,500 Ordnance Survey County Series (Staffs XII.14) depicting plot 610 (1.407 acres), the Biddulph Valley Railway, and Signal Post immediately before Trent Terrace was built.',
+    url: 'https://mapseries-tilesets.s3.amazonaws.com/25_inch/stafford/{z}/{x}/{y}.png',
+    attribution:
+      'Historic Map: <a href="https://maps.nls.uk/" target="_blank" rel="noopener noreferrer">National Library of Scotland<span class="sr-only"> (opens in new tab)</span></a> (OS 25-inch Staffordshire, 1898–1900)',
+    maxZoom: 19,
+    maxNativeZoom: 18,
   },
   {
     id: 'nls-1inch',
@@ -249,7 +319,34 @@ export const HISTORIC_OVERLAYS: readonly HistoricOverlayLayer[] = [
     attribution:
       'Historic Map: <a href="https://maps.nls.uk/" target="_blank" rel="noopener noreferrer">National Library of Scotland<span class="sr-only"> (opens in new tab)</span></a> (OS One-Inch, 1898–1904)',
     maxZoom: 17,
-    maxNativeZoom: 15,
+    maxNativeZoom: 16,
+  },
+  {
+    id: 'nls-25k',
+    label: 'OS 1:25,000 First Series Colour (1937–1961)',
+    shortLabel: 'OS 1:25k Colour (1937–1961)',
+    era: '1937–1961',
+    description:
+      'Coloured interwar and post-war Ordnance Survey 1:25,000 Provisional / First Series (sheets SJ 84 & SJ 94) showing Trent Terrace, Bucknall Park, and the Caldon Canal.',
+    url: 'https://mapseries-tilesets.s3.amazonaws.com/os/25000/{z}/{x}/{y}.png',
+    tms: true,
+    attribution:
+      'Historic Map: <a href="https://maps.nls.uk/" target="_blank" rel="noopener noreferrer">National Library of Scotland<span class="sr-only"> (opens in new tab)</span></a> (OS 1:25,000, 1937–1961)',
+    maxZoom: 18,
+    maxNativeZoom: 16,
+  },
+  {
+    id: 'nls-natgrid-10k',
+    label: 'OS 1:10,560 National Grid (1949–1969)',
+    shortLabel: 'OS 1:10,560 Nat. Grid (1949–1969)',
+    era: '1949–1969',
+    description:
+      'Post-war Ordnance Survey Six-inch National Grid series (sheets SJ84NE & SJ94NW) showing completed Trent Terrace, Heath House Lane, and Bucknall Park.',
+    url: 'https://mapseries-tilesets.s3.amazonaws.com/os/britain10knatgrid/{z}/{x}/{y}.png',
+    attribution:
+      'Historic Map: <a href="https://maps.nls.uk/" target="_blank" rel="noopener noreferrer">National Library of Scotland<span class="sr-only"> (opens in new tab)</span></a> (OS 1:10,560 National Grid, 1949–1969)',
+    maxZoom: 18,
+    maxNativeZoom: 16,
   },
   {
     id: 'bucknall-hospital-1902',
@@ -806,7 +903,7 @@ const RAW_MAP_LANDMARKS: readonly RawMapLandmark[] = [
     lon: -2.16097,
     era: '2015 (Geograph 6868887)',
     summary:
-      'Steel lift bridge over the Caldon Canal directly beside Goodwin’s Ivy House Foundry at the southern industrial gateway of the Leek Road corridor (Roger Kidd, CC BY-SA 2.0).',
+      'Steel lift bridge over the Caldon Canal directly beside Goodwin’s Ivy House Foundry at the southern industrial gateway of the Leek Road corridor (Roger D Kidd, CC BY-SA 2.0).',
     imageFile: 'commons_2021_ivy_house_lift_bridge_6868887.jpg',
     secondaryImageFiles: [
       'commons_2007_ivy_house_lift_bridge_600707.jpg',
@@ -1109,30 +1206,56 @@ const RAW_MAP_LANDMARKS: readonly RawMapLandmark[] = [
     summary:
       'Cistercian monastery founded in 1223 by Henry de Audley adjacent to Leek Road in Abbey Hulton (Scheduled Monument 1021284; Heritage at Risk 48270; September 2025 drone survey 2K/24866). Endowed with Bucknall lands, mill, and fishery.',
     imageFile: 'commons_2017_hulton_abbey_5487625.jpg',
-    secondaryImageFiles: ['commons_2015_hulton_abbey_ruins_4393300.jpg'],
+    secondaryImageFiles: [
+      'pasttrack_1964_hulton_abbey_33113.jpg',
+      'commons_2015_hulton_abbey_ruins_4393300.jpg',
+      'commons_2015_hulton_abbey_foundations_4393311.jpg',
+      'commons_2015_hulton_abbey_stone_blocks_4393327.jpg',
+    ],
     sourceIds: [
       'historic_england_hulton_abbey',
       'vch_staffs_vol3_hulton_abbey',
       'vch_staffs_vol8_hulton',
+      'pasttrack_33113',
+      'commons_geograph_4393311',
+      'commons_geograph_4393327',
     ],
   },
   {
     id: 'trent-valley-abbey-hulton-1964',
-    title: 'Trent Valley & Abbey Hulton (1964 Bert Bentley Views)',
-    shortTitle: '1964 Trent Valley & Abbey Hulton',
+    title: 'Trent Valley & Abbey Hulton (1953–1965 Archival Views)',
+    shortTitle: 'Trent Valley & Abbey Hulton',
     category: 'Historic Photo',
     isCoreLandmark: false,
     lat: 53.0355,
     lon: -2.1475,
-    era: 'June–October 1964',
+    era: 'c.1953–1965',
     summary:
-      'Three 1964 Bert Bentley survey views (Past Track 33007, 33008, 33013) documenting the River Trent valley floor between Leek Road, the Caldon Canal, the dismantled Biddulph Valley railway line, and new bungalows along Fishpond Way.',
+      'Bert Bentley 1964 survey views (Past Track 33007, 33008, 33013, 33092, 33152, 33154), Ewart Morris’s c.1953 Birches Head Road crossing view, and Basil Jeuda’s 23 February 1965 Abbey Crossing photograph documenting the River Trent valley floor, Caldon Canal, Carmountside School, and Biddulph Valley line.',
     imageFile: 'pasttrack_1964_river_trent_33007.jpg',
     secondaryImageFiles: [
       'pasttrack_1964_trent_valley_33008.jpg',
       'pasttrack_1964_fishpond_way_33013.jpg',
+      'potteries_1953_birches_head_railway_crossing.jpg',
+      'pasttrack_1965_abbey_crossing_31637.jpg',
+      'pasttrack_1964_carmountside_school_33152.jpg',
+      'pasttrack_1964_leek_road_abbey_hulton_33154.jpg',
+      'pasttrack_1964_caldon_canal_abbey_hulton_33092.jpg',
+      'pasttrack_1920_caldon_canal_carmountside_32848.jpg',
+      'pasttrack_1900_birches_head_coop_7072.jpg',
     ],
-    sourceIds: ['pasttrack_38889_38886', 'vch_staffs_vol8_hulton', 'ea_flood_warning'],
+    sourceIds: [
+      'pasttrack_38889_38886',
+      'pasttrack_31637',
+      'pasttrack_33152',
+      'pasttrack_33154',
+      'pasttrack_33092',
+      'pasttrack_32848',
+      'pasttrack_7072',
+      'potteries_birches_head_crossing_1953',
+      'vch_staffs_vol8_hulton',
+      'ea_flood_warning',
+    ],
   },
   {
     id: 'bridge-near-abbey-hulton-2014',
@@ -1240,7 +1363,7 @@ const RAW_MAP_LANDMARKS: readonly RawMapLandmark[] = [
     lon: -2.151903,
     era: '2019 (Geograph 6370349)',
     summary:
-      'Widened narrowboat turning basin (winding hole) on the Caldon Canal near Birches Head immediately due north of the Trent Terrace / Leek Road corridor (Roger Kidd, CC BY-SA 2.0).',
+      'Widened narrowboat turning basin (winding hole) on the Caldon Canal near Birches Head immediately due north of the Trent Terrace / Leek Road corridor (Roger D Kidd, CC BY-SA 2.0).',
     imageFile: 'commons_2019_winding_hole_birches_head_6370349.jpg',
     sourceIds: ['sro_d3191_1_2', 'tna_cou1_231', 'commons_birches_head_winding_hole_2019'],
   },
@@ -1419,6 +1542,102 @@ const RAW_MAP_LANDMARKS: readonly RawMapLandmark[] = [
       'bfa_1937_epw053357_bucknall_new_road.jpg',
     ],
     sourceIds: ['commons_geograph_6868726', 'commons_geograph_6868760'],
+  },
+  {
+    id: 'milton-railway-station',
+    title: 'Milton Railway Station (Stoke–Leek Line)',
+    shortTitle: 'Milton Station',
+    category: 'Historic Photo',
+    isCoreLandmark: false,
+    lat: 53.0496,
+    lon: -2.1372,
+    era: '1867–1964 / 2018–2020',
+    summary:
+      'Original 1867 North Staffordshire Railway station on Maunders Road along the Stoke–Leek branch line (passenger services ended 1956, freight continued until 1988). Recorded by Bert Bentley in June 1964 alongside modern views of the surviving station building and Biddulph Valley Way.',
+    imageFile: 'pasttrack_1964_milton_station_entrance_33178.jpg',
+    secondaryImageFiles: [
+      'pasttrack_1964_milton_station_platform_33141.jpg',
+      'commons_2018_former_milton_station_building.jpg',
+      'commons_2019_milton_disused_station_6067313.jpg',
+      'commons_2020_biddulph_valley_way_milton_6411441.jpg',
+      'pasttrack_1964_biddulph_valley_milton_road_33155.jpg',
+      'pasttrack_1964_biddulph_valley_norton_colliery_33197.jpg',
+    ],
+    sourceIds: [
+      'pasttrack_33178',
+      'pasttrack_33141',
+      'pasttrack_33155',
+      'pasttrack_33197',
+      'commons_milton_station_2018',
+      'commons_geograph_6067313',
+      'commons_geograph_6411441',
+    ],
+  },
+  {
+    id: 'milton-crossroads-caldon-canal',
+    title: 'Milton Crossroads, St Philip & St James & Caldon Canal',
+    shortTitle: 'Milton Crossroads & Canal',
+    category: 'Historic Photo',
+    isCoreLandmark: false,
+    lat: 53.0468,
+    lon: -2.1338,
+    era: '1900–2019',
+    summary:
+      'Historic heart of Milton village along Leek Road (A5009) and the Caldon Canal, linking Edwardian views of St Philip & St James Church (1848), Millrise & Leigh Memorial chapels, Johnson Brothers pottery narrowboats, and the 1915–1920 military funeral at Milton crossroads.',
+    imageFile: 'pasttrack_1964_caldon_canal_milton_bridge_33171.jpg',
+    secondaryImageFiles: [
+      'potteries_1900s_st_philip_st_james_milton_postcard.jpg',
+      'commons_2015_st_philip_st_james_milton_4518074.jpg',
+      'pasttrack_1915_1920_military_funeral_milton_crossroads_48513.jpg',
+      'pasttrack_1910_1912_ancient_shepherds_milton_48508.jpg',
+      'pasttrack_1930_1940_caldon_canal_johnson_boats_milton_30539.jpg',
+      'commons_1985_johnson_narrowboats_milton_3318467.jpg',
+      'commons_2019_canal_milemarker_milton_6378905.jpg',
+      'pasttrack_1960_cruck_house_easters_road_milton_10682.jpg',
+      'pasttrack_1964_congregational_chapel_millrise_milton_33157.jpg',
+      'pasttrack_1964_millrise_road_milton_33181.jpg',
+      'pasttrack_1964_leigh_memorial_chapel_milton_33177.jpg',
+    ],
+    sourceIds: [
+      'pasttrack_33171',
+      'potteries_milton_st_philip_james',
+      'commons_geograph_4518074',
+      'pasttrack_48513',
+      'pasttrack_48508',
+      'pasttrack_30539',
+      'commons_geograph_3318467',
+      'commons_geograph_6378905',
+      'pasttrack_10682',
+      'pasttrack_33157',
+      'pasttrack_33181',
+      'pasttrack_33177',
+    ],
+  },
+  {
+    id: 'hardmans-tar-works-milton-leek-line',
+    title: 'Hardman’s Tar Works, British Aluminium & Leek Line, Milton',
+    shortTitle: 'Hardman’s & Milton Works',
+    category: 'Historic Photo',
+    isCoreLandmark: false,
+    lat: 53.0442,
+    lon: -2.1384,
+    era: '1900–2011',
+    summary:
+      'Industrial canal-and-rail corridor south-west of Milton crossroads where Josiah Hardman’s chemical and tar works sidings crossed the Caldon Canal alongside British Aluminium’s Redhills Road rolling mills (1897) and Buller’s electrical porcelain works.',
+    imageFile: 'pasttrack_1900_1910_hardmans_railway_bridge_milton_30530.jpg',
+    secondaryImageFiles: [
+      'pasttrack_1900_1910_hardmans_locomotive_leek_line_milton_31632.jpg',
+      'pasttrack_1964_milton_aluminium_works_redhills_33196.jpg',
+      'pasttrack_1964_stoke_leek_line_bullers_milton_33174.jpg',
+      'commons_2011_canal_disused_railway_milton_2488125.jpg',
+    ],
+    sourceIds: [
+      'pasttrack_30530',
+      'pasttrack_31632',
+      'pasttrack_33196',
+      'pasttrack_33174',
+      'commons_geograph_2488125',
+    ],
   },
 ];
 

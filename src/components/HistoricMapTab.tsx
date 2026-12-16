@@ -1231,6 +1231,7 @@ export default function HistoricMapTab({
       maxZoom: historicDef.maxZoom,
       maxNativeZoom: historicDef.maxNativeZoom,
       opacity: effectiveOpacity,
+      tms: Boolean(historicDef.tms),
     });
     let fallbackMounted = false;
     layer.on('tileload', () => clearTileError('historic'));

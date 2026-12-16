@@ -191,10 +191,10 @@ Comparing `962`'s neighbours documents the Edwardian terrace fabric (note that `
   - **`964 Leek Road`** (next door): [OnTheMarket `12615548`](https://www.onthemarket.com/details/12615548/)
 
 ### D. Newly Verified Public-Domain OS Maps & CC BY-SA Corridor Photographs (Wikimedia Commons)
-Added alongside the existing archive images with full structured provenance (<!-- sync:image-count:start -->**180 verified images total**<!-- sync:image-count:end --> across the archive, including 2 Internet Archive primary-source scans, Past Track `38887`, 5 Caldon Canal corridor photographs, and all **40 entries** in `src/data/commonsSources.json`: 38 numbered credits below, plus Bucknall & Northwood Station Geograph `1933424` in Section 4C and St Mary the Virgin Church Geograph `6493201` embedded in Section 13):
+Added alongside the existing archive images with full structured provenance (<!-- sync:image-count:start -->**232 verified images total**<!-- sync:image-count:end --> across the archive, including 2 Internet Archive primary-source scans, Past Track `38887`, 5 Caldon Canal corridor photographs, and all **40 entries** in `src/data/commonsSources.json`: 38 numbered credits below, plus Bucknall & Northwood Station Geograph `1933424` in Section 4C and St Mary the Virgin Church Geograph `6493201` embedded in Section 13):
 
 <!-- sync:section-4d-credits:start -->
-1. **1836 Ordnance Survey Drawing — City of Stoke-on-Trent (OSD 346, pre-railway Bucknall & Hanley corridor)** — Henry Stevens (Ordnance Survey Draughtsman), Open Government Licence v1.0 ([Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Ordnance_Survey_Drawings_-_City_Of_Stoke_On_Trent_(OSD_346).jpg) | [Open Government Licence v1.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/1/)).
+1. **1836 Ordnance Survey Drawing — City of Stoke-on-Trent (OSD 346, pre-railway Bucknall & Hanley corridor)** — [Stevens, Henry] - Draughtsman, Open Government Licence v1.0 ([Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Ordnance_Survey_Drawings_-_City_Of_Stoke_On_Trent_(OSD_346).jpg) | [Open Government Licence v1.0](https://nationalarchives.gov.uk/doc/open-government-licence/version/1/)).
 2. **1883–1894 Ordnance Survey Six-Inch Sheet Staffordshire 012-SW (Hanley, Bucknall & Biddulph Valley line)** — Ordnance Survey, Public domain ([Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Map_of_Staffordshire_OS_Map_name_012-SW,_Ordnance_Survey,_1883-1894.tiff)).
 3. **1947 Ordnance Survey One-Inch Sheet 110 (Stoke-on-Trent) showing Leek Road corridor prior to 1950s renumbering** — Director General of the Ordnance Survey, UK, Public domain ([Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Ordnance_Survey_One-Inch_Sheet_110_Stoke_on_Trent,_Published_1947.jpg)).
 4. **July 1979 Stoniers bus breasting the rise at Ivy House Bridge on the Leek Road corridor (Geograph 7449824)** — Alan Murray-Rust, CC BY-SA 2.0 ([Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Breasting_the_rise_%E2%80%93_1979_-_geograph.org.uk_-_7449824.jpg)).
@@ -203,7 +203,7 @@ Added alongside the existing archive images with full structured provenance (<!-
 7. **Filling the ladle at Goodwin Steel Castings (Ivy House Foundry, Hanley — established 1883)** — Goodwin Steel Castings, CC BY-SA 2.0 ([Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Filling_the_ladle.jpg)).
 8. **Bucknall & Northwood Station (disused) trackbed behind Trent Terrace, May 2020 (Geograph 6486867)** — Brian Deegan, CC BY-SA 2.0 ([Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Bucknall_%26_Northwood_Station_(Disused)_(geograph_6486867).jpg)).
 9. **1775 William Yates Map of North Staffordshire showing the pre-turnpike Bucknall, Hanley and River Trent corridor** — W Yates, Public domain ([Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Yates1775MapOfNorthStaffordshire.jpg)).
-10. **1818–1819 Greenwood & Walker Map of the County of Stafford surveying the Potteries, Bucknall and Trent Valley corridor** — Greenwood & Walker, Public domain ([Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Map_of_the_county_of_Stafford,_from_an_actual_survey_made_in_the_years_1818_%26_1819_..._Corrected_to_the_present_period_and_(IA_dr_map-of-the-county-of-stafford-from-an-actual-survey-made-in-the-years-1818-13302034).jpg)).
+10. **1818–1819 Greenwood & Walker Map of the County of Stafford surveying the Potteries, Bucknall and Trent Valley corridor** — Greenwood, Charles Greenwood, John, 1791-1867 J. & C. Walker (Firm) Walker, John, 1786-1873 Creighton, Richard Neele, Josiah, Public domain ([Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Map_of_the_county_of_Stafford,_from_an_actual_survey_made_in_the_years_1818_%26_1819_..._Corrected_to_the_present_period_and_(IA_dr_map-of-the-county-of-stafford-from-an-actual-survey-made-in-the-years-1818-13302034).jpg)).
 11. **1913 Josiah C. Wedgwood historical map from Staffordshire Pottery and its History illustrating the Six Towns and Bucknall hinterland** — Wedgwood, Josiah C. (Josiah Clement), 1872-1943, No restrictions ([Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Staffordshire_pottery_and_its_history_(1913)_(14586934407).jpg) | [Flickr Commons usage](https://www.flickr.com/commons/usage/)).
 12. **1962 Ordnance Survey One-Inch Sheet 110 (Stoke-on-Trent) showing Leek Road, Bucknall Park and the Biddulph Valley line in its final passenger year** — Director General of the Ordnance Survey, UK, Public domain ([Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Ordnance_Survey_One-Inch_Sheet_110_Stoke-on-Trent,_Published_1962.jpg)).
 13. **Aerial view of Bucknall Park Pond (3 September 2024) directly behind the Leek Road terrace and Biddulph Valley corridor** — Gkbediako, CC BY-SA 4.0 ([Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Aerial_view_of_Bucknall_Park_Pond.jpg) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)).
@@ -215,23 +215,23 @@ Added alongside the existing archive images with full structured provenance (<!-
 19. **Course of the disused Biddulph Valley railway behind the Leek Road corridor (Geograph 4068618)** — JThomas, CC BY-SA 2.0 ([Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Course_of_disused_railway_-_geograph.org.uk_-_4068618.jpg)).
 20. **Disused Biddulph Valley railway bridge crossing the Caldon Canal near Hanley and Bucknall (Geograph 6080362)** — Brian Deegan, CC BY-SA 2.0 ([Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Disused_railway_Bridge_crossing_the_Canal_-_geograph.org.uk_-_6080362.jpg)).
 21. **Overgrown site of Bucknall and Northwood railway station in 2018, immediately south of Trent Terrace** — JoshuaIsTheFalco, CC BY-SA 4.0 ([Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Bucknall_and_Northwood_station_site_(overgrown)_in_2018_.jpg) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)).
-22. **Transferring molten metal from furnace to ladle at Goodwin Steel Castings, Ivy House Foundry, Hanley** — Goodwin Steel Castings, CC BY-SA 2.0 ([Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Transferring_molten_metal_from_the_furnace_to_the_ladle.jpg)).
+22. **Transferring molten metal from furnace to ladle at Goodwin Steel Castings, Ivy House Foundry, Hanley** — Goodwin Steel Casting, CC BY-SA 2.0 ([Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Transferring_molten_metal_from_the_furnace_to_the_ladle.jpg)).
 23. **Heavy steel castings fresh from the heat treatment furnace at Goodwin Steel Castings, Ivy House Foundry, Hanley** — Goodwin Steel Castings, CC BY-SA 2.0 ([Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Castings_fresh_from_the_heat_treatment_furnace.jpg)).
 24. **River Trent leaving Bucknall Park towards the River Trent Bridge at the south end of Trent Terrace (Geograph 1501676)** — John M, CC BY-SA 2.0 ([Wikimedia Commons](https://commons.wikimedia.org/wiki/File:River_Trent_leaving_Bucknall_Park_-_geograph.org.uk_-_1501676.jpg)).
 25. **River Trent downstream of Finney Gardens along the Bucknall valley floor (Geograph 1501736)** — John M, CC BY-SA 2.0 ([Wikimedia Commons](https://commons.wikimedia.org/wiki/File:River_Trent_downstream_of_Finney_Gardens_-_geograph.org.uk_-_1501736.jpg)).
 26. **View across the Trent Valley near Stoke-on-Trent overlooking the Bucknall and Abbey Hulton ridge (Geograph 5579837)** — Roger Kidd, CC BY-SA 2.0 ([Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Across_the_Trent_Valley_near_Stoke-on-Trent_-_geograph.org.uk_-_5579837.jpg)).
 27. **Course of the disused Biddulph Valley railway near Bucknall, Stoke-on-Trent (Geograph 2483684)** — Roger Kidd, CC BY-SA 2.0 ([Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Course_of_disused_railway_near_Bucknall,_Stoke-on-Trent_-_geograph.org.uk_-_2483684.jpg)).
 28. **Leek Road (A5009) at Abbey Hulton looking along the modern corridor immediately north of Trent Terrace (Geograph 4074856)** — Steve Fareham, CC BY-SA 2.0 ([Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Leek_Road_A5009_Abbey_Hulton_-_geograph.org.uk_-_4074856.jpg)).
-29. **Ivy House Lift Bridge on the Caldon Canal directly beside Goodwin's Ivy House Foundry at the southern gateway of the Leek Road corridor (Geograph 6868887)** — Roger Kidd, CC BY-SA 2.0 ([Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Ivy_House_Lift_Bridge_near_Hanley,_Stoke-on-Trent_-_geograph.org.uk_-_6868887.jpg)).
+29. **Ivy House Lift Bridge on the Caldon Canal directly beside Goodwin's Ivy House Foundry at the southern gateway of the Leek Road corridor (Geograph 6868887)** — Roger D Kidd, CC BY-SA 2.0 ([Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Ivy_House_Lift_Bridge_near_Hanley,_Stoke-on-Trent_-_geograph.org.uk_-_6868887.jpg)).
 30. **Hulton Abbey Cistercian monastery ruins adjacent to Leek Road, Abbey Hulton — Scheduled Monument 1021284 (Geograph 5487625)** — Brian Deegan, CC BY-SA 2.0 ([Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Hulton_Abbey,_Abbey_Hulton_-_geograph.org.uk_-_5487625.jpg)).
 31. **Ruins of Hulton Abbey (founded 1223 by Henry de Audley) along the Leek Road corridor in Abbey Hulton (Geograph 4393300)** — Chris Beaver, CC BY-SA 2.0 ([Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Ruins_of_Hulton_Abbey_-_geograph.org.uk_-_4393300.jpg)).
 32. **Bridge near Abbey Hulton on the northern River Trent and Leek Road valley corridor (Geograph 3855954)** — David Weston, CC BY-SA 2.0 ([Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Bridge_near_Abbey_Hulton_-_geograph.org.uk_-_3855954.jpg)).
 33. **Garage on Leek Road at the southern industrial approach to the Bucknall and Trent Terrace corridor (Geograph 4068583)** — JThomas, CC BY-SA 2.0 ([Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Garage_on_Leek_Road_-_geograph.org.uk_-_4068583.jpg)).
-34. **Caldon Canal east of Northwood in Stoke-on-Trent running parallel to the Leek Road corridor (Geograph 6342032)** — Roger Kidd, CC BY-SA 2.0 ([Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Caldon_Canal_east_of_Northwood_in_Stoke-on-Trent_-_geograph.org.uk_-_6342032.jpg)).
+34. **Caldon Canal east of Northwood in Stoke-on-Trent running parallel to the Leek Road corridor (Geograph 6342032)** — Roger D Kidd, CC BY-SA 2.0 ([Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Caldon_Canal_east_of_Northwood_in_Stoke-on-Trent_-_geograph.org.uk_-_6342032.jpg)).
 35. **Caldon Canal near Northwood, Stoke-on-Trent, immediately west of 962 Leek Road (Geograph 2483474)** — Roger Kidd, CC BY-SA 2.0 ([Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Caldon_Canal_near_Northwood,_Stoke-on-Trent_-_geograph.org.uk_-_2483474.jpg)).
 36. **Cromer Road Bridge spanning the Caldon Canal at Northwood, Stoke-on-Trent (Geograph 2483507)** — Roger Kidd, CC BY-SA 2.0 ([Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Cromer_Road_Bridge_at_Northwood,_Stoke-on-Trent_-_geograph.org.uk_-_2483507.jpg)).
 37. **Historic cast-iron milemarker beside the Caldon Canal towpath at Northwood near Birches Head (Geograph 6077232)** — Milestone Society, CC BY-SA 2.0 ([Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Old_milemarker_by_the_Caldon_Canal,_Northwood_-_geograph.org.uk_-_6077232.jpg)).
-38. **Caldon Canal winding hole near Birches Head, Stoke-on-Trent, north-west of Trent Terrace (Geograph 6370349)** — Roger Kidd, CC BY-SA 2.0 ([Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Winding_hole_near_Birches_Head,_Stoke-on-Trent_-_geograph.org.uk_-_6370349.jpg)).
+38. **Caldon Canal winding hole near Birches Head, Stoke-on-Trent, north-west of Trent Terrace (Geograph 6370349)** — Roger D Kidd, CC BY-SA 2.0 ([Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Winding_hole_near_Birches_Head,_Stoke-on-Trent_-_geograph.org.uk_-_6370349.jpg)).
 39. **Britain from Above 1937 EPW053357 aerial view of residential area off Bucknall New Road, Hanley** — Aerofilms Ltd, Private archive copy (attributed) ([Historic England / Britain from Above (Aerofilms)](https://www.britainfromabove.org.uk/en/image/EPW053357)).
 40. **Britain from Above 1931 EPW036110 aerial view of Trent Sanitary Works and environs from the east, Hanley** — Aerofilms Ltd, Private archive copy (attributed) ([Historic England / Britain from Above (Aerofilms)](https://www.britainfromabove.org.uk/en/image/EPW036110)).
 41. **Britain from Above 1937 EPW053358 aerial view of the Trent Sanitary Works (Earthenware), Hanley** — Aerofilms Ltd, Private archive copy (attributed) ([Historic England / Britain from Above (Aerofilms)](https://www.britainfromabove.org.uk/en/image/EPW053358)).
@@ -878,6 +878,110 @@ Before Trent Terrace was built around 1900–1910, the narrow valley strip betwe
 ![Western end of Werrington Road with Finney Gardens behind hoardings on left, c.1964 (Past Track 39146)](../public/images/pasttrack_1964_werrington_rd_finney_39146.png)
 <!-- slide -->
 ![River Trent meandering south towards Bucknall from the Leek Road railway bridge, June 1964 (Past Track 33078)](../public/images/pasttrack_1964_river_trent_33078.png)
+
+![c.1910–1916 postcard of Werrington Windmill franked to Milton (48496)](../public/images/pasttrack_1916_werrington_windmill_postcard_48496.jpg)
+
+![c.1940–1944 postcard of Windmill Hotel, Werrington written from Bucknall (48753)](../public/images/pasttrack_1944_windmill_hotel_werrington_postcard_48753.jpg)
+
+![1900–1920 William Blake view of Brook House, Bucknall (11571)](../public/images/pasttrack_1900_1920_brook_house_bucknall_11571.jpg)
+
+![1900–1920 William Blake oblique view of Brook House, Bucknall (11573)](../public/images/pasttrack_1900_1920_brook_house_bucknall_side_11573.jpg)
+
+![1900–1940 William Blake architectural study of Brook House, Bucknall (11671)](../public/images/pasttrack_1900_1940_brook_house_bucknall_detail_11671.jpg)
+
+![1930–1940 William Blake photograph of Brook House, Bucknall (12310)](../public/images/pasttrack_1930_1940_brook_house_bucknall_12310.jpg)
+
+![1955–1956 photograph of St Mary’s Parish Church, Bucknall (49558)](../public/images/pasttrack_1955_1956_st_marys_church_bucknall_49558.jpg)
+
+![1955–1956 portrait of Rev. E. K. Victor Pearce, Rector of St Mary’s, Bucknall (49561)](../public/images/pasttrack_1955_1956_rev_pearce_bucknall_49561.jpg)
+
+![1950–1959 photograph of Bucknall midwife Nurse Rhoda Hordern tending mother and newborn (21428)](../public/images/pasttrack_1950s_midwife_rhoda_hordern_bucknall_21428.jpg)
+
+![1937 group photograph of senior staff outside J & G Meakin Ltd, Eagle Pottery, Hanley (33292)](../public/images/pasttrack_1937_meakin_eagle_pottery_hanley_33292.jpg)
+
+![1940–1960 view of the Caldon Canal running past a potbank near Lichfield Street, Hanley (513)](../public/images/pasttrack_1940_1960_caldon_canal_lichfield_street_513.jpg)
+
+![1900–1901 group portrait of pottery mouldmakers, possibly Johnson Brothers, Joiners Square (16266)](../public/images/pasttrack_1900_1901_mouldmakers_joiners_square_16266.jpg)
+
+![1950–1960 photograph of Grove Junior School off Keelings Road, Northwood, Hanley (26617)](../public/images/pasttrack_1950_1960_grove_junior_school_northwood_26617.jpg)
+
+![1946 portrait of Northwood Church of England School reserve football team, Hanley (6637)](../public/images/pasttrack_1946_northwood_football_team_hanley_6637.jpg)
+
+![1950–1959 view of Millfield Junction where the Adderley Green & Bucknall branch diverged (21968)](../public/images/pasttrack_1950_1959_millfield_junction_adderley_green_21968.jpg)
+
+![1900 view of Burslem Co-operative Society shop and Post Office on Birches Head Road (7072)](../public/images/pasttrack_1900_birches_head_coop_7072.jpg)
+
+![1900–1910 view of Josiah Hardman’s railway wagons on the bridge over the Caldon Canal, Milton (30530)](../public/images/pasttrack_1900_1910_hardmans_railway_bridge_milton_30530.jpg)
+
+![1900–1910 view of a Hardman open-cab pannier tank locomotive on the Leek Line at Milton (31632)](../public/images/pasttrack_1900_1910_hardmans_locomotive_leek_line_milton_31632.jpg)
+
+![1915–1920 military funeral procession at Milton Crossroads looking north along Leek Road (48513)](../public/images/pasttrack_1915_1920_military_funeral_milton_crossroads_48513.jpg)
+
+![1930–1940 view of the Caldon Canal and Johnson Brothers pottery narrowboats at Milton (30539)](../public/images/pasttrack_1930_1940_caldon_canal_johnson_boats_milton_30539.jpg)
+
+![1960 view of the medieval cruck-built house on Easters Road, Milton before demolition (10682)](../public/images/pasttrack_1960_cruck_house_easters_road_milton_10682.jpg)
+
+![June 1964 Bert Bentley view of the entrance and ticket office at Milton Railway Station (33178)](../public/images/pasttrack_1964_milton_station_entrance_33178.jpg)
+
+![June 1964 Bert Bentley view north from Milton Station platform towards Leek New Road bridge (33141)](../public/images/pasttrack_1964_milton_station_platform_33141.jpg)
+
+![June 1964 Bert Bentley view north along the Caldon Canal from Leek Road bridge, Milton (33171)](../public/images/pasttrack_1964_caldon_canal_milton_bridge_33171.jpg)
+
+![June 1964 Bert Bentley view of British Aluminium rolling mills on Redhills Road, Milton (33196)](../public/images/pasttrack_1964_milton_aluminium_works_redhills_33196.jpg)
+
+![June 1964 Bert Bentley view of Millrise Congregational Chapel from Leek Road corner, Milton (33157)](../public/images/pasttrack_1964_congregational_chapel_millrise_milton_33157.jpg)
+
+![June 1964 Bert Bentley view east along Millrise Road past Milton Bowling Club (33181)](../public/images/pasttrack_1964_millrise_road_milton_33181.jpg)
+
+![June 1964 Bert Bentley view of Leigh Memorial Methodist Chapel, Leek Road, Milton (33177)](../public/images/pasttrack_1964_leigh_memorial_chapel_milton_33177.jpg)
+
+![1920 Bert Bentley archive view of the Caldon Canal near Carmountside, Hanley (32848)](../public/images/pasttrack_1920_caldon_canal_carmountside_32848.jpg)
+
+![October 1964 Bert Bentley view of Hulton Abbey Cistercian ruins at Carmountside, Abbey Hulton (33113)](../public/images/pasttrack_1964_hulton_abbey_33113.jpg)
+
+![23 February 1965 view of Abbey Level Crossing and Caldon Canal bridge, Abbey Hulton (31637)](../public/images/pasttrack_1965_abbey_crossing_31637.jpg)
+
+![October 1964 Bert Bentley view of Carmountside Junior High School on Leek Road, Abbey Hulton (33152)](../public/images/pasttrack_1964_carmountside_school_33152.jpg)
+
+![October 1964 Bert Bentley view south along Leek Road from Birches Head Road, Abbey Hulton (33154)](../public/images/pasttrack_1964_leek_road_abbey_hulton_33154.jpg)
+
+![June 1964 Bert Bentley view of the NSR railway bridge over the Caldon Canal, Abbey Hulton (33092)](../public/images/pasttrack_1964_caldon_canal_abbey_hulton_33092.jpg)
+
+![1910–1912 group portrait of Loyal Order of Ancient Shepherds, John Milton Lodge No. 1932 (48508)](../public/images/pasttrack_1910_1912_ancient_shepherds_milton_48508.jpg)
+
+![June 1964 Bert Bentley view of the Stoke–Leek railway line and Buller’s factory near Milton (33174)](../public/images/pasttrack_1964_stoke_leek_line_bullers_milton_33174.jpg)
+
+![June 1964 Bert Bentley view of the Biddulph Valley mineral railway at Milton Road (33155)](../public/images/pasttrack_1964_biddulph_valley_milton_road_33155.jpg)
+
+![June 1964 Bert Bentley view of the Biddulph Valley Branch alongside Norton Colliery (33197)](../public/images/pasttrack_1964_biddulph_valley_norton_colliery_33197.jpg)
+
+![1900–1920 postcard of St Philip & St James Church on Leek Road, Milton](../public/images/potteries_1900s_st_philip_st_james_milton_postcard.jpg)
+
+![c.1910 postcard of Park Terrace, Baskerville Road overlooking Northwood Park](../public/images/potteries_1910_park_terrace_northwood_postcard.jpg)
+
+![c.1957 photograph of Northwood Church of England Junior School, Hanley](../public/images/potteries_1957_northwood_junior_school.jpg)
+
+![1925 photograph of Adderley Green Colliery headgear and pit yard](../public/images/potteries_1925_adderley_green_colliery.jpg)
+
+![c.1953 Ewart Morris photograph of the Biddulph Valley railway crossing and cottage on Birches Head Road](../public/images/potteries_1953_birches_head_railway_crossing.jpg)
+
+![1985 view of two unladen Johnson Brothers narrowboats on the Caldon Canal at Milton](../public/images/commons_1985_johnson_narrowboats_milton_3318467.jpg)
+
+![10 June 2015 view of the Church of St Philip and St James on Leek Road, Milton](../public/images/commons_2015_st_philip_st_james_milton_4518074.jpg)
+
+![12 September 2019 view of the historic cast-iron Caldon Canal milemarker near Milton](../public/images/commons_2019_canal_milemarker_milton_6378905.jpg)
+
+![19 March 2015 view of carved medieval sandstone masonry blocks at Hulton Abbey remains](../public/images/commons_2015_hulton_abbey_stone_blocks_4393327.jpg)
+
+![19 March 2015 view across the excavated stone foundations of Hulton Abbey](../public/images/commons_2015_hulton_abbey_foundations_4393311.jpg)
+
+![26 June 2018 view of the surviving former North Staffordshire Railway station building at Milton](../public/images/commons_2018_former_milton_station_building.jpg)
+
+![20 February 2019 view of the disused Stoke–Leek railway station site at Milton](../public/images/commons_2019_milton_disused_station_6067313.jpg)
+
+![27 May 2011 view of the Caldon Canal running alongside the disused railway at Milton](../public/images/commons_2011_canal_disused_railway_milton_2488125.jpg)
+
+![3 January 2020 view of the Biddulph Valley Way footpath and cycleway along the former railway at Milton](../public/images/commons_2020_biddulph_valley_way_milton_6411441.jpg)
 ````
 
 *(Note: Past Track `38374`, Bucknall & Northwood Station looking south towards Berry Hill spoil tip, is embedded in Section 4A item 5.)*
