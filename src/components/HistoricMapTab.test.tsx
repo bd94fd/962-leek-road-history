@@ -1114,7 +1114,7 @@ describe('HistoricMapTab component', () => {
     const sourceIds = new Set(Object.keys(SOURCES));
     const landmarkIds = new Set(MAP_LANDMARKS.map((l) => l.id));
 
-    expect(MAP_LANDMARKS).toHaveLength(42);
+    expect(MAP_LANDMARKS).toHaveLength(50);
     expect(BGS_BOREHOLES).toHaveLength(19);
     const openPdfBoreholes = BGS_BOREHOLES.filter((b) => b.depthRecorded);
     const unrecordedBoreholes = BGS_BOREHOLES.filter((b) => !b.depthRecorded);

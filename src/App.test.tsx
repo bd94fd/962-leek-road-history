@@ -346,7 +346,7 @@ describe('962 Leek Road House History Archive — Bundle 4 & regression tests', 
         GALLERY_ITEMS.filter((item) => item.category === cat).length;
 
       // Verify all manifest items have distinct alt >= 40 chars
-      expect(totalGallery).toBe(90);
+      expect(totalGallery).toBe(158);
       for (const item of GALLERY_ITEMS) {
         expect(item.alt.trim().length).toBeGreaterThanOrEqual(40);
         expect(item.alt.trim().toLowerCase()).not.toBe(item.caption.trim().toLowerCase());
@@ -1574,9 +1574,9 @@ describe('962 Leek Road House History Archive — Bundle 4 & regression tests', 
     expect(imgWrapper.style.transform).toBe('translate3d(0px, 0px, 0) scale(1)');
   });
 
-  it('indexes all 42 MAP_LANDMARKS, supports combobox keyboard navigation, and deep-links to focused records with highlight', async () => {
-    // All 42 landmarks are searchable under Historic Map
-    expect(MAP_LANDMARKS).toHaveLength(42);
+  it('indexes all 50 MAP_LANDMARKS, supports combobox keyboard navigation, and deep-links to focused records with highlight', async () => {
+    // All 50 landmarks are searchable under Historic Map
+    expect(MAP_LANDMARKS).toHaveLength(50);
     const ivyGroups = searchArchive('Ivy House');
     const mapGroup = ivyGroups.find((g) => g.section === 'Historic Map');
     expect(mapGroup).toBeTruthy();

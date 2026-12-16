@@ -1808,6 +1808,608 @@ export const SOURCES = {
     archiveRef: 'Longton Hospital Report 1938 (Wellcome b31695358)',
     url: 'https://archive.org/details/b31695358',
   },
+  // --- Phase 2B-2: Verified Bucknall Corridor Imagery, 1930s Aerials & Adjoining OS Maps ---
+  commons_os_six_inch_012_se: {
+    id: 'commons_os_six_inch_012_se',
+    label:
+      '1883–1894 Ordnance Survey Six-Inch Sheet Staffordshire 012-SE (eastern Bucknall, Eaves Lane & Bucknall Hospital) (1883–1894, Ordnance Survey)',
+    repository: 'Ordnance Survey / Wikimedia Commons',
+    sourceTier: 'primary',
+    archiveRef: 'OS Six-Inch Staffordshire 012-SE',
+    url: 'https://commons.wikimedia.org/wiki/File:Map_of_Staffordshire_OS_Map_name_012-SE,_Ordnance_Survey,_1883-1894.jpg',
+  },
+  commons_os_six_inch_018_nw: {
+    id: 'commons_os_six_inch_018_nw',
+    label:
+      '1883–1894 Ordnance Survey Six-Inch Sheet Staffordshire 018-NW (Hanley, Ivy House, Caldon Canal & Berry Hill Colliery) (1883–1894, Ordnance Survey)',
+    repository: 'Ordnance Survey / Wikimedia Commons',
+    sourceTier: 'primary',
+    archiveRef: 'OS Six-Inch Staffordshire 018-NW',
+    url: 'https://commons.wikimedia.org/wiki/File:Map_of_Staffordshire_OS_Map_name_018-NW,_Ordnance_Survey,_1883-1894.jpg',
+  },
+  commons_os_six_inch_018_ne: {
+    id: 'commons_os_six_inch_018_ne',
+    label:
+      '1883–1894 Ordnance Survey Six-Inch Sheet Staffordshire 018-NE (Adderley Green, Bucknall mineral railway & Ubberley) (1883–1894, Ordnance Survey)',
+    repository: 'Ordnance Survey / Wikimedia Commons',
+    sourceTier: 'primary',
+    archiveRef: 'OS Six-Inch Staffordshire 018-NE',
+    url: 'https://commons.wikimedia.org/wiki/File:Map_of_Staffordshire_OS_Map_name_018-NE,_Ordnance_Survey,_1883-1894.jpg',
+  },
+  commons_wellcome_v0047600: {
+    id: 'commons_wellcome_v0047600',
+    label:
+      '1902 Architectural block plan of Hanley, Stoke & Fenton Joint Infectious Diseases Hospital, Bucknall (Wellcome V0047600) (1902, Wellcome Collection (after 1902 hospital block plan))',
+    repository: 'Wellcome Collection / Wikimedia Commons',
+    sourceTier: 'primary',
+    archiveRef: 'Wellcome V0047600',
+    url: 'https://commons.wikimedia.org/wiki/File:Hanley,_Stoke_%26_Fenton_Joint_Infectious_Diseases_Hospital,_S_Wellcome_V0047600.jpg',
+  },
+  commons_geograph_6342028: {
+    id: 'commons_geograph_6342028',
+    label:
+      'Caldon Canal east of Northwood looking towards Bucknall corridor (Geograph 6342028) (15 September 2019, Roger D Kidd)',
+    repository: 'Wikimedia Commons / Geograph',
+    sourceTier: 'primary',
+    archiveRef: 'Geograph 6342028',
+    url: 'https://commons.wikimedia.org/wiki/File:Caldon_Canal_east_of_Northwood_in_Stoke-on-Trent_-_geograph.org.uk_-_6342028.jpg',
+  },
+  commons_geograph_7769322: {
+    id: 'commons_geograph_7769322',
+    label:
+      'Caldon Canal channel and towpath near Cromer Road, Northwood (Geograph 7769322) (6 May 2024, Andrew Abbott)',
+    repository: 'Wikimedia Commons / Geograph',
+    sourceTier: 'primary',
+    archiveRef: 'Geograph 7769322',
+    url: 'https://commons.wikimedia.org/wiki/File:Caldon_Canal_-_geograph.org.uk_-_7769322.jpg',
+  },
+  commons_geograph_2483503: {
+    id: 'commons_geograph_2483503',
+    label:
+      'Caldon Canal at Northwood approaching Cromer Road Bridge, Stoke-on-Trent (Geograph 2483503) (27 May 2011, Roger Kidd)',
+    repository: 'Wikimedia Commons / Geograph',
+    sourceTier: 'primary',
+    archiveRef: 'Geograph 2483503',
+    url: 'https://commons.wikimedia.org/wiki/File:Caldon_Canal_at_Northwood,_Stoke-on-Trent_-_geograph.org.uk_-_2483503.jpg',
+  },
+  commons_geograph_5078882: {
+    id: 'commons_geograph_5078882',
+    label:
+      'J & G Meakin Cricket Club ground near Ivy House and Leek Road, Hanley (Geograph 5078882) (9 August 2015, Brian Deegan)',
+    repository: 'Wikimedia Commons / Geograph',
+    sourceTier: 'primary',
+    archiveRef: 'Geograph 5078882',
+    url: 'https://commons.wikimedia.org/wiki/File:J%5EG_Meakin_Cricket_Club_-_geograph.org.uk_-_5078882.jpg',
+  },
+  commons_geograph_345112: {
+    id: 'commons_geograph_345112',
+    label:
+      'Caldon Canal at Ivy House beside Goodwin Foundry and Leek Road corridor (Geograph 345112) (28 May 2004, Steven Birks)',
+    repository: 'Wikimedia Commons / Geograph',
+    sourceTier: 'primary',
+    archiveRef: 'Geograph 345112',
+    url: 'https://commons.wikimedia.org/wiki/File:Caldon_Canal_at_Ivy_House_-_geograph.org.uk_-_345112.jpg',
+  },
+  commons_geograph_4535434: {
+    id: 'commons_geograph_4535434',
+    label:
+      'Bucknall China works premises in Bucknall village near Leek Road (Geograph 4535434) (20 June 2015, JThomas)',
+    repository: 'Wikimedia Commons / Geograph',
+    sourceTier: 'primary',
+    archiveRef: 'Geograph 4535434',
+    url: 'https://commons.wikimedia.org/wiki/File:Bucknall_China_-_geograph.org.uk_-_4535434.jpg',
+  },
+  commons_geograph_4074871: {
+    id: 'commons_geograph_4074871',
+    label:
+      'Bascule lift bridge over the Caldon Canal on Ivy House Road, Hanley (Geograph 4074871) (16 July 2014, Steve Fareham)',
+    repository: 'Wikimedia Commons / Geograph',
+    sourceTier: 'primary',
+    archiveRef: 'Geograph 4074871',
+    url: 'https://commons.wikimedia.org/wiki/File:Bascule_bridge_over_Caldon_canal_on_My_House_Road_-_geograph.org.uk_-_4074871.jpg',
+  },
+  commons_geograph_6868842: {
+    id: 'commons_geograph_6868842',
+    label:
+      'Caldon Canal cast-iron mile marker near Ivy House and Hanley (Geograph 6868842) (2 August 2015, Roger D Kidd)',
+    repository: 'Wikimedia Commons / Geograph',
+    sourceTier: 'primary',
+    archiveRef: 'Geograph 6868842',
+    url: 'https://commons.wikimedia.org/wiki/File:Caldon_Canal_mile_marker_near_Hanley,_Stoke-on-Trent_-_geograph.org.uk_-_6868842.jpg',
+  },
+  commons_geograph_6370228: {
+    id: 'commons_geograph_6370228',
+    label:
+      'Botany Bay Bridge over the Caldon Canal near Northwood and Birches Head (Geograph 6370228) (12 September 2019, Roger D Kidd)',
+    repository: 'Wikimedia Commons / Geograph',
+    sourceTier: 'primary',
+    archiveRef: 'Geograph 6370228',
+    url: 'https://commons.wikimedia.org/wiki/File:Botany_Bay_Bridge_near_Northwood,_Stoke-on-Trent_-_geograph.org.uk_-_6370228.jpg',
+  },
+  commons_geograph_600713: {
+    id: 'commons_geograph_600713',
+    label:
+      'Ivy House Lift Bridge raising for canal boat passage on the Caldon Canal (Geograph 600713) (13 October 2007, Roger Kidd)',
+    repository: 'Wikimedia Commons / Geograph',
+    sourceTier: 'primary',
+    archiveRef: 'Geograph 600713',
+    url: 'https://commons.wikimedia.org/wiki/File:Ivy_House_Bridge_Lifting,_Caldon_Canal,_Hanley,_Staffordshire_-_geograph.org.uk_-_600713.jpg',
+  },
+  commons_geograph_6868726: {
+    id: 'commons_geograph_6868726',
+    label:
+      'Panorama east across the Trent Valley and Bucknall from the Caldon Canal (Geograph 6868726) (2 August 2015, Roger D Kidd)',
+    repository: 'Wikimedia Commons / Geograph',
+    sourceTier: 'primary',
+    archiveRef: 'Geograph 6868726',
+    url: 'https://commons.wikimedia.org/wiki/File:Across_the_Trent_Valley_from_the_Caldon_Canal_-_geograph.org.uk_-_6868726.jpg',
+  },
+  commons_geograph_7770331: {
+    id: 'commons_geograph_7770331',
+    label:
+      'Bridge 14 carrying footpath and lane over the Caldon Canal near Birches Head (Geograph 7770331) (4 May 2024, Andrew Abbott)',
+    repository: 'Wikimedia Commons / Geograph',
+    sourceTier: 'primary',
+    archiveRef: 'Geograph 7770331',
+    url: 'https://commons.wikimedia.org/wiki/File:Bridge_14_on_the_Caldon_Canal_-_geograph.org.uk_-_7770331.jpg',
+  },
+  commons_geograph_600707: {
+    id: 'commons_geograph_600707',
+    label:
+      'Ivy House Lift Bridge on the Caldon Canal, Hanley, October 2007 (Geograph 600707) (13 October 2007, Roger Kidd)',
+    repository: 'Wikimedia Commons / Geograph',
+    sourceTier: 'primary',
+    archiveRef: 'Geograph 600707',
+    url: 'https://commons.wikimedia.org/wiki/File:Ivy_House_Lift_Bridge,_Caldon_Canal,_Hanley,_Staffordshire_-_geograph.org.uk_-_600707.jpg',
+  },
+  commons_geograph_5748194: {
+    id: 'commons_geograph_5748194',
+    label:
+      'Ivy House Lift Bridge No. 11 on the Caldon Canal, April 2018 (Geograph 5748194) (18 April 2018, Tim Heaton)',
+    repository: 'Wikimedia Commons / Geograph',
+    sourceTier: 'primary',
+    archiveRef: 'Geograph 5748194',
+    url: 'https://commons.wikimedia.org/wiki/File:Ivy_House_Lift_Bridge_no._11,_Caldon_Canal_-_geograph.org.uk_-_5748194.jpg',
+  },
+  commons_geograph_2482205: {
+    id: 'commons_geograph_2482205',
+    label:
+      'Ivy House Lift Bridge east of Hanley on the Caldon Canal, May 2011 (Geograph 2482205) (27 May 2011, Roger Kidd)',
+    repository: 'Wikimedia Commons / Geograph',
+    sourceTier: 'primary',
+    archiveRef: 'Geograph 2482205',
+    url: 'https://commons.wikimedia.org/wiki/File:Ivy_House_Lift_Bridge_east_of_Hanley,_Stoke-on-Trent_-_geograph.org.uk_-_2482205.jpg',
+  },
+  commons_geograph_4578284: {
+    id: 'commons_geograph_4578284',
+    label:
+      'The Caldon Canal winding north-east past Northwood towards Bucknall (Geograph 4578284) (20 June 2015, JThomas)',
+    repository: 'Wikimedia Commons / Geograph',
+    sourceTier: 'primary',
+    archiveRef: 'Geograph 4578284',
+    url: 'https://commons.wikimedia.org/wiki/File:The_Caldon_Canal_-_geograph.org.uk_-_4578284.jpg',
+  },
+  commons_geograph_6868760: {
+    id: 'commons_geograph_6868760',
+    label:
+      'Across the Trent Valley toward Abbey Hulton and Bucknall from the Caldon Canal (Geograph 6868760) (2 August 2015, Roger D Kidd)',
+    repository: 'Wikimedia Commons / Geograph',
+    sourceTier: 'primary',
+    archiveRef: 'Geograph 6868760',
+    url: 'https://commons.wikimedia.org/wiki/File:Across_the_Trent_Valley_from_the_Caldon_Canal_-_geograph.org.uk_-_6868760.jpg',
+  },
+  commons_geograph_2484135: {
+    id: 'commons_geograph_2484135',
+    label:
+      'Disused Biddulph Valley railway trackbed north of Bucknall, May 2011 (Geograph 2484135) (27 May 2011, Roger Kidd)',
+    repository: 'Wikimedia Commons / Geograph',
+    sourceTier: 'primary',
+    archiveRef: 'Geograph 2484135',
+    url: 'https://commons.wikimedia.org/wiki/File:Disused_railway_north_of_Bucknall,_Stoke-on-Trent_-_geograph.org.uk_-_2484135.jpg',
+  },
+  commons_geograph_6341108: {
+    id: 'commons_geograph_6341108',
+    label:
+      'Historic brick railway bridge on the former Biddulph Valley line north of Bucknall (Geograph 6341108) (15 September 2019, Roger D Kidd)',
+    repository: 'Wikimedia Commons / Geograph',
+    sourceTier: 'primary',
+    archiveRef: 'Geograph 6341108',
+    url: 'https://commons.wikimedia.org/wiki/File:Railway_Bridge_north_of_Bucknall,_Stoke-on-Trent_-_geograph.org.uk_-_6341108.jpg',
+  },
+  commons_geograph_4068620: {
+    id: 'commons_geograph_4068620',
+    label:
+      'The New Finney Gardens public house on Werrington Road, Bucknall, July 2014 (Geograph 4068620) (12 July 2014, JThomas)',
+    repository: 'Wikimedia Commons / Geograph',
+    sourceTier: 'primary',
+    archiveRef: 'Geograph 4068620',
+    url: 'https://commons.wikimedia.org/wiki/File:The_New_Finney_Gardens_pub_-_geograph.org.uk_-_4068620.jpg',
+  },
+  pasttrack_38983: {
+    id: 'pasttrack_38983',
+    label:
+      'Staffordshire Past Track 38983 — Cromer Road Destructor Works, Hanley (October 1964, Bert Bentley)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 38983 (SD1480/187-20)',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=38983',
+  },
+  pasttrack_38986: {
+    id: 'pasttrack_38986',
+    label:
+      'Staffordshire Past Track 38986 — Calcining kilns at Bucknall Flint Mill, Rixley Road, Bucknall (October 1964, Bert Bentley)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 38986 (SD1480/194-20)',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=38986',
+  },
+  pasttrack_38987: {
+    id: 'pasttrack_38987',
+    label:
+      'Staffordshire Past Track 38987 — Bucknall Flint Mill, Ruxley Road, Bucknall (October 1964, Bert Bentley)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 38987 (SD1480/194-23)',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=38987',
+  },
+  pasttrack_38933: {
+    id: 'pasttrack_38933',
+    label: 'Staffordshire Past Track 38933 — Ruxley Road, Bucknall (October 1964, Bert Bentley)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 38933 (SD1480/194-04)',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=38933',
+  },
+  pasttrack_38989: {
+    id: 'pasttrack_38989',
+    label: 'Staffordshire Past Track 38989 — Malthouse Road, Bucknall (October 1964, Bert Bentley)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 38989 (SD1480/195-03)',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=38989',
+  },
+  pasttrack_38990: {
+    id: 'pasttrack_38990',
+    label:
+      'Staffordshire Past Track 38990 — Werrington Road from Guy Street, Townsend, Bucknall (October 1964, Bert Bentley)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 38990 (SD1480/196-23)',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=38990',
+  },
+  pasttrack_39145: {
+    id: 'pasttrack_39145',
+    label:
+      'Staffordshire Past Track 39145 — Bucknall Parish Church Hall, Werrington Road, Bucknall (October 1964, Bert Bentley)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 39145 (SD1480/196-09)',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=39145',
+  },
+  pasttrack_38832: {
+    id: 'pasttrack_38832',
+    label:
+      'Staffordshire Past Track 38832 — Bucknall Hospital, Cliveden Road, Bucknall (October 1964, Bert Bentley)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 38832 (SD1480/187-13)',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=38832',
+  },
+  pasttrack_38851: {
+    id: 'pasttrack_38851',
+    label:
+      'Staffordshire Past Track 38851 — Deaville Road in the Townsend area of Bucknall (1964, Bert Bentley)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 38851 (SD1480/187-22)',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=38851',
+  },
+  pasttrack_38855: {
+    id: 'pasttrack_38855',
+    label:
+      'Staffordshire Past Track 38855 — Turkeys at Great Eaves Farm, Bucknall (1964, Bert Bentley)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 38855 (SD1480/189-18)',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=38855',
+  },
+  pasttrack_38856: {
+    id: 'pasttrack_38856',
+    label:
+      'Staffordshire Past Track 38856 — Little Eaves Lane, Bucknall (October 1964, Bert Bentley)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 38856 (SD1480/189-23)',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=38856',
+  },
+  pasttrack_38857: {
+    id: 'pasttrack_38857',
+    label:
+      'Staffordshire Past Track 38857 — Adderley Green to Bucknall railway line, near Brokhouse Green. (September 1964, Bert Bentley)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 38857 (SD1480/190-14)',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=38857',
+  },
+  pasttrack_38826: {
+    id: 'pasttrack_38826',
+    label:
+      'Staffordshire Past Track 38826 — Brookhouse Green, Hanley (September 1964, Bert Bentley)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 38826 (SD1480/186-16)',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=38826',
+  },
+  pasttrack_38980: {
+    id: 'pasttrack_38980',
+    label:
+      'Staffordshire Past Track 38980 — Hanley High School and the Causley Brook, Hanley (September 1964, Bert Bentley)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 38980 (SD1480/192-01)',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=38980',
+  },
+  pasttrack_33077: {
+    id: 'pasttrack_33077',
+    label:
+      'Staffordshire Past Track 33077 — Whitehouse Road, Abbey Hulton, Stoke-on-Trent (October 1964, Bert Bentley)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 33077 (SD1480/029-20)',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=33077',
+  },
+  pasttrack_33014: {
+    id: 'pasttrack_33014',
+    label:
+      'Staffordshire Past Track 33014 — Hamilton Infants School, Birches Head, Hanley (June 1964, Bert Bentley)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 33014 (SD1480/024-04)',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=33014',
+  },
+  pasttrack_38831: {
+    id: 'pasttrack_38831',
+    label:
+      'Staffordshire Past Track 38831 — Townsend Chapel, Bucknall (October 1964, Bert Bentley)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 38831 (SD1480/187-07)',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=38831',
+  },
+  pasttrack_38833: {
+    id: 'pasttrack_38833',
+    label:
+      'Staffordshire Past Track 38833 — Bucknall Hospital, Eaves Lane, Bucknall (October 1964, Bert Bentley)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 38833 (SD1480/189-21)',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=38833',
+  },
+  pasttrack_38836: {
+    id: 'pasttrack_38836',
+    label:
+      'Staffordshire Past Track 38836 — Hanley High School, Bucknall (October 1964, Bert Bentley)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 38836 (SD1480/187-15)',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=38836',
+  },
+  pasttrack_38890: {
+    id: 'pasttrack_38890',
+    label:
+      'Staffordshire Past Track 38890 — Bucknall County Secondary and Infants School (September 1964, Bert Bentley)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 38890 (SD1480/191-23)',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=38890',
+  },
+  pasttrack_38891: {
+    id: 'pasttrack_38891',
+    label:
+      'Staffordshire Past Track 38891 — Newhouse Road and Newhouse Court, Bucknall (October 1964, Bert Bentley)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 38891 (SD1480/193-06)',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=38891',
+  },
+  pasttrack_38892: {
+    id: 'pasttrack_38892',
+    label: 'Staffordshire Past Track 38892 — Newhouse Road, Bucknall (October 1964, Bert Bentley)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 38892 (SD1480/193-07)',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=38892',
+  },
+  pasttrack_38929: {
+    id: 'pasttrack_38929',
+    label:
+      "Staffordshire Past Track 38929 — Bucknall Workingmen's Club, Marychurch Road, Bucknall (October 1964, Bert Bentley)",
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 38929 (SD1480/192-11)',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=38929',
+  },
+  pasttrack_38930: {
+    id: 'pasttrack_38930',
+    label:
+      'Staffordshire Past Track 38930 — Stoke on Trent Nursing Headquarters, Bucknall (October 1964, Bert Bentley)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 38930 (SD1480/193-03)',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=38930',
+  },
+  pasttrack_38934: {
+    id: 'pasttrack_38934',
+    label:
+      'Staffordshire Past Track 38934 — Ruxley Road Methodist Chapel, Bucknall (October 1964, Bert Bentley)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 38934 (SD1480/194-13)',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=38934',
+  },
+  pasttrack_33079: {
+    id: 'pasttrack_33079',
+    label:
+      'Staffordshire Past Track 33079 — Sutton Dwellings Trust, Abbey Hulton, Stoke-on-Trent (October 1964, Bert Bentley)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 33079 (SD1480/027-24)',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=33079',
+  },
+  pasttrack_33082: {
+    id: 'pasttrack_33082',
+    label:
+      'Staffordshire Past Track 33082 — New Post Office, Leek Road, Stoke-on-Trent (May 1963, Bert Bentley)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 33082 (SD1480/010-09)',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=33082',
+  },
+  pasttrack_38578: {
+    id: 'pasttrack_38578',
+    label:
+      "Staffordshire Past Track 38578 — Goodwin's Engineering works and Foundry, Ivy House Road, Hanley (September 1963, Bert Bentley)",
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 38578 (SD1480/174-18)',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=38578',
+  },
+  pasttrack_38852: {
+    id: 'pasttrack_38852',
+    label:
+      'Staffordshire Past Track 38852 — Pool House Farm, Bucknall (October 1964, Bert Bentley)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 38852 (SD1480/188-04)',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=38852',
+  },
+  pasttrack_38825: {
+    id: 'pasttrack_38825',
+    label:
+      'Staffordshire Past Track 38825 — View east from Abbey Lane, Abbey Hulton (October 1964, Bert Bentley)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 38825 (SD1480/186-08)',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=38825',
+  },
+  pasttrack_38829: {
+    id: 'pasttrack_38829',
+    label:
+      'Staffordshire Past Track 38829 — Bucknall Road bridge over the River Trent, Hanley (October 1964, Bert Bentley)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 38829 (SD1480/187-04)',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=38829',
+  },
+  pasttrack_38984: {
+    id: 'pasttrack_38984',
+    label:
+      "Staffordshire Past Track 38984 — George Edwards' Flint Mill, Ruxley Road, Bucknall (October 1964, Bert Bentley)",
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 38984 (SD1480/194-17)',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=38984',
+  },
+  pasttrack_38932: {
+    id: 'pasttrack_38932',
+    label: 'Staffordshire Past Track 38932 — Ruxley Road, Bucknall (October 1964, Bert Bentley)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 38932 (SD1480/194-03)',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=38932',
+  },
+  pasttrack_38885: {
+    id: 'pasttrack_38885',
+    label: 'Staffordshire Past Track 38885 — Guy Street, Bucknall (October 1964, Bert Bentley)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 38885 (SD1480/191-07)',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=38885',
+  },
+  pasttrack_38888: {
+    id: 'pasttrack_38888',
+    label:
+      'Staffordshire Past Track 38888 — The site of the old Victoria Colliery, Bucknall (September 1964, Bert Bentley)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 38888 (SD1480/191-19)',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=38888',
+  },
+  pasttrack_38883: {
+    id: 'pasttrack_38883',
+    label:
+      'Staffordshire Past Track 38883 — Old colliery trackway over Fenton Road, Bucknall (September 1964, Bert Bentley)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 38883 (SD1480/190-07)',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=38883',
+  },
+  pasttrack_39144: {
+    id: 'pasttrack_39144',
+    label:
+      'Staffordshire Past Track 39144 — Spoil tips and tramways near Fenton Road, Bucknall (1962, Bert Bentley)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 39144 (SD1480/193-04)',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=39144',
+  },
+  pasttrack_38853: {
+    id: 'pasttrack_38853',
+    label:
+      'Staffordshire Past Track 38853 — Old Abbey Hulton and Bucknall stone signpost, Bucknall (October 1964, Bert Bentley)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 38853 (SD1480/188-20)',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=38853',
+  },
+  bfa_epw053357: {
+    id: 'bfa_epw053357',
+    label: 'Historic England / Britain from Above EPW053357 (1937, Aerofilms)',
+    repository: 'Historic England Archive (Britain from Above / Aerofilms Collection)',
+    sourceTier: 'primary',
+    archiveRef: 'EPW053357',
+    url: 'https://www.britainfromabove.org.uk/en/image/EPW053357',
+  },
+  bfa_epw036110: {
+    id: 'bfa_epw036110',
+    label: 'Historic England / Britain from Above EPW036110 (1931, Aerofilms)',
+    repository: 'Historic England Archive (Britain from Above / Aerofilms Collection)',
+    sourceTier: 'primary',
+    archiveRef: 'EPW036110',
+    url: 'https://www.britainfromabove.org.uk/en/image/EPW036110',
+  },
+  bfa_epw053358: {
+    id: 'bfa_epw053358',
+    label: 'Historic England / Britain from Above EPW053358 (1937, Aerofilms)',
+    repository: 'Historic England Archive (Britain from Above / Aerofilms Collection)',
+    sourceTier: 'primary',
+    archiveRef: 'EPW053358',
+    url: 'https://www.britainfromabove.org.uk/en/image/EPW053358',
+  },
+  bfa_epw042671: {
+    id: 'bfa_epw042671',
+    label: 'Historic England / Britain from Above EPW042671 (1933, Aerofilms)',
+    repository: 'Historic England Archive (Britain from Above / Aerofilms Collection)',
+    sourceTier: 'primary',
+    archiveRef: 'EPW042671',
+    url: 'https://www.britainfromabove.org.uk/en/image/EPW042671',
+  },
+  bfa_epw042669: {
+    id: 'bfa_epw042669',
+    label: 'Historic England / Britain from Above EPW042669 (1933, Aerofilms)',
+    repository: 'Historic England Archive (Britain from Above / Aerofilms Collection)',
+    sourceTier: 'primary',
+    archiveRef: 'EPW042669',
+    url: 'https://www.britainfromabove.org.uk/en/image/EPW042669',
+  },
+  bfa_epw036108: {
+    id: 'bfa_epw036108',
+    label: 'Historic England / Britain from Above EPW036108 (1931, Aerofilms)',
+    repository: 'Historic England Archive (Britain from Above / Aerofilms Collection)',
+    sourceTier: 'primary',
+    archiveRef: 'EPW036108',
+    url: 'https://www.britainfromabove.org.uk/en/image/EPW036108',
+  },
 } as const satisfies Record<string, SourceRecord>;
 
 export type SourceId = keyof typeof SOURCES;
