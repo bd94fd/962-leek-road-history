@@ -1,4 +1,5 @@
 import { Search, X } from 'lucide-react';
+import type { RefObject } from 'react';
 
 export interface SearchInputProps {
   id: string;
@@ -9,6 +10,7 @@ export interface SearchInputProps {
   clearLabel: string;
   widthClass?: string;
   variant?: 'default' | 'editorial';
+  inputRef?: RefObject<HTMLInputElement | null>;
 }
 
 const INPUT_VARIANT_CLASSES: Record<NonNullable<SearchInputProps['variant']>, string> = {
@@ -27,6 +29,7 @@ export function SearchInput({
   clearLabel,
   widthClass = 'sm:max-w-sm',
   variant = 'default',
+  inputRef,
 }: SearchInputProps) {
   return (
     <div className={`relative w-full ${widthClass}`}>
@@ -38,6 +41,7 @@ export function SearchInput({
         aria-hidden="true"
       />
       <input
+        ref={inputRef}
         id={id}
         type="search"
         value={value}

@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { StrictMode, useState } from 'react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import App from './App';
 import {
@@ -31,7 +32,7 @@ import { OVERVIEW_SOURCES } from './data/overviewSources';
 import { RESIDENTS } from './data/residentsData';
 import { SOURCES, type SourceId } from './data/sources';
 import { TIMELINE } from './data/timelineData';
-import type { ImageVariant } from './data/types';
+import type { GalleryItem, ImageVariant } from './data/types';
 
 function must<T>(value: T | null | undefined, label = 'value'): T {
   if (value === null || value === undefined) {
@@ -43,6 +44,23 @@ function must<T>(value: T | null | undefined, label = 'value'): T {
 import { searchArchive } from './utils/archiveSearch';
 import { buildHashState, parseHashState } from './utils/hashState';
 import { prefersReducedMotion } from './utils/motion';
+
+function LightboxHarness({ first, second }: { first: GalleryItem; second: GalleryItem }) {
+  const [current, setCurrent] = useState<GalleryItem | null>(null);
+  return (
+    <div>
+      <button type="button" onClick={() => setCurrent(first)}>
+        Open Test Plate
+      </button>
+      <LightboxModal
+        item={current}
+        items={[first, second]}
+        onNavigate={(next) => setCurrent(next)}
+        onClose={() => setCurrent(null)}
+      />
+    </div>
+  );
+}
 
 describe('962 Leek Road House History Archive — Bundle 4 & regression tests', () => {
   beforeEach(() => {
@@ -1140,7 +1158,7 @@ describe('962 Leek Road House History Archive — Bundle 4 & regression tests', 
     }
   });
 
-  it('renders valid Gallery <figure>/<figcaption> markup with aria-labelledby and decorative thumbnails', async () => {
+  it('renders valid Gallery <figure>/<figcaption> markup with aria-labelledby and curated alt text', async () => {
     const user = userEvent.setup();
     render(<App />);
 
@@ -1157,7 +1175,7 @@ describe('962 Leek Road House History Archive — Bundle 4 & regression tests', 
     expect(button.hasAttribute('aria-label')).toBe(false);
     expect(button.getAttribute('aria-labelledby')).toBe(figcaption.getAttribute('id'));
     expect(button.querySelector('div, p, figcaption')).toBeNull();
-    expect(button.querySelector('img')?.getAttribute('alt')).toBe('');
+    expect(button.querySelector('img')?.getAttribute('alt')).toBe(GALLERY_ITEMS[0].alt);
   });
 
   it('supports accessible counter text, label-in-name zoom button, and keyboard panning when zoomed in LightboxModal', async () => {
@@ -1339,12 +1357,12 @@ describe('962 Leek Road House History Archive — Bundle 4 & regression tests', 
     expect(keyFactsDl.className).toContain('sm:grid-cols-2');
     expect(keyFactsDl.className).toContain('lg:grid-cols-3');
 
-    // Hero citation links set title for truncated display while keeping full accessible text
+    // Hero citation links wrap cleanly without truncation or mouse-only title tooltips
     const heroLinks = within(keyFactsDl as HTMLElement).getAllByRole('link');
     expect(heroLinks.length).toBeGreaterThan(0);
     for (const link of heroLinks) {
-      expect(link.getAttribute('title')).toBeTruthy();
-      expect(link.querySelector('.truncate')).toBeTruthy();
+      expect(link.getAttribute('title')).toBeNull();
+      expect(link.querySelector('.truncate')).toBeNull();
     }
   });
 
@@ -1486,6 +1504,7 @@ describe('962 Leek Road House History Archive — Bundle 4 & regression tests', 
       img: null,
       item: 'price-956',
       q: null,
+      bay: null,
     });
 
     const user = userEvent.setup();
@@ -1588,5 +1607,135 @@ describe('962 Leek Road House History Archive — Bundle 4 & regression tests', 
     expect(
       await screen.findByRole('heading', { level: 2, name: 'Executive Headline' })
     ).toBeTruthy();
+  });
+
+  it('preserves active tab and URL hash when activating Skip to main content or Back to top and ignores landmark hashchange', async () => {
+    const user = userEvent.setup();
+    window.history.replaceState(null, '', '#tab=gallery&cat=Maps%20%26%20Aerials');
+    render(<App />);
+
+    await screen.findByRole('button', { name: /^Maps & Aerials \(/i });
+    const initialHash = window.location.hash;
+
+    const skipLink = screen.getByRole('link', { name: 'Skip to main content' });
+    await user.click(skipLink);
+    expect(window.location.hash).toBe(initialHash);
+    expect(document.activeElement?.id).toBe('main-content');
+
+    const backToTopLink = screen.getByRole('link', { name: /Back to top/i });
+    await user.click(backToTopLink);
+    expect(window.location.hash).toBe(initialHash);
+    expect(document.activeElement?.id).toBe('top');
+
+    // Direct landmark hashchange must not reset the active Gallery tab
+    window.history.replaceState(null, '', '#main-content');
+    window.dispatchEvent(new HashChangeEvent('hashchange'));
+    expect(screen.getByRole('button', { name: /^Maps & Aerials \(/i })).toBeTruthy();
+  });
+
+  it('dismisses ArchiveSearch popover on Tab blur and sets tabIndex=-1 on the listbox', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+
+    const searchInput = screen.getByRole('combobox', { name: 'Search entire archive' });
+    await user.type(searchInput, 'Timmis');
+    const listbox = await screen.findByRole('listbox', { name: 'Archive search results' });
+    expect(listbox.getAttribute('tabindex')).toBe('-1');
+
+    // Tabbing out of the search widget closes the popover
+    await user.tab();
+    await user.tab();
+    expect(screen.queryByRole('listbox', { name: 'Archive search results' })).toBeNull();
+  });
+
+  it('restores focus after closing LightboxModal, retains focus on Next across slide changes, and uses flex-1 min-h-0 stage', async () => {
+    const user = userEvent.setup();
+    const first = GALLERY_ITEMS[0];
+    const second = GALLERY_ITEMS[1];
+
+    render(
+      <StrictMode>
+        <LightboxHarness first={first} second={second} />
+      </StrictMode>
+    );
+    const triggerBtn = screen.getByRole('button', { name: 'Open Test Plate' });
+    await user.click(triggerBtn);
+
+    const stage = screen.getByTestId('lightbox-stage');
+    expect(stage.className).toContain('flex-1');
+    expect(stage.className).toContain('min-h-0');
+
+    const nextBtn = screen.getByRole('button', { name: 'Next image' });
+    nextBtn.focus();
+    await user.click(nextBtn);
+    expect(document.activeElement).toBe(nextBtn);
+
+    await user.click(screen.getByRole('button', { name: 'Close lightbox' }));
+    expect(document.activeElement).toBe(triggerBtn);
+  });
+
+  it('supports 41-bay roving tabindex across Central Passage and syncs #tab=terrace&bay=... in URL hash', async () => {
+    const user = userEvent.setup();
+    window.history.replaceState(null, '', '#tab=terrace&bay=978');
+    render(<App />);
+
+    const bay978 = await screen.findByRole('button', { name: /^978\b/i });
+    const bay980 = screen.getByRole('button', { name: /^980\b/i });
+    expect(bay978.getAttribute('aria-pressed')).toBe('true');
+    expect(bay978.getAttribute('tabindex')).toBe('0');
+    expect(bay980.getAttribute('tabindex')).toBe('-1');
+
+    // ArrowRight crosses Central Passage from 978 to 980
+    bay978.focus();
+    await user.keyboard('{ArrowRight}');
+    expect(document.activeElement).toBe(bay980);
+    expect(bay980.getAttribute('tabindex')).toBe('0');
+    expect(bay978.getAttribute('tabindex')).toBe('-1');
+    expect(window.location.hash).toBe('#tab=terrace&bay=980');
+
+    // Home jumps to 938/a, End jumps to 1018
+    await user.keyboard('{Home}');
+    const bay938 = screen.getByRole('button', { name: /^938\/a\b/i });
+    expect(document.activeElement).toBe(bay938);
+    expect(window.location.hash).toBe('#tab=terrace&bay=938%2Fa');
+
+    await user.keyboard('{End}');
+    const bay1018 = screen.getByRole('button', { name: /^1018\b/i });
+    expect(document.activeElement).toBe(bay1018);
+    expect(window.location.hash).toBe('#tab=terrace&bay=1018');
+  });
+
+  it('searches Overview (CON29M) and Terrace (1004) records with focus handoff and Return to search', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+
+    const searchInput = screen.getByRole('combobox', { name: 'Search entire archive' });
+    await user.type(searchInput, 'CON29M');
+    const listbox = await screen.findByRole('listbox', { name: 'Archive search results' });
+    const miningOpt = await within(listbox).findByRole('option', {
+      name: /Mining Remediation Authority \(2026\)/i,
+    });
+    await user.click(miningOpt);
+
+    // Navigates to Our House Overview and displays Return to search banner
+    const returnBtn = await screen.findByRole('button', { name: 'Return to search' });
+    expect(returnBtn).toBeTruthy();
+    await user.click(returnBtn);
+    expect(document.activeElement).toBe(searchInput);
+
+    // Search for EPC-only bay 1004 in Terrace
+    await user.clear(searchInput);
+    await user.type(searchInput, '1004');
+    const terraceListbox = await screen.findByRole('listbox', { name: 'Archive search results' });
+    const bay1004Opt = await within(terraceListbox).findByRole('option', {
+      name: /No\. 1004 Leek Road/i,
+    });
+    await user.click(bay1004Opt);
+
+    expect(
+      await screen.findByRole('heading', { level: 3, name: /^1004 Leek Road$/i })
+    ).toBeTruthy();
+    expect(window.location.hash).toContain('tab=terrace');
+    expect(window.location.hash).toContain('bay=1004');
   });
 });

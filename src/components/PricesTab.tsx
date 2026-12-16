@@ -1,9 +1,9 @@
 import { ArrowDown, ArrowUp, ArrowUpDown } from 'lucide-react';
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { SOLD_PRICES_962, TERRACE_SALES } from '../data/pricesData';
 import { SOURCES } from '../data/sources';
+import { useRecordFocusHandoff } from '../hooks/useRecordFocusHandoff';
 import { matchesSaleQuery, normalizeQuery } from '../utils/archiveSearch';
-import { prefersReducedMotion } from '../utils/motion';
 import {
   parseAreaSqm,
   parseHouseNumber,
@@ -11,7 +11,7 @@ import {
   parseSaleTimestamp,
 } from '../utils/priceParsers';
 import { getPriceRecordId } from '../utils/recordIds';
-import { CitationList } from './CitationList';
+import { CitationList, PrintModeContext } from './CitationList';
 import { EmptyFilterState } from './EmptyFilterState';
 import { SearchInput } from './SearchInput';
 
@@ -20,21 +20,36 @@ type SortDir = 'asc' | 'desc';
 
 interface PricesTabProps {
   focusedItemId?: string | null;
+  focusRequestNonce?: number;
   initialQuery?: string | null;
   onClearFocus?: () => void;
+  onReturnToSearch?: () => void;
 }
 
-export default function PricesTab({ focusedItemId, initialQuery, onClearFocus }: PricesTabProps) {
+export default function PricesTab({
+  focusedItemId,
+  focusRequestNonce = 0,
+  initialQuery,
+  onClearFocus,
+  onReturnToSearch,
+}: PricesTabProps) {
+  const isPrinting = useContext(PrintModeContext);
   const [keyword, setKeyword] = useState(initialQuery ?? '');
   const [sortKey, setSortKey] = useState<SortKey>('house');
   const [sortDir, setSortDir] = useState<SortDir>('asc');
   const benchmarkRef = useRef<HTMLElement | null>(null);
+  const searchInputRef = useRef<HTMLInputElement | null>(null);
+  const lastQueryFocusNonceRef = useRef(0);
 
   useEffect(() => {
     if (initialQuery != null) {
       setKeyword(initialQuery);
+      if (focusRequestNonce > 0 && lastQueryFocusNonceRef.current !== focusRequestNonce) {
+        lastQueryFocusNonceRef.current = focusRequestNonce;
+        searchInputRef.current?.focus();
+      }
     }
-  }, [initialQuery]);
+  }, [initialQuery, focusRequestNonce]);
 
   const focusedSale = useMemo(
     () =>
@@ -78,32 +93,31 @@ export default function PricesTab({ focusedItemId, initialQuery, onClearFocus }:
     });
   }, [keyword, sortKey, sortDir]);
 
-  const lastHandledFocusRef = useRef<string | null>(null);
+  const isFocusedVisible = useMemo(
+    () =>
+      Boolean(
+        focusedItemId &&
+          focusedSale &&
+          filteredAndSorted.some((row) => getPriceRecordId(row.houseNo) === focusedItemId)
+      ),
+    [focusedItemId, focusedSale, filteredAndSorted]
+  );
 
   useEffect(() => {
-    if (!focusedItemId) {
-      lastHandledFocusRef.current = null;
-      return;
-    }
-    if (lastHandledFocusRef.current === focusedItemId || !focusedSale) return;
-    const isVisible = filteredAndSorted.some(
-      (row) => getPriceRecordId(row.houseNo) === focusedItemId
-    );
-    if (!isVisible) {
-      setKeyword('');
-      return;
-    }
-    lastHandledFocusRef.current = focusedItemId;
-    if (!benchmarkRef.current) return;
-    const matches = Array.from(
-      benchmarkRef.current.querySelectorAll<HTMLElement>('[data-record-id]')
-    ).filter((node) => node.dataset.recordId === focusedItemId);
-    const target = matches.find((node) => node.offsetParent !== null) ?? matches[0];
-    target?.scrollIntoView?.({
-      behavior: prefersReducedMotion() ? 'auto' : 'smooth',
-      block: 'center',
+    if (!focusedItemId || !focusedSale || focusRequestNonce < 0) return;
+    setKeyword((prev) => {
+      const q = normalizeQuery(prev);
+      return q && !matchesSaleQuery(focusedSale, q) ? '' : prev;
     });
-  }, [focusedSale, focusedItemId, filteredAndSorted]);
+  }, [focusedItemId, focusedSale, focusRequestNonce]);
+
+  useRecordFocusHandoff({
+    focusedItemId,
+    focusRequestNonce,
+    containerRef: benchmarkRef,
+    isVisible: isFocusedVisible,
+    disabled: isPrinting,
+  });
 
   const ariaSortFor = (key: SortKey): 'ascending' | 'descending' | 'none' => {
     if (sortKey !== key) return 'none';
@@ -182,6 +196,7 @@ export default function PricesTab({ focusedItemId, initialQuery, onClearFocus }:
         <div className="print-hidden flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1 pb-2 border-b border-[#DFD8CC]">
           <SearchInput
             id="prices-search"
+            inputRef={searchInputRef}
             label="Filter sold prices by house number or notes"
             value={keyword}
             onChange={setKeyword}
@@ -227,15 +242,26 @@ export default function PricesTab({ focusedItemId, initialQuery, onClearFocus }:
               Showing search match: <strong>No. {focusedSale.houseNo} Leek Road</strong> (
               {focusedSale.latest})
             </span>
-            {onClearFocus && (
-              <button
-                type="button"
-                onClick={onClearFocus}
-                className="font-semibold text-[#9E3B2E] hover:underline cursor-pointer"
-              >
-                Dismiss highlight
-              </button>
-            )}
+            <div className="flex items-center gap-3 shrink-0">
+              {onReturnToSearch && (
+                <button
+                  type="button"
+                  onClick={onReturnToSearch}
+                  className="font-semibold text-[#2B3A4A] hover:underline cursor-pointer min-h-[24px] py-0.5"
+                >
+                  Return to search
+                </button>
+              )}
+              {onClearFocus && (
+                <button
+                  type="button"
+                  onClick={onClearFocus}
+                  className="font-semibold text-[#9E3B2E] hover:underline cursor-pointer min-h-[24px] py-0.5"
+                >
+                  Dismiss highlight
+                </button>
+              )}
+            </div>
           </div>
         )}
 
@@ -255,41 +281,41 @@ export default function PricesTab({ focusedItemId, initialQuery, onClearFocus }:
                 </caption>
                 <thead>
                   <tr className="border-b border-[#DFD8CC] bg-[#EFEAE0] text-xs uppercase tracking-wider text-[#1E1C1A]">
-                    <th scope="col" aria-sort={ariaSortFor('house')} className="py-2.5 px-3">
+                    <th scope="col" aria-sort={ariaSortFor('house')} className="p-0">
                       <button
                         type="button"
                         onClick={() => handleSort('house')}
-                        className="inline-flex items-center gap-1 font-semibold uppercase tracking-wider cursor-pointer hover:text-[#9E3B2E]"
+                        className="w-full min-h-[36px] py-2.5 px-3 inline-flex items-center gap-1 font-semibold uppercase tracking-wider cursor-pointer hover:text-[#9E3B2E] text-left"
                       >
                         <span>House</span>
                         {renderSortIcon('house')}
                       </button>
                     </th>
-                    <th scope="col" aria-sort={ariaSortFor('area')} className="py-2.5 px-3">
+                    <th scope="col" aria-sort={ariaSortFor('area')} className="p-0">
                       <button
                         type="button"
                         onClick={() => handleSort('area')}
-                        className="inline-flex items-center gap-1 font-semibold uppercase tracking-wider cursor-pointer hover:text-[#9E3B2E]"
+                        className="w-full min-h-[36px] py-2.5 px-3 inline-flex items-center gap-1 font-semibold uppercase tracking-wider cursor-pointer hover:text-[#9E3B2E] text-left"
                       >
                         <span>Area / EPC</span>
                         {renderSortIcon('area')}
                       </button>
                     </th>
-                    <th scope="col" aria-sort={ariaSortFor('earliest')} className="py-2.5 px-3">
+                    <th scope="col" aria-sort={ariaSortFor('earliest')} className="p-0">
                       <button
                         type="button"
                         onClick={() => handleSort('earliest')}
-                        className="inline-flex items-center gap-1 font-semibold uppercase tracking-wider cursor-pointer hover:text-[#9E3B2E]"
+                        className="w-full min-h-[36px] py-2.5 px-3 inline-flex items-center gap-1 font-semibold uppercase tracking-wider cursor-pointer hover:text-[#9E3B2E] text-left"
                       >
                         <span>Earliest Sale</span>
                         {renderSortIcon('earliest')}
                       </button>
                     </th>
-                    <th scope="col" aria-sort={ariaSortFor('latest')} className="py-2.5 px-3">
+                    <th scope="col" aria-sort={ariaSortFor('latest')} className="p-0">
                       <button
                         type="button"
                         onClick={() => handleSort('latest')}
-                        className="inline-flex items-center gap-1 font-semibold uppercase tracking-wider cursor-pointer hover:text-[#9E3B2E]"
+                        className="w-full min-h-[36px] py-2.5 px-3 inline-flex items-center gap-1 font-semibold uppercase tracking-wider cursor-pointer hover:text-[#9E3B2E] text-left"
                       >
                         <span>Most Recent</span>
                         {renderSortIcon('latest')}
@@ -308,7 +334,8 @@ export default function PricesTab({ focusedItemId, initialQuery, onClearFocus }:
                       <tr
                         key={row.houseNo}
                         data-record-id={recordId}
-                        className={`scroll-target-record transition-colors ${
+                        tabIndex={-1}
+                        className={`scroll-target-record transition-colors focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#2B3A4A] ${
                           isFocused
                             ? 'bg-[#9E3B2E]/15 ring-2 ring-inset ring-[#9E3B2E] font-semibold'
                             : row.isTarget
@@ -360,7 +387,8 @@ export default function PricesTab({ focusedItemId, initialQuery, onClearFocus }:
                   <article
                     key={row.houseNo}
                     data-record-id={recordId}
-                    className={`scroll-target-record rounded-xl border p-4 space-y-2.5 transition-colors ${
+                    tabIndex={-1}
+                    className={`scroll-target-record rounded-xl border p-4 space-y-2.5 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2B3A4A] ${
                       isFocused
                         ? 'bg-[#9E3B2E]/15 border-[#9E3B2E] ring-2 ring-[#9E3B2E]'
                         : row.isTarget

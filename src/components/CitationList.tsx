@@ -29,18 +29,15 @@ const TIER_META: Record<SourceTier, { label: string; className: string }> = {
 export function CitationList({
   sourceIds,
   compact = false,
-  truncateLabels = false,
   sources = OVERVIEW_SOURCES,
 }: {
   sourceIds: SourceId[];
   compact?: boolean;
-  truncateLabels?: boolean;
   sources?: Partial<Record<SourceId, SourceRecord>>;
 }) {
   const isPrinting = useContext(PrintModeContext);
   const instanceId = useId();
   const [expandedIds, setExpandedIds] = useState<Record<string, boolean>>({});
-  const shouldTruncate = truncateLabels && !isPrinting;
 
   const toggleNote = (id: string) => {
     setExpandedIds((prev) => ({ ...prev, [id]: !prev[id] }));
@@ -65,16 +62,10 @@ export function CitationList({
     <span
       onKeyDown={handleKeyDown}
       className={`inline-flex flex-col gap-1.5 max-w-full text-xs ${
-        shouldTruncate ? 'w-full' : ''
-      } ${compact ? 'leading-snug' : 'leading-normal'} font-mono-ref text-[#57524C]`}
+        compact ? 'leading-snug' : 'leading-normal'
+      } font-mono-ref text-[#57524C]`}
     >
-      <span
-        className={
-          shouldTruncate
-            ? 'flex flex-col gap-1 max-w-full'
-            : 'inline-flex flex-wrap items-center gap-1.5'
-        }
-      >
+      <span className="inline-flex flex-wrap items-center gap-1.5">
         {resolvedRecords.map((src) => {
           const id = src.id;
           const tier = TIER_META[src.sourceTier];
@@ -83,50 +74,31 @@ export function CitationList({
           const nonLinkLabel = src.archiveRef ? `${src.label} [${src.archiveRef}]` : src.label;
 
           return (
-            <span
-              key={id}
-              className={
-                shouldTruncate
-                  ? 'inline-flex flex-nowrap items-center gap-1 max-w-full min-w-0'
-                  : 'inline-flex flex-wrap items-center gap-1 max-w-full'
-              }
-            >
+            <span key={id} className="inline-flex flex-wrap items-center gap-1 max-w-full min-w-0">
               {src.url ? (
                 <a
                   href={src.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  title={shouldTruncate ? src.label : undefined}
-                  className={`inline-flex items-center gap-1.5 min-h-[24px] min-w-[24px] px-2 py-0.5 rounded bg-[#EFEAE0] text-[#2B3A4A] border border-[#8C8377] hover:bg-[#9E3B2E] hover:text-white hover:border-[#9E3B2E] transition-colors group max-w-full ${
-                    shouldTruncate ? 'min-w-0 overflow-hidden' : ''
-                  }`}
+                  className="relative inline-flex items-center gap-1.5 min-h-[24px] min-w-[24px] px-2 py-0.5 rounded bg-[#EFEAE0] text-[#2B3A4A] border border-[#8C8377] hover:bg-[#9E3B2E] hover:text-white hover:border-[#9E3B2E] transition-colors group max-w-full"
                 >
                   <span
                     className={`px-1.5 py-px rounded text-[10px] uppercase tracking-wider font-sans font-semibold shrink-0 ${tier.className}`}
                   >
                     {tier.label}
                   </span>
-                  <span className={shouldTruncate ? 'min-w-0 truncate' : 'min-w-0 wrap-break-word'}>
-                    {src.label}
-                  </span>
+                  <span className="min-w-0 wrap-break-word">{src.label}</span>
                   <ExternalLink className="w-3 h-3 shrink-0" aria-hidden="true" />
                   <span className="sr-only"> (opens in new tab)</span>
                 </a>
               ) : (
-                <span
-                  title={shouldTruncate ? nonLinkLabel : undefined}
-                  className={`inline-flex items-center gap-1.5 min-h-[24px] px-2 py-0.5 rounded bg-[#EFEAE0]/80 text-[#57524C] border border-[#DFD8CC] max-w-full ${
-                    shouldTruncate ? 'min-w-0 overflow-hidden' : ''
-                  }`}
-                >
+                <span className="inline-flex items-center gap-1.5 min-h-[24px] px-2 py-0.5 rounded bg-[#EFEAE0]/80 text-[#57524C] border border-[#DFD8CC] max-w-full">
                   <span
                     className={`px-1.5 py-px rounded text-[10px] uppercase tracking-wider font-sans font-semibold shrink-0 ${tier.className}`}
                   >
                     {tier.label}
                   </span>
-                  <span className={shouldTruncate ? 'min-w-0 truncate' : 'min-w-0 wrap-break-word'}>
-                    {nonLinkLabel}
-                  </span>
+                  <span className="min-w-0 wrap-break-word">{nonLinkLabel}</span>
                 </span>
               )}
 

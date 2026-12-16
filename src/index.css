@@ -134,6 +134,15 @@
   max-width: 65ch;
   font-size: 1rem;
   line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.leek962-map-pin:focus-visible,
+.leek962-trail-stop-pin:focus-visible {
+  outline: 3px solid #2b3a4a;
+  outline-offset: 2px;
+  border-radius: 9999px;
+  box-shadow: 0 0 0 5px #f7f4ee;
 }
 
 .lightbox-surface :focus-visible,
@@ -155,7 +164,7 @@ dialog.lightbox-dialog[open]::backdrop {
 }
 
 .view-reveal {
-  animation: archive-view-in var(--motion-duration-view) var(--motion-ease-editorial) both;
+  animation: archive-view-in var(--motion-duration-view) var(--motion-ease-editorial) backwards;
 }
 
 .popover-reveal {

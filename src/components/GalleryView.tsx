@@ -1,4 +1,4 @@
-import { memo, startTransition, useEffect, useId, useMemo, useState } from 'react';
+import { memo, startTransition, useEffect, useId, useMemo, useRef, useState } from 'react';
 import { GALLERY_ITEMS } from '../data/galleryData';
 import type { GalleryCategory, GalleryItem } from '../data/types';
 import { matchesGalleryQuery, normalizeQuery } from '../utils/archiveSearch';
@@ -24,6 +24,7 @@ interface GalleryViewProps {
   onCategoryChange?: (cat: 'All' | GalleryCategory) => void;
   onSelectImage: (item: GalleryItem, contextItems: GalleryItem[]) => void;
   initialQuery?: string | null;
+  focusRequestNonce?: number;
 }
 
 const GalleryView = memo(function GalleryView({
@@ -31,18 +32,25 @@ const GalleryView = memo(function GalleryView({
   onCategoryChange,
   onSelectImage,
   initialQuery,
+  focusRequestNonce = 0,
 }: GalleryViewProps) {
   const galleryId = useId();
   const [internalCategory, setInternalCategory] = useState<'All' | GalleryCategory>('All');
   const galleryCategory = category ?? internalCategory;
 
   const [keyword, setKeyword] = useState(initialQuery ?? '');
+  const searchInputRef = useRef<HTMLInputElement | null>(null);
+  const lastQueryFocusNonceRef = useRef(0);
 
   useEffect(() => {
     if (initialQuery != null) {
       setKeyword(initialQuery);
+      if (focusRequestNonce > 0 && lastQueryFocusNonceRef.current !== focusRequestNonce) {
+        lastQueryFocusNonceRef.current = focusRequestNonce;
+        searchInputRef.current?.focus();
+      }
     }
-  }, [initialQuery]);
+  }, [initialQuery, focusRequestNonce]);
 
   const categoryCounts = useMemo(() => {
     const counts = new Map<string, number>();
@@ -92,6 +100,7 @@ const GalleryView = memo(function GalleryView({
         <div className="print-hidden flex flex-col md:flex-row md:items-center justify-between gap-3 pt-2 border-t border-[#EFEAE0]">
           <SearchInput
             id="gallery-search"
+            inputRef={searchInputRef}
             label="Search gallery captions, sources or dates"
             value={keyword}
             onChange={setKeyword}
@@ -164,7 +173,7 @@ const GalleryView = memo(function GalleryView({
                   >
                     <ResponsivePicture
                       file={item.file}
-                      alt=""
+                      alt={item.alt}
                       variant={item.variant}
                       mode="thumbnail"
                       sizes={GALLERY_CARD_SIZES}

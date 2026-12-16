@@ -1,15 +1,15 @@
 import { ChevronDown, Footprints, MapPin } from 'lucide-react';
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { resolveEvidenceItems, TIMELINE_EVIDENCE } from '../data/evidenceLinks';
 import { MAP_LANDMARKS, type MapLandmark } from '../data/mapData';
 import { SOURCES } from '../data/sources';
 import { TIMELINE } from '../data/timelineData';
 import type { GalleryItem, TimelineEvent } from '../data/types';
+import { useRecordFocusHandoff } from '../hooks/useRecordFocusHandoff';
 import { matchesTimelineQuery, normalizeQuery } from '../utils/archiveSearch';
-import { prefersReducedMotion } from '../utils/motion';
 import { getTimelineRecordId } from '../utils/recordIds';
 import { getWalkingDistanceFromHome } from '../utils/walkingDistance';
-import { CitationList } from './CitationList';
+import { CitationList, PrintModeContext } from './CitationList';
 import { EmptyFilterState } from './EmptyFilterState';
 import { EvidencePills } from './EvidencePills';
 import { ResponsivePicture } from './ResponsivePicture';
@@ -59,27 +59,38 @@ interface TimelineTabProps {
   onSelectImage?: (item: GalleryItem, items?: GalleryItem[]) => void;
   onJumpToMap?: (landmarkId: string) => void;
   focusedItemId?: string | null;
+  focusRequestNonce?: number;
   initialQuery?: string | null;
   onClearFocus?: () => void;
+  onReturnToSearch?: () => void;
 }
 
 export default function TimelineTab({
   onSelectImage,
   onJumpToMap,
   focusedItemId,
+  focusRequestNonce = 0,
   initialQuery,
   onClearFocus,
+  onReturnToSearch,
 }: TimelineTabProps) {
+  const isPrinting = useContext(PrintModeContext);
   const [selectedEra, setSelectedEra] = useState<'All' | TimelineEvent['era']>('All');
   const [keyword, setKeyword] = useState(initialQuery ?? '');
   const listRef = useRef<HTMLDivElement | null>(null);
+  const searchInputRef = useRef<HTMLInputElement | null>(null);
+  const lastQueryFocusNonceRef = useRef(0);
 
   useEffect(() => {
     if (initialQuery != null) {
       setSelectedEra('All');
       setKeyword(initialQuery);
+      if (focusRequestNonce > 0 && lastQueryFocusNonceRef.current !== focusRequestNonce) {
+        lastQueryFocusNonceRef.current = focusRequestNonce;
+        searchInputRef.current?.focus();
+      }
     }
-  }, [initialQuery]);
+  }, [initialQuery, focusRequestNonce]);
 
   const focusedEvent = useMemo(
     () =>
@@ -106,36 +117,33 @@ export default function TimelineTab({
     });
   }, [selectedEra, keyword]);
 
-  const lastHandledFocusRef = useRef<string | null>(null);
+  const isFocusedVisible = useMemo(
+    () =>
+      Boolean(
+        focusedItemId &&
+          focusedEvent &&
+          filteredEvents.some((ev) => getTimelineRecordId(ev.year, ev.title) === focusedItemId)
+      ),
+    [focusedItemId, focusedEvent, filteredEvents]
+  );
 
-  // Auto-clear conflicting local filters once when a new focusedItemId arrives
+  // Auto-clear conflicting local filters when a new focusedItemId arrives
   useEffect(() => {
-    if (!focusedItemId) {
-      lastHandledFocusRef.current = null;
-      return;
-    }
-    if (lastHandledFocusRef.current === focusedItemId || !focusedEvent) return;
-    const isVisible = filteredEvents.some(
-      (ev) => getTimelineRecordId(ev.year, ev.title) === focusedItemId
-    );
-    if (!isVisible) {
-      setSelectedEra('All');
-      setKeyword('');
-      return;
-    }
-    lastHandledFocusRef.current = focusedItemId;
-    if (!listRef.current) return;
-    const nodes = listRef.current.querySelectorAll<HTMLElement>('[data-record-id]');
-    for (const node of nodes) {
-      if (node.dataset.recordId === focusedItemId) {
-        node.scrollIntoView?.({
-          behavior: prefersReducedMotion() ? 'auto' : 'smooth',
-          block: 'center',
-        });
-        break;
-      }
-    }
-  }, [focusedEvent, focusedItemId, filteredEvents]);
+    if (!focusedItemId || !focusedEvent || focusRequestNonce < 0) return;
+    setSelectedEra((prev) => (prev !== 'All' && focusedEvent.era !== prev ? 'All' : prev));
+    setKeyword((prev) => {
+      const q = normalizeQuery(prev);
+      return q && !matchesTimelineQuery(focusedEvent, q) ? '' : prev;
+    });
+  }, [focusedItemId, focusedEvent, focusRequestNonce]);
+
+  useRecordFocusHandoff({
+    focusedItemId,
+    focusRequestNonce,
+    containerRef: listRef,
+    isVisible: isFocusedVisible,
+    disabled: isPrinting,
+  });
 
   const hasFilters = selectedEra !== 'All' || keyword.trim().length > 0;
 
@@ -154,6 +162,7 @@ export default function TimelineTab({
         <div className="flex flex-col sm:flex-row sm:items-center gap-3 justify-between">
           <SearchInput
             id="timeline-search"
+            inputRef={searchInputRef}
             label="Filter timeline events by keyword"
             value={keyword}
             onChange={setKeyword}
@@ -204,15 +213,26 @@ export default function TimelineTab({
               {focusedEvent.year} — {focusedEvent.title}
             </strong>
           </span>
-          {onClearFocus && (
-            <button
-              type="button"
-              onClick={onClearFocus}
-              className="font-semibold text-[#9E3B2E] hover:underline cursor-pointer"
-            >
-              Dismiss highlight
-            </button>
-          )}
+          <div className="flex items-center gap-3 shrink-0">
+            {onReturnToSearch && (
+              <button
+                type="button"
+                onClick={onReturnToSearch}
+                className="font-semibold text-[#2B3A4A] hover:underline cursor-pointer min-h-[24px] py-0.5"
+              >
+                Return to search
+              </button>
+            )}
+            {onClearFocus && (
+              <button
+                type="button"
+                onClick={onClearFocus}
+                className="font-semibold text-[#9E3B2E] hover:underline cursor-pointer min-h-[24px] py-0.5"
+              >
+                Dismiss highlight
+              </button>
+            )}
+          </div>
         </div>
       )}
 
@@ -249,7 +269,8 @@ export default function TimelineTab({
               <article
                 key={ev.year + ev.title}
                 data-record-id={recordId}
-                className={`relative scroll-target-record rounded-xl border transition-colors p-4 sm:p-5 ${
+                tabIndex={-1}
+                className={`relative scroll-target-record rounded-xl border transition-colors p-4 sm:p-5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2B3A4A] ${
                   isFocused
                     ? 'bg-[#9E3B2E]/10 border-[#9E3B2E] ring-2 ring-[#9E3B2E]'
                     : 'bg-[#F7F4EE]/60 border-[#DFD8CC]'
@@ -328,7 +349,7 @@ export default function TimelineTab({
                     )}
 
                     <details className="pt-2 border-t border-[#E5DEC9]/80 text-xs">
-                      <summary className="list-none inline-flex items-center gap-1.5 text-[#57524C] hover:text-[#1E1C1A] font-medium cursor-pointer py-0.5">
+                      <summary className="list-none inline-flex items-center gap-1.5 min-h-[24px] text-[#57524C] hover:text-[#1E1C1A] font-medium cursor-pointer py-0.5">
                         <span>Sources ({ev.sourceIds.length})</span>
                         <ChevronDown className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                       </summary>
