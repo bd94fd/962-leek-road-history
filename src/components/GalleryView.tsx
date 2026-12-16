@@ -16,7 +16,8 @@ const GALLERY_CATEGORIES: ('All' | GalleryCategory)[] = [
   'Geology & Mining',
 ];
 
-const GALLERY_CARD_SIZES = '(min-width: 1024px) 360px, (min-width: 640px) 48vw, 96vw';
+const GALLERY_CARD_SIZES =
+  '(min-width: 1280px) 276px, (min-width: 1024px) 360px, (min-width: 640px) 48vw, calc(50vw - 20px)';
 
 interface GalleryViewProps {
   category?: 'All' | GalleryCategory;
@@ -165,7 +166,7 @@ const GalleryView = memo(function GalleryView({
                       file={item.file}
                       alt=""
                       variant={item.variant}
-                      mode="responsive"
+                      mode="thumbnail"
                       sizes={GALLERY_CARD_SIZES}
                       width={item.variant?.width ?? 400}
                       height={item.variant?.height ?? 300}

@@ -62,6 +62,7 @@ const loadResidentsTab = () => import('./components/ResidentsTab');
 const loadPricesTab = () => import('./components/PricesTab');
 const loadGalleryView = () => import('./components/GalleryView');
 const loadHistoricMapTab = () => import('./components/HistoricMapTab');
+const loadHistoricMapPrintSummary = () => import('./components/HistoricMapPrintSummary');
 const loadChecklistTab = () => import('./components/ChecklistTab');
 
 export const PRINT_TAB_LOADERS = [
@@ -70,7 +71,7 @@ export const PRINT_TAB_LOADERS = [
   loadResidentsTab,
   loadPricesTab,
   loadGalleryView,
-  loadHistoricMapTab,
+  loadHistoricMapPrintSummary,
   loadChecklistTab,
 ] as const;
 
@@ -82,6 +83,7 @@ const ResidentsTab = lazy(loadResidentsTab);
 const PricesTab = lazy(loadPricesTab);
 const GalleryView = lazy(loadGalleryView);
 const HistoricMapTab = lazy(loadHistoricMapTab);
+const HistoricMapPrintSummary = lazy(loadHistoricMapPrintSummary);
 const ChecklistTab = lazy(loadChecklistTab);
 
 const PRIMARY_TABS: {
@@ -192,6 +194,8 @@ export default function App() {
   }, []);
 
   const [activeTab, setActiveTab] = useState<TabId>(initialUrlState.tab);
+  const [hasNavigatedTab, setHasNavigatedTab] = useState(false);
+  const [hasVisitedMap, setHasVisitedMap] = useState(initialUrlState.tab === 'map');
   const [lastHouseSubTab, setLastHouseSubTab] = useState<HouseSubTabId>(() =>
     getHouseSubTab(initialUrlState.tab)
   );
@@ -232,6 +236,9 @@ export default function App() {
   }, []);
 
   useEffect(() => {
+    if (activeTab === 'map') {
+      setHasVisitedMap(true);
+    }
     if (isHouseTab(activeTab)) {
       setLastHouseSubTab(getHouseSubTab(activeTab));
     }
@@ -305,6 +312,7 @@ export default function App() {
   useEffect(() => {
     const syncFromUrl = () => {
       const parsed = parseHashState(window.location.hash);
+      setHasNavigatedTab(true);
       setActiveTab(parsed.tab);
       setGalleryCategory(parsed.cat);
       setFocusedItemId(parsed.item ?? null);
@@ -438,6 +446,7 @@ export default function App() {
   const handleSelectTab = useCallback(
     (tab: TabId) => {
       const resolvedTab: TabId = tab === 'house' ? lastHouseSubTab : tab;
+      setHasNavigatedTab(true);
       setActiveTab(resolvedTab);
       setFocusedItemId(null);
       setSectionQuery(null);
@@ -454,6 +463,7 @@ export default function App() {
   );
 
   const handleStartGuidedWalk = useCallback(() => {
+    setHasNavigatedTab(true);
     setActiveTab('map');
     setFocusedItemId(null);
     setSectionQuery(null);
@@ -469,6 +479,7 @@ export default function App() {
 
   const handleJumpToMapLandmark = useCallback(
     (landmarkId: string) => {
+      setHasNavigatedTab(true);
       setActiveTab('map');
       setFocusedItemId(landmarkId);
       setSectionQuery(null);
@@ -486,6 +497,7 @@ export default function App() {
 
   const handleSelectSearchHit = useCallback(
     (hit: ArchiveSearchHit) => {
+      setHasNavigatedTab(true);
       setActiveTab(hit.tab);
       setFocusedItemId(hit.id);
       setSectionQuery(null);
@@ -505,6 +517,7 @@ export default function App() {
   const handleViewAllInSection = useCallback(
     (tab: TabId, query: string) => {
       const trimmed = query.trim() || null;
+      setHasNavigatedTab(true);
       setActiveTab(tab);
       setFocusedItemId(null);
       setSectionQuery(trimmed);
@@ -1028,10 +1041,7 @@ export default function App() {
               <div className="print-section">
                 <TabErrorBoundary resetKey="print-map">
                   <Suspense fallback={<TabLoadingFallback />}>
-                    <HistoricMapTab
-                      onSelectImage={openLightbox}
-                      onJumpToGallery={() => handleSelectTab('gallery')}
-                    />
+                    <HistoricMapPrintSummary />
                   </Suspense>
                 </TabErrorBoundary>
               </div>
@@ -1120,74 +1130,89 @@ export default function App() {
                 </section>
               )}
 
-              <div key={activeTab} className="view-reveal">
-                {activeTab === 'explore' && (
-                  <ExploreTab
-                    onSelectTab={handleSelectTab}
-                    onStartGuidedWalk={handleStartGuidedWalk}
-                    onJumpToMapLandmark={handleJumpToMapLandmark}
-                    onOpenStory={openStoryReader}
-                  />
-                )}
+              {activeTab !== 'map' && (
+                <div key={activeTab} className={hasNavigatedTab ? 'view-reveal' : undefined}>
+                  {activeTab === 'explore' && (
+                    <ExploreTab
+                      onSelectTab={handleSelectTab}
+                      onStartGuidedWalk={handleStartGuidedWalk}
+                      onJumpToMapLandmark={handleJumpToMapLandmark}
+                      onOpenStory={openStoryReader}
+                    />
+                  )}
 
-                {(activeTab === 'overview' || activeTab === 'house') && renderOverviewContent()}
+                  {(activeTab === 'overview' || activeTab === 'house') && renderOverviewContent()}
 
-                {activeTab !== 'explore' && activeTab !== 'overview' && activeTab !== 'house' && (
-                  <TabErrorBoundary resetKey={activeTab}>
+                  {activeTab !== 'explore' && activeTab !== 'overview' && activeTab !== 'house' && (
+                    <TabErrorBoundary resetKey={activeTab}>
+                      <Suspense fallback={<TabLoadingFallback />}>
+                        {activeTab === 'timeline' && (
+                          <TimelineTab
+                            onSelectImage={openLightbox}
+                            onJumpToMap={handleJumpToMapLandmark}
+                            focusedItemId={focusedItemId}
+                            initialQuery={sectionQuery}
+                            onClearFocus={handleClearFocus}
+                          />
+                        )}
+                        {activeTab === 'terrace' && <TerraceTab onSelectImage={openLightbox} />}
+                        {activeTab === 'residents' && (
+                          <ResidentsTab
+                            onSelectImage={openLightbox}
+                            focusedItemId={focusedItemId}
+                            initialQuery={sectionQuery}
+                            onClearFocus={handleClearFocus}
+                          />
+                        )}
+                        {activeTab === 'prices' && (
+                          <PricesTab
+                            focusedItemId={focusedItemId}
+                            initialQuery={sectionQuery}
+                            onClearFocus={handleClearFocus}
+                          />
+                        )}
+                        {activeTab === 'gallery' && (
+                          <GalleryView
+                            category={galleryCategory}
+                            onCategoryChange={handleGalleryCategoryChange}
+                            onSelectImage={openLightbox}
+                            initialQuery={sectionQuery}
+                          />
+                        )}
+                        {activeTab === 'checklist' && (
+                          <ChecklistTab
+                            focusedItemId={focusedItemId}
+                            onClearFocus={handleClearFocus}
+                          />
+                        )}
+                      </Suspense>
+                    </TabErrorBoundary>
+                  )}
+                </div>
+              )}
+
+              {hasVisitedMap && (
+                <div
+                  className={
+                    activeTab === 'map' ? (hasNavigatedTab ? 'view-reveal' : undefined) : 'hidden'
+                  }
+                  aria-hidden={activeTab !== 'map' || undefined}
+                >
+                  <TabErrorBoundary resetKey="map">
                     <Suspense fallback={<TabLoadingFallback />}>
-                      {activeTab === 'timeline' && (
-                        <TimelineTab
-                          onSelectImage={openLightbox}
-                          onJumpToMap={handleJumpToMapLandmark}
-                          focusedItemId={focusedItemId}
-                          initialQuery={sectionQuery}
-                          onClearFocus={handleClearFocus}
-                        />
-                      )}
-                      {activeTab === 'terrace' && <TerraceTab onSelectImage={openLightbox} />}
-                      {activeTab === 'residents' && (
-                        <ResidentsTab
-                          onSelectImage={openLightbox}
-                          focusedItemId={focusedItemId}
-                          initialQuery={sectionQuery}
-                          onClearFocus={handleClearFocus}
-                        />
-                      )}
-                      {activeTab === 'prices' && (
-                        <PricesTab
-                          focusedItemId={focusedItemId}
-                          initialQuery={sectionQuery}
-                          onClearFocus={handleClearFocus}
-                        />
-                      )}
-                      {activeTab === 'gallery' && (
-                        <GalleryView
-                          category={galleryCategory}
-                          onCategoryChange={handleGalleryCategoryChange}
-                          onSelectImage={openLightbox}
-                          initialQuery={sectionQuery}
-                        />
-                      )}
-                      {activeTab === 'map' && (
-                        <HistoricMapTab
-                          onSelectImage={openLightbox}
-                          onJumpToGallery={() => handleSelectTab('gallery')}
-                          onOpenStory={openStoryReader}
-                          focusedItemId={focusedItemId}
-                          onClearFocus={handleClearFocus}
-                          autoStartTour={autoStartMapTour}
-                        />
-                      )}
-                      {activeTab === 'checklist' && (
-                        <ChecklistTab
-                          focusedItemId={focusedItemId}
-                          onClearFocus={handleClearFocus}
-                        />
-                      )}
+                      <HistoricMapTab
+                        isActive={activeTab === 'map'}
+                        onSelectImage={openLightbox}
+                        onJumpToGallery={() => handleSelectTab('gallery')}
+                        onOpenStory={openStoryReader}
+                        focusedItemId={focusedItemId}
+                        onClearFocus={handleClearFocus}
+                        autoStartTour={autoStartMapTour}
+                      />
                     </Suspense>
                   </TabErrorBoundary>
-                )}
-              </div>
+                </div>
+              )}
             </div>
           )}
         </main>

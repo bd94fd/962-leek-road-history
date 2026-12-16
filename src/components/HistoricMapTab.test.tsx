@@ -1,4 +1,4 @@
-import { act, fireEvent, render, screen, within } from '@testing-library/react';
+import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { GALLERY_ITEMS } from '../data/galleryData';
@@ -21,6 +21,7 @@ const {
   markerInstances,
   markerMock,
   setViewMock,
+  invalidateSizeMock,
   removeMapMock,
   removeLayerMock,
 } = vi.hoisted(() => ({
@@ -44,6 +45,7 @@ const {
   }>,
   markerMock: vi.fn(),
   setViewMock: vi.fn(),
+  invalidateSizeMock: vi.fn(),
   removeMapMock: vi.fn(),
   removeLayerMock: vi.fn(),
 }));
@@ -57,6 +59,7 @@ vi.mock('leaflet', () => {
   const mapMock = {
     setView: setViewMock,
     getZoom: vi.fn(() => 16),
+    invalidateSize: invalidateSizeMock,
     removeLayer: removeLayerMock,
     remove: removeMapMock,
   };
@@ -79,6 +82,9 @@ vi.mock('leaflet', () => {
         on: vi.fn((event: string, cb: () => void) => {
           record.handlers[event] = record.handlers[event] ?? [];
           record.handlers[event].push(cb);
+        }),
+        off: vi.fn((event: string) => {
+          delete record.handlers[event];
         }),
       };
     }),
@@ -280,10 +286,11 @@ describe('HistoricMapTab component', () => {
     fireEvent.change(slider, { target: { value: '50' } });
     expect(slider.value).toBe('50');
 
-    // Switch historic OS edition
+    // Switch historic OS edition (retired nls-25inch / nls.tileserver.com is removed)
+    expect(HISTORIC_OVERLAYS.every((o) => !o.url.includes('nls.tileserver.com'))).toBe(true);
     const historicSelect = screen.getByLabelText(/Historic OS Map Overlay/i) as HTMLSelectElement;
-    await user.selectOptions(historicSelect, 'nls-25inch');
-    expect(tileLayerInstances.some((t) => t.url.includes('nls.tileserver.com'))).toBe(true);
+    await user.selectOptions(historicSelect, 'nls-1inch');
+    expect(tileLayerInstances.some((t) => t.url.includes('1inch_2nd_ed'))).toBe(true);
 
     // Toggle BGS Bedrock WMS overlay
     const bedrockBtn = screen.getByRole('button', { name: /Bedrock \(Coal Measures\)/i });
@@ -593,5 +600,56 @@ describe('HistoricMapTab component', () => {
     expect(
       within(inspector).getByRole('heading', { level: 3, name: targetLandmark.title })
     ).toBeTruthy();
+  });
+
+  it('detaches the historic tile layer at 0% opacity, avoids creating new historic layers while hidden, suppresses stale tileerrors, and reattaches above 0%', async () => {
+    const user = userEvent.setup();
+    render(<HistoricMapTab onSelectImage={vi.fn()} />);
+
+    const initialHistoricLayer = tileLayerInstances[1];
+    const savedCallbacks = [...(initialHistoricLayer.handlers.tileerror ?? [])];
+    const countBeforeDetach = tileLayerInstances.length;
+
+    await user.click(screen.getByRole('button', { name: 'Modern 0%' }));
+    expect(removeLayerMock).toHaveBeenCalled();
+
+    // Firing a previously captured tileerror callback while opacity === 0 must not surface an alert
+    act(() => {
+      savedCallbacks.forEach((cb) => {
+        cb();
+      });
+    });
+    expect(screen.queryByText(/Affected layer\(s\):/i)).toBeNull();
+
+    // Switching historic overlay while opacity is 0% must not instantiate a tile layer
+    const historicSelect = screen.getByLabelText(/Historic OS Map Overlay/i) as HTMLSelectElement;
+    await user.selectOptions(historicSelect, 'nls-1inch');
+    expect(tileLayerInstances.length).toBe(countBeforeDetach);
+
+    // Raising opacity above 0% reattaches the selected historic overlay
+    await user.click(screen.getByRole('button', { name: 'Historic 100%' }));
+    expect(tileLayerInstances.length).toBe(countBeforeDetach + 1);
+    expect(tileLayerInstances[tileLayerInstances.length - 1].url).toContain('1inch_2nd_ed');
+  });
+
+  it('calls map.invalidateSize() when isActive transitions from false to true and caps preview cards at 800w', async () => {
+    invalidateSizeMock.mockClear();
+    const { rerender, container } = render(
+      <HistoricMapTab onSelectImage={vi.fn()} isActive={false} />
+    );
+    expect(invalidateSizeMock).not.toHaveBeenCalled();
+
+    rerender(<HistoricMapTab onSelectImage={vi.fn()} isActive={true} />);
+    await waitFor(() => {
+      expect(invalidateSizeMock).toHaveBeenCalled();
+    });
+
+    // All preview pictures inside the map inspector use thumbnail mode (capped at 800w)
+    const sources = Array.from(container.querySelectorAll('picture > source'));
+    expect(sources.length).toBeGreaterThan(0);
+    for (const source of sources) {
+      const srcset = source.getAttribute('srcset') ?? '';
+      expect(srcset).not.toContain('1600w');
+    }
   });
 });

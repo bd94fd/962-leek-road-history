@@ -1,7 +1,7 @@
 import type { MouseEventHandler, ReactEventHandler } from 'react';
 import type { ImageVariant } from '../data/types';
 
-export type PictureMode = 'responsive' | 'display' | 'full';
+export type PictureMode = 'thumbnail' | 'responsive' | 'display' | 'full';
 
 export function buildWebpSrcSet(
   variant?: ImageVariant,
@@ -12,12 +12,71 @@ export function buildWebpSrcSet(
 
   const entries: string[] = [];
   if (variant.w480) entries.push(`${variant.w480} 480w`);
+  if (variant.w640) entries.push(`${variant.w640} 640w`);
   if (variant.w800) entries.push(`${variant.w800} 800w`);
-  if (variant.w1600) entries.push(`${variant.w1600} 1600w`);
-  if (mode === 'responsive' || !variant.w1600) {
-    entries.push(`${variant.full} ${variant.width}w`);
+
+  if (mode === 'thumbnail') {
+    if (!variant.w800) {
+      entries.push(`${variant.thumbNative ?? variant.full} ${variant.width}w`);
+    }
+    return entries.join(', ');
   }
+
+  if (variant.w1600) entries.push(`${variant.w1600} 1600w`);
+  if (mode === 'display') {
+    if (!variant.w1600) {
+      entries.push(`${variant.thumbNative ?? variant.full} ${variant.width}w`);
+    }
+    return entries.join(', ');
+  }
+
+  entries.push(`${variant.full} ${variant.width}w`);
   return entries.join(', ');
+}
+
+export function buildAvifSrcSet(
+  variant?: ImageVariant,
+  mode: PictureMode = 'responsive'
+): string | undefined {
+  const avif = variant?.avif;
+  if (!variant || !avif) return undefined;
+
+  if (mode === 'full') {
+    if (variant.profile === 'document-lossless') return undefined;
+    return avif.full;
+  }
+
+  const entries: string[] = [];
+  if (avif.w480) entries.push(`${avif.w480} 480w`);
+  if (avif.w640) entries.push(`${avif.w640} 640w`);
+  if (avif.w800) entries.push(`${avif.w800} 800w`);
+
+  if (mode === 'thumbnail') {
+    if (!avif.w800) {
+      const nativeCandidate = avif.thumbNative ?? avif.full;
+      if (nativeCandidate) {
+        entries.push(`${nativeCandidate} ${variant.width}w`);
+      }
+    }
+    return entries.length > 0 ? entries.join(', ') : undefined;
+  }
+
+  if (avif.w1600) entries.push(`${avif.w1600} 1600w`);
+  if (mode === 'display') {
+    if (!avif.w1600) {
+      const nativeCandidate = avif.thumbNative ?? avif.full;
+      if (nativeCandidate) {
+        entries.push(`${nativeCandidate} ${variant.width}w`);
+      }
+    }
+    return entries.length > 0 ? entries.join(', ') : undefined;
+  }
+
+  const nativeCandidate = avif.full ?? avif.thumbNative;
+  if (nativeCandidate) {
+    entries.push(`${nativeCandidate} ${variant.width}w`);
+  }
+  return entries.length > 0 ? entries.join(', ') : undefined;
 }
 
 interface ResponsivePictureProps {
@@ -53,18 +112,27 @@ export function ResponsivePicture({
   onClick,
   onLoad,
 }: ResponsivePictureProps) {
-  const srcSet = buildWebpSrcSet(variant, mode);
+  const avifSrcSet = buildAvifSrcSet(variant, mode);
+  const webpSrcSet = buildWebpSrcSet(variant, mode);
   const resolvedWidth = width ?? variant?.width;
   const resolvedHeight = height ?? variant?.height;
+  const fallbackSrc = variant
+    ? mode === 'full'
+      ? variant.full
+      : (variant.w800 ?? variant.thumbNative ?? variant.full)
+    : `/images/${file}`;
 
   return (
     <picture className={pictureClassName}>
-      {srcSet && (
-        <source type="image/webp" srcSet={srcSet} sizes={mode === 'full' ? undefined : sizes} />
+      {avifSrcSet && (
+        <source type="image/avif" srcSet={avifSrcSet} sizes={mode === 'full' ? undefined : sizes} />
+      )}
+      {webpSrcSet && (
+        <source type="image/webp" srcSet={webpSrcSet} sizes={mode === 'full' ? undefined : sizes} />
       )}
       {/* biome-ignore lint/a11y/useKeyWithClickEvents: keyboard zoom is provided by the companion toolbar button when onClick is passed */}
       <img
-        src={`/images/${file}`}
+        src={fallbackSrc}
         alt={alt}
         width={resolvedWidth}
         height={resolvedHeight}

@@ -5,7 +5,14 @@
     "profile": "photo",
     "full": "/images/optimized/bfa_1931_epw036109_hanley.full.60fb2c9f.webp",
     "w480": "/images/optimized/bfa_1931_epw036109_hanley.480w.5746ce82.webp",
-    "w800": "/images/optimized/bfa_1931_epw036109_hanley.800w.3bd22582.webp"
+    "w640": "/images/optimized/bfa_1931_epw036109_hanley.640w.55b97039.webp",
+    "w800": "/images/optimized/bfa_1931_epw036109_hanley.800w.3bd22582.webp",
+    "avif": {
+      "full": "/images/optimized/bfa_1931_epw036109_hanley.full.d36d93b5.avif",
+      "w480": "/images/optimized/bfa_1931_epw036109_hanley.480w.fedec8a1.avif",
+      "w640": "/images/optimized/bfa_1931_epw036109_hanley.640w.70626988.avif",
+      "w800": "/images/optimized/bfa_1931_epw036109_hanley.800w.9bfa7ca9.avif"
+    }
   },
   "bfa_map_sj898477_coverage.png": {
     "width": 1280,
@@ -13,7 +20,14 @@
     "profile": "photo",
     "full": "/images/optimized/bfa_map_sj898477_coverage.full.6b7205e7.webp",
     "w480": "/images/optimized/bfa_map_sj898477_coverage.480w.2eb46993.webp",
-    "w800": "/images/optimized/bfa_map_sj898477_coverage.800w.9444a997.webp"
+    "w640": "/images/optimized/bfa_map_sj898477_coverage.640w.bc1afc7f.webp",
+    "w800": "/images/optimized/bfa_map_sj898477_coverage.800w.9444a997.webp",
+    "avif": {
+      "full": "/images/optimized/bfa_map_sj898477_coverage.full.6860263e.avif",
+      "w480": "/images/optimized/bfa_map_sj898477_coverage.480w.d05da10c.avif",
+      "w640": "/images/optimized/bfa_map_sj898477_coverage.640w.f8aeb507.avif",
+      "w800": "/images/optimized/bfa_map_sj898477_coverage.800w.9a055481.avif"
+    }
   },
   "bgs_geology_st1_6at.png": {
     "width": 1280,
@@ -21,7 +35,14 @@
     "profile": "photo",
     "full": "/images/optimized/bgs_geology_st1_6at.full.24d7e78a.webp",
     "w480": "/images/optimized/bgs_geology_st1_6at.480w.e2e4be00.webp",
-    "w800": "/images/optimized/bgs_geology_st1_6at.800w.5bdae059.webp"
+    "w640": "/images/optimized/bgs_geology_st1_6at.640w.b77fe548.webp",
+    "w800": "/images/optimized/bgs_geology_st1_6at.800w.5bdae059.webp",
+    "avif": {
+      "full": "/images/optimized/bgs_geology_st1_6at.full.30485e58.avif",
+      "w480": "/images/optimized/bgs_geology_st1_6at.480w.2a45f8e5.avif",
+      "w640": "/images/optimized/bgs_geology_st1_6at.640w.bd85afe3.avif",
+      "w800": "/images/optimized/bgs_geology_st1_6at.800w.f20f5b67.avif"
+    }
   },
   "coal_mine_entries_2026.png": {
     "width": 1280,
@@ -29,7 +50,14 @@
     "profile": "photo",
     "full": "/images/optimized/coal_mine_entries_2026.full.b09d5fe3.webp",
     "w480": "/images/optimized/coal_mine_entries_2026.480w.2d393495.webp",
-    "w800": "/images/optimized/coal_mine_entries_2026.800w.1040e60d.webp"
+    "w640": "/images/optimized/coal_mine_entries_2026.640w.89920fce.webp",
+    "w800": "/images/optimized/coal_mine_entries_2026.800w.1040e60d.webp",
+    "avif": {
+      "full": "/images/optimized/coal_mine_entries_2026.full.a8ddd889.avif",
+      "w480": "/images/optimized/coal_mine_entries_2026.480w.985efcde.avif",
+      "w640": "/images/optimized/coal_mine_entries_2026.640w.6478a13b.avif",
+      "w800": "/images/optimized/coal_mine_entries_2026.800w.880c973f.avif"
+    }
   },
   "coal_shallow_workings_2026.png": {
     "width": 1280,
@@ -37,14 +65,28 @@
     "profile": "photo",
     "full": "/images/optimized/coal_shallow_workings_2026.full.6b6c949f.webp",
     "w480": "/images/optimized/coal_shallow_workings_2026.480w.366fe8a3.webp",
-    "w800": "/images/optimized/coal_shallow_workings_2026.800w.d97427d2.webp"
+    "w640": "/images/optimized/coal_shallow_workings_2026.640w.646f2ac6.webp",
+    "w800": "/images/optimized/coal_shallow_workings_2026.800w.d97427d2.webp",
+    "avif": {
+      "full": "/images/optimized/coal_shallow_workings_2026.full.03164e88.avif",
+      "w480": "/images/optimized/coal_shallow_workings_2026.480w.e9223c91.avif",
+      "w640": "/images/optimized/coal_shallow_workings_2026.640w.54543642.avif",
+      "w800": "/images/optimized/coal_shallow_workings_2026.800w.86e878ab.avif"
+    }
   },
   "commons_1775_yates_north_staffordshire.jpg": {
     "width": 750,
     "height": 843,
     "profile": "photo",
     "full": "/images/optimized/commons_1775_yates_north_staffordshire.full.3fae9124.webp",
-    "w480": "/images/optimized/commons_1775_yates_north_staffordshire.480w.d3024447.webp"
+    "thumbNative": "/images/optimized/commons_1775_yates_north_staffordshire.thumb.d7871e23.webp",
+    "w480": "/images/optimized/commons_1775_yates_north_staffordshire.480w.d3024447.webp",
+    "w640": "/images/optimized/commons_1775_yates_north_staffordshire.640w.8688a91f.webp",
+    "avif": {
+      "thumbNative": "/images/optimized/commons_1775_yates_north_staffordshire.thumb.230d9d9f.avif",
+      "w480": "/images/optimized/commons_1775_yates_north_staffordshire.480w.c4358109.avif",
+      "w640": "/images/optimized/commons_1775_yates_north_staffordshire.640w.a415ac19.avif"
+    }
   },
   "commons_1818_1819_greenwood_walker_staffordshire.jpg": {
     "width": 4096,
@@ -52,8 +94,15 @@
     "profile": "photo",
     "full": "/images/optimized/commons_1818_1819_greenwood_walker_staffordshire.full.af070a55.webp",
     "w480": "/images/optimized/commons_1818_1819_greenwood_walker_staffordshire.480w.2ef8689b.webp",
+    "w640": "/images/optimized/commons_1818_1819_greenwood_walker_staffordshire.640w.971fc499.webp",
     "w800": "/images/optimized/commons_1818_1819_greenwood_walker_staffordshire.800w.fd8ade4e.webp",
-    "w1600": "/images/optimized/commons_1818_1819_greenwood_walker_staffordshire.1600w.d2176450.webp"
+    "w1600": "/images/optimized/commons_1818_1819_greenwood_walker_staffordshire.1600w.d2176450.webp",
+    "avif": {
+      "w480": "/images/optimized/commons_1818_1819_greenwood_walker_staffordshire.480w.a9e0a721.avif",
+      "w640": "/images/optimized/commons_1818_1819_greenwood_walker_staffordshire.640w.48e96279.avif",
+      "w800": "/images/optimized/commons_1818_1819_greenwood_walker_staffordshire.800w.fe0c3cba.avif",
+      "w1600": "/images/optimized/commons_1818_1819_greenwood_walker_staffordshire.1600w.e56f38d9.avif"
+    }
   },
   "commons_1836_osd_346_stoke.jpg": {
     "width": 1920,
@@ -61,8 +110,15 @@
     "profile": "photo",
     "full": "/images/optimized/commons_1836_osd_346_stoke.full.b828a7ff.webp",
     "w480": "/images/optimized/commons_1836_osd_346_stoke.480w.cdb91d2c.webp",
+    "w640": "/images/optimized/commons_1836_osd_346_stoke.640w.712b8466.webp",
     "w800": "/images/optimized/commons_1836_osd_346_stoke.800w.6fb50da2.webp",
-    "w1600": "/images/optimized/commons_1836_osd_346_stoke.1600w.c944fcb2.webp"
+    "w1600": "/images/optimized/commons_1836_osd_346_stoke.1600w.c944fcb2.webp",
+    "avif": {
+      "w480": "/images/optimized/commons_1836_osd_346_stoke.480w.778ae1ed.avif",
+      "w640": "/images/optimized/commons_1836_osd_346_stoke.640w.cf51f4d2.avif",
+      "w800": "/images/optimized/commons_1836_osd_346_stoke.800w.1ce861a2.avif",
+      "w1600": "/images/optimized/commons_1836_osd_346_stoke.1600w.8a051e3a.avif"
+    }
   },
   "commons_1883_1894_os_six_inch_staffs_012_sw.jpg": {
     "width": 1920,
@@ -70,8 +126,15 @@
     "profile": "photo",
     "full": "/images/optimized/commons_1883_1894_os_six_inch_staffs_012_sw.full.df22f04e.webp",
     "w480": "/images/optimized/commons_1883_1894_os_six_inch_staffs_012_sw.480w.c6db1f2c.webp",
+    "w640": "/images/optimized/commons_1883_1894_os_six_inch_staffs_012_sw.640w.220db722.webp",
     "w800": "/images/optimized/commons_1883_1894_os_six_inch_staffs_012_sw.800w.ce4b069e.webp",
-    "w1600": "/images/optimized/commons_1883_1894_os_six_inch_staffs_012_sw.1600w.1fd0e85d.webp"
+    "w1600": "/images/optimized/commons_1883_1894_os_six_inch_staffs_012_sw.1600w.1fd0e85d.webp",
+    "avif": {
+      "w480": "/images/optimized/commons_1883_1894_os_six_inch_staffs_012_sw.480w.63c3ab48.avif",
+      "w640": "/images/optimized/commons_1883_1894_os_six_inch_staffs_012_sw.640w.53d34d4b.avif",
+      "w800": "/images/optimized/commons_1883_1894_os_six_inch_staffs_012_sw.800w.36657ff4.avif",
+      "w1600": "/images/optimized/commons_1883_1894_os_six_inch_staffs_012_sw.1600w.44c90ac8.avif"
+    }
   },
   "commons_1913_wedgwood_staffordshire_pottery_map.jpg": {
     "width": 2664,
@@ -79,8 +142,15 @@
     "profile": "photo",
     "full": "/images/optimized/commons_1913_wedgwood_staffordshire_pottery_map.full.e29562a3.webp",
     "w480": "/images/optimized/commons_1913_wedgwood_staffordshire_pottery_map.480w.b4c06eb1.webp",
+    "w640": "/images/optimized/commons_1913_wedgwood_staffordshire_pottery_map.640w.9c70235e.webp",
     "w800": "/images/optimized/commons_1913_wedgwood_staffordshire_pottery_map.800w.4e0d416d.webp",
-    "w1600": "/images/optimized/commons_1913_wedgwood_staffordshire_pottery_map.1600w.c3bdc7cb.webp"
+    "w1600": "/images/optimized/commons_1913_wedgwood_staffordshire_pottery_map.1600w.c3bdc7cb.webp",
+    "avif": {
+      "w480": "/images/optimized/commons_1913_wedgwood_staffordshire_pottery_map.480w.0d145f13.avif",
+      "w640": "/images/optimized/commons_1913_wedgwood_staffordshire_pottery_map.640w.082b89b0.avif",
+      "w800": "/images/optimized/commons_1913_wedgwood_staffordshire_pottery_map.800w.406814b7.avif",
+      "w1600": "/images/optimized/commons_1913_wedgwood_staffordshire_pottery_map.1600w.c143c1c1.avif"
+    }
   },
   "commons_1947_os_one_inch_sheet_110.jpg": {
     "width": 1920,
@@ -88,15 +158,27 @@
     "profile": "photo",
     "full": "/images/optimized/commons_1947_os_one_inch_sheet_110.full.3ea9eaa9.webp",
     "w480": "/images/optimized/commons_1947_os_one_inch_sheet_110.480w.b30c08c0.webp",
+    "w640": "/images/optimized/commons_1947_os_one_inch_sheet_110.640w.bb6641e4.webp",
     "w800": "/images/optimized/commons_1947_os_one_inch_sheet_110.800w.3401f048.webp",
-    "w1600": "/images/optimized/commons_1947_os_one_inch_sheet_110.1600w.6eac5676.webp"
+    "w1600": "/images/optimized/commons_1947_os_one_inch_sheet_110.1600w.6eac5676.webp",
+    "avif": {
+      "w480": "/images/optimized/commons_1947_os_one_inch_sheet_110.480w.3dbc4790.avif",
+      "w640": "/images/optimized/commons_1947_os_one_inch_sheet_110.640w.a7391dbf.avif",
+      "w800": "/images/optimized/commons_1947_os_one_inch_sheet_110.800w.62973525.avif",
+      "w1600": "/images/optimized/commons_1947_os_one_inch_sheet_110.1600w.79628533.avif"
+    }
   },
   "commons_1962_bucknall_northwood_station.jpg": {
     "width": 640,
     "height": 337,
     "profile": "photo",
     "full": "/images/optimized/commons_1962_bucknall_northwood_station.full.dfd215f5.webp",
-    "w480": "/images/optimized/commons_1962_bucknall_northwood_station.480w.54140503.webp"
+    "thumbNative": "/images/optimized/commons_1962_bucknall_northwood_station.thumb.2fc79cd5.webp",
+    "w480": "/images/optimized/commons_1962_bucknall_northwood_station.480w.54140503.webp",
+    "avif": {
+      "thumbNative": "/images/optimized/commons_1962_bucknall_northwood_station.thumb.f19ea1f7.avif",
+      "w480": "/images/optimized/commons_1962_bucknall_northwood_station.480w.b36991b4.avif"
+    }
   },
   "commons_1962_os_one_inch_sheet_110.jpg": {
     "width": 3399,
@@ -104,8 +186,15 @@
     "profile": "photo",
     "full": "/images/optimized/commons_1962_os_one_inch_sheet_110.full.fc6aa8b3.webp",
     "w480": "/images/optimized/commons_1962_os_one_inch_sheet_110.480w.cbc297bd.webp",
+    "w640": "/images/optimized/commons_1962_os_one_inch_sheet_110.640w.83b38e5e.webp",
     "w800": "/images/optimized/commons_1962_os_one_inch_sheet_110.800w.9d715709.webp",
-    "w1600": "/images/optimized/commons_1962_os_one_inch_sheet_110.1600w.634a213d.webp"
+    "w1600": "/images/optimized/commons_1962_os_one_inch_sheet_110.1600w.634a213d.webp",
+    "avif": {
+      "w480": "/images/optimized/commons_1962_os_one_inch_sheet_110.480w.9c76d2b3.avif",
+      "w640": "/images/optimized/commons_1962_os_one_inch_sheet_110.640w.f904d98f.avif",
+      "w800": "/images/optimized/commons_1962_os_one_inch_sheet_110.800w.5256ccae.avif",
+      "w1600": "/images/optimized/commons_1962_os_one_inch_sheet_110.1600w.e2b186d8.avif"
+    }
   },
   "commons_1979_stoniers_bus_ivy_house_bridge_7449824.jpg": {
     "width": 1280,
@@ -113,48 +202,84 @@
     "profile": "photo",
     "full": "/images/optimized/commons_1979_stoniers_bus_ivy_house_bridge_7449824.full.bb440edb.webp",
     "w480": "/images/optimized/commons_1979_stoniers_bus_ivy_house_bridge_7449824.480w.7e566b04.webp",
-    "w800": "/images/optimized/commons_1979_stoniers_bus_ivy_house_bridge_7449824.800w.fcf13420.webp"
+    "w640": "/images/optimized/commons_1979_stoniers_bus_ivy_house_bridge_7449824.640w.3fe70865.webp",
+    "w800": "/images/optimized/commons_1979_stoniers_bus_ivy_house_bridge_7449824.800w.fcf13420.webp",
+    "avif": {
+      "full": "/images/optimized/commons_1979_stoniers_bus_ivy_house_bridge_7449824.full.c6b12801.avif",
+      "w480": "/images/optimized/commons_1979_stoniers_bus_ivy_house_bridge_7449824.480w.ae9853aa.avif",
+      "w640": "/images/optimized/commons_1979_stoniers_bus_ivy_house_bridge_7449824.640w.d20b3476.avif",
+      "w800": "/images/optimized/commons_1979_stoniers_bus_ivy_house_bridge_7449824.800w.430b7a1a.avif"
+    }
   },
   "commons_2009_disused_railway_bridge_river_trent_1500192.jpg": {
     "width": 640,
     "height": 480,
     "profile": "photo",
     "full": "/images/optimized/commons_2009_disused_railway_bridge_river_trent_1500192.full.0f8ca0d3.webp",
-    "w480": "/images/optimized/commons_2009_disused_railway_bridge_river_trent_1500192.480w.2c8786dd.webp"
+    "thumbNative": "/images/optimized/commons_2009_disused_railway_bridge_river_trent_1500192.thumb.fa752b92.webp",
+    "w480": "/images/optimized/commons_2009_disused_railway_bridge_river_trent_1500192.480w.2c8786dd.webp",
+    "avif": {
+      "thumbNative": "/images/optimized/commons_2009_disused_railway_bridge_river_trent_1500192.thumb.c1d8b977.avif",
+      "w480": "/images/optimized/commons_2009_disused_railway_bridge_river_trent_1500192.480w.62bf874d.avif"
+    }
   },
   "commons_2009_river_trent_bucknall_park_1501636.jpg": {
     "width": 640,
     "height": 480,
     "profile": "photo",
     "full": "/images/optimized/commons_2009_river_trent_bucknall_park_1501636.full.630637d9.webp",
-    "w480": "/images/optimized/commons_2009_river_trent_bucknall_park_1501636.480w.8f78cea0.webp"
+    "thumbNative": "/images/optimized/commons_2009_river_trent_bucknall_park_1501636.thumb.9a24a1df.webp",
+    "w480": "/images/optimized/commons_2009_river_trent_bucknall_park_1501636.480w.8f78cea0.webp",
+    "avif": {
+      "thumbNative": "/images/optimized/commons_2009_river_trent_bucknall_park_1501636.thumb.178fbec6.avif",
+      "w480": "/images/optimized/commons_2009_river_trent_bucknall_park_1501636.480w.08c0300d.avif"
+    }
   },
   "commons_2009_river_trent_downstream_finney_gardens_1501736.jpg": {
     "width": 640,
     "height": 480,
     "profile": "photo",
     "full": "/images/optimized/commons_2009_river_trent_downstream_finney_gardens_1501736.full.31a39820.webp",
-    "w480": "/images/optimized/commons_2009_river_trent_downstream_finney_gardens_1501736.480w.2e8a6a4a.webp"
+    "thumbNative": "/images/optimized/commons_2009_river_trent_downstream_finney_gardens_1501736.thumb.869d4c20.webp",
+    "w480": "/images/optimized/commons_2009_river_trent_downstream_finney_gardens_1501736.480w.2e8a6a4a.webp",
+    "avif": {
+      "thumbNative": "/images/optimized/commons_2009_river_trent_downstream_finney_gardens_1501736.thumb.9ad33a83.avif",
+      "w480": "/images/optimized/commons_2009_river_trent_downstream_finney_gardens_1501736.480w.f2875739.avif"
+    }
   },
   "commons_2009_river_trent_leaving_bucknall_park_1501676.jpg": {
     "width": 640,
     "height": 480,
     "profile": "photo",
     "full": "/images/optimized/commons_2009_river_trent_leaving_bucknall_park_1501676.full.47e578af.webp",
-    "w480": "/images/optimized/commons_2009_river_trent_leaving_bucknall_park_1501676.480w.55d99562.webp"
+    "thumbNative": "/images/optimized/commons_2009_river_trent_leaving_bucknall_park_1501676.thumb.07d28217.webp",
+    "w480": "/images/optimized/commons_2009_river_trent_leaving_bucknall_park_1501676.480w.55d99562.webp",
+    "avif": {
+      "thumbNative": "/images/optimized/commons_2009_river_trent_leaving_bucknall_park_1501676.thumb.5abcdcd4.avif",
+      "w480": "/images/optimized/commons_2009_river_trent_leaving_bucknall_park_1501676.480w.b9882b76.avif"
+    }
   },
   "commons_2009_river_trent_waterside_park_1500142.jpg": {
     "width": 480,
     "height": 640,
     "profile": "photo",
-    "full": "/images/optimized/commons_2009_river_trent_waterside_park_1500142.full.d5495ff1.webp"
+    "full": "/images/optimized/commons_2009_river_trent_waterside_park_1500142.full.d5495ff1.webp",
+    "thumbNative": "/images/optimized/commons_2009_river_trent_waterside_park_1500142.thumb.e63746d0.webp",
+    "avif": {
+      "thumbNative": "/images/optimized/commons_2009_river_trent_waterside_park_1500142.thumb.2052fd19.avif"
+    }
   },
   "commons_2010_new_finney_gardens_1878497.jpg": {
     "width": 640,
     "height": 480,
     "profile": "photo",
     "full": "/images/optimized/commons_2010_new_finney_gardens_1878497.full.cf2b3202.webp",
-    "w480": "/images/optimized/commons_2010_new_finney_gardens_1878497.480w.be670c89.webp"
+    "thumbNative": "/images/optimized/commons_2010_new_finney_gardens_1878497.thumb.52916862.webp",
+    "w480": "/images/optimized/commons_2010_new_finney_gardens_1878497.480w.be670c89.webp",
+    "avif": {
+      "thumbNative": "/images/optimized/commons_2010_new_finney_gardens_1878497.thumb.de5205e6.avif",
+      "w480": "/images/optimized/commons_2010_new_finney_gardens_1878497.480w.ca4e9b67.avif"
+    }
   },
   "commons_2011_caldon_canal_near_northwood_2483474.jpg": {
     "width": 1024,
@@ -162,21 +287,42 @@
     "profile": "photo",
     "full": "/images/optimized/commons_2011_caldon_canal_near_northwood_2483474.full.44e3e48d.webp",
     "w480": "/images/optimized/commons_2011_caldon_canal_near_northwood_2483474.480w.cbe88917.webp",
-    "w800": "/images/optimized/commons_2011_caldon_canal_near_northwood_2483474.800w.87dd4af2.webp"
+    "w640": "/images/optimized/commons_2011_caldon_canal_near_northwood_2483474.640w.8e0630d9.webp",
+    "w800": "/images/optimized/commons_2011_caldon_canal_near_northwood_2483474.800w.87dd4af2.webp",
+    "avif": {
+      "full": "/images/optimized/commons_2011_caldon_canal_near_northwood_2483474.full.8cfed9af.avif",
+      "w480": "/images/optimized/commons_2011_caldon_canal_near_northwood_2483474.480w.ba3e824d.avif",
+      "w640": "/images/optimized/commons_2011_caldon_canal_near_northwood_2483474.640w.a8eb3d06.avif",
+      "w800": "/images/optimized/commons_2011_caldon_canal_near_northwood_2483474.800w.7efafd3f.avif"
+    }
   },
   "commons_2011_course_disused_railway_bucknall_2483684.jpg": {
     "width": 800,
     "height": 587,
     "profile": "photo",
     "full": "/images/optimized/commons_2011_course_disused_railway_bucknall_2483684.full.3a76b6b0.webp",
-    "w480": "/images/optimized/commons_2011_course_disused_railway_bucknall_2483684.480w.7b85f158.webp"
+    "thumbNative": "/images/optimized/commons_2011_course_disused_railway_bucknall_2483684.thumb.9dcf19d4.webp",
+    "w480": "/images/optimized/commons_2011_course_disused_railway_bucknall_2483684.480w.7b85f158.webp",
+    "w640": "/images/optimized/commons_2011_course_disused_railway_bucknall_2483684.640w.7ba2f99b.webp",
+    "avif": {
+      "thumbNative": "/images/optimized/commons_2011_course_disused_railway_bucknall_2483684.thumb.a42351a8.avif",
+      "w480": "/images/optimized/commons_2011_course_disused_railway_bucknall_2483684.480w.f44bce56.avif",
+      "w640": "/images/optimized/commons_2011_course_disused_railway_bucknall_2483684.640w.293606d4.avif"
+    }
   },
   "commons_2011_cromer_road_bridge_northwood_2483507.jpg": {
     "width": 800,
     "height": 605,
     "profile": "photo",
     "full": "/images/optimized/commons_2011_cromer_road_bridge_northwood_2483507.full.b210deed.webp",
-    "w480": "/images/optimized/commons_2011_cromer_road_bridge_northwood_2483507.480w.8b47f457.webp"
+    "thumbNative": "/images/optimized/commons_2011_cromer_road_bridge_northwood_2483507.thumb.34525f3c.webp",
+    "w480": "/images/optimized/commons_2011_cromer_road_bridge_northwood_2483507.480w.8b47f457.webp",
+    "w640": "/images/optimized/commons_2011_cromer_road_bridge_northwood_2483507.640w.b3c9df2e.webp",
+    "avif": {
+      "thumbNative": "/images/optimized/commons_2011_cromer_road_bridge_northwood_2483507.thumb.64e0123f.avif",
+      "w480": "/images/optimized/commons_2011_cromer_road_bridge_northwood_2483507.480w.04ca4f2d.avif",
+      "w640": "/images/optimized/commons_2011_cromer_road_bridge_northwood_2483507.640w.b49601cf.avif"
+    }
   },
   "commons_2011_goodwin_castings_heat_treatment.jpg": {
     "width": 4096,
@@ -184,8 +330,15 @@
     "profile": "photo",
     "full": "/images/optimized/commons_2011_goodwin_castings_heat_treatment.full.c43f6cfa.webp",
     "w480": "/images/optimized/commons_2011_goodwin_castings_heat_treatment.480w.305465ca.webp",
+    "w640": "/images/optimized/commons_2011_goodwin_castings_heat_treatment.640w.01a59eed.webp",
     "w800": "/images/optimized/commons_2011_goodwin_castings_heat_treatment.800w.c2f36e3c.webp",
-    "w1600": "/images/optimized/commons_2011_goodwin_castings_heat_treatment.1600w.5dc5bc38.webp"
+    "w1600": "/images/optimized/commons_2011_goodwin_castings_heat_treatment.1600w.5dc5bc38.webp",
+    "avif": {
+      "w480": "/images/optimized/commons_2011_goodwin_castings_heat_treatment.480w.8793b57b.avif",
+      "w640": "/images/optimized/commons_2011_goodwin_castings_heat_treatment.640w.bc822658.avif",
+      "w800": "/images/optimized/commons_2011_goodwin_castings_heat_treatment.800w.e201a393.avif",
+      "w1600": "/images/optimized/commons_2011_goodwin_castings_heat_treatment.1600w.0249ddb6.avif"
+    }
   },
   "commons_2011_goodwin_filling_the_ladle.jpg": {
     "width": 1280,
@@ -193,7 +346,14 @@
     "profile": "photo",
     "full": "/images/optimized/commons_2011_goodwin_filling_the_ladle.full.f5ad8f27.webp",
     "w480": "/images/optimized/commons_2011_goodwin_filling_the_ladle.480w.1199b9f6.webp",
-    "w800": "/images/optimized/commons_2011_goodwin_filling_the_ladle.800w.4d83a515.webp"
+    "w640": "/images/optimized/commons_2011_goodwin_filling_the_ladle.640w.99a4fb97.webp",
+    "w800": "/images/optimized/commons_2011_goodwin_filling_the_ladle.800w.4d83a515.webp",
+    "avif": {
+      "full": "/images/optimized/commons_2011_goodwin_filling_the_ladle.full.ce07380d.avif",
+      "w480": "/images/optimized/commons_2011_goodwin_filling_the_ladle.480w.09ade976.avif",
+      "w640": "/images/optimized/commons_2011_goodwin_filling_the_ladle.640w.699251db.avif",
+      "w800": "/images/optimized/commons_2011_goodwin_filling_the_ladle.800w.5f48bc63.avif"
+    }
   },
   "commons_2011_goodwin_transferring_molten_metal.jpg": {
     "width": 3056,
@@ -201,8 +361,15 @@
     "profile": "photo",
     "full": "/images/optimized/commons_2011_goodwin_transferring_molten_metal.full.6a10b015.webp",
     "w480": "/images/optimized/commons_2011_goodwin_transferring_molten_metal.480w.404ca784.webp",
+    "w640": "/images/optimized/commons_2011_goodwin_transferring_molten_metal.640w.ed34af2b.webp",
     "w800": "/images/optimized/commons_2011_goodwin_transferring_molten_metal.800w.e4f5e4ee.webp",
-    "w1600": "/images/optimized/commons_2011_goodwin_transferring_molten_metal.1600w.6382765e.webp"
+    "w1600": "/images/optimized/commons_2011_goodwin_transferring_molten_metal.1600w.6382765e.webp",
+    "avif": {
+      "w480": "/images/optimized/commons_2011_goodwin_transferring_molten_metal.480w.6b22ece4.avif",
+      "w640": "/images/optimized/commons_2011_goodwin_transferring_molten_metal.640w.94bd3fd0.avif",
+      "w800": "/images/optimized/commons_2011_goodwin_transferring_molten_metal.800w.46b69fd0.avif",
+      "w1600": "/images/optimized/commons_2011_goodwin_transferring_molten_metal.1600w.2a6fb339.avif"
+    }
   },
   "commons_2014_a5009_junction_a52_4074863.jpg": {
     "width": 1024,
@@ -210,7 +377,14 @@
     "profile": "photo",
     "full": "/images/optimized/commons_2014_a5009_junction_a52_4074863.full.a1b92825.webp",
     "w480": "/images/optimized/commons_2014_a5009_junction_a52_4074863.480w.43f5efbd.webp",
-    "w800": "/images/optimized/commons_2014_a5009_junction_a52_4074863.800w.5d07cb50.webp"
+    "w640": "/images/optimized/commons_2014_a5009_junction_a52_4074863.640w.8898ff9c.webp",
+    "w800": "/images/optimized/commons_2014_a5009_junction_a52_4074863.800w.5d07cb50.webp",
+    "avif": {
+      "full": "/images/optimized/commons_2014_a5009_junction_a52_4074863.full.24684aa7.avif",
+      "w480": "/images/optimized/commons_2014_a5009_junction_a52_4074863.480w.44dd6cc4.avif",
+      "w640": "/images/optimized/commons_2014_a5009_junction_a52_4074863.640w.7b7af98e.avif",
+      "w800": "/images/optimized/commons_2014_a5009_junction_a52_4074863.800w.a8b53fe5.avif"
+    }
   },
   "commons_2014_bridge_abbey_hulton_3855954.jpg": {
     "width": 1600,
@@ -218,14 +392,26 @@
     "profile": "photo",
     "full": "/images/optimized/commons_2014_bridge_abbey_hulton_3855954.full.a260a59b.webp",
     "w480": "/images/optimized/commons_2014_bridge_abbey_hulton_3855954.480w.fcfb746d.webp",
-    "w800": "/images/optimized/commons_2014_bridge_abbey_hulton_3855954.800w.a085a814.webp"
+    "w640": "/images/optimized/commons_2014_bridge_abbey_hulton_3855954.640w.dba420da.webp",
+    "w800": "/images/optimized/commons_2014_bridge_abbey_hulton_3855954.800w.a085a814.webp",
+    "avif": {
+      "full": "/images/optimized/commons_2014_bridge_abbey_hulton_3855954.full.f3eaf95c.avif",
+      "w480": "/images/optimized/commons_2014_bridge_abbey_hulton_3855954.480w.e3cdbdca.avif",
+      "w640": "/images/optimized/commons_2014_bridge_abbey_hulton_3855954.640w.02591bd9.avif",
+      "w800": "/images/optimized/commons_2014_bridge_abbey_hulton_3855954.800w.a7615e83.avif"
+    }
   },
   "commons_2014_course_disused_railway_4068618.jpg": {
     "width": 640,
     "height": 480,
     "profile": "photo",
     "full": "/images/optimized/commons_2014_course_disused_railway_4068618.full.8d7c044f.webp",
-    "w480": "/images/optimized/commons_2014_course_disused_railway_4068618.480w.dc70b4b9.webp"
+    "thumbNative": "/images/optimized/commons_2014_course_disused_railway_4068618.thumb.35021b6e.webp",
+    "w480": "/images/optimized/commons_2014_course_disused_railway_4068618.480w.dc70b4b9.webp",
+    "avif": {
+      "thumbNative": "/images/optimized/commons_2014_course_disused_railway_4068618.thumb.b6ea0af2.avif",
+      "w480": "/images/optimized/commons_2014_course_disused_railway_4068618.480w.ce5dc29c.avif"
+    }
   },
   "commons_2014_leek_road_a5009_abbey_hulton_4074856.jpg": {
     "width": 1024,
@@ -233,14 +419,26 @@
     "profile": "photo",
     "full": "/images/optimized/commons_2014_leek_road_a5009_abbey_hulton_4074856.full.744404c4.webp",
     "w480": "/images/optimized/commons_2014_leek_road_a5009_abbey_hulton_4074856.480w.6cbeabde.webp",
-    "w800": "/images/optimized/commons_2014_leek_road_a5009_abbey_hulton_4074856.800w.e6951d56.webp"
+    "w640": "/images/optimized/commons_2014_leek_road_a5009_abbey_hulton_4074856.640w.f526852a.webp",
+    "w800": "/images/optimized/commons_2014_leek_road_a5009_abbey_hulton_4074856.800w.e6951d56.webp",
+    "avif": {
+      "full": "/images/optimized/commons_2014_leek_road_a5009_abbey_hulton_4074856.full.f502810b.avif",
+      "w480": "/images/optimized/commons_2014_leek_road_a5009_abbey_hulton_4074856.480w.f7d7c110.avif",
+      "w640": "/images/optimized/commons_2014_leek_road_a5009_abbey_hulton_4074856.640w.069a49bf.avif",
+      "w800": "/images/optimized/commons_2014_leek_road_a5009_abbey_hulton_4074856.800w.78fda584.avif"
+    }
   },
   "commons_2014_leek_road_garage_4068583.jpg": {
     "width": 640,
     "height": 480,
     "profile": "photo",
     "full": "/images/optimized/commons_2014_leek_road_garage_4068583.full.08ac7249.webp",
-    "w480": "/images/optimized/commons_2014_leek_road_garage_4068583.480w.a611b495.webp"
+    "thumbNative": "/images/optimized/commons_2014_leek_road_garage_4068583.thumb.a94539f6.webp",
+    "w480": "/images/optimized/commons_2014_leek_road_garage_4068583.480w.a611b495.webp",
+    "avif": {
+      "thumbNative": "/images/optimized/commons_2014_leek_road_garage_4068583.thumb.8a98e44e.avif",
+      "w480": "/images/optimized/commons_2014_leek_road_garage_4068583.480w.c28e6ca3.avif"
+    }
   },
   "commons_2015_hulton_abbey_ruins_4393300.jpg": {
     "width": 3648,
@@ -248,15 +446,27 @@
     "profile": "photo",
     "full": "/images/optimized/commons_2015_hulton_abbey_ruins_4393300.full.dfcc4dee.webp",
     "w480": "/images/optimized/commons_2015_hulton_abbey_ruins_4393300.480w.73770e77.webp",
+    "w640": "/images/optimized/commons_2015_hulton_abbey_ruins_4393300.640w.c60ef139.webp",
     "w800": "/images/optimized/commons_2015_hulton_abbey_ruins_4393300.800w.92d279a3.webp",
-    "w1600": "/images/optimized/commons_2015_hulton_abbey_ruins_4393300.1600w.7926dad8.webp"
+    "w1600": "/images/optimized/commons_2015_hulton_abbey_ruins_4393300.1600w.7926dad8.webp",
+    "avif": {
+      "w480": "/images/optimized/commons_2015_hulton_abbey_ruins_4393300.480w.efff74ab.avif",
+      "w640": "/images/optimized/commons_2015_hulton_abbey_ruins_4393300.640w.1ed9ea62.avif",
+      "w800": "/images/optimized/commons_2015_hulton_abbey_ruins_4393300.800w.49ec9c9b.avif",
+      "w1600": "/images/optimized/commons_2015_hulton_abbey_ruins_4393300.1600w.ca9d2244.avif"
+    }
   },
   "commons_2015_werrington_road_a52_4578288.jpg": {
     "width": 640,
     "height": 480,
     "profile": "photo",
     "full": "/images/optimized/commons_2015_werrington_road_a52_4578288.full.cfeac23b.webp",
-    "w480": "/images/optimized/commons_2015_werrington_road_a52_4578288.480w.5036dc77.webp"
+    "thumbNative": "/images/optimized/commons_2015_werrington_road_a52_4578288.thumb.c4b0f41e.webp",
+    "w480": "/images/optimized/commons_2015_werrington_road_a52_4578288.480w.5036dc77.webp",
+    "avif": {
+      "thumbNative": "/images/optimized/commons_2015_werrington_road_a52_4578288.thumb.4fe7cc97.avif",
+      "w480": "/images/optimized/commons_2015_werrington_road_a52_4578288.480w.a5ff973c.avif"
+    }
   },
   "commons_2017_across_trent_valley_5579837.jpg": {
     "width": 1280,
@@ -264,7 +474,14 @@
     "profile": "photo",
     "full": "/images/optimized/commons_2017_across_trent_valley_5579837.full.41c5b866.webp",
     "w480": "/images/optimized/commons_2017_across_trent_valley_5579837.480w.474c6262.webp",
-    "w800": "/images/optimized/commons_2017_across_trent_valley_5579837.800w.f8246b56.webp"
+    "w640": "/images/optimized/commons_2017_across_trent_valley_5579837.640w.8900bdf0.webp",
+    "w800": "/images/optimized/commons_2017_across_trent_valley_5579837.800w.f8246b56.webp",
+    "avif": {
+      "full": "/images/optimized/commons_2017_across_trent_valley_5579837.full.4c32bc07.avif",
+      "w480": "/images/optimized/commons_2017_across_trent_valley_5579837.480w.2b1a620d.avif",
+      "w640": "/images/optimized/commons_2017_across_trent_valley_5579837.640w.68f7b5c5.avif",
+      "w800": "/images/optimized/commons_2017_across_trent_valley_5579837.800w.d508b49a.avif"
+    }
   },
   "commons_2017_hulton_abbey_5487625.jpg": {
     "width": 4032,
@@ -272,8 +489,15 @@
     "profile": "photo",
     "full": "/images/optimized/commons_2017_hulton_abbey_5487625.full.9d5c0468.webp",
     "w480": "/images/optimized/commons_2017_hulton_abbey_5487625.480w.7a61ad66.webp",
+    "w640": "/images/optimized/commons_2017_hulton_abbey_5487625.640w.4d3fc7ec.webp",
     "w800": "/images/optimized/commons_2017_hulton_abbey_5487625.800w.ef0a0bcc.webp",
-    "w1600": "/images/optimized/commons_2017_hulton_abbey_5487625.1600w.1db7224a.webp"
+    "w1600": "/images/optimized/commons_2017_hulton_abbey_5487625.1600w.1db7224a.webp",
+    "avif": {
+      "w480": "/images/optimized/commons_2017_hulton_abbey_5487625.480w.a6fadffc.avif",
+      "w640": "/images/optimized/commons_2017_hulton_abbey_5487625.640w.001697a1.avif",
+      "w800": "/images/optimized/commons_2017_hulton_abbey_5487625.800w.6b19483b.avif",
+      "w1600": "/images/optimized/commons_2017_hulton_abbey_5487625.1600w.2dea3ff4.avif"
+    }
   },
   "commons_2018_bucknall_northwood_station_site.jpg": {
     "width": 960,
@@ -281,7 +505,14 @@
     "profile": "photo",
     "full": "/images/optimized/commons_2018_bucknall_northwood_station_site.full.78241859.webp",
     "w480": "/images/optimized/commons_2018_bucknall_northwood_station_site.480w.faa6ffda.webp",
-    "w800": "/images/optimized/commons_2018_bucknall_northwood_station_site.800w.912bd1d2.webp"
+    "w640": "/images/optimized/commons_2018_bucknall_northwood_station_site.640w.0d95b800.webp",
+    "w800": "/images/optimized/commons_2018_bucknall_northwood_station_site.800w.912bd1d2.webp",
+    "avif": {
+      "full": "/images/optimized/commons_2018_bucknall_northwood_station_site.full.3ec6e847.avif",
+      "w480": "/images/optimized/commons_2018_bucknall_northwood_station_site.480w.a0a0ed66.avif",
+      "w640": "/images/optimized/commons_2018_bucknall_northwood_station_site.640w.e708b322.avif",
+      "w800": "/images/optimized/commons_2018_bucknall_northwood_station_site.800w.4754f642.avif"
+    }
   },
   "commons_2018_river_trent_northwood_abbey_hulton_5748224.jpg": {
     "width": 3776,
@@ -289,8 +520,15 @@
     "profile": "photo",
     "full": "/images/optimized/commons_2018_river_trent_northwood_abbey_hulton_5748224.full.109246d6.webp",
     "w480": "/images/optimized/commons_2018_river_trent_northwood_abbey_hulton_5748224.480w.a5e7ec44.webp",
+    "w640": "/images/optimized/commons_2018_river_trent_northwood_abbey_hulton_5748224.640w.17ca970b.webp",
     "w800": "/images/optimized/commons_2018_river_trent_northwood_abbey_hulton_5748224.800w.6ae2ce22.webp",
-    "w1600": "/images/optimized/commons_2018_river_trent_northwood_abbey_hulton_5748224.1600w.46b841f2.webp"
+    "w1600": "/images/optimized/commons_2018_river_trent_northwood_abbey_hulton_5748224.1600w.46b841f2.webp",
+    "avif": {
+      "w480": "/images/optimized/commons_2018_river_trent_northwood_abbey_hulton_5748224.480w.04ab21a8.avif",
+      "w640": "/images/optimized/commons_2018_river_trent_northwood_abbey_hulton_5748224.640w.83eef207.avif",
+      "w800": "/images/optimized/commons_2018_river_trent_northwood_abbey_hulton_5748224.800w.1c7acc1d.avif",
+      "w1600": "/images/optimized/commons_2018_river_trent_northwood_abbey_hulton_5748224.1600w.9571cc98.avif"
+    }
   },
   "commons_2019_caldon_canal_east_northwood_6342032.jpg": {
     "width": 960,
@@ -298,7 +536,14 @@
     "profile": "photo",
     "full": "/images/optimized/commons_2019_caldon_canal_east_northwood_6342032.full.fef36b37.webp",
     "w480": "/images/optimized/commons_2019_caldon_canal_east_northwood_6342032.480w.2dfd4fe2.webp",
-    "w800": "/images/optimized/commons_2019_caldon_canal_east_northwood_6342032.800w.b2f233ec.webp"
+    "w640": "/images/optimized/commons_2019_caldon_canal_east_northwood_6342032.640w.a811a468.webp",
+    "w800": "/images/optimized/commons_2019_caldon_canal_east_northwood_6342032.800w.b2f233ec.webp",
+    "avif": {
+      "full": "/images/optimized/commons_2019_caldon_canal_east_northwood_6342032.full.af2f466e.avif",
+      "w480": "/images/optimized/commons_2019_caldon_canal_east_northwood_6342032.480w.8500eb40.avif",
+      "w640": "/images/optimized/commons_2019_caldon_canal_east_northwood_6342032.640w.278d82cb.avif",
+      "w800": "/images/optimized/commons_2019_caldon_canal_east_northwood_6342032.800w.b3ce4487.avif"
+    }
   },
   "commons_2019_caldon_canal_old_milemarker_6077232.jpg": {
     "width": 1138,
@@ -306,7 +551,14 @@
     "profile": "photo",
     "full": "/images/optimized/commons_2019_caldon_canal_old_milemarker_6077232.full.16846ece.webp",
     "w480": "/images/optimized/commons_2019_caldon_canal_old_milemarker_6077232.480w.109f3572.webp",
-    "w800": "/images/optimized/commons_2019_caldon_canal_old_milemarker_6077232.800w.28fa65bf.webp"
+    "w640": "/images/optimized/commons_2019_caldon_canal_old_milemarker_6077232.640w.383cf1c4.webp",
+    "w800": "/images/optimized/commons_2019_caldon_canal_old_milemarker_6077232.800w.28fa65bf.webp",
+    "avif": {
+      "full": "/images/optimized/commons_2019_caldon_canal_old_milemarker_6077232.full.01d94de4.avif",
+      "w480": "/images/optimized/commons_2019_caldon_canal_old_milemarker_6077232.480w.a23ab0f1.avif",
+      "w640": "/images/optimized/commons_2019_caldon_canal_old_milemarker_6077232.640w.81a6f1c9.avif",
+      "w800": "/images/optimized/commons_2019_caldon_canal_old_milemarker_6077232.800w.248bf5d3.avif"
+    }
   },
   "commons_2019_disused_railway_bridge_canal_6080362.jpg": {
     "width": 2000,
@@ -314,8 +566,15 @@
     "profile": "photo",
     "full": "/images/optimized/commons_2019_disused_railway_bridge_canal_6080362.full.2c60c8dc.webp",
     "w480": "/images/optimized/commons_2019_disused_railway_bridge_canal_6080362.480w.a3f0ab26.webp",
+    "w640": "/images/optimized/commons_2019_disused_railway_bridge_canal_6080362.640w.21b12e4a.webp",
     "w800": "/images/optimized/commons_2019_disused_railway_bridge_canal_6080362.800w.ac474bb9.webp",
-    "w1600": "/images/optimized/commons_2019_disused_railway_bridge_canal_6080362.1600w.b2c85a9b.webp"
+    "w1600": "/images/optimized/commons_2019_disused_railway_bridge_canal_6080362.1600w.b2c85a9b.webp",
+    "avif": {
+      "w480": "/images/optimized/commons_2019_disused_railway_bridge_canal_6080362.480w.7192266e.avif",
+      "w640": "/images/optimized/commons_2019_disused_railway_bridge_canal_6080362.640w.48855344.avif",
+      "w800": "/images/optimized/commons_2019_disused_railway_bridge_canal_6080362.800w.8b9cbfd7.avif",
+      "w1600": "/images/optimized/commons_2019_disused_railway_bridge_canal_6080362.1600w.bfcc2c37.avif"
+    }
   },
   "commons_2019_winding_hole_birches_head_6370349.jpg": {
     "width": 1440,
@@ -323,7 +582,14 @@
     "profile": "photo",
     "full": "/images/optimized/commons_2019_winding_hole_birches_head_6370349.full.5625bd83.webp",
     "w480": "/images/optimized/commons_2019_winding_hole_birches_head_6370349.480w.fd75c6f1.webp",
-    "w800": "/images/optimized/commons_2019_winding_hole_birches_head_6370349.800w.9ae32161.webp"
+    "w640": "/images/optimized/commons_2019_winding_hole_birches_head_6370349.640w.ad4754a5.webp",
+    "w800": "/images/optimized/commons_2019_winding_hole_birches_head_6370349.800w.9ae32161.webp",
+    "avif": {
+      "full": "/images/optimized/commons_2019_winding_hole_birches_head_6370349.full.f6d8453e.avif",
+      "w480": "/images/optimized/commons_2019_winding_hole_birches_head_6370349.480w.371ea700.avif",
+      "w640": "/images/optimized/commons_2019_winding_hole_birches_head_6370349.640w.73042297.avif",
+      "w800": "/images/optimized/commons_2019_winding_hole_birches_head_6370349.800w.1c89a719.avif"
+    }
   },
   "commons_2020_bucknall_northwood_station_6486867.jpg": {
     "width": 1280,
@@ -331,7 +597,14 @@
     "profile": "photo",
     "full": "/images/optimized/commons_2020_bucknall_northwood_station_6486867.full.0ceb690e.webp",
     "w480": "/images/optimized/commons_2020_bucknall_northwood_station_6486867.480w.f6f67162.webp",
-    "w800": "/images/optimized/commons_2020_bucknall_northwood_station_6486867.800w.07672e71.webp"
+    "w640": "/images/optimized/commons_2020_bucknall_northwood_station_6486867.640w.5b46a267.webp",
+    "w800": "/images/optimized/commons_2020_bucknall_northwood_station_6486867.800w.07672e71.webp",
+    "avif": {
+      "full": "/images/optimized/commons_2020_bucknall_northwood_station_6486867.full.a0fac5d1.avif",
+      "w480": "/images/optimized/commons_2020_bucknall_northwood_station_6486867.480w.990fdf31.avif",
+      "w640": "/images/optimized/commons_2020_bucknall_northwood_station_6486867.640w.1587af50.avif",
+      "w800": "/images/optimized/commons_2020_bucknall_northwood_station_6486867.800w.4f88e575.avif"
+    }
   },
   "commons_2020_st_mary_church_bucknall_6493201.jpg": {
     "width": 2000,
@@ -339,8 +612,15 @@
     "profile": "photo",
     "full": "/images/optimized/commons_2020_st_mary_church_bucknall_6493201.full.8a48817f.webp",
     "w480": "/images/optimized/commons_2020_st_mary_church_bucknall_6493201.480w.889edc92.webp",
+    "w640": "/images/optimized/commons_2020_st_mary_church_bucknall_6493201.640w.aa67a394.webp",
     "w800": "/images/optimized/commons_2020_st_mary_church_bucknall_6493201.800w.31d5b198.webp",
-    "w1600": "/images/optimized/commons_2020_st_mary_church_bucknall_6493201.1600w.f76a1a85.webp"
+    "w1600": "/images/optimized/commons_2020_st_mary_church_bucknall_6493201.1600w.f76a1a85.webp",
+    "avif": {
+      "w480": "/images/optimized/commons_2020_st_mary_church_bucknall_6493201.480w.7939a6a0.avif",
+      "w640": "/images/optimized/commons_2020_st_mary_church_bucknall_6493201.640w.6314b229.avif",
+      "w800": "/images/optimized/commons_2020_st_mary_church_bucknall_6493201.800w.bc5d754b.avif",
+      "w1600": "/images/optimized/commons_2020_st_mary_church_bucknall_6493201.1600w.290338bb.avif"
+    }
   },
   "commons_2021_ivy_house_lift_bridge_6868887.jpg": {
     "width": 1280,
@@ -348,7 +628,14 @@
     "profile": "photo",
     "full": "/images/optimized/commons_2021_ivy_house_lift_bridge_6868887.full.d1adc7da.webp",
     "w480": "/images/optimized/commons_2021_ivy_house_lift_bridge_6868887.480w.f6cb550a.webp",
-    "w800": "/images/optimized/commons_2021_ivy_house_lift_bridge_6868887.800w.23540817.webp"
+    "w640": "/images/optimized/commons_2021_ivy_house_lift_bridge_6868887.640w.9627f819.webp",
+    "w800": "/images/optimized/commons_2021_ivy_house_lift_bridge_6868887.800w.23540817.webp",
+    "avif": {
+      "full": "/images/optimized/commons_2021_ivy_house_lift_bridge_6868887.full.3f880c71.avif",
+      "w480": "/images/optimized/commons_2021_ivy_house_lift_bridge_6868887.480w.3c2ce08b.avif",
+      "w640": "/images/optimized/commons_2021_ivy_house_lift_bridge_6868887.640w.24492021.avif",
+      "w800": "/images/optimized/commons_2021_ivy_house_lift_bridge_6868887.800w.83674b26.avif"
+    }
   },
   "commons_2024_aerial_bucknall_park_pond.jpg": {
     "width": 4000,
@@ -356,16 +643,31 @@
     "profile": "photo",
     "full": "/images/optimized/commons_2024_aerial_bucknall_park_pond.full.67f9a954.webp",
     "w480": "/images/optimized/commons_2024_aerial_bucknall_park_pond.480w.3a895f56.webp",
+    "w640": "/images/optimized/commons_2024_aerial_bucknall_park_pond.640w.5f0a068c.webp",
     "w800": "/images/optimized/commons_2024_aerial_bucknall_park_pond.800w.a1656862.webp",
-    "w1600": "/images/optimized/commons_2024_aerial_bucknall_park_pond.1600w.6f034fe2.webp"
+    "w1600": "/images/optimized/commons_2024_aerial_bucknall_park_pond.1600w.6f034fe2.webp",
+    "avif": {
+      "w480": "/images/optimized/commons_2024_aerial_bucknall_park_pond.480w.601ecb37.avif",
+      "w640": "/images/optimized/commons_2024_aerial_bucknall_park_pond.640w.9c1c65f8.avif",
+      "w800": "/images/optimized/commons_2024_aerial_bucknall_park_pond.800w.f08ab439.avif",
+      "w1600": "/images/optimized/commons_2024_aerial_bucknall_park_pond.1600w.f7be8838.avif"
+    }
   },
   "epc_962_leek_road.png": {
     "width": 1280,
     "height": 712,
     "profile": "document-lossless",
     "full": "/images/optimized/epc_962_leek_road.full.b53fc1c5.webp",
+    "thumbNative": "/images/optimized/epc_962_leek_road.thumb.57afbe45.webp",
     "w480": "/images/optimized/epc_962_leek_road.480w.34da4c1d.webp",
-    "w800": "/images/optimized/epc_962_leek_road.800w.cedbb219.webp"
+    "w640": "/images/optimized/epc_962_leek_road.640w.6f33d71a.webp",
+    "w800": "/images/optimized/epc_962_leek_road.800w.cedbb219.webp",
+    "avif": {
+      "thumbNative": "/images/optimized/epc_962_leek_road.thumb.15a71ab0.avif",
+      "w480": "/images/optimized/epc_962_leek_road.480w.2542c03c.avif",
+      "w640": "/images/optimized/epc_962_leek_road.640w.d2b863b6.avif",
+      "w800": "/images/optimized/epc_962_leek_road.800w.741c2177.avif"
+    }
   },
   "facade_1018_end_terrace.png": {
     "width": 1280,
@@ -373,7 +675,14 @@
     "profile": "photo",
     "full": "/images/optimized/facade_1018_end_terrace.full.381c7921.webp",
     "w480": "/images/optimized/facade_1018_end_terrace.480w.a8a6007c.webp",
-    "w800": "/images/optimized/facade_1018_end_terrace.800w.bab4f4b7.webp"
+    "w640": "/images/optimized/facade_1018_end_terrace.640w.b9cb6f4b.webp",
+    "w800": "/images/optimized/facade_1018_end_terrace.800w.bab4f4b7.webp",
+    "avif": {
+      "full": "/images/optimized/facade_1018_end_terrace.full.a5fd2bff.avif",
+      "w480": "/images/optimized/facade_1018_end_terrace.480w.82e918b8.avif",
+      "w640": "/images/optimized/facade_1018_end_terrace.640w.72ee23bf.avif",
+      "w800": "/images/optimized/facade_1018_end_terrace.800w.490ab8f9.avif"
+    }
   },
   "facade_958_956_954.png": {
     "width": 1280,
@@ -381,7 +690,14 @@
     "profile": "photo",
     "full": "/images/optimized/facade_958_956_954.full.300a0cba.webp",
     "w480": "/images/optimized/facade_958_956_954.480w.6b6d94c9.webp",
-    "w800": "/images/optimized/facade_958_956_954.800w.8b67b90b.webp"
+    "w640": "/images/optimized/facade_958_956_954.640w.1122e29c.webp",
+    "w800": "/images/optimized/facade_958_956_954.800w.8b67b90b.webp",
+    "avif": {
+      "full": "/images/optimized/facade_958_956_954.full.575711cc.avif",
+      "w480": "/images/optimized/facade_958_956_954.480w.9bf9d0b0.avif",
+      "w640": "/images/optimized/facade_958_956_954.640w.51f3b198.avif",
+      "w800": "/images/optimized/facade_958_956_954.800w.1481d279.avif"
+    }
   },
   "facade_966_964_962_leek_road.png": {
     "width": 1280,
@@ -389,68 +705,132 @@
     "profile": "photo",
     "full": "/images/optimized/facade_966_964_962_leek_road.full.c42755c3.webp",
     "w480": "/images/optimized/facade_966_964_962_leek_road.480w.bc06be53.webp",
-    "w800": "/images/optimized/facade_966_964_962_leek_road.800w.d4e058e7.webp"
+    "w640": "/images/optimized/facade_966_964_962_leek_road.640w.0047a38e.webp",
+    "w800": "/images/optimized/facade_966_964_962_leek_road.800w.d4e058e7.webp",
+    "avif": {
+      "full": "/images/optimized/facade_966_964_962_leek_road.full.7b6780fe.avif",
+      "w480": "/images/optimized/facade_966_964_962_leek_road.480w.84eee4ca.avif",
+      "w640": "/images/optimized/facade_966_964_962_leek_road.640w.a66f54ea.avif",
+      "w800": "/images/optimized/facade_966_964_962_leek_road.800w.09d37cec.avif"
+    }
   },
   "floorplan_1018.png": {
     "width": 1280,
     "height": 1150,
     "profile": "document-lossless",
     "full": "/images/optimized/floorplan_1018.full.f13cf0cf.webp",
+    "thumbNative": "/images/optimized/floorplan_1018.thumb.e717cf20.webp",
     "w480": "/images/optimized/floorplan_1018.480w.1206bb50.webp",
-    "w800": "/images/optimized/floorplan_1018.800w.5adab24e.webp"
+    "w640": "/images/optimized/floorplan_1018.640w.0df9d320.webp",
+    "w800": "/images/optimized/floorplan_1018.800w.5adab24e.webp",
+    "avif": {
+      "thumbNative": "/images/optimized/floorplan_1018.thumb.e7190e13.avif",
+      "w480": "/images/optimized/floorplan_1018.480w.cc66aefd.avif",
+      "w640": "/images/optimized/floorplan_1018.640w.3eec2156.avif",
+      "w800": "/images/optimized/floorplan_1018.800w.df7ff97a.avif"
+    }
   },
   "floorplan_956_cellar.png": {
     "width": 1280,
     "height": 820,
     "profile": "document-lossless",
     "full": "/images/optimized/floorplan_956_cellar.full.40e0de8a.webp",
+    "thumbNative": "/images/optimized/floorplan_956_cellar.thumb.21033d6d.webp",
     "w480": "/images/optimized/floorplan_956_cellar.480w.f0c5efbd.webp",
-    "w800": "/images/optimized/floorplan_956_cellar.800w.653b7bfa.webp"
+    "w640": "/images/optimized/floorplan_956_cellar.640w.74f72fa1.webp",
+    "w800": "/images/optimized/floorplan_956_cellar.800w.653b7bfa.webp",
+    "avif": {
+      "thumbNative": "/images/optimized/floorplan_956_cellar.thumb.5003c44a.avif",
+      "w480": "/images/optimized/floorplan_956_cellar.480w.529688d7.avif",
+      "w640": "/images/optimized/floorplan_956_cellar.640w.385b2632.avif",
+      "w800": "/images/optimized/floorplan_956_cellar.800w.369c476e.avif"
+    }
   },
   "ia_1913_john_bull_16_trent_terrace.png": {
     "width": 415,
     "height": 388,
     "profile": "document-lossless",
-    "full": "/images/optimized/ia_1913_john_bull_16_trent_terrace.full.ea226daf.webp"
+    "full": "/images/optimized/ia_1913_john_bull_16_trent_terrace.full.ea226daf.webp",
+    "thumbNative": "/images/optimized/ia_1913_john_bull_16_trent_terrace.thumb.263c34c3.webp",
+    "avif": {
+      "thumbNative": "/images/optimized/ia_1913_john_bull_16_trent_terrace.thumb.360bce57.avif"
+    }
   },
   "ia_1914_john_bull_41_trent_terrace.png": {
     "width": 1280,
     "height": 712,
     "profile": "document-lossless",
     "full": "/images/optimized/ia_1914_john_bull_41_trent_terrace.full.822f7d0a.webp",
+    "thumbNative": "/images/optimized/ia_1914_john_bull_41_trent_terrace.thumb.db9eb7a6.webp",
     "w480": "/images/optimized/ia_1914_john_bull_41_trent_terrace.480w.bceef10e.webp",
-    "w800": "/images/optimized/ia_1914_john_bull_41_trent_terrace.800w.d0fff45d.webp"
+    "w640": "/images/optimized/ia_1914_john_bull_41_trent_terrace.640w.aae29c3e.webp",
+    "w800": "/images/optimized/ia_1914_john_bull_41_trent_terrace.800w.d0fff45d.webp",
+    "avif": {
+      "thumbNative": "/images/optimized/ia_1914_john_bull_41_trent_terrace.thumb.55c6375e.avif",
+      "w480": "/images/optimized/ia_1914_john_bull_41_trent_terrace.480w.139d0fbc.avif",
+      "w640": "/images/optimized/ia_1914_john_bull_41_trent_terrace.640w.eae28a05.avif",
+      "w800": "/images/optimized/ia_1914_john_bull_41_trent_terrace.800w.11b08427.avif"
+    }
   },
   "ia_1925_ceramic_society_38_trent_terrace.png": {
     "width": 1280,
     "height": 712,
     "profile": "document-lossless",
     "full": "/images/optimized/ia_1925_ceramic_society_38_trent_terrace.full.3c0e406d.webp",
+    "thumbNative": "/images/optimized/ia_1925_ceramic_society_38_trent_terrace.thumb.ddf3feb9.webp",
     "w480": "/images/optimized/ia_1925_ceramic_society_38_trent_terrace.480w.2ca7d542.webp",
-    "w800": "/images/optimized/ia_1925_ceramic_society_38_trent_terrace.800w.f48a4172.webp"
+    "w640": "/images/optimized/ia_1925_ceramic_society_38_trent_terrace.640w.e0e1bc7e.webp",
+    "w800": "/images/optimized/ia_1925_ceramic_society_38_trent_terrace.800w.f48a4172.webp",
+    "avif": {
+      "thumbNative": "/images/optimized/ia_1925_ceramic_society_38_trent_terrace.thumb.41f891d7.avif",
+      "w480": "/images/optimized/ia_1925_ceramic_society_38_trent_terrace.480w.1a215c80.avif",
+      "w640": "/images/optimized/ia_1925_ceramic_society_38_trent_terrace.640w.01e17201.avif",
+      "w800": "/images/optimized/ia_1925_ceramic_society_38_trent_terrace.800w.c916db6e.avif"
+    }
   },
   "ia_1930_builder_trent_terrace_repairs.png": {
     "width": 525,
     "height": 470,
     "profile": "document-lossless",
     "full": "/images/optimized/ia_1930_builder_trent_terrace_repairs.full.746c19a8.webp",
-    "w480": "/images/optimized/ia_1930_builder_trent_terrace_repairs.480w.5421482a.webp"
+    "thumbNative": "/images/optimized/ia_1930_builder_trent_terrace_repairs.thumb.ace541ae.webp",
+    "w480": "/images/optimized/ia_1930_builder_trent_terrace_repairs.480w.5421482a.webp",
+    "avif": {
+      "thumbNative": "/images/optimized/ia_1930_builder_trent_terrace_repairs.thumb.69678e0b.avif",
+      "w480": "/images/optimized/ia_1930_builder_trent_terrace_repairs.480w.f2eec246.avif"
+    }
   },
   "michelin_1938_mayor_timmis.png": {
     "width": 1280,
     "height": 712,
     "profile": "document-lossless",
     "full": "/images/optimized/michelin_1938_mayor_timmis.full.0c06babf.webp",
+    "thumbNative": "/images/optimized/michelin_1938_mayor_timmis.thumb.b2272306.webp",
     "w480": "/images/optimized/michelin_1938_mayor_timmis.480w.6c892aab.webp",
-    "w800": "/images/optimized/michelin_1938_mayor_timmis.800w.a18122bb.webp"
+    "w640": "/images/optimized/michelin_1938_mayor_timmis.640w.045c4cf2.webp",
+    "w800": "/images/optimized/michelin_1938_mayor_timmis.800w.a18122bb.webp",
+    "avif": {
+      "thumbNative": "/images/optimized/michelin_1938_mayor_timmis.thumb.a74e7ea8.avif",
+      "w480": "/images/optimized/michelin_1938_mayor_timmis.480w.c05deca4.avif",
+      "w640": "/images/optimized/michelin_1938_mayor_timmis.640w.21cbee46.avif",
+      "w800": "/images/optimized/michelin_1938_mayor_timmis.800w.31e88b3a.avif"
+    }
   },
   "os_plan_964_962.png": {
     "width": 1280,
     "height": 712,
     "profile": "document-lossless",
     "full": "/images/optimized/os_plan_964_962.full.580e7aa9.webp",
+    "thumbNative": "/images/optimized/os_plan_964_962.thumb.1188ea43.webp",
     "w480": "/images/optimized/os_plan_964_962.480w.53773e26.webp",
-    "w800": "/images/optimized/os_plan_964_962.800w.2f67d0cd.webp"
+    "w640": "/images/optimized/os_plan_964_962.640w.09b542d2.webp",
+    "w800": "/images/optimized/os_plan_964_962.800w.2f67d0cd.webp",
+    "avif": {
+      "thumbNative": "/images/optimized/os_plan_964_962.thumb.2c6d4506.avif",
+      "w480": "/images/optimized/os_plan_964_962.480w.755a441c.avif",
+      "w640": "/images/optimized/os_plan_964_962.640w.d898ce30.avif",
+      "w800": "/images/optimized/os_plan_964_962.800w.12e15cc4.avif"
+    }
   },
   "osm_corridor_overview.png": {
     "width": 1280,
@@ -458,7 +838,14 @@
     "profile": "photo",
     "full": "/images/optimized/osm_corridor_overview.full.2bf92cf8.webp",
     "w480": "/images/optimized/osm_corridor_overview.480w.437d2ca6.webp",
-    "w800": "/images/optimized/osm_corridor_overview.800w.570e3bd9.webp"
+    "w640": "/images/optimized/osm_corridor_overview.640w.60274481.webp",
+    "w800": "/images/optimized/osm_corridor_overview.800w.570e3bd9.webp",
+    "avif": {
+      "full": "/images/optimized/osm_corridor_overview.full.582034f7.avif",
+      "w480": "/images/optimized/osm_corridor_overview.480w.815800b2.avif",
+      "w640": "/images/optimized/osm_corridor_overview.640w.0cb84969.avif",
+      "w800": "/images/optimized/osm_corridor_overview.800w.724a591c.avif"
+    }
   },
   "osm_terrace_blocks_zoom.png": {
     "width": 1280,
@@ -466,7 +853,14 @@
     "profile": "photo",
     "full": "/images/optimized/osm_terrace_blocks_zoom.full.ce662e69.webp",
     "w480": "/images/optimized/osm_terrace_blocks_zoom.480w.0ac81cf9.webp",
-    "w800": "/images/optimized/osm_terrace_blocks_zoom.800w.004f1e8d.webp"
+    "w640": "/images/optimized/osm_terrace_blocks_zoom.640w.2c82d824.webp",
+    "w800": "/images/optimized/osm_terrace_blocks_zoom.800w.004f1e8d.webp",
+    "avif": {
+      "full": "/images/optimized/osm_terrace_blocks_zoom.full.df3863a2.avif",
+      "w480": "/images/optimized/osm_terrace_blocks_zoom.480w.04f96f3a.avif",
+      "w640": "/images/optimized/osm_terrace_blocks_zoom.640w.926c6741.avif",
+      "w800": "/images/optimized/osm_terrace_blocks_zoom.800w.e3988b91.avif"
+    }
   },
   "outbuilding_956_rear_garden.png": {
     "width": 1280,
@@ -474,7 +868,14 @@
     "profile": "photo",
     "full": "/images/optimized/outbuilding_956_rear_garden.full.98ab1bd4.webp",
     "w480": "/images/optimized/outbuilding_956_rear_garden.480w.dd524b06.webp",
-    "w800": "/images/optimized/outbuilding_956_rear_garden.800w.6d2b7656.webp"
+    "w640": "/images/optimized/outbuilding_956_rear_garden.640w.a75b0f46.webp",
+    "w800": "/images/optimized/outbuilding_956_rear_garden.800w.6d2b7656.webp",
+    "avif": {
+      "full": "/images/optimized/outbuilding_956_rear_garden.full.4fd907b1.avif",
+      "w480": "/images/optimized/outbuilding_956_rear_garden.480w.1b01ead3.avif",
+      "w640": "/images/optimized/outbuilding_956_rear_garden.640w.d508101f.avif",
+      "w800": "/images/optimized/outbuilding_956_rear_garden.800w.ea9a389f.avif"
+    }
   },
   "pasttrack_1942_bomb_damage_heath_house_lane.png": {
     "width": 1280,
@@ -482,7 +883,14 @@
     "profile": "photo",
     "full": "/images/optimized/pasttrack_1942_bomb_damage_heath_house_lane.full.79f97f2e.webp",
     "w480": "/images/optimized/pasttrack_1942_bomb_damage_heath_house_lane.480w.28fb766e.webp",
-    "w800": "/images/optimized/pasttrack_1942_bomb_damage_heath_house_lane.800w.ebbc268b.webp"
+    "w640": "/images/optimized/pasttrack_1942_bomb_damage_heath_house_lane.640w.47d63f0c.webp",
+    "w800": "/images/optimized/pasttrack_1942_bomb_damage_heath_house_lane.800w.ebbc268b.webp",
+    "avif": {
+      "full": "/images/optimized/pasttrack_1942_bomb_damage_heath_house_lane.full.939160a4.avif",
+      "w480": "/images/optimized/pasttrack_1942_bomb_damage_heath_house_lane.480w.5659b863.avif",
+      "w640": "/images/optimized/pasttrack_1942_bomb_damage_heath_house_lane.640w.3e9264f7.avif",
+      "w800": "/images/optimized/pasttrack_1942_bomb_damage_heath_house_lane.800w.4150230b.avif"
+    }
   },
   "pasttrack_1963_bucknall_station_35675.png": {
     "width": 1280,
@@ -490,14 +898,28 @@
     "profile": "photo",
     "full": "/images/optimized/pasttrack_1963_bucknall_station_35675.full.153b3071.webp",
     "w480": "/images/optimized/pasttrack_1963_bucknall_station_35675.480w.0f7bb47f.webp",
-    "w800": "/images/optimized/pasttrack_1963_bucknall_station_35675.800w.44287791.webp"
+    "w640": "/images/optimized/pasttrack_1963_bucknall_station_35675.640w.219b9af7.webp",
+    "w800": "/images/optimized/pasttrack_1963_bucknall_station_35675.800w.44287791.webp",
+    "avif": {
+      "full": "/images/optimized/pasttrack_1963_bucknall_station_35675.full.6b5bfcac.avif",
+      "w480": "/images/optimized/pasttrack_1963_bucknall_station_35675.480w.2c6a2150.avif",
+      "w640": "/images/optimized/pasttrack_1963_bucknall_station_35675.640w.44522c01.avif",
+      "w800": "/images/optimized/pasttrack_1963_bucknall_station_35675.800w.8cd13d42.avif"
+    }
   },
   "pasttrack_1963_bucknall_station_south_38374.jpg": {
     "width": 720,
     "height": 480,
     "profile": "photo",
     "full": "/images/optimized/pasttrack_1963_bucknall_station_south_38374.full.e37cf468.webp",
-    "w480": "/images/optimized/pasttrack_1963_bucknall_station_south_38374.480w.b420599c.webp"
+    "thumbNative": "/images/optimized/pasttrack_1963_bucknall_station_south_38374.thumb.72859f06.webp",
+    "w480": "/images/optimized/pasttrack_1963_bucknall_station_south_38374.480w.b420599c.webp",
+    "w640": "/images/optimized/pasttrack_1963_bucknall_station_south_38374.640w.8122e8fe.webp",
+    "avif": {
+      "thumbNative": "/images/optimized/pasttrack_1963_bucknall_station_south_38374.thumb.886fa8c1.avif",
+      "w480": "/images/optimized/pasttrack_1963_bucknall_station_south_38374.480w.85eed985.avif",
+      "w640": "/images/optimized/pasttrack_1963_bucknall_station_south_38374.640w.ff4c2f0d.avif"
+    }
   },
   "pasttrack_1964_abbey_lane_38824.png": {
     "width": 1280,
@@ -505,7 +927,14 @@
     "profile": "photo",
     "full": "/images/optimized/pasttrack_1964_abbey_lane_38824.full.9093eee7.webp",
     "w480": "/images/optimized/pasttrack_1964_abbey_lane_38824.480w.153b9519.webp",
-    "w800": "/images/optimized/pasttrack_1964_abbey_lane_38824.800w.b0836d3f.webp"
+    "w640": "/images/optimized/pasttrack_1964_abbey_lane_38824.640w.aa65d17f.webp",
+    "w800": "/images/optimized/pasttrack_1964_abbey_lane_38824.800w.b0836d3f.webp",
+    "avif": {
+      "full": "/images/optimized/pasttrack_1964_abbey_lane_38824.full.81e152e2.avif",
+      "w480": "/images/optimized/pasttrack_1964_abbey_lane_38824.480w.2c45f394.avif",
+      "w640": "/images/optimized/pasttrack_1964_abbey_lane_38824.640w.df048e67.avif",
+      "w800": "/images/optimized/pasttrack_1964_abbey_lane_38824.800w.4660f9ca.avif"
+    }
   },
   "pasttrack_1964_bowling_greens_terrace.png": {
     "width": 1280,
@@ -513,7 +942,14 @@
     "profile": "photo",
     "full": "/images/optimized/pasttrack_1964_bowling_greens_terrace.full.41151cdb.webp",
     "w480": "/images/optimized/pasttrack_1964_bowling_greens_terrace.480w.fab93ecb.webp",
-    "w800": "/images/optimized/pasttrack_1964_bowling_greens_terrace.800w.d9e8efb8.webp"
+    "w640": "/images/optimized/pasttrack_1964_bowling_greens_terrace.640w.e9715496.webp",
+    "w800": "/images/optimized/pasttrack_1964_bowling_greens_terrace.800w.d9e8efb8.webp",
+    "avif": {
+      "full": "/images/optimized/pasttrack_1964_bowling_greens_terrace.full.3571cd61.avif",
+      "w480": "/images/optimized/pasttrack_1964_bowling_greens_terrace.480w.2923ae86.avif",
+      "w640": "/images/optimized/pasttrack_1964_bowling_greens_terrace.640w.d4b335f1.avif",
+      "w800": "/images/optimized/pasttrack_1964_bowling_greens_terrace.800w.669d5482.avif"
+    }
   },
   "pasttrack_1964_bucknall_flint_mill_38988.png": {
     "width": 1280,
@@ -521,7 +957,14 @@
     "profile": "photo",
     "full": "/images/optimized/pasttrack_1964_bucknall_flint_mill_38988.full.eed58d5f.webp",
     "w480": "/images/optimized/pasttrack_1964_bucknall_flint_mill_38988.480w.60b6c33a.webp",
-    "w800": "/images/optimized/pasttrack_1964_bucknall_flint_mill_38988.800w.108624bd.webp"
+    "w640": "/images/optimized/pasttrack_1964_bucknall_flint_mill_38988.640w.393dd756.webp",
+    "w800": "/images/optimized/pasttrack_1964_bucknall_flint_mill_38988.800w.108624bd.webp",
+    "avif": {
+      "full": "/images/optimized/pasttrack_1964_bucknall_flint_mill_38988.full.8940f84b.avif",
+      "w480": "/images/optimized/pasttrack_1964_bucknall_flint_mill_38988.480w.48e76a9c.avif",
+      "w640": "/images/optimized/pasttrack_1964_bucknall_flint_mill_38988.640w.8f586454.avif",
+      "w800": "/images/optimized/pasttrack_1964_bucknall_flint_mill_38988.800w.6d530f55.avif"
+    }
   },
   "pasttrack_1964_bucknall_park_view.png": {
     "width": 1280,
@@ -529,7 +972,14 @@
     "profile": "photo",
     "full": "/images/optimized/pasttrack_1964_bucknall_park_view.full.6afaf43c.webp",
     "w480": "/images/optimized/pasttrack_1964_bucknall_park_view.480w.22e12612.webp",
-    "w800": "/images/optimized/pasttrack_1964_bucknall_park_view.800w.1aaae014.webp"
+    "w640": "/images/optimized/pasttrack_1964_bucknall_park_view.640w.fd2dc012.webp",
+    "w800": "/images/optimized/pasttrack_1964_bucknall_park_view.800w.1aaae014.webp",
+    "avif": {
+      "full": "/images/optimized/pasttrack_1964_bucknall_park_view.full.1c5662aa.avif",
+      "w480": "/images/optimized/pasttrack_1964_bucknall_park_view.480w.cbf44df1.avif",
+      "w640": "/images/optimized/pasttrack_1964_bucknall_park_view.640w.101d956f.avif",
+      "w800": "/images/optimized/pasttrack_1964_bucknall_park_view.800w.a66e6bab.avif"
+    }
   },
   "pasttrack_1964_finney_gardens_police_ground.png": {
     "width": 1280,
@@ -537,28 +987,56 @@
     "profile": "photo",
     "full": "/images/optimized/pasttrack_1964_finney_gardens_police_ground.full.e44147d3.webp",
     "w480": "/images/optimized/pasttrack_1964_finney_gardens_police_ground.480w.e53884a5.webp",
-    "w800": "/images/optimized/pasttrack_1964_finney_gardens_police_ground.800w.a5850aa3.webp"
+    "w640": "/images/optimized/pasttrack_1964_finney_gardens_police_ground.640w.ebcf8827.webp",
+    "w800": "/images/optimized/pasttrack_1964_finney_gardens_police_ground.800w.a5850aa3.webp",
+    "avif": {
+      "full": "/images/optimized/pasttrack_1964_finney_gardens_police_ground.full.77c04bf7.avif",
+      "w480": "/images/optimized/pasttrack_1964_finney_gardens_police_ground.480w.4301d1ab.avif",
+      "w640": "/images/optimized/pasttrack_1964_finney_gardens_police_ground.640w.335f3b90.avif",
+      "w800": "/images/optimized/pasttrack_1964_finney_gardens_police_ground.800w.58d93afa.avif"
+    }
   },
   "pasttrack_1964_fishpond_way_33013.jpg": {
     "width": 720,
     "height": 480,
     "profile": "photo",
     "full": "/images/optimized/pasttrack_1964_fishpond_way_33013.full.bc180648.webp",
-    "w480": "/images/optimized/pasttrack_1964_fishpond_way_33013.480w.5e5b31b1.webp"
+    "thumbNative": "/images/optimized/pasttrack_1964_fishpond_way_33013.thumb.de37d672.webp",
+    "w480": "/images/optimized/pasttrack_1964_fishpond_way_33013.480w.5e5b31b1.webp",
+    "w640": "/images/optimized/pasttrack_1964_fishpond_way_33013.640w.21a5b213.webp",
+    "avif": {
+      "thumbNative": "/images/optimized/pasttrack_1964_fishpond_way_33013.thumb.6c7df807.avif",
+      "w480": "/images/optimized/pasttrack_1964_fishpond_way_33013.480w.910bc5b5.avif",
+      "w640": "/images/optimized/pasttrack_1964_fishpond_way_33013.640w.abe009f4.avif"
+    }
   },
   "pasttrack_1964_holdcroft_road_38887.jpg": {
     "width": 720,
     "height": 480,
     "profile": "photo",
     "full": "/images/optimized/pasttrack_1964_holdcroft_road_38887.full.a8528931.webp",
-    "w480": "/images/optimized/pasttrack_1964_holdcroft_road_38887.480w.d2bef161.webp"
+    "thumbNative": "/images/optimized/pasttrack_1964_holdcroft_road_38887.thumb.e2f6a246.webp",
+    "w480": "/images/optimized/pasttrack_1964_holdcroft_road_38887.480w.d2bef161.webp",
+    "w640": "/images/optimized/pasttrack_1964_holdcroft_road_38887.640w.bcda04ef.webp",
+    "avif": {
+      "thumbNative": "/images/optimized/pasttrack_1964_holdcroft_road_38887.thumb.0499bf7a.avif",
+      "w480": "/images/optimized/pasttrack_1964_holdcroft_road_38887.480w.3a7d9fe5.avif",
+      "w640": "/images/optimized/pasttrack_1964_holdcroft_road_38887.640w.21d15373.avif"
+    }
   },
   "pasttrack_1964_river_trent_33007.jpg": {
     "width": 720,
     "height": 480,
     "profile": "photo",
     "full": "/images/optimized/pasttrack_1964_river_trent_33007.full.842cc726.webp",
-    "w480": "/images/optimized/pasttrack_1964_river_trent_33007.480w.4eca3be4.webp"
+    "thumbNative": "/images/optimized/pasttrack_1964_river_trent_33007.thumb.0288b3f0.webp",
+    "w480": "/images/optimized/pasttrack_1964_river_trent_33007.480w.4eca3be4.webp",
+    "w640": "/images/optimized/pasttrack_1964_river_trent_33007.640w.7c751e3b.webp",
+    "avif": {
+      "thumbNative": "/images/optimized/pasttrack_1964_river_trent_33007.thumb.95528bf7.avif",
+      "w480": "/images/optimized/pasttrack_1964_river_trent_33007.480w.cf643e9b.avif",
+      "w640": "/images/optimized/pasttrack_1964_river_trent_33007.640w.04531a5a.avif"
+    }
   },
   "pasttrack_1964_river_trent_33078.png": {
     "width": 1280,
@@ -566,7 +1044,14 @@
     "profile": "photo",
     "full": "/images/optimized/pasttrack_1964_river_trent_33078.full.1cb06f1e.webp",
     "w480": "/images/optimized/pasttrack_1964_river_trent_33078.480w.0aeae9d5.webp",
-    "w800": "/images/optimized/pasttrack_1964_river_trent_33078.800w.f22952a2.webp"
+    "w640": "/images/optimized/pasttrack_1964_river_trent_33078.640w.79f3e747.webp",
+    "w800": "/images/optimized/pasttrack_1964_river_trent_33078.800w.f22952a2.webp",
+    "avif": {
+      "full": "/images/optimized/pasttrack_1964_river_trent_33078.full.18cabfee.avif",
+      "w480": "/images/optimized/pasttrack_1964_river_trent_33078.480w.b498ca85.avif",
+      "w640": "/images/optimized/pasttrack_1964_river_trent_33078.640w.7298417f.avif",
+      "w800": "/images/optimized/pasttrack_1964_river_trent_33078.800w.3a75a462.avif"
+    }
   },
   "pasttrack_1964_trent_terrace_front.png": {
     "width": 1280,
@@ -574,7 +1059,14 @@
     "profile": "photo",
     "full": "/images/optimized/pasttrack_1964_trent_terrace_front.full.79958723.webp",
     "w480": "/images/optimized/pasttrack_1964_trent_terrace_front.480w.761986c6.webp",
-    "w800": "/images/optimized/pasttrack_1964_trent_terrace_front.800w.f71698eb.webp"
+    "w640": "/images/optimized/pasttrack_1964_trent_terrace_front.640w.c577a892.webp",
+    "w800": "/images/optimized/pasttrack_1964_trent_terrace_front.800w.f71698eb.webp",
+    "avif": {
+      "full": "/images/optimized/pasttrack_1964_trent_terrace_front.full.569d65d3.avif",
+      "w480": "/images/optimized/pasttrack_1964_trent_terrace_front.480w.53ea1e8e.avif",
+      "w640": "/images/optimized/pasttrack_1964_trent_terrace_front.640w.207b3e8c.avif",
+      "w800": "/images/optimized/pasttrack_1964_trent_terrace_front.800w.60474abb.avif"
+    }
   },
   "pasttrack_1964_trent_terrace_rear.png": {
     "width": 1280,
@@ -582,14 +1074,28 @@
     "profile": "photo",
     "full": "/images/optimized/pasttrack_1964_trent_terrace_rear.full.57d37043.webp",
     "w480": "/images/optimized/pasttrack_1964_trent_terrace_rear.480w.b1bd41d6.webp",
-    "w800": "/images/optimized/pasttrack_1964_trent_terrace_rear.800w.a0ba087e.webp"
+    "w640": "/images/optimized/pasttrack_1964_trent_terrace_rear.640w.d41fb47a.webp",
+    "w800": "/images/optimized/pasttrack_1964_trent_terrace_rear.800w.a0ba087e.webp",
+    "avif": {
+      "full": "/images/optimized/pasttrack_1964_trent_terrace_rear.full.5c10a736.avif",
+      "w480": "/images/optimized/pasttrack_1964_trent_terrace_rear.480w.20ed3df1.avif",
+      "w640": "/images/optimized/pasttrack_1964_trent_terrace_rear.640w.6d986f0c.avif",
+      "w800": "/images/optimized/pasttrack_1964_trent_terrace_rear.800w.47653647.avif"
+    }
   },
   "pasttrack_1964_trent_valley_33008.jpg": {
     "width": 720,
     "height": 480,
     "profile": "photo",
     "full": "/images/optimized/pasttrack_1964_trent_valley_33008.full.c4f2ccbf.webp",
-    "w480": "/images/optimized/pasttrack_1964_trent_valley_33008.480w.60f11730.webp"
+    "thumbNative": "/images/optimized/pasttrack_1964_trent_valley_33008.thumb.f2f455a3.webp",
+    "w480": "/images/optimized/pasttrack_1964_trent_valley_33008.480w.60f11730.webp",
+    "w640": "/images/optimized/pasttrack_1964_trent_valley_33008.640w.75d95774.webp",
+    "avif": {
+      "thumbNative": "/images/optimized/pasttrack_1964_trent_valley_33008.thumb.b5c647b7.avif",
+      "w480": "/images/optimized/pasttrack_1964_trent_valley_33008.480w.c6613030.avif",
+      "w640": "/images/optimized/pasttrack_1964_trent_valley_33008.640w.1f62747d.avif"
+    }
   },
   "pasttrack_1964_werrington_rd_finney_39146.png": {
     "width": 1280,
@@ -597,7 +1103,14 @@
     "profile": "photo",
     "full": "/images/optimized/pasttrack_1964_werrington_rd_finney_39146.full.201c75f2.webp",
     "w480": "/images/optimized/pasttrack_1964_werrington_rd_finney_39146.480w.2f087981.webp",
-    "w800": "/images/optimized/pasttrack_1964_werrington_rd_finney_39146.800w.d2bbb88b.webp"
+    "w640": "/images/optimized/pasttrack_1964_werrington_rd_finney_39146.640w.ea2eba4f.webp",
+    "w800": "/images/optimized/pasttrack_1964_werrington_rd_finney_39146.800w.d2bbb88b.webp",
+    "avif": {
+      "full": "/images/optimized/pasttrack_1964_werrington_rd_finney_39146.full.25304735.avif",
+      "w480": "/images/optimized/pasttrack_1964_werrington_rd_finney_39146.480w.5bb62c46.avif",
+      "w640": "/images/optimized/pasttrack_1964_werrington_rd_finney_39146.640w.e6939e42.avif",
+      "w800": "/images/optimized/pasttrack_1964_werrington_rd_finney_39146.800w.4c870b1a.avif"
+    }
   },
   "potteries_1880_os_hanley_bucknall_colliery.png": {
     "width": 1280,
@@ -605,7 +1118,14 @@
     "profile": "photo",
     "full": "/images/optimized/potteries_1880_os_hanley_bucknall_colliery.full.08ce2df0.webp",
     "w480": "/images/optimized/potteries_1880_os_hanley_bucknall_colliery.480w.adfff186.webp",
-    "w800": "/images/optimized/potteries_1880_os_hanley_bucknall_colliery.800w.6b4430be.webp"
+    "w640": "/images/optimized/potteries_1880_os_hanley_bucknall_colliery.640w.e0282684.webp",
+    "w800": "/images/optimized/potteries_1880_os_hanley_bucknall_colliery.800w.6b4430be.webp",
+    "avif": {
+      "full": "/images/optimized/potteries_1880_os_hanley_bucknall_colliery.full.4a9c530d.avif",
+      "w480": "/images/optimized/potteries_1880_os_hanley_bucknall_colliery.480w.b3614040.avif",
+      "w640": "/images/optimized/potteries_1880_os_hanley_bucknall_colliery.640w.95d3b442.avif",
+      "w800": "/images/optimized/potteries_1880_os_hanley_bucknall_colliery.800w.dba7384e.avif"
+    }
   },
   "potteries_1898_map_finney_gardens.png": {
     "width": 1280,
@@ -613,7 +1133,14 @@
     "profile": "photo",
     "full": "/images/optimized/potteries_1898_map_finney_gardens.full.36bd63df.webp",
     "w480": "/images/optimized/potteries_1898_map_finney_gardens.480w.d0eecacf.webp",
-    "w800": "/images/optimized/potteries_1898_map_finney_gardens.800w.ed3ce609.webp"
+    "w640": "/images/optimized/potteries_1898_map_finney_gardens.640w.28e34827.webp",
+    "w800": "/images/optimized/potteries_1898_map_finney_gardens.800w.ed3ce609.webp",
+    "avif": {
+      "full": "/images/optimized/potteries_1898_map_finney_gardens.full.74578e85.avif",
+      "w480": "/images/optimized/potteries_1898_map_finney_gardens.480w.7f5fde51.avif",
+      "w640": "/images/optimized/potteries_1898_map_finney_gardens.640w.3c220de0.avif",
+      "w800": "/images/optimized/potteries_1898_map_finney_gardens.800w.cdc7d421.avif"
+    }
   },
   "potteries_1900_os_abbey_hulton.jpg": {
     "width": 1102,
@@ -621,7 +1148,14 @@
     "profile": "photo",
     "full": "/images/optimized/potteries_1900_os_abbey_hulton.full.872843a5.webp",
     "w480": "/images/optimized/potteries_1900_os_abbey_hulton.480w.e2f0c729.webp",
-    "w800": "/images/optimized/potteries_1900_os_abbey_hulton.800w.b0c16464.webp"
+    "w640": "/images/optimized/potteries_1900_os_abbey_hulton.640w.fe62bba6.webp",
+    "w800": "/images/optimized/potteries_1900_os_abbey_hulton.800w.b0c16464.webp",
+    "avif": {
+      "full": "/images/optimized/potteries_1900_os_abbey_hulton.full.9b4a4ba4.avif",
+      "w480": "/images/optimized/potteries_1900_os_abbey_hulton.480w.e40a58fe.avif",
+      "w640": "/images/optimized/potteries_1900_os_abbey_hulton.640w.e1367f1b.avif",
+      "w800": "/images/optimized/potteries_1900_os_abbey_hulton.800w.8ca8ecf2.avif"
+    }
   },
   "potteries_1940_os_abbey_hulton.png": {
     "width": 1280,
@@ -629,7 +1163,14 @@
     "profile": "photo",
     "full": "/images/optimized/potteries_1940_os_abbey_hulton.full.ca845932.webp",
     "w480": "/images/optimized/potteries_1940_os_abbey_hulton.480w.4e6c0151.webp",
-    "w800": "/images/optimized/potteries_1940_os_abbey_hulton.800w.be048bff.webp"
+    "w640": "/images/optimized/potteries_1940_os_abbey_hulton.640w.39b17bdc.webp",
+    "w800": "/images/optimized/potteries_1940_os_abbey_hulton.800w.be048bff.webp",
+    "avif": {
+      "full": "/images/optimized/potteries_1940_os_abbey_hulton.full.2c4e5a01.avif",
+      "w480": "/images/optimized/potteries_1940_os_abbey_hulton.480w.79765a1b.avif",
+      "w640": "/images/optimized/potteries_1940_os_abbey_hulton.640w.817af517.avif",
+      "w800": "/images/optimized/potteries_1940_os_abbey_hulton.800w.86cd9093.avif"
+    }
   },
   "potteries_1950s_aerial_goodwin.png": {
     "width": 1280,
@@ -637,7 +1178,14 @@
     "profile": "photo",
     "full": "/images/optimized/potteries_1950s_aerial_goodwin.full.b7f87dc1.webp",
     "w480": "/images/optimized/potteries_1950s_aerial_goodwin.480w.9762e62b.webp",
-    "w800": "/images/optimized/potteries_1950s_aerial_goodwin.800w.41cc8bbe.webp"
+    "w640": "/images/optimized/potteries_1950s_aerial_goodwin.640w.eea9f125.webp",
+    "w800": "/images/optimized/potteries_1950s_aerial_goodwin.800w.41cc8bbe.webp",
+    "avif": {
+      "full": "/images/optimized/potteries_1950s_aerial_goodwin.full.b7dde4ea.avif",
+      "w480": "/images/optimized/potteries_1950s_aerial_goodwin.480w.5823c6e5.avif",
+      "w640": "/images/optimized/potteries_1950s_aerial_goodwin.640w.b24874ed.avif",
+      "w800": "/images/optimized/potteries_1950s_aerial_goodwin.800w.6bc996bc.avif"
+    }
   },
   "potteries_1950s_aerial_leek_road_finney.png": {
     "width": 1280,
@@ -645,7 +1193,14 @@
     "profile": "photo",
     "full": "/images/optimized/potteries_1950s_aerial_leek_road_finney.full.24a34f7d.webp",
     "w480": "/images/optimized/potteries_1950s_aerial_leek_road_finney.480w.11b0ede5.webp",
-    "w800": "/images/optimized/potteries_1950s_aerial_leek_road_finney.800w.20e84803.webp"
+    "w640": "/images/optimized/potteries_1950s_aerial_leek_road_finney.640w.988fd0c7.webp",
+    "w800": "/images/optimized/potteries_1950s_aerial_leek_road_finney.800w.20e84803.webp",
+    "avif": {
+      "full": "/images/optimized/potteries_1950s_aerial_leek_road_finney.full.cc0ad135.avif",
+      "w480": "/images/optimized/potteries_1950s_aerial_leek_road_finney.480w.023afffb.avif",
+      "w640": "/images/optimized/potteries_1950s_aerial_leek_road_finney.640w.90a5f97c.avif",
+      "w800": "/images/optimized/potteries_1950s_aerial_leek_road_finney.800w.2d1b14cc.avif"
+    }
   },
   "potteries_1950s_aerial_limekiln_leek_road.png": {
     "width": 1280,
@@ -653,14 +1208,26 @@
     "profile": "photo",
     "full": "/images/optimized/potteries_1950s_aerial_limekiln_leek_road.full.cb164d10.webp",
     "w480": "/images/optimized/potteries_1950s_aerial_limekiln_leek_road.480w.95956f6d.webp",
-    "w800": "/images/optimized/potteries_1950s_aerial_limekiln_leek_road.800w.69cdb3e4.webp"
+    "w640": "/images/optimized/potteries_1950s_aerial_limekiln_leek_road.640w.509ff398.webp",
+    "w800": "/images/optimized/potteries_1950s_aerial_limekiln_leek_road.800w.69cdb3e4.webp",
+    "avif": {
+      "full": "/images/optimized/potteries_1950s_aerial_limekiln_leek_road.full.f04a2167.avif",
+      "w480": "/images/optimized/potteries_1950s_aerial_limekiln_leek_road.480w.90d08998.avif",
+      "w640": "/images/optimized/potteries_1950s_aerial_limekiln_leek_road.640w.239741d3.avif",
+      "w800": "/images/optimized/potteries_1950s_aerial_limekiln_leek_road.800w.e31fac7d.avif"
+    }
   },
   "potteries_goodwin_foundry_casting.jpg": {
     "width": 560,
     "height": 391,
     "profile": "photo",
     "full": "/images/optimized/potteries_goodwin_foundry_casting.full.30127f1b.webp",
-    "w480": "/images/optimized/potteries_goodwin_foundry_casting.480w.0203e5c8.webp"
+    "thumbNative": "/images/optimized/potteries_goodwin_foundry_casting.thumb.19251810.webp",
+    "w480": "/images/optimized/potteries_goodwin_foundry_casting.480w.0203e5c8.webp",
+    "avif": {
+      "thumbNative": "/images/optimized/potteries_goodwin_foundry_casting.thumb.f90ac9a0.avif",
+      "w480": "/images/optimized/potteries_goodwin_foundry_casting.480w.c372e8dd.avif"
+    }
   },
   "rear_elevation_956.png": {
     "width": 1280,
@@ -668,7 +1235,14 @@
     "profile": "photo",
     "full": "/images/optimized/rear_elevation_956.full.870920ab.webp",
     "w480": "/images/optimized/rear_elevation_956.480w.f01d3cf7.webp",
-    "w800": "/images/optimized/rear_elevation_956.800w.189e156a.webp"
+    "w640": "/images/optimized/rear_elevation_956.640w.7e7dbe9f.webp",
+    "w800": "/images/optimized/rear_elevation_956.800w.189e156a.webp",
+    "avif": {
+      "full": "/images/optimized/rear_elevation_956.full.13bc853c.avif",
+      "w480": "/images/optimized/rear_elevation_956.480w.de52b2d2.avif",
+      "w640": "/images/optimized/rear_elevation_956.640w.61f62a13.avif",
+      "w800": "/images/optimized/rear_elevation_956.800w.2d601b68.avif"
+    }
   },
   "rear_yard_1018.png": {
     "width": 1280,
@@ -676,7 +1250,14 @@
     "profile": "photo",
     "full": "/images/optimized/rear_yard_1018.full.12d8a270.webp",
     "w480": "/images/optimized/rear_yard_1018.480w.0ff838f4.webp",
-    "w800": "/images/optimized/rear_yard_1018.800w.9341f56c.webp"
+    "w640": "/images/optimized/rear_yard_1018.640w.a0431c6f.webp",
+    "w800": "/images/optimized/rear_yard_1018.800w.9341f56c.webp",
+    "avif": {
+      "full": "/images/optimized/rear_yard_1018.full.3b6116d5.avif",
+      "w480": "/images/optimized/rear_yard_1018.480w.db6ec640.avif",
+      "w640": "/images/optimized/rear_yard_1018.640w.7a275369.avif",
+      "w800": "/images/optimized/rear_yard_1018.800w.ba6635af.avif"
+    }
   },
   "sabre_1951_os25k_leek_road.png": {
     "width": 1280,
@@ -684,7 +1265,14 @@
     "profile": "photo",
     "full": "/images/optimized/sabre_1951_os25k_leek_road.full.b6c65e68.webp",
     "w480": "/images/optimized/sabre_1951_os25k_leek_road.480w.950e6cda.webp",
-    "w800": "/images/optimized/sabre_1951_os25k_leek_road.800w.ac349096.webp"
+    "w640": "/images/optimized/sabre_1951_os25k_leek_road.640w.437b9972.webp",
+    "w800": "/images/optimized/sabre_1951_os25k_leek_road.800w.ac349096.webp",
+    "avif": {
+      "full": "/images/optimized/sabre_1951_os25k_leek_road.full.e0a13a9f.avif",
+      "w480": "/images/optimized/sabre_1951_os25k_leek_road.480w.ab30230a.avif",
+      "w640": "/images/optimized/sabre_1951_os25k_leek_road.640w.d420ff07.avif",
+      "w800": "/images/optimized/sabre_1951_os25k_leek_road.800w.2d8066dd.avif"
+    }
   },
   "sabre_1960_one_inch.png": {
     "width": 1280,
@@ -692,22 +1280,45 @@
     "profile": "photo",
     "full": "/images/optimized/sabre_1960_one_inch.full.0c676ded.webp",
     "w480": "/images/optimized/sabre_1960_one_inch.480w.dc3931a1.webp",
-    "w800": "/images/optimized/sabre_1960_one_inch.800w.75689a5c.webp"
+    "w640": "/images/optimized/sabre_1960_one_inch.640w.3faa89fb.webp",
+    "w800": "/images/optimized/sabre_1960_one_inch.800w.75689a5c.webp",
+    "avif": {
+      "full": "/images/optimized/sabre_1960_one_inch.full.63706d95.avif",
+      "w480": "/images/optimized/sabre_1960_one_inch.480w.edff6698.avif",
+      "w640": "/images/optimized/sabre_1960_one_inch.640w.118a13b5.avif",
+      "w800": "/images/optimized/sabre_1960_one_inch.800w.ba293aa4.avif"
+    }
   },
   "tithe_1840s_finney_plots.png": {
     "width": 1280,
     "height": 712,
     "profile": "document-lossless",
     "full": "/images/optimized/tithe_1840s_finney_plots.full.3ae307cd.webp",
+    "thumbNative": "/images/optimized/tithe_1840s_finney_plots.thumb.5698bd67.webp",
     "w480": "/images/optimized/tithe_1840s_finney_plots.480w.800e41fd.webp",
-    "w800": "/images/optimized/tithe_1840s_finney_plots.800w.9a0d6961.webp"
+    "w640": "/images/optimized/tithe_1840s_finney_plots.640w.5430a578.webp",
+    "w800": "/images/optimized/tithe_1840s_finney_plots.800w.9a0d6961.webp",
+    "avif": {
+      "thumbNative": "/images/optimized/tithe_1840s_finney_plots.thumb.ba36d7bb.avif",
+      "w480": "/images/optimized/tithe_1840s_finney_plots.480w.9feb741a.avif",
+      "w640": "/images/optimized/tithe_1840s_finney_plots.640w.25cf7759.avif",
+      "w800": "/images/optimized/tithe_1840s_finney_plots.800w.9571a624.avif"
+    }
   },
   "tna_ir132_6_bucknall.png": {
     "width": 1280,
     "height": 712,
     "profile": "document-lossless",
     "full": "/images/optimized/tna_ir132_6_bucknall.full.5199ad19.webp",
+    "thumbNative": "/images/optimized/tna_ir132_6_bucknall.thumb.84aca037.webp",
     "w480": "/images/optimized/tna_ir132_6_bucknall.480w.411bc756.webp",
-    "w800": "/images/optimized/tna_ir132_6_bucknall.800w.c45eea48.webp"
+    "w640": "/images/optimized/tna_ir132_6_bucknall.640w.6dd28867.webp",
+    "w800": "/images/optimized/tna_ir132_6_bucknall.800w.c45eea48.webp",
+    "avif": {
+      "thumbNative": "/images/optimized/tna_ir132_6_bucknall.thumb.de77e22c.avif",
+      "w480": "/images/optimized/tna_ir132_6_bucknall.480w.85180ee7.avif",
+      "w640": "/images/optimized/tna_ir132_6_bucknall.640w.d9f45903.avif",
+      "w800": "/images/optimized/tna_ir132_6_bucknall.800w.506de1cd.avif"
+    }
   }
 }

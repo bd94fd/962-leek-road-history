@@ -4,5 +4,12 @@
   "profile": "photo",
   "full": "/images/optimized/facade_966_964_962_leek_road.full.c42755c3.webp",
   "w480": "/images/optimized/facade_966_964_962_leek_road.480w.bc06be53.webp",
-  "w800": "/images/optimized/facade_966_964_962_leek_road.800w.d4e058e7.webp"
+  "w640": "/images/optimized/facade_966_964_962_leek_road.640w.0047a38e.webp",
+  "w800": "/images/optimized/facade_966_964_962_leek_road.800w.d4e058e7.webp",
+  "avif": {
+    "full": "/images/optimized/facade_966_964_962_leek_road.full.7b6780fe.avif",
+    "w480": "/images/optimized/facade_966_964_962_leek_road.480w.84eee4ca.avif",
+    "w640": "/images/optimized/facade_966_964_962_leek_road.640w.a66f54ea.avif",
+    "w800": "/images/optimized/facade_966_964_962_leek_road.800w.09d37cec.avif"
+  }
 }

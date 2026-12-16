@@ -257,13 +257,13 @@ describe('Guided Era Tour interaction in HistoricMapTab', () => {
     ).toBeTruthy();
     await user.click(eraTourModeBtn);
 
-    // Jump directly via Stop pill 3 (c.1900-1914 Trent Terrace, zoom 17, NLS 25-inch @ 80%, Terrace outline ON)
+    // Jump directly via Stop pill 3 (c.1900-1914 Trent Terrace, zoom 17, NLS 6-inch @ 80%, Terrace outline ON)
     const tourAfterReturn = screen.getByRole('region', { name: 'Guided Era Tour' });
     const stop3Pill = within(tourAfterReturn).getByRole('button', { name: /3\.\s*c\.1900–1914/i });
     await user.click(stop3Pill);
     expect(stop3Pill.getAttribute('aria-current')).toBe('step');
     expect(slider.value).toBe('80');
-    expect(historicSelect.value).toBe('nls-25inch');
+    expect(historicSelect.value).toBe('nls-6inch');
     expect(
       screen.getByRole('button', { name: /Trent Terrace Footprint/i }).getAttribute('aria-pressed')
     ).toBe('true');

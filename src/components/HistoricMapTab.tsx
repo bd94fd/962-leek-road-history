@@ -55,6 +55,7 @@ import type { GalleryItem } from '../data/types';
 import { prefersReducedMotion } from '../utils/motion';
 import { getWalkingDistanceFromHome } from '../utils/walkingDistance';
 import { CitationList, PrintModeContext } from './CitationList';
+import HistoricMapPrintSummary from './HistoricMapPrintSummary';
 import { PlateTriggerButton } from './PlateTriggerButton';
 import { ResponsivePicture } from './ResponsivePicture';
 
@@ -65,6 +66,7 @@ interface HistoricMapTabProps {
   focusedItemId?: string | null;
   onClearFocus?: () => void;
   autoStartTour?: boolean;
+  isActive?: boolean;
 }
 
 type PinFilter = 'All' | 'Core Landmarks' | MapPinCategory;
@@ -114,6 +116,7 @@ export default function HistoricMapTab({
   focusedItemId,
   onClearFocus,
   autoStartTour = false,
+  isActive = true,
 }: HistoricMapTabProps) {
   const isPrinting = useContext(PrintModeContext);
 
@@ -342,13 +345,36 @@ export default function HistoricMapTab({
   // Auto-start Guided Era Tour when launched from Explore "Start Guided Walk"
   const autoStartHandledRef = useRef(false);
   useEffect(() => {
-    if (autoStartTour && !isPrinting && !autoStartHandledRef.current) {
+    if (!autoStartTour) {
+      autoStartHandledRef.current = false;
+      return;
+    }
+    if (isActive && !isPrinting && !autoStartHandledRef.current) {
       autoStartHandledRef.current = true;
       setTourActive(true);
       setRailMode('tour');
       applyTourStop(0);
     }
-  }, [autoStartTour, isPrinting, applyTourStop]);
+  }, [autoStartTour, isActive, isPrinting, applyTourStop]);
+
+  // Recalculate Leaflet layout when returning to a retained map tab
+  const wasActiveRef = useRef(isActive);
+  useEffect(() => {
+    const wasActive = wasActiveRef.current;
+    wasActiveRef.current = isActive;
+    if (!wasActive && isActive && !isPrinting) {
+      const map = mapInstanceRef.current;
+      if (map && typeof map.invalidateSize === 'function') {
+        if (typeof window !== 'undefined' && typeof window.requestAnimationFrame === 'function') {
+          window.requestAnimationFrame(() => {
+            mapInstanceRef.current?.invalidateSize?.();
+          });
+        } else {
+          map.invalidateSize();
+        }
+      }
+    }
+  }, [isActive, isPrinting]);
 
   // Focus & center map when navigated from global search or URL #tab=map&item=<landmark_id>
   useEffect(() => {
@@ -400,15 +426,21 @@ export default function HistoricMapTab({
 
   const historicOpacityRef = useRef(historicOpacity);
   historicOpacityRef.current = historicOpacity;
+  const isHistoricVisible = historicOpacity > 0;
 
-  // Sync historic NLS overlay layer
+  // Sync historic NLS overlay layer (detached when opacity is 0 to avoid invisible tile fetches)
   useEffect(() => {
     const map = mapInstanceRef.current;
     if (!map) return;
 
     if (historicTileRef.current) {
+      historicTileRef.current.off?.('tileerror');
       map.removeLayer(historicTileRef.current);
       historicTileRef.current = null;
+    }
+
+    if (!isHistoricVisible) {
+      return;
     }
 
     const historicDef =
@@ -419,10 +451,14 @@ export default function HistoricMapTab({
       maxNativeZoom: historicDef.maxNativeZoom,
       opacity: historicOpacityRef.current / 100,
     });
-    layer.on('tileerror', () => recordTileError(historicDef.label));
+    layer.on('tileerror', () => {
+      if (historicTileRef.current === layer && historicOpacityRef.current > 0) {
+        recordTileError(historicDef.label);
+      }
+    });
     layer.addTo(map);
     historicTileRef.current = layer;
-  }, [historicLayerId, recordTileError]);
+  }, [historicLayerId, isHistoricVisible, recordTileError]);
 
   // Update historic overlay opacity without recreating tiles
   useEffect(() => {
@@ -551,60 +587,7 @@ export default function HistoricMapTab({
 
   // Print Dossier friendly fallback (static summary table)
   if (isPrinting) {
-    return (
-      <section className="bg-white rounded-xl border border-[#DFD8CC] p-6 space-y-4">
-        <h2 className="text-xl font-bold">
-          Interactive Historic Map — Plotted Corridor Landmarks ({CORRIDOR_CENTER.gridRef})
-        </h2>
-        <p className="text-sm text-[#57524C]">
-          Centred on 962 Leek Road / Trent Terrace ({CORRIDOR_CENTER.lat.toFixed(5)}°N,{' '}
-          {Math.abs(CORRIDOR_CENTER.lon).toFixed(5)}°W · OS Grid {CORRIDOR_CENTER.gridRef} ·{' '}
-          {CORRIDOR_CENTER.postcode}). Interactive NLS Ordnance Survey, OpenStreetMap, Esri Aerial,
-          and BGS Geology WMS layers are available in the live web archive.
-        </p>
-        <table className="w-full text-left text-xs border-collapse">
-          <thead>
-            <tr className="border-b border-[#DFD8CC] text-[#57524C]">
-              <th className="py-1.5 pr-3">Landmark</th>
-              <th className="py-1.5 pr-3">Era</th>
-              <th className="py-1.5 pr-3">Grid Ref</th>
-              <th className="py-1.5">Coordinates</th>
-            </tr>
-          </thead>
-          <tbody>
-            {MAP_LANDMARKS.map((lm) => (
-              <tr key={lm.id} className="border-b border-[#DFD8CC]/60">
-                <td className="py-1.5 pr-3 font-medium">{lm.title}</td>
-                <td className="py-1.5 pr-3">{lm.era}</td>
-                <td className="py-1.5 pr-3 font-mono-ref">{lm.gridRef}</td>
-                <td className="py-1.5 font-mono-ref">
-                  {lm.lat.toFixed(5)}, {lm.lon.toFixed(5)}
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-
-        <div className="pt-4 border-t border-[#DFD8CC] space-y-3">
-          <h3 className="text-base font-bold text-[#1E1C1A]">
-            Guided Era Tour — Chronological Corridor Walkthrough ({GUIDED_TOUR_STOPS.length} Stops)
-          </h3>
-          <ol className="space-y-2.5 text-xs text-[#1E1C1A]">
-            {GUIDED_TOUR_STOPS.map((stop) => (
-              <li key={stop.id} className="border-l-2 border-[#9E3B2E] pl-3 space-y-0.5">
-                <p className="font-semibold">
-                  {stop.stepNumber}. {stop.era} · {stop.title}
-                </p>
-                <p className="text-[#57524C]">{stop.narrative}</p>
-                <p className="font-mono-ref text-[11px] text-[#57524C]">
-                  Map Preset: {stop.layerNote}
-                </p>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
-    );
+    return <HistoricMapPrintSummary />;
   }
 
   return (
@@ -1042,7 +1025,7 @@ export default function HistoricMapTab({
                               file={item.file}
                               alt=""
                               variant={item.variant}
-                              mode="responsive"
+                              mode="thumbnail"
                               sizes="(min-width: 1024px) 180px, 45vw"
                               loading="eager"
                               pictureClassName="flex items-center justify-center w-full h-full"
@@ -1155,7 +1138,7 @@ export default function HistoricMapTab({
                           file={selectedGalleryItem.file}
                           alt=""
                           variant={selectedGalleryItem.variant}
-                          mode="responsive"
+                          mode="thumbnail"
                           sizes="(min-width: 1024px) 380px, 100vw"
                           loading="eager"
                           pictureClassName="flex items-center justify-center w-full"
@@ -1290,7 +1273,7 @@ export default function HistoricMapTab({
                               file={item.file}
                               alt=""
                               variant={item.variant}
-                              mode="responsive"
+                              mode="thumbnail"
                               sizes="64px"
                               loading="lazy"
                               pictureClassName="flex items-center justify-center w-full h-full"

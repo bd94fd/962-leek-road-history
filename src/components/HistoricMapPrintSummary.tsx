@@ -1,0 +1,58 @@
+import { CORRIDOR_CENTER, GUIDED_TOUR_STOPS, MAP_LANDMARKS } from '../data/mapData';
+
+export default function HistoricMapPrintSummary() {
+  return (
+    <section className="bg-white rounded-xl border border-[#DFD8CC] p-6 space-y-4">
+      <h2 className="text-xl font-bold">
+        Interactive Historic Map — Plotted Corridor Landmarks ({CORRIDOR_CENTER.gridRef})
+      </h2>
+      <p className="text-sm text-[#57524C]">
+        Centred on 962 Leek Road / Trent Terrace ({CORRIDOR_CENTER.lat.toFixed(5)}°N,{' '}
+        {Math.abs(CORRIDOR_CENTER.lon).toFixed(5)}°W · OS Grid {CORRIDOR_CENTER.gridRef} ·{' '}
+        {CORRIDOR_CENTER.postcode}). Interactive NLS Ordnance Survey, OpenStreetMap, Esri Aerial,
+        and BGS Geology WMS layers are available in the live web archive.
+      </p>
+      <table className="w-full text-left text-xs border-collapse">
+        <thead>
+          <tr className="border-b border-[#DFD8CC] text-[#57524C]">
+            <th className="py-1.5 pr-3">Landmark</th>
+            <th className="py-1.5 pr-3">Era</th>
+            <th className="py-1.5 pr-3">Grid Ref</th>
+            <th className="py-1.5">Coordinates</th>
+          </tr>
+        </thead>
+        <tbody>
+          {MAP_LANDMARKS.map((lm) => (
+            <tr key={lm.id} className="border-b border-[#DFD8CC]/60">
+              <td className="py-1.5 pr-3 font-medium">{lm.title}</td>
+              <td className="py-1.5 pr-3">{lm.era}</td>
+              <td className="py-1.5 pr-3 font-mono-ref">{lm.gridRef}</td>
+              <td className="py-1.5 font-mono-ref">
+                {lm.lat.toFixed(5)}, {lm.lon.toFixed(5)}
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+
+      <div className="pt-4 border-t border-[#DFD8CC] space-y-3">
+        <h3 className="text-base font-bold text-[#1E1C1A]">
+          Guided Era Tour — Chronological Corridor Walkthrough ({GUIDED_TOUR_STOPS.length} Stops)
+        </h3>
+        <ol className="space-y-2.5 text-xs text-[#1E1C1A]">
+          {GUIDED_TOUR_STOPS.map((stop) => (
+            <li key={stop.id} className="border-l-2 border-[#9E3B2E] pl-3 space-y-0.5">
+              <p className="font-semibold">
+                {stop.stepNumber}. {stop.era} · {stop.title}
+              </p>
+              <p className="text-[#57524C]">{stop.narrative}</p>
+              <p className="font-mono-ref text-[11px] text-[#57524C]">
+                Map Preset: {stop.layerNote}
+              </p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+  );
+}

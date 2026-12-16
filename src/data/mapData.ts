@@ -13,7 +13,7 @@ export interface MapBaseLayer {
 }
 
 export interface HistoricOverlayLayer {
-  id: 'nls-6inch' | 'nls-25inch' | 'nls-1inch';
+  id: 'nls-6inch' | 'nls-1inch';
   label: string;
   era: string;
   description: string;
@@ -122,18 +122,6 @@ export const HISTORIC_OVERLAYS: readonly HistoricOverlayLayer[] = [
       'Historic Map: <a href="https://maps.nls.uk/" target="_blank" rel="noopener noreferrer">National Library of Scotland</a> (OS 6-inch, 1888–1913)',
     maxZoom: 18,
     maxNativeZoom: 16,
-  },
-  {
-    id: 'nls-25inch',
-    label: 'OS 25-inch GB (1892–1914)',
-    era: '1892–1914',
-    description:
-      'High-detail 1:2,500 Ordnance Survey County Series showing individual terrace bays, gardens, and railway sidings.',
-    url: 'https://nls.tileserver.com/fpsUZbqQLWLT/{z}/{x}/{y}.jpg',
-    attribution:
-      'Historic Map: <a href="https://maps.nls.uk/" target="_blank" rel="noopener noreferrer">National Library of Scotland</a> (OS 25-inch, 1892–1914)',
-    maxZoom: 19,
-    maxNativeZoom: 18,
   },
   {
     id: 'nls-1inch',
@@ -1064,13 +1052,13 @@ export const GUIDED_TOUR_STOPS: readonly GuidedTourStop[] = [
     landmarkId: '962-leek-road',
     zoom: 17,
     baseLayerId: 'osm',
-    historicLayerId: 'nls-25inch',
+    historicLayerId: 'nls-6inch',
     historicOpacity: 80,
     activeWmsIds: [],
     showTerraceOutline: true,
     narrative:
       'Between c.1900 and 1910, 41 Edwardian red-brick bays (21 southern + 20 northern, separated by a central passage) were erected along the east side of Abbey Road as Trent Terrace, with 962 Leek Road at bay 13 from the River Trent bridge. Primary press attestations capture W. Callear at No. 16 (19 July 1913) and Sam Brereton at No. 41 (7 November 1914).',
-    layerNote: 'Zoom 17 · NLS OS 25-inch (80% opacity) + Trent Terrace Footprint',
+    layerNote: 'Zoom 17 · NLS OS 6-inch (80% opacity) + Trent Terrace Footprint',
     imageFiles: [
       'facade_966_964_962_leek_road.png',
       'ia_1913_john_bull_16_trent_terrace.png',
@@ -1094,13 +1082,13 @@ export const GUIDED_TOUR_STOPS: readonly GuidedTourStop[] = [
     landmarkId: 'bucknall-saw-mills-gas-depot',
     zoom: 16,
     baseLayerId: 'osm',
-    historicLayerId: 'nls-25inch',
+    historicLayerId: 'nls-6inch',
     historicOpacity: 70,
     activeWmsIds: [],
     showTerraceOutline: true,
     narrative:
       'In July 1917, Bucknall Saw Mills just north-east of the terrace was leased (Staffs RO D4452/2/3/1/1 & /1/3) and operated by the Ministry of Munitions as a WWI National Poison Gas Cylinder Depot (459 escape incidents in HMSO Vol. 11). Interwar municipal repairs at Trent Terrace were tendered in Dec 1930–Jan 1931, and on 23 August 1942 a German bomb cratered the field behind Heath House Lane.',
-    layerNote: 'NLS OS 25-inch (70% opacity) + Trent Terrace Footprint',
+    layerNote: 'NLS OS 6-inch (70% opacity) + Trent Terrace Footprint',
     imageFiles: [
       'potteries_1940_os_abbey_hulton.png',
       'ia_1930_builder_trent_terrace_repairs.png',
