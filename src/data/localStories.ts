@@ -1,0 +1,442 @@
+import { MAP_LANDMARKS, type MapLandmark } from './mapData';
+import type { SourceId } from './sources';
+import { getWalkingDistanceFromHome, type WalkingDistanceInfo } from '../utils/walkingDistance';
+
+export type WalkingAdventureId = 'trains-canal' | 'coal-mills-secrets' | 'abbey-village';
+
+export interface WalkingAdventure {
+  id: WalkingAdventureId;
+  title: string;
+  subtitle: string;
+  durationLabel: string;
+  accentColor: string;
+  heroImageFile: string;
+  description: string;
+}
+
+export interface LocalStory {
+  id: string;
+  title: string;
+  hook: string;
+  adventureId: WalkingAdventureId;
+  era: string;
+  landmarkId: string;
+  heroImageFile: string;
+  galleryImageFiles?: string[];
+  paragraphs: string[];
+  spotToday: string;
+  didYouKnow: string;
+  sourceIds: SourceId[];
+}
+
+export interface EnrichedLocalStory extends LocalStory {
+  landmark: MapLandmark;
+  walk: WalkingDistanceInfo;
+}
+
+export const WALKING_ADVENTURES: readonly WalkingAdventure[] = [
+  {
+    id: 'trains-canal',
+    title: 'Trains & Canal Walk',
+    subtitle: 'Steam engines, lift bridges & narrowboats',
+    durationLabel: '20 min loop',
+    accentColor: '#1F4E5F',
+    heroImageFile: 'commons_2021_ivy_house_lift_bridge_6868887.jpg',
+    description:
+      'Follow the old steam railway behind the houses and stroll down to the Caldon Canal to spot the lift bridge, cast-iron milemarker, and boat-turning pool.',
+  },
+  {
+    id: 'coal-mills-secrets',
+    title: 'Coal, Mills & Wartime Secrets',
+    subtitle: 'Underground mines, glowing steel & 1917–1942 stories',
+    durationLabel: '25 min walk',
+    accentColor: '#8B3A2B',
+    heroImageFile: 'commons_2011_goodwin_transferring_molten_metal.jpg',
+    description:
+      'Discover coal seams deep beneath your shoes, glowing steel at Ivy House Foundry, a 400-year-old river flint mill, and Bucknall’s surprising wartime secrets.',
+  },
+  {
+    id: 'abbey-village',
+    title: 'Abbey, Park & Old Village',
+    subtitle: '800-year-old monks, brass bands & the River Trent',
+    durationLabel: '30 min walk',
+    accentColor: '#3B5E47',
+    heroImageFile: 'commons_2017_hulton_abbey_5487625.jpg',
+    description:
+      'Step back to medieval monks by the young River Trent, Victorian rose shows at Finney Gardens, and Bucknall’s 300-year-old village church and school.',
+  },
+];
+
+export const LOCAL_STORIES: readonly LocalStory[] = [
+  {
+    id: 'steam-trains-down-the-road',
+    title: 'When Steam Trains Stopped Down the Road',
+    hook: 'For nearly a hundred years, puffing locomotives rattled right past the back gardens on their way to Biddulph and Leek.',
+    adventureId: 'trains-canal',
+    era: '1859–1964',
+    landmarkId: 'bucknall-northwood-station',
+    heroImageFile: 'commons_1962_bucknall_northwood_station.jpg',
+    galleryImageFiles: [
+      'pasttrack_1963_bucknall_station_35675.png',
+      'pasttrack_1963_bucknall_station_south_38374.jpg',
+      'commons_2020_bucknall_northwood_station_6486867.jpg',
+      'commons_2014_course_disused_railway_4068618.jpg',
+    ],
+    paragraphs: [
+      'Imagine standing near the bottom of Bucknall and hearing a sharp whistle echo across the valley. In August 1859, the North Staffordshire Railway opened the Biddulph Valley line right behind the houses, first hauling heavy wagons of coal and ironstone, and from 1 June 1864 welcoming families onto the platforms of Bucknall & Northwood Station.',
+      'For generations, this little station connected the neighbourhood to Hanley, Leek, and the moorlands beyond. Commuters climbed aboard morning steam trains in clouds of white smoke, while day-trippers poured out for summer outings at nearby Finney Gardens.',
+      'Regular passenger trains ended on 7 May 1956 and the station closed completely on 4 June 1962—just weeks before railway photographer Ben Brooksbank captured the quiet platform and signal box you see here. Heavy limestone freight trains kept rumbling through until 1988, before nature reclaimed the tracks into a leafy greenway.',
+    ],
+    spotToday:
+      'Walk along the tree-lined footpath behind Leek Road and Bucknall Park—that flat, straight trail is the exact old railway trackbed, and you can still spot the stone bridge abutments where trains crossed the River Trent and the Caldon Canal.',
+    didYouKnow:
+      'Even after the station closed to passengers in 1962, freight trains carrying limestone from the Staffordshire Moorlands kept rolling past the back gardens for another 26 years until 1988!',
+    sourceIds: [
+      'cheshire_east_biddulph',
+      'commons_brooksbank_1962',
+      'pasttrack_35675',
+      'pasttrack_38374',
+      'ukla_1894_railway_transfer',
+    ],
+  },
+  {
+    id: 'narrowboats-caldon-canal',
+    title: 'Narrowboats & the Lift Bridge on the Caldon Canal',
+    hook: 'Built in 1777 to carry limestone and coal, this quiet waterway still has a real steel bridge that lifts into the air for boats.',
+    adventureId: 'trains-canal',
+    era: '1777–Today',
+    landmarkId: 'ivy-house-lift-bridge',
+    heroImageFile: 'commons_2021_ivy_house_lift_bridge_6868887.jpg',
+    galleryImageFiles: [
+      'commons_2019_disused_railway_bridge_canal_6080362.jpg',
+      'commons_2011_cromer_road_bridge_northwood_2483507.jpg',
+      'commons_2011_caldon_canal_near_northwood_2483474.jpg',
+    ],
+    paragraphs: [
+      'Just across from Leek Road runs the Caldon Canal—a branch of the Trent & Mersey Canal first dug in 1777 to bring limestone from the Staffordshire hills straight into the Potteries. Long before lorries existed, painted wooden narrowboats pulled by horses glided slowly along this towpath laden with stone, flint, and coal.',
+      'Down beside Goodwin’s foundry stands Ivy House Lift Bridge. Instead of arching high over the water like the brick bridge at Cromer Road, its steel deck is counterbalanced so it can rise up to let tall boats slip underneath, then lower back down for people crossing on foot.',
+      'In 1963–64 the canal came dangerously close to being closed and filled in—the official closure papers still sit in The National Archives. Local volunteers and boaters fought to save it, and today it is one of the prettiest walking routes in Stoke-on-Trent.',
+    ],
+    spotToday:
+      'Stroll down to Ivy House Lift Bridge to inspect its heavy steel lifting frame, then walk north along the towpath under the old brick arch of Cromer Road Bridge and the disused Biddulph Valley railway bridge.',
+    didYouKnow:
+      'A single canal horse could pull a loaded narrowboat weighing around 30 tons—more than ten times what the same horse could pull in a wheeled cart on a muddy road!',
+    sourceIds: ['sro_d3191_1_2', 'tna_cou1_231', 'vch_staffs_vol8', 'thepotteries_goodwin'],
+  },
+  {
+    id: 'secret-wwi-gas-depot',
+    title: 'The Secret WWI Poison Gas Depot',
+    hook: 'During the First World War, a quiet sawmill yard just up Leek Road became a top-secret Ministry of Munitions cylinder depot.',
+    adventureId: 'coal-mills-secrets',
+    era: '1917–1920',
+    landmarkId: 'bucknall-saw-mills-gas-depot',
+    heroImageFile: 'potteries_1940_os_abbey_hulton.png',
+    galleryImageFiles: [
+      'potteries_1900_os_abbey_hulton.jpg',
+      'commons_2014_leek_road_a5009_abbey_hulton_4074856.jpg',
+    ],
+    paragraphs: [
+      'Hardly anyone walking past the northern end of Bucknall today guesses what happened here in July 1917. At the height of the First World War, the government’s Ministry of Munitions took over Bucknall Saw Mills—right beside the railway line—and turned it into a National Poison Gas Cylinder Depot.',
+      'Heavy metal cylinders were filled, tested, and loaded onto railway wagons bound for the Western Front. It was nerve-wracking, dangerous work: the official History of the Ministry of Munitions records 459 gas-escape incidents at the Bucknall depot during the war.',
+      'Once peace returned, the depot was dismantled. In January 1920, an advert in The Builder magazine offered surplus government cylinders for sale from the "Cylinder Depot, Abbey-road, Hanley, Staffs."—and the yard eventually went back to timber and local trades.',
+    ],
+    spotToday:
+      'Walk north along Leek Road past Heath House Lane toward Abbey Hulton; back in 1917 this stretch was called Abbey Road, and the old sawmill sidings sat right between the road and the railway embankment.',
+    didYouKnow:
+      'Staffordshire Record Office still holds 19 original parchment and paper deeds for this exact Bucknall Saw Mills site—and the 1963 and 1964 deeds even show the exact year the street name changed from Abbey Road to Leek Road!',
+    sourceIds: [
+      'hmso_munitions_vol11',
+      'tna_d4452_1_1',
+      'ia_builder_1920_cylinder_depot',
+      'staffs_ro_d4452',
+    ],
+  },
+  {
+    id: 'coal-miners-under-bucknall',
+    title: 'Deep Underground: Coal Miners Beneath Bucknall',
+    hook: 'Long before there were streets or parks here, tropical swamps turned into thick black seams of coal—and miners dug deep shafts to fetch it.',
+    adventureId: 'coal-mills-secrets',
+    era: '1869–1905',
+    landmarkId: 'hanley-bucknall-colliery',
+    heroImageFile: 'potteries_1880_os_hanley_bucknall_colliery.png',
+    galleryImageFiles: [
+      'pasttrack_1964_abbey_lane_38824.png',
+      'coal_mine_entries_2026.png',
+      'coal_shallow_workings_2026.png',
+    ],
+    paragraphs: [
+      'More than 300 million years ago, long before dinosaurs walked the earth, Bucknall was a steamy prehistoric swamp. Layers of fallen giant ferns were squashed into the Pennine Middle Coal Measures—rock packed with rich coal seams that powered Stoke-on-Trent’s famous pottery bottle ovens.',
+      'By 1869, Hanley & Bucknall Colliery (near Fellbrook, just east of Leek Road) was raising coal from deep underground shafts. Miners rode wooden cages down into the dark with safety lamps, while huge winding wheels spun at the pithead and railway wagons queued along the branch line to carry coal away.',
+      'The colliery buildings are long gone, and Bert Bentley photographed the quiet open ground along Abbey Lane in 1964. Yet official 2026 Mining Remediation Authority maps still trace the buried mine shafts and shallow workings sleeping quietly beneath the valley.',
+    ],
+    spotToday:
+      'Look east up the slope from Abbey Lane and Bucknall Park—then switch to the Time Travel Map and toggle the underground "Coal Seams & Faults" layer to see where the coal beds run beneath your feet.',
+    didYouKnow:
+      'The coal beneath Bucknall is over 310 million years old—older than Tyrannosaurus rex by more than 240 million years!',
+    sourceIds: [
+      'hoc_return_1869_colliery',
+      'tna_bt31_1963_8315',
+      'mining_journal_1885_colliery',
+      'tna_sd4842_42_72',
+      'coal_authority_2026',
+      'bgs_geology',
+    ],
+  },
+  {
+    id: 'glowing-steel-ivy-house-foundry',
+    title: 'White-Hot Metal at Ivy House Foundry',
+    hook: 'In 1883, engineers beside the canal poured their very first glowing casting for a local coal mine—and the furnaces still roar today.',
+    adventureId: 'coal-mills-secrets',
+    era: '1883–Today',
+    landmarkId: 'goodwin-ivy-house-foundry',
+    heroImageFile: 'commons_2011_goodwin_transferring_molten_metal.jpg',
+    galleryImageFiles: [
+      'potteries_goodwin_foundry_casting.jpg',
+      'commons_2011_goodwin_filling_the_ladle.jpg',
+      'commons_2011_goodwin_castings_heat_treatment.jpg',
+    ],
+    paragraphs: [
+      'Right beside the Caldon Canal at the bottom of Leek Road sits one of the most remarkable working places in the neighbourhood: R. Goodwin & Sons’ Ivy House Foundry. When it opened in 1883, its very first job—poured on 20 April 1883—was making 15 steel cage guides and 3 giant gig pulleys for the Hanley Colliery Company.',
+      'Inside a foundry, solid metal is heated in roaring furnaces until it glows bright orange and pours like lava into a giant ladle. Skilled foundry workers tip the white-hot liquid steel into carefully shaped moulds to create massive parts for ships, bridges, and power stations.',
+      'Most Victorian factories along the canal have vanished, but Ivy House Foundry has kept casting heavy metal on the very same canalside spot for more than 140 years.',
+    ],
+    spotToday:
+      'Stand by Ivy House Lift Bridge and look across at the foundry buildings right beside the water—imagine barges unloading iron and coal at this exact wharf in 1883.',
+    didYouKnow:
+      'Goodwin’s very first casting in April 1883 helped carry local coal miners safely up and down the shafts at Hanley Colliery just up the road!',
+    sourceIds: ['thepotteries_goodwin'],
+  },
+  {
+    id: 'waterwheel-flint-mill',
+    title: 'The Waterwheel & Flint Mill by the River Trent',
+    hook: 'For 400 years, rushing river water spun heavy grinding stones here—crushing rock into fine white powder for Potteries teacups.',
+    adventureId: 'coal-mills-secrets',
+    era: '1556–1964',
+    landmarkId: 'bucknall-flint-mill',
+    heroImageFile: 'pasttrack_1964_bucknall_flint_mill_38988.png',
+    galleryImageFiles: [
+      'commons_2009_river_trent_bucknall_park_1501636.jpg',
+      'pasttrack_1964_river_trent_33078.png',
+    ],
+    paragraphs: [
+      'People have used the rushing water of the River Trent in Bucknall to turn mill wheels since Tudor times. Back in 1556—when Mary I was queen—two neighbours even ended up in the royal Chancery court arguing because a Bucknall water-mill dam had flooded a nearby coalmine!',
+      'By the 1840s and 1850s, famous Potteries makers like Ridgway and Meakin leased Bucknall Mill to grind calcined flint. Why grind stone? Mixing silky white flint powder into clay made Staffordshire plates and teacups brighter, stronger, and whiter.',
+      'The brick mill beside the river near Finney Gardens—known in its final decades as George Edwards’ Flint Mill—stood right into the 1960s, when this atmospheric photograph was taken shortly before the road was reshaped.',
+    ],
+    spotToday:
+      'Listen to the flow of the River Trent as it curves past Bucknall Park and Finney Gardens—the gentle drop in the river valley is what gave the old mill race enough power to turn its heavy wheel.',
+    didYouKnow:
+      'Tudor court papers from 1556–1558 (still preserved in The National Archives) prove there was already both a water-mill AND a coalmine working side by side in Bucknall nearly 470 years ago!',
+    sourceIds: [
+      'tna_c1_1402_86_89',
+      'sro_d1798_aston_18_14',
+      'sro_d3272_1_9_12',
+      'sro_d3272_1_15_2_3_5',
+      'sca_sd1395_edwards',
+    ],
+  },
+  {
+    id: 'when-bombs-fell-1942',
+    title: 'When a Wartime Bomb Fell Behind Heath House Lane',
+    hook: 'On an August night in 1942, a huge explosion shook the rooftops of Bucknall—leaving a giant crater in the field behind the houses.',
+    adventureId: 'coal-mills-secrets',
+    era: '23 August 1942',
+    landmarkId: 'heath-house-1942-bomb',
+    heroImageFile: 'pasttrack_1942_bomb_damage_heath_house_lane.png',
+    galleryImageFiles: [
+      'pasttrack_1964_trent_terrace_rear.png',
+      'potteries_1950s_aerial_leek_road_finney.png',
+    ],
+    paragraphs: [
+      'During the Second World War, blackout curtains covered every window along Leek Road so enemy bombers flying overhead could not spot the factories, railways, and collieries of Stoke-on-Trent.',
+      'On 23 August 1942, the war landed right on Bucknall’s doorstep. A German bomb plunged into a field directly behind Heath House Lane—just a short walk from Leek Road—blasting a deep, muddy crater into the grass and rattling tiles and glass on the surrounding houses.',
+      'The next morning, civil defence photographers arrived to record the scene you can see here. Amazingly, even though nearby homes were damaged by the blast, nobody was killed or recorded as injured.',
+    ],
+    spotToday:
+      'Walk up to Heath House Lane and look out across the open green ground behind the houses—it is hard to picture a wartime bomb crater where birds and walkers pass peacefully today.',
+    didYouKnow:
+      'Civil defence wardens photographed bomb craters across Stoke-on-Trent so the council could map blast damage and organise emergency roof repairs the very next morning.',
+    sourceIds: ['pasttrack_21244'],
+  },
+  {
+    id: 'monks-of-hulton-abbey',
+    title: 'The Medieval Monks of Hulton Abbey',
+    hook: 'Walk 20 minutes up the valley and you can step right inside the stone ruins of an 800-year-old monastery.',
+    adventureId: 'abbey-village',
+    era: '1223–1538',
+    landmarkId: 'hulton-abbey-scheduled-monument',
+    heroImageFile: 'commons_2017_hulton_abbey_5487625.jpg',
+    galleryImageFiles: [
+      'commons_2015_hulton_abbey_ruins_4393300.jpg',
+      'commons_2014_bridge_abbey_hulton_3855954.jpg',
+      'pasttrack_1964_fishpond_way_33013.jpg',
+    ],
+    paragraphs: [
+      'In the year 1223—when knights wore chainmail and King Henry III was still a teenager—a local baron named Henry de Audley founded Hulton Abbey right beside the River Trent. He invited Cistercian monks, who wore simple undyed wool robes and built peaceful abbeys in quiet river valleys.',
+      'The monks were far from idle. Royal charters confirm they ran a water-mill, farmed sheep across Bucknall, dug early surface coal from the hillsides, and kept carefully stocked fishponds along the Trent so they always had fish for Friday suppers.',
+      'Hulton Abbey stood for more than 300 years until King Henry VIII closed England’s monasteries in 1538. Today its excavated stone foundations sit in open parkland—a protected Scheduled Monument where you can still trace the giant abbey church and cloister on foot.',
+    ],
+    spotToday:
+      'Walk around the low stone walls of the abbey ruins in Abbey Hulton and look for the street name "Fishpond Way" nearby—it remembers the medieval monks’ fishponds!',
+    didYouKnow:
+      'Hulton Abbey’s monks were some of the very first coal miners in North Staffordshire, digging coal from the Bucknall hills more than 700 years ago!',
+    sourceIds: [
+      'historic_england_hulton_abbey',
+      'vch_staffs_vol3_hulton_abbey',
+      'vch_staffs_vol8_hulton',
+      'vch_staffs_vol8',
+    ],
+  },
+  {
+    id: 'finney-gardens-brass-bands',
+    title: 'Brass Bands, Rose Shows & Fun at Finney Gardens',
+    hook: 'Before Bucknall Park existed, families poured into a 16-acre Victorian pleasure garden for music contests, cricket, and flower shows.',
+    adventureId: 'abbey-village',
+    era: '1845–1964',
+    landmarkId: 'finney-gardens',
+    heroImageFile: 'pasttrack_1964_bowling_greens_terrace.png',
+    galleryImageFiles: [
+      'potteries_1898_map_finney_gardens.png',
+      'pasttrack_1964_finney_gardens_police_ground.png',
+      'pasttrack_1964_bucknall_park_view.png',
+      'commons_2024_aerial_bucknall_park_pond.jpg',
+    ],
+    paragraphs: [
+      'In 1845, the green fields just across the railway line were farmland with wonderful old names on the tithe map: "Sandy Finney" and "Big Finney". Soon after, a nurseryman named Theophilus Cartlidge transformed 16 acres into Finney Gardens—a bustling Victorian pleasure ground.',
+      'On sunny summer weekends, trains pulled into Bucknall & Northwood Station packed with visitors. Families strolled past prize-winning rose beds, cheered on runners and cricketers, and listened to gleaming brass bands competing for prizes—one big contest in August 1877 was even reported in The Musical Times.',
+      'In 1956, the 17-acre Bucknall Park opened right alongside, complete with immaculate bowling greens, sports pitches, and a wildlife pond that families still enjoy every day.',
+    ],
+    spotToday:
+      'Walk into Bucknall Park to see the pond and open lawns, and spot "The New Finney Gardens" pub on Bucknall Road—still keeping the 1845 field name alive!',
+    didYouKnow:
+      'In 1935, Stoke-on-Trent’s city engineers recorded tipping 3,668 tons of earth and ash to level part of the old Finney Gardens ground before the modern park and sports fields took shape.',
+    sourceIds: [
+      'thepotteries_hanley_bucknall',
+      'musical_times_1877_finney',
+      'the_builder_1899_finney',
+      'stoke_annual_report_1935',
+    ],
+  },
+  {
+    id: 'village-school-and-st-marys',
+    title: 'Bucknall’s 300-Year-Old Village School & St Mary’s Church',
+    hook: 'High up in old Bucknall village, a 1719 promise to teach 12 poor children started a school beside a hilltop church.',
+    adventureId: 'abbey-village',
+    era: '1718–Today',
+    landmarkId: 'st-mary-the-virgin-church-bucknall',
+    heroImageFile: 'commons_2020_st_mary_church_bucknall_6493201.jpg',
+    galleryImageFiles: [
+      'commons_1775_yates_north_staffordshire.jpg',
+      'commons_2017_across_trent_valley_5579837.jpg',
+    ],
+    paragraphs: [
+      'Bucknall is much older than the streets of Stoke-on-Trent around it. Back in 1086, William the Conqueror’s inspectors wrote it into the Domesday Book as "Buchenole"—a tiny farming village tucked above the River Trent.',
+      'In 1718, villagers built St Mary the Virgin parish church (later rebuilt in 1856 by Hanley architects Ward & Son). The very next year, in 1719, a generous local man named William Shallcross left money in his will—paid from the rent of Blakelow Farm—so 12 poor Bucknall children could learn to read and write for free.',
+      'As the village grew in Victorian times, the school was rebuilt in 1868 by Henry Ward, the very same architect who designed Stoke Town Hall. Generations of Bucknall children walked up the hill to lessons beneath the church bells.',
+    ],
+    spotToday:
+      'Climb the gentle hill up to St Mary’s Church in Bucknall—look back across the valley from the ridge to see how the old hilltop village watched over the river, railway, and canal below.',
+    didYouKnow:
+      'In the 1666 Hearth Tax roll, the whole of Bucknall village had just 41 tax-paying households—and the biggest house in the village belonged to John Beech, who had 5 fireplaces!',
+    sourceIds: [
+      'open_domesday_bucknall',
+      'hearth_tax_1666',
+      'sro_d3272_1_21_2',
+      'vch_staffs_vol8_schools',
+      'vision_of_britain_bucknall',
+    ],
+  },
+  {
+    id: 'young-river-trent',
+    title: 'Follow the Young River Trent Through the Valley',
+    hook: 'One of England’s greatest rivers starts just a few miles north and winds right past Bucknall Park as a lively little stream.',
+    adventureId: 'abbey-village',
+    era: '1086–Today',
+    landmarkId: 'river-trent-bucknall-park',
+    heroImageFile: 'commons_2009_river_trent_bucknall_park_1501636.jpg',
+    galleryImageFiles: [
+      'commons_2009_disused_railway_bridge_river_trent_1500192.jpg',
+      'commons_2009_river_trent_waterside_park_1500142.jpg',
+      'commons_2018_river_trent_northwood_abbey_hulton_5748224.jpg',
+    ],
+    paragraphs: [
+      'Before the River Trent becomes a mighty, wide river flowing past Burton, Nottingham, and all the way to the North Sea, it passes right through Bucknall as a bright, winding stream you can easily toss a Pooh-stick into.',
+      'For centuries, this little river shaped everything around it. Medieval monks at Hulton Abbey used it to fill their fishponds, Tudor millers built dams to spin waterwheels, and by 1733 "Abbey Bridge" carried travellers safely across the water on the road to Hanley.',
+      'When Victorian engineers arrived in 1859, they built a sturdy brick-and-iron railway bridge straight over the Trent. Even today, after heavy rain, the river remembers its ancient valley floor through Bucknall Park and Waterside Park.',
+    ],
+    spotToday:
+      'Stand on the footbridges in Bucknall Park or beside Waterside Park and watch the water heading south—every drop you see is starting a 185-mile journey to the sea!',
+    didYouKnow:
+      'The River Trent is the third-longest river in the United Kingdom—and here in Bucknall it is still young enough to jump across in places further upstream!',
+    sourceIds: ['ea_flood_warning', 'vch_staffs_vol8_hulton', 'cheshire_east_biddulph'],
+  },
+  {
+    id: 'turnpike-road-and-buses',
+    title: 'Turnpike Road, Stoniers Buses & the Old Street Name',
+    hook: 'Before modern cars, an 1840 Act of Parliament built a toll road through the valley—and for decades this stretch wasn’t even called Leek Road.',
+    adventureId: 'trains-canal',
+    era: '1840–1979',
+    landmarkId: 'ivy-house-bridge-1979-bus',
+    heroImageFile: 'commons_1979_stoniers_bus_ivy_house_bridge_7449824.jpg',
+    galleryImageFiles: [
+      'potteries_1950s_aerial_limekiln_leek_road.png',
+      'commons_2014_a5009_junction_a52_4074863.jpg',
+      'pasttrack_1964_holdcroft_road_38887.jpg',
+    ],
+    paragraphs: [
+      'Two hundred years ago, travelling between Hanley, Bucknall, and Leek meant bumping over narrow, muddy lanes. In 1840, Parliament passed a special Turnpike Act to build a wide, straighter toll road right along the valley floor—creating the route we know as Leek Road today.',
+      'For more than a century, different stretches of the road went by different names: Abbey Road, Trent Terrace, and Abbey Terrace. Only in the 1950s and 1960s did Stoke-on-Trent Council stitch them all together into one long Leek Road with high numbers in the 900s and 1000s.',
+      'After the local steam trains stopped carrying passengers in 1956, colourful buses took over. This July 1979 photo catches a classic Stoniers bus climbing the hump of Ivy House Bridge on its run between Hanley and Bucknall.',
+    ],
+    spotToday:
+      'Notice the gentle rise as you cross Ivy House Bridge toward Hanley—buses, horse carts, and turnpike travellers have been climbing that exact hump over the canal for nearly two centuries.',
+    didYouKnow:
+      'In 1884, a machinist named Elijah Brookes at 29 Abbey Road (now part of Leek Road) registered an official Victorian patent design for metal toasting forks—the earliest National Archives tradesman record on this stretch!',
+    sourceIds: [
+      'ukla_1840_turnpike',
+      'vch_staffs_vol8_turnpike',
+      'thepotteries_renaming',
+      'tna_bt51_12184',
+    ],
+  },
+  {
+    id: 'canal-milemarker-winding-hole',
+    title: 'The Secret Boat-Turning Pool & Cast-Iron Milemarker',
+    hook: 'How do you turn a 70-foot narrowboat around on a narrow canal? Walk five minutes to the towpath to find out!',
+    adventureId: 'trains-canal',
+    era: '1777–Today',
+    landmarkId: 'caldon-canal-birches-head-winding-hole',
+    heroImageFile: 'commons_2019_winding_hole_birches_head_6370349.jpg',
+    galleryImageFiles: [
+      'commons_2019_caldon_canal_old_milemarker_6077232.jpg',
+      'commons_2019_caldon_canal_east_northwood_6342032.jpg',
+    ],
+    paragraphs: [
+      'Here is a great canal puzzle: a traditional narrowboat is only 7 feet wide, but it can be up to 70 feet long—longer than two double-decker buses! On a narrow canal like the Caldon, you simply cannot do a U-turn.',
+      'To solve the problem, 18th-century canal builders dug special wide bays called "winding holes" (pronounced wind-ing, like the wind that helped blow the bow around). Just north-west of Bucknall at Birches Head, you can still see a classic winding hole cut right into the bank.',
+      'Keep your eyes peeled along the very same stretch of towpath for another survivor: an old cast-iron canal milemarker. In the days when boatmen were paid by the mile, sturdy iron posts told skippers and toll clerks exactly how far they had travelled.',
+    ],
+    spotToday:
+      'Walk along the Caldon Canal towpath north of Cromer Road Bridge toward Birches Head—see who can spot the cast-iron milemarker first, then look for the extra-wide turning bay in the water.',
+    didYouKnow:
+      'The word "winding" in "winding hole" rhymes with "wind" (the breeze), not "find"—old boatmen used the wind and a long wooden pole to swing the nose of a heavy boat round!',
+    sourceIds: ['sro_d3191_1_2', 'tna_cou1_231'],
+  },
+];
+
+const LANDMARK_BY_ID = new Map<string, MapLandmark>(
+  MAP_LANDMARKS.map((landmark) => [landmark.id, landmark])
+);
+
+export const ENRICHED_LOCAL_STORIES: readonly EnrichedLocalStory[] = LOCAL_STORIES.map((story) => {
+  const landmark = LANDMARK_BY_ID.get(story.landmarkId) ?? MAP_LANDMARKS[0];
+  return {
+    ...story,
+    landmark,
+    walk: getWalkingDistanceFromHome(landmark.lat, landmark.lon),
+  };
+});
+
+export function getStoryForLandmark(landmarkId: string): EnrichedLocalStory | undefined {
+  return ENRICHED_LOCAL_STORIES.find((story) => story.landmarkId === landmarkId);
+}
