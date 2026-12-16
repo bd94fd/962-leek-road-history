@@ -1,5 +1,5 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
 import { CheckCircle2, Circle } from 'lucide-react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { CHECKLIST } from '../data/checklistData';
 import { SOURCES } from '../data/sources';
 import { prefersReducedMotion } from '../utils/motion';
@@ -35,7 +35,7 @@ export default function ChecklistTab({ focusedItemId, onClearFocus }: ChecklistT
   const focusedTask = useMemo(
     () =>
       focusedItemId
-        ? CHECKLIST.find((item) => getChecklistRecordId(item.id) === focusedItemId) ?? null
+        ? (CHECKLIST.find((item) => getChecklistRecordId(item.id) === focusedItemId) ?? null)
         : null,
     [focusedItemId]
   );
@@ -79,9 +79,7 @@ export default function ChecklistTab({ focusedItemId, onClearFocus }: ChecklistT
       return;
     }
     if (lastHandledFocusRef.current === focusedItemId || !focusedTask) return;
-    const isVisible = filteredItems.some(
-      (item) => getChecklistRecordId(item.id) === focusedItemId
-    );
+    const isVisible = filteredItems.some((item) => getChecklistRecordId(item.id) === focusedItemId);
     if (!isVisible) {
       setStatusFilter('all');
       return;
@@ -106,7 +104,8 @@ export default function ChecklistTab({ focusedItemId, onClearFocus }: ChecklistT
         <div>
           <h2 className="text-2xl font-bold">Decisive Offline Archive Checklist</h2>
           <p className="prose-measure text-[#57524C]">
-            Tick off steps as you obtain the 1910 Valuation Survey, 1950s renumbering schedule, and £7 HMLR Title Register.
+            Tick off steps as you obtain the 1910 Valuation Survey, 1950s renumbering schedule, and
+            £7 HMLR Title Register.
           </p>
         </div>
         <span
@@ -120,7 +119,12 @@ export default function ChecklistTab({ focusedItemId, onClearFocus }: ChecklistT
 
       {/* Status Filter Pills */}
       <div className="print-hidden flex flex-wrap items-center justify-between gap-3 pt-1 pb-2 border-b border-[#DFD8CC]">
-        <div className="flex flex-wrap gap-1.5" role="group" aria-label="Filter checklist by status">
+        {/* biome-ignore lint/a11y/useSemanticElements: flex button toggle group uses ARIA group instead of fieldset */}
+        <div
+          className="flex flex-wrap gap-1.5"
+          role="group"
+          aria-label="Filter checklist by status"
+        >
           {(
             [
               { id: 'all', label: `All (${CHECKLIST.length})` },
@@ -206,6 +210,7 @@ export default function ChecklistTab({ focusedItemId, onClearFocus }: ChecklistT
                       : 'bg-[#F7F4EE] border-[#8C8377] hover:border-[#9E3B2E]'
                 }`}
               >
+                {/* biome-ignore lint/a11y/useSemanticElements: full-card interactive toggle preserves ARIA checkbox semantics */}
                 <button
                   type="button"
                   role="checkbox"
@@ -219,17 +224,16 @@ export default function ChecklistTab({ focusedItemId, onClearFocus }: ChecklistT
                       aria-hidden="true"
                     />
                   ) : (
-                    <Circle
-                      className="w-5 h-5 text-[#57524C] shrink-0 mt-0.5"
-                      aria-hidden="true"
-                    />
+                    <Circle className="w-5 h-5 text-[#57524C] shrink-0 mt-0.5" aria-hidden="true" />
                   )}
                   <div className="space-y-1">
                     <div className="flex flex-wrap items-center gap-2">
                       <span className="text-xs font-mono-ref uppercase px-2 py-0.5 rounded bg-[#2B3A4A] text-white">
                         {item.priority}
                       </span>
-                      <span className={`text-base font-bold text-[#1E1C1A] ${checked ? 'line-through' : ''}`}>
+                      <span
+                        className={`text-base font-bold text-[#1E1C1A] ${checked ? 'line-through' : ''}`}
+                      >
                         {item.title}
                       </span>
                     </div>

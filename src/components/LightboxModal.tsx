@@ -1,5 +1,12 @@
-import { memo, useCallback, useEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent } from 'react';
 import { ChevronLeft, ChevronRight, ExternalLink, X, ZoomIn, ZoomOut } from 'lucide-react';
+import {
+  memo,
+  type KeyboardEvent as ReactKeyboardEvent,
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+} from 'react';
 import type { GalleryItem } from '../data/types';
 import { ResponsivePicture } from './ResponsivePicture';
 
@@ -52,9 +59,7 @@ export const LightboxModal = memo(function LightboxModal({
   const touchStartXRef = useRef<number | null>(null);
 
   const currentIndex =
-    item && items && items.length > 0
-      ? items.findIndex((entry) => entry.file === item.file)
-      : -1;
+    item && items && items.length > 0 ? items.findIndex((entry) => entry.file === item.file) : -1;
   const hasGalleryNav = Boolean(items && items.length > 1 && currentIndex !== -1 && onNavigate);
 
   const goPrev = useCallback(() => {
@@ -296,7 +301,7 @@ export const LightboxModal = memo(function LightboxModal({
   // Reset scroll position when zoom state or active image changes
   useEffect(() => {
     const stage = stageRef.current;
-    if (stage) {
+    if (stage && (zoomed || item?.file !== undefined)) {
       stage.scrollLeft = 0;
       stage.scrollTop = 0;
     }
@@ -305,6 +310,7 @@ export const LightboxModal = memo(function LightboxModal({
   if (!item) return null;
 
   return (
+    // biome-ignore lint/a11y/useKeyWithClickEvents: native <dialog> handles Escape via onCancel and document keydown; onClick closes on backdrop click
     <dialog
       ref={dialogRef}
       aria-modal="true"
@@ -321,10 +327,7 @@ export const LightboxModal = memo(function LightboxModal({
       }}
       className="lightbox-dialog lightbox-surface fixed inset-0 z-50 m-0 h-full w-full max-h-none max-w-none bg-black/85 p-3 sm:p-6 flex items-center justify-center border-0"
     >
-      <div
-        className="lightbox-panel-reveal max-w-5xl w-full bg-[#1E1C1A] rounded-xl overflow-hidden border border-white/20 shadow-2xl flex flex-col max-h-[92vh]"
-        onClick={(e) => e.stopPropagation()}
-      >
+      <div className="lightbox-panel-reveal max-w-5xl w-full bg-[#1E1C1A] rounded-xl overflow-hidden border border-white/20 shadow-2xl flex flex-col max-h-[92vh]">
         {/* Top bar */}
         <div className="shrink-0 flex items-center justify-between gap-2 px-4 py-3 border-b border-white/15 text-white">
           <div className="flex items-center gap-3 min-w-0">
@@ -387,12 +390,16 @@ export const LightboxModal = memo(function LightboxModal({
             </button>
           )}
 
+          {/* biome-ignore lint/a11y/noStaticElementInteractions: stage handles arrow-key panning when zoomed and touch swipe navigation */}
+          {/* biome-ignore lint/a11y/useAriaPropsSupportedByRole: aria-label is applied only when role="region" is active in zoomed mode */}
           <div
             ref={stageRef}
             data-testid="lightbox-stage"
             tabIndex={zoomed ? 0 : undefined}
             role={zoomed ? 'region' : undefined}
-            aria-label={zoomed ? `Zoomed image stage: ${item.caption}. Use arrow keys to pan.` : undefined}
+            aria-label={
+              zoomed ? `Zoomed image stage: ${item.caption}. Use arrow keys to pan.` : undefined
+            }
             onKeyDown={handleStageKeyDown}
             onTouchStart={(e) => {
               if (!zoomed && hasGalleryNav && e.touches.length === 1) {
@@ -400,7 +407,12 @@ export const LightboxModal = memo(function LightboxModal({
               }
             }}
             onTouchEnd={(e) => {
-              if (!zoomed && hasGalleryNav && touchStartXRef.current !== null && e.changedTouches.length === 1) {
+              if (
+                !zoomed &&
+                hasGalleryNav &&
+                touchStartXRef.current !== null &&
+                e.changedTouches.length === 1
+              ) {
                 const deltaX = e.changedTouches[0].clientX - touchStartXRef.current;
                 touchStartXRef.current = null;
                 if (deltaX > 50) goPrev();

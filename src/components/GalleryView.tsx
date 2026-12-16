@@ -1,5 +1,5 @@
-import { memo, startTransition, useEffect, useId, useMemo, useState } from 'react';
 import { Search, X } from 'lucide-react';
+import { memo, startTransition, useEffect, useId, useMemo, useState } from 'react';
 import { GALLERY_ITEMS } from '../data/galleryData';
 import type { GalleryCategory, GalleryItem } from '../data/types';
 import { PlateTriggerButton } from './PlateTriggerButton';
@@ -76,9 +76,12 @@ const GalleryView = memo(function GalleryView({
       <div className="bg-white rounded-2xl border border-[#E6DFD3] p-4 sm:p-5 space-y-4 shadow-xs">
         <div className="flex flex-wrap items-start justify-between gap-2">
           <div>
-            <h2 className="text-2xl font-bold text-[#1E1C1A]">Verified Archive Gallery ({GALLERY_ITEMS.length} Images)</h2>
+            <h2 className="text-2xl font-bold text-[#1E1C1A]">
+              Verified Archive Gallery ({GALLERY_ITEMS.length} Images)
+            </h2>
             <p className="text-sm text-[#57524C] mt-0.5">
-              Tap any photograph, historic map, or aerial view to zoom full-screen and swipe through the collection.
+              Tap any photograph, historic map, or aerial view to zoom full-screen and swipe through
+              the collection.
             </p>
           </div>
           <p className="text-xs font-medium text-[#57524C]" aria-live="polite" role="status">
@@ -115,6 +118,7 @@ const GalleryView = memo(function GalleryView({
             )}
           </div>
 
+          {/* biome-ignore lint/a11y/useSemanticElements: flex button toggle group uses ARIA group instead of fieldset */}
           <div
             className="flex flex-nowrap overflow-x-auto no-scrollbar sm:flex-wrap gap-1.5 pb-0.5"
             role="group"
@@ -200,10 +204,10 @@ const GalleryView = memo(function GalleryView({
                   id={captionId}
                   className="p-2.5 sm:p-3.5 space-y-1 border-t border-[#EFEAE0]"
                 >
-                  <p className="text-[11px] font-semibold text-[#9E3B2E]">
-                    {item.date}
+                  <p className="text-[11px] font-semibold text-[#9E3B2E]">{item.date}</p>
+                  <p className="text-xs sm:text-sm font-medium text-[#1E1C1A] leading-snug">
+                    {item.caption}
                   </p>
-                  <p className="text-xs sm:text-sm font-medium text-[#1E1C1A] leading-snug">{item.caption}</p>
                 </figcaption>
               </figure>
             );

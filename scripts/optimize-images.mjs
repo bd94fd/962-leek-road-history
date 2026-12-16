@@ -353,11 +353,7 @@ export async function optimizeImages(options = {}) {
   const sortedVariants = Object.fromEntries(
     Object.entries(variants).sort(([a], [b]) => a.localeCompare(b))
   );
-  await fs.promises.writeFile(
-    variantsPath,
-    `${JSON.stringify(sortedVariants, null, 2)}\n`,
-    'utf8'
-  );
+  await fs.promises.writeFile(variantsPath, `${JSON.stringify(sortedVariants, null, 2)}\n`, 'utf8');
 
   if (!sortedVariants[heroFile]) {
     throw new Error(`Hero image "${heroFile}" not found in manifest`);

@@ -1,5 +1,19 @@
-import { describe, expect, it } from 'vitest';
-import { normalizeDate, normalizeLicenseUrl } from './sync-commons-assets.mjs';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import sharp from 'sharp';
+import { describe, expect, it, vi } from 'vitest';
+import {
+  ALLOWED_API_HOSTS,
+  ALLOWED_IMAGE_HOSTS,
+  downloadAndNormalizeImage,
+  fetchWithRetry,
+  MAX_INPUT_PIXELS,
+  normalizeDate,
+  normalizeLicenseUrl,
+  readBoundedResponseBuffer,
+  validateWikimediaUrl,
+} from './sync-commons-assets.mjs';
 
 describe('sync-commons-assets normalization helpers', () => {
   it('normalizes ISO YYYY-MM-DD dates in both rawDate and fallbackDate to UkArchivalDate', () => {
@@ -29,5 +43,203 @@ describe('sync-commons-assets normalization helpers', () => {
     expect(normalizeLicenseUrl('https://www.openstreetmap.org/copyright/', undefined)).toBe(
       'https://www.openstreetmap.org/copyright'
     );
+  });
+});
+
+describe('sync-commons-assets URL allowlist and redirect hardening', () => {
+  it('accepts valid HTTPS Wikimedia URLs and rejects non-HTTPS or non-Wikimedia hosts', () => {
+    expect(
+      validateWikimediaUrl(
+        'https://commons.wikimedia.org/w/api.php?action=query',
+        ALLOWED_API_HOSTS
+      )
+    ).toBe('https://commons.wikimedia.org/w/api.php?action=query');
+    expect(
+      validateWikimediaUrl(
+        'https://upload.wikimedia.org/wikipedia/commons/a/ab/Test.jpg',
+        ALLOWED_IMAGE_HOSTS
+      )
+    ).toBe('https://upload.wikimedia.org/wikipedia/commons/a/ab/Test.jpg');
+
+    expect(() =>
+      validateWikimediaUrl('http://upload.wikimedia.org/test.jpg', ALLOWED_IMAGE_HOSTS)
+    ).toThrow(/only https: is permitted/i);
+    expect(() =>
+      validateWikimediaUrl('http://127.0.0.1:8080/bomb.png', ALLOWED_IMAGE_HOSTS)
+    ).toThrow(/only https: is permitted/i);
+    expect(() => validateWikimediaUrl('https://example.com/evil.jpg', ALLOWED_IMAGE_HOSTS)).toThrow(
+      /disallowed host/i
+    );
+    expect(() =>
+      validateWikimediaUrl('https://user:pass@upload.wikimedia.org/test.jpg', ALLOWED_IMAGE_HOSTS)
+    ).toThrow(/credentials/i);
+  });
+
+  it('rejects redirects to non-Wikimedia or non-HTTPS targets before calling fetch on them', async () => {
+    const fetchMock = vi.fn(
+      async () =>
+        new Response(null, {
+          status: 302,
+          headers: { location: 'http://127.0.0.1/internal.png' },
+        })
+    );
+
+    await expect(
+      fetchWithRetry('https://upload.wikimedia.org/wikipedia/commons/test.png', 2, fetchMock, {
+        allowedHosts: ALLOWED_IMAGE_HOSTS,
+      })
+    ).rejects.toThrow(/only https: is permitted/i);
+
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    expect(fetchMock.mock.calls[0][1]?.redirect).toBe('manual');
+  });
+
+  it('rejects redirect chains exceeding maxRedirects', async () => {
+    let hop = 0;
+    const fetchMock = vi.fn(async () => {
+      hop += 1;
+      return new Response(null, {
+        status: 302,
+        headers: { location: `https://upload.wikimedia.org/hop-${hop}.png` },
+      });
+    });
+
+    await expect(
+      fetchWithRetry('https://upload.wikimedia.org/start.png', 1, fetchMock, {
+        allowedHosts: ALLOWED_IMAGE_HOSTS,
+        maxRedirects: 3,
+      })
+    ).rejects.toThrow(/exceeded maximum redirects/i);
+
+    expect(fetchMock).toHaveBeenCalledTimes(4);
+  });
+
+  it('follows valid HTTPS redirects within the Wikimedia allowlist', async () => {
+    const fetchMock = vi
+      .fn()
+      .mockResolvedValueOnce(
+        new Response(null, {
+          status: 302,
+          headers: { location: 'https://upload.wikimedia.org/final.png' },
+        })
+      )
+      .mockResolvedValueOnce(new Response('ok', { status: 200 }));
+
+    const res = await fetchWithRetry('https://upload.wikimedia.org/start.png', 1, fetchMock, {
+      allowedHosts: ALLOWED_IMAGE_HOSTS,
+    });
+    expect(res.ok).toBe(true);
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+  });
+});
+
+describe('sync-commons-assets payload size and pixel decoding limits', () => {
+  it('rejects responses whose Content-Length exceeds maxBytes', async () => {
+    const res = new Response('small', {
+      status: 200,
+      headers: { 'content-length': '2048' },
+    });
+
+    await expect(readBoundedResponseBuffer(res, 1024)).rejects.toThrow(/content-length/i);
+  });
+
+  it('rejects chunked streaming responses without Content-Length when total bytes exceed maxBytes', async () => {
+    const stream = new ReadableStream({
+      start(controller) {
+        controller.enqueue(new Uint8Array(600));
+        controller.enqueue(new Uint8Array(600));
+        controller.close();
+      },
+    });
+    const res = new Response(stream, { status: 200 });
+
+    await expect(readBoundedResponseBuffer(res, 1024)).rejects.toThrow(/exceeds maximum allowed/i);
+  });
+
+  it('rejects a 16400x16400 decompression-bomb PNG exceeding MAX_INPUT_PIXELS', async () => {
+    const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'leek962-bomb-'));
+    try {
+      // Build a minimal valid PNG whose IHDR declares 16400x16400 (268,960,000 px > MAX_INPUT_PIXELS)
+      const { crc32, deflateSync } = await import('node:zlib');
+      const pngChunk = (type, data) => {
+        const len = Buffer.alloc(4);
+        len.writeUInt32BE(data.length, 0);
+        const typeBuf = Buffer.from(type, 'ascii');
+        const crcBuf = Buffer.alloc(4);
+        crcBuf.writeUInt32BE(crc32(Buffer.concat([typeBuf, data])) >>> 0, 0);
+        return Buffer.concat([len, typeBuf, data, crcBuf]);
+      };
+      const ihdrData = Buffer.alloc(13);
+      ihdrData.writeUInt32BE(16400, 0); // width
+      ihdrData.writeUInt32BE(16400, 4); // height
+      ihdrData[8] = 8; // bit depth
+      ihdrData[9] = 0; // color type grayscale
+      const bombPng = Buffer.concat([
+        Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]),
+        pngChunk('IHDR', ihdrData),
+        pngChunk('IDAT', deflateSync(Buffer.alloc(16))),
+        pngChunk('IEND', Buffer.alloc(0)),
+      ]);
+
+      const fetchMock = vi.fn(
+        async () =>
+          new Response(bombPng, {
+            status: 200,
+            headers: { 'content-type': 'image/png' },
+          })
+      );
+
+      const outputPath = path.join(tmpDir, 'bomb.jpg');
+      await expect(
+        downloadAndNormalizeImage(
+          'https://upload.wikimedia.org/wikipedia/commons/bomb.png',
+          outputPath,
+          fetchMock
+        )
+      ).rejects.toThrow(/pixel limit/i);
+
+      expect(MAX_INPUT_PIXELS).toBe(268_402_689);
+      expect(fs.existsSync(outputPath)).toBe(false);
+    } finally {
+      fs.rmSync(tmpDir, { recursive: true, force: true });
+    }
+  });
+
+  it('downloads and normalizes a valid HTTPS Wikimedia PNG into JPEG', async () => {
+    const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'leek962-valid-img-'));
+    try {
+      const validPng = await sharp({
+        create: {
+          width: 64,
+          height: 48,
+          channels: 3,
+          background: { r: 160, g: 120, b: 90 },
+        },
+      })
+        .png()
+        .toBuffer();
+
+      const fetchMock = vi.fn(
+        async () =>
+          new Response(validPng, {
+            status: 200,
+            headers: { 'content-type': 'image/png' },
+          })
+      );
+
+      const outputPath = path.join(tmpDir, 'valid.jpg');
+      const result = await downloadAndNormalizeImage(
+        'https://upload.wikimedia.org/wikipedia/commons/valid.png',
+        outputPath,
+        fetchMock
+      );
+
+      expect(result.finalWidth).toBe(64);
+      expect(result.finalHeight).toBe(48);
+      expect(result.resized).toBe(false);
+      expect(fs.existsSync(outputPath)).toBe(true);
+    } finally {
+      fs.rmSync(tmpDir, { recursive: true, force: true });
+    }
   });
 });

@@ -131,8 +131,7 @@ export function parseHashState(hash: string, validFiles?: ReadonlySet<string>): 
     : 'explore';
   const tab: TabId = normalizedTab;
   const cat: 'All' | GalleryCategory = isValidCategory(rawCat) ? rawCat : 'All';
-  const img =
-    rawImg && (!validFiles || validFiles.has(rawImg)) ? rawImg : null;
+  const img = rawImg && (!validFiles || validFiles.has(rawImg)) ? rawImg : null;
   const item = rawItem && rawItem.trim().length > 0 ? rawItem.trim() : null;
   const q = rawQuery && rawQuery.trim().length > 0 ? rawQuery.trim() : null;
 

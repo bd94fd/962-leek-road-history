@@ -22,12 +22,7 @@ export function PlateTriggerButton({
   children,
 }: PlateTriggerButtonProps) {
   return (
-    <button
-      type="button"
-      onClick={onClick}
-      aria-labelledby={ariaLabelledBy}
-      className={className}
-    >
+    <button type="button" onClick={onClick} aria-labelledby={ariaLabelledBy} className={className}>
       {children}
       {srOnlyText && <span className="sr-only">{srOnlyText}</span>}
     </button>

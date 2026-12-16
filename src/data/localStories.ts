@@ -1,6 +1,6 @@
+import { getWalkingDistanceFromHome, type WalkingDistanceInfo } from '../utils/walkingDistance';
 import { MAP_LANDMARKS, type MapLandmark } from './mapData';
 import type { SourceId } from './sources';
-import { getWalkingDistanceFromHome, type WalkingDistanceInfo } from '../utils/walkingDistance';
 
 export type WalkingAdventureId = 'trains-canal' | 'coal-mills-secrets' | 'abbey-village';
 

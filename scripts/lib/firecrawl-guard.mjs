@@ -62,9 +62,7 @@ export function createSlotPool(
   { enforceFirecrawlCap = true } = {}
 ) {
   if (!Number.isInteger(maxConcurrency) || maxConcurrency < 1) {
-    throw new RangeError(
-      `Invalid concurrency limit "${maxConcurrency}": expected an integer >= 1`
-    );
+    throw new RangeError(`Invalid concurrency limit "${maxConcurrency}": expected an integer >= 1`);
   }
   if (enforceFirecrawlCap && maxConcurrency > FIRECRAWL_MAX_CONCURRENCY) {
     throw new RangeError(
@@ -157,7 +155,9 @@ export async function mapWithFirecrawlConcurrency(
 export function validateCrawlOptions(options = {}) {
   const mode = options.mode ?? 'scrape';
   if (!['scrape', 'extract', 'crawl'].includes(mode)) {
-    throw new RangeError(`Unsupported Firecrawl mode "${mode}": expected scrape, extract, or crawl`);
+    throw new RangeError(
+      `Unsupported Firecrawl mode "${mode}": expected scrape, extract, or crawl`
+    );
   }
 
   if (mode === 'crawl') {
@@ -166,7 +166,11 @@ export function validateCrawlOptions(options = {}) {
         `Uncapped crawl rejected: explicit maxPages (1..${MAX_CRAWL_PAGES}) is required`
       );
     }
-    if (!Number.isInteger(options.maxPages) || options.maxPages < 1 || options.maxPages > MAX_CRAWL_PAGES) {
+    if (
+      !Number.isInteger(options.maxPages) ||
+      options.maxPages < 1 ||
+      options.maxPages > MAX_CRAWL_PAGES
+    ) {
       throw new RangeError(
         `Invalid crawl maxPages "${options.maxPages}": must be an integer between 1 and ${MAX_CRAWL_PAGES}`
       );
@@ -176,7 +180,11 @@ export function validateCrawlOptions(options = {}) {
         `Uncapped crawl rejected: explicit maxDepth (0..${MAX_CRAWL_DEPTH}) is required`
       );
     }
-    if (!Number.isInteger(options.maxDepth) || options.maxDepth < 0 || options.maxDepth > MAX_CRAWL_DEPTH) {
+    if (
+      !Number.isInteger(options.maxDepth) ||
+      options.maxDepth < 0 ||
+      options.maxDepth > MAX_CRAWL_DEPTH
+    ) {
       throw new RangeError(
         `Invalid crawl maxDepth "${options.maxDepth}": must be an integer between 0 and ${MAX_CRAWL_DEPTH}`
       );
@@ -186,14 +194,22 @@ export function validateCrawlOptions(options = {}) {
 
   // Even in scrape/extract mode, validate optional page/depth bounds if provided
   if (options.maxPages !== undefined) {
-    if (!Number.isInteger(options.maxPages) || options.maxPages < 1 || options.maxPages > MAX_CRAWL_PAGES) {
+    if (
+      !Number.isInteger(options.maxPages) ||
+      options.maxPages < 1 ||
+      options.maxPages > MAX_CRAWL_PAGES
+    ) {
       throw new RangeError(
         `Invalid maxPages "${options.maxPages}": must be an integer between 1 and ${MAX_CRAWL_PAGES}`
       );
     }
   }
   if (options.maxDepth !== undefined) {
-    if (!Number.isInteger(options.maxDepth) || options.maxDepth < 0 || options.maxDepth > MAX_CRAWL_DEPTH) {
+    if (
+      !Number.isInteger(options.maxDepth) ||
+      options.maxDepth < 0 ||
+      options.maxDepth > MAX_CRAWL_DEPTH
+    ) {
       throw new RangeError(
         `Invalid maxDepth "${options.maxDepth}": must be an integer between 0 and ${MAX_CRAWL_DEPTH}`
       );
@@ -524,7 +540,9 @@ export async function fetchWithGuard(
       // Exhausted retries on transient status
       if (res.status === 429) {
         if (circuitBreaker) {
-          circuitBreaker.recordRateLimit(`HTTP 429 persisted after ${maxAttempts} attempts for ${url}`);
+          circuitBreaker.recordRateLimit(
+            `HTTP 429 persisted after ${maxAttempts} attempts for ${url}`
+          );
         }
         if (throwOnRateLimit) {
           throw new QuotaError(`HTTP 429 Rate Limited after ${maxAttempts} attempts for ${url}`, {

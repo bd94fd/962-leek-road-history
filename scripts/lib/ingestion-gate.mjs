@@ -194,12 +194,7 @@ export function filterResearchRecords(records, options = {}) {
  */
 export function validateCandidateTranscription(draft, options = {}) {
   const schema = options.schema ?? loadDefaultSchema();
-  const errors = validateAgainstSchema(
-    draft,
-    { $ref: '#/$defs/TranscriptionRecord' },
-    schema,
-    '$'
-  );
+  const errors = validateAgainstSchema(draft, { $ref: '#/$defs/TranscriptionRecord' }, schema, '$');
 
   if (!draft || typeof draft !== 'object' || Array.isArray(draft)) {
     return { valid: false, errors };
@@ -209,7 +204,8 @@ export function validateCandidateTranscription(draft, options = {}) {
 
   // Explicit unconfirmed_lead guardrail
   if (rec.recordType === 'unconfirmed_lead' && rec.evidenceConfidence !== 'unconfirmed') {
-    const msg = '$.evidenceConfidence: unconfirmed_lead drafts must set evidenceConfidence to "unconfirmed"';
+    const msg =
+      '$.evidenceConfidence: unconfirmed_lead drafts must set evidenceConfidence to "unconfirmed"';
     if (!errors.some((e) => e.includes('evidenceConfidence'))) {
       errors.push(msg);
     }
@@ -223,7 +219,9 @@ export function validateCandidateTranscription(draft, options = {}) {
   // Strict Norton Green / Ball Lane / ST6 8PE exclusion across text fields
   for (const field of ['archiveReference', 'sourceCitation', 'transcriptionText', 'notes']) {
     if (typeof rec[field] === 'string' && isExcludedHomonym(rec[field])) {
-      errors.push(`$.${field}: contains excluded Norton Green / Ball Lane / ST6 8PE homonym reference`);
+      errors.push(
+        `$.${field}: contains excluded Norton Green / Ball Lane / ST6 8PE homonym reference`
+      );
     }
   }
   if (rec.historicAddress && typeof rec.historicAddress === 'object') {

@@ -1,4 +1,5 @@
 import { execFileSync } from 'node:child_process';
+import crypto from 'node:crypto';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -29,9 +30,29 @@ describe('Hugging Face open dataset export (offline)', () => {
         'guided_tour.jsonl',
         'image_manifest.jsonl',
         'README.md',
+        'SHA256SUMS.txt',
       ];
       const producedFiles = fs.readdirSync(tmpDir);
       expect(producedFiles.sort()).toEqual(expectedFiles.sort());
+
+      // Validate SHA256SUMS.txt covers all 8 JSONL splits + README.md with exact SHA-256 digests
+      const checksumRaw = fs.readFileSync(path.join(tmpDir, 'SHA256SUMS.txt'), 'utf8').trim();
+      const checksumLines = checksumRaw.split('\n');
+      const expectedHashedFiles = expectedFiles.filter((f) => f !== 'SHA256SUMS.txt').sort();
+      expect(checksumLines).toHaveLength(expectedHashedFiles.length);
+      const parsedChecksums = checksumLines.map((line) => {
+        const match = line.match(/^([0-9a-f]{64}) {2}(.+)$/);
+        expect(match, `Invalid SHA256SUMS.txt line: "${line}"`).not.toBeNull();
+        return { hash: match?.[1] ?? '', file: match?.[2] ?? '' };
+      });
+      expect(parsedChecksums.map((entry) => entry.file)).toEqual(expectedHashedFiles);
+      for (const { hash, file } of parsedChecksums) {
+        const actualHash = crypto
+          .createHash('sha256')
+          .update(fs.readFileSync(path.join(tmpDir, file)))
+          .digest('hex');
+        expect(hash, `SHA-256 mismatch for ${file}`).toBe(actualHash);
+      }
 
       // Ensure zero image binary files were exported
       for (const file of producedFiles) {

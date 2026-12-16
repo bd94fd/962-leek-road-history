@@ -24,18 +24,18 @@ import {
   loadAllowlistDomains,
 } from '../check-links.mjs';
 import {
+  createFirecrawlClient,
+  DEFAULT_FIRECRAWL_CACHE_DIR,
+  DEFAULT_FIRECRAWL_MAX_CREDITS,
+  DEFAULT_FIRECRAWL_TTL_HOURS,
+  MissingApiKeyError,
+} from '../lib/firecrawl/index.mjs';
+import {
   FIRECRAWL_MAX_CONCURRENCY,
   MAX_CRAWL_DEPTH,
   MAX_CRAWL_PAGES,
   MONTHLY_PLAN_CREDITS,
 } from '../lib/firecrawl-guard.mjs';
-import {
-  DEFAULT_FIRECRAWL_CACHE_DIR,
-  DEFAULT_FIRECRAWL_MAX_CREDITS,
-  DEFAULT_FIRECRAWL_TTL_HOURS,
-  MissingApiKeyError,
-  createFirecrawlClient,
-} from '../lib/firecrawl/index.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -292,7 +292,9 @@ export async function runFirecrawlCli(
     } else if (payload.dryRun) {
       console.log(`Firecrawl Dry-Run Preview (${payload.generatedAt})`);
       console.log(`  Mode:                    ${payload.mode}`);
-      console.log(`  Canonical URLs:          ${payload.canonicalUrls.length} (${payload.duplicatesRemoved} duplicate(s) removed)`);
+      console.log(
+        `  Canonical URLs:          ${payload.canonicalUrls.length} (${payload.duplicatesRemoved} duplicate(s) removed)`
+      );
       console.log(`  Cache hits:              ${payload.cacheHits}`);
       console.log(`  Uncached URLs:           ${payload.uncachedCount}`);
       console.log(`  Estimated credits:       ${payload.estimatedCredits}`);
@@ -329,7 +331,9 @@ export async function runFirecrawlCli(
 
 if (process.argv[1] && path.resolve(process.argv[1]) === __filename) {
   runFirecrawlCli(process.argv.slice(2)).catch((err) => {
-    console.error(`Firecrawl research CLI failed: ${err instanceof Error ? err.message : String(err)}`);
+    console.error(
+      `Firecrawl research CLI failed: ${err instanceof Error ? err.message : String(err)}`
+    );
     process.exit(1);
   });
 }

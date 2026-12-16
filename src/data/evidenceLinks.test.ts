@@ -2,9 +2,9 @@ import { describe, expect, it, vi } from 'vitest';
 import {
   HOUSE_GALLERY_FILES,
   RESIDENT_EVIDENCE,
+  resolveEvidenceItems,
   TERRACE_EVIDENCE,
   TIMELINE_EVIDENCE,
-  resolveEvidenceItems,
 } from './evidenceLinks';
 import { GALLERY_ITEMS } from './galleryData';
 import { RESIDENTS } from './residentsData';
@@ -26,7 +26,9 @@ describe('evidenceLinks integrity', () => {
       const entries = Object.entries(map);
       expect(entries.length, `${mapName} should not be empty`).toBeGreaterThan(0);
       for (const [key, files] of entries) {
-        expect(files.length, `${mapName}["${key}"] should have at least one file`).toBeGreaterThan(0);
+        expect(files.length, `${mapName}["${key}"] should have at least one file`).toBeGreaterThan(
+          0
+        );
         for (const file of files) {
           expect(galleryFileSet.has(file), `${mapName}["${key}"] missing "${file}"`).toBe(true);
         }

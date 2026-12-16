@@ -68,8 +68,7 @@ const OVERVIEW_STUB_BY_FILE: Record<string, OverviewEvidenceStub> = {
   },
   'coal_shallow_workings_2026.png': {
     file: 'coal_shallow_workings_2026.png',
-    caption:
-      'Mining Remediation Authority: probable shallow coal workings around ST1 6AT (2026)',
+    caption: 'Mining Remediation Authority: probable shallow coal workings around ST1 6AT (2026)',
     archiveRef: 'MRA Shallow Workings 2026 (ST1 6AT)',
   },
 };

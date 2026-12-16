@@ -5,9 +5,7 @@ import type { ChecklistItem, KeyFact, ResidentRecord } from './types';
 export type TranscriptionStatus = 'pending' | 'transcribed' | 'verified';
 export type EvidenceConfidence = 'verified' | 'unconfirmed';
 export type BridgeArchiveType =
-  | 'tna_ir58_ir132'
-  | 'stoke_renumbering_schedule'
-  | 'hmlr_title_register';
+  'tna_ir58_ir132' | 'stoke_renumbering_schedule' | 'hmlr_title_register';
 
 export type NumberingBridge =
   | {
@@ -134,28 +132,35 @@ function isExcludedHomonymText(text?: string): boolean {
 
 export function deriveResidents(dataset: ArchivalDataset = ARCHIVAL_DATASET): ResidentRecord[] {
   return dataset.transcriptions
-    .filter((record): record is TranscriptionRecord & {
-      historicAddress: HistoricAddress & { pre1950sNumber: string; numericOrder: number };
-      resident: ResidentTranscriptionFields;
-    } => {
-      if (record.recordType !== 'resident_attestation') return false;
-      if (record.transcriptionStatus !== 'verified' || record.evidenceConfidence !== 'verified') {
-        return false;
+    .filter(
+      (
+        record
+      ): record is TranscriptionRecord & {
+        historicAddress: HistoricAddress & { pre1950sNumber: string; numericOrder: number };
+        resident: ResidentTranscriptionFields;
+      } => {
+        if (record.recordType !== 'resident_attestation') return false;
+        if (record.transcriptionStatus !== 'verified' || record.evidenceConfidence !== 'verified') {
+          return false;
+        }
+        if (
+          !record.historicAddress?.pre1950sNumber ||
+          typeof record.historicAddress.numericOrder !== 'number'
+        ) {
+          return false;
+        }
+        if (!record.resident || !record.sourceCitation.trim() || record.sourceIds.length === 0) {
+          return false;
+        }
+        if (
+          isExcludedHomonymText(record.historicAddress.addressAsRecorded) ||
+          isExcludedHomonymText(record.transcriptionText)
+        ) {
+          return false;
+        }
+        return true;
       }
-      if (!record.historicAddress?.pre1950sNumber || typeof record.historicAddress.numericOrder !== 'number') {
-        return false;
-      }
-      if (!record.resident || !record.sourceCitation.trim() || record.sourceIds.length === 0) {
-        return false;
-      }
-      if (
-        isExcludedHomonymText(record.historicAddress.addressAsRecorded) ||
-        isExcludedHomonymText(record.transcriptionText)
-      ) {
-        return false;
-      }
-      return true;
-    })
+    )
     .sort((a, b) => a.historicAddress.numericOrder - b.historicAddress.numericOrder)
     .map((record): ResidentRecord => {
       const base: ResidentRecord = {
@@ -174,9 +179,11 @@ export function deriveResidents(dataset: ArchivalDataset = ARCHIVAL_DATASET): Re
     });
 }
 
-export function deriveResidentSummary(
-  residents: ResidentRecord[] = deriveResidents()
-): { count: number; minNo: number; maxNo: number } {
+export function deriveResidentSummary(residents: ResidentRecord[] = deriveResidents()): {
+  count: number;
+  minNo: number;
+  maxNo: number;
+} {
   if (residents.length === 0) {
     return { count: 0, minNo: 0, maxNo: 0 };
   }

@@ -3,8 +3,8 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { canonicalizeUrl } from './lib/canonical-url.mjs';
 import {
-  FIRECRAWL_MAX_CONCURRENCY,
   createCircuitBreaker,
+  FIRECRAWL_MAX_CONCURRENCY,
   fetchWithGuard,
   mapWithFirecrawlConcurrency,
 } from './lib/firecrawl-guard.mjs';
@@ -14,18 +14,12 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const ROOT = path.resolve(__dirname, '..');
 
-const DOSSIER_PATH = path.join(ROOT, 'docs', '962_leek_road_dossier.md');
-const OVERVIEW_DATA_PATH = path.join(ROOT, 'src', 'data', 'overviewData.ts');
-const SOURCES_PATH = path.join(ROOT, 'src', 'data', 'sources.ts');
-const MANIFEST_PATH = path.join(ROOT, 'src', 'data', 'imageManifest.json');
-const ARCHIVAL_RECORDS_PATH = path.join(ROOT, 'src', 'data', 'archivalRecords.json');
-const APP_PATH = path.join(ROOT, 'src', 'App.tsx');
-const INDEX_HTML_PATH = path.join(ROOT, 'index.html');
 export const ALLOWLIST_PATH = path.join(ROOT, 'scripts', 'link-allowlist.json');
 
 export const CHECK_LINKS_CONCURRENCY = FIRECRAWL_MAX_CONCURRENCY;
 const REQUEST_TIMEOUT_MS = 10_000;
-const TNA_DETAILS_REGEX = /^https:\/\/discovery\.nationalarchives\.gov\.uk\/details\/r\/([A-Za-z0-9-]+)\/?$/;
+const TNA_DETAILS_REGEX =
+  /^https:\/\/discovery\.nationalarchives\.gov\.uk\/details\/r\/([A-Za-z0-9-]+)\/?$/;
 const TNA_RATE_LIMIT_DELAY_MS = 250;
 
 export function loadAllowlistDomains(allowlistPath = ALLOWLIST_PATH) {
@@ -92,9 +86,7 @@ export function slugifyGithubHeading(headingText) {
     .trim()
     .toLowerCase();
 
-  return plain
-    .replace(/[^\p{L}\p{N}\s-]/gu, '')
-    .replace(/ /g, '-');
+  return plain.replace(/[^\p{L}\p{N}\s-]/gu, '').replace(/ /g, '-');
 }
 
 export function extractMarkdownHeadings(markdownContent) {
@@ -132,12 +124,7 @@ export function extractMarkdownHeadings(markdownContent) {
   return slugs;
 }
 
-export function scanMarkdownDocument({
-  filePath,
-  label,
-  validateExternalUrl,
-  addError,
-}) {
+export function scanMarkdownDocument({ filePath, label, validateExternalUrl, addError }) {
   if (!fs.existsSync(filePath)) {
     addError(`Missing ${label}`);
     return 0;
@@ -172,8 +159,7 @@ export function scanMarkdownDocument({
 
     // Match markdown links [text](dest), supporting balanced parentheses inside URLs
     const mdLinkRegex = /(?<!!)\[([^\]]*)\]\(((?:[^()\\]|\\.|(?:\([^()]*\)))*)\)/g;
-    let match;
-    while ((match = mdLinkRegex.exec(line)) !== null) {
+    for (const match of line.matchAll(mdLinkRegex)) {
       const linkLabel = match[1].trim();
       const dest = match[2].trim();
 
@@ -206,7 +192,10 @@ export function scanMarkdownDocument({
       // Local relative path (optionally with #anchor)
       const [rawTarget, rawFragment] = dest.split('#');
       const targetWithoutQuery = rawTarget.split('?')[0];
-      const resolvedPath = path.resolve(path.dirname(filePath), decodeURIComponent(targetWithoutQuery));
+      const resolvedPath = path.resolve(
+        path.dirname(filePath),
+        decodeURIComponent(targetWithoutQuery)
+      );
       if (!fs.existsSync(resolvedPath)) {
         addError(`${loc}: broken relative link "${dest}" (resolved to ${resolvedPath})`);
         continue;
@@ -226,7 +215,7 @@ export function scanMarkdownDocument({
 
     const withoutMdLinks = line.replace(/!?\[[^\]]*\]\(((?:[^()\\]|\\.|(?:\([^()]*\)))*)\)/g, '');
     const bareUrlRegex = /\bhttps?:\/\/[^\s)>"'`]+/gi;
-    while ((match = bareUrlRegex.exec(withoutMdLinks)) !== null) {
+    for (const match of withoutMdLinks.matchAll(bareUrlRegex)) {
       urlCount += 1;
       validateExternalUrl(match[0], loc);
     }
@@ -306,17 +295,21 @@ export function collectRepoExternalLinks(rootDir = ROOT) {
       return;
     }
     if (parsed.protocol !== 'https:') {
-      addError(`${location}: external URL must use https: scheme (got "${parsed.protocol}"): ${trimmed}`);
+      addError(
+        `${location}: external URL must use https: scheme (got "${parsed.protocol}"): ${trimmed}`
+      );
       return;
     }
-    if (!parsed.hostname || !parsed.hostname.includes('.')) {
+    if (!parsed.hostname?.includes('.')) {
       addError(`${location}: invalid hostname in URL "${trimmed}"`);
       return;
     }
     const hostname = parsed.hostname.toLowerCase();
     for (const blocked of DISALLOWED_DOMAINS) {
       if (hostname === blocked || hostname.endsWith(`.${blocked}`)) {
-        addError(`${location}: disallowed secondary source domain "${blocked}" in URL "${trimmed}"`);
+        addError(
+          `${location}: disallowed secondary source domain "${blocked}" in URL "${trimmed}"`
+        );
         return;
       }
     }
@@ -366,8 +359,7 @@ export function collectRepoExternalLinks(rootDir = ROOT) {
     } else {
       const videosBlock = videosMatch[1];
       const urlPropRegex = /\burl\s*:\s*['"`]([^'"`]*)['"`]/g;
-      let match;
-      while ((match = urlPropRegex.exec(videosBlock)) !== null) {
+      for (const match of videosBlock.matchAll(urlPropRegex)) {
         videoUrlCount += 1;
         seenVideoUrls.add(match[1].trim());
         validateExternalUrl(match[1], `src/data/overviewData.ts (VIDEOS[${videoUrlCount - 1}])`);
@@ -380,8 +372,7 @@ export function collectRepoExternalLinks(rootDir = ROOT) {
     const lines = content.split(/\r?\n/);
     const literalUrlRegex = /\bhttps?:\/\/[^\s'"`<>)]+/gi;
     lines.forEach((line, idx) => {
-      let match;
-      while ((match = literalUrlRegex.exec(line)) !== null) {
+      for (const match of line.matchAll(literalUrlRegex)) {
         if (!seenVideoUrls.has(match[0].trim())) {
           validateExternalUrl(match[0], `src/data/overviewData.ts:${idx + 1}`);
         }
@@ -395,8 +386,7 @@ export function collectRepoExternalLinks(rootDir = ROOT) {
     const lines = content.split(/\r?\n/);
     const urlPropRegex = /\burl\s*:\s*['"`]([^'"`]*)['"`]/g;
     lines.forEach((line, idx) => {
-      let match;
-      while ((match = urlPropRegex.exec(line)) !== null) {
+      for (const match of line.matchAll(urlPropRegex)) {
         validateExternalUrl(match[1], `src/data/overviewSources.ts:${idx + 1}`);
       }
     });
@@ -409,8 +399,7 @@ export function collectRepoExternalLinks(rootDir = ROOT) {
     const lines = content.split(/\r?\n/);
     const literalUrlRegex = /\bhttps?:\/\/[^\s'"`<>)]+/gi;
     lines.forEach((line, idx) => {
-      let match;
-      while ((match = literalUrlRegex.exec(line)) !== null) {
+      for (const match of line.matchAll(literalUrlRegex)) {
         mapUrlCount += 1;
         validateExternalUrl(match[0], `src/data/mapData.ts:${idx + 1}`, {
           normalizeTemplate: true,
@@ -429,10 +418,15 @@ export function collectRepoExternalLinks(rootDir = ROOT) {
         checklistRefCount += 1;
         const refValue = String(item?.archiveReference ?? '').trim();
         if (!refValue) {
-          addError(`src/data/archivalRecords.json (archives[${idx}]): empty archiveReference string`);
+          addError(
+            `src/data/archivalRecords.json (archives[${idx}]): empty archiveReference string`
+          );
         }
         if (item?.sourceUrl) {
-          validateExternalUrl(item.sourceUrl, `src/data/archivalRecords.json (archives[${idx}].sourceUrl)`);
+          validateExternalUrl(
+            item.sourceUrl,
+            `src/data/archivalRecords.json (archives[${idx}].sourceUrl)`
+          );
         }
       });
       if (checklistRefCount === 0) {
@@ -441,13 +435,19 @@ export function collectRepoExternalLinks(rootDir = ROOT) {
       const transcriptions = Array.isArray(dataset.transcriptions) ? dataset.transcriptions : [];
       transcriptions.forEach((rec, idx) => {
         if (rec?.sourceUrl) {
-          validateExternalUrl(rec.sourceUrl, `src/data/archivalRecords.json (transcriptions[${idx}].sourceUrl)`);
+          validateExternalUrl(
+            rec.sourceUrl,
+            `src/data/archivalRecords.json (transcriptions[${idx}].sourceUrl)`
+          );
         }
       });
       const followUps = Array.isArray(dataset.followUpTasks) ? dataset.followUpTasks : [];
       followUps.forEach((task, idx) => {
         if (task?.sourceUrl) {
-          validateExternalUrl(task.sourceUrl, `src/data/archivalRecords.json (followUpTasks[${idx}].sourceUrl)`);
+          validateExternalUrl(
+            task.sourceUrl,
+            `src/data/archivalRecords.json (followUpTasks[${idx}].sourceUrl)`
+          );
         }
       });
     } catch (err) {
@@ -464,14 +464,13 @@ export function collectRepoExternalLinks(rootDir = ROOT) {
     const lines = content.split(/\r?\n/);
     const urlPropRegex = /\burl\s*:\s*['"`]([^'"`]*)['"`]/g;
     lines.forEach((line, idx) => {
-      let match;
-      while ((match = urlPropRegex.exec(line)) !== null) {
+      for (const match of line.matchAll(urlPropRegex)) {
         sourceUrlCount += 1;
         validateExternalUrl(match[1], `src/data/sources.ts:${idx + 1}`);
       }
     });
 
-    const blocks = content.split(/\n  (?=[a-z0-9_]+:\s*\{)/);
+    const blocks = content.split(/\n {2}(?=[a-z0-9_]+:\s*\{)/);
     for (const block of blocks.slice(1)) {
       const urlMatch = block.match(/\burl\s*:\s*['"]([^'"]+)['"]/);
       const refMatch = block.match(/\barchiveRef\s*:\s*['"]([^'"]+)['"]/);
@@ -543,8 +542,7 @@ export function collectRepoExternalLinks(rootDir = ROOT) {
     const lines = content.split(/\r?\n/);
     const literalUrlRegex = /\bhttps?:\/\/[^\s'"`<>)]+/gi;
     lines.forEach((line, idx) => {
-      let match;
-      while ((match = literalUrlRegex.exec(line)) !== null) {
+      for (const match of line.matchAll(literalUrlRegex)) {
         validateExternalUrl(match[0], `${label}:${idx + 1}`);
       }
     });
@@ -557,8 +555,7 @@ export function collectRepoExternalLinks(rootDir = ROOT) {
   } else {
     const content = fs.readFileSync(indexHtmlPath, 'utf8');
     const linkHrefRegex = /<link\b[^>]*\bhref\s*=\s*["']([^"']+)["'][^>]*>/gi;
-    let match;
-    while ((match = linkHrefRegex.exec(content)) !== null) {
+    for (const match of content.matchAll(linkHrefRegex)) {
       const href = match[1].trim();
       if (/^https?:\/\//i.test(href) || href.startsWith('//')) {
         indexHtmlUrlCount += 1;
@@ -608,7 +605,8 @@ function citableRefMatchesArchiveRef(citableReference, archiveRef) {
 async function probeTnaDiscoveryUrl(item, recordId, sourceArchiveRefsByUrl, circuitBreaker) {
   const apiUrl = `https://discovery.nationalarchives.gov.uk/API/records/v1/details/${recordId}`;
   const headers = {
-    'user-agent': '962-leek-road-history-link-checker/1.0 (+https://github.com/bd94fd/962-leek-road-history)',
+    'user-agent':
+      '962-leek-road-history-link-checker/1.0 (+https://github.com/bd94fd/962-leek-road-history)',
     accept: 'application/json',
   };
   try {
@@ -623,7 +621,11 @@ async function probeTnaDiscoveryUrl(item, recordId, sourceArchiveRefsByUrl, circ
     const data = await res.json();
     const citableRef = String(data?.citableReference || '').trim();
     if (!citableRef) {
-      return { ok: false, status: res.status, error: `TNA API returned empty citableReference for ${recordId}` };
+      return {
+        ok: false,
+        status: res.status,
+        error: `TNA API returned empty citableReference for ${recordId}`,
+      };
     }
     const declaredRefs = sourceArchiveRefsByUrl.get(item.url) ?? [];
     for (const declared of declaredRefs) {
@@ -643,7 +645,8 @@ async function probeTnaDiscoveryUrl(item, recordId, sourceArchiveRefsByUrl, circ
 
 async function probeUrl(url, circuitBreaker) {
   const headers = {
-    'user-agent': '962-leek-road-history-link-checker/1.0 (+https://github.com/bd94fd/962-leek-road-history)',
+    'user-agent':
+      '962-leek-road-history-link-checker/1.0 (+https://github.com/bd94fd/962-leek-road-history)',
     accept: 'text/html,application/xhtml+xml,*/*;q=0.8',
   };
 
@@ -776,7 +779,12 @@ async function runCli() {
     if (i > 0) {
       await sleep(TNA_RATE_LIMIT_DELAY_MS);
     }
-    const result = await probeTnaDiscoveryUrl(item, recordId, sourceArchiveRefsByUrl, circuitBreaker);
+    const result = await probeTnaDiscoveryUrl(
+      item,
+      recordId,
+      sourceArchiveRefsByUrl,
+      circuitBreaker
+    );
     if (result.ok) {
       passed.push({ ...item, status: result.status });
     } else {

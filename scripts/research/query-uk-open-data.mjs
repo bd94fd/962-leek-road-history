@@ -14,15 +14,15 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { canonicalizeUrl } from '../lib/canonical-url.mjs';
 import {
-  FIRECRAWL_MAX_CONCURRENCY,
   defaultFirecrawlPool,
+  FIRECRAWL_MAX_CONCURRENCY,
   fetchWithGuard,
   mapWithFirecrawlConcurrency,
 } from '../lib/firecrawl-guard.mjs';
 import {
+  createHttpCache,
   DEFAULT_CACHE_TTL_SECONDS,
   DEFAULT_HTTP_CACHE_DIR,
-  createHttpCache,
 } from '../lib/http-cache.mjs';
 import { filterResearchRecords } from '../lib/ingestion-gate.mjs';
 
@@ -160,7 +160,11 @@ export async function queryTnaDiscovery({
   circuitBreaker = null,
   fetchImpl,
 } = {}) {
-  const cache = createHttpCache({ cacheDir, defaultTtlSeconds: cacheTtlSeconds, ...(now ? { now } : {}) });
+  const cache = createHttpCache({
+    cacheDir,
+    defaultTtlSeconds: cacheTtlSeconds,
+    ...(now ? { now } : {}),
+  });
   const uniqueQueries = Array.from(new Set(queries.map((q) => String(q).trim()).filter(Boolean)));
 
   const outcomes = await mapWithFirecrawlConcurrency(
@@ -219,7 +223,11 @@ export async function queryPlanningData({
   circuitBreaker = null,
   fetchImpl,
 } = {}) {
-  const cache = createHttpCache({ cacheDir, defaultTtlSeconds: cacheTtlSeconds, ...(now ? { now } : {}) });
+  const cache = createHttpCache({
+    cacheDir,
+    defaultTtlSeconds: cacheTtlSeconds,
+    ...(now ? { now } : {}),
+  });
   const pointWkt = `POINT(${CORRIDOR_LON} ${CORRIDOR_LAT})`;
   const uniqueDatasets = Array.from(new Set(datasets.map((d) => String(d).trim()).filter(Boolean)));
 
@@ -280,7 +288,11 @@ export async function queryLondonGazette({
   circuitBreaker = null,
   fetchImpl,
 } = {}) {
-  const cache = createHttpCache({ cacheDir, defaultTtlSeconds: cacheTtlSeconds, ...(now ? { now } : {}) });
+  const cache = createHttpCache({
+    cacheDir,
+    defaultTtlSeconds: cacheTtlSeconds,
+    ...(now ? { now } : {}),
+  });
   const uniqueQueries = Array.from(new Set(queries.map((q) => String(q).trim()).filter(Boolean)));
 
   const outcomes = await mapWithFirecrawlConcurrency(
@@ -294,11 +306,7 @@ export async function queryLondonGazette({
           { 'user-agent': USER_AGENT, accept: 'application/json' },
           { cache, noCache, cacheTtlSeconds, circuitBreaker, sleep, fetchImpl }
         );
-        const entries = Array.isArray(data?.entry)
-          ? data.entry
-          : data?.entry
-            ? [data.entry]
-            : [];
+        const entries = Array.isArray(data?.entry) ? data.entry : data?.entry ? [data.entry] : [];
         return {
           ok: true,
           notices: entries.map((entry) => ({
@@ -420,15 +428,23 @@ async function main() {
   }
 
   console.log(`UK Gov & Public Open Data Corridor Report (${payload.queriedAt})`);
-  console.log(`  - TNA Discovery API: ${tna.records.length} record(s) (${tna.rejected.length} rejected, ${tna.errors.length} error(s))`);
-  console.log(`  - Planning Data API: ${planning.entities.length} entity(ies) (${planning.errors.length} error(s))`);
-  console.log(`  - London Gazette:    ${gazette.notices.length} notice(s) (${gazette.rejected.length} rejected, ${gazette.errors.length} error(s))`);
+  console.log(
+    `  - TNA Discovery API: ${tna.records.length} record(s) (${tna.rejected.length} rejected, ${tna.errors.length} error(s))`
+  );
+  console.log(
+    `  - Planning Data API: ${planning.entities.length} entity(ies) (${planning.errors.length} error(s))`
+  );
+  console.log(
+    `  - London Gazette:    ${gazette.notices.length} notice(s) (${gazette.rejected.length} rejected, ${gazette.errors.length} error(s))`
+  );
   console.log(`  - GOV.UK EPC API:    ${epc.status}${epc.note ? ` (${epc.note})` : ''}`);
 
   if (tna.records.length > 0) {
     console.log('\nSample TNA Discovery hits:');
     for (const r of tna.records.slice(0, 5)) {
-      console.log(`  * [${r.reference ?? r.id}] ${r.title} (${r.coveringDates ?? 'n.d.'}) — ${r.url ?? ''}`);
+      console.log(
+        `  * [${r.reference ?? r.id}] ${r.title} (${r.coveringDates ?? 'n.d.'}) — ${r.url ?? ''}`
+      );
     }
   }
   if (gazette.notices.length > 0) {

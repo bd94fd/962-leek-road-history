@@ -60,12 +60,9 @@ export function ResponsivePicture({
   return (
     <picture className={pictureClassName}>
       {srcSet && (
-        <source
-          type="image/webp"
-          srcSet={srcSet}
-          sizes={mode === 'full' ? undefined : sizes}
-        />
+        <source type="image/webp" srcSet={srcSet} sizes={mode === 'full' ? undefined : sizes} />
       )}
+      {/* biome-ignore lint/a11y/useKeyWithClickEvents: keyboard zoom is provided by the companion toolbar button when onClick is passed */}
       <img
         src={`/images/${file}`}
         alt={alt}

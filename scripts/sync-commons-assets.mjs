@@ -20,6 +20,11 @@ const MAX_EDGE_PX = 4096;
 const REQUEST_TIMEOUT_MS = 30_000;
 export const MEDIAWIKI_MAX_TITLES_PER_QUERY = 50;
 export const DEFAULT_DOWNLOAD_CONCURRENCY = 4;
+export const ALLOWED_API_HOSTS = new Set(['commons.wikimedia.org']);
+export const ALLOWED_IMAGE_HOSTS = new Set(['upload.wikimedia.org']);
+export const MAX_REDIRECTS = 3;
+export const MAX_DOWNLOAD_BYTES = 100 * 1024 * 1024;
+export const MAX_INPUT_PIXELS = 268_402_689;
 
 const APPROVED_LICENSE_PATTERNS = [
   /^public domain$/i,
@@ -93,7 +98,8 @@ export function normalizeLicenseUrl(rawUrl, fallbackUrl) {
     const host = parsed.hostname.toLowerCase();
     let pathname = parsed.pathname;
     if (
-      (host === 'creativecommons.org' && /^\/licenses\/by-sa\/(?:2\.0|3\.0|4\.0)$/i.test(pathname)) ||
+      (host === 'creativecommons.org' &&
+        /^\/licenses\/by-sa\/(?:2\.0|3\.0|4\.0)$/i.test(pathname)) ||
       (host === 'www.nationalarchives.gov.uk' &&
         /^\/doc\/open-government-licence\/version\/(?:1|3)$/i.test(pathname)) ||
       (host === 'www.flickr.com' && /^\/commons\/usage$/i.test(pathname))
@@ -175,28 +181,148 @@ export function chunkArray(items, chunkSize) {
   return chunks;
 }
 
-async function fetchWithRetry(url, attempts = 3, fetchImpl = fetch) {
+class UrlValidationError extends Error {
+  constructor(message) {
+    super(message);
+    this.name = 'UrlValidationError';
+  }
+}
+
+export function validateWikimediaUrl(rawUrl, allowedHosts) {
+  let parsed;
+  try {
+    parsed = new URL(String(rawUrl));
+  } catch {
+    throw new UrlValidationError(`Invalid URL "${rawUrl}"`);
+  }
+  if (parsed.protocol !== 'https:') {
+    throw new UrlValidationError(
+      `Disallowed URL scheme "${parsed.protocol}" for "${parsed.toString()}": only https: is permitted`
+    );
+  }
+  if (parsed.username || parsed.password) {
+    throw new UrlValidationError(
+      `Disallowed credentials in URL "${parsed.origin}${parsed.pathname}"`
+    );
+  }
+  const hostname = parsed.hostname.toLowerCase();
+  if (!allowedHosts.has(hostname)) {
+    throw new UrlValidationError(
+      `Disallowed host "${hostname}": expected one of [${[...allowedHosts].join(', ')}]`
+    );
+  }
+  return parsed.toString();
+}
+
+const REDIRECT_STATUSES = new Set([301, 302, 303, 307, 308]);
+
+export async function fetchWithRetry(
+  url,
+  attempts = 3,
+  fetchImpl = fetch,
+  { allowedHosts = ALLOWED_API_HOSTS, maxRedirects = MAX_REDIRECTS } = {}
+) {
+  const validatedInitialUrl = validateWikimediaUrl(url, allowedHosts);
   let lastErr = null;
+
   for (let attempt = 1; attempt <= attempts; attempt += 1) {
     try {
-      const res = await fetchImpl(url, {
-        headers: { 'User-Agent': USER_AGENT },
-        redirect: 'follow',
-        signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
-      });
+      let currentUrl = validatedInitialUrl;
+      let res = null;
+
+      for (let redirectCount = 0; redirectCount <= maxRedirects; redirectCount += 1) {
+        res = await fetchImpl(currentUrl, {
+          headers: { 'User-Agent': USER_AGENT },
+          redirect: 'manual',
+          signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
+        });
+
+        if (!REDIRECT_STATUSES.has(res.status)) {
+          break;
+        }
+
+        const location = res.headers?.get?.('location');
+        if (!location) {
+          throw new UrlValidationError(
+            `Redirect HTTP ${res.status} for ${currentUrl} without Location header`
+          );
+        }
+        if (redirectCount === maxRedirects) {
+          throw new UrlValidationError(
+            `Exceeded maximum redirects (${maxRedirects}) starting from ${validatedInitialUrl}`
+          );
+        }
+        const resolvedNext = new URL(location, currentUrl).toString();
+        currentUrl = validateWikimediaUrl(resolvedNext, allowedHosts);
+      }
+
       if (res.ok) return res;
       if (![429, 502, 503, 504].includes(res.status) || attempt === attempts) {
-        throw new Error(`HTTP ${res.status} for ${url}`);
+        throw new Error(`HTTP ${res.status} for ${currentUrl}`);
       }
       const retryAfter = Number(res.headers.get('retry-after')) || attempt * 2;
       await sleep(retryAfter * 1000);
     } catch (err) {
+      if (err instanceof UrlValidationError) {
+        throw err;
+      }
       lastErr = err;
       if (attempt === attempts) throw err;
       await sleep(attempt * 1500);
     }
   }
   throw lastErr;
+}
+
+export async function readBoundedResponseBuffer(res, maxBytes = MAX_DOWNLOAD_BYTES) {
+  const contentLengthHeader = res.headers?.get?.('content-length');
+  if (
+    contentLengthHeader !== null &&
+    contentLengthHeader !== undefined &&
+    contentLengthHeader !== ''
+  ) {
+    const declaredBytes = Number(contentLengthHeader);
+    if (Number.isFinite(declaredBytes) && declaredBytes > maxBytes) {
+      if (res.body && typeof res.body.cancel === 'function') {
+        await res.body.cancel().catch(() => {});
+      }
+      throw new Error(
+        `Response Content-Length (${declaredBytes} bytes) exceeds maximum allowed (${maxBytes} bytes)`
+      );
+    }
+  }
+
+  if (res.body && typeof res.body.getReader === 'function') {
+    const reader = res.body.getReader();
+    const chunks = [];
+    let totalBytes = 0;
+    try {
+      while (true) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        const chunk = Buffer.from(value);
+        totalBytes += chunk.byteLength;
+        if (totalBytes > maxBytes) {
+          await reader.cancel().catch(() => {});
+          throw new Error(
+            `Downloaded payload (${totalBytes} bytes) exceeds maximum allowed (${maxBytes} bytes)`
+          );
+        }
+        chunks.push(chunk);
+      }
+    } finally {
+      reader.releaseLock();
+    }
+    return Buffer.concat(chunks, totalBytes);
+  }
+
+  const rawBuffer = Buffer.from(await res.arrayBuffer());
+  if (rawBuffer.byteLength > maxBytes) {
+    throw new Error(
+      `Downloaded payload (${rawBuffer.byteLength} bytes) exceeds maximum allowed (${maxBytes} bytes)`
+    );
+  }
+  return rawBuffer;
 }
 
 /**
@@ -229,7 +355,7 @@ export async function queryCommonsImageInfoBatch(titles, options = {}) {
       formatversion: '2',
     });
     const apiUrl = `${apiBaseUrl}?${params.toString()}`;
-    const res = await fetchWithRetry(apiUrl, 3, fetchImpl);
+    const res = await fetchWithRetry(apiUrl, 3, fetchImpl, { allowedHosts: ALLOWED_API_HOSTS });
     const json = await res.json();
 
     const normalizedMap = new Map();
@@ -280,12 +406,25 @@ export async function queryCommonsImageInfoBatch(titles, options = {}) {
   return infoByRequestedTitle;
 }
 
-async function downloadAndNormalizeImage(imageUrl, outputPath, fetchImpl = fetch) {
-  const res = await fetchWithRetry(imageUrl, 3, fetchImpl);
-  const rawBuffer = Buffer.from(await res.arrayBuffer());
-  const metadata = await sharp(rawBuffer, { limitInputPixels: false }).metadata();
+export async function downloadAndNormalizeImage(
+  imageUrl,
+  outputPath,
+  fetchImpl = fetch,
+  { maxBytes = MAX_DOWNLOAD_BYTES, limitInputPixels = MAX_INPUT_PIXELS } = {}
+) {
+  if (!Number.isInteger(limitInputPixels) || limitInputPixels <= 0) {
+    throw new RangeError('limitInputPixels must be a positive integer');
+  }
+  const res = await fetchWithRetry(imageUrl, 3, fetchImpl, { allowedHosts: ALLOWED_IMAGE_HOSTS });
+  const rawBuffer = await readBoundedResponseBuffer(res, maxBytes);
+  const metadata = await sharp(rawBuffer, { limitInputPixels }).metadata();
   if (!metadata.width || !metadata.height) {
     throw new Error(`Unable to read image dimensions for ${imageUrl}`);
+  }
+  if (metadata.width * metadata.height > limitInputPixels) {
+    throw new Error(
+      `Image dimensions ${metadata.width}x${metadata.height} exceed pixel limit (${limitInputPixels})`
+    );
   }
 
   const longestEdge = Math.max(metadata.width, metadata.height);
@@ -297,7 +436,7 @@ async function downloadAndNormalizeImage(imageUrl, outputPath, fetchImpl = fetch
   let finalHeight = metadata.height;
 
   if (needsResize || needsConvert) {
-    let pipeline = sharp(rawBuffer, { limitInputPixels: false }).rotate();
+    let pipeline = sharp(rawBuffer, { limitInputPixels }).rotate();
     if (needsResize) {
       pipeline = pipeline.resize({
         width: MAX_EDGE_PX,
@@ -307,7 +446,7 @@ async function downloadAndNormalizeImage(imageUrl, outputPath, fetchImpl = fetch
       });
     }
     outBuffer = await pipeline.jpeg({ quality: 88, mozjpeg: true }).toBuffer();
-    const outMeta = await sharp(outBuffer).metadata();
+    const outMeta = await sharp(outBuffer, { limitInputPixels }).metadata();
     finalWidth = outMeta.width ?? finalWidth;
     finalHeight = outMeta.height ?? finalHeight;
   }
@@ -394,24 +533,20 @@ export async function syncCommonsAssets(options = {}) {
 
   // 3. Download and normalize images with bounded concurrency while preserving catalog order
   let completedCount = 0;
-  const downloadedItems = await mapWithConcurrency(
-    preparedItems,
-    concurrency,
-    async (prepared) => {
-      const outputPath = path.join(publicImagesDir, prepared.item.file);
-      const dl = await downloadAndNormalizeImage(prepared.imageUrl, outputPath, fetchImpl);
-      completedCount += 1;
-      if (!silent) {
-        const resizeNote = dl.resized
-          ? ` (downscaled ${dl.originalWidth}x${dl.originalHeight} -> ${dl.finalWidth}x${dl.finalHeight})`
-          : ` (${dl.finalWidth}x${dl.finalHeight})`;
-        console.log(
-          `[${completedCount}/${catalog.length}] ${prepared.item.file}${resizeNote} · ${(dl.bytes / 1024).toFixed(0)} KiB · ${prepared.apiLicense}`
-        );
-      }
-      return prepared.manifestEntry;
+  const downloadedItems = await mapWithConcurrency(preparedItems, concurrency, async (prepared) => {
+    const outputPath = path.join(publicImagesDir, prepared.item.file);
+    const dl = await downloadAndNormalizeImage(prepared.imageUrl, outputPath, fetchImpl);
+    completedCount += 1;
+    if (!silent) {
+      const resizeNote = dl.resized
+        ? ` (downscaled ${dl.originalWidth}x${dl.originalHeight} -> ${dl.finalWidth}x${dl.finalHeight})`
+        : ` (${dl.finalWidth}x${dl.finalHeight})`;
+      console.log(
+        `[${completedCount}/${catalog.length}] ${prepared.item.file}${resizeNote} · ${(dl.bytes / 1024).toFixed(0)} KiB · ${prepared.apiLicense}`
+      );
     }
-  );
+    return prepared.manifestEntry;
+  });
 
   // 4. Merge completed entries into imageManifest.json in original catalog order
   const manifestIndexByFile = new Map(manifest.map((entry, idx) => [entry.file, idx]));

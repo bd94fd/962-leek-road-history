@@ -36,7 +36,8 @@ export const TERRACE_SALES: TerraceSale[] = [
     epcValidUntil: '5 Dec 2027',
     earliest: 'Jun 2000 (£29,000)',
     latest: 'Jun 2000 (£29,000)',
-    notes: 'Bay 1 corner florist shop (with 938a flat, 64 m² E) abutting 940; CEPC 9020-4945-0303-6430-5060',
+    notes:
+      'Bay 1 corner florist shop (with 938a flat, 64 m² E) abutting 940; CEPC 9020-4945-0303-6430-5060',
     sourceIds: ['hmlr_price_paid', 'epc_938'],
   },
   {
@@ -80,7 +81,8 @@ export const TERRACE_SALES: TerraceSale[] = [
     epcValidUntil: '24 Aug 2036',
     earliest: 'Mar 2001 (£10,000)',
     latest: 'Oct 2017 (£68,000)',
-    notes: 'Peaked at £85,000 in Apr 2007; EPC 0982-0245-9736-5303-5600 (assessed 17 Aug 2026, valid until 24 Aug 2036)',
+    notes:
+      'Peaked at £85,000 in Apr 2007; EPC 0982-0245-9736-5303-5600 (assessed 17 Aug 2026, valid until 24 Aug 2036)',
     sourceIds: ['hmlr_price_paid', 'epc_954'],
   },
   {
@@ -91,7 +93,8 @@ export const TERRACE_SALES: TerraceSale[] = [
     epcValidUntil: '29 Oct 2034',
     earliest: 'Jun 2013 (£61,000)',
     latest: 'Jun 2013 (£61,000)',
-    notes: 'Auction 19 Jan 2027 (guide £29k); main cellar room 4.50 × 3.46 m (15.57 m²) + original brick outbuilding',
+    notes:
+      'Auction 19 Jan 2027 (guide £29k); main cellar room 4.50 × 3.46 m (15.57 m²) + original brick outbuilding',
     sourceIds: ['hmlr_price_paid', 'epc_956', 'property_956_listing'],
   },
   {
@@ -112,7 +115,8 @@ export const TERRACE_SALES: TerraceSale[] = [
     epcValidUntil: '5 Jun 2027',
     earliest: '26 Oct 1998 (£13,500)',
     latest: '15 Jan 2007 (£65,000)',
-    notes: 'Target property — 13th bay from River Trent bridge (12th north of 940; 4 sales; EPC 0857-2826-7964-9103-2761)',
+    notes:
+      'Target property — 13th bay from River Trent bridge (12th north of 940; 4 sales; EPC 0857-2826-7964-9103-2761)',
     isTarget: true,
     sourceIds: ['hmlr_price_paid', 'epc_962'],
   },
@@ -124,7 +128,8 @@ export const TERRACE_SALES: TerraceSale[] = [
     epcValidUntil: '21 Feb 2030',
     earliest: 'Jun 2000 (£19,000)',
     latest: 'Mar 2023 (£69,000)',
-    notes: 'EPC 0255-2852-6020-2620-9531; Bond Wolfe auction Dec 2022; 2.73 m ceilings; Council Tax Band A',
+    notes:
+      'EPC 0255-2852-6020-2620-9531; Bond Wolfe auction Dec 2022; 2.73 m ceilings; Council Tax Band A',
     sourceIds: ['hmlr_price_paid', 'epc_964', 'property_964_listing'],
   },
   {
@@ -278,7 +283,8 @@ export const TERRACE_SALES: TerraceSale[] = [
     epcValidUntil: '7 May 2022',
     earliest: 'Apr 1995 (£33,000)',
     latest: 'Aug 2020 (£71,000)',
-    notes: 'Earliest logged sale in the northern block (1995); EPC 2478-7067-6214-9172-8980 expired 7 May 2022',
+    notes:
+      'Earliest logged sale in the northern block (1995); EPC 2478-7067-6214-9172-8980 expired 7 May 2022',
     sourceIds: ['hmlr_price_paid', 'epc_994'],
   },
   {
@@ -289,7 +295,8 @@ export const TERRACE_SALES: TerraceSale[] = [
     epcValidUntil: '18 Mar 2024',
     earliest: '24 Jun 2005 (£69,500)',
     latest: '19 Jun 2015 (£59,000)',
-    notes: '2 HMLR sales logged (19 Jun 2015 Cat B); EPC 9698-1019-7287-2404-7924 expired 18 Mar 2024',
+    notes:
+      '2 HMLR sales logged (19 Jun 2015 Cat B); EPC 9698-1019-7287-2404-7924 expired 18 Mar 2024',
     sourceIds: ['hmlr_price_paid', 'epc_996'],
   },
   {
@@ -321,7 +328,8 @@ export const TERRACE_SALES: TerraceSale[] = [
     epcValidUntil: '22 Dec 2035',
     earliest: 'Dec 2009 (£64,000)',
     latest: 'Dec 2009 (£64,000)',
-    notes: 'North end-terrace; EPC 6735-5622-1509-0962-7222 (22 Dec 2025, 81 m²; expired 2013 EPC was 75 m²); no cellar; Sold STC 2026 (Debra Timmis)',
+    notes:
+      'North end-terrace; EPC 6735-5622-1509-0962-7222 (22 Dec 2025, 81 m²; expired 2013 EPC was 75 m²); no cellar; Sold STC 2026 (Debra Timmis)',
     sourceIds: ['hmlr_price_paid', 'epc_1018', 'property_1018_listing'],
   },
 ];

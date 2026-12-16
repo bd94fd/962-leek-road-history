@@ -1,4 +1,3 @@
-import { useMemo, useState } from 'react';
 import {
   ArrowRight,
   BookOpen,
@@ -9,11 +8,12 @@ import {
   Map as MapIcon,
   X,
 } from 'lucide-react';
+import { useMemo, useState } from 'react';
 import { GALLERY_ITEMS } from '../data/galleryData';
 import {
   ENRICHED_LOCAL_STORIES,
-  WALKING_ADVENTURES,
   type EnrichedLocalStory,
+  WALKING_ADVENTURES,
   type WalkingAdventureId,
 } from '../data/localStories';
 import { HERO_GALLERY_ITEM, VIDEOS } from '../data/overviewData';
@@ -42,10 +42,7 @@ const PROXIMITY_FILTERS: { id: ProximityFilter; label: string }[] = [
   { id: 'adventure', label: '10+ min' },
 ];
 
-export default function ExploreTab({
-  onSelectTab,
-  onOpenStory,
-}: ExploreTabProps) {
+export default function ExploreTab({ onSelectTab, onOpenStory }: ExploreTabProps) {
   const [selectedAdventure, setSelectedAdventure] = useState<WalkingAdventureId | null>(null);
   const [proximityFilter, setProximityFilter] = useState<ProximityFilter>('all');
   const [showAllFilms, setShowAllFilms] = useState(false);
@@ -70,7 +67,7 @@ export default function ExploreTab({
   }, [selectedAdventure, proximityFilter]);
 
   const activeAdventureObj = selectedAdventure
-    ? WALKING_ADVENTURES.find((a) => a.id === selectedAdventure) ?? null
+    ? (WALKING_ADVENTURES.find((a) => a.id === selectedAdventure) ?? null)
     : null;
 
   const visibleFilms = showAllFilms ? VIDEOS : VIDEOS.slice(0, 4);
@@ -119,8 +116,9 @@ export default function ExploreTab({
             </h2>
 
             <p className="text-sm sm:text-base text-[#EAE4DA] leading-relaxed max-w-xl">
-              Steam trains behind the gardens, a canal bridge that lifts into the air, medieval monks,
-              glowing steel furnaces, and wartime secrets—all real stories within walking distance.
+              Steam trains behind the gardens, a canal bridge that lifts into the air, medieval
+              monks, glowing steel furnaces, and wartime secrets—all real stories within walking
+              distance.
             </p>
 
             <div className="flex flex-col sm:flex-row gap-2.5 pt-1">
@@ -220,9 +218,7 @@ export default function ExploreTab({
                       <Compass className="w-3 h-3" aria-hidden="true" />
                       <span>{adventure.durationLabel}</span>
                     </span>
-                    <span className="text-[11px] font-semibold text-white/90">
-                      {count} stories
-                    </span>
+                    <span className="text-[11px] font-semibold text-white/90">{count} stories</span>
                   </div>
                   <h3 className="text-lg font-bold text-white leading-snug">{adventure.title}</h3>
                   <p className="text-xs text-white/85 leading-relaxed">{adventure.subtitle}</p>
@@ -250,6 +246,7 @@ export default function ExploreTab({
             </p>
           </div>
 
+          {/* biome-ignore lint/a11y/useSemanticElements: flex button toggle group uses ARIA group instead of fieldset */}
           <div
             className="flex flex-nowrap overflow-x-auto no-scrollbar sm:flex-wrap gap-1.5 pb-0.5 shrink-0"
             role="group"
@@ -369,7 +366,10 @@ export default function ExploreTab({
               <Film className="w-5 h-5" aria-hidden="true" />
             </span>
             <div>
-              <h2 id="explore-films-heading" className="text-xl font-bold text-[#1E1C1A] leading-tight">
+              <h2
+                id="explore-films-heading"
+                className="text-xl font-bold text-[#1E1C1A] leading-tight"
+              >
                 Watch Local &amp; Archive Films
               </h2>
               <p className="text-xs text-[#57524C]">
@@ -393,7 +393,10 @@ export default function ExploreTab({
                   className="text-sm font-semibold text-[#1E1C1A] hover:text-[#9E3B2E] inline-flex items-start gap-1.5 leading-snug"
                 >
                   <span>{video.title}</span>
-                  <ExternalLink className="w-3.5 h-3.5 shrink-0 mt-0.5 text-[#9E3B2E]" aria-hidden="true" />
+                  <ExternalLink
+                    className="w-3.5 h-3.5 shrink-0 mt-0.5 text-[#9E3B2E]"
+                    aria-hidden="true"
+                  />
                   <span className="sr-only"> (opens in new tab)</span>
                 </a>
                 <p className="text-xs font-medium text-[#9E3B2E]">{video.channel}</p>
@@ -412,9 +415,7 @@ export default function ExploreTab({
               onClick={() => setShowAllFilms((prev) => !prev)}
               className="inline-flex items-center gap-1.5 px-4 py-2.5 min-h-[44px] rounded-full bg-[#FAF8F4] text-[#1E1C1A] border border-control-border hover:bg-[#EFEAE0] text-xs font-semibold cursor-pointer"
             >
-              <span>
-                {showAllFilms ? 'Show fewer films' : `Show all ${VIDEOS.length} films`}
-              </span>
+              <span>{showAllFilms ? 'Show fewer films' : `Show all ${VIDEOS.length} films`}</span>
             </button>
           </div>
         )}

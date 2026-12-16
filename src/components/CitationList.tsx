@@ -1,5 +1,11 @@
-import { createContext, useContext, useId, useState, type KeyboardEvent as ReactKeyboardEvent } from 'react';
 import { ChevronDown, ChevronUp, ExternalLink, Info } from 'lucide-react';
+import {
+  createContext,
+  type KeyboardEvent as ReactKeyboardEvent,
+  useContext,
+  useId,
+  useState,
+} from 'react';
 import { OVERVIEW_SOURCES } from '../data/overviewSources';
 import type { SourceId, SourceRecord, SourceTier } from '../data/sources';
 
@@ -55,13 +61,12 @@ export function CitationList({
   );
 
   return (
+    // biome-ignore lint/a11y/noStaticElementInteractions: listens for Escape bubbled from interactive disclosure buttons inside
     <span
       onKeyDown={handleKeyDown}
       className={`inline-flex flex-col gap-1.5 max-w-full text-xs ${
         shouldTruncate ? 'w-full' : ''
-      } ${
-        compact ? 'leading-snug' : 'leading-normal'
-      } font-mono-ref text-[#57524C]`}
+      } ${compact ? 'leading-snug' : 'leading-normal'} font-mono-ref text-[#57524C]`}
     >
       <span
         className={

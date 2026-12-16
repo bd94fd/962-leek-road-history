@@ -2,9 +2,9 @@ import { describe, expect, it } from 'vitest';
 import { GALLERY_ITEMS } from './galleryData';
 import {
   ENRICHED_LOCAL_STORIES,
+  getStoryForLandmark,
   LOCAL_STORIES,
   WALKING_ADVENTURES,
-  getStoryForLandmark,
 } from './localStories';
 import { MAP_LANDMARKS } from './mapData';
 import { SOURCES } from './sources';
@@ -32,9 +32,10 @@ describe('localStories verified archive dataset', () => {
       expect(adventureIds.has(story.adventureId)).toBe(true);
       expect(landmarkById.has(story.landmarkId)).toBe(true);
       // Exclude house-specific/terrace-bay pins from default local history story feed
-      const landmark = landmarkById.get(story.landmarkId)!;
-      expect(landmark.isTarget).not.toBe(true);
-      expect(landmark.category).not.toBe('Terrace & Architecture');
+      const landmark = landmarkById.get(story.landmarkId);
+      expect(landmark).toBeDefined();
+      expect(landmark?.isTarget).not.toBe(true);
+      expect(landmark?.category).not.toBe('Terrace & Architecture');
 
       expect(galleryFiles.has(story.heroImageFile)).toBe(true);
       for (const extra of story.galleryImageFiles ?? []) {

@@ -182,7 +182,12 @@ export const TIMELINE: TimelineEvent[] = [
     title: 'Earliest Hanley Attestation & Two Confirmed WWI Fallen',
     detail:
       'W. Callear (16, Trent-terr., Hanley) appears in John Bull on 19 Jul 1913 — the earliest exact-date Hanley postal attestation, lowering the attested floor to No. 16 — followed by Sam Brereton (No. 41, 7 Nov 1914). Pte Francis James Leese (No. 24) was killed in action 21 Mar 1918 (Arras Memorial) and Pte Frank Proctor (No. 77, NSR apprentice fitter) died 15 Aug 1918 aged 18 (Londonderry City Cemetery).',
-    sourceIds: ['ia_john_bull_1913', 'ia_john_bull_1914', 'cwgc_leese', 'fallen_railwaymen_proctor'],
+    sourceIds: [
+      'ia_john_bull_1913',
+      'ia_john_bull_1914',
+      'cwgc_leese',
+      'fallen_railwaymen_proctor',
+    ],
   },
   {
     year: '1917–1920',
@@ -284,7 +289,11 @@ export const TIMELINE: TimelineEvent[] = [
     title: 'Renumbering into Leek Road (938–1018)',
     detail:
       'Stoke-on-Trent’s city-wide street renaming programme absorbed Trent Terrace, Abbey Terrace and Abbey Road into Leek Road and renumbered all houses. Journal of the British Interplanetary Society (Nov 1953, p. 68) already lists member #2157 George Ronald Bourne at "1039, Leek Road, Bucknall, Stoke-on-Trent, Staffs.", establishing a dated November 1953 terminus ante quem for the 1000s Leek Road numbering immediately north of Trent Terrace.',
-    sourceIds: ['thepotteries_renaming', 'stoke_archives_renumbering', 'ia_jbis_1953_1039_leek_road'],
+    sourceIds: [
+      'thepotteries_renaming',
+      'stoke_archives_renumbering',
+      'ia_jbis_1953_1039_leek_road',
+    ],
   },
   {
     year: '1956–1964',
@@ -292,7 +301,12 @@ export const TIMELINE: TimelineEvent[] = [
     title: 'Bucknall Park Opens, Station Closes & Bert Bentley Survey',
     detail:
       'Bucknall Park opened 1956 (17 acres). Regular Leek passenger trains ended 7 May 1956; Bucknall & Northwood Station closed completely 4 June 1962 (limestone freight ran until 1988). Bert Bentley photographed Trent Terrace front and rear in 1963–64.',
-    sourceIds: ['pasttrack_38889_38886', 'pasttrack_35675', 'pasttrack_38374', 'commons_brooksbank_1962'],
+    sourceIds: [
+      'pasttrack_38889_38886',
+      'pasttrack_35675',
+      'pasttrack_38374',
+      'commons_brooksbank_1962',
+    ],
   },
   {
     year: '1998–2026',

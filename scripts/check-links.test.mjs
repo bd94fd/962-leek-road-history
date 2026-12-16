@@ -70,10 +70,7 @@ describe('check-links markdown & allowlist helpers', () => {
   });
 
   it('flags unused allowlist domains while matching exact domains and subdomains', () => {
-    const externalLinks = [
-      { hostname: 'www.geograph.org.uk' },
-      { hostname: 'thegazette.co.uk' },
-    ];
+    const externalLinks = [{ hostname: 'www.geograph.org.uk' }, { hostname: 'thegazette.co.uk' }];
     const allowlist = [
       { domain: 'geograph.org.uk', reason: 'Used via subdomain' },
       { domain: 'thegazette.co.uk', reason: 'Used via exact host' },

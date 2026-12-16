@@ -1,10 +1,14 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 import App from './App';
-import { LightboxModal, selectNeighborPreloadUrl, shouldSkipNeighborPreload } from './components/LightboxModal';
+import {
+  LightboxModal,
+  selectNeighborPreloadUrl,
+  shouldSkipNeighborPreload,
+} from './components/LightboxModal';
 import { buildWebpSrcSet } from './components/ResponsivePicture';
 import { deriveKeyFacts, deriveResidentSummary } from './data/deriveHistory';
 import {
@@ -13,8 +17,8 @@ import {
   GALLERY_ITEMS,
   HERO_GALLERY_ITEM,
   KEY_FACTS,
-  RESIDENTS,
   RESIDENT_SUMMARY,
+  RESIDENTS,
   TIMELINE,
   VIDEOS,
 } from './data/historyData';
@@ -22,7 +26,15 @@ import { MAP_LANDMARKS } from './data/mapData';
 import { OVERVIEW_EVIDENCE_STUBS } from './data/overviewEvidence';
 import { OVERVIEW_SOURCES } from './data/overviewSources';
 import { SOURCES, type SourceId } from './data/sources';
-import type { GalleryItem, ImageVariant } from './data/types';
+import type { ImageVariant } from './data/types';
+
+function must<T>(value: T | null | undefined, label = 'value'): T {
+  if (value === null || value === undefined) {
+    throw new Error(`Expected ${label} to be defined`);
+  }
+  return value;
+}
+
 import { searchArchive } from './utils/archiveSearch';
 import { buildHashState, parseHashState } from './utils/hashState';
 import { prefersReducedMotion } from './utils/motion';
@@ -47,7 +59,9 @@ describe('962 Leek Road House History Archive — Bundle 4 & regression tests', 
     expect(main.getAttribute('id')).toBe('main-content');
     expect(screen.getByRole('contentinfo')).toBeTruthy();
 
-    expect(screen.getByRole('heading', { level: 1, name: /Bucknall & the Caldon Canal/i })).toBeTruthy();
+    expect(
+      screen.getByRole('heading', { level: 1, name: /Bucknall & the Caldon Canal/i })
+    ).toBeTruthy();
     expect(screen.getByRole('heading', { level: 2, name: 'Executive Headline' })).toBeTruthy();
     expect(screen.getAllByText(/Nos\. 16–81/i).length).toBeGreaterThan(0);
 
@@ -90,9 +104,7 @@ describe('962 Leek Road House History Archive — Bundle 4 & regression tests', 
       'https://www.planning.data.gov.uk/entity/1715889'
     );
 
-    expect(
-      screen.getByRole('heading', { level: 2, name: 'Archival & Local Films' })
-    ).toBeTruthy();
+    expect(screen.getByRole('heading', { level: 2, name: 'Archival & Local Films' })).toBeTruthy();
     for (const video of VIDEOS) {
       const link = screen.getByRole('link', {
         name: new RegExp(video.title.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i'),
@@ -113,11 +125,17 @@ describe('962 Leek Road House History Archive — Bundle 4 & regression tests', 
 
     const heroPicture = heroImage.closest('picture');
     expect(heroPicture).toBeTruthy();
-    const webpSource = heroPicture!.querySelector('source[type="image/webp"]');
+    const webpSource = must(heroPicture, 'heroPicture').querySelector('source[type="image/webp"]');
     expect(webpSource).toBeTruthy();
-    expect(webpSource!.getAttribute('srcset')).toContain('/images/optimized/facade_966_964_962_leek_road.480w.');
-    expect(webpSource!.getAttribute('srcset')).toContain('/images/optimized/facade_966_964_962_leek_road.800w.');
-    expect(webpSource!.getAttribute('sizes')).toBe('(min-width: 1024px) 672px, 100vw');
+    expect(must(webpSource, 'webpSource').getAttribute('srcset')).toContain(
+      '/images/optimized/facade_966_964_962_leek_road.480w.'
+    );
+    expect(must(webpSource, 'webpSource').getAttribute('srcset')).toContain(
+      '/images/optimized/facade_966_964_962_leek_road.800w.'
+    );
+    expect(must(webpSource, 'webpSource').getAttribute('sizes')).toBe(
+      '(min-width: 1024px) 672px, 100vw'
+    );
   });
 
   it('supports WAI-ARIA tablist keyboard navigation (ArrowRight/ArrowLeft/Home/End) across all 5 primary tabs and 5 Our House sub-tabs', async () => {
@@ -136,16 +154,25 @@ describe('962 Leek Road House History Archive — Bundle 4 & regression tests', 
     await user.keyboard('{ArrowRight}');
     expect(document.activeElement).toBe(tabs[1]);
     expect(tabs[1].getAttribute('aria-selected')).toBe('true');
-    expect(await screen.findByRole('heading', { level: 2, name: /Time Travel Map — Bucknall & Hanley/i })).toBeTruthy();
+    expect(
+      await screen.findByRole('heading', {
+        level: 2,
+        name: /Time Travel Map — Bucknall & Hanley/i,
+      })
+    ).toBeTruthy();
 
     await user.keyboard('{End}');
     expect(document.activeElement).toBe(tabs[4]);
     expect(tabs[4].getAttribute('aria-selected')).toBe('true');
-    expect(await screen.findByRole('heading', { level: 2, name: 'Executive Headline' })).toBeTruthy();
+    expect(
+      await screen.findByRole('heading', { level: 2, name: 'Executive Headline' })
+    ).toBeTruthy();
 
     await user.keyboard('{ArrowLeft}');
     expect(document.activeElement).toBe(tabs[3]);
-    expect(await screen.findByRole('heading', { level: 2, name: 'Chronological History: 1066–2026' })).toBeTruthy();
+    expect(
+      await screen.findByRole('heading', { level: 2, name: 'Chronological History: 1066–2026' })
+    ).toBeTruthy();
 
     await user.keyboard('{ArrowLeft}');
     expect(document.activeElement).toBe(tabs[2]);
@@ -159,7 +186,9 @@ describe('962 Leek Road House History Archive — Bundle 4 & regression tests', 
 
     await user.keyboard('{Home}');
     expect(document.activeElement).toBe(tabs[0]);
-    expect(screen.getByRole('heading', { level: 2, name: /Walks Through Time in Bucknall & Hanley/i })).toBeTruthy();
+    expect(
+      screen.getByRole('heading', { level: 2, name: /Walks Through Time in Bucknall & Hanley/i })
+    ).toBeTruthy();
     expect(screen.getByRole('tabpanel')).toBeTruthy();
 
     // Open Our House and switch across all 5 house sub-tabs
@@ -219,7 +248,9 @@ describe('962 Leek Road House History Archive — Bundle 4 & regression tests', 
         name: `Verified Archive Gallery (${GALLERY_ITEMS.length} Images)`,
       })
     ).toBeTruthy();
-    expect(screen.getByRole('button', { name: 'Archive Records (7)' }).getAttribute('aria-pressed')).toBe('true');
+    expect(
+      screen.getByRole('button', { name: 'Archive Records (7)' }).getAttribute('aria-pressed')
+    ).toBe('true');
     expect(await screen.findByRole('button', { name: 'Close lightbox' })).toBeTruthy();
     expect(screen.getByText('ia_1914_john_bull_41_trent_terrace.png')).toBeTruthy();
 
@@ -246,7 +277,10 @@ describe('962 Leek Road House History Archive — Bundle 4 & regression tests', 
       window.dispatchEvent(new HashChangeEvent('hashchange'));
     });
     expect(
-      await screen.findByRole('heading', { level: 2, name: /Walks Through Time in Bucknall & Hanley/i })
+      await screen.findByRole('heading', {
+        level: 2,
+        name: /Walks Through Time in Bucknall & Hanley/i,
+      })
     ).toBeTruthy();
   });
 
@@ -257,7 +291,8 @@ describe('962 Leek Road House History Archive — Bundle 4 & regression tests', 
       render(<App />);
 
       const totalGallery = GALLERY_ITEMS.length;
-      const countByCat = (cat: string) => GALLERY_ITEMS.filter((item) => item.category === cat).length;
+      const countByCat = (cat: string) =>
+        GALLERY_ITEMS.filter((item) => item.category === cat).length;
 
       // Verify all manifest items have distinct alt >= 40 chars
       expect(totalGallery).toBe(90);
@@ -271,8 +306,14 @@ describe('962 Leek Road House History Archive — Bundle 4 & regression tests', 
 
       const categoryCounts: [string, number][] = [
         [`All (${totalGallery})`, totalGallery],
-        [`Architecture & 962 (${countByCat('Architecture & 962')})`, countByCat('Architecture & 962')],
-        [`Historic Photographs (${countByCat('Historic Photographs')})`, countByCat('Historic Photographs')],
+        [
+          `Architecture & 962 (${countByCat('Architecture & 962')})`,
+          countByCat('Architecture & 962'),
+        ],
+        [
+          `Historic Photographs (${countByCat('Historic Photographs')})`,
+          countByCat('Historic Photographs'),
+        ],
         [`Maps & Aerials (${countByCat('Maps & Aerials')})`, countByCat('Maps & Aerials')],
         [`Archive Records (${countByCat('Archive Records')})`, countByCat('Archive Records')],
         [`Geology & Mining (${countByCat('Geology & Mining')})`, countByCat('Geology & Mining')],
@@ -313,7 +354,9 @@ describe('962 Leek Road House History Archive — Bundle 4 & regression tests', 
     render(<App />);
 
     const totalGallery = GALLERY_ITEMS.length;
-    const historicCount = GALLERY_ITEMS.filter((item) => item.category === 'Historic Photographs').length;
+    const historicCount = GALLERY_ITEMS.filter(
+      (item) => item.category === 'Historic Photographs'
+    ).length;
 
     await user.click(screen.getByRole('tab', { name: `Pictures (${totalGallery})` }));
     await screen.findByRole('button', { name: `All (${totalGallery})` });
@@ -322,7 +365,7 @@ describe('962 Leek Road House History Archive — Bundle 4 & regression tests', 
     expect(allFigures).toHaveLength(totalGallery);
     expect(screen.queryByTestId('gallery-load-sentinel')).toBeNull();
 
-    const gridContainer = allFigures[0].parentElement!;
+    const gridContainer = must(allFigures[0].parentElement, 'gridContainer');
     expect(gridContainer.className).toContain('grid');
     expect(gridContainer.className).toContain('lg:grid-cols-3');
     expect(gridContainer.className).toContain('items-start');
@@ -341,7 +384,9 @@ describe('962 Leek Road House History Archive — Bundle 4 & regression tests', 
       expect(source?.getAttribute('srcset')).toContain('/images/optimized/');
     }
 
-    await user.click(screen.getByRole('button', { name: `Historic Photographs (${historicCount})` }));
+    await user.click(
+      screen.getByRole('button', { name: `Historic Photographs (${historicCount})` })
+    );
     expect(screen.getAllByRole('figure')).toHaveLength(historicCount);
     expect(screen.queryByTestId('gallery-load-sentinel')).toBeNull();
   });
@@ -353,7 +398,10 @@ describe('962 Leek Road House History Archive — Bundle 4 & regression tests', 
     render(<App />);
 
     // Open from Overview hero button trigger
-    const heroTrigger = screen.getByAltText(HERO_GALLERY_ITEM.alt).closest('button')!;
+    const heroTrigger = must(
+      screen.getByAltText(HERO_GALLERY_ITEM.alt).closest('button'),
+      'heroTrigger'
+    );
     heroTrigger.focus();
     await user.click(heroTrigger);
 
@@ -370,7 +418,9 @@ describe('962 Leek Road House History Archive — Bundle 4 & regression tests', 
     // Toggle zoom button
     const zoomBtn = screen.getByRole('button', { name: /Zoom image to 200%/i });
     await user.click(zoomBtn);
-    expect(screen.getByRole('button', { name: /Reset zoom to 100%/i }).getAttribute('aria-pressed')).toBe('true');
+    expect(
+      screen.getByRole('button', { name: /Reset zoom to 100%/i }).getAttribute('aria-pressed')
+    ).toBe('true');
 
     // Close via Escape and verify focus returns to hero trigger & scroll lock restores
     await user.keyboard('{Escape}');
@@ -382,7 +432,10 @@ describe('962 Leek Road House History Archive — Bundle 4 & regression tests', 
     const totalGallery = GALLERY_ITEMS.length;
     await user.click(screen.getByRole('tab', { name: `Pictures (${totalGallery})` }));
     await screen.findByRole('button', { name: `All (${totalGallery})` });
-    const firstCardBtn = screen.getAllByRole('figure')[0].querySelector('button')!;
+    const firstCardBtn = must(
+      screen.getAllByRole('figure')[0].querySelector('button'),
+      'firstCardBtn'
+    );
     await user.click(firstCardBtn);
 
     expect(screen.getByText('epc_962_leek_road.png')).toBeTruthy();
@@ -396,9 +449,14 @@ describe('962 Leek Road House History Archive — Bundle 4 & regression tests', 
     expect(screen.getByText(`1 of ${totalGallery}`)).toBeTruthy();
 
     // Verify full-res WebP <source> inside dialog
-    const openDialog = screen.getByRole('button', { name: 'Close lightbox' }).closest('dialog')!;
+    const openDialog = must(
+      screen.getByRole('button', { name: 'Close lightbox' }).closest('dialog'),
+      'openDialog'
+    );
     const lightboxWebpSource = openDialog.querySelector('picture > source[type="image/webp"]');
-    expect(lightboxWebpSource?.getAttribute('srcset')).toContain('/images/optimized/epc_962_leek_road.full.');
+    expect(lightboxWebpSource?.getAttribute('srcset')).toContain(
+      '/images/optimized/epc_962_leek_road.full.'
+    );
 
     // Close via backdrop click
     await user.click(openDialog);
@@ -439,7 +497,9 @@ describe('962 Leek Road House History Archive — Bundle 4 & regression tests', 
     await user.click(edwardianBtn);
     expect(edwardianBtn.getAttribute('aria-pressed')).toBe('true');
     expect(
-      screen.getByText(new RegExp(`Showing ${edwardianCount} of ${TIMELINE.length} chronological entries`, 'i'))
+      screen.getByText(
+        new RegExp(`Showing ${edwardianCount} of ${TIMELINE.length} chronological entries`, 'i')
+      )
     ).toBeTruthy();
     expect(
       screen.getByRole('heading', {
@@ -483,7 +543,10 @@ describe('962 Leek Road House History Archive — Bundle 4 & regression tests', 
     await user.click(screen.getByRole('tab', { name: 'Our House' }));
     await user.click(screen.getByRole('tab', { name: 'Terrace (41 Bays)' }));
     expect(
-      await screen.findByRole('heading', { level: 2, name: 'Terrace Block Geometry (21 + 20 Bays)' })
+      await screen.findByRole('heading', {
+        level: 2,
+        name: 'Terrace Block Geometry (21 + 20 Bays)',
+      })
     ).toBeTruthy();
 
     // Legend & Central Passage divider
@@ -494,7 +557,9 @@ describe('962 Leek Road House History Archive — Bundle 4 & regression tests', 
     const bay962Btn = screen.getByRole('button', { name: /^962 Leek Road, Target property/i });
     expect(bay962Btn.getAttribute('aria-pressed')).toBe('true');
     expect(bay962Btn.hasAttribute('aria-label')).toBe(false);
-    expect(screen.getByRole('heading', { level: 3, name: /962 Leek Road \(Target Property\)/i })).toBeTruthy();
+    expect(
+      screen.getByRole('heading', { level: 3, name: /962 Leek Road \(Target Property\)/i })
+    ).toBeTruthy();
 
     // Clicking bay 938/a normalizes lookup to 938 sales record
     const bay938Btn = screen.getByRole('button', { name: /^938\/a \(No\. 938\/938a\)/i });
@@ -514,7 +579,9 @@ describe('962 Leek Road House History Archive — Bundle 4 & regression tests', 
     // Clicking an unrecorded bay (942) shows concise archival fallback
     const bay942Btn = screen.getByRole('button', { name: /^942 Leek Road, Standard terrace bay/i });
     await user.click(bay942Btn);
-    expect(screen.getByText(/No individual HM Land Registry comparable record is logged/i)).toBeTruthy();
+    expect(
+      screen.getByText(/No individual HM Land Registry comparable record is logged/i)
+    ).toBeTruthy();
   });
 
   it('toggles Archive Checklist items with WCAG AA full-opacity contrast, status filters, and localStorage persistence', async () => {
@@ -535,7 +602,10 @@ describe('962 Leek Road House History Archive — Bundle 4 & regression tests', 
     expect(screen.getByText(`1 / ${CHECKLIST.length} completed`)).toBeTruthy();
 
     // Completed card must NOT use opacity-75 dimming and uses high-contrast solid parchment + brick left bar
-    const completedCard = firstItemCheckbox.closest('[data-completed="true"]')!;
+    const completedCard = must(
+      firstItemCheckbox.closest('[data-completed="true"]'),
+      'completedCard'
+    );
     expect(completedCard.className).not.toContain('opacity-75');
     expect(completedCard.className).toContain('bg-[#EFEAE0]');
     expect(completedCard.className).toContain('border-l-[#9E3B2E]');
@@ -560,9 +630,7 @@ describe('962 Leek Road House History Archive — Bundle 4 & regression tests', 
     expect(await screen.findByText(`1 / ${CHECKLIST.length} completed`)).toBeTruthy();
 
     // Toggle back to 0
-    await user.click(
-      screen.getByRole('checkbox', { name: /Order TNA 1910 Valuation Survey/i })
-    );
+    await user.click(screen.getByRole('checkbox', { name: /Order TNA 1910 Valuation Survey/i }));
     expect(screen.getByText(`0 / ${CHECKLIST.length} completed`)).toBeTruthy();
     expect(JSON.parse(localStorage.getItem('leek962-checklist') ?? '[]')).toEqual([]);
   });
@@ -593,7 +661,7 @@ describe('962 Leek Road House History Archive — Bundle 4 & regression tests', 
 
     // 994 row renders 76 m², E (53), Expired badge, and direct epc_994 link
     const row994Header = within(table).getByRole('rowheader', { name: '994' });
-    const row994 = row994Header.closest('tr')!;
+    const row994 = must(row994Header.closest('tr'), 'row994');
     expect(row994.textContent).toContain('76 m²');
     expect(row994.textContent).toContain('E (53)');
     expect(row994.textContent).toContain('Expired (7 May 2022)');
@@ -605,19 +673,31 @@ describe('962 Leek Road House History Archive — Bundle 4 & regression tests', 
     );
 
     // 958 and 1012 have no EPC and must not display an Expired badge
-    const row958 = within(table).getByRole('rowheader', { name: '958' }).closest('tr')!;
+    const row958 = must(
+      within(table).getByRole('rowheader', { name: '958' }).closest('tr'),
+      'row958'
+    );
     expect(row958.textContent).toContain('No EPC · —');
     expect(row958.textContent).not.toContain('Expired');
 
-    const row1012 = within(table).getByRole('rowheader', { name: '1012' }).closest('tr')!;
+    const row1012 = must(
+      within(table).getByRole('rowheader', { name: '1012' }).closest('tr'),
+      'row1012'
+    );
     expect(row1012.textContent).toContain('No EPC · —');
     expect(row1012.textContent).toContain('26 Jun 1998 (£29,000)');
     expect(row1012.textContent).not.toContain('Expired');
 
     // Newly restored HMLR rows (990, 996, 1000) and EPC-only census note (942, 1004)
-    expect(within(table).getByRole('rowheader', { name: '990' }).closest('tr')?.textContent).toContain('75 m²');
-    expect(within(table).getByRole('rowheader', { name: '996' }).closest('tr')?.textContent).toContain('C (69)');
-    expect(within(table).getByRole('rowheader', { name: '1000' }).closest('tr')?.textContent).toContain('D (60)');
+    expect(
+      within(table).getByRole('rowheader', { name: '990' }).closest('tr')?.textContent
+    ).toContain('75 m²');
+    expect(
+      within(table).getByRole('rowheader', { name: '996' }).closest('tr')?.textContent
+    ).toContain('C (69)');
+    expect(
+      within(table).getByRole('rowheader', { name: '1000' }).closest('tr')?.textContent
+    ).toContain('D (60)');
     expect(screen.getByText(/EPC-only terrace houses \(zero HMLR sales\)/i)).toBeTruthy();
     expect(screen.getAllByText(/0532-8320-1209-0431-1296/).length).toBeGreaterThan(0);
     expect(screen.getAllByText(/9537-2724-3200-0227-5206/).length).toBeGreaterThan(0);
@@ -630,10 +710,16 @@ describe('962 Leek Road House History Archive — Bundle 4 & regression tests', 
     );
     for (const houseNo of ['940', '968', '972', '978', '982', '994', '996', '1000']) {
       expect(filteredHouseNos).toContain(houseNo);
-      const row = within(table).getByRole('rowheader', { name: houseNo }).closest('tr')!;
+      const row = must(
+        within(table).getByRole('rowheader', { name: houseNo }).closest('tr'),
+        'row'
+      );
       expect(row.textContent).toContain('Expired');
     }
-    const row1018 = within(table).getByRole('rowheader', { name: '1018' }).closest('tr')!;
+    const row1018 = must(
+      within(table).getByRole('rowheader', { name: '1018' }).closest('tr'),
+      'row1018'
+    );
     expect(row1018.querySelector('td')?.textContent).not.toContain('Expired');
 
     // Terrace bay inspector also renders Expired badge for No. 994
@@ -657,7 +743,7 @@ describe('962 Leek Road House History Archive — Bundle 4 & regression tests', 
 
     // All 20 VIDEOS cards render their attributed MACE (Primary) or YouTube (Secondary) citation chips
     const filmsHeading = screen.getByRole('heading', { level: 2, name: 'Archival & Local Films' });
-    const filmsSection = filmsHeading.closest('section')!;
+    const filmsSection = must(filmsHeading.closest('section'), 'filmsSection');
     const filmItems = within(filmsSection).getAllByRole('listitem');
     expect(filmItems).toHaveLength(20);
     const maceCitations = within(filmsSection).getAllByRole('link', {
@@ -683,9 +769,7 @@ describe('962 Leek Road House History Archive — Bundle 4 & regression tests', 
     });
     expect(rg14Toggle.getAttribute('aria-expanded')).toBe('false');
     expect(rg14Toggle.className).toContain('print-hidden');
-    expect(
-      screen.queryByText(/awaiting direct RG 14 piece\/schedule verification/i)
-    ).toBeNull();
+    expect(screen.queryByText(/awaiting direct RG 14 piece\/schedule verification/i)).toBeNull();
 
     rg14Toggle.focus();
     await user.keyboard('{Enter}');
@@ -695,9 +779,7 @@ describe('962 Leek Road House History Archive — Bundle 4 & regression tests', 
 
     await user.keyboard('{Escape}');
     expect(rg14Toggle.getAttribute('aria-expanded')).toBe('false');
-    expect(
-      screen.queryByText(/awaiting direct RG 14 piece\/schedule verification/i)
-    ).toBeNull();
+    expect(screen.queryByText(/awaiting direct RG 14 piece\/schedule verification/i)).toBeNull();
 
     // Print mode automatically expands all caveats as visible footnotes
     act(() => {
@@ -753,8 +835,14 @@ describe('962 Leek Road House History Archive — Bundle 4 & regression tests', 
   });
 
   it('upgrades LightboxModal from display (1600w) to full on 200% zoom and gates neighbor preloading behind onLoad and Save-Data', async () => {
-    const map1962 = GALLERY_ITEMS.find((i) => i.file === 'commons_1962_os_one_inch_sheet_110.jpg')!;
-    const neighborMap = GALLERY_ITEMS.find((i) => i.file === 'commons_1947_os_one_inch_sheet_110.jpg')!;
+    const map1962 = must(
+      GALLERY_ITEMS.find((i) => i.file === 'commons_1962_os_one_inch_sheet_110.jpg'),
+      'map1962'
+    );
+    const neighborMap = must(
+      GALLERY_ITEMS.find((i) => i.file === 'commons_1947_os_one_inch_sheet_110.jpg'),
+      'neighborMap'
+    );
     expect(map1962.variant?.w1600).toBeTruthy();
     expect(neighborMap.variant?.w1600).toBeTruthy();
 
@@ -786,9 +874,12 @@ describe('962 Leek Road House History Archive — Bundle 4 & regression tests', 
       );
 
       // Unzoomed 100% view uses display mode (capped at 1600w, no .full.webp), lightbox sizes, and fetchPriority="high"
-      const dialog = screen.getByRole('button', { name: 'Close lightbox' }).closest('dialog')!;
-      const source = dialog.querySelector('picture > source[type="image/webp"]')!;
-      const img = dialog.querySelector('picture > img')!;
+      const dialog = must(
+        screen.getByRole('button', { name: 'Close lightbox' }).closest('dialog'),
+        'dialog'
+      );
+      const source = must(dialog.querySelector('picture > source[type="image/webp"]'), 'source');
+      const img = must(dialog.querySelector('picture > img'), 'img');
       expect(source.getAttribute('srcset')).toContain('.1600w.');
       expect(source.getAttribute('srcset')).not.toContain('.full.');
       expect(source.getAttribute('sizes')).toBe('(min-width: 1024px) 960px, 92vw');
@@ -818,8 +909,10 @@ describe('962 Leek Road House History Archive — Bundle 4 & regression tests', 
       expect(shouldSkipNeighborPreload()).toBe(true);
 
       createdPreloads.length = 0;
-      rerender(<LightboxModal item={neighborMap} items={[map1962, neighborMap]} onClose={() => {}} />);
-      fireEvent.load(dialog.querySelector('picture > img')!);
+      rerender(
+        <LightboxModal item={neighborMap} items={[map1962, neighborMap]} onClose={() => {}} />
+      );
+      fireEvent.load(must(dialog.querySelector('picture > img'), 'lightbox img'));
       expect(createdPreloads).toHaveLength(0);
 
       Object.defineProperty(navigator, 'connection', {
@@ -909,7 +1002,7 @@ describe('962 Leek Road House History Archive — Bundle 4 & regression tests', 
     // Overview <dl> groups contain only <dt> and <dd> children
     const keyFactsDl = document.querySelector('main dl');
     expect(keyFactsDl).toBeTruthy();
-    const groups = keyFactsDl!.querySelectorAll(':scope > div');
+    const groups = must(keyFactsDl, 'keyFactsDl').querySelectorAll(':scope > div');
     expect(groups.length).toBe(KEY_FACTS.length);
     for (const group of groups) {
       const childTags = [...group.children].map((el) => el.tagName.toLowerCase());
@@ -917,7 +1010,9 @@ describe('962 Leek Road House History Archive — Bundle 4 & regression tests', 
     }
 
     // Inactive navigation tabs use solid border-control-border without /70 opacity modifier
-    const tabs = within(screen.getByRole('tablist', { name: 'Archive sections' })).getAllByRole('tab');
+    const tabs = within(screen.getByRole('tablist', { name: 'Archive sections' })).getAllByRole(
+      'tab'
+    );
     const inactiveTabs = tabs.filter((t) => t.getAttribute('aria-selected') === 'false');
     expect(inactiveTabs.length).toBe(4);
     for (const tab of inactiveTabs) {
@@ -956,8 +1051,8 @@ describe('962 Leek Road House History Archive — Bundle 4 & regression tests', 
 
     const figures = screen.getAllByRole('figure');
     const firstFigure = figures[0];
-    const button = firstFigure.querySelector('button[type="button"]')!;
-    const figcaption = firstFigure.querySelector(':scope > figcaption')!;
+    const button = must(firstFigure.querySelector('button[type="button"]'), 'button');
+    const figcaption = must(firstFigure.querySelector(':scope > figcaption'), 'figcaption');
 
     expect(figcaption).toBeTruthy();
     expect(button.contains(figcaption)).toBe(false);
@@ -984,7 +1079,7 @@ describe('962 Leek Road House History Archive — Bundle 4 & regression tests', 
 
     // Counter badge has no aria-label on generic span and exposes sr-only "Image " prefix
     const counterText = screen.getByText('1 of 2');
-    const counterContainer = counterText.parentElement!;
+    const counterContainer = must(counterText.parentElement, 'counterContainer');
     expect(counterContainer.hasAttribute('aria-label')).toBe(false);
     expect(counterContainer.textContent).toBe('Image 1 of 2');
 
@@ -1033,19 +1128,17 @@ describe('962 Leek Road House History Archive — Bundle 4 & regression tests', 
     }
 
     vi.stubGlobal('ResizeObserver', MockResizeObserver);
-    const rectSpy = vi
-      .spyOn(HTMLElement.prototype, 'getBoundingClientRect')
-      .mockReturnValue({
-        width: 1200,
-        height: 64,
-        top: 0,
-        left: 0,
-        bottom: 64,
-        right: 1200,
-        x: 0,
-        y: 0,
-        toJSON: () => ({}),
-      });
+    const rectSpy = vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockReturnValue({
+      width: 1200,
+      height: 64,
+      top: 0,
+      left: 0,
+      bottom: 64,
+      right: 1200,
+      x: 0,
+      y: 0,
+      toJSON: () => ({}),
+    });
 
     try {
       const { unmount } = render(<App />);
@@ -1143,7 +1236,7 @@ describe('962 Leek Road House History Archive — Bundle 4 & regression tests', 
     expect(document.body.textContent).toContain('OS Sheet XII.14');
 
     // Overview hero Key Facts <dl> uses 3-column desktop grid in lower band
-    const keyFactsDl = document.querySelector('main dl')!;
+    const keyFactsDl = must(document.querySelector('main dl'), 'keyFactsDl');
     expect(keyFactsDl.className).toContain('grid-cols-1');
     expect(keyFactsDl.className).toContain('sm:grid-cols-2');
     expect(keyFactsDl.className).toContain('lg:grid-cols-3');
@@ -1262,7 +1355,7 @@ describe('962 Leek Road House History Archive — Bundle 4 & regression tests', 
     const ivyGroups = searchArchive('Ivy House');
     const mapGroup = ivyGroups.find((g) => g.section === 'Historic Map');
     expect(mapGroup).toBeTruthy();
-    expect(mapGroup!.hits.length).toBeGreaterThan(0);
+    expect(must(mapGroup, 'mapGroup').hits.length).toBeGreaterThan(0);
 
     // Hash state round-trips item and q parameters
     const hash = buildHashState({ tab: 'prices', cat: 'All', img: null, item: 'price-956' });
@@ -1292,7 +1385,9 @@ describe('962 Leek Road House History Archive — Bundle 4 & regression tests', 
       allOptions[allOptions.length - 1].getAttribute('id')
     );
     await user.keyboard('{Home}');
-    expect(searchInput.getAttribute('aria-activedescendant')).toBe(allOptions[0].getAttribute('id'));
+    expect(searchInput.getAttribute('aria-activedescendant')).toBe(
+      allOptions[0].getAttribute('id')
+    );
 
     // Clicking the Sold Prices hit navigates to #tab=prices&item=price-956 and highlights row 956
     await user.click(priceOption);
@@ -1316,16 +1411,16 @@ describe('962 Leek Road House History Archive — Bundle 4 & regression tests', 
     expect(
       screen.getByRole('heading', { level: 2, name: /Walks Through Time in Bucknall & Hanley/i })
     ).toBeTruthy();
-    expect(
-      screen.getByRole('heading', { level: 2, name: /Walking Adventures/i })
-    ).toBeTruthy();
+    expect(screen.getByRole('heading', { level: 2, name: /Walking Adventures/i })).toBeTruthy();
     expect(
       screen.getByRole('heading', { level: 2, name: /Stories Around Every Corner/i })
     ).toBeTruthy();
 
     // Mobile bottom nav bar renders all 5 primary destinations
     const mobileNav = screen.getByRole('navigation', { name: 'Mobile navigation' });
-    expect(within(mobileNav).getByRole('button', { name: 'Explore' }).getAttribute('aria-current')).toBe('page');
+    expect(
+      within(mobileNav).getByRole('button', { name: 'Explore' }).getAttribute('aria-current')
+    ).toBe('page');
     expect(within(mobileNav).getByRole('button', { name: 'Map' })).toBeTruthy();
     expect(within(mobileNav).getByRole('button', { name: 'Pictures' })).toBeTruthy();
     expect(within(mobileNav).getByRole('button', { name: 'Timeline' })).toBeTruthy();
@@ -1370,6 +1465,8 @@ describe('962 Leek Road House History Archive — Bundle 4 & regression tests', 
 
     // Mobile bottom nav "House" opens Our House section cleanly
     await user.click(within(mobileNav).getByRole('button', { name: 'House' }));
-    expect(await screen.findByRole('heading', { level: 2, name: 'Executive Headline' })).toBeTruthy();
+    expect(
+      await screen.findByRole('heading', { level: 2, name: 'Executive Headline' })
+    ).toBeTruthy();
   });
 });

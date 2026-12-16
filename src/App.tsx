@@ -1,14 +1,4 @@
 import {
-  lazy,
-  Suspense,
-  useCallback,
-  useEffect,
-  useMemo,
-  useRef,
-  useState,
-  type KeyboardEvent as ReactKeyboardEvent,
-} from 'react';
-import {
   Archive,
   BookOpen,
   Building2,
@@ -27,6 +17,23 @@ import {
   X,
 } from 'lucide-react';
 import {
+  lazy,
+  type KeyboardEvent as ReactKeyboardEvent,
+  Suspense,
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from 'react';
+import { ArchiveSearch } from './components/ArchiveSearch';
+import { CitationList, PrintModeContext } from './components/CitationList';
+import { EvidencePills } from './components/EvidencePills';
+import ExploreTab from './components/ExploreTab';
+import { ResponsivePicture } from './components/ResponsivePicture';
+import { TabErrorBoundary } from './components/TabErrorBoundary';
+import type { EnrichedLocalStory } from './data/localStories';
+import {
   AUDIT_CORRECTIONS,
   GALLERY_COUNT,
   HERO_GALLERY_ITEM,
@@ -35,23 +42,16 @@ import {
   VIDEOS,
 } from './data/overviewData';
 import { OVERVIEW_EVIDENCE_STUBS, type OverviewEvidenceStub } from './data/overviewEvidence';
-import type { EnrichedLocalStory } from './data/localStories';
 import type { GalleryCategory, GalleryItem } from './data/types';
-import { ArchiveSearch } from './components/ArchiveSearch';
-import { CitationList, PrintModeContext } from './components/CitationList';
-import { EvidencePills } from './components/EvidencePills';
-import ExploreTab from './components/ExploreTab';
-import { ResponsivePicture } from './components/ResponsivePicture';
-import { TabErrorBoundary } from './components/TabErrorBoundary';
 import type { ArchiveSearchHit } from './utils/archiveSearch';
 import {
   buildHashState,
   getHouseSubTab,
   getPrimaryNavId,
-  isHouseTab,
-  parseHashState,
   type HouseSubTabId,
+  isHouseTab,
   type PrimaryNavId,
+  parseHashState,
   type TabId,
 } from './utils/hashState';
 import { prefersReducedMotion } from './utils/motion';
@@ -135,7 +135,12 @@ const HOUSE_SUB_TABS: {
   icon: typeof BookOpen;
 }[] = [
   { id: 'overview', label: 'Overview & Audit', fullTitle: 'Overview & Audit', icon: BookOpen },
-  { id: 'terrace', label: 'Terrace (41 Bays)', fullTitle: 'Terrace & Architecture', icon: Building2 },
+  {
+    id: 'terrace',
+    label: 'Terrace (41 Bays)',
+    fullTitle: 'Terrace & Architecture',
+    icon: Building2,
+  },
   { id: 'residents', label: 'Residents', fullTitle: 'Residents', icon: Users },
   { id: 'prices', label: 'Sold Prices', fullTitle: 'Sold Prices (1995–2026)', icon: TrendingUp },
   { id: 'checklist', label: 'Checklist', fullTitle: 'Archive Checklist', icon: Archive },
@@ -342,7 +347,9 @@ export default function App() {
             return;
           }
           const sections = document.querySelectorAll('.print-section').length;
-          const fallbacks = document.querySelectorAll('[data-testid="tab-loading-fallback"]').length;
+          const fallbacks = document.querySelectorAll(
+            '[data-testid="tab-loading-fallback"]'
+          ).length;
           if ((sections >= 8 && fallbacks === 0) || Date.now() >= deadline) {
             resolve();
             return;
@@ -710,7 +717,8 @@ export default function App() {
               />
             </button>
             <div className="bg-[#1E1C1A] text-[#F7F4EE] text-xs px-4 py-2.5 border-t border-white/10">
-              Verified facade photograph showing 966, 964 and <strong>962 Leek Road</strong> (number plaque visible at right edge). Select to inspect full resolution &amp; provenance.
+              Verified facade photograph showing 966, 964 and <strong>962 Leek Road</strong> (number
+              plaque visible at right edge). Select to inspect full resolution &amp; provenance.
             </div>
           </div>
 
@@ -721,7 +729,12 @@ export default function App() {
               </span>
               <h2 className="text-2xl font-bold mb-2">Executive Headline</h2>
               <p className="prose-measure text-[#57524C]">
-                The starting premise that <strong>962 Leek Road</strong> carried 900s numbering in the 1939 Register has been <strong>disproven</strong>. Stoke-on-Trent street-renaming schedules and {RESIDENT_SUMMARY.count} confirmed 1911–1946 resident records confirm the terrace was known as <strong>Trent Terrace</strong> (low mixed odd/even numbers spanning Nos. {RESIDENT_SUMMARY.minNo}–{RESIDENT_SUMMARY.maxNo}) until the <strong>early 1950s</strong>.
+                The starting premise that <strong>962 Leek Road</strong> carried 900s numbering in
+                the 1939 Register has been <strong>disproven</strong>. Stoke-on-Trent
+                street-renaming schedules and {RESIDENT_SUMMARY.count} confirmed 1911–1946 resident
+                records confirm the terrace was known as <strong>Trent Terrace</strong> (low mixed
+                odd/even numbers spanning Nos. {RESIDENT_SUMMARY.minNo}–{RESIDENT_SUMMARY.maxNo})
+                until the <strong>early 1950s</strong>.
               </p>
             </div>
           </div>
@@ -745,7 +758,9 @@ export default function App() {
 
       {/* Research Audit Table */}
       <section className="bg-white rounded-xl border border-[#DFD8CC] p-6">
-        <h2 className="text-xl font-bold mb-4">Research Audit: Original Brief vs Verified Reality</h2>
+        <h2 className="text-xl font-bold mb-4">
+          Research Audit: Original Brief vs Verified Reality
+        </h2>
         <div className="space-y-3">
           {AUDIT_CORRECTIONS.map((row, idx) => {
             const evidenceKey = AUDIT_EVIDENCE_KEYS[idx];
@@ -782,17 +797,33 @@ export default function App() {
             <h2 className="text-xl font-bold">Geology, Mining &amp; Environmental Context</h2>
           </div>
           <p className="prose-measure text-[#57524C]">
-            <strong>Bedrock:</strong> Pennine Middle Coal Measures (mudstone, siltstone, sandstone, 309.5–318 Ma) beneath Devensian glaciofluvial sand &amp; gravel and nearby River Trent alluvium (BGS).
+            <strong>Bedrock:</strong> Pennine Middle Coal Measures (mudstone, siltstone, sandstone,
+            309.5–318 Ma) beneath Devensian glaciofluvial sand &amp; gravel and nearby River Trent
+            alluvium (BGS).
           </p>
           <p className="prose-measure text-[#57524C]">
-            <strong>Mining Remediation Authority (2026):</strong> No recorded mine entry at No. 962, but dense shafts lie east and west (Hanley &amp; Bucknall Colliery) and the terrace sits in a narrow gap between bands of probable shallow workings. A <strong>CON29M</strong> search is recommended before purchase or remortgage.
+            <strong>Mining Remediation Authority (2026):</strong> No recorded mine entry at No. 962,
+            but dense shafts lie east and west (Hanley &amp; Bucknall Colliery) and the terrace sits
+            in a narrow gap between bands of probable shallow workings. A <strong>CON29M</strong>{' '}
+            search is recommended before purchase or remortgage.
           </p>
           <p className="prose-measure text-[#57524C]">
-            <strong>Flood &amp; Planning References:</strong> Inside/adjacent to Environment Agency Flood Warning Area <strong>033FWF3TRENT03</strong> (<em>River Trent at Abbey Hulton and Bucknall</em>); nearby land off Leek Road (0.31 ha) is logged on the Brownfield Land Register as ref <strong>61283</strong> (<code>2022-04-01</code>, <code>not-permissioned</code>, <em>Permission Expired</em>), superseding earlier site <strong>0363</strong>.
+            <strong>Flood &amp; Planning References:</strong> Inside/adjacent to Environment Agency
+            Flood Warning Area <strong>033FWF3TRENT03</strong> (
+            <em>River Trent at Abbey Hulton and Bucknall</em>); nearby land off Leek Road (0.31 ha)
+            is logged on the Brownfield Land Register as ref <strong>61283</strong> (
+            <code>2022-04-01</code>, <code>not-permissioned</code>, <em>Permission Expired</em>),
+            superseding earlier site <strong>0363</strong>.
           </p>
           <div className="pt-2 border-t border-[#DFD8CC] space-y-2">
             <CitationList
-              sourceIds={['bgs_geology', 'coal_authority_2026', 'ea_flood_warning', 'brownfield_61283', 'brownfield_0363']}
+              sourceIds={[
+                'bgs_geology',
+                'coal_authority_2026',
+                'ea_flood_warning',
+                'brownfield_61283',
+                'brownfield_0363',
+              ]}
               compact
             />
             <EvidencePills
@@ -838,7 +869,10 @@ export default function App() {
 
   return (
     <PrintModeContext.Provider value={isPrinting}>
-      <div id="top" className="min-h-screen bg-[#F7F4EE] text-[#1E1C1A] flex flex-col overflow-x-clip">
+      <div
+        id="top"
+        className="min-h-screen bg-[#F7F4EE] text-[#1E1C1A] flex flex-col overflow-x-clip"
+      >
         {/* Skip to Main Content Link */}
         <a
           href="#main-content"
@@ -1033,7 +1067,8 @@ export default function App() {
                           Our House: 962 Leek Road (formerly Trent Terrace)
                         </p>
                         <p className="text-xs text-[#57524C]">
-                          ST1 6AT · OS Sheet XII.14 · 41-bay terrace, residents, prices &amp; checklist
+                          ST1 6AT · OS Sheet XII.14 · 41-bay terrace, residents, prices &amp;
+                          checklist
                         </p>
                       </div>
                     </div>
@@ -1087,7 +1122,6 @@ export default function App() {
               )}
 
               <div key={activeTab} className="view-reveal">
-
                 {activeTab === 'explore' && (
                   <ExploreTab
                     onSelectTab={handleSelectTab}
@@ -1163,7 +1197,8 @@ export default function App() {
         <footer className="border-t border-[#E6DFD3] bg-white mt-4 pb-20 md:pb-0">
           <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 text-xs text-[#57524C]">
             <p>
-              Verified local history from Stoke-on-Trent City Archives, Staffordshire Past Track, The National Archives, NLS Historic Maps &amp; Geograph UK.
+              Verified local history from Stoke-on-Trent City Archives, Staffordshire Past Track,
+              The National Archives, NLS Historic Maps &amp; Geograph UK.
             </p>
             <a
               href="#top"

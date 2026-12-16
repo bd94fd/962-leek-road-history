@@ -1,67 +1,164 @@
 name: Deploy to Cloudflare Pages
 
 on:
-  push:
+  workflow_run:
+    workflows:
+      - CI
+    types:
+      - completed
     branches:
       - main
   workflow_dispatch:
 
 permissions:
   contents: read
-  deployments: write
 
 concurrency:
-  group: deploy-cloudflare-pages-${{ github.ref }}
+  group: deploy-cloudflare-pages-${{ github.event.workflow_run.head_branch || github.ref_name }}
   cancel-in-progress: false
 
 jobs:
-  deploy:
-    name: Build & Deploy to Cloudflare Pages
+  reject-non-main:
+    name: Reject Non-Main Dispatch
+    if: github.event_name == 'workflow_dispatch' && github.ref != 'refs/heads/main'
     runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Fail on non-main branch
+        run: |
+          echo "::error title=Invalid release branch::Cloudflare Pages deployments are restricted to refs/heads/main (triggered on ${GITHUB_REF})."
+          exit 1
+
+  build:
+    name: Build & Package Site Bundle
+    if: >-
+      (github.event_name == 'workflow_run' &&
+       github.event.workflow_run.event == 'push' &&
+       github.event.workflow_run.conclusion == 'success' &&
+       github.event.workflow_run.head_branch == 'main') ||
+      (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main')
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout verified commit
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+
+      - name: Setup Node.js
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version-file: '.nvmrc'
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Verify & build application (manual dispatch)
+        if: github.event_name == 'workflow_dispatch'
+        run: npm run verify
+
+      - name: Build application bundle (CI-verified commit)
+        if: github.event_name == 'workflow_run'
+        run: npm run build:bundle
+
+      - name: Package release archive & SHA-256 checksums
+        run: |
+          set -euo pipefail
+          mkdir -p release-bundle
+          tar -czf release-bundle/cloudflare-pages-dist.tar.gz -C dist .
+          (cd release-bundle && sha256sum cloudflare-pages-dist.tar.gz > SHA256SUMS.txt)
+          (cd release-bundle && sha256sum -c SHA256SUMS.txt)
+
+      - name: Upload deployable dist artifact
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: cloudflare-pages-dist
+          path: dist
+          if-no-files-found: error
+          retention-days: 1
+
+      - name: Upload checksummed release bundle artifact
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: cloudflare-pages-bundle-${{ github.event.workflow_run.head_sha || github.sha }}-${{ github.run_attempt }}
+          path: release-bundle
+          if-no-files-found: error
+
+  deploy:
+    name: Deploy to Cloudflare Pages
+    needs: build
+    if: needs.build.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      deployments: write
+    environment:
+      name: cloudflare-pages
     steps:
       - name: Check Cloudflare credentials
         id: cf-check
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          EVENT_NAME: ${{ github.event_name }}
         run: |
           if [ -n "$CLOUDFLARE_API_TOKEN" ] && [ -n "$CLOUDFLARE_ACCOUNT_ID" ]; then
             echo "configured=true" >> "$GITHUB_OUTPUT"
+          elif [ "$EVENT_NAME" = "workflow_dispatch" ]; then
+            echo "configured=false" >> "$GITHUB_OUTPUT"
+            echo "::error title=Missing Cloudflare Pages secrets::CLOUDFLARE_API_TOKEN and/or CLOUDFLARE_ACCOUNT_ID secrets are not configured in the cloudflare-pages environment or repository secrets."
+            {
+              echo "### Cloudflare Pages Deployment Failed"
+              echo ""
+              echo "Manual \`workflow_dispatch\` requires both \`CLOUDFLARE_API_TOKEN\` and \`CLOUDFLARE_ACCOUNT_ID\` to be configured in the \`cloudflare-pages\` GitHub Environment."
+            } >> "$GITHUB_STEP_SUMMARY"
+            exit 1
           else
             echo "configured=false" >> "$GITHUB_OUTPUT"
-            echo "::notice title=Cloudflare Pages deployment skipped::CLOUDFLARE_API_TOKEN and/or CLOUDFLARE_ACCOUNT_ID secrets are not configured. Add them in Repository Settings -> Secrets and variables -> Actions to enable deployment."
+            echo "::notice title=Cloudflare Pages deployment skipped::CLOUDFLARE_API_TOKEN and/or CLOUDFLARE_ACCOUNT_ID secrets are not configured. Add them in the cloudflare-pages GitHub Environment to enable deployment."
             {
               echo "### Cloudflare Pages Deployment Skipped"
               echo ""
               echo "One or both required GitHub Actions secrets (\`CLOUDFLARE_API_TOKEN\`, \`CLOUDFLARE_ACCOUNT_ID\`) are not yet configured."
               echo ""
-              echo "See **Deployment (Cloudflare Pages)** in \`README.md\` to add the secrets and enable automatic deploys on \`main\`."
+              echo "See **Deployment (Cloudflare Pages)** in \`README.md\` to configure the \`cloudflare-pages\` environment and enable automatic deploys on \`main\`."
             } >> "$GITHUB_STEP_SUMMARY"
           fi
 
-      - name: Checkout repository
+      - name: Validate deployment inputs
+        id: validate-deploy-inputs
         if: steps.cf-check.outputs.configured == 'true'
-        uses: actions/checkout@v4
+        env:
+          PROJECT_NAME: ${{ vars.CLOUDFLARE_PAGES_PROJECT || '962-leek-road-history' }}
+          DEPLOY_BRANCH: ${{ github.event.workflow_run.head_branch || github.ref_name }}
+        run: |
+          set -euo pipefail
+          if [[ ! "$PROJECT_NAME" =~ ^[a-z0-9]([a-z0-9-]{0,56}[a-z0-9])?$ ]]; then
+            echo "::error title=Invalid Cloudflare Pages project name::PROJECT_NAME must match ^[a-z0-9]([a-z0-9-]{0,56}[a-z0-9])?$."
+            exit 1
+          fi
+          if [[ ! "$DEPLOY_BRANCH" =~ ^[A-Za-z0-9][A-Za-z0-9._/-]{0,127}$ ]] || [[ "$DEPLOY_BRANCH" == *".."* ]]; then
+            echo "::error title=Invalid deployment branch::DEPLOY_BRANCH contains disallowed characters or path traversal."
+            exit 1
+          fi
+          {
+            echo "project_name=$PROJECT_NAME"
+            echo "branch=$DEPLOY_BRANCH"
+          } >> "$GITHUB_OUTPUT"
 
-      - name: Setup Node.js
+      - name: Download built site artifact
         if: steps.cf-check.outputs.configured == 'true'
-        uses: actions/setup-node@v4
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
         with:
-          node-version: 22
-          cache: npm
-
-      - name: Install dependencies
-        if: steps.cf-check.outputs.configured == 'true'
-        run: npm ci
-
-      - name: Verify & build application
-        if: steps.cf-check.outputs.configured == 'true'
-        run: npm run verify
+          name: cloudflare-pages-dist
+          path: dist
 
       - name: Deploy to Cloudflare Pages
         if: steps.cf-check.outputs.configured == 'true'
-        uses: cloudflare/wrangler-action@v3
+        uses: cloudflare/wrangler-action@9681c2997648301493e78cacbfb790a9f19c833f # v3.9.0
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          command: pages deploy dist --project-name=${{ vars.CLOUDFLARE_PAGES_PROJECT || '962-leek-road-history' }} --branch=${{ github.ref_name }}
+          command: pages deploy dist --project-name=${{ steps.validate-deploy-inputs.outputs.project_name }} --branch=${{ steps.validate-deploy-inputs.outputs.branch }}

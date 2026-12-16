@@ -11,15 +11,15 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { canonicalizeUrl } from '../lib/canonical-url.mjs';
 import {
-  FIRECRAWL_MAX_CONCURRENCY,
   defaultFirecrawlPool,
+  FIRECRAWL_MAX_CONCURRENCY,
   fetchWithGuard,
   mapWithFirecrawlConcurrency,
 } from '../lib/firecrawl-guard.mjs';
 import {
+  createHttpCache,
   DEFAULT_CACHE_TTL_SECONDS,
   DEFAULT_HTTP_CACHE_DIR,
-  createHttpCache,
 } from '../lib/http-cache.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -104,7 +104,8 @@ export async function queryGridSquare(
   } = {}
 ) {
   const activeCache =
-    cache ?? createHttpCache({ cacheDir, defaultTtlSeconds: cacheTtlSeconds, ...(now ? { now } : {}) });
+    cache ??
+    createHttpCache({ cacheDir, defaultTtlSeconds: cacheTtlSeconds, ...(now ? { now } : {}) });
   const url = `${apiBaseUrl}?text=${encodeURIComponent(square)}&format=JSON`;
 
   const cachedRes = await activeCache.getOrFetch(
@@ -172,7 +173,13 @@ export async function queryGridSquare(
     };
   });
 
-  return { square, count: items.length, url: cachedRes.canonicalUrl, fromCache: cachedRes.fromCache, items };
+  return {
+    square,
+    count: items.length,
+    url: cachedRes.canonicalUrl,
+    fromCache: cachedRes.fromCache,
+    items,
+  };
 }
 
 export async function querySquares(
@@ -191,7 +198,11 @@ export async function querySquares(
     fetchImpl,
   } = {}
 ) {
-  const cache = createHttpCache({ cacheDir, defaultTtlSeconds: cacheTtlSeconds, ...(now ? { now } : {}) });
+  const cache = createHttpCache({
+    cacheDir,
+    defaultTtlSeconds: cacheTtlSeconds,
+    ...(now ? { now } : {}),
+  });
   const uniqueSquares = Array.from(
     new Set(squares.map((s) => String(s).trim().toUpperCase()).filter(Boolean))
   );

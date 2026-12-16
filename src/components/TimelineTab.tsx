@@ -1,5 +1,5 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
 import { ChevronDown, Footprints, MapPin, Search, X } from 'lucide-react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { resolveEvidenceItems, TIMELINE_EVIDENCE } from '../data/evidenceLinks';
 import { MAP_LANDMARKS, type MapLandmark } from '../data/mapData';
 import { SOURCES } from '../data/sources';
@@ -81,7 +81,7 @@ export default function TimelineTab({
   const focusedEvent = useMemo(
     () =>
       focusedItemId
-        ? TIMELINE.find((ev) => getTimelineRecordId(ev.year, ev.title) === focusedItemId) ?? null
+        ? (TIMELINE.find((ev) => getTimelineRecordId(ev.year, ev.title) === focusedItemId) ?? null)
         : null,
     [focusedItemId]
   );
@@ -142,7 +142,8 @@ export default function TimelineTab({
       <div>
         <h2 className="text-2xl font-bold mb-1">Chronological History: 1066–2026</h2>
         <p className="prose-measure text-[#57524C]">
-          From Domesday Book Bucknall and Hulton Abbey coal pits through Victorian Finney Gardens, WWI, the 1942 air raid, Alderman Timmis’s 1946 O.B.E., and the early-1950s renumbering.
+          From Domesday Book Bucknall and Hulton Abbey coal pits through Victorian Finney Gardens,
+          WWI, the 1942 air raid, Alderman Timmis’s 1946 O.B.E., and the early-1950s renumbering.
         </p>
       </div>
 
@@ -181,6 +182,7 @@ export default function TimelineTab({
           </p>
         </div>
 
+        {/* biome-ignore lint/a11y/useSemanticElements: flex button toggle group uses ARIA group instead of fieldset */}
         <div
           className="flex flex-nowrap overflow-x-auto no-scrollbar sm:flex-wrap gap-1.5 pb-0.5"
           role="group"
@@ -214,7 +216,10 @@ export default function TimelineTab({
           className="print-hidden flex flex-wrap items-center justify-between gap-2 px-3.5 py-2 rounded-lg bg-[#9E3B2E]/10 border border-[#9E3B2E]/35 text-xs text-[#1E1C1A]"
         >
           <span>
-            Showing search match: <strong>{focusedEvent.year} — {focusedEvent.title}</strong>
+            Showing search match:{' '}
+            <strong>
+              {focusedEvent.year} — {focusedEvent.title}
+            </strong>
           </span>
           {onClearFocus && (
             <button
@@ -247,7 +252,10 @@ export default function TimelineTab({
           )}
         </div>
       ) : (
-        <div ref={listRef} className="relative border-l-2 border-[#DFD8CC] ml-2 sm:ml-3 space-y-5 pl-4 sm:pl-6">
+        <div
+          ref={listRef}
+          className="relative border-l-2 border-[#DFD8CC] ml-2 sm:ml-3 space-y-5 pl-4 sm:pl-6"
+        >
           {filteredEvents.map((ev) => {
             const key = `${ev.year}::${ev.title}`;
             const recordId = getTimelineRecordId(ev.year, ev.title);
@@ -256,7 +264,7 @@ export default function TimelineTab({
             const evidenceItems = resolveEvidenceItems(evidenceFiles);
             const leadPhoto = evidenceItems[0] ?? null;
             const landmarkId = TIMELINE_LANDMARK_IDS[key];
-            const landmark = landmarkId ? LANDMARKS_BY_ID.get(landmarkId) ?? null : null;
+            const landmark = landmarkId ? (LANDMARKS_BY_ID.get(landmarkId) ?? null) : null;
             const walk = landmark ? getWalkingDistanceFromHome(landmark.lat, landmark.lon) : null;
 
             return (
@@ -310,13 +318,18 @@ export default function TimelineTab({
                       </span>
                       {walk && (
                         <span className="inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-0.5 rounded-full bg-white border border-[#E5DEC9] text-[#1F4E5F]">
-                          <Footprints className="w-3 h-3 text-[#9E3B2E] shrink-0" aria-hidden="true" />
+                          <Footprints
+                            className="w-3 h-3 text-[#9E3B2E] shrink-0"
+                            aria-hidden="true"
+                          />
                           <span>{walk.shortLabel}</span>
                         </span>
                       )}
                     </div>
 
-                    <h3 className="text-lg sm:text-xl font-bold text-[#1E1C1A] leading-snug">{ev.title}</h3>
+                    <h3 className="text-lg sm:text-xl font-bold text-[#1E1C1A] leading-snug">
+                      {ev.title}
+                    </h3>
                     <p className="prose-measure text-[#47423C]">{ev.detail}</p>
 
                     <div className="print-hidden flex flex-wrap items-center gap-2 pt-1">
@@ -333,10 +346,7 @@ export default function TimelineTab({
                     </div>
 
                     {evidenceItems.length > 0 && (
-                      <EvidencePills
-                        items={evidenceItems}
-                        onSelectImage={onSelectImage}
-                      />
+                      <EvidencePills items={evidenceItems} onSelectImage={onSelectImage} />
                     )}
 
                     <details className="pt-2 border-t border-[#E5DEC9]/80 text-xs">

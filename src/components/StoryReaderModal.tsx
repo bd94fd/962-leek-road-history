@@ -1,4 +1,3 @@
-import { useEffect, useMemo, useRef } from 'react';
 import {
   ChevronDown,
   ChevronLeft,
@@ -10,6 +9,7 @@ import {
   MapPin,
   X,
 } from 'lucide-react';
+import { useEffect, useMemo, useRef } from 'react';
 import { GALLERY_ITEMS } from '../data/galleryData';
 import type { EnrichedLocalStory } from '../data/localStories';
 import { SOURCES } from '../data/sources';
@@ -99,7 +99,7 @@ export default function StoryReaderModal({
 
   // Scroll reader body back to top when switching between stories
   useEffect(() => {
-    if (scrollBodyRef.current) {
+    if (story.id && scrollBodyRef.current) {
       scrollBodyRef.current.scrollTop = 0;
     }
   }, [story.id]);
@@ -124,6 +124,7 @@ export default function StoryReaderModal({
   }, [isLightboxOpen, prevStory, nextStory]);
 
   return (
+    // biome-ignore lint/a11y/useKeyWithClickEvents: native <dialog> handles Escape via onCancel and window keydown; onClick closes on backdrop click
     <dialog
       ref={dialogRef}
       aria-modal="true"
@@ -221,8 +222,8 @@ export default function StoryReaderModal({
 
             {/* Read-Aloud Story Paragraphs */}
             <div className="space-y-4 text-[16.5px] sm:text-[17px] leading-[1.72] text-[#2B2723]">
-              {story.paragraphs.map((paragraph, idx) => (
-                <p key={idx}>{paragraph}</p>
+              {story.paragraphs.map((paragraph) => (
+                <p key={paragraph}>{paragraph}</p>
               ))}
             </div>
 

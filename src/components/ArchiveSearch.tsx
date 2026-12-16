@@ -1,12 +1,12 @@
+import { Search, X } from 'lucide-react';
 import {
+  type KeyboardEvent as ReactKeyboardEvent,
   useCallback,
   useEffect,
   useMemo,
   useRef,
   useState,
-  type KeyboardEvent as ReactKeyboardEvent,
 } from 'react';
-import { Search, X } from 'lucide-react';
 import type { GalleryItem } from '../data/types';
 import type { ArchiveSearchGroup, ArchiveSearchHit } from '../utils/archiveSearch';
 import type { TabId } from '../utils/hashState';
@@ -119,7 +119,7 @@ export function ArchiveSearch({
 
   // Reset active option when query or result set changes
   useEffect(() => {
-    if (!showResults || flatOptions.length === 0) {
+    if (!showResults || !query.trim() || flatOptions.length === 0) {
       setActiveIndex(-1);
     } else {
       setActiveIndex(0);
@@ -137,7 +137,12 @@ export function ArchiveSearch({
       if ((event.metaKey || event.ctrlKey) && !event.altKey && event.key.toLowerCase() === 'k') {
         const target = event.target as HTMLElement | null;
         const tag = target?.tagName;
-        if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || target?.isContentEditable) {
+        if (
+          tag === 'INPUT' ||
+          tag === 'TEXTAREA' ||
+          tag === 'SELECT' ||
+          target?.isContentEditable
+        ) {
           return;
         }
         event.preventDefault();
@@ -313,19 +318,28 @@ export function ArchiveSearch({
                 <span>
                   {totalHits} {totalHits === 1 ? 'match' : 'matches'} for “{query.trim()}”
                 </span>
-                <span className="text-[11px] text-[#57524C]">↑↓ Navigate · Enter Open · Esc Close</span>
+                <span className="text-[11px] text-[#57524C]">
+                  ↑↓ Navigate · Enter Open · Esc Close
+                </span>
               </div>
 
               {groups.length === 0 ? (
                 <div className="p-4 text-sm text-[#57524C]">
-                  No verified records match “{query.trim()}”. Try a surname (e.g. Timmis), house number (e.g. 956), landmark (e.g. Ivy House), or year (e.g. 1964).
+                  No verified records match “{query.trim()}”. Try a surname (e.g. Timmis), house
+                  number (e.g. 956), landmark (e.g. Ivy House), or year (e.g. 1964).
                 </div>
               ) : (
                 groups.map((group) => {
                   const groupHeadingId = `archive-search-group-${group.tab}`;
                   const overflowOption = optionIndexByKey.get(`overflow:${group.section}`);
                   return (
-                    <div key={group.section} role="group" aria-labelledby={groupHeadingId} className="p-2">
+                    // biome-ignore lint/a11y/useSemanticElements: WAI-ARIA listbox group requires role="group"
+                    <div
+                      key={group.section}
+                      role="group"
+                      aria-labelledby={groupHeadingId}
+                      className="p-2"
+                    >
                       <div
                         id={groupHeadingId}
                         className="px-2 py-1 text-xs font-mono-ref uppercase tracking-wider text-[#9E3B2E] flex items-center justify-between"
@@ -335,9 +349,12 @@ export function ArchiveSearch({
                       </div>
                       <div className="space-y-0.5">
                         {group.hits.slice(0, 6).map((hit) => {
-                          const opt = optionIndexByKey.get(`hit:${hit.id}`)!;
+                          const opt = optionIndexByKey.get(`hit:${hit.id}`);
+                          if (!opt) return null;
                           const isActive = opt.index === activeIndex;
                           return (
+                            // biome-ignore lint/a11y/useFocusableInteractive: WAI-ARIA 1.2 combobox keeps focus on input via aria-activedescendant
+                            // biome-ignore lint/a11y/useKeyWithClickEvents: keyboard selection is handled by the combobox input
                             <div
                               key={hit.id}
                               ref={(el) => {
@@ -365,6 +382,8 @@ export function ArchiveSearch({
                           );
                         })}
                         {overflowOption && (
+                          // biome-ignore lint/a11y/useFocusableInteractive: WAI-ARIA 1.2 combobox keeps focus on input via aria-activedescendant
+                          // biome-ignore lint/a11y/useKeyWithClickEvents: keyboard selection is handled by the combobox input
                           <div
                             ref={(el) => {
                               optionRefs.current[overflowOption.index] = el;
