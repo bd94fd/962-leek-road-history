@@ -1,0 +1,131 @@
+name: Auto-Merge Stitch PRs
+
+on:
+  workflow_run:
+    workflows: ["CI"]
+    types: [completed]
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  auto-merge:
+    if: >-
+      github.event.workflow_run.event == 'pull_request' &&
+      github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Squash-merge eligible Stitch PR after CI passes
+        uses: actions/github-script@60a0d83039c74a4aee543508d2ffcb1c3799cdea # v7.0.1
+        with:
+          script: |
+            const run = context.payload.workflow_run;
+            const { owner, repo } = context.repo;
+            const headSha = run.head_sha;
+            const headBranch = run.head_branch;
+
+            if (!headBranch || !headBranch.startsWith('stitch/') || headBranch.startsWith('dependabot/')) {
+              core.info(`Skipping branch "${headBranch}": not an eligible stitch/* branch.`);
+              return;
+            }
+
+            // Look up PRs from workflow_run payload, falling back to open PRs matching head branch
+            const candidateNumbers = new Set(
+              (run.pull_requests || []).map((pr) => pr.number).filter(Boolean)
+            );
+
+            if (candidateNumbers.size === 0) {
+              const { data: openPrs } = await github.rest.pulls.list({
+                owner,
+                repo,
+                state: 'open',
+                head: `${owner}:${headBranch}`,
+                base: 'main',
+                per_page: 10,
+              });
+              for (const pr of openPrs) {
+                candidateNumbers.add(pr.number);
+              }
+            }
+
+            if (candidateNumbers.size === 0) {
+              core.info(`No open PR found for branch "${headBranch}" (${headSha}).`);
+              return;
+            }
+
+            for (const pullNumber of candidateNumbers) {
+              const { data: pr } = await github.rest.pulls.get({
+                owner,
+                repo,
+                pull_number: pullNumber,
+              });
+
+              const headRepoFullName = pr.head?.repo?.full_name;
+              const baseRepoFullName = pr.base?.repo?.full_name;
+              const authorLogin = pr.user?.login;
+              const prHeadRef = pr.head?.ref || '';
+
+              if (pr.state !== 'open') {
+                core.info(`PR #${pullNumber}: skipping (state=${pr.state}).`);
+                continue;
+              }
+              if (pr.draft) {
+                core.info(`PR #${pullNumber}: skipping (draft=true).`);
+                continue;
+              }
+              if (!headRepoFullName || headRepoFullName !== baseRepoFullName) {
+                core.info(`PR #${pullNumber}: skipping (fork PR: ${headRepoFullName} != ${baseRepoFullName}).`);
+                continue;
+              }
+              if (pr.base?.ref !== 'main') {
+                core.info(`PR #${pullNumber}: skipping (base=${pr.base?.ref}, expected main).`);
+                continue;
+              }
+              if (pr.head?.sha !== headSha) {
+                core.info(`PR #${pullNumber}: skipping (head SHA ${pr.head?.sha} != CI SHA ${headSha}).`);
+                continue;
+              }
+              if (!prHeadRef.startsWith('stitch/') || prHeadRef.startsWith('dependabot/')) {
+                core.info(`PR #${pullNumber}: skipping (head ref "${prHeadRef}" not eligible).`);
+                continue;
+              }
+              if (authorLogin !== 'google-labs-stitch[bot]') {
+                core.info(`PR #${pullNumber}: skipping (author "${authorLogin}" != google-labs-stitch[bot]).`);
+                continue;
+              }
+
+              core.info(`PR #${pullNumber} ("${pr.title}") passed all guards; squash-merging...`);
+              try {
+                await github.rest.pulls.merge({
+                  owner,
+                  repo,
+                  pull_number: pullNumber,
+                  merge_method: 'squash',
+                  sha: headSha,
+                });
+                core.info(`PR #${pullNumber} squash-merged successfully.`);
+              } catch (err) {
+                const status = err?.status;
+                if (status === 405 || status === 409) {
+                  core.warning(`PR #${pullNumber} could not be merged (HTTP ${status}): ${err.message}`);
+                  continue;
+                }
+                throw err;
+              }
+
+              try {
+                await github.rest.git.deleteRef({
+                  owner,
+                  repo,
+                  ref: `heads/${prHeadRef}`,
+                });
+                core.info(`Deleted head branch "${prHeadRef}".`);
+              } catch (err) {
+                if (err?.status === 422) {
+                  core.info(`Branch "${prHeadRef}" was already deleted (HTTP 422).`);
+                } else {
+                  core.warning(`Failed to delete branch "${prHeadRef}": ${err.message}`);
+                }
+              }
+            }

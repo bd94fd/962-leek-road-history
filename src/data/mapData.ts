@@ -1,4 +1,7 @@
+import { CORRIDOR_CENTER } from './corridorCenter';
 import type { SourceId } from './sources';
+
+export { CORRIDOR_CENTER };
 
 export type MapPinCategory =
   'Core Landmark' | 'Terrace & Architecture' | 'Historic Photo' | 'Geology & Mining';
@@ -135,15 +138,6 @@ export const LOCAL_MAP_PLATES: Readonly<Record<LocalMapPlate['layerId'], LocalMa
     ],
   },
 };
-
-export const CORRIDOR_CENTER = {
-  lat: 53.02656,
-  lon: -2.15276,
-  zoom: 16,
-  gridRef: 'SJ 898 477',
-  gridSquare: 'SJ8947',
-  postcode: 'ST1 6AT',
-} as const;
 
 export const BASE_LAYERS: readonly MapBaseLayer[] = [
   {

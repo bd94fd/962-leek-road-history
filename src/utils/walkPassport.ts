@@ -1,10 +1,14 @@
 import { useCallback, useMemo, useSyncExternalStore } from 'react';
-import { LOCAL_STORIES, WALKING_ADVENTURES, type WalkingAdventureId } from '../data/localStories';
+import {
+  LOCAL_STORY_SUMMARIES,
+  WALKING_ADVENTURES_INDEX,
+  type WalkingAdventureId,
+} from '../data/localStoriesIndex';
 
 export const WALK_PASSPORT_STORAGE_KEY = 'bucknall-walk-passport-v1';
 
-const VALID_STORY_IDS = new Set<string>(LOCAL_STORIES.map((story) => story.id));
-export const TOTAL_WALK_STORIES = LOCAL_STORIES.length;
+const VALID_STORY_IDS = new Set<string>(LOCAL_STORY_SUMMARIES.map((story) => story.id));
+export const TOTAL_WALK_STORIES = LOCAL_STORY_SUMMARIES.length;
 
 export interface TrailProgress {
   adventureId: WalkingAdventureId;
@@ -107,8 +111,10 @@ export function resetWalkPassport(): void {
 }
 
 export function getTrailProgress(spottedSet: ReadonlySet<string>): TrailProgress[] {
-  return WALKING_ADVENTURES.map((adventure) => {
-    const trailStories = LOCAL_STORIES.filter((story) => story.adventureId === adventure.id);
+  return WALKING_ADVENTURES_INDEX.map((adventure) => {
+    const trailStories = LOCAL_STORY_SUMMARIES.filter(
+      (story) => story.adventureId === adventure.id
+    );
     const spotted = trailStories.filter((story) => spottedSet.has(story.id)).length;
     const total = trailStories.length;
     return {

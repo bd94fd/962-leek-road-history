@@ -17,6 +17,9 @@ interface ArchiveSearchProps {
   onSelectHit: (hit: ArchiveSearchHit) => void;
   onViewAllInSection: (tab: TabId, query: string) => void;
   onSelectGalleryItem: (item: GalleryItem) => void;
+  isMobileOpen?: boolean;
+  focusTrigger?: number;
+  onRequestCloseMobile?: () => void;
 }
 
 type FlatSearchOption =
@@ -39,6 +42,9 @@ export function ArchiveSearch({
   onSelectHit,
   onViewAllInSection,
   onSelectGalleryItem,
+  isMobileOpen = false,
+  focusTrigger = 0,
+  onRequestCloseMobile,
 }: ArchiveSearchProps) {
   const [query, setQuery] = useState('');
   const [open, setOpen] = useState(false);
@@ -136,6 +142,21 @@ export function ArchiveSearch({
     optionRefs.current[activeIndex]?.scrollIntoView?.({ block: 'nearest' });
   }, [activeIndex]);
 
+  // Focus search input after mobile panel expands or when explicitly triggered
+  const prevMobileOpenRef = useRef(isMobileOpen);
+  const prevFocusTriggerRef = useRef(focusTrigger);
+  useEffect(() => {
+    const mobileJustOpened = isMobileOpen && !prevMobileOpenRef.current;
+    const triggerIncremented = focusTrigger !== prevFocusTriggerRef.current && focusTrigger > 0;
+    prevMobileOpenRef.current = isMobileOpen;
+    prevFocusTriggerRef.current = focusTrigger;
+
+    if (mobileJustOpened || triggerIncremented) {
+      ensureSearchLoaded();
+      inputRef.current?.focus();
+    }
+  }, [isMobileOpen, focusTrigger, ensureSearchLoaded]);
+
   useEffect(() => {
     const handleGlobalKey = (event: KeyboardEvent) => {
       if ((event.metaKey || event.ctrlKey) && !event.altKey && event.key.toLowerCase() === 'k') {
@@ -153,15 +174,19 @@ export function ArchiveSearch({
         ensureSearchLoaded();
         inputRef.current?.focus();
         setOpen(true);
-      } else if (event.key === 'Escape' && open) {
-        setOpen(false);
-        setActiveIndex(-1);
-        inputRef.current?.focus();
+      } else if (event.key === 'Escape') {
+        if (open) {
+          setOpen(false);
+          setActiveIndex(-1);
+          inputRef.current?.focus();
+        } else if (isMobileOpen && containerRef.current?.contains(document.activeElement)) {
+          onRequestCloseMobile?.();
+        }
       }
     };
     window.addEventListener('keydown', handleGlobalKey);
     return () => window.removeEventListener('keydown', handleGlobalKey);
-  }, [open, ensureSearchLoaded]);
+  }, [open, isMobileOpen, onRequestCloseMobile, ensureSearchLoaded]);
 
   useEffect(() => {
     if (!open) return;
@@ -196,8 +221,13 @@ export function ArchiveSearch({
     if (event.key === 'Escape') {
       if (open) {
         event.preventDefault();
+        event.stopPropagation();
         setOpen(false);
         setActiveIndex(-1);
+      } else if (isMobileOpen && onRequestCloseMobile) {
+        event.preventDefault();
+        event.stopPropagation();
+        onRequestCloseMobile();
       }
       return;
     }

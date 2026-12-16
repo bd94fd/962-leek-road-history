@@ -17,17 +17,28 @@ import {
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { resolveEvidenceItems } from '../data/evidenceLinks';
 import { GALLERY_BY_FILE } from '../data/galleryData';
-import { type EnrichedLocalStory, getAdventureById } from '../data/localStories';
+import {
+  ENRICHED_LOCAL_STORIES,
+  type EnrichedLocalStory,
+  getAdventureById,
+} from '../data/localStories';
 import { SOURCES } from '../data/sources';
 import type { GalleryItem } from '../data/types';
 import { useWalkPassport } from '../utils/walkPassport';
 import { CitationList } from './CitationList';
 import { ResponsivePicture } from './ResponsivePicture';
 
+const ENRICHED_STORY_BY_ID = new Map<string, EnrichedLocalStory>(
+  ENRICHED_LOCAL_STORIES.map((entry) => [entry.id, entry])
+);
+
 interface StoryReaderModalProps {
-  story: EnrichedLocalStory;
-  stories: readonly EnrichedLocalStory[];
-  onNavigate: (story: EnrichedLocalStory) => void;
+  story?: EnrichedLocalStory;
+  stories?: readonly EnrichedLocalStory[];
+  storyId?: string;
+  storyIds?: readonly string[];
+  onNavigate?: (story: EnrichedLocalStory) => void;
+  onNavigateId?: (storyId: string) => void;
   onClose: () => void;
   onShowOnMap: (landmarkId: string) => void;
   onSelectImage: (item: GalleryItem, items?: GalleryItem[]) => void;
@@ -62,21 +73,45 @@ function selectPreferredVoice(): SpeechSynthesisVoice | null {
 }
 
 export default function StoryReaderModal({
-  story,
-  stories,
+  story: storyProp,
+  stories: storiesProp,
+  storyId,
+  storyIds,
   onNavigate,
+  onNavigateId,
   onClose,
   onShowOnMap,
   onSelectImage,
   isLightboxOpen = false,
 }: StoryReaderModalProps) {
+  const stories = useMemo<readonly EnrichedLocalStory[]>(() => {
+    if (storiesProp && storiesProp.length > 0) return storiesProp;
+    if (storyIds && storyIds.length > 0) {
+      const resolved = storyIds
+        .map((id) => ENRICHED_STORY_BY_ID.get(id))
+        .filter((entry): entry is EnrichedLocalStory => Boolean(entry));
+      if (resolved.length > 0) return resolved;
+    }
+    return ENRICHED_LOCAL_STORIES;
+  }, [storiesProp, storyIds]);
+
+  const story = useMemo<EnrichedLocalStory>(() => {
+    if (storyProp) return storyProp;
+    if (storyId) {
+      return ENRICHED_STORY_BY_ID.get(storyId) ?? stories[0] ?? ENRICHED_LOCAL_STORIES[0];
+    }
+    return stories[0] ?? ENRICHED_LOCAL_STORIES[0];
+  }, [storyProp, storyId, stories]);
+
   const dialogRef = useRef<HTMLDialogElement | null>(null);
   const closeBtnRef = useRef<HTMLButtonElement | null>(null);
   const scrollBodyRef = useRef<HTMLDivElement | null>(null);
   const onCloseRef = useRef(onClose);
   const onNavigateRef = useRef(onNavigate);
+  const onNavigateIdRef = useRef(onNavigateId);
   onCloseRef.current = onClose;
   onNavigateRef.current = onNavigate;
+  onNavigateIdRef.current = onNavigateId;
 
   const { isSpotted, toggleSpotted } = useWalkPassport();
   const spotted = isSpotted(story.id);
@@ -217,7 +252,8 @@ export default function StoryReaderModal({
   const handleNavigate = useCallback(
     (target: EnrichedLocalStory) => {
       stopSpeech();
-      onNavigateRef.current(target);
+      onNavigateRef.current?.(target);
+      onNavigateIdRef.current?.(target.id);
     },
     [stopSpeech]
   );
@@ -269,12 +305,16 @@ export default function StoryReaderModal({
     };
   }, []);
 
-  // Scroll reader body back to top when switching between stories
+  // Scroll reader body back to top and ensure focus stays inside dialog when switching stops
   useEffect(() => {
     if (story.id && scrollBodyRef.current) {
       scrollBodyRef.current.scrollTop = 0;
     }
-  }, [story.id]);
+    const dialog = dialogRef.current;
+    if (story.id && dialog && !isLightboxOpen && !dialog.contains(document.activeElement)) {
+      closeBtnRef.current?.focus();
+    }
+  }, [story.id, isLightboxOpen]);
 
   // Keyboard navigation (Escape, ArrowLeft, ArrowRight) when Lightbox is not open on top
   useEffect(() => {
@@ -369,18 +409,18 @@ export default function StoryReaderModal({
           </div>
         </header>
 
+        {/* Visually hidden polite announcer for stop changes */}
+        <div role="status" aria-live="polite" className="sr-only">
+          Stop {safeIndex + 1} of {stories.length}: {story.title}
+        </div>
+
         {/* Scrollable Illustrated Story Body */}
         <div ref={scrollBodyRef} className="flex-1 min-h-0 overflow-y-auto">
           <div className="px-4 sm:px-8 pt-5 pb-7 space-y-6 max-w-2xl mx-auto">
             {/* Refined Arched Archival Photo Hero */}
             {heroGalleryItem && (
               <figure className="bg-[#F2ECE0] rounded-3xl border border-[#DDD3C2] p-3 sm:p-4 space-y-2.5 shadow-xs">
-                <button
-                  type="button"
-                  onClick={() => onSelectImage(heroGalleryItem, storyPhotos)}
-                  aria-label={`Zoom photograph: ${heroGalleryItem.caption}`}
-                  className="block w-full relative group cursor-pointer rounded-t-[2.25rem] rounded-b-2xl overflow-hidden bg-[#1A1816] focus-visible:outline-[#1F5E5B] focus-visible:outline-offset-2"
-                >
+                <div className="relative group rounded-t-[2.25rem] rounded-b-2xl overflow-hidden bg-[#1A1816] has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-[#1F5E5B]">
                   <ResponsivePicture
                     file={heroGalleryItem.file}
                     alt={heroGalleryItem.alt}
@@ -407,11 +447,18 @@ export default function StoryReaderModal({
                       {story.era}
                     </span>
                   </div>
-                  <span className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-black/70 text-white text-xs font-medium backdrop-blur-xs border border-white/15">
-                    <Expand className="w-3.5 h-3.5" aria-hidden="true" />
-                    <span>Tap to zoom</span>
-                  </span>
-                </button>
+                  <button
+                    type="button"
+                    onClick={() => onSelectImage(heroGalleryItem, storyPhotos)}
+                    aria-label={`Zoom photograph: ${heroGalleryItem.caption}`}
+                    className="absolute inset-0 z-10 flex items-end justify-end p-3 cursor-pointer focus:outline-none"
+                  >
+                    <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-black/70 text-white text-xs font-medium backdrop-blur-xs border border-white/15">
+                      <Expand className="w-3.5 h-3.5" aria-hidden="true" />
+                      <span>Tap to zoom</span>
+                    </span>
+                  </button>
+                </div>
                 <figcaption className="px-1 text-xs text-[#57524C] leading-snug">
                   <strong className="text-[#1F1C18]">{heroGalleryItem.date}</strong> ·{' '}
                   {heroGalleryItem.caption}
@@ -444,7 +491,6 @@ export default function StoryReaderModal({
                       type="button"
                       onClick={handleTogglePlayPause}
                       aria-label={isPlaying && !isPaused ? 'Pause read-aloud' : 'Play read-aloud'}
-                      aria-pressed={isPlaying && !isPaused}
                       className="inline-flex items-center justify-center w-12 h-12 rounded-full bg-[#9B3D26] text-white hover:bg-[#7F301D] transition-colors cursor-pointer shrink-0 shadow-xs"
                     >
                       {isPlaying && !isPaused ? (
@@ -472,7 +518,7 @@ export default function StoryReaderModal({
                         aria-valuemin={0}
                         aria-valuemax={100}
                         aria-valuenow={readAloudPercent}
-                        className="h-2 w-full rounded-full bg-[#DFD6C5] overflow-hidden"
+                        className="h-2 w-full rounded-full bg-[#F8F5EE] border border-control-border overflow-hidden"
                       >
                         <div
                           className="h-full bg-[#1F5E5B] rounded-full transition-[width] duration-300 motion-reduce:transition-none"
@@ -490,7 +536,7 @@ export default function StoryReaderModal({
                       {speechRate === 0.85 ? 'Slow 0.85x' : 'Normal 1.0x'}
                     </button>
                   </div>
-                  <p className="text-[11px] text-[#57524C] pl-15">
+                  <p role="status" aria-live="polite" className="text-[11px] text-[#57524C] pl-15">
                     {isPlaying
                       ? isPaused
                         ? 'Paused — tap play to continue reading aloud.'
@@ -585,10 +631,10 @@ export default function StoryReaderModal({
                       onClick={() => onSelectImage(photo, storyPhotos)}
                       className="shrink-0 w-44 sm:w-48 text-left rounded-xl overflow-hidden bg-white border border-[#DFD8CC] hover:border-[#9B3D26] transition-colors cursor-pointer group"
                     >
-                      <div className="h-28 bg-[#EFEAE0] overflow-hidden">
+                      <span className="block h-28 bg-[#EFEAE0] overflow-hidden">
                         <ResponsivePicture
                           file={photo.file}
-                          alt={photo.alt}
+                          alt=""
                           variant={photo.variant}
                           mode="thumbnail"
                           sizes="192px"
@@ -599,10 +645,10 @@ export default function StoryReaderModal({
                           pictureClassName="block w-full h-full"
                           className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-200 motion-reduce:transform-none"
                         />
-                      </div>
-                      <p className="p-2 text-xs text-[#1F1C18] font-medium leading-snug line-clamp-2">
+                      </span>
+                      <span className="block p-2 text-xs text-[#1F1C18] font-medium leading-snug line-clamp-2">
                         {photo.date} · {photo.caption}
-                      </p>
+                      </span>
                     </button>
                   ))}
                 </div>
@@ -626,9 +672,14 @@ export default function StoryReaderModal({
         <footer className="shrink-0 px-4 sm:px-6 py-3 bg-[#F2ECE0] border-t border-[#DDD3C2] flex items-center justify-between gap-3">
           <button
             type="button"
-            disabled={!prevStory}
-            onClick={() => prevStory && handleNavigate(prevStory)}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2.5 min-h-[48px] rounded-xl bg-[#F8F5EE] text-[#1F1C18] border border-control-border hover:bg-white disabled:opacity-40 disabled:cursor-not-allowed text-xs sm:text-sm font-semibold transition-colors cursor-pointer shrink-0"
+            aria-disabled={!prevStory || undefined}
+            onClick={() => {
+              if (!prevStory) return;
+              handleNavigate(prevStory);
+            }}
+            className={`inline-flex items-center gap-1.5 px-3.5 py-2.5 min-h-[48px] rounded-xl bg-[#F8F5EE] text-[#1F1C18] border border-control-border text-xs sm:text-sm font-semibold transition-colors shrink-0 ${
+              prevStory ? 'hover:bg-white cursor-pointer' : 'opacity-40 cursor-not-allowed'
+            }`}
           >
             <ChevronLeft className="w-4 h-4 shrink-0" aria-hidden="true" />
             <span>Previous Stop</span>
@@ -636,9 +687,14 @@ export default function StoryReaderModal({
 
           <button
             type="button"
-            disabled={!nextStory}
-            onClick={() => nextStory && handleNavigate(nextStory)}
-            className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 min-h-[48px] max-w-[60%] rounded-xl bg-[#9B3D26] text-white hover:bg-[#7F301D] disabled:opacity-40 disabled:cursor-not-allowed text-xs sm:text-sm font-semibold transition-colors cursor-pointer"
+            aria-disabled={!nextStory || undefined}
+            onClick={() => {
+              if (!nextStory) return;
+              handleNavigate(nextStory);
+            }}
+            className={`inline-flex items-center justify-center gap-1.5 px-4 py-2.5 min-h-[48px] max-w-[60%] rounded-xl bg-[#9B3D26] text-white text-xs sm:text-sm font-semibold transition-colors ${
+              nextStory ? 'hover:bg-[#7F301D] cursor-pointer' : 'opacity-40 cursor-not-allowed'
+            }`}
           >
             <span className="truncate">
               {nextStory ? `Next Stop: ${nextStory.title}` : 'End of Trail'}

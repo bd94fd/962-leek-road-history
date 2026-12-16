@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { GALLERY_ITEMS } from '../data/galleryData';
+import { ENRICHED_LOCAL_STORIES, WALKING_ADVENTURES } from '../data/localStories';
 import { TERRACE_SALES } from '../data/pricesData';
 import { RESIDENTS } from '../data/residentsData';
 import { TIMELINE } from '../data/timelineData';
@@ -7,10 +8,12 @@ import {
   matchesGalleryQuery,
   matchesResidentQuery,
   matchesSaleQuery,
+  matchesStoryQuery,
   matchesTimelineQuery,
   normalizeQuery,
   searchArchive,
 } from './archiveSearch';
+import { buildHashState, parseHashState } from './hashState';
 
 describe('archiveSearch predicates', () => {
   it('normalizes whitespace and casing', () => {
@@ -96,5 +99,33 @@ describe('archiveSearch predicates', () => {
     const storiesGroup = storyGroups.find((g) => g.section === 'Stories');
     expect(storiesGroup).toBeDefined();
     expect(storiesGroup?.hits[0].story).toBeDefined();
+  });
+
+  it('matches local stories across title, hook, paragraphs, spotToday, and didYouKnow and indexes Walking Trails', () => {
+    const sample = ENRICHED_LOCAL_STORIES[0];
+    expect(matchesStoryQuery(sample, '')).toBe(true);
+    expect(matchesStoryQuery(sample, normalizeQuery(sample.title))).toBe(true);
+    expect(matchesStoryQuery(sample, normalizeQuery(sample.spotToday.slice(0, 18)))).toBe(true);
+    expect(matchesStoryQuery(sample, normalizeQuery(sample.didYouKnow.slice(0, 18)))).toBe(true);
+    expect(matchesStoryQuery(sample, 'definitely-nonexistent-story-token')).toBe(false);
+
+    const trailSample = WALKING_ADVENTURES[0];
+    const trailGroups = searchArchive(trailSample.title);
+    const trailsGroup = trailGroups.find((g) => g.section === 'Walking Trails');
+    expect(trailsGroup).toBeDefined();
+    expect(trailsGroup?.hits.some((h) => h.adventureId === trailSample.id)).toBe(true);
+  });
+
+  it('round-trips #story= deep links through buildHashState and parseHashState', () => {
+    const hash = buildHashState({
+      tab: 'explore',
+      cat: 'All',
+      img: null,
+      story: 'steam-trains-down-the-road',
+    });
+    expect(hash).toBe('#tab=explore&story=steam-trains-down-the-road');
+    const parsed = parseHashState(hash);
+    expect(parsed.tab).toBe('explore');
+    expect(parsed.story).toBe('steam-trains-down-the-road');
   });
 });

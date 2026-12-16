@@ -68,7 +68,7 @@ describe('962 Leek Road House History Archive — Bundle 4 & regression tests', 
     localStorage.clear();
   });
 
-  it('renders skip link, semantic landmarks, Overview key facts, citations, films with new-tab notices, and distinct hero alt text under Our House (#tab=overview)', () => {
+  it('renders skip link, semantic landmarks, Overview key facts, citations, films with new-tab notices, and distinct hero alt text under Our House (#tab=overview)', async () => {
     window.history.replaceState(null, '', '/#tab=overview');
     render(<App />);
 
@@ -85,7 +85,9 @@ describe('962 Leek Road House History Archive — Bundle 4 & regression tests', 
     expect(
       screen.getByRole('heading', { level: 1, name: /Bucknall & the Caldon Canal/i })
     ).toBeTruthy();
-    expect(screen.getByRole('heading', { level: 2, name: 'Executive Headline' })).toBeTruthy();
+    expect(
+      await screen.findByRole('heading', { level: 2, name: 'Executive Headline' })
+    ).toBeTruthy();
     expect(screen.getAllByText(/Nos\. 16–81/i).length).toBeGreaterThan(0);
 
     for (const fact of KEY_FACTS) {
@@ -1307,8 +1309,11 @@ describe('962 Leek Road House History Archive — Bundle 4 & regression tests', 
 
     try {
       const { unmount } = render(<App />);
-      expect(observeMock).toHaveBeenCalledTimes(1);
+      expect(observeMock).toHaveBeenCalledTimes(2);
       expect(document.documentElement.style.getPropertyValue('--sticky-nav-height')).toBe('64px');
+      expect(document.documentElement.style.getPropertyValue('--mobile-bottom-nav-height')).toBe(
+        '64px'
+      );
 
       rectSpy.mockReturnValue({
         width: 1200,
@@ -1324,11 +1329,16 @@ describe('962 Leek Road House History Archive — Bundle 4 & regression tests', 
       act(() => {
         resizeCallback?.([], {} as ResizeObserver);
       });
-      expect(document.documentElement.style.getPropertyValue('--sticky-nav-height')).toBe('78px');
+      expect(document.documentElement.style.getPropertyValue('--mobile-bottom-nav-height')).toBe(
+        '78px'
+      );
 
       unmount();
-      expect(disconnectMock).toHaveBeenCalledTimes(1);
+      expect(disconnectMock).toHaveBeenCalledTimes(2);
       expect(document.documentElement.style.getPropertyValue('--sticky-nav-height')).toBe('');
+      expect(document.documentElement.style.getPropertyValue('--mobile-bottom-nav-height')).toBe(
+        ''
+      );
     } finally {
       rectSpy.mockRestore();
       vi.unstubAllGlobals();
@@ -1372,7 +1382,9 @@ describe('962 Leek Road House History Archive — Bundle 4 & regression tests', 
       await waitFor(() => {
         expect(document.querySelectorAll('.print-section')).toHaveLength(0);
       });
-      expect(screen.getByRole('tabpanel')).toBeTruthy();
+      expect(screen.getAllByRole('tabpanel').length).toBeGreaterThanOrEqual(1);
+      expect(document.getElementById('panel-house')).toBeTruthy();
+      expect(document.getElementById('house-panel-overview')).toBeTruthy();
       expect(screen.getByRole('button', { name: 'Print Dossier' }).hasAttribute('disabled')).toBe(
         false
       );
@@ -1888,5 +1900,72 @@ describe('962 Leek Road House History Archive — Bundle 4 & regression tests', 
     expect(retryImgBtn).toBeTruthy();
     await user.click(retryImgBtn);
     expect(screen.queryByRole('button', { name: /Retry image/i })).toBeNull();
+  });
+
+  it('enforces header z-40 stacking, mobile search focus & two-step Escape, AccessibleTabList semantics, ExploreTab search, #story= hash sync, and AVIF Lightbox preloading', async () => {
+    const user = userEvent.setup();
+    window.history.replaceState(null, '', '/');
+    render(<App />);
+
+    // 1. Header establishes z-40 stacking context above sticky nav
+    const header = screen.getByRole('banner');
+    expect(header.className).toContain('z-40');
+
+    // 2. Mobile search drawer opens with aria-controls, receives focus, and closes via two-step Escape
+    const mobileSearchToggle = screen.getByRole('button', { name: /Open archive search/i });
+    expect(mobileSearchToggle.getAttribute('aria-controls')).toBe('mobile-archive-search-panel');
+    await user.click(mobileSearchToggle);
+    const mobilePanel = must(document.getElementById('mobile-archive-search-panel'), 'mobilePanel');
+    expect(mobilePanel.classList.contains('hidden')).toBe(false);
+    const mobileInput = within(mobilePanel).getByRole('combobox');
+    await waitFor(() => {
+      expect(document.activeElement).toBe(mobileInput);
+    });
+    // Step 1: Escape closes the search popover while keeping focus in the input
+    await user.keyboard('{Escape}');
+    expect(mobileSearchToggle.getAttribute('aria-expanded')).toBe('true');
+    // Step 2: Second Escape collapses the mobile drawer and restores focus to toggle
+    await user.keyboard('{Escape}');
+    await waitFor(() => {
+      expect(mobileSearchToggle.getAttribute('aria-expanded')).toBe('false');
+      expect(mobilePanel.classList.contains('hidden')).toBe(true);
+    });
+
+    // 3. AccessibleTabList omits dangling aria-controls on inactive tabs
+    const primaryTabs = within(
+      screen.getByRole('navigation', { name: 'Archive sections' })
+    ).getAllByRole('tab');
+    const inactiveTabs = primaryTabs.filter((tab) => tab.getAttribute('aria-selected') === 'false');
+    expect(inactiveTabs.length).toBeGreaterThan(0);
+    for (const tab of inactiveTabs) {
+      expect(tab.hasAttribute('aria-controls')).toBe(false);
+    }
+
+    // 4. ExploreTab inline search filters stories and keeps zero block children inside buttons
+    const exploreSearch = screen.getByLabelText('Search local stories and trails');
+    await user.type(exploreSearch, 'Bucknall');
+    await waitFor(() => {
+      expect(screen.getByText(/Showing \d+ of \d+ stories for “Bucknall”/i)).toBeTruthy();
+    });
+    const storyButtons = screen.getAllByRole('button', { name: /Read story/i });
+    expect(storyButtons.length).toBeGreaterThan(0);
+    for (const btn of storyButtons) {
+      expect(btn.querySelector('div, p, h1, h2, h3, h4, section, article')).toBeNull();
+    }
+
+    // 5. Opening a story syncs #story= in URL hash and clears it on close
+    await user.click(storyButtons[0]);
+    const storyDialog = await screen.findByRole('dialog');
+    expect(window.location.hash).toContain('story=');
+    await user.click(within(storyDialog).getByRole('button', { name: 'Close story' }));
+    expect(window.location.hash).not.toContain('story=');
+
+    // 6. LightboxModal selectNeighborPreloadUrl prefers AVIF when supported and falls back cleanly
+    const avifCandidate = must(
+      GALLERY_ITEMS.find((item) => Boolean(item.variant?.avif?.w1600 && item.variant?.w1600)),
+      'avifCandidate'
+    );
+    expect(selectNeighborPreloadUrl(avifCandidate, 1280, true)).toMatch(/\.avif$/);
+    expect(selectNeighborPreloadUrl(avifCandidate, 1280, false)).toMatch(/\.webp$/);
   });
 });

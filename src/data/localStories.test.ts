@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { wgs84ToOsgb36EastNorth } from '../utils/osgb';
 import { computeChainedLoopWalkingTime } from '../utils/walkingDistance';
+import { CORRIDOR_CENTER as LIGHTWEIGHT_CORRIDOR_CENTER } from './corridorCenter';
 import { GALLERY_ITEMS } from './galleryData';
 import imageManifest from './imageManifest.json';
 import {
@@ -9,6 +10,7 @@ import {
   LOCAL_STORIES,
   WALKING_ADVENTURES,
 } from './localStories';
+import { LOCAL_STORY_SUMMARIES, WALKING_ADVENTURES_INDEX } from './localStoriesIndex';
 import { CORRIDOR_CENTER, MAP_LANDMARKS } from './mapData';
 import { SOURCES } from './sources';
 import { TIMELINE } from './timelineData';
@@ -146,6 +148,29 @@ describe('localStories verified archive dataset', () => {
           ).toBe(true);
         }
       }
+    }
+  });
+
+  it('keeps lightweight localStoriesIndex.ts and corridorCenter.ts in 1:1 parity with canonical datasets', () => {
+    expect(LIGHTWEIGHT_CORRIDOR_CENTER).toEqual(CORRIDOR_CENTER);
+    expect(WALKING_ADVENTURES_INDEX).toHaveLength(WALKING_ADVENTURES.length);
+    for (let i = 0; i < WALKING_ADVENTURES.length; i++) {
+      expect(WALKING_ADVENTURES_INDEX[i].id).toBe(WALKING_ADVENTURES[i].id);
+      expect(WALKING_ADVENTURES_INDEX[i].title).toBe(WALKING_ADVENTURES[i].title);
+      expect(WALKING_ADVENTURES_INDEX[i].durationLabel).toBe(WALKING_ADVENTURES[i].durationLabel);
+    }
+
+    expect(LOCAL_STORY_SUMMARIES).toHaveLength(ENRICHED_LOCAL_STORIES.length);
+    for (let i = 0; i < ENRICHED_LOCAL_STORIES.length; i++) {
+      const summary = LOCAL_STORY_SUMMARIES[i];
+      const full = ENRICHED_LOCAL_STORIES[i];
+      expect(summary.id).toBe(full.id);
+      expect(summary.adventureId).toBe(full.adventureId);
+      expect(summary.landmarkId).toBe(full.landmarkId);
+      expect(summary.title).toBe(full.title);
+      expect(summary.hook).toBe(full.hook);
+      expect(summary.era).toBe(full.era);
+      expect(summary.walk.minutes).toBe(full.walk.minutes);
     }
   });
 });
