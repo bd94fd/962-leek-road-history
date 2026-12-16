@@ -1,8 +1,10 @@
-import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { Profiler } from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { GALLERY_ITEMS } from '../data/galleryData';
 import { VIDEOS } from '../data/overviewData';
+import { TIMELINE_SPATIAL_LAYERS } from '../data/timelineSpatialLayers';
 import { getOverviewVideoId } from '../utils/recordIds';
 import ExploreTab from './ExploreTab';
 import GalleryView from './GalleryView';
@@ -11,6 +13,7 @@ import LightboxModal from './LightboxModal';
 import OverviewTab from './OverviewTab';
 import PricesTab from './PricesTab';
 import TerraceTab from './TerraceTab';
+import TimelineTab from './TimelineTab';
 
 afterEach(() => {
   cleanup();
@@ -81,7 +84,62 @@ describe('Visual presentation & mobile ergonomics refinements', () => {
 
     const stageImg = screen.getByTestId('lightbox-stage').querySelector('img');
     expect(stageImg?.className).toContain('max-h-full');
-    expect(stageImg?.className).toContain('sm:max-h-[60vh]');
+    expect(stageImg?.className).not.toContain('sm:max-h-[60vh]');
+    expect(screen.getByTestId('lightbox-panel').className).toContain('sm:h-[88vh]');
+    expect(screen.getByTestId('lightbox-stage').className).toContain('sm:px-16');
+    expect(screen.getByTestId('lightbox-transform-wrapper').className).toContain('h-full');
+    expect(screen.getByTestId('lightbox-transform-wrapper').className).toContain('w-full');
+
+    const metaList = document.getElementById('lightbox-meta');
+    expect(metaList).toBeTruthy();
+    const cellWrappers = metaList?.querySelectorAll(':scope > div') ?? [];
+    expect(cellWrappers.length).toBeGreaterThan(0);
+    for (const cell of cellWrappers) {
+      expect(cell.className).toContain('min-w-0');
+    }
+    const fileDd = metaList?.querySelector('dd.break-all');
+    expect(fileDd?.textContent).toBe(GALLERY_ITEMS[0].file);
+    expect(fileDd?.getAttribute('title')).toBe(GALLERY_ITEMS[0].file);
+  });
+
+  it('pins LightboxModal mobile navigation outside the Details scroll drawer and moves Download/Copy link into Details on mobile', () => {
+    const originalMatchMedia = window.matchMedia;
+    window.matchMedia = vi.fn().mockImplementation((query: string) => ({
+      matches: query === '(max-width: 639px)',
+      media: query,
+      onchange: null,
+      addEventListener: vi.fn(),
+      removeEventListener: vi.fn(),
+      addListener: vi.fn(),
+      removeListener: vi.fn(),
+      dispatchEvent: vi.fn(),
+    }));
+
+    try {
+      render(
+        <LightboxModal
+          item={GALLERY_ITEMS[0]}
+          items={GALLERY_ITEMS.slice(0, 3)}
+          onNavigate={vi.fn()}
+          onClose={vi.fn()}
+        />
+      );
+
+      const mobileFooter = screen.getByTestId('lightbox-mobile-nav-footer');
+      const detailsScroll = screen.getByTestId('lightbox-details-scroll');
+      expect(detailsScroll.contains(mobileFooter)).toBe(false);
+      expect(mobileFooter.className).toContain('shrink-0');
+      expect(within(mobileFooter).getByRole('button', { name: 'Previous image' })).toBeTruthy();
+      expect(within(mobileFooter).getByRole('button', { name: 'Next image' })).toBeTruthy();
+
+      const mobileActions = screen.getByTestId('lightbox-mobile-actions');
+      expect(
+        within(mobileActions).getByRole('button', { name: 'Copy link to image' })
+      ).toBeTruthy();
+      expect(within(mobileActions).getByRole('link', { name: /Download/i })).toBeTruthy();
+    } finally {
+      window.matchMedia = originalMatchMedia;
+    }
   });
 
   it('renders HorizontalScrollStrip edge cues when overflowing and centers the active pill', () => {
@@ -177,6 +235,176 @@ describe('Visual presentation & mobile ergonomics refinements', () => {
     fireEvent.scroll(southRegion);
     expect(screen.getByTestId('south-strip-fade-left')).toBeTruthy();
     expect(screen.getByTestId('south-strip-fade-right')).toBeTruthy();
+  });
+
+  it('bounds TerraceTab linked archival plate frames with overflow-hidden, full-size picture wrappers, and object-contain', () => {
+    render(<TerraceTab />);
+    const heading = screen.getByRole('heading', { name: /Linked Archival Plates for No\. 962/i });
+    const section = heading.parentElement;
+    expect(section).toBeTruthy();
+    const pictures = section?.querySelectorAll('picture') ?? [];
+    expect(pictures.length).toBeGreaterThan(0);
+
+    for (const picture of pictures) {
+      const frame = picture.parentElement;
+      expect(frame?.className).toContain('h-28');
+      expect(frame?.className).toContain('overflow-hidden');
+      expect(picture.className).toContain('w-full');
+      expect(picture.className).toContain('h-full');
+      const img = picture.querySelector('img');
+      expect(img?.className).toContain('max-h-full');
+      expect(img?.className).toContain('max-w-full');
+      expect(img?.className).toContain('object-contain');
+    }
+  });
+
+  it('renders TimelineTab era maps with adaptive framing, circular CSS dots, and mobile numbered badges + legend strip', async () => {
+    const user = userEvent.setup();
+    render(<TimelineTab onSelectImage={vi.fn()} onJumpToMap={vi.fn()} />);
+
+    const eraPanel = screen.getByRole('complementary', { name: 'Synchronized Era Map Panel' });
+    const mapFrame = within(eraPanel).getByTestId('timeline-era-map-frame');
+    expect(mapFrame.className).not.toContain('aspect-[4/3]');
+    expect(mapFrame.style.aspectRatio).toBeTruthy();
+    expect(mapFrame.querySelector('svg[preserveAspectRatio="none"]')).toBeNull();
+
+    const dots = within(eraPanel).getAllByTestId('timeline-pin-dot');
+    expect(dots.length).toBe(TIMELINE_SPATIAL_LAYERS.All.landmarks.length);
+    for (const dot of dots) {
+      expect(dot.className).toContain('rounded-full');
+    }
+
+    const badges = within(eraPanel).getAllByTestId('timeline-mobile-pin-badge');
+    expect(badges.length).toBe(TIMELINE_SPATIAL_LAYERS.All.landmarks.length);
+    expect(badges[0].textContent).toBe('1');
+
+    const legend = within(eraPanel).getByTestId('timeline-mobile-pin-legend');
+    expect(
+      within(legend).getByRole('button', {
+        name: `1. ${TIMELINE_SPATIAL_LAYERS.All.landmarks[0].label}`,
+      })
+    ).toBeTruthy();
+
+    // Switching to an uncalibrated alternate plate hides badges and mobile legend
+    await user.click(screen.getByRole('button', { name: /Victorian \(/i }));
+    const altPlateBtn = within(eraPanel).getByRole('button', { name: /012-SE/i });
+    await user.click(altPlateBtn);
+    expect(within(eraPanel).queryByTestId('timeline-mobile-pin-legend')).toBeNull();
+    expect(within(eraPanel).queryAllByTestId('timeline-mobile-pin-badge').length).toBe(0);
+  });
+
+  it('shows color-matched benchmark header pills in PricesTab and hides in-plot average labels below 480px', () => {
+    const OriginalResizeObserver = globalThis.ResizeObserver;
+    let observerCallback: ResizeObserverCallback | null = null;
+    class MockResizeObserver {
+      constructor(cb: ResizeObserverCallback) {
+        observerCallback = cb;
+      }
+      observe() {}
+      unobserve() {}
+      disconnect() {}
+    }
+    vi.stubGlobal('ResizeObserver', MockResizeObserver);
+
+    try {
+      render(<PricesTab />);
+
+      // Header pills always render both benchmark values
+      expect(screen.getAllByText('2026 avg £92,833').length).toBeGreaterThanOrEqual(1);
+      expect(screen.getAllByText('3-yr avg £90,100').length).toBeGreaterThanOrEqual(1);
+
+      // Wide chart (>= 480px) renders in-plot labels cleanly
+      expect(screen.getByTestId('chart-avg-label-2026')).toBeTruthy();
+      expect(screen.getByTestId('chart-avg-label-3yr')).toBeTruthy();
+
+      // Narrow mobile chart (300px) omits in-plot label boxes so they never overlap No. 962's 2006 marker
+      if (observerCallback) {
+        const cb = observerCallback as ResizeObserverCallback;
+        act(() => {
+          cb(
+            [{ contentRect: { width: 300 } } as unknown as ResizeObserverEntry],
+            {} as ResizeObserver
+          );
+        });
+      }
+      expect(screen.queryByTestId('chart-avg-label-2026')).toBeNull();
+      expect(screen.queryByTestId('chart-avg-label-3yr')).toBeNull();
+      expect(screen.getByText('2026 avg £92,833')).toBeTruthy();
+      expect(screen.getByText('3-yr avg £90,100')).toBeTruthy();
+    } finally {
+      vi.stubGlobal('ResizeObserver', OriginalResizeObserver);
+    }
+  });
+
+  it('avoids redundant React commits during unchanged-fade TerraceTab scrolls and zoomed LightboxModal pointerMove drags', async () => {
+    const user = userEvent.setup();
+    let terraceUpdates = 0;
+    render(
+      <Profiler
+        id="terrace"
+        onRender={(_id, phase) => {
+          if (phase === 'update') terraceUpdates += 1;
+        }}
+      >
+        <TerraceTab />
+      </Profiler>
+    );
+
+    const southRegion = screen.getByRole('region', { name: 'Southern block terrace bays' });
+    Object.defineProperty(southRegion, 'scrollWidth', { configurable: true, value: 980 });
+    Object.defineProperty(southRegion, 'clientWidth', { configurable: true, value: 340 });
+    Object.defineProperty(southRegion, 'scrollLeft', {
+      configurable: true,
+      writable: true,
+      value: 120,
+    });
+    // First scroll flips left/right fades to true
+    fireEvent.scroll(southRegion);
+    const commitsAfterInitialToggle = terraceUpdates;
+
+    // 20 subsequent scrolls where left & right fades stay true must trigger 0 React commits
+    for (let i = 1; i <= 20; i += 1) {
+      southRegion.scrollLeft = 120 + i * 5;
+      fireEvent.scroll(southRegion);
+    }
+    expect(terraceUpdates).toBe(commitsAfterInitialToggle);
+
+    cleanup();
+
+    // Zoomed LightboxModal pointerMove drag must trigger 0 React commits during pointermove
+    let lightboxUpdates = 0;
+    render(
+      <Profiler
+        id="lightbox"
+        onRender={(_id, phase) => {
+          if (phase === 'update') lightboxUpdates += 1;
+        }}
+      >
+        <LightboxModal
+          item={GALLERY_ITEMS[0]}
+          items={GALLERY_ITEMS.slice(0, 3)}
+          onNavigate={vi.fn()}
+          onClose={vi.fn()}
+        />
+      </Profiler>
+    );
+
+    await user.click(screen.getByRole('button', { name: 'Zoom in' }));
+    const stage = screen.getByTestId('lightbox-stage');
+    fireEvent.pointerDown(stage, { pointerId: 1, button: 0, clientX: 200, clientY: 200 });
+    const commitsAfterPointerDown = lightboxUpdates;
+
+    for (let i = 1; i <= 20; i += 1) {
+      fireEvent.pointerMove(stage, {
+        pointerId: 1,
+        clientX: 200 + i * 3,
+        clientY: 200 + i * 2,
+      });
+    }
+    expect(lightboxUpdates).toBe(commitsAfterPointerDown);
+
+    fireEvent.pointerUp(stage, { pointerId: 1, clientX: 260, clientY: 240 });
+    expect(lightboxUpdates).toBeGreaterThan(commitsAfterPointerDown);
   });
 
   it('keeps CitationList Copy and Note buttons grouped together with 36px mobile / 28px desktop tap targets', () => {

@@ -2,11 +2,14 @@ import type { TimelineEvent } from './types';
 
 export type TimelineEraFilter = 'All' | TimelineEvent['era'];
 
+export type SpatialPinLabelPlacement = 'top' | 'bottom' | 'left' | 'right';
+
 export interface SpatialLandmarkPin {
   landmarkId: string;
   label: string;
   xPercent: number;
   yPercent: number;
+  labelPlacement?: SpatialPinLabelPlacement;
 }
 
 export interface TimelineSpatialLayer {
@@ -45,12 +48,37 @@ export const TIMELINE_SPATIAL_LAYERS: Readonly<Record<TimelineEraFilter, Timelin
         landmarkId: 'hulton-abbey-scheduled-monument',
         label: 'Hulton Abbey',
         xPercent: 68,
-        yPercent: 18,
+        yPercent: 14,
+        labelPlacement: 'bottom',
       },
-      { landmarkId: '962-leek-road', label: '962 Leek Rd', xPercent: 52, yPercent: 48 },
-      { landmarkId: 'bucknall-northwood-station', label: 'Station', xPercent: 59, yPercent: 56 },
-      { landmarkId: 'finney-gardens', label: 'Finney Gdns', xPercent: 47, yPercent: 72 },
-      { landmarkId: 'goodwin-ivy-house-foundry', label: 'Goodwin', xPercent: 26, yPercent: 79 },
+      {
+        landmarkId: '962-leek-road',
+        label: '962 Leek Rd',
+        xPercent: 58,
+        yPercent: 34,
+        labelPlacement: 'left',
+      },
+      {
+        landmarkId: 'bucknall-northwood-station',
+        label: 'Station',
+        xPercent: 62,
+        yPercent: 54,
+        labelPlacement: 'left',
+      },
+      {
+        landmarkId: 'finney-gardens',
+        label: 'Finney Gdns',
+        xPercent: 80,
+        yPercent: 68,
+        labelPlacement: 'top',
+      },
+      {
+        landmarkId: 'goodwin-ivy-house-foundry',
+        label: 'Goodwin',
+        xPercent: 28,
+        yPercent: 82,
+        labelPlacement: 'top',
+      },
     ],
   },
   Medieval: {
@@ -72,14 +100,22 @@ export const TIMELINE_SPATIAL_LAYERS: Readonly<Record<TimelineEraFilter, Timelin
         label: 'Hulton Abbey',
         xPercent: 64,
         yPercent: 28,
+        labelPlacement: 'top',
       },
       {
         landmarkId: 'st-mary-the-virgin-church-bucknall',
         label: 'Bucknall Village',
         xPercent: 58,
         yPercent: 62,
+        labelPlacement: 'bottom',
       },
-      { landmarkId: 'river-trent-bucknall-park', label: 'River Trent', xPercent: 48, yPercent: 52 },
+      {
+        landmarkId: 'river-trent-bucknall-park',
+        label: 'River Trent',
+        xPercent: 48,
+        yPercent: 52,
+        labelPlacement: 'left',
+      },
     ],
   },
   Georgian: {
@@ -104,14 +140,22 @@ export const TIMELINE_SPATIAL_LAYERS: Readonly<Record<TimelineEraFilter, Timelin
         label: 'Bucknall Village',
         xPercent: 58,
         yPercent: 60,
+        labelPlacement: 'right',
       },
       {
         landmarkId: 'caldon-canal-cromer-road-bridge',
         label: 'Caldon Canal',
         xPercent: 30,
         yPercent: 48,
+        labelPlacement: 'top',
       },
-      { landmarkId: 'bucknall-flint-mill', label: 'Flint Mill', xPercent: 48, yPercent: 68 },
+      {
+        landmarkId: 'bucknall-flint-mill',
+        label: 'Flint Mill',
+        xPercent: 48,
+        yPercent: 68,
+        labelPlacement: 'bottom',
+      },
     ],
   },
   Victorian: {
@@ -136,16 +180,41 @@ export const TIMELINE_SPATIAL_LAYERS: Readonly<Record<TimelineEraFilter, Timelin
       'potteries_goodwin_foundry_casting.jpg',
     ],
     landmarks: [
-      { landmarkId: 'hanley-bucknall-colliery', label: 'Colliery', xPercent: 62, yPercent: 34 },
-      { landmarkId: 'bucknall-northwood-station', label: 'Station', xPercent: 54, yPercent: 54 },
-      { landmarkId: 'finney-gardens', label: 'Finney Gdns', xPercent: 44, yPercent: 68 },
+      {
+        landmarkId: 'hanley-bucknall-colliery',
+        label: 'Colliery',
+        xPercent: 62,
+        yPercent: 34,
+        labelPlacement: 'top',
+      },
+      {
+        landmarkId: 'bucknall-northwood-station',
+        label: 'Station',
+        xPercent: 54,
+        yPercent: 54,
+        labelPlacement: 'right',
+      },
+      {
+        landmarkId: 'finney-gardens',
+        label: 'Finney Gdns',
+        xPercent: 44,
+        yPercent: 68,
+        labelPlacement: 'bottom',
+      },
       {
         landmarkId: 'caldon-canal-cromer-road-bridge',
         label: 'Caldon Canal',
         xPercent: 28,
         yPercent: 45,
+        labelPlacement: 'top',
       },
-      { landmarkId: 'goodwin-ivy-house-foundry', label: 'Goodwin', xPercent: 24, yPercent: 78 },
+      {
+        landmarkId: 'goodwin-ivy-house-foundry',
+        label: 'Goodwin',
+        xPercent: 24,
+        yPercent: 78,
+        labelPlacement: 'top',
+      },
     ],
   },
   'Edwardian & WWI': {
@@ -168,14 +237,27 @@ export const TIMELINE_SPATIAL_LAYERS: Readonly<Record<TimelineEraFilter, Timelin
       'ia_1914_john_bull_41_trent_terrace.png',
     ],
     landmarks: [
-      { landmarkId: '962-leek-road', label: '962 Leek Rd', xPercent: 50, yPercent: 50 },
+      {
+        landmarkId: '962-leek-road',
+        label: '962 Leek Rd',
+        xPercent: 50,
+        yPercent: 50,
+        labelPlacement: 'left',
+      },
       {
         landmarkId: 'bucknall-saw-mills-gas-depot',
         label: 'WWI Gas Depot',
         xPercent: 66,
         yPercent: 30,
+        labelPlacement: 'top',
       },
-      { landmarkId: 'bucknall-northwood-station', label: 'Station', xPercent: 58, yPercent: 60 },
+      {
+        landmarkId: 'bucknall-northwood-station',
+        label: 'Station',
+        xPercent: 58,
+        yPercent: 60,
+        labelPlacement: 'bottom',
+      },
     ],
   },
   'Interwar & WWII': {
@@ -207,13 +289,26 @@ export const TIMELINE_SPATIAL_LAYERS: Readonly<Record<TimelineEraFilter, Timelin
       'bfa_1937_epw053358_trent_sanitary_works.jpg',
     ],
     landmarks: [
-      { landmarkId: '962-leek-road', label: 'Trent Terrace', xPercent: 48, yPercent: 56 },
-      { landmarkId: 'heath-house-1942-bomb', label: '1942 Bomb', xPercent: 58, yPercent: 26 },
+      {
+        landmarkId: '962-leek-road',
+        label: 'Trent Terrace',
+        xPercent: 48,
+        yPercent: 56,
+        labelPlacement: 'left',
+      },
+      {
+        landmarkId: 'heath-house-1942-bomb',
+        label: '1942 Bomb',
+        xPercent: 58,
+        yPercent: 26,
+        labelPlacement: 'top',
+      },
       {
         landmarkId: 'bucknall-saw-mills-gas-depot',
         label: 'Saw Mills',
         xPercent: 65,
         yPercent: 40,
+        labelPlacement: 'right',
       },
     ],
   },
@@ -236,15 +331,34 @@ export const TIMELINE_SPATIAL_LAYERS: Readonly<Record<TimelineEraFilter, Timelin
       'pasttrack_1964_bucknall_park_view.png',
     ],
     landmarks: [
-      { landmarkId: '962-leek-road', label: '962 Leek Rd', xPercent: 50, yPercent: 48 },
+      {
+        landmarkId: '962-leek-road',
+        label: '962 Leek Rd',
+        xPercent: 50,
+        yPercent: 48,
+        labelPlacement: 'left',
+      },
       {
         landmarkId: 'bucknall-northwood-station',
         label: 'Station (1962)',
         xPercent: 57,
         yPercent: 56,
+        labelPlacement: 'right',
       },
-      { landmarkId: 'potteries-loop-line', label: 'Loop Line', xPercent: 24, yPercent: 34 },
-      { landmarkId: 'berry-hill-colliery', label: 'Berry Hill', xPercent: 42, yPercent: 80 },
+      {
+        landmarkId: 'potteries-loop-line',
+        label: 'Loop Line',
+        xPercent: 24,
+        yPercent: 34,
+        labelPlacement: 'top',
+      },
+      {
+        landmarkId: 'berry-hill-colliery',
+        label: 'Berry Hill',
+        xPercent: 42,
+        yPercent: 80,
+        labelPlacement: 'top',
+      },
     ],
   },
   Modern: {
@@ -262,9 +376,27 @@ export const TIMELINE_SPATIAL_LAYERS: Readonly<Record<TimelineEraFilter, Timelin
       'coal_mine_entries_2026.png',
     ],
     landmarks: [
-      { landmarkId: '962-leek-road', label: '962 Leek Rd', xPercent: 50, yPercent: 48 },
-      { landmarkId: 'bucknall-northwood-station', label: 'Greenway', xPercent: 60, yPercent: 55 },
-      { landmarkId: 'river-trent-bucknall-park', label: 'River Trent', xPercent: 38, yPercent: 72 },
+      {
+        landmarkId: '962-leek-road',
+        label: '962 Leek Rd',
+        xPercent: 44,
+        yPercent: 48,
+        labelPlacement: 'left',
+      },
+      {
+        landmarkId: 'bucknall-northwood-station',
+        label: 'Greenway',
+        xPercent: 64,
+        yPercent: 58,
+        labelPlacement: 'right',
+      },
+      {
+        landmarkId: 'river-trent-bucknall-park',
+        label: 'River Trent',
+        xPercent: 16,
+        yPercent: 24,
+        labelPlacement: 'bottom',
+      },
     ],
   },
 };

@@ -48,6 +48,9 @@ interface ImageComparisonViewerProps {
 }
 
 const COMPARE_SIZES = '(min-width: 1024px) 840px, 94vw';
+const COMPARE_STAGE_PROPORTIONAL_BOUNDS_CLASS =
+  'aspect-[4/3] max-h-[46vh] md:max-h-[min(56vh,460px)] w-full max-w-[calc(46vh*4/3)] md:max-w-[calc(min(56vh,460px)*4/3)] mx-auto';
+const COMPARE_SLIDER_ROW_WIDTH_CLASS = 'w-full md:max-w-[calc(min(56vh,460px)*4/3)] mx-auto';
 
 function clampPercent(raw: number): number {
   return Math.max(0, Math.min(100, Math.round(raw)));
@@ -83,7 +86,12 @@ export default function ImageComparisonViewer({
   const activeStageRef = useRef<HTMLDivElement | null>(null);
   const secondaryStageRef = useRef<HTMLDivElement | null>(null);
 
-  // Wipe drag refs (rAF-throttled like SplitCurtainSlider)
+  // Wipe drag & scrub DOM refs (rAF-throttled like SplitCurtainSlider to avoid per-tick commits)
+  const wipeBeforeOverlayRef = useRef<HTMLDivElement | null>(null);
+  const wipeDividerLineRef = useRef<HTMLDivElement | null>(null);
+  const wipeHandleRef = useRef<HTMLDivElement | null>(null);
+  const wipeSliderInputRef = useRef<HTMLInputElement | null>(null);
+  const wipeReadoutRef = useRef<HTMLSpanElement | null>(null);
   const wipeDragActiveRef = useRef(false);
   const wipeDragRectRef = useRef<{ left: number; width: number } | null>(null);
   const wipeRafIdRef = useRef<number | null>(null);
@@ -103,25 +111,78 @@ export default function ImageComparisonViewer({
   } | null>(null);
   const suppressNextClickRef = useRef(false);
 
+  const cancelWipeRaf = useCallback(() => {
+    if (wipeRafIdRef.current !== null && typeof window !== 'undefined') {
+      window.cancelAnimationFrame?.(wipeRafIdRef.current);
+      wipeRafIdRef.current = null;
+    }
+  }, []);
+
+  const applyWipeDomPercent = useCallback((pct: number) => {
+    if (wipeBeforeOverlayRef.current) {
+      wipeBeforeOverlayRef.current.style.clipPath = `inset(0 ${100 - pct}% 0 0)`;
+    }
+    if (wipeDividerLineRef.current) {
+      wipeDividerLineRef.current.style.left = `${pct}%`;
+    }
+    if (wipeHandleRef.current) {
+      wipeHandleRef.current.style.left = `clamp(24px, ${pct}%, calc(100% - 24px))`;
+    }
+    if (wipeSliderInputRef.current) {
+      wipeSliderInputRef.current.value = String(pct);
+      wipeSliderInputRef.current.setAttribute(
+        'aria-valuetext',
+        `${pct}% historic view, ${100 - pct}% modern view`
+      );
+    }
+    if (wipeReadoutRef.current) {
+      wipeReadoutRef.current.textContent = `${pct}%`;
+    }
+  }, []);
+
+  const scheduleWipeDomPercent = useCallback(
+    (pct: number) => {
+      pendingPercentRef.current = pct;
+      if (typeof window !== 'undefined' && typeof window.requestAnimationFrame === 'function') {
+        if (wipeRafIdRef.current === null) {
+          wipeRafIdRef.current = window.requestAnimationFrame(() => {
+            wipeRafIdRef.current = null;
+            applyWipeDomPercent(pendingPercentRef.current);
+          });
+        }
+      } else {
+        applyWipeDomPercent(pct);
+      }
+    },
+    [applyWipeDomPercent]
+  );
+
   useEffect(() => {
+    cancelWipeRaf();
     setBeforeFile(activePair.beforeFile);
     setAfterFile(activePair.afterFile);
     setSliderPos(50);
     setFadeOpacity(50);
     pendingPercentRef.current = 50;
+    applyWipeDomPercent(50);
     setShowAfterInToggle(false);
     setScale(LIGHTBOX_MIN_SCALE);
     setPan({ x: 0, y: 0 });
-  }, [activePair]);
+  }, [activePair, applyWipeDomPercent, cancelWipeRaf]);
+
+  // Keep uncontrolled wipe DOM refs synced when state or mode changes externally
+  useEffect(() => {
+    if (mode === 'wipe' && !wipeDragActiveRef.current) {
+      pendingPercentRef.current = sliderPos;
+      applyWipeDomPercent(sliderPos);
+    }
+  }, [sliderPos, mode, applyWipeDomPercent]);
 
   useEffect(() => {
     return () => {
-      if (wipeRafIdRef.current !== null && typeof window !== 'undefined') {
-        window.cancelAnimationFrame?.(wipeRafIdRef.current);
-        wipeRafIdRef.current = null;
-      }
+      cancelWipeRaf();
     };
-  }, []);
+  }, [cancelWipeRaf]);
 
   // Re-clamp pan when mode or window size changes
   useEffect(() => {
@@ -237,10 +298,15 @@ export default function ImageComparisonViewer({
     return clampPercent(((clientX - rect.left) / rect.width) * 100);
   }, []);
 
-  const commitWipePercent = useCallback((pct: number) => {
-    pendingPercentRef.current = pct;
-    setSliderPos(pct);
-  }, []);
+  const commitWipePercent = useCallback(
+    (pct: number) => {
+      cancelWipeRaf();
+      pendingPercentRef.current = pct;
+      applyWipeDomPercent(pct);
+      setSliderPos(pct);
+    },
+    [applyWipeDomPercent, cancelWipeRaf]
+  );
 
   const startWipeDrag = useCallback(
     (event: ReactPointerEvent<HTMLElement>) => {
@@ -256,10 +322,11 @@ export default function ImageComparisonViewer({
       event.currentTarget.setPointerCapture?.(event.pointerId);
       const pct = computeWipePercent(event.clientX);
       if (pct !== null) {
-        commitWipePercent(pct);
+        pendingPercentRef.current = pct;
+        applyWipeDomPercent(pct);
       }
     },
-    [computeWipePercent, commitWipePercent]
+    [computeWipePercent, applyWipeDomPercent]
   );
 
   const moveWipeDrag = useCallback(
@@ -269,33 +336,25 @@ export default function ImageComparisonViewer({
       event.stopPropagation();
       const pct = computeWipePercent(event.clientX);
       if (pct === null) return;
-      pendingPercentRef.current = pct;
-      if (typeof window !== 'undefined' && typeof window.requestAnimationFrame === 'function') {
-        if (wipeRafIdRef.current === null) {
-          wipeRafIdRef.current = window.requestAnimationFrame(() => {
-            wipeRafIdRef.current = null;
-            setSliderPos(pendingPercentRef.current);
-          });
-        }
-      } else {
-        setSliderPos(pct);
-      }
+      scheduleWipeDomPercent(pct);
     },
-    [computeWipePercent]
+    [computeWipePercent, scheduleWipeDomPercent]
   );
 
-  const endWipeDrag = useCallback((event: ReactPointerEvent<HTMLElement>) => {
-    if (!wipeDragActiveRef.current) return;
-    wipeDragActiveRef.current = false;
-    setIsWipeDragging(false);
-    wipeDragRectRef.current = null;
-    if (wipeRafIdRef.current !== null && typeof window !== 'undefined') {
-      window.cancelAnimationFrame?.(wipeRafIdRef.current);
-      wipeRafIdRef.current = null;
-    }
-    event.currentTarget.releasePointerCapture?.(event.pointerId);
-    setSliderPos(pendingPercentRef.current);
-  }, []);
+  const endWipeDrag = useCallback(
+    (event: ReactPointerEvent<HTMLElement>) => {
+      if (!wipeDragActiveRef.current) return;
+      wipeDragActiveRef.current = false;
+      setIsWipeDragging(false);
+      wipeDragRectRef.current = null;
+      cancelWipeRaf();
+      event.currentTarget.releasePointerCapture?.(event.pointerId);
+      const finalPct = pendingPercentRef.current;
+      applyWipeDomPercent(finalPct);
+      setSliderPos(finalPct);
+    },
+    [applyWipeDomPercent, cancelWipeRaf]
+  );
 
   const startPanDrag = useCallback(
     (event: ReactPointerEvent<HTMLElement>) => {
@@ -387,6 +446,7 @@ export default function ImageComparisonViewer({
   );
 
   const handleSliderKeyDown = (event: ReactKeyboardEvent<HTMLElement>) => {
+    const current = pendingPercentRef.current;
     if (event.key === 'Home') {
       event.preventDefault();
       commitWipePercent(0);
@@ -395,16 +455,16 @@ export default function ImageComparisonViewer({
       commitWipePercent(100);
     } else if (event.key === 'PageUp') {
       event.preventDefault();
-      commitWipePercent(clampPercent(sliderPos + 10));
+      commitWipePercent(clampPercent(current + 10));
     } else if (event.key === 'PageDown') {
       event.preventDefault();
-      commitWipePercent(clampPercent(sliderPos - 10));
-    } else if (event.key === 'ArrowLeft' && event.currentTarget.tagName !== 'INPUT') {
+      commitWipePercent(clampPercent(current - 10));
+    } else if (event.key === 'ArrowLeft') {
       event.preventDefault();
-      commitWipePercent(clampPercent(sliderPos - 5));
-    } else if (event.key === 'ArrowRight' && event.currentTarget.tagName !== 'INPUT') {
+      commitWipePercent(clampPercent(current - (event.currentTarget.tagName === 'INPUT' ? 1 : 5)));
+    } else if (event.key === 'ArrowRight') {
       event.preventDefault();
-      commitWipePercent(clampPercent(sliderPos + 5));
+      commitWipePercent(clampPercent(current + (event.currentTarget.tagName === 'INPUT' ? 1 : 5)));
     }
   };
 
@@ -747,7 +807,7 @@ export default function ImageComparisonViewer({
                   onPointerUp={handleWipeStagePointerUp}
                   onPointerCancel={handleWipeStagePointerUp}
                   onDoubleClick={handleStageDoubleClick}
-                  className={`relative aspect-[4/3] max-h-[46vh] md:max-h-[min(56vh,460px)] w-full max-w-4xl mx-auto rounded-xl overflow-hidden bg-[#1E1C1A] border border-[#DFD8CC] select-none ${
+                  className={`relative ${COMPARE_STAGE_PROPORTIONAL_BOUNDS_CLASS} rounded-xl overflow-hidden bg-[#1E1C1A] border border-[#DFD8CC] select-none ${
                     isZoomed || isWipeDragging ? 'touch-none' : 'touch-pan-y'
                   } ${
                     isZoomed ? (isPanning ? 'cursor-grabbing' : 'cursor-grab') : 'cursor-ew-resize'
@@ -772,6 +832,7 @@ export default function ImageComparisonViewer({
                   </div>
                   {/* Before (Left / Clipped Overlay) */}
                   <div
+                    ref={wipeBeforeOverlayRef}
                     className="absolute inset-0 flex items-center justify-center bg-[#EFEAE0] overflow-hidden"
                     style={{ clipPath: `inset(0 ${100 - sliderPos}% 0 0)` }}
                   >
@@ -793,6 +854,7 @@ export default function ImageComparisonViewer({
 
                   {/* Crisp Vertical Dividing Line */}
                   <div
+                    ref={wipeDividerLineRef}
                     aria-hidden="true"
                     className="pointer-events-none absolute top-0 bottom-0 w-0.5 -translate-x-1/2 bg-white shadow-[0_0_6px_rgba(0,0,0,0.7)]"
                     style={{ left: `${sliderPos}%` }}
@@ -800,6 +862,7 @@ export default function ImageComparisonViewer({
 
                   {/* 48px Terracotta Circular Drag Handle (always interactive even when zoomed) */}
                   <div
+                    ref={wipeHandleRef}
                     data-testid="comparison-wipe-handle"
                     aria-hidden="true"
                     onPointerDown={startWipeDrag}
@@ -829,7 +892,9 @@ export default function ImageComparisonViewer({
                 </div>
 
                 {/* Accessible Range Slider + Lightbox Zoom Triggers */}
-                <div className="max-w-4xl mx-auto flex flex-wrap items-center gap-2.5 px-1">
+                <div
+                  className={`${COMPARE_SLIDER_ROW_WIDTH_CLASS} flex flex-wrap items-center gap-2.5 px-1`}
+                >
                   <label
                     htmlFor="comparison-wipe-slider"
                     className="text-xs font-mono-ref text-[#57524C] shrink-0"
@@ -837,17 +902,23 @@ export default function ImageComparisonViewer({
                     Wipe position
                   </label>
                   <input
+                    ref={wipeSliderInputRef}
                     id="comparison-wipe-slider"
                     type="range"
                     min={0}
                     max={100}
-                    value={sliderPos}
-                    onChange={(e) => commitWipePercent(Number(e.target.value))}
+                    defaultValue={sliderPos}
+                    onChange={(e) => scheduleWipeDomPercent(clampPercent(Number(e.target.value)))}
+                    onPointerUp={() => commitWipePercent(pendingPercentRef.current)}
+                    onBlur={() => commitWipePercent(pendingPercentRef.current)}
                     onKeyDown={handleSliderKeyDown}
                     aria-valuetext={`${sliderPos}% historic view, ${100 - sliderPos}% modern view`}
                     className="flex-1 min-w-[140px] accent-[#9E3B2E] cursor-pointer"
                   />
-                  <span className="text-xs font-mono-ref text-[#1E1C1A] tabular-nums w-10 text-right">
+                  <span
+                    ref={wipeReadoutRef}
+                    className="text-xs font-mono-ref text-[#1E1C1A] tabular-nums w-10 text-right"
+                  >
                     {sliderPos}%
                   </span>
                   {onSelectImage && (
@@ -887,7 +958,7 @@ export default function ImageComparisonViewer({
                   onPointerUp={endPanDrag}
                   onPointerCancel={endPanDrag}
                   onDoubleClick={handleStageDoubleClick}
-                  className={`relative aspect-[4/3] max-h-[46vh] md:max-h-[min(56vh,460px)] w-full max-w-4xl mx-auto rounded-xl overflow-hidden bg-[#1E1C1A] border border-[#DFD8CC] select-none ${
+                  className={`relative ${COMPARE_STAGE_PROPORTIONAL_BOUNDS_CLASS} rounded-xl overflow-hidden bg-[#1E1C1A] border border-[#DFD8CC] select-none ${
                     isZoomed ? 'touch-none' : 'touch-pan-y'
                   } ${isZoomed ? (isPanning ? 'cursor-grabbing' : 'cursor-grab') : ''}`}
                 >
@@ -946,7 +1017,9 @@ export default function ImageComparisonViewer({
                 </div>
 
                 {/* Accessible Fade Opacity Slider + Lightbox Zoom Triggers */}
-                <div className="max-w-4xl mx-auto flex flex-wrap items-center gap-2.5 px-1">
+                <div
+                  className={`${COMPARE_SLIDER_ROW_WIDTH_CLASS} flex flex-wrap items-center gap-2.5 px-1`}
+                >
                   <label
                     htmlFor="comparison-fade-slider"
                     className="text-xs font-mono-ref text-[#57524C] shrink-0"
@@ -1137,7 +1210,7 @@ export default function ImageComparisonViewer({
                   onPointerUp={endPanDrag}
                   onPointerCancel={endPanDrag}
                   onDoubleClick={handleStageDoubleClick}
-                  className={`aspect-[4/3] max-h-[46vh] md:max-h-[min(56vh,460px)] w-full rounded-xl overflow-hidden bg-[#EFEAE0] border border-[#DFD8CC] flex items-center justify-center select-none ${
+                  className={`${COMPARE_STAGE_PROPORTIONAL_BOUNDS_CLASS} rounded-xl overflow-hidden bg-[#EFEAE0] border border-[#DFD8CC] flex items-center justify-center select-none ${
                     isZoomed ? 'touch-none' : 'touch-pan-y'
                   } ${isZoomed ? (isPanning ? 'cursor-grabbing' : 'cursor-grab') : ''}`}
                 >

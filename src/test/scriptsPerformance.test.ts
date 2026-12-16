@@ -413,6 +413,15 @@ describe('scripts/optimize-images.mjs — concurrency, incremental cache, --forc
     expect(configuredFiles).toContain('coal_mine_entries_2026.png');
     expect(configuredFiles.length).toBeGreaterThanOrEqual(26);
 
+    // OpenStreetMap plates must fully crop out top search/Zoom In tooltip, bottom scale/donation footer, and right toolbar
+    for (const osmFile of ['osm_corridor_overview.png', 'osm_terrace_blocks_zoom.png']) {
+      const osmCrop = PORTAL_CHROME_CROPS[osmFile];
+      expect(osmCrop, `Expected PORTAL_CHROME_CROPS entry for ${osmFile}`).toBeDefined();
+      expect(osmCrop.top).toBeGreaterThanOrEqual(108);
+      expect(osmCrop.top + osmCrop.height).toBeLessThanOrEqual(668);
+      expect(osmCrop.left + osmCrop.width).toBeLessThanOrEqual(1230);
+    }
+
     // Unknown file and mismatched dimensions return null safely
     expect(resolveExplicitCrop('unknown_file.png', 1280, 712)).toBeNull();
     expect(resolveExplicitCrop('epc_962_leek_road.png', 600, 400)).toBeNull();

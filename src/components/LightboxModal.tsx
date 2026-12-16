@@ -142,8 +142,11 @@ export const LightboxModal = memo(function LightboxModal({
 }: LightboxModalProps) {
   const dialogRef = useRef<HTMLDialogElement | null>(null);
   const stageRef = useRef<HTMLDivElement | null>(null);
+  const transformWrapperRef = useRef<HTMLDivElement | null>(null);
   const closeButtonRef = useRef<HTMLButtonElement | null>(null);
   const previouslyFocusedRef = useRef<HTMLElement | null>(null);
+  const pendingPanRef = useRef<LightboxPan>({ x: 0, y: 0 });
+  const panRafIdRef = useRef<number | null>(null);
 
   const [scale, setScale] = useState(1);
   const [pan, setPan] = useState<LightboxPan>({ x: 0, y: 0 });
@@ -183,25 +186,63 @@ export const LightboxModal = memo(function LightboxModal({
   const zoomed = scale > 1;
   const zoomPercent = Math.round(scale * 100);
 
+  const cancelPendingPanFrame = useCallback(() => {
+    if (panRafIdRef.current !== null && typeof window !== 'undefined') {
+      window.cancelAnimationFrame?.(panRafIdRef.current);
+      panRafIdRef.current = null;
+    }
+  }, []);
+
+  const applyPanDomTransform = useCallback((nextPan: LightboxPan, activeScale: number) => {
+    const wrapper = transformWrapperRef.current;
+    if (wrapper) {
+      wrapper.style.transform = `translate3d(${nextPan.x}px, ${nextPan.y}px, 0) scale(${activeScale})`;
+    }
+  }, []);
+
+  useEffect(() => {
+    return () => {
+      cancelPendingPanFrame();
+    };
+  }, [cancelPendingPanFrame]);
+
+  useEffect(() => {
+    if (!dragOriginRef.current) {
+      pendingPanRef.current = pan;
+    }
+  }, [pan]);
+
   const resetViewport = useCallback(() => {
+    cancelPendingPanFrame();
+    pendingPanRef.current = { x: 0, y: 0 };
+    applyPanDomTransform({ x: 0, y: 0 }, 1);
     setScale(1);
     setPan({ x: 0, y: 0 });
     setIsDragging(false);
     dragOriginRef.current = null;
-  }, []);
+  }, [applyPanDomTransform, cancelPendingPanFrame]);
 
-  const applyScale = useCallback((nextRaw: number) => {
-    const next = clampLightboxScale(nextRaw);
-    setScale(next);
-    if (next <= 1) {
-      setPan({ x: 0, y: 0 });
-    } else {
-      const stage = stageRef.current;
-      const w = stage?.clientWidth || 800;
-      const h = stage?.clientHeight || 500;
-      setPan((prev) => clampLightboxPan(prev, next, w, h));
-    }
-  }, []);
+  const applyScale = useCallback(
+    (nextRaw: number) => {
+      cancelPendingPanFrame();
+      const next = clampLightboxScale(nextRaw);
+      setScale(next);
+      if (next <= 1) {
+        pendingPanRef.current = { x: 0, y: 0 };
+        setPan({ x: 0, y: 0 });
+      } else {
+        const stage = stageRef.current;
+        const w = stage?.clientWidth || 800;
+        const h = stage?.clientHeight || 500;
+        setPan((prev) => {
+          const clamped = clampLightboxPan(prev, next, w, h);
+          pendingPanRef.current = clamped;
+          return clamped;
+        });
+      }
+    },
+    [cancelPendingPanFrame]
+  );
 
   const currentIndex =
     item && items && items.length > 0 ? items.findIndex((entry) => entry.file === item.file) : -1;
@@ -462,16 +503,17 @@ export const LightboxModal = memo(function LightboxModal({
   const handlePointerDown = useCallback(
     (event: ReactPointerEvent<HTMLDivElement>) => {
       if (!zoomed || event.button !== 0) return;
+      cancelPendingPanFrame();
       dragOriginRef.current = {
         clientX: event.clientX,
         clientY: event.clientY,
-        panX: pan.x,
-        panY: pan.y,
+        panX: pendingPanRef.current.x,
+        panY: pendingPanRef.current.y,
       };
       setIsDragging(true);
       event.currentTarget.setPointerCapture?.(event.pointerId);
     },
-    [zoomed, pan.x, pan.y]
+    [zoomed, cancelPendingPanFrame]
   );
 
   const handlePointerMove = useCallback(
@@ -490,18 +532,35 @@ export const LightboxModal = memo(function LightboxModal({
         w,
         h
       );
-      setPan(next);
+      pendingPanRef.current = next;
+      if (typeof window !== 'undefined' && typeof window.requestAnimationFrame === 'function') {
+        if (panRafIdRef.current === null) {
+          panRafIdRef.current = window.requestAnimationFrame(() => {
+            panRafIdRef.current = null;
+            applyPanDomTransform(pendingPanRef.current, scale);
+          });
+        }
+      } else {
+        applyPanDomTransform(next, scale);
+      }
     },
-    [zoomed, scale]
+    [zoomed, scale, applyPanDomTransform]
   );
 
-  const handlePointerUp = useCallback((event: ReactPointerEvent<HTMLDivElement>) => {
-    if (dragOriginRef.current) {
-      dragOriginRef.current = null;
-      setIsDragging(false);
-      event.currentTarget.releasePointerCapture?.(event.pointerId);
-    }
-  }, []);
+  const handlePointerUp = useCallback(
+    (event: ReactPointerEvent<HTMLDivElement>) => {
+      if (dragOriginRef.current) {
+        dragOriginRef.current = null;
+        cancelPendingPanFrame();
+        const finalPan = pendingPanRef.current;
+        applyPanDomTransform(finalPan, scale);
+        setPan(finalPan);
+        setIsDragging(false);
+        event.currentTarget.releasePointerCapture?.(event.pointerId);
+      }
+    },
+    [scale, applyPanDomTransform, cancelPendingPanFrame]
+  );
 
   // Gate neighbor preloading behind active image load, idle callback, viewport tier, and NetworkInformation
   useEffect(() => {
@@ -618,7 +677,10 @@ export const LightboxModal = memo(function LightboxModal({
       }}
       className="lightbox-dialog lightbox-surface fixed inset-0 z-50 m-0 h-full w-full max-h-none max-w-none bg-black/95 sm:bg-black/85 p-0 sm:p-6 flex items-center justify-center border-0"
     >
-      <div className="lightbox-panel-reveal max-w-5xl w-full h-full sm:h-auto sm:max-h-[92vh] bg-[#1E1C1A] rounded-none sm:rounded-xl overflow-hidden border-0 sm:border sm:border-white/20 shadow-2xl flex flex-col">
+      <div
+        data-testid="lightbox-panel"
+        className="lightbox-panel-reveal max-w-5xl w-full h-full sm:h-[88vh] sm:max-h-[92vh] bg-[#1E1C1A] rounded-none sm:rounded-xl overflow-hidden border-0 sm:border sm:border-white/20 shadow-2xl flex flex-col"
+      >
         {/* Top bar: compact single-row 44px touch targets on mobile */}
         <div className="shrink-0 flex flex-nowrap items-center justify-between gap-1.5 sm:gap-2 px-2.5 sm:px-4 py-2 sm:py-3 border-b border-white/15 text-white">
           <div className="flex items-center gap-2 sm:gap-3 min-w-0">
@@ -675,38 +737,42 @@ export const LightboxModal = memo(function LightboxModal({
               <ZoomIn className="w-4 h-4" aria-hidden="true" />
             </button>
 
-            <a
-              href={downloadUrl}
-              download={downloadFilename}
-              aria-label={`Download ${item.caption}`}
-              className="inline-flex items-center justify-center gap-1.5 px-2 sm:px-2.5 py-2 min-w-[44px] min-h-[44px] sm:min-w-[36px] sm:min-h-[36px] rounded text-xs font-mono-ref text-[#F7F4EE] bg-white/10 hover:bg-white/20 transition-colors"
-            >
-              <Download className="w-4 h-4" aria-hidden="true" />
-              <span className="hidden sm:inline">Download</span>
-            </a>
+            {!isMobileViewport && (
+              <>
+                <a
+                  href={downloadUrl}
+                  download={downloadFilename}
+                  aria-label={`Download ${item.caption}`}
+                  className="inline-flex items-center justify-center gap-1.5 px-2 sm:px-2.5 py-2 min-w-[44px] min-h-[44px] sm:min-w-[36px] sm:min-h-[36px] rounded text-xs font-mono-ref text-[#F7F4EE] bg-white/10 hover:bg-white/20 transition-colors"
+                >
+                  <Download className="w-4 h-4" aria-hidden="true" />
+                  <span className="hidden sm:inline">Download</span>
+                </a>
 
-            <button
-              type="button"
-              onClick={() => void handleCopyLink()}
-              aria-label="Copy link to image"
-              className={`inline-flex items-center justify-center gap-1.5 px-2 sm:px-2.5 py-2 min-w-[44px] min-h-[44px] sm:min-w-[36px] sm:min-h-[36px] rounded text-xs font-mono-ref cursor-pointer transition-colors ${
-                copiedLink
-                  ? 'bg-[#2B593F] text-white'
-                  : 'text-[#F7F4EE] bg-white/10 hover:bg-white/20'
-              }`}
-            >
-              {copiedLink ? (
-                <>
-                  <Check className="w-4 h-4" aria-hidden="true" />
-                  <span className="hidden sm:inline">Copied</span>
-                </>
-              ) : (
-                <>
-                  <Link2 className="w-4 h-4" aria-hidden="true" />
-                  <span className="hidden sm:inline">Copy link</span>
-                </>
-              )}
-            </button>
+                <button
+                  type="button"
+                  onClick={() => void handleCopyLink()}
+                  aria-label="Copy link to image"
+                  className={`inline-flex items-center justify-center gap-1.5 px-2 sm:px-2.5 py-2 min-w-[44px] min-h-[44px] sm:min-w-[36px] sm:min-h-[36px] rounded text-xs font-mono-ref cursor-pointer transition-colors ${
+                    copiedLink
+                      ? 'bg-[#2B593F] text-white'
+                      : 'text-[#F7F4EE] bg-white/10 hover:bg-white/20'
+                  }`}
+                >
+                  {copiedLink ? (
+                    <>
+                      <Check className="w-4 h-4" aria-hidden="true" />
+                      <span className="hidden sm:inline">Copied</span>
+                    </>
+                  ) : (
+                    <>
+                      <Link2 className="w-4 h-4" aria-hidden="true" />
+                      <span className="hidden sm:inline">Copy link</span>
+                    </>
+                  )}
+                </button>
+              </>
+            )}
 
             <button
               ref={closeButtonRef}
@@ -727,7 +793,7 @@ export const LightboxModal = memo(function LightboxModal({
               type="button"
               onClick={goPrev}
               aria-label="Previous image"
-              className="absolute left-2 sm:left-4 top-1/2 -translate-y-1/2 z-10 w-11 h-11 rounded-full bg-[#1E1C1A]/85 border border-white/25 text-white hover:bg-[#9E3B2E] flex items-center justify-center cursor-pointer transition-colors"
+              className="absolute left-2 sm:left-3 top-1/2 -translate-y-1/2 z-10 w-11 h-11 rounded-full bg-[#1E1C1A]/85 border border-white/25 text-white hover:bg-[#9E3B2E] flex items-center justify-center cursor-pointer transition-colors"
             >
               <ChevronLeft className="w-5 h-5" aria-hidden="true" />
             </button>
@@ -789,12 +855,14 @@ export const LightboxModal = memo(function LightboxModal({
                 touchStartXRef.current = null;
               }
             }}
-            className={`flex-1 min-h-0 w-full overflow-hidden flex p-2 sm:p-4 focus-visible:outline-2 focus-visible:outline-[#F7F4EE] focus-visible:outline-offset-[-2px] ${
+            className={`flex-1 min-h-0 w-full overflow-hidden flex px-0 py-2 sm:px-16 sm:py-4 focus-visible:outline-2 focus-visible:outline-[#F7F4EE] focus-visible:outline-offset-[-2px] ${
               zoomed ? (isDragging ? 'cursor-grabbing' : 'cursor-grab') : ''
             }`}
           >
             <div
-              className="m-auto shrink-0 flex items-center justify-center max-h-full max-w-full select-none"
+              ref={transformWrapperRef}
+              data-testid="lightbox-transform-wrapper"
+              className="m-auto shrink-0 w-full h-full flex items-center justify-center select-none"
               style={{
                 transform: `translate3d(${pan.x}px, ${pan.y}px, 0) scale(${scale})`,
                 transformOrigin: 'center center',
@@ -847,8 +915,8 @@ export const LightboxModal = memo(function LightboxModal({
                   onError={() => {
                     setFailedFile(item.file);
                   }}
-                  pictureClassName="flex items-center justify-center max-h-full max-w-full"
-                  className="max-h-full sm:max-h-[60vh] max-w-full w-auto h-auto object-contain block pointer-events-none"
+                  pictureClassName="flex items-center justify-center w-full h-full max-h-full max-w-full"
+                  className="max-h-full max-w-full w-auto h-auto object-contain block pointer-events-none"
                 />
               )}
             </div>
@@ -859,7 +927,7 @@ export const LightboxModal = memo(function LightboxModal({
               type="button"
               onClick={goNext}
               aria-label="Next image"
-              className="absolute right-2 sm:right-4 top-1/2 -translate-y-1/2 z-10 w-11 h-11 rounded-full bg-[#1E1C1A]/85 border border-white/25 text-white hover:bg-[#9E3B2E] flex items-center justify-center cursor-pointer transition-colors"
+              className="absolute right-2 sm:right-3 top-1/2 -translate-y-1/2 z-10 w-11 h-11 rounded-full bg-[#1E1C1A]/85 border border-white/25 text-white hover:bg-[#9E3B2E] flex items-center justify-center cursor-pointer transition-colors"
             >
               <ChevronRight className="w-5 h-5" aria-hidden="true" />
             </button>
@@ -867,7 +935,10 @@ export const LightboxModal = memo(function LightboxModal({
         </div>
 
         {/* Caption, Provenance, Academic Citation Copy & Keyboard Hint */}
-        <div className="shrink-0 px-3.5 sm:px-4 py-2.5 sm:py-3 text-sm text-[#F7F4EE] border-t border-white/15 space-y-2 overflow-y-auto max-h-[42vh] sm:max-h-[32vh]">
+        <div
+          data-testid="lightbox-details-scroll"
+          className="shrink-0 px-3.5 sm:px-4 py-2.5 sm:py-3 text-sm text-[#F7F4EE] border-t border-white/15 space-y-2 overflow-y-auto max-h-[42vh] sm:max-h-[30vh]"
+        >
           <div className="flex items-start justify-between gap-2">
             <p id="lightbox-caption" className="text-sm sm:text-base leading-snug text-white">
               {item.caption}
@@ -898,27 +969,27 @@ export const LightboxModal = memo(function LightboxModal({
               id="lightbox-meta"
               className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-4 gap-y-1 text-xs font-mono-ref text-[#DFD8CC]"
             >
-              <div>
+              <div className="min-w-0">
                 <dt className="inline text-[#DFD8CC]/70">Source: </dt>
                 <dd className="inline">{item.source}</dd>
               </div>
               {item.archiveRef && (
-                <div>
+                <div className="min-w-0">
                   <dt className="inline text-[#DFD8CC]/70">Ref: </dt>
                   <dd className="inline">{item.archiveRef}</dd>
                 </div>
               )}
-              <div>
+              <div className="min-w-0">
                 <dt className="inline text-[#DFD8CC]/70">Date: </dt>
                 <dd className="inline">{item.date}</dd>
               </div>
               {item.creator && (
-                <div>
+                <div className="min-w-0">
                   <dt className="inline text-[#DFD8CC]/70">Creator: </dt>
                   <dd className="inline">{item.creator}</dd>
                 </div>
               )}
-              <div>
+              <div className="min-w-0">
                 <dt className="inline text-[#DFD8CC]/70">Licence: </dt>
                 <dd className="inline">
                   {item.licenseUrl ? (
@@ -937,11 +1008,48 @@ export const LightboxModal = memo(function LightboxModal({
                   )}
                 </dd>
               </div>
-              <div>
+              <div className="min-w-0">
                 <dt className="inline text-[#DFD8CC]/70">File: </dt>
-                <dd className="inline">{item.file}</dd>
+                <dd className="inline break-all" title={item.file}>
+                  {item.file}
+                </dd>
               </div>
             </dl>
+            {isMobileViewport && (
+              <div data-testid="lightbox-mobile-actions" className="flex items-center gap-2 pt-1">
+                <a
+                  href={downloadUrl}
+                  download={downloadFilename}
+                  aria-label={`Download ${item.caption}`}
+                  className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 min-h-[44px] rounded-lg text-xs font-mono-ref text-[#F7F4EE] bg-white/10 hover:bg-white/20 transition-colors"
+                >
+                  <Download className="w-4 h-4" aria-hidden="true" />
+                  <span>Download</span>
+                </a>
+                <button
+                  type="button"
+                  onClick={() => void handleCopyLink()}
+                  aria-label="Copy link to image"
+                  className={`flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 min-h-[44px] rounded-lg text-xs font-mono-ref cursor-pointer transition-colors ${
+                    copiedLink
+                      ? 'bg-[#2B593F] text-white'
+                      : 'text-[#F7F4EE] bg-white/10 hover:bg-white/20'
+                  }`}
+                >
+                  {copiedLink ? (
+                    <>
+                      <Check className="w-4 h-4" aria-hidden="true" />
+                      <span>Copied</span>
+                    </>
+                  ) : (
+                    <>
+                      <Link2 className="w-4 h-4" aria-hidden="true" />
+                      <span>Copy link</span>
+                    </>
+                  )}
+                </button>
+              </div>
+            )}
             <div className="pt-1 flex flex-wrap items-center justify-between gap-2">
               <div className="flex flex-wrap items-center gap-2">
                 {item.sourceUrl && (
@@ -1008,29 +1116,6 @@ export const LightboxModal = memo(function LightboxModal({
             </div>
           </div>
 
-          {hasGalleryNav && isMobileViewport && (
-            <div className="flex items-center justify-between gap-2 pt-1.5 border-t border-white/10">
-              <button
-                type="button"
-                onClick={goPrev}
-                aria-label="Previous image"
-                className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 min-h-[44px] rounded-lg bg-white/10 hover:bg-white/20 text-xs font-semibold text-white cursor-pointer transition-colors"
-              >
-                <ChevronLeft className="w-4 h-4" aria-hidden="true" />
-                <span>Previous</span>
-              </button>
-              <button
-                type="button"
-                onClick={goNext}
-                aria-label="Next image"
-                className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 min-h-[44px] rounded-lg bg-[#9E3B2E] hover:bg-[#7F2E24] text-xs font-semibold text-white cursor-pointer transition-colors"
-              >
-                <span>Next</span>
-                <ChevronRight className="w-4 h-4" aria-hidden="true" />
-              </button>
-            </div>
-          )}
-
           <div className="sr-only" aria-live="polite" role="status">
             {copiedLink
               ? 'Image link copied to clipboard'
@@ -1041,6 +1126,33 @@ export const LightboxModal = memo(function LightboxModal({
                   : `Showing image: ${item.caption}`}
           </div>
         </div>
+
+        {/* Pinned mobile Previous/Next footer outside scrollable Details drawer */}
+        {hasGalleryNav && isMobileViewport && (
+          <div
+            data-testid="lightbox-mobile-nav-footer"
+            className="shrink-0 px-3.5 py-2 border-t border-white/15 bg-[#1E1C1A] flex items-center justify-between gap-2"
+          >
+            <button
+              type="button"
+              onClick={goPrev}
+              aria-label="Previous image"
+              className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 min-h-[44px] rounded-lg bg-white/10 hover:bg-white/20 text-xs font-semibold text-white cursor-pointer transition-colors"
+            >
+              <ChevronLeft className="w-4 h-4" aria-hidden="true" />
+              <span>Previous</span>
+            </button>
+            <button
+              type="button"
+              onClick={goNext}
+              aria-label="Next image"
+              className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 min-h-[44px] rounded-lg bg-[#9E3B2E] hover:bg-[#7F2E24] text-xs font-semibold text-white cursor-pointer transition-colors"
+            >
+              <span>Next</span>
+              <ChevronRight className="w-4 h-4" aria-hidden="true" />
+            </button>
+          </div>
+        )}
       </div>
     </dialog>
   );

@@ -1692,33 +1692,33 @@
     }
   },
   "osm_corridor_overview.png": {
-    "width": 1240,
-    "height": 657,
+    "width": 1230,
+    "height": 560,
     "profile": "photo",
-    "full": "/images/optimized/osm_corridor_overview.full.a5b4f3f2.webp",
-    "w480": "/images/optimized/osm_corridor_overview.480w.988ea9be.webp",
-    "w640": "/images/optimized/osm_corridor_overview.640w.8d887129.webp",
-    "w800": "/images/optimized/osm_corridor_overview.800w.32b82b9e.webp",
+    "full": "/images/optimized/osm_corridor_overview.full.5a6a55d5.webp",
+    "w480": "/images/optimized/osm_corridor_overview.480w.f094873e.webp",
+    "w640": "/images/optimized/osm_corridor_overview.640w.420045a7.webp",
+    "w800": "/images/optimized/osm_corridor_overview.800w.8831b7ac.webp",
     "avif": {
-      "full": "/images/optimized/osm_corridor_overview.full.31f410e5.avif",
-      "w480": "/images/optimized/osm_corridor_overview.480w.d5dd0fc4.avif",
-      "w640": "/images/optimized/osm_corridor_overview.640w.44001a86.avif",
-      "w800": "/images/optimized/osm_corridor_overview.800w.61140a90.avif"
+      "full": "/images/optimized/osm_corridor_overview.full.f092b8a9.avif",
+      "w480": "/images/optimized/osm_corridor_overview.480w.75af21ec.avif",
+      "w640": "/images/optimized/osm_corridor_overview.640w.e1510930.avif",
+      "w800": "/images/optimized/osm_corridor_overview.800w.e430c85f.avif"
     }
   },
   "osm_terrace_blocks_zoom.png": {
-    "width": 1240,
-    "height": 657,
+    "width": 1230,
+    "height": 560,
     "profile": "photo",
-    "full": "/images/optimized/osm_terrace_blocks_zoom.full.a2d727cf.webp",
-    "w480": "/images/optimized/osm_terrace_blocks_zoom.480w.93528327.webp",
-    "w640": "/images/optimized/osm_terrace_blocks_zoom.640w.89d9008c.webp",
-    "w800": "/images/optimized/osm_terrace_blocks_zoom.800w.9b788662.webp",
+    "full": "/images/optimized/osm_terrace_blocks_zoom.full.083b4860.webp",
+    "w480": "/images/optimized/osm_terrace_blocks_zoom.480w.ef696d11.webp",
+    "w640": "/images/optimized/osm_terrace_blocks_zoom.640w.db03f832.webp",
+    "w800": "/images/optimized/osm_terrace_blocks_zoom.800w.c3dcbf8f.webp",
     "avif": {
-      "full": "/images/optimized/osm_terrace_blocks_zoom.full.1df4da31.avif",
-      "w480": "/images/optimized/osm_terrace_blocks_zoom.480w.ec626586.avif",
-      "w640": "/images/optimized/osm_terrace_blocks_zoom.640w.aa705422.avif",
-      "w800": "/images/optimized/osm_terrace_blocks_zoom.800w.b8878b20.avif"
+      "full": "/images/optimized/osm_terrace_blocks_zoom.full.50bfe0d7.avif",
+      "w480": "/images/optimized/osm_terrace_blocks_zoom.480w.ae4a4026.avif",
+      "w640": "/images/optimized/osm_terrace_blocks_zoom.640w.e48b0fac.avif",
+      "w800": "/images/optimized/osm_terrace_blocks_zoom.800w.6fc0be74.avif"
     }
   },
   "outbuilding_956_rear_garden.png": {
