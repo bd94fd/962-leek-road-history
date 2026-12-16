@@ -9,7 +9,6 @@
  *  - Disallowed domain rejection before spending credits
  */
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
 import { canonicalizeUrl, deduplicateByCanonicalUrl } from '../canonical-url.mjs';
 import { mapWithConcurrency } from '../concurrency.mjs';
 import {
@@ -29,9 +28,7 @@ import { createHttpCache } from '../http-cache.mjs';
 import { isDisallowedUrl } from '../ingestion-gate.mjs';
 import { buildFirecrawlDraft } from './draft.mjs';
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
-const REPO_ROOT = path.resolve(__dirname, '..', '..', '..');
+const REPO_ROOT = path.resolve(import.meta.dirname, '..', '..', '..');
 
 export const DEFAULT_FIRECRAWL_API_BASE_URL = 'https://api.firecrawl.dev';
 export const DEFAULT_FIRECRAWL_CACHE_DIR = path.join(REPO_ROOT, '.cache', 'firecrawl');

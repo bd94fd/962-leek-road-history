@@ -1,10 +1,20 @@
-import type { SourceId, SourceRecord } from './sources';
+export type SourceTier = 'primary' | 'official' | 'secondary';
+
+export interface SourceRecord {
+  id: string;
+  label: string;
+  repository: string;
+  sourceTier: SourceTier;
+  archiveRef?: string;
+  url?: string;
+  accessNote?: string;
+}
 
 /**
  * Lightweight subset of SOURCES used on the initial Overview tab.
- * Canonical validation target remains src/data/sources.ts; unit tests enforce parity.
+ * Re-exported via spread into src/data/sources.ts so each record is defined once.
  */
-export const OVERVIEW_SOURCES: Partial<Record<SourceId, SourceRecord>> = {
+export const OVERVIEW_SOURCES = {
   epc_962: {
     id: 'epc_962',
     label: '962 Leek Road EPC (0857-2826-7964-9103-2761)',
@@ -165,4 +175,4 @@ export const OVERVIEW_SOURCES: Partial<Record<SourceId, SourceRecord>> = {
     accessNote:
       'Logged 2018-12-31 as permissioned; superseded on 2022-04-01 by ref 61283 (entity 1715889, not-permissioned, Permission Expired).',
   },
-};
+} satisfies Record<string, SourceRecord>;

@@ -17,10 +17,11 @@
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
+import { parseArgs as nodeParseArgs } from 'node:util';
+import { fetchJson, runMain, USER_AGENT, writeJsonFile } from './lib.mjs';
 
 const DEFAULT_MODEL = 'Qwen/Qwen2.5-VL-7B-Instruct';
-const USER_AGENT =
-  '962-leek-road-history/1.0 (+https://github.com/bd94fd/962-leek-road-history; archival-ocr-helper)';
+const OCR_USER_AGENT = USER_AGENT.replace('polite-research-script', 'archival-ocr-helper');
 
 function printHelp() {
   console.log(`Usage: node scripts/research/ocr-archival-scan.mjs --input <image> [options]
@@ -48,27 +49,36 @@ Examples:
 `);
 }
 
-function parseArgs(argv) {
-  const opts = {
-    input: null,
-    out: null,
-    model: DEFAULT_MODEL,
-    local: false,
-    archiveRef: 'UNASSIGNED_REF',
-    recordType: 'directory_or_deed_scan',
-    help: false,
+export function parseArgs(argv) {
+  const { values } = nodeParseArgs({
+    args: argv,
+    strict: false,
+    options: {
+      help: { type: 'boolean', short: 'h', default: false },
+      local: { type: 'boolean', default: false },
+      input: { type: 'string' },
+      out: { type: 'string' },
+      model: { type: 'string' },
+      'archive-ref': { type: 'string' },
+      'record-type': { type: 'string' },
+    },
+  });
+
+  return {
+    input: typeof values.input === 'string' && values.input ? values.input : null,
+    out: typeof values.out === 'string' && values.out ? values.out : null,
+    model: typeof values.model === 'string' && values.model ? values.model : DEFAULT_MODEL,
+    local: Boolean(values.local),
+    archiveRef:
+      typeof values['archive-ref'] === 'string' && values['archive-ref']
+        ? values['archive-ref']
+        : 'UNASSIGNED_REF',
+    recordType:
+      typeof values['record-type'] === 'string' && values['record-type']
+        ? values['record-type']
+        : 'directory_or_deed_scan',
+    help: Boolean(values.help),
   };
-  for (let i = 0; i < argv.length; i += 1) {
-    const arg = argv[i];
-    if (arg === '--help' || arg === '-h') opts.help = true;
-    else if (arg === '--local') opts.local = true;
-    else if (arg === '--input' && argv[i + 1]) opts.input = argv[++i];
-    else if (arg === '--out' && argv[i + 1]) opts.out = argv[++i];
-    else if (arg === '--model' && argv[i + 1]) opts.model = argv[++i];
-    else if (arg === '--archive-ref' && argv[i + 1]) opts.archiveRef = argv[++i];
-    else if (arg === '--record-type' && argv[i + 1]) opts.recordType = argv[++i];
-  }
-  return opts;
 }
 
 function detectMimeType(filePath) {
@@ -102,21 +112,18 @@ async function runHuggingFaceOcr(inputPath, model, token) {
 
   if (/trocr/i.test(model)) {
     const url = `https://router.huggingface.co/hf-inference/models/${model}`;
-    const res = await fetch(url, {
+    const data = await fetchJson(url, {
       method: 'POST',
       headers: {
         authorization: `Bearer ${token}`,
         'content-type': mime,
-        'user-agent': USER_AGENT,
       },
+      userAgent: OCR_USER_AGENT,
       body: buffer,
-      signal: AbortSignal.timeout(60_000),
+      timeoutMs: 60_000,
+      errorPrefix: 'HF Inference API HTTP',
+      includeErrorBody: true,
     });
-    if (!res.ok) {
-      const errText = await res.text().catch(() => '');
-      throw new Error(`HF Inference API HTTP ${res.status}: ${errText.slice(0, 200)}`);
-    }
-    const data = await res.json();
     const text = Array.isArray(data)
       ? data
           .map((x) => x.generated_text ?? '')
@@ -129,13 +136,13 @@ async function runHuggingFaceOcr(inputPath, model, token) {
   // Vision-Language Model via Hugging Face Router OpenAI-compatible chat completions endpoint
   const base64 = buffer.toString('base64');
   const url = 'https://router.huggingface.co/v1/chat/completions';
-  const res = await fetch(url, {
+  const data = await fetchJson(url, {
     method: 'POST',
     headers: {
       authorization: `Bearer ${token}`,
       'content-type': 'application/json',
-      'user-agent': USER_AGENT,
     },
+    userAgent: OCR_USER_AGENT,
     body: JSON.stringify({
       model,
       max_tokens: 1500,
@@ -155,14 +162,10 @@ async function runHuggingFaceOcr(inputPath, model, token) {
         },
       ],
     }),
-    signal: AbortSignal.timeout(90_000),
+    timeoutMs: 90_000,
+    errorPrefix: 'HF Vision API HTTP',
+    includeErrorBody: true,
   });
-
-  if (!res.ok) {
-    const errText = await res.text().catch(() => '');
-    throw new Error(`HF Vision API HTTP ${res.status}: ${errText.slice(0, 200)}`);
-  }
-  const data = await res.json();
   const text = String(data?.choices?.[0]?.message?.content ?? '').trim();
   return { engine: `huggingface-vlm:${model}`, text };
 }
@@ -234,20 +237,16 @@ async function main() {
     text: ocrResult.text,
   });
 
-  const serialized = `${JSON.stringify(draft, null, 2)}\n`;
   if (opts.out) {
-    const outPath = path.resolve(opts.out);
-    fs.mkdirSync(path.dirname(outPath), { recursive: true });
-    fs.writeFileSync(outPath, serialized, 'utf8');
+    const outPath = writeJsonFile(opts.out, draft);
     console.log(
       `Wrote archival OCR transcription draft to ${outPath} (engine: ${ocrResult.engine})`
     );
   } else {
-    process.stdout.write(serialized);
+    process.stdout.write(`${JSON.stringify(draft, null, 2)}\n`);
   }
 }
 
-main().catch((err) => {
-  console.error(`Archival OCR failed: ${err instanceof Error ? err.message : String(err)}`);
-  process.exit(1);
-});
+if (process.argv[1] && path.resolve(process.argv[1]) === import.meta.filename) {
+  runMain(main, 'Archival OCR failed');
+}

@@ -1,17 +1,19 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
-import { DISALLOWED_DOMAIN_REGEX, EXCLUDED_HOMONYM_REGEX } from './lib/ingestion-gate.mjs';
+import {
+  DISALLOWED_DOMAIN_REGEX,
+  EXCLUDED_HOMONYM_RE as EXCLUDED_HOMONYM_REGEX,
+  parseSourceFiles,
+} from './lib/provenance.mjs';
 import { validateAgainstSchema } from './lib/schema-validator.mjs';
 
 export { validateAgainstSchema };
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
-const ROOT = path.resolve(__dirname, '..');
+const ROOT = path.resolve(import.meta.dirname, '..');
 
 export const DEFAULT_SCHEMA_PATH = path.join(ROOT, 'src', 'data', 'archivalRecords.schema.json');
 export const DEFAULT_DATA_PATH = path.join(ROOT, 'src', 'data', 'archivalRecords.json');
+export const DEFAULT_OVERVIEW_SOURCES_PATH = path.join(ROOT, 'src', 'data', 'overviewSources.ts');
 export const DEFAULT_SOURCES_PATH = path.join(ROOT, 'src', 'data', 'sources.ts');
 export const DEFAULT_OVERVIEW_DATA_PATH = path.join(ROOT, 'src', 'data', 'overviewData.ts');
 
@@ -41,14 +43,11 @@ const REQUIRED_ARCHIVE_REF_PATTERNS = [
   { label: '1911-1939 Censuses', regex: /1911\s+Census|RG\s*14/i },
 ];
 
-export function loadDefinedSourceIds(sourcesPath = DEFAULT_SOURCES_PATH) {
-  const content = fs.readFileSync(sourcesPath, 'utf8');
-  const defined = new Set();
-  const regex = /^\s{2}([a-z0-9_]+)\s*:\s*\{/gm;
-  for (const match of content.matchAll(regex)) {
-    defined.add(match[1]);
-  }
-  return defined;
+export function loadDefinedSourceIds(
+  sourcesPath = [DEFAULT_OVERVIEW_SOURCES_PATH, DEFAULT_SOURCES_PATH]
+) {
+  const paths = Array.isArray(sourcesPath) ? sourcesPath : [sourcesPath];
+  return parseSourceFiles(paths).definedSourceIds;
 }
 
 export function validateArchivalDataset(dataset, schema, definedSourceIds) {
@@ -284,8 +283,14 @@ function runCli() {
     process.exit(1);
   }
 
-  const definedSourceIds = loadDefinedSourceIds(DEFAULT_SOURCES_PATH);
+  const parsedSources = parseSourceFiles([DEFAULT_OVERVIEW_SOURCES_PATH, DEFAULT_SOURCES_PATH]);
+  const definedSourceIds = parsedSources.definedSourceIds;
   const errors = validateArchivalDataset(dataset, schema, definedSourceIds);
+  for (const dup of parsedSources.duplicateIds) {
+    errors.push(
+      `Duplicate sourceId "${dup.id}" defined in both ${dup.firstSource} and ${dup.duplicateSource}`
+    );
+  }
 
   // Verify precomputed Overview summary values stay in sync with canonical archivalRecords.json
   if (
@@ -353,6 +358,6 @@ function runCli() {
   );
 }
 
-if (process.argv[1] && path.resolve(process.argv[1]) === __filename) {
+if (process.argv[1] && path.resolve(process.argv[1]) === import.meta.filename) {
   runCli();
 }

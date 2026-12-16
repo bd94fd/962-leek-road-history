@@ -25,7 +25,8 @@ import {
   RotateCcw,
   X,
 } from 'lucide-react';
-import { GALLERY_ITEMS } from '../data/galleryData';
+import { resolveEvidenceItems } from '../data/evidenceLinks';
+import { GALLERY_BY_FILE, GALLERY_ITEMS } from '../data/galleryData';
 import {
   ENRICHED_LOCAL_STORIES,
   type EnrichedLocalStory,
@@ -75,10 +76,6 @@ const PIN_FILTERS: readonly PinFilter[] = [
   'Historic Photo',
   'Geology & Mining',
 ];
-
-const GALLERY_BY_FILE = new Map<string, GalleryItem>(
-  GALLERY_ITEMS.map((item) => [item.file, item])
-);
 
 function getPinColor(landmark: MapLandmark): string {
   if (landmark.isTarget) return '#9E3B2E';
@@ -166,9 +163,7 @@ export default function HistoricMapTab({
   const selectedGalleryItem = GALLERY_BY_FILE.get(selectedLandmark.imageFile) ?? null;
 
   const secondaryGalleryItems = useMemo(() => {
-    return (selectedLandmark.secondaryImageFiles ?? [])
-      .map((f) => GALLERY_BY_FILE.get(f))
-      .filter((item): item is GalleryItem => Boolean(item));
+    return resolveEvidenceItems(selectedLandmark.secondaryImageFiles ?? []);
   }, [selectedLandmark]);
 
   const inspectorTabs = useMemo(() => {
@@ -229,9 +224,7 @@ export default function HistoricMapTab({
   }, [activeTourStop.landmarkId]);
 
   const activeTourGalleryItems = useMemo(() => {
-    return activeTourStop.imageFiles
-      .map((f) => GALLERY_BY_FILE.get(f))
-      .filter((item): item is GalleryItem => Boolean(item));
+    return resolveEvidenceItems(activeTourStop.imageFiles);
   }, [activeTourStop]);
 
   const applyTourStop = useCallback((index: number) => {

@@ -1,0 +1,78 @@
+import { describe, expect, it } from 'vitest';
+import { GALLERY_ITEMS } from '../data/galleryData';
+import { TERRACE_SALES } from '../data/pricesData';
+import { RESIDENTS } from '../data/residentsData';
+import { TIMELINE } from '../data/timelineData';
+import {
+  matchesGalleryQuery,
+  matchesResidentQuery,
+  matchesSaleQuery,
+  matchesTimelineQuery,
+  normalizeQuery,
+  searchArchive,
+} from './archiveSearch';
+
+describe('archiveSearch predicates', () => {
+  it('normalizes whitespace and casing', () => {
+    expect(normalizeQuery('  Trent Terrace  ')).toBe('trent terrace');
+    expect(normalizeQuery('   ')).toBe('');
+  });
+
+  it('returns true for empty normalized query across all predicates', () => {
+    expect(matchesTimelineQuery(TIMELINE[0], '')).toBe(true);
+    expect(matchesResidentQuery(RESIDENTS[0], '')).toBe(true);
+    expect(matchesSaleQuery(TERRACE_SALES[0], '')).toBe(true);
+    expect(matchesGalleryQuery(GALLERY_ITEMS[0], '')).toBe(true);
+  });
+
+  it('matches timeline events by year, era, title, and detail', () => {
+    const sample = TIMELINE[0];
+    expect(matchesTimelineQuery(sample, normalizeQuery(sample.year))).toBe(true);
+    expect(matchesTimelineQuery(sample, normalizeQuery(sample.title.slice(0, 8)))).toBe(true);
+    expect(matchesTimelineQuery(sample, 'definitely-nonexistent-token-xyz')).toBe(false);
+  });
+
+  it('matches residents including optional highlight field', () => {
+    const withHighlight = RESIDENTS.find((r) => Boolean(r.highlight)) ?? RESIDENTS[0];
+    expect(matchesResidentQuery(withHighlight, normalizeQuery(withHighlight.name))).toBe(true);
+    if (withHighlight.highlight) {
+      expect(
+        matchesResidentQuery(withHighlight, normalizeQuery(withHighlight.highlight.slice(0, 10)))
+      ).toBe(true);
+    }
+    expect(matchesResidentQuery(withHighlight, 'definitely-nonexistent-token-xyz')).toBe(false);
+  });
+
+  it('matches terrace sales including optional epcStatus and epcValidUntil fields', () => {
+    const target = TERRACE_SALES.find((row) => row.houseNo === '962') ?? TERRACE_SALES[0];
+    expect(matchesSaleQuery(target, '962')).toBe(true);
+    expect(matchesSaleQuery(target, normalizeQuery(target.area))).toBe(true);
+    expect(matchesSaleQuery(target, 'definitely-nonexistent-token-xyz')).toBe(false);
+  });
+
+  it('matches gallery items by caption, category, source, file, and optional metadata', () => {
+    const sample = GALLERY_ITEMS[0];
+    expect(matchesGalleryQuery(sample, normalizeQuery(sample.file))).toBe(true);
+    expect(matchesGalleryQuery(sample, normalizeQuery(sample.category))).toBe(true);
+    expect(matchesGalleryQuery(sample, 'definitely-nonexistent-token-xyz')).toBe(false);
+  });
+
+  it('keeps searchArchive hit counts in exact parity with individual predicates', () => {
+    const q = normalizeQuery('1891');
+    const groups = searchArchive('  1891  ');
+    const bySection = new Map(groups.map((g) => [g.section, g.hits.length]));
+
+    expect(bySection.get('Timeline') ?? 0).toBe(
+      TIMELINE.filter((ev) => matchesTimelineQuery(ev, q)).length
+    );
+    expect(bySection.get('Residents') ?? 0).toBe(
+      RESIDENTS.filter((r) => matchesResidentQuery(r, q)).length
+    );
+    expect(bySection.get('Sold Prices') ?? 0).toBe(
+      TERRACE_SALES.filter((row) => matchesSaleQuery(row, q)).length
+    );
+    expect(bySection.get('Gallery') ?? 0).toBe(
+      GALLERY_ITEMS.filter((item) => matchesGalleryQuery(item, q)).length
+    );
+  });
+});

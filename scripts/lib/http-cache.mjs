@@ -6,12 +6,9 @@
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
 import { canonicalizeUrl, hashCacheKey } from './canonical-url.mjs';
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
-const REPO_ROOT = path.resolve(__dirname, '..', '..');
+const REPO_ROOT = path.resolve(import.meta.dirname, '..', '..');
 
 export const DEFAULT_HTTP_CACHE_DIR = path.join(REPO_ROOT, '.cache', 'research-http');
 export const DEFAULT_CACHE_TTL_SECONDS = 24 * 60 * 60; // 24 hours

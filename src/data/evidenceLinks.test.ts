@@ -6,12 +6,32 @@ import {
   TERRACE_EVIDENCE,
   TIMELINE_EVIDENCE,
 } from './evidenceLinks';
-import { GALLERY_ITEMS } from './galleryData';
+import { GALLERY_BY_FILE, GALLERY_ITEMS } from './galleryData';
 import { RESIDENTS } from './residentsData';
 import { TERRACE_BAYS } from './terraceLedger';
 import { TIMELINE } from './timelineData';
 
 describe('evidenceLinks integrity', () => {
+  it('exposes GALLERY_BY_FILE with every GALLERY_ITEMS entry indexed by filename', () => {
+    expect(GALLERY_BY_FILE.size).toBe(GALLERY_ITEMS.length);
+    for (const item of GALLERY_ITEMS) {
+      expect(GALLERY_BY_FILE.get(item.file)).toBe(item);
+    }
+    expect(GALLERY_BY_FILE.get('nonexistent_plate_999.png')).toBeUndefined();
+  });
+
+  it('preserves input order and skips missing filenames in resolveEvidenceItems', () => {
+    const warnSpy = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    try {
+      const first = GALLERY_ITEMS[0];
+      const last = GALLERY_ITEMS[GALLERY_ITEMS.length - 1];
+      const resolved = resolveEvidenceItems([last.file, 'missing_file.png', first.file]);
+      expect(resolved).toEqual([last, first]);
+    } finally {
+      warnSpy.mockRestore();
+    }
+  });
+
   const galleryFileSet = new Set(GALLERY_ITEMS.map((item) => item.file));
 
   it('resolves every filename in TIMELINE_EVIDENCE, RESIDENT_EVIDENCE, TERRACE_EVIDENCE, and HOUSE_GALLERY_FILES against GALLERY_ITEMS', () => {

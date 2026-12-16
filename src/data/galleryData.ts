@@ -8,3 +8,7 @@ export const GALLERY_ITEMS: GalleryItem[] = (imageManifest as GalleryItem[]).map
   ...item,
   variant: variantsMap[item.file],
 }));
+
+export const GALLERY_BY_FILE: ReadonlyMap<string, GalleryItem> = new Map<string, GalleryItem>(
+  GALLERY_ITEMS.map((item) => [item.file, item])
+);

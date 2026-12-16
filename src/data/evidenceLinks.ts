@@ -1,9 +1,5 @@
-import { GALLERY_ITEMS } from './galleryData';
+import { GALLERY_BY_FILE } from './galleryData';
 import type { GalleryItem } from './types';
-
-const GALLERY_BY_FILE = new Map<string, GalleryItem>(
-  GALLERY_ITEMS.map((item) => [item.file, item])
-);
 
 export function resolveEvidenceItems(files: readonly string[]): GalleryItem[] {
   const items: GalleryItem[] = [];

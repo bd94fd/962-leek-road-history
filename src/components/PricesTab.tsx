@@ -1,7 +1,8 @@
-import { ArrowDown, ArrowUp, ArrowUpDown, Search, X } from 'lucide-react';
+import { ArrowDown, ArrowUp, ArrowUpDown } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { SOLD_PRICES_962, TERRACE_SALES } from '../data/pricesData';
 import { SOURCES } from '../data/sources';
+import { matchesSaleQuery, normalizeQuery } from '../utils/archiveSearch';
 import { prefersReducedMotion } from '../utils/motion';
 import {
   parseAreaSqm,
@@ -11,6 +12,8 @@ import {
 } from '../utils/priceParsers';
 import { getPriceRecordId } from '../utils/recordIds';
 import { CitationList } from './CitationList';
+import { EmptyFilterState } from './EmptyFilterState';
+import { SearchInput } from './SearchInput';
 
 type SortKey = 'house' | 'area' | 'earliest' | 'latest' | 'latestDate';
 type SortDir = 'asc' | 'desc';
@@ -51,14 +54,8 @@ export default function PricesTab({ focusedItemId, initialQuery, onClearFocus }:
   };
 
   const filteredAndSorted = useMemo(() => {
-    const q = keyword.trim().toLowerCase();
-    const filtered = q
-      ? TERRACE_SALES.filter((row) =>
-          `${row.houseNo} ${row.area} ${row.epc} ${row.epcStatus ?? ''} ${row.epcValidUntil ?? ''} ${row.earliest} ${row.latest} ${row.notes}`
-            .toLowerCase()
-            .includes(q)
-        )
-      : TERRACE_SALES;
+    const q = normalizeQuery(keyword);
+    const filtered = q ? TERRACE_SALES.filter((row) => matchesSaleQuery(row, q)) : TERRACE_SALES;
 
     const dir = sortDir === 'asc' ? 1 : -1;
     return [...filtered].sort((a, b) => {
@@ -183,33 +180,15 @@ export default function PricesTab({ focusedItemId, initialQuery, onClearFocus }:
 
         {/* Filter & Sort Controls */}
         <div className="print-hidden flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1 pb-2 border-b border-[#DFD8CC]">
-          <div className="relative w-full sm:max-w-xs">
-            <label htmlFor="prices-search" className="sr-only">
-              Filter sold prices by house number or notes
-            </label>
-            <Search
-              className="w-4 h-4 text-[#57524C] pointer-events-none absolute left-3 top-1/2 -translate-y-1/2"
-              aria-hidden="true"
-            />
-            <input
-              id="prices-search"
-              type="search"
-              value={keyword}
-              onChange={(e) => setKeyword(e.target.value)}
-              placeholder="Filter by house no. or notes…"
-              className="w-full min-h-[40px] pl-9 pr-8 py-1.5 rounded-lg bg-[#F7F4EE] border border-[#8C8377] text-sm text-[#1E1C1A] placeholder:text-[#57524C]"
-            />
-            {keyword && (
-              <button
-                type="button"
-                onClick={() => setKeyword('')}
-                aria-label="Clear sold prices filter"
-                className="absolute right-2 top-1/2 -translate-y-1/2 p-1 text-[#57524C] hover:text-[#1E1C1A] cursor-pointer"
-              >
-                <X className="w-4 h-4" aria-hidden="true" />
-              </button>
-            )}
-          </div>
+          <SearchInput
+            id="prices-search"
+            label="Filter sold prices by house number or notes"
+            value={keyword}
+            onChange={setKeyword}
+            placeholder="Filter by house no. or notes…"
+            clearLabel="Clear sold prices filter"
+            widthClass="sm:max-w-xs"
+          />
 
           <div className="flex flex-wrap items-center gap-2">
             <label htmlFor="prices-sort-select" className="text-xs font-mono-ref text-[#57524C]">
@@ -261,18 +240,11 @@ export default function PricesTab({ focusedItemId, initialQuery, onClearFocus }:
         )}
 
         {filteredAndSorted.length === 0 ? (
-          <div className="rounded-lg bg-[#F7F4EE] border border-[#8C8377] p-6 text-center space-y-3">
-            <p className="text-base text-[#57524C]">
-              No terrace comparable records match “{keyword.trim()}”.
-            </p>
-            <button
-              type="button"
-              onClick={() => setKeyword('')}
-              className="px-4 py-2 min-h-[40px] rounded-lg bg-[#9E3B2E] text-white text-sm font-medium cursor-pointer hover:bg-[#822E23]"
-            >
-              Reset price filter
-            </button>
-          </div>
+          <EmptyFilterState
+            message={`No terrace comparable records match “${keyword.trim()}”.`}
+            resetLabel="Reset price filter"
+            onReset={() => setKeyword('')}
+          />
         ) : (
           <>
             {/* Desktop Semantic Table */}

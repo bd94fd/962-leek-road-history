@@ -1,6 +1,5 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
 import { canonicalizeUrl } from './lib/canonical-url.mjs';
 import {
   createCircuitBreaker,
@@ -8,11 +7,9 @@ import {
   fetchWithGuard,
   mapWithFirecrawlConcurrency,
 } from './lib/firecrawl-guard.mjs';
-import { DISALLOWED_DOMAINS } from './lib/ingestion-gate.mjs';
+import { isDisallowedHostname, parseSourcesContent } from './lib/provenance.mjs';
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
-const ROOT = path.resolve(__dirname, '..');
+const ROOT = path.resolve(import.meta.dirname, '..');
 
 export const ALLOWLIST_PATH = path.join(ROOT, 'scripts', 'link-allowlist.json');
 
@@ -305,13 +302,9 @@ export function collectRepoExternalLinks(rootDir = ROOT) {
       return;
     }
     const hostname = parsed.hostname.toLowerCase();
-    for (const blocked of DISALLOWED_DOMAINS) {
-      if (hostname === blocked || hostname.endsWith(`.${blocked}`)) {
-        addError(
-          `${location}: disallowed secondary source domain "${blocked}" in URL "${trimmed}"`
-        );
-        return;
-      }
+    if (isDisallowedHostname(hostname)) {
+      addError(`${location}: disallowed secondary source domain "${hostname}" in URL "${trimmed}"`);
+      return;
     }
     const skipLive =
       Boolean(options.skipLive) ||
@@ -380,17 +373,32 @@ export function collectRepoExternalLinks(rootDir = ROOT) {
     });
   }
 
-  // 2b. Parse src/data/overviewSources.ts
-  if (fs.existsSync(overviewSourcesPath)) {
-    const content = fs.readFileSync(overviewSourcesPath, 'utf8');
+  // 2b. Parse src/data/overviewSources.ts (URLs + archiveRef mappings)
+  let sourceUrlCount = 0;
+  function scanSourceRegistryFile(filePath, fileLabel, { required = false } = {}) {
+    if (!fs.existsSync(filePath)) {
+      if (required) addError(`Missing ${fileLabel}`);
+      return;
+    }
+    const content = fs.readFileSync(filePath, 'utf8');
     const lines = content.split(/\r?\n/);
     const urlPropRegex = /\burl\s*:\s*['"`]([^'"`]*)['"`]/g;
     lines.forEach((line, idx) => {
       for (const match of line.matchAll(urlPropRegex)) {
-        validateExternalUrl(match[1], `src/data/overviewSources.ts:${idx + 1}`);
+        sourceUrlCount += 1;
+        validateExternalUrl(match[1], `${fileLabel}:${idx + 1}`);
       }
     });
+
+    const parsed = parseSourcesContent(content, fileLabel);
+    for (const [urlKey, refs] of parsed.archiveRefsByUrl.entries()) {
+      const existing = sourceArchiveRefsByUrl.get(urlKey) ?? [];
+      existing.push(...refs);
+      sourceArchiveRefsByUrl.set(urlKey, existing);
+    }
   }
+
+  scanSourceRegistryFile(overviewSourcesPath, 'src/data/overviewSources.ts');
 
   // 2c. Parse src/data/mapData.ts (tile templates, WMS URLs, deep-link builders)
   let mapUrlCount = 0;
@@ -455,33 +463,8 @@ export function collectRepoExternalLinks(rootDir = ROOT) {
     }
   }
 
-  // 3. Parse src/data/sources.ts for external URLs
-  let sourceUrlCount = 0;
-  if (!fs.existsSync(sourcesPath)) {
-    addError('Missing src/data/sources.ts');
-  } else {
-    const content = fs.readFileSync(sourcesPath, 'utf8');
-    const lines = content.split(/\r?\n/);
-    const urlPropRegex = /\burl\s*:\s*['"`]([^'"`]*)['"`]/g;
-    lines.forEach((line, idx) => {
-      for (const match of line.matchAll(urlPropRegex)) {
-        sourceUrlCount += 1;
-        validateExternalUrl(match[1], `src/data/sources.ts:${idx + 1}`);
-      }
-    });
-
-    const blocks = content.split(/\n {2}(?=[a-z0-9_]+:\s*\{)/);
-    for (const block of blocks.slice(1)) {
-      const urlMatch = block.match(/\burl\s*:\s*['"]([^'"]+)['"]/);
-      const refMatch = block.match(/\barchiveRef\s*:\s*['"]([^'"]+)['"]/);
-      if (urlMatch && refMatch) {
-        const urlKey = urlMatch[1].trim();
-        const existing = sourceArchiveRefsByUrl.get(urlKey) ?? [];
-        existing.push(refMatch[1].trim());
-        sourceArchiveRefsByUrl.set(urlKey, existing);
-      }
-    }
-  }
+  // 3. Parse src/data/sources.ts for external URLs & archiveRef mappings
+  scanSourceRegistryFile(sourcesPath, 'src/data/sources.ts', { required: true });
 
   // 4. Parse src/data/imageManifest.json and src/data/commonsSources.json
   let manifestUrlCount = 0;
@@ -806,7 +789,7 @@ async function runCli() {
   }
 }
 
-if (process.argv[1] && path.resolve(process.argv[1]) === __filename) {
+if (process.argv[1] && path.resolve(process.argv[1]) === import.meta.filename) {
   runCli().catch((err) => {
     console.error(`Link check failed: ${err instanceof Error ? err.message : String(err)}`);
     process.exit(1);

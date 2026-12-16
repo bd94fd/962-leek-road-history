@@ -1,9 +1,11 @@
-import { Search, X } from 'lucide-react';
 import { memo, startTransition, useEffect, useId, useMemo, useState } from 'react';
 import { GALLERY_ITEMS } from '../data/galleryData';
 import type { GalleryCategory, GalleryItem } from '../data/types';
+import { matchesGalleryQuery, normalizeQuery } from '../utils/archiveSearch';
+import { EmptyFilterState } from './EmptyFilterState';
 import { PlateTriggerButton } from './PlateTriggerButton';
 import { ResponsivePicture } from './ResponsivePicture';
+import { SearchInput } from './SearchInput';
 
 const GALLERY_CATEGORIES: ('All' | GalleryCategory)[] = [
   'All',
@@ -51,13 +53,10 @@ const GalleryView = memo(function GalleryView({
   }, []);
 
   const filteredGallery = useMemo(() => {
-    const q = keyword.trim().toLowerCase();
+    const q = normalizeQuery(keyword);
     return GALLERY_ITEMS.filter((item) => {
       if (galleryCategory !== 'All' && item.category !== galleryCategory) return false;
-      if (!q) return true;
-      return `${item.caption} ${item.alt} ${item.category} ${item.source} ${item.date} ${item.creator ?? ''} ${item.archiveRef ?? ''} ${item.file}`
-        .toLowerCase()
-        .includes(q);
+      return matchesGalleryQuery(item, q);
     });
   }, [galleryCategory, keyword]);
 
@@ -90,33 +89,16 @@ const GalleryView = memo(function GalleryView({
         </div>
 
         <div className="print-hidden flex flex-col md:flex-row md:items-center justify-between gap-3 pt-2 border-t border-[#EFEAE0]">
-          <div className="relative w-full md:max-w-xs">
-            <label htmlFor="gallery-search" className="sr-only">
-              Search gallery captions, sources or dates
-            </label>
-            <Search
-              className="w-4 h-4 text-[#57524C] pointer-events-none absolute left-3 top-1/2 -translate-y-1/2"
-              aria-hidden="true"
-            />
-            <input
-              id="gallery-search"
-              type="search"
-              value={keyword}
-              onChange={(e) => setKeyword(e.target.value)}
-              placeholder="Search pictures by place or year…"
-              className="w-full min-h-[42px] pl-9 pr-8 py-1.5 rounded-xl bg-[#FAF8F4] border border-control-border text-sm text-[#1E1C1A] placeholder:text-[#57524C]"
-            />
-            {keyword && (
-              <button
-                type="button"
-                onClick={() => setKeyword('')}
-                aria-label="Clear gallery search"
-                className="absolute right-2 top-1/2 -translate-y-1/2 p-1 text-[#57524C] hover:text-[#1E1C1A] cursor-pointer"
-              >
-                <X className="w-4 h-4" aria-hidden="true" />
-              </button>
-            )}
-          </div>
+          <SearchInput
+            id="gallery-search"
+            label="Search gallery captions, sources or dates"
+            value={keyword}
+            onChange={setKeyword}
+            placeholder="Search pictures by place or year…"
+            clearLabel="Clear gallery search"
+            widthClass="md:max-w-xs"
+            variant="editorial"
+          />
 
           {/* biome-ignore lint/a11y/useSemanticElements: flex button toggle group uses ARIA group instead of fieldset */}
           <div
@@ -148,21 +130,15 @@ const GalleryView = memo(function GalleryView({
       </div>
 
       {filteredGallery.length === 0 ? (
-        <div className="bg-white rounded-2xl border border-[#E6DFD3] p-6 text-center space-y-3">
-          <p className="text-base text-[#57524C]">
-            No pictures match the current category and search filter.
-          </p>
-          <button
-            type="button"
-            onClick={() => {
-              setKeyword('');
-              handleCategoryChange('All');
-            }}
-            className="px-4 py-2 min-h-[44px] rounded-xl bg-[#9E3B2E] text-white text-sm font-semibold cursor-pointer hover:bg-[#822E23]"
-          >
-            Reset gallery filters
-          </button>
-        </div>
+        <EmptyFilterState
+          message="No pictures match the current category and search filter."
+          resetLabel="Reset gallery filters"
+          onReset={() => {
+            setKeyword('');
+            handleCategoryChange('All');
+          }}
+          variant="editorial"
+        />
       ) : (
         <div className="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-4 items-start">
           {filteredGallery.map((item, idx) => {

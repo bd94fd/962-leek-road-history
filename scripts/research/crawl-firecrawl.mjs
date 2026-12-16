@@ -15,7 +15,6 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
 import {
   ALLOWLIST_PATH,
   buildUniqueLinksMap,
@@ -37,9 +36,7 @@ import {
   MONTHLY_PLAN_CREDITS,
 } from '../lib/firecrawl-guard.mjs';
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
-const REPO_ROOT = path.resolve(__dirname, '..', '..');
+const REPO_ROOT = path.resolve(import.meta.dirname, '..', '..');
 const CANONICAL_RECORDS_PATH = path.resolve(REPO_ROOT, 'src', 'data', 'archivalRecords.json');
 
 export function printHelp() {
@@ -329,7 +326,7 @@ export async function runFirecrawlCli(
   return payload;
 }
 
-if (process.argv[1] && path.resolve(process.argv[1]) === __filename) {
+if (process.argv[1] && path.resolve(process.argv[1]) === import.meta.filename) {
   runFirecrawlCli(process.argv.slice(2)).catch((err) => {
     console.error(
       `Firecrawl research CLI failed: ${err instanceof Error ? err.message : String(err)}`

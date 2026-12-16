@@ -97,8 +97,7 @@
 
   h1,
   h2,
-  h3,
-  .font-serif-display {
+  h3 {
     font-family: 'Newsreader', 'Newsreader Fallback', Georgia, serif;
     letter-spacing: -0.02em;
   }
@@ -118,26 +117,6 @@
   input[type='search']::-webkit-search-decoration {
     -webkit-appearance: none;
     display: none;
-  }
-}
-
-@layer components {
-  .control-surface-parchment {
-    background-color: #f7f4ee;
-    border: 1px solid var(--color-control-border);
-  }
-
-  .control-surface-parchment:hover {
-    background-color: #efeae0;
-  }
-
-  .control-surface-white {
-    background-color: #ffffff;
-    border: 1px solid var(--color-control-border);
-  }
-
-  .control-surface-white:hover {
-    background-color: #efeae0;
   }
 }
 
@@ -265,7 +244,6 @@ dialog.lightbox-dialog[open]::backdrop {
   display: none;
 }
 .no-scrollbar {
-  -ms-overflow-style: none;
   scrollbar-width: none;
 }
 
@@ -293,14 +271,9 @@ dialog.lightbox-dialog[open]::backdrop {
     display: none !important;
   }
 
-  .print-only-block {
-    /* biome-ignore lint/complexity/noImportantStyles: print stylesheet must reveal print-only blocks */
-    display: block !important;
-  }
-
   .print-section {
     break-before: auto;
-    page-break-inside: auto;
+    break-inside: auto;
     margin-bottom: 1.5rem;
   }
 

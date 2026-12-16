@@ -1,10 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
-const ROOT = path.resolve(__dirname, '..');
+const ROOT = path.resolve(import.meta.dirname, '..');
 
 export const DEFAULT_MANIFEST_PATH = path.join(ROOT, 'src', 'data', 'imageManifest.json');
 export const DEFAULT_DOSSIER_PATH = path.join(ROOT, 'docs', '962_leek_road_dossier.md');
@@ -130,7 +127,7 @@ export function syncDossierCaptions({
   return { totalEmbeds, updatedCount, countSynced, creditsSynced };
 }
 
-if (process.argv[1] && path.resolve(process.argv[1]) === __filename) {
+if (process.argv[1] && path.resolve(process.argv[1]) === import.meta.filename) {
   const { totalEmbeds, updatedCount, countSynced, creditsSynced } = syncDossierCaptions();
   console.log(
     `Dossier caption sync complete: ${updatedCount} caption(s) updated across ${totalEmbeds} local image embed(s), image-count ${countSynced ? 'updated' : 'unchanged'}, Section 4D credits ${creditsSynced ? `regenerated (${creditsSynced})` : 'unchanged'} in docs/962_leek_road_dossier.md.`

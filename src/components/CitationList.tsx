@@ -106,7 +106,7 @@ export function CitationList({
                   >
                     {tier.label}
                   </span>
-                  <span className={shouldTruncate ? 'min-w-0 truncate' : 'min-w-0 break-words'}>
+                  <span className={shouldTruncate ? 'min-w-0 truncate' : 'min-w-0 wrap-break-word'}>
                     {src.label}
                   </span>
                   <ExternalLink className="w-3 h-3 shrink-0" aria-hidden="true" />
@@ -124,7 +124,7 @@ export function CitationList({
                   >
                     {tier.label}
                   </span>
-                  <span className={shouldTruncate ? 'min-w-0 truncate' : 'min-w-0 break-words'}>
+                  <span className={shouldTruncate ? 'min-w-0 truncate' : 'min-w-0 wrap-break-word'}>
                     {nonLinkLabel}
                   </span>
                 </span>

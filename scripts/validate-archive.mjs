@@ -1,10 +1,13 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
+import {
+  createDisallowedDomainUrlRegex,
+  EXCLUDED_HOMONYM_RE,
+  parseSourceFiles,
+  parseSourcesContent,
+} from './lib/provenance.mjs';
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
-const ROOT = path.resolve(__dirname, '..');
+const ROOT = path.resolve(import.meta.dirname, '..');
 
 const SOURCES_PATH = path.join(ROOT, 'src', 'data', 'sources.ts');
 const OVERVIEW_SOURCES_PATH = path.join(ROOT, 'src', 'data', 'overviewSources.ts');
@@ -73,29 +76,28 @@ const componentFiles = fs.existsSync(COMPONENTS_DIR)
       ])
   : [];
 
-// 1. Parse all defined SourceId keys in src/data/sources.ts
-const definedSourceIds = new Set();
-const sourceKeyRegex = /^\s{2}([a-z0-9_]+)\s*:\s*\{/gm;
-for (const match of sourcesContent.matchAll(sourceKeyRegex)) {
-  definedSourceIds.add(match[1]);
-}
-if (definedSourceIds.size === 0) {
+// 1. Parse all defined SourceId keys across src/data/overviewSources.ts and src/data/sources.ts
+const parsedOverviewSources = parseSourcesContent(
+  overviewSourcesContent,
+  'src/data/overviewSources.ts'
+);
+const parsedSources = parseSourcesContent(sourcesContent, 'src/data/sources.ts');
+const mergedSources = parseSourceFiles([
+  { path: OVERVIEW_SOURCES_PATH, label: 'src/data/overviewSources.ts' },
+  { path: SOURCES_PATH, label: 'src/data/sources.ts' },
+]);
+const definedSourceIds = mergedSources.definedSourceIds;
+if (parsedSources.definedSourceIds.size === 0) {
   addError('src/data/sources.ts: no SourceId entries found in SOURCES');
 }
-
-// 1b. Verify every key in src/data/overviewSources.ts is defined in src/data/sources.ts
-const overviewSourceKeyRegex = /^\s{2}([a-z0-9_]+)\s*:\s*\{/gm;
-let overviewSourceCount = 0;
-for (const match of overviewSourcesContent.matchAll(overviewSourceKeyRegex)) {
-  overviewSourceCount += 1;
-  if (!definedSourceIds.has(match[1])) {
-    addError(
-      `src/data/overviewSources.ts: SourceId "${match[1]}" is not defined in src/data/sources.ts`
-    );
-  }
-}
-if (overviewSourceCount === 0) {
+if (parsedOverviewSources.definedSourceIds.size === 0) {
   addError('src/data/overviewSources.ts: no SourceId entries found in OVERVIEW_SOURCES');
+}
+// 1b. Reject duplicate SourceId definitions across overviewSources.ts and sources.ts
+for (const dup of mergedSources.duplicateIds) {
+  addError(
+    `Duplicate SourceId "${dup.id}" defined in both ${dup.firstSource} and ${dup.duplicateSource}`
+  );
 }
 
 // 2. Verify every SourceId referenced in data modules and terraceLedger.ts exists in SOURCES
@@ -125,7 +127,7 @@ for (const [label, content] of dataModules) {
 }
 
 // 3. Verify zero wikipedia.org or geni.com URLs across data & dossier
-const forbiddenDomainRegex = /\bhttps?:\/\/(?:[a-z0-9-]+\.)*(?:wikipedia\.org|geni\.com)\b/gi;
+const forbiddenDomainRegex = createDisallowedDomainUrlRegex();
 for (const [label, text] of [
   ['src/data/sources.ts', sourcesContent],
   ['src/data/overviewSources.ts', overviewSourcesContent],
@@ -410,9 +412,9 @@ if (!fs.existsSync(ARCHIVAL_RECORDS_PATH)) {
     }
     for (const r of verifiedResidents) {
       const combined = `${r.historicAddress?.addressAsRecorded ?? ''} ${r.transcriptionText ?? ''} ${r.resident?.biography ?? ''}`;
-      if (/ST6\s*8PE|Norton Green/i.test(combined)) {
+      if (EXCLUDED_HOMONYM_RE.test(combined)) {
         addError(
-          `src/data/archivalRecords.json (${r.id}): verified resident must not include Norton Green (ST6 8PE)`
+          `src/data/archivalRecords.json (${r.id}): verified resident must not include Norton Green / Ball Lane (ST6 8PE)`
         );
       }
     }
@@ -475,35 +477,18 @@ for (const [label, text] of [
   }
 }
 
-// 9. Parse SOURCES records for bare-homepage check and manifest foreign-key parity
-const sourceMetaById = new Map();
-const sourceIdsByUrl = new Map();
-const sourceBlocks = sourcesContent.split(/\n {2}(?=[a-z0-9_]+:\s*\{)/);
-for (const block of sourceBlocks.slice(1)) {
-  const idMatch = block.match(/^([a-z0-9_]+)\s*:/);
-  if (!idMatch) continue;
-  const id = idMatch[1];
-  const urlMatch = block.match(/\burl\s*:\s*['"]([^'"]+)['"]/);
-  const accessNoteMatch = block.match(/\baccessNote\s*:\s*['"]([^'"]+)['"]/);
-  const archiveRefMatch = block.match(/\barchiveRef\s*:\s*['"]([^'"]+)['"]/);
-  const url = urlMatch ? urlMatch[1].trim() : null;
-  const accessNote = accessNoteMatch ? accessNoteMatch[1].trim() : null;
-  const archiveRef = archiveRefMatch ? archiveRefMatch[1].trim() : null;
-  sourceMetaById.set(id, { url, accessNote, archiveRef });
-  if (url) {
-    const existingIds = sourceIdsByUrl.get(url) ?? [];
-    existingIds.push(id);
-    sourceIdsByUrl.set(url, existingIds);
-  }
-
-  if (url) {
+// 9. Validate bare-homepage URLs across merged SOURCES & OVERVIEW_SOURCES for manifest parity
+const sourceMetaById = mergedSources.entries;
+const sourceIdsByUrl = mergedSources.idsByUrl;
+for (const [id, meta] of sourceMetaById.entries()) {
+  if (meta.url) {
     try {
-      const parsed = new URL(url);
+      const parsed = new URL(meta.url);
       const isBareHomepage =
         (parsed.pathname === '' || parsed.pathname === '/') && !parsed.search && !parsed.hash;
-      if (isBareHomepage && !accessNote) {
+      if (isBareHomepage && !meta.accessNote) {
         addError(
-          `src/data/sources.ts (${id}): bare-homepage URL "${url}" must either use a specific deep link or declare an explicit accessNote`
+          `${meta.sourceLabel} (${id}): bare-homepage URL "${meta.url}" must either use a specific deep link or declare an explicit accessNote`
         );
       }
     } catch {

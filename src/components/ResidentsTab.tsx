@@ -1,13 +1,15 @@
-import { Search, X } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { RESIDENT_EVIDENCE, resolveEvidenceItems } from '../data/evidenceLinks';
 import { RESIDENTS } from '../data/residentsData';
 import { SOURCES } from '../data/sources';
 import type { GalleryItem } from '../data/types';
+import { matchesResidentQuery, normalizeQuery } from '../utils/archiveSearch';
 import { prefersReducedMotion } from '../utils/motion';
 import { getResidentRecordId } from '../utils/recordIds';
 import { CitationList } from './CitationList';
+import { EmptyFilterState } from './EmptyFilterState';
 import { EvidencePills } from './EvidencePills';
+import { SearchInput } from './SearchInput';
 
 interface ResidentsTabProps {
   onSelectImage?: (item: GalleryItem, items?: GalleryItem[]) => void;
@@ -50,13 +52,9 @@ export default function ResidentsTab({
   }, []);
 
   const filteredResidents = useMemo(() => {
-    const q = keyword.trim().toLowerCase();
+    const q = normalizeQuery(keyword);
     if (!q) return RESIDENTS;
-    return RESIDENTS.filter((r) =>
-      `${r.oldNo} ${r.name} ${r.dates} ${r.tradeOrRole} ${r.biography} ${r.highlight ?? ''}`
-        .toLowerCase()
-        .includes(q)
-    );
+    return RESIDENTS.filter((r) => matchesResidentQuery(r, q));
   }, [keyword]);
 
   const lastHandledFocusRef = useRef<string | null>(null);
@@ -106,33 +104,14 @@ export default function ResidentsTab({
         </div>
 
         <div className="print-hidden flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2 border-t border-[#DFD8CC]">
-          <div className="relative w-full sm:max-w-sm">
-            <label htmlFor="residents-search" className="sr-only">
-              Filter residents by surname, house number or trade
-            </label>
-            <Search
-              className="w-4 h-4 text-[#57524C] pointer-events-none absolute left-3 top-1/2 -translate-y-1/2"
-              aria-hidden="true"
-            />
-            <input
-              id="residents-search"
-              type="search"
-              value={keyword}
-              onChange={(e) => setKeyword(e.target.value)}
-              placeholder="Filter residents by surname, number or trade…"
-              className="w-full min-h-[40px] pl-9 pr-8 py-1.5 rounded-lg bg-[#F7F4EE] border border-[#8C8377] text-sm text-[#1E1C1A] placeholder:text-[#57524C]"
-            />
-            {keyword && (
-              <button
-                type="button"
-                onClick={() => setKeyword('')}
-                aria-label="Clear resident filter"
-                className="absolute right-2 top-1/2 -translate-y-1/2 p-1 text-[#57524C] hover:text-[#1E1C1A] cursor-pointer"
-              >
-                <X className="w-4 h-4" aria-hidden="true" />
-              </button>
-            )}
-          </div>
+          <SearchInput
+            id="residents-search"
+            label="Filter residents by surname, house number or trade"
+            value={keyword}
+            onChange={setKeyword}
+            placeholder="Filter residents by surname, number or trade…"
+            clearLabel="Clear resident filter"
+          />
           <p className="text-xs font-mono-ref text-[#57524C]" aria-live="polite" role="status">
             Showing {filteredResidents.length} of {RESIDENTS.length} verified households
           </p>
@@ -163,18 +142,12 @@ export default function ResidentsTab({
       )}
 
       {filteredResidents.length === 0 ? (
-        <div className="bg-white rounded-xl border border-[#8C8377] p-6 text-center space-y-3">
-          <p className="text-base text-[#57524C]">
-            No verified resident records match “{keyword.trim()}”.
-          </p>
-          <button
-            type="button"
-            onClick={() => setKeyword('')}
-            className="px-4 py-2 min-h-[40px] rounded-lg bg-[#9E3B2E] text-white text-sm font-medium cursor-pointer hover:bg-[#822E23]"
-          >
-            Reset resident filter
-          </button>
-        </div>
+        <EmptyFilterState
+          message={`No verified resident records match “${keyword.trim()}”.`}
+          resetLabel="Reset resident filter"
+          onReset={() => setKeyword('')}
+          variant="card"
+        />
       ) : (
         <div ref={listRef} className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {filteredResidents.map((r) => {

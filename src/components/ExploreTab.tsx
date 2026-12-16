@@ -9,7 +9,7 @@ import {
   X,
 } from 'lucide-react';
 import { useMemo, useState } from 'react';
-import { GALLERY_ITEMS } from '../data/galleryData';
+import { GALLERY_BY_FILE } from '../data/galleryData';
 import {
   ENRICHED_LOCAL_STORIES,
   type EnrichedLocalStory,
@@ -17,7 +17,6 @@ import {
   type WalkingAdventureId,
 } from '../data/localStories';
 import { HERO_GALLERY_ITEM, VIDEOS } from '../data/overviewData';
-import type { GalleryItem } from '../data/types';
 import type { TabId } from '../utils/hashState';
 import type { WalkingProximityBand } from '../utils/walkingDistance';
 import { ResponsivePicture } from './ResponsivePicture';
@@ -30,10 +29,6 @@ interface ExploreTabProps {
   onJumpToMapLandmark: (landmarkId: string) => void;
   onOpenStory: (story: EnrichedLocalStory, storyList: readonly EnrichedLocalStory[]) => void;
 }
-
-const GALLERY_BY_FILE = new Map<string, GalleryItem>(
-  GALLERY_ITEMS.map((item) => [item.file, item])
-);
 
 const PROXIMITY_FILTERS: { id: ProximityFilter; label: string }[] = [
   { id: 'all', label: 'All walks' },
@@ -97,7 +92,7 @@ export default function ExploreTab({ onSelectTab, onOpenStory }: ExploreTabProps
           {/* Rich Editorial Dark Gradient Scrim */}
           <div
             aria-hidden="true"
-            className="absolute inset-0 bg-gradient-to-t from-[#141210] via-[#141210]/60 to-[#141210]/20"
+            className="absolute inset-0 bg-linear-to-t from-[#141210] via-[#141210]/60 to-[#141210]/20"
           />
 
           <div className="relative z-10 p-5 sm:p-8 lg:p-10 max-w-2xl space-y-4">
@@ -206,7 +201,7 @@ export default function ExploreTab({ onSelectTab, onOpenStory }: ExploreTabProps
                 )}
                 <div
                   aria-hidden="true"
-                  className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/45 to-black/15"
+                  className="absolute inset-0 bg-linear-to-t from-black/85 via-black/45 to-black/15"
                 />
 
                 <div className="relative z-10 space-y-1.5">
@@ -320,7 +315,7 @@ export default function ExploreTab({ onSelectTab, onOpenStory }: ExploreTabProps
                         />
                         <div
                           aria-hidden="true"
-                          className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-black/70 to-transparent"
+                          className="absolute inset-x-0 bottom-0 h-20 bg-linear-to-t from-black/70 to-transparent"
                         />
                         <span className="absolute bottom-3 left-3 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-black/70 text-white text-xs font-semibold backdrop-blur-xs">
                           <Footprints className="w-3.5 h-3.5 text-[#F4D39E]" aria-hidden="true" />

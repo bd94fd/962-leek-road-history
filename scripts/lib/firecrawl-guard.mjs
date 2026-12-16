@@ -13,13 +13,10 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
 import { mapWithConcurrency } from './concurrency.mjs';
 import { writeJsonAtomic } from './http-cache.mjs';
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
-const REPO_ROOT = path.resolve(__dirname, '..', '..');
+const REPO_ROOT = path.resolve(import.meta.dirname, '..', '..');
 
 export const FIRECRAWL_MAX_CONCURRENCY = 2;
 export const MONTHLY_PLAN_CREDITS = 1000;

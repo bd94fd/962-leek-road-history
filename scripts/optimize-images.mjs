@@ -2,13 +2,10 @@ import crypto from 'node:crypto';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
 import { mapWithConcurrency } from './lib/concurrency.mjs';
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
-const ROOT = path.resolve(__dirname, '..');
+const ROOT = path.resolve(import.meta.dirname, '..');
 
 const DEFAULT_PUBLIC_IMAGES_DIR = path.join(ROOT, 'public', 'images');
 const DEFAULT_OPTIMIZED_DIR = path.join(DEFAULT_PUBLIC_IMAGES_DIR, 'optimized');
@@ -405,7 +402,7 @@ export async function optimizeImages(options = {}) {
   return summary;
 }
 
-if (process.argv[1] && path.resolve(process.argv[1]) === __filename) {
+if (process.argv[1] && path.resolve(process.argv[1]) === import.meta.filename) {
   const opts = parseArgs(process.argv.slice(2));
   optimizeImages(opts).catch((err) => {
     console.error(err);

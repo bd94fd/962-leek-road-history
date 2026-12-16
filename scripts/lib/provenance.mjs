@@ -1,0 +1,150 @@
+import fs from 'node:fs';
+import {
+  DISALLOWED_DOMAIN_REGEX,
+  DISALLOWED_DOMAINS,
+  EXCLUDED_HOMONYM_REGEX,
+} from './ingestion-gate.mjs';
+
+export { DISALLOWED_DOMAIN_REGEX, DISALLOWED_DOMAINS };
+
+/**
+ * Canonical homonym exclusion pattern covering Norton Green / Ball Lane (ST6 8PE).
+ */
+export const EXCLUDED_HOMONYM_RE = EXCLUDED_HOMONYM_REGEX;
+
+/**
+ * Returns true if a hostname matches any disallowed secondary domain or subdomain.
+ *
+ * @param {string} hostname
+ * @returns {boolean}
+ */
+export function isDisallowedHostname(hostname) {
+  const lower = String(hostname ?? '').toLowerCase();
+  return DISALLOWED_DOMAINS.some((blocked) => lower === blocked || lower.endsWith(`.${blocked}`));
+}
+
+/**
+ * Builds a global case-insensitive URL regex matching all DISALLOWED_DOMAINS.
+ *
+ * @returns {RegExp}
+ */
+export function createDisallowedDomainUrlRegex() {
+  const escaped = DISALLOWED_DOMAINS.map((d) => d.replace(/\./g, '\\.')).join('|');
+  return new RegExp(`\\bhttps?:\\/\\/(?:[a-z0-9-]+\\.)*(?:${escaped})\\b`, 'gi');
+}
+
+/**
+ * Parses a TypeScript source registry file (`src/data/sources.ts` or
+ * `src/data/overviewSources.ts`) into defined SourceId keys and per-entry
+ * metadata (`url`, `accessNote`, `archiveRef`).
+ *
+ * @param {string} content
+ * @param {string} [sourceLabel]
+ */
+export function parseSourcesContent(content, sourceLabel = 'src/data/sources.ts') {
+  const definedSourceIds = new Set();
+  const entries = new Map();
+  const idsByUrl = new Map();
+  const archiveRefsByUrl = new Map();
+
+  const blocks = String(content).split(/\n {2}(?=[a-z0-9_]+:\s*\{)/);
+  for (const block of blocks.slice(1)) {
+    const idMatch = block.match(/^([a-z0-9_]+)\s*:/);
+    if (!idMatch) continue;
+    const id = idMatch[1];
+    definedSourceIds.add(id);
+
+    const urlMatch = block.match(/\burl\s*:\s*['"]([^'"]+)['"]/);
+    const accessNoteMatch = block.match(/\baccessNote\s*:\s*['"]([^'"]+)['"]/);
+    const archiveRefMatch = block.match(/\barchiveRef\s*:\s*['"]([^'"]+)['"]/);
+    const url = urlMatch ? urlMatch[1].trim() : null;
+    const accessNote = accessNoteMatch ? accessNoteMatch[1].trim() : null;
+    const archiveRef = archiveRefMatch ? archiveRefMatch[1].trim() : null;
+
+    entries.set(id, { id, url, accessNote, archiveRef, sourceLabel });
+
+    if (url) {
+      const existingIds = idsByUrl.get(url) ?? [];
+      existingIds.push(id);
+      idsByUrl.set(url, existingIds);
+
+      if (archiveRef) {
+        const existingRefs = archiveRefsByUrl.get(url) ?? [];
+        existingRefs.push(archiveRef);
+        archiveRefsByUrl.set(url, existingRefs);
+      }
+    }
+  }
+
+  return {
+    definedSourceIds,
+    entries,
+    idsByUrl,
+    archiveRefsByUrl,
+  };
+}
+
+/**
+ * Reads and parses a single TypeScript source registry file from disk.
+ *
+ * @param {string} filePath
+ * @param {string} [sourceLabel]
+ */
+export function parseSourcesFile(filePath, sourceLabel = filePath) {
+  const content = fs.readFileSync(filePath, 'utf8');
+  return parseSourcesContent(content, sourceLabel);
+}
+
+/**
+ * Reads and merges multiple TypeScript source registry files (e.g.,
+ * `src/data/overviewSources.ts` and `src/data/sources.ts`), tracking any
+ * duplicate SourceId keys defined in more than one file.
+ *
+ * @param {Array<string | { path: string, label?: string }>} fileSpecs
+ */
+export function parseSourceFiles(fileSpecs) {
+  const definedSourceIds = new Set();
+  const duplicateIds = [];
+  const entries = new Map();
+  const idsByUrl = new Map();
+  const archiveRefsByUrl = new Map();
+
+  for (const spec of fileSpecs) {
+    const filePath = typeof spec === 'string' ? spec : spec.path;
+    const label = typeof spec === 'string' ? spec : (spec.label ?? spec.path);
+    if (!fs.existsSync(filePath)) continue;
+
+    const parsed = parseSourcesFile(filePath, label);
+    for (const [id, meta] of parsed.entries.entries()) {
+      if (definedSourceIds.has(id)) {
+        duplicateIds.push({
+          id,
+          firstSource: entries.get(id)?.sourceLabel,
+          duplicateSource: label,
+        });
+      }
+      definedSourceIds.add(id);
+      entries.set(id, meta);
+
+      if (meta.url) {
+        const existingIds = idsByUrl.get(meta.url) ?? [];
+        existingIds.push(id);
+        idsByUrl.set(meta.url, existingIds);
+
+        if (meta.archiveRef) {
+          const existingRefs = archiveRefsByUrl.get(meta.url) ?? [];
+          existingRefs.push(meta.archiveRef);
+          archiveRefsByUrl.set(meta.url, existingRefs);
+        }
+      }
+    }
+  }
+
+  return {
+    definedSourceIds,
+    duplicateIds,
+    entries,
+    idsByUrl,
+    archiveRefsByUrl,
+  };
+}

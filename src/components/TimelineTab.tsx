@@ -1,16 +1,19 @@
-import { ChevronDown, Footprints, MapPin, Search, X } from 'lucide-react';
+import { ChevronDown, Footprints, MapPin } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { resolveEvidenceItems, TIMELINE_EVIDENCE } from '../data/evidenceLinks';
 import { MAP_LANDMARKS, type MapLandmark } from '../data/mapData';
 import { SOURCES } from '../data/sources';
 import { TIMELINE } from '../data/timelineData';
 import type { GalleryItem, TimelineEvent } from '../data/types';
+import { matchesTimelineQuery, normalizeQuery } from '../utils/archiveSearch';
 import { prefersReducedMotion } from '../utils/motion';
 import { getTimelineRecordId } from '../utils/recordIds';
 import { getWalkingDistanceFromHome } from '../utils/walkingDistance';
 import { CitationList } from './CitationList';
+import { EmptyFilterState } from './EmptyFilterState';
 import { EvidencePills } from './EvidencePills';
 import { ResponsivePicture } from './ResponsivePicture';
+import { SearchInput } from './SearchInput';
 
 const ERAS: ('All' | TimelineEvent['era'])[] = [
   'All',
@@ -96,11 +99,10 @@ export default function TimelineTab({
   }, []);
 
   const filteredEvents = useMemo(() => {
-    const q = keyword.trim().toLowerCase();
+    const q = normalizeQuery(keyword);
     return TIMELINE.filter((ev) => {
       if (selectedEra !== 'All' && ev.era !== selectedEra) return false;
-      if (!q) return true;
-      return `${ev.year} ${ev.era} ${ev.title} ${ev.detail}`.toLowerCase().includes(q);
+      return matchesTimelineQuery(ev, q);
     });
   }, [selectedEra, keyword]);
 
@@ -150,33 +152,14 @@ export default function TimelineTab({
       {/* Filter Toolbar */}
       <div className="print-hidden space-y-3 pt-1 pb-2 border-b border-[#DFD8CC]">
         <div className="flex flex-col sm:flex-row sm:items-center gap-3 justify-between">
-          <div className="relative w-full sm:max-w-sm">
-            <label htmlFor="timeline-search" className="sr-only">
-              Filter timeline events by keyword
-            </label>
-            <Search
-              className="w-4 h-4 text-[#57524C] pointer-events-none absolute left-3 top-1/2 -translate-y-1/2"
-              aria-hidden="true"
-            />
-            <input
-              id="timeline-search"
-              type="search"
-              value={keyword}
-              onChange={(e) => setKeyword(e.target.value)}
-              placeholder="Filter timeline by keyword or year…"
-              className="w-full min-h-[40px] pl-9 pr-8 py-1.5 rounded-lg bg-[#F7F4EE] border border-[#8C8377] text-sm text-[#1E1C1A] placeholder:text-[#57524C]"
-            />
-            {keyword && (
-              <button
-                type="button"
-                onClick={() => setKeyword('')}
-                aria-label="Clear timeline filter"
-                className="absolute right-2 top-1/2 -translate-y-1/2 p-1 text-[#57524C] hover:text-[#1E1C1A] cursor-pointer"
-              >
-                <X className="w-4 h-4" aria-hidden="true" />
-              </button>
-            )}
-          </div>
+          <SearchInput
+            id="timeline-search"
+            label="Filter timeline events by keyword"
+            value={keyword}
+            onChange={setKeyword}
+            placeholder="Filter timeline by keyword or year…"
+            clearLabel="Clear timeline filter"
+          />
           <p className="text-xs font-mono-ref text-[#57524C]" aria-live="polite" role="status">
             Showing {filteredEvents.length} of {TIMELINE.length} chronological entries
           </p>
@@ -234,23 +217,18 @@ export default function TimelineTab({
       )}
 
       {filteredEvents.length === 0 ? (
-        <div className="rounded-lg bg-[#F7F4EE] border border-[#8C8377] p-6 text-center space-y-3">
-          <p className="text-base text-[#57524C]">
-            No timeline entries match the current era and keyword filter.
-          </p>
-          {hasFilters && (
-            <button
-              type="button"
-              onClick={() => {
-                setSelectedEra('All');
-                setKeyword('');
-              }}
-              className="px-4 py-2 min-h-[40px] rounded-lg bg-[#9E3B2E] text-white text-sm font-medium cursor-pointer hover:bg-[#822E23]"
-            >
-              Reset timeline filters
-            </button>
-          )}
-        </div>
+        <EmptyFilterState
+          message="No timeline entries match the current era and keyword filter."
+          resetLabel={hasFilters ? 'Reset timeline filters' : undefined}
+          onReset={
+            hasFilters
+              ? () => {
+                  setSelectedEra('All');
+                  setKeyword('');
+                }
+              : undefined
+          }
+        />
       ) : (
         <div
           ref={listRef}

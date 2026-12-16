@@ -440,9 +440,9 @@ describe('HistoricMapTab component', () => {
 
   it('renders a clean static landmark summary table in PrintModeContext', () => {
     render(
-      <PrintModeContext.Provider value={true}>
+      <PrintModeContext value={true}>
         <HistoricMapTab onSelectImage={vi.fn()} />
-      </PrintModeContext.Provider>
+      </PrintModeContext>
     );
 
     expect(screen.queryByTestId('historic-map-canvas')).toBeNull();
