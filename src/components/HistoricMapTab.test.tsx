@@ -1448,4 +1448,183 @@ describe('HistoricMapTab component', () => {
       }
     }
   });
+
+  it('supports comparing any two historic or modern layers directly in header with Swap, TMS/mosaic/local-only base slot mounting, and SplitCurtainSlider label sync', async () => {
+    const user = userEvent.setup();
+    render(<HistoricMapTab isActive onSelectImage={vi.fn()} />);
+
+    const leftSelect = screen.getByLabelText(/Historic OS Map Overlay/i) as HTMLSelectElement;
+    const rightSelect = screen.getByLabelText(
+      /Right comparison layer|Base map layer/i
+    ) as HTMLSelectElement;
+    const swapBtn = screen.getByRole('button', { name: /Swap/i });
+
+    // Select two historic maps: 1950s OS 1:10,560 on Left vs 1877–1889 OS 6-inch 1st Ed. on Right
+    tileLayerInstances.length = 0;
+    await user.selectOptions(leftSelect, 'nls-natgrid-10k');
+    await user.selectOptions(rightSelect, 'nls-6inch-1st');
+    expect(
+      tileLayerInstances.some(
+        (t) => t.url.includes('os/britain10knatgrid/') && t.options.maxNativeZoom === 16
+      )
+    ).toBe(true);
+    expect(
+      tileLayerInstances.some(
+        (t) => t.url.includes('os/six-inch-staffordshire/') && t.options.maxNativeZoom === 17
+      )
+    ).toBe(true);
+
+    // Switch to Split Curtain and verify both labels match the two historic layers
+    await user.click(screen.getByRole('button', { name: 'Split Curtain' }));
+    const curtainSlider = screen.getByRole('slider', { name: /Compare|Split/i });
+    expect(curtainSlider.getAttribute('aria-valuetext')).toContain('1949');
+    expect(curtainSlider.getAttribute('aria-valuetext')).toContain('1874');
+
+    // Swap layers and verify selectors and curtain labels swap
+    await user.click(swapBtn);
+    expect(leftSelect.value).toBe('nls-6inch-1st');
+    expect(rightSelect.value).toBe('nls-natgrid-10k');
+
+    // Mount nls-25k in the right/base slot -> tms: true must propagate
+    tileLayerInstances.length = 0;
+    await user.selectOptions(rightSelect, 'nls-25k');
+    expect(
+      tileLayerInstances.some((t) => t.url.includes('os/25000/') && t.options.tms === true)
+    ).toBe(true);
+
+    // Mount local-only bucknall-hospital-1902 in the right/base slot -> mounts imageOverlay without crashing
+    imageOverlayInstances.length = 0;
+    await user.selectOptions(rightSelect, 'bucknall-hospital-1902');
+    expect(
+      imageOverlayInstances.some((c) =>
+        c.url.includes('commons_1902_bucknall_hospital_plan_wellcome_v0047600')
+      )
+    ).toBe(true);
+  });
+
+  it('anchors Layers & Filters popover with top-full mt-2 inside header, wraps mobile Fade slider, and supports WAI-ARIA More menu keyboard navigation', async () => {
+    const user = userEvent.setup();
+    render(<HistoricMapTab isActive onSelectImage={vi.fn()} />);
+
+    // Fade slider wraps cleanly on mobile (basis-full sm:basis-auto sm:flex-1)
+    const slider = screen.getByLabelText(/Time-Travel Opacity/i);
+    expect(slider.parentElement?.className).toContain('basis-full');
+    expect(slider.parentElement?.className).toContain('sm:basis-auto');
+    expect(slider.parentElement?.className).toContain('sm:flex-1');
+
+    // Layers & Filters popover is anchored inside the header section with top-full mt-2
+    const controlsSection = screen.getByRole('region', { name: 'Time Travel Map Controls' });
+    await user.click(screen.getByRole('button', { name: /Layers & Filters/i }));
+    const popover = document.getElementById('historic-map-layers-popover');
+    if (!popover) throw new Error('Expected #historic-map-layers-popover to be rendered');
+    expect(controlsSection.contains(popover)).toBe(true);
+    expect(popover.className).toContain('top-full');
+    expect(popover.className).toContain('mt-2');
+    expect(popover.className).not.toContain('top-[104px]');
+    expect(popover.className).not.toContain('sm:top-[64px]');
+
+    // Close Layers popover and open More menu
+    await user.keyboard('{Escape}');
+    const moreBtn = screen.getByRole('button', { name: /^More$/i });
+    await user.click(moreBtn);
+
+    const moreMenu = document.getElementById('historic-map-more-menu');
+    if (!moreMenu) throw new Error('Expected #historic-map-more-menu to be rendered');
+    expect(moreMenu.className).toContain('left-0');
+    expect(moreMenu.className).toContain('sm:left-auto');
+    expect(moreMenu.className).toContain('sm:right-0');
+    expect(moreMenu.className).toContain('max-w-[calc(100vw-2rem)]');
+
+    const menuItems = within(moreMenu).getAllByRole('menuitem');
+    expect(menuItems.length).toBeGreaterThanOrEqual(2);
+    expect(document.activeElement).toBe(menuItems[0]);
+
+    // ArrowDown -> next item, End -> last item, Home -> first item, Escape -> closes & returns focus
+    await user.keyboard('{ArrowDown}');
+    expect(document.activeElement).toBe(menuItems[1]);
+    await user.keyboard('{End}');
+    expect(document.activeElement).toBe(menuItems[menuItems.length - 1]);
+    await user.keyboard('{Home}');
+    expect(document.activeElement).toBe(menuItems[0]);
+    await user.keyboard('{Escape}');
+    expect(document.getElementById('historic-map-more-menu')).toBeNull();
+    expect(document.activeElement).toBe(moreBtn);
+  });
+
+  it('gives 1931–1937 aerial camera pins 44x44px touch targets and full keyboard accessibility, and persists Wave 2 params in URL hash', async () => {
+    const user = userEvent.setup();
+    const onMapStateChange = vi.fn();
+    const onSelectImage = vi.fn();
+
+    const { rerender } = render(
+      <HistoricMapTab isActive onMapStateChange={onMapStateChange} onSelectImage={onSelectImage} />
+    );
+
+    // Enable Split mode, Aerials, and Local Plates and verify Wave 2 params emitted
+    await user.click(screen.getByRole('button', { name: 'Split Curtain' }));
+    await user.click(screen.getByRole('button', { name: /Layers & Filters/i }));
+    await user.click(screen.getByRole('button', { name: /1931–1937 Aerials/i }));
+    await user.click(screen.getByRole('button', { name: 'Local Plates' }));
+
+    const lastEmit = onMapStateChange.mock.calls[onMapStateChange.mock.calls.length - 1]?.[0];
+    expect(lastEmit).toMatchObject({
+      comparisonMode: 'split',
+      showAerialViews: true,
+      tileMode: 'local',
+    });
+
+    // Verify 44x44px aerial camera pin iconSize & keyboard accessibility
+    const aerialMarkers = markerInstances.filter((m) =>
+      String((m.options?.icon as { className?: string } | undefined)?.className ?? '').includes(
+        'leek962-aerial-pin'
+      )
+    );
+    expect(aerialMarkers.length).toBeGreaterThanOrEqual(2);
+    expect(
+      (aerialMarkers[0].options?.icon as { iconSize?: number[] } | undefined)?.iconSize
+    ).toEqual([44, 44]);
+    expect(
+      (aerialMarkers[0].options?.icon as { iconAnchor?: number[] } | undefined)?.iconAnchor
+    ).toEqual([22, 22]);
+    const firstEl = aerialMarkers[0].element;
+    const secondEl = aerialMarkers[1].element;
+    expect(firstEl.getAttribute('role')).toBe('button');
+    expect(firstEl.getAttribute('aria-label')).toContain('193');
+    expect(firstEl.getAttribute('tabindex')).toBe('0');
+    expect(secondEl.getAttribute('tabindex')).toBe('-1');
+
+    // ArrowRight moves roving tabindex to second aerial pin
+    const arrowRightEvent = new KeyboardEvent('keydown', { key: 'ArrowRight', cancelable: true });
+    for (const cb of aerialMarkers[0].handlers.keydown ?? []) {
+      cb({ originalEvent: arrowRightEvent });
+    }
+    expect(secondEl.getAttribute('tabindex')).toBe('0');
+    expect(firstEl.getAttribute('tabindex')).toBe('-1');
+
+    // Enter activates the aerial pin and opens the lightbox
+    const enterEvent = new KeyboardEvent('keydown', { key: 'Enter', cancelable: true });
+    for (const cb of aerialMarkers[1].handlers.keydown ?? []) {
+      cb({ originalEvent: enterEvent });
+    }
+    expect(onSelectImage).toHaveBeenCalled();
+
+    // Inbound initialMapParams update restores Wave 2 params cleanly
+    rerender(
+      <HistoricMapTab
+        isActive
+        onMapStateChange={onMapStateChange}
+        onSelectImage={onSelectImage}
+        initialMapParams={{
+          base: 'esri-aerial',
+          historic: 'nls-1inch',
+          comparisonMode: 'split',
+          splitPercent: 75,
+          showAerialViews: true,
+          tileMode: 'local',
+        }}
+      />
+    );
+    const curtainSlider = screen.getByRole('slider', { name: /Compare|Split/i });
+    expect(curtainSlider.getAttribute('aria-valuenow')).toBe('75');
+  });
 });

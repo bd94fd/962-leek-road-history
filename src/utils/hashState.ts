@@ -16,8 +16,9 @@ export type TabId =
   | 'checklist'
   | 'house';
 
-export type HashBaseLayerId = 'osm' | 'esri-aerial';
-export type HashHistoricLayerId =
+export type HashMapLayerId =
+  | 'osm'
+  | 'esri-aerial'
   | 'nls-6inch'
   | 'nls-6inch-1st'
   | 'nls-25inch'
@@ -25,6 +26,10 @@ export type HashHistoricLayerId =
   | 'nls-25k'
   | 'nls-natgrid-10k'
   | 'bucknall-hospital-1902';
+export type HashBaseLayerId = HashMapLayerId;
+export type HashHistoricLayerId = HashMapLayerId;
+export type HashComparisonMode = 'fade' | 'split';
+export type HashTileMode = 'live' | 'local';
 export type HashWmsId = 'bgs-bedrock' | 'bgs-superficial' | 'bgs-linear' | 'bgs-artificial';
 export type HashPinFilter =
   'All' | 'Core Landmark' | 'Terrace & Architecture' | 'Historic Photo' | 'Geology & Mining';
@@ -53,8 +58,9 @@ export const HOUSE_SUB_TABS: readonly HouseSubTabId[] = [
   'checklist',
 ];
 
-const VALID_BASE_LAYERS: readonly HashBaseLayerId[] = ['osm', 'esri-aerial'];
-const VALID_HISTORIC_LAYERS: readonly HashHistoricLayerId[] = [
+const VALID_MAP_LAYERS: readonly HashMapLayerId[] = [
+  'osm',
+  'esri-aerial',
   'nls-6inch',
   'nls-6inch-1st',
   'nls-25inch',
@@ -63,6 +69,9 @@ const VALID_HISTORIC_LAYERS: readonly HashHistoricLayerId[] = [
   'nls-natgrid-10k',
   'bucknall-hospital-1902',
 ];
+const VALID_BASE_LAYERS: readonly HashBaseLayerId[] = VALID_MAP_LAYERS;
+const VALID_HISTORIC_LAYERS: readonly HashHistoricLayerId[] = VALID_MAP_LAYERS;
+export const DEFAULT_SPLIT_PERCENT = 50;
 const VALID_WMS_IDS: readonly HashWmsId[] = [
   'bgs-bedrock',
   'bgs-superficial',
@@ -157,6 +166,10 @@ export interface MapUrlParams {
   base?: HashBaseLayerId;
   historic?: HashHistoricLayerId;
   opacity?: number;
+  comparisonMode?: HashComparisonMode;
+  splitPercent?: number;
+  showAerialViews?: boolean;
+  tileMode?: HashTileMode;
   wms?: HashWmsId[];
   outline?: boolean;
   pinFilter?: HashPinFilter;
@@ -211,6 +224,36 @@ function parseMapParams(params: URLSearchParams): MapUrlParams | undefined {
       result.opacity = parsed;
       hasAny = true;
     }
+  }
+
+  const rawMode = params.get('mode');
+  if (rawMode === 'split' || rawMode === 'fade') {
+    result.comparisonMode = rawMode;
+    hasAny = true;
+  }
+
+  const rawSplit = params.get('split');
+  if (rawSplit !== null && /^\d{1,3}$/.test(rawSplit)) {
+    const parsed = Number(rawSplit);
+    if (parsed >= 0 && parsed <= 100) {
+      result.splitPercent = parsed;
+      hasAny = true;
+    }
+  }
+
+  const rawAerial = params.get('aerial');
+  if (rawAerial === '1' || rawAerial === 'true') {
+    result.showAerialViews = true;
+    hasAny = true;
+  } else if (rawAerial === '0' || rawAerial === 'false') {
+    result.showAerialViews = false;
+    hasAny = true;
+  }
+
+  const rawTiles = params.get('tiles');
+  if (rawTiles === 'local' || rawTiles === 'live') {
+    result.tileMode = rawTiles;
+    hasAny = true;
   }
 
   const rawWms = params.get('wms');
@@ -364,6 +407,11 @@ export function buildHashState(state: ArchiveUrlState): string {
       ((mapParams.base && mapParams.base !== 'osm') ||
         (mapParams.historic && mapParams.historic !== 'nls-6inch') ||
         (mapParams.opacity !== undefined && mapParams.opacity !== DEFAULT_HISTORIC_OPACITY) ||
+        mapParams.comparisonMode === 'split' ||
+        (mapParams.splitPercent !== undefined &&
+          mapParams.splitPercent !== DEFAULT_SPLIT_PERCENT) ||
+        mapParams.showAerialViews === true ||
+        mapParams.tileMode === 'local' ||
         (mapParams.wms && mapParams.wms.length > 0) ||
         mapParams.outline === false ||
         (mapParams.pinFilter && mapParams.pinFilter !== 'All') ||
@@ -415,6 +463,21 @@ export function buildHashState(state: ArchiveUrlState): string {
     }
     if (mapParams.opacity !== undefined && mapParams.opacity !== DEFAULT_HISTORIC_OPACITY) {
       params.set('opacity', String(Math.round(mapParams.opacity)));
+    }
+    if (mapParams.comparisonMode === 'split') {
+      params.set('mode', 'split');
+    }
+    if (mapParams.splitPercent !== undefined && mapParams.splitPercent !== DEFAULT_SPLIT_PERCENT) {
+      const clampedSplit = Math.max(0, Math.min(100, Math.round(mapParams.splitPercent)));
+      if (clampedSplit !== DEFAULT_SPLIT_PERCENT) {
+        params.set('split', String(clampedSplit));
+      }
+    }
+    if (mapParams.showAerialViews === true) {
+      params.set('aerial', '1');
+    }
+    if (mapParams.tileMode === 'local') {
+      params.set('tiles', 'local');
     }
     if (mapParams.wms && mapParams.wms.length > 0) {
       params.set('wms', mapParams.wms.join(','));

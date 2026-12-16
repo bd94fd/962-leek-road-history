@@ -1,6 +1,6 @@
 import { ChevronDown, ChevronUp, Columns2, Footprints, Layers, MapPin } from 'lucide-react';
 import { useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
-import { findComparisonForLandmark } from '../data/comparisonPairs';
+import { findComparisonIdForLandmark } from '../data/comparisonPairsIndex';
 import { resolveEvidenceItems, TIMELINE_EVIDENCE } from '../data/evidenceLinks';
 import { GALLERY_BY_FILE } from '../data/galleryData';
 import { MAP_LANDMARKS, type MapLandmark } from '../data/mapData';
@@ -71,7 +71,10 @@ export default function TimelineTab({
 
   const [keyword, setKeyword] = useState(initialQuery ?? '');
   const [activeEventId, setActiveEventId] = useState<string | null>(null);
-  const [overrideMapFile, setOverrideMapFile] = useState<string | null>(null);
+  const [overrideMapFile, setOverrideMapFile] = useState<{
+    era: TimelineEraFilter;
+    file: string;
+  } | null>(null);
   const [mobileEraMapOpen, setMobileEraMapOpen] = useState(true);
   const listRef = useRef<HTMLDivElement | null>(null);
   const searchInputRef = useRef<HTMLInputElement | null>(null);
@@ -167,7 +170,21 @@ export default function TimelineTab({
   const effectiveSpatialEra: TimelineEraFilter =
     selectedEra !== 'All' ? selectedEra : (activeEvent?.era ?? 'All');
   const spatialLayer = TIMELINE_SPATIAL_LAYERS[effectiveSpatialEra];
-  const activeMapFile = overrideMapFile ?? spatialLayer.mapFile;
+
+  // Clear any stored plate override whenever the active spatial era changes so returning
+  // to an earlier era opens on its primary plate with calibrated landmark pins.
+  // biome-ignore lint/correctness/useExhaustiveDependencies: intentional reset when effectiveSpatialEra changes
+  useEffect(() => {
+    setOverrideMapFile(null);
+  }, [effectiveSpatialEra]);
+
+  const validSpatialMapFiles = [spatialLayer.mapFile, ...spatialLayer.alternateMapFiles];
+  const activeMapFile =
+    overrideMapFile &&
+    overrideMapFile.era === effectiveSpatialEra &&
+    validSpatialMapFiles.includes(overrideMapFile.file)
+      ? overrideMapFile.file
+      : spatialLayer.mapFile;
   const activeMapItem =
     GALLERY_BY_FILE.get(activeMapFile) ?? GALLERY_BY_FILE.get(spatialLayer.mapFile);
   const eraStripItems = useMemo(
@@ -411,14 +428,14 @@ export default function TimelineTab({
                           </button>
                         )}
                         {(() => {
-                          const comparisonPair = landmark
-                            ? findComparisonForLandmark(landmark.id)
+                          const comparisonPairId = landmark
+                            ? findComparisonIdForLandmark(landmark.id)
                             : undefined;
-                          if (!comparisonPair || !onJumpToCompare) return null;
+                          if (!comparisonPairId || !onJumpToCompare) return null;
                           return (
                             <button
                               type="button"
-                              onClick={() => onJumpToCompare(comparisonPair.id)}
+                              onClick={() => onJumpToCompare(comparisonPairId)}
                               className="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[40px] rounded-xl bg-[#F8F5EE] text-[#1F4E5F] border border-[#D8CEBC] hover:bg-[#EDE6D6] text-xs font-semibold transition-colors cursor-pointer"
                             >
                               <Columns2 className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
@@ -642,7 +659,13 @@ export default function TimelineTab({
                         type="button"
                         aria-pressed={active}
                         title={item?.caption ?? file}
-                        onClick={() => setOverrideMapFile(file)}
+                        onClick={() =>
+                          setOverrideMapFile(
+                            file === spatialLayer.mapFile
+                              ? null
+                              : { era: effectiveSpatialEra, file }
+                          )
+                        }
                         className={`px-2 py-0.5 min-h-[28px] rounded text-[11px] font-mono-ref border cursor-pointer transition-colors ${
                           active
                             ? 'bg-[#2B3A4A] text-white border-[#2B3A4A]'

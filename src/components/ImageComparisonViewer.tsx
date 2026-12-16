@@ -1,5 +1,8 @@
 import {
   ArrowLeftRight,
+  Blend,
+  ChevronLeft,
+  ChevronRight,
   Columns2,
   Expand,
   Layers,
@@ -12,7 +15,6 @@ import {
 import {
   type KeyboardEvent as ReactKeyboardEvent,
   type PointerEvent as ReactPointerEvent,
-  type WheelEvent as ReactWheelEvent,
   useCallback,
   useEffect,
   useMemo,
@@ -32,9 +34,11 @@ import {
   stepLightboxZoom,
 } from '../utils/lightboxViewport';
 import { CitationList } from './CitationList';
+import { HorizontalScrollStrip } from './HorizontalScrollStrip';
 import { ResponsivePicture } from './ResponsivePicture';
 
-type CompareMode = 'wipe' | 'side-by-side' | 'toggle';
+type CompareMode = 'wipe' | 'fade' | 'side-by-side' | 'toggle';
+type PlateFit = 'contain' | 'cover';
 
 interface ImageComparisonViewerProps {
   selectedPairId: string;
@@ -55,22 +59,29 @@ export default function ImageComparisonViewer({
   onSelectImage,
   onJumpToMap,
 }: ImageComparisonViewerProps) {
-  const activePair: ComparisonPair = useMemo(
-    () => COMPARISON_PAIRS.find((p) => p.id === selectedPairId) ?? COMPARISON_PAIRS[0],
-    [selectedPairId]
-  );
+  const activeIndex = useMemo(() => {
+    const idx = COMPARISON_PAIRS.findIndex((p) => p.id === selectedPairId);
+    return Math.max(0, idx);
+  }, [selectedPairId]);
+
+  const activePair: ComparisonPair = COMPARISON_PAIRS[activeIndex] ?? COMPARISON_PAIRS[0];
+  const totalPairs = COMPARISON_PAIRS.length;
 
   const [mode, setMode] = useState<CompareMode>('wipe');
   const [sliderPos, setSliderPos] = useState(50);
+  const [fadeOpacity, setFadeOpacity] = useState(50);
+  const [plateFit, setPlateFit] = useState<PlateFit>('contain');
   const [showAfterInToggle, setShowAfterInToggle] = useState(false);
   const [beforeFile, setBeforeFile] = useState(activePair.beforeFile);
   const [afterFile, setAfterFile] = useState(activePair.afterFile);
   const [scale, setScale] = useState<number>(LIGHTBOX_MIN_SCALE);
   const [pan, setPan] = useState<LightboxPan>({ x: 0, y: 0 });
   const [isPanning, setIsPanning] = useState(false);
+  const [isWipeDragging, setIsWipeDragging] = useState(false);
 
   const wipeStageRef = useRef<HTMLDivElement | null>(null);
   const activeStageRef = useRef<HTMLDivElement | null>(null);
+  const secondaryStageRef = useRef<HTMLDivElement | null>(null);
 
   // Wipe drag refs (rAF-throttled like SplitCurtainSlider)
   const wipeDragActiveRef = useRef(false);
@@ -96,6 +107,7 @@ export default function ImageComparisonViewer({
     setBeforeFile(activePair.beforeFile);
     setAfterFile(activePair.afterFile);
     setSliderPos(50);
+    setFadeOpacity(50);
     pendingPercentRef.current = 50;
     setShowAfterInToggle(false);
     setScale(LIGHTBOX_MIN_SCALE);
@@ -129,6 +141,17 @@ export default function ImageComparisonViewer({
 
   const beforeItem = GALLERY_BY_FILE.get(beforeFile) ?? GALLERY_BY_FILE.get(activePair.beforeFile);
   const afterItem = GALLERY_BY_FILE.get(afterFile) ?? GALLERY_BY_FILE.get(activePair.afterFile);
+
+  const beforeDisplayLabel =
+    beforeFile === activePair.beforeFile
+      ? activePair.beforeLabel
+      : (beforeItem?.date ?? activePair.beforeLabel);
+  const afterDisplayLabel =
+    afterFile === activePair.afterFile
+      ? activePair.afterLabel
+      : (afterItem?.date ?? activePair.afterLabel);
+
+  const plateFitClass = plateFit === 'contain' ? 'object-contain' : 'object-cover';
 
   const beforeAlternates = activePair.alternates?.before ?? [activePair.beforeFile];
   const afterAlternates = activePair.alternates?.after ?? [activePair.afterFile];
@@ -177,15 +200,36 @@ export default function ImageComparisonViewer({
     }
   }, [scale, handleZoomReset, updateScale]);
 
-  const handleStageWheel = useCallback(
-    (event: ReactWheelEvent<HTMLDivElement>) => {
-      if (!event.ctrlKey && !event.metaKey && scale <= LIGHTBOX_MIN_SCALE) return;
+  const scaleRef = useRef(scale);
+  scaleRef.current = scale;
+  const updateScaleRef = useRef(updateScale);
+  updateScaleRef.current = updateScale;
+
+  // Attach native non-passive wheel listeners to every active stage element so zooming suppresses page scroll
+  // biome-ignore lint/correctness/useExhaustiveDependencies: re-attach listeners when active mode or pair mounts new stage refs
+  useEffect(() => {
+    const stages = [wipeStageRef.current, activeStageRef.current, secondaryStageRef.current].filter(
+      (el): el is HTMLDivElement => Boolean(el)
+    );
+    if (stages.length === 0) return;
+
+    const handleNativeWheel = (event: WheelEvent) => {
+      const currentScale = scaleRef.current;
+      if (!event.ctrlKey && !event.metaKey && currentScale <= LIGHTBOX_MIN_SCALE) return;
       event.preventDefault();
       const direction = event.deltaY < 0 ? 'in' : 'out';
-      updateScale(stepLightboxZoom(scale, direction));
-    },
-    [scale, updateScale]
-  );
+      updateScaleRef.current(stepLightboxZoom(currentScale, direction));
+    };
+
+    for (const stage of stages) {
+      stage.addEventListener('wheel', handleNativeWheel, { passive: false });
+    }
+    return () => {
+      for (const stage of stages) {
+        stage.removeEventListener('wheel', handleNativeWheel);
+      }
+    };
+  }, [mode, activePair.id]);
 
   const computeWipePercent = useCallback((clientX: number): number | null => {
     const rect = wipeDragRectRef.current ?? wipeStageRef.current?.getBoundingClientRect();
@@ -208,6 +252,7 @@ export default function ImageComparisonViewer({
         wipeDragRectRef.current = { left: rect.left, width: rect.width };
       }
       wipeDragActiveRef.current = true;
+      setIsWipeDragging(true);
       event.currentTarget.setPointerCapture?.(event.pointerId);
       const pct = computeWipePercent(event.clientX);
       if (pct !== null) {
@@ -242,6 +287,7 @@ export default function ImageComparisonViewer({
   const endWipeDrag = useCallback((event: ReactPointerEvent<HTMLElement>) => {
     if (!wipeDragActiveRef.current) return;
     wipeDragActiveRef.current = false;
+    setIsWipeDragging(false);
     wipeDragRectRef.current = null;
     if (wipeRafIdRef.current !== null && typeof window !== 'undefined') {
       window.cancelAnimationFrame?.(wipeRafIdRef.current);
@@ -362,6 +408,50 @@ export default function ImageComparisonViewer({
     }
   };
 
+  const handleFadeSliderKeyDown = (event: ReactKeyboardEvent<HTMLInputElement>) => {
+    if (event.key === 'Home') {
+      event.preventDefault();
+      setFadeOpacity(0);
+    } else if (event.key === 'End') {
+      event.preventDefault();
+      setFadeOpacity(100);
+    } else if (event.key === 'PageUp') {
+      event.preventDefault();
+      setFadeOpacity((prev) => clampPercent(prev + 10));
+    } else if (event.key === 'PageDown') {
+      event.preventDefault();
+      setFadeOpacity((prev) => clampPercent(prev - 10));
+    }
+  };
+
+  const handlePrevPair = useCallback(() => {
+    if (activeIndex > 0) {
+      onSelectPair(COMPARISON_PAIRS[activeIndex - 1].id);
+    }
+  }, [activeIndex, onSelectPair]);
+
+  const handleNextPair = useCallback(() => {
+    if (activeIndex < COMPARISON_PAIRS.length - 1) {
+      onSelectPair(COMPARISON_PAIRS[activeIndex + 1].id);
+    }
+  }, [activeIndex, onSelectPair]);
+
+  const handleSelectorBarKeyDown = useCallback(
+    (event: ReactKeyboardEvent<HTMLDivElement>) => {
+      const target = event.target as HTMLElement | null;
+      const tag = target?.tagName;
+      if (tag === 'INPUT' || tag === 'SELECT' || tag === 'TEXTAREA') return;
+      if (event.key === 'ArrowLeft') {
+        event.preventDefault();
+        handlePrevPair();
+      } else if (event.key === 'ArrowRight') {
+        event.preventDefault();
+        handleNextPair();
+      }
+    },
+    [handlePrevPair, handleNextPair]
+  );
+
   const openLightboxIfNotDragged = useCallback(
     (item: GalleryItem) => {
       if (suppressNextClickRef.current) {
@@ -388,71 +478,45 @@ export default function ImageComparisonViewer({
 
   return (
     <div className="space-y-3">
-      {/* Compact Header, Mode Switcher & Scrollable Location Strip */}
-      <div className="bg-white rounded-2xl border border-[#E6DFD3] px-3.5 py-2.5 space-y-2">
+      {/* Compact Header, Mode Switcher, Site Switcher & Desktop Scrollable Location Strip */}
+      <div className="bg-white rounded-2xl border border-[#E6DFD3] px-3 sm:px-3.5 py-2.5 space-y-2">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5 min-w-0">
+          <div className="hidden sm:flex flex-wrap items-baseline gap-x-2 gap-y-0.5 min-w-0">
             <h3 className="text-base sm:text-lg font-bold text-[#1E1C1A]">
               Then &amp; Now Location Comparisons{' '}
-              <span className="text-xs font-mono-ref font-semibold text-[#6F685F] whitespace-nowrap">
-                ({COMPARISON_PAIRS.length} sites)
+              <span className="text-xs font-mono-ref font-semibold text-[#6F685F] whitespace-nowrap tabular-nums">
+                ({activeIndex + 1} of {totalPairs})
               </span>
             </h3>
-            <span className="hidden sm:inline text-xs text-[#57524C]">
+            <span className="hidden md:inline text-xs text-[#57524C]">
               Drag the divider or zoom in sync across all views
             </span>
           </div>
 
-          <div className="print-hidden flex flex-wrap items-center gap-1.5">
-            {/* Synced Zoom Toolbar */}
-            {/* biome-ignore lint/a11y/useSemanticElements: zoom controls use ARIA group */}
-            <div
-              className="inline-flex items-center gap-0.5 rounded-xl bg-[#FAF8F4] p-0.5 border border-[#DFD8CC]"
-              role="group"
-              aria-label="Synchronized comparison zoom controls"
-            >
-              <button
-                type="button"
-                onClick={handleZoomOut}
-                disabled={scale <= LIGHTBOX_MIN_SCALE}
-                aria-label="Zoom out comparison"
-                className="inline-flex items-center justify-center w-8 h-8 rounded-lg text-[#1E1C1A] hover:bg-[#EFEAE0] disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
-              >
-                <ZoomOut className="w-3.5 h-3.5" aria-hidden="true" />
-              </button>
-              <button
-                type="button"
-                onClick={handleZoomReset}
-                disabled={!isZoomed}
-                aria-label="Reset comparison zoom"
-                className="inline-flex items-center gap-1 px-2 h-8 rounded-lg text-[11px] font-mono-ref font-semibold text-[#1E1C1A] hover:bg-[#EFEAE0] disabled:opacity-60 cursor-pointer tabular-nums"
-              >
-                {isZoomed && <RotateCcw className="w-3 h-3" aria-hidden="true" />}
-                <span>{Math.round(scale * 100)}%</span>
-              </button>
-              <button
-                type="button"
-                onClick={handleZoomIn}
-                disabled={scale >= LIGHTBOX_MAX_SCALE}
-                aria-label="Zoom in comparison"
-                className="inline-flex items-center justify-center w-8 h-8 rounded-lg text-[#1E1C1A] hover:bg-[#EFEAE0] disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
-              >
-                <ZoomIn className="w-3.5 h-3.5" aria-hidden="true" />
-              </button>
-            </div>
-
+          <div className="print-hidden flex flex-wrap items-center gap-1.5 w-full sm:w-auto justify-between sm:justify-end">
             {/* Mode Toggle */}
             {/* biome-ignore lint/a11y/useSemanticElements: segmented mode switcher uses ARIA group */}
             <div
-              className="inline-flex items-center gap-1 rounded-xl bg-[#EFEAE0] p-1 border border-[#DFD8CC]"
+              className="inline-flex items-center gap-0.5 sm:gap-1 rounded-xl bg-[#EFEAE0] p-1 border border-[#DFD8CC]"
               role="group"
               aria-label="Comparison display mode"
             >
               {(
                 [
-                  { id: 'wipe', label: 'Wipe Slider', icon: SplitSquareHorizontal },
-                  { id: 'side-by-side', label: 'Side-by-Side', icon: Columns2 },
-                  { id: 'toggle', label: 'Toggle', icon: Layers },
+                  {
+                    id: 'wipe',
+                    label: 'Wipe Slider',
+                    shortLabel: 'Wipe',
+                    icon: SplitSquareHorizontal,
+                  },
+                  { id: 'fade', label: 'Fade', shortLabel: 'Fade', icon: Blend },
+                  {
+                    id: 'side-by-side',
+                    label: 'Side-by-Side',
+                    shortLabel: 'Split',
+                    icon: Columns2,
+                  },
+                  { id: 'toggle', label: 'Toggle', shortLabel: 'Toggle', icon: Layers },
                 ] as const
               ).map((opt) => {
                 const Icon = opt.icon;
@@ -463,55 +527,197 @@ export default function ImageComparisonViewer({
                     type="button"
                     aria-pressed={active}
                     onClick={() => setMode(opt.id)}
-                    className={`inline-flex items-center gap-1.5 px-2.5 py-1 min-h-[32px] rounded-lg text-xs font-semibold cursor-pointer transition-colors ${
+                    className={`inline-flex items-center gap-1 px-2 sm:px-2.5 py-1 min-h-[34px] sm:min-h-[32px] rounded-lg text-xs font-semibold cursor-pointer transition-colors ${
                       active ? 'bg-[#1E1C1A] text-white' : 'text-[#1E1C1A] hover:bg-white/70'
                     }`}
                   >
-                    <Icon className="w-3.5 h-3.5" aria-hidden="true" />
-                    <span>{opt.label}</span>
+                    <Icon className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                    {opt.label === opt.shortLabel ? (
+                      <span>{opt.label}</span>
+                    ) : (
+                      <>
+                        <span className="hidden sm:inline">{opt.label}</span>
+                        <span className="sm:hidden">{opt.shortLabel}</span>
+                      </>
+                    )}
                   </button>
                 );
               })}
             </div>
+
+            <div className="inline-flex items-center gap-1.5">
+              {/* Fit / Fill Framing Toggle (Wipe & Fade modes) */}
+              {(mode === 'wipe' || mode === 'fade') && (
+                /* biome-ignore lint/a11y/useSemanticElements: framing toggle uses ARIA group */
+                <div
+                  className="inline-flex items-center gap-0.5 rounded-xl bg-[#FAF8F4] p-0.5 border border-[#DFD8CC]"
+                  role="group"
+                  aria-label="Comparison plate framing"
+                >
+                  <button
+                    type="button"
+                    aria-pressed={plateFit === 'contain'}
+                    onClick={() => setPlateFit('contain')}
+                    className={`px-2 h-8 rounded-lg text-[11px] font-semibold cursor-pointer transition-colors ${
+                      plateFit === 'contain'
+                        ? 'bg-[#2B3A4A] text-white'
+                        : 'text-[#1E1C1A] hover:bg-[#EFEAE0]'
+                    }`}
+                  >
+                    Fit
+                  </button>
+                  <button
+                    type="button"
+                    aria-pressed={plateFit === 'cover'}
+                    onClick={() => setPlateFit('cover')}
+                    className={`px-2 h-8 rounded-lg text-[11px] font-semibold cursor-pointer transition-colors ${
+                      plateFit === 'cover'
+                        ? 'bg-[#2B3A4A] text-white'
+                        : 'text-[#1E1C1A] hover:bg-[#EFEAE0]'
+                    }`}
+                  >
+                    Fill
+                  </button>
+                </div>
+              )}
+
+              {/* Synced Zoom Toolbar */}
+              {/* biome-ignore lint/a11y/useSemanticElements: zoom controls use ARIA group */}
+              <div
+                className="inline-flex items-center gap-0.5 rounded-xl bg-[#FAF8F4] p-0.5 border border-[#DFD8CC]"
+                role="group"
+                aria-label="Synchronized comparison zoom controls"
+              >
+                <button
+                  type="button"
+                  onClick={handleZoomOut}
+                  disabled={scale <= LIGHTBOX_MIN_SCALE}
+                  aria-label="Zoom out comparison"
+                  className="inline-flex items-center justify-center w-8 h-8 rounded-lg text-[#1E1C1A] hover:bg-[#EFEAE0] disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
+                >
+                  <ZoomOut className="w-3.5 h-3.5" aria-hidden="true" />
+                </button>
+                <button
+                  type="button"
+                  onClick={handleZoomReset}
+                  disabled={!isZoomed}
+                  aria-label="Reset comparison zoom"
+                  className="inline-flex items-center gap-1 px-2 h-8 rounded-lg text-[11px] font-mono-ref font-semibold text-[#1E1C1A] hover:bg-[#EFEAE0] disabled:opacity-60 cursor-pointer tabular-nums"
+                >
+                  {isZoomed && <RotateCcw className="w-3 h-3" aria-hidden="true" />}
+                  <span>{Math.round(scale * 100)}%</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={handleZoomIn}
+                  disabled={scale >= LIGHTBOX_MAX_SCALE}
+                  aria-label="Zoom in comparison"
+                  className="inline-flex items-center justify-center w-8 h-8 rounded-lg text-[#1E1C1A] hover:bg-[#EFEAE0] disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
+                >
+                  <ZoomIn className="w-3.5 h-3.5" aria-hidden="true" />
+                </button>
+              </div>
+            </div>
           </div>
         </div>
 
-        {/* Single-Row Scrollable Location Pair Strip */}
-        {/* biome-ignore lint/a11y/useSemanticElements: location pair buttons use ARIA group */}
+        {/* Inline Site Switcher Bar (Previous / Counter / Jump Select / Next) */}
+        {/* biome-ignore lint/a11y/noStaticElementInteractions: ArrowLeft/ArrowRight site stepping on selector bar ignoring inputs */}
         <div
-          className="print-hidden flex flex-nowrap overflow-x-auto no-scrollbar gap-1.5 pb-0.5"
-          role="group"
-          aria-label="Select Bucknall comparison location"
+          onKeyDown={handleSelectorBarKeyDown}
+          className="print-hidden flex items-center gap-1.5"
         >
-          {COMPARISON_PAIRS.map((pair) => {
-            const active = pair.id === activePair.id;
-            return (
-              <button
-                key={pair.id}
-                type="button"
-                aria-pressed={active}
-                onClick={() => onSelectPair(pair.id)}
-                className={`shrink-0 whitespace-nowrap px-3 py-1 min-h-[34px] rounded-full text-xs font-semibold border cursor-pointer transition-colors ${
-                  active
-                    ? 'bg-[#9E3B2E] text-white border-[#9E3B2E]'
-                    : 'bg-[#FAF8F4] text-[#1E1C1A] border-[#D6CEC2] hover:bg-[#EFEAE0]'
-                }`}
-              >
-                {pair.title}
-              </button>
-            );
-          })}
+          <button
+            type="button"
+            onClick={handlePrevPair}
+            disabled={activeIndex === 0}
+            aria-label="Previous comparison site"
+            className="inline-flex items-center justify-center gap-1 px-2 sm:px-2.5 min-h-[36px] min-w-[36px] rounded-xl bg-[#FAF8F4] border border-[#D6CEC2] text-xs font-semibold text-[#1E1C1A] hover:bg-[#EFEAE0] disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer shrink-0"
+          >
+            <ChevronLeft className="w-4 h-4 shrink-0" aria-hidden="true" />
+            <span className="hidden sm:inline">Previous</span>
+          </button>
+
+          <span
+            data-testid="comparison-site-counter"
+            className="px-2 py-1 rounded-lg bg-[#F7F4EE] border border-[#E6DFD3] text-[11px] font-mono-ref font-semibold text-[#57524C] tabular-nums whitespace-nowrap shrink-0"
+          >
+            {activeIndex + 1} / {totalPairs}
+          </span>
+
+          <label htmlFor="comparison-site-select" className="sr-only">
+            Jump to Bucknall comparison site
+          </label>
+          <select
+            id="comparison-site-select"
+            value={activePair.id}
+            onChange={(e) => onSelectPair(e.target.value)}
+            className="flex-1 min-w-0 min-h-[36px] px-2.5 py-1 rounded-xl bg-[#FAF8F4] border border-[#D6CEC2] text-xs font-semibold text-[#1E1C1A] cursor-pointer truncate"
+          >
+            {COMPARISON_PAIRS.map((pair, idx) => (
+              <option key={pair.id} value={pair.id}>
+                {idx + 1}. {pair.title}
+              </option>
+            ))}
+          </select>
+
+          <button
+            type="button"
+            onClick={handleNextPair}
+            disabled={activeIndex === totalPairs - 1}
+            aria-label="Next comparison site"
+            className="inline-flex items-center justify-center gap-1 px-2 sm:px-2.5 min-h-[36px] min-w-[36px] rounded-xl bg-[#FAF8F4] border border-[#D6CEC2] text-xs font-semibold text-[#1E1C1A] hover:bg-[#EFEAE0] disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer shrink-0"
+          >
+            <span className="hidden sm:inline">Next</span>
+            <ChevronRight className="w-4 h-4 shrink-0" aria-hidden="true" />
+          </button>
+        </div>
+
+        {/* Desktop Scrollable Location Pair Strip with Visible Scroll Cues */}
+        <div className="print-hidden hidden sm:block">
+          <HorizontalScrollStrip
+            alwaysScrollable
+            activeKey={activePair.id}
+            surfaceColor="#FFFFFF"
+            nudgeLabel="Bucknall comparison locations"
+          >
+            {/* biome-ignore lint/a11y/useSemanticElements: location pair buttons use ARIA group */}
+            <div
+              className="flex flex-nowrap gap-1.5 pb-0.5 w-max"
+              role="group"
+              aria-label="Select Bucknall comparison location"
+            >
+              {COMPARISON_PAIRS.map((pair) => {
+                const active = pair.id === activePair.id;
+                return (
+                  <button
+                    key={pair.id}
+                    type="button"
+                    aria-pressed={active}
+                    onClick={() => onSelectPair(pair.id)}
+                    className={`shrink-0 whitespace-nowrap px-3 py-1 min-h-[34px] rounded-full text-xs font-semibold border cursor-pointer transition-colors ${
+                      active
+                        ? 'bg-[#9E3B2E] text-white border-[#9E3B2E]'
+                        : 'bg-[#FAF8F4] text-[#1E1C1A] border-[#D6CEC2] hover:bg-[#EFEAE0]'
+                    }`}
+                  >
+                    {pair.title}
+                  </button>
+                );
+              })}
+            </div>
+          </HorizontalScrollStrip>
         </div>
       </div>
 
       {/* Active Comparison Stage */}
-      <article className="bg-white rounded-2xl border border-[#E6DFD3] p-3.5 sm:p-4 space-y-3 shadow-xs">
+      <article className="bg-white rounded-2xl border border-[#E6DFD3] p-3 sm:p-4 space-y-2.5 sm:space-y-3 shadow-xs">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="min-w-0">
-            <p className="text-[11px] font-mono-ref uppercase tracking-wider text-[#9E3B2E] truncate">
+            <p className="hidden sm:block text-[11px] font-mono-ref uppercase tracking-wider text-[#9E3B2E] truncate">
               {activePair.location}
             </p>
-            <h4 className="text-lg sm:text-xl font-bold text-[#1E1C1A] leading-tight">
+            <h4 className="text-base sm:text-xl font-bold text-[#1E1C1A] leading-tight">
               {activePair.title}
             </h4>
           </div>
@@ -540,9 +746,10 @@ export default function ImageComparisonViewer({
                   onPointerMove={handleWipeStagePointerMove}
                   onPointerUp={handleWipeStagePointerUp}
                   onPointerCancel={handleWipeStagePointerUp}
-                  onWheel={handleStageWheel}
                   onDoubleClick={handleStageDoubleClick}
-                  className={`relative aspect-[4/3] max-h-[46vh] md:max-h-[min(56vh,460px)] w-full max-w-4xl mx-auto rounded-xl overflow-hidden bg-[#1E1C1A] border border-[#DFD8CC] select-none touch-none ${
+                  className={`relative aspect-[4/3] max-h-[46vh] md:max-h-[min(56vh,460px)] w-full max-w-4xl mx-auto rounded-xl overflow-hidden bg-[#1E1C1A] border border-[#DFD8CC] select-none ${
+                    isZoomed || isWipeDragging ? 'touch-none' : 'touch-pan-y'
+                  } ${
                     isZoomed ? (isPanning ? 'cursor-grabbing' : 'cursor-grab') : 'cursor-ew-resize'
                   }`}
                 >
@@ -559,7 +766,7 @@ export default function ImageComparisonViewer({
                         decoding="sync"
                         fetchPriority="high"
                         pictureClassName="w-full h-full block"
-                        className="w-full h-full object-cover pointer-events-none"
+                        className={`w-full h-full ${plateFitClass} pointer-events-none`}
                       />
                     </div>
                   </div>
@@ -579,7 +786,7 @@ export default function ImageComparisonViewer({
                         decoding="sync"
                         fetchPriority="high"
                         pictureClassName="w-full h-full block"
-                        className="w-full h-full object-cover pointer-events-none"
+                        className={`w-full h-full ${plateFitClass} pointer-events-none`}
                       />
                     </div>
                   </div>
@@ -606,12 +813,18 @@ export default function ImageComparisonViewer({
                     <ArrowLeftRight className="w-5 h-5" aria-hidden="true" />
                   </div>
 
-                  {/* Labels */}
-                  <span className="pointer-events-none absolute top-2.5 left-2.5 px-2.5 py-1 rounded bg-[#1E1C1A]/85 text-white text-xs font-mono-ref">
-                    Then: {beforeItem.date}
+                  {/* Curated Plate Labels (truncated cleanly on narrow mobile) */}
+                  <span
+                    title={`Then: ${beforeDisplayLabel}`}
+                    className="pointer-events-none absolute top-2.5 left-2.5 max-w-[46%] truncate px-2.5 py-1 rounded bg-[#1E1C1A]/85 text-white text-xs font-mono-ref"
+                  >
+                    Then: {beforeDisplayLabel}
                   </span>
-                  <span className="pointer-events-none absolute top-2.5 right-2.5 px-2.5 py-1 rounded bg-[#1E1C1A]/85 text-white text-xs font-mono-ref">
-                    Now: {afterItem.date}
+                  <span
+                    title={`Now: ${afterDisplayLabel}`}
+                    className="pointer-events-none absolute top-2.5 right-2.5 max-w-[46%] truncate px-2.5 py-1 rounded bg-[#1E1C1A]/85 text-white text-xs font-mono-ref"
+                  >
+                    Now: {afterDisplayLabel}
                   </span>
                 </div>
 
@@ -663,21 +876,138 @@ export default function ImageComparisonViewer({
               </div>
             )}
 
+            {mode === 'fade' && (
+              <div className="space-y-2">
+                {/* biome-ignore lint/a11y/noStaticElementInteractions: pointer-capture synced pan stage when zoomed; keyboard users use #comparison-fade-slider */}
+                <div
+                  ref={activeStageRef}
+                  data-testid="comparison-fade-stage"
+                  onPointerDown={startPanDrag}
+                  onPointerMove={movePanDrag}
+                  onPointerUp={endPanDrag}
+                  onPointerCancel={endPanDrag}
+                  onDoubleClick={handleStageDoubleClick}
+                  className={`relative aspect-[4/3] max-h-[46vh] md:max-h-[min(56vh,460px)] w-full max-w-4xl mx-auto rounded-xl overflow-hidden bg-[#1E1C1A] border border-[#DFD8CC] select-none ${
+                    isZoomed ? 'touch-none' : 'touch-pan-y'
+                  } ${isZoomed ? (isPanning ? 'cursor-grabbing' : 'cursor-grab') : ''}`}
+                >
+                  {/* Historic (Base) */}
+                  <div className="absolute inset-0 flex items-center justify-center bg-[#EFEAE0] overflow-hidden">
+                    <div className="w-full h-full" style={imageTransformStyle}>
+                      <ResponsivePicture
+                        file={beforeItem.file}
+                        alt={beforeItem.alt}
+                        variant={beforeItem.variant}
+                        mode="display"
+                        sizes={COMPARE_SIZES}
+                        loading="eager"
+                        decoding="sync"
+                        fetchPriority="high"
+                        pictureClassName="w-full h-full block"
+                        className={`w-full h-full ${plateFitClass} pointer-events-none`}
+                      />
+                    </div>
+                  </div>
+                  {/* Modern (Crossfaded Overlay) */}
+                  <div
+                    data-testid="comparison-fade-overlay"
+                    className="absolute inset-0 flex items-center justify-center overflow-hidden"
+                    style={{ opacity: fadeOpacity / 100 }}
+                  >
+                    <div className="w-full h-full" style={imageTransformStyle}>
+                      <ResponsivePicture
+                        file={afterItem.file}
+                        alt={afterItem.alt}
+                        variant={afterItem.variant}
+                        mode="display"
+                        sizes={COMPARE_SIZES}
+                        loading="eager"
+                        decoding="sync"
+                        fetchPriority="high"
+                        pictureClassName="w-full h-full block"
+                        className={`w-full h-full ${plateFitClass} pointer-events-none`}
+                      />
+                    </div>
+                  </div>
+
+                  {/* Curated Plate Labels */}
+                  <span
+                    title={`Then: ${beforeDisplayLabel}`}
+                    className="pointer-events-none absolute top-2.5 left-2.5 max-w-[46%] truncate px-2.5 py-1 rounded bg-[#1E1C1A]/85 text-white text-xs font-mono-ref"
+                  >
+                    Then: {beforeDisplayLabel}
+                  </span>
+                  <span
+                    title={`Now: ${afterDisplayLabel}`}
+                    className="pointer-events-none absolute top-2.5 right-2.5 max-w-[46%] truncate px-2.5 py-1 rounded bg-[#1E1C1A]/85 text-white text-xs font-mono-ref"
+                  >
+                    Now: {afterDisplayLabel}
+                  </span>
+                </div>
+
+                {/* Accessible Fade Opacity Slider + Lightbox Zoom Triggers */}
+                <div className="max-w-4xl mx-auto flex flex-wrap items-center gap-2.5 px-1">
+                  <label
+                    htmlFor="comparison-fade-slider"
+                    className="text-xs font-mono-ref text-[#57524C] shrink-0"
+                  >
+                    Fade opacity
+                  </label>
+                  <input
+                    id="comparison-fade-slider"
+                    type="range"
+                    min={0}
+                    max={100}
+                    value={fadeOpacity}
+                    onChange={(e) => setFadeOpacity(clampPercent(Number(e.target.value)))}
+                    onKeyDown={handleFadeSliderKeyDown}
+                    aria-valuetext={`${fadeOpacity}% modern view, ${100 - fadeOpacity}% historic view`}
+                    className="flex-1 min-w-[140px] accent-[#9E3B2E] cursor-pointer"
+                  />
+                  <span className="text-xs font-mono-ref text-[#1E1C1A] tabular-nums w-10 text-right">
+                    {fadeOpacity}%
+                  </span>
+                  {onSelectImage && (
+                    <div className="flex items-center gap-1.5 shrink-0">
+                      <button
+                        type="button"
+                        onClick={() => onSelectImage(beforeItem, [beforeItem, afterItem])}
+                        className="inline-flex items-center gap-1 px-2.5 py-1 min-h-[32px] rounded-lg bg-[#FAF8F4] border border-[#D6CEC2] text-[#1E1C1A] hover:bg-[#EFEAE0] text-xs font-semibold cursor-pointer"
+                        aria-label={`Open full-screen historic plate: ${beforeItem.caption}`}
+                      >
+                        <Expand className="w-3.5 h-3.5 text-[#9E3B2E]" aria-hidden="true" />
+                        <span>Zoom Then</span>
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => onSelectImage(afterItem, [beforeItem, afterItem])}
+                        className="inline-flex items-center gap-1 px-2.5 py-1 min-h-[32px] rounded-lg bg-[#FAF8F4] border border-[#D6CEC2] text-[#1E1C1A] hover:bg-[#EFEAE0] text-xs font-semibold cursor-pointer"
+                        aria-label={`Open full-screen modern plate: ${afterItem.caption}`}
+                      >
+                        <Expand className="w-3.5 h-3.5 text-[#2B3A4A]" aria-hidden="true" />
+                        <span>Zoom Now</span>
+                      </button>
+                    </div>
+                  )}
+                </div>
+              </div>
+            )}
+
             {mode === 'side-by-side' && (
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <figure className="rounded-xl border border-[#DFD8CC] overflow-hidden bg-[#F7F4EE]">
                   {/* biome-ignore lint/a11y/noStaticElementInteractions: pointer-capture synced pan stage when zoomed; inner button opens lightbox */}
                   <div
                     ref={activeStageRef}
+                    data-testid="comparison-side-before-stage"
                     onPointerDown={startPanDrag}
                     onPointerMove={movePanDrag}
                     onPointerUp={endPanDrag}
                     onPointerCancel={endPanDrag}
-                    onWheel={handleStageWheel}
                     onDoubleClick={handleStageDoubleClick}
-                    className={`relative w-full aspect-[4/3] overflow-hidden bg-[#EFEAE0] select-none touch-none ${
-                      isZoomed ? (isPanning ? 'cursor-grabbing' : 'cursor-grab') : ''
-                    }`}
+                    className={`relative w-full aspect-[4/3] overflow-hidden bg-[#EFEAE0] select-none ${
+                      isZoomed ? 'touch-none' : 'touch-pan-y'
+                    } ${isZoomed ? (isPanning ? 'cursor-grabbing' : 'cursor-grab') : ''}`}
                   >
                     <button
                       type="button"
@@ -703,7 +1033,7 @@ export default function ImageComparisonViewer({
                   </div>
                   <figcaption className="p-3 text-xs space-y-1 border-t border-[#DFD8CC]">
                     <span className="font-mono-ref font-semibold text-[#9E3B2E]">
-                      Then · {beforeItem.date}
+                      Then · {beforeDisplayLabel}
                     </span>
                     <p className="text-[#1E1C1A]">{beforeItem.caption}</p>
                   </figcaption>
@@ -711,15 +1041,16 @@ export default function ImageComparisonViewer({
                 <figure className="rounded-xl border border-[#DFD8CC] overflow-hidden bg-[#F7F4EE]">
                   {/* biome-ignore lint/a11y/noStaticElementInteractions: pointer-capture synced pan stage when zoomed; inner button opens lightbox */}
                   <div
+                    ref={secondaryStageRef}
+                    data-testid="comparison-side-after-stage"
                     onPointerDown={startPanDrag}
                     onPointerMove={movePanDrag}
                     onPointerUp={endPanDrag}
                     onPointerCancel={endPanDrag}
-                    onWheel={handleStageWheel}
                     onDoubleClick={handleStageDoubleClick}
-                    className={`relative w-full aspect-[4/3] overflow-hidden bg-[#EFEAE0] select-none touch-none ${
-                      isZoomed ? (isPanning ? 'cursor-grabbing' : 'cursor-grab') : ''
-                    }`}
+                    className={`relative w-full aspect-[4/3] overflow-hidden bg-[#EFEAE0] select-none ${
+                      isZoomed ? 'touch-none' : 'touch-pan-y'
+                    } ${isZoomed ? (isPanning ? 'cursor-grabbing' : 'cursor-grab') : ''}`}
                   >
                     <button
                       type="button"
@@ -745,7 +1076,7 @@ export default function ImageComparisonViewer({
                   </div>
                   <figcaption className="p-3 text-xs space-y-1 border-t border-[#DFD8CC]">
                     <span className="font-mono-ref font-semibold text-[#2B3A4A]">
-                      Now · {afterItem.date}
+                      Now · {afterDisplayLabel}
                     </span>
                     <p className="text-[#1E1C1A]">{afterItem.caption}</p>
                   </figcaption>
@@ -766,7 +1097,7 @@ export default function ImageComparisonViewer({
                         : 'bg-[#FAF8F4] text-[#1E1C1A] border-[#D6CEC2]'
                     }`}
                   >
-                    Then ({beforeItem.date})
+                    Then ({beforeDisplayLabel})
                   </button>
                   <button
                     type="button"
@@ -778,7 +1109,7 @@ export default function ImageComparisonViewer({
                         : 'bg-[#FAF8F4] text-[#1E1C1A] border-[#D6CEC2]'
                     }`}
                   >
-                    Now ({afterItem.date})
+                    Now ({afterDisplayLabel})
                   </button>
                   {onSelectImage && (
                     <button
@@ -800,15 +1131,15 @@ export default function ImageComparisonViewer({
                 {/* biome-ignore lint/a11y/noStaticElementInteractions: pointer-capture synced pan stage when zoomed; inner button opens lightbox */}
                 <div
                   ref={activeStageRef}
+                  data-testid="comparison-toggle-stage"
                   onPointerDown={startPanDrag}
                   onPointerMove={movePanDrag}
                   onPointerUp={endPanDrag}
                   onPointerCancel={endPanDrag}
-                  onWheel={handleStageWheel}
                   onDoubleClick={handleStageDoubleClick}
-                  className={`aspect-[4/3] max-h-[46vh] md:max-h-[min(56vh,460px)] w-full rounded-xl overflow-hidden bg-[#EFEAE0] border border-[#DFD8CC] flex items-center justify-center select-none touch-none ${
-                    isZoomed ? (isPanning ? 'cursor-grabbing' : 'cursor-grab') : ''
-                  }`}
+                  className={`aspect-[4/3] max-h-[46vh] md:max-h-[min(56vh,460px)] w-full rounded-xl overflow-hidden bg-[#EFEAE0] border border-[#DFD8CC] flex items-center justify-center select-none ${
+                    isZoomed ? 'touch-none' : 'touch-pan-y'
+                  } ${isZoomed ? (isPanning ? 'cursor-grabbing' : 'cursor-grab') : ''}`}
                 >
                   <button
                     type="button"
@@ -843,7 +1174,7 @@ export default function ImageComparisonViewer({
         {beforeItem && afterItem && (
           <div className="hidden print:grid grid-cols-2 gap-4">
             <div className="border border-[#DFD8CC] p-2">
-              <p className="text-xs font-mono-ref font-bold mb-1">Then: {beforeItem.date}</p>
+              <p className="text-xs font-mono-ref font-bold mb-1">Then: {beforeDisplayLabel}</p>
               <ResponsivePicture
                 file={beforeItem.file}
                 alt={beforeItem.alt}
@@ -855,7 +1186,7 @@ export default function ImageComparisonViewer({
               <p className="text-xs mt-1">{beforeItem.caption}</p>
             </div>
             <div className="border border-[#DFD8CC] p-2">
-              <p className="text-xs font-mono-ref font-bold mb-1">Now: {afterItem.date}</p>
+              <p className="text-xs font-mono-ref font-bold mb-1">Now: {afterDisplayLabel}</p>
               <ResponsivePicture
                 file={afterItem.file}
                 alt={afterItem.alt}
@@ -932,7 +1263,7 @@ export default function ImageComparisonViewer({
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs font-mono-ref text-[#57524C]">
               <div className="rounded-lg bg-[#F7F4EE] border border-[#DFD8CC] p-3 space-y-0.5">
                 <div className="font-semibold text-[#9E3B2E]">
-                  Historic Plate ({beforeItem.date})
+                  Historic Plate ({beforeDisplayLabel})
                 </div>
                 <div className="text-[#1E1C1A]">{beforeItem.caption}</div>
                 <div>
@@ -940,7 +1271,9 @@ export default function ImageComparisonViewer({
                 </div>
               </div>
               <div className="rounded-lg bg-[#F7F4EE] border border-[#DFD8CC] p-3 space-y-0.5">
-                <div className="font-semibold text-[#2B3A4A]">Modern Plate ({afterItem.date})</div>
+                <div className="font-semibold text-[#2B3A4A]">
+                  Modern Plate ({afterDisplayLabel})
+                </div>
                 <div className="text-[#1E1C1A]">{afterItem.caption}</div>
                 <div>
                   {afterItem.source} · {afterItem.license}

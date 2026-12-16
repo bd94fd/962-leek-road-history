@@ -155,10 +155,10 @@
   padding: 0 4px;
 }
 
-/* Prevent Leaflet bottom-left scale bar and bottom-right attribution from colliding on 390px screens */
-@media (max-width: 639px) {
+/* Prevent Leaflet bottom-left scale bar and bottom-right attribution from colliding on mobile and narrow tablet screens */
+@media (max-width: 767px) {
   .leaflet-container .leaflet-bottom.leaflet-left {
-    bottom: 34px;
+    bottom: 52px;
   }
 
   .leaflet-container .leaflet-control-attribution {

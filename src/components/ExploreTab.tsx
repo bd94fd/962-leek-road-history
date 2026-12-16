@@ -15,7 +15,7 @@ import {
   X,
 } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { findComparisonForLandmark } from '../data/comparisonPairs';
+import { findComparisonIdForLandmark } from '../data/comparisonPairsIndex';
 import exploreMediaJson from '../data/exploreMedia.json';
 import {
   LOCAL_STORY_SUMMARIES,
@@ -679,7 +679,7 @@ export default function ExploreTab({
             {filteredStories.map((story, idx) => {
               const photo = EXPLORE_MEDIA[story.heroImageFile];
               const spotted = isSpotted(story.id);
-              const comparisonPair = findComparisonForLandmark(story.landmarkId);
+              const comparisonPairId = findComparisonIdForLandmark(story.landmarkId);
               const isLeadCard =
                 idx === 0 && filteredStories.length >= 4 && filteredStories.length % 3 === 1;
               return (
@@ -780,12 +780,12 @@ export default function ExploreTab({
                         <span>Read story</span>
                         <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
                       </span>
-                      {comparisonPair && onJumpToCompare && (
+                      {comparisonPairId && onJumpToCompare && (
                         <button
                           type="button"
                           onClick={(e) => {
                             e.stopPropagation();
-                            onJumpToCompare(comparisonPair.id);
+                            onJumpToCompare(comparisonPairId);
                           }}
                           className="relative z-10 inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[40px] rounded-xl bg-[#F8F5EE] text-[#1F4E5F] border border-[#D8CEBC] hover:bg-[#EDE6D6] hover:border-[#B6A78E] text-xs font-semibold cursor-pointer transition-colors"
                         >
