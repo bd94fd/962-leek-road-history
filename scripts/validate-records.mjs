@@ -198,6 +198,16 @@ export function validateArchivalDataset(dataset, schema, definedSourceIds) {
           }
         }
 
+        if (
+          typeof record.resident.earliestAttested === 'string' &&
+          typeof record.resident.latestAttested === 'string' &&
+          record.resident.earliestAttested > record.resident.latestAttested
+        ) {
+          errors.push(
+            `${loc}.resident: earliestAttested (${record.resident.earliestAttested}) must be <= latestAttested (${record.resident.latestAttested})`
+          );
+        }
+
         if (typeof record.id === 'string') {
           const earliestYear =
             typeof record.resident.earliestAttested === 'string'
@@ -242,8 +252,15 @@ export function validateArchivalDataset(dataset, schema, definedSourceIds) {
 
   // 4. Validate followUpTasks
   if (Array.isArray(dataset.followUpTasks)) {
+    const followUpIds = new Set();
     dataset.followUpTasks.forEach((task, idx) => {
       const loc = `$.followUpTasks[${idx}] (${task?.id ?? 'unknown'})`;
+      if (task?.id) {
+        if (followUpIds.has(task.id)) {
+          errors.push(`${loc}: duplicate followUpTask id "${task.id}"`);
+        }
+        followUpIds.add(task.id);
+      }
       checkSourceIds(task?.sourceIds, loc);
       checkUrl(task?.sourceUrl, loc);
       for (const field of ['subject', 'archiveReference', 'sourceCitation', 'notes']) {
@@ -306,21 +323,32 @@ function runCli() {
         typeof r.historicAddress?.numericOrder === 'number'
     );
     const nums = verifiedResidentRecords.map((r) => r.historicAddress.numericOrder);
+    const years = verifiedResidentRecords.flatMap((r) => {
+      const s = String(r.resident?.earliestAttested ?? '').match(/^(\d{4})\b/)?.[1];
+      const e = String(r.resident?.latestAttested ?? '').match(/^(\d{4})\b/)?.[1];
+      return [s, e].filter(Boolean).map(Number);
+    });
     const expectedCount = verifiedResidentRecords.length;
     const expectedMin = nums.length > 0 ? Math.min(...nums) : 0;
     const expectedMax = nums.length > 0 ? Math.max(...nums) : 0;
+    const expectedMinYear = years.length > 0 ? Math.min(...years) : 0;
+    const expectedMaxYear = years.length > 0 ? Math.max(...years) : 0;
     const summaryMatch = overviewContent.match(
-      /export const RESIDENT_SUMMARY\s*=\s*\{\s*count:\s*(\d+)\s*,\s*minNo:\s*(\d+)\s*,\s*maxNo:\s*(\d+)\s*,?\s*\}/
+      /export const RESIDENT_SUMMARY\s*=\s*\{\s*count:\s*(\d+)\s*,\s*minNo:\s*(\d+)\s*,\s*maxNo:\s*(\d+)\s*,\s*minYear:\s*(\d+)\s*,\s*maxYear:\s*(\d+)\s*,?\s*\}/
     );
     if (!summaryMatch) {
-      errors.push('src/data/overviewData.ts: missing precomputed RESIDENT_SUMMARY literal');
+      errors.push(
+        'src/data/overviewData.ts: missing precomputed RESIDENT_SUMMARY literal with count, minNo, maxNo, minYear, maxYear'
+      );
     } else if (
       Number(summaryMatch[1]) !== expectedCount ||
       Number(summaryMatch[2]) !== expectedMin ||
-      Number(summaryMatch[3]) !== expectedMax
+      Number(summaryMatch[3]) !== expectedMax ||
+      Number(summaryMatch[4]) !== expectedMinYear ||
+      Number(summaryMatch[5]) !== expectedMaxYear
     ) {
       errors.push(
-        `src/data/overviewData.ts: RESIDENT_SUMMARY ({ count: ${summaryMatch[1]}, minNo: ${summaryMatch[2]}, maxNo: ${summaryMatch[3]} }) is out of sync with archivalRecords.json ({ count: ${expectedCount}, minNo: ${expectedMin}, maxNo: ${expectedMax} })`
+        `src/data/overviewData.ts: RESIDENT_SUMMARY ({ count: ${summaryMatch[1]}, minNo: ${summaryMatch[2]}, maxNo: ${summaryMatch[3]}, minYear: ${summaryMatch[4]}, maxYear: ${summaryMatch[5]} }) is out of sync with archivalRecords.json ({ count: ${expectedCount}, minNo: ${expectedMin}, maxNo: ${expectedMax}, minYear: ${expectedMinYear}, maxYear: ${expectedMaxYear} })`
       );
     }
 

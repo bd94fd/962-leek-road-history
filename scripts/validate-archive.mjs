@@ -301,21 +301,36 @@ if (!section15Match) {
   for (const line of tableLines) {
     const rowMatch = line.match(/^\|\s*\*\*(\d+[a-z]?)\*\*\s*\|([^|]*)\|/);
     if (!rowMatch) continue;
-    dossierHouses.set(rowMatch[1], rowMatch[2].trim());
+    dossierHouses.set(rowMatch[1], { epcCell: rowMatch[2].trim(), fullRow: line });
   }
 
   for (const [houseNo, meta] of terraceSalesRows.entries()) {
-    const epcCell = dossierHouses.get(houseNo);
-    if (epcCell === undefined) {
+    const dossierRow = dossierHouses.get(houseNo);
+    if (dossierRow === undefined) {
       addError(
         `docs/962_leek_road_dossier.md: Section 15 benchmark table is missing TERRACE_SALES house "${houseNo}"`
       );
       continue;
     }
+    const { epcCell, fullRow } = dossierRow;
     if (meta.epcStatus === 'expired' && !/expired/i.test(epcCell)) {
       addError(
         `docs/962_leek_road_dossier.md: Section 15 row for house "${houseNo}" must mark EPC as expired`
       );
+    }
+    if (meta.epcStatus === 'active' || meta.epcStatus === 'expired') {
+      if (meta.epcValidUntil && !epcCell.includes(meta.epcValidUntil)) {
+        addError(
+          `docs/962_leek_road_dossier.md: Section 15 row for house "${houseNo}" is missing epcValidUntil "${meta.epcValidUntil}"`
+        );
+      }
+      if (
+        !/https:\/\/find-energy-certificate\.service\.gov\.uk\/energy-certificate\//.test(fullRow)
+      ) {
+        addError(
+          `docs/962_leek_road_dossier.md: Section 15 row for certificated house "${houseNo}" is missing a GOV.UK EPC certificate link`
+        );
+      }
     }
     const dateInCell = epcCell.match(
       /(?:valid until|expired\*\*)\s+(\d{1,2}\s+[A-Z][a-z]{2}\s+\d{4})/i
@@ -335,13 +350,188 @@ if (!section15Match) {
   }
 }
 
-// 6c. Validate mapData.ts gridRef <-> gridSquare consistency
+// 6c. Validate mapData.ts gridRef <-> gridSquare <-> lat/lon consistency & compass bearings
 function deriveGridSquare(gridRef) {
   const m = String(gridRef || '')
     .trim()
     .match(/^([A-Z]{2})\s*(\d{3,5})\s*(\d{3,5})$/);
   if (!m) return null;
   return `${m[1]}${m[2].slice(0, 2)}${m[3].slice(0, 2)}`;
+}
+
+function wgs84ToOsgb36EastNorth(latDeg, lonDeg) {
+  const DEG_TO_RAD = Math.PI / 180;
+  const lat = latDeg * DEG_TO_RAD;
+  const lon = lonDeg * DEG_TO_RAD;
+  const WGS84_A = 6378137.0;
+  const WGS84_B = 6356752.314245;
+  const AIRY_A = 6377563.396;
+  const AIRY_B = 6356256.909;
+  const e2Wgs = 1 - (WGS84_B * WGS84_B) / (WGS84_A * WGS84_A);
+  const sinLat = Math.sin(lat);
+  const cosLat = Math.cos(lat);
+  const nu1 = WGS84_A / Math.sqrt(1 - e2Wgs * sinLat * sinLat);
+  const x1 = nu1 * cosLat * Math.cos(lon);
+  const y1 = nu1 * cosLat * Math.sin(lon);
+  const z1 = nu1 * (1 - e2Wgs) * sinLat;
+  const scale = 1 + 20.4894e-6;
+  const rx = (-0.1502 / 3600) * DEG_TO_RAD;
+  const ry = (-0.247 / 3600) * DEG_TO_RAD;
+  const rz = (-0.8421 / 3600) * DEG_TO_RAD;
+  const x2 = -446.448 + x1 * scale - y1 * rz + z1 * ry;
+  const y2 = 125.157 + x1 * rz + y1 * scale - z1 * rx;
+  const z2 = -542.06 - x1 * ry + y1 * rx + z1 * scale;
+  const e2Airy = 1 - (AIRY_B * AIRY_B) / (AIRY_A * AIRY_A);
+  const p = Math.hypot(x2, y2);
+  let phi = Math.atan2(z2, p * (1 - e2Airy));
+  for (let i = 0; i < 6; i += 1) {
+    const sinPhi = Math.sin(phi);
+    const nu = AIRY_A / Math.sqrt(1 - e2Airy * sinPhi * sinPhi);
+    phi = Math.atan2(z2 + e2Airy * nu * sinPhi, p);
+  }
+  const lambda = Math.atan2(y2, x2);
+  const F0 = 0.9996012717;
+  const LAT0 = 49 * DEG_TO_RAD;
+  const LON0 = -2 * DEG_TO_RAD;
+  const n = (AIRY_A - AIRY_B) / (AIRY_A + AIRY_B);
+  const n2 = n * n;
+  const n3 = n2 * n;
+  const sinPhi = Math.sin(phi);
+  const cosPhi = Math.cos(phi);
+  const tanPhi = Math.tan(phi);
+  const cos3Phi = cosPhi ** 3;
+  const cos5Phi = cosPhi ** 5;
+  const tan2Phi = tanPhi * tanPhi;
+  const tan4Phi = tan2Phi * tan2Phi;
+  const nu = (AIRY_A * F0) / Math.sqrt(1 - e2Airy * sinPhi * sinPhi);
+  const rho = (AIRY_A * F0 * (1 - e2Airy)) / (1 - e2Airy * sinPhi * sinPhi) ** 1.5;
+  const eta2 = nu / rho - 1;
+  const dLat = phi - LAT0;
+  const sLat = phi + LAT0;
+  const M =
+    AIRY_B *
+    F0 *
+    ((1 + n + (5 / 4) * n2 + (5 / 4) * n3) * dLat -
+      (3 * n + 3 * n2 + (21 / 8) * n3) * Math.sin(dLat) * Math.cos(sLat) +
+      ((15 / 8) * n2 + (15 / 8) * n3) * Math.sin(2 * dLat) * Math.cos(2 * sLat) -
+      (35 / 24) * n3 * Math.sin(3 * dLat) * Math.cos(3 * sLat));
+  const dLon = lambda - LON0;
+  const northing =
+    M -
+    100000 +
+    (nu / 2) * sinPhi * cosPhi * dLon ** 2 +
+    (nu / 24) * sinPhi * cos3Phi * (5 - tan2Phi + 9 * eta2) * dLon ** 4 +
+    (nu / 720) * sinPhi * cos5Phi * (61 - 58 * tan2Phi + tan4Phi) * dLon ** 6;
+  const easting =
+    400000 +
+    nu * cosPhi * dLon +
+    (nu / 6) * cos3Phi * (nu / rho - tan2Phi) * dLon ** 3 +
+    (nu / 120) *
+      cos5Phi *
+      (5 - 18 * tan2Phi + tan4Phi + 14 * eta2 - 58 * tan2Phi * eta2) *
+      dLon ** 5;
+  return { easting, northing };
+}
+
+function parseSjGridRefCentre(gridRef) {
+  const m = String(gridRef || '')
+    .trim()
+    .match(/^SJ\s*(\d{3,5})\s*(\d{3,5})$/);
+  if (!m || m[1].length !== m[2].length) return null;
+  const digits = m[1].length;
+  const scale = 10 ** (5 - digits);
+  return {
+    easting: 300000 + Number(m[1]) * scale + scale / 2,
+    northing: 300000 + Number(m[2]) * scale + scale / 2,
+    resolutionMeters: scale,
+  };
+}
+
+function computeBearingDeg(lat1, lon1, lat2, lon2) {
+  const rad = Math.PI / 180;
+  const phi1 = lat1 * rad;
+  const phi2 = lat2 * rad;
+  const dLon = (lon2 - lon1) * rad;
+  const y = Math.sin(dLon) * Math.cos(phi2);
+  const x = Math.cos(phi1) * Math.sin(phi2) - Math.sin(phi1) * Math.cos(phi2) * Math.cos(dLon);
+  return ((Math.atan2(y, x) * 180) / Math.PI + 360) % 360;
+}
+
+const mapLandmarksBlockMatch = mapDataContent.match(
+  /export const MAP_LANDMARKS[\s\S]*?=\s*\[([\s\S]*?)\n\];/
+);
+const mapLandmarkIds = new Set();
+const parsedMapLandmarks = [];
+if (!mapLandmarksBlockMatch) {
+  addError('src/data/mapData.ts: could not locate export const MAP_LANDMARKS array');
+} else {
+  const landmarkBlocks = mapLandmarksBlockMatch[1].split(/\n {2}\{\n/).slice(1);
+  const corridorLat = Number(
+    mapDataContent.match(/CORRIDOR_CENTER\s*=\s*\{\s*lat:\s*([\d.-]+)/)?.[1] ?? 53.0258
+  );
+  const corridorLon = Number(
+    mapDataContent.match(/CORRIDOR_CENTER\s*=\s*\{[^}]*lon:\s*([\d.-]+)/)?.[1] ?? -2.1538
+  );
+  for (const block of landmarkBlocks) {
+    const id = block.match(/\bid:\s*'([^']+)'/)?.[1];
+    if (!id) continue;
+    mapLandmarkIds.add(id);
+    const lat = Number(block.match(/\blat:\s*([\d.-]+)/)?.[1]);
+    const lon = Number(block.match(/\blon:\s*([\d.-]+)/)?.[1]);
+    const gridRef = block.match(/\bgridRef:\s*'([^']+)'/)?.[1];
+    const gridSquare = block.match(/\bgridSquare:\s*'([^']+)'/)?.[1];
+    const summary = block.match(/\bsummary:\s*\n?\s*'([^']*)'/)?.[1] ?? '';
+    const imageFile = block.match(/\bimageFile:\s*'([^']+)'/)?.[1];
+    parsedMapLandmarks.push({ id, lat, lon, gridRef, gridSquare, summary, imageFile });
+
+    if (gridRef && gridSquare) {
+      const expectedSquare = deriveGridSquare(gridRef);
+      if (!expectedSquare) {
+        addError(`src/data/mapData.ts (${id}): invalid OS gridRef "${gridRef}"`);
+      } else if (gridSquare !== expectedSquare) {
+        addError(
+          `src/data/mapData.ts (${id}): gridSquare "${gridSquare}" does not match gridRef "${gridRef}" (expected "${expectedSquare}")`
+        );
+      }
+      if (Number.isFinite(lat) && Number.isFinite(lon)) {
+        const refCentre = parseSjGridRefCentre(gridRef);
+        if (refCentre) {
+          const { easting, northing } = wgs84ToOsgb36EastNorth(lat, lon);
+          const distM = Math.hypot(easting - refCentre.easting, northing - refCentre.northing);
+          const maxTolerance = Math.max(150, refCentre.resolutionMeters * 1.5);
+          if (distM > maxTolerance) {
+            addError(
+              `src/data/mapData.ts (${id}): lat/lon (${lat}, ${lon}) projects ${Math.round(distM)}m from gridRef "${gridRef}" (max ${maxTolerance}m)`
+            );
+          }
+        }
+      }
+    }
+
+    if (Number.isFinite(lat) && Number.isFinite(lon) && summary) {
+      const bearing = computeBearingDeg(corridorLat, corridorLon, lat, lon);
+      if (/\bdue north\b/i.test(summary) && !(bearing <= 35 || bearing >= 325)) {
+        addError(
+          `src/data/mapData.ts (${id}): summary claims "due north" but bearing from CORRIDOR_CENTER is ${Math.round(bearing)}°`
+        );
+      }
+      if (/\bdue south\b/i.test(summary) && !(bearing >= 145 && bearing <= 215)) {
+        addError(
+          `src/data/mapData.ts (${id}): summary claims "due south" but bearing from CORRIDOR_CENTER is ${Math.round(bearing)}°`
+        );
+      }
+      if (/\bdue east\b/i.test(summary) && !(bearing >= 55 && bearing <= 125)) {
+        addError(
+          `src/data/mapData.ts (${id}): summary claims "due east" but bearing from CORRIDOR_CENTER is ${Math.round(bearing)}°`
+        );
+      }
+      if (/\bdue west\b/i.test(summary) && !(bearing >= 235 && bearing <= 305)) {
+        addError(
+          `src/data/mapData.ts (${id}): summary claims "due west" but bearing from CORRIDOR_CENTER is ${Math.round(bearing)}°`
+        );
+      }
+    }
+  }
 }
 
 const mapGridPairRegex = /gridRef:\s*'([^']+)'[\s\S]{0,160}?gridSquare:\s*'([^']+)'/g;
@@ -362,7 +552,7 @@ if (mapGridCount === 0) {
   addError('src/data/mapData.ts: expected at least one gridRef/gridSquare pair');
 }
 
-// 6d. Validate slug-keyed TIMELINE_EVIDENCE keys against TIMELINE.id
+// 6d. Validate slug-keyed TIMELINE_EVIDENCE keys against TIMELINE.id & monotonic chronology
 const timelineIdSet = new Set();
 const timelineIdRegex = /\bid:\s*'([a-z0-9-]+)'/g;
 for (const tlMatch of timelineContent.matchAll(timelineIdRegex)) {
@@ -373,6 +563,39 @@ for (const tlMatch of timelineContent.matchAll(timelineIdRegex)) {
 }
 if (timelineIdSet.size === 0) {
   addError('src/data/timelineData.ts: no TimelineEvent id slugs found');
+}
+
+let prevTimelineYear = -Infinity;
+for (const yearMatch of timelineContent.matchAll(/\byear:\s*'([^']+)'/g)) {
+  const startYear = Number(yearMatch[1].match(/\b(\d{4})\b/)?.[1]);
+  if (Number.isFinite(startYear)) {
+    if (startYear < prevTimelineYear) {
+      addError(
+        `src/data/timelineData.ts: non-chronological TIMELINE entry "${yearMatch[1]}" (start year ${startYear} < previous ${prevTimelineYear})`
+      );
+    }
+    prevTimelineYear = startYear;
+  }
+}
+
+const section9Match = dossierContent.match(
+  /## 9\. Chronological Timeline([\s\S]*?)(?:\n## \d+\.|\n---)/
+);
+if (section9Match) {
+  let prevDossierYear = -Infinity;
+  for (const line of section9Match[1].split(/\r?\n/)) {
+    const rowMatch = line.match(/^\|\s*\*\*([^*|]+)\*\*\s*\|/);
+    if (!rowMatch) continue;
+    const startYear = Number(rowMatch[1].match(/\b(\d{4})\b/)?.[1]);
+    if (Number.isFinite(startYear)) {
+      if (startYear < prevDossierYear) {
+        addError(
+          `docs/962_leek_road_dossier.md: Section 9 non-chronological row "${rowMatch[1].trim()}" (start year ${startYear} < previous ${prevDossierYear})`
+        );
+      }
+      prevDossierYear = startYear;
+    }
+  }
 }
 
 const timelineEvidenceBlock = evidenceLinksContent.match(
@@ -567,10 +790,7 @@ try {
     }
   }
 
-  // Verify every landmarkId in localStories.ts, comparisonPairs.ts, and timelineSpatialLayers.ts exists in src/data/mapData.ts
-  const mapLandmarkIds = new Set(
-    [...mapDataContent.matchAll(/\bid:\s*'([^']+)'/g)].map((m) => m[1])
-  );
+  // Verify every landmarkId in localStories.ts, comparisonPairs.ts, and timelineSpatialLayers.ts exists in MAP_LANDMARKS
   for (const [label, text] of [
     ['src/data/localStories.ts', localStoriesContent],
     ['src/data/comparisonPairs.ts', comparisonPairsContent],
@@ -578,9 +798,39 @@ try {
   ]) {
     for (const lmMatch of text.matchAll(/\blandmarkId:\s*'([^']+)'/g)) {
       if (!mapLandmarkIds.has(lmMatch[1])) {
-        addError(`${label}: landmarkId "${lmMatch[1]}" does not exist in src/data/mapData.ts`);
+        addError(
+          `${label}: landmarkId "${lmMatch[1]}" does not exist in export const MAP_LANDMARKS in src/data/mapData.ts`
+        );
       }
     }
+  }
+
+  // Verify landmark photo attribution parity with imageManifest.json when summary cites a parenthetical CC credit
+  const manifestByFile = new Map(manifestEntries.map((e) => [e.file, e]));
+  for (const lm of parsedMapLandmarks) {
+    if (!lm.imageFile || !lm.summary) continue;
+    const manifestEntry = manifestByFile.get(lm.imageFile);
+    if (!manifestEntry?.creator) continue;
+    const creditMatch = lm.summary.match(/\(([^(),]+),\s*CC\s+BY/i);
+    if (creditMatch) {
+      const citedCreator = creditMatch[1].trim().toLowerCase();
+      const manifestCreator = String(manifestEntry.creator).trim().toLowerCase();
+      if (!manifestCreator.includes(citedCreator) && !citedCreator.includes(manifestCreator)) {
+        addError(
+          `src/data/mapData.ts (${lm.id}): summary photo credit "${creditMatch[1].trim()}" does not match imageManifest.json creator "${manifestEntry.creator}" for ${lm.imageFile}`
+        );
+      }
+    }
+  }
+
+  // Build normalized archiveRef -> sourceId lookup to catch manifest entries omitting sourceId
+  const sourceIdsByExactArchiveRef = new Map();
+  for (const [id, meta] of sourceMetaById.entries()) {
+    const norm = normalizeArchiveRef(meta.archiveRef);
+    if (!norm) continue;
+    const list = sourceIdsByExactArchiveRef.get(norm) ?? [];
+    list.push(id);
+    sourceIdsByExactArchiveRef.set(norm, list);
   }
 
   for (const entry of manifestEntries) {
@@ -611,6 +861,14 @@ try {
       addError(
         `src/data/imageManifest.json (${entry.file}): shares sourceUrl "${entry.sourceUrl}" with sources.ts (${candidateIds}) but omits "sourceId"`
       );
+    } else if (entry.archiveRef) {
+      const normRef = normalizeArchiveRef(entry.archiveRef);
+      const exactMatches = sourceIdsByExactArchiveRef.get(normRef);
+      if (exactMatches && exactMatches.length === 1) {
+        addError(
+          `src/data/imageManifest.json (${entry.file}): archiveRef "${entry.archiveRef}" uniquely matches sources.ts (${exactMatches[0]}) but omits "sourceId"`
+        );
+      }
     }
   }
 } catch (err) {
@@ -682,14 +940,52 @@ if (!section5Match) {
   }
 }
 
-// 12. README.md, DESIGN.md, and AGENTS.md metadata parity (npm scripts, active tabs, GalleryCategory labels)
+// 12. README.md, DESIGN.md, and AGENTS.md metadata parity (npm scripts, active tabs, GalleryCategory, derivatives, manifests, walking adventures)
+const OPTIMIZED_DIR = path.join(ROOT, 'public', 'images', 'optimized');
+const liveDerivativeCount = fs.existsSync(OPTIMIZED_DIR)
+  ? fs.readdirSync(OPTIMIZED_DIR).filter((f) => f.endsWith('.webp') || f.endsWith('.avif')).length
+  : 0;
+
 if (!fs.existsSync(AGENTS_PATH)) {
   addError('AGENTS.md: missing root agent verification and archive invariants guide');
 } else {
   const agentsContent = fs.readFileSync(AGENTS_PATH, 'utf8');
-  for (const requiredCmd of ['npm run verify', 'npm run optimize:images', 'npm run sync:dossier']) {
-    if (!agentsContent.includes(requiredCmd)) {
-      addError(`AGENTS.md: missing required command reference "${requiredCmd}"`);
+  for (const requiredRef of [
+    'npm run verify',
+    'npm run optimize:images',
+    'npm run sync:dossier',
+    'npm run check:dist',
+    'src/data/heroManifest.json',
+    'src/data/exploreMedia.json',
+    String(liveDerivativeCount),
+  ]) {
+    if (!agentsContent.includes(requiredRef)) {
+      addError(`AGENTS.md: missing required reference "${requiredRef}"`);
+    }
+  }
+}
+
+for (const requiredReadmeRef of [
+  'WebP',
+  'AVIF',
+  String(liveDerivativeCount),
+  'src/data/heroManifest.json',
+  'src/data/exploreMedia.json',
+]) {
+  if (!readmeContent.includes(requiredReadmeRef)) {
+    addError(`README.md: missing required asset/manifest reference "${requiredReadmeRef}"`);
+  }
+}
+
+const walkingAdventuresBlock = localStoriesContent.match(
+  /export const WALKING_ADVENTURES[\s\S]*?=\s*\[([\s\S]*?)\n\];/
+);
+if (walkingAdventuresBlock) {
+  for (const titleMatch of walkingAdventuresBlock[1].matchAll(/\btitle:\s*'([^']+)'/g)) {
+    if (!designContent.includes(titleMatch[1])) {
+      addError(
+        `DESIGN.md: missing canonical WALKING_ADVENTURES title "${titleMatch[1]}" from src/data/localStories.ts`
+      );
     }
   }
 }

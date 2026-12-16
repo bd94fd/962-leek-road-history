@@ -12,6 +12,7 @@ import {
   normalizeDate,
   normalizeLicenseUrl,
   readBoundedResponseBuffer,
+  syncCommonsAssets,
   validateWikimediaUrl,
 } from './sync-commons-assets.mjs';
 
@@ -238,6 +239,136 @@ describe('sync-commons-assets payload size and pixel decoding limits', () => {
       expect(result.finalHeight).toBe(48);
       expect(result.resized).toBe(false);
       expect(fs.existsSync(outputPath)).toBe(true);
+    } finally {
+      fs.rmSync(tmpDir, { recursive: true, force: true });
+    }
+  });
+
+  it('preserves existing sourceId and applies catalog sourceId during syncCommonsAssets merge', async () => {
+    const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'commons-sourceid-test-'));
+    try {
+      const catalogPath = path.join(tmpDir, 'commonsSources.json');
+      const manifestPath = path.join(tmpDir, 'imageManifest.json');
+      const publicImagesDir = path.join(tmpDir, 'images');
+
+      const sampleJpeg = await sharp({
+        create: { width: 32, height: 24, channels: 3, background: { r: 100, g: 120, b: 140 } },
+      })
+        .jpeg()
+        .toBuffer();
+
+      fs.writeFileSync(
+        catalogPath,
+        JSON.stringify([
+          {
+            file: 'commons_existing_source.jpg',
+            commonsTitle: 'File:ExistingSource.jpg',
+            caption: 'Existing source caption',
+            alt: 'Existing source alt',
+            category: 'Historic Photographs',
+            source: 'Wikimedia Commons',
+            archiveRef: 'Geograph 1001',
+            dateFallback: '1962',
+            licenseFallback: 'CC BY-SA 2.0',
+            licenseUrlFallback: 'https://creativecommons.org/licenses/by-sa/2.0/',
+            sourceUrl: 'https://commons.wikimedia.org/wiki/File:ExistingSource.jpg',
+          },
+          {
+            file: 'commons_catalog_source.jpg',
+            commonsTitle: 'File:CatalogSource.jpg',
+            caption: 'Catalog source caption',
+            alt: 'Catalog source alt',
+            category: 'Historic Photographs',
+            source: 'Wikimedia Commons',
+            archiveRef: 'Geograph 1002',
+            sourceId: 'commons_brooksbank_1962',
+            dateFallback: '1962',
+            licenseFallback: 'CC BY-SA 2.0',
+            licenseUrlFallback: 'https://creativecommons.org/licenses/by-sa/2.0/',
+            sourceUrl: 'https://commons.wikimedia.org/wiki/File:CatalogSource.jpg',
+          },
+        ]),
+        'utf8'
+      );
+
+      fs.writeFileSync(
+        manifestPath,
+        JSON.stringify([
+          {
+            file: 'commons_existing_source.jpg',
+            caption: 'Old caption',
+            alt: 'Old alt',
+            category: 'Historic Photographs',
+            source: 'Wikimedia Commons',
+            archiveRef: 'Geograph 1001',
+            sourceId: 'preserved_existing_source_id',
+            date: '1962',
+            creator: 'Ben Brooksbank',
+            license: 'CC BY-SA 2.0',
+            licenseUrl: 'https://creativecommons.org/licenses/by-sa/2.0/',
+            sourceUrl: 'https://commons.wikimedia.org/wiki/File:ExistingSource.jpg',
+          },
+        ]),
+        'utf8'
+      );
+
+      const fetchMock = vi.fn(async (input) => {
+        const url = String(input);
+        if (url.includes('/w/api.php')) {
+          return new Response(
+            JSON.stringify({
+              query: {
+                pages: [
+                  {
+                    title: 'File:ExistingSource.jpg',
+                    imageinfo: [
+                      {
+                        url: 'https://upload.wikimedia.org/wikipedia/commons/existing.jpg',
+                        extmetadata: {
+                          LicenseShortName: { value: 'CC BY-SA 2.0' },
+                          Artist: { value: 'Ben Brooksbank' },
+                          DateTimeOriginal: { value: '1962-08-03' },
+                        },
+                      },
+                    ],
+                  },
+                  {
+                    title: 'File:CatalogSource.jpg',
+                    imageinfo: [
+                      {
+                        url: 'https://upload.wikimedia.org/wikipedia/commons/catalog.jpg',
+                        extmetadata: {
+                          LicenseShortName: { value: 'CC BY-SA 2.0' },
+                          Artist: { value: 'Ben Brooksbank' },
+                          DateTimeOriginal: { value: '1962-08-03' },
+                        },
+                      },
+                    ],
+                  },
+                ],
+              },
+            }),
+            { status: 200, headers: { 'content-type': 'application/json' } }
+          );
+        }
+        return new Response(sampleJpeg, { status: 200, headers: { 'content-type': 'image/jpeg' } });
+      });
+
+      const res = await syncCommonsAssets({
+        catalogPath,
+        manifestPath,
+        publicImagesDir,
+        fetchImpl: fetchMock,
+        syncDossier: false,
+        silent: true,
+      });
+
+      expect(res.syncedCount).toBe(2);
+      const saved = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
+      const existingEntry = saved.find((e) => e.file === 'commons_existing_source.jpg');
+      const catalogEntry = saved.find((e) => e.file === 'commons_catalog_source.jpg');
+      expect(existingEntry?.sourceId).toBe('preserved_existing_source_id');
+      expect(catalogEntry?.sourceId).toBe('commons_brooksbank_1962');
     } finally {
       fs.rmSync(tmpDir, { recursive: true, force: true });
     }

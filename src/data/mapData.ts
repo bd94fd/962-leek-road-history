@@ -348,11 +348,11 @@ export const MAP_LANDMARKS: readonly MapLandmark[] = [
     isCoreLandmark: true,
     lat: 53.0291,
     lon: -2.1489,
-    gridRef: 'SJ 901 480',
-    gridSquare: 'SJ9048',
+    gridRef: 'SJ 901 479',
+    gridSquare: 'SJ9047',
     era: '1917–1970',
     summary:
-      'Site along Abbey Road / Leek Road just north-east of Trent Terrace leased in July 1917 (Staffs RO D4452/2/3/1/1) and used by the Ministry of Munitions as a WWI National Poison Gas Cylinder Depot (HMSO Vol. 11). Subsequent deeds D4452/2/3/1/10–11 bracket the 1963–64 Abbey Road to Leek Road renaming.',
+      'Site along Abbey Road / Leek Road just north-east of Trent Terrace leased in July 1917 (Staffs RO D4452/2/3/1/1) and used by the Ministry of Munitions as a WWI National Poison Gas Cylinder Depot (HMSO Vol. 11). Subsequent deeds D4452/2/3/1/10–11 record the conveyancing transition from Abbey Road (1963) to Leek Road (1964) following the early-1950s (by Nov 1953) street renaming.',
     imageFile: 'potteries_1940_os_abbey_hulton.png',
     secondaryImageFiles: ['potteries_1900_os_abbey_hulton.jpg'],
     sourceIds: [
@@ -626,7 +626,7 @@ export const MAP_LANDMARKS: readonly MapLandmark[] = [
     gridSquare: 'SJ8947',
     era: '2015 (Geograph 6868887)',
     summary:
-      'Steel lift bridge over the Caldon Canal directly beside Goodwin’s Ivy House Foundry at the southern industrial gateway of the Leek Road corridor (Roger D Kidd, CC BY-SA 2.0).',
+      'Steel lift bridge over the Caldon Canal directly beside Goodwin’s Ivy House Foundry at the southern industrial gateway of the Leek Road corridor (Roger Kidd, CC BY-SA 2.0).',
     imageFile: 'commons_2021_ivy_house_lift_bridge_6868887.jpg',
     sourceIds: ['thepotteries_goodwin', 'vch_staffs_vol8'],
   },
@@ -1021,9 +1021,9 @@ export const MAP_LANDMARKS: readonly MapLandmark[] = [
     lon: -2.151798,
     gridRef: 'SJ 899 481',
     gridSquare: 'SJ8948',
-    era: '2019 (Geograph 6077232)',
+    era: '2003 (Geograph 6077232)',
     summary:
-      'Surviving historic canal milemarker standing along the Caldon Canal towpath at Northwood, roughly 445 m north-west of 962 Leek Road (Brian Deegan, CC BY-SA 2.0).',
+      'Surviving historic canal milemarker standing along the Caldon Canal towpath at Northwood, roughly 445 m due north of 962 Leek Road (Milestone Society, CC BY-SA 2.0).',
     imageFile: 'commons_2019_caldon_canal_old_milemarker_6077232.jpg',
     secondaryImageFiles: ['commons_2019_caldon_canal_east_northwood_6342032.jpg'],
     sourceIds: ['sro_d3191_1_2', 'tna_cou1_231'],
@@ -1040,7 +1040,7 @@ export const MAP_LANDMARKS: readonly MapLandmark[] = [
     gridSquare: 'SJ8948',
     era: '2019 (Geograph 6370349)',
     summary:
-      'Widened narrowboat turning basin (winding hole) on the Caldon Canal near Birches Head immediately north-west of the Trent Terrace / Leek Road corridor (Roger Kidd, CC BY-SA 2.0).',
+      'Widened narrowboat turning basin (winding hole) on the Caldon Canal near Birches Head immediately due north of the Trent Terrace / Leek Road corridor (Roger Kidd, CC BY-SA 2.0).',
     imageFile: 'commons_2019_winding_hole_birches_head_6370349.jpg',
     sourceIds: ['sro_d3191_1_2', 'tna_cou1_231'],
   },

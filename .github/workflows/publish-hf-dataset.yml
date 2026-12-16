@@ -106,6 +106,7 @@ jobs:
             -iname '*.jpeg' -o \
             -iname '*.png' -o \
             -iname '*.webp' -o \
+            -iname '*.avif' -o \
             -iname '*.gif' -o \
             -iname '*.pdf' \
           \))
@@ -114,14 +115,43 @@ jobs:
             echo "$FORBIDDEN"
             exit 1
           fi
-          for required in terrace_ledger.jsonl timeline.jsonl residents.jsonl sources.jsonl landmarks.jsonl prices.jsonl guided_tour.jsonl image_manifest.jsonl README.md SHA256SUMS.txt; do
+          EXPECTED_FILES=(
+            terrace_ledger.jsonl
+            timeline.jsonl
+            residents.jsonl
+            sources.jsonl
+            landmarks.jsonl
+            prices.jsonl
+            guided_tour.jsonl
+            image_manifest.jsonl
+            local_stories.jsonl
+            walking_adventures.jsonl
+            archival_catalogue.jsonl
+            README.md
+            SHA256SUMS.txt
+          )
+          for required in "${EXPECTED_FILES[@]}"; do
             if [ ! -s "dist/hf-dataset/$required" ]; then
               echo "::error::Expected exported file missing or empty: dist/hf-dataset/$required"
               exit 1
             fi
           done
+          while IFS= read -r file; do
+            base=$(basename "$file")
+            matched=false
+            for allowed in "${EXPECTED_FILES[@]}"; do
+              if [ "$base" = "$allowed" ]; then
+                matched=true
+                break
+              fi
+            done
+            if [ "$matched" != "true" ]; then
+              echo "::error::Refusing to publish: unexpected file outside allowlist in dist/hf-dataset/: $file"
+              exit 1
+            fi
+          done < <(find dist/hf-dataset -type f)
           (cd dist/hf-dataset && sha256sum -c SHA256SUMS.txt)
-          echo "Safety check passed: dist/hf-dataset/ contains only expected structured text files, verified SHA-256 checksums, and no image/PDF binaries."
+          echo "Safety check passed: dist/hf-dataset/ contains only the 13 allowlisted structured text files, verified SHA-256 checksums, and no image/PDF binaries."
 
       - name: Upload checksummed dataset artifact
         if: steps.hf-check.outputs.configured == 'true'
@@ -186,5 +216,5 @@ jobs:
             echo ""
             echo "- **Dataset:** [Bd94/962-leek-road-history-archive](https://huggingface.co/datasets/Bd94/962-leek-road-history-archive)"
             echo "- **Source commit:** \`${SHORT_SHA}\`"
-            echo "- **Files:** \`terrace_ledger.jsonl\`, \`timeline.jsonl\`, \`residents.jsonl\`, \`sources.jsonl\`, \`landmarks.jsonl\`, \`prices.jsonl\`, \`guided_tour.jsonl\`, \`image_manifest.jsonl\`, \`README.md\`, \`SHA256SUMS.txt\` (no image binaries)"
+            echo "- **Files:** \`terrace_ledger.jsonl\`, \`timeline.jsonl\`, \`residents.jsonl\`, \`sources.jsonl\`, \`landmarks.jsonl\`, \`prices.jsonl\`, \`guided_tour.jsonl\`, \`image_manifest.jsonl\`, \`local_stories.jsonl\`, \`walking_adventures.jsonl\`, \`archival_catalogue.jsonl\`, \`README.md\`, \`SHA256SUMS.txt\` (no image binaries)"
           } >> "$GITHUB_STEP_SUMMARY"

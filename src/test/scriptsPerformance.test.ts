@@ -850,3 +850,76 @@ describe('scripts/lib/firecrawl-guard.mjs — concurrency cap <= 2, quota ledger
     }
   });
 });
+
+describe('index.html Explore hero AVIF preload parity & scripts/check-dist.mjs', () => {
+  it('preloads LOCAL_STORIES[0].heroImageFile as AVIF matching ResponsivePicture display srcSet and ExploreTab sizes', async () => {
+    const { LOCAL_STORIES } = await import('../data/localStories');
+    const { buildAvifSrcSet } = await import('../components/ResponsivePicture');
+    const imageVariants = JSON.parse(
+      fs.readFileSync(path.join(REPO_ROOT, 'src', 'data', 'imageVariants.json'), 'utf8')
+    );
+    const html = fs.readFileSync(path.join(REPO_ROOT, 'index.html'), 'utf8');
+    const exploreTabSource = fs.readFileSync(
+      path.join(REPO_ROOT, 'src', 'components', 'ExploreTab.tsx'),
+      'utf8'
+    );
+
+    const landingHeroFile = LOCAL_STORIES[0].heroImageFile;
+    const expectedSrcSet = buildAvifSrcSet(imageVariants[landingHeroFile], 'display');
+    expect(expectedSrcSet).toBeTruthy();
+
+    const preloadMatch = html.match(/<link\b[^>]*rel="preload"[^>]*as="image"[^>]*>/i);
+    expect(preloadMatch).not.toBeNull();
+    const preloadTag = preloadMatch?.[0] ?? '';
+
+    expect(preloadTag).toContain('type="image/avif"');
+    expect(preloadTag).toContain(`imagesrcset="${expectedSrcSet}"`);
+    expect(preloadTag).toContain('imagesizes="(min-width: 1200px) 1152px, 100vw"');
+    expect(preloadTag).toContain('fetchpriority="high"');
+    expect(preloadTag).not.toContain('facade_966_964_962_leek_road');
+    expect(exploreTabSource).toContain('sizes="(min-width: 1200px) 1152px, 100vw"');
+  });
+
+  it('passes on a valid dist/ tree and fails on missing index.html, missing _headers, empty optimized/, or leaked raw images', async () => {
+    const { verifyDistDirectory } = await importScript('scripts/check-dist.mjs');
+
+    const validDist = makeTempDir('check-dist-valid-');
+    fs.writeFileSync(path.join(validDist, 'index.html'), '<!doctype html><html></html>', 'utf8');
+    fs.writeFileSync(path.join(validDist, '_headers'), '/*\n  X-Frame-Options: DENY\n', 'utf8');
+    fs.mkdirSync(path.join(validDist, 'images', 'optimized'), { recursive: true });
+    fs.writeFileSync(
+      path.join(validDist, 'images', 'optimized', 'sample.480w.12345678.avif'),
+      'avif-bytes',
+      'utf8'
+    );
+
+    const passRes = verifyDistDirectory({ distDir: validDist, publicHeadersPath: null });
+    expect(passRes.errors).toEqual([]);
+    expect(passRes.optimizedCount).toBe(1);
+
+    // Missing _headers
+    fs.unlinkSync(path.join(validDist, '_headers'));
+    const noHeadersRes = verifyDistDirectory({ distDir: validDist, publicHeadersPath: null });
+    expect(noHeadersRes.errors.some((e: string) => /_headers/i.test(e))).toBe(true);
+    fs.writeFileSync(path.join(validDist, '_headers'), '/*\n  X-Frame-Options: DENY\n', 'utf8');
+
+    // Missing index.html
+    fs.unlinkSync(path.join(validDist, 'index.html'));
+    const noIndexRes = verifyDistDirectory({ distDir: validDist, publicHeadersPath: null });
+    expect(noIndexRes.errors.some((e: string) => /index\.html/i.test(e))).toBe(true);
+    fs.writeFileSync(path.join(validDist, 'index.html'), '<!doctype html><html></html>', 'utf8');
+
+    // Leaked raw .jpg in dist/images/
+    fs.writeFileSync(path.join(validDist, 'images', 'leaked.jpg'), 'raw-jpg', 'utf8');
+    const leakedRes = verifyDistDirectory({ distDir: validDist, publicHeadersPath: null });
+    expect(leakedRes.errors.some((e: string) => /Leaked raw image.*leaked\.jpg/i.test(e))).toBe(
+      true
+    );
+    fs.unlinkSync(path.join(validDist, 'images', 'leaked.jpg'));
+
+    // Empty optimized directory
+    fs.unlinkSync(path.join(validDist, 'images', 'optimized', 'sample.480w.12345678.avif'));
+    const emptyOptRes = verifyDistDirectory({ distDir: validDist, publicHeadersPath: null });
+    expect(emptyOptRes.errors.some((e: string) => /No WebP\/AVIF derivatives/i.test(e))).toBe(true);
+  });
+});

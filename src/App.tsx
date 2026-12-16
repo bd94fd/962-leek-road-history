@@ -1274,10 +1274,11 @@ export default function App() {
               <p className="prose-measure text-[#57524C]">
                 The starting premise that <strong>962 Leek Road</strong> carried 900s numbering in
                 the 1939 Register has been <strong>disproven</strong>. Stoke-on-Trent
-                street-renaming schedules and {RESIDENT_SUMMARY.count} confirmed 1911–1946 resident
-                records confirm the terrace was known as <strong>Trent Terrace</strong> (low mixed
-                odd/even numbers spanning Nos. {RESIDENT_SUMMARY.minNo}–{RESIDENT_SUMMARY.maxNo})
-                until the <strong>early 1950s</strong>.
+                street-renaming schedules and {RESIDENT_SUMMARY.count} confirmed{' '}
+                {RESIDENT_SUMMARY.minYear}–{RESIDENT_SUMMARY.maxYear} resident records confirm the
+                terrace was known as <strong>Trent Terrace</strong> (low mixed odd/even numbers
+                spanning Nos. {RESIDENT_SUMMARY.minNo}–{RESIDENT_SUMMARY.maxNo}) until the{' '}
+                <strong>early 1950s</strong>.
               </p>
             </div>
           </div>

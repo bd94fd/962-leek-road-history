@@ -1,4 +1,8 @@
-import { getWalkingDistanceFromHome, type WalkingDistanceInfo } from '../utils/walkingDistance';
+import {
+  computeChainedLoopWalkingTime,
+  getWalkingDistanceFromHome,
+  type WalkingDistanceInfo,
+} from '../utils/walkingDistance';
 import { MAP_LANDMARKS, type MapLandmark } from './mapData';
 import type { SourceId } from './sources';
 
@@ -34,39 +38,6 @@ export interface EnrichedLocalStory extends LocalStory {
   walk: WalkingDistanceInfo;
 }
 
-export const WALKING_ADVENTURES: readonly WalkingAdventure[] = [
-  {
-    id: 'trains-canal',
-    title: 'Trains & Canal Walk',
-    subtitle: 'Steam engines, lift bridges & narrowboats',
-    durationLabel: '20 min loop',
-    accentColor: '#1F5E5B',
-    heroImageFile: 'commons_2021_ivy_house_lift_bridge_6868887.jpg',
-    description:
-      'Follow the old steam railway behind the houses and stroll down to the Caldon Canal to spot the lift bridge, cast-iron milemarker, and boat-turning pool.',
-  },
-  {
-    id: 'coal-mills-secrets',
-    title: 'Coal, Mills & Wartime Secrets',
-    subtitle: 'Underground mines, glowing steel & 1917–1942 stories',
-    durationLabel: '25 min walk',
-    accentColor: '#9B3D26',
-    heroImageFile: 'commons_2011_goodwin_transferring_molten_metal.jpg',
-    description:
-      'Discover coal seams deep beneath your shoes, glowing steel at Ivy House Foundry, a 400-year-old river flint mill, and Bucknall’s surprising wartime secrets.',
-  },
-  {
-    id: 'abbey-village',
-    title: 'Abbey, Park & Old Village',
-    subtitle: '800-year-old monks, brass bands & the River Trent',
-    durationLabel: '30 min walk',
-    accentColor: '#3E5C45',
-    heroImageFile: 'commons_2017_hulton_abbey_5487625.jpg',
-    description:
-      'Step back to medieval monks by the young River Trent, Victorian rose shows at Finney Gardens, and Bucknall’s 300-year-old village church and school.',
-  },
-];
-
 export const LOCAL_STORIES: readonly LocalStory[] = [
   {
     id: 'steam-trains-down-the-road',
@@ -90,7 +61,7 @@ export const LOCAL_STORIES: readonly LocalStory[] = [
     spotToday:
       'Walk along the tree-lined footpath behind Leek Road and Bucknall Park—that flat, straight trail is the exact old railway trackbed, and you can still spot the stone bridge abutments where trains crossed the River Trent and the Caldon Canal.',
     didYouKnow:
-      'Even after the station closed to passengers in 1962, freight trains carrying limestone from the Staffordshire Moorlands kept rolling past the back gardens for another 26 years until 1988!',
+      'Regular passenger trains ended on 7 May 1956 and the station closed completely on 4 June 1962—yet limestone freight trains from the Staffordshire Moorlands kept rolling past the back gardens for another 26 years until 1988!',
     sourceIds: [
       'cheshire_east_biddulph',
       'commons_brooksbank_1962',
@@ -143,7 +114,7 @@ export const LOCAL_STORIES: readonly LocalStory[] = [
     spotToday:
       'Walk north along Leek Road past Heath House Lane toward Abbey Hulton; back in 1917 this stretch was called Abbey Road, and the old sawmill sidings sat right between the road and the railway embankment.',
     didYouKnow:
-      'Staffordshire Record Office still holds 19 original parchment and paper deeds for this exact Bucknall Saw Mills site—and the 1963 and 1964 deeds even show the exact year the street name changed from Abbey Road to Leek Road!',
+      'Staffordshire Record Office still holds 19 original parchment and paper deeds for this exact Bucknall Saw Mills site—and the 1963 and 1964 deeds reflect the conveyancing shift to the renamed Leek Road address (already in civic use by November 1953)!',
     sourceIds: [
       'hmso_munitions_vol11',
       'tna_d4452_1_1',
@@ -427,6 +398,47 @@ export const LOCAL_STORIES: readonly LocalStory[] = [
 const LANDMARK_BY_ID = new Map<string, MapLandmark>(
   MAP_LANDMARKS.map((landmark) => [landmark.id, landmark])
 );
+
+function deriveAdventureDurationLabel(adventureId: WalkingAdventureId): string {
+  const stops = LOCAL_STORIES.filter((story) => story.adventureId === adventureId)
+    .map((story) => LANDMARK_BY_ID.get(story.landmarkId))
+    .filter((lm): lm is MapLandmark => Boolean(lm))
+    .map((lm) => ({ lat: lm.lat, lon: lm.lon }));
+  return computeChainedLoopWalkingTime(stops).label;
+}
+
+export const WALKING_ADVENTURES: readonly WalkingAdventure[] = [
+  {
+    id: 'trains-canal',
+    title: 'Trains & Canal Walk',
+    subtitle: 'Steam engines, lift bridges & narrowboats',
+    durationLabel: deriveAdventureDurationLabel('trains-canal'),
+    accentColor: '#1F5E5B',
+    heroImageFile: 'commons_2021_ivy_house_lift_bridge_6868887.jpg',
+    description:
+      'Follow the old steam railway behind the houses and stroll down to the Caldon Canal to spot the lift bridge, cast-iron milemarker, and boat-turning pool.',
+  },
+  {
+    id: 'coal-mills-secrets',
+    title: 'Coal, Mills & Wartime Secrets',
+    subtitle: 'Underground mines, glowing steel & 1917–1942 stories',
+    durationLabel: deriveAdventureDurationLabel('coal-mills-secrets'),
+    accentColor: '#9B3D26',
+    heroImageFile: 'commons_2011_goodwin_transferring_molten_metal.jpg',
+    description:
+      'Discover coal seams deep beneath your shoes, glowing steel at Ivy House Foundry, a 400-year-old river flint mill, and Bucknall’s surprising wartime secrets.',
+  },
+  {
+    id: 'abbey-village',
+    title: 'Abbey, Park & Old Village',
+    subtitle: '800-year-old monks, brass bands & the River Trent',
+    durationLabel: deriveAdventureDurationLabel('abbey-village'),
+    accentColor: '#3E5C45',
+    heroImageFile: 'commons_2017_hulton_abbey_5487625.jpg',
+    description:
+      'Step back to medieval monks by the young River Trent, Victorian rose shows at Finney Gardens, and Bucknall’s 300-year-old village church and school.',
+  },
+];
 
 export const ENRICHED_LOCAL_STORIES: readonly EnrichedLocalStory[] = LOCAL_STORIES.map((story) => {
   const landmark = LANDMARK_BY_ID.get(story.landmarkId) ?? MAP_LANDMARKS[0];

@@ -827,6 +827,14 @@ export const SOURCES = {
     archiveRef: 'SD1480/191-21 & SD1480/191-10',
     url: 'https://potteries.staffspasttrack.org.uk/Details.aspx?&ResourceID=38889&PageIndex=35&SearchType=3',
   },
+  pasttrack_38886: {
+    id: 'pasttrack_38886',
+    label: 'Bert Bentley Survey — Rear of Trent Terrace (Past Track 38886)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 38886 (SD1480/191-10)',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=38886&PageIndex=6&SearchType=2&ThemeID=308',
+  },
   commons_brooksbank_1962: {
     id: 'commons_brooksbank_1962',
     label: 'Bucknall & Northwood Station (3 Aug 1962, Ben Brooksbank)',

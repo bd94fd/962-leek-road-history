@@ -1,0 +1,367 @@
+import type { ArchivalDataset, TranscriptionRecord } from './deriveHistory';
+import type { LocalStory, WalkingAdventure } from './localStories';
+import type { GuidedTourStop, MapLandmark } from './mapData';
+import type { SourceRecord } from './sources';
+import type { TerraceBay } from './terraceLedger';
+import type { SoldPriceRecord, TerraceSale, TimelineEvent } from './types';
+
+export interface ImageManifestRecord {
+  file: string;
+  caption: string;
+  alt: string;
+  category: string;
+  source: string;
+  sourceId?: string;
+  archiveRef?: string;
+  date: string;
+  creator: string;
+  license: string;
+  licenseUrl?: string;
+  sourceUrl?: string;
+}
+
+export const HF_EXPORT_SPLIT_FILES = [
+  'terrace_ledger.jsonl',
+  'timeline.jsonl',
+  'residents.jsonl',
+  'sources.jsonl',
+  'landmarks.jsonl',
+  'prices.jsonl',
+  'guided_tour.jsonl',
+  'image_manifest.jsonl',
+  'local_stories.jsonl',
+  'walking_adventures.jsonl',
+  'archival_catalogue.jsonl',
+] as const;
+
+export const HF_EXPORT_ALLOWED_FILES = [
+  ...HF_EXPORT_SPLIT_FILES,
+  'README.md',
+  'SHA256SUMS.txt',
+] as const;
+
+const EXCLUDED_HOMONYM_REGEX = /ST6\s*8PE|Norton\s+Green|Ball\s+Lane/i;
+
+export function parseGbpAmount(rawPrice: string): number {
+  const match = rawPrice.match(/£\s*([\d,]+)/);
+  if (!match) {
+    throw new Error(`Unable to parse GBP amount from "${rawPrice}"`);
+  }
+  const parsed = Number.parseInt(match[1].replace(/,/g, ''), 10);
+  if (!Number.isFinite(parsed) || parsed <= 0) {
+    throw new Error(`Invalid GBP amount parsed from "${rawPrice}"`);
+  }
+  return parsed;
+}
+
+export function splitTerraceSaleLatest(latest: string): {
+  date: string;
+  priceDisplay: string;
+  priceGbp: number;
+} {
+  const match = latest.trim().match(/^(.+?)\s*\((£[\d,]+)\)$/);
+  if (!match) {
+    throw new Error(`Unable to split TerraceSale.latest "${latest}" into date and GBP price`);
+  }
+  const date = match[1].trim();
+  const priceDisplay = match[2].trim();
+  return {
+    date,
+    priceDisplay,
+    priceGbp: parseGbpAmount(priceDisplay),
+  };
+}
+
+export function isVerifiedResidentRecord(rec: TranscriptionRecord): boolean {
+  if (
+    rec.recordType !== 'resident_attestation' ||
+    rec.transcriptionStatus !== 'verified' ||
+    rec.evidenceConfidence !== 'verified' ||
+    !rec.resident ||
+    !rec.historicAddress
+  ) {
+    return false;
+  }
+  const combined = `${rec.historicAddress.addressAsRecorded ?? ''} ${rec.historicAddress.postcode ?? ''} ${rec.transcriptionText ?? ''} ${rec.resident.biography ?? ''}`;
+  return !EXCLUDED_HOMONYM_REGEX.test(combined);
+}
+
+export function isVerifiedArchiveSlotRecord(rec: TranscriptionRecord): boolean {
+  if (
+    rec.recordType !== 'archive_slot' ||
+    rec.transcriptionStatus !== 'verified' ||
+    rec.evidenceConfidence !== 'verified'
+  ) {
+    return false;
+  }
+  const combined = `${rec.archiveReference ?? ''} ${rec.sourceCitation ?? ''} ${rec.transcriptionText ?? ''} ${rec.notes ?? ''}`;
+  return !EXCLUDED_HOMONYM_REGEX.test(combined);
+}
+
+export function mapTerraceLedgerRows(bays: readonly TerraceBay[]) {
+  return bays.map((bay) => ({
+    bay_index_from_river: bay.bayIndexFromRiver,
+    block: bay.block,
+    position_from_passage: bay.positionFromPassage,
+    display_label: bay.displayLabel,
+    postal_addresses: bay.postalAddresses,
+    is_target: Boolean(bay.isTarget),
+    is_highlighted: Boolean(bay.isHighlighted),
+    numbering_bridge_status: bay.numberingBridge.status,
+    numbering_bridge_detail:
+      bay.numberingBridge.status === 'proven'
+        ? `${bay.numberingBridge.pre1950sNumber} (${bay.numberingBridge.primaryArchiveRef})`
+        : bay.numberingBridge.reason,
+    source_ids:
+      bay.numberingBridge.status === 'proven'
+        ? [bay.numberingBridge.sourceId]
+        : bay.numberingBridge.pendingSources,
+  }));
+}
+
+export function mapTimelineRows(events: readonly TimelineEvent[]) {
+  return events.map((ev, index) => ({
+    order: index + 1,
+    id: ev.id,
+    year: ev.year,
+    era: ev.era,
+    title: ev.title,
+    detail: ev.detail,
+    source_ids: ev.sourceIds,
+  }));
+}
+
+export function mapResidentRows(dataset: ArchivalDataset) {
+  return dataset.transcriptions
+    .filter(isVerifiedResidentRecord)
+    .sort((a, b) => (a.historicAddress?.numericOrder ?? 0) - (b.historicAddress?.numericOrder ?? 0))
+    .map((rec) => ({
+      id: rec.id,
+      transcription_status: rec.transcriptionStatus,
+      evidence_confidence: rec.evidenceConfidence,
+      old_trent_terrace_no: rec.historicAddress?.pre1950sNumber ?? null,
+      numeric_order: rec.historicAddress?.numericOrder ?? null,
+      address_as_recorded: rec.historicAddress?.addressAsRecorded ?? null,
+      name: rec.resident?.name ?? null,
+      dates: rec.resident?.attestedDateDisplay ?? null,
+      earliest_attested: rec.resident?.earliestAttested ?? null,
+      latest_attested: rec.resident?.latestAttested ?? null,
+      trade_or_role: rec.resident?.tradeOrRole ?? null,
+      biography: rec.resident?.biography ?? null,
+      transcription_text: rec.transcriptionText ?? null,
+      archive_reference: rec.archiveReference ?? null,
+      source_ids: rec.sourceIds ?? [],
+    }));
+}
+
+export function mapSourceRows(sources: Record<string, SourceRecord>) {
+  return Object.values(sources).map((src) => ({
+    id: src.id,
+    label: src.label,
+    repository: src.repository,
+    source_tier: src.sourceTier,
+    archive_ref: src.archiveRef ?? null,
+    url: src.url ?? null,
+    access_note: src.accessNote ?? null,
+  }));
+}
+
+export function mapLandmarkRows(
+  landmarks: readonly MapLandmark[],
+  manifestByFile: ReadonlyMap<string, ImageManifestRecord>
+) {
+  return landmarks.map((lm) => {
+    const meta = manifestByFile.get(lm.imageFile);
+    return {
+      id: lm.id,
+      title: lm.title,
+      short_title: lm.shortTitle,
+      category: lm.category,
+      is_core_landmark: lm.isCoreLandmark,
+      is_target: Boolean(lm.isTarget),
+      lat: lm.lat,
+      lon: lm.lon,
+      os_grid_ref: lm.gridRef,
+      os_grid_square: lm.gridSquare,
+      era: lm.era,
+      summary: lm.summary,
+      source_ids: lm.sourceIds,
+      linked_image_metadata: meta
+        ? {
+            file_id: meta.file,
+            caption: meta.caption,
+            category: meta.category,
+            source: meta.source,
+            date: meta.date,
+            creator: meta.creator,
+            license: meta.license,
+            archive_ref: meta.archiveRef ?? null,
+            source_url: meta.sourceUrl ?? null,
+          }
+        : null,
+    };
+  });
+}
+
+export interface HfPriceRow {
+  scope: '962_leek_road' | 'terrace_comparable';
+  house_no: string;
+  date: string;
+  earliest_sale: string | null;
+  price_display: string;
+  price_gbp: number;
+  type: string;
+  tenure: string | null;
+  epc_rating: string | null;
+  epc_status: string | null;
+  epc_valid_until: string | null;
+  floor_area: string | null;
+  notes: string | null;
+  source_ids: string[];
+}
+
+export function mapPriceRows(
+  soldPrices962: readonly SoldPriceRecord[],
+  terraceSales: readonly TerraceSale[]
+): HfPriceRow[] {
+  const targetRows: HfPriceRow[] = soldPrices962.map((sale) => ({
+    scope: '962_leek_road',
+    house_no: '962',
+    date: sale.date,
+    earliest_sale: null,
+    price_display: sale.price,
+    price_gbp: parseGbpAmount(sale.price),
+    type: 'Terraced',
+    tenure: 'Freehold',
+    epc_rating: null,
+    epc_status: null,
+    epc_valid_until: null,
+    floor_area: null,
+    notes: sale.note,
+    source_ids: [...sale.sourceIds],
+  }));
+
+  const comparableRows: HfPriceRow[] = terraceSales.map((row) => {
+    const parsedLatest = splitTerraceSaleLatest(row.latest);
+    return {
+      scope: 'terrace_comparable',
+      house_no: row.houseNo,
+      date: parsedLatest.date,
+      earliest_sale: row.earliest,
+      price_display: parsedLatest.priceDisplay,
+      price_gbp: parsedLatest.priceGbp,
+      type: 'Terraced',
+      tenure: null,
+      epc_rating: row.epc,
+      epc_status: row.epcStatus ?? null,
+      epc_valid_until: row.epcValidUntil ?? null,
+      floor_area: row.area,
+      notes: row.notes || null,
+      source_ids: [...row.sourceIds],
+    };
+  });
+
+  return [...targetRows, ...comparableRows];
+}
+
+export function mapGuidedTourRows(stops: readonly GuidedTourStop[]) {
+  return stops.map((stop) => ({
+    step_number: stop.stepNumber,
+    id: stop.id,
+    era: stop.era,
+    title: stop.title,
+    short_title: stop.shortTitle,
+    landmark_id: stop.landmarkId,
+    zoom: stop.zoom,
+    base_layer_id: stop.baseLayerId,
+    historic_layer_id: stop.historicLayerId,
+    historic_opacity: stop.historicOpacity,
+    active_wms_ids: stop.activeWmsIds ?? [],
+    show_terrace_outline: Boolean(stop.showTerraceOutline),
+    narrative: stop.narrative,
+    layer_note: stop.layerNote,
+    image_files: stop.imageFiles ?? [],
+    source_ids: stop.sourceIds ?? [],
+  }));
+}
+
+export function mapImageManifestRows(manifest: readonly ImageManifestRecord[]) {
+  return manifest.map((entry) => ({
+    file_id: entry.file,
+    caption: entry.caption,
+    alt: entry.alt,
+    category: entry.category,
+    source: entry.source,
+    source_id: entry.sourceId ?? null,
+    archive_ref: entry.archiveRef ?? null,
+    date: entry.date,
+    creator: entry.creator,
+    license: entry.license,
+    license_url: entry.licenseUrl ?? null,
+    source_url: entry.sourceUrl ?? null,
+  }));
+}
+
+export function mapLocalStoryRows(stories: readonly LocalStory[]) {
+  return stories.map((story, index) => ({
+    order: index + 1,
+    id: story.id,
+    title: story.title,
+    hook: story.hook,
+    adventure_id: story.adventureId,
+    era: story.era,
+    landmark_id: story.landmarkId,
+    hero_image_file: story.heroImageFile,
+    gallery_image_files: story.galleryImageFiles ?? [],
+    paragraphs: story.paragraphs,
+    spot_today: story.spotToday,
+    did_you_know: story.didYouKnow,
+    source_ids: story.sourceIds,
+  }));
+}
+
+export function mapWalkingAdventureRows(adventures: readonly WalkingAdventure[]) {
+  return adventures.map((adventure, index) => ({
+    order: index + 1,
+    id: adventure.id,
+    title: adventure.title,
+    subtitle: adventure.subtitle,
+    duration_label: adventure.durationLabel,
+    accent_color: adventure.accentColor,
+    hero_image_file: adventure.heroImageFile,
+    description: adventure.description,
+  }));
+}
+
+export function mapArchivalCatalogueRows(dataset: ArchivalDataset) {
+  return dataset.transcriptions.filter(isVerifiedArchiveSlotRecord).map((rec) => ({
+    id: rec.id,
+    record_type: rec.recordType,
+    repository_code: rec.repositoryCode,
+    archive_reference: rec.archiveReference,
+    transcription_status: rec.transcriptionStatus,
+    evidence_confidence: rec.evidenceConfidence,
+    source_citation: rec.sourceCitation,
+    source_url: rec.sourceUrl ?? null,
+    source_ids: rec.sourceIds ?? [],
+    transcription_text: rec.transcriptionText ?? null,
+    notes: rec.notes ?? null,
+    related_archive_id: rec.relatedArchiveId ?? null,
+  }));
+}
+
+export function computeResidentSpan(
+  residentRows: readonly { earliest_attested: string | null; latest_attested: string | null }[]
+): string {
+  const years: number[] = [];
+  for (const row of residentRows) {
+    const start = String(row.earliest_attested ?? '').match(/^(\d{4})\b/)?.[1];
+    const end = String(row.latest_attested ?? '').match(/^(\d{4})\b/)?.[1];
+    if (start) years.push(Number(start));
+    if (end) years.push(Number(end));
+  }
+  if (years.length === 0) return 'unattested';
+  const minYear = Math.min(...years);
+  const maxYear = Math.max(...years);
+  return minYear === maxYear ? `${minYear}` : `${minYear}–${maxYear}`;
+}

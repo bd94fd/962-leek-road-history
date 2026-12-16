@@ -10,6 +10,7 @@ import {
   deriveChecklist,
   deriveResidents,
 } from './deriveHistory';
+import { RESIDENT_SUMMARY } from './overviewData';
 import { buildTerraceBays, TERRACE_BAYS } from './terraceLedger';
 
 const REPO_ROOT = path.resolve(__dirname, '..', '..');
@@ -409,5 +410,41 @@ describe('Schema-validated archival transcription dataset & deriveHistory', () =
     const suffixResult = runValidatorCli(suffixDataset);
     expect(suffixResult.status).not.toBe(0);
     expect(suffixResult.output).toMatch(/year-suffix/i);
+  });
+
+  it('keeps RESIDENT_SUMMARY minYear/maxYear in sync with verified archivalRecords.json attestations', () => {
+    const verifiedResidents = ARCHIVAL_DATASET.transcriptions.filter(
+      (r) =>
+        r.recordType === 'resident_attestation' &&
+        r.transcriptionStatus === 'verified' &&
+        r.evidenceConfidence === 'verified'
+    );
+    const years = verifiedResidents.flatMap((r) => {
+      const s = String(r.resident?.earliestAttested ?? '').match(/^(\d{4})\b/)?.[1];
+      const e = String(r.resident?.latestAttested ?? '').match(/^(\d{4})\b/)?.[1];
+      return [s, e].filter(Boolean).map(Number);
+    });
+    expect(RESIDENT_SUMMARY.count).toBe(verifiedResidents.length);
+    expect(RESIDENT_SUMMARY.minYear).toBe(Math.min(...years));
+    expect(RESIDENT_SUMMARY.maxYear).toBe(Math.max(...years));
+    expect(RESIDENT_SUMMARY.minYear).toBe(1911);
+    expect(RESIDENT_SUMMARY.maxYear).toBe(1960);
+  });
+
+  it('rejects inverted earliestAttested > latestAttested and duplicate followUpTasks IDs', () => {
+    const invertedDataset = cloneDataset();
+    const leese = invertedDataset.transcriptions.find((r) => r.id === 'res-no24-leese-1918');
+    if (!leese?.resident) throw new Error('Expected leese resident record');
+    leese.resident.earliestAttested = '1918-03-21';
+    leese.resident.latestAttested = '1918';
+    const invertedResult = runValidatorCli(invertedDataset);
+    expect(invertedResult.status).not.toBe(0);
+    expect(invertedResult.output).toMatch(/earliestAttested.*<=.*latestAttested/i);
+
+    const dupFollowUpDataset = cloneDataset();
+    dupFollowUpDataset.followUpTasks.push({ ...dupFollowUpDataset.followUpTasks[0] });
+    const dupResult = runValidatorCli(dupFollowUpDataset);
+    expect(dupResult.status).not.toBe(0);
+    expect(dupResult.output).toMatch(/duplicate followUpTask id/i);
   });
 });

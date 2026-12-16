@@ -84,6 +84,9 @@ jobs:
       - name: Build production bundle
         run: npm run build:bundle
 
+      - name: Verify production dist/ output
+        run: npm run check:dist
+
   verify:
     name: Verify
     runs-on: ubuntu-latest
