@@ -16,6 +16,8 @@ export interface HorizontalScrollStripProps {
   className?: string;
   /** Extra classes for the inner scrollable container. */
   scrollerClassName?: string;
+  /** Keep horizontal scrolling and left/right chevron cues visible on sm+ desktop viewports. */
+  alwaysScrollable?: boolean;
 }
 
 const SCROLL_TOLERANCE = 1;
@@ -28,6 +30,7 @@ export function HorizontalScrollStrip({
   nudgeLabel = 'options',
   className = '',
   scrollerClassName = '',
+  alwaysScrollable = false,
 }: HorizontalScrollStripProps) {
   const scrollerRef = useRef<HTMLDivElement | null>(null);
   const hasMountedRef = useRef(false);
@@ -109,7 +112,7 @@ export function HorizontalScrollStrip({
       <div
         ref={scrollerRef}
         onScroll={syncScrollCues}
-        className={`overflow-x-auto no-scrollbar sm:overflow-visible ${scrollerClassName}`}
+        className={`overflow-x-auto no-scrollbar ${alwaysScrollable ? '' : 'sm:overflow-visible '}${scrollerClassName}`}
       >
         {children}
       </div>
@@ -117,7 +120,7 @@ export function HorizontalScrollStrip({
       {canScrollLeft && (
         <div
           data-testid="scroll-cue-left"
-          className="print-hidden sm:hidden pointer-events-none absolute inset-y-0 left-0 flex items-center pl-0.5 pr-5"
+          className={`print-hidden ${alwaysScrollable ? '' : 'sm:hidden '}pointer-events-none absolute inset-y-0 left-0 flex items-center pl-0.5 pr-5`}
           style={{
             background: `linear-gradient(to right, ${surfaceColor} 45%, transparent)`,
           }}
@@ -136,7 +139,7 @@ export function HorizontalScrollStrip({
       {canScrollRight && (
         <div
           data-testid="scroll-cue-right"
-          className="print-hidden sm:hidden pointer-events-none absolute inset-y-0 right-0 flex items-center pl-5 pr-0.5"
+          className={`print-hidden ${alwaysScrollable ? '' : 'sm:hidden '}pointer-events-none absolute inset-y-0 right-0 flex items-center pl-5 pr-0.5`}
           style={{
             background: `linear-gradient(to left, ${surfaceColor} 45%, transparent)`,
           }}

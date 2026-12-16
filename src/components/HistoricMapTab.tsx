@@ -11,6 +11,7 @@ import {
 import 'leaflet/dist/leaflet.css';
 import {
   AlertTriangle,
+  ArrowLeftRight,
   BookOpen,
   Camera,
   Check,
@@ -34,7 +35,7 @@ import {
   Undo2,
   X,
 } from 'lucide-react';
-import { findComparisonForLandmark } from '../data/comparisonPairs';
+import { findComparisonIdForLandmark } from '../data/comparisonPairsIndex';
 import { resolveEvidenceItems } from '../data/evidenceLinks';
 import { GALLERY_BY_FILE, GALLERY_ITEMS } from '../data/galleryData';
 import {
@@ -47,6 +48,7 @@ import {
   type WalkingAdventureId,
 } from '../data/localStories';
 import {
+  ALL_MAP_LAYERS,
   BASE_LAYERS,
   BGS_BOREHOLES,
   buildGeographUrl,
@@ -61,11 +63,10 @@ import {
   HISTORIC_AERIAL_VIEWS,
   HISTORIC_OVERLAYS,
   type HistoricAerialView,
-  type HistoricOverlayLayer,
   LOCAL_MAP_PLATES,
   type LocalMapPlate,
   MAP_LANDMARKS,
-  type MapBaseLayer,
+  type MapComparisonLayerId,
   type MapLandmark,
   type MapPinCategory,
   STATUTORY_HERITAGE_RECORDS,
@@ -74,7 +75,12 @@ import { SOURCES } from '../data/sources';
 import type { GalleryItem } from '../data/types';
 import { matchesLandmarkQuery, normalizeQuery } from '../utils/archiveSearch';
 import { copyTextToClipboard } from '../utils/citationFormat';
-import { buildHashState, DEFAULT_HISTORIC_OPACITY, type MapUrlParams } from '../utils/hashState';
+import {
+  buildHashState,
+  DEFAULT_HISTORIC_OPACITY,
+  DEFAULT_SPLIT_PERCENT,
+  type MapUrlParams,
+} from '../utils/hashState';
 import { prefersReducedMotion } from '../utils/motion';
 import {
   computePolygonAreaSqMeters,
@@ -128,11 +134,6 @@ function resolveLocalPlateFileUrl(imageFile: string): string {
   return item?.variant?.full ?? `/images/${imageFile}`;
 }
 
-function resolveLocalPlateUrl(layerId: LocalMapPlate['layerId']): string {
-  const plate = LOCAL_MAP_PLATES[layerId];
-  return resolveLocalPlateFileUrl(plate.imageFile);
-}
-
 function createLocalPlateOverlay(
   layerId: LocalMapPlate['layerId'],
   opacity: number
@@ -155,22 +156,49 @@ function createLocalPlateOverlay(
   });
 }
 
+function sendLayerToBack(layer: HistoricOverlayInstance): void {
+  if ('eachLayer' in layer && typeof layer.eachLayer === 'function') {
+    layer.eachLayer((child) => {
+      if ('bringToBack' in child && typeof child.bringToBack === 'function') {
+        child.bringToBack();
+      }
+    });
+    return;
+  }
+  if ('bringToBack' in layer && typeof layer.bringToBack === 'function') {
+    layer.bringToBack();
+  }
+}
+
 function createAerialCameraIcon(view: HistoricAerialView): L.DivIcon {
   const html = `
-    <div style="display:flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:9999px;background:#1F4E5F;color:#FFFFFF;border:2px solid #FFFFFF;box-shadow:0 2px 6px rgba(30,28,26,0.42);font-size:10px;font-weight:700;font-family:Inter,system-ui,sans-serif;" title="${view.archiveRef} (${view.year})">
-      <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/>
-        <circle cx="12" cy="13" r="3"/>
-      </svg>
+    <div style="display:flex;align-items:center;justify-content:center;width:44px;height:44px;">
+      <div style="display:flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:9999px;background:#1F4E5F;color:#FFFFFF;border:2px solid #FFFFFF;box-shadow:0 2px 6px rgba(30,28,26,0.42);font-size:10px;font-weight:700;font-family:Inter,system-ui,sans-serif;" title="${view.archiveRef} (${view.year})">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/>
+          <circle cx="12" cy="13" r="3"/>
+        </svg>
+      </div>
     </div>
   `;
   return L.divIcon({
     className: 'leek962-aerial-pin',
     html,
-    iconSize: [30, 30],
-    iconAnchor: [15, 15],
-    popupAnchor: [0, -15],
+    iconSize: [44, 44],
+    iconAnchor: [22, 22],
+    popupAnchor: [0, -22],
   });
+}
+
+function syncAerialMarkerA11y(marker: L.Marker, view: HistoricAerialView, isRovingTarget: boolean) {
+  const el = marker.getElement?.();
+  if (!el) return;
+  el.setAttribute('role', 'button');
+  el.setAttribute('tabindex', isRovingTarget ? '0' : '-1');
+  el.setAttribute(
+    'aria-label',
+    `${view.archiveRef} (${view.year}) aerial viewpoint — ${view.title}`
+  );
 }
 
 type PinFilter = 'All' | MapPinCategory;
@@ -320,18 +348,22 @@ export default function HistoricMapTab({
       ? initialMapParams.tour
       : GUIDED_TOURS[0].id;
 
-  const [baseLayerId, setBaseLayerId] = useState<MapBaseLayer['id']>(
+  const [baseLayerId, setBaseLayerId] = useState<MapComparisonLayerId>(
     initialMapParams?.base ?? 'osm'
   );
-  const [historicLayerId, setHistoricLayerId] = useState<HistoricOverlayLayer['id']>(
+  const [historicLayerId, setHistoricLayerId] = useState<MapComparisonLayerId>(
     initialMapParams?.historic ?? 'nls-6inch'
   );
-  const [tileMode, setTileMode] = useState<'live' | 'local'>('live');
-  const [comparisonMode, setComparisonMode] = useState<'fade' | 'split'>('fade');
+  const [tileMode, setTileMode] = useState<'live' | 'local'>(initialMapParams?.tileMode ?? 'live');
+  const [comparisonMode, setComparisonMode] = useState<'fade' | 'split'>(
+    initialMapParams?.comparisonMode ?? 'fade'
+  );
   const [historicOpacity, setHistoricOpacity] = useState<number>(
     initialMapParams?.opacity ?? DEFAULT_HISTORIC_OPACITY
   );
-  const [splitPercent, setSplitPercent] = useState<number>(50);
+  const [splitPercent, setSplitPercent] = useState<number>(
+    initialMapParams?.splitPercent ?? DEFAULT_SPLIT_PERCENT
+  );
   const [selectedTrailId, setSelectedTrailId] = useState<WalkingAdventureId | null>(
     activeTrailId ?? null
   );
@@ -373,7 +405,9 @@ export default function HistoricMapTab({
   const [copiedMeasure, setCopiedMeasure] = useState(false);
   const [layersPopoverOpen, setLayersPopoverOpen] = useState(false);
   const [moreMenuOpen, setMoreMenuOpen] = useState(false);
-  const [showAerialViews, setShowAerialViews] = useState(false);
+  const [showAerialViews, setShowAerialViews] = useState<boolean>(
+    initialMapParams?.showAerialViews ?? false
+  );
 
   const mapWrapperRef = useRef<HTMLDivElement | null>(null);
   const mapContainerRef = useRef<HTMLDivElement | null>(null);
@@ -384,9 +418,10 @@ export default function HistoricMapTab({
   const layersPopoverRef = useRef<HTMLElement | null>(null);
   const moreBtnRef = useRef<HTMLButtonElement | null>(null);
   const moreMenuRef = useRef<HTMLDivElement | null>(null);
+  const comparisonBarRef = useRef<HTMLDivElement | null>(null);
   const [inspectorFocusRequest, setInspectorFocusRequest] = useState(0);
   const mapInstanceRef = useRef<L.Map | null>(null);
-  const baseTileRef = useRef<L.TileLayer | L.ImageOverlay | null>(null);
+  const baseTileRef = useRef<HistoricOverlayInstance | null>(null);
   const historicTileRef = useRef<HistoricOverlayInstance | null>(null);
   const wmsLayersRef = useRef<Map<string, L.TileLayer.WMS>>(new Map());
   const outlineLayerRef = useRef<L.LayerGroup | null>(null);
@@ -623,7 +658,8 @@ export default function HistoricMapTab({
         layersPopoverOpen &&
         layersPopoverRef.current &&
         !layersPopoverRef.current.contains(target) &&
-        !layersBtnRef.current?.contains(target)
+        !layersBtnRef.current?.contains(target) &&
+        !comparisonBarRef.current?.contains(target)
       ) {
         setLayersPopoverOpen(false);
         layersBtnRef.current?.focus();
@@ -667,6 +703,50 @@ export default function HistoricMapTab({
     return () => window.removeEventListener('keydown', handleEscape);
   }, [moreMenuOpen, layersPopoverOpen, tourActive, measureMode, handleExitTour]);
 
+  // Focus the first menuitem when the More menu opens
+  useEffect(() => {
+    if (!moreMenuOpen) return;
+    const focusFirst = () => {
+      const firstItem = moreMenuRef.current?.querySelector<HTMLElement>('[role="menuitem"]');
+      firstItem?.focus();
+    };
+    if (typeof window !== 'undefined' && typeof window.requestAnimationFrame === 'function') {
+      const rafId = window.requestAnimationFrame(focusFirst);
+      return () => window.cancelAnimationFrame?.(rafId);
+    }
+    focusFirst();
+  }, [moreMenuOpen]);
+
+  const handleMoreMenuKeyDown = useCallback((event: KeyboardEvent<HTMLDivElement>) => {
+    const items = Array.from(
+      moreMenuRef.current?.querySelectorAll<HTMLElement>('[role="menuitem"]') ?? []
+    );
+    if (items.length === 0) return;
+    const currentIndex = items.indexOf(document.activeElement as HTMLElement);
+
+    if (event.key === 'ArrowDown') {
+      event.preventDefault();
+      const nextIndex = currentIndex >= 0 ? (currentIndex + 1) % items.length : 0;
+      items[nextIndex]?.focus();
+    } else if (event.key === 'ArrowUp') {
+      event.preventDefault();
+      const prevIndex =
+        currentIndex >= 0 ? (currentIndex - 1 + items.length) % items.length : items.length - 1;
+      items[prevIndex]?.focus();
+    } else if (event.key === 'Home') {
+      event.preventDefault();
+      items[0]?.focus();
+    } else if (event.key === 'End') {
+      event.preventDefault();
+      items[items.length - 1]?.focus();
+    } else if (event.key === 'Escape') {
+      event.preventDefault();
+      event.stopPropagation();
+      setMoreMenuOpen(false);
+      moreBtnRef.current?.focus();
+    }
+  }, []);
+
   const recordTileError = useCallback((layerKey: string, layerLabel: string) => {
     setTileErrors((prev) =>
       prev[layerKey] === layerLabel ? prev : { ...prev, [layerKey]: layerLabel }
@@ -689,6 +769,10 @@ export default function HistoricMapTab({
       base: baseLayerId,
       historic: historicLayerId,
       opacity: historicOpacity,
+      comparisonMode,
+      splitPercent,
+      showAerialViews,
+      tileMode,
       wms: activeWmsIds,
       outline: showTerraceOutline,
       pinFilter,
@@ -699,6 +783,10 @@ export default function HistoricMapTab({
       baseLayerId,
       historicLayerId,
       historicOpacity,
+      comparisonMode,
+      splitPercent,
+      showAerialViews,
+      tileMode,
       activeWmsIds,
       showTerraceOutline,
       pinFilter,
@@ -712,12 +800,16 @@ export default function HistoricMapTab({
     const base = params?.base ?? 'osm';
     const historic = params?.historic ?? 'nls-6inch';
     const opacity = params?.opacity ?? DEFAULT_HISTORIC_OPACITY;
+    const mode = params?.comparisonMode ?? 'fade';
+    const split = params?.splitPercent ?? DEFAULT_SPLIT_PERCENT;
+    const aerial = params?.showAerialViews ?? false;
+    const tiles = params?.tileMode ?? 'live';
     const wms = [...(params?.wms ?? [])].sort().join(',');
     const outline = params?.outline ?? true;
     const pinFilterVal = params?.pinFilter ?? 'All';
     const tour = params?.tour ?? '';
     const tourStep = tour ? (params?.tourStep ?? 1) : '';
-    return `${base}|${historic}|${opacity}|${wms}|${outline}|${pinFilterVal}|${tour}|${tourStep}`;
+    return `${base}|${historic}|${opacity}|${mode}|${split}|${aerial}|${tiles}|${wms}|${outline}|${pinFilterVal}|${tour}|${tourStep}`;
   }, []);
 
   // Sync map layer/tour state back to URL hash via App.tsx
@@ -753,6 +845,18 @@ export default function HistoricMapTab({
       if (initialMapParams?.base !== undefined) setBaseLayerId(initialMapParams.base);
       if (initialMapParams?.historic !== undefined) setHistoricLayerId(initialMapParams.historic);
       if (initialMapParams?.opacity !== undefined) setHistoricOpacity(initialMapParams.opacity);
+      if (initialMapParams?.comparisonMode !== undefined) {
+        setComparisonMode(initialMapParams.comparisonMode);
+      }
+      if (initialMapParams?.splitPercent !== undefined) {
+        setSplitPercent(initialMapParams.splitPercent);
+      }
+      if (initialMapParams?.showAerialViews !== undefined) {
+        setShowAerialViews(initialMapParams.showAerialViews);
+      }
+      if (initialMapParams?.tileMode !== undefined) {
+        setTileMode(initialMapParams.tileMode);
+      }
       if (initialMapParams?.wms !== undefined) setActiveWmsIds([...initialMapParams.wms]);
       if (initialMapParams?.outline !== undefined) setShowTerraceOutline(initialMapParams.outline);
       if (initialMapParams?.pinFilter !== undefined) setPinFilter(initialMapParams.pinFilter);
@@ -762,6 +866,10 @@ export default function HistoricMapTab({
       setBaseLayerId(initialMapParams?.base ?? 'osm');
       setHistoricLayerId(initialMapParams?.historic ?? 'nls-6inch');
       setHistoricOpacity(initialMapParams?.opacity ?? DEFAULT_HISTORIC_OPACITY);
+      setComparisonMode(initialMapParams?.comparisonMode ?? 'fade');
+      setSplitPercent(initialMapParams?.splitPercent ?? DEFAULT_SPLIT_PERCENT);
+      setShowAerialViews(initialMapParams?.showAerialViews ?? false);
+      setTileMode(initialMapParams?.tileMode ?? 'live');
       setActiveWmsIds(initialMapParams?.wms ? [...initialMapParams.wms] : []);
       setShowTerraceOutline(initialMapParams?.outline ?? true);
       setPinFilter(initialMapParams?.pinFilter ?? 'All');
@@ -1121,60 +1229,6 @@ export default function HistoricMapTab({
     }
   }, [focusedItemId, focusRequestNonce, isPrinting, isActive]);
 
-  // Sync base layer (Live Tiles or calibrated Local Archival Plate fallback)
-  useEffect(() => {
-    const map = mapInstanceRef.current;
-    if (!map) return;
-
-    if (baseTileRef.current) {
-      map.removeLayer(baseTileRef.current);
-      baseTileRef.current = null;
-    }
-    clearTileError('base');
-
-    const baseDef = BASE_LAYERS.find((b) => b.id === baseLayerId) ?? BASE_LAYERS[0];
-    const plate = LOCAL_MAP_PLATES[baseLayerId];
-
-    if (tileMode === 'local' && typeof L.imageOverlay === 'function') {
-      const overlay = L.imageOverlay(resolveLocalPlateUrl(baseLayerId), plate.bounds, {
-        opacity: 1,
-        alt: plate.label,
-      });
-      overlay.addTo(map);
-      overlay.bringToBack?.();
-      baseTileRef.current = overlay;
-      return;
-    }
-
-    const layer = L.tileLayer(baseDef.url, {
-      attribution: baseDef.attribution,
-      maxZoom: baseDef.maxZoom,
-    });
-    let fallbackMounted = false;
-    layer.on('tileload', () => clearTileError('base'));
-    layer.on('tileerror', () => {
-      recordTileError('base', baseDef.label);
-      if (
-        !fallbackMounted &&
-        baseTileRef.current === layer &&
-        typeof L.imageOverlay === 'function'
-      ) {
-        fallbackMounted = true;
-        const fallback = L.imageOverlay(resolveLocalPlateUrl(baseLayerId), plate.bounds, {
-          opacity: 1,
-          alt: plate.label,
-        });
-        map.removeLayer(layer);
-        fallback.addTo(map);
-        fallback.bringToBack?.();
-        baseTileRef.current = fallback;
-      }
-    });
-    layer.addTo(map);
-    layer.bringToBack?.();
-    baseTileRef.current = layer;
-  }, [baseLayerId, tileMode, recordTileError, clearTileError]);
-
   const historicOpacityRef = useRef(historicOpacity);
   historicOpacityRef.current = historicOpacity;
   const comparisonModeRef = useRef(comparisonMode);
@@ -1192,81 +1246,107 @@ export default function HistoricMapTab({
     );
   }, []);
 
-  // Sync historic NLS / archival overlay layer (Live Tiles, multi-sheet Local Plates, or local-only block plan)
+  // Shared Leaflet layer mounter used by both baseTileRef (right/base slot) and historicTileRef (left/overlay slot)
+  const mountComparisonLayer = useCallback(
+    (
+      slot: 'base' | 'historic',
+      layerId: MapComparisonLayerId,
+      map: L.Map,
+      layerRef: { current: HistoricOverlayInstance | null },
+      visible = true
+    ) => {
+      if (layerRef.current) {
+        layerRef.current.off?.('tileerror');
+        layerRef.current.off?.('tileload');
+        if (slot === 'historic') {
+          clearHistoricLayerClip(layerRef.current);
+        }
+        map.removeLayer(layerRef.current);
+        layerRef.current = null;
+      }
+      clearTileError(slot);
+
+      if (!visible) {
+        return;
+      }
+
+      const layerDef = ALL_MAP_LAYERS.find((l) => l.id === layerId) ?? ALL_MAP_LAYERS[0];
+      const getEffectiveOpacity = () =>
+        slot === 'base'
+          ? 1
+          : comparisonModeRef.current === 'split'
+            ? 1
+            : historicOpacityRef.current / 100;
+      const effectiveOpacity = getEffectiveOpacity();
+
+      const finalizeMounted = (mounted: HistoricOverlayInstance) => {
+        mounted.addTo(map);
+        if (slot === 'base') {
+          sendLayerToBack(mounted);
+        }
+        layerRef.current = mounted;
+        if (slot === 'historic') {
+          applyHistoricSplitClip();
+        }
+      };
+
+      // Local-only overlays (no live tile URL, e.g. bucknall-hospital-1902) or explicit Local Plates mode
+      if (!layerDef.url || tileMode === 'local') {
+        const localOverlay = createLocalPlateOverlay(layerId, effectiveOpacity);
+        if (localOverlay) {
+          finalizeMounted(localOverlay);
+        }
+        return;
+      }
+
+      const tileOptions: L.TileLayerOptions = {
+        attribution: layerDef.attribution,
+        maxZoom: layerDef.maxZoom,
+        opacity: effectiveOpacity,
+        tms: Boolean(layerDef.tms),
+      };
+      if (layerDef.maxNativeZoom !== undefined) {
+        tileOptions.maxNativeZoom = layerDef.maxNativeZoom;
+      }
+
+      const layer = L.tileLayer(layerDef.url, tileOptions);
+      let fallbackMounted = false;
+      layer.on('tileload', () => clearTileError(slot));
+      layer.on('tileerror', () => {
+        const stillVisible =
+          slot === 'base' ||
+          comparisonModeRef.current === 'split' ||
+          historicOpacityRef.current > 0;
+        if (layerRef.current === layer && stillVisible) {
+          recordTileError(slot, layerDef.label);
+          if (!fallbackMounted) {
+            const fallback = createLocalPlateOverlay(layerId, getEffectiveOpacity());
+            if (fallback) {
+              fallbackMounted = true;
+              map.removeLayer(layer);
+              finalizeMounted(fallback);
+            }
+          }
+        }
+      });
+      finalizeMounted(layer);
+    },
+    [tileMode, recordTileError, clearTileError, applyHistoricSplitClip]
+  );
+
+  // Sync base (right/underlay) layer — supports any modern or historic layer
   useEffect(() => {
     const map = mapInstanceRef.current;
     if (!map) return;
+    mountComparisonLayer('base', baseLayerId, map, baseTileRef, true);
+  }, [baseLayerId, mountComparisonLayer]);
 
-    if (historicTileRef.current) {
-      historicTileRef.current.off?.('tileerror');
-      historicTileRef.current.off?.('tileload');
-      clearHistoricLayerClip(historicTileRef.current);
-      map.removeLayer(historicTileRef.current);
-      historicTileRef.current = null;
-    }
-    clearTileError('historic');
-
-    if (!isHistoricVisible) {
-      return;
-    }
-
-    const historicDef =
-      HISTORIC_OVERLAYS.find((h) => h.id === historicLayerId) ?? HISTORIC_OVERLAYS[0];
-    const effectiveOpacity =
-      comparisonModeRef.current === 'split' ? 1 : historicOpacityRef.current / 100;
-
-    // Local-only overlays (no live tile URL) or explicit Local Plates mode mount calibrated plate(s) directly
-    if (!historicDef.url || tileMode === 'local') {
-      const localOverlay = createLocalPlateOverlay(historicLayerId, effectiveOpacity);
-      if (localOverlay) {
-        localOverlay.addTo(map);
-        historicTileRef.current = localOverlay;
-        applyHistoricSplitClip();
-      }
-      return;
-    }
-
-    const layer = L.tileLayer(historicDef.url, {
-      attribution: historicDef.attribution,
-      maxZoom: historicDef.maxZoom,
-      maxNativeZoom: historicDef.maxNativeZoom,
-      opacity: effectiveOpacity,
-      tms: Boolean(historicDef.tms),
-    });
-    let fallbackMounted = false;
-    layer.on('tileload', () => clearTileError('historic'));
-    layer.on('tileerror', () => {
-      if (
-        historicTileRef.current === layer &&
-        (comparisonModeRef.current === 'split' || historicOpacityRef.current > 0)
-      ) {
-        recordTileError('historic', historicDef.label);
-        if (!fallbackMounted) {
-          const fallback = createLocalPlateOverlay(
-            historicLayerId,
-            comparisonModeRef.current === 'split' ? 1 : historicOpacityRef.current / 100
-          );
-          if (fallback) {
-            fallbackMounted = true;
-            map.removeLayer(layer);
-            fallback.addTo(map);
-            historicTileRef.current = fallback;
-            applyHistoricSplitClip();
-          }
-        }
-      }
-    });
-    layer.addTo(map);
-    historicTileRef.current = layer;
-    applyHistoricSplitClip();
-  }, [
-    historicLayerId,
-    isHistoricVisible,
-    tileMode,
-    recordTileError,
-    clearTileError,
-    applyHistoricSplitClip,
-  ]);
+  // Sync historic/comparison (left/overlay) layer — supports any historic or modern layer
+  useEffect(() => {
+    const map = mapInstanceRef.current;
+    if (!map) return;
+    mountComparisonLayer('historic', historicLayerId, map, historicTileRef, isHistoricVisible);
+  }, [historicLayerId, isHistoricVisible, mountComparisonLayer]);
 
   // Update historic overlay opacity & split curtain clip without recreating tiles
   useEffect(() => {
@@ -1745,14 +1825,17 @@ export default function HistoricMapTab({
     [onSelectImage]
   );
 
-  // Sync 1931–1937 Britain from Above oblique aerial camera viewpoints
+  // Sync 1931–1937 Britain from Above oblique aerial camera viewpoints (44x44px touch targets + roving keyboard nav)
   useEffect(() => {
     const group = aerialLayerRef.current;
     if (!group || isPrinting) return;
     group.clearLayers();
     if (!showAerialViews) return;
 
-    for (const view of HISTORIC_AERIAL_VIEWS) {
+    const aerialMarkers: Array<{ marker: L.Marker; view: HistoricAerialView }> = [];
+
+    for (let idx = 0; idx < HISTORIC_AERIAL_VIEWS.length; idx++) {
+      const view = HISTORIC_AERIAL_VIEWS[idx];
       const marker = L.marker([view.lat, view.lon], {
         icon: createAerialCameraIcon(view),
         title: `${view.archiveRef} (${view.year}) — ${view.title}`,
@@ -1761,29 +1844,99 @@ export default function HistoricMapTab({
       });
       marker.bindTooltip(
         `<strong>${view.archiveRef} (${view.year})</strong><br/>${view.title}<br/><em>${view.viewDirection}</em>`,
-        { direction: 'top', offset: [0, -14] }
+        { direction: 'top', offset: [0, -18] }
       );
       marker.on('click', () => {
         openPlateByFilename(view.imageFile);
         setLiveStatus(`Opened ${view.archiveRef} (${view.year}) aerial view plate.`);
       });
+      marker.on('focus', () => {
+        for (let j = 0; j < aerialMarkers.length; j++) {
+          const el = aerialMarkers[j].marker.getElement?.();
+          if (el) el.setAttribute('tabindex', j === idx ? '0' : '-1');
+        }
+        marker.openTooltip?.();
+      });
+      marker.on('keydown', (leafletEvent: L.LeafletKeyboardEvent) => {
+        const orig = (leafletEvent as { originalEvent?: globalThis.KeyboardEvent })?.originalEvent;
+        if (!orig) return;
+        const key = orig.key;
+
+        if (key === 'Enter' || key === ' ' || key === 'Spacebar') {
+          orig.preventDefault();
+          orig.stopPropagation();
+          openPlateByFilename(view.imageFile);
+          setLiveStatus(`Opened ${view.archiveRef} (${view.year}) aerial view plate.`);
+          return;
+        }
+
+        let nextIndex: number | null = null;
+        if (key === 'ArrowRight' || key === 'ArrowDown') {
+          nextIndex = (idx + 1) % aerialMarkers.length;
+        } else if (key === 'ArrowLeft' || key === 'ArrowUp') {
+          nextIndex = (idx - 1 + aerialMarkers.length) % aerialMarkers.length;
+        } else if (key === 'Home') {
+          nextIndex = 0;
+        } else if (key === 'End') {
+          nextIndex = aerialMarkers.length - 1;
+        }
+
+        if (nextIndex === null) return;
+        orig.preventDefault();
+        orig.stopPropagation();
+
+        const currentEl = marker.getElement?.();
+        if (currentEl) currentEl.setAttribute('tabindex', '-1');
+        const nextEntry = aerialMarkers[nextIndex];
+        const nextEl = nextEntry?.marker.getElement?.();
+        if (nextEl) {
+          nextEl.setAttribute('tabindex', '0');
+          nextEl.focus();
+        }
+        nextEntry?.marker.openTooltip?.();
+
+        const map = mapInstanceRef.current;
+        if (map && nextEntry && typeof map.panTo === 'function') {
+          const bounds = map.getBounds?.();
+          if (!bounds?.contains([nextEntry.view.lat, nextEntry.view.lon])) {
+            map.panTo([nextEntry.view.lat, nextEntry.view.lon], {
+              animate: !prefersReducedMotion(),
+            });
+          }
+        }
+      });
+
       marker.addTo(group);
+      syncAerialMarkerA11y(marker, view, idx === 0);
+      aerialMarkers.push({ marker, view });
     }
   }, [showAerialViews, isPrinting, openPlateByFilename]);
 
   const activeBaseLayer = useMemo(
-    () => BASE_LAYERS.find((b) => b.id === baseLayerId) ?? BASE_LAYERS[0],
+    () =>
+      ALL_MAP_LAYERS.find((l) => l.id === baseLayerId) ?? ALL_MAP_LAYERS[ALL_MAP_LAYERS.length - 2],
     [baseLayerId]
   );
   const activeHistoricOverlay = useMemo(
-    () => HISTORIC_OVERLAYS.find((h) => h.id === historicLayerId) ?? HISTORIC_OVERLAYS[0],
+    () => ALL_MAP_LAYERS.find((l) => l.id === historicLayerId) ?? ALL_MAP_LAYERS[0],
     [historicLayerId]
   );
   const activeHistoricBadgeLabel =
     historicLayerId === 'nls-6inch' && tileMode === 'local'
       ? 'OS 6-inch (4 Sheets)'
       : activeHistoricOverlay.shortLabel;
-  const activeBaseBadgeLabel = activeBaseLayer.shortLabel;
+  const activeBaseBadgeLabel =
+    baseLayerId === 'nls-6inch' && tileMode === 'local'
+      ? 'OS 6-inch (4 Sheets)'
+      : activeBaseLayer.shortLabel;
+
+  const handleSwapComparisonLayers = useCallback(() => {
+    setHistoricLayerId(baseLayerId);
+    setBaseLayerId(historicLayerId);
+    setLiveStatus(
+      `Swapped comparison layers: ${activeBaseBadgeLabel} and ${activeHistoricBadgeLabel}.`
+    );
+  }, [baseLayerId, historicLayerId, activeBaseBadgeLabel, activeHistoricBadgeLabel]);
   const activeLayerFilterCount =
     (selectedTrailId ? 1 : 0) +
     activeWmsIds.length +
@@ -1804,10 +1957,10 @@ export default function HistoricMapTab({
         {liveStatus}
       </div>
 
-      {/* Compact Single-Row Desktop / Two-Row Mobile Time Travel Map Header */}
+      {/* Compact Time Travel Map Header + Direct Dual-Layer Comparison Bar + Anchored Popovers */}
       <section
         aria-label="Time Travel Map Controls"
-        className="bg-white rounded-xl border border-[#DFD8CC] px-3 sm:px-4 py-2 shadow-xs relative z-30"
+        className="bg-white rounded-xl border border-[#DFD8CC] px-3 sm:px-4 py-2 shadow-xs relative z-30 space-y-2"
       >
         <div className="flex flex-wrap lg:flex-nowrap items-center justify-between gap-2 lg:gap-3">
           {/* Left: Short Title, Split/Fade Toggle, Inline Opacity Slider or Split Caption */}
@@ -1852,11 +2005,11 @@ export default function HistoricMapTab({
             </div>
 
             {comparisonMode === 'fade' ? (
-              <div className="flex items-center gap-2 min-w-0 flex-1 sm:max-w-[300px]">
+              <div className="flex items-center gap-2 min-w-0 basis-full sm:basis-auto sm:flex-1 sm:max-w-[300px]">
                 <label htmlFor="time-travel-slider" className="sr-only">
                   Time-Travel Opacity ({activeBaseBadgeLabel} to {activeHistoricOverlay.label})
                 </label>
-                <span className="text-[11px] font-semibold text-[#57524C] whitespace-nowrap shrink-0">
+                <span className="text-[11px] font-semibold text-[#57524C] whitespace-nowrap shrink-0 max-w-[92px] truncate">
                   {activeBaseBadgeLabel}
                 </span>
                 <input
@@ -1870,7 +2023,7 @@ export default function HistoricMapTab({
                   aria-valuetext={`${historicOpacity}% ${activeHistoricOverlay.shortLabel}, ${100 - historicOpacity}% ${activeBaseBadgeLabel}`}
                   className="w-full min-w-[72px] min-h-[36px] sm:min-h-[32px] py-1 accent-[#9E3B2E] cursor-pointer"
                 />
-                <span className="text-[11px] font-semibold text-[#57524C] whitespace-nowrap shrink-0">
+                <span className="text-[11px] font-semibold text-[#57524C] whitespace-nowrap shrink-0 max-w-[92px] truncate">
                   {activeHistoricOverlay.era}
                 </span>
                 <span className="text-xs font-bold text-[#9E3B2E] tabular-nums w-8 text-right shrink-0">
@@ -1976,7 +2129,8 @@ export default function HistoricMapTab({
                   id="historic-map-more-menu"
                   role="menu"
                   aria-label="More map actions"
-                  className="popover-reveal absolute right-0 top-full mt-1.5 w-48 rounded-xl bg-white border border-[#DFD8CC] shadow-lg p-1.5 space-y-1 z-50"
+                  onKeyDown={handleMoreMenuKeyDown}
+                  className="popover-reveal absolute left-0 sm:left-auto sm:right-0 top-full mt-1.5 w-48 max-w-[calc(100vw-2rem)] rounded-xl bg-white border border-[#DFD8CC] shadow-lg p-1.5 space-y-1 z-50"
                 >
                   <button
                     type="button"
@@ -2020,371 +2174,444 @@ export default function HistoricMapTab({
             </div>
           </div>
         </div>
-      </section>
 
-      {/* Anchored Floating Layers & Filters Popover (over map canvas without pushing map down) */}
-      {layersPopoverOpen && (
-        <aside
-          ref={layersPopoverRef}
-          id="historic-map-layers-popover"
-          aria-label="Layers and Filters"
-          className="popover-reveal absolute right-0 sm:right-2 lg:right-36 top-[104px] sm:top-[64px] z-40 w-[380px] max-w-[calc(100vw-2rem)] max-h-[76vh] overflow-y-auto bg-white border border-[#DFD8CC] rounded-xl shadow-xl p-4 space-y-3.5"
+        {/* Direct Dual-Layer Comparison Bar (Historic-to-Historic & Historic-to-Modern) */}
+        <div
+          ref={comparisonBarRef}
+          data-testid="map-dual-layer-bar"
+          className="flex flex-wrap sm:flex-nowrap items-center gap-1.5 sm:gap-2 pt-1.5 border-t border-[#EFEAE0]"
         >
-          <div className="flex items-center justify-between border-b border-[#EFEAE0] pb-2">
-            <span className="text-xs font-bold uppercase tracking-wider text-[#2B3A4A]">
-              Layers &amp; Filters
-            </span>
-            <button
-              type="button"
-              onClick={() => {
-                setLayersPopoverOpen(false);
-                layersBtnRef.current?.focus();
-              }}
-              className="inline-flex items-center gap-1 px-2 py-1 min-h-[32px] rounded-lg text-xs font-semibold text-[#57524C] hover:text-[#1E1C1A] hover:bg-[#F7F4EE] cursor-pointer"
+          <div className="flex items-center gap-1.5 min-w-0 flex-1">
+            <label
+              htmlFor="historic-os-select"
+              className="text-[11px] font-semibold text-[#9E3B2E] whitespace-nowrap shrink-0"
             >
-              <span>Close</span>
-              <X className="w-3.5 h-3.5" aria-hidden="true" />
-            </button>
-          </div>
-
-          {/* Section 1: Historic Overlay, Modern Base & Tile Source */}
-          <div className="space-y-2.5">
-            <div className="space-y-1">
-              <label
-                htmlFor="historic-os-select"
-                className="block text-[11px] font-semibold text-[#57524C]"
-              >
-                Historic OS Map Overlay (NLS &amp; Archive)
-              </label>
-              <select
-                id="historic-os-select"
-                value={historicLayerId}
-                onChange={(e) => setHistoricLayerId(e.target.value as HistoricOverlayLayer['id'])}
-                className="w-full px-2.5 py-1.5 min-h-[36px] rounded-lg text-xs font-semibold bg-[#F7F4EE] text-[#1E1C1A] border border-control-border focus:border-[#2B3A4A]"
-              >
+              <span aria-hidden="true">{comparisonMode === 'split' ? 'Left:' : 'Overlay:'}</span>
+              <span className="sr-only">
+                {comparisonMode === 'split'
+                  ? 'Left comparison layer (Historic OS Map Overlay)'
+                  : 'Top overlay layer (Historic OS Map Overlay)'}
+              </span>
+            </label>
+            <select
+              id="historic-os-select"
+              value={historicLayerId}
+              onChange={(e) => setHistoricLayerId(e.target.value as MapComparisonLayerId)}
+              className="w-full min-w-0 px-2 py-1 min-h-[36px] rounded-lg text-xs font-semibold bg-[#F7F4EE] text-[#1E1C1A] border border-control-border focus:border-[#2B3A4A] cursor-pointer truncate"
+            >
+              <optgroup label="Historic Maps">
                 {HISTORIC_OVERLAYS.map((layer) => (
                   <option key={layer.id} value={layer.id}>
                     {layer.label}
                   </option>
                 ))}
-              </select>
+              </optgroup>
+              <optgroup label="Modern Maps">
+                {BASE_LAYERS.map((layer) => (
+                  <option key={layer.id} value={layer.id}>
+                    {layer.label}
+                  </option>
+                ))}
+              </optgroup>
+            </select>
+          </div>
+
+          <button
+            type="button"
+            onClick={handleSwapComparisonLayers}
+            aria-label="Swap comparison map layers"
+            title="Swap left/overlay and right/base map layers"
+            className="inline-flex items-center justify-center gap-1 px-2.5 py-1 min-h-[36px] min-w-[36px] rounded-lg bg-[#FAF8F4] text-[#2B3A4A] border border-control-border hover:bg-[#EFEAE0] text-xs font-semibold whitespace-nowrap cursor-pointer shrink-0"
+          >
+            <ArrowLeftRight className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+            <span className="hidden md:inline">Swap</span>
+          </button>
+
+          <div className="flex items-center gap-1.5 min-w-0 flex-1">
+            <label
+              htmlFor="historic-base-select"
+              className="text-[11px] font-semibold text-[#2B3A4A] whitespace-nowrap shrink-0"
+            >
+              <span aria-hidden="true">{comparisonMode === 'split' ? 'Right:' : 'Base:'}</span>
+              <span className="sr-only">
+                {comparisonMode === 'split' ? 'Right comparison layer' : 'Base map layer'}
+              </span>
+            </label>
+            <select
+              id="historic-base-select"
+              value={baseLayerId}
+              onChange={(e) => setBaseLayerId(e.target.value as MapComparisonLayerId)}
+              className="w-full min-w-0 px-2 py-1 min-h-[36px] rounded-lg text-xs font-semibold bg-[#F7F4EE] text-[#1E1C1A] border border-control-border focus:border-[#2B3A4A] cursor-pointer truncate"
+            >
+              <optgroup label="Historic Maps">
+                {HISTORIC_OVERLAYS.map((layer) => (
+                  <option key={layer.id} value={layer.id}>
+                    {layer.label}
+                  </option>
+                ))}
+              </optgroup>
+              <optgroup label="Modern Maps">
+                {BASE_LAYERS.map((layer) => (
+                  <option key={layer.id} value={layer.id}>
+                    {layer.label}
+                  </option>
+                ))}
+              </optgroup>
+            </select>
+          </div>
+        </div>
+
+        {/* Anchored Floating Layers & Filters Popover (anchored directly below header at any wrapped height) */}
+        {layersPopoverOpen && (
+          <aside
+            ref={layersPopoverRef}
+            id="historic-map-layers-popover"
+            aria-label="Layers and Filters"
+            className="popover-reveal absolute right-0 sm:right-2 lg:right-36 top-full mt-2 z-40 w-[380px] max-w-[calc(100vw-2rem)] max-h-[76vh] overflow-y-auto bg-white border border-[#DFD8CC] rounded-xl shadow-xl p-4 space-y-3.5"
+          >
+            <div className="flex items-center justify-between border-b border-[#EFEAE0] pb-2">
+              <span className="text-xs font-bold uppercase tracking-wider text-[#2B3A4A]">
+                Layers &amp; Filters
+              </span>
+              <button
+                type="button"
+                onClick={() => {
+                  setLayersPopoverOpen(false);
+                  layersBtnRef.current?.focus();
+                }}
+                className="inline-flex items-center gap-1 px-2 py-1 min-h-[32px] rounded-lg text-xs font-semibold text-[#57524C] hover:text-[#1E1C1A] hover:bg-[#F7F4EE] cursor-pointer"
+              >
+                <span>Close</span>
+                <X className="w-3.5 h-3.5" aria-hidden="true" />
+              </button>
             </div>
 
-            <div className="flex items-center justify-between gap-2">
-              <span className="text-[11px] font-semibold text-[#57524C]">Modern Base Layer</span>
+            {/* Section 1: Modern Base Quick Presets & Tile Source */}
+            <div className="space-y-2.5">
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-[11px] font-semibold text-[#57524C]">Modern Base Layer</span>
+                {/* biome-ignore lint/a11y/useSemanticElements: flex button toggle group uses ARIA group instead of fieldset */}
+                <div className="flex gap-1" role="group" aria-label="Modern base layer">
+                  {BASE_LAYERS.map((layer) => {
+                    const active = baseLayerId === layer.id;
+                    return (
+                      <button
+                        key={layer.id}
+                        type="button"
+                        aria-pressed={active}
+                        onClick={() => setBaseLayerId(layer.id)}
+                        className={`px-2.5 py-1 min-h-[32px] rounded-lg text-xs font-semibold border whitespace-nowrap transition-colors cursor-pointer ${
+                          active
+                            ? 'bg-[#2B3A4A] text-white border-[#2B3A4A]'
+                            : 'bg-[#F7F4EE] text-[#57524C] border-control-border hover:bg-[#EFEAE0]'
+                        }`}
+                      >
+                        {layer.shortLabel}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-[11px] font-semibold text-[#57524C]">Map Tile Source</span>
+                {/* biome-ignore lint/a11y/useSemanticElements: flex button toggle group uses ARIA group */}
+                <div className="flex gap-1" role="group" aria-label="Map tile source mode">
+                  <button
+                    type="button"
+                    aria-pressed={tileMode === 'live'}
+                    onClick={() => setTileMode('live')}
+                    className={`px-2.5 py-1 min-h-[32px] rounded-lg text-xs font-semibold border whitespace-nowrap transition-colors cursor-pointer ${
+                      tileMode === 'live'
+                        ? 'bg-[#2B3A4A] text-white border-[#2B3A4A]'
+                        : 'bg-[#F7F4EE] text-[#57524C] border-control-border hover:bg-[#EFEAE0]'
+                    }`}
+                  >
+                    Live Tiles
+                  </button>
+                  <button
+                    type="button"
+                    aria-pressed={tileMode === 'local'}
+                    onClick={() => setTileMode('local')}
+                    className={`px-2.5 py-1 min-h-[32px] rounded-lg text-xs font-semibold border whitespace-nowrap transition-colors cursor-pointer ${
+                      tileMode === 'local'
+                        ? 'bg-[#9E3B2E] text-white border-[#9E3B2E]'
+                        : 'bg-[#F7F4EE] text-[#57524C] border-control-border hover:bg-[#EFEAE0]'
+                    }`}
+                  >
+                    Local Plates
+                  </button>
+                </div>
+              </div>
+
+              {/* 1931–1937 Britain from Above Oblique Aerials Toggle */}
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-[11px] font-semibold text-[#57524C]">Oblique Aerials</span>
+                <button
+                  type="button"
+                  aria-pressed={showAerialViews}
+                  onClick={() => {
+                    setShowAerialViews((prev) => {
+                      const next = !prev;
+                      setLiveStatus(
+                        next
+                          ? `Showing ${HISTORIC_AERIAL_VIEWS.length} 1931–1937 Britain from Above aerial viewpoints on the map.`
+                          : 'Hidden 1931–1937 aerial viewpoints.'
+                      );
+                      return next;
+                    });
+                  }}
+                  className={`inline-flex items-center gap-1.5 px-2.5 py-1 min-h-[32px] rounded-lg text-xs font-semibold border whitespace-nowrap transition-colors cursor-pointer ${
+                    showAerialViews
+                      ? 'bg-[#1F4E5F] text-white border-[#1F4E5F]'
+                      : 'bg-[#F7F4EE] text-[#1E1C1A] border-control-border hover:bg-[#EFEAE0]'
+                  }`}
+                >
+                  <Camera className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                  <span>1931–1937 Aerials ({HISTORIC_AERIAL_VIEWS.length})</span>
+                </button>
+              </div>
+
+              {/* Quick Opacity Presets (Fade Mode) */}
+              {comparisonMode === 'fade' && (
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-[11px] font-semibold text-[#57524C]">Opacity Presets</span>
+                  {/* biome-ignore lint/a11y/useSemanticElements: flex button toggle group uses ARIA group instead of fieldset */}
+                  <div
+                    className="flex items-center gap-1"
+                    role="group"
+                    aria-label="Opacity presets"
+                  >
+                    {[
+                      { label: 'Modern 0%', value: 0 },
+                      { label: 'Split 50%', value: 50 },
+                      { label: 'Historic 100%', value: 100 },
+                    ].map((preset) => (
+                      <button
+                        key={preset.value}
+                        type="button"
+                        onClick={() => setHistoricOpacity(preset.value)}
+                        aria-pressed={historicOpacity === preset.value}
+                        className={`min-h-[36px] sm:min-h-[30px] px-2 py-1 rounded-full text-[11px] font-semibold border whitespace-nowrap cursor-pointer transition-colors ${
+                          historicOpacity === preset.value
+                            ? 'bg-[#9E3B2E] text-white border-[#9E3B2E]'
+                            : 'bg-white text-[#57524C] border-control-border hover:bg-[#EFEAE0]'
+                        }`}
+                      >
+                        {preset.label}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </div>
+
+            {/* Section 2: Walking Trail Routes */}
+            <div className="space-y-1.5 pt-2.5 border-t border-[#EFEAE0]">
+              <span className="block text-[11px] font-semibold text-[#57524C]">
+                Walking Trail Routes
+              </span>
               {/* biome-ignore lint/a11y/useSemanticElements: flex button toggle group uses ARIA group instead of fieldset */}
-              <div className="flex gap-1" role="group" aria-label="Modern base layer">
-                {BASE_LAYERS.map((layer) => {
-                  const active = baseLayerId === layer.id;
+              <div
+                role="group"
+                aria-label="Walking trail routes"
+                className="flex flex-wrap gap-1.5"
+              >
+                <button
+                  type="button"
+                  aria-pressed={selectedTrailId === null}
+                  onClick={() => handleSelectTrailFilter(null)}
+                  className={`inline-flex items-center gap-1 px-2.5 py-1 min-h-[36px] sm:min-h-[32px] rounded-full text-xs font-semibold border whitespace-nowrap transition-colors cursor-pointer ${
+                    selectedTrailId === null
+                      ? 'bg-[#1E1C1A] text-white border-[#1E1C1A]'
+                      : 'bg-[#F7F4EE] text-[#1E1C1A] border-control-border hover:bg-[#EFEAE0]'
+                  }`}
+                >
+                  <span>All Stops ({MAP_LANDMARKS.length})</span>
+                </button>
+                {WALKING_ADVENTURES.map((adventure) => {
+                  const active = selectedTrailId === adventure.id;
+                  const stopCount = ADVENTURE_STOP_COUNTS.get(adventure.id) ?? 0;
                   return (
                     <button
-                      key={layer.id}
+                      key={adventure.id}
                       type="button"
                       aria-pressed={active}
-                      onClick={() => setBaseLayerId(layer.id)}
-                      className={`px-2.5 py-1 min-h-[32px] rounded-lg text-xs font-semibold border whitespace-nowrap transition-colors cursor-pointer ${
+                      onClick={() => handleSelectTrailFilter(active ? null : adventure.id)}
+                      className={`inline-flex items-center gap-1.5 px-2.5 py-1 min-h-[36px] sm:min-h-[32px] rounded-full text-xs font-semibold border whitespace-nowrap transition-colors cursor-pointer ${
                         active
-                          ? 'bg-[#2B3A4A] text-white border-[#2B3A4A]'
-                          : 'bg-[#F7F4EE] text-[#57524C] border-control-border hover:bg-[#EFEAE0]'
+                          ? 'text-white border-transparent'
+                          : 'bg-[#F7F4EE] text-[#1E1C1A] border-control-border hover:bg-[#EFEAE0]'
                       }`}
+                      style={active ? { backgroundColor: adventure.accentColor } : undefined}
                     >
-                      {layer.shortLabel}
+                      <span
+                        className="w-2 h-2 rounded-full shrink-0 border border-white/60"
+                        style={{ backgroundColor: active ? '#FFFFFF' : adventure.accentColor }}
+                        aria-hidden="true"
+                      />
+                      <span>
+                        {adventure.title} ({stopCount})
+                      </span>
                     </button>
                   );
                 })}
               </div>
             </div>
 
-            <div className="flex items-center justify-between gap-2">
-              <span className="text-[11px] font-semibold text-[#57524C]">Map Tile Source</span>
-              {/* biome-ignore lint/a11y/useSemanticElements: flex button toggle group uses ARIA group */}
-              <div className="flex gap-1" role="group" aria-label="Map tile source mode">
+            {/* Section 3: Measure Tools */}
+            <div className="flex items-center justify-between gap-2 pt-2.5 border-t border-[#EFEAE0]">
+              <span className="text-[11px] font-semibold text-[#57524C]">Measure on Map</span>
+              {/* biome-ignore lint/a11y/useSemanticElements: measure mode toggle group uses ARIA group */}
+              <div className="flex gap-1" role="group" aria-label="Map measurement tool">
                 <button
                   type="button"
-                  aria-pressed={tileMode === 'live'}
-                  onClick={() => setTileMode('live')}
-                  className={`px-2.5 py-1 min-h-[32px] rounded-lg text-xs font-semibold border whitespace-nowrap transition-colors cursor-pointer ${
-                    tileMode === 'live'
-                      ? 'bg-[#2B3A4A] text-white border-[#2B3A4A]'
-                      : 'bg-[#F7F4EE] text-[#57524C] border-control-border hover:bg-[#EFEAE0]'
+                  aria-pressed={measureMode === 'distance'}
+                  onClick={() => {
+                    setMeasureMode((prev) => (prev === 'distance' ? 'off' : 'distance'));
+                    setMeasurePoints([]);
+                  }}
+                  className={`inline-flex items-center gap-1 px-2.5 py-1 min-h-[32px] rounded-lg text-xs font-semibold border whitespace-nowrap transition-colors cursor-pointer ${
+                    measureMode === 'distance'
+                      ? 'bg-[#9E3B2E] text-white border-[#9E3B2E]'
+                      : 'bg-[#F7F4EE] text-[#2B3A4A] border-control-border hover:bg-[#EFEAE0]'
                   }`}
                 >
-                  Live Tiles
+                  <Ruler className="w-3.5 h-3.5" aria-hidden="true" />
+                  <span>Distance</span>
                 </button>
                 <button
                   type="button"
-                  aria-pressed={tileMode === 'local'}
-                  onClick={() => setTileMode('local')}
-                  className={`px-2.5 py-1 min-h-[32px] rounded-lg text-xs font-semibold border whitespace-nowrap transition-colors cursor-pointer ${
-                    tileMode === 'local'
+                  aria-pressed={measureMode === 'area'}
+                  onClick={() => {
+                    setMeasureMode((prev) => (prev === 'area' ? 'off' : 'area'));
+                    setMeasurePoints([]);
+                  }}
+                  className={`inline-flex items-center gap-1 px-2.5 py-1 min-h-[32px] rounded-lg text-xs font-semibold border whitespace-nowrap transition-colors cursor-pointer ${
+                    measureMode === 'area'
                       ? 'bg-[#9E3B2E] text-white border-[#9E3B2E]'
-                      : 'bg-[#F7F4EE] text-[#57524C] border-control-border hover:bg-[#EFEAE0]'
+                      : 'bg-[#F7F4EE] text-[#2B3A4A] border-control-border hover:bg-[#EFEAE0]'
                   }`}
                 >
-                  Local Plates
+                  <span>Area</span>
                 </button>
               </div>
             </div>
 
-            {/* 1931–1937 Britain from Above Oblique Aerials Toggle */}
-            <div className="flex items-center justify-between gap-2">
-              <span className="text-[11px] font-semibold text-[#57524C]">Oblique Aerials</span>
-              <button
-                type="button"
-                aria-pressed={showAerialViews}
-                onClick={() => {
-                  setShowAerialViews((prev) => {
-                    const next = !prev;
-                    setLiveStatus(
-                      next
-                        ? `Showing ${HISTORIC_AERIAL_VIEWS.length} 1931–1937 Britain from Above aerial viewpoints on the map.`
-                        : 'Hidden 1931–1937 aerial viewpoints.'
-                    );
-                    return next;
-                  });
-                }}
-                className={`inline-flex items-center gap-1.5 px-2.5 py-1 min-h-[32px] rounded-lg text-xs font-semibold border whitespace-nowrap transition-colors cursor-pointer ${
-                  showAerialViews
-                    ? 'bg-[#1F4E5F] text-white border-[#1F4E5F]'
-                    : 'bg-[#F7F4EE] text-[#1E1C1A] border-control-border hover:bg-[#EFEAE0]'
-                }`}
+            {/* Section 4: Underground Colliery & Geology Layers */}
+            <div className="space-y-2 pt-2.5 border-t border-[#EFEAE0]">
+              <div className="flex items-center gap-1.5 text-[11px] font-semibold text-[#2B3A4A]">
+                <Pickaxe className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>Underground Colliery &amp; Geology Layers</span>
+              </div>
+              {/* biome-ignore lint/a11y/useSemanticElements: flex button toggle group uses ARIA group instead of fieldset */}
+              <div
+                className="flex flex-wrap gap-1.5"
+                role="group"
+                aria-label="Geology and mining overlays"
               >
-                <Camera className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                <span>1931–1937 Aerials ({HISTORIC_AERIAL_VIEWS.length})</span>
-              </button>
-            </div>
-
-            {/* Quick Opacity Presets (Fade Mode) */}
-            {comparisonMode === 'fade' && (
-              <div className="flex items-center justify-between gap-2">
-                <span className="text-[11px] font-semibold text-[#57524C]">Opacity Presets</span>
-                {/* biome-ignore lint/a11y/useSemanticElements: flex button toggle group uses ARIA group instead of fieldset */}
-                <div className="flex items-center gap-1" role="group" aria-label="Opacity presets">
-                  {[
-                    { label: 'Modern 0%', value: 0 },
-                    { label: 'Split 50%', value: 50 },
-                    { label: 'Historic 100%', value: 100 },
-                  ].map((preset) => (
+                {GEOLOGY_WMS_OVERLAYS.map((overlay) => {
+                  const enabled = activeWmsIds.includes(overlay.id);
+                  return (
                     <button
-                      key={preset.value}
+                      key={overlay.id}
                       type="button"
-                      onClick={() => setHistoricOpacity(preset.value)}
-                      aria-pressed={historicOpacity === preset.value}
-                      className={`min-h-[36px] sm:min-h-[30px] px-2 py-1 rounded-full text-[11px] font-semibold border whitespace-nowrap cursor-pointer transition-colors ${
-                        historicOpacity === preset.value
-                          ? 'bg-[#9E3B2E] text-white border-[#9E3B2E]'
-                          : 'bg-white text-[#57524C] border-control-border hover:bg-[#EFEAE0]'
+                      aria-pressed={enabled}
+                      onClick={() => handleToggleWms(overlay.id)}
+                      title={overlay.description}
+                      className={`inline-flex items-center gap-1.5 px-2.5 py-1 min-h-[32px] rounded-full text-xs font-medium border transition-colors cursor-pointer ${
+                        enabled
+                          ? 'bg-[#2B3A4A] text-white border-[#2B3A4A]'
+                          : 'bg-[#F7F4EE] text-[#1E1C1A] border-control-border hover:bg-[#EFEAE0]'
                       }`}
                     >
-                      {preset.label}
+                      <span
+                        className="w-2.5 h-2.5 rounded-full shrink-0 border border-white/60"
+                        style={{ backgroundColor: overlay.legendColor }}
+                        aria-hidden="true"
+                      />
+                      <span>{overlay.shortLabel}</span>
                     </button>
-                  ))}
-                </div>
+                  );
+                })}
+
+                <button
+                  type="button"
+                  aria-pressed={showTerraceOutline}
+                  onClick={() => setShowTerraceOutline((prev) => !prev)}
+                  className={`inline-flex items-center gap-1.5 px-2.5 py-1 min-h-[32px] rounded-full text-xs font-medium border transition-colors cursor-pointer ${
+                    showTerraceOutline
+                      ? 'bg-[#9E3B2E] text-white border-[#9E3B2E]'
+                      : 'bg-[#F7F4EE] text-[#1E1C1A] border-control-border hover:bg-[#EFEAE0]'
+                  }`}
+                >
+                  <Layers className="w-3.5 h-3.5" aria-hidden="true" />
+                  <span>Trent Terrace Footprint (21+20 Bays)</span>
+                </button>
               </div>
-            )}
-          </div>
+              <div className="flex flex-wrap items-center gap-1.5 text-xs pt-0.5">
+                <button
+                  type="button"
+                  onClick={() => openPlateByFilename('coal_mine_entries_2026.png')}
+                  className="inline-flex items-center min-h-[36px] sm:min-h-[32px] px-2 py-1 rounded text-[#9E3B2E] hover:bg-[#9E3B2E]/10 hover:underline font-medium cursor-pointer"
+                >
+                  View 2026 MRA Mine Entries Plate
+                </button>
+                <span aria-hidden="true" className="text-[#57524C]">
+                  ·
+                </span>
+                <button
+                  type="button"
+                  onClick={() => openPlateByFilename('coal_shallow_workings_2026.png')}
+                  className="inline-flex items-center min-h-[36px] sm:min-h-[32px] px-2 py-1 rounded text-[#9E3B2E] hover:bg-[#9E3B2E]/10 hover:underline font-medium cursor-pointer"
+                >
+                  View 2026 Shallow Workings Plate
+                </button>
+              </div>
+            </div>
 
-          {/* Section 2: Walking Trail Routes */}
-          <div className="space-y-1.5 pt-2.5 border-t border-[#EFEAE0]">
-            <span className="block text-[11px] font-semibold text-[#57524C]">
-              Walking Trail Routes
-            </span>
-            {/* biome-ignore lint/a11y/useSemanticElements: flex button toggle group uses ARIA group instead of fieldset */}
-            <div role="group" aria-label="Walking trail routes" className="flex flex-wrap gap-1.5">
-              <button
-                type="button"
-                aria-pressed={selectedTrailId === null}
-                onClick={() => handleSelectTrailFilter(null)}
-                className={`inline-flex items-center gap-1 px-2.5 py-1 min-h-[36px] sm:min-h-[32px] rounded-full text-xs font-semibold border whitespace-nowrap transition-colors cursor-pointer ${
-                  selectedTrailId === null
-                    ? 'bg-[#1E1C1A] text-white border-[#1E1C1A]'
-                    : 'bg-[#F7F4EE] text-[#1E1C1A] border-control-border hover:bg-[#EFEAE0]'
-                }`}
+            {/* Section 5: Map Pin Category Filters */}
+            <div className="space-y-1.5 pt-2.5 border-t border-[#EFEAE0]">
+              <span className="block text-[11px] font-semibold text-[#57524C]">Map Pins</span>
+              {/* biome-ignore lint/a11y/useSemanticElements: flex button toggle group uses ARIA group instead of fieldset */}
+              <div
+                role="group"
+                aria-label="Map pin category filters"
+                className="flex flex-wrap gap-1.5"
               >
-                <span>All Stops ({MAP_LANDMARKS.length})</span>
-              </button>
-              {WALKING_ADVENTURES.map((adventure) => {
-                const active = selectedTrailId === adventure.id;
-                const stopCount = ADVENTURE_STOP_COUNTS.get(adventure.id) ?? 0;
-                return (
-                  <button
-                    key={adventure.id}
-                    type="button"
-                    aria-pressed={active}
-                    onClick={() => handleSelectTrailFilter(active ? null : adventure.id)}
-                    className={`inline-flex items-center gap-1.5 px-2.5 py-1 min-h-[36px] sm:min-h-[32px] rounded-full text-xs font-semibold border whitespace-nowrap transition-colors cursor-pointer ${
-                      active
-                        ? 'text-white border-transparent'
-                        : 'bg-[#F7F4EE] text-[#1E1C1A] border-control-border hover:bg-[#EFEAE0]'
-                    }`}
-                    style={active ? { backgroundColor: adventure.accentColor } : undefined}
-                  >
-                    <span
-                      className="w-2 h-2 rounded-full shrink-0 border border-white/60"
-                      style={{ backgroundColor: active ? '#FFFFFF' : adventure.accentColor }}
-                      aria-hidden="true"
-                    />
-                    <span>
-                      {adventure.title} ({stopCount})
-                    </span>
-                  </button>
-                );
-              })}
+                {PIN_FILTERS.map((filter) => {
+                  const active = pinFilter === filter;
+                  const count = PIN_FILTER_COUNTS[filter];
+                  return (
+                    <button
+                      key={filter}
+                      type="button"
+                      aria-pressed={active}
+                      onClick={() => {
+                        if (selectedTrailId) {
+                          setSelectedTrailId(null);
+                          onSelectTrail?.(null);
+                        }
+                        setPinFilter(filter);
+                        setLiveStatus(
+                          `Showing ${count} ${filter === 'All' ? 'map pins' : `${filter} pins`}.`
+                        );
+                      }}
+                      className={`px-2.5 py-1 min-h-[32px] rounded-full text-xs font-medium border transition-colors cursor-pointer ${
+                        active
+                          ? 'bg-[#9E3B2E] text-white border-[#9E3B2E]'
+                          : 'bg-[#F7F4EE] text-[#57524C] border-control-border hover:bg-[#EFEAE0]'
+                      }`}
+                    >
+                      {filter} ({count})
+                    </button>
+                  );
+                })}
+              </div>
             </div>
-          </div>
-
-          {/* Section 3: Measure Tools */}
-          <div className="flex items-center justify-between gap-2 pt-2.5 border-t border-[#EFEAE0]">
-            <span className="text-[11px] font-semibold text-[#57524C]">Measure on Map</span>
-            {/* biome-ignore lint/a11y/useSemanticElements: measure mode toggle group uses ARIA group */}
-            <div className="flex gap-1" role="group" aria-label="Map measurement tool">
-              <button
-                type="button"
-                aria-pressed={measureMode === 'distance'}
-                onClick={() => {
-                  setMeasureMode((prev) => (prev === 'distance' ? 'off' : 'distance'));
-                  setMeasurePoints([]);
-                }}
-                className={`inline-flex items-center gap-1 px-2.5 py-1 min-h-[32px] rounded-lg text-xs font-semibold border whitespace-nowrap transition-colors cursor-pointer ${
-                  measureMode === 'distance'
-                    ? 'bg-[#9E3B2E] text-white border-[#9E3B2E]'
-                    : 'bg-[#F7F4EE] text-[#2B3A4A] border-control-border hover:bg-[#EFEAE0]'
-                }`}
-              >
-                <Ruler className="w-3.5 h-3.5" aria-hidden="true" />
-                <span>Distance</span>
-              </button>
-              <button
-                type="button"
-                aria-pressed={measureMode === 'area'}
-                onClick={() => {
-                  setMeasureMode((prev) => (prev === 'area' ? 'off' : 'area'));
-                  setMeasurePoints([]);
-                }}
-                className={`inline-flex items-center gap-1 px-2.5 py-1 min-h-[32px] rounded-lg text-xs font-semibold border whitespace-nowrap transition-colors cursor-pointer ${
-                  measureMode === 'area'
-                    ? 'bg-[#9E3B2E] text-white border-[#9E3B2E]'
-                    : 'bg-[#F7F4EE] text-[#2B3A4A] border-control-border hover:bg-[#EFEAE0]'
-                }`}
-              >
-                <span>Area</span>
-              </button>
-            </div>
-          </div>
-
-          {/* Section 4: Underground Colliery & Geology Layers */}
-          <div className="space-y-2 pt-2.5 border-t border-[#EFEAE0]">
-            <div className="flex items-center gap-1.5 text-[11px] font-semibold text-[#2B3A4A]">
-              <Pickaxe className="w-3.5 h-3.5" aria-hidden="true" />
-              <span>Underground Colliery &amp; Geology Layers</span>
-            </div>
-            {/* biome-ignore lint/a11y/useSemanticElements: flex button toggle group uses ARIA group instead of fieldset */}
-            <div
-              className="flex flex-wrap gap-1.5"
-              role="group"
-              aria-label="Geology and mining overlays"
-            >
-              {GEOLOGY_WMS_OVERLAYS.map((overlay) => {
-                const enabled = activeWmsIds.includes(overlay.id);
-                return (
-                  <button
-                    key={overlay.id}
-                    type="button"
-                    aria-pressed={enabled}
-                    onClick={() => handleToggleWms(overlay.id)}
-                    title={overlay.description}
-                    className={`inline-flex items-center gap-1.5 px-2.5 py-1 min-h-[32px] rounded-full text-xs font-medium border transition-colors cursor-pointer ${
-                      enabled
-                        ? 'bg-[#2B3A4A] text-white border-[#2B3A4A]'
-                        : 'bg-[#F7F4EE] text-[#1E1C1A] border-control-border hover:bg-[#EFEAE0]'
-                    }`}
-                  >
-                    <span
-                      className="w-2.5 h-2.5 rounded-full shrink-0 border border-white/60"
-                      style={{ backgroundColor: overlay.legendColor }}
-                      aria-hidden="true"
-                    />
-                    <span>{overlay.shortLabel}</span>
-                  </button>
-                );
-              })}
-
-              <button
-                type="button"
-                aria-pressed={showTerraceOutline}
-                onClick={() => setShowTerraceOutline((prev) => !prev)}
-                className={`inline-flex items-center gap-1.5 px-2.5 py-1 min-h-[32px] rounded-full text-xs font-medium border transition-colors cursor-pointer ${
-                  showTerraceOutline
-                    ? 'bg-[#9E3B2E] text-white border-[#9E3B2E]'
-                    : 'bg-[#F7F4EE] text-[#1E1C1A] border-control-border hover:bg-[#EFEAE0]'
-                }`}
-              >
-                <Layers className="w-3.5 h-3.5" aria-hidden="true" />
-                <span>Trent Terrace Footprint (21+20 Bays)</span>
-              </button>
-            </div>
-            <div className="flex flex-wrap items-center gap-1.5 text-xs pt-0.5">
-              <button
-                type="button"
-                onClick={() => openPlateByFilename('coal_mine_entries_2026.png')}
-                className="inline-flex items-center min-h-[36px] sm:min-h-[32px] px-2 py-1 rounded text-[#9E3B2E] hover:bg-[#9E3B2E]/10 hover:underline font-medium cursor-pointer"
-              >
-                View 2026 MRA Mine Entries Plate
-              </button>
-              <span aria-hidden="true" className="text-[#57524C]">
-                ·
-              </span>
-              <button
-                type="button"
-                onClick={() => openPlateByFilename('coal_shallow_workings_2026.png')}
-                className="inline-flex items-center min-h-[36px] sm:min-h-[32px] px-2 py-1 rounded text-[#9E3B2E] hover:bg-[#9E3B2E]/10 hover:underline font-medium cursor-pointer"
-              >
-                View 2026 Shallow Workings Plate
-              </button>
-            </div>
-          </div>
-
-          {/* Section 5: Map Pin Category Filters */}
-          <div className="space-y-1.5 pt-2.5 border-t border-[#EFEAE0]">
-            <span className="block text-[11px] font-semibold text-[#57524C]">Map Pins</span>
-            {/* biome-ignore lint/a11y/useSemanticElements: flex button toggle group uses ARIA group instead of fieldset */}
-            <div
-              role="group"
-              aria-label="Map pin category filters"
-              className="flex flex-wrap gap-1.5"
-            >
-              {PIN_FILTERS.map((filter) => {
-                const active = pinFilter === filter;
-                const count = PIN_FILTER_COUNTS[filter];
-                return (
-                  <button
-                    key={filter}
-                    type="button"
-                    aria-pressed={active}
-                    onClick={() => {
-                      if (selectedTrailId) {
-                        setSelectedTrailId(null);
-                        onSelectTrail?.(null);
-                      }
-                      setPinFilter(filter);
-                      setLiveStatus(
-                        `Showing ${count} ${filter === 'All' ? 'map pins' : `${filter} pins`}.`
-                      );
-                    }}
-                    className={`px-2.5 py-1 min-h-[32px] rounded-full text-xs font-medium border transition-colors cursor-pointer ${
-                      active
-                        ? 'bg-[#9E3B2E] text-white border-[#9E3B2E]'
-                        : 'bg-[#F7F4EE] text-[#57524C] border-control-border hover:bg-[#EFEAE0]'
-                    }`}
-                  >
-                    {filter} ({count})
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-        </aside>
-      )}
+          </aside>
+        )}
+      </section>
 
       {/* Active Measure Tool Readout Bar */}
       {measureMode !== 'off' && (
@@ -3110,12 +3337,12 @@ export default function HistoricMapTab({
                           </button>
                         )}
                         {(() => {
-                          const comparisonPair = findComparisonForLandmark(selectedLandmark.id);
-                          if (!comparisonPair || !onJumpToCompare) return null;
+                          const comparisonPairId = findComparisonIdForLandmark(selectedLandmark.id);
+                          if (!comparisonPairId || !onJumpToCompare) return null;
                           return (
                             <button
                               type="button"
-                              onClick={() => onJumpToCompare(comparisonPair.id)}
+                              onClick={() => onJumpToCompare(comparisonPairId)}
                               className="inline-flex items-center gap-1.5 px-3 py-2 min-h-[40px] rounded-xl bg-[#1F4E5F] text-white hover:bg-[#163B49] text-xs font-semibold cursor-pointer shadow-xs"
                             >
                               <Columns2 className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />

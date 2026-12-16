@@ -36,6 +36,21 @@ export interface HistoricOverlayLayer {
   maxNativeZoom: number;
 }
 
+export type MapComparisonLayerId = MapBaseLayer['id'] | HistoricOverlayLayer['id'];
+
+export interface MapComparisonLayer {
+  id: MapComparisonLayerId;
+  group: 'historic' | 'modern';
+  label: string;
+  shortLabel: string;
+  era: string;
+  url?: string;
+  tms?: boolean;
+  attribution: string;
+  maxZoom: number;
+  maxNativeZoom?: number;
+}
+
 export interface HistoricAerialView {
   id: string;
   archiveRef: string;
@@ -360,6 +375,35 @@ export const HISTORIC_OVERLAYS: readonly HistoricOverlayLayer[] = [
     maxZoom: 19,
     maxNativeZoom: 18,
   },
+];
+
+export const ALL_MAP_LAYERS: readonly MapComparisonLayer[] = [
+  ...HISTORIC_OVERLAYS.map(
+    (layer): MapComparisonLayer => ({
+      id: layer.id,
+      group: 'historic',
+      label: layer.label,
+      shortLabel: layer.shortLabel,
+      era: layer.era,
+      url: layer.url,
+      tms: layer.tms,
+      attribution: layer.attribution,
+      maxZoom: layer.maxZoom,
+      maxNativeZoom: layer.maxNativeZoom,
+    })
+  ),
+  ...BASE_LAYERS.map(
+    (layer): MapComparisonLayer => ({
+      id: layer.id,
+      group: 'modern',
+      label: layer.label,
+      shortLabel: layer.shortLabel,
+      era: layer.shortLabel,
+      url: layer.url,
+      attribution: layer.attribution,
+      maxZoom: layer.maxZoom,
+    })
+  ),
 ];
 
 export const HISTORIC_AERIAL_VIEWS: readonly HistoricAerialView[] = [

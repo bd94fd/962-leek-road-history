@@ -221,10 +221,14 @@ const GalleryView = memo(function GalleryView({
   };
 
   return (
-    <section className="space-y-5">
-      <div className="bg-white rounded-2xl border border-[#E6DFD3] p-4 sm:p-5 space-y-4 shadow-xs">
-        <div className="flex flex-wrap items-start justify-between gap-3">
-          <div>
+    <section className={isCompareMode ? 'space-y-3 sm:space-y-5' : 'space-y-5'}>
+      <div
+        className={`bg-white rounded-2xl border border-[#E6DFD3] shadow-xs ${
+          isCompareMode ? 'p-2.5 sm:p-5 space-y-2 sm:space-y-4' : 'p-4 sm:p-5 space-y-4'
+        }`}
+      >
+        <div className="flex flex-wrap items-start justify-between gap-2 sm:gap-3">
+          <div className={isCompareMode ? 'hidden sm:block' : ''}>
             <h2 className="text-2xl font-bold text-[#1E1C1A]">
               Verified Archive Gallery ({GALLERY_ITEMS.length} Images)
             </h2>

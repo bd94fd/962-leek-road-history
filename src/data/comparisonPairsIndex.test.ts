@@ -1,0 +1,94 @@
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { pathToFileURL } from 'node:url';
+import { describe, expect, it } from 'vitest';
+import { COMPARISON_PAIRS, findComparisonForLandmark } from './comparisonPairs';
+import {
+  COMPARISON_PAIR_ID_BY_LANDMARK,
+  findComparisonIdForLandmark,
+} from './comparisonPairsIndex';
+
+describe('comparisonPairsIndex', () => {
+  it('stays in 1:1 parity with COMPARISON_PAIRS and preserves first-match semantics', () => {
+    const uniqueLandmarkIds = Array.from(
+      new Set(
+        COMPARISON_PAIRS.map((pair) => pair.landmarkId).filter((id): id is string => Boolean(id))
+      )
+    );
+
+    expect(Object.keys(COMPARISON_PAIR_ID_BY_LANDMARK).sort()).toEqual(
+      [...uniqueLandmarkIds].sort()
+    );
+
+    for (const pair of COMPARISON_PAIRS) {
+      if (!pair.landmarkId) continue;
+      const expectedId = findComparisonForLandmark(pair.landmarkId)?.id;
+      expect(findComparisonIdForLandmark(pair.landmarkId)).toBe(expectedId);
+    }
+
+    // Explicit first-match checks for duplicate landmarkIds
+    expect(findComparisonIdForLandmark('962-leek-road')).toBe('trent-terrace-facade');
+    expect(findComparisonIdForLandmark('leek-road-a5009-abbey-hulton')).toBe('abbey-lane-a5009');
+    expect(findComparisonIdForLandmark('unknown-landmark')).toBeUndefined();
+    expect(findComparisonIdForLandmark('toString')).toBeUndefined();
+  });
+
+  it('has zero runtime imports from comparisonPairs.ts and ExploreTab uses comparisonPairsIndex', () => {
+    const indexSrc = fs.readFileSync(
+      path.resolve(import.meta.dirname, 'comparisonPairsIndex.ts'),
+      'utf8'
+    );
+    expect(indexSrc).not.toMatch(/^\s*import\s/m);
+    expect(indexSrc).not.toMatch(/from\s+['"][^'"]*comparisonPairs['"]/);
+
+    const exploreSrc = fs.readFileSync(
+      path.resolve(import.meta.dirname, '../components/ExploreTab.tsx'),
+      'utf8'
+    );
+    expect(exploreSrc).toContain("from '../data/comparisonPairsIndex'");
+    expect(exploreSrc).not.toContain("from '../data/comparisonPairs'");
+  });
+
+  it('check-dist.mjs flags full COMPARISON_PAIRS payload in eager entry chunk', async () => {
+    const scriptUrl = pathToFileURL(
+      path.resolve(import.meta.dirname, '../../scripts/check-dist.mjs')
+    ).href;
+    const { verifyDistDirectory } = (await import(scriptUrl)) as {
+      verifyDistDirectory: (opts: { distDir: string; publicHeadersPath: string | null }) => {
+        errors: string[];
+      };
+    };
+
+    const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'check-dist-test-'));
+    try {
+      fs.mkdirSync(path.join(tmpDir, 'assets'), { recursive: true });
+      fs.mkdirSync(path.join(tmpDir, 'images', 'optimized'), { recursive: true });
+      fs.writeFileSync(path.join(tmpDir, '_headers'), '/*\n  X-Content-Type-Options: nosniff\n');
+      fs.writeFileSync(path.join(tmpDir, 'images', 'optimized', 'sample.webp'), 'ok');
+      fs.writeFileSync(
+        path.join(tmpDir, 'index.html'),
+        '<!doctype html><script type="module" src="/assets/index-test.js"></script>'
+      );
+
+      // Clean eager chunk passes
+      fs.writeFileSync(
+        path.join(tmpDir, 'assets', 'index-test.js'),
+        'export const idx = {"962-leek-road":"trent-terrace-facade"};'
+      );
+      expect(verifyDistDirectory({ distDir: tmpDir, publicHeadersPath: null }).errors).toHaveLength(
+        0
+      );
+
+      // Leaked full COMPARISON_PAIRS payload fails
+      fs.writeFileSync(
+        path.join(tmpDir, 'assets', 'index-test.js'),
+        'export const notes = "Bert Bentley’s October 1964 documentary view along the east-side frontage";'
+      );
+      const leaked = verifyDistDirectory({ distDir: tmpDir, publicHeadersPath: null });
+      expect(leaked.errors.some((e) => e.includes('COMPARISON_PAIRS'))).toBe(true);
+    } finally {
+      fs.rmSync(tmpDir, { recursive: true, force: true });
+    }
+  });
+});

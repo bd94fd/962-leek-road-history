@@ -16,6 +16,11 @@ const DEFAULT_DIST_DIR = path.join(ROOT, 'dist');
 const DEFAULT_PUBLIC_HEADERS_PATH = path.join(ROOT, 'public', '_headers');
 const RAW_IMAGE_EXTENSIONS = new Set(['.png', '.jpg', '.jpeg']);
 const OPTIMIZED_EXTENSIONS = new Set(['.webp', '.avif']);
+const FORBIDDEN_EAGER_COMPARISON_MARKERS = [
+  'Bert Bentley’s October 1964 documentary view along the east-side frontage',
+  'Bucknall & Leek Road Cartography (1883 vs 2026)',
+  'trent-terrace-facade',
+];
 
 export function verifyDistDirectory({
   distDir = DEFAULT_DIST_DIR,
@@ -34,6 +39,30 @@ export function verifyDistDirectory({
     errors.push(`Missing required production entrypoint: ${indexHtmlPath}`);
   } else if (fs.statSync(indexHtmlPath).size === 0) {
     errors.push(`Empty production entrypoint (0 bytes): ${indexHtmlPath}`);
+  } else {
+    const indexHtml = fs.readFileSync(indexHtmlPath, 'utf8');
+    const entryMatch = indexHtml.match(
+      /<script[^>]+type=["']module["'][^>]+src=["']([^"']+\.js)["'][^>]*>/i
+    );
+    if (entryMatch) {
+      const entryRelPath = entryMatch[1].replace(/^\/+/, '');
+      const entryFilePath = path.join(distDir, entryRelPath);
+      if (fs.existsSync(entryFilePath) && fs.statSync(entryFilePath).isFile()) {
+        const entryContent = fs.readFileSync(entryFilePath, 'utf8');
+        const leakedMarkers = FORBIDDEN_EAGER_COMPARISON_MARKERS.filter((marker) =>
+          entryContent.includes(marker)
+        );
+        // `trent-terrace-facade` alone is allowed in the lightweight index; fail if full COMPARISON_PAIRS payload strings leak
+        if (
+          entryContent.includes(FORBIDDEN_EAGER_COMPARISON_MARKERS[0]) ||
+          entryContent.includes(FORBIDDEN_EAGER_COMPARISON_MARKERS[1])
+        ) {
+          errors.push(
+            `Eager entry chunk ${entryRelPath} contains full COMPARISON_PAIRS payload (${leakedMarkers.join(', ')}); import from src/data/comparisonPairsIndex.ts instead.`
+          );
+        }
+      }
+    }
   }
 
   const distHeadersPath = path.join(distDir, '_headers');
