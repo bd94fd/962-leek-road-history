@@ -1043,4 +1043,68 @@ describe('HistoricMapTab component', () => {
       });
     }
   });
+
+  it('provides a focusable skip link before the map canvas and enforces >=32px/36px touch targets on compact map controls', async () => {
+    const user = userEvent.setup();
+    render(
+      <HistoricMapTab
+        onSelectImage={vi.fn()}
+        focusedItemId={MAP_LANDMARKS[0].id}
+        focusRequestNonce={1}
+        onReturnToSearch={vi.fn()}
+        onClearFocus={vi.fn()}
+      />
+    );
+
+    // Skip link appears before the map canvas in DOM order and moves focus to landmark details
+    const skipLink = screen.getByRole('link', { name: 'Skip to landmark details' });
+    expect(skipLink.className).toContain('sr-only');
+    expect(skipLink.className).toContain('focus:not-sr-only');
+    expect(skipLink.getAttribute('href')).toBe('#historic-map-landmark-details');
+
+    const mapCanvas = screen.getByTestId('historic-map-canvas');
+    expect(skipLink.compareDocumentPosition(mapCanvas) & Node.DOCUMENT_POSITION_FOLLOWING).toBe(
+      Node.DOCUMENT_POSITION_FOLLOWING
+    );
+
+    await user.click(skipLink);
+    const inspector = screen.getByRole('complementary', {
+      name: 'Selected map landmark details',
+    });
+    expect(inspector.contains(document.activeElement)).toBe(true);
+
+    // Focused-landmark banner controls
+    const returnBtn = within(inspector).getByRole('button', { name: 'Return to search' });
+    const dismissFocusBtn = within(inspector).getByRole('button', { name: 'Dismiss' });
+    expect(returnBtn.className).toContain('min-h-[36px]');
+    expect(dismissFocusBtn.className).toContain('min-h-[36px]');
+
+    // Opacity preset buttons and #time-travel-slider
+    const opacityGroup = screen.getByRole('group', { name: 'Opacity presets' });
+    for (const presetBtn of within(opacityGroup).getAllByRole('button')) {
+      expect(presetBtn.className).toContain('min-h-[36px]');
+    }
+    const timeSlider = document.getElementById('time-travel-slider');
+    expect(timeSlider?.className).toContain('min-h-[36px]');
+
+    // 2026 MRA plate buttons
+    const mineEntriesBtn = screen.getByRole('button', {
+      name: 'View 2026 MRA Mine Entries Plate',
+    });
+    const shallowWorkingsBtn = screen.getByRole('button', {
+      name: 'View 2026 Shallow Workings Plate',
+    });
+    expect(mineEntriesBtn.className).toContain('min-h-[36px]');
+    expect(shallowWorkingsBtn.className).toContain('min-h-[36px]');
+
+    // Tile-error banner buttons
+    act(() => {
+      tileLayerInstances[0]?.handlers.tileerror?.[0]?.();
+    });
+    const useLocalBtn = await screen.findByRole('button', { name: 'Use Local Plates' });
+    expect(useLocalBtn.className).toContain('min-h-[36px]');
+    const tileBanner = useLocalBtn.closest('[role="status"]') as HTMLElement;
+    const dismissTileBtn = within(tileBanner).getByRole('button', { name: 'Dismiss' });
+    expect(dismissTileBtn.className).toContain('min-h-[36px]');
+  });
 });

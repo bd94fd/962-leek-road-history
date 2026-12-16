@@ -1746,7 +1746,7 @@ export default function HistoricMapTab({
                     type="button"
                     onClick={() => setHistoricOpacity(preset.value)}
                     aria-pressed={historicOpacity === preset.value}
-                    className={`min-h-[24px] px-2.5 py-1.5 rounded-full text-[11px] font-semibold border whitespace-nowrap cursor-pointer transition-colors ${
+                    className={`min-h-[36px] sm:min-h-[32px] px-3 sm:px-2.5 py-1.5 rounded-full text-[11px] font-semibold border whitespace-nowrap cursor-pointer transition-colors ${
                       historicOpacity === preset.value
                         ? 'bg-[#9B3D26] text-white border-[#9B3D26]'
                         : 'bg-white text-[#57524C] border-control-border hover:bg-[#EFEAE0]'
@@ -1771,7 +1771,7 @@ export default function HistoricMapTab({
                 value={historicOpacity}
                 onChange={(e) => setHistoricOpacity(Number(e.target.value))}
                 aria-valuetext={`${historicOpacity}% historic map overlay`}
-                className="w-full min-h-[24px] py-1 accent-[#9B3D26] cursor-pointer"
+                className="w-full min-h-[36px] sm:min-h-[32px] py-1.5 accent-[#9B3D26] cursor-pointer"
               />
               <span className="text-[11px] font-semibold text-[#9B3D26] shrink-0">1888</span>
             </div>
@@ -2023,7 +2023,7 @@ export default function HistoricMapTab({
                 type="button"
                 disabled={measurePoints.length === 0}
                 onClick={() => setMeasurePoints((prev) => prev.slice(0, -1))}
-                className="inline-flex items-center gap-1 px-2 py-1 min-h-[26px] rounded bg-white border border-control-border text-[#2B3A4A] hover:bg-[#EFEAE0] disabled:opacity-45 cursor-pointer"
+                className="inline-flex items-center gap-1 px-2.5 py-1.5 min-h-[36px] sm:min-h-[32px] rounded bg-white border border-control-border text-[#2B3A4A] hover:bg-[#EFEAE0] disabled:opacity-45 cursor-pointer"
               >
                 <Undo2 className="w-3 h-3" aria-hidden="true" />
                 <span>Undo</span>
@@ -2032,7 +2032,7 @@ export default function HistoricMapTab({
                 type="button"
                 disabled={measurePoints.length === 0}
                 onClick={() => setMeasurePoints([])}
-                className="px-2 py-1 min-h-[26px] rounded bg-white border border-control-border text-[#2B3A4A] hover:bg-[#EFEAE0] disabled:opacity-45 cursor-pointer"
+                className="inline-flex items-center px-2.5 py-1.5 min-h-[36px] sm:min-h-[32px] rounded bg-white border border-control-border text-[#2B3A4A] hover:bg-[#EFEAE0] disabled:opacity-45 cursor-pointer"
               >
                 Clear
               </button>
@@ -2052,7 +2052,7 @@ export default function HistoricMapTab({
                       }
                     });
                   }}
-                  className="inline-flex items-center gap-1 px-2 py-1 min-h-[26px] rounded bg-[#2B3A4A] text-white hover:bg-[#1F2C38] cursor-pointer"
+                  className="inline-flex items-center gap-1 px-2.5 py-1.5 min-h-[36px] sm:min-h-[32px] rounded bg-[#2B3A4A] text-white hover:bg-[#1F2C38] cursor-pointer"
                 >
                   {copiedMeasure ? <Check className="w-3 h-3" /> : <Copy className="w-3 h-3" />}
                   <span>{copiedMeasure ? 'Copied' : 'Copy'}</span>
@@ -2064,7 +2064,7 @@ export default function HistoricMapTab({
                   setMeasureMode('off');
                   setMeasurePoints([]);
                 }}
-                className="px-2 py-1 min-h-[26px] rounded bg-[#9E3B2E] text-white font-semibold cursor-pointer"
+                className="inline-flex items-center px-2.5 py-1.5 min-h-[36px] sm:min-h-[32px] rounded bg-[#9E3B2E] text-white font-semibold cursor-pointer"
               >
                 Done
               </button>
@@ -2094,12 +2094,12 @@ export default function HistoricMapTab({
                 </p>
               </div>
             </div>
-            <div className="flex items-center gap-2 shrink-0">
+            <div className="flex flex-wrap items-center gap-2 shrink-0">
               {tileMode === 'live' && (
                 <button
                   type="button"
                   onClick={() => setTileMode('local')}
-                  className="px-2 py-1 rounded bg-[#9E3B2E] text-white text-xs font-semibold cursor-pointer"
+                  className="inline-flex items-center justify-center min-h-[36px] sm:min-h-[32px] px-3 py-1.5 rounded bg-[#9E3B2E] text-white text-xs font-semibold hover:bg-[#7F2E24] cursor-pointer"
                 >
                   Use Local Plates
                 </button>
@@ -2107,7 +2107,7 @@ export default function HistoricMapTab({
               <button
                 type="button"
                 onClick={() => setTileErrors({})}
-                className="text-xs font-semibold underline shrink-0 cursor-pointer"
+                className="inline-flex items-center justify-center min-h-[36px] sm:min-h-[32px] px-2.5 py-1.5 rounded text-xs font-semibold underline shrink-0 hover:bg-[#5C3A14]/10 cursor-pointer"
               >
                 Dismiss
               </button>
@@ -2128,6 +2128,23 @@ export default function HistoricMapTab({
           aria-label="Interactive corridor map"
           className="lg:col-span-8 bg-white rounded-xl border border-surface-divider overflow-hidden shadow-xs flex flex-col lg:h-[646px]"
         >
+          {/* biome-ignore lint/a11y/useValidAnchor: in-page landmark link prevents hash overwrite while preserving semantic anchor navigation */}
+          <a
+            href="#historic-map-landmark-details"
+            onClick={(event) => {
+              event.preventDefault();
+              inspectorRef.current?.scrollIntoView?.({
+                behavior: prefersReducedMotion() ? 'auto' : 'smooth',
+                block: 'nearest',
+              });
+              (inspectorHeadingRef.current ?? inspectorRef.current)?.focus({
+                preventScroll: true,
+              });
+            }}
+            className="print-hidden sr-only focus:not-sr-only focus:inline-flex focus:items-center focus:justify-center focus:self-start focus:m-2 focus:px-3 focus:py-2 focus:min-h-[36px] focus:rounded-lg focus:bg-[#2B3A4A] focus:text-white focus:text-xs focus:font-semibold focus:outline-2 focus:outline-offset-2 focus:outline-[#9E3B2E]"
+          >
+            Skip to landmark details
+          </a>
           <div
             ref={mapWrapperRef}
             className="relative isolate z-0 w-full h-[340px] sm:h-[480px] lg:h-auto lg:flex-1 lg:min-h-0 bg-[#EFEAE0]"
@@ -2247,7 +2264,7 @@ export default function HistoricMapTab({
                     });
                   }}
                   aria-label="Copy OSGB36 grid reference and coordinates"
-                  className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded bg-[#F7F4EE] hover:bg-[#EFEAE0] text-[#2B3A4A] cursor-pointer"
+                  className="inline-flex items-center gap-0.5 min-h-[32px] sm:min-h-[28px] px-2 sm:px-1.5 py-0.5 rounded bg-[#F7F4EE] hover:bg-[#EFEAE0] text-[#2B3A4A] cursor-pointer"
                 >
                   {copiedCoords ? (
                     <Check className="w-3 h-3 text-[#2B593F]" aria-hidden="true" />
@@ -2267,11 +2284,13 @@ export default function HistoricMapTab({
 
         {/* Height-Matched Right Rail: Docked Guided Era Tour or Selected-Landmark Inspector */}
         <aside
+          id="historic-map-landmark-details"
           ref={inspectorRef}
+          tabIndex={-1}
           aria-label={
             tourActive && railMode === 'tour' ? 'Guided Era Tour' : 'Selected map landmark details'
           }
-          className="scroll-target-record lg:col-span-4 bg-white rounded-xl border border-surface-divider overflow-hidden shadow-xs flex flex-col lg:h-[646px] lg:max-h-[646px] print:h-auto print:max-h-none print:overflow-visible"
+          className="scroll-target-record lg:col-span-4 bg-white rounded-xl border border-surface-divider overflow-hidden shadow-xs flex flex-col lg:h-[646px] lg:max-h-[646px] print:h-auto print:max-h-none print:overflow-visible focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2B3A4A]"
         >
           {/* Compact Rail Mode Switcher when Guided Era Tour is Active */}
           {tourActive && (
@@ -2478,12 +2497,12 @@ export default function HistoricMapTab({
                     <span>
                       Focused landmark: <strong>{selectedLandmark.shortTitle}</strong>
                     </span>
-                    <div className="flex items-center gap-2.5 shrink-0">
+                    <div className="flex flex-wrap items-center gap-2 shrink-0">
                       {onReturnToSearch && (
                         <button
                           type="button"
                           onClick={onReturnToSearch}
-                          className="text-xs font-semibold text-[#2B3A4A] hover:underline cursor-pointer"
+                          className="inline-flex items-center min-h-[36px] sm:min-h-[32px] px-2.5 py-1 rounded text-xs font-semibold text-[#2B3A4A] hover:bg-[#2B3A4A]/10 hover:underline cursor-pointer"
                         >
                           Return to search
                         </button>
@@ -2492,7 +2511,7 @@ export default function HistoricMapTab({
                         <button
                           type="button"
                           onClick={onClearFocus}
-                          className="text-xs font-semibold text-[#9B3D26] hover:underline cursor-pointer"
+                          className="inline-flex items-center min-h-[36px] sm:min-h-[32px] px-2.5 py-1 rounded text-xs font-semibold text-[#9B3D26] hover:bg-[#9B3D26]/10 hover:underline cursor-pointer"
                         >
                           Dismiss
                         </button>
@@ -2556,7 +2575,7 @@ export default function HistoricMapTab({
                       onClick={() => void handleCopyMapLink(selectedLandmark.id)}
                       aria-label={`Copy shareable link to ${selectedLandmark.title}`}
                       title="Copy link to landmark"
-                      className={`shrink-0 inline-flex items-center gap-1 px-2 py-1 min-h-[28px] rounded-md border text-[11px] font-mono-ref cursor-pointer transition-colors ${
+                      className={`shrink-0 inline-flex items-center gap-1 px-2.5 py-1 min-h-[36px] sm:min-h-[32px] rounded-md border text-[11px] font-mono-ref cursor-pointer transition-colors ${
                         copiedInspectorLink
                           ? 'bg-[#2B593F] text-white border-[#2B593F]'
                           : 'bg-[#F8F5EE] text-[#2B3A4A] border-[#D4C9B8] hover:bg-white'
@@ -2848,7 +2867,7 @@ export default function HistoricMapTab({
               <button
                 type="button"
                 onClick={() => openPlateByFilename('coal_mine_entries_2026.png')}
-                className="inline-flex items-center min-h-[24px] px-1.5 py-0.5 rounded text-[#9E3B2E] hover:underline font-medium cursor-pointer"
+                className="inline-flex items-center min-h-[36px] sm:min-h-[32px] px-2.5 py-1.5 sm:px-2 sm:py-1 rounded text-[#9E3B2E] hover:bg-[#9E3B2E]/10 hover:underline font-medium cursor-pointer"
               >
                 View 2026 MRA Mine Entries Plate
               </button>
@@ -2858,7 +2877,7 @@ export default function HistoricMapTab({
               <button
                 type="button"
                 onClick={() => openPlateByFilename('coal_shallow_workings_2026.png')}
-                className="inline-flex items-center min-h-[24px] px-1.5 py-0.5 rounded text-[#9E3B2E] hover:underline font-medium cursor-pointer"
+                className="inline-flex items-center min-h-[36px] sm:min-h-[32px] px-2.5 py-1.5 sm:px-2 sm:py-1 rounded text-[#9E3B2E] hover:bg-[#9E3B2E]/10 hover:underline font-medium cursor-pointer"
               >
                 View 2026 Shallow Workings Plate
               </button>

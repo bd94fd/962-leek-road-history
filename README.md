@@ -45,7 +45,7 @@ npm run verify
 - `npm run check:links:live` — Live HTTP probe of non-allowlisted external URLs (skips bot-blocked domains in `scripts/link-allowlist.json`).
 - `npm run check:archive` — Validate source IDs, forbidden domains, 41-bay terrace geometry, EPC/HMLR invariants, dossier-to-app video parity, and `README.md` / `DESIGN.md` / `AGENTS.md` metadata parity.
 - `npm run check:dist` — Verify production `dist/` output (`dist/index.html`, `dist/_headers`, non-empty `dist/images/optimized/`, and zero leaked raw `.png`/`.jpg`/`.jpeg` files in `dist/images/`).
-- `npm run optimize:images` — Generate responsive WebP and AVIF derivatives (679 files: 368 WebP + 311 AVIF) in `public/images/optimized/` and update `src/data/imageVariants.json`, `src/data/heroVariant.json`, `src/data/heroManifest.json`, and `src/data/exploreMedia.json`.
+- `npm run optimize:images` — Generate responsive WebP and AVIF derivatives (676 files: 367 WebP + 309 AVIF) in `public/images/optimized/` and update `src/data/imageVariants.json`, `src/data/heroVariant.json`, `src/data/heroManifest.json`, and `src/data/exploreMedia.json`.
 - `npm run sync:commons` — Download and normalize Wikimedia Commons assets from `src/data/commonsSources.json` into `public/images/`, update `src/data/imageManifest.json` with UK dates and canonical licences, and sync dossier captions.
 - `npm run sync:dossier` — Synchronise local image alt captions in `docs/962_leek_road_dossier.md` in place from `src/data/imageManifest.json`.
 - `npm test` (`npm run test`) — Run the Vitest UI & data test suite.

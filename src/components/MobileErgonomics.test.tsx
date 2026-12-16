@@ -178,4 +178,26 @@ describe('Visual presentation & mobile ergonomics refinements', () => {
     expect(screen.getByTestId('south-strip-fade-left')).toBeTruthy();
     expect(screen.getByTestId('south-strip-fade-right')).toBeTruthy();
   });
+
+  it('keeps CitationList Copy and Note buttons grouped together with 36px mobile / 28px desktop tap targets', () => {
+    render(<OverviewTab onSelectImage={vi.fn()} />);
+
+    const noteButtons = screen.getAllByRole('button', { name: /Show verification note for/i });
+    expect(noteButtons.length).toBeGreaterThan(0);
+
+    for (const noteBtn of noteButtons) {
+      expect(noteBtn.className).toContain('min-h-[36px]');
+      expect(noteBtn.className).toContain('sm:min-h-[28px]');
+      const actionGroup = noteBtn.parentElement;
+      expect(actionGroup).toBeTruthy();
+      expect(actionGroup?.className).toContain('inline-flex');
+      expect(actionGroup?.className).toContain('items-center');
+      expect(actionGroup?.className).toContain('gap-1');
+      expect(actionGroup?.className).toContain('shrink-0');
+      const copyBtn = actionGroup?.querySelector('button[title="Copy formatted citation"]');
+      expect(copyBtn).toBeTruthy();
+      expect(copyBtn?.className).toContain('min-h-[36px]');
+      expect(copyBtn?.className).toContain('sm:min-h-[28px]');
+    }
+  });
 });
