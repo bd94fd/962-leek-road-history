@@ -519,6 +519,7 @@ export async function syncCommonsAssets(options = {}) {
         category: item.category,
         source: item.source,
         archiveRef: item.archiveRef,
+        ...(item.sourceId ? { sourceId: item.sourceId } : {}),
         date,
         creator,
         license: apiLicense,
@@ -550,7 +551,12 @@ export async function syncCommonsAssets(options = {}) {
   for (const manifestEntry of downloadedItems) {
     const existingIdx = manifestIndexByFile.get(manifestEntry.file);
     if (existingIdx !== undefined) {
-      manifest[existingIdx] = manifestEntry;
+      const existing = manifest[existingIdx];
+      const preservedSourceId = manifestEntry.sourceId ?? existing?.sourceId;
+      manifest[existingIdx] = {
+        ...manifestEntry,
+        ...(preservedSourceId ? { sourceId: preservedSourceId } : {}),
+      };
     } else {
       manifestIndexByFile.set(manifestEntry.file, manifest.length);
       manifest.push(manifestEntry);

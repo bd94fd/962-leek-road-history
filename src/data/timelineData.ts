@@ -35,6 +35,21 @@ export const TIMELINE: TimelineEvent[] = [
     sourceIds: ['lay_subsidy_1327', 'hearth_tax_1666', 'pasttrack_21120'],
   },
   {
+    id: '1556-bucknall-water-mills',
+    year: '1556–1964',
+    era: 'Victorian',
+    title: 'Bucknall Water-Mills & George Edwards’ Flint Mill',
+    detail:
+      'Water-milling in Bucknall is documented from Tudor Chancery proceedings (TNA C 1/1402/86-89, 1556–1558, Bucknall v Bucknall over a water-mill drowning a coalmine) and a 1608 licence to alienate a water mill and lands across Abbey Hulton, Bucknall, and Milton (Staffs RO D1798/H.M.ASTON/18/14). By 1846 Ridgway/Kinnersley deeds (D3272/1/9/12/1-40) record the Bucknall watermill used for grinding flint, its dam, and Wheatley close, followed by 1854–1862 Bucknall Mill flint-mill leases among Ridgway, Taylor & Pearl, Rigby & Co, and Meakin detailing Pool Bank, Mill Pool, and labourer cottages (D3272/1/15/2/3-5). Later 19th–20th century business records of Geoffrey Edwards & Son, flint grinders (Stoke-on-Trent City Archives SD 1395), link directly to George Edwards’ Flint Mill on the River Trent mill race near Finney Gardens, photographed c.1964 before road realignment.',
+    sourceIds: [
+      'tna_c1_1402_86_89',
+      'sro_d1798_aston_18_14',
+      'sro_d3272_1_9_12',
+      'sro_d3272_1_15_2_3_5',
+      'sca_sd1395_edwards',
+    ],
+  },
+  {
     id: '1719-bucknall-school',
     year: '1719 / 1868',
     era: 'Victorian',
@@ -55,15 +70,6 @@ export const TIMELINE: TimelineEvent[] = [
     ],
   },
   {
-    id: '1798-bucknall-land-tax',
-    year: '1798',
-    era: 'Victorian',
-    title: 'Bucknall Land Tax Assessment',
-    detail:
-      'Bucknall parish landholdings recorded in the 1798 Land Tax Redemption Office quotas and assessments (TNA IR 23/79/16) and the continuous 1781–1831 Staffordshire Quarter Sessions Land Tax series (Staffs RO Q/RPL/5/22).',
-    sourceIds: ['tna_ir23_1798', 'sro_qrpl_5_22'],
-  },
-  {
     id: '1777-caldon-canal-corridor',
     year: '1777–1964',
     era: 'Victorian',
@@ -71,6 +77,15 @@ export const TIMELINE: TimelineEvent[] = [
     detail:
       'Running parallel to Leek Road immediately west of Trent Terrace through Northwood and Birches Head, the Caldon Canal branch of the Trent & Mersey Canal is documented in an early 19th-century canal plan (Staffs RO D3191/1/2) and in The National Archives 1963–1964 closure and preservation file (TNA COU 1/231). Historic infrastructure including Cromer Road Bridge, an old towpath milemarker, and the Birches Head winding hole survives within 450 m of 962 Leek Road.',
     sourceIds: ['sro_d3191_1_2', 'tna_cou1_231', 'vch_staffs_vol8'],
+  },
+  {
+    id: '1798-bucknall-land-tax',
+    year: '1798',
+    era: 'Victorian',
+    title: 'Bucknall Land Tax Assessment',
+    detail:
+      'Bucknall parish landholdings recorded in the 1798 Land Tax Redemption Office quotas and assessments (TNA IR 23/79/16) and the continuous 1781–1831 Staffordshire Quarter Sessions Land Tax series (Staffs RO Q/RPL/5/22).',
+    sourceIds: ['tna_ir23_1798', 'sro_qrpl_5_22'],
   },
   {
     id: '1840-leek-road-turnpike-act',
@@ -89,21 +104,6 @@ export const TIMELINE: TimelineEvent[] = [
     detail:
       'Tithe apportionment (29 May 1845) and map (1846) for Bucknall, Bagnall & Eaves (B/A/15/420) and Hanley & Shelton (B/A/15/515). Lists "Sandy Finney" and "Big Finney" (plots 227–251) owned by Richard Mountford Baddeley, with John Leese occupying plots 250–251, and John Timmis occupying 24 plots in Bucknall.',
     sourceIds: ['tna_tithe_1845'],
-  },
-  {
-    id: '1556-bucknall-water-mills',
-    year: '1556–1964',
-    era: 'Victorian',
-    title: 'Bucknall Water-Mills & George Edwards’ Flint Mill',
-    detail:
-      'Water-milling in Bucknall is documented from Tudor Chancery proceedings (TNA C 1/1402/86-89, 1556–1558, Bucknall v Bucknall over a water-mill drowning a coalmine) and a 1608 licence to alienate a water mill and lands across Abbey Hulton, Bucknall, and Milton (Staffs RO D1798/H.M.ASTON/18/14). By 1846 Ridgway/Kinnersley deeds (D3272/1/9/12/1-40) record the Bucknall watermill used for grinding flint, its dam, and Wheatley close, followed by 1854–1862 Bucknall Mill flint-mill leases among Ridgway, Taylor & Pearl, Rigby & Co, and Meakin detailing Pool Bank, Mill Pool, and labourer cottages (D3272/1/15/2/3-5). Later 19th–20th century business records of Geoffrey Edwards & Son, flint grinders (Stoke-on-Trent City Archives SD 1395), link directly to George Edwards’ Flint Mill on the River Trent mill race near Finney Gardens, photographed c.1964 before road realignment.',
-    sourceIds: [
-      'tna_c1_1402_86_89',
-      'sro_d1798_aston_18_14',
-      'sro_d3272_1_9_12',
-      'sro_d3272_1_15_2_3_5',
-      'sca_sd1395_edwards',
-    ],
   },
   {
     id: '1859-biddulph-valley-railway',
@@ -337,7 +337,7 @@ export const TIMELINE: TimelineEvent[] = [
   },
   {
     id: '1998-land-registry-terrace-activity',
-    year: '1998–2026',
+    year: '1995–2026',
     era: 'Modern',
     title: '31-Year Land Registry Record & Recent Terrace Activity',
     detail:

@@ -1,13 +1,17 @@
 import { describe, expect, it } from 'vitest';
+import { wgs84ToOsgb36EastNorth } from '../utils/osgb';
+import { computeChainedLoopWalkingTime } from '../utils/walkingDistance';
 import { GALLERY_ITEMS } from './galleryData';
+import imageManifest from './imageManifest.json';
 import {
   ENRICHED_LOCAL_STORIES,
   getStoryForLandmark,
   LOCAL_STORIES,
   WALKING_ADVENTURES,
 } from './localStories';
-import { MAP_LANDMARKS } from './mapData';
+import { CORRIDOR_CENTER, MAP_LANDMARKS } from './mapData';
 import { SOURCES } from './sources';
+import { TIMELINE } from './timelineData';
 
 describe('localStories verified archive dataset', () => {
   it('provides 12–16 captivating stories across 3 curated walking adventures with valid landmarks, images, and sources', () => {
@@ -67,5 +71,81 @@ describe('localStories verified archive dataset', () => {
     const stationStory = getStoryForLandmark('bucknall-northwood-station');
     expect(stationStory?.id).toBe('steam-trains-down-the-road');
     expect(getStoryForLandmark('nonexistent-landmark')).toBeUndefined();
+  });
+
+  it('computes realistic chained-loop walking durations for WALKING_ADVENTURES', () => {
+    const landmarkById = new Map(MAP_LANDMARKS.map((l) => [l.id, l]));
+    for (const adventure of WALKING_ADVENTURES) {
+      const stops = LOCAL_STORIES.filter((s) => s.adventureId === adventure.id)
+        .map((s) => landmarkById.get(s.landmarkId))
+        .filter((l): l is NonNullable<typeof l> => Boolean(l));
+      const expected = computeChainedLoopWalkingTime(stops);
+      expect(adventure.durationLabel).toBe(expected.label);
+      expect(adventure.durationLabel).toMatch(/^\d+\s+min\s+loop$/);
+      expect(expected.minutes).toBeGreaterThanOrEqual(20);
+      expect(expected.minutes).toBeLessThanOrEqual(90);
+    }
+  });
+
+  it('maintains monotonically non-decreasing start years in TIMELINE', () => {
+    let prevStartYear = -Infinity;
+    for (const entry of TIMELINE) {
+      const startYear = Number(entry.year.match(/\b(\d{4})\b/)?.[1]);
+      expect(Number.isFinite(startYear)).toBe(true);
+      expect(startYear).toBeGreaterThanOrEqual(prevStartYear);
+      prevStartYear = startYear;
+    }
+  });
+
+  it('keeps MAP_LANDMARKS OSGB36 grid refs, compass bearings, and photo credits aligned with imageManifest.json', () => {
+    const manifestByFile = new Map(imageManifest.map((e) => [e.file, e]));
+    const computeBearing = (lat1: number, lon1: number, lat2: number, lon2: number) => {
+      const rad = Math.PI / 180;
+      const phi1 = lat1 * rad;
+      const phi2 = lat2 * rad;
+      const dLon = (lon2 - lon1) * rad;
+      const y = Math.sin(dLon) * Math.cos(phi2);
+      const x = Math.cos(phi1) * Math.sin(phi2) - Math.sin(phi1) * Math.cos(phi2) * Math.cos(dLon);
+      return ((Math.atan2(y, x) * 180) / Math.PI + 360) % 360;
+    };
+
+    for (const lm of MAP_LANDMARKS) {
+      if (lm.gridRef) {
+        const m = lm.gridRef.match(/^SJ\s*(\d{3,5})\s*(\d{3,5})$/);
+        expect(m, `${lm.id} valid SJ gridRef`).not.toBeNull();
+        if (m) {
+          const digits = m[1].length;
+          const scale = 10 ** (5 - digits);
+          const refE = 300000 + Number(m[1]) * scale + scale / 2;
+          const refN = 300000 + Number(m[2]) * scale + scale / 2;
+          const { easting, northing } = wgs84ToOsgb36EastNorth(lm.lat, lm.lon);
+          const distM = Math.hypot(easting - refE, northing - refN);
+          expect(distM, `${lm.id} OSGB36 distance from ${lm.gridRef}`).toBeLessThanOrEqual(
+            Math.max(150, scale * 1.5)
+          );
+        }
+      }
+
+      if (/\bdue north\b/i.test(lm.summary)) {
+        const bearing = computeBearing(CORRIDOR_CENTER.lat, CORRIDOR_CENTER.lon, lm.lat, lm.lon);
+        expect(
+          bearing <= 35 || bearing >= 325,
+          `${lm.id} bearing ${Math.round(bearing)}° should be due north`
+        ).toBe(true);
+      }
+
+      if (lm.imageFile) {
+        const manifestEntry = manifestByFile.get(lm.imageFile);
+        const creditMatch = lm.summary.match(/\(([^(),]+),\s*CC\s+BY/i);
+        if (creditMatch && manifestEntry?.creator) {
+          const cited = creditMatch[1].trim().toLowerCase();
+          const actual = manifestEntry.creator.trim().toLowerCase();
+          expect(
+            actual.includes(cited) || cited.includes(actual),
+            `${lm.id} photo credit "${creditMatch[1]}" vs manifest "${manifestEntry.creator}"`
+          ).toBe(true);
+        }
+      }
+    }
   });
 });

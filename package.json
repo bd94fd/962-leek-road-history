@@ -20,6 +20,7 @@
     "check:links": "node scripts/check-links.mjs",
     "check:links:live": "node scripts/check-links.mjs --live",
     "check:archive": "node scripts/validate-archive.mjs",
+    "check:dist": "node scripts/check-dist.mjs",
     "optimize:images": "node scripts/optimize-images.mjs",
     "sync:commons": "node scripts/sync-commons-assets.mjs",
     "sync:dossier": "node scripts/sync-dossier-captions.mjs",
@@ -29,7 +30,7 @@
     "research:ocr": "node scripts/research/ocr-archival-scan.mjs",
     "research:firecrawl": "node scripts/research/crawl-firecrawl.mjs",
     "export:hf-dataset": "node scripts/export-hf-dataset.mjs",
-    "verify": "npm run validate:records && npm run typecheck && npm run lint && npm run format:check && npm run check:assets && npm run check:links && npm run check:archive && npm test && npm run build:bundle",
+    "verify": "npm run validate:records && npm run typecheck && npm run lint && npm run format:check && npm run check:assets && npm run check:links && npm run check:archive && npm test && npm run build:bundle && npm run check:dist",
     "preview": "vite preview",
     "prepare": "husky"
   },

@@ -56,7 +56,7 @@ function assertValidHeadersFile(filePath: string): void {
   expect(headers.get('X-Content-Type-Options')).toBe('nosniff');
   expect(headers.get('Referrer-Policy')).toBe('strict-origin-when-cross-origin');
   expect(headers.get('X-Frame-Options')).toBe('DENY');
-  expect(headers.get('Permissions-Policy')).toBe('camera=(), microphone=(), geolocation=()');
+  expect(headers.get('Permissions-Policy')).toBe('camera=(), microphone=(), geolocation=(self)');
 
   const csp = headers.get('Content-Security-Policy');
   expect(csp, `${filePath} must define Content-Security-Policy under /*`).toBeTruthy();

@@ -250,12 +250,16 @@ export function collectRepoExternalLinks(rootDir = ROOT) {
   const dossierPath = path.join(rootDir, 'docs', '962_leek_road_dossier.md');
   const readmePath = path.join(rootDir, 'README.md');
   const designPath = path.join(rootDir, 'DESIGN.md');
+  const agentsPath = path.join(rootDir, 'AGENTS.md');
   const overviewDataPath = path.join(rootDir, 'src', 'data', 'overviewData.ts');
   const overviewSourcesPath = path.join(rootDir, 'src', 'data', 'overviewSources.ts');
   const mapDataPath = path.join(rootDir, 'src', 'data', 'mapData.ts');
+  const localStoriesPath = path.join(rootDir, 'src', 'data', 'localStories.ts');
   const sourcesPath = path.join(rootDir, 'src', 'data', 'sources.ts');
   const manifestPath = path.join(rootDir, 'src', 'data', 'imageManifest.json');
   const commonsSourcesPath = path.join(rootDir, 'src', 'data', 'commonsSources.json');
+  const heroManifestPath = path.join(rootDir, 'src', 'data', 'heroManifest.json');
+  const exploreMediaPath = path.join(rootDir, 'src', 'data', 'exploreMedia.json');
   const archivalRecordsPath = path.join(rootDir, 'src', 'data', 'archivalRecords.json');
   const appPath = path.join(rootDir, 'src', 'App.tsx');
   const componentsDir = path.join(rootDir, 'src', 'components');
@@ -340,6 +344,14 @@ export function collectRepoExternalLinks(rootDir = ROOT) {
       addError,
     });
   }
+  if (fs.existsSync(agentsPath)) {
+    docsUrlCount += scanMarkdownDocument({
+      filePath: agentsPath,
+      label: 'AGENTS.md',
+      validateExternalUrl,
+      addError,
+    });
+  }
 
   // 2. Parse src/data/overviewData.ts (VIDEOS + all literal URLs) and src/data/archivalRecords.json
   let videoUrlCount = 0;
@@ -403,7 +415,7 @@ export function collectRepoExternalLinks(rootDir = ROOT) {
 
   scanSourceRegistryFile(overviewSourcesPath, 'src/data/overviewSources.ts');
 
-  // 2c. Parse src/data/mapData.ts (tile templates, WMS URLs, deep-link builders)
+  // 2c. Parse src/data/mapData.ts (tile templates, WMS URLs, deep-link builders) and src/data/localStories.ts
   let mapUrlCount = 0;
   if (fs.existsSync(mapDataPath)) {
     const content = fs.readFileSync(mapDataPath, 'utf8');
@@ -415,6 +427,16 @@ export function collectRepoExternalLinks(rootDir = ROOT) {
         validateExternalUrl(match[0], `src/data/mapData.ts:${idx + 1}`, {
           normalizeTemplate: true,
         });
+      }
+    });
+  }
+  if (fs.existsSync(localStoriesPath)) {
+    const content = fs.readFileSync(localStoriesPath, 'utf8');
+    const lines = content.split(/\r?\n/);
+    const literalUrlRegex = /\bhttps?:\/\/[^\s'"`<>)]+/gi;
+    lines.forEach((line, idx) => {
+      for (const match of line.matchAll(literalUrlRegex)) {
+        validateExternalUrl(match[0], `src/data/localStories.ts:${idx + 1}`);
       }
     });
   }
@@ -511,6 +533,35 @@ export function collectRepoExternalLinks(rootDir = ROOT) {
       }
     } catch (err) {
       addError(`Failed to parse src/data/commonsSources.json: ${err.message}`);
+    }
+  }
+
+  for (const [label, jsonPath] of [
+    ['src/data/heroManifest.json', heroManifestPath],
+    ['src/data/exploreMedia.json', exploreMediaPath],
+  ]) {
+    if (!fs.existsSync(jsonPath)) continue;
+    try {
+      const parsed = JSON.parse(fs.readFileSync(jsonPath, 'utf8'));
+      const walkUrls = (val, loc) => {
+        if (typeof val === 'string') {
+          if (/^https?:\/\//i.test(val.trim())) {
+            manifestUrlCount += 1;
+            validateExternalUrl(val, loc);
+          }
+        } else if (Array.isArray(val)) {
+          val.forEach((item, idx) => {
+            walkUrls(item, `${loc}[${idx}]`);
+          });
+        } else if (val && typeof val === 'object') {
+          for (const [key, child] of Object.entries(val)) {
+            walkUrls(child, `${loc}.${key}`);
+          }
+        }
+      };
+      walkUrls(parsed, label);
+    } catch (err) {
+      addError(`Failed to parse ${label}: ${err.message}`);
     }
   }
 

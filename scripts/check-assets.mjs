@@ -252,6 +252,7 @@ if (!fs.existsSync(COMMONS_SOURCES_PATH)) {
     if (!Array.isArray(commonsCatalog)) {
       addError('src/data/commonsSources.json must be a JSON array');
     } else {
+      const manifestByFileForCommons = new Map(manifestEntries.map((e) => [e.file, e]));
       const catalogFiles = new Set();
       commonsCatalog.forEach((entry, idx) => {
         const ctx = `src/data/commonsSources.json[${idx}]`;
@@ -283,6 +284,40 @@ if (!fs.existsSync(COMMONS_SOURCES_PATH)) {
           addError(
             `${ctx} (${file}): licenseFallback "${entry.licenseFallback}" must use canonical licenseUrlFallback "${expectedLicUrl}" (got "${entry.licenseUrlFallback ?? 'undefined'}")`
           );
+        }
+        const manifestEntry = manifestByFileForCommons.get(file);
+        if (manifestEntry) {
+          if (entry.dateFallback !== manifestEntry.date) {
+            addError(
+              `${ctx} (${file}): dateFallback "${entry.dateFallback}" does not match imageManifest.json date "${manifestEntry.date}"`
+            );
+          }
+          if (
+            typeof entry.creatorFallback === 'string' &&
+            entry.creatorFallback !== manifestEntry.creator
+          ) {
+            addError(
+              `${ctx} (${file}): creatorFallback "${entry.creatorFallback}" does not match imageManifest.json creator "${manifestEntry.creator}"`
+            );
+          }
+          if (entry.licenseFallback !== manifestEntry.license) {
+            addError(
+              `${ctx} (${file}): licenseFallback "${entry.licenseFallback}" does not match imageManifest.json license "${manifestEntry.license}"`
+            );
+          }
+          const catalogSourceId =
+            typeof entry.sourceId === 'string' && entry.sourceId.trim()
+              ? entry.sourceId.trim()
+              : undefined;
+          const manifestSourceId =
+            typeof manifestEntry.sourceId === 'string' && manifestEntry.sourceId.trim()
+              ? manifestEntry.sourceId.trim()
+              : undefined;
+          if (catalogSourceId !== manifestSourceId) {
+            addError(
+              `${ctx} (${file}): sourceId "${catalogSourceId ?? 'undefined'}" does not match imageManifest.json sourceId "${manifestSourceId ?? 'undefined'}"`
+            );
+          }
         }
       });
 
@@ -431,7 +466,7 @@ if (variantsMap) {
     }
   }
 
-  // Validate heroVariant.json and index.html hero preload match imageVariants.json
+  // Validate heroVariant.json (Our House hero) and index.html Explore landing hero AVIF preload
   try {
     const heroVariant = JSON.parse(fs.readFileSync(HERO_VARIANT_PATH, 'utf8'));
     if (JSON.stringify(heroVariant) !== JSON.stringify(variantsMap[HERO_FILE])) {
@@ -439,21 +474,67 @@ if (variantsMap) {
         `src/data/heroVariant.json is out of sync with src/data/imageVariants.json["${HERO_FILE}"]`
       );
     }
-    if (fs.existsSync(INDEX_HTML_PATH)) {
+    if (fs.existsSync(INDEX_HTML_PATH) && fs.existsSync(LOCAL_STORIES_PATH)) {
       const html = fs.readFileSync(INDEX_HTML_PATH, 'utf8');
-      for (const expectedPath of [
-        heroVariant.w480,
-        heroVariant.w640,
-        heroVariant.w800,
-        heroVariant.full,
-      ].filter(Boolean)) {
-        if (!html.includes(expectedPath)) {
-          addError(`index.html: hero WebP preload is missing "${expectedPath}"`);
+      const localStoriesSource = fs.readFileSync(LOCAL_STORIES_PATH, 'utf8');
+      const storiesStart = localStoriesSource.indexOf('export const LOCAL_STORIES');
+      if (storiesStart < 0) {
+        addError('src/data/localStories.ts: could not locate export const LOCAL_STORIES');
+      } else {
+        const firstStoryHeroMatch = localStoriesSource
+          .slice(storiesStart)
+          .match(/heroImageFile:\s*['"]([^'"]+)['"]/);
+        const landingHeroFile = firstStoryHeroMatch?.[1];
+        if (!landingHeroFile) {
+          addError('src/data/localStories.ts: could not extract LOCAL_STORIES[0].heroImageFile');
+        } else {
+          const landingVariant = variantsMap[landingHeroFile];
+          const landingAvif = landingVariant?.avif;
+          if (!landingVariant || !landingAvif) {
+            addError(
+              `src/data/imageVariants.json: missing AVIF variants for Explore landing hero "${landingHeroFile}"`
+            );
+          } else {
+            const preloadTagMatch = html.match(/<link\b[^>]*rel="preload"[^>]*as="image"[^>]*>/i);
+            if (!preloadTagMatch) {
+              addError('index.html: missing <link rel="preload" as="image"> for Explore hero');
+            } else {
+              const preloadTag = preloadTagMatch[0];
+              if (!/type="image\/avif"/i.test(preloadTag)) {
+                addError('index.html: Explore hero preload must declare type="image/avif"');
+              }
+              if (!preloadTag.includes('imagesizes="(min-width: 1200px) 1152px, 100vw"')) {
+                addError(
+                  'index.html: Explore hero preload must declare imagesizes="(min-width: 1200px) 1152px, 100vw"'
+                );
+              }
+              if (!/fetchpriority="high"/i.test(preloadTag)) {
+                addError('index.html: Explore hero preload must declare fetchpriority="high"');
+              }
+              if (preloadTag.includes('facade_966_964_962_leek_road')) {
+                addError(
+                  'index.html: Explore hero preload must not preload stale facade_966_964_962_leek_road'
+                );
+              }
+              const expectedAvifPaths = [
+                landingAvif.w480,
+                landingAvif.w640,
+                landingAvif.w800,
+                landingAvif.w1600,
+                landingAvif.thumbNative ?? landingAvif.full,
+              ].filter(Boolean);
+              for (const expectedPath of expectedAvifPaths) {
+                if (!preloadTag.includes(expectedPath)) {
+                  addError(`index.html: Explore hero AVIF preload is missing "${expectedPath}"`);
+                }
+              }
+            }
+          }
         }
       }
     }
   } catch (err) {
-    addError(`Failed to validate src/data/heroVariant.json: ${err.message}`);
+    addError(`Failed to validate src/data/heroVariant.json or index.html preload: ${err.message}`);
   }
 }
 

@@ -33,6 +33,7 @@
     "category": "Historic Photographs",
     "source": "Stoke-on-Trent City Archives / Staffordshire Past Track",
     "archiveRef": "Past Track 38886 (SD1480/191-10)",
+    "sourceId": "pasttrack_38886",
     "date": "October 1964",
     "creator": "Bert Bentley",
     "license": "Private archive copy (attributed)",
@@ -401,6 +402,7 @@
     "category": "Archive Records",
     "source": "Stoke-on-Trent City Archives (Michelin Index)",
     "archiveRef": "SD 1680/3/1",
+    "sourceId": "stoke_archives_michelin",
     "date": "June 1938",
     "creator": "Michelin Tyre Co. / Stoke-on-Trent City Archives",
     "license": "Private research extract (attributed)"

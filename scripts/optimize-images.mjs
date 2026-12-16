@@ -508,6 +508,33 @@ export async function optimizeImages(options = {}) {
     );
   }
 
+  let landingHeroFile = null;
+  let landingHeroAvifSrcSet = null;
+  if (localStoriesPath && fs.existsSync(localStoriesPath)) {
+    const localStoriesContent = await fs.promises.readFile(localStoriesPath, 'utf8');
+    const storiesIdx = localStoriesContent.indexOf('export const LOCAL_STORIES');
+    const storiesSlice =
+      storiesIdx >= 0 ? localStoriesContent.slice(storiesIdx) : localStoriesContent;
+    const firstMatch = storiesSlice.match(/heroImageFile:\s*['"]([^'"]+)['"]/);
+    if (firstMatch) {
+      landingHeroFile = firstMatch[1];
+      const landingVariant = sortedVariants[landingHeroFile];
+      const avif = landingVariant?.avif;
+      if (landingVariant && avif) {
+        const parts = [];
+        if (avif.w480) parts.push(`${avif.w480} 480w`);
+        if (avif.w640) parts.push(`${avif.w640} 640w`);
+        if (avif.w800) parts.push(`${avif.w800} 800w`);
+        if (avif.w1600) parts.push(`${avif.w1600} 1600w`);
+        const maxUrl = avif.thumbNative ?? avif.full;
+        if (maxUrl) parts.push(`${maxUrl} ${landingVariant.width}w`);
+        if (parts.length > 0) {
+          landingHeroAvifSrcSet = parts.join(', ');
+        }
+      }
+    }
+  }
+
   if (cachePath) {
     await fs.promises.mkdir(path.dirname(cachePath), { recursive: true });
     const sortedCacheEntries = Object.fromEntries(
@@ -532,6 +559,8 @@ export async function optimizeImages(options = {}) {
     total480Bytes,
     total800Bytes,
     total1600Bytes,
+    landingHeroFile,
+    landingHeroAvifSrcSet,
     variants: sortedVariants,
   };
 
@@ -544,6 +573,11 @@ export async function optimizeImages(options = {}) {
       `Size summary: originals ${mb(totalOriginalBytes)} MiB | full WebP ${mb(totalFullWebpBytes)} MiB | 1600w set ${mb(total1600Bytes)} MiB | 800w set ${mb(total800Bytes)} MiB | 480w set ${mb(total480Bytes)} MiB`
     );
     console.log(`Hero variant: ${JSON.stringify(sortedVariants[heroFile])}`);
+    if (landingHeroFile && landingHeroAvifSrcSet) {
+      console.log(
+        `Explore landing hero (${landingHeroFile}) AVIF imagesrcset: ${landingHeroAvifSrcSet}`
+      );
+    }
   }
 
   return summary;

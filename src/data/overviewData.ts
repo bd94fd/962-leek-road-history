@@ -14,7 +14,13 @@ export const GALLERY_COUNT = 90;
  * hoist deriveHistory.ts or archivalRecords.json. Validated for exact parity in
  * scripts/validate-records.mjs and src/data/archivalRecords.test.ts.
  */
-export const RESIDENT_SUMMARY = { count: 8, minNo: 16, maxNo: 81 };
+export const RESIDENT_SUMMARY = {
+  count: 8,
+  minNo: 16,
+  maxNo: 81,
+  minYear: 1911,
+  maxYear: 1960,
+};
 
 export const HERO_FILE = 'facade_966_964_962_leek_road.png';
 

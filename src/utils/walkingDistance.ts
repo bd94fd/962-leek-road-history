@@ -96,3 +96,46 @@ export function getWalkingDistanceFromHome(lat: number, lon: number): WalkingDis
     band,
   };
 }
+
+export interface LoopWalkingEstimate {
+  /** Total chained loop straight-line distance in metres (home -> stops -> home) */
+  meters: number;
+  /** Estimated loop walking time in minutes at WALK_ROUTE_FACTOR / WALKING_METERS_PER_MIN */
+  minutes: number;
+  /** Human-readable loop duration label, e.g. "36 min loop" */
+  label: string;
+}
+
+/**
+ * Computes total chained loop walking distance and time starting and ending at 962 Leek Road
+ * across an ordered sequence of stop coordinates.
+ */
+export function computeChainedLoopWalkingTime(
+  stops: readonly { lat: number; lon: number }[]
+): LoopWalkingEstimate {
+  if (stops.length === 0) {
+    return { meters: 0, minutes: 0, label: '0 min loop' };
+  }
+
+  let totalMeters = 0;
+  let prevLat: number = HOME_COORDS.lat;
+  let prevLon: number = HOME_COORDS.lon;
+
+  for (const stop of stops) {
+    totalMeters += computeDistanceMeters(prevLat, prevLon, stop.lat, stop.lon);
+    prevLat = stop.lat;
+    prevLon = stop.lon;
+  }
+  totalMeters += computeDistanceMeters(prevLat, prevLon, HOME_COORDS.lat, HOME_COORDS.lon);
+
+  const meters = Math.round(totalMeters);
+  const minutes = Math.max(
+    1,
+    Math.round((totalMeters * WALK_ROUTE_FACTOR) / WALKING_METERS_PER_MIN)
+  );
+  return {
+    meters,
+    minutes,
+    label: `${minutes} min loop`,
+  };
+}

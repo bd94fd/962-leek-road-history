@@ -166,7 +166,7 @@ describe('962 Leek Road House History Archive — Bundle 4 & regression tests', 
     );
   });
 
-  it('supports WAI-ARIA tablist keyboard navigation (ArrowRight/ArrowLeft/Home/End) across all 5 primary tabs and 5 Our House sub-tabs', async () => {
+  it('supports WAI-ARIA tablist keyboard navigation (ArrowRight/ArrowLeft/Home/End) across all 5 primary tabs', async () => {
     const user = userEvent.setup();
     render(<App />);
 
@@ -222,11 +222,25 @@ describe('962 Leek Road House History Archive — Bundle 4 & regression tests', 
       screen.getByRole('heading', { level: 2, name: /Walks Through Time in Bucknall & Hanley/i })
     ).toBeTruthy();
     expect(screen.getByRole('tabpanel')).toBeTruthy();
+  });
 
-    // Open Our House and switch across all 5 house sub-tabs
-    await user.click(within(tablist).getByRole('tab', { name: 'Our House' }));
+  it('switches across all 5 Our House sub-tabs starting at /#tab=overview and renders verified residents', async () => {
+    window.history.replaceState(null, '', '/#tab=overview');
+    const user = userEvent.setup();
+    render(<App />);
+
+    expect(
+      await screen.findByRole('heading', { level: 2, name: 'Executive Headline' })
+    ).toBeTruthy();
+
     const houseTablist = screen.getByRole('tablist', { name: 'Our House sections' });
-    expect(within(houseTablist).getAllByRole('tab')).toHaveLength(5);
+    const houseTabs = within(houseTablist).getAllByRole('tab');
+    expect(houseTabs).toHaveLength(5);
+    expect(
+      within(houseTablist)
+        .getByRole('tab', { name: 'Overview & Audit' })
+        .getAttribute('aria-selected')
+    ).toBe('true');
 
     const houseTabExpectations: { tabName: string; heading: string; content: RegExp }[] = [
       {
@@ -262,7 +276,7 @@ describe('962 Leek Road House History Archive — Bundle 4 & regression tests', 
     expect(await screen.findByText(/8 confirmed anchor households/i)).toBeTruthy();
     expect(screen.getByText(/Nos\. 16–81/i)).toBeTruthy();
     expect(screen.getByText(/No\. 81 Trent Terrace/i)).toBeTruthy();
-  }, 15_000);
+  });
 
   it('synchronises activeTab, galleryCategory, and open lightbox image with URL hash parameters and handles hashchange', async () => {
     window.history.replaceState(
@@ -1050,10 +1064,24 @@ describe('962 Leek Road House History Archive — Bundle 4 & regression tests', 
 
   it('keeps decoupled Overview data, citations, and evidence stubs in sync with canonical archive modules', () => {
     const residentOrders = RESIDENTS.map((r) => r.numericOrder);
+    const verifiedResidentYears = ARCHIVAL_DATASET.transcriptions
+      .filter(
+        (r) =>
+          r.recordType === 'resident_attestation' &&
+          r.transcriptionStatus === 'verified' &&
+          r.evidenceConfidence === 'verified'
+      )
+      .flatMap((r) => {
+        const s = String(r.resident?.earliestAttested ?? '').match(/^(\d{4})\b/)?.[1];
+        const e = String(r.resident?.latestAttested ?? '').match(/^(\d{4})\b/)?.[1];
+        return [s, e].filter(Boolean).map(Number);
+      });
     expect(RESIDENT_SUMMARY).toEqual({
       count: RESIDENTS.length,
       minNo: Math.min(...residentOrders),
       maxNo: Math.max(...residentOrders),
+      minYear: Math.min(...verifiedResidentYears),
+      maxYear: Math.max(...verifiedResidentYears),
     });
 
     const targetBridge = deriveBayNumberingBridge(
