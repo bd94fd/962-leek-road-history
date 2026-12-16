@@ -4,10 +4,10 @@ import type { AuditCorrection, GalleryItem, ImageVariant, KeyFact, VideoLink } f
 
 /**
  * Precomputed from src/data/imageManifest.json so the Overview entry chunk does not
- * hoist all 90 gallery records. Validated for exact canonical parity in
+ * hoist all 158 gallery records. Validated for exact canonical parity in
  * scripts/check-assets.mjs and src/App.test.tsx.
  */
-export const GALLERY_COUNT = 90;
+export const GALLERY_COUNT = 158;
 
 /**
  * Precomputed from src/data/archivalRecords.json so the Overview entry chunk does not

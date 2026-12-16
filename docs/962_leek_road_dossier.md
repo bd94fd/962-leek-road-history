@@ -191,7 +191,7 @@ Comparing `962`'s neighbours documents the Edwardian terrace fabric (note that `
   - **`964 Leek Road`** (next door): [OnTheMarket `12615548`](https://www.onthemarket.com/details/12615548/)
 
 ### D. Newly Verified Public-Domain OS Maps & CC BY-SA Corridor Photographs (Wikimedia Commons)
-Added alongside the existing archive images with full structured provenance (<!-- sync:image-count:start -->**90 verified images total**<!-- sync:image-count:end --> across the archive, including 2 Internet Archive primary-source scans, Past Track `38887`, 5 Caldon Canal corridor photographs, and all **40 entries** in `src/data/commonsSources.json`: 38 numbered credits below, plus Bucknall & Northwood Station Geograph `1933424` in Section 4C and St Mary the Virgin Church Geograph `6493201` embedded in Section 13):
+Added alongside the existing archive images with full structured provenance (<!-- sync:image-count:start -->**158 verified images total**<!-- sync:image-count:end --> across the archive, including 2 Internet Archive primary-source scans, Past Track `38887`, 5 Caldon Canal corridor photographs, and all **40 entries** in `src/data/commonsSources.json`: 38 numbered credits below, plus Bucknall & Northwood Station Geograph `1933424` in Section 4C and St Mary the Virgin Church Geograph `6493201` embedded in Section 13):
 
 <!-- sync:section-4d-credits:start -->
 1. **1836 Ordnance Survey Drawing — City of Stoke-on-Trent (OSD 346, pre-railway Bucknall & Hanley corridor)** — Henry Stevens (Ordnance Survey Draughtsman), Open Government Licence v1.0 ([Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Ordnance_Survey_Drawings_-_City_Of_Stoke_On_Trent_(OSD_346).jpg) | [Open Government Licence v1.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/1/)).
@@ -232,6 +232,74 @@ Added alongside the existing archive images with full structured provenance (<!-
 36. **Cromer Road Bridge spanning the Caldon Canal at Northwood, Stoke-on-Trent (Geograph 2483507)** — Roger Kidd, CC BY-SA 2.0 ([Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Cromer_Road_Bridge_at_Northwood,_Stoke-on-Trent_-_geograph.org.uk_-_2483507.jpg)).
 37. **Historic cast-iron milemarker beside the Caldon Canal towpath at Northwood near Birches Head (Geograph 6077232)** — Milestone Society, CC BY-SA 2.0 ([Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Old_milemarker_by_the_Caldon_Canal,_Northwood_-_geograph.org.uk_-_6077232.jpg)).
 38. **Caldon Canal winding hole near Birches Head, Stoke-on-Trent, north-west of Trent Terrace (Geograph 6370349)** — Roger Kidd, CC BY-SA 2.0 ([Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Winding_hole_near_Birches_Head,_Stoke-on-Trent_-_geograph.org.uk_-_6370349.jpg)).
+39. **Britain from Above 1937 EPW053357 aerial view of residential area off Bucknall New Road, Hanley** — Aerofilms Ltd, Private archive copy (attributed) ([Historic England / Britain from Above (Aerofilms)](https://www.britainfromabove.org.uk/en/image/EPW053357)).
+40. **Britain from Above 1931 EPW036110 aerial view of Trent Sanitary Works and environs from the east, Hanley** — Aerofilms Ltd, Private archive copy (attributed) ([Historic England / Britain from Above (Aerofilms)](https://www.britainfromabove.org.uk/en/image/EPW036110)).
+41. **Britain from Above 1937 EPW053358 aerial view of the Trent Sanitary Works (Earthenware), Hanley** — Aerofilms Ltd, Private archive copy (attributed) ([Historic England / Britain from Above (Aerofilms)](https://www.britainfromabove.org.uk/en/image/EPW053358)).
+42. **Britain from Above 1933 EPW042671 aerial view of Harrison and Son Phoenix Chemical Works, Hanley** — Aerofilms Ltd, Private archive copy (attributed) ([Historic England / Britain from Above (Aerofilms)](https://www.britainfromabove.org.uk/en/image/EPW042671)).
+43. **Britain from Above 1933 EPW042669 aerial view of Stoke-on-Trent Electricity Works and flint mills beside the Caldon Canal, Hanley** — Aerofilms Ltd, Private archive copy (attributed) ([Historic England / Britain from Above (Aerofilms)](https://www.britainfromabove.org.uk/en/image/EPW042669)).
+44. **Britain from Above 1931 EPW036108 aerial view of Hanley Park, the Caldon Canal and environs, Hanley** — Aerofilms Ltd, Private archive copy (attributed) ([Historic England / Britain from Above (Aerofilms)](https://www.britainfromabove.org.uk/en/image/EPW036108)).
+45. **1883–1894 Ordnance Survey Six-Inch Sheet Staffordshire 012-SE (eastern Bucknall, Eaves Lane & Bucknall Hospital)** — Ordnance Survey, Public domain ([Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Map_of_Staffordshire_OS_Map_name_012-SE,_Ordnance_Survey,_1883-1894.jpg)).
+46. **1883–1894 Ordnance Survey Six-Inch Sheet Staffordshire 018-NW (Hanley, Ivy House, Caldon Canal & Berry Hill Colliery)** — Ordnance Survey, Public domain ([Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Map_of_Staffordshire_OS_Map_name_018-NW,_Ordnance_Survey,_1883-1894.jpg)).
+47. **1883–1894 Ordnance Survey Six-Inch Sheet Staffordshire 018-NE (Adderley Green, Bucknall mineral railway & Ubberley)** — Ordnance Survey, Public domain ([Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Map_of_Staffordshire_OS_Map_name_018-NE,_Ordnance_Survey,_1883-1894.jpg)).
+48. **1902 Architectural block plan of Hanley, Stoke & Fenton Joint Infectious Diseases Hospital, Bucknall (Wellcome V0047600)** — Wellcome Collection (after 1902 hospital block plan), CC BY 4.0 ([Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Hanley,_Stoke_%26_Fenton_Joint_Infectious_Diseases_Hospital,_S_Wellcome_V0047600.jpg) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)).
+49. **Caldon Canal east of Northwood looking towards Bucknall corridor (Geograph 6342028)** — Roger D Kidd, CC BY-SA 2.0 ([Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Caldon_Canal_east_of_Northwood_in_Stoke-on-Trent_-_geograph.org.uk_-_6342028.jpg)).
+50. **Caldon Canal channel and towpath near Cromer Road, Northwood (Geograph 7769322)** — Andrew Abbott, CC BY-SA 2.0 ([Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Caldon_Canal_-_geograph.org.uk_-_7769322.jpg)).
+51. **Caldon Canal at Northwood approaching Cromer Road Bridge, Stoke-on-Trent (Geograph 2483503)** — Roger Kidd, CC BY-SA 2.0 ([Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Caldon_Canal_at_Northwood,_Stoke-on-Trent_-_geograph.org.uk_-_2483503.jpg)).
+52. **J & G Meakin Cricket Club ground near Ivy House and Leek Road, Hanley (Geograph 5078882)** — Brian Deegan, CC BY-SA 2.0 ([Wikimedia Commons](https://commons.wikimedia.org/wiki/File:J%5EG_Meakin_Cricket_Club_-_geograph.org.uk_-_5078882.jpg)).
+53. **Caldon Canal at Ivy House beside Goodwin Foundry and Leek Road corridor (Geograph 345112)** — Steven Birks, CC BY-SA 2.0 ([Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Caldon_Canal_at_Ivy_House_-_geograph.org.uk_-_345112.jpg)).
+54. **Bucknall China works premises in Bucknall village near Leek Road (Geograph 4535434)** — JThomas, CC BY-SA 2.0 ([Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Bucknall_China_-_geograph.org.uk_-_4535434.jpg)).
+55. **Bascule lift bridge over the Caldon Canal on Ivy House Road, Hanley (Geograph 4074871)** — Steve Fareham, CC BY-SA 2.0 ([Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Bascule_bridge_over_Caldon_canal_on_My_House_Road_-_geograph.org.uk_-_4074871.jpg)).
+56. **Caldon Canal cast-iron mile marker near Ivy House and Hanley (Geograph 6868842)** — Roger D Kidd, CC BY-SA 2.0 ([Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Caldon_Canal_mile_marker_near_Hanley,_Stoke-on-Trent_-_geograph.org.uk_-_6868842.jpg)).
+57. **Botany Bay Bridge over the Caldon Canal near Northwood and Birches Head (Geograph 6370228)** — Roger D Kidd, CC BY-SA 2.0 ([Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Botany_Bay_Bridge_near_Northwood,_Stoke-on-Trent_-_geograph.org.uk_-_6370228.jpg)).
+58. **Ivy House Lift Bridge raising for canal boat passage on the Caldon Canal (Geograph 600713)** — Roger Kidd, CC BY-SA 2.0 ([Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Ivy_House_Bridge_Lifting,_Caldon_Canal,_Hanley,_Staffordshire_-_geograph.org.uk_-_600713.jpg)).
+59. **Panorama east across the Trent Valley and Bucknall from the Caldon Canal (Geograph 6868726)** — Roger D Kidd, CC BY-SA 2.0 ([Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Across_the_Trent_Valley_from_the_Caldon_Canal_-_geograph.org.uk_-_6868726.jpg)).
+60. **Bridge 14 carrying footpath and lane over the Caldon Canal near Birches Head (Geograph 7770331)** — Andrew Abbott, CC BY-SA 2.0 ([Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Bridge_14_on_the_Caldon_Canal_-_geograph.org.uk_-_7770331.jpg)).
+61. **Ivy House Lift Bridge on the Caldon Canal, Hanley, October 2007 (Geograph 600707)** — Roger Kidd, CC BY-SA 2.0 ([Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Ivy_House_Lift_Bridge,_Caldon_Canal,_Hanley,_Staffordshire_-_geograph.org.uk_-_600707.jpg)).
+62. **Ivy House Lift Bridge No. 11 on the Caldon Canal, April 2018 (Geograph 5748194)** — Tim Heaton, CC BY-SA 2.0 ([Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Ivy_House_Lift_Bridge_no._11,_Caldon_Canal_-_geograph.org.uk_-_5748194.jpg)).
+63. **Ivy House Lift Bridge east of Hanley on the Caldon Canal, May 2011 (Geograph 2482205)** — Roger Kidd, CC BY-SA 2.0 ([Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Ivy_House_Lift_Bridge_east_of_Hanley,_Stoke-on-Trent_-_geograph.org.uk_-_2482205.jpg)).
+64. **The Caldon Canal winding north-east past Northwood towards Bucknall (Geograph 4578284)** — JThomas, CC BY-SA 2.0 ([Wikimedia Commons](https://commons.wikimedia.org/wiki/File:The_Caldon_Canal_-_geograph.org.uk_-_4578284.jpg)).
+65. **Across the Trent Valley toward Abbey Hulton and Bucknall from the Caldon Canal (Geograph 6868760)** — Roger D Kidd, CC BY-SA 2.0 ([Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Across_the_Trent_Valley_from_the_Caldon_Canal_-_geograph.org.uk_-_6868760.jpg)).
+66. **Disused Biddulph Valley railway trackbed north of Bucknall, May 2011 (Geograph 2484135)** — Roger Kidd, CC BY-SA 2.0 ([Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Disused_railway_north_of_Bucknall,_Stoke-on-Trent_-_geograph.org.uk_-_2484135.jpg)).
+67. **Historic brick railway bridge on the former Biddulph Valley line north of Bucknall (Geograph 6341108)** — Roger D Kidd, CC BY-SA 2.0 ([Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Railway_Bridge_north_of_Bucknall,_Stoke-on-Trent_-_geograph.org.uk_-_6341108.jpg)).
+68. **The New Finney Gardens public house on Werrington Road, Bucknall, July 2014 (Geograph 4068620)** — JThomas, CC BY-SA 2.0 ([Wikimedia Commons](https://commons.wikimedia.org/wiki/File:The_New_Finney_Gardens_pub_-_geograph.org.uk_-_4068620.jpg)).
+69. **October 1964 Bert Bentley view of Cromer Road Refuse Destructor Works, Hanley (38983)** — Bert Bentley, Private archive copy (attributed) ([Stoke-on-Trent City Archives / Staffordshire Past Track](https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=38983)).
+70. **October 1964 Bert Bentley view of calcining kilns at Bucknall Flint Mill, Ruxley Road (38986)** — Bert Bentley, Private archive copy (attributed) ([Stoke-on-Trent City Archives / Staffordshire Past Track](https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=38986)).
+71. **October 1964 Bert Bentley view of Bucknall Flint Mill courtyard, Ruxley Road (38987)** — Bert Bentley, Private archive copy (attributed) ([Stoke-on-Trent City Archives / Staffordshire Past Track](https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=38987)).
+72. **October 1964 Bert Bentley view looking west along Ruxley Road toward Werrington Road, Bucknall (38933)** — Bert Bentley, Private archive copy (attributed) ([Stoke-on-Trent City Archives / Staffordshire Past Track](https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=38933)).
+73. **October 1964 Bert Bentley view looking south along Malthouse Road from Ruxley Road, Bucknall (38989)** — Bert Bentley, Private archive copy (attributed) ([Stoke-on-Trent City Archives / Staffordshire Past Track](https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=38989)).
+74. **October 1964 Bert Bentley view east along Werrington Road from Guy Street, Townsend, Bucknall (38990)** — Bert Bentley, Private archive copy (attributed) ([Stoke-on-Trent City Archives / Staffordshire Past Track](https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=38990)).
+75. **October 1964 Bert Bentley view of Bucknall Parish Church Hall on Werrington Road (39145)** — Bert Bentley, Private archive copy (attributed) ([Stoke-on-Trent City Archives / Staffordshire Past Track](https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=39145)).
+76. **October 1964 Bert Bentley view of Bucknall Isolation Hospital ward blocks from Cliveden Road (38832)** — Bert Bentley, Private archive copy (attributed) ([Stoke-on-Trent City Archives / Staffordshire Past Track](https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=38832)).
+77. **1964 Bert Bentley view looking south along Deaville Road from Werrington Road, Townsend, Bucknall (38851)** — Bert Bentley, Private archive copy (attributed) ([Stoke-on-Trent City Archives / Staffordshire Past Track](https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=38851)).
+78. **1964 Bert Bentley rural photograph of Great Eaves Farm on Eaves Lane, Bucknall (38855)** — Bert Bentley, Private archive copy (attributed) ([Stoke-on-Trent City Archives / Staffordshire Past Track](https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=38855)).
+79. **October 1964 Bert Bentley view north-east along Little Eaves Lane near Hob Hill cottages, Bucknall (38856)** — Bert Bentley, Private archive copy (attributed) ([Stoke-on-Trent City Archives / Staffordshire Past Track](https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=38856)).
+80. **September 1964 Bert Bentley view north along the Adderley Green to Bucknall mineral railway (38857)** — Bert Bentley, Private archive copy (attributed) ([Stoke-on-Trent City Archives / Staffordshire Past Track](https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=38857)).
+81. **September 1964 Bert Bentley view of Twigg Street terraces at Brookhouse Green, Hanley (38826)** — Bert Bentley, Private archive copy (attributed) ([Stoke-on-Trent City Archives / Staffordshire Past Track](https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=38826)).
+82. **September 1964 Bert Bentley view of Hanley High School across the Causley Brook valley (38980)** — Bert Bentley, Private archive copy (attributed) ([Stoke-on-Trent City Archives / Staffordshire Past Track](https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=38980)).
+83. **October 1964 Bert Bentley view west along Whitehouse Road from Blakelow, Abbey Hulton (33077)** — Bert Bentley, Private archive copy (attributed) ([Stoke-on-Trent City Archives / Staffordshire Past Track](https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=33077)).
+84. **June 1964 Bert Bentley view of Hamilton Infants School (founded 1913), Birches Head, Hanley (33014)** — Bert Bentley, Private archive copy (attributed) ([Stoke-on-Trent City Archives / Staffordshire Past Track](https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=33014)).
+85. **October 1964 Bert Bentley view of Townsend Chapel at Chapel Street and Werrington Road, Bucknall (38831)** — Bert Bentley, Private archive copy (attributed) ([Stoke-on-Trent City Archives / Staffordshire Past Track](https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=38831)).
+86. **October 1964 Bert Bentley view of Bucknall Hospital main entrance gates on Eaves Lane (38833)** — Bert Bentley, Private archive copy (attributed) ([Stoke-on-Trent City Archives / Staffordshire Past Track](https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=38833)).
+87. **October 1964 Bert Bentley view of the south side of Hanley High School on Corneville Road, Bucknall (38836)** — Bert Bentley, Private archive copy (attributed) ([Stoke-on-Trent City Archives / Staffordshire Past Track](https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=38836)).
+88. **September 1964 Bert Bentley view of Bucknall County Secondary and Infants School, Malthouse Lane (38890)** — Bert Bentley, Private archive copy (attributed) ([Stoke-on-Trent City Archives / Staffordshire Past Track](https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=38890)).
+89. **October 1964 Bert Bentley view north along Newhouse Road and Newhouse Court, Bucknall (38891)** — Bert Bentley, Private archive copy (attributed) ([Stoke-on-Trent City Archives / Staffordshire Past Track](https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=38891)).
+90. **October 1964 Bert Bentley view north along Newhouse Road from Werrington Road, Bucknall (38892)** — Bert Bentley, Private archive copy (attributed) ([Stoke-on-Trent City Archives / Staffordshire Past Track](https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=38892)).
+91. **October 1964 Bert Bentley view of Bucknall Workingmen's Club on Marychurch Road, Bucknall (38929)** — Bert Bentley, Private archive copy (attributed) ([Stoke-on-Trent City Archives / Staffordshire Past Track](https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=38929)).
+92. **October 1964 Bert Bentley view of Stoke-on-Trent Nursing Headquarters at 2 Marychurch Road, Bucknall (38930)** — Bert Bentley, Private archive copy (attributed) ([Stoke-on-Trent City Archives / Staffordshire Past Track](https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=38930)).
+93. **October 1964 Bert Bentley view of Ruxley Road Methodist Chapel at Corneville Road, Bucknall (38934)** — Bert Bentley, Private archive copy (attributed) ([Stoke-on-Trent City Archives / Staffordshire Past Track](https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=38934)).
+94. **October 1964 Bert Bentley view of Sutton Dwellings Trust commemorative tablet, Greasley Road, Abbey Hulton (33079)** — Bert Bentley, Private archive copy (attributed) ([Stoke-on-Trent City Archives / Staffordshire Past Track](https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=33079)).
+95. **May 1963 Bert Bentley view of the New Post Office at Leek Road and Station Road, Stoke-on-Trent (33082)** — Bert Bentley, Private archive copy (attributed) ([Stoke-on-Trent City Archives / Staffordshire Past Track](https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=33082)).
+96. **September 1963 Bert Bentley view of Goodwin's Engineering Works and Foundry, Ivy House Road, Hanley (38578)** — Bert Bentley, Private archive copy (attributed) ([Stoke-on-Trent City Archives / Staffordshire Past Track](https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=38578)).
+97. **October 1964 Bert Bentley view of 18th-century Pool House Farm, Bucknall (38852)** — Bert Bentley, Private archive copy (attributed) ([Stoke-on-Trent City Archives / Staffordshire Past Track](https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=38852)).
+98. **October 1964 Bert Bentley view south-east from Abbey Lane over old Hanley and Bucknall Colliery site (38825)** — Bert Bentley, Private archive copy (attributed) ([Stoke-on-Trent City Archives / Staffordshire Past Track](https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=38825)).
+99. **October 1964 Bert Bentley view east from old Bucknall Road stone bridge over the River Trent, Hanley (38829)** — Bert Bentley, Private archive copy (attributed) ([Stoke-on-Trent City Archives / Staffordshire Past Track](https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=38829)).
+100. **October 1964 Bert Bentley view of George Edwards' Flint Mill on Ruxley Road, Bucknall (38984)** — Bert Bentley, Private archive copy (attributed) ([Stoke-on-Trent City Archives / Staffordshire Past Track](https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=38984)).
+101. **October 1964 Bert Bentley view east along Ruxley Road from Bucknall Road junction (38932)** — Bert Bentley, Private archive copy (attributed) ([Stoke-on-Trent City Archives / Staffordshire Past Track](https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=38932)).
+102. **October 1964 Bert Bentley view south down Guy Street from Werrington Road, Bucknall (38885)** — Bert Bentley, Private archive copy (attributed) ([Stoke-on-Trent City Archives / Staffordshire Past Track](https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=38885)).
+103. **September 1964 Bert Bentley view of the old Victoria Colliery site from Hyndley Close, Bucknall (38888)** — Bert Bentley, Private archive copy (attributed) ([Stoke-on-Trent City Archives / Staffordshire Past Track](https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=38888)).
+104. **September 1964 Bert Bentley view of old Victoria Colliery trackway embankment over Fenton Road, Bucknall (38883)** — Bert Bentley, Private archive copy (attributed) ([Stoke-on-Trent City Archives / Staffordshire Past Track](https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=38883)).
+105. **1962 Bert Bentley view of colliery spoil tips and tramways near Fenton Road, Bucknall (39144)** — Bert Bentley, Private archive copy (attributed) ([Stoke-on-Trent City Archives / Staffordshire Past Track](https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=39144)).
+106. **October 1964 Bert Bentley view of old Abbey Hulton and Bucknall stone signpost, Bucknall (38853)** — Bert Bentley, Private archive copy (attributed) ([Stoke-on-Trent City Archives / Staffordshire Past Track](https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=38853)).
 <!-- sync:section-4d-credits:end -->
 
 ````carousel
@@ -310,6 +378,142 @@ Added alongside the existing archive images with full structured provenance (<!-
 ![Historic cast-iron milemarker beside the Caldon Canal towpath at Northwood near Birches Head (Geograph 6077232)](../public/images/commons_2019_caldon_canal_old_milemarker_6077232.jpg)
 <!-- slide -->
 ![Caldon Canal winding hole near Birches Head, Stoke-on-Trent, north-west of Trent Terrace (Geograph 6370349)](../public/images/commons_2019_winding_hole_birches_head_6370349.jpg)
+<!-- slide -->
+![Britain from Above 1937 EPW053357 aerial view of residential area off Bucknall New Road, Hanley](../public/images/bfa_1937_epw053357_bucknall_new_road.jpg)
+<!-- slide -->
+![Britain from Above 1931 EPW036110 aerial view of Trent Sanitary Works and environs from the east, Hanley](../public/images/bfa_1931_epw036110_trent_sanitary_works_east.jpg)
+<!-- slide -->
+![Britain from Above 1937 EPW053358 aerial view of the Trent Sanitary Works (Earthenware), Hanley](../public/images/bfa_1937_epw053358_trent_sanitary_works.jpg)
+<!-- slide -->
+![Britain from Above 1933 EPW042671 aerial view of Harrison and Son Phoenix Chemical Works, Hanley](../public/images/bfa_1933_epw042671_phoenix_chemical_works.jpg)
+<!-- slide -->
+![Britain from Above 1933 EPW042669 aerial view of Stoke-on-Trent Electricity Works and flint mills beside the Caldon Canal, Hanley](../public/images/bfa_1933_epw042669_electricity_works_caldon_canal.jpg)
+<!-- slide -->
+![Britain from Above 1931 EPW036108 aerial view of Hanley Park, the Caldon Canal and environs, Hanley](../public/images/bfa_1931_epw036108_hanley_park_caldon_canal.jpg)
+<!-- slide -->
+![1883–1894 Ordnance Survey Six-Inch Sheet Staffordshire 012-SE (eastern Bucknall, Eaves Lane & Bucknall Hospital)](../public/images/commons_1883_1894_os_six_inch_staffs_012_se.jpg)
+<!-- slide -->
+![1883–1894 Ordnance Survey Six-Inch Sheet Staffordshire 018-NW (Hanley, Ivy House, Caldon Canal & Berry Hill Colliery)](../public/images/commons_1883_1894_os_six_inch_staffs_018_nw.jpg)
+<!-- slide -->
+![1883–1894 Ordnance Survey Six-Inch Sheet Staffordshire 018-NE (Adderley Green, Bucknall mineral railway & Ubberley)](../public/images/commons_1883_1894_os_six_inch_staffs_018_ne.jpg)
+<!-- slide -->
+![1902 Architectural block plan of Hanley, Stoke & Fenton Joint Infectious Diseases Hospital, Bucknall (Wellcome V0047600)](../public/images/commons_1902_bucknall_hospital_plan_wellcome_v0047600.jpg)
+<!-- slide -->
+![Caldon Canal east of Northwood looking towards Bucknall corridor (Geograph 6342028)](../public/images/commons_2019_caldon_canal_northwood_6342028.jpg)
+<!-- slide -->
+![Caldon Canal channel and towpath near Cromer Road, Northwood (Geograph 7769322)](../public/images/commons_2024_caldon_canal_northwood_7769322.jpg)
+<!-- slide -->
+![Caldon Canal at Northwood approaching Cromer Road Bridge, Stoke-on-Trent (Geograph 2483503)](../public/images/commons_2011_caldon_canal_northwood_2483503.jpg)
+<!-- slide -->
+![J & G Meakin Cricket Club ground near Ivy House and Leek Road, Hanley (Geograph 5078882)](../public/images/commons_2015_meakin_cricket_club_5078882.jpg)
+<!-- slide -->
+![Caldon Canal at Ivy House beside Goodwin Foundry and Leek Road corridor (Geograph 345112)](../public/images/commons_2004_caldon_canal_ivy_house_345112.jpg)
+<!-- slide -->
+![Bucknall China works premises in Bucknall village near Leek Road (Geograph 4535434)](../public/images/commons_2015_bucknall_china_works_4535434.jpg)
+<!-- slide -->
+![Bascule lift bridge over the Caldon Canal on Ivy House Road, Hanley (Geograph 4074871)](../public/images/commons_2014_ivy_house_bascule_bridge_4074871.jpg)
+<!-- slide -->
+![Caldon Canal cast-iron mile marker near Ivy House and Hanley (Geograph 6868842)](../public/images/commons_2015_caldon_canal_mile_marker_6868842.jpg)
+<!-- slide -->
+![Botany Bay Bridge over the Caldon Canal near Northwood and Birches Head (Geograph 6370228)](../public/images/commons_2019_botany_bay_bridge_northwood_6370228.jpg)
+<!-- slide -->
+![Ivy House Lift Bridge raising for canal boat passage on the Caldon Canal (Geograph 600713)](../public/images/commons_2007_ivy_house_bridge_lifting_600713.jpg)
+<!-- slide -->
+![Panorama east across the Trent Valley and Bucknall from the Caldon Canal (Geograph 6868726)](../public/images/commons_2015_trent_valley_from_caldon_canal_6868726.jpg)
+<!-- slide -->
+![Bridge 14 carrying footpath and lane over the Caldon Canal near Birches Head (Geograph 7770331)](../public/images/commons_2024_bridge_14_caldon_canal_7770331.jpg)
+<!-- slide -->
+![Ivy House Lift Bridge on the Caldon Canal, Hanley, October 2007 (Geograph 600707)](../public/images/commons_2007_ivy_house_lift_bridge_600707.jpg)
+<!-- slide -->
+![Ivy House Lift Bridge No. 11 on the Caldon Canal, April 2018 (Geograph 5748194)](../public/images/commons_2018_ivy_house_lift_bridge_no11_5748194.jpg)
+<!-- slide -->
+![Ivy House Lift Bridge east of Hanley on the Caldon Canal, May 2011 (Geograph 2482205)](../public/images/commons_2011_ivy_house_lift_bridge_east_2482205.jpg)
+<!-- slide -->
+![The Caldon Canal winding north-east past Northwood towards Bucknall (Geograph 4578284)](../public/images/commons_2015_caldon_canal_hanley_4578284.jpg)
+<!-- slide -->
+![Across the Trent Valley toward Abbey Hulton and Bucknall from the Caldon Canal (Geograph 6868760)](../public/images/commons_2015_trent_valley_caldon_canal_6868760.jpg)
+<!-- slide -->
+![Disused Biddulph Valley railway trackbed north of Bucknall, May 2011 (Geograph 2484135)](../public/images/commons_2011_disused_railway_north_bucknall_2484135.jpg)
+<!-- slide -->
+![Historic brick railway bridge on the former Biddulph Valley line north of Bucknall (Geograph 6341108)](../public/images/commons_2019_railway_bridge_north_bucknall_6341108.jpg)
+<!-- slide -->
+![The New Finney Gardens public house on Werrington Road, Bucknall, July 2014 (Geograph 4068620)](../public/images/commons_2014_new_finney_gardens_pub_4068620.jpg)
+<!-- slide -->
+![October 1964 Bert Bentley view of Cromer Road Refuse Destructor Works, Hanley (38983)](../public/images/pasttrack_1964_cromer_road_destructor_38983.jpg)
+<!-- slide -->
+![October 1964 Bert Bentley view of calcining kilns at Bucknall Flint Mill, Ruxley Road (38986)](../public/images/pasttrack_1964_bucknall_flint_mill_kilns_38986.jpg)
+<!-- slide -->
+![October 1964 Bert Bentley view of Bucknall Flint Mill courtyard, Ruxley Road (38987)](../public/images/pasttrack_1964_bucknall_flint_mill_courtyard_38987.jpg)
+<!-- slide -->
+![October 1964 Bert Bentley view looking west along Ruxley Road toward Werrington Road, Bucknall (38933)](../public/images/pasttrack_1964_ruxley_road_west_38933.jpg)
+<!-- slide -->
+![October 1964 Bert Bentley view looking south along Malthouse Road from Ruxley Road, Bucknall (38989)](../public/images/pasttrack_1964_malthouse_road_bucknall_38989.jpg)
+<!-- slide -->
+![October 1964 Bert Bentley view east along Werrington Road from Guy Street, Townsend, Bucknall (38990)](../public/images/pasttrack_1964_werrington_road_townsend_38990.jpg)
+<!-- slide -->
+![October 1964 Bert Bentley view of Bucknall Parish Church Hall on Werrington Road (39145)](../public/images/pasttrack_1964_bucknall_parish_church_hall_39145.jpg)
+<!-- slide -->
+![October 1964 Bert Bentley view of Bucknall Isolation Hospital ward blocks from Cliveden Road (38832)](../public/images/pasttrack_1964_bucknall_hospital_wards_38832.jpg)
+<!-- slide -->
+![1964 Bert Bentley view looking south along Deaville Road from Werrington Road, Townsend, Bucknall (38851)](../public/images/pasttrack_1964_deaville_road_townsend_38851.jpg)
+<!-- slide -->
+![1964 Bert Bentley rural photograph of Great Eaves Farm on Eaves Lane, Bucknall (38855)](../public/images/pasttrack_1964_great_eaves_farm_bucknall_38855.jpg)
+<!-- slide -->
+![October 1964 Bert Bentley view north-east along Little Eaves Lane near Hob Hill cottages, Bucknall (38856)](../public/images/pasttrack_1964_little_eaves_lane_bucknall_38856.jpg)
+<!-- slide -->
+![September 1964 Bert Bentley view north along the Adderley Green to Bucknall mineral railway (38857)](../public/images/pasttrack_1964_adderley_green_mineral_railway_38857.jpg)
+<!-- slide -->
+![September 1964 Bert Bentley view of Twigg Street terraces at Brookhouse Green, Hanley (38826)](../public/images/pasttrack_1964_brookhouse_green_hanley_38826.jpg)
+<!-- slide -->
+![September 1964 Bert Bentley view of Hanley High School across the Causley Brook valley (38980)](../public/images/pasttrack_1964_hanley_high_school_causley_brook_38980.jpg)
+<!-- slide -->
+![October 1964 Bert Bentley view west along Whitehouse Road from Blakelow, Abbey Hulton (33077)](../public/images/pasttrack_1964_whitehouse_road_abbey_hulton_33077.jpg)
+<!-- slide -->
+![June 1964 Bert Bentley view of Hamilton Infants School (founded 1913), Birches Head, Hanley (33014)](../public/images/pasttrack_1964_hamilton_infants_school_33014.jpg)
+<!-- slide -->
+![October 1964 Bert Bentley view of Townsend Chapel at Chapel Street and Werrington Road, Bucknall (38831)](../public/images/pasttrack_1964_townsend_chapel_bucknall_38831.jpg)
+<!-- slide -->
+![October 1964 Bert Bentley view of Bucknall Hospital main entrance gates on Eaves Lane (38833)](../public/images/pasttrack_1964_bucknall_hospital_gates_38833.jpg)
+<!-- slide -->
+![October 1964 Bert Bentley view of the south side of Hanley High School on Corneville Road, Bucknall (38836)](../public/images/pasttrack_1964_hanley_high_school_corneville_road_38836.jpg)
+<!-- slide -->
+![September 1964 Bert Bentley view of Bucknall County Secondary and Infants School, Malthouse Lane (38890)](../public/images/pasttrack_1964_bucknall_secondary_school_malthouse_38890.jpg)
+<!-- slide -->
+![October 1964 Bert Bentley view north along Newhouse Road and Newhouse Court, Bucknall (38891)](../public/images/pasttrack_1964_newhouse_road_court_bucknall_38891.jpg)
+<!-- slide -->
+![October 1964 Bert Bentley view north along Newhouse Road from Werrington Road, Bucknall (38892)](../public/images/pasttrack_1964_newhouse_road_werrington_38892.jpg)
+<!-- slide -->
+![October 1964 Bert Bentley view of Bucknall Workingmen's Club on Marychurch Road, Bucknall (38929)](../public/images/pasttrack_1964_bucknall_workingmens_club_38929.jpg)
+<!-- slide -->
+![October 1964 Bert Bentley view of Stoke-on-Trent Nursing Headquarters at 2 Marychurch Road, Bucknall (38930)](../public/images/pasttrack_1964_nursing_headquarters_marychurch_38930.jpg)
+<!-- slide -->
+![October 1964 Bert Bentley view of Ruxley Road Methodist Chapel at Corneville Road, Bucknall (38934)](../public/images/pasttrack_1964_ruxley_road_methodist_chapel_38934.jpg)
+<!-- slide -->
+![October 1964 Bert Bentley view of Sutton Dwellings Trust commemorative tablet, Greasley Road, Abbey Hulton (33079)](../public/images/pasttrack_1964_sutton_dwellings_trust_abbey_hulton_33079.jpg)
+<!-- slide -->
+![May 1963 Bert Bentley view of the New Post Office at Leek Road and Station Road, Stoke-on-Trent (33082)](../public/images/pasttrack_1963_new_post_office_leek_road_33082.jpg)
+<!-- slide -->
+![September 1963 Bert Bentley view of Goodwin's Engineering Works and Foundry, Ivy House Road, Hanley (38578)](../public/images/pasttrack_1963_goodwin_foundry_ivy_house_38578.jpg)
+<!-- slide -->
+![October 1964 Bert Bentley view of 18th-century Pool House Farm, Bucknall (38852)](../public/images/pasttrack_1964_pool_house_farm_bucknall_38852.jpg)
+<!-- slide -->
+![October 1964 Bert Bentley view south-east from Abbey Lane over old Hanley and Bucknall Colliery site (38825)](../public/images/pasttrack_1964_view_east_abbey_lane_38825.jpg)
+<!-- slide -->
+![October 1964 Bert Bentley view east from old Bucknall Road stone bridge over the River Trent, Hanley (38829)](../public/images/pasttrack_1964_bucknall_road_bridge_trent_38829.jpg)
+<!-- slide -->
+![October 1964 Bert Bentley view of George Edwards' Flint Mill on Ruxley Road, Bucknall (38984)](../public/images/pasttrack_1964_george_edwards_flint_mill_38984.jpg)
+<!-- slide -->
+![October 1964 Bert Bentley view east along Ruxley Road from Bucknall Road junction (38932)](../public/images/pasttrack_1964_ruxley_road_east_bucknall_38932.jpg)
+<!-- slide -->
+![October 1964 Bert Bentley view south down Guy Street from Werrington Road, Bucknall (38885)](../public/images/pasttrack_1964_guy_street_bucknall_38885.jpg)
+<!-- slide -->
+![September 1964 Bert Bentley view of the old Victoria Colliery site from Hyndley Close, Bucknall (38888)](../public/images/pasttrack_1964_victoria_colliery_site_bucknall_38888.jpg)
+<!-- slide -->
+![September 1964 Bert Bentley view of old Victoria Colliery trackway embankment over Fenton Road, Bucknall (38883)](../public/images/pasttrack_1964_colliery_trackway_fenton_road_38883.jpg)
+<!-- slide -->
+![1962 Bert Bentley view of colliery spoil tips and tramways near Fenton Road, Bucknall (39144)](../public/images/pasttrack_1962_spoil_tips_fenton_road_39144.jpg)
+<!-- slide -->
+![October 1964 Bert Bentley view of old Abbey Hulton and Bucknall stone signpost, Bucknall (38853)](../public/images/pasttrack_1964_abbey_hulton_bucknall_signpost_38853.jpg)
 ````
 
 ---

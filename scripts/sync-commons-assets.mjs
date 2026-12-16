@@ -30,6 +30,7 @@ const APPROVED_LICENSE_PATTERNS = [
   /^cc0\b/i,
   /^cc[- ]by(?:-sa)?\s*(?:2\.0|3\.0|4\.0)/i,
   /^open government licence/i,
+  /^ogl\s*v?(?:1\.0|3\.0)\b/i,
 ];
 
 function sleep(ms) {
@@ -73,11 +74,14 @@ export function isApprovedLicense(licenseName) {
 
 export function normalizeLicense(rawLicense, fallbackLicense) {
   const candidate = String(rawLicense || fallbackLicense || '').trim();
+  if (/^cc[- ]by\s*4\.0\b/i.test(candidate)) return 'CC BY 4.0';
   if (/^cc[- ]by-sa\s*2\.0\b/i.test(candidate)) return 'CC BY-SA 2.0';
   if (/^cc[- ]by-sa\s*4\.0\b/i.test(candidate)) return 'CC BY-SA 4.0';
   if (/^odbl\s*1\.0/i.test(candidate)) return 'ODbL 1.0 / CC BY-SA 2.0';
-  if (/^open government licence\s*v?1\.0\b/i.test(candidate)) return 'Open Government Licence v1.0';
-  if (/^open government licence\s*v?3\.0\b/i.test(candidate)) return 'Open Government Licence v3.0';
+  if (/^(?:open government licence|ogl)\s*v?1\.0\b/i.test(candidate))
+    return 'Open Government Licence v1.0';
+  if (/^(?:open government licence|ogl)\s*v?3\.0\b/i.test(candidate))
+    return 'Open Government Licence v3.0';
   if (/^no restrictions$/i.test(candidate)) return 'No restrictions';
   if (/^(?:public domain|pd\b|cc0\b)/i.test(candidate)) return 'Public domain';
   return candidate;
@@ -96,7 +100,7 @@ export function normalizeLicenseUrl(rawUrl, fallbackUrl) {
     let pathname = parsed.pathname;
     if (
       (host === 'creativecommons.org' &&
-        /^\/licenses\/by-sa\/(?:2\.0|3\.0|4\.0)$/i.test(pathname)) ||
+        /^\/licenses\/by(?:-sa)?\/(?:2\.0|3\.0|4\.0)$/i.test(pathname)) ||
       (host === 'www.nationalarchives.gov.uk' &&
         /^\/doc\/open-government-licence\/version\/(?:1|3)$/i.test(pathname)) ||
       (host === 'www.flickr.com' && /^\/commons\/usage$/i.test(pathname))
@@ -467,6 +471,7 @@ export async function syncCommonsAssets(options = {}) {
     apiBaseUrl = DEFAULT_API_BASE_URL,
     fetchImpl = fetch,
     concurrency = DEFAULT_DOWNLOAD_CONCURRENCY,
+    skipExisting = false,
     syncDossier = true,
     silent = false,
   } = options;
@@ -533,6 +538,15 @@ export async function syncCommonsAssets(options = {}) {
   let completedCount = 0;
   const downloadedItems = await mapWithConcurrency(preparedItems, concurrency, async (prepared) => {
     const outputPath = path.join(publicImagesDir, prepared.item.file);
+    if (skipExisting && fs.existsSync(outputPath) && fs.statSync(outputPath).size > 0) {
+      completedCount += 1;
+      if (!silent) {
+        console.log(
+          `[${completedCount}/${catalog.length}] ${prepared.item.file} (cached on disk) · ${prepared.apiLicense}`
+        );
+      }
+      return prepared.manifestEntry;
+    }
     const dl = await downloadAndNormalizeImage(prepared.imageUrl, outputPath, fetchImpl);
     completedCount += 1;
     if (!silent) {
@@ -542,6 +556,9 @@ export async function syncCommonsAssets(options = {}) {
       console.log(
         `[${completedCount}/${catalog.length}] ${prepared.item.file}${resizeNote} · ${(dl.bytes / 1024).toFixed(0)} KiB · ${prepared.apiLicense}`
       );
+    }
+    if (skipExisting) {
+      await sleep(500);
     }
     return prepared.manifestEntry;
   });
@@ -575,7 +592,11 @@ export async function syncCommonsAssets(options = {}) {
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === import.meta.filename) {
-  syncCommonsAssets().catch((err) => {
+  const onlyMissing = process.argv.includes('--only-missing');
+  syncCommonsAssets({
+    skipExisting: onlyMissing,
+    ...(onlyMissing ? { concurrency: 1 } : {}),
+  }).catch((err) => {
     console.error(`Commons asset sync failed: ${err.message}`);
     process.exit(1);
   });

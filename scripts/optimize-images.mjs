@@ -35,6 +35,7 @@ const LOSSLESS_DOCUMENTS = new Set([
   'michelin_1938_mayor_timmis.png',
   'tithe_1840s_finney_plots.png',
   'tna_ir132_6_bucknall.png',
+  'commons_1902_bucknall_hospital_plan_wellcome_v0047600.jpg',
 ]);
 
 export const THUMB_WIDTHS = [480, 640, 800, 1600];

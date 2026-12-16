@@ -213,7 +213,7 @@ describe('Wave 8 utilities', () => {
   it('exposes modular ARCHIVE_SEARCH_PROVIDERS indexing Guided Tours and gallery licences', () => {
     expect(ARCHIVE_SEARCH_PROVIDERS.length).toBeGreaterThanOrEqual(10);
     expect(GUIDED_TOURS).toHaveLength(2);
-    expect(MAP_LANDMARKS).toHaveLength(42);
+    expect(MAP_LANDMARKS).toHaveLength(50);
     expect(Object.keys(LOCAL_MAP_PLATES)).toEqual(
       expect.arrayContaining(['osm', 'esri-aerial', 'nls-6inch', 'nls-1inch'])
     );
@@ -265,7 +265,7 @@ describe('Wave 8 UI components', () => {
     render(<GalleryView onSelectImage={vi.fn()} onJumpToMap={onJumpToMap} />);
 
     await user.click(screen.getByRole('button', { name: /Open & reusable/i }));
-    expect(screen.getByText(/\d+ of 90 pictures/i)).toBeTruthy();
+    expect(screen.getByText(/\d+ of 158 pictures/i)).toBeTruthy();
 
     await user.click(screen.getByRole('button', { name: /Georeferenced only/i }));
     const viewOnMapButtons = screen.getAllByRole('button', { name: /^View on map$/i });
