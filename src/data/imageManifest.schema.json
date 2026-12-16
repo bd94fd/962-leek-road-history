@@ -111,6 +111,13 @@
         },
         "sourceUrl": {
           "$ref": "#/$defs/HttpsUrl"
+        },
+        "focalPosition": {
+          "type": "string",
+          "minLength": 1
+        },
+        "disableAutoTrim": {
+          "type": "boolean"
         }
       },
       "allOf": [

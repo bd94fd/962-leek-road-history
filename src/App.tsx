@@ -17,6 +17,7 @@ import { Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'rea
 import { AccessibleTabList } from './components/AccessibleTabList';
 import { ArchiveSearch } from './components/ArchiveSearch';
 import ExploreTab from './components/ExploreTab';
+import { HorizontalScrollStrip } from './components/HorizontalScrollStrip';
 import { PrintModeContext } from './components/PrintModeContext';
 import { TabErrorBoundary } from './components/TabErrorBoundary';
 import {
@@ -1601,33 +1602,39 @@ export default function App() {
                     </button>
                   </div>
 
-                  <AccessibleTabList
-                    items={HOUSE_SUB_TABS}
-                    activeId={activeHouseSubTab}
-                    onSelect={handleSelectTab}
-                    ariaLabel="Our House sections"
-                    idPrefix="house-tab-"
-                    panelIdPrefix="house-panel-"
-                    tabRefs={houseSubTabRefs}
-                    className="flex flex-nowrap overflow-x-auto no-scrollbar sm:flex-wrap gap-1.5 pb-0.5"
-                    getTabClassName={(active) =>
-                      `inline-flex items-center gap-1.5 shrink-0 whitespace-nowrap min-h-[40px] px-3.5 py-2 rounded-full text-xs sm:text-sm font-medium transition-colors cursor-pointer ${
-                        active
-                          ? 'bg-[#2B3A4A] text-white shadow-xs'
-                          : 'bg-[#F7F4EE] text-[#57524C] border border-control-border hover:bg-[#EFEAE0] hover:text-[#1E1C1A]'
-                      }`
-                    }
-                    renderTabContent={(item) => {
-                      const fullItem = HOUSE_SUB_TABS.find((t) => t.id === item.id);
-                      const Icon = fullItem?.icon ?? BookOpen;
-                      return (
-                        <>
-                          <Icon className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                          <span>{item.label}</span>
-                        </>
-                      );
-                    }}
-                  />
+                  <HorizontalScrollStrip
+                    activeKey={activeHouseSubTab}
+                    surfaceColor="#FFFFFF"
+                    nudgeLabel="Our House sections"
+                  >
+                    <AccessibleTabList
+                      items={HOUSE_SUB_TABS}
+                      activeId={activeHouseSubTab}
+                      onSelect={handleSelectTab}
+                      ariaLabel="Our House sections"
+                      idPrefix="house-tab-"
+                      panelIdPrefix="house-panel-"
+                      tabRefs={houseSubTabRefs}
+                      className="flex flex-nowrap sm:flex-wrap gap-1.5 pb-0.5 w-max sm:w-auto"
+                      getTabClassName={(active) =>
+                        `inline-flex items-center gap-1.5 shrink-0 whitespace-nowrap min-h-[40px] px-3.5 py-2 rounded-full text-xs sm:text-sm font-medium transition-colors cursor-pointer ${
+                          active
+                            ? 'bg-[#2B3A4A] text-white shadow-xs'
+                            : 'bg-[#F7F4EE] text-[#57524C] border border-control-border hover:bg-[#EFEAE0] hover:text-[#1E1C1A]'
+                        }`
+                      }
+                      renderTabContent={(item) => {
+                        const fullItem = HOUSE_SUB_TABS.find((t) => t.id === item.id);
+                        const Icon = fullItem?.icon ?? BookOpen;
+                        return (
+                          <>
+                            <Icon className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                            <span>{item.label}</span>
+                          </>
+                        );
+                      }}
+                    />
+                  </HorizontalScrollStrip>
                 </section>
               )}
 

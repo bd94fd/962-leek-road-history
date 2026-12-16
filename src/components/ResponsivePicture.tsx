@@ -1,4 +1,4 @@
-import type { MouseEventHandler, ReactEventHandler } from 'react';
+import type { CSSProperties, MouseEventHandler, ReactEventHandler } from 'react';
 import type { ImageVariant } from '../data/types';
 
 export type PictureMode = 'thumbnail' | 'responsive' | 'display' | 'full';
@@ -92,6 +92,7 @@ interface ResponsivePictureProps {
   fetchPriority?: 'high' | 'low' | 'auto';
   className?: string;
   pictureClassName?: string;
+  style?: CSSProperties;
   onClick?: MouseEventHandler<HTMLImageElement>;
   onLoad?: ReactEventHandler<HTMLImageElement>;
   onError?: ReactEventHandler<HTMLImageElement>;
@@ -110,6 +111,7 @@ export function ResponsivePicture({
   fetchPriority,
   className,
   pictureClassName,
+  style,
   onClick,
   onLoad,
   onError,
@@ -123,6 +125,13 @@ export function ResponsivePicture({
       ? variant.full
       : (variant.w800 ?? variant.thumbNative ?? variant.full)
     : `/images/${file}`;
+  const resolvedStyle: CSSProperties | undefined =
+    variant?.focalPosition || style
+      ? {
+          ...(variant?.focalPosition ? { objectPosition: variant.focalPosition } : {}),
+          ...style,
+        }
+      : undefined;
 
   return (
     <picture className={pictureClassName}>
@@ -142,6 +151,7 @@ export function ResponsivePicture({
         decoding={decoding}
         fetchPriority={fetchPriority}
         className={className}
+        style={resolvedStyle}
         onClick={onClick}
         onLoad={onLoad}
         onError={onError}

@@ -87,8 +87,9 @@ describe('StoryReaderModal — Listen Together, Spot-It Stamp & Trail Navigation
       />
     );
 
-    // Top trail progress header
-    expect(screen.getByText(/Stop 1 of 4 · Trains & Canal Walk/i)).toBeTruthy();
+    // Top trail progress header (stacked on mobile, inline on sm+)
+    expect(screen.getByText('Stop 1 of 4')).toBeTruthy();
+    expect(screen.getByText('Trains & Canal Walk')).toBeTruthy();
 
     // Play read-aloud
     const playBtn = screen.getByRole('button', { name: 'Play read-aloud' });

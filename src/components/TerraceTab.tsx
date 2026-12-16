@@ -55,9 +55,30 @@ export default function TerraceTab({
   const [copiedBayLink, setCopiedBayLink] = useState(false);
   const selectedHouse = controlledSelectedHouse ?? internalSelectedHouse;
   const bayButtonRefs = useRef<Map<string, HTMLButtonElement>>(new Map());
+  const southStripRef = useRef<HTMLDivElement | null>(null);
+  const northStripRef = useRef<HTMLDivElement | null>(null);
+  const hasCenteredInitialBayRef = useRef(false);
+  const [southFades, setSouthFades] = useState({ left: false, right: false });
+  const [northFades, setNorthFades] = useState({ left: false, right: false });
   const inspectorHeadingRef = useRef<HTMLHeadingElement | null>(null);
   const passageRef = useRef<HTMLDivElement | null>(null);
   const lastHandledFocusKeyRef = useRef<string | null>(null);
+
+  const syncStripFades = useCallback(
+    (el: HTMLDivElement | null, setter: (next: { left: boolean; right: boolean }) => void) => {
+      if (!el) return;
+      const maxScroll = el.scrollWidth - el.clientWidth;
+      if (maxScroll <= 1) {
+        setter({ left: false, right: false });
+        return;
+      }
+      setter({
+        left: el.scrollLeft > 1,
+        right: el.scrollLeft < maxScroll - 1,
+      });
+    },
+    []
+  );
 
   const selectHouse = useCallback(
     (displayLabel: string) => {
@@ -93,6 +114,53 @@ export default function TerraceTab({
     () => TERRACE_BAYS.find((bay) => bay.displayLabel === selectedHouse) ?? TARGET_BAY,
     [selectedHouse]
   );
+
+  // Keep edge fade indicators synced on resize
+  useEffect(() => {
+    const syncAll = () => {
+      syncStripFades(southStripRef.current, setSouthFades);
+      syncStripFades(northStripRef.current, setNorthFades);
+    };
+    syncAll();
+
+    let observer: ResizeObserver | null = null;
+    if (typeof ResizeObserver !== 'undefined') {
+      observer = new ResizeObserver(syncAll);
+      if (southStripRef.current) observer.observe(southStripRef.current);
+      if (northStripRef.current) observer.observe(northStripRef.current);
+    }
+    window.addEventListener('resize', syncAll);
+    return () => {
+      observer?.disconnect();
+      window.removeEventListener('resize', syncAll);
+    };
+  }, [syncStripFades]);
+
+  // Auto-center selected bay on mount (auto) and selection (smooth unless reduced motion) when strip overflows
+  useEffect(() => {
+    if (isPrinting) return;
+    const isInitial = !hasCenteredInitialBayRef.current;
+    hasCenteredInitialBayRef.current = true;
+    const strip = selectedBay.block === 'south' ? southStripRef.current : northStripRef.current;
+    const btn = bayButtonRefs.current.get(selectedBay.displayLabel);
+    if (strip && btn && strip.scrollWidth > strip.clientWidth + 1) {
+      const stripRect = strip.getBoundingClientRect();
+      const btnRect = btn.getBoundingClientRect();
+      const targetLeft =
+        strip.scrollLeft +
+        (btnRect.left - stripRect.left) -
+        (strip.clientWidth - btnRect.width) / 2;
+      const clampedLeft = Math.max(0, Math.min(targetLeft, strip.scrollWidth - strip.clientWidth));
+      const behavior = isInitial || prefersReducedMotion() ? 'auto' : 'smooth';
+      if (typeof strip.scrollTo === 'function') {
+        strip.scrollTo({ left: clampedLeft, behavior });
+      } else {
+        strip.scrollLeft = clampedLeft;
+      }
+    }
+    syncStripFades(southStripRef.current, setSouthFades);
+    syncStripFades(northStripRef.current, setNorthFades);
+  }, [selectedBay.displayLabel, selectedBay.block, isPrinting, syncStripFades]);
 
   const normalizedSelected = normalizeBayHouseNo(selectedBay.displayLabel);
   const selectedSale = salesByHouse.get(normalizedSelected);
@@ -169,7 +237,7 @@ export default function TerraceTab({
         btn?.focus();
         btn?.scrollIntoView?.({
           behavior: prefersReducedMotion() ? 'auto' : 'smooth',
-          inline: 'nearest',
+          inline: 'center',
           block: 'nearest',
         });
       }
@@ -339,17 +407,35 @@ export default function TerraceTab({
             <span className="block text-xs font-mono-ref uppercase text-[#57524C] mb-1.5">
               Southern Block · River Trent Bridge End → Central Passage ({SOUTH_BLOCK.length} bays)
             </span>
-            {/* biome-ignore lint/a11y/useSemanticElements: scrollable bay strip exposes ARIA region landmark */}
-            <div
-              role="region"
-              aria-label="Southern block terrace bays"
-              // biome-ignore lint/a11y/noNoninteractiveTabindex: horizontally scrollable region must be keyboard focusable
-              tabIndex={0}
-              className="relative overflow-x-auto pb-2"
-            >
-              <div className="flex items-stretch gap-1.5 lg:gap-1 w-max lg:w-full lg:grid lg:grid-cols-21">
-                {southBays.map(renderBayButton)}
+            <div className="relative">
+              {/* biome-ignore lint/a11y/useSemanticElements: scrollable bay strip exposes ARIA region landmark */}
+              <div
+                ref={southStripRef}
+                role="region"
+                aria-label="Southern block terrace bays"
+                // biome-ignore lint/a11y/noNoninteractiveTabindex: horizontally scrollable region must be keyboard focusable
+                tabIndex={0}
+                onScroll={() => syncStripFades(southStripRef.current, setSouthFades)}
+                className="relative overflow-x-auto pb-2"
+              >
+                <div className="flex items-stretch gap-1.5 lg:gap-1 w-max lg:w-full lg:grid lg:grid-cols-21">
+                  {southBays.map(renderBayButton)}
+                </div>
               </div>
+              {southFades.left && (
+                <div
+                  aria-hidden="true"
+                  data-testid="south-strip-fade-left"
+                  className="print-hidden lg:hidden pointer-events-none absolute inset-y-0 left-0 w-8 bg-gradient-to-r from-white to-transparent"
+                />
+              )}
+              {southFades.right && (
+                <div
+                  aria-hidden="true"
+                  data-testid="south-strip-fade-right"
+                  className="print-hidden lg:hidden pointer-events-none absolute inset-y-0 right-0 w-8 bg-gradient-to-l from-white to-transparent"
+                />
+              )}
             </div>
           </div>
 
@@ -380,17 +466,35 @@ export default function TerraceTab({
             <span className="block text-xs font-mono-ref uppercase text-[#57524C] mb-1.5">
               Northern Block · Central Passage → Heath House Lane ({NORTH_BLOCK.length} houses)
             </span>
-            {/* biome-ignore lint/a11y/useSemanticElements: scrollable bay strip exposes ARIA region landmark */}
-            <div
-              role="region"
-              aria-label="Northern block terrace bays"
-              // biome-ignore lint/a11y/noNoninteractiveTabindex: horizontally scrollable region must be keyboard focusable
-              tabIndex={0}
-              className="relative overflow-x-auto pb-2"
-            >
-              <div className="flex items-stretch gap-1.5 lg:gap-1 w-max lg:w-full lg:grid lg:grid-cols-20">
-                {northBays.map(renderBayButton)}
+            <div className="relative">
+              {/* biome-ignore lint/a11y/useSemanticElements: scrollable bay strip exposes ARIA region landmark */}
+              <div
+                ref={northStripRef}
+                role="region"
+                aria-label="Northern block terrace bays"
+                // biome-ignore lint/a11y/noNoninteractiveTabindex: horizontally scrollable region must be keyboard focusable
+                tabIndex={0}
+                onScroll={() => syncStripFades(northStripRef.current, setNorthFades)}
+                className="relative overflow-x-auto pb-2"
+              >
+                <div className="flex items-stretch gap-1.5 lg:gap-1 w-max lg:w-full lg:grid lg:grid-cols-20">
+                  {northBays.map(renderBayButton)}
+                </div>
               </div>
+              {northFades.left && (
+                <div
+                  aria-hidden="true"
+                  data-testid="north-strip-fade-left"
+                  className="print-hidden lg:hidden pointer-events-none absolute inset-y-0 left-0 w-8 bg-gradient-to-r from-white to-transparent"
+                />
+              )}
+              {northFades.right && (
+                <div
+                  aria-hidden="true"
+                  data-testid="north-strip-fade-right"
+                  className="print-hidden lg:hidden pointer-events-none absolute inset-y-0 right-0 w-8 bg-gradient-to-l from-white to-transparent"
+                />
+              )}
             </div>
           </div>
         </div>
