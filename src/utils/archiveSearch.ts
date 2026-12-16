@@ -396,7 +396,7 @@ export const ARCHIVE_SEARCH_PROVIDERS: readonly ArchiveSearchProvider[] = [
               title: `${tour.shortTitle} · Stop ${stop.stepNumber}: ${stop.title}`,
               subtitle: `${stop.era} · ${stop.layerNote}`,
               tourId: tour.id,
-              tourStep: stop.stepNumber - 1,
+              tourStep: stop.stepNumber,
             });
           }
         }

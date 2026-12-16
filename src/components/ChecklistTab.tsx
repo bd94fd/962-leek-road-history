@@ -743,7 +743,7 @@ export default function ChecklistTab({
       {/* Quarantined Unverified Leads & Follow-Up Queue */}
       <section
         aria-labelledby="quarantined-leads-heading"
-        className="bg-[#FAF8F4] rounded-xl border border-[#C9B99B] p-6 space-y-4"
+        className="print-hidden bg-[#FAF8F4] rounded-xl border border-[#C9B99B] p-6 space-y-4"
       >
         <div className="flex flex-wrap items-start justify-between gap-2">
           <div className="space-y-1">

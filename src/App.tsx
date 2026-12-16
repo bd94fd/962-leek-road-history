@@ -13,7 +13,7 @@ import {
   Users,
   X,
 } from 'lucide-react';
-import { Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { Suspense, useCallback, useEffect, useMemo, useReducer, useRef, useState } from 'react';
 import { AccessibleTabList } from './components/AccessibleTabList';
 import { ArchiveSearch } from './components/ArchiveSearch';
 import ExploreTab from './components/ExploreTab';
@@ -194,53 +194,82 @@ function TabLoadingFallback() {
   );
 }
 
+interface CanonicalUrlState {
+  tab: TabId;
+  cat: 'All' | GalleryCategory;
+  img: string | null;
+  story: string | null;
+  item: string | null;
+  q: string | null;
+  bay: string;
+  era: HashTimelineEra;
+  compare: string | null;
+  sort: HashGallerySort;
+  lic: HashLicenceTier;
+  geo: boolean;
+  map: MapUrlParams;
+}
+
+function normalizeUrlState(parsed: ArchiveUrlState): CanonicalUrlState {
+  return {
+    tab: parsed.tab,
+    cat: parsed.cat,
+    img: parsed.img ?? null,
+    story: parsed.story ?? null,
+    item: parsed.item ?? null,
+    q: parsed.q ?? null,
+    bay: parsed.bay ?? '962',
+    era: parsed.era ?? 'All',
+    compare: parsed.compare ?? null,
+    sort: parsed.sort ?? 'archive',
+    lic: parsed.lic ?? 'All',
+    geo: Boolean(parsed.geo),
+    map: parsed.map ?? {},
+  };
+}
+
+type UrlStateAction = { type: 'SET'; state: CanonicalUrlState };
+
+function urlStateReducer(_prev: CanonicalUrlState, action: UrlStateAction): CanonicalUrlState {
+  return action.state;
+}
+
 export default function App() {
-  const initialUrlState = useMemo<ArchiveUrlState>(() => {
+  const initialUrlState = useMemo<CanonicalUrlState>(() => {
     if (typeof window === 'undefined') {
-      return {
-        tab: 'explore' as TabId,
-        cat: 'All' as const,
+      return normalizeUrlState({
+        tab: 'explore',
+        cat: 'All',
         img: null,
-        story: null,
-        item: null,
-        q: null,
-        bay: null,
-        era: 'All' as const,
-        compare: null,
-        sort: 'archive' as const,
-        lic: 'All' as const,
-        geo: false,
-        map: {},
-      };
+      });
     }
-    return parseHashState(window.location.hash);
+    return normalizeUrlState(parseHashState(window.location.hash));
   }, []);
 
-  const [activeTab, setActiveTab] = useState<TabId>(initialUrlState.tab);
+  const [urlState, dispatchUrlState] = useReducer(urlStateReducer, initialUrlState);
+  const urlStateRef = useRef<CanonicalUrlState>(urlState);
+  urlStateRef.current = urlState;
+
+  const {
+    tab: activeTab,
+    cat: galleryCategory,
+    compare: galleryComparePairId,
+    sort: gallerySort,
+    lic: galleryLicence,
+    geo: galleryGeoOnly,
+    era: timelineEra,
+    map: mapParams,
+    bay: selectedBay,
+    item: focusedItemId,
+    q: sectionQuery,
+  } = urlState;
+
   const [hasNavigatedTab, setHasNavigatedTab] = useState(false);
   const [hasVisitedMap, setHasVisitedMap] = useState(initialUrlState.tab === 'map');
   const [lastHouseSubTab, setLastHouseSubTab] = useState<HouseSubTabId>(() =>
     getHouseSubTab(initialUrlState.tab)
   );
-  const [galleryCategory, setGalleryCategory] = useState<'All' | GalleryCategory>(
-    initialUrlState.cat
-  );
-  const [galleryComparePairId, setGalleryComparePairId] = useState<string | null>(
-    initialUrlState.compare ?? null
-  );
-  const [gallerySort, setGallerySort] = useState<HashGallerySort>(
-    initialUrlState.sort ?? 'archive'
-  );
-  const [galleryLicence, setGalleryLicence] = useState<HashLicenceTier>(
-    initialUrlState.lic ?? 'All'
-  );
-  const [galleryGeoOnly, setGalleryGeoOnly] = useState<boolean>(Boolean(initialUrlState.geo));
-  const [timelineEra, setTimelineEra] = useState<HashTimelineEra>(initialUrlState.era ?? 'All');
-  const [mapParams, setMapParams] = useState<MapUrlParams>(initialUrlState.map ?? {});
-  const [selectedBay, setSelectedBay] = useState<string>(initialUrlState.bay ?? '962');
-  const [focusedItemId, setFocusedItemId] = useState<string | null>(initialUrlState.item ?? null);
   const [focusRequestNonce, setFocusRequestNonce] = useState(0);
-  const [sectionQuery, setSectionQuery] = useState<string | null>(initialUrlState.q ?? null);
   const [selectedExploreAdventure, setSelectedExploreAdventure] =
     useState<WalkingAdventureId | null>(null);
   const [autoStartMapTour, setAutoStartMapTour] = useState(false);
@@ -255,6 +284,8 @@ export default function App() {
     item: GalleryItem;
     items?: GalleryItem[];
   } | null>(null);
+  const lightboxFileRef = useRef<string | null>(null);
+  lightboxFileRef.current = lightboxState?.item.file ?? null;
   const [storyReaderState, setStoryReaderState] = useState<{
     storyId: string;
     storyIds: readonly string[];
@@ -429,6 +460,21 @@ export default function App() {
     window.history.replaceState(null, '', targetUrl);
   }, []);
 
+  const commitUrlState = useCallback(
+    (patch: Partial<CanonicalUrlState>, historyMode: 'push' | 'replace' | 'none' = 'push') => {
+      const next: CanonicalUrlState = { ...urlStateRef.current, ...patch };
+      urlStateRef.current = next;
+      dispatchUrlState({ type: 'SET', state: next });
+      if (historyMode === 'push') {
+        pushUrlHash(next);
+      } else if (historyMode === 'replace') {
+        replaceUrlHash(next);
+      }
+      return next;
+    },
+    [pushUrlHash, replaceUrlHash]
+  );
+
   // Sync document title with active tab
   useEffect(() => {
     const subtitle = TAB_TITLES[activeTab] ?? TAB_TITLES.explore;
@@ -440,22 +486,15 @@ export default function App() {
   useEffect(() => {
     const syncFromUrl = () => {
       if (isLandmarkHash(window.location.hash)) return;
-      const parsed = parseHashState(window.location.hash);
+      const parsed = normalizeUrlState(parseHashState(window.location.hash));
       setHasNavigatedTab(true);
-      setActiveTab(parsed.tab);
-      setGalleryCategory(parsed.cat);
-      setGalleryComparePairId(parsed.compare ?? null);
-      setGallerySort(parsed.sort ?? 'archive');
-      setGalleryLicence(parsed.lic ?? 'All');
-      setGalleryGeoOnly(Boolean(parsed.geo));
-      setTimelineEra(parsed.era ?? 'All');
-      setMapParams(parsed.map ?? {});
-      setSelectedBay(parsed.bay ?? '962');
-      setFocusedItemId(parsed.item ?? null);
-      setSectionQuery(parsed.q ?? null);
+      urlStateRef.current = parsed;
+      dispatchUrlState({ type: 'SET', state: parsed });
       setAutoStartMapTour(false);
       resolveDeepLinkStory(parsed.story);
-      resolveDeepLinkImage(parsed.img);
+      if (parsed.img !== lightboxFileRef.current) {
+        resolveDeepLinkImage(parsed.img);
+      }
     };
 
     window.addEventListener('hashchange', syncFromUrl);
@@ -468,7 +507,12 @@ export default function App() {
 
   // Print dossier mode hooks (beforeprint/afterprint + matchMedia('print'))
   useEffect(() => {
-    const handleBeforePrint = () => setIsPrinting(true);
+    const handleBeforePrint = () => {
+      for (const loader of PRINT_TAB_LOADERS) {
+        loader().catch(() => {});
+      }
+      setIsPrinting(true);
+    };
     const handleAfterPrint = () => {
       setIsPrinting(false);
       setIsPreparingPrint(false);
@@ -479,7 +523,7 @@ export default function App() {
     const mql = typeof window.matchMedia === 'function' ? window.matchMedia('print') : null;
     const handleMediaChange = (event: MediaQueryListEvent) => {
       if (event.matches) {
-        setIsPrinting(true);
+        handleBeforePrint();
       } else {
         setIsPrinting(false);
         setIsPreparingPrint(false);
@@ -494,66 +538,76 @@ export default function App() {
     };
   }, []);
 
-  // Pre-warm print dossier chunks during browser idle time (skipping Data Saver connections)
-  useEffect(() => {
-    if (typeof window === 'undefined') return;
-    const nav = navigator as Navigator & { connection?: { saveData?: boolean } };
-    if (nav.connection?.saveData) return;
-
-    let cancelled = false;
-    const warmPrintChunks = () => {
-      if (cancelled) return;
-      for (const loader of PRINT_TAB_LOADERS) {
-        loader().catch(() => {});
-      }
-    };
-
-    if (typeof window.requestIdleCallback === 'function') {
-      const idleId = window.requestIdleCallback(warmPrintChunks, { timeout: 4000 });
-      return () => {
-        cancelled = true;
-        window.cancelIdleCallback?.(idleId);
-      };
-    }
-
-    const timerId = window.setTimeout(warmPrintChunks, 2500);
-    return () => {
-      cancelled = true;
-      window.clearTimeout(timerId);
-    };
-  }, []);
-
-  const waitForPrintSectionsReady = useCallback(
-    () =>
-      new Promise<void>((resolve) => {
-        const deadline = Date.now() + 3000;
-        const check = () => {
-          if (!isMountedRef.current) {
-            resolve();
-            return;
-          }
-          const sections = document.querySelectorAll('.print-section').length;
-          const fallbacks = document.querySelectorAll(
-            '[data-testid="tab-loading-fallback"]'
-          ).length;
-          if ((sections >= 8 && fallbacks === 0) || Date.now() >= deadline) {
-            resolve();
-            return;
-          }
-          if (typeof window !== 'undefined' && typeof window.requestAnimationFrame === 'function') {
-            window.requestAnimationFrame(check);
-          } else {
-            setTimeout(check, 16);
-          }
-        };
+  const waitForPrintSectionsReady = useCallback(async () => {
+    await new Promise<void>((resolve) => {
+      const deadline = Date.now() + 3000;
+      const check = () => {
+        if (!isMountedRef.current) {
+          resolve();
+          return;
+        }
+        const sections = document.querySelectorAll('.print-section').length;
+        const fallbacks = document.querySelectorAll('[data-testid="tab-loading-fallback"]').length;
+        if ((sections >= 8 && fallbacks === 0) || Date.now() >= deadline) {
+          resolve();
+          return;
+        }
         if (typeof window !== 'undefined' && typeof window.requestAnimationFrame === 'function') {
           window.requestAnimationFrame(check);
         } else {
           setTimeout(check, 16);
         }
-      }),
-    []
-  );
+      };
+      if (typeof window !== 'undefined' && typeof window.requestAnimationFrame === 'function') {
+        window.requestAnimationFrame(check);
+      } else {
+        setTimeout(check, 16);
+      }
+    });
+
+    if (!isMountedRef.current) return;
+
+    const images = Array.from(document.querySelectorAll<HTMLImageElement>('.print-section img'));
+    if (images.length === 0) return;
+
+    const imageTimeoutMs = 2500;
+    const waitForImage = (img: HTMLImageElement): Promise<void> => {
+      const decodeImage = (): Promise<void> => {
+        if (typeof img.decode === 'function') {
+          return img.decode().catch(() => {});
+        }
+        return Promise.resolve();
+      };
+
+      if (img.complete) {
+        return decodeImage();
+      }
+
+      return new Promise<void>((resolve) => {
+        const settle = () => {
+          img.removeEventListener('load', settle);
+          img.removeEventListener('error', settle);
+          void decodeImage().finally(resolve);
+        };
+        img.addEventListener('load', settle, { once: true });
+        img.addEventListener('error', settle, { once: true });
+      });
+    };
+
+    let timeoutId: ReturnType<typeof setTimeout> | undefined;
+    try {
+      await Promise.race([
+        Promise.allSettled(images.map(waitForImage)),
+        new Promise<void>((resolve) => {
+          timeoutId = setTimeout(resolve, imageTimeoutMs);
+        }),
+      ]);
+    } finally {
+      if (timeoutId !== undefined) {
+        clearTimeout(timeoutId);
+      }
+    }
+  }, []);
 
   const handlePrintDossier = useCallback(async () => {
     if (isPreparingPrint) return;
@@ -653,36 +707,33 @@ export default function App() {
     (tab: TabId) => {
       const resolvedTab: TabId = tab === 'house' ? lastHouseSubTab : tab;
       setHasNavigatedTab(true);
-      setActiveTab(resolvedTab);
-      setFocusedItemId(null);
-      setSectionQuery(null);
       setAutoStartMapTour(false);
-      pushUrlHash({
-        tab: resolvedTab,
-        cat: galleryCategory,
-        img: lightboxState?.item.file ?? null,
-        story: storyReaderState?.storyId ?? null,
-        item: null,
-        q: null,
-        bay: resolvedTab === 'terrace' ? selectedBay : null,
-      });
+      commitUrlState(
+        {
+          tab: resolvedTab,
+          img: lightboxState?.item.file ?? null,
+          story: storyReaderState?.storyId ?? null,
+          item: null,
+          q: null,
+        },
+        'push'
+      );
     },
-    [galleryCategory, lastHouseSubTab, lightboxState, storyReaderState, selectedBay, pushUrlHash]
+    [lastHouseSubTab, lightboxState, storyReaderState, commitUrlState]
   );
 
   const handleSelectTerraceBay = useCallback(
     (house: string) => {
-      setSelectedBay(house);
-      pushUrlHash({
-        tab: 'terrace',
-        cat: galleryCategory,
-        img: lightboxState?.item.file ?? null,
-        item: focusedItemId,
-        q: sectionQuery,
-        bay: house,
-      });
+      commitUrlState(
+        {
+          tab: 'terrace',
+          img: lightboxState?.item.file ?? null,
+          bay: house,
+        },
+        'push'
+      );
     },
-    [galleryCategory, lightboxState, focusedItemId, sectionQuery, pushUrlHash]
+    [lightboxState, commitUrlState]
   );
 
   const handleNavigateFromTerrace = useCallback(
@@ -690,101 +741,88 @@ export default function App() {
       const nextItem = target.item ?? null;
       const nextQ = target.q?.trim() || null;
       setHasNavigatedTab(true);
-      setActiveTab(target.tab);
-      setFocusedItemId(nextItem);
       setFocusRequestNonce((n) => n + 1);
-      setSectionQuery(nextQ);
       setAutoStartMapTour(false);
-      pushUrlHash({
-        tab: target.tab,
-        cat: galleryCategory,
-        img: null,
-        item: nextItem,
-        q: nextQ,
-        bay: target.tab === 'terrace' ? selectedBay : null,
-      });
+      commitUrlState(
+        {
+          tab: target.tab,
+          img: null,
+          item: nextItem,
+          q: nextQ,
+        },
+        'push'
+      );
     },
-    [galleryCategory, selectedBay, pushUrlHash]
+    [commitUrlState]
   );
 
   const handleSectionQueryChange = useCallback(
     (query: string) => {
       const trimmed = query.trim() || null;
-      setSectionQuery(trimmed);
-      replaceUrlHash({
-        tab: activeTab,
-        cat: galleryCategory,
-        img: lightboxState?.item.file ?? null,
-        story: storyReaderState?.storyId ?? null,
-        item: focusedItemId,
-        q: trimmed,
-        bay: activeTab === 'terrace' ? selectedBay : null,
-      });
+      commitUrlState(
+        {
+          img: lightboxState?.item.file ?? null,
+          story: storyReaderState?.storyId ?? null,
+          q: trimmed,
+        },
+        'replace'
+      );
     },
-    [
-      activeTab,
-      galleryCategory,
-      lightboxState,
-      storyReaderState,
-      focusedItemId,
-      selectedBay,
-      replaceUrlHash,
-    ]
+    [lightboxState, storyReaderState, commitUrlState]
   );
 
   const handleStartGuidedWalk = useCallback(() => {
     setHasNavigatedTab(true);
-    setActiveTab('map');
-    setFocusedItemId(null);
-    setSectionQuery(null);
     setActiveMapTrailId(null);
     setAutoStartMapTour(true);
-    pushUrlHash({
-      tab: 'map',
-      cat: galleryCategory,
-      img: null,
-      item: null,
-      q: null,
-    });
-  }, [galleryCategory, pushUrlHash]);
+    commitUrlState(
+      {
+        tab: 'map',
+        img: null,
+        item: null,
+        q: null,
+      },
+      'push'
+    );
+  }, [commitUrlState]);
 
   const handleWalkTrailOnMap = useCallback(
     (trailId: WalkingAdventureId) => {
       setHasNavigatedTab(true);
-      setActiveTab('map');
-      setFocusedItemId(null);
-      setSectionQuery(null);
       setAutoStartMapTour(false);
       setActiveMapTrailId(trailId);
-      pushUrlHash({
-        tab: 'map',
-        cat: galleryCategory,
-        img: null,
-        item: null,
-        q: null,
-      });
+      commitUrlState(
+        {
+          tab: 'map',
+          img: null,
+          item: null,
+          q: null,
+        },
+        'push'
+      );
     },
-    [galleryCategory, pushUrlHash]
+    [commitUrlState]
   );
 
   const handleJumpToMapLandmark = useCallback(
     (landmarkId: string) => {
       setHasNavigatedTab(true);
-      setActiveTab('map');
-      setFocusedItemId(landmarkId);
+      setStoryReaderState(null);
       setFocusRequestNonce((n) => n + 1);
-      setSectionQuery(null);
       setAutoStartMapTour(false);
       setActiveMapTrailId(null);
-      pushUrlHash({
-        tab: 'map',
-        cat: galleryCategory,
-        img: null,
-        item: landmarkId,
-        q: null,
-      });
+      commitUrlState(
+        {
+          tab: 'map',
+          img: null,
+          story: null,
+          item: landmarkId,
+          q: null,
+        },
+        'push'
+      );
     },
-    [galleryCategory, pushUrlHash]
+    [commitUrlState]
   );
 
   const handleSelectSearchHit = useCallback(
@@ -795,59 +833,56 @@ export default function App() {
 
       if (hit.section === 'Stories' && hit.story) {
         const trailIds = getStorySummariesForAdventure(hit.story.adventureId).map((s) => s.id);
-        setActiveTab('explore');
-        setFocusedItemId(null);
-        setSectionQuery(null);
         setStoryReaderState({
           storyId: hit.story.id,
           storyIds: trailIds.length > 0 ? trailIds : [hit.story.id],
         });
-        pushUrlHash({
-          tab: 'explore',
-          cat: galleryCategory,
-          img: null,
-          story: hit.story.id,
-          item: null,
-          q: null,
-        });
+        commitUrlState(
+          {
+            tab: 'explore',
+            img: null,
+            story: hit.story.id,
+            item: null,
+            q: null,
+          },
+          'push'
+        );
         return;
       }
 
       if (hit.adventureId) {
-        setActiveTab('explore');
         setSelectedExploreAdventure(hit.adventureId);
-        setFocusedItemId(null);
-        setSectionQuery(null);
         setFocusRequestNonce((n) => n + 1);
-        pushUrlHash({
-          tab: 'explore',
-          cat: galleryCategory,
-          img: null,
-          item: null,
-          q: null,
-        });
+        commitUrlState(
+          {
+            tab: 'explore',
+            img: null,
+            item: null,
+            q: null,
+          },
+          'push'
+        );
         return;
       }
 
       if (hit.section === 'Guided Tours' && hit.tourId) {
         const nextMap: MapUrlParams = {
-          ...mapParams,
+          ...urlStateRef.current.map,
           tour: hit.tourId,
-          tourStep: hit.tourStep ?? 0,
+          tourStep: hit.tourStep ?? 1,
         };
-        setActiveTab('map');
-        setMapParams(nextMap);
-        setFocusedItemId(null);
-        setSectionQuery(null);
         setActiveMapTrailId(null);
-        pushUrlHash({
-          tab: 'map',
-          cat: galleryCategory,
-          img: null,
-          item: null,
-          q: null,
-          map: nextMap,
-        });
+        commitUrlState(
+          {
+            tab: 'map',
+            img: null,
+            story: null,
+            item: null,
+            q: null,
+            map: nextMap,
+          },
+          'push'
+        );
         return;
       }
 
@@ -855,60 +890,52 @@ export default function App() {
         hit.tab === 'terrace' && hit.id.startsWith('terrace-bay-')
           ? hit.id.slice('terrace-bay-'.length)
           : null;
-      if (bayFromHit) {
-        setSelectedBay(bayFromHit);
-      }
 
       const targetItemId = hit.focusTargetId ?? hit.id;
-      setActiveTab(hit.tab);
-      setFocusedItemId(targetItemId);
       setFocusRequestNonce((n) => n + 1);
-      setSectionQuery(null);
-      pushUrlHash({
-        tab: hit.tab,
-        cat: galleryCategory,
-        img: null,
-        item: targetItemId,
-        q: null,
-        bay: bayFromHit ?? (hit.tab === 'terrace' ? selectedBay : null),
-      });
+      commitUrlState(
+        {
+          tab: hit.tab,
+          img: null,
+          item: targetItemId,
+          q: null,
+          ...(bayFromHit ? { bay: bayFromHit } : {}),
+        },
+        'push'
+      );
     },
-    [galleryCategory, mapParams, selectedBay, pushUrlHash]
+    [commitUrlState]
   );
 
   const handleViewAllInSection = useCallback(
     (tab: TabId, query: string) => {
       const trimmed = query.trim() || null;
       setHasNavigatedTab(true);
-      setActiveTab(tab);
-      setFocusedItemId(null);
       setFocusRequestNonce((n) => n + 1);
-      setSectionQuery(trimmed);
       setAutoStartMapTour(false);
       setMobileSearchOpen(false);
-      pushUrlHash({
-        tab,
-        cat: galleryCategory,
-        img: null,
-        item: null,
-        q: trimmed,
-        bay: tab === 'terrace' ? selectedBay : null,
-      });
+      commitUrlState(
+        {
+          tab,
+          img: null,
+          item: null,
+          q: trimmed,
+        },
+        'push'
+      );
     },
-    [galleryCategory, selectedBay, pushUrlHash]
+    [commitUrlState]
   );
 
   const handleClearFocus = useCallback(() => {
-    setFocusedItemId(null);
-    pushUrlHash({
-      tab: activeTab,
-      cat: galleryCategory,
-      img: lightboxState?.item.file ?? null,
-      item: null,
-      q: sectionQuery,
-      bay: activeTab === 'terrace' ? selectedBay : null,
-    });
-  }, [activeTab, galleryCategory, lightboxState, sectionQuery, selectedBay, pushUrlHash]);
+    commitUrlState(
+      {
+        img: lightboxState?.item.file ?? null,
+        item: null,
+      },
+      'push'
+    );
+  }, [lightboxState, commitUrlState]);
 
   const handleReturnToSearch = useCallback(() => {
     setMobileSearchOpen(true);
@@ -949,219 +976,141 @@ export default function App() {
 
   const handleGalleryCategoryChange = useCallback(
     (cat: 'All' | GalleryCategory) => {
-      setGalleryCategory(cat);
-      pushUrlHash({
-        tab: activeTab,
-        cat,
-        img: lightboxState?.item.file ?? null,
-        item: focusedItemId,
-        q: sectionQuery,
-        compare: galleryComparePairId,
-        sort: gallerySort,
-        lic: galleryLicence,
-        geo: galleryGeoOnly,
-      });
+      commitUrlState(
+        {
+          cat,
+          img: lightboxState?.item.file ?? null,
+        },
+        'push'
+      );
     },
-    [
-      activeTab,
-      lightboxState,
-      focusedItemId,
-      sectionQuery,
-      galleryComparePairId,
-      gallerySort,
-      galleryLicence,
-      galleryGeoOnly,
-      pushUrlHash,
-    ]
+    [lightboxState, commitUrlState]
   );
 
   const handleGalleryCompareChange = useCallback(
     (pairId: string | null) => {
-      setGalleryComparePairId(pairId);
-      pushUrlHash({
-        tab: activeTab,
-        cat: galleryCategory,
-        img: lightboxState?.item.file ?? null,
-        item: focusedItemId,
-        q: sectionQuery,
-        compare: pairId,
-        sort: gallerySort,
-        lic: galleryLicence,
-        geo: galleryGeoOnly,
-      });
+      commitUrlState(
+        {
+          compare: pairId,
+          img: lightboxState?.item.file ?? null,
+        },
+        'push'
+      );
     },
-    [
-      activeTab,
-      galleryCategory,
-      lightboxState,
-      focusedItemId,
-      sectionQuery,
-      gallerySort,
-      galleryLicence,
-      galleryGeoOnly,
-      pushUrlHash,
-    ]
+    [lightboxState, commitUrlState]
   );
 
   const handleGallerySortChange = useCallback(
     (sort: HashGallerySort) => {
-      setGallerySort(sort);
-      replaceUrlHash({
-        tab: activeTab,
-        cat: galleryCategory,
-        img: lightboxState?.item.file ?? null,
-        item: focusedItemId,
-        q: sectionQuery,
-        compare: galleryComparePairId,
-        sort,
-        lic: galleryLicence,
-        geo: galleryGeoOnly,
-      });
+      commitUrlState(
+        {
+          sort,
+          img: lightboxState?.item.file ?? null,
+        },
+        'replace'
+      );
     },
-    [
-      activeTab,
-      galleryCategory,
-      lightboxState,
-      focusedItemId,
-      sectionQuery,
-      galleryComparePairId,
-      galleryLicence,
-      galleryGeoOnly,
-      replaceUrlHash,
-    ]
+    [lightboxState, commitUrlState]
   );
 
   const handleGalleryLicenceChange = useCallback(
     (lic: HashLicenceTier) => {
-      setGalleryLicence(lic);
-      replaceUrlHash({
-        tab: activeTab,
-        cat: galleryCategory,
-        img: lightboxState?.item.file ?? null,
-        item: focusedItemId,
-        q: sectionQuery,
-        compare: galleryComparePairId,
-        sort: gallerySort,
-        lic,
-        geo: galleryGeoOnly,
-      });
+      commitUrlState(
+        {
+          lic,
+          img: lightboxState?.item.file ?? null,
+        },
+        'replace'
+      );
     },
-    [
-      activeTab,
-      galleryCategory,
-      lightboxState,
-      focusedItemId,
-      sectionQuery,
-      galleryComparePairId,
-      gallerySort,
-      galleryGeoOnly,
-      replaceUrlHash,
-    ]
+    [lightboxState, commitUrlState]
   );
 
   const handleGalleryGeoOnlyChange = useCallback(
     (geo: boolean) => {
-      setGalleryGeoOnly(geo);
-      replaceUrlHash({
-        tab: activeTab,
-        cat: galleryCategory,
-        img: lightboxState?.item.file ?? null,
-        item: focusedItemId,
-        q: sectionQuery,
-        compare: galleryComparePairId,
-        sort: gallerySort,
-        lic: galleryLicence,
-        geo,
-      });
+      commitUrlState(
+        {
+          geo,
+          img: lightboxState?.item.file ?? null,
+        },
+        'replace'
+      );
     },
-    [
-      activeTab,
-      galleryCategory,
-      lightboxState,
-      focusedItemId,
-      sectionQuery,
-      galleryComparePairId,
-      gallerySort,
-      galleryLicence,
-      replaceUrlHash,
-    ]
+    [lightboxState, commitUrlState]
   );
+
+  const handleResetGalleryFilters = useCallback(() => {
+    commitUrlState(
+      {
+        cat: 'All',
+        q: null,
+        lic: 'All',
+        geo: false,
+        sort: 'archive',
+        img: lightboxState?.item.file ?? null,
+      },
+      'replace'
+    );
+  }, [lightboxState, commitUrlState]);
 
   const handleTimelineEraChange = useCallback(
     (era: HashTimelineEra) => {
-      setTimelineEra(era);
-      replaceUrlHash({
-        tab: activeTab,
-        cat: galleryCategory,
-        img: lightboxState?.item.file ?? null,
-        item: focusedItemId,
-        q: sectionQuery,
-        era,
-      });
+      commitUrlState(
+        {
+          era,
+          img: lightboxState?.item.file ?? null,
+        },
+        'replace'
+      );
     },
-    [activeTab, galleryCategory, lightboxState, focusedItemId, sectionQuery, replaceUrlHash]
+    [lightboxState, commitUrlState]
   );
 
   const handleMapStateChange = useCallback(
     (nextMap: MapUrlParams, replace = true) => {
-      setMapParams(nextMap);
-      if (activeTab !== 'map') return;
-      const syncFn = replace ? replaceUrlHash : pushUrlHash;
-      syncFn({
-        tab: 'map',
-        cat: galleryCategory,
-        img: lightboxState?.item.file ?? null,
-        story: storyReaderState?.storyId ?? null,
-        item: focusedItemId,
-        q: sectionQuery,
-        map: nextMap,
-      });
+      commitUrlState(
+        {
+          map: nextMap,
+          img: lightboxState?.item.file ?? null,
+          story: storyReaderState?.storyId ?? null,
+        },
+        urlStateRef.current.tab === 'map' ? (replace ? 'replace' : 'push') : 'none'
+      );
     },
-    [
-      activeTab,
-      galleryCategory,
-      lightboxState,
-      storyReaderState,
-      focusedItemId,
-      sectionQuery,
-      pushUrlHash,
-      replaceUrlHash,
-    ]
+    [lightboxState, storyReaderState, commitUrlState]
   );
 
   const handleInspectHouseFromPrices = useCallback(
     (houseLabel: string) => {
       setHasNavigatedTab(true);
-      setSelectedBay(houseLabel);
-      setActiveTab('terrace');
-      setFocusedItemId(null);
-      setSectionQuery(null);
-      pushUrlHash({
-        tab: 'terrace',
-        cat: galleryCategory,
-        img: null,
-        item: null,
-        q: null,
-        bay: houseLabel,
-      });
+      commitUrlState(
+        {
+          tab: 'terrace',
+          bay: houseLabel,
+          img: null,
+          item: null,
+          q: null,
+        },
+        'push'
+      );
     },
-    [galleryCategory, pushUrlHash]
+    [commitUrlState]
   );
 
   const openLightbox = useCallback(
     (item: GalleryItem, items?: GalleryItem[]) => {
       deepLinkRequestRef.current += 1;
+      lightboxFileRef.current = item.file;
       setLightboxState({ item, items });
-      pushUrlHash({
-        tab: activeTab,
-        cat: galleryCategory,
-        img: item.file,
-        story: storyReaderState?.storyId ?? null,
-        item: focusedItemId,
-        q: sectionQuery,
-      });
+      commitUrlState(
+        {
+          img: item.file,
+          story: storyReaderState?.storyId ?? null,
+        },
+        'push'
+      );
     },
-    [activeTab, galleryCategory, storyReaderState, focusedItemId, sectionQuery, pushUrlHash]
+    [storyReaderState, commitUrlState]
   );
 
   const openSearchGalleryItem = useCallback(
@@ -1183,31 +1132,31 @@ export default function App() {
 
   const navigateLightbox = useCallback(
     (item: GalleryItem) => {
+      lightboxFileRef.current = item.file;
       setLightboxState((prev) => (prev ? { ...prev, item } : { item }));
-      pushUrlHash({
-        tab: activeTab,
-        cat: galleryCategory,
-        img: item.file,
-        story: storyReaderState?.storyId ?? null,
-        item: focusedItemId,
-        q: sectionQuery,
-      });
+      commitUrlState(
+        {
+          img: item.file,
+          story: storyReaderState?.storyId ?? null,
+        },
+        'push'
+      );
     },
-    [activeTab, galleryCategory, storyReaderState, focusedItemId, sectionQuery, pushUrlHash]
+    [storyReaderState, commitUrlState]
   );
 
   const closeLightbox = useCallback(() => {
     deepLinkRequestRef.current += 1;
+    lightboxFileRef.current = null;
     setLightboxState(null);
-    pushUrlHash({
-      tab: activeTab,
-      cat: galleryCategory,
-      img: null,
-      story: storyReaderState?.storyId ?? null,
-      item: focusedItemId,
-      q: sectionQuery,
-    });
-  }, [activeTab, galleryCategory, storyReaderState, focusedItemId, sectionQuery, pushUrlHash]);
+    commitUrlState(
+      {
+        img: null,
+        story: storyReaderState?.storyId ?? null,
+      },
+      'push'
+    );
+  }, [storyReaderState, commitUrlState]);
 
   const openStoryReader = useCallback(
     (storyOrId: string | { id: string }, listOrIds: readonly (string | { id: string })[]) => {
@@ -1217,16 +1166,15 @@ export default function App() {
         storyId,
         storyIds: storyIds.length > 0 ? storyIds : [storyId],
       });
-      pushUrlHash({
-        tab: activeTab,
-        cat: galleryCategory,
-        img: lightboxState?.item.file ?? null,
-        story: storyId,
-        item: focusedItemId,
-        q: sectionQuery,
-      });
+      commitUrlState(
+        {
+          img: lightboxState?.item.file ?? null,
+          story: storyId,
+        },
+        'push'
+      );
     },
-    [activeTab, galleryCategory, lightboxState, focusedItemId, sectionQuery, pushUrlHash]
+    [lightboxState, commitUrlState]
   );
 
   const navigateStoryReaderId = useCallback(
@@ -1234,29 +1182,27 @@ export default function App() {
       setStoryReaderState((prev) =>
         prev ? { ...prev, storyId } : { storyId, storyIds: [storyId] }
       );
-      replaceUrlHash({
-        tab: activeTab,
-        cat: galleryCategory,
-        img: lightboxState?.item.file ?? null,
-        story: storyId,
-        item: focusedItemId,
-        q: sectionQuery,
-      });
+      commitUrlState(
+        {
+          img: lightboxState?.item.file ?? null,
+          story: storyId,
+        },
+        'replace'
+      );
     },
-    [activeTab, galleryCategory, lightboxState, focusedItemId, sectionQuery, replaceUrlHash]
+    [lightboxState, commitUrlState]
   );
 
   const closeStoryReader = useCallback(() => {
     setStoryReaderState(null);
-    pushUrlHash({
-      tab: activeTab,
-      cat: galleryCategory,
-      img: lightboxState?.item.file ?? null,
-      story: null,
-      item: focusedItemId,
-      q: sectionQuery,
-    });
-  }, [activeTab, galleryCategory, lightboxState, focusedItemId, sectionQuery, pushUrlHash]);
+    commitUrlState(
+      {
+        img: lightboxState?.item.file ?? null,
+        story: null,
+      },
+      'push'
+    );
+  }, [lightboxState, commitUrlState]);
 
   const renderActiveHouseSubTabContent = () => (
     <TabErrorBoundary
@@ -1529,11 +1475,7 @@ export default function App() {
                     key={`print-gallery-${lazyRetryTick}`}
                     fallback={<TabLoadingFallback />}
                   >
-                    <GalleryView
-                      category={galleryCategory}
-                      onCategoryChange={handleGalleryCategoryChange}
-                      onSelectImage={openLightbox}
-                    />
+                    <GalleryView category="All" onSelectImage={openLightbox} />
                   </Suspense>
                 </TabErrorBoundary>
               </div>
@@ -1708,6 +1650,7 @@ export default function App() {
                             onLicenceTierChange={handleGalleryLicenceChange}
                             geoOnly={galleryGeoOnly}
                             onGeoOnlyChange={handleGalleryGeoOnlyChange}
+                            onResetFilters={handleResetGalleryFilters}
                           />
                         )}
                       </Suspense>

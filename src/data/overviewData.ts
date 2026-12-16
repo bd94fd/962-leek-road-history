@@ -1,5 +1,6 @@
 import heroManifest from './heroManifest.json';
 import heroVariant from './heroVariant.json';
+import type { SourceId } from './sources';
 import type { AuditCorrection, GalleryItem, ImageVariant, KeyFact, VideoLink } from './types';
 
 /**
@@ -116,6 +117,22 @@ export const OVERVIEW_CONTEXT_ITEMS: readonly OverviewContextItem[] = [
     searchText:
       'Flood & Planning References: Inside/adjacent to Environment Agency Flood Warning Area 033FWF3TRENT03 (River Trent at Abbey Hulton and Bucknall); nearby land off Leek Road (0.31 ha) is logged on the Brownfield Land Register as ref 61283 (2022-04-01, not-permissioned, Permission Expired), superseding earlier site 0363.',
   },
+];
+
+export const GEOLOGY_SOURCE_IDS: SourceId[] = [
+  'bgs_geology',
+  'bgs_boreholes_1971_cromer',
+  'bgs_boreholes_1973_leek_rd',
+  'bgs_boreholes_1974_sewer',
+  'bgs_boreholes_1981_1044',
+  'coal_authority_2026',
+  'ea_flood_warning',
+  'ea_station_4040',
+  'ea_flood_alert_033waf309',
+  'planning_caldon_conservation_21',
+  'planning_stoke_aqma_35060',
+  'brownfield_61283',
+  'brownfield_0363',
 ];
 
 export const VIDEOS: VideoLink[] = [

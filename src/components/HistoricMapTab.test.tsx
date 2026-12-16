@@ -1154,4 +1154,49 @@ describe('HistoricMapTab component', () => {
     expect(screen.getAllByText(/NHLE 1119707/i).length).toBeGreaterThan(0);
     expect(screen.getAllByText(/NHLE 1297963/i).length).toBeGreaterThan(0);
   });
+
+  it('reactively syncs initialMapParams changes after initial mount without echoing back', async () => {
+    const onMapStateChange = vi.fn();
+    const { rerender } = render(
+      <HistoricMapTab
+        onSelectImage={vi.fn()}
+        initialMapParams={{ tour: 'chronological-era', tourStep: 2 }}
+        onMapStateChange={onMapStateChange}
+      />
+    );
+
+    const tourRegion = screen.getByRole('complementary', { name: 'Guided Era Tour' });
+    expect(
+      within(tourRegion).getByRole('heading', {
+        level: 3,
+        name: /Biddulph Valley Railway & Hanley–Bucknall Colliery/i,
+      })
+    ).toBeTruthy();
+    onMapStateChange.mockClear();
+
+    rerender(
+      <HistoricMapTab
+        onSelectImage={vi.fn()}
+        initialMapParams={{ tour: 'chronological-era', tourStep: 5 }}
+        onMapStateChange={onMapStateChange}
+      />
+    );
+
+    const updatedTourRegion = screen.getByRole('complementary', { name: 'Guided Era Tour' });
+    const step5Btn = within(updatedTourRegion).getByRole('button', { name: /^5\./ });
+    expect(step5Btn.getAttribute('aria-current')).toBe('step');
+    expect(onMapStateChange).not.toHaveBeenCalled();
+
+    rerender(
+      <HistoricMapTab
+        onSelectImage={vi.fn()}
+        initialMapParams={{ opacity: 35 }}
+        onMapStateChange={onMapStateChange}
+      />
+    );
+
+    const opacitySlider = screen.getByRole('slider') as HTMLInputElement;
+    expect(opacitySlider.value).toBe('35');
+    expect(onMapStateChange).not.toHaveBeenCalled();
+  });
 });

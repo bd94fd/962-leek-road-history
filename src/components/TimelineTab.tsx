@@ -131,9 +131,6 @@ export default function TimelineTab({
 
   useEffect(() => {
     if (initialQuery !== undefined) {
-      if (initialQuery != null && initialQuery.trim().length > 0) {
-        setSelectedEra('All');
-      }
       setKeyword(initialQuery ?? '');
       if (
         initialQuery != null &&
@@ -144,7 +141,7 @@ export default function TimelineTab({
         searchInputRef.current?.focus();
       }
     }
-  }, [initialQuery, focusRequestNonce, setSelectedEra]);
+  }, [initialQuery, focusRequestNonce]);
 
   const handleKeywordChange = (next: string) => {
     setKeyword(next);
@@ -398,7 +395,7 @@ export default function TimelineTab({
                             sizes="(min-width: 768px) 176px, 92vw"
                             width={leadPhoto.variant?.width ?? 480}
                             height={leadPhoto.variant?.height ?? 320}
-                            loading="lazy"
+                            loading={isPrinting ? 'eager' : 'lazy'}
                             decoding="async"
                             pictureClassName="block w-full"
                             className="w-full h-36 md:h-32 object-cover group-hover:scale-[1.02] transition-transform duration-200 motion-reduce:transform-none"
@@ -448,7 +445,10 @@ export default function TimelineTab({
                         <EvidencePills items={evidenceItems} onSelectImage={onSelectImage} />
                       )}
 
-                      <details className="pt-2 border-t border-[#E5DEC9]/80 text-xs">
+                      <details
+                        open={isPrinting || undefined}
+                        className="pt-2 border-t border-[#E5DEC9]/80 text-xs"
+                      >
                         <summary className="list-none inline-flex items-center gap-1.5 min-h-[24px] text-[#57524C] hover:text-[#1E1C1A] font-medium cursor-pointer py-0.5">
                           <span>Sources ({ev.sourceIds.length})</span>
                           <ChevronDown className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />

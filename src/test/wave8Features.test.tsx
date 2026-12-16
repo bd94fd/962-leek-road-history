@@ -259,14 +259,18 @@ describe('Wave 8 UI components', () => {
     expect(screen.getByRole('button', { name: /^Now \(/i })).toBeTruthy();
   });
 
-  it('supports GalleryView Then & Now mode, sorting, licence filters, and georeferenced toggle', async () => {
+  it('supports GalleryView Then & Now mode, sorting, era filters, URL licence filter, and georeferenced toggle', async () => {
     const user = userEvent.setup();
     const onJumpToMap = vi.fn();
-    render(<GalleryView onSelectImage={vi.fn()} onJumpToMap={onJumpToMap} />);
+    render(<GalleryView onSelectImage={vi.fn()} onJumpToMap={onJumpToMap} licenceTier="open" />);
 
-    await user.click(screen.getByRole('button', { name: /Open & reusable/i }));
+    expect(
+      screen.getByRole('button', { name: /Clear licence filter \(Open & reusable\)/i })
+    ).toBeTruthy();
+    await user.click(screen.getByRole('button', { name: /1950s-1960s/i }));
     expect(screen.getByText(/\d+ of 158 pictures/i)).toBeTruthy();
 
+    await user.click(screen.getByRole('button', { name: /All eras/i }));
     await user.click(screen.getByRole('button', { name: /Georeferenced only/i }));
     const viewOnMapButtons = screen.getAllByRole('button', { name: /^View on map$/i });
     expect(viewOnMapButtons.length).toBeGreaterThan(0);

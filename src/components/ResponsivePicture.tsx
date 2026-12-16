@@ -1,5 +1,11 @@
-import type { CSSProperties, MouseEventHandler, ReactEventHandler } from 'react';
+import {
+  type CSSProperties,
+  type MouseEventHandler,
+  type ReactEventHandler,
+  useContext,
+} from 'react';
 import type { ImageVariant } from '../data/types';
+import { PrintModeContext } from './CitationList';
 
 export type PictureMode = 'thumbnail' | 'responsive' | 'display' | 'full';
 
@@ -116,6 +122,8 @@ export function ResponsivePicture({
   onLoad,
   onError,
 }: ResponsivePictureProps) {
+  const isPrinting = useContext(PrintModeContext);
+  const resolvedLoading = isPrinting ? 'eager' : loading;
   const avifSrcSet = buildAvifSrcSet(variant, mode);
   const webpSrcSet = buildWebpSrcSet(variant, mode);
   const resolvedWidth = width ?? variant?.width;
@@ -147,7 +155,7 @@ export function ResponsivePicture({
         alt={alt}
         width={resolvedWidth}
         height={resolvedHeight}
-        loading={loading}
+        loading={resolvedLoading}
         decoding={decoding}
         fetchPriority={fetchPriority}
         className={className}

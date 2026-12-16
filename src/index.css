@@ -318,6 +318,11 @@ dialog.lightbox-dialog[open]::backdrop {
   contain-intrinsic-size: auto 280px;
 }
 
+.print-section .gallery-card {
+  content-visibility: visible;
+  contain-intrinsic-size: none;
+}
+
 @media print {
   @page {
     margin: 14mm;
