@@ -209,6 +209,7 @@ describe('Guided Era Tour interaction in HistoricMapTab', () => {
       })
     ).toBeTruthy();
     const slider = screen.getByLabelText(/Time-Travel Opacity/i) as HTMLInputElement;
+    await user.click(screen.getByRole('button', { name: /Layers & Filters/i }));
     const historicSelect = screen.getByLabelText(/Historic OS Map Overlay/i) as HTMLSelectElement;
     expect(slider.value).toBe('85');
     expect(historicSelect.value).toBe('nls-1inch');
@@ -241,7 +242,10 @@ describe('Guided Era Tour interaction in HistoricMapTab', () => {
       })
     ).toBeTruthy();
     expect(slider.value).toBe('75');
-    expect(historicSelect.value).toBe('nls-6inch');
+    await user.click(screen.getByRole('button', { name: /Layers & Filters/i }));
+    expect((screen.getByLabelText(/Historic OS Map Overlay/i) as HTMLSelectElement).value).toBe(
+      'nls-6inch'
+    );
     expect(
       screen.getByRole('button', { name: /Coal Seams & Faults/i }).getAttribute('aria-pressed')
     ).toBe('true');
@@ -263,7 +267,10 @@ describe('Guided Era Tour interaction in HistoricMapTab', () => {
     await user.click(stop3Pill);
     expect(stop3Pill.getAttribute('aria-current')).toBe('step');
     expect(slider.value).toBe('80');
-    expect(historicSelect.value).toBe('nls-6inch');
+    await user.click(screen.getByRole('button', { name: /Layers & Filters/i }));
+    expect((screen.getByLabelText(/Historic OS Map Overlay/i) as HTMLSelectElement).value).toBe(
+      'nls-6inch'
+    );
     expect(
       screen.getByRole('button', { name: /Trent Terrace Footprint/i }).getAttribute('aria-pressed')
     ).toBe('true');
@@ -302,6 +309,7 @@ describe('Guided Era Tour interaction in HistoricMapTab', () => {
     const stop6Pill = within(tourBeforePrev).getByRole('button', { name: /6\.\s*2009–2026/i });
     await user.click(stop6Pill);
     expect(slider.value).toBe('0');
+    await user.click(screen.getByRole('button', { name: /Layers & Filters/i }));
     expect(
       screen.getByRole('button', { name: 'Aerial Satellite' }).getAttribute('aria-pressed')
     ).toBe('true');

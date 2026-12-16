@@ -17,14 +17,27 @@ export interface MapBaseLayer {
 }
 
 export interface HistoricOverlayLayer {
-  id: 'nls-6inch' | 'nls-1inch';
+  id: 'nls-6inch' | 'nls-1inch' | 'bucknall-hospital-1902';
   label: string;
+  shortLabel: string;
   era: string;
   description: string;
-  url: string;
+  url?: string;
   attribution: string;
   maxZoom: number;
   maxNativeZoom: number;
+}
+
+export interface HistoricAerialView {
+  id: string;
+  archiveRef: string;
+  year: string;
+  title: string;
+  viewDirection: string;
+  lat: number;
+  lon: number;
+  imageFile: string;
+  sourceId: SourceId;
 }
 
 export interface GeologyWmsOverlay {
@@ -94,11 +107,18 @@ export interface GuidedTour {
   stops: readonly GuidedTourStop[];
 }
 
+export interface LocalMapSheet {
+  imageFile: string;
+  label: string;
+  bounds: [[number, number], [number, number]];
+}
+
 export interface LocalMapPlate {
   layerId: MapBaseLayer['id'] | HistoricOverlayLayer['id'];
   label: string;
   imageFile: string;
   bounds: [[number, number], [number, number]];
+  sheets?: readonly LocalMapSheet[];
 }
 
 export const LOCAL_MAP_PLATES: Readonly<Record<LocalMapPlate['layerId'], LocalMapPlate>> = {
@@ -122,11 +142,45 @@ export const LOCAL_MAP_PLATES: Readonly<Record<LocalMapPlate['layerId'], LocalMa
   },
   'nls-6inch': {
     layerId: 'nls-6inch',
-    label: 'Local 1883–1894 OS Six-Inch Staffs 012-SW Plate',
+    label: 'Local 1883–1894 OS Six-Inch 4-Sheet Mosaic (Staffs 012-SW/SE & 018-NW/NE)',
     imageFile: 'commons_1883_1894_os_six_inch_staffs_012_sw.jpg',
     bounds: [
-      [53.0185, -2.1675],
-      [53.0355, -2.1385],
+      [53.0015, -2.1675],
+      [53.0355, -2.1095],
+    ],
+    sheets: [
+      {
+        imageFile: 'commons_1883_1894_os_six_inch_staffs_012_sw.jpg',
+        label: 'OS Six-Inch Staffs 012-SW (Bucknall, Trent Terrace & Hanley North)',
+        bounds: [
+          [53.0185, -2.1675],
+          [53.0355, -2.1385],
+        ],
+      },
+      {
+        imageFile: 'commons_1883_1894_os_six_inch_staffs_012_se.jpg',
+        label: 'OS Six-Inch Staffs 012-SE (Eastern Bucknall, Eaves Lane & Bucknall Hospital)',
+        bounds: [
+          [53.0185, -2.1385],
+          [53.0355, -2.1095],
+        ],
+      },
+      {
+        imageFile: 'commons_1883_1894_os_six_inch_staffs_018_nw.jpg',
+        label: 'OS Six-Inch Staffs 018-NW (Hanley, Ivy House, Caldon Canal & Berry Hill)',
+        bounds: [
+          [53.0015, -2.1675],
+          [53.0185, -2.1385],
+        ],
+      },
+      {
+        imageFile: 'commons_1883_1894_os_six_inch_staffs_018_ne.jpg',
+        label: 'OS Six-Inch Staffs 018-NE (Adderley Green, Bucknall Mineral Railway & Ubberley)',
+        bounds: [
+          [53.0015, -2.1385],
+          [53.0185, -2.1095],
+        ],
+      },
     ],
   },
   'nls-1inch': {
@@ -136,6 +190,15 @@ export const LOCAL_MAP_PLATES: Readonly<Record<LocalMapPlate['layerId'], LocalMa
     bounds: [
       [53.0155, -2.1725],
       [53.0385, -2.1325],
+    ],
+  },
+  'bucknall-hospital-1902': {
+    layerId: 'bucknall-hospital-1902',
+    label: '1902 Bucknall Hospital Architectural Block Plan (Wellcome V0047600)',
+    imageFile: 'commons_1902_bucknall_hospital_plan_wellcome_v0047600.jpg',
+    bounds: [
+      [53.0294, -2.1362],
+      [53.0322, -2.1314],
     ],
   },
 };
@@ -165,9 +228,10 @@ export const HISTORIC_OVERLAYS: readonly HistoricOverlayLayer[] = [
   {
     id: 'nls-6inch',
     label: 'OS 6-inch 2nd Ed. (1888–1913)',
+    shortLabel: 'OS 6-inch (1888–1913)',
     era: '1888–1913',
     description:
-      'Ordnance Survey Six-inch to the mile County Series via National Library of Scotland open tiles.',
+      'Ordnance Survey Six-inch to the mile County Series via National Library of Scotland open tiles (4-sheet local mosaic offline).',
     url: 'https://mapseries-tilesets.s3.amazonaws.com/os/6inchsecond/{z}/{x}/{y}.png',
     attribution:
       'Historic Map: <a href="https://maps.nls.uk/" target="_blank" rel="noopener noreferrer">National Library of Scotland<span class="sr-only"> (opens in new tab)</span></a> (OS 6-inch, 1888–1913)',
@@ -177,6 +241,7 @@ export const HISTORIC_OVERLAYS: readonly HistoricOverlayLayer[] = [
   {
     id: 'nls-1inch',
     label: 'OS One-Inch 2nd Ed. (1898–1904)',
+    shortLabel: 'OS One-Inch (1898–1904)',
     era: '1898–1904',
     description:
       'Regional Ordnance Survey One-Inch Revised New Series showing the Hanley–Bucknall–Leek turnpike corridor.',
@@ -185,6 +250,88 @@ export const HISTORIC_OVERLAYS: readonly HistoricOverlayLayer[] = [
       'Historic Map: <a href="https://maps.nls.uk/" target="_blank" rel="noopener noreferrer">National Library of Scotland<span class="sr-only"> (opens in new tab)</span></a> (OS One-Inch, 1898–1904)',
     maxZoom: 17,
     maxNativeZoom: 15,
+  },
+  {
+    id: 'bucknall-hospital-1902',
+    label: '1902 Bucknall Hospital Block Plan (Wellcome V0047600)',
+    shortLabel: '1902 Hospital Plan',
+    era: '1902',
+    description:
+      'Verified 1902 architectural site and ward block plan of the Hanley, Stoke & Fenton Joint Infectious Diseases Hospital off Eaves Lane, Bucknall (local archival plate).',
+    attribution:
+      'Block Plan: <a href="https://wellcomecollection.org/" target="_blank" rel="noopener noreferrer">Wellcome Collection<span class="sr-only"> (opens in new tab)</span></a> (V0047600, CC BY 4.0)',
+    maxZoom: 19,
+    maxNativeZoom: 18,
+  },
+];
+
+export const HISTORIC_AERIAL_VIEWS: readonly HistoricAerialView[] = [
+  {
+    id: 'aerial-epw053357',
+    archiveRef: 'EPW053357',
+    year: '1937',
+    title: 'Residential Area off Bucknall New Road, Hanley',
+    viewDirection: 'Looking east across interwar terraces and potbanks towards Bucknall',
+    lat: 53.0258,
+    lon: -2.1618,
+    imageFile: 'bfa_1937_epw053357_bucknall_new_road.jpg',
+    sourceId: 'bfa_epw053357',
+  },
+  {
+    id: 'aerial-epw036110',
+    archiveRef: 'EPW036110',
+    year: '1931',
+    title: 'Trent Sanitary Works & Environs from the East, Hanley',
+    viewDirection: 'Looking west over Trent Sanitary Works and bottle kilns from Bucknall side',
+    lat: 53.0226,
+    lon: -2.1642,
+    imageFile: 'bfa_1931_epw036110_trent_sanitary_works_east.jpg',
+    sourceId: 'bfa_epw036110',
+  },
+  {
+    id: 'aerial-epw053358',
+    archiveRef: 'EPW053358',
+    year: '1937',
+    title: 'Trent Sanitary Works (Earthenware), Hanley',
+    viewDirection: 'Looking across the earthenware manufactory, kilns and canal basin',
+    lat: 53.0221,
+    lon: -2.1665,
+    imageFile: 'bfa_1937_epw053358_trent_sanitary_works.jpg',
+    sourceId: 'bfa_epw053358',
+  },
+  {
+    id: 'aerial-epw042671',
+    archiveRef: 'EPW042671',
+    year: '1933',
+    title: 'Harrison & Son Phoenix Chemical Works, Hanley',
+    viewDirection: 'Looking over Phoenix Chemical Works chimneys and Caldon Canal wharves',
+    lat: 53.0205,
+    lon: -2.1682,
+    imageFile: 'bfa_1933_epw042671_phoenix_chemical_works.jpg',
+    sourceId: 'bfa_epw042671',
+  },
+  {
+    id: 'aerial-epw042669',
+    archiveRef: 'EPW042669',
+    year: '1933',
+    title: 'Stoke-on-Trent Electricity Works & Flint Mills, Caldon Canal',
+    viewDirection: 'Looking along the cooling towers and flint mills lining the Caldon Canal',
+    lat: 53.0208,
+    lon: -2.1712,
+    imageFile: 'bfa_1933_epw042669_electricity_works_caldon_canal.jpg',
+    sourceId: 'bfa_epw042669',
+  },
+  {
+    id: 'aerial-epw036108',
+    archiveRef: 'EPW036108',
+    year: '1931',
+    title: 'Hanley Park, Caldon Canal & Environs, Hanley',
+    viewDirection:
+      'Looking north-east across Hanley Park and the winding Caldon Canal towards the Trent valley',
+    lat: 53.0168,
+    lon: -2.1745,
+    imageFile: 'bfa_1931_epw036108_hanley_park_caldon_canal.jpg',
+    sourceId: 'bfa_epw036108',
   },
 ];
 

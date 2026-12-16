@@ -1,4 +1,4 @@
-import type { GalleryCategory, TimelineEvent } from '../data/types';
+import { type GalleryCategory, TIMELINE_ERAS, type TimelineEvent } from '../data/types';
 
 export type PrimaryNavId = 'explore' | 'map' | 'gallery' | 'timeline' | 'house';
 
@@ -17,7 +17,7 @@ export type TabId =
   | 'house';
 
 export type HashBaseLayerId = 'osm' | 'esri-aerial';
-export type HashHistoricLayerId = 'nls-6inch' | 'nls-1inch';
+export type HashHistoricLayerId = 'nls-6inch' | 'nls-1inch' | 'bucknall-hospital-1902';
 export type HashWmsId = 'bgs-bedrock' | 'bgs-superficial' | 'bgs-linear' | 'bgs-artificial';
 export type HashPinFilter =
   'All' | 'Core Landmark' | 'Terrace & Architecture' | 'Historic Photo' | 'Geology & Mining';
@@ -47,7 +47,11 @@ export const HOUSE_SUB_TABS: readonly HouseSubTabId[] = [
 ];
 
 const VALID_BASE_LAYERS: readonly HashBaseLayerId[] = ['osm', 'esri-aerial'];
-const VALID_HISTORIC_LAYERS: readonly HashHistoricLayerId[] = ['nls-6inch', 'nls-1inch'];
+const VALID_HISTORIC_LAYERS: readonly HashHistoricLayerId[] = [
+  'nls-6inch',
+  'nls-1inch',
+  'bucknall-hospital-1902',
+];
 const VALID_WMS_IDS: readonly HashWmsId[] = [
   'bgs-bedrock',
   'bgs-superficial',
@@ -70,16 +74,7 @@ const VALID_GALLERY_SORTS: readonly HashGallerySort[] = [
 const VALID_LICENCE_TIERS: readonly HashLicenceTier[] = ['All', 'open', 'public-domain', 'private'];
 export const DEFAULT_HISTORIC_OPACITY = 65;
 
-const VALID_TIMELINE_ERAS: readonly HashTimelineEra[] = [
-  'All',
-  'Medieval',
-  'Georgian',
-  'Victorian',
-  'Edwardian & WWI',
-  'Interwar & WWII',
-  'Post-War',
-  'Modern',
-];
+const VALID_TIMELINE_ERAS: readonly HashTimelineEra[] = ['All', ...TIMELINE_ERAS];
 
 export function isHouseTab(tab: TabId): boolean {
   return (

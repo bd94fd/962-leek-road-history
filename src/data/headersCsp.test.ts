@@ -43,7 +43,7 @@ function parseCspDirectives(csp: string): Map<string, string[]> {
 function getExpectedMapOrigins(): string[] {
   const urls = [
     ...BASE_LAYERS.map((layer) => layer.url),
-    ...HISTORIC_OVERLAYS.map((layer) => layer.url),
+    ...HISTORIC_OVERLAYS.map((layer) => layer.url).filter((url): url is string => Boolean(url)),
     ...GEOLOGY_WMS_OVERLAYS.map((layer) => layer.wmsUrl),
   ];
   return [...new Set(urls.map((rawUrl) => new URL(rawUrl).origin))].sort();

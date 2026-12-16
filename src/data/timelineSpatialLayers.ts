@@ -18,6 +18,7 @@ export interface TimelineSpatialLayer {
   summary: string;
   eraPlateFiles: readonly string[];
   landmarks: readonly SpatialLandmarkPin[];
+  pinsByMapFile?: Readonly<Record<string, readonly SpatialLandmarkPin[]>>;
 }
 
 export const TIMELINE_SPATIAL_LAYERS: Readonly<Record<TimelineEraFilter, TimelineSpatialLayer>> = {
@@ -119,6 +120,9 @@ export const TIMELINE_SPATIAL_LAYERS: Readonly<Record<TimelineEraFilter, Timelin
     mapFile: 'commons_1883_1894_os_six_inch_staffs_012_sw.jpg',
     mapLabel: 'OS Six-Inch Staffs 012-SW (1883–1894)',
     alternateMapFiles: [
+      'commons_1883_1894_os_six_inch_staffs_012_se.jpg',
+      'commons_1883_1894_os_six_inch_staffs_018_nw.jpg',
+      'commons_1883_1894_os_six_inch_staffs_018_ne.jpg',
       'commons_1836_osd_346_stoke.jpg',
       'potteries_1880_os_hanley_bucknall_colliery.png',
       'potteries_1898_map_finney_gardens.png',
@@ -150,6 +154,7 @@ export const TIMELINE_SPATIAL_LAYERS: Readonly<Record<TimelineEraFilter, Timelin
     mapFile: 'potteries_1900_os_abbey_hulton.jpg',
     mapLabel: 'OS 25-inch Extract — Abbey Hulton & Leek Road (1900)',
     alternateMapFiles: [
+      'commons_1902_bucknall_hospital_plan_wellcome_v0047600.jpg',
       'commons_1913_wedgwood_staffordshire_pottery_map.jpg',
       'tna_ir132_6_bucknall.png',
     ],
@@ -157,6 +162,7 @@ export const TIMELINE_SPATIAL_LAYERS: Readonly<Record<TimelineEraFilter, Timelin
       'All 41 Edwardian bays of Trent Terrace rose between Abbey Road and the Biddulph Valley line c.1900–1910, recorded in the 1910–15 Lloyd George Valuation Survey before WWI munitions use at Bucknall Saw Mills.',
     eraPlateFiles: [
       'potteries_1900_os_abbey_hulton.jpg',
+      'commons_1902_bucknall_hospital_plan_wellcome_v0047600.jpg',
       'tna_ir132_6_bucknall.png',
       'ia_1913_john_bull_16_trent_terrace.png',
       'ia_1914_john_bull_41_trent_terrace.png',
@@ -177,7 +183,15 @@ export const TIMELINE_SPATIAL_LAYERS: Readonly<Record<TimelineEraFilter, Timelin
     heading: 'Interwar Estates, Civic Life & 1942 Bombing (1917–1945)',
     mapFile: 'potteries_1940_os_abbey_hulton.png',
     mapLabel: 'OS Extract — Abbey Terrace & Leek Road (1940)',
-    alternateMapFiles: ['bfa_1931_epw036109_hanley.png'],
+    alternateMapFiles: [
+      'bfa_1931_epw036109_hanley.png',
+      'bfa_1931_epw036108_hanley_park_caldon_canal.jpg',
+      'bfa_1931_epw036110_trent_sanitary_works_east.jpg',
+      'bfa_1933_epw042669_electricity_works_caldon_canal.jpg',
+      'bfa_1933_epw042671_phoenix_chemical_works.jpg',
+      'bfa_1937_epw053357_bucknall_new_road.jpg',
+      'bfa_1937_epw053358_trent_sanitary_works.jpg',
+    ],
     summary:
       'Council housing expanded across Abbey Hulton and Bucknall, resident G. J. Timmis served as Lord Mayor (1937–38), and a German bomb fell behind Heath House Lane on 23 August 1942.',
     eraPlateFiles: [
@@ -185,6 +199,12 @@ export const TIMELINE_SPATIAL_LAYERS: Readonly<Record<TimelineEraFilter, Timelin
       'ia_1930_builder_trent_terrace_repairs.png',
       'michelin_1938_mayor_timmis.png',
       'pasttrack_1942_bomb_damage_heath_house_lane.png',
+      'bfa_1931_epw036108_hanley_park_caldon_canal.jpg',
+      'bfa_1931_epw036110_trent_sanitary_works_east.jpg',
+      'bfa_1933_epw042669_electricity_works_caldon_canal.jpg',
+      'bfa_1933_epw042671_phoenix_chemical_works.jpg',
+      'bfa_1937_epw053357_bucknall_new_road.jpg',
+      'bfa_1937_epw053358_trent_sanitary_works.jpg',
     ],
     landmarks: [
       { landmarkId: '962-leek-road', label: 'Trent Terrace', xPercent: 48, yPercent: 56 },

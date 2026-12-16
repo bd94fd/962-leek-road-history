@@ -1,4 +1,5 @@
-import { Image as ImageIcon } from 'lucide-react';
+import { ChevronDown, ChevronUp, Image as ImageIcon } from 'lucide-react';
+import { useState } from 'react';
 
 export interface EvidencePillItem {
   file: string;
@@ -10,6 +11,7 @@ interface EvidencePillsProps<T extends EvidencePillItem> {
   items: readonly T[];
   onSelectImage?: (item: T, items?: T[]) => void;
   label?: string;
+  maxVisible?: number;
 }
 
 function shortPlateLabel(item: EvidencePillItem): string {
@@ -23,14 +25,20 @@ export function EvidencePills<T extends EvidencePillItem>({
   items,
   onSelectImage,
   label = 'Archival plates:',
+  maxVisible,
 }: EvidencePillsProps<T>) {
+  const [expanded, setExpanded] = useState(false);
   if (!onSelectImage || items.length === 0) return null;
   const itemList = [...items];
+  const isCollapsible =
+    typeof maxVisible === 'number' && maxVisible > 0 && itemList.length > maxVisible;
+  const visibleItems = isCollapsible && !expanded ? itemList.slice(0, maxVisible) : itemList;
+  const hiddenCount = itemList.length - visibleItems.length;
 
   return (
     <div className="print-hidden flex flex-wrap items-center gap-1.5 pt-1">
       <span className="text-xs font-mono-ref text-[#57524C]">{label}</span>
-      {itemList.map((item) => (
+      {visibleItems.map((item) => (
         <button
           key={item.file}
           type="button"
@@ -42,6 +50,28 @@ export function EvidencePills<T extends EvidencePillItem>({
           <span>{shortPlateLabel(item)}</span>
         </button>
       ))}
+      {isCollapsible && (
+        <button
+          type="button"
+          aria-expanded={expanded}
+          onClick={() => setExpanded((prev) => !prev)}
+          className="inline-flex items-center gap-1 px-2.5 py-1 min-h-[28px] rounded-full text-xs font-semibold bg-[#EFEAE0] text-[#1E1C1A] border border-[#8C8377] hover:bg-[#DFD8CC] transition-colors cursor-pointer"
+        >
+          {expanded ? (
+            <>
+              <span>Show fewer plates</span>
+              <ChevronUp className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+            </>
+          ) : (
+            <>
+              <span>
+                Show all {itemList.length} plates (+{hiddenCount})
+              </span>
+              <ChevronDown className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+            </>
+          )}
+        </button>
+      )}
     </div>
   );
 }
