@@ -28,6 +28,7 @@ import {
   matchesGalleryEra,
   sortGalleryItems,
 } from '../utils/galleryFilters';
+import { shouldUseArchivalMatte } from '../utils/mediaFraming';
 import { PrintModeContext } from './CitationList';
 import { EmptyFilterState } from './EmptyFilterState';
 import { HorizontalScrollStrip } from './HorizontalScrollStrip';
@@ -472,7 +473,7 @@ const GalleryView = memo(function GalleryView({
         <>
           <div className="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-4 items-stretch">
             {visibleGallery.map((item, idx) => {
-              const isDocument = item.variant?.profile === 'document-lossless';
+              const useMatte = shouldUseArchivalMatte(item.variant, 4 / 3);
               const captionId = `${galleryId}-caption-${idx}`;
               const comparisonPair = findComparisonForFile(item.file);
               const landmarkId = LANDMARK_BY_GALLERY_FILE.get(item.file);
@@ -489,7 +490,7 @@ const GalleryView = memo(function GalleryView({
                   >
                     <span
                       className={
-                        isDocument
+                        useMatte
                           ? 'aspect-[4/3] w-full flex items-center justify-center bg-[#EFEAE0]/70 p-2 overflow-hidden'
                           : 'aspect-[4/3] w-full block bg-[#EFEAE0] overflow-hidden'
                       }
@@ -505,12 +506,12 @@ const GalleryView = memo(function GalleryView({
                         loading={isPrinting ? 'eager' : 'lazy'}
                         decoding="async"
                         pictureClassName={
-                          isDocument
+                          useMatte
                             ? 'flex h-full w-full items-center justify-center'
                             : 'block h-full w-full'
                         }
                         className={
-                          isDocument
+                          useMatte
                             ? 'max-h-full max-w-full w-auto h-auto object-contain group-hover:scale-[1.01] transition-transform duration-200 motion-reduce:transform-none motion-reduce:transition-none'
                             : 'h-full w-full object-cover group-hover:scale-[1.02] transition-transform duration-200 motion-reduce:transform-none motion-reduce:transition-none'
                         }

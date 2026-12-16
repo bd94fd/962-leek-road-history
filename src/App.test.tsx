@@ -34,6 +34,7 @@ import { MODERN_RESIDENTS, RESIDENTS } from './data/residentsData';
 import { SOURCES, type SourceId } from './data/sources';
 import { TIMELINE } from './data/timelineData';
 import type { GalleryItem, ImageVariant } from './data/types';
+import { shouldUseArchivalMatte } from './utils/mediaFraming';
 
 function must<T>(value: T | null | undefined, label = 'value'): T {
   if (value === null || value === undefined) {
@@ -433,28 +434,28 @@ describe('962 Leek Road House History Archive — Bundle 4 & regression tests', 
     expect(gallerySearch.getAttribute('placeholder')).toBe('Search caption, source or year…');
     expect(gallerySearch.closest('.md\\:max-w-sm')).toBeTruthy();
 
-    // Every gallery img retains native lazy loading, async decoding, explicit dimensions, uniform 4:3 mat, WebP srcset, and profile-appropriate framing (object-cover for photos, object-contain for document-lossless plates)
-    const documentFiles = new Set(
-      GALLERY_ITEMS.filter((item) => item.variant?.profile === 'document-lossless').map(
+    // Every gallery img retains native lazy loading, async decoding, explicit dimensions, uniform 4:3 mat, WebP srcset, and aspect-aware framing (object-cover for well-matched photos, object-contain in archival matte for document-lossless plates or aspect-mismatched photos)
+    const matteFiles = new Set(
+      GALLERY_ITEMS.filter((item) => shouldUseArchivalMatte(item.variant, 4 / 3)).map(
         (item) => item.file
       )
     );
     let sawPhotoCover = false;
-    let sawDocumentContain = false;
+    let sawMatteContain = false;
     for (const fig of allFigures) {
       const img = fig.querySelector('img');
       const source = fig.querySelector('picture > source[type="image/webp"]');
       const src = img?.getAttribute('src') ?? '';
-      const isDocumentPlate = [...documentFiles].some((file) =>
+      const usesArchivalMatte = [...matteFiles].some((file) =>
         src.includes(file.replace(/\.[^.]+$/, ''))
       );
       expect(img?.getAttribute('loading')).toBe('lazy');
       expect(img?.getAttribute('decoding')).toBe('async');
       expect(img?.getAttribute('width')).toBeTruthy();
       expect(img?.getAttribute('height')).toBeTruthy();
-      if (isDocumentPlate) {
+      if (usesArchivalMatte) {
         expect(img?.className).toContain('object-contain');
-        sawDocumentContain = true;
+        sawMatteContain = true;
       } else {
         expect(img?.className).toContain('object-cover');
         sawPhotoCover = true;
@@ -463,7 +464,7 @@ describe('962 Leek Road House History Archive — Bundle 4 & regression tests', 
       expect(source?.getAttribute('srcset')).toContain('/images/optimized/');
     }
     expect(sawPhotoCover).toBe(true);
-    expect(sawDocumentContain).toBe(true);
+    expect(sawMatteContain).toBe(true);
 
     await user.click(
       screen.getByRole('button', { name: `Historic Photographs (${historicCount})` })
