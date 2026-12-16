@@ -286,7 +286,7 @@ const RAW_MAP_LANDMARKS: readonly RawMapLandmark[] = [
     lon: -2.15276,
     era: 'c.1900–2026',
     summary:
-      'Target property at bay 13 from the River Trent bridge in the 41-bay Edwardian red-brick terrace (21 southern + 20 northern bays, formerly Trent Terrace until the early 1950s). Backs directly onto the former Biddulph Valley mineral railway.',
+      'Target property at bay 13 from the River Trent bridge in the 41-bay Edwardian red-brick terrace (21 southern + 20 northern bays, formerly Trent Terrace until the early 1950s). Backs directly onto the former Biddulph Valley mineral railway within the Stoke-on-Trent AQMA (entity 35060) and 300 m of 19 BGS onshore boreholes.',
     imageFile: 'facade_966_964_962_leek_road.png',
     secondaryImageFiles: [
       'os_plan_964_962.png',
@@ -303,6 +303,8 @@ const RAW_MAP_LANDMARKS: readonly RawMapLandmark[] = [
       'property_964_listing',
       'stoke_archives_renumbering',
       'nls_os_maps',
+      'planning_stoke_aqma_35060',
+      'bgs_boreholes_1971_cromer',
     ],
   },
   {
@@ -313,9 +315,9 @@ const RAW_MAP_LANDMARKS: readonly RawMapLandmark[] = [
     isCoreLandmark: true,
     lat: 53.0243,
     lon: -2.1536,
-    era: '1864–1962',
+    era: '1864–1962 / 2021',
     summary:
-      'North Staffordshire Railway station on the Biddulph Valley branch line immediately south-east of Trent Terrace. Opened to minerals in 1859–60, passengers in 1864, closed to passengers in 1956, and photographed by Ben Brooksbank (1962) and Staffordshire Past Track (1963).',
+      'North Staffordshire Railway station on the Biddulph Valley branch line immediately south-east of Trent Terrace. Opened to minerals in 1859–60, passengers in 1864, served nearby Bucknall Saw Mills private sidings (1956 Official Hand-Book of Stations), closed to passengers in 1956, and was proposed as a bus-rail interchange in the 20 July 2021 Westminster Hall Stoke-to-Leek rail reopening debate.',
     imageFile: 'commons_1962_bucknall_northwood_station.jpg',
     secondaryImageFiles: [
       'pasttrack_1963_bucknall_station_35675.png',
@@ -327,6 +329,8 @@ const RAW_MAP_LANDMARKS: readonly RawMapLandmark[] = [
       'tna_mt6_457_16',
       'tna_rail532_47',
       'tna_rail1057_3039',
+      'ia_handbook_stations_1956',
+      'hansard_2021_stoke_leek_rail',
       'commons_brooksbank_1962',
       'pasttrack_35675',
       'pasttrack_38374',
@@ -340,24 +344,33 @@ const RAW_MAP_LANDMARKS: readonly RawMapLandmark[] = [
     isCoreLandmark: true,
     lat: 53.0291,
     lon: -2.1489,
-    era: '1917–1970',
+    era: '1917–1981',
     summary:
-      'Site along Abbey Road / Leek Road just north-east of Trent Terrace leased in July 1917 (Staffs RO D4452/2/3/1/1) and used by the Ministry of Munitions as a WWI National Poison Gas Cylinder Depot (HMSO Vol. 11). Subsequent deeds D4452/2/3/1/10–11 record the conveyancing transition from Abbey Road (1963) to Leek Road (1964) following the early-1950s (by Nov 1953) street renaming.',
+      'Site along Abbey Road / Leek Road just north-east of Trent Terrace leased in July 1917 (Staffs RO D4452/2/3/1/1) and used by the Ministry of Munitions as a WWI National Poison Gas Cylinder Depot with an on-site Ambulance Station led by Matron Ellen Payne M.B.E. (1920 Gazettes). Served by private rail sidings (1956 Handbook of Stations); subsequent deeds D4452/2/3/1/4–19 record conveyances through 1970 and liquidation in 1980–81.',
     imageFile: 'potteries_1940_os_abbey_hulton.png',
     secondaryImageFiles: ['potteries_1900_os_abbey_hulton.jpg'],
     sourceIds: [
       'tna_d4452_1_1',
       'tna_d4452_1_3',
+      'tna_d4452_1_4',
+      'tna_d4452_1_5',
+      'tna_d4452_1_6',
+      'tna_d4452_1_8',
       'tna_d4452_1_9',
       'hmso_munitions_vol11',
+      'london_gazette_1920_ellen_payne',
+      'edinburgh_gazette_1920_ellen_payne',
+      'ia_handbook_stations_1956',
       'staffs_ro_d4452',
       'tna_d4452_1_10',
       'tna_d4452_1_11',
+      'tna_d4452_1_12',
       'tna_d4452_1_13',
       'tna_d4452_1_14',
       'tna_d4452_1_15',
       'tna_d4452_1_16',
       'tna_d4452_1_17',
+      'tna_d4452_1_18',
       'london_gazette_1980_liquidation',
       'london_gazette_1980_liquidator',
       'london_gazette_1981_sawmills_final',
@@ -395,9 +408,9 @@ const RAW_MAP_LANDMARKS: readonly RawMapLandmark[] = [
     isCoreLandmark: true,
     lat: 53.0298,
     lon: -2.1462,
-    era: '1869–1905',
+    era: '1867–1932',
     summary:
-      'Major North Staffordshire colliery complex east/north-east of Trent Terrace working the Pennine Middle Coal Measures. Documented in the 1869 House of Commons Return, TNA BT 31 company files (1874, 1880), The Mining Journal (1885), an 1892 Alcock lease opinion (SD4842/42/72), and 2026 Mining Remediation Authority shaft layers.',
+      'Major North Staffordshire colliery complex east/north-east of Trent Terrace working the Pennine Middle Coal Measures. Documented from 1867 incorporation (TNA BT 31/1376/3816) through the 1869 House of Commons Return, BT 31/BT 34 corporate & Central Colliery files (1874–1932), Chancery proceedings (PL 31/398/1; PL 31/375/3), The Mining Journal (1885), the 1892 Alcock lease opinion (SD4842/42/72), and 2026 Mining Remediation Authority shaft layers.',
     imageFile: 'potteries_1880_os_hanley_bucknall_colliery.png',
     secondaryImageFiles: [
       'coal_mine_entries_2026.png',
@@ -405,8 +418,14 @@ const RAW_MAP_LANDMARKS: readonly RawMapLandmark[] = [
       'bgs_geology_st1_6at.png',
     ],
     sourceIds: [
+      'tna_bt31_1376_3816',
       'hoc_return_1869_colliery',
       'tna_bt31_1963_8315',
+      'tna_bt31_3216_18760',
+      'tna_bt34_337_18760',
+      'tna_pl31_398_1',
+      'tna_pl31_375_3',
+      'tna_bt31_23980_149770',
       'mining_journal_1885_colliery',
       'tna_sd4842_42_72',
       'coal_authority_2026',
@@ -483,12 +502,20 @@ const RAW_MAP_LANDMARKS: readonly RawMapLandmark[] = [
     isCoreLandmark: false,
     lat: 53.02565,
     lon: -2.15285,
-    era: '1859–2009',
+    era: '1813–2009',
     summary:
-      'Southern anchor of Trent Terrace where Leek Road and the Biddulph Valley line cross the River Trent (EA Flood Warning Area 033FWF3TRENT03).',
+      'Southern anchor of Trent Terrace where Leek Road (formerly the 1813/1840 turnpike and 1900 Potteries tramway Railway No. 4 terminus at Bucknall Bridge, strengthened 1948 per Engineering Vol. 166 p. 59) and the Biddulph Valley line cross the River Trent (realigned 1972; monitored by EA Station 4040 within Flood Alert 033WAF309 and Flood Warning Area 033FWF3TRENT03).',
     imageFile: 'commons_2009_disused_railway_bridge_river_trent_1500192.jpg',
     secondaryImageFiles: ['pasttrack_1964_river_trent_33078.png'],
-    sourceIds: ['ea_flood_warning', 'ukla_1894_railway_transfer'],
+    sourceIds: [
+      'ea_flood_warning',
+      'ea_station_4040',
+      'ea_flood_alert_033waf309',
+      'london_gazette_1972_trent_realignment',
+      'london_gazette_1900_tramway',
+      'ia_engineering_1948_bridge',
+      'ukla_1894_railway_transfer',
+    ],
   },
   {
     id: 'goodwin-ivy-house-foundry',
@@ -574,10 +601,18 @@ const RAW_MAP_LANDMARKS: readonly RawMapLandmark[] = [
     lon: -2.1502,
     era: '2026 Official Layer',
     summary:
-      'No recorded mine entry directly at No. 962, but dense shafts lie east and west and Trent Terrace sits in a narrow gap between probable shallow coal workings. Toggle BGS Bedrock, Coal Seams & Artificial Ground layers above or inspect the captured 2026 MRA plates.',
+      'No recorded mine entry directly at No. 962, but dense shafts lie east and west, 19 BGS onshore boreholes lie within 300 m (including 10 open 1971 PDF scan logs at Cromer Road), and Trent Terrace sits in a narrow gap between probable shallow coal workings. Toggle BGS Bedrock, Coal Seams & Artificial Ground layers above or inspect the Borehole & Heritage Reference Panel below.',
     imageFile: 'coal_mine_entries_2026.png',
     secondaryImageFiles: ['coal_shallow_workings_2026.png', 'bgs_geology_st1_6at.png'],
-    sourceIds: ['coal_authority_2026', 'bgs_geology', 'brownfield_61283'],
+    sourceIds: [
+      'coal_authority_2026',
+      'bgs_geology',
+      'bgs_boreholes_1971_cromer',
+      'bgs_boreholes_1973_leek_rd',
+      'bgs_boreholes_1974_sewer',
+      'bgs_boreholes_1981_1044',
+      'brownfield_61283',
+    ],
   },
   // Verified Geograph / Wikimedia Commons & Bert Bentley corridor photo pins
   {
@@ -927,10 +962,10 @@ const RAW_MAP_LANDMARKS: readonly RawMapLandmark[] = [
     lon: -2.157767,
     era: '2011 (Geograph 2483507)',
     summary:
-      'Brick-and-masonry accommodation bridge carrying Cromer Road across the Caldon Canal immediately west of Trent Terrace in Northwood (Roger Kidd, CC BY-SA 2.0).',
+      'Brick-and-masonry accommodation bridge carrying Cromer Road across the Caldon Canal within the Caldon Canal Conservation Area (Ref 21, designated 15 Dec 2022, entity 44014432) immediately west of Trent Terrace in Northwood (Roger Kidd, CC BY-SA 2.0).',
     imageFile: 'commons_2011_cromer_road_bridge_northwood_2483507.jpg',
     secondaryImageFiles: ['commons_2011_caldon_canal_near_northwood_2483474.jpg'],
-    sourceIds: ['sro_d3191_1_2', 'tna_cou1_231'],
+    sourceIds: ['sro_d3191_1_2', 'tna_cou1_231', 'planning_caldon_conservation_21'],
   },
   {
     id: 'caldon-canal-old-milemarker',
@@ -1016,14 +1051,20 @@ const CHRONOLOGICAL_ERA_STOPS: readonly GuidedTourStop[] = [
     activeWmsIds: [],
     showTerraceOutline: false,
     narrative:
-      'Before Trent Terrace existed, the 1840 Leek Road Turnpike Act (3 & 4 Vict. c. 116) straightened the Hanley–Bucknall highway across open Trent Valley meadows. The 1845–46 Tithe Apportionment records "Sandy Finney" and "Big Finney" plots along the River Trent—later developed into Finney Gardens and Bucknall Park.',
+      'Before Trent Terrace existed, the 1771/1792 and 1813 (53 Geo. III c. 135) Turnpike Acts and the 1840 Leek Road Turnpike Act (3 & 4 Vict. c. 116) straightened the Hanley–Bucknall highway across open Trent Valley meadows. The 1845–46 Tithe Apportionment records "Sandy Finney" and "Big Finney" plots along the River Trent—later developed into Finney Gardens and Bucknall Park.',
     layerNote: 'OS One-Inch (85% opacity) over Street Map',
     imageFiles: [
       'tithe_1840s_finney_plots.png',
       'commons_1836_osd_346_stoke.jpg',
       'potteries_1898_map_finney_gardens.png',
     ],
-    sourceIds: ['vch_staffs_vol8_turnpike', 'tna_tithe_1845', 'thepotteries_hanley_bucknall'],
+    sourceIds: [
+      'sro_qrut_3_31_1_51',
+      'london_gazette_1862_turnpike',
+      'vch_staffs_vol8_turnpike',
+      'tna_tithe_1845',
+      'thepotteries_hanley_bucknall',
+    ],
   },
   {
     id: 'tour-1859-railway-colliery',
@@ -1098,7 +1139,7 @@ const CHRONOLOGICAL_ERA_STOPS: readonly GuidedTourStop[] = [
     activeWmsIds: [],
     showTerraceOutline: true,
     narrative:
-      'In July 1917, Bucknall Saw Mills just north-east of the terrace was leased (Staffs RO D4452/2/3/1/1 & /1/3) and operated by the Ministry of Munitions as a WWI National Poison Gas Cylinder Depot (459 escape incidents in HMSO Vol. 11). Interwar municipal repairs at Trent Terrace were tendered in Dec 1930–Jan 1931, and on 23 August 1942 a German bomb cratered the field behind Heath House Lane.',
+      'In July 1917, Bucknall Saw Mills just north-east of the terrace was leased (Staffs RO D4452/2/3/1/1 & /1/3) and operated by the Ministry of Munitions as a WWI National Poison Gas Cylinder Depot (459 escape incidents in HMSO Vol. 11), with an on-site Ambulance Station led by Matron Ellen Payne M.B.E. (1920 Gazettes). Interwar municipal repairs at Trent Terrace were tendered in Dec 1930–Jan 1931, and on 23 August 1942 a German bomb cratered the field behind Heath House Lane.',
     layerNote: 'OS 6-inch (70% opacity) + Trent Terrace Footprint',
     imageFiles: [
       'potteries_1940_os_abbey_hulton.png',
@@ -1109,6 +1150,8 @@ const CHRONOLOGICAL_ERA_STOPS: readonly GuidedTourStop[] = [
       'tna_d4452_1_1',
       'tna_d4452_1_3',
       'hmso_munitions_vol11',
+      'london_gazette_1920_ellen_payne',
+      'edinburgh_gazette_1920_ellen_payne',
       'ia_builder_1930_trent_terrace',
       'pasttrack_21244',
     ],
@@ -1127,7 +1170,7 @@ const CHRONOLOGICAL_ERA_STOPS: readonly GuidedTourStop[] = [
     activeWmsIds: [],
     showTerraceOutline: true,
     narrative:
-      'In the early 1950s, Stoke-on-Trent consolidated Trent Terrace and Abbey Road into Leek Road (938–1018). Passenger trains ended at Bucknall & Northwood Station in 1956 (closing fully in 1962), Bert Bentley photographed the terrace front and rear in October 1964, and Staffs RO conveyances D4452/2/3/1/10–16 (1963–1967) explicitly record "Leek Road (formerly Abbey Road)".',
+      'In the early 1950s (by Nov 1953), Stoke-on-Trent consolidated Trent Terrace and Abbey Road into Leek Road (938–1018). Following the 1948 A.52 Bucknall bridge strengthening (Engineering Vol. 166 p. 59) and 1956 Bucknall Saw Mills private sidings record, passenger trains ended at Bucknall & Northwood Station in 1956 (closing fully in 1962), Bert Bentley photographed the terrace front and rear in October 1964, and Staffs RO conveyances D4452/2/3/1/10–16 (1963–1967) explicitly record "Leek Road (formerly Abbey Road)".',
     layerNote: 'OS 6-inch (40% opacity) over Aerial Satellite + Terrace Footprint',
     imageFiles: [
       'commons_1962_bucknall_northwood_station.jpg',
@@ -1137,6 +1180,8 @@ const CHRONOLOGICAL_ERA_STOPS: readonly GuidedTourStop[] = [
     ],
     sourceIds: [
       'stoke_archives_renumbering',
+      'ia_engineering_1948_bridge',
+      'ia_handbook_stations_1956',
       'tna_d4452_1_10',
       'tna_d4452_1_11',
       'tna_d4452_1_13',
@@ -1346,6 +1391,164 @@ export const GUIDED_TOURS: readonly GuidedTour[] = [
 ];
 
 export const GUIDED_TOUR_STOPS: readonly GuidedTourStop[] = GUIDED_TOURS[0].stops;
+
+export interface BgsBoreholeRecord {
+  id: string;
+  series: string;
+  year: number;
+  location: string;
+  depthLabel: string;
+  depthRecorded: boolean;
+  scanUrl?: string;
+  accessNote: string;
+  landmarkId: string;
+  sourceId: SourceId;
+}
+
+/**
+ * 19 BGS onshore boreholes within 300 m of 962 Leek Road (ST1 6AT),
+ * queried from the official BGS Onshore Borehole Index (OGC API).
+ * Kept separate from MAP_LANDMARKS to preserve the 42 photo-backed map pins.
+ */
+export const BGS_BOREHOLES: readonly BgsBoreholeRecord[] = [
+  ...Array.from({ length: 10 }, (_, i) => {
+    const num = 204 + i;
+    const itemId = 995089 + i;
+    return {
+      id: `SJ84NE${num}`,
+      series: 'Proposed City Works, Cromer Road',
+      year: 1971,
+      location: 'Cromer Road / Northwood (within 300 m west of 962 Leek Road)',
+      depthLabel: 'Open PDF scan log',
+      depthRecorded: true,
+      scanUrl: `https://api.bgs.ac.uk/sobi-scans/v1/borehole/scans/items/${itemId}`,
+      accessNote: 'Open BGS SOBI scan PDF available directly via BGS API.',
+      landmarkId: 'caldon-canal-cromer-road-bridge',
+      sourceId: 'bgs_boreholes_1971_cromer' as SourceId,
+    };
+  }),
+  ...([568, 569, 570, 571] as const).map((num) => ({
+    id: `SJ84NE${num}`,
+    series: 'Leek Road Site Investigation',
+    year: 1973,
+    location: 'Leek Road corridor (within 300 m of 962 Leek Road)',
+    depthLabel: 'Unrecorded depth (-1.0 m sentinel)',
+    depthRecorded: false,
+    accessNote: 'Depth unrecorded in open index; request log via BGS GeoRecords.',
+    landmarkId: '962-leek-road',
+    sourceId: 'bgs_boreholes_1973_leek_rd' as SourceId,
+  })),
+  ...([685, 686, 687] as const).map((num) => ({
+    id: `SJ84NE${num}`,
+    series: 'Eastern Valley Intercepting Sewer',
+    year: 1974,
+    location: 'River Trent valley / Eastern Valley corridor (within 300 m)',
+    depthLabel: 'Unrecorded depth (-1.0 m sentinel)',
+    depthRecorded: false,
+    accessNote: 'Depth unrecorded in open index; request log via BGS GeoRecords.',
+    landmarkId: 'river-trent-bridge-railway',
+    sourceId: 'bgs_boreholes_1974_sewer' as SourceId,
+  })),
+  ...([950, 951] as const).map((num) => ({
+    id: `SJ84NE${num}`,
+    series: '1044 Leek Road Investigation',
+    year: 1981,
+    location: '1044 Leek Road, immediately north of Trent Terrace (within 300 m)',
+    depthLabel: 'Unrecorded depth (-1.0 m sentinel)',
+    depthRecorded: false,
+    accessNote: 'Depth unrecorded in open index; request log via BGS GeoRecords.',
+    landmarkId: '1018-leek-road-end-terrace',
+    sourceId: 'bgs_boreholes_1981_1044' as SourceId,
+  })),
+];
+
+export interface StatutoryHeritageRecord {
+  id: string;
+  designation: 'Conservation Area' | 'Grade II Listed Building';
+  reference: string;
+  name: string;
+  distanceNote: string;
+  designatedDate?: string;
+  authority: string;
+  url: string;
+  landmarkId: string;
+  sourceId: SourceId;
+}
+
+/**
+ * 6 official statutory heritage designations near 962 Leek Road (ST1 6AT):
+ * Caldon Canal Conservation Area Ref 21 (within 500 m) and 5 Historic England
+ * Grade II listed buildings within 1.2 km (verified via planning.data.gov.uk).
+ */
+export const STATUTORY_HERITAGE_RECORDS: readonly StatutoryHeritageRecord[] = [
+  {
+    id: 'caldon-canal-ca-21',
+    designation: 'Conservation Area',
+    reference: 'Ref 21 (Entity 44014432)',
+    name: 'Caldon Canal Conservation Area',
+    distanceNote: 'Within 500 m west of 962 Leek Road',
+    designatedDate: '15 Dec 2022',
+    authority: 'Stoke-on-Trent City Council / planning.data.gov.uk',
+    url: 'https://www.planning.data.gov.uk/entity/44014432',
+    landmarkId: 'caldon-canal-cromer-road-bridge',
+    sourceId: 'planning_caldon_conservation_21',
+  },
+  {
+    id: 'nhle-1119707',
+    designation: 'Grade II Listed Building',
+    reference: 'NHLE 1119707',
+    name: 'Historic England Grade II Listed Entry 1119707',
+    distanceNote: 'Within 1.2 km of ST1 6AT',
+    authority: 'Historic England',
+    url: 'https://historicengland.org.uk/listing/the-list/list-entry/1119707',
+    landmarkId: 'st-mary-the-virgin-church-bucknall',
+    sourceId: 'he_listed_1119707',
+  },
+  {
+    id: 'nhle-1245925',
+    designation: 'Grade II Listed Building',
+    reference: 'NHLE 1245925',
+    name: 'Historic England Grade II Listed Entry 1245925',
+    distanceNote: 'Within 1.2 km of ST1 6AT',
+    authority: 'Historic England',
+    url: 'https://historicengland.org.uk/listing/the-list/list-entry/1245925',
+    landmarkId: 'cauldon-canal',
+    sourceId: 'he_listed_1245925',
+  },
+  {
+    id: 'nhle-1290918',
+    designation: 'Grade II Listed Building',
+    reference: 'NHLE 1290918',
+    name: 'Historic England Grade II Listed Entry 1290918',
+    distanceNote: 'Within 1.2 km of ST1 6AT',
+    authority: 'Historic England',
+    url: 'https://historicengland.org.uk/listing/the-list/list-entry/1290918',
+    landmarkId: 'cauldon-canal',
+    sourceId: 'he_listed_1290918',
+  },
+  {
+    id: 'nhle-1291067',
+    designation: 'Grade II Listed Building',
+    reference: 'NHLE 1291067',
+    name: 'Historic England Grade II Listed Entry 1291067',
+    distanceNote: 'Within 1.2 km of ST1 6AT',
+    authority: 'Historic England',
+    url: 'https://historicengland.org.uk/listing/the-list/list-entry/1291067',
+    landmarkId: 'st-mary-the-virgin-church-bucknall',
+    sourceId: 'he_listed_1291067',
+  },
+  {
+    id: 'nhle-1297963',
+    designation: 'Grade II Listed Building',
+    reference: 'NHLE 1297963',
+    name: 'Historic England Grade II Listed Entry 1297963',
+    distanceNote: 'Within 1.2 km of ST1 6AT',
+    authority: 'Historic England',
+    url: 'https://historicengland.org.uk/listing/the-list/list-entry/1297963',
+    landmarkId: 'hulton-abbey-scheduled-monument',
+    sourceId: 'he_listed_1297963',
+  },
+];
 
 export function buildPanoramaxUrl(lat: number, lon: number): string {
   return `https://api.panoramax.xyz/#focus=map&map=17/${lat.toFixed(5)}/${lon.toFixed(5)}`;

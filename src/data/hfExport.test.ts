@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { ARCHIVAL_DATASET, deriveResidents } from './deriveHistory';
+import { ARCHIVAL_DATASET, deriveModernResidents, deriveResidents } from './deriveHistory';
 import { HF_EXPORT_ALLOWED_FILES, HF_EXPORT_SPLIT_FILES } from './hfDatasetMappers';
 import imageManifestJson from './imageManifest.json';
 import { LOCAL_STORIES, WALKING_ADVENTURES } from './localStories';
@@ -68,6 +68,7 @@ describe('Hugging Face open dataset export (offline)', () => {
       }
 
       const verifiedResidents = deriveResidents(ARCHIVAL_DATASET);
+      const verifiedModernResidents = deriveModernResidents(ARCHIVAL_DATASET);
       const expectedVerifiedSlots = ARCHIVAL_DATASET.transcriptions.filter(
         (rec) =>
           rec.recordType === 'archive_slot' &&
@@ -77,7 +78,9 @@ describe('Hugging Face open dataset export (offline)', () => {
 
       expect(rowsByFile['terrace_ledger.jsonl']).toHaveLength(41);
       expect(rowsByFile['timeline.jsonl']).toHaveLength(TIMELINE.length);
-      expect(rowsByFile['residents.jsonl']).toHaveLength(verifiedResidents.length);
+      expect(rowsByFile['residents.jsonl']).toHaveLength(
+        verifiedResidents.length + verifiedModernResidents.length
+      );
       expect(rowsByFile['sources.jsonl']).toHaveLength(Object.keys(SOURCES).length);
       expect(rowsByFile['landmarks.jsonl']).toHaveLength(MAP_LANDMARKS.length);
       expect(rowsByFile['prices.jsonl']).toHaveLength(
@@ -132,7 +135,7 @@ describe('Hugging Face open dataset export (offline)', () => {
         expect(String(row.creator).length).toBeGreaterThan(0);
       }
 
-      // Validate Dataset Card YAML frontmatter, multi-license table, dynamic resident span (1911–1960), and all 14 splits
+      // Validate Dataset Card YAML frontmatter, multi-license table, dynamic resident span (1911–1983), and all 14 splits
       const readme = fs.readFileSync(path.join(tmpDir, 'README.md'), 'utf8');
       expect(readme.startsWith('---\n')).toBe(true);
       expect(readme).toContain('configs:');
@@ -140,7 +143,7 @@ describe('Hugging Face open dataset export (offline)', () => {
       expect(readme).toContain('license: other');
       expect(readme).toContain('license_name:');
       expect(readme).toContain('Total `image_manifest.jsonl` rows:** 90');
-      expect(readme).toContain('1911–1960');
+      expect(readme).toContain('1911–1983');
       expect(readme).not.toContain('1911–1946');
       expect(HF_EXPORT_SPLIT_FILES).toHaveLength(14);
       for (const splitFile of HF_EXPORT_SPLIT_FILES) {
@@ -157,7 +160,7 @@ describe('Hugging Face open dataset export (offline)', () => {
         .trim()
         .split('\n')
         .map((line) => JSON.parse(line));
-      expect(residentLines).toHaveLength(6);
+      expect(residentLines).toHaveLength(9);
       for (const row of residentLines) {
         expect(typeof row.source_citation).toBe('string');
         expect(row.source_citation.length).toBeGreaterThan(0);

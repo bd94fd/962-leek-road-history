@@ -414,22 +414,36 @@ describe('Schema-validated archival transcription dataset & deriveHistory', () =
   });
 
   it('keeps RESIDENT_SUMMARY minYear/maxYear in sync with verified archivalRecords.json attestations', () => {
-    const verifiedResidents = ARCHIVAL_DATASET.transcriptions.filter(
+    const verifiedPre1950sResidents = ARCHIVAL_DATASET.transcriptions.filter(
       (r) =>
         r.recordType === 'resident_attestation' &&
         r.transcriptionStatus === 'verified' &&
-        r.evidenceConfidence === 'verified'
+        r.evidenceConfidence === 'verified' &&
+        Boolean(r.historicAddress?.numericOrder)
     );
-    const years = verifiedResidents.flatMap((r) => {
+    const verifiedPost1950sResidents = ARCHIVAL_DATASET.transcriptions.filter(
+      (r) =>
+        r.recordType === 'resident_attestation' &&
+        r.transcriptionStatus === 'verified' &&
+        r.evidenceConfidence === 'verified' &&
+        Boolean(r.modernAddress?.modernHouseNo)
+    );
+    const years = verifiedPre1950sResidents.flatMap((r) => {
       const s = String(r.resident?.earliestAttested ?? '').match(/^(\d{4})\b/)?.[1];
       const e = String(r.resident?.latestAttested ?? '').match(/^(\d{4})\b/)?.[1];
       return [s, e].filter(Boolean).map(Number);
     });
-    expect(RESIDENT_SUMMARY.count).toBe(verifiedResidents.length);
+    expect(RESIDENT_SUMMARY.count).toBe(verifiedPre1950sResidents.length);
     expect(RESIDENT_SUMMARY.minYear).toBe(Math.min(...years));
     expect(RESIDENT_SUMMARY.maxYear).toBe(Math.max(...years));
     expect(RESIDENT_SUMMARY.minYear).toBe(1911);
     expect(RESIDENT_SUMMARY.maxYear).toBe(1960);
+    expect(verifiedPost1950sResidents).toHaveLength(3);
+    expect(verifiedPost1950sResidents.map((r) => r.modernAddress?.modernHouseNo).sort()).toEqual([
+      '964',
+      '978',
+      '980',
+    ]);
   });
 
   it('rejects inverted earliestAttested > latestAttested and duplicate followUpTasks IDs', () => {

@@ -147,6 +147,15 @@ export function validateAgainstSchema(value, schemaNode, rootSchema, instancePat
     }
   }
 
+  if (Array.isArray(node.anyOf)) {
+    const matched = node.anyOf.some(
+      (subSchema) => validateAgainstSchema(value, subSchema, rootSchema, instancePath).length === 0
+    );
+    if (!matched) {
+      errors.push(`${instancePath}: value did not match any branch of "anyOf"`);
+    }
+  }
+
   if (node.if) {
     const ifErrors = validateAgainstSchema(value, node.if, rootSchema, instancePath);
     if (ifErrors.length === 0 && node.then) {

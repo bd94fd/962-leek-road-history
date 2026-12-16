@@ -8,15 +8,22 @@ import {
   type WalkingAdventure,
   type WalkingAdventureId,
 } from '../data/localStories';
-import { GUIDED_TOURS, MAP_LANDMARKS, type MapLandmark } from '../data/mapData';
+import {
+  BGS_BOREHOLES,
+  GUIDED_TOURS,
+  MAP_LANDMARKS,
+  type MapLandmark,
+  STATUTORY_HERITAGE_RECORDS,
+} from '../data/mapData';
 import { AUDIT_CORRECTIONS, KEY_FACTS, OVERVIEW_CONTEXT_ITEMS, VIDEOS } from '../data/overviewData';
-import { TERRACE_SALES } from '../data/pricesData';
-import { RESIDENTS } from '../data/residentsData';
+import { TERRACE_EPC_ONLY, TERRACE_SALES } from '../data/pricesData';
+import { MODERN_RESIDENTS, RESIDENTS } from '../data/residentsData';
 import { TERRACE_BAYS } from '../data/terraceLedger';
 import { TIMELINE } from '../data/timelineData';
 import type {
   ChecklistItem,
   GalleryItem,
+  ModernResidentRecord,
   ResidentRecord,
   TerraceSale,
   TimelineEvent,
@@ -40,6 +47,7 @@ import {
 
 export interface ArchiveSearchHit {
   id: string;
+  focusTargetId?: string;
   section: string;
   tab: TabId;
   title: string;
@@ -76,6 +84,16 @@ export function matchesTimelineQuery(ev: TimelineEvent, normalizedQuery: string)
 export function matchesResidentQuery(r: ResidentRecord, normalizedQuery: string): boolean {
   if (!normalizedQuery) return true;
   return `${r.oldNo} ${r.name} ${r.dates} ${r.tradeOrRole} ${r.biography} ${r.highlight ?? ''}`
+    .toLowerCase()
+    .includes(normalizedQuery);
+}
+
+export function matchesModernResidentQuery(
+  r: ModernResidentRecord,
+  normalizedQuery: string
+): boolean {
+  if (!normalizedQuery) return true;
+  return `${r.modernHouseNo} Leek Road Bay ${r.bayIndexFromRiver} ${r.name} ${r.dates} ${r.tradeOrRole} ${r.biography} ${r.highlight ?? ''} post-1950s`
     .toLowerCase()
     .includes(normalizedQuery);
 }
@@ -232,8 +250,12 @@ export const ARCHIVE_SEARCH_PROVIDERS: readonly ArchiveSearchProvider[] = [
       for (const bay of TERRACE_BAYS) {
         const blockLabel = bay.block === 'south' ? 'Southern Block' : 'Northern Block';
         const postalJoined = bay.postalAddresses.join(' / ');
+        const epcOnly = TERRACE_EPC_ONLY.find((e) => e.houseNo === bay.displayLabel);
+        const epcExtra = epcOnly
+          ? `EPC-only ${epcOnly.epcRef} ${epcOnly.epcValidUntil ?? ''} ${epcOnly.wallConstruction ?? ''}`
+          : '';
         const searchable =
-          `No. ${postalJoined} ${bay.displayLabel} Leek Road ${blockLabel} Bay ${bay.bayIndexFromRiver} of 41 ${bay.isTarget ? 'target property 962' : ''} ${bay.displayLabel === '942' || bay.displayLabel === '1004' ? 'EPC-only' : ''}`.toLowerCase();
+          `No. ${postalJoined} ${bay.displayLabel} Leek Road ${blockLabel} Bay ${bay.bayIndexFromRiver} of 41 ${bay.isTarget ? 'target property 962' : ''} ${epcExtra}`.toLowerCase();
         if (searchable.includes(q)) {
           hits.push({
             id: getTerraceBayRecordId(bay.displayLabel),
@@ -273,14 +295,22 @@ export const ARCHIVE_SEARCH_PROVIDERS: readonly ArchiveSearchProvider[] = [
     id: 'residents',
     section: 'Residents',
     tab: 'residents',
-    search: (q) =>
-      RESIDENTS.filter((r) => matchesResidentQuery(r, q)).map((r) => ({
+    search: (q) => [
+      ...RESIDENTS.filter((r) => matchesResidentQuery(r, q)).map((r) => ({
         id: getResidentRecordId(r.oldNo, r.name),
         section: 'Residents',
-        tab: 'residents',
+        tab: 'residents' as TabId,
         title: `${r.oldNo} Trent Terrace — ${r.name}`,
         subtitle: `${r.dates} · ${r.tradeOrRole}`,
       })),
+      ...MODERN_RESIDENTS.filter((r) => matchesModernResidentQuery(r, q)).map((r) => ({
+        id: getResidentRecordId(`${r.modernHouseNo} Leek Road`, r.name),
+        section: 'Residents',
+        tab: 'residents' as TabId,
+        title: `${r.modernHouseNo} Leek Road (Bay ${r.bayIndexFromRiver}) — ${r.name}`,
+        subtitle: `${r.dates} · ${r.tradeOrRole}`,
+      })),
+    ],
   },
   {
     id: 'prices',
@@ -313,14 +343,39 @@ export const ARCHIVE_SEARCH_PROVIDERS: readonly ArchiveSearchProvider[] = [
     id: 'map',
     section: 'Historic Map',
     tab: 'map',
-    search: (q) =>
-      MAP_LANDMARKS.filter((landmark) => matchesLandmarkQuery(landmark, q)).map((landmark) => ({
+    search: (q) => [
+      ...MAP_LANDMARKS.filter((landmark) => matchesLandmarkQuery(landmark, q)).map((landmark) => ({
         id: landmark.id,
         section: 'Historic Map',
-        tab: 'map',
+        tab: 'map' as TabId,
         title: landmark.title,
         subtitle: `${landmark.era} · ${landmark.gridRef} · ${landmark.category}`,
       })),
+      ...BGS_BOREHOLES.filter((bh) =>
+        `${bh.id} ${bh.series} ${bh.year} ${bh.location} ${bh.depthLabel} ${bh.accessNote} borehole bgs`
+          .toLowerCase()
+          .includes(q)
+      ).map((bh) => ({
+        id: `bgs-borehole-${bh.id}`,
+        focusTargetId: bh.landmarkId,
+        section: 'Historic Map',
+        tab: 'map' as TabId,
+        title: `BGS Borehole ${bh.id} — ${bh.series} (${bh.year})`,
+        subtitle: `${bh.depthLabel} · ${bh.location}`,
+      })),
+      ...STATUTORY_HERITAGE_RECORDS.filter((rec) =>
+        `${rec.id} ${rec.designation} ${rec.reference} ${rec.name} ${rec.distanceNote} ${rec.authority} ${rec.designatedDate ?? ''}`
+          .toLowerCase()
+          .includes(q)
+      ).map((rec) => ({
+        id: `statutory-heritage-${rec.id}`,
+        focusTargetId: rec.landmarkId,
+        section: 'Historic Map',
+        tab: 'map' as TabId,
+        title: `${rec.name} (${rec.reference})`,
+        subtitle: `${rec.designation} · ${rec.distanceNote}`,
+      })),
+    ],
   },
   {
     id: 'guided-tours',

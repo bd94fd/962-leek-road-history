@@ -709,7 +709,9 @@ export default function PricesTab({
                   ) : (
                     <strong className="font-mono-ref text-[#1E1C1A]">{entry.houseNo}</strong>
                   )}{' '}
-                  ({entry.area}, {entry.epc}, EPC{' '}
+                  ({entry.area}, {entry.epc}
+                  {entry.wallConstruction ? `, ${entry.wallConstruction}` : ''}
+                  {entry.epcValidUntil ? `, valid until ${entry.epcValidUntil}` : ''}, EPC{' '}
                   <span className="font-mono-ref">{entry.epcRef}</span>)
                 </span>
               ))}{' '}

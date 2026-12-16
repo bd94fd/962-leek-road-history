@@ -655,18 +655,34 @@ if (!fs.existsSync(ARCHIVAL_RECORDS_PATH)) {
         r.transcriptionStatus === 'verified' &&
         r.evidenceConfidence === 'verified'
     );
-    const residentNumbers = verifiedResidents.map((r) => Number(r.historicAddress?.numericOrder));
+    const verifiedHistoricResidents = verifiedResidents.filter(
+      (r) => typeof r.historicAddress?.numericOrder === 'number'
+    );
+    const verifiedModernResidents = verifiedResidents.filter((r) => Boolean(r.modernAddress));
+    const residentNumbers = verifiedHistoricResidents.map((r) =>
+      Number(r.historicAddress?.numericOrder)
+    );
     if (
       residentNumbers.length !== 6 ||
       !residentNumbers.includes(16) ||
       !residentNumbers.includes(81)
     ) {
       addError(
-        `src/data/archivalRecords.json: expected 6 verified resident_attestation records including Nos. 16 and 81, got [${residentNumbers.join(', ')}]`
+        `src/data/archivalRecords.json: expected 6 verified pre-1950s resident_attestation records including Nos. 16 and 81, got [${residentNumbers.join(', ')}]`
       );
     }
+    const modernHouseNumbers = verifiedModernResidents.map((r) =>
+      String(r.modernAddress?.modernHouseNo ?? '')
+    );
+    for (const expectedHouse of ['964', '978', '980']) {
+      if (!modernHouseNumbers.includes(expectedHouse)) {
+        addError(
+          `src/data/archivalRecords.json: missing verified post-1950s resident_attestation for ${expectedHouse} Leek Road`
+        );
+      }
+    }
     for (const r of verifiedResidents) {
-      const combined = `${r.historicAddress?.addressAsRecorded ?? ''} ${r.transcriptionText ?? ''} ${r.resident?.biography ?? ''}`;
+      const combined = `${r.historicAddress?.addressAsRecorded ?? ''} ${r.modernAddress?.addressAsRecorded ?? ''} ${r.transcriptionText ?? ''} ${r.resident?.biography ?? ''}`;
       if (EXCLUDED_HOMONYM_RE.test(combined)) {
         addError(
           `src/data/archivalRecords.json (${r.id}): verified resident must not include Norton Green / Ball Lane (ST6 8PE)`
@@ -677,9 +693,9 @@ if (!fs.existsSync(ARCHIVAL_RECORDS_PATH)) {
       addError('src/data/overviewData.ts: missing RESIDENT_SUMMARY export');
     }
 
-    // Dynamic resident span parity across overviewData.ts and dossier
+    // Dynamic pre-1950s resident span parity across overviewData.ts and dossier
     const spanYears = [];
-    for (const r of verifiedResidents) {
+    for (const r of verifiedHistoricResidents) {
       const s = String(r.resident?.earliestAttested ?? '').match(/^(\d{4})\b/)?.[1];
       const e = String(r.resident?.latestAttested ?? '').match(/^(\d{4})\b/)?.[1];
       if (s) spanYears.push(Number(s));

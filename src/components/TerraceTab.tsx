@@ -10,6 +10,7 @@ import {
 } from 'react';
 import { HOUSE_GALLERY_FILES, resolveEvidenceItems, TERRACE_EVIDENCE } from '../data/evidenceLinks';
 import { TERRACE_EPC_ONLY, TERRACE_SALES } from '../data/pricesData';
+import { MODERN_RESIDENTS } from '../data/residentsData';
 import { SOURCES } from '../data/sources';
 import { NORTH_BLOCK, SOUTH_BLOCK, TARGET_BAY, TERRACE_BAYS } from '../data/terraceLedger';
 import type { GalleryItem, TerraceEpcOnlyRecord, TerraceSale } from '../data/types';
@@ -625,14 +626,18 @@ export default function TerraceTab({
                     <dt className="text-xs uppercase tracking-wider text-[#57524C]">EPC Band</dt>
                     <dd className="text-copy-value font-semibold font-mono-ref text-[#1E1C1A] mt-0.5 flex flex-wrap items-center gap-1.5">
                       <span>{selectedEpcOnly.epc}</span>
-                      {selectedEpcOnly.epcStatus === 'expired' && (
+                      {selectedEpcOnly.epcStatus === 'expired' ? (
                         <span className="text-xs font-semibold px-1.5 py-0.5 rounded bg-[#9E3B2E]/12 text-[#9E3B2E] border border-[#9E3B2E]/35">
                           Expired
                           {selectedEpcOnly.epcValidUntil
                             ? ` (${selectedEpcOnly.epcValidUntil})`
                             : ''}
                         </span>
-                      )}
+                      ) : selectedEpcOnly.epcValidUntil ? (
+                        <span className="text-xs font-semibold px-1.5 py-0.5 rounded bg-[#2B593F]/12 text-[#2B593F] border border-[#2B593F]/30">
+                          Valid until {selectedEpcOnly.epcValidUntil}
+                        </span>
+                      ) : null}
                     </dd>
                   </div>
                   <div className="bg-white rounded-lg p-3 border border-[#DFD8CC]">
@@ -649,6 +654,16 @@ export default function TerraceTab({
                       {selectedEpcOnly.epcRef}
                     </dd>
                   </div>
+                  {selectedEpcOnly.wallConstruction && (
+                    <div className="bg-white rounded-lg p-3 border border-[#DFD8CC]">
+                      <dt className="text-xs uppercase tracking-wider text-[#57524C]">
+                        Wall Construction
+                      </dt>
+                      <dd className="text-copy-value font-semibold font-mono-ref text-[#1E1C1A] mt-0.5">
+                        {selectedEpcOnly.wallConstruction}
+                      </dd>
+                    </div>
+                  )}
                 </dl>
                 <p className="prose-measure text-[#57524C]">
                   <strong>Archive notes:</strong> {selectedEpcOnly.notes}
@@ -673,6 +688,29 @@ export default function TerraceTab({
                 ? 'Unproven — awaiting TNA IR 58 / 1950s renumbering schedule.'
                 : selectedBay.numberingBridge.pre1950sNumber}
             </p>
+
+            {MODERN_RESIDENTS.filter((r) => r.modernHouseNo === normalizedSelected).map(
+              (resident) => (
+                <div
+                  key={`${resident.modernHouseNo}-${resident.name}`}
+                  className="rounded-lg bg-white border border-[#1F4E5F]/30 p-3.5 space-y-1.5"
+                >
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="text-xs font-mono-ref uppercase tracking-wider font-semibold text-[#1F4E5F]">
+                      Verified Post-1950s Resident · {resident.modernHouseNo} Leek Road (Bay{' '}
+                      {resident.bayIndexFromRiver})
+                    </span>
+                    <span className="text-xs font-mono-ref text-[#57524C]">{resident.dates}</span>
+                  </div>
+                  <p className="text-sm font-bold text-[#1E1C1A]">
+                    {resident.name}{' '}
+                    <span className="font-normal text-[#57524C]">— {resident.tradeOrRole}</span>
+                  </p>
+                  <p className="text-copy-secondary text-[#57524C]">{resident.biography}</p>
+                  <CitationList sourceIds={resident.sourceIds} sources={SOURCES} compact />
+                </div>
+              )
+            )}
 
             {selectedHouseImages.length > 0 && (
               <div className="space-y-2 pt-2 border-t border-[#DFD8CC]">

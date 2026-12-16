@@ -50,6 +50,15 @@ export const TIMELINE: TimelineEvent[] = [
     ],
   },
   {
+    id: '1570-trent-hay-farm',
+    year: '1570–1907',
+    era: 'Medieval',
+    title: 'Trent Hay Farm & Valley Agricultural Landscape',
+    detail:
+      'Victoria County History (Staffordshire Vol. 8) traces Trent Hay Farm in the Bucknall River Trent valley from 1570 through 1907, corroborated by the 1797 Abbey Mill Estate and Trent Hay deed (Staffs RO D3272/1/21/1/126), anchoring the pre-urban agricultural landscape immediately adjacent to the future Leek Road and Trent Terrace corridor.',
+    sourceIds: ['sro_d3272_1_21_1_126', 'vch_staffs_vol8', 'vch_staffs_vol8_hulton'],
+  },
+  {
     id: '1719-bucknall-school',
     year: '1719 / 1868',
     era: 'Georgian',
@@ -68,6 +77,15 @@ export const TIMELINE: TimelineEvent[] = [
     ],
   },
   {
+    id: '1771-turnpike-acts',
+    year: '1771 / 1792',
+    era: 'Georgian',
+    title: 'Early Hanley–Bucknall–Leek Turnpike Acts (11 Geo. 3 & 32 Geo. 3)',
+    detail:
+      'Parliamentary Archives Acts of 1771 (11 Geo. 3 c. 87, YHL/PO/PU/1/1771/11G3n135) and 1792 (32 Geo. 3 c. 157, YHL/PO/PU/1/1792/32G3n229) established and renewed turnpike powers over the Newcastle-under-Lyme, Hanley, Bucknall, and Leek road corridor seven decades before the 1840 Act.',
+    sourceIds: ['yhl_po_pu_1771_11g3n135', 'yhl_po_pu_1792_32g3n229', 'vch_staffs_vol8_turnpike'],
+  },
+  {
     id: '1777-caldon-canal-corridor',
     year: '1777–1964',
     era: 'Georgian',
@@ -77,6 +95,15 @@ export const TIMELINE: TimelineEvent[] = [
     sourceIds: ['sro_d3191_1_2', 'tna_cou1_231', 'vch_staffs_vol8'],
   },
   {
+    id: '1797-abbey-mill-trent-hay-deed',
+    year: '1797–1819',
+    era: 'Georgian',
+    title: 'Abbey Mill Estate, Trent Hay & Bucknall Turnpike Deeds',
+    detail:
+      'Staffordshire Record Office deed D3272/1/21/1/126 (1797) documents title to the Abbey Mill Estate and Trent Hay in Bucknall, complemented by 1800–1819 Bucknall turnpike corridor deeds (D3272/1/21/1/68-78) tracing pre-Victorian landownership along the valley.',
+    sourceIds: ['sro_d3272_1_21_1_126', 'sro_d3272_1_21_1_68_78'],
+  },
+  {
     id: '1798-bucknall-land-tax',
     year: '1798',
     era: 'Georgian',
@@ -84,6 +111,22 @@ export const TIMELINE: TimelineEvent[] = [
     detail:
       'Bucknall parish landholdings recorded in the 1798 Land Tax Redemption Office quotas and assessments (TNA IR 23/79/16) and the continuous 1781–1831 Staffordshire Quarter Sessions Land Tax series (Staffs RO Q/RPL/5/22).',
     sourceIds: ['tna_ir23_1798', 'sro_qrpl_5_22'],
+  },
+  {
+    id: '1813-turnpike-trust-bridge-directories',
+    year: '1813–1875',
+    era: 'Georgian',
+    title: 'Turnpike Trust Accounts, 1830 Bucknall Bridge & White’s Directories',
+    detail:
+      'Following the 1813 Hanley and Bucknall Turnpike Act (53 Geo. III c. 135), annual accounts of the Newcastle-under-Lyme & Leek Turnpike Trust survive for 1823–1875 (Staffs RO Q/RUt/3/31/1-51), flanked by 1862 and 1864 London Gazette trust notices. Bucknall Bridge over the River Trent was rebuilt in 1830 (VCH Vol. 8), and William White’s 1834 and 1851 Staffordshire Directories record Bucknall’s village trades, mills, and turnpike connections.',
+    sourceIds: [
+      'sro_qrut_3_31_1_51',
+      'london_gazette_1862_turnpike',
+      'london_gazette_1864_turnpike',
+      'vch_staffs_vol8_turnpike',
+      'ia_whites_1834_staffs',
+      'ia_whites_1851_staffs',
+    ],
   },
   {
     id: '1840-leek-road-turnpike-act',
@@ -102,6 +145,21 @@ export const TIMELINE: TimelineEvent[] = [
     detail:
       'Tithe apportionment (29 May 1845) and map (1846) for Bucknall, Bagnall & Eaves (B/A/15/420) and Hanley & Shelton (B/A/15/515). Lists "Sandy Finney" and "Big Finney" (plots 227–251) owned by Richard Mountford Baddeley, with John Leese occupying plots 250–251, and John Timmis occupying 24 plots in Bucknall.',
     sourceIds: ['tna_tithe_1845'],
+  },
+  {
+    id: '1851-ubberley-lilly-dale-colliery-explosions',
+    year: '1851 / 1881',
+    era: 'Victorian',
+    title: 'Ubberley & Lilly Dale Colliery Explosions & Mineral Leases',
+    detail:
+      'Home Office records document the 1851 Ubberley Colliery explosion (TNA HO 45/3493), followed three decades later by the 1881 Lilly Dale Colliery explosion questioned in Parliament (Hansard, 1881). Local mineral leases and plans — including the 1867 Bucknall colliery lease (Staffs RO D3272/5/20/2/52), Cheffins’ colliery plan (D997/Maps/23), and the 1898 Abbey Hulton/Bucknall mining lease (Stoke-on-Trent City Archives SD4842/35/1) — map the underlying Coal Measures.',
+    sourceIds: [
+      'tna_ho45_3493',
+      'hansard_1881_lilly_dale',
+      'sro_d3272_5_20_2_52',
+      'sro_d997_maps_23',
+      'sca_sd4842_35_1',
+    ],
   },
   {
     id: '1859-biddulph-valley-railway',
@@ -130,36 +188,59 @@ export const TIMELINE: TimelineEvent[] = [
     id: '1864-finney-gardens',
     year: '1864–1935',
     era: 'Victorian',
-    title: 'Finney Gardens Pleasure Grounds, Events & 1935 Controlled Tipping',
+    title: 'Finney Gardens Pleasure Grounds, Events & 1925–1935 Tipping',
     detail:
-      'Theophilus Cartlidge developed his 16-acre nursery into Finney Gardens with rose shows, athletic grounds, and cricket matches, hosting a major brass band contest reported in The Musical Times (1 Aug 1877), appearing in The London Gazette (Issue 26088, p. 5028, 16 Sep 1890) and The Builder (29 Jul 1899), and later receiving 3,668 tons of controlled municipal tipping recorded in the 1935 Stoke-on-Trent Annual Report.',
+      'Theophilus Cartlidge developed his 16-acre nursery into Finney Gardens with rose shows, athletic grounds, and cricket matches, hosting a major brass band contest reported in The Musical Times (1 Aug 1877). London Gazette notices (1890–1892, Issues 26088, 26090, 26164, 26185, 26277) document Mary Price’s Finney Gardens insolvency proceedings alongside The Builder (29 Jul 1899). Municipal Health Reports record 408 loads of refuse tipped at Finney Gardens in 1925 (Wellcome b30139417) and 3,668 tons of controlled tipping in 1935.',
     sourceIds: [
       'musical_times_1877_finney',
       'london_gazette_1890_finney',
+      'london_gazette_1890_price_26090',
+      'london_gazette_1891_price_26164',
+      'london_gazette_1891_price_26185',
+      'london_gazette_1892_price_26277',
       'the_builder_1899_finney',
+      'stoke_annual_report_1925',
       'stoke_annual_report_1935',
       'thepotteries_hanley_bucknall',
     ],
   },
   {
     id: '1869-hanley-bucknall-colliery-goodwin',
-    year: '1869–1905',
+    year: '1867–1932',
     era: 'Victorian',
-    title: 'Hanley & Bucknall Colliery & Goodwin’s Foundry (1883)',
+    title: 'Hanley & Bucknall Colliery (1867–1932) & Goodwin’s Foundry (1883)',
     detail:
-      'Primary parliamentary, corporate, statutory, trade, and geological records trace Hanley & Bucknall Colliery (Fellbrook) from the 1869 House of Commons Return through company registrations (TNA BT 31/1963/8315 in 1874; BT 31/2725/14734 in 1880), London Gazette notices (1879, 1899, 1905), The Mining Journal (1885), an 1892 legal lease opinion between J. & J. Alcock (Hanley) and Bucknall Colliery (Stoke-on-Trent City Archives SD4842/42/72), and Wheelton Hind’s 1894 Coal Measures monograph. Nearby, R. Goodwin & Sons opened Ivy House Foundry in 1883; its first casting (20 Apr 1883) supplied 15 cage guides and 3 gig pulleys to Hanley Colliery Co.',
+      'Primary parliamentary, corporate, Chancery, statutory, trade, and geological records trace Hanley & Bucknall Colliery (Fellbrook) and Central Colliery from the 1867 company registration (TNA BT 31/1376/3816) and 1869 House of Commons Return through further BT 31/BT 34 corporate files (1874, 1880, 1883, and Central Colliery 1918–1932), Chancery proceedings (TNA PL 31/398/1; PL 31/375/3), London Gazette notices (1874, 1879, 1883, 1899, 1905), The Mining Journal (1885), an 1892 Alcock lease opinion (SD4842/42/72), and Wheelton Hind’s 1894 Coal Measures monograph. Nearby, R. Goodwin & Sons opened Ivy House Foundry in 1883; its first casting (20 Apr 1883) supplied 15 cage guides and 3 gig pulleys to Hanley Colliery Co.',
     sourceIds: [
+      'tna_bt31_1376_3816',
       'hoc_return_1869_colliery',
       'tna_bt31_1963_8315',
+      'london_gazette_1874_colliery',
       'london_gazette_1879_colliery',
       'tna_bt31_2725_14734',
+      'tna_bt31_3216_18760',
+      'tna_bt34_337_18760',
+      'london_gazette_1883_colliery_25259',
       'mining_journal_1885_colliery',
+      'tna_pl31_398_1',
+      'tna_pl31_375_3',
       'tna_sd4842_42_72',
       'wheelton_hind_1894',
       'london_gazette_1899_colliery',
       'london_gazette_1905_colliery',
+      'london_gazette_1905_colliery_27779',
+      'tna_bt31_23980_149770',
       'thepotteries_goodwin',
     ],
+  },
+  {
+    id: '1881-bucknall-railway-bill',
+    year: '1881',
+    era: 'Victorian',
+    title: 'Longton, Adderley Green & Bucknall Railway Parliamentary Bill',
+    detail:
+      'London Gazette statutory notice (November 1881) advertising the Longton, Adderley Green & Bucknall Railway Bill for further powers and arrangements along the Bucknall mineral corridor.',
+    sourceIds: ['london_gazette_1881_railway_bill'],
   },
   {
     id: '1884-elijah-brookes-29-abbey-road',
@@ -169,6 +250,24 @@ export const TIMELINE: TimelineEvent[] = [
     detail:
       'Elijah Brookes, Machinist, of 29 Abbey Road, Hanley registered Design No. 12184 (Class 1 metal goods: toasting forks) on 2 September 1884 (TNA BT 51/7/12184 / C10158607) — the earliest verified National Archives primary tradesman/resident record along the Abbey Road corridor.',
     sourceIds: ['tna_bt51_12184'],
+  },
+  {
+    id: '1895-wellington-ward-hanley',
+    year: '1895',
+    era: 'Victorian',
+    title: 'Creation of Wellington Ward, County Borough of Hanley',
+    detail:
+      'An 1895 Order in Council gazetted in The London Gazette divided Hanley into municipal wards, placing the Abbey Road / Northwood corridor within Wellington Ward.',
+    sourceIds: ['london_gazette_1895_wellington_ward'],
+  },
+  {
+    id: '1900-potteries-tramway-railway-no4',
+    year: '1900',
+    era: 'Victorian',
+    title: 'Potteries Light Railways (Extensions) Order — Railway No. 4',
+    detail:
+      'The London Gazette (1900) published statutory notice of Railway No. 4 under the Potteries Light Railways (Extensions) Order, proposing electric tramway infrastructure along the Hanley–Abbey Road–Bucknall approach.',
+    sourceIds: ['london_gazette_1900_tramway'],
   },
   {
     id: '1900-trent-terrace-construction',
@@ -189,6 +288,24 @@ export const TIMELINE: TimelineEvent[] = [
     sourceIds: ['tna_ir58_valuation', 'tna_ir132_plan'],
   },
   {
+    id: '1911-bucknall-hospital-corridor',
+    year: '1911–1966',
+    era: 'Edwardian & WWI',
+    title: 'Bucknall Infectious Diseases Hospital (TNA & Hansard)',
+    detail:
+      'Bucknall Hospital on Eaves Lane served the Potteries as the municipal isolation and infectious diseases hospital. National Archives files (TNA MH 48/413, DT 33/1528, DT 35/241) and a 1956 House of Commons Hansard reply trace its administration, nurse training, and post-war NHS transition.',
+    sourceIds: ['tna_mh48_413', 'tna_dt33_1528', 'tna_dt35_241', 'hansard_1956_bucknall_hospital'],
+  },
+  {
+    id: '1913-all-saints-chapelry',
+    year: '1913',
+    era: 'Edwardian & WWI',
+    title: 'All Saints, Hanley Consolidated Chapelry Assigned',
+    detail:
+      'An Order in Council published in The London Gazette (1913) assigned the consolidated chapelry of All Saints, Hanley, reorganising the ecclesiastical boundaries immediately south-west of the Trent Terrace corridor.',
+    sourceIds: ['london_gazette_1913_all_saints'],
+  },
+  {
     id: '1913-hanley-attestation-wwi-fallen',
     year: '1913–1918',
     era: 'Edwardian & WWI',
@@ -206,10 +323,16 @@ export const TIMELINE: TimelineEvent[] = [
     id: '1917-wwi-gas-cylinder-depot',
     year: '1917–1920',
     era: 'Edwardian & WWI',
-    title: 'WWI National Poison Gas Cylinder Depot at Bucknall Saw Mills',
+    title: 'WWI National Poison Gas Cylinder Depot & Matron Ellen Payne M.B.E.',
     detail:
-      'During the First World War, the Ministry of Munitions operated a National Poison Gas Cylinder Depot at Bucknall Saw Mills on the Abbey Road / Leek Road corridor (July 1917 Cadman lease, Staffs RO D4452/2/3/1/1). HMSO History of the Ministry of Munitions (Vol. 11) records 459 gas-escape incidents at Bucknall, and The Builder (9 Jan 1920, p. 32) advertises Government surplus cylinders lying at "Cylinder Depot, Abbey-road, Hanley, Staffs."',
-    sourceIds: ['hmso_munitions_vol11', 'tna_d4452_1_1', 'ia_builder_1920_cylinder_depot'],
+      'During the First World War, the Ministry of Munitions operated a National Poison Gas Cylinder Depot at Bucknall Saw Mills on the Abbey Road / Leek Road corridor (July 1917 Cadman lease, Staffs RO D4452/2/3/1/1). HMSO History of the Ministry of Munitions (Vol. 11) records 459 gas-escape incidents at Bucknall, The Builder (9 Jan 1920, p. 32) advertises Government surplus cylinders at "Cylinder Depot, Abbey-road, Hanley, Staffs.", and the 1920 Honours lists (London & Edinburgh Gazettes) record the M.B.E. awarded to Matron Ellen Payne of the Ambulance Station at the Bucknall Cylinder Filling Depot.',
+    sourceIds: [
+      'hmso_munitions_vol11',
+      'tna_d4452_1_1',
+      'ia_builder_1920_cylinder_depot',
+      'london_gazette_1920_ellen_payne',
+      'edinburgh_gazette_1920_ellen_payne',
+    ],
   },
   {
     id: '1917-abbey-road-deeds-liquidation',
@@ -217,19 +340,25 @@ export const TIMELINE: TimelineEvent[] = [
     era: 'Interwar & WWII',
     title: 'Staffordshire Record Office Abbey Road / Leek Road Deeds & Liquidation',
     detail:
-      'Deed series D4452/2/3/1/1–19 covering Bucknall Saw Mills and Abbey Road / Leek Road, Bucknall: the July 1917 Cadman lease (/1/1) and 1917 lease (/1/2), 1924–1938 deed schedules (/1/3, Homer/Cadman/Cowlishaw/Bucknall Saw Mills Ltd), 28 July 1938 Abbey Road dedication deed to Stoke-on-Trent Corporation (£21, /1/9), 31 January 1963 Abbey Road conveyance (/1/10), 15 May 1964 Leek Road conveyance (/1/11) bracketing the street-renaming window, 1 October 1965 conveyance to B. D. Bridgwood (£2,400, /1/13), 17 January 1967 conveyance to Clover Dairies (Staffs) Ltd (£6,969, /1/14), 10 June 1967 conveyance to B. Kelsall (£1,375, /1/16), 29 December 1967 conveyance to G. A. Hardy (£2,588, /1/15, explicitly reciting "Leek Road (formerly Abbey Road)"), 29 August 1969 conveyance to N. C. Tunstall (£1,440, /1/17), 1969/1970 deeds (/1/18 & /1/19), and the 1980–1981 company liquidation (London Gazette Issue 48276 pp. 11450 & 11453; Final General Meeting Supplement 48542 p. 3117, 3 March 1981).',
+      'Deed series D4452/2/3/1/1–19 covering Bucknall Saw Mills and Abbey Road / Leek Road, Bucknall: the July 1917 Cadman lease (/1/1) and 1917 lease (/1/2), 1924–1938 deed schedules (/1/3, Homer/Cadman/Cowlishaw/Bucknall Saw Mills Ltd), interim 1920s–1960s estate conveyances and leases (/1/4, /1/5, /1/6, /1/8, /1/12, /1/18), 28 July 1938 Abbey Road dedication deed to Stoke-on-Trent Corporation (£21, /1/9), 31 January 1963 Abbey Road conveyance (/1/10) and 15 May 1964 Leek Road conveyance (/1/11) recording the adjacent parcel’s conveyancing wording shift after the early-1950s (by Nov 1953) street renaming, 1965–1969 conveyances to Bridgwood, Clover Dairies, Kelsall, Hardy (/1/15 reciting "Leek Road (formerly Abbey Road)"), and Tunstall (/1/13–17, /1/19), and the 1980–1981 company liquidation (London Gazette Issues 48276 & 48542).',
     sourceIds: [
       'staffs_ro_d4452',
       'tna_d4452_1_1',
       'tna_d4452_1_3',
+      'tna_d4452_1_4',
+      'tna_d4452_1_5',
+      'tna_d4452_1_6',
+      'tna_d4452_1_8',
       'tna_d4452_1_9',
       'tna_d4452_1_10',
       'tna_d4452_1_11',
+      'tna_d4452_1_12',
       'tna_d4452_1_13',
       'tna_d4452_1_14',
       'tna_d4452_1_16',
       'tna_d4452_1_15',
       'tna_d4452_1_17',
+      'tna_d4452_1_18',
       'tna_d4452_1_19',
       'london_gazette_1980_liquidation',
       'london_gazette_1980_liquidator',
@@ -237,12 +366,21 @@ export const TIMELINE: TimelineEvent[] = [
     ],
   },
   {
-    id: '1923-george-henry-dutton-81',
-    year: '1923',
+    id: '1922-bucknall-incorporation-lockett',
+    year: '1922–1927',
     era: 'Interwar & WWII',
-    title: 'George Henry Dutton at 81 Trent Terrace',
+    title: 'Bucknall Incorporated into Stoke-on-Trent & Local Trade (1927)',
     detail:
-      'The London Gazette (10 April 1923, Issue 32813, p. 2696) records George Henry Dutton, "Potter’s Manager, formerly carrying on business as a Grocer", at 81 Trent Terrace — establishing No. 81 as the highest attested pre-1950s house number on the terrace.',
+      'Bucknall parish was incorporated into the County Borough of Stoke-on-Trent in 1922 (VCH Vol. 8), uniting the administrative governance of both ends of Trent Terrace. Five years later, The London Gazette (1927) records Bucknall blacksmith Thomas Lockett in bankruptcy proceedings, documenting local craft trades along the village corridor.',
+    sourceIds: ['vch_staffs_vol8_county_borough', 'london_gazette_1927_lockett'],
+  },
+  {
+    id: '1923-george-henry-dutton-81',
+    year: '1922–1923',
+    era: 'Interwar & WWII',
+    title: 'George Henry Dutton at 81 Trent Terrace (Deed of Assignment)',
+    detail:
+      'The London Gazette (10 April 1923, Issue 32813, p. 2696) records a Deed of Assignment dated 30 November 1922 for George Henry Dutton, "Potter’s Manager, formerly carrying on business as a Grocer at 215 Leek Road, Abbey Hulton", residing at 81 Trent Terrace — establishing No. 81 as the highest attested pre-1950s house number on the terrace.',
     sourceIds: ['london_gazette_1923_dutton'],
   },
   {
@@ -280,12 +418,26 @@ export const TIMELINE: TimelineEvent[] = [
   },
   {
     id: '1937-lord-mayor-timmis',
-    year: '1937–1938',
+    year: '1937–1939',
     era: 'Interwar & WWII',
-    title: 'Resident G. J. Timmis Serves as Lord Mayor of Stoke-on-Trent',
+    title: 'Resident G. J. Timmis Serves as Lord Mayor & Deputy Lord Mayor',
     detail:
-      'Alderman George James Timmis, J.P. (61 Trent Terrace) served as Lord Mayor of Stoke-on-Trent for 1937–38, attending the Michelin Athletic Club Sports Day in June 1938; the 28 July 1938 Abbey Road land dedication deed (D4452/2/3/1/9) was executed during his mayoral term.',
-    sourceIds: ['stoke_archives_michelin', 'thepotteries_timmis', 'tna_d4452_1_9'],
+      'Alderman George James Timmis, J.P. (61 Trent Terrace) served as Lord Mayor of Stoke-on-Trent for 1937–38, attending the Michelin Athletic Club Sports Day in June 1938; the 28 July 1938 Abbey Road land dedication deed (D4452/2/3/1/9) was executed during his mayoral term. The 1938 Longton Hospital Annual Report (Wellcome b31695358, 27 January 1939) further attests him serving as Deputy Lord Mayor.',
+    sourceIds: [
+      'stoke_archives_michelin',
+      'thepotteries_timmis',
+      'tna_d4452_1_9',
+      'wellcome_longton_hospital_1938',
+    ],
+  },
+  {
+    id: '1941-cassel-hospital-ash-hall',
+    year: '1941–1945',
+    era: 'Interwar & WWII',
+    title: 'Cassel Hospital Evacuated to Ash Hall, Bucknall',
+    detail:
+      'Wellcome Collection records document the wartime evacuation of the Cassel Hospital for Functional Nervous Disorders from Swaylands, Kent to Ash Hall, Bucknall (1941–1945), bringing pioneering psychotherapy and medical staff to the parish during WWII.',
+    sourceIds: ['wellcome_cassel_ash_hall'],
   },
   {
     id: '1942-wwii-bomb-damage',
@@ -306,18 +458,34 @@ export const TIMELINE: TimelineEvent[] = [
     sourceIds: ['london_gazette_1946_timmis_obe'],
   },
   {
-    id: '1953-renumbering-leek-road',
-    year: '1953–1964',
+    id: '1948-a52-bridge-sawmills-sidings',
+    year: '1948–1956',
     era: 'Post-War',
-    title: 'Renumbering into Leek Road (938–1018)',
+    title: 'A.52 Bucknall Bridge Strengthening & Saw Mills Private Sidings',
     detail:
-      'Stoke-on-Trent’s phased post-war street renaming programme absorbed Trent Terrace, Abbey Terrace and Abbey Road into Leek Road and renumbered all houses. Journal of the British Interplanetary Society (Nov 1953, p. 68) already lists member #2157 George Ronald Bourne at "1039, Leek Road, Bucknall, Stoke-on-Trent, Staffs.", establishing a dated November 1953 terminus ante quem for the 1000s Leek Road numbering immediately north of Trent Terrace, while Staffordshire Record Office deeds D4452/2/3/1/10 (31 Jan 1963, still "Abbey Road") and D4452/2/3/1/11 (15 May 1964, "Leek Road") show the adjacent Abbey Road legal conveyancing transition completed in 1963–1964.',
+      'Engineering (Vol. 166, p. 59, 1948; reporting Fletcher’s structural paper) documents post-war strengthening works on the A.52 Bucknall bridge, the 1948 Marketing Survey of the United Kingdom profiles the Stoke-on-Trent commercial district, and the 1956 British Railways Official Handbook of Stations confirms private rail sidings serving Bucknall Saw Mills on the Biddulph Valley line.',
+    sourceIds: [
+      'ia_engineering_1948_bridge',
+      'ia_marketing_survey_1948',
+      'ia_handbook_stations_1956',
+    ],
+  },
+  {
+    id: '1953-renumbering-leek-road',
+    year: '1953–1983',
+    era: 'Post-War',
+    title: 'Renumbering into Leek Road (938–1018) & Post-1950s Residents',
+    detail:
+      'Stoke-on-Trent’s phased post-war street renaming programme absorbed Trent Terrace, Abbey Terrace and Abbey Road into Leek Road and renumbered all houses. Journal of the British Interplanetary Society (Nov 1953, p. 68) already lists member #2157 George Ronald Bourne at "1039, Leek Road, Bucknall, Stoke-on-Trent, Staffs.", establishing a dated November 1953 terminus ante quem for the 1000s Leek Road numbering immediately north of Trent Terrace, while Staffordshire Record Office deeds D4452/2/3/1/10 (31 Jan 1963) and D4452/2/3/1/11 (15 May 1964) record the adjacent parcel’s conveyancing wording shift. Verified London Gazette probate notices subsequently attest Arthur Bratt Chell at 980 Leek Road (Bay 22, 1967), Mary Jane Lawton at 978 Leek Road (Bay 21, 1969), and May Billings at 964 Leek Road (Bay 14, immediately next door to 962, 1983).',
     sourceIds: [
       'thepotteries_renaming',
       'stoke_archives_renumbering',
       'ia_jbis_1953_1039_leek_road',
       'tna_d4452_1_10',
       'tna_d4452_1_11',
+      'london_gazette_1967_chell_980',
+      'london_gazette_1969_lawton_978',
+      'london_gazette_1983_billings_964',
     ],
   },
   {
@@ -335,6 +503,29 @@ export const TIMELINE: TimelineEvent[] = [
     ],
   },
   {
+    id: '1972-river-trent-realignment-traffic-order',
+    year: '1972–1974',
+    era: 'Post-War',
+    title: 'River Trent Realignment (1972), EA Station 4040 & Traffic Order (1974)',
+    detail:
+      'The London Gazette (1972) records statutory works realigning the River Trent channel at Bucknall — now monitored by Environment Agency gauging station 4040 (Bucknall) within Flood Alert Area 033WAF309 — followed in 1974 by a Leek Road traffic regulation order governing the A5009 corridor.',
+    sourceIds: [
+      'london_gazette_1972_trent_realignment',
+      'ea_station_4040',
+      'ea_flood_alert_033waf309',
+      'london_gazette_1974_traffic_order',
+    ],
+  },
+  {
+    id: '1991-river-trent-footpath-diversion',
+    year: '1991',
+    era: 'Modern',
+    title: 'River Trent Valley Footpath Diversion Order',
+    detail:
+      'The London Gazette (1991) published the statutory public footpath diversion order along the River Trent valley corridor at Bucknall.',
+    sourceIds: ['london_gazette_1991_footpath'],
+  },
+  {
     id: '1998-land-registry-terrace-activity',
     year: '1995–2026',
     era: 'Modern',
@@ -342,5 +533,14 @@ export const TIMELINE: TimelineEvent[] = [
     detail:
       '962 Leek Road sold 4 times: 26 Oct 1998 (£13,500), 14 May 1999 (£32,950), 23 Feb 2006 (£80,000), 15 Jan 2007 (£65,000). Neighbouring 2026 sales reached £83,000–£110,000; 956 scheduled for auction 19 Jan 2027.',
     sourceIds: ['hmlr_price_paid', 'companies_house', 'property_956_listing'],
+  },
+  {
+    id: '2011-aqma-stoke-leek-rail-debate',
+    year: '2011–2021',
+    era: 'Modern',
+    title: 'Stoke-on-Trent AQMA (2011) & Stoke-to-Leek Rail Reopening Debate (2021)',
+    detail:
+      'Stoke-on-Trent City Council designated the city-wide Air Quality Management Area (Planning Data entity 35060) covering the A5009 Leek Road corridor in 2011. In 2021, a Westminster Hall Parliamentary debate (Hansard) examined proposals to reopen the Stoke-to-Leek railway corridor running directly behind Trent Terrace.',
+    sourceIds: ['planning_stoke_aqma_35060', 'hansard_2021_stoke_leek_rail'],
   },
 ];

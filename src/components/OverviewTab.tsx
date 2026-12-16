@@ -329,8 +329,16 @@ export default function OverviewTab({
             <CitationList
               sourceIds={[
                 'bgs_geology',
+                'bgs_boreholes_1971_cromer',
+                'bgs_boreholes_1973_leek_rd',
+                'bgs_boreholes_1974_sewer',
+                'bgs_boreholes_1981_1044',
                 'coal_authority_2026',
                 'ea_flood_warning',
+                'ea_station_4040',
+                'ea_flood_alert_033waf309',
+                'planning_caldon_conservation_21',
+                'planning_stoke_aqma_35060',
                 'brownfield_61283',
                 'brownfield_0363',
               ]}

@@ -4,6 +4,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { GALLERY_ITEMS } from '../data/galleryData';
 import {
   BASE_LAYERS,
+  BGS_BOREHOLES,
   buildGeographUrl,
   buildMapillaryUrl,
   buildNlsSideBySideUrl,
@@ -12,6 +13,7 @@ import {
   GEOLOGY_WMS_OVERLAYS,
   HISTORIC_OVERLAYS,
   MAP_LANDMARKS,
+  STATUTORY_HERITAGE_RECORDS,
 } from '../data/mapData';
 import { SOURCES } from '../data/sources';
 
@@ -1106,5 +1108,50 @@ describe('HistoricMapTab component', () => {
     const tileBanner = useLocalBtn.closest('[role="status"]') as HTMLElement;
     const dismissTileBtn = within(tileBanner).getByRole('button', { name: 'Dismiss' });
     expect(dismissTileBtn.className).toContain('min-h-[36px]');
+  });
+
+  it('validates and renders all 19 BGS boreholes and 6 statutory heritage records', () => {
+    const sourceIds = new Set(Object.keys(SOURCES));
+    const landmarkIds = new Set(MAP_LANDMARKS.map((l) => l.id));
+
+    expect(MAP_LANDMARKS).toHaveLength(42);
+    expect(BGS_BOREHOLES).toHaveLength(19);
+    const openPdfBoreholes = BGS_BOREHOLES.filter((b) => b.depthRecorded);
+    const unrecordedBoreholes = BGS_BOREHOLES.filter((b) => !b.depthRecorded);
+    expect(openPdfBoreholes).toHaveLength(10);
+    expect(unrecordedBoreholes).toHaveLength(9);
+
+    for (const bh of BGS_BOREHOLES) {
+      expect(sourceIds.has(bh.sourceId)).toBe(true);
+      expect(landmarkIds.has(bh.landmarkId)).toBe(true);
+      if (bh.depthRecorded) {
+        expect(bh.scanUrl).toMatch(
+          /^https:\/\/api\.bgs\.ac\.uk\/sobi-scans\/v1\/borehole\/scans\/items\//
+        );
+      } else {
+        expect(bh.depthLabel).toMatch(/unrecorded/i);
+      }
+    }
+
+    expect(STATUTORY_HERITAGE_RECORDS).toHaveLength(6);
+    for (const rec of STATUTORY_HERITAGE_RECORDS) {
+      expect(sourceIds.has(rec.sourceId)).toBe(true);
+      expect(landmarkIds.has(rec.landmarkId)).toBe(true);
+      expect(rec.url).toMatch(/^https:\/\//);
+    }
+
+    render(<HistoricMapTab onSelectImage={vi.fn()} />);
+
+    expect(
+      screen.getByRole('heading', {
+        level: 3,
+        name: /BGS Boreholes \(19 within 300 m\) & Statutory Heritage \(6\)/i,
+      })
+    ).toBeTruthy();
+    expect(screen.getByText(/SJ84NE204/)).toBeTruthy();
+    expect(screen.getByText(/SJ84NE951/)).toBeTruthy();
+    expect(screen.getAllByText(/Caldon Canal Conservation Area/i).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/NHLE 1119707/i).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/NHLE 1297963/i).length).toBeGreaterThan(0);
   });
 });

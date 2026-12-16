@@ -225,6 +225,18 @@ export function validateArchivalDataset(dataset, schema, definedSourceIds, sourc
           }
         }
       }
+      if (record?.modernAddress) {
+        for (const field of ['addressAsRecorded', 'postcode', 'parish', 'modernHouseNo']) {
+          if (
+            typeof record.modernAddress[field] === 'string' &&
+            EXCLUDED_HOMONYM_REGEX.test(record.modernAddress[field])
+          ) {
+            errors.push(
+              `${loc}.modernAddress.${field}: contains excluded Norton Green / ST6 8PE address`
+            );
+          }
+        }
+      }
 
       // Guardrail: modern bay links (especially bay 13 / 962 Leek Road) require a verified numbering-bridge source
       if (record?.modernBayLink) {

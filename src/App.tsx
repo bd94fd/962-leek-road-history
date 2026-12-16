@@ -859,15 +859,16 @@ export default function App() {
         setSelectedBay(bayFromHit);
       }
 
+      const targetItemId = hit.focusTargetId ?? hit.id;
       setActiveTab(hit.tab);
-      setFocusedItemId(hit.id);
+      setFocusedItemId(targetItemId);
       setFocusRequestNonce((n) => n + 1);
       setSectionQuery(null);
       pushUrlHash({
         tab: hit.tab,
         cat: galleryCategory,
         img: null,
-        item: hit.id,
+        item: targetItemId,
         q: null,
         bay: bayFromHit ?? (hit.tab === 'terrace' ? selectedBay : null),
       });

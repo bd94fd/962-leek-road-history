@@ -117,6 +117,11 @@
         "PASTTRACK",
         "TLA",
         "UKLA",
+        "HANSARD",
+        "WELLCOME",
+        "EA",
+        "PLANNING",
+        "BGS",
         "WEB_SECONDARY"
       ]
     },
@@ -149,6 +154,37 @@
           "type": "integer",
           "minimum": 1,
           "maximum": 200
+        },
+        "addressAsRecorded": {
+          "type": "string",
+          "minLength": 3,
+          "not": {
+            "pattern": "[Ss][Tt]6\\s*8[Pp][Ee]|[Nn][Oo][Rr][Tt][Oo][Nn]\\s+[Gg][Rr][Ee][Ee][Nn]|[Bb][Aa][Ll][Ll]\\s+[Ll][Aa][Nn][Ee]"
+          }
+        },
+        "parish": {
+          "type": "string",
+          "enum": ["Bucknall", "Hanley", "Bucknall / Hanley", "Stoke-on-Trent"]
+        },
+        "postcode": {
+          "type": "string",
+          "const": "ST1 6AT"
+        }
+      }
+    },
+    "ModernAddress": {
+      "type": "object",
+      "required": ["modernHouseNo", "bayIndexFromRiver", "addressAsRecorded", "parish"],
+      "additionalProperties": false,
+      "properties": {
+        "modernHouseNo": {
+          "type": "string",
+          "pattern": "^(938/938a|938a?|9[4-9][02468]|100[02468]|101[02468])$"
+        },
+        "bayIndexFromRiver": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 41
         },
         "addressAsRecorded": {
           "type": "string",
@@ -276,6 +312,7 @@
         },
         "relatedArchiveId": { "type": "string", "minLength": 2 },
         "historicAddress": { "$ref": "#/$defs/HistoricAddress" },
+        "modernAddress": { "$ref": "#/$defs/ModernAddress" },
         "modernBayLink": { "$ref": "#/$defs/ModernBayLink" },
         "resident": {
           "type": "object",
@@ -330,7 +367,14 @@
             "properties": { "recordType": { "const": "resident_attestation" } }
           },
           "then": {
-            "required": ["historicAddress", "resident"]
+            "required": ["resident"],
+            "anyOf": [
+              { "required": ["historicAddress"] },
+              { "required": ["modernAddress"] }
+            ],
+            "not": {
+              "required": ["modernBayLink"]
+            }
           }
         },
         {

@@ -340,9 +340,11 @@ export const TERRACE_EPC_ONLY: readonly TerraceEpcOnlyRecord[] = [
     area: '76 m²',
     epc: 'Band C (74)',
     epcStatus: 'active',
+    epcValidUntil: '24 Oct 2032',
+    wallConstruction: 'Cavity wall',
     epcRef: '0532-8320-1209-0431-1296',
     notes:
-      'Official GOV.UK Energy Performance Certificate on register; zero HM Land Registry Price Paid sales logged since 1995.',
+      'Official GOV.UK Energy Performance Certificate on register (valid until 24 Oct 2032; cavity wall construction recorded); zero HM Land Registry Price Paid sales logged since 1995.',
     sourceIds: ['epc_942', 'epc_census_st1_6at'],
   },
   {
@@ -350,9 +352,11 @@ export const TERRACE_EPC_ONLY: readonly TerraceEpcOnlyRecord[] = [
     area: '79 m²',
     epc: 'Band C (70)',
     epcStatus: 'active',
+    epcValidUntil: '8 Apr 2033',
+    wallConstruction: 'Solid brick',
     epcRef: '9537-2724-3200-0227-5206',
     notes:
-      'Official GOV.UK Energy Performance Certificate on register; zero HM Land Registry Price Paid sales logged since 1995.',
+      'Official GOV.UK Energy Performance Certificate on register (valid until 8 Apr 2033; solid brick construction recorded); zero HM Land Registry Price Paid sales logged since 1995.',
     sourceIds: ['epc_1004', 'epc_census_st1_6at'],
   },
 ];
