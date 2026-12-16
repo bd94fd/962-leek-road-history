@@ -487,6 +487,7 @@
     "width": 4032,
     "height": 3024,
     "profile": "photo",
+    "focalPosition": "center 60%",
     "full": "/images/optimized/commons_2017_hulton_abbey_5487625.full.9d5c0468.webp",
     "w480": "/images/optimized/commons_2017_hulton_abbey_5487625.480w.7a61ad66.webp",
     "w640": "/images/optimized/commons_2017_hulton_abbey_5487625.640w.4d3fc7ec.webp",
@@ -610,6 +611,7 @@
     "width": 2000,
     "height": 1333,
     "profile": "photo",
+    "focalPosition": "center 35%",
     "full": "/images/optimized/commons_2020_st_mary_church_bucknall_6493201.full.8a48817f.webp",
     "w480": "/images/optimized/commons_2020_st_mary_church_bucknall_6493201.480w.889edc92.webp",
     "w640": "/images/optimized/commons_2020_st_mary_church_bucknall_6493201.640w.aa67a394.webp",
@@ -626,6 +628,7 @@
     "width": 1280,
     "height": 1280,
     "profile": "photo",
+    "focalPosition": "center 45%",
     "full": "/images/optimized/commons_2021_ivy_house_lift_bridge_6868887.full.d1adc7da.webp",
     "w480": "/images/optimized/commons_2021_ivy_house_lift_bridge_6868887.480w.f6cb550a.webp",
     "w640": "/images/optimized/commons_2021_ivy_house_lift_bridge_6868887.640w.9627f819.webp",
@@ -878,33 +881,31 @@
     }
   },
   "pasttrack_1942_bomb_damage_heath_house_lane.png": {
-    "width": 1280,
-    "height": 950,
+    "width": 720,
+    "height": 520,
     "profile": "photo",
-    "full": "/images/optimized/pasttrack_1942_bomb_damage_heath_house_lane.full.79f97f2e.webp",
-    "w480": "/images/optimized/pasttrack_1942_bomb_damage_heath_house_lane.480w.28fb766e.webp",
-    "w640": "/images/optimized/pasttrack_1942_bomb_damage_heath_house_lane.640w.47d63f0c.webp",
-    "w800": "/images/optimized/pasttrack_1942_bomb_damage_heath_house_lane.800w.ebbc268b.webp",
+    "full": "/images/optimized/pasttrack_1942_bomb_damage_heath_house_lane.full.748548f8.webp",
+    "thumbNative": "/images/optimized/pasttrack_1942_bomb_damage_heath_house_lane.thumb.6f5b2f1a.webp",
+    "w480": "/images/optimized/pasttrack_1942_bomb_damage_heath_house_lane.480w.d4ecb9fa.webp",
+    "w640": "/images/optimized/pasttrack_1942_bomb_damage_heath_house_lane.640w.8efaf88f.webp",
     "avif": {
-      "full": "/images/optimized/pasttrack_1942_bomb_damage_heath_house_lane.full.939160a4.avif",
-      "w480": "/images/optimized/pasttrack_1942_bomb_damage_heath_house_lane.480w.5659b863.avif",
-      "w640": "/images/optimized/pasttrack_1942_bomb_damage_heath_house_lane.640w.3e9264f7.avif",
-      "w800": "/images/optimized/pasttrack_1942_bomb_damage_heath_house_lane.800w.4150230b.avif"
+      "thumbNative": "/images/optimized/pasttrack_1942_bomb_damage_heath_house_lane.thumb.cae79c94.avif",
+      "w480": "/images/optimized/pasttrack_1942_bomb_damage_heath_house_lane.480w.90003283.avif",
+      "w640": "/images/optimized/pasttrack_1942_bomb_damage_heath_house_lane.640w.e44e43eb.avif"
     }
   },
   "pasttrack_1963_bucknall_station_35675.png": {
-    "width": 1280,
-    "height": 950,
+    "width": 720,
+    "height": 480,
     "profile": "photo",
-    "full": "/images/optimized/pasttrack_1963_bucknall_station_35675.full.153b3071.webp",
-    "w480": "/images/optimized/pasttrack_1963_bucknall_station_35675.480w.0f7bb47f.webp",
-    "w640": "/images/optimized/pasttrack_1963_bucknall_station_35675.640w.219b9af7.webp",
-    "w800": "/images/optimized/pasttrack_1963_bucknall_station_35675.800w.44287791.webp",
+    "full": "/images/optimized/pasttrack_1963_bucknall_station_35675.full.dd19d2f1.webp",
+    "thumbNative": "/images/optimized/pasttrack_1963_bucknall_station_35675.thumb.f0d79637.webp",
+    "w480": "/images/optimized/pasttrack_1963_bucknall_station_35675.480w.0578cf00.webp",
+    "w640": "/images/optimized/pasttrack_1963_bucknall_station_35675.640w.7b1b6bf0.webp",
     "avif": {
-      "full": "/images/optimized/pasttrack_1963_bucknall_station_35675.full.6b5bfcac.avif",
-      "w480": "/images/optimized/pasttrack_1963_bucknall_station_35675.480w.2c6a2150.avif",
-      "w640": "/images/optimized/pasttrack_1963_bucknall_station_35675.640w.44522c01.avif",
-      "w800": "/images/optimized/pasttrack_1963_bucknall_station_35675.800w.8cd13d42.avif"
+      "thumbNative": "/images/optimized/pasttrack_1963_bucknall_station_35675.thumb.5925266d.avif",
+      "w480": "/images/optimized/pasttrack_1963_bucknall_station_35675.480w.8cc7133d.avif",
+      "w640": "/images/optimized/pasttrack_1963_bucknall_station_35675.640w.8eccf1ed.avif"
     }
   },
   "pasttrack_1963_bucknall_station_south_38374.jpg": {
@@ -922,78 +923,73 @@
     }
   },
   "pasttrack_1964_abbey_lane_38824.png": {
-    "width": 1280,
-    "height": 950,
+    "width": 720,
+    "height": 480,
     "profile": "photo",
-    "full": "/images/optimized/pasttrack_1964_abbey_lane_38824.full.9093eee7.webp",
-    "w480": "/images/optimized/pasttrack_1964_abbey_lane_38824.480w.153b9519.webp",
-    "w640": "/images/optimized/pasttrack_1964_abbey_lane_38824.640w.aa65d17f.webp",
-    "w800": "/images/optimized/pasttrack_1964_abbey_lane_38824.800w.b0836d3f.webp",
+    "full": "/images/optimized/pasttrack_1964_abbey_lane_38824.full.0a0640fe.webp",
+    "thumbNative": "/images/optimized/pasttrack_1964_abbey_lane_38824.thumb.fa0674ea.webp",
+    "w480": "/images/optimized/pasttrack_1964_abbey_lane_38824.480w.ed0473ae.webp",
+    "w640": "/images/optimized/pasttrack_1964_abbey_lane_38824.640w.f71ef04a.webp",
     "avif": {
-      "full": "/images/optimized/pasttrack_1964_abbey_lane_38824.full.81e152e2.avif",
-      "w480": "/images/optimized/pasttrack_1964_abbey_lane_38824.480w.2c45f394.avif",
-      "w640": "/images/optimized/pasttrack_1964_abbey_lane_38824.640w.df048e67.avif",
-      "w800": "/images/optimized/pasttrack_1964_abbey_lane_38824.800w.4660f9ca.avif"
+      "thumbNative": "/images/optimized/pasttrack_1964_abbey_lane_38824.thumb.52d039b4.avif",
+      "w480": "/images/optimized/pasttrack_1964_abbey_lane_38824.480w.731097d1.avif",
+      "w640": "/images/optimized/pasttrack_1964_abbey_lane_38824.640w.3d658cf9.avif"
     }
   },
   "pasttrack_1964_bowling_greens_terrace.png": {
-    "width": 1280,
-    "height": 712,
+    "width": 720,
+    "height": 480,
     "profile": "photo",
-    "full": "/images/optimized/pasttrack_1964_bowling_greens_terrace.full.41151cdb.webp",
-    "w480": "/images/optimized/pasttrack_1964_bowling_greens_terrace.480w.fab93ecb.webp",
-    "w640": "/images/optimized/pasttrack_1964_bowling_greens_terrace.640w.e9715496.webp",
-    "w800": "/images/optimized/pasttrack_1964_bowling_greens_terrace.800w.d9e8efb8.webp",
+    "full": "/images/optimized/pasttrack_1964_bowling_greens_terrace.full.0560db50.webp",
+    "thumbNative": "/images/optimized/pasttrack_1964_bowling_greens_terrace.thumb.b31b20a5.webp",
+    "w480": "/images/optimized/pasttrack_1964_bowling_greens_terrace.480w.6e778ff7.webp",
+    "w640": "/images/optimized/pasttrack_1964_bowling_greens_terrace.640w.f462ee40.webp",
     "avif": {
-      "full": "/images/optimized/pasttrack_1964_bowling_greens_terrace.full.3571cd61.avif",
-      "w480": "/images/optimized/pasttrack_1964_bowling_greens_terrace.480w.2923ae86.avif",
-      "w640": "/images/optimized/pasttrack_1964_bowling_greens_terrace.640w.d4b335f1.avif",
-      "w800": "/images/optimized/pasttrack_1964_bowling_greens_terrace.800w.669d5482.avif"
+      "thumbNative": "/images/optimized/pasttrack_1964_bowling_greens_terrace.thumb.50316293.avif",
+      "w480": "/images/optimized/pasttrack_1964_bowling_greens_terrace.480w.e3e1b314.avif",
+      "w640": "/images/optimized/pasttrack_1964_bowling_greens_terrace.640w.4ea67723.avif"
     }
   },
   "pasttrack_1964_bucknall_flint_mill_38988.png": {
-    "width": 1280,
-    "height": 950,
+    "width": 720,
+    "height": 480,
     "profile": "photo",
-    "full": "/images/optimized/pasttrack_1964_bucknall_flint_mill_38988.full.eed58d5f.webp",
-    "w480": "/images/optimized/pasttrack_1964_bucknall_flint_mill_38988.480w.60b6c33a.webp",
-    "w640": "/images/optimized/pasttrack_1964_bucknall_flint_mill_38988.640w.393dd756.webp",
-    "w800": "/images/optimized/pasttrack_1964_bucknall_flint_mill_38988.800w.108624bd.webp",
+    "full": "/images/optimized/pasttrack_1964_bucknall_flint_mill_38988.full.e3809bc5.webp",
+    "thumbNative": "/images/optimized/pasttrack_1964_bucknall_flint_mill_38988.thumb.48802ce6.webp",
+    "w480": "/images/optimized/pasttrack_1964_bucknall_flint_mill_38988.480w.faac6a60.webp",
+    "w640": "/images/optimized/pasttrack_1964_bucknall_flint_mill_38988.640w.848c7899.webp",
     "avif": {
-      "full": "/images/optimized/pasttrack_1964_bucknall_flint_mill_38988.full.8940f84b.avif",
-      "w480": "/images/optimized/pasttrack_1964_bucknall_flint_mill_38988.480w.48e76a9c.avif",
-      "w640": "/images/optimized/pasttrack_1964_bucknall_flint_mill_38988.640w.8f586454.avif",
-      "w800": "/images/optimized/pasttrack_1964_bucknall_flint_mill_38988.800w.6d530f55.avif"
+      "thumbNative": "/images/optimized/pasttrack_1964_bucknall_flint_mill_38988.thumb.ce8587ef.avif",
+      "w480": "/images/optimized/pasttrack_1964_bucknall_flint_mill_38988.480w.f84c6a49.avif",
+      "w640": "/images/optimized/pasttrack_1964_bucknall_flint_mill_38988.640w.1b5a86e5.avif"
     }
   },
   "pasttrack_1964_bucknall_park_view.png": {
-    "width": 1280,
-    "height": 712,
+    "width": 720,
+    "height": 480,
     "profile": "photo",
-    "full": "/images/optimized/pasttrack_1964_bucknall_park_view.full.6afaf43c.webp",
-    "w480": "/images/optimized/pasttrack_1964_bucknall_park_view.480w.22e12612.webp",
-    "w640": "/images/optimized/pasttrack_1964_bucknall_park_view.640w.fd2dc012.webp",
-    "w800": "/images/optimized/pasttrack_1964_bucknall_park_view.800w.1aaae014.webp",
+    "full": "/images/optimized/pasttrack_1964_bucknall_park_view.full.6d4ea7b7.webp",
+    "thumbNative": "/images/optimized/pasttrack_1964_bucknall_park_view.thumb.f9f35839.webp",
+    "w480": "/images/optimized/pasttrack_1964_bucknall_park_view.480w.42fc8932.webp",
+    "w640": "/images/optimized/pasttrack_1964_bucknall_park_view.640w.215773be.webp",
     "avif": {
-      "full": "/images/optimized/pasttrack_1964_bucknall_park_view.full.1c5662aa.avif",
-      "w480": "/images/optimized/pasttrack_1964_bucknall_park_view.480w.cbf44df1.avif",
-      "w640": "/images/optimized/pasttrack_1964_bucknall_park_view.640w.101d956f.avif",
-      "w800": "/images/optimized/pasttrack_1964_bucknall_park_view.800w.a66e6bab.avif"
+      "thumbNative": "/images/optimized/pasttrack_1964_bucknall_park_view.thumb.a22803ee.avif",
+      "w480": "/images/optimized/pasttrack_1964_bucknall_park_view.480w.0324de3a.avif",
+      "w640": "/images/optimized/pasttrack_1964_bucknall_park_view.640w.f106aed3.avif"
     }
   },
   "pasttrack_1964_finney_gardens_police_ground.png": {
-    "width": 1280,
-    "height": 950,
+    "width": 720,
+    "height": 480,
     "profile": "photo",
-    "full": "/images/optimized/pasttrack_1964_finney_gardens_police_ground.full.e44147d3.webp",
-    "w480": "/images/optimized/pasttrack_1964_finney_gardens_police_ground.480w.e53884a5.webp",
-    "w640": "/images/optimized/pasttrack_1964_finney_gardens_police_ground.640w.ebcf8827.webp",
-    "w800": "/images/optimized/pasttrack_1964_finney_gardens_police_ground.800w.a5850aa3.webp",
+    "full": "/images/optimized/pasttrack_1964_finney_gardens_police_ground.full.26b8506c.webp",
+    "thumbNative": "/images/optimized/pasttrack_1964_finney_gardens_police_ground.thumb.464933ca.webp",
+    "w480": "/images/optimized/pasttrack_1964_finney_gardens_police_ground.480w.a3ef31db.webp",
+    "w640": "/images/optimized/pasttrack_1964_finney_gardens_police_ground.640w.5ed79812.webp",
     "avif": {
-      "full": "/images/optimized/pasttrack_1964_finney_gardens_police_ground.full.77c04bf7.avif",
-      "w480": "/images/optimized/pasttrack_1964_finney_gardens_police_ground.480w.4301d1ab.avif",
-      "w640": "/images/optimized/pasttrack_1964_finney_gardens_police_ground.640w.335f3b90.avif",
-      "w800": "/images/optimized/pasttrack_1964_finney_gardens_police_ground.800w.58d93afa.avif"
+      "thumbNative": "/images/optimized/pasttrack_1964_finney_gardens_police_ground.thumb.db871070.avif",
+      "w480": "/images/optimized/pasttrack_1964_finney_gardens_police_ground.480w.e02c6729.avif",
+      "w640": "/images/optimized/pasttrack_1964_finney_gardens_police_ground.640w.130d2c69.avif"
     }
   },
   "pasttrack_1964_fishpond_way_33013.jpg": {
@@ -1039,48 +1035,45 @@
     }
   },
   "pasttrack_1964_river_trent_33078.png": {
-    "width": 1280,
-    "height": 950,
+    "width": 720,
+    "height": 480,
     "profile": "photo",
-    "full": "/images/optimized/pasttrack_1964_river_trent_33078.full.1cb06f1e.webp",
-    "w480": "/images/optimized/pasttrack_1964_river_trent_33078.480w.0aeae9d5.webp",
-    "w640": "/images/optimized/pasttrack_1964_river_trent_33078.640w.79f3e747.webp",
-    "w800": "/images/optimized/pasttrack_1964_river_trent_33078.800w.f22952a2.webp",
+    "full": "/images/optimized/pasttrack_1964_river_trent_33078.full.db850ab2.webp",
+    "thumbNative": "/images/optimized/pasttrack_1964_river_trent_33078.thumb.3e032f29.webp",
+    "w480": "/images/optimized/pasttrack_1964_river_trent_33078.480w.5581d805.webp",
+    "w640": "/images/optimized/pasttrack_1964_river_trent_33078.640w.72966316.webp",
     "avif": {
-      "full": "/images/optimized/pasttrack_1964_river_trent_33078.full.18cabfee.avif",
-      "w480": "/images/optimized/pasttrack_1964_river_trent_33078.480w.b498ca85.avif",
-      "w640": "/images/optimized/pasttrack_1964_river_trent_33078.640w.7298417f.avif",
-      "w800": "/images/optimized/pasttrack_1964_river_trent_33078.800w.3a75a462.avif"
+      "thumbNative": "/images/optimized/pasttrack_1964_river_trent_33078.thumb.8662f419.avif",
+      "w480": "/images/optimized/pasttrack_1964_river_trent_33078.480w.07b78a52.avif",
+      "w640": "/images/optimized/pasttrack_1964_river_trent_33078.640w.9b21c466.avif"
     }
   },
   "pasttrack_1964_trent_terrace_front.png": {
-    "width": 1280,
-    "height": 712,
+    "width": 720,
+    "height": 480,
     "profile": "photo",
-    "full": "/images/optimized/pasttrack_1964_trent_terrace_front.full.79958723.webp",
-    "w480": "/images/optimized/pasttrack_1964_trent_terrace_front.480w.761986c6.webp",
-    "w640": "/images/optimized/pasttrack_1964_trent_terrace_front.640w.c577a892.webp",
-    "w800": "/images/optimized/pasttrack_1964_trent_terrace_front.800w.f71698eb.webp",
+    "full": "/images/optimized/pasttrack_1964_trent_terrace_front.full.4765b896.webp",
+    "thumbNative": "/images/optimized/pasttrack_1964_trent_terrace_front.thumb.508598af.webp",
+    "w480": "/images/optimized/pasttrack_1964_trent_terrace_front.480w.f72dec91.webp",
+    "w640": "/images/optimized/pasttrack_1964_trent_terrace_front.640w.4be57910.webp",
     "avif": {
-      "full": "/images/optimized/pasttrack_1964_trent_terrace_front.full.569d65d3.avif",
-      "w480": "/images/optimized/pasttrack_1964_trent_terrace_front.480w.53ea1e8e.avif",
-      "w640": "/images/optimized/pasttrack_1964_trent_terrace_front.640w.207b3e8c.avif",
-      "w800": "/images/optimized/pasttrack_1964_trent_terrace_front.800w.60474abb.avif"
+      "thumbNative": "/images/optimized/pasttrack_1964_trent_terrace_front.thumb.a2fee833.avif",
+      "w480": "/images/optimized/pasttrack_1964_trent_terrace_front.480w.7f1553cd.avif",
+      "w640": "/images/optimized/pasttrack_1964_trent_terrace_front.640w.8911fb58.avif"
     }
   },
   "pasttrack_1964_trent_terrace_rear.png": {
-    "width": 1280,
-    "height": 712,
+    "width": 720,
+    "height": 480,
     "profile": "photo",
-    "full": "/images/optimized/pasttrack_1964_trent_terrace_rear.full.57d37043.webp",
-    "w480": "/images/optimized/pasttrack_1964_trent_terrace_rear.480w.b1bd41d6.webp",
-    "w640": "/images/optimized/pasttrack_1964_trent_terrace_rear.640w.d41fb47a.webp",
-    "w800": "/images/optimized/pasttrack_1964_trent_terrace_rear.800w.a0ba087e.webp",
+    "full": "/images/optimized/pasttrack_1964_trent_terrace_rear.full.87a67e1f.webp",
+    "thumbNative": "/images/optimized/pasttrack_1964_trent_terrace_rear.thumb.cec9d795.webp",
+    "w480": "/images/optimized/pasttrack_1964_trent_terrace_rear.480w.9ba515bf.webp",
+    "w640": "/images/optimized/pasttrack_1964_trent_terrace_rear.640w.68179f7e.webp",
     "avif": {
-      "full": "/images/optimized/pasttrack_1964_trent_terrace_rear.full.5c10a736.avif",
-      "w480": "/images/optimized/pasttrack_1964_trent_terrace_rear.480w.20ed3df1.avif",
-      "w640": "/images/optimized/pasttrack_1964_trent_terrace_rear.640w.6d986f0c.avif",
-      "w800": "/images/optimized/pasttrack_1964_trent_terrace_rear.800w.47653647.avif"
+      "thumbNative": "/images/optimized/pasttrack_1964_trent_terrace_rear.thumb.e114df5b.avif",
+      "w480": "/images/optimized/pasttrack_1964_trent_terrace_rear.480w.987bfee5.avif",
+      "w640": "/images/optimized/pasttrack_1964_trent_terrace_rear.640w.784ac680.avif"
     }
   },
   "pasttrack_1964_trent_valley_33008.jpg": {
@@ -1098,48 +1091,46 @@
     }
   },
   "pasttrack_1964_werrington_rd_finney_39146.png": {
-    "width": 1280,
-    "height": 950,
+    "width": 720,
+    "height": 480,
     "profile": "photo",
-    "full": "/images/optimized/pasttrack_1964_werrington_rd_finney_39146.full.201c75f2.webp",
-    "w480": "/images/optimized/pasttrack_1964_werrington_rd_finney_39146.480w.2f087981.webp",
-    "w640": "/images/optimized/pasttrack_1964_werrington_rd_finney_39146.640w.ea2eba4f.webp",
-    "w800": "/images/optimized/pasttrack_1964_werrington_rd_finney_39146.800w.d2bbb88b.webp",
+    "full": "/images/optimized/pasttrack_1964_werrington_rd_finney_39146.full.d55f6bf7.webp",
+    "thumbNative": "/images/optimized/pasttrack_1964_werrington_rd_finney_39146.thumb.cabe543f.webp",
+    "w480": "/images/optimized/pasttrack_1964_werrington_rd_finney_39146.480w.5ca6ad45.webp",
+    "w640": "/images/optimized/pasttrack_1964_werrington_rd_finney_39146.640w.f3582618.webp",
     "avif": {
-      "full": "/images/optimized/pasttrack_1964_werrington_rd_finney_39146.full.25304735.avif",
-      "w480": "/images/optimized/pasttrack_1964_werrington_rd_finney_39146.480w.5bb62c46.avif",
-      "w640": "/images/optimized/pasttrack_1964_werrington_rd_finney_39146.640w.e6939e42.avif",
-      "w800": "/images/optimized/pasttrack_1964_werrington_rd_finney_39146.800w.4c870b1a.avif"
+      "thumbNative": "/images/optimized/pasttrack_1964_werrington_rd_finney_39146.thumb.3a3298e3.avif",
+      "w480": "/images/optimized/pasttrack_1964_werrington_rd_finney_39146.480w.14090cbd.avif",
+      "w640": "/images/optimized/pasttrack_1964_werrington_rd_finney_39146.640w.3d569f4c.avif"
     }
   },
   "potteries_1880_os_hanley_bucknall_colliery.png": {
-    "width": 1280,
-    "height": 950,
+    "width": 802,
+    "height": 639,
     "profile": "photo",
-    "full": "/images/optimized/potteries_1880_os_hanley_bucknall_colliery.full.08ce2df0.webp",
-    "w480": "/images/optimized/potteries_1880_os_hanley_bucknall_colliery.480w.adfff186.webp",
-    "w640": "/images/optimized/potteries_1880_os_hanley_bucknall_colliery.640w.e0282684.webp",
-    "w800": "/images/optimized/potteries_1880_os_hanley_bucknall_colliery.800w.6b4430be.webp",
+    "full": "/images/optimized/potteries_1880_os_hanley_bucknall_colliery.full.1b9e6f30.webp",
+    "w480": "/images/optimized/potteries_1880_os_hanley_bucknall_colliery.480w.5e5bbead.webp",
+    "w640": "/images/optimized/potteries_1880_os_hanley_bucknall_colliery.640w.c53be5a6.webp",
+    "w800": "/images/optimized/potteries_1880_os_hanley_bucknall_colliery.800w.13cd2ca7.webp",
     "avif": {
-      "full": "/images/optimized/potteries_1880_os_hanley_bucknall_colliery.full.4a9c530d.avif",
-      "w480": "/images/optimized/potteries_1880_os_hanley_bucknall_colliery.480w.b3614040.avif",
-      "w640": "/images/optimized/potteries_1880_os_hanley_bucknall_colliery.640w.95d3b442.avif",
-      "w800": "/images/optimized/potteries_1880_os_hanley_bucknall_colliery.800w.dba7384e.avif"
+      "full": "/images/optimized/potteries_1880_os_hanley_bucknall_colliery.full.7c6c4c88.avif",
+      "w480": "/images/optimized/potteries_1880_os_hanley_bucknall_colliery.480w.b14d9715.avif",
+      "w640": "/images/optimized/potteries_1880_os_hanley_bucknall_colliery.640w.81718b8f.avif",
+      "w800": "/images/optimized/potteries_1880_os_hanley_bucknall_colliery.800w.3b5392d5.avif"
     }
   },
   "potteries_1898_map_finney_gardens.png": {
-    "width": 1280,
-    "height": 950,
+    "width": 669,
+    "height": 795,
     "profile": "photo",
-    "full": "/images/optimized/potteries_1898_map_finney_gardens.full.36bd63df.webp",
-    "w480": "/images/optimized/potteries_1898_map_finney_gardens.480w.d0eecacf.webp",
-    "w640": "/images/optimized/potteries_1898_map_finney_gardens.640w.28e34827.webp",
-    "w800": "/images/optimized/potteries_1898_map_finney_gardens.800w.ed3ce609.webp",
+    "full": "/images/optimized/potteries_1898_map_finney_gardens.full.8fd31031.webp",
+    "thumbNative": "/images/optimized/potteries_1898_map_finney_gardens.thumb.316e2397.webp",
+    "w480": "/images/optimized/potteries_1898_map_finney_gardens.480w.115398cb.webp",
+    "w640": "/images/optimized/potteries_1898_map_finney_gardens.640w.b50bd9e0.webp",
     "avif": {
-      "full": "/images/optimized/potteries_1898_map_finney_gardens.full.74578e85.avif",
-      "w480": "/images/optimized/potteries_1898_map_finney_gardens.480w.7f5fde51.avif",
-      "w640": "/images/optimized/potteries_1898_map_finney_gardens.640w.3c220de0.avif",
-      "w800": "/images/optimized/potteries_1898_map_finney_gardens.800w.cdc7d421.avif"
+      "thumbNative": "/images/optimized/potteries_1898_map_finney_gardens.thumb.723e554b.avif",
+      "w480": "/images/optimized/potteries_1898_map_finney_gardens.480w.342dc0db.avif",
+      "w640": "/images/optimized/potteries_1898_map_finney_gardens.640w.da8be1f9.avif"
     }
   },
   "potteries_1900_os_abbey_hulton.jpg": {
@@ -1188,33 +1179,32 @@
     }
   },
   "potteries_1950s_aerial_leek_road_finney.png": {
-    "width": 1280,
-    "height": 950,
+    "width": 852,
+    "height": 330,
     "profile": "photo",
-    "full": "/images/optimized/potteries_1950s_aerial_leek_road_finney.full.24a34f7d.webp",
-    "w480": "/images/optimized/potteries_1950s_aerial_leek_road_finney.480w.11b0ede5.webp",
-    "w640": "/images/optimized/potteries_1950s_aerial_leek_road_finney.640w.988fd0c7.webp",
-    "w800": "/images/optimized/potteries_1950s_aerial_leek_road_finney.800w.20e84803.webp",
+    "full": "/images/optimized/potteries_1950s_aerial_leek_road_finney.full.9a76f74e.webp",
+    "w480": "/images/optimized/potteries_1950s_aerial_leek_road_finney.480w.7247d669.webp",
+    "w640": "/images/optimized/potteries_1950s_aerial_leek_road_finney.640w.b698d56b.webp",
+    "w800": "/images/optimized/potteries_1950s_aerial_leek_road_finney.800w.25323120.webp",
     "avif": {
-      "full": "/images/optimized/potteries_1950s_aerial_leek_road_finney.full.cc0ad135.avif",
-      "w480": "/images/optimized/potteries_1950s_aerial_leek_road_finney.480w.023afffb.avif",
-      "w640": "/images/optimized/potteries_1950s_aerial_leek_road_finney.640w.90a5f97c.avif",
-      "w800": "/images/optimized/potteries_1950s_aerial_leek_road_finney.800w.2d1b14cc.avif"
+      "full": "/images/optimized/potteries_1950s_aerial_leek_road_finney.full.37ce2459.avif",
+      "w480": "/images/optimized/potteries_1950s_aerial_leek_road_finney.480w.155e5132.avif",
+      "w640": "/images/optimized/potteries_1950s_aerial_leek_road_finney.640w.d381d731.avif",
+      "w800": "/images/optimized/potteries_1950s_aerial_leek_road_finney.800w.1b4e8072.avif"
     }
   },
   "potteries_1950s_aerial_limekiln_leek_road.png": {
-    "width": 1280,
-    "height": 950,
+    "width": 702,
+    "height": 844,
     "profile": "photo",
-    "full": "/images/optimized/potteries_1950s_aerial_limekiln_leek_road.full.cb164d10.webp",
-    "w480": "/images/optimized/potteries_1950s_aerial_limekiln_leek_road.480w.95956f6d.webp",
-    "w640": "/images/optimized/potteries_1950s_aerial_limekiln_leek_road.640w.509ff398.webp",
-    "w800": "/images/optimized/potteries_1950s_aerial_limekiln_leek_road.800w.69cdb3e4.webp",
+    "full": "/images/optimized/potteries_1950s_aerial_limekiln_leek_road.full.53c70f38.webp",
+    "thumbNative": "/images/optimized/potteries_1950s_aerial_limekiln_leek_road.thumb.cc4f5eb5.webp",
+    "w480": "/images/optimized/potteries_1950s_aerial_limekiln_leek_road.480w.9e7d2b45.webp",
+    "w640": "/images/optimized/potteries_1950s_aerial_limekiln_leek_road.640w.71867771.webp",
     "avif": {
-      "full": "/images/optimized/potteries_1950s_aerial_limekiln_leek_road.full.f04a2167.avif",
-      "w480": "/images/optimized/potteries_1950s_aerial_limekiln_leek_road.480w.90d08998.avif",
-      "w640": "/images/optimized/potteries_1950s_aerial_limekiln_leek_road.640w.239741d3.avif",
-      "w800": "/images/optimized/potteries_1950s_aerial_limekiln_leek_road.800w.e31fac7d.avif"
+      "thumbNative": "/images/optimized/potteries_1950s_aerial_limekiln_leek_road.thumb.89be9112.avif",
+      "w480": "/images/optimized/potteries_1950s_aerial_limekiln_leek_road.480w.76717719.avif",
+      "w640": "/images/optimized/potteries_1950s_aerial_limekiln_leek_road.640w.199499f7.avif"
     }
   },
   "potteries_goodwin_foundry_casting.jpg": {

@@ -179,7 +179,7 @@ export function SplitCurtainSlider({
       ref={overlayRef}
       data-testid="split-curtain-overlay"
       data-split-percent={value}
-      className="absolute inset-0 z-[450] pointer-events-none select-none"
+      className="absolute inset-0 z-20 pointer-events-none select-none"
     >
       <span className="absolute top-3 left-14 px-3 py-1 rounded-full bg-[#1F1C18]/85 text-[#F8F5EE] text-xs font-semibold shadow-md backdrop-blur-xs border border-white/20">
         {leftLabel}

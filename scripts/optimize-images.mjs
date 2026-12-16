@@ -43,7 +43,102 @@ export const PHOTO_FULL_QUALITY = 82;
 export const WEBP_EFFORT = 6;
 export const AVIF_QUALITY = 55;
 export const AVIF_EFFORT = 4;
-const CACHE_SCHEMA_VERSION = 2;
+const CACHE_SCHEMA_VERSION = 3;
+
+function isDarkMattePixel(r, g, b) {
+  return (
+    r <= 24 &&
+    g <= 24 &&
+    b <= 24 &&
+    Math.abs(r - 14) <= 10 &&
+    Math.abs(g - 14) <= 10 &&
+    Math.abs(b - 14) <= 10 &&
+    Math.max(r, g, b) - Math.min(r, g, b) <= 4
+  );
+}
+
+/**
+ * Detects uniform dark-matte (#0e0e0e) viewer borders on archival screenshots
+ * while guarding genuinely dark photographs from accidental trimming.
+ */
+export async function detectDarkMatteCrop(inputBuffer) {
+  const { data, info } = await sharp(inputBuffer)
+    .ensureAlpha()
+    .raw()
+    .toBuffer({ resolveWithObject: true });
+
+  const { width: w, height: h, channels: ch } = info;
+  if (w < 120 || h < 120) return null;
+
+  const readPixel = (x, y) => {
+    const idx = (y * w + x) * ch;
+    return [data[idx], data[idx + 1], data[idx + 2]];
+  };
+
+  const corners = [
+    readPixel(0, 0),
+    readPixel(w - 1, 0),
+    readPixel(0, h - 1),
+    readPixel(w - 1, h - 1),
+  ];
+  if (!corners.every(([r, g, b]) => isDarkMattePixel(r, g, b))) {
+    return null;
+  }
+
+  const xStep = Math.max(1, Math.floor(w / 128));
+  const rowIsMatte = (y) => {
+    let total = 0;
+    let matched = 0;
+    for (let x = 0; x < w; x += xStep) {
+      total += 1;
+      const [r, g, b] = readPixel(x, y);
+      if (isDarkMattePixel(r, g, b)) matched += 1;
+    }
+    return total > 0 && matched / total >= 0.99;
+  };
+
+  let top = 0;
+  let bottom = h - 1;
+  while (top < h && rowIsMatte(top)) top += 1;
+  while (bottom > top && rowIsMatte(bottom)) bottom -= 1;
+
+  const ySpan = Math.max(1, bottom - top + 1);
+  const yStep = Math.max(1, Math.floor(ySpan / 128));
+  const colIsMatte = (x) => {
+    let total = 0;
+    let matched = 0;
+    for (let y = top; y <= bottom; y += yStep) {
+      total += 1;
+      const [r, g, b] = readPixel(x, y);
+      if (isDarkMattePixel(r, g, b)) matched += 1;
+    }
+    return total > 0 && matched / total >= 0.99;
+  };
+
+  let left = 0;
+  let right = w - 1;
+  while (left < w && colIsMatte(left)) left += 1;
+  while (right > left && colIsMatte(right)) right -= 1;
+
+  const trimTop = top;
+  const trimBottom = h - 1 - bottom;
+  const trimLeft = left;
+  const trimRight = w - 1 - right;
+  const hasOppositeBorderTrim =
+    (trimTop >= 4 && trimBottom >= 4) || (trimLeft >= 4 && trimRight >= 4);
+  if (!hasOppositeBorderTrim) {
+    return null;
+  }
+
+  const cropWidth = right - left + 1;
+  const cropHeight = bottom - top + 1;
+  const areaRatio = (cropWidth * cropHeight) / (w * h);
+  if (cropWidth < 100 || cropHeight < 100 || areaRatio < 0.15 || areaRatio > 0.96) {
+    return null;
+  }
+
+  return { left, top, width: cropWidth, height: cropHeight };
+}
 
 function sha256Hex(buffer) {
   return crypto.createHash('sha256').update(buffer).digest('hex');
@@ -88,7 +183,7 @@ export function parseArgs(argv) {
   return opts;
 }
 
-function buildEncodingConfig(profile) {
+function buildEncodingConfig(profile, options = {}) {
   return {
     profile,
     photoFullQuality: PHOTO_FULL_QUALITY,
@@ -97,6 +192,8 @@ function buildEncodingConfig(profile) {
     avifQuality: AVIF_QUALITY,
     avifEffort: AVIF_EFFORT,
     thumbWidths: THUMB_WIDTHS,
+    autoTrimDarkMatte: profile === 'photo' && !options.disableAutoTrim,
+    ...(options.focalPosition ? { focalPosition: options.focalPosition } : {}),
   };
 }
 
@@ -237,7 +334,12 @@ export async function optimizeImages(options = {}) {
     const baseName = path.parse(file).name;
     const isLossless = LOSSLESS_DOCUMENTS.has(file);
     const profile = isLossless ? 'document-lossless' : 'photo';
-    const encodingConfig = buildEncodingConfig(profile);
+    const focalPosition =
+      typeof entry.focalPosition === 'string' && entry.focalPosition.trim()
+        ? entry.focalPosition.trim()
+        : undefined;
+    const disableAutoTrim = Boolean(entry.disableAutoTrim);
+    const encodingConfig = buildEncodingConfig(profile, { focalPosition, disableAutoTrim });
 
     if (!force) {
       const reused = await tryReuseCachedEntry(
@@ -258,13 +360,16 @@ export async function optimizeImages(options = {}) {
       }
     }
 
-    const basePipeline = sharp(inputBuffer);
-    const metadata = await basePipeline.metadata();
+    const cropRegion =
+      profile === 'photo' && !disableAutoTrim ? await detectDarkMatteCrop(inputBuffer) : null;
+    const basePipeline = cropRegion ? sharp(inputBuffer).extract(cropRegion) : sharp(inputBuffer);
+    const metadata = await sharp(inputBuffer).metadata();
     if (!metadata.width || !metadata.height) {
       throw new Error(`Could not determine dimensions for public/images/${file}`);
     }
 
-    const { width, height } = metadata;
+    const width = cropRegion ? cropRegion.width : metadata.width;
+    const height = cropRegion ? cropRegion.height : metadata.height;
 
     const fullWebpTask = basePipeline
       .clone()
@@ -362,6 +467,7 @@ export async function optimizeImages(options = {}) {
       width,
       height,
       profile,
+      ...(focalPosition ? { focalPosition } : {}),
       full: `/images/optimized/${fullResult.filename}`,
     };
 

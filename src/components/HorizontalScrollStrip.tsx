@@ -1,0 +1,156 @@
+import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { type ReactNode, useCallback, useEffect, useRef, useState } from 'react';
+import { prefersReducedMotion } from '../utils/motion';
+
+export interface HorizontalScrollStripProps {
+  children: ReactNode;
+  /** Key identifying the currently active item so it scrolls into view when overflowing. */
+  activeKey?: string;
+  /** CSS selector (inside the strip) to find the active pill when activeKey changes. */
+  activeSelector?: string;
+  /** Surface hex colour used for the edge fade gradients (default '#FFFFFF'). */
+  surfaceColor?: string;
+  /** Accessible label prefix for nudge chevron buttons (e.g. 'Our House sections'). */
+  nudgeLabel?: string;
+  /** Extra classes for the outer relative wrapper. */
+  className?: string;
+  /** Extra classes for the inner scrollable container. */
+  scrollerClassName?: string;
+}
+
+const SCROLL_TOLERANCE = 1;
+
+export function HorizontalScrollStrip({
+  children,
+  activeKey,
+  activeSelector = '[aria-selected="true"], [aria-pressed="true"], [aria-current="page"]',
+  surfaceColor = '#FFFFFF',
+  nudgeLabel = 'options',
+  className = '',
+  scrollerClassName = '',
+}: HorizontalScrollStripProps) {
+  const scrollerRef = useRef<HTMLDivElement | null>(null);
+  const hasMountedRef = useRef(false);
+  const [canScrollLeft, setCanScrollLeft] = useState(false);
+  const [canScrollRight, setCanScrollRight] = useState(false);
+
+  const syncScrollCues = useCallback(() => {
+    const el = scrollerRef.current;
+    if (!el) return;
+    const maxScrollLeft = el.scrollWidth - el.clientWidth;
+    if (maxScrollLeft <= SCROLL_TOLERANCE) {
+      setCanScrollLeft(false);
+      setCanScrollRight(false);
+      return;
+    }
+    setCanScrollLeft(el.scrollLeft > SCROLL_TOLERANCE);
+    setCanScrollRight(el.scrollLeft < maxScrollLeft - SCROLL_TOLERANCE);
+  }, []);
+
+  useEffect(() => {
+    const el = scrollerRef.current;
+    if (!el) return;
+    syncScrollCues();
+
+    let observer: ResizeObserver | null = null;
+    if (typeof ResizeObserver !== 'undefined') {
+      observer = new ResizeObserver(syncScrollCues);
+      observer.observe(el);
+      if (el.firstElementChild) {
+        observer.observe(el.firstElementChild);
+      }
+    }
+    window.addEventListener('resize', syncScrollCues);
+
+    return () => {
+      observer?.disconnect();
+      window.removeEventListener('resize', syncScrollCues);
+    };
+  }, [syncScrollCues]);
+
+  useEffect(() => {
+    const el = scrollerRef.current;
+    if (!el || activeKey === undefined) return;
+    const isInitial = !hasMountedRef.current;
+    hasMountedRef.current = true;
+
+    if (el.scrollWidth <= el.clientWidth + SCROLL_TOLERANCE) {
+      syncScrollCues();
+      return;
+    }
+
+    const activeEl = el.querySelector<HTMLElement>(activeSelector);
+    if (activeEl) {
+      const behavior: ScrollBehavior = isInitial || prefersReducedMotion() ? 'auto' : 'smooth';
+      activeEl.scrollIntoView?.({
+        behavior,
+        inline: 'center',
+        block: 'nearest',
+      });
+    }
+    syncScrollCues();
+  }, [activeKey, activeSelector, syncScrollCues]);
+
+  const handleNudge = (direction: -1 | 1) => {
+    const el = scrollerRef.current;
+    if (!el) return;
+    const step = Math.max(140, Math.round(el.clientWidth * 0.65));
+    const behavior: ScrollBehavior = prefersReducedMotion() ? 'auto' : 'smooth';
+    if (typeof el.scrollBy === 'function') {
+      el.scrollBy({ left: direction * step, behavior });
+    } else {
+      el.scrollLeft += direction * step;
+    }
+    syncScrollCues();
+  };
+
+  return (
+    <div className={`relative min-w-0 ${className}`}>
+      <div
+        ref={scrollerRef}
+        onScroll={syncScrollCues}
+        className={`overflow-x-auto no-scrollbar sm:overflow-visible ${scrollerClassName}`}
+      >
+        {children}
+      </div>
+
+      {canScrollLeft && (
+        <div
+          data-testid="scroll-cue-left"
+          className="print-hidden sm:hidden pointer-events-none absolute inset-y-0 left-0 flex items-center pl-0.5 pr-5"
+          style={{
+            background: `linear-gradient(to right, ${surfaceColor} 45%, transparent)`,
+          }}
+        >
+          <button
+            type="button"
+            onClick={() => handleNudge(-1)}
+            aria-label={`Scroll ${nudgeLabel} left`}
+            className="pointer-events-auto inline-flex items-center justify-center w-7 h-7 rounded-full bg-white/95 text-[#1E1C1A] border border-control-border shadow-xs hover:bg-[#EFEAE0] cursor-pointer"
+          >
+            <ChevronLeft className="w-4 h-4" aria-hidden="true" />
+          </button>
+        </div>
+      )}
+
+      {canScrollRight && (
+        <div
+          data-testid="scroll-cue-right"
+          className="print-hidden sm:hidden pointer-events-none absolute inset-y-0 right-0 flex items-center pl-5 pr-0.5"
+          style={{
+            background: `linear-gradient(to left, ${surfaceColor} 45%, transparent)`,
+          }}
+        >
+          <button
+            type="button"
+            onClick={() => handleNudge(1)}
+            aria-label={`Scroll ${nudgeLabel} right`}
+            className="pointer-events-auto inline-flex items-center justify-center w-7 h-7 rounded-full bg-white/95 text-[#1E1C1A] border border-control-border shadow-xs hover:bg-[#EFEAE0] cursor-pointer"
+          >
+            <ChevronRight className="w-4 h-4" aria-hidden="true" />
+          </button>
+        </div>
+      )}
+    </div>
+  );
+}

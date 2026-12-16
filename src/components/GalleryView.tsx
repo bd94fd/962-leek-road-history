@@ -1,4 +1,4 @@
-import { MapPin, SplitSquareHorizontal } from 'lucide-react';
+import { ChevronDown, MapPin, SlidersHorizontal, SplitSquareHorizontal } from 'lucide-react';
 import {
   lazy,
   memo,
@@ -25,6 +25,7 @@ import {
   sortGalleryItems,
 } from '../utils/galleryFilters';
 import { EmptyFilterState } from './EmptyFilterState';
+import { HorizontalScrollStrip } from './HorizontalScrollStrip';
 import { PlateTriggerButton } from './PlateTriggerButton';
 import { ResponsivePicture } from './ResponsivePicture';
 import { SearchInput } from './SearchInput';
@@ -84,6 +85,7 @@ const GalleryView = memo(function GalleryView({
   const [internalSortOrder, setInternalSortOrder] = useState<GallerySortOrder>('archive');
   const [internalLicenceTier, setInternalLicenceTier] = useState<LicenceTier>('All');
   const [internalGeoOnly, setInternalGeoOnly] = useState(false);
+  const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
 
   const galleryCategory = category ?? internalCategory;
   const activeComparePairId =
@@ -161,6 +163,9 @@ const GalleryView = memo(function GalleryView({
     () => GALLERY_ITEMS.filter((item) => LANDMARK_BY_GALLERY_FILE.has(item.file)).length,
     []
   );
+
+  const activeSecondaryFilterCount =
+    (licenceTier !== 'All' ? 1 : 0) + (geoOnly ? 1 : 0) + (sortOrder !== 'archive' ? 1 : 0);
 
   const filteredGallery = useMemo(() => {
     const q = normalizeQuery(keyword);
@@ -250,36 +255,75 @@ const GalleryView = memo(function GalleryView({
                 variant="editorial"
               />
 
-              {/* biome-ignore lint/a11y/useSemanticElements: flex button toggle group uses ARIA group instead of fieldset */}
-              <div
-                className="flex flex-nowrap overflow-x-auto no-scrollbar sm:flex-wrap gap-1.5 pb-0.5"
-                role="group"
-                aria-label="Filter gallery by category"
+              <HorizontalScrollStrip
+                activeKey={galleryCategory}
+                surfaceColor="#FFFFFF"
+                nudgeLabel="gallery categories"
+                className="flex-1"
               >
-                {GALLERY_CATEGORIES.map((cat) => {
-                  const count = categoryCounts.get(cat) ?? 0;
-                  const active = galleryCategory === cat;
-                  return (
-                    <button
-                      key={cat}
-                      type="button"
-                      aria-pressed={active}
-                      onClick={() => handleCategoryChange(cat)}
-                      className={`shrink-0 whitespace-nowrap px-3.5 py-2 min-h-[40px] rounded-full text-xs font-semibold border cursor-pointer transition-colors ${
-                        active
-                          ? 'bg-[#1E1C1A] text-white border-[#1E1C1A]'
-                          : 'bg-[#FAF8F4] text-[#1E1C1A] border-[#D6CEC2] hover:bg-[#EFEAE0]'
-                      }`}
-                    >
-                      {cat} ({count})
-                    </button>
-                  );
-                })}
-              </div>
+                {/* biome-ignore lint/a11y/useSemanticElements: flex button toggle group uses ARIA group instead of fieldset */}
+                <div
+                  className="flex flex-nowrap sm:flex-wrap gap-1.5 pb-0.5 w-max sm:w-auto"
+                  role="group"
+                  aria-label="Filter gallery by category"
+                >
+                  {GALLERY_CATEGORIES.map((cat) => {
+                    const count = categoryCounts.get(cat) ?? 0;
+                    const active = galleryCategory === cat;
+                    return (
+                      <button
+                        key={cat}
+                        type="button"
+                        aria-pressed={active}
+                        onClick={() => handleCategoryChange(cat)}
+                        className={`shrink-0 whitespace-nowrap px-3.5 py-2 min-h-[40px] rounded-full text-xs font-semibold border cursor-pointer transition-colors ${
+                          active
+                            ? 'bg-[#1E1C1A] text-white border-[#1E1C1A]'
+                            : 'bg-[#FAF8F4] text-[#1E1C1A] border-[#D6CEC2] hover:bg-[#EFEAE0]'
+                        }`}
+                      >
+                        {cat} ({count})
+                      </button>
+                    );
+                  })}
+                </div>
+              </HorizontalScrollStrip>
+            </div>
+
+            {/* Mobile Disclosure Toggle for Secondary Filters & Sort */}
+            <div className="sm:hidden">
+              <button
+                type="button"
+                aria-expanded={mobileFiltersOpen}
+                aria-controls={`${galleryId}-secondary-filters`}
+                onClick={() => setMobileFiltersOpen((prev) => !prev)}
+                className="w-full inline-flex items-center justify-between gap-2 px-3 py-2 min-h-[40px] rounded-xl bg-[#FAF8F4] border border-[#D6CEC2] text-xs font-semibold text-[#1E1C1A] hover:bg-[#EFEAE0] cursor-pointer transition-colors"
+              >
+                <span className="inline-flex items-center gap-1.5">
+                  <SlidersHorizontal className="w-3.5 h-3.5 text-[#57524C]" aria-hidden="true" />
+                  <span>Filters &amp; sort</span>
+                  {activeSecondaryFilterCount > 0 && (
+                    <span className="inline-flex items-center justify-center min-w-[18px] h-[18px] px-1 rounded-full bg-[#9E3B2E] text-white text-[10px] font-mono-ref">
+                      {activeSecondaryFilterCount}
+                    </span>
+                  )}
+                </span>
+                <ChevronDown
+                  className={`w-4 h-4 text-[#57524C] transition-transform ${
+                    mobileFiltersOpen ? 'rotate-180' : ''
+                  }`}
+                  aria-hidden="true"
+                />
+              </button>
             </div>
 
             {/* Sorting, Licence Tier & Georeferenced Filter Row */}
-            <div className="flex flex-wrap items-center justify-between gap-2.5 pt-1">
+            <div
+              id={`${galleryId}-secondary-filters`}
+              className={`${
+                mobileFiltersOpen ? 'flex' : 'hidden sm:flex'
+              } flex-wrap items-center justify-between gap-2.5 pt-1`}
+            >
               <div className="flex flex-wrap items-center gap-1.5">
                 {/* biome-ignore lint/a11y/useSemanticElements: licence tier filter pills use ARIA group */}
                 <div
@@ -397,7 +441,7 @@ const GalleryView = memo(function GalleryView({
                     className={
                       isDocument
                         ? 'aspect-[4/3] w-full flex items-center justify-center bg-[#EFEAE0]/70 p-2 overflow-hidden'
-                        : 'aspect-[4/3] w-full flex items-center justify-center bg-[#EFEAE0] p-1.5 sm:p-2 overflow-hidden'
+                        : 'aspect-[4/3] w-full block bg-[#EFEAE0] overflow-hidden'
                     }
                   >
                     <ResponsivePicture
@@ -410,8 +454,16 @@ const GalleryView = memo(function GalleryView({
                       height={item.variant?.height ?? 300}
                       loading="lazy"
                       decoding="async"
-                      pictureClassName="flex h-full w-full items-center justify-center"
-                      className="max-h-full max-w-full w-auto h-auto object-contain group-hover:scale-[1.01] transition-transform duration-200 motion-reduce:transform-none motion-reduce:transition-none"
+                      pictureClassName={
+                        isDocument
+                          ? 'flex h-full w-full items-center justify-center'
+                          : 'block h-full w-full'
+                      }
+                      className={
+                        isDocument
+                          ? 'max-h-full max-w-full w-auto h-auto object-contain group-hover:scale-[1.01] transition-transform duration-200 motion-reduce:transform-none motion-reduce:transition-none'
+                          : 'h-full w-full object-cover group-hover:scale-[1.02] transition-transform duration-200 motion-reduce:transform-none motion-reduce:transition-none'
+                      }
                     />
                   </span>
                 </PlateTriggerButton>
@@ -420,15 +472,15 @@ const GalleryView = memo(function GalleryView({
                   className="flex-1 flex flex-col p-2.5 sm:p-3.5 gap-1.5 border-t border-[#EFEAE0]"
                 >
                   <p className="text-copy-value font-medium text-[#1E1C1A]">{item.caption}</p>
-                  <p className="mt-auto pt-1 text-copy-meta font-mono-ref text-[#57524C]">
+                  <p className="mt-auto pt-1 text-xs leading-snug font-mono-ref text-[#57524C]">
                     <span className="font-semibold text-[#9E3B2E]">{item.date}</span>
                     {item.source ? ` · ${item.source}` : ''}
                   </p>
                   <div className="relative z-10 flex flex-wrap items-center justify-between gap-1.5 pt-1">
-                    <span className="text-[10px] font-mono-ref px-1.5 py-0.5 rounded bg-[#F7F4EE] text-[#57524C] border border-[#DFD8CC]">
+                    <span className="text-[10px] font-mono-ref px-1.5 py-0.5 rounded bg-[#F7F4EE] text-[#57524C] border border-[#DFD8CC] shrink-0">
                       {licenceBadge}
                     </span>
-                    <div className="print-hidden flex items-center gap-1">
+                    <div className="print-hidden flex flex-wrap items-center gap-1">
                       {comparisonPair && (
                         <button
                           type="button"
@@ -436,23 +488,25 @@ const GalleryView = memo(function GalleryView({
                             e.stopPropagation();
                             setComparePair(comparisonPair.id);
                           }}
-                          className="inline-flex items-center gap-1 px-2 py-0.5 min-h-[24px] rounded bg-[#9E3B2E]/10 text-[#9E3B2E] border border-[#9E3B2E]/30 hover:bg-[#9E3B2E] hover:text-white text-[11px] font-semibold cursor-pointer transition-colors"
+                          className="inline-flex items-center gap-1 px-2 py-0.5 min-h-[26px] rounded bg-[#9E3B2E]/10 text-[#9E3B2E] border border-[#9E3B2E]/30 hover:bg-[#9E3B2E] hover:text-white text-[11px] font-semibold whitespace-nowrap cursor-pointer transition-colors"
                         >
-                          <SplitSquareHorizontal className="w-3 h-3" aria-hidden="true" />
+                          <SplitSquareHorizontal className="w-3 h-3 shrink-0" aria-hidden="true" />
                           <span>Compare</span>
                         </button>
                       )}
                       {landmarkId && onJumpToMap && (
                         <button
                           type="button"
+                          aria-label="View on map"
                           onClick={(e) => {
                             e.stopPropagation();
                             onJumpToMap(landmarkId);
                           }}
-                          className="inline-flex items-center gap-1 px-2 py-0.5 min-h-[24px] rounded bg-[#1F4E5F]/10 text-[#1F4E5F] border border-[#1F4E5F]/30 hover:bg-[#1F4E5F] hover:text-white text-[11px] font-semibold cursor-pointer transition-colors"
+                          className="inline-flex items-center gap-1 px-2 py-0.5 min-h-[26px] rounded bg-[#1F4E5F]/10 text-[#1F4E5F] border border-[#1F4E5F]/30 hover:bg-[#1F4E5F] hover:text-white text-[11px] font-semibold whitespace-nowrap cursor-pointer transition-colors"
                         >
-                          <MapPin className="w-3 h-3" aria-hidden="true" />
-                          <span>View on map</span>
+                          <MapPin className="w-3 h-3 shrink-0" aria-hidden="true" />
+                          <span className="sm:hidden">Map</span>
+                          <span className="hidden sm:inline">View on map</span>
                         </button>
                       )}
                     </div>

@@ -216,30 +216,31 @@ export default function ExploreTab({
       {/* Full-Bleed Immersive Museum-Guide Hero */}
       <section
         aria-label="Featured local history story walk"
-        className="-mx-3.5 sm:mx-0 sm:rounded-3xl overflow-hidden relative bg-[#161412] shadow-md"
+        className="-mx-3.5 sm:mx-0 sm:rounded-3xl overflow-hidden relative bg-[#141210] shadow-md"
       >
-        <div className="relative min-h-[420px] sm:min-h-[460px] lg:min-h-[500px] flex flex-col justify-end">
-          <ResponsivePicture
-            file={heroPhoto.file}
-            alt={heroPhoto.alt}
-            variant={heroPhoto.variant}
-            mode="display"
-            sizes="(min-width: 1200px) 1152px, 100vw"
-            width={heroPhoto.variant?.width ?? 1280}
-            height={heroPhoto.variant?.height ?? 850}
-            decoding="sync"
-            fetchPriority="high"
-            pictureClassName="absolute inset-0 block w-full h-full"
-            className="w-full h-full object-cover object-center"
-          />
+        <div className="relative sm:min-h-[440px] lg:min-h-[480px] flex flex-col sm:justify-end">
+          <div className="relative w-full aspect-[16/10] sm:aspect-auto sm:absolute sm:inset-0 sm:h-full overflow-hidden">
+            <ResponsivePicture
+              file={heroPhoto.file}
+              alt={heroPhoto.alt}
+              variant={heroPhoto.variant}
+              mode="display"
+              sizes="(min-width: 1200px) 1152px, 100vw"
+              width={heroPhoto.variant?.width ?? 1280}
+              height={heroPhoto.variant?.height ?? 850}
+              decoding="sync"
+              fetchPriority="high"
+              pictureClassName="block w-full h-full"
+              className="w-full h-full object-cover object-center"
+            />
+            {/* Rich Editorial Dark Gradient Scrim */}
+            <div
+              aria-hidden="true"
+              className="absolute inset-0 bg-linear-to-t from-[#141210] via-[#141210]/35 sm:via-[#141210]/60 to-[#141210]/15"
+            />
+          </div>
 
-          {/* Rich Editorial Dark Gradient Scrim */}
-          <div
-            aria-hidden="true"
-            className="absolute inset-0 bg-linear-to-t from-[#141210] via-[#141210]/60 to-[#141210]/20"
-          />
-
-          <div className="relative z-10 p-5 sm:p-8 lg:p-10 max-w-2xl space-y-4">
+          <div className="relative z-10 px-5 pb-6 pt-3 sm:p-8 lg:p-10 max-w-2xl space-y-4">
             <div className="flex flex-wrap items-center gap-2">
               <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 text-white text-xs font-semibold backdrop-blur-sm border border-white/20">
                 <Footprints className="w-3.5 h-3.5 text-[#F4D39E]" aria-hidden="true" />
@@ -254,7 +255,7 @@ export default function ExploreTab({
               Walks Through Time in Bucknall &amp; Hanley
             </h2>
 
-            <p className="text-sm sm:text-base text-[#EAE4DA] leading-relaxed max-w-xl">
+            <p className="text-base text-[#EAE4DA] leading-relaxed max-w-xl">
               Steam trains behind the gardens, a canal bridge that lifts into the air, medieval
               monks, glowing steel furnaces, and wartime secrets—all real stories within walking
               distance.
@@ -343,7 +344,9 @@ export default function ExploreTab({
               >
                 Family Walk Stamp Book
               </h2>
-              <p className="text-xs sm:text-sm text-[#57524C]">Spot clues together on your walks</p>
+              <p className="text-copy-secondary text-[#57524C]">
+                Spot clues together on your walks
+              </p>
             </div>
           </div>
 
@@ -478,7 +481,7 @@ export default function ExploreTab({
                     : undefined
                 }
               >
-                <div className="relative min-h-[172px] flex flex-col justify-end p-4 group flex-1 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-[-2px] has-[:focus-visible]:outline-[#F7F4EE]">
+                <div className="relative aspect-[4/3] min-h-[220px] flex flex-col justify-end p-4 group flex-1 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-[-2px] has-[:focus-visible]:outline-[#F7F4EE]">
                   {photo && (
                     <ResponsivePicture
                       file={photo.file}
@@ -496,7 +499,7 @@ export default function ExploreTab({
                   )}
                   <div
                     aria-hidden="true"
-                    className="absolute inset-0 bg-linear-to-t from-black/88 via-black/48 to-black/15"
+                    className="absolute inset-0 bg-linear-to-t from-black/92 via-black/62 to-black/15"
                   />
 
                   <div className="relative z-10 space-y-1.5">
@@ -531,7 +534,7 @@ export default function ExploreTab({
                         {adventure.title}
                       </button>
                     </h3>
-                    <p className="text-xs text-white/85 leading-relaxed">{adventure.subtitle}</p>
+                    <p className="text-copy-secondary text-white/95">{adventure.subtitle}</p>
                   </div>
                 </div>
 
@@ -584,7 +587,7 @@ export default function ExploreTab({
             >
               {activeAdventureObj ? activeAdventureObj.title : 'Stories Around Every Corner'}
             </h2>
-            <p className="text-sm text-[#57524C] mt-0.5">
+            <p className="text-copy-secondary text-[#57524C] mt-0.5">
               {activeAdventureObj
                 ? activeAdventureObj.description
                 : 'Tap any story to read aloud, zoom into old photos, and stamp clues you spot today.'}
@@ -651,24 +654,39 @@ export default function ExploreTab({
           />
         ) : (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-            {filteredStories.map((story) => {
+            {filteredStories.map((story, idx) => {
               const photo = EXPLORE_MEDIA[story.heroImageFile];
               const spotted = isSpotted(story.id);
+              const isLeadCard =
+                idx === 0 && filteredStories.length >= 4 && filteredStories.length % 3 === 1;
               return (
                 <article
                   key={story.id}
-                  className="relative bg-white rounded-2xl border border-[#E6DFD3] overflow-hidden shadow-xs hover:shadow-md hover:border-[#C8BEB0] transition-all flex flex-col group has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-[#2B3A4A]"
+                  data-lead-story={isLeadCard ? 'true' : undefined}
+                  className={`relative bg-white rounded-2xl border border-[#E6DFD3] overflow-hidden shadow-xs hover:shadow-md hover:border-[#C8BEB0] transition-all flex flex-col group has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-[#2B3A4A] ${
+                    isLeadCard ? 'sm:col-span-2 lg:col-span-3 lg:flex-row' : ''
+                  }`}
                 >
                   {photo && (
-                    <div className="relative w-full aspect-[16/10] bg-[#1F1C18] overflow-hidden">
+                    <div
+                      className={`relative w-full bg-[#1F1C18] overflow-hidden shrink-0 ${
+                        isLeadCard
+                          ? 'aspect-[4/3] lg:w-1/2 lg:aspect-auto lg:min-h-[320px]'
+                          : 'aspect-[4/3]'
+                      }`}
+                    >
                       <ResponsivePicture
                         file={photo.file}
                         alt={photo.alt}
                         variant={photo.variant}
-                        mode="thumbnail"
-                        sizes="(min-width: 1024px) 380px, (min-width: 640px) 48vw, 96vw"
+                        mode={isLeadCard ? 'display' : 'thumbnail'}
+                        sizes={
+                          isLeadCard
+                            ? '(min-width: 1024px) 576px, (min-width: 640px) 96vw, 96vw'
+                            : '(min-width: 1024px) 380px, (min-width: 640px) 48vw, 96vw'
+                        }
                         width={photo.variant?.width ?? 640}
-                        height={photo.variant?.height ?? 400}
+                        height={photo.variant?.height ?? 480}
                         loading="lazy"
                         decoding="async"
                         pictureClassName="block w-full h-full"
@@ -693,8 +711,16 @@ export default function ExploreTab({
                     </div>
                   )}
 
-                  <div className="p-4 sm:p-5 flex-1 flex flex-col gap-2">
-                    <h3 className="text-xl font-bold text-[#1F1C18] leading-snug group-hover:text-[#9B3D26] transition-colors">
+                  <div
+                    className={`flex-1 flex flex-col gap-2.5 ${
+                      isLeadCard ? 'p-5 sm:p-6 lg:p-8' : 'p-4 sm:p-5'
+                    }`}
+                  >
+                    <h3
+                      className={`font-bold text-[#1F1C18] leading-snug group-hover:text-[#9B3D26] transition-colors ${
+                        isLeadCard ? 'text-xl sm:text-2xl' : 'text-xl'
+                      }`}
+                    >
                       <button
                         type="button"
                         onClick={() => onOpenStory(story.id, filteredStoryIds)}
@@ -704,12 +730,10 @@ export default function ExploreTab({
                         <span className="sr-only"> — Read story</span>
                       </button>
                     </h3>
-                    <p className="text-sm text-[#57524C] leading-relaxed line-clamp-2">
-                      {story.hook}
-                    </p>
+                    <p className="text-copy-secondary text-[#57524C]">{story.hook}</p>
                     <div
                       aria-hidden="true"
-                      className="mt-auto pt-3 flex items-center justify-between text-xs font-semibold text-[#9B3D26]"
+                      className="mt-auto pt-3 flex items-center justify-between text-sm font-semibold text-[#9B3D26]"
                     >
                       <span>Read story</span>
                       <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
@@ -739,7 +763,7 @@ export default function ExploreTab({
               >
                 Watch Local &amp; Archive Films
               </h2>
-              <p className="text-xs text-[#57524C]">
+              <p className="text-copy-secondary text-[#57524C]">
                 Vintage Potteries newsreels and local walking tours ({VIDEOS.length} films)
               </p>
             </div>
@@ -757,7 +781,7 @@ export default function ExploreTab({
                   href={video.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="min-h-[24px] py-0.5 text-sm font-semibold text-[#1F1C18] hover:text-[#9B3D26] inline-flex items-start gap-1.5 leading-snug"
+                  className="min-h-[24px] py-0.5 text-copy-value font-semibold text-[#1F1C18] hover:text-[#9B3D26] inline-flex items-start gap-1.5 leading-snug"
                 >
                   <span>{video.title}</span>
                   <ExternalLink
@@ -767,9 +791,7 @@ export default function ExploreTab({
                   <span className="sr-only"> (opens in new tab)</span>
                 </a>
                 <p className="text-xs font-medium text-[#9B3D26]">{video.channel}</p>
-                <p className="text-xs sm:text-sm text-[#57524C] leading-relaxed">
-                  {video.description}
-                </p>
+                <p className="text-copy-secondary text-[#57524C]">{video.description}</p>
               </div>
             </li>
           ))}

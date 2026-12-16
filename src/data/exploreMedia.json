@@ -77,6 +77,7 @@
       "width": 4032,
       "height": 3024,
       "profile": "photo",
+      "focalPosition": "center 60%",
       "full": "/images/optimized/commons_2017_hulton_abbey_5487625.full.9d5c0468.webp",
       "w480": "/images/optimized/commons_2017_hulton_abbey_5487625.480w.7a61ad66.webp",
       "w640": "/images/optimized/commons_2017_hulton_abbey_5487625.640w.4d3fc7ec.webp",
@@ -116,6 +117,7 @@
       "width": 2000,
       "height": 1333,
       "profile": "photo",
+      "focalPosition": "center 35%",
       "full": "/images/optimized/commons_2020_st_mary_church_bucknall_6493201.full.8a48817f.webp",
       "w480": "/images/optimized/commons_2020_st_mary_church_bucknall_6493201.480w.889edc92.webp",
       "w640": "/images/optimized/commons_2020_st_mary_church_bucknall_6493201.640w.aa67a394.webp",
@@ -136,6 +138,7 @@
       "width": 1280,
       "height": 1280,
       "profile": "photo",
+      "focalPosition": "center 45%",
       "full": "/images/optimized/commons_2021_ivy_house_lift_bridge_6868887.full.d1adc7da.webp",
       "w480": "/images/optimized/commons_2021_ivy_house_lift_bridge_6868887.480w.f6cb550a.webp",
       "w640": "/images/optimized/commons_2021_ivy_house_lift_bridge_6868887.640w.9627f819.webp",
@@ -152,18 +155,17 @@
     "file": "pasttrack_1942_bomb_damage_heath_house_lane.png",
     "alt": "Black-and-white wartime photograph of a large bomb crater in open ground behind Heath House Lane in Bucknall following the 23 August 1942 air raid",
     "variant": {
-      "width": 1280,
-      "height": 950,
+      "width": 720,
+      "height": 520,
       "profile": "photo",
-      "full": "/images/optimized/pasttrack_1942_bomb_damage_heath_house_lane.full.79f97f2e.webp",
-      "w480": "/images/optimized/pasttrack_1942_bomb_damage_heath_house_lane.480w.28fb766e.webp",
-      "w640": "/images/optimized/pasttrack_1942_bomb_damage_heath_house_lane.640w.47d63f0c.webp",
-      "w800": "/images/optimized/pasttrack_1942_bomb_damage_heath_house_lane.800w.ebbc268b.webp",
+      "full": "/images/optimized/pasttrack_1942_bomb_damage_heath_house_lane.full.748548f8.webp",
+      "thumbNative": "/images/optimized/pasttrack_1942_bomb_damage_heath_house_lane.thumb.6f5b2f1a.webp",
+      "w480": "/images/optimized/pasttrack_1942_bomb_damage_heath_house_lane.480w.d4ecb9fa.webp",
+      "w640": "/images/optimized/pasttrack_1942_bomb_damage_heath_house_lane.640w.8efaf88f.webp",
       "avif": {
-        "full": "/images/optimized/pasttrack_1942_bomb_damage_heath_house_lane.full.939160a4.avif",
-        "w480": "/images/optimized/pasttrack_1942_bomb_damage_heath_house_lane.480w.5659b863.avif",
-        "w640": "/images/optimized/pasttrack_1942_bomb_damage_heath_house_lane.640w.3e9264f7.avif",
-        "w800": "/images/optimized/pasttrack_1942_bomb_damage_heath_house_lane.800w.4150230b.avif"
+        "thumbNative": "/images/optimized/pasttrack_1942_bomb_damage_heath_house_lane.thumb.cae79c94.avif",
+        "w480": "/images/optimized/pasttrack_1942_bomb_damage_heath_house_lane.480w.90003283.avif",
+        "w640": "/images/optimized/pasttrack_1942_bomb_damage_heath_house_lane.640w.e44e43eb.avif"
       }
     }
   },
@@ -171,18 +173,17 @@
     "file": "pasttrack_1964_bowling_greens_terrace.png",
     "alt": "Black-and-white photograph of Bucknall Park bowling greens and pavilion in the foreground with the continuous pitched roofline of Trent Terrace visible across the far boundary",
     "variant": {
-      "width": 1280,
-      "height": 712,
+      "width": 720,
+      "height": 480,
       "profile": "photo",
-      "full": "/images/optimized/pasttrack_1964_bowling_greens_terrace.full.41151cdb.webp",
-      "w480": "/images/optimized/pasttrack_1964_bowling_greens_terrace.480w.fab93ecb.webp",
-      "w640": "/images/optimized/pasttrack_1964_bowling_greens_terrace.640w.e9715496.webp",
-      "w800": "/images/optimized/pasttrack_1964_bowling_greens_terrace.800w.d9e8efb8.webp",
+      "full": "/images/optimized/pasttrack_1964_bowling_greens_terrace.full.0560db50.webp",
+      "thumbNative": "/images/optimized/pasttrack_1964_bowling_greens_terrace.thumb.b31b20a5.webp",
+      "w480": "/images/optimized/pasttrack_1964_bowling_greens_terrace.480w.6e778ff7.webp",
+      "w640": "/images/optimized/pasttrack_1964_bowling_greens_terrace.640w.f462ee40.webp",
       "avif": {
-        "full": "/images/optimized/pasttrack_1964_bowling_greens_terrace.full.3571cd61.avif",
-        "w480": "/images/optimized/pasttrack_1964_bowling_greens_terrace.480w.2923ae86.avif",
-        "w640": "/images/optimized/pasttrack_1964_bowling_greens_terrace.640w.d4b335f1.avif",
-        "w800": "/images/optimized/pasttrack_1964_bowling_greens_terrace.800w.669d5482.avif"
+        "thumbNative": "/images/optimized/pasttrack_1964_bowling_greens_terrace.thumb.50316293.avif",
+        "w480": "/images/optimized/pasttrack_1964_bowling_greens_terrace.480w.e3e1b314.avif",
+        "w640": "/images/optimized/pasttrack_1964_bowling_greens_terrace.640w.4ea67723.avif"
       }
     }
   },
@@ -190,18 +191,17 @@
     "file": "pasttrack_1964_bucknall_flint_mill_38988.png",
     "alt": "Black-and-white photograph of George Edwards stone-and-brick Flint Mill buildings standing beside the River Trent mill race near Finney Gardens",
     "variant": {
-      "width": 1280,
-      "height": 950,
+      "width": 720,
+      "height": 480,
       "profile": "photo",
-      "full": "/images/optimized/pasttrack_1964_bucknall_flint_mill_38988.full.eed58d5f.webp",
-      "w480": "/images/optimized/pasttrack_1964_bucknall_flint_mill_38988.480w.60b6c33a.webp",
-      "w640": "/images/optimized/pasttrack_1964_bucknall_flint_mill_38988.640w.393dd756.webp",
-      "w800": "/images/optimized/pasttrack_1964_bucknall_flint_mill_38988.800w.108624bd.webp",
+      "full": "/images/optimized/pasttrack_1964_bucknall_flint_mill_38988.full.e3809bc5.webp",
+      "thumbNative": "/images/optimized/pasttrack_1964_bucknall_flint_mill_38988.thumb.48802ce6.webp",
+      "w480": "/images/optimized/pasttrack_1964_bucknall_flint_mill_38988.480w.faac6a60.webp",
+      "w640": "/images/optimized/pasttrack_1964_bucknall_flint_mill_38988.640w.848c7899.webp",
       "avif": {
-        "full": "/images/optimized/pasttrack_1964_bucknall_flint_mill_38988.full.8940f84b.avif",
-        "w480": "/images/optimized/pasttrack_1964_bucknall_flint_mill_38988.480w.48e76a9c.avif",
-        "w640": "/images/optimized/pasttrack_1964_bucknall_flint_mill_38988.640w.8f586454.avif",
-        "w800": "/images/optimized/pasttrack_1964_bucknall_flint_mill_38988.800w.6d530f55.avif"
+        "thumbNative": "/images/optimized/pasttrack_1964_bucknall_flint_mill_38988.thumb.ce8587ef.avif",
+        "w480": "/images/optimized/pasttrack_1964_bucknall_flint_mill_38988.480w.f84c6a49.avif",
+        "w640": "/images/optimized/pasttrack_1964_bucknall_flint_mill_38988.640w.1b5a86e5.avif"
       }
     }
   },
@@ -209,18 +209,18 @@
     "file": "potteries_1880_os_hanley_bucknall_colliery.png",
     "alt": "Monochrome 1880 Ordnance Survey 25-inch map extract showing Hanley and Bucknall Colliery shafts, mineral sidings and Fellbrook before Trent Terrace was constructed",
     "variant": {
-      "width": 1280,
-      "height": 950,
+      "width": 802,
+      "height": 639,
       "profile": "photo",
-      "full": "/images/optimized/potteries_1880_os_hanley_bucknall_colliery.full.08ce2df0.webp",
-      "w480": "/images/optimized/potteries_1880_os_hanley_bucknall_colliery.480w.adfff186.webp",
-      "w640": "/images/optimized/potteries_1880_os_hanley_bucknall_colliery.640w.e0282684.webp",
-      "w800": "/images/optimized/potteries_1880_os_hanley_bucknall_colliery.800w.6b4430be.webp",
+      "full": "/images/optimized/potteries_1880_os_hanley_bucknall_colliery.full.1b9e6f30.webp",
+      "w480": "/images/optimized/potteries_1880_os_hanley_bucknall_colliery.480w.5e5bbead.webp",
+      "w640": "/images/optimized/potteries_1880_os_hanley_bucknall_colliery.640w.c53be5a6.webp",
+      "w800": "/images/optimized/potteries_1880_os_hanley_bucknall_colliery.800w.13cd2ca7.webp",
       "avif": {
-        "full": "/images/optimized/potteries_1880_os_hanley_bucknall_colliery.full.4a9c530d.avif",
-        "w480": "/images/optimized/potteries_1880_os_hanley_bucknall_colliery.480w.b3614040.avif",
-        "w640": "/images/optimized/potteries_1880_os_hanley_bucknall_colliery.640w.95d3b442.avif",
-        "w800": "/images/optimized/potteries_1880_os_hanley_bucknall_colliery.800w.dba7384e.avif"
+        "full": "/images/optimized/potteries_1880_os_hanley_bucknall_colliery.full.7c6c4c88.avif",
+        "w480": "/images/optimized/potteries_1880_os_hanley_bucknall_colliery.480w.b14d9715.avif",
+        "w640": "/images/optimized/potteries_1880_os_hanley_bucknall_colliery.640w.81718b8f.avif",
+        "w800": "/images/optimized/potteries_1880_os_hanley_bucknall_colliery.800w.3b5392d5.avif"
       }
     }
   },

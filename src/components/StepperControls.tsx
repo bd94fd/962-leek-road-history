@@ -46,7 +46,7 @@ export function StepperControls({
         }}
         aria-disabled={!canPrev || undefined}
         aria-label={prevAriaLabel}
-        className={`inline-flex items-center gap-0.5 ${buttonSizing} bg-white text-[#1E1C1A] border border-control-border font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2B3A4A] ${
+        className={`inline-flex items-center justify-center gap-0.5 ${buttonSizing} bg-white text-[#1E1C1A] border border-control-border font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2B3A4A] ${
           canPrev ? 'hover:bg-[#EFEAE0] cursor-pointer' : 'opacity-45 cursor-not-allowed'
         }`}
       >
@@ -64,7 +64,7 @@ export function StepperControls({
         }}
         aria-disabled={!canNext || undefined}
         aria-label={nextAriaLabel}
-        className={`inline-flex items-center gap-0.5 ${buttonSizing} font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2B3A4A] ${nextAccentClassName} ${
+        className={`inline-flex items-center justify-center gap-0.5 ${buttonSizing} font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2B3A4A] ${nextAccentClassName} ${
           canNext ? 'cursor-pointer' : 'opacity-45 cursor-not-allowed'
         }`}
       >

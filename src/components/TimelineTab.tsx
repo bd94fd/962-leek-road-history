@@ -14,6 +14,7 @@ import { getWalkingDistanceFromHome } from '../utils/walkingDistance';
 import { CitationList, PrintModeContext } from './CitationList';
 import { EmptyFilterState } from './EmptyFilterState';
 import { EvidencePills } from './EvidencePills';
+import { HorizontalScrollStrip } from './HorizontalScrollStrip';
 import { ResponsivePicture } from './ResponsivePicture';
 import { SearchInput } from './SearchInput';
 
@@ -240,35 +241,41 @@ export default function TimelineTab({
           </span>
         </div>
 
-        {/* biome-ignore lint/a11y/useSemanticElements: flex button toggle group uses ARIA group instead of fieldset */}
-        <div
-          className="flex flex-nowrap overflow-x-auto no-scrollbar sm:flex-wrap gap-1.5 pb-0.5"
-          role="group"
-          aria-label="Filter timeline by era"
+        <HorizontalScrollStrip
+          activeKey={selectedEra}
+          surfaceColor="#FFFFFF"
+          nudgeLabel="timeline eras"
         >
-          {ERAS.map((era) => {
-            const count = eraCounts.get(era) ?? 0;
-            const active = selectedEra === era;
-            return (
-              <button
-                key={era}
-                type="button"
-                aria-pressed={active}
-                onClick={() => {
-                  setActiveEventId(null);
-                  setSelectedEra(era);
-                }}
-                className={`shrink-0 whitespace-nowrap px-3.5 py-2 min-h-[40px] rounded-full text-xs font-medium border cursor-pointer transition-colors ${
-                  active
-                    ? 'bg-[#2B3A4A] text-white border-[#2B3A4A]'
-                    : 'bg-[#EFEAE0] text-[#1E1C1A] border-[#8C8377] hover:bg-[#DFD8CC]'
-                }`}
-              >
-                {era} ({count})
-              </button>
-            );
-          })}
-        </div>
+          {/* biome-ignore lint/a11y/useSemanticElements: flex button toggle group uses ARIA group instead of fieldset */}
+          <div
+            className="flex flex-nowrap sm:flex-wrap gap-1.5 pb-0.5 w-max sm:w-auto"
+            role="group"
+            aria-label="Filter timeline by era"
+          >
+            {ERAS.map((era) => {
+              const count = eraCounts.get(era) ?? 0;
+              const active = selectedEra === era;
+              return (
+                <button
+                  key={era}
+                  type="button"
+                  aria-pressed={active}
+                  onClick={() => {
+                    setActiveEventId(null);
+                    setSelectedEra(era);
+                  }}
+                  className={`shrink-0 whitespace-nowrap px-3.5 py-2 min-h-[40px] rounded-full text-xs font-medium border cursor-pointer transition-colors ${
+                    active
+                      ? 'bg-[#2B3A4A] text-white border-[#2B3A4A]'
+                      : 'bg-[#EFEAE0] text-[#1E1C1A] border-[#8C8377] hover:bg-[#DFD8CC]'
+                  }`}
+                >
+                  {era} ({count})
+                </button>
+              );
+            })}
+          </div>
+        </HorizontalScrollStrip>
       </div>
 
       {focusedEvent && (

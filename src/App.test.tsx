@@ -425,19 +425,37 @@ describe('962 Leek Road House History Archive — Bundle 4 & regression tests', 
     expect(gallerySearch.getAttribute('placeholder')).toBe('Search caption, source or year…');
     expect(gallerySearch.closest('.md\\:max-w-sm')).toBeTruthy();
 
-    // Every gallery img retains native lazy loading, async decoding, explicit dimensions, uniform 4:3 mat, object-contain, and WebP srcset
+    // Every gallery img retains native lazy loading, async decoding, explicit dimensions, uniform 4:3 mat, WebP srcset, and profile-appropriate framing (object-cover for photos, object-contain for document-lossless plates)
+    const documentFiles = new Set(
+      GALLERY_ITEMS.filter((item) => item.variant?.profile === 'document-lossless').map(
+        (item) => item.file
+      )
+    );
+    let sawPhotoCover = false;
+    let sawDocumentContain = false;
     for (const fig of allFigures) {
       const img = fig.querySelector('img');
       const source = fig.querySelector('picture > source[type="image/webp"]');
+      const src = img?.getAttribute('src') ?? '';
+      const isDocumentPlate = [...documentFiles].some((file) =>
+        src.includes(file.replace(/\.[^.]+$/, ''))
+      );
       expect(img?.getAttribute('loading')).toBe('lazy');
       expect(img?.getAttribute('decoding')).toBe('async');
       expect(img?.getAttribute('width')).toBeTruthy();
       expect(img?.getAttribute('height')).toBeTruthy();
-      expect(img?.className).toContain('object-contain');
-      expect(img?.className).not.toContain('object-cover');
+      if (isDocumentPlate) {
+        expect(img?.className).toContain('object-contain');
+        sawDocumentContain = true;
+      } else {
+        expect(img?.className).toContain('object-cover');
+        sawPhotoCover = true;
+      }
       expect(fig.querySelector('.aspect-\\[4\\/3\\]')).toBeTruthy();
       expect(source?.getAttribute('srcset')).toContain('/images/optimized/');
     }
+    expect(sawPhotoCover).toBe(true);
+    expect(sawDocumentContain).toBe(true);
 
     await user.click(
       screen.getByRole('button', { name: `Historic Photographs (${historicCount})` })

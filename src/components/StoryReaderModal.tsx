@@ -368,9 +368,18 @@ export default function StoryReaderModal({
                 style={{ backgroundColor: trailAccent }}
                 aria-hidden="true"
               />
-              <p className="text-xs sm:text-sm font-semibold text-[#1F1C18] truncate">
-                Stop {safeIndex + 1} of {stories.length}
-                {adventure ? ` · ${adventure.title}` : ''}
+              <p className="text-xs sm:text-sm font-semibold text-[#1F1C18] leading-snug min-w-0">
+                <span className="block sm:inline">
+                  Stop {safeIndex + 1} of {stories.length}
+                </span>
+                {adventure && (
+                  <>
+                    <span className="hidden sm:inline"> · </span>
+                    <span className="block sm:inline truncate text-[#57524C] sm:text-[#1F1C18] font-medium sm:font-semibold">
+                      {adventure.title}
+                    </span>
+                  </>
+                )}
               </p>
             </div>
 
@@ -382,10 +391,13 @@ export default function StoryReaderModal({
                   onClose();
                   onShowOnMap(story.landmarkId);
                 }}
-                className="inline-flex items-center gap-1.5 px-3 py-2 min-h-[40px] rounded-full bg-[#1F5E5B] text-white hover:bg-[#174846] text-xs font-semibold transition-colors cursor-pointer shadow-xs"
+                aria-label="Show on Map"
+                className="inline-flex items-center gap-1.5 px-3 py-2 min-h-[44px] sm:min-h-[40px] rounded-full bg-[#1F5E5B] text-white hover:bg-[#174846] text-xs font-semibold transition-colors cursor-pointer shadow-xs"
               >
                 <MapPin className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                <span>Show on Map</span>
+                <span>
+                  <span className="hidden sm:inline">Show on </span>Map
+                </span>
               </button>
 
               <button
@@ -431,14 +443,14 @@ export default function StoryReaderModal({
                     height={heroGalleryItem.variant?.height ?? 800}
                     loading="eager"
                     decoding="async"
-                    pictureClassName="block w-full"
-                    className="w-full h-[240px] sm:h-[320px] object-cover group-hover:scale-[1.01] transition-transform duration-300 motion-reduce:transform-none"
+                    pictureClassName="block w-full aspect-[4/3] sm:aspect-[16/10] max-h-[360px]"
+                    className="w-full h-full object-cover group-hover:scale-[1.01] transition-transform duration-300 motion-reduce:transform-none"
                   />
                   <div
                     aria-hidden="true"
                     className="absolute inset-x-0 bottom-0 h-20 bg-linear-to-t from-black/75 to-transparent"
                   />
-                  <div className="absolute bottom-3 left-3 flex flex-wrap items-center gap-1.5 pointer-events-none">
+                  <div className="absolute bottom-3 left-3 right-3 sm:right-32 flex flex-wrap items-center gap-1.5 pointer-events-none">
                     <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#9B3D26] text-white text-xs font-semibold shadow-sm">
                       <Footprints className="w-3.5 h-3.5" aria-hidden="true" />
                       <span>{story.walk.shortLabel}</span>
@@ -451,15 +463,15 @@ export default function StoryReaderModal({
                     type="button"
                     onClick={() => onSelectImage(heroGalleryItem, storyPhotos)}
                     aria-label={`Zoom photograph: ${heroGalleryItem.caption}`}
-                    className="absolute inset-0 z-10 flex items-end justify-end p-3 cursor-pointer focus:outline-none"
+                    className="absolute inset-0 z-10 flex items-start sm:items-end justify-end p-3 cursor-pointer focus:outline-none"
                   >
-                    <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-black/70 text-white text-xs font-medium backdrop-blur-xs border border-white/15">
+                    <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-black/75 text-white text-xs font-medium backdrop-blur-xs border border-white/15">
                       <Expand className="w-3.5 h-3.5" aria-hidden="true" />
                       <span>Tap to zoom</span>
                     </span>
                   </button>
                 </div>
-                <figcaption className="px-1 text-xs text-[#57524C] leading-snug">
+                <figcaption className="px-1 text-copy-secondary text-[#57524C]">
                   <strong className="text-[#1F1C18]">{heroGalleryItem.date}</strong> ·{' '}
                   {heroGalleryItem.caption}
                 </figcaption>
@@ -486,12 +498,12 @@ export default function StoryReaderModal({
             >
               {speechAvailable ? (
                 <>
-                  <div className="flex items-center gap-3">
+                  <div className="grid grid-cols-[auto_1fr_auto] items-center gap-x-3 gap-y-2.5 sm:gap-y-1">
                     <button
                       type="button"
                       onClick={handleTogglePlayPause}
                       aria-label={isPlaying && !isPaused ? 'Pause read-aloud' : 'Play read-aloud'}
-                      className="inline-flex items-center justify-center w-12 h-12 rounded-full bg-[#9B3D26] text-white hover:bg-[#7F301D] transition-colors cursor-pointer shrink-0 shadow-xs"
+                      className="col-start-1 row-start-1 sm:row-span-2 inline-flex items-center justify-center w-12 h-12 rounded-full bg-[#9B3D26] text-white hover:bg-[#7F301D] transition-colors cursor-pointer shrink-0 shadow-xs"
                     >
                       {isPlaying && !isPaused ? (
                         <Pause className="w-5 h-5" aria-hidden="true" />
@@ -500,43 +512,48 @@ export default function StoryReaderModal({
                       )}
                     </button>
 
-                    <div className="min-w-0 flex-1 space-y-1">
-                      <div className="flex items-center justify-between gap-2">
-                        <span className="inline-flex items-center gap-1.5 text-sm font-bold text-[#1F1C18]">
-                          <Volume2 className="w-4 h-4 text-[#1F5E5B]" aria-hidden="true" />
-                          <span>Listen Together</span>
-                        </span>
-                        <span className="text-xs font-medium text-[#57524C] whitespace-nowrap">
-                          ~{estimatedMinutes} min read
-                        </span>
-                      </div>
-
-                      {/* Canal Teal Progress Bar */}
-                      <div
-                        role="progressbar"
-                        aria-label="Read-aloud progress"
-                        aria-valuemin={0}
-                        aria-valuemax={100}
-                        aria-valuenow={readAloudPercent}
-                        className="h-2 w-full rounded-full bg-[#F8F5EE] border border-control-border overflow-hidden"
-                      >
-                        <div
-                          className="h-full bg-[#1F5E5B] rounded-full transition-[width] duration-300 motion-reduce:transition-none"
-                          style={{ width: `${readAloudPercent}%` }}
-                        />
-                      </div>
+                    <div className="col-start-2 row-start-1 min-w-0 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-0.5 sm:gap-2">
+                      <span className="inline-flex items-center gap-1.5 text-sm font-bold text-[#1F1C18] whitespace-nowrap">
+                        <Volume2 className="w-4 h-4 text-[#1F5E5B] shrink-0" aria-hidden="true" />
+                        <span>Listen Together</span>
+                      </span>
+                      <span className="text-xs font-medium text-[#57524C] whitespace-nowrap">
+                        ~{estimatedMinutes} min read
+                      </span>
                     </div>
 
                     <button
                       type="button"
                       onClick={handleToggleSpeed}
                       aria-label={`Read-aloud speed: ${speechRate === 0.85 ? 'Slow 0.85x' : 'Normal 1.0x'}. Tap to toggle.`}
-                      className="px-3 py-2 min-h-[44px] rounded-full bg-[#F8F5EE] text-[#1F1C18] border border-control-border hover:bg-white text-xs font-semibold whitespace-nowrap cursor-pointer shrink-0"
+                      className="col-start-3 row-start-1 sm:row-span-2 px-3 py-2 min-h-[44px] rounded-full bg-[#F8F5EE] text-[#1F1C18] border border-control-border hover:bg-white text-xs font-semibold whitespace-nowrap cursor-pointer shrink-0"
                     >
-                      {speechRate === 0.85 ? 'Slow 0.85x' : 'Normal 1.0x'}
+                      <span className="hidden sm:inline">
+                        {speechRate === 0.85 ? 'Slow ' : 'Normal '}
+                      </span>
+                      <span>{speechRate === 0.85 ? '0.85x' : '1.0x'}</span>
                     </button>
+
+                    {/* Canal Teal Progress Bar: full width on mobile, inline on sm+ */}
+                    <div
+                      role="progressbar"
+                      aria-label="Read-aloud progress"
+                      aria-valuemin={0}
+                      aria-valuemax={100}
+                      aria-valuenow={readAloudPercent}
+                      className="col-span-3 row-start-2 sm:col-span-1 sm:col-start-2 h-2 w-full rounded-full bg-[#F8F5EE] border border-control-border overflow-hidden"
+                    >
+                      <div
+                        className="h-full bg-[#1F5E5B] rounded-full transition-[width] duration-300 motion-reduce:transition-none"
+                        style={{ width: `${readAloudPercent}%` }}
+                      />
+                    </div>
                   </div>
-                  <p role="status" aria-live="polite" className="text-[11px] text-[#57524C] pl-15">
+                  <p
+                    role="status"
+                    aria-live="polite"
+                    className="text-copy-secondary text-[#57524C] sm:pl-15"
+                  >
                     {isPlaying
                       ? isPaused
                         ? 'Paused — tap play to continue reading aloud.'
@@ -545,8 +562,8 @@ export default function StoryReaderModal({
                   </p>
                 </>
               ) : (
-                <div className="flex items-center gap-2.5 text-xs text-[#57524C]">
-                  <Volume2 className="w-4 h-4 text-[#1F5E5B] shrink-0" aria-hidden="true" />
+                <div className="flex items-start gap-2.5 text-copy-secondary text-[#57524C]">
+                  <Volume2 className="w-4 h-4 text-[#1F5E5B] shrink-0 mt-1" aria-hidden="true" />
                   <span>
                     <strong className="text-[#1F1C18]">Listen Together:</strong> Read-aloud audio is
                     unavailable in this browser, but you can read the full story below.
@@ -577,7 +594,7 @@ export default function StoryReaderModal({
                     What to spot today · Spot it on your walk
                   </h3>
                 </div>
-                <p className="text-sm text-[#1E2E24] leading-relaxed">{story.spotToday}</p>
+                <p className="text-copy-secondary text-[#1E2E24]">{story.spotToday}</p>
               </div>
 
               <button
@@ -614,7 +631,7 @@ export default function StoryReaderModal({
                   Did you know?
                 </h3>
               </div>
-              <p className="text-sm text-[#3A2B12] leading-relaxed">{story.didYouKnow}</p>
+              <p className="text-copy-secondary text-[#3A2B12]">{story.didYouKnow}</p>
             </section>
 
             {/* Extra Archival Photographs Strip */}
@@ -646,7 +663,7 @@ export default function StoryReaderModal({
                           className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-200 motion-reduce:transform-none"
                         />
                       </span>
-                      <span className="block p-2 text-xs text-[#1F1C18] font-medium leading-snug line-clamp-2">
+                      <span className="block p-2.5 text-sm text-[#1F1C18] font-medium leading-relaxed line-clamp-2">
                         {photo.date} · {photo.caption}
                       </span>
                     </button>
@@ -669,20 +686,22 @@ export default function StoryReaderModal({
         </div>
 
         {/* Trail-Aware Sticky Footer */}
-        <footer className="shrink-0 px-4 sm:px-6 py-3 bg-[#F2ECE0] border-t border-[#DDD3C2] flex items-center justify-between gap-3">
+        <footer className="shrink-0 px-4 sm:px-6 py-3 bg-[#F2ECE0] border-t border-[#DDD3C2] flex items-center justify-between gap-2.5 sm:gap-3">
           <button
             type="button"
+            aria-label="Previous stop"
             aria-disabled={!prevStory || undefined}
             onClick={() => {
               if (!prevStory) return;
               handleNavigate(prevStory);
             }}
-            className={`inline-flex items-center gap-1.5 px-3.5 py-2.5 min-h-[48px] rounded-xl bg-[#F8F5EE] text-[#1F1C18] border border-control-border text-xs sm:text-sm font-semibold transition-colors shrink-0 ${
+            className={`inline-flex items-center justify-center gap-1 px-3 sm:px-3.5 py-2.5 min-w-[48px] min-h-[48px] rounded-xl bg-[#F8F5EE] text-[#1F1C18] border border-control-border text-xs sm:text-sm font-semibold transition-colors shrink-0 ${
               prevStory ? 'hover:bg-white cursor-pointer' : 'opacity-40 cursor-not-allowed'
             }`}
           >
             <ChevronLeft className="w-4 h-4 shrink-0" aria-hidden="true" />
-            <span>Previous Stop</span>
+            <span className="sm:hidden">Prev</span>
+            <span className="hidden sm:inline">Previous Stop</span>
           </button>
 
           <button
@@ -692,11 +711,19 @@ export default function StoryReaderModal({
               if (!nextStory) return;
               handleNavigate(nextStory);
             }}
-            className={`inline-flex items-center justify-center gap-1.5 px-4 py-2.5 min-h-[48px] max-w-[60%] rounded-xl bg-[#9B3D26] text-white text-xs sm:text-sm font-semibold transition-colors ${
+            className={`flex-1 sm:flex-initial min-w-0 inline-flex items-center justify-between sm:justify-center gap-2 px-3.5 sm:px-4 py-2 min-h-[48px] rounded-xl bg-[#9B3D26] text-white text-xs sm:text-sm font-semibold transition-colors ${
               nextStory ? 'hover:bg-[#7F301D] cursor-pointer' : 'opacity-40 cursor-not-allowed'
             }`}
           >
-            <span className="truncate">
+            <span className="flex flex-col items-start text-left min-w-0 sm:hidden">
+              <span className="text-[10px] uppercase tracking-wider text-white/80 font-semibold leading-tight">
+                {nextStory ? 'Next Stop' : 'Trail Complete'}
+              </span>
+              <span className="text-xs font-semibold leading-snug line-clamp-2">
+                {nextStory ? nextStory.title : 'End of Trail'}
+              </span>
+            </span>
+            <span className="hidden sm:inline truncate">
               {nextStory ? `Next Stop: ${nextStory.title}` : 'End of Trail'}
             </span>
             <ChevronRight className="w-4 h-4 shrink-0" aria-hidden="true" />

@@ -1,11 +1,13 @@
 import {
   AlertTriangle,
   Check,
+  ChevronDown,
   ChevronLeft,
   ChevronRight,
   Copy,
   Download,
   ExternalLink,
+  Info,
   Link2,
   RotateCcw,
   X,
@@ -152,6 +154,20 @@ export const LightboxModal = memo(function LightboxModal({
   const [copiedLink, setCopiedLink] = useState(false);
   const [citationStyle, setCitationStyle] = useState<CitationStyle>('bho');
   const [copiedCitation, setCopiedCitation] = useState(false);
+  const [mobileDetailsOpen, setMobileDetailsOpen] = useState(false);
+  const [isMobileViewport, setIsMobileViewport] = useState<boolean>(() => {
+    if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return false;
+    return window.matchMedia('(max-width: 639px)').matches;
+  });
+
+  useEffect(() => {
+    if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return;
+    const mq = window.matchMedia('(max-width: 639px)');
+    const sync = () => setIsMobileViewport(mq.matches);
+    sync();
+    mq.addEventListener?.('change', sync);
+    return () => mq.removeEventListener?.('change', sync);
+  }, []);
 
   const touchStartXRef = useRef<number | null>(null);
   const pinchStartDistRef = useRef<number | null>(null);
@@ -574,6 +590,7 @@ export const LightboxModal = memo(function LightboxModal({
       setRetryCount(0);
       setCopiedLink(false);
       setCopiedCitation(false);
+      setMobileDetailsOpen(false);
     }
   }, [item?.file]);
 
@@ -599,17 +616,17 @@ export const LightboxModal = memo(function LightboxModal({
           onClose();
         }
       }}
-      className="lightbox-dialog lightbox-surface fixed inset-0 z-50 m-0 h-full w-full max-h-none max-w-none bg-black/85 p-3 sm:p-6 flex items-center justify-center border-0"
+      className="lightbox-dialog lightbox-surface fixed inset-0 z-50 m-0 h-full w-full max-h-none max-w-none bg-black/95 sm:bg-black/85 p-0 sm:p-6 flex items-center justify-center border-0"
     >
-      <div className="lightbox-panel-reveal max-w-5xl w-full bg-[#1E1C1A] rounded-xl overflow-hidden border border-white/20 shadow-2xl flex flex-col max-h-[92vh]">
-        {/* Top bar */}
-        <div className="shrink-0 flex flex-wrap items-center justify-between gap-2 px-4 py-3 border-b border-white/15 text-white">
-          <div className="flex items-center gap-3 min-w-0">
-            <span className="text-xs font-mono-ref uppercase text-[#DFD8CC] truncate">
+      <div className="lightbox-panel-reveal max-w-5xl w-full h-full sm:h-auto sm:max-h-[92vh] bg-[#1E1C1A] rounded-none sm:rounded-xl overflow-hidden border-0 sm:border sm:border-white/20 shadow-2xl flex flex-col">
+        {/* Top bar: compact single-row 44px touch targets on mobile */}
+        <div className="shrink-0 flex flex-nowrap items-center justify-between gap-1.5 sm:gap-2 px-2.5 sm:px-4 py-2 sm:py-3 border-b border-white/15 text-white">
+          <div className="flex items-center gap-2 sm:gap-3 min-w-0">
+            <span className="hidden sm:inline text-xs font-mono-ref uppercase text-[#DFD8CC] truncate">
               {item.category}
             </span>
             {hasGalleryNav && items && (
-              <span className="text-xs font-mono-ref px-2 py-0.5 rounded bg-white/10 text-[#F7F4EE] shrink-0">
+              <span className="text-xs font-mono-ref px-2 py-1 rounded bg-white/10 text-[#F7F4EE] shrink-0 whitespace-nowrap">
                 <span className="sr-only">Image </span>
                 <span>
                   {currentIndex + 1} of {items.length}
@@ -618,13 +635,13 @@ export const LightboxModal = memo(function LightboxModal({
             )}
           </div>
 
-          <div className="flex flex-wrap items-center gap-1.5 shrink-0">
+          <div className="flex flex-nowrap items-center gap-1 sm:gap-1.5 shrink-0">
             <button
               type="button"
               onClick={() => applyScale(stepLightboxZoom(scale, 'out'))}
               disabled={scale <= LIGHTBOX_MIN_SCALE}
               aria-label="Zoom out"
-              className="inline-flex items-center justify-center px-2 py-2 min-w-[36px] min-h-[36px] rounded text-xs font-mono-ref text-[#F7F4EE] bg-white/10 hover:bg-white/20 disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed transition-colors"
+              className="inline-flex items-center justify-center px-2 py-2 min-w-[44px] min-h-[44px] sm:min-w-[36px] sm:min-h-[36px] rounded text-xs font-mono-ref text-[#F7F4EE] bg-white/10 hover:bg-white/20 disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed transition-colors"
             >
               <ZoomOut className="w-4 h-4" aria-hidden="true" />
             </button>
@@ -632,17 +649,17 @@ export const LightboxModal = memo(function LightboxModal({
               type="button"
               onClick={() => (zoomed ? resetViewport() : applyScale(2))}
               aria-pressed={zoomed}
-              className="inline-flex items-center gap-1.5 px-3 py-2 min-h-[44px] sm:min-h-[36px] rounded text-xs font-mono-ref text-[#F7F4EE] bg-white/10 hover:bg-white/20 cursor-pointer transition-colors"
+              className="inline-flex items-center gap-1 sm:gap-1.5 px-2 sm:px-3 py-2 min-h-[44px] sm:min-h-[36px] rounded text-xs font-mono-ref text-[#F7F4EE] bg-white/10 hover:bg-white/20 cursor-pointer transition-colors"
             >
               {zoomed ? (
                 <>
-                  <ZoomOut className="w-4 h-4" aria-hidden="true" />
+                  <ZoomOut className="hidden sm:inline w-4 h-4" aria-hidden="true" />
                   <span>{zoomPercent}%</span>
                   <span className="sr-only">, reset zoom to 100%</span>
                 </>
               ) : (
                 <>
-                  <ZoomIn className="w-4 h-4" aria-hidden="true" />
+                  <ZoomIn className="hidden sm:inline w-4 h-4" aria-hidden="true" />
                   <span>100%</span>
                   <span className="sr-only">, zoom image to 200%</span>
                 </>
@@ -653,7 +670,7 @@ export const LightboxModal = memo(function LightboxModal({
               onClick={() => applyScale(stepLightboxZoom(scale, 'in'))}
               disabled={scale >= LIGHTBOX_MAX_SCALE}
               aria-label="Zoom in"
-              className="inline-flex items-center justify-center px-2 py-2 min-w-[36px] min-h-[36px] rounded text-xs font-mono-ref text-[#F7F4EE] bg-white/10 hover:bg-white/20 disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed transition-colors"
+              className="inline-flex items-center justify-center px-2 py-2 min-w-[44px] min-h-[44px] sm:min-w-[36px] sm:min-h-[36px] rounded text-xs font-mono-ref text-[#F7F4EE] bg-white/10 hover:bg-white/20 disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed transition-colors"
             >
               <ZoomIn className="w-4 h-4" aria-hidden="true" />
             </button>
@@ -662,7 +679,7 @@ export const LightboxModal = memo(function LightboxModal({
               href={downloadUrl}
               download={downloadFilename}
               aria-label={`Download ${item.caption}`}
-              className="inline-flex items-center gap-1.5 px-2.5 py-2 min-h-[36px] rounded text-xs font-mono-ref text-[#F7F4EE] bg-white/10 hover:bg-white/20 transition-colors"
+              className="inline-flex items-center justify-center gap-1.5 px-2 sm:px-2.5 py-2 min-w-[44px] min-h-[44px] sm:min-w-[36px] sm:min-h-[36px] rounded text-xs font-mono-ref text-[#F7F4EE] bg-white/10 hover:bg-white/20 transition-colors"
             >
               <Download className="w-4 h-4" aria-hidden="true" />
               <span className="hidden sm:inline">Download</span>
@@ -672,7 +689,7 @@ export const LightboxModal = memo(function LightboxModal({
               type="button"
               onClick={() => void handleCopyLink()}
               aria-label="Copy link to image"
-              className={`inline-flex items-center gap-1.5 px-2.5 py-2 min-h-[36px] rounded text-xs font-mono-ref cursor-pointer transition-colors ${
+              className={`inline-flex items-center justify-center gap-1.5 px-2 sm:px-2.5 py-2 min-w-[44px] min-h-[44px] sm:min-w-[36px] sm:min-h-[36px] rounded text-xs font-mono-ref cursor-pointer transition-colors ${
                 copiedLink
                   ? 'bg-[#2B593F] text-white'
                   : 'text-[#F7F4EE] bg-white/10 hover:bg-white/20'
@@ -681,7 +698,7 @@ export const LightboxModal = memo(function LightboxModal({
               {copiedLink ? (
                 <>
                   <Check className="w-4 h-4" aria-hidden="true" />
-                  <span>Copied</span>
+                  <span className="hidden sm:inline">Copied</span>
                 </>
               ) : (
                 <>
@@ -703,9 +720,9 @@ export const LightboxModal = memo(function LightboxModal({
           </div>
         </div>
 
-        {/* Stage wrapper with pinned flanking Previous/Next controls */}
+        {/* Stage wrapper with pinned flanking Previous/Next controls on sm+ */}
         <div className="relative flex-1 min-h-0 flex flex-col bg-black">
-          {hasGalleryNav && (
+          {hasGalleryNav && !isMobileViewport && (
             <button
               type="button"
               onClick={goPrev}
@@ -777,7 +794,7 @@ export const LightboxModal = memo(function LightboxModal({
             }`}
           >
             <div
-              className="m-auto shrink-0 select-none"
+              className="m-auto shrink-0 flex items-center justify-center max-h-full max-w-full select-none"
               style={{
                 transform: `translate3d(${pan.x}px, ${pan.y}px, 0) scale(${scale})`,
                 transformOrigin: 'center center',
@@ -830,13 +847,14 @@ export const LightboxModal = memo(function LightboxModal({
                   onError={() => {
                     setFailedFile(item.file);
                   }}
-                  className="max-h-[60vh] w-auto object-contain block pointer-events-none"
+                  pictureClassName="flex items-center justify-center max-h-full max-w-full"
+                  className="max-h-full sm:max-h-[60vh] max-w-full w-auto h-auto object-contain block pointer-events-none"
                 />
               )}
             </div>
           </div>
 
-          {hasGalleryNav && (
+          {hasGalleryNav && !isMobileViewport && (
             <button
               type="button"
               onClick={goNext}
@@ -849,122 +867,170 @@ export const LightboxModal = memo(function LightboxModal({
         </div>
 
         {/* Caption, Provenance, Academic Citation Copy & Keyboard Hint */}
-        <div className="shrink-0 px-4 py-3 text-sm text-[#F7F4EE] border-t border-white/15 space-y-2 overflow-y-auto max-h-[32vh]">
-          <p id="lightbox-caption" className="text-base leading-snug text-white">
-            {item.caption}
-          </p>
-          <dl
-            id="lightbox-meta"
-            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-4 gap-y-1 text-xs font-mono-ref text-[#DFD8CC]"
+        <div className="shrink-0 px-3.5 sm:px-4 py-2.5 sm:py-3 text-sm text-[#F7F4EE] border-t border-white/15 space-y-2 overflow-y-auto max-h-[42vh] sm:max-h-[32vh]">
+          <div className="flex items-start justify-between gap-2">
+            <p id="lightbox-caption" className="text-sm sm:text-base leading-snug text-white">
+              {item.caption}
+            </p>
+            <button
+              type="button"
+              aria-expanded={mobileDetailsOpen}
+              aria-controls="lightbox-details-drawer"
+              onClick={() => setMobileDetailsOpen((prev) => !prev)}
+              className="sm:hidden shrink-0 inline-flex items-center gap-1 px-2.5 py-1.5 min-h-[36px] rounded-lg bg-white/10 hover:bg-white/20 text-xs font-mono-ref text-[#F7F4EE] cursor-pointer transition-colors"
+            >
+              <Info className="w-3.5 h-3.5" aria-hidden="true" />
+              <span>Details</span>
+              <ChevronDown
+                className={`w-3.5 h-3.5 transition-transform ${
+                  mobileDetailsOpen ? 'rotate-180' : ''
+                }`}
+                aria-hidden="true"
+              />
+            </button>
+          </div>
+
+          <div
+            id="lightbox-details-drawer"
+            className={`${mobileDetailsOpen ? 'block' : 'hidden sm:block'} space-y-2`}
           >
-            <div>
-              <dt className="inline text-[#DFD8CC]/70">Source: </dt>
-              <dd className="inline">{item.source}</dd>
-            </div>
-            {item.archiveRef && (
+            <dl
+              id="lightbox-meta"
+              className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-4 gap-y-1 text-xs font-mono-ref text-[#DFD8CC]"
+            >
               <div>
-                <dt className="inline text-[#DFD8CC]/70">Ref: </dt>
-                <dd className="inline">{item.archiveRef}</dd>
+                <dt className="inline text-[#DFD8CC]/70">Source: </dt>
+                <dd className="inline">{item.source}</dd>
               </div>
-            )}
-            <div>
-              <dt className="inline text-[#DFD8CC]/70">Date: </dt>
-              <dd className="inline">{item.date}</dd>
-            </div>
-            {item.creator && (
+              {item.archiveRef && (
+                <div>
+                  <dt className="inline text-[#DFD8CC]/70">Ref: </dt>
+                  <dd className="inline">{item.archiveRef}</dd>
+                </div>
+              )}
               <div>
-                <dt className="inline text-[#DFD8CC]/70">Creator: </dt>
-                <dd className="inline">{item.creator}</dd>
+                <dt className="inline text-[#DFD8CC]/70">Date: </dt>
+                <dd className="inline">{item.date}</dd>
               </div>
-            )}
-            <div>
-              <dt className="inline text-[#DFD8CC]/70">Licence: </dt>
-              <dd className="inline">
-                {item.licenseUrl ? (
+              {item.creator && (
+                <div>
+                  <dt className="inline text-[#DFD8CC]/70">Creator: </dt>
+                  <dd className="inline">{item.creator}</dd>
+                </div>
+              )}
+              <div>
+                <dt className="inline text-[#DFD8CC]/70">Licence: </dt>
+                <dd className="inline">
+                  {item.licenseUrl ? (
+                    <a
+                      href={item.licenseUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="min-h-[24px] py-0.5 underline hover:text-white inline-flex items-center gap-1"
+                    >
+                      {item.license}
+                      <ExternalLink className="w-3 h-3" aria-hidden="true" />
+                      <span className="sr-only"> (opens in new tab)</span>
+                    </a>
+                  ) : (
+                    item.license
+                  )}
+                </dd>
+              </div>
+              <div>
+                <dt className="inline text-[#DFD8CC]/70">File: </dt>
+                <dd className="inline">{item.file}</dd>
+              </div>
+            </dl>
+            <div className="pt-1 flex flex-wrap items-center justify-between gap-2">
+              <div className="flex flex-wrap items-center gap-2">
+                {item.sourceUrl && (
                   <a
-                    href={item.licenseUrl}
+                    href={item.sourceUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="min-h-[24px] py-0.5 underline hover:text-white inline-flex items-center gap-1"
+                    className="min-h-[24px] py-0.5 inline-flex items-center gap-1.5 text-xs font-mono-ref text-[#EFEAE0] underline hover:text-white"
                   >
-                    {item.license}
-                    <ExternalLink className="w-3 h-3" aria-hidden="true" />
+                    View original record
+                    <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
                     <span className="sr-only"> (opens in new tab)</span>
                   </a>
-                ) : (
-                  item.license
                 )}
-              </dd>
-            </div>
-            <div>
-              <dt className="inline text-[#DFD8CC]/70">File: </dt>
-              <dd className="inline">{item.file}</dd>
-            </div>
-          </dl>
-          <div className="pt-1 flex flex-wrap items-center justify-between gap-2">
-            <div className="flex flex-wrap items-center gap-2">
-              {item.sourceUrl && (
-                <a
-                  href={item.sourceUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="min-h-[24px] py-0.5 inline-flex items-center gap-1.5 text-xs font-mono-ref text-[#EFEAE0] underline hover:text-white"
-                >
-                  View original record
-                  <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
-                  <span className="sr-only"> (opens in new tab)</span>
-                </a>
-              )}
-              <div className="inline-flex items-center gap-1 rounded bg-white/10 p-0.5">
-                {CITATION_STYLES.map((style) => (
+                <div className="inline-flex items-center gap-1 rounded bg-white/10 p-0.5">
+                  {CITATION_STYLES.map((style) => (
+                    <button
+                      key={style.id}
+                      type="button"
+                      aria-pressed={citationStyle === style.id}
+                      onClick={() => setCitationStyle(style.id)}
+                      className={`px-2 py-0.5 min-h-[24px] rounded text-[11px] font-mono-ref cursor-pointer transition-colors ${
+                        citationStyle === style.id
+                          ? 'bg-[#9E3B2E] text-white'
+                          : 'text-[#DFD8CC] hover:text-white'
+                      }`}
+                    >
+                      {style.label}
+                    </button>
+                  ))}
                   <button
-                    key={style.id}
                     type="button"
-                    aria-pressed={citationStyle === style.id}
-                    onClick={() => setCitationStyle(style.id)}
-                    className={`px-2 py-0.5 min-h-[24px] rounded text-[11px] font-mono-ref cursor-pointer transition-colors ${
-                      citationStyle === style.id
-                        ? 'bg-[#9E3B2E] text-white'
-                        : 'text-[#DFD8CC] hover:text-white'
+                    onClick={() => void handleCopyCitation()}
+                    className={`inline-flex items-center gap-1 px-2 py-0.5 min-h-[24px] rounded text-[11px] font-mono-ref cursor-pointer transition-colors ${
+                      copiedCitation
+                        ? 'bg-[#2B593F] text-white'
+                        : 'bg-white/15 text-white hover:bg-white/25'
                     }`}
                   >
-                    {style.label}
+                    {copiedCitation ? (
+                      <>
+                        <Check className="w-3 h-3" aria-hidden="true" />
+                        <span>Copied</span>
+                      </>
+                    ) : (
+                      <>
+                        <Copy className="w-3 h-3" aria-hidden="true" />
+                        <span>Copy citation</span>
+                      </>
+                    )}
                   </button>
-                ))}
-                <button
-                  type="button"
-                  onClick={() => void handleCopyCitation()}
-                  className={`inline-flex items-center gap-1 px-2 py-0.5 min-h-[24px] rounded text-[11px] font-mono-ref cursor-pointer transition-colors ${
-                    copiedCitation
-                      ? 'bg-[#2B593F] text-white'
-                      : 'bg-white/15 text-white hover:bg-white/25'
-                  }`}
-                >
-                  {copiedCitation ? (
-                    <>
-                      <Check className="w-3 h-3" aria-hidden="true" />
-                      <span>Copied</span>
-                    </>
-                  ) : (
-                    <>
-                      <Copy className="w-3 h-3" aria-hidden="true" />
-                      <span>Copy citation</span>
-                    </>
-                  )}
-                </button>
+                </div>
               </div>
-            </div>
 
-            <span className="text-xs font-mono-ref text-[#DFD8CC]/80">
-              {zoomed
-                ? hasGalleryNav
-                  ? '+ / - / 0 Zoom · Drag or Arrows Pan · ← / → Navigate · Esc Close'
-                  : '+ / - / 0 Zoom · Drag or Arrows Pan · Esc Close'
-                : hasGalleryNav
-                  ? '+ / - Zoom · ← / → Navigate · Esc Close'
-                  : '+ / - Zoom · Esc Close'}
-            </span>
+              <span className="hidden sm:inline text-xs font-mono-ref text-[#DFD8CC]/80">
+                {zoomed
+                  ? hasGalleryNav
+                    ? '+ / - / 0 Zoom · Drag or Arrows Pan · ← / → Navigate · Esc Close'
+                    : '+ / - / 0 Zoom · Drag or Arrows Pan · Esc Close'
+                  : hasGalleryNav
+                    ? '+ / - Zoom · ← / → Navigate · Esc Close'
+                    : '+ / - Zoom · Esc Close'}
+              </span>
+            </div>
           </div>
+
+          {hasGalleryNav && isMobileViewport && (
+            <div className="flex items-center justify-between gap-2 pt-1.5 border-t border-white/10">
+              <button
+                type="button"
+                onClick={goPrev}
+                aria-label="Previous image"
+                className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 min-h-[44px] rounded-lg bg-white/10 hover:bg-white/20 text-xs font-semibold text-white cursor-pointer transition-colors"
+              >
+                <ChevronLeft className="w-4 h-4" aria-hidden="true" />
+                <span>Previous</span>
+              </button>
+              <button
+                type="button"
+                onClick={goNext}
+                aria-label="Next image"
+                className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 min-h-[44px] rounded-lg bg-[#9E3B2E] hover:bg-[#7F2E24] text-xs font-semibold text-white cursor-pointer transition-colors"
+              >
+                <span>Next</span>
+                <ChevronRight className="w-4 h-4" aria-hidden="true" />
+              </button>
+            </div>
+          )}
+
           <div className="sr-only" aria-live="polite" role="status">
             {copiedLink
               ? 'Image link copied to clipboard'

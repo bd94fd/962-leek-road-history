@@ -43,11 +43,19 @@ export default function OverviewTab({
   const overviewContainerRef = useRef<HTMLDivElement | null>(null);
   const isMountedRef = useRef(true);
   const evidenceRequestRef = useRef(0);
-  const [isFilmsAtBottom, setIsFilmsAtBottom] = useState(false);
+  const [showAllFilms, setShowAllFilms] = useState(false);
   const [evidenceLoadError, setEvidenceLoadError] = useState<{
     message: string;
     retry: () => void;
   } | null>(null);
+
+  useEffect(() => {
+    if (!focusedItemId) return;
+    const focusedVideoIndex = VIDEOS.findIndex((v) => getOverviewVideoId(v.url) === focusedItemId);
+    if (focusedVideoIndex >= 6) {
+      setShowAllFilms(true);
+    }
+  }, [focusedItemId]);
 
   useEffect(() => {
     isMountedRef.current = true;
@@ -267,8 +275,8 @@ export default function OverviewTab({
         </div>
       </section>
 
-      {/* Ground, Geology, Environment & Videos */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 print:grid-cols-1">
+      {/* Ground, Geology, Environment & Videos (stacked full-width) */}
+      <div className="space-y-6">
         <section className="bg-white rounded-xl border border-[#DFD8CC] p-6 space-y-3">
           <div className="flex items-center gap-2 text-[#2B3A4A]">
             <Pickaxe className="w-5 h-5" aria-hidden="true" />
@@ -335,72 +343,68 @@ export default function OverviewTab({
           </div>
         </section>
 
-        <section className="bg-white rounded-xl border border-[#DFD8CC] p-6 flex flex-col gap-3 print:break-inside-auto">
-          <div className="flex items-center justify-between gap-2">
+        <section className="bg-white rounded-xl border border-[#DFD8CC] p-6 flex flex-col gap-4 print:break-inside-auto">
+          <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2 text-[#9E3B2E]">
               <Film className="w-5 h-5" aria-hidden="true" />
               <h2 className="text-xl font-bold">Archival &amp; Local Films</h2>
             </div>
             <span className="text-xs font-mono-ref text-[#57524C] shrink-0">
-              {VIDEOS.length} films
+              {showAllFilms ? `${VIDEOS.length} films` : `Showing 6 of ${VIDEOS.length} films`}
             </span>
           </div>
-          <div className="relative flex-1 min-h-0">
-            <ul
-              // biome-ignore lint/a11y/noNoninteractiveTabindex: scrollable film list must be keyboard focusable
-              tabIndex={0}
-              aria-label="Archival and local films list"
-              onScroll={(event) => {
-                const el = event.currentTarget;
-                const atBottom = el.scrollTop + el.clientHeight >= el.scrollHeight - 12;
-                setIsFilmsAtBottom(atBottom);
-              }}
-              className="space-y-2.5 max-h-[380px] lg:max-h-[420px] overflow-y-auto pr-1.5 pb-6 print:static print:max-h-none print:overflow-visible print:pr-0 print:pb-0 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2B3A4A]"
-            >
-              {VIDEOS.map((v) => {
-                const recordId = getOverviewVideoId(v.url);
-                const isFocused = focusedItemId === recordId;
-                return (
-                  <li
-                    key={v.url}
-                    data-record-id={recordId}
-                    tabIndex={-1}
-                    className={`scroll-target-record print:break-inside-avoid p-3 rounded-lg border space-y-1 focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2B3A4A] ${
-                      isFocused
-                        ? 'bg-[#FFFBF4] border-[#9E3B2E] ring-2 ring-[#9E3B2E]/30'
-                        : 'bg-[#F7F4EE] border-[#DFD8CC]'
-                    }`}
+          <ul
+            aria-label="Archival and local films list"
+            className="grid grid-cols-1 md:grid-cols-2 gap-3 print:grid-cols-1 print:max-h-none print:overflow-visible"
+          >
+            {VIDEOS.map((v, idx) => {
+              const recordId = getOverviewVideoId(v.url);
+              const isFocused = focusedItemId === recordId;
+              const isCollapsedOnScreen = !showAllFilms && idx >= 6;
+              return (
+                <li
+                  key={v.url}
+                  data-record-id={recordId}
+                  tabIndex={-1}
+                  className={`${
+                    isCollapsedOnScreen ? 'hidden print:block' : ''
+                  } scroll-target-record print:break-inside-avoid p-3.5 rounded-lg border space-y-1 focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2B3A4A] ${
+                    isFocused
+                      ? 'bg-[#FFFBF4] border-[#9E3B2E] ring-2 ring-[#9E3B2E]/30'
+                      : 'bg-[#F7F4EE] border-[#DFD8CC]'
+                  }`}
+                >
+                  <a
+                    href={v.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="relative min-h-[24px] py-0.5 text-copy-value font-semibold text-[#2B3A4A] hover:text-[#9E3B2E] inline-flex items-center gap-1"
                   >
-                    <a
-                      href={v.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="relative min-h-[24px] py-0.5 text-copy-value font-semibold text-[#2B3A4A] hover:text-[#9E3B2E] inline-flex items-center gap-1"
-                    >
-                      <span>{v.title}</span>
-                      <ExternalLink className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                      <span className="sr-only"> (opens in new tab)</span>
-                    </a>
-                    <p className="text-copy-meta font-mono-ref text-[#9E3B2E]">{v.channel}</p>
-                    <p className="text-copy-secondary text-[#57524C]">{v.description}</p>
-                    <div className="pt-1">
-                      <CitationList sourceIds={v.sourceIds} compact />
-                    </div>
-                  </li>
-                );
-              })}
-            </ul>
-            {!isFilmsAtBottom && (
-              <div
-                aria-hidden="true"
-                className="print-hidden pointer-events-none absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-white via-white/85 to-transparent flex items-end justify-center pb-1"
+                    <span>{v.title}</span>
+                    <ExternalLink className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                    <span className="sr-only"> (opens in new tab)</span>
+                  </a>
+                  <p className="text-copy-meta font-mono-ref text-[#9E3B2E]">{v.channel}</p>
+                  <p className="text-copy-secondary text-[#57524C]">{v.description}</p>
+                  <div className="pt-1">
+                    <CitationList sourceIds={v.sourceIds} compact />
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
+          {VIDEOS.length > 6 && (
+            <div className="print-hidden flex justify-center pt-1">
+              <button
+                type="button"
+                aria-expanded={showAllFilms}
+                onClick={() => setShowAllFilms((prev) => !prev)}
+                className="inline-flex items-center justify-center px-4 py-2 min-h-[44px] rounded-xl bg-[#F7F4EE] text-[#2B3A4A] border border-control-border hover:bg-[#EFEAE0] text-sm font-semibold cursor-pointer transition-colors"
               >
-                <span className="text-[11px] font-mono-ref text-[#57524C] bg-white/90 px-2 py-0.5 rounded-full border border-[#DFD8CC]">
-                  Scroll for more films ↓
-                </span>
-              </div>
-            )}
-          </div>
+                {showAllFilms ? 'Show fewer films' : `Show all ${VIDEOS.length} films`}
+              </button>
+            </div>
+          )}
         </section>
       </div>
     </div>

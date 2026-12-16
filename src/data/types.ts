@@ -119,6 +119,7 @@ export interface ImageVariant {
   width: number;
   height: number;
   profile: 'photo' | 'document-lossless';
+  focalPosition?: string;
   full: string;
   thumbNative?: string;
   w480?: string;
@@ -155,5 +156,7 @@ export interface GalleryItem {
   sourceId?: SourceId;
   licenseUrl?: string;
   sourceUrl?: string;
+  focalPosition?: string;
+  disableAutoTrim?: boolean;
   variant?: ImageVariant;
 }

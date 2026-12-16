@@ -71,10 +71,46 @@ export default function PricesTab({
   const [keyword, setKeyword] = useState(initialQuery ?? '');
   const [sortKey, setSortKey] = useState<SortKey>('house');
   const [sortDir, setSortDir] = useState<SortDir>('asc');
-  const [activeChartPointId, setActiveChartPointId] = useState<string | null>(null);
+  const [hoveredChartPointId, setHoveredChartPointId] = useState<string | null>(null);
+  const [pinnedChartPointId, setPinnedChartPointId] = useState<string | null>(null);
+  const activeChartPointId = hoveredChartPointId ?? pinnedChartPointId;
+  const [chartWidth, setChartWidth] = useState<number>(640);
+  const chartContainerRef = useRef<HTMLDivElement | null>(null);
   const benchmarkRef = useRef<HTMLElement | null>(null);
   const searchInputRef = useRef<HTMLInputElement | null>(null);
   const lastQueryFocusNonceRef = useRef(0);
+
+  useEffect(() => {
+    const container = chartContainerRef.current;
+    if (!container) return;
+
+    const updateWidth = () => {
+      const measured = container.clientWidth;
+      if (measured > 0) {
+        setChartWidth(measured);
+      }
+    };
+
+    updateWidth();
+
+    let observer: ResizeObserver | null = null;
+    if (typeof ResizeObserver !== 'undefined') {
+      observer = new ResizeObserver((entries) => {
+        const entryWidth = entries[0]?.contentRect?.width;
+        if (entryWidth && entryWidth > 0) {
+          setChartWidth(entryWidth);
+        } else {
+          updateWidth();
+        }
+      });
+      observer.observe(container);
+    }
+    window.addEventListener('resize', updateWidth);
+    return () => {
+      observer?.disconnect();
+      window.removeEventListener('resize', updateWidth);
+    };
+  }, []);
 
   useEffect(() => {
     if (initialQuery !== undefined) {
@@ -266,15 +302,19 @@ export default function PricesTab({
     );
   };
 
-  // SVG coordinate helpers (viewBox 0 0 640 240)
-  const SVG_W = 640;
-  const SVG_H = 240;
-  const PAD_L = 58;
-  const PAD_R = 20;
-  const PAD_T = 18;
+  // Container-matched SVG coordinate helpers (renders at crisp 1:1 CSS pixels)
+  const SVG_W = Math.max(300, Math.round(chartWidth));
+  const isNarrowChart = SVG_W < 440;
+  const SVG_H = isNarrowChart ? 250 : 270;
+  const PAD_L = isNarrowChart ? 44 : 56;
+  const PAD_R = 16;
+  const PAD_T = 22;
   const PAD_B = 34;
   const plotW = SVG_W - PAD_L - PAD_R;
   const plotH = SVG_H - PAD_T - PAD_B;
+  const xAxisYears = isNarrowChart
+    ? [1995, 2005, 2015, 2026]
+    : [1995, 2000, 2005, 2010, 2015, 2020, 2026];
 
   const xForYear = (yr: number) =>
     PAD_L + ((yr - chartData.minYear) / (chartData.maxYear - chartData.minYear)) * plotW;
@@ -346,182 +386,250 @@ export default function PricesTab({
         </div>
 
         <div className="rounded-lg bg-[#F7F4EE] border border-[#DFD8CC] p-3">
-          <svg
-            viewBox={`0 0 ${SVG_W} ${SVG_H}`}
-            role="img"
-            aria-labelledby="prices-trend-title prices-trend-desc"
-            className="w-full h-auto max-h-[260px] overflow-visible"
-          >
-            <title id="prices-trend-title">
-              962 Leek Road and Trent Terrace Sold-Price Trend (1995–2026)
-            </title>
-            <desc id="prices-trend-desc">
-              Line and scatter plot of 962 Leek Road freehold sales from 1998 (£13,500) to 2007
-              (£65,000), neighbouring ST1 6AT terrace sales up to 2026, and reference lines at
-              £92,833 (2026 postcode average) and £90,100 (3-year terraced average).
-            </desc>
-
-            {/* Horizontal grid lines & Y axis labels */}
-            {[0, 30000, 60000, 90000, 120000].map((val) => {
-              if (val > chartData.yCeil) return null;
-              const y = yForPrice(val);
-              return (
-                <g key={val}>
-                  <line
-                    x1={PAD_L}
-                    x2={SVG_W - PAD_R}
-                    y1={y}
-                    y2={y}
-                    stroke="#DFD8CC"
-                    strokeWidth="1"
-                  />
-                  <text
-                    x={PAD_L - 8}
-                    y={y + 4}
-                    textAnchor="end"
-                    fontSize="10"
-                    fill="#57524C"
-                    fontFamily="ui-monospace, SFMono-Regular, monospace"
-                  >
-                    {val === 0 ? '£0' : `£${val / 1000}k`}
-                  </text>
-                </g>
-              );
-            })}
-
-            {/* X axis year ticks */}
-            {[1995, 2000, 2005, 2010, 2015, 2020, 2026].map((yr) => {
-              const x = xForYear(yr);
-              return (
-                <g key={yr}>
-                  <line
-                    x1={x}
-                    x2={x}
-                    y1={PAD_T + plotH}
-                    y2={PAD_T + plotH + 4}
-                    stroke="#8C8377"
-                    strokeWidth="1"
-                  />
-                  <text
-                    x={x}
-                    y={SVG_H - 10}
-                    textAnchor="middle"
-                    fontSize="10"
-                    fill="#57524C"
-                    fontFamily="ui-monospace, SFMono-Regular, monospace"
-                  >
-                    {yr}
-                  </text>
-                </g>
-              );
-            })}
-
-            {/* Reference line: 2026 Postcode Avg £92,833 */}
-            <line
-              x1={PAD_L}
-              x2={SVG_W - PAD_R}
-              y1={yForPrice(AVG_2026_POSTCODE)}
-              y2={yForPrice(AVG_2026_POSTCODE)}
-              stroke="#6F4E37"
-              strokeWidth="1.25"
-              strokeDasharray="5 4"
-            />
-            <text
-              x={SVG_W - PAD_R - 2}
-              y={yForPrice(AVG_2026_POSTCODE) - 4}
-              textAnchor="end"
-              fontSize="9.5"
-              fill="#6F4E37"
-              fontFamily="ui-monospace, SFMono-Regular, monospace"
+          <div ref={chartContainerRef} className="w-full">
+            <svg
+              viewBox={`0 0 ${SVG_W} ${SVG_H}`}
+              role="img"
+              aria-labelledby="prices-trend-title prices-trend-desc"
+              className="w-full h-auto block overflow-visible"
             >
-              2026 avg £92,833
-            </text>
+              <title id="prices-trend-title">
+                962 Leek Road and Trent Terrace Sold-Price Trend (1995–2026)
+              </title>
+              <desc id="prices-trend-desc">
+                Line and scatter plot of 962 Leek Road freehold sales from 1998 (£13,500) to 2007
+                (£65,000), neighbouring ST1 6AT terrace sales up to 2026, and reference lines at
+                £92,833 (2026 postcode average) and £90,100 (3-year terraced average).
+              </desc>
 
-            {/* Reference line: 3-yr terraced avg £90,100 */}
-            <line
-              x1={PAD_L}
-              x2={SVG_W - PAD_R}
-              y1={yForPrice(AVG_3YR_TERRACED)}
-              y2={yForPrice(AVG_3YR_TERRACED)}
-              stroke="#2B3A4A"
-              strokeWidth="1"
-              strokeDasharray="2 3"
-              opacity="0.7"
-            />
-            <text
-              x={PAD_L + 4}
-              y={yForPrice(AVG_3YR_TERRACED) + 11}
-              textAnchor="start"
-              fontSize="9.5"
-              fill="#2B3A4A"
-              fontFamily="ui-monospace, SFMono-Regular, monospace"
-            >
-              3-yr avg £90,100
-            </text>
+              {/* Horizontal grid lines & Y axis labels */}
+              {[0, 30000, 60000, 90000, 120000].map((val) => {
+                if (val > chartData.yCeil) return null;
+                const y = yForPrice(val);
+                return (
+                  <g key={val}>
+                    <line
+                      x1={PAD_L}
+                      x2={SVG_W - PAD_R}
+                      y1={y}
+                      y2={y}
+                      stroke="#DFD8CC"
+                      strokeWidth="1"
+                    />
+                    <text
+                      x={PAD_L - 8}
+                      y={y + 4}
+                      textAnchor="end"
+                      fontSize="11"
+                      fill="#57524C"
+                      fontFamily="ui-monospace, SFMono-Regular, monospace"
+                    >
+                      {val === 0 ? '£0' : `£${val / 1000}k`}
+                    </text>
+                  </g>
+                );
+              })}
 
-            {/* Terrace comparable scatter dots */}
-            {chartData.scatterPoints.map((pt) => {
-              const cx = xForYear(pt.year);
-              const cy = yForPrice(pt.price);
-              const isSelected = activeChartPointId === pt.id;
-              return (
-                // biome-ignore lint/a11y/useSemanticElements: SVG data point circle cannot use HTML button
-                <circle
-                  key={pt.id}
-                  cx={cx}
-                  cy={cy}
-                  r={isSelected ? 5.5 : 3.5}
-                  fill="#2B3A4A"
-                  fillOpacity={isSelected ? 1 : 0.65}
-                  stroke="#FFFFFF"
-                  strokeWidth="1"
-                  tabIndex={0}
-                  role="button"
-                  aria-label={`${pt.label}: ${pt.detail}`}
-                  onMouseEnter={() => setActiveChartPointId(pt.id)}
-                  onFocus={() => setActiveChartPointId(pt.id)}
-                  onMouseLeave={() => setActiveChartPointId(null)}
-                  onBlur={() => setActiveChartPointId(null)}
-                  className="cursor-pointer focus:outline-none"
-                />
-              );
-            })}
+              {/* X axis year ticks */}
+              {xAxisYears.map((yr) => {
+                const x = xForYear(yr);
+                return (
+                  <g key={yr}>
+                    <line
+                      x1={x}
+                      x2={x}
+                      y1={PAD_T + plotH}
+                      y2={PAD_T + plotH + 4}
+                      stroke="#8C8377"
+                      strokeWidth="1"
+                    />
+                    <text
+                      x={x}
+                      y={SVG_H - 10}
+                      textAnchor="middle"
+                      fontSize="11"
+                      fill="#57524C"
+                      fontFamily="ui-monospace, SFMono-Regular, monospace"
+                    >
+                      {yr}
+                    </text>
+                  </g>
+                );
+              })}
 
-            {/* No. 962 trend polyline */}
-            <polyline
-              fill="none"
-              stroke="#9E3B2E"
-              strokeWidth="2.5"
-              points={targetPolylinePoints}
-            />
+              {/* Reference line: 2026 Postcode Avg £92,833 (label positioned in open upper-left) */}
+              <line
+                x1={PAD_L}
+                x2={SVG_W - PAD_R}
+                y1={yForPrice(AVG_2026_POSTCODE)}
+                y2={yForPrice(AVG_2026_POSTCODE)}
+                stroke="#6F4E37"
+                strokeWidth="1.25"
+                strokeDasharray="5 4"
+              />
+              <rect
+                x={PAD_L + 4}
+                y={yForPrice(AVG_2026_POSTCODE) - 19}
+                width={124}
+                height={15}
+                rx={3}
+                fill="#F7F4EE"
+                fillOpacity="0.92"
+              />
+              <text
+                x={PAD_L + 7}
+                y={yForPrice(AVG_2026_POSTCODE) - 8}
+                textAnchor="start"
+                fontSize="11"
+                fill="#6F4E37"
+                fontFamily="ui-monospace, SFMono-Regular, monospace"
+              >
+                2026 avg £92,833
+              </text>
 
-            {/* No. 962 interactive markers */}
-            {chartData.targetPoints.map((pt) => {
-              const cx = xForYear(pt.year);
-              const cy = yForPrice(pt.price);
-              const isSelected = activeChartPointId === pt.id;
-              return (
-                // biome-ignore lint/a11y/useSemanticElements: SVG data point circle cannot use HTML button
-                <circle
-                  key={pt.id}
-                  cx={cx}
-                  cy={cy}
-                  r={isSelected ? 7 : 5}
-                  fill="#9E3B2E"
-                  stroke="#FFFFFF"
-                  strokeWidth="1.5"
-                  tabIndex={0}
-                  role="button"
-                  aria-label={`${pt.label}: ${pt.detail}`}
-                  onMouseEnter={() => setActiveChartPointId(pt.id)}
-                  onFocus={() => setActiveChartPointId(pt.id)}
-                  onMouseLeave={() => setActiveChartPointId(null)}
-                  onBlur={() => setActiveChartPointId(null)}
-                  className="cursor-pointer focus:outline-none"
-                />
-              );
-            })}
-          </svg>
+              {/* Reference line: 3-yr terraced avg £90,100 (label positioned below line in open left) */}
+              <line
+                x1={PAD_L}
+                x2={SVG_W - PAD_R}
+                y1={yForPrice(AVG_3YR_TERRACED)}
+                y2={yForPrice(AVG_3YR_TERRACED)}
+                stroke="#2B3A4A"
+                strokeWidth="1"
+                strokeDasharray="2 3"
+                opacity="0.7"
+              />
+              <rect
+                x={PAD_L + 4}
+                y={yForPrice(AVG_3YR_TERRACED) + 3}
+                width={120}
+                height={15}
+                rx={3}
+                fill="#F7F4EE"
+                fillOpacity="0.92"
+              />
+              <text
+                x={PAD_L + 7}
+                y={yForPrice(AVG_3YR_TERRACED) + 14}
+                textAnchor="start"
+                fontSize="11"
+                fill="#2B3A4A"
+                fontFamily="ui-monospace, SFMono-Regular, monospace"
+              >
+                3-yr avg £90,100
+              </text>
+
+              {/* Terrace comparable scatter dots with >=24px transparent tap targets */}
+              {chartData.scatterPoints.map((pt) => {
+                const cx = xForYear(pt.year);
+                const cy = yForPrice(pt.price);
+                const isSelected = activeChartPointId === pt.id;
+                return (
+                  <g key={pt.id}>
+                    {/* biome-ignore lint/a11y/useSemanticElements: SVG data point hit target cannot use HTML button */}
+                    <circle
+                      cx={cx}
+                      cy={cy}
+                      r={12}
+                      fill="transparent"
+                      tabIndex={0}
+                      role="button"
+                      aria-pressed={pinnedChartPointId === pt.id}
+                      aria-label={`${pt.label}: ${pt.detail}`}
+                      onClick={() => {
+                        setPinnedChartPointId((prev) => (prev === pt.id ? null : pt.id));
+                        setHoveredChartPointId(null);
+                      }}
+                      onKeyDown={(e) => {
+                        if (e.key === 'Enter' || e.key === ' ') {
+                          e.preventDefault();
+                          setPinnedChartPointId((prev) => (prev === pt.id ? null : pt.id));
+                          setHoveredChartPointId(null);
+                        }
+                      }}
+                      onMouseEnter={() => setHoveredChartPointId(pt.id)}
+                      onFocus={() => setHoveredChartPointId(pt.id)}
+                      onMouseLeave={() =>
+                        setHoveredChartPointId((prev) => (prev === pt.id ? null : prev))
+                      }
+                      onBlur={() =>
+                        setHoveredChartPointId((prev) => (prev === pt.id ? null : prev))
+                      }
+                      className="cursor-pointer focus:outline-none"
+                    />
+                    <circle
+                      cx={cx}
+                      cy={cy}
+                      r={isSelected ? 6 : 4}
+                      fill="#2B3A4A"
+                      fillOpacity={isSelected ? 1 : 0.7}
+                      stroke="#FFFFFF"
+                      strokeWidth="1.25"
+                      pointerEvents="none"
+                    />
+                  </g>
+                );
+              })}
+
+              {/* No. 962 trend polyline */}
+              <polyline
+                fill="none"
+                stroke="#9E3B2E"
+                strokeWidth="2.5"
+                points={targetPolylinePoints}
+              />
+
+              {/* No. 962 interactive markers with >=24px transparent tap targets */}
+              {chartData.targetPoints.map((pt) => {
+                const cx = xForYear(pt.year);
+                const cy = yForPrice(pt.price);
+                const isSelected = activeChartPointId === pt.id;
+                return (
+                  <g key={pt.id}>
+                    {/* biome-ignore lint/a11y/useSemanticElements: SVG data point hit target cannot use HTML button */}
+                    <circle
+                      cx={cx}
+                      cy={cy}
+                      r={12}
+                      fill="transparent"
+                      tabIndex={0}
+                      role="button"
+                      aria-pressed={pinnedChartPointId === pt.id}
+                      aria-label={`${pt.label}: ${pt.detail}`}
+                      onClick={() => {
+                        setPinnedChartPointId((prev) => (prev === pt.id ? null : pt.id));
+                        setHoveredChartPointId(null);
+                      }}
+                      onKeyDown={(e) => {
+                        if (e.key === 'Enter' || e.key === ' ') {
+                          e.preventDefault();
+                          setPinnedChartPointId((prev) => (prev === pt.id ? null : pt.id));
+                          setHoveredChartPointId(null);
+                        }
+                      }}
+                      onMouseEnter={() => setHoveredChartPointId(pt.id)}
+                      onFocus={() => setHoveredChartPointId(pt.id)}
+                      onMouseLeave={() =>
+                        setHoveredChartPointId((prev) => (prev === pt.id ? null : prev))
+                      }
+                      onBlur={() =>
+                        setHoveredChartPointId((prev) => (prev === pt.id ? null : prev))
+                      }
+                      className="cursor-pointer focus:outline-none"
+                    />
+                    <circle
+                      cx={cx}
+                      cy={cy}
+                      r={isSelected ? 7.5 : 5.5}
+                      fill="#9E3B2E"
+                      stroke="#FFFFFF"
+                      strokeWidth="1.5"
+                      pointerEvents="none"
+                    />
+                  </g>
+                );
+              })}
+            </svg>
+          </div>
 
           <div
             aria-live="polite"
@@ -534,7 +642,8 @@ export default function PricesTab({
               </span>
             ) : (
               <span className="text-[#57524C]">
-                Hover or Tab onto any plotted sale point to inspect its recorded price and date.
+                Tap, hover, or Tab onto any plotted sale point to inspect its recorded price and
+                date.
               </span>
             )}
           </div>
