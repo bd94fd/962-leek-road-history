@@ -13,7 +13,9 @@ import { GALLERY_ITEMS } from '../data/galleryData';
 import { GUIDED_TOURS, LOCAL_MAP_PLATES, MAP_LANDMARKS } from '../data/mapData';
 import { SOLD_PRICES_962, TERRACE_SALES } from '../data/pricesData';
 import { SOURCES } from '../data/sources';
+import { TIMELINE } from '../data/timelineData';
 import { TIMELINE_SPATIAL_LAYERS } from '../data/timelineSpatialLayers';
+import { TIMELINE_ERAS } from '../data/types';
 import { ARCHIVE_SEARCH_PROVIDERS, searchArchive } from '../utils/archiveSearch';
 import { formatGalleryCitation, formatSourceCitation } from '../utils/citationFormat';
 import {
@@ -201,13 +203,15 @@ describe('Wave 8 utilities', () => {
       geo: true,
     });
 
-    const timelineHash = buildHashState({
-      tab: 'timeline',
-      cat: 'All',
-      img: null,
-      era: 'Victorian',
-    });
-    expect(parseHashState(timelineHash).era).toBe('Victorian');
+    for (const era of TIMELINE_ERAS) {
+      const timelineHash = buildHashState({
+        tab: 'timeline',
+        cat: 'All',
+        img: null,
+        era,
+      });
+      expect(parseHashState(timelineHash).era).toBe(era);
+    }
   });
 
   it('exposes modular ARCHIVE_SEARCH_PROVIDERS indexing Guided Tours and gallery licences', () => {
@@ -215,9 +219,26 @@ describe('Wave 8 utilities', () => {
     expect(GUIDED_TOURS).toHaveLength(2);
     expect(MAP_LANDMARKS).toHaveLength(50);
     expect(Object.keys(LOCAL_MAP_PLATES)).toEqual(
-      expect.arrayContaining(['osm', 'esri-aerial', 'nls-6inch', 'nls-1inch'])
+      expect.arrayContaining([
+        'osm',
+        'esri-aerial',
+        'nls-6inch',
+        'nls-1inch',
+        'bucknall-hospital-1902',
+      ])
     );
+    expect(LOCAL_MAP_PLATES['nls-6inch'].sheets).toHaveLength(4);
     expect(TIMELINE_SPATIAL_LAYERS.Victorian.landmarks.length).toBeGreaterThan(0);
+
+    // Every TimelineEvent.landmarkId resolves to a real MAP_LANDMARKS entry
+    const landmarkIdSet = new Set(MAP_LANDMARKS.map((l) => l.id));
+    for (const ev of TIMELINE) {
+      if (ev.landmarkId) {
+        expect(landmarkIdSet.has(ev.landmarkId)).toBe(true);
+      }
+    }
+    const hospitalEvent = TIMELINE.find((ev) => ev.id === '1911-bucknall-hospital-corridor');
+    expect(hospitalEvent?.landmarkId).toBe('bucknall-hospital');
 
     const tourGroups = searchArchive('Loop Line');
     const tourSection = tourGroups.find((g) => g.section === 'Guided Tours');
@@ -281,13 +302,42 @@ describe('Wave 8 UI components', () => {
     expect(await screen.findByText(/Then & Now Location Comparisons/i)).toBeTruthy();
   });
 
-  it('synchronizes the TimelineTab Era Map Panel when era filters change', async () => {
+  it('synchronizes the TimelineTab Era Map Panel, scopes pins to the active plate, and collapses large EvidencePills lists', async () => {
     const user = userEvent.setup();
-    render(<TimelineTab onSelectImage={vi.fn()} onJumpToMap={vi.fn()} />);
+    const onSelectImage = vi.fn();
+    render(<TimelineTab onSelectImage={onSelectImage} onJumpToMap={vi.fn()} />);
 
     expect(screen.getByText(TIMELINE_SPATIAL_LAYERS.All.heading)).toBeTruthy();
     await user.click(screen.getByRole('button', { name: /Victorian \(/i }));
     expect(screen.getByText(TIMELINE_SPATIAL_LAYERS.Victorian.heading)).toBeTruthy();
+
+    // Primary Victorian plate renders landmark pins; switching to an alternate OS sheet hides pins & shows note
+    const eraPanel = screen.getByRole('complementary', { name: 'Synchronized Era Map Panel' });
+    for (const pin of TIMELINE_SPATIAL_LAYERS.Victorian.landmarks) {
+      expect(within(eraPanel).getByRole('button', { name: pin.label })).toBeTruthy();
+    }
+
+    const altPlateBtn = within(eraPanel).getByRole('button', { name: /012-SE/i });
+    await user.click(altPlateBtn);
+    for (const pin of TIMELINE_SPATIAL_LAYERS.Victorian.landmarks) {
+      expect(within(eraPanel).queryByRole('button', { name: pin.label })).toBeNull();
+    }
+    expect(
+      within(eraPanel).getByText(
+        /Corridor pin overlays are calibrated to the primary era map plate/i
+      )
+    ).toBeTruthy();
+
+    // Return to All eras and verify EvidencePills collapses large multi-plate events (e.g. 34 Bentley plates)
+    await user.click(screen.getByRole('button', { name: /All \(/i }));
+    const expandBentleyBtn = screen.getByRole('button', { name: /Show all 34 plates \(\+28\)/i });
+    expect(expandBentleyBtn.getAttribute('aria-expanded')).toBe('false');
+    await user.click(expandBentleyBtn);
+    expect(screen.getByRole('button', { name: /Show fewer plates/i })).toBeTruthy();
+
+    // Caldon Canal 20-plate event also collapses to 6 pills with +14 hidden
+    const expandCaldonBtn = screen.getByRole('button', { name: /Show all 20 plates \(\+14\)/i });
+    expect(expandCaldonBtn.getAttribute('aria-expanded')).toBe('false');
   });
 
   it('renders PricesTab SVG chart, sortable £/m² column, house jump links, and export buttons', async () => {

@@ -1,4 +1,4 @@
-import { ChevronDown, Footprints, Layers, MapPin } from 'lucide-react';
+import { ChevronDown, ChevronUp, Footprints, Layers, MapPin } from 'lucide-react';
 import { useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { resolveEvidenceItems, TIMELINE_EVIDENCE } from '../data/evidenceLinks';
 import { GALLERY_BY_FILE } from '../data/galleryData';
@@ -6,7 +6,7 @@ import { MAP_LANDMARKS, type MapLandmark } from '../data/mapData';
 import { SOURCES } from '../data/sources';
 import { TIMELINE } from '../data/timelineData';
 import { TIMELINE_SPATIAL_LAYERS, type TimelineEraFilter } from '../data/timelineSpatialLayers';
-import type { GalleryItem, TimelineEvent } from '../data/types';
+import { type GalleryItem, TIMELINE_ERAS, type TimelineEvent } from '../data/types';
 import { useRecordFocusHandoff } from '../hooks/useRecordFocusHandoff';
 import { matchesTimelineQuery, normalizeQuery } from '../utils/archiveSearch';
 import { getTimelineRecordId } from '../utils/recordIds';
@@ -18,63 +18,7 @@ import { HorizontalScrollStrip } from './HorizontalScrollStrip';
 import { ResponsivePicture } from './ResponsivePicture';
 import { SearchInput } from './SearchInput';
 
-const ERAS: TimelineEraFilter[] = [
-  'All',
-  'Medieval',
-  'Georgian',
-  'Victorian',
-  'Edwardian & WWI',
-  'Interwar & WWII',
-  'Post-War',
-  'Modern',
-];
-
-const TIMELINE_LANDMARK_IDS: Record<string, string> = {
-  '1066-domesday-bucknall': 'st-mary-the-virgin-church-bucknall',
-  '1223-hulton-abbey': 'hulton-abbey-scheduled-monument',
-  '1327-early-village-tax-rolls': 'st-mary-the-virgin-church-bucknall',
-  '1556-bucknall-water-mills': 'bucknall-flint-mill',
-  '1570-trent-hay-farm': 'trent-valley-abbey-hulton-1964',
-  '1719-bucknall-school': 'st-mary-the-virgin-church-bucknall',
-  '1771-turnpike-acts': 'a5009-a52-bucknall-junction',
-  '1777-caldon-canal-corridor': 'caldon-canal-cromer-road-bridge',
-  '1797-abbey-mill-trent-hay-deed': 'hulton-abbey-scheduled-monument',
-  '1798-bucknall-land-tax': 'st-mary-the-virgin-church-bucknall',
-  '1813-turnpike-trust-bridge-directories': 'river-trent-bridge-railway',
-  '1840-leek-road-turnpike-act': '962-leek-road',
-  '1845-tithe-apportionment-finney': 'finney-gardens',
-  '1851-ubberley-lilly-dale-colliery-explosions': 'hanley-bucknall-colliery',
-  '1859-biddulph-valley-railway': 'bucknall-northwood-station',
-  '1864-finney-gardens': 'finney-gardens',
-  '1869-hanley-bucknall-colliery-goodwin': 'hanley-bucknall-colliery',
-  '1881-bucknall-railway-bill': 'bucknall-northwood-station',
-  '1884-elijah-brookes-29-abbey-road': '962-leek-road',
-  '1895-wellington-ward-hanley': '962-leek-road',
-  '1900-potteries-tramway-railway-no4': 'a5009-a52-bucknall-junction',
-  '1900-trent-terrace-construction': '962-leek-road',
-  '1910-lloyd-george-valuation': '962-leek-road',
-  '1911-bucknall-hospital-corridor': 'st-mary-the-virgin-church-bucknall',
-  '1913-all-saints-chapelry': 'leek-road-corridor-south-2014',
-  '1913-hanley-attestation-wwi-fallen': '962-leek-road',
-  '1917-wwi-gas-cylinder-depot': 'bucknall-saw-mills-gas-depot',
-  '1917-abbey-road-deeds-liquidation': 'bucknall-saw-mills-gas-depot',
-  '1922-bucknall-incorporation-lockett': 'st-mary-the-virgin-church-bucknall',
-  '1923-george-henry-dutton-81': '962-leek-road',
-  '1930-council-repairs-tender': '962-leek-road',
-  '1933-sutton-dwellings-abbey-hulton': 'leek-road-a5009-abbey-hulton',
-  '1935-interwar-housing-mains': '962-leek-road',
-  '1937-lord-mayor-timmis': '962-leek-road',
-  '1941-cassel-hospital-ash-hall': 'st-mary-the-virgin-church-bucknall',
-  '1942-wwii-bomb-damage': 'heath-house-1942-bomb',
-  '1946-timmis-obe': '962-leek-road',
-  '1948-a52-bridge-sawmills-sidings': 'bucknall-saw-mills-gas-depot',
-  '1953-renumbering-leek-road': '962-leek-road',
-  '1956-bucknall-park-bentley-survey': 'bucknall-northwood-station',
-  '1972-river-trent-realignment-traffic-order': 'river-trent-bridge-railway',
-  '1991-river-trent-footpath-diversion': 'river-trent-northwood-abbey-hulton',
-  '1998-land-registry-terrace-activity': '962-leek-road',
-  '2011-aqma-stoke-leek-rail-debate': 'disused-railway-trackbed-south',
-};
+const ERAS: readonly TimelineEraFilter[] = ['All', ...TIMELINE_ERAS];
 
 const LANDMARKS_BY_ID = new Map<string, MapLandmark>(
   MAP_LANDMARKS.map((landmark) => [landmark.id, landmark])
@@ -124,6 +68,7 @@ export default function TimelineTab({
   const [keyword, setKeyword] = useState(initialQuery ?? '');
   const [activeEventId, setActiveEventId] = useState<string | null>(null);
   const [overrideMapFile, setOverrideMapFile] = useState<string | null>(null);
+  const [mobileEraMapOpen, setMobileEraMapOpen] = useState(true);
   const listRef = useRef<HTMLDivElement | null>(null);
   const searchInputRef = useRef<HTMLInputElement | null>(null);
   const lastQueryFocusNonceRef = useRef(0);
@@ -225,7 +170,13 @@ export default function TimelineTab({
     () => resolveEvidenceItems(spatialLayer.eraPlateFiles),
     [spatialLayer.eraPlateFiles]
   );
-  const highlightedLandmarkId = activeEvent ? TIMELINE_LANDMARK_IDS[activeEvent.id] : undefined;
+  const highlightedLandmarkId = activeEvent?.landmarkId;
+  const activePlatePins =
+    activeMapFile === spatialLayer.mapFile
+      ? spatialLayer.landmarks
+      : (spatialLayer.pinsByMapFile?.[activeMapFile] ?? []);
+  const isAlternatePlateWithoutPins =
+    activeMapFile !== spatialLayer.mapFile && activePlatePins.length === 0;
 
   const hasFilters = selectedEra !== 'All' || keyword.trim().length > 0;
 
@@ -342,10 +293,10 @@ export default function TimelineTab({
         />
       ) : (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-          {/* Chronological Feed (7 cols on desktop) */}
+          {/* Chronological Feed (7 cols on desktop, appears below mobile Era Map Panel on < lg) */}
           <div
             ref={listRef}
-            className="lg:col-span-7 relative border-l-2 border-[#DFD8CC] ml-2 sm:ml-3 space-y-5 pl-4 sm:pl-6"
+            className="order-2 lg:order-1 lg:col-span-7 relative border-l-2 border-[#DFD8CC] ml-2 sm:ml-3 space-y-5 pl-4 sm:pl-6"
           >
             {filteredEvents.map((ev) => {
               const recordId = getTimelineRecordId(ev.id);
@@ -354,7 +305,7 @@ export default function TimelineTab({
               const evidenceFiles = TIMELINE_EVIDENCE[ev.id] ?? [];
               const evidenceItems = resolveEvidenceItems(evidenceFiles);
               const leadPhoto = evidenceItems[0] ?? null;
-              const landmarkId = TIMELINE_LANDMARK_IDS[ev.id];
+              const landmarkId = ev.landmarkId;
               const landmark = landmarkId ? (LANDMARKS_BY_ID.get(landmarkId) ?? null) : null;
               const walk = landmark ? getWalkingDistanceFromHome(landmark.lat, landmark.lon) : null;
 
@@ -442,7 +393,11 @@ export default function TimelineTab({
                       </div>
 
                       {evidenceItems.length > 0 && (
-                        <EvidencePills items={evidenceItems} onSelectImage={onSelectImage} />
+                        <EvidencePills
+                          items={evidenceItems}
+                          onSelectImage={onSelectImage}
+                          maxVisible={6}
+                        />
                       )}
 
                       <details
@@ -464,13 +419,13 @@ export default function TimelineTab({
             })}
           </div>
 
-          {/* Synchronized Sticky Era Map Panel (5 cols on desktop) */}
+          {/* Synchronized Sticky Era Map Panel (surfaced above timeline cards on mobile, sticky 5-col rail on desktop) */}
           <aside
             aria-label="Synchronized Era Map Panel"
-            className="print-hidden lg:col-span-5 lg:sticky lg:top-20 rounded-xl bg-[#F7F4EE] border border-[#DFD8CC] p-4 space-y-3.5"
+            className="print-hidden order-1 lg:order-2 lg:col-span-5 lg:sticky lg:top-20 rounded-xl bg-[#F7F4EE] border border-[#DFD8CC] p-4 space-y-3.5"
           >
-            <div className="flex items-start justify-between gap-2">
-              <div>
+            <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2">
+              <div className="min-w-0">
                 <span className="inline-flex items-center gap-1 text-[11px] font-mono-ref uppercase tracking-wider text-[#9E3B2E]">
                   <Layers className="w-3.5 h-3.5" aria-hidden="true" />
                   <span>Era Spatial Context · {spatialLayer.era}</span>
@@ -479,147 +434,193 @@ export default function TimelineTab({
                   {spatialLayer.heading}
                 </h3>
               </div>
-              {onJumpToMap && (
+              <div className="flex items-center gap-1.5 shrink-0">
                 <button
                   type="button"
-                  onClick={() =>
-                    onJumpToMap(
-                      highlightedLandmarkId ??
-                        spatialLayer.landmarks[0]?.landmarkId ??
-                        '962-leek-road'
-                    )
-                  }
-                  className="shrink-0 inline-flex items-center gap-1 px-2.5 py-1.5 min-h-[32px] rounded-lg bg-[#1F4E5F] text-white text-xs font-semibold hover:bg-[#163B49] cursor-pointer"
+                  aria-expanded={mobileEraMapOpen}
+                  aria-controls="timeline-era-map-body"
+                  onClick={() => setMobileEraMapOpen((prev) => !prev)}
+                  className="lg:hidden inline-flex items-center gap-1 px-2.5 py-1.5 min-h-[36px] rounded-lg bg-white border border-[#8C8377] text-[#1E1C1A] text-xs font-semibold hover:bg-[#EFEAE0] cursor-pointer"
                 >
-                  <MapPin className="w-3.5 h-3.5" aria-hidden="true" />
-                  <span>Full Map</span>
+                  <span>{mobileEraMapOpen ? 'Hide map' : 'Show map'}</span>
+                  {mobileEraMapOpen ? (
+                    <ChevronUp className="w-3.5 h-3.5" aria-hidden="true" />
+                  ) : (
+                    <ChevronDown className="w-3.5 h-3.5" aria-hidden="true" />
+                  )}
                 </button>
-              )}
+                {onJumpToMap && (
+                  <button
+                    type="button"
+                    onClick={() =>
+                      onJumpToMap(
+                        highlightedLandmarkId ??
+                          spatialLayer.landmarks[0]?.landmarkId ??
+                          '962-leek-road'
+                      )
+                    }
+                    className="shrink-0 inline-flex items-center gap-1 px-2.5 py-1.5 min-h-[36px] lg:min-h-[32px] rounded-lg bg-[#1F4E5F] text-white text-xs font-semibold hover:bg-[#163B49] cursor-pointer"
+                  >
+                    <MapPin className="w-3.5 h-3.5" aria-hidden="true" />
+                    <span>Full Map</span>
+                  </button>
+                )}
+              </div>
             </div>
 
-            {/* Map Plate + Interactive SVG Landmark Pins */}
-            {activeMapItem && (
-              <div className="relative aspect-[4/3] w-full rounded-lg overflow-hidden bg-[#EFEAE0] border border-[#DFD8CC]">
-                <ResponsivePicture
-                  file={activeMapItem.file}
-                  alt={activeMapItem.alt}
-                  variant={activeMapItem.variant}
-                  mode="display"
-                  sizes="(min-width: 1024px) 420px, 92vw"
-                  pictureClassName="w-full h-full block"
-                  className="w-full h-full object-cover"
-                />
-                <svg
-                  viewBox="0 0 100 100"
-                  preserveAspectRatio="none"
-                  className="absolute inset-0 w-full h-full pointer-events-none"
-                  aria-hidden="true"
-                >
-                  {spatialLayer.landmarks.map((pin) => {
+            <div
+              id="timeline-era-map-body"
+              className={`${mobileEraMapOpen ? 'block' : 'hidden lg:block'} space-y-3.5`}
+            >
+              {/* Map Plate + Interactive SVG Landmark Pins (scoped to active plate) */}
+              {activeMapItem && (
+                <div className="relative aspect-[4/3] w-full rounded-lg overflow-hidden bg-[#EFEAE0] border border-[#DFD8CC]">
+                  <ResponsivePicture
+                    file={activeMapItem.file}
+                    alt={activeMapItem.alt}
+                    variant={activeMapItem.variant}
+                    mode="display"
+                    sizes="(min-width: 1024px) 420px, 92vw"
+                    pictureClassName="w-full h-full block"
+                    className="w-full h-full object-cover"
+                  />
+                  {activePlatePins.length > 0 && (
+                    <svg
+                      viewBox="0 0 100 100"
+                      preserveAspectRatio="none"
+                      className="absolute inset-0 w-full h-full pointer-events-none"
+                      aria-hidden="true"
+                    >
+                      {activePlatePins.map((pin) => {
+                        const isActivePin = pin.landmarkId === highlightedLandmarkId;
+                        return (
+                          <g key={pin.landmarkId}>
+                            <circle
+                              cx={pin.xPercent}
+                              cy={pin.yPercent}
+                              r={isActivePin ? 4.2 : 2.8}
+                              fill={isActivePin ? '#9E3B2E' : '#1F4E5F'}
+                              stroke="#FFFFFF"
+                              strokeWidth="1.1"
+                            />
+                          </g>
+                        );
+                      })}
+                    </svg>
+                  )}
+
+                  {/* Accessible HTML Pin Buttons overlaid on coordinates (>=44x44px hit area on mobile) */}
+                  {activePlatePins.map((pin) => {
                     const isActivePin = pin.landmarkId === highlightedLandmarkId;
                     return (
-                      <g key={pin.landmarkId}>
-                        <circle
-                          cx={pin.xPercent}
-                          cy={pin.yPercent}
-                          r={isActivePin ? 4.2 : 2.8}
-                          fill={isActivePin ? '#9E3B2E' : '#1F4E5F'}
-                          stroke="#FFFFFF"
-                          strokeWidth="1.1"
-                        />
-                      </g>
+                      <button
+                        key={pin.landmarkId}
+                        type="button"
+                        onClick={() => onJumpToMap?.(pin.landmarkId)}
+                        style={{ left: `${pin.xPercent}%`, top: `${pin.yPercent}%` }}
+                        className="absolute -translate-x-1/2 -translate-y-full -mt-1 min-w-[44px] min-h-[44px] lg:min-w-0 lg:min-h-0 flex items-end justify-center pb-1.5 lg:pb-0.5 cursor-pointer group focus-visible:outline-none"
+                      >
+                        <span
+                          className={`px-1.5 py-0.5 rounded text-[10px] font-mono-ref font-semibold shadow whitespace-nowrap transition-transform group-hover:scale-105 group-focus-visible:ring-2 group-focus-visible:ring-[#2B3A4A] ${
+                            isActivePin
+                              ? 'bg-[#9E3B2E] text-white ring-2 ring-white'
+                              : 'bg-[#1E1C1A]/85 text-white group-hover:bg-[#9E3B2E]'
+                          }`}
+                        >
+                          {pin.label}
+                        </span>
+                      </button>
                     );
                   })}
-                </svg>
 
-                {/* Accessible HTML Pin Buttons overlaid on coordinates */}
-                {spatialLayer.landmarks.map((pin) => {
-                  const isActivePin = pin.landmarkId === highlightedLandmarkId;
-                  return (
-                    <button
-                      key={pin.landmarkId}
-                      type="button"
-                      onClick={() => onJumpToMap?.(pin.landmarkId)}
-                      style={{ left: `${pin.xPercent}%`, top: `${pin.yPercent}%` }}
-                      className={`absolute -translate-x-1/2 -translate-y-full -mt-1.5 px-1.5 py-0.5 rounded text-[10px] font-mono-ref font-semibold shadow cursor-pointer transition-transform hover:scale-105 ${
-                        isActivePin
-                          ? 'bg-[#9E3B2E] text-white ring-2 ring-white'
-                          : 'bg-[#1E1C1A]/85 text-white hover:bg-[#9E3B2E]'
-                      }`}
-                    >
-                      {pin.label}
-                    </button>
-                  );
-                })}
-
-                <button
-                  type="button"
-                  onClick={() => onSelectImage?.(activeMapItem, [activeMapItem, ...eraStripItems])}
-                  className="absolute bottom-2 right-2 px-2 py-1 rounded bg-[#1E1C1A]/80 text-white text-[11px] font-mono-ref hover:bg-[#9E3B2E] cursor-pointer"
-                >
-                  Inspect map plate
-                </button>
-              </div>
-            )}
-
-            {/* Map Layer Switcher */}
-            {spatialLayer.alternateMapFiles.length > 0 && (
-              <div className="flex flex-wrap items-center gap-1.5">
-                <span className="text-[11px] font-mono-ref text-[#57524C]">Map layer:</span>
-                {[spatialLayer.mapFile, ...spatialLayer.alternateMapFiles].map((file) => {
-                  const item = GALLERY_BY_FILE.get(file);
-                  const active = activeMapFile === file;
-                  return (
-                    <button
-                      key={file}
-                      type="button"
-                      aria-pressed={active}
-                      onClick={() => setOverrideMapFile(file)}
-                      className={`px-2 py-0.5 min-h-[26px] rounded text-[11px] font-mono-ref border cursor-pointer transition-colors ${
-                        active
-                          ? 'bg-[#2B3A4A] text-white border-[#2B3A4A]'
-                          : 'bg-white text-[#2B3A4A] border-[#8C8377] hover:bg-[#EFEAE0]'
-                      }`}
-                    >
-                      {item ? item.date : file}
-                    </button>
-                  );
-                })}
-              </div>
-            )}
-
-            <p className="text-xs text-[#47423C] leading-relaxed">{spatialLayer.summary}</p>
-
-            {/* Era Plate Strip */}
-            {eraStripItems.length > 0 && (
-              <div className="space-y-1.5 pt-2 border-t border-[#DFD8CC]">
-                <span className="block text-[11px] font-mono-ref uppercase tracking-wider text-[#57524C]">
-                  Key Era Plates ({eraStripItems.length})
-                </span>
-                <div className="grid grid-cols-4 gap-1.5">
-                  {eraStripItems.map((item) => (
-                    <button
-                      key={item.file}
-                      type="button"
-                      onClick={() => onSelectImage?.(item, eraStripItems)}
-                      aria-label={`Inspect era plate: ${item.caption}`}
-                      className="aspect-[4/3] rounded overflow-hidden border border-[#DFD8CC] bg-[#EFEAE0] hover:border-[#9E3B2E] cursor-pointer"
-                    >
-                      <ResponsivePicture
-                        file={item.file}
-                        alt={item.alt}
-                        variant={item.variant}
-                        mode="thumbnail"
-                        sizes="96px"
-                        loading="lazy"
-                        pictureClassName="w-full h-full block"
-                        className="w-full h-full object-cover"
-                      />
-                    </button>
-                  ))}
+                  <button
+                    type="button"
+                    onClick={() =>
+                      onSelectImage?.(activeMapItem, [activeMapItem, ...eraStripItems])
+                    }
+                    className="absolute bottom-2 right-2 px-2.5 py-1.5 min-h-[32px] rounded bg-[#1E1C1A]/85 text-white text-[11px] font-mono-ref hover:bg-[#9E3B2E] cursor-pointer"
+                  >
+                    Inspect map plate
+                  </button>
                 </div>
-              </div>
-            )}
+              )}
+
+              {isAlternatePlateWithoutPins && (
+                <p className="text-xs text-[#57524C] bg-white/80 border border-[#DFD8CC] rounded-lg px-2.5 py-1.5 leading-snug">
+                  Corridor pin overlays are calibrated to the primary era map plate — use{' '}
+                  <strong>Full Map</strong> or <strong>Inspect map plate</strong> to explore this
+                  alternate plate.
+                </p>
+              )}
+
+              {/* Map Layer Switcher */}
+              {spatialLayer.alternateMapFiles.length > 0 && (
+                <div className="flex flex-wrap items-center gap-1.5">
+                  <span className="text-[11px] font-mono-ref text-[#57524C]">Map layer:</span>
+                  {[spatialLayer.mapFile, ...spatialLayer.alternateMapFiles].map((file) => {
+                    const item = GALLERY_BY_FILE.get(file);
+                    const active = activeMapFile === file;
+                    const sheetMatch = file.match(/staffs_(\d{3}_[ns][ew])/i);
+                    const epwMatch = file.match(/(epw\d+)/i);
+                    const baseLabel = item ? item.date : file;
+                    const buttonLabel = sheetMatch
+                      ? `${baseLabel} (${sheetMatch[1].replace('_', '-').toUpperCase()})`
+                      : epwMatch
+                        ? `${baseLabel} (${epwMatch[1].toUpperCase()})`
+                        : baseLabel;
+                    return (
+                      <button
+                        key={file}
+                        type="button"
+                        aria-pressed={active}
+                        title={item?.caption ?? file}
+                        onClick={() => setOverrideMapFile(file)}
+                        className={`px-2 py-0.5 min-h-[28px] rounded text-[11px] font-mono-ref border cursor-pointer transition-colors ${
+                          active
+                            ? 'bg-[#2B3A4A] text-white border-[#2B3A4A]'
+                            : 'bg-white text-[#2B3A4A] border-[#8C8377] hover:bg-[#EFEAE0]'
+                        }`}
+                      >
+                        {buttonLabel}
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
+
+              <p className="text-sm text-[#47423C] leading-relaxed">{spatialLayer.summary}</p>
+
+              {/* Era Plate Strip */}
+              {eraStripItems.length > 0 && (
+                <div className="space-y-1.5 pt-2 border-t border-[#DFD8CC]">
+                  <span className="block text-[11px] font-mono-ref uppercase tracking-wider text-[#57524C]">
+                    Key Era Plates ({eraStripItems.length})
+                  </span>
+                  <div className="grid grid-cols-4 gap-1.5">
+                    {eraStripItems.map((item) => (
+                      <button
+                        key={item.file}
+                        type="button"
+                        onClick={() => onSelectImage?.(item, eraStripItems)}
+                        aria-label={`Inspect era plate: ${item.caption}`}
+                        className="aspect-[4/3] rounded overflow-hidden border border-[#DFD8CC] bg-[#EFEAE0] hover:border-[#9E3B2E] cursor-pointer"
+                      >
+                        <ResponsivePicture
+                          file={item.file}
+                          alt={item.alt}
+                          variant={item.variant}
+                          mode="thumbnail"
+                          sizes="96px"
+                          loading="lazy"
+                          pictureClassName="w-full h-full block"
+                          className="w-full h-full object-cover"
+                        />
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </div>
           </aside>
         </div>
       )}

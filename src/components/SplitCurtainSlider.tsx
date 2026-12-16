@@ -42,22 +42,28 @@ export function SplitCurtainSlider({
   onCommitRef.current = onCommit;
   onPreviewRef.current = onPreview;
 
-  const applyDomPercent = useCallback((pct: number) => {
-    if (overlayRef.current) {
-      overlayRef.current.dataset.splitPercent = String(pct);
-    }
-    if (lineRef.current) {
-      lineRef.current.style.left = `${pct}%`;
-    }
-    if (handleRef.current) {
-      handleRef.current.style.left = `clamp(28px, ${pct}%, calc(100% - 28px))`;
-      handleRef.current.setAttribute('aria-valuenow', String(pct));
-      handleRef.current.setAttribute('aria-valuetext', `${pct}% 1900 OS map, ${100 - pct}% today`);
-    }
-    onPreviewRef.current?.(pct);
-  }, []);
+  const applyDomPercent = useCallback(
+    (pct: number) => {
+      if (overlayRef.current) {
+        overlayRef.current.dataset.splitPercent = String(pct);
+      }
+      if (lineRef.current) {
+        lineRef.current.style.left = `${pct}%`;
+      }
+      if (handleRef.current) {
+        handleRef.current.style.left = `clamp(28px, ${pct}%, calc(100% - 28px))`;
+        handleRef.current.setAttribute('aria-valuenow', String(pct));
+        handleRef.current.setAttribute(
+          'aria-valuetext',
+          `${pct}% ${leftLabel}, ${100 - pct}% ${rightLabel}`
+        );
+      }
+      onPreviewRef.current?.(pct);
+    },
+    [leftLabel, rightLabel]
+  );
 
-  // Keep refs synced when value changes externally (e.g. keyboard or reset)
+  // Keep refs synced when value or labels change externally (e.g. keyboard, layer switch, or reset)
   useEffect(() => {
     if (!isDraggingRef.current) {
       pendingPercentRef.current = value;
@@ -201,11 +207,11 @@ export function SplitCurtainSlider({
         ref={handleRef}
         role="slider"
         tabIndex={0}
-        aria-label="Compare 1900 map and today"
+        aria-label={`Compare ${leftLabel} and ${rightLabel}`}
         aria-valuemin={0}
         aria-valuemax={100}
         aria-valuenow={value}
-        aria-valuetext={`${value}% 1900 OS map, ${100 - value}% today`}
+        aria-valuetext={`${value}% ${leftLabel}, ${100 - value}% ${rightLabel}`}
         onPointerDown={handlePointerDown}
         onPointerMove={handlePointerMove}
         onPointerUp={finishDrag}

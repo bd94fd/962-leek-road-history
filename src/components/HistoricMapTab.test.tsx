@@ -11,6 +11,7 @@ import {
   buildPanoramaxUrl,
   CORRIDOR_CENTER,
   GEOLOGY_WMS_OVERLAYS,
+  HISTORIC_AERIAL_VIEWS,
   HISTORIC_OVERLAYS,
   MAP_LANDMARKS,
   STATUTORY_HERITAGE_RECORDS,
@@ -19,6 +20,7 @@ import { SOURCES } from '../data/sources';
 
 const {
   tileLayerInstances,
+  imageOverlayInstances,
   wmsLayerInstances,
   markerInstances,
   polylineInstances,
@@ -37,6 +39,13 @@ const {
     opacity: number;
     container: HTMLDivElement;
     handlers: Record<string, (() => void)[]>;
+  }>,
+  imageOverlayInstances: [] as Array<{
+    url: string;
+    bounds: [[number, number], [number, number]];
+    options: Record<string, unknown>;
+    opacity: number;
+    element: HTMLImageElement;
   }>,
   wmsLayerInstances: [] as Array<{
     url: string;
@@ -68,11 +77,28 @@ const {
 }));
 
 vi.mock('leaflet', () => {
-  const createLayerGroup = () => ({
-    addTo: vi.fn().mockReturnThis(),
-    clearLayers: markersClearLayersMock,
-    removeLayer: vi.fn(),
-  });
+  const createLayerGroup = (initialLayers: unknown[] = []) => {
+    const layers = [...initialLayers];
+    return {
+      addTo: vi.fn().mockReturnThis(),
+      addLayer: vi.fn((l: unknown) => {
+        layers.push(l);
+      }),
+      eachLayer: vi.fn((cb: (l: unknown) => void) => {
+        for (const l of layers) {
+          cb(l);
+        }
+      }),
+      clearLayers: vi.fn(() => {
+        layers.length = 0;
+        markersClearLayersMock();
+      }),
+      removeLayer: vi.fn((l: unknown) => {
+        const idx = layers.indexOf(l);
+        if (idx >= 0) layers.splice(idx, 1);
+      }),
+    };
+  };
 
   const mapMock = {
     setView: setViewMock,
@@ -176,6 +202,35 @@ vi.mock('leaflet', () => {
     };
   });
 
+  const imageOverlay = vi.fn(
+    (
+      url: string,
+      bounds: [[number, number], [number, number]],
+      options: Record<string, unknown> = {}
+    ) => {
+      const element = document.createElement('img');
+      const record = {
+        url,
+        bounds,
+        options,
+        opacity: typeof options.opacity === 'number' ? options.opacity : 1,
+        element,
+      };
+      imageOverlayInstances.push(record);
+      return {
+        addTo: vi.fn().mockReturnThis(),
+        bringToBack: vi.fn().mockReturnThis(),
+        getElement: vi.fn(() => element),
+        getBounds: vi.fn(() => ({
+          getNorthWest: () => ({ lat: bounds[1][0], lng: bounds[0][1] }),
+        })),
+        setOpacity: vi.fn((val: number) => {
+          record.opacity = val;
+        }),
+      };
+    }
+  );
+
   const divIcon = vi.fn((opts: Record<string, unknown>) => opts);
 
   return {
@@ -183,6 +238,7 @@ vi.mock('leaflet', () => {
       map: vi.fn(() => mapMock),
       layerGroup: vi.fn(createLayerGroup),
       tileLayer,
+      imageOverlay,
       marker,
       polyline,
       divIcon,
@@ -228,8 +284,8 @@ describe('mapData integrity', () => {
       ...BASE_LAYERS.map((b) =>
         b.url.replace('{z}', '15').replace('{x}', '16188').replace('{y}', '10670')
       ),
-      ...HISTORIC_OVERLAYS.map((h) =>
-        h.url.replace('{z}', '15').replace('{x}', '16188').replace('{y}', '10670')
+      ...HISTORIC_OVERLAYS.flatMap((h) =>
+        h.url ? [h.url.replace('{z}', '15').replace('{x}', '16188').replace('{y}', '10670')] : []
       ),
       ...GEOLOGY_WMS_OVERLAYS.map((g) => g.wmsUrl),
     ];
@@ -282,6 +338,7 @@ describe('mapData integrity', () => {
 describe('HistoricMapTab component', () => {
   beforeEach(() => {
     tileLayerInstances.length = 0;
+    imageOverlayInstances.length = 0;
     wmsLayerInstances.length = 0;
     for (const m of markerInstances) {
       m.element.remove();
@@ -330,6 +387,9 @@ describe('HistoricMapTab component', () => {
     expect(heroPlateBtn.hasAttribute('aria-label')).toBe(false);
     expect(heroPlateBtn.querySelector('img')?.getAttribute('alt')).toBe('');
 
+    // Open floating Layers & Filters popover for base layer, opacity presets, historic edition, geology WMS, and pin filters
+    await user.click(screen.getByRole('button', { name: /Layers & Filters/i }));
+
     // Base layer toggle switches from OSM to Esri World Imagery
     const aerialBtn = screen.getByRole('button', { name: 'Aerial Satellite' });
     await user.click(aerialBtn);
@@ -350,7 +410,7 @@ describe('HistoricMapTab component', () => {
     expect(slider.value).toBe('50');
 
     // Switch historic OS edition (retired nls-25inch / nls.tileserver.com is removed)
-    expect(HISTORIC_OVERLAYS.every((o) => !o.url.includes('nls.tileserver.com'))).toBe(true);
+    expect(HISTORIC_OVERLAYS.every((o) => !o.url?.includes('nls.tileserver.com'))).toBe(true);
     const historicSelect = screen.getByLabelText(/Historic OS Map Overlay/i) as HTMLSelectElement;
     await user.selectOptions(historicSelect, 'nls-1inch');
     expect(tileLayerInstances.some((t) => t.url.includes('1inch_2nd_ed'))).toBe(true);
@@ -360,6 +420,9 @@ describe('HistoricMapTab component', () => {
     await user.click(bedrockBtn);
     expect(bedrockBtn.getAttribute('aria-pressed')).toBe('true');
     expect(wmsLayerInstances.some((w) => w.options.layers === 'BGS.50k.Bedrock')).toBe(true);
+
+    // Active count badge updates on Layers & Filters button
+    expect(screen.getByTestId('layers-active-count').textContent).toBe('1');
 
     // Accessible landmark directory selects Finney Gardens and updates inspector
     const directoryList = screen.getByRole('list');
@@ -397,7 +460,10 @@ describe('HistoricMapTab component', () => {
     await user.click(within(inspector).getByRole('button', { name: /Browse Full Gallery/i }));
     expect(onJumpToGallery).toHaveBeenCalledTimes(1);
 
-    // Pin category filter narrows the directory
+    // Pin category filter narrows the directory (re-open Layers & Filters popover if closed)
+    if (!screen.queryByRole('button', { name: /Core Landmark \(5\)/i })) {
+      await user.click(screen.getByRole('button', { name: /Layers & Filters/i }));
+    }
     await user.click(screen.getByRole('button', { name: /Core Landmark \(5\)/i }));
     expect(
       screen.getByRole('heading', {
@@ -412,6 +478,9 @@ describe('HistoricMapTab component', () => {
     const onSelectImage = vi.fn();
 
     render(<HistoricMapTab onSelectImage={onSelectImage} />);
+
+    // Open Layers & Filters popover to verify opacity presets and 2026 MRA plate buttons
+    await user.click(screen.getByRole('button', { name: /Layers & Filters/i }));
 
     // Opacity presets prevent wrapping
     for (const label of ['Modern 0%', 'Split 50%', 'Historic 100%']) {
@@ -594,6 +663,7 @@ describe('HistoricMapTab component', () => {
     expect(markerInstances[1].setZIndexOffset).toHaveBeenCalledWith(500);
 
     // Filtering out the currently selected landmark removes hidden markers incrementally and keeps matching markers in place
+    await user.click(screen.getByRole('button', { name: /Layers & Filters/i }));
     const geologyFilter = screen.getByRole('button', { name: /^Geology & Mining \(\d+\)$/i });
     await user.click(geologyFilter);
     expect(markerMock).toHaveBeenCalledTimes(initialMarkerCalls);
@@ -609,7 +679,8 @@ describe('HistoricMapTab component', () => {
     const user = userEvent.setup();
     render(<HistoricMapTab onSelectImage={vi.fn()} />);
 
-    // Enable BGS Bedrock WMS overlay so a WMS layer is mounted
+    // Enable BGS Bedrock WMS overlay inside Layers & Filters popover so a WMS layer is mounted
+    await user.click(screen.getByRole('button', { name: /Layers & Filters/i }));
     await user.click(screen.getByRole('button', { name: /Bedrock \(Coal Measures\)/i }));
 
     expect(tileLayerInstances.length).toBeGreaterThanOrEqual(2);
@@ -681,6 +752,7 @@ describe('HistoricMapTab component', () => {
     const savedCallbacks = [...(initialHistoricLayer.handlers.tileerror ?? [])];
     const countBeforeDetach = tileLayerInstances.length;
 
+    await user.click(screen.getByRole('button', { name: /Layers & Filters/i }));
     await user.click(screen.getByRole('button', { name: 'Modern 0%' }));
     expect(removeLayerMock).toHaveBeenCalled();
 
@@ -724,7 +796,7 @@ describe('HistoricMapTab component', () => {
     }
   });
 
-  it('switches to Split Curtain mode with 1900/Today labels, dynamic clip-path, and full keyboard/ARIA slider controls', async () => {
+  it('switches to Split Curtain mode with dynamic overlay/base labels, clip-path, and full keyboard/ARIA slider controls', async () => {
     const user = userEvent.setup();
     render(<HistoricMapTab onSelectImage={vi.fn()} />);
 
@@ -732,12 +804,13 @@ describe('HistoricMapTab component', () => {
     await user.click(splitToggle);
     expect(splitToggle.getAttribute('aria-pressed')).toBe('true');
 
-    // Floating labels & accessible slider handle
-    expect(screen.getByText('1900 OS Map')).toBeTruthy();
-    expect(screen.getByText('Today')).toBeTruthy();
+    // Floating labels & accessible slider handle reflect active historic overlay + base layer
+    const curtainOverlay = screen.getByTestId('split-curtain-overlay');
+    expect(within(curtainOverlay).getByText('OS 6-inch (1888–1913)')).toBeTruthy();
+    expect(within(curtainOverlay).getByText('Street Map')).toBeTruthy();
 
     const curtainSlider = screen.getByRole('slider', {
-      name: 'Compare 1900 map and today',
+      name: 'Compare OS 6-inch (1888–1913) and Street Map',
     });
     expect(curtainSlider.getAttribute('aria-valuemin')).toBe('0');
     expect(curtainSlider.getAttribute('aria-valuemax')).toBe('100');
@@ -776,6 +849,7 @@ describe('HistoricMapTab component', () => {
 
     render(<HistoricMapTab onSelectImage={vi.fn()} onOpenStory={onOpenStory} />);
 
+    await user.click(screen.getByRole('button', { name: /Layers & Filters/i }));
     const trailBtn = screen.getByRole('button', { name: /Trains & Canal Walk \(4\)/i });
     await user.click(trailBtn);
     expect(trailBtn.getAttribute('aria-pressed')).toBe('true');
@@ -905,6 +979,7 @@ describe('HistoricMapTab component', () => {
     const user = userEvent.setup();
     render(<HistoricMapTab onSelectImage={vi.fn()} />);
 
+    await user.click(screen.getByRole('button', { name: /Layers & Filters/i }));
     const pinGroup = screen.getByRole('group', { name: 'Map pin category filters' });
     expect(pinGroup).toBeTruthy();
 
@@ -934,6 +1009,8 @@ describe('HistoricMapTab component', () => {
   it('uses plain editorial map labels, aligned category pin counts summing to MAP_LANDMARKS.length, and inline keyword filtering', async () => {
     const user = userEvent.setup();
     render(<HistoricMapTab onSelectImage={vi.fn()} />);
+
+    await user.click(screen.getByRole('button', { name: /Layers & Filters/i }));
 
     // Plain editorial labels (no raw GIS acronyms)
     expect(screen.getByRole('button', { name: 'Street Map' })).toBeTruthy();
@@ -1002,6 +1079,7 @@ describe('HistoricMapTab component', () => {
       expect(document.activeElement).toBe(locateBtn);
 
       // Select a Walking Adventure trail, then toggle Spotted and confirm zero marker rebuilds
+      await user.click(screen.getByRole('button', { name: /Layers & Filters/i }));
       const trailBtn = screen.getByRole('button', { name: /Trains & Canal Walk \(4\)/i });
       await user.click(trailBtn);
       expect(trailBtn.getAttribute('aria-pressed')).toBe('true');
@@ -1019,16 +1097,25 @@ describe('HistoricMapTab component', () => {
       expect(markerInstances.length).toBe(markerCountAfterTrail);
 
       // Clicking a pin category filter clears the active Walking Adventure trail
+      if (!screen.queryByRole('group', { name: 'Map pin category filters' })) {
+        await user.click(screen.getByRole('button', { name: /Layers & Filters/i }));
+      }
       const pinGroup = screen.getByRole('group', { name: 'Map pin category filters' });
       const coreBtn = within(pinGroup).getByRole('button', { name: /Core Landmark/i });
       await user.click(coreBtn);
-      expect(trailBtn.getAttribute('aria-pressed')).toBe('false');
+      expect(
+        screen
+          .getByRole('button', { name: /Trains & Canal Walk \(4\)/i })
+          .getAttribute('aria-pressed')
+      ).toBe('false');
       expect(coreBtn.getAttribute('aria-pressed')).toBe('true');
 
       // SplitCurtainSlider supports PageUp/PageDown/Home/End keyboard controls
       const splitBtn = screen.getByRole('button', { name: 'Split Curtain' });
       await user.click(splitBtn);
-      const slider = screen.getByRole('slider', { name: /Compare 1900 map and today/i });
+      const slider = screen.getByRole('slider', {
+        name: /Compare OS 6-inch \(1888–1913\) and Street Map/i,
+      });
       slider.focus();
       await user.keyboard('{PageUp}');
       expect(slider.getAttribute('aria-valuenow')).toBe('60');
@@ -1081,13 +1168,15 @@ describe('HistoricMapTab component', () => {
     expect(returnBtn.className).toContain('min-h-[36px]');
     expect(dismissFocusBtn.className).toContain('min-h-[36px]');
 
-    // Opacity preset buttons and #time-travel-slider
+    // Opacity preset buttons (inside Layers & Filters popover) and #time-travel-slider
+    const timeSlider = document.getElementById('time-travel-slider');
+    expect(timeSlider?.className).toContain('min-h-[36px]');
+
+    await user.click(screen.getByRole('button', { name: /Layers & Filters/i }));
     const opacityGroup = screen.getByRole('group', { name: 'Opacity presets' });
     for (const presetBtn of within(opacityGroup).getAllByRole('button')) {
       expect(presetBtn.className).toContain('min-h-[36px]');
     }
-    const timeSlider = document.getElementById('time-travel-slider');
-    expect(timeSlider?.className).toContain('min-h-[36px]');
 
     // 2026 MRA plate buttons
     const mineEntriesBtn = screen.getByRole('button', {
@@ -1198,5 +1287,70 @@ describe('HistoricMapTab component', () => {
     const opacitySlider = screen.getByRole('slider') as HTMLInputElement;
     expect(opacitySlider.value).toBe('35');
     expect(onMapStateChange).not.toHaveBeenCalled();
+  });
+
+  it('closes floating Layers & Filters popover on Escape returning focus to trigger, exposes More menu, mounts 4-sheet OS 6-inch local plates, local-only 1902 Hospital plan, and 1931–1937 aerial camera pins', async () => {
+    const user = userEvent.setup();
+    const onSelectImage = vi.fn();
+    render(<HistoricMapTab onSelectImage={onSelectImage} />);
+
+    // 1. Layers & Filters popover opens and closes on Escape returning focus to trigger
+    const layersBtn = screen.getByRole('button', { name: /Layers & Filters/i });
+    await user.click(layersBtn);
+    expect(screen.getByRole('complementary', { name: 'Layers and Filters' })).toBeTruthy();
+    await user.keyboard('{Escape}');
+    expect(screen.queryByRole('complementary', { name: 'Layers and Filters' })).toBeNull();
+    expect(document.activeElement).toBe(layersBtn);
+
+    // 2. More menu exposes Copy Link and NLS Side-by-Side
+    const moreBtn = screen.getByRole('button', { name: /^More$/i });
+    await user.click(moreBtn);
+    expect(
+      screen.getByRole('menuitem', { name: /Copy shareable link to current map view/i })
+    ).toBeTruthy();
+    expect(
+      screen.getByRole('menuitem', { name: /NLS Side-by-Side/i }).getAttribute('href')
+    ).toContain('maps.nls.uk');
+    await user.keyboard('{Escape}');
+    expect(document.activeElement).toBe(moreBtn);
+
+    // 3. Switching to Local Plates mounts all 4 OS 6-inch sheets
+    await user.click(layersBtn);
+    imageOverlayInstances.length = 0;
+    await user.click(screen.getByRole('button', { name: 'Local Plates' }));
+    const osSheets = imageOverlayInstances.filter((img) =>
+      img.url.includes('commons_1883_1894_os_six_inch_staffs_')
+    );
+    expect(osSheets).toHaveLength(4);
+
+    // 4. Selecting local-only 1902 Bucknall Hospital plan mounts its local plate and updates Split Curtain labels
+    const historicSelect = screen.getByLabelText(/Historic OS Map Overlay/i) as HTMLSelectElement;
+    await user.selectOptions(historicSelect, 'bucknall-hospital-1902');
+    expect(
+      imageOverlayInstances.some((img) =>
+        img.url.includes('commons_1902_bucknall_hospital_plan_wellcome_v0047600')
+      )
+    ).toBe(true);
+
+    await user.click(screen.getByRole('button', { name: 'Split Curtain' }));
+    const curtainOverlay = screen.getByTestId('split-curtain-overlay');
+    expect(within(curtainOverlay).getByText('1902 Hospital Plan')).toBeTruthy();
+
+    // 5. Enabling 1931–1937 Aerials mounts 6 camera markers and clicking one opens its lightbox plate
+    if (!screen.queryByRole('button', { name: /1931–1937 Aerials/i })) {
+      await user.click(layersBtn);
+    }
+    const markerCountBeforeAerials = markerInstances.length;
+    await user.click(screen.getByRole('button', { name: /1931–1937 Aerials \(6\)/i }));
+    expect(markerInstances.length).toBe(markerCountBeforeAerials + HISTORIC_AERIAL_VIEWS.length);
+
+    const firstAerialMarker = markerInstances[markerCountBeforeAerials];
+    act(() => {
+      firstAerialMarker.handlers.click?.forEach((cb) => {
+        cb();
+      });
+    });
+    expect(onSelectImage).toHaveBeenCalledTimes(1);
+    expect(onSelectImage.mock.calls[0][0].file).toBe(HISTORIC_AERIAL_VIEWS[0].imageFile);
   });
 });

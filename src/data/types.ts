@@ -13,19 +13,25 @@ export interface AuditCorrection {
   sourceIds: SourceId[];
 }
 
+export const TIMELINE_ERAS = [
+  'Medieval',
+  'Georgian',
+  'Victorian',
+  'Edwardian & WWI',
+  'Interwar & WWII',
+  'Post-War',
+  'Modern',
+] as const;
+
+export type TimelineEra = (typeof TIMELINE_ERAS)[number];
+
 export interface TimelineEvent {
   id: string;
   year: string;
-  era:
-    | 'Medieval'
-    | 'Georgian'
-    | 'Victorian'
-    | 'Edwardian & WWI'
-    | 'Interwar & WWII'
-    | 'Post-War'
-    | 'Modern';
+  era: TimelineEra;
   title: string;
   detail: string;
+  landmarkId?: string;
   sourceIds: SourceId[];
 }
 
