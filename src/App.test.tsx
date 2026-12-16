@@ -59,7 +59,9 @@ describe('962 Leek Road House History Archive — Bundle 4 & regression tests', 
     expect(main.getAttribute('id')).toBe('main-content');
     expect(screen.getByRole('contentinfo')).toBeTruthy();
 
-    expect(screen.getByRole('heading', { level: 1, name: /962 Leek Road/i })).toBeTruthy();
+    expect(
+      screen.getByRole('heading', { level: 1, name: /Bucknall & the Caldon Canal/i })
+    ).toBeTruthy();
     expect(screen.getByRole('heading', { level: 2, name: 'Executive Headline' })).toBeTruthy();
     expect(screen.getAllByText(/Nos\. 16–81/i).length).toBeGreaterThan(0);
 
@@ -155,7 +157,7 @@ describe('962 Leek Road House History Archive — Bundle 4 & regression tests', 
     expect(
       await screen.findByRole('heading', {
         level: 2,
-        name: /Interactive Historic Map & Subsurface Corridor/i,
+        name: /Time Travel Map — Bucknall & Hanley/i,
       })
     ).toBeTruthy();
 
@@ -185,7 +187,7 @@ describe('962 Leek Road House History Archive — Bundle 4 & regression tests', 
     await user.keyboard('{Home}');
     expect(document.activeElement).toBe(tabs[0]);
     expect(
-      screen.getByRole('heading', { level: 2, name: /Local History Within Walking Distance/i })
+      screen.getByRole('heading', { level: 2, name: /Walks Through Time in Bucknall & Hanley/i })
     ).toBeTruthy();
     expect(screen.getByRole('tabpanel')).toBeTruthy();
 
@@ -277,7 +279,7 @@ describe('962 Leek Road House History Archive — Bundle 4 & regression tests', 
     expect(
       await screen.findByRole('heading', {
         level: 2,
-        name: /Local History Within Walking Distance/i,
+        name: /Walks Through Time in Bucknall & Hanley/i,
       })
     ).toBeTruthy();
   });
@@ -1184,6 +1186,7 @@ describe('962 Leek Road House History Archive — Bundle 4 & regression tests', 
     });
 
     try {
+      window.history.replaceState(null, '', '/#tab=overview');
       render(<App />);
       const printBtn = screen.getByRole('button', { name: 'Print Dossier' });
       await user.click(printBtn);
@@ -1205,7 +1208,9 @@ describe('962 Leek Road House History Archive — Bundle 4 & regression tests', 
         expect(document.querySelectorAll('.print-section')).toHaveLength(0);
       });
       expect(screen.getByRole('tabpanel')).toBeTruthy();
-      expect(printBtn.hasAttribute('disabled')).toBe(false);
+      expect(screen.getByRole('button', { name: 'Print Dossier' }).hasAttribute('disabled')).toBe(
+        false
+      );
     } finally {
       Object.defineProperty(window, 'print', {
         configurable: true,
@@ -1215,15 +1220,20 @@ describe('962 Leek Road House History Archive — Bundle 4 & regression tests', 
     }
   });
 
-  it('streamlines the masthead and places 6 Key Facts in a full-width 3-column lower hero band with truncated hero citations', () => {
+  it('uses a clean local-history masthead, moves Print Dossier into Our House, and places 6 Key Facts in a 3-column lower hero band', () => {
     window.history.replaceState(null, '', '/#tab=overview');
     render(<App />);
 
     const header = screen.getByRole('banner');
-    // Inline OS Sheet XII.14 in eyebrow; static pill badges removed from header
-    expect(header.textContent).toContain('OS Sheet XII.14');
-    expect(header.textContent).not.toContain('77 Verified Images');
-    expect(within(header).getByRole('button', { name: 'Print Dossier' })).toBeTruthy();
+    // Clean local-history masthead with no house-dossier jargon or Print Dossier button
+    expect(header.textContent).toContain('Bucknall & the Caldon Canal');
+    expect(header.textContent).not.toContain('OS Sheet XII.14');
+    expect(header.textContent).not.toContain('962 Leek Road');
+    expect(within(header).queryByRole('button', { name: 'Print Dossier' })).toBeNull();
+
+    // Print Dossier and OS Sheet XII.14 live inside the Our House research bar
+    expect(screen.getByRole('button', { name: 'Print Dossier' })).toBeTruthy();
+    expect(document.body.textContent).toContain('OS Sheet XII.14');
 
     // Overview hero Key Facts <dl> uses 3-column desktop grid in lower band
     const keyFactsDl = must(document.querySelector('main dl'), 'keyFactsDl');
@@ -1393,16 +1403,17 @@ describe('962 Leek Road House History Archive — Bundle 4 & regression tests', 
     expect(window.location.hash).not.toContain('item=');
   });
 
-  it('renders the visual Explore landing page by default with walking-distance filters, See on Map links, mobile bottom nav, and Our House shortcuts', async () => {
+  it('renders the editorial Explore landing page by default with Walking Adventures, Story Reader modal, Show on Map links, mobile bottom nav, and Our House navigation', async () => {
     const user = userEvent.setup();
     render(<App />);
 
-    // Default landing view is Explore with walking-distance local history
+    // Default landing view is Explore with editorial local-history hero & Walking Adventures
     expect(
-      screen.getByRole('heading', { level: 2, name: /Local History Within Walking Distance/i })
+      screen.getByRole('heading', { level: 2, name: /Walks Through Time in Bucknall & Hanley/i })
     ).toBeTruthy();
+    expect(screen.getByRole('heading', { level: 2, name: /Walking Adventures/i })).toBeTruthy();
     expect(
-      screen.getByRole('heading', { level: 2, name: /Places Within Walking Distance/i })
+      screen.getByRole('heading', { level: 2, name: /Stories Around Every Corner/i })
     ).toBeTruthy();
 
     // Mobile bottom nav bar renders all 5 primary destinations
@@ -1415,34 +1426,42 @@ describe('962 Leek Road House History Archive — Bundle 4 & regression tests', 
     expect(within(mobileNav).getByRole('button', { name: 'Timeline' })).toBeTruthy();
     expect(within(mobileNav).getByRole('button', { name: 'House' })).toBeTruthy();
 
-    // Filter places by walking time and theme
+    // Filter stories by walking proximity
     const under5Btn = screen.getByRole('button', { name: 'Under 5 min' });
     await user.click(under5Btn);
     expect(under5Btn.getAttribute('aria-pressed')).toBe('true');
 
-    const trainsThemeBtn = screen.getByRole('button', { name: 'Trains & Canals' });
-    await user.click(trainsThemeBtn);
-    expect(trainsThemeBtn.getAttribute('aria-pressed')).toBe('true');
-    expect(screen.getAllByText(/min walk/i).length).toBeGreaterThan(0);
+    // Open a story in the Full-Screen Story Reader Modal
+    const readStoryButtons = screen.getAllByRole('button', { name: /Read story/i });
+    expect(readStoryButtons.length).toBeGreaterThan(0);
+    await user.click(readStoryButtons[0]);
 
-    // Clicking "See on Map" deep-links straight to the Historic Map tab with focused landmark
-    const seeOnMapButtons = screen.getAllByRole('button', { name: /See on Map/i });
-    await user.click(seeOnMapButtons[0]);
+    const dialog = await screen.findByRole('dialog');
+    expect(within(dialog).getByText(/What to spot today/i)).toBeTruthy();
+    expect(within(dialog).getByText(/Did you know\?/i)).toBeTruthy();
+    expect(within(dialog).getByText(/Archive sources/i)).toBeTruthy();
+
+    // Navigate to Next story inside the Story Reader
+    const nextStoryBtn = within(dialog).getByRole('button', { name: /Next/i });
+    await user.click(nextStoryBtn);
+
+    // Clicking "Show on Map" deep-links straight to the Time Travel Map tab with focused landmark
+    await user.click(within(dialog).getByRole('button', { name: /Show on Map/i }));
     expect(window.location.hash).toContain('tab=map');
     expect(window.location.hash).toContain('item=');
     expect(
       await screen.findByRole('heading', {
         level: 2,
-        name: /Interactive Historic Map & Subsurface Corridor/i,
+        name: /Time Travel Map — Bucknall & Hanley/i,
       })
     ).toBeTruthy();
 
-    // Timeline renders inline archival photographs and walking-distance See on Map buttons
+    // Timeline renders inline archival photographs and Show on Map buttons
     await user.click(within(mobileNav).getByRole('button', { name: 'Timeline' }));
     expect(
       await screen.findByRole('heading', { level: 2, name: 'Chronological History: 1066–2026' })
     ).toBeTruthy();
-    expect(screen.getAllByRole('button', { name: /See on Map/i }).length).toBeGreaterThan(0);
+    expect(screen.getAllByRole('button', { name: /Show on Map/i }).length).toBeGreaterThan(0);
 
     // Mobile bottom nav "House" opens Our House section cleanly
     await user.click(within(mobileNav).getByRole('button', { name: 'House' }));

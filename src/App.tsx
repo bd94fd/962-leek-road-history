@@ -9,7 +9,6 @@ import {
   Home,
   Image as ImageIcon,
   Map as MapIcon,
-  MapPin,
   Pickaxe,
   Printer,
   Search,
@@ -33,6 +32,7 @@ import { EvidencePills } from './components/EvidencePills';
 import ExploreTab from './components/ExploreTab';
 import { ResponsivePicture } from './components/ResponsivePicture';
 import { TabErrorBoundary } from './components/TabErrorBoundary';
+import type { EnrichedLocalStory } from './data/localStories';
 import {
   AUDIT_CORRECTIONS,
   GALLERY_COUNT,
@@ -75,6 +75,7 @@ export const PRINT_TAB_LOADERS = [
 ] as const;
 
 const LightboxModal = lazy(() => import('./components/LightboxModal'));
+const StoryReaderModal = lazy(() => import('./components/StoryReaderModal'));
 const TimelineTab = lazy(loadTimelineTab);
 const TerraceTab = lazy(loadTerraceTab);
 const ResidentsTab = lazy(loadResidentsTab);
@@ -205,6 +206,10 @@ export default function App() {
     item: GalleryItem;
     items?: GalleryItem[];
   } | null>(null);
+  const [storyReaderState, setStoryReaderState] = useState<{
+    story: EnrichedLocalStory;
+    stories: readonly EnrichedLocalStory[];
+  } | null>(null);
   const [isPrinting, setIsPrinting] = useState(false);
   const [isPreparingPrint, setIsPreparingPrint] = useState(false);
 
@@ -292,7 +297,8 @@ export default function App() {
   // Sync document title with active tab
   useEffect(() => {
     const subtitle = TAB_TITLES[activeTab] ?? TAB_TITLES.explore;
-    document.title = `962 Leek Road — ${subtitle}`;
+    const prefix = isHouseTab(activeTab) ? '962 Leek Road' : 'Bucknall & the Caldon Canal';
+    document.title = `${prefix} — ${subtitle}`;
   }, [activeTab]);
 
   // Listen to browser hashchange & popstate for back/forward and deep links
@@ -304,6 +310,7 @@ export default function App() {
       setFocusedItemId(parsed.item ?? null);
       setSectionQuery(parsed.q ?? null);
       setAutoStartMapTour(false);
+      setStoryReaderState(null);
       resolveDeepLinkImage(parsed.img);
     };
 
@@ -619,6 +626,21 @@ export default function App() {
     });
   }, [activeTab, galleryCategory, focusedItemId, sectionQuery, pushUrlHash]);
 
+  const openStoryReader = useCallback(
+    (story: EnrichedLocalStory, stories: readonly EnrichedLocalStory[]) => {
+      setStoryReaderState({ story, stories });
+    },
+    []
+  );
+
+  const navigateStoryReader = useCallback((story: EnrichedLocalStory) => {
+    setStoryReaderState((prev) => (prev ? { ...prev, story } : { story, stories: [story] }));
+  }, []);
+
+  const closeStoryReader = useCallback(() => {
+    setStoryReaderState(null);
+  }, []);
+
   const handleOpenHeroLightbox = useCallback(() => {
     openLightbox(HERO_GALLERY_ITEM);
   }, [openLightbox]);
@@ -859,53 +881,33 @@ export default function App() {
           Skip to main content
         </a>
 
-        {/* Compact Editorial Masthead */}
-        <header className="border-b border-[#DFD8CC] bg-white">
-          <div className="max-w-[1200px] mx-auto px-3.5 sm:px-6 lg:px-8 py-2.5 sm:py-3">
+        {/* Sleek Editorial Masthead */}
+        <header className="border-b border-[#E6DFD3] bg-white/95 backdrop-blur-sm">
+          <div className="max-w-[1200px] mx-auto px-3.5 sm:px-6 lg:px-8 py-2.5 sm:py-3.5">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="min-w-0 flex-1">
-                <div className="flex items-center gap-1.5 text-[11px] sm:text-xs font-mono-ref uppercase tracking-wider text-[#9E3B2E]">
-                  <MapPin className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                  <span className="truncate">
-                    Bucknall / Hanley · Stoke-on-Trent · ST1 6AT
-                    <span className="hidden sm:inline print:inline"> · OS Sheet XII.14</span>
-                  </span>
-                </div>
+                <p className="text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-[#9E3B2E] truncate">
+                  Local History on Foot · Stoke-on-Trent
+                </p>
                 <h1 className="text-lg sm:text-2xl font-bold tracking-tight text-[#1E1C1A] leading-tight truncate">
-                  962 Leek Road{' '}
-                  <span className="font-sans font-normal italic text-sm sm:text-lg text-[#57524C]">
-                    (formerly Trent Terrace)
-                  </span>
+                  Bucknall &amp; the Caldon Canal
                 </h1>
               </div>
 
-              {/* Mobile Compact Action Buttons + Desktop Print */}
-              <div className="flex items-center gap-1.5 sm:gap-2 shrink-0 md:order-3">
+              {/* Mobile Compact Search Trigger */}
+              <div className="flex items-center gap-1.5 shrink-0 md:order-3">
                 <button
                   type="button"
                   onClick={() => setMobileSearchOpen((prev) => !prev)}
                   aria-expanded={mobileSearchOpen}
                   aria-label={mobileSearchOpen ? 'Hide archive search' : 'Open archive search'}
-                  className="md:hidden print-hidden inline-flex items-center justify-center min-w-[44px] min-h-[44px] rounded-xl bg-[#F7F4EE] text-[#2B3A4A] border border-control-border hover:bg-[#EFEAE0] transition-colors cursor-pointer"
+                  className="md:hidden print-hidden inline-flex items-center justify-center min-w-[44px] min-h-[44px] rounded-full bg-[#F7F4EE] text-[#1E1C1A] border border-control-border hover:bg-[#EFEAE0] transition-colors cursor-pointer"
                 >
                   {mobileSearchOpen ? (
                     <X className="w-4 h-4" aria-hidden="true" />
                   ) : (
                     <Search className="w-4 h-4" aria-hidden="true" />
                   )}
-                </button>
-
-                <button
-                  type="button"
-                  disabled={isPreparingPrint}
-                  aria-busy={isPreparingPrint || undefined}
-                  onClick={handlePrintDossier}
-                  className="print-hidden shrink-0 inline-flex items-center justify-center gap-1.5 px-2.5 sm:px-3 py-2 min-w-[44px] min-h-[44px] sm:min-h-[40px] rounded-xl sm:rounded-lg text-xs font-sans font-semibold bg-[#F7F4EE] text-[#2B3A4A] border border-[#8C8377] hover:bg-[#2B3A4A] hover:text-white transition-colors cursor-pointer disabled:opacity-60 disabled:cursor-wait"
-                >
-                  <Printer className="w-4 h-4 sm:w-3.5 sm:h-3.5 shrink-0" aria-hidden="true" />
-                  <span className="sr-only sm:not-sr-only">
-                    {isPreparingPrint ? 'Preparing…' : 'Print Dossier'}
-                  </span>
                 </button>
               </div>
 
@@ -1056,20 +1058,31 @@ export default function App() {
                   className="print-hidden bg-white rounded-2xl border border-[#DFD8CC] p-3.5 sm:p-4 space-y-3 shadow-xs"
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <div className="flex items-center gap-2">
-                      <span className="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-[#9E3B2E]/10 text-[#9E3B2E]">
+                    <div className="flex items-center gap-2 min-w-0">
+                      <span className="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-[#9E3B2E]/10 text-[#9E3B2E] shrink-0">
                         <Home className="w-4 h-4" aria-hidden="true" />
                       </span>
-                      <div>
+                      <div className="min-w-0">
                         <p className="text-sm font-bold text-[#1E1C1A] leading-tight">
-                          Our House: 962 Leek Road / Trent Terrace
+                          Our House: 962 Leek Road (formerly Trent Terrace)
                         </p>
                         <p className="text-xs text-[#57524C]">
-                          Dedicated house research, 41-bay terrace, residents, prices &amp;
+                          ST1 6AT · OS Sheet XII.14 · 41-bay terrace, residents, prices &amp;
                           checklist
                         </p>
                       </div>
                     </div>
+
+                    <button
+                      type="button"
+                      disabled={isPreparingPrint}
+                      aria-busy={isPreparingPrint || undefined}
+                      onClick={handlePrintDossier}
+                      className="print-hidden shrink-0 inline-flex items-center justify-center gap-1.5 px-3 py-2 min-h-[40px] rounded-xl text-xs font-sans font-semibold bg-[#F7F4EE] text-[#2B3A4A] border border-control-border hover:bg-[#2B3A4A] hover:text-white transition-colors cursor-pointer disabled:opacity-60 disabled:cursor-wait"
+                    >
+                      <Printer className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                      <span>{isPreparingPrint ? 'Preparing…' : 'Print Dossier'}</span>
+                    </button>
                   </div>
 
                   <div
@@ -1114,7 +1127,7 @@ export default function App() {
                     onSelectTab={handleSelectTab}
                     onStartGuidedWalk={handleStartGuidedWalk}
                     onJumpToMapLandmark={handleJumpToMapLandmark}
-                    onSelectImage={openLightbox}
+                    onOpenStory={openStoryReader}
                   />
                 )}
 
@@ -1160,6 +1173,7 @@ export default function App() {
                         <HistoricMapTab
                           onSelectImage={openLightbox}
                           onJumpToGallery={() => handleSelectTab('gallery')}
+                          onOpenStory={openStoryReader}
                           focusedItemId={focusedItemId}
                           onClearFocus={handleClearFocus}
                           autoStartTour={autoStartMapTour}
@@ -1179,16 +1193,16 @@ export default function App() {
           )}
         </main>
 
-        {/* Archival Footer Landmark */}
-        <footer className="border-t border-[#DFD8CC] bg-white mt-4 pb-20 md:pb-0">
+        {/* Editorial Footer Landmark */}
+        <footer className="border-t border-[#E6DFD3] bg-white mt-4 pb-20 md:pb-0">
           <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 text-xs text-[#57524C]">
-            <p className="font-mono-ref">
-              Verified sources: Stoke-on-Trent City Archives · HM Land Registry · The National
-              Archives · BGS · Mining Remediation Authority · OS Sheet XII.14 · ST1 6AT
+            <p>
+              Verified local history from Stoke-on-Trent City Archives, Staffordshire Past Track,
+              The National Archives, NLS Historic Maps &amp; Geograph UK.
             </p>
             <a
               href="#top"
-              className="print-hidden font-mono-ref text-[#2B3A4A] hover:text-[#9E3B2E] underline shrink-0"
+              className="print-hidden font-semibold text-[#2B3A4A] hover:text-[#9E3B2E] underline shrink-0"
             >
               Back to top ↑
             </a>
@@ -1227,6 +1241,21 @@ export default function App() {
             })}
           </div>
         </nav>
+
+        {/* Full-Screen Illustrated Story Reader Modal */}
+        {storyReaderState && (
+          <Suspense fallback={null}>
+            <StoryReaderModal
+              story={storyReaderState.story}
+              stories={storyReaderState.stories}
+              onNavigate={navigateStoryReader}
+              onClose={closeStoryReader}
+              onShowOnMap={handleJumpToMapLandmark}
+              onSelectImage={openLightbox}
+              isLightboxOpen={Boolean(lightboxState)}
+            />
+          </Suspense>
+        )}
 
         {/* Accessible Native-Dialog Lightbox Modal (lazy-loaded on demand) */}
         {lightboxState && (

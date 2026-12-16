@@ -1,4 +1,4 @@
-import { Footprints, MapPin, Search, X } from 'lucide-react';
+import { ChevronDown, Footprints, MapPin, Search, X } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { resolveEvidenceItems, TIMELINE_EVIDENCE } from '../data/evidenceLinks';
 import { MAP_LANDMARKS, type MapLandmark } from '../data/mapData';
@@ -182,7 +182,7 @@ export default function TimelineTab({
           </p>
         </div>
 
-        {/* biome-ignore lint/a11y/useSemanticElements: horizontally scrollable flex pill group uses ARIA group instead of fieldset */}
+        {/* biome-ignore lint/a11y/useSemanticElements: flex button toggle group uses ARIA group instead of fieldset */}
         <div
           className="flex flex-nowrap overflow-x-auto no-scrollbar sm:flex-wrap gap-1.5 pb-0.5"
           role="group"
@@ -310,35 +310,37 @@ export default function TimelineTab({
 
                   <div className="min-w-0 flex-1 space-y-2">
                     <div className="flex flex-wrap items-center gap-1.5">
-                      <span className="font-mono-ref text-xs font-semibold px-2 py-0.5 rounded bg-[#2B3A4A] text-white">
+                      <span className="text-xs font-bold px-2.5 py-0.5 rounded-full bg-[#1E1C1A] text-white">
                         {ev.year}
                       </span>
-                      <span className="text-xs px-2 py-0.5 rounded bg-[#EFEAE0] text-[#57524C]">
+                      <span className="text-xs font-medium px-2.5 py-0.5 rounded-full bg-[#EFEAE0] text-[#57524C]">
                         {ev.era}
                       </span>
                       {walk && (
-                        <span className="inline-flex items-center gap-1 text-xs font-mono-ref px-2 py-0.5 rounded-full bg-white border border-[#DFD8CC] text-[#2B3A4A]">
+                        <span className="inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-0.5 rounded-full bg-white border border-[#E5DEC9] text-[#1F4E5F]">
                           <Footprints
                             className="w-3 h-3 text-[#9E3B2E] shrink-0"
                             aria-hidden="true"
                           />
-                          <span>{walk.label}</span>
+                          <span>{walk.shortLabel}</span>
                         </span>
                       )}
                     </div>
 
-                    <h3 className="text-lg font-bold text-[#1E1C1A] leading-snug">{ev.title}</h3>
-                    <p className="prose-measure text-[#57524C]">{ev.detail}</p>
+                    <h3 className="text-lg sm:text-xl font-bold text-[#1E1C1A] leading-snug">
+                      {ev.title}
+                    </h3>
+                    <p className="prose-measure text-[#47423C]">{ev.detail}</p>
 
                     <div className="print-hidden flex flex-wrap items-center gap-2 pt-1">
                       {landmark && onJumpToMap && (
                         <button
                           type="button"
                           onClick={() => onJumpToMap(landmark.id)}
-                          className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[38px] rounded-lg bg-[#2B3A4A] text-white hover:bg-[#1E1C1A] text-xs font-semibold transition-colors cursor-pointer"
+                          className="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[40px] rounded-xl bg-[#1F4E5F] text-white hover:bg-[#163B49] text-xs font-semibold transition-colors cursor-pointer"
                         >
                           <MapPin className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                          <span>See on Map ({landmark.shortTitle})</span>
+                          <span>Show on Map ({landmark.shortTitle})</span>
                         </button>
                       )}
                     </div>
@@ -347,10 +349,15 @@ export default function TimelineTab({
                       <EvidencePills items={evidenceItems} onSelectImage={onSelectImage} />
                     )}
 
-                    <div className="pt-1 flex items-center gap-1.5 flex-wrap">
-                      <span className="text-xs font-mono-ref text-[#57524C]">Sources:</span>
-                      <CitationList sourceIds={ev.sourceIds} sources={SOURCES} compact />
-                    </div>
+                    <details className="pt-2 border-t border-[#E5DEC9]/80 text-xs">
+                      <summary className="list-none inline-flex items-center gap-1.5 text-[#57524C] hover:text-[#1E1C1A] font-medium cursor-pointer py-0.5">
+                        <span>Sources ({ev.sourceIds.length})</span>
+                        <ChevronDown className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                      </summary>
+                      <div className="pt-2">
+                        <CitationList sourceIds={ev.sourceIds} sources={SOURCES} compact />
+                      </div>
+                    </details>
                   </div>
                 </div>
               </article>

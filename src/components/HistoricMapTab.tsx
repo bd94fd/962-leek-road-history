@@ -11,6 +11,7 @@ import {
 import 'leaflet/dist/leaflet.css';
 import {
   AlertTriangle,
+  BookOpen,
   ChevronLeft,
   ChevronRight,
   Compass,
@@ -19,13 +20,17 @@ import {
   Footprints,
   Image as ImageIcon,
   Layers,
-  MapPin,
   Navigation,
   Pickaxe,
   RotateCcw,
   X,
 } from 'lucide-react';
 import { GALLERY_ITEMS } from '../data/galleryData';
+import {
+  ENRICHED_LOCAL_STORIES,
+  type EnrichedLocalStory,
+  getStoryForLandmark,
+} from '../data/localStories';
 import {
   BASE_LAYERS,
   buildGeographUrl,
@@ -55,6 +60,7 @@ import { ResponsivePicture } from './ResponsivePicture';
 interface HistoricMapTabProps {
   onSelectImage: (item: GalleryItem, items?: GalleryItem[]) => void;
   onJumpToGallery?: () => void;
+  onOpenStory?: (story: EnrichedLocalStory, stories: readonly EnrichedLocalStory[]) => void;
   focusedItemId?: string | null;
   onClearFocus?: () => void;
   autoStartTour?: boolean;
@@ -107,6 +113,7 @@ function createPinIcon(landmark: MapLandmark, isSelected: boolean): L.DivIcon {
 export default function HistoricMapTab({
   onSelectImage,
   onJumpToGallery,
+  onOpenStory,
   focusedItemId,
   onClearFocus,
   autoStartTour = false,
@@ -206,6 +213,11 @@ export default function HistoricMapTab({
   const selectedLandmarkWalk = useMemo(
     () => getWalkingDistanceFromHome(selectedLandmark.lat, selectedLandmark.lon),
     [selectedLandmark.lat, selectedLandmark.lon]
+  );
+
+  const selectedLandmarkStory = useMemo(
+    () => getStoryForLandmark(selectedLandmark.id),
+    [selectedLandmark.id]
   );
 
   const activeTourStop = GUIDED_TOUR_STOPS[tourStepIndex] ?? GUIDED_TOUR_STOPS[0];
@@ -604,18 +616,17 @@ export default function HistoricMapTab({
 
   return (
     <div className="space-y-3">
-      {/* Slim Two-Row Map Toolbar */}
-      <section className="bg-white rounded-xl border border-surface-divider px-3.5 py-2.5 sm:px-4 sm:py-2.5 space-y-2 shadow-xs">
-        {/* Row 1: Heading + 1-line subtitle on left, single-row non-wrapping CTAs on right */}
-        <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2 pb-2 border-b border-surface-divider">
+      {/* Time Travel Map Toolbar */}
+      <section className="bg-white rounded-2xl border border-[#E6DFD3] px-4 py-3.5 sm:px-5 sm:py-4 space-y-3 shadow-xs">
+        {/* Row 1: Inviting Time Travel Map Heading + Actions */}
+        <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2.5 pb-2.5 border-b border-[#EFEAE0]">
           <div className="min-w-0">
-            <h2 className="text-base sm:text-lg font-bold text-[#1E1C1A] leading-snug">
-              Interactive Historic Map &amp; Subsurface Corridor
+            <h2 className="text-xl sm:text-2xl font-bold text-[#1E1C1A] leading-snug">
+              Time Travel Map — Bucknall &amp; Hanley
             </h2>
-            <p className="hidden sm:block text-xs text-[#57524C] truncate">
-              Fade between historic NLS Ordnance Survey maps (1888–1914) and modern imagery along
-              the Leek Road corridor ({MAP_LANDMARKS.length} landmarks · OS Grid{' '}
-              {CORRIDOR_CENTER.gridRef}).
+            <p className="text-xs sm:text-sm text-[#57524C]">
+              Slide between today’s streets and the 1888 historic map, or tap any pin to uncover its
+              story.
             </p>
           </div>
 
@@ -624,7 +635,7 @@ export default function HistoricMapTab({
               type="button"
               aria-pressed={tourActive}
               onClick={handleToggleTour}
-              className={`inline-flex items-center justify-center gap-1.5 px-3 py-2 min-h-[40px] sm:min-h-[36px] sm:min-w-[138px] rounded-lg text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2B3A4A] ${
+              className={`inline-flex items-center justify-center gap-1.5 px-3.5 py-2 min-h-[42px] sm:min-h-[38px] sm:min-w-[138px] rounded-xl text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2B3A4A] ${
                 tourActive
                   ? 'bg-[#1E1C1A] text-white hover:bg-[#2B3A4A]'
                   : 'bg-[#9E3B2E] text-white hover:bg-[#7F2E24]'
@@ -640,7 +651,7 @@ export default function HistoricMapTab({
             <button
               type="button"
               onClick={handleRecenter}
-              className="inline-flex items-center justify-center gap-1.5 px-3 py-2 min-h-[40px] sm:min-h-[36px] rounded-lg bg-[#F7F4EE] text-[#2B3A4A] border border-control-border hover:bg-[#EFEAE0] text-xs font-semibold whitespace-nowrap cursor-pointer"
+              className="inline-flex items-center justify-center gap-1.5 px-3 py-2 min-h-[42px] sm:min-h-[38px] rounded-xl bg-[#F7F4EE] text-[#2B3A4A] border border-control-border hover:bg-[#EFEAE0] text-xs font-semibold whitespace-nowrap cursor-pointer"
             >
               <RotateCcw className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
               <span>Center on 962</span>
@@ -649,7 +660,7 @@ export default function HistoricMapTab({
               href={buildNlsSideBySideUrl(CORRIDOR_CENTER.lat, CORRIDOR_CENTER.lon)}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-1.5 px-3 py-2 min-h-[40px] sm:min-h-[36px] rounded-lg bg-[#2B3A4A] text-white hover:bg-[#1E1C1A] text-xs font-semibold whitespace-nowrap"
+              className="inline-flex items-center justify-center gap-1.5 px-3 py-2 min-h-[42px] sm:min-h-[38px] rounded-xl bg-[#1F4E5F] text-white hover:bg-[#163B49] text-xs font-semibold whitespace-nowrap"
             >
               <span>NLS Side-by-Side</span>
               <ExternalLink className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
@@ -658,97 +669,45 @@ export default function HistoricMapTab({
           </div>
         </div>
 
-        {/* Row 2: Base Map, Historic OS Edition, and Time-Travel Slider */}
-        <div className="flex flex-col lg:flex-row lg:items-end gap-2 lg:gap-3">
-          {/* Base Map Toggle + Historic OS Layer Selector */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:flex lg:items-end gap-2 lg:gap-3 lg:shrink-0">
-            {/* Base Map Toggle */}
-            <div className="space-y-1 lg:shrink-0">
-              <span className="block text-[10px] font-mono-ref uppercase tracking-wider text-[#57524C]">
-                Modern Base Layer
-              </span>
-              {/* biome-ignore lint/a11y/useSemanticElements: flex button toggle group uses ARIA group instead of fieldset */}
-              <div className="flex gap-1" role="group" aria-label="Modern base layer">
-                {BASE_LAYERS.map((layer) => {
-                  const active = baseLayerId === layer.id;
-                  return (
-                    <button
-                      key={layer.id}
-                      type="button"
-                      aria-pressed={active}
-                      onClick={() => setBaseLayerId(layer.id)}
-                      className={`flex-1 lg:flex-none px-2.5 py-1 rounded-lg text-xs font-semibold border whitespace-nowrap transition-colors cursor-pointer ${
-                        active
-                          ? 'bg-[#2B3A4A] text-white border-[#2B3A4A]'
-                          : 'bg-[#F7F4EE] text-[#57524C] border-control-border hover:bg-[#EFEAE0]'
-                      }`}
-                    >
-                      {layer.shortLabel}
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-
-            {/* Historic OS Layer Selector */}
-            <div className="space-y-1 lg:w-[270px]">
-              <label
-                htmlFor="historic-os-select"
-                className="block text-[10px] font-mono-ref uppercase tracking-wider text-[#57524C]"
-              >
-                Historic OS Map Overlay (NLS)
-              </label>
-              <select
-                id="historic-os-select"
-                value={historicLayerId}
-                onChange={(e) => setHistoricLayerId(e.target.value as HistoricOverlayLayer['id'])}
-                className="w-full px-2.5 py-1 rounded-lg text-xs font-semibold bg-[#F7F4EE] text-[#1E1C1A] border border-control-border focus:border-[#2B3A4A]"
-              >
-                {HISTORIC_OVERLAYS.map((layer) => (
-                  <option key={layer.id} value={layer.id}>
-                    {layer.label}
-                  </option>
-                ))}
-              </select>
+        {/* Prominent 1888 vs Today Time-Travel Opacity Control */}
+        <div className="rounded-xl bg-[#FAF8F4] border border-[#E6DFD3] p-3 space-y-2">
+          <div className="flex flex-wrap sm:flex-nowrap items-center justify-between gap-2">
+            <label
+              htmlFor="time-travel-slider"
+              className="text-xs font-semibold text-[#1E1C1A] whitespace-nowrap"
+            >
+              Time-Travel Opacity (Today ↔ 1888 Map):{' '}
+              <strong className="text-[#9E3B2E]">{historicOpacity}%</strong>
+            </label>
+            {/* biome-ignore lint/a11y/useSemanticElements: flex button toggle group uses ARIA group instead of fieldset */}
+            <div
+              className="flex items-center gap-1.5 shrink-0"
+              role="group"
+              aria-label="Opacity presets"
+            >
+              {[
+                { label: 'Modern 0%', value: 0 },
+                { label: 'Split 50%', value: 50 },
+                { label: 'Historic 100%', value: 100 },
+              ].map((preset) => (
+                <button
+                  key={preset.value}
+                  type="button"
+                  onClick={() => setHistoricOpacity(preset.value)}
+                  aria-pressed={historicOpacity === preset.value}
+                  className={`px-2.5 py-1 rounded-full text-[11px] font-semibold border whitespace-nowrap cursor-pointer transition-colors ${
+                    historicOpacity === preset.value
+                      ? 'bg-[#9E3B2E] text-white border-[#9E3B2E]'
+                      : 'bg-white text-[#57524C] border-control-border hover:bg-[#EFEAE0]'
+                  }`}
+                >
+                  {preset.label}
+                </button>
+              ))}
             </div>
           </div>
-
-          {/* Time-Travel Opacity Slider */}
-          <div className="flex-1 min-w-0 space-y-1">
-            <div className="flex flex-wrap sm:flex-nowrap items-center justify-between gap-1.5">
-              <label
-                htmlFor="time-travel-slider"
-                className="text-[10px] font-mono-ref uppercase tracking-wider text-[#57524C] whitespace-nowrap"
-              >
-                Time-Travel Opacity: <strong className="text-[#9E3B2E]">{historicOpacity}%</strong>
-              </label>
-              {/* biome-ignore lint/a11y/useSemanticElements: flex button toggle group uses ARIA group instead of fieldset */}
-              <div
-                className="flex items-center gap-1 shrink-0"
-                role="group"
-                aria-label="Opacity presets"
-              >
-                {[
-                  { label: 'Modern 0%', value: 0 },
-                  { label: 'Split 50%', value: 50 },
-                  { label: 'Historic 100%', value: 100 },
-                ].map((preset) => (
-                  <button
-                    key={preset.value}
-                    type="button"
-                    onClick={() => setHistoricOpacity(preset.value)}
-                    aria-pressed={historicOpacity === preset.value}
-                    className={`px-1.5 py-0.5 rounded text-[11px] font-mono-ref border whitespace-nowrap cursor-pointer transition-colors ${
-                      historicOpacity === preset.value
-                        ? 'bg-[#9E3B2E] text-white border-[#9E3B2E]'
-                        : 'bg-[#F7F4EE] text-[#57524C] border-control-border hover:bg-[#EFEAE0]'
-                    }`}
-                  >
-                    {preset.label}
-                  </button>
-                ))}
-              </div>
-            </div>
+          <div className="flex items-center gap-2.5">
+            <span className="text-[11px] font-semibold text-[#57524C] shrink-0">Today</span>
             <input
               id="time-travel-slider"
               type="range"
@@ -760,6 +719,60 @@ export default function HistoricMapTab({
               aria-valuetext={`${historicOpacity}% historic map overlay`}
               className="w-full accent-[#9E3B2E] cursor-pointer"
             />
+            <span className="text-[11px] font-semibold text-[#9E3B2E] shrink-0">1888</span>
+          </div>
+        </div>
+
+        {/* Row 2: Base Map & Historic OS Edition */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:flex lg:items-end gap-2 lg:gap-3">
+          {/* Base Map Toggle */}
+          <div className="space-y-1 lg:shrink-0">
+            <span className="block text-[11px] font-semibold text-[#57524C]">
+              Modern Base Layer
+            </span>
+            {/* biome-ignore lint/a11y/useSemanticElements: flex button toggle group uses ARIA group instead of fieldset */}
+            <div className="flex gap-1" role="group" aria-label="Modern base layer">
+              {BASE_LAYERS.map((layer) => {
+                const active = baseLayerId === layer.id;
+                return (
+                  <button
+                    key={layer.id}
+                    type="button"
+                    aria-pressed={active}
+                    onClick={() => setBaseLayerId(layer.id)}
+                    className={`flex-1 lg:flex-none px-3 py-1.5 rounded-lg text-xs font-semibold border whitespace-nowrap transition-colors cursor-pointer ${
+                      active
+                        ? 'bg-[#2B3A4A] text-white border-[#2B3A4A]'
+                        : 'bg-[#F7F4EE] text-[#57524C] border-control-border hover:bg-[#EFEAE0]'
+                    }`}
+                  >
+                    {layer.shortLabel}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Historic OS Layer Selector */}
+          <div className="space-y-1 lg:w-[290px]">
+            <label
+              htmlFor="historic-os-select"
+              className="block text-[11px] font-semibold text-[#57524C]"
+            >
+              Historic OS Map Overlay (NLS)
+            </label>
+            <select
+              id="historic-os-select"
+              value={historicLayerId}
+              onChange={(e) => setHistoricLayerId(e.target.value as HistoricOverlayLayer['id'])}
+              className="w-full px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-[#F7F4EE] text-[#1E1C1A] border border-control-border focus:border-[#2B3A4A]"
+            >
+              {HISTORIC_OVERLAYS.map((layer) => (
+                <option key={layer.id} value={layer.id}>
+                  {layer.label}
+                </option>
+              ))}
+            </select>
           </div>
         </div>
 
@@ -883,7 +896,7 @@ export default function HistoricMapTab({
           {/* Compact Rail Mode Switcher when Guided Era Tour is Active */}
           {tourActive && (
             <div className="shrink-0 p-2.5 bg-[#F7F4EE] border-b border-surface-divider">
-              {/* biome-ignore lint/a11y/useSemanticElements: grid button toggle group uses ARIA group instead of fieldset */}
+              {/* biome-ignore lint/a11y/useSemanticElements: flex button toggle group uses ARIA group instead of fieldset */}
               <div
                 role="group"
                 aria-label="Side rail mode"
@@ -1082,16 +1095,13 @@ export default function HistoricMapTab({
                   </div>
                 )}
                 <div className="space-y-1.5">
-                  <div className="flex flex-wrap items-center gap-1.5 text-[11px] font-mono-ref">
-                    <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#2B3A4A] text-white font-semibold">
+                  <div className="flex flex-wrap items-center gap-1.5 text-xs">
+                    <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#1F4E5F] text-white font-semibold">
                       <Footprints className="w-3 h-3 shrink-0" aria-hidden="true" />
-                      <span>{selectedLandmarkWalk.label}</span>
+                      <span>{selectedLandmarkWalk.shortLabel}</span>
                     </span>
-                    <span className="px-2 py-0.5 rounded bg-[#9E3B2E]/10 text-[#9E3B2E]">
+                    <span className="px-2.5 py-0.5 rounded-full bg-[#9E3B2E]/10 text-[#9E3B2E] font-semibold">
                       {selectedLandmark.era}
-                    </span>
-                    <span className="px-2 py-0.5 rounded bg-[#EFEAE0] text-[#2B3A4A]">
-                      {selectedLandmark.gridRef}
                     </span>
                   </div>
                   <h3 className="text-base font-bold text-[#1E1C1A] leading-snug">
@@ -1166,17 +1176,35 @@ export default function HistoricMapTab({
                     )}
 
                     <div className="p-4 space-y-3.5">
-                      <p className="text-sm text-[#57524C] leading-relaxed">
-                        {selectedLandmark.summary}
+                      <p className="text-sm text-[#47423C] leading-relaxed">
+                        {selectedLandmarkStory
+                          ? selectedLandmarkStory.hook
+                          : selectedLandmark.summary}
                       </p>
 
-                      {/* Primary Lightbox & Gallery Buttons */}
+                      {/* Primary Story, Lightbox & Gallery Buttons */}
                       <div className="flex flex-wrap gap-2">
+                        {selectedLandmarkStory && onOpenStory && (
+                          <button
+                            type="button"
+                            onClick={() =>
+                              onOpenStory(selectedLandmarkStory, ENRICHED_LOCAL_STORIES)
+                            }
+                            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#9E3B2E] text-white hover:bg-[#7F2E24] text-xs font-semibold cursor-pointer"
+                          >
+                            <BookOpen className="w-3.5 h-3.5" aria-hidden="true" />
+                            <span>Read Full Story</span>
+                          </button>
+                        )}
                         {selectedGalleryItem && (
                           <button
                             type="button"
                             onClick={() => onSelectImage(selectedGalleryItem, GALLERY_ITEMS)}
-                            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#9E3B2E] text-white hover:bg-[#7F2E24] text-xs font-semibold cursor-pointer"
+                            className={`inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold cursor-pointer ${
+                              selectedLandmarkStory && onOpenStory
+                                ? 'bg-[#F7F4EE] text-[#1E1C1A] border border-control-border hover:bg-[#EFEAE0]'
+                                : 'bg-[#9E3B2E] text-white hover:bg-[#7F2E24]'
+                            }`}
                           >
                             <ImageIcon className="w-3.5 h-3.5" aria-hidden="true" />
                             <span>Open in Lightbox</span>
@@ -1186,7 +1214,7 @@ export default function HistoricMapTab({
                           <button
                             type="button"
                             onClick={onJumpToGallery}
-                            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#F7F4EE] text-[#2B3A4A] border border-control-border hover:bg-[#EFEAE0] text-xs font-semibold cursor-pointer"
+                            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#F7F4EE] text-[#2B3A4A] border border-control-border hover:bg-[#EFEAE0] text-xs font-semibold cursor-pointer"
                           >
                             <span>Browse Full Gallery</span>
                           </button>
@@ -1295,8 +1323,14 @@ export default function HistoricMapTab({
                     role="tabpanel"
                     id="inspector-panel-sources"
                     aria-labelledby="inspector-tab-sources"
-                    className="p-4"
+                    className="p-4 space-y-3"
                   >
+                    <p className="text-xs font-mono-ref text-[#57524C]">
+                      OS Grid Ref:{' '}
+                      <strong className="text-[#1E1C1A]">{selectedLandmark.gridRef}</strong> ·{' '}
+                      {selectedLandmark.lat.toFixed(5)}°N,{' '}
+                      {Math.abs(selectedLandmark.lon).toFixed(5)}°W
+                    </p>
                     <CitationList
                       sourceIds={selectedLandmark.sourceIds}
                       sources={SOURCES}
@@ -1454,20 +1488,14 @@ export default function HistoricMapTab({
                   }`}
                 >
                   <div className="flex items-center justify-between gap-2">
-                    <span className="inline-flex items-center gap-1 text-xs font-mono-ref text-[#2B3A4A] font-semibold">
+                    <span className="inline-flex items-center gap-1 text-xs text-[#1F4E5F] font-semibold">
                       <Footprints className="w-3 h-3 shrink-0 text-[#9E3B2E]" aria-hidden="true" />
-                      <span>{walk.label}</span>
+                      <span>{walk.shortLabel}</span>
                     </span>
-                    <span className="text-[11px] font-mono-ref text-[#57524C]">{landmark.era}</span>
+                    <span className="text-[11px] text-[#57524C] font-medium">{landmark.era}</span>
                   </div>
                   <p className="text-sm font-semibold text-[#1E1C1A]">{landmark.shortTitle}</p>
-                  <div className="flex items-center justify-between gap-2 text-xs text-[#57524C]">
-                    <span>{landmark.category}</span>
-                    <span className="inline-flex items-center gap-0.5 font-mono-ref text-[11px]">
-                      <MapPin className="w-3 h-3 shrink-0" aria-hidden="true" />
-                      {landmark.gridRef}
-                    </span>
-                  </div>
+                  <p className="text-xs text-[#57524C]">{landmark.category}</p>
                 </button>
               </li>
             );
