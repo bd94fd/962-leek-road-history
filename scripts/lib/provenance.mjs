@@ -3,9 +3,18 @@ import {
   DISALLOWED_DOMAIN_REGEX,
   DISALLOWED_DOMAINS,
   EXCLUDED_HOMONYM_REGEX,
+  EXCLUDED_TNA_ID_REGEX,
+  EXCLUDED_TNA_IDS,
+  isExcludedTnaId,
 } from './ingestion-gate.mjs';
 
-export { DISALLOWED_DOMAIN_REGEX, DISALLOWED_DOMAINS };
+export {
+  DISALLOWED_DOMAIN_REGEX,
+  DISALLOWED_DOMAINS,
+  EXCLUDED_TNA_ID_REGEX,
+  EXCLUDED_TNA_IDS,
+  isExcludedTnaId,
+};
 
 /**
  * Canonical homonym exclusion pattern covering Norton Green / Ball Lane (ST6 8PE).
@@ -57,11 +66,13 @@ export function parseSourcesContent(content, sourceLabel = 'src/data/sources.ts'
     const urlMatch = block.match(/\burl\s*:\s*['"]([^'"]+)['"]/);
     const accessNoteMatch = block.match(/\baccessNote\s*:\s*['"]([^'"]+)['"]/);
     const archiveRefMatch = block.match(/\barchiveRef\s*:\s*['"]([^'"]+)['"]/);
+    const sourceTierMatch = block.match(/\bsourceTier\s*:\s*['"](primary|official|secondary)['"]/);
     const url = urlMatch ? urlMatch[1].trim() : null;
     const accessNote = accessNoteMatch ? accessNoteMatch[1].trim() : null;
     const archiveRef = archiveRefMatch ? archiveRefMatch[1].trim() : null;
+    const sourceTier = sourceTierMatch ? sourceTierMatch[1] : null;
 
-    entries.set(id, { id, url, accessNote, archiveRef, sourceLabel });
+    entries.set(id, { id, url, accessNote, archiveRef, sourceTier, sourceLabel });
 
     if (url) {
       const existingIds = idsByUrl.get(url) ?? [];

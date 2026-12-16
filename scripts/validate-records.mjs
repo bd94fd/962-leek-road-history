@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { isExcludedTnaId, validateCandidateSecondaryLead } from './lib/ingestion-gate.mjs';
 import {
   DISALLOWED_DOMAIN_REGEX,
   EXCLUDED_HOMONYM_RE as EXCLUDED_HOMONYM_REGEX,
@@ -13,11 +14,22 @@ const ROOT = path.resolve(import.meta.dirname, '..');
 
 export const DEFAULT_SCHEMA_PATH = path.join(ROOT, 'src', 'data', 'archivalRecords.schema.json');
 export const DEFAULT_DATA_PATH = path.join(ROOT, 'src', 'data', 'archivalRecords.json');
+export const DEFAULT_SECONDARY_LEADS_SCHEMA_PATH = path.join(
+  ROOT,
+  'src',
+  'data',
+  'secondaryLeads.schema.json'
+);
+export const DEFAULT_SECONDARY_LEADS_PATH = path.join(ROOT, 'src', 'data', 'secondaryLeads.json');
 export const DEFAULT_OVERVIEW_SOURCES_PATH = path.join(ROOT, 'src', 'data', 'overviewSources.ts');
 export const DEFAULT_SOURCES_PATH = path.join(ROOT, 'src', 'data', 'sources.ts');
 export const DEFAULT_OVERVIEW_DATA_PATH = path.join(ROOT, 'src', 'data', 'overviewData.ts');
 
 const UNCITED_LEGACY_SPAN_REGEX = /1911[-–]1934\+|c\.\s*1912[-–]1947/i;
+const PENDING_VERIFICATION_TEXT_REGEX =
+  /pending\s+(?:direct\s+|primary\s+|archival\s+)?verification|verification\s+pending|unverified\s+lead/i;
+const ACCESS_NOTE_UNVERIFIED_REGEX =
+  /secondary\s+only|not\s+yet\s+verified|pending\s+verification/i;
 
 const VALID_BRIDGE_TYPES = new Set([
   'tna_ir58_ir132',
@@ -50,7 +62,7 @@ export function loadDefinedSourceIds(
   return parseSourceFiles(paths).definedSourceIds;
 }
 
-export function validateArchivalDataset(dataset, schema, definedSourceIds) {
+export function validateArchivalDataset(dataset, schema, definedSourceIds, sourceMetaById = null) {
   const errors = [];
 
   // 1. JSON Schema validation
@@ -72,10 +84,31 @@ export function validateArchivalDataset(dataset, schema, definedSourceIds) {
     }
   };
 
+  const checkSourceTier = (sourceIds, loc) => {
+    if (!sourceMetaById || !Array.isArray(sourceIds) || sourceIds.length === 0) return;
+    const tiers = sourceIds.map((id) => sourceMetaById.get(id)?.sourceTier).filter(Boolean);
+    if (!tiers.includes('primary') && !tiers.includes('official')) {
+      errors.push(
+        `${loc}: must cite at least one sourceId with sourceTier "primary" or "official"`
+      );
+    }
+  };
+
   const checkUrl = (url, loc) => {
     if (!url) return;
     if (DISALLOWED_DOMAIN_REGEX.test(url)) {
       errors.push(`${loc}: disallowed secondary domain in URL "${url}"`);
+    }
+    if (isExcludedTnaId(url)) {
+      errors.push(
+        `${loc}: contains excluded Lincolnshire homonym TNA Discovery ID in URL "${url}"`
+      );
+    }
+  };
+
+  const checkExcludedTnaText = (text, loc) => {
+    if (typeof text === 'string' && isExcludedTnaId(text)) {
+      errors.push(`${loc}: contains excluded Lincolnshire homonym TNA Discovery ID`);
     }
   };
 
@@ -92,9 +125,16 @@ export function validateArchivalDataset(dataset, schema, definedSourceIds) {
         archiveIds.add(archive.id);
       }
       checkSourceIds(archive?.sourceIds, loc);
+      checkSourceTier(archive?.sourceIds, loc);
       checkUrl(archive?.sourceUrl, loc);
+      checkExcludedTnaText(archive?.archiveReference, `${loc}.archiveReference`);
+      checkExcludedTnaText(archive?.sourceCitation, `${loc}.sourceCitation`);
+      checkExcludedTnaText(archive?.detail, `${loc}.detail`);
       allArchiveRefsText.push(archive?.archiveReference ?? '');
       if (Array.isArray(archive?.archiveReferences)) {
+        for (const ref of archive.archiveReferences) {
+          checkExcludedTnaText(ref, `${loc}.archiveReferences`);
+        }
         allArchiveRefsText.push(...archive.archiveReferences);
       }
     });
@@ -129,13 +169,49 @@ export function validateArchivalDataset(dataset, schema, definedSourceIds) {
       checkSourceIds(record?.sourceIds, loc);
       checkUrl(record?.sourceUrl, loc);
 
-      // Strict Norton Green / ST6 8PE exclusion across address, transcription, and notes
+      const isVerifiedTranscription =
+        record?.transcriptionStatus === 'verified' || record?.evidenceConfidence === 'verified';
+      if (isVerifiedTranscription) {
+        checkSourceTier(record?.sourceIds, loc);
+        if (
+          typeof record?.sourceCitation === 'string' &&
+          PENDING_VERIFICATION_TEXT_REGEX.test(record.sourceCitation)
+        ) {
+          errors.push(
+            `${loc}.sourceCitation: verified record cannot state that verification is still pending`
+          );
+        }
+        if (
+          typeof record?.resident?.biography === 'string' &&
+          PENDING_VERIFICATION_TEXT_REGEX.test(record.resident.biography)
+        ) {
+          errors.push(
+            `${loc}.resident.biography: verified resident cannot state that verification is still pending`
+          );
+        }
+        if (sourceMetaById && Array.isArray(record?.sourceIds)) {
+          const allUnverifiedAccessNotes =
+            record.sourceIds.length > 0 &&
+            record.sourceIds.every((id) => {
+              const note = sourceMetaById.get(id)?.accessNote;
+              return typeof note === 'string' && ACCESS_NOTE_UNVERIFIED_REGEX.test(note);
+            });
+          if (allUnverifiedAccessNotes) {
+            errors.push(
+              `${loc}: verified record cites only sources whose accessNote marks them unverified / secondary-only`
+            );
+          }
+        }
+      }
+
+      // Strict Norton Green / ST6 8PE & Lincolnshire homonym exclusion across address, transcription, and notes
       for (const field of ['archiveReference', 'sourceCitation', 'transcriptionText', 'notes']) {
         if (typeof record?.[field] === 'string' && EXCLUDED_HOMONYM_REGEX.test(record[field])) {
           errors.push(
-            `${loc}.${field}: contains excluded Norton Green / ST6 8PE homonym reference`
+            `${loc}.${field}: contains excluded Norton Green / ST6 8PE / Lincolnshire homonym reference`
           );
         }
+        checkExcludedTnaText(record?.[field], `${loc}.${field}`);
       }
       if (record?.historicAddress) {
         for (const field of ['addressAsRecorded', 'postcode', 'parish']) {
@@ -266,9 +342,59 @@ export function validateArchivalDataset(dataset, schema, definedSourceIds) {
       for (const field of ['subject', 'archiveReference', 'sourceCitation', 'notes']) {
         if (typeof task?.[field] === 'string' && EXCLUDED_HOMONYM_REGEX.test(task[field])) {
           errors.push(
-            `${loc}.${field}: contains excluded Norton Green / ST6 8PE homonym reference`
+            `${loc}.${field}: contains excluded Norton Green / ST6 8PE / Lincolnshire homonym reference`
           );
         }
+        checkExcludedTnaText(task?.[field], `${loc}.${field}`);
+      }
+    });
+  }
+
+  return errors;
+}
+
+export function validateSecondaryLeadsDataset(
+  secondaryDataset,
+  secondarySchema,
+  archivalDataset = null
+) {
+  const errors = [];
+  errors.push(...validateAgainstSchema(secondaryDataset, secondarySchema, secondarySchema, '$'));
+
+  if (!secondaryDataset || typeof secondaryDataset !== 'object') {
+    return errors;
+  }
+
+  const archivalRecordIds = new Set(
+    Array.isArray(archivalDataset?.transcriptions)
+      ? archivalDataset.transcriptions.map((r) => r?.id).filter(Boolean)
+      : []
+  );
+
+  if (Array.isArray(secondaryDataset.leads)) {
+    const leadIds = new Set();
+    secondaryDataset.leads.forEach((lead, idx) => {
+      const loc = `$.leads[${idx}] (${lead?.id ?? 'unknown'})`;
+      if (lead?.id) {
+        if (leadIds.has(lead.id)) {
+          errors.push(`${loc}: duplicate secondary lead id "${lead.id}"`);
+        }
+        leadIds.add(lead.id);
+      }
+
+      const gate = validateCandidateSecondaryLead(lead, { schema: secondarySchema });
+      for (const reason of gate.errors) {
+        errors.push(`${loc}: ${reason}`);
+      }
+
+      if (
+        lead?.promotedRecordId &&
+        archivalDataset &&
+        !archivalRecordIds.has(lead.promotedRecordId)
+      ) {
+        errors.push(
+          `${loc}.promotedRecordId: "${lead.promotedRecordId}" does not exist in src/data/archivalRecords.json`
+        );
       }
     });
   }
@@ -302,11 +428,40 @@ function runCli() {
 
   const parsedSources = parseSourceFiles([DEFAULT_OVERVIEW_SOURCES_PATH, DEFAULT_SOURCES_PATH]);
   const definedSourceIds = parsedSources.definedSourceIds;
-  const errors = validateArchivalDataset(dataset, schema, definedSourceIds);
+  const errors = validateArchivalDataset(dataset, schema, definedSourceIds, parsedSources.entries);
   for (const dup of parsedSources.duplicateIds) {
     errors.push(
       `Duplicate sourceId "${dup.id}" defined in both ${dup.firstSource} and ${dup.duplicateSource}`
     );
+  }
+
+  let secondaryLeadCount = 0;
+  if (path.resolve(targetPath) === path.resolve(DEFAULT_DATA_PATH)) {
+    if (!fs.existsSync(DEFAULT_SECONDARY_LEADS_SCHEMA_PATH)) {
+      errors.push(`Missing secondary leads schema: ${DEFAULT_SECONDARY_LEADS_SCHEMA_PATH}`);
+    } else if (!fs.existsSync(DEFAULT_SECONDARY_LEADS_PATH)) {
+      errors.push(`Missing secondary leads dataset: ${DEFAULT_SECONDARY_LEADS_PATH}`);
+    } else {
+      try {
+        const secondarySchema = JSON.parse(
+          fs.readFileSync(DEFAULT_SECONDARY_LEADS_SCHEMA_PATH, 'utf8')
+        );
+        const secondaryDataset = JSON.parse(fs.readFileSync(DEFAULT_SECONDARY_LEADS_PATH, 'utf8'));
+        const secondaryErrors = validateSecondaryLeadsDataset(
+          secondaryDataset,
+          secondarySchema,
+          dataset
+        );
+        for (const err of secondaryErrors) {
+          errors.push(`src/data/secondaryLeads.json ${err}`);
+        }
+        secondaryLeadCount = Array.isArray(secondaryDataset.leads)
+          ? secondaryDataset.leads.length
+          : 0;
+      } catch (err) {
+        errors.push(`Failed to parse secondaryLeads.json or schema: ${err.message}`);
+      }
+    }
   }
 
   // Verify precomputed Overview summary values stay in sync with canonical archivalRecords.json
@@ -382,7 +537,7 @@ function runCli() {
   ).length;
 
   console.log(
-    `Archival records validation passed: ${verifiedResidents} verified resident records, ${dataset.archives.length} archive ingestion templates, ${dataset.followUpTasks.length} follow-up tasks, 0 provenance errors.`
+    `Archival records validation passed: ${verifiedResidents} verified resident records, ${dataset.archives.length} archive ingestion templates, ${dataset.followUpTasks.length} follow-up tasks, ${secondaryLeadCount} quarantined secondary leads, 0 provenance errors.`
   );
 }
 

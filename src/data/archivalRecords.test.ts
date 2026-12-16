@@ -77,11 +77,11 @@ describe('Schema-validated archival transcription dataset & deriveHistory', () =
     );
   });
 
-  it('derives all 8 verified residents with attested dates, No. 16 Callear, Procter BMD variant, and excludes unconfirmed leads', () => {
+  it('derives all 6 verified residents with attested dates, No. 16 Callear, verbatim Dutton occupation, and quarantines unconfirmed leads', () => {
     const residents = deriveResidents(ARCHIVAL_DATASET);
     const nums = residents.map((r) => r.numericOrder);
 
-    expect(residents).toHaveLength(8);
+    expect(residents).toHaveLength(6);
     expect(Math.min(...nums)).toBe(16);
     expect(Math.max(...nums)).toBe(81);
 
@@ -90,21 +90,22 @@ describe('Schema-validated archival transcription dataset & deriveHistory', () =
     expect(no16).toBeDefined();
     expect(no16?.name).toBe('W. Callear');
 
+    // No. 81 Thomas Dutton carries verbatim London Gazette occupation
+    const no81 = residents.find((r) => r.oldNo === 'No. 81');
+    expect(no81).toBeDefined();
+    expect(no81?.tradeOrRole).toContain("Potter's Manager");
+
     // No uncited legacy date spans
     for (const resident of residents) {
       expect(resident.dates).not.toMatch(/1911[-–]1934\+|c\.\s*1912[-–]1947/i);
       expect(resident.biography).not.toMatch(/1911[-–]1934\+|c\.\s*1912[-–]1947/i);
     }
 
-    // No. 77 displays Procter BMD surname variant (LGN/12B/093)
-    const no77 = residents.find((r) => r.oldNo === 'No. 77');
-    expect(no77).toBeDefined();
-    expect(no77?.name).toContain('Procter');
-    expect(no77?.biography).toContain('LGN/12B/093');
-
-    // Unconfirmed leads (e.g. Shelton Iron & Steel) do not leak into verified RESIDENTS
+    // Unconfirmed leads (No. 57 Matthews, No. 77 Proctor, Shelton Iron & Steel) do not leak into verified RESIDENTS
     const serialized = JSON.stringify(residents);
     expect(serialized).not.toContain('Shelton Iron');
+    expect(serialized).not.toContain('Procter');
+    expect(serialized).not.toContain('Matthews');
   });
 
   it('keeps 962 pre-1950s number unproven until a verified numbering-bridge links bay 13, then resolves automatically', () => {

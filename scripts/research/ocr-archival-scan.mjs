@@ -18,34 +18,47 @@ import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { parseArgs as nodeParseArgs } from 'node:util';
+import { loadDefinedSourceIds } from '../validate-records.mjs';
 import { fetchJson, runMain, USER_AGENT, writeJsonFile } from './lib.mjs';
 
 const DEFAULT_MODEL = 'Qwen/Qwen2.5-VL-7B-Instruct';
 const OCR_USER_AGENT = USER_AGENT.replace('polite-research-script', 'archival-ocr-helper');
+const VALID_RECORD_TYPES = new Set([
+  'resident_attestation',
+  'numbering_bridge',
+  'archive_slot',
+  'unconfirmed_lead',
+]);
+const VALID_PARISHES = new Set(['Bucknall', 'Hanley', 'Bucknall / Hanley', 'Stoke-on-Trent']);
 
 function printHelp() {
   console.log(`Usage: node scripts/research/ocr-archival-scan.mjs --input <image> [options]
 
 Transcribes a scanned archival document (deed, directory page, valuation sheet,
 or newspaper clipping) into a structured JSON draft compatible with
-src/data/archivalRecords.json.
+src/data/archivalRecords.schema.json (#/$defs/TranscriptionRecord).
 
 Options:
-  --input <path>        Path to local PNG/JPG/TIFF scan (required)
-  --out <path>          Write JSON transcription draft to file (default: stdout)
-  --model <hf-model>    Hugging Face model ID (default: ${DEFAULT_MODEL})
-                        Also supports OCR models like microsoft/trocr-base-printed
-  --local               Use local open-source 'tesseract' CLI instead of HF Inference API
-  --archive-ref <ref>   Archival reference (e.g. "TNA IR 58/79861" or "SD 1085")
-  --record-type <type>  Record type (default: "directory_or_deed_scan")
-  --help, -h            Show this help message
+  --input <path>            Path to local PNG/JPG/TIFF scan (required)
+  --out <path>              Write JSON transcription draft to file (default: stdout)
+  --model <hf-model>        Hugging Face model ID (default: ${DEFAULT_MODEL})
+                            Also supports OCR models like microsoft/trocr-base-printed
+  --local                   Use local open-source 'tesseract' CLI instead of HF Inference API
+  --archive-ref <ref>       Archival reference (e.g. "TNA IR 58/79861" or "SD 1085")
+  --record-type <type>      Record type: resident_attestation | numbering_bridge | archive_slot | unconfirmed_lead (default: "unconfirmed_lead")
+  --repository-code <code>  Repository code (default: "SCA")
+  --source-citation <text>  Human-readable source citation (default derived from archive-ref and scan filename)
+  --source-id <id>          Valid SourceId from src/data/sources.ts (repeatable; default: "stoke_archives_renumbering")
+  --parish <parish>         Parish: Bucknall | Hanley | Bucknall / Hanley | Stoke-on-Trent (default: "Hanley")
+  --numeric-order <n>       Optional numeric house order (1..200)
+  --help, -h                Show this help message
 
 Environment variables:
-  HF_TOKEN              Free Hugging Face API token (https://huggingface.co/settings/tokens)
+  HF_TOKEN                  Free Hugging Face API token (https://huggingface.co/settings/tokens)
 
 Examples:
   HF_TOKEN=hf_xxx npm run research:ocr -- --input scan.png --archive-ref "SD 1085" --out draft.json
-  npm run research:ocr -- --input scan.png --local --out draft.json
+  npm run research:ocr -- --input scan.png --local --repository-code TNA --source-id tna_ir58_valuation --out draft.json
 `);
 }
 
@@ -61,8 +74,45 @@ export function parseArgs(argv) {
       model: { type: 'string' },
       'archive-ref': { type: 'string' },
       'record-type': { type: 'string' },
+      'repository-code': { type: 'string' },
+      'source-citation': { type: 'string' },
+      'source-id': { type: 'string', multiple: true },
+      parish: { type: 'string' },
+      'numeric-order': { type: 'string' },
     },
   });
+
+  const recordType =
+    typeof values['record-type'] === 'string' && values['record-type']
+      ? values['record-type']
+      : 'unconfirmed_lead';
+  if (!VALID_RECORD_TYPES.has(recordType)) {
+    throw new RangeError(
+      `Invalid --record-type "${recordType}": must be one of ${[...VALID_RECORD_TYPES].join(', ')}`
+    );
+  }
+
+  const parish = typeof values.parish === 'string' && values.parish ? values.parish : 'Hanley';
+  if (!VALID_PARISHES.has(parish)) {
+    throw new RangeError(
+      `Invalid --parish "${parish}": must be one of ${[...VALID_PARISHES].join(', ')}`
+    );
+  }
+
+  let numericOrder;
+  if (typeof values['numeric-order'] === 'string' && values['numeric-order'].trim() !== '') {
+    const parsed = Number.parseInt(values['numeric-order'], 10);
+    if (!Number.isInteger(parsed) || parsed < 1 || parsed > 200) {
+      throw new RangeError(
+        `Invalid --numeric-order "${values['numeric-order']}": must be an integer between 1 and 200`
+      );
+    }
+    numericOrder = parsed;
+  }
+
+  const rawSourceIds = Array.isArray(values['source-id'])
+    ? values['source-id'].filter((id) => typeof id === 'string' && id.trim().length > 0)
+    : [];
 
   return {
     input: typeof values.input === 'string' && values.input ? values.input : null,
@@ -73,10 +123,18 @@ export function parseArgs(argv) {
       typeof values['archive-ref'] === 'string' && values['archive-ref']
         ? values['archive-ref']
         : 'UNASSIGNED_REF',
-    recordType:
-      typeof values['record-type'] === 'string' && values['record-type']
-        ? values['record-type']
-        : 'directory_or_deed_scan',
+    recordType,
+    repositoryCode:
+      typeof values['repository-code'] === 'string' && values['repository-code']
+        ? values['repository-code']
+        : 'SCA',
+    sourceCitation:
+      typeof values['source-citation'] === 'string' && values['source-citation']
+        ? values['source-citation']
+        : null,
+    sourceIds: rawSourceIds.length > 0 ? rawSourceIds : ['stoke_archives_renumbering'],
+    parish,
+    numericOrder,
     help: Boolean(values.help),
   };
 }
@@ -170,30 +228,70 @@ async function runHuggingFaceOcr(inputPath, model, token) {
   return { engine: `huggingface-vlm:${model}`, text };
 }
 
-function buildArchivalDraft({ inputPath, archiveRef, recordType, engine, text }) {
+export function buildArchivalDraft({
+  inputPath,
+  archiveRef = 'UNASSIGNED_REF',
+  recordType = 'unconfirmed_lead',
+  repositoryCode = 'SCA',
+  sourceCitation = null,
+  sourceIds = ['stoke_archives_renumbering'],
+  parish = 'Hanley',
+  numericOrder,
+  engine = 'tesseract-local',
+  text = '',
+  definedSourceIds = loadDefinedSourceIds(),
+}) {
+  if (!VALID_RECORD_TYPES.has(recordType)) {
+    throw new RangeError(
+      `Invalid recordType "${recordType}": must be one of ${[...VALID_RECORD_TYPES].join(', ')}`
+    );
+  }
+  if (!VALID_PARISHES.has(parish)) {
+    throw new RangeError(
+      `Invalid parish "${parish}": must be one of ${[...VALID_PARISHES].join(', ')}`
+    );
+  }
+
+  const normalizedSourceIds = Array.isArray(sourceIds) && sourceIds.length > 0 ? sourceIds : [];
+  if (normalizedSourceIds.length === 0) {
+    throw new Error('At least one valid sourceId is required for an archival OCR draft.');
+  }
+  for (const sid of normalizedSourceIds) {
+    if (!definedSourceIds.has(sid)) {
+      throw new Error(`Unknown --source-id "${sid}": must be defined in src/data/sources.ts`);
+    }
+  }
+
+  const scanFilename = path.basename(inputPath);
   const baseName = path
     .basename(inputPath, path.extname(inputPath))
     .replace(/[^a-z0-9]+/gi, '_')
+    .replace(/^_+|_+$/g, '')
     .toLowerCase();
+  const safeBase = baseName || 'scan';
+  const trimmedText = String(text ?? '').trim();
+  const historicAddress = {
+    addressAsRecorded: 'VERIFY_FROM_TRANSCRIPTION',
+    parish,
+  };
+  if (typeof numericOrder === 'number' && Number.isInteger(numericOrder)) {
+    historicAddress.numericOrder = numericOrder;
+  }
+
   return {
-    id: `ocr_draft_${baseName}_${Date.now()}`,
+    id: `ocr_draft_${safeBase}_${Date.now()}`,
     recordType,
-    transcriptionStatus: 'draft',
-    evidenceConfidence: 'unconfirmed',
+    repositoryCode,
     archiveReference: archiveRef,
-    sourceImage: path.basename(inputPath),
-    transcriptionText: text,
-    historicAddress: {
-      terraceName: 'Trent Terrace',
-      addressAsRecorded: 'VERIFY_FROM_TRANSCRIPTION',
-      numericOrder: null,
-    },
-    verificationNotes:
-      'Auto-generated OCR draft. Review verbatim against the original scan and confirm Bucknall / Hanley (ST1 6AT) provenance (excluding Norton Green ST6 8PE) before adding to src/data/archivalRecords.json.',
-    ocrMetadata: {
-      engine,
-      generatedAt: new Date().toISOString(),
-    },
+    transcriptionStatus: trimmedText ? 'transcribed' : 'pending',
+    evidenceConfidence: 'unconfirmed',
+    sourceCitation:
+      sourceCitation ??
+      `${repositoryCode} ${archiveRef} (OCR scan ${scanFilename}; unconfirmed draft pending human verification)`,
+    sourceIds: normalizedSourceIds,
+    historicAddress,
+    transcriptionText: trimmedText || 'No text extracted — inspect scan manually.',
+    notes: `Auto-generated OCR draft from ${scanFilename} using ${engine} at ${new Date().toISOString()}. Review verbatim against the original scan and confirm Bucknall / Hanley (ST1 6AT) provenance before promoting to src/data/archivalRecords.json.`,
   };
 }
 
@@ -233,6 +331,11 @@ async function main() {
     inputPath,
     archiveRef: opts.archiveRef,
     recordType: opts.recordType,
+    repositoryCode: opts.repositoryCode,
+    sourceCitation: opts.sourceCitation,
+    sourceIds: opts.sourceIds,
+    parish: opts.parish,
+    numericOrder: opts.numericOrder,
     engine: ocrResult.engine,
     text: ocrResult.text,
   });

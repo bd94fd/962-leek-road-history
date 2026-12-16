@@ -76,11 +76,22 @@ describe('scripts/lib/ingestion-gate.mjs — homonym, domain, and candidate sche
       'scripts/lib/ingestion-gate.mjs'
     );
 
-    expect(DISALLOWED_DOMAINS).toEqual(['wikipedia.org', 'geni.com']);
+    expect(DISALLOWED_DOMAINS).toEqual([
+      'wikipedia.org',
+      'geni.com',
+      '192.com',
+      'propertyauctions.io',
+      'housesforsaletorent.co.uk',
+      'plota.co.uk',
+    ]);
     expect(isDisallowedUrl('https://wikipedia.org/wiki/Bucknall')).toBe(true);
     expect(isDisallowedUrl('https://en.wikipedia.org/wiki/Bucknall')).toBe(true);
     expect(isDisallowedUrl('https://www.geni.com/people/John-Doe/1234')).toBe(true);
     expect(isDisallowedUrl('https://geni.com/surnames/leese')).toBe(true);
+    expect(isDisallowedUrl('https://www.192.com/atoz/people/stoke-on-trent/')).toBe(true);
+    expect(isDisallowedUrl('https://propertyauctions.io/lot/956-leek-road')).toBe(true);
+    expect(isDisallowedUrl('https://www.housesforsaletorent.co.uk/st1-6at')).toBe(true);
+    expect(isDisallowedUrl('https://www.plota.co.uk/st1-6at')).toBe(true);
 
     expect(isDisallowedUrl('https://discovery.nationalarchives.gov.uk/details/r/C1657094')).toBe(
       false

@@ -37,8 +37,8 @@ export const TERRACE_SALES: TerraceSale[] = [
     earliest: 'Jun 2000 (£29,000)',
     latest: 'Jun 2000 (£29,000)',
     notes:
-      'Bay 1 corner florist shop (with 938a flat, 64 m² E) abutting 940; CEPC 9020-4945-0303-6430-5060',
-    sourceIds: ['hmlr_price_paid', 'epc_938'],
+      'Bay 1 corner florist shop (with 938a flat, 64 m² E, valid until 1 May 2028) abutting 940; CEPC 9020-4945-0303-6430-5060 & EPC 0759-2872-7551-9708-4895',
+    sourceIds: ['hmlr_price_paid', 'epc_938', 'epc_938a'],
   },
   {
     houseNo: '940',

@@ -16,10 +16,64 @@ export interface AuditCorrection {
 export interface TimelineEvent {
   id: string;
   year: string;
-  era: 'Medieval' | 'Victorian' | 'Edwardian & WWI' | 'Interwar & WWII' | 'Post-War' | 'Modern';
+  era:
+    | 'Medieval'
+    | 'Georgian'
+    | 'Victorian'
+    | 'Edwardian & WWI'
+    | 'Interwar & WWII'
+    | 'Post-War'
+    | 'Modern';
   title: string;
   detail: string;
   sourceIds: SourceId[];
+}
+
+export type CorridorLocality =
+  | '962 Leek Road'
+  | 'Trent Terrace'
+  | 'Milton'
+  | 'Abbey Hulton'
+  | 'Bucknall'
+  | 'Birches Head'
+  | 'Carmountside'
+  | 'Foxley'
+  | 'Caldon Canal';
+
+export type SecondaryLeadCategory =
+  'local_blog' | 'heritage_site' | 'parish_page' | 'society_page' | 'regional_article';
+
+export type SecondaryLeadStatus = 'unverified' | 'in_review' | 'promoted' | 'rejected';
+
+export interface CitedPrimaryReference {
+  repository: string;
+  reference: string;
+  notes?: string;
+}
+
+export interface SecondaryLead {
+  id: string;
+  sourceCategory: SecondaryLeadCategory;
+  sourceTitle: string;
+  sourceUrl: string;
+  retrievedDate: string;
+  verificationStatus: SecondaryLeadStatus;
+  evidenceConfidence: 'unconfirmed';
+  claims: string[];
+  dates: string[];
+  personalNames: string[];
+  placeNames: string[];
+  localityTags: CorridorLocality[];
+  citedPrimaryReferences: CitedPrimaryReference[];
+  promotedRecordId?: string;
+  notes?: string;
+}
+
+export interface SecondaryLeadsDataset {
+  $schema?: string;
+  datasetVersion: string;
+  quarantinePolicy: string;
+  leads: SecondaryLead[];
 }
 
 export interface ComparisonPair {

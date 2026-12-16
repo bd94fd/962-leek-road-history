@@ -81,9 +81,41 @@ export const TIMELINE_SPATIAL_LAYERS: Readonly<Record<TimelineEraFilter, Timelin
       { landmarkId: 'river-trent-bucknall-park', label: 'River Trent', xPercent: 48, yPercent: 52 },
     ],
   },
+  Georgian: {
+    era: 'Georgian',
+    heading: 'Georgian Parish, Caldon Canal & Land Tax (1719–1836)',
+    mapFile: 'commons_1775_yates_north_staffordshire.jpg',
+    mapLabel: 'William Yates Map of North Staffordshire (1775)',
+    alternateMapFiles: [
+      'commons_1818_1819_greenwood_walker_staffordshire.jpg',
+      'commons_1836_osd_346_stoke.jpg',
+    ],
+    summary:
+      'During the Georgian period, William Shallcross endowed Bucknall School (1719), the Caldon Canal corridor opened parallel to the Hanley–Bucknall road (1777), and the 1798 Land Tax mapped parish freeholds ahead of the 1840 turnpike.',
+    eraPlateFiles: [
+      'commons_1775_yates_north_staffordshire.jpg',
+      'commons_1818_1819_greenwood_walker_staffordshire.jpg',
+      'commons_1836_osd_346_stoke.jpg',
+    ],
+    landmarks: [
+      {
+        landmarkId: 'st-mary-the-virgin-church-bucknall',
+        label: 'Bucknall Village',
+        xPercent: 58,
+        yPercent: 60,
+      },
+      {
+        landmarkId: 'caldon-canal-cromer-road-bridge',
+        label: 'Caldon Canal',
+        xPercent: 30,
+        yPercent: 48,
+      },
+      { landmarkId: 'bucknall-flint-mill', label: 'Flint Mill', xPercent: 48, yPercent: 68 },
+    ],
+  },
   Victorian: {
     era: 'Victorian',
-    heading: 'Turnpike, Tithe, Railway & Collieries (1719–1899)',
+    heading: 'Turnpike, Tithe, Railway & Collieries (1840–1899)',
     mapFile: 'commons_1883_1894_os_six_inch_staffs_012_sw.jpg',
     mapLabel: 'OS Six-Inch Staffs 012-SW (1883–1894)',
     alternateMapFiles: [

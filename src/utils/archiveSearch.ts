@@ -1,4 +1,5 @@
-import { CHECKLIST } from '../data/checklistData';
+import { CHECKLIST, FOLLOW_UP_TASKS, UNCONFIRMED_LEADS } from '../data/checklistData';
+import type { FollowUpTask, UnconfirmedLeadItem } from '../data/deriveHistory';
 import { GALLERY_ITEMS } from '../data/galleryData';
 import {
   ENRICHED_LOCAL_STORIES,
@@ -23,6 +24,8 @@ import type {
 import type { TabId } from './hashState';
 import {
   getChecklistRecordId,
+  getFollowUpRecordId,
+  getLeadRecordId,
   getOverviewAuditId,
   getOverviewContextId,
   getOverviewFactId,
@@ -101,6 +104,23 @@ export function matchesLandmarkQuery(landmark: MapLandmark, normalizedQuery: str
 export function matchesChecklistQuery(item: ChecklistItem, normalizedQuery: string): boolean {
   if (!normalizedQuery) return true;
   return `${item.priority} ${item.title} ${item.reference} ${item.detail}`
+    .toLowerCase()
+    .includes(normalizedQuery);
+}
+
+export function matchesUnconfirmedLeadQuery(
+  lead: UnconfirmedLeadItem,
+  normalizedQuery: string
+): boolean {
+  if (!normalizedQuery) return true;
+  return `${lead.title} ${lead.oldNo ?? ''} ${lead.parish} ${lead.repositoryCode} ${lead.archiveReference} ${lead.sourceCitation} ${lead.summary} ${lead.notes ?? ''}`
+    .toLowerCase()
+    .includes(normalizedQuery);
+}
+
+export function matchesFollowUpTaskQuery(task: FollowUpTask, normalizedQuery: string): boolean {
+  if (!normalizedQuery) return true;
+  return `${task.subject} ${task.relatedOldNo ?? ''} ${task.repositoryCode} ${task.archiveReference} ${task.sourceCitation} ${task.notes}`
     .toLowerCase()
     .includes(normalizedQuery);
 }
@@ -341,6 +361,37 @@ export const ARCHIVE_SEARCH_PROVIDERS: readonly ArchiveSearchProvider[] = [
         title: item.title,
         subtitle: `${item.priority} · ${item.reference}`,
       })),
+  },
+  {
+    id: 'unverified-leads',
+    section: 'Unverified Leads',
+    tab: 'checklist',
+    search: (q) => {
+      const hits: ArchiveSearchHit[] = [];
+      for (const lead of UNCONFIRMED_LEADS) {
+        if (matchesUnconfirmedLeadQuery(lead, q)) {
+          hits.push({
+            id: getLeadRecordId(lead.id),
+            section: 'Unverified Leads',
+            tab: 'checklist',
+            title: lead.title,
+            subtitle: `Unverified Lead · ${lead.repositoryCode} · ${lead.archiveReference}`,
+          });
+        }
+      }
+      for (const task of FOLLOW_UP_TASKS) {
+        if (matchesFollowUpTaskQuery(task, q)) {
+          hits.push({
+            id: getFollowUpRecordId(task.id),
+            section: 'Unverified Leads',
+            tab: 'checklist',
+            title: task.subject,
+            subtitle: `Pending Follow-Up · ${task.repositoryCode} · ${task.archiveReference}`,
+          });
+        }
+      }
+      return hits;
+    },
   },
 ];
 

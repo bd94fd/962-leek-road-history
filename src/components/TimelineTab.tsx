@@ -21,6 +21,7 @@ import { SearchInput } from './SearchInput';
 const ERAS: TimelineEraFilter[] = [
   'All',
   'Medieval',
+  'Georgian',
   'Victorian',
   'Edwardian & WWI',
   'Interwar & WWII',

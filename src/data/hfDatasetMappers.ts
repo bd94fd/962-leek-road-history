@@ -32,6 +32,9 @@ export const HF_EXPORT_SPLIT_FILES = [
   'local_stories.jsonl',
   'walking_adventures.jsonl',
   'archival_catalogue.jsonl',
+  'excluded_homonyms.jsonl',
+  'archives.jsonl',
+  'follow_up_tasks.jsonl',
 ] as const;
 
 export const HF_EXPORT_ALLOWED_FILES = [
@@ -40,7 +43,8 @@ export const HF_EXPORT_ALLOWED_FILES = [
   'SHA256SUMS.txt',
 ] as const;
 
-const EXCLUDED_HOMONYM_REGEX = /ST6\s*8PE|Norton\s+Green|Ball\s+Lane/i;
+const EXCLUDED_HOMONYM_REGEX =
+  /ST6\s*8PE|Norton\s+Green|Ball\s+Lane|Lincolnshire|\bLincs\.?\b|Lindsey|Horncastle/i;
 
 export function parseGbpAmount(rawPrice: string): number {
   const match = rawPrice.match(/£\s*([\d,]+)/);
@@ -150,6 +154,8 @@ export function mapResidentRows(dataset: ArchivalDataset) {
       biography: rec.resident?.biography ?? null,
       transcription_text: rec.transcriptionText ?? null,
       archive_reference: rec.archiveReference ?? null,
+      source_citation: rec.sourceCitation ?? null,
+      source_url: rec.sourceUrl ?? null,
       source_ids: rec.sourceIds ?? [],
     }));
 }
@@ -348,6 +354,68 @@ export function mapArchivalCatalogueRows(dataset: ArchivalDataset) {
     notes: rec.notes ?? null,
     related_archive_id: rec.relatedArchiveId ?? null,
   }));
+}
+
+export function mapExcludedHomonymRows(dataset: ArchivalDataset) {
+  const entries = dataset.excludedHomonyms ?? [];
+  return entries.map((entry, index) => ({
+    order: index + 1,
+    name: entry.name,
+    location: entry.location,
+    postcode: entry.postcode,
+    reason: entry.reason,
+  }));
+}
+
+export function mapArchiveRows(dataset: ArchivalDataset) {
+  return dataset.archives.map((arch, index) => ({
+    order: index + 1,
+    id: arch.id,
+    priority: arch.priority,
+    title: arch.title,
+    repository_code: arch.repositoryCode,
+    archive_reference: arch.archiveReference,
+    archive_references: arch.archiveReferences ?? [],
+    detail: arch.detail,
+    transcription_status: arch.transcriptionStatus,
+    evidence_confidence: arch.evidenceConfidence,
+    source_citation: arch.sourceCitation,
+    source_url: arch.sourceUrl ?? null,
+    provides_numbering_bridge: Boolean(arch.providesNumberingBridge),
+    expected_fields: arch.expectedFields ?? [],
+    source_ids: arch.sourceIds ?? [],
+  }));
+}
+
+export function mapFollowUpTaskRows(dataset: ArchivalDataset) {
+  const tasks = dataset.followUpTasks ?? [];
+  return tasks.map((task, index) => ({
+    order: index + 1,
+    id: task.id,
+    subject: task.subject,
+    related_old_no: task.relatedOldNo ?? null,
+    repository_code: task.repositoryCode,
+    archive_reference: task.archiveReference,
+    transcription_status: task.transcriptionStatus,
+    evidence_confidence: task.evidenceConfidence,
+    source_citation: task.sourceCitation,
+    source_url: task.sourceUrl ?? null,
+    notes: task.notes,
+    source_ids: task.sourceIds ?? [],
+  }));
+}
+
+export function summarizeImageManifestLicenses(
+  manifest: readonly ImageManifestRecord[]
+): Array<{ license: string; count: number }> {
+  const counts = new Map<string, number>();
+  for (const entry of manifest) {
+    const label = entry.license || 'Unspecified';
+    counts.set(label, (counts.get(label) ?? 0) + 1);
+  }
+  return Array.from(counts.entries())
+    .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+    .map(([license, count]) => ({ license, count }));
 }
 
 export function computeResidentSpan(

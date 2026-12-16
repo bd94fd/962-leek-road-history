@@ -64,7 +64,8 @@
     "licenseFallback": "CC BY-SA 4.0",
     "licenseUrlFallback": "https://creativecommons.org/licenses/by-sa/4.0/",
     "caption": "Aerial view of Bucknall Park Pond (3 September 2024) directly behind the Leek Road terrace and Biddulph Valley corridor",
-    "alt": "Modern colour drone aerial photograph taken in September 2024 looking down over Bucknall Park Pond and surrounding trees beside the former railway corridor"
+    "alt": "Modern colour drone aerial photograph taken in September 2024 looking down over Bucknall Park Pond and surrounding trees beside the former railway corridor",
+    "sourceId": "commons_bucknall_park_pond_2024"
   },
   {
     "file": "commons_2009_river_trent_bucknall_park_1501636.jpg",
@@ -190,7 +191,8 @@
     "licenseFallback": "CC BY-SA 2.0",
     "licenseUrlFallback": "https://creativecommons.org/licenses/by-sa/2.0/",
     "caption": "Transferring molten metal from furnace to ladle at Goodwin Steel Castings, Ivy House Foundry, Hanley",
-    "alt": "Colour industrial photograph inside Goodwin Steel Castings Ivy House Foundry showing sparks and bright orange molten steel pouring from a furnace into a ladle"
+    "alt": "Colour industrial photograph inside Goodwin Steel Castings Ivy House Foundry showing sparks and bright orange molten steel pouring from a furnace into a ladle",
+    "sourceId": "commons_goodwin_foundry_2007"
   },
   {
     "file": "commons_2011_goodwin_castings_heat_treatment.jpg",
@@ -288,7 +290,8 @@
     "licenseFallback": "CC BY-SA 2.0",
     "licenseUrlFallback": "https://creativecommons.org/licenses/by-sa/2.0/",
     "caption": "Ivy House Lift Bridge on the Caldon Canal directly beside Goodwin's Ivy House Foundry at the southern gateway of the Leek Road corridor (Geograph 6868887)",
-    "alt": "Colour photograph of the yellow-and-black steel Ivy House Lift Bridge spanning the Caldon Canal towpath beside Goodwin's Ivy House Foundry near Hanley, Stoke-on-Trent"
+    "alt": "Colour photograph of the yellow-and-black steel Ivy House Lift Bridge spanning the Caldon Canal towpath beside Goodwin's Ivy House Foundry near Hanley, Stoke-on-Trent",
+    "sourceId": "commons_ivy_house_lift_bridge_2015"
   },
   {
     "file": "commons_2020_st_mary_church_bucknall_6493201.jpg",
@@ -358,7 +361,8 @@
     "licenseFallback": "CC BY-SA 2.0",
     "licenseUrlFallback": "https://creativecommons.org/licenses/by-sa/2.0/",
     "caption": "Historic cast-iron milemarker beside the Caldon Canal towpath at Northwood near Birches Head (Geograph 6077232)",
-    "alt": "Close-up colour photograph of a weathered historic milemarker post standing in grass along the Caldon Canal towpath at Northwood, Stoke-on-Trent"
+    "alt": "Close-up colour photograph of a weathered historic milemarker post standing in grass along the Caldon Canal towpath at Northwood, Stoke-on-Trent",
+    "sourceId": "commons_caldon_milemarker_2003"
   },
   {
     "file": "commons_2019_winding_hole_birches_head_6370349.jpg",
@@ -372,7 +376,8 @@
     "licenseFallback": "CC BY-SA 2.0",
     "licenseUrlFallback": "https://creativecommons.org/licenses/by-sa/2.0/",
     "caption": "Caldon Canal winding hole near Birches Head, Stoke-on-Trent, north-west of Trent Terrace (Geograph 6370349)",
-    "alt": "Colour photograph of the widened boat-turning basin and tree-lined banks of the Caldon Canal winding hole near Birches Head, Stoke-on-Trent"
+    "alt": "Colour photograph of the widened boat-turning basin and tree-lined banks of the Caldon Canal winding hole near Birches Head, Stoke-on-Trent",
+    "sourceId": "commons_birches_head_winding_hole_2019"
   },
   {
     "file": "commons_1962_bucknall_northwood_station.jpg",
@@ -469,7 +474,8 @@
     "licenseFallback": "CC BY-SA 2.0",
     "licenseUrlFallback": "https://creativecommons.org/licenses/by-sa/2.0/",
     "caption": "The New Finney Gardens public house, Bucknall, adjacent to the historic Finney Gardens site (Geograph 1878497)",
-    "alt": "Colour exterior photograph of The New Finney Gardens public house in Bucknall standing beside the road near the historic Finney Gardens site"
+    "alt": "Colour exterior photograph of The New Finney Gardens public house in Bucknall standing beside the road near the historic Finney Gardens site",
+    "sourceId": "commons_new_finney_gardens_2010"
   },
   {
     "file": "commons_2011_goodwin_filling_the_ladle.jpg",

@@ -36,6 +36,41 @@ export const DEFAULT_FIRECRAWL_TTL_HOURS = 168; // 7 days
 export const DEFAULT_FIRECRAWL_MAX_CREDITS = 10;
 export const DEFAULT_FIRECRAWL_TIMEOUT_MS = 30_000;
 
+export const DEFAULT_CORRIDOR_EXTRACT_PROMPT =
+  'Extract structured local history claims, dates, personal names, localities, and cited primary archive references relevant to the Stoke-on-Trent eastern corridor: 962 Leek Road / Trent Terrace (ST1 6AT), Bucknall, Hanley, Abbey Hulton, Caldon Canal, Milton, Birches Head, Carmountside, and Foxley. Strictly exclude Norton Green (Ball Lane, ST6 8PE) and Bucknall, Lincolnshire.';
+
+export const DEFAULT_CORRIDOR_EXTRACT_SCHEMA = {
+  type: 'object',
+  properties: {
+    claims: {
+      type: 'array',
+      items: { type: 'string' },
+      description: 'Concise factual claims made by the page about the corridor',
+    },
+    dates: {
+      type: 'array',
+      items: { type: 'string' },
+      description: 'Historic years or specific dates mentioned in connection with the corridor',
+    },
+    names: {
+      type: 'array',
+      items: { type: 'string' },
+      description: 'Personal or family names mentioned in connection with the corridor',
+    },
+    localities: {
+      type: 'array',
+      items: { type: 'string' },
+      description:
+        'Matching corridor localities (962 Leek Road, Trent Terrace, Bucknall, Hanley, Abbey Hulton, Caldon Canal, Milton, Birches Head, Carmountside, Foxley)',
+    },
+    primaryCitations: {
+      type: 'array',
+      items: { type: 'string' },
+      description: 'Primary archival references or official documents cited on the page',
+    },
+  },
+};
+
 export class MissingApiKeyError extends Error {
   constructor() {
     super(
@@ -221,8 +256,8 @@ export function createFirecrawlClient({
   async function extract(
     rawUrl,
     {
-      prompt = 'Extract historic addresses, dates, resident names, archive references, and source citations relevant to 962 Leek Road / Trent Terrace (ST1 6AT).',
-      schema = null,
+      prompt = DEFAULT_CORRIDOR_EXTRACT_PROMPT,
+      schema = DEFAULT_CORRIDOR_EXTRACT_SCHEMA,
       estimatedTokens = 100,
       noCache = false,
       ttlHoursOverride,
@@ -319,8 +354,10 @@ export function createFirecrawlClient({
       maxDepth = 0,
       dryRun = false,
       noCache = false,
-      extractPrompt,
-      extractSchema,
+      extractPrompt = DEFAULT_CORRIDOR_EXTRACT_PROMPT,
+      extractSchema = DEFAULT_CORRIDOR_EXTRACT_SCHEMA,
+      sourceIds,
+      definedSourceIds,
     } = {}
   ) {
     if (mode !== 'scrape' && mode !== 'extract') {
@@ -356,9 +393,7 @@ export function createFirecrawlClient({
       mode === 'extract'
         ? {
             mode: 'extract',
-            prompt:
-              extractPrompt ??
-              'Extract historic addresses, dates, resident names, archive references, and source citations relevant to 962 Leek Road / Trent Terrace (ST1 6AT).',
+            prompt: extractPrompt,
             hasSchema: Boolean(extractSchema),
           }
         : { mode: 'scrape', formats: ['markdown'], onlyMainContent: true };
@@ -408,7 +443,10 @@ export function createFirecrawlClient({
     const drafts = [];
     const gatedRejected = [...rejected];
     for (const res of results) {
-      const built = buildFirecrawlDraft(res);
+      const built = buildFirecrawlDraft(res, {
+        ...(Array.isArray(sourceIds) && sourceIds.length > 0 ? { sourceIds } : {}),
+        ...(definedSourceIds ? { definedSourceIds } : {}),
+      });
       if (built.accepted) {
         drafts.push(built.draft);
       } else {

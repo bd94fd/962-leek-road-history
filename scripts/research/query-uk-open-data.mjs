@@ -23,6 +23,7 @@ import {
   DEFAULT_HTTP_CACHE_DIR,
 } from '../lib/http-cache.mjs';
 import { filterResearchRecords } from '../lib/ingestion-gate.mjs';
+import { DEFAULT_TNA_DETAILS_BASE_URL, enrichTnaSearchHits } from '../lib/tna-discovery.mjs';
 import { fetchJson, REQUEST_TIMEOUT_MS, runMain, USER_AGENT, writeJsonFile } from './lib.mjs';
 
 const CORRIDOR_LAT = 53.02656;
@@ -144,6 +145,8 @@ function stableRecordKey(rec) {
 
 export async function queryTnaDiscovery({
   apiBaseUrl = 'https://discovery.nationalarchives.gov.uk/API/search/v1/records',
+  detailsBaseUrl = DEFAULT_TNA_DETAILS_BASE_URL,
+  resolveHierarchy = true,
   queries = ['"Trent Terrace"', '"Hanley and Bucknall Colliery"', '"Bucknall Saw Mills"'],
   concurrency = UK_OPEN_DATA_CONCURRENCY,
   cacheDir = DEFAULT_HTTP_CACHE_DIR,
@@ -201,7 +204,18 @@ export async function queryTnaDiscovery({
   }
 
   const deduped = dedupeByStableKey(rawRecords, stableRecordKey);
-  const { accepted: records, rejected } = filterResearchRecords(deduped);
+  const enriched = resolveHierarchy
+    ? await enrichTnaSearchHits(deduped, {
+        detailsBaseUrl,
+        concurrency,
+        pool,
+        circuitBreaker,
+        sleep,
+        fetchImpl,
+        userAgent: USER_AGENT,
+      })
+    : deduped;
+  const { accepted: records, rejected } = filterResearchRecords(enriched);
   return { records, rejected, errors };
 }
 
