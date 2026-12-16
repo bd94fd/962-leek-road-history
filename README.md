@@ -1,9 +1,14 @@
-# 962 Leek Road (formerly Trent Terrace), Stoke-on-Trent, ST1 6AT — House History Archive
+# Bucknall & the Caldon Canal — Local History on Foot & 962 Leek Road Archive
 
-An interactive house-history web application, 90-image archival gallery, and complete 15-section research dossier tracing **962 Leek Road** (formerly **Trent Terrace**, Bucknall / Hanley, Stoke-on-Trent, `ST1 6AT`) from Domesday (`1066`) to `2026`.
+A mobile-first local-history walking guide, 13-story read-aloud reader, 90-image archival gallery, and complete 15-section house-history dossier tracing **Bucknall, Hanley, Abbey Hulton, the Caldon Canal**, and **962 Leek Road** (formerly **Trent Terrace**, Stoke-on-Trent, `ST1 6AT`) from Domesday (`1066`) to `2026`.
 
 ## What's Inside
-- **`src/`** — React 19 + TypeScript + Vite + Tailwind CSS v4 mobile-first local history & house-archive web app featuring an **Explore** walking-distance landing view, **Interactive Historic Map** with Guided Era Walk, **90-Image Pictures Gallery** with Lightbox, illustrated **Timeline (1066–2026)**, and a dedicated **Our House** section for 962 Leek Road / Trent Terrace (Overview & Audit with Archival Films, 41-Bay Terrace Visualiser, WWI & Civic Resident Biographies, 31-Year HM Land Registry Sold-Price Tracker, and Archive Checklist)
+- **`src/`** — React 19 + TypeScript + Vite + Tailwind CSS v4 mobile-first local history & house-archive web app featuring:
+  - **Explore (`src/data/localStories.ts`, `StoryReaderModal.tsx`)** — Full-bleed heritage hero, 3 curated **Walking Adventures**, and 13 photo-forward, read-aloud local history stories with a full-screen Story Reader modal (*What to spot today*, *Did you know?*, *Show on Map*, collapsible *Archive sources*) plus curated Archival & Local Films
+  - **Time Travel Map** — Interactive Leaflet map with Today↔1888 OS opacity slider, BGS geology layers, Guided Era Walk, and direct *Read Full Story* links
+  - **90-Image Pictures Gallery** — Clean 2-column mobile / 3–4 column desktop visual grid with full-screen Lightbox
+  - **Illustrated Timeline (1066–2026)** — Clean chronological rail with `Show on Map` links and collapsible `Sources`
+  - **Our House** — Dedicated research section for 962 Leek Road / Trent Terrace (Print Dossier, Overview & Audit, 41-Bay Terrace Visualiser, WWI & Civic Resident Biographies, 31-Year HM Land Registry Sold-Price Tracker, and Archive Checklist)
 - **`public/images/`** — All **90 verified historic photographs, Ordnance Survey maps, aerials, floorplans, geology/mining layers, and archive screenshots**
 - **`docs/962_leek_road_dossier.md`** — Complete Deep Historical Edition dossier
 - **`DESIGN.md`** — Native **Google Stitch** design-system specification

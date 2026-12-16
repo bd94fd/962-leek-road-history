@@ -14,6 +14,7 @@ const RESIDENTS_DATA_PATH = path.join(ROOT, 'src', 'data', 'residentsData.ts');
 const PRICES_DATA_PATH = path.join(ROOT, 'src', 'data', 'pricesData.ts');
 const CHECKLIST_DATA_PATH = path.join(ROOT, 'src', 'data', 'checklistData.ts');
 const MAP_DATA_PATH = path.join(ROOT, 'src', 'data', 'mapData.ts');
+const LOCAL_STORIES_PATH = path.join(ROOT, 'src', 'data', 'localStories.ts');
 const EVIDENCE_LINKS_PATH = path.join(ROOT, 'src', 'data', 'evidenceLinks.ts');
 const LEDGER_PATH = path.join(ROOT, 'src', 'data', 'terraceLedger.ts');
 const DERIVE_HISTORY_PATH = path.join(ROOT, 'src', 'data', 'deriveHistory.ts');
@@ -39,6 +40,7 @@ const residentsContent = fs.readFileSync(RESIDENTS_DATA_PATH, 'utf8');
 const pricesContent = fs.readFileSync(PRICES_DATA_PATH, 'utf8');
 const checklistContent = fs.readFileSync(CHECKLIST_DATA_PATH, 'utf8');
 const mapDataContent = fs.readFileSync(MAP_DATA_PATH, 'utf8');
+const localStoriesContent = fs.readFileSync(LOCAL_STORIES_PATH, 'utf8');
 const evidenceLinksContent = fs.readFileSync(EVIDENCE_LINKS_PATH, 'utf8');
 const ledgerContent = fs.readFileSync(LEDGER_PATH, 'utf8');
 const deriveHistoryContent = fs.readFileSync(DERIVE_HISTORY_PATH, 'utf8');
@@ -57,6 +59,7 @@ const dataModules = [
   ['src/data/pricesData.ts', pricesContent],
   ['src/data/checklistData.ts', checklistContent],
   ['src/data/mapData.ts', mapDataContent],
+  ['src/data/localStories.ts', localStoriesContent],
 ];
 
 const componentFiles = fs.existsSync(COMPONENTS_DIR)
@@ -486,13 +489,28 @@ try {
   const manifestEntries = JSON.parse(manifestContent);
   const manifestFiles = new Set(manifestEntries.map((entry) => entry.file));
 
-  // Verify every image filename literal in src/data/evidenceLinks.ts exists in imageManifest.json
+  // Verify every image filename literal in src/data/evidenceLinks.ts and src/data/localStories.ts exists in imageManifest.json
   const evidenceFileRegex = /['"]([a-z0-9_.-]+\.(?:png|jpg))['"]/gi;
-  let evMatch;
-  while ((evMatch = evidenceFileRegex.exec(evidenceLinksContent)) !== null) {
-    if (!manifestFiles.has(evMatch[1])) {
+  for (const [label, text] of [
+    ['src/data/evidenceLinks.ts', evidenceLinksContent],
+    ['src/data/localStories.ts', localStoriesContent],
+  ]) {
+    let evMatch;
+    while ((evMatch = evidenceFileRegex.exec(text)) !== null) {
+      if (!manifestFiles.has(evMatch[1])) {
+        addError(
+          `${label}: referenced image "${evMatch[1]}" does not exist in src/data/imageManifest.json`
+        );
+      }
+    }
+  }
+
+  // Verify every landmarkId in src/data/localStories.ts exists in src/data/mapData.ts
+  const mapLandmarkIds = new Set([...mapDataContent.matchAll(/\bid:\s*'([^']+)'/g)].map((m) => m[1]));
+  for (const lmMatch of localStoriesContent.matchAll(/\blandmarkId:\s*'([^']+)'/g)) {
+    if (!mapLandmarkIds.has(lmMatch[1])) {
       addError(
-        `src/data/evidenceLinks.ts: referenced image "${evMatch[1]}" does not exist in src/data/imageManifest.json`
+        `src/data/localStories.ts: landmarkId "${lmMatch[1]}" does not exist in src/data/mapData.ts`
       );
     }
   }

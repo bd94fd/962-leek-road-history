@@ -73,20 +73,20 @@ const GalleryView = memo(function GalleryView({
 
   return (
     <section className="space-y-5">
-      <div className="bg-white rounded-xl border border-[#DFD8CC] p-5 space-y-4">
-        <div className="flex flex-wrap items-start justify-between gap-3">
+      <div className="bg-white rounded-2xl border border-[#E6DFD3] p-4 sm:p-5 space-y-4 shadow-xs">
+        <div className="flex flex-wrap items-start justify-between gap-2">
           <div>
-            <h2 className="text-2xl font-bold">Verified Archive Gallery ({GALLERY_ITEMS.length} Images)</h2>
-            <p className="prose-measure text-[#57524C]">
-              Select any photograph, map, floorplan or document to inspect full-screen and view provenance.
+            <h2 className="text-2xl font-bold text-[#1E1C1A]">Verified Archive Gallery ({GALLERY_ITEMS.length} Images)</h2>
+            <p className="text-sm text-[#57524C] mt-0.5">
+              Tap any photograph, historic map, or aerial view to zoom full-screen and swipe through the collection.
             </p>
           </div>
-          <p className="text-xs font-mono-ref text-[#57524C]" aria-live="polite" role="status">
-            Showing {filteredGallery.length} of {GALLERY_ITEMS.length} archival plates
+          <p className="text-xs font-medium text-[#57524C]" aria-live="polite" role="status">
+            {filteredGallery.length} of {GALLERY_ITEMS.length} pictures
           </p>
         </div>
 
-        <div className="print-hidden flex flex-col md:flex-row md:items-center justify-between gap-3 pt-2 border-t border-[#DFD8CC]">
+        <div className="print-hidden flex flex-col md:flex-row md:items-center justify-between gap-3 pt-2 border-t border-[#EFEAE0]">
           <div className="relative w-full md:max-w-xs">
             <label htmlFor="gallery-search" className="sr-only">
               Search gallery captions, sources or dates
@@ -100,8 +100,8 @@ const GalleryView = memo(function GalleryView({
               type="search"
               value={keyword}
               onChange={(e) => setKeyword(e.target.value)}
-              placeholder="Search gallery by caption, source or year…"
-              className="w-full min-h-[40px] pl-9 pr-8 py-1.5 rounded-lg bg-[#F7F4EE] border border-[#8C8377] text-sm text-[#1E1C1A] placeholder:text-[#57524C]"
+              placeholder="Search pictures by place or year…"
+              className="w-full min-h-[42px] pl-9 pr-8 py-1.5 rounded-xl bg-[#FAF8F4] border border-control-border text-sm text-[#1E1C1A] placeholder:text-[#57524C]"
             />
             {keyword && (
               <button
@@ -129,10 +129,10 @@ const GalleryView = memo(function GalleryView({
                   type="button"
                   aria-pressed={active}
                   onClick={() => handleCategoryChange(cat)}
-                  className={`shrink-0 whitespace-nowrap px-3.5 py-2 min-h-[40px] rounded-full text-xs font-medium border cursor-pointer transition-colors ${
+                  className={`shrink-0 whitespace-nowrap px-3.5 py-2 min-h-[40px] rounded-full text-xs font-semibold border cursor-pointer transition-colors ${
                     active
-                      ? 'bg-[#2B3A4A] text-white border-[#2B3A4A]'
-                      : 'bg-[#EFEAE0] text-[#1E1C1A] border-[#8C8377] hover:bg-[#DFD8CC]'
+                      ? 'bg-[#1E1C1A] text-white border-[#1E1C1A]'
+                      : 'bg-[#FAF8F4] text-[#1E1C1A] border-[#D6CEC2] hover:bg-[#EFEAE0]'
                   }`}
                 >
                   {cat} ({count})
@@ -144,9 +144,9 @@ const GalleryView = memo(function GalleryView({
       </div>
 
       {filteredGallery.length === 0 ? (
-        <div className="bg-white rounded-xl border border-[#8C8377] p-6 text-center space-y-3">
+        <div className="bg-white rounded-2xl border border-[#E6DFD3] p-6 text-center space-y-3">
           <p className="text-base text-[#57524C]">
-            No archival images match the current category and search filter.
+            No pictures match the current category and search filter.
           </p>
           <button
             type="button"
@@ -154,20 +154,20 @@ const GalleryView = memo(function GalleryView({
               setKeyword('');
               handleCategoryChange('All');
             }}
-            className="px-4 py-2 min-h-[40px] rounded-lg bg-[#9E3B2E] text-white text-sm font-medium cursor-pointer hover:bg-[#822E23]"
+            className="px-4 py-2 min-h-[44px] rounded-xl bg-[#9E3B2E] text-white text-sm font-semibold cursor-pointer hover:bg-[#822E23]"
           >
             Reset gallery filters
           </button>
         </div>
       ) : (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 items-start">
+        <div className="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-4 items-start">
           {filteredGallery.map((item, idx) => {
             const isDocument = item.variant?.profile === 'document-lossless';
             const captionId = `${galleryId}-caption-${idx}`;
             return (
               <figure
                 key={item.file}
-                className="gallery-card relative bg-white rounded-xl border border-[#8C8377] overflow-hidden group hover:border-[#9E3B2E] transition-colors"
+                className="gallery-card relative bg-white rounded-2xl border border-[#E6DFD3] overflow-hidden group hover:border-[#9E3B2E] hover:shadow-sm transition-all"
               >
                 <PlateTriggerButton
                   onClick={() => onSelectImage(item, filteredGallery)}
@@ -178,7 +178,7 @@ const GalleryView = memo(function GalleryView({
                     className={
                       isDocument
                         ? 'bg-[#EFEAE0]/70 p-2 flex items-center justify-center'
-                        : 'block bg-[#EFEAE0] overflow-hidden'
+                        : 'block bg-[#1E1C1A] overflow-hidden relative'
                     }
                   >
                     <ResponsivePicture
@@ -192,26 +192,18 @@ const GalleryView = memo(function GalleryView({
                       loading="lazy"
                       decoding="async"
                       pictureClassName="block w-full"
-                      className="w-full h-auto object-contain group-hover:scale-[1.01] transition-transform duration-200 motion-reduce:transform-none motion-reduce:transition-none"
+                      className="w-full h-auto object-contain group-hover:scale-[1.02] transition-transform duration-200 motion-reduce:transform-none motion-reduce:transition-none"
                     />
                   </span>
                 </PlateTriggerButton>
                 <figcaption
                   id={captionId}
-                  className="p-3.5 space-y-1.5 border-t border-[#DFD8CC]/80"
+                  className="p-2.5 sm:p-3.5 space-y-1 border-t border-[#EFEAE0]"
                 >
-                  <div className="flex flex-wrap items-center justify-between gap-1.5">
-                    <span className="inline-block text-xs font-mono-ref uppercase tracking-wider px-2 py-0.5 rounded bg-[#EFEAE0] text-[#2B3A4A]">
-                      {item.category}
-                    </span>
-                    <span className="text-[11px] font-mono-ref text-[#9E3B2E] font-medium">
-                      {item.date}
-                    </span>
-                  </div>
-                  <p className="text-sm font-medium text-[#1E1C1A] leading-snug">{item.caption}</p>
-                  <p className="text-xs font-mono-ref text-[#57524C]">
-                    {item.source} · {item.date}
+                  <p className="text-[11px] font-semibold text-[#9E3B2E]">
+                    {item.date}
                   </p>
+                  <p className="text-xs sm:text-sm font-medium text-[#1E1C1A] leading-snug">{item.caption}</p>
                 </figcaption>
               </figure>
             );

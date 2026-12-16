@@ -232,7 +232,7 @@ describe('HistoricMapTab component', () => {
     render(<HistoricMapTab onSelectImage={onSelectImage} onJumpToGallery={onJumpToGallery} />);
 
     expect(
-      screen.getByRole('heading', { level: 2, name: /Interactive Historic Map & Subsurface Corridor/i })
+      screen.getByRole('heading', { level: 2, name: /Time Travel Map — Bucknall & Hanley/i })
     ).toBeTruthy();
     const mapCanvas = screen.getByTestId('historic-map-canvas');
     expect(mapCanvas.getAttribute('role')).toBe('region');
