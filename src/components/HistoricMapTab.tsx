@@ -14,19 +14,24 @@ import {
   AlertTriangle,
   ArrowRight,
   BookOpen,
+  Check,
   ChevronLeft,
   ChevronRight,
   Compass,
+  Copy,
   ExternalLink,
   Eye,
   Footprints,
   Image as ImageIcon,
   Layers,
+  Link2,
   LocateFixed,
   Navigation,
   Pickaxe,
   RotateCcw,
+  Ruler,
   Stamp,
+  Undo2,
   X,
 } from 'lucide-react';
 import { resolveEvidenceItems } from '../data/evidenceLinks';
@@ -50,9 +55,11 @@ import {
   CORRIDOR_HIGHLIGHTS,
   GEOLOGY_WMS_OVERLAYS,
   type GeologyWmsOverlay,
-  GUIDED_TOUR_STOPS,
+  GUIDED_TOURS,
   HISTORIC_OVERLAYS,
   type HistoricOverlayLayer,
+  LOCAL_MAP_PLATES,
+  type LocalMapPlate,
   MAP_LANDMARKS,
   type MapBaseLayer,
   type MapLandmark,
@@ -61,7 +68,16 @@ import {
 import { SOURCES } from '../data/sources';
 import type { GalleryItem } from '../data/types';
 import { matchesLandmarkQuery, normalizeQuery } from '../utils/archiveSearch';
+import { copyTextToClipboard } from '../utils/citationFormat';
+import { buildHashState, type MapUrlParams } from '../utils/hashState';
 import { prefersReducedMotion } from '../utils/motion';
+import {
+  computePolygonAreaSqMeters,
+  computePolylineDistanceMeters,
+  formatAreaMetricImperial,
+  formatDistanceMetricImperial,
+  wgs84ToOsgb36GridRef,
+} from '../utils/osgb';
 import { getWalkingDistanceFromHome } from '../utils/walkingDistance';
 import { useWalkPassport } from '../utils/walkPassport';
 import { CitationList, PrintModeContext } from './CitationList';
@@ -85,6 +101,16 @@ interface HistoricMapTabProps {
   isActive?: boolean;
   activeTrailId?: WalkingAdventureId | null;
   onSelectTrail?: (trailId: WalkingAdventureId | null) => void;
+  initialMapParams?: MapUrlParams;
+  onMapStateChange?: (params: MapUrlParams, replace?: boolean) => void;
+}
+
+type MeasureMode = 'off' | 'distance' | 'area';
+
+function resolveLocalPlateUrl(layerId: LocalMapPlate['layerId']): string {
+  const plate = LOCAL_MAP_PLATES[layerId];
+  const item = GALLERY_BY_FILE.get(plate.imageFile);
+  return item?.variant?.full ?? `/images/${plate.imageFile}`;
 }
 
 type PinFilter = 'All' | MapPinCategory;
@@ -200,32 +226,64 @@ export default function HistoricMapTab({
   isActive = true,
   activeTrailId = null,
   onSelectTrail,
+  initialMapParams,
+  onMapStateChange,
 }: HistoricMapTabProps) {
   const isPrinting = useContext(PrintModeContext);
   const { isSpotted, toggleSpotted } = useWalkPassport();
 
-  const [baseLayerId, setBaseLayerId] = useState<MapBaseLayer['id']>('osm');
-  const [historicLayerId, setHistoricLayerId] = useState<HistoricOverlayLayer['id']>('nls-6inch');
+  const initialValidTour =
+    initialMapParams?.tour && GUIDED_TOURS.some((t) => t.id === initialMapParams.tour)
+      ? initialMapParams.tour
+      : GUIDED_TOURS[0].id;
+
+  const [baseLayerId, setBaseLayerId] = useState<MapBaseLayer['id']>(
+    initialMapParams?.base ?? 'osm'
+  );
+  const [historicLayerId, setHistoricLayerId] = useState<HistoricOverlayLayer['id']>(
+    initialMapParams?.historic ?? 'nls-6inch'
+  );
+  const [tileMode, setTileMode] = useState<'live' | 'local'>('live');
   const [comparisonMode, setComparisonMode] = useState<'fade' | 'split'>('fade');
-  const [historicOpacity, setHistoricOpacity] = useState<number>(65);
+  const [historicOpacity, setHistoricOpacity] = useState<number>(initialMapParams?.opacity ?? 65);
   const [splitPercent, setSplitPercent] = useState<number>(50);
   const [selectedTrailId, setSelectedTrailId] = useState<WalkingAdventureId | null>(
     activeTrailId ?? null
   );
-  const [activeWmsIds, setActiveWmsIds] = useState<GeologyWmsOverlay['id'][]>([]);
-  const [showTerraceOutline, setShowTerraceOutline] = useState<boolean>(true);
-  const [pinFilter, setPinFilter] = useState<PinFilter>('All');
+  const [activeWmsIds, setActiveWmsIds] = useState<GeologyWmsOverlay['id'][]>(
+    initialMapParams?.wms ?? []
+  );
+  const [showTerraceOutline, setShowTerraceOutline] = useState<boolean>(
+    initialMapParams?.outline ?? true
+  );
+  const [pinFilter, setPinFilter] = useState<PinFilter>(initialMapParams?.pinFilter ?? 'All');
   const [keyword, setKeyword] = useState<string>(initialQuery ?? '');
   const [selectedId, setSelectedId] = useState<string>(MAP_LANDMARKS[0].id);
   const [rovingMarkerId, setRovingMarkerId] = useState<string>(MAP_LANDMARKS[0].id);
   const [liveStatus, setLiveStatus] = useState<string>('');
-  const [tileErrors, setTileErrors] = useState<string[]>([]);
+  const [tileErrors, setTileErrors] = useState<Record<string, string>>({});
   const [locationStatus, setLocationStatus] = useState<string | null>(null);
   const [isLocating, setIsLocating] = useState<boolean>(false);
-  const [tourActive, setTourActive] = useState<boolean>(false);
-  const [tourStepIndex, setTourStepIndex] = useState<number>(0);
-  const [railMode, setRailMode] = useState<'tour' | 'landmark'>('landmark');
+  const [activeTourId, setActiveTourId] = useState<string>(initialValidTour);
+  const [tourActive, setTourActive] = useState<boolean>(Boolean(initialMapParams?.tour));
+  const [tourStepIndex, setTourStepIndex] = useState<number>(() => {
+    const step = initialMapParams?.tourStep;
+    return step && step >= 1 ? step - 1 : 0;
+  });
+  const [railMode, setRailMode] = useState<'tour' | 'landmark'>(
+    initialMapParams?.tour ? 'tour' : 'landmark'
+  );
   const [inspectorTab, setInspectorTab] = useState<'overview' | 'plates' | 'sources'>('overview');
+  const [cursorCoords, setCursorCoords] = useState<{ lat: number; lon: number }>({
+    lat: CORRIDOR_CENTER.lat,
+    lon: CORRIDOR_CENTER.lon,
+  });
+  const [copiedCoords, setCopiedCoords] = useState(false);
+  const [copiedMapLink, setCopiedMapLink] = useState(false);
+  const [copiedInspectorLink, setCopiedInspectorLink] = useState(false);
+  const [measureMode, setMeasureMode] = useState<MeasureMode>('off');
+  const [measurePoints, setMeasurePoints] = useState<[number, number][]>([]);
+  const [copiedMeasure, setCopiedMeasure] = useState(false);
 
   const mapWrapperRef = useRef<HTMLDivElement | null>(null);
   const mapContainerRef = useRef<HTMLDivElement | null>(null);
@@ -234,13 +292,17 @@ export default function HistoricMapTab({
   const tourToggleBtnRef = useRef<HTMLButtonElement | null>(null);
   const [inspectorFocusRequest, setInspectorFocusRequest] = useState(0);
   const mapInstanceRef = useRef<L.Map | null>(null);
-  const baseTileRef = useRef<L.TileLayer | null>(null);
-  const historicTileRef = useRef<L.TileLayer | null>(null);
+  const baseTileRef = useRef<L.TileLayer | L.ImageOverlay | null>(null);
+  const historicTileRef = useRef<L.TileLayer | L.ImageOverlay | null>(null);
   const wmsLayersRef = useRef<Map<string, L.TileLayer.WMS>>(new Map());
   const outlineLayerRef = useRef<L.LayerGroup | null>(null);
   const trailLayerRef = useRef<L.LayerGroup | null>(null);
+  const tourRouteLayerRef = useRef<L.LayerGroup | null>(null);
+  const measureLayerRef = useRef<L.LayerGroup | null>(null);
   const userLocationLayerRef = useRef<L.LayerGroup | null>(null);
   const markersLayerRef = useRef<L.LayerGroup | null>(null);
+  const measureModeRef = useRef<MeasureMode>('off');
+  measureModeRef.current = measureMode;
   const markerByIdRef = useRef<
     Map<
       string,
@@ -373,7 +435,12 @@ export default function HistoricMapTab({
     [selectedLandmark.id]
   );
 
-  const activeTourStop = GUIDED_TOUR_STOPS[tourStepIndex] ?? GUIDED_TOUR_STOPS[0];
+  const activeTour = useMemo(
+    () => GUIDED_TOURS.find((t) => t.id === activeTourId) ?? GUIDED_TOURS[0],
+    [activeTourId]
+  );
+  const activeTourStops = activeTour.stops;
+  const activeTourStop = activeTourStops[tourStepIndex] ?? activeTourStops[0];
 
   const activeTourLandmarkWalk = useMemo(() => {
     const lm =
@@ -385,36 +452,45 @@ export default function HistoricMapTab({
     return resolveEvidenceItems(activeTourStop.imageFiles);
   }, [activeTourStop]);
 
-  const applyTourStop = useCallback((index: number) => {
-    const clamped = Math.max(0, Math.min(GUIDED_TOUR_STOPS.length - 1, index));
-    const stop = GUIDED_TOUR_STOPS[clamped];
-    const targetLandmark =
-      MAP_LANDMARKS.find((lm) => lm.id === stop.landmarkId) ?? MAP_LANDMARKS[0];
+  const applyTourStop = useCallback(
+    (index: number, tourOverrideId?: string) => {
+      const tour =
+        (tourOverrideId ? GUIDED_TOURS.find((t) => t.id === tourOverrideId) : activeTour) ??
+        GUIDED_TOURS[0];
+      const clamped = Math.max(0, Math.min(tour.stops.length - 1, index));
+      const stop = tour.stops[clamped];
+      const targetLandmark =
+        MAP_LANDMARKS.find((lm) => lm.id === stop.landmarkId) ?? MAP_LANDMARKS[0];
 
-    setTourStepIndex(clamped);
-    setPinFilter('All');
-    setSelectedId(targetLandmark.id);
-    setBaseLayerId(stop.baseLayerId);
-    setHistoricLayerId(stop.historicLayerId);
-    setHistoricOpacity(stop.historicOpacity);
-    setActiveWmsIds([...stop.activeWmsIds]);
-    setShowTerraceOutline(stop.showTerraceOutline);
-
-    const map = mapInstanceRef.current;
-    if (map) {
-      const reducedMotion = prefersReducedMotion();
-      if (!reducedMotion && typeof map.flyTo === 'function') {
-        map.flyTo([targetLandmark.lat, targetLandmark.lon], stop.zoom, {
-          animate: true,
-          duration: 0.85,
-        });
-      } else if (typeof map.setView === 'function') {
-        map.setView([targetLandmark.lat, targetLandmark.lon], stop.zoom, {
-          animate: !reducedMotion,
-        });
+      if (tourOverrideId && tourOverrideId !== activeTourId) {
+        setActiveTourId(tourOverrideId);
       }
-    }
-  }, []);
+      setTourStepIndex(clamped);
+      setPinFilter('All');
+      setSelectedId(targetLandmark.id);
+      setBaseLayerId(stop.baseLayerId);
+      setHistoricLayerId(stop.historicLayerId);
+      setHistoricOpacity(stop.historicOpacity);
+      setActiveWmsIds([...stop.activeWmsIds]);
+      setShowTerraceOutline(stop.showTerraceOutline);
+
+      const map = mapInstanceRef.current;
+      if (map) {
+        const reducedMotion = prefersReducedMotion();
+        if (!reducedMotion && typeof map.flyTo === 'function') {
+          map.flyTo([targetLandmark.lat, targetLandmark.lon], stop.zoom, {
+            animate: true,
+            duration: 0.85,
+          });
+        } else if (typeof map.setView === 'function') {
+          map.setView([targetLandmark.lat, targetLandmark.lon], stop.zoom, {
+            animate: !reducedMotion,
+          });
+        }
+      }
+    },
+    [activeTour, activeTourId]
+  );
 
   const handleToggleTour = useCallback(() => {
     if (tourActive) {
@@ -440,23 +516,102 @@ export default function HistoricMapTab({
     }
   }, []);
 
-  // Allow Escape to dismiss Guided Era Tour when no dialog or search listbox is open
+  // Allow Escape to dismiss Measure Tool first, or Guided Era Tour when no dialog or search listbox is open
   useEffect(() => {
-    if (!tourActive) return;
+    if (!tourActive && measureMode === 'off') return;
     const handleEscape = (event: globalThis.KeyboardEvent) => {
       if (event.key !== 'Escape' || event.defaultPrevented) return;
       if (document.querySelector('dialog[open]')) return;
       if (document.getElementById('global-archive-search-results')) return;
       event.preventDefault();
-      handleExitTour();
+      if (measureMode !== 'off') {
+        setMeasureMode('off');
+        setMeasurePoints([]);
+        setLiveStatus('Exited map measurement tool.');
+      } else if (tourActive) {
+        handleExitTour();
+      }
     };
     window.addEventListener('keydown', handleEscape);
     return () => window.removeEventListener('keydown', handleEscape);
-  }, [tourActive, handleExitTour]);
+  }, [tourActive, measureMode, handleExitTour]);
 
-  const recordTileError = useCallback((layerLabel: string) => {
-    setTileErrors((prev) => (prev.includes(layerLabel) ? prev : [...prev, layerLabel]));
+  const recordTileError = useCallback((layerKey: string, layerLabel: string) => {
+    setTileErrors((prev) =>
+      prev[layerKey] === layerLabel ? prev : { ...prev, [layerKey]: layerLabel }
+    );
   }, []);
+
+  const clearTileError = useCallback((layerKey: string) => {
+    setTileErrors((prev) => {
+      if (!(layerKey in prev)) return prev;
+      const next = { ...prev };
+      delete next[layerKey];
+      return next;
+    });
+  }, []);
+
+  const tileErrorLabels = useMemo(() => Object.values(tileErrors), [tileErrors]);
+
+  const buildCurrentMapUrlParams = useCallback(
+    (): MapUrlParams => ({
+      base: baseLayerId,
+      historic: historicLayerId,
+      opacity: historicOpacity,
+      wms: activeWmsIds,
+      outline: showTerraceOutline,
+      pinFilter,
+      tour: tourActive ? activeTourId : null,
+      tourStep: tourActive ? tourStepIndex + 1 : null,
+    }),
+    [
+      baseLayerId,
+      historicLayerId,
+      historicOpacity,
+      activeWmsIds,
+      showTerraceOutline,
+      pinFilter,
+      tourActive,
+      activeTourId,
+      tourStepIndex,
+    ]
+  );
+
+  // Sync map layer/tour state back to URL hash via App.tsx
+  const mapParamsSyncMountedRef = useRef(false);
+  useEffect(() => {
+    if (!onMapStateChange || !isActive) return;
+    if (!mapParamsSyncMountedRef.current) {
+      mapParamsSyncMountedRef.current = true;
+      return;
+    }
+    onMapStateChange(buildCurrentMapUrlParams(), true);
+  }, [buildCurrentMapUrlParams, onMapStateChange, isActive]);
+
+  const handleCopyMapLink = useCallback(
+    async (landmarkIdOverride?: string) => {
+      if (typeof window === 'undefined') return;
+      const hash = buildHashState({
+        tab: 'map',
+        cat: 'All',
+        img: null,
+        item: landmarkIdOverride ?? selectedLandmark.id,
+        map: buildCurrentMapUrlParams(),
+      });
+      const url = `${window.location.origin}${window.location.pathname}${hash}`;
+      const ok = await copyTextToClipboard(url);
+      if (ok) {
+        if (landmarkIdOverride) {
+          setCopiedInspectorLink(true);
+          window.setTimeout(() => setCopiedInspectorLink(false), 1800);
+        } else {
+          setCopiedMapLink(true);
+          window.setTimeout(() => setCopiedMapLink(false), 1800);
+        }
+      }
+    },
+    [selectedLandmark.id, buildCurrentMapUrlParams]
+  );
 
   const handleToggleWms = useCallback((id: GeologyWmsOverlay['id']) => {
     setActiveWmsIds((prev) =>
@@ -533,15 +688,45 @@ export default function HistoricMapTab({
     mapInstanceRef.current = map;
     outlineLayerRef.current = L.layerGroup().addTo(map);
     trailLayerRef.current = L.layerGroup().addTo(map);
+    tourRouteLayerRef.current = L.layerGroup().addTo(map);
+    measureLayerRef.current = L.layerGroup().addTo(map);
     userLocationLayerRef.current = L.layerGroup().addTo(map);
     markersLayerRef.current = L.layerGroup().addTo(map);
 
+    // Native dual metric/imperial Leaflet scale bar
+    L.control?.scale?.({ metric: true, imperial: true, position: 'bottomleft' })?.addTo(map);
+
+    // Track pointer/center coordinates for live OSGB36 National Grid readout & Measure tool clicks
+    const handleMouseMove = (e: L.LeafletMouseEvent) => {
+      if (e?.latlng) {
+        setCursorCoords({ lat: e.latlng.lat, lon: e.latlng.lng });
+      }
+    };
+    const handleMoveEnd = () => {
+      const center = map.getCenter?.();
+      if (center) {
+        setCursorCoords({ lat: center.lat, lon: center.lng });
+      }
+    };
+    const handleMapClick = (e: L.LeafletMouseEvent) => {
+      if (measureModeRef.current === 'off' || !e?.latlng) return;
+      setMeasurePoints((prev) => [...prev, [e.latlng.lat, e.latlng.lng]]);
+    };
+    map.on?.('mousemove', handleMouseMove);
+    map.on?.('moveend', handleMoveEnd);
+    map.on?.('click', handleMapClick);
+
     return () => {
+      map.off?.('mousemove', handleMouseMove);
+      map.off?.('moveend', handleMoveEnd);
+      map.off?.('click', handleMapClick);
       wmsLayersRef.current.clear();
       baseTileRef.current = null;
       historicTileRef.current = null;
       outlineLayerRef.current = null;
       trailLayerRef.current = null;
+      tourRouteLayerRef.current = null;
+      measureLayerRef.current = null;
       userLocationLayerRef.current = null;
       markersLayerRef.current = null;
       markerByIdRef.current.clear();
@@ -607,18 +792,31 @@ export default function HistoricMapTab({
     navigator.geolocation.getCurrentPosition(
       (position) => {
         setIsLocating(false);
-        const { latitude, longitude } = position.coords;
+        const { latitude, longitude, accuracy } = position.coords;
         const map = mapInstanceRef.current;
         const group = userLocationLayerRef.current;
+        const userGridRef = wgs84ToOsgb36GridRef(latitude, longitude, 8);
         if (group) {
           group.clearLayers();
+          if (Number.isFinite(accuracy) && accuracy > 0 && typeof L.circle === 'function') {
+            L.circle([latitude, longitude], {
+              radius: Math.min(accuracy, 1500),
+              color: '#1F5E5B',
+              weight: 1.5,
+              fillColor: '#1F5E5B',
+              fillOpacity: 0.14,
+            }).addTo(group);
+          }
           L.marker([latitude, longitude], {
             icon: createUserLocationIcon(),
             title: 'You are here',
             alt: 'You are here',
             zIndexOffset: 700,
           })
-            .bindTooltip('You are here', { direction: 'top', offset: [0, -14] })
+            .bindTooltip(userGridRef ? `You are here (${userGridRef})` : 'You are here', {
+              direction: 'top',
+              offset: [0, -14],
+            })
             .addTo(group);
         }
         if (map && typeof map.setView === 'function') {
@@ -626,7 +824,13 @@ export default function HistoricMapTab({
             animate: !prefersReducedMotion(),
           });
         }
-        setLocationStatus('Showing your location on the map.');
+        setCursorCoords({ lat: latitude, lon: longitude });
+        const accNote = Number.isFinite(accuracy) ? ` (±${Math.round(accuracy)} m)` : '';
+        setLocationStatus(
+          userGridRef
+            ? `Showing your location on the map — OS Grid ${userGridRef}${accNote}.`
+            : `Showing your location on the map${accNote}.`
+        );
       },
       (error) => {
         setIsLocating(false);
@@ -714,7 +918,7 @@ export default function HistoricMapTab({
     }
   }, [focusedItemId, focusRequestNonce, isPrinting, isActive]);
 
-  // Sync base layer
+  // Sync base layer (Live Tiles or calibrated Local Archival Plate fallback)
   useEffect(() => {
     const map = mapInstanceRef.current;
     if (!map) return;
@@ -723,17 +927,50 @@ export default function HistoricMapTab({
       map.removeLayer(baseTileRef.current);
       baseTileRef.current = null;
     }
+    clearTileError('base');
 
     const baseDef = BASE_LAYERS.find((b) => b.id === baseLayerId) ?? BASE_LAYERS[0];
+    const plate = LOCAL_MAP_PLATES[baseLayerId];
+
+    if (tileMode === 'local' && typeof L.imageOverlay === 'function') {
+      const overlay = L.imageOverlay(resolveLocalPlateUrl(baseLayerId), plate.bounds, {
+        opacity: 1,
+        alt: plate.label,
+      });
+      overlay.addTo(map);
+      overlay.bringToBack?.();
+      baseTileRef.current = overlay;
+      return;
+    }
+
     const layer = L.tileLayer(baseDef.url, {
       attribution: baseDef.attribution,
       maxZoom: baseDef.maxZoom,
     });
-    layer.on('tileerror', () => recordTileError(baseDef.label));
+    let fallbackMounted = false;
+    layer.on('tileload', () => clearTileError('base'));
+    layer.on('tileerror', () => {
+      recordTileError('base', baseDef.label);
+      if (
+        !fallbackMounted &&
+        baseTileRef.current === layer &&
+        typeof L.imageOverlay === 'function'
+      ) {
+        fallbackMounted = true;
+        const fallback = L.imageOverlay(resolveLocalPlateUrl(baseLayerId), plate.bounds, {
+          opacity: 1,
+          alt: plate.label,
+        });
+        map.removeLayer(layer);
+        fallback.addTo(map);
+        fallback.bringToBack?.();
+        baseTileRef.current = fallback;
+      }
+    });
     layer.addTo(map);
     layer.bringToBack?.();
     baseTileRef.current = layer;
-  }, [baseLayerId, recordTileError]);
+  }, [baseLayerId, tileMode, recordTileError, clearTileError]);
 
   const historicOpacityRef = useRef(historicOpacity);
   historicOpacityRef.current = historicOpacity;
@@ -745,7 +982,9 @@ export default function HistoricMapTab({
 
   const applyHistoricSplitClip = useCallback((pctOverride?: number) => {
     const layer = historicTileRef.current;
-    const container = layer?.getContainer?.();
+    const container =
+      (layer as L.TileLayer | null)?.getContainer?.() ??
+      (layer as L.ImageOverlay | null)?.getElement?.();
     if (!container) return;
 
     if (comparisonModeRef.current !== 'split') {
@@ -770,20 +1009,24 @@ export default function HistoricMapTab({
     }
   }, []);
 
-  // Sync historic NLS overlay layer (detached when opacity is 0 in fade mode to avoid invisible tile fetches)
+  // Sync historic NLS overlay layer (Live Tiles or calibrated Local Plate fallback; detached when opacity is 0 in fade mode)
   useEffect(() => {
     const map = mapInstanceRef.current;
     if (!map) return;
 
     if (historicTileRef.current) {
       historicTileRef.current.off?.('tileerror');
-      const prevContainer = historicTileRef.current.getContainer?.();
+      historicTileRef.current.off?.('tileload');
+      const prevContainer =
+        (historicTileRef.current as L.TileLayer)?.getContainer?.() ??
+        (historicTileRef.current as L.ImageOverlay)?.getElement?.();
       if (prevContainer) {
         prevContainer.style.clipPath = '';
       }
       map.removeLayer(historicTileRef.current);
       historicTileRef.current = null;
     }
+    clearTileError('historic');
 
     if (!isHistoricVisible) {
       return;
@@ -791,26 +1034,59 @@ export default function HistoricMapTab({
 
     const historicDef =
       HISTORIC_OVERLAYS.find((h) => h.id === historicLayerId) ?? HISTORIC_OVERLAYS[0];
+    const plate = LOCAL_MAP_PLATES[historicLayerId];
     const effectiveOpacity =
       comparisonModeRef.current === 'split' ? 1 : historicOpacityRef.current / 100;
+
+    if (tileMode === 'local' && typeof L.imageOverlay === 'function') {
+      const overlay = L.imageOverlay(resolveLocalPlateUrl(historicLayerId), plate.bounds, {
+        opacity: effectiveOpacity,
+        alt: plate.label,
+      });
+      overlay.addTo(map);
+      historicTileRef.current = overlay;
+      applyHistoricSplitClip();
+      return;
+    }
+
     const layer = L.tileLayer(historicDef.url, {
       attribution: historicDef.attribution,
       maxZoom: historicDef.maxZoom,
       maxNativeZoom: historicDef.maxNativeZoom,
       opacity: effectiveOpacity,
     });
+    let fallbackMounted = false;
+    layer.on('tileload', () => clearTileError('historic'));
     layer.on('tileerror', () => {
       if (
         historicTileRef.current === layer &&
         (comparisonModeRef.current === 'split' || historicOpacityRef.current > 0)
       ) {
-        recordTileError(historicDef.label);
+        recordTileError('historic', historicDef.label);
+        if (!fallbackMounted && typeof L.imageOverlay === 'function') {
+          fallbackMounted = true;
+          const fallback = L.imageOverlay(resolveLocalPlateUrl(historicLayerId), plate.bounds, {
+            opacity: comparisonModeRef.current === 'split' ? 1 : historicOpacityRef.current / 100,
+            alt: plate.label,
+          });
+          map.removeLayer(layer);
+          fallback.addTo(map);
+          historicTileRef.current = fallback;
+          applyHistoricSplitClip();
+        }
       }
     });
     layer.addTo(map);
     historicTileRef.current = layer;
     applyHistoricSplitClip();
-  }, [historicLayerId, isHistoricVisible, recordTileError, applyHistoricSplitClip]);
+  }, [
+    historicLayerId,
+    isHistoricVisible,
+    tileMode,
+    recordTileError,
+    clearTileError,
+    applyHistoricSplitClip,
+  ]);
 
   // Update historic overlay opacity & split curtain clip without recreating tiles
   useEffect(() => {
@@ -870,6 +1146,65 @@ export default function HistoricMapTab({
     }
   }, [activeAdventure, activeTrailStories]);
 
+  // Sync Guided Tour route polyline (separate layer from Walking Adventure Trail routes)
+  useEffect(() => {
+    const group = tourRouteLayerRef.current;
+    if (!group) return;
+    group.clearLayers();
+    if (!tourActive) return;
+
+    const coords: [number, number][] = activeTourStops
+      .map((stop) => MAP_LANDMARKS.find((lm) => lm.id === stop.landmarkId))
+      .filter((lm): lm is MapLandmark => Boolean(lm))
+      .map((lm) => [lm.lat, lm.lon]);
+
+    if (coords.length >= 2) {
+      L.polyline(coords, {
+        color: activeTour.routeColor,
+        weight: 3.5,
+        opacity: 0.85,
+        dashArray: activeTour.routeDashed ? '8 6' : undefined,
+      })
+        .bindTooltip(`${activeTour.title} (${activeTourStops.length} stops)`, { sticky: true })
+        .addTo(group);
+    }
+  }, [tourActive, activeTour, activeTourStops]);
+
+  // Sync interactive Measure Tool geometry (Distance polyline or Area polygon)
+  useEffect(() => {
+    const group = measureLayerRef.current;
+    if (!group) return;
+    group.clearLayers();
+    if (measureMode === 'off' || measurePoints.length === 0) return;
+
+    for (const [lat, lon] of measurePoints) {
+      if (typeof L.circleMarker === 'function') {
+        L.circleMarker([lat, lon], {
+          radius: 5,
+          color: '#FFFFFF',
+          weight: 2,
+          fillColor: '#9E3B2E',
+          fillOpacity: 1,
+        }).addTo(group);
+      }
+    }
+
+    if (measureMode === 'area' && measurePoints.length >= 3 && typeof L.polygon === 'function') {
+      L.polygon(measurePoints, {
+        color: '#9E3B2E',
+        weight: 2.5,
+        fillColor: '#9E3B2E',
+        fillOpacity: 0.18,
+      }).addTo(group);
+    } else if (measurePoints.length >= 2) {
+      L.polyline(measurePoints, {
+        color: '#9E3B2E',
+        weight: 3,
+        dashArray: '6 4',
+      }).addTo(group);
+    }
+  }, [measureMode, measurePoints]);
+
   // Sync BGS Geology & Colliery WMS overlays
   useEffect(() => {
     const map = mapInstanceRef.current;
@@ -880,6 +1215,7 @@ export default function HistoricMapTab({
       if (!activeSet.has(id)) {
         map.removeLayer(existing);
         wmsLayersRef.current.delete(id);
+        clearTileError(`wms-${id}`);
       }
     }
 
@@ -892,12 +1228,13 @@ export default function HistoricMapTab({
           opacity: overlay.defaultOpacity,
           attribution: overlay.attribution,
         });
-        wms.on('tileerror', () => recordTileError(overlay.label));
+        wms.on('tileload', () => clearTileError(`wms-${overlay.id}`));
+        wms.on('tileerror', () => recordTileError(`wms-${overlay.id}`, overlay.label));
         wms.addTo(map);
         wmsLayersRef.current.set(overlay.id, wms);
       }
     }
-  }, [activeWmsIds, recordTileError]);
+  }, [activeWmsIds, recordTileError, clearTileError]);
 
   // Sync Trent Terrace corridor footprint lines
   useEffect(() => {
@@ -1003,6 +1340,7 @@ export default function HistoricMapTab({
       });
 
       marker.on('click', () => {
+        if (measureModeRef.current !== 'off') return;
         setSelectedId(landmark.id);
         setRovingMarkerId(landmark.id);
         setRailMode('landmark');
@@ -1301,6 +1639,28 @@ export default function HistoricMapTab({
               <RotateCcw className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
               <span>Center on 962</span>
             </button>
+            <button
+              type="button"
+              onClick={() => void handleCopyMapLink()}
+              aria-label="Copy shareable link to current map view"
+              className={`inline-flex items-center justify-center gap-1.5 px-3 py-2 min-h-[42px] sm:min-h-[38px] rounded-xl border text-xs font-semibold whitespace-nowrap cursor-pointer transition-colors ${
+                copiedMapLink
+                  ? 'bg-[#2B593F] text-white border-[#2B593F]'
+                  : 'bg-[#F7F4EE] text-[#2B3A4A] border-control-border hover:bg-[#EFEAE0]'
+              }`}
+            >
+              {copiedMapLink ? (
+                <>
+                  <Check className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                  <span>Copied</span>
+                </>
+              ) : (
+                <>
+                  <Link2 className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                  <span>Copy Link</span>
+                </>
+              )}
+            </button>
             <a
               href={buildNlsSideBySideUrl(CORRIDOR_CENTER.lat, CORRIDOR_CENTER.lon)}
               target="_blank"
@@ -1523,10 +1883,160 @@ export default function HistoricMapTab({
               ))}
             </select>
           </div>
+
+          {/* Resilient Tile Source Mode (Live Tiles | Local Plates) */}
+          <div className="space-y-1 lg:shrink-0">
+            <span className="block text-[11px] font-semibold text-[#57524C]">Map Tile Source</span>
+            {/* biome-ignore lint/a11y/useSemanticElements: flex button toggle group uses ARIA group */}
+            <div className="flex gap-1" role="group" aria-label="Map tile source mode">
+              <button
+                type="button"
+                aria-pressed={tileMode === 'live'}
+                onClick={() => setTileMode('live')}
+                className={`px-2.5 py-1.5 rounded-lg text-xs font-semibold border whitespace-nowrap transition-colors cursor-pointer ${
+                  tileMode === 'live'
+                    ? 'bg-[#2B3A4A] text-white border-[#2B3A4A]'
+                    : 'bg-[#F7F4EE] text-[#57524C] border-control-border hover:bg-[#EFEAE0]'
+                }`}
+              >
+                Live Tiles
+              </button>
+              <button
+                type="button"
+                aria-pressed={tileMode === 'local'}
+                onClick={() => setTileMode('local')}
+                className={`px-2.5 py-1.5 rounded-lg text-xs font-semibold border whitespace-nowrap transition-colors cursor-pointer ${
+                  tileMode === 'local'
+                    ? 'bg-[#9E3B2E] text-white border-[#9E3B2E]'
+                    : 'bg-[#F7F4EE] text-[#57524C] border-control-border hover:bg-[#EFEAE0]'
+                }`}
+              >
+                Local Plates
+              </button>
+            </div>
+          </div>
+
+          {/* Compact Measure Tool Trigger */}
+          <div className="space-y-1 lg:shrink-0">
+            <span className="block text-[11px] font-semibold text-[#57524C]">Measure</span>
+            {/* biome-ignore lint/a11y/useSemanticElements: measure mode toggle group uses ARIA group */}
+            <div className="flex gap-1" role="group" aria-label="Map measurement tool">
+              <button
+                type="button"
+                aria-pressed={measureMode === 'distance'}
+                onClick={() => {
+                  setMeasureMode((prev) => (prev === 'distance' ? 'off' : 'distance'));
+                  setMeasurePoints([]);
+                }}
+                className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-semibold border whitespace-nowrap transition-colors cursor-pointer ${
+                  measureMode === 'distance'
+                    ? 'bg-[#9E3B2E] text-white border-[#9E3B2E]'
+                    : 'bg-[#F7F4EE] text-[#2B3A4A] border-control-border hover:bg-[#EFEAE0]'
+                }`}
+              >
+                <Ruler className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>Distance</span>
+              </button>
+              <button
+                type="button"
+                aria-pressed={measureMode === 'area'}
+                onClick={() => {
+                  setMeasureMode((prev) => (prev === 'area' ? 'off' : 'area'));
+                  setMeasurePoints([]);
+                }}
+                className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-semibold border whitespace-nowrap transition-colors cursor-pointer ${
+                  measureMode === 'area'
+                    ? 'bg-[#9E3B2E] text-white border-[#9E3B2E]'
+                    : 'bg-[#F7F4EE] text-[#2B3A4A] border-control-border hover:bg-[#EFEAE0]'
+                }`}
+              >
+                <span>Area</span>
+              </button>
+            </div>
+          </div>
         </div>
 
+        {/* Active Measure Tool Readout Bar */}
+        {measureMode !== 'off' && (
+          <div
+            role="status"
+            aria-live="polite"
+            className="flex flex-wrap items-center justify-between gap-2 px-3.5 py-2 rounded-lg bg-[#9E3B2E]/10 border border-[#9E3B2E]/35 text-xs text-[#1E1C1A]"
+          >
+            <div className="flex flex-wrap items-center gap-2">
+              <Ruler className="w-4 h-4 text-[#9E3B2E] shrink-0" aria-hidden="true" />
+              <span className="font-semibold">
+                {measureMode === 'distance' ? 'Distance Measure' : 'Area Measure'}:
+              </span>
+              <span className="font-mono-ref text-[#2B3A4A]">
+                {measureMode === 'distance'
+                  ? measurePoints.length >= 2
+                    ? formatDistanceMetricImperial(computePolylineDistanceMeters(measurePoints))
+                    : 'Click two or more points on the map'
+                  : measurePoints.length >= 3
+                    ? formatAreaMetricImperial(computePolygonAreaSqMeters(measurePoints))
+                    : 'Click three or more points to enclose an area'}
+              </span>
+              <span className="text-[11px] font-mono-ref text-[#57524C]">
+                ({measurePoints.length} pt{measurePoints.length === 1 ? '' : 's'} · Esc to exit)
+              </span>
+            </div>
+            <div className="flex items-center gap-1.5 shrink-0">
+              <button
+                type="button"
+                disabled={measurePoints.length === 0}
+                onClick={() => setMeasurePoints((prev) => prev.slice(0, -1))}
+                className="inline-flex items-center gap-1 px-2 py-1 min-h-[26px] rounded bg-white border border-control-border text-[#2B3A4A] hover:bg-[#EFEAE0] disabled:opacity-45 cursor-pointer"
+              >
+                <Undo2 className="w-3 h-3" aria-hidden="true" />
+                <span>Undo</span>
+              </button>
+              <button
+                type="button"
+                disabled={measurePoints.length === 0}
+                onClick={() => setMeasurePoints([])}
+                className="px-2 py-1 min-h-[26px] rounded bg-white border border-control-border text-[#2B3A4A] hover:bg-[#EFEAE0] disabled:opacity-45 cursor-pointer"
+              >
+                Clear
+              </button>
+              {((measureMode === 'distance' && measurePoints.length >= 2) ||
+                (measureMode === 'area' && measurePoints.length >= 3)) && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    const summary =
+                      measureMode === 'distance'
+                        ? formatDistanceMetricImperial(computePolylineDistanceMeters(measurePoints))
+                        : formatAreaMetricImperial(computePolygonAreaSqMeters(measurePoints));
+                    void copyTextToClipboard(summary).then((ok) => {
+                      if (ok) {
+                        setCopiedMeasure(true);
+                        window.setTimeout(() => setCopiedMeasure(false), 1800);
+                      }
+                    });
+                  }}
+                  className="inline-flex items-center gap-1 px-2 py-1 min-h-[26px] rounded bg-[#2B3A4A] text-white hover:bg-[#1F2C38] cursor-pointer"
+                >
+                  {copiedMeasure ? <Check className="w-3 h-3" /> : <Copy className="w-3 h-3" />}
+                  <span>{copiedMeasure ? 'Copied' : 'Copy'}</span>
+                </button>
+              )}
+              <button
+                type="button"
+                onClick={() => {
+                  setMeasureMode('off');
+                  setMeasurePoints([]);
+                }}
+                className="px-2 py-1 min-h-[26px] rounded bg-[#9E3B2E] text-white font-semibold cursor-pointer"
+              >
+                Done
+              </button>
+            </div>
+          </div>
+        )}
+
         {/* Graceful Fallback Notice if an External Tile/WMS Endpoint Fails */}
-        {tileErrors.length > 0 && (
+        {tileErrorLabels.length > 0 && (
           <div
             role="status"
             aria-live="polite"
@@ -1542,19 +2052,29 @@ export default function HistoricMapTab({
                   External map tile service temporarily unavailable or blocked offline
                 </p>
                 <p className="mt-0.5">
-                  Affected layer(s): {tileErrors.join(', ')}. All local corridor landmarks, archival
-                  photographs, and 2026 Mining Remediation Authority plates remain available
-                  offline.
+                  Affected layer(s): {tileErrorLabels.join(', ')}. Calibrated local archival plates
+                  and all {MAP_LANDMARKS.length} corridor landmarks remain available offline.
                 </p>
               </div>
             </div>
-            <button
-              type="button"
-              onClick={() => setTileErrors([])}
-              className="text-xs font-semibold underline shrink-0 cursor-pointer"
-            >
-              Dismiss
-            </button>
+            <div className="flex items-center gap-2 shrink-0">
+              {tileMode === 'live' && (
+                <button
+                  type="button"
+                  onClick={() => setTileMode('local')}
+                  className="px-2 py-1 rounded bg-[#9E3B2E] text-white text-xs font-semibold cursor-pointer"
+                >
+                  Use Local Plates
+                </button>
+              )}
+              <button
+                type="button"
+                onClick={() => setTileErrors({})}
+                className="text-xs font-semibold underline shrink-0 cursor-pointer"
+              >
+                Dismiss
+              </button>
+            </div>
           </div>
         )}
         {/* Friendly Geolocation Status Banner */}
@@ -1667,7 +2187,7 @@ export default function HistoricMapTab({
             >
               <div className="min-w-0 flex flex-wrap items-center gap-1.5 text-xs font-mono-ref">
                 <span className="px-2 py-0.5 rounded bg-[#9E3B2E] text-white font-semibold whitespace-nowrap">
-                  Stop {activeTourStop.stepNumber}/{GUIDED_TOUR_STOPS.length}
+                  Stop {activeTourStop.stepNumber}/{activeTourStops.length}
                 </span>
                 <span className="text-[#1E1C1A] font-semibold">{activeTourStop.era}</span>
               </div>
@@ -1687,11 +2207,11 @@ export default function HistoricMapTab({
                 <button
                   type="button"
                   onClick={() => {
-                    if (tourStepIndex < GUIDED_TOUR_STOPS.length - 1) {
+                    if (tourStepIndex < activeTourStops.length - 1) {
                       applyTourStop(tourStepIndex + 1);
                     }
                   }}
-                  aria-disabled={tourStepIndex === GUIDED_TOUR_STOPS.length - 1}
+                  aria-disabled={tourStepIndex === activeTourStops.length - 1}
                   aria-label="Next tour stop"
                   className="inline-flex items-center gap-0.5 px-3 py-2 min-h-[44px] rounded-lg bg-[#9E3B2E] text-white hover:bg-[#7F2E24] aria-disabled:opacity-45 aria-disabled:cursor-not-allowed text-xs font-semibold cursor-pointer"
                 >
@@ -1702,27 +2222,70 @@ export default function HistoricMapTab({
             </nav>
           )}
 
-          {/* Legend & Attribution Strip */}
-          <div className="shrink-0 px-4 py-3 bg-[#F7F4EE] border-t border-surface-divider flex flex-wrap items-center justify-between gap-2 text-xs text-[#57524C]">
-            <div className="flex flex-wrap items-center gap-3">
-              <span className="inline-flex items-center gap-1.5">
-                <span className="w-2.5 h-2.5 rounded-full bg-[#9E3B2E]" aria-hidden="true" />
-                <span>962 Target</span>
-              </span>
-              <span className="inline-flex items-center gap-1.5">
-                <span className="w-2.5 h-2.5 rounded-full bg-[#2B3A4A]" aria-hidden="true" />
-                <span>Core Landmark</span>
-              </span>
-              <span className="inline-flex items-center gap-1.5">
-                <span className="w-2.5 h-2.5 rounded-full bg-[#4A6378]" aria-hidden="true" />
-                <span>Corridor Photo</span>
-              </span>
-              <span className="inline-flex items-center gap-1.5">
-                <span className="w-2.5 h-2.5 rounded-full bg-[#7C5A3B]" aria-hidden="true" />
-                <span>Colliery / Mining</span>
-              </span>
+          {/* Legend, Live OSGB36 Grid Reference & Attribution Strip */}
+          <div className="shrink-0 px-4 py-2.5 bg-[#F7F4EE] border-t border-surface-divider space-y-1.5 text-xs text-[#57524C]">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="flex flex-wrap items-center gap-3">
+                <span className="inline-flex items-center gap-1.5">
+                  <span className="w-2.5 h-2.5 rounded-full bg-[#9E3B2E]" aria-hidden="true" />
+                  <span>962 Target</span>
+                </span>
+                <span className="inline-flex items-center gap-1.5">
+                  <span className="w-2.5 h-2.5 rounded-full bg-[#2B3A4A]" aria-hidden="true" />
+                  <span>Core Landmark</span>
+                </span>
+                <span className="inline-flex items-center gap-1.5">
+                  <span className="w-2.5 h-2.5 rounded-full bg-[#4A6378]" aria-hidden="true" />
+                  <span>Corridor Photo</span>
+                </span>
+                <span className="inline-flex items-center gap-1.5">
+                  <span className="w-2.5 h-2.5 rounded-full bg-[#7C5A3B]" aria-hidden="true" />
+                  <span>Colliery / Mining</span>
+                </span>
+              </div>
+
+              {/* Live OSGB36 National Grid + WGS84 Readout */}
+              <div className="inline-flex items-center gap-1.5 font-mono-ref text-[11px] bg-white px-2 py-0.5 rounded border border-[#DFD8CC] text-[#2B3A4A]">
+                <span data-testid="live-osgb-readout">
+                  OS Grid:{' '}
+                  <strong>
+                    {wgs84ToOsgb36GridRef(cursorCoords.lat, cursorCoords.lon, 8) ??
+                      CORRIDOR_CENTER.gridRef}
+                  </strong>
+                </span>
+                <span className="text-[#8C8377]" aria-hidden="true">
+                  ·
+                </span>
+                <span className="tabular-nums">
+                  {cursorCoords.lat.toFixed(5)}, {cursorCoords.lon.toFixed(5)}
+                </span>
+                <button
+                  type="button"
+                  onClick={() => {
+                    const grid =
+                      wgs84ToOsgb36GridRef(cursorCoords.lat, cursorCoords.lon, 8) ??
+                      CORRIDOR_CENTER.gridRef;
+                    const text = `${grid} (${cursorCoords.lat.toFixed(5)}, ${cursorCoords.lon.toFixed(5)})`;
+                    void copyTextToClipboard(text).then((ok) => {
+                      if (ok) {
+                        setCopiedCoords(true);
+                        window.setTimeout(() => setCopiedCoords(false), 1800);
+                      }
+                    });
+                  }}
+                  aria-label="Copy OSGB36 grid reference and coordinates"
+                  className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded bg-[#F7F4EE] hover:bg-[#EFEAE0] text-[#2B3A4A] cursor-pointer"
+                >
+                  {copiedCoords ? (
+                    <Check className="w-3 h-3 text-[#2B593F]" aria-hidden="true" />
+                  ) : (
+                    <Copy className="w-3 h-3" aria-hidden="true" />
+                  )}
+                  <span>{copiedCoords ? 'Copied' : 'Copy'}</span>
+                </button>
+              </div>
             </div>
-            <span className="font-mono-ref text-[11px]">
+            <span className="block font-mono-ref text-[11px]">
               Arrow keys move pins · Enter/Space selects · Maps: OpenStreetMap · Esri · NLS ·
               British Geological Survey (OGL v3.0)
             </span>
@@ -1778,17 +2341,44 @@ export default function HistoricMapTab({
             /* Docked Guided Era Tour Panel */
             <div className="flex-1 min-h-0 flex flex-col overflow-hidden">
               <div className="sr-only" role="status" aria-live="polite">
-                Stop {activeTourStop.stepNumber} of {GUIDED_TOUR_STOPS.length}: {activeTourStop.era}{' '}
-                {activeTourStop.title}. {activeTourStop.layerNote}.
+                {activeTour.title} — Stop {activeTourStop.stepNumber} of {activeTourStops.length}:{' '}
+                {activeTourStop.era} {activeTourStop.title}. {activeTourStop.layerNote}.
               </div>
 
-              {/* Fixed Tour Header & Stepper Controls */}
+              {/* Fixed Tour Header, Multi-Tour Selector & Stepper Controls */}
               <div className="shrink-0 p-4 pb-3 border-b border-surface-divider space-y-2.5">
+                {/* Multi-Tour Switcher */}
+                {/* biome-ignore lint/a11y/useSemanticElements: tour switcher pills use ARIA group */}
+                <div
+                  role="group"
+                  aria-label="Select guided tour"
+                  className="grid grid-cols-2 gap-1 p-0.5 rounded-lg bg-[#EFEAE0] border border-surface-divider"
+                >
+                  {GUIDED_TOURS.map((tour) => {
+                    const isCurrentTour = tour.id === activeTour.id;
+                    return (
+                      <button
+                        key={tour.id}
+                        type="button"
+                        aria-pressed={isCurrentTour}
+                        onClick={() => applyTourStop(0, tour.id)}
+                        className={`px-2 py-1 min-h-[28px] rounded-md text-[11px] font-semibold transition-colors cursor-pointer truncate ${
+                          isCurrentTour
+                            ? 'bg-[#2B3A4A] text-white shadow-xs'
+                            : 'text-[#1E1C1A] hover:bg-white/70'
+                        }`}
+                      >
+                        {tour.shortTitle}
+                      </button>
+                    );
+                  })}
+                </div>
+
                 {/* Row 1: Stop badge, untruncated Era badge & Exit button */}
                 <div className="flex items-start justify-between gap-2">
                   <div className="flex flex-wrap items-center gap-1.5 text-[11px] font-mono-ref min-w-0">
                     <span className="px-1.5 py-0.5 rounded bg-[#9E3B2E] text-white font-semibold whitespace-nowrap">
-                      Stop {activeTourStop.stepNumber} of {GUIDED_TOUR_STOPS.length}
+                      Stop {activeTourStop.stepNumber} of {activeTourStops.length}
                     </span>
                     <span className="px-1.5 py-0.5 rounded bg-[#EFEAE0] text-[#2B3A4A] font-semibold">
                       {activeTourStop.era}
@@ -1832,7 +2422,7 @@ export default function HistoricMapTab({
                     aria-label="Guided Era Tour stops"
                     className="flex flex-wrap items-center gap-1"
                   >
-                    {GUIDED_TOUR_STOPS.map((stop, idx) => {
+                    {activeTourStops.map((stop, idx) => {
                       const isCurrent = idx === tourStepIndex;
                       return (
                         <button
@@ -1859,11 +2449,11 @@ export default function HistoricMapTab({
                   <button
                     type="button"
                     onClick={() => {
-                      if (tourStepIndex < GUIDED_TOUR_STOPS.length - 1) {
+                      if (tourStepIndex < activeTourStops.length - 1) {
                         applyTourStop(tourStepIndex + 1);
                       }
                     }}
-                    aria-disabled={tourStepIndex === GUIDED_TOUR_STOPS.length - 1}
+                    aria-disabled={tourStepIndex === activeTourStops.length - 1}
                     className="inline-flex items-center gap-0.5 px-2 py-1 min-h-[28px] rounded-md bg-[#9E3B2E] text-white hover:bg-[#7F2E24] aria-disabled:opacity-45 aria-disabled:cursor-not-allowed text-[11px] font-semibold cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2B3A4A]"
                   >
                     <span>Next</span>
@@ -1998,13 +2588,38 @@ export default function HistoricMapTab({
                       </button>
                     )}
                   </div>
-                  <h3
-                    ref={inspectorHeadingRef}
-                    tabIndex={-1}
-                    className="text-lg font-bold text-[#1F1C18] leading-snug rounded focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2B3A4A]"
-                  >
-                    {selectedLandmark.title}
-                  </h3>
+                  <div className="flex items-start justify-between gap-2">
+                    <h3
+                      ref={inspectorHeadingRef}
+                      tabIndex={-1}
+                      className="text-lg font-bold text-[#1F1C18] leading-snug rounded focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2B3A4A]"
+                    >
+                      {selectedLandmark.title}
+                    </h3>
+                    <button
+                      type="button"
+                      onClick={() => void handleCopyMapLink(selectedLandmark.id)}
+                      aria-label={`Copy shareable link to ${selectedLandmark.title}`}
+                      title="Copy link to landmark"
+                      className={`shrink-0 inline-flex items-center gap-1 px-2 py-1 min-h-[28px] rounded-md border text-[11px] font-mono-ref cursor-pointer transition-colors ${
+                        copiedInspectorLink
+                          ? 'bg-[#2B593F] text-white border-[#2B593F]'
+                          : 'bg-[#F8F5EE] text-[#2B3A4A] border-[#D4C9B8] hover:bg-white'
+                      }`}
+                    >
+                      {copiedInspectorLink ? (
+                        <>
+                          <Check className="w-3 h-3" aria-hidden="true" />
+                          <span>Copied</span>
+                        </>
+                      ) : (
+                        <>
+                          <Link2 className="w-3 h-3" aria-hidden="true" />
+                          <span>Link</span>
+                        </>
+                      )}
+                    </button>
+                  </div>
                 </div>
 
                 {/* WAI-ARIA 3-Tab Switcher: Overview / Plates (N) / Sources (N) */}

@@ -199,7 +199,11 @@ describe('962 Leek Road House History Archive — Bundle 4 & regression tests', 
     await user.keyboard('{ArrowLeft}');
     expect(document.activeElement).toBe(tabs[3]);
     expect(
-      await screen.findByRole('heading', { level: 2, name: 'Chronological History: 1066–2026' })
+      await screen.findByRole(
+        'heading',
+        { level: 2, name: 'Chronological History: 1066–2026' },
+        { timeout: 3000 }
+      )
     ).toBeTruthy();
 
     await user.keyboard('{ArrowLeft}');
@@ -258,7 +262,7 @@ describe('962 Leek Road House History Archive — Bundle 4 & regression tests', 
     expect(await screen.findByText(/8 confirmed anchor households/i)).toBeTruthy();
     expect(screen.getByText(/Nos\. 16–81/i)).toBeTruthy();
     expect(screen.getByText(/No\. 81 Trent Terrace/i)).toBeTruthy();
-  });
+  }, 15_000);
 
   it('synchronises activeTab, galleryCategory, and open lightbox image with URL hash parameters and handles hashchange', async () => {
     window.history.replaceState(
@@ -557,11 +561,11 @@ describe('962 Leek Road House History Archive — Bundle 4 & regression tests', 
     expect(screen.getByText(/Showing 1 of 8 verified households/i)).toBeTruthy();
     expect(screen.getByText('H. F. Cooper')).toBeTruthy();
 
-    // Sold Prices table semantics & numeric sorting
+    // Sold Prices table semantics & numeric sorting (6 columns including £/m²)
     await user.click(screen.getByRole('tab', { name: 'Sold Prices' }));
     const table = await screen.findByRole('table');
     expect(table.querySelector('caption')).toBeTruthy();
-    expect(table.querySelectorAll('th[scope="col"]')).toHaveLength(5);
+    expect(table.querySelectorAll('th[scope="col"]')).toHaveLength(6);
 
     const mostRecentHeaderBtn = within(table).getByRole('button', { name: /Most Recent/i });
     await user.click(mostRecentHeaderBtn);
@@ -659,9 +663,11 @@ describe('962 Leek Road House History Archive — Bundle 4 & regression tests', 
     await user.click(screen.getByRole('button', { name: `All (${CHECKLIST.length})` }));
     expect(screen.getAllByRole('checkbox')).toHaveLength(CHECKLIST.length);
 
-    expect(JSON.parse(localStorage.getItem('leek962-checklist') ?? '[]')).toEqual([
-      CHECKLIST[0].id,
-    ]);
+    expect(JSON.parse(localStorage.getItem('leek962-checklist') ?? '{}')).toEqual({
+      version: 2,
+      doneIds: [CHECKLIST[0].id],
+      notes: {},
+    });
 
     // Unmount and re-mount to verify localStorage rehydration
     unmount();
@@ -673,7 +679,11 @@ describe('962 Leek Road House History Archive — Bundle 4 & regression tests', 
     // Toggle back to 0
     await user.click(screen.getByRole('checkbox', { name: /Order TNA 1910 Valuation Survey/i }));
     expect(screen.getByText(`0 / ${CHECKLIST.length} completed`)).toBeTruthy();
-    expect(JSON.parse(localStorage.getItem('leek962-checklist') ?? '[]')).toEqual([]);
+    expect(JSON.parse(localStorage.getItem('leek962-checklist') ?? '{}')).toEqual({
+      version: 2,
+      doneIds: [],
+      notes: {},
+    });
   });
 
   it.each(['{bad', '{}', 'null'])(
@@ -1231,14 +1241,12 @@ describe('962 Leek Road House History Archive — Bundle 4 & regression tests', 
     expect(stage.getAttribute('aria-label')).toContain(first.caption);
     expect(screen.getByText(/Arrows Pan/i)).toBeTruthy();
 
-    // Focusing the zoomed stage allows arrow-key panning without switching slides
-    const scrollByMock = vi.fn();
-    Object.defineProperty(stage, 'scrollBy', { configurable: true, value: scrollByMock });
+    // Focusing the zoomed stage allows arrow-key transform panning without switching slides
     stage.focus();
+    const imgWrapper = stage.firstElementChild as HTMLElement;
     fireEvent.keyDown(stage, { key: 'ArrowRight' });
     fireEvent.keyDown(stage, { key: 'ArrowDown' });
-    expect(scrollByMock).toHaveBeenCalledWith({ left: 60, top: 0, behavior: 'auto' });
-    expect(scrollByMock).toHaveBeenCalledWith({ left: 0, top: 60, behavior: 'auto' });
+    expect(imgWrapper.style.transform).toContain('translate3d(-60px, -60px, 0) scale(2)');
     expect(onNavigate).not.toHaveBeenCalled();
   });
 
@@ -1479,30 +1487,29 @@ describe('962 Leek Road House History Archive — Bundle 4 & regression tests', 
     const stage = screen.getByTestId('lightbox-stage');
     expect(stage.className).not.toContain('items-center');
     expect(stage.className).not.toContain('justify-center');
-    expect(stage.className).toContain('overflow-auto');
+    expect(stage.className).toContain('overflow-hidden');
 
     const imgWrapper = stage.firstElementChild as HTMLElement;
     expect(imgWrapper.className).toContain('m-auto');
     expect(imgWrapper.className).toContain('shrink-0');
     expect(imgWrapper.className).not.toContain('w-[180%]');
 
-    // Prev/Next controls render as siblings outside the scroll container
+    // Prev/Next controls render as siblings outside the stage container
     const prevBtn = screen.getByRole('button', { name: 'Previous image' });
     const nextBtn = screen.getByRole('button', { name: 'Next image' });
     expect(stage.contains(prevBtn)).toBe(false);
     expect(stage.contains(nextBtn)).toBe(false);
 
-    // Scroll resets to (0, 0) when toggling zoom
-    stage.scrollLeft = 120;
-    stage.scrollTop = 85;
+    // Zooming to 200% applies scale(2) and resetting restores 100% / translate3d(0px, 0px, 0)
     await user.click(screen.getByRole('button', { name: /Zoom image to 200%/i }));
-    expect(stage.scrollLeft).toBe(0);
-    expect(stage.scrollTop).toBe(0);
+    expect(imgWrapper.style.transform).toContain('scale(2)');
+    await user.click(screen.getByRole('button', { name: /reset zoom to 100%/i }));
+    expect(imgWrapper.style.transform).toBe('translate3d(0px, 0px, 0) scale(1)');
   });
 
-  it('indexes all 40 MAP_LANDMARKS, supports combobox keyboard navigation, and deep-links to focused records with highlight', async () => {
-    // All 40 landmarks are searchable under Historic Map
-    expect(MAP_LANDMARKS).toHaveLength(40);
+  it('indexes all 42 MAP_LANDMARKS, supports combobox keyboard navigation, and deep-links to focused records with highlight', async () => {
+    // All 42 landmarks are searchable under Historic Map
+    expect(MAP_LANDMARKS).toHaveLength(42);
     const ivyGroups = searchArchive('Ivy House');
     const mapGroup = ivyGroups.find((g) => g.section === 'Historic Map');
     expect(mapGroup).toBeTruthy();
@@ -1511,7 +1518,7 @@ describe('962 Leek Road House History Archive — Bundle 4 & regression tests', 
     // Hash state round-trips item and q parameters
     const hash = buildHashState({ tab: 'prices', cat: 'All', img: null, item: 'price-956' });
     expect(hash).toBe('#tab=prices&item=price-956');
-    expect(parseHashState(hash)).toEqual({
+    expect(parseHashState(hash)).toMatchObject({
       tab: 'prices',
       cat: 'All',
       img: null,

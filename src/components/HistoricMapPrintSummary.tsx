@@ -1,4 +1,4 @@
-import { CORRIDOR_CENTER, GUIDED_TOUR_STOPS, MAP_LANDMARKS } from '../data/mapData';
+import { CORRIDOR_CENTER, GUIDED_TOURS, MAP_LANDMARKS } from '../data/mapData';
 
 export default function HistoricMapPrintSummary() {
   return (
@@ -35,23 +35,34 @@ export default function HistoricMapPrintSummary() {
         </tbody>
       </table>
 
-      <div className="pt-4 border-t border-[#DFD8CC] space-y-3">
-        <h3 className="text-base font-bold text-[#1E1C1A]">
-          Guided Era Tour — Chronological Corridor Walkthrough ({GUIDED_TOUR_STOPS.length} Stops)
-        </h3>
-        <ol className="space-y-2.5 text-xs text-[#1E1C1A]">
-          {GUIDED_TOUR_STOPS.map((stop) => (
-            <li key={stop.id} className="border-l-2 border-[#9E3B2E] pl-3 space-y-0.5">
-              <p className="font-semibold">
-                {stop.stepNumber}. {stop.era} · {stop.title}
-              </p>
-              <p className="text-[#57524C]">{stop.narrative}</p>
-              <p className="font-mono-ref text-[11px] text-[#57524C]">
-                Map Preset: {stop.layerNote}
-              </p>
-            </li>
-          ))}
-        </ol>
+      <div className="pt-4 border-t border-[#DFD8CC] space-y-5">
+        {GUIDED_TOURS.map((tour) => (
+          <div key={tour.id} className="space-y-2.5">
+            <div>
+              <h3 className="text-base font-bold text-[#1E1C1A]">
+                {tour.title} ({tour.stops.length} Stops)
+              </h3>
+              <p className="text-xs text-[#57524C]">{tour.subtitle}</p>
+            </div>
+            <ol className="space-y-2.5 text-xs text-[#1E1C1A]">
+              {tour.stops.map((stop) => (
+                <li
+                  key={stop.id}
+                  className="border-l-2 pl-3 space-y-0.5"
+                  style={{ borderColor: tour.routeColor }}
+                >
+                  <p className="font-semibold">
+                    {stop.stepNumber}. {stop.era} · {stop.title}
+                  </p>
+                  <p className="text-[#57524C]">{stop.narrative}</p>
+                  <p className="font-mono-ref text-[11px] text-[#57524C]">
+                    Map Preset: {stop.layerNote}
+                  </p>
+                </li>
+              ))}
+            </ol>
+          </div>
+        ))}
       </div>
     </section>
   );

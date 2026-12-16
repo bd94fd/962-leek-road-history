@@ -19,6 +19,8 @@ const CHECKLIST_DATA_PATH = path.join(ROOT, 'src', 'data', 'checklistData.ts');
 const MAP_DATA_PATH = path.join(ROOT, 'src', 'data', 'mapData.ts');
 const LOCAL_STORIES_PATH = path.join(ROOT, 'src', 'data', 'localStories.ts');
 const EVIDENCE_LINKS_PATH = path.join(ROOT, 'src', 'data', 'evidenceLinks.ts');
+const COMPARISON_PAIRS_PATH = path.join(ROOT, 'src', 'data', 'comparisonPairs.ts');
+const TIMELINE_SPATIAL_LAYERS_PATH = path.join(ROOT, 'src', 'data', 'timelineSpatialLayers.ts');
 const LEDGER_PATH = path.join(ROOT, 'src', 'data', 'terraceLedger.ts');
 const DERIVE_HISTORY_PATH = path.join(ROOT, 'src', 'data', 'deriveHistory.ts');
 const TYPES_PATH = path.join(ROOT, 'src', 'data', 'types.ts');
@@ -46,6 +48,8 @@ const checklistContent = fs.readFileSync(CHECKLIST_DATA_PATH, 'utf8');
 const mapDataContent = fs.readFileSync(MAP_DATA_PATH, 'utf8');
 const localStoriesContent = fs.readFileSync(LOCAL_STORIES_PATH, 'utf8');
 const evidenceLinksContent = fs.readFileSync(EVIDENCE_LINKS_PATH, 'utf8');
+const comparisonPairsContent = fs.readFileSync(COMPARISON_PAIRS_PATH, 'utf8');
+const timelineSpatialLayersContent = fs.readFileSync(TIMELINE_SPATIAL_LAYERS_PATH, 'utf8');
 const ledgerContent = fs.readFileSync(LEDGER_PATH, 'utf8');
 const deriveHistoryContent = fs.readFileSync(DERIVE_HISTORY_PATH, 'utf8');
 const typesContent = fs.readFileSync(TYPES_PATH, 'utf8');
@@ -64,6 +68,8 @@ const dataModules = [
   ['src/data/checklistData.ts', checklistContent],
   ['src/data/mapData.ts', mapDataContent],
   ['src/data/localStories.ts', localStoriesContent],
+  ['src/data/comparisonPairs.ts', comparisonPairsContent],
+  ['src/data/timelineSpatialLayers.ts', timelineSpatialLayersContent],
 ];
 
 const componentFiles = fs.existsSync(COMPONENTS_DIR)
@@ -356,11 +362,17 @@ if (mapGridCount === 0) {
   addError('src/data/mapData.ts: expected at least one gridRef/gridSquare pair');
 }
 
-// 6d. Validate TIMELINE_EVIDENCE keys against TIMELINE and evidenceLinks.ts filenames against imageManifest.json
-const timelineKeySet = new Set();
-const timelineEntryRegex = /year:\s*'([^']+)'[\s\S]{0,200}?title:\s*'([^']+)'/g;
-for (const tlMatch of timelineContent.matchAll(timelineEntryRegex)) {
-  timelineKeySet.add(`${tlMatch[1]}::${tlMatch[2]}`);
+// 6d. Validate slug-keyed TIMELINE_EVIDENCE keys against TIMELINE.id
+const timelineIdSet = new Set();
+const timelineIdRegex = /\bid:\s*'([a-z0-9-]+)'/g;
+for (const tlMatch of timelineContent.matchAll(timelineIdRegex)) {
+  if (timelineIdSet.has(tlMatch[1])) {
+    addError(`src/data/timelineData.ts: duplicate TimelineEvent id "${tlMatch[1]}"`);
+  }
+  timelineIdSet.add(tlMatch[1]);
+}
+if (timelineIdSet.size === 0) {
+  addError('src/data/timelineData.ts: no TimelineEvent id slugs found');
 }
 
 const timelineEvidenceBlock = evidenceLinksContent.match(
@@ -369,12 +381,19 @@ const timelineEvidenceBlock = evidenceLinksContent.match(
 if (!timelineEvidenceBlock) {
   addError('src/data/evidenceLinks.ts: could not locate TIMELINE_EVIDENCE');
 } else {
-  const keyRegex = /^\s*'([^']+::[^']+)'\s*:/gm;
+  const keyRegex = /^\s*'([a-z0-9-]+)'\s*:/gm;
+  const linkedTimelineIds = new Set();
   for (const kMatch of timelineEvidenceBlock[1].matchAll(keyRegex)) {
-    if (!timelineKeySet.has(kMatch[1])) {
+    linkedTimelineIds.add(kMatch[1]);
+    if (!timelineIdSet.has(kMatch[1])) {
       addError(
-        `src/data/evidenceLinks.ts: TIMELINE_EVIDENCE key "${kMatch[1]}" does not match any entry in TIMELINE`
+        `src/data/evidenceLinks.ts: TIMELINE_EVIDENCE key "${kMatch[1]}" does not match any id in TIMELINE`
       );
+    }
+  }
+  for (const tlId of timelineIdSet) {
+    if (!linkedTimelineIds.has(tlId)) {
+      addError(`src/data/evidenceLinks.ts: TIMELINE_EVIDENCE is missing entry for "${tlId}"`);
     }
   }
 }
@@ -521,13 +540,18 @@ try {
   const manifestEntries = JSON.parse(manifestContent);
   const manifestFiles = new Set(manifestEntries.map((entry) => entry.file));
 
-  // Verify every image filename literal in src/data/evidenceLinks.ts and src/data/localStories.ts exists in imageManifest.json
+  // Verify every image filename literal across evidence, stories, comparisons, spatial layers, and mapData exists in imageManifest.json
   const evidenceFileRegex = /['"]([a-z0-9_.-]+\.(?:png|jpg))['"]/gi;
+  const accountedManifestFiles = new Set();
   for (const [label, text] of [
     ['src/data/evidenceLinks.ts', evidenceLinksContent],
     ['src/data/localStories.ts', localStoriesContent],
+    ['src/data/comparisonPairs.ts', comparisonPairsContent],
+    ['src/data/timelineSpatialLayers.ts', timelineSpatialLayersContent],
+    ['src/data/mapData.ts', mapDataContent],
   ]) {
     for (const evMatch of text.matchAll(evidenceFileRegex)) {
+      accountedManifestFiles.add(evMatch[1]);
       if (!manifestFiles.has(evMatch[1])) {
         addError(
           `${label}: referenced image "${evMatch[1]}" does not exist in src/data/imageManifest.json`
@@ -535,16 +559,27 @@ try {
       }
     }
   }
+  for (const file of manifestFiles) {
+    if (!accountedManifestFiles.has(file)) {
+      addError(
+        `src/data/imageManifest.json: image "${file}" is not linked in evidenceLinks.ts, mapData.ts, localStories.ts, comparisonPairs.ts, or timelineSpatialLayers.ts`
+      );
+    }
+  }
 
-  // Verify every landmarkId in src/data/localStories.ts exists in src/data/mapData.ts
+  // Verify every landmarkId in localStories.ts, comparisonPairs.ts, and timelineSpatialLayers.ts exists in src/data/mapData.ts
   const mapLandmarkIds = new Set(
     [...mapDataContent.matchAll(/\bid:\s*'([^']+)'/g)].map((m) => m[1])
   );
-  for (const lmMatch of localStoriesContent.matchAll(/\blandmarkId:\s*'([^']+)'/g)) {
-    if (!mapLandmarkIds.has(lmMatch[1])) {
-      addError(
-        `src/data/localStories.ts: landmarkId "${lmMatch[1]}" does not exist in src/data/mapData.ts`
-      );
+  for (const [label, text] of [
+    ['src/data/localStories.ts', localStoriesContent],
+    ['src/data/comparisonPairs.ts', comparisonPairsContent],
+    ['src/data/timelineSpatialLayers.ts', timelineSpatialLayersContent],
+  ]) {
+    for (const lmMatch of text.matchAll(/\blandmarkId:\s*'([^']+)'/g)) {
+      if (!mapLandmarkIds.has(lmMatch[1])) {
+        addError(`${label}: landmarkId "${lmMatch[1]}" does not exist in src/data/mapData.ts`);
+      }
     }
   }
 
@@ -723,9 +758,9 @@ if (!navLineMatch) {
 const coreLandmarkCount = (mapDataContent.match(/isCoreLandmark:\s*true/g) ?? []).length;
 const additionalLandmarkCount = (mapDataContent.match(/isCoreLandmark:\s*false/g) ?? []).length;
 const totalLandmarkCount = coreLandmarkCount + additionalLandmarkCount;
-const tourBlockMatch = mapDataContent.match(
-  /export const GUIDED_TOUR_STOPS[\s\S]*?=\s*\[([\s\S]*?)\n\];/
-);
+const tourBlockMatch =
+  mapDataContent.match(/const CHRONOLOGICAL_ERA_STOPS[\s\S]*?=\s*\[([\s\S]*?)\n\];/) ??
+  mapDataContent.match(/export const GUIDED_TOUR_STOPS[\s\S]*?=\s*\[([\s\S]*?)\n\];/);
 const tourStopCount = tourBlockMatch
   ? (tourBlockMatch[1].match(/\bid:\s*'[^']+'/g) ?? []).length
   : 0;

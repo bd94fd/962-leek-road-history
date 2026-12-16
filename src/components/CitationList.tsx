@@ -1,4 +1,4 @@
-import { ChevronDown, ChevronUp, ExternalLink, Info } from 'lucide-react';
+import { Check, ChevronDown, ChevronUp, Copy, ExternalLink, Info } from 'lucide-react';
 import {
   createContext,
   type KeyboardEvent as ReactKeyboardEvent,
@@ -8,6 +8,7 @@ import {
 } from 'react';
 import { OVERVIEW_SOURCES } from '../data/overviewSources';
 import type { SourceId, SourceRecord, SourceTier } from '../data/sources';
+import { copyTextToClipboard, formatSourceCitation } from '../utils/citationFormat';
 
 export const PrintModeContext = createContext(false);
 
@@ -38,9 +39,21 @@ export function CitationList({
   const isPrinting = useContext(PrintModeContext);
   const instanceId = useId();
   const [expandedIds, setExpandedIds] = useState<Record<string, boolean>>({});
+  const [copiedId, setCopiedId] = useState<string | null>(null);
 
   const toggleNote = (id: string) => {
     setExpandedIds((prev) => ({ ...prev, [id]: !prev[id] }));
+  };
+
+  const handleCopyCitation = async (src: SourceRecord) => {
+    const text = formatSourceCitation(src, 'bho');
+    const ok = await copyTextToClipboard(text);
+    if (ok) {
+      setCopiedId(src.id);
+      window.setTimeout(() => {
+        setCopiedId((current) => (current === src.id ? null : current));
+      }, 1800);
+    }
   };
 
   const handleKeyDown = (event: ReactKeyboardEvent<HTMLSpanElement>) => {
@@ -70,6 +83,7 @@ export function CitationList({
           const id = src.id;
           const tier = TIER_META[src.sourceTier];
           const isExpanded = Boolean(expandedIds[id]);
+          const isCopied = copiedId === id;
           const notePanelId = `${instanceId}-note-${id}`;
           const nonLinkLabel = src.archiveRef ? `${src.label} [${src.archiveRef}]` : src.label;
 
@@ -102,6 +116,29 @@ export function CitationList({
                 </span>
               )}
 
+              <button
+                type="button"
+                onClick={() => void handleCopyCitation(src)}
+                aria-label={
+                  isCopied ? `Copied citation for ${src.label}` : `Copy citation for ${src.label}`
+                }
+                title="Copy formatted citation"
+                className={`print-hidden shrink-0 inline-flex items-center justify-center gap-1 min-h-[24px] min-w-[24px] px-1.5 py-0.5 rounded border text-[11px] font-normal transition-colors cursor-pointer ${
+                  isCopied
+                    ? 'bg-[#2B593F] text-white border-[#2B593F]'
+                    : 'bg-white text-[#2B3A4A] border-[#8C8377] hover:bg-[#EFEAE0]'
+                }`}
+              >
+                {isCopied ? (
+                  <>
+                    <Check className="w-3 h-3 shrink-0" aria-hidden="true" />
+                    <span>Copied</span>
+                  </>
+                ) : (
+                  <Copy className="w-3 h-3 shrink-0" aria-hidden="true" />
+                )}
+              </button>
+
               {src.accessNote && (
                 <button
                   type="button"
@@ -127,6 +164,10 @@ export function CitationList({
             </span>
           );
         })}
+      </span>
+
+      <span className="sr-only" aria-live="polite" role="status">
+        {copiedId ? 'Citation copied to clipboard' : ''}
       </span>
 
       {visibleNotes.length > 0 && (

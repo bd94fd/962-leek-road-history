@@ -2,6 +2,7 @@ import type { TimelineEvent } from './types';
 
 export const TIMELINE: TimelineEvent[] = [
   {
+    id: '1066-domesday-bucknall',
     year: '1066 / 1086',
     era: 'Medieval',
     title: 'Domesday Book — Bucknall ("Buchenole")',
@@ -10,6 +11,7 @@ export const TIMELINE: TimelineEvent[] = [
     sourceIds: ['open_domesday_bucknall'],
   },
   {
+    id: '1223-hulton-abbey',
     year: '1223–1538',
     era: 'Medieval',
     title: 'Hulton Abbey Cistercian Coal & Fishponds',
@@ -24,6 +26,7 @@ export const TIMELINE: TimelineEvent[] = [
     ],
   },
   {
+    id: '1327-early-village-tax-rolls',
     year: '1327–1666',
     era: 'Medieval',
     title: 'Early Village Tax Rolls',
@@ -32,6 +35,7 @@ export const TIMELINE: TimelineEvent[] = [
     sourceIds: ['lay_subsidy_1327', 'hearth_tax_1666', 'pasttrack_21120'],
   },
   {
+    id: '1719-bucknall-school',
     year: '1719 / 1868',
     era: 'Victorian',
     title: 'Bucknall School Endowment & Rebuilding',
@@ -51,6 +55,7 @@ export const TIMELINE: TimelineEvent[] = [
     ],
   },
   {
+    id: '1798-bucknall-land-tax',
     year: '1798',
     era: 'Victorian',
     title: 'Bucknall Land Tax Assessment',
@@ -59,6 +64,7 @@ export const TIMELINE: TimelineEvent[] = [
     sourceIds: ['tna_ir23_1798', 'sro_qrpl_5_22'],
   },
   {
+    id: '1777-caldon-canal-corridor',
     year: '1777–1964',
     era: 'Victorian',
     title: 'Caldon Canal Corridor — Early Plan & 1963–64 Closure File',
@@ -67,6 +73,7 @@ export const TIMELINE: TimelineEvent[] = [
     sourceIds: ['sro_d3191_1_2', 'tna_cou1_231', 'vch_staffs_vol8'],
   },
   {
+    id: '1840-leek-road-turnpike-act',
     year: '1840–1842',
     era: 'Victorian',
     title: 'Leek Road Turnpike Act (3 & 4 Vict. c. 116)',
@@ -75,6 +82,7 @@ export const TIMELINE: TimelineEvent[] = [
     sourceIds: ['ukla_1840_turnpike', 'vch_staffs_vol8_turnpike'],
   },
   {
+    id: '1845-tithe-apportionment-finney',
     year: '1845–1846',
     era: 'Victorian',
     title: 'Tithe Apportionment — Finney Fields & Bucknall Plots',
@@ -83,6 +91,7 @@ export const TIMELINE: TimelineEvent[] = [
     sourceIds: ['tna_tithe_1845'],
   },
   {
+    id: '1556-bucknall-water-mills',
     year: '1556–1964',
     era: 'Victorian',
     title: 'Bucknall Water-Mills & George Edwards’ Flint Mill',
@@ -97,6 +106,7 @@ export const TIMELINE: TimelineEvent[] = [
     ],
   },
   {
+    id: '1859-biddulph-valley-railway',
     year: '1859 / 1860 / 1864',
     era: 'Victorian',
     title: 'Biddulph Valley Railway & Bucknall & Northwood Station',
@@ -120,6 +130,7 @@ export const TIMELINE: TimelineEvent[] = [
     ],
   },
   {
+    id: '1864-finney-gardens',
     year: '1864–1935',
     era: 'Victorian',
     title: 'Finney Gardens Pleasure Grounds, Events & 1935 Controlled Tipping',
@@ -134,6 +145,7 @@ export const TIMELINE: TimelineEvent[] = [
     ],
   },
   {
+    id: '1869-hanley-bucknall-colliery-goodwin',
     year: '1869–1905',
     era: 'Victorian',
     title: 'Hanley & Bucknall Colliery & Goodwin’s Foundry (1883)',
@@ -153,6 +165,7 @@ export const TIMELINE: TimelineEvent[] = [
     ],
   },
   {
+    id: '1884-elijah-brookes-29-abbey-road',
     year: '2 Sep 1884',
     era: 'Victorian',
     title: 'Earliest Verified Abbey Road Tradesman — Elijah Brookes (29 Abbey Road)',
@@ -161,6 +174,7 @@ export const TIMELINE: TimelineEvent[] = [
     sourceIds: ['tna_bt51_12184'],
   },
   {
+    id: '1900-trent-terrace-construction',
     year: 'c.1900–1910',
     era: 'Edwardian & WWI',
     title: 'Trent Terrace Construction (41 Bays)',
@@ -169,6 +183,7 @@ export const TIMELINE: TimelineEvent[] = [
     sourceIds: ['epc_census_st1_6at', 'property_964_listing'],
   },
   {
+    id: '1910-lloyd-george-valuation',
     year: '1910–1915',
     era: 'Edwardian & WWI',
     title: 'Lloyd George "Domesday" Valuation Survey',
@@ -177,6 +192,7 @@ export const TIMELINE: TimelineEvent[] = [
     sourceIds: ['tna_ir58_valuation', 'tna_ir132_plan'],
   },
   {
+    id: '1913-hanley-attestation-wwi-fallen',
     year: '1913–1918',
     era: 'Edwardian & WWI',
     title: 'Earliest Hanley Attestation & Two Confirmed WWI Fallen',
@@ -190,6 +206,7 @@ export const TIMELINE: TimelineEvent[] = [
     ],
   },
   {
+    id: '1917-wwi-gas-cylinder-depot',
     year: '1917–1920',
     era: 'Edwardian & WWI',
     title: 'WWI National Poison Gas Cylinder Depot at Bucknall Saw Mills',
@@ -198,6 +215,7 @@ export const TIMELINE: TimelineEvent[] = [
     sourceIds: ['hmso_munitions_vol11', 'tna_d4452_1_1', 'ia_builder_1920_cylinder_depot'],
   },
   {
+    id: '1917-abbey-road-deeds-liquidation',
     year: '1917–1981',
     era: 'Interwar & WWII',
     title: 'Staffordshire Record Office Abbey Road / Leek Road Deeds & Liquidation',
@@ -222,6 +240,7 @@ export const TIMELINE: TimelineEvent[] = [
     ],
   },
   {
+    id: '1923-george-henry-dutton-81',
     year: '1923',
     era: 'Interwar & WWII',
     title: 'George Henry Dutton, Grocer at 81 Trent Terrace',
@@ -230,6 +249,7 @@ export const TIMELINE: TimelineEvent[] = [
     sourceIds: ['london_gazette_1923_dutton'],
   },
   {
+    id: '1930-council-repairs-tender',
     year: '1930–1931',
     era: 'Interwar & WWII',
     title: 'Stoke-on-Trent Town Council Repairs Tender for Trent Terrace, Bucknall',
@@ -238,6 +258,7 @@ export const TIMELINE: TimelineEvent[] = [
     sourceIds: ['ia_builder_1930_trent_terrace', 'ia_builder_1931_trent_terrace'],
   },
   {
+    id: '1933-sutton-dwellings-abbey-hulton',
     year: '1933–1964',
     era: 'Interwar & WWII',
     title: 'Sutton Dwellings Trust Estate at Abbey Hulton',
@@ -246,6 +267,7 @@ export const TIMELINE: TimelineEvent[] = [
     sourceIds: ['tla_acc2983_219', 'tla_acc2983_255', 'vch_staffs_vol8_county_borough'],
   },
   {
+    id: '1935-interwar-housing-mains',
     year: '1935–1939',
     era: 'Interwar & WWII',
     title: 'Interwar Leek Road Housing & Abbey Road Electricity Mains Diversion',
@@ -260,6 +282,7 @@ export const TIMELINE: TimelineEvent[] = [
     ],
   },
   {
+    id: '1937-lord-mayor-timmis',
     year: '1937–1938',
     era: 'Interwar & WWII',
     title: 'Resident G. J. Timmis Serves as Lord Mayor of Stoke-on-Trent',
@@ -268,6 +291,7 @@ export const TIMELINE: TimelineEvent[] = [
     sourceIds: ['stoke_archives_michelin', 'thepotteries_timmis', 'tna_d4452_1_9'],
   },
   {
+    id: '1942-wwii-bomb-damage',
     year: '23 Aug 1942',
     era: 'Interwar & WWII',
     title: 'WWII Bomb Damage Behind Heath House Lane',
@@ -276,6 +300,7 @@ export const TIMELINE: TimelineEvent[] = [
     sourceIds: ['pasttrack_21244'],
   },
   {
+    id: '1946-timmis-obe',
     year: '24 Jun 1946',
     era: 'Post-War',
     title: 'Alderman George James Timmis Appointed O.B.E.',
@@ -284,6 +309,7 @@ export const TIMELINE: TimelineEvent[] = [
     sourceIds: ['london_gazette_1946_timmis_obe'],
   },
   {
+    id: '1953-renumbering-leek-road',
     year: 'Early 1950s (by Nov 1953)',
     era: 'Post-War',
     title: 'Renumbering into Leek Road (938–1018)',
@@ -296,6 +322,7 @@ export const TIMELINE: TimelineEvent[] = [
     ],
   },
   {
+    id: '1956-bucknall-park-bentley-survey',
     year: '1956–1964',
     era: 'Post-War',
     title: 'Bucknall Park Opens, Station Closes & Bert Bentley Survey',
@@ -309,6 +336,7 @@ export const TIMELINE: TimelineEvent[] = [
     ],
   },
   {
+    id: '1998-land-registry-terrace-activity',
     year: '1998–2026',
     era: 'Modern',
     title: '31-Year Land Registry Record & Recent Terrace Activity',

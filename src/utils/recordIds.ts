@@ -1,5 +1,5 @@
-export function getTimelineRecordId(year: string, title: string): string {
-  return `timeline-${year}-${title}`;
+export function getTimelineRecordId(id: string): string {
+  return `timeline-${id}`;
 }
 
 export function getResidentRecordId(oldNo: string, name: string): string {

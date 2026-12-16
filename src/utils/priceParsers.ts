@@ -16,6 +16,17 @@ export function parsePoundPrice(saleText: string): number {
   return m ? Number(m[1].replace(/,/g, '')) : -1;
 }
 
+/**
+ * Computes rounded £/m² from a sale price string and EPC floor area string.
+ * Returns `null` when either price or floor area is missing/unparseable.
+ */
+export function computePricePerSqm(saleText: string, areaText: string): number | null {
+  const price = parsePoundPrice(saleText);
+  const area = parseAreaSqm(areaText);
+  if (price <= 0 || area <= 0) return null;
+  return Math.round(price / area);
+}
+
 const MONTH_INDEX: Record<string, number> = {
   jan: 1,
   feb: 2,

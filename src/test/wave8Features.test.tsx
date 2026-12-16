@@ -1,0 +1,356 @@
+import { fireEvent, render, screen, within } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
+import ChecklistTab from '../components/ChecklistTab';
+import GalleryView from '../components/GalleryView';
+import ImageComparisonViewer from '../components/ImageComparisonViewer';
+import { LightboxModal } from '../components/LightboxModal';
+import PricesTab from '../components/PricesTab';
+import TimelineTab from '../components/TimelineTab';
+import { CHECKLIST } from '../data/checklistData';
+import { COMPARISON_PAIRS } from '../data/comparisonPairs';
+import { GALLERY_ITEMS } from '../data/galleryData';
+import { GUIDED_TOURS, LOCAL_MAP_PLATES, MAP_LANDMARKS } from '../data/mapData';
+import { SOLD_PRICES_962, TERRACE_SALES } from '../data/pricesData';
+import { SOURCES } from '../data/sources';
+import { TIMELINE_SPATIAL_LAYERS } from '../data/timelineSpatialLayers';
+import { ARCHIVE_SEARCH_PROVIDERS, searchArchive } from '../utils/archiveSearch';
+import { formatGalleryCitation, formatSourceCitation } from '../utils/citationFormat';
+import {
+  buildChecklistCsv,
+  buildChecklistJson,
+  buildPricesCsv,
+  buildPricesJson,
+  sanitizeCsvCell,
+} from '../utils/dataExport';
+import {
+  getLicenceTier,
+  LANDMARK_BY_GALLERY_FILE,
+  parseGalleryDateYear,
+  sortGalleryItems,
+} from '../utils/galleryFilters';
+import { buildHashState, parseHashState } from '../utils/hashState';
+import {
+  clampLightboxPan,
+  clampLightboxScale,
+  getLightboxDownloadFilename,
+  getLightboxDownloadUrl,
+  stepLightboxZoom,
+} from '../utils/lightboxViewport';
+import {
+  computePolygonAreaSqMeters,
+  computePolylineDistanceMeters,
+  formatAreaMetricImperial,
+  formatDistanceMetricImperial,
+  haversineMeters,
+  wgs84ToOsgb36GridRef,
+} from '../utils/osgb';
+import { computePricePerSqm } from '../utils/priceParsers';
+
+describe('Wave 8 utilities', () => {
+  it('converts WGS84 coordinates to accurate OSGB36 British National Grid references and computes distances/areas', () => {
+    expect(wgs84ToOsgb36GridRef(53.02656, -2.15276, 6)).toBe('SJ 898 477');
+    expect(wgs84ToOsgb36GridRef(53.02656, -2.15276, 8)).toBe('SJ 8985 4770');
+    expect(wgs84ToOsgb36GridRef(53.0198, -2.1558, 6)).toBe('SJ 896 469');
+    expect(wgs84ToOsgb36GridRef(53.0308, -2.1645, 6)).toBe('SJ 890 481');
+    expect(wgs84ToOsgb36GridRef(51.5007, -0.1246, 6)).toBe('TQ 302 796');
+
+    const dist = haversineMeters(53.02656, -2.15276, 53.0243, -2.1536);
+    expect(dist).toBeGreaterThan(240);
+    expect(dist).toBeLessThan(280);
+
+    const polyDist = computePolylineDistanceMeters([
+      [53.02656, -2.15276],
+      [53.0243, -2.1536],
+      [53.0249, -2.1498],
+    ]);
+    expect(polyDist).toBeGreaterThan(dist);
+    expect(formatDistanceMetricImperial(250)).toContain('250 m');
+    expect(formatDistanceMetricImperial(1609.344)).toContain('1.61 km');
+    expect(formatDistanceMetricImperial(1609.344)).toContain('1.00 mi');
+
+    const area = computePolygonAreaSqMeters([
+      [53.026, -2.153],
+      [53.026, -2.151],
+      [53.027, -2.151],
+      [53.027, -2.153],
+    ]);
+    expect(area).toBeGreaterThan(10_000);
+    expect(formatAreaMetricImperial(area)).toContain('ha');
+    expect(formatAreaMetricImperial(area)).toContain('ac');
+  });
+
+  it('formats academic citations in BHO, Chicago, and MLA styles', () => {
+    const source = SOURCES.tna_ir132_plan;
+    expect(formatSourceCitation(source, 'bho')).toContain('IR 132/6/128');
+    expect(formatSourceCitation(source, 'chicago')).toContain('The National Archives');
+    expect(formatSourceCitation(source, 'mla')).toContain('IR 132/6/128');
+
+    const plate = GALLERY_ITEMS[0];
+    expect(formatGalleryCitation(plate, 'bho')).toContain(plate.caption);
+    expect(formatGalleryCitation(plate, 'chicago')).toContain(plate.creator);
+    expect(formatGalleryCitation(plate, 'mla')).toContain(plate.source);
+  });
+
+  it('neutralizes CSV spreadsheet formulas and builds Prices & Checklist CSV/JSON exports', () => {
+    expect(sanitizeCsvCell('=SUM(A1:A2)')).toBe("'=SUM(A1:A2)");
+    expect(sanitizeCsvCell('+cmd')).toBe("'+cmd");
+    expect(sanitizeCsvCell('hello, "world"')).toBe('"hello, ""world"""');
+
+    const pricesCsv = buildPricesCsv(TERRACE_SALES);
+    expect(pricesCsv).toContain('House No.');
+    expect(pricesCsv).toContain('Price per m² (£/m²)');
+    expect(pricesCsv).toContain('962');
+    expect(computePricePerSqm('£84,995 (2015)', '78 m² · D (64)')).toBe(Math.round(84995 / 78));
+    expect(computePricePerSqm('£65,000 (2004)', 'No EPC on register')).toBeNull();
+
+    const pricesJson = JSON.parse(buildPricesJson(SOLD_PRICES_962, TERRACE_SALES));
+    expect(pricesJson.soldPrices962).toHaveLength(SOLD_PRICES_962.length);
+    expect(pricesJson.terraceSales).toHaveLength(TERRACE_SALES.length);
+
+    const checklistCsv = buildChecklistCsv(CHECKLIST, ['ir58'], { ir58: 'Ordered at TNA' });
+    expect(checklistCsv).toContain('Ordered at TNA');
+    const checklistJson = JSON.parse(
+      buildChecklistJson(CHECKLIST, ['ir58'], { ir58: 'Ordered at TNA' })
+    );
+    expect(checklistJson.version).toBe(2);
+    expect(checklistJson.notes.ir58).toBe('Ordered at TNA');
+  });
+
+  it('clamps Lightbox pan-zoom and resolves deployed WebP download URLs', () => {
+    expect(clampLightboxScale(0.2)).toBe(1);
+    expect(clampLightboxScale(8)).toBe(4);
+    expect(stepLightboxZoom(1, 'in')).toBe(1.5);
+    expect(stepLightboxZoom(2, 'out')).toBe(1.5);
+    expect(clampLightboxPan({ x: 9999, y: -9999 }, 2, 800, 600)).toEqual({ x: 400, y: -300 });
+    expect(clampLightboxPan({ x: 50, y: 50 }, 1, 800, 600)).toEqual({ x: 0, y: 0 });
+
+    const withVariant = GALLERY_ITEMS[0];
+    expect(getLightboxDownloadUrl(withVariant)).toBe(withVariant.variant?.full);
+    expect(getLightboxDownloadFilename(withVariant)).toMatch(/\.webp$/);
+
+    const withoutVariant = { ...withVariant, variant: undefined };
+    expect(getLightboxDownloadUrl(withoutVariant)).toBe(`/images/${withVariant.file}`);
+    expect(getLightboxDownloadFilename(withoutVariant)).toBe(withVariant.file);
+  });
+
+  it('parses gallery dates, classifies licence tiers, and sorts deterministically', () => {
+    expect(parseGalleryDateYear('15 May 1942')).toBe(1942);
+    expect(parseGalleryDateYear('c.1890s')).toBe(1890);
+    expect(getLicenceTier('CC BY-SA 2.0')).toBe('open');
+    expect(getLicenceTier('Public domain')).toBe('public-domain');
+    expect(getLicenceTier('Private archive copy (attributed)')).toBe('private');
+
+    const asc = sortGalleryItems(GALLERY_ITEMS, 'date-asc');
+    const desc = sortGalleryItems(GALLERY_ITEMS, 'date-desc');
+    expect(parseGalleryDateYear(asc[0].date) ?? 9999).toBeLessThanOrEqual(
+      parseGalleryDateYear(asc[10].date) ?? 9999
+    );
+    expect(parseGalleryDateYear(desc[0].date) ?? 0).toBeGreaterThanOrEqual(
+      parseGalleryDateYear(desc[10].date) ?? 0
+    );
+    expect(LANDMARK_BY_GALLERY_FILE.size).toBeGreaterThan(25);
+  });
+
+  it('round-trips Wave 8 URL hash parameters for Timeline, Gallery, and Historic Map', () => {
+    const mapHash = buildHashState({
+      tab: 'map',
+      cat: 'All',
+      img: null,
+      item: 'berry-hill-colliery',
+      map: {
+        base: 'esri-aerial',
+        historic: 'nls-1inch',
+        opacity: 75,
+        wms: ['bgs-bedrock', 'bgs-linear'],
+        outline: false,
+        pinFilter: 'Geology & Mining',
+        tour: 'industrial-mining-railway',
+        tourStep: 3,
+      },
+    });
+    const parsedMap = parseHashState(mapHash);
+    expect(parsedMap.tab).toBe('map');
+    expect(parsedMap.item).toBe('berry-hill-colliery');
+    expect(parsedMap.map).toEqual({
+      base: 'esri-aerial',
+      historic: 'nls-1inch',
+      opacity: 75,
+      wms: ['bgs-bedrock', 'bgs-linear'],
+      outline: false,
+      pinFilter: 'Geology & Mining',
+      tour: 'industrial-mining-railway',
+      tourStep: 3,
+    });
+
+    const galleryHash = buildHashState({
+      tab: 'gallery',
+      cat: 'Maps & Aerials',
+      img: null,
+      compare: COMPARISON_PAIRS[0].id,
+      sort: 'date-asc',
+      lic: 'open',
+      geo: true,
+    });
+    expect(parseHashState(galleryHash)).toMatchObject({
+      tab: 'gallery',
+      cat: 'Maps & Aerials',
+      compare: COMPARISON_PAIRS[0].id,
+      sort: 'date-asc',
+      lic: 'open',
+      geo: true,
+    });
+
+    const timelineHash = buildHashState({
+      tab: 'timeline',
+      cat: 'All',
+      img: null,
+      era: 'Victorian',
+    });
+    expect(parseHashState(timelineHash).era).toBe('Victorian');
+  });
+
+  it('exposes modular ARCHIVE_SEARCH_PROVIDERS indexing Guided Tours and gallery licences', () => {
+    expect(ARCHIVE_SEARCH_PROVIDERS.length).toBeGreaterThanOrEqual(10);
+    expect(GUIDED_TOURS).toHaveLength(2);
+    expect(MAP_LANDMARKS).toHaveLength(42);
+    expect(Object.keys(LOCAL_MAP_PLATES)).toEqual(
+      expect.arrayContaining(['osm', 'esri-aerial', 'nls-6inch', 'nls-1inch'])
+    );
+    expect(TIMELINE_SPATIAL_LAYERS.Victorian.landmarks.length).toBeGreaterThan(0);
+
+    const tourGroups = searchArchive('Loop Line');
+    const tourSection = tourGroups.find((g) => g.section === 'Guided Tours');
+    expect(tourSection).toBeTruthy();
+    expect(tourSection?.hits[0].tourId).toBe('industrial-mining-railway');
+    expect(typeof tourSection?.hits[0].tourStep).toBe('number');
+
+    const licGroups = searchArchive('CC BY-SA');
+    expect(licGroups.some((g) => g.section === 'Gallery')).toBe(true);
+  });
+});
+
+describe('Wave 8 UI components', () => {
+  beforeEach(() => {
+    localStorage.clear();
+  });
+
+  it('renders ImageComparisonViewer with Wipe Slider, Side-by-Side, Toggle, and keyboard slider control', async () => {
+    const user = userEvent.setup();
+    render(
+      <ImageComparisonViewer
+        selectedPairId={COMPARISON_PAIRS[0].id}
+        onSelectPair={vi.fn()}
+        onSelectImage={vi.fn()}
+        onJumpToMap={vi.fn()}
+      />
+    );
+
+    const slider = screen.getByRole('slider') as HTMLInputElement;
+    expect(slider.value).toBe('50');
+    fireEvent.change(slider, { target: { value: '65' } });
+    expect(slider.value).toBe('65');
+
+    await user.click(screen.getByRole('button', { name: /Side-by-Side/i }));
+    expect(screen.queryByRole('slider')).toBeNull();
+
+    await user.click(screen.getByRole('button', { name: /Toggle/i }));
+    expect(screen.getByRole('button', { name: /^Then \(/i })).toBeTruthy();
+    expect(screen.getByRole('button', { name: /^Now \(/i })).toBeTruthy();
+  });
+
+  it('supports GalleryView Then & Now mode, sorting, licence filters, and georeferenced toggle', async () => {
+    const user = userEvent.setup();
+    const onJumpToMap = vi.fn();
+    render(<GalleryView onSelectImage={vi.fn()} onJumpToMap={onJumpToMap} />);
+
+    await user.click(screen.getByRole('button', { name: /Open & reusable/i }));
+    expect(screen.getByText(/\d+ of 90 pictures/i)).toBeTruthy();
+
+    await user.click(screen.getByRole('button', { name: /Georeferenced only/i }));
+    const viewOnMapButtons = screen.getAllByRole('button', { name: /^View on map$/i });
+    expect(viewOnMapButtons.length).toBeGreaterThan(0);
+    await user.click(viewOnMapButtons[0]);
+    expect(onJumpToMap).toHaveBeenCalledTimes(1);
+
+    await user.click(screen.getByRole('button', { name: /Then & Now/i }));
+    expect(await screen.findByText(/Then & Now Location Comparisons/i)).toBeTruthy();
+  });
+
+  it('synchronizes the TimelineTab Era Map Panel when era filters change', async () => {
+    const user = userEvent.setup();
+    render(<TimelineTab onSelectImage={vi.fn()} onJumpToMap={vi.fn()} />);
+
+    expect(screen.getByText(TIMELINE_SPATIAL_LAYERS.All.heading)).toBeTruthy();
+    await user.click(screen.getByRole('button', { name: /Victorian \(/i }));
+    expect(screen.getByText(TIMELINE_SPATIAL_LAYERS.Victorian.heading)).toBeTruthy();
+  });
+
+  it('renders PricesTab SVG chart, sortable £/m² column, house jump links, and export buttons', async () => {
+    const user = userEvent.setup();
+    const onInspectHouse = vi.fn();
+    render(<PricesTab onInspectHouse={onInspectHouse} />);
+
+    expect(
+      screen.getByRole('img', {
+        name: /962 Leek Road and Trent Terrace Sold-Price Trend/i,
+      })
+    ).toBeTruthy();
+    const table = screen.getByRole('table');
+    const sqmBtn = within(table).getByRole('button', { name: /£\/m²/i });
+    await user.click(sqmBtn);
+    expect(sqmBtn.closest('th')?.getAttribute('aria-sort')).toBe('descending');
+
+    // Nos. 958 and 1012 lack EPC floor area and sort last with em-dash
+    const rows = [...table.querySelectorAll('tbody tr')];
+    const lastTwoHouses = rows
+      .slice(-2)
+      .map((r) => r.querySelector('th[scope="row"]')?.textContent?.trim());
+    expect(lastTwoHouses).toEqual(expect.arrayContaining(['958', '1012']));
+
+    // Clicking house 938 normalizes to '938/a' for TerraceTab
+    await user.click(within(table).getByRole('button', { name: /Inspect No\. 938/i }));
+    expect(onInspectHouse).toHaveBeenCalledWith('938/a');
+  });
+
+  it('migrates legacy ChecklistTab localStorage, persists notes, and shows an alert on storage errors', async () => {
+    const user = userEvent.setup();
+    localStorage.setItem('leek962-checklist', JSON.stringify([CHECKLIST[0].id]));
+    render(<ChecklistTab />);
+
+    expect(screen.getByText(`1 / ${CHECKLIST.length} completed`)).toBeTruthy();
+    const noteBox = screen.getAllByLabelText(/Research notes/i)[0];
+    await user.type(noteBox, 'Requested copy');
+    const stored = JSON.parse(localStorage.getItem('leek962-checklist') ?? '{}');
+    expect(stored.version).toBe(2);
+    expect(stored.notes[CHECKLIST[0].id]).toBe('Requested copy');
+
+    // Simulate QuotaExceededError on next write
+    const originalSetItem = window.localStorage.setItem.bind(window.localStorage);
+    const setItemSpy = vi.spyOn(window.localStorage, 'setItem').mockImplementation(() => {
+      throw new DOMException('Quota exceeded', 'QuotaExceededError');
+    });
+    try {
+      await user.type(noteBox, '!');
+      expect(await screen.findByRole('alert')).toBeTruthy();
+    } finally {
+      setItemSpy.mockRestore();
+      window.localStorage.setItem = originalSetItem;
+    }
+  });
+
+  it('exposes stepped zoom, WebP download link, and citation copy controls in LightboxModal', async () => {
+    const user = userEvent.setup();
+    const plate = GALLERY_ITEMS[0];
+    render(<LightboxModal item={plate} items={[plate]} onClose={vi.fn()} />);
+
+    const downloadLink = screen.getByRole('link', { name: `Download ${plate.caption}` });
+    expect(downloadLink.getAttribute('href')).toBe(plate.variant?.full);
+
+    await user.click(screen.getByRole('button', { name: 'Zoom in' }));
+    expect(screen.getByText('150%')).toBeTruthy();
+
+    await user.click(screen.getByRole('button', { name: 'Chicago' }));
+    expect(screen.getByRole('button', { name: /Copy citation/i })).toBeTruthy();
+  });
+});

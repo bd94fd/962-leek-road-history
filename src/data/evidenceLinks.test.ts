@@ -1,5 +1,6 @@
-import { describe, expect, it, vi } from 'vitest';
+import { describe, expect, it } from 'vitest';
 import {
+  GALLERY_ONLY_FILES,
   HOUSE_GALLERY_FILES,
   RESIDENT_EVIDENCE,
   resolveEvidenceItems,
@@ -20,16 +21,11 @@ describe('evidenceLinks integrity', () => {
     expect(GALLERY_BY_FILE.get('nonexistent_plate_999.png')).toBeUndefined();
   });
 
-  it('preserves input order and skips missing filenames in resolveEvidenceItems', () => {
-    const warnSpy = vi.spyOn(console, 'warn').mockImplementation(() => {});
-    try {
-      const first = GALLERY_ITEMS[0];
-      const last = GALLERY_ITEMS[GALLERY_ITEMS.length - 1];
-      const resolved = resolveEvidenceItems([last.file, 'missing_file.png', first.file]);
-      expect(resolved).toEqual([last, first]);
-    } finally {
-      warnSpy.mockRestore();
-    }
+  it('preserves input order in resolveEvidenceItems', () => {
+    const first = GALLERY_ITEMS[0];
+    const last = GALLERY_ITEMS[GALLERY_ITEMS.length - 1];
+    const resolved = resolveEvidenceItems([last.file, first.file]);
+    expect(resolved).toEqual([last, first]);
   });
 
   const galleryFileSet = new Set(GALLERY_ITEMS.map((item) => item.file));
@@ -57,10 +53,17 @@ describe('evidenceLinks integrity', () => {
     }
   });
 
-  it('matches every TIMELINE_EVIDENCE key to an exact year::title entry in TIMELINE', () => {
-    const validTimelineKeys = new Set(TIMELINE.map((ev) => `${ev.year}::${ev.title}`));
+  it('matches every TIMELINE_EVIDENCE key to an exact TimelineEvent.id slug in TIMELINE', () => {
+    const validTimelineIds = new Set(TIMELINE.map((ev) => ev.id));
+    expect(validTimelineIds.size).toBe(TIMELINE.length);
     for (const key of Object.keys(TIMELINE_EVIDENCE)) {
-      expect(validTimelineKeys.has(key), `Stale TIMELINE_EVIDENCE key: "${key}"`).toBe(true);
+      expect(validTimelineIds.has(key), `Stale TIMELINE_EVIDENCE key: "${key}"`).toBe(true);
+    }
+    for (const ev of TIMELINE) {
+      expect(
+        TIMELINE_EVIDENCE[ev.id]?.length,
+        `Missing TIMELINE_EVIDENCE for "${ev.id}"`
+      ).toBeGreaterThan(0);
     }
   });
 
@@ -84,15 +87,16 @@ describe('evidenceLinks integrity', () => {
     }
   });
 
-  it('warns in DEV mode when resolveEvidenceItems receives an unknown filename', () => {
-    const warnSpy = vi.spyOn(console, 'warn').mockImplementation(() => {});
-    try {
-      const resolved = resolveEvidenceItems(['nonexistent_plate_999.png']);
-      expect(resolved).toEqual([]);
-      expect(warnSpy).toHaveBeenCalledTimes(1);
-      expect(warnSpy.mock.calls[0][0]).toContain('nonexistent_plate_999.png');
-    } finally {
-      warnSpy.mockRestore();
+  it('throws in DEV mode when resolveEvidenceItems receives an unknown filename', () => {
+    expect(() => resolveEvidenceItems(['nonexistent_plate_999.png'])).toThrow(
+      /nonexistent_plate_999\.png/
+    );
+  });
+
+  it('validates GALLERY_ONLY_FILES entries exist in imageManifest.json', () => {
+    expect(GALLERY_ONLY_FILES.length).toBeGreaterThan(0);
+    for (const file of GALLERY_ONLY_FILES) {
+      expect(galleryFileSet.has(file)).toBe(true);
     }
   });
 });

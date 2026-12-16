@@ -14,11 +14,29 @@ export interface AuditCorrection {
 }
 
 export interface TimelineEvent {
+  id: string;
   year: string;
   era: 'Medieval' | 'Victorian' | 'Edwardian & WWI' | 'Interwar & WWII' | 'Post-War' | 'Modern';
   title: string;
   detail: string;
   sourceIds: SourceId[];
+}
+
+export interface ComparisonPair {
+  id: string;
+  title: string;
+  location: string;
+  beforeFile: string;
+  afterFile: string;
+  beforeLabel: string;
+  afterLabel: string;
+  notes: string;
+  landmarkId?: string;
+  sourceIds: SourceId[];
+  alternates?: {
+    before?: readonly string[];
+    after?: readonly string[];
+  };
 }
 
 export interface ResidentRecord {
