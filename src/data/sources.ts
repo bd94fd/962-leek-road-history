@@ -12,6 +12,14 @@ export const SOURCES = {
     archiveRef: '9020-4945-0303-6430-5060',
     url: 'https://find-energy-certificate.service.gov.uk/energy-certificate/9020-4945-0303-6430-5060',
   },
+  epc_938a: {
+    id: 'epc_938a',
+    label: '938a Leek Road EPC (0759-2872-7551-9708-4895)',
+    repository: 'GOV.UK EPC Register',
+    sourceTier: 'official',
+    archiveRef: '0759-2872-7551-9708-4895',
+    url: 'https://find-energy-certificate.service.gov.uk/energy-certificate/0759-2872-7551-9708-4895',
+  },
   epc_940: {
     id: 'epc_940',
     label: '940 Leek Road EPC (8202-7620-0259-0212-6922, expired)',
@@ -261,7 +269,7 @@ export const SOURCES = {
     id: 'vch_staffs_vol8_turnpike',
     label: 'VCH Staffordshire Vol. 8 pp. 142–154 (Turnpike Act 3 & 4 Vict. c. 116)',
     repository: 'British History Online / Statute 3 & 4 Vict. c. 116',
-    sourceTier: 'primary',
+    sourceTier: 'secondary',
     archiveRef: '3 & 4 Vict. c. 116 (VCH Staffs Vol. 8 pp. 142–154)',
     url: 'https://www.british-history.ac.uk/vch/staffs/vol8/pp142-154',
   },
@@ -336,9 +344,9 @@ export const SOURCES = {
   },
   tna_1911_census_rg14: {
     id: 'tna_1911_census_rg14',
-    label: '1911 Census of England & Wales (RG 14)',
+    label: '1911 Census of England & Wales (RG 14 — Series Index)',
     repository: 'The National Archives',
-    sourceTier: 'primary',
+    sourceTier: 'secondary',
     archiveRef: 'TNA RG 14',
     url: 'https://discovery.nationalarchives.gov.uk/details/r/C13339',
     accessNote:
@@ -346,9 +354,9 @@ export const SOURCES = {
   },
   tna_1911_census_timmis: {
     id: 'tna_1911_census_timmis',
-    label: '1911 Census — G. J. Timmis (Bucknall)',
+    label: '1911 Census — G. J. Timmis (Bucknall, Series Index)',
     repository: 'The National Archives / FamilySearch',
-    sourceTier: 'primary',
+    sourceTier: 'secondary',
     archiveRef: 'TNA RG 14 (FamilySearch XW76-CBT)',
     url: 'https://discovery.nationalarchives.gov.uk/details/r/C13339',
     accessNote:
@@ -360,7 +368,7 @@ export const SOURCES = {
     repository: 'Staffordshire Record Office (via TNA Discovery)',
     sourceTier: 'primary',
     archiveRef:
-      'D4452/2/3/1/2; D4452/2/3/1/1–19 (incl. /1/1, /1/3, /1/9, /1/10, /1/11, /1/13, /1/14, /1/15, /1/16, /1/17, /1/18, /1/19)',
+      'D4452/2/3/1/15; D4452/2/3/1/1–19 (incl. /1/1, /1/2, /1/3, /1/9, /1/10, /1/11, /1/13, /1/14, /1/16, /1/17, /1/18, /1/19)',
     url: 'https://discovery.nationalarchives.gov.uk/details/r/4d86ffa9-b175-4839-a23d-c591766a8554',
     accessNote:
       'Offline deeds at Staffordshire History Centre, Stafford. Deeds D4452/2/3/1/10 (31 Jan 1963) and D4452/2/3/1/11 (15 May 1964) bracket the 1963–1964 Abbey Road to Leek Road renaming window; series runs through D4452/2/3/1/19 (1970).',
@@ -614,10 +622,10 @@ export const SOURCES = {
   },
   london_gazette_1946_timmis_obe: {
     id: 'london_gazette_1946_timmis_obe',
-    label: 'The London Gazette, Issue 37617 pp. 3119 & 3124 (1946)',
+    label: 'The London Gazette, Issue 37617 pp. 3119 & 3124 (18 June 1946)',
     repository: 'The London Gazette',
     sourceTier: 'primary',
-    archiveRef: 'Issue 37617, pp. 3119 & 3124',
+    archiveRef: 'Issue 37617, pp. 3119 & 3124 (18 June 1946)',
     url: 'https://www.thegazette.co.uk/London/issue/37617/supplement/3124',
   },
   cwgc_leese: {
@@ -782,7 +790,7 @@ export const SOURCES = {
   },
   cheshire_east_biddulph: {
     id: 'cheshire_east_biddulph',
-    label: 'Biddulph Valley Way — Opening Dates (1859/1860)',
+    label: 'Biddulph Valley Way — Countryside Visitor Guide',
     repository: 'Cheshire East Council',
     sourceTier: 'official',
     url: 'https://www.cheshireeast.gov.uk/leisure-culture-and-tourism/ranger-service/countryside-sites/biddulph-valley-way',
@@ -847,7 +855,7 @@ export const SOURCES = {
     id: 'nls_os_maps',
     label: 'National Library of Scotland OS Maps (Staffs XII.14)',
     repository: 'National Library of Scotland',
-    sourceTier: 'primary',
+    sourceTier: 'official',
     archiveRef: 'OS 25-inch Staffs XII.14 (1900, 1924, 1940)',
     url: 'https://maps.nls.uk/',
     accessNote: 'Open in browser; automated checks receive HTTP 405.',
@@ -967,26 +975,6 @@ export const SOURCES = {
     url: 'https://discovery.nationalarchives.gov.uk/details/r/180743b6-e1c0-4df5-9a41-538e57972c01',
     accessNote:
       'Quarter Sessions Land Tax assessments for Bucknall (1781–1831), complementing TNA IR 23/79/16 (1798).',
-  },
-  tna_ed2_294_13: {
-    id: 'tna_ed2_294_13',
-    label: 'TNA ED 2/294/13 (1870–1894 — Bucknall Parish School File)',
-    repository: 'The National Archives, Kew',
-    sourceTier: 'primary',
-    archiveRef: 'TNA ED 2/294/13 (C6284245)',
-    url: 'https://discovery.nationalarchives.gov.uk/details/r/C6284245',
-    accessNote:
-      'Education Department Elementary Education Act 1870 parish file for Bucknall (1870–1894); original at Kew.',
-  },
-  tna_ed21_10857: {
-    id: 'tna_ed21_10857',
-    label: 'TNA ED 21/10857 (1892–1910 — Bucknall Council School, former Parochial School)',
-    repository: 'The National Archives, Kew',
-    sourceTier: 'primary',
-    archiveRef: 'TNA ED 21/10857 (C5083351)',
-    url: 'https://discovery.nationalarchives.gov.uk/details/r/C5083351',
-    accessNote:
-      'Board of Education public elementary school file for Bucknall Council School (former Parochial School, 1892–1910).',
   },
   tna_ed21_15920: {
     id: 'tna_ed21_15920',
@@ -1112,9 +1100,9 @@ export const SOURCES = {
   tna_rail1057_3039: {
     id: 'tna_rail1057_3039',
     label:
-      'TNA RAIL 1057/3039 (Railway Historical Records — North Staffordshire / Bucknall Corridor)',
+      'TNA RAIL 1057/3039 (1954 Historical Paper by Dr J R Hollick — Turnhurst & Biddulph Valley Line)',
     repository: 'The National Archives, Kew',
-    sourceTier: 'primary',
+    sourceTier: 'secondary',
     archiveRef: 'TNA RAIL 1057/3039 (C2957976)',
     url: 'https://discovery.nationalarchives.gov.uk/details/r/C2957976',
   },
@@ -1136,7 +1124,8 @@ export const SOURCES = {
   },
   tla_acc2983_219: {
     id: 'tla_acc2983_219',
-    label: 'The London Archives ACC/2983/219 (Sutton Dwellings Trust — Abbey Hulton Estate)',
+    label:
+      'The London Archives ACC/2983/219 (1934–1964 — Sutton Dwellings Trust Abbey Hulton Indexed Tenants Register)',
     repository: 'The London Archives',
     sourceTier: 'primary',
     archiveRef: 'TLA ACC/2983/219',
@@ -1145,7 +1134,7 @@ export const SOURCES = {
   tla_acc2983_255: {
     id: 'tla_acc2983_255',
     label:
-      'The London Archives ACC/2983/255/1-46 (1933–1964 — Sutton Dwellings Trust Abbey Hulton Files)',
+      'The London Archives ACC/2983/255/1-46 (1938–1981 — Sutton Dwellings Trust Provincial Estate Photographs)',
     repository: 'The London Archives',
     sourceTier: 'primary',
     archiveRef: 'TLA ACC/2983/255/1-46',
@@ -1158,6 +1147,64 @@ export const SOURCES = {
     sourceTier: 'primary',
     archiveRef: 'ATV Midlands, 23 September 1964',
     url: 'https://www.macearchive.org/films/look-around-23091964-potteries',
+  },
+  commons_goodwin_foundry_2007: {
+    id: 'commons_goodwin_foundry_2007',
+    label: 'Goodwin Steel Castings — Transferring Molten Metal at Ivy House Foundry (3 Jan 2007)',
+    repository: 'Wikimedia Commons (Goodwin Steel Castings)',
+    sourceTier: 'primary',
+    archiveRef: 'Commons: Transferring molten metal (Goodwin)',
+    url: 'https://commons.wikimedia.org/wiki/File:Transferring_molten_metal_from_the_furnace_to_the_ladle.jpg',
+  },
+  commons_ivy_house_lift_bridge_2015: {
+    id: 'commons_ivy_house_lift_bridge_2015',
+    label: 'Ivy House Lift Bridge, Caldon Canal — Geograph 6868887 (2 Aug 2015, Roger Kidd)',
+    repository: 'Wikimedia Commons / Geograph',
+    sourceTier: 'primary',
+    archiveRef: 'Geograph 6868887',
+    url: 'https://commons.wikimedia.org/wiki/File:Ivy_House_Lift_Bridge_near_Hanley,_Stoke-on-Trent_-_geograph.org.uk_-_6868887.jpg',
+  },
+  commons_new_finney_gardens_2010: {
+    id: 'commons_new_finney_gardens_2010',
+    label: 'The New Finney Gardens, Bucknall — Geograph 1878497 (4 Apr 2010)',
+    repository: 'Wikimedia Commons / Geograph',
+    sourceTier: 'primary',
+    archiveRef: 'Geograph 1878497',
+    url: 'https://commons.wikimedia.org/wiki/File:The_New_Finney_Gardens,_Bucknall_-_geograph.org.uk_-_1878497.jpg',
+  },
+  commons_bucknall_park_pond_2024: {
+    id: 'commons_bucknall_park_pond_2024',
+    label: 'Aerial View of Bucknall Park Pond (3 Sep 2024, Wikimedia Commons)',
+    repository: 'Wikimedia Commons',
+    sourceTier: 'primary',
+    archiveRef: 'Commons: Aerial view of Bucknall Park Pond (2024)',
+    url: 'https://commons.wikimedia.org/wiki/File:Aerial_view_of_Bucknall_Park_Pond.jpg',
+  },
+  commons_caldon_milemarker_2003: {
+    id: 'commons_caldon_milemarker_2003',
+    label:
+      'Old Milemarker by the Caldon Canal, Northwood — Geograph 6077232 (2003, Milestone Society)',
+    repository: 'Wikimedia Commons / Geograph (Milestone Society)',
+    sourceTier: 'primary',
+    archiveRef: 'Geograph 6077232',
+    url: 'https://commons.wikimedia.org/wiki/File:Old_milemarker_by_the_Caldon_Canal,_Northwood_-_geograph.org.uk_-_6077232.jpg',
+  },
+  commons_birches_head_winding_hole_2019: {
+    id: 'commons_birches_head_winding_hole_2019',
+    label:
+      'Winding Hole near Birches Head, Caldon Canal — Geograph 6370349 (12 Sep 2019, Roger Kidd)',
+    repository: 'Wikimedia Commons / Geograph',
+    sourceTier: 'primary',
+    archiveRef: 'Geograph 6370349',
+    url: 'https://commons.wikimedia.org/wiki/File:Winding_hole_near_Birches_Head,_Stoke-on-Trent_-_geograph.org.uk_-_6370349.jpg',
+  },
+  firecrawl_unverified_lead: {
+    id: 'firecrawl_unverified_lead',
+    label: 'Firecrawl Unverified Web Research Draft (Secondary Lead)',
+    repository: 'Web Secondary Research Pipeline',
+    sourceTier: 'secondary',
+    accessNote:
+      'Placeholder sourceId for unconfirmed Firecrawl research drafts awaiting human primary-source verification.',
   },
 } as const satisfies Record<string, SourceRecord>;
 

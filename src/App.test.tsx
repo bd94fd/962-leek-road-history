@@ -276,8 +276,8 @@ describe('962 Leek Road House History Archive — Bundle 4 & regression tests', 
     }
 
     await user.click(within(houseTablist).getByRole('tab', { name: 'Residents' }));
-    expect(RESIDENTS).toHaveLength(8);
-    expect(await screen.findByText(/8 confirmed anchor households/i)).toBeTruthy();
+    expect(RESIDENTS).toHaveLength(6);
+    expect(await screen.findByText(/6 confirmed anchor households/i)).toBeTruthy();
     expect(screen.getByText(/Nos\. 16–81/i)).toBeTruthy();
     expect(screen.getByText(/No\. 81 Trent Terrace/i)).toBeTruthy();
   });
@@ -594,7 +594,7 @@ describe('962 Leek Road House History Archive — Bundle 4 & regression tests', 
     await user.click(screen.getByRole('tab', { name: 'Residents' }));
     await screen.findByLabelText(/Filter residents/i);
     await user.type(screen.getByLabelText(/Filter residents/i), 'Cooper');
-    expect(screen.getByText(/Showing 1 of 8 verified households/i)).toBeTruthy();
+    expect(screen.getByText(/Showing 1 of 6 verified households/i)).toBeTruthy();
     expect(screen.getByText('H. F. Cooper')).toBeTruthy();
 
     // Sold Prices table semantics & numeric sorting (6 columns including £/m²)
@@ -843,17 +843,18 @@ describe('962 Leek Road House History Archive — Bundle 4 & regression tests', 
     expect(youtubeCitations).toHaveLength(15);
 
     // No citation chip relies on hover-only title attribute for accessNote
-    const censusTab = screen.getByRole('tab', { name: 'Residents' });
-    await user.click(censusTab);
-    const rg14Link = await screen.findByRole('link', {
-      name: /1911 Census of England & Wales \(RG 14\)/i,
+    const checklistTab = screen.getByRole('tab', { name: 'Checklist' });
+    await user.click(checklistTab);
+    const rg14Links = await screen.findAllByRole('link', {
+      name: /1911 Census of England & Wales \(RG 14/i,
     });
-    expect(rg14Link.getAttribute('title')).toBeNull();
+    expect(rg14Links[0].getAttribute('title')).toBeNull();
 
     // Keyboard toggle (Enter / Escape) reveals and hides tna_1911_census_rg14 accessNote inline
-    const rg14Toggle = screen.getByRole('button', {
-      name: /Show verification note for 1911 Census of England & Wales \(RG 14\)/i,
+    const rg14Toggles = screen.getAllByRole('button', {
+      name: /Show verification note for 1911 Census of England & Wales \(RG 14/i,
     });
+    const rg14Toggle = rg14Toggles[0];
     expect(rg14Toggle.getAttribute('aria-expanded')).toBe('false');
     expect(rg14Toggle.className).toContain('print-hidden');
     expect(screen.queryByText(/awaiting direct RG 14 piece\/schedule verification/i)).toBeNull();

@@ -650,7 +650,8 @@
     "creator": "Maigheach-gheal",
     "license": "CC BY-SA 2.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_New_Finney_Gardens,_Bucknall_-_geograph.org.uk_-_1878497.jpg"
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_New_Finney_Gardens,_Bucknall_-_geograph.org.uk_-_1878497.jpg",
+    "sourceId": "commons_new_finney_gardens_2010"
   },
   {
     "file": "commons_2011_goodwin_filling_the_ladle.jpg",
@@ -738,7 +739,8 @@
     "creator": "Gkbediako",
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Aerial_view_of_Bucknall_Park_Pond.jpg"
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Aerial_view_of_Bucknall_Park_Pond.jpg",
+    "sourceId": "commons_bucknall_park_pond_2024"
   },
   {
     "file": "commons_2009_river_trent_bucknall_park_1501636.jpg",
@@ -855,7 +857,8 @@
     "creator": "Goodwin Steel Castings",
     "license": "CC BY-SA 2.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Transferring_molten_metal_from_the_furnace_to_the_ladle.jpg"
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Transferring_molten_metal_from_the_furnace_to_the_ladle.jpg",
+    "sourceId": "commons_goodwin_foundry_2007"
   },
   {
     "file": "commons_2011_goodwin_castings_heat_treatment.jpg",
@@ -985,7 +988,8 @@
     "license": "CC BY-SA 2.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ivy_House_Lift_Bridge_near_Hanley,_Stoke-on-Trent_-_geograph.org.uk_-_6868887.jpg",
-    "focalPosition": "center 45%"
+    "focalPosition": "center 45%",
+    "sourceId": "commons_ivy_house_lift_bridge_2015"
   },
   {
     "file": "pasttrack_1964_river_trent_33007.jpg",
@@ -1140,7 +1144,8 @@
     "creator": "Milestone Society",
     "license": "CC BY-SA 2.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Old_milemarker_by_the_Caldon_Canal,_Northwood_-_geograph.org.uk_-_6077232.jpg"
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Old_milemarker_by_the_Caldon_Canal,_Northwood_-_geograph.org.uk_-_6077232.jpg",
+    "sourceId": "commons_caldon_milemarker_2003"
   },
   {
     "file": "commons_2019_winding_hole_birches_head_6370349.jpg",
@@ -1153,6 +1158,7 @@
     "creator": "Roger Kidd",
     "license": "CC BY-SA 2.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Winding_hole_near_Birches_Head,_Stoke-on-Trent_-_geograph.org.uk_-_6370349.jpg"
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Winding_hole_near_Birches_Head,_Stoke-on-Trent_-_geograph.org.uk_-_6370349.jpg",
+    "sourceId": "commons_birches_head_winding_hole_2019"
   }
 ]

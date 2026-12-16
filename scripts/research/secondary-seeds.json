@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "description": "Curated secondary local-history, heritage, parish, society, and regional article seed URLs covering all 9 Stoke-on-Trent eastern corridor localities. Harvested leads are strictly quarantined for manual verification.",
+  "corridorLocalities": [
+    "962 Leek Road",
+    "Trent Terrace",
+    "Milton",
+    "Abbey Hulton",
+    "Bucknall",
+    "Birches Head",
+    "Carmountside",
+    "Foxley",
+    "Caldon Canal"
+  ],
+  "seeds": [
+    {
+      "id": "potteries_bucknall",
+      "title": "thepotteries.org — Bucknall Local History",
+      "url": "https://www.thepotteries.org/all_areas/bucknall.htm",
+      "type": "html",
+      "sourceCategory": "heritage_site",
+      "localities": ["Bucknall", "Trent Terrace", "962 Leek Road"]
+    },
+    {
+      "id": "potteries_abbey_hulton",
+      "title": "thepotteries.org — Abbey Hulton & Hulton Abbey",
+      "url": "https://www.thepotteries.org/all_areas/abbey_hulton.htm",
+      "type": "html",
+      "sourceCategory": "heritage_site",
+      "localities": ["Abbey Hulton", "Carmountside"]
+    },
+    {
+      "id": "potteries_milton_foxley",
+      "title": "thepotteries.org — Milton & Foxley",
+      "url": "https://www.thepotteries.org/all_areas/milton.htm",
+      "type": "html",
+      "sourceCategory": "heritage_site",
+      "localities": ["Milton", "Foxley", "Caldon Canal"]
+    },
+    {
+      "id": "potteries_birches_head",
+      "title": "thepotteries.org — Birches Head & Northwood",
+      "url": "https://www.thepotteries.org/all_areas/birches_head.htm",
+      "type": "html",
+      "sourceCategory": "heritage_site",
+      "localities": ["Birches Head", "Caldon Canal"]
+    },
+    {
+      "id": "potteries_caldon_canal_walk",
+      "title": "thepotteries.org — Caldon Canal Heritage Walk",
+      "url": "https://www.thepotteries.org/walks/caldon/index.htm",
+      "type": "html",
+      "sourceCategory": "heritage_site",
+      "localities": ["Caldon Canal", "Bucknall", "Milton", "Birches Head"]
+    },
+    {
+      "id": "vch_staffs_vol8_hanley_bucknall",
+      "title": "British History Online — VCH Staffordshire Vol. 8 (Hanley, Bucknall, Abbey Hulton, Milton)",
+      "url": "https://www.british-history.ac.uk/vch/staffs/vol8/pp142-173",
+      "type": "html",
+      "sourceCategory": "heritage_site",
+      "localities": ["Bucknall", "Abbey Hulton", "Milton", "Birches Head", "Carmountside", "Foxley"]
+    },
+    {
+      "id": "stoke_st_mary_bucknall_parish",
+      "title": "A Church Near You — St Mary the Virgin, Bucknall Parish Page",
+      "url": "https://www.achurchnearyou.com/church/4523/",
+      "type": "html",
+      "sourceCategory": "parish_page",
+      "localities": ["Bucknall", "Trent Terrace", "962 Leek Road"]
+    },
+    {
+      "id": "caldon_uttoxeter_canal_trust",
+      "title": "Caldon & Uttoxeter Canals Trust — Society News & Heritage",
+      "url": "https://www.cuct.org.uk/",
+      "type": "html",
+      "sourceCategory": "society_page",
+      "localities": ["Caldon Canal", "Milton", "Foxley", "Birches Head"]
+    }
+  ]
+}

@@ -117,7 +117,24 @@ export interface ArchivalDataset {
   followUpTasks: FollowUpTask[];
 }
 
-const EXCLUDED_HOMONYM_PATTERN = /ST6\s*8PE|Norton\s+Green|Ball\s+Lane/i;
+export interface UnconfirmedLeadItem {
+  id: string;
+  recordType: TranscriptionRecord['recordType'];
+  title: string;
+  oldNo?: string;
+  parish: string;
+  repositoryCode: string;
+  archiveReference: string;
+  transcriptionStatus: TranscriptionStatus;
+  evidenceConfidence: EvidenceConfidence;
+  sourceCitation: string;
+  sourceIds: SourceId[];
+  summary: string;
+  notes?: string;
+}
+
+const EXCLUDED_HOMONYM_PATTERN =
+  /ST6\s*8PE|Norton\s+Green|Ball\s+Lane|Bucknall,\s*(?:Lincolnshire|Lincs|Lindsey)|Horncastle/i;
 const VALID_BRIDGE_TYPES = new Set<BridgeArchiveType>([
   'tna_ir58_ir132',
   'stoke_renumbering_schedule',
@@ -128,6 +145,68 @@ export const ARCHIVAL_DATASET: ArchivalDataset = archivalRecordsJson as unknown 
 
 function isExcludedHomonymText(text?: string): boolean {
   return Boolean(text && EXCLUDED_HOMONYM_PATTERN.test(text));
+}
+
+export function deriveUnconfirmedLeads(
+  dataset: ArchivalDataset = ARCHIVAL_DATASET
+): UnconfirmedLeadItem[] {
+  return dataset.transcriptions
+    .filter((record) => {
+      const isQuarantinedLead =
+        record.recordType === 'unconfirmed_lead' ||
+        (record.recordType === 'resident_attestation' &&
+          (record.transcriptionStatus !== 'verified' || record.evidenceConfidence !== 'verified'));
+      if (!isQuarantinedLead) return false;
+      if (
+        isExcludedHomonymText(record.historicAddress?.addressAsRecorded) ||
+        isExcludedHomonymText(record.transcriptionText) ||
+        isExcludedHomonymText(record.sourceCitation) ||
+        isExcludedHomonymText(record.archiveReference) ||
+        isExcludedHomonymText(record.notes) ||
+        isExcludedHomonymText(record.resident?.biography)
+      ) {
+        return false;
+      }
+      return true;
+    })
+    .map((record): UnconfirmedLeadItem => {
+      const oldNo = record.historicAddress?.pre1950sNumber;
+      const title = record.resident?.name
+        ? oldNo
+          ? `${oldNo} Trent Terrace — ${record.resident.name}`
+          : record.resident.name
+        : record.archiveReference;
+      const summary =
+        record.resident?.biography ??
+        record.transcriptionText ??
+        record.notes ??
+        record.sourceCitation;
+      return {
+        id: record.id,
+        recordType: record.recordType,
+        title,
+        ...(oldNo ? { oldNo } : {}),
+        parish: record.historicAddress?.parish ?? 'Stoke-on-Trent',
+        repositoryCode: record.repositoryCode,
+        archiveReference: record.archiveReference,
+        transcriptionStatus: record.transcriptionStatus,
+        evidenceConfidence: record.evidenceConfidence,
+        sourceCitation: record.sourceCitation,
+        sourceIds: record.sourceIds,
+        summary,
+        ...(record.notes ? { notes: record.notes } : {}),
+      };
+    });
+}
+
+export function deriveFollowUpTasks(dataset: ArchivalDataset = ARCHIVAL_DATASET): FollowUpTask[] {
+  return dataset.followUpTasks.filter(
+    (task) =>
+      !isExcludedHomonymText(task.subject) &&
+      !isExcludedHomonymText(task.archiveReference) &&
+      !isExcludedHomonymText(task.sourceCitation) &&
+      !isExcludedHomonymText(task.notes)
+  );
 }
 
 export function deriveResidents(dataset: ArchivalDataset = ARCHIVAL_DATASET): ResidentRecord[] {

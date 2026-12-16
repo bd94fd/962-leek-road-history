@@ -37,7 +37,7 @@ export const TIMELINE: TimelineEvent[] = [
   {
     id: '1556-bucknall-water-mills',
     year: '1556–1964',
-    era: 'Victorian',
+    era: 'Medieval',
     title: 'Bucknall Water-Mills & George Edwards’ Flint Mill',
     detail:
       'Water-milling in Bucknall is documented from Tudor Chancery proceedings (TNA C 1/1402/86-89, 1556–1558, Bucknall v Bucknall over a water-mill drowning a coalmine) and a 1608 licence to alienate a water mill and lands across Abbey Hulton, Bucknall, and Milton (Staffs RO D1798/H.M.ASTON/18/14). By 1846 Ridgway/Kinnersley deeds (D3272/1/9/12/1-40) record the Bucknall watermill used for grinding flint, its dam, and Wheatley close, followed by 1854–1862 Bucknall Mill flint-mill leases among Ridgway, Taylor & Pearl, Rigby & Co, and Meakin detailing Pool Bank, Mill Pool, and labourer cottages (D3272/1/15/2/3-5). Later 19th–20th century business records of Geoffrey Edwards & Son, flint grinders (Stoke-on-Trent City Archives SD 1395), link directly to George Edwards’ Flint Mill on the River Trent mill race near Finney Gardens, photographed c.1964 before road realignment.',
@@ -52,14 +52,12 @@ export const TIMELINE: TimelineEvent[] = [
   {
     id: '1719-bucknall-school',
     year: '1719 / 1868',
-    era: 'Victorian',
+    era: 'Georgian',
     title: 'Bucknall School Endowment & Rebuilding',
     detail:
-      'Endowed in 1719 under William Shallcross’s will for 12 poor children (charged on Blakelow Farm, whose 1715–1891 title deeds survive in Staffs RO D3272/1/21/2/1-15) and rebuilt in 1868 by Henry Ward (architect of Stoke Town Hall). Primary Education Department and Board of Education files (TNA ED 2/294/13, ED 21/10857, ED 21/15920, ED 21/39686, and ED 21/61010) trace Bucknall Parish and Council School from 1870 to 1939 alongside St Mary the Virgin parish church and the 1870–72 Imperial Gazetteer.',
+      'Endowed in 1719 under William Shallcross’s will for 12 poor children (charged on Blakelow Farm, whose 1715–1891 title deeds survive in Staffs RO D3272/1/21/2/1-15) and rebuilt in 1868 by Henry Ward (architect of Stoke Town Hall). Primary Board of Education files (TNA ED 21/15920, ED 21/39686, and ED 21/61010) trace Bucknall Parish and Council School from 1870 to 1939 alongside St Mary the Virgin parish church and the 1870–72 Imperial Gazetteer.',
     sourceIds: [
       'sro_d3272_1_21_2',
-      'tna_ed2_294_13',
-      'tna_ed21_10857',
       'tna_ed21_15920',
       'tna_ed21_39686',
       'tna_ed21_61010',
@@ -72,7 +70,7 @@ export const TIMELINE: TimelineEvent[] = [
   {
     id: '1777-caldon-canal-corridor',
     year: '1777–1964',
-    era: 'Victorian',
+    era: 'Georgian',
     title: 'Caldon Canal Corridor — Early Plan & 1963–64 Closure File',
     detail:
       'Running parallel to Leek Road immediately west of Trent Terrace through Northwood and Birches Head, the Caldon Canal branch of the Trent & Mersey Canal is documented in an early 19th-century canal plan (Staffs RO D3191/1/2) and in The National Archives 1963–1964 closure and preservation file (TNA COU 1/231). Historic infrastructure including Cromer Road Bridge, an old towpath milemarker, and the Birches Head winding hole survives within 450 m of 962 Leek Road.',
@@ -81,7 +79,7 @@ export const TIMELINE: TimelineEvent[] = [
   {
     id: '1798-bucknall-land-tax',
     year: '1798',
-    era: 'Victorian',
+    era: 'Georgian',
     title: 'Bucknall Land Tax Assessment',
     detail:
       'Bucknall parish landholdings recorded in the 1798 Land Tax Redemption Office quotas and assessments (TNA IR 23/79/16) and the continuous 1781–1831 Staffordshire Quarter Sessions Land Tax series (Staffs RO Q/RPL/5/22).',
@@ -124,7 +122,6 @@ export const TIMELINE: TimelineEvent[] = [
       'tna_mt6_2565_10',
       'tna_rail532_47',
       'tna_rail1057_3039',
-      'cheshire_east_biddulph',
       'thepotteries_hanley_bucknall',
       'pasttrack_35675',
     ],
@@ -243,9 +240,9 @@ export const TIMELINE: TimelineEvent[] = [
     id: '1923-george-henry-dutton-81',
     year: '1923',
     era: 'Interwar & WWII',
-    title: 'George Henry Dutton, Grocer at 81 Trent Terrace',
+    title: 'George Henry Dutton at 81 Trent Terrace',
     detail:
-      'The London Gazette (10 April 1923, Issue 32813, p. 2696) records George Henry Dutton, grocer, at 81 Trent Terrace — establishing No. 81 as the highest attested pre-1950s house number and confirming retail use on the terrace.',
+      'The London Gazette (10 April 1923, Issue 32813, p. 2696) records George Henry Dutton, "Potter’s Manager, formerly carrying on business as a Grocer", at 81 Trent Terrace — establishing No. 81 as the highest attested pre-1950s house number on the terrace.',
     sourceIds: ['london_gazette_1923_dutton'],
   },
   {
@@ -259,11 +256,11 @@ export const TIMELINE: TimelineEvent[] = [
   },
   {
     id: '1933-sutton-dwellings-abbey-hulton',
-    year: '1933–1964',
+    year: '1934–1981',
     era: 'Interwar & WWII',
     title: 'Sutton Dwellings Trust Estate at Abbey Hulton',
     detail:
-      'The William Richard Sutton Dwellings Trust established a major model charitable housing estate at Abbey Hulton immediately north-east of Trent Terrace. Estate administration, construction, and tenancy records across 1933–1964 are preserved at The London Archives (ACC/2983/219 and ACC/2983/255/1-46).',
+      'The William Richard Sutton Dwellings Trust established a major model charitable housing estate at Abbey Hulton immediately north-east of Trent Terrace. Estate administration is preserved at The London Archives in the indexed tenants register (ACC/2983/219, 1934–1964) and provincial estate photographs (ACC/2983/255/1-46, 1938–1981).',
     sourceIds: ['tla_acc2983_219', 'tla_acc2983_255', 'vch_staffs_vol8_county_borough'],
   },
   {
@@ -301,24 +298,26 @@ export const TIMELINE: TimelineEvent[] = [
   },
   {
     id: '1946-timmis-obe',
-    year: '24 Jun 1946',
+    year: '18 Jun 1946',
     era: 'Post-War',
     title: 'Alderman George James Timmis Appointed O.B.E.',
     detail:
-      'Alderman George James Timmis, J.P. (61 Trent Terrace; Lord Mayor 1937–38; trade union District Secretary) appointed Officer of the Order of the British Empire (O.B.E.) in the Birthday Honours.',
+      'Alderman George James Timmis, J.P. (61 Trent Terrace; Lord Mayor 1937–38; trade union District Secretary) was appointed Officer of the Order of the British Empire (O.B.E.) in the Birthday Honours, gazetted on 18 June 1946 (London Gazette Supplement 37617, p. 3125; formally gazetted 24 June 1946).',
     sourceIds: ['london_gazette_1946_timmis_obe'],
   },
   {
     id: '1953-renumbering-leek-road',
-    year: 'Early 1950s (by Nov 1953)',
+    year: '1953–1964',
     era: 'Post-War',
     title: 'Renumbering into Leek Road (938–1018)',
     detail:
-      'Stoke-on-Trent’s city-wide street renaming programme absorbed Trent Terrace, Abbey Terrace and Abbey Road into Leek Road and renumbered all houses. Journal of the British Interplanetary Society (Nov 1953, p. 68) already lists member #2157 George Ronald Bourne at "1039, Leek Road, Bucknall, Stoke-on-Trent, Staffs.", establishing a dated November 1953 terminus ante quem for the 1000s Leek Road numbering immediately north of Trent Terrace.',
+      'Stoke-on-Trent’s phased post-war street renaming programme absorbed Trent Terrace, Abbey Terrace and Abbey Road into Leek Road and renumbered all houses. Journal of the British Interplanetary Society (Nov 1953, p. 68) already lists member #2157 George Ronald Bourne at "1039, Leek Road, Bucknall, Stoke-on-Trent, Staffs.", establishing a dated November 1953 terminus ante quem for the 1000s Leek Road numbering immediately north of Trent Terrace, while Staffordshire Record Office deeds D4452/2/3/1/10 (31 Jan 1963, still "Abbey Road") and D4452/2/3/1/11 (15 May 1964, "Leek Road") show the adjacent Abbey Road legal conveyancing transition completed in 1963–1964.',
     sourceIds: [
       'thepotteries_renaming',
       'stoke_archives_renumbering',
       'ia_jbis_1953_1039_leek_road',
+      'tna_d4452_1_10',
+      'tna_d4452_1_11',
     ],
   },
   {
@@ -327,7 +326,7 @@ export const TIMELINE: TimelineEvent[] = [
     era: 'Post-War',
     title: 'Bucknall Park Opens, Station Closes & Bert Bentley Survey',
     detail:
-      'Bucknall Park opened 1956 (17 acres). Regular Leek passenger trains ended 7 May 1956; Bucknall & Northwood Station closed completely 4 June 1962 (limestone freight ran until 1988). Bert Bentley photographed Trent Terrace front and rear in 1963–64.',
+      'Bucknall Park opened 1956 (17 acres). Regular Leek passenger trains ended 7 May 1956; Bucknall & Northwood Station closed completely 4 June 1962 (goods/mineral traffic continued on the line after passenger closure). Bert Bentley photographed Trent Terrace front and rear in 1963–64.',
     sourceIds: [
       'pasttrack_38889_38886',
       'pasttrack_35675',

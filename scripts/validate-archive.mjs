@@ -17,6 +17,8 @@ const RESIDENTS_DATA_PATH = path.join(ROOT, 'src', 'data', 'residentsData.ts');
 const PRICES_DATA_PATH = path.join(ROOT, 'src', 'data', 'pricesData.ts');
 const CHECKLIST_DATA_PATH = path.join(ROOT, 'src', 'data', 'checklistData.ts');
 const MAP_DATA_PATH = path.join(ROOT, 'src', 'data', 'mapData.ts');
+const CORRIDOR_CENTER_PATH = path.join(ROOT, 'src', 'data', 'corridorCenter.ts');
+const COMMONS_SOURCES_PATH = path.join(ROOT, 'src', 'data', 'commonsSources.json');
 const LOCAL_STORIES_PATH = path.join(ROOT, 'src', 'data', 'localStories.ts');
 const EVIDENCE_LINKS_PATH = path.join(ROOT, 'src', 'data', 'evidenceLinks.ts');
 const COMPARISON_PAIRS_PATH = path.join(ROOT, 'src', 'data', 'comparisonPairs.ts');
@@ -46,6 +48,12 @@ const residentsContent = fs.readFileSync(RESIDENTS_DATA_PATH, 'utf8');
 const pricesContent = fs.readFileSync(PRICES_DATA_PATH, 'utf8');
 const checklistContent = fs.readFileSync(CHECKLIST_DATA_PATH, 'utf8');
 const mapDataContent = fs.readFileSync(MAP_DATA_PATH, 'utf8');
+const corridorCenterContent = fs.existsSync(CORRIDOR_CENTER_PATH)
+  ? fs.readFileSync(CORRIDOR_CENTER_PATH, 'utf8')
+  : '';
+const commonsSourcesContent = fs.existsSync(COMMONS_SOURCES_PATH)
+  ? fs.readFileSync(COMMONS_SOURCES_PATH, 'utf8')
+  : '';
 const localStoriesContent = fs.readFileSync(LOCAL_STORIES_PATH, 'utf8');
 const evidenceLinksContent = fs.readFileSync(EVIDENCE_LINKS_PATH, 'utf8');
 const comparisonPairsContent = fs.readFileSync(COMPARISON_PAIRS_PATH, 'utf8');
@@ -457,20 +465,21 @@ function computeBearingDeg(lat1, lon1, lat2, lon2) {
   return ((Math.atan2(y, x) * 180) / Math.PI + 360) % 360;
 }
 
-const mapLandmarksBlockMatch = mapDataContent.match(
-  /export const MAP_LANDMARKS[\s\S]*?=\s*\[([\s\S]*?)\n\];/
-);
+const mapLandmarksBlockMatch =
+  mapDataContent.match(/const RAW_MAP_LANDMARKS[\s\S]*?=\s*\[([\s\S]*?)\n\];/) ??
+  mapDataContent.match(/export const MAP_LANDMARKS[\s\S]*?=\s*\[([\s\S]*?)\n\];/);
 const mapLandmarkIds = new Set();
 const parsedMapLandmarks = [];
 if (!mapLandmarksBlockMatch) {
-  addError('src/data/mapData.ts: could not locate export const MAP_LANDMARKS array');
+  addError('src/data/mapData.ts: could not locate RAW_MAP_LANDMARKS or MAP_LANDMARKS array');
 } else {
   const landmarkBlocks = mapLandmarksBlockMatch[1].split(/\n {2}\{\n/).slice(1);
+  const corridorSourceText = corridorCenterContent || mapDataContent;
   const corridorLat = Number(
-    mapDataContent.match(/CORRIDOR_CENTER\s*=\s*\{\s*lat:\s*([\d.-]+)/)?.[1] ?? 53.0258
+    corridorSourceText.match(/CORRIDOR_CENTER\s*=\s*\{[\s\S]*?lat:\s*([\d.-]+)/)?.[1] ?? 53.0258
   );
   const corridorLon = Number(
-    mapDataContent.match(/CORRIDOR_CENTER\s*=\s*\{[^}]*lon:\s*([\d.-]+)/)?.[1] ?? -2.1538
+    corridorSourceText.match(/CORRIDOR_CENTER\s*=\s*\{[\s\S]*?lon:\s*([\d.-]+)/)?.[1] ?? -2.1538
   );
   for (const block of landmarkBlocks) {
     const id = block.match(/\bid:\s*'([^']+)'/)?.[1];
@@ -480,9 +489,10 @@ if (!mapLandmarksBlockMatch) {
     const lon = Number(block.match(/\blon:\s*([\d.-]+)/)?.[1]);
     const gridRef = block.match(/\bgridRef:\s*'([^']+)'/)?.[1];
     const gridSquare = block.match(/\bgridSquare:\s*'([^']+)'/)?.[1];
+    const era = block.match(/\bera:\s*'([^']+)'/)?.[1] ?? '';
     const summary = block.match(/\bsummary:\s*\n?\s*'([^']*)'/)?.[1] ?? '';
     const imageFile = block.match(/\bimageFile:\s*'([^']+)'/)?.[1];
-    parsedMapLandmarks.push({ id, lat, lon, gridRef, gridSquare, summary, imageFile });
+    parsedMapLandmarks.push({ id, lat, lon, gridRef, gridSquare, era, summary, imageFile });
 
     if (gridRef && gridSquare) {
       const expectedSquare = deriveGridSquare(gridRef);
@@ -548,8 +558,11 @@ for (const gridMatch of mapDataContent.matchAll(mapGridPairRegex)) {
     );
   }
 }
-if (mapGridCount === 0) {
-  addError('src/data/mapData.ts: expected at least one gridRef/gridSquare pair');
+const usesComputedOsGrid = mapDataContent.includes('wgs84ToOsGrid(');
+if (mapGridCount === 0 && !usesComputedOsGrid) {
+  addError(
+    'src/data/mapData.ts: expected either literal gridRef/gridSquare pairs or wgs84ToOsGrid() derivation'
+  );
 }
 
 // 6d. Validate slug-keyed TIMELINE_EVIDENCE keys against TIMELINE.id & monotonic chronology
@@ -579,7 +592,7 @@ for (const yearMatch of timelineContent.matchAll(/\byear:\s*'([^']+)'/g)) {
 }
 
 const section9Match = dossierContent.match(
-  /## 9\. Chronological Timeline([\s\S]*?)(?:\n## \d+\.|\n---)/
+  /## 9\. (?:Chronological Timeline|Timeline of the Site[^\n]*)([\s\S]*?)(?:\n## \d+\.|\n---)/
 );
 if (section9Match) {
   let prevDossierYear = -Infinity;
@@ -644,12 +657,12 @@ if (!fs.existsSync(ARCHIVAL_RECORDS_PATH)) {
     );
     const residentNumbers = verifiedResidents.map((r) => Number(r.historicAddress?.numericOrder));
     if (
-      residentNumbers.length !== 8 ||
+      residentNumbers.length !== 6 ||
       !residentNumbers.includes(16) ||
       !residentNumbers.includes(81)
     ) {
       addError(
-        `src/data/archivalRecords.json: expected 8 verified resident_attestation records including Nos. 16 and 81, got [${residentNumbers.join(', ')}]`
+        `src/data/archivalRecords.json: expected 6 verified resident_attestation records including Nos. 16 and 81, got [${residentNumbers.join(', ')}]`
       );
     }
     for (const r of verifiedResidents) {
@@ -704,6 +717,10 @@ const disprovenRefPatterns = [
     regex: /\bD4452\/2\/3\/1\/1[-–]18\b/,
     reason: 'truncated Staffs RO deed series D4452/2/3/1/1-18 (use D4452/2/3/1/1–19)',
   },
+  {
+    regex: /\b(?:C6284245|C5083351|ED\s*2\/294\/13|ED\s*21\/10857)\b/i,
+    reason: 'excluded Lincolnshire Bucknall homonym TNA record (not Bucknall, Staffordshire)',
+  },
 ];
 for (const [label, text] of [
   ['src/data/sources.ts', sourcesContent],
@@ -733,9 +750,208 @@ for (const [id, meta] of sourceMetaById.entries()) {
           `${meta.sourceLabel} (${id}): bare-homepage URL "${meta.url}" must either use a specific deep link or declare an explicit accessNote`
         );
       }
+      if (meta.sourceTier === 'primary') {
+        if (isBareHomepage) {
+          addError(
+            `${meta.sourceLabel} (${id}): bare portal homepage "${meta.url}" cannot carry sourceTier "primary"`
+          );
+        }
+        if (/british-history\.ac\.uk\/vch\//i.test(meta.url)) {
+          addError(
+            `${meta.sourceLabel} (${id}): British History Online VCH secondary article cannot carry sourceTier "primary"`
+          );
+        }
+        if (/discovery\.nationalarchives\.gov\.uk\/details\/r\/C13339\b/i.test(meta.url)) {
+          addError(
+            `${meta.sourceLabel} (${id}): generic series-level TNA Discovery link C13339 cannot carry sourceTier "primary"`
+          );
+        }
+      }
     } catch {
       // URL syntax errors are reported by check-links.mjs
     }
+  }
+}
+
+// 9b. Enforce primary/official sourceTier backing on factual citation arrays across data modules
+function checkPrimaryOrOfficialBacking(content, fileLabel) {
+  const arrayRegex = /\bsourceIds\s*:\s*\[([\s\S]*?)\]/g;
+  let idx = 0;
+  for (const m of content.matchAll(arrayRegex)) {
+    idx += 1;
+    const ids = [...m[1].matchAll(/['"]([a-z0-9_]+)['"]/g)].map((x) => x[1]);
+    if (ids.length === 0) continue;
+    const hasPrimaryOrOfficial = ids.some((id) => {
+      const tier = sourceMetaById.get(id)?.sourceTier;
+      return tier === 'primary' || tier === 'official';
+    });
+    if (!hasPrimaryOrOfficial) {
+      addError(
+        `${fileLabel}: sourceIds block #${idx} ([${ids.join(', ')}]) has no sourceTier "primary" or "official" backing`
+      );
+    }
+  }
+}
+
+checkPrimaryOrOfficialBacking(timelineContent, 'src/data/timelineData.ts');
+checkPrimaryOrOfficialBacking(mapDataContent, 'src/data/mapData.ts');
+checkPrimaryOrOfficialBacking(localStoriesContent, 'src/data/localStories.ts');
+checkPrimaryOrOfficialBacking(pricesContent, 'src/data/pricesData.ts');
+const overviewWithoutVideos = overviewContent.replace(
+  /export const VIDEOS:\s*VideoLink\[\]\s*=\s*\[[\s\S]*?\];/,
+  ''
+);
+checkPrimaryOrOfficialBacking(overviewWithoutVideos, 'src/data/overviewData.ts');
+
+// 9c. Primary-source metadata & factual regression guards
+const individualEpcKeys = [...sourceMetaById.keys()].filter((k) => /^epc_\d+[a-z]?$/.test(k));
+if (individualEpcKeys.length < 28 || !sourceMetaById.has('epc_938a')) {
+  addError(
+    `src/data/sources.ts: expected at least 28 individual epc_* SourceIds including "epc_938a", found ${individualEpcKeys.length}`
+  );
+}
+const staffsD4452Meta = sourceMetaById.get('staffs_ro_d4452');
+if (!staffsD4452Meta?.archiveRef || !/^D4452\/2\/3\/1\/15\b/.test(staffsD4452Meta.archiveRef)) {
+  addError(
+    `src/data/sources.ts (staffs_ro_d4452): expected archiveRef to lead with "D4452/2/3/1/15", got "${staffsD4452Meta?.archiveRef ?? ''}"`
+  );
+}
+const timmisObeMeta = sourceMetaById.get('london_gazette_1946_timmis_obe');
+if (
+  !timmisObeMeta ||
+  !/18\s+June\s+1946/i.test(`${timmisObeMeta.label ?? ''} ${timmisObeMeta.archiveRef ?? ''}`)
+) {
+  addError(
+    'src/data/sources.ts (london_gazette_1946_timmis_obe): expected "18 June 1946" publication date in label or archiveRef'
+  );
+}
+
+// No pre-1837 'Victorian' era tags in timelineData.ts
+for (const tlObjMatch of timelineContent.matchAll(
+  /\{\s*id:\s*'([^']+)'[\s\S]*?year:\s*'([^']+)'[\s\S]*?era:\s*'([^']+)'/g
+)) {
+  const [, id, yearText, era] = tlObjMatch;
+  const firstYear = Number(yearText.match(/\b(\d{4})\b/)?.[1]);
+  if (era === 'Victorian' && Number.isFinite(firstYear) && firstYear < 1837) {
+    addError(
+      `src/data/timelineData.ts (${id}): pre-1837 event (${yearText}) must not be tagged with era "Victorian" (use "Georgian")`
+    );
+  }
+}
+
+// No cheshire_east_biddulph cited on 1859/1860/1864 railway opening claims
+for (const [label, content] of [
+  ['src/data/timelineData.ts', timelineContent],
+  ['src/data/localStories.ts', localStoriesContent],
+  ['src/data/mapData.ts', mapDataContent],
+]) {
+  for (const block of content.split(/\n {2}\{\n/)) {
+    if (
+      /cheshire_east_biddulph/.test(block) &&
+      /\b(?:1859|1860|1864)\b/.test(block) &&
+      /railway|station|biddulph\s+valley|line\s+opened/i.test(block)
+    ) {
+      addError(
+        `${label}: must not cite cheshire_east_biddulph for 1859/1860/1864 Biddulph Valley Railway opening dates`
+      );
+    }
+  }
+}
+
+// Local stories factual regression guards
+if (/BT\s*51\/7\/12184[^.\n]*\bpatent\b/i.test(localStoriesContent)) {
+  addError(
+    'src/data/localStories.ts: must not call BT 51/7/12184 a "patent" (it is a Registered Design)'
+  );
+}
+if (
+  /(?:passenger\s+trains?\s+(?:ended|ceased|closed)|closed\s+to\s+passengers)\s+(?:in\s+|on\s+(?:\d+\s+[A-Za-z]+\s+)?)?1962/i.test(
+    localStoriesContent
+  )
+) {
+  addError(
+    'src/data/localStories.ts: contradicts regular Leek passenger closure date (7 May 1956; station closed completely 4 June 1962)'
+  );
+}
+if (
+  /1963[–-]64\s+deeds?\s+(?:pinpoint|give|prove)\s+the\s+exact\s+street[- ]renaming\s+year/i.test(
+    localStoriesContent
+  )
+) {
+  addError(
+    'src/data/localStories.ts: must not claim 1963–64 deeds give the exact street-renaming year'
+  );
+}
+if (/(?:killed|fatalities|deaths|injured)\s+in\s+the\s+1942\s+bomb/i.test(localStoriesContent)) {
+  addError(
+    'src/data/localStories.ts: must not overstate 1942 Heath House Lane bomb casualties (no recorded casualties)'
+  );
+}
+const stationLandmark = parsedMapLandmarks.find((lm) => lm.id === 'bucknall-northwood-station');
+if (stationLandmark?.era && !stationLandmark.era.includes('1864')) {
+  addError(
+    `src/data/mapData.ts (bucknall-northwood-station): expected era to include 1864, got "${stationLandmark.era}"`
+  );
+}
+
+// Dossier Section 6 8-step core archive refs parity & Section 9 no initials-only Sentinel row
+const section6Match = dossierContent.match(/## 6\.[^\n]*([\s\S]*?)(?:\n## 7\.|\n---\s*\n## 7\.)/);
+if (section6Match) {
+  for (const reqRef of [
+    'IR 58',
+    'IR 132/6/128',
+    'SD 1085',
+    'SD 1222',
+    'HMLR',
+    'D4452/2/3/1/15',
+    '1911',
+    '1939',
+  ]) {
+    if (!section6Match[1].includes(reqRef)) {
+      addError(
+        `docs/962_leek_road_dossier.md: Section 6 archive plan is missing core reference "${reqRef}"`
+      );
+    }
+  }
+}
+if (section9Match && /\bSentinel\b[^\n]*Great War Index/i.test(section9Match[1])) {
+  addError(
+    'docs/962_leek_road_dossier.md: Section 9 timeline must not retain the initials-only Sentinel Great War Index row (move to Appendix)'
+  );
+}
+
+// commonsSources.json dateFallback / creatorFallback parity with imageManifest.json
+if (commonsSourcesContent) {
+  try {
+    const commonsEntries = JSON.parse(commonsSourcesContent);
+    const manifestEntriesForCommons = JSON.parse(manifestContent);
+    const manifestByFileForCommons = new Map(manifestEntriesForCommons.map((e) => [e.file, e]));
+    for (const c of commonsEntries) {
+      const m = manifestByFileForCommons.get(c.file);
+      if (!m) continue;
+      if (
+        c.dateFallback &&
+        m.date &&
+        c.dateFallback !== m.date &&
+        !String(m.date).includes(c.dateFallback)
+      ) {
+        addError(
+          `src/data/commonsSources.json (${c.file}): dateFallback "${c.dateFallback}" is out of sync with imageManifest.json date "${m.date}"`
+        );
+      }
+      if (
+        c.creatorFallback &&
+        m.creator &&
+        c.creatorFallback !== m.creator &&
+        !String(m.creator).includes(c.creatorFallback)
+      ) {
+        addError(
+          `src/data/commonsSources.json (${c.file}): creatorFallback "${c.creatorFallback}" is out of sync with imageManifest.json creator "${m.creator}"`
+        );
+      }
+    }
+  } catch (err) {
+    addError(`src/data/commonsSources.json: failed to parse JSON (${err.message})`);
   }
 }
 

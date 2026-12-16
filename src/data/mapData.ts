@@ -1,3 +1,4 @@
+import { wgs84ToOsGrid } from '../utils/osGrid';
 import { CORRIDOR_CENTER } from './corridorCenter';
 import type { SourceId } from './sources';
 
@@ -271,7 +272,9 @@ export const CORRIDOR_HIGHLIGHTS: readonly TerraceCorridorOutline[] = [
   },
 ];
 
-export const MAP_LANDMARKS: readonly MapLandmark[] = [
+type RawMapLandmark = Omit<MapLandmark, 'gridRef' | 'gridSquare'>;
+
+const RAW_MAP_LANDMARKS: readonly RawMapLandmark[] = [
   {
     id: '962-leek-road',
     title: '962 Leek Road / Trent Terrace (ST1 6AT)',
@@ -281,8 +284,6 @@ export const MAP_LANDMARKS: readonly MapLandmark[] = [
     isTarget: true,
     lat: 53.02656,
     lon: -2.15276,
-    gridRef: 'SJ 898 477',
-    gridSquare: 'SJ8947',
     era: 'c.1900–2026',
     summary:
       'Target property at bay 13 from the River Trent bridge in the 41-bay Edwardian red-brick terrace (21 southern + 20 northern bays, formerly Trent Terrace until the early 1950s). Backs directly onto the former Biddulph Valley mineral railway.',
@@ -312,9 +313,7 @@ export const MAP_LANDMARKS: readonly MapLandmark[] = [
     isCoreLandmark: true,
     lat: 53.0243,
     lon: -2.1536,
-    gridRef: 'SJ 897 474',
-    gridSquare: 'SJ8947',
-    era: '1859–1964',
+    era: '1864–1962',
     summary:
       'North Staffordshire Railway station on the Biddulph Valley branch line immediately south-east of Trent Terrace. Opened to minerals in 1859–60, passengers in 1864, closed to passengers in 1956, and photographed by Ben Brooksbank (1962) and Staffordshire Past Track (1963).',
     imageFile: 'commons_1962_bucknall_northwood_station.jpg',
@@ -328,7 +327,6 @@ export const MAP_LANDMARKS: readonly MapLandmark[] = [
       'tna_mt6_457_16',
       'tna_rail532_47',
       'tna_rail1057_3039',
-      'cheshire_east_biddulph',
       'commons_brooksbank_1962',
       'pasttrack_35675',
       'pasttrack_38374',
@@ -342,8 +340,6 @@ export const MAP_LANDMARKS: readonly MapLandmark[] = [
     isCoreLandmark: true,
     lat: 53.0291,
     lon: -2.1489,
-    gridRef: 'SJ 901 479',
-    gridSquare: 'SJ9047',
     era: '1917–1970',
     summary:
       'Site along Abbey Road / Leek Road just north-east of Trent Terrace leased in July 1917 (Staffs RO D4452/2/3/1/1) and used by the Ministry of Munitions as a WWI National Poison Gas Cylinder Depot (HMSO Vol. 11). Subsequent deeds D4452/2/3/1/10–11 record the conveyancing transition from Abbey Road (1963) to Leek Road (1964) following the early-1950s (by Nov 1953) street renaming.',
@@ -375,8 +371,6 @@ export const MAP_LANDMARKS: readonly MapLandmark[] = [
     isCoreLandmark: true,
     lat: 53.0249,
     lon: -2.1498,
-    gridRef: 'SJ 900 475',
-    gridSquare: 'SJ9047',
     era: '1845–1964',
     summary:
       'Originally "Sandy Finney" and "Big Finney" tithe plots (1845), developed by Theophilus Cartlidge into 16-acre pleasure grounds hosting 1877 brass band contests, athletic grounds, and later Bucknall Park directly east of Trent Terrace.',
@@ -401,8 +395,6 @@ export const MAP_LANDMARKS: readonly MapLandmark[] = [
     isCoreLandmark: true,
     lat: 53.0298,
     lon: -2.1462,
-    gridRef: 'SJ 902 480',
-    gridSquare: 'SJ9048',
     era: '1869–1905',
     summary:
       'Major North Staffordshire colliery complex east/north-east of Trent Terrace working the Pennine Middle Coal Measures. Documented in the 1869 House of Commons Return, TNA BT 31 company files (1874, 1880), The Mining Journal (1885), an 1892 Alcock lease opinion (SD4842/42/72), and 2026 Mining Remediation Authority shaft layers.',
@@ -429,8 +421,6 @@ export const MAP_LANDMARKS: readonly MapLandmark[] = [
     isCoreLandmark: true,
     lat: 53.0235,
     lon: -2.1598,
-    gridRef: 'SJ 893 473',
-    gridSquare: 'SJ8947',
     era: '1777–2026',
     summary:
       'Historic Trent & Mersey branch canal running parallel to the Leek Road industrial corridor through Hanley, Northwood, and Bucknall, documented in Staffs RO D3191/1/2 (early 19th-century plan) and TNA COU 1/231 (1963–1964 closure and preservation file).',
@@ -451,8 +441,6 @@ export const MAP_LANDMARKS: readonly MapLandmark[] = [
     isCoreLandmark: false,
     lat: 53.02735,
     lon: -2.1516,
-    gridRef: 'SJ 899 478',
-    gridSquare: 'SJ8947',
     era: 'October 1964',
     summary:
       'October 1964 Bert Bentley street photograph looking south along Leek Road from Heath House Lane, capturing the full Edwardian red-brick frontage of Trent Terrace.',
@@ -467,8 +455,6 @@ export const MAP_LANDMARKS: readonly MapLandmark[] = [
     isCoreLandmark: false,
     lat: 53.0271,
     lon: -2.151,
-    gridRef: 'SJ 899 478',
-    gridSquare: 'SJ8947',
     era: 'October 1964',
     summary:
       'View from Heath House Lane bridge showing the rear elevations, chimney stacks, and long gardens of Trent Terrace running alongside the Biddulph Valley trackbed.',
@@ -483,8 +469,6 @@ export const MAP_LANDMARKS: readonly MapLandmark[] = [
     isCoreLandmark: false,
     lat: 53.0274,
     lon: -2.149,
-    gridRef: 'SJ 901 478',
-    gridSquare: 'SJ9047',
     era: '23 August 1942',
     summary:
       'Civil defence record photograph of the 23 August 1942 WWII bomb crater behind Heath House Lane in Bucknall, just east of the northern end of Trent Terrace.',
@@ -499,14 +483,12 @@ export const MAP_LANDMARKS: readonly MapLandmark[] = [
     isCoreLandmark: false,
     lat: 53.02565,
     lon: -2.15285,
-    gridRef: 'SJ 898 476',
-    gridSquare: 'SJ8947',
     era: '1859–2009',
     summary:
       'Southern anchor of Trent Terrace where Leek Road and the Biddulph Valley line cross the River Trent (EA Flood Warning Area 033FWF3TRENT03).',
     imageFile: 'commons_2009_disused_railway_bridge_river_trent_1500192.jpg',
     secondaryImageFiles: ['pasttrack_1964_river_trent_33078.png'],
-    sourceIds: ['ea_flood_warning', 'cheshire_east_biddulph'],
+    sourceIds: ['ea_flood_warning', 'ukla_1894_railway_transfer'],
   },
   {
     id: 'goodwin-ivy-house-foundry',
@@ -516,8 +498,6 @@ export const MAP_LANDMARKS: readonly MapLandmark[] = [
     isCoreLandmark: false,
     lat: 53.0226,
     lon: -2.1604,
-    gridRef: 'SJ 893 472',
-    gridSquare: 'SJ8947',
     era: '1883–2011',
     summary:
       'Major local employer at the south-west end of the Leek Road corridor; its first casting (20 April 1883) supplied cage guides and gig pulleys to Hanley Colliery Co.',
@@ -527,7 +507,7 @@ export const MAP_LANDMARKS: readonly MapLandmark[] = [
       'commons_2011_goodwin_transferring_molten_metal.jpg',
       'commons_2011_goodwin_castings_heat_treatment.jpg',
     ],
-    sourceIds: ['thepotteries_goodwin'],
+    sourceIds: ['commons_goodwin_foundry_2007', 'thepotteries_goodwin'],
   },
   {
     id: 'bucknall-flint-mill',
@@ -537,8 +517,6 @@ export const MAP_LANDMARKS: readonly MapLandmark[] = [
     isCoreLandmark: false,
     lat: 53.0241,
     lon: -2.1489,
-    gridRef: 'SJ 901 474',
-    gridSquare: 'SJ9047',
     era: '1556–1964',
     summary:
       'Water-powered flint grinding mill on the River Trent mill race near Finney Gardens. Bucknall water-mills are documented from 1556–1558 (TNA C 1/1402/86-89) and 1608 (Staffs RO D1798/H.M.ASTON/18/14), flint-mill deeds span 1846–1862 (D3272/1/9/12/1-40; D3272/1/15/2/3-5 involving Ridgway and Meakin), and business records of Geoffrey Edwards & Son survive at Stoke-on-Trent City Archives (SD 1395) alongside this c.1964 photograph.',
@@ -560,8 +538,6 @@ export const MAP_LANDMARKS: readonly MapLandmark[] = [
     isCoreLandmark: false,
     lat: 53.0264,
     lon: -2.15292,
-    gridRef: 'SJ 898 477',
-    gridSquare: 'SJ8947',
     era: 'c.1900 / 2026',
     summary:
       'Three doors south of No. 962 (bay 10 from the river). Verified 76.0 m² above-ground floorplan matching No. 962 EPC area, plus an 18.9 m² gross cellar and original rear outbuilding.',
@@ -581,8 +557,6 @@ export const MAP_LANDMARKS: readonly MapLandmark[] = [
     isCoreLandmark: false,
     lat: 53.02765,
     lon: -2.15175,
-    gridRef: 'SJ 899 478',
-    gridSquare: 'SJ8947',
     era: 'c.1900 / 2026',
     summary:
       'Northernmost bay (bay 41) of Trent Terrace with splayed north gable wall, front iron railings, and official 2025 EPC area of 81 m².',
@@ -598,8 +572,6 @@ export const MAP_LANDMARKS: readonly MapLandmark[] = [
     isCoreLandmark: false,
     lat: 53.02685,
     lon: -2.1502,
-    gridRef: 'SJ 900 477',
-    gridSquare: 'SJ9047',
     era: '2026 Official Layer',
     summary:
       'No recorded mine entry directly at No. 962, but dense shafts lie east and west and Trent Terrace sits in a narrow gap between probable shallow coal workings. Toggle BGS Bedrock, Coal Seams & Artificial Ground layers above or inspect the captured 2026 MRA plates.',
@@ -616,13 +588,11 @@ export const MAP_LANDMARKS: readonly MapLandmark[] = [
     isCoreLandmark: false,
     lat: 53.02235,
     lon: -2.16097,
-    gridRef: 'SJ 893 472',
-    gridSquare: 'SJ8947',
     era: '2015 (Geograph 6868887)',
     summary:
       'Steel lift bridge over the Caldon Canal directly beside Goodwin’s Ivy House Foundry at the southern industrial gateway of the Leek Road corridor (Roger Kidd, CC BY-SA 2.0).',
     imageFile: 'commons_2021_ivy_house_lift_bridge_6868887.jpg',
-    sourceIds: ['thepotteries_goodwin', 'vch_staffs_vol8'],
+    sourceIds: ['commons_ivy_house_lift_bridge_2015', 'thepotteries_goodwin', 'vch_staffs_vol8'],
   },
   {
     id: 'ivy-house-bridge-1979-bus',
@@ -632,13 +602,11 @@ export const MAP_LANDMARKS: readonly MapLandmark[] = [
     isCoreLandmark: false,
     lat: 53.02414,
     lon: -2.15844,
-    gridRef: 'SJ 894 474',
-    gridSquare: 'SJ8947',
     era: '1979 (Geograph 7449824)',
     summary:
       '1979 street view of a Stoniers bus crossing Ivy House Bridge on the approach from Hanley towards Bucknall and Trent Terrace.',
     imageFile: 'commons_1979_stoniers_bus_ivy_house_bridge_7449824.jpg',
-    sourceIds: ['vch_staffs_vol8_turnpike'],
+    sourceIds: ['ukla_1840_turnpike', 'vch_staffs_vol8_turnpike'],
   },
   {
     id: 'a5009-a52-bucknall-junction',
@@ -648,13 +616,11 @@ export const MAP_LANDMARKS: readonly MapLandmark[] = [
     isCoreLandmark: false,
     lat: 53.02397,
     lon: -2.1559,
-    gridRef: 'SJ 896 474',
-    gridSquare: 'SJ8947',
     era: '2014 (Geograph 4074863)',
     summary:
       'Modern road junction where the A5009 Leek Road meets the A52 at Bucknall just south of the River Trent bridge and Trent Terrace.',
     imageFile: 'commons_2014_a5009_junction_a52_4074863.jpg',
-    sourceIds: ['vch_staffs_vol8_turnpike'],
+    sourceIds: ['ukla_1840_turnpike', 'vch_staffs_vol8_turnpike'],
   },
   {
     id: 'new-finney-gardens-pub',
@@ -664,13 +630,11 @@ export const MAP_LANDMARKS: readonly MapLandmark[] = [
     isCoreLandmark: false,
     lat: 53.02343,
     lon: -2.15381,
-    gridRef: 'SJ 897 473',
-    gridSquare: 'SJ8947',
     era: '2010 (Geograph 1878497)',
     summary:
       'Roadside public house on Bucknall Road preserving the historic Finney Gardens name immediately south of Bucknall & Northwood Station.',
     imageFile: 'commons_2010_new_finney_gardens_1878497.jpg',
-    sourceIds: ['thepotteries_hanley_bucknall'],
+    sourceIds: ['commons_new_finney_gardens_2010', 'thepotteries_hanley_bucknall'],
   },
   {
     id: 'werrington-road-a52-finney',
@@ -680,8 +644,6 @@ export const MAP_LANDMARKS: readonly MapLandmark[] = [
     isCoreLandmark: false,
     lat: 53.02355,
     lon: -2.1494,
-    gridRef: 'SJ 900 473',
-    gridSquare: 'SJ9047',
     era: '1964 & 2015',
     summary:
       'Comparison along Werrington Road (A52) near the southern edge of the former Finney Gardens site, pairing Bert Bentley’s 1964 survey with Geograph 4578288 (2015).',
@@ -697,8 +659,6 @@ export const MAP_LANDMARKS: readonly MapLandmark[] = [
     isCoreLandmark: false,
     lat: 53.0259,
     lon: -2.1496,
-    gridRef: 'SJ 900 476',
-    gridSquare: 'SJ9047',
     era: '1964',
     summary:
       '1964 Staffordshire Past Track view across Bucknall Park bowling greens looking west towards the railway embankment and Trent Terrace roofline.',
@@ -713,13 +673,11 @@ export const MAP_LANDMARKS: readonly MapLandmark[] = [
     isCoreLandmark: false,
     lat: 53.02754,
     lon: -2.14091,
-    gridRef: 'SJ 906 478',
-    gridSquare: 'SJ9047',
     era: '3 Sep 2024',
     summary:
       'Drone aerial view of Bucknall Park Pond and surrounding woodland on the eastern flank of the Bucknall corridor (CC BY-SA 4.0).',
     imageFile: 'commons_2024_aerial_bucknall_park_pond.jpg',
-    sourceIds: ['thepotteries_hanley_bucknall'],
+    sourceIds: ['commons_bucknall_park_pond_2024', 'thepotteries_hanley_bucknall'],
   },
   {
     id: 'river-trent-bucknall-park',
@@ -729,8 +687,6 @@ export const MAP_LANDMARKS: readonly MapLandmark[] = [
     isCoreLandmark: false,
     lat: 53.02429,
     lon: -2.152,
-    gridRef: 'SJ 899 474',
-    gridSquare: 'SJ8947',
     era: '20 Sep 2009',
     summary:
       'Series of three September 2009 Geograph views (1501636, 1501676, 1501736) tracing the young River Trent through and below Bucknall Park within EA Flood Warning Area 033FWF3TRENT03.',
@@ -749,8 +705,6 @@ export const MAP_LANDMARKS: readonly MapLandmark[] = [
     isCoreLandmark: false,
     lat: 53.026,
     lon: -2.1532,
-    gridRef: 'SJ 898 476',
-    gridSquare: 'SJ8947',
     era: '20 Sep 2009',
     summary:
       'River Trent channel leaving Waterside Park immediately adjacent to the southern end of Trent Terrace (Geograph 1500142).',
@@ -765,8 +719,6 @@ export const MAP_LANDMARKS: readonly MapLandmark[] = [
     isCoreLandmark: false,
     lat: 53.03036,
     lon: -2.15071,
-    gridRef: 'SJ 899 481',
-    gridSquare: 'SJ8948',
     era: '2018 (Geograph 5748224)',
     summary:
       'Wooded River Trent valley corridor running north of Trent Terrace between Northwood and Abbey Hulton (Geograph 5748224).',
@@ -781,8 +733,6 @@ export const MAP_LANDMARKS: readonly MapLandmark[] = [
     isCoreLandmark: false,
     lat: 53.02316,
     lon: -2.15501,
-    gridRef: 'SJ 897 473',
-    gridSquare: 'SJ8947',
     era: '1963–2018',
     summary:
       'Southern approach of the former North Staffordshire Railway Biddulph Valley branch near Bucknall & Northwood Station (Geograph 4068618, 2018 station site, and 1963 Past Track 38374).',
@@ -791,7 +741,7 @@ export const MAP_LANDMARKS: readonly MapLandmark[] = [
       'commons_2018_bucknall_northwood_station_site.jpg',
       'pasttrack_1963_bucknall_station_south_38374.jpg',
     ],
-    sourceIds: ['cheshire_east_biddulph', 'pasttrack_38374'],
+    sourceIds: ['ukla_1894_railway_transfer', 'pasttrack_38374'],
   },
   {
     id: 'disused-railway-trackbed-north',
@@ -801,13 +751,11 @@ export const MAP_LANDMARKS: readonly MapLandmark[] = [
     isCoreLandmark: false,
     lat: 53.03358,
     lon: -2.1478,
-    gridRef: 'SJ 901 485',
-    gridSquare: 'SJ9048',
     era: '2011 (Geograph 2483684)',
     summary:
       'Tree-lined former Biddulph Valley railway cutting and greenway continuing north-east past Abbey Hulton (Geograph 2483684).',
     imageFile: 'commons_2011_course_disused_railway_bucknall_2483684.jpg',
-    sourceIds: ['cheshire_east_biddulph'],
+    sourceIds: ['ukla_1894_railway_transfer', 'cheshire_east_biddulph'],
   },
   {
     id: 'abbey-lane-colliery-ground-1964',
@@ -817,8 +765,6 @@ export const MAP_LANDMARKS: readonly MapLandmark[] = [
     isCoreLandmark: false,
     lat: 53.0289,
     lon: -2.1481,
-    gridRef: 'SJ 901 479',
-    gridSquare: 'SJ9047',
     era: 'October 1964',
     summary:
       'October 1964 Bert Bentley survey photograph of Abbey Lane immediately north-east of Trent Terrace near the former Hanley & Bucknall Colliery ground (Past Track 38824).',
@@ -833,8 +779,6 @@ export const MAP_LANDMARKS: readonly MapLandmark[] = [
     isCoreLandmark: false,
     lat: 53.0252,
     lon: -2.1552,
-    gridRef: 'SJ 896 475',
-    gridSquare: 'SJ8947',
     era: 'October 1964',
     summary:
       'October 1964 Bert Bentley street photograph of Holdcroft Road immediately west of the Leek Road / Trent Terrace corridor (Past Track 38887).',
@@ -849,8 +793,6 @@ export const MAP_LANDMARKS: readonly MapLandmark[] = [
     isCoreLandmark: false,
     lat: 53.03108,
     lon: -2.15175,
-    gridRef: 'SJ 899 482',
-    gridSquare: 'SJ8948',
     era: '31 July 2015 (Geograph 5579837)',
     summary:
       'Wide 31 July 2015 panorama looking across the green Trent Valley floor towards the Bucknall and Abbey Hulton urban ridge (Geograph 5579837).',
@@ -865,8 +807,6 @@ export const MAP_LANDMARKS: readonly MapLandmark[] = [
     isCoreLandmark: false,
     lat: 53.03612,
     lon: -2.14357,
-    gridRef: 'SJ 904 487',
-    gridSquare: 'SJ9048',
     era: '16 Jul 2014 (Geograph 4074856)',
     summary:
       'Modern A5009 Leek Road streetscape continuing north-east through Abbey Hulton past the historic Abbey Road consolidation boundary (Geograph 4074856).',
@@ -881,8 +821,6 @@ export const MAP_LANDMARKS: readonly MapLandmark[] = [
     isCoreLandmark: false,
     lat: 53.0218,
     lon: -2.1592,
-    gridRef: 'SJ 894 471',
-    gridSquare: 'SJ8947',
     era: '1931 & 1950s',
     summary:
       '1950s oblique aerial views over Limekiln Bank, Leek Road, and Finney Gardens paired with the 1931 Britain From Above aerial (EPW036109) showing the industrial corridor before late-20th-century redevelopment.',
@@ -891,7 +829,7 @@ export const MAP_LANDMARKS: readonly MapLandmark[] = [
       'potteries_1950s_aerial_leek_road_finney.png',
       'bfa_1931_epw036109_hanley.png',
     ],
-    sourceIds: ['thepotteries_goodwin', 'thepotteries_hanley_bucknall'],
+    sourceIds: ['ukla_1840_turnpike', 'thepotteries_goodwin', 'thepotteries_hanley_bucknall'],
   },
   {
     id: 'hulton-abbey-scheduled-monument',
@@ -901,8 +839,6 @@ export const MAP_LANDMARKS: readonly MapLandmark[] = [
     isCoreLandmark: false,
     lat: 53.039,
     lon: -2.1427,
-    gridRef: 'SJ 905 491',
-    gridSquare: 'SJ9049',
     era: '1223–1538 / 2015–2017',
     summary:
       'Cistercian monastery founded in 1223 by Henry de Audley adjacent to Leek Road in Abbey Hulton (Scheduled Monument 1021284; Heritage at Risk 48270; September 2025 drone survey 2K/24866). Endowed with Bucknall lands, mill, and fishery.',
@@ -922,8 +858,6 @@ export const MAP_LANDMARKS: readonly MapLandmark[] = [
     isCoreLandmark: false,
     lat: 53.0355,
     lon: -2.1475,
-    gridRef: 'SJ 901 487',
-    gridSquare: 'SJ9048',
     era: 'June–October 1964',
     summary:
       'Three 1964 Bert Bentley survey views (Past Track 33007, 33008, 33013) documenting the River Trent valley floor between Leek Road, the Caldon Canal, the dismantled Biddulph Valley railway line, and new bungalows along Fishpond Way.',
@@ -942,8 +876,6 @@ export const MAP_LANDMARKS: readonly MapLandmark[] = [
     isCoreLandmark: false,
     lat: 53.04,
     lon: -2.1457,
-    gridRef: 'SJ 903 492',
-    gridSquare: 'SJ9049',
     era: '21 Feb 2014 (Geograph 3855954)',
     summary:
       'Northern waterway crossing near Abbey Hulton along the River Trent and historic Abbey Bridge valley corridor (David Weston, Geograph 3855954, CC BY-SA 2.0).',
@@ -958,13 +890,11 @@ export const MAP_LANDMARKS: readonly MapLandmark[] = [
     isCoreLandmark: false,
     lat: 53.0213,
     lon: -2.1595,
-    gridRef: 'SJ 894 471',
-    gridSquare: 'SJ8947',
     era: '12 Jul 2014 (Geograph 4068583)',
     summary:
       'Roadside garage on the southern Hanley approach along Leek Road towards Bucknall and Trent Terrace (JThomas, Geograph 4068583, CC BY-SA 2.0).',
     imageFile: 'commons_2014_leek_road_garage_4068583.jpg',
-    sourceIds: ['vch_staffs_vol8_turnpike', 'vch_staffs_vol8_county_borough'],
+    sourceIds: ['ukla_1840_turnpike', 'vch_staffs_vol8_turnpike', 'vch_staffs_vol8_county_borough'],
   },
   {
     id: 'st-mary-the-virgin-church-bucknall',
@@ -974,16 +904,15 @@ export const MAP_LANDMARKS: readonly MapLandmark[] = [
     isCoreLandmark: false,
     lat: 53.024517,
     lon: -2.142219,
-    gridRef: 'SJ 905 475',
-    gridSquare: 'SJ9047',
     era: '1718–2020 (Geograph 6493201)',
     summary:
-      'Bucknall parish church (built 1718, rebuilt 1856 by Ward & Son of Hanley) standing beside the historic Bucknall School site endowed by William Shallcross in 1719 and documented in Staffs RO D3272/1/21/2/1-15 and TNA ED 2/ED 21 school files (Brian Deegan, 25 May 2020, CC BY-SA 2.0).',
+      'Bucknall parish church (built 1718, rebuilt 1856 by Ward & Son of Hanley) standing beside the historic Bucknall School site endowed by William Shallcross in 1719 and documented in Staffs RO D3272/1/21/2/1-15 and TNA ED 21 school files (Brian Deegan, 25 May 2020, CC BY-SA 2.0).',
     imageFile: 'commons_2020_st_mary_church_bucknall_6493201.jpg',
     sourceIds: [
       'sro_d3272_1_21_2',
-      'tna_ed2_294_13',
-      'tna_ed21_10857',
+      'tna_ed21_15920',
+      'tna_ed21_39686',
+      'tna_ed21_61010',
       'vch_staffs_vol8_schools',
       'vision_of_britain_bucknall',
     ],
@@ -996,8 +925,6 @@ export const MAP_LANDMARKS: readonly MapLandmark[] = [
     isCoreLandmark: false,
     lat: 53.028031,
     lon: -2.157767,
-    gridRef: 'SJ 895 478',
-    gridSquare: 'SJ8947',
     era: '2011 (Geograph 2483507)',
     summary:
       'Brick-and-masonry accommodation bridge carrying Cromer Road across the Caldon Canal immediately west of Trent Terrace in Northwood (Roger Kidd, CC BY-SA 2.0).',
@@ -1013,14 +940,12 @@ export const MAP_LANDMARKS: readonly MapLandmark[] = [
     isCoreLandmark: false,
     lat: 53.030753,
     lon: -2.151798,
-    gridRef: 'SJ 899 481',
-    gridSquare: 'SJ8948',
     era: '2003 (Geograph 6077232)',
     summary:
-      'Surviving historic canal milemarker standing along the Caldon Canal towpath at Northwood, roughly 445 m due north of 962 Leek Road (Milestone Society, CC BY-SA 2.0).',
+      'Surviving historic canal milemarker standing along the Caldon Canal towpath at Northwood, roughly 470 m north of 962 Leek Road (Milestone Society, CC BY-SA 2.0).',
     imageFile: 'commons_2019_caldon_canal_old_milemarker_6077232.jpg',
     secondaryImageFiles: ['commons_2019_caldon_canal_east_northwood_6342032.jpg'],
-    sourceIds: ['sro_d3191_1_2', 'tna_cou1_231'],
+    sourceIds: ['sro_d3191_1_2', 'tna_cou1_231', 'commons_caldon_milemarker_2003'],
   },
   {
     id: 'caldon-canal-birches-head-winding-hole',
@@ -1030,13 +955,11 @@ export const MAP_LANDMARKS: readonly MapLandmark[] = [
     isCoreLandmark: false,
     lat: 53.030985,
     lon: -2.151903,
-    gridRef: 'SJ 899 482',
-    gridSquare: 'SJ8948',
     era: '2019 (Geograph 6370349)',
     summary:
       'Widened narrowboat turning basin (winding hole) on the Caldon Canal near Birches Head immediately due north of the Trent Terrace / Leek Road corridor (Roger Kidd, CC BY-SA 2.0).',
     imageFile: 'commons_2019_winding_hole_birches_head_6370349.jpg',
-    sourceIds: ['sro_d3191_1_2', 'tna_cou1_231'],
+    sourceIds: ['sro_d3191_1_2', 'tna_cou1_231', 'commons_birches_head_winding_hole_2019'],
   },
   {
     id: 'berry-hill-colliery',
@@ -1046,8 +969,6 @@ export const MAP_LANDMARKS: readonly MapLandmark[] = [
     isCoreLandmark: false,
     lat: 53.0198,
     lon: -2.1558,
-    gridRef: 'SJ 896 469',
-    gridSquare: 'SJ8946',
     era: '19th–20th Century',
     summary:
       'Major North Staffordshire deep-mining complex south of Bucknall & Northwood Station whose towering spoil heap framed the 1963 Bert Bentley railway view (Past Track 38374) and sits within the documented Coal Measures workings.',
@@ -1063,8 +984,6 @@ export const MAP_LANDMARKS: readonly MapLandmark[] = [
     isCoreLandmark: false,
     lat: 53.0308,
     lon: -2.1645,
-    gridRef: 'SJ 890 481',
-    gridSquare: 'SJ8948',
     era: '1873–1964 (MACE Film Archive)',
     summary:
       'North Staffordshire Railway’s Potteries Loop Line through Hanley and Etruria immediately west of the Biddulph Valley mineral branch, captured in its final months of passenger operation by ATV Midlands on 23 September 1964 (MACE Archive).',
@@ -1073,14 +992,14 @@ export const MAP_LANDMARKS: readonly MapLandmark[] = [
       'commons_2019_disused_railway_bridge_canal_6080362.jpg',
       'commons_1947_os_one_inch_sheet_110.jpg',
     ],
-    sourceIds: [
-      'mace_1964_potteries_loop_line',
-      'cheshire_east_biddulph',
-      'tna_rail532_47',
-      'tna_rail1057_3039',
-    ],
+    sourceIds: ['mace_1964_potteries_loop_line', 'tna_rail532_47', 'tna_rail1057_3039'],
   },
 ];
+
+export const MAP_LANDMARKS: readonly MapLandmark[] = RAW_MAP_LANDMARKS.map((landmark) => {
+  const { gridRef, gridSquare } = wgs84ToOsGrid(landmark.lat, landmark.lon);
+  return { ...landmark, gridRef, gridSquare };
+});
 
 const CHRONOLOGICAL_ERA_STOPS: readonly GuidedTourStop[] = [
   {
@@ -1128,7 +1047,7 @@ const CHRONOLOGICAL_ERA_STOPS: readonly GuidedTourStop[] = [
       'potteries_goodwin_foundry_casting.jpg',
     ],
     sourceIds: [
-      'cheshire_east_biddulph',
+      'ukla_1894_railway_transfer',
       'hoc_return_1869_colliery',
       'tna_bt31_1963_8315',
       'mining_journal_1885_colliery',
@@ -1313,7 +1232,7 @@ const INDUSTRIAL_MINING_RAILWAY_STOPS: readonly GuidedTourStop[] = [
   {
     id: 'ind-bucknall-northwood-station',
     stepNumber: 3,
-    era: '1859–1964',
+    era: '1859–1962',
     title: 'Bucknall & Northwood Station & Mineral Line',
     shortTitle: 'Bucknall Station',
     landmarkId: 'bucknall-northwood-station',
@@ -1324,19 +1243,14 @@ const INDUSTRIAL_MINING_RAILWAY_STOPS: readonly GuidedTourStop[] = [
     activeWmsIds: [],
     showTerraceOutline: true,
     narrative:
-      'Opened for mineral traffic in 1859–60 and passenger trains in June 1864, the North Staffordshire Railway’s Biddulph Valley line ran directly behind Trent Terrace’s rear gardens. Regular passenger trains ceased in 1956, the station closed in June 1962, and limestone freight survived until 1988.',
+      'Opened for mineral traffic in 1859–60 and passenger trains in June 1864, the North Staffordshire Railway’s Biddulph Valley line ran directly behind Trent Terrace’s rear gardens. Regular passenger trains ceased in 1956 and the station closed in June 1962, with goods and mineral traffic continuing on the line after passenger closure.',
     layerNote: 'OS 6-inch (75% opacity) + Trent Terrace Footprint',
     imageFiles: [
       'commons_1962_bucknall_northwood_station.jpg',
       'pasttrack_1963_bucknall_station_35675.png',
       'commons_2020_bucknall_northwood_station_6486867.jpg',
     ],
-    sourceIds: [
-      'ukla_1894_railway_transfer',
-      'cheshire_east_biddulph',
-      'pasttrack_35675',
-      'commons_brooksbank_1962',
-    ],
+    sourceIds: ['ukla_1894_railway_transfer', 'pasttrack_35675', 'commons_brooksbank_1962'],
   },
   {
     id: 'ind-potteries-loop-line',

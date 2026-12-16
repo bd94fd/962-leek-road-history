@@ -55,10 +55,14 @@ function writeJsonl(filePath, records) {
   fs.writeFileSync(filePath, `${lines.join('\n')}\n`, 'utf8');
 }
 
-function buildDatasetCard({ counts, residentSpan, exportedAt }) {
+function buildDatasetCard({ counts, residentSpan, licenseSummary, exportedAt }) {
+  const licenseRows = licenseSummary
+    .map(({ license, count }) => `| ${license} | ${count} |`)
+    .join('\n');
   return `---
 pretty_name: "962 Leek Road (formerly Trent Terrace), Stoke-on-Trent — House History Archive"
-license: cc-by-4.0
+license: other
+license_name: "CC BY 4.0 (original structured text) with per-row third-party image metadata licences"
 language:
   - en
 task_categories:
@@ -117,6 +121,18 @@ configs:
     data_files:
       - split: train
         path: archival_catalogue.jsonl
+  - config_name: excluded_homonyms
+    data_files:
+      - split: train
+        path: excluded_homonyms.jsonl
+  - config_name: archives
+    data_files:
+      - split: train
+        path: archives.jsonl
+  - config_name: follow_up_tasks
+    data_files:
+      - split: train
+        path: follow_up_tasks.jsonl
 ---
 
 # 962 Leek Road (formerly Trent Terrace), Stoke-on-Trent, ST1 6AT — Structured Historical Dataset
@@ -131,7 +147,7 @@ A verified, citation-backed local history and historical GIS dataset tracing **9
 | --- | ---: | --- |
 | \`terrace_ledger.jsonl\` | ${counts.terraceLedger} | Complete 41-bay architectural & numbering ledger (21 southern bays 938/938a–978, central passage, 20 northern bays 980–1018) with pre-1950s Trent Terrace numbering bridge status. |
 | \`timeline.jsonl\` | ${counts.timeline} | Chronological history from Domesday (\`1066/1086\`) through turnpike, railway, colliery, WWI Gas Depot, WWII bomb damage, and modern HMLR records (\`2026\`). |
-| \`residents.jsonl\` | ${counts.residents} | Verified pre-1950s Trent Terrace resident attestations (\`${residentSpan}\`) from primary census, Gazette, CWGC, and Ceramic Society sources (excluding the Norton Green \`ST6 8PE\` homonym). |
+| \`residents.jsonl\` | ${counts.residents} | Verified pre-1950s Trent Terrace resident attestations (\`${residentSpan}\`) from primary census, Gazette, CWGC, and Ceramic Society sources with \`source_citation\` and \`source_url\` (excluding the Norton Green \`ST6 8PE\` and Lincolnshire homonyms). |
 | \`sources.jsonl\` | ${counts.sources} | Full provenance registry with \`sourceTier\` (\`primary\`, \`official\`, \`secondary\`), repository, archive reference, and deep links. |
 | \`landmarks.jsonl\` | ${counts.landmarks} | Geo-tagged Bucknall / Hanley corridor landmarks and archive photo coordinates (\`WGS84\` + OS Grid Reference) joined with non-binary manifest metadata. |
 | \`prices.jsonl\` | ${counts.prices} | Verified HM Land Registry Price Paid records (parsed integer \`price_gbp\`, separate \`date\` and \`price_display\`) and official GOV.UK EPC metrics for 962 Leek Road and neighbouring Trent Terrace comparables (\`scope\`: \`962_leek_road\` / \`terrace_comparable\`). |
@@ -139,7 +155,20 @@ A verified, citation-backed local history and historical GIS dataset tracing **9
 | \`image_manifest.jsonl\` | ${counts.imageManifest} | Non-binary provenance metadata (caption, alt text, creator, date, archive reference, licence, source URL) for all ${counts.imageManifest} verified archive plates. |
 | \`local_stories.jsonl\` | ${counts.localStories} | Verified read-aloud local history stories along the Bucknall & Caldon Canal walking corridor (with image filenames as metadata only). |
 | \`walking_adventures.jsonl\` | ${counts.walkingAdventures} | Curated themed walking adventure loops derived from verified corridor landmark coordinates (with image filenames as metadata only). |
-| \`archival_catalogue.jsonl\` | ${counts.archivalCatalogue} | Verified primary-source \`archive_slot\` catalogue transcriptions from The National Archives, Staffordshire Record Office, Stoke-on-Trent City Archives, and UK official records (excluding pending leads and Norton Green \`ST6 8PE\` homonyms). |
+| \`archival_catalogue.jsonl\` | ${counts.archivalCatalogue} | Verified primary-source \`archive_slot\` catalogue transcriptions from The National Archives, Staffordshire Record Office, Stoke-on-Trent City Archives, and UK official records (excluding pending leads and homonyms). |
+| \`excluded_homonyms.jsonl\` | ${counts.excludedHomonyms} | Explicit homonym exclusion rules (e.g. Trent Terrace, Ball Lane, Norton Green \`ST6 8PE\`; Bucknall, Lincolnshire) enforced across ingestion and validation. |
+| \`archives.jsonl\` | ${counts.archives} | Prioritised offline archive checklist templates (TNA, Stoke City Archives, HMLR, NLS, Staffordshire RO, census/tithe, mining) with repository codes and request guidance. |
+| \`follow_up_tasks.jsonl\` | ${counts.followUpTasks} | Open offline research follow-up tasks awaiting primary-source verification. |
+
+## Licensing
+
+Original structured research text, coordinates, and curated split tables authored for this archive are released under **CC BY 4.0**. Third-party image metadata rows in \`image_manifest.jsonl\` and \`landmarks.jsonl\` retain their individual per-row source licences (no image binaries are included in this export).
+
+| Image Manifest Licence | Rows |
+| --- | ---: |
+${licenseRows}
+
+**Total \`image_manifest.jsonl\` rows:** ${counts.imageManifest}
 
 ## Provenance & Verification
 
@@ -211,6 +240,10 @@ export async function exportHfDataset({ outDir = DEFAULT_OUT_DIR } = {}) {
     localStoriesMod.WALKING_ADVENTURES ?? []
   );
   const archivalCatalogueRows = mappersMod.mapArchivalCatalogueRows(archivalRecords);
+  const excludedHomonymRows = mappersMod.mapExcludedHomonymRows(archivalRecords);
+  const archiveRows = mappersMod.mapArchiveRows(archivalRecords);
+  const followUpTaskRows = mappersMod.mapFollowUpTaskRows(archivalRecords);
+  const licenseSummary = mappersMod.summarizeImageManifestLicenses(imageManifest);
 
   writeJsonl(path.join(resolvedOutDir, 'terrace_ledger.jsonl'), terraceRows);
   writeJsonl(path.join(resolvedOutDir, 'timeline.jsonl'), timelineRows);
@@ -223,6 +256,9 @@ export async function exportHfDataset({ outDir = DEFAULT_OUT_DIR } = {}) {
   writeJsonl(path.join(resolvedOutDir, 'local_stories.jsonl'), localStoryRows);
   writeJsonl(path.join(resolvedOutDir, 'walking_adventures.jsonl'), walkingAdventureRows);
   writeJsonl(path.join(resolvedOutDir, 'archival_catalogue.jsonl'), archivalCatalogueRows);
+  writeJsonl(path.join(resolvedOutDir, 'excluded_homonyms.jsonl'), excludedHomonymRows);
+  writeJsonl(path.join(resolvedOutDir, 'archives.jsonl'), archiveRows);
+  writeJsonl(path.join(resolvedOutDir, 'follow_up_tasks.jsonl'), followUpTaskRows);
 
   const counts = {
     terraceLedger: terraceRows.length,
@@ -236,13 +272,16 @@ export async function exportHfDataset({ outDir = DEFAULT_OUT_DIR } = {}) {
     localStories: localStoryRows.length,
     walkingAdventures: walkingAdventureRows.length,
     archivalCatalogue: archivalCatalogueRows.length,
+    excludedHomonyms: excludedHomonymRows.length,
+    archives: archiveRows.length,
+    followUpTasks: followUpTaskRows.length,
   };
   const residentSpan = mappersMod.computeResidentSpan(residentRows);
 
   const exportedAt = new Date().toISOString();
   fs.writeFileSync(
     path.join(resolvedOutDir, 'README.md'),
-    buildDatasetCard({ counts, residentSpan, exportedAt }),
+    buildDatasetCard({ counts, residentSpan, licenseSummary, exportedAt }),
     'utf8'
   );
 
@@ -281,7 +320,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === import.meta.filename) {
       .then(({ outDir, counts }) => {
         console.log(`Hugging Face dataset export complete -> ${outDir}`);
         console.log(
-          `  Splits (11): terrace_ledger (${counts.terraceLedger}), timeline (${counts.timeline}), residents (${counts.residents}), sources (${counts.sources}), landmarks (${counts.landmarks}), prices (${counts.prices}), guided_tour (${counts.guidedTour}), image_manifest (${counts.imageManifest}), local_stories (${counts.localStories}), walking_adventures (${counts.walkingAdventures}), archival_catalogue (${counts.archivalCatalogue})`
+          `  Splits (14): terrace_ledger (${counts.terraceLedger}), timeline (${counts.timeline}), residents (${counts.residents}), sources (${counts.sources}), landmarks (${counts.landmarks}), prices (${counts.prices}), guided_tour (${counts.guidedTour}), image_manifest (${counts.imageManifest}), local_stories (${counts.localStories}), walking_adventures (${counts.walkingAdventures}), archival_catalogue (${counts.archivalCatalogue}), excluded_homonyms (${counts.excludedHomonyms}), archives (${counts.archives}), follow_up_tasks (${counts.followUpTasks})`
         );
         console.log('  Dataset Card: README.md (private image binaries excluded)');
       })

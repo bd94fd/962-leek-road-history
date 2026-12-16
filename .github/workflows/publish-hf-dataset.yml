@@ -127,6 +127,9 @@ jobs:
             local_stories.jsonl
             walking_adventures.jsonl
             archival_catalogue.jsonl
+            excluded_homonyms.jsonl
+            archives.jsonl
+            follow_up_tasks.jsonl
             README.md
             SHA256SUMS.txt
           )
@@ -151,7 +154,7 @@ jobs:
             fi
           done < <(find dist/hf-dataset -type f)
           (cd dist/hf-dataset && sha256sum -c SHA256SUMS.txt)
-          echo "Safety check passed: dist/hf-dataset/ contains only the 13 allowlisted structured text files, verified SHA-256 checksums, and no image/PDF binaries."
+          echo "Safety check passed: dist/hf-dataset/ contains only the 16 allowlisted structured text files, verified SHA-256 checksums, and no image/PDF binaries."
 
       - name: Upload checksummed dataset artifact
         if: steps.hf-check.outputs.configured == 'true'
@@ -216,5 +219,5 @@ jobs:
             echo ""
             echo "- **Dataset:** [Bd94/962-leek-road-history-archive](https://huggingface.co/datasets/Bd94/962-leek-road-history-archive)"
             echo "- **Source commit:** \`${SHORT_SHA}\`"
-            echo "- **Files:** \`terrace_ledger.jsonl\`, \`timeline.jsonl\`, \`residents.jsonl\`, \`sources.jsonl\`, \`landmarks.jsonl\`, \`prices.jsonl\`, \`guided_tour.jsonl\`, \`image_manifest.jsonl\`, \`local_stories.jsonl\`, \`walking_adventures.jsonl\`, \`archival_catalogue.jsonl\`, \`README.md\`, \`SHA256SUMS.txt\` (no image binaries)"
+            echo "- **Files:** \`terrace_ledger.jsonl\`, \`timeline.jsonl\`, \`residents.jsonl\`, \`sources.jsonl\`, \`landmarks.jsonl\`, \`prices.jsonl\`, \`guided_tour.jsonl\`, \`image_manifest.jsonl\`, \`local_stories.jsonl\`, \`walking_adventures.jsonl\`, \`archival_catalogue.jsonl\`, \`excluded_homonyms.jsonl\`, \`archives.jsonl\`, \`follow_up_tasks.jsonl\`, \`README.md\`, \`SHA256SUMS.txt\` (no image binaries)"
           } >> "$GITHUB_STEP_SUMMARY"

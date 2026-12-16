@@ -1,0 +1,179 @@
+import path from 'node:path';
+import { pathToFileURL } from 'node:url';
+import { render, screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { describe, expect, it } from 'vitest';
+import ChecklistTab from '../components/ChecklistTab';
+import { FOLLOW_UP_TASKS, UNCONFIRMED_LEADS } from '../data/checklistData';
+import { CORRIDOR_CENTER } from '../data/corridorCenter';
+import { ARCHIVAL_DATASET, deriveUnconfirmedLeads } from '../data/deriveHistory';
+import { MAP_LANDMARKS } from '../data/mapData';
+import { searchArchive } from '../utils/archiveSearch';
+import { wgs84ToOsGrid } from '../utils/osGrid';
+
+const REPO_ROOT = path.resolve(__dirname, '..', '..');
+
+async function importScript(relPath: string) {
+  return import(pathToFileURL(path.join(REPO_ROOT, relPath)).href);
+}
+
+describe('Phase 2A — OSGB36 grid conversion, quarantined leads UI, Firecrawl corridor extraction & TNA ID gate', () => {
+  it('computes accurate OSGB36 6-figure grid references for CORRIDOR_CENTER and all MAP_LANDMARKS', () => {
+    const center = wgs84ToOsGrid(CORRIDOR_CENTER.lat, CORRIDOR_CENTER.lon);
+    expect(center.gridRef).toBe('SJ 898 477');
+    expect(center.gridSquare).toBe('SJ8947');
+
+    const sawMills = MAP_LANDMARKS.find((lm) => lm.id === 'bucknall-saw-mills-gas-depot');
+    expect(sawMills).toBeDefined();
+    expect(sawMills?.gridRef).toBe('SJ 901 479');
+    expect(sawMills?.gridSquare).toBe('SJ9047');
+
+    for (const lm of MAP_LANDMARKS) {
+      expect(lm.gridRef).toMatch(/^SJ \d{3} \d{3}$/);
+      expect(lm.gridSquare).toMatch(/^SJ\d{4}$/);
+    }
+  });
+
+  it('quarantines Matthews and Proctor in deriveUnconfirmedLeads and surfaces them under Unverified Leads in archiveSearch', () => {
+    const leads = deriveUnconfirmedLeads(ARCHIVAL_DATASET);
+    const titles = leads.map((l) => l.title).join(' | ');
+    expect(titles).toContain('Matthews');
+    expect(titles).toContain('Proctor');
+
+    const proctorGroups = searchArchive('Proctor');
+    expect(proctorGroups.some((g) => g.section === 'Residents')).toBe(false);
+    const leadGroup = proctorGroups.find((g) => g.section === 'Unverified Leads');
+    expect(leadGroup).toBeDefined();
+    expect(leadGroup?.tab).toBe('checklist');
+    expect(leadGroup?.hits.length).toBeGreaterThan(0);
+
+    const matthewsGroups = searchArchive('Matthews');
+    expect(matthewsGroups.some((g) => g.section === 'Residents')).toBe(false);
+    expect(matthewsGroups.some((g) => g.section === 'Unverified Leads')).toBe(true);
+  });
+
+  it('renders quarantined Unverified Leads & Follow-Up Queue inside ChecklistTab with type filters and badges', async () => {
+    const user = userEvent.setup();
+    render(<ChecklistTab />);
+
+    expect(
+      screen.getByRole('heading', { level: 2, name: /Unverified Leads & Follow-Up Queue/i })
+    ).toBeTruthy();
+    expect(screen.getAllByText(/Unverified Lead: Secondary Source Only/i).length).toBe(
+      UNCONFIRMED_LEADS.length
+    );
+    expect(screen.getAllByText(/Pending Follow-Up/i).length).toBe(FOLLOW_UP_TASKS.length);
+
+    await user.click(
+      screen.getByRole('button', {
+        name: new RegExp(`Unverified Leads \\(${UNCONFIRMED_LEADS.length}\\)`),
+      })
+    );
+    expect(screen.queryAllByText(/Pending Follow-Up/i)).toHaveLength(0);
+    expect(screen.getAllByText(/Unverified Lead: Secondary Source Only/i).length).toBe(
+      UNCONFIRMED_LEADS.length
+    );
+
+    await user.click(
+      screen.getByRole('button', {
+        name: new RegExp(`Follow-Up Tasks \\(${FOLLOW_UP_TASKS.length}\\)`),
+      })
+    );
+    expect(screen.queryAllByText(/Unverified Lead: Secondary Source Only/i)).toHaveLength(0);
+    expect(screen.getAllByText(/Pending Follow-Up/i).length).toBe(FOLLOW_UP_TASKS.length);
+  });
+
+  it('falls back to WEB_SECONDARY, validates sourceIds against sources.ts, formats structured Firecrawl extractions, and blocks excluded TNA IDs', async () => {
+    const {
+      inferRepositoryCode,
+      buildFirecrawlDraft,
+      buildSecondaryLeadDraft,
+      DEFAULT_CORRIDOR_EXTRACT_PROMPT,
+      DEFAULT_CORRIDOR_EXTRACT_SCHEMA,
+    } = await importScript('scripts/lib/firecrawl/index.mjs');
+    const { isExcludedTnaId, validateCandidateTranscription } = await importScript(
+      'scripts/lib/ingestion-gate.mjs'
+    );
+    const { loadDefinedSourceIds } = await importScript('scripts/validate-records.mjs');
+
+    expect(inferRepositoryCode('https://localblog.example.org/bucknall')).toBe('WEB_SECONDARY');
+    expect(inferRepositoryCode('not-a-valid-url')).toBe('WEB_SECONDARY');
+    expect(inferRepositoryCode('https://www.thegazette.co.uk/London/issue/29000')).toBe('GAZETTE');
+
+    for (const loc of [
+      '962 Leek Road',
+      'Trent Terrace',
+      'Bucknall',
+      'Hanley',
+      'Abbey Hulton',
+      'Caldon Canal',
+      'Milton',
+      'Birches Head',
+      'Carmountside',
+      'Foxley',
+      'ST6 8PE',
+    ]) {
+      expect(DEFAULT_CORRIDOR_EXTRACT_PROMPT).toContain(loc);
+    }
+    expect(DEFAULT_CORRIDOR_EXTRACT_SCHEMA.properties).toHaveProperty('claims');
+    expect(DEFAULT_CORRIDOR_EXTRACT_SCHEMA.properties).toHaveProperty('primaryCitations');
+
+    const definedSourceIds = loadDefinedSourceIds();
+    const okDraft = buildFirecrawlDraft(
+      {
+        canonicalUrl: 'https://localblog.example.org/caldon-canal',
+        mode: 'extract',
+        title: 'Caldon Canal & Bucknall Notes',
+        extracted: {
+          claims: ['Caldon Canal opened in 1777 serving Bucknall and Milton wharves.'],
+          dates: ['1777'],
+          names: ['John Rennie'],
+          localities: ['Caldon Canal', 'Bucknall', 'Milton'],
+          primaryCitations: ['Staffs RO D4452/2/3/1/1'],
+        },
+      },
+      { definedSourceIds }
+    );
+    expect(okDraft.accepted).toBe(true);
+    expect(okDraft.draft.repositoryCode).toBe('WEB_SECONDARY');
+    expect(okDraft.draft.transcriptionText).toContain('Claims:');
+    expect(okDraft.draft.transcriptionText).toContain('Primary Citations:');
+
+    const badSourceDraft = buildFirecrawlDraft(
+      {
+        canonicalUrl: 'https://localblog.example.org/custom-bad',
+        mode: 'scrape',
+        title: 'Unregistered Source Test',
+        markdown: 'Bucknall local history extract.',
+      },
+      { sourceIds: ['nonexistent_source_id_xyz'], definedSourceIds }
+    );
+    expect(badSourceDraft.accepted).toBe(false);
+    expect(badSourceDraft.schemaErrors.join(' ')).toContain('nonexistent_source_id_xyz');
+
+    const secondaryLead = buildSecondaryLeadDraft({
+      canonicalUrl: 'https://localblog.example.org/milton-notes',
+      mode: 'extract',
+      title: 'Milton & Foxley Notes',
+      extracted: {
+        claims: ['Milton wharf linked the Caldon Canal to Foxley coal seams.'],
+        dates: ['1859'],
+        names: [],
+        localities: ['Milton', 'Foxley', 'Caldon Canal'],
+        primaryCitations: ['TNA RAIL 1057/3039'],
+      },
+    });
+    expect(secondaryLead.accepted).toBe(true);
+    expect(secondaryLead.lead.evidenceConfidence).toBe('unconfirmed');
+
+    // Excluded Lincolnshire TNA IDs & WEB_SECONDARY schema acceptance
+    expect(isExcludedTnaId('https://discovery.nationalarchives.gov.uk/details/r/C6284245')).toBe(
+      true
+    );
+    expect(isExcludedTnaId('C5083351')).toBe(true);
+    expect(isExcludedTnaId('C1657094')).toBe(false);
+
+    const webSecValidation = validateCandidateTranscription(okDraft.draft, { definedSourceIds });
+    expect(webSecValidation.valid).toBe(true);
+  });
+});

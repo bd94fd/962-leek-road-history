@@ -44,7 +44,7 @@ export const LOCAL_STORIES: readonly LocalStory[] = [
     title: 'When Steam Trains Stopped Down the Road',
     hook: 'For nearly a hundred years, puffing locomotives rattled right past the back gardens on their way to Biddulph and Leek.',
     adventureId: 'trains-canal',
-    era: '1859–1964',
+    era: '1859–1962',
     landmarkId: 'bucknall-northwood-station',
     heroImageFile: 'commons_1962_bucknall_northwood_station.jpg',
     galleryImageFiles: [
@@ -56,14 +56,13 @@ export const LOCAL_STORIES: readonly LocalStory[] = [
     paragraphs: [
       'Imagine standing near the bottom of Bucknall and hearing a sharp whistle echo across the valley. In August 1859, the North Staffordshire Railway opened the Biddulph Valley line right behind the houses, first hauling heavy wagons of coal and ironstone, and from 1 June 1864 welcoming families onto the platforms of Bucknall & Northwood Station.',
       'For generations, this little station connected the neighbourhood to Hanley, Leek, and the moorlands beyond. Commuters climbed aboard morning steam trains in clouds of white smoke, while day-trippers poured out for summer outings at nearby Finney Gardens.',
-      'Regular passenger trains ended on 7 May 1956 and the station closed completely on 4 June 1962—just weeks before railway photographer Ben Brooksbank captured the quiet platform and signal box you see here. Heavy limestone freight trains kept rumbling through until 1988, before nature reclaimed the tracks into a leafy greenway.',
+      'Regular passenger trains ended on 7 May 1956 and the station closed completely on 4 June 1962—just weeks before railway photographer Ben Brooksbank captured the quiet platform and signal box you see here. Goods and mineral trains continued using the line after passenger closure before nature reclaimed the trackbed into a leafy greenway.',
     ],
     spotToday:
       'Walk along the tree-lined footpath behind Leek Road and Bucknall Park—that flat, straight trail is the exact old railway trackbed, and you can still spot the stone bridge abutments where trains crossed the River Trent and the Caldon Canal.',
     didYouKnow:
-      'Regular passenger trains ended on 7 May 1956 and the station closed completely on 4 June 1962—yet limestone freight trains from the Staffordshire Moorlands kept rolling past the back gardens for another 26 years until 1988!',
+      'Regular passenger trains ended on 7 May 1956 and Bucknall & Northwood Station closed completely on 4 June 1962—and railway photographer Ben Brooksbank photographed the quiet station and signal box just weeks later in June 1962!',
     sourceIds: [
-      'cheshire_east_biddulph',
       'commons_brooksbank_1962',
       'pasttrack_35675',
       'pasttrack_38374',
@@ -118,7 +117,10 @@ export const LOCAL_STORIES: readonly LocalStory[] = [
     sourceIds: [
       'hmso_munitions_vol11',
       'tna_d4452_1_1',
+      'tna_d4452_1_10',
+      'tna_d4452_1_11',
       'ia_builder_1920_cylinder_depot',
+      'ia_jbis_1953_1039_leek_road',
       'staffs_ro_d4452',
     ],
   },
@@ -167,15 +169,15 @@ export const LOCAL_STORIES: readonly LocalStory[] = [
       'commons_2011_goodwin_castings_heat_treatment.jpg',
     ],
     paragraphs: [
-      'Right beside the Caldon Canal at the bottom of Leek Road sits one of the most remarkable working places in the neighbourhood: R. Goodwin & Sons’ Ivy House Foundry. When it opened in 1883, its very first job—poured on 20 April 1883—was making 15 steel cage guides and 3 giant gig pulleys for the Hanley Colliery Company.',
+      'Right beside the Caldon Canal at the bottom of Leek Road sits one of the most remarkable working places in the neighbourhood: R. Goodwin & Sons’ Ivy House Foundry. According to local industrial history, when it opened in 1883, its first casting—poured on 20 April 1883—was 15 cage guides and 3 gig pulleys for the Hanley Colliery Company.',
       'Inside a foundry, solid metal is heated in roaring furnaces until it glows bright orange and pours like lava into a giant ladle. Skilled foundry workers tip the white-hot liquid steel into carefully shaped moulds to create massive parts for ships, bridges, and power stations.',
       'Most Victorian factories along the canal have vanished, but Ivy House Foundry has kept casting heavy metal on the very same canalside spot for more than 140 years.',
     ],
     spotToday:
       'Stand by Ivy House Lift Bridge and look across at the foundry buildings right beside the water—imagine barges unloading iron and coal at this exact wharf in 1883.',
     didYouKnow:
-      'Goodwin’s very first casting in April 1883 helped carry local coal miners safely up and down the shafts at Hanley Colliery just up the road!',
-    sourceIds: ['thepotteries_goodwin'],
+      'Local industrial histories record that Goodwin’s first casting in April 1883 supplied cage guides and gig pulleys for Hanley Colliery just up the road!',
+    sourceIds: ['commons_goodwin_foundry_2007', 'thepotteries_goodwin'],
   },
   {
     id: 'waterwheel-flint-mill',
@@ -221,12 +223,12 @@ export const LOCAL_STORIES: readonly LocalStory[] = [
     paragraphs: [
       'During the Second World War, blackout curtains covered every window along Leek Road so enemy bombers flying overhead could not spot the factories, railways, and collieries of Stoke-on-Trent.',
       'On 23 August 1942, the war landed right on Bucknall’s doorstep. A German bomb plunged into a field directly behind Heath House Lane—just a short walk from Leek Road—blasting a deep, muddy crater into the grass and rattling tiles and glass on the surrounding houses.',
-      'The next morning, civil defence photographers arrived to record the scene you can see here. Amazingly, even though nearby homes were damaged by the blast, nobody was killed or recorded as injured.',
+      'The next morning, civil defence photographers arrived to record the scene you can see here. Amazingly, even though nearby homes were damaged by the blast, Staffordshire Past Track records no recorded casualties.',
     ],
     spotToday:
       'Walk up to Heath House Lane and look out across the open green ground behind the houses—it is hard to picture a wartime bomb crater where birds and walkers pass peacefully today.',
     didYouKnow:
-      'Civil defence wardens photographed bomb craters across Stoke-on-Trent so the council could map blast damage and organise emergency roof repairs the very next morning.',
+      'The Staffordshire Past Track archive (Ref. 21244) preserves this wartime photograph showing blast damage to houses near Heath House Lane on 23 August 1942, with no recorded casualties.',
     sourceIds: ['pasttrack_21244'],
   },
   {
@@ -339,7 +341,7 @@ export const LOCAL_STORIES: readonly LocalStory[] = [
       'Stand on the footbridges in Bucknall Park or beside Waterside Park and watch the water heading south—every drop you see is starting a 185-mile journey to the sea!',
     didYouKnow:
       'The River Trent is the third-longest river in the United Kingdom—and here in Bucknall it is still young enough to jump across in places further upstream!',
-    sourceIds: ['ea_flood_warning', 'vch_staffs_vol8_hulton', 'cheshire_east_biddulph'],
+    sourceIds: ['ea_flood_warning', 'vch_staffs_vol8_hulton', 'ukla_1894_railway_transfer'],
   },
   {
     id: 'turnpike-road-and-buses',
@@ -362,7 +364,7 @@ export const LOCAL_STORIES: readonly LocalStory[] = [
     spotToday:
       'Notice the gentle rise as you cross Ivy House Bridge toward Hanley—buses, horse carts, and turnpike travellers have been climbing that exact hump over the canal for nearly two centuries.',
     didYouKnow:
-      'In 1884, a machinist named Elijah Brookes at 29 Abbey Road (now part of Leek Road) registered an official Victorian patent design for metal toasting forks—the earliest National Archives tradesman record on this stretch!',
+      'In 1884, a machinist named Elijah Brookes at 29 Abbey Road (now part of Leek Road) registered Board of Trade Registered Design No. 12184 (Class 1 metal goods: toasting forks)—the earliest National Archives tradesman record on this stretch!',
     sourceIds: [
       'ukla_1840_turnpike',
       'vch_staffs_vol8_turnpike',
@@ -384,14 +386,19 @@ export const LOCAL_STORIES: readonly LocalStory[] = [
     ],
     paragraphs: [
       'Here is a great canal puzzle: a traditional narrowboat is only 7 feet wide, but it can be up to 70 feet long—longer than two double-decker buses! On a narrow canal like the Caldon, you simply cannot do a U-turn.',
-      'To solve the problem, 18th-century canal builders dug special wide bays called "winding holes" (pronounced wind-ing, like the wind that helped blow the bow around). Just north-west of Bucknall at Birches Head, you can still see a classic winding hole cut right into the bank.',
+      'To solve the problem, 18th-century canal builders dug special wide bays called "winding holes" (traditionally pronounced wind-ing, like the breeze in canal usage, reflecting boatmen swinging the bow round with wind and pole). Just north-west of Bucknall at Birches Head, you can still see a classic winding hole cut right into the bank.',
       'Keep your eyes peeled along the very same stretch of towpath for another survivor: an old cast-iron canal milemarker. In the days when boatmen were paid by the mile, sturdy iron posts told skippers and toll clerks exactly how far they had travelled.',
     ],
     spotToday:
       'Walk along the Caldon Canal towpath north of Cromer Road Bridge toward Birches Head—see who can spot the cast-iron milemarker first, then look for the extra-wide turning bay in the water.',
     didYouKnow:
-      'The word "winding" in "winding hole" rhymes with "wind" (the breeze), not "find"—old boatmen used the wind and a long wooden pole to swing the nose of a heavy boat round!',
-    sourceIds: ['sro_d3191_1_2', 'tna_cou1_231'],
+      'In traditional canal usage, "winding" in "winding hole" is pronounced to rhyme with "wind" (the breeze) rather than "find"—recalling how boatmen worked with the breeze and a pole to swing a narrowboat’s bow round!',
+    sourceIds: [
+      'sro_d3191_1_2',
+      'tna_cou1_231',
+      'commons_caldon_milemarker_2003',
+      'commons_birches_head_winding_hole_2019',
+    ],
   },
 ];
 

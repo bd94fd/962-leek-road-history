@@ -48,6 +48,7 @@ without auto-overwriting src/data/archivalRecords.json.
 
 Options:
   --url <url>          Target URL to scrape or extract (repeatable)
+  --source-id <id>     Valid SourceId from src/data/sources.ts for generated drafts (repeatable)
   --allowlisted        Collect bot-blocked archive URLs from repository sources matching scripts/link-allowlist.json
   --mode <mode>        Extraction mode: scrape | extract (default: scrape)
   --max-credits <n>    Per-run credit cap (default: ${DEFAULT_FIRECRAWL_MAX_CREDITS}; monthly free-tier ceiling: ${MONTHLY_PLAN_CREDITS})
@@ -78,6 +79,7 @@ Examples:
 export function parseArgs(argv) {
   const opts = {
     urls: [],
+    sourceIds: [],
     allowlisted: false,
     mode: 'scrape',
     maxCredits: DEFAULT_FIRECRAWL_MAX_CREDITS,
@@ -109,6 +111,8 @@ export function parseArgs(argv) {
       opts.json = true;
     } else if (arg === '--url' && argv[i + 1]) {
       opts.urls.push(argv[++i]);
+    } else if (arg === '--source-id' && argv[i + 1]) {
+      opts.sourceIds.push(argv[++i]);
     } else if (arg === '--mode' && argv[i + 1]) {
       opts.mode = argv[++i];
     } else if (arg === '--out' && argv[i + 1]) {
@@ -249,6 +253,7 @@ export async function runFirecrawlCli(
       maxDepth: opts.maxDepth,
       dryRun: opts.dryRun,
       noCache: opts.noCache,
+      ...(opts.sourceIds.length > 0 ? { sourceIds: opts.sourceIds } : {}),
     });
   } catch (err) {
     if (err instanceof MissingApiKeyError) {

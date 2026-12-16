@@ -132,18 +132,37 @@ describe('Hugging Face open dataset export (offline)', () => {
         expect(String(row.creator).length).toBeGreaterThan(0);
       }
 
-      // Validate Dataset Card YAML frontmatter, dynamic resident span (1911–1960), and all 11 splits
+      // Validate Dataset Card YAML frontmatter, multi-license table, dynamic resident span (1911–1960), and all 14 splits
       const readme = fs.readFileSync(path.join(tmpDir, 'README.md'), 'utf8');
       expect(readme.startsWith('---\n')).toBe(true);
       expect(readme).toContain('configs:');
       expect(readme).toContain('data_files:');
-      expect(readme).toContain('license: cc-by-4.0');
+      expect(readme).toContain('license: other');
+      expect(readme).toContain('license_name:');
+      expect(readme).toContain('Total `image_manifest.jsonl` rows:** 90');
       expect(readme).toContain('1911–1960');
       expect(readme).not.toContain('1911–1946');
+      expect(HF_EXPORT_SPLIT_FILES).toHaveLength(14);
       for (const splitFile of HF_EXPORT_SPLIT_FILES) {
         expect(readme).toContain(splitFile);
       }
+      expect(readme).toContain('excluded_homonyms.jsonl');
+      expect(readme).toContain('archives.jsonl');
+      expect(readme).toContain('follow_up_tasks.jsonl');
       expect(readme).toContain('huggingface-cli upload');
+
+      // Validate residents.jsonl includes source_citation and source_url
+      const residentLines = fs
+        .readFileSync(path.join(tmpDir, 'residents.jsonl'), 'utf8')
+        .trim()
+        .split('\n')
+        .map((line) => JSON.parse(line));
+      expect(residentLines).toHaveLength(6);
+      for (const row of residentLines) {
+        expect(typeof row.source_citation).toBe('string');
+        expect(row.source_citation.length).toBeGreaterThan(0);
+        expect(typeof row.source_url).toBe('string');
+      }
     } finally {
       fs.rmSync(tmpDir, { recursive: true, force: true });
     }

@@ -38,7 +38,7 @@ const STORY_SUMMARY_BASES: readonly LocalStorySummaryBase[] = [
     title: 'When Steam Trains Stopped Down the Road',
     hook: 'For nearly a hundred years, puffing locomotives rattled right past the back gardens on their way to Biddulph and Leek.',
     adventureId: 'trains-canal',
-    era: '1859–1964',
+    era: '1859–1962',
     landmarkId: 'bucknall-northwood-station',
     heroImageFile: 'commons_1962_bucknall_northwood_station.jpg',
     lat: 53.0243,

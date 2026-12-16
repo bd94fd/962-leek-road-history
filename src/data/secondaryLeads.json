@@ -1,0 +1,71 @@
+{
+  "$schema": "./secondaryLeads.schema.json",
+  "datasetVersion": "1.0.0",
+  "quarantinePolicy": "Quarantined secondary research leads from local heritage sites, blogs, parish pages, society pages, and regional articles. Physically isolated from src/data/archivalRecords.json and deriveHistory.ts; claims require primary or official record verification before promotion.",
+  "leads": [
+    {
+      "id": "lead_potteries_bucknall_overview",
+      "sourceCategory": "heritage_site",
+      "sourceTitle": "thepotteries.org — Bucknall Local History Notes",
+      "sourceUrl": "https://www.thepotteries.org/all_areas/bucknall.htm",
+      "retrievedDate": "2026-04-15",
+      "verificationStatus": "unverified",
+      "evidenceConfidence": "unconfirmed",
+      "claims": [
+        "Summarises the historic parish of Bucknall, the River Trent valley crossing on Leek Road, and late-19th-century colliery and brickworks expansion along the eastern edge of Hanley."
+      ],
+      "dates": ["1864", "1894", "1910"],
+      "personalNames": [],
+      "placeNames": ["Bucknall", "Leek Road", "River Trent", "Hanley"],
+      "localityTags": ["Bucknall", "Trent Terrace", "962 Leek Road"],
+      "citedPrimaryReferences": [
+        {
+          "repository": "Staffordshire Record Office / Stoke City Archives",
+          "reference": "Bucknall parish & Hanley borough rate books",
+          "notes": "Secondary heritage compilation; corroborate any specific property dates against OS Six-Inch maps and rate books."
+        }
+      ],
+      "notes": "Quarantined secondary orientation lead for Bucknall corridor research; do not cite alone as primary proof."
+    },
+    {
+      "id": "lead_vch_hanley_milton_abbey_hulton",
+      "sourceCategory": "heritage_site",
+      "sourceTitle": "Victoria County History of Staffordshire Vol. 8 — Hanley, Bucknall, Milton & Abbey Hulton",
+      "sourceUrl": "https://www.british-history.ac.uk/vch/staffs/vol8/pp142-173",
+      "retrievedDate": "2026-04-15",
+      "verificationStatus": "unverified",
+      "evidenceConfidence": "unconfirmed",
+      "claims": [
+        "Synthesises secondary county-history notes on the Caldon Canal corridor, Hulton Abbey estate lands, Milton wharves, and the industrial villages of Bucknall, Birches Head, Carmountside, and Foxley."
+      ],
+      "dates": ["1223", "1777", "1859", "1922"],
+      "personalNames": [],
+      "placeNames": [
+        "Abbey Hulton",
+        "Milton",
+        "Bucknall",
+        "Birches Head",
+        "Carmountside",
+        "Foxley",
+        "Caldon Canal"
+      ],
+      "localityTags": [
+        "Abbey Hulton",
+        "Milton",
+        "Bucknall",
+        "Birches Head",
+        "Carmountside",
+        "Foxley",
+        "Caldon Canal"
+      ],
+      "citedPrimaryReferences": [
+        {
+          "repository": "British History Online / VCH Staffordshire Vol. 8",
+          "reference": "pp. 142–173 footnotes",
+          "notes": "Use footnotes to locate original primary charters, parish registers, and TNA series rather than citing the VCH synthesis alone as primary evidence."
+        }
+      ],
+      "notes": "Quarantined county-history secondary lead; primary citations remain required for canonical timeline and resident records."
+    }
+  ]
+}

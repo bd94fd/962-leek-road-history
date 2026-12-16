@@ -9,7 +9,9 @@ import {
   mapWithFirecrawlConcurrency,
   TRANSIENT_STATUSES,
 } from './lib/firecrawl-guard.mjs';
-import { isDisallowedHostname, parseSourcesContent } from './lib/provenance.mjs';
+import { isExcludedHomonym } from './lib/ingestion-gate.mjs';
+import { isDisallowedHostname, isExcludedTnaId, parseSourcesContent } from './lib/provenance.mjs';
+import { resolveTnaRecordHierarchy } from './lib/tna-discovery.mjs';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 
@@ -258,6 +260,7 @@ export function collectRepoExternalLinks(rootDir = ROOT) {
   const sourcesPath = path.join(rootDir, 'src', 'data', 'sources.ts');
   const manifestPath = path.join(rootDir, 'src', 'data', 'imageManifest.json');
   const commonsSourcesPath = path.join(rootDir, 'src', 'data', 'commonsSources.json');
+  const secondaryLeadsPath = path.join(rootDir, 'src', 'data', 'secondaryLeads.json');
   const heroManifestPath = path.join(rootDir, 'src', 'data', 'heroManifest.json');
   const exploreMediaPath = path.join(rootDir, 'src', 'data', 'exploreMedia.json');
   const archivalRecordsPath = path.join(rootDir, 'src', 'data', 'archivalRecords.json');
@@ -565,6 +568,23 @@ export function collectRepoExternalLinks(rootDir = ROOT) {
     }
   }
 
+  if (fs.existsSync(secondaryLeadsPath)) {
+    try {
+      const secondaryData = JSON.parse(fs.readFileSync(secondaryLeadsPath, 'utf8'));
+      const leads = Array.isArray(secondaryData?.leads) ? secondaryData.leads : [];
+      leads.forEach((lead, idx) => {
+        if (lead?.sourceUrl) {
+          validateExternalUrl(
+            lead.sourceUrl,
+            `src/data/secondaryLeads.json[${idx}] (${lead.id ?? 'unknown'}).sourceUrl`
+          );
+        }
+      });
+    } catch (err) {
+      addError(`Failed to parse src/data/secondaryLeads.json: ${err.message}`);
+    }
+  }
+
   // 5. Parse src/App.tsx and non-test src/components/ for external links
   const appAndComponentTargets = [
     ['src/App.tsx', appPath],
@@ -653,7 +673,15 @@ export async function probeTnaDiscoveryUrl(
     baseDelayMs = 500,
     fetchImpl = globalThis.fetch,
     sleepFn = sleep,
+    tnaCache = new Map(),
   } = options;
+  if (isExcludedTnaId(recordId)) {
+    return {
+      ok: false,
+      status: 200,
+      error: `TNA Discovery ${recordId} is on the excluded out-of-county TNA ID blocklist`,
+    };
+  }
   const apiUrl = `${apiBaseUrl}/${recordId}`;
   const headers = {
     'user-agent':
@@ -671,6 +699,7 @@ export async function probeTnaDiscoveryUrl(
       return { ok: false, status: res.status, error: `TNA API HTTP ${res.status} (${apiUrl})` };
     }
     const data = await res.json();
+    tnaCache.set(recordId, data);
     const citableRef = String(data?.citableReference || '').trim();
     if (!citableRef) {
       return {
@@ -686,6 +715,32 @@ export async function probeTnaDiscoveryUrl(
           ok: false,
           status: res.status,
           error: `TNA Discovery ${recordId} citableReference "${citableRef}" does not match declared archiveRef "${declared}"`,
+        };
+      }
+    }
+    // Check direct metadata and parent hierarchy for out-of-county homonyms
+    const directText = `${data?.title ?? ''} ${data?.scopeContent?.description ?? ''}`;
+    if (isExcludedHomonym(directText)) {
+      return {
+        ok: false,
+        status: res.status,
+        error: `TNA Discovery ${recordId} matches excluded out-of-county homonym in record metadata`,
+      };
+    }
+    if (data?.parentId) {
+      const hierarchy = await resolveTnaRecordHierarchy(recordId, {
+        detailsBaseUrl: apiBaseUrl,
+        cache: tnaCache,
+        fetchImpl,
+        timeoutMs,
+        circuitBreaker,
+        sleep: sleepFn,
+      });
+      if (hierarchy.excludedHomonym) {
+        return {
+          ok: false,
+          status: res.status,
+          error: `TNA Discovery ${recordId} sits under an excluded county hierarchy (${hierarchy.parentChainText})`,
         };
       }
     }

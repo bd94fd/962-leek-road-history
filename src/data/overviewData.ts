@@ -15,7 +15,7 @@ export const GALLERY_COUNT = 90;
  * scripts/validate-records.mjs and src/data/archivalRecords.test.ts.
  */
 export const RESIDENT_SUMMARY = {
-  count: 8,
+  count: 6,
   minNo: 16,
   maxNo: 81,
   minYear: 1911,
@@ -67,7 +67,7 @@ export const AUDIT_CORRECTIONS: AuditCorrection[] = [
     premise: '900s even numbering was active in the 1930s (1939 Register under 962 Leek Road)',
     verdict: 'Disproven',
     reality:
-      'Stoke-on-Trent street-renaming tables prove Trent Terrace, Abbey Terrace, Abbey Road and Winton Terrace were absorbed into Leek Road and renumbered (R) in the early 1950s. Eight confirmed 1911–1960 residents carried low mixed odd/even numbers spanning Nos. 16–81.',
+      'Stoke-on-Trent street-renaming tables prove Trent Terrace, Abbey Terrace, Abbey Road and Winton Terrace were absorbed into Leek Road and renumbered (R) in the early 1950s. Six confirmed 1911–1960 residents carried low mixed odd/even numbers spanning Nos. 16–81.',
     sourceIds: [
       'thepotteries_renaming',
       'ia_john_bull_1913',

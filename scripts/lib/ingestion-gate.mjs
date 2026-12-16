@@ -13,19 +13,61 @@ import { validateAgainstSchema } from './schema-validator.mjs';
 
 const REPO_ROOT = path.resolve(import.meta.dirname, '..', '..');
 const DEFAULT_SCHEMA_PATH = path.join(REPO_ROOT, 'src', 'data', 'archivalRecords.schema.json');
+const DEFAULT_SECONDARY_LEADS_SCHEMA_PATH = path.join(
+  REPO_ROOT,
+  'src',
+  'data',
+  'secondaryLeads.schema.json'
+);
 
-export const EXCLUDED_HOMONYM_REGEX = /\bST6\s*8PE\b|\bNorton\s+Green\b|\bBall\s+Lane\b/i;
-export const DISALLOWED_DOMAINS = Object.freeze(['wikipedia.org', 'geni.com']);
+export const EXCLUDED_HOMONYM_REGEX =
+  /\bST6\s*8PE\b|\bNorton\s+Green\b|\bBall\s+Lane\b|\bLincolnshire\b|\bLincs\b|\bLindsey\b|\bHorncastle\b/i;
+
+export const EXCLUDED_TNA_IDS = Object.freeze(['C6284245', 'C5083351']);
+export const EXCLUDED_TNA_ID_REGEX = new RegExp(`\\b(?:${EXCLUDED_TNA_IDS.join('|')})\\b`, 'i');
+
+export const DISALLOWED_DOMAINS = Object.freeze([
+  'wikipedia.org',
+  'geni.com',
+  '192.com',
+  'propertyauctions.io',
+  'housesforsaletorent.co.uk',
+  'plota.co.uk',
+]);
 export const DISALLOWED_DOMAIN_REGEX =
-  /\bhttps?:\/\/(?:[a-z0-9-]+\.)*(?:wikipedia\.org|geni\.com)\b/i;
+  /\bhttps?:\/\/(?:[a-z0-9-]+\.)*(?:wikipedia\.org|geni\.com|192\.com|propertyauctions\.io|housesforsaletorent\.co\.uk|plota\.co\.uk)\b/i;
 
 let cachedDefaultSchema = null;
+let cachedSecondaryLeadsSchema = null;
 
 function loadDefaultSchema() {
   if (!cachedDefaultSchema) {
     cachedDefaultSchema = JSON.parse(fs.readFileSync(DEFAULT_SCHEMA_PATH, 'utf8'));
   }
   return cachedDefaultSchema;
+}
+
+function loadSecondaryLeadsSchema() {
+  if (!cachedSecondaryLeadsSchema) {
+    cachedSecondaryLeadsSchema = JSON.parse(
+      fs.readFileSync(DEFAULT_SECONDARY_LEADS_SCHEMA_PATH, 'utf8')
+    );
+  }
+  return cachedSecondaryLeadsSchema;
+}
+
+/**
+ * Returns true if the supplied text or URL references a blocked out-of-county
+ * TNA Discovery record ID (e.g. Lincolnshire Bucknall homonyms C6284245, C5083351).
+ *
+ * @param {unknown} value
+ * @returns {boolean}
+ */
+export function isExcludedTnaId(value) {
+  if (typeof value !== 'string' || !value.trim()) {
+    return false;
+  }
+  return EXCLUDED_TNA_ID_REGEX.test(value);
 }
 
 /**
@@ -153,7 +195,12 @@ export function filterResearchRecords(records, options = {}) {
     const textEntries = collectStringValues(record, options.textFields);
     for (const [field, value] of textEntries) {
       if (isExcludedHomonym(value)) {
-        reasons.push(`excluded_homonym (${field}): matched Norton Green / Ball Lane / ST6 8PE`);
+        reasons.push(
+          `excluded_homonym (${field}): matched excluded homonym (Norton Green / ST6 8PE / Lincolnshire)`
+        );
+      }
+      if (isExcludedTnaId(value)) {
+        reasons.push(`excluded_tna_id (${field}): references blocked out-of-county TNA ID`);
       }
       if (DISALLOWED_DOMAIN_REGEX.test(value)) {
         reasons.push(`disallowed_domain (${field}): references disallowed secondary domain`);
@@ -165,6 +212,12 @@ export function filterResearchRecords(records, options = {}) {
       if (typeof val === 'string' && isDisallowedUrl(val)) {
         const reason = `disallowed_domain (${field}): ${val}`;
         if (!reasons.some((r) => r.startsWith(`disallowed_domain (${field}):`))) {
+          reasons.push(reason);
+        }
+      }
+      if (typeof val === 'string' && isExcludedTnaId(val)) {
+        const reason = `excluded_tna_id (${field}): ${val}`;
+        if (!reasons.some((r) => r.startsWith(`excluded_tna_id (${field}):`))) {
           reasons.push(reason);
         }
       }
@@ -180,10 +233,25 @@ export function filterResearchRecords(records, options = {}) {
   return { accepted, rejected };
 }
 
+function collectAllNestedStrings(value, prefix = '$', out = []) {
+  if (typeof value === 'string') {
+    out.push([prefix, value]);
+  } else if (Array.isArray(value)) {
+    value.forEach((item, idx) => {
+      collectAllNestedStrings(item, `${prefix}[${idx}]`, out);
+    });
+  } else if (value && typeof value === 'object') {
+    for (const [key, val] of Object.entries(value)) {
+      collectAllNestedStrings(val, `${prefix}.${key}`, out);
+    }
+  }
+  return out;
+}
+
 /**
  * Validates a single candidate Firecrawl or research TranscriptionRecord draft
  * against `#/$defs/TranscriptionRecord` in `src/data/archivalRecords.schema.json`,
- * plus homonym, disallowed-domain, and unconfirmed_lead confidence guardrails.
+ * plus homonym, excluded TNA ID, disallowed-domain, and unconfirmed_lead guardrails.
  *
  * @param {unknown} draft
  * @param {{ schema?: Record<string, unknown>, definedSourceIds?: Set<string> }} [options]
@@ -208,17 +276,25 @@ export function validateCandidateTranscription(draft, options = {}) {
     }
   }
 
-  // Disallowed domain check on sourceUrl
-  if (typeof rec.sourceUrl === 'string' && isDisallowedUrl(rec.sourceUrl)) {
-    errors.push(`$.sourceUrl: disallowed secondary domain in URL "${rec.sourceUrl}"`);
+  // Disallowed domain and excluded TNA ID check on sourceUrl
+  if (typeof rec.sourceUrl === 'string') {
+    if (isDisallowedUrl(rec.sourceUrl)) {
+      errors.push(`$.sourceUrl: disallowed secondary domain in URL "${rec.sourceUrl}"`);
+    }
+    if (isExcludedTnaId(rec.sourceUrl)) {
+      errors.push(`$.sourceUrl: references blocked out-of-county TNA ID in "${rec.sourceUrl}"`);
+    }
   }
 
-  // Strict Norton Green / Ball Lane / ST6 8PE exclusion across text fields
+  // Strict homonym and excluded TNA ID exclusion across text fields
   for (const field of ['archiveReference', 'sourceCitation', 'transcriptionText', 'notes']) {
-    if (typeof rec[field] === 'string' && isExcludedHomonym(rec[field])) {
-      errors.push(
-        `$.${field}: contains excluded Norton Green / Ball Lane / ST6 8PE homonym reference`
-      );
+    if (typeof rec[field] === 'string') {
+      if (isExcludedHomonym(rec[field])) {
+        errors.push(`$.${field}: contains excluded homonym reference`);
+      }
+      if (isExcludedTnaId(rec[field])) {
+        errors.push(`$.${field}: references blocked out-of-county TNA ID`);
+      }
     }
   }
   if (rec.historicAddress && typeof rec.historicAddress === 'object') {
@@ -227,9 +303,7 @@ export function validateCandidateTranscription(draft, options = {}) {
         typeof rec.historicAddress[field] === 'string' &&
         isExcludedHomonym(rec.historicAddress[field])
       ) {
-        errors.push(
-          `$.historicAddress.${field}: contains excluded Norton Green / Ball Lane / ST6 8PE homonym reference`
-        );
+        errors.push(`$.historicAddress.${field}: contains excluded homonym reference`);
       }
     }
   }
@@ -240,6 +314,43 @@ export function validateCandidateTranscription(draft, options = {}) {
       if (!options.definedSourceIds.has(id)) {
         errors.push(`$.sourceIds: unknown sourceId "${id}" not defined in src/data/sources.ts`);
       }
+    }
+  }
+
+  return { valid: errors.length === 0, errors };
+}
+
+/**
+ * Validates a single candidate SecondaryLead draft against `#/$defs/SecondaryLead`
+ * in `src/data/secondaryLeads.schema.json` and scans all nested string fields for
+ * excluded homonyms, excluded TNA IDs, and disallowed domains.
+ *
+ * @param {unknown} draft
+ * @param {{ schema?: Record<string, unknown> }} [options]
+ * @returns {{ valid: boolean, errors: string[] }}
+ */
+export function validateCandidateSecondaryLead(draft, options = {}) {
+  const schema = options.schema ?? loadSecondaryLeadsSchema();
+  const errors = validateAgainstSchema(draft, { $ref: '#/$defs/SecondaryLead' }, schema, '$');
+
+  if (!draft || typeof draft !== 'object' || Array.isArray(draft)) {
+    return { valid: false, errors };
+  }
+
+  const rec = /** @type {Record<string, any>} */ (draft);
+  if (typeof rec.sourceUrl === 'string' && isDisallowedUrl(rec.sourceUrl)) {
+    errors.push(`$.sourceUrl: disallowed secondary domain in URL "${rec.sourceUrl}"`);
+  }
+
+  for (const [fieldPath, str] of collectAllNestedStrings(draft, '$')) {
+    if (isExcludedHomonym(str)) {
+      errors.push(`${fieldPath}: contains excluded homonym reference`);
+    }
+    if (isExcludedTnaId(str)) {
+      errors.push(`${fieldPath}: references blocked out-of-county TNA ID`);
+    }
+    if (fieldPath !== '$.sourceUrl' && DISALLOWED_DOMAIN_REGEX.test(str)) {
+      errors.push(`${fieldPath}: references disallowed secondary domain`);
     }
   }
 

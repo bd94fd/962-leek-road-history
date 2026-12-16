@@ -14,6 +14,14 @@ export function getChecklistRecordId(id: string): string {
   return `checklist-${id}`;
 }
 
+export function getLeadRecordId(id: string): string {
+  return `lead-${id}`;
+}
+
+export function getFollowUpRecordId(id: string): string {
+  return `followup-${id}`;
+}
+
 export function getOverviewFactId(label: string): string {
   return `overview-fact-${label}`;
 }
