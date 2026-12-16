@@ -142,9 +142,11 @@ describe('962 Leek Road House History Archive — Bundle 4 & regression tests', 
     // Hero image uses distinct descriptive alt inside a semantic <button>
     const heroImage = screen.getByAltText(HERO_GALLERY_ITEM.alt);
     expect(heroImage.closest('button')).toBeTruthy();
-    expect(heroImage.getAttribute('src')).toBe(HERO_GALLERY_ITEM.variant?.w800);
-    expect(heroImage.getAttribute('width')).toBe('1280');
-    expect(heroImage.getAttribute('height')).toBe('712');
+    expect(heroImage.getAttribute('src')).toBe(
+      HERO_GALLERY_ITEM.variant?.w800 ?? HERO_GALLERY_ITEM.variant?.thumbNative
+    );
+    expect(heroImage.getAttribute('width')).toBe('760');
+    expect(heroImage.getAttribute('height')).toBe('570');
     expect(heroImage.getAttribute('decoding')).toBe('sync');
     expect(heroImage.getAttribute('fetchpriority')).toBe('high');
 
@@ -161,7 +163,7 @@ describe('962 Leek Road House History Archive — Bundle 4 & regression tests', 
       '/images/optimized/facade_966_964_962_leek_road.640w.'
     );
     expect(must(webpSource, 'webpSource').getAttribute('srcset')).toContain(
-      '/images/optimized/facade_966_964_962_leek_road.800w.'
+      '/images/optimized/facade_966_964_962_leek_road.full.'
     );
     expect(must(webpSource, 'webpSource').getAttribute('sizes')).toBe(
       '(min-width: 1024px) 672px, 100vw'
@@ -1207,14 +1209,16 @@ describe('962 Leek Road House History Archive — Bundle 4 & regression tests', 
       expect(tab.className).not.toContain('border-[#8C8377]/70');
     }
 
-    // CitationList links and Note buttons enforce 24x24px minimum target size classes
+    // CitationList links and Note buttons enforce 36px mobile / 28px desktop minimum target size classes
     const epcLink = screen.getAllByRole('link', {
       name: /962 Leek Road EPC/i,
     })[0];
-    expect(epcLink.className).toContain('min-h-[24px]');
-    expect(epcLink.className).toContain('min-w-[24px]');
+    expect(epcLink.className).toContain('min-h-[36px]');
+    expect(epcLink.className).toContain('sm:min-h-[28px]');
+    expect(epcLink.className).toContain('min-w-[36px]');
+    expect(epcLink.className).toContain('sm:min-w-[28px]');
 
-    // ChecklistTab adds top separation above CitationList and Note buttons have min 24x24px classes
+    // ChecklistTab adds top separation above CitationList and Note buttons have upgraded target size classes
     await user.click(screen.getByRole('tab', { name: 'Checklist' }));
     const firstCheckbox = await screen.findByRole('checkbox', {
       name: /Order TNA 1910 Valuation Survey/i,
@@ -1224,8 +1228,10 @@ describe('962 Leek Road House History Archive — Bundle 4 & regression tests', 
     const noteButtons = screen.getAllByRole('button', { name: /Show verification note for/i });
     expect(noteButtons.length).toBeGreaterThan(0);
     for (const btn of noteButtons) {
-      expect(btn.className).toContain('min-h-[24px]');
-      expect(btn.className).toContain('min-w-[24px]');
+      expect(btn.className).toContain('min-h-[36px]');
+      expect(btn.className).toContain('sm:min-h-[28px]');
+      expect(btn.className).toContain('min-w-[36px]');
+      expect(btn.className).toContain('sm:min-w-[28px]');
     }
   });
 

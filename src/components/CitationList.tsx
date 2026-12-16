@@ -89,7 +89,7 @@ export function CitationList({
                   href={src.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="relative inline-flex items-center gap-1.5 min-h-[24px] min-w-[24px] px-2 py-0.5 rounded bg-[#EFEAE0] text-[#2B3A4A] border border-[#8C8377] hover:bg-[#9E3B2E] hover:text-white hover:border-[#9E3B2E] transition-colors group max-w-full"
+                  className="relative inline-flex items-center gap-1.5 min-h-[36px] sm:min-h-[28px] min-w-[36px] sm:min-w-[28px] px-2.5 py-1 sm:px-2 sm:py-0.5 rounded bg-[#EFEAE0] text-[#2B3A4A] border border-[#8C8377] hover:bg-[#9E3B2E] hover:text-white hover:border-[#9E3B2E] transition-colors group max-w-full"
                 >
                   <span
                     className={`px-1.5 py-px rounded text-[10px] uppercase tracking-wider font-sans font-semibold shrink-0 ${tier.className}`}
@@ -101,7 +101,7 @@ export function CitationList({
                   <span className="sr-only"> (opens in new tab)</span>
                 </a>
               ) : (
-                <span className="inline-flex items-center gap-1.5 min-h-[24px] px-2 py-0.5 rounded bg-[#EFEAE0]/80 text-[#57524C] border border-[#DFD8CC] max-w-full">
+                <span className="inline-flex items-center gap-1.5 min-h-[36px] sm:min-h-[28px] px-2.5 py-1 sm:px-2 sm:py-0.5 rounded bg-[#EFEAE0]/80 text-[#57524C] border border-[#DFD8CC] max-w-full">
                   <span
                     className={`px-1.5 py-px rounded text-[10px] uppercase tracking-wider font-sans font-semibold shrink-0 ${tier.className}`}
                   >
@@ -111,51 +111,53 @@ export function CitationList({
                 </span>
               )}
 
-              <button
-                type="button"
-                onClick={() => void handleCopyCitation(src)}
-                aria-label={
-                  isCopied ? `Copied citation for ${src.label}` : `Copy citation for ${src.label}`
-                }
-                title="Copy formatted citation"
-                className={`print-hidden shrink-0 inline-flex items-center justify-center gap-1 min-h-[24px] min-w-[24px] px-1.5 py-0.5 rounded border text-[11px] font-normal transition-colors cursor-pointer ${
-                  isCopied
-                    ? 'bg-[#2B593F] text-white border-[#2B593F]'
-                    : 'bg-white text-[#2B3A4A] border-[#8C8377] hover:bg-[#EFEAE0]'
-                }`}
-              >
-                {isCopied ? (
-                  <>
-                    <Check className="w-3 h-3 shrink-0" aria-hidden="true" />
-                    <span>Copied</span>
-                  </>
-                ) : (
-                  <Copy className="w-3 h-3 shrink-0" aria-hidden="true" />
-                )}
-              </button>
-
-              {src.accessNote && (
+              <span className="print-hidden inline-flex items-center gap-1 shrink-0">
                 <button
                   type="button"
-                  aria-expanded={isExpanded}
-                  aria-controls={notePanelId}
-                  aria-label={`${isExpanded ? 'Hide' : 'Show'} verification note for ${src.label}`}
-                  onClick={() => toggleNote(id)}
-                  className={`print-hidden shrink-0 inline-flex items-center justify-center gap-1 min-h-[24px] min-w-[24px] px-1.5 py-0.5 rounded border text-[11px] font-normal transition-colors cursor-pointer ${
-                    isExpanded
-                      ? 'bg-[#2B3A4A] text-white border-[#2B3A4A]'
+                  onClick={() => void handleCopyCitation(src)}
+                  aria-label={
+                    isCopied ? `Copied citation for ${src.label}` : `Copy citation for ${src.label}`
+                  }
+                  title="Copy formatted citation"
+                  className={`print-hidden shrink-0 inline-flex items-center justify-center gap-1 min-h-[36px] sm:min-h-[28px] min-w-[36px] sm:min-w-[28px] px-2 py-1 sm:px-1.5 sm:py-0.5 rounded border text-[11px] font-normal transition-colors cursor-pointer ${
+                    isCopied
+                      ? 'bg-[#2B593F] text-white border-[#2B593F]'
                       : 'bg-white text-[#2B3A4A] border-[#8C8377] hover:bg-[#EFEAE0]'
                   }`}
                 >
-                  <Info className="w-3 h-3 shrink-0" aria-hidden="true" />
-                  <span>Note</span>
-                  {isExpanded ? (
-                    <ChevronUp className="w-3 h-3 shrink-0" aria-hidden="true" />
+                  {isCopied ? (
+                    <>
+                      <Check className="w-3 h-3 shrink-0" aria-hidden="true" />
+                      <span>Copied</span>
+                    </>
                   ) : (
-                    <ChevronDown className="w-3 h-3 shrink-0" aria-hidden="true" />
+                    <Copy className="w-3 h-3 shrink-0" aria-hidden="true" />
                   )}
                 </button>
-              )}
+
+                {src.accessNote && (
+                  <button
+                    type="button"
+                    aria-expanded={isExpanded}
+                    aria-controls={notePanelId}
+                    aria-label={`${isExpanded ? 'Hide' : 'Show'} verification note for ${src.label}`}
+                    onClick={() => toggleNote(id)}
+                    className={`print-hidden shrink-0 inline-flex items-center justify-center gap-1 min-h-[36px] sm:min-h-[28px] min-w-[36px] sm:min-w-[28px] px-2.5 py-1 sm:px-2 sm:py-0.5 rounded border text-[11px] font-normal transition-colors cursor-pointer ${
+                      isExpanded
+                        ? 'bg-[#2B3A4A] text-white border-[#2B3A4A]'
+                        : 'bg-white text-[#2B3A4A] border-[#8C8377] hover:bg-[#EFEAE0]'
+                    }`}
+                  >
+                    <Info className="w-3 h-3 shrink-0" aria-hidden="true" />
+                    <span>Note</span>
+                    {isExpanded ? (
+                      <ChevronUp className="w-3 h-3 shrink-0" aria-hidden="true" />
+                    ) : (
+                      <ChevronDown className="w-3 h-3 shrink-0" aria-hidden="true" />
+                    )}
+                  </button>
+                )}
+              </span>
             </span>
           );
         })}

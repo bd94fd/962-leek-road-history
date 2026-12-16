@@ -43,7 +43,128 @@ export const PHOTO_FULL_QUALITY = 82;
 export const WEBP_EFFORT = 6;
 export const AVIF_QUALITY = 55;
 export const AVIF_EFFORT = 4;
-const CACHE_SCHEMA_VERSION = 3;
+const CACHE_SCHEMA_VERSION = 4;
+
+/**
+ * Explicit, non-destructive build-time crop regions for archival plates captured
+ * inside third-party browser/portal chrome (cookie banners, lightbox headers,
+ * gallery rails, scrollbars, and chat widgets). Original files in public/images/
+ * are never modified. Each entry guards against dimension drift via expectedWidth
+ * and expectedHeight before applying the extract region.
+ */
+export const PORTAL_CHROME_CROPS = Object.freeze({
+  'epc_962_leek_road.png': Object.freeze({
+    expectedWidth: 1280,
+    expectedHeight: 712,
+    left: 0,
+    top: 255,
+    width: 1264,
+    height: 457,
+  }),
+  'facade_966_964_962_leek_road.png': Object.freeze({
+    expectedWidth: 1280,
+    expectedHeight: 712,
+    left: 440,
+    top: 98,
+    width: 760,
+    height: 570,
+  }),
+  'os_plan_964_962.png': Object.freeze({
+    expectedWidth: 1280,
+    expectedHeight: 712,
+    left: 440,
+    top: 261,
+    width: 760,
+    height: 244,
+  }),
+  'facade_958_956_954.png': Object.freeze({
+    expectedWidth: 1280,
+    expectedHeight: 712,
+    left: 214,
+    top: 104,
+    width: 852,
+    height: 568,
+  }),
+  'rear_elevation_956.png': Object.freeze({
+    expectedWidth: 1280,
+    expectedHeight: 712,
+    left: 214,
+    top: 104,
+    width: 852,
+    height: 568,
+  }),
+  'outbuilding_956_rear_garden.png': Object.freeze({
+    expectedWidth: 1280,
+    expectedHeight: 712,
+    left: 214,
+    top: 104,
+    width: 852,
+    height: 568,
+  }),
+  'floorplan_956_cellar.png': Object.freeze({
+    expectedWidth: 1280,
+    expectedHeight: 820,
+    left: 136,
+    top: 94,
+    width: 1010,
+    height: 706,
+  }),
+  'facade_1018_end_terrace.png': Object.freeze({
+    expectedWidth: 1280,
+    expectedHeight: 712,
+    left: 206,
+    top: 65,
+    width: 852,
+    height: 567,
+  }),
+  'rear_yard_1018.png': Object.freeze({
+    expectedWidth: 1280,
+    expectedHeight: 712,
+    left: 198,
+    top: 65,
+    width: 852,
+    height: 567,
+  }),
+  'floorplan_1018.png': Object.freeze({
+    expectedWidth: 1280,
+    expectedHeight: 1150,
+    left: 170,
+    top: 105,
+    width: 900,
+    height: 1045,
+  }),
+});
+
+/**
+ * Resolves a validated non-destructive portal-chrome crop region for a given
+ * source filename and actual pixel dimensions, or returns null when no crop is
+ * configured or the source dimensions do not match the verified plate dimensions.
+ */
+export function resolveExplicitCrop(file, sourceWidth, sourceHeight) {
+  if (typeof file !== 'string' || !Object.hasOwn(PORTAL_CHROME_CROPS, file)) {
+    return null;
+  }
+  const spec = PORTAL_CHROME_CROPS[file];
+  if (sourceWidth !== spec.expectedWidth || sourceHeight !== spec.expectedHeight) {
+    return null;
+  }
+  if (
+    spec.left < 0 ||
+    spec.top < 0 ||
+    spec.width <= 0 ||
+    spec.height <= 0 ||
+    spec.left + spec.width > sourceWidth ||
+    spec.top + spec.height > sourceHeight
+  ) {
+    return null;
+  }
+  return {
+    left: spec.left,
+    top: spec.top,
+    width: spec.width,
+    height: spec.height,
+  };
+}
 
 function isDarkMattePixel(r, g, b) {
   return (
@@ -193,6 +314,7 @@ function buildEncodingConfig(profile, options = {}) {
     avifEffort: AVIF_EFFORT,
     thumbWidths: THUMB_WIDTHS,
     autoTrimDarkMatte: profile === 'photo' && !options.disableAutoTrim,
+    ...(options.explicitCrop ? { explicitCrop: options.explicitCrop } : {}),
     ...(options.focalPosition ? { focalPosition: options.focalPosition } : {}),
   };
 }
@@ -339,7 +461,18 @@ export async function optimizeImages(options = {}) {
         ? entry.focalPosition.trim()
         : undefined;
     const disableAutoTrim = Boolean(entry.disableAutoTrim);
-    const encodingConfig = buildEncodingConfig(profile, { focalPosition, disableAutoTrim });
+    const metadata = await sharp(inputBuffer).metadata();
+    if (!metadata.width || !metadata.height) {
+      throw new Error(`Could not determine dimensions for public/images/${file}`);
+    }
+    const explicitCrop = disableAutoTrim
+      ? null
+      : resolveExplicitCrop(file, metadata.width, metadata.height);
+    const encodingConfig = buildEncodingConfig(profile, {
+      focalPosition,
+      disableAutoTrim,
+      explicitCrop,
+    });
 
     if (!force) {
       const reused = await tryReuseCachedEntry(
@@ -361,12 +494,9 @@ export async function optimizeImages(options = {}) {
     }
 
     const cropRegion =
-      profile === 'photo' && !disableAutoTrim ? await detectDarkMatteCrop(inputBuffer) : null;
+      explicitCrop ??
+      (profile === 'photo' && !disableAutoTrim ? await detectDarkMatteCrop(inputBuffer) : null);
     const basePipeline = cropRegion ? sharp(inputBuffer).extract(cropRegion) : sharp(inputBuffer);
-    const metadata = await sharp(inputBuffer).metadata();
-    if (!metadata.width || !metadata.height) {
-      throw new Error(`Could not determine dimensions for public/images/${file}`);
-    }
 
     const width = cropRegion ? cropRegion.width : metadata.width;
     const height = cropRegion ? cropRegion.height : metadata.height;

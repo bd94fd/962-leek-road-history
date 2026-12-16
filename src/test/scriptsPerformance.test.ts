@@ -396,6 +396,84 @@ describe('scripts/optimize-images.mjs — concurrency, incremental cache, --forc
     expect(run4.encodedCount).toBe(2);
     expect(run4.cachedCount).toBe(0);
   });
+
+  it('validates PORTAL_CHROME_CROPS against real public/images/ dimensions and applies non-destructive explicit crops', async () => {
+    const { PORTAL_CHROME_CROPS, resolveExplicitCrop, optimizeImages } = await importScript(
+      'scripts/optimize-images.mjs'
+    );
+
+    const configuredFiles = Object.keys(PORTAL_CHROME_CROPS);
+    expect(configuredFiles).toContain('epc_962_leek_road.png');
+    expect(configuredFiles).toContain('facade_966_964_962_leek_road.png');
+    expect(configuredFiles.length).toBeGreaterThanOrEqual(10);
+
+    // Unknown file and mismatched dimensions return null safely
+    expect(resolveExplicitCrop('unknown_file.png', 1280, 712)).toBeNull();
+    expect(resolveExplicitCrop('epc_962_leek_road.png', 600, 400)).toBeNull();
+
+    // Every configured crop matches the actual untouched original in public/images/
+    for (const file of configuredFiles) {
+      const fullPath = path.join(REPO_ROOT, 'public', 'images', file);
+      expect(fs.existsSync(fullPath), `Missing original ${file}`).toBe(true);
+      const meta = await sharp(fullPath).metadata();
+      const region = resolveExplicitCrop(file, meta.width, meta.height);
+      expect(
+        region,
+        `Crop should resolve for ${file} (${meta.width}x${meta.height})`
+      ).not.toBeNull();
+      expect(region.left).toBeGreaterThanOrEqual(0);
+      expect(region.top).toBeGreaterThanOrEqual(0);
+      expect(region.left + region.width).toBeLessThanOrEqual(meta.width ?? 0);
+      expect(region.top + region.height).toBeLessThanOrEqual(meta.height ?? 0);
+    }
+
+    // End-to-end optimizeImages applies the explicit crop without altering the source image
+    const dir = makeTempDir('optimize-portal-crop-');
+    const publicImagesDir = path.join(dir, 'public', 'images');
+    const optimizedDir = path.join(publicImagesDir, 'optimized');
+    const manifestPath = path.join(dir, 'imageManifest.json');
+    const variantsPath = path.join(dir, 'imageVariants.json');
+    const heroVariantPath = path.join(dir, 'heroVariant.json');
+    const cachePath = path.join(dir, 'cache', 'optimize-images-cache.json');
+    fs.mkdirSync(publicImagesDir, { recursive: true });
+
+    const heroFile = 'facade_966_964_962_leek_road.png';
+    const epcFile = 'epc_962_leek_road.png';
+    await sharp({
+      create: { width: 1280, height: 712, channels: 3, background: { r: 255, g: 255, b: 255 } },
+    })
+      .png()
+      .toFile(path.join(publicImagesDir, heroFile));
+    await sharp({
+      create: { width: 1280, height: 712, channels: 3, background: { r: 245, g: 245, b: 245 } },
+    })
+      .png()
+      .toFile(path.join(publicImagesDir, epcFile));
+
+    const originalEpcBytes = fs.readFileSync(path.join(publicImagesDir, epcFile));
+    fs.writeFileSync(manifestPath, JSON.stringify([{ file: heroFile }, { file: epcFile }]));
+
+    const res = await optimizeImages({
+      publicImagesDir,
+      optimizedDir,
+      manifestPath,
+      variantsPath,
+      heroVariantPath,
+      cachePath,
+      heroFile,
+      concurrency: 2,
+      silent: true,
+    });
+
+    expect(res.variants[heroFile].width).toBe(PORTAL_CHROME_CROPS[heroFile].width);
+    expect(res.variants[heroFile].height).toBe(PORTAL_CHROME_CROPS[heroFile].height);
+    expect(res.variants[epcFile].width).toBe(PORTAL_CHROME_CROPS[epcFile].width);
+    expect(res.variants[epcFile].height).toBe(PORTAL_CHROME_CROPS[epcFile].height);
+    // Source file bytes remain 100% untouched
+    expect(fs.readFileSync(path.join(publicImagesDir, epcFile)).equals(originalEpcBytes)).toBe(
+      true
+    );
+  });
 });
 
 describe('scripts/research/* — bounded concurrency and deterministic ordering', () => {
