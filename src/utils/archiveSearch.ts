@@ -1,13 +1,19 @@
 import { CHECKLIST } from '../data/checklistData';
 import { GALLERY_ITEMS } from '../data/galleryData';
 import { ENRICHED_LOCAL_STORIES, type EnrichedLocalStory } from '../data/localStories';
-import { MAP_LANDMARKS } from '../data/mapData';
+import { MAP_LANDMARKS, type MapLandmark } from '../data/mapData';
 import { AUDIT_CORRECTIONS, KEY_FACTS, OVERVIEW_CONTEXT_ITEMS, VIDEOS } from '../data/overviewData';
 import { TERRACE_SALES } from '../data/pricesData';
 import { RESIDENTS } from '../data/residentsData';
 import { TERRACE_BAYS } from '../data/terraceLedger';
 import { TIMELINE } from '../data/timelineData';
-import type { GalleryItem, ResidentRecord, TerraceSale, TimelineEvent } from '../data/types';
+import type {
+  ChecklistItem,
+  GalleryItem,
+  ResidentRecord,
+  TerraceSale,
+  TimelineEvent,
+} from '../data/types';
 import type { TabId } from './hashState';
 import {
   getChecklistRecordId,
@@ -74,6 +80,20 @@ export function matchesSaleQuery(row: TerraceSale, normalizedQuery: string): boo
 export function matchesGalleryQuery(item: GalleryItem, normalizedQuery: string): boolean {
   if (!normalizedQuery) return true;
   return `${item.caption} ${item.alt} ${item.category} ${item.source} ${item.date} ${item.creator ?? ''} ${item.archiveRef ?? ''} ${item.file}`
+    .toLowerCase()
+    .includes(normalizedQuery);
+}
+
+export function matchesLandmarkQuery(landmark: MapLandmark, normalizedQuery: string): boolean {
+  if (!normalizedQuery) return true;
+  return `${landmark.title} ${landmark.shortTitle} ${landmark.category} ${landmark.gridRef} ${landmark.era} ${landmark.summary}`
+    .toLowerCase()
+    .includes(normalizedQuery);
+}
+
+export function matchesChecklistQuery(item: ChecklistItem, normalizedQuery: string): boolean {
+  if (!normalizedQuery) return true;
+  return `${item.priority} ${item.title} ${item.reference} ${item.detail}`
     .toLowerCase()
     .includes(normalizedQuery);
 }
@@ -232,9 +252,7 @@ export function searchArchive(rawQuery: string): ArchiveSearchGroup[] {
   }
 
   const mapHits: ArchiveSearchHit[] = MAP_LANDMARKS.filter((landmark) =>
-    `${landmark.title} ${landmark.shortTitle} ${landmark.category} ${landmark.gridRef} ${landmark.era} ${landmark.summary}`
-      .toLowerCase()
-      .includes(q)
+    matchesLandmarkQuery(landmark, q)
   ).map((landmark) => ({
     id: landmark.id,
     section: 'Historic Map',
@@ -247,7 +265,7 @@ export function searchArchive(rawQuery: string): ArchiveSearchGroup[] {
   }
 
   const checklistHits: ArchiveSearchHit[] = CHECKLIST.filter((item) =>
-    `${item.priority} ${item.title} ${item.reference} ${item.detail}`.toLowerCase().includes(q)
+    matchesChecklistQuery(item, q)
   ).map((item) => ({
     id: getChecklistRecordId(item.id),
     section: 'Checklist',

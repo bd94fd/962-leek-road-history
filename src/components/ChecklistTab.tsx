@@ -3,9 +3,11 @@ import { useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { CHECKLIST } from '../data/checklistData';
 import { SOURCES } from '../data/sources';
 import { useRecordFocusHandoff } from '../hooks/useRecordFocusHandoff';
+import { matchesChecklistQuery, normalizeQuery } from '../utils/archiveSearch';
 import { getChecklistRecordId } from '../utils/recordIds';
 import { CitationList, PrintModeContext } from './CitationList';
 import { EmptyFilterState } from './EmptyFilterState';
+import { SearchInput } from './SearchInput';
 
 const STORAGE_KEY = 'leek962-checklist';
 
@@ -14,6 +16,8 @@ type StatusFilter = 'all' | 'remaining' | 'completed';
 interface ChecklistTabProps {
   focusedItemId?: string | null;
   focusRequestNonce?: number;
+  initialQuery?: string | null;
+  onQueryChange?: (query: string) => void;
   onClearFocus?: () => void;
   onReturnToSearch?: () => void;
 }
@@ -21,6 +25,8 @@ interface ChecklistTabProps {
 export default function ChecklistTab({
   focusedItemId,
   focusRequestNonce = 0,
+  initialQuery,
+  onQueryChange,
   onClearFocus,
   onReturnToSearch,
 }: ChecklistTabProps) {
@@ -39,7 +45,29 @@ export default function ChecklistTab({
   });
 
   const [statusFilter, setStatusFilter] = useState<StatusFilter>('all');
+  const [keyword, setKeyword] = useState(initialQuery ?? '');
   const listRef = useRef<HTMLDivElement | null>(null);
+  const searchInputRef = useRef<HTMLInputElement | null>(null);
+  const lastQueryFocusNonceRef = useRef(0);
+
+  useEffect(() => {
+    if (initialQuery !== undefined) {
+      setKeyword(initialQuery ?? '');
+      if (
+        initialQuery != null &&
+        focusRequestNonce > 0 &&
+        lastQueryFocusNonceRef.current !== focusRequestNonce
+      ) {
+        lastQueryFocusNonceRef.current = focusRequestNonce;
+        searchInputRef.current?.focus();
+      }
+    }
+  }, [initialQuery, focusRequestNonce]);
+
+  const handleKeywordChange = (next: string) => {
+    setKeyword(next);
+    onQueryChange?.(next);
+  };
 
   const focusedTask = useMemo(
     () =>
@@ -72,13 +100,14 @@ export default function ChecklistTab({
   const remainingCount = CHECKLIST.length - completedCount;
 
   const filteredItems = useMemo(() => {
+    const q = normalizeQuery(keyword);
     return CHECKLIST.filter((item) => {
       const checked = item.repositoryStatus === 'verified' || doneIds.includes(item.id);
-      if (statusFilter === 'completed') return checked;
-      if (statusFilter === 'remaining') return !checked;
-      return true;
+      if (statusFilter === 'completed' && !checked) return false;
+      if (statusFilter === 'remaining' && checked) return false;
+      return matchesChecklistQuery(item, q);
     });
-  }, [doneIds, statusFilter]);
+  }, [doneIds, statusFilter, keyword]);
 
   const isFocusedVisible = useMemo(
     () =>
@@ -93,6 +122,10 @@ export default function ChecklistTab({
   useEffect(() => {
     if (!focusedItemId || !focusedTask || isFocusedVisible) return;
     setStatusFilter('all');
+    setKeyword((prev) => {
+      const q = normalizeQuery(prev);
+      return q && !matchesChecklistQuery(focusedTask, q) ? '' : prev;
+    });
   }, [focusedItemId, focusedTask, isFocusedVisible]);
 
   useRecordFocusHandoff({
@@ -122,8 +155,22 @@ export default function ChecklistTab({
         </span>
       </div>
 
-      {/* Status Filter Pills */}
-      <div className="print-hidden flex flex-wrap items-center justify-between gap-3 pt-1 pb-2 border-b border-[#DFD8CC]">
+      {/* Status Filter Pills & Keyword Filter */}
+      <div className="print-hidden space-y-3 pt-1 pb-2 border-b border-[#DFD8CC]">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <SearchInput
+            id="checklist-search"
+            inputRef={searchInputRef}
+            label="Filter archive checklist by keyword or reference"
+            value={keyword}
+            onChange={handleKeywordChange}
+            placeholder="Filter checklist by keyword or reference…"
+            clearLabel="Clear checklist filter"
+          />
+          <span className="text-xs font-mono-ref text-[#57524C]" aria-live="polite" role="status">
+            Showing {filteredItems.length} of {CHECKLIST.length} archive tasks
+          </span>
+        </div>
         {/* biome-ignore lint/a11y/useSemanticElements: flex button toggle group uses ARIA group instead of fieldset */}
         <div
           className="flex flex-wrap gap-1.5"
@@ -155,9 +202,6 @@ export default function ChecklistTab({
             );
           })}
         </div>
-        <p className="text-xs font-mono-ref text-[#57524C]" aria-live="polite" role="status">
-          Showing {filteredItems.length} of {CHECKLIST.length} archive tasks
-        </p>
       </div>
 
       {focusedTask && (
@@ -194,12 +238,17 @@ export default function ChecklistTab({
       {filteredItems.length === 0 ? (
         <EmptyFilterState
           message={
-            statusFilter === 'completed'
-              ? 'No checklist steps have been marked completed yet.'
-              : 'All archive checklist steps are marked completed.'
+            keyword.trim()
+              ? `No archive checklist tasks match “${keyword.trim()}”.`
+              : statusFilter === 'completed'
+                ? 'No checklist steps have been marked completed yet.'
+                : 'All archive checklist steps are marked completed.'
           }
           resetLabel="Show all tasks"
-          onReset={() => setStatusFilter('all')}
+          onReset={() => {
+            setStatusFilter('all');
+            handleKeywordChange('');
+          }}
         />
       ) : (
         <div ref={listRef} className="space-y-3">
@@ -249,7 +298,7 @@ export default function ChecklistTab({
                         {item.title}
                       </span>
                     </div>
-                    <p className="text-xs font-mono-ref text-[#9E3B2E]">{item.reference}</p>
+                    <p className="text-copy-meta font-mono-ref text-[#9E3B2E]">{item.reference}</p>
                     <p className="prose-measure text-[#57524C]">{item.detail}</p>
                   </div>
                 </button>

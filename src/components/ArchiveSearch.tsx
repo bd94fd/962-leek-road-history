@@ -45,7 +45,8 @@ export function ArchiveSearch({
   const [activeIndex, setActiveIndex] = useState(-1);
   const [searchFn, setSearchFn] = useState<SearchArchiveFn | null>(null);
   const [isLoadingSearch, setIsLoadingSearch] = useState(false);
-  const loadPromiseRef = useRef<Promise<SearchArchiveFn> | null>(null);
+  const [searchError, setSearchError] = useState(false);
+  const loadPromiseRef = useRef<Promise<SearchArchiveFn | null> | null>(null);
   const containerRef = useRef<HTMLDivElement | null>(null);
   const inputRef = useRef<HTMLInputElement | null>(null);
   const optionRefs = useRef<Array<HTMLDivElement | null>>([]);
@@ -54,16 +55,19 @@ export function ArchiveSearch({
     if (searchFn) return;
     if (!loadPromiseRef.current) {
       setIsLoadingSearch(true);
+      setSearchError(false);
       loadPromiseRef.current = import('../utils/archiveSearch')
         .then((mod) => {
           setSearchFn(() => mod.searchArchive);
           setIsLoadingSearch(false);
+          setSearchError(false);
           return mod.searchArchive;
         })
-        .catch((err) => {
+        .catch(() => {
           loadPromiseRef.current = null;
           setIsLoadingSearch(false);
-          throw err;
+          setSearchError(true);
+          return null;
         });
     }
   }, [searchFn]);
@@ -114,7 +118,7 @@ export function ArchiveSearch({
   }, [flatOptions]);
 
   const hasQuery = query.trim().length > 0;
-  const waitingForSearch = hasQuery && !searchFn;
+  const waitingForSearch = hasQuery && !searchFn && !searchError;
   const showResults = open && hasQuery;
 
   // Reset active option when query or result set changes
@@ -299,13 +303,15 @@ export function ArchiveSearch({
       </div>
 
       <div className="sr-only" aria-live="polite" role="status">
-        {waitingForSearch || isLoadingSearch
-          ? 'Loading archive search index…'
-          : hasQuery
-            ? `${totalHits} ${totalHits === 1 ? 'result' : 'results'} across ${groups.length} ${
-                groups.length === 1 ? 'section' : 'sections'
-              } for ${query.trim()}`
-            : ''}
+        {searchError
+          ? 'Unable to load archive search index. Use Retry search to try again.'
+          : waitingForSearch || isLoadingSearch
+            ? 'Loading archive search index…'
+            : hasQuery
+              ? `${totalHits} ${totalHits === 1 ? 'result' : 'results'} across ${groups.length} ${
+                  groups.length === 1 ? 'section' : 'sections'
+                } for ${query.trim()}`
+              : ''}
       </div>
 
       {showResults && (
@@ -316,7 +322,23 @@ export function ArchiveSearch({
           aria-label="Archive search results"
           className="popover-reveal absolute left-0 sm:left-auto sm:right-0 mt-1.5 w-[min(26rem,calc(100vw-2rem))] sm:w-[26rem] max-h-[26rem] overflow-y-auto rounded-xl bg-white border border-[#8C8377] shadow-lg z-40 divide-y divide-[#DFD8CC]"
         >
-          {waitingForSearch ? (
+          {searchError ? (
+            <div className="p-4 space-y-2.5 text-sm text-[#1E1C1A]" role="alert">
+              <p className="font-semibold text-[#9E3B2E]">Unable to load archive search index</p>
+              <p className="text-xs text-[#57524C]">
+                A network error interrupted downloading the search index. Check your connection and
+                try again.
+              </p>
+              <button
+                type="button"
+                onMouseDown={(e) => e.preventDefault()}
+                onClick={() => ensureSearchLoaded()}
+                className="inline-flex items-center px-3 py-1.5 min-h-[36px] rounded-lg text-xs font-semibold bg-[#9E3B2E] text-white hover:bg-[#822F24] transition-colors cursor-pointer"
+              >
+                Retry search
+              </button>
+            </div>
+          ) : waitingForSearch ? (
             <div className="p-4 text-sm text-[#57524C]" role="status" aria-live="polite">
               Loading archive search index…
             </div>

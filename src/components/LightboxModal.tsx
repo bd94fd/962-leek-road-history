@@ -1,4 +1,13 @@
-import { ChevronLeft, ChevronRight, ExternalLink, X, ZoomIn, ZoomOut } from 'lucide-react';
+import {
+  AlertTriangle,
+  ChevronLeft,
+  ChevronRight,
+  ExternalLink,
+  RotateCcw,
+  X,
+  ZoomIn,
+  ZoomOut,
+} from 'lucide-react';
 import {
   memo,
   type KeyboardEvent as ReactKeyboardEvent,
@@ -55,6 +64,8 @@ export const LightboxModal = memo(function LightboxModal({
   const previouslyFocusedRef = useRef<HTMLElement | null>(null);
   const [zoomed, setZoomed] = useState(false);
   const [loadedFile, setLoadedFile] = useState<string | null>(null);
+  const [failedFile, setFailedFile] = useState<string | null>(null);
+  const [retryCount, setRetryCount] = useState(0);
   const touchStartXRef = useRef<number | null>(null);
 
   const isOpen = Boolean(item);
@@ -304,7 +315,7 @@ export const LightboxModal = memo(function LightboxModal({
     };
   }, [item, items, currentIndex, loadedFile]);
 
-  // Reset scroll position when zoom state or active image changes
+  // Reset scroll position and image error state when zoom state or active image changes
   useEffect(() => {
     const stage = stageRef.current;
     if (stage && (zoomed || item?.file !== undefined)) {
@@ -313,7 +324,16 @@ export const LightboxModal = memo(function LightboxModal({
     }
   }, [zoomed, item?.file]);
 
+  useEffect(() => {
+    if (item?.file) {
+      setFailedFile(null);
+      setRetryCount(0);
+    }
+  }, [item?.file]);
+
   if (!item) return null;
+
+  const isImageFailed = failedFile === item.file;
 
   return (
     // biome-ignore lint/a11y/useKeyWithClickEvents: native <dialog> handles Escape via onCancel and document keydown; onClick closes on backdrop click
@@ -430,21 +450,55 @@ export const LightboxModal = memo(function LightboxModal({
             className="flex-1 min-h-0 w-full overflow-auto flex p-2 sm:p-4 focus-visible:outline-2 focus-visible:outline-[#F7F4EE] focus-visible:outline-offset-[-2px]"
           >
             <div className="m-auto shrink-0">
-              <ResponsivePicture
-                file={item.file}
-                alt={item.alt}
-                variant={item.variant}
-                mode={zoomed ? 'full' : 'display'}
-                sizes={LIGHTBOX_SIZES}
-                decoding="async"
-                fetchPriority="high"
-                onLoad={() => setLoadedFile(item.file)}
-                className={
-                  zoomed
-                    ? 'w-auto max-w-none h-auto object-contain block'
-                    : 'max-h-[60vh] w-auto object-contain block'
-                }
-              />
+              {isImageFailed ? (
+                <div
+                  role="alert"
+                  className="max-w-md mx-auto rounded-xl bg-[#2A2724] border border-white/20 p-6 text-center space-y-3 text-[#F7F4EE]"
+                >
+                  <AlertTriangle className="w-8 h-8 text-[#E07A5F] mx-auto" aria-hidden="true" />
+                  <p className="text-base font-semibold text-white">
+                    Unable to load archival plate
+                  </p>
+                  <p className="text-sm text-[#DFD8CC]">
+                    The image file <span className="font-mono-ref">{item.file}</span> could not be
+                    loaded. Check your connection and retry.
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setFailedFile(null);
+                      setRetryCount((c) => c + 1);
+                    }}
+                    className="inline-flex items-center gap-1.5 px-4 py-2 min-h-[40px] rounded-lg text-sm font-semibold bg-[#9E3B2E] text-white hover:bg-[#822F24] transition-colors cursor-pointer"
+                  >
+                    <RotateCcw className="w-4 h-4" aria-hidden="true" />
+                    <span>Retry image</span>
+                  </button>
+                </div>
+              ) : (
+                <ResponsivePicture
+                  key={`${item.file}-${retryCount}`}
+                  file={item.file}
+                  alt={item.alt}
+                  variant={item.variant}
+                  mode={zoomed ? 'full' : 'display'}
+                  sizes={LIGHTBOX_SIZES}
+                  decoding="async"
+                  fetchPriority="high"
+                  onLoad={() => {
+                    setFailedFile(null);
+                    setLoadedFile(item.file);
+                  }}
+                  onError={() => {
+                    setFailedFile(item.file);
+                  }}
+                  className={
+                    zoomed
+                      ? 'w-auto max-w-none h-auto object-contain block'
+                      : 'max-h-[60vh] w-auto object-contain block'
+                  }
+                />
+              )}
             </div>
           </div>
 

@@ -93,7 +93,7 @@ export const BASE_LAYERS: readonly MapBaseLayer[] = [
   {
     id: 'osm',
     label: 'OpenStreetMap Standard',
-    shortLabel: 'OSM Street',
+    shortLabel: 'Street Map',
     url: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
     attribution:
       '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap<span class="sr-only"> (opens in new tab)</span></a> contributors',
@@ -1006,7 +1006,7 @@ export const GUIDED_TOUR_STOPS: readonly GuidedTourStop[] = [
     showTerraceOutline: false,
     narrative:
       'Before Trent Terrace existed, the 1840 Leek Road Turnpike Act (3 & 4 Vict. c. 116) straightened the Hanley–Bucknall highway across open Trent Valley meadows. The 1845–46 Tithe Apportionment records "Sandy Finney" and "Big Finney" plots along the River Trent—later developed into Finney Gardens and Bucknall Park.',
-    layerNote: 'NLS OS One-Inch (85% opacity) over OSM Street · No WMS',
+    layerNote: 'OS One-Inch (85% opacity) over Street Map',
     imageFiles: [
       'tithe_1840s_finney_plots.png',
       'commons_1836_osd_346_stoke.jpg',
@@ -1029,7 +1029,7 @@ export const GUIDED_TOUR_STOPS: readonly GuidedTourStop[] = [
     showTerraceOutline: false,
     narrative:
       'The North Staffordshire Railway’s Biddulph Valley mineral branch opened in 1859–60 directly behind the future terrace site, serving Hanley & Bucknall Colliery (Fellbrook). Primary records from 1869–1892—including TNA BT 31 company files, The Mining Journal (1885), and Stoke-on-Trent City Archives SD4842/42/72 (1892 Alcock lease opinion)—document the coal seams and colliery workings shown in the active BGS overlays.',
-    layerNote: 'NLS OS 6-inch (75% opacity) + BGS Coal Seams & Artificial Ground WMS',
+    layerNote: 'OS 6-inch (75% opacity) + Coal Seams & Made Ground layers',
     imageFiles: [
       'potteries_1880_os_hanley_bucknall_colliery.png',
       'commons_1883_1894_os_six_inch_staffs_012_sw.jpg',
@@ -1058,7 +1058,7 @@ export const GUIDED_TOUR_STOPS: readonly GuidedTourStop[] = [
     showTerraceOutline: true,
     narrative:
       'Between c.1900 and 1910, 41 Edwardian red-brick bays (21 southern + 20 northern, separated by a central passage) were erected along the east side of Abbey Road as Trent Terrace, with 962 Leek Road at bay 13 from the River Trent bridge. Primary press attestations capture W. Callear at No. 16 (19 July 1913) and Sam Brereton at No. 41 (7 November 1914).',
-    layerNote: 'Zoom 17 · NLS OS 6-inch (80% opacity) + Trent Terrace Footprint',
+    layerNote: 'Close-up · OS 6-inch (80% opacity) + Trent Terrace Footprint',
     imageFiles: [
       'facade_966_964_962_leek_road.png',
       'ia_1913_john_bull_16_trent_terrace.png',
@@ -1088,7 +1088,7 @@ export const GUIDED_TOUR_STOPS: readonly GuidedTourStop[] = [
     showTerraceOutline: true,
     narrative:
       'In July 1917, Bucknall Saw Mills just north-east of the terrace was leased (Staffs RO D4452/2/3/1/1 & /1/3) and operated by the Ministry of Munitions as a WWI National Poison Gas Cylinder Depot (459 escape incidents in HMSO Vol. 11). Interwar municipal repairs at Trent Terrace were tendered in Dec 1930–Jan 1931, and on 23 August 1942 a German bomb cratered the field behind Heath House Lane.',
-    layerNote: 'NLS OS 6-inch (70% opacity) + Trent Terrace Footprint',
+    layerNote: 'OS 6-inch (70% opacity) + Trent Terrace Footprint',
     imageFiles: [
       'potteries_1940_os_abbey_hulton.png',
       'ia_1930_builder_trent_terrace_repairs.png',
@@ -1117,7 +1117,7 @@ export const GUIDED_TOUR_STOPS: readonly GuidedTourStop[] = [
     showTerraceOutline: true,
     narrative:
       'In the early 1950s, Stoke-on-Trent consolidated Trent Terrace and Abbey Road into Leek Road (938–1018). Passenger trains ended at Bucknall & Northwood Station in 1956 (closing fully in 1962), Bert Bentley photographed the terrace front and rear in October 1964, and Staffs RO conveyances D4452/2/3/1/10–16 (1963–1967) explicitly record "Leek Road (formerly Abbey Road)".',
-    layerNote: 'NLS OS 6-inch (40% opacity) over Esri Aerial + Terrace Footprint',
+    layerNote: 'OS 6-inch (40% opacity) over Aerial Satellite + Terrace Footprint',
     imageFiles: [
       'commons_1962_bucknall_northwood_station.jpg',
       'pasttrack_1964_trent_terrace_front.png',
@@ -1149,7 +1149,7 @@ export const GUIDED_TOUR_STOPS: readonly GuidedTourStop[] = [
     showTerraceOutline: true,
     narrative:
       'Today, the former Biddulph Valley line behind 962 Leek Road forms a wooded greenway beside Bucknall Park, while the 41-bay Edwardian terrace remains intact across ST1 6AT. Official 2026 Mining Remediation Authority plates, BGS Coal Measures layers, and Environment Agency Flood Area 033FWF3TRENT03 document the enduring subsurface and river-valley legacy.',
-    layerNote: 'Esri Aerial (0% historic overlay) + Trent Terrace Footprint',
+    layerNote: 'Aerial Satellite (0% historic overlay) + Trent Terrace Footprint',
     imageFiles: [
       'coal_mine_entries_2026.png',
       'coal_shallow_workings_2026.png',

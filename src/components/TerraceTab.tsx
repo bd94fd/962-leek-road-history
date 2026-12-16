@@ -9,12 +9,17 @@ import {
   useState,
 } from 'react';
 import { HOUSE_GALLERY_FILES, resolveEvidenceItems, TERRACE_EVIDENCE } from '../data/evidenceLinks';
-import { TERRACE_SALES } from '../data/pricesData';
+import { TERRACE_EPC_ONLY, TERRACE_SALES } from '../data/pricesData';
 import { SOURCES } from '../data/sources';
 import { NORTH_BLOCK, SOUTH_BLOCK, TARGET_BAY, TERRACE_BAYS } from '../data/terraceLedger';
-import type { GalleryItem, TerraceSale } from '../data/types';
+import type { GalleryItem, TerraceEpcOnlyRecord, TerraceSale } from '../data/types';
+import type { TabId } from '../utils/hashState';
 import { prefersReducedMotion } from '../utils/motion';
-import { getTerraceBayRecordId, TERRACE_PASSAGE_RECORD_ID } from '../utils/recordIds';
+import {
+  getPriceRecordId,
+  getTerraceBayRecordId,
+  TERRACE_PASSAGE_RECORD_ID,
+} from '../utils/recordIds';
 import { CitationList, PrintModeContext } from './CitationList';
 import { EvidencePills } from './EvidencePills';
 import { ResponsivePicture } from './ResponsivePicture';
@@ -27,6 +32,7 @@ interface TerraceTabProps {
   focusRequestNonce?: number;
   onClearFocus?: () => void;
   onReturnToSearch?: () => void;
+  onNavigateTab?: (target: { tab: TabId; item?: string | null; q?: string | null }) => void;
 }
 
 function normalizeBayHouseNo(displayLabel: string): string {
@@ -41,6 +47,7 @@ export default function TerraceTab({
   focusRequestNonce = 0,
   onClearFocus,
   onReturnToSearch,
+  onNavigateTab,
 }: TerraceTabProps) {
   const isPrinting = useContext(PrintModeContext);
   const [internalSelectedHouse, setInternalSelectedHouse] = useState<string>('962');
@@ -69,6 +76,14 @@ export default function TerraceTab({
     return map;
   }, []);
 
+  const epcOnlyByHouse = useMemo(() => {
+    const map = new Map<string, TerraceEpcOnlyRecord>();
+    for (const row of TERRACE_EPC_ONLY) {
+      map.set(row.houseNo, row);
+    }
+    return map;
+  }, []);
+
   const southBays = useMemo(() => TERRACE_BAYS.filter((bay) => bay.block === 'south'), []);
   const northBays = useMemo(() => TERRACE_BAYS.filter((bay) => bay.block === 'north'), []);
 
@@ -79,6 +94,7 @@ export default function TerraceTab({
 
   const normalizedSelected = normalizeBayHouseNo(selectedBay.displayLabel);
   const selectedSale = salesByHouse.get(normalizedSelected);
+  const selectedEpcOnly = epcOnlyByHouse.get(normalizedSelected);
   const selectedHouseImages = useMemo(
     () => resolveEvidenceItems(HOUSE_GALLERY_FILES[normalizedSelected] ?? []),
     [normalizedSelected]
@@ -162,6 +178,7 @@ export default function TerraceTab({
   const renderBayButton = (bay: (typeof TERRACE_BAYS)[number]) => {
     const normalized = normalizeBayHouseNo(bay.displayLabel);
     const hasComparable = salesByHouse.has(normalized);
+    const hasEpcOnly = !hasComparable && epcOnlyByHouse.has(normalized);
     const isTarget = Boolean(bay.isTarget);
     const isSelected = selectedBay.displayLabel === bay.displayLabel;
     const bayIndex = bay.bayIndexFromRiver - 1;
@@ -169,7 +186,9 @@ export default function TerraceTab({
       ? 'Target property'
       : hasComparable
         ? 'Comparable with sales data'
-        : 'Standard terrace bay';
+        : hasEpcOnly
+          ? 'EPC-only bay (no HMLR sale since 1995)'
+          : 'Standard terrace bay';
 
     const postalText = bay.postalAddresses.join('/');
     const postalSuffix = postalText !== bay.displayLabel ? ` (No. ${postalText})` : '';
@@ -194,7 +213,9 @@ export default function TerraceTab({
             ? 'bg-[#9E3B2E] text-white font-bold border-2 border-[#9E3B2E] shadow-xs'
             : hasComparable
               ? 'bg-[#2B3A4A]/12 text-[#2B3A4A] font-semibold border border-dashed border-[#2B3A4A]'
-              : 'bg-[#F7F4EE] text-[#1E1C1A] border border-[#8C8377] hover:bg-[#EFEAE0]'
+              : hasEpcOnly
+                ? 'bg-[#6F4E37]/10 text-[#6F4E37] font-semibold border border-dotted border-[#6F4E37]'
+                : 'bg-[#F7F4EE] text-[#1E1C1A] border border-[#8C8377] hover:bg-[#EFEAE0]'
         } ${isSelected ? 'ring-2 ring-[#9E3B2E] ring-offset-2' : ''}`}
       >
         <span>{bay.displayLabel}</span>
@@ -202,7 +223,7 @@ export default function TerraceTab({
           {`${postalSuffix} Leek Road, ${roleLabel}, Bay ${bay.bayIndexFromRiver} of 41`}
         </span>
         <span aria-hidden="true" className="text-xs leading-none">
-          {isTarget ? '★' : hasComparable ? '◆' : '·'}
+          {isTarget ? '★' : hasComparable ? '◆' : hasEpcOnly ? '◇' : '·'}
         </span>
       </button>
     );
@@ -225,7 +246,7 @@ export default function TerraceTab({
           north of 940 and {TARGET_BAY.positionFromPassage}th bay south of the central passage).
         </p>
 
-        {/* Non-colour 3-item legend */}
+        {/* Non-colour 4-item legend */}
         <section
           className="flex flex-wrap items-center gap-4 pt-1 text-xs text-[#1E1C1A]"
           aria-label="Terrace bay legend"
@@ -247,6 +268,15 @@ export default function TerraceTab({
               ◆
             </span>
             <span>Comparable with sales / EPC data ({TERRACE_SALES.length - 1} bays)</span>
+          </span>
+          <span className="inline-flex items-center gap-2">
+            <span
+              aria-hidden="true"
+              className="inline-flex items-center justify-center w-6 h-6 rounded bg-[#6F4E37]/10 text-[#6F4E37] font-semibold border border-dotted border-[#6F4E37]"
+            >
+              ◇
+            </span>
+            <span>EPC-only bay ({TERRACE_EPC_ONLY.length} bays)</span>
           </span>
           <span className="inline-flex items-center gap-2">
             <span
@@ -304,9 +334,9 @@ export default function TerraceTab({
         {/* Interactive Linear Terrace Strip with Explicit Central Passage Divider */}
         <div className="space-y-4 pt-1">
           <div>
-            <p className="text-xs font-mono-ref uppercase text-[#57524C] mb-1.5">
+            <span className="block text-xs font-mono-ref uppercase text-[#57524C] mb-1.5">
               Southern Block · River Trent Bridge End → Central Passage ({SOUTH_BLOCK.length} bays)
-            </p>
+            </span>
             {/* biome-ignore lint/a11y/useSemanticElements: scrollable bay strip exposes ARIA region landmark */}
             <div
               role="region"
@@ -345,9 +375,9 @@ export default function TerraceTab({
           </div>
 
           <div>
-            <p className="text-xs font-mono-ref uppercase text-[#57524C] mb-1.5">
+            <span className="block text-xs font-mono-ref uppercase text-[#57524C] mb-1.5">
               Northern Block · Central Passage → Heath House Lane ({NORTH_BLOCK.length} houses)
-            </p>
+            </span>
             {/* biome-ignore lint/a11y/useSemanticElements: scrollable bay strip exposes ARIA region landmark */}
             <div
               role="region"
@@ -396,16 +426,16 @@ export default function TerraceTab({
                 <dl className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
                   <div className="bg-white rounded-lg p-3 border border-[#DFD8CC]">
                     <dt className="text-xs uppercase tracking-wider text-[#57524C]">Floor Area</dt>
-                    <dd className="text-sm font-semibold font-mono-ref text-[#1E1C1A] mt-0.5">
+                    <dd className="text-copy-value font-semibold font-mono-ref text-[#1E1C1A] mt-0.5">
                       {selectedSale.area}
                     </dd>
                   </div>
                   <div className="bg-white rounded-lg p-3 border border-[#DFD8CC]">
                     <dt className="text-xs uppercase tracking-wider text-[#57524C]">EPC Band</dt>
-                    <dd className="text-sm font-semibold font-mono-ref text-[#1E1C1A] mt-0.5 flex flex-wrap items-center gap-1.5">
+                    <dd className="text-copy-value font-semibold font-mono-ref text-[#1E1C1A] mt-0.5 flex flex-wrap items-center gap-1.5">
                       <span>{selectedSale.epc}</span>
                       {selectedSale.epcStatus === 'expired' && (
-                        <span className="text-[11px] font-semibold px-1.5 py-0.5 rounded bg-[#9E3B2E]/12 text-[#9E3B2E] border border-[#9E3B2E]/35">
+                        <span className="text-xs font-semibold px-1.5 py-0.5 rounded bg-[#9E3B2E]/12 text-[#9E3B2E] border border-[#9E3B2E]/35">
                           Expired
                           {selectedSale.epcValidUntil ? ` (${selectedSale.epcValidUntil})` : ''}
                         </span>
@@ -416,7 +446,7 @@ export default function TerraceTab({
                     <dt className="text-xs uppercase tracking-wider text-[#57524C]">
                       Earliest Sale
                     </dt>
-                    <dd className="text-sm font-semibold font-mono-ref text-[#1E1C1A] mt-0.5">
+                    <dd className="text-copy-value font-semibold font-mono-ref text-[#1E1C1A] mt-0.5">
                       {selectedSale.earliest}
                     </dd>
                   </div>
@@ -424,7 +454,7 @@ export default function TerraceTab({
                     <dt className="text-xs uppercase tracking-wider text-[#57524C]">
                       Most Recent Sale
                     </dt>
-                    <dd className="text-sm font-semibold font-mono-ref text-[#9E3B2E] mt-0.5">
+                    <dd className="text-copy-value font-semibold font-mono-ref text-[#9E3B2E] mt-0.5">
                       {selectedSale.latest}
                     </dd>
                   </div>
@@ -437,6 +467,52 @@ export default function TerraceTab({
                   <CitationList sourceIds={selectedSale.sourceIds} sources={SOURCES} compact />
                 </div>
               </div>
+            ) : selectedEpcOnly ? (
+              <div className="space-y-3">
+                <dl className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                  <div className="bg-white rounded-lg p-3 border border-[#DFD8CC]">
+                    <dt className="text-xs uppercase tracking-wider text-[#57524C]">Floor Area</dt>
+                    <dd className="text-copy-value font-semibold font-mono-ref text-[#1E1C1A] mt-0.5">
+                      {selectedEpcOnly.area}
+                    </dd>
+                  </div>
+                  <div className="bg-white rounded-lg p-3 border border-[#DFD8CC]">
+                    <dt className="text-xs uppercase tracking-wider text-[#57524C]">EPC Band</dt>
+                    <dd className="text-copy-value font-semibold font-mono-ref text-[#1E1C1A] mt-0.5 flex flex-wrap items-center gap-1.5">
+                      <span>{selectedEpcOnly.epc}</span>
+                      {selectedEpcOnly.epcStatus === 'expired' && (
+                        <span className="text-xs font-semibold px-1.5 py-0.5 rounded bg-[#9E3B2E]/12 text-[#9E3B2E] border border-[#9E3B2E]/35">
+                          Expired
+                          {selectedEpcOnly.epcValidUntil
+                            ? ` (${selectedEpcOnly.epcValidUntil})`
+                            : ''}
+                        </span>
+                      )}
+                    </dd>
+                  </div>
+                  <div className="bg-white rounded-lg p-3 border border-[#DFD8CC]">
+                    <dt className="text-xs uppercase tracking-wider text-[#57524C]">HMLR Sales</dt>
+                    <dd className="text-copy-value font-semibold font-mono-ref text-[#57524C] mt-0.5">
+                      None since 1995
+                    </dd>
+                  </div>
+                  <div className="bg-white rounded-lg p-3 border border-[#DFD8CC]">
+                    <dt className="text-xs uppercase tracking-wider text-[#57524C]">
+                      EPC Reference
+                    </dt>
+                    <dd className="text-copy-value font-semibold font-mono-ref text-[#6F4E37] mt-0.5">
+                      {selectedEpcOnly.epcRef}
+                    </dd>
+                  </div>
+                </dl>
+                <p className="prose-measure text-[#57524C]">
+                  <strong>Archive notes:</strong> {selectedEpcOnly.notes}
+                </p>
+                <div className="flex items-center gap-1.5 flex-wrap">
+                  <span className="text-xs font-mono-ref text-[#57524C]">Sources:</span>
+                  <CitationList sourceIds={selectedEpcOnly.sourceIds} sources={SOURCES} compact />
+                </div>
+              </div>
             ) : (
               <p className="prose-measure text-[#57524C]">
                 No individual HM Land Registry comparable record is logged for{' '}
@@ -446,7 +522,7 @@ export default function TerraceTab({
               </p>
             )}
 
-            <p className="text-xs text-[#57524C] border-t border-[#DFD8CC] pt-2.5">
+            <p className="text-copy-secondary text-[#57524C] border-t border-[#DFD8CC] pt-2.5">
               <strong>Pre-1950s Trent Terrace number:</strong>{' '}
               {selectedBay.numberingBridge.status === 'unproven'
                 ? 'Unproven — awaiting TNA IR 58 / 1950s renumbering schedule.'
@@ -455,9 +531,9 @@ export default function TerraceTab({
 
             {selectedHouseImages.length > 0 && (
               <div className="space-y-2 pt-2 border-t border-[#DFD8CC]">
-                <p className="text-xs font-mono-ref uppercase tracking-wider text-[#2B3A4A]">
+                <h4 className="text-xs font-mono-ref uppercase tracking-wider text-[#2B3A4A]">
                   Linked Archival Plates for No. {normalizedSelected} ({selectedHouseImages.length})
-                </p>
+                </h4>
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
                   {selectedHouseImages.map((img) => (
                     <button
@@ -481,6 +557,48 @@ export default function TerraceTab({
                     </button>
                   ))}
                 </div>
+              </div>
+            )}
+
+            {onNavigateTab && (
+              <div className="print-hidden flex flex-wrap items-center gap-2 pt-3 border-t border-[#DFD8CC]">
+                <span className="text-xs font-mono-ref uppercase tracking-wider text-[#57524C] mr-1">
+                  Related views:
+                </span>
+                <button
+                  type="button"
+                  onClick={() =>
+                    onNavigateTab(
+                      selectedSale
+                        ? { tab: 'prices', item: getPriceRecordId(normalizedSelected) }
+                        : { tab: 'prices' }
+                    )
+                  }
+                  className="inline-flex items-center min-h-[32px] px-3 py-1 rounded-full text-xs font-semibold bg-white text-[#2B3A4A] border border-control-border hover:bg-[#EFEAE0] cursor-pointer transition-colors"
+                >
+                  View in Sold Prices
+                </button>
+                <button
+                  type="button"
+                  onClick={() => onNavigateTab({ tab: 'map', item: '962-leek-road' })}
+                  className="inline-flex items-center min-h-[32px] px-3 py-1 rounded-full text-xs font-semibold bg-white text-[#2B3A4A] border border-control-border hover:bg-[#EFEAE0] cursor-pointer transition-colors"
+                >
+                  View on Historic Map
+                </button>
+                <button
+                  type="button"
+                  onClick={() => onNavigateTab({ tab: 'residents' })}
+                  className="inline-flex items-center min-h-[32px] px-3 py-1 rounded-full text-xs font-semibold bg-white text-[#2B3A4A] border border-control-border hover:bg-[#EFEAE0] cursor-pointer transition-colors"
+                >
+                  Pre-1950s Residents
+                </button>
+                <button
+                  type="button"
+                  onClick={() => onNavigateTab({ tab: 'checklist' })}
+                  className="inline-flex items-center min-h-[32px] px-3 py-1 rounded-full text-xs font-semibold bg-white text-[#2B3A4A] border border-control-border hover:bg-[#EFEAE0] cursor-pointer transition-colors"
+                >
+                  Archive Checklist
+                </button>
               </div>
             )}
           </div>

@@ -112,6 +112,24 @@
   }
 }
 
+@layer components {
+  .text-copy-secondary {
+    font-size: 0.9375rem;
+    line-height: 1.55;
+  }
+
+  .text-copy-value {
+    font-size: 0.9375rem;
+    line-height: 1.5;
+  }
+
+  .text-copy-meta {
+    font-size: 0.9375rem;
+    line-height: 1.5;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
 .leaflet-container .leaflet-control-attribution {
   display: flex;
   flex-wrap: wrap;
@@ -323,12 +341,23 @@ dialog.lightbox-dialog[open]::backdrop {
     margin-bottom: 1.5rem;
   }
 
-  section,
+  section {
+    /* biome-ignore lint/complexity/noImportantStyles: print stylesheet must strip box shadows */
+    box-shadow: none !important;
+    break-inside: auto;
+  }
+
   article,
-  figure {
+  figure,
+  .print-avoid-break {
     /* biome-ignore lint/complexity/noImportantStyles: print stylesheet must strip box shadows */
     box-shadow: none !important;
     break-inside: avoid;
+  }
+
+  h2,
+  h3 {
+    break-after: avoid;
   }
 
   .gallery-card {

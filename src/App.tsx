@@ -17,7 +17,6 @@ import {
   X,
 } from 'lucide-react';
 import {
-  lazy,
   type KeyboardEvent as ReactKeyboardEvent,
   Suspense,
   useCallback,
@@ -63,7 +62,10 @@ import {
   getOverviewFactId,
   getOverviewVideoId,
 } from './utils/recordIds';
+import { createRetryableLazy } from './utils/retryableLazy';
 
+const loadLightboxModal = () => import('./components/LightboxModal');
+const loadStoryReaderModal = () => import('./components/StoryReaderModal');
 const loadTimelineTab = () => import('./components/TimelineTab');
 const loadTerraceTab = () => import('./components/TerraceTab');
 const loadResidentsTab = () => import('./components/ResidentsTab');
@@ -83,16 +85,16 @@ export const PRINT_TAB_LOADERS = [
   loadChecklistTab,
 ] as const;
 
-const LightboxModal = lazy(() => import('./components/LightboxModal'));
-const StoryReaderModal = lazy(() => import('./components/StoryReaderModal'));
-const TimelineTab = lazy(loadTimelineTab);
-const TerraceTab = lazy(loadTerraceTab);
-const ResidentsTab = lazy(loadResidentsTab);
-const PricesTab = lazy(loadPricesTab);
-const GalleryView = lazy(loadGalleryView);
-const HistoricMapTab = lazy(loadHistoricMapTab);
-const HistoricMapPrintSummary = lazy(loadHistoricMapPrintSummary);
-const ChecklistTab = lazy(loadChecklistTab);
+const lightboxLazy = createRetryableLazy(loadLightboxModal);
+const storyReaderLazy = createRetryableLazy(loadStoryReaderModal);
+const timelineLazy = createRetryableLazy(loadTimelineTab);
+const terraceLazy = createRetryableLazy(loadTerraceTab);
+const residentsLazy = createRetryableLazy(loadResidentsTab);
+const pricesLazy = createRetryableLazy(loadPricesTab);
+const galleryLazy = createRetryableLazy(loadGalleryView);
+const historicMapLazy = createRetryableLazy(loadHistoricMapTab);
+const historicMapPrintLazy = createRetryableLazy(loadHistoricMapPrintSummary);
+const checklistLazy = createRetryableLazy(loadChecklistTab);
 
 const PRIMARY_TABS: {
   id: PrimaryNavId;
@@ -179,7 +181,7 @@ function TabLoadingFallback() {
       data-testid="tab-loading-fallback"
       role="status"
       aria-live="polite"
-      className="bg-white rounded-xl border border-[#DFD8CC] p-6 space-y-4 animate-pulse motion-reduce:animate-none"
+      className="print-hidden bg-white rounded-xl border border-[#DFD8CC] p-6 space-y-4 animate-pulse motion-reduce:animate-none"
     >
       <div className="h-6 w-64 rounded bg-[#EFEAE0]" />
       <div className="h-4 w-full max-w-2xl rounded bg-[#EFEAE0]/80" />
@@ -234,6 +236,28 @@ export default function App() {
   } | null>(null);
   const [isPrinting, setIsPrinting] = useState(false);
   const [isPreparingPrint, setIsPreparingPrint] = useState(false);
+  const [isFilmsAtBottom, setIsFilmsAtBottom] = useState(false);
+  const [evidenceLoadError, setEvidenceLoadError] = useState<{
+    message: string;
+    retry: () => void;
+  } | null>(null);
+  const [lazyRetryTick, setLazyRetryTick] = useState(0);
+
+  const handleRetryLazy = useCallback((handle: { retry: () => void }) => {
+    handle.retry();
+    setLazyRetryTick((n) => n + 1);
+  }, []);
+
+  const LightboxModal = lightboxLazy.getComponent();
+  const StoryReaderModal = storyReaderLazy.getComponent();
+  const TimelineTab = timelineLazy.getComponent();
+  const TerraceTab = terraceLazy.getComponent();
+  const ResidentsTab = residentsLazy.getComponent();
+  const PricesTab = pricesLazy.getComponent();
+  const GalleryView = galleryLazy.getComponent();
+  const HistoricMapTab = historicMapLazy.getComponent();
+  const HistoricMapPrintSummary = historicMapPrintLazy.getComponent();
+  const ChecklistTab = checklistLazy.getComponent();
 
   const isMountedRef = useRef(true);
   const topRef = useRef<HTMLDivElement | null>(null);
@@ -332,6 +356,24 @@ export default function App() {
     []
   );
 
+  const replaceUrlHash = useCallback(
+    (next: {
+      tab: TabId;
+      cat: 'All' | GalleryCategory;
+      img: string | null;
+      item?: string | null;
+      q?: string | null;
+      bay?: string | null;
+    }) => {
+      if (typeof window === 'undefined') return;
+      const nextHash = buildHashState(next);
+      if (window.location.hash === nextHash) return;
+      const targetUrl = nextHash || `${window.location.pathname}${window.location.search}`;
+      window.history.replaceState(null, '', targetUrl);
+    },
+    []
+  );
+
   // Sync document title with active tab
   useEffect(() => {
     const subtitle = TAB_TITLES[activeTab] ?? TAB_TITLES.explore;
@@ -363,7 +405,7 @@ export default function App() {
     };
   }, [resolveDeepLinkImage]);
 
-  // Print dossier mode hooks
+  // Print dossier mode hooks (beforeprint/afterprint + matchMedia('print'))
   useEffect(() => {
     const handleBeforePrint = () => setIsPrinting(true);
     const handleAfterPrint = () => {
@@ -372,9 +414,51 @@ export default function App() {
     };
     window.addEventListener('beforeprint', handleBeforePrint);
     window.addEventListener('afterprint', handleAfterPrint);
+
+    const mql = typeof window.matchMedia === 'function' ? window.matchMedia('print') : null;
+    const handleMediaChange = (event: MediaQueryListEvent) => {
+      if (event.matches) {
+        setIsPrinting(true);
+      } else {
+        setIsPrinting(false);
+        setIsPreparingPrint(false);
+      }
+    };
+    mql?.addEventListener?.('change', handleMediaChange);
+
     return () => {
       window.removeEventListener('beforeprint', handleBeforePrint);
       window.removeEventListener('afterprint', handleAfterPrint);
+      mql?.removeEventListener?.('change', handleMediaChange);
+    };
+  }, []);
+
+  // Pre-warm print dossier chunks during browser idle time (skipping Data Saver connections)
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const nav = navigator as Navigator & { connection?: { saveData?: boolean } };
+    if (nav.connection?.saveData) return;
+
+    let cancelled = false;
+    const warmPrintChunks = () => {
+      if (cancelled) return;
+      for (const loader of PRINT_TAB_LOADERS) {
+        loader().catch(() => {});
+      }
+    };
+
+    if (typeof window.requestIdleCallback === 'function') {
+      const idleId = window.requestIdleCallback(warmPrintChunks, { timeout: 4000 });
+      return () => {
+        cancelled = true;
+        window.cancelIdleCallback?.(idleId);
+      };
+    }
+
+    const timerId = window.setTimeout(warmPrintChunks, 2500);
+    return () => {
+      cancelled = true;
+      window.clearTimeout(timerId);
     };
   }, []);
 
@@ -509,6 +593,44 @@ export default function App() {
       });
     },
     [galleryCategory, lightboxState, focusedItemId, sectionQuery, pushUrlHash]
+  );
+
+  const handleNavigateFromTerrace = useCallback(
+    (target: { tab: TabId; item?: string | null; q?: string | null }) => {
+      const nextItem = target.item ?? null;
+      const nextQ = target.q?.trim() || null;
+      setHasNavigatedTab(true);
+      setActiveTab(target.tab);
+      setFocusedItemId(nextItem);
+      setFocusRequestNonce((n) => n + 1);
+      setSectionQuery(nextQ);
+      setAutoStartMapTour(false);
+      pushUrlHash({
+        tab: target.tab,
+        cat: galleryCategory,
+        img: null,
+        item: nextItem,
+        q: nextQ,
+        bay: target.tab === 'terrace' ? selectedBay : null,
+      });
+    },
+    [galleryCategory, selectedBay, pushUrlHash]
+  );
+
+  const handleSectionQueryChange = useCallback(
+    (query: string) => {
+      const trimmed = query.trim() || null;
+      setSectionQuery(trimmed);
+      replaceUrlHash({
+        tab: activeTab,
+        cat: galleryCategory,
+        img: lightboxState?.item.file ?? null,
+        item: focusedItemId,
+        q: trimmed,
+        bay: activeTab === 'terrace' ? selectedBay : null,
+      });
+    },
+    [activeTab, galleryCategory, lightboxState, focusedItemId, selectedBay, replaceUrlHash]
   );
 
   const handleStartGuidedWalk = useCallback(() => {
@@ -714,6 +836,7 @@ export default function App() {
     (stub: OverviewEvidenceStub, stubs?: OverviewEvidenceStub[]) => {
       const requestId = ++deepLinkRequestRef.current;
       const groupFiles = stubs ? stubs.map((entry) => entry.file) : [stub.file];
+      setEvidenceLoadError(null);
       import('./data/galleryData')
         .then(({ GALLERY_BY_FILE, GALLERY_ITEMS }) => {
           if (deepLinkRequestRef.current !== requestId) return;
@@ -725,7 +848,11 @@ export default function App() {
           openLightbox(target, groupItems.length > 0 ? groupItems : GALLERY_ITEMS);
         })
         .catch(() => {
-          // ignore load error
+          if (deepLinkRequestRef.current !== requestId || !isMountedRef.current) return;
+          setEvidenceLoadError({
+            message: `Could not load archival plate "${stub.caption}". Check your connection and try again.`,
+            retry: () => openOverviewEvidence(stub, stubs),
+          });
         });
     },
     [openLightbox]
@@ -843,6 +970,31 @@ export default function App() {
 
   const renderOverviewContent = () => (
     <div ref={overviewContainerRef} className="space-y-8">
+      {evidenceLoadError && (
+        <div
+          role="alert"
+          className="print-hidden flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 rounded-lg bg-[#FDF3E7] border border-[#9E3B2E]/40 text-xs text-[#1E1C1A]"
+        >
+          <span>{evidenceLoadError.message}</span>
+          <div className="flex items-center gap-3 shrink-0">
+            <button
+              type="button"
+              onClick={evidenceLoadError.retry}
+              className="font-semibold text-[#9E3B2E] hover:underline cursor-pointer"
+            >
+              Retry
+            </button>
+            <button
+              type="button"
+              onClick={() => setEvidenceLoadError(null)}
+              className="font-semibold text-[#57524C] hover:underline cursor-pointer"
+            >
+              Dismiss
+            </button>
+          </div>
+        </div>
+      )}
+
       {isOverviewRecordFocused && (
         <div
           role="status"
@@ -931,7 +1083,7 @@ export default function App() {
                 }`}
               >
                 <dt className="text-xs uppercase tracking-wider text-[#57524C]">{f.label}</dt>
-                <dd className="text-sm font-semibold text-[#1E1C1A]">{f.value}</dd>
+                <dd className="text-copy-value font-semibold text-[#1E1C1A]">{f.value}</dd>
                 <dd className="min-w-0">
                   <CitationList sourceIds={f.sourceIds} compact />
                 </dd>
@@ -983,7 +1135,7 @@ export default function App() {
       </section>
 
       {/* Ground, Geology, Environment & Videos */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 print:grid-cols-1">
         <section className="bg-white rounded-xl border border-[#DFD8CC] p-6 space-y-3">
           <div className="flex items-center gap-2 text-[#2B3A4A]">
             <Pickaxe className="w-5 h-5" aria-hidden="true" />
@@ -1050,45 +1202,72 @@ export default function App() {
           </div>
         </section>
 
-        <section className="bg-white rounded-xl border border-[#DFD8CC] p-6 space-y-3">
-          <div className="flex items-center gap-2 text-[#9E3B2E]">
-            <Film className="w-5 h-5" aria-hidden="true" />
-            <h2 className="text-xl font-bold">Archival &amp; Local Films</h2>
+        <section className="bg-white rounded-xl border border-[#DFD8CC] p-6 flex flex-col gap-3 print:break-inside-auto">
+          <div className="flex items-center justify-between gap-2">
+            <div className="flex items-center gap-2 text-[#9E3B2E]">
+              <Film className="w-5 h-5" aria-hidden="true" />
+              <h2 className="text-xl font-bold">Archival &amp; Local Films</h2>
+            </div>
+            <span className="text-xs font-mono-ref text-[#57524C] shrink-0">
+              {VIDEOS.length} films
+            </span>
           </div>
-          <ul className="space-y-2.5 max-h-[380px] overflow-y-auto pr-1">
-            {VIDEOS.map((v) => {
-              const recordId = getOverviewVideoId(v.url);
-              const isFocused = focusedItemId === recordId;
-              return (
-                <li
-                  key={v.url}
-                  data-record-id={recordId}
-                  tabIndex={-1}
-                  className={`scroll-target-record p-3 rounded-lg border space-y-1 focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2B3A4A] ${
-                    isFocused
-                      ? 'bg-[#FFFBF4] border-[#9E3B2E] ring-2 ring-[#9E3B2E]/30'
-                      : 'bg-[#F7F4EE] border-[#DFD8CC]'
-                  }`}
-                >
-                  <a
-                    href={v.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="relative min-h-[24px] py-0.5 text-sm font-semibold text-[#2B3A4A] hover:text-[#9E3B2E] inline-flex items-center gap-1"
+          <div className="relative flex-1 min-h-0">
+            <ul
+              // biome-ignore lint/a11y/noNoninteractiveTabindex: scrollable film list must be keyboard focusable
+              tabIndex={0}
+              aria-label="Archival and local films list"
+              onScroll={(event) => {
+                const el = event.currentTarget;
+                const atBottom = el.scrollTop + el.clientHeight >= el.scrollHeight - 12;
+                setIsFilmsAtBottom(atBottom);
+              }}
+              className="space-y-2.5 max-h-[380px] lg:max-h-[420px] overflow-y-auto pr-1.5 pb-6 print:static print:max-h-none print:overflow-visible print:pr-0 print:pb-0 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2B3A4A]"
+            >
+              {VIDEOS.map((v) => {
+                const recordId = getOverviewVideoId(v.url);
+                const isFocused = focusedItemId === recordId;
+                return (
+                  <li
+                    key={v.url}
+                    data-record-id={recordId}
+                    tabIndex={-1}
+                    className={`scroll-target-record print:break-inside-avoid p-3 rounded-lg border space-y-1 focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2B3A4A] ${
+                      isFocused
+                        ? 'bg-[#FFFBF4] border-[#9E3B2E] ring-2 ring-[#9E3B2E]/30'
+                        : 'bg-[#F7F4EE] border-[#DFD8CC]'
+                    }`}
                   >
-                    <span>{v.title}</span>
-                    <ExternalLink className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                    <span className="sr-only"> (opens in new tab)</span>
-                  </a>
-                  <p className="text-xs font-mono-ref text-[#9E3B2E]">{v.channel}</p>
-                  <p className="text-sm text-[#57524C]">{v.description}</p>
-                  <div className="pt-1">
-                    <CitationList sourceIds={v.sourceIds} compact />
-                  </div>
-                </li>
-              );
-            })}
-          </ul>
+                    <a
+                      href={v.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="relative min-h-[24px] py-0.5 text-copy-value font-semibold text-[#2B3A4A] hover:text-[#9E3B2E] inline-flex items-center gap-1"
+                    >
+                      <span>{v.title}</span>
+                      <ExternalLink className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                      <span className="sr-only"> (opens in new tab)</span>
+                    </a>
+                    <p className="text-copy-meta font-mono-ref text-[#9E3B2E]">{v.channel}</p>
+                    <p className="text-copy-secondary text-[#57524C]">{v.description}</p>
+                    <div className="pt-1">
+                      <CitationList sourceIds={v.sourceIds} compact />
+                    </div>
+                  </li>
+                );
+              })}
+            </ul>
+            {!isFilmsAtBottom && (
+              <div
+                aria-hidden="true"
+                className="print-hidden pointer-events-none absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-white via-white/85 to-transparent flex items-end justify-center pb-1"
+              >
+                <span className="text-[11px] font-mono-ref text-[#57524C] bg-white/90 px-2 py-0.5 rounded-full border border-[#DFD8CC]">
+                  Scroll for more films ↓
+                </span>
+              </div>
+            )}
+          </div>
         </section>
       </div>
     </div>
@@ -1220,36 +1399,63 @@ export default function App() {
             <div className="space-y-8">
               <div className="print-section">{renderOverviewContent()}</div>
               <div className="print-section">
-                <TabErrorBoundary resetKey="print-timeline">
-                  <Suspense fallback={<TabLoadingFallback />}>
+                <TabErrorBoundary
+                  resetKey="print-timeline"
+                  onRetry={() => handleRetryLazy(timelineLazy)}
+                >
+                  <Suspense
+                    key={`print-timeline-${lazyRetryTick}`}
+                    fallback={<TabLoadingFallback />}
+                  >
                     <TimelineTab onSelectImage={openLightbox} />
                   </Suspense>
                 </TabErrorBoundary>
               </div>
               <div className="print-section">
-                <TabErrorBoundary resetKey="print-terrace">
-                  <Suspense fallback={<TabLoadingFallback />}>
+                <TabErrorBoundary
+                  resetKey="print-terrace"
+                  onRetry={() => handleRetryLazy(terraceLazy)}
+                >
+                  <Suspense
+                    key={`print-terrace-${lazyRetryTick}`}
+                    fallback={<TabLoadingFallback />}
+                  >
                     <TerraceTab onSelectImage={openLightbox} />
                   </Suspense>
                 </TabErrorBoundary>
               </div>
               <div className="print-section">
-                <TabErrorBoundary resetKey="print-residents">
-                  <Suspense fallback={<TabLoadingFallback />}>
+                <TabErrorBoundary
+                  resetKey="print-residents"
+                  onRetry={() => handleRetryLazy(residentsLazy)}
+                >
+                  <Suspense
+                    key={`print-residents-${lazyRetryTick}`}
+                    fallback={<TabLoadingFallback />}
+                  >
                     <ResidentsTab onSelectImage={openLightbox} />
                   </Suspense>
                 </TabErrorBoundary>
               </div>
               <div className="print-section">
-                <TabErrorBoundary resetKey="print-prices">
-                  <Suspense fallback={<TabLoadingFallback />}>
+                <TabErrorBoundary
+                  resetKey="print-prices"
+                  onRetry={() => handleRetryLazy(pricesLazy)}
+                >
+                  <Suspense key={`print-prices-${lazyRetryTick}`} fallback={<TabLoadingFallback />}>
                     <PricesTab />
                   </Suspense>
                 </TabErrorBoundary>
               </div>
               <div className="print-section">
-                <TabErrorBoundary resetKey="print-gallery">
-                  <Suspense fallback={<TabLoadingFallback />}>
+                <TabErrorBoundary
+                  resetKey="print-gallery"
+                  onRetry={() => handleRetryLazy(galleryLazy)}
+                >
+                  <Suspense
+                    key={`print-gallery-${lazyRetryTick}`}
+                    fallback={<TabLoadingFallback />}
+                  >
                     <GalleryView
                       category={galleryCategory}
                       onCategoryChange={handleGalleryCategoryChange}
@@ -1259,15 +1465,24 @@ export default function App() {
                 </TabErrorBoundary>
               </div>
               <div className="print-section">
-                <TabErrorBoundary resetKey="print-map">
-                  <Suspense fallback={<TabLoadingFallback />}>
+                <TabErrorBoundary
+                  resetKey="print-map"
+                  onRetry={() => handleRetryLazy(historicMapPrintLazy)}
+                >
+                  <Suspense key={`print-map-${lazyRetryTick}`} fallback={<TabLoadingFallback />}>
                     <HistoricMapPrintSummary />
                   </Suspense>
                 </TabErrorBoundary>
               </div>
               <div className="print-section">
-                <TabErrorBoundary resetKey="print-checklist">
-                  <Suspense fallback={<TabLoadingFallback />}>
+                <TabErrorBoundary
+                  resetKey="print-checklist"
+                  onRetry={() => handleRetryLazy(checklistLazy)}
+                >
+                  <Suspense
+                    key={`print-checklist-${lazyRetryTick}`}
+                    fallback={<TabLoadingFallback />}
+                  >
                     <ChecklistTab />
                   </Suspense>
                 </TabErrorBoundary>
@@ -1365,8 +1580,21 @@ export default function App() {
                   {(activeTab === 'overview' || activeTab === 'house') && renderOverviewContent()}
 
                   {activeTab !== 'explore' && activeTab !== 'overview' && activeTab !== 'house' && (
-                    <TabErrorBoundary resetKey={activeTab}>
-                      <Suspense fallback={<TabLoadingFallback />}>
+                    <TabErrorBoundary
+                      resetKey={activeTab}
+                      onRetry={() => {
+                        if (activeTab === 'timeline') handleRetryLazy(timelineLazy);
+                        else if (activeTab === 'terrace') handleRetryLazy(terraceLazy);
+                        else if (activeTab === 'residents') handleRetryLazy(residentsLazy);
+                        else if (activeTab === 'prices') handleRetryLazy(pricesLazy);
+                        else if (activeTab === 'gallery') handleRetryLazy(galleryLazy);
+                        else if (activeTab === 'checklist') handleRetryLazy(checklistLazy);
+                      }}
+                    >
+                      <Suspense
+                        key={`${activeTab}-${lazyRetryTick}`}
+                        fallback={<TabLoadingFallback />}
+                      >
                         {activeTab === 'timeline' && (
                           <TimelineTab
                             onSelectImage={openLightbox}
@@ -1374,6 +1602,7 @@ export default function App() {
                             focusedItemId={focusedItemId}
                             focusRequestNonce={focusRequestNonce}
                             initialQuery={sectionQuery}
+                            onQueryChange={handleSectionQueryChange}
                             onClearFocus={handleClearFocus}
                             onReturnToSearch={handleReturnToSearch}
                           />
@@ -1387,6 +1616,7 @@ export default function App() {
                             focusRequestNonce={focusRequestNonce}
                             onClearFocus={handleClearFocus}
                             onReturnToSearch={handleReturnToSearch}
+                            onNavigateTab={handleNavigateFromTerrace}
                           />
                         )}
                         {activeTab === 'residents' && (
@@ -1395,6 +1625,7 @@ export default function App() {
                             focusedItemId={focusedItemId}
                             focusRequestNonce={focusRequestNonce}
                             initialQuery={sectionQuery}
+                            onQueryChange={handleSectionQueryChange}
                             onClearFocus={handleClearFocus}
                             onReturnToSearch={handleReturnToSearch}
                           />
@@ -1404,6 +1635,7 @@ export default function App() {
                             focusedItemId={focusedItemId}
                             focusRequestNonce={focusRequestNonce}
                             initialQuery={sectionQuery}
+                            onQueryChange={handleSectionQueryChange}
                             onClearFocus={handleClearFocus}
                             onReturnToSearch={handleReturnToSearch}
                           />
@@ -1414,6 +1646,7 @@ export default function App() {
                             onCategoryChange={handleGalleryCategoryChange}
                             onSelectImage={openLightbox}
                             initialQuery={sectionQuery}
+                            onQueryChange={handleSectionQueryChange}
                             focusRequestNonce={focusRequestNonce}
                           />
                         )}
@@ -1421,6 +1654,8 @@ export default function App() {
                           <ChecklistTab
                             focusedItemId={focusedItemId}
                             focusRequestNonce={focusRequestNonce}
+                            initialQuery={sectionQuery}
+                            onQueryChange={handleSectionQueryChange}
                             onClearFocus={handleClearFocus}
                             onReturnToSearch={handleReturnToSearch}
                           />
@@ -1438,8 +1673,8 @@ export default function App() {
                   }
                   aria-hidden={activeTab !== 'map' || undefined}
                 >
-                  <TabErrorBoundary resetKey="map">
-                    <Suspense fallback={<TabLoadingFallback />}>
+                  <TabErrorBoundary resetKey="map" onRetry={() => handleRetryLazy(historicMapLazy)}>
+                    <Suspense key={`map-${lazyRetryTick}`} fallback={<TabLoadingFallback />}>
                       <HistoricMapTab
                         isActive={activeTab === 'map'}
                         onSelectImage={openLightbox}
@@ -1447,6 +1682,8 @@ export default function App() {
                         onOpenStory={openStoryReader}
                         focusedItemId={focusedItemId}
                         focusRequestNonce={focusRequestNonce}
+                        initialQuery={sectionQuery}
+                        onQueryChange={handleSectionQueryChange}
                         onClearFocus={handleClearFocus}
                         onReturnToSearch={handleReturnToSearch}
                         autoStartTour={autoStartMapTour}
@@ -1514,29 +1751,45 @@ export default function App() {
 
         {/* Full-Screen Illustrated Story Reader Modal */}
         {storyReaderState && (
-          <Suspense fallback={null}>
-            <StoryReaderModal
-              story={storyReaderState.story}
-              stories={storyReaderState.stories}
-              onNavigate={navigateStoryReader}
-              onClose={closeStoryReader}
-              onShowOnMap={handleJumpToMapLandmark}
-              onSelectImage={openLightbox}
-              isLightboxOpen={Boolean(lightboxState)}
-            />
-          </Suspense>
+          <TabErrorBoundary
+            resetKey={storyReaderState.story.id}
+            title="Could not open this story"
+            retryLabel="Retry story"
+            onRetry={() => handleRetryLazy(storyReaderLazy)}
+            onClose={closeStoryReader}
+          >
+            <Suspense key={`story-${lazyRetryTick}`} fallback={null}>
+              <StoryReaderModal
+                story={storyReaderState.story}
+                stories={storyReaderState.stories}
+                onNavigate={navigateStoryReader}
+                onClose={closeStoryReader}
+                onShowOnMap={handleJumpToMapLandmark}
+                onSelectImage={openLightbox}
+                isLightboxOpen={Boolean(lightboxState)}
+              />
+            </Suspense>
+          </TabErrorBoundary>
         )}
 
         {/* Accessible Native-Dialog Lightbox Modal (lazy-loaded on demand) */}
         {lightboxState && (
-          <Suspense fallback={null}>
-            <LightboxModal
-              item={lightboxState.item}
-              items={lightboxState.items}
-              onNavigate={navigateLightbox}
-              onClose={closeLightbox}
-            />
-          </Suspense>
+          <TabErrorBoundary
+            resetKey={lightboxState.item.file}
+            title="Could not open this archival plate"
+            retryLabel="Retry plate"
+            onRetry={() => handleRetryLazy(lightboxLazy)}
+            onClose={closeLightbox}
+          >
+            <Suspense key={`lightbox-${lazyRetryTick}`} fallback={null}>
+              <LightboxModal
+                item={lightboxState.item}
+                items={lightboxState.items}
+                onNavigate={navigateLightbox}
+                onClose={closeLightbox}
+              />
+            </Suspense>
+          </TabErrorBoundary>
         )}
       </div>
     </PrintModeContext>

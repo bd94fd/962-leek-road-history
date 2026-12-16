@@ -94,6 +94,7 @@ interface ResponsivePictureProps {
   pictureClassName?: string;
   onClick?: MouseEventHandler<HTMLImageElement>;
   onLoad?: ReactEventHandler<HTMLImageElement>;
+  onError?: ReactEventHandler<HTMLImageElement>;
 }
 
 export function ResponsivePicture({
@@ -111,6 +112,7 @@ export function ResponsivePicture({
   pictureClassName,
   onClick,
   onLoad,
+  onError,
 }: ResponsivePictureProps) {
   const avifSrcSet = buildAvifSrcSet(variant, mode);
   const webpSrcSet = buildWebpSrcSet(variant, mode);
@@ -142,6 +144,7 @@ export function ResponsivePicture({
         className={className}
         onClick={onClick}
         onLoad={onLoad}
+        onError={onError}
       />
     </picture>
   );

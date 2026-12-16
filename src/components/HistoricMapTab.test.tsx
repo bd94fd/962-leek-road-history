@@ -396,11 +396,11 @@ describe('HistoricMapTab component', () => {
     expect(onJumpToGallery).toHaveBeenCalledTimes(1);
 
     // Pin category filter narrows the directory
-    await user.click(screen.getByRole('button', { name: /Core Landmarks \(6\)/i }));
+    await user.click(screen.getByRole('button', { name: /Core Landmark \(5\)/i }));
     expect(
       screen.getByRole('heading', {
         level: 3,
-        name: /Corridor Landmarks & Geo-Tagged Archive Directory \(6\)/i,
+        name: /Corridor Landmarks & Geo-Tagged Archive Directory \(5\)/i,
       })
     ).toBeTruthy();
   });
@@ -927,5 +927,52 @@ describe('HistoricMapTab component', () => {
     expect(
       statuses.some((el) => el.textContent?.includes(`Selected ${targetLandmark.title}`))
     ).toBe(true);
+  });
+
+  it('uses plain editorial map labels, aligned category pin counts summing to MAP_LANDMARKS.length, and inline keyword filtering', async () => {
+    const user = userEvent.setup();
+    render(<HistoricMapTab onSelectImage={vi.fn()} />);
+
+    // Plain editorial labels (no raw GIS acronyms)
+    expect(screen.getByRole('button', { name: 'Street Map' })).toBeTruthy();
+    expect(screen.queryByText(/OSM Street/i)).toBeNull();
+    expect(screen.queryByText(/Live BGS WMS/i)).toBeNull();
+    expect(screen.queryByText(/No WMS/i)).toBeNull();
+
+    // Category filter pill counts sum cleanly to MAP_LANDMARKS.length
+    const pinGroup = screen.getByRole('group', { name: 'Map pin category filters' });
+    const pinButtons = within(pinGroup).getAllByRole('button');
+    const categoryButtons = pinButtons.slice(1); // exclude 'All'
+    const sum = categoryButtons.reduce((acc, btn) => {
+      const match = btn.textContent?.match(/\((\d+)\)/);
+      return acc + (match ? Number(match[1]) : 0);
+    }, 0);
+    expect(sum).toBe(MAP_LANDMARKS.length);
+
+    // Inline keyword filter narrows directory and supports empty-state reset
+    const mapSearch = screen.getByLabelText('Filter corridor landmarks');
+    await user.type(mapSearch, 'Finney');
+    const narrowedHeading = screen.getByRole('heading', {
+      level: 3,
+      name: /Corridor Landmarks & Geo-Tagged Archive Directory \(\d+\)/i,
+    });
+    const narrowedMatch = narrowedHeading.textContent?.match(/\((\d+)\)/);
+    const narrowedCount = narrowedMatch ? Number(narrowedMatch[1]) : 0;
+    expect(narrowedCount).toBeGreaterThan(0);
+    expect(narrowedCount).toBeLessThan(MAP_LANDMARKS.length);
+
+    await user.clear(mapSearch);
+    await user.type(mapSearch, 'zzzznonexistentplace');
+    expect(screen.getByText(/No corridor landmarks match your current search/i)).toBeTruthy();
+    await user.click(screen.getByRole('button', { name: /Reset filters/i }));
+    expect(
+      screen.getByRole('heading', {
+        level: 3,
+        name: new RegExp(
+          `Corridor Landmarks & Geo-Tagged Archive Directory \\(${MAP_LANDMARKS.length}\\)`,
+          'i'
+        ),
+      })
+    ).toBeTruthy();
   });
 });
