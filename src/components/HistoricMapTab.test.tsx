@@ -19,8 +19,10 @@ const {
   tileLayerInstances,
   wmsLayerInstances,
   markerInstances,
+  polylineInstances,
   markerMock,
   setViewMock,
+  fitBoundsMock,
   invalidateSizeMock,
   removeMapMock,
   removeLayerMock,
@@ -29,6 +31,7 @@ const {
     url: string;
     options: Record<string, unknown>;
     opacity: number;
+    container: HTMLDivElement;
     handlers: Record<string, (() => void)[]>;
   }>,
   wmsLayerInstances: [] as Array<{
@@ -43,8 +46,13 @@ const {
     setIcon: ReturnType<typeof vi.fn>;
     setZIndexOffset: ReturnType<typeof vi.fn>;
   }>,
+  polylineInstances: [] as Array<{
+    coords: [number, number][];
+    options: Record<string, unknown>;
+  }>,
   markerMock: vi.fn(),
   setViewMock: vi.fn(),
+  fitBoundsMock: vi.fn(),
   invalidateSizeMock: vi.fn(),
   removeMapMock: vi.fn(),
   removeLayerMock: vi.fn(),
@@ -58,24 +66,30 @@ vi.mock('leaflet', () => {
 
   const mapMock = {
     setView: setViewMock,
+    fitBounds: fitBoundsMock,
     getZoom: vi.fn(() => 16),
     invalidateSize: invalidateSizeMock,
     removeLayer: removeLayerMock,
     remove: removeMapMock,
+    on: vi.fn(),
+    off: vi.fn(),
   };
 
   const tileLayer = Object.assign(
     vi.fn((url: string, options: Record<string, unknown> = {}) => {
+      const container = document.createElement('div');
       const record = {
         url,
         options,
         opacity: typeof options.opacity === 'number' ? options.opacity : 1,
+        container,
         handlers: {} as Record<string, (() => void)[]>,
       };
       tileLayerInstances.push(record);
       return {
         addTo: vi.fn().mockReturnThis(),
         bringToBack: vi.fn().mockReturnThis(),
+        getContainer: vi.fn(() => container),
         setOpacity: vi.fn((val: number) => {
           record.opacity = val;
         }),
@@ -132,10 +146,13 @@ vi.mock('leaflet', () => {
     }
   );
 
-  const polyline = vi.fn(() => ({
-    bindTooltip: vi.fn().mockReturnThis(),
-    addTo: vi.fn().mockReturnThis(),
-  }));
+  const polyline = vi.fn((coords: [number, number][], options: Record<string, unknown> = {}) => {
+    polylineInstances.push({ coords, options });
+    return {
+      bindTooltip: vi.fn().mockReturnThis(),
+      addTo: vi.fn().mockReturnThis(),
+    };
+  });
 
   const divIcon = vi.fn((opts: Record<string, unknown>) => opts);
 
@@ -229,10 +246,13 @@ describe('HistoricMapTab component', () => {
     tileLayerInstances.length = 0;
     wmsLayerInstances.length = 0;
     markerInstances.length = 0;
+    polylineInstances.length = 0;
     markerMock.mockClear();
     setViewMock.mockClear();
+    fitBoundsMock.mockClear();
     removeMapMock.mockClear();
     removeLayerMock.mockClear();
+    localStorage.clear();
   });
 
   it('renders map controls, time-travel slider presets, geology WMS toggles, and accessible landmark inspector', async () => {
@@ -650,6 +670,133 @@ describe('HistoricMapTab component', () => {
     for (const source of sources) {
       const srcset = source.getAttribute('srcset') ?? '';
       expect(srcset).not.toContain('1600w');
+    }
+  });
+
+  it('switches to Split Curtain mode with 1900/Today labels, dynamic clip-path, and full keyboard/ARIA slider controls', async () => {
+    const user = userEvent.setup();
+    render(<HistoricMapTab onSelectImage={vi.fn()} />);
+
+    const splitToggle = screen.getByRole('button', { name: 'Split Curtain' });
+    await user.click(splitToggle);
+    expect(splitToggle.getAttribute('aria-pressed')).toBe('true');
+
+    // Floating labels & accessible slider handle
+    expect(screen.getByText('1900 OS Map')).toBeTruthy();
+    expect(screen.getByText('Today')).toBeTruthy();
+
+    const curtainSlider = screen.getByRole('slider', {
+      name: 'Compare 1900 map and today',
+    });
+    expect(curtainSlider.getAttribute('aria-valuemin')).toBe('0');
+    expect(curtainSlider.getAttribute('aria-valuemax')).toBe('100');
+    expect(curtainSlider.getAttribute('aria-valuenow')).toBe('50');
+
+    const historicTile = tileLayerInstances[tileLayerInstances.length - 1];
+    expect(historicTile.opacity).toBe(1);
+    expect(historicTile.container.style.clipPath).toBe('inset(0 50% 0 0)');
+
+    // Keyboard navigation updates aria-valuenow and clip-path
+    curtainSlider.focus();
+    await user.keyboard('{ArrowRight}');
+    expect(curtainSlider.getAttribute('aria-valuenow')).toBe('55');
+    expect(historicTile.container.style.clipPath).toBe('inset(0 45% 0 0)');
+
+    await user.keyboard('{ArrowLeft}');
+    expect(curtainSlider.getAttribute('aria-valuenow')).toBe('50');
+
+    await user.keyboard('{End}');
+    expect(curtainSlider.getAttribute('aria-valuenow')).toBe('100');
+    expect(historicTile.container.style.clipPath).toBe('inset(0 0% 0 0)');
+
+    await user.keyboard('{Home}');
+    expect(curtainSlider.getAttribute('aria-valuenow')).toBe('0');
+    expect(historicTile.container.style.clipPath).toBe('inset(0 100% 0 0)');
+
+    // Switching back to Fade Slider clears clip-path
+    await user.click(screen.getByRole('button', { name: 'Fade Slider' }));
+    expect(screen.queryByTestId('split-curtain-overlay')).toBeNull();
+    expect(historicTile.container.style.clipPath).toBe('');
+  });
+
+  it('draws a dashed trail polyline, numbered stop pins, Stop X of Y card, Spotted toggle, and Next Stop navigation when a Walking Adventure trail is selected', async () => {
+    const user = userEvent.setup();
+    const onOpenStory = vi.fn();
+
+    render(<HistoricMapTab onSelectImage={vi.fn()} onOpenStory={onOpenStory} />);
+
+    const trailBtn = screen.getByRole('button', { name: /Trains & Canal Walk \(4\)/i });
+    await user.click(trailBtn);
+    expect(trailBtn.getAttribute('aria-pressed')).toBe('true');
+
+    // Dashed polyline in Canal Teal (#1F5E5B) and fitBounds called
+    const trailLine = polylineInstances.find((p) => p.options.dashArray === '8 8');
+    expect(trailLine).toBeDefined();
+    expect(trailLine?.options.color).toBe('#1F5E5B');
+    expect(trailLine?.coords).toHaveLength(4);
+    expect(fitBoundsMock).toHaveBeenCalled();
+
+    // Stop card shows STOP 1 OF 4, Mark Spotted toggle, Read & Listen, and Next Stop
+    const inspector = screen.getByRole('complementary', { name: 'Selected map landmark details' });
+    expect(within(inspector).getByText(/STOP 1 OF 4/i)).toBeTruthy();
+
+    const stampBtn = within(inspector).getByRole('button', { name: /Mark Spotted/i });
+    await user.click(stampBtn);
+    expect(within(inspector).getByRole('button', { name: /Spotted ✓/i })).toBeTruthy();
+
+    await user.click(within(inspector).getByRole('button', { name: /Read & Listen/i }));
+    expect(onOpenStory).toHaveBeenCalledTimes(1);
+
+    await user.click(within(inspector).getByRole('button', { name: /Next Stop/i }));
+    expect(within(inspector).getByText(/STOP 2 OF 4/i)).toBeTruthy();
+  });
+
+  it('handles Locate Me geolocation success and friendly denial/unsupported fallback', async () => {
+    const user = userEvent.setup();
+    const originalGeolocation = navigator.geolocation;
+
+    try {
+      // 1. Unsupported browser fallback
+      Object.defineProperty(navigator, 'geolocation', {
+        configurable: true,
+        value: undefined,
+      });
+
+      render(<HistoricMapTab onSelectImage={vi.fn()} />);
+      const locateBtn = screen.getByRole('button', { name: 'Locate me on the map' });
+      await user.click(locateBtn);
+      expect(screen.getByText(/Location isn’t available in this browser/i)).toBeTruthy();
+
+      // 2. Permission denied fallback
+      Object.defineProperty(navigator, 'geolocation', {
+        configurable: true,
+        value: {
+          getCurrentPosition: vi.fn((_ok, err) => err({ code: 1 })),
+        },
+      });
+      await user.click(locateBtn);
+      expect(screen.getByText(/Location access was declined/i)).toBeTruthy();
+
+      // 3. Success places "You are here" marker and pans map
+      setViewMock.mockClear();
+      Object.defineProperty(navigator, 'geolocation', {
+        configurable: true,
+        value: {
+          getCurrentPosition: vi.fn((ok) =>
+            ok({ coords: { latitude: 53.0271, longitude: -2.1531 } })
+          ),
+        },
+      });
+      await user.click(locateBtn);
+      expect(screen.getByText(/Showing your location on the map/i)).toBeTruthy();
+      expect(setViewMock).toHaveBeenCalledWith([53.0271, -2.1531], expect.any(Number), {
+        animate: expect.any(Boolean),
+      });
+    } finally {
+      Object.defineProperty(navigator, 'geolocation', {
+        configurable: true,
+        value: originalGeolocation,
+      });
     }
   });
 });

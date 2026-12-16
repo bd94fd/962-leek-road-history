@@ -40,7 +40,7 @@ export const WALKING_ADVENTURES: readonly WalkingAdventure[] = [
     title: 'Trains & Canal Walk',
     subtitle: 'Steam engines, lift bridges & narrowboats',
     durationLabel: '20 min loop',
-    accentColor: '#1F4E5F',
+    accentColor: '#1F5E5B',
     heroImageFile: 'commons_2021_ivy_house_lift_bridge_6868887.jpg',
     description:
       'Follow the old steam railway behind the houses and stroll down to the Caldon Canal to spot the lift bridge, cast-iron milemarker, and boat-turning pool.',
@@ -50,7 +50,7 @@ export const WALKING_ADVENTURES: readonly WalkingAdventure[] = [
     title: 'Coal, Mills & Wartime Secrets',
     subtitle: 'Underground mines, glowing steel & 1917–1942 stories',
     durationLabel: '25 min walk',
-    accentColor: '#8B3A2B',
+    accentColor: '#9B3D26',
     heroImageFile: 'commons_2011_goodwin_transferring_molten_metal.jpg',
     description:
       'Discover coal seams deep beneath your shoes, glowing steel at Ivy House Foundry, a 400-year-old river flint mill, and Bucknall’s surprising wartime secrets.',
@@ -60,7 +60,7 @@ export const WALKING_ADVENTURES: readonly WalkingAdventure[] = [
     title: 'Abbey, Park & Old Village',
     subtitle: '800-year-old monks, brass bands & the River Trent',
     durationLabel: '30 min walk',
-    accentColor: '#3B5E47',
+    accentColor: '#3E5C45',
     heroImageFile: 'commons_2017_hulton_abbey_5487625.jpg',
     description:
       'Step back to medieval monks by the young River Trent, Victorian rose shows at Finney Gardens, and Bucknall’s 300-year-old village church and school.',
@@ -439,4 +439,12 @@ export const ENRICHED_LOCAL_STORIES: readonly EnrichedLocalStory[] = LOCAL_STORI
 
 export function getStoryForLandmark(landmarkId: string): EnrichedLocalStory | undefined {
   return ENRICHED_LOCAL_STORIES.find((story) => story.landmarkId === landmarkId);
+}
+
+export function getAdventureById(adventureId: WalkingAdventureId): WalkingAdventure | undefined {
+  return WALKING_ADVENTURES.find((adventure) => adventure.id === adventureId);
+}
+
+export function getStoriesForAdventure(adventureId: WalkingAdventureId): EnrichedLocalStory[] {
+  return ENRICHED_LOCAL_STORIES.filter((story) => story.adventureId === adventureId);
 }
