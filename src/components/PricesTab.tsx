@@ -1,10 +1,13 @@
-import { ArrowDown, ArrowUp, ArrowUpDown } from 'lucide-react';
+import { ArrowDown, ArrowUp, ArrowUpDown, Download, TrendingUp } from 'lucide-react';
 import { useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { SOLD_PRICES_962, TERRACE_EPC_ONLY, TERRACE_SALES } from '../data/pricesData';
 import { SOURCES, type SourceId } from '../data/sources';
 import { useRecordFocusHandoff } from '../hooks/useRecordFocusHandoff';
 import { matchesSaleQuery, normalizeQuery } from '../utils/archiveSearch';
+import { buildPricesCsv, buildPricesJson, downloadTextFile } from '../utils/dataExport';
+import { normalizeTerraceBayParam } from '../utils/hashState';
 import {
+  computePricePerSqm,
   parseAreaSqm,
   parseHouseNumber,
   parsePoundPrice,
@@ -15,7 +18,7 @@ import { CitationList, PrintModeContext } from './CitationList';
 import { EmptyFilterState } from './EmptyFilterState';
 import { SearchInput } from './SearchInput';
 
-type SortKey = 'house' | 'area' | 'earliest' | 'latest' | 'latestDate';
+type SortKey = 'house' | 'area' | 'earliest' | 'latest' | 'latestDate' | 'pricePerSqm';
 type SortDir = 'asc' | 'desc';
 
 interface PricesTabProps {
@@ -25,12 +28,34 @@ interface PricesTabProps {
   onQueryChange?: (query: string) => void;
   onClearFocus?: () => void;
   onReturnToSearch?: () => void;
+  onInspectHouse?: (displayLabel: string) => void;
 }
 
 const SHARED_HMLR_SOURCE_ID: SourceId = 'hmlr_price_paid';
+const AVG_2026_POSTCODE = 92833;
+const AVG_3YR_TERRACED = 90100;
 
 function getDistinctSources(sourceIds: SourceId[]): SourceId[] {
   return sourceIds.filter((id) => id !== SHARED_HMLR_SOURCE_ID);
+}
+
+function formatGbp(value: number): string {
+  return `£${Math.round(value).toLocaleString('en-GB')}`;
+}
+
+interface ChartPoint {
+  id: string;
+  label: string;
+  year: number;
+  price: number;
+  detail: string;
+  isTarget: boolean;
+}
+
+function extractDecimalYear(yyyymmdd: number): number {
+  const year = Math.floor(yyyymmdd / 10000);
+  const month = Math.floor((yyyymmdd % 10000) / 100);
+  return year + Math.max(0, month - 1) / 12;
 }
 
 export default function PricesTab({
@@ -40,11 +65,13 @@ export default function PricesTab({
   onQueryChange,
   onClearFocus,
   onReturnToSearch,
+  onInspectHouse,
 }: PricesTabProps) {
   const isPrinting = useContext(PrintModeContext);
   const [keyword, setKeyword] = useState(initialQuery ?? '');
   const [sortKey, setSortKey] = useState<SortKey>('house');
   const [sortDir, setSortDir] = useState<SortDir>('asc');
+  const [activeChartPointId, setActiveChartPointId] = useState<string | null>(null);
   const benchmarkRef = useRef<HTMLElement | null>(null);
   const searchInputRef = useRef<HTMLInputElement | null>(null);
   const lastQueryFocusNonceRef = useRef(0);
@@ -91,6 +118,18 @@ export default function PricesTab({
 
     const dir = sortDir === 'asc' ? 1 : -1;
     return [...filtered].sort((a, b) => {
+      if (sortKey === 'pricePerSqm') {
+        const pa = computePricePerSqm(a.latest, a.area);
+        const pb = computePricePerSqm(b.latest, b.area);
+        // Houses without EPC floor areas (Nos. 958 & 1012) always sort last
+        if (pa === null && pb === null)
+          return parseHouseNumber(a.houseNo) - parseHouseNumber(b.houseNo);
+        if (pa === null) return 1;
+        if (pb === null) return -1;
+        if (pa === pb) return parseHouseNumber(a.houseNo) - parseHouseNumber(b.houseNo);
+        return (pa - pb) * dir;
+      }
+
       let cmp = 0;
       if (sortKey === 'house') {
         cmp = parseHouseNumber(a.houseNo) - parseHouseNumber(b.houseNo);
@@ -109,6 +148,60 @@ export default function PricesTab({
       return cmp * dir;
     });
   }, [keyword, sortKey, sortDir]);
+
+  // Inline SVG Trend Chart data
+  const chartData = useMemo(() => {
+    const targetPoints: ChartPoint[] = SOLD_PRICES_962.map((s, idx) => {
+      const ts = parseSaleTimestamp(s.date);
+      const price = parsePoundPrice(s.price);
+      return {
+        id: `962-${idx}`,
+        label: `No. 962 (${s.date})`,
+        year: ts > 0 ? extractDecimalYear(ts) : 1998 + idx * 3,
+        price,
+        detail: `${s.price} — ${s.note}`,
+        isTarget: true,
+      };
+    }).sort((a, b) => a.year - b.year);
+
+    const scatterPoints: ChartPoint[] = TERRACE_SALES.filter((r) => !r.isTarget)
+      .map((r) => {
+        const ts = parseSaleTimestamp(r.latest);
+        const price = parsePoundPrice(r.latest);
+        if (ts <= 0 || price <= 0) return null;
+        return {
+          id: `terrace-${r.houseNo}`,
+          label: `No. ${r.houseNo} Leek Road`,
+          year: extractDecimalYear(ts),
+          price,
+          detail: `${r.latest} (${r.area})`,
+          isTarget: false,
+        };
+      })
+      .filter((pt): pt is ChartPoint => pt !== null);
+
+    const allPoints = [...targetPoints, ...scatterPoints];
+    const minYear = 1995;
+    const maxYear = 2027;
+    const maxPrice = Math.max(
+      120000,
+      ...allPoints.map((p) => p.price),
+      AVG_2026_POSTCODE,
+      AVG_3YR_TERRACED
+    );
+    const yCeil = Math.ceil(maxPrice / 20000) * 20000;
+
+    return { targetPoints, scatterPoints, minYear, maxYear, yCeil };
+  }, []);
+
+  const activeChartPoint = useMemo(() => {
+    if (!activeChartPointId) return null;
+    return (
+      chartData.targetPoints.find((p) => p.id === activeChartPointId) ??
+      chartData.scatterPoints.find((p) => p.id === activeChartPointId) ??
+      null
+    );
+  }, [activeChartPointId, chartData]);
 
   const isFocusedVisible = useMemo(
     () =>
@@ -151,6 +244,46 @@ export default function PricesTab({
     );
   };
 
+  const handleInspectHouse = (houseNo: string) => {
+    if (!onInspectHouse) return;
+    const normalized = normalizeTerraceBayParam(houseNo) ?? houseNo;
+    onInspectHouse(normalized);
+  };
+
+  const handleExportCsv = () => {
+    downloadTextFile(
+      '962-leek-road-sold-prices.csv',
+      buildPricesCsv(filteredAndSorted),
+      'text/csv;charset=utf-8'
+    );
+  };
+
+  const handleExportJson = () => {
+    downloadTextFile(
+      '962-leek-road-sold-prices.json',
+      buildPricesJson(SOLD_PRICES_962, filteredAndSorted),
+      'application/json;charset=utf-8'
+    );
+  };
+
+  // SVG coordinate helpers (viewBox 0 0 640 240)
+  const SVG_W = 640;
+  const SVG_H = 240;
+  const PAD_L = 58;
+  const PAD_R = 20;
+  const PAD_T = 18;
+  const PAD_B = 34;
+  const plotW = SVG_W - PAD_L - PAD_R;
+  const plotH = SVG_H - PAD_T - PAD_B;
+
+  const xForYear = (yr: number) =>
+    PAD_L + ((yr - chartData.minYear) / (chartData.maxYear - chartData.minYear)) * plotW;
+  const yForPrice = (price: number) => PAD_T + plotH - (price / chartData.yCeil) * plotH;
+
+  const targetPolylinePoints = chartData.targetPoints
+    .map((p) => `${xForYear(p.year).toFixed(1)},${yForPrice(p.price).toFixed(1)}`)
+    .join(' ');
+
   return (
     <div className="space-y-6">
       <section className="bg-white rounded-xl border border-[#DFD8CC] p-6">
@@ -186,21 +319,266 @@ export default function PricesTab({
         </div>
       </section>
 
+      {/* Inline Zero-Dependency SVG Sold-Price Trend Chart */}
+      <section className="bg-white rounded-xl border border-[#DFD8CC] p-6 space-y-3">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="flex items-center gap-2">
+            <TrendingUp className="w-5 h-5 text-[#9E3B2E]" aria-hidden="true" />
+            <h2 className="text-xl font-bold">ST1 6AT Sold-Price Trend (1995–2026)</h2>
+          </div>
+          <div className="flex flex-wrap items-center gap-3 text-xs font-mono-ref text-[#57524C]">
+            <span className="inline-flex items-center gap-1.5">
+              <span className="w-3 h-3 rounded-full bg-[#9E3B2E]" aria-hidden="true" />
+              <span>No. 962 sales</span>
+            </span>
+            <span className="inline-flex items-center gap-1.5">
+              <span className="w-2.5 h-2.5 rounded-full bg-[#2B3A4A]/70" aria-hidden="true" />
+              <span>Terrace latest sales</span>
+            </span>
+            <span className="inline-flex items-center gap-1.5">
+              <span
+                className="w-4 h-0 border-t-2 border-dashed border-[#6F4E37]"
+                aria-hidden="true"
+              />
+              <span>£92,833 / £90,100 avgs</span>
+            </span>
+          </div>
+        </div>
+
+        <div className="rounded-lg bg-[#F7F4EE] border border-[#DFD8CC] p-3">
+          <svg
+            viewBox={`0 0 ${SVG_W} ${SVG_H}`}
+            role="img"
+            aria-labelledby="prices-trend-title prices-trend-desc"
+            className="w-full h-auto max-h-[260px] overflow-visible"
+          >
+            <title id="prices-trend-title">
+              962 Leek Road and Trent Terrace Sold-Price Trend (1995–2026)
+            </title>
+            <desc id="prices-trend-desc">
+              Line and scatter plot of 962 Leek Road freehold sales from 1998 (£13,500) to 2007
+              (£65,000), neighbouring ST1 6AT terrace sales up to 2026, and reference lines at
+              £92,833 (2026 postcode average) and £90,100 (3-year terraced average).
+            </desc>
+
+            {/* Horizontal grid lines & Y axis labels */}
+            {[0, 30000, 60000, 90000, 120000].map((val) => {
+              if (val > chartData.yCeil) return null;
+              const y = yForPrice(val);
+              return (
+                <g key={val}>
+                  <line
+                    x1={PAD_L}
+                    x2={SVG_W - PAD_R}
+                    y1={y}
+                    y2={y}
+                    stroke="#DFD8CC"
+                    strokeWidth="1"
+                  />
+                  <text
+                    x={PAD_L - 8}
+                    y={y + 4}
+                    textAnchor="end"
+                    fontSize="10"
+                    fill="#57524C"
+                    fontFamily="ui-monospace, SFMono-Regular, monospace"
+                  >
+                    {val === 0 ? '£0' : `£${val / 1000}k`}
+                  </text>
+                </g>
+              );
+            })}
+
+            {/* X axis year ticks */}
+            {[1995, 2000, 2005, 2010, 2015, 2020, 2026].map((yr) => {
+              const x = xForYear(yr);
+              return (
+                <g key={yr}>
+                  <line
+                    x1={x}
+                    x2={x}
+                    y1={PAD_T + plotH}
+                    y2={PAD_T + plotH + 4}
+                    stroke="#8C8377"
+                    strokeWidth="1"
+                  />
+                  <text
+                    x={x}
+                    y={SVG_H - 10}
+                    textAnchor="middle"
+                    fontSize="10"
+                    fill="#57524C"
+                    fontFamily="ui-monospace, SFMono-Regular, monospace"
+                  >
+                    {yr}
+                  </text>
+                </g>
+              );
+            })}
+
+            {/* Reference line: 2026 Postcode Avg £92,833 */}
+            <line
+              x1={PAD_L}
+              x2={SVG_W - PAD_R}
+              y1={yForPrice(AVG_2026_POSTCODE)}
+              y2={yForPrice(AVG_2026_POSTCODE)}
+              stroke="#6F4E37"
+              strokeWidth="1.25"
+              strokeDasharray="5 4"
+            />
+            <text
+              x={SVG_W - PAD_R - 2}
+              y={yForPrice(AVG_2026_POSTCODE) - 4}
+              textAnchor="end"
+              fontSize="9.5"
+              fill="#6F4E37"
+              fontFamily="ui-monospace, SFMono-Regular, monospace"
+            >
+              2026 avg £92,833
+            </text>
+
+            {/* Reference line: 3-yr terraced avg £90,100 */}
+            <line
+              x1={PAD_L}
+              x2={SVG_W - PAD_R}
+              y1={yForPrice(AVG_3YR_TERRACED)}
+              y2={yForPrice(AVG_3YR_TERRACED)}
+              stroke="#2B3A4A"
+              strokeWidth="1"
+              strokeDasharray="2 3"
+              opacity="0.7"
+            />
+            <text
+              x={PAD_L + 4}
+              y={yForPrice(AVG_3YR_TERRACED) + 11}
+              textAnchor="start"
+              fontSize="9.5"
+              fill="#2B3A4A"
+              fontFamily="ui-monospace, SFMono-Regular, monospace"
+            >
+              3-yr avg £90,100
+            </text>
+
+            {/* Terrace comparable scatter dots */}
+            {chartData.scatterPoints.map((pt) => {
+              const cx = xForYear(pt.year);
+              const cy = yForPrice(pt.price);
+              const isSelected = activeChartPointId === pt.id;
+              return (
+                // biome-ignore lint/a11y/useSemanticElements: SVG data point circle cannot use HTML button
+                <circle
+                  key={pt.id}
+                  cx={cx}
+                  cy={cy}
+                  r={isSelected ? 5.5 : 3.5}
+                  fill="#2B3A4A"
+                  fillOpacity={isSelected ? 1 : 0.65}
+                  stroke="#FFFFFF"
+                  strokeWidth="1"
+                  tabIndex={0}
+                  role="button"
+                  aria-label={`${pt.label}: ${pt.detail}`}
+                  onMouseEnter={() => setActiveChartPointId(pt.id)}
+                  onFocus={() => setActiveChartPointId(pt.id)}
+                  onMouseLeave={() => setActiveChartPointId(null)}
+                  onBlur={() => setActiveChartPointId(null)}
+                  className="cursor-pointer focus:outline-none"
+                />
+              );
+            })}
+
+            {/* No. 962 trend polyline */}
+            <polyline
+              fill="none"
+              stroke="#9E3B2E"
+              strokeWidth="2.5"
+              points={targetPolylinePoints}
+            />
+
+            {/* No. 962 interactive markers */}
+            {chartData.targetPoints.map((pt) => {
+              const cx = xForYear(pt.year);
+              const cy = yForPrice(pt.price);
+              const isSelected = activeChartPointId === pt.id;
+              return (
+                // biome-ignore lint/a11y/useSemanticElements: SVG data point circle cannot use HTML button
+                <circle
+                  key={pt.id}
+                  cx={cx}
+                  cy={cy}
+                  r={isSelected ? 7 : 5}
+                  fill="#9E3B2E"
+                  stroke="#FFFFFF"
+                  strokeWidth="1.5"
+                  tabIndex={0}
+                  role="button"
+                  aria-label={`${pt.label}: ${pt.detail}`}
+                  onMouseEnter={() => setActiveChartPointId(pt.id)}
+                  onFocus={() => setActiveChartPointId(pt.id)}
+                  onMouseLeave={() => setActiveChartPointId(null)}
+                  onBlur={() => setActiveChartPointId(null)}
+                  className="cursor-pointer focus:outline-none"
+                />
+              );
+            })}
+          </svg>
+
+          <div
+            aria-live="polite"
+            role="status"
+            className="mt-2 pt-2 border-t border-[#DFD8CC] text-xs font-mono-ref text-[#2B3A4A] min-h-[20px]"
+          >
+            {activeChartPoint ? (
+              <span>
+                <strong>{activeChartPoint.label}</strong>: {activeChartPoint.detail}
+              </span>
+            ) : (
+              <span className="text-[#57524C]">
+                Hover or Tab onto any plotted sale point to inspect its recorded price and date.
+              </span>
+            )}
+          </div>
+        </div>
+      </section>
+
       <section
         ref={benchmarkRef}
         className="bg-white rounded-xl border border-[#DFD8CC] p-6 space-y-4"
       >
+        <div className="flex flex-wrap items-start justify-between gap-3">
+          <div>
+            <h2 className="text-xl font-bold mb-1">
+              Full Terrace Sold-Price Benchmark (ST1 6AT, 115 Sales)
+            </h2>
+            <p className="prose-measure text-[#57524C]">
+              2026 postcode average: <strong className="tabular-nums">£92,833</strong> · 3-year
+              terraced average: <strong className="tabular-nums">£90,100</strong>. Covers all{' '}
+              <strong className="tabular-nums">{TERRACE_SALES.length}</strong> HMLR-recorded terrace
+              houses.
+            </p>
+          </div>
+          <div className="print-hidden flex items-center gap-1.5 shrink-0">
+            <button
+              type="button"
+              onClick={handleExportCsv}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[34px] rounded-lg border border-[#8C8377] bg-[#F7F4EE] text-[#2B3A4A] text-xs font-mono-ref hover:bg-[#EFEAE0] cursor-pointer"
+            >
+              <Download className="w-3.5 h-3.5" aria-hidden="true" />
+              <span>Export CSV</span>
+            </button>
+            <button
+              type="button"
+              onClick={handleExportJson}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[34px] rounded-lg border border-[#8C8377] bg-[#F7F4EE] text-[#2B3A4A] text-xs font-mono-ref hover:bg-[#EFEAE0] cursor-pointer"
+            >
+              <Download className="w-3.5 h-3.5" aria-hidden="true" />
+              <span>Export JSON</span>
+            </button>
+          </div>
+        </div>
+
         <div>
-          <h2 className="text-xl font-bold mb-1">
-            Full Terrace Sold-Price Benchmark (ST1 6AT, 115 Sales)
-          </h2>
-          <p className="prose-measure text-[#57524C]">
-            2026 postcode average: <strong className="tabular-nums">£92,833</strong> · 3-year
-            terraced average: <strong className="tabular-nums">£90,100</strong>. Covers all{' '}
-            <strong className="tabular-nums">{TERRACE_SALES.length}</strong> HMLR-recorded terrace
-            houses.
-          </p>
-          <div className="mt-2 flex flex-wrap items-center gap-1.5">
+          <div className="flex flex-wrap items-center gap-1.5">
             <span className="text-xs font-mono-ref text-[#57524C]">Shared sales source:</span>
             <CitationList sourceIds={[SHARED_HMLR_SOURCE_ID]} sources={SOURCES} compact />
           </div>
@@ -210,8 +588,19 @@ export default function PricesTab({
               {TERRACE_EPC_ONLY.map((entry, idx) => (
                 <span key={entry.houseNo}>
                   {idx > 0 ? ' and ' : ''}
-                  No. <strong className="font-mono-ref text-[#1E1C1A]">{entry.houseNo}</strong> (
-                  {entry.area}, {entry.epc}, EPC{' '}
+                  No.{' '}
+                  {onInspectHouse ? (
+                    <button
+                      type="button"
+                      onClick={() => handleInspectHouse(entry.houseNo)}
+                      className="font-mono-ref font-bold text-[#2B3A4A] underline decoration-dotted hover:text-[#9E3B2E] cursor-pointer"
+                    >
+                      {entry.houseNo}
+                    </button>
+                  ) : (
+                    <strong className="font-mono-ref text-[#1E1C1A]">{entry.houseNo}</strong>
+                  )}{' '}
+                  ({entry.area}, {entry.epc}, EPC{' '}
                   <span className="font-mono-ref">{entry.epcRef}</span>)
                 </span>
               ))}{' '}
@@ -257,6 +646,8 @@ export default function PricesTab({
               <option value="house:desc">House No. (High → Low)</option>
               <option value="latest:desc">Most Recent Price (High → Low)</option>
               <option value="latest:asc">Most Recent Price (Low → High)</option>
+              <option value="pricePerSqm:desc">£/m² (High → Low)</option>
+              <option value="pricePerSqm:asc">£/m² (Low → High)</option>
               <option value="latestDate:desc">Most Recent Date (Newest first)</option>
               <option value="earliest:asc">Earliest Price (Low → High)</option>
               <option value="area:desc">Floor Area (Largest first)</option>
@@ -355,6 +746,16 @@ export default function PricesTab({
                         {renderSortIcon('latest')}
                       </button>
                     </th>
+                    <th scope="col" aria-sort={ariaSortFor('pricePerSqm')} className="p-0">
+                      <button
+                        type="button"
+                        onClick={() => handleSort('pricePerSqm')}
+                        className="w-full min-h-[36px] py-2.5 px-3 inline-flex items-center gap-1 font-semibold uppercase tracking-wider cursor-pointer hover:text-[#9E3B2E] text-left"
+                      >
+                        <span>£/m²</span>
+                        {renderSortIcon('pricePerSqm')}
+                      </button>
+                    </th>
                     <th scope="col" className="py-2.5 px-3">
                       Notes &amp; Sources
                     </th>
@@ -365,6 +766,7 @@ export default function PricesTab({
                     const recordId = getPriceRecordId(row.houseNo);
                     const isFocused = focusedItemId === recordId;
                     const extraSources = getDistinctSources(row.sourceIds);
+                    const pricePerSqm = computePricePerSqm(row.latest, row.area);
                     return (
                       <tr
                         key={row.houseNo}
@@ -382,7 +784,18 @@ export default function PricesTab({
                           scope="row"
                           className="py-2.5 px-3 font-mono-ref tabular-nums font-semibold"
                         >
-                          {row.houseNo}
+                          {onInspectHouse ? (
+                            <button
+                              type="button"
+                              onClick={() => handleInspectHouse(row.houseNo)}
+                              aria-label={`Inspect No. ${row.houseNo} Leek Road in Terrace Bay Inspector`}
+                              className="text-[#2B3A4A] underline decoration-dotted hover:text-[#9E3B2E] cursor-pointer min-h-[24px] py-0.5"
+                            >
+                              {row.houseNo}
+                            </button>
+                          ) : (
+                            row.houseNo
+                          )}
                         </th>
                         <td className="py-2.5 px-3 text-xs tabular-nums">
                           <span className="inline-flex flex-wrap items-center gap-1.5">
@@ -401,6 +814,9 @@ export default function PricesTab({
                         </td>
                         <td className="py-2.5 px-3 font-mono-ref text-xs tabular-nums">
                           {row.latest}
+                        </td>
+                        <td className="py-2.5 px-3 font-mono-ref text-xs tabular-nums text-[#2B3A4A]">
+                          {pricePerSqm !== null ? `${formatGbp(pricePerSqm)}/m²` : '—'}
                         </td>
                         <td className="py-2.5 px-3 text-xs text-[#57524C] space-y-1">
                           <div>{row.notes}</div>
@@ -424,6 +840,7 @@ export default function PricesTab({
                 const recordId = getPriceRecordId(row.houseNo);
                 const isFocused = focusedItemId === recordId;
                 const extraSources = getDistinctSources(row.sourceIds);
+                const pricePerSqm = computePricePerSqm(row.latest, row.area);
                 return (
                   <article
                     key={row.houseNo}
@@ -439,7 +856,18 @@ export default function PricesTab({
                   >
                     <div className="flex items-center justify-between gap-2">
                       <h3 className="font-mono-ref text-base font-semibold text-[#1E1C1A] tabular-nums">
-                        No. {row.houseNo} Leek Road
+                        {onInspectHouse ? (
+                          <button
+                            type="button"
+                            onClick={() => handleInspectHouse(row.houseNo)}
+                            aria-label={`Inspect No. ${row.houseNo} Leek Road in Terrace Bay Inspector`}
+                            className="text-left text-[#2B3A4A] underline decoration-dotted hover:text-[#9E3B2E] cursor-pointer"
+                          >
+                            No. {row.houseNo} Leek Road
+                          </button>
+                        ) : (
+                          <>No. {row.houseNo} Leek Road</>
+                        )}
                         {row.isTarget && (
                           <span className="ml-2 text-xs px-2 py-0.5 rounded bg-[#9E3B2E] text-white">
                             Target
@@ -457,8 +885,14 @@ export default function PricesTab({
                         )}
                       </span>
                     </div>
-                    <p className="text-copy-meta text-[#57524C]">
-                      <strong>Area:</strong> {row.area}
+                    <p className="text-copy-meta text-[#57524C] flex flex-wrap items-center justify-between gap-2">
+                      <span>
+                        <strong>Area:</strong> {row.area}
+                      </span>
+                      <span className="font-mono-ref text-xs text-[#2B3A4A]">
+                        <strong>£/m²:</strong>{' '}
+                        {pricePerSqm !== null ? `${formatGbp(pricePerSqm)}/m²` : '—'}
+                      </span>
                     </p>
                     <dl className="grid grid-cols-2 gap-2 pt-1">
                       <div className="bg-white rounded-lg p-2.5 border border-[#DFD8CC]">

@@ -80,6 +80,62 @@ export interface GuidedTourStop {
   sourceIds: SourceId[];
 }
 
+export interface GuidedTour {
+  id: string;
+  title: string;
+  shortTitle: string;
+  subtitle: string;
+  routeColor: string;
+  routeDashed?: boolean;
+  stops: readonly GuidedTourStop[];
+}
+
+export interface LocalMapPlate {
+  layerId: MapBaseLayer['id'] | HistoricOverlayLayer['id'];
+  label: string;
+  imageFile: string;
+  bounds: [[number, number], [number, number]];
+}
+
+export const LOCAL_MAP_PLATES: Readonly<Record<LocalMapPlate['layerId'], LocalMapPlate>> = {
+  osm: {
+    layerId: 'osm',
+    label: 'Local OpenStreetMap Corridor Plate (Dec 2026)',
+    imageFile: 'osm_corridor_overview.png',
+    bounds: [
+      [53.0202, -2.1645],
+      [53.0332, -2.1412],
+    ],
+  },
+  'esri-aerial': {
+    layerId: 'esri-aerial',
+    label: 'Local Bucknall Park & Terrace Aerial Plate (2024)',
+    imageFile: 'commons_2024_aerial_bucknall_park_pond.jpg',
+    bounds: [
+      [53.0215, -2.1615],
+      [53.0322, -2.1435],
+    ],
+  },
+  'nls-6inch': {
+    layerId: 'nls-6inch',
+    label: 'Local 1883–1894 OS Six-Inch Staffs 012-SW Plate',
+    imageFile: 'commons_1883_1894_os_six_inch_staffs_012_sw.jpg',
+    bounds: [
+      [53.0185, -2.1675],
+      [53.0355, -2.1385],
+    ],
+  },
+  'nls-1inch': {
+    layerId: 'nls-1inch',
+    label: 'Local 1947 OS One-Inch Sheet 110 Plate',
+    imageFile: 'commons_1947_os_one_inch_sheet_110.jpg',
+    bounds: [
+      [53.0155, -2.1725],
+      [53.0385, -2.1325],
+    ],
+  },
+};
+
 export const CORRIDOR_CENTER = {
   lat: 53.02656,
   lon: -2.15276,
@@ -988,9 +1044,51 @@ export const MAP_LANDMARKS: readonly MapLandmark[] = [
     imageFile: 'commons_2019_winding_hole_birches_head_6370349.jpg',
     sourceIds: ['sro_d3191_1_2', 'tna_cou1_231'],
   },
+  {
+    id: 'berry-hill-colliery',
+    title: 'Berry Hill Colliery & Spoil Heap Corridor',
+    shortTitle: 'Berry Hill Colliery',
+    category: 'Geology & Mining',
+    isCoreLandmark: false,
+    lat: 53.0198,
+    lon: -2.1558,
+    gridRef: 'SJ 896 469',
+    gridSquare: 'SJ8946',
+    era: '19th–20th Century',
+    summary:
+      'Major North Staffordshire deep-mining complex south of Bucknall & Northwood Station whose towering spoil heap framed the 1963 Bert Bentley railway view (Past Track 38374) and sits within the documented Coal Measures workings.',
+    imageFile: 'pasttrack_1963_bucknall_station_south_38374.jpg',
+    secondaryImageFiles: ['coal_mine_entries_2026.png', 'coal_shallow_workings_2026.png'],
+    sourceIds: ['pasttrack_38374', 'coal_authority_2026', 'bgs_geology'],
+  },
+  {
+    id: 'potteries-loop-line',
+    title: 'Potteries Loop Line Junction Corridor',
+    shortTitle: 'Potteries Loop Line',
+    category: 'Historic Photo',
+    isCoreLandmark: false,
+    lat: 53.0308,
+    lon: -2.1645,
+    gridRef: 'SJ 890 481',
+    gridSquare: 'SJ8948',
+    era: '1873–1964 (MACE Film Archive)',
+    summary:
+      'North Staffordshire Railway’s Potteries Loop Line through Hanley and Etruria immediately west of the Biddulph Valley mineral branch, captured in its final months of passenger operation by ATV Midlands on 23 September 1964 (MACE Archive).',
+    imageFile: 'commons_1962_os_one_inch_sheet_110.jpg',
+    secondaryImageFiles: [
+      'commons_2019_disused_railway_bridge_canal_6080362.jpg',
+      'commons_1947_os_one_inch_sheet_110.jpg',
+    ],
+    sourceIds: [
+      'mace_1964_potteries_loop_line',
+      'cheshire_east_biddulph',
+      'tna_rail532_47',
+      'tna_rail1057_3039',
+    ],
+  },
 ];
 
-export const GUIDED_TOUR_STOPS: readonly GuidedTourStop[] = [
+const CHRONOLOGICAL_ERA_STOPS: readonly GuidedTourStop[] = [
   {
     id: 'tour-1840-turnpike-tithe',
     stepNumber: 1,
@@ -1165,6 +1263,181 @@ export const GUIDED_TOUR_STOPS: readonly GuidedTourStop[] = [
     ],
   },
 ];
+
+const INDUSTRIAL_MINING_RAILWAY_STOPS: readonly GuidedTourStop[] = [
+  {
+    id: 'ind-hanley-bucknall-colliery',
+    stepNumber: 1,
+    era: '1869–1905',
+    title: 'Hanley & Bucknall Colliery (Fellbrook)',
+    shortTitle: 'Fellbrook Colliery',
+    landmarkId: 'hanley-bucknall-colliery',
+    zoom: 16,
+    baseLayerId: 'osm',
+    historicLayerId: 'nls-6inch',
+    historicOpacity: 80,
+    activeWmsIds: ['bgs-linear', 'bgs-artificial'],
+    showTerraceOutline: false,
+    narrative:
+      'Deep-mined seams beneath Fellbrook powered Bucknall’s late-Victorian expansion. Company registrations (TNA BT 31), the 1869 House of Commons Return, and the 1892 Alcock lease opinion anchor this colliery directly beside the Biddulph Valley mineral branch.',
+    layerNote: 'OS 6-inch (80% opacity) + BGS Coal Seams & Artificial Ground',
+    imageFiles: [
+      'potteries_1880_os_hanley_bucknall_colliery.png',
+      'coal_shallow_workings_2026.png',
+      'potteries_goodwin_foundry_casting.jpg',
+    ],
+    sourceIds: [
+      'hoc_return_1869_colliery',
+      'tna_bt31_1963_8315',
+      'mining_journal_1885_colliery',
+      'tna_sd4842_42_72',
+    ],
+  },
+  {
+    id: 'ind-berry-hill-colliery',
+    stepNumber: 2,
+    era: '1880s–1963',
+    title: 'Berry Hill Colliery & Spoil Horizon',
+    shortTitle: 'Berry Hill Colliery',
+    landmarkId: 'berry-hill-colliery',
+    zoom: 15,
+    baseLayerId: 'osm',
+    historicLayerId: 'nls-6inch',
+    historicOpacity: 75,
+    activeWmsIds: ['bgs-bedrock', 'bgs-linear'],
+    showTerraceOutline: false,
+    narrative:
+      'Looking south along the Biddulph Valley metals from Bucknall & Northwood Station in September 1963, Berry Hill Colliery’s spoil heap dominated the valley skyline. BGS Coal Measures mapping shows the contiguous productive seams running beneath the Leek Road corridor.',
+    layerNote: 'OS 6-inch (75% opacity) + BGS Bedrock & Coal Seams',
+    imageFiles: [
+      'pasttrack_1963_bucknall_station_south_38374.jpg',
+      'coal_mine_entries_2026.png',
+      'bgs_geology_st1_6at.png',
+    ],
+    sourceIds: ['pasttrack_38374', 'coal_authority_2026', 'bgs_geology'],
+  },
+  {
+    id: 'ind-bucknall-northwood-station',
+    stepNumber: 3,
+    era: '1859–1964',
+    title: 'Bucknall & Northwood Station & Mineral Line',
+    shortTitle: 'Bucknall Station',
+    landmarkId: 'bucknall-northwood-station',
+    zoom: 16,
+    baseLayerId: 'osm',
+    historicLayerId: 'nls-6inch',
+    historicOpacity: 75,
+    activeWmsIds: [],
+    showTerraceOutline: true,
+    narrative:
+      'Opened for mineral traffic in 1859–60 and passenger trains in June 1864, the North Staffordshire Railway’s Biddulph Valley line ran directly behind Trent Terrace’s rear gardens. Regular passenger trains ceased in 1956, the station closed in June 1962, and limestone freight survived until 1988.',
+    layerNote: 'OS 6-inch (75% opacity) + Trent Terrace Footprint',
+    imageFiles: [
+      'commons_1962_bucknall_northwood_station.jpg',
+      'pasttrack_1963_bucknall_station_35675.png',
+      'commons_2020_bucknall_northwood_station_6486867.jpg',
+    ],
+    sourceIds: [
+      'ukla_1894_railway_transfer',
+      'cheshire_east_biddulph',
+      'pasttrack_35675',
+      'commons_brooksbank_1962',
+    ],
+  },
+  {
+    id: 'ind-potteries-loop-line',
+    stepNumber: 4,
+    era: '1873–1964',
+    title: 'Potteries Loop Line & MACE 1964 Film Record',
+    shortTitle: 'Potteries Loop Line',
+    landmarkId: 'potteries-loop-line',
+    zoom: 15,
+    baseLayerId: 'osm',
+    historicLayerId: 'nls-1inch',
+    historicOpacity: 80,
+    activeWmsIds: [],
+    showTerraceOutline: false,
+    narrative:
+      'Immediately west across Hanley lay the Potteries Loop Line, linking the six towns with North Staffordshire’s mineral branches. ATV Midlands filmed the Loop Line on 23 September 1964 (MACE Archive) during the same post-Beeching era that Bert Bentley photographed Trent Terrace.',
+    layerNote: 'OS One-Inch (80% opacity) over Street Map',
+    imageFiles: [
+      'commons_1962_os_one_inch_sheet_110.jpg',
+      'commons_1947_os_one_inch_sheet_110.jpg',
+      'commons_2019_disused_railway_bridge_canal_6080362.jpg',
+    ],
+    sourceIds: ['mace_1964_potteries_loop_line', 'tna_rail532_47', 'tna_rail1057_3039'],
+  },
+  {
+    id: 'ind-caldon-canal-corridor',
+    stepNumber: 5,
+    era: '1777–1964',
+    title: 'Caldon Canal Towpath, Bridges & Winding Hole',
+    shortTitle: 'Caldon Canal',
+    landmarkId: 'caldon-canal-cromer-road-bridge',
+    zoom: 16,
+    baseLayerId: 'osm',
+    historicLayerId: 'nls-6inch',
+    historicOpacity: 65,
+    activeWmsIds: [],
+    showTerraceOutline: false,
+    narrative:
+      'Built to haul limestone from Cauldon Low to the Potteries’ ironworks and kilns, the Caldon Canal runs parallel to Leek Road less than 450 metres west of No. 962. Cromer Road Bridge, the cast-iron towpath milemarker, and the Birches Head winding hole survive from this waterway corridor.',
+    layerNote: 'OS 6-inch (65% opacity) over Street Map',
+    imageFiles: [
+      'commons_2011_cromer_road_bridge_northwood_2483507.jpg',
+      'commons_2019_caldon_canal_old_milemarker_6077232.jpg',
+      'commons_2019_winding_hole_birches_head_6370349.jpg',
+    ],
+    sourceIds: ['sro_d3191_1_2', 'tna_cou1_231', 'vch_staffs_vol8'],
+  },
+  {
+    id: 'ind-trent-terrace-miners-railmen',
+    stepNumber: 6,
+    era: '1900–2026',
+    title: 'Trent Terrace — Homes for Railwaymen, Colliers & Foundry Workers',
+    shortTitle: '962 Leek Road',
+    landmarkId: '962-leek-road',
+    zoom: 17,
+    baseLayerId: 'esri-aerial',
+    historicLayerId: 'nls-6inch',
+    historicOpacity: 35,
+    activeWmsIds: [],
+    showTerraceOutline: true,
+    narrative:
+      'Trent Terrace (938–1018 Leek Road) housed the workforce of this industrial triangle—including NSR apprentice fitter Pte Frank Proctor (No. 77), trade-union secretary and Lord Mayor G. J. Timmis (No. 61), and pottery/colliery households documented from 1910 to 2026.',
+    layerNote: 'OS 6-inch (35% opacity) over Aerial Satellite + Terrace Footprint',
+    imageFiles: [
+      'facade_966_964_962_leek_road.png',
+      'os_plan_964_962.png',
+      'pasttrack_1964_trent_terrace_rear.png',
+    ],
+    sourceIds: ['epc_962', 'fallen_railwaymen_proctor', 'thepotteries_timmis', 'osm_terrace'],
+  },
+];
+
+export const GUIDED_TOURS: readonly GuidedTour[] = [
+  {
+    id: 'chronological-era',
+    title: 'Guided Era Tour — Chronological Corridor Walkthrough',
+    shortTitle: 'Chronological Era',
+    subtitle: '6 stops tracing Bucknall & Trent Terrace from 1840 turnpike meadows to 2026',
+    routeColor: '#9A3412',
+    routeDashed: false,
+    stops: CHRONOLOGICAL_ERA_STOPS,
+  },
+  {
+    id: 'industrial-mining-railway',
+    title: 'Industrial Mining & Railway Tour',
+    shortTitle: 'Mining & Rail',
+    subtitle:
+      '6 stops across collieries, Biddulph Valley & Loop Line railways, and the Caldon Canal',
+    routeColor: '#3B6E8C',
+    routeDashed: true,
+    stops: INDUSTRIAL_MINING_RAILWAY_STOPS,
+  },
+];
+
+export const GUIDED_TOUR_STOPS: readonly GuidedTourStop[] = GUIDED_TOURS[0].stops;
 
 export function buildPanoramaxUrl(lat: number, lon: number): string {
   return `https://api.panoramax.xyz/#focus=map&map=17/${lat.toFixed(5)}/${lon.toFixed(5)}`;

@@ -1,11 +1,35 @@
-import { memo, startTransition, useEffect, useId, useMemo, useRef, useState } from 'react';
+import { MapPin, SplitSquareHorizontal } from 'lucide-react';
+import {
+  lazy,
+  memo,
+  Suspense,
+  startTransition,
+  useEffect,
+  useId,
+  useMemo,
+  useRef,
+  useState,
+} from 'react';
+import { COMPARISON_PAIRS, findComparisonForFile } from '../data/comparisonPairs';
 import { GALLERY_ITEMS } from '../data/galleryData';
 import type { GalleryCategory, GalleryItem } from '../data/types';
 import { matchesGalleryQuery, normalizeQuery } from '../utils/archiveSearch';
+import {
+  GALLERY_SORT_OPTIONS,
+  type GallerySortOrder,
+  getLicenceShortBadge,
+  getLicenceTier,
+  LANDMARK_BY_GALLERY_FILE,
+  LICENCE_TIER_OPTIONS,
+  type LicenceTier,
+  sortGalleryItems,
+} from '../utils/galleryFilters';
 import { EmptyFilterState } from './EmptyFilterState';
 import { PlateTriggerButton } from './PlateTriggerButton';
 import { ResponsivePicture } from './ResponsivePicture';
 import { SearchInput } from './SearchInput';
+
+const ImageComparisonViewer = lazy(() => import('./ImageComparisonViewer'));
 
 const GALLERY_CATEGORIES: ('All' | GalleryCategory)[] = [
   'All',
@@ -23,22 +47,51 @@ interface GalleryViewProps {
   category?: 'All' | GalleryCategory;
   onCategoryChange?: (cat: 'All' | GalleryCategory) => void;
   onSelectImage: (item: GalleryItem, contextItems: GalleryItem[]) => void;
+  onJumpToMap?: (landmarkId: string) => void;
   initialQuery?: string | null;
   onQueryChange?: (query: string) => void;
   focusRequestNonce?: number;
+  comparePairId?: string | null;
+  onComparePairChange?: (pairId: string | null) => void;
+  sortOrder?: GallerySortOrder;
+  onSortOrderChange?: (sort: GallerySortOrder) => void;
+  licenceTier?: LicenceTier;
+  onLicenceTierChange?: (lic: LicenceTier) => void;
+  geoOnly?: boolean;
+  onGeoOnlyChange?: (geo: boolean) => void;
 }
 
 const GalleryView = memo(function GalleryView({
   category,
   onCategoryChange,
   onSelectImage,
+  onJumpToMap,
   initialQuery,
   onQueryChange,
   focusRequestNonce = 0,
+  comparePairId: controlledComparePairId,
+  onComparePairChange,
+  sortOrder: controlledSortOrder,
+  onSortOrderChange,
+  licenceTier: controlledLicenceTier,
+  onLicenceTierChange,
+  geoOnly: controlledGeoOnly,
+  onGeoOnlyChange,
 }: GalleryViewProps) {
   const galleryId = useId();
   const [internalCategory, setInternalCategory] = useState<'All' | GalleryCategory>('All');
+  const [internalComparePairId, setInternalComparePairId] = useState<string | null>(null);
+  const [internalSortOrder, setInternalSortOrder] = useState<GallerySortOrder>('archive');
+  const [internalLicenceTier, setInternalLicenceTier] = useState<LicenceTier>('All');
+  const [internalGeoOnly, setInternalGeoOnly] = useState(false);
+
   const galleryCategory = category ?? internalCategory;
+  const activeComparePairId =
+    controlledComparePairId !== undefined ? controlledComparePairId : internalComparePairId;
+  const sortOrder = controlledSortOrder ?? internalSortOrder;
+  const licenceTier = controlledLicenceTier ?? internalLicenceTier;
+  const geoOnly = controlledGeoOnly ?? internalGeoOnly;
+  const isCompareMode = Boolean(activeComparePairId);
 
   const [keyword, setKeyword] = useState(initialQuery ?? '');
   const searchInputRef = useRef<HTMLInputElement | null>(null);
@@ -63,6 +116,38 @@ const GalleryView = memo(function GalleryView({
     onQueryChange?.(next);
   };
 
+  const setComparePair = (nextPairId: string | null) => {
+    if (onComparePairChange) {
+      onComparePairChange(nextPairId);
+    } else {
+      setInternalComparePairId(nextPairId);
+    }
+  };
+
+  const setSortOrder = (next: GallerySortOrder) => {
+    if (onSortOrderChange) {
+      onSortOrderChange(next);
+    } else {
+      setInternalSortOrder(next);
+    }
+  };
+
+  const setLicenceTier = (next: LicenceTier) => {
+    if (onLicenceTierChange) {
+      onLicenceTierChange(next);
+    } else {
+      setInternalLicenceTier(next);
+    }
+  };
+
+  const setGeoOnly = (next: boolean) => {
+    if (onGeoOnlyChange) {
+      onGeoOnlyChange(next);
+    } else {
+      setInternalGeoOnly(next);
+    }
+  };
+
   const categoryCounts = useMemo(() => {
     const counts = new Map<string, number>();
     counts.set('All', GALLERY_ITEMS.length);
@@ -72,13 +157,21 @@ const GalleryView = memo(function GalleryView({
     return counts;
   }, []);
 
+  const georeferencedCount = useMemo(
+    () => GALLERY_ITEMS.filter((item) => LANDMARK_BY_GALLERY_FILE.has(item.file)).length,
+    []
+  );
+
   const filteredGallery = useMemo(() => {
     const q = normalizeQuery(keyword);
-    return GALLERY_ITEMS.filter((item) => {
+    const matched = GALLERY_ITEMS.filter((item) => {
       if (galleryCategory !== 'All' && item.category !== galleryCategory) return false;
+      if (licenceTier !== 'All' && getLicenceTier(item.license) !== licenceTier) return false;
+      if (geoOnly && !LANDMARK_BY_GALLERY_FILE.has(item.file)) return false;
       return matchesGalleryQuery(item, q);
     });
-  }, [galleryCategory, keyword]);
+    return sortGalleryItems(matched, sortOrder);
+  }, [galleryCategory, licenceTier, geoOnly, keyword, sortOrder]);
 
   const handleCategoryChange = (cat: 'All' | GalleryCategory) => {
     startTransition(() => {
@@ -93,7 +186,7 @@ const GalleryView = memo(function GalleryView({
   return (
     <section className="space-y-5">
       <div className="bg-white rounded-2xl border border-[#E6DFD3] p-4 sm:p-5 space-y-4 shadow-xs">
-        <div className="flex flex-wrap items-start justify-between gap-2">
+        <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
             <h2 className="text-2xl font-bold text-[#1E1C1A]">
               Verified Archive Gallery ({GALLERY_ITEMS.length} Images)
@@ -103,60 +196,182 @@ const GalleryView = memo(function GalleryView({
               the collection.
             </p>
           </div>
-          <span className="text-xs font-medium text-[#57524C]" aria-live="polite" role="status">
-            {filteredGallery.length} of {GALLERY_ITEMS.length} pictures
-          </span>
-        </div>
 
-        <div className="print-hidden flex flex-col md:flex-row md:items-center justify-between gap-3 pt-2 border-t border-[#EFEAE0]">
-          <SearchInput
-            id="gallery-search"
-            inputRef={searchInputRef}
-            label="Search gallery captions, sources or dates"
-            value={keyword}
-            onChange={handleKeywordChange}
-            placeholder="Search caption, source or year…"
-            clearLabel="Clear gallery search"
-            widthClass="md:max-w-sm"
-            variant="editorial"
-          />
-
-          {/* biome-ignore lint/a11y/useSemanticElements: flex button toggle group uses ARIA group instead of fieldset */}
-          <div
-            className="flex flex-nowrap overflow-x-auto no-scrollbar sm:flex-wrap gap-1.5 pb-0.5"
-            role="group"
-            aria-label="Filter gallery by category"
-          >
-            {GALLERY_CATEGORIES.map((cat) => {
-              const count = categoryCounts.get(cat) ?? 0;
-              const active = galleryCategory === cat;
-              return (
-                <button
-                  key={cat}
-                  type="button"
-                  aria-pressed={active}
-                  onClick={() => handleCategoryChange(cat)}
-                  className={`shrink-0 whitespace-nowrap px-3.5 py-2 min-h-[40px] rounded-full text-xs font-semibold border cursor-pointer transition-colors ${
-                    active
-                      ? 'bg-[#1E1C1A] text-white border-[#1E1C1A]'
-                      : 'bg-[#FAF8F4] text-[#1E1C1A] border-[#D6CEC2] hover:bg-[#EFEAE0]'
-                  }`}
-                >
-                  {cat} ({count})
-                </button>
-              );
-            })}
+          <div className="flex flex-wrap items-center gap-2">
+            {/* Segmented Mode Switch: All Plates | Then & Now */}
+            {/* biome-ignore lint/a11y/useSemanticElements: segmented mode switcher uses ARIA group */}
+            <div
+              className="print-hidden inline-flex items-center gap-1 rounded-xl bg-[#EFEAE0] p-1 border border-[#DFD8CC]"
+              role="group"
+              aria-label="Gallery view mode"
+            >
+              <button
+                type="button"
+                aria-pressed={!isCompareMode}
+                onClick={() => setComparePair(null)}
+                className={`px-3 py-1.5 min-h-[34px] rounded-lg text-xs font-semibold cursor-pointer transition-colors ${
+                  !isCompareMode ? 'bg-[#1E1C1A] text-white' : 'text-[#1E1C1A] hover:bg-white/70'
+                }`}
+              >
+                All Plates ({GALLERY_ITEMS.length})
+              </button>
+              <button
+                type="button"
+                aria-pressed={isCompareMode}
+                onClick={() => setComparePair(activeComparePairId ?? COMPARISON_PAIRS[0].id)}
+                className={`inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[34px] rounded-lg text-xs font-semibold cursor-pointer transition-colors ${
+                  isCompareMode ? 'bg-[#9E3B2E] text-white' : 'text-[#1E1C1A] hover:bg-white/70'
+                }`}
+              >
+                <SplitSquareHorizontal className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>Then &amp; Now ({COMPARISON_PAIRS.length})</span>
+              </button>
+            </div>
+            {!isCompareMode && (
+              <span className="text-xs font-medium text-[#57524C]" aria-live="polite" role="status">
+                {filteredGallery.length} of {GALLERY_ITEMS.length} pictures
+              </span>
+            )}
           </div>
         </div>
+
+        {!isCompareMode && (
+          <div className="print-hidden space-y-3 pt-2 border-t border-[#EFEAE0]">
+            <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
+              <SearchInput
+                id="gallery-search"
+                inputRef={searchInputRef}
+                label="Search gallery captions, sources or dates"
+                value={keyword}
+                onChange={handleKeywordChange}
+                placeholder="Search caption, source or year…"
+                clearLabel="Clear gallery search"
+                widthClass="md:max-w-sm"
+                variant="editorial"
+              />
+
+              {/* biome-ignore lint/a11y/useSemanticElements: flex button toggle group uses ARIA group instead of fieldset */}
+              <div
+                className="flex flex-nowrap overflow-x-auto no-scrollbar sm:flex-wrap gap-1.5 pb-0.5"
+                role="group"
+                aria-label="Filter gallery by category"
+              >
+                {GALLERY_CATEGORIES.map((cat) => {
+                  const count = categoryCounts.get(cat) ?? 0;
+                  const active = galleryCategory === cat;
+                  return (
+                    <button
+                      key={cat}
+                      type="button"
+                      aria-pressed={active}
+                      onClick={() => handleCategoryChange(cat)}
+                      className={`shrink-0 whitespace-nowrap px-3.5 py-2 min-h-[40px] rounded-full text-xs font-semibold border cursor-pointer transition-colors ${
+                        active
+                          ? 'bg-[#1E1C1A] text-white border-[#1E1C1A]'
+                          : 'bg-[#FAF8F4] text-[#1E1C1A] border-[#D6CEC2] hover:bg-[#EFEAE0]'
+                      }`}
+                    >
+                      {cat} ({count})
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* Sorting, Licence Tier & Georeferenced Filter Row */}
+            <div className="flex flex-wrap items-center justify-between gap-2.5 pt-1">
+              <div className="flex flex-wrap items-center gap-1.5">
+                {/* biome-ignore lint/a11y/useSemanticElements: licence tier filter pills use ARIA group */}
+                <div
+                  className="flex flex-wrap items-center gap-1.5"
+                  role="group"
+                  aria-label="Filter gallery by licence tier"
+                >
+                  {LICENCE_TIER_OPTIONS.map((opt) => {
+                    const active = licenceTier === opt.value;
+                    return (
+                      <button
+                        key={opt.value}
+                        type="button"
+                        aria-pressed={active}
+                        onClick={() => setLicenceTier(opt.value)}
+                        className={`px-2.5 py-1 min-h-[32px] rounded-full text-xs font-medium border cursor-pointer transition-colors ${
+                          active
+                            ? 'bg-[#2B3A4A] text-white border-[#2B3A4A]'
+                            : 'bg-[#FAF8F4] text-[#57524C] border-[#D6CEC2] hover:bg-[#EFEAE0]'
+                        }`}
+                      >
+                        {opt.label}
+                      </button>
+                    );
+                  })}
+                </div>
+
+                <button
+                  type="button"
+                  aria-pressed={geoOnly}
+                  onClick={() => setGeoOnly(!geoOnly)}
+                  className={`inline-flex items-center gap-1 px-2.5 py-1 min-h-[32px] rounded-full text-xs font-medium border cursor-pointer transition-colors ${
+                    geoOnly
+                      ? 'bg-[#1F4E5F] text-white border-[#1F4E5F]'
+                      : 'bg-[#FAF8F4] text-[#1F4E5F] border-[#D6CEC2] hover:bg-[#EFEAE0]'
+                  }`}
+                >
+                  <MapPin className="w-3.5 h-3.5" aria-hidden="true" />
+                  <span>Georeferenced only ({georeferencedCount})</span>
+                </button>
+              </div>
+
+              <div className="flex items-center gap-2">
+                <label
+                  htmlFor="gallery-sort-select"
+                  className="text-xs font-mono-ref text-[#57524C]"
+                >
+                  Sort by:
+                </label>
+                <select
+                  id="gallery-sort-select"
+                  value={sortOrder}
+                  onChange={(e) => setSortOrder(e.target.value as GallerySortOrder)}
+                  className="min-h-[34px] px-2.5 py-1 rounded-lg bg-[#FAF8F4] border border-[#D6CEC2] text-xs font-medium text-[#1E1C1A]"
+                >
+                  {GALLERY_SORT_OPTIONS.map((opt) => (
+                    <option key={opt.value} value={opt.value}>
+                      {opt.label}
+                    </option>
+                  ))}
+                </select>
+              </div>
+            </div>
+          </div>
+        )}
       </div>
 
-      {filteredGallery.length === 0 ? (
+      {isCompareMode && activeComparePairId ? (
+        <Suspense
+          fallback={
+            <div className="rounded-2xl border border-[#E6DFD3] bg-white p-8 text-center text-sm text-[#57524C]">
+              Loading Then &amp; Now comparison viewer…
+            </div>
+          }
+        >
+          <ImageComparisonViewer
+            selectedPairId={activeComparePairId}
+            onSelectPair={(pairId) => setComparePair(pairId)}
+            onSelectImage={onSelectImage}
+            onJumpToMap={onJumpToMap}
+          />
+        </Suspense>
+      ) : filteredGallery.length === 0 ? (
         <EmptyFilterState
-          message="No pictures match the current category and search filter."
+          message="No pictures match the current category, licence, and search filters."
           resetLabel="Reset gallery filters"
           onReset={() => {
             handleKeywordChange('');
             handleCategoryChange('All');
+            setLicenceTier('All');
+            setGeoOnly(false);
+            setSortOrder('archive');
           }}
           variant="editorial"
         />
@@ -165,6 +380,9 @@ const GalleryView = memo(function GalleryView({
           {filteredGallery.map((item, idx) => {
             const isDocument = item.variant?.profile === 'document-lossless';
             const captionId = `${galleryId}-caption-${idx}`;
+            const comparisonPair = findComparisonForFile(item.file);
+            const landmarkId = LANDMARK_BY_GALLERY_FILE.get(item.file);
+            const licenceBadge = getLicenceShortBadge(item.license);
             return (
               <figure
                 key={item.file}
@@ -206,6 +424,39 @@ const GalleryView = memo(function GalleryView({
                     <span className="font-semibold text-[#9E3B2E]">{item.date}</span>
                     {item.source ? ` · ${item.source}` : ''}
                   </p>
+                  <div className="relative z-10 flex flex-wrap items-center justify-between gap-1.5 pt-1">
+                    <span className="text-[10px] font-mono-ref px-1.5 py-0.5 rounded bg-[#F7F4EE] text-[#57524C] border border-[#DFD8CC]">
+                      {licenceBadge}
+                    </span>
+                    <div className="print-hidden flex items-center gap-1">
+                      {comparisonPair && (
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            setComparePair(comparisonPair.id);
+                          }}
+                          className="inline-flex items-center gap-1 px-2 py-0.5 min-h-[24px] rounded bg-[#9E3B2E]/10 text-[#9E3B2E] border border-[#9E3B2E]/30 hover:bg-[#9E3B2E] hover:text-white text-[11px] font-semibold cursor-pointer transition-colors"
+                        >
+                          <SplitSquareHorizontal className="w-3 h-3" aria-hidden="true" />
+                          <span>Compare</span>
+                        </button>
+                      )}
+                      {landmarkId && onJumpToMap && (
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            onJumpToMap(landmarkId);
+                          }}
+                          className="inline-flex items-center gap-1 px-2 py-0.5 min-h-[24px] rounded bg-[#1F4E5F]/10 text-[#1F4E5F] border border-[#1F4E5F]/30 hover:bg-[#1F4E5F] hover:text-white text-[11px] font-semibold cursor-pointer transition-colors"
+                        >
+                          <MapPin className="w-3 h-3" aria-hidden="true" />
+                          <span>View on map</span>
+                        </button>
+                      )}
+                    </div>
+                  </div>
                 </figcaption>
               </figure>
             );

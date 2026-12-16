@@ -1143,6 +1143,14 @@ export const SOURCES = {
     archiveRef: 'TLA ACC/2983/255/1-46',
     url: 'https://discovery.nationalarchives.gov.uk/details/r/26fb6f04-f982-4c19-874e-945c09fdade4',
   },
+  mace_1964_potteries_loop_line: {
+    id: 'mace_1964_potteries_loop_line',
+    label: 'MACE Archive — Look Around: Potteries Loop Line (23 Sep 1964)',
+    repository: 'Media Archive for Central England (MACE)',
+    sourceTier: 'primary',
+    archiveRef: 'ATV Midlands, 23 September 1964',
+    url: 'https://www.macearchive.org/films/look-around-23091964-potteries',
+  },
 } as const satisfies Record<string, SourceRecord>;
 
 export type SourceId = keyof typeof SOURCES;

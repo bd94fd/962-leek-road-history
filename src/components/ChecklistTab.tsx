@@ -1,9 +1,29 @@
-import { CheckCircle2, Circle } from 'lucide-react';
-import { useContext, useEffect, useMemo, useRef, useState } from 'react';
+import {
+  AlertTriangle,
+  Check,
+  CheckCircle2,
+  Circle,
+  Copy,
+  Download,
+  Lock,
+  RotateCcw,
+  Upload,
+} from 'lucide-react';
+import {
+  type ChangeEvent,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from 'react';
 import { CHECKLIST } from '../data/checklistData';
 import { SOURCES } from '../data/sources';
 import { useRecordFocusHandoff } from '../hooks/useRecordFocusHandoff';
 import { matchesChecklistQuery, normalizeQuery } from '../utils/archiveSearch';
+import { copyTextToClipboard } from '../utils/citationFormat';
+import { buildChecklistCsv, buildChecklistJson, downloadTextFile } from '../utils/dataExport';
 import { getChecklistRecordId } from '../utils/recordIds';
 import { CitationList, PrintModeContext } from './CitationList';
 import { EmptyFilterState } from './EmptyFilterState';
@@ -13,6 +33,12 @@ const STORAGE_KEY = 'leek962-checklist';
 
 type StatusFilter = 'all' | 'remaining' | 'completed';
 
+interface ChecklistStorageV2 {
+  version: 2;
+  doneIds: string[];
+  notes: Record<string, string>;
+}
+
 interface ChecklistTabProps {
   focusedItemId?: string | null;
   focusRequestNonce?: number;
@@ -20,6 +46,38 @@ interface ChecklistTabProps {
   onQueryChange?: (query: string) => void;
   onClearFocus?: () => void;
   onReturnToSearch?: () => void;
+}
+
+function loadInitialChecklistState(): { doneIds: string[]; notes: Record<string, string> } {
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (!saved) return { doneIds: [], notes: {} };
+    const parsed: unknown = JSON.parse(saved);
+    if (Array.isArray(parsed)) {
+      return {
+        doneIds: parsed.filter((id): id is string => typeof id === 'string'),
+        notes: {},
+      };
+    }
+    if (parsed && typeof parsed === 'object') {
+      const obj = parsed as Partial<ChecklistStorageV2>;
+      const doneIds = Array.isArray(obj.doneIds)
+        ? obj.doneIds.filter((id): id is string => typeof id === 'string')
+        : [];
+      const notes: Record<string, string> = {};
+      if (obj.notes && typeof obj.notes === 'object') {
+        for (const [key, val] of Object.entries(obj.notes)) {
+          if (typeof val === 'string' && val.length > 0) {
+            notes[key] = val;
+          }
+        }
+      }
+      return { doneIds, notes };
+    }
+    return { doneIds: [], notes: {} };
+  } catch {
+    return { doneIds: [], notes: {} };
+  }
 }
 
 export default function ChecklistTab({
@@ -31,23 +89,19 @@ export default function ChecklistTab({
   onReturnToSearch,
 }: ChecklistTabProps) {
   const isPrinting = useContext(PrintModeContext);
-  const [doneIds, setDoneIds] = useState<string[]>(() => {
-    try {
-      const saved = localStorage.getItem(STORAGE_KEY);
-      if (!saved) return [];
-      const parsed: unknown = JSON.parse(saved);
-      return Array.isArray(parsed)
-        ? parsed.filter((id): id is string => typeof id === 'string')
-        : [];
-    } catch {
-      return [];
-    }
-  });
+  const initialState = useMemo(() => loadInitialChecklistState(), []);
+  const [doneIds, setDoneIds] = useState<string[]>(initialState.doneIds);
+  const [notes, setNotes] = useState<Record<string, string>>(initialState.notes);
+  const [storageError, setStorageError] = useState<string | null>(null);
+  const [copiedBackup, setCopiedBackup] = useState(false);
+  const [restoreFeedback, setRestoreFeedback] = useState<string | null>(null);
+  const [confirmingReset, setConfirmingReset] = useState(false);
 
   const [statusFilter, setStatusFilter] = useState<StatusFilter>('all');
   const [keyword, setKeyword] = useState(initialQuery ?? '');
   const listRef = useRef<HTMLDivElement | null>(null);
   const searchInputRef = useRef<HTMLInputElement | null>(null);
+  const restoreInputRef = useRef<HTMLInputElement | null>(null);
   const lastQueryFocusNonceRef = useRef(0);
 
   useEffect(() => {
@@ -77,13 +131,25 @@ export default function ChecklistTab({
     [focusedItemId]
   );
 
-  useEffect(() => {
+  const persistState = useCallback((nextDone: string[], nextNotes: Record<string, string>) => {
+    const payload: ChecklistStorageV2 = {
+      version: 2,
+      doneIds: nextDone,
+      notes: nextNotes,
+    };
     try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(doneIds));
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+      setStorageError(null);
     } catch {
-      // ignore storage errors
+      setStorageError(
+        'Could not save checklist progress to browser storage (storage full or restricted). Use Copy backup or Backup JSON to avoid losing notes.'
+      );
     }
-  }, [doneIds]);
+  }, []);
+
+  useEffect(() => {
+    persistState(doneIds, notes);
+  }, [doneIds, notes, persistState]);
 
   const isItemCompleted = (itemId: string) => {
     const item = CHECKLIST.find((entry) => entry.id === itemId);
@@ -96,6 +162,99 @@ export default function ChecklistTab({
     setDoneIds((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]));
   };
 
+  const updateNote = (id: string, value: string) => {
+    setNotes((prev) => {
+      if (!value) {
+        const next = { ...prev };
+        delete next[id];
+        return next;
+      }
+      return { ...prev, [id]: value };
+    });
+  };
+
+  const handleCopyBackup = async () => {
+    const payload: ChecklistStorageV2 = { version: 2, doneIds, notes };
+    const ok = await copyTextToClipboard(JSON.stringify(payload, null, 2));
+    if (ok) {
+      setCopiedBackup(true);
+      window.setTimeout(() => setCopiedBackup(false), 1800);
+    }
+  };
+
+  const handleDownloadBackup = () => {
+    const payload: ChecklistStorageV2 = { version: 2, doneIds, notes };
+    downloadTextFile(
+      '962-leek-road-checklist-backup.json',
+      JSON.stringify(payload, null, 2),
+      'application/json;charset=utf-8'
+    );
+  };
+
+  const handleRestoreFile = async (event: ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0];
+    event.target.value = '';
+    if (!file) return;
+    try {
+      const text = await file.text();
+      const parsed: unknown = JSON.parse(text);
+      const validIds = new Set(CHECKLIST.map((c) => c.id));
+      let nextDone: string[] = [];
+      const nextNotes: Record<string, string> = {};
+
+      if (Array.isArray(parsed)) {
+        nextDone = parsed.filter((id): id is string => typeof id === 'string' && validIds.has(id));
+      } else if (parsed && typeof parsed === 'object') {
+        const obj = parsed as Partial<ChecklistStorageV2>;
+        if (Array.isArray(obj.doneIds)) {
+          nextDone = obj.doneIds.filter(
+            (id): id is string => typeof id === 'string' && validIds.has(id)
+          );
+        }
+        if (obj.notes && typeof obj.notes === 'object') {
+          for (const [k, v] of Object.entries(obj.notes)) {
+            if (validIds.has(k) && typeof v === 'string' && v.trim().length > 0) {
+              nextNotes[k] = v;
+            }
+          }
+        }
+      } else {
+        throw new Error('Invalid backup format');
+      }
+
+      setDoneIds(nextDone);
+      setNotes(nextNotes);
+      setRestoreFeedback(
+        `Restored ${nextDone.length} completed step${nextDone.length === 1 ? '' : 's'} and ${Object.keys(nextNotes).length} note${Object.keys(nextNotes).length === 1 ? '' : 's'}.`
+      );
+    } catch {
+      setRestoreFeedback('Could not restore backup: please select a valid checklist JSON file.');
+    }
+  };
+
+  const handleConfirmReset = () => {
+    setDoneIds([]);
+    setNotes({});
+    setConfirmingReset(false);
+    setRestoreFeedback('Cleared local checklist progress and research notes.');
+  };
+
+  const handleExportCsv = () => {
+    downloadTextFile(
+      '962-leek-road-archive-checklist.csv',
+      buildChecklistCsv(CHECKLIST, doneIds, notes),
+      'text/csv;charset=utf-8'
+    );
+  };
+
+  const handleExportJson = () => {
+    downloadTextFile(
+      '962-leek-road-archive-checklist.json',
+      buildChecklistJson(CHECKLIST, doneIds, notes),
+      'application/json;charset=utf-8'
+    );
+  };
+
   const completedCount = CHECKLIST.filter((item) => isItemCompleted(item.id)).length;
   const remainingCount = CHECKLIST.length - completedCount;
 
@@ -105,9 +264,11 @@ export default function ChecklistTab({
       const checked = item.repositoryStatus === 'verified' || doneIds.includes(item.id);
       if (statusFilter === 'completed' && !checked) return false;
       if (statusFilter === 'remaining' && checked) return false;
-      return matchesChecklistQuery(item, q);
+      if (!q) return true;
+      const noteText = notes[item.id] ?? '';
+      return matchesChecklistQuery(item, q) || noteText.toLowerCase().includes(q);
     });
-  }, [doneIds, statusFilter, keyword]);
+  }, [doneIds, notes, statusFilter, keyword]);
 
   const isFocusedVisible = useMemo(
     () =>
@@ -155,7 +316,46 @@ export default function ChecklistTab({
         </span>
       </div>
 
-      {/* Status Filter Pills & Keyword Filter */}
+      {/* Storage Error Alert */}
+      {storageError && (
+        <div
+          role="alert"
+          className="print-hidden rounded-lg bg-[#9E3B2E]/10 border border-[#9E3B2E] p-3.5 text-xs text-[#1E1C1A] flex flex-wrap items-center justify-between gap-3"
+        >
+          <div className="flex items-start gap-2 min-w-0">
+            <AlertTriangle className="w-4 h-4 text-[#9E3B2E] shrink-0 mt-0.5" aria-hidden="true" />
+            <span>{storageError}</span>
+          </div>
+          <div className="flex items-center gap-2 shrink-0">
+            <button
+              type="button"
+              onClick={() => persistState(doneIds, notes)}
+              className="px-2.5 py-1 min-h-[28px] rounded bg-[#9E3B2E] text-white font-semibold hover:bg-[#822F24] cursor-pointer"
+            >
+              Retry save
+            </button>
+            <button
+              type="button"
+              onClick={() => void handleCopyBackup()}
+              className="inline-flex items-center gap-1 px-2.5 py-1 min-h-[28px] rounded bg-white border border-[#8C8377] text-[#2B3A4A] font-semibold hover:bg-[#EFEAE0] cursor-pointer"
+            >
+              {copiedBackup ? (
+                <>
+                  <Check className="w-3.5 h-3.5" aria-hidden="true" />
+                  <span>Copied</span>
+                </>
+              ) : (
+                <>
+                  <Copy className="w-3.5 h-3.5" aria-hidden="true" />
+                  <span>Copy backup</span>
+                </>
+              )}
+            </button>
+          </div>
+        </div>
+      )}
+
+      {/* Status Filter Pills, Keyword Filter & Data Utilities */}
       <div className="print-hidden space-y-3 pt-1 pb-2 border-b border-[#DFD8CC]">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <SearchInput
@@ -164,44 +364,135 @@ export default function ChecklistTab({
             label="Filter archive checklist by keyword or reference"
             value={keyword}
             onChange={handleKeywordChange}
-            placeholder="Filter checklist by keyword or reference…"
+            placeholder="Filter checklist by keyword, reference or notes…"
             clearLabel="Clear checklist filter"
           />
           <span className="text-xs font-mono-ref text-[#57524C]" aria-live="polite" role="status">
             Showing {filteredItems.length} of {CHECKLIST.length} archive tasks
           </span>
         </div>
-        {/* biome-ignore lint/a11y/useSemanticElements: flex button toggle group uses ARIA group instead of fieldset */}
-        <div
-          className="flex flex-wrap gap-1.5"
-          role="group"
-          aria-label="Filter checklist by status"
-        >
-          {(
-            [
-              { id: 'all', label: `All (${CHECKLIST.length})` },
-              { id: 'remaining', label: `Remaining (${remainingCount})` },
-              { id: 'completed', label: `Completed (${completedCount})` },
-            ] as const
-          ).map((tab) => {
-            const active = statusFilter === tab.id;
-            return (
+
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          {/* biome-ignore lint/a11y/useSemanticElements: flex button toggle group uses ARIA group instead of fieldset */}
+          <div
+            className="flex flex-wrap gap-1.5"
+            role="group"
+            aria-label="Filter checklist by status"
+          >
+            {(
+              [
+                { id: 'all', label: `All (${CHECKLIST.length})` },
+                { id: 'remaining', label: `Remaining (${remainingCount})` },
+                { id: 'completed', label: `Completed (${completedCount})` },
+              ] as const
+            ).map((tab) => {
+              const active = statusFilter === tab.id;
+              return (
+                <button
+                  key={tab.id}
+                  type="button"
+                  aria-pressed={active}
+                  onClick={() => setStatusFilter(tab.id)}
+                  className={`px-3 py-1.5 min-h-[36px] rounded-full text-xs font-medium border cursor-pointer transition-colors ${
+                    active
+                      ? 'bg-[#2B3A4A] text-white border-[#2B3A4A]'
+                      : 'bg-[#EFEAE0] text-[#1E1C1A] border-[#8C8377] hover:bg-[#DFD8CC]'
+                  }`}
+                >
+                  {tab.label}
+                </button>
+              );
+            })}
+          </div>
+
+          <div className="flex flex-wrap items-center gap-1.5">
+            <button
+              type="button"
+              onClick={handleExportCsv}
+              className="inline-flex items-center gap-1 px-2.5 py-1.5 min-h-[32px] rounded-lg border border-[#8C8377] bg-[#F7F4EE] text-[#2B3A4A] text-xs font-mono-ref hover:bg-[#EFEAE0] cursor-pointer"
+            >
+              <Download className="w-3.5 h-3.5" aria-hidden="true" />
+              <span>Export CSV</span>
+            </button>
+            <button
+              type="button"
+              onClick={handleExportJson}
+              className="inline-flex items-center gap-1 px-2.5 py-1.5 min-h-[32px] rounded-lg border border-[#8C8377] bg-[#F7F4EE] text-[#2B3A4A] text-xs font-mono-ref hover:bg-[#EFEAE0] cursor-pointer"
+            >
+              <Download className="w-3.5 h-3.5" aria-hidden="true" />
+              <span>Export JSON</span>
+            </button>
+            <button
+              type="button"
+              onClick={handleDownloadBackup}
+              className="inline-flex items-center gap-1 px-2.5 py-1.5 min-h-[32px] rounded-lg border border-[#8C8377] bg-white text-[#2B3A4A] text-xs font-mono-ref hover:bg-[#EFEAE0] cursor-pointer"
+            >
+              <Download className="w-3.5 h-3.5" aria-hidden="true" />
+              <span>Backup</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => restoreInputRef.current?.click()}
+              className="inline-flex items-center gap-1 px-2.5 py-1.5 min-h-[32px] rounded-lg border border-[#8C8377] bg-white text-[#2B3A4A] text-xs font-mono-ref hover:bg-[#EFEAE0] cursor-pointer"
+            >
+              <Upload className="w-3.5 h-3.5" aria-hidden="true" />
+              <span>Restore</span>
+            </button>
+            <input
+              ref={restoreInputRef}
+              type="file"
+              accept="application/json,.json"
+              onChange={(e) => void handleRestoreFile(e)}
+              className="sr-only"
+              aria-label="Restore checklist backup JSON file"
+            />
+            {confirmingReset ? (
+              <span className="inline-flex items-center gap-1 rounded-lg bg-[#9E3B2E]/10 border border-[#9E3B2E] px-2 py-1 text-xs">
+                <span className="font-mono-ref text-[#9E3B2E]">Clear notes &amp; ticks?</span>
+                <button
+                  type="button"
+                  onClick={handleConfirmReset}
+                  className="px-2 py-0.5 min-h-[24px] rounded bg-[#9E3B2E] text-white font-semibold cursor-pointer"
+                >
+                  Confirm
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setConfirmingReset(false)}
+                  className="px-2 py-0.5 min-h-[24px] rounded bg-white border border-[#8C8377] text-[#1E1C1A] cursor-pointer"
+                >
+                  Cancel
+                </button>
+              </span>
+            ) : (
               <button
-                key={tab.id}
                 type="button"
-                aria-pressed={active}
-                onClick={() => setStatusFilter(tab.id)}
-                className={`px-3 py-1.5 min-h-[36px] rounded-full text-xs font-medium border cursor-pointer transition-colors ${
-                  active
-                    ? 'bg-[#2B3A4A] text-white border-[#2B3A4A]'
-                    : 'bg-[#EFEAE0] text-[#1E1C1A] border-[#8C8377] hover:bg-[#DFD8CC]'
-                }`}
+                onClick={() => setConfirmingReset(true)}
+                className="inline-flex items-center gap-1 px-2.5 py-1.5 min-h-[32px] rounded-lg border border-[#8C8377] bg-white text-[#9E3B2E] text-xs font-mono-ref hover:bg-[#9E3B2E]/10 cursor-pointer"
               >
-                {tab.label}
+                <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>Reset</span>
               </button>
-            );
-          })}
+            )}
+          </div>
         </div>
+
+        {restoreFeedback && (
+          <div
+            role="status"
+            aria-live="polite"
+            className="text-xs font-mono-ref text-[#2B3A4A] bg-[#EFEAE0] border border-[#DFD8CC] rounded-lg px-3 py-1.5 flex items-center justify-between gap-2"
+          >
+            <span>{restoreFeedback}</span>
+            <button
+              type="button"
+              onClick={() => setRestoreFeedback(null)}
+              className="text-[#9E3B2E] hover:underline cursor-pointer"
+            >
+              Dismiss
+            </button>
+          </div>
+        )}
       </div>
 
       {focusedTask && (
@@ -257,6 +548,8 @@ export default function ChecklistTab({
             const checked = isRepoVerified || doneIds.includes(item.id);
             const recordId = getChecklistRecordId(item.id);
             const isFocused = focusedItemId === recordId;
+            const noteId = `checklist-note-${item.id}`;
+            const noteValue = notes[item.id] ?? '';
             return (
               <div
                 key={item.id}
@@ -276,8 +569,11 @@ export default function ChecklistTab({
                   type="button"
                   role="checkbox"
                   aria-checked={checked}
+                  aria-disabled={isRepoVerified ? 'true' : undefined}
                   onClick={() => toggleChecklist(item.id)}
-                  className="w-full text-left p-4 flex items-start gap-3 cursor-pointer"
+                  className={`w-full text-left p-4 flex items-start gap-3 ${
+                    isRepoVerified ? 'cursor-default' : 'cursor-pointer'
+                  }`}
                 >
                   {checked ? (
                     <CheckCircle2
@@ -292,6 +588,12 @@ export default function ChecklistTab({
                       <span className="text-xs font-mono-ref uppercase px-2 py-0.5 rounded bg-[#2B3A4A] text-white">
                         {item.priority}
                       </span>
+                      {isRepoVerified && (
+                        <span className="inline-flex items-center gap-1 text-[11px] font-mono-ref px-2 py-0.5 rounded bg-[#2B593F] text-white">
+                          <Lock className="w-3 h-3" aria-hidden="true" />
+                          <span>Verified in repository</span>
+                        </span>
+                      )}
                       <span
                         className={`text-base font-bold text-[#1E1C1A] ${checked ? 'line-through' : ''}`}
                       >
@@ -305,6 +607,27 @@ export default function ChecklistTab({
                 <div className="px-4 pt-1.5 pb-3 pl-12 flex items-center gap-1.5 flex-wrap">
                   <CitationList sourceIds={item.sourceIds} sources={SOURCES} compact />
                 </div>
+                <div className="px-4 pb-3.5 pl-12 print-hidden">
+                  <label
+                    htmlFor={noteId}
+                    className="block text-[11px] font-mono-ref uppercase tracking-wider text-[#57524C] mb-1"
+                  >
+                    Research notes
+                  </label>
+                  <textarea
+                    id={noteId}
+                    rows={noteValue ? 2 : 1}
+                    value={noteValue}
+                    onChange={(e) => updateNote(item.id, e.target.value)}
+                    placeholder="Add archive reference numbers, call slips, or personal findings…"
+                    className="w-full rounded-lg border border-[#DFD8CC] bg-white px-3 py-1.5 text-xs text-[#1E1C1A] placeholder:text-[#8C8377] focus:border-[#2B3A4A] focus:outline-none"
+                  />
+                </div>
+                {noteValue && (
+                  <div className="hidden print:block px-4 pb-3 pl-12 text-xs text-[#1E1C1A]">
+                    <strong>Research notes:</strong> {noteValue}
+                  </div>
+                )}
               </div>
             );
           })}

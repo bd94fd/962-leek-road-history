@@ -1,4 +1,4 @@
-import { Layers } from 'lucide-react';
+import { Check, Layers, Link2 } from 'lucide-react';
 import {
   type KeyboardEvent as ReactKeyboardEvent,
   useCallback,
@@ -13,7 +13,8 @@ import { TERRACE_EPC_ONLY, TERRACE_SALES } from '../data/pricesData';
 import { SOURCES } from '../data/sources';
 import { NORTH_BLOCK, SOUTH_BLOCK, TARGET_BAY, TERRACE_BAYS } from '../data/terraceLedger';
 import type { GalleryItem, TerraceEpcOnlyRecord, TerraceSale } from '../data/types';
-import type { TabId } from '../utils/hashState';
+import { copyTextToClipboard } from '../utils/citationFormat';
+import { buildHashState, type TabId } from '../utils/hashState';
 import { prefersReducedMotion } from '../utils/motion';
 import {
   getPriceRecordId,
@@ -51,6 +52,7 @@ export default function TerraceTab({
 }: TerraceTabProps) {
   const isPrinting = useContext(PrintModeContext);
   const [internalSelectedHouse, setInternalSelectedHouse] = useState<string>('962');
+  const [copiedBayLink, setCopiedBayLink] = useState(false);
   const selectedHouse = controlledSelectedHouse ?? internalSelectedHouse;
   const bayButtonRefs = useRef<Map<string, HTMLButtonElement>>(new Map());
   const inspectorHeadingRef = useRef<HTMLHeadingElement | null>(null);
@@ -415,10 +417,49 @@ export default function TerraceTab({
                   {selectedBay.isTarget && ' (Target Property)'}
                 </h3>
               </div>
-              <span className="text-xs font-mono-ref px-2.5 py-1 rounded bg-[#2B3A4A] text-white">
-                Bay {selectedBay.bayIndexFromRiver} of 41 · {selectedBay.positionFromPassage}
-                {selectedBay.block === 'south' ? ' S of passage' : ' N of passage'}
-              </span>
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="text-xs font-mono-ref px-2.5 py-1 rounded bg-[#2B3A4A] text-white">
+                  Bay {selectedBay.bayIndexFromRiver} of 41 · {selectedBay.positionFromPassage}
+                  {selectedBay.block === 'south' ? ' S of passage' : ' N of passage'}
+                </span>
+                <button
+                  type="button"
+                  onClick={() => {
+                    if (typeof window === 'undefined') return;
+                    const hash = buildHashState({
+                      tab: 'terrace',
+                      cat: 'All',
+                      img: null,
+                      bay: selectedBay.displayLabel,
+                    });
+                    const url = `${window.location.origin}${window.location.pathname}${hash}`;
+                    void copyTextToClipboard(url).then((ok) => {
+                      if (ok) {
+                        setCopiedBayLink(true);
+                        window.setTimeout(() => setCopiedBayLink(false), 1800);
+                      }
+                    });
+                  }}
+                  aria-label={`Copy shareable link to No. ${selectedBay.postalAddresses.join(' / ')} Leek Road`}
+                  className={`print-hidden inline-flex items-center gap-1.5 px-2.5 py-1 min-h-[28px] rounded text-xs font-mono-ref border transition-colors cursor-pointer ${
+                    copiedBayLink
+                      ? 'bg-[#2B593F] text-white border-[#2B593F]'
+                      : 'bg-white text-[#2B3A4A] border-[#8C8377] hover:bg-[#EFEAE0]'
+                  }`}
+                >
+                  {copiedBayLink ? (
+                    <>
+                      <Check className="w-3.5 h-3.5" aria-hidden="true" />
+                      <span>Copied</span>
+                    </>
+                  ) : (
+                    <>
+                      <Link2 className="w-3.5 h-3.5" aria-hidden="true" />
+                      <span>Copy Link</span>
+                    </>
+                  )}
+                </button>
+              </div>
             </div>
 
             {selectedSale ? (

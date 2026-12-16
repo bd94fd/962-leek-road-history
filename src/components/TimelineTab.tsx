@@ -1,9 +1,11 @@
-import { ChevronDown, Footprints, MapPin } from 'lucide-react';
-import { useContext, useEffect, useMemo, useRef, useState } from 'react';
+import { ChevronDown, Footprints, Layers, MapPin } from 'lucide-react';
+import { useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { resolveEvidenceItems, TIMELINE_EVIDENCE } from '../data/evidenceLinks';
+import { GALLERY_BY_FILE } from '../data/galleryData';
 import { MAP_LANDMARKS, type MapLandmark } from '../data/mapData';
 import { SOURCES } from '../data/sources';
 import { TIMELINE } from '../data/timelineData';
+import { TIMELINE_SPATIAL_LAYERS, type TimelineEraFilter } from '../data/timelineSpatialLayers';
 import type { GalleryItem, TimelineEvent } from '../data/types';
 import { useRecordFocusHandoff } from '../hooks/useRecordFocusHandoff';
 import { matchesTimelineQuery, normalizeQuery } from '../utils/archiveSearch';
@@ -15,7 +17,7 @@ import { EvidencePills } from './EvidencePills';
 import { ResponsivePicture } from './ResponsivePicture';
 import { SearchInput } from './SearchInput';
 
-const ERAS: ('All' | TimelineEvent['era'])[] = [
+const ERAS: TimelineEraFilter[] = [
   'All',
   'Medieval',
   'Victorian',
@@ -26,29 +28,33 @@ const ERAS: ('All' | TimelineEvent['era'])[] = [
 ];
 
 const TIMELINE_LANDMARK_IDS: Record<string, string> = {
-  '1223–1538::Hulton Abbey Cistercian Coal & Fishponds': 'hulton-abbey-scheduled-monument',
-  '1845–1846::Tithe Apportionment — Finney Fields & Bucknall Plots': 'finney-gardens',
-  '1859 / 1860 / 1864::Biddulph Valley Railway & Bucknall & Northwood Station':
-    'bucknall-northwood-station',
-  '1864–1935::Finney Gardens Pleasure Grounds, Events & 1935 Controlled Tipping': 'finney-gardens',
-  '1869–1905::Hanley & Bucknall Colliery & Goodwin’s Foundry (1883)': 'hanley-bucknall-colliery',
-  'c.1900–1910::Trent Terrace Construction (41 Bays)': '962-leek-road',
-  '1910–1915::Lloyd George "Domesday" Valuation Survey': '962-leek-road',
-  '1913–1918::Earliest Hanley Attestation & Two Confirmed WWI Fallen': '962-leek-road',
-  '1917–1920::WWI National Poison Gas Cylinder Depot at Bucknall Saw Mills':
-    'bucknall-saw-mills-gas-depot',
-  '1917–1981::Staffordshire Record Office Abbey Road / Leek Road Deeds & Liquidation':
-    'bucknall-saw-mills-gas-depot',
-  '1923::George Henry Dutton, Grocer at 81 Trent Terrace': '962-leek-road',
-  '1930–1931::Stoke-on-Trent Town Council Repairs Tender for Trent Terrace, Bucknall':
-    '962-leek-road',
-  '1937–1938::Resident G. J. Timmis Serves as Lord Mayor of Stoke-on-Trent': '962-leek-road',
-  '23 Aug 1942::WWII Bomb Damage Behind Heath House Lane': 'heath-house-1942-bomb',
-  '24 Jun 1946::Alderman George James Timmis Appointed O.B.E.': '962-leek-road',
-  'Early 1950s (by Nov 1953)::Renumbering into Leek Road (938–1018)': '962-leek-road',
-  '1956–1964::Bucknall Park Opens, Station Closes & Bert Bentley Survey':
-    'bucknall-northwood-station',
-  '1998–2026::31-Year Land Registry Record & Recent Terrace Activity': '962-leek-road',
+  '1066-domesday-bucknall': 'st-mary-the-virgin-church-bucknall',
+  '1223-hulton-abbey': 'hulton-abbey-scheduled-monument',
+  '1327-early-village-tax-rolls': 'st-mary-the-virgin-church-bucknall',
+  '1719-bucknall-school': 'st-mary-the-virgin-church-bucknall',
+  '1777-caldon-canal-corridor': 'caldon-canal-cromer-road-bridge',
+  '1840-leek-road-turnpike-act': '962-leek-road',
+  '1845-tithe-apportionment-finney': 'finney-gardens',
+  '1556-bucknall-water-mills': 'bucknall-flint-mill',
+  '1859-biddulph-valley-railway': 'bucknall-northwood-station',
+  '1864-finney-gardens': 'finney-gardens',
+  '1869-hanley-bucknall-colliery-goodwin': 'hanley-bucknall-colliery',
+  '1884-elijah-brookes-29-abbey-road': '962-leek-road',
+  '1900-trent-terrace-construction': '962-leek-road',
+  '1910-lloyd-george-valuation': '962-leek-road',
+  '1913-hanley-attestation-wwi-fallen': '962-leek-road',
+  '1917-wwi-gas-cylinder-depot': 'bucknall-saw-mills-gas-depot',
+  '1917-abbey-road-deeds-liquidation': 'bucknall-saw-mills-gas-depot',
+  '1923-george-henry-dutton-81': '962-leek-road',
+  '1930-council-repairs-tender': '962-leek-road',
+  '1933-sutton-dwellings-abbey-hulton': 'leek-road-a5009-abbey-hulton',
+  '1935-interwar-housing-mains': '962-leek-road',
+  '1937-lord-mayor-timmis': '962-leek-road',
+  '1942-wwii-bomb-damage': 'heath-house-1942-bomb',
+  '1946-timmis-obe': '962-leek-road',
+  '1953-renumbering-leek-road': '962-leek-road',
+  '1956-bucknall-park-bentley-survey': 'bucknall-northwood-station',
+  '1998-land-registry-terrace-activity': '962-leek-road',
 };
 
 const LANDMARKS_BY_ID = new Map<string, MapLandmark>(
@@ -62,6 +68,8 @@ interface TimelineTabProps {
   focusRequestNonce?: number;
   initialQuery?: string | null;
   onQueryChange?: (query: string) => void;
+  selectedEra?: TimelineEraFilter;
+  onEraChange?: (era: TimelineEraFilter) => void;
   onClearFocus?: () => void;
   onReturnToSearch?: () => void;
 }
@@ -73,15 +81,34 @@ export default function TimelineTab({
   focusRequestNonce = 0,
   initialQuery,
   onQueryChange,
+  selectedEra: controlledEra,
+  onEraChange,
   onClearFocus,
   onReturnToSearch,
 }: TimelineTabProps) {
   const isPrinting = useContext(PrintModeContext);
-  const [selectedEra, setSelectedEra] = useState<'All' | TimelineEvent['era']>('All');
+  const [internalEra, setInternalEra] = useState<TimelineEraFilter>('All');
+  const selectedEra = controlledEra ?? internalEra;
+
+  const setSelectedEra = useCallback(
+    (next: TimelineEraFilter) => {
+      setOverrideMapFile(null);
+      if (onEraChange) {
+        onEraChange(next);
+      } else {
+        setInternalEra(next);
+      }
+    },
+    [onEraChange]
+  );
+
   const [keyword, setKeyword] = useState(initialQuery ?? '');
+  const [activeEventId, setActiveEventId] = useState<string | null>(null);
+  const [overrideMapFile, setOverrideMapFile] = useState<string | null>(null);
   const listRef = useRef<HTMLDivElement | null>(null);
   const searchInputRef = useRef<HTMLInputElement | null>(null);
   const lastQueryFocusNonceRef = useRef(0);
+  const lastHandledFocusKeyRef = useRef<string | null>(null);
 
   useEffect(() => {
     if (initialQuery !== undefined) {
@@ -98,7 +125,7 @@ export default function TimelineTab({
         searchInputRef.current?.focus();
       }
     }
-  }, [initialQuery, focusRequestNonce]);
+  }, [initialQuery, focusRequestNonce, setSelectedEra]);
 
   const handleKeywordChange = (next: string) => {
     setKeyword(next);
@@ -108,7 +135,7 @@ export default function TimelineTab({
   const focusedEvent = useMemo(
     () =>
       focusedItemId
-        ? (TIMELINE.find((ev) => getTimelineRecordId(ev.year, ev.title) === focusedItemId) ?? null)
+        ? (TIMELINE.find((ev) => getTimelineRecordId(ev.id) === focusedItemId) ?? null)
         : null,
     [focusedItemId]
   );
@@ -135,20 +162,25 @@ export default function TimelineTab({
       Boolean(
         focusedItemId &&
           focusedEvent &&
-          filteredEvents.some((ev) => getTimelineRecordId(ev.year, ev.title) === focusedItemId)
+          filteredEvents.some((ev) => getTimelineRecordId(ev.id) === focusedItemId)
       ),
     [focusedItemId, focusedEvent, filteredEvents]
   );
 
-  // Auto-clear conflicting local filters when a new focusedItemId arrives
+  // Auto-clear conflicting local filters once per incoming focusedItemId
   useEffect(() => {
     if (!focusedItemId || !focusedEvent || focusRequestNonce < 0) return;
-    setSelectedEra((prev) => (prev !== 'All' && focusedEvent.era !== prev ? 'All' : prev));
+    const focusKey = `${focusedItemId}:${focusRequestNonce}`;
+    if (lastHandledFocusKeyRef.current === focusKey) return;
+    lastHandledFocusKeyRef.current = focusKey;
+    if (selectedEra !== 'All' && focusedEvent.era !== selectedEra) {
+      setSelectedEra('All');
+    }
     setKeyword((prev) => {
       const q = normalizeQuery(prev);
       return q && !matchesTimelineQuery(focusedEvent, q) ? '' : prev;
     });
-  }, [focusedItemId, focusedEvent, focusRequestNonce]);
+  }, [focusedItemId, focusedEvent, focusRequestNonce, selectedEra, setSelectedEra]);
 
   useRecordFocusHandoff({
     focusedItemId,
@@ -157,6 +189,27 @@ export default function TimelineTab({
     isVisible: isFocusedVisible,
     disabled: isPrinting,
   });
+
+  // Synchronized spatial layer derived from active hovered/selected event or selected era
+  const activeEvent: TimelineEvent | null = useMemo(() => {
+    if (activeEventId) {
+      return filteredEvents.find((e) => e.id === activeEventId) ?? null;
+    }
+    if (focusedEvent) return focusedEvent;
+    return null;
+  }, [activeEventId, filteredEvents, focusedEvent]);
+
+  const effectiveSpatialEra: TimelineEraFilter =
+    selectedEra !== 'All' ? selectedEra : (activeEvent?.era ?? 'All');
+  const spatialLayer = TIMELINE_SPATIAL_LAYERS[effectiveSpatialEra];
+  const activeMapFile = overrideMapFile ?? spatialLayer.mapFile;
+  const activeMapItem =
+    GALLERY_BY_FILE.get(activeMapFile) ?? GALLERY_BY_FILE.get(spatialLayer.mapFile);
+  const eraStripItems = useMemo(
+    () => resolveEvidenceItems(spatialLayer.eraPlateFiles),
+    [spatialLayer.eraPlateFiles]
+  );
+  const highlightedLandmarkId = activeEvent ? TIMELINE_LANDMARK_IDS[activeEvent.id] : undefined;
 
   const hasFilters = selectedEra !== 'All' || keyword.trim().length > 0;
 
@@ -201,7 +254,10 @@ export default function TimelineTab({
                 key={era}
                 type="button"
                 aria-pressed={active}
-                onClick={() => setSelectedEra(era)}
+                onClick={() => {
+                  setActiveEventId(null);
+                  setSelectedEra(era);
+                }}
                 className={`shrink-0 whitespace-nowrap px-3.5 py-2 min-h-[40px] rounded-full text-xs font-medium border cursor-pointer transition-colors ${
                   active
                     ? 'bg-[#2B3A4A] text-white border-[#2B3A4A]'
@@ -263,118 +319,283 @@ export default function TimelineTab({
           }
         />
       ) : (
-        <div
-          ref={listRef}
-          className="relative border-l-2 border-[#DFD8CC] ml-2 sm:ml-3 space-y-5 pl-4 sm:pl-6"
-        >
-          {filteredEvents.map((ev) => {
-            const key = `${ev.year}::${ev.title}`;
-            const recordId = getTimelineRecordId(ev.year, ev.title);
-            const isFocused = focusedItemId === recordId;
-            const evidenceFiles = TIMELINE_EVIDENCE[key] ?? [];
-            const evidenceItems = resolveEvidenceItems(evidenceFiles);
-            const leadPhoto = evidenceItems[0] ?? null;
-            const landmarkId = TIMELINE_LANDMARK_IDS[key];
-            const landmark = landmarkId ? (LANDMARKS_BY_ID.get(landmarkId) ?? null) : null;
-            const walk = landmark ? getWalkingDistanceFromHome(landmark.lat, landmark.lon) : null;
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          {/* Chronological Feed (7 cols on desktop) */}
+          <div
+            ref={listRef}
+            className="lg:col-span-7 relative border-l-2 border-[#DFD8CC] ml-2 sm:ml-3 space-y-5 pl-4 sm:pl-6"
+          >
+            {filteredEvents.map((ev) => {
+              const recordId = getTimelineRecordId(ev.id);
+              const isFocused = focusedItemId === recordId;
+              const isSynced = activeEventId === ev.id;
+              const evidenceFiles = TIMELINE_EVIDENCE[ev.id] ?? [];
+              const evidenceItems = resolveEvidenceItems(evidenceFiles);
+              const leadPhoto = evidenceItems[0] ?? null;
+              const landmarkId = TIMELINE_LANDMARK_IDS[ev.id];
+              const landmark = landmarkId ? (LANDMARKS_BY_ID.get(landmarkId) ?? null) : null;
+              const walk = landmark ? getWalkingDistanceFromHome(landmark.lat, landmark.lon) : null;
 
-            return (
-              <article
-                key={ev.year + ev.title}
-                data-record-id={recordId}
-                tabIndex={-1}
-                className={`relative scroll-target-record rounded-xl border transition-colors p-4 sm:p-5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2B3A4A] ${
-                  isFocused
-                    ? 'bg-[#9E3B2E]/10 border-[#9E3B2E] ring-2 ring-[#9E3B2E]'
-                    : 'bg-[#F7F4EE]/60 border-[#DFD8CC]'
-                }`}
-              >
-                <span
-                  aria-hidden="true"
-                  className="absolute -left-[25px] sm:-left-[33px] top-5 w-3.5 h-3.5 rounded-full bg-[#9E3B2E] ring-4 ring-white"
-                />
+              return (
+                <article
+                  key={ev.id}
+                  data-record-id={recordId}
+                  tabIndex={-1}
+                  onMouseEnter={() => setActiveEventId(ev.id)}
+                  onFocus={() => setActiveEventId(ev.id)}
+                  className={`relative scroll-target-record rounded-xl border transition-colors p-4 sm:p-5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2B3A4A] ${
+                    isFocused
+                      ? 'bg-[#9E3B2E]/10 border-[#9E3B2E] ring-2 ring-[#9E3B2E]'
+                      : isSynced
+                        ? 'bg-[#F7F4EE] border-[#9E3B2E]/60'
+                        : 'bg-[#F7F4EE]/60 border-[#DFD8CC]'
+                  }`}
+                >
+                  <span
+                    aria-hidden="true"
+                    className="absolute -left-[25px] sm:-left-[33px] top-5 w-3.5 h-3.5 rounded-full bg-[#9E3B2E] ring-4 ring-white"
+                  />
 
-                <div className="flex flex-col md:flex-row gap-4">
-                  {leadPhoto && (
-                    <div className="md:w-52 lg:w-56 shrink-0">
-                      <button
-                        type="button"
-                        onClick={() => onSelectImage?.(leadPhoto, evidenceItems)}
-                        aria-label={`Inspect archival photograph: ${leadPhoto.caption}`}
-                        className="block w-full rounded-lg overflow-hidden bg-[#EFEAE0] border border-[#DFD8CC] group cursor-pointer focus-visible:outline-[#2B3A4A]"
-                      >
-                        <ResponsivePicture
-                          file={leadPhoto.file}
-                          alt={leadPhoto.alt}
-                          variant={leadPhoto.variant}
-                          mode="responsive"
-                          sizes="(min-width: 768px) 224px, 92vw"
-                          width={leadPhoto.variant?.width ?? 480}
-                          height={leadPhoto.variant?.height ?? 320}
-                          loading="lazy"
-                          decoding="async"
-                          pictureClassName="block w-full"
-                          className="w-full h-40 md:h-36 object-cover group-hover:scale-[1.02] transition-transform duration-200 motion-reduce:transform-none"
-                        />
-                      </button>
-                    </div>
-                  )}
-
-                  <div className="min-w-0 flex-1 space-y-2">
-                    <div className="flex flex-wrap items-center gap-1.5">
-                      <span className="text-xs font-bold px-2.5 py-0.5 rounded-full bg-[#1E1C1A] text-white">
-                        {ev.year}
-                      </span>
-                      <span className="text-xs font-medium px-2.5 py-0.5 rounded-full bg-[#EFEAE0] text-[#57524C]">
-                        {ev.era}
-                      </span>
-                      {walk && (
-                        <span className="inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-0.5 rounded-full bg-white border border-[#E5DEC9] text-[#1F4E5F]">
-                          <Footprints
-                            className="w-3 h-3 text-[#9E3B2E] shrink-0"
-                            aria-hidden="true"
-                          />
-                          <span>{walk.shortLabel}</span>
-                        </span>
-                      )}
-                    </div>
-
-                    <h3 className="text-lg sm:text-xl font-bold text-[#1E1C1A] leading-snug">
-                      {ev.title}
-                    </h3>
-                    <p className="prose-measure text-[#47423C]">{ev.detail}</p>
-
-                    <div className="print-hidden flex flex-wrap items-center gap-2 pt-1">
-                      {landmark && onJumpToMap && (
+                  <div className="flex flex-col md:flex-row gap-4">
+                    {leadPhoto && (
+                      <div className="md:w-44 shrink-0">
                         <button
                           type="button"
-                          onClick={() => onJumpToMap(landmark.id)}
-                          className="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[40px] rounded-xl bg-[#1F4E5F] text-white hover:bg-[#163B49] text-xs font-semibold transition-colors cursor-pointer"
+                          onClick={() => onSelectImage?.(leadPhoto, evidenceItems)}
+                          aria-label={`Inspect archival photograph: ${leadPhoto.caption}`}
+                          className="block w-full rounded-lg overflow-hidden bg-[#EFEAE0] border border-[#DFD8CC] group cursor-pointer focus-visible:outline-[#2B3A4A]"
                         >
-                          <MapPin className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                          <span>Show on Map ({landmark.shortTitle})</span>
+                          <ResponsivePicture
+                            file={leadPhoto.file}
+                            alt={leadPhoto.alt}
+                            variant={leadPhoto.variant}
+                            mode="responsive"
+                            sizes="(min-width: 768px) 176px, 92vw"
+                            width={leadPhoto.variant?.width ?? 480}
+                            height={leadPhoto.variant?.height ?? 320}
+                            loading="lazy"
+                            decoding="async"
+                            pictureClassName="block w-full"
+                            className="w-full h-36 md:h-32 object-cover group-hover:scale-[1.02] transition-transform duration-200 motion-reduce:transform-none"
+                          />
                         </button>
-                      )}
-                    </div>
-
-                    {evidenceItems.length > 0 && (
-                      <EvidencePills items={evidenceItems} onSelectImage={onSelectImage} />
+                      </div>
                     )}
 
-                    <details className="pt-2 border-t border-[#E5DEC9]/80 text-xs">
-                      <summary className="list-none inline-flex items-center gap-1.5 min-h-[24px] text-[#57524C] hover:text-[#1E1C1A] font-medium cursor-pointer py-0.5">
-                        <span>Sources ({ev.sourceIds.length})</span>
-                        <ChevronDown className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                      </summary>
-                      <div className="pt-2">
-                        <CitationList sourceIds={ev.sourceIds} sources={SOURCES} compact />
+                    <div className="min-w-0 flex-1 space-y-2">
+                      <div className="flex flex-wrap items-center gap-1.5">
+                        <span className="text-xs font-bold px-2.5 py-0.5 rounded-full bg-[#1E1C1A] text-white">
+                          {ev.year}
+                        </span>
+                        <span className="text-xs font-medium px-2.5 py-0.5 rounded-full bg-[#EFEAE0] text-[#57524C]">
+                          {ev.era}
+                        </span>
+                        {walk && (
+                          <span className="inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-0.5 rounded-full bg-white border border-[#E5DEC9] text-[#1F4E5F]">
+                            <Footprints
+                              className="w-3 h-3 text-[#9E3B2E] shrink-0"
+                              aria-hidden="true"
+                            />
+                            <span>{walk.shortLabel}</span>
+                          </span>
+                        )}
                       </div>
-                    </details>
+
+                      <h3 className="text-lg sm:text-xl font-bold text-[#1E1C1A] leading-snug">
+                        {ev.title}
+                      </h3>
+                      <p className="prose-measure text-[#47423C]">{ev.detail}</p>
+
+                      <div className="print-hidden flex flex-wrap items-center gap-2 pt-1">
+                        {landmark && onJumpToMap && (
+                          <button
+                            type="button"
+                            onClick={() => onJumpToMap(landmark.id)}
+                            className="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[40px] rounded-xl bg-[#1F4E5F] text-white hover:bg-[#163B49] text-xs font-semibold transition-colors cursor-pointer"
+                          >
+                            <MapPin className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                            <span>Show on Map ({landmark.shortTitle})</span>
+                          </button>
+                        )}
+                      </div>
+
+                      {evidenceItems.length > 0 && (
+                        <EvidencePills items={evidenceItems} onSelectImage={onSelectImage} />
+                      )}
+
+                      <details className="pt-2 border-t border-[#E5DEC9]/80 text-xs">
+                        <summary className="list-none inline-flex items-center gap-1.5 min-h-[24px] text-[#57524C] hover:text-[#1E1C1A] font-medium cursor-pointer py-0.5">
+                          <span>Sources ({ev.sourceIds.length})</span>
+                          <ChevronDown className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                        </summary>
+                        <div className="pt-2">
+                          <CitationList sourceIds={ev.sourceIds} sources={SOURCES} compact />
+                        </div>
+                      </details>
+                    </div>
                   </div>
+                </article>
+              );
+            })}
+          </div>
+
+          {/* Synchronized Sticky Era Map Panel (5 cols on desktop) */}
+          <aside
+            aria-label="Synchronized Era Map Panel"
+            className="print-hidden lg:col-span-5 lg:sticky lg:top-20 rounded-xl bg-[#F7F4EE] border border-[#DFD8CC] p-4 space-y-3.5"
+          >
+            <div className="flex items-start justify-between gap-2">
+              <div>
+                <span className="inline-flex items-center gap-1 text-[11px] font-mono-ref uppercase tracking-wider text-[#9E3B2E]">
+                  <Layers className="w-3.5 h-3.5" aria-hidden="true" />
+                  <span>Era Spatial Context · {spatialLayer.era}</span>
+                </span>
+                <h3 className="text-base font-bold text-[#1E1C1A] leading-snug mt-0.5">
+                  {spatialLayer.heading}
+                </h3>
+              </div>
+              {onJumpToMap && (
+                <button
+                  type="button"
+                  onClick={() =>
+                    onJumpToMap(
+                      highlightedLandmarkId ??
+                        spatialLayer.landmarks[0]?.landmarkId ??
+                        '962-leek-road'
+                    )
+                  }
+                  className="shrink-0 inline-flex items-center gap-1 px-2.5 py-1.5 min-h-[32px] rounded-lg bg-[#1F4E5F] text-white text-xs font-semibold hover:bg-[#163B49] cursor-pointer"
+                >
+                  <MapPin className="w-3.5 h-3.5" aria-hidden="true" />
+                  <span>Full Map</span>
+                </button>
+              )}
+            </div>
+
+            {/* Map Plate + Interactive SVG Landmark Pins */}
+            {activeMapItem && (
+              <div className="relative aspect-[4/3] w-full rounded-lg overflow-hidden bg-[#EFEAE0] border border-[#DFD8CC]">
+                <ResponsivePicture
+                  file={activeMapItem.file}
+                  alt={activeMapItem.alt}
+                  variant={activeMapItem.variant}
+                  mode="display"
+                  sizes="(min-width: 1024px) 420px, 92vw"
+                  pictureClassName="w-full h-full block"
+                  className="w-full h-full object-cover"
+                />
+                <svg
+                  viewBox="0 0 100 100"
+                  preserveAspectRatio="none"
+                  className="absolute inset-0 w-full h-full pointer-events-none"
+                  aria-hidden="true"
+                >
+                  {spatialLayer.landmarks.map((pin) => {
+                    const isActivePin = pin.landmarkId === highlightedLandmarkId;
+                    return (
+                      <g key={pin.landmarkId}>
+                        <circle
+                          cx={pin.xPercent}
+                          cy={pin.yPercent}
+                          r={isActivePin ? 4.2 : 2.8}
+                          fill={isActivePin ? '#9E3B2E' : '#1F4E5F'}
+                          stroke="#FFFFFF"
+                          strokeWidth="1.1"
+                        />
+                      </g>
+                    );
+                  })}
+                </svg>
+
+                {/* Accessible HTML Pin Buttons overlaid on coordinates */}
+                {spatialLayer.landmarks.map((pin) => {
+                  const isActivePin = pin.landmarkId === highlightedLandmarkId;
+                  return (
+                    <button
+                      key={pin.landmarkId}
+                      type="button"
+                      onClick={() => onJumpToMap?.(pin.landmarkId)}
+                      style={{ left: `${pin.xPercent}%`, top: `${pin.yPercent}%` }}
+                      className={`absolute -translate-x-1/2 -translate-y-full -mt-1.5 px-1.5 py-0.5 rounded text-[10px] font-mono-ref font-semibold shadow cursor-pointer transition-transform hover:scale-105 ${
+                        isActivePin
+                          ? 'bg-[#9E3B2E] text-white ring-2 ring-white'
+                          : 'bg-[#1E1C1A]/85 text-white hover:bg-[#9E3B2E]'
+                      }`}
+                    >
+                      {pin.label}
+                    </button>
+                  );
+                })}
+
+                <button
+                  type="button"
+                  onClick={() => onSelectImage?.(activeMapItem, [activeMapItem, ...eraStripItems])}
+                  className="absolute bottom-2 right-2 px-2 py-1 rounded bg-[#1E1C1A]/80 text-white text-[11px] font-mono-ref hover:bg-[#9E3B2E] cursor-pointer"
+                >
+                  Inspect map plate
+                </button>
+              </div>
+            )}
+
+            {/* Map Layer Switcher */}
+            {spatialLayer.alternateMapFiles.length > 0 && (
+              <div className="flex flex-wrap items-center gap-1.5">
+                <span className="text-[11px] font-mono-ref text-[#57524C]">Map layer:</span>
+                {[spatialLayer.mapFile, ...spatialLayer.alternateMapFiles].map((file) => {
+                  const item = GALLERY_BY_FILE.get(file);
+                  const active = activeMapFile === file;
+                  return (
+                    <button
+                      key={file}
+                      type="button"
+                      aria-pressed={active}
+                      onClick={() => setOverrideMapFile(file)}
+                      className={`px-2 py-0.5 min-h-[26px] rounded text-[11px] font-mono-ref border cursor-pointer transition-colors ${
+                        active
+                          ? 'bg-[#2B3A4A] text-white border-[#2B3A4A]'
+                          : 'bg-white text-[#2B3A4A] border-[#8C8377] hover:bg-[#EFEAE0]'
+                      }`}
+                    >
+                      {item ? item.date : file}
+                    </button>
+                  );
+                })}
+              </div>
+            )}
+
+            <p className="text-xs text-[#47423C] leading-relaxed">{spatialLayer.summary}</p>
+
+            {/* Era Plate Strip */}
+            {eraStripItems.length > 0 && (
+              <div className="space-y-1.5 pt-2 border-t border-[#DFD8CC]">
+                <span className="block text-[11px] font-mono-ref uppercase tracking-wider text-[#57524C]">
+                  Key Era Plates ({eraStripItems.length})
+                </span>
+                <div className="grid grid-cols-4 gap-1.5">
+                  {eraStripItems.map((item) => (
+                    <button
+                      key={item.file}
+                      type="button"
+                      onClick={() => onSelectImage?.(item, eraStripItems)}
+                      aria-label={`Inspect era plate: ${item.caption}`}
+                      className="aspect-[4/3] rounded overflow-hidden border border-[#DFD8CC] bg-[#EFEAE0] hover:border-[#9E3B2E] cursor-pointer"
+                    >
+                      <ResponsivePicture
+                        file={item.file}
+                        alt={item.alt}
+                        variant={item.variant}
+                        mode="thumbnail"
+                        sizes="96px"
+                        loading="lazy"
+                        pictureClassName="w-full h-full block"
+                        className="w-full h-full object-cover"
+                      />
+                    </button>
+                  ))}
                 </div>
-              </article>
-            );
-          })}
+              </div>
+            )}
+          </aside>
         </div>
       )}
     </section>
