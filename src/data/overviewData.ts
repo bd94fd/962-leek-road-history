@@ -70,7 +70,12 @@ export const AUDIT_CORRECTIONS: AuditCorrection[] = [
     verdict: 'Disproven',
     reality:
       'Stoke-on-Trent street-renaming tables prove Trent Terrace, Abbey Terrace, Abbey Road and Winton Terrace were absorbed into Leek Road and renumbered (R) in the early 1950s. Eight confirmed 1911–1960 residents carried low mixed odd/even numbers spanning Nos. 16–81.',
-    sourceIds: ['thepotteries_renaming', 'ia_john_bull_1913', 'london_gazette_1923_dutton', 'stoke_archives_renumbering'],
+    sourceIds: [
+      'thepotteries_renaming',
+      'ia_john_bull_1913',
+      'london_gazette_1923_dutton',
+      'stoke_archives_renumbering',
+    ],
   },
   {
     premise: 'OS 25-inch Staffordshire Sheet XVIII.2',
@@ -93,7 +98,8 @@ export const VIDEOS: VideoLink[] = [
     title: 'Carnival of the Queens (1937)',
     channel: 'MACE / BFI Replay',
     url: 'https://www.macearchive.org/films/carnival-queens-1937',
-    description: '4m 18s colour/silent archival newsreel (MACE work52470) featuring Abbey Hulton Queens processions.',
+    description:
+      '4m 18s colour/silent archival newsreel (MACE work52470) featuring Abbey Hulton Queens processions.',
     sourceIds: ['mace_archive'],
   },
   {
@@ -107,77 +113,88 @@ export const VIDEOS: VideoLink[] = [
     title: 'Look Around: 23.09.1964: The Potteries (1964)',
     channel: 'MACE / ATV / BFI Player',
     url: 'https://www.macearchive.org/films/look-around-23091964-potteries',
-    description: '25m 42s B&W documentary filmed weeks before Bert Bentley photographed Trent Terrace in October 1964.',
+    description:
+      '25m 42s B&W documentary filmed weeks before Bert Bentley photographed Trent Terrace in October 1964.',
     sourceIds: ['mace_archive'],
   },
   {
     title: 'The Caldon Canal — A Cut Above the Rest (1972)',
     channel: 'MACE Archive',
     url: 'https://www.macearchive.org/films/caldon-canal-cut-above-rest',
-    description: '17m colour documentary along the parallel Caldon Canal corridor through Hanley, Milton and Cheddleton.',
+    description:
+      '17m colour documentary along the parallel Caldon Canal corridor through Hanley, Milton and Cheddleton.',
     sourceIds: ['mace_archive'],
   },
   {
     title: "There's Diamonds Under the Dirt (1972)",
     channel: 'MACE Archive',
     url: 'https://www.macearchive.org/films/theres-diamonds-under-dirt',
-    description: 'Archival Stoke-on-Trent documentary film held by the Media Archive for Central England.',
+    description:
+      'Archival Stoke-on-Trent documentary film held by the Media Archive for Central England.',
     sourceIds: ['mace_archive'],
   },
   {
     title: 'Biddulph Valley Coal Train (terminating at Bucknall Station remains)',
     channel: '@5DVIDEO (YouTube)',
     url: 'https://www.youtube.com/watch?v=k0Hcpi4JNOg',
-    description: 'Archive rail footage running along the Biddulph Valley branch directly behind 962 Leek Road.',
+    description:
+      'Archive rail footage running along the Biddulph Valley branch directly behind 962 Leek Road.',
     sourceIds: ['youtube_local_films'],
   },
   {
     title: 'Finney Gardens Miniature Railway — Bucknall Park',
     channel: 'YouTube Archive',
     url: 'https://www.youtube.com/watch?v=D9lKTqq31xY',
-    description: 'Early footage of the now-closed 7¼-inch gauge steam railway in Bucknall Park adjacent to Finney Gardens.',
+    description:
+      'Early footage of the now-closed 7¼-inch gauge steam railway in Bucknall Park adjacent to Finney Gardens.',
     sourceIds: ['youtube_local_films'],
   },
   {
     title: 'Disused & Tracked Down | The Biddulph Valley Way',
     channel: '@GLovesTrains (YouTube)',
     url: 'https://www.youtube.com/watch?v=x901bsel244',
-    description: 'Full trackbed walk tracing the southern continuation through Bucknall & Northwood towards Fenton Manor and Stoke.',
+    description:
+      'Full trackbed walk tracing the southern continuation through Bucknall & Northwood towards Fenton Manor and Stoke.',
     sourceIds: ['youtube_local_films'],
   },
   {
     title: 'Stoke to Leek Mothballed Railway Line (Drone & Historic Photos)',
     channel: '@cowboyonrail (YouTube)',
     url: 'https://www.youtube.com/watch?v=iAAhVvActs4',
-    description: 'DJI Mini 3 Pro drone flight with historical photos; chapter 8:40 covers Bucknall & Northwood Station and tracks the mothballed embankment directly behind 940–1018 Leek Road.',
+    description:
+      'DJI Mini 3 Pro drone flight with historical photos; chapter 8:40 covers Bucknall & Northwood Station and tracks the mothballed embankment directly behind 940–1018 Leek Road.',
     sourceIds: ['youtube_local_films'],
   },
   {
     title: 'Bucknall Park & Abbey Hulton Flyby — Part 1',
     channel: 'FLYBYPHIL (YouTube)',
     url: 'https://www.youtube.com/watch?v=csTu0OtPNrM',
-    description: 'Aerial drone flyby over Bucknall Park and Abbey Hulton directly behind Trent Terrace.',
+    description:
+      'Aerial drone flyby over Bucknall Park and Abbey Hulton directly behind Trent Terrace.',
     sourceIds: ['youtube_local_films'],
   },
   {
     title: "Bucknall 60's Stoke-on-Trent in Pictures (Remastered)",
     channel: '@destinationdiscoveryuk (YouTube)',
     url: 'https://www.youtube.com/watch?v=IZLZKK2m8tw',
-    description: 'Remastered Bert Bentley 1960s Bucknall sequence covering Finney Gardens, Eaves Lane, and Werrington Road context.',
+    description:
+      'Remastered Bert Bentley 1960s Bucknall sequence covering Finney Gardens, Eaves Lane, and Werrington Road context.',
     sourceIds: ['youtube_local_films'],
   },
   {
     title: 'Exploring the Abandoned Bucknall & Northwood Station',
     channel: '@HenrysAdventures (YouTube)',
     url: 'https://www.youtube.com/watch?v=5JNdidErbiw',
-    description: 'Ground-level exploration of the abandoned Bucknall & Northwood station site immediately south of Trent Terrace.',
+    description:
+      'Ground-level exploration of the abandoned Bucknall & Northwood station site immediately south of Trent Terrace.',
     sourceIds: ['youtube_local_films'],
   },
   {
     title: 'Discovering the Old Milton Junction on the Leek to Stoke-on-Trent Line',
     channel: '@HenrysAdventures (YouTube)',
     url: 'https://www.youtube.com/watch?v=Qyi4LJoEyBY',
-    description: 'Walk exploring the former Milton Junction north of Abbey Hulton along the Stoke-to-Leek railway corridor.',
+    description:
+      'Walk exploring the former Milton Junction north of Abbey Hulton along the Stoke-to-Leek railway corridor.',
     sourceIds: ['youtube_local_films'],
   },
   {
@@ -191,28 +208,32 @@ export const VIDEOS: VideoLink[] = [
     title: '(Is This The Way To) Abbey Hulton',
     channel: 'YouTube Local Archive',
     url: 'https://www.youtube.com/watch?v=k7JFFtv_K4o',
-    description: 'Local area overview video covering Abbey Hulton and the surrounding Leek Road corridor.',
+    description:
+      'Local area overview video covering Abbey Hulton and the surrounding Leek Road corridor.',
     sourceIds: ['youtube_local_films'],
   },
   {
     title: '4609 Telent Toucan Crossing in A5009 Leek Road, Whitehouse',
     channel: 'YouTube Local Archive',
     url: 'https://www.youtube.com/watch?v=XnPRUdPZbRA',
-    description: 'Roadside clip documenting the A5009 Leek Road Toucan crossing at Whitehouse near Abbey Hulton.',
+    description:
+      'Roadside clip documenting the A5009 Leek Road Toucan crossing at Whitehouse near Abbey Hulton.',
     sourceIds: ['youtube_local_films'],
   },
   {
     title: 'A5009 Leek Road Crossing Clip',
     channel: 'YouTube Local Archive',
     url: 'https://www.youtube.com/watch?v=8xGR2boyymg',
-    description: 'Short street-level footage of the A5009 Leek Road crossing along the Abbey Hulton and Bucknall corridor.',
+    description:
+      'Short street-level footage of the A5009 Leek Road crossing along the Abbey Hulton and Bucknall corridor.',
     sourceIds: ['youtube_local_films'],
   },
   {
     title: 'Mahonsters Leaflet Distribution (964 Leek Road, 2012)',
     channel: '@yell (YouTube)',
     url: 'https://www.youtube.com/watch?v=xyDcDSQwNAU',
-    description: '2012 business clip for Mahonsters Leaflet Distribution registered next door at 964 Leek Road, ST1 6AT.',
+    description:
+      '2012 business clip for Mahonsters Leaflet Distribution registered next door at 964 Leek Road, ST1 6AT.',
     sourceIds: ['youtube_local_films'],
   },
   {
@@ -226,7 +247,8 @@ export const VIDEOS: VideoLink[] = [
     title: "What's Really Inside Stoke-on-Trent Archives? Behind the Scenes",
     channel: '@PotteriesAuthor (YouTube)',
     url: 'https://www.youtube.com/watch?v=ALHJnWncT2I',
-    description: 'Behind-the-scenes Hanley strongroom tour with City Archivist Rebecca Jackson showing the Bert Bentley collection, plans, and reading room.',
+    description:
+      'Behind-the-scenes Hanley strongroom tour with City Archivist Rebecca Jackson showing the Bert Bentley collection, plans, and reading room.',
     sourceIds: ['youtube_local_films'],
   },
 ];

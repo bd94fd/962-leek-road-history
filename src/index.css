@@ -1,8 +1,8 @@
-@import "tailwindcss";
+@import 'tailwindcss';
 
 @theme {
-  --color-control-border: #8C8377;
-  --color-surface-divider: #DFD8CC;
+  --color-control-border: #8c8377;
+  --color-surface-divider: #dfd8cc;
   --font-sans: 'Inter', 'Inter Fallback', system-ui, -apple-system, sans-serif;
   --font-serif: 'Newsreader', 'Newsreader Fallback', Georgia, serif;
   --font-mono: 'JetBrains Mono', 'JetBrains Mono Fallback', ui-monospace, monospace;
@@ -95,7 +95,10 @@
     color: #1e1c1a;
   }
 
-  h1, h2, h3, .font-serif-display {
+  h1,
+  h2,
+  h3,
+  .font-serif-display {
     font-family: 'Newsreader', 'Newsreader Fallback', Georgia, serif;
     letter-spacing: -0.02em;
   }
@@ -111,8 +114,8 @@
     outline-offset: 2px;
   }
 
-  input[type="search"]::-webkit-search-cancel-button,
-  input[type="search"]::-webkit-search-decoration {
+  input[type='search']::-webkit-search-cancel-button,
+  input[type='search']::-webkit-search-decoration {
     -webkit-appearance: none;
     display: none;
   }
@@ -238,9 +241,13 @@ dialog.lightbox-dialog[open]::backdrop {
   *,
   *::before,
   *::after {
+    /* biome-ignore lint/complexity/noImportantStyles: prefers-reduced-motion must override utility animation/transition classes */
     animation-duration: 0.01ms !important;
+    /* biome-ignore lint/complexity/noImportantStyles: prefers-reduced-motion must override utility animation/transition classes */
     animation-iteration-count: 1 !important;
+    /* biome-ignore lint/complexity/noImportantStyles: prefers-reduced-motion must override utility animation/transition classes */
     transition-duration: 0.01ms !important;
+    /* biome-ignore lint/complexity/noImportantStyles: prefers-reduced-motion must override smooth scrolling */
     scroll-behavior: auto !important;
   }
 
@@ -249,6 +256,7 @@ dialog.lightbox-dialog[open]::backdrop {
   .lightbox-panel-reveal,
   dialog.lightbox-dialog[open],
   dialog.lightbox-dialog[open]::backdrop {
+    /* biome-ignore lint/complexity/noImportantStyles: prefers-reduced-motion must disable reveal animations */
     animation: none !important;
   }
 }
@@ -271,7 +279,9 @@ dialog.lightbox-dialog[open]::backdrop {
   }
 
   body {
+    /* biome-ignore lint/complexity/noImportantStyles: print stylesheet must force white background */
     background-color: #ffffff !important;
+    /* biome-ignore lint/complexity/noImportantStyles: print stylesheet must force high-contrast ink */
     color: #1e1c1a !important;
     font-size: 11pt;
     line-height: 1.5;
@@ -279,10 +289,12 @@ dialog.lightbox-dialog[open]::backdrop {
 
   .print-hidden,
   dialog {
+    /* biome-ignore lint/complexity/noImportantStyles: print stylesheet must hide interactive chrome */
     display: none !important;
   }
 
   .print-only-block {
+    /* biome-ignore lint/complexity/noImportantStyles: print stylesheet must reveal print-only blocks */
     display: block !important;
   }
 
@@ -295,6 +307,7 @@ dialog.lightbox-dialog[open]::backdrop {
   section,
   article,
   figure {
+    /* biome-ignore lint/complexity/noImportantStyles: print stylesheet must strip box shadows */
     box-shadow: none !important;
     break-inside: avoid;
   }

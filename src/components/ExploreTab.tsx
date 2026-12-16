@@ -1,4 +1,3 @@
-import { useMemo, useState } from 'react';
 import {
   ArrowRight,
   BookOpen,
@@ -15,6 +14,7 @@ import {
   Navigation,
   Sparkles,
 } from 'lucide-react';
+import { useMemo, useState } from 'react';
 import { GALLERY_ITEMS } from '../data/galleryData';
 import { GUIDED_TOUR_STOPS, MAP_LANDMARKS, type MapLandmark } from '../data/mapData';
 import { GALLERY_COUNT, HERO_GALLERY_ITEM, VIDEOS } from '../data/overviewData';
@@ -74,7 +74,8 @@ const THEME_FILTERS: ExploreTheme[] = [
 ];
 
 function classifyLandmarkTheme(landmark: MapLandmark): Exclude<ExploreTheme, 'All'> {
-  const hay = `${landmark.id} ${landmark.title} ${landmark.category} ${landmark.summary}`.toLowerCase();
+  const hay =
+    `${landmark.id} ${landmark.title} ${landmark.category} ${landmark.summary}`.toLowerCase();
   if (
     landmark.category === 'Terrace & Architecture' ||
     landmark.isTarget ||
@@ -129,8 +130,7 @@ export default function ExploreTab({
   const [showAllFilms, setShowAllFilms] = useState(false);
 
   const heroLandmark = useMemo(
-    () =>
-      MAP_LANDMARKS.find((l) => l.id === 'bucknall-northwood-station') ?? MAP_LANDMARKS[0],
+    () => MAP_LANDMARKS.find((l) => l.id === 'bucknall-northwood-station') ?? MAP_LANDMARKS[0],
     []
   );
   const heroPhoto = GALLERY_BY_FILE.get(heroLandmark.imageFile) ?? HERO_GALLERY_ITEM;
@@ -216,7 +216,8 @@ export default function ExploreTab({
             </button>
             <div className="px-4 py-2.5 bg-[#1E1C1A] text-[#DFD8CC] text-xs border-t border-white/10 flex items-center justify-between gap-2">
               <span className="truncate">
-                <strong className="text-white">{heroLandmark.shortTitle}</strong> ({heroLandmark.era})
+                <strong className="text-white">{heroLandmark.shortTitle}</strong> (
+                {heroLandmark.era})
               </span>
               <span className="font-mono-ref text-[11px] shrink-0 text-[#EFEAE0]/80">
                 Tap photo to zoom
@@ -283,9 +284,7 @@ export default function ExploreTab({
           <span className="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-[#9E3B2E]/10 text-[#9E3B2E]">
             <ImageIcon className="w-5 h-5" aria-hidden="true" />
           </span>
-          <p className="text-sm sm:text-base font-bold text-[#1E1C1A] leading-snug">
-            Old Pictures
-          </p>
+          <p className="text-sm sm:text-base font-bold text-[#1E1C1A] leading-snug">Old Pictures</p>
           <p className="text-xs text-[#57524C]">{GALLERY_COUNT} verified photos &amp; maps</p>
         </button>
 
@@ -323,7 +322,10 @@ export default function ExploreTab({
                 <Footprints className="w-3.5 h-3.5" aria-hidden="true" />
                 <span>Measured from 962 Leek Road</span>
               </div>
-              <h2 id="walking-places-heading" className="text-xl sm:text-2xl font-bold text-[#1E1C1A]">
+              <h2
+                id="walking-places-heading"
+                className="text-xl sm:text-2xl font-bold text-[#1E1C1A]"
+              >
                 Places Within Walking Distance
               </h2>
             </div>
@@ -334,6 +336,7 @@ export default function ExploreTab({
 
           {/* Walking Time Pills */}
           <div className="space-y-2">
+            {/* biome-ignore lint/a11y/useSemanticElements: horizontally scrollable flex pill group uses ARIA group instead of fieldset */}
             <div
               className="flex flex-nowrap overflow-x-auto no-scrollbar sm:flex-wrap gap-1.5 pb-0.5"
               role="group"
@@ -363,6 +366,7 @@ export default function ExploreTab({
             </div>
 
             {/* Theme Pills */}
+            {/* biome-ignore lint/a11y/useSemanticElements: horizontally scrollable flex pill group uses ARIA group instead of fieldset */}
             <div
               className="flex flex-nowrap overflow-x-auto no-scrollbar sm:flex-wrap gap-1.5 pb-0.5"
               role="group"
@@ -395,9 +399,7 @@ export default function ExploreTab({
 
         {filteredLandmarks.length === 0 ? (
           <div className="bg-white rounded-xl border border-control-border p-6 text-center space-y-3">
-            <p className="text-sm text-[#57524C]">
-              No mapped places match both filters right now.
-            </p>
+            <p className="text-sm text-[#57524C]">No mapped places match both filters right now.</p>
             <button
               type="button"
               onClick={() => {
@@ -455,9 +457,7 @@ export default function ExploreTab({
                       <h3 className="text-lg font-bold text-[#1E1C1A] leading-snug">
                         {landmark.shortTitle}
                       </h3>
-                      <p className="text-sm text-[#57524C] leading-relaxed">
-                        {landmark.summary}
-                      </p>
+                      <p className="text-sm text-[#57524C] leading-relaxed">{landmark.summary}</p>
                     </div>
 
                     <div className="mt-auto pt-2 flex flex-wrap items-center gap-2">
@@ -484,9 +484,7 @@ export default function ExploreTab({
                     {/* Tidy Collapsible Sources & Archival Metadata */}
                     <details className="pt-2 border-t border-[#DFD8CC]/80 text-xs">
                       <summary className="list-none flex items-center justify-between gap-2 text-[#57524C] hover:text-[#1E1C1A] font-mono-ref cursor-pointer py-1">
-                        <span>
-                          Sources &amp; Grid Ref ({landmark.gridRef})
-                        </span>
+                        <span>Sources &amp; Grid Ref ({landmark.gridRef})</span>
                         <ChevronDown className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                       </summary>
                       <div className="pt-2 space-y-1.5">
@@ -552,7 +550,10 @@ export default function ExploreTab({
                 <Home className="w-3.5 h-3.5" aria-hidden="true" />
                 <span>Dedicated House Research</span>
               </span>
-              <h2 id="our-house-callout-heading" className="text-xl sm:text-2xl font-bold text-[#1E1C1A]">
+              <h2
+                id="our-house-callout-heading"
+                className="text-xl sm:text-2xl font-bold text-[#1E1C1A]"
+              >
                 Our House: 962 Leek Road (formerly Trent Terrace)
               </h2>
               <p className="text-sm text-[#57524C] leading-relaxed">
@@ -643,7 +644,9 @@ export default function ExploreTab({
             >
               <BookOpen className="w-3.5 h-3.5" aria-hidden="true" />
               <span>
-                {showAllFilms ? 'Show fewer films' : `Show all ${VIDEOS.length} archival & local films`}
+                {showAllFilms
+                  ? 'Show fewer films'
+                  : `Show all ${VIDEOS.length} archival & local films`}
               </span>
             </button>
           </div>

@@ -10,15 +10,15 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
-  FIRECRAWL_MAX_CONCURRENCY,
   defaultFirecrawlPool,
+  FIRECRAWL_MAX_CONCURRENCY,
   fetchWithGuard,
   mapWithFirecrawlConcurrency,
 } from '../lib/firecrawl-guard.mjs';
 import {
+  createHttpCache,
   DEFAULT_CACHE_TTL_SECONDS,
   DEFAULT_HTTP_CACHE_DIR,
-  createHttpCache,
 } from '../lib/http-cache.mjs';
 import { filterResearchRecords } from '../lib/ingestion-gate.mjs';
 
@@ -111,11 +111,20 @@ export async function searchInternetArchive(
   } = {}
 ) {
   const activeCache =
-    cache ?? createHttpCache({ cacheDir, defaultTtlSeconds: cacheTtlSeconds, ...(now ? { now } : {}) });
+    cache ??
+    createHttpCache({ cacheDir, defaultTtlSeconds: cacheTtlSeconds, ...(now ? { now } : {}) });
 
   const params = new URLSearchParams();
   params.set('q', `${query} AND mediatype:(texts)`);
-  for (const field of ['identifier', 'title', 'date', 'year', 'creator', 'publisher', 'collection']) {
+  for (const field of [
+    'identifier',
+    'title',
+    'date',
+    'year',
+    'creator',
+    'publisher',
+    'collection',
+  ]) {
     params.append('fl[]', field);
   }
   params.set('rows', String(rows));
@@ -194,7 +203,11 @@ export async function searchQueries(
     fetchImpl,
   } = {}
 ) {
-  const cache = createHttpCache({ cacheDir, defaultTtlSeconds: cacheTtlSeconds, ...(now ? { now } : {}) });
+  const cache = createHttpCache({
+    cacheDir,
+    defaultTtlSeconds: cacheTtlSeconds,
+    ...(now ? { now } : {}),
+  });
   const uniqueQueries = Array.from(new Set(queries.map((q) => String(q).trim()).filter(Boolean)));
 
   const outcomes = await mapWithFirecrawlConcurrency(
@@ -284,7 +297,9 @@ async function main() {
   for (const q of payload.queries) {
     console.log(`  - ${q.query}: ${q.numFound} total match(es) (fetched ${q.returned})`);
   }
-  console.log(`Total unique candidate texts: ${payload.totalUniqueItems} (${rejected.length} rejected by governance gate)`);
+  console.log(
+    `Total unique candidate texts: ${payload.totalUniqueItems} (${rejected.length} rejected by governance gate)`
+  );
   if (payload.items.length > 0) {
     console.log('\nTop candidate hits:');
     for (const item of payload.items.slice(0, 10)) {
@@ -304,7 +319,9 @@ async function main() {
 
 if (process.argv[1] && path.resolve(process.argv[1]) === __filename) {
   main().catch((err) => {
-    console.error(`Internet Archive query failed: ${err instanceof Error ? err.message : String(err)}`);
+    console.error(
+      `Internet Archive query failed: ${err instanceof Error ? err.message : String(err)}`
+    );
     process.exit(1);
   });
 }

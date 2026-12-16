@@ -5,13 +5,13 @@ import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import {
   ARCHIVAL_DATASET,
+  type ArchivalDataset,
   deriveBayNumberingBridge,
   deriveChecklist,
   deriveKeyFacts,
   deriveRepositoryCompletedChecklistIds,
-  deriveResidents,
   deriveResidentSummary,
-  type ArchivalDataset,
+  deriveResidents,
 } from './deriveHistory';
 import { buildTerraceBays, TERRACE_BAYS } from './terraceLedger';
 
@@ -182,8 +182,7 @@ describe('Schema-validated archival transcription dataset & deriveHistory', () =
 
   it('rejects records that omit a source citation with non-zero exit code', () => {
     const badDataset = cloneDataset();
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    delete (badDataset.transcriptions[0] as any).sourceCitation;
+    delete (badDataset.transcriptions[0] as unknown as Record<string, unknown>).sourceCitation;
 
     const result = runValidatorCli(badDataset);
     expect(result.status).not.toBe(0);
@@ -366,8 +365,11 @@ describe('Schema-validated archival transcription dataset & deriveHistory', () =
     );
 
     const resolvedBays = buildTerraceBays(verifiedDataset);
-    const bay13 = resolvedBays.find((b) => b.bayIndexFromRiver === 13)!;
-    const bay25 = resolvedBays.find((b) => b.bayIndexFromRiver === 25)!;
+    const bay13 = resolvedBays.find((b) => b.bayIndexFromRiver === 13);
+    const bay25 = resolvedBays.find((b) => b.bayIndexFromRiver === 25);
+    if (!bay13 || !bay25) {
+      throw new Error('Expected bays 13 and 25 to exist');
+    }
     expect(bay13.numberingBridge).toEqual({
       status: 'proven',
       pre1950sNumber: 'No. 25',
@@ -391,7 +393,8 @@ describe('Schema-validated archival transcription dataset & deriveHistory', () =
     const proseDataset = cloneDataset();
     const leese = proseDataset.transcriptions.find((r) => r.id === 'res-no24-leese-1918');
     expect(leese?.resident).toBeDefined();
-    leese!.resident!.latestAttested = '1918 (killed in action)';
+    if (!leese?.resident) throw new Error('Expected leese resident record');
+    leese.resident.latestAttested = '1918 (killed in action)';
     const proseResult = runValidatorCli(proseDataset);
     expect(proseResult.status).not.toBe(0);
     expect(proseResult.output).toMatch(/latestAttested|pattern/i);
@@ -399,7 +402,8 @@ describe('Schema-validated archival transcription dataset & deriveHistory', () =
     const suffixDataset = cloneDataset();
     const timmis = suffixDataset.transcriptions.find((r) => r.id === 'res-no61-timmis-1911-1960');
     expect(timmis).toBeDefined();
-    timmis!.id = 'res-no61-timmis-1911-1946';
+    if (!timmis) throw new Error('Expected timmis record');
+    timmis.id = 'res-no61-timmis-1911-1946';
     const suffixResult = runValidatorCli(suffixDataset);
     expect(suffixResult.status).not.toBe(0);
     expect(suffixResult.output).toMatch(/year-suffix/i);

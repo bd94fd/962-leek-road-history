@@ -265,7 +265,8 @@ export const SOURCES = {
     sourceTier: 'official',
     archiveRef: 'brownfield-land:0363 (entity 1715499)',
     url: 'https://www.planning.data.gov.uk/entity/1715499',
-    accessNote: 'Logged 2018-12-31 as permissioned; superseded on 2022-04-01 by ref 61283 (entity 1715889, not-permissioned, Permission Expired).',
+    accessNote:
+      'Logged 2018-12-31 as permissioned; superseded on 2022-04-01 by ref 61283 (entity 1715889, not-permissioned, Permission Expired).',
   },
   brownfield_61283: {
     id: 'brownfield_61283',
@@ -281,7 +282,8 @@ export const SOURCES = {
     repository: 'British Geological Survey',
     sourceTier: 'official',
     url: 'https://geologyviewer.bgs.ac.uk/',
-    accessNote: 'Interactive BGS map portal; search postcode ST1 6AT for 1:50,000 bedrock and superficial geology.',
+    accessNote:
+      'Interactive BGS map portal; search postcode ST1 6AT for 1:50,000 bedrock and superficial geology.',
   },
   coal_authority_2026: {
     id: 'coal_authority_2026',
@@ -298,7 +300,8 @@ export const SOURCES = {
     sourceTier: 'official',
     archiveRef: 'Charges 1607 4040 0001 / 1514 1196 0001 / SF419010',
     url: 'https://find-and-update.company-information.service.gov.uk/',
-    accessNote: 'Search portal covering multiple terrace company charges (1607 4040 0001, 1514 1196 0001) and Title SF419010.',
+    accessNote:
+      'Search portal covering multiple terrace company charges (1607 4040 0001, 1514 1196 0001) and Title SF419010.',
   },
   open_domesday_bucknall: {
     id: 'open_domesday_bucknall',
@@ -315,7 +318,8 @@ export const SOURCES = {
     sourceTier: 'primary',
     archiveRef: 'TNA E 179/177/1',
     url: 'https://discovery.nationalarchives.gov.uk/details/r/C4324862',
-    accessNote: 'Original at Kew; transcribed in Collections for a History of Staffordshire (Vol. 7).',
+    accessNote:
+      'Original at Kew; transcribed in Collections for a History of Staffordshire (Vol. 7).',
   },
   hearth_tax_1666: {
     id: 'hearth_tax_1666',
@@ -324,7 +328,8 @@ export const SOURCES = {
     sourceTier: 'primary',
     archiveRef: 'TNA E 179/256/31',
     url: 'https://discovery.nationalarchives.gov.uk/details/r/C4331853',
-    accessNote: 'Original at Kew; transcribed in Collections for a History of Staffordshire (1921).',
+    accessNote:
+      'Original at Kew; transcribed in Collections for a History of Staffordshire (1921).',
   },
   vch_staffs_vol8: {
     id: 'vch_staffs_vol8',
@@ -359,7 +364,8 @@ export const SOURCES = {
   },
   vch_staffs_vol8_county_borough: {
     id: 'vch_staffs_vol8_county_borough',
-    label: 'VCH Staffordshire Vol. 8 pp. 259–271 (County Borough since 1910 — Housing Estates & Libraries)',
+    label:
+      'VCH Staffordshire Vol. 8 pp. 259–271 (County Borough since 1910 — Housing Estates & Libraries)',
     repository: 'British History Online',
     sourceTier: 'secondary',
     archiveRef: 'VCH Staffs Vol. 8 pp. 259–271',
@@ -367,7 +373,8 @@ export const SOURCES = {
   },
   vch_staffs_vol8_schools: {
     id: 'vch_staffs_vol8_schools',
-    label: 'VCH Staffordshire Vol. 8 pp. 307–328 (Stoke-on-Trent Schools — Trent Infants & Bucknall School)',
+    label:
+      'VCH Staffordshire Vol. 8 pp. 307–328 (Stoke-on-Trent Schools — Trent Infants & Bucknall School)',
     repository: 'British History Online',
     sourceTier: 'secondary',
     archiveRef: 'VCH Staffs Vol. 8 pp. 307–328',
@@ -405,7 +412,8 @@ export const SOURCES = {
     sourceTier: 'primary',
     archiveRef: 'TNA IR 29/32/43; IR 30/32/43; Staffs B/A/15/420 & B/A/15/515',
     url: 'https://discovery.nationalarchives.gov.uk/details/r/C2294583',
-    accessNote: 'Links to apportionment IR 29/32/43 (C2294583); companion tithe map IR 30/32/43 is TNA Discovery C2306442. Offline originals at TNA Kew and Staffordshire History Centre.',
+    accessNote:
+      'Links to apportionment IR 29/32/43 (C2294583); companion tithe map IR 30/32/43 is TNA Discovery C2306442. Offline originals at TNA Kew and Staffordshire History Centre.',
   },
   tna_ir58_valuation: {
     id: 'tna_ir58_valuation',
@@ -413,7 +421,8 @@ export const SOURCES = {
     repository: 'The National Archives',
     sourceTier: 'primary',
     archiveRef: 'TNA IR 58/79861–80011',
-    accessNote: 'Offline field books at The National Archives, Kew (Hanley North 79861–79936; Hanley South 79937–80011).',
+    accessNote:
+      'Offline field books at The National Archives, Kew (Hanley North 79861–79936; Hanley South 79937–80011).',
   },
   tna_ir132_plan: {
     id: 'tna_ir132_plan',
@@ -431,7 +440,8 @@ export const SOURCES = {
     sourceTier: 'primary',
     archiveRef: 'TNA RG 14',
     url: 'https://discovery.nationalarchives.gov.uk/details/r/C13339',
-    accessNote: 'Secondary transcription for 57 Leek Road Trent Terrace (Matthews) awaiting direct RG 14 piece/schedule verification.',
+    accessNote:
+      'Secondary transcription for 57 Leek Road Trent Terrace (Matthews) awaiting direct RG 14 piece/schedule verification.',
   },
   tna_1911_census_timmis: {
     id: 'tna_1911_census_timmis',
@@ -440,16 +450,19 @@ export const SOURCES = {
     sourceTier: 'primary',
     archiveRef: 'TNA RG 14 (FamilySearch XW76-CBT)',
     url: 'https://discovery.nationalarchives.gov.uk/details/r/C13339',
-    accessNote: 'Original schedule at The National Archives; indexed on FamilySearch (ARK XW76-CBT).',
+    accessNote:
+      'Original schedule at The National Archives; indexed on FamilySearch (ARK XW76-CBT).',
   },
   staffs_ro_d4452: {
     id: 'staffs_ro_d4452',
     label: 'Staffordshire RO Abbey Rd / Leek Rd Deeds (1917–1970)',
     repository: 'Staffordshire Record Office (via TNA Discovery)',
     sourceTier: 'primary',
-    archiveRef: 'D4452/2/3/1/2; D4452/2/3/1/1–19 (incl. /1/1, /1/3, /1/9, /1/10, /1/11, /1/13, /1/14, /1/15, /1/16, /1/17, /1/18, /1/19)',
+    archiveRef:
+      'D4452/2/3/1/2; D4452/2/3/1/1–19 (incl. /1/1, /1/3, /1/9, /1/10, /1/11, /1/13, /1/14, /1/15, /1/16, /1/17, /1/18, /1/19)',
     url: 'https://discovery.nationalarchives.gov.uk/details/r/4d86ffa9-b175-4839-a23d-c591766a8554',
-    accessNote: 'Offline deeds at Staffordshire History Centre, Stafford. Deeds D4452/2/3/1/10 (31 Jan 1963) and D4452/2/3/1/11 (15 May 1964) bracket the 1963–1964 Abbey Road to Leek Road renaming window; series runs through D4452/2/3/1/19 (1970).',
+    accessNote:
+      'Offline deeds at Staffordshire History Centre, Stafford. Deeds D4452/2/3/1/10 (31 Jan 1963) and D4452/2/3/1/11 (15 May 1964) bracket the 1963–1964 Abbey Road to Leek Road renaming window; series runs through D4452/2/3/1/19 (1970).',
   },
   tna_d4452_1_1: {
     id: 'tna_d4452_1_1',
@@ -493,7 +506,8 @@ export const SOURCES = {
   },
   tna_d4452_1_13: {
     id: 'tna_d4452_1_13',
-    label: 'Staffordshire RO D4452/2/3/1/13 (1 Oct 1965 Leek Road Conveyance to B. D. Bridgwood, £2,400)',
+    label:
+      'Staffordshire RO D4452/2/3/1/13 (1 Oct 1965 Leek Road Conveyance to B. D. Bridgwood, £2,400)',
     repository: 'Staffordshire Record Office (via TNA Discovery)',
     sourceTier: 'primary',
     archiveRef: 'D4452/2/3/1/13',
@@ -501,7 +515,8 @@ export const SOURCES = {
   },
   tna_d4452_1_14: {
     id: 'tna_d4452_1_14',
-    label: 'Staffordshire RO D4452/2/3/1/14 (17 Jan 1967 Leek Road Conveyance to Clover Dairies (Staffs) Ltd, £6,969)',
+    label:
+      'Staffordshire RO D4452/2/3/1/14 (17 Jan 1967 Leek Road Conveyance to Clover Dairies (Staffs) Ltd, £6,969)',
     repository: 'Staffordshire Record Office (via TNA Discovery)',
     sourceTier: 'primary',
     archiveRef: 'D4452/2/3/1/14',
@@ -509,7 +524,8 @@ export const SOURCES = {
   },
   tna_d4452_1_15: {
     id: 'tna_d4452_1_15',
-    label: 'Staffordshire RO D4452/2/3/1/15 (29 Dec 1967 Conveyance, "Leek Road (formerly Abbey Road)", £2,588)',
+    label:
+      'Staffordshire RO D4452/2/3/1/15 (29 Dec 1967 Conveyance, "Leek Road (formerly Abbey Road)", £2,588)',
     repository: 'Staffordshire Record Office (via TNA Discovery)',
     sourceTier: 'primary',
     archiveRef: 'D4452/2/3/1/15',
@@ -517,7 +533,8 @@ export const SOURCES = {
   },
   tna_d4452_1_16: {
     id: 'tna_d4452_1_16',
-    label: 'Staffordshire RO D4452/2/3/1/16 (10 Jun 1967 Leek Road Conveyance to B. Kelsall, £1,375)',
+    label:
+      'Staffordshire RO D4452/2/3/1/16 (10 Jun 1967 Leek Road Conveyance to B. Kelsall, £1,375)',
     repository: 'Staffordshire Record Office (via TNA Discovery)',
     sourceTier: 'primary',
     archiveRef: 'D4452/2/3/1/16',
@@ -525,7 +542,8 @@ export const SOURCES = {
   },
   tna_d4452_1_17: {
     id: 'tna_d4452_1_17',
-    label: 'Staffordshire RO D4452/2/3/1/17 (29 Aug 1969 Leek Road Conveyance to N. C. Tunstall, £1,440)',
+    label:
+      'Staffordshire RO D4452/2/3/1/17 (29 Aug 1969 Leek Road Conveyance to N. C. Tunstall, £1,440)',
     repository: 'Staffordshire Record Office (via TNA Discovery)',
     sourceTier: 'primary',
     archiveRef: 'D4452/2/3/1/17',
@@ -541,7 +559,8 @@ export const SOURCES = {
   },
   tna_sd4842_42_72: {
     id: 'tna_sd4842_42_72',
-    label: 'Stoke-on-Trent City Archives SD4842/42/72 (1892 Alcock & Bucknall Colliery Lease Opinion)',
+    label:
+      'Stoke-on-Trent City Archives SD4842/42/72 (1892 Alcock & Bucknall Colliery Lease Opinion)',
     repository: 'Staffordshire and Stoke-on-Trent Archive Service: Stoke-on-Trent City Archives',
     sourceTier: 'primary',
     archiveRef: 'SD4842/42/72',
@@ -565,7 +584,8 @@ export const SOURCES = {
   },
   london_gazette_1981_sawmills_final: {
     id: 'london_gazette_1981_sawmills_final',
-    label: 'The London Gazette, Supplement 48542 p. 3117 (3 Mar 1981 — Bucknall Saw Mills Final Meeting)',
+    label:
+      'The London Gazette, Supplement 48542 p. 3117 (3 Mar 1981 — Bucknall Saw Mills Final Meeting)',
     repository: 'The London Gazette',
     sourceTier: 'primary',
     archiveRef: 'Supplement 48542, p. 3117',
@@ -673,7 +693,8 @@ export const SOURCES = {
     repository: 'Stoke-on-Trent City Archives',
     sourceTier: 'primary',
     archiveRef: 'SD 1085; SD 1222',
-    accessNote: 'Offline microfiche and council schedules at The Potteries Museum & Art Gallery, Hanley.',
+    accessNote:
+      'Offline microfiche and council schedules at The Potteries Museum & Art Gallery, Hanley.',
   },
   stoke_archives_michelin: {
     id: 'stoke_archives_michelin',
@@ -744,9 +765,11 @@ export const SOURCES = {
     label: 'Staffordshire BMD Civil Registration Index',
     repository: 'Staffordshire BMD',
     sourceTier: 'official',
-    archiveRef: 'HAN/062/040; HAN/096/063; HAN/135/071; SRO/35/011; SRO/46/046; SRO/48/092; SR/002/090; SR/004/047; 235/01/007; LGN/12B/093; STO/08C/049',
+    archiveRef:
+      'HAN/062/040; HAN/096/063; HAN/135/071; SRO/35/011; SRO/46/046; SRO/48/092; SR/002/090; SR/004/047; 235/01/007; LGN/12B/093; STO/08C/049',
     url: 'https://www.staffordshirebmd.org.uk/',
-    accessNote: 'Interactive search portal for verified civil registration references across Timmis, Leese, Proctor, and Matthews households; site intermittently returns HTTP 503.',
+    accessNote:
+      'Interactive search portal for verified civil registration references across Timmis, Leese, Proctor, and Matthews households; site intermittently returns HTTP 503.',
   },
   ia_john_bull_1913: {
     id: 'ia_john_bull_1913',
@@ -976,7 +999,8 @@ export const SOURCES = {
     sourceTier: 'official',
     archiveRef: 'Scheduled Monument 1021284 (HAR 48270; Drone Survey 2K/24866)',
     url: 'https://historicengland.org.uk/listing/the-list/list-entry/1021284',
-    accessNote: 'Open in browser; automated checks blocked by Cloudflare. Also Heritage at Risk register entry 48270 and September 2025 drone survey 2K/24866.',
+    accessNote:
+      'Open in browser; automated checks blocked by Cloudflare. Also Heritage at Risk register entry 48270 and September 2025 drone survey 2K/24866.',
   },
   osm_terrace: {
     id: 'osm_terrace',
@@ -985,7 +1009,8 @@ export const SOURCES = {
     sourceTier: 'secondary',
     archiveRef: 'Ways 556817736 & 556817735',
     url: 'https://www.openstreetmap.org/way/556817736',
-    accessNote: 'Links to southern block polygon (Way 556817736); northern block is adjacent Way 556817735.',
+    accessNote:
+      'Links to southern block polygon (Way 556817736); northern block is adjacent Way 556817735.',
   },
   property_956_listing: {
     id: 'property_956_listing',
@@ -1016,7 +1041,8 @@ export const SOURCES = {
     repository: 'MACE / BFI',
     sourceTier: 'primary',
     url: 'https://www.macearchive.org/',
-    accessNote: 'Archive repository portal; direct film deep links are provided on each card in Archival & Local Films.',
+    accessNote:
+      'Archive repository portal; direct film deep links are provided on each card in Archival & Local Films.',
   },
   youtube_local_films: {
     id: 'youtube_local_films',
@@ -1024,7 +1050,8 @@ export const SOURCES = {
     repository: 'YouTube',
     sourceTier: 'secondary',
     url: 'https://www.youtube.com/',
-    accessNote: 'Video platform portal; direct video links are provided on each card in Archival & Local Films.',
+    accessNote:
+      'Video platform portal; direct video links are provided on each card in Archival & Local Films.',
   },
   // Wave 1 — Bucknall Water-Mills & Flint Mill primary archival records
   tna_c1_1402_86_89: {
@@ -1034,16 +1061,19 @@ export const SOURCES = {
     sourceTier: 'primary',
     archiveRef: 'TNA C 1/1402/86-89 (C7503494)',
     url: 'https://discovery.nationalarchives.gov.uk/details/r/C7503494',
-    accessNote: 'Early Chancery proceedings (1556–1558) over erecting a water-mill in Bucknall that drowned a coalmine; original at Kew.',
+    accessNote:
+      'Early Chancery proceedings (1556–1558) over erecting a water-mill in Bucknall that drowned a coalmine; original at Kew.',
   },
   sro_d1798_aston_18_14: {
     id: 'sro_d1798_aston_18_14',
-    label: 'Staffordshire RO D1798/H.M.ASTON/18/14 (1608 — Bucknall Water Mill Licence to Alienate)',
+    label:
+      'Staffordshire RO D1798/H.M.ASTON/18/14 (1608 — Bucknall Water Mill Licence to Alienate)',
     repository: 'Staffordshire Record Office (Staffordshire History Centre)',
     sourceTier: 'primary',
     archiveRef: 'Staffs RO D1798/H.M.ASTON/18/14',
     url: 'https://discovery.nationalarchives.gov.uk/details/r/7076edf2-9326-4a30-b8b6-eb290f81426f',
-    accessNote: '1608 licence to alienate a messuage, water mill, and lands across Wolseley, Abbey Hulton, Sneyd Green, Bucknall, and Milton.',
+    accessNote:
+      '1608 licence to alienate a messuage, water mill, and lands across Wolseley, Abbey Hulton, Sneyd Green, Bucknall, and Milton.',
   },
   sro_d3272_1_9_12: {
     id: 'sro_d3272_1_9_12',
@@ -1052,7 +1082,8 @@ export const SOURCES = {
     sourceTier: 'primary',
     archiveRef: 'Staffs RO D3272/1/9/12/1-40',
     url: 'https://discovery.nationalarchives.gov.uk/details/r/e5648852-6867-46a5-adc7-048bfd215a14',
-    accessNote: '1846 Ridgway/Kinnersley deed bundle citing the Bucknall watermill used for grinding flint, dam, and Wheatley close.',
+    accessNote:
+      '1846 Ridgway/Kinnersley deed bundle citing the Bucknall watermill used for grinding flint, dam, and Wheatley close.',
   },
   sro_d3272_1_15_2_3_5: {
     id: 'sro_d3272_1_15_2_3_5',
@@ -1061,16 +1092,19 @@ export const SOURCES = {
     sourceTier: 'primary',
     archiveRef: 'Staffs RO D3272/1/15/2/3-5',
     url: 'https://discovery.nationalarchives.gov.uk/details/r/a84081d8-36ce-4236-aea9-fd3e122da341',
-    accessNote: '1854–1862 Bucknall Mill flint-mill leases and assignments among Ridgway, Taylor & Pearl, Rigby & Co, and Meakin (with Pool Bank, Mill Pool, and labourer cottages).',
+    accessNote:
+      '1854–1862 Bucknall Mill flint-mill leases and assignments among Ridgway, Taylor & Pearl, Rigby & Co, and Meakin (with Pool Bank, Mill Pool, and labourer cottages).',
   },
   sca_sd1395_edwards: {
     id: 'sca_sd1395_edwards',
-    label: 'Stoke-on-Trent City Archives SD 1395 (Geoffrey Edwards & Son, Flint Grinders, Bucknall)',
+    label:
+      'Stoke-on-Trent City Archives SD 1395 (Geoffrey Edwards & Son, Flint Grinders, Bucknall)',
     repository: 'Stoke-on-Trent City Archives',
     sourceTier: 'primary',
     archiveRef: 'Stoke City Archives SD 1395 (N13919067)',
     url: 'https://discovery.nationalarchives.gov.uk/details/r/N13919067',
-    accessNote: '19th–20th century business records of Geoffrey Edwards and Son, flint grinders, Bucknall; held at Stoke-on-Trent City Archives.',
+    accessNote:
+      '19th–20th century business records of Geoffrey Edwards and Son, flint grinders, Bucknall; held at Stoke-on-Trent City Archives.',
   },
   // Wave 1 — Bucknall School, Blakelow Farm & Land Tax primary archival records
   sro_d3272_1_21_2: {
@@ -1080,7 +1114,8 @@ export const SOURCES = {
     sourceTier: 'primary',
     archiveRef: 'Staffs RO D3272/1/21/2/1-15',
     url: 'https://discovery.nationalarchives.gov.uk/details/r/e5642840-65e6-4ab2-88ea-64159bed2118',
-    accessNote: '1715–1891 title deeds for Blakelow Farm, Bucknall (the estate charged with William Shallcross’s 1719 Bucknall School endowment).',
+    accessNote:
+      '1715–1891 title deeds for Blakelow Farm, Bucknall (the estate charged with William Shallcross’s 1719 Bucknall School endowment).',
   },
   sro_qrpl_5_22: {
     id: 'sro_qrpl_5_22',
@@ -1089,7 +1124,8 @@ export const SOURCES = {
     sourceTier: 'primary',
     archiveRef: 'Staffs RO Q/RPL/5/22',
     url: 'https://discovery.nationalarchives.gov.uk/details/r/180743b6-e1c0-4df5-9a41-538e57972c01',
-    accessNote: 'Quarter Sessions Land Tax assessments for Bucknall (1781–1831), complementing TNA IR 23/79/16 (1798).',
+    accessNote:
+      'Quarter Sessions Land Tax assessments for Bucknall (1781–1831), complementing TNA IR 23/79/16 (1798).',
   },
   tna_ed2_294_13: {
     id: 'tna_ed2_294_13',
@@ -1098,7 +1134,8 @@ export const SOURCES = {
     sourceTier: 'primary',
     archiveRef: 'TNA ED 2/294/13 (C6284245)',
     url: 'https://discovery.nationalarchives.gov.uk/details/r/C6284245',
-    accessNote: 'Education Department Elementary Education Act 1870 parish file for Bucknall (1870–1894); original at Kew.',
+    accessNote:
+      'Education Department Elementary Education Act 1870 parish file for Bucknall (1870–1894); original at Kew.',
   },
   tna_ed21_10857: {
     id: 'tna_ed21_10857',
@@ -1107,7 +1144,8 @@ export const SOURCES = {
     sourceTier: 'primary',
     archiveRef: 'TNA ED 21/10857 (C5083351)',
     url: 'https://discovery.nationalarchives.gov.uk/details/r/C5083351',
-    accessNote: 'Board of Education public elementary school file for Bucknall Council School (former Parochial School, 1892–1910).',
+    accessNote:
+      'Board of Education public elementary school file for Bucknall Council School (former Parochial School, 1892–1910).',
   },
   tna_ed21_15920: {
     id: 'tna_ed21_15920',
@@ -1116,7 +1154,8 @@ export const SOURCES = {
     sourceTier: 'primary',
     archiveRef: 'TNA ED 21/15920 (C5088420)',
     url: 'https://discovery.nationalarchives.gov.uk/details/r/C5088420',
-    accessNote: 'Board of Education public elementary school file for Bucknall Council School (1877–1914).',
+    accessNote:
+      'Board of Education public elementary school file for Bucknall Council School (1877–1914).',
   },
   tna_ed21_39686: {
     id: 'tna_ed21_39686',
@@ -1125,7 +1164,8 @@ export const SOURCES = {
     sourceTier: 'primary',
     archiveRef: 'TNA ED 21/39686 (C5259004)',
     url: 'https://discovery.nationalarchives.gov.uk/details/r/C5259004',
-    accessNote: 'Board of Education public elementary school file for Bucknall Council School (1922–1935).',
+    accessNote:
+      'Board of Education public elementary school file for Bucknall Council School (1922–1935).',
   },
   tna_ed21_61010: {
     id: 'tna_ed21_61010',
@@ -1147,7 +1187,8 @@ export const SOURCES = {
   },
   ukla_1894_railway_transfer: {
     id: 'ukla_1894_railway_transfer',
-    label: 'Longton, Adderley Green and Bucknall Railway (Transfer) Act 1894 (57 & 58 Vict. c. xciii)',
+    label:
+      'Longton, Adderley Green and Bucknall Railway (Transfer) Act 1894 (57 & 58 Vict. c. xciii)',
     repository: 'legislation.gov.uk (UK Local Acts)',
     sourceTier: 'primary',
     archiveRef: '57 & 58 Vict. c. xciii (1894)',
@@ -1163,7 +1204,8 @@ export const SOURCES = {
   },
   yhl_po_pb_1866_l8: {
     id: 'yhl_po_pb_1866_l8',
-    label: 'Parliamentary Archives YHL/PO/PB/3/plan1866/L8 (1866 Longton, Adderley Green & Bucknall Railway Plan)',
+    label:
+      'Parliamentary Archives YHL/PO/PB/3/plan1866/L8 (1866 Longton, Adderley Green & Bucknall Railway Plan)',
     repository: 'Parliamentary Archives (via TNA Discovery)',
     sourceTier: 'primary',
     archiveRef: 'YHL/PO/PB/3/plan1866/L8',
@@ -1195,7 +1237,8 @@ export const SOURCES = {
   },
   yhl_po_pb_1894_n145: {
     id: 'yhl_po_pb_1894_n145',
-    label: 'Parliamentary Archives YHL/PO/PB/1/1894/57and58V1n145 (1894 Railway Transfer Original Act)',
+    label:
+      'Parliamentary Archives YHL/PO/PB/1/1894/57and58V1n145 (1894 Railway Transfer Original Act)',
     repository: 'Parliamentary Archives (via TNA Discovery)',
     sourceTier: 'primary',
     archiveRef: 'YHL/PO/PB/1/1894/57and58V1n145',
@@ -1227,7 +1270,8 @@ export const SOURCES = {
   },
   tna_rail1057_3039: {
     id: 'tna_rail1057_3039',
-    label: 'TNA RAIL 1057/3039 (Railway Historical Records — North Staffordshire / Bucknall Corridor)',
+    label:
+      'TNA RAIL 1057/3039 (Railway Historical Records — North Staffordshire / Bucknall Corridor)',
     repository: 'The National Archives, Kew',
     sourceTier: 'primary',
     archiveRef: 'TNA RAIL 1057/3039 (C2957976)',
@@ -1259,7 +1303,8 @@ export const SOURCES = {
   },
   tla_acc2983_255: {
     id: 'tla_acc2983_255',
-    label: 'The London Archives ACC/2983/255/1-46 (1933–1964 — Sutton Dwellings Trust Abbey Hulton Files)',
+    label:
+      'The London Archives ACC/2983/255/1-46 (1933–1964 — Sutton Dwellings Trust Abbey Hulton Files)',
     repository: 'The London Archives',
     sourceTier: 'primary',
     archiveRef: 'TLA ACC/2983/255/1-46',

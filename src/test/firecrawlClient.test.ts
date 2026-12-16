@@ -19,8 +19,10 @@ function makeTempDir(prefix: string): string {
 
 afterEach(() => {
   while (tempDirs.length > 0) {
-    const dir = tempDirs.pop()!;
-    fs.rmSync(dir, { recursive: true, force: true });
+    const dir = tempDirs.pop();
+    if (dir) {
+      fs.rmSync(dir, { recursive: true, force: true });
+    }
   }
 });
 
@@ -162,7 +164,8 @@ describe('scripts/lib/firecrawl/ & scripts/research/crawl-firecrawl.mjs', () => 
     let attempt = 0;
     const retryFetch = vi.fn(async () => {
       attempt += 1;
-      if (attempt === 1) return makeJsonResponse({ error: 'rate limit' }, 429, { 'retry-after': '1' });
+      if (attempt === 1)
+        return makeJsonResponse({ error: 'rate limit' }, 429, { 'retry-after': '1' });
       if (attempt === 2) return makeJsonResponse({ error: 'unavailable' }, 503);
       return makeJsonResponse({
         success: true,

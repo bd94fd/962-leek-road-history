@@ -1,5 +1,5 @@
-import http from 'node:http';
 import fs from 'node:fs';
+import http from 'node:http';
 import os from 'node:os';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -32,7 +32,10 @@ async function startMockServer(
   }
   return {
     url: `http://127.0.0.1:${address.port}`,
-    close: () => new Promise<void>((resolve, reject) => server.close((err) => (err ? reject(err) : resolve()))),
+    close: () =>
+      new Promise<void>((resolve, reject) =>
+        server.close((err) => (err ? reject(err) : resolve()))
+      ),
   };
 }
 
@@ -45,8 +48,10 @@ function makeTempDir(prefix: string): string {
 
 afterEach(() => {
   while (tempDirs.length > 0) {
-    const dir = tempDirs.pop()!;
-    fs.rmSync(dir, { recursive: true, force: true });
+    const dir = tempDirs.pop();
+    if (dir) {
+      fs.rmSync(dir, { recursive: true, force: true });
+    }
   }
 });
 
@@ -93,7 +98,7 @@ describe('scripts/sync-commons-assets.mjs — MediaWiki batching, normalization,
     const requests: string[][] = [];
 
     const mock = await startMockServer((req, res) => {
-      const parsed = new URL(req.url!, 'http://127.0.0.1');
+      const parsed = new URL(req.url ?? '/', 'http://127.0.0.1');
       const titlesParam = parsed.searchParams.get('titles') ?? '';
       const titles = titlesParam.split('|').filter(Boolean);
       requests.push(titles);
@@ -127,13 +132,18 @@ describe('scripts/sync-commons-assets.mjs — MediaWiki batching, normalization,
       res.end(JSON.stringify({ query: { normalized, redirects, pages } }));
     });
 
+    const mockFetch: typeof fetch = (input, init) => {
+      const target = new URL(typeof input === 'string' ? input : input.toString());
+      return fetch(`${mock.url}${target.pathname}${target.search}`, init);
+    };
+
     try {
       const titles = [
         'File:Underscore_Example.jpg',
         'File:Redirect_Source.jpg',
         ...Array.from({ length: 50 }, (_, i) => `File:Asset ${i + 1}.jpg`),
       ];
-      const map = await queryCommonsImageInfoBatch(titles, { apiBaseUrl: mock.url });
+      const map = await queryCommonsImageInfoBatch(titles, { fetchImpl: mockFetch });
 
       expect(requests).toHaveLength(2);
       expect(requests[0]).toHaveLength(50);
@@ -160,7 +170,7 @@ describe('scripts/sync-commons-assets.mjs — MediaWiki batching, normalization,
 
     let apiCalls = 0;
     const mock = await startMockServer((req, res) => {
-      const parsed = new URL(req.url!, 'http://127.0.0.1');
+      const parsed = new URL(req.url ?? '/', 'http://127.0.0.1');
       if (parsed.pathname.startsWith('/img/')) {
         downloadRequests += 1;
         res.writeHead(200, { 'content-type': 'image/jpeg' });
@@ -179,7 +189,7 @@ describe('scripts/sync-commons-assets.mjs — MediaWiki batching, normalization,
           title: t,
           imageinfo: [
             {
-              url: `${mock.url}/img/${encodeURIComponent(t)}`,
+              url: `https://upload.wikimedia.org/img/${encodeURIComponent(t)}`,
               extmetadata: {
                 LicenseShortName: { value: license },
                 Artist: { value: 'Archive Photographer' },
@@ -194,9 +204,14 @@ describe('scripts/sync-commons-assets.mjs — MediaWiki batching, normalization,
       res.end(JSON.stringify({ query: { pages } }));
     });
 
+    const mockFetch: typeof fetch = (input, init) => {
+      const target = new URL(typeof input === 'string' ? input : input.toString());
+      return fetch(`${mock.url}${target.pathname}${target.search}`, init);
+    };
+
     try {
       await expect(
-        queryCommonsImageInfoBatch(['File:Missing.jpg'], { apiBaseUrl: mock.url })
+        queryCommonsImageInfoBatch(['File:Missing.jpg'], { fetchImpl: mockFetch })
       ).rejects.toThrow(/not found/i);
 
       const dir = makeTempDir('commons-sync-test-');
@@ -241,7 +256,7 @@ describe('scripts/sync-commons-assets.mjs — MediaWiki batching, normalization,
           catalogPath,
           manifestPath,
           publicImagesDir,
-          apiBaseUrl: mock.url,
+          fetchImpl: mockFetch,
           syncDossier: false,
           silent: true,
         })
@@ -284,7 +299,7 @@ describe('scripts/sync-commons-assets.mjs — MediaWiki batching, normalization,
         catalogPath,
         manifestPath,
         publicImagesDir,
-        apiBaseUrl: mock.url,
+        fetchImpl: mockFetch,
         syncDossier: false,
         silent: true,
       });
@@ -293,7 +308,10 @@ describe('scripts/sync-commons-assets.mjs — MediaWiki batching, normalization,
       expect(downloadRequests).toBe(2);
       expect(res.syncedCount).toBe(2);
       const savedManifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
-      expect(savedManifest.map((e: { file: string }) => e.file)).toEqual(['first.jpg', 'second.jpg']);
+      expect(savedManifest.map((e: { file: string }) => e.file)).toEqual([
+        'first.jpg',
+        'second.jpg',
+      ]);
     } finally {
       await mock.close();
     }
@@ -392,7 +410,7 @@ describe('scripts/research/* — bounded concurrency and deterministic ordering'
     const mock = await startMockServer((req, res) => {
       active += 1;
       peakActive = Math.max(peakActive, active);
-      const parsed = new URL(req.url!, 'http://127.0.0.1');
+      const parsed = new URL(req.url ?? '/', 'http://127.0.0.1');
 
       setTimeout(() => {
         active -= 1;
@@ -518,7 +536,11 @@ describe('scripts/lib/canonical-url.mjs & scripts/lib/http-cache.mjs — canonic
     const fetcher = async () => {
       networkCalls += 1;
       await new Promise((r) => setTimeout(r, 15));
-      return { status: 200, headers: { 'content-type': 'application/json' }, body: { call: networkCalls } };
+      return {
+        status: 200,
+        headers: { 'content-type': 'application/json' },
+        body: { call: networkCalls },
+      };
     };
 
     // Concurrent identical requests coalesce into 1 network call
@@ -548,7 +570,9 @@ describe('scripts/lib/canonical-url.mjs & scripts/lib/http-cache.mjs — canonic
     expect(networkCalls).toBe(3);
 
     // noCache bypasses fresh cache
-    const r6 = await cache.getOrFetch('https://example.test/data?a=1&b=2', fetcher, { noCache: true });
+    const r6 = await cache.getOrFetch('https://example.test/data?a=1&b=2', fetcher, {
+      noCache: true,
+    });
     expect(r6.fromCache).toBe(false);
     expect(networkCalls).toBe(4);
   });
@@ -564,7 +588,7 @@ describe('scripts/lib/canonical-url.mjs & scripts/lib/http-cache.mjs — canonic
     let requestCount = 0;
     const mock = await startMockServer((req, res) => {
       requestCount += 1;
-      const parsed = new URL(req.url!, 'http://127.0.0.1');
+      const parsed = new URL(req.url ?? '/', 'http://127.0.0.1');
       res.writeHead(200, { 'content-type': 'application/json' });
       if (parsed.pathname === '/geograph') {
         const sq = parsed.searchParams.get('text') ?? '';
@@ -597,12 +621,15 @@ describe('scripts/lib/canonical-url.mjs & scripts/lib/http-cache.mjs — canonic
     });
 
     const cacheDir = makeTempDir('research-cache-test-');
-    let nowMs = Date.parse('2026-06-15T12:00:00Z');
+    const nowMs = Date.parse('2026-06-15T12:00:00Z');
     const common = { cacheDir, cacheTtlSeconds: 120, now: () => nowMs, sleep: async () => {} };
 
     try {
       // Duplicate grid squares collapse to 1 request
-      await querySquares(['SJ9047', 'sj9047'], 5, { apiBaseUrl: `${mock.url}/geograph`, ...common });
+      await querySquares(['SJ9047', 'sj9047'], 5, {
+        apiBaseUrl: `${mock.url}/geograph`,
+        ...common,
+      });
       expect(requestCount).toBe(1);
       // Repeat run within TTL makes 0 requests
       await querySquares(['SJ9047'], 5, { apiBaseUrl: `${mock.url}/geograph`, ...common });
@@ -654,8 +681,16 @@ describe('scripts/lib/canonical-url.mjs & scripts/lib/http-cache.mjs — canonic
 
       // check-links.mjs collapses trailing-slash license variants into one canonical entry
       const uniqueMap = buildUniqueLinksMap([
-        { url: 'https://creativecommons.org/licenses/by-sa/2.0/', hostname: 'creativecommons.org', location: 'a' },
-        { url: 'https://creativecommons.org/licenses/by-sa/2.0', hostname: 'creativecommons.org', location: 'b' },
+        {
+          url: 'https://creativecommons.org/licenses/by-sa/2.0/',
+          hostname: 'creativecommons.org',
+          location: 'a',
+        },
+        {
+          url: 'https://creativecommons.org/licenses/by-sa/2.0',
+          hostname: 'creativecommons.org',
+          location: 'b',
+        },
       ]);
       expect(uniqueMap.size).toBe(1);
       expect(uniqueMap.has('https://creativecommons.org/licenses/by-sa/2.0')).toBe(true);
@@ -706,12 +741,8 @@ describe('scripts/lib/firecrawl-guard.mjs — concurrency cap <= 2, quota ledger
   });
 
   it('persists quota ledger across runs, rolls over on new billing period, enforces caps, and trips circuit breaker on HTTP 402/429', async () => {
-    const {
-      createQuotaLedger,
-      createCircuitBreaker,
-      fetchWithGuard,
-      validateCrawlOptions,
-    } = await importScript('scripts/lib/firecrawl-guard.mjs');
+    const { createQuotaLedger, createCircuitBreaker, fetchWithGuard, validateCrawlOptions } =
+      await importScript('scripts/lib/firecrawl-guard.mjs');
 
     // Crawl-cap validation
     expect(validateCrawlOptions()).toEqual({ mode: 'scrape', maxPages: 1, maxDepth: 0 });
@@ -777,7 +808,11 @@ describe('scripts/lib/firecrawl-guard.mjs — concurrency cap <= 2, quota ledger
     try {
       const cb402 = createCircuitBreaker();
       await expect(
-        fetchWithGuard(mock.url, {}, { circuitBreaker: cb402, sleep: async () => {}, maxRetries: 2 })
+        fetchWithGuard(
+          mock.url,
+          {},
+          { circuitBreaker: cb402, sleep: async () => {}, maxRetries: 2 }
+        )
       ).rejects.toThrow(/402/);
       expect(hits).toBe(1); // zero retries on 402
       expect(cb402.isOpen).toBe(true);
@@ -813,4 +848,3 @@ describe('scripts/lib/firecrawl-guard.mjs — concurrency cap <= 2, quota ledger
     }
   });
 });
-

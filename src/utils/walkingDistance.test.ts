@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import { MAP_LANDMARKS } from '../data/mapData';
 import {
-  HOME_COORDS,
   computeDistanceMeters,
   formatDistanceLabel,
   getWalkingDistanceFromHome,
+  HOME_COORDS,
 } from './walkingDistance';
 
 describe('walkingDistance utility', () => {
@@ -29,7 +29,8 @@ describe('walkingDistance utility', () => {
     }
 
     // Spot-check key nearby walking-distance landmarks
-    const station = MAP_LANDMARKS.find((l) => l.id === 'bucknall-northwood-station')!;
+    const station = MAP_LANDMARKS.find((l) => l.id === 'bucknall-northwood-station');
+    if (!station) throw new Error('Expected bucknall-northwood-station landmark');
     const stationWalk = getWalkingDistanceFromHome(station.lat, station.lon);
     expect(stationWalk.meters).toBeGreaterThan(200);
     expect(stationWalk.meters).toBeLessThan(350);
@@ -37,7 +38,8 @@ describe('walkingDistance utility', () => {
     expect(stationWalk.minutes).toBeLessThanOrEqual(6);
     expect(stationWalk.label).toMatch(/\d+ min walk · \d+ m/);
 
-    const hultonAbbey = MAP_LANDMARKS.find((l) => l.id === 'hulton-abbey-scheduled-monument')!;
+    const hultonAbbey = MAP_LANDMARKS.find((l) => l.id === 'hulton-abbey-scheduled-monument');
+    if (!hultonAbbey) throw new Error('Expected hulton-abbey-scheduled-monument landmark');
     const abbeyWalk = getWalkingDistanceFromHome(hultonAbbey.lat, hultonAbbey.lon);
     expect(abbeyWalk.meters).toBeGreaterThan(1200);
     expect(abbeyWalk.label).toMatch(/\d+ min walk · 1\.\d km/);

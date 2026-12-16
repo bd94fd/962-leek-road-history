@@ -1,5 +1,5 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
 import { Search, X } from 'lucide-react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { RESIDENT_EVIDENCE, resolveEvidenceItems } from '../data/evidenceLinks';
 import { RESIDENTS } from '../data/residentsData';
 import { SOURCES } from '../data/sources';
@@ -34,7 +34,7 @@ export default function ResidentsTab({
   const focusedResident = useMemo(
     () =>
       focusedItemId
-        ? RESIDENTS.find((r) => getResidentRecordId(r.oldNo, r.name) === focusedItemId) ?? null
+        ? (RESIDENTS.find((r) => getResidentRecordId(r.oldNo, r.name) === focusedItemId) ?? null)
         : null,
     [focusedItemId]
   );
@@ -94,7 +94,14 @@ export default function ResidentsTab({
         <div>
           <h2 className="text-2xl font-bold mb-1">Verified Pre-1950s Trent Terrace Residents</h2>
           <p className="prose-measure text-[#57524C]">
-            <strong>{residentStats.count} confirmed anchor households</strong> across low mixed odd-and-even numbers spanning <strong>Nos. {residentStats.minNo}–{residentStats.maxNo}</strong> (<strong>{residentStats.numbersList}</strong>). Use these surnames to orient the 1911/1921 Census enumerator walk and 1910 IR 58 field book (strictly excluding Ball Lane, Norton Green, ST6 8PE).
+            <strong>{residentStats.count} confirmed anchor households</strong> across low mixed
+            odd-and-even numbers spanning{' '}
+            <strong>
+              Nos. {residentStats.minNo}–{residentStats.maxNo}
+            </strong>{' '}
+            (<strong>{residentStats.numbersList}</strong>). Use these surnames to orient the
+            1911/1921 Census enumerator walk and 1910 IR 58 field book (strictly excluding Ball
+            Lane, Norton Green, ST6 8PE).
           </p>
         </div>
 

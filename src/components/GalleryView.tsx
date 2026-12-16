@@ -1,5 +1,5 @@
-import { memo, startTransition, useEffect, useId, useMemo, useState } from 'react';
 import { Search, X } from 'lucide-react';
+import { memo, startTransition, useEffect, useId, useMemo, useState } from 'react';
 import { GALLERY_ITEMS } from '../data/galleryData';
 import type { GalleryCategory, GalleryItem } from '../data/types';
 import { PlateTriggerButton } from './PlateTriggerButton';
@@ -76,9 +76,12 @@ const GalleryView = memo(function GalleryView({
       <div className="bg-white rounded-xl border border-[#DFD8CC] p-5 space-y-4">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
-            <h2 className="text-2xl font-bold">Verified Archive Gallery ({GALLERY_ITEMS.length} Images)</h2>
+            <h2 className="text-2xl font-bold">
+              Verified Archive Gallery ({GALLERY_ITEMS.length} Images)
+            </h2>
             <p className="prose-measure text-[#57524C]">
-              Select any photograph, map, floorplan or document to inspect full-screen and view provenance.
+              Select any photograph, map, floorplan or document to inspect full-screen and view
+              provenance.
             </p>
           </div>
           <p className="text-xs font-mono-ref text-[#57524C]" aria-live="polite" role="status">
@@ -115,6 +118,7 @@ const GalleryView = memo(function GalleryView({
             )}
           </div>
 
+          {/* biome-ignore lint/a11y/useSemanticElements: horizontally scrollable flex pill group uses ARIA group instead of fieldset */}
           <div
             className="flex flex-nowrap overflow-x-auto no-scrollbar sm:flex-wrap gap-1.5 pb-0.5"
             role="group"

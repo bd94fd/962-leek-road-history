@@ -153,7 +153,8 @@ export function createHttpCache({
       ttlSeconds = defaultTtlSeconds,
       noCache = false,
       keyExtra = null,
-      shouldCache = (res) => typeof res?.status === 'number' && res.status >= 200 && res.status < 300,
+      shouldCache = (res) =>
+        typeof res?.status === 'number' && res.status >= 200 && res.status < 300,
     } = {}
   ) {
     const { canonicalUrl, key } = resolveKey(rawUrl, keyExtra);

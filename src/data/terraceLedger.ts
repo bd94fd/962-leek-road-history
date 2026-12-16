@@ -1,7 +1,7 @@
 import {
   ARCHIVAL_DATASET,
-  deriveBayNumberingBridge,
   type ArchivalDataset,
+  deriveBayNumberingBridge,
   type NumberingBridge,
 } from './deriveHistory';
 
@@ -18,7 +18,12 @@ export interface TerraceBay {
   numberingBridge: NumberingBridge;
 }
 
-const SOUTH_SPECS: { label: string; postalAddresses: string[]; isTarget?: boolean; isHighlighted?: boolean }[] = [
+const SOUTH_SPECS: {
+  label: string;
+  postalAddresses: string[];
+  isTarget?: boolean;
+  isHighlighted?: boolean;
+}[] = [
   { label: '938/a', postalAddresses: ['938', '938a'] },
   { label: '940', postalAddresses: ['940'] },
   { label: '942', postalAddresses: ['942'] },
@@ -105,4 +110,8 @@ export const NORTH_BLOCK: string[] = TERRACE_BAYS.filter((bay) => bay.block === 
   (bay) => bay.displayLabel
 );
 
-export const TARGET_BAY = TERRACE_BAYS.find((bay) => bay.isTarget)!;
+const targetBay = TERRACE_BAYS.find((bay) => bay.isTarget);
+if (!targetBay) {
+  throw new Error('Target terrace bay (962) not found in TERRACE_BAYS');
+}
+export const TARGET_BAY: TerraceBay = targetBay;

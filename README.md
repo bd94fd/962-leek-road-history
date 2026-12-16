@@ -16,7 +16,11 @@ An interactive house-history web application, 90-image archival gallery, and com
    - Open your Stitch project → **Settings → Design System → Import `DESIGN.md`** and select `DESIGN.md` from this repo to design additional screens in the exact same Potteries heritage style.
 
 ## Local Development
+- **Node.js:** Requires **Node.js 22 LTS (`>=22.13.0`)** (pinned in `.nvmrc` and `package.json#engines`; run `nvm use` or let your version manager switch automatically).
+- **Pre-commit hooks:** `npm install` runs `npm run prepare` to configure Husky + `lint-staged` automatically (see [`AGENTS.md`](AGENTS.md) for local verification and hook rules).
+
 ```bash
+nvm use
 npm install
 npm run dev
 npm run verify
@@ -25,18 +29,23 @@ npm run verify
 ### Verification, Asset & Build Commands
 - `npm run dev` — Start the Vite local development server.
 - `npm run preview` — Preview the production Vite build locally.
-- `npm run verify` — Run the full CI verification gate locally (`validate:records`, `lint`, `check:assets`, `check:links`, `check:archive`, `test`, and `build`) — 100% deterministic offline.
+- `npm run verify` — Run the full CI verification gate locally (`validate:records`, `typecheck`, `lint`, `format:check`, `check:assets`, `check:links`, `check:archive`, `test`, and `build:bundle`) — 100% deterministic offline.
 - `npm run validate:records` — Validate `src/data/archivalRecords.json` against `src/data/archivalRecords.schema.json` and provenance guardrails.
-- `npm run lint` — TypeScript typecheck (`tsc --noEmit`).
+- `npm run typecheck` — Run strict TypeScript typechecking (`tsc --noEmit`).
+- `npm run lint` — Run Biome strict linting (`biome lint --error-on-warnings .`) across `src/`, `scripts/`, `scripts/research/`, and `vite.config.ts`.
+- `npm run format` — Auto-format tracked code and scripts with Biome (`biome format --write .`).
+- `npm run format:check` — Verify Biome formatting without modifying files (`biome format .`).
 - `npm run check:assets` — Validate `src/data/imageManifest.json` against `src/data/imageManifest.schema.json` and verify parity across `public/images/`, `public/images/optimized/`, `src/data/imageVariants.json`, `src/data/overviewData.ts`, `docs/962_leek_road_dossier.md` captions, `README.md`, and `DESIGN.md`.
 - `npm run check:links` — Offline validation of external HTTPS URLs, markdown links, and checklist references.
 - `npm run check:links:live` — Live HTTP probe of non-allowlisted external URLs (skips bot-blocked domains in `scripts/link-allowlist.json`).
-- `npm run check:archive` — Validate source IDs, forbidden domains, 41-bay terrace geometry, EPC/HMLR invariants, dossier-to-app video parity, and `README.md` / `DESIGN.md` metadata parity.
+- `npm run check:archive` — Validate source IDs, forbidden domains, 41-bay terrace geometry, EPC/HMLR invariants, dossier-to-app video parity, and `README.md` / `DESIGN.md` / `AGENTS.md` metadata parity.
 - `npm run optimize:images` — Generate responsive WebP derivatives in `public/images/optimized/` and update `src/data/imageVariants.json` and `src/data/heroVariant.json`.
 - `npm run sync:commons` — Download and normalize Wikimedia Commons assets from `src/data/commonsSources.json` into `public/images/`, update `src/data/imageManifest.json` with UK dates and canonical licences, and sync dossier captions.
 - `npm run sync:dossier` — Synchronise local image alt captions in `docs/962_leek_road_dossier.md` in place from `src/data/imageManifest.json`.
 - `npm test` (`npm run test`) — Run the Vitest UI & data test suite.
-- `npm run build` — Run `npm run validate:records`, TypeScript typecheck (`tsc --noEmit`), and Vite production build.
+- `npm run build:bundle` — Run the Vite production bundle (`vite build`) without re-running pre-build validation checks.
+- `npm run build` — Run `npm run validate:records`, `npm run typecheck`, and `npm run build:bundle`.
+- `npm run prepare` — Install Husky Git hooks locally (executed automatically by `npm install`).
 
 ## Interactive Historic Map (`#tab=map`)
 The lazy-loaded **Historic Map** tab uses **Leaflet** with 100% free, no-API-key open map infrastructure centred on **962 Leek Road / Trent Terrace** (`53.02656°N, -2.15276°W` · OS Grid `SJ 898 477` · `ST1 6AT`):
@@ -53,20 +62,20 @@ Lightweight Node ESM scripts under `scripts/research/` query free public UK & ar
 - `npm run research:firecrawl` (`scripts/research/crawl-firecrawl.mjs`) — Quota-enforced, disk-cached Firecrawl CLI (set `FIRECRAWL_API_KEY`; free-tier safe with max concurrency 2, 1,000-credit monthly ledger under `.cache/firecrawl/quota-ledger.json`, 7-day cache TTL, `--allowlisted`, `--dry-run`, `--mode scrape|extract`, `--max-credits`, and `--max-pages <= 5`) that outputs reviewable `archivalRecords.schema.json`-compatible drafts without auto-overwriting `src/data/archivalRecords.json`.
 
 ## Hugging Face Open Dataset Export & Archival OCR Helper
-- `npm run export:hf-dataset` (`scripts/export-hf-dataset.mjs`) — Offline exporter that writes 8 normalized `.jsonl` splits (`terrace_ledger.jsonl`, `timeline.jsonl`, `residents.jsonl`, `sources.jsonl`, `landmarks.jsonl`, `prices.jsonl`, `guided_tour.jsonl`, `image_manifest.jsonl`) and a complete Hugging Face Dataset Card (`README.md` with YAML frontmatter) into `dist/hf-dataset/` (gitignored). **Private image binaries under `public/images/` are strictly excluded** and verified before any upload.
-- **Automated Dataset Publishing (`.github/workflows/publish-hf-dataset.yml`):** Pushes to `main` (and manual runs via **Actions → Publish Hugging Face Dataset**) run `npm run verify`, export `dist/hf-dataset/`, verify all 9 files and confirm no image/PDF binaries are present, and publish the open structured dataset to [`Bd94/962-leek-road-history-archive`](https://huggingface.co/datasets/Bd94/962-leek-road-history-archive).
-  - **One-time setup:** Create a Hugging Face access token with **Write** permission and add it as `HF_TOKEN` under **Settings → Secrets and variables → Actions**. If `HF_TOKEN` is not configured, the workflow emits a notice and exits cleanly without failing.
+- `npm run export:hf-dataset` (`scripts/export-hf-dataset.mjs`) — Offline exporter that writes 8 normalized `.jsonl` splits (`terrace_ledger.jsonl`, `timeline.jsonl`, `residents.jsonl`, `sources.jsonl`, `landmarks.jsonl`, `prices.jsonl`, `guided_tour.jsonl`, `image_manifest.jsonl`), a complete Hugging Face Dataset Card (`README.md` with YAML frontmatter), and `SHA256SUMS.txt` into `dist/hf-dataset/` (gitignored). **Private image binaries under `public/images/` are strictly excluded** and verified before any upload.
+- **Automated Dataset Publishing (`.github/workflows/publish-hf-dataset.yml`):** Automatically triggers after `CI` succeeds on `main` via `workflow_run` (or manually via **Actions → Publish Hugging Face Dataset** on `main`, which runs `npm run verify` inline), exports `dist/hf-dataset/`, verifies all 10 files (including `sha256sum -c SHA256SUMS.txt`) and confirms no image/PDF binaries are present, archives a commit-scoped workflow artifact, and publishes the open structured dataset to [`Bd94/962-leek-road-history-archive`](https://huggingface.co/datasets/Bd94/962-leek-road-history-archive).
+  - **One-time setup:** Under **Settings → Environments**, create a `huggingface-dataset` environment restricted to the `main` branch and add a Hugging Face access token with **Write** permission as `HF_TOKEN` (repository-level fallback also works). Automatic `workflow_run` publishes skip cleanly with a notice if `HF_TOKEN` is unset; manual `workflow_dispatch` fails fast if `HF_TOKEN` is missing or if triggered off `main`.
 - `npm run research:ocr -- --input <scan.png> --archive-ref "<ref>" --out draft.json` (`scripts/research/ocr-archival-scan.mjs`) — On-demand archival OCR helper supporting the free **Hugging Face Inference API** (set `HF_TOKEN`; defaults to `Qwen/Qwen2.5-VL-7B-Instruct`, also supports `microsoft/trocr-base-printed`) with a `--local` fallback for open-source `tesseract` OCR, outputting structured JSON transcription drafts compatible with `src/data/archivalRecords.json`.
 
 ## Deployment (Cloudflare Pages)
-Pushes to `main` (and manual runs via **Actions → Deploy to Cloudflare Pages**) run the full verification suite (`npm run verify`) and build `dist/` before deploying to Cloudflare Pages via `.github/workflows/deploy-cloudflare-pages.yml`. If the required secrets are not yet configured, the workflow skips verification and deployment cleanly without failing `main` builds.
+Automated deploys trigger after `CI` succeeds on `main` via `workflow_run` (and manual runs via **Actions → Deploy to Cloudflare Pages** on `main` run `npm run verify` inline) before packaging a checksummed release bundle artifact and deploying `dist/` to Cloudflare Pages via `.github/workflows/deploy-cloudflare-pages.yml`. Automatic runs skip deployment cleanly when Cloudflare secrets are unset; manual `workflow_dispatch` fails fast if secrets are missing or if triggered off `main`.
 
 One-time setup to host the private archive for mobile and desktop viewing:
 1. **Create the Cloudflare Pages project:**
    - In the Cloudflare dashboard (**Workers & Pages → Create → Pages → Direct Upload**), create a project named `962-leek-road-history` (or let Wrangler deploy to `962-leek-road-history` / a custom name set via `CLOUDFLARE_PAGES_PROJECT`).
-2. **Add GitHub Actions secrets (and optional variable):**
-   - In this repository, open **Settings → Secrets and variables → Actions**.
-   - Under **Secrets**, add:
+2. **Create the `cloudflare-pages` GitHub Environment & secrets:**
+   - In this repository, open **Settings → Environments**, create an environment named `cloudflare-pages`, and restrict its deployment branch policy to `main`.
+   - Under the `cloudflare-pages` environment **Secrets** (or repository **Secrets and variables → Actions**), add:
      - `CLOUDFLARE_API_TOKEN` — a Cloudflare API token with **Account → Cloudflare Pages → Edit** permission.
      - `CLOUDFLARE_ACCOUNT_ID` — your Cloudflare Account ID (visible in the Cloudflare dashboard URL or Workers & Pages overview).
    - *(Optional)* Under **Variables**, add `CLOUDFLARE_PAGES_PROJECT` if your Cloudflare Pages project name differs from the default `962-leek-road-history`.

@@ -20,8 +20,7 @@ export function extractSection4dSlideFiles(dossierContent) {
   if (!carouselMatch) return [];
   const files = [];
   const imgRegex = /!\[(?:\\.|[^\]])*\]\(\.\.\/public\/images\/([^)\s]+)\)/g;
-  let match;
-  while ((match = imgRegex.exec(carouselMatch[1])) !== null) {
+  for (const match of carouselMatch[1].matchAll(imgRegex)) {
     files.push(match[1]);
   }
   return files;
@@ -34,7 +33,9 @@ export function formatSection4dCreditLine(entry, index) {
   const sourceUrl = String(entry.sourceUrl ?? '').trim();
   const licenseUrl = typeof entry.licenseUrl === 'string' ? entry.licenseUrl.trim() : '';
 
-  const linkLabel = sourceUrl.includes('commons.wikimedia.org') ? 'Wikimedia Commons' : entry.source;
+  const linkLabel = sourceUrl.includes('commons.wikimedia.org')
+    ? 'Wikimedia Commons'
+    : entry.source;
   let links = `[${linkLabel}](${sourceUrl})`;
   if (licenseUrl && license !== 'CC BY-SA 2.0' && license !== 'Public domain') {
     const licenseLinkLabel = license === 'No restrictions' ? 'Flickr Commons usage' : license;

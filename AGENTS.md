@@ -1,0 +1,47 @@
+# AGENTS.md — 962 Leek Road (formerly Trent Terrace) House History Archive
+
+This file documents the local verification gate, pre-commit hooks, repair scripts, and cross-file archive invariants enforced by CI (`.github/workflows/ci.yml`).
+
+## Runtime & Setup
+- **Node.js:** Pin to Node.js 22 LTS (`>=22.13.0`, declared in `.nvmrc` and `package.json#engines`).
+- **Install dependencies:** `npm ci` (or `npm install`, which automatically configures Husky git hooks via `npm run prepare`).
+
+## Full Local CI Gate (100% Offline)
+Run the full verification gate before opening or updating any pull request:
+
+```bash
+npm run verify
+```
+
+`npm run verify` executes every CI check once in sequence (mirroring `.github/workflows/ci.yml`):
+1. `npm run validate:records` — Validate `src/data/archivalRecords.json` against `src/data/archivalRecords.schema.json` and provenance guardrails.
+2. `npm run typecheck` — Strict TypeScript check (`tsc --noEmit`).
+3. `npm run lint` — Biome strict linter (`biome lint --error-on-warnings .`) across `src/`, `scripts/`, `scripts/research/`, and `vite.config.ts`.
+4. `npm run format:check` — Biome formatting check (`biome format .`). Run `npm run format` (`biome format --write .`) to auto-format.
+5. `npm run check:assets` — Validate `src/data/imageManifest.json` and parity across `public/images/`, `public/images/optimized/`, `src/data/imageVariants.json`, `src/data/heroVariant.json`, `index.html`, `docs/962_leek_road_dossier.md`, `README.md`, and `DESIGN.md`.
+6. `npm run check:links` — Offline HTTPS URL, markdown link, and checklist reference validation.
+7. `npm run check:archive` — Validate `SourceId` references, forbidden domains, 41-bay terrace geometry, EPC/HMLR invariants, video parity, and `README.md` / `DESIGN.md` / `AGENTS.md` parity.
+8. `npm test` — Run the Vitest unit, security, export, and UI test suite.
+9. `npm run build:bundle` — Run `vite build` (standalone `npm run build` also runs `validate:records` and `typecheck` first).
+
+## Pre-Commit Hooks
+- Husky (`.husky/pre-commit`) runs `npx --no-install lint-staged`, which runs `biome check --error-on-warnings --no-errors-on-unmatched` on staged `.ts`, `.tsx`, `.mjs`, `.js`, `.json`, and `.css` files.
+- Do not bypass pre-commit hooks; fix reported lint or formatting issues before committing.
+
+## Archive Invariants & Repair Scripts
+- **Private image binaries:** Never delete or alter the **90 verified images** under `public/images/` unless explicitly updating the archive.
+- **Responsive derivatives (261 WebP files):** After any image addition or change under `public/images/`, run `npm run optimize:images` to regenerate `public/images/optimized/`, `src/data/imageVariants.json`, and `src/data/heroVariant.json`.
+- **Dossier captions:** After editing captions or metadata in `src/data/imageManifest.json`, run `npm run sync:dossier` to update `docs/962_leek_road_dossier.md` in place.
+- **Open dataset export (offline):** Run `npm run export:hf-dataset` to generate all 8 `.jsonl` splits, `README.md`, and `SHA256SUMS.txt` in `dist/hf-dataset/` (strictly excluding private image binaries).
+- **Archive scale & UI invariants:**
+  - **90 verified images** and **261 WebP derivatives**
+  - **41-bay terrace geometry** (21 southern bays 938/938a–978 with **962 at bay 13 from the River Trent bridge**, central passage, 20 northern bays 980–1018)
+  - **40 map landmarks** (6 core + 34 geo-tagged) and **6-stop Guided Era Tour**
+  - **28 timeline entries** (`1066–2026`)
+  - **5-destination mobile-first UI** (`Explore`, `Historic Map`, `Gallery`, `Timeline`, `Our House`)
+  - **Cross-file documentation parity:** Every script in `package.json` must be documented in `README.md`; `DESIGN.md` must match active tabs and `GalleryCategory` labels in `src/data/types.ts`.
+
+## Network-Dependent Helpers (Never Run in Offline CI)
+- `npm run check:links:live` — Live HTTP probe of external archive links.
+- `npm run sync:commons` — Download and normalize Wikimedia Commons assets from `src/data/commonsSources.json` (enforces HTTPS Wikimedia host allowlist, manual redirects, byte ceiling, and bounded Sharp pixel limits).
+- `npm run research:geograph`, `npm run research:ia`, `npm run research:uk-gov`, `npm run research:ocr`, `npm run research:firecrawl` — On-demand archival research CLI helpers under `scripts/research/`.

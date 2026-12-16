@@ -1,5 +1,5 @@
-import http from 'node:http';
 import fs from 'node:fs';
+import http from 'node:http';
 import os from 'node:os';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -47,8 +47,10 @@ function makeTempDir(prefix: string): string {
 
 afterEach(() => {
   while (tempDirs.length > 0) {
-    const dir = tempDirs.pop()!;
-    fs.rmSync(dir, { recursive: true, force: true });
+    const dir = tempDirs.pop();
+    if (dir) {
+      fs.rmSync(dir, { recursive: true, force: true });
+    }
   }
 });
 
@@ -121,9 +123,7 @@ describe('scripts/lib/ingestion-gate.mjs — homonym, domain, and candidate sche
   });
 
   it('validates candidate drafts against #/$defs/TranscriptionRecord and enforces unconfirmed_lead rules', async () => {
-    const { validateCandidateTranscription } = await importScript(
-      'scripts/lib/ingestion-gate.mjs'
-    );
+    const { validateCandidateTranscription } = await importScript('scripts/lib/ingestion-gate.mjs');
 
     const validDraft = {
       id: 'firecrawl_lead_test01',
@@ -177,7 +177,7 @@ describe('scripts/lib/ingestion-gate.mjs — homonym, domain, and candidate sche
     const { searchQueries } = await importScript('scripts/research/query-internet-archive.mjs');
 
     const mock = await startMockServer((req, res) => {
-      const parsed = new URL(req.url!, 'http://127.0.0.1');
+      const parsed = new URL(req.url ?? '/', 'http://127.0.0.1');
       res.writeHead(200, { 'content-type': 'application/json' });
 
       if (parsed.pathname === '/tna') {
@@ -223,7 +223,10 @@ describe('scripts/lib/ingestion-gate.mjs — homonym, domain, and candidate sche
             response: {
               numFound: 2,
               docs: [
-                { identifier: 'bucknall-1913', title: 'John Bull 1913 - 16 Trent Terrace Bucknall' },
+                {
+                  identifier: 'bucknall-1913',
+                  title: 'John Bull 1913 - 16 Trent Terrace Bucknall',
+                },
                 { identifier: 'norton-1914', title: 'Directory - 5 Trent Terrace, Norton Green' },
               ],
             },

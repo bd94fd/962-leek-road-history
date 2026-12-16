@@ -1,6 +1,6 @@
-import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 import imageManifest from '../data/imageManifest.json';
 import { GUIDED_TOUR_STOPS, MAP_LANDMARKS } from '../data/mapData';
 import { SOURCES } from '../data/sources';
@@ -9,7 +9,11 @@ const { flyToMock, setViewMock, wmsLayerInstances, tileLayerInstances } = vi.hoi
   flyToMock: vi.fn(),
   setViewMock: vi.fn(),
   wmsLayerInstances: [] as Array<{ url: string; options: Record<string, unknown> }>,
-  tileLayerInstances: [] as Array<{ url: string; options: Record<string, unknown>; opacity: number }>,
+  tileLayerInstances: [] as Array<{
+    url: string;
+    options: Record<string, unknown>;
+    opacity: number;
+  }>,
 }));
 
 vi.mock('leaflet', () => {
@@ -81,8 +85,8 @@ vi.mock('leaflet', () => {
   };
 });
 
-import HistoricMapTab from '../components/HistoricMapTab';
 import { PrintModeContext } from '../components/CitationList';
+import HistoricMapTab from '../components/HistoricMapTab';
 
 describe('MAP_LANDMARKS & GUIDED_TOUR_STOPS data integrity', () => {
   it('ensures every landmark and guided tour stop references valid imageManifest.json files and SOURCES IDs', () => {
@@ -135,7 +139,9 @@ describe('MAP_LANDMARKS & GUIDED_TOUR_STOPS data integrity', () => {
     ] as const) {
       expect(SOURCES[id]).toBeDefined();
       expect(SOURCES[id].sourceTier).toBe('primary');
-      expect(SOURCES[id].url).toMatch(/^https:\/\/discovery\.nationalarchives\.gov\.uk\/details\/r\//);
+      expect(SOURCES[id].url).toMatch(
+        /^https:\/\/discovery\.nationalarchives\.gov\.uk\/details\/r\//
+      );
     }
   });
 
@@ -196,7 +202,12 @@ describe('Guided Era Tour interaction in HistoricMapTab', () => {
     expect(tourRegion).toBeTruthy();
 
     // Stop 1: 1840-1845 Finney Gardens, NLS 1-inch @ 85%, OSM, no WMS
-    expect(within(tourRegion).getByRole('heading', { level: 3, name: /Pre-Terrace Turnpike & Tithe Meadow/i })).toBeTruthy();
+    expect(
+      within(tourRegion).getByRole('heading', {
+        level: 3,
+        name: /Pre-Terrace Turnpike & Tithe Meadow/i,
+      })
+    ).toBeTruthy();
     const slider = screen.getByLabelText(/Time-Travel Opacity/i) as HTMLInputElement;
     const historicSelect = screen.getByLabelText(/Historic OS Map Overlay/i) as HTMLSelectElement;
     expect(slider.value).toBe('85');
@@ -206,27 +217,44 @@ describe('Guided Era Tour interaction in HistoricMapTab', () => {
     // Right rail docks the tour with Era Tour / Landmark Details mode switcher
     const inspector = screen.getByRole('complementary', { name: 'Selected map landmark details' });
     const eraTourModeBtn = within(inspector).getByRole('button', { name: 'Era Tour' });
-    const landmarkDetailsModeBtn = within(inspector).getByRole('button', { name: 'Landmark Details' });
+    const landmarkDetailsModeBtn = within(inspector).getByRole('button', {
+      name: 'Landmark Details',
+    });
     expect(eraTourModeBtn.getAttribute('aria-pressed')).toBe('true');
     expect(landmarkDetailsModeBtn.getAttribute('aria-pressed')).toBe('false');
 
     // Switch to Landmark Details without exiting tour to verify Stop 1 landmark
     await user.click(landmarkDetailsModeBtn);
     expect(landmarkDetailsModeBtn.getAttribute('aria-pressed')).toBe('true');
-    expect(within(inspector).getByRole('heading', { level: 3, name: /Finney Gardens/i })).toBeTruthy();
+    expect(
+      within(inspector).getByRole('heading', { level: 3, name: /Finney Gardens/i })
+    ).toBeTruthy();
     await user.click(eraTourModeBtn);
 
     // Step Next -> Stop 2: 1859-1892 Colliery, NLS 6-inch @ 75% + BGS Coal Seams & Artificial Ground WMS
     const activeTourRegion = screen.getByRole('region', { name: 'Guided Era Tour' });
     await user.click(within(activeTourRegion).getByRole('button', { name: 'Next' }));
-    expect(within(activeTourRegion).getByRole('heading', { level: 3, name: /Biddulph Valley Railway & Hanley–Bucknall Colliery/i })).toBeTruthy();
+    expect(
+      within(activeTourRegion).getByRole('heading', {
+        level: 3,
+        name: /Biddulph Valley Railway & Hanley–Bucknall Colliery/i,
+      })
+    ).toBeTruthy();
     expect(slider.value).toBe('75');
     expect(historicSelect.value).toBe('nls-6inch');
-    expect(screen.getByRole('button', { name: /Coal Seams & Faults/i }).getAttribute('aria-pressed')).toBe('true');
-    expect(screen.getByRole('button', { name: /Colliery Spoil & Made Ground/i }).getAttribute('aria-pressed')).toBe('true');
+    expect(
+      screen.getByRole('button', { name: /Coal Seams & Faults/i }).getAttribute('aria-pressed')
+    ).toBe('true');
+    expect(
+      screen
+        .getByRole('button', { name: /Colliery Spoil & Made Ground/i })
+        .getAttribute('aria-pressed')
+    ).toBe('true');
 
     await user.click(landmarkDetailsModeBtn);
-    expect(within(inspector).getByRole('heading', { level: 3, name: /Hanley & Bucknall Colliery/i })).toBeTruthy();
+    expect(
+      within(inspector).getByRole('heading', { level: 3, name: /Hanley & Bucknall Colliery/i })
+    ).toBeTruthy();
     await user.click(eraTourModeBtn);
 
     // Jump directly via Stop pill 3 (c.1900-1914 Trent Terrace, zoom 17, NLS 25-inch @ 80%, Terrace outline ON)
@@ -236,7 +264,9 @@ describe('Guided Era Tour interaction in HistoricMapTab', () => {
     expect(stop3Pill.getAttribute('aria-current')).toBe('step');
     expect(slider.value).toBe('80');
     expect(historicSelect.value).toBe('nls-25inch');
-    expect(screen.getByRole('button', { name: /Trent Terrace Footprint/i }).getAttribute('aria-pressed')).toBe('true');
+    expect(
+      screen.getByRole('button', { name: /Trent Terrace Footprint/i }).getAttribute('aria-pressed')
+    ).toBe('true');
 
     // Clicking an era plate thumbnail opens Lightbox and uses uncropped object-contain framing
     const firstPlateBtn = within(tourAfterReturn).getByRole('button', {
@@ -253,20 +283,31 @@ describe('Guided Era Tour interaction in HistoricMapTab', () => {
     expect(onSelectImage.mock.calls[0][0].file).toBe('facade_966_964_962_leek_road.png');
 
     await user.click(landmarkDetailsModeBtn);
-    expect(within(inspector).getByRole('heading', { level: 3, name: /962 Leek Road \/ Trent Terrace/i })).toBeTruthy();
+    expect(
+      within(inspector).getByRole('heading', { level: 3, name: /962 Leek Road \/ Trent Terrace/i })
+    ).toBeTruthy();
     await user.click(eraTourModeBtn);
 
     // Step Previous -> back to Stop 2
     const tourBeforePrev = screen.getByRole('region', { name: 'Guided Era Tour' });
     await user.click(within(tourBeforePrev).getByRole('button', { name: 'Previous' }));
-    expect(within(tourBeforePrev).getByRole('heading', { level: 3, name: /Biddulph Valley Railway & Hanley–Bucknall Colliery/i })).toBeTruthy();
+    expect(
+      within(tourBeforePrev).getByRole('heading', {
+        level: 3,
+        name: /Biddulph Valley Railway & Hanley–Bucknall Colliery/i,
+      })
+    ).toBeTruthy();
 
     // Jump to Stop 6 (2009-2026 Modern Corridor: Esri Aerial, 0% historic opacity)
     const stop6Pill = within(tourBeforePrev).getByRole('button', { name: /6\.\s*2009–2026/i });
     await user.click(stop6Pill);
     expect(slider.value).toBe('0');
-    expect(screen.getByRole('button', { name: 'Aerial Satellite' }).getAttribute('aria-pressed')).toBe('true');
-    expect(within(tourBeforePrev).getByRole('button', { name: 'Next' }).hasAttribute('disabled')).toBe(true);
+    expect(
+      screen.getByRole('button', { name: 'Aerial Satellite' }).getAttribute('aria-pressed')
+    ).toBe('true');
+    expect(
+      within(tourBeforePrev).getByRole('button', { name: 'Next' }).hasAttribute('disabled')
+    ).toBe(true);
 
     // Exit the Guided Era Tour
     await user.click(within(tourBeforePrev).getByRole('button', { name: 'Exit Guided Era Tour' }));

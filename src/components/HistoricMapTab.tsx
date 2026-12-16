@@ -1,13 +1,13 @@
+import L from 'leaflet';
 import {
+  type KeyboardEvent,
   useCallback,
   useContext,
   useEffect,
   useMemo,
   useRef,
   useState,
-  type KeyboardEvent,
 } from 'react';
-import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 import {
   AlertTriangle,
@@ -25,32 +25,32 @@ import {
   RotateCcw,
   X,
 } from 'lucide-react';
+import { GALLERY_ITEMS } from '../data/galleryData';
 import {
   BASE_LAYERS,
-  CORRIDOR_CENTER,
-  CORRIDOR_HIGHLIGHTS,
-  GEOLOGY_WMS_OVERLAYS,
-  GUIDED_TOUR_STOPS,
-  HISTORIC_OVERLAYS,
-  MAP_LANDMARKS,
   buildGeographUrl,
   buildMapillaryUrl,
   buildNlsSideBySideUrl,
   buildPanoramaxUrl,
+  CORRIDOR_CENTER,
+  CORRIDOR_HIGHLIGHTS,
+  GEOLOGY_WMS_OVERLAYS,
   type GeologyWmsOverlay,
+  GUIDED_TOUR_STOPS,
+  HISTORIC_OVERLAYS,
   type HistoricOverlayLayer,
+  MAP_LANDMARKS,
   type MapBaseLayer,
   type MapLandmark,
   type MapPinCategory,
 } from '../data/mapData';
-import { GALLERY_ITEMS } from '../data/galleryData';
 import { SOURCES } from '../data/sources';
 import type { GalleryItem } from '../data/types';
+import { prefersReducedMotion } from '../utils/motion';
+import { getWalkingDistanceFromHome } from '../utils/walkingDistance';
 import { CitationList, PrintModeContext } from './CitationList';
 import { PlateTriggerButton } from './PlateTriggerButton';
 import { ResponsivePicture } from './ResponsivePicture';
-import { prefersReducedMotion } from '../utils/motion';
-import { getWalkingDistanceFromHome } from '../utils/walkingDistance';
 
 interface HistoricMapTabProps {
   onSelectImage: (item: GalleryItem, items?: GalleryItem[]) => void;
@@ -84,7 +84,9 @@ function getPinColor(landmark: MapLandmark): string {
 function createPinIcon(landmark: MapLandmark, isSelected: boolean): L.DivIcon {
   const fill = getPinColor(landmark);
   const size = isSelected ? 34 : landmark.isTarget ? 30 : 24;
-  const ring = isSelected ? 'stroke="#F7F4EE" stroke-width="2.5"' : 'stroke="#FFFFFF" stroke-width="1.8"';
+  const ring = isSelected
+    ? 'stroke="#F7F4EE" stroke-width="2.5"'
+    : 'stroke="#FFFFFF" stroke-width="1.8"';
   const html = `
     <div style="display:flex;align-items:center;justify-content:center;width:${size}px;height:${size}px;filter:drop-shadow(0 2px 4px rgba(30,28,26,0.38));">
       <svg viewBox="0 0 28 34" width="${size}" height="${Math.round(size * 1.2)}" aria-hidden="true">
@@ -174,7 +176,9 @@ export default function HistoricMapTab({
   }, [secondaryGalleryItems.length, selectedLandmark.sourceIds.length]);
 
   useEffect(() => {
-    setInspectorTab('overview');
+    if (selectedLandmark.id) {
+      setInspectorTab('overview');
+    }
   }, [selectedLandmark.id]);
 
   const handleInspectorTabKeyDown = useCallback(
@@ -207,7 +211,8 @@ export default function HistoricMapTab({
   const activeTourStop = GUIDED_TOUR_STOPS[tourStepIndex] ?? GUIDED_TOUR_STOPS[0];
 
   const activeTourLandmarkWalk = useMemo(() => {
-    const lm = MAP_LANDMARKS.find((item) => item.id === activeTourStop.landmarkId) ?? MAP_LANDMARKS[0];
+    const lm =
+      MAP_LANDMARKS.find((item) => item.id === activeTourStop.landmarkId) ?? MAP_LANDMARKS[0];
     return getWalkingDistanceFromHome(lm.lat, lm.lon);
   }, [activeTourStop.landmarkId]);
 
@@ -279,9 +284,13 @@ export default function HistoricMapTab({
     setRailMode('landmark');
     const map = mapInstanceRef.current;
     if (map && typeof map.setView === 'function') {
-      map.setView([landmark.lat, landmark.lon], Math.max(map.getZoom?.() ?? CORRIDOR_CENTER.zoom, 16), {
-        animate: !prefersReducedMotion(),
-      });
+      map.setView(
+        [landmark.lat, landmark.lon],
+        Math.max(map.getZoom?.() ?? CORRIDOR_CENTER.zoom, 16),
+        {
+          animate: !prefersReducedMotion(),
+        }
+      );
     }
   }, []);
 
@@ -353,9 +362,13 @@ export default function HistoricMapTab({
 
     const map = mapInstanceRef.current;
     if (map && typeof map.setView === 'function') {
-      map.setView([landmark.lat, landmark.lon], Math.max(map.getZoom?.() ?? CORRIDOR_CENTER.zoom, 16), {
-        animate: !prefersReducedMotion(),
-      });
+      map.setView(
+        [landmark.lat, landmark.lon],
+        Math.max(map.getZoom?.() ?? CORRIDOR_CENTER.zoom, 16),
+        {
+          animate: !prefersReducedMotion(),
+        }
+      );
     }
   }, [focusedItemId, isPrinting]);
 
@@ -380,6 +393,9 @@ export default function HistoricMapTab({
     baseTileRef.current = layer;
   }, [baseLayerId, recordTileError]);
 
+  const historicOpacityRef = useRef(historicOpacity);
+  historicOpacityRef.current = historicOpacity;
+
   // Sync historic NLS overlay layer
   useEffect(() => {
     const map = mapInstanceRef.current;
@@ -396,7 +412,7 @@ export default function HistoricMapTab({
       attribution: historicDef.attribution,
       maxZoom: historicDef.maxZoom,
       maxNativeZoom: historicDef.maxNativeZoom,
-      opacity: historicOpacity / 100,
+      opacity: historicOpacityRef.current / 100,
     });
     layer.on('tileerror', () => recordTileError(historicDef.label));
     layer.addTo(map);
@@ -651,6 +667,7 @@ export default function HistoricMapTab({
               <span className="block text-[10px] font-mono-ref uppercase tracking-wider text-[#57524C]">
                 Modern Base Layer
               </span>
+              {/* biome-ignore lint/a11y/useSemanticElements: flex button toggle group uses ARIA group instead of fieldset */}
               <div className="flex gap-1" role="group" aria-label="Modern base layer">
                 {BASE_LAYERS.map((layer) => {
                   const active = baseLayerId === layer.id;
@@ -705,7 +722,12 @@ export default function HistoricMapTab({
               >
                 Time-Travel Opacity: <strong className="text-[#9E3B2E]">{historicOpacity}%</strong>
               </label>
-              <div className="flex items-center gap-1 shrink-0" role="group" aria-label="Opacity presets">
+              {/* biome-ignore lint/a11y/useSemanticElements: flex button toggle group uses ARIA group instead of fieldset */}
+              <div
+                className="flex items-center gap-1 shrink-0"
+                role="group"
+                aria-label="Opacity presets"
+              >
                 {[
                   { label: 'Modern 0%', value: 0 },
                   { label: 'Split 50%', value: 50 },
@@ -749,14 +771,18 @@ export default function HistoricMapTab({
             className="flex items-start justify-between gap-3 p-3 rounded-lg bg-[#FDF3E7] border border-[#D4A373] text-xs text-[#5C3A14]"
           >
             <div className="flex items-start gap-2">
-              <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5 text-[#9E3B2E]" aria-hidden="true" />
+              <AlertTriangle
+                className="w-4 h-4 shrink-0 mt-0.5 text-[#9E3B2E]"
+                aria-hidden="true"
+              />
               <div>
                 <p className="font-semibold">
                   External map tile service temporarily unavailable or blocked offline
                 </p>
                 <p className="mt-0.5">
                   Affected layer(s): {tileErrors.join(', ')}. All local corridor landmarks, archival
-                  photographs, and 2026 Mining Remediation Authority plates remain available offline.
+                  photographs, and 2026 Mining Remediation Authority plates remain available
+                  offline.
                 </p>
               </div>
             </div>
@@ -777,6 +803,7 @@ export default function HistoricMapTab({
           aria-label="Interactive corridor map"
           className="lg:col-span-8 bg-white rounded-xl border border-surface-divider overflow-hidden shadow-xs flex flex-col lg:h-[646px]"
         >
+          {/* biome-ignore lint/a11y/useSemanticElements: Leaflet map container div exposes ARIA region landmark */}
           <div
             ref={mapContainerRef}
             data-testid="historic-map-canvas"
@@ -787,7 +814,7 @@ export default function HistoricMapTab({
 
           {/* Compact Mobile Tour Stepper directly below map canvas on < lg */}
           {tourActive && (
-            <div
+            <section
               aria-label="Mobile era tour controls"
               className="lg:hidden px-3 py-2.5 bg-[#F7F4EE] border-t-2 border-[#9E3B2E] flex items-center justify-between gap-2"
             >
@@ -795,9 +822,7 @@ export default function HistoricMapTab({
                 <span className="px-2 py-0.5 rounded bg-[#9E3B2E] text-white font-semibold whitespace-nowrap">
                   Stop {activeTourStop.stepNumber}/{GUIDED_TOUR_STOPS.length}
                 </span>
-                <span className="text-[#1E1C1A] font-semibold truncate">
-                  {activeTourStop.era}
-                </span>
+                <span className="text-[#1E1C1A] font-semibold truncate">{activeTourStop.era}</span>
               </div>
               <div className="flex items-center gap-1.5 shrink-0">
                 <button
@@ -821,7 +846,7 @@ export default function HistoricMapTab({
                   <ChevronRight className="w-4 h-4" aria-hidden="true" />
                 </button>
               </div>
-            </div>
+            </section>
           )}
 
           {/* Legend & Attribution Strip */}
@@ -858,6 +883,7 @@ export default function HistoricMapTab({
           {/* Compact Rail Mode Switcher when Guided Era Tour is Active */}
           {tourActive && (
             <div className="shrink-0 p-2.5 bg-[#F7F4EE] border-b border-surface-divider">
+              {/* biome-ignore lint/a11y/useSemanticElements: grid button toggle group uses ARIA group instead of fieldset */}
               <div
                 role="group"
                 aria-label="Side rail mode"
@@ -954,7 +980,10 @@ export default function HistoricMapTab({
                 </div>
 
                 {/* Clickable Compact Numbered Stop Pills 1..6 */}
-                <nav aria-label="Guided Era Tour stops" className="flex flex-wrap items-center gap-1.5">
+                <nav
+                  aria-label="Guided Era Tour stops"
+                  className="flex flex-wrap items-center gap-1.5"
+                >
                   {GUIDED_TOUR_STOPS.map((stop, idx) => {
                     const isCurrent = idx === tourStepIndex;
                     return (
@@ -1268,7 +1297,11 @@ export default function HistoricMapTab({
                     aria-labelledby="inspector-tab-sources"
                     className="p-4"
                   >
-                    <CitationList sourceIds={selectedLandmark.sourceIds} sources={SOURCES} compact />
+                    <CitationList
+                      sourceIds={selectedLandmark.sourceIds}
+                      sources={SOURCES}
+                      compact
+                    />
                   </div>
                 )}
               </div>
@@ -1286,7 +1319,9 @@ export default function HistoricMapTab({
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-1.5 text-xs font-mono-ref uppercase tracking-wider text-[#2B3A4A]">
               <Pickaxe className="w-3.5 h-3.5" aria-hidden="true" />
-              <span>Underground Colliery &amp; Geology Layers (Live BGS WMS + Terrace Footprint)</span>
+              <span>
+                Underground Colliery &amp; Geology Layers (Live BGS WMS + Terrace Footprint)
+              </span>
             </div>
             <div className="flex flex-wrap items-center gap-2 text-xs">
               <button
@@ -1309,7 +1344,12 @@ export default function HistoricMapTab({
             </div>
           </div>
 
-          <div className="flex flex-wrap gap-2" role="group" aria-label="Geology and mining overlays">
+          {/* biome-ignore lint/a11y/useSemanticElements: flex button toggle group uses ARIA group instead of fieldset */}
+          <div
+            className="flex flex-wrap gap-2"
+            role="group"
+            aria-label="Geology and mining overlays"
+          >
             {GEOLOGY_WMS_OVERLAYS.map((overlay) => {
               const enabled = activeWmsIds.includes(overlay.id);
               return (

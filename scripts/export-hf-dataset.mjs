@@ -9,6 +9,7 @@
  *
  * Does NOT auto-publish externally.
  */
+import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -220,11 +221,11 @@ export async function exportHfDataset({ outDir = DEFAULT_OUT_DIR } = {}) {
     numbering_bridge_detail:
       bay.numberingBridge?.status === 'proven'
         ? `${bay.numberingBridge.pre1950sNumber} (${bay.numberingBridge.primaryArchiveRef})`
-        : bay.numberingBridge?.reason ?? '',
+        : (bay.numberingBridge?.reason ?? ''),
     source_ids:
       bay.numberingBridge?.status === 'proven'
         ? [bay.numberingBridge.sourceId]
-        : bay.numberingBridge?.pendingSources ?? [],
+        : (bay.numberingBridge?.pendingSources ?? []),
   }));
 
   // 2. Timeline split
@@ -402,6 +403,29 @@ export async function exportHfDataset({ outDir = DEFAULT_OUT_DIR } = {}) {
     'utf8'
   );
 
+  const checksumFiles = [
+    'README.md',
+    'guided_tour.jsonl',
+    'image_manifest.jsonl',
+    'landmarks.jsonl',
+    'prices.jsonl',
+    'residents.jsonl',
+    'sources.jsonl',
+    'terrace_ledger.jsonl',
+    'timeline.jsonl',
+  ].sort();
+
+  const checksumLines = checksumFiles.map((fileName) => {
+    const fileBytes = fs.readFileSync(path.join(resolvedOutDir, fileName));
+    const digest = crypto.createHash('sha256').update(fileBytes).digest('hex');
+    return `${digest}  ${fileName}`;
+  });
+  fs.writeFileSync(
+    path.join(resolvedOutDir, 'SHA256SUMS.txt'),
+    `${checksumLines.join('\n')}\n`,
+    'utf8'
+  );
+
   return { outDir: resolvedOutDir, counts, residentSpan, exportedAt };
 }
 
@@ -429,7 +453,9 @@ if (process.argv[1] && path.resolve(process.argv[1]) === __filename) {
         console.log('  Dataset Card: README.md (private image binaries excluded)');
       })
       .catch((err) => {
-        console.error(`HF dataset export failed: ${err instanceof Error ? err.message : String(err)}`);
+        console.error(
+          `HF dataset export failed: ${err instanceof Error ? err.message : String(err)}`
+        );
         process.exit(1);
       });
   }

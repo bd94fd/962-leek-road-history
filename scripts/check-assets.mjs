@@ -187,7 +187,9 @@ manifestEntries.forEach((entry, index) => {
   for (const field of REQUIRED_PROVENANCE_FIELDS) {
     const val = typeof entry[field] === 'string' ? entry[field].trim() : '';
     if (!val) {
-      addError(`${ctx} (${file || 'unknown'}): missing or empty required provenance field "${field}"`);
+      addError(
+        `${ctx} (${file || 'unknown'}): missing or empty required provenance field "${field}"`
+      );
     }
   }
 
@@ -204,7 +206,11 @@ manifestEntries.forEach((entry, index) => {
     }
   }
 
-  if (typeof entry.category === 'string' && entry.category.trim() && !VALID_CATEGORIES.has(entry.category.trim())) {
+  if (
+    typeof entry.category === 'string' &&
+    entry.category.trim() &&
+    !VALID_CATEGORIES.has(entry.category.trim())
+  ) {
     addError(`${ctx} (${file || 'unknown'}): invalid category "${entry.category}"`);
   }
 
@@ -225,7 +231,9 @@ manifestEntries.forEach((entry, index) => {
   validateOptionalHttpsUrl(entry.licenseUrl, 'licenseUrl', `${ctx} (${file || 'unknown'})`);
 
   const expectedLicenseUrl =
-    typeof entry.license === 'string' ? CANONICAL_LICENSE_URLS.get(entry.license.trim()) : undefined;
+    typeof entry.license === 'string'
+      ? CANONICAL_LICENSE_URLS.get(entry.license.trim())
+      : undefined;
   if (expectedLicenseUrl && entry.licenseUrl !== expectedLicenseUrl) {
     addError(
       `${ctx} (${file || 'unknown'}): license "${entry.license}" must use canonical licenseUrl "${expectedLicenseUrl}" (got "${entry.licenseUrl ?? 'undefined'}")`
@@ -257,7 +265,10 @@ if (!fs.existsSync(COMMONS_SOURCES_PATH)) {
         if (!manifestFiles.has(file)) {
           addError(`${ctx}: catalog file "${file}" is missing from src/data/imageManifest.json`);
         }
-        if (typeof entry.dateFallback !== 'string' || !UK_ARCHIVAL_DATE_REGEX.test(entry.dateFallback.trim())) {
+        if (
+          typeof entry.dateFallback !== 'string' ||
+          !UK_ARCHIVAL_DATE_REGEX.test(entry.dateFallback.trim())
+        ) {
           addError(
             `${ctx} (${file}): dateFallback "${entry.dateFallback}" must match UkArchivalDate format`
           );
@@ -289,7 +300,9 @@ if (!fs.existsSync(COMMONS_SOURCES_PATH)) {
 // Check for orphaned files on disk not in manifest
 for (const file of diskFiles) {
   if (!manifestFiles.has(file)) {
-    addError(`Orphaned image in public/images/${file} is not listed in src/data/imageManifest.json`);
+    addError(
+      `Orphaned image in public/images/${file} is not listed in src/data/imageManifest.json`
+    );
   }
 }
 
@@ -353,18 +366,28 @@ if (variantsMap) {
         }
         return;
       }
-      if (typeof value !== 'string' || !value.startsWith('/images/optimized/') || !value.endsWith('.webp')) {
-        addError(`src/data/imageVariants.json["${file}"].${fieldName}: invalid optimized WebP path "${value}"`);
+      if (
+        typeof value !== 'string' ||
+        !value.startsWith('/images/optimized/') ||
+        !value.endsWith('.webp')
+      ) {
+        addError(
+          `src/data/imageVariants.json["${file}"].${fieldName}: invalid optimized WebP path "${value}"`
+        );
         return;
       }
       const basename = value.slice('/images/optimized/'.length);
       if (!basename || basename.includes('/')) {
-        addError(`src/data/imageVariants.json["${file}"].${fieldName}: invalid filename "${value}"`);
+        addError(
+          `src/data/imageVariants.json["${file}"].${fieldName}: invalid filename "${value}"`
+        );
         return;
       }
       referencedOptimizedFiles.add(basename);
       if (!optimizedDiskFiles.has(basename)) {
-        addError(`src/data/imageVariants.json["${file}"].${fieldName}: missing file public/images/optimized/${basename}`);
+        addError(
+          `src/data/imageVariants.json["${file}"].${fieldName}: missing file public/images/optimized/${basename}`
+        );
       }
     };
 
@@ -376,13 +399,17 @@ if (variantsMap) {
 
   for (const key of Object.keys(variantsMap)) {
     if (!manifestFiles.has(key)) {
-      addError(`src/data/imageVariants.json: stale key "${key}" not present in src/data/imageManifest.json`);
+      addError(
+        `src/data/imageVariants.json: stale key "${key}" not present in src/data/imageManifest.json`
+      );
     }
   }
 
   for (const webpFile of optimizedDiskFiles) {
     if (!referencedOptimizedFiles.has(webpFile)) {
-      addError(`Orphaned WebP derivative public/images/optimized/${webpFile} is not referenced in src/data/imageVariants.json`);
+      addError(
+        `Orphaned WebP derivative public/images/optimized/${webpFile} is not referenced in src/data/imageVariants.json`
+      );
     }
   }
 
@@ -390,11 +417,15 @@ if (variantsMap) {
   try {
     const heroVariant = JSON.parse(fs.readFileSync(HERO_VARIANT_PATH, 'utf8'));
     if (JSON.stringify(heroVariant) !== JSON.stringify(variantsMap[HERO_FILE])) {
-      addError(`src/data/heroVariant.json is out of sync with src/data/imageVariants.json["${HERO_FILE}"]`);
+      addError(
+        `src/data/heroVariant.json is out of sync with src/data/imageVariants.json["${HERO_FILE}"]`
+      );
     }
     if (fs.existsSync(INDEX_HTML_PATH)) {
       const html = fs.readFileSync(INDEX_HTML_PATH, 'utf8');
-      for (const expectedPath of [heroVariant.w480, heroVariant.w800, heroVariant.full].filter(Boolean)) {
+      for (const expectedPath of [heroVariant.w480, heroVariant.w800, heroVariant.full].filter(
+        Boolean
+      )) {
         if (!html.includes(expectedPath)) {
           addError(`index.html: hero WebP preload is missing "${expectedPath}"`);
         }
@@ -465,14 +496,20 @@ if (fs.existsSync(OVERVIEW_EVIDENCE_PATH)) {
   for (const stubFile of stubFileMatches) {
     const canonical = manifestByFile.get(stubFile);
     if (!canonical) {
-      addError(`src/data/overviewEvidence.ts: stub file "${stubFile}" does not exist in src/data/imageManifest.json`);
+      addError(
+        `src/data/overviewEvidence.ts: stub file "${stubFile}" does not exist in src/data/imageManifest.json`
+      );
       continue;
     }
     if (!evidenceContent.includes(canonical.caption)) {
-      addError(`src/data/overviewEvidence.ts: caption for "${stubFile}" is out of sync with imageManifest.json`);
+      addError(
+        `src/data/overviewEvidence.ts: caption for "${stubFile}" is out of sync with imageManifest.json`
+      );
     }
     if (canonical.archiveRef && !evidenceContent.includes(canonical.archiveRef)) {
-      addError(`src/data/overviewEvidence.ts: archiveRef for "${stubFile}" is out of sync with imageManifest.json`);
+      addError(
+        `src/data/overviewEvidence.ts: archiveRef for "${stubFile}" is out of sync with imageManifest.json`
+      );
     }
   }
 }
@@ -488,15 +525,16 @@ if (!fs.existsSync(DOSSIER_PATH)) {
 
   lines.forEach((line, idx) => {
     const lineNum = idx + 1;
-    let match;
-    while ((match = mdImageRegex.exec(line)) !== null) {
+    for (const match of line.matchAll(mdImageRegex)) {
       const currentAlt = match[1];
       const target = match[2].trim();
       if (/^https?:\/\//i.test(target)) {
         continue;
       }
       if (!target.startsWith('../public/images/')) {
-        addError(`docs/962_leek_road_dossier.md:${lineNum}: unexpected local image path "${target}" (expected ../public/images/...)`);
+        addError(
+          `docs/962_leek_road_dossier.md:${lineNum}: unexpected local image path "${target}" (expected ../public/images/...)`
+        );
         continue;
       }
       const filename = target.slice('../public/images/'.length);
@@ -506,10 +544,14 @@ if (!fs.existsSync(DOSSIER_PATH)) {
       }
       dossierFiles.add(filename);
       if (!diskFiles.has(filename)) {
-        addError(`docs/962_leek_road_dossier.md:${lineNum}: referenced image "${target}" does not exist in public/images/`);
+        addError(
+          `docs/962_leek_road_dossier.md:${lineNum}: referenced image "${target}" does not exist in public/images/`
+        );
       }
       if (!manifestFiles.has(filename)) {
-        addError(`docs/962_leek_road_dossier.md:${lineNum}: referenced image "${filename}" is missing from src/data/imageManifest.json`);
+        addError(
+          `docs/962_leek_road_dossier.md:${lineNum}: referenced image "${filename}" is missing from src/data/imageManifest.json`
+        );
       } else {
         const expectedCaption = manifestCaptionByFile.get(filename);
         if (expectedCaption !== undefined && currentAlt !== expectedCaption) {
@@ -531,7 +573,9 @@ if (!fs.existsSync(DOSSIER_PATH)) {
   // Verify dossier total image count & Section 4D numbered credits parity
   const dossierCountMatch = dossierContent.match(/\*\*(\d+)\s+verified images total\*\*/i);
   if (!dossierCountMatch) {
-    addError('docs/962_leek_road_dossier.md: missing "**N verified images total**" count in Section 4D');
+    addError(
+      'docs/962_leek_road_dossier.md: missing "**N verified images total**" count in Section 4D'
+    );
   } else if (Number(dossierCountMatch[1]) !== manifestFiles.size) {
     addError(
       `docs/962_leek_road_dossier.md: Section 4D image count (${dossierCountMatch[1]}) does not match imageManifest.json (${manifestFiles.size}) — run "npm run sync:dossier"`
@@ -543,7 +587,9 @@ if (!fs.existsSync(DOSSIER_PATH)) {
   );
   const section4dSlides = extractSection4dSlideFiles(dossierContent);
   if (!creditsBlockMatch) {
-    addError('docs/962_leek_road_dossier.md: missing sync:section-4d-credits markers in Section 4D');
+    addError(
+      'docs/962_leek_road_dossier.md: missing sync:section-4d-credits markers in Section 4D'
+    );
   } else {
     const creditEntries = creditsBlockMatch[1]
       .split(/\r?\n/)
@@ -598,37 +644,48 @@ for (const [label, filePath] of staticScanTargets) {
 
   lines.forEach((line, idx) => {
     const lineNum = idx + 1;
-    let match;
-    while ((match = staticImgPathRegex.exec(line)) !== null) {
+    for (const match of line.matchAll(staticImgPathRegex)) {
       const filename = match[1].trim();
       if (filename.startsWith('optimized/')) continue;
       appReferencedFiles.add(filename);
       if (!diskFiles.has(filename)) {
-        addError(`${label}:${lineNum}: referenced "/images/${filename}" does not exist in public/images/`);
+        addError(
+          `${label}:${lineNum}: referenced "/images/${filename}" does not exist in public/images/`
+        );
       }
       if (!manifestFiles.has(filename)) {
-        addError(`${label}:${lineNum}: referenced "/images/${filename}" is missing from src/data/imageManifest.json`);
+        addError(
+          `${label}:${lineNum}: referenced "/images/${filename}" is missing from src/data/imageManifest.json`
+        );
       }
     }
-    while ((match = filePropRegex.exec(line)) !== null) {
+    for (const match of line.matchAll(filePropRegex)) {
       const filename = match[1].trim();
       appReferencedFiles.add(filename);
       if (!diskFiles.has(filename)) {
-        addError(`${label}:${lineNum}: referenced file "${filename}" does not exist in public/images/`);
+        addError(
+          `${label}:${lineNum}: referenced file "${filename}" does not exist in public/images/`
+        );
       }
       if (!manifestFiles.has(filename)) {
-        addError(`${label}:${lineNum}: referenced file "${filename}" is missing from src/data/imageManifest.json`);
+        addError(
+          `${label}:${lineNum}: referenced file "${filename}" is missing from src/data/imageManifest.json`
+        );
       }
     }
     if (label === 'src/data/evidenceLinks.ts') {
-      while ((match = evidenceFileLiteralRegex.exec(line)) !== null) {
+      for (const match of line.matchAll(evidenceFileLiteralRegex)) {
         const filename = match[1].trim();
         appReferencedFiles.add(filename);
         if (!diskFiles.has(filename)) {
-          addError(`${label}:${lineNum}: referenced evidence file "${filename}" does not exist in public/images/`);
+          addError(
+            `${label}:${lineNum}: referenced evidence file "${filename}" does not exist in public/images/`
+          );
         }
         if (!manifestFiles.has(filename)) {
-          addError(`${label}:${lineNum}: referenced evidence file "${filename}" is missing from src/data/imageManifest.json`);
+          addError(
+            `${label}:${lineNum}: referenced evidence file "${filename}" is missing from src/data/imageManifest.json`
+          );
         }
       }
     }
@@ -636,7 +693,9 @@ for (const [label, filePath] of staticScanTargets) {
 }
 
 if (!diskFiles.has(HERO_FILE) || !manifestFiles.has(HERO_FILE)) {
-  addError(`Hero image "${HERO_FILE}" must exist in both public/images/ and src/data/imageManifest.json`);
+  addError(
+    `Hero image "${HERO_FILE}" must exist in both public/images/ and src/data/imageManifest.json`
+  );
 }
 
 if (appReferencedFiles.size === 0) {
@@ -659,8 +718,7 @@ for (const [docLabel, docPath] of [
   let foundCountRef = 0;
   lines.forEach((line, idx) => {
     const lineNum = idx + 1;
-    let match;
-    while ((match = docImageCountRegex.exec(line)) !== null) {
+    for (const match of line.matchAll(docImageCountRegex)) {
       foundCountRef += 1;
       const reportedCount = Number(match[1] ?? match[2]);
       if (reportedCount !== manifestFiles.size) {
@@ -671,7 +729,9 @@ for (const [docLabel, docPath] of [
     }
   });
   if (foundCountRef === 0) {
-    addError(`${docLabel}: expected at least one image-count reference matching ${manifestFiles.size} images`);
+    addError(
+      `${docLabel}: expected at least one image-count reference matching ${manifestFiles.size} images`
+    );
   }
 }
 

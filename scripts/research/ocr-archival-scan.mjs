@@ -118,7 +118,10 @@ async function runHuggingFaceOcr(inputPath, model, token) {
     }
     const data = await res.json();
     const text = Array.isArray(data)
-      ? data.map((x) => x.generated_text ?? '').join('\n').trim()
+      ? data
+          .map((x) => x.generated_text ?? '')
+          .join('\n')
+          .trim()
       : String(data?.generated_text ?? '').trim();
     return { engine: `huggingface-inference:${model}`, text };
   }
@@ -165,7 +168,10 @@ async function runHuggingFaceOcr(inputPath, model, token) {
 }
 
 function buildArchivalDraft({ inputPath, archiveRef, recordType, engine, text }) {
-  const baseName = path.basename(inputPath, path.extname(inputPath)).replace(/[^a-z0-9]+/gi, '_').toLowerCase();
+  const baseName = path
+    .basename(inputPath, path.extname(inputPath))
+    .replace(/[^a-z0-9]+/gi, '_')
+    .toLowerCase();
   return {
     id: `ocr_draft_${baseName}_${Date.now()}`,
     recordType,
@@ -233,7 +239,9 @@ async function main() {
     const outPath = path.resolve(opts.out);
     fs.mkdirSync(path.dirname(outPath), { recursive: true });
     fs.writeFileSync(outPath, serialized, 'utf8');
-    console.log(`Wrote archival OCR transcription draft to ${outPath} (engine: ${ocrResult.engine})`);
+    console.log(
+      `Wrote archival OCR transcription draft to ${outPath} (engine: ${ocrResult.engine})`
+    );
   } else {
     process.stdout.write(serialized);
   }

@@ -10,20 +10,20 @@ function ThrowingSection({ shouldThrow }: { shouldThrow: boolean }) {
   return <div>Recovered archive section</div>;
 }
 
+function ControlledChild({ getShouldThrow }: { getShouldThrow: () => boolean }) {
+  return <ThrowingSection shouldThrow={getShouldThrow()} />;
+}
+
 describe('TabErrorBoundary', () => {
   it('catches render errors, shows alert fallback, and recovers on Retry section click', async () => {
     const consoleErrorSpy = vi.spyOn(console, 'error').mockImplementation(() => {});
     const user = userEvent.setup();
     let shouldThrow = true;
 
-    function ControlledChild() {
-      return <ThrowingSection shouldThrow={shouldThrow} />;
-    }
-
     try {
       render(
         <TabErrorBoundary resetKey="overview">
-          <ControlledChild />
+          <ControlledChild getShouldThrow={() => shouldThrow} />
         </TabErrorBoundary>
       );
 

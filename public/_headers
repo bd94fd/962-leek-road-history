@@ -1,6 +1,7 @@
 # Cloudflare Pages HTTP headers (copied into dist/_headers by Vite)
 
 /*
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests; img-src 'self' data: https://tile.openstreetmap.org https://server.arcgisonline.com https://mapseries-tilesets.s3.amazonaws.com https://nls.tileserver.com https://map.bgs.ac.uk
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   X-Frame-Options: DENY

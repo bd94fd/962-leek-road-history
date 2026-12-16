@@ -1,18 +1,18 @@
-import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { act, fireEvent, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { GALLERY_ITEMS } from '../data/galleryData';
 import {
   BASE_LAYERS,
-  CORRIDOR_CENTER,
-  GEOLOGY_WMS_OVERLAYS,
-  HISTORIC_OVERLAYS,
-  MAP_LANDMARKS,
   buildGeographUrl,
   buildMapillaryUrl,
   buildNlsSideBySideUrl,
   buildPanoramaxUrl,
+  CORRIDOR_CENTER,
+  GEOLOGY_WMS_OVERLAYS,
+  HISTORIC_OVERLAYS,
+  MAP_LANDMARKS,
 } from '../data/mapData';
-import { GALLERY_ITEMS } from '../data/galleryData';
 import { SOURCES } from '../data/sources';
 
 const {
@@ -145,8 +145,8 @@ vi.mock('leaflet', () => {
   };
 });
 
-import HistoricMapTab from './HistoricMapTab';
 import { PrintModeContext } from './CitationList';
+import HistoricMapTab from './HistoricMapTab';
 
 describe('mapData integrity', () => {
   it('references only valid gallery files, valid SourceIds, and Stoke-on-Trent corridor coordinates', () => {
@@ -180,8 +180,12 @@ describe('mapData integrity', () => {
       buildMapillaryUrl(CORRIDOR_CENTER.lat, CORRIDOR_CENTER.lon),
       buildGeographUrl(CORRIDOR_CENTER.gridSquare),
       buildNlsSideBySideUrl(CORRIDOR_CENTER.lat, CORRIDOR_CENTER.lon),
-      ...BASE_LAYERS.map((b) => b.url.replace('{z}', '15').replace('{x}', '16188').replace('{y}', '10670')),
-      ...HISTORIC_OVERLAYS.map((h) => h.url.replace('{z}', '15').replace('{x}', '16188').replace('{y}', '10670')),
+      ...BASE_LAYERS.map((b) =>
+        b.url.replace('{z}', '15').replace('{x}', '16188').replace('{y}', '10670')
+      ),
+      ...HISTORIC_OVERLAYS.map((h) =>
+        h.url.replace('{z}', '15').replace('{x}', '16188').replace('{y}', '10670')
+      ),
       ...GEOLOGY_WMS_OVERLAYS.map((g) => g.wmsUrl),
     ];
 
@@ -195,7 +199,8 @@ describe('mapData integrity', () => {
     const deriveSquare = (gridRef: string) => {
       const m = gridRef.trim().match(/^([A-Z]{2})\s*(\d{3,5})\s*(\d{3,5})$/);
       expect(m, `Invalid gridRef: ${gridRef}`).not.toBeNull();
-      return `${m![1]}${m![2].slice(0, 2)}${m![3].slice(0, 2)}`;
+      if (!m) throw new Error('Expected gridRef match');
+      return `${m[1]}${m[2].slice(0, 2)}${m[3].slice(0, 2)}`;
     };
 
     expect(CORRIDOR_CENTER.gridSquare).toBe('SJ8947');
@@ -232,7 +237,10 @@ describe('HistoricMapTab component', () => {
     render(<HistoricMapTab onSelectImage={onSelectImage} onJumpToGallery={onJumpToGallery} />);
 
     expect(
-      screen.getByRole('heading', { level: 2, name: /Interactive Historic Map & Subsurface Corridor/i })
+      screen.getByRole('heading', {
+        level: 2,
+        name: /Interactive Historic Map & Subsurface Corridor/i,
+      })
     ).toBeTruthy();
     const mapCanvas = screen.getByTestId('historic-map-canvas');
     expect(mapCanvas.getAttribute('role')).toBe('region');
@@ -288,19 +296,27 @@ describe('HistoricMapTab component', () => {
     await user.click(finneyBtn);
     expect(finneyBtn.getAttribute('aria-pressed')).toBe('true');
     const inspector = screen.getByRole('complementary', { name: 'Selected map landmark details' });
-    expect(within(inspector).getByRole('heading', { level: 3, name: /Finney Gardens/i })).toBeTruthy();
+    expect(
+      within(inspector).getByRole('heading', { level: 3, name: /Finney Gardens/i })
+    ).toBeTruthy();
     expect(setViewMock).toHaveBeenCalled();
 
     // Street-level & historic map links exist inside inspector
-    expect(within(inspector).getByRole('link', { name: /Panoramax/i }).getAttribute('href')).toContain(
-      'https://api.panoramax.xyz/'
-    );
-    expect(within(inspector).getByRole('link', { name: /Mapillary/i }).getAttribute('href')).toContain(
-      'https://www.mapillary.com/'
-    );
-    expect(within(inspector).getByRole('link', { name: /Geograph SJ9047/i }).getAttribute('href')).toContain(
-      'https://www.geograph.org.uk/gridref/SJ9047'
-    );
+    expect(
+      within(inspector)
+        .getByRole('link', { name: /Panoramax/i })
+        .getAttribute('href')
+    ).toContain('https://api.panoramax.xyz/');
+    expect(
+      within(inspector)
+        .getByRole('link', { name: /Mapillary/i })
+        .getAttribute('href')
+    ).toContain('https://www.mapillary.com/');
+    expect(
+      within(inspector)
+        .getByRole('link', { name: /Geograph SJ9047/i })
+        .getAttribute('href')
+    ).toContain('https://www.geograph.org.uk/gridref/SJ9047');
 
     // Lightbox trigger & gallery jump
     await user.click(within(inspector).getByRole('button', { name: /Open in Lightbox/i }));
@@ -313,7 +329,10 @@ describe('HistoricMapTab component', () => {
     // Pin category filter narrows the directory
     await user.click(screen.getByRole('button', { name: /Core Landmarks \(6\)/i }));
     expect(
-      screen.getByRole('heading', { level: 3, name: /Corridor Landmarks & Geo-Tagged Archive Directory \(6\)/i })
+      screen.getByRole('heading', {
+        level: 3,
+        name: /Corridor Landmarks & Geo-Tagged Archive Directory \(6\)/i,
+      })
     ).toBeTruthy();
   });
 
@@ -407,7 +426,9 @@ describe('HistoricMapTab component', () => {
     );
     expect(landmarkWithoutSecondary).toBeDefined();
     const dirBtn = screen.getByRole('button', {
-      name: new RegExp(landmarkWithoutSecondary!.shortTitle.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')),
+      name: new RegExp(
+        (landmarkWithoutSecondary?.shortTitle ?? '').replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+      ),
     });
     await user.click(dirBtn);
 
@@ -436,7 +457,8 @@ describe('HistoricMapTab component', () => {
 
     try {
       const user = userEvent.setup();
-      const target = MAP_LANDMARKS.find((lm) => lm.id !== MAP_LANDMARKS[0].id)!;
+      const target = MAP_LANDMARKS.find((lm) => lm.id !== MAP_LANDMARKS[0].id);
+      if (!target) throw new Error('Expected secondary landmark');
       const onClearFocus = vi.fn();
 
       render(
@@ -451,11 +473,9 @@ describe('HistoricMapTab component', () => {
         name: 'Selected map landmark details',
       });
       expect(within(inspector).getByRole('heading', { level: 3, name: target.title })).toBeTruthy();
-      expect(setViewMock).toHaveBeenCalledWith(
-        [target.lat, target.lon],
-        expect.any(Number),
-        { animate: false }
-      );
+      expect(setViewMock).toHaveBeenCalledWith([target.lat, target.lon], expect.any(Number), {
+        animate: false,
+      });
 
       setViewMock.mockClear();
       await user.click(screen.getByRole('button', { name: 'Center on 962' }));
@@ -467,11 +487,9 @@ describe('HistoricMapTab component', () => {
 
       setViewMock.mockClear();
       await user.click(screen.getByRole('button', { name: 'Guided Era Tour' }));
-      expect(setViewMock).toHaveBeenCalledWith(
-        expect.any(Array),
-        expect.any(Number),
-        { animate: false }
-      );
+      expect(setViewMock).toHaveBeenCalledWith(expect.any(Array), expect.any(Number), {
+        animate: false,
+      });
     } finally {
       window.matchMedia = originalMatchMedia;
     }
@@ -525,10 +543,18 @@ describe('HistoricMapTab component', () => {
     const wmsLayer = wmsLayerInstances[0];
 
     act(() => {
-      baseLayer.handlers.tileerror?.forEach((cb) => cb());
-      baseLayer.handlers.tileerror?.forEach((cb) => cb()); // duplicate should deduplicate
-      historicLayer.handlers.tileerror?.forEach((cb) => cb());
-      wmsLayer.handlers.tileerror?.forEach((cb) => cb());
+      baseLayer.handlers.tileerror?.forEach((cb) => {
+        cb();
+      });
+      baseLayer.handlers.tileerror?.forEach((cb) => {
+        cb();
+      }); // duplicate should deduplicate
+      historicLayer.handlers.tileerror?.forEach((cb) => {
+        cb();
+      });
+      wmsLayer.handlers.tileerror?.forEach((cb) => {
+        cb();
+      });
     });
 
     const alertText = screen.getByText(/Affected layer\(s\):/i);
@@ -558,7 +584,9 @@ describe('HistoricMapTab component', () => {
     const targetIndex = 2;
     const targetLandmark = MAP_LANDMARKS[targetIndex];
     act(() => {
-      markerInstances[targetIndex].handlers.click?.forEach((cb) => cb());
+      markerInstances[targetIndex].handlers.click?.forEach((cb) => {
+        cb();
+      });
     });
 
     expect(within(inspector).queryByText(/Era Evidence Plates/i)).toBeNull();

@@ -13,16 +13,16 @@ import { fileURLToPath } from 'node:url';
 import { canonicalizeUrl, deduplicateByCanonicalUrl } from '../canonical-url.mjs';
 import { mapWithConcurrency } from '../concurrency.mjs';
 import {
-  DEFAULT_PER_RUN_EXTRACT_TOKENS,
-  FIRECRAWL_MAX_CONCURRENCY,
-  MONTHLY_EXTRACT_TOKENS,
-  MONTHLY_PLAN_CREDITS,
-  QuotaError,
   createCircuitBreaker,
   createQuotaLedger,
   createSlotPool,
+  DEFAULT_PER_RUN_EXTRACT_TOKENS,
   defaultFirecrawlPool,
+  FIRECRAWL_MAX_CONCURRENCY,
   fetchWithGuard,
+  MONTHLY_EXTRACT_TOKENS,
+  MONTHLY_PLAN_CREDITS,
+  QuotaError,
   validateCrawlOptions,
 } from '../firecrawl-guard.mjs';
 import { createHttpCache } from '../http-cache.mjs';
@@ -74,7 +74,11 @@ export function createFirecrawlClient({
   pool = defaultFirecrawlPool,
   circuitBreaker = createCircuitBreaker(),
 } = {}) {
-  if (!Number.isInteger(concurrency) || concurrency < 1 || concurrency > FIRECRAWL_MAX_CONCURRENCY) {
+  if (
+    !Number.isInteger(concurrency) ||
+    concurrency < 1 ||
+    concurrency > FIRECRAWL_MAX_CONCURRENCY
+  ) {
     throw new RangeError(
       `Invalid Firecrawl concurrency "${concurrency}": must be an integer between 1 and ${FIRECRAWL_MAX_CONCURRENCY}`
     );
@@ -137,7 +141,9 @@ export function createFirecrawlClient({
 
     if (!res.ok) {
       const detail = parsed?.error || parsed?.message || text.slice(0, 200);
-      throw new Error(`Firecrawl ${method} ${endpointPath} failed with HTTP ${res.status}: ${detail}`);
+      throw new Error(
+        `Firecrawl ${method} ${endpointPath} failed with HTTP ${res.status}: ${detail}`
+      );
     }
 
     return { status: res.status, headers: Object.fromEntries(res.headers.entries()), body: parsed };
@@ -227,7 +233,9 @@ export function createFirecrawlClient({
   ) {
     const canonicalUrl = canonicalizeUrl(rawUrl);
     if (isDisallowedUrl(canonicalUrl)) {
-      throw new Error(`Disallowed secondary source domain rejected before extract: ${canonicalUrl}`);
+      throw new Error(
+        `Disallowed secondary source domain rejected before extract: ${canonicalUrl}`
+      );
     }
 
     const keyExtra = { mode: 'extract', prompt, hasSchema: Boolean(schema) };
@@ -244,9 +252,7 @@ export function createFirecrawlClient({
           prompt,
           ...(schema ? { schema } : {}),
         };
-        const response = await pool.run(() =>
-          requestJson('/v1/extract', { method: 'POST', body })
-        );
+        const response = await pool.run(() => requestJson('/v1/extract', { method: 'POST', body }));
         const tokensUsed =
           typeof response.body?.tokensUsed === 'number'
             ? response.body.tokensUsed
@@ -391,20 +397,16 @@ export function createFirecrawlClient({
       ledger.checkBudget({ credits: targetUncached });
     }
 
-    const results = await mapWithConcurrency(
-      targets,
-      concurrency,
-      async (canonicalUrl) => {
-        if (mode === 'extract') {
-          return extract(canonicalUrl, {
-            prompt: extractPrompt,
-            schema: extractSchema,
-            noCache,
-          });
-        }
-        return scrape(canonicalUrl, { noCache });
+    const results = await mapWithConcurrency(targets, concurrency, async (canonicalUrl) => {
+      if (mode === 'extract') {
+        return extract(canonicalUrl, {
+          prompt: extractPrompt,
+          schema: extractSchema,
+          noCache,
+        });
       }
-    );
+      return scrape(canonicalUrl, { noCache });
+    });
 
     const drafts = [];
     const gatedRejected = [...rejected];
@@ -450,4 +452,4 @@ export function createFirecrawlClient({
   };
 }
 
-export { QuotaError, createSlotPool };
+export { createSlotPool, QuotaError };

@@ -45,8 +45,7 @@ export function loadDefinedSourceIds(sourcesPath = DEFAULT_SOURCES_PATH) {
   const content = fs.readFileSync(sourcesPath, 'utf8');
   const defined = new Set();
   const regex = /^\s{2}([a-z0-9_]+)\s*:\s*\{/gm;
-  let match;
-  while ((match = regex.exec(content)) !== null) {
+  for (const match of content.matchAll(regex)) {
     defined.add(match[1]);
   }
   return defined;
@@ -121,7 +120,11 @@ export function validateArchivalDataset(dataset, schema, definedSourceIds) {
         recordIds.add(record.id);
       }
 
-      if (!record?.sourceCitation || typeof record.sourceCitation !== 'string' || !record.sourceCitation.trim()) {
+      if (
+        !record?.sourceCitation ||
+        typeof record.sourceCitation !== 'string' ||
+        !record.sourceCitation.trim()
+      ) {
         errors.push(`${loc}: missing non-empty sourceCitation`);
       }
       checkSourceIds(record?.sourceIds, loc);
@@ -130,7 +133,9 @@ export function validateArchivalDataset(dataset, schema, definedSourceIds) {
       // Strict Norton Green / ST6 8PE exclusion across address, transcription, and notes
       for (const field of ['archiveReference', 'sourceCitation', 'transcriptionText', 'notes']) {
         if (typeof record?.[field] === 'string' && EXCLUDED_HOMONYM_REGEX.test(record[field])) {
-          errors.push(`${loc}.${field}: contains excluded Norton Green / ST6 8PE homonym reference`);
+          errors.push(
+            `${loc}.${field}: contains excluded Norton Green / ST6 8PE homonym reference`
+          );
         }
       }
       if (record?.historicAddress) {
@@ -139,7 +144,9 @@ export function validateArchivalDataset(dataset, schema, definedSourceIds) {
             typeof record.historicAddress[field] === 'string' &&
             EXCLUDED_HOMONYM_REGEX.test(record.historicAddress[field])
           ) {
-            errors.push(`${loc}.historicAddress.${field}: contains excluded Norton Green / ST6 8PE address`);
+            errors.push(
+              `${loc}.historicAddress.${field}: contains excluded Norton Green / ST6 8PE address`
+            );
           }
         }
       }
@@ -164,7 +171,8 @@ export function validateArchivalDataset(dataset, schema, definedSourceIds) {
             );
           }
           const hasBridgeSourceId =
-            Array.isArray(record.sourceIds) && record.sourceIds.some((id) => BRIDGE_SOURCE_IDS.has(id));
+            Array.isArray(record.sourceIds) &&
+            record.sourceIds.some((id) => BRIDGE_SOURCE_IDS.has(id));
           if (!hasBridgeSourceId) {
             errors.push(
               `${loc}: verified modern bay link${isTarget962 ? ' for 962 Leek Road' : ''} must cite a numbering-bridge primary sourceId (${[...BRIDGE_SOURCE_IDS].join(', ')})`
@@ -176,7 +184,12 @@ export function validateArchivalDataset(dataset, schema, definedSourceIds) {
       // Guardrail: no uncited legacy spans in verified resident records & ID year-suffix parity
       if (record?.recordType === 'resident_attestation' && record?.resident) {
         if (record?.evidenceConfidence === 'verified') {
-          for (const field of ['attestedDateDisplay', 'earliestAttested', 'latestAttested', 'biography']) {
+          for (const field of [
+            'attestedDateDisplay',
+            'earliestAttested',
+            'latestAttested',
+            'biography',
+          ]) {
             if (
               typeof record.resident[field] === 'string' &&
               UNCITED_LEGACY_SPAN_REGEX.test(record.resident[field])
@@ -236,7 +249,9 @@ export function validateArchivalDataset(dataset, schema, definedSourceIds) {
       checkUrl(task?.sourceUrl, loc);
       for (const field of ['subject', 'archiveReference', 'sourceCitation', 'notes']) {
         if (typeof task?.[field] === 'string' && EXCLUDED_HOMONYM_REGEX.test(task[field])) {
-          errors.push(`${loc}.${field}: contains excluded Norton Green / ST6 8PE homonym reference`);
+          errors.push(
+            `${loc}.${field}: contains excluded Norton Green / ST6 8PE homonym reference`
+          );
         }
       }
     });
@@ -273,7 +288,10 @@ function runCli() {
   const errors = validateArchivalDataset(dataset, schema, definedSourceIds);
 
   // Verify precomputed Overview summary values stay in sync with canonical archivalRecords.json
-  if (path.resolve(targetPath) === path.resolve(DEFAULT_DATA_PATH) && fs.existsSync(DEFAULT_OVERVIEW_DATA_PATH)) {
+  if (
+    path.resolve(targetPath) === path.resolve(DEFAULT_DATA_PATH) &&
+    fs.existsSync(DEFAULT_OVERVIEW_DATA_PATH)
+  ) {
     const overviewContent = fs.readFileSync(DEFAULT_OVERVIEW_DATA_PATH, 'utf8');
     const verifiedResidentRecords = (dataset.transcriptions ?? []).filter(
       (r) =>
@@ -304,10 +322,14 @@ function runCli() {
     const expectedAddress = dataset.property?.modernAddress;
     const expectedOsSheet = dataset.property?.osSheet;
     if (expectedAddress && !overviewContent.includes(`'${expectedAddress}'`)) {
-      errors.push(`src/data/overviewData.ts: KEY_FACTS Modern Address out of sync with "${expectedAddress}"`);
+      errors.push(
+        `src/data/overviewData.ts: KEY_FACTS Modern Address out of sync with "${expectedAddress}"`
+      );
     }
     if (expectedOsSheet && !overviewContent.includes(`'${expectedOsSheet}'`)) {
-      errors.push(`src/data/overviewData.ts: KEY_FACTS OS 25-inch Sheet out of sync with "${expectedOsSheet}"`);
+      errors.push(
+        `src/data/overviewData.ts: KEY_FACTS OS 25-inch Sheet out of sync with "${expectedOsSheet}"`
+      );
     }
   }
 
