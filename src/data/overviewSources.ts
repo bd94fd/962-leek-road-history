@@ -137,9 +137,9 @@ export const OVERVIEW_SOURCES = {
     label: 'BGS Geology Viewer (ST1 6AT)',
     repository: 'British Geological Survey',
     sourceTier: 'official',
-    url: 'https://geologyviewer.bgs.ac.uk/',
+    url: 'https://geologyviewer.bgs.ac.uk/#lat=53.02656&lon=-2.15276&zoom=16',
     accessNote:
-      'Interactive BGS map portal; search postcode ST1 6AT for 1:50,000 bedrock and superficial geology.',
+      'Interactive BGS map viewer centred on 962 Leek Road (ST1 6AT) for 1:50,000 bedrock and superficial geology.',
   },
   coal_authority_2026: {
     id: 'coal_authority_2026',

@@ -16,7 +16,7 @@ export function resolveEvidenceItems(files: readonly string[]): GalleryItem[] {
 
 /**
  * Verified archival plate links for Timeline events, keyed by stable `TimelineEvent.id`.
- * Covers all 28 chronological entries.
+ * Covers all 44 chronological entries.
  */
 export const TIMELINE_EVIDENCE: Record<string, readonly string[]> = {
   '1066-domesday-bucknall': ['commons_1775_yates_north_staffordshire.jpg'],
@@ -28,17 +28,25 @@ export const TIMELINE_EVIDENCE: Record<string, readonly string[]> = {
     'commons_1775_yates_north_staffordshire.jpg',
     'commons_1818_1819_greenwood_walker_staffordshire.jpg',
   ],
+  '1556-bucknall-water-mills': ['pasttrack_1964_bucknall_flint_mill_38988.png'],
+  '1570-trent-hay-farm': ['commons_1775_yates_north_staffordshire.jpg'],
   '1719-bucknall-school': ['commons_2020_st_mary_church_bucknall_6493201.jpg'],
-  '1798-bucknall-land-tax': [
-    'commons_1775_yates_north_staffordshire.jpg',
-    'commons_1818_1819_greenwood_walker_staffordshire.jpg',
-  ],
+  '1771-turnpike-acts': ['commons_1775_yates_north_staffordshire.jpg'],
   '1777-caldon-canal-corridor': [
     'commons_2019_caldon_canal_east_northwood_6342032.jpg',
     'commons_2011_caldon_canal_near_northwood_2483474.jpg',
     'commons_2011_cromer_road_bridge_northwood_2483507.jpg',
     'commons_2019_caldon_canal_old_milemarker_6077232.jpg',
     'commons_2019_winding_hole_birches_head_6370349.jpg',
+  ],
+  '1797-abbey-mill-trent-hay-deed': ['commons_1818_1819_greenwood_walker_staffordshire.jpg'],
+  '1798-bucknall-land-tax': [
+    'commons_1775_yates_north_staffordshire.jpg',
+    'commons_1818_1819_greenwood_walker_staffordshire.jpg',
+  ],
+  '1813-turnpike-trust-bridge-directories': [
+    'commons_1818_1819_greenwood_walker_staffordshire.jpg',
+    'commons_1836_osd_346_stoke.jpg',
   ],
   '1840-leek-road-turnpike-act': [
     'commons_1836_osd_346_stoke.jpg',
@@ -48,7 +56,10 @@ export const TIMELINE_EVIDENCE: Record<string, readonly string[]> = {
     'tithe_1840s_finney_plots.png',
     'commons_1836_osd_346_stoke.jpg',
   ],
-  '1556-bucknall-water-mills': ['pasttrack_1964_bucknall_flint_mill_38988.png'],
+  '1851-ubberley-lilly-dale-colliery-explosions': [
+    'potteries_1880_os_hanley_bucknall_colliery.png',
+    'coal_mine_entries_2026.png',
+  ],
   '1859-biddulph-valley-railway': [
     'commons_1883_1894_os_six_inch_staffs_012_sw.jpg',
     'pasttrack_1963_bucknall_station_35675.png',
@@ -64,7 +75,10 @@ export const TIMELINE_EVIDENCE: Record<string, readonly string[]> = {
     'potteries_goodwin_foundry_casting.jpg',
     'commons_2011_goodwin_filling_the_ladle.jpg',
   ],
+  '1881-bucknall-railway-bill': ['commons_1883_1894_os_six_inch_staffs_012_sw.jpg'],
   '1884-elijah-brookes-29-abbey-road': ['commons_1883_1894_os_six_inch_staffs_012_sw.jpg'],
+  '1895-wellington-ward-hanley': ['potteries_1900_os_abbey_hulton.jpg'],
+  '1900-potteries-tramway-railway-no4': ['potteries_1900_os_abbey_hulton.jpg'],
   '1900-trent-terrace-construction': [
     'facade_966_964_962_leek_road.png',
     'potteries_1900_os_abbey_hulton.jpg',
@@ -74,6 +88,8 @@ export const TIMELINE_EVIDENCE: Record<string, readonly string[]> = {
     'tna_ir132_6_bucknall.png',
     'commons_1913_wedgwood_staffordshire_pottery_map.jpg',
   ],
+  '1911-bucknall-hospital-corridor': ['commons_1913_wedgwood_staffordshire_pottery_map.jpg'],
+  '1913-all-saints-chapelry': ['commons_1913_wedgwood_staffordshire_pottery_map.jpg'],
   '1913-hanley-attestation-wwi-fallen': [
     'ia_1913_john_bull_16_trent_terrace.png',
     'ia_1914_john_bull_41_trent_terrace.png',
@@ -86,6 +102,7 @@ export const TIMELINE_EVIDENCE: Record<string, readonly string[]> = {
     'potteries_1940_os_abbey_hulton.png',
     'pasttrack_1964_abbey_lane_38824.png',
   ],
+  '1922-bucknall-incorporation-lockett': ['potteries_1940_os_abbey_hulton.png'],
   '1923-george-henry-dutton-81': [
     'ia_1925_ceramic_society_38_trent_terrace.png',
     'potteries_1940_os_abbey_hulton.png',
@@ -100,8 +117,13 @@ export const TIMELINE_EVIDENCE: Record<string, readonly string[]> = {
     'potteries_1940_os_abbey_hulton.png',
   ],
   '1937-lord-mayor-timmis': ['michelin_1938_mayor_timmis.png'],
+  '1941-cassel-hospital-ash-hall': ['commons_1947_os_one_inch_sheet_110.jpg'],
   '1942-wwii-bomb-damage': ['pasttrack_1942_bomb_damage_heath_house_lane.png'],
   '1946-timmis-obe': ['michelin_1938_mayor_timmis.png', 'commons_1947_os_one_inch_sheet_110.jpg'],
+  '1948-a52-bridge-sawmills-sidings': [
+    'sabre_1951_os25k_leek_road.png',
+    'commons_2014_a5009_junction_a52_4074863.jpg',
+  ],
   '1953-renumbering-leek-road': [
     'commons_1947_os_one_inch_sheet_110.jpg',
     'sabre_1951_os25k_leek_road.png',
@@ -118,11 +140,22 @@ export const TIMELINE_EVIDENCE: Record<string, readonly string[]> = {
     'pasttrack_1964_trent_valley_33008.jpg',
     'pasttrack_1964_fishpond_way_33013.jpg',
   ],
+  '1972-river-trent-realignment-traffic-order': [
+    'commons_2009_river_trent_bucknall_park_1501636.jpg',
+    'commons_2009_disused_railway_bridge_river_trent_1500192.jpg',
+  ],
+  '1991-river-trent-footpath-diversion': [
+    'commons_2018_river_trent_northwood_abbey_hulton_5748224.jpg',
+  ],
   '1998-land-registry-terrace-activity': [
     'epc_962_leek_road.png',
     'floorplan_956_cellar.png',
     'facade_1018_end_terrace.png',
     'commons_2024_aerial_bucknall_park_pond.jpg',
+  ],
+  '2011-aqma-stoke-leek-rail-debate': [
+    'commons_2014_leek_road_a5009_abbey_hulton_4074856.jpg',
+    'commons_2014_course_disused_railway_4068618.jpg',
   ],
 };
 

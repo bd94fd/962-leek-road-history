@@ -1,15 +1,31 @@
 import { useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { RESIDENT_EVIDENCE, resolveEvidenceItems } from '../data/evidenceLinks';
-import { RESIDENTS } from '../data/residentsData';
+import { MODERN_RESIDENTS, RESIDENTS } from '../data/residentsData';
 import { SOURCES } from '../data/sources';
-import type { GalleryItem } from '../data/types';
+import type { GalleryItem, ModernResidentRecord, ResidentRecord } from '../data/types';
 import { useRecordFocusHandoff } from '../hooks/useRecordFocusHandoff';
-import { matchesResidentQuery, normalizeQuery } from '../utils/archiveSearch';
+import {
+  matchesModernResidentQuery,
+  matchesResidentQuery,
+  normalizeQuery,
+} from '../utils/archiveSearch';
 import { getResidentRecordId } from '../utils/recordIds';
 import { CitationList, PrintModeContext } from './CitationList';
 import { EmptyFilterState } from './EmptyFilterState';
 import { EvidencePills } from './EvidencePills';
 import { SearchInput } from './SearchInput';
+
+type ResidentEraFilter = 'all' | 'pre-1950s' | 'post-1950s';
+
+type DisplayResident =
+  | { kind: 'pre-1950s'; recordId: string; badge: string; label: string; data: ResidentRecord }
+  | {
+      kind: 'post-1950s';
+      recordId: string;
+      badge: string;
+      label: string;
+      data: ModernResidentRecord;
+    };
 
 interface ResidentsTabProps {
   onSelectImage?: (item: GalleryItem, items?: GalleryItem[]) => void;
@@ -32,6 +48,7 @@ export default function ResidentsTab({
 }: ResidentsTabProps) {
   const isPrinting = useContext(PrintModeContext);
   const [keyword, setKeyword] = useState(initialQuery ?? '');
+  const [eraFilter, setEraFilter] = useState<ResidentEraFilter>('all');
   const listRef = useRef<HTMLDivElement | null>(null);
   const searchInputRef = useRef<HTMLInputElement | null>(null);
   const lastQueryFocusNonceRef = useRef(0);
@@ -55,47 +72,80 @@ export default function ResidentsTab({
     onQueryChange?.(next);
   };
 
+  const allResidents = useMemo<DisplayResident[]>(
+    () => [
+      ...RESIDENTS.map((r) => ({
+        kind: 'pre-1950s' as const,
+        recordId: getResidentRecordId(r.oldNo, r.name),
+        badge: `${r.oldNo} Trent Terrace`,
+        label: `${r.oldNo} Trent Terrace — ${r.name}`,
+        data: r,
+      })),
+      ...MODERN_RESIDENTS.map((r) => ({
+        kind: 'post-1950s' as const,
+        recordId: getResidentRecordId(`${r.modernHouseNo} Leek Road`, r.name),
+        badge: `${r.modernHouseNo} Leek Road · Bay ${r.bayIndexFromRiver}`,
+        label: `${r.modernHouseNo} Leek Road (Bay ${r.bayIndexFromRiver}) — ${r.name}`,
+        data: r,
+      })),
+    ],
+    []
+  );
+
   const focusedResident = useMemo(
-    () =>
-      focusedItemId
-        ? (RESIDENTS.find((r) => getResidentRecordId(r.oldNo, r.name) === focusedItemId) ?? null)
-        : null,
-    [focusedItemId]
+    () => (focusedItemId ? (allResidents.find((r) => r.recordId === focusedItemId) ?? null) : null),
+    [allResidents, focusedItemId]
   );
 
   const residentStats = useMemo(() => {
     const nums = RESIDENTS.map((r) => r.numericOrder).sort((a, b) => a - b);
     return {
-      count: RESIDENTS.length,
+      preCount: RESIDENTS.length,
+      postCount: MODERN_RESIDENTS.length,
+      totalCount: RESIDENTS.length + MODERN_RESIDENTS.length,
       minNo: nums[0],
       maxNo: nums[nums.length - 1],
       numbersList: nums.join(', '),
+      modernNumbersList: MODERN_RESIDENTS.map((r) => r.modernHouseNo).join(', '),
     };
   }, []);
 
   const filteredResidents = useMemo(() => {
     const q = normalizeQuery(keyword);
-    if (!q) return RESIDENTS;
-    return RESIDENTS.filter((r) => matchesResidentQuery(r, q));
-  }, [keyword]);
+    return allResidents.filter((item) => {
+      if (eraFilter !== 'all' && item.kind !== eraFilter) return false;
+      if (!q) return true;
+      return item.kind === 'pre-1950s'
+        ? matchesResidentQuery(item.data, q)
+        : matchesModernResidentQuery(item.data, q);
+    });
+  }, [allResidents, eraFilter, keyword]);
 
   const isFocusedVisible = useMemo(
     () =>
       Boolean(
         focusedItemId &&
           focusedResident &&
-          filteredResidents.some((r) => getResidentRecordId(r.oldNo, r.name) === focusedItemId)
+          filteredResidents.some((r) => r.recordId === focusedItemId)
       ),
     [focusedItemId, focusedResident, filteredResidents]
   );
 
   useEffect(() => {
     if (!focusedItemId || !focusedResident || focusRequestNonce < 0) return;
+    if (eraFilter !== 'all' && focusedResident.kind !== eraFilter) {
+      setEraFilter('all');
+    }
     setKeyword((prev) => {
       const q = normalizeQuery(prev);
-      return q && !matchesResidentQuery(focusedResident, q) ? '' : prev;
+      if (!q) return prev;
+      const matches =
+        focusedResident.kind === 'pre-1950s'
+          ? matchesResidentQuery(focusedResident.data, q)
+          : matchesModernResidentQuery(focusedResident.data, q);
+      return matches ? prev : '';
     });
-  }, [focusedItemId, focusedResident, focusRequestNonce]);
+  }, [eraFilter, focusedItemId, focusedResident, focusRequestNonce]);
 
   useRecordFocusHandoff({
     focusedItemId,
@@ -105,36 +155,70 @@ export default function ResidentsTab({
     disabled: isPrinting,
   });
 
+  const eraPills: { id: ResidentEraFilter; label: string; count: number }[] = [
+    { id: 'all', label: 'All', count: residentStats.totalCount },
+    { id: 'pre-1950s', label: 'Pre-1950s', count: residentStats.preCount },
+    { id: 'post-1950s', label: 'Post-1950s', count: residentStats.postCount },
+  ];
+
   return (
     <section className="space-y-4">
       <div className="bg-white rounded-xl border border-[#DFD8CC] p-6 space-y-4">
         <div>
-          <h2 className="text-2xl font-bold mb-1">Verified Pre-1950s Trent Terrace Residents</h2>
+          <h2 className="text-2xl font-bold mb-1">
+            Verified Trent Terrace &amp; Leek Road Residents
+          </h2>
           <p className="prose-measure text-[#57524C]">
-            <strong>{residentStats.count} confirmed anchor households</strong> across low mixed
-            odd-and-even numbers spanning{' '}
+            <strong>{residentStats.preCount} confirmed pre-1950s anchor households</strong> across
+            low mixed odd-and-even Trent Terrace numbers spanning{' '}
             <strong>
               Nos. {residentStats.minNo}–{residentStats.maxNo}
             </strong>{' '}
-            (<strong>{residentStats.numbersList}</strong>). Use these surnames to orient the
-            1911/1921 Census enumerator walk and 1910 IR 58 field book (strictly excluding Ball
-            Lane, Norton Green, ST6 8PE).
+            (<strong>{residentStats.numbersList}</strong>), plus{' '}
+            <strong>{residentStats.postCount} verified post-1950s Leek Road residents</strong> at{' '}
+            <strong>Nos. {residentStats.modernNumbersList}</strong> (London Gazette probate
+            notices). Use the pre-1950s surnames to orient the 1911/1921 Census enumerator walk and
+            1910 IR 58 field book (strictly excluding Ball Lane, Norton Green, ST6 8PE).
           </p>
         </div>
 
-        <div className="print-hidden flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2 border-t border-[#DFD8CC]">
-          <SearchInput
-            id="residents-search"
-            inputRef={searchInputRef}
-            label="Filter residents by surname, house number or trade"
-            value={keyword}
-            onChange={handleKeywordChange}
-            placeholder="Filter residents by surname, number or trade…"
-            clearLabel="Clear resident filter"
-          />
-          <span className="text-xs font-mono-ref text-[#57524C]" aria-live="polite" role="status">
-            Showing {filteredResidents.length} of {RESIDENTS.length} verified households
-          </span>
+        <div className="print-hidden space-y-3 pt-2 border-t border-[#DFD8CC]">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <SearchInput
+              id="residents-search"
+              inputRef={searchInputRef}
+              label="Filter residents by surname, house number or trade"
+              value={keyword}
+              onChange={handleKeywordChange}
+              placeholder="Filter residents by surname, number or trade…"
+              clearLabel="Clear resident filter"
+            />
+            <span className="text-xs font-mono-ref text-[#57524C]" aria-live="polite" role="status">
+              Showing {filteredResidents.length} of {residentStats.totalCount} verified households
+            </span>
+          </div>
+
+          {/* biome-ignore lint/a11y/useSemanticElements: button toggle group uses ARIA group instead of fieldset */}
+          <div className="flex flex-wrap gap-1.5" role="group" aria-label="Filter residents by era">
+            {eraPills.map((pill) => {
+              const active = eraFilter === pill.id;
+              return (
+                <button
+                  key={pill.id}
+                  type="button"
+                  aria-pressed={active}
+                  onClick={() => setEraFilter(pill.id)}
+                  className={`px-3.5 py-2 min-h-[40px] rounded-full text-xs font-medium border cursor-pointer transition-colors ${
+                    active
+                      ? 'bg-[#2B3A4A] text-white border-[#2B3A4A]'
+                      : 'bg-[#EFEAE0] text-[#1E1C1A] border-[#8C8377] hover:bg-[#DFD8CC]'
+                  }`}
+                >
+                  {pill.label} ({pill.count})
+                </button>
+              );
+            })}
+          </div>
         </div>
       </div>
 
@@ -144,10 +228,7 @@ export default function ResidentsTab({
           className="print-hidden flex flex-wrap items-center justify-between gap-2 px-3.5 py-2 rounded-lg bg-[#9E3B2E]/10 border border-[#9E3B2E]/35 text-xs text-[#1E1C1A]"
         >
           <span>
-            Showing search match:{' '}
-            <strong>
-              {focusedResident.oldNo} Trent Terrace — {focusedResident.name}
-            </strong>
+            Showing search match: <strong>{focusedResident.label}</strong>
           </span>
           <div className="flex items-center gap-3 shrink-0">
             {onReturnToSearch && (
@@ -174,21 +255,28 @@ export default function ResidentsTab({
 
       {filteredResidents.length === 0 ? (
         <EmptyFilterState
-          message={`No verified resident records match “${keyword.trim()}”.`}
+          message={
+            keyword.trim()
+              ? `No verified resident records match “${keyword.trim()}”.`
+              : 'No verified resident records match the selected era.'
+          }
           resetLabel="Reset resident filter"
-          onReset={() => handleKeywordChange('')}
+          onReset={() => {
+            setEraFilter('all');
+            handleKeywordChange('');
+          }}
           variant="card"
         />
       ) : (
         <div ref={listRef} className="grid grid-cols-1 md:grid-cols-2 gap-4 items-start">
-          {filteredResidents.map((r) => {
-            const evidenceFiles = RESIDENT_EVIDENCE[r.oldNo] ?? [];
-            const recordId = getResidentRecordId(r.oldNo, r.name);
-            const isFocused = focusedItemId === recordId;
+          {filteredResidents.map((item) => {
+            const isPre = item.kind === 'pre-1950s';
+            const evidenceFiles = isPre ? (RESIDENT_EVIDENCE[item.data.oldNo] ?? []) : [];
+            const isFocused = focusedItemId === item.recordId;
             return (
               <article
-                key={r.oldNo + r.name}
-                data-record-id={recordId}
+                key={item.recordId}
+                data-record-id={item.recordId}
                 tabIndex={-1}
                 className={`scroll-target-record rounded-xl border p-5 space-y-2.5 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2B3A4A] ${
                   isFocused
@@ -197,24 +285,28 @@ export default function ResidentsTab({
                 }`}
               >
                 <div className="flex items-center justify-between gap-2 flex-wrap">
-                  <span className="font-mono-ref text-xs font-bold px-2.5 py-1 rounded bg-[#2B3A4A] text-white">
-                    {r.oldNo} Trent Terrace
+                  <span
+                    className={`font-mono-ref text-xs font-bold px-2.5 py-1 rounded text-white ${
+                      isPre ? 'bg-[#2B3A4A]' : 'bg-[#1F4E5F]'
+                    }`}
+                  >
+                    {item.badge}
                   </span>
-                  {r.highlight && (
+                  {item.data.highlight && (
                     <span className="text-xs font-semibold px-2.5 py-1 rounded bg-[#B08434]/15 text-[#755318]">
-                      {r.highlight}
+                      {item.data.highlight}
                     </span>
                   )}
                 </div>
-                <h3 className="text-lg font-bold">{r.name}</h3>
+                <h3 className="text-lg font-bold">{item.data.name}</h3>
                 <p className="text-copy-meta font-medium text-[#9E3B2E]">
-                  {r.dates} · {r.tradeOrRole}
+                  {item.data.dates} · {item.data.tradeOrRole}
                 </p>
-                <p className="prose-measure text-[#57524C]">{r.biography}</p>
+                <p className="prose-measure text-[#57524C]">{item.data.biography}</p>
                 <div className="pt-2 border-t border-[#DFD8CC] space-y-1.5">
                   <div className="flex items-center gap-1.5 flex-wrap">
                     <span className="text-xs font-mono-ref text-[#57524C]">Sources:</span>
-                    <CitationList sourceIds={r.sourceIds} sources={SOURCES} compact />
+                    <CitationList sourceIds={item.data.sourceIds} sources={SOURCES} compact />
                   </div>
                   {evidenceFiles.length > 0 && (
                     <EvidencePills

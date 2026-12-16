@@ -82,11 +82,11 @@ export function isVerifiedResidentRecord(rec: TranscriptionRecord): boolean {
     rec.transcriptionStatus !== 'verified' ||
     rec.evidenceConfidence !== 'verified' ||
     !rec.resident ||
-    !rec.historicAddress
+    (!rec.historicAddress && !rec.modernAddress)
   ) {
     return false;
   }
-  const combined = `${rec.historicAddress.addressAsRecorded ?? ''} ${rec.historicAddress.postcode ?? ''} ${rec.transcriptionText ?? ''} ${rec.resident.biography ?? ''}`;
+  const combined = `${rec.historicAddress?.addressAsRecorded ?? ''} ${rec.historicAddress?.postcode ?? ''} ${rec.modernAddress?.addressAsRecorded ?? ''} ${rec.modernAddress?.postcode ?? ''} ${rec.transcriptionText ?? ''} ${rec.resident.biography ?? ''}`;
   return !EXCLUDED_HOMONYM_REGEX.test(combined);
 }
 
@@ -138,14 +138,24 @@ export function mapTimelineRows(events: readonly TimelineEvent[]) {
 export function mapResidentRows(dataset: ArchivalDataset) {
   return dataset.transcriptions
     .filter(isVerifiedResidentRecord)
-    .sort((a, b) => (a.historicAddress?.numericOrder ?? 0) - (b.historicAddress?.numericOrder ?? 0))
+    .sort((a, b) => {
+      const aOrder =
+        a.historicAddress?.numericOrder ?? 1000 + (a.modernAddress?.bayIndexFromRiver ?? 0);
+      const bOrder =
+        b.historicAddress?.numericOrder ?? 1000 + (b.modernAddress?.bayIndexFromRiver ?? 0);
+      return aOrder - bOrder;
+    })
     .map((rec) => ({
       id: rec.id,
+      era_group: rec.modernAddress ? 'post_1950s' : 'pre_1950s',
       transcription_status: rec.transcriptionStatus,
       evidence_confidence: rec.evidenceConfidence,
       old_trent_terrace_no: rec.historicAddress?.pre1950sNumber ?? null,
       numeric_order: rec.historicAddress?.numericOrder ?? null,
-      address_as_recorded: rec.historicAddress?.addressAsRecorded ?? null,
+      modern_house_no: rec.modernAddress?.modernHouseNo ?? null,
+      bay_index_from_river: rec.modernAddress?.bayIndexFromRiver ?? null,
+      address_as_recorded:
+        rec.historicAddress?.addressAsRecorded ?? rec.modernAddress?.addressAsRecorded ?? null,
       name: rec.resident?.name ?? null,
       dates: rec.resident?.attestedDateDisplay ?? null,
       earliest_attested: rec.resident?.earliestAttested ?? null,

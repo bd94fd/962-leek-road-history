@@ -29,7 +29,8 @@ import {
 } from './data/overviewData';
 import { OVERVIEW_EVIDENCE_STUBS } from './data/overviewEvidence';
 import { OVERVIEW_SOURCES } from './data/overviewSources';
-import { RESIDENTS } from './data/residentsData';
+import { TERRACE_EPC_ONLY } from './data/pricesData';
+import { MODERN_RESIDENTS, RESIDENTS } from './data/residentsData';
 import { SOURCES, type SourceId } from './data/sources';
 import { TIMELINE } from './data/timelineData';
 import type { GalleryItem, ImageVariant } from './data/types';
@@ -254,7 +255,7 @@ describe('962 Leek Road House History Archive — Bundle 4 & regression tests', 
       },
       {
         tabName: 'Residents',
-        heading: 'Verified Pre-1950s Trent Terrace Residents',
+        heading: 'Verified Trent Terrace & Leek Road Residents',
         content: /George Henry Dutton/i,
       },
       {
@@ -277,7 +278,7 @@ describe('962 Leek Road House History Archive — Bundle 4 & regression tests', 
 
     await user.click(within(houseTablist).getByRole('tab', { name: 'Residents' }));
     expect(RESIDENTS).toHaveLength(6);
-    expect(await screen.findByText(/6 confirmed anchor households/i)).toBeTruthy();
+    expect(await screen.findByText(/6 confirmed pre-1950s anchor households/i)).toBeTruthy();
     expect(screen.getByText(/Nos\. 16–81/i)).toBeTruthy();
     expect(screen.getByText(/No\. 81 Trent Terrace/i)).toBeTruthy();
   });
@@ -317,7 +318,7 @@ describe('962 Leek Road House History Archive — Bundle 4 & regression tests', 
     expect(
       await screen.findByRole('heading', {
         level: 2,
-        name: 'Verified Pre-1950s Trent Terrace Residents',
+        name: 'Verified Trent Terrace & Leek Road Residents',
       })
     ).toBeTruthy();
 
@@ -564,8 +565,8 @@ describe('962 Leek Road House History Archive — Bundle 4 & regression tests', 
 
     // Timeline era filter & keyword search
     const edwardianCount = TIMELINE.filter((ev) => ev.era === 'Edwardian & WWI').length;
-    expect(TIMELINE).toHaveLength(28);
-    expect(edwardianCount).toBe(4);
+    expect(TIMELINE).toHaveLength(44);
+    expect(edwardianCount).toBe(6);
     const edwardianBtn = screen.getByRole('button', {
       name: new RegExp(`Edwardian & WWI \\(${edwardianCount}\\)`, 'i'),
     });
@@ -579,7 +580,7 @@ describe('962 Leek Road House History Archive — Bundle 4 & regression tests', 
     expect(
       screen.getByRole('heading', {
         level: 3,
-        name: /WWI National Poison Gas Cylinder Depot at Bucknall Saw Mills/i,
+        name: /WWI National Poison Gas Cylinder Depot & Matron Ellen Payne M\.B\.E\./i,
       })
     ).toBeTruthy();
 
@@ -592,9 +593,9 @@ describe('962 Leek Road House History Archive — Bundle 4 & regression tests', 
     // Residents keyword search (under Our House)
     await user.click(screen.getByRole('tab', { name: 'Our House' }));
     await user.click(screen.getByRole('tab', { name: 'Residents' }));
-    await screen.findByLabelText(/Filter residents/i);
-    await user.type(screen.getByLabelText(/Filter residents/i), 'Cooper');
-    expect(screen.getByText(/Showing 1 of 6 verified households/i)).toBeTruthy();
+    await screen.findByLabelText(/Filter residents by surname/i);
+    await user.type(screen.getByLabelText(/Filter residents by surname/i), 'Cooper');
+    expect(screen.getByText(/Showing 1 of 9 verified households/i)).toBeTruthy();
     expect(screen.getByText('H. F. Cooper')).toBeTruthy();
 
     // Sold Prices table semantics & numeric sorting (6 columns including £/m²)
@@ -1092,7 +1093,8 @@ describe('962 Leek Road House History Archive — Bundle 4 & regression tests', 
         (r) =>
           r.recordType === 'resident_attestation' &&
           r.transcriptionStatus === 'verified' &&
-          r.evidenceConfidence === 'verified'
+          r.evidenceConfidence === 'verified' &&
+          Boolean(r.historicAddress?.numericOrder)
       )
       .flatMap((r) => {
         const s = String(r.resident?.earliestAttested ?? '').match(/^(\d{4})\b/)?.[1];
@@ -1867,7 +1869,7 @@ describe('962 Leek Road House History Archive — Bundle 4 & regression tests', 
 
     await screen.findByRole('heading', {
       level: 2,
-      name: 'Verified Pre-1950s Trent Terrace Residents',
+      name: 'Verified Trent Terrace & Leek Road Residents',
     });
     const firstArticle = screen.getAllByRole('article')[0];
     expect(firstArticle.parentElement?.className).toContain('items-start');
@@ -1992,5 +1994,64 @@ describe('962 Leek Road House History Archive — Bundle 4 & regression tests', 
     );
     expect(selectNeighborPreloadUrl(avifCandidate, 1280, true)).toMatch(/\.avif$/);
     expect(selectNeighborPreloadUrl(avifCandidate, 1280, false)).toMatch(/\.webp$/);
+  });
+
+  it('covers Phase 2B-1 post-1950s residents, EPC-only wall/validity metadata, and archive search indexing', async () => {
+    const user = userEvent.setup();
+
+    // 1. EPC-only terrace records include epcValidUntil and wallConstruction
+    const no942 = must(
+      TERRACE_EPC_ONLY.find((r) => r.houseNo === '942'),
+      '942 Leek Road'
+    );
+    expect(no942.epcValidUntil).toBe('24 Oct 2032');
+    expect(no942.wallConstruction).toMatch(/Cavity wall/i);
+
+    const no1004 = must(
+      TERRACE_EPC_ONLY.find((r) => r.houseNo === '1004'),
+      '1004 Leek Road'
+    );
+    expect(no1004.epcValidUntil).toBe('8 Apr 2033');
+    expect(no1004.wallConstruction).toMatch(/Solid brick/i);
+
+    // 2. Post-1950s residents derived separately from pre-1950s Trent Terrace anchors
+    expect(RESIDENTS).toHaveLength(6);
+    expect(MODERN_RESIDENTS).toHaveLength(3);
+    expect(MODERN_RESIDENTS.map((r) => r.name)).toEqual([
+      'May Billings',
+      'Mary Jane Lawton',
+      'Arthur Bratt Chell',
+    ]);
+
+    // 3. Residents tab era filter pills filter to Post-1950s (3)
+    window.history.replaceState(null, '', '/#tab=residents');
+    render(<App />);
+    await screen.findByRole('heading', {
+      level: 2,
+      name: 'Verified Trent Terrace & Leek Road Residents',
+    });
+    const eraGroup = screen.getByRole('group', { name: 'Filter residents by era' });
+    expect(within(eraGroup).getByRole('button', { name: 'All (9)' })).toBeTruthy();
+    expect(within(eraGroup).getByRole('button', { name: 'Pre-1950s (6)' })).toBeTruthy();
+    const postBtn = within(eraGroup).getByRole('button', { name: 'Post-1950s (3)' });
+    await user.click(postBtn);
+    expect(screen.getByText('May Billings')).toBeTruthy();
+    expect(screen.getByText('Mary Jane Lawton')).toBeTruthy();
+    expect(screen.getByText('Arthur Bratt Chell')).toBeTruthy();
+
+    // 4. Archive search indexes newly added Phase 2B-1 records across tabs
+    for (const query of [
+      'Ellen Payne',
+      '53 Geo. III',
+      'Railway No. 4',
+      'Fletcher',
+      'Q/RUt/3/31/1-51',
+      'SJ84NE204',
+      '1119707',
+      'May Billings',
+    ]) {
+      const hits = searchArchive(query);
+      expect(hits.length, `Expected searchArchive("${query}") to return hits`).toBeGreaterThan(0);
+    }
   });
 });

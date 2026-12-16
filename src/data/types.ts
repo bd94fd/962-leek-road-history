@@ -104,6 +104,20 @@ export interface ResidentRecord {
   highlight?: string;
 }
 
+export interface ModernResidentRecord {
+  id: string;
+  modernHouseNo: string;
+  bayIndexFromRiver: number;
+  addressAsRecorded: string;
+  parish: string;
+  name: string;
+  dates: string;
+  tradeOrRole: string;
+  biography: string;
+  sourceIds: SourceId[];
+  highlight?: string;
+}
+
 export interface SoldPriceRecord {
   date: string;
   price: string;
@@ -130,6 +144,7 @@ export interface TerraceEpcOnlyRecord {
   epc: string;
   epcStatus: 'active' | 'expired';
   epcValidUntil?: string;
+  wallConstruction?: string;
   epcRef: string;
   notes: string;
   sourceIds: SourceId[];

@@ -1,6 +1,6 @@
 import archivalRecordsJson from './archivalRecords.json';
 import type { SourceId } from './sources';
-import type { ChecklistItem, ResidentRecord } from './types';
+import type { ChecklistItem, ModernResidentRecord, ResidentRecord } from './types';
 
 export type TranscriptionStatus = 'pending' | 'transcribed' | 'verified';
 export type EvidenceConfidence = 'verified' | 'unconfirmed';
@@ -23,6 +23,14 @@ export type NumberingBridge =
 export interface HistoricAddress {
   pre1950sNumber?: string;
   numericOrder?: number;
+  addressAsRecorded: string;
+  parish: 'Bucknall' | 'Hanley' | 'Bucknall / Hanley' | 'Stoke-on-Trent';
+  postcode?: 'ST1 6AT';
+}
+
+export interface ModernAddress {
+  modernHouseNo: string;
+  bayIndexFromRiver: number;
   addressAsRecorded: string;
   parish: 'Bucknall' | 'Hanley' | 'Bucknall / Hanley' | 'Stoke-on-Trent';
   postcode?: 'ST1 6AT';
@@ -57,6 +65,7 @@ export interface TranscriptionRecord {
   sourceIds: SourceId[];
   relatedArchiveId?: string;
   historicAddress?: HistoricAddress;
+  modernAddress?: ModernAddress;
   modernBayLink?: ModernBayLink;
   resident?: ResidentTranscriptionFields;
   transcriptionText?: string;
@@ -245,6 +254,61 @@ export function deriveResidents(dataset: ArchivalDataset = ARCHIVAL_DATASET): Re
       const base: ResidentRecord = {
         oldNo: record.historicAddress.pre1950sNumber,
         numericOrder: record.historicAddress.numericOrder,
+        name: record.resident.name,
+        dates: record.resident.attestedDateDisplay,
+        tradeOrRole: record.resident.tradeOrRole,
+        biography: record.resident.biography,
+        sourceIds: record.sourceIds,
+      };
+      if (record.resident.highlight) {
+        base.highlight = record.resident.highlight;
+      }
+      return base;
+    });
+}
+
+export function deriveModernResidents(
+  dataset: ArchivalDataset = ARCHIVAL_DATASET
+): ModernResidentRecord[] {
+  return dataset.transcriptions
+    .filter(
+      (
+        record
+      ): record is TranscriptionRecord & {
+        modernAddress: ModernAddress;
+        resident: ResidentTranscriptionFields;
+      } => {
+        if (record.recordType !== 'resident_attestation') return false;
+        if (record.transcriptionStatus !== 'verified' || record.evidenceConfidence !== 'verified') {
+          return false;
+        }
+        if (
+          !record.modernAddress?.modernHouseNo ||
+          typeof record.modernAddress.bayIndexFromRiver !== 'number'
+        ) {
+          return false;
+        }
+        if (!record.resident || !record.sourceCitation.trim() || record.sourceIds.length === 0) {
+          return false;
+        }
+        if (
+          isExcludedHomonymText(record.modernAddress.addressAsRecorded) ||
+          isExcludedHomonymText(record.modernAddress.postcode) ||
+          isExcludedHomonymText(record.transcriptionText)
+        ) {
+          return false;
+        }
+        return true;
+      }
+    )
+    .sort((a, b) => a.modernAddress.bayIndexFromRiver - b.modernAddress.bayIndexFromRiver)
+    .map((record): ModernResidentRecord => {
+      const base: ModernResidentRecord = {
+        id: record.id,
+        modernHouseNo: record.modernAddress.modernHouseNo,
+        bayIndexFromRiver: record.modernAddress.bayIndexFromRiver,
+        addressAsRecorded: record.modernAddress.addressAsRecorded,
+        parish: record.modernAddress.parish,
         name: record.resident.name,
         dates: record.resident.attestedDateDisplay,
         tradeOrRole: record.resident.tradeOrRole,

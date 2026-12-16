@@ -45,6 +45,7 @@ import {
 } from '../data/localStories';
 import {
   BASE_LAYERS,
+  BGS_BOREHOLES,
   buildGeographUrl,
   buildMapillaryUrl,
   buildNlsSideBySideUrl,
@@ -62,6 +63,7 @@ import {
   type MapBaseLayer,
   type MapLandmark,
   type MapPinCategory,
+  STATUTORY_HERITAGE_RECORDS,
 } from '../data/mapData';
 import { SOURCES } from '../data/sources';
 import type { GalleryItem } from '../data/types';
@@ -3047,6 +3049,148 @@ export default function HistoricMapTab({
             })}
           </ul>
         )}
+      </section>
+
+      {/* BGS Onshore Boreholes (19) & Statutory Heritage (6) Reference Panel */}
+      <section
+        aria-label="BGS Boreholes and Statutory Heritage Reference"
+        className="bg-white rounded-xl border border-surface-divider p-5 sm:p-6 space-y-5"
+      >
+        <div>
+          <h3 className="text-lg font-bold text-[#1E1C1A]">
+            BGS Boreholes ({BGS_BOREHOLES.length} within 300 m) &amp; Statutory Heritage (
+            {STATUTORY_HERITAGE_RECORDS.length})
+          </h3>
+          <p className="text-copy-secondary text-[#57524C]">
+            Verified official British Geological Survey onshore borehole index entries within 300 m
+            of 962 Leek Road (10 open 1971 PDF scan logs + 9 unrecorded-depth GeoRecords entries)
+            and statutory heritage designations via planning.data.gov.uk &amp; Historic England.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 items-start">
+          {/* Statutory Heritage */}
+          <div className="space-y-3">
+            <h4 className="text-xs font-mono-ref uppercase tracking-wider font-semibold text-[#2B3A4A]">
+              Statutory Heritage Designations ({STATUTORY_HERITAGE_RECORDS.length})
+            </h4>
+            <div className="space-y-2">
+              {STATUTORY_HERITAGE_RECORDS.map((rec) => {
+                const targetLandmark = MAP_LANDMARKS.find((lm) => lm.id === rec.landmarkId);
+                return (
+                  <article
+                    key={rec.id}
+                    className="rounded-lg bg-[#F7F4EE] border border-control-border p-3 space-y-1.5"
+                  >
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <span className="text-xs font-mono-ref font-bold px-2 py-0.5 rounded bg-[#2B3A4A] text-white">
+                        {rec.reference}
+                      </span>
+                      <span className="text-xs text-[#57524C]">{rec.designation}</span>
+                    </div>
+                    <p className="text-sm font-semibold text-[#1E1C1A]">{rec.name}</p>
+                    <p className="text-xs text-[#57524C]">
+                      {rec.distanceNote}
+                      {rec.designatedDate ? ` · Designated ${rec.designatedDate}` : ''} ·{' '}
+                      {rec.authority}
+                    </p>
+                    <div className="print-hidden flex flex-wrap items-center gap-3 pt-1">
+                      <a
+                        href={rec.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 text-xs font-semibold text-[#9E3B2E] hover:underline"
+                      >
+                        <span>Official Record</span>
+                        <ExternalLink className="w-3 h-3" aria-hidden="true" />
+                      </a>
+                      {targetLandmark && (
+                        <button
+                          type="button"
+                          onClick={() =>
+                            handleSelectLandmark(targetLandmark, { scrollAndFocus: true })
+                          }
+                          className="text-xs font-semibold text-[#1F4E5F] hover:underline cursor-pointer"
+                        >
+                          Focus on Map ({targetLandmark.shortTitle})
+                        </button>
+                      )}
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* BGS Onshore Boreholes */}
+          <div className="space-y-3">
+            <h4 className="text-xs font-mono-ref uppercase tracking-wider font-semibold text-[#2B3A4A]">
+              BGS Onshore Boreholes within 300 m ({BGS_BOREHOLES.length})
+            </h4>
+            <div className="space-y-2 max-h-[460px] overflow-y-auto pr-1">
+              {BGS_BOREHOLES.map((bh) => {
+                const targetLandmark = MAP_LANDMARKS.find((lm) => lm.id === bh.landmarkId);
+                return (
+                  <article
+                    key={bh.id}
+                    className="rounded-lg bg-[#F7F4EE] border border-control-border p-3 space-y-1"
+                  >
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <span className="text-xs font-mono-ref font-bold text-[#1E1C1A]">
+                        {bh.id} · {bh.year}
+                      </span>
+                      <span
+                        className={`text-[11px] font-semibold px-2 py-0.5 rounded ${
+                          bh.depthRecorded
+                            ? 'bg-[#2B593F]/12 text-[#2B593F]'
+                            : 'bg-[#B08434]/15 text-[#755318]'
+                        }`}
+                      >
+                        {bh.depthLabel}
+                      </span>
+                    </div>
+                    <p className="text-xs font-semibold text-[#1E1C1A]">{bh.series}</p>
+                    <p className="text-xs text-[#57524C]">{bh.accessNote}</p>
+                    <div className="print-hidden flex flex-wrap items-center gap-3 pt-0.5">
+                      {bh.scanUrl ? (
+                        <a
+                          href={bh.scanUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1 text-xs font-semibold text-[#9E3B2E] hover:underline"
+                        >
+                          <span>Open 1971 BGS PDF Scan</span>
+                          <ExternalLink className="w-3 h-3" aria-hidden="true" />
+                        </a>
+                      ) : (
+                        <a
+                          href="https://shop.bgs.ac.uk/GeoRecords/"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1 text-xs font-semibold text-[#57524C] hover:text-[#1E1C1A] hover:underline"
+                        >
+                          <span>Request via BGS GeoRecords</span>
+                          <ExternalLink className="w-3 h-3" aria-hidden="true" />
+                        </a>
+                      )}
+                      {targetLandmark && (
+                        <button
+                          type="button"
+                          onClick={() =>
+                            handleSelectLandmark(targetLandmark, { scrollAndFocus: true })
+                          }
+                          className="text-xs font-semibold text-[#1F4E5F] hover:underline cursor-pointer"
+                        >
+                          Focus on Map
+                        </button>
+                      )}
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
+          </div>
+        </div>
       </section>
     </div>
   );
