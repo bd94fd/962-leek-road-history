@@ -39,7 +39,7 @@ import {
   type LightboxPan,
   stepLightboxZoom,
 } from '../utils/lightboxViewport';
-import { ResponsivePicture } from './ResponsivePicture';
+import { buildAvifSrcSet, buildWebpSrcSet, ResponsivePicture } from './ResponsivePicture';
 
 interface LightboxModalProps {
   item: GalleryItem | null;
@@ -71,12 +71,65 @@ export function shouldSkipNeighborPreload(): boolean {
   return false;
 }
 
-export function selectNeighborPreloadUrl(item: GalleryItem, viewportWidth: number): string {
-  const variant = item.variant;
-  if (viewportWidth < 768) {
-    return variant?.w800 ?? variant?.full ?? `/images/${item.file}`;
+const AVIF_PROBE_DATA_URI =
+  'data:image/avif;base64,AAAAIGZ0eXBhdmlmAAAAAGF2aWZtaWYxbWlhZk1BMUIAAADybWV0YQAAAAAAAAAoaGRscgAAAAAAAAAAcGljdAAAAAAAAAAAAAAAAGxpYmF2aWYAAAAADnBpdG0AAAAAAAEAAAAeaWxvYwAAAABEAAABAAEAAAABAAABGgAAAB0AAAAoaWluZgAAAAAAAQAAABppbmZlAgAAAAABAABhdjAxQ29sb3IAAAAAamlwcnAAAABLaXBjbwAAABRpc3BlAAAAAAAAAAEAAAABAAAAEHBpeGkAAAAAAwgICAAAAAxhdjFDgQ0MAAAAABNjb2xybmNseAACAAIAAYAAAAAXaXBtYQAAAAAAAAABAAEEAQKDBAAAACVtZGF0EgAKCBgANogQEAwgMg8f8D///8WfJJB8+8k=';
+
+let cachedAvifSupport: boolean | null = null;
+let avifProbePromise: Promise<boolean> | null = null;
+
+export function resetAvifSupportCacheForTests(): void {
+  cachedAvifSupport = null;
+  avifProbePromise = null;
+}
+
+export function detectAvifSupport(): Promise<boolean> {
+  if (cachedAvifSupport !== null) {
+    return Promise.resolve(cachedAvifSupport);
   }
-  return variant?.w1600 ?? variant?.w800 ?? variant?.full ?? `/images/${item.file}`;
+  if (typeof window === 'undefined' || typeof Image === 'undefined') {
+    return Promise.resolve(false);
+  }
+  if (!avifProbePromise) {
+    avifProbePromise = new Promise<boolean>((resolve) => {
+      const probe = new Image();
+      probe.onload = () => {
+        cachedAvifSupport = probe.width > 0 && probe.height > 0;
+        resolve(cachedAvifSupport);
+      };
+      probe.onerror = () => {
+        cachedAvifSupport = false;
+        resolve(false);
+      };
+      probe.src = AVIF_PROBE_DATA_URI;
+    });
+  }
+  return avifProbePromise;
+}
+
+export function selectNeighborPreloadUrl(
+  item: GalleryItem,
+  viewportWidth: number,
+  preferAvif = false
+): string {
+  const variant = item.variant;
+  const webpFallback =
+    viewportWidth < 768
+      ? (variant?.w800 ?? variant?.thumbNative ?? variant?.full ?? `/images/${item.file}`)
+      : (variant?.w1600 ??
+        variant?.w800 ??
+        variant?.thumbNative ??
+        variant?.full ??
+        `/images/${item.file}`);
+
+  if (preferAvif && variant?.avif) {
+    const avif = variant.avif;
+    if (viewportWidth < 768) {
+      return avif.w800 ?? avif.thumbNative ?? avif.full ?? webpFallback;
+    }
+    return avif.w1600 ?? avif.w800 ?? avif.thumbNative ?? avif.full ?? webpFallback;
+  }
+
+  return webpFallback;
 }
 
 export const LightboxModal = memo(function LightboxModal({
@@ -452,11 +505,28 @@ export const LightboxModal = memo(function LightboxModal({
     const runPreload = () => {
       if (cancelled || shouldSkipNeighborPreload()) return;
       const viewportWidth = typeof window !== 'undefined' ? window.innerWidth : 1280;
-      for (const neighbor of neighbors) {
-        const preloader = new Image();
-        preloader.decoding = 'async';
-        preloader.src = selectNeighborPreloadUrl(neighbor, viewportWidth);
-        preloaders.push(preloader);
+      const startPreload = (preferAvif: boolean) => {
+        if (cancelled || shouldSkipNeighborPreload()) return;
+        for (const neighbor of neighbors) {
+          const preloader = new Image();
+          preloader.decoding = 'async';
+          preloader.sizes = LIGHTBOX_SIZES;
+          const srcset = preferAvif
+            ? (buildAvifSrcSet(neighbor.variant, 'display') ??
+              buildWebpSrcSet(neighbor.variant, 'display'))
+            : buildWebpSrcSet(neighbor.variant, 'display');
+          if (srcset) {
+            preloader.srcset = srcset;
+          }
+          preloader.src = selectNeighborPreloadUrl(neighbor, viewportWidth, preferAvif);
+          preloaders.push(preloader);
+        }
+      };
+
+      if (cachedAvifSupport !== null) {
+        startPreload(cachedAvifSupport);
+      } else {
+        void detectAvifSupport().then(startPreload);
       }
     };
 
@@ -483,6 +553,7 @@ export const LightboxModal = memo(function LightboxModal({
         clearTimeout(timeoutHandle);
       }
       for (const preloader of preloaders) {
+        preloader.srcset = '';
         preloader.src = '';
       }
     };
@@ -748,7 +819,11 @@ export const LightboxModal = memo(function LightboxModal({
                   sizes={LIGHTBOX_SIZES}
                   decoding="async"
                   fetchPriority="high"
-                  onLoad={() => {
+                  onLoad={(event) => {
+                    const activeSrc = event.currentTarget.currentSrc || event.currentTarget.src;
+                    if (activeSrc.includes('.avif')) {
+                      cachedAvifSupport = true;
+                    }
                     setFailedFile(null);
                     setLoadedFile(item.file);
                   }}
@@ -810,7 +885,7 @@ export const LightboxModal = memo(function LightboxModal({
                     href={item.licenseUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="underline hover:text-white inline-flex items-center gap-1"
+                    className="min-h-[24px] py-0.5 underline hover:text-white inline-flex items-center gap-1"
                   >
                     {item.license}
                     <ExternalLink className="w-3 h-3" aria-hidden="true" />
@@ -833,7 +908,7 @@ export const LightboxModal = memo(function LightboxModal({
                   href={item.sourceUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-xs font-mono-ref text-[#EFEAE0] underline hover:text-white"
+                  className="min-h-[24px] py-0.5 inline-flex items-center gap-1.5 text-xs font-mono-ref text-[#EFEAE0] underline hover:text-white"
                 >
                   View original record
                   <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />

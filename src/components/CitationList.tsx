@@ -1,16 +1,11 @@
 import { Check, ChevronDown, ChevronUp, Copy, ExternalLink, Info } from 'lucide-react';
-import {
-  createContext,
-  type KeyboardEvent as ReactKeyboardEvent,
-  useContext,
-  useId,
-  useState,
-} from 'react';
+import { type KeyboardEvent as ReactKeyboardEvent, useContext, useId, useState } from 'react';
 import { OVERVIEW_SOURCES } from '../data/overviewSources';
 import type { SourceId, SourceRecord, SourceTier } from '../data/sources';
 import { copyTextToClipboard, formatSourceCitation } from '../utils/citationFormat';
+import { PrintModeContext } from './PrintModeContext';
 
-export const PrintModeContext = createContext(false);
+export { PrintModeContext };
 
 const TIER_META: Record<SourceTier, { label: string; className: string }> = {
   primary: {

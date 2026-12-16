@@ -1,7 +1,6 @@
 import L from 'leaflet';
 import {
   type KeyboardEvent,
-  type PointerEvent as ReactPointerEvent,
   useCallback,
   useContext,
   useEffect,
@@ -12,11 +11,8 @@ import {
 import 'leaflet/dist/leaflet.css';
 import {
   AlertTriangle,
-  ArrowRight,
   BookOpen,
   Check,
-  ChevronLeft,
-  ChevronRight,
   Compass,
   Copy,
   ExternalLink,
@@ -78,14 +74,18 @@ import {
   formatDistanceMetricImperial,
   wgs84ToOsgb36GridRef,
 } from '../utils/osgb';
-import { getWalkingDistanceFromHome } from '../utils/walkingDistance';
+import { getWalkingDistanceFromHome, type WalkingDistanceInfo } from '../utils/walkingDistance';
 import { useWalkPassport } from '../utils/walkPassport';
-import { CitationList, PrintModeContext } from './CitationList';
+import { CitationList } from './CitationList';
 import { EmptyFilterState } from './EmptyFilterState';
 import HistoricMapPrintSummary from './HistoricMapPrintSummary';
+import { MapStatusBanner } from './MapStatusBanner';
 import { PlateTriggerButton } from './PlateTriggerButton';
+import { PrintModeContext } from './PrintModeContext';
 import { ResponsivePicture } from './ResponsivePicture';
 import { SearchInput } from './SearchInput';
+import { SplitCurtainSlider } from './SplitCurtainSlider';
+import { StepperControls } from './StepperControls';
 
 interface HistoricMapTabProps {
   onSelectImage: (item: GalleryItem, items?: GalleryItem[]) => void;
@@ -122,6 +122,26 @@ const PIN_FILTERS: readonly PinFilter[] = [
   'Historic Photo',
   'Geology & Mining',
 ];
+
+const ADVENTURE_STOP_COUNTS: ReadonlyMap<WalkingAdventureId, number> = new Map(
+  WALKING_ADVENTURES.map((adventure) => [adventure.id, getStoriesForAdventure(adventure.id).length])
+);
+
+const PIN_FILTER_COUNTS: Readonly<Record<PinFilter, number>> = {
+  All: MAP_LANDMARKS.length,
+  'Core Landmark': MAP_LANDMARKS.filter((l) => l.category === 'Core Landmark').length,
+  'Terrace & Architecture': MAP_LANDMARKS.filter((l) => l.category === 'Terrace & Architecture')
+    .length,
+  'Historic Photo': MAP_LANDMARKS.filter((l) => l.category === 'Historic Photo').length,
+  'Geology & Mining': MAP_LANDMARKS.filter((l) => l.category === 'Geology & Mining').length,
+};
+
+const LANDMARK_WALK_BY_ID: ReadonlyMap<string, WalkingDistanceInfo> = new Map(
+  MAP_LANDMARKS.map((landmark) => [
+    landmark.id,
+    getWalkingDistanceFromHome(landmark.lat, landmark.lon),
+  ])
+);
 
 function getPinColor(landmark: MapLandmark): string {
   if (landmark.isTarget) return '#9E3B2E';
@@ -230,7 +250,9 @@ export default function HistoricMapTab({
   onMapStateChange,
 }: HistoricMapTabProps) {
   const isPrinting = useContext(PrintModeContext);
-  const { isSpotted, toggleSpotted } = useWalkPassport();
+  const { spottedIds, isSpotted, toggleSpotted } = useWalkPassport();
+  const spottedIdsRef = useRef<ReadonlySet<string>>(spottedIds);
+  spottedIdsRef.current = spottedIds;
 
   const initialValidTour =
     initialMapParams?.tour && GUIDED_TOURS.some((t) => t.id === initialMapParams.tour)
@@ -322,7 +344,7 @@ export default function HistoricMapTab({
   const rovingMarkerIdRef = useRef<string>(MAP_LANDMARKS[0].id);
   const filteredLandmarksRef = useRef<readonly MapLandmark[]>(MAP_LANDMARKS);
   const inspectorTabRefs = useRef<Record<string, HTMLButtonElement | null>>({});
-  const isDraggingCurtainRef = useRef<boolean>(false);
+  const locateMeBtnRef = useRef<HTMLButtonElement | null>(null);
 
   const activeAdventure = useMemo(
     () => (selectedTrailId ? (getAdventureById(selectedTrailId) ?? null) : null),
@@ -426,8 +448,10 @@ export default function HistoricMapTab({
   );
 
   const selectedLandmarkWalk = useMemo(
-    () => getWalkingDistanceFromHome(selectedLandmark.lat, selectedLandmark.lon),
-    [selectedLandmark.lat, selectedLandmark.lon]
+    () =>
+      LANDMARK_WALK_BY_ID.get(selectedLandmark.id) ??
+      getWalkingDistanceFromHome(selectedLandmark.lat, selectedLandmark.lon),
+    [selectedLandmark.id, selectedLandmark.lat, selectedLandmark.lon]
   );
 
   const selectedLandmarkStory = useMemo(
@@ -1290,13 +1314,15 @@ export default function HistoricMapTab({
       const isRovingTarget = landmark.id === effectiveRovingId;
       const trailInfo = selectedTrailId ? trailStoryByLandmarkId.get(landmark.id) : undefined;
       const trailAccentColor = activeAdventure?.accentColor;
-      const spotted = trailInfo ? isSpotted(trailInfo.story.id) : false;
+      const spotted = trailInfo ? spottedIdsRef.current.has(trailInfo.story.id) : false;
       const icon =
         trailInfo && trailAccentColor
           ? createNumberedStopIcon(trailInfo.stopNumber, trailAccentColor, isSelected, spotted)
           : createPinIcon(landmark, isSelected);
 
-      const walk = getWalkingDistanceFromHome(landmark.lat, landmark.lon);
+      const walk =
+        LANDMARK_WALK_BY_ID.get(landmark.id) ??
+        getWalkingDistanceFromHome(landmark.lat, landmark.lon);
       const tooltipLabel = trailInfo
         ? `Stop ${trailInfo.stopNumber}: ${landmark.shortTitle} · ${walk.shortLabel}`
         : `${landmark.shortTitle} (${landmark.era}) · ${walk.shortLabel}`;
@@ -1432,14 +1458,7 @@ export default function HistoricMapTab({
     prevSelectedIdRef.current = markerByIdRef.current.has(activeSelectedId)
       ? activeSelectedId
       : null;
-  }, [
-    filteredLandmarks,
-    isPrinting,
-    selectedTrailId,
-    trailStoryByLandmarkId,
-    activeAdventure,
-    isSpotted,
-  ]);
+  }, [filteredLandmarks, isPrinting, selectedTrailId, trailStoryByLandmarkId, activeAdventure]);
 
   // Update only previously-selected and newly-selected markers in place on selection change
   useEffect(() => {
@@ -1451,18 +1470,22 @@ export default function HistoricMapTab({
     if (prevId) {
       const prevEntry = markerByIdRef.current.get(prevId);
       if (prevEntry) {
+        const prevSpotted = prevEntry.storyId
+          ? spottedIdsRef.current.has(prevEntry.storyId)
+          : false;
         prevEntry.marker.setIcon(
           prevEntry.trailStopNumber && prevEntry.trailAccentColor
             ? createNumberedStopIcon(
                 prevEntry.trailStopNumber,
                 prevEntry.trailAccentColor,
                 false,
-                prevEntry.storyId ? isSpotted(prevEntry.storyId) : false
+                prevSpotted
               )
             : createPinIcon(prevEntry.landmark, false)
         );
         prevEntry.marker.setZIndexOffset(prevEntry.landmark.isTarget ? 300 : 100);
         prevEntry.isSelected = false;
+        prevEntry.spotted = prevSpotted;
         syncMarkerA11y(prevEntry.marker, prevEntry.landmark, {
           isSelected: false,
           isRovingTarget: prevId === rovingMarkerIdRef.current,
@@ -1473,18 +1496,20 @@ export default function HistoricMapTab({
 
     const nextEntry = markerByIdRef.current.get(nextId);
     if (nextEntry) {
+      const nextSpotted = nextEntry.storyId ? spottedIdsRef.current.has(nextEntry.storyId) : false;
       nextEntry.marker.setIcon(
         nextEntry.trailStopNumber && nextEntry.trailAccentColor
           ? createNumberedStopIcon(
               nextEntry.trailStopNumber,
               nextEntry.trailAccentColor,
               true,
-              nextEntry.storyId ? isSpotted(nextEntry.storyId) : false
+              nextSpotted
             )
           : createPinIcon(nextEntry.landmark, true)
       );
       nextEntry.marker.setZIndexOffset(500);
       nextEntry.isSelected = true;
+      nextEntry.spotted = nextSpotted;
       syncMarkerA11y(nextEntry.marker, nextEntry.landmark, {
         isSelected: true,
         isRovingTarget: nextId === rovingMarkerIdRef.current,
@@ -1494,7 +1519,26 @@ export default function HistoricMapTab({
     } else {
       prevSelectedIdRef.current = null;
     }
-  }, [selectedLandmark.id, isPrinting, isSpotted]);
+  }, [selectedLandmark.id, isPrinting]);
+
+  // Targeted Stamp Book update: refresh only trail stop icons whose spotted state actually changed
+  useEffect(() => {
+    if (isPrinting || !selectedTrailId) return;
+    for (const entry of markerByIdRef.current.values()) {
+      if (!entry.storyId || !entry.trailStopNumber || !entry.trailAccentColor) continue;
+      const nowSpotted = spottedIds.has(entry.storyId);
+      if (entry.spotted === nowSpotted) continue;
+      entry.marker.setIcon(
+        createNumberedStopIcon(
+          entry.trailStopNumber,
+          entry.trailAccentColor,
+          entry.isSelected,
+          nowSpotted
+        )
+      );
+      entry.spotted = nowSpotted;
+    }
+  }, [spottedIds, selectedTrailId, isPrinting]);
 
   // Keep roving tabindex synchronized across mounted markers
   useEffect(() => {
@@ -1508,68 +1552,23 @@ export default function HistoricMapTab({
     }
   }, [rovingMarkerId, isPrinting]);
 
-  const updateSplitFromClientX = useCallback((clientX: number) => {
-    const wrapper = mapWrapperRef.current;
-    if (!wrapper) return;
-    const rect = wrapper.getBoundingClientRect();
-    if (rect.width <= 0) return;
-    const raw = ((clientX - rect.left) / rect.width) * 100;
-    setSplitPercent(Math.max(0, Math.min(100, Math.round(raw))));
-  }, []);
-
-  const handleCurtainPointerDown = useCallback(
-    (event: ReactPointerEvent<HTMLDivElement>) => {
-      event.stopPropagation();
-      event.preventDefault();
-      isDraggingCurtainRef.current = true;
-      event.currentTarget.setPointerCapture?.(event.pointerId);
-      updateSplitFromClientX(event.clientX);
-    },
-    [updateSplitFromClientX]
-  );
-
-  const handleCurtainPointerMove = useCallback(
-    (event: ReactPointerEvent<HTMLDivElement>) => {
-      if (!isDraggingCurtainRef.current) return;
-      event.stopPropagation();
-      updateSplitFromClientX(event.clientX);
-    },
-    [updateSplitFromClientX]
-  );
-
-  const handleCurtainPointerUp = useCallback((event: ReactPointerEvent<HTMLDivElement>) => {
-    if (!isDraggingCurtainRef.current) return;
-    event.stopPropagation();
-    isDraggingCurtainRef.current = false;
-    event.currentTarget.releasePointerCapture?.(event.pointerId);
-  }, []);
-
-  const handleCurtainKeyDown = useCallback((event: KeyboardEvent<HTMLDivElement>) => {
-    const step = event.shiftKey ? 10 : 5;
-    if (event.key === 'ArrowLeft') {
-      event.preventDefault();
-      setSplitPercent((prev) => Math.max(0, prev - step));
-    } else if (event.key === 'ArrowRight') {
-      event.preventDefault();
-      setSplitPercent((prev) => Math.min(100, prev + step));
-    } else if (event.key === 'Home') {
-      event.preventDefault();
-      setSplitPercent(0);
-    } else if (event.key === 'End') {
-      event.preventDefault();
-      setSplitPercent(100);
-    }
-  }, []);
-
   const activeTrailStopIndex = useMemo(() => {
     if (!selectedTrailId) return -1;
     return activeTrailStories.findIndex((story) => story.landmarkId === selectedLandmark.id);
   }, [selectedTrailId, activeTrailStories, selectedLandmark.id]);
 
+  const prevTrailStop =
+    activeTrailStopIndex > 0 ? activeTrailStories[activeTrailStopIndex - 1] : null;
+
   const nextTrailStop =
     activeTrailStopIndex >= 0 && activeTrailStopIndex < activeTrailStories.length - 1
       ? activeTrailStories[activeTrailStopIndex + 1]
       : null;
+
+  const handlePreviousTrailStop = useCallback(() => {
+    if (!prevTrailStop) return;
+    handleSelectLandmark(prevTrailStop.landmark);
+  }, [prevTrailStop, handleSelectLandmark]);
 
   const handleAdvanceTrailStop = useCallback(() => {
     if (!nextTrailStop) return;
@@ -1700,7 +1699,7 @@ export default function HistoricMapTab({
 
             {WALKING_ADVENTURES.map((adventure) => {
               const active = selectedTrailId === adventure.id;
-              const stopCount = getStoriesForAdventure(adventure.id).length;
+              const stopCount = ADVENTURE_STOP_COUNTS.get(adventure.id) ?? 0;
               return (
                 <button
                   key={adventure.id}
@@ -2078,25 +2077,11 @@ export default function HistoricMapTab({
           </div>
         )}
         {/* Friendly Geolocation Status Banner */}
-        {locationStatus && (
-          <div
-            role="status"
-            aria-live="polite"
-            className="flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-lg bg-[#EEF4F0] border border-[#3E5C45]/35 text-xs text-[#1F3A26]"
-          >
-            <div className="flex items-center gap-2">
-              <LocateFixed className="w-4 h-4 shrink-0 text-[#1F5E5B]" aria-hidden="true" />
-              <span>{locationStatus}</span>
-            </div>
-            <button
-              type="button"
-              onClick={() => setLocationStatus(null)}
-              className="text-xs font-semibold underline shrink-0 cursor-pointer"
-            >
-              Dismiss
-            </button>
-          </div>
-        )}
+        <MapStatusBanner
+          message={locationStatus}
+          onDismiss={() => setLocationStatus(null)}
+          returnFocusRef={locateMeBtnRef}
+        />
       </section>
 
       {/* Main Map Canvas + Height-Matched Docked Right Rail (Era Tour / Landmark Inspector) */}
@@ -2120,57 +2105,23 @@ export default function HistoricMapTab({
 
             {/* Draggable "1900 vs Today" Split-Screen Time-Travel Curtain Overlay */}
             {comparisonMode === 'split' && (
-              <div
-                data-testid="split-curtain-overlay"
-                data-split-percent={splitPercent}
-                className="absolute inset-0 z-[450] pointer-events-none select-none"
-              >
-                <span className="absolute top-3 left-14 px-3 py-1 rounded-full bg-[#1F1C18]/85 text-[#F8F5EE] text-xs font-semibold shadow-md backdrop-blur-xs border border-white/20">
-                  1900 OS Map
-                </span>
-                <span className="absolute top-3 right-3 px-3 py-1 rounded-full bg-[#F8F5EE]/95 text-[#1F1C18] text-xs font-semibold shadow-md border border-[#D4C9B8]">
-                  Today
-                </span>
-
-                {/* Crisp Vertical Dividing Line + 48px Terracotta Circular Drag Handle */}
-                <div
-                  className="absolute inset-y-0 -translate-x-1/2 flex items-center justify-center"
-                  style={{ left: `${splitPercent}%` }}
-                >
-                  <div
-                    aria-hidden="true"
-                    className="w-0.5 h-full bg-[#F8F5EE] shadow-[0_0_6px_rgba(31,28,24,0.65)]"
-                  />
-                  <div
-                    role="slider"
-                    tabIndex={0}
-                    aria-label="Compare 1900 map and today"
-                    aria-valuemin={0}
-                    aria-valuemax={100}
-                    aria-valuenow={splitPercent}
-                    aria-valuetext={`${splitPercent}% 1900 OS map, ${100 - splitPercent}% today`}
-                    onPointerDown={handleCurtainPointerDown}
-                    onPointerMove={handleCurtainPointerMove}
-                    onPointerUp={handleCurtainPointerUp}
-                    onPointerCancel={handleCurtainPointerUp}
-                    onKeyDown={handleCurtainKeyDown}
-                    className="pointer-events-auto touch-none absolute w-12 h-12 rounded-full bg-[#9B3D26] text-white border-2 border-[#F8F5EE] shadow-lg flex items-center justify-center cursor-ew-resize hover:bg-[#7F301D] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1F1C18]"
-                  >
-                    <ChevronLeft className="w-4 h-4 -mr-0.5" aria-hidden="true" />
-                    <ChevronRight className="w-4 h-4 -ml-0.5" aria-hidden="true" />
-                  </div>
-                </div>
-              </div>
+              <SplitCurtainSlider
+                value={splitPercent}
+                onPreview={applyHistoricSplitClip}
+                onCommit={setSplitPercent}
+                containerRef={mapWrapperRef}
+              />
             )}
 
-            {/* Floating 48px Circular "Locate Me" Compass Button */}
+            {/* Floating 48px Circular "Locate Me" Compass Button (top-left below Leaflet zoom controls) */}
             <button
+              ref={locateMeBtnRef}
               type="button"
               onClick={handleLocateMe}
               disabled={isLocating}
               aria-label="Locate me on the map"
               title="Locate Me"
-              className="absolute bottom-8 right-3 z-[460] w-12 h-12 rounded-full bg-[#F8F5EE] text-[#1F5E5B] border border-[#BFB5A4] hover:bg-white hover:border-[#1F5E5B] shadow-md flex items-center justify-center transition-colors cursor-pointer disabled:opacity-60"
+              className="absolute top-24 left-3 z-[460] w-12 h-12 rounded-full bg-[#F8F5EE] text-[#1F5E5B] border border-[#BFB5A4] hover:bg-white hover:border-[#1F5E5B] shadow-md flex items-center justify-center transition-colors cursor-pointer disabled:opacity-60"
             >
               <LocateFixed
                 className={`w-5 h-5 ${isLocating ? 'animate-spin motion-reduce:animate-none' : ''}`}
@@ -2191,34 +2142,18 @@ export default function HistoricMapTab({
                 </span>
                 <span className="text-[#1E1C1A] font-semibold">{activeTourStop.era}</span>
               </div>
-              <div className="flex items-center gap-1.5 shrink-0">
-                <button
-                  type="button"
-                  onClick={() => {
-                    if (tourStepIndex > 0) applyTourStop(tourStepIndex - 1);
-                  }}
-                  aria-disabled={tourStepIndex === 0}
-                  aria-label="Previous tour stop"
-                  className="inline-flex items-center gap-0.5 px-3 py-2 min-h-[44px] rounded-lg bg-white text-[#1E1C1A] border border-control-border hover:bg-[#EFEAE0] aria-disabled:opacity-45 aria-disabled:cursor-not-allowed text-xs font-semibold cursor-pointer"
-                >
-                  <ChevronLeft className="w-4 h-4" aria-hidden="true" />
-                  <span>Prev</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    if (tourStepIndex < activeTourStops.length - 1) {
-                      applyTourStop(tourStepIndex + 1);
-                    }
-                  }}
-                  aria-disabled={tourStepIndex === activeTourStops.length - 1}
-                  aria-label="Next tour stop"
-                  className="inline-flex items-center gap-0.5 px-3 py-2 min-h-[44px] rounded-lg bg-[#9E3B2E] text-white hover:bg-[#7F2E24] aria-disabled:opacity-45 aria-disabled:cursor-not-allowed text-xs font-semibold cursor-pointer"
-                >
-                  <span>Next</span>
-                  <ChevronRight className="w-4 h-4" aria-hidden="true" />
-                </button>
-              </div>
+              <StepperControls
+                onPrev={() => applyTourStop(tourStepIndex - 1)}
+                onNext={() => applyTourStop(tourStepIndex + 1)}
+                canPrev={tourStepIndex > 0}
+                canNext={tourStepIndex < activeTourStops.length - 1}
+                prevLabel="Prev"
+                nextLabel="Next"
+                prevAriaLabel="Previous tour stop"
+                nextAriaLabel="Next tour stop"
+                size="md"
+                className="flex items-center gap-1.5 shrink-0"
+              />
             </nav>
           )}
 
@@ -2405,61 +2340,45 @@ export default function HistoricMapTab({
                 </div>
 
                 {/* Row 2: Previous, Clickable Numbered Stop Pills 1..6 & Next */}
-                <div className="flex flex-wrap items-center justify-between gap-1.5 pt-0.5">
-                  <button
-                    type="button"
-                    onClick={() => {
-                      if (tourStepIndex > 0) applyTourStop(tourStepIndex - 1);
-                    }}
-                    aria-disabled={tourStepIndex === 0}
-                    className="inline-flex items-center gap-0.5 px-2 py-1 min-h-[28px] rounded-md bg-white text-[#1E1C1A] border border-control-border hover:bg-[#EFEAE0] aria-disabled:opacity-45 aria-disabled:cursor-not-allowed text-[11px] font-semibold cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2B3A4A]"
-                  >
-                    <ChevronLeft className="w-3 h-3" aria-hidden="true" />
-                    <span>Previous</span>
-                  </button>
-
-                  <nav
-                    aria-label="Guided Era Tour stops"
-                    className="flex flex-wrap items-center gap-1"
-                  >
-                    {activeTourStops.map((stop, idx) => {
-                      const isCurrent = idx === tourStepIndex;
-                      return (
-                        <button
-                          key={stop.id}
-                          type="button"
-                          aria-current={isCurrent ? 'step' : undefined}
-                          onClick={() => applyTourStop(idx)}
-                          title={`${stop.stepNumber}. ${stop.era} · ${stop.shortTitle}`}
-                          className={`relative w-7 h-7 rounded-full text-xs font-semibold font-mono-ref border transition-colors cursor-pointer flex items-center justify-center focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2B3A4A] ${
-                            isCurrent
-                              ? 'bg-[#9E3B2E] text-white border-[#9E3B2E]'
-                              : 'bg-[#F7F4EE] text-[#1E1C1A] border-control-border hover:bg-[#EFEAE0]'
-                          }`}
-                        >
-                          <span aria-hidden="true">{stop.stepNumber}</span>
-                          <span className="sr-only">
-                            {stop.stepNumber}. {stop.era} · {stop.shortTitle}
-                          </span>
-                        </button>
-                      );
-                    })}
-                  </nav>
-
-                  <button
-                    type="button"
-                    onClick={() => {
-                      if (tourStepIndex < activeTourStops.length - 1) {
-                        applyTourStop(tourStepIndex + 1);
-                      }
-                    }}
-                    aria-disabled={tourStepIndex === activeTourStops.length - 1}
-                    className="inline-flex items-center gap-0.5 px-2 py-1 min-h-[28px] rounded-md bg-[#9E3B2E] text-white hover:bg-[#7F2E24] aria-disabled:opacity-45 aria-disabled:cursor-not-allowed text-[11px] font-semibold cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2B3A4A]"
-                  >
-                    <span>Next</span>
-                    <ChevronRight className="w-3 h-3" aria-hidden="true" />
-                  </button>
-                </div>
+                <StepperControls
+                  onPrev={() => applyTourStop(tourStepIndex - 1)}
+                  onNext={() => applyTourStop(tourStepIndex + 1)}
+                  canPrev={tourStepIndex > 0}
+                  canNext={tourStepIndex < activeTourStops.length - 1}
+                  prevLabel="Previous"
+                  nextLabel="Next"
+                  size="sm"
+                  className="flex flex-wrap items-center justify-between gap-1.5 pt-0.5"
+                  centerContent={
+                    <nav
+                      aria-label="Guided Era Tour stops"
+                      className="flex flex-wrap items-center gap-1"
+                    >
+                      {activeTourStops.map((stop, idx) => {
+                        const isCurrent = idx === tourStepIndex;
+                        return (
+                          <button
+                            key={stop.id}
+                            type="button"
+                            aria-current={isCurrent ? 'step' : undefined}
+                            onClick={() => applyTourStop(idx)}
+                            title={`${stop.stepNumber}. ${stop.era} · ${stop.shortTitle}`}
+                            className={`relative w-7 h-7 rounded-full text-xs font-semibold font-mono-ref border transition-colors cursor-pointer flex items-center justify-center focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2B3A4A] ${
+                              isCurrent
+                                ? 'bg-[#9E3B2E] text-white border-[#9E3B2E]'
+                                : 'bg-[#F7F4EE] text-[#1E1C1A] border-control-border hover:bg-[#EFEAE0]'
+                            }`}
+                          >
+                            <span aria-hidden="true">{stop.stepNumber}</span>
+                            <span className="sr-only">
+                              {stop.stepNumber}. {stop.era} · {stop.shortTitle}
+                            </span>
+                          </button>
+                        );
+                      })}
+                    </nav>
+                  }
+                />
               </div>
 
               {/* Internally Scrollable Tour Narrative, Plates & Citations */}
@@ -2714,15 +2633,18 @@ export default function HistoricMapTab({
                             <span>Read &amp; Listen</span>
                           </button>
                         )}
-                        {nextTrailStop && (
-                          <button
-                            type="button"
-                            onClick={handleAdvanceTrailStop}
-                            className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 min-h-[48px] rounded-xl bg-[#1F5E5B] text-white hover:bg-[#174846] text-xs font-semibold cursor-pointer shadow-xs"
-                          >
-                            <span>Next Stop</span>
-                            <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
-                          </button>
+                        {activeTrailStopIndex >= 0 && activeTrailStories.length > 1 && (
+                          <StepperControls
+                            onPrev={handlePreviousTrailStop}
+                            onNext={handleAdvanceTrailStop}
+                            canPrev={Boolean(prevTrailStop)}
+                            canNext={Boolean(nextTrailStop)}
+                            prevLabel="Prev Stop"
+                            nextLabel="Next Stop"
+                            size="md"
+                            nextAccentClassName="bg-[#1F5E5B] text-white hover:bg-[#174846] shadow-xs"
+                            className="inline-flex items-center gap-1.5"
+                          />
                         )}
                         {selectedGalleryItem && (
                           <button
@@ -2966,16 +2888,17 @@ export default function HistoricMapTab({
           </span>
           {PIN_FILTERS.map((filter) => {
             const active = pinFilter === filter;
-            const count =
-              filter === 'All'
-                ? MAP_LANDMARKS.length
-                : MAP_LANDMARKS.filter((l) => l.category === filter).length;
+            const count = PIN_FILTER_COUNTS[filter];
             return (
               <button
                 key={filter}
                 type="button"
                 aria-pressed={active}
                 onClick={() => {
+                  if (selectedTrailId) {
+                    setSelectedTrailId(null);
+                    onSelectTrail?.(null);
+                  }
                   setPinFilter(filter);
                   setLiveStatus(
                     `Showing ${count} ${filter === 'All' ? 'map pins' : `${filter} pins`}.`
@@ -3034,7 +2957,9 @@ export default function HistoricMapTab({
           <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
             {filteredLandmarks.map((landmark) => {
               const active = landmark.id === selectedLandmark.id;
-              const walk = getWalkingDistanceFromHome(landmark.lat, landmark.lon);
+              const walk =
+                LANDMARK_WALK_BY_ID.get(landmark.id) ??
+                getWalkingDistanceFromHome(landmark.lat, landmark.lon);
               return (
                 <li key={landmark.id}>
                   <button

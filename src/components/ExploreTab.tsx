@@ -12,20 +12,22 @@ import {
   Sparkles,
   X,
 } from 'lucide-react';
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import exploreMediaJson from '../data/exploreMedia.json';
 import {
-  ENRICHED_LOCAL_STORIES,
-  type EnrichedLocalStory,
-  WALKING_ADVENTURES,
+  LOCAL_STORY_SUMMARIES,
+  type LocalStorySummary,
+  WALKING_ADVENTURES_INDEX,
   type WalkingAdventureId,
-} from '../data/localStories';
+} from '../data/localStoriesIndex';
 import { HERO_GALLERY_ITEM, VIDEOS } from '../data/overviewData';
 import type { ImageVariant } from '../data/types';
 import type { TabId } from '../utils/hashState';
 import type { WalkingProximityBand } from '../utils/walkingDistance';
 import { useWalkPassport } from '../utils/walkPassport';
+import { EmptyFilterState } from './EmptyFilterState';
 import { ResponsivePicture } from './ResponsivePicture';
+import { SearchInput } from './SearchInput';
 
 interface ExploreMediaEntry {
   file: string;
@@ -42,7 +44,11 @@ interface ExploreTabProps {
   onStartGuidedWalk: () => void;
   onJumpToMapLandmark: (landmarkId: string) => void;
   onWalkTrailOnMap?: (trailId: WalkingAdventureId) => void;
-  onOpenStory: (story: EnrichedLocalStory, storyList: readonly EnrichedLocalStory[]) => void;
+  onOpenStory: (storyId: string, storyIds: readonly string[]) => void;
+  initialQuery?: string | null;
+  onQueryChange?: (query: string) => void;
+  focusRequestNonce?: number;
+  initialAdventureId?: WalkingAdventureId | null;
 }
 
 const PROXIMITY_FILTERS: { id: ProximityFilter; label: string }[] = [
@@ -55,14 +61,83 @@ const PROXIMITY_FILTERS: { id: ProximityFilter; label: string }[] = [
 const RING_RADIUS = 30;
 const RING_CIRCUMFERENCE = 2 * Math.PI * RING_RADIUS;
 
+const ADVENTURE_BY_ID = new Map(
+  WALKING_ADVENTURES_INDEX.map((adventure) => [adventure.id, adventure])
+);
+
+const ALL_STORY_IDS: readonly string[] = LOCAL_STORY_SUMMARIES.map((story) => story.id);
+
+function matchesSummaryQuery(story: LocalStorySummary, normalizedQuery: string): boolean {
+  if (!normalizedQuery) return true;
+  const adventure = ADVENTURE_BY_ID.get(story.adventureId);
+  return `${story.title} ${story.era} ${story.hook} ${adventure?.title ?? ''} ${adventure?.subtitle ?? ''} ${adventure?.description ?? ''}`
+    .toLowerCase()
+    .includes(normalizedQuery);
+}
+
+type FullStoryMatcher = (normalizedQuery: string) => ReadonlySet<string>;
+
 export default function ExploreTab({
   onSelectTab,
   onWalkTrailOnMap,
   onOpenStory,
+  initialQuery = null,
+  onQueryChange,
+  focusRequestNonce = 0,
+  initialAdventureId = null,
 }: ExploreTabProps) {
-  const [selectedAdventure, setSelectedAdventure] = useState<WalkingAdventureId | null>(null);
+  const [selectedAdventure, setSelectedAdventure] = useState<WalkingAdventureId | null>(
+    initialAdventureId
+  );
   const [proximityFilter, setProximityFilter] = useState<ProximityFilter>('all');
+  const [query, setQuery] = useState<string>(initialQuery ?? '');
+  const [fullMatcher, setFullMatcher] = useState<FullStoryMatcher | null>(null);
   const [showAllFilms, setShowAllFilms] = useState(false);
+  const storiesSectionRef = useRef<HTMLElement | null>(null);
+
+  // Sync external search query (e.g. "View all in Explore" or URL #q=)
+  useEffect(() => {
+    setQuery(initialQuery ?? '');
+  }, [initialQuery]);
+
+  // Sync external trail selection (e.g. from global search Walking Trails hit)
+  useEffect(() => {
+    if (initialAdventureId !== undefined) {
+      setSelectedAdventure(initialAdventureId);
+    }
+  }, [initialAdventureId]);
+
+  // Scroll stories section into view when navigated from global search with a query
+  useEffect(() => {
+    if (focusRequestNonce > 0 && (initialQuery || initialAdventureId)) {
+      storiesSectionRef.current?.scrollIntoView?.({ block: 'start' });
+    }
+  }, [focusRequestNonce, initialQuery, initialAdventureId]);
+
+  const normalizedQuery = query.trim().toLowerCase();
+
+  // Lazily load full localStories + matchesStoryQuery only when the user searches
+  useEffect(() => {
+    if (!normalizedQuery || fullMatcher) return;
+    let cancelled = false;
+    Promise.all([import('../data/localStories'), import('../utils/archiveSearch')])
+      .then(([{ ENRICHED_LOCAL_STORIES }, { matchesStoryQuery }]) => {
+        if (cancelled) return;
+        const matcher: FullStoryMatcher = (q: string) =>
+          new Set(
+            ENRICHED_LOCAL_STORIES.filter((story) => matchesStoryQuery(story, q)).map(
+              (story) => story.id
+            )
+          );
+        setFullMatcher(() => matcher);
+      })
+      .catch(() => {
+        // Fall back to summary-field matching if chunk fails to load
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [normalizedQuery, fullMatcher]);
 
   const {
     isSpotted,
@@ -74,28 +149,61 @@ export default function ExploreTab({
     resetPassport,
   } = useWalkPassport();
 
-  const featuredStory = ENRICHED_LOCAL_STORIES[0];
+  const featuredStory = LOCAL_STORY_SUMMARIES[0];
   const heroPhoto = EXPLORE_MEDIA[featuredStory.heroImageFile] ?? HERO_GALLERY_ITEM;
 
   const adventureCounts = useMemo(() => {
     const counts = new Map<WalkingAdventureId, number>();
-    for (const story of ENRICHED_LOCAL_STORIES) {
+    for (const story of LOCAL_STORY_SUMMARIES) {
       counts.set(story.adventureId, (counts.get(story.adventureId) ?? 0) + 1);
     }
     return counts;
   }, []);
 
+  const matchedStoryIds = useMemo(() => {
+    if (!normalizedQuery || !fullMatcher) return null;
+    return fullMatcher(normalizedQuery);
+  }, [normalizedQuery, fullMatcher]);
+
   const filteredStories = useMemo(() => {
-    return ENRICHED_LOCAL_STORIES.filter((story) => {
+    return LOCAL_STORY_SUMMARIES.filter((story) => {
       if (selectedAdventure && story.adventureId !== selectedAdventure) return false;
       if (proximityFilter !== 'all' && story.walk.band !== proximityFilter) return false;
+      if (normalizedQuery) {
+        if (matchedStoryIds) {
+          if (!matchedStoryIds.has(story.id)) return false;
+        } else if (!matchesSummaryQuery(story, normalizedQuery)) {
+          return false;
+        }
+      }
       return true;
     });
-  }, [selectedAdventure, proximityFilter]);
+  }, [selectedAdventure, proximityFilter, normalizedQuery, matchedStoryIds]);
+
+  const filteredStoryIds = useMemo(
+    () => filteredStories.map((story) => story.id),
+    [filteredStories]
+  );
 
   const activeAdventureObj = selectedAdventure
-    ? (WALKING_ADVENTURES.find((a) => a.id === selectedAdventure) ?? null)
+    ? (ADVENTURE_BY_ID.get(selectedAdventure) ?? null)
     : null;
+
+  const hasActiveFilter = Boolean(
+    selectedAdventure || proximityFilter !== 'all' || normalizedQuery
+  );
+
+  const handleQueryChange = (next: string) => {
+    setQuery(next);
+    onQueryChange?.(next);
+  };
+
+  const handleResetFilters = () => {
+    setSelectedAdventure(null);
+    setProximityFilter('all');
+    setQuery('');
+    onQueryChange?.('');
+  };
 
   const visibleFilms = showAllFilms ? VIDEOS : VIDEOS.slice(0, 4);
 
@@ -135,7 +243,7 @@ export default function ExploreTab({
             <div className="flex flex-wrap items-center gap-2">
               <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 text-white text-xs font-semibold backdrop-blur-sm border border-white/20">
                 <Footprints className="w-3.5 h-3.5 text-[#F4D39E]" aria-hidden="true" />
-                <span>{ENRICHED_LOCAL_STORIES.length} real stories on foot</span>
+                <span>{LOCAL_STORY_SUMMARIES.length} real stories on foot</span>
               </span>
               <span className="px-3 py-1 rounded-full bg-[#9B3D26] text-white text-xs font-semibold shadow-xs">
                 {featuredStory.walk.shortLabel}
@@ -155,7 +263,7 @@ export default function ExploreTab({
             <div className="flex flex-col sm:flex-row gap-2.5 pt-1">
               <button
                 type="button"
-                onClick={() => onOpenStory(featuredStory, ENRICHED_LOCAL_STORIES)}
+                onClick={() => onOpenStory(featuredStory.id, ALL_STORY_IDS)}
                 className="inline-flex items-center justify-center gap-2 px-5 py-3 min-h-[48px] rounded-2xl bg-[#9B3D26] text-white hover:bg-[#B54638] text-sm font-semibold transition-colors cursor-pointer shadow-sm"
               >
                 <BookOpen className="w-4 h-4 shrink-0" aria-hidden="true" />
@@ -259,7 +367,7 @@ export default function ExploreTab({
                     className={`w-12 h-12 rounded-full flex flex-col items-center justify-center border-2 transition-all cursor-pointer shadow-inner ${
                       trail.completed
                         ? 'text-white border-white/60 shadow-sm stamp-pop'
-                        : 'bg-[#F8F5EE] text-[#57524C] border-dashed border-[#BFB5A4] hover:border-[#8C8377]'
+                        : 'bg-[#F8F5EE] text-[#57524C] border-dashed border-control-border hover:border-[#57524C]'
                     }`}
                     style={trail.completed ? { backgroundColor: trail.accentColor } : undefined}
                   >
@@ -282,7 +390,7 @@ export default function ExploreTab({
               <button
                 type="button"
                 onClick={resetPassport}
-                className="inline-flex items-center gap-1 px-3 py-2 min-h-[40px] rounded-full bg-[#F8F5EE] text-[#57524C] border border-[#D4C9B8] hover:text-[#1F1C18] hover:bg-white text-xs font-semibold transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1 px-3 py-2 min-h-[40px] rounded-full bg-[#F8F5EE] text-[#57524C] border border-control-border hover:text-[#1F1C18] hover:bg-white text-xs font-semibold transition-colors cursor-pointer"
               >
                 <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
                 <span>Reset</span>
@@ -347,7 +455,7 @@ export default function ExploreTab({
         </div>
 
         <div className="flex overflow-x-auto no-scrollbar snap-x snap-mandatory gap-3.5 -mx-3.5 px-3.5 pb-1 md:mx-0 md:px-0 md:grid md:grid-cols-3 md:overflow-visible">
-          {WALKING_ADVENTURES.map((adventure) => {
+          {WALKING_ADVENTURES_INDEX.map((adventure) => {
             const active = selectedAdventure === adventure.id;
             const photo = EXPLORE_MEDIA[adventure.heroImageFile];
             const count = adventureCounts.get(adventure.id) ?? 0;
@@ -370,14 +478,7 @@ export default function ExploreTab({
                     : undefined
                 }
               >
-                <button
-                  type="button"
-                  aria-pressed={active}
-                  onClick={() =>
-                    setSelectedAdventure((prev) => (prev === adventure.id ? null : adventure.id))
-                  }
-                  className="text-left relative min-h-[172px] flex flex-col justify-end p-4 cursor-pointer group flex-1"
-                >
+                <div className="relative min-h-[172px] flex flex-col justify-end p-4 group flex-1 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-[-2px] has-[:focus-visible]:outline-[#F7F4EE]">
                   {photo && (
                     <ResponsivePicture
                       file={photo.file}
@@ -416,10 +517,23 @@ export default function ExploreTab({
                         )}
                       </span>
                     </div>
-                    <h3 className="text-lg font-bold text-white leading-snug">{adventure.title}</h3>
+                    <h3 className="text-lg font-bold text-white leading-snug">
+                      <button
+                        type="button"
+                        aria-pressed={active}
+                        onClick={() =>
+                          setSelectedAdventure((prev) =>
+                            prev === adventure.id ? null : adventure.id
+                          )
+                        }
+                        className="text-left cursor-pointer focus:outline-none after:content-[''] after:absolute after:inset-0"
+                      >
+                        {adventure.title}
+                      </button>
+                    </h3>
                     <p className="text-xs text-white/85 leading-relaxed">{adventure.subtitle}</p>
                   </div>
-                </button>
+                </div>
 
                 <div className="px-3.5 py-2.5 bg-[#F2ECE0] border-t border-[#DDD3C2] flex items-center justify-between gap-2">
                   <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#57524C]">
@@ -457,7 +571,11 @@ export default function ExploreTab({
       </section>
 
       {/* Photo-Forward Local Stories Feed */}
-      <section aria-labelledby="local-stories-heading" className="space-y-4">
+      <section
+        ref={storiesSectionRef}
+        aria-labelledby="local-stories-heading"
+        className="space-y-4"
+      >
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
           <div>
             <h2
@@ -490,7 +608,7 @@ export default function ExploreTab({
                   className={`shrink-0 px-3.5 py-2 min-h-[40px] rounded-full text-xs font-semibold border transition-colors cursor-pointer whitespace-nowrap ${
                     active
                       ? 'bg-[#1F1C18] text-white border-[#1F1C18]'
-                      : 'bg-white text-[#1F1C18] border-[#D6CEC2] hover:bg-[#EFEAE0]'
+                      : 'bg-white text-[#1F1C18] border-control-border hover:bg-[#EFEAE0]'
                   }`}
                 >
                   {filter.label}
@@ -500,22 +618,37 @@ export default function ExploreTab({
           </div>
         </div>
 
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+          <SearchInput
+            id="explore-story-search"
+            value={query}
+            onChange={handleQueryChange}
+            label="Search local stories and trails"
+            placeholder="Search stories, places, or clues (e.g. Bucknall, canal, Abbey)…"
+            clearLabel="Clear local stories search"
+            widthClass="sm:max-w-md"
+            variant="editorial"
+          />
+          <p
+            role="status"
+            aria-live="polite"
+            className={`text-xs font-mono-ref text-[#57524C] ${hasActiveFilter ? '' : 'sr-only'}`}
+          >
+            Showing {filteredStories.length} of {LOCAL_STORY_SUMMARIES.length} stories
+            {normalizedQuery ? ` for “${query.trim()}”` : ''}
+          </p>
+        </div>
+
         {filteredStories.length === 0 ? (
-          <div className="bg-white rounded-2xl border border-[#E5DEC9] p-8 text-center space-y-3">
-            <p className="text-sm text-[#57524C]">
-              No stories match that combination of adventure and walking time.
-            </p>
-            <button
-              type="button"
-              onClick={() => {
-                setSelectedAdventure(null);
-                setProximityFilter('all');
-              }}
-              className="px-4 py-2.5 min-h-[44px] rounded-xl bg-[#9B3D26] text-white text-sm font-semibold cursor-pointer hover:bg-[#7F2E24]"
-            >
-              Show all {ENRICHED_LOCAL_STORIES.length} stories
-            </button>
-          </div>
+          <EmptyFilterState
+            message={
+              normalizedQuery
+                ? `No local stories match “${query.trim()}” with the current filters.`
+                : 'No stories match that combination of adventure and walking time.'
+            }
+            resetLabel={`Show all ${LOCAL_STORY_SUMMARIES.length} stories`}
+            onReset={handleResetFilters}
+          />
         ) : (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
             {filteredStories.map((story) => {
@@ -524,63 +657,64 @@ export default function ExploreTab({
               return (
                 <article
                   key={story.id}
-                  className="bg-white rounded-2xl border border-[#E6DFD3] overflow-hidden shadow-xs hover:shadow-md hover:border-[#C8BEB0] transition-all flex flex-col group"
+                  className="relative bg-white rounded-2xl border border-[#E6DFD3] overflow-hidden shadow-xs hover:shadow-md hover:border-[#C8BEB0] transition-all flex flex-col group has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-[#2B3A4A]"
                 >
-                  <button
-                    type="button"
-                    onClick={() => onOpenStory(story, filteredStories)}
-                    className="text-left flex-1 flex flex-col cursor-pointer focus-visible:outline-[#2B3A4A] focus-visible:outline-offset-[-2px]"
-                  >
-                    {photo && (
-                      <div className="relative w-full aspect-[16/10] bg-[#1F1C18] overflow-hidden">
-                        <ResponsivePicture
-                          file={photo.file}
-                          alt={photo.alt}
-                          variant={photo.variant}
-                          mode="thumbnail"
-                          sizes="(min-width: 1024px) 380px, (min-width: 640px) 48vw, 96vw"
-                          width={photo.variant?.width ?? 640}
-                          height={photo.variant?.height ?? 400}
-                          loading="lazy"
-                          decoding="async"
-                          pictureClassName="block w-full h-full"
-                          className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300 motion-reduce:transform-none"
-                        />
-                        <div
-                          aria-hidden="true"
-                          className="absolute inset-x-0 bottom-0 h-20 bg-linear-to-t from-black/70 to-transparent"
-                        />
-                        {spotted && (
-                          <span className="absolute top-3 right-3 inline-flex items-center px-2.5 py-1 rounded-full bg-[#3E5C45] text-white text-[11px] font-semibold shadow-sm border border-white/25">
-                            <span>Spotted ✓</span>
-                          </span>
-                        )}
-                        <span className="absolute bottom-3 left-3 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-black/70 text-white text-xs font-semibold backdrop-blur-xs">
-                          <Footprints className="w-3.5 h-3.5 text-[#F4D39E]" aria-hidden="true" />
-                          <span>{story.walk.shortLabel}</span>
+                  {photo && (
+                    <div className="relative w-full aspect-[16/10] bg-[#1F1C18] overflow-hidden">
+                      <ResponsivePicture
+                        file={photo.file}
+                        alt={photo.alt}
+                        variant={photo.variant}
+                        mode="thumbnail"
+                        sizes="(min-width: 1024px) 380px, (min-width: 640px) 48vw, 96vw"
+                        width={photo.variant?.width ?? 640}
+                        height={photo.variant?.height ?? 400}
+                        loading="lazy"
+                        decoding="async"
+                        pictureClassName="block w-full h-full"
+                        className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300 motion-reduce:transform-none"
+                      />
+                      <div
+                        aria-hidden="true"
+                        className="absolute inset-x-0 bottom-0 h-20 bg-linear-to-t from-black/70 to-transparent"
+                      />
+                      {spotted && (
+                        <span className="absolute top-3 right-3 inline-flex items-center px-2.5 py-1 rounded-full bg-[#3E5C45] text-white text-[11px] font-semibold shadow-sm border border-white/25">
+                          <span>Spotted ✓</span>
                         </span>
-                        <span className="absolute bottom-3 right-3 px-2.5 py-1 rounded-full bg-white/90 text-[#1F1C18] text-[11px] font-semibold">
-                          {story.era}
-                        </span>
-                      </div>
-                    )}
-
-                    <div className="p-4 sm:p-5 flex-1 flex flex-col gap-2">
-                      <h3 className="text-xl font-bold text-[#1F1C18] leading-snug group-hover:text-[#9B3D26] transition-colors">
-                        {story.title}
-                      </h3>
-                      <p className="text-sm text-[#57524C] leading-relaxed line-clamp-2">
-                        {story.hook}
-                      </p>
-                      <div className="mt-auto pt-3 flex items-center justify-between text-xs font-semibold text-[#9B3D26]">
-                        <span>Read story</span>
-                        <ArrowRight
-                          className="w-4 h-4 group-hover:translate-x-0.5 transition-transform"
-                          aria-hidden="true"
-                        />
-                      </div>
+                      )}
+                      <span className="absolute bottom-3 left-3 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-black/70 text-white text-xs font-semibold backdrop-blur-xs">
+                        <Footprints className="w-3.5 h-3.5 text-[#F4D39E]" aria-hidden="true" />
+                        <span>{story.walk.shortLabel}</span>
+                      </span>
+                      <span className="absolute bottom-3 right-3 px-2.5 py-1 rounded-full bg-white/90 text-[#1F1C18] text-[11px] font-semibold">
+                        {story.era}
+                      </span>
                     </div>
-                  </button>
+                  )}
+
+                  <div className="p-4 sm:p-5 flex-1 flex flex-col gap-2">
+                    <h3 className="text-xl font-bold text-[#1F1C18] leading-snug group-hover:text-[#9B3D26] transition-colors">
+                      <button
+                        type="button"
+                        onClick={() => onOpenStory(story.id, filteredStoryIds)}
+                        className="text-left cursor-pointer focus:outline-none after:content-[''] after:absolute after:inset-0"
+                      >
+                        {story.title}
+                        <span className="sr-only"> — Read story</span>
+                      </button>
+                    </h3>
+                    <p className="text-sm text-[#57524C] leading-relaxed line-clamp-2">
+                      {story.hook}
+                    </p>
+                    <div
+                      aria-hidden="true"
+                      className="mt-auto pt-3 flex items-center justify-between text-xs font-semibold text-[#9B3D26]"
+                    >
+                      <span>Read story</span>
+                      <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
+                    </div>
+                  </div>
                 </article>
               );
             })}
@@ -623,7 +757,7 @@ export default function ExploreTab({
                   href={video.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-sm font-semibold text-[#1F1C18] hover:text-[#9B3D26] inline-flex items-start gap-1.5 leading-snug"
+                  className="min-h-[24px] py-0.5 text-sm font-semibold text-[#1F1C18] hover:text-[#9B3D26] inline-flex items-start gap-1.5 leading-snug"
                 >
                   <span>{video.title}</span>
                   <ExternalLink

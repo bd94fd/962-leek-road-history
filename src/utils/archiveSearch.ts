@@ -1,6 +1,12 @@
 import { CHECKLIST } from '../data/checklistData';
 import { GALLERY_ITEMS } from '../data/galleryData';
-import { ENRICHED_LOCAL_STORIES, type EnrichedLocalStory } from '../data/localStories';
+import {
+  ENRICHED_LOCAL_STORIES,
+  type EnrichedLocalStory,
+  WALKING_ADVENTURES,
+  type WalkingAdventure,
+  type WalkingAdventureId,
+} from '../data/localStories';
 import { GUIDED_TOURS, MAP_LANDMARKS, type MapLandmark } from '../data/mapData';
 import { AUDIT_CORRECTIONS, KEY_FACTS, OVERVIEW_CONTEXT_ITEMS, VIDEOS } from '../data/overviewData';
 import { TERRACE_SALES } from '../data/pricesData';
@@ -37,6 +43,7 @@ export interface ArchiveSearchHit {
   subtitle: string;
   galleryItem?: GalleryItem;
   story?: EnrichedLocalStory;
+  adventureId?: WalkingAdventureId;
   tourId?: string;
   tourStep?: number;
 }
@@ -98,23 +105,49 @@ export function matchesChecklistQuery(item: ChecklistItem, normalizedQuery: stri
     .includes(normalizedQuery);
 }
 
+const ADVENTURE_BY_ID = new Map<WalkingAdventureId, WalkingAdventure>(
+  WALKING_ADVENTURES.map((adventure) => [adventure.id, adventure])
+);
+
+export function matchesStoryQuery(story: EnrichedLocalStory, normalizedQuery: string): boolean {
+  if (!normalizedQuery) return true;
+  const adventure = ADVENTURE_BY_ID.get(story.adventureId);
+  return `${story.title} ${story.era} ${story.hook} ${story.paragraphs.join(' ')} ${story.spotToday} ${story.didYouKnow} ${story.landmark.title} ${adventure?.title ?? ''} ${adventure?.subtitle ?? ''} ${adventure?.description ?? ''}`
+    .toLowerCase()
+    .includes(normalizedQuery);
+}
+
 export const ARCHIVE_SEARCH_PROVIDERS: readonly ArchiveSearchProvider[] = [
   {
     id: 'stories',
     section: 'Stories',
     tab: 'explore',
     search: (q) =>
-      ENRICHED_LOCAL_STORIES.filter((story) =>
-        `${story.title} ${story.era} ${story.hook} ${story.paragraphs.join(' ')} ${story.landmark.title}`
-          .toLowerCase()
-          .includes(q)
-      ).map((story) => ({
+      ENRICHED_LOCAL_STORIES.filter((story) => matchesStoryQuery(story, q)).map((story) => ({
         id: getStoryRecordId(story.id),
         section: 'Stories',
         tab: 'explore',
         title: story.title,
         subtitle: `${story.era} · ${story.landmark.shortTitle}`,
         story,
+      })),
+  },
+  {
+    id: 'walking-trails',
+    section: 'Walking Trails',
+    tab: 'explore',
+    search: (q) =>
+      WALKING_ADVENTURES.filter((adventure) =>
+        `${adventure.title} ${adventure.subtitle} ${adventure.description} ${adventure.durationLabel}`
+          .toLowerCase()
+          .includes(q)
+      ).map((adventure) => ({
+        id: `trail-${adventure.id}`,
+        section: 'Walking Trails',
+        tab: 'explore',
+        title: adventure.title,
+        subtitle: `${adventure.subtitle} · ${adventure.durationLabel}`,
+        adventureId: adventure.id,
       })),
   },
   {

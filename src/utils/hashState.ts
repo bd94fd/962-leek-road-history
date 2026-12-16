@@ -159,6 +159,7 @@ export interface ArchiveUrlState {
   tab: TabId;
   cat: 'All' | GalleryCategory;
   img: string | null;
+  story?: string | null;
   item?: string | null;
   q?: string | null;
   bay?: string | null;
@@ -256,7 +257,7 @@ function parseMapParams(params: URLSearchParams): MapUrlParams | undefined {
 export function parseHashState(hash: string, validFiles?: ReadonlySet<string>): ArchiveUrlState {
   const cleaned = hash.replace(/^#/, '').trim();
   if (!cleaned) {
-    return { tab: 'explore', cat: 'All', img: null, item: null, q: null, bay: null };
+    return { tab: 'explore', cat: 'All', img: null, story: null, item: null, q: null, bay: null };
   }
 
   let rawTab: string | null = null;
@@ -276,6 +277,7 @@ export function parseHashState(hash: string, validFiles?: ReadonlySet<string>): 
 
   const rawCat = params.get('cat') ?? params.get('category');
   const rawImg = params.get('img') ?? params.get('image') ?? params.get('file');
+  const rawStory = params.get('story');
   const rawItem = params.get('item');
   const rawQuery = params.get('q');
   const rawBay = params.get('bay') ?? params.get('house');
@@ -293,11 +295,12 @@ export function parseHashState(hash: string, validFiles?: ReadonlySet<string>): 
   const tab: TabId = normalizedTab;
   const cat: 'All' | GalleryCategory = isValidCategory(rawCat) ? rawCat : 'All';
   const img = rawImg && (!validFiles || validFiles.has(rawImg)) ? rawImg : null;
+  const story = rawStory && rawStory.trim().length > 0 ? rawStory.trim() : null;
   const item = rawItem && rawItem.trim().length > 0 ? rawItem.trim() : null;
   const q = rawQuery && rawQuery.trim().length > 0 ? rawQuery.trim() : null;
   const bay = normalizeTerraceBayParam(rawBay);
 
-  const state: ArchiveUrlState = { tab, cat, img, item, q, bay };
+  const state: ArchiveUrlState = { tab, cat, img, story, item, q, bay };
 
   if (rawEra && (VALID_TIMELINE_ERAS as readonly string[]).includes(rawEra) && rawEra !== 'All') {
     state.era = rawEra as HashTimelineEra;
@@ -333,6 +336,7 @@ export function parseHashState(hash: string, validFiles?: ReadonlySet<string>): 
  */
 export function buildHashState(state: ArchiveUrlState): string {
   const params = new URLSearchParams();
+  const story = state.story?.trim() || null;
   const item = state.item?.trim() || null;
   const q = state.q?.trim() || null;
   const normalizedBay = normalizeTerraceBayParam(state.bay ?? null);
@@ -362,6 +366,7 @@ export function buildHashState(state: ArchiveUrlState): string {
     effectiveTab !== 'explore' ||
     state.cat !== 'All' ||
     state.img ||
+    story ||
     item ||
     q ||
     bay ||
@@ -420,6 +425,9 @@ export function buildHashState(state: ArchiveUrlState): string {
   }
   if (state.img) {
     params.set('img', state.img);
+  }
+  if (story) {
+    params.set('story', story);
   }
   if (item) {
     params.set('item', item);

@@ -975,4 +975,72 @@ describe('HistoricMapTab component', () => {
       })
     ).toBeTruthy();
   });
+
+  it('positions Locate Me at top-24 left-3, restores focus on MapStatusBanner dismiss, clears trail on pin category click, and updates Stamp Book icons without rebuilding markers', async () => {
+    const user = userEvent.setup();
+    const originalGeolocation = navigator.geolocation;
+
+    try {
+      Object.defineProperty(navigator, 'geolocation', {
+        configurable: true,
+        value: undefined,
+      });
+
+      render(<HistoricMapTab onSelectImage={vi.fn()} />);
+
+      // Locate Me positioned top-24 left-3 (below Leaflet zoom controls, away from attribution)
+      const locateBtn = screen.getByRole('button', { name: 'Locate me on the map' });
+      expect(locateBtn.className).toContain('top-24');
+      expect(locateBtn.className).toContain('left-3');
+
+      // Dismissing MapStatusBanner restores focus to Locate Me button
+      await user.click(locateBtn);
+      const dismissBtn = screen.getByRole('button', { name: 'Dismiss' });
+      await user.click(dismissBtn);
+      expect(document.activeElement).toBe(locateBtn);
+
+      // Select a Walking Adventure trail, then toggle Spotted and confirm zero marker rebuilds
+      const trailBtn = screen.getByRole('button', { name: /Trains & Canal Walk \(4\)/i });
+      await user.click(trailBtn);
+      expect(trailBtn.getAttribute('aria-pressed')).toBe('true');
+
+      const markerCountAfterTrail = markerInstances.length;
+      markersClearLayersMock.mockClear();
+
+      const inspector = screen.getByRole('complementary', {
+        name: 'Selected map landmark details',
+      });
+      const stampBtn = within(inspector).getByRole('button', { name: /Mark Spotted/i });
+      await user.click(stampBtn);
+      expect(within(inspector).getByRole('button', { name: /Spotted ✓/i })).toBeTruthy();
+      expect(markersClearLayersMock).not.toHaveBeenCalled();
+      expect(markerInstances.length).toBe(markerCountAfterTrail);
+
+      // Clicking a pin category filter clears the active Walking Adventure trail
+      const pinGroup = screen.getByRole('group', { name: 'Map pin category filters' });
+      const coreBtn = within(pinGroup).getByRole('button', { name: /Core Landmark/i });
+      await user.click(coreBtn);
+      expect(trailBtn.getAttribute('aria-pressed')).toBe('false');
+      expect(coreBtn.getAttribute('aria-pressed')).toBe('true');
+
+      // SplitCurtainSlider supports PageUp/PageDown/Home/End keyboard controls
+      const splitBtn = screen.getByRole('button', { name: 'Split Curtain' });
+      await user.click(splitBtn);
+      const slider = screen.getByRole('slider', { name: /Compare 1900 map and today/i });
+      slider.focus();
+      await user.keyboard('{PageUp}');
+      expect(slider.getAttribute('aria-valuenow')).toBe('60');
+      await user.keyboard('{PageDown}');
+      expect(slider.getAttribute('aria-valuenow')).toBe('50');
+      await user.keyboard('{Home}');
+      expect(slider.getAttribute('aria-valuenow')).toBe('0');
+      await user.keyboard('{End}');
+      expect(slider.getAttribute('aria-valuenow')).toBe('100');
+    } finally {
+      Object.defineProperty(navigator, 'geolocation', {
+        configurable: true,
+        value: originalGeolocation,
+      });
+    }
+  });
 });

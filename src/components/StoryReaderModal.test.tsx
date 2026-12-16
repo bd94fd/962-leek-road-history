@@ -178,4 +178,47 @@ describe('StoryReaderModal — Listen Together, Spot-It Stamp & Trail Navigation
     await user.click(screen.getByRole('button', { name: /Previous Stop/i }));
     expect(onNavigate).toHaveBeenCalledWith(trailStories[0]);
   });
+
+  it('uses aria-disabled on boundary steppers, omits aria-pressed on Play/Pause, exposes polite status, and avoids block elements inside buttons', () => {
+    Object.defineProperty(window, 'speechSynthesis', {
+      configurable: true,
+      value: {
+        speak: vi.fn(),
+        cancel: vi.fn(),
+        pause: vi.fn(),
+        resume: vi.fn(),
+        getVoices: vi.fn(() => []),
+      },
+    });
+
+    const { container } = render(
+      <StoryReaderModal
+        story={trailStories[0]}
+        stories={trailStories}
+        onNavigate={vi.fn()}
+        onClose={vi.fn()}
+        onShowOnMap={vi.fn()}
+        onSelectImage={vi.fn()}
+      />
+    );
+
+    // First story has aria-disabled="true" on Previous Stop (focusable, not native disabled)
+    const prevBtn = screen.getByRole('button', { name: /Previous Stop/i });
+    expect(prevBtn.getAttribute('aria-disabled')).toBe('true');
+    expect(prevBtn.hasAttribute('disabled')).toBe(false);
+
+    // Play/Pause toggle changes its accessible name and omits aria-pressed
+    const playBtn = screen.getByRole('button', { name: 'Play read-aloud' });
+    expect(playBtn.hasAttribute('aria-pressed')).toBe(false);
+
+    // Listen Together card exposes a polite status live region
+    const statusRegions = container.querySelectorAll('[role="status"]');
+    expect(statusRegions.length).toBeGreaterThanOrEqual(1);
+
+    // Zero block-level elements (<div>, <p>, <h3>) inside any <button>
+    const buttons = container.querySelectorAll('button');
+    for (const btn of buttons) {
+      expect(btn.querySelector('div, p, h1, h2, h3, h4, section, article')).toBeNull();
+    }
+  });
 });

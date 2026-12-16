@@ -1,4 +1,4 @@
-import { CORRIDOR_CENTER } from '../data/mapData';
+import { CORRIDOR_CENTER } from '../data/corridorCenter';
 
 export const HOME_COORDS = {
   lat: CORRIDOR_CENTER.lat,
