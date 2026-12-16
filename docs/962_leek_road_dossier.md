@@ -191,7 +191,7 @@ Comparing `962`'s neighbours documents the Edwardian terrace fabric (note that `
   - **`964 Leek Road`** (next door): [OnTheMarket `12615548`](https://www.onthemarket.com/details/12615548/)
 
 ### D. Newly Verified Public-Domain OS Maps & CC BY-SA Corridor Photographs (Wikimedia Commons)
-Added alongside the existing archive images with full structured provenance (<!-- sync:image-count:start -->**158 verified images total**<!-- sync:image-count:end --> across the archive, including 2 Internet Archive primary-source scans, Past Track `38887`, 5 Caldon Canal corridor photographs, and all **40 entries** in `src/data/commonsSources.json`: 38 numbered credits below, plus Bucknall & Northwood Station Geograph `1933424` in Section 4C and St Mary the Virgin Church Geograph `6493201` embedded in Section 13):
+Added alongside the existing archive images with full structured provenance (<!-- sync:image-count:start -->**180 verified images total**<!-- sync:image-count:end --> across the archive, including 2 Internet Archive primary-source scans, Past Track `38887`, 5 Caldon Canal corridor photographs, and all **40 entries** in `src/data/commonsSources.json`: 38 numbered credits below, plus Bucknall & Northwood Station Geograph `1933424` in Section 4C and St Mary the Virgin Church Geograph `6493201` embedded in Section 13):
 
 <!-- sync:section-4d-credits:start -->
 1. **1836 Ordnance Survey Drawing — City of Stoke-on-Trent (OSD 346, pre-railway Bucknall & Hanley corridor)** — Henry Stevens (Ordnance Survey Draughtsman), Open Government Licence v1.0 ([Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Ordnance_Survey_Drawings_-_City_Of_Stoke_On_Trent_(OSD_346).jpg) | [Open Government Licence v1.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/1/)).
@@ -300,6 +300,28 @@ Added alongside the existing archive images with full structured provenance (<!-
 104. **September 1964 Bert Bentley view of old Victoria Colliery trackway embankment over Fenton Road, Bucknall (38883)** — Bert Bentley, Private archive copy (attributed) ([Stoke-on-Trent City Archives / Staffordshire Past Track](https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=38883)).
 105. **1962 Bert Bentley view of colliery spoil tips and tramways near Fenton Road, Bucknall (39144)** — Bert Bentley, Private archive copy (attributed) ([Stoke-on-Trent City Archives / Staffordshire Past Track](https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=39144)).
 106. **October 1964 Bert Bentley view of old Abbey Hulton and Bucknall stone signpost, Bucknall (38853)** — Bert Bentley, Private archive copy (attributed) ([Stoke-on-Trent City Archives / Staffordshire Past Track](https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=38853)).
+107. **Site of Cobridge station on the Potteries Loop Line, August 1983 (Ben Brooksbank, Geograph 3311600)** — Ben Brooksbank, CC BY-SA 2.0 ([Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Cobridge_site_of_station_geograph-3311600-by-Ben-Brooksbank.jpg)).
+108. **Site of Hanley Railway Station on the former Potteries Loop Line, June 2025 (RailwayGuy25)** — RailwayGuy25, Public domain ([Wikimedia Commons](https://commons.wikimedia.org/wiki/File:The_site_of_Hanley_Railway_Station_2025.jpg)).
+109. **Abbey Hulton's Low Bridge on the Leek Road railway corridor near the former Bucknall Saw Mills site, August 2015 (Geograph 4630742)** — Stu JP, CC BY-SA 2.0 ([Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Abbey_Hulton%27s_Low_Bridge_-_geograph.org.uk_-_4630742.jpg)).
+110. **Mill Farm Railway Bridge No. 14A on the former Biddulph Valley railway corridor north of Bucknall, April 2018 (Geograph 5748234)** — Tim Heaton, CC BY-SA 2.0 ([Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Mill_Farm_Railway_Bridge_no._14A_-_geograph.org.uk_-_5748234.jpg)).
+111. **Ivy House Lift Bridge over the Caldon Canal at Hanley, May 1993 (David Stowell, Geograph 604014)** — David Stowell, CC BY-SA 2.0 ([Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Ivy_House_Lift_Bridge_-_geograph.org.uk_-_604014.jpg)).
+112. **Reclaimed former colliery ground at Berry Hill overlooking Bucknall and Stoke-on-Trent, February 2006 (Geograph 120585)** — Phil Eptlett, CC BY-SA 2.0 ([Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Berry_Hill,_Stoke_on_Trent_-_geograph.org.uk_-_120585.jpg)).
+113. **St Mary the Virgin Parish Church in Bucknall village, June 2017 (David Weston, Geograph 5441341)** — David Weston, CC BY-SA 2.0 ([Wikimedia Commons](https://commons.wikimedia.org/wiki/File:St_Mary%27s_Church,_Bucknall_-_geograph.org.uk_-_5441341.jpg)).
+114. **Replica cast-iron milemarker beside the Caldon Canal west of Ivy House Lift Bridge, 2003 (Milestone Society, Geograph 6076505)** — Milestone Society, CC BY-SA 2.0 ([Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Replica_milemarker_by_the_Caldon_Canal,_west_of_Ivy_House_lift_bridge_-_geograph.org.uk_-_6076505.jpg)).
+115. **The New Finney Gardens public house beside the historic Finney Gardens corner in Bucknall, June 2015 (Geograph 4535439)** — JThomas, CC BY-SA 2.0 ([Wikimedia Commons](https://commons.wikimedia.org/wiki/File:The_New_Finney_Gardens_-_geograph.org.uk_-_4535439.jpg)).
+116. **Bucknall Hospital entrance and Victorian brick buildings on Eaves Lane, September 2012 (Geograph 4255253)** — Jonathan Hutchins, CC BY-SA 2.0 ([Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Bucknall_Hospital_-_geograph.org.uk_-_4255253.jpg)).
+117. **Entrance to the Abbey View Rehabilitation Unit at Bucknall Hospital, September 2012 (Geograph 4255303)** — Jonathan Hutchins, CC BY-SA 2.0 ([Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Bucknall_Hospital,_entrance_to_the_Abbey_View_Rehabilitation_Unit_-_geograph.org.uk_-_4255303.jpg)).
+118. **Waiting Hall pavilion at Bucknall Hospital on Eaves Lane, July 2013 (Geograph 3569677)** — David Weston, CC BY-SA 2.0 ([Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Waiting_Hall_of_Bucknall_Hospital_-_geograph.org.uk_-_3569677.jpg)).
+119. **Ruxley Road in Bucknall looking along the modern residential streetscape, June 2017 (Geograph 5442403)** — David Weston, CC BY-SA 2.0 ([Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Ruxley_Road,_Bucknall_-_geograph.org.uk_-_5442403.jpg)).
+120. **Looking west down Ruxley Road toward Bucknall village and the River Trent valley, September 2012 (Geograph 5705046)** — Eirian Evans, CC BY-SA 2.0 ([Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Looking_west_down_Ruxley_Road,_Bucknall_-_geograph.org.uk_-_5705046.jpg)).
+121. **Werrington Road (A52) climbing through Bucknall village, July 2013 (Geograph 3569684)** — David Weston, CC BY-SA 2.0 ([Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Werrington_Road,_Bucknall_-_geograph.org.uk_-_3569684.jpg)).
+122. **Ash Road Terrace fronting Werrington Road in Bucknall, July 2022 (Geograph 7515022)** — Eirian Evans, CC BY-SA 2.0 ([Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Ash_Road_Terrace_on_Werrington_Road_-_geograph.org.uk_-_7515022.jpg)).
+123. **Bucknall Methodist Church on Werrington Road, November 2009 (Geograph 2449033)** — Carl Farnell, CC BY-SA 2.0 ([Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Bucknall_Methodist_Church_-_geograph.org.uk_-_2449033.jpg)).
+124. **Newhouse Court off Newhouse Road in Bucknall and Abbey Hulton, June 2017 (Geograph 5442630)** — David Weston, CC BY-SA 2.0 ([Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Newhouse_Court,_Abbey_Hulton_-_geograph.org.uk_-_5442630.jpg)).
+125. **Greasley Road in Abbey Hulton beside the Bucknall hillside corridor, July 2013 (Geograph 3568375)** — David Weston, CC BY-SA 2.0 ([Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Greasley_Road,_Abbey_Hulton_-_geograph.org.uk_-_3568375.jpg)).
+126. **Eaves Lane in Bucknall and Abbey Hulton near Bucknall Hospital, July 2013 (Geograph 3568354)** — David Weston, CC BY-SA 2.0 ([Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Eaves_Lane,_Abbey_Hulton_-_geograph.org.uk_-_3568354.jpg)).
+127. **Disused mineral railway bridge near Eaton Park and Bucknall, May 2020 (Geograph 6487779)** — Brian Deegan, CC BY-SA 2.0 ([Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Disused_Railway_Line_Bridge_,_Eaton_park_-_geograph.org.uk_-_6487779.jpg)).
+128. **Leek Road (A52) approach through Bucknall toward the city corridor, July 2014 (Geograph 4068614)** — JThomas, CC BY-SA 2.0 ([Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Leek_Road_(A52)_-_geograph.org.uk_-_4068614.jpg)).
 <!-- sync:section-4d-credits:end -->
 
 ````carousel
@@ -514,6 +536,50 @@ Added alongside the existing archive images with full structured provenance (<!-
 ![1962 Bert Bentley view of colliery spoil tips and tramways near Fenton Road, Bucknall (39144)](../public/images/pasttrack_1962_spoil_tips_fenton_road_39144.jpg)
 <!-- slide -->
 ![October 1964 Bert Bentley view of old Abbey Hulton and Bucknall stone signpost, Bucknall (38853)](../public/images/pasttrack_1964_abbey_hulton_bucknall_signpost_38853.jpg)
+<!-- slide -->
+![Site of Cobridge station on the Potteries Loop Line, August 1983 (Ben Brooksbank, Geograph 3311600)](../public/images/commons_1983_cobridge_station_site_3311600.jpg)
+<!-- slide -->
+![Site of Hanley Railway Station on the former Potteries Loop Line, June 2025 (RailwayGuy25)](../public/images/commons_2025_hanley_railway_station_site.jpg)
+<!-- slide -->
+![Abbey Hulton's Low Bridge on the Leek Road railway corridor near the former Bucknall Saw Mills site, August 2015 (Geograph 4630742)](../public/images/commons_2015_abbey_hulton_low_bridge_4630742.jpg)
+<!-- slide -->
+![Mill Farm Railway Bridge No. 14A on the former Biddulph Valley railway corridor north of Bucknall, April 2018 (Geograph 5748234)](../public/images/commons_2018_mill_farm_railway_bridge_14a_5748234.jpg)
+<!-- slide -->
+![Ivy House Lift Bridge over the Caldon Canal at Hanley, May 1993 (David Stowell, Geograph 604014)](../public/images/commons_1993_ivy_house_lift_bridge_604014.jpg)
+<!-- slide -->
+![Reclaimed former colliery ground at Berry Hill overlooking Bucknall and Stoke-on-Trent, February 2006 (Geograph 120585)](../public/images/commons_2006_berry_hill_stoke_120585.jpg)
+<!-- slide -->
+![St Mary the Virgin Parish Church in Bucknall village, June 2017 (David Weston, Geograph 5441341)](../public/images/commons_2017_st_mary_church_bucknall_5441341.jpg)
+<!-- slide -->
+![Replica cast-iron milemarker beside the Caldon Canal west of Ivy House Lift Bridge, 2003 (Milestone Society, Geograph 6076505)](../public/images/commons_2003_caldon_canal_replica_milemarker_6076505.jpg)
+<!-- slide -->
+![The New Finney Gardens public house beside the historic Finney Gardens corner in Bucknall, June 2015 (Geograph 4535439)](../public/images/commons_2015_new_finney_gardens_4535439.jpg)
+<!-- slide -->
+![Bucknall Hospital entrance and Victorian brick buildings on Eaves Lane, September 2012 (Geograph 4255253)](../public/images/commons_2012_bucknall_hospital_4255253.jpg)
+<!-- slide -->
+![Entrance to the Abbey View Rehabilitation Unit at Bucknall Hospital, September 2012 (Geograph 4255303)](../public/images/commons_2012_bucknall_hospital_abbey_view_4255303.jpg)
+<!-- slide -->
+![Waiting Hall pavilion at Bucknall Hospital on Eaves Lane, July 2013 (Geograph 3569677)](../public/images/commons_2013_bucknall_hospital_waiting_hall_3569677.jpg)
+<!-- slide -->
+![Ruxley Road in Bucknall looking along the modern residential streetscape, June 2017 (Geograph 5442403)](../public/images/commons_2017_ruxley_road_bucknall_5442403.jpg)
+<!-- slide -->
+![Looking west down Ruxley Road toward Bucknall village and the River Trent valley, September 2012 (Geograph 5705046)](../public/images/commons_2012_ruxley_road_west_bucknall_5705046.jpg)
+<!-- slide -->
+![Werrington Road (A52) climbing through Bucknall village, July 2013 (Geograph 3569684)](../public/images/commons_2013_werrington_road_bucknall_3569684.jpg)
+<!-- slide -->
+![Ash Road Terrace fronting Werrington Road in Bucknall, July 2022 (Geograph 7515022)](../public/images/commons_2022_ash_road_terrace_werrington_road_7515022.jpg)
+<!-- slide -->
+![Bucknall Methodist Church on Werrington Road, November 2009 (Geograph 2449033)](../public/images/commons_2009_bucknall_methodist_church_2449033.jpg)
+<!-- slide -->
+![Newhouse Court off Newhouse Road in Bucknall and Abbey Hulton, June 2017 (Geograph 5442630)](../public/images/commons_2017_newhouse_court_abbey_hulton_5442630.jpg)
+<!-- slide -->
+![Greasley Road in Abbey Hulton beside the Bucknall hillside corridor, July 2013 (Geograph 3568375)](../public/images/commons_2013_greasley_road_abbey_hulton_3568375.jpg)
+<!-- slide -->
+![Eaves Lane in Bucknall and Abbey Hulton near Bucknall Hospital, July 2013 (Geograph 3568354)](../public/images/commons_2013_eaves_lane_abbey_hulton_3568354.jpg)
+<!-- slide -->
+![Disused mineral railway bridge near Eaton Park and Bucknall, May 2020 (Geograph 6487779)](../public/images/commons_2020_disused_railway_bridge_eaton_park_6487779.jpg)
+<!-- slide -->
+![Leek Road (A52) approach through Bucknall toward the city corridor, July 2014 (Geograph 4068614)](../public/images/commons_2014_leek_road_a52_4068614.jpg)
 ````
 
 ---

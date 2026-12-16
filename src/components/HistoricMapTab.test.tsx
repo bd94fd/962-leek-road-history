@@ -455,7 +455,7 @@ describe('HistoricMapTab component', () => {
     // Lightbox trigger & gallery jump
     await user.click(within(inspector).getByRole('button', { name: /Open in Lightbox/i }));
     expect(onSelectImage).toHaveBeenCalledTimes(1);
-    expect(onSelectImage.mock.calls[0][0].file).toBe('potteries_1898_map_finney_gardens.png');
+    expect(onSelectImage.mock.calls[0][0].file).toBe('pasttrack_1964_bucknall_park_view.png');
 
     await user.click(within(inspector).getByRole('button', { name: /Browse Full Gallery/i }));
     expect(onJumpToGallery).toHaveBeenCalledTimes(1);

@@ -494,8 +494,12 @@ const RAW_MAP_LANDMARKS: readonly RawMapLandmark[] = [
     era: '1917–1981',
     summary:
       'Site along Abbey Road / Leek Road just north-east of Trent Terrace leased in July 1917 (Staffs RO D4452/2/3/1/1) and used by the Ministry of Munitions as a WWI National Poison Gas Cylinder Depot with an on-site Ambulance Station led by Matron Ellen Payne M.B.E. (1920 Gazettes). Served by private rail sidings (1956 Handbook of Stations); subsequent deeds D4452/2/3/1/4–19 record conveyances through 1970 and liquidation in 1980–81.',
-    imageFile: 'potteries_1940_os_abbey_hulton.png',
-    secondaryImageFiles: ['potteries_1900_os_abbey_hulton.jpg'],
+    imageFile: 'commons_2015_abbey_hulton_low_bridge_4630742.jpg',
+    secondaryImageFiles: [
+      'commons_2018_mill_farm_railway_bridge_14a_5748234.jpg',
+      'potteries_1940_os_abbey_hulton.png',
+      'potteries_1900_os_abbey_hulton.jpg',
+    ],
     sourceIds: [
       'tna_d4452_1_1',
       'tna_d4452_1_3',
@@ -534,11 +538,12 @@ const RAW_MAP_LANDMARKS: readonly RawMapLandmark[] = [
     era: '1845–1964',
     summary:
       'Originally "Sandy Finney" and "Big Finney" tithe plots (1845), developed by Theophilus Cartlidge into 16-acre pleasure grounds hosting 1877 brass band contests, athletic grounds, and later Bucknall Park directly east of Trent Terrace.',
-    imageFile: 'potteries_1898_map_finney_gardens.png',
+    imageFile: 'pasttrack_1964_bucknall_park_view.png',
     secondaryImageFiles: [
-      'tithe_1840s_finney_plots.png',
       'pasttrack_1964_finney_gardens_police_ground.png',
-      'pasttrack_1964_bucknall_park_view.png',
+      'commons_2015_new_finney_gardens_4535439.jpg',
+      'potteries_1898_map_finney_gardens.png',
+      'tithe_1840s_finney_plots.png',
     ],
     sourceIds: [
       'thepotteries_hanley_bucknall',
@@ -558,13 +563,16 @@ const RAW_MAP_LANDMARKS: readonly RawMapLandmark[] = [
     era: '1867–1932',
     summary:
       'Major North Staffordshire colliery complex east/north-east of Trent Terrace working the Pennine Middle Coal Measures. Documented from 1867 incorporation (TNA BT 31/1376/3816) through the 1869 House of Commons Return, BT 31/BT 34 corporate & Central Colliery files (1874–1932), Chancery proceedings (PL 31/398/1; PL 31/375/3), The Mining Journal (1885), the 1892 Alcock lease opinion (SD4842/42/72), and 2026 Mining Remediation Authority shaft layers.',
-    imageFile: 'potteries_1880_os_hanley_bucknall_colliery.png',
+    imageFile: 'pasttrack_1964_view_east_abbey_lane_38825.jpg',
     secondaryImageFiles: [
+      'potteries_1880_os_hanley_bucknall_colliery.png',
+      'pasttrack_1964_adderley_green_mineral_railway_38857.jpg',
       'coal_mine_entries_2026.png',
       'coal_shallow_workings_2026.png',
       'bgs_geology_st1_6at.png',
     ],
     sourceIds: [
+      'pasttrack_38825',
       'tna_bt31_1376_3816',
       'hoc_return_1869_colliery',
       'tna_bt31_1963_8315',
@@ -595,6 +603,10 @@ const RAW_MAP_LANDMARKS: readonly RawMapLandmark[] = [
       'commons_2019_caldon_canal_east_northwood_6342032.jpg',
       'commons_2011_caldon_canal_near_northwood_2483474.jpg',
       'potteries_1950s_aerial_goodwin.png',
+      'bfa_1931_epw036108_hanley_park_caldon_canal.jpg',
+      'bfa_1933_epw042669_electricity_works_caldon_canal.jpg',
+      'bfa_1933_epw042671_phoenix_chemical_works.jpg',
+      'commons_1993_ivy_house_lift_bridge_604014.jpg',
     ],
     sourceIds: ['sro_d3191_1_2', 'tna_cou1_231', 'vch_staffs_vol8', 'thepotteries_goodwin'],
   },
@@ -653,7 +665,10 @@ const RAW_MAP_LANDMARKS: readonly RawMapLandmark[] = [
     summary:
       'Southern anchor of Trent Terrace where Leek Road (formerly the 1813/1840 turnpike and 1900 Potteries tramway Railway No. 4 terminus at Bucknall Bridge, strengthened 1948 per Engineering Vol. 166 p. 59) and the Biddulph Valley line cross the River Trent (realigned 1972; monitored by EA Station 4040 within Flood Alert 033WAF309 and Flood Warning Area 033FWF3TRENT03).',
     imageFile: 'commons_2009_disused_railway_bridge_river_trent_1500192.jpg',
-    secondaryImageFiles: ['pasttrack_1964_river_trent_33078.png'],
+    secondaryImageFiles: [
+      'pasttrack_1964_river_trent_33078.png',
+      'pasttrack_1964_bucknall_road_bridge_trent_38829.jpg',
+    ],
     sourceIds: [
       'ea_flood_warning',
       'ea_station_4040',
@@ -700,6 +715,10 @@ const RAW_MAP_LANDMARKS: readonly RawMapLandmark[] = [
       'pasttrack_1964_george_edwards_flint_mill_38984.jpg',
       'pasttrack_1964_bucknall_flint_mill_kilns_38986.jpg',
       'pasttrack_1964_bucknall_flint_mill_courtyard_38987.jpg',
+      'commons_2017_ruxley_road_bucknall_5442403.jpg',
+      'commons_2012_ruxley_road_west_bucknall_5705046.jpg',
+      'pasttrack_1964_guy_street_bucknall_38885.jpg',
+      'commons_1883_1894_os_six_inch_staffs_018_ne.jpg',
     ],
     sourceIds: [
       'tna_c1_1402_86_89',
@@ -758,9 +777,15 @@ const RAW_MAP_LANDMARKS: readonly RawMapLandmark[] = [
     era: '2026 Official Layer',
     summary:
       'No recorded mine entry directly at No. 962, but dense shafts lie east and west, 19 BGS onshore boreholes lie within 300 m (including 10 open 1971 PDF scan logs at Cromer Road), and Trent Terrace sits in a narrow gap between probable shallow coal workings. Toggle BGS Bedrock, Coal Seams & Artificial Ground layers above or inspect the Borehole & Heritage Reference Panel below.',
-    imageFile: 'coal_mine_entries_2026.png',
-    secondaryImageFiles: ['coal_shallow_workings_2026.png', 'bgs_geology_st1_6at.png'],
+    imageFile: 'pasttrack_1964_victoria_colliery_site_bucknall_38888.jpg',
+    secondaryImageFiles: [
+      'commons_2006_berry_hill_stoke_120585.jpg',
+      'coal_mine_entries_2026.png',
+      'coal_shallow_workings_2026.png',
+      'bgs_geology_st1_6at.png',
+    ],
     sourceIds: [
+      'pasttrack_38888',
       'coal_authority_2026',
       'bgs_geology',
       'bgs_boreholes_1971_cromer',
@@ -857,7 +882,16 @@ const RAW_MAP_LANDMARKS: readonly RawMapLandmark[] = [
     summary:
       'Comparison along Werrington Road (A52) near the southern edge of the former Finney Gardens site, pairing Bert Bentley’s 1964 survey with Geograph 4578288 (2015).',
     imageFile: 'pasttrack_1964_werrington_rd_finney_39146.png',
-    secondaryImageFiles: ['commons_2015_werrington_road_a52_4578288.jpg'],
+    secondaryImageFiles: [
+      'commons_2015_werrington_road_a52_4578288.jpg',
+      'pasttrack_1964_werrington_road_townsend_38990.jpg',
+      'pasttrack_1964_deaville_road_townsend_38851.jpg',
+      'pasttrack_1964_ruxley_road_east_bucknall_38932.jpg',
+      'pasttrack_1964_ruxley_road_west_38933.jpg',
+      'commons_2013_werrington_road_bucknall_3569684.jpg',
+      'commons_2022_ash_road_terrace_werrington_road_7515022.jpg',
+      'commons_2009_bucknall_methodist_church_2449033.jpg',
+    ],
     sourceIds: ['thepotteries_hanley_bucknall', 'pasttrack_38889_38886'],
   },
   {
@@ -978,6 +1012,14 @@ const RAW_MAP_LANDMARKS: readonly RawMapLandmark[] = [
     summary:
       'October 1964 Bert Bentley survey photograph of Abbey Lane immediately north-east of Trent Terrace near the former Hanley & Bucknall Colliery ground (Past Track 38824).',
     imageFile: 'pasttrack_1964_abbey_lane_38824.png',
+    secondaryImageFiles: [
+      'pasttrack_1964_pool_house_farm_bucknall_38852.jpg',
+      'pasttrack_1964_great_eaves_farm_bucknall_38855.jpg',
+      'pasttrack_1964_little_eaves_lane_bucknall_38856.jpg',
+      'pasttrack_1964_newhouse_road_court_bucknall_38891.jpg',
+      'pasttrack_1964_newhouse_road_werrington_38892.jpg',
+      'commons_2017_newhouse_court_abbey_hulton_5442630.jpg',
+    ],
     sourceIds: ['pasttrack_38889_38886', 'tna_sd4842_42_72'],
   },
   {
@@ -992,6 +1034,13 @@ const RAW_MAP_LANDMARKS: readonly RawMapLandmark[] = [
     summary:
       'October 1964 Bert Bentley street photograph of Holdcroft Road immediately west of the Leek Road / Trent Terrace corridor (Past Track 38887).',
     imageFile: 'pasttrack_1964_holdcroft_road_38887.jpg',
+    secondaryImageFiles: [
+      'pasttrack_1964_hanley_high_school_causley_brook_38980.jpg',
+      'pasttrack_1964_hanley_high_school_corneville_road_38836.jpg',
+      'pasttrack_1964_hamilton_infants_school_33014.jpg',
+      'pasttrack_1964_brookhouse_green_hanley_38826.jpg',
+      'pasttrack_1963_new_post_office_leek_road_33082.jpg',
+    ],
     sourceIds: ['pasttrack_38889_38886'],
   },
   {
@@ -1020,6 +1069,14 @@ const RAW_MAP_LANDMARKS: readonly RawMapLandmark[] = [
     summary:
       'Modern A5009 Leek Road streetscape continuing north-east through Abbey Hulton past the historic Abbey Road consolidation boundary (Geograph 4074856).',
     imageFile: 'commons_2014_leek_road_a5009_abbey_hulton_4074856.jpg',
+    secondaryImageFiles: [
+      'pasttrack_1964_abbey_hulton_bucknall_signpost_38853.jpg',
+      'pasttrack_1964_whitehouse_road_abbey_hulton_33077.jpg',
+      'pasttrack_1964_sutton_dwellings_trust_abbey_hulton_33079.jpg',
+      'commons_2013_greasley_road_abbey_hulton_3568375.jpg',
+      'commons_2013_eaves_lane_abbey_hulton_3568354.jpg',
+      'commons_1883_1894_os_six_inch_staffs_012_se.jpg',
+    ],
     sourceIds: ['thepotteries_renaming', 'tna_d4452_1_15'],
   },
   {
@@ -1103,6 +1160,10 @@ const RAW_MAP_LANDMARKS: readonly RawMapLandmark[] = [
     summary:
       'Roadside garage on the southern Hanley approach along Leek Road towards Bucknall and Trent Terrace (JThomas, Geograph 4068583, CC BY-SA 2.0).',
     imageFile: 'commons_2014_leek_road_garage_4068583.jpg',
+    secondaryImageFiles: [
+      'commons_2014_leek_road_a52_4068614.jpg',
+      'commons_1883_1894_os_six_inch_staffs_018_nw.jpg',
+    ],
     sourceIds: ['ukla_1840_turnpike', 'vch_staffs_vol8_turnpike', 'vch_staffs_vol8_county_borough'],
   },
   {
@@ -1117,6 +1178,16 @@ const RAW_MAP_LANDMARKS: readonly RawMapLandmark[] = [
     summary:
       'Bucknall parish church (built 1718, rebuilt 1856 by Ward & Son of Hanley) standing beside the historic Bucknall School site endowed by William Shallcross in 1719 and documented in Staffs RO D3272/1/21/2/1-15 and TNA ED 21 school files (Brian Deegan, 25 May 2020, CC BY-SA 2.0).',
     imageFile: 'commons_2020_st_mary_church_bucknall_6493201.jpg',
+    secondaryImageFiles: [
+      'commons_2017_st_mary_church_bucknall_5441341.jpg',
+      'pasttrack_1964_bucknall_parish_church_hall_39145.jpg',
+      'pasttrack_1964_bucknall_secondary_school_malthouse_38890.jpg',
+      'pasttrack_1964_malthouse_road_bucknall_38989.jpg',
+      'pasttrack_1964_townsend_chapel_bucknall_38831.jpg',
+      'pasttrack_1964_ruxley_road_methodist_chapel_38934.jpg',
+      'pasttrack_1964_bucknall_workingmens_club_38929.jpg',
+      'pasttrack_1964_nursing_headquarters_marychurch_38930.jpg',
+    ],
     sourceIds: [
       'sro_d3272_1_21_2',
       'tna_ed21_15920',
@@ -1153,7 +1224,10 @@ const RAW_MAP_LANDMARKS: readonly RawMapLandmark[] = [
     summary:
       'Surviving historic canal milemarker standing along the Caldon Canal towpath at Northwood, roughly 470 m north of 962 Leek Road (Milestone Society, CC BY-SA 2.0).',
     imageFile: 'commons_2019_caldon_canal_old_milemarker_6077232.jpg',
-    secondaryImageFiles: ['commons_2019_caldon_canal_east_northwood_6342032.jpg'],
+    secondaryImageFiles: [
+      'commons_2019_caldon_canal_east_northwood_6342032.jpg',
+      'commons_2003_caldon_canal_replica_milemarker_6076505.jpg',
+    ],
     sourceIds: ['sro_d3191_1_2', 'tna_cou1_231', 'commons_caldon_milemarker_2003'],
   },
   {
@@ -1182,7 +1256,14 @@ const RAW_MAP_LANDMARKS: readonly RawMapLandmark[] = [
     summary:
       'Major North Staffordshire deep-mining complex south of Bucknall & Northwood Station whose towering spoil heap framed the 1963 Bert Bentley railway view (Past Track 38374) and sits within the documented Coal Measures workings.',
     imageFile: 'pasttrack_1963_bucknall_station_south_38374.jpg',
-    secondaryImageFiles: ['coal_mine_entries_2026.png', 'coal_shallow_workings_2026.png'],
+    secondaryImageFiles: [
+      'pasttrack_1964_colliery_trackway_fenton_road_38883.jpg',
+      'pasttrack_1962_spoil_tips_fenton_road_39144.jpg',
+      'pasttrack_1964_adderley_green_mineral_railway_38857.jpg',
+      'commons_2020_disused_railway_bridge_eaton_park_6487779.jpg',
+      'coal_mine_entries_2026.png',
+      'coal_shallow_workings_2026.png',
+    ],
     sourceIds: ['pasttrack_38374', 'coal_authority_2026', 'bgs_geology'],
   },
   {
@@ -1196,8 +1277,10 @@ const RAW_MAP_LANDMARKS: readonly RawMapLandmark[] = [
     era: '1873–1964 (MACE Film Archive)',
     summary:
       'North Staffordshire Railway’s Potteries Loop Line through Hanley and Etruria immediately west of the Biddulph Valley mineral branch, captured in its final months of passenger operation by ATV Midlands on 23 September 1964 (MACE Archive).',
-    imageFile: 'commons_1962_os_one_inch_sheet_110.jpg',
+    imageFile: 'commons_1983_cobridge_station_site_3311600.jpg',
     secondaryImageFiles: [
+      'commons_2025_hanley_railway_station_site.jpg',
+      'commons_1962_os_one_inch_sheet_110.jpg',
       'commons_2019_disused_railway_bridge_canal_6080362.jpg',
       'commons_1947_os_one_inch_sheet_110.jpg',
     ],
@@ -1214,11 +1297,14 @@ const RAW_MAP_LANDMARKS: readonly RawMapLandmark[] = [
     lon: -2.1338,
     era: '1902–1964 (Wellcome & Bert Bentley)',
     summary:
-      'Purpose-built pavilion isolation hospital off Eaves Lane, Bucknall, documented by the 1902 architectural block plan V0047600 (Wellcome Collection, CC BY 4.0) and October 1964 Bert Bentley photographs of the main gates and ward blocks.',
-    imageFile: 'commons_1902_bucknall_hospital_plan_wellcome_v0047600.jpg',
+      'Purpose-built pavilion isolation hospital off Eaves Lane, Bucknall, photographed at its main gates and ward blocks by Bert Bentley in October 1964, with the 1902 Wellcome Collection architectural block plan V0047600 and 2012–2013 demolition views in the companion plates.',
+    imageFile: 'pasttrack_1964_bucknall_hospital_gates_38833.jpg',
     secondaryImageFiles: [
-      'pasttrack_1964_bucknall_hospital_gates_38833.jpg',
       'pasttrack_1964_bucknall_hospital_wards_38832.jpg',
+      'commons_2012_bucknall_hospital_4255253.jpg',
+      'commons_2012_bucknall_hospital_abbey_view_4255303.jpg',
+      'commons_2013_bucknall_hospital_waiting_hall_3569677.jpg',
+      'commons_1902_bucknall_hospital_plan_wellcome_v0047600.jpg',
     ],
     sourceIds: ['commons_wellcome_v0047600', 'pasttrack_38833', 'pasttrack_38832'],
   },
@@ -1326,7 +1412,12 @@ const RAW_MAP_LANDMARKS: readonly RawMapLandmark[] = [
     summary:
       'Elevated towpath view looking across the River Trent valley floor towards Bucknall and Abbey Hulton from the Caldon Canal embankment (Roger D Kidd, CC BY-SA 2.0).',
     imageFile: 'commons_2015_trent_valley_from_caldon_canal_6868726.jpg',
-    secondaryImageFiles: ['commons_2015_trent_valley_caldon_canal_6868760.jpg'],
+    secondaryImageFiles: [
+      'commons_2015_trent_valley_caldon_canal_6868760.jpg',
+      'bfa_1931_epw036110_trent_sanitary_works_east.jpg',
+      'bfa_1937_epw053358_trent_sanitary_works.jpg',
+      'bfa_1937_epw053357_bucknall_new_road.jpg',
+    ],
     sourceIds: ['commons_geograph_6868726', 'commons_geograph_6868760'],
   },
 ];
@@ -1354,6 +1445,8 @@ const CHRONOLOGICAL_ERA_STOPS: readonly GuidedTourStop[] = [
       'Before Trent Terrace existed, the 1771/1792 and 1813 (53 Geo. III c. 135) Turnpike Acts and the 1840 Leek Road Turnpike Act (3 & 4 Vict. c. 116) straightened the Hanley–Bucknall highway across open Trent Valley meadows. The 1845–46 Tithe Apportionment records "Sandy Finney" and "Big Finney" plots along the River Trent—later developed into Finney Gardens and Bucknall Park.',
     layerNote: 'OS One-Inch (85% opacity) over Street Map',
     imageFiles: [
+      'pasttrack_1964_bucknall_park_view.png',
+      'commons_2015_new_finney_gardens_4535439.jpg',
       'tithe_1840s_finney_plots.png',
       'commons_1836_osd_346_stoke.jpg',
       'potteries_1898_map_finney_gardens.png',
@@ -1383,6 +1476,7 @@ const CHRONOLOGICAL_ERA_STOPS: readonly GuidedTourStop[] = [
       'The North Staffordshire Railway’s Biddulph Valley mineral branch opened in 1859–60 directly behind the future terrace site, serving Hanley & Bucknall Colliery (Fellbrook). Primary records from 1869–1892—including TNA BT 31 company files, The Mining Journal (1885), and Stoke-on-Trent City Archives SD4842/42/72 (1892 Alcock lease opinion)—document the coal seams and colliery workings shown in the active BGS overlays.',
     layerNote: 'OS 6-inch (75% opacity) + Coal Seams & Made Ground layers',
     imageFiles: [
+      'pasttrack_1964_adderley_green_mineral_railway_38857.jpg',
       'potteries_1880_os_hanley_bucknall_colliery.png',
       'commons_1883_1894_os_six_inch_staffs_012_sw.jpg',
       'potteries_goodwin_foundry_casting.jpg',
@@ -1442,9 +1536,10 @@ const CHRONOLOGICAL_ERA_STOPS: readonly GuidedTourStop[] = [
       'In July 1917, Bucknall Saw Mills just north-east of the terrace was leased (Staffs RO D4452/2/3/1/1 & /1/3) and operated by the Ministry of Munitions as a WWI National Poison Gas Cylinder Depot (459 escape incidents in HMSO Vol. 11), with an on-site Ambulance Station led by Matron Ellen Payne M.B.E. (1920 Gazettes). Interwar municipal repairs at Trent Terrace were tendered in Dec 1930–Jan 1931, and on 23 August 1942 a German bomb cratered the field behind Heath House Lane.',
     layerNote: 'OS 6-inch (70% opacity) + Trent Terrace Footprint',
     imageFiles: [
+      'pasttrack_1942_bomb_damage_heath_house_lane.png',
+      'commons_2015_abbey_hulton_low_bridge_4630742.jpg',
       'potteries_1940_os_abbey_hulton.png',
       'ia_1930_builder_trent_terrace_repairs.png',
-      'pasttrack_1942_bomb_damage_heath_house_lane.png',
     ],
     sourceIds: [
       'tna_d4452_1_1',
@@ -1477,6 +1572,8 @@ const CHRONOLOGICAL_ERA_STOPS: readonly GuidedTourStop[] = [
       'pasttrack_1964_trent_terrace_front.png',
       'pasttrack_1964_trent_terrace_rear.png',
       'pasttrack_1963_bucknall_station_35675.png',
+      'pasttrack_1963_new_post_office_leek_road_33082.jpg',
+      'pasttrack_1964_abbey_hulton_bucknall_signpost_38853.jpg',
     ],
     sourceIds: [
       'stoke_archives_renumbering',
@@ -1507,10 +1604,10 @@ const CHRONOLOGICAL_ERA_STOPS: readonly GuidedTourStop[] = [
       'Today, the former Biddulph Valley line behind 962 Leek Road forms a wooded greenway beside Bucknall Park, while the 41-bay Edwardian terrace remains intact across ST1 6AT. Official 2026 Mining Remediation Authority plates, BGS Coal Measures layers, and Environment Agency Flood Area 033FWF3TRENT03 document the enduring subsurface and river-valley legacy.',
     layerNote: 'Aerial Satellite (0% historic overlay) + Trent Terrace Footprint',
     imageFiles: [
+      'commons_2024_aerial_bucknall_park_pond.jpg',
+      'commons_2021_ivy_house_lift_bridge_6868887.jpg',
       'coal_mine_entries_2026.png',
       'coal_shallow_workings_2026.png',
-      'commons_2021_ivy_house_lift_bridge_6868887.jpg',
-      'commons_2024_aerial_bucknall_park_pond.jpg',
     ],
     sourceIds: [
       'coal_authority_2026',
@@ -1540,6 +1637,7 @@ const INDUSTRIAL_MINING_RAILWAY_STOPS: readonly GuidedTourStop[] = [
       'Deep-mined seams beneath Fellbrook powered Bucknall’s late-Victorian expansion. Company registrations (TNA BT 31), the 1869 House of Commons Return, and the 1892 Alcock lease opinion anchor this colliery directly beside the Biddulph Valley mineral branch.',
     layerNote: 'OS 6-inch (80% opacity) + BGS Coal Seams & Artificial Ground',
     imageFiles: [
+      'pasttrack_1964_view_east_abbey_lane_38825.jpg',
       'potteries_1880_os_hanley_bucknall_colliery.png',
       'coal_shallow_workings_2026.png',
       'potteries_goodwin_foundry_casting.jpg',
@@ -1614,6 +1712,8 @@ const INDUSTRIAL_MINING_RAILWAY_STOPS: readonly GuidedTourStop[] = [
       'Immediately west across Hanley lay the Potteries Loop Line, linking the six towns with North Staffordshire’s mineral branches. ATV Midlands filmed the Loop Line on 23 September 1964 (MACE Archive) during the same post-Beeching era that Bert Bentley photographed Trent Terrace.',
     layerNote: 'OS One-Inch (80% opacity) over Street Map',
     imageFiles: [
+      'commons_1983_cobridge_station_site_3311600.jpg',
+      'commons_2025_hanley_railway_station_site.jpg',
       'commons_1962_os_one_inch_sheet_110.jpg',
       'commons_1947_os_one_inch_sheet_110.jpg',
       'commons_2019_disused_railway_bridge_canal_6080362.jpg',
@@ -1640,6 +1740,8 @@ const INDUSTRIAL_MINING_RAILWAY_STOPS: readonly GuidedTourStop[] = [
       'commons_2011_cromer_road_bridge_northwood_2483507.jpg',
       'commons_2019_caldon_canal_old_milemarker_6077232.jpg',
       'commons_2019_winding_hole_birches_head_6370349.jpg',
+      'bfa_1933_epw042669_electricity_works_caldon_canal.jpg',
+      'bfa_1931_epw036108_hanley_park_caldon_canal.jpg',
     ],
     sourceIds: ['sro_d3191_1_2', 'tna_cou1_231', 'vch_staffs_vol8'],
   },

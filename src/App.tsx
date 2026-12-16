@@ -1000,6 +1000,23 @@ export default function App() {
     [lightboxState, commitUrlState]
   );
 
+  const handleJumpToCompare = useCallback(
+    (pairId: string) => {
+      setHasNavigatedTab(true);
+      commitUrlState(
+        {
+          tab: 'gallery',
+          compare: pairId,
+          img: null,
+          item: null,
+          q: null,
+        },
+        'push'
+      );
+    },
+    [commitUrlState]
+  );
+
   const handleGallerySortChange = useCallback(
     (sort: HashGallerySort) => {
       commitUrlState(
@@ -1588,6 +1605,7 @@ export default function App() {
                       onSelectTab={handleSelectTab}
                       onStartGuidedWalk={handleStartGuidedWalk}
                       onJumpToMapLandmark={handleJumpToMapLandmark}
+                      onJumpToCompare={handleJumpToCompare}
                       onWalkTrailOnMap={handleWalkTrailOnMap}
                       onOpenStory={openStoryReader}
                       initialQuery={sectionQuery}
@@ -1623,6 +1641,7 @@ export default function App() {
                           <TimelineTab
                             onSelectImage={openLightbox}
                             onJumpToMap={handleJumpToMapLandmark}
+                            onJumpToCompare={handleJumpToCompare}
                             focusedItemId={focusedItemId}
                             focusRequestNonce={focusRequestNonce}
                             initialQuery={sectionQuery}
@@ -1672,6 +1691,7 @@ export default function App() {
                         isActive={activeTab === 'map'}
                         onSelectImage={openLightbox}
                         onJumpToGallery={() => handleSelectTab('gallery')}
+                        onJumpToCompare={handleJumpToCompare}
                         onOpenStory={openStoryReader}
                         focusedItemId={focusedItemId}
                         focusRequestNonce={focusRequestNonce}

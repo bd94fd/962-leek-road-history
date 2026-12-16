@@ -15,6 +15,7 @@ import {
   Camera,
   Check,
   ChevronDown,
+  Columns2,
   Compass,
   Copy,
   ExternalLink,
@@ -33,6 +34,7 @@ import {
   Undo2,
   X,
 } from 'lucide-react';
+import { findComparisonForLandmark } from '../data/comparisonPairs';
 import { resolveEvidenceItems } from '../data/evidenceLinks';
 import { GALLERY_BY_FILE, GALLERY_ITEMS } from '../data/galleryData';
 import {
@@ -103,6 +105,7 @@ import { StepperControls } from './StepperControls';
 interface HistoricMapTabProps {
   onSelectImage: (item: GalleryItem, items?: GalleryItem[]) => void;
   onJumpToGallery?: () => void;
+  onJumpToCompare?: (pairId: string) => void;
   onOpenStory?: (story: EnrichedLocalStory, stories: readonly EnrichedLocalStory[]) => void;
   focusedItemId?: string | null;
   focusRequestNonce?: number;
@@ -292,6 +295,7 @@ function syncMarkerA11y(
 export default function HistoricMapTab({
   onSelectImage,
   onJumpToGallery,
+  onJumpToCompare,
   onOpenStory,
   focusedItemId,
   focusRequestNonce = 0,
@@ -3104,6 +3108,20 @@ export default function HistoricMapTab({
                             <span>Open in Lightbox</span>
                           </button>
                         )}
+                        {(() => {
+                          const comparisonPair = findComparisonForLandmark(selectedLandmark.id);
+                          if (!comparisonPair || !onJumpToCompare) return null;
+                          return (
+                            <button
+                              type="button"
+                              onClick={() => onJumpToCompare(comparisonPair.id)}
+                              className="inline-flex items-center gap-1.5 px-3 py-2 min-h-[40px] rounded-xl bg-[#1F4E5F] text-white hover:bg-[#163B49] text-xs font-semibold cursor-pointer shadow-xs"
+                            >
+                              <Columns2 className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                              <span>Compare Then &amp; Now</span>
+                            </button>
+                          );
+                        })()}
                         {onJumpToGallery && (
                           <button
                             type="button"
