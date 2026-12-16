@@ -405,7 +405,13 @@ describe('scripts/optimize-images.mjs — concurrency, incremental cache, --forc
     const configuredFiles = Object.keys(PORTAL_CHROME_CROPS);
     expect(configuredFiles).toContain('epc_962_leek_road.png');
     expect(configuredFiles).toContain('facade_966_964_962_leek_road.png');
-    expect(configuredFiles.length).toBeGreaterThanOrEqual(10);
+    expect(configuredFiles).toContain('bfa_1931_epw036109_hanley.png');
+    expect(configuredFiles).toContain('potteries_1940_os_abbey_hulton.png');
+    expect(configuredFiles).toContain('ia_1925_ceramic_society_38_trent_terrace.png');
+    expect(configuredFiles).toContain('tna_ir132_6_bucknall.png');
+    expect(configuredFiles).toContain('sabre_1951_os25k_leek_road.png');
+    expect(configuredFiles).toContain('coal_mine_entries_2026.png');
+    expect(configuredFiles.length).toBeGreaterThanOrEqual(26);
 
     // Unknown file and mismatched dimensions return null safely
     expect(resolveExplicitCrop('unknown_file.png', 1280, 712)).toBeNull();

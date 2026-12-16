@@ -24,6 +24,7 @@ import {
 } from '../data/localStories';
 import { SOURCES } from '../data/sources';
 import type { GalleryItem } from '../data/types';
+import { shouldUseArchivalMatte } from '../utils/mediaFraming';
 import { useWalkPassport } from '../utils/walkPassport';
 import { CitationList } from './CitationList';
 import { ResponsivePicture } from './ResponsivePicture';
@@ -429,53 +430,69 @@ export default function StoryReaderModal({
         <div ref={scrollBodyRef} className="flex-1 min-h-0 overflow-y-auto">
           <div className="px-4 sm:px-8 pt-5 pb-7 space-y-6 max-w-2xl mx-auto">
             {/* Refined Arched Archival Photo Hero */}
-            {heroGalleryItem && (
-              <figure className="bg-[#F2ECE0] rounded-3xl border border-[#DDD3C2] p-3 sm:p-4 space-y-2.5 shadow-xs">
-                <div className="relative group rounded-t-[2.25rem] rounded-b-2xl overflow-hidden bg-[#1A1816] has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-[#1F5E5B]">
-                  <ResponsivePicture
-                    file={heroGalleryItem.file}
-                    alt={heroGalleryItem.alt}
-                    variant={heroGalleryItem.variant}
-                    mode="display"
-                    sizes="(min-width: 768px) 672px, 100vw"
-                    width={heroGalleryItem.variant?.width ?? 1200}
-                    height={heroGalleryItem.variant?.height ?? 800}
-                    loading="eager"
-                    decoding="async"
-                    pictureClassName="block w-full aspect-[4/3] sm:aspect-[16/10] max-h-[360px]"
-                    className="w-full h-full object-cover group-hover:scale-[1.01] transition-transform duration-300 motion-reduce:transform-none"
-                  />
-                  <div
-                    aria-hidden="true"
-                    className="absolute inset-x-0 bottom-0 h-20 bg-linear-to-t from-black/75 to-transparent"
-                  />
-                  <div className="absolute bottom-3 left-3 right-3 sm:right-32 flex flex-wrap items-center gap-1.5 pointer-events-none">
-                    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#9B3D26] text-white text-xs font-semibold shadow-sm">
-                      <Footprints className="w-3.5 h-3.5" aria-hidden="true" />
-                      <span>{story.walk.shortLabel}</span>
-                    </span>
-                    <span className="px-2.5 py-1 rounded-full bg-white/92 text-[#1F1C18] text-xs font-semibold shadow-sm">
-                      {story.era}
-                    </span>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() => onSelectImage(heroGalleryItem, storyPhotos)}
-                    aria-label={`Zoom photograph: ${heroGalleryItem.caption}`}
-                    className="absolute inset-0 z-10 flex items-start sm:items-end justify-end p-3 cursor-pointer focus:outline-none"
-                  >
-                    <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-black/75 text-white text-xs font-medium backdrop-blur-xs border border-white/15">
-                      <Expand className="w-3.5 h-3.5" aria-hidden="true" />
-                      <span>Tap to zoom</span>
-                    </span>
-                  </button>
-                </div>
-                <figcaption className="px-1 text-copy-secondary text-[#57524C]">
-                  <strong className="text-[#1F1C18]">{heroGalleryItem.date}</strong> ·{' '}
-                  {heroGalleryItem.caption}
-                </figcaption>
-              </figure>
-            )}
+            {heroGalleryItem &&
+              (() => {
+                const useHeroMatte = shouldUseArchivalMatte(heroGalleryItem.variant, 16 / 10);
+                return (
+                  <figure className="bg-[#F2ECE0] rounded-3xl border border-[#DDD3C2] p-3 sm:p-4 space-y-2.5 shadow-xs">
+                    <div
+                      className={`relative group rounded-t-[2.25rem] rounded-b-2xl overflow-hidden has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-[#1F5E5B] ${
+                        useHeroMatte ? 'bg-[#EFEAE0]/70' : 'bg-[#1A1816]'
+                      }`}
+                    >
+                      <ResponsivePicture
+                        file={heroGalleryItem.file}
+                        alt={heroGalleryItem.alt}
+                        variant={heroGalleryItem.variant}
+                        mode="display"
+                        sizes="(min-width: 768px) 672px, 100vw"
+                        width={heroGalleryItem.variant?.width ?? 1200}
+                        height={heroGalleryItem.variant?.height ?? 800}
+                        loading="eager"
+                        decoding="async"
+                        pictureClassName={
+                          useHeroMatte
+                            ? 'flex items-center justify-center w-full aspect-[4/3] sm:aspect-[16/10] max-h-[360px] p-2'
+                            : 'block w-full aspect-[4/3] sm:aspect-[16/10] max-h-[360px]'
+                        }
+                        className={
+                          useHeroMatte
+                            ? 'max-w-full max-h-full w-auto h-auto object-contain group-hover:scale-[1.01] transition-transform duration-300 motion-reduce:transform-none'
+                            : 'w-full h-full object-cover group-hover:scale-[1.01] transition-transform duration-300 motion-reduce:transform-none'
+                        }
+                      />
+                      <div
+                        aria-hidden="true"
+                        className="absolute inset-x-0 bottom-0 h-20 bg-linear-to-t from-black/75 to-transparent"
+                      />
+                      <div className="absolute bottom-3 left-3 right-3 sm:right-32 flex flex-wrap items-center gap-1.5 pointer-events-none">
+                        <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#9B3D26] text-white text-xs font-semibold shadow-sm">
+                          <Footprints className="w-3.5 h-3.5" aria-hidden="true" />
+                          <span>{story.walk.shortLabel}</span>
+                        </span>
+                        <span className="px-2.5 py-1 rounded-full bg-white/92 text-[#1F1C18] text-xs font-semibold shadow-sm">
+                          {story.era}
+                        </span>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => onSelectImage(heroGalleryItem, storyPhotos)}
+                        aria-label={`Zoom photograph: ${heroGalleryItem.caption}`}
+                        className="absolute inset-0 z-10 flex items-start sm:items-end justify-end p-3 cursor-pointer focus:outline-none"
+                      >
+                        <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-black/75 text-white text-xs font-medium backdrop-blur-xs border border-white/15">
+                          <Expand className="w-3.5 h-3.5" aria-hidden="true" />
+                          <span>Tap to zoom</span>
+                        </span>
+                      </button>
+                    </div>
+                    <figcaption className="px-1 text-copy-secondary text-[#57524C]">
+                      <strong className="text-[#1F1C18]">{heroGalleryItem.date}</strong> ·{' '}
+                      {heroGalleryItem.caption}
+                    </figcaption>
+                  </figure>
+                );
+              })()}
 
             {/* Story Title & Hook */}
             <div className="space-y-2.5">
@@ -640,33 +657,50 @@ export default function StoryReaderModal({
                   More photos from this place ({extraPhotos.length})
                 </h3>
                 <div className="flex gap-3 overflow-x-auto no-scrollbar pb-1">
-                  {extraPhotos.map((photo) => (
-                    <button
-                      key={photo.file}
-                      type="button"
-                      onClick={() => onSelectImage(photo, storyPhotos)}
-                      className="shrink-0 w-44 sm:w-48 text-left rounded-xl overflow-hidden bg-white border border-[#DFD8CC] hover:border-[#9B3D26] transition-colors cursor-pointer group"
-                    >
-                      <span className="block h-28 bg-[#EFEAE0] overflow-hidden">
-                        <ResponsivePicture
-                          file={photo.file}
-                          alt=""
-                          variant={photo.variant}
-                          mode="thumbnail"
-                          sizes="192px"
-                          width={photo.variant?.width ?? 400}
-                          height={photo.variant?.height ?? 300}
-                          loading="lazy"
-                          decoding="async"
-                          pictureClassName="block w-full h-full"
-                          className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-200 motion-reduce:transform-none"
-                        />
-                      </span>
-                      <span className="block p-2.5 text-sm text-[#1F1C18] font-medium leading-relaxed line-clamp-2">
-                        {photo.date} · {photo.caption}
-                      </span>
-                    </button>
-                  ))}
+                  {extraPhotos.map((photo) => {
+                    const useTileMatte = shouldUseArchivalMatte(photo.variant, 4 / 3);
+                    return (
+                      <button
+                        key={photo.file}
+                        type="button"
+                        onClick={() => onSelectImage(photo, storyPhotos)}
+                        className="shrink-0 w-44 sm:w-48 text-left rounded-xl overflow-hidden bg-white border border-[#DFD8CC] hover:border-[#9B3D26] transition-colors cursor-pointer group"
+                      >
+                        <span
+                          className={
+                            useTileMatte
+                              ? 'aspect-[4/3] w-full flex items-center justify-center bg-[#EFEAE0]/70 p-1.5 overflow-hidden'
+                              : 'aspect-[4/3] w-full block bg-[#EFEAE0] overflow-hidden'
+                          }
+                        >
+                          <ResponsivePicture
+                            file={photo.file}
+                            alt=""
+                            variant={photo.variant}
+                            mode="thumbnail"
+                            sizes="192px"
+                            width={photo.variant?.width ?? 400}
+                            height={photo.variant?.height ?? 300}
+                            loading="lazy"
+                            decoding="async"
+                            pictureClassName={
+                              useTileMatte
+                                ? 'flex items-center justify-center w-full h-full'
+                                : 'block w-full h-full'
+                            }
+                            className={
+                              useTileMatte
+                                ? 'max-w-full max-h-full w-auto h-auto object-contain group-hover:scale-[1.02] transition-transform duration-200 motion-reduce:transform-none'
+                                : 'w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-200 motion-reduce:transform-none'
+                            }
+                          />
+                        </span>
+                        <span className="block p-2.5 text-sm text-[#1F1C18] font-medium leading-relaxed line-clamp-2">
+                          {photo.date} · {photo.caption}
+                        </span>
+                      </button>
+                    );
+                  })}
                 </div>
               </section>
             )}

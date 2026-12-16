@@ -26,6 +26,7 @@ import {
 import { HERO_GALLERY_ITEM, VIDEOS } from '../data/overviewData';
 import type { ImageVariant } from '../data/types';
 import type { TabId } from '../utils/hashState';
+import { shouldUseArchivalMatte } from '../utils/mediaFraming';
 import type { WalkingProximityBand } from '../utils/walkingDistance';
 import { useWalkPassport } from '../utils/walkPassport';
 import { EmptyFilterState } from './EmptyFilterState';
@@ -486,22 +487,38 @@ export default function ExploreTab({
                     : undefined
                 }
               >
-                <div className="relative aspect-[4/3] min-h-[220px] flex flex-col justify-end p-4 group flex-1 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-[-2px] has-[:focus-visible]:outline-[#F7F4EE]">
-                  {photo && (
-                    <ResponsivePicture
-                      file={photo.file}
-                      alt=""
-                      variant={photo.variant}
-                      mode="thumbnail"
-                      sizes="(min-width: 768px) 380px, 84vw"
-                      width={photo.variant?.width ?? 640}
-                      height={photo.variant?.height ?? 420}
-                      loading="lazy"
-                      decoding="async"
-                      pictureClassName="absolute inset-0 block w-full h-full"
-                      className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300 motion-reduce:transform-none"
-                    />
-                  )}
+                <div
+                  className={`relative aspect-[4/3] min-h-[220px] flex flex-col justify-end p-4 group flex-1 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-[-2px] has-[:focus-visible]:outline-[#F7F4EE] ${
+                    shouldUseArchivalMatte(photo?.variant, 4 / 3) ? 'bg-[#EFEAE0]/70' : ''
+                  }`}
+                >
+                  {photo &&
+                    (() => {
+                      const useMatte = shouldUseArchivalMatte(photo.variant, 4 / 3);
+                      return (
+                        <ResponsivePicture
+                          file={photo.file}
+                          alt=""
+                          variant={photo.variant}
+                          mode="thumbnail"
+                          sizes="(min-width: 768px) 380px, 84vw"
+                          width={photo.variant?.width ?? 640}
+                          height={photo.variant?.height ?? 420}
+                          loading="lazy"
+                          decoding="async"
+                          pictureClassName={
+                            useMatte
+                              ? 'absolute inset-0 flex items-center justify-center p-1.5 w-full h-full'
+                              : 'absolute inset-0 block w-full h-full'
+                          }
+                          className={
+                            useMatte
+                              ? 'max-w-full max-h-full w-auto h-auto object-contain group-hover:scale-[1.02] transition-transform duration-300 motion-reduce:transform-none'
+                              : 'w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300 motion-reduce:transform-none'
+                          }
+                        />
+                      );
+                    })()}
                   <div
                     aria-hidden="true"
                     className="absolute inset-0 bg-linear-to-t from-black/92 via-black/62 to-black/15"
@@ -673,53 +690,67 @@ export default function ExploreTab({
                     isLeadCard ? 'sm:col-span-2 lg:col-span-3 lg:flex-row' : ''
                   }`}
                 >
-                  {photo && (
-                    <div
-                      className={`relative w-full bg-[#1F1C18] overflow-hidden shrink-0 ${
-                        isLeadCard
-                          ? 'aspect-[4/3] lg:w-1/2 lg:aspect-auto lg:min-h-[320px]'
-                          : 'aspect-[4/3]'
-                      }`}
-                    >
-                      <ResponsivePicture
-                        file={photo.file}
-                        alt={photo.alt}
-                        variant={photo.variant}
-                        mode={isLeadCard ? 'display' : 'thumbnail'}
-                        sizes={
-                          isLeadCard
-                            ? '(min-width: 1024px) 576px, (min-width: 640px) 96vw, 96vw'
-                            : '(min-width: 1024px) 380px, (min-width: 640px) 48vw, 96vw'
-                        }
-                        width={photo.variant?.width ?? 640}
-                        height={photo.variant?.height ?? 480}
-                        loading="lazy"
-                        decoding="async"
-                        pictureClassName="block w-full h-full"
-                        className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300 motion-reduce:transform-none"
-                      />
-                      <div
-                        aria-hidden="true"
-                        className="absolute inset-x-0 bottom-0 h-20 bg-linear-to-t from-black/70 to-transparent"
-                      />
-                      <span className="absolute top-3 left-3 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-black/70 text-white text-[11px] font-semibold backdrop-blur-xs border border-white/15">
-                        <Images className="w-3 h-3 text-[#F4D39E]" aria-hidden="true" />
-                        <span>{story.plateCount} plates</span>
-                      </span>
-                      {spotted && (
-                        <span className="absolute top-3 right-3 inline-flex items-center px-2.5 py-1 rounded-full bg-[#3E5C45] text-white text-[11px] font-semibold shadow-sm border border-white/25">
-                          <span>Spotted ✓</span>
-                        </span>
-                      )}
-                      <span className="absolute bottom-3 left-3 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-black/70 text-white text-xs font-semibold backdrop-blur-xs">
-                        <Footprints className="w-3.5 h-3.5 text-[#F4D39E]" aria-hidden="true" />
-                        <span>{story.walk.shortLabel}</span>
-                      </span>
-                      <span className="absolute bottom-3 right-3 px-2.5 py-1 rounded-full bg-white/90 text-[#1F1C18] text-[11px] font-semibold">
-                        {story.era}
-                      </span>
-                    </div>
-                  )}
+                  {photo &&
+                    (() => {
+                      const useMatte = shouldUseArchivalMatte(photo.variant, 4 / 3);
+                      return (
+                        <div
+                          className={`relative w-full overflow-hidden shrink-0 ${
+                            useMatte ? 'bg-[#EFEAE0]/70' : 'bg-[#1F1C18]'
+                          } ${
+                            isLeadCard
+                              ? 'aspect-[4/3] lg:w-1/2 lg:aspect-auto lg:min-h-[320px]'
+                              : 'aspect-[4/3]'
+                          }`}
+                        >
+                          <ResponsivePicture
+                            file={photo.file}
+                            alt={photo.alt}
+                            variant={photo.variant}
+                            mode={isLeadCard ? 'display' : 'thumbnail'}
+                            sizes={
+                              isLeadCard
+                                ? '(min-width: 1024px) 576px, (min-width: 640px) 96vw, 96vw'
+                                : '(min-width: 1024px) 380px, (min-width: 640px) 48vw, 96vw'
+                            }
+                            width={photo.variant?.width ?? 640}
+                            height={photo.variant?.height ?? 480}
+                            loading="lazy"
+                            decoding="async"
+                            pictureClassName={
+                              useMatte
+                                ? 'flex items-center justify-center w-full h-full p-2'
+                                : 'block w-full h-full'
+                            }
+                            className={
+                              useMatte
+                                ? 'max-w-full max-h-full w-auto h-auto object-contain group-hover:scale-[1.02] transition-transform duration-300 motion-reduce:transform-none'
+                                : 'w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300 motion-reduce:transform-none'
+                            }
+                          />
+                          <div
+                            aria-hidden="true"
+                            className="absolute inset-x-0 bottom-0 h-20 bg-linear-to-t from-black/70 to-transparent"
+                          />
+                          <span className="absolute top-3 left-3 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-black/70 text-white text-[11px] font-semibold backdrop-blur-xs border border-white/15">
+                            <Images className="w-3 h-3 text-[#F4D39E]" aria-hidden="true" />
+                            <span>{story.plateCount} plates</span>
+                          </span>
+                          {spotted && (
+                            <span className="absolute top-3 right-3 inline-flex items-center px-2.5 py-1 rounded-full bg-[#3E5C45] text-white text-[11px] font-semibold shadow-sm border border-white/25">
+                              <span>Spotted ✓</span>
+                            </span>
+                          )}
+                          <span className="absolute bottom-3 left-3 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-black/70 text-white text-xs font-semibold backdrop-blur-xs">
+                            <Footprints className="w-3.5 h-3.5 text-[#F4D39E]" aria-hidden="true" />
+                            <span>{story.walk.shortLabel}</span>
+                          </span>
+                          <span className="absolute bottom-3 right-3 px-2.5 py-1 rounded-full bg-white/90 text-[#1F1C18] text-[11px] font-semibold">
+                            {story.era}
+                          </span>
+                        </div>
+                      );
+                    })()}
 
                   <div
                     className={`flex-1 flex flex-col gap-2.5 ${

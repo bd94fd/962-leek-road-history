@@ -591,10 +591,10 @@ const RAW_MAP_LANDMARKS: readonly RawMapLandmark[] = [
     era: '1917–1981',
     summary:
       'Site along Abbey Road / Leek Road just north-east of Trent Terrace leased in July 1917 (Staffs RO D4452/2/3/1/1) and used by the Ministry of Munitions as a WWI National Poison Gas Cylinder Depot with an on-site Ambulance Station led by Matron Ellen Payne M.B.E. (1920 Gazettes). Served by private rail sidings (1956 Handbook of Stations); subsequent deeds D4452/2/3/1/4–19 record conveyances through 1970 and liquidation in 1980–81.',
-    imageFile: 'commons_2015_abbey_hulton_low_bridge_4630742.jpg',
+    imageFile: 'potteries_1940_os_abbey_hulton.png',
     secondaryImageFiles: [
+      'commons_2015_abbey_hulton_low_bridge_4630742.jpg',
       'commons_2018_mill_farm_railway_bridge_14a_5748234.jpg',
-      'potteries_1940_os_abbey_hulton.png',
       'potteries_1900_os_abbey_hulton.jpg',
     ],
     sourceIds: [
@@ -807,9 +807,9 @@ const RAW_MAP_LANDMARKS: readonly RawMapLandmark[] = [
     era: '1556–1964',
     summary:
       'Water-powered flint grinding mill on the River Trent mill race near Finney Gardens. Bucknall water-mills are documented from 1556–1558 (TNA C 1/1402/86-89) and 1608 (Staffs RO D1798/H.M.ASTON/18/14), flint-mill deeds span 1846–1862 (D3272/1/9/12/1-40; D3272/1/15/2/3-5 involving Ridgway and Meakin), and business records of Geoffrey Edwards & Son survive at Stoke-on-Trent City Archives (SD 1395) alongside this c.1964 photograph.',
-    imageFile: 'pasttrack_1964_bucknall_flint_mill_38988.png',
+    imageFile: 'pasttrack_1964_george_edwards_flint_mill_38984.jpg',
     secondaryImageFiles: [
-      'pasttrack_1964_george_edwards_flint_mill_38984.jpg',
+      'pasttrack_1964_bucknall_flint_mill_38988.png',
       'pasttrack_1964_bucknall_flint_mill_kilns_38986.jpg',
       'pasttrack_1964_bucknall_flint_mill_courtyard_38987.jpg',
       'commons_2017_ruxley_road_bucknall_5442403.jpg',

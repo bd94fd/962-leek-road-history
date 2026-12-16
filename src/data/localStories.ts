@@ -83,7 +83,7 @@ export const LOCAL_STORIES: readonly LocalStory[] = [
     adventureId: 'trains-canal',
     era: '1777–Today',
     landmarkId: 'ivy-house-lift-bridge',
-    heroImageFile: 'commons_2021_ivy_house_lift_bridge_6868887.jpg',
+    heroImageFile: 'commons_2018_ivy_house_lift_bridge_no11_5748194.jpg',
     galleryImageFiles: [
       'commons_1993_ivy_house_lift_bridge_604014.jpg',
       'pasttrack_1930_1940_caldon_canal_johnson_boats_milton_30539.jpg',
@@ -146,10 +146,10 @@ export const LOCAL_STORIES: readonly LocalStory[] = [
     adventureId: 'coal-mills-secrets',
     era: '1869–1905',
     landmarkId: 'hanley-bucknall-colliery',
-    heroImageFile: 'pasttrack_1964_view_east_abbey_lane_38825.jpg',
+    heroImageFile: 'potteries_1925_adderley_green_colliery.jpg',
     galleryImageFiles: [
+      'pasttrack_1964_view_east_abbey_lane_38825.jpg',
       'pasttrack_1964_abbey_lane_38824.png',
-      'potteries_1925_adderley_green_colliery.jpg',
       'pasttrack_1937_meakin_eagle_pottery_hanley_33292.jpg',
       'pasttrack_1900_1901_mouldmakers_joiners_square_16266.jpg',
       'commons_2006_berry_hill_stoke_120585.jpg',
@@ -208,9 +208,9 @@ export const LOCAL_STORIES: readonly LocalStory[] = [
     adventureId: 'coal-mills-secrets',
     era: '1556–1964',
     landmarkId: 'bucknall-flint-mill',
-    heroImageFile: 'pasttrack_1964_bucknall_flint_mill_38988.png',
+    heroImageFile: 'pasttrack_1964_george_edwards_flint_mill_38984.jpg',
     galleryImageFiles: [
-      'pasttrack_1964_george_edwards_flint_mill_38984.jpg',
+      'pasttrack_1964_bucknall_flint_mill_38988.png',
       'commons_1883_1894_os_six_inch_staffs_018_ne.jpg',
       'commons_2009_river_trent_bucknall_park_1501636.jpg',
       'pasttrack_1964_river_trent_33078.png',
@@ -477,7 +477,7 @@ export const WALKING_ADVENTURES: readonly WalkingAdventure[] = [
     subtitle: 'Steam engines, lift bridges & narrowboats',
     durationLabel: deriveAdventureDurationLabel('trains-canal'),
     accentColor: '#1F5E5B',
-    heroImageFile: 'commons_2021_ivy_house_lift_bridge_6868887.jpg',
+    heroImageFile: 'commons_2018_ivy_house_lift_bridge_no11_5748194.jpg',
     description:
       'Follow the old steam railway behind the houses and stroll down to the Caldon Canal to spot the lift bridge, cast-iron milemarker, and boat-turning pool.',
   },
