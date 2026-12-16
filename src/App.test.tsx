@@ -9,13 +9,18 @@ import {
   selectNeighborPreloadUrl,
   shouldSkipNeighborPreload,
 } from './components/LightboxModal';
-import { buildWebpSrcSet } from './components/ResponsivePicture';
+import {
+  buildAvifSrcSet,
+  buildWebpSrcSet,
+  ResponsivePicture,
+} from './components/ResponsivePicture';
 import { CHECKLIST } from './data/checklistData';
 import { ARCHIVAL_DATASET, deriveBayNumberingBridge } from './data/deriveHistory';
 import { GALLERY_BY_FILE, GALLERY_ITEMS } from './data/galleryData';
 import { MAP_LANDMARKS } from './data/mapData';
 import {
   AUDIT_CORRECTIONS,
+  GALLERY_COUNT,
   HERO_GALLERY_ITEM,
   KEY_FACTS,
   RESIDENT_SUMMARY,
@@ -117,7 +122,7 @@ describe('962 Leek Road House History Archive — Bundle 4 & regression tests', 
     // Hero image uses distinct descriptive alt inside a semantic <button>
     const heroImage = screen.getByAltText(HERO_GALLERY_ITEM.alt);
     expect(heroImage.closest('button')).toBeTruthy();
-    expect(heroImage.getAttribute('src')).toBe('/images/facade_966_964_962_leek_road.png');
+    expect(heroImage.getAttribute('src')).toBe(HERO_GALLERY_ITEM.variant?.w800);
     expect(heroImage.getAttribute('width')).toBe('1280');
     expect(heroImage.getAttribute('height')).toBe('712');
     expect(heroImage.getAttribute('decoding')).toBe('sync');
@@ -125,10 +130,15 @@ describe('962 Leek Road House History Archive — Bundle 4 & regression tests', 
 
     const heroPicture = heroImage.closest('picture');
     expect(heroPicture).toBeTruthy();
-    const webpSource = must(heroPicture, 'heroPicture').querySelector('source[type="image/webp"]');
-    expect(webpSource).toBeTruthy();
+    const sources = Array.from(must(heroPicture, 'heroPicture').querySelectorAll('source'));
+    expect(sources[0]?.getAttribute('type')).toBe('image/avif');
+    expect(sources[1]?.getAttribute('type')).toBe('image/webp');
+    const webpSource = sources[1];
     expect(must(webpSource, 'webpSource').getAttribute('srcset')).toContain(
       '/images/optimized/facade_966_964_962_leek_road.480w.'
+    );
+    expect(must(webpSource, 'webpSource').getAttribute('srcset')).toContain(
+      '/images/optimized/facade_966_964_962_leek_road.640w.'
     );
     expect(must(webpSource, 'webpSource').getAttribute('srcset')).toContain(
       '/images/optimized/facade_966_964_962_leek_road.800w.'
@@ -448,14 +458,14 @@ describe('962 Leek Road House History Archive — Bundle 4 & regression tests', 
     await user.keyboard('{ArrowLeft}');
     expect(screen.getByText(`1 of ${totalGallery}`)).toBeTruthy();
 
-    // Verify full-res WebP <source> inside dialog
+    // Verify lossy WebP display <source> inside unzoomed dialog (lossless .full.webp loads on 200% zoom)
     const openDialog = must(
       screen.getByRole('button', { name: 'Close lightbox' }).closest('dialog'),
       'openDialog'
     );
     const lightboxWebpSource = openDialog.querySelector('picture > source[type="image/webp"]');
     expect(lightboxWebpSource?.getAttribute('srcset')).toContain(
-      '/images/optimized/epc_962_leek_road.full.'
+      '/images/optimized/epc_962_leek_road.thumb.'
     );
 
     // Close via backdrop click
@@ -795,15 +805,22 @@ describe('962 Leek Road House History Archive — Bundle 4 & regression tests', 
     });
   });
 
-  it('builds responsive, display-capped (1600w), and full WebP srcSets in ResponsivePicture', () => {
+  it('builds thumbnail (800w-capped), display (1600w-capped), responsive, and full WebP/AVIF srcSets in ResponsivePicture', () => {
     const highResMap: ImageVariant = {
       width: 3399,
       height: 4096,
       profile: 'photo',
       full: '/images/optimized/map.full.aaaa1111.webp',
       w480: '/images/optimized/map.480w.bbbb2222.webp',
+      w640: '/images/optimized/map.640w.eeee5555.webp',
       w800: '/images/optimized/map.800w.cccc3333.webp',
       w1600: '/images/optimized/map.1600w.dddd4444.webp',
+      avif: {
+        w480: '/images/optimized/map.480w.bbbb2222.avif',
+        w640: '/images/optimized/map.640w.eeee5555.avif',
+        w800: '/images/optimized/map.800w.cccc3333.avif',
+        w1600: '/images/optimized/map.1600w.dddd4444.avif',
+      },
     };
     const standardPhoto: ImageVariant = {
       width: 1280,
@@ -811,12 +828,46 @@ describe('962 Leek Road House History Archive — Bundle 4 & regression tests', 
       profile: 'photo',
       full: '/images/optimized/facade.full.1111aaaa.webp',
       w480: '/images/optimized/facade.480w.2222bbbb.webp',
+      w640: '/images/optimized/facade.640w.4444dddd.webp',
       w800: '/images/optimized/facade.800w.3333cccc.webp',
+      avif: {
+        full: '/images/optimized/facade.full.1111aaaa.avif',
+        w480: '/images/optimized/facade.480w.2222bbbb.avif',
+        w640: '/images/optimized/facade.640w.4444dddd.avif',
+        w800: '/images/optimized/facade.800w.3333cccc.avif',
+      },
     };
+    const smallLosslessDoc: ImageVariant = {
+      width: 640,
+      height: 480,
+      profile: 'document-lossless',
+      full: '/images/optimized/doc.full.9999aaaa.webp',
+      thumbNative: '/images/optimized/doc.thumb.8888bbbb.webp',
+      w480: '/images/optimized/doc.480w.7777cccc.webp',
+      avif: {
+        thumbNative: '/images/optimized/doc.thumb.8888bbbb.avif',
+        w480: '/images/optimized/doc.480w.7777cccc.avif',
+      },
+    };
+
+    // thumbnail mode caps at 800w and omits 1600w / .full.
+    const thumbHighRes = buildWebpSrcSet(highResMap, 'thumbnail');
+    expect(thumbHighRes).toContain('480w');
+    expect(thumbHighRes).toContain('640w');
+    expect(thumbHighRes).toContain('800w');
+    expect(thumbHighRes).not.toContain('1600w');
+    expect(thumbHighRes).not.toContain('.full.');
+
+    // thumbnail mode uses lossy thumbNative for small (<= 800px) lossless documents
+    const thumbSmallDoc = buildWebpSrcSet(smallLosslessDoc, 'thumbnail');
+    expect(thumbSmallDoc).toContain('/images/optimized/doc.480w.7777cccc.webp 480w');
+    expect(thumbSmallDoc).toContain('/images/optimized/doc.thumb.8888bbbb.webp 640w');
+    expect(thumbSmallDoc).not.toContain('.full.');
 
     // display mode caps high-res images at w1600 and omits .full.webp
     const displayHighRes = buildWebpSrcSet(highResMap, 'display');
     expect(displayHighRes).toContain('480w');
+    expect(displayHighRes).toContain('640w');
     expect(displayHighRes).toContain('800w');
     expect(displayHighRes).toContain('/images/optimized/map.1600w.dddd4444.webp 1600w');
     expect(displayHighRes).not.toContain('.full.');
@@ -832,6 +883,28 @@ describe('962 Leek Road House History Archive — Bundle 4 & regression tests', 
 
     // full mode returns native .full.webp only
     expect(buildWebpSrcSet(highResMap, 'full')).toBe('/images/optimized/map.full.aaaa1111.webp');
+
+    // AVIF srcSet matches tiers and omits full mode for document-lossless
+    expect(buildAvifSrcSet(highResMap, 'thumbnail')).toContain('.640w.eeee5555.avif 640w');
+    expect(buildAvifSrcSet(highResMap, 'thumbnail')).not.toContain('1600w');
+    expect(buildAvifSrcSet(smallLosslessDoc, 'thumbnail')).toContain('.thumb.8888bbbb.avif 640w');
+    expect(buildAvifSrcSet(smallLosslessDoc, 'full')).toBeUndefined();
+
+    // ResponsivePicture emits AVIF <source> before WebP <source> and uses WebP <img src> fallback
+    const { container } = render(
+      <ResponsivePicture
+        file="map.png"
+        alt="Test map"
+        variant={highResMap}
+        mode="thumbnail"
+        sizes="360px"
+      />
+    );
+    const picSources = Array.from(container.querySelectorAll('picture > source'));
+    expect(picSources.map((s) => s.getAttribute('type'))).toEqual(['image/avif', 'image/webp']);
+    expect(container.querySelector('img')?.getAttribute('src')).toBe(
+      '/images/optimized/map.800w.cccc3333.webp'
+    );
   });
 
   it('upgrades LightboxModal from display (1600w) to full on 200% zoom and gates neighbor preloading behind onLoad and Save-Data', async () => {
@@ -1275,14 +1348,14 @@ describe('962 Leek Road House History Archive — Bundle 4 & regression tests', 
     }
   });
 
-  it('declares streamlined self-hosted WOFF2 fonts, Linux serif fallback, @theme font tokens, WebKit search cancel hiding, and reduced-motion CSS in src/index.css', () => {
+  it('declares streamlined self-hosted WOFF2 fonts, Linux serif fallback, @theme font tokens, gallery content-visibility, WebKit search cancel hiding, and reduced-motion CSS in src/index.css', () => {
     const css = readFileSync(resolve(process.cwd(), 'src/index.css'), 'utf-8');
     expect(css).toContain('inter-latin-wght-normal.woff2');
-    expect(css).toContain('inter-latin-wght-italic.woff2');
     expect(css).toContain('newsreader-latin-700-normal.woff2');
     expect(css).toContain('jetbrains-mono-latin-400-normal.woff2');
     expect(css).toContain('jetbrains-mono-latin-600-normal.woff2');
     // Unused initial faces are pruned to minimize transfer
+    expect(css).not.toContain('inter-latin-wght-italic.woff2');
     expect(css).not.toContain('newsreader-latin-600-normal.woff2');
     expect(css).not.toContain('jetbrains-mono-latin-700-normal.woff2');
     expect(css).not.toMatch(/\.woff['")\s]/);
@@ -1290,18 +1363,40 @@ describe('962 Leek Road House History Archive — Bundle 4 & regression tests', 
     expect(css).toContain('--font-sans:');
     expect(css).toContain('--font-serif:');
     expect(css).toContain('--font-mono:');
+    expect(css).toContain('.gallery-card');
+    expect(css).toContain('content-visibility: auto;');
+    expect(css).toContain('content-visibility: visible;');
     expect(css).toContain('::-webkit-search-cancel-button');
     expect(css).toContain('@media (prefers-reduced-motion: reduce)');
   });
 
-  it('keeps overviewData.ts decoupled from imageManifest.json and resolves hero #img= deep link synchronously', async () => {
+  it('keeps overviewData.ts and ExploreTab.tsx decoupled from imageManifest.json, preserves hero/count parity, and resolves hero #img= deep link synchronously', async () => {
     const overviewSrc = readFileSync(resolve(process.cwd(), 'src/data/overviewData.ts'), 'utf-8');
+    const exploreSrc = readFileSync(
+      resolve(process.cwd(), 'src/components/ExploreTab.tsx'),
+      'utf-8'
+    );
     expect(overviewSrc).not.toMatch(/from\s+['"]\.\/imageManifest\.json['"]/);
+    expect(exploreSrc).not.toMatch(/from\s+['"]\.\.\/data\/galleryData['"]/);
+    expect(GALLERY_COUNT).toBe(GALLERY_ITEMS.length);
+    expect(HERO_GALLERY_ITEM).toEqual(GALLERY_BY_FILE.get(HERO_GALLERY_ITEM.file));
 
     window.history.replaceState(null, '', `/#img=${HERO_GALLERY_ITEM.file}`);
     render(<App />);
     const dialog = await screen.findByRole('dialog');
     expect(dialog.textContent).toContain(HERO_GALLERY_ITEM.caption);
+  });
+
+  it('omits .view-reveal opacity animation on initial mount and applies it on subsequent tab navigation', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+
+    const initialPanel = must(document.querySelector('[role="tabpanel"]'), 'initialPanel');
+    expect(initialPanel.querySelector('.view-reveal')).toBeNull();
+
+    await user.click(screen.getByRole('tab', { name: /House/i }));
+    const nextPanel = must(document.querySelector('[role="tabpanel"]'), 'nextPanel');
+    expect(nextPanel.querySelector('.view-reveal')).toBeTruthy();
   });
 
   it('respects prefersReducedMotion() for utility checks and mobile tab scrollIntoView', async () => {

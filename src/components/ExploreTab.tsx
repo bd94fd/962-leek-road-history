@@ -9,7 +9,7 @@ import {
   X,
 } from 'lucide-react';
 import { useMemo, useState } from 'react';
-import { GALLERY_BY_FILE } from '../data/galleryData';
+import exploreMediaJson from '../data/exploreMedia.json';
 import {
   ENRICHED_LOCAL_STORIES,
   type EnrichedLocalStory,
@@ -17,9 +17,18 @@ import {
   type WalkingAdventureId,
 } from '../data/localStories';
 import { HERO_GALLERY_ITEM, VIDEOS } from '../data/overviewData';
+import type { ImageVariant } from '../data/types';
 import type { TabId } from '../utils/hashState';
 import type { WalkingProximityBand } from '../utils/walkingDistance';
 import { ResponsivePicture } from './ResponsivePicture';
+
+interface ExploreMediaEntry {
+  file: string;
+  alt: string;
+  variant: ImageVariant;
+}
+
+const EXPLORE_MEDIA = exploreMediaJson as Record<string, ExploreMediaEntry>;
 
 type ProximityFilter = 'all' | WalkingProximityBand;
 
@@ -43,7 +52,7 @@ export default function ExploreTab({ onSelectTab, onOpenStory }: ExploreTabProps
   const [showAllFilms, setShowAllFilms] = useState(false);
 
   const featuredStory = ENRICHED_LOCAL_STORIES[0];
-  const heroPhoto = GALLERY_BY_FILE.get(featuredStory.heroImageFile) ?? HERO_GALLERY_ITEM;
+  const heroPhoto = EXPLORE_MEDIA[featuredStory.heroImageFile] ?? HERO_GALLERY_ITEM;
 
   const adventureCounts = useMemo(() => {
     const counts = new Map<WalkingAdventureId, number>();
@@ -167,7 +176,7 @@ export default function ExploreTab({ onSelectTab, onOpenStory }: ExploreTabProps
         <div className="flex overflow-x-auto no-scrollbar snap-x snap-mandatory gap-3.5 -mx-3.5 px-3.5 pb-1 md:mx-0 md:px-0 md:grid md:grid-cols-3 md:overflow-visible">
           {WALKING_ADVENTURES.map((adventure) => {
             const active = selectedAdventure === adventure.id;
-            const photo = GALLERY_BY_FILE.get(adventure.heroImageFile);
+            const photo = EXPLORE_MEDIA[adventure.heroImageFile];
             const count = adventureCounts.get(adventure.id) ?? 0;
 
             return (
@@ -189,7 +198,7 @@ export default function ExploreTab({ onSelectTab, onOpenStory }: ExploreTabProps
                     file={photo.file}
                     alt=""
                     variant={photo.variant}
-                    mode="responsive"
+                    mode="thumbnail"
                     sizes="(min-width: 768px) 380px, 80vw"
                     width={photo.variant?.width ?? 640}
                     height={photo.variant?.height ?? 420}
@@ -287,7 +296,7 @@ export default function ExploreTab({ onSelectTab, onOpenStory }: ExploreTabProps
         ) : (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
             {filteredStories.map((story) => {
-              const photo = GALLERY_BY_FILE.get(story.heroImageFile);
+              const photo = EXPLORE_MEDIA[story.heroImageFile];
               return (
                 <article
                   key={story.id}
@@ -304,7 +313,7 @@ export default function ExploreTab({ onSelectTab, onOpenStory }: ExploreTabProps
                           file={photo.file}
                           alt={photo.alt}
                           variant={photo.variant}
-                          mode="responsive"
+                          mode="thumbnail"
                           sizes="(min-width: 1024px) 380px, (min-width: 640px) 48vw, 96vw"
                           width={photo.variant?.width ?? 640}
                           height={photo.variant?.height ?? 400}

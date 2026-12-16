@@ -3,9 +3,11 @@ import path from 'node:path';
 import { canonicalizeUrl } from './lib/canonical-url.mjs';
 import {
   createCircuitBreaker,
+  drainResponseBody,
   FIRECRAWL_MAX_CONCURRENCY,
   fetchWithGuard,
   mapWithFirecrawlConcurrency,
+  TRANSIENT_STATUSES,
 } from './lib/firecrawl-guard.mjs';
 import { isDisallowedHostname, parseSourcesContent } from './lib/provenance.mjs';
 
@@ -17,7 +19,8 @@ export const CHECK_LINKS_CONCURRENCY = FIRECRAWL_MAX_CONCURRENCY;
 const REQUEST_TIMEOUT_MS = 10_000;
 const TNA_DETAILS_REGEX =
   /^https:\/\/discovery\.nationalarchives\.gov\.uk\/details\/r\/([A-Za-z0-9-]+)\/?$/;
-const TNA_RATE_LIMIT_DELAY_MS = 250;
+export const TNA_RATE_LIMIT_DELAY_MS = 250;
+export { drainResponseBody };
 
 export function loadAllowlistDomains(allowlistPath = ALLOWLIST_PATH) {
   const raw = fs.readFileSync(allowlistPath, 'utf8');
@@ -542,7 +545,8 @@ export function collectRepoExternalLinks(rootDir = ROOT) {
       const href = match[1].trim();
       if (/^https?:\/\//i.test(href) || href.startsWith('//')) {
         indexHtmlUrlCount += 1;
-        validateExternalUrl(href, 'index.html');
+        const isOriginHint = /\brel\s*=\s*["'](?:dns-prefetch|preconnect)["']/i.test(match[0]);
+        validateExternalUrl(href, 'index.html', { skipLive: isOriginHint });
       }
     }
   }
@@ -585,8 +589,21 @@ function citableRefMatchesArchiveRef(citableReference, archiveRef) {
   return false;
 }
 
-async function probeTnaDiscoveryUrl(item, recordId, sourceArchiveRefsByUrl, circuitBreaker) {
-  const apiUrl = `https://discovery.nationalarchives.gov.uk/API/records/v1/details/${recordId}`;
+export async function probeTnaDiscoveryUrl(
+  item,
+  recordId,
+  sourceArchiveRefsByUrl,
+  circuitBreaker,
+  options = {}
+) {
+  const {
+    apiBaseUrl = 'https://discovery.nationalarchives.gov.uk/API/records/v1/details',
+    timeoutMs = REQUEST_TIMEOUT_MS,
+    baseDelayMs = 500,
+    fetchImpl = globalThis.fetch,
+    sleepFn = sleep,
+  } = options;
+  const apiUrl = `${apiBaseUrl}/${recordId}`;
   const headers = {
     'user-agent':
       '962-leek-road-history-link-checker/1.0 (+https://github.com/bd94fd/962-leek-road-history)',
@@ -596,9 +613,10 @@ async function probeTnaDiscoveryUrl(item, recordId, sourceArchiveRefsByUrl, circ
     const res = await fetchWithGuard(
       apiUrl,
       { method: 'GET', redirect: 'follow', headers },
-      { timeoutMs: REQUEST_TIMEOUT_MS, maxRetries: 2, circuitBreaker }
+      { timeoutMs, maxRetries: 2, baseDelayMs, circuitBreaker, fetchImpl, sleep: sleepFn }
     );
     if (!res.ok) {
+      await drainResponseBody(res);
       return { ok: false, status: res.status, error: `TNA API HTTP ${res.status} (${apiUrl})` };
     }
     const data = await res.json();
@@ -622,47 +640,62 @@ async function probeTnaDiscoveryUrl(item, recordId, sourceArchiveRefsByUrl, circ
     }
     return { ok: true, status: res.status };
   } catch (err) {
+    if (err?.code === 'HTTP_402' || err?.code === 'CIRCUIT_OPEN') {
+      throw err;
+    }
     return { ok: false, status: 0, error: `TNA API error: ${err.message}` };
   }
 }
 
-async function probeUrl(url, circuitBreaker) {
+export async function probeUrl(url, circuitBreaker, options = {}) {
+  const {
+    timeoutMs = REQUEST_TIMEOUT_MS,
+    baseDelayMs = 500,
+    fetchImpl = globalThis.fetch,
+    sleepFn = sleep,
+  } = options;
   const headers = {
     'user-agent':
       '962-leek-road-history-link-checker/1.0 (+https://github.com/bd94fd/962-leek-road-history)',
     accept: 'text/html,application/xhtml+xml,*/*;q=0.8',
   };
 
+  let headThrew = false;
   try {
     const headRes = await fetchWithGuard(
       url,
       { method: 'HEAD', redirect: 'follow', headers },
-      { timeoutMs: REQUEST_TIMEOUT_MS, maxRetries: 2, circuitBreaker }
+      { timeoutMs, maxRetries: 2, baseDelayMs, circuitBreaker, fetchImpl, sleep: sleepFn }
     );
+    await drainResponseBody(headRes);
     if (headRes.ok) {
       return { ok: true, status: headRes.status };
     }
-    if (![403, 405, 501].includes(headRes.status)) {
-      const getRes = await fetchWithGuard(
-        url,
-        { method: 'GET', redirect: 'follow', headers },
-        { timeoutMs: REQUEST_TIMEOUT_MS, maxRetries: 2, circuitBreaker }
-      );
-      return { ok: getRes.ok, status: getRes.status };
+    if (TRANSIENT_STATUSES.has(headRes.status)) {
+      return { ok: false, status: headRes.status };
     }
   } catch (err) {
     if (err?.code === 'HTTP_402' || err?.code === 'CIRCUIT_OPEN') {
       throw err;
     }
-    // Fall through to GET
+    headThrew = true;
+    // Fall through to single GET fallback attempt
   }
 
   try {
     const getRes = await fetchWithGuard(
       url,
       { method: 'GET', redirect: 'follow', headers },
-      { timeoutMs: REQUEST_TIMEOUT_MS, maxRetries: 2, circuitBreaker }
+      {
+        timeoutMs,
+        maxRetries: headThrew ? 0 : 2,
+        baseDelayMs,
+        circuitBreaker,
+        fetchImpl,
+        sleep: sleepFn,
+      }
     );
+    await drainResponseBody(getRes);
     return { ok: getRes.ok, status: getRes.status };
   } catch (err) {
     if (err?.code === 'HTTP_402' || err?.code === 'CIRCUIT_OPEN') {
@@ -670,6 +703,74 @@ async function probeUrl(url, circuitBreaker) {
     }
     return { ok: false, status: 0, error: err.message };
   }
+}
+
+export async function runTnaQueue(
+  tnaToCheck,
+  sourceArchiveRefsByUrl,
+  circuitBreaker,
+  options = {}
+) {
+  const { tnaDelayMs = TNA_RATE_LIMIT_DELAY_MS, sleepFn = sleep, probeOptions = {} } = options;
+  const results = [];
+  for (let i = 0; i < tnaToCheck.length; i += 1) {
+    const { item, recordId } = tnaToCheck[i];
+    if (i > 0 && tnaDelayMs > 0) {
+      await sleepFn(tnaDelayMs);
+    }
+    const result = await probeTnaDiscoveryUrl(
+      item,
+      recordId,
+      sourceArchiveRefsByUrl,
+      circuitBreaker,
+      probeOptions
+    );
+    results.push({ item, result });
+  }
+  return results;
+}
+
+export async function runLiveLinkChecks({
+  standardToCheck,
+  tnaToCheck,
+  sourceArchiveRefsByUrl,
+  circuitBreaker = createCircuitBreaker(),
+  concurrency = CHECK_LINKS_CONCURRENCY,
+  tnaDelayMs = TNA_RATE_LIMIT_DELAY_MS,
+  sleepFn = sleep,
+  probeOptions = {},
+  tnaProbeOptions = {},
+}) {
+  const [standardResults, tnaResults] = await Promise.all([
+    standardToCheck.length > 0
+      ? mapWithFirecrawlConcurrency(standardToCheck, concurrency, async (item) => {
+          const result = await probeUrl(
+            item.canonicalUrl ?? item.url,
+            circuitBreaker,
+            probeOptions
+          );
+          return { item, result };
+        })
+      : Promise.resolve([]),
+    tnaToCheck.length > 0
+      ? runTnaQueue(tnaToCheck, sourceArchiveRefsByUrl, circuitBreaker, {
+          tnaDelayMs,
+          sleepFn,
+          probeOptions: tnaProbeOptions,
+        })
+      : Promise.resolve([]),
+  ]);
+
+  const passed = [];
+  const failed = [];
+  for (const { item, result } of [...standardResults, ...tnaResults]) {
+    if (result.ok) {
+      passed.push({ ...item, status: result.status });
+    } else {
+      failed.push({ ...item, status: result.status, error: result.error });
+    }
+  }
+  return { passed, failed };
 }
 
 async function runCli() {
@@ -736,44 +837,12 @@ async function runCli() {
   }
 
   const circuitBreaker = createCircuitBreaker();
-  const passed = [];
-  const failed = [];
-
-  const standardResults = await mapWithFirecrawlConcurrency(
+  const { passed, failed } = await runLiveLinkChecks({
     standardToCheck,
-    CHECK_LINKS_CONCURRENCY,
-    async (item) => {
-      const result = await probeUrl(item.canonicalUrl ?? item.url, circuitBreaker);
-      return { item, result };
-    }
-  );
-
-  for (const { item, result } of standardResults) {
-    if (result.ok) {
-      passed.push({ ...item, status: result.status });
-    } else {
-      failed.push({ ...item, status: result.status, error: result.error });
-    }
-  }
-
-  // Validate TNA Discovery records sequentially with polite rate limiting
-  for (let i = 0; i < tnaToCheck.length; i += 1) {
-    const { item, recordId } = tnaToCheck[i];
-    if (i > 0) {
-      await sleep(TNA_RATE_LIMIT_DELAY_MS);
-    }
-    const result = await probeTnaDiscoveryUrl(
-      item,
-      recordId,
-      sourceArchiveRefsByUrl,
-      circuitBreaker
-    );
-    if (result.ok) {
-      passed.push({ ...item, status: result.status });
-    } else {
-      failed.push({ ...item, status: result.status, error: result.error });
-    }
-  }
+    tnaToCheck,
+    sourceArchiveRefsByUrl,
+    circuitBreaker,
+  });
 
   console.log(
     `Live link check summary: ${passed.length} passed, ${skipped.length} skipped (allowlisted), ${failed.length} failed (out of ${uniqueByUrl.size} unique URLs).`

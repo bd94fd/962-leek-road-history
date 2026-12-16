@@ -281,7 +281,7 @@ export default function TerraceTab({ onSelectImage }: TerraceTabProps) {
                           file={img.file}
                           alt={img.alt}
                           variant={img.variant}
-                          mode="responsive"
+                          mode="thumbnail"
                           sizes="240px"
                           loading="lazy"
                           className="max-h-full w-auto object-contain"

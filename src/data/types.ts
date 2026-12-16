@@ -77,14 +77,26 @@ export type GalleryCategory =
   | 'Archive Records'
   | 'Geology & Mining';
 
+export interface ImageAvifVariant {
+  full?: string;
+  thumbNative?: string;
+  w480?: string;
+  w640?: string;
+  w800?: string;
+  w1600?: string;
+}
+
 export interface ImageVariant {
   width: number;
   height: number;
   profile: 'photo' | 'document-lossless';
   full: string;
+  thumbNative?: string;
   w480?: string;
+  w640?: string;
   w800?: string;
   w1600?: string;
+  avif?: ImageAvifVariant;
 }
 
 export type ImageLicense =

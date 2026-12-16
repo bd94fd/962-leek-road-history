@@ -27,7 +27,22 @@ export const MAX_CRAWL_PAGES = 5;
 export const MAX_CRAWL_DEPTH = 1;
 export const DEFAULT_LEDGER_PATH = path.join(REPO_ROOT, '.cache', 'firecrawl', 'quota-ledger.json');
 
-const TRANSIENT_STATUSES = new Set([429, 500, 502, 503, 504]);
+export const TRANSIENT_STATUSES = new Set([429, 500, 502, 503, 504]);
+
+export async function drainResponseBody(res) {
+  try {
+    if (!res?.body || res.bodyUsed) return;
+    if (typeof res.body.dump === 'function') {
+      await res.body.dump();
+    } else if (typeof res.arrayBuffer === 'function') {
+      await res.arrayBuffer();
+    } else if (typeof res.body.cancel === 'function') {
+      await res.body.cancel();
+    }
+  } catch {
+    // Ignore cleanup errors on aborted or bodyless responses
+  }
+}
 
 export class QuotaError extends Error {
   constructor(message, { code = 'QUOTA_EXCEEDED', status = null } = {}) {
@@ -525,6 +540,7 @@ export async function fetchWithGuard(
       // Transient HTTP 429 or 5xx
       if (attempt < maxAttempts) {
         const retryAfterHeader = res.headers?.get?.('retry-after') ?? null;
+        await drainResponseBody(res);
         const retryAfterMs = parseRetryAfterMs(retryAfterHeader, now(), maxDelayMs);
         const backoffMs =
           retryAfterMs !== null

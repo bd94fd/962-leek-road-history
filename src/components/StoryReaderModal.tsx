@@ -263,7 +263,7 @@ export default function StoryReaderModal({
                           file={photo.file}
                           alt={photo.alt}
                           variant={photo.variant}
-                          mode="responsive"
+                          mode="thumbnail"
                           sizes="192px"
                           width={photo.variant?.width ?? 400}
                           height={photo.variant?.height ?? 300}

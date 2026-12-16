@@ -102,7 +102,7 @@ export function CitationList({
                   }`}
                 >
                   <span
-                    className={`px-1.5 py-px rounded text-[10px] uppercase tracking-wider font-semibold shrink-0 ${tier.className}`}
+                    className={`px-1.5 py-px rounded text-[10px] uppercase tracking-wider font-sans font-semibold shrink-0 ${tier.className}`}
                   >
                     {tier.label}
                   </span>
@@ -120,7 +120,7 @@ export function CitationList({
                   }`}
                 >
                   <span
-                    className={`px-1.5 py-px rounded text-[10px] uppercase tracking-wider font-semibold shrink-0 ${tier.className}`}
+                    className={`px-1.5 py-px rounded text-[10px] uppercase tracking-wider font-sans font-semibold shrink-0 ${tier.className}`}
                   >
                     {tier.label}
                   </span>

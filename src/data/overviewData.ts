@@ -1,3 +1,4 @@
+import heroManifest from './heroManifest.json';
 import heroVariant from './heroVariant.json';
 import type { AuditCorrection, GalleryItem, ImageVariant, KeyFact, VideoLink } from './types';
 
@@ -15,19 +16,10 @@ export const GALLERY_COUNT = 90;
  */
 export const RESIDENT_SUMMARY = { count: 8, minNo: 16, maxNo: 81 };
 
+export const HERO_FILE = 'facade_966_964_962_leek_road.png';
+
 export const HERO_GALLERY_ITEM: GalleryItem = {
-  file: 'facade_966_964_962_leek_road.png',
-  caption:
-    'Facade of 966, 964 and 962 Leek Road — the "962" number plaque is visible at the right edge (OnTheMarket listing for 964)',
-  alt: 'Street-level colour photograph of Edwardian red-brick terraced houses at 966, 964 and 962 Leek Road with white-painted keystone lintels, Staffordshire blue-brick plinth and the 962 door plaque visible at the right edge',
-  category: 'Architecture & 962',
-  source: 'OnTheMarket property listing (964 Leek Road)',
-  archiveRef: 'OnTheMarket 12615548 (facade)',
-  sourceId: 'property_964_listing',
-  date: '2022–2023',
-  creator: 'OnTheMarket (964 Leek Road listing)',
-  license: 'Private archive copy (property-listing photograph, attributed)',
-  sourceUrl: 'https://www.onthemarket.com/details/12615548/',
+  ...(heroManifest as Omit<GalleryItem, 'variant'>),
   variant: heroVariant as ImageVariant,
 };
 

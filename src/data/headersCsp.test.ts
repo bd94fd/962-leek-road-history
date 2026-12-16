@@ -78,7 +78,8 @@ function assertValidHeadersFile(filePath: string): void {
   expect(imgSrc).toContain('data:');
 
   const expectedMapOrigins = getExpectedMapOrigins();
-  expect(expectedMapOrigins).toHaveLength(5);
+  expect(expectedMapOrigins).toHaveLength(4);
+  expect(imgSrc).not.toContain('https://nls.tileserver.com');
   for (const origin of expectedMapOrigins) {
     expect(imgSrc, `img-src must allow map tile/WMS origin ${origin}`).toContain(origin);
   }

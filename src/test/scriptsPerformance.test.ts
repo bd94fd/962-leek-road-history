@@ -372,7 +372,9 @@ describe('scripts/optimize-images.mjs — concurrency, incremental cache, --forc
     expect(run1.cachedCount).toBe(0);
     expect(fs.existsSync(cachePath)).toBe(true);
     // Cache file must never live inside optimizedDir
-    expect(fs.readdirSync(optimizedDir).every((f) => f.endsWith('.webp'))).toBe(true);
+    expect(
+      fs.readdirSync(optimizedDir).every((f) => f.endsWith('.webp') || f.endsWith('.avif'))
+    ).toBe(true);
 
     // Plant a stale file inside optimizedDir and rerun — cache hits AND stale file is pruned
     fs.writeFileSync(path.join(optimizedDir, 'stale.full.00000000.webp'), 'stale');

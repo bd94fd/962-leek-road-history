@@ -12,6 +12,9 @@ const DEFAULT_OPTIMIZED_DIR = path.join(DEFAULT_PUBLIC_IMAGES_DIR, 'optimized');
 const DEFAULT_MANIFEST_PATH = path.join(ROOT, 'src', 'data', 'imageManifest.json');
 const DEFAULT_VARIANTS_PATH = path.join(ROOT, 'src', 'data', 'imageVariants.json');
 const DEFAULT_HERO_VARIANT_PATH = path.join(ROOT, 'src', 'data', 'heroVariant.json');
+const DEFAULT_HERO_MANIFEST_PATH = path.join(ROOT, 'src', 'data', 'heroManifest.json');
+const DEFAULT_LOCAL_STORIES_PATH = path.join(ROOT, 'src', 'data', 'localStories.ts');
+const DEFAULT_EXPLORE_MEDIA_PATH = path.join(ROOT, 'src', 'data', 'exploreMedia.json');
 export const DEFAULT_CACHE_PATH = path.join(
   ROOT,
   'node_modules',
@@ -34,11 +37,13 @@ const LOSSLESS_DOCUMENTS = new Set([
   'tna_ir132_6_bucknall.png',
 ]);
 
-export const THUMB_WIDTHS = [480, 800, 1600];
+export const THUMB_WIDTHS = [480, 640, 800, 1600];
 export const THUMB_QUALITY = 78;
 export const PHOTO_FULL_QUALITY = 82;
 export const WEBP_EFFORT = 6;
-const CACHE_SCHEMA_VERSION = 1;
+export const AVIF_QUALITY = 55;
+export const AVIF_EFFORT = 4;
+const CACHE_SCHEMA_VERSION = 2;
 
 function sha256Hex(buffer) {
   return crypto.createHash('sha256').update(buffer).digest('hex');
@@ -89,6 +94,8 @@ function buildEncodingConfig(profile) {
     photoFullQuality: PHOTO_FULL_QUALITY,
     thumbQuality: THUMB_QUALITY,
     webpEffort: WEBP_EFFORT,
+    avifQuality: AVIF_QUALITY,
+    avifEffort: AVIF_EFFORT,
     thumbWidths: THUMB_WIDTHS,
   };
 }
@@ -116,9 +123,21 @@ function loadCache(cachePath) {
 function extractDerivativePaths(record) {
   const paths = [];
   if (record.full) paths.push({ key: 'full', rel: record.full });
+  if (record.thumbNative) paths.push({ key: 'thumbNative', rel: record.thumbNative });
   if (record.w480) paths.push({ key: 'w480', rel: record.w480 });
+  if (record.w640) paths.push({ key: 'w640', rel: record.w640 });
   if (record.w800) paths.push({ key: 'w800', rel: record.w800 });
   if (record.w1600) paths.push({ key: 'w1600', rel: record.w1600 });
+  if (record.avif && typeof record.avif === 'object') {
+    if (record.avif.full) paths.push({ key: 'avifFull', rel: record.avif.full });
+    if (record.avif.thumbNative) {
+      paths.push({ key: 'avifThumbNative', rel: record.avif.thumbNative });
+    }
+    if (record.avif.w480) paths.push({ key: 'avifW480', rel: record.avif.w480 });
+    if (record.avif.w640) paths.push({ key: 'avifW640', rel: record.avif.w640 });
+    if (record.avif.w800) paths.push({ key: 'avifW800', rel: record.avif.w800 });
+    if (record.avif.w1600) paths.push({ key: 'avifW1600', rel: record.avif.w1600 });
+  }
   return paths;
 }
 
@@ -165,6 +184,14 @@ async function tryReuseCachedEntry(cachedEntry, sourceSha256, encodingConfig, op
   };
 }
 
+export function extractExploreHeroFiles(localStoriesContent) {
+  const files = new Set();
+  for (const match of localStoriesContent.matchAll(/\bheroImageFile\s*:\s*['"]([^'"]+)['"]/g)) {
+    files.add(match[1]);
+  }
+  return [...files].sort((a, b) => a.localeCompare(b));
+}
+
 export async function optimizeImages(options = {}) {
   const {
     publicImagesDir = DEFAULT_PUBLIC_IMAGES_DIR,
@@ -172,6 +199,9 @@ export async function optimizeImages(options = {}) {
     manifestPath = DEFAULT_MANIFEST_PATH,
     variantsPath = DEFAULT_VARIANTS_PATH,
     heroVariantPath = DEFAULT_HERO_VARIANT_PATH,
+    heroManifestPath = options.manifestPath ? null : DEFAULT_HERO_MANIFEST_PATH,
+    localStoriesPath = options.manifestPath ? null : DEFAULT_LOCAL_STORIES_PATH,
+    exploreMediaPath = options.manifestPath ? null : DEFAULT_EXPLORE_MEDIA_PATH,
     cachePath = DEFAULT_CACHE_PATH,
     heroFile = HERO_FILE,
     concurrency = getDefaultConcurrency(),
@@ -236,7 +266,7 @@ export async function optimizeImages(options = {}) {
 
     const { width, height } = metadata;
 
-    const fullTask = basePipeline
+    const fullWebpTask = basePipeline
       .clone()
       .webp(
         isLossless
@@ -250,21 +280,83 @@ export async function optimizeImages(options = {}) {
         return { filename, bytes: buffer.length };
       });
 
-    const thumbTasks = THUMB_WIDTHS.filter((targetWidth) => width > targetWidth).map(
-      (targetWidth) =>
-        basePipeline
+    const needsThumbNative = width <= 800 || (isLossless && width <= 1600);
+    const needsFullAvif = width <= 1600 && !needsThumbNative;
+
+    const fullAvifTask = needsFullAvif
+      ? basePipeline
           .clone()
-          .resize({ width: targetWidth, withoutEnlargement: true })
+          .avif({ quality: AVIF_QUALITY, effort: AVIF_EFFORT })
+          .toBuffer()
+          .then(async (buffer) => {
+            const filename = `${baseName}.full.${shortHash(buffer)}.avif`;
+            await fs.promises.writeFile(path.join(optimizedDir, filename), buffer);
+            return { filename, bytes: buffer.length };
+          })
+      : Promise.resolve(null);
+
+    const thumbNativeWebpTask = needsThumbNative
+      ? basePipeline
+          .clone()
           .webp({ quality: THUMB_QUALITY, effort: WEBP_EFFORT })
           .toBuffer()
           .then(async (buffer) => {
-            const filename = `${baseName}.${targetWidth}w.${shortHash(buffer)}.webp`;
+            const filename = `${baseName}.thumb.${shortHash(buffer)}.webp`;
             await fs.promises.writeFile(path.join(optimizedDir, filename), buffer);
-            return { targetWidth, filename, bytes: buffer.length };
+            return { filename, bytes: buffer.length };
           })
+      : Promise.resolve(null);
+
+    const thumbNativeAvifTask = needsThumbNative
+      ? basePipeline
+          .clone()
+          .avif({ quality: AVIF_QUALITY, effort: AVIF_EFFORT })
+          .toBuffer()
+          .then(async (buffer) => {
+            const filename = `${baseName}.thumb.${shortHash(buffer)}.avif`;
+            await fs.promises.writeFile(path.join(optimizedDir, filename), buffer);
+            return { filename, bytes: buffer.length };
+          })
+      : Promise.resolve(null);
+
+    const thumbWidthsForImage = THUMB_WIDTHS.filter((targetWidth) => width > targetWidth);
+    const thumbWebpTasks = thumbWidthsForImage.map((targetWidth) =>
+      basePipeline
+        .clone()
+        .resize({ width: targetWidth, withoutEnlargement: true })
+        .webp({ quality: THUMB_QUALITY, effort: WEBP_EFFORT })
+        .toBuffer()
+        .then(async (buffer) => {
+          const filename = `${baseName}.${targetWidth}w.${shortHash(buffer)}.webp`;
+          await fs.promises.writeFile(path.join(optimizedDir, filename), buffer);
+          return { format: 'webp', targetWidth, filename, bytes: buffer.length };
+        })
     );
 
-    const [fullResult, ...thumbResults] = await Promise.all([fullTask, ...thumbTasks]);
+    const thumbAvifTasks = thumbWidthsForImage.map((targetWidth) =>
+      basePipeline
+        .clone()
+        .resize({ width: targetWidth, withoutEnlargement: true })
+        .avif({ quality: AVIF_QUALITY, effort: AVIF_EFFORT })
+        .toBuffer()
+        .then(async (buffer) => {
+          const filename = `${baseName}.${targetWidth}w.${shortHash(buffer)}.avif`;
+          await fs.promises.writeFile(path.join(optimizedDir, filename), buffer);
+          return { format: 'avif', targetWidth, filename, bytes: buffer.length };
+        })
+    );
+
+    const [fullResult, fullAvifResult, thumbNativeResult, thumbNativeAvifResult, ...thumbResults] =
+      await Promise.all([
+        fullWebpTask,
+        fullAvifTask,
+        thumbNativeWebpTask,
+        thumbNativeAvifTask,
+        ...thumbWebpTasks,
+        ...thumbAvifTasks,
+      ]);
+
+    const avifRecord = {};
 
     const record = {
       width,
@@ -274,23 +366,42 @@ export async function optimizeImages(options = {}) {
     };
 
     const generatedFilenames = [fullResult.filename];
-    let bytes480 = fullResult.bytes;
-    let bytes800 = fullResult.bytes;
-    let bytes1600 = fullResult.bytes;
+    if (fullAvifResult) {
+      avifRecord.full = `/images/optimized/${fullAvifResult.filename}`;
+      generatedFilenames.push(fullAvifResult.filename);
+    }
+    if (thumbNativeResult) {
+      record.thumbNative = `/images/optimized/${thumbNativeResult.filename}`;
+      generatedFilenames.push(thumbNativeResult.filename);
+    }
+    if (thumbNativeAvifResult) {
+      avifRecord.thumbNative = `/images/optimized/${thumbNativeAvifResult.filename}`;
+      generatedFilenames.push(thumbNativeAvifResult.filename);
+    }
+
+    let bytes480 = thumbNativeResult?.bytes ?? fullResult.bytes;
+    let bytes800 = thumbNativeResult?.bytes ?? fullResult.bytes;
+    let bytes1600 = thumbNativeResult?.bytes ?? fullResult.bytes;
 
     for (const thumb of thumbResults) {
       generatedFilenames.push(thumb.filename);
+      const rel = `/images/optimized/${thumb.filename}`;
+      const target = thumb.format === 'avif' ? avifRecord : record;
       if (thumb.targetWidth === 480) {
-        record.w480 = `/images/optimized/${thumb.filename}`;
-        bytes480 = thumb.bytes;
+        target.w480 = rel;
+        if (thumb.format === 'webp') bytes480 = thumb.bytes;
+      } else if (thumb.targetWidth === 640) {
+        target.w640 = rel;
       } else if (thumb.targetWidth === 800) {
-        record.w800 = `/images/optimized/${thumb.filename}`;
-        bytes800 = thumb.bytes;
+        target.w800 = rel;
+        if (thumb.format === 'webp') bytes800 = thumb.bytes;
       } else if (thumb.targetWidth === 1600) {
-        record.w1600 = `/images/optimized/${thumb.filename}`;
-        bytes1600 = thumb.bytes;
+        target.w1600 = rel;
+        if (thumb.format === 'webp') bytes1600 = thumb.bytes;
       }
     }
+
+    record.avif = avifRecord;
 
     return {
       file,
@@ -361,6 +472,42 @@ export async function optimizeImages(options = {}) {
     'utf8'
   );
 
+  if (heroManifestPath) {
+    const heroEntry = manifest.find((entry) => entry.file === heroFile);
+    if (!heroEntry) {
+      throw new Error(`Hero manifest entry "${heroFile}" not found in manifest`);
+    }
+    await fs.promises.writeFile(
+      heroManifestPath,
+      `${JSON.stringify(heroEntry, null, 2)}\n`,
+      'utf8'
+    );
+  }
+
+  if (exploreMediaPath && localStoriesPath && fs.existsSync(localStoriesPath)) {
+    const localStoriesContent = await fs.promises.readFile(localStoriesPath, 'utf8');
+    const exploreFiles = extractExploreHeroFiles(localStoriesContent);
+    const manifestByFile = new Map(manifest.map((entry) => [entry.file, entry]));
+    const exploreMedia = {};
+    for (const file of exploreFiles) {
+      const entry = manifestByFile.get(file);
+      const variant = sortedVariants[file];
+      if (!entry || !variant) {
+        throw new Error(`Explore media file "${file}" missing from imageManifest/imageVariants`);
+      }
+      exploreMedia[file] = {
+        file: entry.file,
+        alt: entry.alt,
+        variant,
+      };
+    }
+    await fs.promises.writeFile(
+      exploreMediaPath,
+      `${JSON.stringify(exploreMedia, null, 2)}\n`,
+      'utf8'
+    );
+  }
+
   if (cachePath) {
     await fs.promises.mkdir(path.dirname(cachePath), { recursive: true });
     const sortedCacheEntries = Object.fromEntries(
@@ -391,7 +538,7 @@ export async function optimizeImages(options = {}) {
   if (!silent) {
     const mb = (bytes) => (bytes / (1024 * 1024)).toFixed(2);
     console.log(
-      `Optimized ${manifest.length} images (${encodedCount} encoded, ${cachedCount} cached, concurrency=${concurrency}) -> ${generatedFiles.size} WebP derivatives in public/images/optimized/ (pruned ${prunedCount} stale).`
+      `Optimized ${manifest.length} images (${encodedCount} encoded, ${cachedCount} cached, concurrency=${concurrency}) -> ${generatedFiles.size} WebP + AVIF derivatives in public/images/optimized/ (pruned ${prunedCount} stale).`
     );
     console.log(
       `Size summary: originals ${mb(totalOriginalBytes)} MiB | full WebP ${mb(totalFullWebpBytes)} MiB | 1600w set ${mb(total1600Bytes)} MiB | 800w set ${mb(total800Bytes)} MiB | 480w set ${mb(total480Bytes)} MiB`
