@@ -69,7 +69,7 @@ import { SOURCES } from '../data/sources';
 import type { GalleryItem } from '../data/types';
 import { matchesLandmarkQuery, normalizeQuery } from '../utils/archiveSearch';
 import { copyTextToClipboard } from '../utils/citationFormat';
-import { buildHashState, type MapUrlParams } from '../utils/hashState';
+import { buildHashState, DEFAULT_HISTORIC_OPACITY, type MapUrlParams } from '../utils/hashState';
 import { prefersReducedMotion } from '../utils/motion';
 import {
   computePolygonAreaSqMeters,
@@ -271,7 +271,9 @@ export default function HistoricMapTab({
   );
   const [tileMode, setTileMode] = useState<'live' | 'local'>('live');
   const [comparisonMode, setComparisonMode] = useState<'fade' | 'split'>('fade');
-  const [historicOpacity, setHistoricOpacity] = useState<number>(initialMapParams?.opacity ?? 65);
+  const [historicOpacity, setHistoricOpacity] = useState<number>(
+    initialMapParams?.opacity ?? DEFAULT_HISTORIC_OPACITY
+  );
   const [splitPercent, setSplitPercent] = useState<number>(50);
   const [selectedTrailId, setSelectedTrailId] = useState<WalkingAdventureId | null>(
     activeTrailId ?? null
@@ -294,7 +296,9 @@ export default function HistoricMapTab({
   const [tourActive, setTourActive] = useState<boolean>(Boolean(initialMapParams?.tour));
   const [tourStepIndex, setTourStepIndex] = useState<number>(() => {
     const step = initialMapParams?.tourStep;
-    return step && step >= 1 ? step - 1 : 0;
+    const tour = GUIDED_TOURS.find((t) => t.id === initialValidTour) ?? GUIDED_TOURS[0];
+    if (!step || step < 1) return 0;
+    return Math.max(0, Math.min(tour.stops.length - 1, step - 1));
   });
   const [railMode, setRailMode] = useState<'tour' | 'landmark'>(
     initialMapParams?.tour ? 'tour' : 'landmark'
@@ -606,16 +610,86 @@ export default function HistoricMapTab({
     ]
   );
 
+  const serializeMapParamsKey = useCallback((params?: MapUrlParams): string => {
+    const base = params?.base ?? 'osm';
+    const historic = params?.historic ?? 'nls-6inch';
+    const opacity = params?.opacity ?? DEFAULT_HISTORIC_OPACITY;
+    const wms = [...(params?.wms ?? [])].sort().join(',');
+    const outline = params?.outline ?? true;
+    const pinFilterVal = params?.pinFilter ?? 'All';
+    const tour = params?.tour ?? '';
+    const tourStep = tour ? (params?.tourStep ?? 1) : '';
+    return `${base}|${historic}|${opacity}|${wms}|${outline}|${pinFilterVal}|${tour}|${tourStep}`;
+  }, []);
+
   // Sync map layer/tour state back to URL hash via App.tsx
   const mapParamsSyncMountedRef = useRef(false);
+  const lastEmittedMapKeyRef = useRef<string>(serializeMapParamsKey(initialMapParams));
+  const suppressOutboundSyncRef = useRef(false);
+
+  // Reactively apply external initialMapParams updates (e.g. Global Search tour hits, browser Back/Forward)
+  const inboundSyncMountedRef = useRef(false);
   useEffect(() => {
-    if (!onMapStateChange || !isActive) return;
-    if (!mapParamsSyncMountedRef.current) {
-      mapParamsSyncMountedRef.current = true;
+    if (!inboundSyncMountedRef.current) {
+      inboundSyncMountedRef.current = true;
       return;
     }
-    onMapStateChange(buildCurrentMapUrlParams(), true);
-  }, [buildCurrentMapUrlParams, onMapStateChange, isActive]);
+    const incomingKey = serializeMapParamsKey(initialMapParams);
+    if (incomingKey === lastEmittedMapKeyRef.current) {
+      return;
+    }
+    suppressOutboundSyncRef.current = true;
+    lastEmittedMapKeyRef.current = incomingKey;
+
+    const incomingTourId = initialMapParams?.tour;
+    const matchedTour = incomingTourId
+      ? GUIDED_TOURS.find((t) => t.id === incomingTourId)
+      : undefined;
+
+    if (matchedTour) {
+      const requestedStep = initialMapParams?.tourStep ?? 1;
+      const clampedIndex = Math.max(0, Math.min(matchedTour.stops.length - 1, requestedStep - 1));
+      setTourActive(true);
+      setRailMode('tour');
+      applyTourStop(clampedIndex, matchedTour.id);
+      if (initialMapParams?.base !== undefined) setBaseLayerId(initialMapParams.base);
+      if (initialMapParams?.historic !== undefined) setHistoricLayerId(initialMapParams.historic);
+      if (initialMapParams?.opacity !== undefined) setHistoricOpacity(initialMapParams.opacity);
+      if (initialMapParams?.wms !== undefined) setActiveWmsIds([...initialMapParams.wms]);
+      if (initialMapParams?.outline !== undefined) setShowTerraceOutline(initialMapParams.outline);
+      if (initialMapParams?.pinFilter !== undefined) setPinFilter(initialMapParams.pinFilter);
+    } else {
+      setTourActive(false);
+      setRailMode('landmark');
+      setBaseLayerId(initialMapParams?.base ?? 'osm');
+      setHistoricLayerId(initialMapParams?.historic ?? 'nls-6inch');
+      setHistoricOpacity(initialMapParams?.opacity ?? DEFAULT_HISTORIC_OPACITY);
+      setActiveWmsIds(initialMapParams?.wms ? [...initialMapParams.wms] : []);
+      setShowTerraceOutline(initialMapParams?.outline ?? true);
+      setPinFilter(initialMapParams?.pinFilter ?? 'All');
+    }
+  }, [initialMapParams, serializeMapParamsKey, applyTourStop]);
+
+  useEffect(() => {
+    if (!onMapStateChange || !isActive) return;
+    const currentParams = buildCurrentMapUrlParams();
+    const currentKey = serializeMapParamsKey(currentParams);
+    if (!mapParamsSyncMountedRef.current) {
+      mapParamsSyncMountedRef.current = true;
+      lastEmittedMapKeyRef.current = currentKey;
+      return;
+    }
+    if (suppressOutboundSyncRef.current) {
+      suppressOutboundSyncRef.current = false;
+      lastEmittedMapKeyRef.current = currentKey;
+      return;
+    }
+    if (currentKey === lastEmittedMapKeyRef.current) {
+      return;
+    }
+    lastEmittedMapKeyRef.current = currentKey;
+    onMapStateChange(currentParams, true);
+  }, [buildCurrentMapUrlParams, serializeMapParamsKey, onMapStateChange, isActive]);
 
   const handleCopyMapLink = useCallback(
     async (landmarkIdOverride?: string) => {

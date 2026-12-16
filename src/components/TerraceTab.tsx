@@ -791,6 +791,70 @@ export default function TerraceTab({
           items={resolveEvidenceItems(TERRACE_EVIDENCE.geometry)}
           onSelectImage={onSelectImage}
         />
+
+        {isPrinting && (
+          <section
+            aria-label="Complete 41-Bay Trent Terrace Ledger"
+            className="pt-4 border-t border-[#DFD8CC] space-y-2"
+          >
+            <h3 className="text-base font-bold text-[#1E1C1A]">
+              Complete 41-Bay Trent Terrace Ledger (Print Summary)
+            </h3>
+            <p className="text-xs text-[#57524C]">
+              All 41 physical bays along Leek Road (21 southern bays 938/938a–978, central passage,
+              and 20 northern bays 980–1018).
+            </p>
+            <table className="w-full text-left text-xs border-collapse border border-[#DFD8CC]">
+              <thead>
+                <tr className="bg-[#F7F4EE] border-b border-[#DFD8CC]">
+                  <th scope="col" className="px-2 py-1.5 font-semibold border-r border-[#DFD8CC]">
+                    Bay #
+                  </th>
+                  <th scope="col" className="px-2 py-1.5 font-semibold border-r border-[#DFD8CC]">
+                    Block
+                  </th>
+                  <th scope="col" className="px-2 py-1.5 font-semibold border-r border-[#DFD8CC]">
+                    Postal Address
+                  </th>
+                  <th scope="col" className="px-2 py-1.5 font-semibold border-r border-[#DFD8CC]">
+                    Passage Position
+                  </th>
+                  <th scope="col" className="px-2 py-1.5 font-semibold">
+                    Pre-1950s Numbering Bridge
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                {TERRACE_BAYS.map((bay) => (
+                  <tr
+                    key={bay.displayLabel}
+                    className={`border-b border-[#DFD8CC] ${bay.isTarget ? 'bg-[#FFFBF4] font-semibold' : ''}`}
+                  >
+                    <td className="px-2 py-1 font-mono-ref border-r border-[#DFD8CC]">
+                      {bay.bayIndexFromRiver}
+                    </td>
+                    <td className="px-2 py-1 border-r border-[#DFD8CC]">
+                      {bay.block === 'south' ? 'Southern' : 'Northern'}
+                    </td>
+                    <td className="px-2 py-1 font-mono-ref border-r border-[#DFD8CC]">
+                      {bay.postalAddresses.join(' / ')} Leek Road
+                      {bay.isTarget ? ' (Target)' : ''}
+                    </td>
+                    <td className="px-2 py-1 border-r border-[#DFD8CC]">
+                      {bay.positionFromPassage}{' '}
+                      {bay.block === 'south' ? 'S of passage' : 'N of passage'}
+                    </td>
+                    <td className="px-2 py-1">
+                      {bay.numberingBridge.status === 'proven'
+                        ? `No. ${bay.numberingBridge.pre1950sNumber} Trent Terrace (${bay.numberingBridge.primaryArchiveRef})`
+                        : `Unproven — ${bay.numberingBridge.reason}`}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </section>
+        )}
       </section>
 
       <section className="grid grid-cols-1 md:grid-cols-2 gap-6">

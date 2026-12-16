@@ -126,7 +126,7 @@ export function HorizontalScrollStrip({
             type="button"
             onClick={() => handleNudge(-1)}
             aria-label={`Scroll ${nudgeLabel} left`}
-            className="pointer-events-auto inline-flex items-center justify-center w-7 h-7 rounded-full bg-white/95 text-[#1E1C1A] border border-control-border shadow-xs hover:bg-[#EFEAE0] cursor-pointer"
+            className="pointer-events-auto inline-flex items-center justify-center w-11 h-11 rounded-full bg-white/95 text-[#1E1C1A] border border-control-border shadow-xs hover:bg-[#EFEAE0] cursor-pointer"
           >
             <ChevronLeft className="w-4 h-4" aria-hidden="true" />
           </button>
@@ -145,7 +145,7 @@ export function HorizontalScrollStrip({
             type="button"
             onClick={() => handleNudge(1)}
             aria-label={`Scroll ${nudgeLabel} right`}
-            className="pointer-events-auto inline-flex items-center justify-center w-7 h-7 rounded-full bg-white/95 text-[#1E1C1A] border border-control-border shadow-xs hover:bg-[#EFEAE0] cursor-pointer"
+            className="pointer-events-auto inline-flex items-center justify-center w-11 h-11 rounded-full bg-white/95 text-[#1E1C1A] border border-control-border shadow-xs hover:bg-[#EFEAE0] cursor-pointer"
           >
             <ChevronRight className="w-4 h-4" aria-hidden="true" />
           </button>

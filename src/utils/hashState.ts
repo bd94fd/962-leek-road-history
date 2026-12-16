@@ -68,9 +68,12 @@ const VALID_GALLERY_SORTS: readonly HashGallerySort[] = [
   'caption-asc',
 ];
 const VALID_LICENCE_TIERS: readonly HashLicenceTier[] = ['All', 'open', 'public-domain', 'private'];
+export const DEFAULT_HISTORIC_OPACITY = 65;
+
 const VALID_TIMELINE_ERAS: readonly HashTimelineEra[] = [
   'All',
   'Medieval',
+  'Georgian',
   'Victorian',
   'Edwardian & WWI',
   'Interwar & WWII',
@@ -354,7 +357,7 @@ export function buildHashState(state: ArchiveUrlState): string {
     mapParams &&
       ((mapParams.base && mapParams.base !== 'osm') ||
         (mapParams.historic && mapParams.historic !== 'nls-6inch') ||
-        (mapParams.opacity !== undefined && mapParams.opacity !== 55) ||
+        (mapParams.opacity !== undefined && mapParams.opacity !== DEFAULT_HISTORIC_OPACITY) ||
         (mapParams.wms && mapParams.wms.length > 0) ||
         mapParams.outline === false ||
         (mapParams.pinFilter && mapParams.pinFilter !== 'All') ||
@@ -404,7 +407,7 @@ export function buildHashState(state: ArchiveUrlState): string {
     if (mapParams.historic && mapParams.historic !== 'nls-6inch') {
       params.set('historic', mapParams.historic);
     }
-    if (mapParams.opacity !== undefined && mapParams.opacity !== 55) {
+    if (mapParams.opacity !== undefined && mapParams.opacity !== DEFAULT_HISTORIC_OPACITY) {
       params.set('opacity', String(Math.round(mapParams.opacity)));
     }
     if (mapParams.wms && mapParams.wms.length > 0) {

@@ -5,11 +5,23 @@ export type GallerySortOrder = 'archive' | 'date-asc' | 'date-desc' | 'caption-a
 
 export type LicenceTier = 'All' | 'open' | 'public-domain' | 'private';
 
+export type GalleryEraFacet =
+  'All' | 'pre-1900' | '1900-1949' | '1950s-1960s' | '1970s-1990s' | '2000s-2020s';
+
 export const GALLERY_SORT_OPTIONS: readonly { value: GallerySortOrder; label: string }[] = [
-  { value: 'archive', label: 'Archive order' },
+  { value: 'archive', label: 'Featured' },
   { value: 'date-asc', label: 'Oldest first' },
   { value: 'date-desc', label: 'Newest first' },
   { value: 'caption-asc', label: 'Caption A–Z' },
+];
+
+export const GALLERY_ERA_OPTIONS: readonly { value: GalleryEraFacet; label: string }[] = [
+  { value: 'All', label: 'All eras' },
+  { value: 'pre-1900', label: 'Pre-1900' },
+  { value: '1900-1949', label: '1900-1949' },
+  { value: '1950s-1960s', label: '1950s-1960s' },
+  { value: '1970s-1990s', label: '1970s-1990s' },
+  { value: '2000s-2020s', label: '2000s-2020s' },
 ];
 
 export const LICENCE_TIER_OPTIONS: readonly { value: LicenceTier; label: string }[] = [
@@ -18,6 +30,22 @@ export const LICENCE_TIER_OPTIONS: readonly { value: LicenceTier; label: string 
   { value: 'public-domain', label: 'Public domain' },
   { value: 'private', label: 'Private archive' },
 ];
+
+/**
+ * Curated lead filenames placed at the front of the default Featured / Archive order
+ * so representative October 1964 Bert Bentley photographs open the gallery ahead of
+ * technical document scans such as `epc_962_leek_road.png`.
+ */
+export const FEATURED_GALLERY_LEAD_FILES: readonly string[] = [
+  'pasttrack_1964_trent_terrace_front.png',
+  'pasttrack_1964_trent_terrace_rear.png',
+  'pasttrack_1964_bucknall_park_view.png',
+  'pasttrack_1964_bowling_greens_terrace.png',
+];
+
+const FEATURED_LEAD_RANK = new Map<string, number>(
+  FEATURED_GALLERY_LEAD_FILES.map((file, idx) => [file, idx])
+);
 
 /**
  * Classifies an image licence string into a user-facing filter tier.
@@ -38,6 +66,7 @@ export function getLicenceTier(license: ImageLicense): Exclude<LicenceTier, 'All
 
 export function getLicenceShortBadge(license: ImageLicense): string {
   switch (license) {
+    case 'CC BY 4.0':
     case 'CC BY-SA 2.0':
     case 'CC BY-SA 4.0':
       return license;
@@ -67,6 +96,27 @@ export function parseGalleryDateYear(dateText: string): number | null {
 }
 
 /**
+ * Returns true if the gallery item's date falls within the selected era facet.
+ */
+export function matchesGalleryEra(dateText: string, era: GalleryEraFacet): boolean {
+  if (era === 'All') return true;
+  const year = parseGalleryDateYear(dateText);
+  if (year === null) return false;
+  switch (era) {
+    case 'pre-1900':
+      return year < 1900;
+    case '1900-1949':
+      return year >= 1900 && year <= 1949;
+    case '1950s-1960s':
+      return year >= 1950 && year <= 1969;
+    case '1970s-1990s':
+      return year >= 1970 && year <= 1999;
+    case '2000s-2020s':
+      return year >= 2000;
+  }
+}
+
+/**
  * Reverse lookup mapping any gallery filename referenced by `MAP_LANDMARKS`
  * (primary `imageFile` or `secondaryImageFiles`) to its landmark ID.
  */
@@ -93,7 +143,22 @@ export function sortGalleryItems(
   sortOrder: GallerySortOrder
 ): GalleryItem[] {
   if (sortOrder === 'archive') {
-    return [...items];
+    const leads: GalleryItem[] = [];
+    const regular: GalleryItem[] = [];
+    const trailingDocs: GalleryItem[] = [];
+    for (const item of items) {
+      if (FEATURED_LEAD_RANK.has(item.file)) {
+        leads.push(item);
+      } else if (item.file === 'epc_962_leek_road.png') {
+        trailingDocs.push(item);
+      } else {
+        regular.push(item);
+      }
+    }
+    leads.sort(
+      (a, b) => (FEATURED_LEAD_RANK.get(a.file) ?? 0) - (FEATURED_LEAD_RANK.get(b.file) ?? 0)
+    );
+    return [...leads, ...regular, ...trailingDocs];
   }
   const copy = [...items];
   if (sortOrder === 'caption-asc') {

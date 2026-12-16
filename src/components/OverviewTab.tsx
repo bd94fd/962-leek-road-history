@@ -2,6 +2,7 @@ import { ExternalLink, Film, Pickaxe } from 'lucide-react';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import {
   AUDIT_CORRECTIONS,
+  GEOLOGY_SOURCE_IDS,
   HERO_GALLERY_ITEM,
   KEY_FACTS,
   RESIDENT_SUMMARY,
@@ -326,24 +327,7 @@ export default function OverviewTab({
             superseding earlier site <strong>0363</strong>.
           </p>
           <div className="pt-2 border-t border-[#DFD8CC] space-y-2">
-            <CitationList
-              sourceIds={[
-                'bgs_geology',
-                'bgs_boreholes_1971_cromer',
-                'bgs_boreholes_1973_leek_rd',
-                'bgs_boreholes_1974_sewer',
-                'bgs_boreholes_1981_1044',
-                'coal_authority_2026',
-                'ea_flood_warning',
-                'ea_station_4040',
-                'ea_flood_alert_033waf309',
-                'planning_caldon_conservation_21',
-                'planning_stoke_aqma_35060',
-                'brownfield_61283',
-                'brownfield_0363',
-              ]}
-              compact
-            />
+            <CitationList sourceIds={GEOLOGY_SOURCE_IDS} compact />
             <EvidencePills
               items={OVERVIEW_EVIDENCE_STUBS.geology_mining}
               onSelectImage={openOverviewEvidence}

@@ -376,7 +376,7 @@ describe('962 Leek Road House History Archive — Bundle 4 & regression tests', 
         expect(filterBtn.getAttribute('aria-pressed')).toBe('true');
 
         const figures = screen.getAllByRole('figure');
-        expect(figures).toHaveLength(expectedCount);
+        expect(figures).toHaveLength(Math.min(expectedCount, 24));
         expect(figures[0].className).toContain('gallery-card');
         expect(figures[0].querySelector('button[type="button"]')).toBeTruthy();
         expect(figures[0].innerHTML).not.toContain('line-clamp-2');
@@ -412,9 +412,14 @@ describe('962 Leek Road House History Archive — Bundle 4 & regression tests', 
     await user.click(screen.getByRole('tab', { name: `Pictures (${totalGallery})` }));
     await screen.findByRole('button', { name: `All (${totalGallery})` });
 
+    const initialFigures = screen.getAllByRole('figure');
+    expect(initialFigures).toHaveLength(24);
+    expect(screen.queryByTestId('gallery-load-sentinel')).toBeNull();
+
+    // Expanding all remaining plates renders the full grid
+    await user.click(screen.getByRole('button', { name: /Show all remaining/i }));
     const allFigures = screen.getAllByRole('figure');
     expect(allFigures).toHaveLength(totalGallery);
-    expect(screen.queryByTestId('gallery-load-sentinel')).toBeNull();
 
     const gridContainer = must(allFigures[0].parentElement, 'gridContainer');
     expect(gridContainer.className).toContain('grid');
@@ -463,7 +468,7 @@ describe('962 Leek Road House History Archive — Bundle 4 & regression tests', 
     await user.click(
       screen.getByRole('button', { name: `Historic Photographs (${historicCount})` })
     );
-    expect(screen.getAllByRole('figure')).toHaveLength(historicCount);
+    expect(screen.getAllByRole('figure')).toHaveLength(Math.min(historicCount, 24));
     expect(screen.queryByTestId('gallery-load-sentinel')).toBeNull();
   });
 
@@ -514,12 +519,12 @@ describe('962 Leek Road House History Archive — Bundle 4 & regression tests', 
     );
     await user.click(firstCardBtn);
 
-    expect(screen.getByText('epc_962_leek_road.png')).toBeTruthy();
+    expect(screen.getByText('pasttrack_1964_trent_terrace_front.png')).toBeTruthy();
     expect(screen.getByText(`1 of ${totalGallery}`)).toBeTruthy();
 
     await user.keyboard('{ArrowRight}');
     expect(screen.getByText(`2 of ${totalGallery}`)).toBeTruthy();
-    expect(screen.getByText(GALLERY_ITEMS[1].file)).toBeTruthy();
+    expect(screen.getByText('pasttrack_1964_trent_terrace_rear.png')).toBeTruthy();
 
     await user.keyboard('{ArrowLeft}');
     expect(screen.getByText(`1 of ${totalGallery}`)).toBeTruthy();
@@ -531,7 +536,7 @@ describe('962 Leek Road House History Archive — Bundle 4 & regression tests', 
     );
     const lightboxWebpSource = openDialog.querySelector('picture > source[type="image/webp"]');
     expect(lightboxWebpSource?.getAttribute('srcset')).toContain(
-      '/images/optimized/epc_962_leek_road.thumb.'
+      '/images/optimized/pasttrack_1964_trent_terrace_front.'
     );
 
     // Close via backdrop click
@@ -1255,7 +1260,11 @@ describe('962 Leek Road House History Archive — Bundle 4 & regression tests', 
     expect(button.hasAttribute('aria-label')).toBe(false);
     expect(button.getAttribute('aria-labelledby')).toBe(figcaption.getAttribute('id'));
     expect(button.querySelector('div, p, figcaption')).toBeNull();
-    expect(button.querySelector('img')?.getAttribute('alt')).toBe(GALLERY_ITEMS[0].alt);
+    const leadGalleryItem = must(
+      GALLERY_ITEMS.find((item) => item.file === 'pasttrack_1964_trent_terrace_front.png'),
+      'leadGalleryItem'
+    );
+    expect(button.querySelector('img')?.getAttribute('alt')).toBe(leadGalleryItem.alt);
   });
 
   it('supports accessible counter text, label-in-name zoom button, and keyboard panning when zoomed in LightboxModal', async () => {

@@ -388,7 +388,6 @@ export default function StoryReaderModal({
                 type="button"
                 onClick={() => {
                   stopSpeech();
-                  onClose();
                   onShowOnMap(story.landmarkId);
                 }}
                 aria-label="Show on Map"
