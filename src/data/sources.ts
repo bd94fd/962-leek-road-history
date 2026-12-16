@@ -861,6 +861,42 @@ export const SOURCES = {
     url: 'https://maps.nls.uk/',
     accessNote: 'Open in browser; automated checks receive HTTP 405.',
   },
+  nls_os_6inch_1st: {
+    id: 'nls_os_6inch_1st',
+    label: 'NLS OS Six-Inch 1st Ed. Staffordshire (1874–1890, Staffs XII.SW)',
+    repository: 'National Library of Scotland / The National Archives',
+    sourceTier: 'official',
+    archiveRef: 'OS 6-inch 1st Ed. Staffs XII.SW (SJ 898 477)',
+    url: 'https://maps.nls.uk/os/6inch-england-and-wales/',
+    accessNote: 'Open in browser; live tiles served via mapseries-tilesets.s3.amazonaws.com.',
+  },
+  nls_os_25inch_staffs: {
+    id: 'nls_os_25inch_staffs',
+    label: 'NLS OS 25-inch Staffordshire (1898–1900, Staffs XII.14)',
+    repository: 'National Library of Scotland / The National Archives',
+    sourceTier: 'official',
+    archiveRef: 'OS 25-inch Staffs XII.14 (Plot 610, SJ 898 477)',
+    url: 'https://maps.nls.uk/os/25inch-england-and-wales/',
+    accessNote: 'Open in browser; live tiles served via mapseries-tilesets.s3.amazonaws.com.',
+  },
+  nls_os_25k_first_series: {
+    id: 'nls_os_25k_first_series',
+    label: 'NLS OS 1:25,000 First Series Colour (1937–1961, SJ 84 & SJ 94)',
+    repository: 'National Library of Scotland / The National Archives',
+    sourceTier: 'official',
+    archiveRef: 'OS 1:25,000 Provisional / First Series SJ 84 & SJ 94',
+    url: 'https://maps.nls.uk/os/25k-gb-1937-61/',
+    accessNote: 'Open in browser; live TMS tiles served via mapseries-tilesets.s3.amazonaws.com.',
+  },
+  nls_os_natgrid_10k: {
+    id: 'nls_os_natgrid_10k',
+    label: 'NLS OS 1:10,560 National Grid (1949–1969, SJ84NE & SJ94NW)',
+    repository: 'National Library of Scotland / The National Archives',
+    sourceTier: 'official',
+    archiveRef: 'OS 1:10,560 National Grid SJ84NE & SJ94NW',
+    url: 'https://maps.nls.uk/os/6inch-national-grid/',
+    accessNote: 'Open in browser; live tiles served via mapseries-tilesets.s3.amazonaws.com.',
+  },
   historic_england_aerials: {
     id: 'historic_england_aerials',
     label: 'Historic England Aerial Photo Explorer (SJ 898 477)',
@@ -2341,6 +2377,474 @@ export const SOURCES = {
     sourceTier: 'primary',
     archiveRef: 'EPW036108',
     url: 'https://www.britainfromabove.org.uk/en/image/EPW036108',
+  },
+  pasttrack_48496: {
+    id: 'pasttrack_48496',
+    label:
+      'Past Track 48496 (Roy Lewis-916) — c.1910–1916 postcard of Werrington Windmill franked to Milton (48496)',
+    repository: 'Roy Lewis Postcard Collection / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 48496 (Roy Lewis-916)',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=48496',
+  },
+  pasttrack_48753: {
+    id: 'pasttrack_48753',
+    label:
+      'Past Track 48753 (Roy Lewis-919) — c.1940–1944 postcard of Windmill Hotel, Werrington written from Bucknall (48753)',
+    repository: 'Roy Lewis Postcard Collection / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 48753 (Roy Lewis-919)',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=48753',
+  },
+  pasttrack_11571: {
+    id: 'pasttrack_11571',
+    label:
+      'Past Track 11571 (40/11571) — 1900–1920 William Blake view of Brook House, Bucknall (11571)',
+    repository: 'Staffordshire Past Track (William Blake Collection)',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 11571 (40/11571)',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=11571',
+  },
+  pasttrack_11573: {
+    id: 'pasttrack_11573',
+    label:
+      'Past Track 11573 (40/11573) — 1900–1920 William Blake oblique view of Brook House, Bucknall (11573)',
+    repository: 'Staffordshire Past Track (William Blake Collection)',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 11573 (40/11573)',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=11573',
+  },
+  pasttrack_11671: {
+    id: 'pasttrack_11671',
+    label:
+      'Past Track 11671 (40/11671) — 1900–1940 William Blake architectural study of Brook House, Bucknall (11671)',
+    repository: 'Staffordshire Past Track (William Blake Collection)',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 11671 (40/11671)',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=11671',
+  },
+  pasttrack_12310: {
+    id: 'pasttrack_12310',
+    label:
+      'Past Track 12310 (40/12310) — 1930–1940 William Blake photograph of Brook House, Bucknall (12310)',
+    repository: 'Staffordshire Past Track (William Blake Collection)',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 12310 (40/12310)',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=12310',
+  },
+  pasttrack_49558: {
+    id: 'pasttrack_49558',
+    label:
+      'Past Track 49558 (D1.18311838-11) — 1955–1956 photograph of St Mary’s Parish Church, Bucknall (49558)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 49558 (D1.18311838-11)',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=49558',
+  },
+  pasttrack_49561: {
+    id: 'pasttrack_49561',
+    label:
+      'Past Track 49561 (D1.18311838-14) — 1955–1956 portrait of Rev. E. K. Victor Pearce, Rector of St Mary’s, Bucknall (49561)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 49561 (D1.18311838-14)',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=49561',
+  },
+  pasttrack_21428: {
+    id: 'pasttrack_21428',
+    label:
+      'Past Track 21428 (MH03) — 1950–1959 photograph of Bucknall midwife Nurse Rhoda Hordern tending mother and newborn (21428)',
+    repository: 'Martyn Hordern Collection / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 21428 (MH03)',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=21428',
+  },
+  pasttrack_33292: {
+    id: 'pasttrack_33292',
+    label:
+      'Past Track 33292 (D4998/B/4/1) — 1937 group photograph of senior staff outside J & G Meakin Ltd, Eagle Pottery, Hanley (33292)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 33292 (D4998/B/4/1)',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=33292',
+  },
+  pasttrack_513: {
+    id: 'pasttrack_513',
+    label:
+      'Past Track 513 (5/513) — 1940–1960 view of the Caldon Canal running past a potbank near Lichfield Street, Hanley (513)',
+    repository: 'Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 513 (5/513)',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=513',
+  },
+  pasttrack_16266: {
+    id: 'pasttrack_16266',
+    label:
+      'Past Track 16266 (88/16266) — 1900–1901 group portrait of pottery mouldmakers, possibly Johnson Brothers, Joiners Square (16266)',
+    repository: 'Prince Collection / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 16266 (88/16266)',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=16266',
+  },
+  pasttrack_26617: {
+    id: 'pasttrack_26617',
+    label:
+      'Past Track 26617 (P2008.001.108-10) — 1950–1960 photograph of Grove Junior School off Keelings Road, Northwood, Hanley (26617)',
+    repository: 'Stoke-on-Trent Education Department / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 26617 (P2008.001.108-10)',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=26617',
+  },
+  pasttrack_6637: {
+    id: 'pasttrack_6637',
+    label:
+      'Past Track 6637 (5/6637) — 1946 portrait of Northwood Church of England School reserve football team, Hanley (6637)',
+    repository: 'Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 6637 (5/6637)',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=6637',
+  },
+  pasttrack_21968: {
+    id: 'pasttrack_21968',
+    label:
+      'Past Track 21968 (171/21968) — 1950–1959 view of Millfield Junction where the Adderley Green & Bucknall branch diverged (21968)',
+    repository: 'Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 21968 (171/21968)',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=21968',
+  },
+  pasttrack_7072: {
+    id: 'pasttrack_7072',
+    label:
+      'Past Track 7072 (5/7072) — 1900 view of Burslem Co-operative Society shop and Post Office on Birches Head Road (7072)',
+    repository: 'Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 7072 (5/7072)',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=7072',
+  },
+  pasttrack_30530: {
+    id: 'pasttrack_30530',
+    label:
+      'Past Track 30530 (P2016.003.0148) — 1900–1910 view of Josiah Hardman’s railway wagons on the bridge over the Caldon Canal, Milton (30530)',
+    repository: 'Basil S. Jeuda Collection / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 30530 (P2016.003.0148)',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=30530',
+  },
+  pasttrack_31632: {
+    id: 'pasttrack_31632',
+    label:
+      'Past Track 31632 (P2016.003.0103) — 1900–1910 view of a Hardman open-cab pannier tank locomotive on the Leek Line at Milton (31632)',
+    repository: 'Basil S. Jeuda Collection / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 31632 (P2016.003.0103)',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=31632',
+  },
+  pasttrack_48513: {
+    id: 'pasttrack_48513',
+    label:
+      'Past Track 48513 (P2023.006.0004) — 1915–1920 military funeral procession at Milton Crossroads looking north along Leek Road (48513)',
+    repository: 'Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 48513 (P2023.006.0004)',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=48513',
+  },
+  pasttrack_30539: {
+    id: 'pasttrack_30539',
+    label:
+      'Past Track 30539 (P2016.003.0139) — 1930–1940 view of the Caldon Canal and Johnson Brothers pottery narrowboats at Milton (30539)',
+    repository: 'Basil S. Jeuda Collection / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 30539 (P2016.003.0139)',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=30539',
+  },
+  pasttrack_10682: {
+    id: 'pasttrack_10682',
+    label:
+      'Past Track 10682 (5/10682) — 1960 view of the medieval cruck-built house on Easters Road, Milton before demolition (10682)',
+    repository: 'Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 10682 (5/10682)',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=10682',
+  },
+  pasttrack_33178: {
+    id: 'pasttrack_33178',
+    label:
+      'Past Track 33178 (SD1480/033-19) — June 1964 Bert Bentley view of the entrance and ticket office at Milton Railway Station (33178)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 33178 (SD1480/033-19)',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=33178',
+  },
+  pasttrack_33141: {
+    id: 'pasttrack_33141',
+    label:
+      'Past Track 33141 (SD1480/033-24) — June 1964 Bert Bentley view north from Milton Station platform towards Leek New Road bridge (33141)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 33141 (SD1480/033-24)',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=33141',
+  },
+  pasttrack_33171: {
+    id: 'pasttrack_33171',
+    label:
+      'Past Track 33171 (SD1480/031-21) — June 1964 Bert Bentley view north along the Caldon Canal from Leek Road bridge, Milton (33171)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 33171 (SD1480/031-21)',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=33171',
+  },
+  pasttrack_33196: {
+    id: 'pasttrack_33196',
+    label:
+      'Past Track 33196 (SD1480/035-09) — June 1964 Bert Bentley view of British Aluminium rolling mills on Redhills Road, Milton (33196)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 33196 (SD1480/035-09)',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=33196',
+  },
+  pasttrack_33157: {
+    id: 'pasttrack_33157',
+    label:
+      'Past Track 33157 (SD1480/033-07) — June 1964 Bert Bentley view of Millrise Congregational Chapel from Leek Road corner, Milton (33157)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 33157 (SD1480/033-07)',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=33157',
+  },
+  pasttrack_33181: {
+    id: 'pasttrack_33181',
+    label:
+      'Past Track 33181 (SD1480/034-11) — June 1964 Bert Bentley view east along Millrise Road past Milton Bowling Club (33181)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 33181 (SD1480/034-11)',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=33181',
+  },
+  pasttrack_33177: {
+    id: 'pasttrack_33177',
+    label:
+      'Past Track 33177 (SD1480/033-16) — June 1964 Bert Bentley view of Leigh Memorial Methodist Chapel, Leek Road, Milton (33177)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 33177 (SD1480/033-16)',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=33177',
+  },
+  pasttrack_32848: {
+    id: 'pasttrack_32848',
+    label:
+      'Past Track 32848 (SD1480/003-10) — 1920 Bert Bentley archive view of the Caldon Canal near Carmountside, Hanley (32848)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 32848 (SD1480/003-10)',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=32848',
+  },
+  pasttrack_33113: {
+    id: 'pasttrack_33113',
+    label:
+      'Past Track 33113 (SD1480/028-06) — October 1964 Bert Bentley view of Hulton Abbey Cistercian ruins at Carmountside, Abbey Hulton (33113)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 33113 (SD1480/028-06)',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=33113',
+  },
+  pasttrack_31637: {
+    id: 'pasttrack_31637',
+    label:
+      'Past Track 31637 (P2016.003.0181) — 23 February 1965 view of Abbey Level Crossing and Caldon Canal bridge, Abbey Hulton (31637)',
+    repository: 'Basil S. Jeuda Collection / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 31637 (P2016.003.0181)',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=31637',
+  },
+  pasttrack_33152: {
+    id: 'pasttrack_33152',
+    label:
+      'Past Track 33152 (SD1480/028-08) — October 1964 Bert Bentley view of Carmountside Junior High School on Leek Road, Abbey Hulton (33152)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 33152 (SD1480/028-08)',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=33152',
+  },
+  pasttrack_33154: {
+    id: 'pasttrack_33154',
+    label:
+      'Past Track 33154 (SD1480/028-21) — October 1964 Bert Bentley view south along Leek Road from Birches Head Road, Abbey Hulton (33154)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 33154 (SD1480/028-21)',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=33154',
+  },
+  pasttrack_33092: {
+    id: 'pasttrack_33092',
+    label:
+      'Past Track 33092 (SD1480/026-06) — June 1964 Bert Bentley view of the NSR railway bridge over the Caldon Canal, Abbey Hulton (33092)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 33092 (SD1480/026-06)',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=33092',
+  },
+  pasttrack_48508: {
+    id: 'pasttrack_48508',
+    label:
+      'Past Track 48508 (P2023.006.0001) — 1910–1912 group portrait of Loyal Order of Ancient Shepherds, John Milton Lodge No. 1932 (48508)',
+    repository: 'Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 48508 (P2023.006.0001)',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=48508',
+  },
+  pasttrack_33174: {
+    id: 'pasttrack_33174',
+    label:
+      'Past Track 33174 (SD1480/032-19) — June 1964 Bert Bentley view of the Stoke–Leek railway line and Buller’s factory near Milton (33174)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 33174 (SD1480/032-19)',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=33174',
+  },
+  pasttrack_33155: {
+    id: 'pasttrack_33155',
+    label:
+      'Past Track 33155 (SD1480/031-05) — June 1964 Bert Bentley view of the Biddulph Valley mineral railway at Milton Road (33155)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 33155 (SD1480/031-05)',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=33155',
+  },
+  pasttrack_33197: {
+    id: 'pasttrack_33197',
+    label:
+      'Past Track 33197 (SD1480/034-17) — June 1964 Bert Bentley view of the Biddulph Valley Branch alongside Norton Colliery (33197)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 33197 (SD1480/034-17)',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=33197',
+  },
+  potteries_milton_st_philip_james: {
+    id: 'potteries_milton_st_philip_james',
+    label:
+      'ThePotteries.org Milton Church Postcard — 1900–1920 postcard of St Philip & St James Church on Leek Road, Milton',
+    repository: 'ThePotteries.org Local Heritage Archive (Steve Birks)',
+    sourceTier: 'secondary',
+    archiveRef: 'ThePotteries.org Milton Church Postcard',
+    url: 'https://www.thepotteries.org/church/milton/phillip_james.htm',
+  },
+  potteries_northwood_park_terrace_1910: {
+    id: 'potteries_northwood_park_terrace_1910',
+    label:
+      'ThePotteries.org Northwood Park Terrace (1910) — c.1910 postcard of Park Terrace, Baskerville Road overlooking Northwood Park',
+    repository: 'ThePotteries.org Local Heritage Archive (Steve Birks)',
+    sourceTier: 'secondary',
+    archiveRef: 'ThePotteries.org Northwood Park Terrace (1910)',
+    url: 'https://www.thepotteries.org/parks/northwood/index.htm',
+  },
+  potteries_northwood_junior_school_1957: {
+    id: 'potteries_northwood_junior_school_1957',
+    label:
+      'ThePotteries.org Northwood Junior School (c.1957) — c.1957 photograph of Northwood Church of England Junior School, Hanley',
+    repository: 'ThePotteries.org Local Heritage Archive (Steve Birks)',
+    sourceTier: 'secondary',
+    archiveRef: 'ThePotteries.org Northwood Junior School (c.1957)',
+    url: 'https://www.thepotteries.org/districts/002.htm',
+  },
+  potteries_adderley_green_colliery_1925: {
+    id: 'potteries_adderley_green_colliery_1925',
+    label:
+      'ThePotteries.org Photo Set 5 (Adderley Green Colliery 1925) — 1925 photograph of Adderley Green Colliery headgear and pit yard',
+    repository: 'ThePotteries.org Local Heritage Archive (Steve Birks)',
+    sourceTier: 'secondary',
+    archiveRef: 'ThePotteries.org Photo Set 5 (Adderley Green Colliery 1925)',
+    url: 'https://www.thepotteries.org/photos_set/5.htm',
+  },
+  potteries_birches_head_crossing_1953: {
+    id: 'potteries_birches_head_crossing_1953',
+    label:
+      'ThePotteries.org Photo of the Week 076 — c.1953 Ewart Morris photograph of the Biddulph Valley railway crossing and cottage on Birches Head Road',
+    repository: 'ThePotteries.org Photo of the Week 076 (Ewart Morris)',
+    sourceTier: 'secondary',
+    archiveRef: 'ThePotteries.org Photo of the Week 076',
+    url: 'https://www.thepotteries.org/photo_wk/076.htm',
+  },
+  commons_geograph_3318467: {
+    id: 'commons_geograph_3318467',
+    label:
+      'Geograph 3318467 — 1985 view of two unladen Johnson Brothers narrowboats on the Caldon Canal at Milton',
+    repository: 'Wikimedia Commons / Geograph',
+    sourceTier: 'primary',
+    archiveRef: 'Geograph 3318467',
+    url: 'https://commons.wikimedia.org/wiki/File:Two_unladen_Johnson_boats_at_Milton_-_geograph.org.uk_-_3318467.jpg',
+  },
+  commons_geograph_4518074: {
+    id: 'commons_geograph_4518074',
+    label:
+      'Geograph 4518074 — 10 June 2015 view of the Church of St Philip and St James on Leek Road, Milton',
+    repository: 'Wikimedia Commons / Geograph',
+    sourceTier: 'primary',
+    archiveRef: 'Geograph 4518074',
+    url: 'https://commons.wikimedia.org/wiki/File:Church_of_St_Philip_and_St_James,_Milton_-_geograph.org.uk_-_4518074.jpg',
+  },
+  commons_geograph_6378905: {
+    id: 'commons_geograph_6378905',
+    label:
+      'Geograph 6378905 — 12 September 2019 view of the historic cast-iron Caldon Canal milemarker near Milton',
+    repository: 'Wikimedia Commons / Geograph',
+    sourceTier: 'primary',
+    archiveRef: 'Geograph 6378905',
+    url: 'https://commons.wikimedia.org/wiki/File:Canal_milemarker_near_Milton_in_Stoke-on-Trent_-_geograph.org.uk_-_6378905.jpg',
+  },
+  commons_geograph_4393327: {
+    id: 'commons_geograph_4393327',
+    label:
+      'Geograph 4393327 — 19 March 2015 view of carved medieval sandstone masonry blocks at Hulton Abbey remains',
+    repository: 'Wikimedia Commons / Geograph',
+    sourceTier: 'primary',
+    archiveRef: 'Geograph 4393327',
+    url: 'https://commons.wikimedia.org/wiki/File:Random_blocks_of_stone_from_Hulton_Abbey_remains_-_geograph.org.uk_-_4393327.jpg',
+  },
+  commons_geograph_4393311: {
+    id: 'commons_geograph_4393311',
+    label:
+      'Geograph 4393311 — 19 March 2015 view across the excavated stone foundations of Hulton Abbey',
+    repository: 'Wikimedia Commons / Geograph',
+    sourceTier: 'primary',
+    archiveRef: 'Geograph 4393311',
+    url: 'https://commons.wikimedia.org/wiki/File:Ruined_foundations_of_Hulton_Abbey_-_geograph.org.uk_-_4393311.jpg',
+  },
+  commons_milton_station_2018: {
+    id: 'commons_milton_station_2018',
+    label:
+      'Wikimedia Commons: Former station building at Milton in 2018 — 26 June 2018 view of the surviving former North Staffordshire Railway station building at Milton',
+    repository: 'Wikimedia Commons',
+    sourceTier: 'primary',
+    archiveRef: 'Wikimedia Commons: Former station building at Milton in 2018',
+    url: 'https://commons.wikimedia.org/wiki/File:Former_station_building_at_Milton_in_2018.jpg',
+  },
+  commons_geograph_6067313: {
+    id: 'commons_geograph_6067313',
+    label:
+      'Geograph 6067313 — 20 February 2019 view of the disused Stoke–Leek railway station site at Milton',
+    repository: 'Wikimedia Commons / Geograph',
+    sourceTier: 'primary',
+    archiveRef: 'Geograph 6067313',
+    url: 'https://commons.wikimedia.org/wiki/File:Milton_-_Geograph-6067313-by-Brian-Deegan.jpg',
+  },
+  commons_geograph_2488125: {
+    id: 'commons_geograph_2488125',
+    label:
+      'Geograph 2488125 — 27 May 2011 view of the Caldon Canal running alongside the disused railway at Milton',
+    repository: 'Wikimedia Commons / Geograph',
+    sourceTier: 'primary',
+    archiveRef: 'Geograph 2488125',
+    url: 'https://commons.wikimedia.org/wiki/File:Canal_and_disused_railway_at_Milton,_Stoke-on-Trent_-_geograph.org.uk_-_2488125.jpg',
+  },
+  commons_geograph_6411441: {
+    id: 'commons_geograph_6411441',
+    label:
+      'Geograph 6411441 — 3 January 2020 view of the Biddulph Valley Way footpath and cycleway along the former railway at Milton',
+    repository: 'Wikimedia Commons / Geograph',
+    sourceTier: 'primary',
+    archiveRef: 'Geograph 6411441',
+    url: 'https://commons.wikimedia.org/wiki/File:Biddulph_Valley_Disused_Railway_(Now_Cycle_path_-_Footpath),_Milton_-_geograph.org.uk_-_6411441.jpg',
   },
 } as const satisfies Record<string, SourceRecord>;
 

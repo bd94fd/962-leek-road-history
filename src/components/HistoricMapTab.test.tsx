@@ -13,10 +13,12 @@ import {
   GEOLOGY_WMS_OVERLAYS,
   HISTORIC_AERIAL_VIEWS,
   HISTORIC_OVERLAYS,
+  LOCAL_MAP_PLATES,
   MAP_LANDMARKS,
   STATUTORY_HERITAGE_RECORDS,
 } from '../data/mapData';
 import { SOURCES } from '../data/sources';
+import { buildHashState, parseHashState } from '../utils/hashState';
 
 const {
   tileLayerInstances,
@@ -1203,7 +1205,7 @@ describe('HistoricMapTab component', () => {
     const sourceIds = new Set(Object.keys(SOURCES));
     const landmarkIds = new Set(MAP_LANDMARKS.map((l) => l.id));
 
-    expect(MAP_LANDMARKS).toHaveLength(50);
+    expect(MAP_LANDMARKS).toHaveLength(53);
     expect(BGS_BOREHOLES).toHaveLength(19);
     const openPdfBoreholes = BGS_BOREHOLES.filter((b) => b.depthRecorded);
     const unrecordedBoreholes = BGS_BOREHOLES.filter((b) => !b.depthRecorded);
@@ -1352,5 +1354,98 @@ describe('HistoricMapTab component', () => {
     });
     expect(onSelectImage).toHaveBeenCalledTimes(1);
     expect(onSelectImage.mock.calls[0][0].file).toBe(HISTORIC_AERIAL_VIEWS[0].imageFile);
+  });
+
+  it('mounts all 6 NLS S3 overlays with verified maxNativeZoom, propagates tms: true only for nls-25k, provides local fallbacks, and round-trips URL hashes', async () => {
+    const user = userEvent.setup();
+    render(<HistoricMapTab onSelectImage={vi.fn()} />);
+
+    const layersBtn = screen.getByRole('button', { name: /Layers & Filters/i });
+    await user.click(layersBtn);
+    const historicSelect = screen.getByLabelText(/Historic OS Map Overlay/i) as HTMLSelectElement;
+
+    const expectedOverlays: Array<{
+      id: (typeof HISTORIC_OVERLAYS)[number]['id'];
+      urlPart: string;
+      maxNativeZoom: number;
+      tms: boolean;
+      fallbackPart: string;
+    }> = [
+      {
+        id: 'nls-6inch',
+        urlPart: 'os/6inchsecond/',
+        maxNativeZoom: 17,
+        tms: false,
+        fallbackPart: 'commons_1883_1894_os_six_inch_staffs_012_sw',
+      },
+      {
+        id: 'nls-6inch-1st',
+        urlPart: 'os/six-inch-staffordshire/',
+        maxNativeZoom: 17,
+        tms: false,
+        fallbackPart: 'commons_1883_1894_os_six_inch_staffs_012_sw',
+      },
+      {
+        id: 'nls-25inch',
+        urlPart: '25_inch/stafford/',
+        maxNativeZoom: 18,
+        tms: false,
+        fallbackPart: 'potteries_1900_os_abbey_hulton',
+      },
+      {
+        id: 'nls-1inch',
+        urlPart: '1inch_2nd_ed/',
+        maxNativeZoom: 16,
+        tms: false,
+        fallbackPart: 'commons_1947_os_one_inch_sheet_110',
+      },
+      {
+        id: 'nls-25k',
+        urlPart: 'os/25000/',
+        maxNativeZoom: 16,
+        tms: true,
+        fallbackPart: 'sabre_1951_os25k_leek_road',
+      },
+      {
+        id: 'nls-natgrid-10k',
+        urlPart: 'os/britain10knatgrid/',
+        maxNativeZoom: 16,
+        tms: false,
+        fallbackPart: 'sabre_1951_os25k_leek_road',
+      },
+    ];
+
+    for (const cfg of expectedOverlays) {
+      // Verify LOCAL_MAP_PLATES fallback exists
+      expect(LOCAL_MAP_PLATES[cfg.id]).toBeDefined();
+      expect(LOCAL_MAP_PLATES[cfg.id].imageFile).toContain(cfg.fallbackPart);
+
+      // Verify URL hash round-trip
+      const hash = buildHashState({
+        tab: 'map',
+        cat: 'All',
+        img: null,
+        map: { historic: cfg.id },
+      });
+      const parsed = parseHashState(hash);
+      if (cfg.id === 'nls-6inch') {
+        expect(parsed.map?.historic).toBeUndefined();
+      } else {
+        expect(hash).toContain(`historic=${cfg.id}`);
+        expect(parsed.map?.historic).toBe(cfg.id);
+      }
+
+      // Select overlay in UI and verify Leaflet tileLayer arguments
+      tileLayerInstances.length = 0;
+      if (historicSelect.value !== cfg.id) {
+        await user.selectOptions(historicSelect, cfg.id);
+        const mounted = tileLayerInstances[tileLayerInstances.length - 1];
+        expect(mounted).toBeDefined();
+        expect(mounted.url).toContain('https://mapseries-tilesets.s3.amazonaws.com/');
+        expect(mounted.url).toContain(cfg.urlPart);
+        expect(mounted.options.maxNativeZoom).toBe(cfg.maxNativeZoom);
+        expect(mounted.options.tms).toBe(cfg.tms);
+      }
+    }
   });
 });

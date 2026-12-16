@@ -1,15 +1,15 @@
 # Bucknall & the Caldon Canal — Local History on Foot & 962 Leek Road Archive
 
-A mobile-first local-history walking guide, 13-story read-aloud reader, 180-image archival gallery, and complete 15-section house-history dossier tracing **Bucknall, Hanley, Abbey Hulton, the Caldon Canal**, and **962 Leek Road** (formerly **Trent Terrace**, Stoke-on-Trent, `ST1 6AT`) from Domesday (`1066`) to `2026`.
+A mobile-first local-history walking guide, 13-story read-aloud reader, 232-image archival gallery, and complete 15-section house-history dossier tracing **Bucknall, Hanley, Abbey Hulton, the Caldon Canal**, and **962 Leek Road** (formerly **Trent Terrace**, Stoke-on-Trent, `ST1 6AT`) from Domesday (`1066`) to `2026`.
 
 ## What's Inside
 - **`src/`** — React 19 + TypeScript + Vite + Tailwind CSS v4 mobile-first local history & house-archive web app featuring:
   - **Explore (`src/data/localStories.ts`, `StoryReaderModal.tsx`)** — Full-bleed heritage hero, 3 curated **Walking Adventures**, persistent **Family Walk Stamp Book**, and 13 photo-forward, read-aloud local history stories with a full-screen Story Reader modal (**Listen Together** audio narration, *What to spot today*, *Did you know?*, *Show on Map*, collapsible *Archive sources*) plus curated Archival & Local Films
   - **Time Travel Map** — Interactive Leaflet map with Today↔1888 OS opacity slider, BGS geology layers, Guided Era Walk, and direct *Read Full Story* links
-  - **180-Image Pictures Gallery** — Clean 2-column mobile / 3–4 column desktop visual grid with full-screen Lightbox
+  - **232-Image Pictures Gallery** — Clean 2-column mobile / 3–4 column desktop visual grid with full-screen Lightbox
   - **Illustrated Timeline (1066–2026)** — Clean chronological rail with `Show on Map` links and collapsible `Sources`
   - **Our House** — Dedicated research section for 962 Leek Road / Trent Terrace (Print Dossier, Overview & Audit, 41-Bay Terrace Visualiser, WWI & Civic Resident Biographies, 31-Year HM Land Registry Sold-Price Tracker, and Archive Checklist)
-- **`public/images/`** — All **180 verified historic photographs, Ordnance Survey maps, aerials, floorplans, geology/mining layers, and archive screenshots**
+- **`public/images/`** — All **232 verified historic photographs, Ordnance Survey maps, aerials, floorplans, geology/mining layers, and archive screenshots**
 - **`docs/962_leek_road_dossier.md`** — Complete Deep Historical Edition dossier
 - **`DESIGN.md`** — Native **Google Stitch** design-system specification
 
@@ -45,7 +45,7 @@ npm run verify
 - `npm run check:links:live` — Live HTTP probe of non-allowlisted external URLs (skips bot-blocked domains in `scripts/link-allowlist.json`).
 - `npm run check:archive` — Validate source IDs, forbidden domains, 41-bay terrace geometry, EPC/HMLR invariants, dossier-to-app video parity, and `README.md` / `DESIGN.md` / `AGENTS.md` metadata parity.
 - `npm run check:dist` — Verify production `dist/` output (`dist/index.html`, `dist/_headers`, non-empty `dist/images/optimized/`, and zero leaked raw `.png`/`.jpg`/`.jpeg` files in `dist/images/`).
-- `npm run optimize:images` — Generate responsive WebP and AVIF derivatives (1310 files: 721 WebP + 589 AVIF) in `public/images/optimized/` and update `src/data/imageVariants.json`, `src/data/heroVariant.json`, `src/data/heroManifest.json`, and `src/data/exploreMedia.json`.
+- `npm run optimize:images` — Generate responsive WebP and AVIF derivatives (1666 files: 922 WebP + 744 AVIF) in `public/images/optimized/` and update `src/data/imageVariants.json`, `src/data/heroVariant.json`, `src/data/heroManifest.json`, and `src/data/exploreMedia.json`.
 - `npm run sync:commons` — Download and normalize Wikimedia Commons assets from `src/data/commonsSources.json` into `public/images/`, update `src/data/imageManifest.json` with UK dates and canonical licences, and sync dossier captions.
 - `npm run sync:pasttrack` — Fetch unwatermarked `og:image` JPEGs from `src/data/pastTrackSources.json` into `public/images/`, merge attributed Staffordshire Past Track provenance into `src/data/imageManifest.json`, and sync dossier captions.
 - `npm run sync:dossier` — Synchronise local image alt captions in `docs/962_leek_road_dossier.md` in place from `src/data/imageManifest.json`.
@@ -59,7 +59,7 @@ The lazy-loaded **Historic Map** tab uses **Leaflet** with 100% free, no-API-key
 - **Modern Base Layers:** OpenStreetMap Standard (`© OpenStreetMap contributors`) and Esri World Imagery aerial photography (`© Esri, Maxar, Earthstar Geographics`).
 - **Historic Ordnance Survey Overlays & Time-Travel Slider:** Smooth 0%–100% opacity fading (with Modern 0%, Split 50%, Historic 100% presets) across **National Library of Scotland (NLS)** open historic OS tiles (`OS 6-inch 1888–1913`, `OS 25-inch GB 1892–1914`, `OS One-Inch 1898–1904`).
 - **Underground Colliery & Geology Overlays:** Toggleable live **British Geological Survey (BGS)** 1:50,000 WMS layers (`Bedrock / Pennine Middle Coal Measures`, `Superficial Deposits / River Trent Alluvium`, `Coal Seams & Faults`, `Artificial & Worked Ground`; *Contains British Geological Survey materials © UKRI, OGL v3.0*), plus the 41-bay Trent Terrace footprint and direct lightbox buttons for the 2026 **Mining Remediation Authority** plates.
-- **Geo-Tagged Landmarks, Multi-Tour Explorer, OSGB36 Measurement & Open Street Views:** Plots **50 map landmarks** (6 core corridor landmarks and 44 geo-tagged archive pins) plus a **6-stop Guided Era Tour** and **Industrial Mining & Railway Tour** with an accessible keyboard directory, calibrated local-plate offline fallback, live OSGB36 National Grid coordinate readout, interactive distance/area measurement, WebP plate previews, Lightbox pan-zoom inspection, and free deep links to **Panoramax**, **Mapillary**, **Geograph UK**, and **NLS Side-by-Side**.
+- **Geo-Tagged Landmarks, Multi-Tour Explorer, OSGB36 Measurement & Open Street Views:** Plots **53 map landmarks** (6 core corridor landmarks and 47 geo-tagged archive pins) plus a **6-stop Guided Era Tour** and **Industrial Mining & Railway Tour** with an accessible keyboard directory, calibrated local-plate offline fallback, live OSGB36 National Grid coordinate readout, interactive distance/area measurement, WebP plate previews, Lightbox pan-zoom inspection, and free deep links to **Panoramax**, **Mapillary**, **Geograph UK**, and **NLS Side-by-Side**.
 
 ## On-Demand Open-Archive Research Pipelines
 Lightweight Node ESM scripts under `scripts/research/` query free public UK & archival APIs on demand (never executed during offline CI `npm run verify`). All research scripts share a gitignored `.cache/` disk TTL cache (`--no-cache`, `--cache-ttl <seconds>`), canonical URL deduplication, a shared max-concurrency-2 guard with bounded retries, and the Norton Green (`ST6 8PE`) / disallowed-domain governance gate. Every script supports `--help`, `--json`, and `--out <path>`:

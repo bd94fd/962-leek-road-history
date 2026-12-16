@@ -17,7 +17,14 @@ export type TabId =
   | 'house';
 
 export type HashBaseLayerId = 'osm' | 'esri-aerial';
-export type HashHistoricLayerId = 'nls-6inch' | 'nls-1inch' | 'bucknall-hospital-1902';
+export type HashHistoricLayerId =
+  | 'nls-6inch'
+  | 'nls-6inch-1st'
+  | 'nls-25inch'
+  | 'nls-1inch'
+  | 'nls-25k'
+  | 'nls-natgrid-10k'
+  | 'bucknall-hospital-1902';
 export type HashWmsId = 'bgs-bedrock' | 'bgs-superficial' | 'bgs-linear' | 'bgs-artificial';
 export type HashPinFilter =
   'All' | 'Core Landmark' | 'Terrace & Architecture' | 'Historic Photo' | 'Geology & Mining';
@@ -49,7 +56,11 @@ export const HOUSE_SUB_TABS: readonly HouseSubTabId[] = [
 const VALID_BASE_LAYERS: readonly HashBaseLayerId[] = ['osm', 'esri-aerial'];
 const VALID_HISTORIC_LAYERS: readonly HashHistoricLayerId[] = [
   'nls-6inch',
+  'nls-6inch-1st',
+  'nls-25inch',
   'nls-1inch',
+  'nls-25k',
+  'nls-natgrid-10k',
   'bucknall-hospital-1902',
 ];
 const VALID_WMS_IDS: readonly HashWmsId[] = [
