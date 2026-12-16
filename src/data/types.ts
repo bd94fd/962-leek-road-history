@@ -52,6 +52,17 @@ export interface TerraceSale {
   sourceIds: SourceId[];
 }
 
+export interface TerraceEpcOnlyRecord {
+  houseNo: string;
+  area: string;
+  epc: string;
+  epcStatus: 'active' | 'expired';
+  epcValidUntil?: string;
+  epcRef: string;
+  notes: string;
+  sourceIds: SourceId[];
+}
+
 export interface VideoLink {
   title: string;
   channel: string;

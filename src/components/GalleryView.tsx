@@ -24,6 +24,7 @@ interface GalleryViewProps {
   onCategoryChange?: (cat: 'All' | GalleryCategory) => void;
   onSelectImage: (item: GalleryItem, contextItems: GalleryItem[]) => void;
   initialQuery?: string | null;
+  onQueryChange?: (query: string) => void;
   focusRequestNonce?: number;
 }
 
@@ -32,6 +33,7 @@ const GalleryView = memo(function GalleryView({
   onCategoryChange,
   onSelectImage,
   initialQuery,
+  onQueryChange,
   focusRequestNonce = 0,
 }: GalleryViewProps) {
   const galleryId = useId();
@@ -43,14 +45,23 @@ const GalleryView = memo(function GalleryView({
   const lastQueryFocusNonceRef = useRef(0);
 
   useEffect(() => {
-    if (initialQuery != null) {
-      setKeyword(initialQuery);
-      if (focusRequestNonce > 0 && lastQueryFocusNonceRef.current !== focusRequestNonce) {
+    if (initialQuery !== undefined) {
+      setKeyword(initialQuery ?? '');
+      if (
+        initialQuery != null &&
+        focusRequestNonce > 0 &&
+        lastQueryFocusNonceRef.current !== focusRequestNonce
+      ) {
         lastQueryFocusNonceRef.current = focusRequestNonce;
         searchInputRef.current?.focus();
       }
     }
   }, [initialQuery, focusRequestNonce]);
+
+  const handleKeywordChange = (next: string) => {
+    setKeyword(next);
+    onQueryChange?.(next);
+  };
 
   const categoryCounts = useMemo(() => {
     const counts = new Map<string, number>();
@@ -87,14 +98,14 @@ const GalleryView = memo(function GalleryView({
             <h2 className="text-2xl font-bold text-[#1E1C1A]">
               Verified Archive Gallery ({GALLERY_ITEMS.length} Images)
             </h2>
-            <p className="text-sm text-[#57524C] mt-0.5">
+            <p className="text-copy-secondary text-[#57524C] mt-0.5">
               Tap any photograph, historic map, or aerial view to zoom full-screen and swipe through
               the collection.
             </p>
           </div>
-          <p className="text-xs font-medium text-[#57524C]" aria-live="polite" role="status">
+          <span className="text-xs font-medium text-[#57524C]" aria-live="polite" role="status">
             {filteredGallery.length} of {GALLERY_ITEMS.length} pictures
-          </p>
+          </span>
         </div>
 
         <div className="print-hidden flex flex-col md:flex-row md:items-center justify-between gap-3 pt-2 border-t border-[#EFEAE0]">
@@ -103,10 +114,10 @@ const GalleryView = memo(function GalleryView({
             inputRef={searchInputRef}
             label="Search gallery captions, sources or dates"
             value={keyword}
-            onChange={setKeyword}
-            placeholder="Search pictures by place or year…"
+            onChange={handleKeywordChange}
+            placeholder="Search caption, source or year…"
             clearLabel="Clear gallery search"
-            widthClass="md:max-w-xs"
+            widthClass="md:max-w-sm"
             variant="editorial"
           />
 
@@ -144,20 +155,20 @@ const GalleryView = memo(function GalleryView({
           message="No pictures match the current category and search filter."
           resetLabel="Reset gallery filters"
           onReset={() => {
-            setKeyword('');
+            handleKeywordChange('');
             handleCategoryChange('All');
           }}
           variant="editorial"
         />
       ) : (
-        <div className="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-4 items-start">
+        <div className="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-4 items-stretch">
           {filteredGallery.map((item, idx) => {
             const isDocument = item.variant?.profile === 'document-lossless';
             const captionId = `${galleryId}-caption-${idx}`;
             return (
               <figure
                 key={item.file}
-                className="gallery-card relative bg-white rounded-2xl border border-[#E6DFD3] overflow-hidden group hover:border-[#9E3B2E] hover:shadow-sm transition-all"
+                className="gallery-card relative flex flex-col h-full bg-white rounded-2xl border border-[#E6DFD3] overflow-hidden group hover:border-[#9E3B2E] hover:shadow-sm transition-all"
               >
                 <PlateTriggerButton
                   onClick={() => onSelectImage(item, filteredGallery)}
@@ -167,8 +178,8 @@ const GalleryView = memo(function GalleryView({
                   <span
                     className={
                       isDocument
-                        ? 'bg-[#EFEAE0]/70 p-2 flex items-center justify-center'
-                        : 'block bg-[#1E1C1A] overflow-hidden relative'
+                        ? 'aspect-[4/3] w-full flex items-center justify-center bg-[#EFEAE0]/70 p-2 overflow-hidden'
+                        : 'aspect-[4/3] w-full flex items-center justify-center bg-[#EFEAE0] p-1.5 sm:p-2 overflow-hidden'
                     }
                   >
                     <ResponsivePicture
@@ -181,18 +192,19 @@ const GalleryView = memo(function GalleryView({
                       height={item.variant?.height ?? 300}
                       loading="lazy"
                       decoding="async"
-                      pictureClassName="block w-full"
-                      className="w-full h-auto object-contain group-hover:scale-[1.02] transition-transform duration-200 motion-reduce:transform-none motion-reduce:transition-none"
+                      pictureClassName="flex h-full w-full items-center justify-center"
+                      className="max-h-full max-w-full w-auto h-auto object-contain group-hover:scale-[1.01] transition-transform duration-200 motion-reduce:transform-none motion-reduce:transition-none"
                     />
                   </span>
                 </PlateTriggerButton>
                 <figcaption
                   id={captionId}
-                  className="p-2.5 sm:p-3.5 space-y-1 border-t border-[#EFEAE0]"
+                  className="flex-1 flex flex-col p-2.5 sm:p-3.5 gap-1.5 border-t border-[#EFEAE0]"
                 >
-                  <p className="text-[11px] font-semibold text-[#9E3B2E]">{item.date}</p>
-                  <p className="text-xs sm:text-sm font-medium text-[#1E1C1A] leading-snug">
-                    {item.caption}
+                  <p className="text-copy-value font-medium text-[#1E1C1A]">{item.caption}</p>
+                  <p className="mt-auto pt-1 text-copy-meta font-mono-ref text-[#57524C]">
+                    <span className="font-semibold text-[#9E3B2E]">{item.date}</span>
+                    {item.source ? ` · ${item.source}` : ''}
                   </p>
                 </figcaption>
               </figure>

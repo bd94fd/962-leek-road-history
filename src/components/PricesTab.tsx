@@ -1,7 +1,7 @@
 import { ArrowDown, ArrowUp, ArrowUpDown } from 'lucide-react';
 import { useContext, useEffect, useMemo, useRef, useState } from 'react';
-import { SOLD_PRICES_962, TERRACE_SALES } from '../data/pricesData';
-import { SOURCES } from '../data/sources';
+import { SOLD_PRICES_962, TERRACE_EPC_ONLY, TERRACE_SALES } from '../data/pricesData';
+import { SOURCES, type SourceId } from '../data/sources';
 import { useRecordFocusHandoff } from '../hooks/useRecordFocusHandoff';
 import { matchesSaleQuery, normalizeQuery } from '../utils/archiveSearch';
 import {
@@ -22,14 +22,22 @@ interface PricesTabProps {
   focusedItemId?: string | null;
   focusRequestNonce?: number;
   initialQuery?: string | null;
+  onQueryChange?: (query: string) => void;
   onClearFocus?: () => void;
   onReturnToSearch?: () => void;
+}
+
+const SHARED_HMLR_SOURCE_ID: SourceId = 'hmlr_price_paid';
+
+function getDistinctSources(sourceIds: SourceId[]): SourceId[] {
+  return sourceIds.filter((id) => id !== SHARED_HMLR_SOURCE_ID);
 }
 
 export default function PricesTab({
   focusedItemId,
   focusRequestNonce = 0,
   initialQuery,
+  onQueryChange,
   onClearFocus,
   onReturnToSearch,
 }: PricesTabProps) {
@@ -42,14 +50,23 @@ export default function PricesTab({
   const lastQueryFocusNonceRef = useRef(0);
 
   useEffect(() => {
-    if (initialQuery != null) {
-      setKeyword(initialQuery);
-      if (focusRequestNonce > 0 && lastQueryFocusNonceRef.current !== focusRequestNonce) {
+    if (initialQuery !== undefined) {
+      setKeyword(initialQuery ?? '');
+      if (
+        initialQuery != null &&
+        focusRequestNonce > 0 &&
+        lastQueryFocusNonceRef.current !== focusRequestNonce
+      ) {
         lastQueryFocusNonceRef.current = focusRequestNonce;
         searchInputRef.current?.focus();
       }
     }
   }, [initialQuery, focusRequestNonce]);
+
+  const handleKeywordChange = (next: string) => {
+    setKeyword(next);
+    onQueryChange?.(next);
+  };
 
   const focusedSale = useMemo(
     () =>
@@ -138,25 +155,34 @@ export default function PricesTab({
     <div className="space-y-6">
       <section className="bg-white rounded-xl border border-[#DFD8CC] p-6">
         <h2 className="text-2xl font-bold mb-1">962 Leek Road — Complete 4-Sale Record</h2>
-        <p className="prose-measure text-[#57524C] mb-4">
+        <p className="prose-measure text-[#57524C] mb-2">
           HM Land Registry Price Paid Data (1995–2026). All four transactions are Freehold.
         </p>
+        <div className="mb-4 flex flex-wrap items-center gap-1.5">
+          <span className="text-xs font-mono-ref text-[#57524C]">Shared dataset:</span>
+          <CitationList sourceIds={[SHARED_HMLR_SOURCE_ID]} sources={SOURCES} compact />
+        </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-          {SOLD_PRICES_962.map((s) => (
-            <div
-              key={s.date}
-              className="p-4 rounded-lg bg-[#F7F4EE] border border-[#DFD8CC] space-y-1.5"
-            >
-              <div className="font-mono-ref text-xs text-[#57524C] tabular-nums">{s.date}</div>
-              <div className="font-mono-ref text-2xl font-bold text-[#9E3B2E] tabular-nums">
-                {s.price}
+          {SOLD_PRICES_962.map((s) => {
+            const extraSources = getDistinctSources(s.sourceIds);
+            return (
+              <div
+                key={s.date}
+                className="p-4 rounded-lg bg-[#F7F4EE] border border-[#DFD8CC] space-y-1.5"
+              >
+                <div className="font-mono-ref text-xs text-[#57524C] tabular-nums">{s.date}</div>
+                <div className="font-mono-ref text-2xl font-bold text-[#9E3B2E] tabular-nums">
+                  {s.price}
+                </div>
+                <div className="text-copy-secondary text-[#57524C]">{s.note}</div>
+                {extraSources.length > 0 && (
+                  <div className="pt-1">
+                    <CitationList sourceIds={extraSources} sources={SOURCES} compact />
+                  </div>
+                )}
               </div>
-              <div className="text-xs text-[#57524C]">{s.note}</div>
-              <div className="pt-1">
-                <CitationList sourceIds={s.sourceIds} sources={SOURCES} compact />
-              </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
       </section>
 
@@ -174,18 +200,26 @@ export default function PricesTab({
             <strong className="tabular-nums">{TERRACE_SALES.length}</strong> HMLR-recorded terrace
             houses.
           </p>
-          <div className="mt-3 rounded-lg bg-[#F7F4EE] border border-[#DFD8CC] px-3.5 py-2.5 text-xs text-[#57524C] space-y-1.5">
+          <div className="mt-2 flex flex-wrap items-center gap-1.5">
+            <span className="text-xs font-mono-ref text-[#57524C]">Shared sales source:</span>
+            <CitationList sourceIds={[SHARED_HMLR_SOURCE_ID]} sources={SOURCES} compact />
+          </div>
+          <div className="mt-3 rounded-lg bg-[#F7F4EE] border border-[#DFD8CC] px-3.5 py-2.5 text-copy-secondary text-[#57524C] space-y-1.5">
             <p>
-              <strong>EPC-only terrace houses (zero HMLR sales):</strong> No.{' '}
-              <strong className="font-mono-ref text-[#1E1C1A]">942</strong> (76 m², Band C (74), EPC{' '}
-              <span className="font-mono-ref">0532-8320-1209-0431-1296</span>) and No.{' '}
-              <strong className="font-mono-ref text-[#1E1C1A]">1004</strong> (79 m², Band C (70),
-              EPC <span className="font-mono-ref">9537-2724-3200-0227-5206</span>) hold official
-              GOV.UK EPCs with no logged Land Registry sales since 1995 (completing the 28
-              certificates across 27 bays).
+              <strong>EPC-only terrace houses (zero HMLR sales):</strong>{' '}
+              {TERRACE_EPC_ONLY.map((entry, idx) => (
+                <span key={entry.houseNo}>
+                  {idx > 0 ? ' and ' : ''}
+                  No. <strong className="font-mono-ref text-[#1E1C1A]">{entry.houseNo}</strong> (
+                  {entry.area}, {entry.epc}, EPC{' '}
+                  <span className="font-mono-ref">{entry.epcRef}</span>)
+                </span>
+              ))}{' '}
+              hold official GOV.UK EPCs with no logged Land Registry sales since 1995 (completing
+              the 28 certificates across 27 bays).
             </p>
             <CitationList
-              sourceIds={['epc_942', 'epc_1004', 'epc_census_st1_6at']}
+              sourceIds={[...new Set(TERRACE_EPC_ONLY.flatMap((entry) => entry.sourceIds))]}
               sources={SOURCES}
               compact
             />
@@ -199,7 +233,7 @@ export default function PricesTab({
             inputRef={searchInputRef}
             label="Filter sold prices by house number or notes"
             value={keyword}
-            onChange={setKeyword}
+            onChange={handleKeywordChange}
             placeholder="Filter by house no. or notes…"
             clearLabel="Clear sold prices filter"
             widthClass="sm:max-w-xs"
@@ -269,12 +303,12 @@ export default function PricesTab({
           <EmptyFilterState
             message={`No terrace comparable records match “${keyword.trim()}”.`}
             resetLabel="Reset price filter"
-            onReset={() => setKeyword('')}
+            onReset={() => handleKeywordChange('')}
           />
         ) : (
           <>
-            {/* Desktop Semantic Table */}
-            <div className="hidden md:block overflow-x-auto">
+            {/* Desktop Semantic Table (>= lg and print) */}
+            <div className="hidden lg:block print:block overflow-x-auto">
               <table className="w-full text-left border-collapse text-sm">
                 <caption className="sr-only">
                   Sold-price comparables and EPC records along 938–1018 Leek Road (ST1 6AT)
@@ -330,6 +364,7 @@ export default function PricesTab({
                   {filteredAndSorted.map((row) => {
                     const recordId = getPriceRecordId(row.houseNo);
                     const isFocused = focusedItemId === recordId;
+                    const extraSources = getDistinctSources(row.sourceIds);
                     return (
                       <tr
                         key={row.houseNo}
@@ -369,7 +404,9 @@ export default function PricesTab({
                         </td>
                         <td className="py-2.5 px-3 text-xs text-[#57524C] space-y-1">
                           <div>{row.notes}</div>
-                          <CitationList sourceIds={row.sourceIds} sources={SOURCES} compact />
+                          {extraSources.length > 0 && (
+                            <CitationList sourceIds={extraSources} sources={SOURCES} compact />
+                          )}
                         </td>
                       </tr>
                     );
@@ -378,11 +415,15 @@ export default function PricesTab({
               </table>
             </div>
 
-            {/* Mobile Stacked Cards (< 768px) */}
-            <section className="md:hidden space-y-3" aria-label="Sold price comparables cards">
+            {/* Mobile & Tablet Stacked Cards (< 1024px) */}
+            <section
+              className="grid grid-cols-1 sm:grid-cols-2 lg:hidden print-hidden gap-3"
+              aria-label="Sold price comparables cards"
+            >
               {filteredAndSorted.map((row) => {
                 const recordId = getPriceRecordId(row.houseNo);
                 const isFocused = focusedItemId === recordId;
+                const extraSources = getDistinctSources(row.sourceIds);
                 return (
                   <article
                     key={row.houseNo}
@@ -416,25 +457,27 @@ export default function PricesTab({
                         )}
                       </span>
                     </div>
-                    <p className="text-xs text-[#57524C] tabular-nums">
+                    <p className="text-copy-meta text-[#57524C]">
                       <strong>Area:</strong> {row.area}
                     </p>
                     <dl className="grid grid-cols-2 gap-2 pt-1">
                       <div className="bg-white rounded-lg p-2.5 border border-[#DFD8CC]">
                         <dt className="text-xs text-[#57524C]">Earliest Sale</dt>
-                        <dd className="font-mono-ref text-xs font-semibold text-[#1E1C1A] tabular-nums mt-0.5">
+                        <dd className="font-mono-ref text-copy-value font-semibold text-[#1E1C1A] tabular-nums mt-0.5">
                           {row.earliest}
                         </dd>
                       </div>
                       <div className="bg-white rounded-lg p-2.5 border border-[#DFD8CC]">
                         <dt className="text-xs text-[#57524C]">Most Recent</dt>
-                        <dd className="font-mono-ref text-xs font-semibold text-[#9E3B2E] tabular-nums mt-0.5">
+                        <dd className="font-mono-ref text-copy-value font-semibold text-[#9E3B2E] tabular-nums mt-0.5">
                           {row.latest}
                         </dd>
                       </div>
                     </dl>
-                    <p className="text-sm text-[#57524C] leading-relaxed">{row.notes}</p>
-                    <CitationList sourceIds={row.sourceIds} sources={SOURCES} compact />
+                    <p className="text-copy-secondary text-[#57524C]">{row.notes}</p>
+                    {extraSources.length > 0 && (
+                      <CitationList sourceIds={extraSources} sources={SOURCES} compact />
+                    )}
                   </article>
                 );
               })}

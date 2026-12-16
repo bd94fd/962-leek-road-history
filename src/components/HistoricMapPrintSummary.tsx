@@ -10,7 +10,7 @@ export default function HistoricMapPrintSummary() {
         Centred on 962 Leek Road / Trent Terrace ({CORRIDOR_CENTER.lat.toFixed(5)}°N,{' '}
         {Math.abs(CORRIDOR_CENTER.lon).toFixed(5)}°W · OS Grid {CORRIDOR_CENTER.gridRef} ·{' '}
         {CORRIDOR_CENTER.postcode}). Interactive NLS Ordnance Survey, OpenStreetMap, Esri Aerial,
-        and BGS Geology WMS layers are available in the live web archive.
+        and British Geological Survey geology layers are available in the live web archive.
       </p>
       <table className="w-full text-left text-xs border-collapse">
         <thead>

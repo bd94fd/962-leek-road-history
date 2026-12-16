@@ -61,6 +61,7 @@ interface TimelineTabProps {
   focusedItemId?: string | null;
   focusRequestNonce?: number;
   initialQuery?: string | null;
+  onQueryChange?: (query: string) => void;
   onClearFocus?: () => void;
   onReturnToSearch?: () => void;
 }
@@ -71,6 +72,7 @@ export default function TimelineTab({
   focusedItemId,
   focusRequestNonce = 0,
   initialQuery,
+  onQueryChange,
   onClearFocus,
   onReturnToSearch,
 }: TimelineTabProps) {
@@ -82,15 +84,26 @@ export default function TimelineTab({
   const lastQueryFocusNonceRef = useRef(0);
 
   useEffect(() => {
-    if (initialQuery != null) {
-      setSelectedEra('All');
-      setKeyword(initialQuery);
-      if (focusRequestNonce > 0 && lastQueryFocusNonceRef.current !== focusRequestNonce) {
+    if (initialQuery !== undefined) {
+      if (initialQuery != null && initialQuery.trim().length > 0) {
+        setSelectedEra('All');
+      }
+      setKeyword(initialQuery ?? '');
+      if (
+        initialQuery != null &&
+        focusRequestNonce > 0 &&
+        lastQueryFocusNonceRef.current !== focusRequestNonce
+      ) {
         lastQueryFocusNonceRef.current = focusRequestNonce;
         searchInputRef.current?.focus();
       }
     }
   }, [initialQuery, focusRequestNonce]);
+
+  const handleKeywordChange = (next: string) => {
+    setKeyword(next);
+    onQueryChange?.(next);
+  };
 
   const focusedEvent = useMemo(
     () =>
@@ -165,13 +178,13 @@ export default function TimelineTab({
             inputRef={searchInputRef}
             label="Filter timeline events by keyword"
             value={keyword}
-            onChange={setKeyword}
+            onChange={handleKeywordChange}
             placeholder="Filter timeline by keyword or year…"
             clearLabel="Clear timeline filter"
           />
-          <p className="text-xs font-mono-ref text-[#57524C]" aria-live="polite" role="status">
+          <span className="text-xs font-mono-ref text-[#57524C]" aria-live="polite" role="status">
             Showing {filteredEvents.length} of {TIMELINE.length} chronological entries
-          </p>
+          </span>
         </div>
 
         {/* biome-ignore lint/a11y/useSemanticElements: flex button toggle group uses ARIA group instead of fieldset */}
@@ -244,7 +257,7 @@ export default function TimelineTab({
             hasFilters
               ? () => {
                   setSelectedEra('All');
-                  setKeyword('');
+                  handleKeywordChange('');
                 }
               : undefined
           }

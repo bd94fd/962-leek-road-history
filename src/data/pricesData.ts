@@ -1,4 +1,4 @@
-import type { SoldPriceRecord, TerraceSale } from './types';
+import type { SoldPriceRecord, TerraceEpcOnlyRecord, TerraceSale } from './types';
 
 export const SOLD_PRICES_962: SoldPriceRecord[] = [
   {
@@ -331,5 +331,28 @@ export const TERRACE_SALES: TerraceSale[] = [
     notes:
       'North end-terrace; EPC 6735-5622-1509-0962-7222 (22 Dec 2025, 81 m²; expired 2013 EPC was 75 m²); no cellar; Sold STC 2026 (Debra Timmis)',
     sourceIds: ['hmlr_price_paid', 'epc_1018', 'property_1018_listing'],
+  },
+];
+
+export const TERRACE_EPC_ONLY: readonly TerraceEpcOnlyRecord[] = [
+  {
+    houseNo: '942',
+    area: '76 m²',
+    epc: 'Band C (74)',
+    epcStatus: 'active',
+    epcRef: '0532-8320-1209-0431-1296',
+    notes:
+      'Official GOV.UK Energy Performance Certificate on register; zero HM Land Registry Price Paid sales logged since 1995.',
+    sourceIds: ['epc_942', 'epc_census_st1_6at'],
+  },
+  {
+    houseNo: '1004',
+    area: '79 m²',
+    epc: 'Band C (70)',
+    epcStatus: 'active',
+    epcRef: '9537-2724-3200-0227-5206',
+    notes:
+      'Official GOV.UK Energy Performance Certificate on register; zero HM Land Registry Price Paid sales logged since 1995.',
+    sourceIds: ['epc_1004', 'epc_census_st1_6at'],
   },
 ];

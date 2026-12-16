@@ -60,13 +60,16 @@ import {
 } from '../data/mapData';
 import { SOURCES } from '../data/sources';
 import type { GalleryItem } from '../data/types';
+import { matchesLandmarkQuery, normalizeQuery } from '../utils/archiveSearch';
 import { prefersReducedMotion } from '../utils/motion';
 import { getWalkingDistanceFromHome } from '../utils/walkingDistance';
 import { useWalkPassport } from '../utils/walkPassport';
 import { CitationList, PrintModeContext } from './CitationList';
+import { EmptyFilterState } from './EmptyFilterState';
 import HistoricMapPrintSummary from './HistoricMapPrintSummary';
 import { PlateTriggerButton } from './PlateTriggerButton';
 import { ResponsivePicture } from './ResponsivePicture';
+import { SearchInput } from './SearchInput';
 
 interface HistoricMapTabProps {
   onSelectImage: (item: GalleryItem, items?: GalleryItem[]) => void;
@@ -74,6 +77,8 @@ interface HistoricMapTabProps {
   onOpenStory?: (story: EnrichedLocalStory, stories: readonly EnrichedLocalStory[]) => void;
   focusedItemId?: string | null;
   focusRequestNonce?: number;
+  initialQuery?: string | null;
+  onQueryChange?: (query: string) => void;
   onClearFocus?: () => void;
   onReturnToSearch?: () => void;
   autoStartTour?: boolean;
@@ -82,11 +87,11 @@ interface HistoricMapTabProps {
   onSelectTrail?: (trailId: WalkingAdventureId | null) => void;
 }
 
-type PinFilter = 'All' | 'Core Landmarks' | MapPinCategory;
+type PinFilter = 'All' | MapPinCategory;
 
 const PIN_FILTERS: readonly PinFilter[] = [
   'All',
-  'Core Landmarks',
+  'Core Landmark',
   'Terrace & Architecture',
   'Historic Photo',
   'Geology & Mining',
@@ -187,6 +192,8 @@ export default function HistoricMapTab({
   onOpenStory,
   focusedItemId,
   focusRequestNonce = 0,
+  initialQuery,
+  onQueryChange,
   onClearFocus,
   onReturnToSearch,
   autoStartTour = false,
@@ -208,6 +215,7 @@ export default function HistoricMapTab({
   const [activeWmsIds, setActiveWmsIds] = useState<GeologyWmsOverlay['id'][]>([]);
   const [showTerraceOutline, setShowTerraceOutline] = useState<boolean>(true);
   const [pinFilter, setPinFilter] = useState<PinFilter>('All');
+  const [keyword, setKeyword] = useState<string>(initialQuery ?? '');
   const [selectedId, setSelectedId] = useState<string>(MAP_LANDMARKS[0].id);
   const [rovingMarkerId, setRovingMarkerId] = useState<string>(MAP_LANDMARKS[0].id);
   const [liveStatus, setLiveStatus] = useState<string>('');
@@ -272,16 +280,31 @@ export default function HistoricMapTab({
     return map;
   }, [activeTrailStories]);
 
+  useEffect(() => {
+    void focusRequestNonce;
+    if (initialQuery !== undefined) {
+      setKeyword(initialQuery ?? '');
+    }
+  }, [initialQuery, focusRequestNonce]);
+
+  const handleKeywordChange = useCallback(
+    (value: string) => {
+      setKeyword(value);
+      onQueryChange?.(value);
+    },
+    [onQueryChange]
+  );
+
+  const q = normalizeQuery(keyword);
+
   const filteredLandmarks = useMemo(() => {
-    if (selectedTrailId) {
-      return activeTrailStories.map((story) => story.landmark);
-    }
-    if (pinFilter === 'All') return MAP_LANDMARKS;
-    if (pinFilter === 'Core Landmarks') {
-      return MAP_LANDMARKS.filter((l) => l.isCoreLandmark);
-    }
-    return MAP_LANDMARKS.filter((l) => l.category === pinFilter);
-  }, [selectedTrailId, activeTrailStories, pinFilter]);
+    const base = selectedTrailId
+      ? activeTrailStories.map((story) => story.landmark)
+      : pinFilter === 'All'
+        ? MAP_LANDMARKS
+        : MAP_LANDMARKS.filter((l) => l.category === pinFilter);
+    return q ? base.filter((l) => matchesLandmarkQuery(l, q)) : base;
+  }, [selectedTrailId, activeTrailStories, pinFilter, q]);
 
   const selectedLandmark = useMemo(() => {
     return (
@@ -668,7 +691,6 @@ export default function HistoricMapTab({
     });
     setPinFilter((prev) => {
       if (prev === 'All') return prev;
-      if (prev === 'Core Landmarks' && landmark.isCoreLandmark) return prev;
       if (landmark.category === prev) return prev;
       return 'All';
     });
@@ -1565,7 +1587,7 @@ export default function HistoricMapTab({
         >
           <div
             ref={mapWrapperRef}
-            className="relative w-full h-[340px] sm:h-[480px] lg:h-[580px] lg:flex-1 bg-[#EFEAE0]"
+            className="relative w-full h-[340px] sm:h-[480px] lg:h-auto lg:flex-1 lg:min-h-0 bg-[#EFEAE0]"
           >
             {/* biome-ignore lint/a11y/useSemanticElements: Leaflet map container div exposes ARIA region landmark */}
             <div
@@ -1701,7 +1723,8 @@ export default function HistoricMapTab({
               </span>
             </div>
             <span className="font-mono-ref text-[11px]">
-              Arrow keys move pins · Enter/Space selects · Tiles: OSM · Esri · NLS · BGS WMS
+              Arrow keys move pins · Enter/Space selects · Maps: OpenStreetMap · Esri · NLS ·
+              British Geological Survey (OGL v3.0)
             </span>
           </div>
         </section>
@@ -1855,7 +1878,7 @@ export default function HistoricMapTab({
                   {activeTourStop.layerNote}
                 </p>
 
-                <p className="text-sm text-[#1E1C1A] leading-relaxed">{activeTourStop.narrative}</p>
+                <p className="text-copy-secondary text-[#1E1C1A]">{activeTourStop.narrative}</p>
 
                 {/* Linked Archival Photo Thumbnails (Uncropped object-contain) */}
                 {activeTourGalleryItems.length > 0 && (
@@ -2051,7 +2074,7 @@ export default function HistoricMapTab({
                     )}
 
                     <div className="p-4 space-y-3.5 bg-[#F2ECE0]/55">
-                      <p className="text-sm text-[#47423C] leading-relaxed">
+                      <p className="text-copy-secondary text-[#47423C]">
                         {selectedLandmarkStory
                           ? selectedLandmarkStory.hook
                           : selectedLandmark.summary}
@@ -2244,7 +2267,8 @@ export default function HistoricMapTab({
             <div className="flex items-center gap-1.5 text-xs font-mono-ref uppercase tracking-wider text-[#2B3A4A]">
               <Pickaxe className="w-3.5 h-3.5" aria-hidden="true" />
               <span>
-                Underground Colliery &amp; Geology Layers (Live BGS WMS + Terrace Footprint)
+                Underground Colliery &amp; Geology Layers (British Geological Survey + Terrace
+                Footprint)
               </span>
             </div>
             <div className="flex flex-wrap items-center gap-2 text-xs">
@@ -2330,9 +2354,7 @@ export default function HistoricMapTab({
             const count =
               filter === 'All'
                 ? MAP_LANDMARKS.length
-                : filter === 'Core Landmarks'
-                  ? MAP_LANDMARKS.filter((l) => l.isCoreLandmark).length
-                  : MAP_LANDMARKS.filter((l) => l.category === filter).length;
+                : MAP_LANDMARKS.filter((l) => l.category === filter).length;
             return (
               <button
                 key={filter}
@@ -2359,48 +2381,77 @@ export default function HistoricMapTab({
 
       {/* Accessible Keyboard-Navigable Landmark & Corridor Photo Directory */}
       <section className="bg-white rounded-xl border border-surface-divider p-5 sm:p-6 space-y-4">
-        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+        <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
           <div>
             <h3 className="text-lg font-bold text-[#1E1C1A]">
               Corridor Landmarks &amp; Geo-Tagged Archive Directory ({filteredLandmarks.length})
             </h3>
-            <p className="text-xs text-[#57524C]">
+            <p className="text-copy-secondary text-[#57524C]">
               Select any landmark below to focus the map and inspect its linked historical plates
               with keyboard or screen reader navigation.
             </p>
           </div>
+          <div className="print-hidden w-full md:w-72 shrink-0">
+            <SearchInput
+              id="map-search"
+              value={keyword}
+              onChange={handleKeywordChange}
+              label="Filter corridor landmarks"
+              placeholder="Filter landmarks by place, era, or story…"
+              clearLabel="Clear corridor landmarks filter"
+            />
+          </div>
         </div>
 
-        <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-          {filteredLandmarks.map((landmark) => {
-            const active = landmark.id === selectedLandmark.id;
-            const walk = getWalkingDistanceFromHome(landmark.lat, landmark.lon);
-            return (
-              <li key={landmark.id}>
-                <button
-                  type="button"
-                  aria-pressed={active}
-                  onClick={() => handleSelectLandmark(landmark, { scrollAndFocus: true })}
-                  className={`w-full text-left p-3.5 rounded-lg border transition-colors cursor-pointer space-y-1.5 ${
-                    active
-                      ? 'bg-[#EFEAE0] border-[#9E3B2E] ring-1 ring-[#9E3B2E]'
-                      : 'bg-[#F7F4EE] border-control-border hover:bg-[#EFEAE0]/70'
-                  }`}
-                >
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="inline-flex items-center gap-1 text-xs text-[#1F4E5F] font-semibold">
-                      <Footprints className="w-3 h-3 shrink-0 text-[#9E3B2E]" aria-hidden="true" />
-                      <span>{walk.shortLabel}</span>
-                    </span>
-                    <span className="text-[11px] text-[#57524C] font-medium">{landmark.era}</span>
-                  </div>
-                  <p className="text-sm font-semibold text-[#1E1C1A]">{landmark.shortTitle}</p>
-                  <p className="text-xs text-[#57524C]">{landmark.category}</p>
-                </button>
-              </li>
-            );
-          })}
-        </ul>
+        {filteredLandmarks.length === 0 ? (
+          <EmptyFilterState
+            message="No corridor landmarks match your current search or filter."
+            resetLabel="Reset filters"
+            onReset={() => {
+              handleKeywordChange('');
+              setPinFilter('All');
+              if (selectedTrailId) {
+                handleSelectTrailFilter(null);
+              }
+            }}
+          />
+        ) : (
+          <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+            {filteredLandmarks.map((landmark) => {
+              const active = landmark.id === selectedLandmark.id;
+              const walk = getWalkingDistanceFromHome(landmark.lat, landmark.lon);
+              return (
+                <li key={landmark.id}>
+                  <button
+                    type="button"
+                    aria-pressed={active}
+                    onClick={() => handleSelectLandmark(landmark, { scrollAndFocus: true })}
+                    className={`w-full text-left p-3.5 rounded-lg border transition-colors cursor-pointer space-y-1.5 ${
+                      active
+                        ? 'bg-[#EFEAE0] border-[#9E3B2E] ring-1 ring-[#9E3B2E]'
+                        : 'bg-[#F7F4EE] border-control-border hover:bg-[#EFEAE0]/70'
+                    }`}
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="inline-flex items-center gap-1 text-xs text-[#1F4E5F] font-semibold">
+                        <Footprints
+                          className="w-3 h-3 shrink-0 text-[#9E3B2E]"
+                          aria-hidden="true"
+                        />
+                        <span>{walk.shortLabel}</span>
+                      </span>
+                      <span className="text-[11px] text-[#57524C] font-medium">{landmark.era}</span>
+                    </div>
+                    <p className="text-copy-value font-semibold text-[#1E1C1A]">
+                      {landmark.shortTitle}
+                    </p>
+                    <p className="text-copy-meta text-[#57524C]">{landmark.category}</p>
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
+        )}
       </section>
     </div>
   );

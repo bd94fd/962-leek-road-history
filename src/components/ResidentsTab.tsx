@@ -16,6 +16,7 @@ interface ResidentsTabProps {
   focusedItemId?: string | null;
   focusRequestNonce?: number;
   initialQuery?: string | null;
+  onQueryChange?: (query: string) => void;
   onClearFocus?: () => void;
   onReturnToSearch?: () => void;
 }
@@ -25,6 +26,7 @@ export default function ResidentsTab({
   focusedItemId,
   focusRequestNonce = 0,
   initialQuery,
+  onQueryChange,
   onClearFocus,
   onReturnToSearch,
 }: ResidentsTabProps) {
@@ -35,14 +37,23 @@ export default function ResidentsTab({
   const lastQueryFocusNonceRef = useRef(0);
 
   useEffect(() => {
-    if (initialQuery != null) {
-      setKeyword(initialQuery);
-      if (focusRequestNonce > 0 && lastQueryFocusNonceRef.current !== focusRequestNonce) {
+    if (initialQuery !== undefined) {
+      setKeyword(initialQuery ?? '');
+      if (
+        initialQuery != null &&
+        focusRequestNonce > 0 &&
+        lastQueryFocusNonceRef.current !== focusRequestNonce
+      ) {
         lastQueryFocusNonceRef.current = focusRequestNonce;
         searchInputRef.current?.focus();
       }
     }
   }, [initialQuery, focusRequestNonce]);
+
+  const handleKeywordChange = (next: string) => {
+    setKeyword(next);
+    onQueryChange?.(next);
+  };
 
   const focusedResident = useMemo(
     () =>
@@ -117,13 +128,13 @@ export default function ResidentsTab({
             inputRef={searchInputRef}
             label="Filter residents by surname, house number or trade"
             value={keyword}
-            onChange={setKeyword}
+            onChange={handleKeywordChange}
             placeholder="Filter residents by surname, number or trade…"
             clearLabel="Clear resident filter"
           />
-          <p className="text-xs font-mono-ref text-[#57524C]" aria-live="polite" role="status">
+          <span className="text-xs font-mono-ref text-[#57524C]" aria-live="polite" role="status">
             Showing {filteredResidents.length} of {RESIDENTS.length} verified households
-          </p>
+          </span>
         </div>
       </div>
 
@@ -165,11 +176,11 @@ export default function ResidentsTab({
         <EmptyFilterState
           message={`No verified resident records match “${keyword.trim()}”.`}
           resetLabel="Reset resident filter"
-          onReset={() => setKeyword('')}
+          onReset={() => handleKeywordChange('')}
           variant="card"
         />
       ) : (
-        <div ref={listRef} className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div ref={listRef} className="grid grid-cols-1 md:grid-cols-2 gap-4 items-start">
           {filteredResidents.map((r) => {
             const evidenceFiles = RESIDENT_EVIDENCE[r.oldNo] ?? [];
             const recordId = getResidentRecordId(r.oldNo, r.name);
@@ -196,7 +207,7 @@ export default function ResidentsTab({
                   )}
                 </div>
                 <h3 className="text-lg font-bold">{r.name}</h3>
-                <p className="text-xs font-medium text-[#9E3B2E]">
+                <p className="text-copy-meta font-medium text-[#9E3B2E]">
                   {r.dates} · {r.tradeOrRole}
                 </p>
                 <p className="prose-measure text-[#57524C]">{r.biography}</p>

@@ -63,4 +63,40 @@ describe('TabErrorBoundary', () => {
       consoleErrorSpy.mockRestore();
     }
   });
+
+  it('invokes onRetry callback, renders Reload archive button, and supports optional onClose', async () => {
+    const consoleErrorSpy = vi.spyOn(console, 'error').mockImplementation(() => {});
+    const onRetry = vi.fn();
+    const onClose = vi.fn();
+    const user = userEvent.setup();
+    let shouldThrow = true;
+
+    try {
+      render(
+        <TabErrorBoundary
+          resetKey="lightbox"
+          title="Could not open this archival plate"
+          retryLabel="Retry plate"
+          onRetry={onRetry}
+          onClose={onClose}
+        >
+          <ControlledChild getShouldThrow={() => shouldThrow} />
+        </TabErrorBoundary>
+      );
+
+      expect(
+        screen.getByRole('heading', { name: 'Could not open this archival plate' })
+      ).toBeTruthy();
+      expect(screen.getByRole('button', { name: 'Reload archive' })).toBeTruthy();
+      await user.click(screen.getByRole('button', { name: 'Close' }));
+      expect(onClose).toHaveBeenCalledTimes(1);
+
+      shouldThrow = false;
+      await user.click(screen.getByRole('button', { name: 'Retry plate' }));
+      expect(onRetry).toHaveBeenCalledTimes(1);
+      expect(screen.getByText('Recovered archive section')).toBeTruthy();
+    } finally {
+      consoleErrorSpy.mockRestore();
+    }
+  });
 });

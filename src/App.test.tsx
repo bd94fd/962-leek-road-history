@@ -396,12 +396,16 @@ describe('962 Leek Road House History Archive — Bundle 4 & regression tests', 
     const gridContainer = must(allFigures[0].parentElement, 'gridContainer');
     expect(gridContainer.className).toContain('grid');
     expect(gridContainer.className).toContain('lg:grid-cols-3');
-    expect(gridContainer.className).toContain('items-start');
+    expect(gridContainer.className).toContain('items-stretch');
     expect(gridContainer.className).not.toContain('columns-1');
     expect(allFigures[0].className).not.toContain('break-inside-avoid');
     expect(allFigures[0].className).not.toContain('mb-4');
 
-    // Every gallery img retains native lazy loading, async decoding, explicit dimensions, and WebP srcset
+    const gallerySearch = screen.getByLabelText('Search gallery captions, sources or dates');
+    expect(gallerySearch.getAttribute('placeholder')).toBe('Search caption, source or year…');
+    expect(gallerySearch.closest('.md\\:max-w-sm')).toBeTruthy();
+
+    // Every gallery img retains native lazy loading, async decoding, explicit dimensions, uniform 4:3 mat, object-contain, and WebP srcset
     for (const fig of allFigures) {
       const img = fig.querySelector('img');
       const source = fig.querySelector('picture > source[type="image/webp"]');
@@ -409,6 +413,9 @@ describe('962 Leek Road House History Archive — Bundle 4 & regression tests', 
       expect(img?.getAttribute('decoding')).toBe('async');
       expect(img?.getAttribute('width')).toBeTruthy();
       expect(img?.getAttribute('height')).toBeTruthy();
+      expect(img?.className).toContain('object-contain');
+      expect(img?.className).not.toContain('object-cover');
+      expect(fig.querySelector('.aspect-\\[4\\/3\\]')).toBeTruthy();
       expect(source?.getAttribute('srcset')).toContain('/images/optimized/');
     }
 
@@ -604,9 +611,15 @@ describe('962 Leek Road House History Archive — Bundle 4 & regression tests', 
     expect(screen.getByText('floorplan_956_cellar.png')).toBeTruthy();
     await user.keyboard('{Escape}');
 
-    // Clicking an unrecorded bay (942) shows concise archival fallback
-    const bay942Btn = screen.getByRole('button', { name: /^942 Leek Road, Standard terrace bay/i });
+    // Clicking an EPC-only bay (942) shows structured EPC record and None since 1995
+    const bay942Btn = screen.getByRole('button', { name: /^942 Leek Road, EPC-only bay/i });
     await user.click(bay942Btn);
+    expect(screen.getByText('None since 1995')).toBeTruthy();
+    expect(screen.getByText('0532-8320-1209-0431-1296')).toBeTruthy();
+
+    // Clicking an unrecorded bay (946) shows concise archival fallback
+    const bay946Btn = screen.getByRole('button', { name: /^946 Leek Road, Standard terrace bay/i });
+    await user.click(bay946Btn);
     expect(
       screen.getByText(/No individual HM Land Registry comparable record is logged/i)
     ).toBeTruthy();
@@ -1737,5 +1750,108 @@ describe('962 Leek Road House History Archive — Bundle 4 & regression tests', 
     ).toBeTruthy();
     expect(window.location.hash).toContain('tab=terrace');
     expect(window.location.hash).toContain('bay=1004');
+  });
+
+  it('hoists shared HMLR citation in Sold Prices, uses lg table breakpoint, and renders EPC-only callout', async () => {
+    const user = userEvent.setup();
+    window.history.replaceState(null, '', '/#tab=prices');
+    render(<App />);
+
+    await screen.findByRole('heading', {
+      level: 2,
+      name: '962 Leek Road — Complete 4-Sale Record',
+    });
+
+    // Shared HMLR citation is hoisted once per section (2 total: 962 section + benchmark section), not repeated 27+ times
+    const hmlrLinks = screen.getAllByRole('link', { name: /HM Land Registry Price Paid Data/i });
+    expect(hmlrLinks).toHaveLength(2);
+
+    // Table switches at lg breakpoint while mobile/tablet cards hide at lg
+    const table = screen.getByRole('table');
+    const tableWrapper = must(table.parentElement, 'tableWrapper');
+    expect(tableWrapper.className).toContain('hidden');
+    expect(tableWrapper.className).toContain('lg:block');
+    expect(tableWrapper.className).toContain('print:block');
+
+    // EPC-only callout lists Nos. 942 and 1004
+    const epcOnlyCallout = screen.getByText(
+      /EPC-only terrace houses \(zero HMLR sales\)/i
+    ).parentElement;
+    expect(epcOnlyCallout?.textContent).toContain('942');
+    expect(epcOnlyCallout?.textContent).toContain('1004');
+
+    // Two-way #q= sync in Sold Prices
+    const priceSearch = screen.getByLabelText('Filter sold prices by house number or notes');
+    await user.type(priceSearch, '956');
+    expect(window.location.hash).toContain('q=956');
+    await user.clear(priceSearch);
+    expect(window.location.hash).not.toContain('q=');
+  });
+
+  it('aligns Residents two-column grid with items-start and syncs inline Checklist & Timeline #q= filters', async () => {
+    const user = userEvent.setup();
+    window.history.replaceState(null, '', '/#tab=residents');
+    render(<App />);
+
+    await screen.findByRole('heading', {
+      level: 2,
+      name: 'Verified Pre-1950s Trent Terrace Residents',
+    });
+    const firstArticle = screen.getAllByRole('article')[0];
+    expect(firstArticle.parentElement?.className).toContain('items-start');
+
+    // Navigate to Checklist via #tab=checklist&q=valuation and verify inline filter hydrates
+    window.history.replaceState(null, '', '/#tab=checklist&q=valuation');
+    fireEvent(window, new HashChangeEvent('hashchange'));
+    const checklistSearch = (await screen.findByLabelText(
+      'Filter archive checklist by keyword or reference'
+    )) as HTMLInputElement;
+    expect(checklistSearch.value).toBe('valuation');
+    expect(screen.getAllByRole('checkbox').length).toBeGreaterThan(0);
+
+    await user.clear(checklistSearch);
+    expect(window.location.hash).not.toContain('q=');
+  });
+
+  it('supports Terrace Bay Inspector cross-tab links and Overview Films print unclipping + Lightbox broken-image retry', async () => {
+    const user = userEvent.setup();
+    window.history.replaceState(null, '', '/#tab=terrace');
+    render(<App />);
+
+    await screen.findByRole('heading', {
+      level: 2,
+      name: 'Terrace Block Geometry (21 + 20 Bays)',
+    });
+    expect(screen.getByText(/EPC-only bay \(2 bays\)/i)).toBeTruthy();
+
+    // Cross-tab navigation from Terrace Bay 962 to Sold Prices
+    await user.click(screen.getByRole('button', { name: 'View in Sold Prices' }));
+    expect(
+      await screen.findByRole('heading', {
+        level: 2,
+        name: '962 Leek Road — Complete 4-Sale Record',
+      })
+    ).toBeTruthy();
+
+    // Check Overview Films scroll container print-unclipping classes & Lightbox broken-image fallback
+    await user.click(screen.getByRole('tab', { name: 'Overview & Audit' }));
+    const filmsList = await screen.findByRole('list', { name: 'Archival and local films list' });
+    expect(filmsList.className).toContain('print:max-h-none');
+    expect(filmsList.className).toContain('print:overflow-visible');
+
+    const heroTrigger = must(
+      screen.getByAltText(HERO_GALLERY_ITEM.alt).closest('button'),
+      'heroTrigger'
+    );
+    await user.click(heroTrigger);
+    const closeBtn = await screen.findByRole('button', { name: 'Close lightbox' });
+    const dialog = must(closeBtn.closest('dialog'), 'lightboxDialog');
+    const lightboxImg = must(dialog.querySelector('img'), 'lightboxImg');
+
+    fireEvent.error(lightboxImg);
+    const retryImgBtn = screen.getByRole('button', { name: /Retry image/i });
+    expect(retryImgBtn).toBeTruthy();
+    await user.click(retryImgBtn);
+    expect(screen.queryByRole('button', { name: /Retry image/i })).toBeNull();
   });
 });
