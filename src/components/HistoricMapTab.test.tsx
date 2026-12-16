@@ -22,10 +22,12 @@ const {
   polylineInstances,
   markerMock,
   setViewMock,
+  panToMock,
   fitBoundsMock,
   invalidateSizeMock,
   removeMapMock,
   removeLayerMock,
+  markersClearLayersMock,
 } = vi.hoisted(() => ({
   tileLayerInstances: [] as Array<{
     url: string;
@@ -42,9 +44,12 @@ const {
   markerInstances: [] as Array<{
     latlng: [number, number];
     options: Record<string, unknown>;
-    handlers: Record<string, (() => void)[]>;
+    element: HTMLDivElement;
+    handlers: Record<string, ((event?: unknown) => void)[]>;
     setIcon: ReturnType<typeof vi.fn>;
     setZIndexOffset: ReturnType<typeof vi.fn>;
+    openTooltip: ReturnType<typeof vi.fn>;
+    setTooltipContent: ReturnType<typeof vi.fn>;
   }>,
   polylineInstances: [] as Array<{
     coords: [number, number][];
@@ -52,21 +57,26 @@ const {
   }>,
   markerMock: vi.fn(),
   setViewMock: vi.fn(),
+  panToMock: vi.fn(),
   fitBoundsMock: vi.fn(),
   invalidateSizeMock: vi.fn(),
   removeMapMock: vi.fn(),
   removeLayerMock: vi.fn(),
+  markersClearLayersMock: vi.fn(),
 }));
 
 vi.mock('leaflet', () => {
   const createLayerGroup = () => ({
     addTo: vi.fn().mockReturnThis(),
-    clearLayers: vi.fn(),
+    clearLayers: markersClearLayersMock,
+    removeLayer: vi.fn(),
   });
 
   const mapMock = {
     setView: setViewMock,
+    panTo: panToMock,
     fitBounds: fitBoundsMock,
+    getBounds: vi.fn(() => ({ contains: vi.fn(() => true) })),
     getZoom: vi.fn(() => 16),
     invalidateSize: invalidateSizeMock,
     removeLayer: removeLayerMock,
@@ -125,17 +135,27 @@ vi.mock('leaflet', () => {
     (latlng: [number, number], options: Record<string, unknown> = {}) => {
       const setIcon = vi.fn().mockReturnThis();
       const setZIndexOffset = vi.fn().mockReturnThis();
+      const openTooltip = vi.fn().mockReturnThis();
+      const setTooltipContent = vi.fn().mockReturnThis();
+      const element = document.createElement('div');
+      document.body.appendChild(element);
       const record = {
         latlng,
         options,
-        handlers: {} as Record<string, (() => void)[]>,
+        element,
+        handlers: {} as Record<string, ((event?: unknown) => void)[]>,
         setIcon,
         setZIndexOffset,
+        openTooltip,
+        setTooltipContent,
       };
       markerInstances.push(record);
       return {
         bindTooltip: vi.fn().mockReturnThis(),
-        on: vi.fn((event: string, cb: () => void) => {
+        openTooltip,
+        setTooltipContent,
+        getElement: vi.fn(() => element),
+        on: vi.fn((event: string, cb: (evt?: unknown) => void) => {
           record.handlers[event] = record.handlers[event] ?? [];
           record.handlers[event].push(cb);
         }),
@@ -239,15 +259,36 @@ describe('mapData integrity', () => {
     expect(ridge?.era).toContain('31 July 2015');
     expect(ridge?.summary).toContain('31 July 2015');
   });
+  it('includes screen-reader new-tab notices on all target="_blank" attribution links in mapData.ts', () => {
+    const attributions = [
+      ...BASE_LAYERS.map((b) => b.attribution),
+      ...HISTORIC_OVERLAYS.map((h) => h.attribution),
+      ...GEOLOGY_WMS_OVERLAYS.map((g) => g.attribution),
+    ];
+    let totalBlankLinks = 0;
+    for (const html of attributions) {
+      const blankLinks = html.match(/<a\b[^>]*target="_blank"[^>]*>[\s\S]*?<\/a>/g) ?? [];
+      totalBlankLinks += blankLinks.length;
+      for (const link of blankLinks) {
+        expect(link).toContain('<span class="sr-only"> (opens in new tab)</span>');
+      }
+    }
+    expect(totalBlankLinks).toBeGreaterThanOrEqual(7);
+  });
 });
 
 describe('HistoricMapTab component', () => {
   beforeEach(() => {
     tileLayerInstances.length = 0;
     wmsLayerInstances.length = 0;
+    for (const m of markerInstances) {
+      m.element.remove();
+    }
     markerInstances.length = 0;
     polylineInstances.length = 0;
     markerMock.mockClear();
+    panToMock.mockClear();
+    markersClearLayersMock.mockClear();
     setViewMock.mockClear();
     fitBoundsMock.mockClear();
     removeMapMock.mockClear();
@@ -319,7 +360,8 @@ describe('HistoricMapTab component', () => {
     expect(wmsLayerInstances.some((w) => w.options.layers === 'BGS.50k.Bedrock')).toBe(true);
 
     // Accessible landmark directory selects Finney Gardens and updates inspector
-    const finneyBtn = screen.getByRole('button', { name: /Finney Gardens/i });
+    const directoryList = screen.getByRole('list');
+    const finneyBtn = within(directoryList).getByRole('button', { name: /Finney Gardens/i });
     await user.click(finneyBtn);
     expect(finneyBtn.getAttribute('aria-pressed')).toBe('true');
     const inspector = screen.getByRole('complementary', { name: 'Selected map landmark details' });
@@ -549,9 +591,15 @@ describe('HistoricMapTab component', () => {
     expect(markerInstances[0].setZIndexOffset).toHaveBeenCalledWith(300);
     expect(markerInstances[1].setZIndexOffset).toHaveBeenCalledWith(500);
 
-    // Filtering out the currently selected landmark still works without throwing
+    // Filtering out the currently selected landmark removes hidden markers incrementally and keeps matching markers in place
     const geologyFilter = screen.getByRole('button', { name: /^Geology & Mining \(\d+\)$/i });
     await user.click(geologyFilter);
+    expect(markerMock).toHaveBeenCalledTimes(initialMarkerCalls);
+
+    // Restoring All re-creates the previously removed markers
+    await user.click(
+      screen.getByRole('button', { name: new RegExp(`^All \\(${MAP_LANDMARKS.length}\\)$`) })
+    );
     expect(markerMock.mock.calls.length).toBeGreaterThan(initialMarkerCalls);
   });
 
@@ -602,10 +650,8 @@ describe('HistoricMapTab component', () => {
 
     // Enter Guided Era Tour mode first (docked rail switches from landmark inspector to tour panel)
     await user.click(screen.getByRole('button', { name: 'Guided Era Tour' }));
-    const inspector = screen.getByRole('complementary', {
-      name: 'Selected map landmark details',
-    });
-    expect(within(inspector).getByText(/Era Evidence Plates/i)).toBeTruthy();
+    const tourAside = screen.getByRole('complementary', { name: 'Guided Era Tour' });
+    expect(within(tourAside).getByText(/Era Evidence Plates/i)).toBeTruthy();
 
     // Trigger Leaflet marker click on the 3rd landmark directly
     const targetIndex = 2;
@@ -616,6 +662,9 @@ describe('HistoricMapTab component', () => {
       });
     });
 
+    const inspector = screen.getByRole('complementary', {
+      name: 'Selected map landmark details',
+    });
     expect(within(inspector).queryByText(/Era Evidence Plates/i)).toBeNull();
     expect(
       within(inspector).getByRole('heading', { level: 3, name: targetLandmark.title })
@@ -798,5 +847,85 @@ describe('HistoricMapTab component', () => {
         value: originalGeolocation,
       });
     }
+  });
+
+  it('supports keyboard activation (Enter/Space) and roving tabindex (ArrowRight/Home/End) on map markers without rebuilding markers', () => {
+    render(<HistoricMapTab onSelectImage={vi.fn()} />);
+
+    expect(markerInstances.length).toBe(MAP_LANDMARKS.length);
+    expect(markerInstances[0].options.keyboard).toBe(false);
+    expect(markerInstances[0].element.getAttribute('role')).toBe('button');
+    expect(markerInstances[0].element.getAttribute('tabindex')).toBe('0');
+    expect(markerInstances[1].element.getAttribute('tabindex')).toBe('-1');
+
+    markersClearLayersMock.mockClear();
+
+    // ArrowRight moves roving tabindex & focus from marker 0 to marker 1
+    const arrowRightEvt = new KeyboardEvent('keydown', { key: 'ArrowRight', cancelable: true });
+    act(() => {
+      markerInstances[0].handlers.keydown?.forEach((cb) => {
+        cb({ originalEvent: arrowRightEvt });
+      });
+    });
+    expect(arrowRightEvt.defaultPrevented).toBe(true);
+    expect(markerInstances[1].element.getAttribute('tabindex')).toBe('0');
+    expect(markerInstances[0].element.getAttribute('tabindex')).toBe('-1');
+    expect(document.activeElement).toBe(markerInstances[1].element);
+    expect(markerInstances[1].openTooltip).toHaveBeenCalled();
+
+    // Space activates marker 1 and updates the inspector without clearing markers
+    const spaceEvt = new KeyboardEvent('keydown', { key: ' ', cancelable: true });
+    act(() => {
+      markerInstances[1].handlers.keydown?.forEach((cb) => {
+        cb({ originalEvent: spaceEvt });
+      });
+    });
+    expect(spaceEvt.defaultPrevented).toBe(true);
+    expect(markersClearLayersMock).not.toHaveBeenCalled();
+    const inspector = screen.getByRole('complementary', { name: 'Selected map landmark details' });
+    expect(
+      within(inspector).getByRole('heading', { level: 3, name: MAP_LANDMARKS[1].title })
+    ).toBeTruthy();
+
+    // End jumps to the last marker, Home returns to the first
+    const endEvt = new KeyboardEvent('keydown', { key: 'End', cancelable: true });
+    act(() => {
+      markerInstances[1].handlers.keydown?.forEach((cb) => {
+        cb({ originalEvent: endEvt });
+      });
+    });
+    const lastIdx = MAP_LANDMARKS.length - 1;
+    expect(document.activeElement).toBe(markerInstances[lastIdx].element);
+    expect(markerInstances[lastIdx].element.getAttribute('tabindex')).toBe('0');
+  });
+
+  it('exposes pin filter group semantics and focuses landmark heading with live announcement when selecting from directory', async () => {
+    const user = userEvent.setup();
+    render(<HistoricMapTab onSelectImage={vi.fn()} />);
+
+    const pinGroup = screen.getByRole('group', { name: 'Map pin category filters' });
+    expect(pinGroup).toBeTruthy();
+
+    const targetLandmark = MAP_LANDMARKS[2];
+    const directoryList = screen.getByRole('list');
+    const dirBtn = within(directoryList).getByRole('button', {
+      name: new RegExp(targetLandmark.shortTitle.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i'),
+    });
+    await user.click(dirBtn);
+
+    const inspector = screen.getByRole('complementary', { name: 'Selected map landmark details' });
+    const heading = within(inspector).getByRole('heading', {
+      level: 3,
+      name: targetLandmark.title,
+    });
+    expect(heading.getAttribute('tabindex')).toBe('-1');
+    await waitFor(() => {
+      expect(document.activeElement).toBe(heading);
+    });
+
+    const statuses = screen.getAllByRole('status');
+    expect(
+      statuses.some((el) => el.textContent?.includes(`Selected ${targetLandmark.title}`))
+    ).toBe(true);
   });
 });

@@ -75,4 +75,26 @@ describe('archiveSearch predicates', () => {
       GALLERY_ITEMS.filter((item) => matchesGalleryQuery(item, q)).length
     );
   });
+
+  it('indexes Overview facts/audit/context/videos, all 41 Terrace bays + Central Passage, and Local Stories', () => {
+    const overviewRefs = ['61283', 'CON29M', 'Pennine Middle Coal Measures'];
+    for (const token of overviewRefs) {
+      const groups = searchArchive(token);
+      const overviewGroup = groups.find((g) => g.section === 'Overview');
+      expect(overviewGroup, `Expected Overview hit for ${token}`).toBeDefined();
+      expect(overviewGroup?.hits.length).toBeGreaterThan(0);
+    }
+
+    for (const token of ['1004', '942', 'Central Passage']) {
+      const groups = searchArchive(token);
+      const terraceGroup = groups.find((g) => g.section === 'Terrace');
+      expect(terraceGroup, `Expected Terrace hit for ${token}`).toBeDefined();
+      expect(terraceGroup?.hits.length).toBeGreaterThan(0);
+    }
+
+    const storyGroups = searchArchive('Caldon Canal');
+    const storiesGroup = storyGroups.find((g) => g.section === 'Stories');
+    expect(storiesGroup).toBeDefined();
+    expect(storiesGroup?.hits[0].story).toBeDefined();
+  });
 });

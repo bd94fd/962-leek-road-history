@@ -53,10 +53,11 @@ export const LightboxModal = memo(function LightboxModal({
   const stageRef = useRef<HTMLDivElement | null>(null);
   const closeButtonRef = useRef<HTMLButtonElement | null>(null);
   const previouslyFocusedRef = useRef<HTMLElement | null>(null);
-  const wasOpenRef = useRef(false);
   const [zoomed, setZoomed] = useState(false);
   const [loadedFile, setLoadedFile] = useState<string | null>(null);
   const touchStartXRef = useRef<number | null>(null);
+
+  const isOpen = Boolean(item);
 
   const currentIndex =
     item && items && items.length > 0 ? items.findIndex((entry) => entry.file === item.file) : -1;
@@ -88,61 +89,66 @@ export const LightboxModal = memo(function LightboxModal({
     onNavigate(items[items.length - 1]);
   }, [items, onNavigate]);
 
-  // Open/close native <dialog>, lock body scroll, manage & restore focus
+  // Open/close native <dialog>, lock body scroll, manage & restore focus (StrictMode-safe)
   useEffect(() => {
-    if (item) {
-      if (!wasOpenRef.current) {
-        previouslyFocusedRef.current = document.activeElement as HTMLElement | null;
-        wasOpenRef.current = true;
-      }
-
-      const dialog = dialogRef.current;
-      if (dialog && !dialog.open) {
-        if (typeof dialog.showModal === 'function') {
-          try {
-            dialog.showModal();
-          } catch {
-            dialog.setAttribute('open', '');
-          }
-        } else {
-          dialog.setAttribute('open', '');
-        }
-      }
-
-      closeButtonRef.current?.focus();
-
-      const previousOverflow = document.body.style.overflow;
-      document.body.style.overflow = 'hidden';
-
-      return () => {
-        document.body.style.overflow = previousOverflow;
-      };
+    if (!isOpen) {
+      setZoomed(false);
+      return;
     }
 
-    if (wasOpenRef.current) {
-      wasOpenRef.current = false;
-      setZoomed(false);
+    const dialog = dialogRef.current;
+    const activeEl = document.activeElement;
+    if (activeEl instanceof HTMLElement && !dialog?.contains(activeEl)) {
+      previouslyFocusedRef.current = activeEl;
+    }
+
+    if (dialog && !dialog.open) {
+      if (typeof dialog.showModal === 'function') {
+        try {
+          dialog.showModal();
+        } catch {
+          dialog.setAttribute('open', '');
+        }
+      } else {
+        dialog.setAttribute('open', '');
+      }
+    }
+
+    closeButtonRef.current?.focus();
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
+    return () => {
+      if (dialog?.open || dialog?.hasAttribute('open')) {
+        if (typeof dialog.close === 'function') {
+          try {
+            dialog.close();
+          } catch {
+            dialog.removeAttribute('open');
+          }
+        } else {
+          dialog.removeAttribute('open');
+        }
+      }
+      document.body.style.overflow = previousOverflow;
+
       const target = previouslyFocusedRef.current;
       previouslyFocusedRef.current = null;
       if (target && typeof target.focus === 'function' && target.isConnected) {
         target.focus();
       }
-    }
-  }, [item]);
-
-  // Restore focus on unmount if closed via unmounting (e.g. React.lazy conditional render)
-  useEffect(() => {
-    return () => {
-      if (wasOpenRef.current) {
-        wasOpenRef.current = false;
-        const target = previouslyFocusedRef.current;
-        previouslyFocusedRef.current = null;
-        if (target && typeof target.focus === 'function' && target.isConnected) {
-          target.focus();
-        }
-      }
     };
-  }, []);
+  }, [isOpen]);
+
+  // Fallback focus if gallery nav controls unmount while holding focus
+  useEffect(() => {
+    if (!isOpen || hasGalleryNav) return;
+    const dialog = dialogRef.current;
+    if (dialog && !dialog.contains(document.activeElement)) {
+      closeButtonRef.current?.focus();
+    }
+  }, [isOpen, hasGalleryNav]);
 
   // Keyboard navigation (Escape, ArrowLeft, ArrowRight, Home, End)
   useEffect(() => {
@@ -378,7 +384,7 @@ export const LightboxModal = memo(function LightboxModal({
         </div>
 
         {/* Stage wrapper with pinned flanking Previous/Next controls */}
-        <div className="relative flex-1 min-h-0 bg-black">
+        <div className="relative flex-1 min-h-0 flex flex-col bg-black">
           {hasGalleryNav && (
             <button
               type="button"
@@ -421,7 +427,7 @@ export const LightboxModal = memo(function LightboxModal({
                 touchStartXRef.current = null;
               }
             }}
-            className="h-full w-full overflow-auto flex p-2 sm:p-4 focus-visible:outline-2 focus-visible:outline-[#F7F4EE] focus-visible:outline-offset-[-2px]"
+            className="flex-1 min-h-0 w-full overflow-auto flex p-2 sm:p-4 focus-visible:outline-2 focus-visible:outline-[#F7F4EE] focus-visible:outline-offset-[-2px]"
           >
             <div className="m-auto shrink-0">
               <ResponsivePicture

@@ -192,13 +192,13 @@ describe('Guided Era Tour interaction in HistoricMapTab', () => {
     render(<HistoricMapTab onSelectImage={onSelectImage} />);
 
     // Tour is inactive initially
-    expect(screen.queryByRole('region', { name: 'Guided Era Tour' })).toBeNull();
+    expect(screen.queryByRole('complementary', { name: 'Guided Era Tour' })).toBeNull();
 
     // Start the Guided Era Tour
     const tourToggleBtn = screen.getByRole('button', { name: 'Guided Era Tour' });
     await user.click(tourToggleBtn);
 
-    const tourRegion = screen.getByRole('region', { name: 'Guided Era Tour' });
+    const tourRegion = screen.getByRole('complementary', { name: 'Guided Era Tour' });
     expect(tourRegion).toBeTruthy();
 
     // Stop 1: 1840-1845 Finney Gardens, NLS 1-inch @ 85%, OSM, no WMS
@@ -215,9 +215,8 @@ describe('Guided Era Tour interaction in HistoricMapTab', () => {
     expect(flyToMock).toHaveBeenCalledTimes(1);
 
     // Right rail docks the tour with Era Tour / Landmark Details mode switcher
-    const inspector = screen.getByRole('complementary', { name: 'Selected map landmark details' });
-    const eraTourModeBtn = within(inspector).getByRole('button', { name: 'Era Tour' });
-    const landmarkDetailsModeBtn = within(inspector).getByRole('button', {
+    const eraTourModeBtn = within(tourRegion).getByRole('button', { name: 'Era Tour' });
+    const landmarkDetailsModeBtn = within(tourRegion).getByRole('button', {
       name: 'Landmark Details',
     });
     expect(eraTourModeBtn.getAttribute('aria-pressed')).toBe('true');
@@ -226,13 +225,14 @@ describe('Guided Era Tour interaction in HistoricMapTab', () => {
     // Switch to Landmark Details without exiting tour to verify Stop 1 landmark
     await user.click(landmarkDetailsModeBtn);
     expect(landmarkDetailsModeBtn.getAttribute('aria-pressed')).toBe('true');
+    const inspector = screen.getByRole('complementary', { name: 'Selected map landmark details' });
     expect(
       within(inspector).getByRole('heading', { level: 3, name: /Finney Gardens/i })
     ).toBeTruthy();
     await user.click(eraTourModeBtn);
 
     // Step Next -> Stop 2: 1859-1892 Colliery, NLS 6-inch @ 75% + BGS Coal Seams & Artificial Ground WMS
-    const activeTourRegion = screen.getByRole('region', { name: 'Guided Era Tour' });
+    const activeTourRegion = screen.getByRole('complementary', { name: 'Guided Era Tour' });
     await user.click(within(activeTourRegion).getByRole('button', { name: 'Next' }));
     expect(
       within(activeTourRegion).getByRole('heading', {
@@ -258,7 +258,7 @@ describe('Guided Era Tour interaction in HistoricMapTab', () => {
     await user.click(eraTourModeBtn);
 
     // Jump directly via Stop pill 3 (c.1900-1914 Trent Terrace, zoom 17, NLS 6-inch @ 80%, Terrace outline ON)
-    const tourAfterReturn = screen.getByRole('region', { name: 'Guided Era Tour' });
+    const tourAfterReturn = screen.getByRole('complementary', { name: 'Guided Era Tour' });
     const stop3Pill = within(tourAfterReturn).getByRole('button', { name: /3\.\s*c\.1900–1914/i });
     await user.click(stop3Pill);
     expect(stop3Pill.getAttribute('aria-current')).toBe('step');
@@ -289,7 +289,7 @@ describe('Guided Era Tour interaction in HistoricMapTab', () => {
     await user.click(eraTourModeBtn);
 
     // Step Previous -> back to Stop 2
-    const tourBeforePrev = screen.getByRole('region', { name: 'Guided Era Tour' });
+    const tourBeforePrev = screen.getByRole('complementary', { name: 'Guided Era Tour' });
     await user.click(within(tourBeforePrev).getByRole('button', { name: 'Previous' }));
     expect(
       within(tourBeforePrev).getByRole('heading', {
@@ -305,13 +305,26 @@ describe('Guided Era Tour interaction in HistoricMapTab', () => {
     expect(
       screen.getByRole('button', { name: 'Aerial Satellite' }).getAttribute('aria-pressed')
     ).toBe('true');
-    expect(
-      within(tourBeforePrev).getByRole('button', { name: 'Next' }).hasAttribute('disabled')
-    ).toBe(true);
+    const nextAtEnd = within(tourBeforePrev).getByRole('button', { name: 'Next' });
+    expect(nextAtEnd.getAttribute('aria-disabled')).toBe('true');
+    expect(nextAtEnd.hasAttribute('disabled')).toBe(false);
 
     // Exit the Guided Era Tour
     await user.click(within(tourBeforePrev).getByRole('button', { name: 'Exit Guided Era Tour' }));
-    expect(screen.queryByRole('region', { name: 'Guided Era Tour' })).toBeNull();
+    expect(screen.queryByRole('complementary', { name: 'Guided Era Tour' })).toBeNull();
+  });
+
+  it('dismisses Guided Era Tour on Escape and restores focus to the toolbar toggle button', async () => {
+    const user = userEvent.setup();
+    render(<HistoricMapTab onSelectImage={vi.fn()} />);
+
+    const tourToggleBtn = screen.getByRole('button', { name: 'Guided Era Tour' });
+    await user.click(tourToggleBtn);
+    expect(screen.getByRole('complementary', { name: 'Guided Era Tour' })).toBeTruthy();
+
+    await user.keyboard('{Escape}');
+    expect(screen.queryByRole('complementary', { name: 'Guided Era Tour' })).toBeNull();
+    expect(document.activeElement).toBe(tourToggleBtn);
   });
 
   it('includes the 6 Guided Era Tour stops in the PrintModeContext fallback', () => {

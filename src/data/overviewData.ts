@@ -85,6 +85,33 @@ export const AUDIT_CORRECTIONS: AuditCorrection[] = [
   },
 ];
 
+export interface OverviewContextItem {
+  id: string;
+  heading: string;
+  searchText: string;
+}
+
+export const OVERVIEW_CONTEXT_ITEMS: readonly OverviewContextItem[] = [
+  {
+    id: 'bedrock',
+    heading: 'Bedrock',
+    searchText:
+      'Bedrock: Pennine Middle Coal Measures (mudstone, siltstone, sandstone, 309.5–318 Ma) beneath Devensian glaciofluvial sand & gravel and nearby River Trent alluvium (BGS).',
+  },
+  {
+    id: 'mining',
+    heading: 'Mining Remediation Authority (2026)',
+    searchText:
+      'Mining Remediation Authority (2026): No recorded mine entry at No. 962, but dense shafts lie east and west (Hanley & Bucknall Colliery) and the terrace sits in a narrow gap between bands of probable shallow workings. A CON29M search is recommended before purchase or remortgage.',
+  },
+  {
+    id: 'flood-planning',
+    heading: 'Flood & Planning References',
+    searchText:
+      'Flood & Planning References: Inside/adjacent to Environment Agency Flood Warning Area 033FWF3TRENT03 (River Trent at Abbey Hulton and Bucknall); nearby land off Leek Road (0.31 ha) is logged on the Brownfield Land Register as ref 61283 (2022-04-01, not-permissioned, Permission Expired), superseding earlier site 0363.',
+  },
+];
+
 export const VIDEOS: VideoLink[] = [
   {
     title: 'Carnival of the Queens (1937)',

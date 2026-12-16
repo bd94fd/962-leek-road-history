@@ -96,7 +96,7 @@ export const BASE_LAYERS: readonly MapBaseLayer[] = [
     shortLabel: 'OSM Street',
     url: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
     attribution:
-      '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a> contributors',
+      '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap<span class="sr-only"> (opens in new tab)</span></a> contributors',
     maxZoom: 19,
   },
   {
@@ -119,7 +119,7 @@ export const HISTORIC_OVERLAYS: readonly HistoricOverlayLayer[] = [
       'Ordnance Survey Six-inch to the mile County Series via National Library of Scotland open tiles.',
     url: 'https://mapseries-tilesets.s3.amazonaws.com/os/6inchsecond/{z}/{x}/{y}.png',
     attribution:
-      'Historic Map: <a href="https://maps.nls.uk/" target="_blank" rel="noopener noreferrer">National Library of Scotland</a> (OS 6-inch, 1888–1913)',
+      'Historic Map: <a href="https://maps.nls.uk/" target="_blank" rel="noopener noreferrer">National Library of Scotland<span class="sr-only"> (opens in new tab)</span></a> (OS 6-inch, 1888–1913)',
     maxZoom: 18,
     maxNativeZoom: 16,
   },
@@ -131,7 +131,7 @@ export const HISTORIC_OVERLAYS: readonly HistoricOverlayLayer[] = [
       'Regional Ordnance Survey One-Inch Revised New Series showing the Hanley–Bucknall–Leek turnpike corridor.',
     url: 'https://mapseries-tilesets.s3.amazonaws.com/1inch_2nd_ed/{z}/{x}/{y}.png',
     attribution:
-      'Historic Map: <a href="https://maps.nls.uk/" target="_blank" rel="noopener noreferrer">National Library of Scotland</a> (OS One-Inch, 1898–1904)',
+      'Historic Map: <a href="https://maps.nls.uk/" target="_blank" rel="noopener noreferrer">National Library of Scotland<span class="sr-only"> (opens in new tab)</span></a> (OS One-Inch, 1898–1904)',
     maxZoom: 17,
     maxNativeZoom: 15,
   },
@@ -147,7 +147,7 @@ export const GEOLOGY_WMS_OVERLAYS: readonly GeologyWmsOverlay[] = [
     wmsUrl: 'https://map.bgs.ac.uk/arcgis/services/BGS_Detailed_Geology/MapServer/WMSServer',
     layers: 'BGS.50k.Bedrock',
     attribution:
-      'Contains <a href="https://www.bgs.ac.uk/" target="_blank" rel="noopener noreferrer">British Geological Survey</a> materials &copy; UKRI (OGL v3.0)',
+      'Contains <a href="https://www.bgs.ac.uk/" target="_blank" rel="noopener noreferrer">British Geological Survey<span class="sr-only"> (opens in new tab)</span></a> materials &copy; UKRI (OGL v3.0)',
     legendColor: '#7C5A3B',
     defaultOpacity: 0.55,
   },
@@ -160,7 +160,7 @@ export const GEOLOGY_WMS_OVERLAYS: readonly GeologyWmsOverlay[] = [
     wmsUrl: 'https://map.bgs.ac.uk/arcgis/services/BGS_Detailed_Geology/MapServer/WMSServer',
     layers: 'BGS.50k.Superficial.deposits',
     attribution:
-      'Contains <a href="https://www.bgs.ac.uk/" target="_blank" rel="noopener noreferrer">British Geological Survey</a> materials &copy; UKRI (OGL v3.0)',
+      'Contains <a href="https://www.bgs.ac.uk/" target="_blank" rel="noopener noreferrer">British Geological Survey<span class="sr-only"> (opens in new tab)</span></a> materials &copy; UKRI (OGL v3.0)',
     legendColor: '#4A7C8C',
     defaultOpacity: 0.55,
   },
@@ -173,7 +173,7 @@ export const GEOLOGY_WMS_OVERLAYS: readonly GeologyWmsOverlay[] = [
     wmsUrl: 'https://map.bgs.ac.uk/arcgis/services/BGS_Detailed_Geology/MapServer/WMSServer',
     layers: 'BGS.50k.Linear.features',
     attribution:
-      'Contains <a href="https://www.bgs.ac.uk/" target="_blank" rel="noopener noreferrer">British Geological Survey</a> materials &copy; UKRI (OGL v3.0)',
+      'Contains <a href="https://www.bgs.ac.uk/" target="_blank" rel="noopener noreferrer">British Geological Survey<span class="sr-only"> (opens in new tab)</span></a> materials &copy; UKRI (OGL v3.0)',
     legendColor: '#9E3B2E',
     defaultOpacity: 0.85,
   },
@@ -186,7 +186,7 @@ export const GEOLOGY_WMS_OVERLAYS: readonly GeologyWmsOverlay[] = [
     wmsUrl: 'https://map.bgs.ac.uk/arcgis/services/BGS_Detailed_Geology/MapServer/WMSServer',
     layers: 'BGS.50k.Artificial.ground',
     attribution:
-      'Contains <a href="https://www.bgs.ac.uk/" target="_blank" rel="noopener noreferrer">British Geological Survey</a> materials &copy; UKRI (OGL v3.0)',
+      'Contains <a href="https://www.bgs.ac.uk/" target="_blank" rel="noopener noreferrer">British Geological Survey<span class="sr-only"> (opens in new tab)</span></a> materials &copy; UKRI (OGL v3.0)',
     legendColor: '#6B4E71',
     defaultOpacity: 0.6,
   },

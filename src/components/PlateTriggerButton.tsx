@@ -21,8 +21,14 @@ export function PlateTriggerButton({
   srOnlyText,
   children,
 }: PlateTriggerButtonProps) {
+  const combinedClassName = className ? `relative ${className}` : 'relative';
   return (
-    <button type="button" onClick={onClick} aria-labelledby={ariaLabelledBy} className={className}>
+    <button
+      type="button"
+      onClick={onClick}
+      aria-labelledby={ariaLabelledBy}
+      className={combinedClassName}
+    >
       {children}
       {srOnlyText && <span className="sr-only">{srOnlyText}</span>}
     </button>

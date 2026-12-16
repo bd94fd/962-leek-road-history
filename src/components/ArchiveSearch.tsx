@@ -238,8 +238,15 @@ export function ArchiveSearch({
       : undefined;
 
   return (
+    /* biome-ignore lint/a11y/noStaticElementInteractions: container listens for bubbled onBlur to close combobox popover when focus leaves */
     <div
       ref={containerRef}
+      onBlur={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
+          setOpen(false);
+          setActiveIndex(-1);
+        }
+      }}
       className="print-hidden relative flex-1 min-w-0 sm:flex-none sm:w-64 lg:w-72"
     >
       <label htmlFor="global-archive-search" className="sr-only">
@@ -305,6 +312,7 @@ export function ArchiveSearch({
         <div
           id="global-archive-search-results"
           role="listbox"
+          tabIndex={-1}
           aria-label="Archive search results"
           className="popover-reveal absolute left-0 sm:left-auto sm:right-0 mt-1.5 w-[min(26rem,calc(100vw-2rem))] sm:w-[26rem] max-h-[26rem] overflow-y-auto rounded-xl bg-white border border-[#8C8377] shadow-lg z-40 divide-y divide-[#DFD8CC]"
         >

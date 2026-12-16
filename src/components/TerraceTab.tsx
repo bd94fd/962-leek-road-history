@@ -1,24 +1,65 @@
 import { Layers } from 'lucide-react';
-import { useMemo, useState } from 'react';
+import {
+  type KeyboardEvent as ReactKeyboardEvent,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from 'react';
 import { HOUSE_GALLERY_FILES, resolveEvidenceItems, TERRACE_EVIDENCE } from '../data/evidenceLinks';
 import { TERRACE_SALES } from '../data/pricesData';
 import { SOURCES } from '../data/sources';
 import { NORTH_BLOCK, SOUTH_BLOCK, TARGET_BAY, TERRACE_BAYS } from '../data/terraceLedger';
 import type { GalleryItem, TerraceSale } from '../data/types';
-import { CitationList } from './CitationList';
+import { prefersReducedMotion } from '../utils/motion';
+import { getTerraceBayRecordId, TERRACE_PASSAGE_RECORD_ID } from '../utils/recordIds';
+import { CitationList, PrintModeContext } from './CitationList';
 import { EvidencePills } from './EvidencePills';
 import { ResponsivePicture } from './ResponsivePicture';
 
 interface TerraceTabProps {
   onSelectImage?: (item: GalleryItem, items?: GalleryItem[]) => void;
+  selectedHouse?: string;
+  onSelectHouse?: (displayLabel: string) => void;
+  focusedItemId?: string | null;
+  focusRequestNonce?: number;
+  onClearFocus?: () => void;
+  onReturnToSearch?: () => void;
 }
 
 function normalizeBayHouseNo(displayLabel: string): string {
   return displayLabel === '938/a' ? '938' : displayLabel;
 }
 
-export default function TerraceTab({ onSelectImage }: TerraceTabProps) {
-  const [selectedHouse, setSelectedHouse] = useState<string>('962');
+export default function TerraceTab({
+  onSelectImage,
+  selectedHouse: controlledSelectedHouse,
+  onSelectHouse,
+  focusedItemId,
+  focusRequestNonce = 0,
+  onClearFocus,
+  onReturnToSearch,
+}: TerraceTabProps) {
+  const isPrinting = useContext(PrintModeContext);
+  const [internalSelectedHouse, setInternalSelectedHouse] = useState<string>('962');
+  const selectedHouse = controlledSelectedHouse ?? internalSelectedHouse;
+  const bayButtonRefs = useRef<Map<string, HTMLButtonElement>>(new Map());
+  const inspectorHeadingRef = useRef<HTMLHeadingElement | null>(null);
+  const passageRef = useRef<HTMLDivElement | null>(null);
+  const lastHandledFocusKeyRef = useRef<string | null>(null);
+
+  const selectHouse = useCallback(
+    (displayLabel: string) => {
+      if (onSelectHouse) {
+        onSelectHouse(displayLabel);
+      } else {
+        setInternalSelectedHouse(displayLabel);
+      }
+    },
+    [onSelectHouse]
+  );
 
   const salesByHouse = useMemo(() => {
     const map = new Map<string, TerraceSale>();
@@ -43,11 +84,87 @@ export default function TerraceTab({ onSelectImage }: TerraceTabProps) {
     [normalizedSelected]
   );
 
+  const focusedBay = useMemo(
+    () =>
+      focusedItemId
+        ? (TERRACE_BAYS.find((bay) => getTerraceBayRecordId(bay.displayLabel) === focusedItemId) ??
+          null)
+        : null,
+    [focusedItemId]
+  );
+  const isPassageFocused = focusedItemId === TERRACE_PASSAGE_RECORD_ID;
+
+  useEffect(() => {
+    if (!focusedItemId || isPrinting) {
+      lastHandledFocusKeyRef.current = null;
+      return;
+    }
+    const requestKey = `${focusedItemId}::${focusRequestNonce}`;
+    if (lastHandledFocusKeyRef.current === requestKey) return;
+
+    if (isPassageFocused) {
+      lastHandledFocusKeyRef.current = requestKey;
+      passageRef.current?.scrollIntoView?.({
+        behavior: prefersReducedMotion() ? 'auto' : 'smooth',
+        block: 'center',
+      });
+      passageRef.current?.focus?.({ preventScroll: true });
+      return;
+    }
+
+    if (focusedBay) {
+      lastHandledFocusKeyRef.current = requestKey;
+      selectHouse(focusedBay.displayLabel);
+      const focusHeading = () => {
+        inspectorHeadingRef.current?.scrollIntoView?.({
+          behavior: prefersReducedMotion() ? 'auto' : 'smooth',
+          block: 'center',
+        });
+        inspectorHeadingRef.current?.focus?.({ preventScroll: true });
+      };
+      if (typeof window !== 'undefined' && typeof window.requestAnimationFrame === 'function') {
+        window.requestAnimationFrame(focusHeading);
+      } else {
+        focusHeading();
+      }
+    }
+  }, [focusedItemId, focusRequestNonce, focusedBay, isPassageFocused, isPrinting, selectHouse]);
+
+  const handleBayKeyDown = useCallback(
+    (event: ReactKeyboardEvent<HTMLButtonElement>, bayIndex: number) => {
+      let nextIndex: number | null = null;
+      if (event.key === 'ArrowRight') {
+        nextIndex = (bayIndex + 1) % TERRACE_BAYS.length;
+      } else if (event.key === 'ArrowLeft') {
+        nextIndex = (bayIndex - 1 + TERRACE_BAYS.length) % TERRACE_BAYS.length;
+      } else if (event.key === 'Home') {
+        nextIndex = 0;
+      } else if (event.key === 'End') {
+        nextIndex = TERRACE_BAYS.length - 1;
+      }
+
+      if (nextIndex !== null) {
+        event.preventDefault();
+        const nextBay = TERRACE_BAYS[nextIndex];
+        selectHouse(nextBay.displayLabel);
+        const btn = bayButtonRefs.current.get(nextBay.displayLabel);
+        btn?.focus();
+        btn?.scrollIntoView?.({
+          behavior: prefersReducedMotion() ? 'auto' : 'smooth',
+          inline: 'nearest',
+          block: 'nearest',
+        });
+      }
+    },
+    [selectHouse]
+  );
+
   const renderBayButton = (bay: (typeof TERRACE_BAYS)[number]) => {
     const normalized = normalizeBayHouseNo(bay.displayLabel);
     const hasComparable = salesByHouse.has(normalized);
     const isTarget = Boolean(bay.isTarget);
     const isSelected = selectedBay.displayLabel === bay.displayLabel;
+    const bayIndex = bay.bayIndexFromRiver - 1;
     const roleLabel = isTarget
       ? 'Target property'
       : hasComparable
@@ -60,10 +177,19 @@ export default function TerraceTab({ onSelectImage }: TerraceTabProps) {
     return (
       <button
         key={bay.displayLabel}
+        ref={(el) => {
+          if (el) {
+            bayButtonRefs.current.set(bay.displayLabel, el);
+          } else {
+            bayButtonRefs.current.delete(bay.displayLabel);
+          }
+        }}
         type="button"
+        tabIndex={isSelected ? 0 : -1}
         aria-pressed={isSelected}
-        onClick={() => setSelectedHouse(bay.displayLabel)}
-        className={`shrink-0 min-w-[46px] min-h-[44px] px-1.5 py-1.5 rounded text-xs font-mono-ref flex flex-col items-center justify-center gap-0.5 cursor-pointer transition-colors ${
+        onClick={() => selectHouse(bay.displayLabel)}
+        onKeyDown={(e) => handleBayKeyDown(e, bayIndex)}
+        className={`relative shrink-0 min-w-[46px] lg:min-w-0 min-h-[44px] px-1.5 lg:px-0.5 py-1.5 rounded text-xs font-mono-ref flex flex-col items-center justify-center gap-0.5 cursor-pointer transition-colors ${
           isTarget
             ? 'bg-[#9E3B2E] text-white font-bold border-2 border-[#9E3B2E] shadow-xs'
             : hasComparable
@@ -135,8 +261,45 @@ export default function TerraceTab({ onSelectImage }: TerraceTabProps) {
 
         <p className="print-hidden text-xs text-[#57524C]">
           Select any bay to inspect its block geometry, Land Registry comparables, and linked
-          archival plates. Scroll horizontally on narrow screens to follow linear street order.
+          archival plates. Use Left/Right Arrow, Home, and End keys to move across all 41 bays, or
+          scroll horizontally on narrow screens.
         </p>
+
+        {(focusedBay || isPassageFocused) && (
+          <div
+            role="status"
+            className="print-hidden flex flex-wrap items-center justify-between gap-2 px-3.5 py-2 rounded-lg bg-[#9E3B2E]/10 border border-[#9E3B2E]/35 text-xs text-[#1E1C1A]"
+          >
+            <span>
+              Showing search match:{' '}
+              <strong>
+                {isPassageFocused
+                  ? 'Central Passage (Between No. 978 & No. 980)'
+                  : `No. ${focusedBay?.postalAddresses.join(' / ')} Leek Road (Bay ${focusedBay?.bayIndexFromRiver} of 41)`}
+              </strong>
+            </span>
+            <div className="flex items-center gap-3 shrink-0">
+              {onReturnToSearch && (
+                <button
+                  type="button"
+                  onClick={onReturnToSearch}
+                  className="font-semibold text-[#2B3A4A] hover:underline cursor-pointer min-h-[24px] py-0.5"
+                >
+                  Return to search
+                </button>
+              )}
+              {onClearFocus && (
+                <button
+                  type="button"
+                  onClick={onClearFocus}
+                  className="font-semibold text-[#9E3B2E] hover:underline cursor-pointer min-h-[24px] py-0.5"
+                >
+                  Dismiss highlight
+                </button>
+              )}
+            </div>
+          </div>
+        )}
 
         {/* Interactive Linear Terrace Strip with Explicit Central Passage Divider */}
         <div className="space-y-4 pt-1">
@@ -144,33 +307,56 @@ export default function TerraceTab({ onSelectImage }: TerraceTabProps) {
             <p className="text-xs font-mono-ref uppercase text-[#57524C] mb-1.5">
               Southern Block · River Trent Bridge End → Central Passage ({SOUTH_BLOCK.length} bays)
             </p>
-            <div className="overflow-x-auto pb-2">
-              <div className="flex items-stretch gap-1.5 w-max lg:w-full lg:grid lg:grid-cols-21">
+            {/* biome-ignore lint/a11y/useSemanticElements: scrollable bay strip exposes ARIA region landmark */}
+            <div
+              role="region"
+              aria-label="Southern block terrace bays"
+              // biome-ignore lint/a11y/noNoninteractiveTabindex: horizontally scrollable region must be keyboard focusable
+              tabIndex={0}
+              className="relative overflow-x-auto pb-2"
+            >
+              <div className="flex items-stretch gap-1.5 lg:gap-1 w-max lg:w-full lg:grid lg:grid-cols-21">
                 {southBays.map(renderBayButton)}
               </div>
             </div>
           </div>
 
           {/* Explicit Central Passage Divider */}
-          {/* biome-ignore lint/a11y/useSemanticElements: labeled visual divider with child text cannot use void <hr> */}
           <div
-            className="flex items-center gap-3 py-1"
-            role="separator"
-            aria-label="Central Passage between 978 and 980"
+            ref={passageRef}
+            data-record-id={TERRACE_PASSAGE_RECORD_ID}
+            tabIndex={-1}
+            className={`scroll-target-record py-1 rounded-lg transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2B3A4A] ${
+              isPassageFocused ? 'bg-[#9E3B2E]/10 ring-2 ring-[#9E3B2E] px-2' : ''
+            }`}
           >
-            <div className="h-px flex-1 bg-[#8C8377]/60" />
-            <span className="text-xs font-mono-ref uppercase tracking-wider px-3 py-1 rounded-full bg-[#EFEAE0] text-[#2B3A4A] border border-[#8C8377]">
-              Central Passage · Between No. 978 &amp; No. 980
-            </span>
-            <div className="h-px flex-1 bg-[#8C8377]/60" />
+            {/* biome-ignore lint/a11y/useSemanticElements: labeled visual divider with child text cannot use void <hr> */}
+            <div
+              className="flex items-center gap-3"
+              role="separator"
+              aria-label="Central Passage between 978 and 980"
+            >
+              <div className="h-px flex-1 bg-[#8C8377]/60" />
+              <span className="text-xs font-mono-ref uppercase tracking-wider px-3 py-1 rounded-full bg-[#EFEAE0] text-[#2B3A4A] border border-[#8C8377]">
+                Central Passage · Between No. 978 &amp; No. 980
+              </span>
+              <div className="h-px flex-1 bg-[#8C8377]/60" />
+            </div>
           </div>
 
           <div>
             <p className="text-xs font-mono-ref uppercase text-[#57524C] mb-1.5">
               Northern Block · Central Passage → Heath House Lane ({NORTH_BLOCK.length} houses)
             </p>
-            <div className="overflow-x-auto pb-2">
-              <div className="flex items-stretch gap-1.5 w-max lg:w-full lg:grid lg:grid-cols-20">
+            {/* biome-ignore lint/a11y/useSemanticElements: scrollable bay strip exposes ARIA region landmark */}
+            <div
+              role="region"
+              aria-label="Northern block terrace bays"
+              // biome-ignore lint/a11y/noNoninteractiveTabindex: horizontally scrollable region must be keyboard focusable
+              tabIndex={0}
+              className="relative overflow-x-auto pb-2"
+            >
+              <div className="flex items-stretch gap-1.5 lg:gap-1 w-max lg:w-full lg:grid lg:grid-cols-20">
                 {northBays.map(renderBayButton)}
               </div>
             </div>
@@ -190,7 +376,11 @@ export default function TerraceTab({ onSelectImage }: TerraceTabProps) {
                   Bay Inspector ·{' '}
                   {selectedBay.block === 'south' ? 'Southern Block' : 'Northern Block'}
                 </span>
-                <h3 className="text-xl font-bold text-[#1E1C1A]">
+                <h3
+                  ref={inspectorHeadingRef}
+                  tabIndex={-1}
+                  className="text-xl font-bold text-[#1E1C1A] focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2B3A4A]"
+                >
                   {selectedBay.postalAddresses.join(' / ')} Leek Road
                   {selectedBay.isTarget && ' (Target Property)'}
                 </h3>

@@ -1,10 +1,10 @@
 import { CheckCircle2, Circle } from 'lucide-react';
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { CHECKLIST } from '../data/checklistData';
 import { SOURCES } from '../data/sources';
-import { prefersReducedMotion } from '../utils/motion';
+import { useRecordFocusHandoff } from '../hooks/useRecordFocusHandoff';
 import { getChecklistRecordId } from '../utils/recordIds';
-import { CitationList } from './CitationList';
+import { CitationList, PrintModeContext } from './CitationList';
 import { EmptyFilterState } from './EmptyFilterState';
 
 const STORAGE_KEY = 'leek962-checklist';
@@ -13,10 +13,18 @@ type StatusFilter = 'all' | 'remaining' | 'completed';
 
 interface ChecklistTabProps {
   focusedItemId?: string | null;
+  focusRequestNonce?: number;
   onClearFocus?: () => void;
+  onReturnToSearch?: () => void;
 }
 
-export default function ChecklistTab({ focusedItemId, onClearFocus }: ChecklistTabProps) {
+export default function ChecklistTab({
+  focusedItemId,
+  focusRequestNonce = 0,
+  onClearFocus,
+  onReturnToSearch,
+}: ChecklistTabProps) {
+  const isPrinting = useContext(PrintModeContext);
   const [doneIds, setDoneIds] = useState<string[]>(() => {
     try {
       const saved = localStorage.getItem(STORAGE_KEY);
@@ -72,32 +80,28 @@ export default function ChecklistTab({ focusedItemId, onClearFocus }: ChecklistT
     });
   }, [doneIds, statusFilter]);
 
-  const lastHandledFocusRef = useRef<string | null>(null);
+  const isFocusedVisible = useMemo(
+    () =>
+      Boolean(
+        focusedItemId &&
+          focusedTask &&
+          filteredItems.some((item) => getChecklistRecordId(item.id) === focusedItemId)
+      ),
+    [focusedItemId, focusedTask, filteredItems]
+  );
 
   useEffect(() => {
-    if (!focusedItemId) {
-      lastHandledFocusRef.current = null;
-      return;
-    }
-    if (lastHandledFocusRef.current === focusedItemId || !focusedTask) return;
-    const isVisible = filteredItems.some((item) => getChecklistRecordId(item.id) === focusedItemId);
-    if (!isVisible) {
-      setStatusFilter('all');
-      return;
-    }
-    lastHandledFocusRef.current = focusedItemId;
-    if (!listRef.current) return;
-    const nodes = listRef.current.querySelectorAll<HTMLElement>('[data-record-id]');
-    for (const node of nodes) {
-      if (node.dataset.recordId === focusedItemId) {
-        node.scrollIntoView?.({
-          behavior: prefersReducedMotion() ? 'auto' : 'smooth',
-          block: 'center',
-        });
-        break;
-      }
-    }
-  }, [focusedTask, focusedItemId, filteredItems]);
+    if (!focusedItemId || !focusedTask || isFocusedVisible) return;
+    setStatusFilter('all');
+  }, [focusedItemId, focusedTask, isFocusedVisible]);
+
+  useRecordFocusHandoff({
+    focusedItemId,
+    focusRequestNonce,
+    containerRef: listRef,
+    isVisible: isFocusedVisible,
+    disabled: isPrinting,
+  });
 
   return (
     <section className="bg-white rounded-xl border border-[#DFD8CC] p-6 space-y-4">
@@ -164,15 +168,26 @@ export default function ChecklistTab({ focusedItemId, onClearFocus }: ChecklistT
           <span>
             Showing search match: <strong>{focusedTask.title}</strong>
           </span>
-          {onClearFocus && (
-            <button
-              type="button"
-              onClick={onClearFocus}
-              className="font-semibold text-[#9E3B2E] hover:underline cursor-pointer"
-            >
-              Dismiss highlight
-            </button>
-          )}
+          <div className="flex items-center gap-3 shrink-0">
+            {onReturnToSearch && (
+              <button
+                type="button"
+                onClick={onReturnToSearch}
+                className="font-semibold text-[#2B3A4A] hover:underline cursor-pointer min-h-[24px] py-0.5"
+              >
+                Return to search
+              </button>
+            )}
+            {onClearFocus && (
+              <button
+                type="button"
+                onClick={onClearFocus}
+                className="font-semibold text-[#9E3B2E] hover:underline cursor-pointer min-h-[24px] py-0.5"
+              >
+                Dismiss highlight
+              </button>
+            )}
+          </div>
         </div>
       )}
 
@@ -197,8 +212,9 @@ export default function ChecklistTab({ focusedItemId, onClearFocus }: ChecklistT
               <div
                 key={item.id}
                 data-record-id={recordId}
+                tabIndex={-1}
                 data-completed={checked ? 'true' : 'false'}
-                className={`scroll-target-record rounded-xl border transition-colors ${
+                className={`scroll-target-record rounded-xl border transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2B3A4A] ${
                   isFocused
                     ? 'bg-[#9E3B2E]/10 border-[#9E3B2E] ring-2 ring-[#9E3B2E]'
                     : checked

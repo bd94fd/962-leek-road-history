@@ -1,25 +1,45 @@
 import { CHECKLIST } from '../data/checklistData';
 import { GALLERY_ITEMS } from '../data/galleryData';
+import { ENRICHED_LOCAL_STORIES, type EnrichedLocalStory } from '../data/localStories';
 import { MAP_LANDMARKS } from '../data/mapData';
+import { AUDIT_CORRECTIONS, KEY_FACTS, OVERVIEW_CONTEXT_ITEMS, VIDEOS } from '../data/overviewData';
 import { TERRACE_SALES } from '../data/pricesData';
 import { RESIDENTS } from '../data/residentsData';
+import { TERRACE_BAYS } from '../data/terraceLedger';
 import { TIMELINE } from '../data/timelineData';
 import type { GalleryItem, ResidentRecord, TerraceSale, TimelineEvent } from '../data/types';
 import type { TabId } from './hashState';
 import {
   getChecklistRecordId,
+  getOverviewAuditId,
+  getOverviewContextId,
+  getOverviewFactId,
+  getOverviewVideoId,
   getPriceRecordId,
   getResidentRecordId,
+  getStoryRecordId,
+  getTerraceBayRecordId,
   getTimelineRecordId,
+  TERRACE_PASSAGE_RECORD_ID,
 } from './recordIds';
 
 export interface ArchiveSearchHit {
   id: string;
-  section: 'Timeline' | 'Residents' | 'Sold Prices' | 'Gallery' | 'Historic Map' | 'Checklist';
+  section:
+    | 'Stories'
+    | 'Overview'
+    | 'Terrace'
+    | 'Timeline'
+    | 'Residents'
+    | 'Sold Prices'
+    | 'Gallery'
+    | 'Historic Map'
+    | 'Checklist';
   tab: TabId;
   title: string;
   subtitle: string;
   galleryItem?: GalleryItem;
+  story?: EnrichedLocalStory;
 }
 
 export interface ArchiveSearchGroup {
@@ -63,6 +83,100 @@ export function searchArchive(rawQuery: string): ArchiveSearchGroup[] {
   if (!q) return [];
 
   const groups: ArchiveSearchGroup[] = [];
+
+  const storyHits: ArchiveSearchHit[] = ENRICHED_LOCAL_STORIES.filter((story) =>
+    `${story.title} ${story.era} ${story.hook} ${story.paragraphs.join(' ')} ${story.landmark.title}`
+      .toLowerCase()
+      .includes(q)
+  ).map((story) => ({
+    id: getStoryRecordId(story.id),
+    section: 'Stories',
+    tab: 'explore',
+    title: story.title,
+    subtitle: `${story.era} · ${story.landmark.shortTitle}`,
+    story,
+  }));
+  if (storyHits.length > 0) {
+    groups.push({ section: 'Stories', tab: 'explore', hits: storyHits });
+  }
+
+  const overviewHits: ArchiveSearchHit[] = [];
+  for (const fact of KEY_FACTS) {
+    if (`${fact.label} ${fact.value}`.toLowerCase().includes(q)) {
+      overviewHits.push({
+        id: getOverviewFactId(fact.label),
+        section: 'Overview',
+        tab: 'overview',
+        title: `${fact.label}: ${fact.value}`,
+        subtitle: 'Our House · Key Fact',
+      });
+    }
+  }
+  for (const audit of AUDIT_CORRECTIONS) {
+    if (`${audit.verdict} ${audit.premise} ${audit.reality}`.toLowerCase().includes(q)) {
+      overviewHits.push({
+        id: getOverviewAuditId(audit.premise),
+        section: 'Overview',
+        tab: 'overview',
+        title: `${audit.verdict}: ${audit.premise}`,
+        subtitle: audit.reality,
+      });
+    }
+  }
+  for (const ctx of OVERVIEW_CONTEXT_ITEMS) {
+    if (`${ctx.heading} ${ctx.searchText}`.toLowerCase().includes(q)) {
+      overviewHits.push({
+        id: getOverviewContextId(ctx.id),
+        section: 'Overview',
+        tab: 'overview',
+        title: ctx.heading,
+        subtitle: ctx.searchText,
+      });
+    }
+  }
+  for (const video of VIDEOS) {
+    if (`${video.title} ${video.channel} ${video.description}`.toLowerCase().includes(q)) {
+      overviewHits.push({
+        id: getOverviewVideoId(video.url),
+        section: 'Overview',
+        tab: 'overview',
+        title: video.title,
+        subtitle: `${video.channel} · ${video.description}`,
+      });
+    }
+  }
+  if (overviewHits.length > 0) {
+    groups.push({ section: 'Overview', tab: 'overview', hits: overviewHits });
+  }
+
+  const terraceHits: ArchiveSearchHit[] = [];
+  for (const bay of TERRACE_BAYS) {
+    const blockLabel = bay.block === 'south' ? 'Southern Block' : 'Northern Block';
+    const postalJoined = bay.postalAddresses.join(' / ');
+    const searchable =
+      `No. ${postalJoined} ${bay.displayLabel} Leek Road ${blockLabel} Bay ${bay.bayIndexFromRiver} of 41 ${bay.isTarget ? 'target property 962' : ''} ${bay.displayLabel === '942' || bay.displayLabel === '1004' ? 'EPC-only' : ''}`.toLowerCase();
+    if (searchable.includes(q)) {
+      terraceHits.push({
+        id: getTerraceBayRecordId(bay.displayLabel),
+        section: 'Terrace',
+        tab: 'terrace',
+        title: `No. ${postalJoined} Leek Road`,
+        subtitle: `${blockLabel} · Bay ${bay.bayIndexFromRiver} of 41`,
+      });
+    }
+  }
+  if ('central passage between no. 978 and no. 980 divider'.includes(q)) {
+    terraceHits.push({
+      id: TERRACE_PASSAGE_RECORD_ID,
+      section: 'Terrace',
+      tab: 'terrace',
+      title: 'Central Passage (Between No. 978 & No. 980)',
+      subtitle: 'Pedestrian passage dividing Southern (21 bays) & Northern (20 bays) blocks',
+    });
+  }
+  if (terraceHits.length > 0) {
+    groups.push({ section: 'Terrace', tab: 'terrace', hits: terraceHits });
+  }
 
   const timelineHits: ArchiveSearchHit[] = TIMELINE.filter((ev) => matchesTimelineQuery(ev, q)).map(
     (ev) => ({
