@@ -3,16 +3,19 @@ import {
   Award,
   BookOpen,
   Check,
+  Columns2,
   Compass,
   ExternalLink,
   Film,
   Footprints,
+  Images,
   Map as MapIcon,
   RotateCcw,
   Sparkles,
   X,
 } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { findComparisonForLandmark } from '../data/comparisonPairs';
 import exploreMediaJson from '../data/exploreMedia.json';
 import {
   LOCAL_STORY_SUMMARIES,
@@ -43,6 +46,7 @@ interface ExploreTabProps {
   onSelectTab: (tab: TabId) => void;
   onStartGuidedWalk: () => void;
   onJumpToMapLandmark: (landmarkId: string) => void;
+  onJumpToCompare?: (pairId: string) => void;
   onWalkTrailOnMap?: (trailId: WalkingAdventureId) => void;
   onOpenStory: (storyId: string, storyIds: readonly string[]) => void;
   initialQuery?: string | null;
@@ -79,6 +83,7 @@ type FullStoryMatcher = (normalizedQuery: string) => ReadonlySet<string>;
 
 export default function ExploreTab({
   onSelectTab,
+  onJumpToCompare,
   onWalkTrailOnMap,
   onOpenStory,
   initialQuery = null,
@@ -657,6 +662,7 @@ export default function ExploreTab({
             {filteredStories.map((story, idx) => {
               const photo = EXPLORE_MEDIA[story.heroImageFile];
               const spotted = isSpotted(story.id);
+              const comparisonPair = findComparisonForLandmark(story.landmarkId);
               const isLeadCard =
                 idx === 0 && filteredStories.length >= 4 && filteredStories.length % 3 === 1;
               return (
@@ -696,6 +702,10 @@ export default function ExploreTab({
                         aria-hidden="true"
                         className="absolute inset-x-0 bottom-0 h-20 bg-linear-to-t from-black/70 to-transparent"
                       />
+                      <span className="absolute top-3 left-3 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-black/70 text-white text-[11px] font-semibold backdrop-blur-xs border border-white/15">
+                        <Images className="w-3 h-3 text-[#F4D39E]" aria-hidden="true" />
+                        <span>{story.plateCount} plates</span>
+                      </span>
                       {spotted && (
                         <span className="absolute top-3 right-3 inline-flex items-center px-2.5 py-1 rounded-full bg-[#3E5C45] text-white text-[11px] font-semibold shadow-sm border border-white/25">
                           <span>Spotted ✓</span>
@@ -731,12 +741,27 @@ export default function ExploreTab({
                       </button>
                     </h3>
                     <p className="text-copy-secondary text-[#57524C]">{story.hook}</p>
-                    <div
-                      aria-hidden="true"
-                      className="mt-auto pt-3 flex items-center justify-between text-sm font-semibold text-[#9B3D26]"
-                    >
-                      <span>Read story</span>
-                      <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
+                    <div className="mt-auto pt-3 flex flex-wrap items-center justify-between gap-2">
+                      <span
+                        aria-hidden="true"
+                        className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#9B3D26]"
+                      >
+                        <span>Read story</span>
+                        <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
+                      </span>
+                      {comparisonPair && onJumpToCompare && (
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            onJumpToCompare(comparisonPair.id);
+                          }}
+                          className="relative z-10 inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[40px] rounded-xl bg-[#F8F5EE] text-[#1F4E5F] border border-[#D8CEBC] hover:bg-[#EDE6D6] hover:border-[#B6A78E] text-xs font-semibold cursor-pointer transition-colors"
+                        >
+                          <Columns2 className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                          <span>Compare Then &amp; Now</span>
+                        </button>
+                      )}
                     </div>
                   </div>
                 </article>

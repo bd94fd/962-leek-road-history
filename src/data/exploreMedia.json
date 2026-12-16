@@ -70,6 +70,25 @@
       }
     }
   },
+  "commons_2014_leek_road_a5009_abbey_hulton_4074856.jpg": {
+    "file": "commons_2014_leek_road_a5009_abbey_hulton_4074856.jpg",
+    "alt": "Colour street-level photograph looking along the tree-lined A5009 Leek Road corridor in Abbey Hulton with flanking red-brick houses and residential verges",
+    "variant": {
+      "width": 1024,
+      "height": 768,
+      "profile": "photo",
+      "full": "/images/optimized/commons_2014_leek_road_a5009_abbey_hulton_4074856.full.744404c4.webp",
+      "w480": "/images/optimized/commons_2014_leek_road_a5009_abbey_hulton_4074856.480w.6cbeabde.webp",
+      "w640": "/images/optimized/commons_2014_leek_road_a5009_abbey_hulton_4074856.640w.f526852a.webp",
+      "w800": "/images/optimized/commons_2014_leek_road_a5009_abbey_hulton_4074856.800w.e6951d56.webp",
+      "avif": {
+        "full": "/images/optimized/commons_2014_leek_road_a5009_abbey_hulton_4074856.full.f502810b.avif",
+        "w480": "/images/optimized/commons_2014_leek_road_a5009_abbey_hulton_4074856.480w.f7d7c110.avif",
+        "w640": "/images/optimized/commons_2014_leek_road_a5009_abbey_hulton_4074856.640w.069a49bf.avif",
+        "w800": "/images/optimized/commons_2014_leek_road_a5009_abbey_hulton_4074856.800w.78fda584.avif"
+      }
+    }
+  },
   "commons_2017_hulton_abbey_5487625.jpg": {
     "file": "commons_2017_hulton_abbey_5487625.jpg",
     "alt": "Colour photograph taken in July 2017 showing the low stone foundation walls and grassy grounds of the medieval Cistercian Hulton Abbey ruins beside Leek Road in Abbey Hulton",
@@ -77,7 +96,6 @@
       "width": 4032,
       "height": 3024,
       "profile": "photo",
-      "focalPosition": "center 60%",
       "full": "/images/optimized/commons_2017_hulton_abbey_5487625.full.9d5c0468.webp",
       "w480": "/images/optimized/commons_2017_hulton_abbey_5487625.480w.7a61ad66.webp",
       "w640": "/images/optimized/commons_2017_hulton_abbey_5487625.640w.4d3fc7ec.webp",
@@ -117,7 +135,6 @@
       "width": 2000,
       "height": 1333,
       "profile": "photo",
-      "focalPosition": "center 35%",
       "full": "/images/optimized/commons_2020_st_mary_church_bucknall_6493201.full.8a48817f.webp",
       "w480": "/images/optimized/commons_2020_st_mary_church_bucknall_6493201.480w.889edc92.webp",
       "w640": "/images/optimized/commons_2020_st_mary_church_bucknall_6493201.640w.aa67a394.webp",
@@ -138,7 +155,6 @@
       "width": 1280,
       "height": 1280,
       "profile": "photo",
-      "focalPosition": "center 45%",
       "full": "/images/optimized/commons_2021_ivy_house_lift_bridge_6868887.full.d1adc7da.webp",
       "w480": "/images/optimized/commons_2021_ivy_house_lift_bridge_6868887.480w.f6cb550a.webp",
       "w640": "/images/optimized/commons_2021_ivy_house_lift_bridge_6868887.640w.9627f819.webp",
@@ -205,41 +221,21 @@
       }
     }
   },
-  "potteries_1880_os_hanley_bucknall_colliery.png": {
-    "file": "potteries_1880_os_hanley_bucknall_colliery.png",
-    "alt": "Monochrome 1880 Ordnance Survey 25-inch map extract showing Hanley and Bucknall Colliery shafts, mineral sidings and Fellbrook before Trent Terrace was constructed",
+  "pasttrack_1964_view_east_abbey_lane_38825.jpg": {
+    "file": "pasttrack_1964_view_east_abbey_lane_38825.jpg",
+    "alt": "Black-and-white October 1964 Bert Bentley panoramic view looking south-east from Abbey Lane in Abbey Hulton across the former Hanley and Bucknall Colliery ground",
     "variant": {
-      "width": 802,
-      "height": 639,
+      "width": 720,
+      "height": 480,
       "profile": "photo",
-      "full": "/images/optimized/potteries_1880_os_hanley_bucknall_colliery.full.1b9e6f30.webp",
-      "w480": "/images/optimized/potteries_1880_os_hanley_bucknall_colliery.480w.5e5bbead.webp",
-      "w640": "/images/optimized/potteries_1880_os_hanley_bucknall_colliery.640w.c53be5a6.webp",
-      "w800": "/images/optimized/potteries_1880_os_hanley_bucknall_colliery.800w.13cd2ca7.webp",
+      "full": "/images/optimized/pasttrack_1964_view_east_abbey_lane_38825.full.5336b900.webp",
+      "thumbNative": "/images/optimized/pasttrack_1964_view_east_abbey_lane_38825.thumb.a8ba9911.webp",
+      "w480": "/images/optimized/pasttrack_1964_view_east_abbey_lane_38825.480w.78541a61.webp",
+      "w640": "/images/optimized/pasttrack_1964_view_east_abbey_lane_38825.640w.bdbf7b88.webp",
       "avif": {
-        "full": "/images/optimized/potteries_1880_os_hanley_bucknall_colliery.full.7c6c4c88.avif",
-        "w480": "/images/optimized/potteries_1880_os_hanley_bucknall_colliery.480w.b14d9715.avif",
-        "w640": "/images/optimized/potteries_1880_os_hanley_bucknall_colliery.640w.81718b8f.avif",
-        "w800": "/images/optimized/potteries_1880_os_hanley_bucknall_colliery.800w.3b5392d5.avif"
-      }
-    }
-  },
-  "potteries_1940_os_abbey_hulton.png": {
-    "file": "potteries_1940_os_abbey_hulton.png",
-    "alt": "Monochrome 1940 Ordnance Survey 25-inch map extract detailing Abbey Terrace, Leek Road and adjacent plots immediately north of Trent Terrace in Abbey Hulton",
-    "variant": {
-      "width": 1280,
-      "height": 712,
-      "profile": "photo",
-      "full": "/images/optimized/potteries_1940_os_abbey_hulton.full.ca845932.webp",
-      "w480": "/images/optimized/potteries_1940_os_abbey_hulton.480w.4e6c0151.webp",
-      "w640": "/images/optimized/potteries_1940_os_abbey_hulton.640w.39b17bdc.webp",
-      "w800": "/images/optimized/potteries_1940_os_abbey_hulton.800w.be048bff.webp",
-      "avif": {
-        "full": "/images/optimized/potteries_1940_os_abbey_hulton.full.2c4e5a01.avif",
-        "w480": "/images/optimized/potteries_1940_os_abbey_hulton.480w.79765a1b.avif",
-        "w640": "/images/optimized/potteries_1940_os_abbey_hulton.640w.817af517.avif",
-        "w800": "/images/optimized/potteries_1940_os_abbey_hulton.800w.86cd9093.avif"
+        "thumbNative": "/images/optimized/pasttrack_1964_view_east_abbey_lane_38825.thumb.63cdd0ec.avif",
+        "w480": "/images/optimized/pasttrack_1964_view_east_abbey_lane_38825.480w.921816cc.avif",
+        "w640": "/images/optimized/pasttrack_1964_view_east_abbey_lane_38825.640w.fc3a719f.avif"
       }
     }
   }

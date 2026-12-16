@@ -170,6 +170,8 @@ describe('localStories verified archive dataset', () => {
       expect(summary.title).toBe(full.title);
       expect(summary.hook).toBe(full.hook);
       expect(summary.era).toBe(full.era);
+      expect(summary.heroImageFile).toBe(full.heroImageFile);
+      expect(summary.plateCount).toBe(1 + (full.galleryImageFiles?.length ?? 0));
       expect(summary.walk.minutes).toBe(full.walk.minutes);
     }
   });

@@ -261,6 +261,16 @@ export const TIMELINE: TimelineEvent[] = [
     sourceIds: ['london_gazette_1881_railway_bill'],
   },
   {
+    id: '1883-os-six-inch-staffordshire-survey',
+    year: '1883–1894',
+    era: 'Victorian',
+    title: 'Ordnance Survey Six-Inch First Edition — Four Adjoining Bucknall & Hanley Sheets',
+    detail:
+      'Ordnance Survey Six-Inch First Edition sheets for Staffordshire (012-SW Hanley/Bucknall, 012-SE Abbey Hulton, 018-NW Etruria/Ivy House, and 018-NE Bucknall/Werrington) record the valley floor before Trent Terrace was built—mapping the Biddulph Valley railway, Hanley & Bucknall Colliery shafts, Bucknall Flint Mill, and the Caldon Canal wharves at 1:10,560 scale.',
+    landmarkId: '962-leek-road',
+    sourceIds: ['nls_os_maps', 'vch_staffs_vol8', 'osm_terrace'],
+  },
+  {
     id: '1884-elijah-brookes-29-abbey-road',
     year: '2 Sep 1884',
     era: 'Victorian',
@@ -422,6 +432,16 @@ export const TIMELINE: TimelineEvent[] = [
       'Stoke-on-Trent Town Council invited tenders (closing 14 January 1931) issued by Town Clerk E. B. Sharpley for municipal repairs to houses at "Trent-terr., Bucknall" (The Builder, 26 Dec 1930 p. 1100 & 2 Jan 1931 p. 30) — the first primary-source record of municipal repair works at Trent Terrace, confirming "Trent Terrace, Bucknall" remained in official civic use in 1931.',
     landmarkId: '962-leek-road',
     sourceIds: ['ia_builder_1930_trent_terrace', 'ia_builder_1931_trent_terrace'],
+  },
+  {
+    id: '1931-aerofilms-aerial-survey',
+    year: '1931–1937',
+    era: 'Interwar & WWII',
+    title: 'Interwar Aerofilms Aerial Survey of Hanley, Caldon Canal & Bucknall New Road',
+    detail:
+      'Between 1931 and 1937, Aerofilms captured seven oblique aerial photographs across the Hanley–Bucknall corridor (Britain from Above EPW036108–EPW053358), documenting the Caldon Canal, Hanley Electricity Works, Phoenix Chemical Works, Trent Sanitary Works, and Bucknall New Road during the peak interwar industrial era.',
+    landmarkId: 'cauldon-canal',
+    sourceIds: ['bfa_epw036110', 'bfa_epw053357', 'vch_staffs_vol8', 'thepotteries_goodwin'],
   },
   {
     id: '1933-sutton-dwellings-abbey-hulton',

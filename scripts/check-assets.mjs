@@ -873,6 +873,82 @@ for (const [docLabel, docPath] of [
   }
 }
 
+// 6. Verify every Guided Tour stop opens with a verified photograph and no historic photo / 1930s aerial is unlinked
+const MAP_DATA_PATH = path.join(ROOT, 'src', 'data', 'mapData.ts');
+const UNLINKED_HISTORIC_PHOTO_ALLOWLIST = new Set([]);
+const manifestByFileForCoverage = new Map(manifestEntries.map((entry) => [entry.file, entry]));
+
+if (fs.existsSync(MAP_DATA_PATH) && fs.existsSync(LOCAL_STORIES_PATH)) {
+  const mapDataSrc = fs.readFileSync(MAP_DATA_PATH, 'utf8');
+  const localStoriesSrc = fs.readFileSync(LOCAL_STORIES_PATH, 'utf8');
+
+  // 6a. Check GUIDED_TOURS stops in mapData.ts have a verified photograph at imageFiles[0]
+  const tourBlockNames = ['CHRONOLOGICAL_ERA_STOPS', 'INDUSTRIAL_MINING_RAILWAY_STOPS'];
+  let verifiedTourStops = 0;
+  for (const blockName of tourBlockNames) {
+    const startIdx = mapDataSrc.indexOf(`const ${blockName}`);
+    if (startIdx === -1) {
+      addError(`src/data/mapData.ts: missing ${blockName} definition`);
+      continue;
+    }
+    const endIdx = mapDataSrc.indexOf('];', startIdx);
+    const block = endIdx !== -1 ? mapDataSrc.slice(startIdx, endIdx) : mapDataSrc.slice(startIdx);
+    const stopRegex = /id:\s*'([^']+)'[\s\S]*?imageFiles:\s*\[\s*'([^']+\.(?:jpg|png))'/g;
+    for (const match of block.matchAll(stopRegex)) {
+      verifiedTourStops += 1;
+      const [, stopId, leadFile] = match;
+      const entry = manifestByFileForCoverage.get(leadFile);
+      if (!entry) {
+        addError(
+          `src/data/mapData.ts (${blockName} / ${stopId}): lead image "${leadFile}" is missing from imageManifest.json`
+        );
+        continue;
+      }
+      const isAerialPhoto =
+        (leadFile.startsWith('bfa_') && !leadFile.startsWith('bfa_map_')) ||
+        leadFile.startsWith('commons_2024_aerial_');
+      const isNonPhotoLead =
+        entry.category === 'Geology & Mining' ||
+        entry.category === 'Archive Records' ||
+        (entry.category === 'Maps & Aerials' && !isAerialPhoto) ||
+        /(?:^os_|_map_|tithe_|mra_|corridor_overview|plan_)/.test(leadFile);
+      if (isNonPhotoLead) {
+        addError(
+          `src/data/mapData.ts (${blockName} / ${stopId}): guided tour lead image "${leadFile}" (${entry.category}) must be a verified photograph`
+        );
+      }
+    }
+  }
+  if (verifiedTourStops < 12) {
+    addError(
+      `src/data/mapData.ts: expected at least 12 guided tour stops with photo leads (found ${verifiedTourStops})`
+    );
+  }
+
+  // 6b. Flag any unlinked Historic Photograph or Britain from Above 1930s aerial
+  const linkedFiles = new Set();
+  const fileLiteralRegex = /['"]([a-z0-9_.-]+\.(?:jpg|png))['"]/gi;
+  for (const src of [mapDataSrc, localStoriesSrc]) {
+    for (const match of src.matchAll(fileLiteralRegex)) {
+      linkedFiles.add(match[1]);
+    }
+  }
+  for (const entry of manifestEntries) {
+    const isHistoricPhotoOrAerial =
+      entry.category === 'Historic Photographs' ||
+      (entry.file.startsWith('bfa_') && !entry.file.startsWith('bfa_map_'));
+    if (
+      isHistoricPhotoOrAerial &&
+      !UNLINKED_HISTORIC_PHOTO_ALLOWLIST.has(entry.file) &&
+      !linkedFiles.has(entry.file)
+    ) {
+      addError(
+        `Unlinked historic photograph / aerial "${entry.file}" (${entry.category}) is not referenced in src/data/mapData.ts or src/data/localStories.ts`
+      );
+    }
+  }
+}
+
 if (errors.length > 0) {
   console.error(`Asset verification failed with ${errors.length} error(s):`);
   for (const err of errors) {

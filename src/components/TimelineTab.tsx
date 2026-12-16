@@ -1,5 +1,6 @@
-import { ChevronDown, ChevronUp, Footprints, Layers, MapPin } from 'lucide-react';
+import { ChevronDown, ChevronUp, Columns2, Footprints, Layers, MapPin } from 'lucide-react';
 import { useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
+import { findComparisonForLandmark } from '../data/comparisonPairs';
 import { resolveEvidenceItems, TIMELINE_EVIDENCE } from '../data/evidenceLinks';
 import { GALLERY_BY_FILE } from '../data/galleryData';
 import { MAP_LANDMARKS, type MapLandmark } from '../data/mapData';
@@ -27,6 +28,7 @@ const LANDMARKS_BY_ID = new Map<string, MapLandmark>(
 interface TimelineTabProps {
   onSelectImage?: (item: GalleryItem, items?: GalleryItem[]) => void;
   onJumpToMap?: (landmarkId: string) => void;
+  onJumpToCompare?: (pairId: string) => void;
   focusedItemId?: string | null;
   focusRequestNonce?: number;
   initialQuery?: string | null;
@@ -40,6 +42,7 @@ interface TimelineTabProps {
 export default function TimelineTab({
   onSelectImage,
   onJumpToMap,
+  onJumpToCompare,
   focusedItemId,
   focusRequestNonce = 0,
   initialQuery,
@@ -390,6 +393,22 @@ export default function TimelineTab({
                             <span>Show on Map ({landmark.shortTitle})</span>
                           </button>
                         )}
+                        {(() => {
+                          const comparisonPair = landmark
+                            ? findComparisonForLandmark(landmark.id)
+                            : undefined;
+                          if (!comparisonPair || !onJumpToCompare) return null;
+                          return (
+                            <button
+                              type="button"
+                              onClick={() => onJumpToCompare(comparisonPair.id)}
+                              className="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[40px] rounded-xl bg-[#F8F5EE] text-[#1F4E5F] border border-[#D8CEBC] hover:bg-[#EDE6D6] text-xs font-semibold transition-colors cursor-pointer"
+                            >
+                              <Columns2 className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                              <span>Compare Then &amp; Now</span>
+                            </button>
+                          );
+                        })()}
                       </div>
 
                       {evidenceItems.length > 0 && (

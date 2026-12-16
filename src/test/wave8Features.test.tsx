@@ -8,7 +8,7 @@ import { LightboxModal } from '../components/LightboxModal';
 import PricesTab from '../components/PricesTab';
 import TimelineTab from '../components/TimelineTab';
 import { CHECKLIST } from '../data/checklistData';
-import { COMPARISON_PAIRS } from '../data/comparisonPairs';
+import { COMPARISON_PAIRS, findComparisonForLandmark } from '../data/comparisonPairs';
 import { GALLERY_ITEMS } from '../data/galleryData';
 import { GUIDED_TOURS, LOCAL_MAP_PLATES, MAP_LANDMARKS } from '../data/mapData';
 import { SOLD_PRICES_962, TERRACE_SALES } from '../data/pricesData';
@@ -256,21 +256,54 @@ describe('Wave 8 UI components', () => {
     localStorage.clear();
   });
 
-  it('renders ImageComparisonViewer with Wipe Slider, Side-by-Side, Toggle, and keyboard slider control', async () => {
+  it('renders ImageComparisonViewer with Wipe Slider, direct pointer drag, synced zoom, lightbox triggers, Side-by-Side, and Toggle', async () => {
     const user = userEvent.setup();
+    const onSelectImage = vi.fn();
     render(
       <ImageComparisonViewer
         selectedPairId={COMPARISON_PAIRS[0].id}
         onSelectPair={vi.fn()}
-        onSelectImage={vi.fn()}
+        onSelectImage={onSelectImage}
         onJumpToMap={vi.fn()}
       />
     );
+
+    expect(COMPARISON_PAIRS.length).toBeGreaterThanOrEqual(19);
+    expect(findComparisonForLandmark('962-leek-road')?.id).toBe('trent-terrace-facade');
+    expect(findComparisonForLandmark('nonexistent-landmark')).toBeUndefined();
 
     const slider = screen.getByRole('slider') as HTMLInputElement;
     expect(slider.value).toBe('50');
     fireEvent.change(slider, { target: { value: '65' } });
     expect(slider.value).toBe('65');
+
+    // Direct pointer drag on the wipe stage updates slider position
+    const stage = screen.getByTestId('comparison-wipe-stage');
+    vi.spyOn(stage, 'getBoundingClientRect').mockReturnValue({
+      left: 0,
+      top: 0,
+      width: 400,
+      height: 300,
+      right: 400,
+      bottom: 300,
+      x: 0,
+      y: 0,
+      toJSON: () => ({}),
+    });
+    fireEvent.pointerDown(stage, { pointerId: 1, button: 0, clientX: 100, clientY: 150 });
+    fireEvent.pointerMove(stage, { pointerId: 1, clientX: 300, clientY: 150 });
+    fireEvent.pointerUp(stage, { pointerId: 1, clientX: 300, clientY: 150 });
+    expect(Number(slider.value)).toBe(75);
+
+    // Synced zoom controls work and reset back to 100%
+    await user.click(screen.getByRole('button', { name: 'Zoom in comparison' }));
+    expect(screen.getByText('150%')).toBeTruthy();
+    await user.click(screen.getByRole('button', { name: 'Reset comparison zoom' }));
+    expect(screen.getByText('100%')).toBeTruthy();
+
+    // Lightbox triggers work directly in Wipe mode
+    await user.click(screen.getByRole('button', { name: /Open full-screen historic plate:/i }));
+    expect(onSelectImage).toHaveBeenCalledTimes(1);
 
     await user.click(screen.getByRole('button', { name: /Side-by-Side/i }));
     expect(screen.queryByRole('slider')).toBeNull();
@@ -278,6 +311,28 @@ describe('Wave 8 UI components', () => {
     await user.click(screen.getByRole('button', { name: /Toggle/i }));
     expect(screen.getByRole('button', { name: /^Then \(/i })).toBeTruthy();
     expect(screen.getByRole('button', { name: /^Now \(/i })).toBeTruthy();
+
+    // Lightbox trigger works in Toggle mode
+    await user.click(screen.getByRole('button', { name: /Open full-screen historic plate:/i }));
+    expect(onSelectImage).toHaveBeenCalledTimes(2);
+  });
+
+  it('opens every Guided Tour stop with a verified photograph at imageFiles[0]', () => {
+    const galleryByFile = new Map(GALLERY_ITEMS.map((item) => [item.file, item]));
+    const allStops = GUIDED_TOURS.flatMap((tour) => tour.stops);
+    expect(allStops.length).toBeGreaterThanOrEqual(12);
+    for (const stop of allStops) {
+      const lead = stop.imageFiles[0];
+      const item = galleryByFile.get(lead);
+      expect(item, `${stop.id} lead ${lead} should exist in gallery`).toBeDefined();
+      expect(
+        item?.category === 'Historic Photographs' ||
+          item?.category === 'Architecture & 962' ||
+          (lead.startsWith('bfa_') && !lead.startsWith('bfa_map_')) ||
+          lead.startsWith('commons_2024_aerial_'),
+        `${stop.id} lead ${lead} (${item?.category}) should be a photograph or aerial`
+      ).toBe(true);
+    }
   });
 
   it('supports GalleryView Then & Now mode, sorting, era filters, URL licence filter, and georeferenced toggle', async () => {
@@ -289,7 +344,7 @@ describe('Wave 8 UI components', () => {
       screen.getByRole('button', { name: /Clear licence filter \(Open & reusable\)/i })
     ).toBeTruthy();
     await user.click(screen.getByRole('button', { name: /1950s-1960s/i }));
-    expect(screen.getByText(/\d+ of 158 pictures/i)).toBeTruthy();
+    expect(screen.getByText(/\d+ of 180 pictures/i)).toBeTruthy();
 
     await user.click(screen.getByRole('button', { name: /All eras/i }));
     await user.click(screen.getByRole('button', { name: /Georeferenced only/i }));

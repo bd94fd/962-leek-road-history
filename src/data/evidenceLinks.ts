@@ -110,6 +110,12 @@ export const TIMELINE_EVIDENCE: Record<string, readonly string[]> = {
     'commons_2015_meakin_cricket_club_5078882.jpg',
   ],
   '1881-bucknall-railway-bill': ['commons_1883_1894_os_six_inch_staffs_012_sw.jpg'],
+  '1883-os-six-inch-staffordshire-survey': [
+    'commons_1883_1894_os_six_inch_staffs_012_sw.jpg',
+    'commons_1883_1894_os_six_inch_staffs_012_se.jpg',
+    'commons_1883_1894_os_six_inch_staffs_018_nw.jpg',
+    'commons_1883_1894_os_six_inch_staffs_018_ne.jpg',
+  ],
   '1884-elijah-brookes-29-abbey-road': ['commons_1883_1894_os_six_inch_staffs_012_sw.jpg'],
   '1895-wellington-ward-hanley': ['potteries_1900_os_abbey_hulton.jpg'],
   '1900-potteries-tramway-railway-no4': ['potteries_1900_os_abbey_hulton.jpg'],
@@ -147,13 +153,7 @@ export const TIMELINE_EVIDENCE: Record<string, readonly string[]> = {
     'potteries_1940_os_abbey_hulton.png',
   ],
   '1930-council-repairs-tender': ['ia_1930_builder_trent_terrace_repairs.png'],
-  '1933-sutton-dwellings-abbey-hulton': [
-    'potteries_1940_os_abbey_hulton.png',
-    'pasttrack_1964_sutton_dwellings_trust_abbey_hulton_33079.jpg',
-    'pasttrack_1964_whitehouse_road_abbey_hulton_33077.jpg',
-    'commons_2014_leek_road_a5009_abbey_hulton_4074856.jpg',
-  ],
-  '1935-interwar-housing-mains': [
+  '1931-aerofilms-aerial-survey': [
     'bfa_1931_epw036109_hanley.png',
     'bfa_1931_epw036108_hanley_park_caldon_canal.jpg',
     'bfa_1931_epw036110_trent_sanitary_works_east.jpg',
@@ -161,6 +161,15 @@ export const TIMELINE_EVIDENCE: Record<string, readonly string[]> = {
     'bfa_1933_epw042671_phoenix_chemical_works.jpg',
     'bfa_1937_epw053357_bucknall_new_road.jpg',
     'bfa_1937_epw053358_trent_sanitary_works.jpg',
+  ],
+  '1933-sutton-dwellings-abbey-hulton': [
+    'potteries_1940_os_abbey_hulton.png',
+    'pasttrack_1964_sutton_dwellings_trust_abbey_hulton_33079.jpg',
+    'pasttrack_1964_whitehouse_road_abbey_hulton_33077.jpg',
+    'commons_2014_leek_road_a5009_abbey_hulton_4074856.jpg',
+  ],
+  '1935-interwar-housing-mains': [
+    'bfa_1937_epw053357_bucknall_new_road.jpg',
     'potteries_1940_os_abbey_hulton.png',
   ],
   '1937-lord-mayor-timmis': ['michelin_1938_mayor_timmis.png'],

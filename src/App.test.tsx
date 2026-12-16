@@ -346,7 +346,7 @@ describe('962 Leek Road House History Archive — Bundle 4 & regression tests', 
         GALLERY_ITEMS.filter((item) => item.category === cat).length;
 
       // Verify all manifest items have distinct alt >= 40 chars
-      expect(totalGallery).toBe(158);
+      expect(totalGallery).toBe(180);
       for (const item of GALLERY_ITEMS) {
         expect(item.alt.trim().length).toBeGreaterThanOrEqual(40);
         expect(item.alt.trim().toLowerCase()).not.toBe(item.caption.trim().toLowerCase());
@@ -570,7 +570,7 @@ describe('962 Leek Road House History Archive — Bundle 4 & regression tests', 
 
     // Timeline era filter & keyword search
     const edwardianCount = TIMELINE.filter((ev) => ev.era === 'Edwardian & WWI').length;
-    expect(TIMELINE).toHaveLength(44);
+    expect(TIMELINE).toHaveLength(46);
     expect(edwardianCount).toBe(6);
     const edwardianBtn = screen.getByRole('button', {
       name: new RegExp(`Edwardian & WWI \\(${edwardianCount}\\)`, 'i'),

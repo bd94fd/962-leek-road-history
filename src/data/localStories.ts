@@ -52,6 +52,8 @@ export const LOCAL_STORIES: readonly LocalStory[] = [
       'pasttrack_1963_bucknall_station_south_38374.jpg',
       'commons_2020_bucknall_northwood_station_6486867.jpg',
       'commons_2014_course_disused_railway_4068618.jpg',
+      'commons_1883_1894_os_six_inch_staffs_012_sw.jpg',
+      'commons_1883_1894_os_six_inch_staffs_012_se.jpg',
     ],
     paragraphs: [
       'Imagine standing near the bottom of Bucknall and hearing a sharp whistle echo across the valley. In August 1859, the North Staffordshire Railway opened the Biddulph Valley line right behind the houses, first hauling heavy wagons of coal and ironstone, and from 1 June 1864 welcoming families onto the platforms of Bucknall & Northwood Station.',
@@ -78,6 +80,9 @@ export const LOCAL_STORIES: readonly LocalStory[] = [
     landmarkId: 'ivy-house-lift-bridge',
     heroImageFile: 'commons_2021_ivy_house_lift_bridge_6868887.jpg',
     galleryImageFiles: [
+      'commons_1993_ivy_house_lift_bridge_604014.jpg',
+      'bfa_1933_epw042669_electricity_works_caldon_canal.jpg',
+      'bfa_1933_epw042671_phoenix_chemical_works.jpg',
       'commons_2019_disused_railway_bridge_canal_6080362.jpg',
       'commons_2011_cromer_road_bridge_northwood_2483507.jpg',
       'commons_2011_caldon_canal_near_northwood_2483474.jpg',
@@ -100,10 +105,12 @@ export const LOCAL_STORIES: readonly LocalStory[] = [
     adventureId: 'coal-mills-secrets',
     era: '1917–1920',
     landmarkId: 'bucknall-saw-mills-gas-depot',
-    heroImageFile: 'potteries_1940_os_abbey_hulton.png',
+    heroImageFile: 'commons_2014_leek_road_a5009_abbey_hulton_4074856.jpg',
     galleryImageFiles: [
+      'pasttrack_1964_abbey_hulton_bucknall_signpost_38853.jpg',
+      'commons_2015_abbey_hulton_low_bridge_4630742.jpg',
+      'potteries_1940_os_abbey_hulton.png',
       'potteries_1900_os_abbey_hulton.jpg',
-      'commons_2014_leek_road_a5009_abbey_hulton_4074856.jpg',
     ],
     paragraphs: [
       'Hardly anyone walking past the northern end of Bucknall today guesses what happened here in July 1917. At the height of the First World War, the government’s Ministry of Munitions took over Bucknall Saw Mills—right beside the railway line—and turned it into a National Poison Gas Cylinder Depot.',
@@ -131,9 +138,11 @@ export const LOCAL_STORIES: readonly LocalStory[] = [
     adventureId: 'coal-mills-secrets',
     era: '1869–1905',
     landmarkId: 'hanley-bucknall-colliery',
-    heroImageFile: 'potteries_1880_os_hanley_bucknall_colliery.png',
+    heroImageFile: 'pasttrack_1964_view_east_abbey_lane_38825.jpg',
     galleryImageFiles: [
       'pasttrack_1964_abbey_lane_38824.png',
+      'commons_2006_berry_hill_stoke_120585.jpg',
+      'potteries_1880_os_hanley_bucknall_colliery.png',
       'coal_mine_entries_2026.png',
       'coal_shallow_workings_2026.png',
     ],
@@ -165,6 +174,8 @@ export const LOCAL_STORIES: readonly LocalStory[] = [
     heroImageFile: 'commons_2011_goodwin_transferring_molten_metal.jpg',
     galleryImageFiles: [
       'potteries_goodwin_foundry_casting.jpg',
+      'pasttrack_1963_goodwin_foundry_ivy_house_38578.jpg',
+      'bfa_1931_epw036110_trent_sanitary_works_east.jpg',
       'commons_2011_goodwin_filling_the_ladle.jpg',
       'commons_2011_goodwin_castings_heat_treatment.jpg',
     ],
@@ -188,6 +199,8 @@ export const LOCAL_STORIES: readonly LocalStory[] = [
     landmarkId: 'bucknall-flint-mill',
     heroImageFile: 'pasttrack_1964_bucknall_flint_mill_38988.png',
     galleryImageFiles: [
+      'pasttrack_1964_george_edwards_flint_mill_38984.jpg',
+      'commons_1883_1894_os_six_inch_staffs_018_ne.jpg',
       'commons_2009_river_trent_bucknall_park_1501636.jpg',
       'pasttrack_1964_river_trent_33078.png',
     ],
@@ -217,6 +230,8 @@ export const LOCAL_STORIES: readonly LocalStory[] = [
     landmarkId: 'heath-house-1942-bomb',
     heroImageFile: 'pasttrack_1942_bomb_damage_heath_house_lane.png',
     galleryImageFiles: [
+      'commons_2018_mill_farm_railway_bridge_14a_5748234.jpg',
+      'commons_2011_course_disused_railway_bucknall_2483684.jpg',
       'pasttrack_1964_trent_terrace_rear.png',
       'potteries_1950s_aerial_leek_road_finney.png',
     ],
@@ -243,6 +258,7 @@ export const LOCAL_STORIES: readonly LocalStory[] = [
       'commons_2015_hulton_abbey_ruins_4393300.jpg',
       'commons_2014_bridge_abbey_hulton_3855954.jpg',
       'pasttrack_1964_fishpond_way_33013.jpg',
+      'commons_1883_1894_os_six_inch_staffs_012_se.jpg',
     ],
     paragraphs: [
       'In the year 1223—when knights wore chainmail and King Henry III was still a teenager—a local baron named Henry de Audley founded Hulton Abbey right beside the River Trent. He invited Cistercian monks, who wore simple undyed wool robes and built peaceful abbeys in quiet river valleys.',
@@ -272,6 +288,7 @@ export const LOCAL_STORIES: readonly LocalStory[] = [
       'potteries_1898_map_finney_gardens.png',
       'pasttrack_1964_finney_gardens_police_ground.png',
       'pasttrack_1964_bucknall_park_view.png',
+      'commons_2014_new_finney_gardens_pub_4068620.jpg',
       'commons_2024_aerial_bucknall_park_pond.jpg',
     ],
     paragraphs: [
@@ -299,6 +316,9 @@ export const LOCAL_STORIES: readonly LocalStory[] = [
     landmarkId: 'st-mary-the-virgin-church-bucknall',
     heroImageFile: 'commons_2020_st_mary_church_bucknall_6493201.jpg',
     galleryImageFiles: [
+      'pasttrack_1964_bucknall_parish_church_hall_39145.jpg',
+      'pasttrack_1964_bucknall_secondary_school_malthouse_38890.jpg',
+      'commons_2017_st_mary_church_bucknall_5441341.jpg',
       'commons_1775_yates_north_staffordshire.jpg',
       'commons_2017_across_trent_valley_5579837.jpg',
     ],
@@ -328,6 +348,9 @@ export const LOCAL_STORIES: readonly LocalStory[] = [
     landmarkId: 'river-trent-bucknall-park',
     heroImageFile: 'commons_2009_river_trent_bucknall_park_1501636.jpg',
     galleryImageFiles: [
+      'pasttrack_1964_bucknall_road_bridge_trent_38829.jpg',
+      'pasttrack_1964_river_trent_33007.jpg',
+      'bfa_1937_epw053358_trent_sanitary_works.jpg',
       'commons_2009_disused_railway_bridge_river_trent_1500192.jpg',
       'commons_2009_river_trent_waterside_park_1500142.jpg',
       'commons_2018_river_trent_northwood_abbey_hulton_5748224.jpg',
@@ -352,6 +375,8 @@ export const LOCAL_STORIES: readonly LocalStory[] = [
     landmarkId: 'ivy-house-bridge-1979-bus',
     heroImageFile: 'commons_1979_stoniers_bus_ivy_house_bridge_7449824.jpg',
     galleryImageFiles: [
+      'bfa_1937_epw053357_bucknall_new_road.jpg',
+      'commons_1883_1894_os_six_inch_staffs_018_nw.jpg',
       'potteries_1950s_aerial_limekiln_leek_road.png',
       'commons_2014_a5009_junction_a52_4074863.jpg',
       'pasttrack_1964_holdcroft_road_38887.jpg',
@@ -381,6 +406,9 @@ export const LOCAL_STORIES: readonly LocalStory[] = [
     landmarkId: 'caldon-canal-birches-head-winding-hole',
     heroImageFile: 'commons_2019_winding_hole_birches_head_6370349.jpg',
     galleryImageFiles: [
+      'bfa_1931_epw036108_hanley_park_caldon_canal.jpg',
+      'commons_1993_ivy_house_lift_bridge_604014.jpg',
+      'commons_2003_caldon_canal_replica_milemarker_6076505.jpg',
       'commons_2019_caldon_canal_old_milemarker_6077232.jpg',
       'commons_2019_caldon_canal_east_northwood_6342032.jpg',
     ],
