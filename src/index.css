@@ -208,6 +208,44 @@ dialog.lightbox-dialog[open]::backdrop {
   }
 }
 
+@keyframes stamp-pop {
+  0% {
+    transform: scale(0.82) rotate(-10deg);
+    opacity: 0.7;
+  }
+  65% {
+    transform: scale(1.06) rotate(-3deg);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1) rotate(-4deg);
+    opacity: 1;
+  }
+}
+
+@keyframes locate-pulse {
+  0% {
+    transform: scale(0.9);
+    opacity: 0.85;
+  }
+  70% {
+    transform: scale(2.1);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(2.1);
+    opacity: 0;
+  }
+}
+
+.stamp-pop {
+  animation: stamp-pop 240ms var(--motion-ease-editorial) both;
+}
+
+.locate-pulse-ring {
+  animation: locate-pulse 1.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -225,6 +263,8 @@ dialog.lightbox-dialog[open]::backdrop {
   .view-reveal,
   .popover-reveal,
   .lightbox-panel-reveal,
+  .stamp-pop,
+  .locate-pulse-ring,
   dialog.lightbox-dialog[open],
   dialog.lightbox-dialog[open]::backdrop {
     /* biome-ignore lint/complexity/noImportantStyles: prefers-reduced-motion must disable reveal animations */

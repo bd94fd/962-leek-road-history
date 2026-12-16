@@ -1,4 +1,5 @@
 import {
+  Check,
   ChevronDown,
   ChevronLeft,
   ChevronRight,
@@ -7,14 +8,19 @@ import {
   Footprints,
   Lightbulb,
   MapPin,
+  Pause,
+  Play,
+  Stamp,
+  Volume2,
   X,
 } from 'lucide-react';
-import { useEffect, useMemo, useRef } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { resolveEvidenceItems } from '../data/evidenceLinks';
 import { GALLERY_BY_FILE } from '../data/galleryData';
-import type { EnrichedLocalStory } from '../data/localStories';
+import { type EnrichedLocalStory, getAdventureById } from '../data/localStories';
 import { SOURCES } from '../data/sources';
 import type { GalleryItem } from '../data/types';
+import { useWalkPassport } from '../utils/walkPassport';
 import { CitationList } from './CitationList';
 import { ResponsivePicture } from './ResponsivePicture';
 
@@ -26,6 +32,33 @@ interface StoryReaderModalProps {
   onShowOnMap: (landmarkId: string) => void;
   onSelectImage: (item: GalleryItem, items?: GalleryItem[]) => void;
   isLightboxOpen?: boolean;
+}
+
+type SpeechRate = 0.85 | 1;
+
+function isSpeechSynthesisSupported(): boolean {
+  return (
+    typeof window !== 'undefined' &&
+    typeof window.speechSynthesis !== 'undefined' &&
+    window.speechSynthesis !== null &&
+    typeof window.speechSynthesis.speak === 'function' &&
+    typeof window.speechSynthesis.cancel === 'function' &&
+    typeof SpeechSynthesisUtterance !== 'undefined'
+  );
+}
+
+function selectPreferredVoice(): SpeechSynthesisVoice | null {
+  if (!isSpeechSynthesisSupported() || typeof window.speechSynthesis.getVoices !== 'function') {
+    return null;
+  }
+  const voices = window.speechSynthesis.getVoices();
+  if (!voices || voices.length === 0) return null;
+  return (
+    voices.find((voice) => voice.lang.toLowerCase() === 'en-gb') ??
+    voices.find((voice) => voice.lang.toLowerCase().startsWith('en-gb')) ??
+    voices.find((voice) => voice.lang.toLowerCase().startsWith('en')) ??
+    null
+  );
 }
 
 export default function StoryReaderModal({
@@ -45,14 +78,159 @@ export default function StoryReaderModal({
   onCloseRef.current = onClose;
   onNavigateRef.current = onNavigate;
 
+  const { isSpotted, toggleSpotted } = useWalkPassport();
+  const spotted = isSpotted(story.id);
+
+  // Read-aloud speech synthesis state
+  const speechAvailable = isSpeechSynthesisSupported();
+  const [isPlaying, setIsPlaying] = useState(false);
+  const [isPaused, setIsPaused] = useState(false);
+  const [speechRate, setSpeechRate] = useState<SpeechRate>(1);
+  const [currentSegmentIndex, setCurrentSegmentIndex] = useState(0);
+  const speechSessionRef = useRef(0);
+  const speechRateRef = useRef<SpeechRate>(1);
+  speechRateRef.current = speechRate;
+
   const currentIndex = useMemo(
     () => stories.findIndex((entry) => entry.id === story.id),
     [stories, story.id]
   );
-  const hasPrev = currentIndex > 0;
-  const hasNext = currentIndex >= 0 && currentIndex < stories.length - 1;
-  const prevStory = hasPrev ? stories[currentIndex - 1] : null;
-  const nextStory = hasNext ? stories[currentIndex + 1] : null;
+  const safeIndex = Math.max(currentIndex, 0);
+  const hasPrev = safeIndex > 0;
+  const hasNext = safeIndex < stories.length - 1;
+  const prevStory = hasPrev ? stories[safeIndex - 1] : null;
+  const nextStory = hasNext ? stories[safeIndex + 1] : null;
+
+  const adventure = useMemo(() => getAdventureById(story.adventureId), [story.adventureId]);
+  const trailAccent = adventure?.accentColor ?? '#9B3D26';
+  const trailProgressPercent =
+    stories.length > 0 ? Math.round(((safeIndex + 1) / stories.length) * 100) : 100;
+
+  const speechSegments = useMemo(
+    () => [
+      story.title,
+      ...story.paragraphs,
+      `Spot it on your walk: ${story.spotToday}`,
+      `Did you know? ${story.didYouKnow}`,
+    ],
+    [story.title, story.paragraphs, story.spotToday, story.didYouKnow]
+  );
+
+  const estimatedMinutes = useMemo(() => {
+    const words = speechSegments.join(' ').trim().split(/\s+/).filter(Boolean).length;
+    return Math.max(1, Math.round(words / 155));
+  }, [speechSegments]);
+
+  const stopSpeech = useCallback(() => {
+    speechSessionRef.current += 1;
+    if (isSpeechSynthesisSupported()) {
+      window.speechSynthesis.cancel();
+    }
+    setIsPlaying(false);
+    setIsPaused(false);
+    setCurrentSegmentIndex(0);
+  }, []);
+
+  const speakFromIndex = useCallback(
+    (startIndex: number, rate: SpeechRate) => {
+      if (!isSpeechSynthesisSupported()) return;
+      const sessionId = ++speechSessionRef.current;
+      window.speechSynthesis.cancel();
+
+      const speakNext = (idx: number) => {
+        if (speechSessionRef.current !== sessionId) return;
+        if (idx >= speechSegments.length) {
+          setIsPlaying(false);
+          setIsPaused(false);
+          setCurrentSegmentIndex(0);
+          return;
+        }
+        setCurrentSegmentIndex(idx);
+        const utterance = new SpeechSynthesisUtterance(speechSegments[idx]);
+        utterance.lang = 'en-GB';
+        utterance.rate = rate;
+        const preferredVoice = selectPreferredVoice();
+        if (preferredVoice) {
+          utterance.voice = preferredVoice;
+        }
+        utterance.onend = () => {
+          if (speechSessionRef.current === sessionId) {
+            speakNext(idx + 1);
+          }
+        };
+        utterance.onerror = () => {
+          if (speechSessionRef.current === sessionId) {
+            setIsPlaying(false);
+            setIsPaused(false);
+          }
+        };
+        window.speechSynthesis.speak(utterance);
+      };
+
+      setIsPlaying(true);
+      setIsPaused(false);
+      speakNext(startIndex);
+    },
+    [speechSegments]
+  );
+
+  const handleTogglePlayPause = useCallback(() => {
+    if (!speechAvailable) return;
+
+    if (isPlaying && !isPaused) {
+      if (typeof window.speechSynthesis.pause === 'function') {
+        window.speechSynthesis.pause();
+        setIsPaused(true);
+      } else {
+        stopSpeech();
+      }
+      return;
+    }
+
+    if (isPlaying && isPaused) {
+      if (typeof window.speechSynthesis.resume === 'function') {
+        window.speechSynthesis.resume();
+        setIsPaused(false);
+      } else {
+        speakFromIndex(currentSegmentIndex, speechRateRef.current);
+      }
+      return;
+    }
+
+    speakFromIndex(0, speechRateRef.current);
+  }, [speechAvailable, isPlaying, isPaused, currentSegmentIndex, speakFromIndex, stopSpeech]);
+
+  const handleToggleSpeed = useCallback(() => {
+    const nextRate: SpeechRate = speechRate === 1 ? 0.85 : 1;
+    setSpeechRate(nextRate);
+    speechRateRef.current = nextRate;
+    if (isPlaying) {
+      speakFromIndex(currentSegmentIndex, nextRate);
+    }
+  }, [speechRate, isPlaying, currentSegmentIndex, speakFromIndex]);
+
+  const handleClose = useCallback(() => {
+    stopSpeech();
+    onCloseRef.current();
+  }, [stopSpeech]);
+
+  const handleNavigate = useCallback(
+    (target: EnrichedLocalStory) => {
+      stopSpeech();
+      onNavigateRef.current(target);
+    },
+    [stopSpeech]
+  );
+
+  // Cancel any active speech when story changes or component unmounts
+  useEffect(() => {
+    if (story.id) {
+      stopSpeech();
+    }
+    return () => {
+      stopSpeech();
+    };
+  }, [story.id, stopSpeech]);
 
   const heroGalleryItem = GALLERY_BY_FILE.get(story.heroImageFile) ?? null;
 
@@ -104,18 +282,22 @@ export default function StoryReaderModal({
       if (isLightboxOpen) return;
       if (event.key === 'Escape') {
         event.preventDefault();
-        onCloseRef.current();
+        handleClose();
       } else if (event.key === 'ArrowLeft' && prevStory) {
         event.preventDefault();
-        onNavigateRef.current(prevStory);
+        handleNavigate(prevStory);
       } else if (event.key === 'ArrowRight' && nextStory) {
         event.preventDefault();
-        onNavigateRef.current(nextStory);
+        handleNavigate(nextStory);
       }
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [isLightboxOpen, prevStory, nextStory]);
+  }, [isLightboxOpen, prevStory, nextStory, handleClose, handleNavigate]);
+
+  const readAloudPercent = isPlaying
+    ? Math.min(100, Math.round(((currentSegmentIndex + 1) / speechSegments.length) * 100))
+    : 0;
 
   return (
     // biome-ignore lint/a11y/useKeyWithClickEvents: native <dialog> handles Escape via onCancel and window keydown; onClick closes on backdrop click
@@ -126,93 +308,206 @@ export default function StoryReaderModal({
       onCancel={(e) => {
         e.preventDefault();
         if (!isLightboxOpen) {
-          onClose();
+          handleClose();
         }
       }}
       onClick={(e) => {
         if (e.target === dialogRef.current) {
-          onClose();
+          handleClose();
         }
       }}
-      className="lightbox-dialog fixed inset-0 z-40 m-0 sm:m-auto w-full h-full max-w-none max-h-none sm:w-[calc(100%-2rem)] sm:max-w-3xl sm:h-[92dvh] sm:max-h-[92dvh] bg-[#FAF8F4] text-[#1E1C1A] p-0 sm:rounded-3xl shadow-2xl overflow-hidden backdrop:bg-black/75 backdrop:backdrop-blur-xs"
+      className="lightbox-dialog fixed inset-0 z-40 m-0 sm:m-auto w-full h-full max-w-none max-h-none sm:w-[calc(100%-2rem)] sm:max-w-3xl sm:h-[92dvh] sm:max-h-[92dvh] bg-[#F8F5EE] text-[#1F1C18] p-0 sm:rounded-3xl shadow-2xl overflow-hidden backdrop:bg-black/75 backdrop:backdrop-blur-xs"
     >
       <div className="lightbox-panel-reveal flex flex-col h-full w-full overflow-hidden">
-        {/* Scrollable Illustrated Story Body */}
-        <div ref={scrollBodyRef} className="flex-1 min-h-0 overflow-y-auto">
-          {/* Full-Bleed Hero Photo Header */}
-          <div className="relative bg-[#1A1816]">
-            {heroGalleryItem && (
+        {/* Top Trail Progress Bar */}
+        <header className="shrink-0 bg-[#F8F5EE] border-b border-[#DDD3C2]">
+          <div className="px-4 sm:px-6 py-2.5 flex items-center justify-between gap-2">
+            <div className="min-w-0 flex items-center gap-2">
+              <span
+                className="w-2.5 h-2.5 rounded-full shrink-0"
+                style={{ backgroundColor: trailAccent }}
+                aria-hidden="true"
+              />
+              <p className="text-xs sm:text-sm font-semibold text-[#1F1C18] truncate">
+                Stop {safeIndex + 1} of {stories.length}
+                {adventure ? ` · ${adventure.title}` : ''}
+              </p>
+            </div>
+
+            <div className="flex items-center gap-2 shrink-0">
               <button
                 type="button"
-                onClick={() => onSelectImage(heroGalleryItem, storyPhotos)}
-                aria-label={`Zoom photograph: ${heroGalleryItem.caption}`}
-                className="block w-full relative group cursor-pointer focus-visible:outline-white focus-visible:outline-offset-[-3px]"
+                onClick={() => {
+                  stopSpeech();
+                  onClose();
+                  onShowOnMap(story.landmarkId);
+                }}
+                className="inline-flex items-center gap-1.5 px-3 py-2 min-h-[40px] rounded-full bg-[#1F5E5B] text-white hover:bg-[#174846] text-xs font-semibold transition-colors cursor-pointer shadow-xs"
               >
-                <ResponsivePicture
-                  file={heroGalleryItem.file}
-                  alt={heroGalleryItem.alt}
-                  variant={heroGalleryItem.variant}
-                  mode="display"
-                  sizes="(min-width: 768px) 768px, 100vw"
-                  width={heroGalleryItem.variant?.width ?? 1200}
-                  height={heroGalleryItem.variant?.height ?? 800}
-                  loading="eager"
-                  decoding="async"
-                  pictureClassName="block w-full"
-                  className="w-full h-[270px] sm:h-[360px] object-cover group-hover:scale-[1.01] transition-transform duration-300 motion-reduce:transform-none"
-                />
-                <div
-                  aria-hidden="true"
-                  className="absolute inset-0 bg-linear-to-t from-black/80 via-black/25 to-black/45"
-                />
-                <span className="absolute bottom-3.5 right-3.5 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-black/65 text-white text-xs font-medium backdrop-blur-xs border border-white/15">
-                  <Expand className="w-3.5 h-3.5" aria-hidden="true" />
-                  <span>Tap to zoom</span>
-                </span>
+                <MapPin className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                <span>Show on Map</span>
               </button>
-            )}
 
-            {/* Floating Top Chrome: Story Counter & Close Button */}
-            <div className="absolute top-3 inset-x-3 sm:top-4 sm:inset-x-4 flex items-center justify-between gap-2 pointer-events-none">
-              <span className="pointer-events-auto inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-black/65 text-white text-xs font-semibold backdrop-blur-xs border border-white/15">
-                Story {currentIndex + 1} of {stories.length}
-              </span>
               <button
                 ref={closeBtnRef}
                 type="button"
-                onClick={onClose}
+                onClick={handleClose}
                 aria-label="Close story"
-                className="pointer-events-auto inline-flex items-center justify-center w-11 h-11 rounded-full bg-black/70 text-white hover:bg-black/90 border border-white/20 backdrop-blur-xs transition-colors cursor-pointer"
+                className="inline-flex items-center justify-center w-12 h-12 rounded-full bg-[#F2ECE0] text-[#1F1C18] hover:bg-[#E5DCCB] border border-[#D4C9B8] transition-colors cursor-pointer"
               >
                 <X className="w-5 h-5" aria-hidden="true" />
               </button>
             </div>
-
-            {/* Bottom Overlay Badges */}
-            <div className="absolute bottom-3.5 left-3.5 sm:left-6 flex flex-wrap items-center gap-2 pointer-events-none">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#9E3B2E] text-white text-xs font-semibold shadow-sm">
-                <Footprints className="w-3.5 h-3.5" aria-hidden="true" />
-                <span>{story.walk.shortLabel}</span>
-              </span>
-              <span className="px-3 py-1 rounded-full bg-white/90 text-[#1E1C1A] text-xs font-semibold shadow-sm">
-                {story.era}
-              </span>
-            </div>
           </div>
 
-          {/* Editorial Story Content */}
-          <div className="px-5 sm:px-8 py-6 sm:py-7 space-y-6 max-w-2xl mx-auto">
-            <header className="space-y-2.5">
+          {/* Thin Trail-Coloured Progress Bar */}
+          <div className="h-1 w-full bg-[#E5DEC9]" aria-hidden="true">
+            <div
+              className="h-full transition-[width] duration-300 motion-reduce:transition-none"
+              style={{ width: `${trailProgressPercent}%`, backgroundColor: trailAccent }}
+            />
+          </div>
+        </header>
+
+        {/* Scrollable Illustrated Story Body */}
+        <div ref={scrollBodyRef} className="flex-1 min-h-0 overflow-y-auto">
+          <div className="px-4 sm:px-8 pt-5 pb-7 space-y-6 max-w-2xl mx-auto">
+            {/* Refined Arched Archival Photo Hero */}
+            {heroGalleryItem && (
+              <figure className="bg-[#F2ECE0] rounded-3xl border border-[#DDD3C2] p-3 sm:p-4 space-y-2.5 shadow-xs">
+                <button
+                  type="button"
+                  onClick={() => onSelectImage(heroGalleryItem, storyPhotos)}
+                  aria-label={`Zoom photograph: ${heroGalleryItem.caption}`}
+                  className="block w-full relative group cursor-pointer rounded-t-[2.25rem] rounded-b-2xl overflow-hidden bg-[#1A1816] focus-visible:outline-[#1F5E5B] focus-visible:outline-offset-2"
+                >
+                  <ResponsivePicture
+                    file={heroGalleryItem.file}
+                    alt={heroGalleryItem.alt}
+                    variant={heroGalleryItem.variant}
+                    mode="display"
+                    sizes="(min-width: 768px) 672px, 100vw"
+                    width={heroGalleryItem.variant?.width ?? 1200}
+                    height={heroGalleryItem.variant?.height ?? 800}
+                    loading="eager"
+                    decoding="async"
+                    pictureClassName="block w-full"
+                    className="w-full h-[240px] sm:h-[320px] object-cover group-hover:scale-[1.01] transition-transform duration-300 motion-reduce:transform-none"
+                  />
+                  <div
+                    aria-hidden="true"
+                    className="absolute inset-x-0 bottom-0 h-20 bg-linear-to-t from-black/75 to-transparent"
+                  />
+                  <div className="absolute bottom-3 left-3 flex flex-wrap items-center gap-1.5 pointer-events-none">
+                    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#9B3D26] text-white text-xs font-semibold shadow-sm">
+                      <Footprints className="w-3.5 h-3.5" aria-hidden="true" />
+                      <span>{story.walk.shortLabel}</span>
+                    </span>
+                    <span className="px-2.5 py-1 rounded-full bg-white/92 text-[#1F1C18] text-xs font-semibold shadow-sm">
+                      {story.era}
+                    </span>
+                  </div>
+                  <span className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-black/70 text-white text-xs font-medium backdrop-blur-xs border border-white/15">
+                    <Expand className="w-3.5 h-3.5" aria-hidden="true" />
+                    <span>Tap to zoom</span>
+                  </span>
+                </button>
+                <figcaption className="px-1 text-xs text-[#57524C] leading-snug">
+                  <strong className="text-[#1F1C18]">{heroGalleryItem.date}</strong> ·{' '}
+                  {heroGalleryItem.caption}
+                </figcaption>
+              </figure>
+            )}
+
+            {/* Story Title & Hook */}
+            <div className="space-y-2.5">
               <h2
                 id="story-reader-title"
-                className="text-2xl sm:text-3xl font-bold text-[#1E1C1A] leading-tight"
+                className="text-2xl sm:text-3xl font-bold text-[#1F1C18] leading-tight"
               >
                 {story.title}
               </h2>
               <p className="text-base sm:text-lg text-[#57524C] leading-relaxed font-medium">
                 {story.hook}
               </p>
-            </header>
+            </div>
+
+            {/* "Listen Together" Read-Aloud Audio Player */}
+            <section
+              aria-label="Listen Together read-aloud player"
+              className="rounded-2xl bg-[#F2ECE0] border border-[#D8CFC0] p-3.5 sm:p-4 space-y-2.5"
+            >
+              {speechAvailable ? (
+                <>
+                  <div className="flex items-center gap-3">
+                    <button
+                      type="button"
+                      onClick={handleTogglePlayPause}
+                      aria-label={isPlaying && !isPaused ? 'Pause read-aloud' : 'Play read-aloud'}
+                      aria-pressed={isPlaying && !isPaused}
+                      className="inline-flex items-center justify-center w-12 h-12 rounded-full bg-[#9B3D26] text-white hover:bg-[#7F301D] transition-colors cursor-pointer shrink-0 shadow-xs"
+                    >
+                      {isPlaying && !isPaused ? (
+                        <Pause className="w-5 h-5" aria-hidden="true" />
+                      ) : (
+                        <Play className="w-5 h-5 translate-x-0.5" aria-hidden="true" />
+                      )}
+                    </button>
+
+                    <div className="min-w-0 flex-1 space-y-1">
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="inline-flex items-center gap-1.5 text-sm font-bold text-[#1F1C18]">
+                          <Volume2 className="w-4 h-4 text-[#1F5E5B]" aria-hidden="true" />
+                          <span>Listen Together</span>
+                        </span>
+                        <span className="text-xs font-medium text-[#57524C] whitespace-nowrap">
+                          ~{estimatedMinutes} min read
+                        </span>
+                      </div>
+
+                      {/* Canal Teal Progress Bar */}
+                      <div
+                        role="progressbar"
+                        aria-label="Read-aloud progress"
+                        aria-valuemin={0}
+                        aria-valuemax={100}
+                        aria-valuenow={readAloudPercent}
+                        className="h-2 w-full rounded-full bg-[#DFD6C5] overflow-hidden"
+                      >
+                        <div
+                          className="h-full bg-[#1F5E5B] rounded-full transition-[width] duration-300 motion-reduce:transition-none"
+                          style={{ width: `${readAloudPercent}%` }}
+                        />
+                      </div>
+                    </div>
+
+                    <button
+                      type="button"
+                      onClick={handleToggleSpeed}
+                      aria-label={`Read-aloud speed: ${speechRate === 0.85 ? 'Slow 0.85x' : 'Normal 1.0x'}. Tap to toggle.`}
+                      className="px-3 py-2 min-h-[44px] rounded-full bg-[#F8F5EE] text-[#1F1C18] border border-control-border hover:bg-white text-xs font-semibold whitespace-nowrap cursor-pointer shrink-0"
+                    >
+                      {speechRate === 0.85 ? 'Slow 0.85x' : 'Normal 1.0x'}
+                    </button>
+                  </div>
+                  <p className="text-[11px] text-[#57524C] pl-15">
+                    {isPlaying
+                      ? isPaused
+                        ? 'Paused — tap play to continue reading aloud.'
+                        : `Reading aloud (${currentSegmentIndex + 1} of ${speechSegments.length})…`
+                      : 'Reads the story, spot-it clue, and fact aloud together.'}
+                  </p>
+                </>
+              ) : (
+                <div className="flex items-center gap-2.5 text-xs text-[#57524C]">
+                  <Volume2 className="w-4 h-4 text-[#1F5E5B] shrink-0" aria-hidden="true" />
+                  <span>
+                    <strong className="text-[#1F1C18]">Listen Together:</strong> Read-aloud audio is
+                    unavailable in this browser, but you can read the full story below.
+                  </span>
+                </div>
+              )}
+            </section>
 
             {/* Read-Aloud Story Paragraphs */}
             <div className="space-y-4 text-[16.5px] sm:text-[17px] leading-[1.72] text-[#2B2723]">
@@ -221,28 +516,60 @@ export default function StoryReaderModal({
               ))}
             </div>
 
-            {/* What to Spot Today & Did You Know Callouts */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-              <section className="rounded-2xl bg-[#EEF4F0] border border-[#C5DBC9] p-4 sm:p-5 space-y-1.5">
-                <div className="flex items-center gap-2 text-[#234E34]">
+            {/* Interactive "Spot It on Your Walk" Ink-Stamp Card (Forest Moss) */}
+            <section
+              aria-labelledby="spot-it-heading"
+              className="rounded-2xl bg-[#EEF4F0] border-2 border-[#3E5C45]/55 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center gap-4 shadow-xs"
+            >
+              <div className="flex-1 min-w-0 space-y-1.5">
+                <div className="flex items-center gap-2 text-[#3E5C45]">
                   <Compass className="w-4 h-4 shrink-0" aria-hidden="true" />
-                  <h3 className="text-sm font-bold uppercase tracking-wide font-sans">
-                    What to spot today
+                  <h3
+                    id="spot-it-heading"
+                    className="text-sm font-bold uppercase tracking-wide font-sans"
+                  >
+                    What to spot today · Spot it on your walk
                   </h3>
                 </div>
                 <p className="text-sm text-[#1E2E24] leading-relaxed">{story.spotToday}</p>
-              </section>
+              </div>
 
-              <section className="rounded-2xl bg-[#FDF6E7] border border-[#E7D09D] p-4 sm:p-5 space-y-1.5">
-                <div className="flex items-center gap-2 text-[#7A5311]">
-                  <Lightbulb className="w-4 h-4 shrink-0" aria-hidden="true" />
-                  <h3 className="text-sm font-bold uppercase tracking-wide font-sans">
-                    Did you know?
-                  </h3>
-                </div>
-                <p className="text-sm text-[#3A2B12] leading-relaxed">{story.didYouKnow}</p>
-              </section>
-            </div>
+              <button
+                type="button"
+                aria-pressed={spotted}
+                onClick={() => toggleSpotted(story.id)}
+                className={`shrink-0 self-center sm:self-auto w-24 h-24 rounded-full border-2 flex flex-col items-center justify-center text-center px-2 transition-all cursor-pointer ${
+                  spotted
+                    ? 'bg-[#3E5C45] text-white border-[#273E2C] shadow-md stamp-pop'
+                    : 'bg-[#F8F5EE] text-[#3E5C45] border-dashed border-[#3E5C45] hover:bg-white'
+                }`}
+              >
+                {spotted ? (
+                  <>
+                    <Check className="w-6 h-6 mb-0.5" aria-hidden="true" />
+                    <span className="text-xs font-bold leading-tight">Spotted! ✓</span>
+                  </>
+                ) : (
+                  <>
+                    <Stamp className="w-5 h-5 mb-1" aria-hidden="true" />
+                    <span className="text-[11px] font-bold leading-tight">
+                      Tap to Stamp: Spotted!
+                    </span>
+                  </>
+                )}
+              </button>
+            </section>
+
+            {/* Did You Know Callout */}
+            <section className="rounded-2xl bg-[#FDF6E7] border border-[#E7D09D] p-4 sm:p-5 space-y-1.5">
+              <div className="flex items-center gap-2 text-[#7A5311]">
+                <Lightbulb className="w-4 h-4 shrink-0" aria-hidden="true" />
+                <h3 className="text-sm font-bold uppercase tracking-wide font-sans">
+                  Did you know?
+                </h3>
+              </div>
+              <p className="text-sm text-[#3A2B12] leading-relaxed">{story.didYouKnow}</p>
+            </section>
 
             {/* Extra Archival Photographs Strip */}
             {extraPhotos.length > 0 && (
@@ -256,7 +583,7 @@ export default function StoryReaderModal({
                       key={photo.file}
                       type="button"
                       onClick={() => onSelectImage(photo, storyPhotos)}
-                      className="shrink-0 w-44 sm:w-48 text-left rounded-xl overflow-hidden bg-white border border-[#DFD8CC] hover:border-[#9E3B2E] transition-colors cursor-pointer group"
+                      className="shrink-0 w-44 sm:w-48 text-left rounded-xl overflow-hidden bg-white border border-[#DFD8CC] hover:border-[#9B3D26] transition-colors cursor-pointer group"
                     >
                       <div className="h-28 bg-[#EFEAE0] overflow-hidden">
                         <ResponsivePicture
@@ -273,7 +600,7 @@ export default function StoryReaderModal({
                           className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-200 motion-reduce:transform-none"
                         />
                       </div>
-                      <p className="p-2 text-xs text-[#1E1C1A] font-medium leading-snug line-clamp-2">
+                      <p className="p-2 text-xs text-[#1F1C18] font-medium leading-snug line-clamp-2">
                         {photo.date} · {photo.caption}
                       </p>
                     </button>
@@ -282,24 +609,9 @@ export default function StoryReaderModal({
               </section>
             )}
 
-            {/* Primary Action: Show on Map */}
-            <div className="pt-1 flex flex-wrap items-center gap-3">
-              <button
-                type="button"
-                onClick={() => {
-                  onClose();
-                  onShowOnMap(story.landmarkId);
-                }}
-                className="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-5 py-3 min-h-[48px] rounded-xl bg-[#1F4E5F] text-white hover:bg-[#163B49] text-sm font-semibold transition-colors cursor-pointer shadow-xs"
-              >
-                <MapPin className="w-4 h-4 shrink-0" aria-hidden="true" />
-                <span>Show on Map ({story.walk.shortLabel})</span>
-              </button>
-            </div>
-
             {/* Quiet Collapsible Archive Sources Footer */}
             <details className="pt-4 border-t border-[#E5DEC9] text-xs">
-              <summary className="list-none flex items-center justify-between gap-2 text-[#57524C] hover:text-[#1E1C1A] font-medium cursor-pointer py-1">
+              <summary className="list-none flex items-center justify-between gap-2 text-[#57524C] hover:text-[#1F1C18] font-medium cursor-pointer py-1">
                 <span>Archive sources ({story.sourceIds.length})</span>
                 <ChevronDown className="w-4 h-4 shrink-0" aria-hidden="true" />
               </summary>
@@ -310,32 +622,30 @@ export default function StoryReaderModal({
           </div>
         </div>
 
-        {/* Sticky Book-Style Previous / Next Story Footer */}
-        <div className="shrink-0 px-4 sm:px-6 py-3 bg-white border-t border-[#E5DEC9] flex items-center justify-between gap-3">
+        {/* Trail-Aware Sticky Footer */}
+        <footer className="shrink-0 px-4 sm:px-6 py-3 bg-[#F2ECE0] border-t border-[#DDD3C2] flex items-center justify-between gap-3">
           <button
             type="button"
             disabled={!prevStory}
-            onClick={() => prevStory && onNavigate(prevStory)}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2.5 min-h-[44px] rounded-xl bg-[#F7F4EE] text-[#1E1C1A] border border-control-border hover:bg-[#EFEAE0] disabled:opacity-40 disabled:cursor-not-allowed text-xs sm:text-sm font-semibold transition-colors cursor-pointer"
+            onClick={() => prevStory && handleNavigate(prevStory)}
+            className="inline-flex items-center gap-1.5 px-3.5 py-2.5 min-h-[48px] rounded-xl bg-[#F8F5EE] text-[#1F1C18] border border-control-border hover:bg-white disabled:opacity-40 disabled:cursor-not-allowed text-xs sm:text-sm font-semibold transition-colors cursor-pointer shrink-0"
           >
             <ChevronLeft className="w-4 h-4 shrink-0" aria-hidden="true" />
-            <span>Previous</span>
+            <span>Previous Stop</span>
           </button>
-
-          <span className="text-xs text-[#57524C] font-medium truncate text-center">
-            {currentIndex + 1} / {stories.length}
-          </span>
 
           <button
             type="button"
             disabled={!nextStory}
-            onClick={() => nextStory && onNavigate(nextStory)}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2.5 min-h-[44px] rounded-xl bg-[#9E3B2E] text-white hover:bg-[#7F2E24] disabled:opacity-40 disabled:cursor-not-allowed text-xs sm:text-sm font-semibold transition-colors cursor-pointer"
+            onClick={() => nextStory && handleNavigate(nextStory)}
+            className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 min-h-[48px] max-w-[60%] rounded-xl bg-[#9B3D26] text-white hover:bg-[#7F301D] disabled:opacity-40 disabled:cursor-not-allowed text-xs sm:text-sm font-semibold transition-colors cursor-pointer"
           >
-            <span>Next story</span>
+            <span className="truncate">
+              {nextStory ? `Next Stop: ${nextStory.title}` : 'End of Trail'}
+            </span>
             <ChevronRight className="w-4 h-4 shrink-0" aria-hidden="true" />
           </button>
-        </div>
+        </footer>
       </div>
     </dialog>
   );

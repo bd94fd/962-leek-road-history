@@ -32,7 +32,7 @@ import { EvidencePills } from './components/EvidencePills';
 import ExploreTab from './components/ExploreTab';
 import { ResponsivePicture } from './components/ResponsivePicture';
 import { TabErrorBoundary } from './components/TabErrorBoundary';
-import type { EnrichedLocalStory } from './data/localStories';
+import type { EnrichedLocalStory, WalkingAdventureId } from './data/localStories';
 import {
   AUDIT_CORRECTIONS,
   GALLERY_COUNT,
@@ -205,6 +205,7 @@ export default function App() {
   const [focusedItemId, setFocusedItemId] = useState<string | null>(initialUrlState.item ?? null);
   const [sectionQuery, setSectionQuery] = useState<string | null>(initialUrlState.q ?? null);
   const [autoStartMapTour, setAutoStartMapTour] = useState(false);
+  const [activeMapTrailId, setActiveMapTrailId] = useState<WalkingAdventureId | null>(null);
   const [mobileSearchOpen, setMobileSearchOpen] = useState(false);
   const [lightboxState, setLightboxState] = useState<{
     item: GalleryItem;
@@ -467,6 +468,7 @@ export default function App() {
     setActiveTab('map');
     setFocusedItemId(null);
     setSectionQuery(null);
+    setActiveMapTrailId(null);
     setAutoStartMapTour(true);
     pushUrlHash({
       tab: 'map',
@@ -477,6 +479,25 @@ export default function App() {
     });
   }, [galleryCategory, pushUrlHash]);
 
+  const handleWalkTrailOnMap = useCallback(
+    (trailId: WalkingAdventureId) => {
+      setHasNavigatedTab(true);
+      setActiveTab('map');
+      setFocusedItemId(null);
+      setSectionQuery(null);
+      setAutoStartMapTour(false);
+      setActiveMapTrailId(trailId);
+      pushUrlHash({
+        tab: 'map',
+        cat: galleryCategory,
+        img: null,
+        item: null,
+        q: null,
+      });
+    },
+    [galleryCategory, pushUrlHash]
+  );
+
   const handleJumpToMapLandmark = useCallback(
     (landmarkId: string) => {
       setHasNavigatedTab(true);
@@ -484,6 +505,7 @@ export default function App() {
       setFocusedItemId(landmarkId);
       setSectionQuery(null);
       setAutoStartMapTour(false);
+      setActiveMapTrailId(null);
       pushUrlHash({
         tab: 'map',
         cat: galleryCategory,
@@ -1137,6 +1159,7 @@ export default function App() {
                       onSelectTab={handleSelectTab}
                       onStartGuidedWalk={handleStartGuidedWalk}
                       onJumpToMapLandmark={handleJumpToMapLandmark}
+                      onWalkTrailOnMap={handleWalkTrailOnMap}
                       onOpenStory={openStoryReader}
                     />
                   )}
@@ -1208,6 +1231,8 @@ export default function App() {
                         focusedItemId={focusedItemId}
                         onClearFocus={handleClearFocus}
                         autoStartTour={autoStartMapTour}
+                        activeTrailId={activeMapTrailId}
+                        onSelectTrail={setActiveMapTrailId}
                       />
                     </Suspense>
                   </TabErrorBoundary>

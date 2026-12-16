@@ -1,11 +1,15 @@
 import {
   ArrowRight,
+  Award,
   BookOpen,
+  Check,
   Compass,
   ExternalLink,
   Film,
   Footprints,
   Map as MapIcon,
+  RotateCcw,
+  Sparkles,
   X,
 } from 'lucide-react';
 import { useMemo, useState } from 'react';
@@ -20,6 +24,7 @@ import { HERO_GALLERY_ITEM, VIDEOS } from '../data/overviewData';
 import type { ImageVariant } from '../data/types';
 import type { TabId } from '../utils/hashState';
 import type { WalkingProximityBand } from '../utils/walkingDistance';
+import { useWalkPassport } from '../utils/walkPassport';
 import { ResponsivePicture } from './ResponsivePicture';
 
 interface ExploreMediaEntry {
@@ -36,6 +41,7 @@ interface ExploreTabProps {
   onSelectTab: (tab: TabId) => void;
   onStartGuidedWalk: () => void;
   onJumpToMapLandmark: (landmarkId: string) => void;
+  onWalkTrailOnMap?: (trailId: WalkingAdventureId) => void;
   onOpenStory: (story: EnrichedLocalStory, storyList: readonly EnrichedLocalStory[]) => void;
 }
 
@@ -46,10 +52,27 @@ const PROXIMITY_FILTERS: { id: ProximityFilter; label: string }[] = [
   { id: 'adventure', label: '10+ min' },
 ];
 
-export default function ExploreTab({ onSelectTab, onOpenStory }: ExploreTabProps) {
+const RING_RADIUS = 30;
+const RING_CIRCUMFERENCE = 2 * Math.PI * RING_RADIUS;
+
+export default function ExploreTab({
+  onSelectTab,
+  onWalkTrailOnMap,
+  onOpenStory,
+}: ExploreTabProps) {
   const [selectedAdventure, setSelectedAdventure] = useState<WalkingAdventureId | null>(null);
   const [proximityFilter, setProximityFilter] = useState<ProximityFilter>('all');
   const [showAllFilms, setShowAllFilms] = useState(false);
+
+  const {
+    isSpotted,
+    spottedCount,
+    totalCount,
+    allCompleted,
+    trailProgress,
+    getTrailCount,
+    resetPassport,
+  } = useWalkPassport();
 
   const featuredStory = ENRICHED_LOCAL_STORIES[0];
   const heroPhoto = EXPLORE_MEDIA[featuredStory.heroImageFile] ?? HERO_GALLERY_ITEM;
@@ -75,6 +98,10 @@ export default function ExploreTab({ onSelectTab, onOpenStory }: ExploreTabProps
     : null;
 
   const visibleFilms = showAllFilms ? VIDEOS : VIDEOS.slice(0, 4);
+
+  const completedTrails = trailProgress.filter((t) => t.completed);
+  const progressRatio = totalCount > 0 ? spottedCount / totalCount : 0;
+  const strokeDashoffset = RING_CIRCUMFERENCE * (1 - progressRatio);
 
   return (
     <div className="space-y-8 sm:space-y-10">
@@ -110,7 +137,7 @@ export default function ExploreTab({ onSelectTab, onOpenStory }: ExploreTabProps
                 <Footprints className="w-3.5 h-3.5 text-[#F4D39E]" aria-hidden="true" />
                 <span>{ENRICHED_LOCAL_STORIES.length} real stories on foot</span>
               </span>
-              <span className="px-3 py-1 rounded-full bg-[#9E3B2E] text-white text-xs font-semibold shadow-xs">
+              <span className="px-3 py-1 rounded-full bg-[#9B3D26] text-white text-xs font-semibold shadow-xs">
                 {featuredStory.walk.shortLabel}
               </span>
             </div>
@@ -129,7 +156,7 @@ export default function ExploreTab({ onSelectTab, onOpenStory }: ExploreTabProps
               <button
                 type="button"
                 onClick={() => onOpenStory(featuredStory, ENRICHED_LOCAL_STORIES)}
-                className="inline-flex items-center justify-center gap-2 px-5 py-3 min-h-[48px] rounded-2xl bg-[#9E3B2E] text-white hover:bg-[#B54638] text-sm font-semibold transition-colors cursor-pointer shadow-sm"
+                className="inline-flex items-center justify-center gap-2 px-5 py-3 min-h-[48px] rounded-2xl bg-[#9B3D26] text-white hover:bg-[#B54638] text-sm font-semibold transition-colors cursor-pointer shadow-sm"
               >
                 <BookOpen className="w-4 h-4 shrink-0" aria-hidden="true" />
                 <span>Start a Story Walk</span>
@@ -147,16 +174,162 @@ export default function ExploreTab({ onSelectTab, onOpenStory }: ExploreTabProps
         </div>
       </section>
 
+      {/* Family Walk Stamp Book ("Explorer Passport") */}
+      <section
+        aria-labelledby="family-stamp-book-heading"
+        className="rounded-3xl bg-[#F2ECE0] border border-[#D8CFC0] p-4 sm:p-6 shadow-xs space-y-4"
+      >
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div className="flex items-center gap-4">
+            {/* Tactile SVG Circular Progress Ring */}
+            <div
+              className="relative shrink-0 w-[76px] h-[76px] flex items-center justify-center"
+              role="img"
+              aria-label={`${spottedCount} of ${totalCount} stories spotted`}
+            >
+              <svg
+                viewBox="0 0 76 76"
+                width="76"
+                height="76"
+                className="-rotate-90"
+                aria-hidden="true"
+              >
+                <circle
+                  cx="38"
+                  cy="38"
+                  r={RING_RADIUS}
+                  fill="#F8F5EE"
+                  stroke="#DDD3C2"
+                  strokeWidth="6"
+                />
+                <circle
+                  cx="38"
+                  cy="38"
+                  r={RING_RADIUS}
+                  fill="none"
+                  stroke={allCompleted ? '#3E5C45' : '#9B3D26'}
+                  strokeWidth="6"
+                  strokeLinecap="round"
+                  strokeDasharray={RING_CIRCUMFERENCE}
+                  strokeDashoffset={strokeDashoffset}
+                  className="transition-[stroke-dashoffset] duration-300 motion-reduce:transition-none"
+                />
+              </svg>
+              <div className="absolute inset-0 flex flex-col items-center justify-center text-center leading-none">
+                <span className="text-base font-bold text-[#1F1C18] font-mono-ref">
+                  {spottedCount}/{totalCount}
+                </span>
+                <span className="text-[10px] font-semibold uppercase tracking-wide text-[#57524C] mt-0.5">
+                  Spotted
+                </span>
+              </div>
+            </div>
+
+            <div className="min-w-0 space-y-1">
+              <p className="text-[11px] font-semibold uppercase tracking-wider text-[#9B3D26]">
+                Explorer Passport
+              </p>
+              <h2
+                id="family-stamp-book-heading"
+                className="text-xl sm:text-2xl font-bold text-[#1F1C18] leading-tight"
+              >
+                Family Walk Stamp Book
+              </h2>
+              <p className="text-xs sm:text-sm text-[#57524C]">Spot clues together on your walks</p>
+            </div>
+          </div>
+
+          {/* 3 Embossed Circular Trail Badges */}
+          <div className="flex flex-wrap items-center gap-3 md:justify-end">
+            <ul className="flex items-center gap-2.5" aria-label="Walking Adventure trail badges">
+              {trailProgress.map((trail) => (
+                <li
+                  key={trail.adventureId}
+                  title={`${trail.title}: ${trail.spotted} of ${trail.total} spotted`}
+                  className="flex flex-col items-center gap-1"
+                >
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setSelectedAdventure((prev) =>
+                        prev === trail.adventureId ? null : trail.adventureId
+                      )
+                    }
+                    aria-label={`${trail.title} badge: ${trail.spotted} of ${trail.total} spotted${trail.completed ? ' (completed)' : ''}`}
+                    className={`w-12 h-12 rounded-full flex flex-col items-center justify-center border-2 transition-all cursor-pointer shadow-inner ${
+                      trail.completed
+                        ? 'text-white border-white/60 shadow-sm stamp-pop'
+                        : 'bg-[#F8F5EE] text-[#57524C] border-dashed border-[#BFB5A4] hover:border-[#8C8377]'
+                    }`}
+                    style={trail.completed ? { backgroundColor: trail.accentColor } : undefined}
+                  >
+                    {trail.completed ? (
+                      <Check className="w-5 h-5" aria-hidden="true" />
+                    ) : (
+                      <span className="text-[11px] font-bold font-mono-ref">
+                        {trail.spotted}/{trail.total}
+                      </span>
+                    )}
+                  </button>
+                  <span className="text-[10px] font-semibold text-[#57524C] max-w-[74px] text-center leading-tight line-clamp-1">
+                    {trail.title.split(' ')[0].replace(/,$/, '')}
+                  </span>
+                </li>
+              ))}
+            </ul>
+
+            {spottedCount > 0 && (
+              <button
+                type="button"
+                onClick={resetPassport}
+                className="inline-flex items-center gap-1 px-3 py-2 min-h-[40px] rounded-full bg-[#F8F5EE] text-[#57524C] border border-[#D4C9B8] hover:text-[#1F1C18] hover:bg-white text-xs font-semibold transition-colors cursor-pointer"
+              >
+                <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>Reset</span>
+              </button>
+            )}
+          </div>
+        </div>
+
+        {/* Celebratory Banner when a Trail or All 13 Clues are Completed */}
+        {(allCompleted || completedTrails.length > 0) && (
+          <div
+            role="status"
+            aria-live="polite"
+            className="flex items-center gap-2.5 px-4 py-3 rounded-2xl bg-[#EEF4F0] border border-[#3E5C45]/35 text-xs sm:text-sm text-[#1F3A26] font-medium"
+          >
+            {allCompleted ? (
+              <>
+                <Award className="w-5 h-5 shrink-0 text-[#3E5C45]" aria-hidden="true" />
+                <span>
+                  <strong>All {totalCount} Bucknall clues spotted!</strong> Your family completed
+                  every Walking Adventure in the Staffordshire Archival Stamp Book.
+                </span>
+              </>
+            ) : (
+              <>
+                <Sparkles className="w-4 h-4 shrink-0 text-[#3E5C45]" aria-hidden="true" />
+                <span>
+                  <strong>Trail badge earned!</strong> Completed{' '}
+                  {completedTrails.map((t) => t.title).join(' & ')} — keep exploring to stamp all{' '}
+                  {totalCount} stops.
+                </span>
+              </>
+            )}
+          </div>
+        )}
+      </section>
+
       {/* Curated "Walking Adventures" Strip */}
       <section aria-labelledby="walking-adventures-heading" className="space-y-3.5">
         <div className="flex items-end justify-between gap-3">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-wider text-[#9E3B2E]">
-              Choose a theme
+            <p className="text-xs font-semibold uppercase tracking-wider text-[#9B3D26]">
+              Choose a heritage trail
             </p>
             <h2
               id="walking-adventures-heading"
-              className="text-2xl sm:text-[1.7rem] font-bold text-[#1E1C1A] leading-tight"
+              className="text-2xl sm:text-[1.7rem] font-bold text-[#1F1C18] leading-tight"
             >
               Walking Adventures
             </h2>
@@ -165,7 +338,7 @@ export default function ExploreTab({ onSelectTab, onOpenStory }: ExploreTabProps
             <button
               type="button"
               onClick={() => setSelectedAdventure(null)}
-              className="inline-flex items-center gap-1 px-3 py-1.5 min-h-[36px] rounded-full bg-[#EFEAE0] text-[#1E1C1A] hover:bg-[#DFD8CC] text-xs font-semibold cursor-pointer"
+              className="inline-flex items-center gap-1 px-3 py-1.5 min-h-[36px] rounded-full bg-[#EFEAE0] text-[#1F1C18] hover:bg-[#DFD8CC] text-xs font-semibold cursor-pointer"
             >
               <X className="w-3.5 h-3.5" aria-hidden="true" />
               <span>All adventures</span>
@@ -178,56 +351,106 @@ export default function ExploreTab({ onSelectTab, onOpenStory }: ExploreTabProps
             const active = selectedAdventure === adventure.id;
             const photo = EXPLORE_MEDIA[adventure.heroImageFile];
             const count = adventureCounts.get(adventure.id) ?? 0;
+            const trailStats = getTrailCount(adventure.id);
 
             return (
-              <button
+              <article
                 key={adventure.id}
-                type="button"
-                aria-pressed={active}
-                onClick={() =>
-                  setSelectedAdventure((prev) => (prev === adventure.id ? null : adventure.id))
-                }
-                className={`snap-start shrink-0 w-[80vw] max-w-[300px] md:w-auto md:max-w-none text-left rounded-2xl overflow-hidden relative min-h-[176px] flex flex-col justify-end p-4 transition-all cursor-pointer group ${
+                className={`snap-start shrink-0 w-[84vw] max-w-[320px] md:w-auto md:max-w-none rounded-2xl overflow-hidden bg-[#F2ECE0] border transition-all flex flex-col ${
                   active
-                    ? 'ring-3 ring-[#9E3B2E] ring-offset-2 ring-offset-[#F7F4EE] shadow-md'
-                    : 'shadow-xs hover:shadow-md'
+                    ? 'shadow-md ring-2 ring-offset-2 ring-offset-[#F7F4EE]'
+                    : 'border-[#DDD3C2] shadow-xs hover:shadow-md'
                 }`}
+                style={
+                  active
+                    ? {
+                        borderColor: adventure.accentColor,
+                        boxShadow: `0 0 0 2px ${adventure.accentColor}`,
+                      }
+                    : undefined
+                }
               >
-                {photo && (
-                  <ResponsivePicture
-                    file={photo.file}
-                    alt=""
-                    variant={photo.variant}
-                    mode="thumbnail"
-                    sizes="(min-width: 768px) 380px, 80vw"
-                    width={photo.variant?.width ?? 640}
-                    height={photo.variant?.height ?? 420}
-                    loading="lazy"
-                    decoding="async"
-                    pictureClassName="absolute inset-0 block w-full h-full"
-                    className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300 motion-reduce:transform-none"
+                <button
+                  type="button"
+                  aria-pressed={active}
+                  onClick={() =>
+                    setSelectedAdventure((prev) => (prev === adventure.id ? null : adventure.id))
+                  }
+                  className="text-left relative min-h-[172px] flex flex-col justify-end p-4 cursor-pointer group flex-1"
+                >
+                  {photo && (
+                    <ResponsivePicture
+                      file={photo.file}
+                      alt=""
+                      variant={photo.variant}
+                      mode="thumbnail"
+                      sizes="(min-width: 768px) 380px, 84vw"
+                      width={photo.variant?.width ?? 640}
+                      height={photo.variant?.height ?? 420}
+                      loading="lazy"
+                      decoding="async"
+                      pictureClassName="absolute inset-0 block w-full h-full"
+                      className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300 motion-reduce:transform-none"
+                    />
+                  )}
+                  <div
+                    aria-hidden="true"
+                    className="absolute inset-0 bg-linear-to-t from-black/88 via-black/48 to-black/15"
                   />
-                )}
-                <div
-                  aria-hidden="true"
-                  className="absolute inset-0 bg-linear-to-t from-black/85 via-black/45 to-black/15"
-                />
 
-                <div className="relative z-10 space-y-1.5">
-                  <div className="flex items-center justify-between gap-2">
-                    <span
-                      className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold text-white shadow-xs"
-                      style={{ backgroundColor: adventure.accentColor }}
-                    >
-                      <Compass className="w-3 h-3" aria-hidden="true" />
-                      <span>{adventure.durationLabel}</span>
-                    </span>
-                    <span className="text-[11px] font-semibold text-white/90">{count} stories</span>
+                  <div className="relative z-10 space-y-1.5">
+                    <div className="flex flex-wrap items-center justify-between gap-1.5">
+                      <span
+                        className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold text-white shadow-xs"
+                        style={{ backgroundColor: adventure.accentColor }}
+                      >
+                        <Compass className="w-3 h-3" aria-hidden="true" />
+                        <span>{adventure.durationLabel}</span>
+                      </span>
+                      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-black/55 text-[11px] font-semibold text-white backdrop-blur-xs">
+                        {count} stops
+                        {trailStats.spotted > 0 && (
+                          <span className="text-[#C8E6C9]">
+                            · {trailStats.spotted}/{trailStats.total} ✓
+                          </span>
+                        )}
+                      </span>
+                    </div>
+                    <h3 className="text-lg font-bold text-white leading-snug">{adventure.title}</h3>
+                    <p className="text-xs text-white/85 leading-relaxed">{adventure.subtitle}</p>
                   </div>
-                  <h3 className="text-lg font-bold text-white leading-snug">{adventure.title}</h3>
-                  <p className="text-xs text-white/85 leading-relaxed">{adventure.subtitle}</p>
+                </button>
+
+                <div className="px-3.5 py-2.5 bg-[#F2ECE0] border-t border-[#DDD3C2] flex items-center justify-between gap-2">
+                  <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#57524C]">
+                    <span
+                      className="w-2.5 h-2.5 rounded-full shrink-0"
+                      style={{ backgroundColor: adventure.accentColor }}
+                      aria-hidden="true"
+                    />
+                    <span>
+                      {trailStats.completed
+                        ? 'Trail complete ✓'
+                        : `${trailStats.spotted}/${trailStats.total} spotted`}
+                    </span>
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      if (onWalkTrailOnMap) {
+                        onWalkTrailOnMap(adventure.id);
+                      } else {
+                        onSelectTab('map');
+                      }
+                    }}
+                    className="inline-flex items-center gap-1 px-3 py-2 min-h-[44px] rounded-xl text-xs font-semibold text-white transition-opacity hover:opacity-90 cursor-pointer shrink-0"
+                    style={{ backgroundColor: adventure.accentColor }}
+                  >
+                    <span>Walk on Map</span>
+                    <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                  </button>
                 </div>
-              </button>
+              </article>
             );
           })}
         </div>
@@ -239,14 +462,14 @@ export default function ExploreTab({ onSelectTab, onOpenStory }: ExploreTabProps
           <div>
             <h2
               id="local-stories-heading"
-              className="text-2xl sm:text-[1.7rem] font-bold text-[#1E1C1A] leading-tight"
+              className="text-2xl sm:text-[1.7rem] font-bold text-[#1F1C18] leading-tight"
             >
               {activeAdventureObj ? activeAdventureObj.title : 'Stories Around Every Corner'}
             </h2>
             <p className="text-sm text-[#57524C] mt-0.5">
               {activeAdventureObj
                 ? activeAdventureObj.description
-                : 'Tap any story to read aloud, zoom into old photos, and see what to spot today.'}
+                : 'Tap any story to read aloud, zoom into old photos, and stamp clues you spot today.'}
             </p>
           </div>
 
@@ -266,8 +489,8 @@ export default function ExploreTab({ onSelectTab, onOpenStory }: ExploreTabProps
                   onClick={() => setProximityFilter(filter.id)}
                   className={`shrink-0 px-3.5 py-2 min-h-[40px] rounded-full text-xs font-semibold border transition-colors cursor-pointer whitespace-nowrap ${
                     active
-                      ? 'bg-[#1E1C1A] text-white border-[#1E1C1A]'
-                      : 'bg-white text-[#1E1C1A] border-[#D6CEC2] hover:bg-[#EFEAE0]'
+                      ? 'bg-[#1F1C18] text-white border-[#1F1C18]'
+                      : 'bg-white text-[#1F1C18] border-[#D6CEC2] hover:bg-[#EFEAE0]'
                   }`}
                 >
                   {filter.label}
@@ -288,7 +511,7 @@ export default function ExploreTab({ onSelectTab, onOpenStory }: ExploreTabProps
                 setSelectedAdventure(null);
                 setProximityFilter('all');
               }}
-              className="px-4 py-2.5 min-h-[44px] rounded-xl bg-[#9E3B2E] text-white text-sm font-semibold cursor-pointer hover:bg-[#7F2E24]"
+              className="px-4 py-2.5 min-h-[44px] rounded-xl bg-[#9B3D26] text-white text-sm font-semibold cursor-pointer hover:bg-[#7F2E24]"
             >
               Show all {ENRICHED_LOCAL_STORIES.length} stories
             </button>
@@ -297,6 +520,7 @@ export default function ExploreTab({ onSelectTab, onOpenStory }: ExploreTabProps
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
             {filteredStories.map((story) => {
               const photo = EXPLORE_MEDIA[story.heroImageFile];
+              const spotted = isSpotted(story.id);
               return (
                 <article
                   key={story.id}
@@ -308,7 +532,7 @@ export default function ExploreTab({ onSelectTab, onOpenStory }: ExploreTabProps
                     className="text-left flex-1 flex flex-col cursor-pointer focus-visible:outline-[#2B3A4A] focus-visible:outline-offset-[-2px]"
                   >
                     {photo && (
-                      <div className="relative w-full aspect-[16/10] bg-[#1E1C1A] overflow-hidden">
+                      <div className="relative w-full aspect-[16/10] bg-[#1F1C18] overflow-hidden">
                         <ResponsivePicture
                           file={photo.file}
                           alt={photo.alt}
@@ -326,24 +550,29 @@ export default function ExploreTab({ onSelectTab, onOpenStory }: ExploreTabProps
                           aria-hidden="true"
                           className="absolute inset-x-0 bottom-0 h-20 bg-linear-to-t from-black/70 to-transparent"
                         />
+                        {spotted && (
+                          <span className="absolute top-3 right-3 inline-flex items-center px-2.5 py-1 rounded-full bg-[#3E5C45] text-white text-[11px] font-semibold shadow-sm border border-white/25">
+                            <span>Spotted ✓</span>
+                          </span>
+                        )}
                         <span className="absolute bottom-3 left-3 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-black/70 text-white text-xs font-semibold backdrop-blur-xs">
                           <Footprints className="w-3.5 h-3.5 text-[#F4D39E]" aria-hidden="true" />
                           <span>{story.walk.shortLabel}</span>
                         </span>
-                        <span className="absolute bottom-3 right-3 px-2.5 py-1 rounded-full bg-white/90 text-[#1E1C1A] text-[11px] font-semibold">
+                        <span className="absolute bottom-3 right-3 px-2.5 py-1 rounded-full bg-white/90 text-[#1F1C18] text-[11px] font-semibold">
                           {story.era}
                         </span>
                       </div>
                     )}
 
                     <div className="p-4 sm:p-5 flex-1 flex flex-col gap-2">
-                      <h3 className="text-xl font-bold text-[#1E1C1A] leading-snug group-hover:text-[#9E3B2E] transition-colors">
+                      <h3 className="text-xl font-bold text-[#1F1C18] leading-snug group-hover:text-[#9B3D26] transition-colors">
                         {story.title}
                       </h3>
                       <p className="text-sm text-[#57524C] leading-relaxed line-clamp-2">
                         {story.hook}
                       </p>
-                      <div className="mt-auto pt-3 flex items-center justify-between text-xs font-semibold text-[#9E3B2E]">
+                      <div className="mt-auto pt-3 flex items-center justify-between text-xs font-semibold text-[#9B3D26]">
                         <span>Read story</span>
                         <ArrowRight
                           className="w-4 h-4 group-hover:translate-x-0.5 transition-transform"
@@ -366,13 +595,13 @@ export default function ExploreTab({ onSelectTab, onOpenStory }: ExploreTabProps
       >
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2.5">
-            <span className="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-[#9E3B2E]/10 text-[#9E3B2E]">
+            <span className="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-[#9B3D26]/10 text-[#9B3D26]">
               <Film className="w-5 h-5" aria-hidden="true" />
             </span>
             <div>
               <h2
                 id="explore-films-heading"
-                className="text-xl font-bold text-[#1E1C1A] leading-tight"
+                className="text-xl font-bold text-[#1F1C18] leading-tight"
               >
                 Watch Local &amp; Archive Films
               </h2>
@@ -387,23 +616,23 @@ export default function ExploreTab({ onSelectTab, onOpenStory }: ExploreTabProps
           {visibleFilms.map((video) => (
             <li
               key={video.url}
-              className="p-4 rounded-2xl bg-[#FAF8F4] border border-[#E6DFD3] hover:border-[#C8BEB0] transition-colors flex flex-col justify-between gap-2"
+              className="p-4 rounded-2xl bg-[#F8F5EE] border border-[#E6DFD3] hover:border-[#C8BEB0] transition-colors flex flex-col justify-between gap-2"
             >
               <div className="space-y-1">
                 <a
                   href={video.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-sm font-semibold text-[#1E1C1A] hover:text-[#9E3B2E] inline-flex items-start gap-1.5 leading-snug"
+                  className="text-sm font-semibold text-[#1F1C18] hover:text-[#9B3D26] inline-flex items-start gap-1.5 leading-snug"
                 >
                   <span>{video.title}</span>
                   <ExternalLink
-                    className="w-3.5 h-3.5 shrink-0 mt-0.5 text-[#9E3B2E]"
+                    className="w-3.5 h-3.5 shrink-0 mt-0.5 text-[#9B3D26]"
                     aria-hidden="true"
                   />
                   <span className="sr-only"> (opens in new tab)</span>
                 </a>
-                <p className="text-xs font-medium text-[#9E3B2E]">{video.channel}</p>
+                <p className="text-xs font-medium text-[#9B3D26]">{video.channel}</p>
                 <p className="text-xs sm:text-sm text-[#57524C] leading-relaxed">
                   {video.description}
                 </p>
@@ -417,7 +646,7 @@ export default function ExploreTab({ onSelectTab, onOpenStory }: ExploreTabProps
             <button
               type="button"
               onClick={() => setShowAllFilms((prev) => !prev)}
-              className="inline-flex items-center gap-1.5 px-4 py-2.5 min-h-[44px] rounded-full bg-[#FAF8F4] text-[#1E1C1A] border border-control-border hover:bg-[#EFEAE0] text-xs font-semibold cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-4 py-2.5 min-h-[44px] rounded-full bg-[#F8F5EE] text-[#1F1C18] border border-control-border hover:bg-[#EFEAE0] text-xs font-semibold cursor-pointer"
             >
               <span>{showAllFilms ? 'Show fewer films' : `Show all ${VIDEOS.length} films`}</span>
             </button>

@@ -1,0 +1,181 @@
+import { act, render, screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { getStoriesForAdventure } from '../data/localStories';
+import { isStorySpotted, resetWalkPassport } from '../utils/walkPassport';
+import StoryReaderModal from './StoryReaderModal';
+
+class MockSpeechSynthesisUtterance {
+  text: string;
+  lang = '';
+  rate = 1;
+  voice: SpeechSynthesisVoice | null = null;
+  onend: ((ev: Event) => void) | null = null;
+  onerror: ((ev: Event) => void) | null = null;
+
+  constructor(text: string) {
+    this.text = text;
+  }
+}
+
+describe('StoryReaderModal — Listen Together, Spot-It Stamp & Trail Navigation', () => {
+  const trailStories = getStoriesForAdventure('trains-canal');
+  const originalSpeechSynthesis = window.speechSynthesis;
+  const originalUtterance = globalThis.SpeechSynthesisUtterance;
+
+  let spokenUtterances: MockSpeechSynthesisUtterance[] = [];
+  let speakMock: ReturnType<typeof vi.fn>;
+  let cancelMock: ReturnType<typeof vi.fn>;
+  let pauseMock: ReturnType<typeof vi.fn>;
+  let resumeMock: ReturnType<typeof vi.fn>;
+  let getVoicesMock: ReturnType<typeof vi.fn>;
+
+  beforeEach(() => {
+    localStorage.clear();
+    resetWalkPassport();
+    spokenUtterances = [];
+
+    speakMock = vi.fn((utterance: MockSpeechSynthesisUtterance) => {
+      spokenUtterances.push(utterance);
+    });
+    cancelMock = vi.fn();
+    pauseMock = vi.fn();
+    resumeMock = vi.fn();
+    getVoicesMock = vi.fn(() => [
+      { lang: 'en-US', name: 'US Voice' } as SpeechSynthesisVoice,
+      { lang: 'en-GB', name: 'British Voice' } as SpeechSynthesisVoice,
+    ]);
+
+    Object.defineProperty(window, 'speechSynthesis', {
+      configurable: true,
+      value: {
+        speak: speakMock,
+        cancel: cancelMock,
+        pause: pauseMock,
+        resume: resumeMock,
+        getVoices: getVoicesMock,
+      },
+    });
+
+    globalThis.SpeechSynthesisUtterance =
+      MockSpeechSynthesisUtterance as unknown as typeof SpeechSynthesisUtterance;
+  });
+
+  afterEach(() => {
+    Object.defineProperty(window, 'speechSynthesis', {
+      configurable: true,
+      value: originalSpeechSynthesis,
+    });
+    globalThis.SpeechSynthesisUtterance = originalUtterance;
+  });
+
+  it('plays, pauses, toggles speed, prefers en-GB voice, advances segments, and cancels speech on close and navigation', async () => {
+    const user = userEvent.setup();
+    const onNavigate = vi.fn();
+    const onClose = vi.fn();
+    const onShowOnMap = vi.fn();
+    const onSelectImage = vi.fn();
+
+    const { unmount } = render(
+      <StoryReaderModal
+        story={trailStories[0]}
+        stories={trailStories}
+        onNavigate={onNavigate}
+        onClose={onClose}
+        onShowOnMap={onShowOnMap}
+        onSelectImage={onSelectImage}
+      />
+    );
+
+    // Top trail progress header
+    expect(screen.getByText(/Stop 1 of 4 · Trains & Canal Walk/i)).toBeTruthy();
+
+    // Play read-aloud
+    const playBtn = screen.getByRole('button', { name: 'Play read-aloud' });
+    await user.click(playBtn);
+
+    expect(speakMock).toHaveBeenCalledTimes(1);
+    expect(spokenUtterances[0].text).toBe(trailStories[0].title);
+    expect(spokenUtterances[0].voice?.lang).toBe('en-GB');
+    expect(spokenUtterances[0].rate).toBe(1);
+
+    // Advance first segment via onend
+    act(() => {
+      spokenUtterances[0].onend?.(new Event('end'));
+    });
+    expect(speakMock).toHaveBeenCalledTimes(2);
+    expect(spokenUtterances[1].text).toBe(trailStories[0].paragraphs[0]);
+
+    // Pause and resume
+    const pauseBtn = screen.getByRole('button', { name: 'Pause read-aloud' });
+    await user.click(pauseBtn);
+    expect(pauseMock).toHaveBeenCalledTimes(1);
+
+    await user.click(screen.getByRole('button', { name: 'Play read-aloud' }));
+    expect(resumeMock).toHaveBeenCalledTimes(1);
+
+    // Toggle speed to Slow 0.85x (restarts current segment at 0.85x)
+    const speedBtn = screen.getByRole('button', { name: /Read-aloud speed/i });
+    await user.click(speedBtn);
+    expect(speedBtn.textContent).toContain('Slow 0.85x');
+    expect(spokenUtterances[spokenUtterances.length - 1].rate).toBe(0.85);
+
+    // Navigating to Next Stop cancels speech and calls onNavigate
+    cancelMock.mockClear();
+    const nextBtn = screen.getByRole('button', {
+      name: new RegExp(`Next Stop: ${trailStories[1].title}`, 'i'),
+    });
+    await user.click(nextBtn);
+    expect(cancelMock).toHaveBeenCalled();
+    expect(onNavigate).toHaveBeenCalledWith(trailStories[1]);
+
+    // Closing modal cancels speech
+    cancelMock.mockClear();
+    await user.click(screen.getByRole('button', { name: 'Close story' }));
+    expect(cancelMock).toHaveBeenCalled();
+    expect(onClose).toHaveBeenCalledTimes(1);
+
+    // Unmount also cleans up speech
+    cancelMock.mockClear();
+    unmount();
+    expect(cancelMock).toHaveBeenCalled();
+  });
+
+  it('gracefully handles unavailable speechSynthesis, toggles Spot-It ink stamp synced with walkPassport, and navigates Previous/Next', async () => {
+    Object.defineProperty(window, 'speechSynthesis', {
+      configurable: true,
+      value: undefined,
+    });
+
+    const user = userEvent.setup();
+    const onNavigate = vi.fn();
+
+    render(
+      <StoryReaderModal
+        story={trailStories[1]}
+        stories={trailStories}
+        onNavigate={onNavigate}
+        onClose={vi.fn()}
+        onShowOnMap={vi.fn()}
+        onSelectImage={vi.fn()}
+      />
+    );
+
+    // Graceful unavailable notice
+    expect(screen.getByText(/Read-aloud audio is unavailable in this browser/i)).toBeTruthy();
+
+    // Interactive Spot-It ink-stamp button synced with walkPassport
+    const stampBtn = screen.getByRole('button', { name: /Tap to Stamp: Spotted!/i });
+    expect(stampBtn.getAttribute('aria-pressed')).toBe('false');
+    expect(isStorySpotted(trailStories[1].id)).toBe(false);
+
+    await user.click(stampBtn);
+    expect(stampBtn.getAttribute('aria-pressed')).toBe('true');
+    expect(stampBtn.textContent).toContain('Spotted! ✓');
+    expect(isStorySpotted(trailStories[1].id)).toBe(true);
+
+    // Previous Stop navigation
+    await user.click(screen.getByRole('button', { name: /Previous Stop/i }));
+    expect(onNavigate).toHaveBeenCalledWith(trailStories[0]);
+  });
+});
