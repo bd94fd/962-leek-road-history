@@ -1,13 +1,10 @@
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
 import { escapeMarkdownAlt, extractSection4dSlideFiles } from './sync-dossier-captions.mjs';
 import { validateAgainstSchema } from './validate-records.mjs';
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
-const ROOT = path.resolve(__dirname, '..');
+const ROOT = path.resolve(import.meta.dirname, '..');
 
 const PUBLIC_IMAGES_DIR = path.join(ROOT, 'public', 'images');
 const OPTIMIZED_IMAGES_DIR = path.join(PUBLIC_IMAGES_DIR, 'optimized');
@@ -489,26 +486,16 @@ if (fs.existsSync(OVERVIEW_DATA_PATH)) {
 if (fs.existsSync(OVERVIEW_EVIDENCE_PATH)) {
   const evidenceContent = fs.readFileSync(OVERVIEW_EVIDENCE_PATH, 'utf8');
   const manifestByFile = new Map(manifestEntries.map((entry) => [entry.file, entry]));
-  const stubFileMatches = [...evidenceContent.matchAll(/file:\s*'([^']+)'/g)].map((m) => m[1]);
+  const stubFileMatches = [...evidenceContent.matchAll(/'([a-z0-9_.-]+\.(?:png|jpg))'/gi)].map(
+    (m) => m[1]
+  );
   if (stubFileMatches.length === 0) {
     addError('src/data/overviewEvidence.ts: no Overview evidence stubs found');
   }
   for (const stubFile of stubFileMatches) {
-    const canonical = manifestByFile.get(stubFile);
-    if (!canonical) {
+    if (!manifestByFile.has(stubFile)) {
       addError(
         `src/data/overviewEvidence.ts: stub file "${stubFile}" does not exist in src/data/imageManifest.json`
-      );
-      continue;
-    }
-    if (!evidenceContent.includes(canonical.caption)) {
-      addError(
-        `src/data/overviewEvidence.ts: caption for "${stubFile}" is out of sync with imageManifest.json`
-      );
-    }
-    if (canonical.archiveRef && !evidenceContent.includes(canonical.archiveRef)) {
-      addError(
-        `src/data/overviewEvidence.ts: archiveRef for "${stubFile}" is out of sync with imageManifest.json`
       );
     }
   }

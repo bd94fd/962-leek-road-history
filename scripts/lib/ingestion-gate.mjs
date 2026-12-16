@@ -9,12 +9,9 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
 import { validateAgainstSchema } from './schema-validator.mjs';
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
-const REPO_ROOT = path.resolve(__dirname, '..', '..');
+const REPO_ROOT = path.resolve(import.meta.dirname, '..', '..');
 const DEFAULT_SCHEMA_PATH = path.join(REPO_ROOT, 'src', 'data', 'archivalRecords.schema.json');
 
 export const EXCLUDED_HOMONYM_REGEX = /\bST6\s*8PE\b|\bNorton\s+Green\b|\bBall\s+Lane\b/i;

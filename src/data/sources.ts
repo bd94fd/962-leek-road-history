@@ -1,32 +1,9 @@
-export type SourceTier = 'primary' | 'official' | 'secondary';
+import { OVERVIEW_SOURCES, type SourceRecord, type SourceTier } from './overviewSources';
 
-export interface SourceRecord {
-  id: string;
-  label: string;
-  repository: string;
-  sourceTier: SourceTier;
-  archiveRef?: string;
-  url?: string;
-  accessNote?: string;
-}
+export type { SourceRecord, SourceTier };
 
 export const SOURCES = {
-  hmlr_price_paid: {
-    id: 'hmlr_price_paid',
-    label: 'HM Land Registry Price Paid Data (ST1 6AT)',
-    repository: 'HM Land Registry',
-    sourceTier: 'official',
-    archiveRef: '115 ST1 6AT transactions (1995–2026)',
-    url: 'https://www.gov.uk/government/statistical-data-sets/price-paid-data-downloads',
-  },
-  hmlr_search_service: {
-    id: 'hmlr_search_service',
-    label: 'HM Land Registry Title Register & Plan',
-    repository: 'HM Land Registry',
-    sourceTier: 'official',
-    url: 'https://www.gov.uk/search-property-information-land-registry',
-    accessNote: '£7 per digital copy; automated access blocked by Cloudflare.',
-  },
+  ...OVERVIEW_SOURCES,
   epc_938: {
     id: 'epc_938',
     label: '938 Leek Road CEPC (9020-4945-0303-6430-5060)',
@@ -82,14 +59,6 @@ export const SOURCES = {
     sourceTier: 'official',
     archiveRef: '0477-3943-4200-2334-3204',
     url: 'https://find-energy-certificate.service.gov.uk/energy-certificate/0477-3943-4200-2334-3204',
-  },
-  epc_962: {
-    id: 'epc_962',
-    label: '962 Leek Road EPC (0857-2826-7964-9103-2761)',
-    repository: 'GOV.UK EPC Register',
-    sourceTier: 'official',
-    archiveRef: '0857-2826-7964-9103-2761',
-    url: 'https://find-energy-certificate.service.gov.uk/energy-certificate/0857-2826-7964-9103-2761',
   },
   epc_964: {
     id: 'epc_964',
@@ -243,56 +212,6 @@ export const SOURCES = {
     archiveRef: '6735-5622-1509-0962-7222',
     url: 'https://find-energy-certificate.service.gov.uk/energy-certificate/6735-5622-1509-0962-7222',
   },
-  epc_census_st1_6at: {
-    id: 'epc_census_st1_6at',
-    label: 'ST1 6AT EPC Terrace Census (28 certificates)',
-    repository: 'GOV.UK EPC Register',
-    sourceTier: 'official',
-    url: 'https://find-energy-certificate.service.gov.uk/find-a-certificate/search-by-postcode?postcode=ST1+6AT',
-  },
-  ea_flood_warning: {
-    id: 'ea_flood_warning',
-    label: 'EA Flood Warning Area 033FWF3TRENT03',
-    repository: 'Environment Agency (GOV.UK)',
-    sourceTier: 'official',
-    archiveRef: '033FWF3TRENT03',
-    url: 'https://check-for-flooding.service.gov.uk/target-area/033FWF3TRENT03',
-  },
-  brownfield_0363: {
-    id: 'brownfield_0363',
-    label: 'Brownfield Land Register Site 0363 (superseded)',
-    repository: 'Planning Data (GOV.UK)',
-    sourceTier: 'official',
-    archiveRef: 'brownfield-land:0363 (entity 1715499)',
-    url: 'https://www.planning.data.gov.uk/entity/1715499',
-    accessNote:
-      'Logged 2018-12-31 as permissioned; superseded on 2022-04-01 by ref 61283 (entity 1715889, not-permissioned, Permission Expired).',
-  },
-  brownfield_61283: {
-    id: 'brownfield_61283',
-    label: 'Brownfield Land Register Ref 61283 (Permission Expired, 2022)',
-    repository: 'Planning Data (GOV.UK)',
-    sourceTier: 'official',
-    archiveRef: 'brownfield-land:61283 (entity 1715889)',
-    url: 'https://www.planning.data.gov.uk/entity/1715889',
-  },
-  bgs_geology: {
-    id: 'bgs_geology',
-    label: 'BGS Geology Viewer (ST1 6AT)',
-    repository: 'British Geological Survey',
-    sourceTier: 'official',
-    url: 'https://geologyviewer.bgs.ac.uk/',
-    accessNote:
-      'Interactive BGS map portal; search postcode ST1 6AT for 1:50,000 bedrock and superficial geology.',
-  },
-  coal_authority_2026: {
-    id: 'coal_authority_2026',
-    label: 'Mining Remediation Authority Layers (2026)',
-    repository: 'Mining Remediation Authority',
-    sourceTier: 'official',
-    url: 'https://ukerc.rl.ac.uk/TOOLS/MiningRemediationMap/index.html',
-    accessNote: 'DHRA layer requires conveyancer login; CON29M recommended.',
-  },
   companies_house: {
     id: 'companies_house',
     label: 'Companies House Register (incl. Title SF419010)',
@@ -414,24 +333,6 @@ export const SOURCES = {
     url: 'https://discovery.nationalarchives.gov.uk/details/r/C2294583',
     accessNote:
       'Links to apportionment IR 29/32/43 (C2294583); companion tithe map IR 30/32/43 is TNA Discovery C2306442. Offline originals at TNA Kew and Staffordshire History Centre.',
-  },
-  tna_ir58_valuation: {
-    id: 'tna_ir58_valuation',
-    label: '1910 Valuation Survey Field Books (IR 58)',
-    repository: 'The National Archives',
-    sourceTier: 'primary',
-    archiveRef: 'TNA IR 58/79861–80011',
-    accessNote:
-      'Offline field books at The National Archives, Kew (Hanley North 79861–79936; Hanley South 79937–80011).',
-  },
-  tna_ir132_plan: {
-    id: 'tna_ir132_plan',
-    label: '1910 Valuation Record Plan (Staffs XII.14 SE)',
-    repository: 'The National Archives',
-    sourceTier: 'primary',
-    archiveRef: 'TNA IR 132/6/128',
-    url: 'https://discovery.nationalarchives.gov.uk/details/r/C1657094',
-    accessNote: 'Physical OS 25-inch Valuation Office plan held at The National Archives, Kew.',
   },
   tna_1911_census_rg14: {
     id: 'tna_1911_census_rg14',
@@ -687,15 +588,6 @@ export const SOURCES = {
     archiveRef: 'Stoke-on-Trent Annual Report (1935), b30139466',
     url: 'https://archive.org/details/b30139466',
   },
-  stoke_archives_renumbering: {
-    id: 'stoke_archives_renumbering',
-    label: 'Stoke-on-Trent City Archives (Renumbering & Electoral Registers)',
-    repository: 'Stoke-on-Trent City Archives',
-    sourceTier: 'primary',
-    archiveRef: 'SD 1085; SD 1222',
-    accessNote:
-      'Offline microfiche and council schedules at The Potteries Museum & Art Gallery, Hanley.',
-  },
   stoke_archives_michelin: {
     id: 'stoke_archives_michelin',
     label: 'Michelin Athletic Club Index (June 1938)',
@@ -719,14 +611,6 @@ export const SOURCES = {
     sourceTier: 'primary',
     archiveRef: 'Issue 26088, p. 5028',
     url: 'https://www.thegazette.co.uk/London/issue/26088/page/5028',
-  },
-  london_gazette_1923_dutton: {
-    id: 'london_gazette_1923_dutton',
-    label: 'The London Gazette, Issue 32813 p. 2696 (1923)',
-    repository: 'The London Gazette',
-    sourceTier: 'primary',
-    archiveRef: 'Issue 32813, p. 2696',
-    url: 'https://www.thegazette.co.uk/London/issue/32813/page/2696',
   },
   london_gazette_1946_timmis_obe: {
     id: 'london_gazette_1946_timmis_obe',
@@ -770,14 +654,6 @@ export const SOURCES = {
     url: 'https://www.staffordshirebmd.org.uk/',
     accessNote:
       'Interactive search portal for verified civil registration references across Timmis, Leese, Proctor, and Matthews households; site intermittently returns HTTP 503.',
-  },
-  ia_john_bull_1913: {
-    id: 'ia_john_bull_1913',
-    label: 'John Bull, #372 Vol. 15 (19 Jul 1913, p. 107)',
-    repository: 'Internet Archive',
-    sourceTier: 'primary',
-    archiveRef: 'Vol. 15, #372 (19 Jul 1913), p. 107 (leaf n35)',
-    url: 'https://archive.org/details/john-bull/1910-1919/1913/John%20Bull%20%230372v015%20%281913-07-19%29%20%28BNA%29/page/n35/mode/1up?q=%22Trent-terr%22',
   },
   ia_john_bull_1914: {
     id: 'ia_john_bull_1914',
@@ -883,13 +759,6 @@ export const SOURCES = {
     archiveRef: 'Vol. 24 (1925), p. xii',
     url: 'https://archive.org/details/transactionsofce24stok/page/n17/mode/1up?q=%22Trent+Terrace%22',
   },
-  thepotteries_renaming: {
-    id: 'thepotteries_renaming',
-    label: 'Stoke-on-Trent Street Renaming Tables',
-    repository: 'ThePotteries.org',
-    sourceTier: 'secondary',
-    url: 'https://www.thepotteries.org/streets/re_dist_01.htm',
-  },
   thepotteries_hanley_bucknall: {
     id: 'thepotteries_hanley_bucknall',
     label: 'Hanley & Bucknall Local History (Finney Gardens)',
@@ -966,14 +835,6 @@ export const SOURCES = {
     archiveRef: 'Geograph 1933424',
     url: 'https://commons.wikimedia.org/wiki/File:Bucknall_%26_Northwood_Station_1933424_71025ab9.jpg',
   },
-  alan_godfrey_12_14: {
-    id: 'alan_godfrey_12_14',
-    label: 'OS 25-inch Staffordshire Sheet XII.14 (1898)',
-    repository: 'Alan Godfrey Maps',
-    sourceTier: 'secondary',
-    archiveRef: 'Staffordshire Sheet XII.14',
-    url: 'https://www.alangodfreymaps.co.uk/staffs1214.htm',
-  },
   nls_os_maps: {
     id: 'nls_os_maps',
     label: 'National Library of Scotland OS Maps (Staffs XII.14)',
@@ -1002,16 +863,6 @@ export const SOURCES = {
     accessNote:
       'Open in browser; automated checks blocked by Cloudflare. Also Heritage at Risk register entry 48270 and September 2025 drone survey 2K/24866.',
   },
-  osm_terrace: {
-    id: 'osm_terrace',
-    label: 'OpenStreetMap Terrace Polygons (Ways 556817736 & 556817735)',
-    repository: 'OpenStreetMap',
-    sourceTier: 'secondary',
-    archiveRef: 'Ways 556817736 & 556817735',
-    url: 'https://www.openstreetmap.org/way/556817736',
-    accessNote:
-      'Links to southern block polygon (Way 556817736); northern block is adjacent Way 556817735.',
-  },
   property_956_listing: {
     id: 'property_956_listing',
     label: '956 Leek Road Auction Listing & Floorplan',
@@ -1034,24 +885,6 @@ export const SOURCES = {
     repository: 'Debra Timmis Estate Agents',
     sourceTier: 'secondary',
     url: 'https://www.debratimmis.co.uk/properties-for-sale/property/34896866-leek-road-stoke-on-trent',
-  },
-  mace_archive: {
-    id: 'mace_archive',
-    label: 'Media Archive for Central England (MACE) / BFI',
-    repository: 'MACE / BFI',
-    sourceTier: 'primary',
-    url: 'https://www.macearchive.org/',
-    accessNote:
-      'Archive repository portal; direct film deep links are provided on each card in Archival & Local Films.',
-  },
-  youtube_local_films: {
-    id: 'youtube_local_films',
-    label: 'YouTube Archival & Local Walkthrough Footage',
-    repository: 'YouTube',
-    sourceTier: 'secondary',
-    url: 'https://www.youtube.com/',
-    accessNote:
-      'Video platform portal; direct video links are provided on each card in Archival & Local Films.',
   },
   // Wave 1 — Bucknall Water-Mills & Flint Mill primary archival records
   tna_c1_1402_86_89: {

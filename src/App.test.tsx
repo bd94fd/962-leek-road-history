@@ -10,22 +10,22 @@ import {
   shouldSkipNeighborPreload,
 } from './components/LightboxModal';
 import { buildWebpSrcSet } from './components/ResponsivePicture';
-import { deriveKeyFacts, deriveResidentSummary } from './data/deriveHistory';
+import { CHECKLIST } from './data/checklistData';
+import { ARCHIVAL_DATASET, deriveBayNumberingBridge } from './data/deriveHistory';
+import { GALLERY_BY_FILE, GALLERY_ITEMS } from './data/galleryData';
+import { MAP_LANDMARKS } from './data/mapData';
 import {
   AUDIT_CORRECTIONS,
-  CHECKLIST,
-  GALLERY_ITEMS,
   HERO_GALLERY_ITEM,
   KEY_FACTS,
   RESIDENT_SUMMARY,
-  RESIDENTS,
-  TIMELINE,
   VIDEOS,
-} from './data/historyData';
-import { MAP_LANDMARKS } from './data/mapData';
+} from './data/overviewData';
 import { OVERVIEW_EVIDENCE_STUBS } from './data/overviewEvidence';
 import { OVERVIEW_SOURCES } from './data/overviewSources';
+import { RESIDENTS } from './data/residentsData';
 import { SOURCES, type SourceId } from './data/sources';
+import { TIMELINE } from './data/timelineData';
 import type { ImageVariant } from './data/types';
 
 function must<T>(value: T | null | undefined, label = 'value'): T {
@@ -935,17 +935,42 @@ describe('962 Leek Road House History Archive — Bundle 4 & regression tests', 
   });
 
   it('keeps decoupled Overview data, citations, and evidence stubs in sync with canonical archive modules', () => {
-    expect(RESIDENT_SUMMARY).toEqual(deriveResidentSummary(RESIDENTS));
-    expect(KEY_FACTS).toEqual(deriveKeyFacts());
+    const residentOrders = RESIDENTS.map((r) => r.numericOrder);
+    expect(RESIDENT_SUMMARY).toEqual({
+      count: RESIDENTS.length,
+      minNo: Math.min(...residentOrders),
+      maxNo: Math.max(...residentOrders),
+    });
+
+    const targetBridge = deriveBayNumberingBridge(
+      ARCHIVAL_DATASET.property.targetBayIndexFromRiver,
+      ARCHIVAL_DATASET
+    );
+    expect(KEY_FACTS.find((f) => f.label === 'Modern Address')?.value).toBe(
+      ARCHIVAL_DATASET.property.modernAddress
+    );
+    expect(KEY_FACTS.find((f) => f.label === 'Historic Name')?.value).toContain(
+      ARCHIVAL_DATASET.property.historicTerraceName
+    );
+    expect(KEY_FACTS.find((f) => f.label === 'OS 25-inch Sheet')?.value).toBe(
+      ARCHIVAL_DATASET.property.osSheet
+    );
+    expect(KEY_FACTS.find((f) => f.label === 'Terrace Position')?.value).toContain(
+      `${ARCHIVAL_DATASET.property.targetBayIndexFromRiver}th bay from River Trent bridge`
+    );
+    expect(KEY_FACTS.find((f) => f.label === 'Pre-1950s Number')?.value).toBe(
+      targetBridge.status === 'proven'
+        ? `${targetBridge.pre1950sNumber} Trent Terrace (${targetBridge.primaryArchiveRef})`
+        : 'Unproven (awaiting IR 58 / 1950s schedule / HMLR Title)'
+    );
 
     for (const [id, record] of Object.entries(OVERVIEW_SOURCES)) {
-      expect(record).toEqual(SOURCES[id as SourceId]);
+      expect(record).toBe(SOURCES[id as SourceId]);
     }
 
-    const galleryByFile = new Map(GALLERY_ITEMS.map((item) => [item.file, item]));
     for (const stubs of Object.values(OVERVIEW_EVIDENCE_STUBS)) {
       for (const stub of stubs) {
-        const canonical = galleryByFile.get(stub.file);
+        const canonical = GALLERY_BY_FILE.get(stub.file);
         expect(canonical).toBeDefined();
         expect(stub.caption).toBe(canonical?.caption);
         expect(stub.archiveRef).toBe(canonical?.archiveRef);

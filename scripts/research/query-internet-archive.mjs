@@ -6,13 +6,11 @@
  *
  * NOT run during offline CI (`npm run verify`).
  */
-import fs from 'node:fs';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { parseArgs as nodeParseArgs } from 'node:util';
 import {
   defaultFirecrawlPool,
   FIRECRAWL_MAX_CONCURRENCY,
-  fetchWithGuard,
   mapWithFirecrawlConcurrency,
 } from '../lib/firecrawl-guard.mjs';
 import {
@@ -21,10 +19,8 @@ import {
   DEFAULT_HTTP_CACHE_DIR,
 } from '../lib/http-cache.mjs';
 import { filterResearchRecords } from '../lib/ingestion-gate.mjs';
+import { fetchJson, REQUEST_TIMEOUT_MS, runMain, USER_AGENT, writeJsonFile } from './lib.mjs';
 
-const __filename = fileURLToPath(import.meta.url);
-const USER_AGENT =
-  '962-leek-road-history/1.0 (+https://github.com/bd94fd/962-leek-road-history; polite-research-script)';
 const DEFAULT_QUERIES = [
   '"Trent Terrace"',
   '"Trent-terr"',
@@ -32,7 +28,6 @@ const DEFAULT_QUERIES = [
   '"Abbey Road, Hanley"',
 ];
 const DEFAULT_API_BASE_URL = 'https://archive.org/advancedsearch.php';
-const REQUEST_TIMEOUT_MS = 15_000;
 export const INTERNET_ARCHIVE_CONCURRENCY = FIRECRAWL_MAX_CONCURRENCY;
 
 function printHelp() {
@@ -57,40 +52,42 @@ Examples:
 `);
 }
 
-function parseArgs(argv) {
-  const customQueries = [];
+export function parseArgs(argv) {
+  const { values } = nodeParseArgs({
+    args: argv,
+    strict: false,
+    options: {
+      help: { type: 'boolean', short: 'h', default: false },
+      json: { type: 'boolean', default: false },
+      'no-cache': { type: 'boolean', default: false },
+      out: { type: 'string' },
+      query: { type: 'string', multiple: true },
+      rows: { type: 'string' },
+      'cache-ttl': { type: 'string' },
+    },
+  });
+
+  const customQueries = Array.isArray(values.query)
+    ? values.query.filter((q) => typeof q === 'string' && q.length > 0)
+    : [];
+
   const opts = {
-    queries: [...DEFAULT_QUERIES],
+    queries: customQueries.length > 0 ? customQueries : [...DEFAULT_QUERIES],
     rows: 15,
-    noCache: false,
+    noCache: Boolean(values['no-cache']),
     cacheTtlSeconds: DEFAULT_CACHE_TTL_SECONDS,
-    json: false,
-    out: null,
-    help: false,
+    json: Boolean(values.json),
+    out: typeof values.out === 'string' && values.out ? values.out : null,
+    help: Boolean(values.help),
   };
 
-  for (let i = 0; i < argv.length; i += 1) {
-    const arg = argv[i];
-    if (arg === '--help' || arg === '-h') {
-      opts.help = true;
-    } else if (arg === '--json') {
-      opts.json = true;
-    } else if (arg === '--no-cache') {
-      opts.noCache = true;
-    } else if (arg === '--out' && argv[i + 1]) {
-      opts.out = argv[++i];
-    } else if (arg === '--query' && argv[i + 1]) {
-      customQueries.push(argv[++i]);
-    } else if (arg === '--rows' && argv[i + 1]) {
-      const parsed = Number.parseInt(argv[++i], 10);
-      if (Number.isFinite(parsed) && parsed > 0) opts.rows = parsed;
-    } else if (arg === '--cache-ttl' && argv[i + 1]) {
-      const parsed = Number.parseInt(argv[++i], 10);
-      if (Number.isFinite(parsed) && parsed >= 0) opts.cacheTtlSeconds = parsed;
-    }
+  if (typeof values.rows === 'string') {
+    const parsed = Number.parseInt(values.rows, 10);
+    if (Number.isFinite(parsed) && parsed > 0) opts.rows = parsed;
   }
-  if (customQueries.length > 0) {
-    opts.queries = customQueries;
+  if (typeof values['cache-ttl'] === 'string') {
+    const parsed = Number.parseInt(values['cache-ttl'], 10);
+    if (Number.isFinite(parsed) && parsed >= 0) opts.cacheTtlSeconds = parsed;
   }
   return opts;
 }
@@ -135,26 +132,19 @@ export async function searchInternetArchive(
   const cachedRes = await activeCache.getOrFetch(
     url,
     async (canonicalUrl) => {
-      const res = await fetchWithGuard(
-        canonicalUrl,
-        {
-          headers: { 'user-agent': USER_AGENT, accept: 'application/json' },
-        },
-        {
-          timeoutMs: REQUEST_TIMEOUT_MS,
-          maxRetries: 2,
-          circuitBreaker,
-          ...(sleep ? { sleep } : {}),
-          ...(fetchImpl ? { fetchImpl } : {}),
-        }
-      );
-      if (!res.ok) {
-        throw new Error(`Internet Archive HTTP ${res.status} for ${query}`);
-      }
-      const data = await res.json();
+      const data = await fetchJson(canonicalUrl, {
+        userAgent: USER_AGENT,
+        timeoutMs: REQUEST_TIMEOUT_MS,
+        errorPrefix: `Internet Archive HTTP (${query})`,
+        useGuard: true,
+        maxRetries: 2,
+        circuitBreaker,
+        ...(sleep ? { sleep } : {}),
+        ...(fetchImpl ? { fetchImpl } : {}),
+      });
       return {
-        status: res.status,
-        headers: { 'content-type': res.headers?.get?.('content-type') ?? 'application/json' },
+        status: 200,
+        headers: { 'content-type': 'application/json' },
         body: data,
       };
     },
@@ -282,11 +272,7 @@ async function main() {
     items: [...deduped.values()],
   };
 
-  if (opts.out) {
-    const outPath = path.resolve(opts.out);
-    fs.mkdirSync(path.dirname(outPath), { recursive: true });
-    fs.writeFileSync(outPath, `${JSON.stringify(payload, null, 2)}\n`, 'utf8');
-  }
+  const savedPath = opts.out ? writeJsonFile(opts.out, payload) : null;
 
   if (opts.json) {
     console.log(JSON.stringify(payload, null, 2));
@@ -312,16 +298,11 @@ async function main() {
     console.error('\nWarnings/errors:');
     for (const e of errors) console.error(`  ! ${e.query}: ${e.error}`);
   }
-  if (opts.out) {
-    console.log(`\nSaved JSON report to ${path.resolve(opts.out)}`);
+  if (savedPath) {
+    console.log(`\nSaved JSON report to ${savedPath}`);
   }
 }
 
-if (process.argv[1] && path.resolve(process.argv[1]) === __filename) {
-  main().catch((err) => {
-    console.error(
-      `Internet Archive query failed: ${err instanceof Error ? err.message : String(err)}`
-    );
-    process.exit(1);
-  });
+if (process.argv[1] && path.resolve(process.argv[1]) === import.meta.filename) {
+  runMain(main, 'Internet Archive query failed');
 }

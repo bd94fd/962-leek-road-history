@@ -1,6 +1,6 @@
 import archivalRecordsJson from './archivalRecords.json';
 import type { SourceId } from './sources';
-import type { ChecklistItem, KeyFact, ResidentRecord } from './types';
+import type { ChecklistItem, ResidentRecord } from './types';
 
 export type TranscriptionStatus = 'pending' | 'transcribed' | 'verified';
 export type EvidenceConfidence = 'verified' | 'unconfirmed';
@@ -179,22 +179,6 @@ export function deriveResidents(dataset: ArchivalDataset = ARCHIVAL_DATASET): Re
     });
 }
 
-export function deriveResidentSummary(residents: ResidentRecord[] = deriveResidents()): {
-  count: number;
-  minNo: number;
-  maxNo: number;
-} {
-  if (residents.length === 0) {
-    return { count: 0, minNo: 0, maxNo: 0 };
-  }
-  const nums = residents.map((r) => r.numericOrder);
-  return {
-    count: residents.length,
-    minNo: Math.min(...nums),
-    maxNo: Math.max(...nums),
-  };
-}
-
 const UNPROVEN_NUMBERING_BRIDGE: NumberingBridge = {
   status: 'unproven',
   reason:
@@ -251,60 +235,6 @@ export function deriveBayNumberingBridge(
   return UNPROVEN_NUMBERING_BRIDGE;
 }
 
-export function deriveTargetPre1950sNumberFact(
-  dataset: ArchivalDataset = ARCHIVAL_DATASET
-): KeyFact {
-  const targetBay = dataset.property.targetBayIndexFromRiver;
-  const verifiedBridge = dataset.transcriptions.find((record) =>
-    isVerifiedNumberingBridgeForBay(record, targetBay)
-  );
-
-  if (verifiedBridge) {
-    return {
-      label: 'Pre-1950s Number',
-      value: `${verifiedBridge.historicAddress.pre1950sNumber} Trent Terrace (${verifiedBridge.archiveReference})`,
-      sourceIds: verifiedBridge.sourceIds,
-    };
-  }
-
-  return {
-    label: 'Pre-1950s Number',
-    value: 'Unproven (awaiting IR 58 / 1950s schedule / HMLR Title)',
-    sourceIds: ['tna_ir58_valuation', 'stoke_archives_renumbering', 'hmlr_search_service'],
-  };
-}
-
-export function deriveKeyFacts(dataset: ArchivalDataset = ARCHIVAL_DATASET): KeyFact[] {
-  return [
-    {
-      label: 'Modern Address',
-      value: dataset.property.modernAddress,
-      sourceIds: ['epc_962', 'hmlr_price_paid'],
-    },
-    {
-      label: 'Historic Name',
-      value: `${dataset.property.historicTerraceName} (renamed early 1950s)`,
-      sourceIds: ['thepotteries_renaming', 'stoke_archives_renumbering'],
-    },
-    deriveTargetPre1950sNumberFact(dataset),
-    {
-      label: 'Terrace Position',
-      value: `${dataset.property.targetBayIndexFromRiver}th bay from River Trent bridge · 12th north of 940 · ${dataset.property.targetPositionSouthOfPassage}th S of passage`,
-      sourceIds: ['epc_census_st1_6at', 'osm_terrace'],
-    },
-    {
-      label: 'OS 25-inch Sheet',
-      value: dataset.property.osSheet,
-      sourceIds: ['tna_ir132_plan', 'alan_godfrey_12_14'],
-    },
-    {
-      label: 'EPC & Floor Area',
-      value: 'Band D (64) · 76 m² (EPC 0857-2826-7964-9103-2761; interior uninspected)',
-      sourceIds: ['epc_962'],
-    },
-  ];
-}
-
 export function deriveChecklist(dataset: ArchivalDataset = ARCHIVAL_DATASET): ChecklistItem[] {
   return dataset.archives.map((archive): ChecklistItem => {
     const hasVerifiedLinkedTranscription = dataset.transcriptions.some(
@@ -328,12 +258,4 @@ export function deriveChecklist(dataset: ArchivalDataset = ARCHIVAL_DATASET): Ch
       repositoryStatus,
     };
   });
-}
-
-export function deriveRepositoryCompletedChecklistIds(
-  dataset: ArchivalDataset = ARCHIVAL_DATASET
-): string[] {
-  return deriveChecklist(dataset)
-    .filter((item) => item.repositoryStatus === 'verified')
-    .map((item) => item.id);
 }

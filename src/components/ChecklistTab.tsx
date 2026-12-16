@@ -5,6 +5,7 @@ import { SOURCES } from '../data/sources';
 import { prefersReducedMotion } from '../utils/motion';
 import { getChecklistRecordId } from '../utils/recordIds';
 import { CitationList } from './CitationList';
+import { EmptyFilterState } from './EmptyFilterState';
 
 const STORAGE_KEY = 'leek962-checklist';
 
@@ -176,20 +177,15 @@ export default function ChecklistTab({ focusedItemId, onClearFocus }: ChecklistT
       )}
 
       {filteredItems.length === 0 ? (
-        <div className="rounded-lg bg-[#F7F4EE] border border-[#8C8377] p-6 text-center space-y-3">
-          <p className="text-base text-[#57524C]">
-            {statusFilter === 'completed'
+        <EmptyFilterState
+          message={
+            statusFilter === 'completed'
               ? 'No checklist steps have been marked completed yet.'
-              : 'All archive checklist steps are marked completed.'}
-          </p>
-          <button
-            type="button"
-            onClick={() => setStatusFilter('all')}
-            className="px-4 py-2 min-h-[40px] rounded-lg bg-[#9E3B2E] text-white text-sm font-medium cursor-pointer hover:bg-[#822E23]"
-          >
-            Show all tasks
-          </button>
-        </div>
+              : 'All archive checklist steps are marked completed.'
+          }
+          resetLabel="Show all tasks"
+          onReset={() => setStatusFilter('all')}
+        />
       ) : (
         <div ref={listRef} className="space-y-3">
           {filteredItems.map((item) => {

@@ -10,7 +10,8 @@ import {
   X,
 } from 'lucide-react';
 import { useEffect, useMemo, useRef } from 'react';
-import { GALLERY_ITEMS } from '../data/galleryData';
+import { resolveEvidenceItems } from '../data/evidenceLinks';
+import { GALLERY_BY_FILE } from '../data/galleryData';
 import type { EnrichedLocalStory } from '../data/localStories';
 import { SOURCES } from '../data/sources';
 import type { GalleryItem } from '../data/types';
@@ -26,10 +27,6 @@ interface StoryReaderModalProps {
   onSelectImage: (item: GalleryItem, items?: GalleryItem[]) => void;
   isLightboxOpen?: boolean;
 }
-
-const GALLERY_BY_FILE = new Map<string, GalleryItem>(
-  GALLERY_ITEMS.map((item) => [item.file, item])
-);
 
 export default function StoryReaderModal({
   story,
@@ -61,10 +58,7 @@ export default function StoryReaderModal({
 
   const storyPhotos = useMemo(() => {
     const files = [story.heroImageFile, ...(story.galleryImageFiles ?? [])];
-    const unique = Array.from(new Set(files));
-    return unique
-      .map((file) => GALLERY_BY_FILE.get(file))
-      .filter((entry): entry is GalleryItem => Boolean(entry));
+    return resolveEvidenceItems(Array.from(new Set(files)));
   }, [story.heroImageFile, story.galleryImageFiles]);
 
   const extraPhotos = useMemo(
@@ -169,7 +163,7 @@ export default function StoryReaderModal({
                 />
                 <div
                   aria-hidden="true"
-                  className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-black/45"
+                  className="absolute inset-0 bg-linear-to-t from-black/80 via-black/25 to-black/45"
                 />
                 <span className="absolute bottom-3.5 right-3.5 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-black/65 text-white text-xs font-medium backdrop-blur-xs border border-white/15">
                   <Expand className="w-3.5 h-3.5" aria-hidden="true" />

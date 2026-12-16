@@ -316,9 +316,9 @@ describe('Guided Era Tour interaction in HistoricMapTab', () => {
 
   it('includes the 6 Guided Era Tour stops in the PrintModeContext fallback', () => {
     render(
-      <PrintModeContext.Provider value={true}>
+      <PrintModeContext value={true}>
         <HistoricMapTab onSelectImage={vi.fn()} />
-      </PrintModeContext.Provider>
+      </PrintModeContext>
     );
 
     expect(

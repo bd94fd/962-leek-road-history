@@ -8,9 +8,6 @@ import {
   type ArchivalDataset,
   deriveBayNumberingBridge,
   deriveChecklist,
-  deriveKeyFacts,
-  deriveRepositoryCompletedChecklistIds,
-  deriveResidentSummary,
   deriveResidents,
 } from './deriveHistory';
 import { buildTerraceBays, TERRACE_BAYS } from './terraceLedger';
@@ -81,10 +78,11 @@ describe('Schema-validated archival transcription dataset & deriveHistory', () =
 
   it('derives all 8 verified residents with attested dates, No. 16 Callear, Procter BMD variant, and excludes unconfirmed leads', () => {
     const residents = deriveResidents(ARCHIVAL_DATASET);
-    const summary = deriveResidentSummary(residents);
+    const nums = residents.map((r) => r.numericOrder);
 
     expect(residents).toHaveLength(8);
-    expect(summary).toEqual({ count: 8, minNo: 16, maxNo: 81 });
+    expect(Math.min(...nums)).toBe(16);
+    expect(Math.max(...nums)).toBe(81);
 
     // No. 16 W. Callear (19 Jul 1913 John Bull) lowers pre-1950s floor to No. 16
     const no16 = residents.find((r) => r.oldNo === 'No. 16');
@@ -109,9 +107,7 @@ describe('Schema-validated archival transcription dataset & deriveHistory', () =
   });
 
   it('keeps 962 pre-1950s number unproven until a verified numbering-bridge links bay 13, then resolves automatically', () => {
-    const baselineFacts = deriveKeyFacts(ARCHIVAL_DATASET);
-    const baselinePre1950s = baselineFacts.find((f) => f.label === 'Pre-1950s Number');
-    expect(baselinePre1950s?.value).toBe('Unproven (awaiting IR 58 / 1950s schedule / HMLR Title)');
+    expect(deriveBayNumberingBridge(13, ARCHIVAL_DATASET).status).toBe('unproven');
 
     // Adding an unconfirmed bridge must NOT resolve 962's pre-1950s number
     const unconfirmedDataset = cloneDataset();
@@ -137,12 +133,12 @@ describe('Schema-validated archival transcription dataset & deriveHistory', () =
         bridgeArchiveType: 'tna_ir58_ir132',
       },
     });
+    expect(deriveBayNumberingBridge(13, unconfirmedDataset).status).toBe('unproven');
     expect(
-      deriveKeyFacts(unconfirmedDataset).find((f) => f.label === 'Pre-1950s Number')?.value
-    ).toBe('Unproven (awaiting IR 58 / 1950s schedule / HMLR Title)');
-    expect(deriveRepositoryCompletedChecklistIds(unconfirmedDataset)).toEqual([]);
+      deriveChecklist(unconfirmedDataset).filter((c) => c.repositoryStatus === 'verified')
+    ).toEqual([]);
 
-    // Promoting that numbering bridge to verified resolves KEY_FACTS and marks ir58 repository-completed
+    // Promoting that numbering bridge to verified resolves the bay 13 bridge and marks ir58 repository-completed
     const verifiedDataset = cloneDataset();
     verifiedDataset.transcriptions.push({
       id: 'bridge-bay13-verified',
@@ -170,11 +166,17 @@ describe('Schema-validated archival transcription dataset & deriveHistory', () =
     const cliResult = runValidatorCli(verifiedDataset);
     expect(cliResult.status).toBe(0);
 
-    const resolvedFact = deriveKeyFacts(verifiedDataset).find(
-      (f) => f.label === 'Pre-1950s Number'
-    );
-    expect(resolvedFact?.value).toBe('No. 25 Trent Terrace (IR 58/79861 + IR 132/6/128)');
-    expect(deriveRepositoryCompletedChecklistIds(verifiedDataset)).toEqual(['ir58']);
+    expect(deriveBayNumberingBridge(13, verifiedDataset)).toEqual({
+      status: 'proven',
+      pre1950sNumber: 'No. 25',
+      primaryArchiveRef: 'IR 58/79861 + IR 132/6/128',
+      sourceId: 'tna_ir58_valuation',
+    });
+    expect(
+      deriveChecklist(verifiedDataset)
+        .filter((c) => c.repositoryStatus === 'verified')
+        .map((c) => c.id)
+    ).toEqual(['ir58']);
     expect(deriveChecklist(verifiedDataset).find((c) => c.id === 'ir58')?.repositoryStatus).toBe(
       'verified'
     );

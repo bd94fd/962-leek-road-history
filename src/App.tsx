@@ -259,9 +259,9 @@ export default function App() {
       return;
     }
     import('./data/galleryData')
-      .then(({ GALLERY_ITEMS }) => {
+      .then(({ GALLERY_BY_FILE, GALLERY_ITEMS }) => {
         if (deepLinkRequestRef.current !== requestId) return;
-        const found = GALLERY_ITEMS.find((entry) => entry.file === imgFile);
+        const found = GALLERY_BY_FILE.get(imgFile);
         setLightboxState(found ? { item: found, items: GALLERY_ITEMS } : null);
       })
       .catch(() => {
@@ -566,13 +566,12 @@ export default function App() {
       const requestId = ++deepLinkRequestRef.current;
       const groupFiles = stubs ? stubs.map((entry) => entry.file) : [stub.file];
       import('./data/galleryData')
-        .then(({ GALLERY_ITEMS }) => {
+        .then(({ GALLERY_BY_FILE, GALLERY_ITEMS }) => {
           if (deepLinkRequestRef.current !== requestId) return;
-          const byFile = new Map(GALLERY_ITEMS.map((entry) => [entry.file, entry]));
-          const target = byFile.get(stub.file);
+          const target = GALLERY_BY_FILE.get(stub.file);
           if (!target) return;
           const groupItems = groupFiles
-            .map((file) => byFile.get(file))
+            .map((file) => GALLERY_BY_FILE.get(file))
             .filter((entry): entry is GalleryItem => Boolean(entry));
           openLightbox(target, groupItems.length > 0 ? groupItems : GALLERY_ITEMS);
         })
@@ -868,7 +867,7 @@ export default function App() {
   );
 
   return (
-    <PrintModeContext.Provider value={isPrinting}>
+    <PrintModeContext value={isPrinting}>
       <div
         id="top"
         className="min-h-screen bg-[#F7F4EE] text-[#1E1C1A] flex flex-col overflow-x-clip"
@@ -1269,6 +1268,6 @@ export default function App() {
           </Suspense>
         )}
       </div>
-    </PrintModeContext.Provider>
+    </PrintModeContext>
   );
 }

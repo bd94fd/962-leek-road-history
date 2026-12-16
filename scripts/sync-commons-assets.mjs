@@ -1,13 +1,10 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
 import { mapWithConcurrency } from './lib/concurrency.mjs';
 import { syncDossierCaptions } from './sync-dossier-captions.mjs';
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
-const ROOT = path.resolve(__dirname, '..');
+const ROOT = path.resolve(import.meta.dirname, '..');
 
 const COMMONS_CATALOG_PATH = path.join(ROOT, 'src', 'data', 'commonsSources.json');
 const MANIFEST_PATH = path.join(ROOT, 'src', 'data', 'imageManifest.json');
@@ -571,7 +568,7 @@ export async function syncCommonsAssets(options = {}) {
   return { syncedCount: downloadedItems.length, manifest };
 }
 
-if (process.argv[1] && path.resolve(process.argv[1]) === __filename) {
+if (process.argv[1] && path.resolve(process.argv[1]) === import.meta.filename) {
   syncCommonsAssets().catch((err) => {
     console.error(`Commons asset sync failed: ${err.message}`);
     process.exit(1);
