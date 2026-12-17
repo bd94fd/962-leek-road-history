@@ -22,6 +22,108 @@
       "location": "Horncastle district, Lincolnshire",
       "postcode": "LN10",
       "reason": "Out-of-county parish homonym in Lindsey, Lincolnshire; TNA Board of Education files ED 2/294/13 (C6284245) and ED 21/10857 (C5083351) belong to Bucknall, Lincolnshire and are strictly excluded from Bucknall, Staffordshire records."
+    },
+    {
+      "name": "Blakelow (Swynnerton, Stone & Cheshire)",
+      "location": "Swynnerton / Stone, Staffordshire & Cheshire",
+      "postcode": "ST15 / CW5",
+      "reason": "Out-of-parish place-name homonyms distinct from Blakelow Farm and Blakelow Colliery in Bucknall / Abbey Hulton; strictly excluded from Bucknall colliery and deed transcriptions."
+    },
+    {
+      "name": "Hadleigh Road (Suffolk)",
+      "location": "Ipswich / Hadleigh, Suffolk",
+      "postcode": "IP2 / IP7",
+      "reason": "Out-of-county street-name homonym distinct from Hadleigh Road in Bucknall / Abbey Hulton; strictly excluded from 1950s Stoke-on-Trent street-renaming records."
+    },
+    {
+      "name": "Tanners Road (Paignton, Devon)",
+      "location": "Paignton, Devon",
+      "postcode": "TQ3",
+      "reason": "Out-of-county street-name homonym distinct from Tanners Road, Abbey Hulton (attested in London Gazette Issue 46732, p. 14160, 7 Nov 1975); strictly excluded."
+    },
+    {
+      "name": "Sutton Dwellings Trust Estate, Trent Vale",
+      "location": "Trent Vale, Stoke-on-Trent",
+      "postcode": "ST4",
+      "reason": "Distinct Stoke-on-Trent Sutton Dwellings estate in Trent Vale (south-west of Stoke); must not be conflated with the Abbey Hulton Sutton Dwellings Trust estate (TLA ACC/2983/219, ACC/2983/221, ACC/2983/298)."
+    },
+    {
+      "name": "Unrelated Beard Records & Uncorroborated Beard Grove / 1947-48 Lord Mayor Claim",
+      "location": "Stoke-on-Trent / Staffordshire",
+      "postcode": "ST1 / ST2",
+      "reason": "Uncorroborated secondary claims that Alderman George William Beard served as 1947-48 Lord Mayor or gave his name to Beard Grove, along with unrelated Beard personal records, are strictly excluded pending primary civic verification."
+    },
+    {
+      "name": "Thorney Abbey Road (Nottinghamshire)",
+      "location": "Thorney / Newark, Nottinghamshire",
+      "postcode": "NG23",
+      "reason": "Out-of-county road-name homonym distinct from Abbey Road (now Leek Road) in Bucknall / Hanley / Abbey Hulton; strictly excluded."
+    },
+    {
+      "name": "Brunswick Wharf (Poplar / Blackwall, London & Barnstaple, Devon)",
+      "location": "Poplar, London & Barnstaple, Devon",
+      "postcode": "E14 / EX31",
+      "reason": "Out-of-county homonyms distinct from Brunswick Wharf in Stoke-on-Trent on the Heath Junction to Brunswick Wharf mineral branch (TNA AN 155/334); strictly excluded."
+    },
+    {
+      "name": "Heath Junction (Cardiff, Nottingham-Sheffield, Washwood Heath & Brindle Heath)",
+      "location": "Cardiff; Nottinghamshire/Yorkshire; Birmingham; Salford",
+      "postcode": "CF14 / B8 / M6",
+      "reason": "Out-of-county railway junction homonyms distinct from Heath Junction on the North Staffordshire / Biddulph Valley corridor (TNA AN 155/334); strictly excluded."
+    },
+    {
+      "name": "Mossfield (Oban, Alness & Fermanagh / Tyrone)",
+      "location": "Argyll & Easter Ross, Scotland; Co. Fermanagh / Co. Tyrone, Northern Ireland",
+      "postcode": "PA34 / IV17 / BT74",
+      "reason": "Out-of-county place-name homonyms distinct from Mossfield Colliery in Longton / Adderley Green, Stoke-on-Trent (TNA COAL 36/634, COAL 34/1497, COAL 77/4823-4824); strictly excluded."
+    },
+    {
+      "name": "Northwood School — TNA ED 161/13651 (C3699659, Hillingdon LEA)",
+      "location": "Northwood, Hillingdon, Middlesex",
+      "postcode": "HA6",
+      "reason": "Out-of-county Middlesex school file (Hillingdon LEA, TNA ED 161/13651, C3699659); strictly excluded from Northwood, Hanley (Stoke-on-Trent) school records."
+    },
+    {
+      "name": "Northwood School — TNA ED 21/35582 (C5239581, Ruislip-Northwood)",
+      "location": "Ruislip-Northwood, Middlesex",
+      "postcode": "HA6",
+      "reason": "Out-of-county Middlesex school file (Ruislip-Northwood, TNA ED 21/35582, C5239581); strictly excluded from Northwood, Hanley records."
+    },
+    {
+      "name": "Northwood Hills School — TNA ED 21/57565 (C6072124, Middlesex)",
+      "location": "Northwood Hills, Middlesex",
+      "postcode": "HA6",
+      "reason": "Out-of-county Middlesex school file (Northwood Hills, TNA ED 21/57565, C6072124); strictly excluded from Northwood, Hanley records."
+    },
+    {
+      "name": "Half Mile Lane School, Northwood — TNA ED 21/12372 (C5084866, Middlesex)",
+      "location": "Northwood, Middlesex",
+      "postcode": "HA6",
+      "reason": "Out-of-county Middlesex school file (Half Mile Lane, TNA ED 21/12372, C5084866); strictly excluded from Northwood, Hanley records."
+    },
+    {
+      "name": "Northwood School, Cowes — TNA ED 21/30389 (C5234371) & ED 161/7577 (C3693585)",
+      "location": "Northwood, Cowes, Isle of Wight",
+      "postcode": "PO31",
+      "reason": "Out-of-county Isle of Wight school files (Cowes, TNA ED 21/30389 and ED 161/7577); strictly excluded from Northwood, Hanley records."
+    },
+    {
+      "name": "Northwood — TNA E 134/24Chas2/East5 (C3708937, Somerset & Dorset)",
+      "location": "Somerset and Dorset",
+      "postcode": "BA / DT",
+      "reason": "Out-of-county Exchequer deposition (TNA E 134/24Chas2/East5, C3708937, Somerset & Dorset); strictly excluded from Northwood, Hanley records."
+    },
+    {
+      "name": "Fenton Record — Stoke City Archives SD4842/12/3/29 (c48976b1-45f0-4d5c-a3b4-29d4dcc3e547)",
+      "location": "Fenton, Stoke-on-Trent",
+      "postcode": "ST4",
+      "reason": "Distinct Fenton township record (SD4842/12/3/29); strictly excluded from Northwood, Hanley archive citations."
+    },
+    {
+      "name": "Modern Personal Bankruptcy Notices (1994-2024, Northwood Park Road & Shrewsbury County Court)",
+      "location": "Northwood Park Road / Shrewsbury County Court",
+      "postcode": "SY1 / ST1",
+      "reason": "Modern personal insolvency/bankruptcy notices (1994-2024, including London Gazette Issue 53637, p. 5456) are non-historical personal data and strictly excluded from the archive."
     }
   ],
   "archives": [
@@ -41,7 +143,10 @@
       "evidenceConfidence": "unconfirmed",
       "sourceCitation": "The National Archives, IR 58/79861–79936 (Hanley North), IR 58/79937–80011 (Hanley South), and Valuation Office Record Plan IR 132/6/128 (Staffordshire XII.14 SE, Bucknall).",
       "sourceUrl": "https://discovery.nationalarchives.gov.uk/details/r/C1657094",
-      "sourceIds": ["tna_ir58_valuation", "tna_ir132_plan"],
+      "sourceIds": [
+        "tna_ir58_valuation",
+        "tna_ir132_plan"
+      ],
       "providesNumberingBridge": true,
       "expectedFields": [
         "assessmentNumber",
@@ -70,7 +175,10 @@
       "evidenceConfidence": "unconfirmed",
       "sourceCitation": "Stoke-on-Trent City Archives SD 1085, SD 1222 (renumbering schedule and electoral registers) & Staffordshire History Centre GB169_AL02.",
       "sourceUrl": "https://www.staffordshirehistory.org.uk/collections/getrecord/GB169_AL02",
-      "sourceIds": ["stoke_archives_renumbering", "staffs_history_centre"],
+      "sourceIds": [
+        "stoke_archives_renumbering",
+        "staffs_history_centre"
+      ],
       "providesNumberingBridge": true,
       "expectedFields": [
         "oldTrentTerraceNumber",
@@ -95,7 +203,10 @@
       "evidenceConfidence": "unconfirmed",
       "sourceCitation": "HM Land Registry Search for Land and Property Information — Title Register & Title Plan for 962 Leek Road, ST1 6AT (neighbouring 988 = SF419010).",
       "sourceUrl": "https://www.gov.uk/search-property-information-land-registry",
-      "sourceIds": ["hmlr_search_service", "companies_house"],
+      "sourceIds": [
+        "hmlr_search_service",
+        "companies_house"
+      ],
       "providesNumberingBridge": true,
       "expectedFields": [
         "titleNumber",
@@ -121,7 +232,10 @@
       "evidenceConfidence": "unconfirmed",
       "sourceCitation": "National Library of Scotland OS 25-inch Staffordshire Sheet XII.14 (1900, 1924, 1940) and Alan Godfrey Maps Sheet 12.14.",
       "sourceUrl": "https://maps.nls.uk/",
-      "sourceIds": ["nls_os_maps", "alan_godfrey_12_14"],
+      "sourceIds": [
+        "nls_os_maps",
+        "alan_godfrey_12_14"
+      ],
       "providesNumberingBridge": false,
       "expectedFields": [
         "editionYear",
@@ -210,7 +324,10 @@
       "evidenceConfidence": "unconfirmed",
       "sourceCitation": "The National Archives 1911 Census (RG 14), 1921 Census (RG 15), and 1939 Register (RG 101) for Trent Terrace, Bucknall / Hanley.",
       "sourceUrl": "https://discovery.nationalarchives.gov.uk/details/r/C13339",
-      "sourceIds": ["tna_1911_census_rg14", "london_gazette_1923_dutton"],
+      "sourceIds": [
+        "tna_1911_census_rg14",
+        "london_gazette_1923_dutton"
+      ],
       "providesNumberingBridge": false,
       "expectedFields": [
         "censusYear",
@@ -237,7 +354,10 @@
       "evidenceConfidence": "unconfirmed",
       "sourceCitation": "Historic England Aerial Photo Explorer (SJ 898 477) and TNA Tithe Apportionment IR 29/32/43 & Map IR 30/32/43.",
       "sourceUrl": "https://historicengland.org.uk/images-books/archive/collections/aerial-photos/",
-      "sourceIds": ["historic_england_aerials", "tna_tithe_1845"],
+      "sourceIds": [
+        "historic_england_aerials",
+        "tna_tithe_1845"
+      ],
       "providesNumberingBridge": false,
       "expectedFields": [
         "sortieOrTithePlot",
@@ -260,7 +380,10 @@
       "evidenceConfidence": "unconfirmed",
       "sourceCitation": "Mining Remediation Authority 2026 interactive layers (CON29M recommended) and Environment Agency Flood Warning Area 033FWF3TRENT03.",
       "sourceUrl": "https://ukerc.rl.ac.uk/TOOLS/MiningRemediationMap/index.html",
-      "sourceIds": ["coal_authority_2026", "ea_flood_warning"],
+      "sourceIds": [
+        "coal_authority_2026",
+        "ea_flood_warning"
+      ],
       "providesNumberingBridge": false,
       "expectedFields": [
         "con29mRef",
@@ -282,7 +405,9 @@
       "evidenceConfidence": "unconfirmed",
       "sourceCitation": "Staffordshire Record Office Quarter Sessions Turnpike Accounts Q/RUt/3/31/1-51 (1822–1875), via TNA Discovery.",
       "sourceUrl": "https://discovery.nationalarchives.gov.uk/details/r/4f249137-df5c-4af5-b196-c438dea3a954",
-      "sourceIds": ["sro_qrut_3_31_1_51"],
+      "sourceIds": [
+        "sro_qrut_3_31_1_51"
+      ],
       "providesNumberingBridge": false,
       "expectedFields": [
         "accountYear",
@@ -302,7 +427,9 @@
       "evidenceConfidence": "verified",
       "sourceCitation": "John Bull, Vol. 15, Issue #372 (19 July 1913), p. 107 (leaf n35), under 'RESULT OF 39TH BULLETS COMPETITION — Selection from List of 4,000 Special Prizes', Internet Archive (BNA scan).",
       "sourceUrl": "https://archive.org/details/john-bull/1910-1919/1913/John%20Bull%20%230372v015%20%281913-07-19%29%20%28BNA%29/page/n35/mode/1up?q=%22Trent-terr%22",
-      "sourceIds": ["ia_john_bull_1913"],
+      "sourceIds": [
+        "ia_john_bull_1913"
+      ],
       "historicAddress": {
         "pre1950sNumber": "No. 16",
         "numericOrder": 16,
@@ -311,7 +438,9 @@
       },
       "resident": {
         "name": "W. Callear",
-        "surnameVariants": ["Callear"],
+        "surnameVariants": [
+          "Callear"
+        ],
         "attestedDateDisplay": "19 Jul 1913",
         "earliestAttested": "1913-07-19",
         "latestAttested": "1913-07-19",
@@ -330,7 +459,10 @@
       "evidenceConfidence": "verified",
       "sourceCitation": "Commonwealth War Graves Commission Casualty Details 782781 (Private Francis James Leese, d. 21 March 1918); Staffordshire BMD (SRO/48/092 marriage 1907; HAN/135/071 Dorothea 1908; SR/004/047 Edward 1914).",
       "sourceUrl": "https://www.cwgc.org/find-records/find-war-dead/casualty-details/782781/francis-james-leese/",
-      "sourceIds": ["cwgc_leese", "staffs_bmd"],
+      "sourceIds": [
+        "cwgc_leese",
+        "staffs_bmd"
+      ],
       "historicAddress": {
         "pre1950sNumber": "No. 24",
         "numericOrder": 24,
@@ -339,7 +471,9 @@
       },
       "resident": {
         "name": "Private Francis James Leese & Louisa Emma Leese (née Bentley)",
-        "surnameVariants": ["Leese"],
+        "surnameVariants": [
+          "Leese"
+        ],
         "attestedDateDisplay": "Attested 1918 (CWGC) · m. 1907",
         "earliestAttested": "1918-03-21",
         "latestAttested": "1918-03-21",
@@ -372,7 +506,9 @@
       },
       "resident": {
         "name": "H. F. Cooper",
-        "surnameVariants": ["Cooper"],
+        "surnameVariants": [
+          "Cooper"
+        ],
         "attestedDateDisplay": "1921–1925 (Vols. 21–24)",
         "earliestAttested": "1921",
         "latestAttested": "1925",
@@ -390,7 +526,9 @@
       "evidenceConfidence": "verified",
       "sourceCitation": "John Bull, Issue #440 Vol. 17 (7 November 1914), Internet Archive (BNA scan).",
       "sourceUrl": "https://archive.org/details/john-bull/1910-1919/1914/John%20Bull%20%230440v017%20%281914-11-07%29%20%28BNA%29/page/n30/mode/1up?q=%22Trent+Terrace%22",
-      "sourceIds": ["ia_john_bull_1914"],
+      "sourceIds": [
+        "ia_john_bull_1914"
+      ],
       "historicAddress": {
         "pre1950sNumber": "No. 41",
         "numericOrder": 41,
@@ -399,7 +537,9 @@
       },
       "resident": {
         "name": "Sam Brereton",
-        "surnameVariants": ["Brereton"],
+        "surnameVariants": [
+          "Brereton"
+        ],
         "attestedDateDisplay": "7 Nov 1914",
         "earliestAttested": "1914-11-07",
         "latestAttested": "1914-11-07",
@@ -417,7 +557,10 @@
       "evidenceConfidence": "unconfirmed",
       "sourceCitation": "1911 Census of England & Wales (TNA RG 14 transcription, awaiting direct piece check) and Staffordshire BMD death index HAN/096/063 (1919).",
       "sourceUrl": "https://discovery.nationalarchives.gov.uk/details/r/C13339",
-      "sourceIds": ["tna_1911_census_rg14", "staffs_bmd"],
+      "sourceIds": [
+        "tna_1911_census_rg14",
+        "staffs_bmd"
+      ],
       "historicAddress": {
         "pre1950sNumber": "No. 57",
         "numericOrder": 57,
@@ -426,7 +569,9 @@
       },
       "resident": {
         "name": "John Frederick & Annie Maude Mary Matthews",
-        "surnameVariants": ["Matthews"],
+        "surnameVariants": [
+          "Matthews"
+        ],
         "attestedDateDisplay": "1911–1919",
         "earliestAttested": "1911-04-02",
         "latestAttested": "1919",
@@ -462,7 +607,9 @@
       },
       "resident": {
         "name": "Alderman George James Timmis, J.P., O.B.E. & Gladys Timmis",
-        "surnameVariants": ["Timmis"],
+        "surnameVariants": [
+          "Timmis"
+        ],
         "attestedDateDisplay": "1911 (Bucknall) · 1934–1960 (civic record)",
         "earliestAttested": "1911",
         "latestAttested": "1960-12",
@@ -494,7 +641,10 @@
       },
       "resident": {
         "name": "Frank, Amy (née Smart) & Private Frank Proctor (Procter)",
-        "surnameVariants": ["Proctor", "Procter"],
+        "surnameVariants": [
+          "Proctor",
+          "Procter"
+        ],
         "attestedDateDisplay": "Attested 1918 (WWI) · m. 1897 · father d. 1947",
         "earliestAttested": "1918-08-15",
         "latestAttested": "1947-03",
@@ -513,7 +663,9 @@
       "evidenceConfidence": "verified",
       "sourceCitation": "The London Gazette, Issue 32813, p. 2696 (10 April 1923).",
       "sourceUrl": "https://www.thegazette.co.uk/London/issue/32813/page/2696",
-      "sourceIds": ["london_gazette_1923_dutton"],
+      "sourceIds": [
+        "london_gazette_1923_dutton"
+      ],
       "historicAddress": {
         "pre1950sNumber": "No. 81",
         "numericOrder": 81,
@@ -522,7 +674,9 @@
       },
       "resident": {
         "name": "George Henry Dutton",
-        "surnameVariants": ["Dutton"],
+        "surnameVariants": [
+          "Dutton"
+        ],
         "attestedDateDisplay": "30 Nov 1922 (Deed) · 10 Apr 1923 (Gazette)",
         "earliestAttested": "1923-04-10",
         "latestAttested": "1923-04-10",
@@ -541,7 +695,9 @@
       "evidenceConfidence": "verified",
       "sourceCitation": "The London Gazette, Issue 49351, p. 6644, Notice 085 (16 May 1983): Deceased Estates notice for May Billings.",
       "sourceUrl": "https://www.thegazette.co.uk/London/issue/49351/page/6644",
-      "sourceIds": ["london_gazette_1983_billings_964"],
+      "sourceIds": [
+        "london_gazette_1983_billings_964"
+      ],
       "modernAddress": {
         "modernHouseNo": "964",
         "bayIndexFromRiver": 14,
@@ -551,7 +707,9 @@
       },
       "resident": {
         "name": "May Billings",
-        "surnameVariants": ["Billings"],
+        "surnameVariants": [
+          "Billings"
+        ],
         "attestedDateDisplay": "d. 5 Mar 1983 (Gazette 16 May 1983)",
         "earliestAttested": "1983-03-05",
         "latestAttested": "1983-05-16",
@@ -570,7 +728,9 @@
       "evidenceConfidence": "verified",
       "sourceCitation": "The London Gazette, Issue 44926, p. 8996 (29 August 1969): Deceased Estates notice for Mary Jane Lawton.",
       "sourceUrl": "https://www.thegazette.co.uk/London/issue/44926/page/8996",
-      "sourceIds": ["london_gazette_1969_lawton_978"],
+      "sourceIds": [
+        "london_gazette_1969_lawton_978"
+      ],
       "modernAddress": {
         "modernHouseNo": "978",
         "bayIndexFromRiver": 21,
@@ -580,7 +740,9 @@
       },
       "resident": {
         "name": "Mary Jane Lawton",
-        "surnameVariants": ["Lawton"],
+        "surnameVariants": [
+          "Lawton"
+        ],
         "attestedDateDisplay": "d. 18 Jul 1969 (Gazette 29 Aug 1969)",
         "earliestAttested": "1969-07-18",
         "latestAttested": "1969-08-29",
@@ -599,7 +761,9 @@
       "evidenceConfidence": "verified",
       "sourceCitation": "The London Gazette, Issue 44280, p. 3677 (31 March 1967): Deceased Estates notice for Arthur Bratt Chell.",
       "sourceUrl": "https://www.thegazette.co.uk/London/issue/44280/page/3677",
-      "sourceIds": ["london_gazette_1967_chell_980"],
+      "sourceIds": [
+        "london_gazette_1967_chell_980"
+      ],
       "modernAddress": {
         "modernHouseNo": "980",
         "bayIndexFromRiver": 22,
@@ -609,7 +773,9 @@
       },
       "resident": {
         "name": "Arthur Bratt Chell",
-        "surnameVariants": ["Chell"],
+        "surnameVariants": [
+          "Chell"
+        ],
         "attestedDateDisplay": "d. 21 Feb 1967 (Gazette 31 Mar 1967)",
         "earliestAttested": "1967-02-21",
         "latestAttested": "1967-03-31",
@@ -628,7 +794,10 @@
       "evidenceConfidence": "unconfirmed",
       "sourceCitation": "The National Archives, 1910 Valuation Survey Field Books IR 58/79861–79936 (Hanley North) paired with Record Plan IR 132/6/128.",
       "sourceUrl": "https://discovery.nationalarchives.gov.uk/details/r/C1657094",
-      "sourceIds": ["tna_ir58_valuation", "tna_ir132_plan"],
+      "sourceIds": [
+        "tna_ir58_valuation",
+        "tna_ir132_plan"
+      ],
       "relatedArchiveId": "ir58",
       "notes": "Pending offline transcription slot for Hanley North IR 58 field books covering Trent Terrace, Abbey Road. Convert to verified numbering_bridge records upon receipt."
     },
@@ -641,7 +810,10 @@
       "evidenceConfidence": "unconfirmed",
       "sourceCitation": "The National Archives, 1910 Valuation Survey Field Books IR 58/79937–80011 (Hanley South) paired with Record Plan IR 132/6/128.",
       "sourceUrl": "https://discovery.nationalarchives.gov.uk/details/r/C1657094",
-      "sourceIds": ["tna_ir58_valuation", "tna_ir132_plan"],
+      "sourceIds": [
+        "tna_ir58_valuation",
+        "tna_ir132_plan"
+      ],
       "relatedArchiveId": "ir58",
       "notes": "Pending offline transcription slot for Hanley South IR 58 field books if Trent Terrace falls in the southern division."
     },
@@ -654,7 +826,10 @@
       "evidenceConfidence": "unconfirmed",
       "sourceCitation": "Stoke-on-Trent City Archives SD 1085 and SD 1222 (early-1950s renumbering schedule and 1950/1955 electoral registers).",
       "sourceUrl": "https://www.staffordshirehistory.org.uk/collections/getrecord/GB169_AL02",
-      "sourceIds": ["stoke_archives_renumbering", "staffs_history_centre"],
+      "sourceIds": [
+        "stoke_archives_renumbering",
+        "staffs_history_centre"
+      ],
       "relatedArchiveId": "archives",
       "notes": "Pending offline transcription slot for the early-1950s Trent Terrace -> 938–1018 Leek Road renumbering schedule."
     },
@@ -667,7 +842,9 @@
       "evidenceConfidence": "unconfirmed",
       "sourceCitation": "HM Land Registry Title Register & Title Plan for 962 Leek Road, ST1 6AT.",
       "sourceUrl": "https://www.gov.uk/search-property-information-land-registry",
-      "sourceIds": ["hmlr_search_service"],
+      "sourceIds": [
+        "hmlr_search_service"
+      ],
       "relatedArchiveId": "hmlr",
       "notes": "Pending £7 digital download of 962 Leek Road Title Register & Plan to check root 1900–1910 conveyance for cited Trent Terrace number."
     },
@@ -680,7 +857,9 @@
       "evidenceConfidence": "verified",
       "sourceCitation": "Staffordshire and Stoke-on-Trent Archive Service: Stoke-on-Trent City Archives, SD4842/42/72 (1892), verified via TNA Discovery API.",
       "sourceUrl": "https://discovery.nationalarchives.gov.uk/details/r/41e4a5fc-13fa-4415-80da-d8bd295d41cd",
-      "sourceIds": ["tna_sd4842_42_72"],
+      "sourceIds": [
+        "tna_sd4842_42_72"
+      ],
       "transcriptionText": "Copy opinion: various matters in a lease between J and J. Alcock, Hanley, and Bucknall Colliery (1892).",
       "notes": "Catalogue entry harvested via research:uk-gov and verified against TNA Discovery Details API; full document held offline at Stoke-on-Trent City Archives."
     },
@@ -693,7 +872,9 @@
       "evidenceConfidence": "verified",
       "sourceCitation": "Staffordshire Record Office, D4452/2/3/1/3 (1924–1938), verified via TNA Discovery API.",
       "sourceUrl": "https://discovery.nationalarchives.gov.uk/details/r/49157e4e-0d7a-4229-bc71-949119aec5fb",
-      "sourceIds": ["tna_d4452_1_3"],
+      "sourceIds": [
+        "tna_d4452_1_3"
+      ],
       "transcriptionText": "Schedules of deeds and documents relating to land at Bucknall, Stoke upon Trent covering the period 1917–1938 (Trustees of Homer / Cadman / Cowlishaw and others / The Bucknall Saw Mills Limited).",
       "notes": "Catalogue entry harvested via research:uk-gov and verified against TNA Discovery Details API; offline schedule held at Staffordshire History Centre."
     },
@@ -706,7 +887,9 @@
       "evidenceConfidence": "verified",
       "sourceCitation": "Staffordshire Record Office, D4452/2/3/1/13 (1 October 1965), verified via TNA Discovery API.",
       "sourceUrl": "https://discovery.nationalarchives.gov.uk/details/r/2ccf37c7-118e-4a7e-b0b1-fe8f72d36bff",
-      "sourceIds": ["tna_d4452_1_13"],
+      "sourceIds": [
+        "tna_d4452_1_13"
+      ],
       "transcriptionText": "Duplicate conveyance of land at Leek Road, Bucknall, p Stoke upon Trent — Consideration £2,400, The Bucknall Saw Mills Company Limited to Bernard David Bridgwood of 52 Ash Bank, Bucknall, motor car brake lining dealer (1 Oct 1965).",
       "notes": "Catalogue entry harvested via research:uk-gov and verified against TNA Discovery Details API."
     },
@@ -719,7 +902,9 @@
       "evidenceConfidence": "verified",
       "sourceCitation": "Staffordshire Record Office, D4452/2/3/1/16 (10 June 1967), verified via TNA Discovery API.",
       "sourceUrl": "https://discovery.nationalarchives.gov.uk/details/r/6ca85da3-38ac-4f11-b924-5b041f565f1c",
-      "sourceIds": ["tna_d4452_1_16"],
+      "sourceIds": [
+        "tna_d4452_1_16"
+      ],
       "transcriptionText": "Copy conveyance of land fronting Leek Road, Bucknall, p Stoke upon Trent — Consideration £1,375, The Bucknall Saw Mills Company Limited to Bertram Kelsall of Howard Crescent, Hanley, furniture remover, plan incorporated (10 Jun 1967).",
       "notes": "Catalogue entry harvested via research:uk-gov and verified against TNA Discovery Details API."
     },
@@ -732,7 +917,9 @@
       "evidenceConfidence": "verified",
       "sourceCitation": "Staffordshire Record Office, D4452/2/3/1/15 (29 December 1967), verified via TNA Discovery API.",
       "sourceUrl": "https://discovery.nationalarchives.gov.uk/details/r/4d86ffa9-b175-4839-a23d-c591766a8554",
-      "sourceIds": ["tna_d4452_1_15"],
+      "sourceIds": [
+        "tna_d4452_1_15"
+      ],
       "transcriptionText": "Conveyance of freehold land having a frontage to Leek Road (formerly Abbey Road), Bucknall, p Stoke upon Trent — Consideration £2,588, The Bucknall Saw Mills Company Limited to Geoffrey Allan Hardy of Brook Cottage, Endon, motor engineer, plan incorporated (29 Dec 1967).",
       "notes": "Provides explicit primary legal proof of the wording \"Leek Road (formerly Abbey Road)\". Catalogue entry harvested via research:uk-gov and verified against TNA Discovery Details API."
     },
@@ -745,7 +932,9 @@
       "evidenceConfidence": "verified",
       "sourceCitation": "The National Archives, Kew, BT 51/7/12184 (C10158607, 2 September 1884): Registered Design No. 12184.",
       "sourceUrl": "https://discovery.nationalarchives.gov.uk/details/r/C10158607",
-      "sourceIds": ["tna_bt51_12184"],
+      "sourceIds": [
+        "tna_bt51_12184"
+      ],
       "transcriptionText": "Registered Design No. 12184 (Class 1 metal goods: toasting forks) registered on 2 September 1884 by Elijah Brookes, Machinist, of 29 Abbey Road, Hanley.",
       "notes": "Earliest verified TNA primary tradesman/resident record on the Abbey Road corridor (predating Trent Terrace construction)."
     },
@@ -758,7 +947,9 @@
       "evidenceConfidence": "verified",
       "sourceCitation": "Staffordshire Record Office, D4452/2/3/1/9 (28 July 1938), verified via TNA Discovery.",
       "sourceUrl": "https://discovery.nationalarchives.gov.uk/details/r/19a61226-8a23-44ce-a625-71ba79115355",
-      "sourceIds": ["tna_d4452_1_9"],
+      "sourceIds": [
+        "tna_d4452_1_9"
+      ],
       "transcriptionText": "Deed of dedication of land at Abbey Road, Hanley — Consideration £21, plan incorporated, between The Bucknall Saw Mills Company Limited and the Lord Mayor, Aldermen and Citizens of Stoke-on-Trent (28 Jul 1938).",
       "notes": "Executed during Alderman G. J. Timmis's (61 Trent Terrace) 1937–38 term as Lord Mayor of Stoke-on-Trent."
     },
@@ -771,7 +962,9 @@
       "evidenceConfidence": "verified",
       "sourceCitation": "Staffordshire Record Office, D4452/2/3/1/14 (17 January 1967), verified via TNA Discovery.",
       "sourceUrl": "https://discovery.nationalarchives.gov.uk/details/r/52528d77-c4dc-4b08-a704-1f093fdaa6e0",
-      "sourceIds": ["tna_d4452_1_14"],
+      "sourceIds": [
+        "tna_d4452_1_14"
+      ],
       "transcriptionText": "Duplicate conveyance of land in Leek Road, Bucknall — Consideration £6,969, plan incorporated, from The Bucknall Saw Mills Company Limited to Clover Dairies (Staffs) Limited (17 Jan 1967).",
       "notes": "Documents major post-war commercial land transfer along Leek Road, Bucknall."
     },
@@ -784,7 +977,9 @@
       "evidenceConfidence": "verified",
       "sourceCitation": "Staffordshire Record Office, D4452/2/3/1/17 (29 August 1969), verified via TNA Discovery.",
       "sourceUrl": "https://discovery.nationalarchives.gov.uk/details/r/4d1139d6-5b52-415b-8c59-c0c37a016872",
-      "sourceIds": ["tna_d4452_1_17"],
+      "sourceIds": [
+        "tna_d4452_1_17"
+      ],
       "transcriptionText": "Conveyance of land at Leek Road, Bucknall — Consideration £1,440, photocopy plan incorporated, from The Bucknall Saw Mills Limited to Neal Charles Tunstall of 19 Brookhouse Lane, Bucknall, joiner (29 Aug 1969).",
       "notes": "Documents late-1960s parcel disposal by The Bucknall Saw Mills Limited along Leek Road, Bucknall."
     },
@@ -797,7 +992,10 @@
       "evidenceConfidence": "verified",
       "sourceCitation": "The London Gazette, Issue 48276 p. 11453 (12 August 1980) and Supplement 48542 p. 3117 (3 March 1981).",
       "sourceUrl": "https://www.thegazette.co.uk/London/issue/48542/supplement/3117",
-      "sourceIds": ["london_gazette_1980_liquidator", "london_gazette_1981_sawmills_final"],
+      "sourceIds": [
+        "london_gazette_1980_liquidator",
+        "london_gazette_1981_sawmills_final"
+      ],
       "transcriptionText": "Appointment of liquidator (30 Jul 1980, gazetted 12 Aug 1980 p. 11453) and Notice of Final General Meeting under sections 290 and 341(1)(b) of the Companies Act 1948 (3 Mar 1981, Supplement 48542 p. 3117) for The Bucknall Saw Mills Co. Limited.",
       "notes": "Closes the corporate history of The Bucknall Saw Mills Company Limited (companion to Issue 48276 p. 11450)."
     },
@@ -810,7 +1008,11 @@
       "evidenceConfidence": "verified",
       "sourceCitation": "Historic England National Heritage List for England, Scheduled Monument 1021284 (Hulton Abbey: a Cistercian monastery adjacent to Leek Road, Abbey Hulton).",
       "sourceUrl": "https://historicengland.org.uk/listing/the-list/list-entry/1021284",
-      "sourceIds": ["historic_england_hulton_abbey", "vch_staffs_vol3_hulton_abbey", "vch_staffs_vol8_hulton"],
+      "sourceIds": [
+        "historic_england_hulton_abbey",
+        "vch_staffs_vol3_hulton_abbey",
+        "vch_staffs_vol8_hulton"
+      ],
       "transcriptionText": "Hulton Abbey: a Cistercian monastery adjacent to Leek Road, Abbey Hulton (founded 1223 by Henry de Audley; Scheduled Monument 1021284; Heritage at Risk 48270; September 2025 drone survey 2K/24866).",
       "notes": "Official statutory monument record anchoring the medieval Leek Road / Abbey Road corridor."
     },
@@ -823,7 +1025,9 @@
       "evidenceConfidence": "verified",
       "sourceCitation": "The National Archives, Kew, C 1/1402/86-89 (1556–1558): Early Chancery proceedings, Bucknall v Bucknall.",
       "sourceUrl": "https://discovery.nationalarchives.gov.uk/details/r/C7503494",
-      "sourceIds": ["tna_c1_1402_86_89"],
+      "sourceIds": [
+        "tna_c1_1402_86_89"
+      ],
       "transcriptionText": "Early Chancery suit Bucknall v Bucknall (1556–1558) concerning the erection of a water-mill in Bucknall alleged to have drowned a coalmine.",
       "notes": "Earliest verified primary record of water-milling in Bucknall; distinct from later 19th-century flint-mill footprint."
     },
@@ -836,7 +1040,9 @@
       "evidenceConfidence": "verified",
       "sourceCitation": "Staffordshire Record Office, D1798/H.M.ASTON/18/14 (1608), verified via TNA Discovery.",
       "sourceUrl": "https://discovery.nationalarchives.gov.uk/details/r/7076edf2-9326-4a30-b8b6-eb290f81426f",
-      "sourceIds": ["sro_d1798_aston_18_14"],
+      "sourceIds": [
+        "sro_d1798_aston_18_14"
+      ],
       "transcriptionText": "Licence to alienate a messuage, water mill, and lands across Wolseley, Abbey Hulton, Sneyd Green, Bucknall, and Milton (1608).",
       "notes": "Confirms early-17th-century water-mill holding across the Abbey Hulton and Bucknall corridor."
     },
@@ -849,7 +1055,9 @@
       "evidenceConfidence": "verified",
       "sourceCitation": "Staffordshire Record Office, D3272/1/9/12/1-40 (1846), verified via TNA Discovery.",
       "sourceUrl": "https://discovery.nationalarchives.gov.uk/details/r/e5648852-6867-46a5-adc7-048bfd215a14",
-      "sourceIds": ["sro_d3272_1_9_12"],
+      "sourceIds": [
+        "sro_d3272_1_9_12"
+      ],
       "transcriptionText": "Ridgway and Kinnersley deed bundle (1846) citing the watermill in Bucknall used for grinding flint, together with its dam and Wheatley close.",
       "notes": "Primary legal deed establishing industrial flint grinding at Bucknall watermill by 1846."
     },
@@ -862,7 +1070,9 @@
       "evidenceConfidence": "verified",
       "sourceCitation": "Staffordshire Record Office, D3272/1/15/2/3-5 (1854–1862), verified via TNA Discovery.",
       "sourceUrl": "https://discovery.nationalarchives.gov.uk/details/r/a84081d8-36ce-4236-aea9-fd3e122da341",
-      "sourceIds": ["sro_d3272_1_15_2_3_5"],
+      "sourceIds": [
+        "sro_d3272_1_15_2_3_5"
+      ],
       "transcriptionText": "Bucknall Mill flint-mill leases and assignments (1854–1862) among Ridgway, Taylor and Pearl, Rigby and Co, and Meakin, detailing Pool Bank, Mill Pool, and labourer cottages.",
       "notes": "Documents mid-Victorian ceramic-trade tenancy of Bucknall Flint Mill by major Potteries manufacturers."
     },
@@ -875,7 +1085,9 @@
       "evidenceConfidence": "verified",
       "sourceCitation": "Stoke-on-Trent City Archives, SD 1395 (19th–20th century): Geoffrey Edwards and Son, flint grinders, Bucknall.",
       "sourceUrl": "https://discovery.nationalarchives.gov.uk/details/r/N13919067",
-      "sourceIds": ["sca_sd1395_edwards"],
+      "sourceIds": [
+        "sca_sd1395_edwards"
+      ],
       "transcriptionText": "Business records of Geoffrey Edwards and Son, flint grinders, Bucknall (19th–20th century).",
       "notes": "Primary business archive of the Edwards flint-grinding firm associated with Bucknall Flint Mill."
     },
@@ -888,7 +1100,9 @@
       "evidenceConfidence": "verified",
       "sourceCitation": "Staffordshire Record Office, D3272/1/21/2/1-15 (1715–1891): Blakelow Farm title deeds, Bucknall.",
       "sourceUrl": "https://discovery.nationalarchives.gov.uk/details/r/e5642840-65e6-4ab2-88ea-64159bed2118",
-      "sourceIds": ["sro_d3272_1_21_2"],
+      "sourceIds": [
+        "sro_d3272_1_21_2"
+      ],
       "transcriptionText": "Title deeds for Blakelow Farm, Bucknall (1715–1891), the estate charged with William Shallcross's 1719 endowment for Bucknall School.",
       "notes": "Primary deed bundle grounding the 1719 Bucknall School endowment charge."
     },
@@ -901,7 +1115,9 @@
       "evidenceConfidence": "verified",
       "sourceCitation": "Staffordshire Record Office, Q/RPL/5/22 (1781–1831): Quarter Sessions Land Tax assessments for Bucknall.",
       "sourceUrl": "https://discovery.nationalarchives.gov.uk/details/r/180743b6-e1c0-4df5-9a41-538e57972c01",
-      "sourceIds": ["sro_qrpl_5_22"],
+      "sourceIds": [
+        "sro_qrpl_5_22"
+      ],
       "transcriptionText": "Staffordshire Quarter Sessions Land Tax assessments for Bucknall (1781–1831), recording proprietors and occupiers across fifty years.",
       "notes": "Complements TNA IR 23/79/16 (1798 Land Tax Redemption Office return)."
     },
@@ -914,7 +1130,9 @@
       "evidenceConfidence": "verified",
       "sourceCitation": "The National Archives, Kew, ED 21/15920 (1877–1914): Bucknall Council School.",
       "sourceUrl": "https://discovery.nationalarchives.gov.uk/details/r/C5088420",
-      "sourceIds": ["tna_ed21_15920"],
+      "sourceIds": [
+        "tna_ed21_15920"
+      ],
       "transcriptionText": "Board of Education public elementary school file for Bucknall Council School, Staffordshire (1877–1914).",
       "notes": "Primary Board of Education inspection and premises file for Bucknall."
     },
@@ -927,7 +1145,9 @@
       "evidenceConfidence": "verified",
       "sourceCitation": "The National Archives, Kew, ED 21/39686 (1922–1935): Bucknall Council School.",
       "sourceUrl": "https://discovery.nationalarchives.gov.uk/details/r/C5259004",
-      "sourceIds": ["tna_ed21_39686"],
+      "sourceIds": [
+        "tna_ed21_39686"
+      ],
       "transcriptionText": "Board of Education public elementary school file for Bucknall Council School (1922–1935).",
       "notes": "Interwar Board of Education record for Bucknall Council School."
     },
@@ -940,7 +1160,9 @@
       "evidenceConfidence": "verified",
       "sourceCitation": "The National Archives, Kew, ED 21/61010 (1938–1939): Bucknall proposed Senior Council School.",
       "sourceUrl": "https://discovery.nationalarchives.gov.uk/details/r/C5311024",
-      "sourceIds": ["tna_ed21_61010"],
+      "sourceIds": [
+        "tna_ed21_61010"
+      ],
       "transcriptionText": "Board of Education file concerning the proposed Senior Council School at Bucknall, Stoke-on-Trent (1938–1939).",
       "notes": "Late-1930s school expansion planning file for Bucknall."
     },
@@ -953,7 +1175,9 @@
       "evidenceConfidence": "verified",
       "sourceCitation": "Newcastle-under-Lyme Roads Act 1840 (3 & 4 Vict. c. 116), enacted local statute via legislation.gov.uk.",
       "sourceUrl": "https://www.legislation.gov.uk/ukla/Vict/3-4/116/contents/enacted",
-      "sourceIds": ["ukla_1840_turnpike"],
+      "sourceIds": [
+        "ukla_1840_turnpike"
+      ],
       "transcriptionText": "Newcastle-under-Lyme Roads Act 1840 (3 & 4 Vict. c. 116) authorising the improved Hanley–Bucknall–Leek turnpike road corridor.",
       "notes": "Primary enacted UK local statute establishing the highway frontage later occupied by Trent Terrace."
     },
@@ -966,7 +1190,9 @@
       "evidenceConfidence": "verified",
       "sourceCitation": "Longton, Adderley Green and Bucknall Railway (Transfer) Act 1894 (57 & 58 Vict. c. xciii), legislation.gov.uk.",
       "sourceUrl": "https://www.legislation.gov.uk/ukla/Vict/57-58/93/contents/enacted",
-      "sourceIds": ["ukla_1894_railway_transfer"],
+      "sourceIds": [
+        "ukla_1894_railway_transfer"
+      ],
       "transcriptionText": "Longton, Adderley Green and Bucknall Railway (Transfer) Act 1894 (57 & 58 Vict. c. xciii) transferring the Bucknall branch undertaking to the North Staffordshire Railway.",
       "notes": "Enacted local statute governing the Bucknall railway corridor."
     },
@@ -979,7 +1205,9 @@
       "evidenceConfidence": "verified",
       "sourceCitation": "The National Archives, Kew, BT 41/786/4249 (C3435802): Board of Trade railway company registration file.",
       "sourceUrl": "https://discovery.nationalarchives.gov.uk/details/r/C3435802",
-      "sourceIds": ["tna_bt41_786_4249"],
+      "sourceIds": [
+        "tna_bt41_786_4249"
+      ],
       "transcriptionText": "Board of Trade company registration file BT 41/786/4249 relating to North Staffordshire / Bucknall corridor railway promotion.",
       "notes": "Verified primary TNA railway company file."
     },
@@ -992,7 +1220,9 @@
       "evidenceConfidence": "verified",
       "sourceCitation": "Parliamentary Archives YHL/PO/PB/3/plan1866/L8 (1866), verified via TNA Discovery.",
       "sourceUrl": "https://discovery.nationalarchives.gov.uk/details/r/47a24d20-fa51-4478-8478-78673a339151",
-      "sourceIds": ["yhl_po_pb_1866_l8"],
+      "sourceIds": [
+        "yhl_po_pb_1866_l8"
+      ],
       "transcriptionText": "Deposited Parliamentary railway plan (1866) for the Longton, Adderley Green and Bucknall Railway.",
       "notes": "Primary Parliamentary Archives deposited plan for the Bucknall railway junction."
     },
@@ -1005,7 +1235,9 @@
       "evidenceConfidence": "verified",
       "sourceCitation": "The National Archives, Kew, BT 285/274 (C434216): Board of Trade railway file.",
       "sourceUrl": "https://discovery.nationalarchives.gov.uk/details/r/C434216",
-      "sourceIds": ["tna_bt285_274"],
+      "sourceIds": [
+        "tna_bt285_274"
+      ],
       "transcriptionText": "Board of Trade file BT 285/274 concerning the Longton, Adderley Green and Bucknall Railway.",
       "notes": "Verified primary TNA railway record."
     },
@@ -1018,7 +1250,9 @@
       "evidenceConfidence": "verified",
       "sourceCitation": "The National Archives, Kew, MT 6/76/5 (C1030214): Board of Trade / Ministry of Transport Railway Department file.",
       "sourceUrl": "https://discovery.nationalarchives.gov.uk/details/r/C1030214",
-      "sourceIds": ["tna_mt6_76_5"],
+      "sourceIds": [
+        "tna_mt6_76_5"
+      ],
       "transcriptionText": "Railway Department correspondence and inspection file MT 6/76/5 for the Bucknall / North Staffordshire railway corridor.",
       "notes": "Verified primary TNA Railway Department file."
     },
@@ -1031,7 +1265,9 @@
       "evidenceConfidence": "verified",
       "sourceCitation": "The National Archives, Kew, MT 6/457/16 (C1035687): Ministry of Transport Railway Department file.",
       "sourceUrl": "https://discovery.nationalarchives.gov.uk/details/r/C1035687",
-      "sourceIds": ["tna_mt6_457_16"],
+      "sourceIds": [
+        "tna_mt6_457_16"
+      ],
       "transcriptionText": "Railway Department file MT 6/457/16 documenting Bucknall / Biddulph Valley railway works and operations.",
       "notes": "Verified primary TNA Railway Department file."
     },
@@ -1044,7 +1280,9 @@
       "evidenceConfidence": "verified",
       "sourceCitation": "Parliamentary Archives YHL/PO/PB/1/1894/57and58V1n145 (1894), verified via TNA Discovery.",
       "sourceUrl": "https://discovery.nationalarchives.gov.uk/details/r/ec724ac0-7b39-4910-a8e3-562ecdc79dc7",
-      "sourceIds": ["yhl_po_pb_1894_n145"],
+      "sourceIds": [
+        "yhl_po_pb_1894_n145"
+      ],
       "transcriptionText": "Original Parliamentary Act record (57 & 58 Vict. c. xciii, 1894) for the Longton, Adderley Green and Bucknall Railway (Transfer) Act.",
       "notes": "Companion Parliamentary Archives record to legislation.gov.uk enacted statute."
     },
@@ -1057,7 +1295,9 @@
       "evidenceConfidence": "verified",
       "sourceCitation": "The National Archives, Kew, MT 6/975/1 (C1041436): Ministry of Transport Railway Department file.",
       "sourceUrl": "https://discovery.nationalarchives.gov.uk/details/r/C1041436",
-      "sourceIds": ["tna_mt6_975_1"],
+      "sourceIds": [
+        "tna_mt6_975_1"
+      ],
       "transcriptionText": "Railway Department file MT 6/975/1 covering North Staffordshire Railway corridor works at Bucknall.",
       "notes": "Verified primary TNA Railway Department file."
     },
@@ -1070,7 +1310,9 @@
       "evidenceConfidence": "verified",
       "sourceCitation": "The National Archives, Kew, MT 6/2565/10 (C1052589): Ministry of Transport Railway Department file.",
       "sourceUrl": "https://discovery.nationalarchives.gov.uk/details/r/C1052589",
-      "sourceIds": ["tna_mt6_2565_10"],
+      "sourceIds": [
+        "tna_mt6_2565_10"
+      ],
       "transcriptionText": "Railway Department file MT 6/2565/10 for North Staffordshire Railway Bucknall corridor operations.",
       "notes": "Verified primary TNA Railway Department file."
     },
@@ -1083,7 +1325,9 @@
       "evidenceConfidence": "verified",
       "sourceCitation": "The National Archives, Kew, RAIL 532/47 (C1843444): North Staffordshire Railway Company records.",
       "sourceUrl": "https://discovery.nationalarchives.gov.uk/details/r/C1843444",
-      "sourceIds": ["tna_rail532_47"],
+      "sourceIds": [
+        "tna_rail532_47"
+      ],
       "transcriptionText": "North Staffordshire Railway Company records RAIL 532/47 covering the Bucknall and Biddulph Valley railway corridor.",
       "notes": "Verified primary TNA North Staffordshire Railway holding."
     },
@@ -1096,7 +1340,9 @@
       "evidenceConfidence": "unconfirmed",
       "sourceCitation": "The National Archives, Kew, RAIL 1057/3039 (C2957976, 1954): The Turnhurst Line – Biddulph Valley Line, historical paper by Dr J R Hollick.",
       "sourceUrl": "https://discovery.nationalarchives.gov.uk/details/r/C2957976",
-      "sourceIds": ["tna_rail1057_3039"],
+      "sourceIds": [
+        "tna_rail1057_3039"
+      ],
       "transcriptionText": "1954 historical paper by Dr J R Hollick on the Turnhurst Line and Biddulph Valley Line, preserved in British Transport Historical Records (RAIL 1057/3039).",
       "notes": "Secondary historical paper (1954) held at The National Archives; reclassified from primary to secondary."
     },
@@ -1109,7 +1355,9 @@
       "evidenceConfidence": "verified",
       "sourceCitation": "Staffordshire Record Office, D3191/1/2: Early 19th-century Caldon Canal plan, verified via TNA Discovery.",
       "sourceUrl": "https://discovery.nationalarchives.gov.uk/details/r/f7f3eae5-80f8-4e30-a1ce-ad1bbddf6f1a",
-      "sourceIds": ["sro_d3191_1_2"],
+      "sourceIds": [
+        "sro_d3191_1_2"
+      ],
       "transcriptionText": "Early 19th-century plan of the Caldon Canal held at Staffordshire Record Office (D3191/1/2).",
       "notes": "Primary cartographic record of the Caldon Canal reach immediately west of the Leek Road corridor."
     },
@@ -1122,7 +1370,9 @@
       "evidenceConfidence": "verified",
       "sourceCitation": "The National Archives, Kew, COU 1/231 (1963–1964): Caldon Canal closure and preservation file.",
       "sourceUrl": "https://discovery.nationalarchives.gov.uk/details/r/C2088434",
-      "sourceIds": ["tna_cou1_231"],
+      "sourceIds": [
+        "tna_cou1_231"
+      ],
       "transcriptionText": "National Parks Commission / Countryside Commission file COU 1/231 (1963–1964) concerning the proposed closure and preservation of the Caldon Canal.",
       "notes": "Primary TNA record documenting the 1963–1964 Caldon Canal closure debate."
     },
@@ -1135,7 +1385,9 @@
       "evidenceConfidence": "verified",
       "sourceCitation": "The London Archives, ACC/2983/219 (1934–1964): Sutton Dwellings Trust Abbey Hulton Estate indexed tenants register, verified via TNA Discovery.",
       "sourceUrl": "https://discovery.nationalarchives.gov.uk/details/r/93f7bbe2-3981-45df-8571-9940a2c3667a",
-      "sourceIds": ["tla_acc2983_219"],
+      "sourceIds": [
+        "tla_acc2983_219"
+      ],
       "transcriptionText": "Sutton Dwellings Trust indexed tenants register ACC/2983/219 (1934–1964) for the Abbey Hulton housing estate along the Leek Road corridor.",
       "notes": "Primary charitable housing trust tenants register at The London Archives."
     },
@@ -1148,7 +1400,9 @@
       "evidenceConfidence": "verified",
       "sourceCitation": "The London Archives, ACC/2983/255/1-46 (1938–1981): Sutton Dwellings Trust provincial estate photograph series (Abbey Hulton Estate).",
       "sourceUrl": "https://discovery.nationalarchives.gov.uk/details/r/26fb6f04-f982-4c19-874e-945c09fdade4",
-      "sourceIds": ["tla_acc2983_255"],
+      "sourceIds": [
+        "tla_acc2983_255"
+      ],
       "transcriptionText": "Series of 46 provincial estate photographs (1938–1981) documenting the Sutton Dwellings Trust estate at Abbey Hulton, Stoke-on-Trent.",
       "notes": "Primary interwar-to-late-20th-century estate photograph series at The London Archives."
     },
@@ -1161,7 +1415,9 @@
       "evidenceConfidence": "unconfirmed",
       "sourceCitation": "The National Archives 1911 Census (RG 14), 1921 Census (RG 15), and 1939 Register (RG 101) for Trent Terrace, Bucknall / Hanley.",
       "sourceUrl": "https://discovery.nationalarchives.gov.uk/details/r/C13339",
-      "sourceIds": ["tna_1911_census_rg14"],
+      "sourceIds": [
+        "tna_1911_census_rg14"
+      ],
       "relatedArchiveId": "census",
       "notes": "Pending enumerator-order walk of 1911, 1921, and 1939 returns for all 41 bays."
     },
@@ -1174,7 +1430,9 @@
       "evidenceConfidence": "unconfirmed",
       "sourceCitation": "Unconfirmed lead from Ceramic Society membership context; not verified as H. F. Cooper of 38 Trent Terrace.",
       "sourceUrl": "https://archive.org/details/transactionsofce24stok/page/n17/mode/1up?q=%22Trent+Terrace%22",
-      "sourceIds": ["ia_ceramic_soc_v24"],
+      "sourceIds": [
+        "ia_ceramic_soc_v24"
+      ],
       "historicAddress": {
         "pre1950sNumber": "No. 38",
         "numericOrder": 38,
@@ -1192,7 +1450,9 @@
       "evidenceConfidence": "unconfirmed",
       "sourceCitation": "Unproven civil registration death candidates for Louisa Emma Leese (No. 24) and George James Timmis (No. 61); requires certificate or probate confirmation.",
       "sourceUrl": "https://www.staffordshirebmd.org.uk/",
-      "sourceIds": ["staffs_bmd"],
+      "sourceIds": [
+        "staffs_bmd"
+      ],
       "notes": "Retained strictly as unconfirmed leads; excluded from verified date spans until GRO certificate or probate verification."
     },
     {
@@ -1204,7 +1464,9 @@
       "evidenceConfidence": "verified",
       "sourceCitation": "Parliamentary Archives Public Act 11 Geo. III c. 87 (1771), YHL/PO/PU/1/1771/11G3n135 via TNA Discovery.",
       "sourceUrl": "https://discovery.nationalarchives.gov.uk/details/r/3764bf00-d50e-4ccf-9dc6-3c1fd9d92fb4",
-      "sourceIds": ["yhl_po_pu_1771_11g3n135"],
+      "sourceIds": [
+        "yhl_po_pu_1771_11g3n135"
+      ],
       "transcriptionText": "Public Act 11 Geo. III c. 87 (1771) establishing the Shelton, Bucknall and Leek turnpike road corridor.",
       "notes": "Establishes the 1771 statutory origin of the Leek Road turnpike frontage."
     },
@@ -1217,7 +1479,9 @@
       "evidenceConfidence": "verified",
       "sourceCitation": "Parliamentary Archives Public Act 32 Geo. III c. 160 (1792), YHL/PO/PU/1/1792/32G3n229 via TNA Discovery.",
       "sourceUrl": "https://discovery.nationalarchives.gov.uk/details/r/e7bea518-748c-4aa6-b75f-fe4d2d32997f",
-      "sourceIds": ["yhl_po_pu_1792_32g3n229"],
+      "sourceIds": [
+        "yhl_po_pu_1792_32g3n229"
+      ],
       "transcriptionText": "Public Act 32 Geo. III c. 160 (1792) renewing and continuing the 1771 Shelton, Bucknall and Leek turnpike trust.",
       "notes": "Primary Georgian statutory renewal of the Bucknall turnpike road."
     },
@@ -1230,7 +1494,9 @@
       "evidenceConfidence": "verified",
       "sourceCitation": "Staffordshire Record Office D3272/1/21/1/126 (1797), verified via TNA Discovery.",
       "sourceUrl": "https://discovery.nationalarchives.gov.uk/details/r/19c26bb3-46d4-4a7d-8fc0-05f9f32f18d5",
-      "sourceIds": ["sro_d3272_1_21_1_126"],
+      "sourceIds": [
+        "sro_d3272_1_21_1_126"
+      ],
       "transcriptionText": "1797 deed describing land in Stoke-on-Trent forming part of the Bucknall Estate and Abbey Mill Estate, including a meadow called \"Trent Hay\".",
       "notes": "Documents pre-industrial meadowland and Abbey Mill Estate tenure along the River Trent corridor."
     },
@@ -1243,7 +1509,9 @@
       "evidenceConfidence": "verified",
       "sourceCitation": "Staffordshire Record Office D3272/1/21/1/68-78 (1800–1819), verified via TNA Discovery.",
       "sourceUrl": "https://discovery.nationalarchives.gov.uk/details/r/8cfb6f66-2ce3-47ff-8b0c-7b40e6eebdf5",
-      "sourceIds": ["sro_d3272_1_21_1_68_78"],
+      "sourceIds": [
+        "sro_d3272_1_21_1_68_78"
+      ],
       "transcriptionText": "Deeds (1800–1819) relating to buildings and potworks in Hanley adjoining the Bucknall turnpike road.",
       "notes": "Confirms early-19th-century ceramic and building plots bordering the turnpike corridor."
     },
@@ -1256,7 +1524,11 @@
       "evidenceConfidence": "verified",
       "sourceCitation": "The London Gazette Issue 22684 p. 5751 (1862) and Issue 22855 p. 2638 (1864), citing the 1813 Hanley & Bucknall Turnpike Act (53 Geo. III c. 135), paired with Staffs RO Q/RUt/3/31/1-51.",
       "sourceUrl": "https://www.thegazette.co.uk/London/issue/22684/page/5751",
-      "sourceIds": ["london_gazette_1862_turnpike", "london_gazette_1864_turnpike", "sro_qrut_3_31_1_51"],
+      "sourceIds": [
+        "london_gazette_1862_turnpike",
+        "london_gazette_1864_turnpike",
+        "sro_qrut_3_31_1_51"
+      ],
       "transcriptionText": "Statutory notices and Quarter Sessions annual accounts (51 volumes, 1822–1875) governing the Hanley and Bucknall Turnpike Trust established under 53 Geo. III c. 135 (1813).",
       "notes": "Bridges the 1771/1792 acts to the 1840 Newcastle-under-Lyme Roads Act and 1875 turnpike expiry."
     },
@@ -1269,7 +1541,10 @@
       "evidenceConfidence": "verified",
       "sourceCitation": "William White, History, Gazetteer and Directory of Staffordshire (1834, p. 564; 1851, p. 551), Internet Archive.",
       "sourceUrl": "https://archive.org/details/bub_gb_mw9Mgl6AHr8C/page/n564/mode/1up",
-      "sourceIds": ["ia_whites_1834_staffs", "ia_whites_1851_staffs"],
+      "sourceIds": [
+        "ia_whites_1834_staffs",
+        "ia_whites_1851_staffs"
+      ],
       "transcriptionText": "White (1834, p. 564) records George Henry Fourdrinier & Co., pottery tissue paper manufacturers at Ivy House Mill; White (1851, p. 551) documents the pre-railway village baseline of Bucknall-and-Bagnall.",
       "notes": "Verified primary trade and parish directory baseline before the 1859 Biddulph Valley railway."
     },
@@ -1282,7 +1557,9 @@
       "evidenceConfidence": "verified",
       "sourceCitation": "The National Archives, Kew, HO 45/3493 (C5096599, 25 August 1851): Ubberley Colliery explosion.",
       "sourceUrl": "https://discovery.nationalarchives.gov.uk/details/r/C5096599",
-      "sourceIds": ["tna_ho45_3493"],
+      "sourceIds": [
+        "tna_ho45_3493"
+      ],
       "transcriptionText": "Home Office report on the 25 August 1851 explosion at Ubberley Colliery, Bucknall, in which 7 miners were killed.",
       "notes": "Primary Home Office coalfield disaster record on the Bucknall/Ubberley corridor."
     },
@@ -1295,7 +1572,11 @@
       "evidenceConfidence": "verified",
       "sourceCitation": "Staffordshire Record Office D3272/5/20/2/52 (1867 coal lease by Stoke-to-Leek turnpike) and D997/Maps/23 (C. F. Cheffins' Bucknall plan), with Stoke City Archives SD4842/35/1 (1898 C. J. Homer/Mossfield 38-year mine lease).",
       "sourceUrl": "https://discovery.nationalarchives.gov.uk/details/r/ede343c8-c951-449e-a560-ce0f188d9fb3",
-      "sourceIds": ["sro_d3272_5_20_2_52", "sro_d997_maps_23", "sca_sd4842_35_1"],
+      "sourceIds": [
+        "sro_d3272_5_20_2_52",
+        "sro_d997_maps_23",
+        "sca_sd4842_35_1"
+      ],
       "transcriptionText": "1867 coal lease adjoining the Stoke-to-Leek turnpike road, C. F. Cheffins' Bucknall railway and colliery plan, and 1898 38-year mine lease between C. J. Homer and Mossfield Colliery.",
       "notes": "Primary leases and cartographic plan documenting subsurface coal workings beneath the Leek Road corridor."
     },
@@ -1345,7 +1626,9 @@
       "evidenceConfidence": "verified",
       "sourceCitation": "House of Commons Hansard, 13 May 1881: Lilly Dale Colliery explosion, Bucknall.",
       "sourceUrl": "https://hansard.parliament.uk/commons/1881-05-13/debates/db94ca3f-338e-45b8-96a0-38025a3c42c3",
-      "sourceIds": ["hansard_1881_lilly_dale"],
+      "sourceIds": [
+        "hansard_1881_lilly_dale"
+      ],
       "transcriptionText": "Parliamentary question on 13 May 1881 concerning the Lilly Dale Colliery explosion at Bucknall in which 7 miners were killed.",
       "notes": "Verified parliamentary record of local coalfield mortality."
     },
@@ -1358,7 +1641,9 @@
       "evidenceConfidence": "verified",
       "sourceCitation": "The London Gazette, Issue 25042, p. 6225 (29 November 1881): Longton, Adderley Green & Bucknall Railway Bill.",
       "sourceUrl": "https://www.thegazette.co.uk/London/issue/25042/page/6225",
-      "sourceIds": ["london_gazette_1881_railway_bill"],
+      "sourceIds": [
+        "london_gazette_1881_railway_bill"
+      ],
       "transcriptionText": "Parliamentary notice (29 Nov 1881) for the Longton, Adderley Green and Bucknall Railway Bill.",
       "notes": "Primary statutory railway bill notice for the Bucknall corridor."
     },
@@ -1389,7 +1674,9 @@
       "evidenceConfidence": "verified",
       "sourceCitation": "The London Gazette, Issue 26671, p. 5638 (15 October 1895): Hanley Ward No. 5 (Wellington Ward).",
       "sourceUrl": "https://www.thegazette.co.uk/London/issue/26671/page/5638",
-      "sourceIds": ["london_gazette_1895_wellington_ward"],
+      "sourceIds": [
+        "london_gazette_1895_wellington_ward"
+      ],
       "transcriptionText": "Order in Council (15 Oct 1895) defining Hanley Ward No. 5 (Wellington Ward), bounded along the Leek Road frontage to Bucknall Bridge.",
       "notes": "Establishes the pre-federation municipal ward governance of the corridor."
     },
@@ -1402,7 +1689,9 @@
       "evidenceConfidence": "verified",
       "sourceCitation": "The London Gazette, Issue 27251, p. 7916 (1900): Potteries Electric Traction / Railway No. 4 at Bucknall Bridge.",
       "sourceUrl": "https://www.thegazette.co.uk/London/issue/27251/page/7916",
-      "sourceIds": ["london_gazette_1900_tramway"],
+      "sourceIds": [
+        "london_gazette_1900_tramway"
+      ],
       "transcriptionText": "Statutory notice for Potteries tramway extension Railway No. 4 terminating on Bucknall Bridge at the southern end of Trent Terrace.",
       "notes": "Primary evidence for electric tramway infrastructure reaching Bucknall Bridge."
     },
@@ -1433,7 +1722,9 @@
       "evidenceConfidence": "verified",
       "sourceCitation": "The London Gazette, Issue 28710, p. 2714 (15 April 1913): Consolidated Chapelry of All Saints, Hanley.",
       "sourceUrl": "https://www.thegazette.co.uk/London/issue/28710/page/2714",
-      "sourceIds": ["london_gazette_1913_all_saints"],
+      "sourceIds": [
+        "london_gazette_1913_all_saints"
+      ],
       "transcriptionText": "Order creating the Consolidated Chapelry of All Saints, Hanley, tracing boundaries along Ivy House Bridge, the Caldon Canal, Leek Road, and the River Trent.",
       "notes": "Defines the ecclesiastical parish boundary immediately adjoining Trent Terrace."
     },
@@ -1446,7 +1737,10 @@
       "evidenceConfidence": "verified",
       "sourceCitation": "The London Gazette Supplement 31840 p. 3853 and The Edinburgh Gazette Issue 13582 p. 989 (1920): Matron Ellen Payne.",
       "sourceUrl": "https://www.thegazette.co.uk/London/issue/31840/supplement/3853",
-      "sourceIds": ["london_gazette_1920_ellen_payne", "edinburgh_gazette_1920_ellen_payne"],
+      "sourceIds": [
+        "london_gazette_1920_ellen_payne",
+        "edinburgh_gazette_1920_ellen_payne"
+      ],
       "transcriptionText": "WWI civil honours notices naming Matron Ellen Payne in charge of the Ambulance Station at the Bucknall National Poison Gas Cylinder Depot.",
       "notes": "Establishes the dedicated on-site medical response unit at the WWI gas cylinder depot."
     },
@@ -1479,7 +1773,9 @@
       "evidenceConfidence": "verified",
       "sourceCitation": "City of Stoke-on-Trent Annual Report of the Medical Officer of Health (1925, p. 38), Internet Archive b30139417.",
       "sourceUrl": "https://archive.org/details/b30139417/page/38/mode/1up",
-      "sourceIds": ["stoke_annual_report_1925"],
+      "sourceIds": [
+        "stoke_annual_report_1925"
+      ],
       "transcriptionText": "Records 408 refuse loads tipped at Hanley Finney Gardens in 1925, ten years earlier than the 1935 controlled tipping return.",
       "notes": "Extends verified municipal tipping history at Finney Gardens back to 1925."
     },
@@ -1492,7 +1788,9 @@
       "evidenceConfidence": "verified",
       "sourceCitation": "The London Gazette, Issue 33249, p. 1143 (18 February 1927): Thomas Lockett, blacksmith, 219 Abbey-road, Hanley.",
       "sourceUrl": "https://www.thegazette.co.uk/London/issue/33249/page/1143",
-      "sourceIds": ["london_gazette_1927_lockett"],
+      "sourceIds": [
+        "london_gazette_1927_lockett"
+      ],
       "transcriptionText": "Notice naming Thomas Lockett, blacksmith, of 219 Abbey-road, Hanley (18 February 1927).",
       "notes": "Documents interwar metalworking trade along Abbey Road before its consolidation into Leek Road."
     },
@@ -1505,7 +1803,9 @@
       "evidenceConfidence": "verified",
       "sourceCitation": "Wellcome Collection: Five Annual Medical Reports of the Cassel Hospital for Functional Nervous Disorders at Ash Hall, Bucknall (1941–1945).",
       "sourceUrl": "https://wellcomecollection.org/works/sa6wzjjn",
-      "sourceIds": ["wellcome_cassel_ash_hall"],
+      "sourceIds": [
+        "wellcome_cassel_ash_hall"
+      ],
       "transcriptionText": "Five wartime annual medical reports documenting the WWII evacuation of the Cassel Hospital for Functional Nervous Disorders from Swaylands, Kent to Ash Hall, Bucknall, Stoke-on-Trent (1941–1945).",
       "notes": "Primary Wellcome Collection medical archive for WWII Bucknall."
     },
@@ -1552,7 +1852,9 @@
       "evidenceConfidence": "verified",
       "sourceCitation": "The London Gazette, Issue 46302, p. 6427 (30 May 1974): Leek Road / Bucknall Road No Waiting Traffic Order.",
       "sourceUrl": "https://www.thegazette.co.uk/London/issue/46302/page/6427",
-      "sourceIds": ["london_gazette_1974_traffic_order"],
+      "sourceIds": [
+        "london_gazette_1974_traffic_order"
+      ],
       "transcriptionText": "Statutory traffic regulation order (30 May 1974) imposing No Waiting restrictions along Leek Road and Bucknall Road.",
       "notes": "Primary 1970s highway regulation notice for the A5009 Leek Road corridor."
     },
@@ -1565,7 +1867,9 @@
       "evidenceConfidence": "verified",
       "sourceCitation": "The London Gazette, Issue 52673, p. 14872 (1 October 1991): Trentmill Road / River Trent footpath diversion.",
       "sourceUrl": "https://www.thegazette.co.uk/London/issue/52673/page/14872",
-      "sourceIds": ["london_gazette_1991_footpath"],
+      "sourceIds": [
+        "london_gazette_1991_footpath"
+      ],
       "transcriptionText": "Statutory public footpath diversion notice (1 Oct 1991) along Trentmill Road and the northern embankment of the River Trent.",
       "notes": "Primary late-20th-century riverside access record."
     },
@@ -1578,7 +1882,9 @@
       "evidenceConfidence": "verified",
       "sourceCitation": "Planning Data (GOV.UK) Entity 35060: Stoke-on-Trent Air Quality Management Area (2011).",
       "sourceUrl": "https://www.planning.data.gov.uk/entity/35060",
-      "sourceIds": ["planning_stoke_aqma_35060"],
+      "sourceIds": [
+        "planning_stoke_aqma_35060"
+      ],
       "transcriptionText": "Stoke-on-Trent Air Quality Management Area (designated 2011, entity 35060) intersecting ST1 6AT along the A5009 Leek Road corridor.",
       "notes": "Official statutory environmental planning designation for the corridor."
     },
@@ -1591,9 +1897,656 @@
       "evidenceConfidence": "verified",
       "sourceCitation": "House of Commons Westminster Hall Debate (20 July 2021): Stoke-Leek Line Reopening.",
       "sourceUrl": "https://hansard.parliament.uk/commons/2021-07-20/debates/209A8837-8B5D-4FF0-8059-D55CD506246D/Stoke-LeekLineReopening",
-      "sourceIds": ["hansard_2021_stoke_leek_rail"],
+      "sourceIds": [
+        "hansard_2021_stoke_leek_rail"
+      ],
       "transcriptionText": "Westminster Hall debate (20 Jul 2021) in which Stoke-on-Trent Central MP Jo Gideon proposed a bus-rail interchange at the former Bucknall & Northwood station site and noted the fenced-off Leek Road railway bridge at Abbey Hulton.",
       "notes": "Primary modern parliamentary record linking the closed 1962 station directly to 21st-century reopening proposals."
+    },
+    {
+      "id": "cat-yhl-1854-p10-biddulph",
+      "recordType": "archive_slot",
+      "repositoryCode": "TNA",
+      "archiveReference": "Parliamentary Archives YHL/PO/PB/3/plan1854/P10 (7074137f-ffb9-4e56-8371-d992ebf59c0d)",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "Parliamentary Archives YHL/PO/PB/3/plan1854/P10 (1854): Biddulph Valley Railway deposited parliamentary plan.",
+      "sourceUrl": "https://discovery.nationalarchives.gov.uk/details/r/7074137f-ffb9-4e56-8371-d992ebf59c0d",
+      "sourceIds": [
+        "yhl_po_pb_1854_p10"
+      ],
+      "transcriptionText": "1854 deposited parliamentary plan for the North Staffordshire Railway Biddulph Valley Branch through Bucknall and Hanley.",
+      "notes": "Primary Parliamentary Archives deposited plan accessed via TNA Discovery."
+    },
+    {
+      "id": "cat-yhl-1854-c12-biddulph",
+      "recordType": "archive_slot",
+      "repositoryCode": "TNA",
+      "archiveReference": "Parliamentary Archives YHL/PO/PB/3/plan1854/C12 (4c769f88-1b2f-4aa1-9e5f-17d60412d1c8)",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "Parliamentary Archives YHL/PO/PB/3/plan1854/C12 (1854): Biddulph Valley Railway companion deposited plan.",
+      "sourceUrl": "https://discovery.nationalarchives.gov.uk/details/r/4c769f88-1b2f-4aa1-9e5f-17d60412d1c8",
+      "sourceIds": [
+        "yhl_po_pb_1854_c12"
+      ],
+      "transcriptionText": "1854 companion deposited parliamentary plan for the Biddulph Valley Railway branch corridor.",
+      "notes": "Primary Parliamentary Archives deposited plan accessed via TNA Discovery."
+    },
+    {
+      "id": "cat-yhc-1854-22-43-biddulph",
+      "recordType": "archive_slot",
+      "repositoryCode": "TNA",
+      "archiveReference": "Parliamentary Archives YHC/CL/PB/2/22/43 (ee88ea70-57b7-4298-8c02-de7f4b329f1c)",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "Parliamentary Archives YHC/CL/PB/2/22/43 (1854): House of Commons Committee evidence on the North Staffordshire Railway Branches Bill.",
+      "sourceUrl": "https://discovery.nationalarchives.gov.uk/details/r/ee88ea70-57b7-4298-8c02-de7f4b329f1c",
+      "sourceIds": [
+        "yhc_cl_pb_1854_22_43"
+      ],
+      "transcriptionText": "1854 House of Commons Private Bill Committee evidence regarding the North Staffordshire Railway Branches Bill (Biddulph Valley line).",
+      "notes": "Primary Parliamentary Archives committee record accessed via TNA Discovery."
+    },
+    {
+      "id": "cat-tna-bt41-892-5328",
+      "recordType": "archive_slot",
+      "repositoryCode": "TNA",
+      "archiveReference": "TNA BT 41/892/5328 (C3436881, 1844-c.1860)",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "The National Archives BT 41/892/5328 (1844-c.1860): Board of Trade railway company registration file.",
+      "sourceUrl": "https://discovery.nationalarchives.gov.uk/details/r/C3436881",
+      "sourceIds": [
+        "tna_bt41_892_5328"
+      ],
+      "transcriptionText": "Board of Trade Joint Stock Companies registration file (1844-c.1860) for the North Staffordshire / Biddulph corridor railway promotion.",
+      "notes": "Primary Board of Trade company registration file at Kew."
+    },
+    {
+      "id": "cat-tna-mt6-28-30",
+      "recordType": "archive_slot",
+      "repositoryCode": "TNA",
+      "archiveReference": "TNA MT 6/28/30 (C1029517, 1863)",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "The National Archives MT 6/28/30 (1863): Board of Trade Railway Department inspection file, Biddulph Valley line.",
+      "sourceUrl": "https://discovery.nationalarchives.gov.uk/details/r/C1029517",
+      "sourceIds": [
+        "tna_mt6_28_30"
+      ],
+      "transcriptionText": "1863 Board of Trade Railway Department inspection correspondence for the North Staffordshire Railway Biddulph Valley line.",
+      "notes": "Primary Board of Trade inspection file at Kew."
+    },
+    {
+      "id": "cat-tna-mt6-28-41",
+      "recordType": "archive_slot",
+      "repositoryCode": "TNA",
+      "archiveReference": "TNA MT 6/28/41 (C1029528, 1863)",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "The National Archives MT 6/28/41 (1863): Board of Trade Railway Department inspection file, NSR Biddulph branch.",
+      "sourceUrl": "https://discovery.nationalarchives.gov.uk/details/r/C1029528",
+      "sourceIds": [
+        "tna_mt6_28_41"
+      ],
+      "transcriptionText": "1863 Board of Trade Railway Department inspection file concerning works on the North Staffordshire Railway Biddulph branch.",
+      "notes": "Primary Board of Trade inspection file at Kew."
+    },
+    {
+      "id": "cat-tna-mt6-31-2",
+      "recordType": "archive_slot",
+      "repositoryCode": "TNA",
+      "archiveReference": "TNA MT 6/31/2 (C1029641, 1864)",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "The National Archives MT 6/31/2 (1864): Board of Trade Railway Department inspection file for Biddulph Valley passenger opening.",
+      "sourceUrl": "https://discovery.nationalarchives.gov.uk/details/r/C1029641",
+      "sourceIds": [
+        "tna_mt6_31_2"
+      ],
+      "transcriptionText": "1864 Board of Trade inspection file governing the passenger opening of the Biddulph Valley Railway through Bucknall & Northwood.",
+      "notes": "Primary Board of Trade inspection file at Kew."
+    },
+    {
+      "id": "cat-tna-mt6-49-1",
+      "recordType": "archive_slot",
+      "repositoryCode": "TNA",
+      "archiveReference": "TNA MT 6/49/1 (C1029915, 1867)",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "The National Archives MT 6/49/1 (1867): Board of Trade Railway Department file for NSR Stoke-Leek / Biddulph corridor.",
+      "sourceUrl": "https://discovery.nationalarchives.gov.uk/details/r/C1029915",
+      "sourceIds": [
+        "tna_mt6_49_1"
+      ],
+      "transcriptionText": "1867 Board of Trade Railway Department file concerning the North Staffordshire Railway corridor at Bucknall and Biddulph.",
+      "notes": "Primary Board of Trade railway file at Kew."
+    },
+    {
+      "id": "cat-tna-rail1053-62-94",
+      "recordType": "archive_slot",
+      "repositoryCode": "TNA",
+      "archiveReference": "TNA RAIL 1053/62/94 (C10277527, 1873)",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "The National Archives RAIL 1053/62/94 (1873): Board of Trade fatal derailment report on the Biddulph Valley Line.",
+      "sourceUrl": "https://discovery.nationalarchives.gov.uk/details/r/C10277527",
+      "sourceIds": [
+        "tna_rail1053_62_94"
+      ],
+      "transcriptionText": "1873 Board of Trade Railway Inspectorate accident report investigating a fatal derailment on the Biddulph Valley Line.",
+      "notes": "Primary Railway Inspectorate accident report at Kew."
+    },
+    {
+      "id": "cat-tna-rail532-46",
+      "recordType": "archive_slot",
+      "repositoryCode": "TNA",
+      "archiveReference": "TNA RAIL 532/46 (C1843443, undated)",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "The National Archives RAIL 532/46 (undated): North Staffordshire Railway photograph album.",
+      "sourceUrl": "https://discovery.nationalarchives.gov.uk/details/r/C1843443",
+      "sourceIds": [
+        "tna_rail532_46"
+      ],
+      "transcriptionText": "Undated North Staffordshire Railway company photograph album preserved in the RAIL 532 series at Kew.",
+      "notes": "Primary railway company visual record at Kew."
+    },
+    {
+      "id": "cat-tna-an155-182",
+      "recordType": "archive_slot",
+      "repositoryCode": "TNA",
+      "archiveReference": "TNA AN 155/182 (C3440275, 1964-1965)",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "The National Archives AN 155/182 (1964-1965): British Railways London Midland Region closure file, Botteslow Junction to Adderley Green.",
+      "sourceUrl": "https://discovery.nationalarchives.gov.uk/details/r/C3440275",
+      "sourceIds": [
+        "tna_an155_182"
+      ],
+      "transcriptionText": "British Railways London Midland Region closure file (1964-1965) documenting withdrawal of the mineral branch from Botteslow Junction to Adderley Green.",
+      "notes": "Primary British Railways closure file at Kew."
+    },
+    {
+      "id": "cat-tna-an155-334",
+      "recordType": "archive_slot",
+      "repositoryCode": "TNA",
+      "archiveReference": "TNA AN 155/334 (C6000304, 1967-1968)",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "The National Archives AN 155/334 (1967-1968): British Railways London Midland Region closure file, Heath Junction to Brunswick Wharf.",
+      "sourceUrl": "https://discovery.nationalarchives.gov.uk/details/r/C6000304",
+      "sourceIds": [
+        "tna_an155_334"
+      ],
+      "transcriptionText": "British Railways London Midland Region closure file (1967-1968) documenting closure of the Heath Junction to Brunswick Wharf branch in Stoke-on-Trent.",
+      "notes": "Primary British Railways closure file at Kew; strictly distinct from out-of-county Heath Junction and Brunswick Wharf homonyms."
+    },
+    {
+      "id": "cat-tna-ho45-3505",
+      "recordType": "archive_slot",
+      "repositoryCode": "TNA",
+      "archiveReference": "TNA HO 45/3505 (C5096607, 1 Sep 1851)",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "The National Archives HO 45/3505 (1 September 1851): Mines Inspector letter to Stirrup & Pye, Adderley Green Colliery.",
+      "sourceUrl": "https://discovery.nationalarchives.gov.uk/details/r/C5096607",
+      "sourceIds": [
+        "tna_ho45_3505"
+      ],
+      "transcriptionText": "Home Office Mines Inspector correspondence dated 1 September 1851 addressed to Stirrup & Pye regarding Adderley Green Colliery.",
+      "notes": "Primary Home Office mines inspection record at Kew."
+    },
+    {
+      "id": "cat-tna-coal80-1268-1",
+      "recordType": "archive_slot",
+      "repositoryCode": "TNA",
+      "archiveReference": "TNA COAL 80/1268/1 (C11780722, 1910)",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "The National Archives COAL 80/1268/1 (1910): National Coal Board negative of Adderley Green Colliery.",
+      "sourceUrl": "https://discovery.nationalarchives.gov.uk/details/r/C11780722",
+      "sourceIds": [
+        "tna_coal80_1268_1"
+      ],
+      "transcriptionText": "1910 archival photographic negative of Adderley Green Colliery preserved in the National Coal Board COAL 80 collection.",
+      "notes": "Primary NCB visual archive record at Kew."
+    },
+    {
+      "id": "cat-tna-coal80-11-1",
+      "recordType": "archive_slot",
+      "repositoryCode": "TNA",
+      "archiveReference": "TNA COAL 80/11/1 (C10643015, 1960)",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "The National Archives COAL 80/11/1 (1960): National Coal Board photograph of Adderley Green Colliery.",
+      "sourceUrl": "https://discovery.nationalarchives.gov.uk/details/r/C10643015",
+      "sourceIds": [
+        "tna_coal80_11_1"
+      ],
+      "transcriptionText": "1960 National Coal Board photograph of Adderley Green Colliery in the COAL 80 collection at Kew.",
+      "notes": "Primary NCB visual archive record at Kew."
+    },
+    {
+      "id": "cat-sro-d4452-1-19-2-1",
+      "recordType": "archive_slot",
+      "repositoryCode": "SRO",
+      "archiveReference": "Staffs RO D4452/1/19/2/1 (748f03e5-e524-4a66-9037-3b3bef109c40, 1772-1913)",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "Staffordshire County Record Office D4452/1/19/2/1 (1772-1913): Adderley Green Colliery and estate deeds.",
+      "sourceUrl": "https://discovery.nationalarchives.gov.uk/details/r/748f03e5-e524-4a66-9037-3b3bef109c40",
+      "sourceIds": [
+        "sro_d4452_1_19_2_1"
+      ],
+      "transcriptionText": "Bundle of title and mineral deeds (1772-1913) relating to Adderley Green Colliery and adjoining lands.",
+      "notes": "Primary county record office deed bundle accessed via TNA Discovery."
+    },
+    {
+      "id": "cat-sro-d4452-1-19-1-7",
+      "recordType": "archive_slot",
+      "repositoryCode": "SRO",
+      "archiveReference": "Staffs RO D4452/1/19/1/7 (1e624a10-09ca-40bf-b8ef-17b2586930bb, 20 Feb 1851)",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "Staffordshire County Record Office D4452/1/19/1/7 (20 February 1851): Adderley Green Colliery mortgage release.",
+      "sourceUrl": "https://discovery.nationalarchives.gov.uk/details/r/1e624a10-09ca-40bf-b8ef-17b2586930bb",
+      "sourceIds": [
+        "sro_d4452_1_19_1_7"
+      ],
+      "transcriptionText": "Mortgage release dated 20 February 1851 concerning Adderley Green Colliery property.",
+      "notes": "Primary county record office deed accessed via TNA Discovery."
+    },
+    {
+      "id": "cat-sro-d4452-1-19-1-10",
+      "recordType": "archive_slot",
+      "repositoryCode": "SRO",
+      "archiveReference": "Staffs RO D4452/1/19/1/10 (01871af9-d48a-4f0f-bcba-ce42c8abe657, 19 Jan 1880)",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "Staffordshire County Record Office D4452/1/19/1/10 (19 January 1880): Adderley Green cottage lease surrender.",
+      "sourceUrl": "https://discovery.nationalarchives.gov.uk/details/r/01871af9-d48a-4f0f-bcba-ce42c8abe657",
+      "sourceIds": [
+        "sro_d4452_1_19_1_10"
+      ],
+      "transcriptionText": "Surrender of cottage lease dated 19 January 1880 at Adderley Green.",
+      "notes": "Primary county record office deed accessed via TNA Discovery."
+    },
+    {
+      "id": "cat-sca-sd4842-11-1-149",
+      "recordType": "archive_slot",
+      "repositoryCode": "SCA",
+      "archiveReference": "Stoke-on-Trent City Archives SD4842/11/1/149 (ac904dde-2840-4f5b-ab31-9fa99998af28, 1883 & 1895-1896)",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "Stoke-on-Trent City Archives SD4842/11/1/149 (1883, 1895-1896): Adderley Green Colliery mortgage and correspondence.",
+      "sourceUrl": "https://discovery.nationalarchives.gov.uk/details/r/ac904dde-2840-4f5b-ab31-9fa99998af28",
+      "sourceIds": [
+        "sca_sd4842_11_1_149"
+      ],
+      "transcriptionText": "Mortgage deed (1883) and related correspondence (1895-1896) concerning Adderley Green Colliery held at Stoke-on-Trent City Archives.",
+      "notes": "Primary local archive holding accessed via TNA Discovery."
+    },
+    {
+      "id": "cat-tna-coal36-634",
+      "recordType": "archive_slot",
+      "repositoryCode": "TNA",
+      "archiveReference": "TNA COAL 36/634 (C5000410, 1946-1951)",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "The National Archives COAL 36/634 (1946-1951): Mossfield Colliery Ltd nationalisation file with plan.",
+      "sourceUrl": "https://discovery.nationalarchives.gov.uk/details/r/C5000410",
+      "sourceIds": [
+        "tna_coal36_634"
+      ],
+      "transcriptionText": "National Coal Board vesting and nationalisation file with accompanying plan for Mossfield Colliery Ltd (1946-1951).",
+      "notes": "Primary NCB file at Kew."
+    },
+    {
+      "id": "cat-tna-coal34-1497",
+      "recordType": "archive_slot",
+      "repositoryCode": "TNA",
+      "archiveReference": "TNA COAL 34/1497 (C16987652, 1950-1951)",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "The National Archives COAL 34/1497 (1950-1951): Mossfield Colliery compensation unit NS/557.",
+      "sourceUrl": "https://discovery.nationalarchives.gov.uk/details/r/C16987652",
+      "sourceIds": [
+        "tna_coal34_1497"
+      ],
+      "transcriptionText": "Coal Industry Nationalisation Act compensation unit NS/557 file for Mossfield Colliery (1950-1951).",
+      "notes": "Primary NCB compensation file at Kew."
+    },
+    {
+      "id": "cat-tna-coal77-4823",
+      "recordType": "archive_slot",
+      "repositoryCode": "TNA",
+      "archiveReference": "TNA COAL 77/4823 (C5848483, 1956-1960)",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "The National Archives COAL 77/4823 (1956-1960): Mossfield Colliery Safety Committee file.",
+      "sourceUrl": "https://discovery.nationalarchives.gov.uk/details/r/C5848483",
+      "sourceIds": [
+        "tna_coal77_4823"
+      ],
+      "transcriptionText": "National Coal Board Safety Committee records for Mossfield Colliery covering 1956-1960.",
+      "notes": "Primary NCB operational file at Kew."
+    },
+    {
+      "id": "cat-tna-coal77-4824",
+      "recordType": "archive_slot",
+      "repositoryCode": "TNA",
+      "archiveReference": "TNA COAL 77/4824 (C5848484, 1961-1963)",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "The National Archives COAL 77/4824 (1961-1963): Mossfield Colliery Closure file.",
+      "sourceUrl": "https://discovery.nationalarchives.gov.uk/details/r/C5848484",
+      "sourceIds": [
+        "tna_coal77_4824"
+      ],
+      "transcriptionText": "National Coal Board closure file documenting the 1961-1963 closure of Mossfield Colliery.",
+      "notes": "Primary NCB closure file at Kew."
+    },
+    {
+      "id": "cat-tna-coal80-1489-1",
+      "recordType": "archive_slot",
+      "repositoryCode": "TNA",
+      "archiveReference": "TNA COAL 80/1489/1 (C11783204, 1951)",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "The National Archives COAL 80/1489/1 (1951): National Coal Board negative of Mossfield Colliery.",
+      "sourceUrl": "https://discovery.nationalarchives.gov.uk/details/r/C11783204",
+      "sourceIds": [
+        "tna_coal80_1489_1"
+      ],
+      "transcriptionText": "1951 National Coal Board photographic negative of Mossfield Colliery in COAL 80.",
+      "notes": "Primary NCB visual archive record at Kew."
+    },
+    {
+      "id": "cat-tna-coal80-687-1",
+      "recordType": "archive_slot",
+      "repositoryCode": "TNA",
+      "archiveReference": "TNA COAL 80/687/1 (C10712676, 1960)",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "The National Archives COAL 80/687/1 (1960): National Coal Board photograph of Mossfield Colliery.",
+      "sourceUrl": "https://discovery.nationalarchives.gov.uk/details/r/C10712676",
+      "sourceIds": [
+        "tna_coal80_687_1"
+      ],
+      "transcriptionText": "1960 National Coal Board photograph of Mossfield Colliery in COAL 80.",
+      "notes": "Primary NCB visual archive record at Kew."
+    },
+    {
+      "id": "cat-tna-j90-556",
+      "recordType": "archive_slot",
+      "repositoryCode": "TNA",
+      "archiveReference": "TNA J 90/556 (C3578819, 1823-1832)",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "The National Archives J 90/556 (1823-1832): Chancery exhibit, Clarke v Houlditch mines at Ubberley.",
+      "sourceUrl": "https://discovery.nationalarchives.gov.uk/details/r/C3578819",
+      "sourceIds": [
+        "tna_j90_556"
+      ],
+      "transcriptionText": "Chancery Masters exhibits (1823-1832) in Clarke v Houlditch relating to coal mines at Ubberley.",
+      "notes": "Primary Chancery exhibit record at Kew."
+    },
+    {
+      "id": "cat-sro-d1798-684-26-4",
+      "recordType": "archive_slot",
+      "repositoryCode": "SRO",
+      "archiveReference": "Staffs RO D1798/684/26/4 (0d3e9333-6e32-40ef-9083-dd9b9f9a359c, 1859)",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "Staffordshire County Record Office D1798/684/26/4 (1859): Ubberley Colliery Rigby/Ridgway covenant.",
+      "sourceUrl": "https://discovery.nationalarchives.gov.uk/details/r/0d3e9333-6e32-40ef-9083-dd9b9f9a359c",
+      "sourceIds": [
+        "sro_d1798_684_26_4"
+      ],
+      "transcriptionText": "1859 Rigby/Ridgway mining covenant relating to Ubberley Colliery.",
+      "notes": "Primary county record office deed accessed via TNA Discovery."
+    },
+    {
+      "id": "cat-cheshire-ddx426-21",
+      "recordType": "archive_slot",
+      "repositoryCode": "TNA",
+      "archiveReference": "Cheshire Archives DDX426/21 (39c1bb71-3481-4136-ab5c-56b1f0fced0a, 1862)",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "Cheshire Archives and Local Studies DDX426/21 (1862): Ubberley Colliery Draft Articles of Copartnership.",
+      "sourceUrl": "https://discovery.nationalarchives.gov.uk/details/r/39c1bb71-3481-4136-ab5c-56b1f0fced0a",
+      "sourceIds": [
+        "cheshire_ddx426_21"
+      ],
+      "transcriptionText": "1862 Draft Articles of Copartnership for working Ubberley Colliery, held at Cheshire Archives and indexed via TNA Discovery.",
+      "notes": "Primary regional archive record accessed via TNA Discovery."
+    },
+    {
+      "id": "cat-sro-d1798-684-26-7",
+      "recordType": "archive_slot",
+      "repositoryCode": "SRO",
+      "archiveReference": "Staffs RO D1798/684/26/7 (91ba4ebe-dd53-4f30-8f3a-739601bd0b3c, 1866-1867)",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "Staffordshire County Record Office D1798/684/26/7 (1866-1867): Ubberley Colliery lease assignments.",
+      "sourceUrl": "https://discovery.nationalarchives.gov.uk/details/r/91ba4ebe-dd53-4f30-8f3a-739601bd0b3c",
+      "sourceIds": [
+        "sro_d1798_684_26_7"
+      ],
+      "transcriptionText": "1866-1867 lease assignments for Ubberley Colliery in Bucknall / Hanley.",
+      "notes": "Primary county record office deed bundle accessed via TNA Discovery."
+    },
+    {
+      "id": "cat-sro-d1798-684-26-5",
+      "recordType": "archive_slot",
+      "repositoryCode": "SRO",
+      "archiveReference": "Staffs RO D1798/684/26/5 (8f09a51a-644a-4aa6-9b7b-d6635783580e, 1872)",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "Staffordshire County Record Office D1798/684/26/5 (1872): Ubberley Colliery Copeland/Chatterley Iron Co. lease.",
+      "sourceUrl": "https://discovery.nationalarchives.gov.uk/details/r/8f09a51a-644a-4aa6-9b7b-d6635783580e",
+      "sourceIds": [
+        "sro_d1798_684_26_5"
+      ],
+      "transcriptionText": "1872 mineral lease between Copeland and the Chatterley Iron Co. concerning Ubberley Colliery.",
+      "notes": "Primary county record office deed accessed via TNA Discovery."
+    },
+    {
+      "id": "cat-sro-d4452-10-1-1",
+      "recordType": "archive_slot",
+      "repositoryCode": "SRO",
+      "archiveReference": "Staffs RO D4452/10/1/1 (661875d5-00df-416c-8d92-65545978ef94, 29 Nov 1922)",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "Staffordshire County Record Office D4452/10/1/1 (29 November 1922): Oak Tree Footrill Colliery partnership agreement.",
+      "sourceUrl": "https://discovery.nationalarchives.gov.uk/details/r/661875d5-00df-416c-8d92-65545978ef94",
+      "sourceIds": [
+        "sro_d4452_10_1_1"
+      ],
+      "transcriptionText": "Partnership agreement dated 29 November 1922 for the Oak Tree Footrill Colliery in the Ubberley / Bucknall corridor.",
+      "notes": "Primary county record office deed accessed via TNA Discovery."
+    },
+    {
+      "id": "cat-ukla-1854-nsr-branches",
+      "recordType": "archive_slot",
+      "repositoryCode": "UKLA",
+      "archiveReference": "17 & 18 Vict. c. cxciv (1854)",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "North Staffordshire Railway Branches Act 1854 (17 & 18 Vict. c. cxciv), legislation.gov.uk.",
+      "sourceUrl": "https://www.legislation.gov.uk/ukla/Vict/17-18/194/contents/enacted",
+      "sourceIds": [
+        "ukla_1854_nsr_branches"
+      ],
+      "transcriptionText": "Enacted UK Local Act (17 & 18 Vict. c. cxciv, 1854) authorising the North Staffordshire Railway Biddulph Valley branches.",
+      "notes": "Primary enacted UK Local Act on legislation.gov.uk."
+    },
+    {
+      "id": "cat-ukla-1866-longton-adderley-green-bucknall",
+      "recordType": "archive_slot",
+      "repositoryCode": "UKLA",
+      "archiveReference": "29 & 30 Vict. c. clxxiv (1866)",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "Longton, Adderley Green and Bucknall Railway Act 1866 (29 & 30 Vict. c. clxxiv), legislation.gov.uk.",
+      "sourceUrl": "https://www.legislation.gov.uk/ukla/Vict/29-30/174/contents/enacted",
+      "sourceIds": [
+        "ukla_1866_longton_adderley_green_bucknall"
+      ],
+      "transcriptionText": "Enacted UK Local Act (29 & 30 Vict. c. clxxiv, 1866) incorporating and authorising the Longton, Adderley Green and Bucknall Railway.",
+      "notes": "Primary enacted UK Local Act on legislation.gov.uk."
+    },
+    {
+      "id": "cat-ukla-1872-longton-adderley-green-bucknall",
+      "recordType": "archive_slot",
+      "repositoryCode": "UKLA",
+      "archiveReference": "35 & 36 Vict. c. xlviii (1872)",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "Longton, Adderley Green and Bucknall Railway Act 1872 (35 & 36 Vict. c. xlviii), legislation.gov.uk.",
+      "sourceUrl": "https://www.legislation.gov.uk/ukla/Vict/35-36/48/contents/enacted",
+      "sourceIds": [
+        "ukla_1872_longton_adderley_green_bucknall"
+      ],
+      "transcriptionText": "Enacted UK Local Act (35 & 36 Vict. c. xlviii, 1872) amending powers and time limits for the Longton, Adderley Green and Bucknall Railway.",
+      "notes": "Primary enacted UK Local Act on legislation.gov.uk."
+    },
+    {
+      "id": "cat-gazette-1846-20647",
+      "recordType": "archive_slot",
+      "repositoryCode": "GAZETTE",
+      "archiveReference": "London Gazette Issue 20647, p. 3526 (6 Oct 1846)",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "The London Gazette, Issue 20647, p. 3526 (6 October 1846): Ubberley / Adderley Green mining notice.",
+      "sourceUrl": "https://www.thegazette.co.uk/London/issue/20647/page/3526",
+      "sourceIds": [
+        "london_gazette_1846_colliery_20647"
+      ],
+      "transcriptionText": "London Gazette statutory notice (6 October 1846, Issue 20647, p. 3526) relating to Ubberley / Adderley Green colliery operations.",
+      "notes": "Primary London Gazette notice."
+    },
+    {
+      "id": "cat-gazette-1853-21496",
+      "recordType": "archive_slot",
+      "repositoryCode": "GAZETTE",
+      "archiveReference": "London Gazette Issue 21496, p. 3260 (22 Nov 1853)",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "The London Gazette, Issue 21496, p. 3260 (22 November 1853): Biddulph Valley Railway parliamentary notice.",
+      "sourceUrl": "https://www.thegazette.co.uk/London/issue/21496/page/3260",
+      "sourceIds": [
+        "london_gazette_1853_biddulph_21496"
+      ],
+      "transcriptionText": "London Gazette parliamentary notice (22 November 1853, Issue 21496, p. 3260) preceding the 1854 Biddulph Valley Railway Act.",
+      "notes": "Primary London Gazette notice."
+    },
+    {
+      "id": "cat-gazette-1869-23500",
+      "recordType": "archive_slot",
+      "repositoryCode": "GAZETTE",
+      "archiveReference": "London Gazette Issue 23500, p. 3003 (25 May 1869)",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "The London Gazette, Issue 23500, p. 3003 (25 May 1869): Bucknall / Adderley Green railway and mining notice.",
+      "sourceUrl": "https://www.thegazette.co.uk/London/issue/23500/page/3003",
+      "sourceIds": [
+        "london_gazette_1869_colliery_23500"
+      ],
+      "transcriptionText": "London Gazette statutory notice (25 May 1869, Issue 23500, p. 3003) relating to the Bucknall and Adderley Green mining and railway corridor.",
+      "notes": "Primary London Gazette notice."
+    },
+    {
+      "id": "cat-gazette-1903-27619",
+      "recordType": "archive_slot",
+      "repositoryCode": "GAZETTE",
+      "archiveReference": "London Gazette Issue 27619, p. 7417 (24 Nov 1903)",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "The London Gazette, Issue 27619, p. 7417 (24 November 1903): North Staffordshire Railway / Biddulph corridor notice.",
+      "sourceUrl": "https://www.thegazette.co.uk/London/issue/27619/page/7417",
+      "sourceIds": [
+        "london_gazette_1903_railway_27619"
+      ],
+      "transcriptionText": "London Gazette parliamentary notice (24 November 1903, Issue 27619, p. 7417) concerning the North Staffordshire Railway Biddulph corridor.",
+      "notes": "Primary London Gazette notice."
+    },
+    {
+      "id": "cat-gazette-1949-38763",
+      "recordType": "archive_slot",
+      "repositoryCode": "GAZETTE",
+      "archiveReference": "London Gazette Issue 38763, p. 5498 (18 Nov 1949)",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "The London Gazette, Issue 38763, p. 5498 (18 November 1949): Post-nationalisation colliery liquidation notice.",
+      "sourceUrl": "https://www.thegazette.co.uk/London/issue/38763/page/5498",
+      "sourceIds": [
+        "london_gazette_1949_colliery_38763"
+      ],
+      "transcriptionText": "London Gazette corporate liquidation notice (18 November 1949, Issue 38763, p. 5498) following coal industry nationalisation.",
+      "notes": "Primary London Gazette notice."
+    },
+    {
+      "id": "cat-gazette-1953-39928",
+      "recordType": "archive_slot",
+      "repositoryCode": "GAZETTE",
+      "archiveReference": "London Gazette Supplement 39928, p. 4200 (31 Jul 1953)",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "The London Gazette, Supplement 39928, p. 4200 (31 July 1953): Mossfield / Adderley Green colliery notice.",
+      "sourceUrl": "https://www.thegazette.co.uk/London/issue/39928/supplement/4200",
+      "sourceIds": [
+        "london_gazette_1953_colliery_39928"
+      ],
+      "transcriptionText": "London Gazette statutory notice (31 July 1953, Supplement 39928, p. 4200) relating to Mossfield / Adderley Green colliery winding-up.",
+      "notes": "Primary London Gazette notice."
+    },
+    {
+      "id": "cat-gazette-1955-40662",
+      "recordType": "archive_slot",
+      "repositoryCode": "GAZETTE",
+      "archiveReference": "London Gazette Issue 40662, p. 7239 (23 Dec 1955)",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "The London Gazette, Issue 40662, p. 7239 (23 December 1955): Colliery winding-up / liquidation notice.",
+      "sourceUrl": "https://www.thegazette.co.uk/London/issue/40662/page/7239",
+      "sourceIds": [
+        "london_gazette_1955_colliery_40662"
+      ],
+      "transcriptionText": "London Gazette corporate liquidation notice (23 December 1955, Issue 40662, p. 7239) for local colliery company winding-up.",
+      "notes": "Primary London Gazette notice."
+    },
+    {
+      "id": "cat-gazette-1966-44132",
+      "recordType": "archive_slot",
+      "repositoryCode": "GAZETTE",
+      "archiveReference": "London Gazette Issue 44132, p. 10720 (4 Oct 1966)",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "The London Gazette, Issue 44132, p. 10720 (4 October 1966): Stoke-on-Trent railway / colliery corridor notice.",
+      "sourceUrl": "https://www.thegazette.co.uk/London/issue/44132/page/10720",
+      "sourceIds": [
+        "london_gazette_1966_railway_44132"
+      ],
+      "transcriptionText": "London Gazette notice (4 October 1966, Issue 44132, p. 10720) documenting late-1960s changes along the Stoke-on-Trent colliery and railway corridor.",
+      "notes": "Primary London Gazette notice."
+    },
+    {
+      "id": "cat-ia-1905-north-staffs-coalfields",
+      "recordType": "archive_slot",
+      "repositoryCode": "IA",
+      "archiveReference": "Internet Archive cu31924057829776 (HMSO Geological Survey Memoir, 1905)",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "Walcot Gibson, George Barrow, Charles Bertie Wedd, and John Ward (1905), The Geology of the North Staffordshire Coalfields (London: HMSO), Internet Archive cu31924057829776.",
+      "sourceUrl": "https://archive.org/details/cu31924057829776",
+      "sourceIds": [
+        "ia_geological_survey_1905_north_staffs"
+      ],
+      "transcriptionText": "Official 1905 HMSO Geological Survey memoir detailing the seams, shafts, and stratigraphy of the North Staffordshire coalfields, including 80 references to Adderley Green, 16 to Mossfield, and 10 to Ubberley.",
+      "notes": "Primary published Geological Survey memoir digitised on Internet Archive."
     }
   ],
   "followUpTasks": [
@@ -1607,7 +2560,10 @@
       "evidenceConfidence": "unconfirmed",
       "sourceCitation": "John Bull, Issue #440 Vol. 17 (7 Nov 1914), Internet Archive; follow-up against 1911/1921 Censuses and Staffordshire BMD.",
       "sourceUrl": "https://archive.org/details/john-bull/1910-1919/1914/John%20Bull%20%230440v017%20%281914-11-07%29%20%28BNA%29/page/n30/mode/1up?q=%22Trent+Terrace%22",
-      "sourceIds": ["ia_john_bull_1914", "staffs_bmd"],
+      "sourceIds": [
+        "ia_john_bull_1914",
+        "staffs_bmd"
+      ],
       "notes": "Verify Sam Brereton's household composition, occupation, and birth/death registrations at 41 Trent Terrace, Abbey Road, Hanley."
     },
     {
@@ -1620,7 +2576,10 @@
       "evidenceConfidence": "unconfirmed",
       "sourceCitation": "Transactions of the Ceramic Society Vol. 24 (1925, p. xii), Internet Archive; follow-up against 1921 Census and Staffordshire BMD.",
       "sourceUrl": "https://archive.org/details/transactionsofce24stok/page/n17/mode/1up?q=%22Trent+Terrace%22",
-      "sourceIds": ["ia_ceramic_soc_v24", "staffs_bmd"],
+      "sourceIds": [
+        "ia_ceramic_soc_v24",
+        "staffs_bmd"
+      ],
       "notes": "Confirm H. F. Cooper's full forenames, employer, and civil BMD dates at 38 Trent Terrace, Hanley without conflating unconfirmed industrial leads."
     },
     {
@@ -1633,7 +2592,11 @@
       "evidenceConfidence": "unconfirmed",
       "sourceCitation": "Stoke-on-Trent Annual Health Report (1960, p. 10), Who's Who in Staffordshire (1934), and Staffordshire BMD (SR/002/090; 235/01/007).",
       "sourceUrl": "https://archive.org/details/b30139715/page/10/mode/1up",
-      "sourceIds": ["wellcome_stoke_health_1960", "thepotteries_timmis", "staffs_bmd"],
+      "sourceIds": [
+        "wellcome_stoke_health_1960",
+        "thepotteries_timmis",
+        "staffs_bmd"
+      ],
       "notes": "Son George Leslie Timmis resolved (b. 1909 Stoke Rural, SR/002/090; m. Gertrude Mountford 1932 at Bucknall Ebenezer Methodist Church, 235/01/007). Remaining offline check: confirm exact date Alderman G. J. Timmis left 61 Trent Terrace and verify his post-1960 GRO death registration."
     },
     {
@@ -1646,7 +2609,9 @@
       "evidenceConfidence": "unconfirmed",
       "sourceCitation": "Transactions of the Ceramic Society Vols. 25+ (continuation of Vols. 21–24 membership lists on Internet Archive / library holdings).",
       "sourceUrl": "https://archive.org/details/transactionsofce24stok/page/n17/mode/1up?q=%22Trent+Terrace%22",
-      "sourceIds": ["ia_ceramic_soc_v24"],
+      "sourceIds": [
+        "ia_ceramic_soc_v24"
+      ],
       "notes": "Check Vol. 25 (1925–26) and later annual membership lists to establish the final attested year of H. F. Cooper at 38 Trent Terrace, Hanley."
     }
   ]

@@ -75,6 +75,11 @@ export const TIMELINE_EVIDENCE: Record<string, readonly string[]> = {
     'commons_1985_johnson_narrowboats_milton_3318467.jpg',
     'commons_2019_canal_milemarker_milton_6378905.jpg',
   ],
+  '1784-william-ridgway-keelings-lane': [
+    'commons_1818_1819_greenwood_walker_staffordshire.jpg',
+    'commons_2013_oak_street_northwood_3579086.jpg',
+    'commons_2014_turner_street_northwood_3856112.jpg',
+  ],
   '1797-abbey-mill-trent-hay-deed': ['commons_1818_1819_greenwood_walker_staffordshire.jpg'],
   '1798-bucknall-land-tax': [
     'commons_1775_yates_north_staffordshire.jpg',
@@ -94,7 +99,23 @@ export const TIMELINE_EVIDENCE: Record<string, readonly string[]> = {
   ],
   '1851-ubberley-lilly-dale-colliery-explosions': [
     'potteries_1880_os_hanley_bucknall_colliery.png',
+    'potteries_1925_adderley_green_colliery.jpg',
+    'commons_2006_berryhill_pithead_wheels_331953.jpg',
+    'commons_2015_berryhill_pithead_wheels_4769094.jpg',
+    'commons_2015_fenton_park_miners_poem_4769080.jpg',
+    'commons_2014_anchor_road_adderley_green_4068718.jpg',
+    'commons_2014_path_anchor_road_adderley_green_4068716.jpg',
     'coal_mine_entries_2026.png',
+  ],
+  '1851-hanley-charter-incorporation': [
+    'potteries_1910_park_terrace_northwood_postcard.jpg',
+    'commons_2017_bucknall_old_road_northwood_5404973.jpg',
+    'commons_2017_dyke_street_northwood_5405134.jpg',
+  ],
+  '1857-northwood-schools-chronology': [
+    'potteries_1957_northwood_junior_school.jpg',
+    'commons_2013_oak_street_northwood_3579086.jpg',
+    'commons_2014_turner_street_northwood_3856112.jpg',
   ],
   '1859-biddulph-valley-railway': [
     'commons_1883_1894_os_six_inch_staffs_012_sw.jpg',
@@ -104,8 +125,14 @@ export const TIMELINE_EVIDENCE: Record<string, readonly string[]> = {
     'pasttrack_1963_bucknall_station_35675.png',
     'pasttrack_1964_adderley_green_mineral_railway_38857.jpg',
     'commons_1962_bucknall_northwood_station.jpg',
+    'commons_1962_biddulph_station_remains_1797404.jpg',
+    'commons_1962_black_bull_station_remains_1810541.jpg',
+    'commons_2011_disused_railway_north_bucknall_2484131.jpg',
     'commons_2011_disused_railway_north_bucknall_2484135.jpg',
+    'commons_2011_disused_railway_north_bucknall_2484146.jpg',
+    'commons_2011_overgrown_railway_north_bucknall_2484242.jpg',
     'commons_2019_railway_bridge_north_bucknall_6341108.jpg',
+    'commons_2020_biddulph_valley_railway_line_6483738.jpg',
     'pasttrack_1900_1910_hardmans_railway_bridge_milton_30530.jpg',
     'pasttrack_1900_1910_hardmans_locomotive_leek_line_milton_31632.jpg',
     'potteries_1953_birches_head_railway_crossing.jpg',
@@ -137,6 +164,11 @@ export const TIMELINE_EVIDENCE: Record<string, readonly string[]> = {
     'pasttrack_1937_meakin_eagle_pottery_hanley_33292.jpg',
     'pasttrack_1900_1901_mouldmakers_joiners_square_16266.jpg',
   ],
+  '1867-blakelow-greasley-abbey-hulton-collieries': [
+    'potteries_1880_os_hanley_bucknall_colliery.png',
+    'commons_2013_greasley_road_abbey_hulton_3568375.jpg',
+    'coal_mine_entries_2026.png',
+  ],
   '1881-bucknall-railway-bill': ['commons_1883_1894_os_six_inch_staffs_012_sw.jpg'],
   '1883-os-six-inch-staffordshire-survey': [
     'commons_1883_1894_os_six_inch_staffs_012_sw.jpg',
@@ -151,6 +183,13 @@ export const TIMELINE_EVIDENCE: Record<string, readonly string[]> = {
     'facade_966_964_962_leek_road.png',
     'potteries_1900_os_abbey_hulton.jpg',
     'os_plan_964_962.png',
+  ],
+  '1903-northwood-park-jubilee-opening': [
+    'potteries_1910_park_terrace_northwood_postcard.jpg',
+    'commons_2017_bucknall_old_road_northwood_5404973.jpg',
+    'commons_2017_dyke_street_northwood_5405134.jpg',
+    'commons_2015_monsal_grove_northwood_5579831.jpg',
+    'commons_2014_eaton_street_northwood_4279971.jpg',
   ],
   '1910-lloyd-george-valuation': [
     'tna_ir132_6_bucknall.png',
@@ -208,10 +247,19 @@ export const TIMELINE_EVIDENCE: Record<string, readonly string[]> = {
     'sabre_1951_os25k_leek_road.png',
     'commons_2014_a5009_junction_a52_4074863.jpg',
   ],
+  '1949-colliery-liquidations-railway-closures': [
+    'potteries_1925_adderley_green_colliery.jpg',
+    'commons_1962_biddulph_station_remains_1797404.jpg',
+    'commons_1962_black_bull_station_remains_1810541.jpg',
+    'commons_2006_berryhill_pithead_wheels_331953.jpg',
+    'commons_2015_berryhill_pithead_wheels_4769094.jpg',
+  ],
   '1953-renumbering-leek-road': [
     'commons_1947_os_one_inch_sheet_110.jpg',
     'sabre_1951_os25k_leek_road.png',
     'potteries_1950s_aerial_goodwin.png',
+    'commons_2014_dividy_road_bucknall_4068649.jpg',
+    'commons_2013_gladwyn_street_bucknall_3568463.jpg',
   ],
   '1956-bucknall-park-bentley-survey': [
     'pasttrack_1964_trent_terrace_front.png',

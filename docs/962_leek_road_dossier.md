@@ -191,10 +191,10 @@ Comparing `962`'s neighbours documents the Edwardian terrace fabric (note that `
   - **`964 Leek Road`** (next door): [OnTheMarket `12615548`](https://www.onthemarket.com/details/12615548/)
 
 ### D. Newly Verified Public-Domain OS Maps & CC BY-SA Corridor Photographs (Wikimedia Commons)
-Added alongside the existing archive images with full structured provenance (<!-- sync:image-count:start -->**232 verified images total**<!-- sync:image-count:end --> across the archive, <!-- sync:section-4d-summary:start -->including **95 entries** in `src/data/commonsSources.json`, **92 entries** in `src/data/pastTrackSources.json`, and **128 numbered credits** below<!-- sync:section-4d-summary:end -->):
+Added alongside the existing archive images with full structured provenance (<!-- sync:image-count:start -->**251 verified images total**<!-- sync:image-count:end --> across the archive, <!-- sync:section-4d-summary:start -->including **114 entries** in `src/data/commonsSources.json`, **92 entries** in `src/data/pastTrackSources.json`, and **147 numbered credits** below<!-- sync:section-4d-summary:end -->):
 
 <!-- sync:section-4d-credits:start -->
-1. **1836 Ordnance Survey Drawing — City of Stoke-on-Trent (OSD 346, pre-railway Bucknall & Hanley corridor)** — [Stevens, Henry] - Draughtsman, Open Government Licence v1.0 ([Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Ordnance_Survey_Drawings_-_City_Of_Stoke_On_Trent_(OSD_346).jpg) | [Open Government Licence v1.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/1/)).
+1. **1836 Ordnance Survey Drawing — City of Stoke-on-Trent (OSD 346, pre-railway Bucknall & Hanley corridor)** — [Stevens, Henry] - Draughtsman, Open Government Licence v1.0 ([Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Ordnance_Survey_Drawings_-_City_Of_Stoke_On_Trent_(OSD_346).jpg) | [Open Government Licence v1.0](https://nationalarchives.gov.uk/doc/open-government-licence/version/1/)).
 2. **1883–1894 Ordnance Survey Six-Inch Sheet Staffordshire 012-SW (Hanley, Bucknall & Biddulph Valley line)** — Ordnance Survey, Public domain ([Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Map_of_Staffordshire_OS_Map_name_012-SW,_Ordnance_Survey,_1883-1894.tiff)).
 3. **1947 Ordnance Survey One-Inch Sheet 110 (Stoke-on-Trent) showing Leek Road corridor prior to 1950s renumbering** — Director General of the Ordnance Survey, UK, Public domain ([Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Ordnance_Survey_One-Inch_Sheet_110_Stoke_on_Trent,_Published_1947.jpg)).
 4. **July 1979 Stoniers bus breasting the rise at Ivy House Bridge on the Leek Road corridor (Geograph 7449824)** — Alan Murray-Rust, CC BY-SA 2.0 ([Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Breasting_the_rise_%E2%80%93_1979_-_geograph.org.uk_-_7449824.jpg)).
@@ -322,6 +322,25 @@ Added alongside the existing archive images with full structured provenance (<!-
 126. **Eaves Lane in Bucknall and Abbey Hulton near Bucknall Hospital, July 2013 (Geograph 3568354)** — David Weston, CC BY-SA 2.0 ([Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Eaves_Lane,_Abbey_Hulton_-_geograph.org.uk_-_3568354.jpg)).
 127. **Disused mineral railway bridge near Eaton Park and Bucknall, May 2020 (Geograph 6487779)** — Brian Deegan, CC BY-SA 2.0 ([Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Disused_Railway_Line_Bridge_,_Eaton_park_-_geograph.org.uk_-_6487779.jpg)).
 128. **Leek Road (A52) approach through Bucknall toward the city corridor, July 2014 (Geograph 4068614)** — JThomas, CC BY-SA 2.0 ([Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Leek_Road_(A52)_-_geograph.org.uk_-_4068614.jpg)).
+129. **12 July 2014 view of Dividy Road (A5272, renamed from Longton Road between 1951 and 1955) in Bucknall** — JThomas, CC BY-SA 2.0 ([Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Dividy_Road_(A5272)_-_geograph.org.uk_-_4068649.jpg)).
+130. **24 July 2013 view of Gladwyn Street, Bucknall (attested under its renamed street name in the 1966 London Gazette)** — David Weston, CC BY-SA 2.0 ([Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Gladwyn_Street,_Bucknall_-_geograph.org.uk_-_3568463.jpg)).
+131. **12 July 2014 view along Anchor Road (B5039) through the former Adderley Green colliery corridor** — JThomas, CC BY-SA 2.0 ([Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Anchor_Road,_Adderley_Green_(B5039)_-_geograph.org.uk_-_4068718.jpg)).
+132. **20 April 1962 Ben Brooksbank photograph of the remains of Biddulph Station on the Biddulph Valley Railway** — Ben Brooksbank, CC BY-SA 2.0 ([Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Biddulph_Station_(remains)_-_geograph.org.uk_-_1797404.jpg)).
+133. **20 May 2020 view along the former Biddulph Valley Railway trackbed corridor** — Brian Deegan, CC BY-SA 2.0 ([Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Biddulph_Valley_Railway_line_-_geograph.org.uk_-_6483738.jpg)).
+134. **20 April 1962 Ben Brooksbank photograph of Black Bull Station remains on the Biddulph Valley Railway** — Ben Brooksbank, CC BY-SA 2.0 ([Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Black_Bull_Station_(remains)_-_geograph.org.uk_-_1810541.jpg)).
+135. **January 2006 view of the memorial colliery pithead wheels at Berryhill Fields overlooking the Adderley Green and Mossfield coalfield** — Steven Birks, CC BY-SA 2.0 ([Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Colliery_pithead_Wheels_at_Berryhill_Fields_-_geograph.org.uk_-_331953.jpg)).
+136. **20 December 2015 view of the colliery pithead wheels monument at Berryhill Fields, Fenton Park** — Stu JP, CC BY-SA 2.0 ([Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Colliery_pithead_wheels_at_Berryhill_Fields,_Fenton_Park_(geograph_4769094).jpg)).
+137. **27 May 2011 view of the disused Biddulph Valley railway trackbed north of Bucknall** — Roger Kidd, CC BY-SA 2.0 ([Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Disused_railway_north_of_Bucknall,_Stoke-on-Trent_-_geograph.org.uk_-_2484131.jpg)).
+138. **27 May 2011 view along the wooded cutting of the disused railway north of Bucknall** — Roger Kidd, CC BY-SA 2.0 ([Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Disused_railway_north_of_Bucknall,_Stoke-on-Trent_-_geograph.org.uk_-_2484146.jpg)).
+139. **20 December 2015 view of the Fenton Park Miners’ Poem memorial off Dividy Road commemorating local collieries** — Stu JP, CC BY-SA 2.0 ([Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Fenton_Park_Miners%27_Poem_(off_Dividy_Road)_-_geograph.org.uk_-_4769080.jpg)).
+140. **27 May 2011 view of the overgrown Biddulph Valley railway line north of Bucknall** — Roger Kidd, CC BY-SA 2.0 ([Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Overgrown_railway_line_north_of_Bucknall,_Stoke-on-Trent_-_geograph.org.uk_-_2484242.jpg)).
+141. **12 July 2014 view of the former mineral railway greenway path off Anchor Road, Adderley Green** — JThomas, CC BY-SA 2.0 ([Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Path_off_Anchor_Road,_Adderley_Green_-_geograph.org.uk_-_4068716.jpg)).
+142. **25 May 2017 view of Bucknall Old Road bordering the southern perimeter of Northwood Park, Hanley** — David Weston, CC BY-SA 2.0 ([Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Bucknall_Old_Road,_Hanley_-_geograph.org.uk_-_5404973.jpg)).
+143. **25 May 2017 view of Dyke Street on the Northwood Park perimeter in Hanley** — David Weston, CC BY-SA 2.0 ([Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Dyke_Street,_Hanley_-_geograph.org.uk_-_5405134.jpg)).
+144. **31 July 2015 view of housing in Monsal Grove adjacent to Northwood Park, Stoke-on-Trent** — Roger Kidd, CC BY-SA 2.0 ([Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Housing_in_Monsal_Grove,_Northwood,_Stoke-on-Trent_-_geograph.org.uk_-_5579831.jpg)).
+145. **4 December 2014 view of housing on Eaton Street beside the Northwood Park boundary (TNA HLG 49/414 site)** — Alex McGregor, CC BY-SA 2.0 ([Wikimedia Commons](https://commons.wikimedia.org/wiki/File:New_housing,_Eaton_Street_-_geograph.org.uk_-_4279971.jpg)).
+146. **1 August 2013 view of Oak Street on the Northwood School perimeter in Birches Head / Northwood** — David Weston, CC BY-SA 2.0 ([Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Oak_Street,_Birches_Head_-_geograph.org.uk_-_3579086.jpg)).
+147. **21 February 2014 view of Turner Street adjacent to Northwood School and Holy Trinity Church** — David Weston, CC BY-SA 2.0 ([Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Turner_Street,_Birches_Head_-_geograph.org.uk_-_3856112.jpg)).
 <!-- sync:section-4d-credits:end -->
 
 ````carousel
@@ -580,6 +599,44 @@ Added alongside the existing archive images with full structured provenance (<!-
 ![Disused mineral railway bridge near Eaton Park and Bucknall, May 2020 (Geograph 6487779)](../public/images/commons_2020_disused_railway_bridge_eaton_park_6487779.jpg)
 <!-- slide -->
 ![Leek Road (A52) approach through Bucknall toward the city corridor, July 2014 (Geograph 4068614)](../public/images/commons_2014_leek_road_a52_4068614.jpg)
+<!-- slide -->
+![12 July 2014 view of Dividy Road (A5272, renamed from Longton Road between 1951 and 1955) in Bucknall](../public/images/commons_2014_dividy_road_bucknall_4068649.jpg)
+<!-- slide -->
+![24 July 2013 view of Gladwyn Street, Bucknall (attested under its renamed street name in the 1966 London Gazette)](../public/images/commons_2013_gladwyn_street_bucknall_3568463.jpg)
+<!-- slide -->
+![12 July 2014 view along Anchor Road (B5039) through the former Adderley Green colliery corridor](../public/images/commons_2014_anchor_road_adderley_green_4068718.jpg)
+<!-- slide -->
+![20 April 1962 Ben Brooksbank photograph of the remains of Biddulph Station on the Biddulph Valley Railway](../public/images/commons_1962_biddulph_station_remains_1797404.jpg)
+<!-- slide -->
+![20 May 2020 view along the former Biddulph Valley Railway trackbed corridor](../public/images/commons_2020_biddulph_valley_railway_line_6483738.jpg)
+<!-- slide -->
+![20 April 1962 Ben Brooksbank photograph of Black Bull Station remains on the Biddulph Valley Railway](../public/images/commons_1962_black_bull_station_remains_1810541.jpg)
+<!-- slide -->
+![January 2006 view of the memorial colliery pithead wheels at Berryhill Fields overlooking the Adderley Green and Mossfield coalfield](../public/images/commons_2006_berryhill_pithead_wheels_331953.jpg)
+<!-- slide -->
+![20 December 2015 view of the colliery pithead wheels monument at Berryhill Fields, Fenton Park](../public/images/commons_2015_berryhill_pithead_wheels_4769094.jpg)
+<!-- slide -->
+![27 May 2011 view of the disused Biddulph Valley railway trackbed north of Bucknall](../public/images/commons_2011_disused_railway_north_bucknall_2484131.jpg)
+<!-- slide -->
+![27 May 2011 view along the wooded cutting of the disused railway north of Bucknall](../public/images/commons_2011_disused_railway_north_bucknall_2484146.jpg)
+<!-- slide -->
+![20 December 2015 view of the Fenton Park Miners’ Poem memorial off Dividy Road commemorating local collieries](../public/images/commons_2015_fenton_park_miners_poem_4769080.jpg)
+<!-- slide -->
+![27 May 2011 view of the overgrown Biddulph Valley railway line north of Bucknall](../public/images/commons_2011_overgrown_railway_north_bucknall_2484242.jpg)
+<!-- slide -->
+![12 July 2014 view of the former mineral railway greenway path off Anchor Road, Adderley Green](../public/images/commons_2014_path_anchor_road_adderley_green_4068716.jpg)
+<!-- slide -->
+![25 May 2017 view of Bucknall Old Road bordering the southern perimeter of Northwood Park, Hanley](../public/images/commons_2017_bucknall_old_road_northwood_5404973.jpg)
+<!-- slide -->
+![25 May 2017 view of Dyke Street on the Northwood Park perimeter in Hanley](../public/images/commons_2017_dyke_street_northwood_5405134.jpg)
+<!-- slide -->
+![31 July 2015 view of housing in Monsal Grove adjacent to Northwood Park, Stoke-on-Trent](../public/images/commons_2015_monsal_grove_northwood_5579831.jpg)
+<!-- slide -->
+![4 December 2014 view of housing on Eaton Street beside the Northwood Park boundary (TNA HLG 49/414 site)](../public/images/commons_2014_eaton_street_northwood_4279971.jpg)
+<!-- slide -->
+![1 August 2013 view of Oak Street on the Northwood School perimeter in Birches Head / Northwood](../public/images/commons_2013_oak_street_northwood_3579086.jpg)
+<!-- slide -->
+![21 February 2014 view of Turner Street adjacent to Northwood School and Holy Trinity Church](../public/images/commons_2014_turner_street_northwood_3856112.jpg)
 ````
 
 ---

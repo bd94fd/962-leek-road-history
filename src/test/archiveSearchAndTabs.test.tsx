@@ -52,8 +52,8 @@ describe('962 Leek Road House History Archive — Archive search & tab workflow 
 
     // Timeline era filter & keyword search
     const edwardianCount = TIMELINE.filter((ev) => ev.era === 'Edwardian & WWI').length;
-    expect(TIMELINE).toHaveLength(46);
-    expect(edwardianCount).toBe(6);
+    expect(TIMELINE).toHaveLength(52);
+    expect(edwardianCount).toBe(7);
     const edwardianBtn = screen.getByRole('button', {
       name: new RegExp(`Edwardian & WWI \\(${edwardianCount}\\)`, 'i'),
     });
@@ -416,8 +416,8 @@ describe('962 Leek Road House History Archive — Archive search & tab workflow 
   });
 
   it('indexes all 53 MAP_LANDMARKS, supports combobox keyboard navigation, and deep-links to focused records with highlight', async () => {
-    // All 53 landmarks are searchable under Historic Map
-    expect(MAP_LANDMARKS).toHaveLength(53);
+    // All 55 landmarks are searchable under Historic Map
+    expect(MAP_LANDMARKS).toHaveLength(55);
     const ivyGroups = searchArchive('Ivy House');
     const mapGroup = ivyGroups.find((g) => g.section === 'Historic Map');
     expect(mapGroup).toBeTruthy();
