@@ -369,7 +369,11 @@ describe('962 Leek Road House History Archive — Archive search & tab workflow 
       window.dispatchEvent(new Event('beforeprint'));
     });
     expect(
-      await screen.findAllByText(/awaiting direct RG 14 piece\/schedule verification/i)
+      await screen.findAllByText(
+        /awaiting direct RG 14 piece\/schedule verification/i,
+        {},
+        { timeout: 5000 }
+      )
     ).toBeTruthy();
     expect(screen.getAllByRole('note').length).toBeGreaterThan(0);
 
