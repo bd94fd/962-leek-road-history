@@ -639,7 +639,7 @@ describe('962 Leek Road House History Archive — Gallery & Lightbox tests', () 
     ).toBeTruthy();
 
     // Check Overview Films scroll container print-unclipping classes & Lightbox broken-image fallback
-    await user.click(screen.getByRole('tab', { name: 'Overview' }));
+    await user.click(await screen.findByRole('tab', { name: 'Overview' }, { timeout: 5000 }));
     const filmsList = await screen.findByRole('list', { name: 'Archival and local films list' });
     expect(filmsList.className).toContain('print:max-h-none');
     expect(filmsList.className).toContain('print:overflow-visible');

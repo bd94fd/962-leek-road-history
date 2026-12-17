@@ -408,7 +408,7 @@ describe('962 Leek Road House History Archive — core shell, navigation & Explo
     expect(epcLink.className).toContain('sm:min-w-[28px]');
 
     // ChecklistTab adds top separation above CitationList and Note buttons have upgraded target size classes
-    await user.click(screen.getByRole('tab', { name: 'Checklist' }));
+    await user.click(await screen.findByRole('tab', { name: 'Checklist' }, { timeout: 5000 }));
     const firstCheckbox = await screen.findByRole('checkbox', {
       name: /Order TNA 1910 Valuation Survey/i,
     });

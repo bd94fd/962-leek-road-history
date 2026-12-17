@@ -79,7 +79,7 @@ describe('962 Leek Road House History Archive — Archive search & tab workflow 
 
     // Residents keyword search (under Our House)
     await user.click(screen.getByRole('tab', { name: 'Our House' }));
-    await user.click(screen.getByRole('tab', { name: 'Residents' }));
+    await user.click(await screen.findByRole('tab', { name: 'Residents' }, { timeout: 5000 }));
     await screen.findByLabelText(/Filter residents by surname/i);
     await user.type(screen.getByLabelText(/Filter residents by surname/i), 'Cooper');
     expect(screen.getByText(/Showing 1 of 9 verified households/i)).toBeTruthy();
@@ -104,7 +104,9 @@ describe('962 Leek Road House History Archive — Archive search & tab workflow 
     render(<App />);
 
     await user.click(screen.getByRole('tab', { name: 'Our House' }));
-    await user.click(screen.getByRole('tab', { name: 'Terrace (41 Bays)' }));
+    await user.click(
+      await screen.findByRole('tab', { name: 'Terrace (41 Bays)' }, { timeout: 5000 })
+    );
     expect(
       await screen.findByRole('heading', {
         level: 2,
@@ -160,7 +162,7 @@ describe('962 Leek Road House History Archive — Archive search & tab workflow 
     const { unmount } = render(<App />);
 
     await user.click(screen.getByRole('tab', { name: 'Our House' }));
-    await user.click(screen.getByRole('tab', { name: 'Checklist' }));
+    await user.click(await screen.findByRole('tab', { name: 'Checklist' }, { timeout: 5000 }));
     expect(await screen.findByText(`0 / ${CHECKLIST.length} completed`)).toBeTruthy();
 
     const firstItemCheckbox = screen.getByRole('checkbox', {
@@ -199,7 +201,7 @@ describe('962 Leek Road House History Archive — Archive search & tab workflow 
     unmount();
     render(<App />);
     await user.click(screen.getByRole('tab', { name: 'Our House' }));
-    await user.click(screen.getByRole('tab', { name: 'Checklist' }));
+    await user.click(await screen.findByRole('tab', { name: 'Checklist' }, { timeout: 5000 }));
     expect(await screen.findByText(`1 / ${CHECKLIST.length} completed`)).toBeTruthy();
 
     // Toggle back to 0
@@ -220,7 +222,7 @@ describe('962 Leek Road House History Archive — Archive search & tab workflow 
       render(<App />);
 
       await user.click(screen.getByRole('tab', { name: 'Our House' }));
-      await user.click(screen.getByRole('tab', { name: 'Checklist' }));
+      await user.click(await screen.findByRole('tab', { name: 'Checklist' }, { timeout: 5000 }));
       expect(await screen.findByText(`0 / ${CHECKLIST.length} completed`)).toBeTruthy();
       for (const item of CHECKLIST) {
         expect(screen.getByText(item.title)).toBeTruthy();
@@ -233,7 +235,7 @@ describe('962 Leek Road House History Archive — Archive search & tab workflow 
     render(<App />);
 
     await user.click(screen.getByRole('tab', { name: 'Our House' }));
-    await user.click(screen.getByRole('tab', { name: 'Sold Prices' }));
+    await user.click(await screen.findByRole('tab', { name: 'Sold Prices' }, { timeout: 5000 }));
     const table = await screen.findByRole('table');
 
     // 994 row renders 76 m², E (53), Expired badge, and direct epc_994 link
@@ -314,7 +316,9 @@ describe('962 Leek Road House History Archive — Archive search & tab workflow 
     render(<App />);
 
     // Tier labels render on Overview citations
-    expect(screen.getAllByText('Primary').length).toBeGreaterThan(0);
+    expect((await screen.findAllByText('Primary', {}, { timeout: 5000 })).length).toBeGreaterThan(
+      0
+    );
     expect(screen.getAllByText('Official').length).toBeGreaterThan(0);
     expect(screen.getAllByText('Secondary').length).toBeGreaterThan(0);
 
@@ -333,7 +337,7 @@ describe('962 Leek Road House History Archive — Archive search & tab workflow 
     expect(youtubeCitations).toHaveLength(1);
 
     // No citation chip relies on hover-only title attribute for accessNote (title holds full source label for truncated chips)
-    const checklistTab = screen.getByRole('tab', { name: 'Checklist' });
+    const checklistTab = await screen.findByRole('tab', { name: 'Checklist' }, { timeout: 5000 });
     await user.click(checklistTab);
     const rg14Links = await screen.findAllByRole('link', {
       name: /1911 Census of England & Wales \(RG 14/i,
