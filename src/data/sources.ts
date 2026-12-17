@@ -5262,6 +5262,38 @@ export const SOURCES = {
     archiveRef: 'Geograph 6105684',
     url: 'https://commons.wikimedia.org/wiki/File:The_Caldon_Canal_at_Stockton_Brook_-_geograph.org.uk_-_6105684.jpg',
   },
+  oldvelodromes_finney_gardens: {
+    id: 'oldvelodromes_finney_gardens',
+    label: 'Old Velodromes — Finney Gardens Track, Bucknall (1887–1942)',
+    repository: 'Old Velodromes (citing Staffordshire Advertiser, 14 Feb 1942)',
+    sourceTier: 'secondary',
+    archiveRef: 'Track ID 802 / Staffordshire Advertiser 14 Feb 1942',
+    url: 'https://oldvelodromes.co.uk/HTML%20tracks/802.html',
+  },
+  tandfonline_potteries_sport: {
+    id: 'tandfonline_potteries_sport',
+    label: 'The Development of Sport in the Potteries during the Nineteenth Century (2021)',
+    repository: 'Taylor & Francis Online (The International Journal of the History of Sport)',
+    sourceTier: 'secondary',
+    archiveRef: 'DOI: 10.1080/0047729X.2021.1921427',
+    url: 'https://www.tandfonline.com/doi/full/10.1080/0047729X.2021.1921427',
+  },
+  thepotteries_ivy_house_mill: {
+    id: 'thepotteries_ivy_house_mill',
+    label: 'thepotteries.org — Ivy House Paper Mill (Fourdrinier & Brittains Ltd, est. 1827)',
+    repository: 'thepotteries.org / Staffordshire Past Track',
+    sourceTier: 'secondary',
+    archiveRef: 'Past Track 50028 / 38453',
+    url: 'https://www.thepotteries.org/photo_wk/213.htm',
+  },
+  thepotteries_eagle_pottery: {
+    id: 'thepotteries_eagle_pottery',
+    label: 'thepotteries.org — J. & G. Meakin Eagle Pottery, Ivy House (1859–2004)',
+    repository: 'thepotteries.org',
+    sourceTier: 'secondary',
+    archiveRef: 'Eagle Pottery, Ivy House / Hanley',
+    url: 'https://www.thepotteries.org/works/hanley/eagle_pottery.htm',
+  },
 } as const satisfies Record<string, SourceRecord>;
 
 export type SourceId = keyof typeof SOURCES;
