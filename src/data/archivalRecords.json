@@ -1666,16 +1666,16 @@
       "id": "cat-hansard-1881-lilly-dale",
       "recordType": "archive_slot",
       "repositoryCode": "HANSARD",
-      "archiveReference": "HC Deb 13 May 1881 (db94ca3f-338e-45b8-96a0-38025a3c42c3)",
+      "archiveReference": "HC Deb 13 May 1881, vol. 261, cols. 404–405 (db94ca3f-338e-45b8-96a0-38025a3c42c3)",
       "transcriptionStatus": "verified",
       "evidenceConfidence": "verified",
-      "sourceCitation": "House of Commons Hansard, 13 May 1881: Lilly Dale Colliery explosion, Bucknall.",
-      "sourceUrl": "https://hansard.parliament.uk/commons/1881-05-13/debates/db94ca3f-338e-45b8-96a0-38025a3c42c3",
+      "sourceCitation": "House of Commons Hansard, 13 May 1881, vol. 261, cols. 404–405: Coal Mines Regulation Act — Lilly Dale Colliery.",
+      "sourceUrl": "https://api.parliament.uk/historic-hansard/commons/1881/may/13/coal-mines-regulation-act-lilly-dale",
       "sourceIds": [
         "hansard_1881_lilly_dale"
       ],
-      "transcriptionText": "Parliamentary question on 13 May 1881 concerning the Lilly Dale Colliery explosion at Bucknall in which 7 miners were killed.",
-      "notes": "Verified parliamentary record of local coalfield mortality."
+      "transcriptionText": "Parliamentary question on 13 May 1881 (HC Deb vol. 261, cols. 404–405) concerning the Lilly Dale Colliery explosion at Bucknall (interim figure of at least 7 killed), noting Lilly Dale worked without a certificated manager (permitted because ~12 men were normally employed) and that the owner had been fined £30 for negligence.",
+      "notes": "Verified primary parliamentary record of local coalfield mortality and regulatory oversight. Hansard does not name Enoch Perrins; owner attribution is sourced to DMM/NMRS and the 1884 C.4430 return."
     },
     {
       "id": "cat-gazette-1881-railway-bill",
@@ -3139,36 +3139,39 @@
       "archiveReference": "Past Track 16477 (3 May 1831) · Mineral Statistics 1856 pp. 168–169 · C.4430 (1884) pp. 136–137 · GB 172 S/2138",
       "transcriptionStatus": "verified",
       "evidenceConfidence": "verified",
-      "sourceCitation": "Staffordshire Past Track 16477 (3 May 1831 coal-masters notice); Mineral Statistics (1856, pp. 168–169); Mining & Mineral Statistics (1884, C.4430 pp. 136–137); Keele Sneyd Papers GB 172 S/2138 (1876–79); NSMG abandoned-mine plans 2426, 2801, 3193, 7423.",
+      "sourceCitation": "Staffordshire Past Track 16477 (3 May 1831 coal-masters notice); Mineral Statistics (1856, pp. 168–169); Mining & Mineral Statistics (1884, C.4430 pp. 136–137); Keele Sneyd Papers GB 172 S/2138 (1876–79); BGS/MRA Mine Plans OGC API 21923059 (2467, correcting NSMG 2426), 21924424 (2801), 21925264 (3193), 21918218 (7423).",
       "sourceUrl": "https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=16477",
       "sourceIds": [
         "pasttrack_16477_1831_coal_masters",
         "mineral_statistics_1856_bucknall",
         "mining_mineral_statistics_1884_c4430",
         "keele_sneyd_s2138_lillydale",
+        "bgs_mra_lillydale_plans",
         "nsmg_lillydale_abandoned_plans"
       ],
-      "transcriptionText": "Visually inspected 3 May 1831 coal-masters notice lists both William Forrister and John Forrister. Official 1856 Mineral Statistics (pp. 168–169) record Harp & Wain at Brownfield and Robert Forrister at Bucknall (with c.1856 founding operators Forrester, Gerrard & Hawkes at Lilly Dale). The 1884 Mining & Mineral Statistics return (C.4430 pp. 136–137) records Townsend (Holdcroft & Co.), Lilly Dale (E. Perrins), Ubberley Hall (Harp & Co.), Brownsfield (Booth & Sons), and Standing's Bucknall (Elijah Lingard Standing). Keele Sneyd Papers preserve Lilly Dale Bullhurst accounts (GB 172 S/2138, 1876–79) and estate-office mine-plan links; NSMG abandoned-mine plans list 2426 (Cockshead, 19 May 1890; noting MineArchive's unresolved 1881 discrepancy), 2801 (Banbury, July 1892), 3193 (Little Row, March 1894), and 7423 (Brick Kiln, 16 Jan 1922).",
-      "notes": "Establishes the primary and official 1831–1884 Bucknall colliery sequence and abandoned-mine plan retrieval routes."
+      "transcriptionText": "Visually inspected 3 May 1831 coal-masters notice lists both William Forrister and John Forrister. Official 1856 Mineral Statistics (pp. 168–169) record Harp & Wain at Brownfield and Robert Forrister at Bucknall (with c.1856 founding operators Forrester, Gerrard & Hawkes at Lilly Dale). The 1884 Mining & Mineral Statistics return (C.4430 pp. 136–137) records Townsend (Holdcroft & Co.), Lilly Dale (E. Perrins), Ubberley Hall (Harp & Co.), Brownsfield (Booth & Sons), and Standing's Bucknall (Elijah Lingard Standing). Keele Sneyd Papers preserve Lilly Dale Bullhurst accounts (GB 172 S/2138, 1876–79) and estate-office mine-plan links. Official BGS/MRA OGC API mine-plan records verify MRA catalogue number 2467 (item 21923059, Cockshead seam, abandoned 1890, 1:792 — correcting NSMG Mould's Pits 2426; MineArchive's unresolved 1881 discrepancy noted), 2801 (item 21924424, Banbury, 1892, 1:792), 3193 (item 21925264, Little Row, 1894, 1:792), and 7423 (item 21918218, Brick-kiln, 1922, 1:1,584); all four have has_public_visible_scans_yn = 'N', original plans are uninspected, and MRA's 27 Feb 2026 terms exclude scanned plans from the Open Government Licence and prohibit AI/ML input or unauthorised website reproduction.",
+      "notes": "Establishes the primary and official 1831–1884 Bucknall colliery sequence and verified BGS/MRA abandoned-mine plan catalogue numbers."
     },
     {
       "id": "rec-lillydale-colliery-disasters-1881-1883",
       "recordType": "archive_slot",
       "repositoryCode": "HANSARD",
-      "archiveReference": "C.3241 (Durham RO D/DMA 21/1/10) · C.4078 p. 34 Acc. 34 (D/DMA 21/1/12) · NMRS & DMM u1881-03 / u44602",
+      "archiveReference": "HC Deb 13 May 1881 vol. 261 cols. 404–405 · C.3241 (D/DMA 21/1/10) · C.4078 p. 34 Acc. 34 (D/DMA 21/1/12 vs D/DMA 265) · TNA POWE 7 (C11824) · NMRS & DMM u1881-03 / u44602",
       "transcriptionStatus": "verified",
       "evidenceConfidence": "verified",
-      "sourceCitation": "HM Inspectors of Mines Reports C.3241 (1881, Durham RO D/DMA 21/1/10) & C.4078 (1883, p. 34 Accident No. 34, D/DMA 21/1/12); Hansard 13 May 1881; NMRS & Durham Mining Museum (u1881-03, u44602).",
+      "sourceCitation": "HM Inspectors of Mines Reports C.3241 (1881, Durham RO D/DMA 21/1/10) & C.4078 (1883, p. 34 Accident No. 34, D/DMA 21/1/12 vs legacy DMM ref D/DMA 265); TNA POWE 7 (C11824); Hansard 13 May 1881 vol. 261 cols. 404–405; NMRS, St Mary's Bucknall MIs (B55/B68), & Durham Mining Museum (u1881-03, u44602).",
       "sourceUrl": "https://nmrs.org.uk/mines-map/accidents-disasters/staffordshire/lillydale-colliery-inrush-and-explosion-hanley-1881/",
       "sourceIds": [
         "mines_inspector_1881_c3241",
         "mines_inspector_1883_c4078",
+        "tna_powe7_c11824",
         "hansard_1881_lilly_dale",
         "nmrs_1881_lillydale",
+        "bucknall_st_mary_mis",
         "dmm_1883_lillydale_u44602"
       ],
-      "transcriptionText": "The 3 May 1881 Lillydale Colliery inrush and explosion caused 9 fatalities (corroborated by NMRS and Durham Mining Museum u1881-03, updating the 13 May 1881 Hansard interim figure of 'at least 7'; unresolved Tabiner/Phyllis spelling discrepancies noted). Distinct roles are recorded for Abbey Terrace butty Joseph Biddulph and inquest witness William Biddulph (with William's unverified 1890 manager certificate No. 940 lead), alongside 17-year-old Samuel Biddulph and Elizabeth Biddulph at 22 Abbey Terrace in 1890 (Bucknall MIs B55/B68). The inquest was held at the Red Lion Inn (266 Ruxley Road, ~200 m from SJ 906 471). A second fatal accident occurred on 31 December 1883 when W. Moore (aged 15) fell off the cage into the sump (C.4078 p. 34, Accident No. 34, DMM u44602).",
-      "notes": "Upgrades 1881 Lillydale coverage from Hansard's interim count to the corroborated 9 fatalities and documents the 1883 fatality and Durham RO C.3241 / C.4078 retrieval routes."
+      "transcriptionText": "The 3 May 1881 Lillydale Colliery inrush and explosion caused 9 fatalities (corroborated by NMRS and Durham Mining Museum u1881-03, updating the 13 May 1881 Hansard vol. 261 cols. 404–405 interim figure of 'at least 7', which recorded that Lilly Dale worked without a certificated manager as ~12 men were normally employed and the owner had been fined £30 for negligence—owner Enoch Perrins is attributed via DMM/NMRS and 1884 C.4430 rather than Hansard; unresolved Tabiner/Phyllis spelling discrepancies noted). NMRS records distinct roles for brothers Joseph Biddulph (butty of Abbey Terrace, Leek Road) and William Biddulph (butty/inquest witness, with William's unverified 1890 manager certificate No. 940 lead), and William & Mary's 17-year-old son Samuel Biddulph (horseman killed 3 May 1881; St Mary's Bucknall MIs B55/B68 also record Elizabeth, wife of Joseph, at 22 Abbey Terrace d. 16 Oct 1890 aged 46, Joseph d. 15 Oct 1893 aged 53 at 15 Vine St, Hanley, and Samuel d. 3 May 1881 aged 17—gravestone photographs and modern Leek Road house-number equivalence remain unverified). The inquest was held at the Red Lion Inn (266 Ruxley Road, ~200 m from SJ 906 471). A second fatal accident occurred on 31 December 1883 when W. Moore (also spelled 'Moor' in North Staffs casualty lists, aged 15) fell off the cage into the sump (uninspected C.4078 p. 34, Accident No. 34, DMM u44602; exact TNA POWE 7 C11824 piece number for 1883 unconfirmed and Durham RO D/DMA 21/1/12 vs legacy DMM D/DMA 265 unreconciled).",
+      "notes": "Upgrades 1881 Lillydale coverage with verified Hansard vol. 261 cols. 404–405 details, distinct Biddulph family roles and MIs B55/B68 caveats, and TNA POWE 7 (C11824) / uninspected C.4078 archival limits."
     },
     {
       "id": "rec-leek-road-1930s-1950s-archival-routes",
