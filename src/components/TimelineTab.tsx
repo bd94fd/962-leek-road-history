@@ -1,9 +1,9 @@
 import { ChevronDown, ChevronUp, Columns2, Footprints, Layers, MapPin } from 'lucide-react';
-import { useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
+import { memo, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { findComparisonIdsForLandmark, getComparisonPairLabel } from '../data/comparisonPairsIndex';
 import { resolveEvidenceItems, TIMELINE_EVIDENCE } from '../data/evidenceLinks';
 import { GALLERY_BY_FILE } from '../data/galleryData';
-import { LANDMARK_INDEX_BY_ID } from '../data/landmarkIndex';
+import { LANDMARK_INDEX_BY_ID, type LandmarkIndexEntry } from '../data/landmarkIndex';
 import { SOURCES, type SourceId } from '../data/sources';
 import { TIMELINE } from '../data/timelineData';
 import {
@@ -18,7 +18,7 @@ import type { MapUrlParams } from '../utils/hashState';
 import { getVariantAspectRatio, shouldUseArchivalMatte } from '../utils/mediaFraming';
 import { getTimelineRecordId } from '../utils/recordIds';
 import { matchesTimelineQuery, normalizeQuery } from '../utils/searchPredicates';
-import { getWalkingDistanceFromHome } from '../utils/walkingDistance';
+import { getWalkingDistanceFromHome, type WalkingDistanceInfo } from '../utils/walkingDistance';
 import { CitationList, PrintModeContext } from './CitationList';
 import { EmptyFilterState } from './EmptyFilterState';
 import { EvidencePills } from './EvidencePills';
@@ -29,6 +29,290 @@ import { SearchInput } from './SearchInput';
 const ERAS: readonly TimelineEraFilter[] = ['All', ...TIMELINE_ERAS];
 
 const LANDMARKS_BY_ID = LANDMARK_INDEX_BY_ID;
+
+interface PrecomputedTimelineEventMeta {
+  event: TimelineEvent;
+  recordId: string;
+  evidenceItems: GalleryItem[];
+  leadPhoto: GalleryItem | null;
+  useLeadMatte: boolean;
+  landmark: LandmarkIndexEntry | null;
+  walk: WalkingDistanceInfo | null;
+  comparisonPairIds: readonly string[];
+}
+
+const PRECOMPUTED_TIMELINE_META_BY_ID = new Map<string, PrecomputedTimelineEventMeta>(
+  TIMELINE.map((ev) => {
+    const evidenceFiles = TIMELINE_EVIDENCE[ev.id] ?? [];
+    const evidenceItems = resolveEvidenceItems(evidenceFiles);
+    const leadPhoto = evidenceItems[0] ?? null;
+    const useLeadMatte = leadPhoto ? shouldUseArchivalMatte(leadPhoto.variant, 4 / 3) : false;
+    const landmark = ev.landmarkId ? (LANDMARKS_BY_ID.get(ev.landmarkId) ?? null) : null;
+    const walk = landmark ? getWalkingDistanceFromHome(landmark.lat, landmark.lon) : null;
+    const comparisonPairIds = landmark ? findComparisonIdsForLandmark(landmark.id) : [];
+    return [
+      ev.id,
+      {
+        event: ev,
+        recordId: getTimelineRecordId(ev.id),
+        evidenceItems,
+        leadPhoto,
+        useLeadMatte,
+        landmark,
+        walk,
+        comparisonPairIds,
+      },
+    ];
+  })
+);
+
+const ERA_PLATE_ITEMS_BY_ERA: Record<TimelineEraFilter, GalleryItem[]> = Object.fromEntries(
+  (Object.keys(TIMELINE_SPATIAL_LAYERS) as TimelineEraFilter[]).map((era) => [
+    era,
+    resolveEvidenceItems(TIMELINE_SPATIAL_LAYERS[era].eraPlateFiles),
+  ])
+) as Record<TimelineEraFilter, GalleryItem[]>;
+
+interface TimelineCardBodyProps {
+  meta: PrecomputedTimelineEventMeta;
+  isFocused: boolean;
+  isCompactRow: boolean;
+  isExpandedFromCompact: boolean;
+  isPrinting: boolean;
+  onToggleCompactExpand: (eventId: string) => void;
+  onSelectImage?: (item: GalleryItem, items?: GalleryItem[]) => void;
+  onShowOnMap?: (landmarkId: string, eventEra: TimelineEraFilter) => void;
+  onJumpToCompare?: (pairId: string) => void;
+}
+
+const TimelineCardBody = memo(function TimelineCardBody({
+  meta,
+  isFocused,
+  isCompactRow,
+  isExpandedFromCompact,
+  isPrinting,
+  onToggleCompactExpand,
+  onSelectImage,
+  onShowOnMap,
+  onJumpToCompare,
+}: TimelineCardBodyProps) {
+  const {
+    event: ev,
+    evidenceItems,
+    leadPhoto,
+    useLeadMatte,
+    landmark,
+    walk,
+    comparisonPairIds,
+  } = meta;
+
+  if (isCompactRow) {
+    return (
+      <div className="flex items-start justify-between gap-3">
+        <div className="min-w-0 flex-1 space-y-1">
+          <div className="flex flex-wrap items-center gap-1.5">
+            <span className="text-xs font-bold tabular-nums px-2 py-0.5 rounded-full bg-[#1E1C1A] text-white">
+              {ev.year}
+            </span>
+            <span className="text-xs font-medium tabular-nums px-2 py-0.5 rounded-full bg-[#EFEAE0] text-[#57524C]">
+              {ev.era}
+            </span>
+            {walk && (
+              <span className="inline-flex items-center gap-1 text-xs font-semibold px-2 py-0.5 rounded-full bg-white border border-[#E5DEC9] text-[#1F4E5F]">
+                <Footprints className="w-3 h-3 text-[#9E3B2E] shrink-0" aria-hidden="true" />
+                <span>{walk.shortLabel}</span>
+              </span>
+            )}
+          </div>
+          <h3 className="text-base font-medium text-[#1E1C1A] leading-snug">{ev.title}</h3>
+          <p className="text-xs text-[#57524C] line-clamp-1">{ev.detail}</p>
+        </div>
+        <button
+          type="button"
+          aria-expanded={false}
+          onClick={() => onToggleCompactExpand(ev.id)}
+          className="shrink-0 inline-flex items-center gap-1 px-2.5 py-1.5 min-h-[36px] rounded-lg bg-white border border-control-border text-xs font-semibold text-[#2B3A4A] hover:bg-[#EFEAE0] transition-colors cursor-pointer"
+        >
+          <span>Expand</span>
+          <ChevronDown className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+        </button>
+      </div>
+    );
+  }
+
+  const hasMultiplePairs = comparisonPairIds.length > 1;
+
+  return (
+    <div className="flex flex-col md:flex-row gap-4">
+      {leadPhoto && (
+        <div className="md:w-44 shrink-0">
+          <button
+            type="button"
+            onClick={() => onSelectImage?.(leadPhoto, evidenceItems)}
+            aria-label={`Inspect archival photograph: ${leadPhoto.caption}`}
+            className={`aspect-[4/3] w-full rounded-lg overflow-hidden border border-control-border group cursor-pointer focus-visible:outline-[#2B3A4A] ${
+              useLeadMatte
+                ? 'flex items-center justify-center bg-[#EFEAE0]/70 p-1.5'
+                : 'block bg-[#EFEAE0]'
+            }`}
+          >
+            <ResponsivePicture
+              file={leadPhoto.file}
+              alt={leadPhoto.alt}
+              variant={leadPhoto.variant}
+              mode="thumbnail"
+              sizes="(min-width: 768px) 176px, 92vw"
+              width={leadPhoto.variant?.width ?? 480}
+              height={leadPhoto.variant?.height ?? 320}
+              loading={isPrinting ? 'eager' : 'lazy'}
+              decoding="async"
+              pictureClassName={
+                useLeadMatte
+                  ? 'flex items-center justify-center w-full h-full'
+                  : 'block w-full h-full'
+              }
+              className={
+                useLeadMatte
+                  ? 'max-w-full max-h-full w-auto h-auto object-contain group-hover:scale-[1.01] transition-transform duration-200 motion-reduce:transform-none'
+                  : 'w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-200 motion-reduce:transform-none'
+              }
+            />
+          </button>
+        </div>
+      )}
+
+      <div className="min-w-0 flex-1 space-y-2">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="flex flex-wrap items-center gap-1.5">
+            <span className="text-xs font-bold tabular-nums px-2.5 py-0.5 rounded-full bg-[#1E1C1A] text-white">
+              {ev.year}
+            </span>
+            <span className="text-xs font-medium tabular-nums px-2.5 py-0.5 rounded-full bg-[#EFEAE0] text-[#57524C]">
+              {ev.era}
+            </span>
+            {walk && (
+              <span className="inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-0.5 rounded-full bg-white border border-[#E5DEC9] text-[#1F4E5F]">
+                <Footprints className="w-3 h-3 text-[#9E3B2E] shrink-0" aria-hidden="true" />
+                <span>{walk.shortLabel}</span>
+              </span>
+            )}
+          </div>
+          {isExpandedFromCompact && !isFocused && (
+            <button
+              type="button"
+              aria-expanded={true}
+              onClick={() => onToggleCompactExpand(ev.id)}
+              className="print-hidden shrink-0 inline-flex items-center gap-1 px-2.5 py-1.5 min-h-[36px] rounded-lg bg-white border border-control-border text-xs font-semibold text-[#2B3A4A] hover:bg-[#EFEAE0] transition-colors cursor-pointer"
+            >
+              <span>Collapse</span>
+              <ChevronUp className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+            </button>
+          )}
+        </div>
+
+        <h3 className="text-lg sm:text-xl font-medium text-[#1E1C1A] leading-snug">{ev.title}</h3>
+        <p className="prose-measure text-[#47423C]">{ev.detail}</p>
+
+        <div className="print-hidden flex flex-wrap items-center gap-2 pt-1">
+          {landmark && onShowOnMap && (
+            <button
+              type="button"
+              onClick={() => onShowOnMap(landmark.id, ev.era)}
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[40px] rounded-xl bg-[#1F4E5F] text-white hover:bg-[#163B49] text-xs font-semibold transition-colors cursor-pointer"
+            >
+              <MapPin className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+              <span>Show on Map ({landmark.shortTitle})</span>
+            </button>
+          )}
+          {comparisonPairIds.length > 0 &&
+            onJumpToCompare &&
+            comparisonPairIds.map((pairId) => (
+              <button
+                key={pairId}
+                type="button"
+                onClick={() => onJumpToCompare(pairId)}
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[40px] rounded-xl bg-[#F8F5EE] text-[#1F4E5F] border border-control-border hover:bg-[#EDE6D6] text-xs font-semibold transition-colors cursor-pointer"
+              >
+                <Columns2 className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                <span>
+                  {hasMultiplePairs
+                    ? `Compare: ${getComparisonPairLabel(pairId)}`
+                    : 'Compare Then & Now'}
+                </span>
+              </button>
+            ))}
+        </div>
+
+        {evidenceItems.length > 0 && (
+          <EvidencePills items={evidenceItems} onSelectImage={onSelectImage} maxVisible={6} />
+        )}
+
+        <TimelineSourcesDisclosure sourceIds={ev.sourceIds} isPrinting={isPrinting} />
+      </div>
+    </div>
+  );
+});
+
+interface TimelineCardProps extends TimelineCardBodyProps {
+  isSynced: boolean;
+  onActivateEvent: (eventId: string) => void;
+}
+
+const TimelineCard = memo(function TimelineCard({
+  meta,
+  isFocused,
+  isSynced,
+  isCompactRow,
+  isExpandedFromCompact,
+  isPrinting,
+  onActivateEvent,
+  onToggleCompactExpand,
+  onSelectImage,
+  onShowOnMap,
+  onJumpToCompare,
+}: TimelineCardProps) {
+  const handleActivate = useCallback(() => {
+    onActivateEvent(meta.event.id);
+  }, [onActivateEvent, meta.event.id]);
+
+  return (
+    /* biome-ignore lint/a11y/useKeyWithClickEvents: keyboard users sync era map via onFocus on tabIndex=-1 article and inner controls */
+    <article
+      data-record-id={meta.recordId}
+      tabIndex={-1}
+      onMouseEnter={handleActivate}
+      onFocus={handleActivate}
+      onClick={handleActivate}
+      className={`relative scroll-target-record rounded-xl border transition-colors ${
+        isCompactRow ? 'px-3.5 py-2.5 sm:px-4 sm:py-3' : 'p-4 sm:p-5'
+      } focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2B3A4A] ${
+        isFocused
+          ? 'bg-[#9E3B2E]/10 border-[#9E3B2E] ring-2 ring-[#9E3B2E]'
+          : isSynced
+            ? 'bg-[#F7F4EE] border-[#9E3B2E]/60'
+            : 'bg-[#F7F4EE]/60 border-[#DFD8CC]'
+      }`}
+    >
+      <span
+        aria-hidden="true"
+        className={`absolute -left-[25px] sm:-left-[33px] ${
+          isCompactRow ? 'top-3.5' : 'top-5'
+        } w-3.5 h-3.5 rounded-full bg-[#9E3B2E] ring-4 ring-white`}
+      />
+      <TimelineCardBody
+        meta={meta}
+        isFocused={isFocused}
+        isCompactRow={isCompactRow}
+        isExpandedFromCompact={isExpandedFromCompact}
+        isPrinting={isPrinting}
+        onToggleCompactExpand={onToggleCompactExpand}
+        onSelectImage={onSelectImage}
+        onShowOnMap={onShowOnMap}
+        onJumpToCompare={onJumpToCompare}
+      />
+    </article>
+  );
+});
 
 function getPinLabelPositionClasses(placement: SpatialPinLabelPlacement = 'top'): string {
   switch (placement) {
@@ -235,12 +519,12 @@ export default function TimelineTab({
     selectedEra !== 'All' ? selectedEra : (activeEvent?.era ?? 'All');
   const spatialLayer = TIMELINE_SPATIAL_LAYERS[effectiveSpatialEra];
 
-  // Clear any stored plate override whenever the active spatial era changes so returning
-  // to an earlier era opens on its primary plate with calibrated landmark pins.
-  // biome-ignore lint/correctness/useExhaustiveDependencies: intentional reset when effectiveSpatialEra changes
-  useEffect(() => {
+  // Clear any stored plate override whenever the active spatial era leaves the override's era
+  // so returning to an earlier era opens on its primary plate with calibrated landmark pins,
+  // without scheduling extra post-commit renders when overrideMapFile is already null.
+  if (overrideMapFile !== null && overrideMapFile.era !== effectiveSpatialEra) {
     setOverrideMapFile(null);
-  }, [effectiveSpatialEra]);
+  }
 
   const validSpatialMapFiles = [spatialLayer.mapFile, ...spatialLayer.alternateMapFiles];
   const activeMapFile =
@@ -251,10 +535,39 @@ export default function TimelineTab({
       : spatialLayer.mapFile;
   const activeMapItem =
     GALLERY_BY_FILE.get(activeMapFile) ?? GALLERY_BY_FILE.get(spatialLayer.mapFile);
-  const eraStripItems = useMemo(
-    () => resolveEvidenceItems(spatialLayer.eraPlateFiles),
-    [spatialLayer.eraPlateFiles]
+
+  const spatialMapStateRef = useRef({ effectiveSpatialEra, activeMapFile });
+  spatialMapStateRef.current = { effectiveSpatialEra, activeMapFile };
+
+  const handleActivateEvent = useCallback((eventId: string) => {
+    setActiveEventId(eventId);
+  }, []);
+
+  const handleToggleCompactExpand = useCallback((eventId: string) => {
+    setExpandedCompactIds((prev) => {
+      const next = new Set(prev);
+      if (next.has(eventId)) {
+        next.delete(eventId);
+      } else {
+        next.add(eventId);
+      }
+      return next;
+    });
+  }, []);
+
+  const handleCardShowOnMap = useCallback(
+    (landmarkId: string, eventEra: TimelineEraFilter) => {
+      if (!onJumpToMap) return;
+      const { effectiveSpatialEra: currentEra, activeMapFile: currentFile } =
+        spatialMapStateRef.current;
+      onJumpToMap(
+        landmarkId,
+        resolveTimelineMapHandoff(eventEra, eventEra === currentEra ? currentFile : undefined)
+      );
+    },
+    [onJumpToMap]
   );
+  const eraStripItems = ERA_PLATE_ITEMS_BY_ERA[effectiveSpatialEra];
   const activeMapHandoff = useMemo(
     () => resolveTimelineMapHandoff(effectiveSpatialEra, activeMapFile),
     [effectiveSpatialEra, activeMapFile]
@@ -437,8 +750,9 @@ export default function TimelineTab({
             className="order-2 lg:order-1 lg:col-span-7 relative border-l-2 border-[#DFD8CC] ml-2 sm:ml-3 space-y-5 pl-4 sm:pl-6"
           >
             {filteredEvents.map((ev) => {
-              const recordId = getTimelineRecordId(ev.id);
-              const isFocused = focusedItemId === recordId;
+              const meta = PRECOMPUTED_TIMELINE_META_BY_ID.get(ev.id);
+              if (!meta) return null;
+              const isFocused = focusedItemId === meta.recordId;
               const isSynced = activeEventId === ev.id;
               const isCompactRow =
                 !isPrinting &&
@@ -449,224 +763,22 @@ export default function TimelineTab({
                 !isPrinting &&
                 scanDensity === 'compact' &&
                 (isFocused || expandedCompactIds.has(ev.id));
-              const evidenceFiles = TIMELINE_EVIDENCE[ev.id] ?? [];
-              const evidenceItems = resolveEvidenceItems(evidenceFiles);
-              const leadPhoto = evidenceItems[0] ?? null;
-              const landmarkId = ev.landmarkId;
-              const landmark = landmarkId ? (LANDMARKS_BY_ID.get(landmarkId) ?? null) : null;
-              const walk = landmark ? getWalkingDistanceFromHome(landmark.lat, landmark.lon) : null;
-              const toggleCompactExpand = () => {
-                setExpandedCompactIds((prev) => {
-                  const next = new Set(prev);
-                  if (next.has(ev.id)) {
-                    next.delete(ev.id);
-                  } else {
-                    next.add(ev.id);
-                  }
-                  return next;
-                });
-              };
 
               return (
-                /* biome-ignore lint/a11y/useKeyWithClickEvents: keyboard users sync era map via onFocus on tabIndex=-1 article and inner controls */
-                <article
+                <TimelineCard
                   key={ev.id}
-                  data-record-id={recordId}
-                  tabIndex={-1}
-                  onMouseEnter={() => setActiveEventId(ev.id)}
-                  onFocus={() => setActiveEventId(ev.id)}
-                  onClick={() => setActiveEventId(ev.id)}
-                  className={`relative scroll-target-record rounded-xl border transition-colors ${
-                    isCompactRow ? 'px-3.5 py-2.5 sm:px-4 sm:py-3' : 'p-4 sm:p-5'
-                  } focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2B3A4A] ${
-                    isFocused
-                      ? 'bg-[#9E3B2E]/10 border-[#9E3B2E] ring-2 ring-[#9E3B2E]'
-                      : isSynced
-                        ? 'bg-[#F7F4EE] border-[#9E3B2E]/60'
-                        : 'bg-[#F7F4EE]/60 border-[#DFD8CC]'
-                  }`}
-                >
-                  <span
-                    aria-hidden="true"
-                    className={`absolute -left-[25px] sm:-left-[33px] ${
-                      isCompactRow ? 'top-3.5' : 'top-5'
-                    } w-3.5 h-3.5 rounded-full bg-[#9E3B2E] ring-4 ring-white`}
-                  />
-
-                  {isCompactRow ? (
-                    <div className="flex items-start justify-between gap-3">
-                      <div className="min-w-0 flex-1 space-y-1">
-                        <div className="flex flex-wrap items-center gap-1.5">
-                          <span className="text-xs font-bold tabular-nums px-2 py-0.5 rounded-full bg-[#1E1C1A] text-white">
-                            {ev.year}
-                          </span>
-                          <span className="text-xs font-medium tabular-nums px-2 py-0.5 rounded-full bg-[#EFEAE0] text-[#57524C]">
-                            {ev.era}
-                          </span>
-                          {walk && (
-                            <span className="inline-flex items-center gap-1 text-xs font-semibold px-2 py-0.5 rounded-full bg-white border border-[#E5DEC9] text-[#1F4E5F]">
-                              <Footprints
-                                className="w-3 h-3 text-[#9E3B2E] shrink-0"
-                                aria-hidden="true"
-                              />
-                              <span>{walk.shortLabel}</span>
-                            </span>
-                          )}
-                        </div>
-                        <h3 className="text-base font-medium text-[#1E1C1A] leading-snug">
-                          {ev.title}
-                        </h3>
-                        <p className="text-xs text-[#57524C] line-clamp-1">{ev.detail}</p>
-                      </div>
-                      <button
-                        type="button"
-                        aria-expanded={false}
-                        onClick={toggleCompactExpand}
-                        className="shrink-0 inline-flex items-center gap-1 px-2.5 py-1.5 min-h-[36px] rounded-lg bg-white border border-control-border text-xs font-semibold text-[#2B3A4A] hover:bg-[#EFEAE0] transition-colors cursor-pointer"
-                      >
-                        <span>Expand</span>
-                        <ChevronDown className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                      </button>
-                    </div>
-                  ) : (
-                    <div className="flex flex-col md:flex-row gap-4">
-                      {leadPhoto &&
-                        (() => {
-                          const useLeadMatte = shouldUseArchivalMatte(leadPhoto.variant, 4 / 3);
-                          return (
-                            <div className="md:w-44 shrink-0">
-                              <button
-                                type="button"
-                                onClick={() => onSelectImage?.(leadPhoto, evidenceItems)}
-                                aria-label={`Inspect archival photograph: ${leadPhoto.caption}`}
-                                className={`aspect-[4/3] w-full rounded-lg overflow-hidden border border-control-border group cursor-pointer focus-visible:outline-[#2B3A4A] ${
-                                  useLeadMatte
-                                    ? 'flex items-center justify-center bg-[#EFEAE0]/70 p-1.5'
-                                    : 'block bg-[#EFEAE0]'
-                                }`}
-                              >
-                                <ResponsivePicture
-                                  file={leadPhoto.file}
-                                  alt={leadPhoto.alt}
-                                  variant={leadPhoto.variant}
-                                  mode="thumbnail"
-                                  sizes="(min-width: 768px) 176px, 92vw"
-                                  width={leadPhoto.variant?.width ?? 480}
-                                  height={leadPhoto.variant?.height ?? 320}
-                                  loading={isPrinting ? 'eager' : 'lazy'}
-                                  decoding="async"
-                                  pictureClassName={
-                                    useLeadMatte
-                                      ? 'flex items-center justify-center w-full h-full'
-                                      : 'block w-full h-full'
-                                  }
-                                  className={
-                                    useLeadMatte
-                                      ? 'max-w-full max-h-full w-auto h-auto object-contain group-hover:scale-[1.01] transition-transform duration-200 motion-reduce:transform-none'
-                                      : 'w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-200 motion-reduce:transform-none'
-                                  }
-                                />
-                              </button>
-                            </div>
-                          );
-                        })()}
-
-                      <div className="min-w-0 flex-1 space-y-2">
-                        <div className="flex flex-wrap items-center justify-between gap-2">
-                          <div className="flex flex-wrap items-center gap-1.5">
-                            <span className="text-xs font-bold tabular-nums px-2.5 py-0.5 rounded-full bg-[#1E1C1A] text-white">
-                              {ev.year}
-                            </span>
-                            <span className="text-xs font-medium tabular-nums px-2.5 py-0.5 rounded-full bg-[#EFEAE0] text-[#57524C]">
-                              {ev.era}
-                            </span>
-                            {walk && (
-                              <span className="inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-0.5 rounded-full bg-white border border-[#E5DEC9] text-[#1F4E5F]">
-                                <Footprints
-                                  className="w-3 h-3 text-[#9E3B2E] shrink-0"
-                                  aria-hidden="true"
-                                />
-                                <span>{walk.shortLabel}</span>
-                              </span>
-                            )}
-                          </div>
-                          {isExpandedFromCompact && !isFocused && (
-                            <button
-                              type="button"
-                              aria-expanded={true}
-                              onClick={toggleCompactExpand}
-                              className="print-hidden shrink-0 inline-flex items-center gap-1 px-2.5 py-1.5 min-h-[36px] rounded-lg bg-white border border-control-border text-xs font-semibold text-[#2B3A4A] hover:bg-[#EFEAE0] transition-colors cursor-pointer"
-                            >
-                              <span>Collapse</span>
-                              <ChevronUp className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                            </button>
-                          )}
-                        </div>
-
-                        <h3 className="text-lg sm:text-xl font-medium text-[#1E1C1A] leading-snug">
-                          {ev.title}
-                        </h3>
-                        <p className="prose-measure text-[#47423C]">{ev.detail}</p>
-
-                        <div className="print-hidden flex flex-wrap items-center gap-2 pt-1">
-                          {landmark && onJumpToMap && (
-                            <button
-                              type="button"
-                              onClick={() =>
-                                onJumpToMap(
-                                  landmark.id,
-                                  resolveTimelineMapHandoff(
-                                    ev.era,
-                                    ev.era === effectiveSpatialEra ? activeMapFile : undefined
-                                  )
-                                )
-                              }
-                              className="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[40px] rounded-xl bg-[#1F4E5F] text-white hover:bg-[#163B49] text-xs font-semibold transition-colors cursor-pointer"
-                            >
-                              <MapPin className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                              <span>Show on Map ({landmark.shortTitle})</span>
-                            </button>
-                          )}
-                          {(() => {
-                            const comparisonPairIds = landmark
-                              ? findComparisonIdsForLandmark(landmark.id)
-                              : [];
-                            if (comparisonPairIds.length === 0 || !onJumpToCompare) return null;
-                            const hasMultiplePairs = comparisonPairIds.length > 1;
-                            return comparisonPairIds.map((pairId) => (
-                              <button
-                                key={pairId}
-                                type="button"
-                                onClick={() => onJumpToCompare(pairId)}
-                                className="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[40px] rounded-xl bg-[#F8F5EE] text-[#1F4E5F] border border-control-border hover:bg-[#EDE6D6] text-xs font-semibold transition-colors cursor-pointer"
-                              >
-                                <Columns2 className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                                <span>
-                                  {hasMultiplePairs
-                                    ? `Compare: ${getComparisonPairLabel(pairId)}`
-                                    : 'Compare Then & Now'}
-                                </span>
-                              </button>
-                            ));
-                          })()}
-                        </div>
-
-                        {evidenceItems.length > 0 && (
-                          <EvidencePills
-                            items={evidenceItems}
-                            onSelectImage={onSelectImage}
-                            maxVisible={6}
-                          />
-                        )}
-
-                        <TimelineSourcesDisclosure
-                          sourceIds={ev.sourceIds}
-                          isPrinting={isPrinting}
-                        />
-                      </div>
-                    </div>
-                  )}
-                </article>
+                  meta={meta}
+                  isFocused={isFocused}
+                  isSynced={isSynced}
+                  isCompactRow={isCompactRow}
+                  isExpandedFromCompact={isExpandedFromCompact}
+                  isPrinting={isPrinting}
+                  onActivateEvent={handleActivateEvent}
+                  onToggleCompactExpand={handleToggleCompactExpand}
+                  onSelectImage={onSelectImage}
+                  onShowOnMap={onJumpToMap ? handleCardShowOnMap : undefined}
+                  onJumpToCompare={onJumpToCompare}
+                />
               );
             })}
           </div>

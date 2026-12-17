@@ -22,7 +22,6 @@ import {
   useState,
 } from 'react';
 import { CHECKLIST, FOLLOW_UP_TASKS, UNCONFIRMED_LEADS } from '../data/checklistData';
-import { SOURCES } from '../data/sources';
 import { useRecordFocusHandoff } from '../hooks/useRecordFocusHandoff';
 import { copyTextToClipboard } from '../utils/citationFormat';
 import { buildChecklistCsv, buildChecklistJson, downloadTextFile } from '../utils/dataExport';
@@ -809,12 +808,7 @@ export default function ChecklistTab({
                     </div>
                   </button>
                   <div className="px-4 pt-1.5 pb-3 pl-12 flex items-center gap-1.5 flex-wrap min-w-0">
-                    <CitationList
-                      sourceIds={item.sourceIds}
-                      sources={SOURCES}
-                      compact
-                      maxVisible={3}
-                    />
+                    <CitationList sourceIds={item.sourceIds} compact maxVisible={3} />
                   </div>
                   <div className="px-4 pb-3.5 pl-12 print-hidden">
                     <label
@@ -1050,12 +1044,7 @@ export default function ChecklistTab({
                     </div>
                   )}
                   <div className="pt-1 flex items-center gap-1.5 flex-wrap min-w-0">
-                    <CitationList
-                      sourceIds={lead.sourceIds}
-                      sources={SOURCES}
-                      compact
-                      maxVisible={3}
-                    />
+                    <CitationList sourceIds={lead.sourceIds} compact maxVisible={3} />
                   </div>
                 </article>
               );
@@ -1090,12 +1079,7 @@ export default function ChecklistTab({
                   </p>
                   <p className="prose-measure text-sm text-[#57524C]">{task.notes}</p>
                   <div className="pt-1 flex items-center gap-1.5 flex-wrap min-w-0">
-                    <CitationList
-                      sourceIds={task.sourceIds}
-                      sources={SOURCES}
-                      compact
-                      maxVisible={3}
-                    />
+                    <CitationList sourceIds={task.sourceIds} compact maxVisible={3} />
                   </div>
                 </article>
               );

@@ -22,7 +22,6 @@ import {
   type EnrichedLocalStory,
   getAdventureById,
 } from '../data/localStories';
-import { SOURCES } from '../data/sources';
 import type { GalleryItem } from '../data/types';
 import { shouldUseArchivalMatte } from '../utils/mediaFraming';
 import { useWalkPassport } from '../utils/walkPassport';
@@ -310,6 +309,8 @@ export default function StoryReaderModal({
       stopSpeech();
     };
   }, [story.id, stopSpeech]);
+
+  const [sourcesExpanded, setSourcesExpanded] = useState(false);
 
   const heroGalleryItem = GALLERY_BY_FILE.get(story.heroImageFile) ?? null;
 
@@ -840,7 +841,14 @@ export default function StoryReaderModal({
             )}
 
             {/* Quiet Collapsible Archive Sources Footer */}
-            <details className="group pt-4 border-t border-[#E5DEC9] text-xs">
+            <details
+              className="group pt-4 border-t border-[#E5DEC9] text-xs"
+              onToggle={(event) => {
+                if (event.currentTarget.open) {
+                  setSourcesExpanded(true);
+                }
+              }}
+            >
               <summary className="list-none flex items-center justify-between gap-2 text-[#57524C] hover:text-[#1F1C18] font-medium cursor-pointer py-1">
                 <span>Archive sources ({story.sourceIds.length})</span>
                 <ChevronDown
@@ -848,9 +856,11 @@ export default function StoryReaderModal({
                   aria-hidden="true"
                 />
               </summary>
-              <div className="pt-2.5">
-                <CitationList sourceIds={story.sourceIds} sources={SOURCES} compact />
-              </div>
+              {sourcesExpanded && (
+                <div className="pt-2.5">
+                  <CitationList sourceIds={story.sourceIds} compact />
+                </div>
+              )}
             </details>
           </div>
         </div>

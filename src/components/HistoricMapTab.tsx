@@ -748,6 +748,9 @@ function HistoricMapTab({
       {
         marker: L.Marker;
         landmark: MapLandmark;
+        lat: number;
+        lon: number;
+        tooltipLabel: string;
         trailStopNumber?: number;
         trailAccentColor?: string;
         storyId?: string;
@@ -756,6 +759,23 @@ function HistoricMapTab({
       }
     >
   >(new Map());
+  const clusterMarkerByIdRef = useRef<
+    Map<
+      string,
+      {
+        id: string;
+        marker: L.Marker;
+        lat: number;
+        lon: number;
+        count: number;
+        hasSelected: boolean;
+        tooltipLabel: string;
+      }
+    >
+  >(new Map());
+  const mapZoomRef = useRef<number>(mapZoom);
+  mapZoomRef.current = mapZoom;
+  const prevSpiderfyKeyRef = useRef<string>('');
   const mountedInteractiveNodesRef = useRef<
     {
       id: string;
@@ -1522,6 +1542,8 @@ function HistoricMapTab({
       userLocationLayerRef.current = null;
       markersLayerRef.current = null;
       markerByIdRef.current.clear();
+      clusterMarkerByIdRef.current.clear();
+      prevSpiderfyKeyRef.current = '';
       mountedInteractiveNodesRef.current = [];
       clusterByLandmarkIdRef.current.clear();
       prevSelectedIdRef.current = null;
@@ -2199,7 +2221,6 @@ function HistoricMapTab({
     const map = mapInstanceRef.current;
     if (!group) return;
 
-    spiderfyGroup?.clearLayers();
     mountedInteractiveNodesRef.current = [];
     clusterByLandmarkIdRef.current.clear();
 
@@ -2364,6 +2385,9 @@ function HistoricMapTab({
       markerByIdRef.current.set(landmark.id, {
         marker,
         landmark,
+        lat: coords[0],
+        lon: coords[1],
+        tooltipLabel,
         trailStopNumber: trailInfo?.stopNumber,
         trailAccentColor,
         storyId: trailInfo?.story.id,
@@ -2379,10 +2403,79 @@ function HistoricMapTab({
       });
     };
 
-    if (canProject && map) {
-      group.clearLayers();
-      markerByIdRef.current.clear();
+    const reconcileLandmarkMarker = (
+      landmark: MapLandmark,
+      targetGroup: L.LayerGroup,
+      overrideLatLng?: [number, number]
+    ) => {
+      const coords: [number, number] = overrideLatLng ?? [landmark.lat, landmark.lon];
+      const existing = markerByIdRef.current.get(landmark.id);
+      if (!existing) {
+        mountLandmarkMarker(landmark, targetGroup, overrideLatLng);
+        return;
+      }
 
+      const isSelected = landmark.id === activeSelectedId;
+      const isRovingTarget = landmark.id === rovingMarkerIdRef.current;
+      const trailInfo = selectedTrailId ? trailStoryByLandmarkId.get(landmark.id) : undefined;
+      const trailAccentColor = activeAdventure?.accentColor;
+      const spotted = trailInfo ? spottedIdsRef.current.has(trailInfo.story.id) : false;
+
+      if (existing.lat !== coords[0] || existing.lon !== coords[1]) {
+        existing.marker.setLatLng?.(coords);
+        existing.lat = coords[0];
+        existing.lon = coords[1];
+      }
+
+      const iconChanged =
+        existing.trailStopNumber !== trailInfo?.stopNumber ||
+        existing.trailAccentColor !== trailAccentColor ||
+        existing.spotted !== spotted ||
+        existing.isSelected !== isSelected;
+      if (iconChanged) {
+        const icon =
+          trailInfo && trailAccentColor
+            ? createNumberedStopIcon(trailInfo.stopNumber, trailAccentColor, isSelected, spotted)
+            : createPinIcon(landmark, isSelected);
+        existing.marker.setIcon(icon);
+        existing.marker.setZIndexOffset(isSelected ? 500 : landmark.isTarget ? 300 : 100);
+        existing.trailStopNumber = trailInfo?.stopNumber;
+        existing.trailAccentColor = trailAccentColor;
+        existing.storyId = trailInfo?.story.id;
+        existing.spotted = spotted;
+        existing.isSelected = isSelected;
+      }
+
+      const walk = userLocation
+        ? getWalkingDistanceFromOrigin(userLocation, landmark.lat, landmark.lon)
+        : (LANDMARK_WALK_BY_ID.get(landmark.id) ??
+          getWalkingDistanceFromHome(landmark.lat, landmark.lon));
+      const walkText = userLocation ? `${walk.label} from you` : walk.shortLabel;
+      const tooltipLabel = trailInfo
+        ? `Stop ${trailInfo.stopNumber}: ${landmark.shortTitle} · ${walkText}`
+        : `${landmark.shortTitle} (${landmark.era}) · ${walkText}`;
+      if (existing.tooltipLabel !== tooltipLabel) {
+        existing.marker.setTooltipContent?.(tooltipLabel);
+        existing.tooltipLabel = tooltipLabel;
+      }
+
+      syncMarkerA11y(existing.marker, landmark, {
+        isSelected,
+        isRovingTarget,
+        trailStopNumber: trailInfo?.stopNumber,
+      });
+      mountedInteractiveNodesRef.current.push({
+        id: landmark.id,
+        kind: 'landmark',
+        lat: coords[0],
+        lon: coords[1],
+        marker: existing.marker,
+      });
+    };
+
+    const hasRemoveLayer = typeof group.removeLayer === 'function';
+
+    if (canProject && map) {
       const projected: ProjectedPin<MapLandmark>[] = filteredLandmarks.map((landmark) => {
         const pt = map.latLngToLayerPoint([landmark.lat, landmark.lon]);
         return {
@@ -2395,11 +2488,32 @@ function HistoricMapTab({
         };
       });
 
+      const desiredLandmarks = new Map<
+        string,
+        { landmark: MapLandmark; overrideLatLng?: [number, number] }
+      >();
+      const desiredClusters = new Map<
+        string,
+        {
+          id: string;
+          lat: number;
+          lon: number;
+          pins: ProjectedPin<MapLandmark>[];
+          hasSelected: boolean;
+        }
+      >();
+      const desiredSpiderfyLines: {
+        from: [number, number];
+        to: [number, number];
+        dashArray: string;
+        opacity: number;
+      }[] = [];
+
       const radius = getClusterRadiusForZoom(mapZoom);
       if (radius === 0) {
         const { coincidentGroups, standalonePins } = findCoincidentPinGroups(projected, 5);
         for (const pin of standalonePins) {
-          mountLandmarkMarker(pin.item, group);
+          desiredLandmarks.set(pin.item.id, { landmark: pin.item });
         }
         for (const groupPins of coincidentGroups) {
           const cx = groupPins.reduce((acc, p) => acc + p.x, 0) / groupPins.length;
@@ -2410,108 +2524,203 @@ function HistoricMapTab({
           groupPins.forEach((pin, idx) => {
             const offset = offsets[idx];
             const fannedLatLng = map.layerPointToLatLng(L.point(offset.x, offset.y));
-            if (spiderfyGroup) {
-              L.polyline(
-                [
-                  [hubLat, hubLon],
-                  [fannedLatLng.lat, fannedLatLng.lng],
-                ],
-                { color: '#57524C', weight: 1.5, dashArray: '3 3', opacity: 0.75 }
-              ).addTo(spiderfyGroup);
-            }
-            mountLandmarkMarker(pin.item, group, [fannedLatLng.lat, fannedLatLng.lng]);
+            desiredSpiderfyLines.push({
+              from: [hubLat, hubLon],
+              to: [fannedLatLng.lat, fannedLatLng.lng],
+              dashArray: '3 3',
+              opacity: 0.75,
+            });
+            desiredLandmarks.set(pin.item.id, {
+              landmark: pin.item,
+              overrideLatLng: [fannedLatLng.lat, fannedLatLng.lng],
+            });
           });
         }
       } else {
         const nodes = clusterProjectedPins(projected, radius);
         for (const node of nodes) {
           if (node.kind === 'single') {
-            mountLandmarkMarker(node.pin.item, group);
+            desiredLandmarks.set(node.pin.item.id, { landmark: node.pin.item });
           } else if (expandedClusterId === node.id) {
             const offsets = computeSpiderfyPositions({ x: node.x, y: node.y }, node.pins.length);
             node.pins.forEach((pin, idx) => {
               const offset = offsets[idx];
               const fannedLatLng = map.layerPointToLatLng(L.point(offset.x, offset.y));
-              if (spiderfyGroup) {
-                L.polyline(
-                  [
-                    [node.lat, node.lon],
-                    [fannedLatLng.lat, fannedLatLng.lng],
-                  ],
-                  { color: '#57524C', weight: 1.5, dashArray: '4 3', opacity: 0.8 }
-                ).addTo(spiderfyGroup);
-              }
-              mountLandmarkMarker(pin.item, group, [fannedLatLng.lat, fannedLatLng.lng]);
+              desiredSpiderfyLines.push({
+                from: [node.lat, node.lon],
+                to: [fannedLatLng.lat, fannedLatLng.lng],
+                dashArray: '4 3',
+                opacity: 0.8,
+              });
+              desiredLandmarks.set(pin.item.id, {
+                landmark: pin.item,
+                overrideLatLng: [fannedLatLng.lat, fannedLatLng.lng],
+              });
             });
           } else {
-            const hasSelected = node.pins.some((p) => p.id === activeSelectedId);
-            const clusterMarker = L.marker([node.lat, node.lon], {
-              icon: createClusterIcon(node.pins.length, hasSelected),
-              title: `${node.pins.length} landmarks clustered`,
-              alt: `${node.pins.length} landmarks clustered`,
-              keyboard: false,
-              zIndexOffset: hasSelected ? 450 : 250,
-            });
-            clusterMarker.bindTooltip(
-              `${node.pins.length} landmarks here — click to zoom or expand`,
-              { direction: 'top', offset: [0, -18] }
-            );
-            const activateCluster = () => {
-              if (mapZoom >= 17) {
-                setExpandedClusterId(node.id);
-                setLiveStatus(`Expanded cluster of ${node.pins.length} landmarks.`);
-              } else if (typeof map.setView === 'function') {
-                map.setView([node.lat, node.lon], Math.min(18, mapZoom + 2), {
-                  animate: !prefersReducedMotion(),
-                });
-                setLiveStatus(`Zoomed into cluster of ${node.pins.length} landmarks.`);
-              }
-            };
-            clusterMarker.on('click', activateCluster);
-            clusterMarker.on('focus', () => {
-              setRovingMarkerId(node.id);
-              clusterMarker.openTooltip?.();
-            });
-            clusterMarker.on('keydown', (leafletEvent: L.LeafletKeyboardEvent) => {
-              const orig = (leafletEvent as { originalEvent?: globalThis.KeyboardEvent })
-                ?.originalEvent;
-              if (!orig) return;
-              if (orig.key === 'Enter' || orig.key === ' ' || orig.key === 'Spacebar') {
-                orig.preventDefault();
-                orig.stopPropagation();
-                activateCluster();
-                return;
-              }
-              handleInteractiveNodeKeyDown(node.id, clusterMarker, orig);
-            });
-            clusterMarker.addTo(group);
-            const el = clusterMarker.getElement?.();
-            if (el) {
-              el.setAttribute('role', 'button');
-              el.setAttribute('tabindex', '-1');
-              el.setAttribute(
-                'aria-label',
-                `${node.pins.length} landmarks clustered — press Enter to expand`
-              );
-            }
-            const clusterEntry = {
+            desiredClusters.set(node.id, {
               id: node.id,
-              marker: clusterMarker,
-              count: node.pins.length,
-              hasSelected,
-            };
-            for (const pin of node.pins) {
-              clusterByLandmarkIdRef.current.set(pin.id, clusterEntry);
-            }
-            mountedInteractiveNodesRef.current.push({
-              id: node.id,
-              kind: 'cluster',
               lat: node.lat,
               lon: node.lon,
-              marker: clusterMarker,
+              pins: node.pins,
+              hasSelected: node.pins.some((p) => p.id === activeSelectedId),
             });
           }
         }
+      }
+
+      const nextSpiderfyKey =
+        desiredSpiderfyLines.length === 0
+          ? ''
+          : desiredSpiderfyLines
+              .map(
+                (line) =>
+                  `${line.from[0].toFixed(6)},${line.from[1].toFixed(6)}>${line.to[0].toFixed(6)},${line.to[1].toFixed(6)}:${line.dashArray}`
+              )
+              .join('|');
+      if (nextSpiderfyKey !== prevSpiderfyKeyRef.current) {
+        spiderfyGroup?.clearLayers();
+        if (spiderfyGroup) {
+          for (const line of desiredSpiderfyLines) {
+            L.polyline([line.from, line.to], {
+              color: '#57524C',
+              weight: 1.5,
+              dashArray: line.dashArray,
+              opacity: line.opacity,
+            }).addTo(spiderfyGroup);
+          }
+        }
+        prevSpiderfyKeyRef.current = nextSpiderfyKey;
+      }
+
+      if (!hasRemoveLayer) {
+        group.clearLayers();
+        markerByIdRef.current.clear();
+        clusterMarkerByIdRef.current.clear();
+      } else {
+        for (const [id, entry] of markerByIdRef.current.entries()) {
+          if (!desiredLandmarks.has(id)) {
+            group.removeLayer(entry.marker);
+            markerByIdRef.current.delete(id);
+          }
+        }
+        for (const [id, entry] of clusterMarkerByIdRef.current.entries()) {
+          if (!desiredClusters.has(id)) {
+            group.removeLayer(entry.marker);
+            clusterMarkerByIdRef.current.delete(id);
+          }
+        }
+      }
+
+      for (const { landmark, overrideLatLng } of desiredLandmarks.values()) {
+        reconcileLandmarkMarker(landmark, group, overrideLatLng);
+      }
+
+      for (const node of desiredClusters.values()) {
+        const count = node.pins.length;
+        const tooltipLabel = `${count} landmarks here — click to zoom or expand`;
+        const ariaLabel = `${count} landmarks clustered — press Enter to expand`;
+        const existingCluster = clusterMarkerByIdRef.current.get(node.id);
+
+        let clusterMarker: L.Marker;
+        if (existingCluster) {
+          clusterMarker = existingCluster.marker;
+          if (existingCluster.lat !== node.lat || existingCluster.lon !== node.lon) {
+            clusterMarker.setLatLng?.([node.lat, node.lon]);
+            existingCluster.lat = node.lat;
+            existingCluster.lon = node.lon;
+          }
+          if (existingCluster.count !== count || existingCluster.hasSelected !== node.hasSelected) {
+            clusterMarker.setIcon(createClusterIcon(count, node.hasSelected));
+            clusterMarker.setZIndexOffset(node.hasSelected ? 450 : 250);
+            existingCluster.count = count;
+            existingCluster.hasSelected = node.hasSelected;
+          }
+          if (existingCluster.tooltipLabel !== tooltipLabel) {
+            clusterMarker.setTooltipContent?.(tooltipLabel);
+            existingCluster.tooltipLabel = tooltipLabel;
+          }
+          const el = clusterMarker.getElement?.();
+          if (el) {
+            el.setAttribute('role', 'button');
+            el.setAttribute('aria-label', ariaLabel);
+          }
+        } else {
+          clusterMarker = L.marker([node.lat, node.lon], {
+            icon: createClusterIcon(count, node.hasSelected),
+            title: `${count} landmarks clustered`,
+            alt: `${count} landmarks clustered`,
+            keyboard: false,
+            zIndexOffset: node.hasSelected ? 450 : 250,
+          });
+          clusterMarker.bindTooltip(tooltipLabel, { direction: 'top', offset: [0, -18] });
+          const activateCluster = () => {
+            const latest = clusterMarkerByIdRef.current.get(node.id);
+            const currentZoom = mapZoomRef.current;
+            const targetLat = latest?.lat ?? node.lat;
+            const targetLon = latest?.lon ?? node.lon;
+            const targetCount = latest?.count ?? count;
+            if (currentZoom >= 17) {
+              setExpandedClusterId(node.id);
+              setLiveStatus(`Expanded cluster of ${targetCount} landmarks.`);
+            } else if (typeof map.setView === 'function') {
+              map.setView([targetLat, targetLon], Math.min(18, currentZoom + 2), {
+                animate: !prefersReducedMotion(),
+              });
+              setLiveStatus(`Zoomed into cluster of ${targetCount} landmarks.`);
+            }
+          };
+          clusterMarker.on('click', activateCluster);
+          clusterMarker.on('focus', () => {
+            setRovingMarkerId(node.id);
+            clusterMarker.openTooltip?.();
+          });
+          clusterMarker.on('keydown', (leafletEvent: L.LeafletKeyboardEvent) => {
+            const orig = (leafletEvent as { originalEvent?: globalThis.KeyboardEvent })
+              ?.originalEvent;
+            if (!orig) return;
+            if (orig.key === 'Enter' || orig.key === ' ' || orig.key === 'Spacebar') {
+              orig.preventDefault();
+              orig.stopPropagation();
+              activateCluster();
+              return;
+            }
+            handleInteractiveNodeKeyDown(node.id, clusterMarker, orig);
+          });
+          clusterMarker.addTo(group);
+          const el = clusterMarker.getElement?.();
+          if (el) {
+            el.setAttribute('role', 'button');
+            el.setAttribute('tabindex', '-1');
+            el.setAttribute('aria-label', ariaLabel);
+          }
+          clusterMarkerByIdRef.current.set(node.id, {
+            id: node.id,
+            marker: clusterMarker,
+            lat: node.lat,
+            lon: node.lon,
+            count,
+            hasSelected: node.hasSelected,
+            tooltipLabel,
+          });
+        }
+
+        const clusterEntry = {
+          id: node.id,
+          marker: clusterMarker,
+          count,
+          hasSelected: node.hasSelected,
+        };
+        for (const pin of node.pins) {
+          clusterByLandmarkIdRef.current.set(pin.id, clusterEntry);
+        }
+        mountedInteractiveNodesRef.current.push({
+          id: node.id,
+          kind: 'cluster',
+          lat: node.lat,
+          lon: node.lon,
+          marker: clusterMarker,
+        });
       }
 
       finalizeRovingFocusTarget();
@@ -2523,11 +2732,20 @@ function HistoricMapTab({
       return;
     }
 
-    const hasRemoveLayer = typeof group.removeLayer === 'function';
+    if (prevSpiderfyKeyRef.current !== '') {
+      spiderfyGroup?.clearLayers();
+      prevSpiderfyKeyRef.current = '';
+    }
+
     if (!hasRemoveLayer) {
       group.clearLayers();
       markerByIdRef.current.clear();
+      clusterMarkerByIdRef.current.clear();
     } else {
+      for (const [id, entry] of clusterMarkerByIdRef.current.entries()) {
+        group.removeLayer(entry.marker);
+        clusterMarkerByIdRef.current.delete(id);
+      }
       for (const [id, entry] of markerByIdRef.current.entries()) {
         if (!filteredIds.has(id)) {
           group.removeLayer(entry.marker);
@@ -2537,58 +2755,7 @@ function HistoricMapTab({
     }
 
     for (const landmark of filteredLandmarks) {
-      const isSelected = landmark.id === activeSelectedId;
-      const isRovingTarget = landmark.id === rovingMarkerIdRef.current;
-      const trailInfo = selectedTrailId ? trailStoryByLandmarkId.get(landmark.id) : undefined;
-      const trailAccentColor = activeAdventure?.accentColor;
-      const spotted = trailInfo ? spottedIdsRef.current.has(trailInfo.story.id) : false;
-      const icon =
-        trailInfo && trailAccentColor
-          ? createNumberedStopIcon(trailInfo.stopNumber, trailAccentColor, isSelected, spotted)
-          : createPinIcon(landmark, isSelected);
-
-      const walk = userLocation
-        ? getWalkingDistanceFromOrigin(userLocation, landmark.lat, landmark.lon)
-        : (LANDMARK_WALK_BY_ID.get(landmark.id) ??
-          getWalkingDistanceFromHome(landmark.lat, landmark.lon));
-      const walkText = userLocation ? `${walk.label} from you` : walk.shortLabel;
-      const tooltipLabel = trailInfo
-        ? `Stop ${trailInfo.stopNumber}: ${landmark.shortTitle} · ${walkText}`
-        : `${landmark.shortTitle} (${landmark.era}) · ${walkText}`;
-
-      const existing = markerByIdRef.current.get(landmark.id);
-      if (existing) {
-        const iconChanged =
-          existing.trailStopNumber !== trailInfo?.stopNumber ||
-          existing.trailAccentColor !== trailAccentColor ||
-          existing.spotted !== spotted ||
-          existing.isSelected !== isSelected;
-        if (iconChanged) {
-          existing.marker.setIcon(icon);
-          existing.marker.setZIndexOffset(isSelected ? 500 : landmark.isTarget ? 300 : 100);
-          existing.trailStopNumber = trailInfo?.stopNumber;
-          existing.trailAccentColor = trailAccentColor;
-          existing.storyId = trailInfo?.story.id;
-          existing.spotted = spotted;
-          existing.isSelected = isSelected;
-        }
-        existing.marker.setTooltipContent?.(tooltipLabel);
-        syncMarkerA11y(existing.marker, landmark, {
-          isSelected,
-          isRovingTarget,
-          trailStopNumber: trailInfo?.stopNumber,
-        });
-        mountedInteractiveNodesRef.current.push({
-          id: landmark.id,
-          kind: 'landmark',
-          lat: landmark.lat,
-          lon: landmark.lon,
-          marker: existing.marker,
-        });
-        continue;
-      }
-
-      mountLandmarkMarker(landmark, group);
+      reconcileLandmarkMarker(landmark, group);
     }
 
     finalizeRovingFocusTarget();
