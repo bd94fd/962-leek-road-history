@@ -3122,6 +3122,58 @@
       "sourceIds": ["bho_vch_botteslow", "opendomesday_bucknall_1086"],
       "transcriptionText": "In adjacent Botteslow township, the Machin family lived at Lower Botteslow Farm by 1564 (assessed on two hearths in 1666, and still there in 1742). By 1748 the farm was owned by Godfrey Clarke of Sutton (Derbyshire) and was already the scene of coal mining.",
       "notes": "Provides 16th–18th century rural and early coal-mining context for the Botteslow / Leek Road corridor."
+    },
+    {
+      "id": "rec-anglo-saxon-bucknall-etymology",
+      "recordType": "archive_slot",
+      "repositoryCode": "PASTTRACK",
+      "archiveReference": "Staffordshire Past Track ResourceID 21120",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "Staffordshire Past Track, ResourceID 21120 (Bucknall).",
+      "sourceUrl": "https://www.search.staffspasttrack.org.uk/details.aspx?ResourceID=21120",
+      "sourceIds": ["pasttrack_bucknall_etymology"],
+      "transcriptionText": "The place-name Bucknall derives from the Old English 'bucca' (buck / male deer, or personal name Bucca) and 'halh' (nook, corner of land, or remote valley), indicating an Anglo-Saxon settlement predating the 1086 Domesday Survey.",
+      "notes": "Establishes the pre-Conquest Anglo-Saxon origin of the Bucknall settlement name."
+    },
+    {
+      "id": "rec-roman-stoke-rykeneld-trent-vale",
+      "recordType": "archive_slot",
+      "repositoryCode": "POTTERIES",
+      "archiveReference": "thepotteries.org — The Romans in Stoke-on-Trent (1st–4th c. AD)",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "thepotteries.org, The Romans in Stoke-on-Trent.",
+      "sourceUrl": "https://thepotteries.org/index_pages/romans.htm",
+      "sourceIds": ["thepotteries_romans_stoke"],
+      "transcriptionText": "During Roman Britain (1st–4th centuries AD), Rykeneld Street ran from Burton-upon-Trent through Lane End and Wolstanton to the Roman fort at Chesterton and on towards Chester. At Trent Vale on the banks of the River Trent, a Roman pottery kiln was established soon after the conquest—the earliest dated pottery production in the district.",
+      "notes": "Documents Roman road infrastructure and the earliest dated pottery kiln in the Potteries."
+    },
+    {
+      "id": "rec-bronze-age-celtic-trent",
+      "recordType": "archive_slot",
+      "repositoryCode": "POTTERIES",
+      "archiveReference": "thepotteries.org — Prehistoric & Celtic Origins (c. 1400–900 BC)",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "thepotteries.org, Stoke-on-Trent Local History: The Land and Resources.",
+      "sourceUrl": "https://www.thepotteries.org/local_history/1.htm",
+      "sourceIds": ["thepotteries_prehistoric_trent"],
+      "transcriptionText": "Pre-Roman occupation is attested by Bronze Age barrows (until c. 1400 BC), bronze spearheads and daggers, and Celtic place-names including Trent (Trisantona), Lyme (as in Burslem), and Penkhull.",
+      "notes": "Connects the River Trent corridor to Iron Age/Celtic toponymy and Bronze Age occupation."
+    },
+    {
+      "id": "rec-carboniferous-pennine-coal-measures",
+      "recordType": "archive_slot",
+      "repositoryCode": "POTTERIES",
+      "archiveReference": "BGS Earthwise — Pennine Middle Coal Measures Formation (~315–310 Ma)",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "British Geological Survey (BGS), Pennine Middle Coal Measures Formation (Earthwise).",
+      "sourceUrl": "https://earthwise.bgs.ac.uk/index.php/Pennine_Middle_Coal_Measures_Formation",
+      "sourceIds": ["bgs_earthwise_pmcm"],
+      "transcriptionText": "The type area for the Carboniferous Pennine Middle Coal Measures Formation (Duckmantian to Bolsovian stages, ~315–310 million years ago) is the Potteries (North Staffordshire) Coalfield at Stoke-on-Trent, reaching up to 600 m in thickness and deposited in a delta-top environment with coal seams, mudstones, siltstones, and sandstones.",
+      "notes": "Geological foundation of Bucknall's coal seams and the Potteries' industrial clay and ironstone."
     }
   ],
   "followUpTasks": [

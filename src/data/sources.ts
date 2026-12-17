@@ -5566,6 +5566,38 @@ export const SOURCES = {
     archiveRef: 'VCH Staffs Vol. 8, pp. 246–247 (1963)',
     url: 'https://www.british-history.ac.uk/vch/staffs/vol8/pp246-247',
   },
+  pasttrack_bucknall_etymology: {
+    id: 'pasttrack_bucknall_etymology',
+    label: 'Staffordshire Past Track — Bucknall Anglo-Saxon Etymology (Resource 21120)',
+    repository: 'Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'ResourceID 21120 (Bucknall)',
+    url: 'https://www.search.staffspasttrack.org.uk/details.aspx?ResourceID=21120',
+  },
+  thepotteries_romans_stoke: {
+    id: 'thepotteries_romans_stoke',
+    label: 'thepotteries.org — The Romans in Stoke-on-Trent (1st–4th Centuries AD)',
+    repository: 'thepotteries.org',
+    sourceTier: 'primary',
+    archiveRef: 'Rykeneld Street & Trent Vale Roman Kiln',
+    url: 'https://thepotteries.org/index_pages/romans.htm',
+  },
+  thepotteries_prehistoric_trent: {
+    id: 'thepotteries_prehistoric_trent',
+    label: 'thepotteries.org — Prehistoric, Bronze Age & Celtic Origins of Stoke-on-Trent',
+    repository: 'thepotteries.org',
+    sourceTier: 'primary',
+    archiveRef: 'Local History 1 (Prehistoric & Celtic)',
+    url: 'https://www.thepotteries.org/local_history/1.htm',
+  },
+  bgs_earthwise_pmcm: {
+    id: 'bgs_earthwise_pmcm',
+    label: 'BGS Earthwise — Pennine Middle Coal Measures Formation (North Staffs Coalfield)',
+    repository: 'British Geological Survey (BGS)',
+    sourceTier: 'official',
+    archiveRef: 'BGS Lexicon PMCM / Sheet 123 (Stoke-on-Trent)',
+    url: 'https://earthwise.bgs.ac.uk/index.php/Pennine_Middle_Coal_Measures_Formation',
+  },
 } as const satisfies Record<string, SourceRecord>;
 
 export type SourceId = keyof typeof SOURCES;
