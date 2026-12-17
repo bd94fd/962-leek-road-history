@@ -38,6 +38,7 @@ export function ArchiveSearch({
   const [query, setQuery] = useState('');
   const [open, setOpen] = useState(false);
   const [activeIndex, setActiveIndex] = useState(-1);
+  const [selectedSection, setSelectedSection] = useState<string>('all');
   const [expandedProviders, setExpandedProviders] = useState<ReadonlySet<string>>(() => new Set());
   const [searchFn, setSearchFn] = useState<SearchArchiveFn | null>(null);
   const [isLoadingSearch, setIsLoadingSearch] = useState(false);
@@ -74,9 +75,22 @@ export function ArchiveSearch({
     [groups]
   );
 
+  const effectiveSection = useMemo(() => {
+    if (selectedSection === 'all') return 'all';
+    return groups.some((g) => g.providerId === selectedSection) ? selectedSection : 'all';
+  }, [groups, selectedSection]);
+
+  const visibleGroups = useMemo(
+    () =>
+      effectiveSection === 'all'
+        ? groups
+        : groups.filter((group) => group.providerId === effectiveSection),
+    [groups, effectiveSection]
+  );
+
   const flatOptions = useMemo<FlatSearchOption[]>(() => {
     const items: FlatSearchOption[] = [];
-    for (const group of groups) {
+    for (const group of visibleGroups) {
       const isExpanded = expandedProviders.has(group.providerId);
       const visibleHits = isExpanded ? group.hits : group.hits.slice(0, 6);
       for (const hit of visibleHits) {
@@ -104,7 +118,7 @@ export function ArchiveSearch({
       }
     }
     return items;
-  }, [groups, expandedProviders]);
+  }, [visibleGroups, expandedProviders]);
 
   const optionIndexByKey = useMemo(() => {
     const map = new Map<string, FlatSearchOption>();
@@ -123,10 +137,11 @@ export function ArchiveSearch({
   const showResults = open && hasQuery;
   const hasListbox = showResults && !searchError && !waitingForSearch && groups.length > 0;
 
-  // Reset inline-expanded groups whenever query changes
+  // Reset inline-expanded groups and section filter whenever query changes
   useEffect(() => {
     void query;
     setExpandedProviders(new Set());
+    setSelectedSection('all');
   }, [query]);
 
   // Reset active option when query or result set changes
@@ -161,7 +176,10 @@ export function ArchiveSearch({
 
   useEffect(() => {
     const handleGlobalKey = (event: KeyboardEvent) => {
-      if ((event.metaKey || event.ctrlKey) && !event.altKey && event.key.toLowerCase() === 'k') {
+      const isCmdK =
+        (event.metaKey || event.ctrlKey) && !event.altKey && event.key.toLowerCase() === 'k';
+      const isSlash = event.key === '/' && !event.metaKey && !event.ctrlKey && !event.altKey;
+      if (isCmdK || isSlash) {
         const target = event.target as HTMLElement | null;
         const tag = target?.tagName;
         if (
@@ -276,6 +294,17 @@ export function ArchiveSearch({
     }
   };
 
+  const handleSelectSuggestion = useCallback(
+    (suggestion: string) => {
+      ensureSearchLoaded();
+      setQuery(suggestion);
+      setSelectedSection('all');
+      setOpen(true);
+      inputRef.current?.focus();
+    },
+    [ensureSearchLoaded]
+  );
+
   const activeOptionId =
     hasListbox && activeIndex >= 0 && flatOptions[activeIndex]
       ? flatOptions[activeIndex].optionId
@@ -365,7 +394,11 @@ export function ArchiveSearch({
           >
             <LazyArchiveSearchPopover
               query={query}
-              groups={groups}
+              groups={visibleGroups}
+              allGroups={groups}
+              selectedSection={effectiveSection}
+              onSelectSection={setSelectedSection}
+              onSelectSuggestion={handleSelectSuggestion}
               expandedProviders={expandedProviders}
               totalHits={totalHits}
               activeIndex={activeIndex}

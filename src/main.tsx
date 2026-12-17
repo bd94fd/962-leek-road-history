@@ -27,3 +27,12 @@ if (rootEl.hasChildNodes() && isDefaultExploreHash) {
   }
   createRoot(rootEl).render(app);
 }
+
+const isProd = Boolean((import.meta as { env?: { PROD?: boolean } }).env?.PROD);
+if (isProd && typeof window !== 'undefined' && 'serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('/sw.js').catch(() => {
+      // Service worker registration is progressive enhancement; ignore offline/private-mode errors
+    });
+  });
+}

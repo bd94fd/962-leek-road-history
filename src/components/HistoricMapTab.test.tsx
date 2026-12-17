@@ -864,7 +864,7 @@ describe('HistoricMapTab component', () => {
     render(<HistoricMapTab onSelectImage={vi.fn()} onOpenStory={onOpenStory} />);
 
     await user.click(screen.getByRole('button', { name: /Layers & Filters/i }));
-    const trailBtn = screen.getByRole('button', { name: /Trains & Canal Walk \(4\)/i });
+    const trailBtn = screen.getByRole('button', { name: /Trains & Canal Walk \(5\)/i });
     await user.click(trailBtn);
     expect(trailBtn.getAttribute('aria-pressed')).toBe('true');
 
@@ -872,12 +872,12 @@ describe('HistoricMapTab component', () => {
     const trailLine = polylineInstances.find((p) => p.options.dashArray === '8 8');
     expect(trailLine).toBeDefined();
     expect(trailLine?.options.color).toBe('#1F5E5B');
-    expect(trailLine?.coords).toHaveLength(4);
+    expect(trailLine?.coords).toHaveLength(5);
     expect(fitBoundsMock).toHaveBeenCalled();
 
-    // Stop card shows STOP 1 OF 4, Mark Spotted toggle, Read & Listen, and Next Stop
+    // Stop card shows STOP 1 OF 5, Mark Spotted toggle, Read & Listen, and Next Stop
     const inspector = screen.getByRole('complementary', { name: 'Selected map landmark details' });
-    expect(within(inspector).getByText(/STOP 1 OF 4/i)).toBeTruthy();
+    expect(within(inspector).getByText(/STOP 1 OF 5/i)).toBeTruthy();
 
     const stampBtn = within(inspector).getByRole('button', { name: /Mark Spotted/i });
     await user.click(stampBtn);
@@ -887,7 +887,7 @@ describe('HistoricMapTab component', () => {
     expect(onOpenStory).toHaveBeenCalledTimes(1);
 
     await user.click(within(inspector).getByRole('button', { name: /Next Stop/i }));
-    expect(within(inspector).getByText(/STOP 2 OF 4/i)).toBeTruthy();
+    expect(within(inspector).getByText(/STOP 2 OF 5/i)).toBeTruthy();
   });
 
   it('handles Locate Me geolocation success and friendly denial/unsupported fallback', async () => {
@@ -1094,7 +1094,7 @@ describe('HistoricMapTab component', () => {
 
       // Select a Walking Adventure trail, then toggle Spotted and confirm zero marker rebuilds
       await user.click(screen.getByRole('button', { name: /Layers & Filters/i }));
-      const trailBtn = screen.getByRole('button', { name: /Trains & Canal Walk \(4\)/i });
+      const trailBtn = screen.getByRole('button', { name: /Trains & Canal Walk \(5\)/i });
       await user.click(trailBtn);
       expect(trailBtn.getAttribute('aria-pressed')).toBe('true');
 
@@ -1119,7 +1119,7 @@ describe('HistoricMapTab component', () => {
       await user.click(coreBtn);
       expect(
         screen
-          .getByRole('button', { name: /Trains & Canal Walk \(4\)/i })
+          .getByRole('button', { name: /Trains & Canal Walk \(5\)/i })
           .getAttribute('aria-pressed')
       ).toBe('false');
       expect(coreBtn.getAttribute('aria-pressed')).toBe('true');
@@ -1213,7 +1213,7 @@ describe('HistoricMapTab component', () => {
     expect(dismissTileBtn.className).toContain('min-h-[36px]');
   });
 
-  it('validates and renders all 19 BGS boreholes and 6 statutory heritage records', () => {
+  it('validates and renders all 19 BGS boreholes and 7 statutory heritage records', () => {
     const sourceIds = new Set(Object.keys(SOURCES));
     const landmarkIds = new Set(MAP_LANDMARKS.map((l) => l.id));
 
@@ -1236,7 +1236,7 @@ describe('HistoricMapTab component', () => {
       }
     }
 
-    expect(STATUTORY_HERITAGE_RECORDS).toHaveLength(6);
+    expect(STATUTORY_HERITAGE_RECORDS).toHaveLength(7);
     for (const rec of STATUTORY_HERITAGE_RECORDS) {
       expect(sourceIds.has(rec.sourceId)).toBe(true);
       expect(landmarkIds.has(rec.landmarkId)).toBe(true);
@@ -1248,7 +1248,7 @@ describe('HistoricMapTab component', () => {
     expect(
       screen.getByRole('heading', {
         level: 3,
-        name: /BGS Boreholes \(19 within 300 m\) & Statutory Heritage \(6\)/i,
+        name: /BGS Boreholes \(19 within 300 m\) & Statutory Heritage \(7\)/i,
       })
     ).toBeTruthy();
     expect(screen.getByText(/SJ84NE204/)).toBeTruthy();

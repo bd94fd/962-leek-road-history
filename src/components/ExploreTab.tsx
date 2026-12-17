@@ -10,6 +10,7 @@ import {
   Footprints,
   Images,
   Map as MapIcon,
+  Printer,
   RotateCcw,
   Sparkles,
   X,
@@ -50,6 +51,7 @@ interface ExploreTabProps {
   onJumpToMapLandmark: (landmarkId: string) => void;
   onJumpToCompare?: (pairId: string) => void;
   onWalkTrailOnMap?: (trailId: WalkingAdventureId) => void;
+  onPrintTrail?: (adventureId: WalkingAdventureId) => void;
   onOpenStory: (storyId: string, storyIds: readonly string[]) => void;
   initialQuery?: string | null;
   onQueryChange?: (query: string) => void;
@@ -87,6 +89,7 @@ export default function ExploreTab({
   onSelectTab,
   onJumpToCompare,
   onWalkTrailOnMap,
+  onPrintTrail,
   onOpenStory,
   initialQuery = null,
   onQueryChange,
@@ -687,21 +690,34 @@ export default function ExploreTab({
                         : `${trailStats.spotted}/${trailStats.total} spotted`}
                     </span>
                   </span>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      if (onWalkTrailOnMap) {
-                        onWalkTrailOnMap(adventure.id);
-                      } else {
-                        onSelectTab('map');
-                      }
-                    }}
-                    className="inline-flex items-center gap-1 px-3 py-2 min-h-[44px] rounded-xl text-xs font-semibold text-white transition-opacity hover:opacity-90 cursor-pointer shrink-0"
-                    style={{ backgroundColor: adventure.accentColor }}
-                  >
-                    <span>Walk on Map</span>
-                    <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-                  </button>
+                  <div className="flex items-center gap-1.5 shrink-0">
+                    {onPrintTrail && (
+                      <button
+                        type="button"
+                        onClick={() => onPrintTrail(adventure.id)}
+                        aria-label={`Print Trail: ${adventure.title}`}
+                        className="inline-flex items-center gap-1 px-2.5 py-2 min-h-[44px] rounded-xl text-xs font-semibold bg-white text-[#1F1C18] border border-control-border hover:bg-[#EFEAE0] transition-colors cursor-pointer shrink-0"
+                      >
+                        <Printer className="w-3.5 h-3.5" aria-hidden="true" />
+                        <span>Print Trail</span>
+                      </button>
+                    )}
+                    <button
+                      type="button"
+                      onClick={() => {
+                        if (onWalkTrailOnMap) {
+                          onWalkTrailOnMap(adventure.id);
+                        } else {
+                          onSelectTab('map');
+                        }
+                      }}
+                      className="inline-flex items-center gap-1 px-3 py-2 min-h-[44px] rounded-xl text-xs font-semibold text-white transition-opacity hover:opacity-90 cursor-pointer shrink-0"
+                      style={{ backgroundColor: adventure.accentColor }}
+                    >
+                      <span>Walk on Map</span>
+                      <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                    </button>
+                  </div>
                 </div>
               </article>
             );

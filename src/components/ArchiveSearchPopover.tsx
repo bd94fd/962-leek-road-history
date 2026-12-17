@@ -25,9 +25,21 @@ export type FlatSearchOption =
       overflowMode: ArchiveSearchOverflowMode;
     };
 
+export const ZERO_RESULT_SUGGESTIONS: readonly string[] = [
+  'Timmis',
+  '956',
+  'Ivy House',
+  '1964',
+  'Bucknall 1930',
+];
+
 export interface ArchiveSearchPopoverProps {
   query: string;
   groups: ArchiveSearchGroup[];
+  allGroups: ArchiveSearchGroup[];
+  selectedSection: string;
+  onSelectSection: (section: string) => void;
+  onSelectSuggestion: (suggestion: string) => void;
   expandedProviders: ReadonlySet<string>;
   totalHits: number;
   activeIndex: number;
@@ -43,6 +55,10 @@ export interface ArchiveSearchPopoverProps {
 export default function ArchiveSearchPopover({
   query,
   groups,
+  allGroups,
+  selectedSection,
+  onSelectSection,
+  onSelectSuggestion,
   expandedProviders,
   totalHits,
   activeIndex,
@@ -85,10 +101,70 @@ export default function ArchiveSearchPopover({
             <span className="text-[11px] text-[#57524C]">↑↓ Navigate · Enter Open · Esc Close</span>
           </div>
 
+          {allGroups.length > 1 && (
+            // biome-ignore lint/a11y/useSemanticElements: horizontal filter chips inside combobox popover use ARIA group
+            <div
+              role="group"
+              aria-label="Filter search results by section"
+              className="px-3 py-2 bg-[#FAF8F4] flex flex-wrap items-center gap-1.5"
+            >
+              <button
+                type="button"
+                tabIndex={-1}
+                aria-pressed={selectedSection === 'all'}
+                onMouseDown={(e) => e.preventDefault()}
+                onClick={() => onSelectSection('all')}
+                className={`px-2.5 py-1 rounded-full text-[11px] font-semibold tabular-nums border transition-colors cursor-pointer ${
+                  selectedSection === 'all'
+                    ? 'bg-[#2B3A4A] text-white border-[#2B3A4A]'
+                    : 'bg-white text-[#57524C] border-control-border hover:bg-[#EFEAE0]'
+                }`}
+              >
+                All ({totalHits})
+              </button>
+              {allGroups.map((group) => {
+                const active = selectedSection === group.providerId;
+                return (
+                  <button
+                    key={group.providerId}
+                    type="button"
+                    tabIndex={-1}
+                    aria-pressed={active}
+                    onMouseDown={(e) => e.preventDefault()}
+                    onClick={() => onSelectSection(group.providerId)}
+                    className={`px-2.5 py-1 rounded-full text-[11px] font-semibold tabular-nums border transition-colors cursor-pointer ${
+                      active
+                        ? 'bg-[#9E3B2E] text-white border-[#9E3B2E]'
+                        : 'bg-white text-[#57524C] border-control-border hover:bg-[#EFEAE0]'
+                    }`}
+                  >
+                    {group.section} ({group.hits.length})
+                  </button>
+                );
+              })}
+            </div>
+          )}
+
           {groups.length === 0 ? (
-            <div className="p-4 text-sm text-[#57524C]">
-              No verified records match “{query.trim()}”. Try a surname (e.g. Timmis), house number
-              (e.g. 956), landmark (e.g. Ivy House), or year (e.g. 1964).
+            <div className="p-4 space-y-2.5 text-sm text-[#57524C]">
+              <p>
+                No verified records match “{query.trim()}”. Try one of these verified archive
+                queries:
+              </p>
+              <div className="flex flex-wrap items-center gap-1.5">
+                {ZERO_RESULT_SUGGESTIONS.map((suggestion) => (
+                  <button
+                    key={suggestion}
+                    type="button"
+                    tabIndex={-1}
+                    onMouseDown={(e) => e.preventDefault()}
+                    onClick={() => onSelectSuggestion(suggestion)}
+                    className="px-2.5 py-1 min-h-[32px] rounded-full bg-[#FAF8F4] border border-control-border text-xs font-semibold text-[#2B3A4A] hover:bg-[#EFEAE0] transition-colors cursor-pointer"
+                  >
+                    {suggestion}
+                  </button>
+                ))}
+              </div>
             </div>
           ) : (
             <div

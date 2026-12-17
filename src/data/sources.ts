@@ -1567,7 +1567,8 @@ export const SOURCES = {
   // --- Phase 2B-1: Statutory Heritage (BGS boreholes & Caldon Conservation Area live in overviewSources.ts) ---
   he_listed_1119707: {
     id: 'he_listed_1119707',
-    label: 'Historic England Grade II Listed Building 1119707 (within 1.2 km of ST1 6AT)',
+    label:
+      "Historic England Grade II Listed Building 1119707 — Hanley St Luke's Church of England Aided Primary School Infant Building",
     repository: 'Historic England',
     sourceTier: 'official',
     archiveRef: 'NHLE 1119707 (Grade II)',
@@ -1575,7 +1576,7 @@ export const SOURCES = {
   },
   he_listed_1245925: {
     id: 'he_listed_1245925',
-    label: 'Historic England Grade II Listed Building 1245925 (within 1.2 km of ST1 6AT)',
+    label: 'Historic England Grade II Listed Building 1245925 — Church of All Saints',
     repository: 'Historic England',
     sourceTier: 'official',
     archiveRef: 'NHLE 1245925 (Grade II)',
@@ -1583,7 +1584,8 @@ export const SOURCES = {
   },
   he_listed_1290918: {
     id: 'he_listed_1290918',
-    label: 'Historic England Grade II Listed Building 1290918 (within 1.2 km of ST1 6AT)',
+    label:
+      'Historic England Grade II Listed Building 1290918 — Pot Bank in Occupation of Allied Insulators Limited',
     repository: 'Historic England',
     sourceTier: 'official',
     archiveRef: 'NHLE 1290918 (Grade II)',
@@ -1591,7 +1593,8 @@ export const SOURCES = {
   },
   he_listed_1291067: {
     id: 'he_listed_1291067',
-    label: 'Historic England Grade II Listed Building 1291067 (within 1.2 km of ST1 6AT)',
+    label:
+      "Historic England Grade II Listed Building 1291067 — Pair of Bottle Ovens at Johnson's Pottery",
     repository: 'Historic England',
     sourceTier: 'official',
     archiveRef: 'NHLE 1291067 (Grade II)',
@@ -1599,7 +1602,7 @@ export const SOURCES = {
   },
   he_listed_1297963: {
     id: 'he_listed_1297963',
-    label: 'Historic England Grade II Listed Building 1297963 (within 1.2 km of ST1 6AT)',
+    label: 'Historic England Grade II Listed Building 1297963 — Church of the Holy Trinity',
     repository: 'Historic England',
     sourceTier: 'official',
     archiveRef: 'NHLE 1297963 (Grade II)',

@@ -190,6 +190,30 @@ const STORY_SUMMARY_BASES: readonly LocalStorySummaryBase[] = [
     lat: 53.030985,
     lon: -2.151903,
   },
+  {
+    id: 'bucknall-hospital-and-ash-hall',
+    title: 'Pavilion Wards at Bucknall Hospital & Ash Hall',
+    hook: 'High above Eaves Lane stood an Edwardian fever hospital—and nearby Ash Hall hosted the pioneering Cassel Hospital during the Second World War.',
+    adventureId: 'abbey-village',
+    era: '1902–1964',
+    landmarkId: 'bucknall-hospital',
+    heroImageFile: 'pasttrack_1964_bucknall_hospital_gates_38833.jpg',
+    plateCount: 6,
+    lat: 53.0308,
+    lon: -2.1338,
+  },
+  {
+    id: 'statutory-heritage-caldon-and-abbey',
+    title: 'Protected Heritage: Caldon Conservation Area & Listed Landmarks',
+    hook: 'From the Caldon Canal Conservation Area to five Grade II listed buildings and Hulton Abbey’s Scheduled Monument, official protections trace the valley’s story.',
+    adventureId: 'trains-canal',
+    era: '1223–2022',
+    landmarkId: 'caldon-canal-cromer-road-bridge',
+    heroImageFile: 'commons_2011_cromer_road_bridge_northwood_2483507.jpg',
+    plateCount: 4,
+    lat: 53.028031,
+    lon: -2.157767,
+  },
 ];
 
 export const LOCAL_STORY_SUMMARIES: readonly LocalStorySummary[] = STORY_SUMMARY_BASES.map(

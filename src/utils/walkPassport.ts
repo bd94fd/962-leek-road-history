@@ -4,14 +4,35 @@ import {
   WALKING_ADVENTURES_INDEX,
   type WalkingAdventureId,
 } from '../data/localStoriesIndex';
+import {
+  ALL_WALKTHROUGH_STAMP_IDS,
+  resolveCanonicalStampId,
+  WALKTHROUGH_SUMMARIES,
+  type WalkthroughKind,
+} from '../data/walkthroughsIndex';
 
 export const WALK_PASSPORT_STORAGE_KEY = 'bucknall-walk-passport-v1';
 
 const VALID_STORY_IDS = new Set<string>(LOCAL_STORY_SUMMARIES.map((story) => story.id));
+const VALID_STAMP_IDS = new Set<string>([
+  ...LOCAL_STORY_SUMMARIES.map((story) => story.id),
+  ...ALL_WALKTHROUGH_STAMP_IDS,
+]);
 export const TOTAL_WALK_STORIES = LOCAL_STORY_SUMMARIES.length;
+export const TOTAL_WALKTHROUGH_STAMPS = ALL_WALKTHROUGH_STAMP_IDS.length;
 
 export interface TrailProgress {
   adventureId: WalkingAdventureId;
+  title: string;
+  accentColor: string;
+  spotted: number;
+  total: number;
+  completed: boolean;
+}
+
+export interface WalkthroughProgress {
+  walkthroughId: string;
+  kind: WalkthroughKind;
   title: string;
   accentColor: string;
   spotted: number;
@@ -36,9 +57,11 @@ function sanitizeStoryIds(raw: unknown): string[] {
   const seen = new Set<string>();
   const valid: string[] = [];
   for (const entry of raw) {
-    if (typeof entry === 'string' && VALID_STORY_IDS.has(entry) && !seen.has(entry)) {
-      seen.add(entry);
-      valid.push(entry);
+    if (typeof entry !== 'string') continue;
+    const canonical = VALID_STAMP_IDS.has(entry) ? entry : resolveCanonicalStampId(entry);
+    if (canonical && VALID_STAMP_IDS.has(canonical) && !seen.has(canonical)) {
+      seen.add(canonical);
+      valid.push(canonical);
     }
   }
   return valid;
@@ -85,15 +108,22 @@ export function readSpottedStoryIds(): readonly string[] {
   return cachedSnapshot;
 }
 
-export function isStorySpotted(storyId: string): boolean {
-  return readSpottedStoryIds().includes(storyId);
+export function isStorySpotted(storyOrStopId: string): boolean {
+  const canonical = VALID_STAMP_IDS.has(storyOrStopId)
+    ? storyOrStopId
+    : resolveCanonicalStampId(storyOrStopId);
+  if (!canonical) return false;
+  return readSpottedStoryIds().includes(canonical);
 }
 
-export function toggleSpottedStory(storyId: string): boolean {
-  if (!VALID_STORY_IDS.has(storyId)) return false;
+export function toggleSpottedStory(storyOrStopId: string): boolean {
+  const canonical = VALID_STAMP_IDS.has(storyOrStopId)
+    ? storyOrStopId
+    : resolveCanonicalStampId(storyOrStopId);
+  if (!canonical || !VALID_STAMP_IDS.has(canonical)) return false;
   const current = readRawSpottedIds();
-  const exists = current.includes(storyId);
-  const next = exists ? current.filter((id) => id !== storyId) : [...current, storyId];
+  const exists = current.includes(canonical);
+  const next = exists ? current.filter((id) => id !== canonical) : [...current, canonical];
   writeSpottedIds(next);
   return !exists;
 }
@@ -132,6 +162,23 @@ export function getTrailProgress(spottedSet: ReadonlySet<string>): TrailProgress
   });
 }
 
+export function getWalkthroughProgress(spottedSet: ReadonlySet<string>): WalkthroughProgress[] {
+  return WALKTHROUGH_SUMMARIES.map((wt) => {
+    const uniqueStampIds = Array.from(new Set(wt.stops.map((stop) => stop.stampId)));
+    const spotted = uniqueStampIds.filter((stampId) => spottedSet.has(stampId)).length;
+    const total = uniqueStampIds.length;
+    return {
+      walkthroughId: wt.id,
+      kind: wt.kind,
+      title: wt.title,
+      accentColor: wt.accentColor,
+      spotted,
+      total,
+      completed: total > 0 && spotted === total,
+    };
+  });
+}
+
 function subscribePassport(listener: () => void): () => void {
   listeners.add(listener);
   if (typeof window !== 'undefined' && !storageListenerAttached) {
@@ -161,10 +208,18 @@ export function useWalkPassport() {
 
   const spottedIds = useMemo(() => new Set<string>(spottedList), [spottedList]);
 
-  const isSpotted = useCallback((storyId: string) => spottedIds.has(storyId), [spottedIds]);
+  const isSpotted = useCallback(
+    (storyOrStopId: string) => {
+      const canonical = VALID_STAMP_IDS.has(storyOrStopId)
+        ? storyOrStopId
+        : resolveCanonicalStampId(storyOrStopId);
+      return canonical ? spottedIds.has(canonical) : false;
+    },
+    [spottedIds]
+  );
 
-  const toggleSpotted = useCallback((storyId: string) => {
-    toggleSpottedStory(storyId);
+  const toggleSpotted = useCallback((storyOrStopId: string) => {
+    toggleSpottedStory(storyOrStopId);
   }, []);
 
   const resetPassport = useCallback(() => {
@@ -176,6 +231,7 @@ export function useWalkPassport() {
   }, []);
 
   const trailProgress = useMemo(() => getTrailProgress(spottedIds), [spottedIds]);
+  const walkthroughProgress = useMemo(() => getWalkthroughProgress(spottedIds), [spottedIds]);
 
   const getTrailCount = useCallback(
     (adventureId: WalkingAdventureId) => {
@@ -187,9 +243,24 @@ export function useWalkPassport() {
     [trailProgress]
   );
 
-  const spottedCount = spottedIds.size;
+  const getWalkthroughCount = useCallback(
+    (walkthroughId: string) => {
+      const found = walkthroughProgress.find((entry) => entry.walkthroughId === walkthroughId);
+      return found
+        ? { spotted: found.spotted, total: found.total, completed: found.completed }
+        : { spotted: 0, total: 0, completed: false };
+    },
+    [walkthroughProgress]
+  );
+
+  const spottedCount = useMemo(
+    () => spottedList.filter((id) => VALID_STORY_IDS.has(id)).length,
+    [spottedList]
+  );
   const totalCount = TOTAL_WALK_STORIES;
   const allCompleted = spottedCount === totalCount && totalCount > 0;
+  const allWalkthroughSpottedCount = spottedIds.size;
+  const totalWalkthroughStampCount = TOTAL_WALKTHROUGH_STAMPS;
 
   return {
     spottedIds,
@@ -198,8 +269,12 @@ export function useWalkPassport() {
     spottedCount,
     totalCount,
     allCompleted,
+    allWalkthroughSpottedCount,
+    totalWalkthroughStampCount,
     trailProgress,
+    walkthroughProgress,
     getTrailCount,
+    getWalkthroughCount,
     resetPassport,
     restorePassport,
   };

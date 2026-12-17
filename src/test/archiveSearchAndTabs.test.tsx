@@ -374,7 +374,7 @@ describe('962 Leek Road House History Archive — Archive search & tab workflow 
     });
   });
 
-  it('enforces WAI-ARIA combobox/listbox semantics and Ctrl+K / Cmd+K shortcut without hijacking bare slash', async () => {
+  it('enforces WAI-ARIA combobox/listbox semantics and Ctrl+K / Cmd+K / bare slash shortcut outside editable inputs', async () => {
     const user = userEvent.setup();
     render(<App />);
 
@@ -384,12 +384,13 @@ describe('962 Leek Road House History Archive — Archive search & tab workflow 
     expect(searchInput.hasAttribute('aria-controls')).toBe(false);
     expect(searchInput.getAttribute('placeholder')).toContain('Ctrl+K');
 
-    // Bare '/' outside inputs must not steal focus
+    // Bare '/' outside editable inputs focuses global search
     document.body.focus();
     fireEvent.keyDown(window, { key: '/' });
-    expect(document.activeElement).not.toBe(searchInput);
+    expect(document.activeElement).toBe(searchInput);
 
     // Ctrl+K focuses search input
+    searchInput.blur();
     fireEvent.keyDown(window, { key: 'k', ctrlKey: true });
     expect(document.activeElement).toBe(searchInput);
 

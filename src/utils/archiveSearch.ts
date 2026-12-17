@@ -44,6 +44,7 @@ import {
   matchesGalleryQuery,
   matchesLandmarkQuery,
   matchesModernResidentQuery,
+  matchesQueryText,
   matchesResidentQuery,
   matchesSaleQuery,
   matchesStoryQuery as matchesStoryQueryBase,
@@ -51,6 +52,7 @@ import {
   matchesUnconfirmedLeadQuery,
   normalizeQuery,
   type StoryAdventureMetadata,
+  tokenizeQuery,
 } from './searchPredicates';
 
 export {
@@ -59,12 +61,14 @@ export {
   matchesGalleryQuery,
   matchesLandmarkQuery,
   matchesModernResidentQuery,
+  matchesQueryText,
   matchesResidentQuery,
   matchesSaleQuery,
   matchesTimelineQuery,
   matchesUnconfirmedLeadQuery,
   normalizeQuery,
   type StoryAdventureMetadata,
+  tokenizeQuery,
 };
 
 export type ArchiveSearchOverflowMode = 'section-filter' | 'inline-expand';
@@ -137,9 +141,10 @@ export const ARCHIVE_SEARCH_PROVIDERS: readonly ArchiveSearchProvider[] = [
     tab: 'explore',
     search: (q) =>
       WALKING_ADVENTURES.filter((adventure) =>
-        `${adventure.title} ${adventure.subtitle} ${adventure.description} ${adventure.durationLabel}`
-          .toLowerCase()
-          .includes(q)
+        matchesQueryText(
+          `${adventure.title} ${adventure.subtitle} ${adventure.description} ${adventure.durationLabel}`,
+          q
+        )
       ).map((adventure) => ({
         id: `trail-${adventure.id}`,
         section: 'Explore · Walking Trails',
@@ -156,7 +161,7 @@ export const ARCHIVE_SEARCH_PROVIDERS: readonly ArchiveSearchProvider[] = [
     search: (q) => {
       const hits: ArchiveSearchHit[] = [];
       for (const fact of KEY_FACTS) {
-        if (`${fact.label} ${fact.value}`.toLowerCase().includes(q)) {
+        if (matchesQueryText(`${fact.label} ${fact.value}`, q)) {
           hits.push({
             id: getOverviewFactId(fact.label),
             section: 'Our House · Overview',
@@ -167,7 +172,7 @@ export const ARCHIVE_SEARCH_PROVIDERS: readonly ArchiveSearchProvider[] = [
         }
       }
       for (const audit of AUDIT_CORRECTIONS) {
-        if (`${audit.verdict} ${audit.premise} ${audit.reality}`.toLowerCase().includes(q)) {
+        if (matchesQueryText(`${audit.verdict} ${audit.premise} ${audit.reality}`, q)) {
           hits.push({
             id: getOverviewAuditId(audit.premise),
             section: 'Our House · Overview',
@@ -178,7 +183,7 @@ export const ARCHIVE_SEARCH_PROVIDERS: readonly ArchiveSearchProvider[] = [
         }
       }
       for (const ctx of OVERVIEW_CONTEXT_ITEMS) {
-        if (`${ctx.heading} ${ctx.searchText}`.toLowerCase().includes(q)) {
+        if (matchesQueryText(`${ctx.heading} ${ctx.searchText}`, q)) {
           hits.push({
             id: getOverviewContextId(ctx.id),
             section: 'Our House · Overview',
@@ -189,7 +194,7 @@ export const ARCHIVE_SEARCH_PROVIDERS: readonly ArchiveSearchProvider[] = [
         }
       }
       for (const video of VIDEOS) {
-        if (`${video.title} ${video.channel} ${video.description}`.toLowerCase().includes(q)) {
+        if (matchesQueryText(`${video.title} ${video.channel} ${video.description}`, q)) {
           hits.push({
             id: getOverviewVideoId(video.url),
             section: 'Our House · Overview',
@@ -215,9 +220,8 @@ export const ARCHIVE_SEARCH_PROVIDERS: readonly ArchiveSearchProvider[] = [
         const epcExtra = epcOnly
           ? `EPC-only ${epcOnly.epcRef} ${epcOnly.epcValidUntil ?? ''} ${epcOnly.wallConstruction ?? ''}`
           : '';
-        const searchable =
-          `No. ${postalJoined} ${bay.displayLabel} Leek Road ${blockLabel} Bay ${bay.bayIndexFromRiver} of 41 ${bay.isTarget ? 'target property 962' : ''} ${epcExtra}`.toLowerCase();
-        if (searchable.includes(q)) {
+        const searchable = `No. ${postalJoined} ${bay.displayLabel} Leek Road ${blockLabel} Bay ${bay.bayIndexFromRiver} of 41 ${bay.isTarget ? 'target property 962' : ''} ${epcExtra}`;
+        if (matchesQueryText(searchable, q)) {
           hits.push({
             id: getTerraceBayRecordId(bay.displayLabel),
             section: 'Our House · Terrace',
@@ -227,7 +231,7 @@ export const ARCHIVE_SEARCH_PROVIDERS: readonly ArchiveSearchProvider[] = [
           });
         }
       }
-      if ('central passage between no. 978 and no. 980 divider'.includes(q)) {
+      if (matchesQueryText('central passage between no. 978 and no. 980 divider', q)) {
         hits.push({
           id: TERRACE_PASSAGE_RECORD_ID,
           section: 'Our House · Terrace',
@@ -307,9 +311,10 @@ export const ARCHIVE_SEARCH_PROVIDERS: readonly ArchiveSearchProvider[] = [
     overflowMode: 'inline-expand',
     search: (q) =>
       COMPARISON_PAIRS.filter((pair) =>
-        `${pair.title} ${pair.location} ${pair.beforeLabel} ${pair.afterLabel} ${pair.notes} then and now comparison`
-          .toLowerCase()
-          .includes(q)
+        matchesQueryText(
+          `${pair.id} ${pair.title} ${pair.location} ${pair.beforeLabel} ${pair.afterLabel} ${pair.notes} ${pair.landmarkId ?? ''} then and now comparison`,
+          q
+        )
       ).map((pair) => ({
         id: `compare-${pair.id}`,
         section: 'Pictures · Then & Now',
@@ -332,9 +337,10 @@ export const ARCHIVE_SEARCH_PROVIDERS: readonly ArchiveSearchProvider[] = [
         subtitle: `${landmark.era} · ${landmark.gridRef} · ${landmark.category}`,
       })),
       ...BGS_BOREHOLES.filter((bh) =>
-        `${bh.id} ${bh.series} ${bh.year} ${bh.location} ${bh.depthLabel} ${bh.accessNote} borehole bgs`
-          .toLowerCase()
-          .includes(q)
+        matchesQueryText(
+          `${bh.id} ${bh.series} ${bh.year} ${bh.location} ${bh.depthLabel} ${bh.accessNote} borehole bgs`,
+          q
+        )
       ).map((bh) => ({
         id: `bgs-borehole-${bh.id}`,
         section: 'Map',
@@ -343,9 +349,10 @@ export const ARCHIVE_SEARCH_PROVIDERS: readonly ArchiveSearchProvider[] = [
         subtitle: `${bh.depthLabel} · ${bh.location}`,
       })),
       ...STATUTORY_HERITAGE_RECORDS.filter((rec) =>
-        `${rec.id} ${rec.designation} ${rec.reference} ${rec.name} ${rec.distanceNote} ${rec.authority} ${rec.designatedDate ?? ''}`
-          .toLowerCase()
-          .includes(q)
+        matchesQueryText(
+          `${rec.id} ${rec.designation} ${rec.reference} ${rec.name} ${rec.distanceNote} ${rec.authority} ${rec.designatedDate ?? ''}`,
+          q
+        )
       ).map((rec) => ({
         id: `statutory-heritage-${rec.id}`,
         section: 'Map',
@@ -365,9 +372,8 @@ export const ARCHIVE_SEARCH_PROVIDERS: readonly ArchiveSearchProvider[] = [
       for (const tour of GUIDED_TOURS) {
         const tourHaystack = `${tour.title} ${tour.shortTitle} ${tour.subtitle}`.toLowerCase();
         for (const stop of tour.stops) {
-          const stopHaystack =
-            `${tourHaystack} ${stop.era} ${stop.title} ${stop.shortTitle} ${stop.narrative} ${stop.layerNote}`.toLowerCase();
-          if (stopHaystack.includes(q)) {
+          const stopHaystack = `${tourHaystack} ${stop.era} ${stop.title} ${stop.shortTitle} ${stop.narrative} ${stop.layerNote}`;
+          if (matchesQueryText(stopHaystack, q)) {
             hits.push({
               id: `tour-${tour.id}-${stop.id}`,
               section: 'Map · Guided Tours',
@@ -436,9 +442,10 @@ export const ARCHIVE_SEARCH_PROVIDERS: readonly ArchiveSearchProvider[] = [
       Object.values(SOURCES)
         .filter((src) => {
           const ref = 'archiveRef' in src ? (src.archiveRef ?? '') : '';
-          return `${src.id} ${src.label} ${src.repository} ${ref} ${src.sourceTier}`
-            .toLowerCase()
-            .includes(q);
+          return matchesQueryText(
+            `${src.id} ${src.label} ${src.repository} ${ref} ${src.sourceTier}`,
+            q
+          );
         })
         .map((src) => {
           const ref = 'archiveRef' in src ? (src.archiveRef ?? '') : '';
@@ -453,14 +460,28 @@ export const ARCHIVE_SEARCH_PROVIDERS: readonly ArchiveSearchProvider[] = [
   },
 ];
 
+function scoreSearchHitPhraseMatch(hit: ArchiveSearchHit, phrase: string): number {
+  const titleLower = hit.title.toLowerCase();
+  if (titleLower.includes(phrase)) return 2;
+  const subtitleLower = hit.subtitle.toLowerCase();
+  if (subtitleLower.includes(phrase)) return 1;
+  return 0;
+}
+
 export function searchArchive(rawQuery: string): ArchiveSearchGroup[] {
   const q = normalizeQuery(rawQuery);
   if (!q) return [];
 
   const groups: ArchiveSearchGroup[] = [];
   for (const provider of ARCHIVE_SEARCH_PROVIDERS) {
-    const hits = provider.search(q);
-    if (hits.length > 0) {
+    const rawHits = provider.search(q);
+    if (rawHits.length > 0) {
+      const hits =
+        rawHits.length > 1
+          ? [...rawHits].sort(
+              (a, b) => scoreSearchHitPhraseMatch(b, q) - scoreSearchHitPhraseMatch(a, q)
+            )
+          : rawHits;
       groups.push({
         providerId: provider.id,
         section: provider.section,

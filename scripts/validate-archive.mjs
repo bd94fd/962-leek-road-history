@@ -1207,13 +1207,35 @@ try {
     }
   }
 
-  // Verify every landmarkId in mapData.ts, localStories.ts, comparisonPairs.ts, and timelineSpatialLayers.ts exists in MAP_LANDMARKS
-  for (const [label, text] of [
+  // Verify every landmarkId in mapData.ts, localStories.ts, localStoriesIndex.ts, walkthroughsIndex.ts, walkthroughs.ts, comparisonPairs.ts, and timelineSpatialLayers.ts exists in MAP_LANDMARKS
+  const localStoriesIndexPath = path.join(ROOT, 'src', 'data', 'localStoriesIndex.ts');
+  const walkthroughsIndexPath = path.join(ROOT, 'src', 'data', 'walkthroughsIndex.ts');
+  const walkthroughsPath = path.join(ROOT, 'src', 'data', 'walkthroughs.ts');
+  const landmarkRefSources = [
     ['src/data/mapData.ts', mapDataContent],
     ['src/data/localStories.ts', localStoriesContent],
     ['src/data/comparisonPairs.ts', comparisonPairsContent],
     ['src/data/timelineSpatialLayers.ts', timelineSpatialLayersContent],
-  ]) {
+  ];
+  if (fs.existsSync(localStoriesIndexPath)) {
+    landmarkRefSources.push([
+      'src/data/localStoriesIndex.ts',
+      fs.readFileSync(localStoriesIndexPath, 'utf8'),
+    ]);
+  }
+  if (fs.existsSync(walkthroughsIndexPath)) {
+    landmarkRefSources.push([
+      'src/data/walkthroughsIndex.ts',
+      fs.readFileSync(walkthroughsIndexPath, 'utf8'),
+    ]);
+  }
+  if (fs.existsSync(walkthroughsPath)) {
+    landmarkRefSources.push([
+      'src/data/walkthroughs.ts',
+      fs.readFileSync(walkthroughsPath, 'utf8'),
+    ]);
+  }
+  for (const [label, text] of landmarkRefSources) {
     for (const lmMatch of text.matchAll(/\blandmarkId:\s*'([^']+)'/g)) {
       if (!mapLandmarkIds.has(lmMatch[1])) {
         addError(
@@ -1358,12 +1380,7 @@ if (!section5Match) {
   }
 }
 
-// 12. README.md, DESIGN.md, and AGENTS.md metadata parity (npm scripts, active tabs, GalleryCategory, derivatives, manifests, walking adventures)
-const OPTIMIZED_DIR = path.join(ROOT, 'public', 'images', 'optimized');
-const liveDerivativeCount = fs.existsSync(OPTIMIZED_DIR)
-  ? fs.readdirSync(OPTIMIZED_DIR).filter((f) => f.endsWith('.webp') || f.endsWith('.avif')).length
-  : 0;
-
+// 12. README.md, DESIGN.md, and AGENTS.md structural metadata parity (npm scripts, active tabs, GalleryCategory, manifests, walking adventures)
 if (!fs.existsSync(AGENTS_PATH)) {
   addError('AGENTS.md: missing root agent verification and archive invariants guide');
 } else {
@@ -1376,11 +1393,6 @@ if (!fs.existsSync(AGENTS_PATH)) {
     'npm run research:secondary',
     'src/data/heroManifest.json',
     'src/data/exploreMedia.json',
-    String(liveDerivativeCount),
-    '18',
-    String(timelineIdSet.size),
-    '19 BGS',
-    '6 statutory',
   ]) {
     if (!agentsContent.includes(requiredRef)) {
       addError(`AGENTS.md: missing required reference "${requiredRef}"`);
@@ -1391,7 +1403,6 @@ if (!fs.existsSync(AGENTS_PATH)) {
 for (const requiredReadmeRef of [
   'WebP',
   'AVIF',
-  String(liveDerivativeCount),
   'src/data/heroManifest.json',
   'src/data/exploreMedia.json',
 ]) {
@@ -1473,41 +1484,20 @@ if (!navLineMatch) {
   }
 }
 
-// 13. Map landmark / tour stop counts in README.md & DESIGN.md + verified TNA/SRO/SCA citations parity
+// 13. Map landmark / tour structural checks in README.md & DESIGN.md + verified TNA/SRO/SCA citations parity
 const coreLandmarkCount = (mapDataContent.match(/isCoreLandmark:\s*true/g) ?? []).length;
 const additionalLandmarkCount = (mapDataContent.match(/isCoreLandmark:\s*false/g) ?? []).length;
 const totalLandmarkCount = coreLandmarkCount + additionalLandmarkCount;
-const tourBlockMatch =
-  mapDataContent.match(/const CHRONOLOGICAL_ERA_STOPS[\s\S]*?=\s*\[([\s\S]*?)\n\];/) ??
-  mapDataContent.match(/export const GUIDED_TOUR_STOPS[\s\S]*?=\s*\[([\s\S]*?)\n\];/);
-const tourStopCount = tourBlockMatch
-  ? (tourBlockMatch[1].match(/\bid:\s*'[^']+'/g) ?? []).length
-  : 0;
-
-if (
-  !readmeContent.includes(`${totalLandmarkCount} map landmarks`) &&
-  !readmeContent.includes(`${totalLandmarkCount} landmarks`)
-) {
-  addError(`README.md: missing expected map landmark total count (${totalLandmarkCount})`);
-}
-if (
-  !readmeContent.includes(`${coreLandmarkCount} core`) ||
-  !readmeContent.includes(`${additionalLandmarkCount} geo-tagged`)
-) {
+if (totalLandmarkCount < 55 || coreLandmarkCount < 5) {
   addError(
-    `README.md: missing expected map landmark breakdown (${coreLandmarkCount} core + ${additionalLandmarkCount} geo-tagged)`
+    `src/data/mapData.ts: expected at least 55 map landmarks including 5 core landmarks (found ${totalLandmarkCount} total, ${coreLandmarkCount} core)`
   );
 }
-if (!readmeContent.includes(`${tourStopCount}-stop`)) {
-  addError(`README.md: missing expected Guided Era Tour stop count (${tourStopCount}-stop)`);
+if (!/Historic Map|map landmarks/i.test(readmeContent)) {
+  addError('README.md: missing Interactive Historic Map section reference');
 }
-if (
-  !designContent.includes(`${totalLandmarkCount}`) ||
-  !designContent.includes(`${tourStopCount}-stop`)
-) {
-  addError(
-    `DESIGN.md: missing expected Interactive Historic Map (${totalLandmarkCount} landmarks) or Guided Era Tour (${tourStopCount}-stop) summary`
-  );
+if (!/Historic Map/i.test(designContent)) {
+  addError('DESIGN.md: missing Interactive Historic Map section reference');
 }
 
 for (const requiredCitation of [

@@ -1,3 +1,4 @@
+import { CORRIDOR_CENTER } from '../data/corridorCenter';
 import { type GalleryCategory, TIMELINE_ERAS, type TimelineEvent } from '../data/types';
 
 export type PrimaryNavId = 'explore' | 'map' | 'gallery' | 'timeline' | 'house';
@@ -34,7 +35,15 @@ export type HashComparisonMode = 'fade' | 'split';
 export type HashTileMode = 'live' | 'local';
 export type HashWmsId = 'bgs-bedrock' | 'bgs-superficial' | 'bgs-linear' | 'bgs-artificial';
 export type HashPinFilter =
-  'All' | 'Core Landmark' | 'Terrace & Architecture' | 'Historic Photo' | 'Geology & Mining';
+  | 'All'
+  | 'Core Landmark'
+  | 'Terrace & Architecture'
+  | 'Historic Photo'
+  | 'Geology & Mining'
+  | 'Waterway & Canal'
+  | 'Railway & Transport'
+  | 'Civic & Heritage';
+export type HashWalkingTrailId = 'trains-canal' | 'coal-mills-secrets' | 'abbey-village';
 export type HashGallerySort = 'archive' | 'date-asc' | 'date-desc' | 'caption-asc';
 export type HashLicenceTier = 'All' | 'open' | 'public-domain' | 'private';
 export type HashTimelineEra = 'All' | TimelineEvent['era'];
@@ -88,7 +97,18 @@ const VALID_PIN_FILTERS: readonly HashPinFilter[] = [
   'Terrace & Architecture',
   'Historic Photo',
   'Geology & Mining',
+  'Waterway & Canal',
+  'Railway & Transport',
+  'Civic & Heritage',
 ];
+const VALID_WALKING_TRAIL_IDS: readonly HashWalkingTrailId[] = [
+  'trains-canal',
+  'coal-mills-secrets',
+  'abbey-village',
+];
+const MIN_MAP_ZOOM = 13;
+const MAX_MAP_ZOOM = 19;
+const DECADE_PATTERN = /^\d{4}s$/;
 const VALID_GALLERY_SORTS: readonly HashGallerySort[] = [
   'archive',
   'date-asc',
@@ -184,8 +204,12 @@ export interface MapUrlParams {
   wms?: HashWmsId[];
   outline?: boolean;
   pinFilter?: HashPinFilter;
+  trail?: HashWalkingTrailId | null;
   tour?: string | null;
   tourStep?: number | null;
+  lat?: number;
+  lon?: number;
+  zoom?: number;
 }
 
 export interface ArchiveUrlState {
@@ -201,6 +225,8 @@ export interface ArchiveUrlState {
   sort?: HashGallerySort;
   lic?: HashLicenceTier;
   geo?: boolean;
+  decade?: string | null;
+  source?: string | null;
   map?: MapUrlParams;
 }
 
@@ -237,7 +263,7 @@ function parseMapParams(params: URLSearchParams): MapUrlParams | undefined {
     }
   }
 
-  const rawMode = params.get('mode');
+  const rawMode = params.get('mapMode') ?? params.get('mode');
   if (rawMode === 'split' || rawMode === 'fade') {
     result.comparisonMode = rawMode;
     hasAny = true;
@@ -294,6 +320,12 @@ function parseMapParams(params: URLSearchParams): MapUrlParams | undefined {
     hasAny = true;
   }
 
+  const rawTrail = params.get('trail')?.trim();
+  if (rawTrail && (VALID_WALKING_TRAIL_IDS as readonly string[]).includes(rawTrail)) {
+    result.trail = rawTrail as HashWalkingTrailId;
+    hasAny = true;
+  }
+
   const rawTour = params.get('tour')?.trim();
   if (rawTour) {
     result.tour = rawTour;
@@ -305,6 +337,34 @@ function parseMapParams(params: URLSearchParams): MapUrlParams | undefined {
     const step = Number(rawTourStep);
     if (step >= 1 && step <= 20) {
       result.tourStep = step;
+      hasAny = true;
+    }
+  }
+
+  const rawLat = params.get('lat');
+  const rawLon = params.get('lon');
+  if (rawLat !== null && rawLon !== null && rawLat.trim() !== '' && rawLon.trim() !== '') {
+    const lat = Number(rawLat);
+    const lon = Number(rawLon);
+    if (
+      Number.isFinite(lat) &&
+      Number.isFinite(lon) &&
+      lat >= -90 &&
+      lat <= 90 &&
+      lon >= -180 &&
+      lon <= 180
+    ) {
+      result.lat = Number(lat.toFixed(5));
+      result.lon = Number(lon.toFixed(5));
+      hasAny = true;
+    }
+  }
+
+  const rawZoom = params.get('zoom');
+  if (rawZoom !== null && /^\d{1,2}$/.test(rawZoom.trim())) {
+    const zoom = Number(rawZoom.trim());
+    if (zoom >= MIN_MAP_ZOOM && zoom <= MAX_MAP_ZOOM) {
+      result.zoom = zoom;
       hasAny = true;
     }
   }
@@ -349,6 +409,8 @@ export function parseHashState(hash: string, validFiles?: ReadonlySet<string>): 
   const rawSort = params.get('sort');
   const rawLic = params.get('lic');
   const rawGeo = params.get('geo');
+  const rawDecade = params.get('decade');
+  const rawSource = params.get('source');
 
   const normalizedTab: TabId = isValidTab(rawTab)
     ? rawTab === 'house'
@@ -384,6 +446,12 @@ export function parseHashState(hash: string, validFiles?: ReadonlySet<string>): 
   if (rawGeo === '1' || rawGeo === 'true') {
     state.geo = true;
   }
+  if (rawDecade && DECADE_PATTERN.test(rawDecade.trim())) {
+    state.decade = rawDecade.trim();
+  }
+  if (rawSource && rawSource.trim().length > 0) {
+    state.source = rawSource.trim();
+  }
 
   const mapParams = parseMapParams(params);
   if (mapParams) {
@@ -411,8 +479,31 @@ export function buildHashState(state: ArchiveUrlState): string {
     state.tab === 'gallery' && state.sort && state.sort !== 'archive' ? state.sort : null;
   const lic = state.tab === 'gallery' && state.lic && state.lic !== 'All' ? state.lic : null;
   const geo = state.tab === 'gallery' && state.geo ? '1' : null;
+  const decade =
+    state.tab === 'gallery' && state.decade && DECADE_PATTERN.test(state.decade.trim())
+      ? state.decade.trim()
+      : null;
+  const source =
+    state.tab === 'gallery' && state.source && state.source.trim().length > 0
+      ? state.source.trim()
+      : null;
 
   const mapParams = state.tab === 'map' ? state.map : undefined;
+  const hasCustomCoords = Boolean(
+    mapParams &&
+      typeof mapParams.lat === 'number' &&
+      typeof mapParams.lon === 'number' &&
+      Number.isFinite(mapParams.lat) &&
+      Number.isFinite(mapParams.lon) &&
+      (Math.abs(mapParams.lat - CORRIDOR_CENTER.lat) > 0.00005 ||
+        Math.abs(mapParams.lon - CORRIDOR_CENTER.lon) > 0.00005)
+  );
+  const hasCustomZoom = Boolean(
+    mapParams &&
+      typeof mapParams.zoom === 'number' &&
+      Number.isFinite(mapParams.zoom) &&
+      Math.round(mapParams.zoom) !== CORRIDOR_CENTER.zoom
+  );
   const hasMapOverrides = Boolean(
     mapParams &&
       ((mapParams.base && mapParams.base !== 'osm') ||
@@ -426,7 +517,10 @@ export function buildHashState(state: ArchiveUrlState): string {
         (mapParams.wms && mapParams.wms.length > 0) ||
         mapParams.outline === false ||
         (mapParams.pinFilter && mapParams.pinFilter !== 'All') ||
-        mapParams.tour)
+        mapParams.trail ||
+        mapParams.tour ||
+        hasCustomCoords ||
+        hasCustomZoom)
   );
 
   const effectiveTab: TabId = state.tab === 'house' ? 'overview' : state.tab;
@@ -443,6 +537,8 @@ export function buildHashState(state: ArchiveUrlState): string {
     sort ||
     lic ||
     geo ||
+    decade ||
+    source ||
     hasMapOverrides
   ) {
     params.set('tab', effectiveTab);
@@ -461,6 +557,12 @@ export function buildHashState(state: ArchiveUrlState): string {
   }
   if (geo) {
     params.set('geo', geo);
+  }
+  if (decade) {
+    params.set('decade', decade);
+  }
+  if (source) {
+    params.set('source', source);
   }
   if (era) {
     params.set('era', era);
@@ -499,10 +601,29 @@ export function buildHashState(state: ArchiveUrlState): string {
     if (mapParams.pinFilter && mapParams.pinFilter !== 'All') {
       params.set('pinFilter', mapParams.pinFilter);
     }
+    if (
+      mapParams.trail &&
+      (VALID_WALKING_TRAIL_IDS as readonly string[]).includes(mapParams.trail)
+    ) {
+      params.set('trail', mapParams.trail);
+    }
     if (mapParams.tour) {
       params.set('tour', mapParams.tour);
       if (mapParams.tourStep && mapParams.tourStep >= 1) {
         params.set('tourStep', String(mapParams.tourStep));
+      }
+    }
+    if (hasCustomCoords && mapParams.lat !== undefined && mapParams.lon !== undefined) {
+      params.set('lat', mapParams.lat.toFixed(5));
+      params.set('lon', mapParams.lon.toFixed(5));
+    }
+    if (hasCustomZoom && mapParams.zoom !== undefined) {
+      const clampedZoom = Math.max(
+        MIN_MAP_ZOOM,
+        Math.min(MAX_MAP_ZOOM, Math.round(mapParams.zoom))
+      );
+      if (clampedZoom !== CORRIDOR_CENTER.zoom) {
+        params.set('zoom', String(clampedZoom));
       }
     }
   }

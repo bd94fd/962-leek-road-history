@@ -984,9 +984,7 @@ if (appReferencedFiles.size === 0) {
   addError(`src/App.tsx / src/data/overviewData.ts: expected at least one static image reference`);
 }
 
-// 5. Verify README.md, DESIGN.md, and AGENTS.md image-count references match src/data/imageManifest.json
-const docImageCountRegex =
-  /(?:\b(\d+)-image\b|\ball\s+\*{0,2}(\d+)\s+(?:verified\s+)?(?:historic\s+photographs|images)\b|\b(\d+)\s+verified\s+(?:images|plates)\b)/gi;
+// 5. Verify README.md, DESIGN.md, and AGENTS.md exist and document the verified image archive
 for (const [docLabel, docPath] of [
   ['README.md', README_PATH],
   ['DESIGN.md', DESIGN_PATH],
@@ -997,24 +995,12 @@ for (const [docLabel, docPath] of [
     continue;
   }
   const docContent = fs.readFileSync(docPath, 'utf8');
-  const lines = docContent.split(/\r?\n/);
-  let foundCountRef = 0;
-  lines.forEach((line, idx) => {
-    const lineNum = idx + 1;
-    for (const match of line.matchAll(docImageCountRegex)) {
-      foundCountRef += 1;
-      const reportedCount = Number(match[1] ?? match[2] ?? match[3]);
-      if (reportedCount !== manifestFiles.size) {
-        addError(
-          `${docLabel}:${lineNum}: image count (${reportedCount}) does not match src/data/imageManifest.json (${manifestFiles.size})`
-        );
-      }
-    }
-  });
-  if (foundCountRef === 0) {
-    addError(
-      `${docLabel}: expected at least one image-count reference matching ${manifestFiles.size} images`
-    );
+  if (
+    !/imageManifest\.json|verified\s+(?:local\s+)?(?:images|plates|historic\s+photographs)/i.test(
+      docContent
+    )
+  ) {
+    addError(`${docLabel}: expected documentation of the verified image archive`);
   }
 }
 

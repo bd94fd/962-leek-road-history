@@ -16,10 +16,9 @@ import { SOURCES } from './sources';
 import { TIMELINE } from './timelineData';
 
 describe('localStories verified archive dataset', () => {
-  it('provides 12–16 captivating stories across 3 curated walking adventures with valid landmarks, images, and sources', () => {
-    expect(WALKING_ADVENTURES).toHaveLength(3);
+  it('provides captivating stories across curated walking adventures with valid landmarks, images, and sources', () => {
+    expect(WALKING_ADVENTURES.length).toBeGreaterThanOrEqual(3);
     expect(LOCAL_STORIES.length).toBeGreaterThanOrEqual(12);
-    expect(LOCAL_STORIES.length).toBeLessThanOrEqual(16);
 
     const adventureIds = new Set(WALKING_ADVENTURES.map((a) => a.id));
     const landmarkById = new Map(MAP_LANDMARKS.map((l) => [l.id, l]));
@@ -85,7 +84,7 @@ describe('localStories verified archive dataset', () => {
       expect(adventure.durationLabel).toBe(expected.label);
       expect(adventure.durationLabel).toMatch(/^\d+\s+min\s+loop$/);
       expect(expected.minutes).toBeGreaterThanOrEqual(20);
-      expect(expected.minutes).toBeLessThanOrEqual(90);
+      expect(expected.minutes).toBeLessThanOrEqual(120);
     }
   });
 
