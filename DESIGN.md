@@ -26,7 +26,7 @@
 
 ## 4. Layout & Spacing
 - Max container width `1200px` (`max-w-6xl`), generous editorial margins (`px-4 sm:px-6 lg:px-8`).
-- Mobile-first navigation: fixed bottom navigation bar on phones (`< md`) and sticky top navigation bar on desktop across 5 primary destinations: Explore (walking-distance local history with 15 read-aloud stories, 3 Walking Adventures, printable trail sheets, and curated Archival & Local Films), Historic Map (Time Travel Map), 305-Image Gallery (Pictures), Timeline (1066–2026), and Our House (dedicated 962 Leek Road section with Print Dossier and sub-tabs for Overview, Terrace & Architecture, Residents, Sold Prices, Archive Checklist, and Sources).
+- Mobile-first navigation: fixed bottom navigation bar on phones (`< md`) and sticky top navigation bar on desktop across 5 primary destinations: Explore (walking-distance local history with 15 read-aloud stories, 3 Walking Adventures, printable trail sheets, and curated Archival & Local Films), Historic Map (Time Travel Map), 305-Image Gallery (Pictures), Timeline (Deep Time–2026), and Our House (dedicated 962 Leek Road section with Print Dossier and sub-tabs for Overview, Terrace & Architecture, Residents, Sold Prices, Archive Checklist, and Sources).
 - Cards use `rounded-2xl` / `rounded-xl`, `1px solid #DFD8CC`, minimal shadow (`shadow-xs`), and generous breathing room (`p-5` / `p-6`).
 
 ## 5. Key Components

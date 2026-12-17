@@ -2,6 +2,46 @@ import type { TimelineEvent } from './types';
 
 export const TIMELINE: TimelineEvent[] = [
   {
+    id: 'carboniferous-pennine-coal-measures',
+    year: '~315–310 Ma',
+    era: 'Deep Time & Early',
+    title: 'Carboniferous Pennine Middle Coal Measures Formation',
+    detail:
+      'The type area for the Carboniferous Pennine Middle Coal Measures Formation (Duckmantian to Bolsovian stages, ~315–310 million years ago) is the Potteries (North Staffordshire) Coalfield at Stoke-on-Trent, reaching up to 600 m in thickness and deposited in a delta-top environment with coal seams, mudstones, siltstones, and sandstones—the geological foundation of Bucknall’s coal seams, clay, and ironstone.',
+    landmarkId: 'hanley-bucknall-colliery',
+    sourceIds: ['bgs_earthwise_pmcm'],
+  },
+  {
+    id: 'bronze-age-celtic-trent',
+    year: 'c. 1400–900 BC',
+    era: 'Deep Time & Early',
+    title: 'Bronze Age Barrows & Celtic River Trent ("Trisantona")',
+    detail:
+      'Pre-Roman occupation across the North Staffordshire district is attested by Bronze Age barrows (until c. 1400 BC), bronze spearheads and daggers, and enduring Celtic place-names including the River Trent (Trisantona), Lyme (as in Burslem), and Penkhull.',
+    landmarkId: 'river-trent-bucknall-park',
+    sourceIds: ['thepotteries_prehistoric_trent'],
+  },
+  {
+    id: 'roman-stoke-rykeneld-trent-vale',
+    year: '1st–4th c. AD',
+    era: 'Deep Time & Early',
+    title: 'Roman Rykeneld Street & Trent Vale Pottery Kiln',
+    detail:
+      'During Roman Britain (1st–4th centuries AD), Rykeneld Street ran from Burton-upon-Trent through Lane End and Wolstanton to the Roman fort at Chesterton and on towards Chester. At Trent Vale on the banks of the River Trent, a Roman pottery kiln was established soon after the conquest—the earliest dated pottery production in the district.',
+    landmarkId: 'river-trent-bucknall-park',
+    sourceIds: ['thepotteries_romans_stoke'],
+  },
+  {
+    id: 'anglo-saxon-bucknall-etymology',
+    year: 'Pre-1066',
+    era: 'Deep Time & Early',
+    title: 'Anglo-Saxon Settlement & Bucknall ("bucca + halh") Etymology',
+    detail:
+      'The place-name Bucknall derives from the Old English "bucca" (buck / male deer, or personal name Bucca) and "halh" (nook, corner of land, or remote valley), establishing a pre-Conquest Anglo-Saxon settlement predating the 1086 Domesday Survey.',
+    landmarkId: 'st-mary-the-virgin-church-bucknall',
+    sourceIds: ['pasttrack_bucknall_etymology'],
+  },
+  {
     id: '1066-domesday-bucknall',
     year: '1066 / 1086',
     era: 'Medieval',

@@ -26,9 +26,10 @@ import {
   type WalkingAdventureId,
 } from '../data/localStoriesIndex';
 import type { ImageVariant, VideoLink } from '../data/types';
-import type { TabId } from '../utils/hashState';
+import type { HashWalkProximity, TabId } from '../utils/hashState';
 import { shouldUseArchivalMatte } from '../utils/mediaFraming';
-import { matchesStoryQuery } from '../utils/searchPredicates';
+import { prefersReducedMotion } from '../utils/motion';
+import { matchesQueryText, matchesStoryQuery } from '../utils/searchPredicates';
 import type { WalkingProximityBand } from '../utils/walkingDistance';
 import { useWalkPassport } from '../utils/walkPassport';
 import { EmptyFilterState } from './EmptyFilterState';
@@ -57,6 +58,10 @@ interface ExploreTabProps {
   onQueryChange?: (query: string) => void;
   focusRequestNonce?: number;
   initialAdventureId?: WalkingAdventureId | null;
+  selectedAdventureId?: WalkingAdventureId | null;
+  onSelectAdventure?: (adventureId: WalkingAdventureId | null) => void;
+  proximityFilter?: HashWalkProximity;
+  onProximityFilterChange?: (band: HashWalkProximity) => void;
 }
 
 const PROXIMITY_FILTERS: { id: ProximityFilter; label: string }[] = [
@@ -78,9 +83,10 @@ const ALL_STORY_IDS: readonly string[] = LOCAL_STORY_SUMMARIES.map((story) => st
 function matchesSummaryQuery(story: LocalStorySummary, normalizedQuery: string): boolean {
   if (!normalizedQuery) return true;
   const adventure = ADVENTURE_BY_ID.get(story.adventureId);
-  return `${story.title} ${story.era} ${story.hook} ${adventure?.title ?? ''} ${adventure?.subtitle ?? ''} ${adventure?.description ?? ''}`
-    .toLowerCase()
-    .includes(normalizedQuery);
+  return matchesQueryText(
+    `${story.title} ${story.era} ${story.hook} ${adventure?.title ?? ''} ${adventure?.subtitle ?? ''} ${adventure?.description ?? ''}`,
+    normalizedQuery
+  );
 }
 
 type FullStoryMatcher = (normalizedQuery: string) => ReadonlySet<string>;
@@ -95,11 +101,39 @@ export default function ExploreTab({
   onQueryChange,
   focusRequestNonce = 0,
   initialAdventureId = null,
+  selectedAdventureId: controlledAdventureId,
+  onSelectAdventure,
+  proximityFilter: controlledProximityFilter,
+  onProximityFilterChange,
 }: ExploreTabProps) {
-  const [selectedAdventure, setSelectedAdventure] = useState<WalkingAdventureId | null>(
-    initialAdventureId
-  );
-  const [proximityFilter, setProximityFilter] = useState<ProximityFilter>('all');
+  const [internalSelectedAdventure, setInternalSelectedAdventure] =
+    useState<WalkingAdventureId | null>(initialAdventureId);
+  const [internalProximityFilter, setInternalProximityFilter] = useState<ProximityFilter>('all');
+  const selectedAdventure =
+    controlledAdventureId !== undefined ? controlledAdventureId : internalSelectedAdventure;
+  const proximityFilter: ProximityFilter = controlledProximityFilter ?? internalProximityFilter;
+
+  const setSelectedAdventure = (
+    next:
+      | WalkingAdventureId
+      | null
+      | ((prev: WalkingAdventureId | null) => WalkingAdventureId | null)
+  ) => {
+    const resolved = typeof next === 'function' ? next(selectedAdventure) : next;
+    if (onSelectAdventure) {
+      onSelectAdventure(resolved);
+    } else {
+      setInternalSelectedAdventure(resolved);
+    }
+  };
+
+  const setProximityFilter = (next: ProximityFilter) => {
+    if (onProximityFilterChange) {
+      onProximityFilterChange(next);
+    } else {
+      setInternalProximityFilter(next);
+    }
+  };
   const [query, setQuery] = useState<string>(initialQuery ?? '');
   const [fullMatcher, setFullMatcher] = useState<FullStoryMatcher | null>(null);
   const [showAllFilms, setShowAllFilms] = useState(false);
@@ -124,17 +158,20 @@ export default function ExploreTab({
 
   // Sync external trail selection (e.g. from global search Walking Trails hit)
   useEffect(() => {
-    if (initialAdventureId !== undefined) {
-      setSelectedAdventure(initialAdventureId);
+    if (controlledAdventureId === undefined && initialAdventureId !== undefined) {
+      setInternalSelectedAdventure(initialAdventureId);
     }
-  }, [initialAdventureId]);
+  }, [controlledAdventureId, initialAdventureId]);
 
   // Scroll stories section into view when navigated from global search with a query
   useEffect(() => {
-    if (focusRequestNonce > 0 && (initialQuery || initialAdventureId)) {
-      storiesSectionRef.current?.scrollIntoView?.({ block: 'start' });
+    if (focusRequestNonce > 0 && (initialQuery || initialAdventureId || controlledAdventureId)) {
+      storiesSectionRef.current?.scrollIntoView?.({
+        behavior: prefersReducedMotion() ? 'auto' : 'smooth',
+        block: 'start',
+      });
     }
-  }, [focusRequestNonce, initialQuery, initialAdventureId]);
+  }, [focusRequestNonce, initialQuery, initialAdventureId, controlledAdventureId]);
 
   const normalizedQuery = query.trim().toLowerCase();
 
@@ -421,48 +458,61 @@ export default function ExploreTab({
           {/* 3 Embossed Circular Trail Badges */}
           <div className="flex flex-wrap items-center gap-3 md:justify-end">
             <ul className="flex items-center gap-2.5" aria-label="Walking Adventure trail badges">
-              {trailProgress.map((trail) => (
-                <li
-                  key={trail.adventureId}
-                  title={`${trail.title}: ${trail.spotted} of ${trail.total} spotted`}
-                  className="flex flex-col items-center gap-1"
-                >
-                  <button
-                    type="button"
-                    onClick={() =>
-                      setSelectedAdventure((prev) =>
-                        prev === trail.adventureId ? null : trail.adventureId
-                      )
-                    }
-                    aria-label={
-                      trail.completed
-                        ? `${trail.title} badge: ${trail.spotted} of ${trail.total} spotted (completed)`
-                        : undefined
-                    }
-                    className={`w-12 h-12 rounded-full flex flex-col items-center justify-center border-2 transition-[background-color,border-color,color,box-shadow] cursor-pointer shadow-inner ${
-                      trail.completed
-                        ? 'text-white border-white/60 shadow-sm stamp-pop'
-                        : 'bg-[#F8F5EE] text-[#57524C] border-dashed border-control-border hover:border-[#57524C]'
-                    }`}
-                    style={trail.completed ? { backgroundColor: trail.accentColor } : undefined}
+              {trailProgress.map((trail) => {
+                const isSelected = selectedAdventure === trail.adventureId;
+                return (
+                  <li
+                    key={trail.adventureId}
+                    title={`${trail.title}: ${trail.spotted} of ${trail.total} spotted`}
+                    className="flex flex-col items-center gap-1"
                   >
-                    {trail.completed ? (
-                      <Check className="w-5 h-5" aria-hidden="true" />
-                    ) : (
-                      <>
-                        <span className="sr-only">{trail.title} badge: </span>
-                        <span className="text-[11px] font-bold tabular-nums">
-                          {trail.spotted}/{trail.total}
-                        </span>
-                        <span className="sr-only"> spotted</span>
-                      </>
-                    )}
-                  </button>
-                  <span className="text-[10px] font-semibold text-[#57524C] max-w-[74px] text-center leading-tight line-clamp-1">
-                    {trail.title.split(' ')[0].replace(/,$/, '')}
-                  </span>
-                </li>
-              ))}
+                    <button
+                      type="button"
+                      aria-pressed={isSelected}
+                      onClick={() => {
+                        const next = isSelected ? null : trail.adventureId;
+                        setSelectedAdventure(next);
+                        if (next) {
+                          storiesSectionRef.current?.scrollIntoView?.({
+                            behavior: prefersReducedMotion() ? 'auto' : 'smooth',
+                            block: 'start',
+                          });
+                        }
+                      }}
+                      aria-label={
+                        trail.completed
+                          ? `${trail.title} badge: ${trail.spotted} of ${trail.total} spotted (completed)`
+                          : `Filter by ${trail.title} (${trail.spotted} of ${trail.total} spotted)`
+                      }
+                      className={`w-12 h-12 rounded-full flex flex-col items-center justify-center border-2 transition-[background-color,border-color,color,box-shadow] cursor-pointer shadow-inner ${
+                        trail.completed
+                          ? 'text-white border-white/60 shadow-sm stamp-pop'
+                          : 'bg-[#F8F5EE] text-[#57524C] border-dashed border-control-border hover:border-[#57524C]'
+                      } ${
+                        isSelected
+                          ? 'ring-2 ring-offset-2 ring-[#9B3D26] ring-offset-[#F2ECE0] border-solid border-[#9B3D26] text-[#1F1C18]'
+                          : ''
+                      }`}
+                      style={trail.completed ? { backgroundColor: trail.accentColor } : undefined}
+                    >
+                      {trail.completed ? (
+                        <Check className="w-5 h-5" aria-hidden="true" />
+                      ) : (
+                        <>
+                          <span className="sr-only">{trail.title} badge: </span>
+                          <span className="text-[11px] font-bold tabular-nums">
+                            {trail.spotted}/{trail.total}
+                          </span>
+                          <span className="sr-only"> spotted</span>
+                        </>
+                      )}
+                    </button>
+                    <span className="text-[10px] font-semibold text-[#57524C] max-w-[74px] text-center leading-tight line-clamp-1">
+                      {trail.title.split(' ')[0].replace(/,$/, '')}
+                    </span>
+                  </li>
+                );
+              })}
             </ul>
 
             {spottedCount > 0 &&

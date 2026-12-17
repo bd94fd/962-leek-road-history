@@ -142,6 +142,21 @@ export interface UnconfirmedLeadItem {
   notes?: string;
 }
 
+export interface ArchiveSlotRecord {
+  id: string;
+  repositoryCode: string;
+  archiveReference: string;
+  transcriptionStatus: TranscriptionStatus;
+  evidenceConfidence: EvidenceConfidence;
+  sourceCitation: string;
+  sourceUrl?: string;
+  sourceIds: SourceId[];
+  transcriptionText: string;
+  notes?: string;
+  parish?: HistoricAddress['parish'];
+  addressAsRecorded?: string;
+}
+
 const EXCLUDED_HOMONYM_PATTERN =
   /ST6\s*8PE|Norton\s+Green|Ball\s+Lane|Bucknall,\s*(?:Lincolnshire|Lincs|Lindsey)|Horncastle/i;
 const VALID_BRIDGE_TYPES = new Set<BridgeArchiveType>([
@@ -228,6 +243,45 @@ export function deriveFollowUpTasks(dataset: ArchivalDataset = ARCHIVAL_DATASET)
       !isExcludedHomonymText(task.sourceCitation) &&
       !isExcludedHomonymText(task.notes)
   );
+}
+
+export function deriveArchiveSlots(
+  dataset: ArchivalDataset = ARCHIVAL_DATASET
+): ArchiveSlotRecord[] {
+  return dataset.transcriptions
+    .filter((record) => {
+      if (record.recordType !== 'archive_slot') return false;
+      if (record.sourceIds.length === 0) return false;
+      if (
+        isExcludedHomonymText(record.historicAddress?.addressAsRecorded) ||
+        isExcludedHomonymText(record.modernAddress?.addressAsRecorded) ||
+        isExcludedHomonymText(record.transcriptionText) ||
+        isExcludedHomonymText(record.sourceCitation) ||
+        isExcludedHomonymText(record.archiveReference) ||
+        isExcludedHomonymText(record.notes)
+      ) {
+        return false;
+      }
+      return true;
+    })
+    .map(
+      (record): ArchiveSlotRecord => ({
+        id: record.id,
+        repositoryCode: record.repositoryCode,
+        archiveReference: record.archiveReference,
+        transcriptionStatus: record.transcriptionStatus,
+        evidenceConfidence: record.evidenceConfidence,
+        sourceCitation: record.sourceCitation,
+        ...(record.sourceUrl ? { sourceUrl: record.sourceUrl } : {}),
+        sourceIds: record.sourceIds,
+        transcriptionText: record.transcriptionText ?? record.notes ?? record.sourceCitation,
+        ...(record.notes ? { notes: record.notes } : {}),
+        ...(record.historicAddress?.parish ? { parish: record.historicAddress.parish } : {}),
+        ...(record.historicAddress?.addressAsRecorded
+          ? { addressAsRecorded: record.historicAddress.addressAsRecorded }
+          : {}),
+      })
+    );
 }
 
 export function deriveResidents(dataset: ArchivalDataset = ARCHIVAL_DATASET): ResidentRecord[] {

@@ -257,10 +257,11 @@ export default function TimelineTab({
   return (
     <section className="bg-white rounded-xl border border-[#DFD8CC] p-6 space-y-5">
       <div>
-        <h2 className="text-2xl font-semibold mb-1">Chronological History: 1066–2026</h2>
+        <h2 className="text-2xl font-semibold mb-1">Chronological History: Deep Time–2026</h2>
         <p className="prose-measure text-[#57524C]">
-          From Domesday Book Bucknall and Hulton Abbey coal pits through Victorian Finney Gardens,
-          WWI, the 1942 air raid, Alderman Timmis’s 1946 O.B.E., and the early-1950s renumbering.
+          From Carboniferous Coal Measures, Bronze Age and Roman Stoke, and Anglo-Saxon Bucknall
+          through Domesday Book, Hulton Abbey coal pits, Victorian Finney Gardens, WWI, the 1942 air
+          raid, Alderman Timmis’s 1946 O.B.E., and the early-1950s renumbering.
         </p>
       </div>
 

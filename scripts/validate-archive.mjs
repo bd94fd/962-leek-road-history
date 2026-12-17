@@ -634,7 +634,8 @@ if (timelineIdSet.size === 0) {
 
 let prevTimelineYear = -Infinity;
 for (const yearMatch of timelineContent.matchAll(/\byear:\s*'([^']+)'/g)) {
-  const startYear = Number(yearMatch[1].match(/\b(\d{4})\b/)?.[1]);
+  const bcMatch = yearMatch[1].match(/\b(\d{1,4})(?:\s*[–-]\s*\d{1,4})?\s*B\.?C\.?E?\b/i);
+  const startYear = bcMatch ? -Number(bcMatch[1]) : Number(yearMatch[1].match(/\b(\d{4})\b/)?.[1]);
   if (Number.isFinite(startYear)) {
     if (startYear < prevTimelineYear) {
       addError(
@@ -1786,6 +1787,21 @@ for (const deedSuffix of ['/1/3', '/1/13', '/1/15', '/1/16']) {
     if (!timelineSpatialLayersContent.includes(`'${mapFile}'`)) {
       addError(
         `src/data/timelineSpatialLayers.ts: Wave 15 historic map "${mapFile}" is not wired into any era layer`
+      );
+    }
+  }
+  const wave15LocalPlateFiles = [
+    'commons_1883_1894_os_six_inch_staffs_012_nw.jpg',
+    'commons_1883_1894_os_six_inch_staffs_012_ne.jpg',
+    'nls_1874_1890_os_six_inch_staffs_xii_sw_corridor.png',
+    'nls_1898_1900_os_25inch_staffs_xii_14_corridor.png',
+    'nls_1937_1961_os_25k_first_series_sj84_sj94_corridor.png',
+    'nls_1949_1969_os_natgrid_10k_sj84ne_sj94nw_corridor.png',
+  ];
+  for (const plateFile of wave15LocalPlateFiles) {
+    if (!mapDataContent.includes(`'${plateFile}'`)) {
+      addError(
+        `src/data/mapData.ts: Wave 15 historic map "${plateFile}" is not wired into LOCAL_MAP_PLATES`
       );
     }
   }

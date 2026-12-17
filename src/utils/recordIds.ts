@@ -10,6 +10,17 @@ export function getPriceRecordId(houseNo: string): string {
   return `price-${houseNo}`;
 }
 
+export function getSoldPrice962RecordId(date: string): string {
+  return `price-962-${date
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '')}`;
+}
+
+export function getEpcOnlyRecordId(houseNo: string): string {
+  return `price-epc-${houseNo}`;
+}
+
 export function getChecklistRecordId(id: string): string {
   return `checklist-${id}`;
 }

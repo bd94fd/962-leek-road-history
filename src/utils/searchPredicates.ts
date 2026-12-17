@@ -1,11 +1,13 @@
 import type { FollowUpTask, UnconfirmedLeadItem } from '../data/deriveHistory';
 import type { EnrichedLocalStory, WalkingAdventure } from '../data/localStories';
-import type { MapLandmark } from '../data/mapData';
+import type { BgsBoreholeRecord, MapLandmark, StatutoryHeritageRecord } from '../data/mapData';
 import type {
   ChecklistItem,
   GalleryItem,
   ModernResidentRecord,
   ResidentRecord,
+  SoldPriceRecord,
+  TerraceEpcOnlyRecord,
   TerraceSale,
   TimelineEvent,
 } from '../data/types';
@@ -61,6 +63,44 @@ export function matchesSaleQuery(row: TerraceSale, normalizedQuery: string): boo
   if (!normalizedQuery) return true;
   return matchesQueryText(
     `${row.houseNo} ${row.area} ${row.epc} ${row.epcStatus ?? ''} ${row.epcValidUntil ?? ''} ${row.earliest} ${row.latest} ${row.notes}`,
+    normalizedQuery
+  );
+}
+
+export function matchesEpcOnlyQuery(entry: TerraceEpcOnlyRecord, normalizedQuery: string): boolean {
+  if (!normalizedQuery) return true;
+  return matchesQueryText(
+    `${entry.houseNo} Leek Road ${entry.area} ${entry.epc} ${entry.epcStatus} ${entry.epcValidUntil ?? ''} ${entry.wallConstruction ?? ''} ${entry.epcRef} ${entry.notes} epc-only`,
+    normalizedQuery
+  );
+}
+
+export function matchesSoldPrice962Query(
+  record: SoldPriceRecord,
+  normalizedQuery: string
+): boolean {
+  if (!normalizedQuery) return true;
+  return matchesQueryText(
+    `962 Leek Road ${record.date} ${record.price} ${record.note} freehold sale`,
+    normalizedQuery
+  );
+}
+
+export function matchesBoreholeQuery(bh: BgsBoreholeRecord, normalizedQuery: string): boolean {
+  if (!normalizedQuery) return true;
+  return matchesQueryText(
+    `${bh.id} ${bh.series} ${bh.year} ${bh.location} ${bh.depthLabel} ${bh.accessNote} borehole bgs`,
+    normalizedQuery
+  );
+}
+
+export function matchesStatutoryHeritageQuery(
+  rec: StatutoryHeritageRecord,
+  normalizedQuery: string
+): boolean {
+  if (!normalizedQuery) return true;
+  return matchesQueryText(
+    `${rec.id} ${rec.designation} ${rec.reference} ${rec.name} ${rec.distanceNote} ${rec.authority} ${rec.designatedDate ?? ''}`,
     normalizedQuery
   );
 }

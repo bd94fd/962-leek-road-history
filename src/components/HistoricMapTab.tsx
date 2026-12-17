@@ -99,7 +99,12 @@ import {
   formatDistanceMetricImperial,
   wgs84ToOsgb36GridRef,
 } from '../utils/osgb';
-import { matchesLandmarkQuery, normalizeQuery } from '../utils/searchPredicates';
+import {
+  matchesBoreholeQuery,
+  matchesLandmarkQuery,
+  matchesStatutoryHeritageQuery,
+  normalizeQuery,
+} from '../utils/searchPredicates';
 import {
   applySplitClipToLayer,
   clearHistoricLayerClip,
@@ -144,6 +149,7 @@ interface HistoricMapTabProps {
   onSelectTrail?: (trailId: WalkingAdventureId | null) => void;
   initialMapParams?: MapUrlParams;
   onMapStateChange?: (params: MapUrlParams, replace?: boolean) => void;
+  onSelectLandmarkId?: (landmarkId: string | null) => void;
 }
 
 type MeasureMode = 'off' | 'distance' | 'area';
@@ -598,6 +604,7 @@ function HistoricMapTab({
   onSelectTrail,
   initialMapParams,
   onMapStateChange,
+  onSelectLandmarkId,
 }: HistoricMapTabProps) {
   const isPrinting = useContext(PrintModeContext);
   const { spottedIds, isSpotted, toggleSpotted } = useWalkPassport();
@@ -778,6 +785,7 @@ function HistoricMapTab({
   );
 
   const q = normalizeQuery(keyword);
+  const lastInternalLandmarkIdRef = useRef<string | null>(null);
 
   const filteredLandmarks = useMemo(() => {
     const base = selectedTrailId
@@ -787,6 +795,20 @@ function HistoricMapTab({
         : MAP_LANDMARKS.filter((l) => l.category === pinFilter);
     return q ? base.filter((l) => matchesLandmarkQuery(l, q)) : base;
   }, [selectedTrailId, activeTrailStories, pinFilter, q]);
+
+  const filteredBoreholes = useMemo(
+    () =>
+      isPrinting || !q ? BGS_BOREHOLES : BGS_BOREHOLES.filter((bh) => matchesBoreholeQuery(bh, q)),
+    [isPrinting, q]
+  );
+
+  const filteredStatutoryHeritage = useMemo(
+    () =>
+      isPrinting || !q
+        ? STATUTORY_HERITAGE_RECORDS
+        : STATUTORY_HERITAGE_RECORDS.filter((rec) => matchesStatutoryHeritageQuery(rec, q)),
+    [isPrinting, q]
+  );
 
   const selectedLandmark = useMemo(() => {
     return (
@@ -1265,10 +1287,12 @@ function HistoricMapTab({
 
   const handleSelectLandmark = useCallback(
     (landmark: MapLandmark, options?: { scrollAndFocus?: boolean }) => {
+      lastInternalLandmarkIdRef.current = landmark.id;
       setSelectedId(landmark.id);
       setRovingMarkerId(landmark.id);
       setRailMode('landmark');
       setLiveStatus(`Selected ${landmark.title} (${landmark.era}). Details updated.`);
+      onSelectLandmarkId?.(landmark.id);
       if (options?.scrollAndFocus) {
         setInspectorFocusRequest((n) => n + 1);
       }
@@ -1283,7 +1307,7 @@ function HistoricMapTab({
         );
       }
     },
-    []
+    [onSelectLandmarkId]
   );
 
   // Scroll & focus landmark inspector heading after directory selection or search handoff
@@ -1308,14 +1332,16 @@ function HistoricMapTab({
 
   const handleRecenter = useCallback(() => {
     const target = MAP_LANDMARKS[0];
+    lastInternalLandmarkIdRef.current = null;
     setSelectedId(target.id);
+    onSelectLandmarkId?.(null);
     const map = mapInstanceRef.current;
     if (map && typeof map.setView === 'function') {
       map.setView([CORRIDOR_CENTER.lat, CORRIDOR_CENTER.lon], CORRIDOR_CENTER.zoom, {
         animate: !prefersReducedMotion(),
       });
     }
-  }, []);
+  }, [onSelectLandmarkId]);
 
   // Initialize Leaflet map once
   useEffect(() => {
@@ -1676,9 +1702,32 @@ function HistoricMapTab({
   // Focus & center map when navigated from global search or URL #tab=map&item=<landmark_id>
   useEffect(() => {
     if (!focusedItemId || isPrinting || !isActive) return;
+
+    if (focusedItemId.startsWith('map-aerial-')) {
+      const aerialId = focusedItemId.slice('map-aerial-'.length);
+      const aerial = HISTORIC_AERIAL_VIEWS.find((view) => view.id === aerialId);
+      if (!aerial) return;
+      setTourActive(false);
+      setShowAerialViews(true);
+      setLiveStatus(`Focused historic aerial view: ${aerial.title} (${aerial.year}).`);
+      const map = mapInstanceRef.current;
+      if (map && typeof map.setView === 'function') {
+        map.setView([aerial.lat, aerial.lon], 16, {
+          animate: !prefersReducedMotion(),
+        });
+      }
+      return;
+    }
+
     const landmark = LANDMARK_BY_ID.get(focusedItemId);
     if (!landmark) return;
 
+    if (lastInternalLandmarkIdRef.current === focusedItemId) {
+      lastInternalLandmarkIdRef.current = null;
+      return;
+    }
+
+    setTourActive(false);
     setSelectedTrailId((prevTrail) => {
       if (!prevTrail) return prevTrail;
       const trailStops = getStoriesForAdventure(prevTrail);
@@ -4417,157 +4466,174 @@ function HistoricMapTab({
           {/* Statutory Heritage */}
           <div className="space-y-3">
             <h4 className="text-xs font-mono-ref uppercase tracking-wider font-semibold text-[#2B3A4A]">
-              Statutory Heritage Designations ({STATUTORY_HERITAGE_RECORDS.length})
+              Statutory Heritage Designations (
+              {q
+                ? `${filteredStatutoryHeritage.length} of ${STATUTORY_HERITAGE_RECORDS.length}`
+                : STATUTORY_HERITAGE_RECORDS.length}
+              )
             </h4>
             <div className="space-y-2">
-              {STATUTORY_HERITAGE_RECORDS.map((rec) => {
-                const targetLandmark = LANDMARK_BY_ID.get(rec.landmarkId);
-                const recordId = `statutory-heritage-${rec.id}`;
-                const isFocused = focusedItemId === recordId;
-                return (
-                  <article
-                    key={rec.id}
-                    data-record-id={recordId}
-                    tabIndex={-1}
-                    className={`scroll-target-record rounded-lg border p-3 space-y-1.5 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2B3A4A] ${
-                      isFocused
-                        ? 'bg-[#9E3B2E]/10 border-[#9E3B2E] ring-2 ring-[#9E3B2E]'
-                        : 'bg-[#F7F4EE] border-control-border'
-                    }`}
-                  >
-                    <div className="flex flex-wrap items-center justify-between gap-2">
-                      <span className="text-xs font-mono-ref font-semibold px-2 py-0.5 rounded bg-[#2B3A4A] text-white">
-                        {rec.reference}
-                      </span>
-                      <span className="text-xs text-[#57524C]">{rec.designation}</span>
-                    </div>
-                    <p className="text-copy-value font-semibold text-[#1E1C1A]">{rec.name}</p>
-                    <p className="text-copy-secondary text-[#57524C]">
-                      {rec.distanceNote}
-                      {rec.designatedDate ? ` · Designated ${rec.designatedDate}` : ''} ·{' '}
-                      {rec.authority}
-                    </p>
-                    <div className="print-hidden flex flex-wrap items-center gap-3 pt-1">
-                      <a
-                        href={rec.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 text-xs font-semibold text-[#9E3B2E] hover:underline"
-                      >
-                        <span>Official Record</span>
-                        <ExternalLink className="w-3 h-3" aria-hidden="true" />
-                      </a>
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setShowStatutoryHeritage(true);
-                          const map = mapInstanceRef.current;
-                          if (map && typeof map.setView === 'function') {
-                            map.setView([rec.lat, rec.lon], 17, {
-                              animate: !prefersReducedMotion(),
+              {filteredStatutoryHeritage.length === 0 ? (
+                <p className="text-xs text-[#57524C] italic">
+                  No statutory heritage designations match “{keyword.trim()}”.
+                </p>
+              ) : (
+                filteredStatutoryHeritage.map((rec) => {
+                  const targetLandmark = LANDMARK_BY_ID.get(rec.landmarkId);
+                  const recordId = `statutory-heritage-${rec.id}`;
+                  const isFocused = focusedItemId === recordId;
+                  return (
+                    <article
+                      key={rec.id}
+                      data-record-id={recordId}
+                      tabIndex={-1}
+                      className={`scroll-target-record rounded-lg border p-3 space-y-1.5 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2B3A4A] ${
+                        isFocused
+                          ? 'bg-[#9E3B2E]/10 border-[#9E3B2E] ring-2 ring-[#9E3B2E]'
+                          : 'bg-[#F7F4EE] border-control-border'
+                      }`}
+                    >
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <span className="text-xs font-mono-ref font-semibold px-2 py-0.5 rounded bg-[#2B3A4A] text-white">
+                          {rec.reference}
+                        </span>
+                        <span className="text-xs text-[#57524C]">{rec.designation}</span>
+                      </div>
+                      <p className="text-copy-value font-semibold text-[#1E1C1A]">{rec.name}</p>
+                      <p className="text-copy-secondary text-[#57524C]">
+                        {rec.distanceNote}
+                        {rec.designatedDate ? ` · Designated ${rec.designatedDate}` : ''} ·{' '}
+                        {rec.authority}
+                      </p>
+                      <div className="print-hidden flex flex-wrap items-center gap-3 pt-1">
+                        <a
+                          href={rec.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1 text-xs font-semibold text-[#9E3B2E] hover:underline"
+                        >
+                          <span>Official Record</span>
+                          <ExternalLink className="w-3 h-3" aria-hidden="true" />
+                        </a>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setShowStatutoryHeritage(true);
+                            const map = mapInstanceRef.current;
+                            if (map && typeof map.setView === 'function') {
+                              map.setView([rec.lat, rec.lon], 17, {
+                                animate: !prefersReducedMotion(),
+                              });
+                            }
+                            mapWrapperRef.current?.scrollIntoView?.({
+                              behavior: prefersReducedMotion() ? 'auto' : 'smooth',
+                              block: 'nearest',
                             });
-                          }
-                          mapWrapperRef.current?.scrollIntoView?.({
-                            behavior: prefersReducedMotion() ? 'auto' : 'smooth',
-                            block: 'nearest',
-                          });
-                          setLiveStatus(
-                            `Focused statutory heritage record ${rec.reference} (${rec.name}) on the map.`
-                          );
-                        }}
-                        className="text-xs font-semibold text-[#1F4E5F] hover:underline cursor-pointer"
-                      >
-                        Focus on Map{targetLandmark ? ` (${targetLandmark.shortTitle})` : ''}
-                      </button>
-                    </div>
-                  </article>
-                );
-              })}
+                            setLiveStatus(
+                              `Focused statutory heritage record ${rec.reference} (${rec.name}) on the map.`
+                            );
+                          }}
+                          className="text-xs font-semibold text-[#1F4E5F] hover:underline cursor-pointer"
+                        >
+                          Focus on Map{targetLandmark ? ` (${targetLandmark.shortTitle})` : ''}
+                        </button>
+                      </div>
+                    </article>
+                  );
+                })
+              )}
             </div>
           </div>
 
           {/* BGS Onshore Boreholes */}
           <div className="space-y-3">
             <h4 className="text-xs font-mono-ref uppercase tracking-wider font-semibold text-[#2B3A4A]">
-              BGS Onshore Boreholes within 300 m ({BGS_BOREHOLES.length})
+              BGS Onshore Boreholes within 300 m (
+              {q ? `${filteredBoreholes.length} of ${BGS_BOREHOLES.length}` : BGS_BOREHOLES.length})
             </h4>
             <div className="space-y-2 max-h-[460px] overflow-y-auto pr-1">
-              {BGS_BOREHOLES.map((bh) => {
-                const recordId = `bgs-borehole-${bh.id}`;
-                const isFocused = focusedItemId === recordId;
-                return (
-                  <article
-                    key={bh.id}
-                    data-record-id={recordId}
-                    tabIndex={-1}
-                    className={`scroll-target-record rounded-lg border p-3 space-y-1 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2B3A4A] ${
-                      isFocused
-                        ? 'bg-[#9E3B2E]/10 border-[#9E3B2E] ring-2 ring-[#9E3B2E]'
-                        : 'bg-[#F7F4EE] border-control-border'
-                    }`}
-                  >
-                    <div className="flex flex-wrap items-center justify-between gap-2">
-                      <span className="text-xs font-mono-ref font-semibold text-[#1E1C1A]">
-                        {bh.id} · {bh.year}
-                      </span>
-                      <span
-                        className={`text-[11px] font-semibold px-2 py-0.5 rounded ${
-                          bh.depthRecorded
-                            ? 'bg-[#2B593F]/12 text-[#2B593F]'
-                            : 'bg-[#B08434]/15 text-[#755318]'
-                        }`}
-                      >
-                        {bh.depthLabel}
-                      </span>
-                    </div>
-                    <p className="text-copy-value font-semibold text-[#1E1C1A]">{bh.series}</p>
-                    <p className="text-copy-secondary text-[#57524C]">{bh.accessNote}</p>
-                    <div className="print-hidden flex flex-wrap items-center gap-3 pt-0.5">
-                      {bh.scanUrl ? (
-                        <a
-                          href={bh.scanUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1 text-xs font-semibold text-[#9E3B2E] hover:underline"
+              {filteredBoreholes.length === 0 ? (
+                <p className="text-xs text-[#57524C] italic">
+                  No BGS boreholes match “{keyword.trim()}”.
+                </p>
+              ) : (
+                filteredBoreholes.map((bh) => {
+                  const recordId = `bgs-borehole-${bh.id}`;
+                  const isFocused = focusedItemId === recordId;
+                  return (
+                    <article
+                      key={bh.id}
+                      data-record-id={recordId}
+                      tabIndex={-1}
+                      className={`scroll-target-record rounded-lg border p-3 space-y-1 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2B3A4A] ${
+                        isFocused
+                          ? 'bg-[#9E3B2E]/10 border-[#9E3B2E] ring-2 ring-[#9E3B2E]'
+                          : 'bg-[#F7F4EE] border-control-border'
+                      }`}
+                    >
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <span className="text-xs font-mono-ref font-semibold text-[#1E1C1A]">
+                          {bh.id} · {bh.year}
+                        </span>
+                        <span
+                          className={`text-[11px] font-semibold px-2 py-0.5 rounded ${
+                            bh.depthRecorded
+                              ? 'bg-[#2B593F]/12 text-[#2B593F]'
+                              : 'bg-[#B08434]/15 text-[#755318]'
+                          }`}
                         >
-                          <span>Open 1971 BGS PDF Scan</span>
-                          <ExternalLink className="w-3 h-3" aria-hidden="true" />
-                        </a>
-                      ) : (
-                        <a
-                          href="https://shop.bgs.ac.uk/GeoRecords/"
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1 text-xs font-semibold text-[#57524C] hover:text-[#1E1C1A] hover:underline"
-                        >
-                          <span>Request via BGS GeoRecords</span>
-                          <ExternalLink className="w-3 h-3" aria-hidden="true" />
-                        </a>
-                      )}
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setShowBoreholes(true);
-                          const map = mapInstanceRef.current;
-                          if (map && typeof map.setView === 'function') {
-                            map.setView([bh.lat, bh.lon], 17, {
-                              animate: !prefersReducedMotion(),
+                          {bh.depthLabel}
+                        </span>
+                      </div>
+                      <p className="text-copy-value font-semibold text-[#1E1C1A]">{bh.series}</p>
+                      <p className="text-copy-secondary text-[#57524C]">{bh.accessNote}</p>
+                      <div className="print-hidden flex flex-wrap items-center gap-3 pt-0.5">
+                        {bh.scanUrl ? (
+                          <a
+                            href={bh.scanUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1 text-xs font-semibold text-[#9E3B2E] hover:underline"
+                          >
+                            <span>Open 1971 BGS PDF Scan</span>
+                            <ExternalLink className="w-3 h-3" aria-hidden="true" />
+                          </a>
+                        ) : (
+                          <a
+                            href="https://shop.bgs.ac.uk/GeoRecords/"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1 text-xs font-semibold text-[#57524C] hover:text-[#1E1C1A] hover:underline"
+                          >
+                            <span>Request via BGS GeoRecords</span>
+                            <ExternalLink className="w-3 h-3" aria-hidden="true" />
+                          </a>
+                        )}
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setShowBoreholes(true);
+                            const map = mapInstanceRef.current;
+                            if (map && typeof map.setView === 'function') {
+                              map.setView([bh.lat, bh.lon], 17, {
+                                animate: !prefersReducedMotion(),
+                              });
+                            }
+                            mapWrapperRef.current?.scrollIntoView?.({
+                              behavior: prefersReducedMotion() ? 'auto' : 'smooth',
+                              block: 'nearest',
                             });
-                          }
-                          mapWrapperRef.current?.scrollIntoView?.({
-                            behavior: prefersReducedMotion() ? 'auto' : 'smooth',
-                            block: 'nearest',
-                          });
-                          setLiveStatus(`Focused BGS borehole ${bh.id} (${bh.year}) on the map.`);
-                        }}
-                        className="text-xs font-semibold text-[#1F4E5F] hover:underline cursor-pointer"
-                      >
-                        Focus on Map
-                      </button>
-                    </div>
-                  </article>
-                );
-              })}
+                            setLiveStatus(`Focused BGS borehole ${bh.id} (${bh.year}) on the map.`);
+                          }}
+                          className="text-xs font-semibold text-[#1F4E5F] hover:underline cursor-pointer"
+                        >
+                          Focus on Map
+                        </button>
+                      </div>
+                    </article>
+                  );
+                })
+              )}
             </div>
           </div>
         </div>

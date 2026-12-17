@@ -92,7 +92,20 @@ describe('localStories verified archive dataset', () => {
   it('maintains monotonically non-decreasing start years in TIMELINE', () => {
     let prevStartYear = -Infinity;
     for (const entry of TIMELINE) {
-      const startYear = Number(entry.year.match(/\b(\d{4})\b/)?.[1]);
+      let startYear: number;
+      if (/\b(?:million\s+years\s+ago|Ma)\b/i.test(entry.year)) {
+        const m = entry.year.match(/(\d{1,4})/);
+        startYear = m ? -Number(m[1]) * 1_000_000 : Number.NaN;
+      } else if (/\b(?:BC|BCE)\b/i.test(entry.year)) {
+        const m = entry.year.match(/(\d{1,4})/);
+        startYear = m ? -Number(m[1]) : Number.NaN;
+      } else if (/\bc\.\s*AD\b/i.test(entry.year)) {
+        const m = entry.year.match(/(\d{1,2})(?:st|nd|rd|th)/i);
+        startYear = m ? Number(m[1]) : Number.NaN;
+      } else {
+        const m = entry.year.match(/\b(\d{4})\b/);
+        startYear = m ? Number(m[1]) : Number.NaN;
+      }
       expect(Number.isFinite(startYear)).toBe(true);
       expect(startYear).toBeGreaterThanOrEqual(prevStartYear);
       prevStartYear = startYear;

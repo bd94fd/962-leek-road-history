@@ -7,8 +7,9 @@ import {
   copyTextToClipboard,
   formatSourceCitation,
 } from '../utils/citationFormat';
+import { prefersReducedMotion } from '../utils/motion';
 import { getSourceRecordId } from '../utils/recordIds';
-import { normalizeQuery } from '../utils/searchPredicates';
+import { matchesQueryText, normalizeQuery } from '../utils/searchPredicates';
 import { EmptyFilterState } from './EmptyFilterState';
 import { PrintModeContext } from './PrintModeContext';
 import { SearchInput } from './SearchInput';
@@ -41,9 +42,10 @@ type TierFilter = 'all' | SourceTier;
 
 function matchesSourceQuery(source: SourceRecord, normalizedQuery: string): boolean {
   if (!normalizedQuery) return true;
-  return `${source.id} ${source.label} ${source.repository} ${source.sourceTier} ${source.archiveRef ?? ''} ${source.accessNote ?? ''}`
-    .toLowerCase()
-    .includes(normalizedQuery);
+  return matchesQueryText(
+    `${source.id} ${source.label} ${source.repository} ${source.sourceTier} ${source.archiveRef ?? ''} ${source.accessNote ?? ''}`,
+    normalizedQuery
+  );
 }
 
 export interface SourcesTabProps {
@@ -87,10 +89,23 @@ export default function SourcesTab({
         lastQueryFocusNonceRef.current !== focusRequestNonce
       ) {
         lastQueryFocusNonceRef.current = focusRequestNonce;
+        setTierFilter('all');
+        setRepositoryFilter('all');
         searchInputRef.current?.focus();
       }
     }
   }, [initialQuery, focusRequestNonce]);
+
+  const handlePageChange = (nextPage: number) => {
+    const clamped = Math.max(1, Math.min(totalPages, nextPage));
+    setCurrentPage(clamped);
+    if (!isPrinting) {
+      listRef.current?.scrollIntoView?.({
+        behavior: prefersReducedMotion() ? 'auto' : 'smooth',
+        block: 'start',
+      });
+    }
+  };
 
   const handleKeywordChange = (next: string) => {
     setKeyword(next);
@@ -266,15 +281,22 @@ export default function SourcesTab({
           </p>
         </div>
 
-        <span
-          aria-live="polite"
-          role="status"
-          className="font-mono-ref text-xs px-3 py-1 rounded-full bg-[#EFEAE0] text-[#2B3A4A] border border-control-border shrink-0"
-        >
-          {isPrinting || filteredSources.length === 0
-            ? `Showing ${filteredSources.length} of ${ALL_SOURCES.length} sources`
-            : `Showing ${rangeStart}–${rangeEnd} of ${filteredSources.length} sources`}
-        </span>
+        <div className="flex flex-wrap items-center gap-2 shrink-0">
+          {!isPrinting && totalPages > 1 && (
+            <span className="print-hidden font-mono-ref text-xs px-2.5 py-1 rounded-full bg-[#FAF8F4] text-[#57524C] border border-control-border tabular-nums">
+              Page {safePage} of {totalPages}
+            </span>
+          )}
+          <span
+            aria-live="polite"
+            role="status"
+            className="font-mono-ref text-xs px-3 py-1 rounded-full bg-[#EFEAE0] text-[#2B3A4A] border border-control-border shrink-0"
+          >
+            {isPrinting || filteredSources.length === 0
+              ? `Showing ${filteredSources.length} of ${ALL_SOURCES.length} sources`
+              : `Showing ${rangeStart}–${rangeEnd} of ${filteredSources.length} sources`}
+          </span>
+        </div>
       </div>
 
       {/* Filter & Citation Toolbar */}
@@ -522,7 +544,7 @@ export default function SourcesTab({
               <button
                 type="button"
                 disabled={safePage <= 1}
-                onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
+                onClick={() => handlePageChange(safePage - 1)}
                 className="inline-flex items-center justify-center px-3.5 py-1.5 min-h-[40px] rounded-lg border border-control-border bg-[#FAF8F4] text-xs font-semibold text-[#2B3A4A] hover:bg-[#EFEAE0] transition-colors cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed"
               >
                 Previous
@@ -540,7 +562,7 @@ export default function SourcesTab({
                         type="button"
                         aria-current={entry === safePage ? 'page' : undefined}
                         aria-label={`Page ${entry}`}
-                        onClick={() => setCurrentPage(entry)}
+                        onClick={() => handlePageChange(entry)}
                         className={`inline-flex items-center justify-center min-w-[40px] min-h-[40px] px-2.5 rounded-lg text-xs font-mono-ref font-semibold border transition-colors cursor-pointer ${
                           entry === safePage
                             ? 'bg-[#2B3A4A] text-white border-[#2B3A4A]'
@@ -565,7 +587,7 @@ export default function SourcesTab({
               <button
                 type="button"
                 disabled={safePage >= totalPages}
-                onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
+                onClick={() => handlePageChange(safePage + 1)}
                 className="inline-flex items-center justify-center px-4 py-1.5 min-h-[40px] rounded-lg bg-[#2B3A4A] text-white border border-[#2B3A4A] hover:bg-[#1E2B38] text-xs font-semibold transition-colors cursor-pointer disabled:opacity-45 disabled:bg-[#FAF8F4] disabled:text-[#57524C] disabled:border-control-border disabled:cursor-not-allowed"
               >
                 Next

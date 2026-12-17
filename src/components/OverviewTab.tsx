@@ -18,7 +18,7 @@ import {
   getOverviewFactId,
   getOverviewVideoId,
 } from '../utils/recordIds';
-import { normalizeQuery } from '../utils/searchPredicates';
+import { matchesQueryText, normalizeQuery } from '../utils/searchPredicates';
 import { CitationList } from './CitationList';
 import { EmptyFilterState } from './EmptyFilterState';
 import { EvidencePills } from './EvidencePills';
@@ -96,7 +96,7 @@ export default function OverviewTab({
     () =>
       isFiltering
         ? HERO_PRIMARY_FACTS.filter((f) =>
-            `${f.label} ${f.value}`.toLowerCase().includes(normalizedKeyword)
+            matchesQueryText(`${f.label} ${f.value}`, normalizedKeyword)
           )
         : HERO_PRIMARY_FACTS,
     [isFiltering, normalizedKeyword]
@@ -106,7 +106,7 @@ export default function OverviewTab({
     () =>
       isFiltering
         ? HERO_FOOTER_FACTS.filter((f) =>
-            `${f.label} ${f.value}`.toLowerCase().includes(normalizedKeyword)
+            matchesQueryText(`${f.label} ${f.value}`, normalizedKeyword)
           )
         : HERO_FOOTER_FACTS,
     [isFiltering, normalizedKeyword]
@@ -117,7 +117,7 @@ export default function OverviewTab({
       AUDIT_CORRECTIONS.map((row, idx) => ({ row, idx })).filter(
         ({ row }) =>
           !isFiltering ||
-          `${row.verdict} ${row.premise} ${row.reality}`.toLowerCase().includes(normalizedKeyword)
+          matchesQueryText(`${row.verdict} ${row.premise} ${row.reality}`, normalizedKeyword)
       ),
     [isFiltering, normalizedKeyword]
   );
@@ -126,7 +126,7 @@ export default function OverviewTab({
     if (!isFiltering) return new Set(OVERVIEW_CONTEXT_ITEMS.map((c) => c.id));
     return new Set(
       OVERVIEW_CONTEXT_ITEMS.filter((c) =>
-        `${c.heading} ${c.searchText}`.toLowerCase().includes(normalizedKeyword)
+        matchesQueryText(`${c.heading} ${c.searchText}`, normalizedKeyword)
       ).map((c) => c.id)
     );
   }, [isFiltering, normalizedKeyword]);
@@ -135,7 +135,7 @@ export default function OverviewTab({
     () =>
       isFiltering
         ? VIDEOS.filter((v) =>
-            `${v.title} ${v.channel} ${v.description}`.toLowerCase().includes(normalizedKeyword)
+            matchesQueryText(`${v.title} ${v.channel} ${v.description}`, normalizedKeyword)
           )
         : VIDEOS,
     [isFiltering, normalizedKeyword]

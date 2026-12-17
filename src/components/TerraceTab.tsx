@@ -24,7 +24,7 @@ import {
   getTerraceBayRecordId,
   TERRACE_PASSAGE_RECORD_ID,
 } from '../utils/recordIds';
-import { normalizeQuery } from '../utils/searchPredicates';
+import { matchesQueryText, normalizeQuery } from '../utils/searchPredicates';
 import { CitationList, PrintModeContext } from './CitationList';
 import { EvidencePills } from './EvidencePills';
 import { ResponsivePicture } from './ResponsivePicture';
@@ -152,9 +152,8 @@ export default function TerraceTab({
       const blockLabel = bay.block === 'south' ? 'Southern Block' : 'Northern Block';
       const epcOnly = epcOnlyByHouse.get(normalized);
       const sale = salesByHouse.get(normalized);
-      const searchable =
-        `No. ${bay.postalAddresses.join(' / ')} ${bay.displayLabel} Leek Road ${blockLabel} Bay ${bay.bayIndexFromRiver} of 41 ${bay.isTarget ? 'target property 962' : ''} ${epcOnly ? `EPC-only ${epcOnly.epcRef} ${epcOnly.epcValidUntil ?? ''} ${epcOnly.wallConstruction ?? ''}` : ''} ${sale ? `${sale.area} ${sale.epc} ${sale.latest} ${sale.notes}` : ''}`.toLowerCase();
-      if (searchable.includes(normalizedKeyword)) {
+      const searchable = `No. ${bay.postalAddresses.join(' / ')} ${bay.displayLabel} Leek Road ${blockLabel} Bay ${bay.bayIndexFromRiver} of 41 ${bay.isTarget ? 'target property 962' : ''} ${epcOnly ? `EPC-only ${epcOnly.epcRef} ${epcOnly.epcValidUntil ?? ''} ${epcOnly.wallConstruction ?? ''}` : ''} ${sale ? `${sale.area} ${sale.epc} ${sale.latest} ${sale.notes}` : ''}`;
+      if (matchesQueryText(searchable, normalizedKeyword)) {
         matches.add(bay.displayLabel);
       }
     }

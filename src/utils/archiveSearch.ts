@@ -1,5 +1,6 @@
 import { CHECKLIST, FOLLOW_UP_TASKS, UNCONFIRMED_LEADS } from '../data/checklistData';
 import { COMPARISON_PAIRS } from '../data/comparisonPairs';
+import { deriveArchiveSlots } from '../data/deriveHistory';
 import { GALLERY_ITEMS } from '../data/galleryData';
 import {
   ENRICHED_LOCAL_STORIES,
@@ -10,20 +11,26 @@ import {
 } from '../data/localStories';
 import {
   BGS_BOREHOLES,
+  GEOLOGY_WMS_OVERLAYS,
   GUIDED_TOURS,
+  HISTORIC_AERIAL_VIEWS,
+  HISTORIC_OVERLAYS,
+  LOCAL_MAP_PLATES,
   MAP_LANDMARKS,
   STATUTORY_HERITAGE_RECORDS,
 } from '../data/mapData';
 import { AUDIT_CORRECTIONS, KEY_FACTS, OVERVIEW_CONTEXT_ITEMS, VIDEOS } from '../data/overviewData';
-import { TERRACE_EPC_ONLY, TERRACE_SALES } from '../data/pricesData';
+import { SOLD_PRICES_962, TERRACE_EPC_ONLY, TERRACE_SALES } from '../data/pricesData';
 import { MODERN_RESIDENTS, RESIDENTS } from '../data/residentsData';
 import { SOURCES } from '../data/sources';
 import { TERRACE_BAYS } from '../data/terraceLedger';
 import { TIMELINE } from '../data/timelineData';
 import type { GalleryItem } from '../data/types';
-import type { TabId } from './hashState';
+import { WALKTHROUGHS } from '../data/walkthroughs';
+import type { HashHistoricLayerId, HashMapLayerId, HashWmsId, TabId } from './hashState';
 import {
   getChecklistRecordId,
+  getEpcOnlyRecordId,
   getFollowUpRecordId,
   getLeadRecordId,
   getOverviewAuditId,
@@ -32,6 +39,7 @@ import {
   getOverviewVideoId,
   getPriceRecordId,
   getResidentRecordId,
+  getSoldPrice962RecordId,
   getSourceRecordId,
   getStoryRecordId,
   getTerraceBayRecordId,
@@ -39,7 +47,9 @@ import {
   TERRACE_PASSAGE_RECORD_ID,
 } from './recordIds';
 import {
+  matchesBoreholeQuery,
   matchesChecklistQuery,
+  matchesEpcOnlyQuery,
   matchesFollowUpTaskQuery,
   matchesGalleryQuery,
   matchesLandmarkQuery,
@@ -47,6 +57,8 @@ import {
   matchesQueryText,
   matchesResidentQuery,
   matchesSaleQuery,
+  matchesSoldPrice962Query,
+  matchesStatutoryHeritageQuery,
   matchesStoryQuery as matchesStoryQueryBase,
   matchesTimelineQuery,
   matchesUnconfirmedLeadQuery,
@@ -56,7 +68,9 @@ import {
 } from './searchPredicates';
 
 export {
+  matchesBoreholeQuery,
   matchesChecklistQuery,
+  matchesEpcOnlyQuery,
   matchesFollowUpTaskQuery,
   matchesGalleryQuery,
   matchesLandmarkQuery,
@@ -64,12 +78,16 @@ export {
   matchesQueryText,
   matchesResidentQuery,
   matchesSaleQuery,
+  matchesSoldPrice962Query,
+  matchesStatutoryHeritageQuery,
   matchesTimelineQuery,
   matchesUnconfirmedLeadQuery,
   normalizeQuery,
   type StoryAdventureMetadata,
   tokenizeQuery,
 };
+
+const ARCHIVE_SLOT_RECORDS = deriveArchiveSlots();
 
 export type ArchiveSearchOverflowMode = 'section-filter' | 'inline-expand';
 
@@ -86,6 +104,10 @@ export interface ArchiveSearchHit {
   tourId?: string;
   tourStep?: number;
   comparePairId?: string;
+  historicLayerId?: HashHistoricLayerId;
+  wmsLayerId?: HashWmsId;
+  aerialViewId?: string;
+  localPlateLayerId?: HashMapLayerId;
 }
 
 export interface ArchiveSearchGroup {
@@ -140,19 +162,23 @@ export const ARCHIVE_SEARCH_PROVIDERS: readonly ArchiveSearchProvider[] = [
     section: 'Explore · Walking Trails',
     tab: 'explore',
     search: (q) =>
-      WALKING_ADVENTURES.filter((adventure) =>
-        matchesQueryText(
-          `${adventure.title} ${adventure.subtitle} ${adventure.description} ${adventure.durationLabel}`,
-          q
-        )
-      ).map((adventure) => ({
-        id: `trail-${adventure.id}`,
-        section: 'Explore · Walking Trails',
-        tab: 'explore',
-        title: adventure.title,
-        subtitle: `${adventure.subtitle} · ${adventure.durationLabel}`,
-        adventureId: adventure.id,
-      })),
+      WALKTHROUGHS.filter((wt) => wt.kind === 'walking-trail' && wt.adventureId)
+        .filter((wt) => {
+          const adventure = wt.adventureId ? ADVENTURE_BY_ID.get(wt.adventureId) : undefined;
+          const stopTitles = wt.stops.map((s) => `${s.title} ${s.shortTitle}`).join(' ');
+          return matchesQueryText(
+            `${wt.title} ${wt.subtitle} ${adventure?.description ?? ''} ${wt.durationLabel ?? ''} ${stopTitles} walkthrough trail`,
+            q
+          );
+        })
+        .map((wt) => ({
+          id: `trail-${wt.id}`,
+          section: 'Explore · Walking Trails',
+          tab: 'explore',
+          title: wt.title,
+          subtitle: `${wt.subtitle}${wt.durationLabel ? ` · ${wt.durationLabel}` : ''} · ${wt.stops.length} stops`,
+          adventureId: wt.adventureId,
+        })),
   },
   {
     id: 'overview',
@@ -281,14 +307,29 @@ export const ARCHIVE_SEARCH_PROVIDERS: readonly ArchiveSearchProvider[] = [
     id: 'prices',
     section: 'Our House · Sold Prices',
     tab: 'prices',
-    search: (q) =>
-      TERRACE_SALES.filter((row) => matchesSaleQuery(row, q)).map((row) => ({
+    search: (q) => [
+      ...SOLD_PRICES_962.filter((record) => matchesSoldPrice962Query(record, q)).map((record) => ({
+        id: getSoldPrice962RecordId(record.date),
+        section: 'Our House · Sold Prices',
+        tab: 'prices' as TabId,
+        title: `962 Leek Road — ${record.price} (${record.date})`,
+        subtitle: record.note,
+      })),
+      ...TERRACE_SALES.filter((row) => matchesSaleQuery(row, q)).map((row) => ({
         id: getPriceRecordId(row.houseNo),
         section: 'Our House · Sold Prices',
-        tab: 'prices',
+        tab: 'prices' as TabId,
         title: `${row.houseNo} Leek Road (${row.area})`,
         subtitle: `Latest: ${row.latest} · ${row.notes}`,
       })),
+      ...TERRACE_EPC_ONLY.filter((entry) => matchesEpcOnlyQuery(entry, q)).map((entry) => ({
+        id: getEpcOnlyRecordId(entry.houseNo),
+        section: 'Our House · Sold Prices',
+        tab: 'prices' as TabId,
+        title: `No. ${entry.houseNo} Leek Road (EPC-only · ${entry.area})`,
+        subtitle: `EPC ${entry.epc} (${entry.epcRef}) · ${entry.notes}`,
+      })),
+    ],
   },
   {
     id: 'gallery',
@@ -336,30 +377,77 @@ export const ARCHIVE_SEARCH_PROVIDERS: readonly ArchiveSearchProvider[] = [
         title: landmark.title,
         subtitle: `${landmark.era} · ${landmark.gridRef} · ${landmark.category}`,
       })),
-      ...BGS_BOREHOLES.filter((bh) =>
-        matchesQueryText(
-          `${bh.id} ${bh.series} ${bh.year} ${bh.location} ${bh.depthLabel} ${bh.accessNote} borehole bgs`,
-          q
-        )
-      ).map((bh) => ({
+      ...BGS_BOREHOLES.filter((bh) => matchesBoreholeQuery(bh, q)).map((bh) => ({
         id: `bgs-borehole-${bh.id}`,
         section: 'Map',
         tab: 'map' as TabId,
         title: `BGS Borehole ${bh.id} — ${bh.series} (${bh.year})`,
         subtitle: `${bh.depthLabel} · ${bh.location}`,
       })),
-      ...STATUTORY_HERITAGE_RECORDS.filter((rec) =>
+      ...STATUTORY_HERITAGE_RECORDS.filter((rec) => matchesStatutoryHeritageQuery(rec, q)).map(
+        (rec) => ({
+          id: `statutory-heritage-${rec.id}`,
+          section: 'Map',
+          tab: 'map' as TabId,
+          title: `${rec.name} (${rec.reference})`,
+          subtitle: `${rec.designation} · ${rec.distanceNote}`,
+        })
+      ),
+      ...HISTORIC_OVERLAYS.filter((layer) =>
         matchesQueryText(
-          `${rec.id} ${rec.designation} ${rec.reference} ${rec.name} ${rec.distanceNote} ${rec.authority} ${rec.designatedDate ?? ''}`,
+          `${layer.id} ${layer.label} ${layer.shortLabel} ${layer.era} ${layer.description} historic map overlay`,
           q
         )
-      ).map((rec) => ({
-        id: `statutory-heritage-${rec.id}`,
+      ).map((layer) => ({
+        id: `map-overlay-${layer.id}`,
         section: 'Map',
         tab: 'map' as TabId,
-        title: `${rec.name} (${rec.reference})`,
-        subtitle: `${rec.designation} · ${rec.distanceNote}`,
+        title: layer.label,
+        subtitle: `Historic Map Overlay · ${layer.era}`,
+        historicLayerId: layer.id,
       })),
+      ...GEOLOGY_WMS_OVERLAYS.filter((wms) =>
+        matchesQueryText(
+          `${wms.id} ${wms.label} ${wms.shortLabel} ${wms.description} ${wms.layers} geology wms`,
+          q
+        )
+      ).map((wms) => ({
+        id: `map-wms-${wms.id}`,
+        section: 'Map',
+        tab: 'map' as TabId,
+        title: wms.label,
+        subtitle: `BGS Geology Layer · ${wms.shortLabel}`,
+        wmsLayerId: wms.id,
+      })),
+      ...HISTORIC_AERIAL_VIEWS.filter((view) =>
+        matchesQueryText(
+          `${view.id} ${view.archiveRef} ${view.year} ${view.title} ${view.viewDirection} ${view.imageFile} aerial britain from above`,
+          q
+        )
+      ).map((view) => ({
+        id: `map-aerial-${view.id}`,
+        section: 'Map',
+        tab: 'map' as TabId,
+        title: `${view.title} (${view.year}, ${view.archiveRef})`,
+        subtitle: `1931–1937 Aerial View · ${view.viewDirection}`,
+        aerialViewId: view.id,
+      })),
+      ...Object.values(LOCAL_MAP_PLATES)
+        .filter((plate) => {
+          const sheetText = (plate.sheets ?? []).map((s) => `${s.label} ${s.imageFile}`).join(' ');
+          return matchesQueryText(
+            `${plate.layerId} ${plate.label} ${plate.imageFile} ${sheetText} local map plate`,
+            q
+          );
+        })
+        .map((plate) => ({
+          id: `map-local-plate-${plate.layerId}`,
+          section: 'Map',
+          tab: 'map' as TabId,
+          title: plate.label,
+          subtitle: `Local Map Plate · ${plate.imageFile}`,
+          localPlateLayerId: plate.layerId,
+        })),
     ],
   },
   {
@@ -369,6 +457,22 @@ export const ARCHIVE_SEARCH_PROVIDERS: readonly ArchiveSearchProvider[] = [
     overflowMode: 'inline-expand',
     search: (q) => {
       const hits: ArchiveSearchHit[] = [];
+      for (const wt of WALKTHROUGHS) {
+        if (wt.kind !== 'guided-tour' || !wt.guidedTourId) continue;
+        if (
+          matchesQueryText(`${wt.title} ${wt.shortTitle} ${wt.subtitle} guided tour walkthrough`, q)
+        ) {
+          hits.push({
+            id: `walkthrough-${wt.id}`,
+            section: 'Map · Guided Tours',
+            tab: 'map',
+            title: wt.title,
+            subtitle: `Guided Tour · ${wt.stops.length} stops · ${wt.subtitle}`,
+            tourId: wt.guidedTourId,
+            tourStep: 1,
+          });
+        }
+      }
       for (const tour of GUIDED_TOURS) {
         const tourHaystack = `${tour.title} ${tour.shortTitle} ${tour.subtitle}`.toLowerCase();
         for (const stop of tour.stops) {
@@ -434,10 +538,30 @@ export const ARCHIVE_SEARCH_PROVIDERS: readonly ArchiveSearchProvider[] = [
     },
   },
   {
+    id: 'archival-transcriptions',
+    section: 'Our House · Archival Transcriptions',
+    tab: 'sources',
+    overflowMode: 'section-filter',
+    search: (q) =>
+      ARCHIVE_SLOT_RECORDS.filter((rec) =>
+        matchesQueryText(
+          `${rec.id} ${rec.repositoryCode} ${rec.archiveReference} ${rec.sourceCitation} ${rec.transcriptionText} ${rec.notes ?? ''} ${rec.parish ?? ''} ${rec.addressAsRecorded ?? ''}`,
+          q
+        )
+      ).map((rec) => ({
+        id: `archive-slot-${rec.id}`,
+        focusTargetId: getSourceRecordId(rec.sourceIds[0]),
+        section: 'Our House · Archival Transcriptions',
+        tab: 'sources',
+        title: rec.archiveReference,
+        subtitle: `${rec.repositoryCode} · ${rec.transcriptionText}`,
+      })),
+  },
+  {
     id: 'archival-sources',
     section: 'Our House · Sources',
     tab: 'sources',
-    overflowMode: 'inline-expand',
+    overflowMode: 'section-filter',
     search: (q) =>
       Object.values(SOURCES)
         .filter((src) => {

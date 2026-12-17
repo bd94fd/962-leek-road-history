@@ -7,7 +7,7 @@ A mobile-first, offline-capable PWA local-history walking guide, 15-story read-a
   - **Explore (`src/data/localStories.ts`, `StoryReaderModal.tsx`)** — Full-bleed heritage hero, 3 curated **Walking Adventures** (part of the unified **5-walkthrough** registry with printable trail sheets), persistent **Family Walk Stamp Book**, and 15 photo-forward, read-aloud local history stories with a full-screen Story Reader modal (**Listen Together** audio narration, *What to spot today*, *Did you know?*, *Show on Map*, collapsible *Archive sources*) plus curated Archival & Local Films
   - **Time Travel Map** — Interactive Leaflet map with Today↔1888 OS opacity slider, BGS geology layers, marker clustering, live GPS location tracking, 2 Guided Tours (6-stop Guided Era Tour + 6-stop Industrial Mining & Railway Tour), and direct *Read Full Story* links
   - **305-Image Pictures Gallery** — Clean 2-column mobile / 3–4 column desktop visual grid with full-screen Lightbox
-  - **Illustrated Timeline (1066–2026)** — Clean chronological rail with `Show on Map` links and collapsible `Sources`
+  - **Illustrated Timeline (Deep Time–2026)** — Clean chronological rail with `Show on Map` links and collapsible `Sources`
   - **Our House** — Dedicated research section for 962 Leek Road / Trent Terrace (Print Dossier, Overview & Audit, 41-Bay Terrace Visualiser, WWI & Civic Resident Biographies, 31-Year HM Land Registry Sold-Price Tracker, and Archive Checklist)
 - **`public/images/`** — All **305 verified historic photographs, Ordnance Survey maps, aerials, floorplans, geology/mining layers, and archive screenshots**
 - **`docs/962_leek_road_dossier.md`** — Complete Deep Historical Edition dossier
