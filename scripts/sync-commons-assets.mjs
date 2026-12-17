@@ -74,8 +74,11 @@ export function isApprovedLicense(licenseName) {
 
 export function normalizeLicense(rawLicense, fallbackLicense) {
   const candidate = String(rawLicense || fallbackLicense || '').trim();
+  if (/^cc[- ]by\s*2\.0\b/i.test(candidate)) return 'CC BY 2.0';
+  if (/^cc[- ]by\s*3\.0\b/i.test(candidate)) return 'CC BY 3.0';
   if (/^cc[- ]by\s*4\.0\b/i.test(candidate)) return 'CC BY 4.0';
   if (/^cc[- ]by-sa\s*2\.0\b/i.test(candidate)) return 'CC BY-SA 2.0';
+  if (/^cc[- ]by-sa\s*3\.0\b/i.test(candidate)) return 'CC BY-SA 3.0';
   if (/^cc[- ]by-sa\s*4\.0\b/i.test(candidate)) return 'CC BY-SA 4.0';
   if (/^odbl\s*1\.0/i.test(candidate)) return 'ODbL 1.0 / CC BY-SA 2.0';
   if (/^(?:open government licence|ogl)\s*v?1\.0\b/i.test(candidate))
@@ -570,9 +573,15 @@ export async function syncCommonsAssets(options = {}) {
     if (existingIdx !== undefined) {
       const existing = manifest[existingIdx];
       const preservedSourceId = manifestEntry.sourceId ?? existing?.sourceId;
+      const preservedCategory = existing?.category ?? manifestEntry.category;
       manifest[existingIdx] = {
         ...manifestEntry,
+        ...(preservedCategory ? { category: preservedCategory } : {}),
         ...(preservedSourceId ? { sourceId: preservedSourceId } : {}),
+        ...(existing?.focalPosition !== undefined ? { focalPosition: existing.focalPosition } : {}),
+        ...(existing?.disableAutoTrim !== undefined
+          ? { disableAutoTrim: existing.disableAutoTrim }
+          : {}),
       };
     } else {
       manifestIndexByFile.set(manifestEntry.file, manifest.length);

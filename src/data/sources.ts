@@ -800,7 +800,7 @@ export const SOURCES = {
     id: 'pasttrack_21120',
     label: 'Staffordshire Past Track 21120 (Bucknall)',
     repository: 'Staffordshire Past Track',
-    sourceTier: 'secondary',
+    sourceTier: 'primary',
     archiveRef: 'Past Track 21120',
     url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=21120',
   },
@@ -1258,7 +1258,7 @@ export const SOURCES = {
     repository: 'Parliamentary Archives (via TNA Discovery)',
     sourceTier: 'primary',
     archiveRef: 'YHL/PO/PU/1/1792/32G3n229 (32 Geo. III c. 160)',
-    url: 'https://discovery.nationalarchives.gov.uk/details/r/3764bf00-d50e-4ccf-9dc6-3c1fd9d92fb4',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/e7bea518-748c-4aa6-b75f-fe4d2d32997f',
   },
   sro_d3272_1_21_1_68_78: {
     id: 'sro_d3272_1_21_1_68_78',
@@ -1266,7 +1266,7 @@ export const SOURCES = {
     repository: 'Staffordshire Record Office (via TNA Discovery)',
     sourceTier: 'primary',
     archiveRef: 'D3272/1/21/1/68-78 (1800–1819)',
-    url: 'https://discovery.nationalarchives.gov.uk/details/r/3764bf00-d50e-4ccf-9dc6-3c1fd9d92fb4',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/8cfb6f66-2ce3-47ff-8b0c-7b40e6eebdf5',
     accessNote: 'Offline deeds at Staffordshire History Centre, Stafford.',
   },
   sro_qrut_3_31_1_51: {
@@ -1474,7 +1474,7 @@ export const SOURCES = {
     repository: 'Staffordshire Record Office (via TNA Discovery)',
     sourceTier: 'primary',
     archiveRef: 'D3272/5/20/2/52 (1867)',
-    url: 'https://discovery.nationalarchives.gov.uk/details/r/C5096599',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/ede343c8-c951-449e-a560-ce0f188d9fb3',
     accessNote: 'Offline coal lease held at Staffordshire History Centre, Stafford.',
   },
   sro_d997_maps_23: {
@@ -1483,7 +1483,7 @@ export const SOURCES = {
     repository: 'Staffordshire Record Office (via TNA Discovery)',
     sourceTier: 'primary',
     archiveRef: 'D997/Maps/23',
-    url: 'https://discovery.nationalarchives.gov.uk/details/r/C5096599',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/74081ec7-bf67-4456-8c1b-f34cb44dcbad',
     accessNote: 'Offline cartographic plan held at Staffordshire History Centre, Stafford.',
   },
   hansard_1881_lilly_dale: {
@@ -1629,7 +1629,7 @@ export const SOURCES = {
     repository: 'Staffordshire Record Office (via TNA Discovery)',
     sourceTier: 'primary',
     archiveRef: 'D4452/2/3/1/5 (1924, abstract 1875–1923)',
-    url: 'https://discovery.nationalarchives.gov.uk/details/r/a8e9f4f3-fb06-438a-9998-d2ffcfc3a53a',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/4e5c32ae-e7b3-4bc6-9a2f-e3850c63f293',
   },
   tna_d4452_1_6: {
     id: 'tna_d4452_1_6',
@@ -1637,7 +1637,7 @@ export const SOURCES = {
     repository: 'Staffordshire Record Office (via TNA Discovery)',
     sourceTier: 'primary',
     archiveRef: 'D4452/2/3/1/6 (10 Mar 1924)',
-    url: 'https://discovery.nationalarchives.gov.uk/details/r/a8e9f4f3-fb06-438a-9998-d2ffcfc3a53a',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/34db1649-1c5c-485b-91c3-2954c7590974',
   },
   tna_d4452_1_8: {
     id: 'tna_d4452_1_8',
@@ -1645,7 +1645,7 @@ export const SOURCES = {
     repository: 'Staffordshire Record Office (via TNA Discovery)',
     sourceTier: 'primary',
     archiveRef: 'D4452/2/3/1/8 (29 Sep 1924)',
-    url: 'https://discovery.nationalarchives.gov.uk/details/r/a8e9f4f3-fb06-438a-9998-d2ffcfc3a53a',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/47b981e0-c2a8-45ed-a0a6-8c4d82c95236',
   },
   tna_d4452_1_12: {
     id: 'tna_d4452_1_12',
@@ -1653,7 +1653,7 @@ export const SOURCES = {
     repository: 'Staffordshire Record Office (via TNA Discovery)',
     sourceTier: 'primary',
     archiveRef: 'D4452/2/3/1/12 (22 Sep 1965)',
-    url: 'https://discovery.nationalarchives.gov.uk/details/r/a8e9f4f3-fb06-438a-9998-d2ffcfc3a53a',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/7978328e-ff32-4cf2-9b94-072426f961c2',
   },
   tna_d4452_1_18: {
     id: 'tna_d4452_1_18',
@@ -1662,7 +1662,7 @@ export const SOURCES = {
     repository: 'Staffordshire Record Office (via TNA Discovery)',
     sourceTier: 'primary',
     archiveRef: 'D4452/2/3/1/18 (29 Aug 1969)',
-    url: 'https://discovery.nationalarchives.gov.uk/details/r/a8e9f4f3-fb06-438a-9998-d2ffcfc3a53a',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/9eae209f-67d4-4f73-af52-5ec977a198d8',
   },
   stoke_annual_report_1925: {
     id: 'stoke_annual_report_1925',
@@ -1719,8 +1719,8 @@ export const SOURCES = {
     label: 'TNA PL 31/375/3 (Palatinate of Lancaster Chancery — Hanley & Bucknall Colliery)',
     repository: 'The National Archives',
     sourceTier: 'primary',
-    archiveRef: 'TNA PL 31/375/3',
-    url: 'https://discovery.nationalarchives.gov.uk/details/r/C6873259',
+    archiveRef: 'TNA PL 31/375/3 (C6872871)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C6872871',
   },
   london_gazette_1883_colliery_25259: {
     id: 'london_gazette_1883_colliery_25259',

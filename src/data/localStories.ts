@@ -68,7 +68,7 @@ export const LOCAL_STORIES: readonly LocalStory[] = [
     spotToday:
       'Walk along the tree-lined footpath behind Leek Road and Bucknall Park—that flat, straight trail is the exact old railway trackbed, and you can still spot the stone bridge abutments where trains crossed the River Trent and the Caldon Canal.',
     didYouKnow:
-      'Regular passenger trains ended on 7 May 1956 and Bucknall & Northwood Station closed completely on 4 June 1962—and railway photographer Ben Brooksbank photographed the quiet station and signal box just weeks later in June 1962!',
+      'Regular passenger trains ended on 7 May 1956 and Bucknall & Northwood Station closed completely on 4 June 1962—and railway photographer Ben Brooksbank photographed the quiet station and signal box two months later on 3 August 1962!',
     sourceIds: [
       'commons_brooksbank_1962',
       'pasttrack_35675',

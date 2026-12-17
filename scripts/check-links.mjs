@@ -260,6 +260,7 @@ export function collectRepoExternalLinks(rootDir = ROOT) {
   const sourcesPath = path.join(rootDir, 'src', 'data', 'sources.ts');
   const manifestPath = path.join(rootDir, 'src', 'data', 'imageManifest.json');
   const commonsSourcesPath = path.join(rootDir, 'src', 'data', 'commonsSources.json');
+  const pastTrackSourcesPath = path.join(rootDir, 'src', 'data', 'pastTrackSources.json');
   const secondaryLeadsPath = path.join(rootDir, 'src', 'data', 'secondaryLeads.json');
   const heroManifestPath = path.join(rootDir, 'src', 'data', 'heroManifest.json');
   const exploreMediaPath = path.join(rootDir, 'src', 'data', 'exploreMedia.json');
@@ -432,6 +433,22 @@ export function collectRepoExternalLinks(rootDir = ROOT) {
         });
       }
     });
+    const sobiLoopMatch = content.match(
+      /Array\.from\(\{\s*length:\s*(\d+)\s*\}[\s\S]{0,250}?const\s+itemId\s*=\s*(\d+)\s*\+\s*i;[\s\S]{0,400}?scanUrl:\s*`(https:\/\/[^`\s$]+)\$\{itemId\}`/
+    );
+    if (sobiLoopMatch) {
+      const count = Number(sobiLoopMatch[1]);
+      const baseId = Number(sobiLoopMatch[2]);
+      const urlPrefix = sobiLoopMatch[3];
+      for (let i = 0; i < count; i += 1) {
+        const concreteId = baseId + i;
+        mapUrlCount += 1;
+        validateExternalUrl(
+          `${urlPrefix}${concreteId}`,
+          `src/data/mapData.ts (BGS_BOREHOLES SOBI itemId ${concreteId})`
+        );
+      }
+    }
   }
   if (fs.existsSync(localStoriesPath)) {
     const content = fs.readFileSync(localStoriesPath, 'utf8');
@@ -536,6 +553,24 @@ export function collectRepoExternalLinks(rootDir = ROOT) {
       }
     } catch (err) {
       addError(`Failed to parse src/data/commonsSources.json: ${err.message}`);
+    }
+  }
+
+  if (fs.existsSync(pastTrackSourcesPath)) {
+    try {
+      const pastTrack = JSON.parse(fs.readFileSync(pastTrackSourcesPath, 'utf8'));
+      if (Array.isArray(pastTrack)) {
+        pastTrack.forEach((entry, idx) => {
+          if (entry?.sourceUrl) {
+            validateExternalUrl(
+              entry.sourceUrl,
+              `src/data/pastTrackSources.json[${idx}].sourceUrl`
+            );
+          }
+        });
+      }
+    } catch (err) {
+      addError(`Failed to parse src/data/pastTrackSources.json: ${err.message}`);
     }
   }
 

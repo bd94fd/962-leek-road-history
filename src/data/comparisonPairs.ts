@@ -146,7 +146,7 @@ export const COMPARISON_PAIRS: readonly ComparisonPair[] = [
     notes:
       'Compare the late-Victorian OS six-inch survey (before Trent Terrace was built, while the Biddulph Valley line and collieries were active) against the 2026 street and greenway layout.',
     landmarkId: '962-leek-road',
-    sourceIds: ['osm_terrace', 'vch_staffs_vol8'],
+    sourceIds: ['nls_os_maps', 'osm_terrace', 'vch_staffs_vol8'],
     alternates: {
       before: [
         'commons_1883_1894_os_six_inch_staffs_012_sw.jpg',

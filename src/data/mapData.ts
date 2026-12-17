@@ -778,7 +778,7 @@ const RAW_MAP_LANDMARKS: readonly RawMapLandmark[] = [
     summary:
       'View from Heath House Lane bridge showing the rear elevations, chimney stacks, and long gardens of Trent Terrace running alongside the Biddulph Valley trackbed.',
     imageFile: 'pasttrack_1964_trent_terrace_rear.png',
-    sourceIds: ['pasttrack_38889_38886'],
+    sourceIds: ['pasttrack_38889_38886', 'pasttrack_38886'],
   },
   {
     id: 'heath-house-1942-bomb',
@@ -1017,8 +1017,8 @@ const RAW_MAP_LANDMARKS: readonly RawMapLandmark[] = [
     shortTitle: 'Werrington Road (A52)',
     category: 'Historic Photo',
     isCoreLandmark: false,
-    lat: 53.02355,
-    lon: -2.1494,
+    lat: 53.02382,
+    lon: -2.14895,
     era: '1964 & 2015',
     summary:
       'Comparison along Werrington Road (A52) near the southern edge of the former Finney Gardens site, pairing Bert Bentley’s 1964 survey with Geograph 4578288 (2015).',

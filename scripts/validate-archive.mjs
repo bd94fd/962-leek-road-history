@@ -19,6 +19,7 @@ const CHECKLIST_DATA_PATH = path.join(ROOT, 'src', 'data', 'checklistData.ts');
 const MAP_DATA_PATH = path.join(ROOT, 'src', 'data', 'mapData.ts');
 const CORRIDOR_CENTER_PATH = path.join(ROOT, 'src', 'data', 'corridorCenter.ts');
 const COMMONS_SOURCES_PATH = path.join(ROOT, 'src', 'data', 'commonsSources.json');
+const PASTTRACK_SOURCES_PATH = path.join(ROOT, 'src', 'data', 'pastTrackSources.json');
 const LOCAL_STORIES_PATH = path.join(ROOT, 'src', 'data', 'localStories.ts');
 const EVIDENCE_LINKS_PATH = path.join(ROOT, 'src', 'data', 'evidenceLinks.ts');
 const COMPARISON_PAIRS_PATH = path.join(ROOT, 'src', 'data', 'comparisonPairs.ts');
@@ -53,6 +54,9 @@ const corridorCenterContent = fs.existsSync(CORRIDOR_CENTER_PATH)
   : '';
 const commonsSourcesContent = fs.existsSync(COMMONS_SOURCES_PATH)
   ? fs.readFileSync(COMMONS_SOURCES_PATH, 'utf8')
+  : '';
+const pastTrackSourcesContent = fs.existsSync(PASTTRACK_SOURCES_PATH)
+  ? fs.readFileSync(PASTTRACK_SOURCES_PATH, 'utf8')
   : '';
 const localStoriesContent = fs.readFileSync(LOCAL_STORIES_PATH, 'utf8');
 const evidenceLinksContent = fs.readFileSync(EVIDENCE_LINKS_PATH, 'utf8');
@@ -128,6 +132,16 @@ function checkSourceIdReferences(content, fileLabel) {
       if (!definedSourceIds.has(id)) {
         addError(`${fileLabel}: unknown SourceId "${id}" not defined in src/data/sources.ts`);
       }
+    }
+  }
+  const singularRegex = /\bsourceId\s*:\s*['"]([a-z0-9_]+)['"]/g;
+  for (const m of content.matchAll(singularRegex)) {
+    blockCount += 1;
+    const id = m[1];
+    if (!definedSourceIds.has(id)) {
+      addError(
+        `${fileLabel}: unknown singular sourceId "${id}" not defined in src/data/sources.ts`
+      );
     }
   }
   return blockCount;
@@ -789,7 +803,7 @@ for (const [id, meta] of sourceMetaById.entries()) {
   }
 }
 
-// 9b. Enforce primary/official sourceTier backing on factual citation arrays across data modules
+// 9b. Enforce primary/official sourceTier backing on factual citation arrays & singular sourceIds across data modules
 function checkPrimaryOrOfficialBacking(content, fileLabel) {
   const arrayRegex = /\bsourceIds\s*:\s*\[([\s\S]*?)\]/g;
   let idx = 0;
@@ -807,17 +821,74 @@ function checkPrimaryOrOfficialBacking(content, fileLabel) {
       );
     }
   }
+  const singularRegex = /\bsourceId\s*:\s*['"]([a-z0-9_]+)['"]/g;
+  for (const m of content.matchAll(singularRegex)) {
+    const id = m[1];
+    const tier = sourceMetaById.get(id)?.sourceTier;
+    if (tier && tier !== 'primary' && tier !== 'official') {
+      addError(
+        `${fileLabel}: singular sourceId "${id}" has sourceTier "${tier}" (expected "primary" or "official")`
+      );
+    }
+  }
 }
 
 checkPrimaryOrOfficialBacking(timelineContent, 'src/data/timelineData.ts');
 checkPrimaryOrOfficialBacking(mapDataContent, 'src/data/mapData.ts');
 checkPrimaryOrOfficialBacking(localStoriesContent, 'src/data/localStories.ts');
 checkPrimaryOrOfficialBacking(pricesContent, 'src/data/pricesData.ts');
+checkPrimaryOrOfficialBacking(comparisonPairsContent, 'src/data/comparisonPairs.ts');
 const overviewWithoutVideos = overviewContent.replace(
   /export const VIDEOS:\s*VideoLink\[\]\s*=\s*\[[\s\S]*?\];/,
   ''
 );
 checkPrimaryOrOfficialBacking(overviewWithoutVideos, 'src/data/overviewData.ts');
+
+// 9b-ii. Guard against unintended duplicate TNA Discovery URLs across unrelated archiveRef entries
+const TNA_DETAILS_URL_RE =
+  /^https:\/\/discovery\.nationalarchives\.gov\.uk\/details\/r\/([A-Za-z0-9-]+)\/?$/;
+for (const [url, ids] of sourceIdsByUrl.entries()) {
+  const tnaMatch = url.match(TNA_DETAILS_URL_RE);
+  if (!tnaMatch || ids.length <= 1) continue;
+  // Series-level C13339 (1911 Census RG 14) is intentionally shared by secondary census refs
+  if (tnaMatch[1] === 'C13339') continue;
+  const refs = ids.map((id) => ({
+    id,
+    ref: String(sourceMetaById.get(id)?.archiveRef ?? '')
+      .trim()
+      .toLowerCase(),
+  }));
+  const firstRef = refs[0].ref;
+  const allRelated = refs.every(
+    (item) =>
+      item.ref &&
+      firstRef &&
+      (item.ref === firstRef || item.ref.startsWith(firstRef) || firstRef.startsWith(item.ref))
+  );
+  if (!allRelated) {
+    addError(
+      `src/data/sources.ts: duplicate TNA Discovery URL "${url}" shared across unrelated archiveRef entries (${refs.map((r) => `${r.id}="${r.ref}"`).join(', ')})`
+    );
+  }
+}
+
+// 9b-iii. Guard against colliding landmark coordinates (< 5m separation between distinct MAP_LANDMARKS)
+for (let i = 0; i < parsedMapLandmarks.length; i += 1) {
+  const a = parsedMapLandmarks[i];
+  if (!Number.isFinite(a.lat) || !Number.isFinite(a.lon)) continue;
+  const aEn = wgs84ToOsgb36EastNorth(a.lat, a.lon);
+  for (let j = i + 1; j < parsedMapLandmarks.length; j += 1) {
+    const b = parsedMapLandmarks[j];
+    if (!Number.isFinite(b.lat) || !Number.isFinite(b.lon)) continue;
+    const bEn = wgs84ToOsgb36EastNorth(b.lat, b.lon);
+    const sepM = Math.hypot(aEn.easting - bEn.easting, aEn.northing - bEn.northing);
+    if (sepM < 5) {
+      addError(
+        `src/data/mapData.ts: colliding landmark coordinates (< 5m): "${a.id}" and "${b.id}" are only ${sepM.toFixed(1)}m apart`
+      );
+    }
+  }
+}
 
 // 9c. Primary-source metadata & factual regression guards
 const individualEpcKeys = [...sourceMetaById.keys()].filter((k) => /^epc_\d+[a-z]?$/.test(k));
@@ -842,7 +913,8 @@ if (
   );
 }
 
-// No pre-1837 'Victorian' era tags in timelineData.ts
+// No pre-1837 'Victorian' era tags in timelineData.ts + spatial layer era header range coverage
+const timelineStartYearsByEra = new Map();
 for (const tlObjMatch of timelineContent.matchAll(
   /\{\s*id:\s*'([^']+)'[\s\S]*?year:\s*'([^']+)'[\s\S]*?era:\s*'([^']+)'/g
 )) {
@@ -853,6 +925,47 @@ for (const tlObjMatch of timelineContent.matchAll(
       `src/data/timelineData.ts (${id}): pre-1837 event (${yearText}) must not be tagged with era "Victorian" (use "Georgian")`
     );
   }
+  if (Number.isFinite(firstYear)) {
+    const years = timelineStartYearsByEra.get(era) ?? [];
+    years.push(firstYear);
+    timelineStartYearsByEra.set(era, years);
+  }
+}
+
+for (const layerMatch of timelineSpatialLayersContent.matchAll(
+  /era:\s*'([^']+)'[\s\S]{0,120}?heading:\s*'([^']+)'/g
+)) {
+  const [, era, heading] = layerMatch;
+  if (era === 'All') continue;
+  const rangeMatch = heading.match(/\((\d{4})[–-](\d{4})\)/);
+  const eraYears = timelineStartYearsByEra.get(era) ?? [];
+  if (rangeMatch && eraYears.length > 0) {
+    const minHeader = Number(rangeMatch[1]);
+    const maxHeader = Number(rangeMatch[2]);
+    const minEvent = Math.min(...eraYears);
+    const maxEvent = Math.max(...eraYears);
+    if (minEvent < minHeader || maxEvent > maxHeader) {
+      addError(
+        `src/data/timelineSpatialLayers.ts (${era}): heading range (${minHeader}–${maxHeader}) does not cover all timelineData.ts start years (${minEvent}–${maxEvent})`
+      );
+    }
+  }
+}
+
+// Guard against treating unconfirmed Pte Frank Proctor lead as a confirmed WWI fallen resident in timelineData.ts
+const wwiTimelineBlock = timelineContent.match(
+  /id:\s*'1913-hanley-attestation-wwi-fallen'[\s\S]*?sourceIds:/
+)?.[0];
+if (
+  wwiTimelineBlock &&
+  (!/unconfirmed|pending/i.test(wwiTimelineBlock) ||
+    /\b(?:confirmed|recorded)\s+(?:resident|casualty)\s+Pte\.?\s+Frank\s+Proctor/i.test(
+      wwiTimelineBlock
+    ))
+) {
+  addError(
+    'src/data/timelineData.ts (1913-hanley-attestation-wwi-fallen): Pte Frank Proctor must be described as an unconfirmed lead pending primary verification'
+  );
 }
 
 // No cheshire_east_biddulph cited on 1859/1860/1864 railway opening claims
@@ -910,7 +1023,7 @@ if (stationLandmark?.era && !stationLandmark.era.includes('1864')) {
   );
 }
 
-// Dossier Section 6 8-step core archive refs parity & Section 9 no initials-only Sentinel row
+// Dossier Section 6 9-step core archive refs parity & Section 9 no initials-only Sentinel row
 const section6Match = dossierContent.match(/## 6\.[^\n]*([\s\S]*?)(?:\n## 7\.|\n---\s*\n## 7\.)/);
 if (section6Match) {
   for (const reqRef of [
@@ -922,6 +1035,7 @@ if (section6Match) {
     'D4452/2/3/1/15',
     '1911',
     '1939',
+    'Q/RUt/3/31/1-51',
   ]) {
     if (!section6Match[1].includes(reqRef)) {
       addError(
@@ -968,6 +1082,46 @@ if (commonsSourcesContent) {
     }
   } catch (err) {
     addError(`src/data/commonsSources.json: failed to parse JSON (${err.message})`);
+  }
+}
+
+// pastTrackSources.json parity with imageManifest.json and definedSourceIds
+if (pastTrackSourcesContent) {
+  try {
+    const ptEntries = JSON.parse(pastTrackSourcesContent);
+    const manifestEntriesForPt = JSON.parse(manifestContent);
+    const manifestByFileForPt = new Map(manifestEntriesForPt.map((e) => [e.file, e]));
+    for (const pt of ptEntries) {
+      if (pt.sourceId && !definedSourceIds.has(pt.sourceId)) {
+        addError(
+          `src/data/pastTrackSources.json (${pt.file}): unknown sourceId "${pt.sourceId}" not defined in src/data/sources.ts`
+        );
+      }
+      const m = manifestByFileForPt.get(pt.file);
+      if (!m) continue;
+      if (pt.date && m.date && pt.date !== m.date) {
+        addError(
+          `src/data/pastTrackSources.json (${pt.file}): date "${pt.date}" is out of sync with imageManifest.json date "${m.date}"`
+        );
+      }
+      if (pt.creator && m.creator && pt.creator !== m.creator) {
+        addError(
+          `src/data/pastTrackSources.json (${pt.file}): creator "${pt.creator}" is out of sync with imageManifest.json creator "${m.creator}"`
+        );
+      }
+      if (pt.archiveRef && m.archiveRef && pt.archiveRef !== m.archiveRef) {
+        addError(
+          `src/data/pastTrackSources.json (${pt.file}): archiveRef "${pt.archiveRef}" is out of sync with imageManifest.json archiveRef "${m.archiveRef}"`
+        );
+      }
+      if (pt.sourceUrl && m.sourceUrl && pt.sourceUrl !== m.sourceUrl) {
+        addError(
+          `src/data/pastTrackSources.json (${pt.file}): sourceUrl "${pt.sourceUrl}" is out of sync with imageManifest.json sourceUrl "${m.sourceUrl}"`
+        );
+      }
+    }
+  } catch (err) {
+    addError(`src/data/pastTrackSources.json: failed to parse JSON (${err.message})`);
   }
 }
 
@@ -1022,8 +1176,9 @@ try {
     }
   }
 
-  // Verify every landmarkId in localStories.ts, comparisonPairs.ts, and timelineSpatialLayers.ts exists in MAP_LANDMARKS
+  // Verify every landmarkId in mapData.ts, localStories.ts, comparisonPairs.ts, and timelineSpatialLayers.ts exists in MAP_LANDMARKS
   for (const [label, text] of [
+    ['src/data/mapData.ts', mapDataContent],
     ['src/data/localStories.ts', localStoriesContent],
     ['src/data/comparisonPairs.ts', comparisonPairsContent],
     ['src/data/timelineSpatialLayers.ts', timelineSpatialLayersContent],
@@ -1187,9 +1342,14 @@ if (!fs.existsSync(AGENTS_PATH)) {
     'npm run optimize:images',
     'npm run sync:dossier',
     'npm run check:dist',
+    'npm run research:secondary',
     'src/data/heroManifest.json',
     'src/data/exploreMedia.json',
     String(liveDerivativeCount),
+    '18',
+    String(timelineIdSet.size),
+    '19 BGS',
+    '6 statutory',
   ]) {
     if (!agentsContent.includes(requiredRef)) {
       addError(`AGENTS.md: missing required reference "${requiredRef}"`);

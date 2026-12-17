@@ -160,7 +160,7 @@ Comparing `962`'s neighbours documents the Edwardian terrace fabric (note that `
 - **Britain from Above (`britainfromabove.org.uk`):** Map inspection around **`SJ898477`** confirms **zero Aerofilms oblique pins exist directly at Trent Terrace, Bucknall, or Abbey Hulton** (`bfa_map_sj898477_coverage.png`). Nearest frames (~0.97–1.25 km W/SW in Hanley):
   - **`EPW036109`** (Jul 1931, [`epw036109`](https://www.britainfromabove.org.uk/image/epw036109?ref=22474), `SJ889475`, ~0.97 km WSW): Looks E/NE over Eagle Pottery and Bucknall New Road toward the Trent Valley/Bucknall ridge in the distant upper right (too far to resolve individual Trent Terrace roofs).
   - **`EPW053357`** (30 May 1937, [`epw053357`](https://www.britainfromabove.org.uk/image/epw053357), `SJ888475`): Looks NW/W *away* from Leek Road (does **not** show Trent Terrace).
-  - Other Hanley-side frames within ~1.25 km: `EPW036110` (`SJ889470`, Jul 1931), `EAW036096` (May 1951, Trent Sanitary Works), and `EPW042672` (`SJ886477`, Aug 1933).
+  - Additional Hanley / Caldon Canal frames held locally in the archive (also indexed in Section 4D): **`EPW036108`** (1931, Hanley Park & Caldon Canal), **`EPW036110`** (1931, Trent Sanitary Works from the east), **`EPW042669`** (1933, Stoke-on-Trent Electricity Works & flint mills beside the Caldon Canal), **`EPW042671`** (1933, Harrison & Son Phoenix Chemical Works), **`EPW053357`** (1937, residential area off Bucknall New Road), and **`EPW053358`** (1937, Trent Sanitary Works, Earthenware) — plus nearby Hanley-side frame `EAW036096` (May 1951, Trent Sanitary Works) and `EPW042672` (`SJ886477`, Aug 1933).
 - **Historic England Aerial Photo Explorer:** [`historicengland.org.uk/.../aerial-photos/`](https://historicengland.org.uk/images-books/archive/collections/aerial-photos/) was blocked by Cloudflare (`HTTP 403`) in automated checks; open manually in a browser and search `SJ 898 477` / `ST1 6AT` for 1940s RAF and 1960s OS vertical aerial sorties.
 - **ThePotteries.org Local Archive Extracts:**
   - [`photo_wk/067.htm`](https://www.thepotteries.org/photo_wk/067.htm) (`1950s` aerial photo): Covers **Leek Road / Ivy House Road**, R. Goodwin & Sons, Caldon Canal, and **Howard Crescent** (proving adjacent `118 Abbey Road -> 680 Leek Road`); cuts off just *southwest* of Holdcroft / `962 Leek Road`.
@@ -191,7 +191,7 @@ Comparing `962`'s neighbours documents the Edwardian terrace fabric (note that `
   - **`964 Leek Road`** (next door): [OnTheMarket `12615548`](https://www.onthemarket.com/details/12615548/)
 
 ### D. Newly Verified Public-Domain OS Maps & CC BY-SA Corridor Photographs (Wikimedia Commons)
-Added alongside the existing archive images with full structured provenance (<!-- sync:image-count:start -->**232 verified images total**<!-- sync:image-count:end --> across the archive, including 2 Internet Archive primary-source scans, Past Track `38887`, 5 Caldon Canal corridor photographs, and all **40 entries** in `src/data/commonsSources.json`: 38 numbered credits below, plus Bucknall & Northwood Station Geograph `1933424` in Section 4C and St Mary the Virgin Church Geograph `6493201` embedded in Section 13):
+Added alongside the existing archive images with full structured provenance (<!-- sync:image-count:start -->**232 verified images total**<!-- sync:image-count:end --> across the archive, <!-- sync:section-4d-summary:start -->including **95 entries** in `src/data/commonsSources.json`, **92 entries** in `src/data/pastTrackSources.json`, and **128 numbered credits** below<!-- sync:section-4d-summary:end -->):
 
 <!-- sync:section-4d-credits:start -->
 1. **1836 Ordnance Survey Drawing — City of Stoke-on-Trent (OSD 346, pre-railway Bucknall & Hanley corridor)** — [Stevens, Henry] - Draughtsman, Open Government Licence v1.0 ([Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Ordnance_Survey_Drawings_-_City_Of_Stoke_On_Trent_(OSD_346).jpg) | [Open Government Licence v1.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/1/)).
@@ -611,7 +611,7 @@ Added alongside the existing archive images with full structured provenance (<!-
 
 ---
 
-## 6. Exact Action Checklist (8 Prioritised Steps to Crack the Old Number)
+## 6. Exact Action Checklist (9 Prioritised Steps to Crack the Old Number)
 
 1. **Order TNA 1910 Valuation Survey (Field Book + Plot Map) — Priority 1**
    - Request **`TNA IR 58/79861–80011`** (Hanley North `79861–79936` / Hanley South `79937–80011`) and matching plot plan **`IR 132/6/128`** (*Staffordshire XII.14 SE, Bucknall*) at The National Archives, Kew. Reading the plot numbers against the field book lets you count to the **13th bay from the River Trent bridge** (`962`) and read off its 1910 Trent Terrace number, owner, occupier, and rent directly.
@@ -629,6 +629,8 @@ Added alongside the existing archive images with full structured provenance (<!-
    - Search **Historic England Aerial Photo Explorer** ([link](https://historicengland.org.uk/images-books/archive/collections/aerial-photos/)) for `SJ 898 477` / `ST1 6AT` (1940s RAF & 1960s OS verticals) and consult original **TNA Tithe Apportionment `IR 29/32/43`** & **Tithe Map `IR 30/32/43`** (alongside Staffs RO `B/A/15/420` / `B/A/15/515`) for pre-development field boundaries.
 8. **Order CON29M Coal Mining Search & Verify 962 Interior**
    - Inspect **Mining Remediation Authority 2026 Layers** ([UKERC link](https://ukerc.rl.ac.uk/TOOLS/MiningRemediationMap/index.html)), Environment Agency Flood Warning Area `033FWF3TRENT03`, and **Stoke Planning Portal** (`planning.stoke.gov.uk/online-applications/`); order a CON29M search and verify 962's interior/cellar presence on site.
+9. **Inspect 1864 Bucknall & Northwood Station Railway Deposit Plans (`Staffs RO Q/RUt/3/31/1-51`)**
+   - Inspect **`Staffs RO Q/RUt/3/31/1-51`** (North Staffordshire Railway / Biddulph Valley branch deposited plans and books of reference at Staffordshire Record Office) to confirm pre-terrace field ownership, plot boundaries, and railway land-take immediately behind the future Trent Terrace plots.
 
 ---
 
@@ -1051,6 +1053,10 @@ From the full HM Land Registry Price Paid dataset for `ST1 6AT` (115 transaction
 | **1018** | 81 m² EPC (D 67, valid until 22 Dec 2035) | Dec 2009 (£64,000) | Dec 2009 (£64,000) | North end-terrace; EPC [`6735-5622-1509-0962-7222`](https://find-energy-certificate.service.gov.uk/energy-certificate/6735-5622-1509-0962-7222) (`81 m²`; `72 m²` agent floorplan); no cellar; Sold STC 2026 (Debra Timmis) |
 
 *(Note: Parklands flats `1026–1042A Leek Road`, immediately north of Heath House Lane, were all sold as leasehold new builds between **Nov 1999 and Oct 2002** at £29,950–£48,495.)*
+
+> **EPC-Only Terrace Houses (Zero HMLR Sales Since 1995):** Two further Trent Terrace houses hold active GOV.UK Energy Performance Certificates but have never changed hands on the digital HM Land Registry Price Paid register (1995–2026):
+> - **942 Leek Road:** `76 m²`, Band **C (74)** (valid until `24 Oct 2032`, cavity wall construction; EPC [`0532-8320-1209-0431-1296`](https://find-energy-certificate.service.gov.uk/energy-certificate/0532-8320-1209-0431-1296)).
+> - **1004 Leek Road:** `79 m²`, Band **C (70)** (valid until `8 Apr 2033`, solid brick construction; EPC [`9537-2724-3200-0227-5206`](https://find-energy-certificate.service.gov.uk/energy-certificate/9537-2724-3200-0227-5206)).
 
 ---
 

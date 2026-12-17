@@ -16,12 +16,17 @@ on:
         required: false
         type: string
         default: ''
+      branch:
+        description: 'Optional Cloudflare Pages target branch (defaults to main for workflow_call)'
+        required: false
+        type: string
+        default: ''
 
 permissions:
   contents: read
 
 concurrency:
-  group: deploy-cloudflare-pages-${{ github.event.workflow_run.head_branch || (github.event_name == 'workflow_call' && 'main') || github.ref_name }}
+  group: deploy-cloudflare-pages-${{ inputs.branch || (inputs.ref != '' && 'main') || github.event.workflow_run.head_branch || github.ref_name }}
   cancel-in-progress: false
 
 jobs:
@@ -44,10 +49,21 @@ jobs:
        github.event.workflow_run.conclusion == 'success' &&
        github.event.workflow_run.head_branch == 'main') ||
       (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main') ||
-      github.event_name == 'workflow_call'
+      (inputs.ref != '' && (inputs.branch == '' || inputs.branch == 'main'))
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
+      - name: Validate workflow_call ref
+        if: inputs.ref != ''
+        env:
+          INPUT_REF: ${{ inputs.ref }}
+        run: |
+          set -euo pipefail
+          if [[ ! "$INPUT_REF" =~ ^([0-9a-fA-F]{40}|[A-Za-z0-9][A-Za-z0-9._/-]{0,127})$ ]] || [[ "$INPUT_REF" == *".."* ]]; then
+            echo "::error title=Invalid ref input::inputs.ref must be a 40-character hex commit SHA or safe Git ref."
+            exit 1
+          fi
+
       - name: Checkout verified commit
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
@@ -67,7 +83,7 @@ jobs:
         run: npm run verify
 
       - name: Build application bundle (CI-verified commit)
-        if: github.event_name == 'workflow_run' || github.event_name == 'workflow_call'
+        if: github.event_name != 'workflow_dispatch'
         run: npm run build:bundle
 
       - name: Package release archive & SHA-256 checksums
@@ -140,7 +156,7 @@ jobs:
         if: steps.cf-check.outputs.configured == 'true'
         env:
           PROJECT_NAME: ${{ vars.CLOUDFLARE_PAGES_PROJECT || '962-leek-road-history' }}
-          DEPLOY_BRANCH: ${{ github.event.workflow_run.head_branch || (github.event_name == 'workflow_call' && 'main') || github.ref_name }}
+          DEPLOY_BRANCH: ${{ inputs.branch || (inputs.ref != '' && 'main') || github.event.workflow_run.head_branch || github.ref_name }}
         run: |
           set -euo pipefail
           if [[ ! "$PROJECT_NAME" =~ ^[a-z0-9]([a-z0-9-]{0,56}[a-z0-9])?$ ]]; then

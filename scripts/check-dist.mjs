@@ -14,6 +14,7 @@ import path from 'node:path';
 const ROOT = path.resolve(import.meta.dirname, '..');
 const DEFAULT_DIST_DIR = path.join(ROOT, 'dist');
 const DEFAULT_PUBLIC_HEADERS_PATH = path.join(ROOT, 'public', '_headers');
+const DEFAULT_IMAGE_VARIANTS_PATH = path.join(ROOT, 'src', 'data', 'imageVariants.json');
 const RAW_IMAGE_EXTENSIONS = new Set(['.png', '.jpg', '.jpeg']);
 const OPTIMIZED_EXTENSIONS = new Set(['.webp', '.avif']);
 const FORBIDDEN_EAGER_COMPARISON_MARKERS = [
@@ -22,9 +23,66 @@ const FORBIDDEN_EAGER_COMPARISON_MARKERS = [
   'trent-terrace-facade',
 ];
 
+function collectExpectedOptimizedFiles(imageVariantsPath) {
+  const variantsMap = JSON.parse(fs.readFileSync(imageVariantsPath, 'utf8'));
+  const expected = new Set();
+  for (const variant of Object.values(variantsMap)) {
+    if (!variant || typeof variant !== 'object') continue;
+    for (const key of ['full', 'thumbNative', 'w480', 'w640', 'w800', 'w1600']) {
+      if (typeof variant[key] === 'string' && variant[key].startsWith('/images/optimized/')) {
+        expected.add(variant[key].slice('/images/optimized/'.length));
+      }
+      if (
+        variant.avif &&
+        typeof variant.avif[key] === 'string' &&
+        variant.avif[key].startsWith('/images/optimized/')
+      ) {
+        expected.add(variant.avif[key].slice('/images/optimized/'.length));
+      }
+    }
+  }
+  return expected;
+}
+
+function findRawImagesRecursively(dir, rootImagesDir, leaked = []) {
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const fullPath = path.join(dir, entry.name);
+    if (entry.isDirectory()) {
+      findRawImagesRecursively(fullPath, rootImagesDir, leaked);
+    } else if (entry.isFile()) {
+      const ext = path.extname(entry.name).toLowerCase();
+      if (RAW_IMAGE_EXTENSIONS.has(ext)) {
+        leaked.push(path.relative(rootImagesDir, fullPath));
+      }
+    }
+  }
+  return leaked;
+}
+
+function extractLocalIndexHtmlAssets(indexHtml) {
+  const assets = [];
+  const scriptSrcRegex = /<script\b[^>]*\bsrc=["']([^"']+)["'][^>]*>/gi;
+  const linkHrefRegex = /<link\b[^>]*\bhref=["']([^"']+)["'][^>]*>/gi;
+  for (const regex of [scriptSrcRegex, linkHrefRegex]) {
+    for (const match of indexHtml.matchAll(regex)) {
+      const rawUrl = match[1].trim();
+      if (!rawUrl || /^(?:https?:|data:|mailto:|tel:|\/\/|#)/i.test(rawUrl)) continue;
+      // Only check static local paths without srcset/template tokens
+      const cleanPath = rawUrl.split(/[?#]/)[0];
+      if (cleanPath && cleanPath !== '/') {
+        assets.push(cleanPath);
+      }
+    }
+  }
+  return [...new Set(assets)];
+}
+
 export function verifyDistDirectory({
   distDir = DEFAULT_DIST_DIR,
   publicHeadersPath = DEFAULT_PUBLIC_HEADERS_PATH,
+  imageVariantsPath = path.resolve(distDir) === path.resolve(DEFAULT_DIST_DIR)
+    ? DEFAULT_IMAGE_VARIANTS_PATH
+    : null,
 } = {}) {
   const errors = [];
   let optimizedCount = 0;
@@ -41,6 +99,17 @@ export function verifyDistDirectory({
     errors.push(`Empty production entrypoint (0 bytes): ${indexHtmlPath}`);
   } else {
     const indexHtml = fs.readFileSync(indexHtmlPath, 'utf8');
+    const localAssets = extractLocalIndexHtmlAssets(indexHtml);
+    for (const assetUrl of localAssets) {
+      const assetRelPath = assetUrl.replace(/^\/+/, '');
+      const assetFullPath = path.join(distDir, assetRelPath);
+      if (!fs.existsSync(assetFullPath) || !fs.statSync(assetFullPath).isFile()) {
+        errors.push(`dist/index.html references missing local asset: ${assetUrl}`);
+      } else if (fs.statSync(assetFullPath).size === 0) {
+        errors.push(`dist/index.html references empty local asset (0 bytes): ${assetUrl}`);
+      }
+    }
+
     const entryMatch = indexHtml.match(
       /<script[^>]+type=["']module["'][^>]+src=["']([^"']+\.js)["'][^>]*>/i
     );
@@ -82,18 +151,16 @@ export function verifyDistDirectory({
 
   const distImagesDir = path.join(distDir, 'images');
   if (fs.existsSync(distImagesDir) && fs.statSync(distImagesDir).isDirectory()) {
-    for (const entry of fs.readdirSync(distImagesDir, { withFileTypes: true })) {
-      if (!entry.isFile()) continue;
-      const ext = path.extname(entry.name).toLowerCase();
-      if (RAW_IMAGE_EXTENSIONS.has(ext)) {
-        errors.push(
-          `Leaked raw image in dist/images/: ${entry.name} (stripRawDistImages() should remove raw PNG/JPG files)`
-        );
-      }
+    const leakedRaw = findRawImagesRecursively(distImagesDir, distImagesDir);
+    for (const relPath of leakedRaw) {
+      errors.push(
+        `Leaked raw image in dist/images/: ${relPath} (stripRawDistImages() should remove raw PNG/JPG files)`
+      );
     }
   }
 
   const optimizedDir = path.join(distImagesDir, 'optimized');
+  const distOptimizedFiles = new Set();
   if (!fs.existsSync(optimizedDir) || !fs.statSync(optimizedDir).isDirectory()) {
     errors.push(`Missing optimized derivatives directory: ${optimizedDir}`);
   } else {
@@ -108,11 +175,29 @@ export function verifyDistDirectory({
           );
         } else {
           optimizedCount += 1;
+          distOptimizedFiles.add(entry.name);
         }
       }
     }
     if (optimizedCount === 0) {
       errors.push(`No WebP/AVIF derivatives found in ${optimizedDir}`);
+    }
+    if (imageVariantsPath && fs.existsSync(imageVariantsPath)) {
+      const expectedOptimized = collectExpectedOptimizedFiles(imageVariantsPath);
+      for (const expectedFile of expectedOptimized) {
+        if (!distOptimizedFiles.has(expectedFile)) {
+          errors.push(
+            `Missing expected optimized derivative in dist/images/optimized/: ${expectedFile}`
+          );
+        }
+      }
+      for (const actualFile of distOptimizedFiles) {
+        if (!expectedOptimized.has(actualFile)) {
+          errors.push(
+            `Unexpected extra optimized derivative in dist/images/optimized/: ${actualFile}`
+          );
+        }
+      }
     }
   }
 
