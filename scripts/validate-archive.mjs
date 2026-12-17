@@ -632,17 +632,49 @@ if (timelineIdSet.size === 0) {
   addError('src/data/timelineData.ts: no TimelineEvent id slugs found');
 }
 
+function parseTimelineStartYear(rawYear) {
+  const maMatch = rawYear.match(/~?(\d+(?:\.\d+)?)(?:\s*[–-]\s*\d+(?:\.\d+)?)?\s*Ma\b/i);
+  if (maMatch) return -Number(maMatch[1]) * 1_000_000;
+  const bcMatch = rawYear.match(/\b(\d{1,4})(?:\s*[–-]\s*\d{1,4})?\s*B\.?C\.?E?\b/i);
+  if (bcMatch) return -Number(bcMatch[1]);
+  const centuryAdMatch = rawYear.match(
+    /\b(\d{1,2})(?:st|nd|rd|th)(?:\s*[–-]\s*\d{1,2}(?:st|nd|rd|th))?\s*c\.?\s*A\.?D\.?\b/i
+  );
+  if (centuryAdMatch) return (Number(centuryAdMatch[1]) - 1) * 100 + 1;
+  const preYearMatch = rawYear.match(/\bPre[-–\s]+(\d{3,4})\b/i);
+  if (preYearMatch) return Number(preYearMatch[1]) - 1;
+  const fourDigitMatch = rawYear.match(/\b(\d{4})\b/);
+  if (fourDigitMatch) return Number(fourDigitMatch[1]);
+  return Number.NaN;
+}
+
 let prevTimelineYear = -Infinity;
 for (const yearMatch of timelineContent.matchAll(/\byear:\s*'([^']+)'/g)) {
-  const bcMatch = yearMatch[1].match(/\b(\d{1,4})(?:\s*[–-]\s*\d{1,4})?\s*B\.?C\.?E?\b/i);
-  const startYear = bcMatch ? -Number(bcMatch[1]) : Number(yearMatch[1].match(/\b(\d{4})\b/)?.[1]);
-  if (Number.isFinite(startYear)) {
-    if (startYear < prevTimelineYear) {
-      addError(
-        `src/data/timelineData.ts: non-chronological TIMELINE entry "${yearMatch[1]}" (start year ${startYear} < previous ${prevTimelineYear})`
-      );
+  const startYear = parseTimelineStartYear(yearMatch[1]);
+  if (!Number.isFinite(startYear)) {
+    addError(
+      `src/data/timelineData.ts: could not parse chronology start year from "${yearMatch[1]}"`
+    );
+    continue;
+  }
+  if (startYear < prevTimelineYear) {
+    addError(
+      `src/data/timelineData.ts: non-chronological TIMELINE entry "${yearMatch[1]}" (start year ${startYear} < previous ${prevTimelineYear})`
+    );
+  }
+  prevTimelineYear = startYear;
+}
+
+const timelineErasMatch = typesContent.match(
+  /export const TIMELINE_ERAS\s*=\s*\[([\s\S]*?)\]\s*as const;/
+);
+if (timelineErasMatch) {
+  const declaredEras = [...timelineErasMatch[1].matchAll(/'([^']+)'/g)].map((m) => m[1]);
+  const usedEras = new Set([...timelineContent.matchAll(/\bera:\s*'([^']+)'/g)].map((m) => m[1]));
+  for (const era of declaredEras) {
+    if (!usedEras.has(era)) {
+      addError(`src/data/timelineData.ts: TIMELINE has no events for declared era "${era}"`);
     }
-    prevTimelineYear = startYear;
   }
 }
 
@@ -654,7 +686,7 @@ if (section9Match) {
   for (const line of section9Match[1].split(/\r?\n/)) {
     const rowMatch = line.match(/^\|\s*\*\*([^*|]+)\*\*\s*\|/);
     if (!rowMatch) continue;
-    const startYear = Number(rowMatch[1].match(/\b(\d{4})\b/)?.[1]);
+    const startYear = parseTimelineStartYear(rowMatch[1]);
     if (Number.isFinite(startYear)) {
       if (startYear < prevDossierYear) {
         addError(
@@ -1806,24 +1838,260 @@ for (const deedSuffix of ['/1/3', '/1/13', '/1/15', '/1/16']) {
     }
   }
 
-  // 11d. All COMPARISON_PAIRS IDs indexed in COMPARISON_PAIR_IDS_BY_LANDMARK
+  // 11d. Exact landmark-to-pair parity between COMPARISON_PAIRS and comparisonPairsIndex.ts
   if (comparisonPairsIndexContent && comparisonPairsContent) {
+    if (/from\s+['"]\.\/comparisonPairs['"]/.test(comparisonPairsIndexContent)) {
+      addError(
+        'src/data/comparisonPairsIndex.ts: must remain lightweight and not import ./comparisonPairs'
+      );
+    }
+    const expectedByLandmark = new Map();
+    const allPairIds = [];
+    const pairBlockRe = /\{\s*\n\s{4}id:\s*'([^']+)',[\s\S]*?\n\s{4}landmarkId:\s*'([^']+)',/g;
+    for (const pairMatch of comparisonPairsContent.matchAll(pairBlockRe)) {
+      const [, pairId, lmId] = pairMatch;
+      allPairIds.push(pairId);
+      const list = expectedByLandmark.get(lmId) ?? [];
+      list.push(pairId);
+      expectedByLandmark.set(lmId, list);
+    }
     const multiIndexMatch = comparisonPairsIndexContent.match(
       /export const COMPARISON_PAIR_IDS_BY_LANDMARK[\s\S]*?=\s*\{([\s\S]*?)\};/
+    );
+    const singleIndexMatch = comparisonPairsIndexContent.match(
+      /export const COMPARISON_PAIR_ID_BY_LANDMARK[\s\S]*?=\s*\{([\s\S]*?)\};/
+    );
+    const shortLabelsMatch = comparisonPairsIndexContent.match(
+      /export const COMPARISON_PAIR_SHORT_LABELS[\s\S]*?=\s*\{([\s\S]*?)\};/
     );
     if (!multiIndexMatch) {
       addError(
         'src/data/comparisonPairsIndex.ts: missing export const COMPARISON_PAIR_IDS_BY_LANDMARK'
       );
     } else {
-      const indexedIds = new Set(
-        [...multiIndexMatch[1].matchAll(/'([a-z0-9-]+)'/g)].map((m) => m[1])
-      );
-      for (const pairMatch of comparisonPairsContent.matchAll(/^\s{4}id:\s*'([^']+)',/gm)) {
-        if (!indexedIds.has(pairMatch[1])) {
+      const actualByLandmark = new Map();
+      for (const entryMatch of multiIndexMatch[1].matchAll(/'([^']+)':\s*\[([^\]]*)\]/g)) {
+        const lmId = entryMatch[1];
+        const ids = [...entryMatch[2].matchAll(/'([^']+)'/g)].map((m) => m[1]);
+        actualByLandmark.set(lmId, ids);
+      }
+      for (const [lmId, expectedIds] of expectedByLandmark.entries()) {
+        const actualIds = actualByLandmark.get(lmId);
+        if (!actualIds) {
           addError(
-            `src/data/comparisonPairsIndex.ts: comparison pair "${pairMatch[1]}" is missing from COMPARISON_PAIR_IDS_BY_LANDMARK`
+            `src/data/comparisonPairsIndex.ts: COMPARISON_PAIR_IDS_BY_LANDMARK is missing landmark "${lmId}" (expected [${expectedIds.join(', ')}])`
           );
+        } else if (actualIds.join(',') !== expectedIds.join(',')) {
+          addError(
+            `src/data/comparisonPairsIndex.ts: COMPARISON_PAIR_IDS_BY_LANDMARK["${lmId}"] mismatch: got [${actualIds.join(', ')}], expected [${expectedIds.join(', ')}]`
+          );
+        }
+      }
+      for (const lmId of actualByLandmark.keys()) {
+        if (!expectedByLandmark.has(lmId)) {
+          addError(
+            `src/data/comparisonPairsIndex.ts: COMPARISON_PAIR_IDS_BY_LANDMARK has stale landmark "${lmId}" not present in COMPARISON_PAIRS`
+          );
+        }
+      }
+      if (singleIndexMatch) {
+        const actualSingle = new Map(
+          [...singleIndexMatch[1].matchAll(/'([^']+)':\s*'([^']+)'/g)].map((m) => [m[1], m[2]])
+        );
+        for (const [lmId, expectedIds] of expectedByLandmark.entries()) {
+          if (actualSingle.get(lmId) !== expectedIds[0]) {
+            addError(
+              `src/data/comparisonPairsIndex.ts: COMPARISON_PAIR_ID_BY_LANDMARK["${lmId}"] is "${actualSingle.get(lmId) ?? 'missing'}", expected "${expectedIds[0]}"`
+            );
+          }
+        }
+        for (const lmId of actualSingle.keys()) {
+          if (!expectedByLandmark.has(lmId)) {
+            addError(
+              `src/data/comparisonPairsIndex.ts: COMPARISON_PAIR_ID_BY_LANDMARK has stale landmark "${lmId}"`
+            );
+          }
+        }
+      }
+    }
+    if (!shortLabelsMatch) {
+      addError(
+        'src/data/comparisonPairsIndex.ts: missing export const COMPARISON_PAIR_SHORT_LABELS'
+      );
+    } else {
+      const labelKeys = new Set(
+        [...shortLabelsMatch[1].matchAll(/'([^']+)':\s*'[^']+'/g)].map((m) => m[1])
+      );
+      for (const pairId of allPairIds) {
+        if (!labelKeys.has(pairId)) {
+          addError(
+            `src/data/comparisonPairsIndex.ts: COMPARISON_PAIR_SHORT_LABELS is missing label for pair "${pairId}"`
+          );
+        }
+      }
+    }
+  }
+
+  // 11e. 1:1 lightweight index parity (localStoriesIndex.ts, walkthroughsIndex.ts, hashState.ts)
+  const localStoriesIndexFile = path.join(ROOT, 'src', 'data', 'localStoriesIndex.ts');
+  const walkthroughsIndexFile = path.join(ROOT, 'src', 'data', 'walkthroughsIndex.ts');
+  const hashStateFile = path.join(ROOT, 'src', 'utils', 'hashState.ts');
+
+  if (fs.existsSync(localStoriesIndexFile)) {
+    const lsiContent = fs.readFileSync(localStoriesIndexFile, 'utf8');
+    if (/from\s+['"]\.\/(?:localStories|landmarkIndex|mapData)['"]/.test(lsiContent)) {
+      addError(
+        'src/data/localStoriesIndex.ts: must remain lightweight and not import localStories, landmarkIndex, or mapData'
+      );
+    }
+    const extractStoryFields = (src) => {
+      const map = new Map();
+      const re =
+        /\{\s*\n\s*id:\s*'([^']+)',\s*\n\s*title:\s*'([^']+)',[\s\S]*?\n\s*adventureId:\s*'([^']+)',\s*\n\s*era:\s*'([^']+)',\s*\n\s*landmarkId:\s*'([^']+)',\s*\n\s*heroImageFile:\s*'([^']+)',/g;
+      for (const m of src.matchAll(re)) {
+        map.set(m[1], {
+          title: m[2],
+          adventureId: m[3],
+          era: m[4],
+          landmarkId: m[5],
+          heroImageFile: m[6],
+        });
+      }
+      return map;
+    };
+    const fullStoriesMap = extractStoryFields(localStoriesContent);
+    const indexStoriesMap = extractStoryFields(lsiContent);
+    if (fullStoriesMap.size === 0 || indexStoriesMap.size === 0) {
+      addError('11e: failed to parse story entries from localStories.ts or localStoriesIndex.ts');
+    } else {
+      for (const [id, full] of fullStoriesMap.entries()) {
+        const idx = indexStoriesMap.get(id);
+        if (!idx) {
+          addError(`src/data/localStoriesIndex.ts: missing story summary "${id}"`);
+          continue;
+        }
+        for (const field of ['title', 'adventureId', 'era', 'landmarkId', 'heroImageFile']) {
+          if (idx[field] !== full[field]) {
+            addError(
+              `src/data/localStoriesIndex.ts (${id}): ${field} "${idx[field]}" !== localStories.ts "${full[field]}"`
+            );
+          }
+        }
+      }
+      for (const id of indexStoriesMap.keys()) {
+        if (!fullStoriesMap.has(id)) {
+          addError(
+            `src/data/localStoriesIndex.ts: extra story summary "${id}" not in localStories.ts`
+          );
+        }
+      }
+    }
+
+    const indexAdvBlock = lsiContent.match(
+      /export const WALKING_ADVENTURES_INDEX[\s\S]*?=\s*\[([\s\S]*?)\n\];/
+    );
+    const indexAdvIds = indexAdvBlock
+      ? [...indexAdvBlock[1].matchAll(/\bid:\s*'([^']+)'/g)].map((m) => m[1])
+      : [];
+    if (fs.existsSync(hashStateFile)) {
+      const hashContent = fs.readFileSync(hashStateFile, 'utf8');
+      const validTrailsMatch = hashContent.match(
+        /export const VALID_WALKING_TRAIL_IDS[\s\S]*?=\s*\[([\s\S]*?)\];/
+      );
+      if (validTrailsMatch && indexAdvIds.length > 0) {
+        const hashTrailIds = [...validTrailsMatch[1].matchAll(/'([^']+)'/g)].map((m) => m[1]);
+        if (hashTrailIds.join(',') !== indexAdvIds.join(',')) {
+          addError(
+            `src/utils/hashState.ts: VALID_WALKING_TRAIL_IDS [${hashTrailIds.join(', ')}] !== WALKING_ADVENTURES_INDEX [${indexAdvIds.join(', ')}]`
+          );
+        }
+      }
+    }
+  }
+
+  if (fs.existsSync(walkthroughsIndexFile)) {
+    const wtiContent = fs.readFileSync(walkthroughsIndexFile, 'utf8');
+    if (/from\s+['"]\.\/(?:mapData|landmarkIndex|localStories)['"]/.test(wtiContent)) {
+      addError(
+        'src/data/walkthroughsIndex.ts: must remain lightweight and not import mapData, landmarkIndex, or localStories'
+      );
+    }
+    const extractStopsFromBlock = (stopsText) => {
+      const stops = [];
+      const stopBlockRe = /\{([^{}]*)\}/g;
+      for (const sb of stopsText.matchAll(stopBlockRe)) {
+        const body = sb[1];
+        const id = body.match(/\bid:\s*'([^']+)'/)?.[1];
+        const era = body.match(/\bera:\s*'([^']+)'/)?.[1];
+        const landmarkId = body.match(/\blandmarkId:\s*'([^']+)'/)?.[1];
+        if (id && era && landmarkId) {
+          stops.push({ id, era, landmarkId });
+        }
+      }
+      return stops;
+    };
+    const extractMapTours = (fullText, blockText) => {
+      const tours = new Map();
+      const tourRe =
+        /\{\s*\n\s*id:\s*'([^']+)',\s*\n\s*title:\s*'([^']+)',[\s\S]*?\n\s*stops:\s*([A-Z0-9_]+),/g;
+      for (const tm of blockText.matchAll(tourRe)) {
+        const arrName = tm[3];
+        const arrMatch = fullText.match(
+          new RegExp(`const\\s+${arrName}[\\s\\S]*?=\\s*\\[([\\s\\S]*?)\\n\\];`)
+        );
+        const stops = arrMatch ? extractStopsFromBlock(arrMatch[1]) : [];
+        tours.set(tm[1], { title: tm[2], stops });
+      }
+      return tours;
+    };
+    const extractSeedTours = (blockText) => {
+      const tours = new Map();
+      const tourRe =
+        /\{\s*\n\s*id:\s*'([^']+)',\s*\n\s*title:\s*'([^']+)',[\s\S]*?\n\s*stops:\s*\[([\s\S]*?)\n\s*\],/g;
+      for (const tm of blockText.matchAll(tourRe)) {
+        tours.set(tm[1], { title: tm[2], stops: extractStopsFromBlock(tm[3]) });
+      }
+      return tours;
+    };
+    const mapToursBlock = mapDataContent.match(
+      /export const GUIDED_TOURS[\s\S]*?=\s*\[([\s\S]*?)\n\];/
+    );
+    const seedToursBlock = wtiContent.match(/const GUIDED_TOUR_SEEDS[\s\S]*?=\s*\[([\s\S]*?)\n\];/);
+    if (!mapToursBlock || !seedToursBlock) {
+      addError(
+        '11e: failed to locate GUIDED_TOURS in mapData.ts or GUIDED_TOUR_SEEDS in walkthroughsIndex.ts'
+      );
+    } else {
+      const mapTours = extractMapTours(mapDataContent, mapToursBlock[1]);
+      const seedTours = extractSeedTours(seedToursBlock[1]);
+      if (mapTours.size === 0 || seedTours.size === 0) {
+        addError('11e: parsed 0 guided tours from mapData.ts or walkthroughsIndex.ts');
+      } else {
+        for (const [tourId, mapTour] of mapTours.entries()) {
+          const seedTour = seedTours.get(tourId);
+          if (!seedTour) {
+            addError(`src/data/walkthroughsIndex.ts: GUIDED_TOUR_SEEDS missing tour "${tourId}"`);
+            continue;
+          }
+          if (seedTour.title !== mapTour.title) {
+            addError(
+              `src/data/walkthroughsIndex.ts (${tourId}): title "${seedTour.title}" !== mapData.ts "${mapTour.title}"`
+            );
+          }
+          const mapSig = mapTour.stops.map((s) => `${s.id}|${s.era}|${s.landmarkId}`).join(';');
+          const seedSig = seedTour.stops.map((s) => `${s.id}|${s.era}|${s.landmarkId}`).join(';');
+          if (seedSig !== mapSig) {
+            addError(
+              `src/data/walkthroughsIndex.ts (${tourId}): stops mismatch vs mapData.ts GUIDED_TOURS`
+            );
+          }
+        }
+        for (const tourId of seedTours.keys()) {
+          if (!mapTours.has(tourId)) {
+            addError(
+              `src/data/walkthroughsIndex.ts: GUIDED_TOUR_SEEDS has extra tour "${tourId}" not in mapData.ts`
+            );
+          }
         }
       }
     }

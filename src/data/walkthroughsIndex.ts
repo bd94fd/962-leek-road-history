@@ -167,39 +167,39 @@ const GUIDED_TOUR_SEEDS: readonly {
     routeDashed: false,
     stops: [
       {
-        id: 'tour-1840-1890-meadows',
+        id: 'tour-1840-turnpike-tithe',
         landmarkId: 'finney-gardens',
-        title: '1840 Turnpike & Meadowland Pre-History',
-        shortTitle: '1840s Meadows',
-        era: '1840–1890',
+        title: 'Pre-Terrace Turnpike & Tithe Meadow',
+        shortTitle: 'Turnpike & Tithe',
+        era: '1840–1845',
       },
       {
-        id: 'tour-1890-1908-terrace-rise',
+        id: 'tour-1859-railway-colliery',
+        landmarkId: 'hanley-bucknall-colliery',
+        title: 'Biddulph Valley Railway & Hanley–Bucknall Colliery',
+        shortTitle: 'Railway & Colliery',
+        era: '1859–1892',
+      },
+      {
+        id: 'tour-1900-trent-terrace',
         landmarkId: '962-leek-road',
-        title: 'Rise of Trent Terrace (41 Edwardian Bays)',
-        shortTitle: 'Terrace Built',
-        era: '1890–1908',
+        title: 'Building of Trent Terrace & Earliest Residents',
+        shortTitle: 'Trent Terrace Built',
+        era: 'c.1900–1914',
       },
       {
-        id: 'tour-1910-1921-valuation-wwi',
+        id: 'tour-1917-wwi-wwii',
         landmarkId: 'bucknall-saw-mills-gas-depot',
-        title: '1910 Valuation, WWI Gas Depot & Fallen Railwaymen',
-        shortTitle: 'WWI & Valuation',
-        era: '1910–1921',
+        title: 'WWI Poison Gas Depot & WWII Home Front',
+        shortTitle: 'WWI & WWII Era',
+        era: '1916–1942',
       },
       {
-        id: 'tour-1922-1945-interwar-blitz',
-        landmarkId: 'heath-house-1942-bomb',
-        title: 'Interwar Civic Life & 1942 Blitz Bomb Crater',
-        shortTitle: '1942 Bomb Crater',
-        era: '1922–1945',
-      },
-      {
-        id: 'tour-1953-1967-renaming-bentley',
+        id: 'tour-1950s-renumbering-bentley',
         landmarkId: 'bucknall-northwood-station',
-        title: '1953 Street Renaming, Station Closure & 1964 Bentley Survey',
-        shortTitle: '1964 Survey',
-        era: '1953–1967',
+        title: 'Renumbering, Station Closure & Bert Bentley Survey',
+        shortTitle: '1950s–67 Transition',
+        era: '1950s–1967',
       },
       {
         id: 'tour-2009-2026-modern-corridor',
@@ -252,7 +252,7 @@ const GUIDED_TOUR_SEEDS: readonly {
         landmarkId: 'caldon-canal-cromer-road-bridge',
         title: 'Caldon Canal Towpath, Bridges & Winding Hole',
         shortTitle: 'Caldon Canal',
-        era: '1777–1964',
+        era: '1779–1964',
       },
       {
         id: 'ind-trent-terrace-miners-railmen',
@@ -264,6 +264,18 @@ const GUIDED_TOUR_SEEDS: readonly {
     ],
   },
 ];
+
+/**
+ * Legacy guided-tour stop IDs previously persisted in localStorage before
+ * Wave 24 unified tour stamps around canonical `linkedStoryId ?? landmarkId`.
+ */
+const LEGACY_TOUR_STOP_TO_LANDMARK: Readonly<Record<string, string>> = {
+  'tour-1840-1890-meadows': 'finney-gardens',
+  'tour-1890-1908-terrace-rise': '962-leek-road',
+  'tour-1910-1921-valuation-wwi': 'bucknall-saw-mills-gas-depot',
+  'tour-1922-1945-interwar-blitz': 'heath-house-1942-bomb',
+  'tour-1953-1967-renaming-bentley': 'bucknall-northwood-station',
+};
 
 const WALKING_TRAIL_SUMMARIES: readonly WalkthroughSummary[] = WALKING_ADVENTURES_INDEX.map(
   (adventure) => {
@@ -309,7 +321,7 @@ const GUIDED_TOUR_SUMMARIES: readonly WalkthroughSummary[] = GUIDED_TOUR_SEEDS.m
     const linkedStoryId = STORY_ID_BY_LANDMARK_ID.get(stop.landmarkId);
     return {
       id: stop.id,
-      stampId: linkedStoryId ?? stop.id,
+      stampId: linkedStoryId ?? stop.landmarkId,
       landmarkId: stop.landmarkId,
       title: stop.title,
       shortTitle: stop.shortTitle,
@@ -346,11 +358,15 @@ export function resolveCanonicalStampId(stopOrLandmarkId: string): string | null
       }
     }
   }
-  const byLandmark = STORY_ID_BY_LANDMARK_ID.get(stopOrLandmarkId);
+  const legacyLandmarkId = Object.hasOwn(LEGACY_TOUR_STOP_TO_LANDMARK, stopOrLandmarkId)
+    ? LEGACY_TOUR_STOP_TO_LANDMARK[stopOrLandmarkId]
+    : undefined;
+  const lookupLandmarkId = legacyLandmarkId ?? stopOrLandmarkId;
+  const byLandmark = STORY_ID_BY_LANDMARK_ID.get(lookupLandmarkId);
   if (byLandmark) return byLandmark;
   for (const wt of WALKTHROUGH_SUMMARIES) {
     for (const stop of wt.stops) {
-      if (stop.landmarkId === stopOrLandmarkId) {
+      if (stop.landmarkId === lookupLandmarkId) {
         return stop.stampId;
       }
     }

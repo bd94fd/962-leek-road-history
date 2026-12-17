@@ -282,10 +282,10 @@ export default function StoryReaderModal({
     const nextRate: SpeechRate = SPEECH_RATES[(currentIdx + 1) % SPEECH_RATES.length];
     setSpeechRate(nextRate);
     speechRateRef.current = nextRate;
-    if (isPlaying) {
+    if (isPlaying && !isPaused) {
       speakFromIndex(currentSegmentIndex, nextRate);
     }
-  }, [speechRate, isPlaying, currentSegmentIndex, speakFromIndex]);
+  }, [speechRate, isPlaying, isPaused, currentSegmentIndex, speakFromIndex]);
 
   const handleClose = useCallback(() => {
     stopSpeech();

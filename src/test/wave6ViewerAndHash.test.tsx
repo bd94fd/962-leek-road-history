@@ -111,15 +111,15 @@ describe('Wave 6 — ImageComparisonViewer, GalleryView, HorizontalScrollStrip, 
     expect(screen.getByText(`${total - 1} / ${total}`)).toBeDefined();
   });
 
-  it('applies conditional touch-pan-y vs touch-none and native non-passive wheel zoom listener', async () => {
+  it('applies touch-none on wipe stage and native non-passive wheel zoom listener', async () => {
     const user = userEvent.setup();
     render(<StatefulComparisonViewer />);
 
     const wipeStage = screen.getByTestId('comparison-wipe-stage');
-    // At 1x zoom, wipe stage uses touch-pan-y so mobile vertical scrolling is never trapped
-    expect(wipeStage.className).toContain('touch-pan-y');
+    // Wipe stage always applies touch-none so touch drags never surrender to browser gestures
+    expect(wipeStage.className).toContain('touch-none');
 
-    // Zoom in via Zoom In control -> stage switches to touch-none for drag-panning
+    // Zoom in via Zoom In control -> stage retains touch-none for drag-panning
     const zoomInBtn = screen.getByRole('button', { name: /Zoom in/i });
     await user.click(zoomInBtn);
     expect(wipeStage.className).toContain('touch-none');
@@ -135,10 +135,10 @@ describe('Wave 6 — ImageComparisonViewer, GalleryView, HorizontalScrollStrip, 
     });
     expect(wheelEvent.defaultPrevented).toBe(true);
 
-    // Reset zoom back to 1x -> returns to touch-pan-y
+    // Reset zoom back to 1x -> wipe stage keeps touch-none for drag scrubbing
     const resetZoomBtn = screen.getByRole('button', { name: /Reset comparison zoom/i });
     await user.click(resetZoomBtn);
-    expect(wipeStage.className).toContain('touch-pan-y');
+    expect(wipeStage.className).toContain('touch-none');
   });
 
   it('enables desktop HorizontalScrollStrip cues only when alwaysScrollable is true', () => {

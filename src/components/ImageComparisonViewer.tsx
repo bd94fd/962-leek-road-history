@@ -82,7 +82,6 @@ export default function ImageComparisonViewer({
   const [scale, setScale] = useState<number>(LIGHTBOX_MIN_SCALE);
   const [pan, setPan] = useState<LightboxPan>({ x: 0, y: 0 });
   const [isPanning, setIsPanning] = useState(false);
-  const [isWipeDragging, setIsWipeDragging] = useState(false);
 
   const wipeStageRef = useRef<HTMLDivElement | null>(null);
   const activeStageRef = useRef<HTMLDivElement | null>(null);
@@ -111,7 +110,6 @@ export default function ImageComparisonViewer({
     stageWidth: number;
     stageHeight: number;
   } | null>(null);
-  const suppressNextClickRef = useRef(false);
 
   const cancelWipeRaf = useCallback(() => {
     if (wipeRafIdRef.current !== null && typeof window !== 'undefined') {
@@ -320,7 +318,6 @@ export default function ImageComparisonViewer({
         wipeDragRectRef.current = { left: rect.left, width: rect.width };
       }
       wipeDragActiveRef.current = true;
-      setIsWipeDragging(true);
       event.currentTarget.setPointerCapture?.(event.pointerId);
       const pct = computeWipePercent(event.clientX);
       if (pct !== null) {
@@ -347,7 +344,6 @@ export default function ImageComparisonViewer({
     (event: ReactPointerEvent<HTMLElement>) => {
       if (!wipeDragActiveRef.current) return;
       wipeDragActiveRef.current = false;
-      setIsWipeDragging(false);
       wipeDragRectRef.current = null;
       cancelWipeRaf();
       event.currentTarget.releasePointerCapture?.(event.pointerId);
@@ -404,9 +400,6 @@ export default function ImageComparisonViewer({
   const endPanDrag = useCallback((event: ReactPointerEvent<HTMLElement>) => {
     const drag = panDragRef.current;
     if (!drag?.active) return;
-    if (drag.moved) {
-      suppressNextClickRef.current = true;
-    }
     panDragRef.current = null;
     setIsPanning(false);
     event.currentTarget.releasePointerCapture?.(event.pointerId);
@@ -461,10 +454,10 @@ export default function ImageComparisonViewer({
     } else if (event.key === 'PageDown') {
       event.preventDefault();
       commitWipePercent(clampPercent(current - 10));
-    } else if (event.key === 'ArrowLeft') {
+    } else if (event.key === 'ArrowLeft' || event.key === 'ArrowDown') {
       event.preventDefault();
       commitWipePercent(clampPercent(current - (event.currentTarget.tagName === 'INPUT' ? 1 : 5)));
-    } else if (event.key === 'ArrowRight') {
+    } else if (event.key === 'ArrowRight' || event.key === 'ArrowUp') {
       event.preventDefault();
       commitWipePercent(clampPercent(current + (event.currentTarget.tagName === 'INPUT' ? 1 : 5)));
     }
@@ -512,19 +505,6 @@ export default function ImageComparisonViewer({
       }
     },
     [handlePrevPair, handleNextPair]
-  );
-
-  const openLightboxIfNotDragged = useCallback(
-    (item: GalleryItem) => {
-      if (suppressNextClickRef.current) {
-        suppressNextClickRef.current = false;
-        return;
-      }
-      if (beforeItem && afterItem) {
-        onSelectImage?.(item, [beforeItem, afterItem]);
-      }
-    },
-    [beforeItem, afterItem, onSelectImage]
   );
 
   const imageTransformStyle = useMemo(
@@ -765,9 +745,7 @@ export default function ImageComparisonViewer({
                   onPointerUp={handleWipeStagePointerUp}
                   onPointerCancel={handleWipeStagePointerUp}
                   onDoubleClick={handleStageDoubleClick}
-                  className={`relative ${COMPARE_STAGE_PROPORTIONAL_BOUNDS_CLASS} rounded-xl overflow-hidden bg-[#1E1C1A] border border-[#DFD8CC] select-none ${
-                    isZoomed || isWipeDragging ? 'touch-none' : 'touch-pan-y'
-                  } ${
+                  className={`relative ${COMPARE_STAGE_PROPORTIONAL_BOUNDS_CLASS} rounded-xl overflow-hidden bg-[#1E1C1A] border border-[#DFD8CC] select-none touch-none ${
                     isZoomed ? (isPanning ? 'cursor-grabbing' : 'cursor-grab') : 'cursor-ew-resize'
                   }`}
                 >
@@ -827,7 +805,6 @@ export default function ImageComparisonViewer({
                     onPointerMove={moveWipeDrag}
                     onPointerUp={endWipeDrag}
                     onPointerCancel={endWipeDrag}
-                    onKeyDown={handleSliderKeyDown}
                     style={{ left: `clamp(24px, ${sliderPos}%, calc(100% - 24px))` }}
                     className="pointer-events-auto touch-none absolute top-1/2 -translate-x-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-[#9E3B2E] text-white border-2 border-white shadow-lg flex items-center justify-center cursor-ew-resize hover:bg-[#7F301D]"
                   >
@@ -946,7 +923,7 @@ export default function ImageComparisonViewer({
                   {/* Modern (Crossfaded Overlay) */}
                   <div
                     data-testid="comparison-fade-overlay"
-                    className="absolute inset-0 flex items-center justify-center overflow-hidden"
+                    className="absolute inset-0 flex items-center justify-center bg-[#EFEAE0] overflow-hidden"
                     style={{ opacity: fadeOpacity / 100 }}
                   >
                     <div className="w-full h-full" style={imageTransformStyle}>
@@ -1039,7 +1016,7 @@ export default function ImageComparisonViewer({
             {mode === 'side-by-side' && (
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <figure className="rounded-xl border border-[#DFD8CC] overflow-hidden bg-[#F7F4EE]">
-                  {/* biome-ignore lint/a11y/noStaticElementInteractions: pointer-capture synced pan stage when zoomed; inner button opens lightbox */}
+                  {/* biome-ignore lint/a11y/noStaticElementInteractions: pointer-capture synced pan/double-click zoom stage; explicit caption button opens lightbox */}
                   <div
                     ref={activeStageRef}
                     data-testid="comparison-side-before-stage"
@@ -1048,41 +1025,47 @@ export default function ImageComparisonViewer({
                     onPointerUp={endPanDrag}
                     onPointerCancel={endPanDrag}
                     onDoubleClick={handleStageDoubleClick}
-                    className={`relative w-full aspect-[4/3] overflow-hidden bg-[#EFEAE0] select-none ${
+                    className={`relative w-full aspect-[4/3] overflow-hidden bg-[#EFEAE0] select-none p-2 flex items-center justify-center ${
                       isZoomed ? 'touch-none' : 'touch-pan-y'
                     } ${isZoomed ? (isPanning ? 'cursor-grabbing' : 'cursor-grab') : ''}`}
                   >
-                    <button
-                      type="button"
-                      onClick={() => openLightboxIfNotDragged(beforeItem)}
-                      className="w-full h-full flex items-center justify-center p-2 cursor-pointer"
-                      aria-label={`Open full-screen historic plate: ${beforeItem.caption}`}
+                    <div
+                      className="w-full h-full flex items-center justify-center"
+                      style={imageTransformStyle}
                     >
-                      <div
-                        className="w-full h-full flex items-center justify-center"
-                        style={imageTransformStyle}
-                      >
-                        <ResponsivePicture
-                          file={beforeItem.file}
-                          alt={beforeItem.alt}
-                          variant={beforeItem.variant}
-                          mode="display"
-                          sizes="(min-width: 1200px) 560px, (min-width: 768px) 46vw, 92vw"
-                          pictureClassName="w-full h-full flex items-center justify-center"
-                          className="max-h-full max-w-full object-contain pointer-events-none"
-                        />
-                      </div>
-                    </button>
+                      <ResponsivePicture
+                        file={beforeItem.file}
+                        alt={beforeItem.alt}
+                        variant={beforeItem.variant}
+                        mode="display"
+                        sizes="(min-width: 1200px) 560px, (min-width: 768px) 46vw, 92vw"
+                        pictureClassName="w-full h-full flex items-center justify-center"
+                        className="max-h-full max-w-full object-contain pointer-events-none"
+                      />
+                    </div>
                   </div>
                   <figcaption className="p-3 text-xs space-y-1 border-t border-[#DFD8CC]">
-                    <span className="font-mono-ref font-semibold text-[#9E3B2E]">
-                      Then · {beforeDisplayLabel}
-                    </span>
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="font-mono-ref font-semibold text-[#9E3B2E]">
+                        Then · {beforeDisplayLabel}
+                      </span>
+                      {onSelectImage && (
+                        <button
+                          type="button"
+                          onClick={() => onSelectImage(beforeItem, [beforeItem, afterItem])}
+                          aria-label={`Open full-screen historic plate: ${beforeItem.caption}`}
+                          className="inline-flex items-center gap-1 px-2 py-1 min-h-[32px] rounded-lg bg-[#FAF8F4] border border-control-border text-[#1E1C1A] hover:bg-[#EFEAE0] text-xs font-semibold cursor-pointer shrink-0"
+                        >
+                          <Expand className="w-3.5 h-3.5 text-[#9E3B2E]" aria-hidden="true" />
+                          <span>Zoom Then</span>
+                        </button>
+                      )}
+                    </div>
                     <p className="text-[#1E1C1A]">{beforeItem.caption}</p>
                   </figcaption>
                 </figure>
                 <figure className="rounded-xl border border-[#DFD8CC] overflow-hidden bg-[#F7F4EE]">
-                  {/* biome-ignore lint/a11y/noStaticElementInteractions: pointer-capture synced pan stage when zoomed; inner button opens lightbox */}
+                  {/* biome-ignore lint/a11y/noStaticElementInteractions: pointer-capture synced pan/double-click zoom stage; explicit caption button opens lightbox */}
                   <div
                     ref={secondaryStageRef}
                     data-testid="comparison-side-after-stage"
@@ -1091,36 +1074,42 @@ export default function ImageComparisonViewer({
                     onPointerUp={endPanDrag}
                     onPointerCancel={endPanDrag}
                     onDoubleClick={handleStageDoubleClick}
-                    className={`relative w-full aspect-[4/3] overflow-hidden bg-[#EFEAE0] select-none ${
+                    className={`relative w-full aspect-[4/3] overflow-hidden bg-[#EFEAE0] select-none p-2 flex items-center justify-center ${
                       isZoomed ? 'touch-none' : 'touch-pan-y'
                     } ${isZoomed ? (isPanning ? 'cursor-grabbing' : 'cursor-grab') : ''}`}
                   >
-                    <button
-                      type="button"
-                      onClick={() => openLightboxIfNotDragged(afterItem)}
-                      className="w-full h-full flex items-center justify-center p-2 cursor-pointer"
-                      aria-label={`Open full-screen modern plate: ${afterItem.caption}`}
+                    <div
+                      className="w-full h-full flex items-center justify-center"
+                      style={imageTransformStyle}
                     >
-                      <div
-                        className="w-full h-full flex items-center justify-center"
-                        style={imageTransformStyle}
-                      >
-                        <ResponsivePicture
-                          file={afterItem.file}
-                          alt={afterItem.alt}
-                          variant={afterItem.variant}
-                          mode="display"
-                          sizes="(min-width: 1200px) 560px, (min-width: 768px) 46vw, 92vw"
-                          pictureClassName="w-full h-full flex items-center justify-center"
-                          className="max-h-full max-w-full object-contain pointer-events-none"
-                        />
-                      </div>
-                    </button>
+                      <ResponsivePicture
+                        file={afterItem.file}
+                        alt={afterItem.alt}
+                        variant={afterItem.variant}
+                        mode="display"
+                        sizes="(min-width: 1200px) 560px, (min-width: 768px) 46vw, 92vw"
+                        pictureClassName="w-full h-full flex items-center justify-center"
+                        className="max-h-full max-w-full object-contain pointer-events-none"
+                      />
+                    </div>
                   </div>
                   <figcaption className="p-3 text-xs space-y-1 border-t border-[#DFD8CC]">
-                    <span className="font-mono-ref font-semibold text-[#2B3A4A]">
-                      Now · {afterDisplayLabel}
-                    </span>
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="font-mono-ref font-semibold text-[#2B3A4A]">
+                        Now · {afterDisplayLabel}
+                      </span>
+                      {onSelectImage && (
+                        <button
+                          type="button"
+                          onClick={() => onSelectImage(afterItem, [beforeItem, afterItem])}
+                          aria-label={`Open full-screen modern plate: ${afterItem.caption}`}
+                          className="inline-flex items-center gap-1 px-2 py-1 min-h-[32px] rounded-lg bg-[#FAF8F4] border border-control-border text-[#1E1C1A] hover:bg-[#EFEAE0] text-xs font-semibold cursor-pointer shrink-0"
+                        >
+                          <Expand className="w-3.5 h-3.5 text-[#2B3A4A]" aria-hidden="true" />
+                          <span>Zoom Now</span>
+                        </button>
+                      )}
+                    </div>
                     <p className="text-[#1E1C1A]">{afterItem.caption}</p>
                   </figcaption>
                 </figure>
@@ -1175,7 +1164,7 @@ export default function ImageComparisonViewer({
                     </button>
                   )}
                 </div>
-                {/* biome-ignore lint/a11y/noStaticElementInteractions: pointer-capture synced pan stage when zoomed; inner button opens lightbox */}
+                {/* biome-ignore lint/a11y/noStaticElementInteractions: pointer-capture synced pan/double-click zoom stage; toolbar Full screen button opens lightbox */}
                 <div
                   ref={activeStageRef}
                   data-testid="comparison-toggle-stage"
@@ -1184,33 +1173,24 @@ export default function ImageComparisonViewer({
                   onPointerUp={endPanDrag}
                   onPointerCancel={endPanDrag}
                   onDoubleClick={handleStageDoubleClick}
-                  className={`${COMPARE_STAGE_PROPORTIONAL_BOUNDS_CLASS} rounded-xl overflow-hidden bg-[#EFEAE0] border border-[#DFD8CC] flex items-center justify-center select-none ${
+                  className={`${COMPARE_STAGE_PROPORTIONAL_BOUNDS_CLASS} rounded-xl overflow-hidden bg-[#EFEAE0] border border-[#DFD8CC] p-2 flex items-center justify-center select-none ${
                     isZoomed ? 'touch-none' : 'touch-pan-y'
                   } ${isZoomed ? (isPanning ? 'cursor-grabbing' : 'cursor-grab') : ''}`}
                 >
-                  <button
-                    type="button"
-                    onClick={() =>
-                      openLightboxIfNotDragged(showAfterInToggle ? afterItem : beforeItem)
-                    }
-                    className="w-full h-full flex items-center justify-center p-2 cursor-pointer"
-                    aria-label={`Inspect ${(showAfterInToggle ? afterItem : beforeItem).caption} in full-screen lightbox`}
+                  <div
+                    className="w-full h-full flex items-center justify-center"
+                    style={imageTransformStyle}
                   >
-                    <div
-                      className="w-full h-full flex items-center justify-center"
-                      style={imageTransformStyle}
-                    >
-                      <ResponsivePicture
-                        file={(showAfterInToggle ? afterItem : beforeItem).file}
-                        alt={(showAfterInToggle ? afterItem : beforeItem).alt}
-                        variant={(showAfterInToggle ? afterItem : beforeItem).variant}
-                        mode="display"
-                        sizes={COMPARE_SIZES}
-                        pictureClassName="w-full h-full flex items-center justify-center"
-                        className="max-h-full max-w-full object-contain pointer-events-none"
-                      />
-                    </div>
-                  </button>
+                    <ResponsivePicture
+                      file={(showAfterInToggle ? afterItem : beforeItem).file}
+                      alt={(showAfterInToggle ? afterItem : beforeItem).alt}
+                      variant={(showAfterInToggle ? afterItem : beforeItem).variant}
+                      mode="display"
+                      sizes={COMPARE_SIZES}
+                      pictureClassName="w-full h-full flex items-center justify-center"
+                      className="max-h-full max-w-full object-contain pointer-events-none"
+                    />
+                  </div>
                 </div>
               </div>
             )}

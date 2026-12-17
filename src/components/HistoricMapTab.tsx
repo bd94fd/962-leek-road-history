@@ -38,7 +38,7 @@ import {
   Undo2,
   X,
 } from 'lucide-react';
-import { findComparisonIdForLandmark } from '../data/comparisonPairsIndex';
+import { findComparisonIdsForLandmark, getComparisonPairLabel } from '../data/comparisonPairsIndex';
 import { resolveEvidenceItems } from '../data/evidenceLinks';
 import { GALLERY_BY_FILE, GALLERY_ITEMS } from '../data/galleryData';
 import {
@@ -154,6 +154,10 @@ interface HistoricMapTabProps {
 
 type MeasureMode = 'off' | 'distance' | 'area';
 
+const COMPARISON_BASE_PANE = 'comparisonBasePane';
+const COMPARISON_HISTORIC_PANE = 'comparisonHistoricPane';
+const COMPARISON_WMS_PANE = 'comparisonWmsPane';
+
 function resolveLocalPlateFileUrl(imageFile: string): string {
   const item = GALLERY_BY_FILE.get(imageFile);
   return item?.variant?.full ?? `/images/${imageFile}`;
@@ -161,16 +165,19 @@ function resolveLocalPlateFileUrl(imageFile: string): string {
 
 function createLocalPlateOverlay(
   layerId: LocalMapPlate['layerId'],
-  opacity: number
+  opacity: number,
+  pane?: string
 ): HistoricOverlayInstance | null {
   if (typeof L.imageOverlay !== 'function') return null;
   const plate = LOCAL_MAP_PLATES[layerId];
+  const paneOption = pane ? { pane } : {};
   if (plate.sheets && plate.sheets.length > 0 && typeof L.layerGroup === 'function') {
     const group = L.layerGroup();
     for (const sheet of plate.sheets) {
       L.imageOverlay(resolveLocalPlateFileUrl(sheet.imageFile), sheet.bounds, {
         opacity,
         alt: sheet.label,
+        ...paneOption,
       }).addTo(group);
     }
     return group;
@@ -178,6 +185,7 @@ function createLocalPlateOverlay(
   return L.imageOverlay(resolveLocalPlateFileUrl(plate.imageFile), plate.bounds, {
     opacity,
     alt: plate.label,
+    ...paneOption,
   });
 }
 
@@ -748,6 +756,26 @@ function HistoricMapTab({
       }
     >
   >(new Map());
+  const mountedInteractiveNodesRef = useRef<
+    {
+      id: string;
+      kind: 'landmark' | 'cluster';
+      lat: number;
+      lon: number;
+      marker: L.Marker;
+    }[]
+  >([]);
+  const clusterByLandmarkIdRef = useRef<
+    Map<
+      string,
+      {
+        id: string;
+        marker: L.Marker;
+        count: number;
+        hasSelected: boolean;
+      }
+    >
+  >(new Map());
   const prevSelectedIdRef = useRef<string | null>(null);
   const selectedIdRef = useRef<string>(MAP_LANDMARKS[0].id);
   const rovingMarkerIdRef = useRef<string>(MAP_LANDMARKS[0].id);
@@ -908,6 +936,11 @@ function HistoricMapTab({
     return resolveEvidenceItems(activeTourStop.imageFiles);
   }, [activeTourStop]);
 
+  const activeTourStopStory = useMemo(
+    () => getStoryForLandmark(activeTourStop.landmarkId),
+    [activeTourStop.landmarkId]
+  );
+
   const applyTourStop = useCallback(
     (index: number, tourOverrideId?: string) => {
       const tour =
@@ -920,6 +953,9 @@ function HistoricMapTab({
       if (tourOverrideId && tourOverrideId !== activeTourId) {
         setActiveTourId(tourOverrideId);
       }
+      setSelectedTrailId(null);
+      onSelectTrail?.(null);
+      setComparisonMode('fade');
       setTourStepIndex(clamped);
       setPinFilter('All');
       setSelectedId(targetLandmark.id);
@@ -944,7 +980,7 @@ function HistoricMapTab({
         }
       }
     },
-    [activeTour, activeTourId]
+    [activeTour, activeTourId, onSelectTrail]
   );
 
   const handleToggleTour = useCallback(() => {
@@ -952,11 +988,13 @@ function HistoricMapTab({
       setTourActive(false);
       setRailMode('landmark');
     } else {
+      setSelectedTrailId(null);
+      onSelectTrail?.(null);
       setTourActive(true);
       setRailMode('tour');
       applyTourStop(0);
     }
-  }, [tourActive, applyTourStop]);
+  }, [tourActive, applyTourStop, onSelectTrail]);
 
   const handleExitTour = useCallback(() => {
     setTourActive(false);
@@ -1376,6 +1414,14 @@ function HistoricMapTab({
     });
 
     mapInstanceRef.current = map;
+    if (typeof map.createPane === 'function') {
+      const basePane = map.createPane(COMPARISON_BASE_PANE);
+      if (basePane) basePane.style.zIndex = '210';
+      const historicPane = map.createPane(COMPARISON_HISTORIC_PANE);
+      if (historicPane) historicPane.style.zIndex = '220';
+      const wmsPane = map.createPane(COMPARISON_WMS_PANE);
+      if (wmsPane) wmsPane.style.zIndex = '230';
+    }
     outlineLayerRef.current = L.layerGroup().addTo(map);
     walkthroughRouteLayerRef.current = L.layerGroup().addTo(map);
     measureLayerRef.current = L.layerGroup().addTo(map);
@@ -1476,6 +1522,8 @@ function HistoricMapTab({
       userLocationLayerRef.current = null;
       markersLayerRef.current = null;
       markerByIdRef.current.clear();
+      mountedInteractiveNodesRef.current = [];
+      clusterByLandmarkIdRef.current.clear();
       prevSelectedIdRef.current = null;
       map.remove();
       mapInstanceRef.current = null;
@@ -1679,11 +1727,13 @@ function HistoricMapTab({
     }
     if (isActive && !isPrinting && !autoStartHandledRef.current) {
       autoStartHandledRef.current = true;
+      setSelectedTrailId(null);
+      onSelectTrail?.(null);
       setTourActive(true);
       setRailMode('tour');
       applyTourStop(0);
     }
-  }, [autoStartTour, isActive, isPrinting, applyTourStop]);
+  }, [autoStartTour, isActive, isPrinting, applyTourStop, onSelectTrail]);
 
   // Recalculate Leaflet layout when returning to a retained map tab
   const wasActiveRef = useRef(isActive);
@@ -1855,9 +1905,11 @@ function HistoricMapTab({
         }
       };
 
+      const paneName = slot === 'base' ? COMPARISON_BASE_PANE : COMPARISON_HISTORIC_PANE;
+
       // Local-only overlays (no live tile URL, e.g. bucknall-hospital-1902) or explicit Local Plates mode
       if (!layerDef.url || tileMode === 'local') {
-        const localOverlay = createLocalPlateOverlay(layerId, effectiveOpacity);
+        const localOverlay = createLocalPlateOverlay(layerId, effectiveOpacity, paneName);
         if (localOverlay) {
           finalizeMounted(localOverlay);
         }
@@ -1869,6 +1921,7 @@ function HistoricMapTab({
         maxZoom: layerDef.maxZoom,
         opacity: effectiveOpacity,
         tms: Boolean(layerDef.tms),
+        pane: paneName,
       };
       if (layerDef.maxNativeZoom !== undefined) {
         tileOptions.maxNativeZoom = layerDef.maxNativeZoom;
@@ -1885,7 +1938,7 @@ function HistoricMapTab({
         if (layerRef.current === layer && stillVisible) {
           recordTileError(slot, layerDef.label);
           if (!fallbackMounted) {
-            const fallback = createLocalPlateOverlay(layerId, getEffectiveOpacity());
+            const fallback = createLocalPlateOverlay(layerId, getEffectiveOpacity(), paneName);
             if (fallback) {
               fallbackMounted = true;
               map.removeLayer(layer);
@@ -2110,6 +2163,7 @@ function HistoricMapTab({
           transparent: true,
           opacity: overlay.defaultOpacity,
           attribution: overlay.attribution,
+          pane: COMPARISON_WMS_PANE,
         });
         wms.on('tileload', () => clearTileError(`wms-${overlay.id}`));
         wms.on('tileerror', () => recordTileError(`wms-${overlay.id}`, overlay.label));
@@ -2146,18 +2200,82 @@ function HistoricMapTab({
     if (!group) return;
 
     spiderfyGroup?.clearLayers();
+    mountedInteractiveNodesRef.current = [];
+    clusterByLandmarkIdRef.current.clear();
 
     const activeSelectedId = selectedIdRef.current;
     const filteredIds = new Set(filteredLandmarks.map((lm) => lm.id));
-    const effectiveRovingId = filteredIds.has(rovingMarkerIdRef.current)
-      ? rovingMarkerIdRef.current
-      : filteredIds.has(activeSelectedId)
-        ? activeSelectedId
-        : (filteredLandmarks[0]?.id ?? null);
 
-    if (effectiveRovingId && effectiveRovingId !== rovingMarkerIdRef.current) {
-      setRovingMarkerId(effectiveRovingId);
-    }
+    const handleInteractiveNodeKeyDown = (
+      nodeId: string,
+      marker: L.Marker,
+      orig: globalThis.KeyboardEvent
+    ) => {
+      const nodes = mountedInteractiveNodesRef.current;
+      if (nodes.length === 0) return;
+      const currentIndex = nodes.findIndex((item) => item.id === nodeId);
+      if (currentIndex === -1) return;
+
+      let nextIndex: number | null = null;
+      if (orig.key === 'ArrowRight' || orig.key === 'ArrowDown') {
+        nextIndex = (currentIndex + 1) % nodes.length;
+      } else if (orig.key === 'ArrowLeft' || orig.key === 'ArrowUp') {
+        nextIndex = (currentIndex - 1 + nodes.length) % nodes.length;
+      } else if (orig.key === 'Home') {
+        nextIndex = 0;
+      } else if (orig.key === 'End') {
+        nextIndex = nodes.length - 1;
+      }
+
+      if (nextIndex === null) return;
+      orig.preventDefault();
+      orig.stopPropagation();
+
+      const nextNode = nodes[nextIndex];
+      setRovingMarkerId(nextNode.id);
+
+      const currentEl = marker.getElement?.();
+      if (currentEl) currentEl.setAttribute('tabindex', '-1');
+      const nextEl = nextNode.marker.getElement?.();
+      if (nextEl) {
+        nextEl.setAttribute('tabindex', '0');
+        nextEl.focus();
+      }
+      nextNode.marker.openTooltip?.();
+
+      if (map && typeof map.panTo === 'function') {
+        const bounds = map.getBounds?.();
+        if (!bounds?.contains([nextNode.lat, nextNode.lon])) {
+          map.panTo([nextNode.lat, nextNode.lon], {
+            animate: !prefersReducedMotion(),
+          });
+        }
+      }
+    };
+
+    const finalizeRovingFocusTarget = () => {
+      const nodes = mountedInteractiveNodesRef.current;
+      if (nodes.length === 0) return;
+      const nodeIds = new Set(nodes.map((n) => n.id));
+      const selectedClusterId = clusterByLandmarkIdRef.current.get(activeSelectedId)?.id;
+      const resolvedRovingId = nodeIds.has(rovingMarkerIdRef.current)
+        ? rovingMarkerIdRef.current
+        : nodeIds.has(activeSelectedId)
+          ? activeSelectedId
+          : selectedClusterId && nodeIds.has(selectedClusterId)
+            ? selectedClusterId
+            : nodes[0].id;
+
+      for (const node of nodes) {
+        const el = node.marker.getElement?.();
+        if (el) {
+          el.setAttribute('tabindex', node.id === resolvedRovingId ? '0' : '-1');
+        }
+      }
+      if (resolvedRovingId !== rovingMarkerIdRef.current) {
+        setRovingMarkerId(resolvedRovingId);
+      }
+    };
 
     const canProject =
       !selectedTrailId &&
@@ -2173,7 +2291,7 @@ function HistoricMapTab({
       overrideLatLng?: [number, number]
     ) => {
       const isSelected = landmark.id === activeSelectedId;
-      const isRovingTarget = landmark.id === effectiveRovingId;
+      const isRovingTarget = landmark.id === rovingMarkerIdRef.current;
       const trailInfo = selectedTrailId ? trailStoryByLandmarkId.get(landmark.id) : undefined;
       const trailAccentColor = activeAdventure?.accentColor;
       const spotted = trailInfo ? spottedIdsRef.current.has(trailInfo.story.id) : false;
@@ -2233,47 +2351,7 @@ function HistoricMapTab({
           return;
         }
 
-        const list = filteredLandmarksRef.current;
-        if (list.length === 0) return;
-        const currentIndex = list.findIndex((item) => item.id === landmark.id);
-        if (currentIndex === -1) return;
-
-        let nextIndex: number | null = null;
-        if (key === 'ArrowRight' || key === 'ArrowDown') {
-          nextIndex = (currentIndex + 1) % list.length;
-        } else if (key === 'ArrowLeft' || key === 'ArrowUp') {
-          nextIndex = (currentIndex - 1 + list.length) % list.length;
-        } else if (key === 'Home') {
-          nextIndex = 0;
-        } else if (key === 'End') {
-          nextIndex = list.length - 1;
-        }
-
-        if (nextIndex === null) return;
-        orig.preventDefault();
-        orig.stopPropagation();
-
-        const nextLandmark = list[nextIndex];
-        const nextEntry = markerByIdRef.current.get(nextLandmark.id);
-        setRovingMarkerId(nextLandmark.id);
-
-        const currentEl = marker.getElement?.();
-        if (currentEl) currentEl.setAttribute('tabindex', '-1');
-        const nextEl = nextEntry?.marker.getElement?.();
-        if (nextEl) {
-          nextEl.setAttribute('tabindex', '0');
-          nextEl.focus();
-        }
-        nextEntry?.marker.openTooltip?.();
-
-        if (map && typeof map.panTo === 'function') {
-          const bounds = map.getBounds?.();
-          if (!bounds?.contains([nextLandmark.lat, nextLandmark.lon])) {
-            map.panTo([nextLandmark.lat, nextLandmark.lon], {
-              animate: !prefersReducedMotion(),
-            });
-          }
-        }
+        handleInteractiveNodeKeyDown(landmark.id, marker, orig);
       });
 
       marker.addTo(targetGroup);
@@ -2291,6 +2369,13 @@ function HistoricMapTab({
         storyId: trailInfo?.story.id,
         spotted,
         isSelected,
+      });
+      mountedInteractiveNodesRef.current.push({
+        id: landmark.id,
+        kind: 'landmark',
+        lat: coords[0],
+        lon: coords[1],
+        marker,
       });
     };
 
@@ -2364,6 +2449,7 @@ function HistoricMapTab({
               icon: createClusterIcon(node.pins.length, hasSelected),
               title: `${node.pins.length} landmarks clustered`,
               alt: `${node.pins.length} landmarks clustered`,
+              keyboard: false,
               zIndexOffset: hasSelected ? 450 : 250,
             });
             clusterMarker.bindTooltip(
@@ -2382,6 +2468,10 @@ function HistoricMapTab({
               }
             };
             clusterMarker.on('click', activateCluster);
+            clusterMarker.on('focus', () => {
+              setRovingMarkerId(node.id);
+              clusterMarker.openTooltip?.();
+            });
             clusterMarker.on('keydown', (leafletEvent: L.LeafletKeyboardEvent) => {
               const orig = (leafletEvent as { originalEvent?: globalThis.KeyboardEvent })
                 ?.originalEvent;
@@ -2390,25 +2480,46 @@ function HistoricMapTab({
                 orig.preventDefault();
                 orig.stopPropagation();
                 activateCluster();
+                return;
               }
+              handleInteractiveNodeKeyDown(node.id, clusterMarker, orig);
             });
             clusterMarker.addTo(group);
             const el = clusterMarker.getElement?.();
             if (el) {
               el.setAttribute('role', 'button');
-              el.setAttribute('tabindex', '0');
+              el.setAttribute('tabindex', '-1');
               el.setAttribute(
                 'aria-label',
                 `${node.pins.length} landmarks clustered — press Enter to expand`
               );
             }
+            const clusterEntry = {
+              id: node.id,
+              marker: clusterMarker,
+              count: node.pins.length,
+              hasSelected,
+            };
+            for (const pin of node.pins) {
+              clusterByLandmarkIdRef.current.set(pin.id, clusterEntry);
+            }
+            mountedInteractiveNodesRef.current.push({
+              id: node.id,
+              kind: 'cluster',
+              lat: node.lat,
+              lon: node.lon,
+              marker: clusterMarker,
+            });
           }
         }
       }
 
-      prevSelectedIdRef.current = markerByIdRef.current.has(activeSelectedId)
-        ? activeSelectedId
-        : null;
+      finalizeRovingFocusTarget();
+      prevSelectedIdRef.current =
+        markerByIdRef.current.has(activeSelectedId) ||
+        clusterByLandmarkIdRef.current.has(activeSelectedId)
+          ? activeSelectedId
+          : null;
       return;
     }
 
@@ -2427,7 +2538,7 @@ function HistoricMapTab({
 
     for (const landmark of filteredLandmarks) {
       const isSelected = landmark.id === activeSelectedId;
-      const isRovingTarget = landmark.id === effectiveRovingId;
+      const isRovingTarget = landmark.id === rovingMarkerIdRef.current;
       const trailInfo = selectedTrailId ? trailStoryByLandmarkId.get(landmark.id) : undefined;
       const trailAccentColor = activeAdventure?.accentColor;
       const spotted = trailInfo ? spottedIdsRef.current.has(trailInfo.story.id) : false;
@@ -2467,12 +2578,20 @@ function HistoricMapTab({
           isRovingTarget,
           trailStopNumber: trailInfo?.stopNumber,
         });
+        mountedInteractiveNodesRef.current.push({
+          id: landmark.id,
+          kind: 'landmark',
+          lat: landmark.lat,
+          lon: landmark.lon,
+          marker: existing.marker,
+        });
         continue;
       }
 
       mountLandmarkMarker(landmark, group);
     }
 
+    finalizeRovingFocusTarget();
     prevSelectedIdRef.current = markerByIdRef.current.has(activeSelectedId)
       ? activeSelectedId
       : null;
@@ -2521,6 +2640,15 @@ function HistoricMapTab({
       }
     }
 
+    const prevCluster = prevId ? clusterByLandmarkIdRef.current.get(prevId) : undefined;
+    const nextCluster = clusterByLandmarkIdRef.current.get(nextId);
+
+    if (prevCluster && prevCluster !== nextCluster && prevCluster.hasSelected) {
+      prevCluster.marker.setIcon(createClusterIcon(prevCluster.count, false));
+      prevCluster.marker.setZIndexOffset(250);
+      prevCluster.hasSelected = false;
+    }
+
     const nextEntry = markerByIdRef.current.get(nextId);
     if (nextEntry) {
       const nextSpotted = nextEntry.storyId ? spottedIdsRef.current.has(nextEntry.storyId) : false;
@@ -2542,6 +2670,13 @@ function HistoricMapTab({
         isRovingTarget: nextId === rovingMarkerIdRef.current,
         trailStopNumber: nextEntry.trailStopNumber,
       });
+      prevSelectedIdRef.current = nextId;
+    } else if (nextCluster) {
+      if (!nextCluster.hasSelected) {
+        nextCluster.marker.setIcon(createClusterIcon(nextCluster.count, true));
+        nextCluster.marker.setZIndexOffset(450);
+        nextCluster.hasSelected = true;
+      }
       prevSelectedIdRef.current = nextId;
     } else {
       prevSelectedIdRef.current = null;
@@ -2567,15 +2702,25 @@ function HistoricMapTab({
     }
   }, [spottedIds, selectedTrailId, isPrinting]);
 
-  // Keep roving tabindex synchronized across mounted markers
+  // Keep roving tabindex synchronized across mounted markers and collapsed clusters
   useEffect(() => {
     if (isPrinting) return;
-    for (const [id, entry] of markerByIdRef.current.entries()) {
-      syncMarkerA11y(entry.marker, entry.landmark, {
-        isSelected: entry.isSelected,
-        isRovingTarget: id === rovingMarkerId,
-        trailStopNumber: entry.trailStopNumber,
-      });
+    for (const node of mountedInteractiveNodesRef.current) {
+      if (node.kind === 'landmark') {
+        const entry = markerByIdRef.current.get(node.id);
+        if (entry) {
+          syncMarkerA11y(entry.marker, entry.landmark, {
+            isSelected: entry.isSelected,
+            isRovingTarget: node.id === rovingMarkerId,
+            trailStopNumber: entry.trailStopNumber,
+          });
+        }
+      } else {
+        const el = node.marker.getElement?.();
+        if (el) {
+          el.setAttribute('tabindex', node.id === rovingMarkerId ? '0' : '-1');
+        }
+      }
     }
   }, [rovingMarkerId, isPrinting]);
 
@@ -2708,13 +2853,14 @@ function HistoricMapTab({
     () => ALL_MAP_LAYERS.find((l) => l.id === historicLayerId) ?? ALL_MAP_LAYERS[0],
     [historicLayerId]
   );
+  const nls6InchSheetCount = LOCAL_MAP_PLATES['nls-6inch'].sheets?.length ?? 6;
   const activeHistoricBadgeLabel =
     historicLayerId === 'nls-6inch' && tileMode === 'local'
-      ? 'OS 6-inch (4 Sheets)'
+      ? `OS 6-inch (${nls6InchSheetCount} Sheets)`
       : activeHistoricOverlay.shortLabel;
   const activeBaseBadgeLabel =
     baseLayerId === 'nls-6inch' && tileMode === 'local'
-      ? 'OS 6-inch (4 Sheets)'
+      ? `OS 6-inch (${nls6InchSheetCount} Sheets)`
       : activeBaseLayer.shortLabel;
 
   const handleSwapComparisonLayers = useCallback(() => {
@@ -3862,7 +4008,17 @@ function HistoricMapTab({
                       {activeTourLandmarkWalk.label} {userLocation ? 'from you' : 'from 962'}
                     </span>
                   </div>
-                  <div className="flex items-center gap-1.5">
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    {activeTourStopStory && onOpenStory && (
+                      <button
+                        type="button"
+                        onClick={() => onOpenStory(activeTourStopStory, ENRICHED_LOCAL_STORIES)}
+                        className="inline-flex items-center gap-1 px-2.5 py-1 min-h-[32px] rounded-full bg-[#9B3D26] text-white hover:bg-[#7F301D] text-[11px] font-semibold transition-colors cursor-pointer"
+                      >
+                        <BookOpen className="w-3 h-3 shrink-0" aria-hidden="true" />
+                        <span>Read &amp; Listen</span>
+                      </button>
+                    )}
                     <button
                       type="button"
                       aria-pressed={isSpotted(activeTourStop.id)}
@@ -4232,18 +4388,26 @@ function HistoricMapTab({
                           </button>
                         )}
                         {(() => {
-                          const comparisonPairId = findComparisonIdForLandmark(selectedLandmark.id);
-                          if (!comparisonPairId || !onJumpToCompare) return null;
-                          return (
+                          const comparisonPairIds = findComparisonIdsForLandmark(
+                            selectedLandmark.id
+                          );
+                          if (comparisonPairIds.length === 0 || !onJumpToCompare) return null;
+                          const hasMultiplePairs = comparisonPairIds.length > 1;
+                          return comparisonPairIds.map((pairId) => (
                             <button
+                              key={pairId}
                               type="button"
-                              onClick={() => onJumpToCompare(comparisonPairId)}
+                              onClick={() => onJumpToCompare(pairId)}
                               className="inline-flex items-center gap-1.5 px-3 py-2 min-h-[40px] rounded-xl bg-[#1F4E5F] text-white hover:bg-[#163B49] text-xs font-semibold cursor-pointer shadow-xs"
                             >
                               <Columns2 className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                              <span>Compare Then &amp; Now</span>
+                              <span>
+                                {hasMultiplePairs
+                                  ? `Compare: ${getComparisonPairLabel(pairId)}`
+                                  : 'Compare Then & Now'}
+                              </span>
                             </button>
-                          );
+                          ));
                         })()}
                         {onJumpToGallery && (
                           <button

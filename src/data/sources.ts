@@ -6287,13 +6287,34 @@ export const SOURCES = {
   nmrs_1881_lillydale: {
     id: 'nmrs_1881_lillydale',
     label:
-      'Northern Mine Research Society — Lillydale Colliery Inrush and Explosion, Hanley (3 May 1881, 9 Fatalities)',
+      'Northern Mine Research Society — Lillydale Colliery Inrush and Explosion, Hanley (3 May 1881, 9 Named Fatalities)',
     repository: 'Northern Mine Research Society (NMRS)',
     sourceTier: 'secondary',
     archiveRef: 'NMRS Staffordshire Accidents (3 May 1881)',
     url: 'https://nmrs.org.uk/mines-map/accidents-disasters/staffordshire/lillydale-colliery-inrush-and-explosion-hanley-1881/',
     accessNote:
-      'Corroborates 9 fatalities on 3 May 1881 (updating the 13 May 1881 Hansard interim figure of at least 7) alongside Durham Mining Museum u1881-03.',
+      'Specialist casualty list recording 9 named fatalities on 3 May 1881 (including Samuel Biddulph as "horseman") alongside Durham Mining Museum u1881-03 (which lists Samuel Biddulph as "hooker on"); contrast with the 1883 published abstract of Inspector Thomas Wynne’s 1881 report (NEIMME Transactions vol. XXXII, appendix pp. 6 & 16), which prints 8 deaths.',
+  },
+  dmm_1881_lillydale_u1881_03: {
+    id: 'dmm_1881_lillydale_u1881_03',
+    label:
+      'Durham Mining Museum — Lillydale Colliery Disaster Roll (3 May 1881, citing C.3241 p. 140 Accident No. 10)',
+    repository: 'Durham Mining Museum',
+    sourceTier: 'secondary',
+    archiveRef: 'DMM u1881-03 (citing C.3241 p. 140, Accident No. 10)',
+    url: 'https://www.dmm.org.uk/uknames/u1881-03.htm',
+    accessNote:
+      'Specialist casualty roll listing 9 named fatalities at Lillydale Colliery on 3 May 1881 (recording Samuel Biddulph’s occupation as "hooker on", vs NMRS "horseman") and citing C.3241 p. 140, Accident No. 10 (legacy ref D/DMA 263; original p. 140 uninspected).',
+  },
+  neimme_1883_vol32_wynne: {
+    id: 'neimme_1883_vol32_wynne',
+    label:
+      'NEIMME Transactions Vol. XXXII (1883), Appendix pp. 6 & 16 — Abstract of Inspector Thomas Wynne’s 1881 Report (Lillydale)',
+    repository: 'North of England Institute of Mining and Mechanical Engineers (The Common Room)',
+    sourceTier: 'official',
+    archiveRef: 'NEIMME Transactions vol. XXXII (1883), appendix pp. 6 & 16',
+    accessNote:
+      'Published 1883 abstract of HM Inspector Thomas Wynne’s 1881 North Staffordshire report printing 8 deaths for the 3 May 1881 Lillydale Colliery inrush/explosion and noting that manager Enoch Perrins was acquitted at trial (reconciliation with NMRS/DMM 9-fatality lists awaits direct inspection of original C.3241 p. 140 at Durham RO D/DMA 21/1/10).',
   },
   dmm_1883_lillydale_u44602: {
     id: 'dmm_1883_lillydale_u44602',
@@ -6309,12 +6330,12 @@ export const SOURCES = {
   mines_inspector_1881_c3241: {
     id: 'mines_inspector_1881_c3241',
     label:
-      'HM Inspectors of Mines Report for 1881 (C.3241) — Lillydale Colliery Disaster (3 May 1881)',
+      'HM Inspectors of Mines Report for 1881 (C.3241, p. 140, Accident No. 10) — Lillydale Colliery Disaster (3 May 1881)',
     repository: 'HMSO / Durham Record Office',
     sourceTier: 'official',
-    archiveRef: 'C.3241 (Durham RO D/DMA 21/1/10)',
+    archiveRef: 'C.3241 p. 140, Accident No. 10 (Durham RO D/DMA 21/1/10; legacy ref D/DMA 263)',
     accessNote:
-      'Official Mines Inspector annual report for 1881; archival copy held at Durham Record Office (D/DMA 21/1/10).',
+      'Durham Record Office catalogue record (D/DMA 21/1/10, legacy ref D/DMA 263) is verified, while original C.3241 p. 140 remains uninspected. Specialist casualty lists (NMRS & DMM u1881-03, citing C.3241 p. 140 Acc. 10) list 9 named fatalities whereas the 1883 published abstract of Inspector Thomas Wynne’s 1881 report (NEIMME Transactions vol. XXXII, appendix pp. 6 & 16) prints 8 deaths and notes manager Enoch Perrins was acquitted at trial.',
   },
   mines_inspector_1883_c4078: {
     id: 'mines_inspector_1883_c4078',
@@ -6581,6 +6602,49 @@ export const SOURCES = {
     sourceTier: 'primary',
     archiveRef: 'Geograph 4533105',
     url: 'https://commons.wikimedia.org/wiki/File:Farmland_near_Simfields_-_geograph.org.uk_-_4533105.jpg',
+  },
+  crt_caldon_canal_history: {
+    id: 'crt_caldon_canal_history',
+    label: 'Canal & River Trust — Official Caldon Canal History (Opened 1779)',
+    repository: 'Canal & River Trust',
+    sourceTier: 'official',
+    archiveRef: 'Canal & River Trust Caldon Canal Guide',
+    url: 'https://canalrivertrust.org.uk/canals-and-rivers/caldon-canal',
+    accessNote:
+      'Navigation authority history confirming the Caldon Canal branch of the Trent & Mersey Canal opened in 1779 to carry limestone from Cauldon Low to the Potteries.',
+  },
+  common_room_colliery_guardian: {
+    id: 'common_room_colliery_guardian',
+    label:
+      'The Common Room (NEIMME) — Colliery Guardian & HM Inspectors of Mines Reports Holdings (1850–1923)',
+    repository: 'The Common Room of the Great North (NEIMME Library, Newcastle)',
+    sourceTier: 'primary',
+    archiveRef: 'NEIMME Library Holdings (1850–1923)',
+    url: 'https://thecommonroom.org.uk/the-colliery-guardian/',
+    accessNote:
+      'Verified library access lead for The Colliery Guardian and HM Inspectors of Mines annual reports (1850–1923), enabling direct offline inspection of original C.3241 (1881) and C.4078 (1883) schedules.',
+  },
+  staffs_uni_mining_archive: {
+    id: 'staffs_uni_mining_archive',
+    label:
+      'Staffordshire University Special Collections — North Staffordshire Mining Archive (1866–1982)',
+    repository: 'Staffordshire University Special Collections',
+    sourceTier: 'primary',
+    archiveRef: 'Staffordshire University Mining Archive (1866–1982)',
+    accessNote:
+      'Offline regional mining archive (1866–1982) holding North Staffordshire coalfield reports, colliery records, and technical volumes complementary to Durham RO D/DMA 21/1/10 and Keele Sneyd papers.',
+  },
+  thepotteries_renaming_tables: {
+    id: 'thepotteries_renaming_tables',
+    label:
+      'ThePotteries.org Street-Renaming Tables (renaming.htm, re_new_l.htm, re_dist_01.htm) & March 1955 City Booklet Lead',
+    repository: 'ThePotteries.org / City of Stoke-on-Trent',
+    sourceTier: 'secondary',
+    archiveRef:
+      'renaming.htm, re_new_l.htm, re_dist_01.htm (citing March 1955 City of Stoke-on-Trent booklet)',
+    url: 'https://www.thepotteries.org/streets/renaming.htm',
+    accessNote:
+      'Documents the explicit "R" (houses renumbered) marker on both Abbey Terrace and Trent Terrace in re_new_l.htm / re_dist_01.htm and identifies the March 1955 City of Stoke-on-Trent booklet ("Complete list of streets renamed and list of new streets laid out since January 1950") as a primary documentary target alongside electoral registers SD 1085 / SD 1222.',
   },
 } as const satisfies Record<string, SourceRecord>;
 

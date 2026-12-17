@@ -22,6 +22,7 @@ import {
   type WheelEvent as ReactWheelEvent,
   useCallback,
   useEffect,
+  useMemo,
   useRef,
   useState,
 } from 'react';
@@ -251,35 +252,51 @@ export const LightboxModal = memo(function LightboxModal({
     [cancelPendingPanFrame]
   );
 
+  const uniqueItems = useMemo(() => {
+    if (!items || items.length === 0) return undefined;
+    const seen = new Set<string>();
+    const deduped: GalleryItem[] = [];
+    for (const entry of items) {
+      if (seen.has(entry.file)) continue;
+      seen.add(entry.file);
+      deduped.push(entry);
+    }
+    return deduped;
+  }, [items]);
+
   const currentIndex =
-    item && items && items.length > 0 ? items.findIndex((entry) => entry.file === item.file) : -1;
-  const hasGalleryNav = Boolean(items && items.length > 1 && currentIndex !== -1 && onNavigate);
+    item && uniqueItems && uniqueItems.length > 0
+      ? uniqueItems.findIndex((entry) => entry.file === item.file)
+      : -1;
+  const hasGalleryNav = Boolean(
+    uniqueItems && uniqueItems.length > 1 && currentIndex !== -1 && onNavigate
+  );
 
   const goPrev = useCallback(() => {
-    if (!items || items.length < 2 || currentIndex === -1 || !onNavigate) return;
-    const prevIdx = (currentIndex - 1 + items.length) % items.length;
+    if (!uniqueItems || uniqueItems.length < 2 || currentIndex === -1 || !onNavigate) return;
+    const prevIdx = (currentIndex - 1 + uniqueItems.length) % uniqueItems.length;
     resetViewport();
-    onNavigate(items[prevIdx]);
-  }, [items, currentIndex, onNavigate, resetViewport]);
+    onNavigate(uniqueItems[prevIdx]);
+  }, [uniqueItems, currentIndex, onNavigate, resetViewport]);
 
   const goNext = useCallback(() => {
-    if (!items || items.length < 2 || currentIndex === -1 || !onNavigate) return;
-    const nextIdx = (currentIndex + 1) % items.length;
+    if (!uniqueItems || uniqueItems.length < 2 || currentIndex === -1 || !onNavigate) return;
+    const nextIdx = (currentIndex + 1) % uniqueItems.length;
     resetViewport();
-    onNavigate(items[nextIdx]);
-  }, [items, currentIndex, onNavigate, resetViewport]);
+    onNavigate(uniqueItems[nextIdx]);
+  }, [uniqueItems, currentIndex, onNavigate, resetViewport]);
 
   const goFirst = useCallback(() => {
-    if (!items || items.length < 2 || !onNavigate) return;
+    if (!uniqueItems || uniqueItems.length < 2 || !onNavigate) return;
     resetViewport();
-    onNavigate(items[0]);
-  }, [items, onNavigate, resetViewport]);
+    onNavigate(uniqueItems[0]);
+  }, [uniqueItems, onNavigate, resetViewport]);
 
   const goLast = useCallback(() => {
-    if (!items || items.length < 2 || !onNavigate) return;
+    if (!uniqueItems || uniqueItems.length < 2 || !onNavigate) return;
     resetViewport();
-    onNavigate(items[items.length - 1]);
-  }, [items, onNavigate, resetViewport]);
+    onNavigate(uniqueItems[uniqueItems.length - 1]);
+  }, [uniqueItems, onNavigate, resetViewport]);
 
   const handleCopyLink = useCallback(async () => {
     if (!item || typeof window === 'undefined') return;
@@ -565,14 +582,14 @@ export const LightboxModal = memo(function LightboxModal({
 
   // Gate neighbor preloading behind active image load, idle callback, viewport tier, and NetworkInformation
   useEffect(() => {
-    if (!item || !items || items.length < 2) return;
+    if (!item || !uniqueItems || uniqueItems.length < 2) return;
     if (currentIndex === -1) return;
     if (loadedFile !== item.file) return;
     if (shouldSkipNeighborPreload()) return;
 
     const neighbors: GalleryItem[] = [];
-    if (currentIndex > 0) neighbors.push(items[currentIndex - 1]);
-    if (currentIndex < items.length - 1) neighbors.push(items[currentIndex + 1]);
+    if (currentIndex > 0) neighbors.push(uniqueItems[currentIndex - 1]);
+    if (currentIndex < uniqueItems.length - 1) neighbors.push(uniqueItems[currentIndex + 1]);
     if (neighbors.length === 0) return;
 
     let cancelled = false;
@@ -633,7 +650,7 @@ export const LightboxModal = memo(function LightboxModal({
         preloader.src = '';
       }
     };
-  }, [item, items, currentIndex, loadedFile]);
+  }, [item, uniqueItems, currentIndex, loadedFile]);
 
   // Reset scroll position and image error state when zoom state or active image changes
   useEffect(() => {
@@ -691,11 +708,11 @@ export const LightboxModal = memo(function LightboxModal({
             <span className="hidden sm:inline text-xs font-mono-ref uppercase text-[#DFD8CC] truncate">
               {item.category}
             </span>
-            {hasGalleryNav && items && (
+            {hasGalleryNav && uniqueItems && (
               <span className="text-xs font-mono-ref px-2 py-1 rounded bg-white/10 text-[#F7F4EE] shrink-0 whitespace-nowrap">
                 <span className="sr-only">Image </span>
                 <span>
-                  {currentIndex + 1} of {items.length}
+                  {currentIndex + 1} of {uniqueItems.length}
                 </span>
               </span>
             )}
@@ -1145,8 +1162,8 @@ export const LightboxModal = memo(function LightboxModal({
               ? 'Image link copied to clipboard'
               : copiedCitation
                 ? 'Formatted citation copied to clipboard'
-                : hasGalleryNav && items
-                  ? `Showing image ${currentIndex + 1} of ${items.length}: ${item.caption}`
+                : hasGalleryNav && uniqueItems
+                  ? `Showing image ${currentIndex + 1} of ${uniqueItems.length}: ${item.caption}`
                   : `Showing image: ${item.caption}`}
           </div>
         </div>

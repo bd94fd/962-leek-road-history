@@ -342,6 +342,8 @@ export default function App() {
   storyReaderIdRef.current = storyReaderState?.storyId ?? null;
   const [isPrinting, setIsPrinting] = useState(false);
   const [printTrailId, setPrintTrailId] = useState<WalkingAdventureId | 'all' | null>(null);
+  const printTrailIdRef = useRef<WalkingAdventureId | 'all' | null>(null);
+  printTrailIdRef.current = printTrailId;
   const [isPreparingPrint, setIsPreparingPrint] = useState(false);
   const [printError, setPrintError] = useState<{ message: string; retry: () => void } | null>(null);
   const [routeNotice, setRouteNotice] = useState<{
@@ -699,12 +701,15 @@ export default function App() {
   // Print dossier mode hooks (beforeprint/afterprint + matchMedia('print'))
   useEffect(() => {
     const handleBeforePrint = () => {
-      for (const loader of PRINT_TAB_LOADERS) {
-        loader().catch(() => {});
+      if (!printTrailIdRef.current) {
+        for (const loader of PRINT_TAB_LOADERS) {
+          loader().catch(() => {});
+        }
       }
       setIsPrinting(true);
     };
     const handleAfterPrint = () => {
+      printTrailIdRef.current = null;
       setIsPrinting(false);
       setPrintTrailId(null);
       setIsPreparingPrint(false);
@@ -717,6 +722,7 @@ export default function App() {
       if (event.matches) {
         handleBeforePrint();
       } else {
+        printTrailIdRef.current = null;
         setIsPrinting(false);
         setPrintTrailId(null);
         setIsPreparingPrint(false);
@@ -819,6 +825,7 @@ export default function App() {
         });
         return;
       }
+      printTrailIdRef.current = null;
       setPrintTrailId(null);
       setIsPrinting(true);
       await waitForPrintSectionsReady(9);
@@ -859,6 +866,7 @@ export default function App() {
       try {
         await loadTrailPrintSheet();
         if (!isMountedRef.current) return;
+        printTrailIdRef.current = adventureId;
         setPrintTrailId(adventureId);
         setIsPrinting(true);
         await waitForPrintSectionsReady(1);
@@ -866,6 +874,7 @@ export default function App() {
         try {
           window.print();
         } catch {
+          printTrailIdRef.current = null;
           setIsPrinting(false);
           setPrintTrailId(null);
           setPrintError({
@@ -877,6 +886,7 @@ export default function App() {
         }
       } catch {
         if (isMountedRef.current) {
+          printTrailIdRef.current = null;
           setIsPrinting(false);
           setPrintTrailId(null);
           setPrintError({
@@ -1057,23 +1067,27 @@ export default function App() {
     [commitUrlState, cancelPendingQueryHashUpdate, replaceUrlHash]
   );
 
-  const handleStartGuidedWalk = useCallback(() => {
-    setHasNavigatedTab(true);
-    setAutoStartMapTour(true);
-    commitUrlState(
-      {
-        tab: 'map',
-        img: null,
-        item: null,
-        q: null,
-        map: {
-          ...urlStateRef.current.map,
-          trail: null,
+  const handleStartGuidedWalk = useCallback(
+    (tourId?: string) => {
+      setHasNavigatedTab(true);
+      setAutoStartMapTour(!tourId);
+      commitUrlState(
+        {
+          tab: 'map',
+          img: null,
+          item: null,
+          q: null,
+          map: {
+            ...urlStateRef.current.map,
+            trail: null,
+            ...(tourId ? { tour: tourId, tourStep: 1 } : {}),
+          },
         },
-      },
-      'push'
-    );
-  }, [commitUrlState]);
+        'push'
+      );
+    },
+    [commitUrlState]
+  );
 
   const handleWalkTrailOnMap = useCallback(
     (trailId: WalkingAdventureId) => {
@@ -1115,7 +1129,7 @@ export default function App() {
   );
 
   const handleJumpToMapLandmark = useCallback(
-    (landmarkId: string) => {
+    (landmarkId: string, mapOverrides?: Partial<MapUrlParams>) => {
       setHasNavigatedTab(true);
       storyReaderIdRef.current = null;
       setStoryReaderState(null);
@@ -1135,6 +1149,7 @@ export default function App() {
             trail: null,
             tour: null,
             tourStep: null,
+            ...mapOverrides,
           },
         },
         'push'
@@ -1759,30 +1774,32 @@ export default function App() {
 
   const navigateStoryReaderId = useCallback(
     (storyId: string) => {
+      storyReaderIdRef.current = storyId;
       setStoryReaderState((prev) =>
         prev ? { ...prev, storyId } : { storyId, storyIds: [storyId] }
       );
       commitUrlState(
         {
-          img: lightboxState?.item.file ?? null,
+          img: lightboxFileRef.current,
           story: storyId,
         },
         'replace'
       );
     },
-    [lightboxState, commitUrlState]
+    [commitUrlState]
   );
 
   const closeStoryReader = useCallback(() => {
+    storyReaderIdRef.current = null;
     setStoryReaderState(null);
     commitUrlState(
       {
-        img: lightboxState?.item.file ?? null,
+        img: lightboxFileRef.current,
         story: null,
       },
       'push'
     );
-  }, [lightboxState, commitUrlState]);
+  }, [commitUrlState]);
 
   const renderActiveHouseSubTabContent = () => (
     <TabErrorBoundary

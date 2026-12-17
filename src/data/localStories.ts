@@ -79,9 +79,9 @@ export const LOCAL_STORIES: readonly LocalStory[] = [
   {
     id: 'narrowboats-caldon-canal',
     title: 'Narrowboats & the Lift Bridge on the Caldon Canal',
-    hook: 'Built in 1777 to carry limestone and coal, this quiet waterway still has a real steel bridge that lifts into the air for boats.',
+    hook: 'Opened in 1779 to carry limestone and coal, this quiet waterway still has a real steel bridge that lifts into the air for boats.',
     adventureId: 'trains-canal',
-    era: '1777–Today',
+    era: '1779–Today',
     landmarkId: 'ivy-house-lift-bridge',
     heroImageFile: 'commons_2018_ivy_house_lift_bridge_no11_5748194.jpg',
     galleryImageFiles: [
@@ -96,7 +96,7 @@ export const LOCAL_STORIES: readonly LocalStory[] = [
       'commons_2011_caldon_canal_near_northwood_2483474.jpg',
     ],
     paragraphs: [
-      'Just across from Leek Road runs the Caldon Canal—a branch of the Trent & Mersey Canal first dug in 1777 to bring limestone from the Staffordshire hills straight into the Potteries. Long before lorries existed, painted wooden narrowboats pulled by horses glided slowly along this towpath laden with stone, flint, and coal.',
+      'Just across from Leek Road runs the Caldon Canal—a branch of the Trent & Mersey Canal that opened in 1779 (per Canal & River Trust history) to bring limestone from the Staffordshire hills straight into the Potteries. Long before lorries existed, painted wooden narrowboats pulled by horses glided slowly along this towpath laden with stone, flint, and coal.',
       'Down beside Goodwin’s foundry stands Ivy House Lift Bridge. Instead of arching high over the water like the brick bridge at Cromer Road, its steel deck is counterbalanced so it can rise up to let tall boats slip underneath, then lower back down for people crossing on foot.',
       'In 1963–64 the canal came dangerously close to being closed and filled in—the official closure papers still sit in The National Archives. Local volunteers and boaters fought to save it, and today it is one of the prettiest walking routes in Stoke-on-Trent.',
     ],
@@ -104,7 +104,13 @@ export const LOCAL_STORIES: readonly LocalStory[] = [
       'Stroll down to Ivy House Lift Bridge to inspect its heavy steel lifting frame, then walk north along the towpath under the old brick arch of Cromer Road Bridge and the disused Biddulph Valley railway bridge.',
     didYouKnow:
       'A single canal horse could pull a loaded narrowboat weighing around 30 tons—more than ten times what the same horse could pull in a wheeled cart on a muddy road!',
-    sourceIds: ['sro_d3191_1_2', 'tna_cou1_231', 'vch_staffs_vol8', 'thepotteries_goodwin'],
+    sourceIds: [
+      'crt_caldon_canal_history',
+      'sro_d3191_1_2',
+      'tna_cou1_231',
+      'vch_staffs_vol8',
+      'thepotteries_goodwin',
+    ],
   },
   {
     id: 'secret-wwi-gas-depot',
@@ -163,22 +169,26 @@ export const LOCAL_STORIES: readonly LocalStory[] = [
     ],
     paragraphs: [
       'More than 300 million years ago, Bucknall was a steamy prehistoric swamp whose fallen giant ferns became the Pennine Middle Coal Measures. By 1831, coal-masters notices already list William and John Forrister working Bucknall coal, followed in the 1856 and 1884 official Mineral Statistics by collieries at Brownfield, Townsend, Ubberley Hall, Standing’s Bucknall, Hanley & Bucknall, and Lillydale.',
-      'Mining here carried grave danger. On 3 May 1881, an inrush and explosion at Lillydale Colliery killed nine men—with the inquest held nearby at the Red Lion Inn on Ruxley Road. NMRS records detail the local roles of brothers Joseph Biddulph (butty of Abbey Terrace, Leek Road) and William Biddulph (butty), whose 17-year-old son Samuel Biddulph (a horseman) was among those killed—followed by a second fatal shaft accident on 31 December 1883 claiming 15-year-old W. Moore (also spelled "Moor" in North Staffs casualty lists).',
+      'Mining here carried grave danger. On 3 May 1881, an inrush and explosion struck Lillydale Colliery—with the inquest held nearby at the Red Lion Inn on Ruxley Road. Specialist casualty lists (NMRS and Durham Mining Museum u1881-03, citing C.3241 p. 140, Accident No. 10) record nine named fatalities, whereas an 1883 published abstract of Inspector Thomas Wynne’s 1881 report (NEIMME Transactions vol. XXXII, appendix pp. 6 & 16) prints eight deaths and notes manager Enoch Perrins was acquitted at trial—pending direct inspection of the original C.3241 p. 140 schedule (Durham RO D/DMA 21/1/10, legacy ref D/DMA 263). NMRS records detail the local roles of brothers Joseph Biddulph (butty of Abbey Terrace, Leek Road) and William Biddulph (butty), whose 17-year-old son Samuel Biddulph (recorded as "horseman" in NMRS and "hooker on" in DMM u1881-03) was among those killed—followed by a second fatal shaft accident on 31 December 1883 claiming 15-year-old W. Moore (also spelled "Moor" in North Staffs casualty lists).',
       'The colliery buildings are long gone, and Bert Bentley photographed the quiet open ground along Abbey Lane in 1964. Yet official 2026 Mining Remediation Authority maps and BGS/MRA abandoned-mine plan records (1890–1922) still trace the buried shafts and shallow workings sleeping quietly beneath the valley.',
     ],
     spotToday:
       'Look east up the slope from Abbey Lane and Bucknall Park—then switch to the Time Travel Map and toggle the underground "Coal Seams & Faults" layer to see where the coal beds run beneath your feet.',
     didYouKnow:
-      'The 3 May 1881 Lillydale Colliery disaster claimed nine lives (corroborated by Mines Inspector report C.3241, NMRS, and Durham Mining Museum—updating the interim parliamentary figure of "at least 7" given ten days later in Hansard, which noted Lilly Dale worked without a certificated manager as ~12 men were normally employed and that the owner had been fined £30 for negligence).',
+      'Specialist casualty lists (NMRS and Durham Mining Museum u1881-03, citing C.3241 p. 140, Accident No. 10) record nine named fatalities in the 3 May 1881 Lillydale Colliery disaster, while an 1883 published abstract of Inspector Thomas Wynne’s 1881 report (NEIMME Transactions vol. XXXII, appendix pp. 6 & 16) prints eight deaths and notes manager Enoch Perrins was acquitted at trial—updating the interim parliamentary figure of "at least 7" given ten days later in Hansard, pending direct inspection of original C.3241 p. 140 (Durham RO D/DMA 21/1/10).',
     sourceIds: [
       'pasttrack_16477_1831_coal_masters',
       'mineral_statistics_1856_bucknall',
       'mining_mineral_statistics_1884_c4430',
       'hansard_1881_lilly_dale',
       'mines_inspector_1881_c3241',
+      'neimme_1883_vol32_wynne',
+      'dmm_1881_lillydale_u1881_03',
       'mines_inspector_1883_c4078',
       'tna_powe7_c11824',
       'nmrs_1881_lillydale',
+      'common_room_colliery_guardian',
+      'staffs_uni_mining_archive',
       'bucknall_st_mary_mis',
       'dmm_1883_lillydale_u44602',
       'keele_sneyd_s2138_lillydale',
@@ -221,7 +231,7 @@ export const LOCAL_STORIES: readonly LocalStory[] = [
   {
     id: 'waterwheel-flint-mill',
     title: 'The Waterwheel & Flint Mill by the River Trent',
-    hook: 'For 400 years, rushing river water spun heavy grinding stones here—crushing rock into fine white powder for Potteries teacups.',
+    hook: 'Documented Bucknall water-mills span from a 1556 Tudor mill dispute through 1795–1814 Paddock Mill and Victorian flint grinding to George Edwards’ Flint Mill in 1964.',
     adventureId: 'coal-mills-secrets',
     era: '1556–1964',
     landmarkId: 'bucknall-flint-mill',
@@ -455,7 +465,7 @@ export const LOCAL_STORIES: readonly LocalStory[] = [
     title: 'The Secret Boat-Turning Pool & Cast-Iron Milemarker',
     hook: 'How do you turn a 70-foot narrowboat around on a narrow canal? Walk five minutes to the towpath to find out!',
     adventureId: 'trains-canal',
-    era: '1777–Today',
+    era: '1779–Today',
     landmarkId: 'caldon-canal-birches-head-winding-hole',
     heroImageFile: 'commons_2019_winding_hole_birches_head_6370349.jpg',
     galleryImageFiles: [
@@ -516,9 +526,9 @@ export const LOCAL_STORIES: readonly LocalStory[] = [
   {
     id: 'statutory-heritage-caldon-and-abbey',
     title: 'Protected Heritage: Caldon Conservation Area & Listed Landmarks',
-    hook: 'From the Caldon Canal Conservation Area to five Grade II listed buildings and Hulton Abbey’s Scheduled Monument, official protections trace the valley’s story.',
+    hook: 'From two Conservation Areas and 18 Grade II listed buildings to two Scheduled Monuments including Hulton Abbey (monks arrived 1219), 22 statutory designations trace the valley’s story.',
     adventureId: 'trains-canal',
-    era: '1223–2022',
+    era: '1219–2022',
     landmarkId: 'caldon-canal-cromer-road-bridge',
     heroImageFile: 'commons_2011_cromer_road_bridge_northwood_2483507.jpg',
     galleryImageFiles: [
@@ -530,19 +540,20 @@ export const LOCAL_STORIES: readonly LocalStory[] = [
       'commons_1993_ivy_house_lift_bridge_604014.jpg',
     ],
     paragraphs: [
-      'Within a short walk of Trent Terrace, seven official statutory heritage designations protect the physical evidence of Bucknall and Northwood’s past. Closest of all is the Caldon Canal Conservation Area (Ref 21, Entity 44014432), designated by Stoke-on-Trent City Council to safeguard the historic bridges, locks, and brick towpath boundaries less than 500 metres west of Leek Road.',
-      'Across the surrounding 1.2 km radius, Historic England’s National Heritage List protects five Grade II listed buildings—including the Pair of Bottle Ovens at Johnson’s Pottery (NHLE 1291067), the Pot Bank in Occupation of Allied Insulators Limited (NHLE 1290918), Hanley St Luke’s C of E Primary School Infant Building (NHLE 1119707), Church of All Saints (NHLE 1245925), and Church of the Holy Trinity (NHLE 1297963).',
-      'Further north along the Trent Valley stands Hulton Abbey (NHLE 1021284), a nationally protected Scheduled Monument preserving the Cistercian monastery founded in 1223. On the Historic Map tab, toggle the Statutory Heritage layer to plot every single designation at its verified Historic England and planning.data.gov.uk coordinates.',
+      'Across the wider Bucknall, Northwood, and Trent Valley corridor around Trent Terrace, 22 official statutory heritage designations protect the physical evidence of the area’s past (2 Conservation Areas, 18 Grade II listed buildings, and 2 Scheduled Monuments). Closest of all is the Caldon Canal Conservation Area (Ref 21, Entity 44014432), designated by Stoke-on-Trent City Council to safeguard the historic bridges, locks, and brick towpath boundaries less than 500 metres west of Leek Road.',
+      'Within the surrounding corridor, Historic England’s National Heritage List protects 18 Grade II listed buildings—including the Pair of Bottle Ovens at Johnson’s Pottery (NHLE 1291067), the Pot Bank in Occupation of Allied Insulators Limited (NHLE 1290918), Hanley St Luke’s C of E Primary School Infant Building (NHLE 1119707), Church of All Saints (NHLE 1245925), Church of the Holy Trinity (NHLE 1297963), Eaves Farmhouse (NHLE 1281183), Brookhouse Lane Farmhouse (NHLE 1037998), and Abbey Farmhouse (NHLE 1195823).',
+      'Further north along the Trent Valley stands Hulton Abbey (NHLE 1021284), one of two nationally protected Scheduled Monuments (alongside Simfields Moated Site, NHLE 1009965), preserving the Cistercian monastery where monks arrived in 1219 under Henry de Audley (with the traditional 1223 charter now treated by historians as a likely later forgery). On the Historic Map tab, toggle the Statutory Heritage layer to plot all 22 designations at their verified Historic England and planning.data.gov.uk coordinates.',
     ],
     spotToday:
-      'Stand on Cromer Road Bridge over the Caldon Canal to see the red-brick towpath wall inside Conservation Area Ref 21, then switch on the Statutory Heritage layer on the Historic Map to inspect all seven protected sites.',
+      'Stand on Cromer Road Bridge over the Caldon Canal to see the red-brick towpath wall inside Conservation Area Ref 21, then switch on the Statutory Heritage layer on the Historic Map to inspect all 22 protected sites.',
     didYouKnow:
-      'Caldon Canal Conservation Area Ref 21 is officially recorded on GOV.UK’s planning.data.gov.uk register (Entity 44014432) alongside five Grade II listed buildings and Hulton Abbey Scheduled Monument.',
+      'The Statutory Heritage layer plots 22 verified designations across the corridor—2 Conservation Areas (including Caldon Canal Ref 21, Entity 44014432), 18 Grade II listed buildings, and 2 Scheduled Monuments (Hulton Abbey and Simfields Moated Site).',
     sourceIds: [
       'planning_caldon_conservation_21',
       'he_listed_1119707',
       'he_listed_1291067',
       'historic_england_hulton_abbey',
+      'tomkinson_1994_hulton_abbey_charter',
     ],
   },
 ];
@@ -578,7 +589,7 @@ export const WALKING_ADVENTURES: readonly WalkingAdventure[] = [
     accentColor: '#9B3D26',
     heroImageFile: 'commons_2011_goodwin_transferring_molten_metal.jpg',
     description:
-      'Discover coal seams deep beneath your shoes, glowing steel at Ivy House Foundry, a 400-year-old river flint mill, and Bucknall’s surprising wartime secrets.',
+      'Discover coal seams deep beneath your shoes, glowing steel at Ivy House Foundry, Bucknall’s river water-mills and flint mill, and wartime secrets along Leek Road.',
   },
   {
     id: 'abbey-village',
