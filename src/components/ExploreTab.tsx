@@ -16,7 +16,7 @@ import {
   X,
 } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { findComparisonIdForLandmark } from '../data/comparisonPairsIndex';
+import { findComparisonIdsForLandmark, getComparisonPairLabel } from '../data/comparisonPairsIndex';
 import exploreMediaJson from '../data/exploreMedia.json';
 import { FEATURED_VIDEOS, VIDEOS_COUNT } from '../data/landingData';
 import {
@@ -47,7 +47,7 @@ type ProximityFilter = 'all' | WalkingProximityBand;
 
 interface ExploreTabProps {
   onSelectTab: (tab: TabId) => void;
-  onStartGuidedWalk: () => void;
+  onStartGuidedWalk: (tourId?: string) => void;
   onJumpToMapLandmark: (landmarkId: string) => void;
   onJumpToCompare?: (pairId: string) => void;
   onWalkTrailOnMap?: (trailId: WalkingAdventureId) => void;
@@ -100,6 +100,7 @@ type FullStoryMatcher = (normalizedQuery: string) => ReadonlySet<string>;
 
 export default function ExploreTab({
   onSelectTab,
+  onStartGuidedWalk,
   onJumpToCompare,
   onWalkTrailOnMap,
   onPrintTrail,
@@ -249,10 +250,10 @@ export default function ExploreTab({
   const {
     spottedIds,
     isSpotted,
-    spottedCount,
-    totalCount,
-    allCompleted,
+    allWalkthroughSpottedCount,
+    totalWalkthroughStampCount,
     trailProgress,
+    walkthroughProgress,
     getTrailCount,
     resetPassport,
     restorePassport,
@@ -344,8 +345,12 @@ export default function ExploreTab({
 
   const visibleFilms = showAllFilms && allFilms ? allFilms : FEATURED_VIDEOS;
 
-  const completedTrails = trailProgress.filter((t) => t.completed);
-  const progressRatio = totalCount > 0 ? spottedCount / totalCount : 0;
+  const guidedTourProgress = walkthroughProgress.filter((wt) => wt.kind === 'guided-tour');
+  const completedWalkthroughs = walkthroughProgress.filter((wt) => wt.completed);
+  const allWalkthroughsCompleted =
+    allWalkthroughSpottedCount === totalWalkthroughStampCount && totalWalkthroughStampCount > 0;
+  const progressRatio =
+    totalWalkthroughStampCount > 0 ? allWalkthroughSpottedCount / totalWalkthroughStampCount : 0;
   const strokeDashoffset = RING_CIRCUMFERENCE * (1 - progressRatio);
 
   return (
@@ -431,7 +436,7 @@ export default function ExploreTab({
             <div
               className="relative shrink-0 w-[76px] h-[76px] flex items-center justify-center"
               role="img"
-              aria-label={`${spottedCount} of ${totalCount} stories spotted`}
+              aria-label={`${allWalkthroughSpottedCount} of ${totalWalkthroughStampCount} walkthrough stamps spotted`}
             >
               <svg
                 viewBox="0 0 76 76"
@@ -453,7 +458,7 @@ export default function ExploreTab({
                   cy="38"
                   r={RING_RADIUS}
                   fill="none"
-                  stroke={allCompleted ? '#3E5C45' : '#9B3D26'}
+                  stroke={allWalkthroughsCompleted ? '#3E5C45' : '#9B3D26'}
                   strokeWidth="6"
                   strokeLinecap="round"
                   strokeDasharray={RING_CIRCUMFERENCE}
@@ -463,7 +468,7 @@ export default function ExploreTab({
               </svg>
               <div className="absolute inset-0 flex flex-col items-center justify-center text-center leading-none">
                 <span className="text-base font-bold text-[#1F1C18] tabular-nums">
-                  {spottedCount}/{totalCount}
+                  {allWalkthroughSpottedCount}/{totalWalkthroughStampCount}
                 </span>
                 <span className="text-[10px] font-semibold uppercase tracking-wide text-[#57524C] mt-0.5">
                   Spotted
@@ -485,9 +490,12 @@ export default function ExploreTab({
             </div>
           </div>
 
-          {/* 3 Embossed Circular Trail Badges */}
+          {/* Embossed Circular Walking Trail & Guided Tour Badges */}
           <div className="flex flex-wrap items-center gap-3 md:justify-end">
-            <ul className="flex items-center gap-2.5" aria-label="Walking Adventure trail badges">
+            <ul
+              className="flex flex-wrap items-center gap-2.5"
+              aria-label="Walking Adventure and Guided Tour badges"
+            >
               {trailProgress.map((trail) => {
                 const isSelected = selectedAdventure === trail.adventureId;
                 return (
@@ -543,9 +551,51 @@ export default function ExploreTab({
                   </li>
                 );
               })}
+              {guidedTourProgress.map((tour) => {
+                const badgeLabel =
+                  tour.walkthroughId === 'chronological-era' ? 'Era Tour' : 'Mining Tour';
+                return (
+                  <li
+                    key={tour.walkthroughId}
+                    title={`${tour.title}: ${tour.spotted} of ${tour.total} stops stamped`}
+                    className="flex flex-col items-center gap-1"
+                  >
+                    <button
+                      type="button"
+                      onClick={() => onStartGuidedWalk(tour.walkthroughId)}
+                      aria-label={
+                        tour.completed
+                          ? `Open ${tour.title} on Historic Map (${tour.spotted} of ${tour.total} stamped, completed)`
+                          : `Open ${tour.title} on Historic Map (${tour.spotted} of ${tour.total} stamped)`
+                      }
+                      className={`w-12 h-12 rounded-full flex flex-col items-center justify-center border-2 transition-[background-color,border-color,color,box-shadow] cursor-pointer shadow-inner ${
+                        tour.completed
+                          ? 'text-white border-white/60 shadow-sm stamp-pop'
+                          : 'bg-[#F8F5EE] text-[#1F4E5F] border-dotted border-[#1F4E5F]/55 hover:border-[#1F4E5F]'
+                      }`}
+                      style={tour.completed ? { backgroundColor: tour.accentColor } : undefined}
+                    >
+                      {tour.completed ? (
+                        <Check className="w-5 h-5" aria-hidden="true" />
+                      ) : (
+                        <>
+                          <span className="sr-only">{tour.title} badge: </span>
+                          <span className="text-[11px] font-bold tabular-nums">
+                            {tour.spotted}/{tour.total}
+                          </span>
+                          <span className="sr-only"> stamped</span>
+                        </>
+                      )}
+                    </button>
+                    <span className="text-[10px] font-semibold text-[#1F4E5F] max-w-[74px] text-center leading-tight line-clamp-1">
+                      {badgeLabel}
+                    </span>
+                  </li>
+                );
+              })}
             </ul>
 
-            {spottedCount > 0 &&
+            {allWalkthroughSpottedCount > 0 &&
               (confirmingReset ? (
                 <span className="inline-flex flex-wrap items-center gap-1.5 rounded-full bg-[#9E3B2E]/10 border border-[#9E3B2E] px-3 py-1 text-xs">
                   <span className="font-semibold text-[#9E3B2E]">Reset all stamps?</span>
@@ -578,7 +628,7 @@ export default function ExploreTab({
         </div>
 
         {/* Temporary Undo Banner after Stamp Book Reset */}
-        {undoSnapshot && spottedCount === 0 && (
+        {undoSnapshot && allWalkthroughSpottedCount === 0 && (
           <div
             role="status"
             aria-live="polite"
@@ -607,19 +657,20 @@ export default function ExploreTab({
           </div>
         )}
 
-        {/* Celebratory Banner when a Trail or All 13 Clues are Completed */}
-        {(allCompleted || completedTrails.length > 0) && (
+        {/* Celebratory Banner when a Trail/Tour or All Walkthrough Stamps are Completed */}
+        {(allWalkthroughsCompleted || completedWalkthroughs.length > 0) && (
           <div
             role="status"
             aria-live="polite"
             className="flex items-center gap-2.5 px-4 py-3 rounded-2xl bg-[#EEF4F0] border border-[#3E5C45]/35 text-xs sm:text-sm text-[#1F3A26] font-medium"
           >
-            {allCompleted ? (
+            {allWalkthroughsCompleted ? (
               <>
                 <Award className="w-5 h-5 shrink-0 text-[#3E5C45]" aria-hidden="true" />
                 <span>
-                  <strong>All {totalCount} Bucknall clues spotted!</strong> Your family completed
-                  every Walking Adventure in the Staffordshire Archival Stamp Book.
+                  <strong>All {totalWalkthroughStampCount} Bucknall clues spotted!</strong> Your
+                  family completed every Walking Adventure and Guided Tour in the Staffordshire
+                  Archival Stamp Book.
                 </span>
               </>
             ) : (
@@ -627,8 +678,8 @@ export default function ExploreTab({
                 <Sparkles className="w-4 h-4 shrink-0 text-[#3E5C45]" aria-hidden="true" />
                 <span>
                   <strong>Trail badge earned!</strong> Completed{' '}
-                  {completedTrails.map((t) => t.title).join(' & ')} — keep exploring to stamp all{' '}
-                  {totalCount} stops.
+                  {completedWalkthroughs.map((t) => t.title).join(' & ')} — keep exploring to stamp
+                  all {totalWalkthroughStampCount} stops.
                 </span>
               </>
             )}
@@ -891,7 +942,8 @@ export default function ExploreTab({
             {filteredStories.map((story, idx) => {
               const photo = EXPLORE_MEDIA[story.heroImageFile];
               const spotted = isSpotted(story.id);
-              const comparisonPairId = findComparisonIdForLandmark(story.landmarkId);
+              const comparisonPairIds = findComparisonIdsForLandmark(story.landmarkId);
+              const hasMultipleComparisonPairs = comparisonPairIds.length > 1;
               const isLeadCard =
                 idx === 0 && filteredStories.length >= 4 && filteredStories.length % 3 === 1;
               return (
@@ -992,18 +1044,27 @@ export default function ExploreTab({
                         <span>Read story</span>
                         <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
                       </span>
-                      {comparisonPairId && onJumpToCompare && (
-                        <button
-                          type="button"
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            onJumpToCompare(comparisonPairId);
-                          }}
-                          className="relative z-10 inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[40px] rounded-xl bg-[#F8F5EE] text-[#1F4E5F] border border-control-border hover:bg-[#EDE6D6] hover:border-[#1F4E5F] text-xs font-semibold cursor-pointer transition-colors"
-                        >
-                          <Columns2 className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                          <span>Compare Then &amp; Now</span>
-                        </button>
+                      {comparisonPairIds.length > 0 && onJumpToCompare && (
+                        <div className="relative z-10 flex flex-wrap items-center gap-1.5">
+                          {comparisonPairIds.map((pairId) => (
+                            <button
+                              key={pairId}
+                              type="button"
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                onJumpToCompare(pairId);
+                              }}
+                              className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[40px] rounded-xl bg-[#F8F5EE] text-[#1F4E5F] border border-control-border hover:bg-[#EDE6D6] hover:border-[#1F4E5F] text-xs font-semibold cursor-pointer transition-colors"
+                            >
+                              <Columns2 className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                              <span>
+                                {hasMultipleComparisonPairs
+                                  ? `Compare: ${getComparisonPairLabel(pairId)}`
+                                  : 'Compare Then & Now'}
+                              </span>
+                            </button>
+                          ))}
+                        </div>
                       )}
                     </div>
                   </div>

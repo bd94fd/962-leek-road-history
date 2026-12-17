@@ -1,18 +1,20 @@
 import { ChevronDown, ChevronUp, Columns2, Footprints, Layers, MapPin } from 'lucide-react';
 import { useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
-import { findComparisonIdForLandmark } from '../data/comparisonPairsIndex';
+import { findComparisonIdsForLandmark, getComparisonPairLabel } from '../data/comparisonPairsIndex';
 import { resolveEvidenceItems, TIMELINE_EVIDENCE } from '../data/evidenceLinks';
 import { GALLERY_BY_FILE } from '../data/galleryData';
 import { LANDMARK_INDEX_BY_ID } from '../data/landmarkIndex';
 import { SOURCES, type SourceId } from '../data/sources';
 import { TIMELINE } from '../data/timelineData';
 import {
+  resolveTimelineMapHandoff,
   type SpatialPinLabelPlacement,
   TIMELINE_SPATIAL_LAYERS,
   type TimelineEraFilter,
 } from '../data/timelineSpatialLayers';
 import { type GalleryItem, TIMELINE_ERAS, type TimelineEvent } from '../data/types';
 import { useRecordFocusHandoff } from '../hooks/useRecordFocusHandoff';
+import type { MapUrlParams } from '../utils/hashState';
 import { getVariantAspectRatio, shouldUseArchivalMatte } from '../utils/mediaFraming';
 import { getTimelineRecordId } from '../utils/recordIds';
 import { matchesTimelineQuery, normalizeQuery } from '../utils/searchPredicates';
@@ -77,7 +79,7 @@ function TimelineSourcesDisclosure({
 
 interface TimelineTabProps {
   onSelectImage?: (item: GalleryItem, items?: GalleryItem[]) => void;
-  onJumpToMap?: (landmarkId: string) => void;
+  onJumpToMap?: (landmarkId: string, mapOverrides?: Partial<MapUrlParams>) => void;
   onJumpToCompare?: (pairId: string) => void;
   focusedItemId?: string | null;
   focusRequestNonce?: number;
@@ -197,11 +199,20 @@ export default function TimelineTab({
     if (selectedEra !== 'All' && focusedEvent.era !== selectedEra) {
       setSelectedEra('All');
     }
-    setKeyword((prev) => {
-      const q = normalizeQuery(prev);
-      return q && !matchesTimelineQuery(focusedEvent, q) ? '' : prev;
-    });
-  }, [focusedItemId, focusedEvent, focusRequestNonce, selectedEra, setSelectedEra]);
+    const q = normalizeQuery(keyword);
+    if (q && !matchesTimelineQuery(focusedEvent, q)) {
+      setKeyword('');
+      onQueryChange?.('');
+    }
+  }, [
+    focusedItemId,
+    focusedEvent,
+    focusRequestNonce,
+    selectedEra,
+    setSelectedEra,
+    keyword,
+    onQueryChange,
+  ]);
 
   useRecordFocusHandoff({
     focusedItemId,
@@ -216,9 +227,9 @@ export default function TimelineTab({
     if (activeEventId) {
       return filteredEvents.find((e) => e.id === activeEventId) ?? null;
     }
-    if (focusedEvent) return focusedEvent;
+    if (focusedEvent && isFocusedVisible) return focusedEvent;
     return null;
-  }, [activeEventId, filteredEvents, focusedEvent]);
+  }, [activeEventId, filteredEvents, focusedEvent, isFocusedVisible]);
 
   const effectiveSpatialEra: TimelineEraFilter =
     selectedEra !== 'All' ? selectedEra : (activeEvent?.era ?? 'All');
@@ -244,6 +255,20 @@ export default function TimelineTab({
     () => resolveEvidenceItems(spatialLayer.eraPlateFiles),
     [spatialLayer.eraPlateFiles]
   );
+  const activeMapHandoff = useMemo(
+    () => resolveTimelineMapHandoff(effectiveSpatialEra, activeMapFile),
+    [effectiveSpatialEra, activeMapFile]
+  );
+  const mapInspectLightboxItems = useMemo(() => {
+    if (!activeMapItem) return eraStripItems;
+    const seen = new Set<string>([activeMapItem.file]);
+    const uniqueRest = eraStripItems.filter((entry) => {
+      if (seen.has(entry.file)) return false;
+      seen.add(entry.file);
+      return true;
+    });
+    return [activeMapItem, ...uniqueRest];
+  }, [activeMapItem, eraStripItems]);
   const highlightedLandmarkId = activeEvent?.landmarkId;
   const activePlatePins =
     activeMapFile === spatialLayer.mapFile
@@ -443,12 +468,14 @@ export default function TimelineTab({
               };
 
               return (
+                /* biome-ignore lint/a11y/useKeyWithClickEvents: keyboard users sync era map via onFocus on tabIndex=-1 article and inner controls */
                 <article
                   key={ev.id}
                   data-record-id={recordId}
                   tabIndex={-1}
                   onMouseEnter={() => setActiveEventId(ev.id)}
                   onFocus={() => setActiveEventId(ev.id)}
+                  onClick={() => setActiveEventId(ev.id)}
                   className={`relative scroll-target-record rounded-xl border transition-colors ${
                     isCompactRow ? 'px-3.5 py-2.5 sm:px-4 sm:py-3' : 'p-4 sm:p-5'
                   } focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2B3A4A] ${
@@ -585,7 +612,15 @@ export default function TimelineTab({
                           {landmark && onJumpToMap && (
                             <button
                               type="button"
-                              onClick={() => onJumpToMap(landmark.id)}
+                              onClick={() =>
+                                onJumpToMap(
+                                  landmark.id,
+                                  resolveTimelineMapHandoff(
+                                    ev.era,
+                                    ev.era === effectiveSpatialEra ? activeMapFile : undefined
+                                  )
+                                )
+                              }
                               className="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[40px] rounded-xl bg-[#1F4E5F] text-white hover:bg-[#163B49] text-xs font-semibold transition-colors cursor-pointer"
                             >
                               <MapPin className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
@@ -593,20 +628,26 @@ export default function TimelineTab({
                             </button>
                           )}
                           {(() => {
-                            const comparisonPairId = landmark
-                              ? findComparisonIdForLandmark(landmark.id)
-                              : undefined;
-                            if (!comparisonPairId || !onJumpToCompare) return null;
-                            return (
+                            const comparisonPairIds = landmark
+                              ? findComparisonIdsForLandmark(landmark.id)
+                              : [];
+                            if (comparisonPairIds.length === 0 || !onJumpToCompare) return null;
+                            const hasMultiplePairs = comparisonPairIds.length > 1;
+                            return comparisonPairIds.map((pairId) => (
                               <button
+                                key={pairId}
                                 type="button"
-                                onClick={() => onJumpToCompare(comparisonPairId)}
+                                onClick={() => onJumpToCompare(pairId)}
                                 className="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[40px] rounded-xl bg-[#F8F5EE] text-[#1F4E5F] border border-control-border hover:bg-[#EDE6D6] text-xs font-semibold transition-colors cursor-pointer"
                               >
                                 <Columns2 className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                                <span>Compare Then &amp; Now</span>
+                                <span>
+                                  {hasMultiplePairs
+                                    ? `Compare: ${getComparisonPairLabel(pairId)}`
+                                    : 'Compare Then & Now'}
+                                </span>
                               </button>
-                            );
+                            ));
                           })()}
                         </div>
 
@@ -667,7 +708,8 @@ export default function TimelineTab({
                       onJumpToMap(
                         highlightedLandmarkId ??
                           spatialLayer.landmarks[0]?.landmarkId ??
-                          '962-leek-road'
+                          '962-leek-road',
+                        activeMapHandoff
                       )
                     }
                     className="shrink-0 inline-flex items-center gap-1 px-2.5 py-1.5 min-h-[36px] lg:min-h-[32px] rounded-lg bg-[#1F4E5F] text-white text-xs font-semibold hover:bg-[#163B49] cursor-pointer"
@@ -740,7 +782,7 @@ export default function TimelineTab({
                                 <button
                                   key={pin.landmarkId}
                                   type="button"
-                                  onClick={() => onJumpToMap?.(pin.landmarkId)}
+                                  onClick={() => onJumpToMap?.(pin.landmarkId, activeMapHandoff)}
                                   style={{ left: `${pin.xPercent}%`, top: `${pin.yPercent}%` }}
                                   className="hidden lg:inline-flex items-center justify-center absolute -translate-x-1/2 -translate-y-1/2 cursor-pointer group focus-visible:outline-none"
                                 >
@@ -791,9 +833,7 @@ export default function TimelineTab({
 
                         <button
                           type="button"
-                          onClick={() =>
-                            onSelectImage?.(activeMapItem, [activeMapItem, ...eraStripItems])
-                          }
+                          onClick={() => onSelectImage?.(activeMapItem, mapInspectLightboxItems)}
                           className="w-full lg:w-auto lg:absolute lg:bottom-2 lg:right-2 px-2.5 py-1.5 min-h-[36px] lg:min-h-[32px] rounded bg-[#1E1C1A]/85 text-white text-[11px] font-mono-ref hover:bg-[#9E3B2E] cursor-pointer"
                         >
                           Inspect map plate
@@ -815,7 +855,7 @@ export default function TimelineTab({
                               <button
                                 key={`legend-${pin.landmarkId}`}
                                 type="button"
-                                onClick={() => onJumpToMap?.(pin.landmarkId)}
+                                onClick={() => onJumpToMap?.(pin.landmarkId, activeMapHandoff)}
                                 aria-label={`${idx + 1}. ${pin.label}`}
                                 className={`inline-flex items-center gap-1.5 px-2.5 py-1 min-h-[36px] rounded-full text-xs font-semibold border cursor-pointer transition-colors ${
                                   isActivePin

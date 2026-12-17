@@ -49,9 +49,9 @@ const STORY_SUMMARY_BASES: readonly LocalStorySummaryBase[] = [
   {
     id: 'narrowboats-caldon-canal',
     title: 'Narrowboats & the Lift Bridge on the Caldon Canal',
-    hook: 'Built in 1777 to carry limestone and coal, this quiet waterway still has a real steel bridge that lifts into the air for boats.',
+    hook: 'Opened in 1779 to carry limestone and coal, this quiet waterway still has a real steel bridge that lifts into the air for boats.',
     adventureId: 'trains-canal',
-    era: '1777–Today',
+    era: '1779–Today',
     landmarkId: 'ivy-house-lift-bridge',
     heroImageFile: 'commons_2018_ivy_house_lift_bridge_no11_5748194.jpg',
     plateCount: 10,
@@ -97,7 +97,7 @@ const STORY_SUMMARY_BASES: readonly LocalStorySummaryBase[] = [
   {
     id: 'waterwheel-flint-mill',
     title: 'The Waterwheel & Flint Mill by the River Trent',
-    hook: 'For 400 years, rushing river water spun heavy grinding stones here—crushing rock into fine white powder for Potteries teacups.',
+    hook: 'Documented Bucknall water-mills span from a 1556 Tudor mill dispute through 1795–1814 Paddock Mill and Victorian flint grinding to George Edwards’ Flint Mill in 1964.',
     adventureId: 'coal-mills-secrets',
     era: '1556–1964',
     landmarkId: 'bucknall-flint-mill',
@@ -183,7 +183,7 @@ const STORY_SUMMARY_BASES: readonly LocalStorySummaryBase[] = [
     title: 'The Secret Boat-Turning Pool & Cast-Iron Milemarker',
     hook: 'How do you turn a 70-foot narrowboat around on a narrow canal? Walk five minutes to the towpath to find out!',
     adventureId: 'trains-canal',
-    era: '1777–Today',
+    era: '1779–Today',
     landmarkId: 'caldon-canal-birches-head-winding-hole',
     heroImageFile: 'commons_2019_winding_hole_birches_head_6370349.jpg',
     plateCount: 7,
@@ -205,9 +205,9 @@ const STORY_SUMMARY_BASES: readonly LocalStorySummaryBase[] = [
   {
     id: 'statutory-heritage-caldon-and-abbey',
     title: 'Protected Heritage: Caldon Conservation Area & Listed Landmarks',
-    hook: 'From the Caldon Canal Conservation Area to five Grade II listed buildings and Hulton Abbey’s Scheduled Monument, official protections trace the valley’s story.',
+    hook: 'From two Conservation Areas and 18 Grade II listed buildings to two Scheduled Monuments including Hulton Abbey (monks arrived 1219), 22 statutory designations trace the valley’s story.',
     adventureId: 'trains-canal',
-    era: '1223–2022',
+    era: '1219–2022',
     landmarkId: 'caldon-canal-cromer-road-bridge',
     heroImageFile: 'commons_2011_cromer_road_bridge_northwood_2483507.jpg',
     plateCount: 7,
@@ -249,7 +249,7 @@ export const WALKING_ADVENTURES_INDEX: readonly WalkingAdventure[] = [
     accentColor: '#9B3D26',
     heroImageFile: 'commons_2011_goodwin_transferring_molten_metal.jpg',
     description:
-      'Discover coal seams deep beneath your shoes, glowing steel at Ivy House Foundry, a 400-year-old river flint mill, and Bucknall’s surprising wartime secrets.',
+      'Discover coal seams deep beneath your shoes, glowing steel at Ivy House Foundry, Bucknall’s river water-mills and flint mill, and wartime secrets along Leek Road.',
   },
   {
     id: 'abbey-village',

@@ -652,13 +652,18 @@ const RAW_MAP_LANDMARKS: readonly RawMapLandmark[] = [
   },
   {
     id: 'bucknall-saw-mills-gas-depot',
-    title: 'Bucknall Saw Mills / 1917 WWI Gas Cylinder Depot',
+    title: 'Bucknall Saw Mills / H.M. Cylinder Depot (1916–1920)',
     category: 'Core Landmark',
     isCoreLandmark: true,
-    era: '1917–1981',
+    era: '1916–1981',
     summary:
-      'Site along Abbey Road / Leek Road just north-east of Trent Terrace leased in July 1917 (Staffs RO D4452/2/3/1/1) and used by the Ministry of Munitions as a WWI National Poison Gas Cylinder Depot with an on-site Ambulance Station led by Matron Ellen Payne M.B.E. (1920 Gazettes). Served by private rail sidings (1956 Handbook of Stations); subsequent deeds D4452/2/3/1/4–19 record conveyances through 1970 and liquidation in 1980–81.',
+      'Site along Abbey Road / Leek Road just north-east of Trent Terrace contracted for WWI poison-gas cylinder processing from 1916 and nationalised in July 1917 (Staffs RO D4452/2/3/1/1) as H.M. Cylinder Depot. An all-female processing workforce handled 650,000+ cylinders (Pringle et al. 2026; 459 escape incidents in HMSO Vol. 11; Dr Frank Shufflebotham 1920 oxygen wards; on-site Ambulance Station led by Matron Ellen Payne M.B.E.). Served by private rail sidings (1956 Handbook of Stations); deeds D4452/2/3/1/4–19 record conveyances through 1970 and liquidation in 1980–81.',
     sourceIds: [
+      'bjmh_pringle_2026_cylinder_depot',
+      'rsm_shufflebotham_1920_gas_wards',
+      'tna_wo142_253',
+      'tna_mun5_383_1600_14',
+      'ia_builder_1920_cylinder_depot',
       'tna_d4452_1_1',
       'tna_d4452_1_3',
       'tna_d4452_1_4',
@@ -1124,11 +1129,13 @@ const RAW_MAP_LANDMARKS: readonly RawMapLandmark[] = [
     title: 'Hulton Abbey (Scheduled Monument 1021284)',
     category: 'Civic & Heritage',
     isCoreLandmark: false,
-    era: '1223–1538 / 2015–2017',
+    era: '1219–1538 / 2015–2017',
     summary:
-      'Cistercian monastery founded in 1223 by Henry de Audley adjacent to Leek Road in Abbey Hulton (Scheduled Monument 1021284; Heritage at Risk 48270; September 2025 drone survey 2K/24866). Endowed with Bucknall lands, mill, and fishery.',
+      'Cistercian monastery where monks arrived in 1219 under Henry de Audley adjacent to Leek Road in Abbey Hulton (the traditional 1223 foundation charter transcript is now treated as a likely later forgery by Tomkinson 1994; separate 1232 Mixon/Bradnop grant BL Cotton Ch XI/38). Scheduled Monument 1021284; Heritage at Risk 48270; September 2025 drone survey 2K/24866.',
     sourceIds: [
       'historic_england_hulton_abbey',
+      'tomkinson_1994_hulton_abbey_charter',
+      'bl_cotton_ch_xi_38_1232',
       'vch_staffs_vol3_hulton_abbey',
       'vch_staffs_vol8_hulton',
       'pasttrack_33113',
@@ -1735,6 +1742,33 @@ const RAW_MAP_LANDMARKS: readonly RawMapLandmark[] = [
       'commons_geograph_6105684',
     ],
   },
+  {
+    id: 'lillydale-colliery',
+    title: 'Lillydale Colliery (SJ 906 471 · 1881 & 1883 Disasters)',
+    category: 'Geology & Mining',
+    isCoreLandmark: false,
+    era: 'c.1856–1922',
+    summary:
+      'Bucknall colliery near SJ 906 471 (~200 m from the Red Lion Inn, 266 Ruxley Road) worked from c.1856 (Forrester, Gerrard & Hawkes; 1884 C.4430 under E. Perrins). On 3 May 1881 an inrush and explosion struck the pit: specialist casualty lists (NMRS & DMM u1881-03, citing C.3241 p. 140 Acc. 10) list 9 named fatalities (including 17-year-old Samuel Biddulph, recorded as "horseman" in NMRS and "hooker on" in DMM), whereas the 1883 published abstract of Inspector Thomas Wynne’s 1881 report (NEIMME Transactions vol. XXXII, appendix pp. 6 & 16) prints 8 deaths and notes manager Enoch Perrins was acquitted at trial—pending direct inspection of original C.3241 p. 140 (Durham RO D/DMA 21/1/10). A second fatal accident claimed 15-year-old W. Moore ("Moor") on 31 Dec 1883 (C.4078 p. 34). Official BGS/MRA abandoned-mine plan catalogue records 2467 (1890), 2801 (1892), 3193 (1894), and 7423 (1922) are linked by metadata only (no public visible scans; MRA terms prohibit unauthorised reproduction).',
+    sourceIds: [
+      'mineral_statistics_1856_bucknall',
+      'mining_mineral_statistics_1884_c4430',
+      'hansard_1881_lilly_dale',
+      'mines_inspector_1881_c3241',
+      'neimme_1883_vol32_wynne',
+      'dmm_1881_lillydale_u1881_03',
+      'nmrs_1881_lillydale',
+      'mines_inspector_1883_c4078',
+      'dmm_1883_lillydale_u44602',
+      'tna_powe7_c11824',
+      'common_room_colliery_guardian',
+      'staffs_uni_mining_archive',
+      'keele_sneyd_s2138_lillydale',
+      'bgs_mra_lillydale_plans',
+      'nsmg_lillydale_abandoned_plans',
+      'bucknall_st_mary_mis',
+    ],
+  },
 ];
 
 export const MAP_LANDMARKS: readonly MapLandmark[] = RAW_MAP_LANDMARKS.map((landmark) => {
@@ -1852,7 +1886,7 @@ const CHRONOLOGICAL_ERA_STOPS: readonly GuidedTourStop[] = [
   {
     id: 'tour-1917-wwi-wwii',
     stepNumber: 4,
-    era: '1917–1942',
+    era: '1916–1942',
     title: 'WWI Poison Gas Depot & WWII Home Front',
     shortTitle: 'WWI & WWII Era',
     landmarkId: 'bucknall-saw-mills-gas-depot',
@@ -1863,7 +1897,7 @@ const CHRONOLOGICAL_ERA_STOPS: readonly GuidedTourStop[] = [
     activeWmsIds: [],
     showTerraceOutline: true,
     narrative:
-      'In July 1917, Bucknall Saw Mills just north-east of the terrace was leased (Staffs RO D4452/2/3/1/1 & /1/3) and operated by the Ministry of Munitions as a WWI National Poison Gas Cylinder Depot (459 escape incidents in HMSO Vol. 11), with an on-site Ambulance Station led by Matron Ellen Payne M.B.E. (1920 Gazettes). Interwar municipal repairs at Trent Terrace were tendered in Dec 1930–Jan 1931, and on 23 August 1942 a German bomb cratered the field behind Heath House Lane.',
+      'Beginning with a 1916 contract at Bucknall Saw Mills just north-east of the terrace and nationalised in July 1917 (Staffs RO D4452/2/3/1/1 & /1/3), H.M. Cylinder Depot employed an all-female processing workforce who handled 650,000+ poison-gas cylinders (Pringle et al. 2026; 459 escape incidents in HMSO Vol. 11; Dr Frank Shufflebotham 1920 oxygen wards; Ambulance Station led by Matron Ellen Payne M.B.E.). Interwar municipal repairs at Trent Terrace were tendered in Dec 1930–Jan 1931, and on 23 August 1942 a German bomb cratered the field behind Heath House Lane.',
     layerNote: 'OS 6-inch (70% opacity) + Trent Terrace Footprint',
     imageFiles: [
       'pasttrack_1942_bomb_damage_heath_house_lane.png',
@@ -1872,11 +1906,16 @@ const CHRONOLOGICAL_ERA_STOPS: readonly GuidedTourStop[] = [
       'ia_1930_builder_trent_terrace_repairs.png',
     ],
     sourceIds: [
+      'bjmh_pringle_2026_cylinder_depot',
+      'rsm_shufflebotham_1920_gas_wards',
+      'tna_wo142_253',
+      'tna_mun5_383_1600_14',
       'tna_d4452_1_1',
       'tna_d4452_1_3',
       'hmso_munitions_vol11',
       'london_gazette_1920_ellen_payne',
       'edinburgh_gazette_1920_ellen_payne',
+      'ia_builder_1920_cylinder_depot',
       'ia_builder_1930_trent_terrace',
       'pasttrack_21244',
     ],
@@ -2053,7 +2092,7 @@ const INDUSTRIAL_MINING_RAILWAY_STOPS: readonly GuidedTourStop[] = [
   {
     id: 'ind-caldon-canal-corridor',
     stepNumber: 5,
-    era: '1777–1964',
+    era: '1779–1964',
     title: 'Caldon Canal Towpath, Bridges & Winding Hole',
     shortTitle: 'Caldon Canal',
     landmarkId: 'caldon-canal-cromer-road-bridge',
@@ -2256,10 +2295,11 @@ export interface StatutoryHeritageRecord {
 }
 
 /**
- * 7 official statutory heritage designations near 962 Leek Road (ST1 6AT):
- * Caldon Canal Conservation Area Ref 21 (within 500 m), 5 Historic England
- * Grade II listed buildings within 1.2 km, and Hulton Abbey Scheduled Monument
- * (NHLE 1021284), verified via planning.data.gov.uk & Historic England.
+ * 22 official statutory heritage designations across the Bucknall, Northwood,
+ * and Trent Valley corridor around 962 Leek Road (ST1 6AT): 2 Conservation Areas
+ * (including Caldon Canal Ref 21), 18 Historic England Grade II listed buildings,
+ * and 2 Scheduled Monuments (Hulton Abbey NHLE 1021284 & Simfields Moated Site
+ * NHLE 1009965), verified via planning.data.gov.uk & Historic England.
  */
 export const STATUTORY_HERITAGE_RECORDS: readonly StatutoryHeritageRecord[] = [
   {

@@ -1,8 +1,14 @@
+import type { MapUrlParams } from '../utils/hashState';
 import type { TimelineEvent } from './types';
 
 export type TimelineEraFilter = 'All' | TimelineEvent['era'];
 
 export type SpatialPinLabelPlacement = 'top' | 'bottom' | 'left' | 'right';
+
+export type TimelineMapHandoff = Pick<
+  MapUrlParams,
+  'base' | 'historic' | 'wms' | 'showAerialViews' | 'opacity'
+>;
 
 export interface SpatialLandmarkPin {
   landmarkId: string;
@@ -22,6 +28,8 @@ export interface TimelineSpatialLayer {
   eraPlateFiles: readonly string[];
   landmarks: readonly SpatialLandmarkPin[];
   pinsByMapFile?: Readonly<Record<string, readonly SpatialLandmarkPin[]>>;
+  mapHandoff: TimelineMapHandoff;
+  mapHandoffByFile?: Readonly<Record<string, Partial<TimelineMapHandoff>>>;
 }
 
 export const TIMELINE_SPATIAL_LAYERS: Readonly<Record<TimelineEraFilter, TimelineSpatialLayer>> = {
@@ -86,6 +94,39 @@ export const TIMELINE_SPATIAL_LAYERS: Readonly<Record<TimelineEraFilter, Timelin
         labelPlacement: 'top',
       },
     ],
+    mapHandoff: {
+      base: 'osm',
+      historic: 'nls-6inch',
+      opacity: 65,
+      wms: [],
+      showAerialViews: false,
+    },
+    mapHandoffByFile: {
+      'nls_1874_1890_os_six_inch_staffs_xii_sw_corridor.png': {
+        historic: 'nls-6inch-1st',
+        opacity: 80,
+      },
+      'nls_1898_1900_os_25inch_staffs_xii_14_corridor.png': {
+        historic: 'nls-25inch',
+        opacity: 80,
+      },
+      'potteries_1900_os_abbey_hulton.jpg': {
+        historic: 'nls-25inch',
+        opacity: 80,
+      },
+      'nls_1937_1961_os_25k_first_series_sj84_sj94_corridor.png': {
+        historic: 'nls-25k',
+        opacity: 75,
+      },
+      'sabre_1951_os25k_leek_road.png': {
+        historic: 'nls-25k',
+        opacity: 75,
+      },
+      'nls_1949_1969_os_natgrid_10k_sj84ne_sj94nw_corridor.png': {
+        historic: 'nls-natgrid-10k',
+        opacity: 75,
+      },
+    },
   },
   'Deep Time & Early': {
     era: 'Deep Time & Early',
@@ -123,6 +164,21 @@ export const TIMELINE_SPATIAL_LAYERS: Readonly<Record<TimelineEraFilter, Timelin
         labelPlacement: 'right',
       },
     ],
+    mapHandoff: {
+      base: 'osm',
+      historic: 'nls-1inch',
+      opacity: 55,
+      wms: ['bgs-bedrock'],
+      showAerialViews: false,
+    },
+    mapHandoffByFile: {
+      'commons_1828_smith_geological_inland_navigation.jpg': {
+        wms: ['bgs-bedrock'],
+      },
+      'coal_mine_entries_2026.png': {
+        wms: ['bgs-bedrock', 'bgs-linear'],
+      },
+    },
   },
   Medieval: {
     era: 'Medieval',
@@ -160,6 +216,13 @@ export const TIMELINE_SPATIAL_LAYERS: Readonly<Record<TimelineEraFilter, Timelin
         labelPlacement: 'left',
       },
     ],
+    mapHandoff: {
+      base: 'osm',
+      historic: 'nls-1inch',
+      opacity: 75,
+      wms: [],
+      showAerialViews: false,
+    },
   },
   Georgian: {
     era: 'Georgian',
@@ -174,7 +237,7 @@ export const TIMELINE_SPATIAL_LAYERS: Readonly<Record<TimelineEraFilter, Timelin
       'commons_1837_osd_347_cheadle.jpg',
     ],
     summary:
-      'During the Georgian period, William Shallcross endowed Bucknall School (1719), the Caldon Canal corridor opened parallel to the Hanley–Bucknall road (1777), and the 1798 Land Tax mapped parish freeholds ahead of the 1840 turnpike.',
+      'During the Georgian period, William Shallcross endowed Bucknall School (1719), the Caldon Canal corridor opened parallel to the Hanley–Bucknall road (1779), and the 1798 Land Tax mapped parish freeholds ahead of the 1840 turnpike.',
     eraPlateFiles: [
       'commons_1771_grand_canal_trent_mersey.jpg',
       'commons_1775_yates_north_staffordshire.jpg',
@@ -206,6 +269,18 @@ export const TIMELINE_SPATIAL_LAYERS: Readonly<Record<TimelineEraFilter, Timelin
         labelPlacement: 'bottom',
       },
     ],
+    mapHandoff: {
+      base: 'osm',
+      historic: 'nls-1inch',
+      opacity: 80,
+      wms: [],
+      showAerialViews: false,
+    },
+    mapHandoffByFile: {
+      'commons_1828_smith_geological_inland_navigation.jpg': {
+        wms: ['bgs-bedrock'],
+      },
+    },
   },
   Victorian: {
     era: 'Victorian',
@@ -273,6 +348,23 @@ export const TIMELINE_SPATIAL_LAYERS: Readonly<Record<TimelineEraFilter, Timelin
         labelPlacement: 'top',
       },
     ],
+    mapHandoff: {
+      base: 'osm',
+      historic: 'nls-6inch',
+      opacity: 80,
+      wms: [],
+      showAerialViews: false,
+    },
+    mapHandoffByFile: {
+      'nls_1874_1890_os_six_inch_staffs_xii_sw_corridor.png': {
+        historic: 'nls-6inch-1st',
+        opacity: 80,
+      },
+      'nls_1898_1900_os_25inch_staffs_xii_14_corridor.png': {
+        historic: 'nls-25inch',
+        opacity: 80,
+      },
+    },
   },
   'Edwardian & WWI': {
     era: 'Edwardian & WWI',
@@ -320,6 +412,23 @@ export const TIMELINE_SPATIAL_LAYERS: Readonly<Record<TimelineEraFilter, Timelin
         labelPlacement: 'bottom',
       },
     ],
+    mapHandoff: {
+      base: 'osm',
+      historic: 'nls-25inch',
+      opacity: 80,
+      wms: [],
+      showAerialViews: false,
+    },
+    mapHandoffByFile: {
+      'nls_1898_1900_os_25inch_staffs_xii_14_corridor.png': {
+        historic: 'nls-25inch',
+        opacity: 80,
+      },
+      'commons_1902_bucknall_hospital_plan_wellcome_v0047600.jpg': {
+        historic: 'bucknall-hospital-1902',
+        opacity: 85,
+      },
+    },
   },
   'Interwar & WWII': {
     era: 'Interwar & WWII',
@@ -376,6 +485,26 @@ export const TIMELINE_SPATIAL_LAYERS: Readonly<Record<TimelineEraFilter, Timelin
         labelPlacement: 'right',
       },
     ],
+    mapHandoff: {
+      base: 'osm',
+      historic: 'nls-25k',
+      opacity: 75,
+      wms: [],
+      showAerialViews: false,
+    },
+    mapHandoffByFile: {
+      'nls_1937_1961_os_25k_first_series_sj84_sj94_corridor.png': {
+        historic: 'nls-25k',
+        opacity: 75,
+      },
+      'bfa_1931_epw036109_hanley.png': { showAerialViews: true },
+      'bfa_1931_epw036108_hanley_park_caldon_canal.jpg': { showAerialViews: true },
+      'bfa_1931_epw036110_trent_sanitary_works_east.jpg': { showAerialViews: true },
+      'bfa_1933_epw042669_electricity_works_caldon_canal.jpg': { showAerialViews: true },
+      'bfa_1933_epw042671_phoenix_chemical_works.jpg': { showAerialViews: true },
+      'bfa_1937_epw053357_bucknall_new_road.jpg': { showAerialViews: true },
+      'bfa_1937_epw053358_trent_sanitary_works.jpg': { showAerialViews: true },
+    },
   },
   'Post-War': {
     era: 'Post-War',
@@ -429,6 +558,28 @@ export const TIMELINE_SPATIAL_LAYERS: Readonly<Record<TimelineEraFilter, Timelin
         labelPlacement: 'top',
       },
     ],
+    mapHandoff: {
+      base: 'osm',
+      historic: 'nls-25k',
+      opacity: 75,
+      wms: [],
+      showAerialViews: false,
+    },
+    mapHandoffByFile: {
+      'nls_1937_1961_os_25k_first_series_sj84_sj94_corridor.png': {
+        historic: 'nls-25k',
+        opacity: 75,
+      },
+      'nls_1949_1969_os_natgrid_10k_sj84ne_sj94nw_corridor.png': {
+        historic: 'nls-natgrid-10k',
+        opacity: 80,
+      },
+      'potteries_1950s_aerial_goodwin.png': {
+        base: 'esri-aerial',
+        opacity: 35,
+        showAerialViews: true,
+      },
+    },
   },
   Modern: {
     era: 'Modern',
@@ -467,5 +618,42 @@ export const TIMELINE_SPATIAL_LAYERS: Readonly<Record<TimelineEraFilter, Timelin
         labelPlacement: 'bottom',
       },
     ],
+    mapHandoff: {
+      base: 'esri-aerial',
+      historic: 'nls-6inch',
+      opacity: 0,
+      wms: [],
+      showAerialViews: false,
+    },
+    mapHandoffByFile: {
+      'commons_2024_aerial_bucknall_park_pond.jpg': {
+        base: 'esri-aerial',
+        opacity: 0,
+      },
+      'os_plan_964_962.png': {
+        base: 'osm',
+        historic: 'nls-natgrid-10k',
+        opacity: 45,
+      },
+    },
   },
 };
+
+/**
+ * Resolves the Historic Map layer/overlay handoff overrides for a given
+ * Timeline era and optional active map plate filename.
+ */
+export function resolveTimelineMapHandoff(
+  era: TimelineEraFilter,
+  activeMapFile?: string
+): TimelineMapHandoff {
+  const layer = TIMELINE_SPATIAL_LAYERS[era];
+  const fileOverrides =
+    activeMapFile && layer.mapHandoffByFile && Object.hasOwn(layer.mapHandoffByFile, activeMapFile)
+      ? layer.mapHandoffByFile[activeMapFile]
+      : undefined;
+  return {
+    ...layer.mapHandoff,
+    ...fileOverrides,
+  };
+}

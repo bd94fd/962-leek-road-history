@@ -84,7 +84,7 @@ const GUIDED_TOUR_WALKTHROUGHS: readonly Walkthrough[] = GUIDED_TOURS.map((tour)
     const linkedStory = STORY_BY_LANDMARK_ID.get(stop.landmarkId);
     return {
       id: stop.id,
-      stampId: linkedStory?.id ?? stop.id,
+      stampId: linkedStory?.id ?? stop.landmarkId,
       landmarkId: stop.landmarkId,
       title: stop.title,
       shortTitle: stop.shortTitle,

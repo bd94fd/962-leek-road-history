@@ -55,6 +55,43 @@ export const COMPARISON_PAIR_IDS_BY_LANDMARK: Readonly<Record<string, readonly s
 };
 
 /**
+ * Compact display labels for each Then & Now comparison pair so multi-pair
+ * landmarks (`962-leek-road`, `leek-road-a5009-abbey-hulton`) render distinct,
+ * concise buttons without pulling `src/data/comparisonPairs.ts` into eager chunks.
+ */
+export const COMPARISON_PAIR_SHORT_LABELS: Readonly<Record<string, string>> = {
+  'trent-terrace-facade': 'Facade (1964 vs 2026)',
+  'leek-road-cartography': 'Cartography (1883 vs 2026)',
+  'bucknall-northwood-station': 'Station & Trackbed',
+  'finney-gardens-corridor': 'Finney Gardens (A52)',
+  'river-trent-bucknall-park': 'Bucknall Park Valley',
+  'goodwin-ivy-house-foundry': 'Goodwin’s Foundry',
+  'ivy-house-lift-bridge': 'Ivy House Lift Bridge',
+  'hulton-abbey-ruins': 'Hulton Abbey Ruins',
+  'trent-valley-overlook': 'Trent Valley Overlook',
+  'abbey-lane-a5009': 'Leek Rd (A5009)',
+  'greasley-road-eaves-lane': 'Greasley Rd & Eaves Ln',
+  'milton-railway-station': 'Milton Station',
+  'st-mary-church-bucknall': 'St Mary’s Church',
+  'bucknall-hospital-eaves-lane': 'Bucknall Hospital',
+  'ruxley-road-bucknall': 'Ruxley Rd & Flint Mill',
+  'werrington-road-methodist-church': 'Werrington Rd Church',
+  'newhouse-court-abbey-hulton': 'Newhouse Court',
+  'eaton-park-mineral-railway': 'Berry Hill Mineral Line',
+  'leek-road-a52-corridor': 'Leek Rd (A52) Approach',
+  'st-philip-st-james-milton': 'St Philip & St James',
+};
+
+/**
+ * Returns a compact label for a comparison pair ID without importing `comparisonPairs.ts`.
+ */
+export function getComparisonPairLabel(pairId: string): string {
+  return Object.hasOwn(COMPARISON_PAIR_SHORT_LABELS, pairId)
+    ? COMPARISON_PAIR_SHORT_LABELS[pairId]
+    : pairId;
+}
+
+/**
  * Returns the first matching comparison pair ID for a given Historic Map landmark ID.
  */
 export function findComparisonIdForLandmark(landmarkId: string): string | undefined {

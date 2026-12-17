@@ -815,6 +815,17 @@ export const LANDMARK_INDEX: readonly LandmarkIndexEntry[] = [
     imageFile: 'commons_2007_greenfields_farm_jack_hayes_lane_339381.jpg',
     secondaryImageFiles: ['commons_2007_stone_cottage_jack_hays_lane_339376.jpg'],
   },
+  {
+    id: 'lillydale-colliery',
+    shortTitle: 'Lillydale Colliery (1856–1922)',
+    lat: 53.0212,
+    lon: -2.1416,
+    imageFile: 'coal_mine_entries_2026.png',
+    secondaryImageFiles: [
+      'coal_shallow_workings_2026.png',
+      'commons_2017_red_lion_bucknall_5441392.jpg',
+    ],
+  },
 ];
 
 export const LANDMARK_INDEX_BY_ID: ReadonlyMap<string, LandmarkIndexEntry> = new Map(
