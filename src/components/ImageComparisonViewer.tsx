@@ -664,11 +664,11 @@ export default function ImageComparisonViewer({
                   type="button"
                   onClick={handleZoomReset}
                   disabled={!isZoomed}
-                  aria-label="Reset comparison zoom"
                   className="inline-flex items-center gap-1 px-2 h-8 rounded-lg text-[11px] font-mono-ref font-semibold text-[#1E1C1A] hover:bg-[#EFEAE0] disabled:opacity-60 cursor-pointer tabular-nums"
                 >
                   {isZoomed && <RotateCcw className="w-3 h-3" aria-hidden="true" />}
                   <span>{Math.round(scale * 100)}%</span>
+                  <span className="sr-only">, reset comparison zoom</span>
                 </button>
                 <button
                   type="button"
@@ -695,7 +695,7 @@ export default function ImageComparisonViewer({
             onClick={handlePrevPair}
             disabled={activeIndex === 0}
             aria-label="Previous comparison site"
-            className="inline-flex items-center justify-center gap-1 px-2 sm:px-2.5 min-h-[36px] min-w-[36px] rounded-xl bg-[#FAF8F4] border border-[#D6CEC2] text-xs font-semibold text-[#1E1C1A] hover:bg-[#EFEAE0] disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer shrink-0"
+            className="inline-flex items-center justify-center gap-1 px-2 sm:px-2.5 min-h-[36px] min-w-[36px] rounded-xl bg-[#FAF8F4] border border-control-border text-xs font-semibold text-[#1E1C1A] hover:bg-[#EFEAE0] disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer shrink-0"
           >
             <ChevronLeft className="w-4 h-4 shrink-0" aria-hidden="true" />
             <span className="hidden sm:inline">Previous</span>
@@ -715,7 +715,7 @@ export default function ImageComparisonViewer({
             id="comparison-site-select"
             value={activePair.id}
             onChange={(e) => onSelectPair(e.target.value)}
-            className="flex-1 min-w-0 min-h-[36px] px-2.5 py-1 rounded-xl bg-[#FAF8F4] border border-[#D6CEC2] text-xs font-semibold text-[#1E1C1A] cursor-pointer truncate"
+            className="flex-1 min-w-0 min-h-[36px] px-2.5 py-1 rounded-xl bg-[#FAF8F4] border border-control-border text-xs font-semibold text-[#1E1C1A] cursor-pointer truncate"
           >
             {COMPARISON_PAIRS.map((pair, idx) => (
               <option key={pair.id} value={pair.id}>
@@ -729,7 +729,7 @@ export default function ImageComparisonViewer({
             onClick={handleNextPair}
             disabled={activeIndex === totalPairs - 1}
             aria-label="Next comparison site"
-            className="inline-flex items-center justify-center gap-1 px-2 sm:px-2.5 min-h-[36px] min-w-[36px] rounded-xl bg-[#FAF8F4] border border-[#D6CEC2] text-xs font-semibold text-[#1E1C1A] hover:bg-[#EFEAE0] disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer shrink-0"
+            className="inline-flex items-center justify-center gap-1 px-2 sm:px-2.5 min-h-[36px] min-w-[36px] rounded-xl bg-[#FAF8F4] border border-control-border text-xs font-semibold text-[#1E1C1A] hover:bg-[#EFEAE0] disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer shrink-0"
           >
             <span className="hidden sm:inline">Next</span>
             <ChevronRight className="w-4 h-4 shrink-0" aria-hidden="true" />
@@ -761,7 +761,7 @@ export default function ImageComparisonViewer({
                     className={`shrink-0 whitespace-nowrap px-3 py-1 min-h-[34px] rounded-full text-xs font-semibold border cursor-pointer transition-colors ${
                       active
                         ? 'bg-[#9E3B2E] text-white border-[#9E3B2E]'
-                        : 'bg-[#FAF8F4] text-[#1E1C1A] border-[#D6CEC2] hover:bg-[#EFEAE0]'
+                        : 'bg-[#FAF8F4] text-[#1E1C1A] border-control-border hover:bg-[#EFEAE0]'
                     }`}
                   >
                     {pair.title}
@@ -929,20 +929,26 @@ export default function ImageComparisonViewer({
                       <button
                         type="button"
                         onClick={() => onSelectImage(beforeItem, [beforeItem, afterItem])}
-                        className="inline-flex items-center gap-1 px-2.5 py-1 min-h-[32px] rounded-lg bg-[#FAF8F4] border border-[#D6CEC2] text-[#1E1C1A] hover:bg-[#EFEAE0] text-xs font-semibold cursor-pointer"
-                        aria-label={`Open full-screen historic plate: ${beforeItem.caption}`}
+                        className="inline-flex items-center gap-1 px-2.5 py-1 min-h-[32px] rounded-lg bg-[#FAF8F4] border border-control-border text-[#1E1C1A] hover:bg-[#EFEAE0] text-xs font-semibold cursor-pointer"
                       >
                         <Expand className="w-3.5 h-3.5 text-[#9E3B2E]" aria-hidden="true" />
                         <span>Zoom Then</span>
+                        <span className="sr-only">
+                          {' '}
+                          — open full-screen historic plate: {beforeItem.caption}
+                        </span>
                       </button>
                       <button
                         type="button"
                         onClick={() => onSelectImage(afterItem, [beforeItem, afterItem])}
-                        className="inline-flex items-center gap-1 px-2.5 py-1 min-h-[32px] rounded-lg bg-[#FAF8F4] border border-[#D6CEC2] text-[#1E1C1A] hover:bg-[#EFEAE0] text-xs font-semibold cursor-pointer"
-                        aria-label={`Open full-screen modern plate: ${afterItem.caption}`}
+                        className="inline-flex items-center gap-1 px-2.5 py-1 min-h-[32px] rounded-lg bg-[#FAF8F4] border border-control-border text-[#1E1C1A] hover:bg-[#EFEAE0] text-xs font-semibold cursor-pointer"
                       >
                         <Expand className="w-3.5 h-3.5 text-[#2B3A4A]" aria-hidden="true" />
                         <span>Zoom Now</span>
+                        <span className="sr-only">
+                          {' '}
+                          — open full-screen modern plate: {afterItem.caption}
+                        </span>
                       </button>
                     </div>
                   )}
@@ -1048,20 +1054,26 @@ export default function ImageComparisonViewer({
                       <button
                         type="button"
                         onClick={() => onSelectImage(beforeItem, [beforeItem, afterItem])}
-                        className="inline-flex items-center gap-1 px-2.5 py-1 min-h-[32px] rounded-lg bg-[#FAF8F4] border border-[#D6CEC2] text-[#1E1C1A] hover:bg-[#EFEAE0] text-xs font-semibold cursor-pointer"
-                        aria-label={`Open full-screen historic plate: ${beforeItem.caption}`}
+                        className="inline-flex items-center gap-1 px-2.5 py-1 min-h-[32px] rounded-lg bg-[#FAF8F4] border border-control-border text-[#1E1C1A] hover:bg-[#EFEAE0] text-xs font-semibold cursor-pointer"
                       >
                         <Expand className="w-3.5 h-3.5 text-[#9E3B2E]" aria-hidden="true" />
                         <span>Zoom Then</span>
+                        <span className="sr-only">
+                          {' '}
+                          — open full-screen historic plate: {beforeItem.caption}
+                        </span>
                       </button>
                       <button
                         type="button"
                         onClick={() => onSelectImage(afterItem, [beforeItem, afterItem])}
-                        className="inline-flex items-center gap-1 px-2.5 py-1 min-h-[32px] rounded-lg bg-[#FAF8F4] border border-[#D6CEC2] text-[#1E1C1A] hover:bg-[#EFEAE0] text-xs font-semibold cursor-pointer"
-                        aria-label={`Open full-screen modern plate: ${afterItem.caption}`}
+                        className="inline-flex items-center gap-1 px-2.5 py-1 min-h-[32px] rounded-lg bg-[#FAF8F4] border border-control-border text-[#1E1C1A] hover:bg-[#EFEAE0] text-xs font-semibold cursor-pointer"
                       >
                         <Expand className="w-3.5 h-3.5 text-[#2B3A4A]" aria-hidden="true" />
                         <span>Zoom Now</span>
+                        <span className="sr-only">
+                          {' '}
+                          — open full-screen modern plate: {afterItem.caption}
+                        </span>
                       </button>
                     </div>
                   )}
@@ -1170,7 +1182,7 @@ export default function ImageComparisonViewer({
                     className={`px-3.5 py-1.5 min-h-[36px] rounded-full text-xs font-semibold border cursor-pointer ${
                       !showAfterInToggle
                         ? 'bg-[#9E3B2E] text-white border-[#9E3B2E]'
-                        : 'bg-[#FAF8F4] text-[#1E1C1A] border-[#D6CEC2]'
+                        : 'bg-[#FAF8F4] text-[#1E1C1A] border-control-border'
                     }`}
                   >
                     Then ({beforeDisplayLabel})
@@ -1182,7 +1194,7 @@ export default function ImageComparisonViewer({
                     className={`px-3.5 py-1.5 min-h-[36px] rounded-full text-xs font-semibold border cursor-pointer ${
                       showAfterInToggle
                         ? 'bg-[#2B3A4A] text-white border-[#2B3A4A]'
-                        : 'bg-[#FAF8F4] text-[#1E1C1A] border-[#D6CEC2]'
+                        : 'bg-[#FAF8F4] text-[#1E1C1A] border-control-border'
                     }`}
                   >
                     Now ({afterDisplayLabel})
@@ -1196,11 +1208,15 @@ export default function ImageComparisonViewer({
                           afterItem,
                         ])
                       }
-                      className="inline-flex items-center gap-1 px-3 py-1.5 min-h-[36px] rounded-full bg-[#FAF8F4] border border-[#D6CEC2] text-[#1E1C1A] hover:bg-[#EFEAE0] text-xs font-semibold cursor-pointer"
-                      aria-label={`Open full-screen ${showAfterInToggle ? 'modern' : 'historic'} plate: ${(showAfterInToggle ? afterItem : beforeItem).caption}`}
+                      className="inline-flex items-center gap-1 px-3 py-1.5 min-h-[36px] rounded-full bg-[#FAF8F4] border border-control-border text-[#1E1C1A] hover:bg-[#EFEAE0] text-xs font-semibold cursor-pointer"
                     >
                       <Expand className="w-3.5 h-3.5" aria-hidden="true" />
                       <span>Full screen</span>
+                      <span className="sr-only">
+                        {' '}
+                        — {showAfterInToggle ? 'modern' : 'historic'} plate:{' '}
+                        {(showAfterInToggle ? afterItem : beforeItem).caption}
+                      </span>
                     </button>
                   )}
                 </div>
@@ -1291,7 +1307,7 @@ export default function ImageComparisonViewer({
                   id="compare-before-select"
                   value={beforeFile}
                   onChange={(e) => setBeforeFile(e.target.value)}
-                  className="w-full min-h-[36px] px-2.5 py-1.5 rounded-lg bg-[#FAF8F4] border border-[#D6CEC2] text-xs text-[#1E1C1A]"
+                  className="w-full min-h-[36px] px-2.5 py-1.5 rounded-lg bg-[#FAF8F4] border border-control-border text-xs text-[#1E1C1A]"
                 >
                   {beforeAlternates.map((file) => {
                     const entry = GALLERY_BY_FILE.get(file);
@@ -1316,7 +1332,7 @@ export default function ImageComparisonViewer({
                   id="compare-after-select"
                   value={afterFile}
                   onChange={(e) => setAfterFile(e.target.value)}
-                  className="w-full min-h-[36px] px-2.5 py-1.5 rounded-lg bg-[#FAF8F4] border border-[#D6CEC2] text-xs text-[#1E1C1A]"
+                  className="w-full min-h-[36px] px-2.5 py-1.5 rounded-lg bg-[#FAF8F4] border border-control-border text-xs text-[#1E1C1A]"
                 >
                   {afterAlternates.map((file) => {
                     const entry = GALLERY_BY_FILE.get(file);

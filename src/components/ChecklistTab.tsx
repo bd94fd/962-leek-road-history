@@ -2,12 +2,14 @@ import {
   AlertTriangle,
   Check,
   CheckCircle2,
+  ChevronDown,
   Circle,
   Copy,
   Download,
   Lock,
   RotateCcw,
   ShieldAlert,
+  SlidersHorizontal,
   Upload,
 } from 'lucide-react';
 import {
@@ -36,6 +38,23 @@ import { EmptyFilterState } from './EmptyFilterState';
 import { SearchInput } from './SearchInput';
 
 const STORAGE_KEY = 'leek962-checklist';
+
+const REPOSITORY_NAMES: Record<string, string> = {
+  FRP: 'FreeREG / Parish Registers',
+  IA: 'Internet Archive',
+  SBMD: 'Staffordshire BMD',
+  TNA: 'The National Archives',
+};
+
+function formatRepositoryName(code: string): string {
+  return REPOSITORY_NAMES[code] ?? code;
+}
+
+function formatLeadStatus(status: string): string {
+  if (status === 'transcribed') return 'Transcript found — needs original';
+  if (status === 'pending') return 'Awaiting original record';
+  return status;
+}
 
 type StatusFilter = 'all' | 'remaining' | 'completed';
 type QueueTypeFilter = 'all' | 'leads' | 'followups';
@@ -103,15 +122,38 @@ export default function ChecklistTab({
   const [copiedBackup, setCopiedBackup] = useState(false);
   const [restoreFeedback, setRestoreFeedback] = useState<string | null>(null);
   const [confirmingReset, setConfirmingReset] = useState(false);
+  const [manageMenuOpen, setManageMenuOpen] = useState(false);
 
   const [statusFilter, setStatusFilter] = useState<StatusFilter>('all');
   const [queueTypeFilter, setQueueTypeFilter] = useState<QueueTypeFilter>('all');
-  const [queueFacetFilter, setQueueFacetFilter] = useState<string>('all');
+  const [parishFilter, setParishFilter] = useState<string>('all');
+  const [repoFilter, setRepoFilter] = useState<string>('all');
   const [keyword, setKeyword] = useState(initialQuery ?? '');
   const listRef = useRef<HTMLDivElement | null>(null);
   const searchInputRef = useRef<HTMLInputElement | null>(null);
   const restoreInputRef = useRef<HTMLInputElement | null>(null);
+  const manageMenuRef = useRef<HTMLDivElement | null>(null);
   const lastQueryFocusNonceRef = useRef(0);
+
+  useEffect(() => {
+    if (!manageMenuOpen) return;
+    const handlePointerDown = (event: MouseEvent) => {
+      if (manageMenuRef.current && !manageMenuRef.current.contains(event.target as Node)) {
+        setManageMenuOpen(false);
+      }
+    };
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setManageMenuOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', handlePointerDown);
+    document.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.removeEventListener('mousedown', handlePointerDown);
+      document.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [manageMenuOpen]);
 
   useEffect(() => {
     if (initialQuery !== undefined) {
@@ -297,43 +339,50 @@ export default function ChecklistTab({
     });
   }, [doneIds, notes, statusFilter, keyword]);
 
-  const queueFacets = useMemo(() => {
+  const parishOptions = useMemo(() => {
     const set = new Set<string>();
     for (const lead of UNCONFIRMED_LEADS) {
-      set.add(lead.parish);
-      set.add(lead.repositoryCode);
-    }
-    for (const task of FOLLOW_UP_TASKS) {
-      set.add(task.repositoryCode);
+      if (lead.parish) set.add(lead.parish);
     }
     return [...set].sort((a, b) => a.localeCompare(b));
+  }, []);
+
+  const repoOptions = useMemo(() => {
+    const set = new Set<string>();
+    for (const lead of UNCONFIRMED_LEADS) {
+      if (lead.repositoryCode) set.add(lead.repositoryCode);
+    }
+    for (const task of FOLLOW_UP_TASKS) {
+      if (task.repositoryCode) set.add(task.repositoryCode);
+    }
+    return [...set].sort((a, b) => formatRepositoryName(a).localeCompare(formatRepositoryName(b)));
   }, []);
 
   const filteredLeads = useMemo(() => {
     if (queueTypeFilter === 'followups') return [];
     const q = normalizeQuery(keyword);
     return UNCONFIRMED_LEADS.filter((lead) => {
-      if (
-        queueFacetFilter !== 'all' &&
-        lead.parish !== queueFacetFilter &&
-        lead.repositoryCode !== queueFacetFilter
-      ) {
+      if (parishFilter !== 'all' && lead.parish !== parishFilter) {
+        return false;
+      }
+      if (repoFilter !== 'all' && lead.repositoryCode !== repoFilter) {
         return false;
       }
       return matchesUnconfirmedLeadQuery(lead, q);
     });
-  }, [queueTypeFilter, queueFacetFilter, keyword]);
+  }, [queueTypeFilter, parishFilter, repoFilter, keyword]);
 
   const filteredFollowUps = useMemo(() => {
     if (queueTypeFilter === 'leads') return [];
+    if (parishFilter !== 'all') return [];
     const q = normalizeQuery(keyword);
     return FOLLOW_UP_TASKS.filter((task) => {
-      if (queueFacetFilter !== 'all' && task.repositoryCode !== queueFacetFilter) {
+      if (repoFilter !== 'all' && task.repositoryCode !== repoFilter) {
         return false;
       }
       return matchesFollowUpTaskQuery(task, q);
     });
-  }, [queueTypeFilter, queueFacetFilter, keyword]);
+  }, [queueTypeFilter, parishFilter, repoFilter, keyword]);
 
   const totalQuarantinedCount = UNCONFIRMED_LEADS.length + FOLLOW_UP_TASKS.length;
   const visibleQuarantinedCount = filteredLeads.length + filteredFollowUps.length;
@@ -370,14 +419,16 @@ export default function ChecklistTab({
       });
     } else if (focusedLead) {
       setQueueTypeFilter('all');
-      setQueueFacetFilter('all');
+      setParishFilter('all');
+      setRepoFilter('all');
       setKeyword((prev) => {
         const q = normalizeQuery(prev);
         return q && !matchesUnconfirmedLeadQuery(focusedLead, q) ? '' : prev;
       });
     } else if (focusedFollowUp) {
       setQueueTypeFilter('all');
-      setQueueFacetFilter('all');
+      setParishFilter('all');
+      setRepoFilter('all');
       setKeyword((prev) => {
         const q = normalizeQuery(prev);
         return q && !matchesFollowUpTaskQuery(focusedFollowUp, q) ? '' : prev;
@@ -506,38 +557,6 @@ export default function ChecklistTab({
             </div>
 
             <div className="flex flex-wrap items-center gap-1.5">
-              <button
-                type="button"
-                onClick={handleExportCsv}
-                className="inline-flex items-center gap-1 px-2.5 py-1.5 min-h-[32px] rounded-lg border border-[#8C8377] bg-[#F7F4EE] text-[#2B3A4A] text-xs font-mono-ref hover:bg-[#EFEAE0] cursor-pointer"
-              >
-                <Download className="w-3.5 h-3.5" aria-hidden="true" />
-                <span>Export CSV</span>
-              </button>
-              <button
-                type="button"
-                onClick={handleExportJson}
-                className="inline-flex items-center gap-1 px-2.5 py-1.5 min-h-[32px] rounded-lg border border-[#8C8377] bg-[#F7F4EE] text-[#2B3A4A] text-xs font-mono-ref hover:bg-[#EFEAE0] cursor-pointer"
-              >
-                <Download className="w-3.5 h-3.5" aria-hidden="true" />
-                <span>Export JSON</span>
-              </button>
-              <button
-                type="button"
-                onClick={handleDownloadBackup}
-                className="inline-flex items-center gap-1 px-2.5 py-1.5 min-h-[32px] rounded-lg border border-[#8C8377] bg-white text-[#2B3A4A] text-xs font-mono-ref hover:bg-[#EFEAE0] cursor-pointer"
-              >
-                <Download className="w-3.5 h-3.5" aria-hidden="true" />
-                <span>Backup</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => restoreInputRef.current?.click()}
-                className="inline-flex items-center gap-1 px-2.5 py-1.5 min-h-[32px] rounded-lg border border-[#8C8377] bg-white text-[#2B3A4A] text-xs font-mono-ref hover:bg-[#EFEAE0] cursor-pointer"
-              >
-                <Upload className="w-3.5 h-3.5" aria-hidden="true" />
-                <span>Restore</span>
-              </button>
               <input
                 ref={restoreInputRef}
                 type="file"
@@ -552,27 +571,106 @@ export default function ChecklistTab({
                   <button
                     type="button"
                     onClick={handleConfirmReset}
-                    className="px-2 py-0.5 min-h-[24px] rounded bg-[#9E3B2E] text-white font-semibold cursor-pointer"
+                    className="px-2 py-0.5 min-h-[28px] rounded bg-[#9E3B2E] text-white font-semibold cursor-pointer"
                   >
                     Confirm
                   </button>
                   <button
                     type="button"
                     onClick={() => setConfirmingReset(false)}
-                    className="px-2 py-0.5 min-h-[24px] rounded bg-white border border-[#8C8377] text-[#1E1C1A] cursor-pointer"
+                    className="px-2 py-0.5 min-h-[28px] rounded bg-white border border-control-border text-[#1E1C1A] cursor-pointer"
                   >
                     Cancel
                   </button>
                 </span>
               ) : (
-                <button
-                  type="button"
-                  onClick={() => setConfirmingReset(true)}
-                  className="inline-flex items-center gap-1 px-2.5 py-1.5 min-h-[32px] rounded-lg border border-[#8C8377] bg-white text-[#9E3B2E] text-xs font-mono-ref hover:bg-[#9E3B2E]/10 cursor-pointer"
-                >
-                  <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
-                  <span>Reset</span>
-                </button>
+                <div ref={manageMenuRef} className="relative">
+                  <button
+                    type="button"
+                    aria-haspopup="menu"
+                    aria-expanded={manageMenuOpen}
+                    aria-controls="checklist-manage-data-menu"
+                    onClick={() => setManageMenuOpen((prev) => !prev)}
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[36px] rounded-lg border border-control-border bg-[#F7F4EE] text-[#2B3A4A] text-xs font-semibold hover:bg-[#EFEAE0] cursor-pointer transition-colors"
+                  >
+                    <SlidersHorizontal className="w-3.5 h-3.5" aria-hidden="true" />
+                    <span>Manage data</span>
+                    <ChevronDown
+                      className={`w-3.5 h-3.5 transition-transform ${manageMenuOpen ? 'rotate-180' : ''}`}
+                      aria-hidden="true"
+                    />
+                  </button>
+                  {manageMenuOpen && (
+                    <div
+                      id="checklist-manage-data-menu"
+                      role="menu"
+                      aria-label="Manage checklist data"
+                      className="popover-reveal absolute right-0 top-full mt-1.5 z-30 w-52 rounded-xl bg-white border border-control-border shadow-lg p-1.5 space-y-0.5"
+                    >
+                      <button
+                        type="button"
+                        role="menuitem"
+                        onClick={() => {
+                          handleExportCsv();
+                          setManageMenuOpen(false);
+                        }}
+                        className="w-full flex items-center gap-2 px-2.5 py-2 min-h-[36px] rounded-lg text-xs font-medium text-[#1E1C1A] hover:bg-[#EFEAE0] cursor-pointer text-left"
+                      >
+                        <Download className="w-3.5 h-3.5 text-[#2B3A4A]" aria-hidden="true" />
+                        <span>Export CSV</span>
+                      </button>
+                      <button
+                        type="button"
+                        role="menuitem"
+                        onClick={() => {
+                          handleExportJson();
+                          setManageMenuOpen(false);
+                        }}
+                        className="w-full flex items-center gap-2 px-2.5 py-2 min-h-[36px] rounded-lg text-xs font-medium text-[#1E1C1A] hover:bg-[#EFEAE0] cursor-pointer text-left"
+                      >
+                        <Download className="w-3.5 h-3.5 text-[#2B3A4A]" aria-hidden="true" />
+                        <span>Export JSON</span>
+                      </button>
+                      <button
+                        type="button"
+                        role="menuitem"
+                        onClick={() => {
+                          handleDownloadBackup();
+                          setManageMenuOpen(false);
+                        }}
+                        className="w-full flex items-center gap-2 px-2.5 py-2 min-h-[36px] rounded-lg text-xs font-medium text-[#1E1C1A] hover:bg-[#EFEAE0] cursor-pointer text-left"
+                      >
+                        <Download className="w-3.5 h-3.5 text-[#2B3A4A]" aria-hidden="true" />
+                        <span>Backup progress</span>
+                      </button>
+                      <button
+                        type="button"
+                        role="menuitem"
+                        onClick={() => {
+                          setManageMenuOpen(false);
+                          restoreInputRef.current?.click();
+                        }}
+                        className="w-full flex items-center gap-2 px-2.5 py-2 min-h-[36px] rounded-lg text-xs font-medium text-[#1E1C1A] hover:bg-[#EFEAE0] cursor-pointer text-left"
+                      >
+                        <Upload className="w-3.5 h-3.5 text-[#2B3A4A]" aria-hidden="true" />
+                        <span>Restore backup</span>
+                      </button>
+                      <div className="my-1 border-t border-[#DFD8CC]" />
+                      <button
+                        type="button"
+                        role="menuitem"
+                        onClick={() => {
+                          setManageMenuOpen(false);
+                          setConfirmingReset(true);
+                        }}
+                        className="w-full flex items-center gap-2 px-2.5 py-2 min-h-[36px] rounded-lg text-xs font-semibold text-[#9E3B2E] hover:bg-[#9E3B2E]/10 cursor-pointer text-left"
+                      >
+                        <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
+                        <span>Reset progress</span>
+                      </button>
+                    </div>
+                  )}
+                </div>
               )}
             </div>
           </div>
@@ -730,7 +828,7 @@ export default function ChecklistTab({
                       value={noteValue}
                       onChange={(e) => updateNote(item.id, e.target.value)}
                       placeholder="Add archive reference numbers, call slips, or personal findings…"
-                      className="w-full rounded-lg border border-[#DFD8CC] bg-white px-3 py-1.5 text-xs text-[#1E1C1A] placeholder:text-[#8C8377] focus:border-[#2B3A4A] focus:outline-none"
+                      className="w-full rounded-lg border border-control-border bg-white px-3 py-1.5 text-xs text-[#1E1C1A] placeholder:text-[#57524C] focus:border-[#2B3A4A]"
                     />
                   </div>
                   {noteValue && (
@@ -745,116 +843,166 @@ export default function ChecklistTab({
         )}
       </section>
 
-      {/* Quarantined Unverified Leads & Follow-Up Queue */}
+      {/* Leads Still Being Checked & Open Archive Checks */}
       <section
         aria-labelledby="quarantined-leads-heading"
-        className="print-hidden bg-[#FAF8F4] rounded-xl border border-[#C9B99B] p-6 space-y-4"
+        className="print-hidden bg-[#FAF8F4] rounded-xl border border-control-border p-6 space-y-4"
       >
         <div className="flex flex-wrap items-start justify-between gap-2">
           <div className="space-y-1">
-            <div className="inline-flex items-center gap-1.5 text-[11px] font-mono-ref uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#EFEAE0] text-[#7A5714] border border-[#C9B99B]">
+            <div className="inline-flex items-center gap-1.5 text-[11px] font-mono-ref uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#EFEAE0] text-[#7A5714] border border-control-border">
               <ShieldAlert className="w-3.5 h-3.5" aria-hidden="true" />
-              <span>Quarantined Research Queue</span>
+              <span>Needs Original Record</span>
             </div>
             <h2 id="quarantined-leads-heading" className="text-xl font-semibold text-[#1E1C1A]">
-              Unverified Leads &amp; Follow-Up Queue
+              Leads Still Being Checked
             </h2>
             <p className="prose-measure text-sm text-[#57524C]">
-              Secondary-only leads and open archival verification tasks are kept strictly separate
-              from the verified Residents register and Timeline until corroborated against a primary
-              or official record.
+              Secondary leads and open archive checks are kept separate from the verified Residents
+              register and Timeline until confirmed against an original or official record.
             </p>
           </div>
           <span
             aria-live="polite"
             role="status"
-            className="font-mono-ref text-xs px-3 py-1 rounded-full bg-[#EFEAE0] text-[#57524C] border border-[#C9B99B]"
+            className="font-mono-ref text-xs px-3 py-1 rounded-full bg-[#EFEAE0] text-[#57524C] border border-control-border"
           >
-            Showing {visibleQuarantinedCount} of {totalQuarantinedCount} quarantined items
+            Showing {visibleQuarantinedCount} of {totalQuarantinedCount} leads &amp; checks
           </span>
         </div>
 
-        <div className="print-hidden flex flex-wrap items-center justify-between gap-2 pt-1 pb-2 border-b border-[#DFD8CC]">
-          {/* biome-ignore lint/a11y/useSemanticElements: button toggle group uses ARIA group */}
-          <div
-            className="flex flex-wrap gap-1.5"
-            role="group"
-            aria-label="Filter quarantined queue by type"
-          >
-            {(
-              [
-                { id: 'all', label: `All Quarantined (${totalQuarantinedCount})` },
-                { id: 'leads', label: `Unverified Leads (${UNCONFIRMED_LEADS.length})` },
-                { id: 'followups', label: `Follow-Up Tasks (${FOLLOW_UP_TASKS.length})` },
-              ] as const
-            ).map((chip) => {
-              const active = queueTypeFilter === chip.id;
-              return (
-                <button
-                  key={chip.id}
-                  type="button"
-                  aria-pressed={active}
-                  onClick={() => setQueueTypeFilter(chip.id)}
-                  className={`px-3 py-1.5 min-h-[36px] rounded-full text-xs font-medium border cursor-pointer transition-colors ${
-                    active
-                      ? 'bg-[#7A5714] text-white border-[#7A5714]'
-                      : 'bg-[#EFEAE0] text-[#1E1C1A] border-[#C9B99B] hover:bg-[#E5DEC9]'
-                  }`}
-                >
-                  {chip.label}
-                </button>
-              );
-            })}
-          </div>
-
-          {queueFacets.length > 1 && (
-            /* biome-ignore lint/a11y/useSemanticElements: button toggle group uses ARIA group */
+        <div className="print-hidden space-y-2.5 pt-1 pb-2 border-b border-[#DFD8CC]">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            {/* biome-ignore lint/a11y/useSemanticElements: button toggle group uses ARIA group */}
             <div
               className="flex flex-wrap gap-1.5"
               role="group"
-              aria-label="Filter quarantined queue by parish or repository"
+              aria-label="Filter leads and checks by type"
             >
-              <button
-                type="button"
-                aria-pressed={queueFacetFilter === 'all'}
-                onClick={() => setQueueFacetFilter('all')}
-                className={`px-2.5 py-1 min-h-[32px] rounded-full text-[11px] font-mono-ref border cursor-pointer transition-colors ${
-                  queueFacetFilter === 'all'
-                    ? 'bg-[#2B3A4A] text-white border-[#2B3A4A]'
-                    : 'bg-white text-[#57524C] border-[#C9B99B] hover:bg-[#EFEAE0]'
-                }`}
-              >
-                All parishes/repos
-              </button>
-              {queueFacets.map((facet) => {
-                const active = queueFacetFilter === facet;
+              {(
+                [
+                  { id: 'all', label: `All (${totalQuarantinedCount})` },
+                  { id: 'leads', label: `Leads to Check (${UNCONFIRMED_LEADS.length})` },
+                  { id: 'followups', label: `Open Checks (${FOLLOW_UP_TASKS.length})` },
+                ] as const
+              ).map((chip) => {
+                const active = queueTypeFilter === chip.id;
                 return (
                   <button
-                    key={facet}
+                    key={chip.id}
                     type="button"
                     aria-pressed={active}
-                    onClick={() => setQueueFacetFilter(facet)}
-                    className={`px-2.5 py-1 min-h-[32px] rounded-full text-[11px] font-mono-ref border cursor-pointer transition-colors ${
+                    onClick={() => setQueueTypeFilter(chip.id)}
+                    className={`px-3 py-1.5 min-h-[36px] rounded-full text-xs font-medium border cursor-pointer transition-colors ${
                       active
-                        ? 'bg-[#2B3A4A] text-white border-[#2B3A4A]'
-                        : 'bg-white text-[#57524C] border-[#C9B99B] hover:bg-[#EFEAE0]'
+                        ? 'bg-[#7A5714] text-white border-[#7A5714]'
+                        : 'bg-[#EFEAE0] text-[#1E1C1A] border-control-border hover:bg-[#E5DEC9]'
                     }`}
                   >
-                    {facet}
+                    {chip.label}
                   </button>
                 );
               })}
             </div>
-          )}
+          </div>
+
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+            {parishOptions.length > 0 && (
+              <div className="flex flex-wrap items-center gap-1.5">
+                <span className="text-[11px] font-mono-ref text-[#57524C]">Parish:</span>
+                {/* biome-ignore lint/a11y/useSemanticElements: button toggle group uses ARIA group */}
+                <div
+                  className="flex flex-wrap gap-1.5"
+                  role="group"
+                  aria-label="Filter leads by parish"
+                >
+                  <button
+                    type="button"
+                    aria-pressed={parishFilter === 'all'}
+                    onClick={() => setParishFilter('all')}
+                    className={`px-2.5 py-1 min-h-[32px] rounded-full text-xs font-medium border cursor-pointer transition-colors ${
+                      parishFilter === 'all'
+                        ? 'bg-[#2B3A4A] text-white border-[#2B3A4A]'
+                        : 'bg-white text-[#1E1C1A] border-control-border hover:bg-[#EFEAE0]'
+                    }`}
+                  >
+                    All parishes
+                  </button>
+                  {parishOptions.map((parish) => {
+                    const active = parishFilter === parish;
+                    return (
+                      <button
+                        key={parish}
+                        type="button"
+                        aria-pressed={active}
+                        onClick={() => setParishFilter(parish)}
+                        className={`px-2.5 py-1 min-h-[32px] rounded-full text-xs font-medium border cursor-pointer transition-colors ${
+                          active
+                            ? 'bg-[#2B3A4A] text-white border-[#2B3A4A]'
+                            : 'bg-white text-[#1E1C1A] border-control-border hover:bg-[#EFEAE0]'
+                        }`}
+                      >
+                        {parish}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
+
+            {repoOptions.length > 0 && (
+              <div className="flex flex-wrap items-center gap-1.5">
+                <span className="text-[11px] font-mono-ref text-[#57524C]">Archive source:</span>
+                {/* biome-ignore lint/a11y/useSemanticElements: button toggle group uses ARIA group */}
+                <div
+                  className="flex flex-wrap gap-1.5"
+                  role="group"
+                  aria-label="Filter leads and checks by archive source"
+                >
+                  <button
+                    type="button"
+                    aria-pressed={repoFilter === 'all'}
+                    onClick={() => setRepoFilter('all')}
+                    className={`px-2.5 py-1 min-h-[32px] rounded-full text-xs font-medium border cursor-pointer transition-colors ${
+                      repoFilter === 'all'
+                        ? 'bg-[#2B3A4A] text-white border-[#2B3A4A]'
+                        : 'bg-white text-[#1E1C1A] border-control-border hover:bg-[#EFEAE0]'
+                    }`}
+                  >
+                    All archives
+                  </button>
+                  {repoOptions.map((code) => {
+                    const active = repoFilter === code;
+                    return (
+                      <button
+                        key={code}
+                        type="button"
+                        aria-pressed={active}
+                        onClick={() => setRepoFilter(code)}
+                        className={`px-2.5 py-1 min-h-[32px] rounded-full text-xs font-medium border cursor-pointer transition-colors ${
+                          active
+                            ? 'bg-[#2B3A4A] text-white border-[#2B3A4A]'
+                            : 'bg-white text-[#1E1C1A] border-control-border hover:bg-[#EFEAE0]'
+                        }`}
+                      >
+                        {formatRepositoryName(code)}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
+          </div>
         </div>
 
         {visibleQuarantinedCount === 0 ? (
           <EmptyFilterState
-            message="No quarantined unverified leads or follow-up tasks match the active filter."
-            resetLabel="Show all quarantined items"
+            message="No leads or open archive checks match the active filter."
+            resetLabel="Show all leads and checks"
             onReset={() => {
               setQueueTypeFilter('all');
-              setQueueFacetFilter('all');
+              setParishFilter('all');
+              setRepoFilter('all');
               handleKeywordChange('');
             }}
           />
@@ -871,18 +1019,18 @@ export default function ChecklistTab({
                   className={`scroll-target-record rounded-xl border p-4 space-y-2 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2B3A4A] ${
                     isFocused
                       ? 'bg-[#9E3B2E]/10 border-[#9E3B2E] ring-2 ring-[#9E3B2E]'
-                      : 'bg-white border-[#C9B99B] border-l-4 border-l-[#9A6E1C]'
+                      : 'bg-white border-control-border border-l-4 border-l-[#9A6E1C]'
                   }`}
                 >
                   <div className="flex flex-wrap items-center gap-2">
                     <span className="text-[11px] font-mono-ref uppercase px-2 py-0.5 rounded bg-[#9A6E1C] text-white">
-                      Unverified Lead: Secondary Source Only
+                      Needs original record
                     </span>
-                    <span className="text-[11px] font-mono-ref px-2 py-0.5 rounded bg-[#EFEAE0] text-[#2B3A4A] border border-[#C9B99B]">
-                      {lead.repositoryCode} · {lead.parish}
+                    <span className="text-[11px] font-mono-ref px-2 py-0.5 rounded bg-[#EFEAE0] text-[#2B3A4A] border border-control-border">
+                      {formatRepositoryName(lead.repositoryCode)} · {lead.parish}
                     </span>
                     <span className="text-[11px] font-mono-ref px-2 py-0.5 rounded bg-[#F7F4EE] text-[#57524C] border border-[#DFD8CC]">
-                      Status: {lead.transcriptionStatus}
+                      {formatLeadStatus(lead.transcriptionStatus)}
                     </span>
                   </div>
                   <h3 className="text-base font-medium text-[#1E1C1A]">{lead.title}</h3>
@@ -895,7 +1043,7 @@ export default function ChecklistTab({
                   <p className="prose-measure text-sm text-[#57524C]">{lead.summary}</p>
                   {lead.notes && (
                     <p className="text-xs text-[#57524C] bg-[#F7F4EE] border border-[#DFD8CC] rounded-lg px-3 py-2">
-                      <strong className="text-[#1E1C1A]">Verification gate:</strong> {lead.notes}
+                      <strong className="text-[#1E1C1A]">Still needed:</strong> {lead.notes}
                     </p>
                   )}
                   <div className="pt-1 flex items-center gap-1.5 flex-wrap min-w-0">
@@ -921,15 +1069,15 @@ export default function ChecklistTab({
                   className={`scroll-target-record rounded-xl border p-4 space-y-2 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2B3A4A] ${
                     isFocused
                       ? 'bg-[#9E3B2E]/10 border-[#9E3B2E] ring-2 ring-[#9E3B2E]'
-                      : 'bg-white border-[#C9B99B] border-l-4 border-l-[#6B6258]'
+                      : 'bg-white border-control-border border-l-4 border-l-[#6B6258]'
                   }`}
                 >
                   <div className="flex flex-wrap items-center gap-2">
                     <span className="text-[11px] font-mono-ref uppercase px-2 py-0.5 rounded bg-[#6B6258] text-white">
-                      Pending Follow-Up
+                      Open archive check
                     </span>
-                    <span className="text-[11px] font-mono-ref px-2 py-0.5 rounded bg-[#EFEAE0] text-[#2B3A4A] border border-[#C9B99B]">
-                      {task.repositoryCode}
+                    <span className="text-[11px] font-mono-ref px-2 py-0.5 rounded bg-[#EFEAE0] text-[#2B3A4A] border border-control-border">
+                      {formatRepositoryName(task.repositoryCode)}
                       {task.relatedOldNo ? ` · ${task.relatedOldNo} Trent Terrace` : ''}
                     </span>
                   </div>

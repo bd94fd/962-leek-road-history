@@ -38,6 +38,7 @@ export function ArchiveSearch({
   const [query, setQuery] = useState('');
   const [open, setOpen] = useState(false);
   const [activeIndex, setActiveIndex] = useState(-1);
+  const [expandedProviders, setExpandedProviders] = useState<ReadonlySet<string>>(() => new Set());
   const [searchFn, setSearchFn] = useState<SearchArchiveFn | null>(null);
   const [isLoadingSearch, setIsLoadingSearch] = useState(false);
   const [searchError, setSearchError] = useState(false);
@@ -76,7 +77,9 @@ export function ArchiveSearch({
   const flatOptions = useMemo<FlatSearchOption[]>(() => {
     const items: FlatSearchOption[] = [];
     for (const group of groups) {
-      for (const hit of group.hits.slice(0, 6)) {
+      const isExpanded = expandedProviders.has(group.providerId);
+      const visibleHits = isExpanded ? group.hits : group.hits.slice(0, 6);
+      for (const hit of visibleHits) {
         const index = items.length;
         items.push({
           kind: 'hit',
@@ -85,20 +88,23 @@ export function ArchiveSearch({
           hit,
         });
       }
-      if (group.hits.length > 6) {
+      if (!isExpanded && group.hits.length > 6) {
         const index = items.length;
         items.push({
           kind: 'overflow',
           optionId: `archive-search-opt-${index}`,
           index,
+          providerId: group.providerId,
           tab: group.tab,
           section: group.section,
           count: group.hits.length,
+          remainingCount: group.hits.length - 6,
+          overflowMode: group.overflowMode,
         });
       }
     }
     return items;
-  }, [groups]);
+  }, [groups, expandedProviders]);
 
   const optionIndexByKey = useMemo(() => {
     const map = new Map<string, FlatSearchOption>();
@@ -106,7 +112,7 @@ export function ArchiveSearch({
       if (opt.kind === 'hit') {
         map.set(`hit:${opt.hit.id}`, opt);
       } else {
-        map.set(`overflow:${opt.section}`, opt);
+        map.set(`overflow:${opt.providerId}`, opt);
       }
     }
     return map;
@@ -115,6 +121,13 @@ export function ArchiveSearch({
   const hasQuery = query.trim().length > 0;
   const waitingForSearch = hasQuery && !searchFn && !searchError;
   const showResults = open && hasQuery;
+  const hasListbox = showResults && !searchError && !waitingForSearch && groups.length > 0;
+
+  // Reset inline-expanded groups whenever query changes
+  useEffect(() => {
+    void query;
+    setExpandedProviders(new Set());
+  }, [query]);
 
   // Reset active option when query or result set changes
   useEffect(() => {
@@ -191,6 +204,14 @@ export function ArchiveSearch({
 
   const activateOption = useCallback(
     (option: FlatSearchOption) => {
+      if (option.kind === 'overflow' && option.overflowMode === 'inline-expand') {
+        setExpandedProviders((prev) => {
+          const next = new Set(prev);
+          next.add(option.providerId);
+          return next;
+        });
+        return;
+      }
       setOpen(false);
       setActiveIndex(-1);
       if (option.kind === 'hit') {
@@ -256,7 +277,7 @@ export function ArchiveSearch({
   };
 
   const activeOptionId =
-    showResults && activeIndex >= 0 && flatOptions[activeIndex]
+    hasListbox && activeIndex >= 0 && flatOptions[activeIndex]
       ? flatOptions[activeIndex].optionId
       : undefined;
 
@@ -287,7 +308,7 @@ export function ArchiveSearch({
           role="combobox"
           aria-expanded={showResults}
           aria-autocomplete="list"
-          aria-controls={showResults ? 'global-archive-search-results' : undefined}
+          aria-controls={hasListbox ? 'global-archive-search-results' : undefined}
           aria-activedescendant={activeOptionId}
           value={query}
           onFocus={() => {
@@ -334,13 +355,7 @@ export function ArchiveSearch({
       </div>
 
       {showResults && (
-        <div
-          id="global-archive-search-results"
-          role="listbox"
-          tabIndex={-1}
-          aria-label="Archive search results"
-          className="popover-reveal absolute left-0 sm:left-auto sm:right-0 mt-1.5 w-[min(26rem,calc(100vw-2rem))] sm:w-[26rem] max-h-[26rem] overflow-y-auto rounded-xl bg-white border border-[#8C8377] shadow-lg z-40 divide-y divide-[#DFD8CC]"
-        >
+        <div className="popover-reveal absolute left-0 sm:left-auto sm:right-0 mt-1.5 w-[min(26rem,calc(100vw-2rem))] sm:w-[26rem] max-h-[26rem] overflow-y-auto rounded-xl bg-white border border-[#8C8377] shadow-lg z-40 divide-y divide-[#DFD8CC]">
           <Suspense
             fallback={
               <div className="p-4 text-sm text-[#57524C]" role="status" aria-live="polite">
@@ -351,6 +366,7 @@ export function ArchiveSearch({
             <LazyArchiveSearchPopover
               query={query}
               groups={groups}
+              expandedProviders={expandedProviders}
               totalHits={totalHits}
               activeIndex={activeIndex}
               searchError={searchError}

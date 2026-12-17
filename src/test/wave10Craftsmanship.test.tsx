@@ -61,7 +61,7 @@ describe('Wave 10 — Workstream 1: Overview Hero Spread & Slim HouseSubNav', ()
     );
 
     const subTablist = screen.getByRole('tablist', { name: /Our House/i });
-    expect(within(subTablist).getAllByRole('tab')).toHaveLength(5);
+    expect(within(subTablist).getAllByRole('tab')).toHaveLength(6);
     expect(screen.getByRole('button', { name: 'Print Dossier' })).toBeTruthy();
   });
 });

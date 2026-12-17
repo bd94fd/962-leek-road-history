@@ -47,3 +47,7 @@ export const TERRACE_PASSAGE_RECORD_ID = 'terrace-central-passage';
 export function getStoryRecordId(id: string): string {
   return `story-${id}`;
 }
+
+export function getSourceRecordId(id: string): string {
+  return `source-${id}`;
+}

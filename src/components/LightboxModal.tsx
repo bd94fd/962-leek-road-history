@@ -4,11 +4,13 @@ import {
   ChevronDown,
   ChevronLeft,
   ChevronRight,
+  Columns2,
   Copy,
   Download,
   ExternalLink,
   Info,
   Link2,
+  MapPin,
   RotateCcw,
   X,
   ZoomIn,
@@ -16,7 +18,6 @@ import {
 } from 'lucide-react';
 import {
   memo,
-  type KeyboardEvent as ReactKeyboardEvent,
   type PointerEvent as ReactPointerEvent,
   type WheelEvent as ReactWheelEvent,
   useCallback,
@@ -24,12 +25,14 @@ import {
   useRef,
   useState,
 } from 'react';
+import { findComparisonForFile } from '../data/comparisonPairs';
 import type { GalleryItem } from '../data/types';
 import {
   type CitationStyle,
   copyTextToClipboard,
   formatGalleryCitation,
 } from '../utils/citationFormat';
+import { LANDMARK_BY_GALLERY_FILE } from '../utils/galleryFilters';
 import { buildHashState } from '../utils/hashState';
 import {
   clampLightboxPan,
@@ -47,6 +50,8 @@ interface LightboxModalProps {
   item: GalleryItem | null;
   items?: GalleryItem[];
   onNavigate?: (item: GalleryItem) => void;
+  onViewOnMap?: (landmarkId: string) => void;
+  onCompare?: (pairId: string) => void;
   onClose: () => void;
 }
 
@@ -138,6 +143,8 @@ export const LightboxModal = memo(function LightboxModal({
   item,
   items,
   onNavigate,
+  onViewOnMap,
+  onCompare,
   onClose,
 }: LightboxModalProps) {
   const dialogRef = useRef<HTMLDialogElement | null>(null);
@@ -356,7 +363,7 @@ export const LightboxModal = memo(function LightboxModal({
     }
   }, [isOpen, hasGalleryNav]);
 
-  // Keyboard navigation (Escape, ArrowLeft, ArrowRight, Home, End, +, -, 0)
+  // Keyboard navigation (Escape, Arrow keys / Home / End for pan when zoomed or gallery nav, +, -, 0)
   useEffect(() => {
     if (!item) return;
 
@@ -383,20 +390,74 @@ export const LightboxModal = memo(function LightboxModal({
         return;
       }
 
-      const stage = stageRef.current;
-      const isZoomedStageFocused =
-        zoomed &&
-        stage !== null &&
-        (document.activeElement === stage || stage.contains(document.activeElement));
+      if (zoomed && !event.shiftKey) {
+        const stage = stageRef.current;
+        const w = stage?.clientWidth || 800;
+        const h = stage?.clientHeight || 500;
 
-      if (
-        isZoomedStageFocused &&
-        (event.key === 'ArrowLeft' ||
-          event.key === 'ArrowRight' ||
-          event.key === 'Home' ||
-          event.key === 'End')
-      ) {
-        return;
+        const panBy = (dx: number, dy: number) => {
+          setPan((prev) => clampLightboxPan({ x: prev.x + dx, y: prev.y + dy }, scale, w, h));
+          if (stage) {
+            if (typeof stage.scrollBy === 'function') {
+              stage.scrollBy({ left: -dx, top: -dy, behavior: 'auto' });
+            } else {
+              stage.scrollLeft -= dx;
+              stage.scrollTop -= dy;
+            }
+          }
+        };
+
+        if (event.key === 'ArrowUp') {
+          event.preventDefault();
+          panBy(0, PAN_STEP_PX);
+          return;
+        }
+        if (event.key === 'ArrowDown') {
+          event.preventDefault();
+          panBy(0, -PAN_STEP_PX);
+          return;
+        }
+        if (event.key === 'ArrowLeft') {
+          event.preventDefault();
+          panBy(PAN_STEP_PX, 0);
+          return;
+        }
+        if (event.key === 'ArrowRight') {
+          event.preventDefault();
+          panBy(-PAN_STEP_PX, 0);
+          return;
+        }
+        if (event.key === 'Home') {
+          event.preventDefault();
+          setPan({ x: 0, y: 0 });
+          if (stage) {
+            if (typeof stage.scrollTo === 'function') {
+              stage.scrollTo({ left: 0, top: 0, behavior: 'auto' });
+            } else {
+              stage.scrollLeft = 0;
+              stage.scrollTop = 0;
+            }
+          }
+          return;
+        }
+        if (event.key === 'End') {
+          event.preventDefault();
+          const maxPan = clampLightboxPan({ x: -10000, y: -10000 }, scale, w, h);
+          setPan(maxPan);
+          if (stage) {
+            if (typeof stage.scrollTo === 'function') {
+              stage.scrollTo({
+                left: stage.scrollWidth,
+                top: stage.scrollHeight,
+                behavior: 'auto',
+              });
+            } else {
+              stage.scrollLeft = stage.scrollWidth;
+              stage.scrollTop = stage.scrollHeight;
+            }
+          }
+          return;
+        }
       }
 
       if (event.key === 'ArrowLeft' && hasGalleryNav) {
@@ -429,66 +490,6 @@ export const LightboxModal = memo(function LightboxModal({
     applyScale,
     resetViewport,
   ]);
-
-  const handleStageKeyDown = useCallback(
-    (event: ReactKeyboardEvent<HTMLDivElement>) => {
-      if (!zoomed) return;
-      const stage = stageRef.current;
-      if (!stage) return;
-      const w = stage.clientWidth || 800;
-      const h = stage.clientHeight || 500;
-
-      const panBy = (dx: number, dy: number) => {
-        setPan((prev) => clampLightboxPan({ x: prev.x + dx, y: prev.y + dy }, scale, w, h));
-        if (typeof stage.scrollBy === 'function') {
-          stage.scrollBy({ left: -dx, top: -dy, behavior: 'auto' });
-        } else {
-          stage.scrollLeft -= dx;
-          stage.scrollTop -= dy;
-        }
-      };
-
-      if (event.key === 'ArrowUp') {
-        event.preventDefault();
-        event.stopPropagation();
-        panBy(0, PAN_STEP_PX);
-      } else if (event.key === 'ArrowDown') {
-        event.preventDefault();
-        event.stopPropagation();
-        panBy(0, -PAN_STEP_PX);
-      } else if (event.key === 'ArrowLeft') {
-        event.preventDefault();
-        event.stopPropagation();
-        panBy(PAN_STEP_PX, 0);
-      } else if (event.key === 'ArrowRight') {
-        event.preventDefault();
-        event.stopPropagation();
-        panBy(-PAN_STEP_PX, 0);
-      } else if (event.key === 'Home') {
-        event.preventDefault();
-        event.stopPropagation();
-        setPan({ x: 0, y: 0 });
-        if (typeof stage.scrollTo === 'function') {
-          stage.scrollTo({ left: 0, top: 0, behavior: 'auto' });
-        } else {
-          stage.scrollLeft = 0;
-          stage.scrollTop = 0;
-        }
-      } else if (event.key === 'End') {
-        event.preventDefault();
-        event.stopPropagation();
-        const maxPan = clampLightboxPan({ x: -10000, y: -10000 }, scale, w, h);
-        setPan(maxPan);
-        if (typeof stage.scrollTo === 'function') {
-          stage.scrollTo({ left: stage.scrollWidth, top: stage.scrollHeight, behavior: 'auto' });
-        } else {
-          stage.scrollLeft = stage.scrollWidth;
-          stage.scrollTop = stage.scrollHeight;
-        }
-      }
-    },
-    [zoomed, scale]
-  );
 
   const handleStageWheel = useCallback(
     (event: ReactWheelEvent<HTMLDivElement>) => {
@@ -658,6 +659,9 @@ export const LightboxModal = memo(function LightboxModal({
   const isImageFailed = failedFile === item.file;
   const downloadUrl = getLightboxDownloadUrl(item);
   const downloadFilename = getLightboxDownloadFilename(item);
+  const landmarkId = LANDMARK_BY_GALLERY_FILE.get(item.file) ?? null;
+  const comparisonPair = findComparisonForFile(item.file) ?? null;
+  const detailsVisible = !isMobileViewport || mobileDetailsOpen;
 
   return (
     // biome-ignore lint/a11y/useKeyWithClickEvents: native <dialog> handles Escape via onCancel and document keydown; onClick closes on backdrop click
@@ -665,7 +669,7 @@ export const LightboxModal = memo(function LightboxModal({
       ref={dialogRef}
       aria-modal="true"
       aria-labelledby="lightbox-caption"
-      aria-describedby="lightbox-meta"
+      aria-describedby={detailsVisible ? 'lightbox-meta' : undefined}
       onCancel={(e) => {
         e.preventDefault();
         onClose();
@@ -793,13 +797,13 @@ export const LightboxModal = memo(function LightboxModal({
               type="button"
               onClick={goPrev}
               aria-label="Previous image"
-              className="absolute left-2 sm:left-3 top-1/2 -translate-y-1/2 z-10 w-11 h-11 rounded-full bg-[#1E1C1A]/85 border border-white/25 text-white hover:bg-[#9E3B2E] flex items-center justify-center cursor-pointer transition-colors"
+              className="absolute left-2 sm:left-3 top-1/2 -translate-y-1/2 z-10 w-11 h-11 rounded-full bg-[#1E1C1A]/85 border border-white/60 text-white hover:bg-[#9E3B2E] flex items-center justify-center cursor-pointer transition-colors"
             >
               <ChevronLeft className="w-5 h-5" aria-hidden="true" />
             </button>
           )}
 
-          {/* biome-ignore lint/a11y/noStaticElementInteractions: stage handles arrow-key panning, wheel zoom, drag pan, double-click zoom, and touch swipe navigation */}
+          {/* biome-ignore lint/a11y/noStaticElementInteractions: stage handles wheel zoom, drag pan, double-click zoom, and touch swipe navigation */}
           {/* biome-ignore lint/a11y/useAriaPropsSupportedByRole: aria-label is applied only when role="region" is active in zoomed mode */}
           <div
             ref={stageRef}
@@ -809,7 +813,6 @@ export const LightboxModal = memo(function LightboxModal({
             aria-label={
               zoomed ? `Zoomed image stage: ${item.caption}. Use arrow keys to pan.` : undefined
             }
-            onKeyDown={handleStageKeyDown}
             onWheel={handleStageWheel}
             onDoubleClick={() => (zoomed ? resetViewport() : applyScale(2))}
             onPointerDown={handlePointerDown}
@@ -927,7 +930,7 @@ export const LightboxModal = memo(function LightboxModal({
               type="button"
               onClick={goNext}
               aria-label="Next image"
-              className="absolute right-2 sm:right-3 top-1/2 -translate-y-1/2 z-10 w-11 h-11 rounded-full bg-[#1E1C1A]/85 border border-white/25 text-white hover:bg-[#9E3B2E] flex items-center justify-center cursor-pointer transition-colors"
+              className="absolute right-2 sm:right-3 top-1/2 -translate-y-1/2 z-10 w-11 h-11 rounded-full bg-[#1E1C1A]/85 border border-white/60 text-white hover:bg-[#9E3B2E] flex items-center justify-center cursor-pointer transition-colors"
             >
               <ChevronRight className="w-5 h-5" aria-hidden="true" />
             </button>
@@ -1008,12 +1011,6 @@ export const LightboxModal = memo(function LightboxModal({
                   )}
                 </dd>
               </div>
-              <div className="min-w-0">
-                <dt className="inline text-[#DFD8CC]/70">File: </dt>
-                <dd className="inline break-all" title={item.file}>
-                  {item.file}
-                </dd>
-              </div>
             </dl>
             {isMobileViewport && (
               <div data-testid="lightbox-mobile-actions" className="flex items-center gap-2 pt-1">
@@ -1052,6 +1049,26 @@ export const LightboxModal = memo(function LightboxModal({
             )}
             <div className="pt-1 flex flex-wrap items-center justify-between gap-2">
               <div className="flex flex-wrap items-center gap-2">
+                {landmarkId && onViewOnMap && (
+                  <button
+                    type="button"
+                    onClick={() => onViewOnMap(landmarkId)}
+                    className="inline-flex items-center gap-1.5 px-2.5 py-1 min-h-[32px] rounded-lg bg-[#1F4E5F] hover:bg-[#183E4C] text-white text-xs font-semibold cursor-pointer transition-colors"
+                  >
+                    <MapPin className="w-3.5 h-3.5" aria-hidden="true" />
+                    <span>View on map</span>
+                  </button>
+                )}
+                {comparisonPair && onCompare && (
+                  <button
+                    type="button"
+                    onClick={() => onCompare(comparisonPair.id)}
+                    className="inline-flex items-center gap-1.5 px-2.5 py-1 min-h-[32px] rounded-lg bg-[#9E3B2E] hover:bg-[#822F24] text-white text-xs font-semibold cursor-pointer transition-colors"
+                  >
+                    <Columns2 className="w-3.5 h-3.5" aria-hidden="true" />
+                    <span>Compare Then &amp; Now</span>
+                  </button>
+                )}
                 {item.sourceUrl && (
                   <a
                     href={item.sourceUrl}
@@ -1065,21 +1082,28 @@ export const LightboxModal = memo(function LightboxModal({
                   </a>
                 )}
                 <div className="inline-flex items-center gap-1 rounded bg-white/10 p-0.5">
-                  {CITATION_STYLES.map((style) => (
-                    <button
-                      key={style.id}
-                      type="button"
-                      aria-pressed={citationStyle === style.id}
-                      onClick={() => setCitationStyle(style.id)}
-                      className={`px-2 py-0.5 min-h-[24px] rounded text-[11px] font-mono-ref cursor-pointer transition-colors ${
-                        citationStyle === style.id
-                          ? 'bg-[#9E3B2E] text-white'
-                          : 'text-[#DFD8CC] hover:text-white'
-                      }`}
-                    >
-                      {style.label}
-                    </button>
-                  ))}
+                  {/* biome-ignore lint/a11y/useSemanticElements: compact segmented citation format control uses ARIA group */}
+                  <div
+                    role="group"
+                    aria-label="Citation format"
+                    className="inline-flex items-center gap-0.5"
+                  >
+                    {CITATION_STYLES.map((style) => (
+                      <button
+                        key={style.id}
+                        type="button"
+                        aria-pressed={citationStyle === style.id}
+                        onClick={() => setCitationStyle(style.id)}
+                        className={`px-2 py-0.5 min-h-[24px] rounded text-[11px] font-mono-ref cursor-pointer transition-colors ${
+                          citationStyle === style.id
+                            ? 'bg-[#9E3B2E] text-white'
+                            : 'text-[#DFD8CC] hover:text-white'
+                        }`}
+                      >
+                        {style.label}
+                      </button>
+                    ))}
+                  </div>
                   <button
                     type="button"
                     onClick={() => void handleCopyCitation()}
@@ -1107,7 +1131,7 @@ export const LightboxModal = memo(function LightboxModal({
               <span className="hidden sm:inline text-xs font-mono-ref text-[#DFD8CC]/80">
                 {zoomed
                   ? hasGalleryNav
-                    ? '+ / - / 0 Zoom · Drag or Arrows Pan · ← / → Navigate · Esc Close'
+                    ? '+ / - / 0 Zoom · Drag or Arrows Pan · Shift+←/→ Navigate · Esc Close'
                     : '+ / - / 0 Zoom · Drag or Arrows Pan · Esc Close'
                   : hasGalleryNav
                     ? '+ / - Zoom · ← / → Navigate · Esc Close'

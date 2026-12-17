@@ -246,13 +246,13 @@ describe('Wave 8 utilities', () => {
     expect(hospitalEvent?.landmarkId).toBe('bucknall-hospital');
 
     const tourGroups = searchArchive('Loop Line');
-    const tourSection = tourGroups.find((g) => g.section === 'Guided Tours');
+    const tourSection = tourGroups.find((g) => g.section === 'Map · Guided Tours');
     expect(tourSection).toBeTruthy();
     expect(tourSection?.hits[0].tourId).toBe('industrial-mining-railway');
     expect(typeof tourSection?.hits[0].tourStep).toBe('number');
 
     const licGroups = searchArchive('CC BY-SA');
-    expect(licGroups.some((g) => g.section === 'Gallery')).toBe(true);
+    expect(licGroups.some((g) => g.section === 'Pictures')).toBe(true);
   });
 });
 
@@ -305,11 +305,13 @@ describe('Wave 8 UI components', () => {
     // Synced zoom controls work and reset back to 100%
     await user.click(screen.getByRole('button', { name: 'Zoom in comparison' }));
     expect(screen.getByText('150%')).toBeTruthy();
-    await user.click(screen.getByRole('button', { name: 'Reset comparison zoom' }));
+    await user.click(screen.getByRole('button', { name: /reset comparison zoom/i }));
     expect(screen.getByText('100%')).toBeTruthy();
 
     // Lightbox triggers work directly in Wipe mode
-    await user.click(screen.getByRole('button', { name: /Open full-screen historic plate:/i }));
+    await user.click(
+      screen.getByRole('button', { name: /Zoom Then.*open full-screen historic plate/i })
+    );
     expect(onSelectImage).toHaveBeenCalledTimes(1);
 
     await user.click(screen.getByRole('button', { name: /Side-by-Side/i }));
@@ -323,7 +325,7 @@ describe('Wave 8 UI components', () => {
     expect(toggleStage.className).toContain('md:max-w-[calc(min(56vh,460px)*4/3)]');
 
     // Lightbox trigger works in Toggle mode
-    await user.click(screen.getByRole('button', { name: /Open full-screen historic plate:/i }));
+    await user.click(screen.getByRole('button', { name: /Full screen.*historic plate/i }));
     expect(onSelectImage).toHaveBeenCalledTimes(2);
   });
 
@@ -449,7 +451,7 @@ describe('Wave 8 UI components', () => {
     render(<PricesTab onInspectHouse={onInspectHouse} />);
 
     expect(
-      screen.getByRole('img', {
+      screen.getByRole('group', {
         name: /962 Leek Road and Trent Terrace Sold-Price Trend/i,
       })
     ).toBeTruthy();

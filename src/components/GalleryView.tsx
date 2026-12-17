@@ -342,7 +342,7 @@ const GalleryView = memo(function GalleryView({
                   className={`shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[40px] sm:min-h-[36px] rounded-xl border text-xs font-semibold cursor-pointer transition-colors whitespace-nowrap ${
                     filtersOpen || activeSecondaryFilterCount > 0
                       ? 'bg-[#2B3A4A] text-white border-[#2B3A4A]'
-                      : 'bg-[#FAF8F4] border-[#D6CEC2] text-[#1E1C1A] hover:bg-[#EFEAE0]'
+                      : 'bg-[#FAF8F4] border-control-border text-[#1E1C1A] hover:bg-[#EFEAE0]'
                   }`}
                 >
                   <SlidersHorizontal className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
@@ -370,7 +370,7 @@ const GalleryView = memo(function GalleryView({
             ref={filtersPopoverRef}
             id={`${galleryId}-secondary-filters`}
             aria-label="Gallery secondary filters and sort"
-            className="print-hidden popover-reveal absolute right-3 sm:right-4 top-full mt-1.5 z-20 w-[min(calc(100vw-2rem),34rem)] rounded-2xl bg-white border border-[#D6CEC2] shadow-lg p-4 space-y-3.5"
+            className="print-hidden popover-reveal absolute right-3 sm:right-4 top-full mt-1.5 z-20 w-[min(calc(100vw-2rem),34rem)] rounded-2xl bg-white border border-control-border shadow-lg p-4 space-y-3.5"
           >
             <div className="flex items-center justify-between gap-2 pb-2 border-b border-[#EFEAE0]">
               <span className="text-micro-label text-[#57524C]">Filter by Era &amp; Sort</span>
@@ -403,7 +403,7 @@ const GalleryView = memo(function GalleryView({
                       className={`px-2.5 py-1.5 min-h-[40px] sm:min-h-[36px] rounded-full text-xs font-medium tabular-nums border cursor-pointer transition-colors ${
                         active
                           ? 'bg-[#2B3A4A] text-white border-[#2B3A4A]'
-                          : 'bg-[#FAF8F4] text-[#57524C] border-[#D6CEC2] hover:bg-[#EFEAE0]'
+                          : 'bg-[#FAF8F4] text-[#57524C] border-control-border hover:bg-[#EFEAE0]'
                       }`}
                     >
                       {opt.label}
@@ -422,7 +422,7 @@ const GalleryView = memo(function GalleryView({
                   className={`inline-flex items-center gap-1 px-3 py-1.5 min-h-[40px] sm:min-h-[36px] rounded-full text-xs font-medium tabular-nums border cursor-pointer transition-colors ${
                     geoOnly
                       ? 'bg-[#1F4E5F] text-white border-[#1F4E5F]'
-                      : 'bg-[#FAF8F4] text-[#1F4E5F] border-[#D6CEC2] hover:bg-[#EFEAE0]'
+                      : 'bg-[#FAF8F4] text-[#1F4E5F] border-control-border hover:bg-[#EFEAE0]'
                   }`}
                 >
                   <MapPin className="w-3.5 h-3.5" aria-hidden="true" />
@@ -453,7 +453,7 @@ const GalleryView = memo(function GalleryView({
                   id="gallery-sort-select"
                   value={sortOrder}
                   onChange={(e) => setSortOrder(e.target.value as GallerySortOrder)}
-                  className="min-h-[40px] sm:min-h-[36px] px-2.5 py-1 rounded-lg bg-[#FAF8F4] border border-[#D6CEC2] text-xs font-medium text-[#1E1C1A]"
+                  className="min-h-[40px] sm:min-h-[36px] px-2.5 py-1 rounded-lg bg-[#FAF8F4] border border-control-border text-xs font-medium text-[#1E1C1A]"
                 >
                   {GALLERY_SORT_OPTIONS.map((opt) => (
                     <option key={opt.value} value={opt.value}>
@@ -493,7 +493,7 @@ const GalleryView = memo(function GalleryView({
                       className={`shrink-0 whitespace-nowrap px-3 py-1.5 min-h-[40px] sm:min-h-[36px] rounded-full text-xs font-semibold tabular-nums border cursor-pointer transition-colors ${
                         active
                           ? 'bg-[#1E1C1A] text-white border-[#1E1C1A]'
-                          : 'bg-[#FAF8F4] text-[#1E1C1A] border-[#D6CEC2] hover:bg-[#EFEAE0]'
+                          : 'bg-[#FAF8F4] text-[#1E1C1A] border-control-border hover:bg-[#EFEAE0]'
                       }`}
                     >
                       {cat} ({count})
@@ -658,7 +658,7 @@ const GalleryView = memo(function GalleryView({
                               e.stopPropagation();
                               setComparePair(comparisonPair.id);
                             }}
-                            className="inline-flex items-center gap-1 px-2 py-1 min-h-[44px] sm:min-h-[40px] rounded bg-[#9E3B2E]/10 text-[#9E3B2E] border border-[#9E3B2E]/30 hover:bg-[#9E3B2E] hover:text-white text-[11px] font-semibold whitespace-nowrap cursor-pointer transition-colors"
+                            className="inline-flex items-center gap-1 px-2 py-1 min-h-[44px] sm:min-h-[40px] rounded bg-[#9E3B2E]/10 text-[#9E3B2E] border border-[#9E3B2E]/75 hover:bg-[#9E3B2E] hover:text-white text-[11px] font-semibold whitespace-nowrap cursor-pointer transition-colors"
                           >
                             <SplitSquareHorizontal
                               className="w-3 h-3 shrink-0"
@@ -675,7 +675,7 @@ const GalleryView = memo(function GalleryView({
                               e.stopPropagation();
                               onJumpToMap(landmarkId);
                             }}
-                            className="inline-flex items-center gap-1 px-2 py-1 min-h-[44px] sm:min-h-[40px] rounded bg-[#1F4E5F]/10 text-[#1F4E5F] border border-[#1F4E5F]/30 hover:bg-[#1F4E5F] hover:text-white text-[11px] font-semibold whitespace-nowrap cursor-pointer transition-colors"
+                            className="inline-flex items-center gap-1 px-2 py-1 min-h-[44px] sm:min-h-[40px] rounded bg-[#1F4E5F]/10 text-[#1F4E5F] border border-[#1F4E5F]/75 hover:bg-[#1F4E5F] hover:text-white text-[11px] font-semibold whitespace-nowrap cursor-pointer transition-colors"
                           >
                             <MapPin className="w-3 h-3 shrink-0" aria-hidden="true" />
                             <span>Map</span>
@@ -705,7 +705,7 @@ const GalleryView = memo(function GalleryView({
                 <button
                   type="button"
                   onClick={() => setVisibleCount(filteredGallery.length)}
-                  className="inline-flex items-center justify-center px-4 py-2 min-h-[44px] sm:min-h-[38px] rounded-xl bg-[#FAF8F4] text-[#1E1C1A] border border-[#D6CEC2] hover:bg-[#EFEAE0] text-xs font-semibold cursor-pointer transition-colors"
+                  className="inline-flex items-center justify-center px-4 py-2 min-h-[44px] sm:min-h-[38px] rounded-xl bg-[#FAF8F4] text-[#1E1C1A] border border-control-border hover:bg-[#EFEAE0] text-xs font-semibold cursor-pointer transition-colors"
                 >
                   Show all remaining ({remainingCount})
                 </button>

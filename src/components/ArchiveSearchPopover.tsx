@@ -1,5 +1,9 @@
 import type { RefObject } from 'react';
-import type { ArchiveSearchGroup, ArchiveSearchHit } from '../utils/archiveSearch';
+import type {
+  ArchiveSearchGroup,
+  ArchiveSearchHit,
+  ArchiveSearchOverflowMode,
+} from '../utils/archiveSearch';
 import type { TabId } from '../utils/hashState';
 
 export type FlatSearchOption =
@@ -13,14 +17,18 @@ export type FlatSearchOption =
       kind: 'overflow';
       optionId: string;
       index: number;
+      providerId: string;
       tab: TabId;
       section: ArchiveSearchGroup['section'];
       count: number;
+      remainingCount: number;
+      overflowMode: ArchiveSearchOverflowMode;
     };
 
 export interface ArchiveSearchPopoverProps {
   query: string;
   groups: ArchiveSearchGroup[];
+  expandedProviders: ReadonlySet<string>;
   totalHits: number;
   activeIndex: number;
   searchError: boolean;
@@ -35,6 +43,7 @@ export interface ArchiveSearchPopoverProps {
 export default function ArchiveSearchPopover({
   query,
   groups,
+  expandedProviders,
   totalHits,
   activeIndex,
   searchError,
@@ -82,84 +91,96 @@ export default function ArchiveSearchPopover({
               (e.g. 956), landmark (e.g. Ivy House), or year (e.g. 1964).
             </div>
           ) : (
-            groups.map((group) => {
-              const groupHeadingId = `archive-search-group-${group.tab}`;
-              const overflowOption = optionIndexByKey.get(`overflow:${group.section}`);
-              return (
-                // biome-ignore lint/a11y/useSemanticElements: WAI-ARIA listbox group requires role="group"
-                <div
-                  key={group.section}
-                  role="group"
-                  aria-labelledby={groupHeadingId}
-                  className="p-2"
-                >
+            <div
+              id="global-archive-search-results"
+              role="listbox"
+              tabIndex={-1}
+              aria-label="Archive search results"
+              className="divide-y divide-[#DFD8CC]"
+            >
+              {groups.map((group) => {
+                const groupHeadingId = `archive-search-group-${group.providerId}`;
+                const isExpanded = expandedProviders.has(group.providerId);
+                const visibleHits = isExpanded ? group.hits : group.hits.slice(0, 6);
+                const overflowOption = optionIndexByKey.get(`overflow:${group.providerId}`);
+                return (
+                  // biome-ignore lint/a11y/useSemanticElements: WAI-ARIA listbox group requires role="group"
                   <div
-                    id={groupHeadingId}
-                    className="px-2 py-1 text-xs font-mono-ref uppercase tracking-wider text-[#9E3B2E] flex items-center justify-between"
+                    key={group.providerId}
+                    role="group"
+                    aria-labelledby={groupHeadingId}
+                    className="p-2"
                   >
-                    <span>{group.section}</span>
-                    <span>{group.hits.length}</span>
-                  </div>
-                  <div className="space-y-0.5">
-                    {group.hits.slice(0, 6).map((hit) => {
-                      const opt = optionIndexByKey.get(`hit:${hit.id}`);
-                      if (!opt) return null;
-                      const isActive = opt.index === activeIndex;
-                      return (
+                    <div
+                      id={groupHeadingId}
+                      className="px-2 py-1 text-xs font-mono-ref uppercase tracking-wider text-[#9E3B2E] flex items-center justify-between"
+                    >
+                      <span>{group.section}</span>
+                      <span>{group.hits.length}</span>
+                    </div>
+                    <div className="space-y-0.5">
+                      {visibleHits.map((hit) => {
+                        const opt = optionIndexByKey.get(`hit:${hit.id}`);
+                        if (!opt) return null;
+                        const isActive = opt.index === activeIndex;
+                        return (
+                          // biome-ignore lint/a11y/useFocusableInteractive: WAI-ARIA 1.2 combobox keeps focus on input via aria-activedescendant
+                          // biome-ignore lint/a11y/useKeyWithClickEvents: keyboard selection is handled by the combobox input
+                          <div
+                            key={hit.id}
+                            ref={(el) => {
+                              optionRefs.current[opt.index] = el;
+                            }}
+                            id={opt.optionId}
+                            role="option"
+                            aria-selected={isActive}
+                            onMouseEnter={() => onSetActiveIndex(opt.index)}
+                            onMouseDown={(e) => e.preventDefault()}
+                            onClick={() => onActivateOption(opt)}
+                            className={`w-full text-left px-2.5 py-2 rounded-lg transition-colors cursor-pointer ${
+                              isActive
+                                ? 'bg-[#EFEAE0] ring-1 ring-[#9E3B2E]/50'
+                                : 'hover:bg-[#F7F4EE]'
+                            }`}
+                          >
+                            <div className="text-sm font-semibold text-[#1E1C1A] leading-snug">
+                              {hit.title}
+                            </div>
+                            <div className="text-xs text-[#57524C] truncate mt-0.5">
+                              {hit.subtitle}
+                            </div>
+                          </div>
+                        );
+                      })}
+                      {overflowOption && overflowOption.kind === 'overflow' && (
                         // biome-ignore lint/a11y/useFocusableInteractive: WAI-ARIA 1.2 combobox keeps focus on input via aria-activedescendant
                         // biome-ignore lint/a11y/useKeyWithClickEvents: keyboard selection is handled by the combobox input
                         <div
-                          key={hit.id}
                           ref={(el) => {
-                            optionRefs.current[opt.index] = el;
+                            optionRefs.current[overflowOption.index] = el;
                           }}
-                          id={opt.optionId}
+                          id={overflowOption.optionId}
                           role="option"
-                          aria-selected={isActive}
-                          onMouseEnter={() => onSetActiveIndex(opt.index)}
+                          aria-selected={overflowOption.index === activeIndex}
+                          onMouseEnter={() => onSetActiveIndex(overflowOption.index)}
                           onMouseDown={(e) => e.preventDefault()}
-                          onClick={() => onActivateOption(opt)}
-                          className={`w-full text-left px-2.5 py-2 rounded-lg transition-colors cursor-pointer ${
-                            isActive
-                              ? 'bg-[#EFEAE0] ring-1 ring-[#9E3B2E]/50'
-                              : 'hover:bg-[#F7F4EE]'
+                          onClick={() => onActivateOption(overflowOption)}
+                          className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs font-mono-ref text-[#2B3A4A] transition-colors cursor-pointer ${
+                            overflowOption.index === activeIndex
+                              ? 'bg-[#EFEAE0] underline ring-1 ring-[#9E3B2E]/50'
+                              : 'hover:bg-[#F7F4EE] hover:underline'
                           }`}
                         >
-                          <div className="text-sm font-semibold text-[#1E1C1A] leading-snug">
-                            {hit.title}
-                          </div>
-                          <div className="text-xs text-[#57524C] truncate mt-0.5">
-                            {hit.subtitle}
-                          </div>
+                          {overflowOption.overflowMode === 'inline-expand'
+                            ? `Show ${overflowOption.remainingCount} more ${overflowOption.remainingCount === 1 ? 'match' : 'matches'} in ${group.section}`
+                            : `View all ${group.hits.length} matches in ${group.section} →`}
                         </div>
-                      );
-                    })}
-                    {overflowOption && (
-                      // biome-ignore lint/a11y/useFocusableInteractive: WAI-ARIA 1.2 combobox keeps focus on input via aria-activedescendant
-                      // biome-ignore lint/a11y/useKeyWithClickEvents: keyboard selection is handled by the combobox input
-                      <div
-                        ref={(el) => {
-                          optionRefs.current[overflowOption.index] = el;
-                        }}
-                        id={overflowOption.optionId}
-                        role="option"
-                        aria-selected={overflowOption.index === activeIndex}
-                        onMouseEnter={() => onSetActiveIndex(overflowOption.index)}
-                        onMouseDown={(e) => e.preventDefault()}
-                        onClick={() => onActivateOption(overflowOption)}
-                        className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs font-mono-ref text-[#2B3A4A] transition-colors cursor-pointer ${
-                          overflowOption.index === activeIndex
-                            ? 'bg-[#EFEAE0] underline ring-1 ring-[#9E3B2E]/50'
-                            : 'hover:bg-[#F7F4EE] hover:underline'
-                        }`}
-                      >
-                        View all {group.hits.length} matches in {group.section} →
-                      </div>
-                    )}
+                      )}
+                    </div>
                   </div>
-                </div>
-              );
-            })
+                );
+              })}
+            </div>
           )}
         </>
       )}

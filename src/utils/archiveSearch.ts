@@ -1,4 +1,5 @@
 import { CHECKLIST, FOLLOW_UP_TASKS, UNCONFIRMED_LEADS } from '../data/checklistData';
+import { COMPARISON_PAIRS } from '../data/comparisonPairs';
 import { GALLERY_ITEMS } from '../data/galleryData';
 import {
   ENRICHED_LOCAL_STORIES,
@@ -16,6 +17,7 @@ import {
 import { AUDIT_CORRECTIONS, KEY_FACTS, OVERVIEW_CONTEXT_ITEMS, VIDEOS } from '../data/overviewData';
 import { TERRACE_EPC_ONLY, TERRACE_SALES } from '../data/pricesData';
 import { MODERN_RESIDENTS, RESIDENTS } from '../data/residentsData';
+import { SOURCES } from '../data/sources';
 import { TERRACE_BAYS } from '../data/terraceLedger';
 import { TIMELINE } from '../data/timelineData';
 import type { GalleryItem } from '../data/types';
@@ -30,6 +32,7 @@ import {
   getOverviewVideoId,
   getPriceRecordId,
   getResidentRecordId,
+  getSourceRecordId,
   getStoryRecordId,
   getTerraceBayRecordId,
   getTimelineRecordId,
@@ -64,6 +67,8 @@ export {
   type StoryAdventureMetadata,
 };
 
+export type ArchiveSearchOverflowMode = 'section-filter' | 'inline-expand';
+
 export interface ArchiveSearchHit {
   id: string;
   focusTargetId?: string;
@@ -76,11 +81,14 @@ export interface ArchiveSearchHit {
   adventureId?: WalkingAdventureId;
   tourId?: string;
   tourStep?: number;
+  comparePairId?: string;
 }
 
 export interface ArchiveSearchGroup {
+  providerId: string;
   section: string;
   tab: TabId;
+  overflowMode: ArchiveSearchOverflowMode;
   hits: ArchiveSearchHit[];
 }
 
@@ -88,6 +96,7 @@ export interface ArchiveSearchProvider {
   id: string;
   section: string;
   tab: TabId;
+  overflowMode?: ArchiveSearchOverflowMode;
   search: (normalizedQuery: string) => ArchiveSearchHit[];
 }
 
@@ -110,12 +119,12 @@ export function matchesStoryQuery(
 export const ARCHIVE_SEARCH_PROVIDERS: readonly ArchiveSearchProvider[] = [
   {
     id: 'stories',
-    section: 'Stories',
+    section: 'Explore · Stories',
     tab: 'explore',
     search: (q) =>
       ENRICHED_LOCAL_STORIES.filter((story) => matchesStoryQuery(story, q)).map((story) => ({
         id: getStoryRecordId(story.id),
-        section: 'Stories',
+        section: 'Explore · Stories',
         tab: 'explore',
         title: story.title,
         subtitle: `${story.era} · ${story.landmark.shortTitle}`,
@@ -124,7 +133,7 @@ export const ARCHIVE_SEARCH_PROVIDERS: readonly ArchiveSearchProvider[] = [
   },
   {
     id: 'walking-trails',
-    section: 'Walking Trails',
+    section: 'Explore · Walking Trails',
     tab: 'explore',
     search: (q) =>
       WALKING_ADVENTURES.filter((adventure) =>
@@ -133,7 +142,7 @@ export const ARCHIVE_SEARCH_PROVIDERS: readonly ArchiveSearchProvider[] = [
           .includes(q)
       ).map((adventure) => ({
         id: `trail-${adventure.id}`,
-        section: 'Walking Trails',
+        section: 'Explore · Walking Trails',
         tab: 'explore',
         title: adventure.title,
         subtitle: `${adventure.subtitle} · ${adventure.durationLabel}`,
@@ -142,7 +151,7 @@ export const ARCHIVE_SEARCH_PROVIDERS: readonly ArchiveSearchProvider[] = [
   },
   {
     id: 'overview',
-    section: 'Overview',
+    section: 'Our House · Overview',
     tab: 'overview',
     search: (q) => {
       const hits: ArchiveSearchHit[] = [];
@@ -150,7 +159,7 @@ export const ARCHIVE_SEARCH_PROVIDERS: readonly ArchiveSearchProvider[] = [
         if (`${fact.label} ${fact.value}`.toLowerCase().includes(q)) {
           hits.push({
             id: getOverviewFactId(fact.label),
-            section: 'Overview',
+            section: 'Our House · Overview',
             tab: 'overview',
             title: `${fact.label}: ${fact.value}`,
             subtitle: 'Our House · Key Fact',
@@ -161,7 +170,7 @@ export const ARCHIVE_SEARCH_PROVIDERS: readonly ArchiveSearchProvider[] = [
         if (`${audit.verdict} ${audit.premise} ${audit.reality}`.toLowerCase().includes(q)) {
           hits.push({
             id: getOverviewAuditId(audit.premise),
-            section: 'Overview',
+            section: 'Our House · Overview',
             tab: 'overview',
             title: `${audit.verdict}: ${audit.premise}`,
             subtitle: audit.reality,
@@ -172,7 +181,7 @@ export const ARCHIVE_SEARCH_PROVIDERS: readonly ArchiveSearchProvider[] = [
         if (`${ctx.heading} ${ctx.searchText}`.toLowerCase().includes(q)) {
           hits.push({
             id: getOverviewContextId(ctx.id),
-            section: 'Overview',
+            section: 'Our House · Overview',
             tab: 'overview',
             title: ctx.heading,
             subtitle: ctx.searchText,
@@ -183,7 +192,7 @@ export const ARCHIVE_SEARCH_PROVIDERS: readonly ArchiveSearchProvider[] = [
         if (`${video.title} ${video.channel} ${video.description}`.toLowerCase().includes(q)) {
           hits.push({
             id: getOverviewVideoId(video.url),
-            section: 'Overview',
+            section: 'Our House · Overview',
             tab: 'overview',
             title: video.title,
             subtitle: `${video.channel} · ${video.description}`,
@@ -195,7 +204,7 @@ export const ARCHIVE_SEARCH_PROVIDERS: readonly ArchiveSearchProvider[] = [
   },
   {
     id: 'terrace',
-    section: 'Terrace',
+    section: 'Our House · Terrace',
     tab: 'terrace',
     search: (q) => {
       const hits: ArchiveSearchHit[] = [];
@@ -211,7 +220,7 @@ export const ARCHIVE_SEARCH_PROVIDERS: readonly ArchiveSearchProvider[] = [
         if (searchable.includes(q)) {
           hits.push({
             id: getTerraceBayRecordId(bay.displayLabel),
-            section: 'Terrace',
+            section: 'Our House · Terrace',
             tab: 'terrace',
             title: `No. ${postalJoined} Leek Road`,
             subtitle: `${blockLabel} · Bay ${bay.bayIndexFromRiver} of 41`,
@@ -221,7 +230,7 @@ export const ARCHIVE_SEARCH_PROVIDERS: readonly ArchiveSearchProvider[] = [
       if ('central passage between no. 978 and no. 980 divider'.includes(q)) {
         hits.push({
           id: TERRACE_PASSAGE_RECORD_ID,
-          section: 'Terrace',
+          section: 'Our House · Terrace',
           tab: 'terrace',
           title: 'Central Passage (Between No. 978 & No. 980)',
           subtitle: 'Pedestrian passage dividing Southern (21 bays) & Northern (20 bays) blocks',
@@ -245,19 +254,19 @@ export const ARCHIVE_SEARCH_PROVIDERS: readonly ArchiveSearchProvider[] = [
   },
   {
     id: 'residents',
-    section: 'Residents',
+    section: 'Our House · Residents',
     tab: 'residents',
     search: (q) => [
       ...RESIDENTS.filter((r) => matchesResidentQuery(r, q)).map((r) => ({
         id: getResidentRecordId(r.oldNo, r.name),
-        section: 'Residents',
+        section: 'Our House · Residents',
         tab: 'residents' as TabId,
         title: `${r.oldNo} Trent Terrace — ${r.name}`,
         subtitle: `${r.dates} · ${r.tradeOrRole}`,
       })),
       ...MODERN_RESIDENTS.filter((r) => matchesModernResidentQuery(r, q)).map((r) => ({
         id: getResidentRecordId(`${r.modernHouseNo} Leek Road`, r.name),
-        section: 'Residents',
+        section: 'Our House · Residents',
         tab: 'residents' as TabId,
         title: `${r.modernHouseNo} Leek Road (Bay ${r.bayIndexFromRiver}) — ${r.name}`,
         subtitle: `${r.dates} · ${r.tradeOrRole}`,
@@ -266,12 +275,12 @@ export const ARCHIVE_SEARCH_PROVIDERS: readonly ArchiveSearchProvider[] = [
   },
   {
     id: 'prices',
-    section: 'Sold Prices',
+    section: 'Our House · Sold Prices',
     tab: 'prices',
     search: (q) =>
       TERRACE_SALES.filter((row) => matchesSaleQuery(row, q)).map((row) => ({
         id: getPriceRecordId(row.houseNo),
-        section: 'Sold Prices',
+        section: 'Our House · Sold Prices',
         tab: 'prices',
         title: `${row.houseNo} Leek Road (${row.area})`,
         subtitle: `Latest: ${row.latest} · ${row.notes}`,
@@ -279,12 +288,12 @@ export const ARCHIVE_SEARCH_PROVIDERS: readonly ArchiveSearchProvider[] = [
   },
   {
     id: 'gallery',
-    section: 'Gallery',
+    section: 'Pictures',
     tab: 'gallery',
     search: (q) =>
       GALLERY_ITEMS.filter((item) => matchesGalleryQuery(item, q)).map((item) => ({
         id: `gallery-${item.file}`,
-        section: 'Gallery',
+        section: 'Pictures',
         tab: 'gallery',
         title: item.caption,
         subtitle: `${item.category} · ${item.date}`,
@@ -292,13 +301,32 @@ export const ARCHIVE_SEARCH_PROVIDERS: readonly ArchiveSearchProvider[] = [
       })),
   },
   {
+    id: 'then-and-now',
+    section: 'Pictures · Then & Now',
+    tab: 'gallery',
+    overflowMode: 'inline-expand',
+    search: (q) =>
+      COMPARISON_PAIRS.filter((pair) =>
+        `${pair.title} ${pair.location} ${pair.beforeLabel} ${pair.afterLabel} ${pair.notes} then and now comparison`
+          .toLowerCase()
+          .includes(q)
+      ).map((pair) => ({
+        id: `compare-${pair.id}`,
+        section: 'Pictures · Then & Now',
+        tab: 'gallery',
+        title: pair.title,
+        subtitle: `${pair.beforeLabel} vs ${pair.afterLabel} · ${pair.location}`,
+        comparePairId: pair.id,
+      })),
+  },
+  {
     id: 'map',
-    section: 'Historic Map',
+    section: 'Map',
     tab: 'map',
     search: (q) => [
       ...MAP_LANDMARKS.filter((landmark) => matchesLandmarkQuery(landmark, q)).map((landmark) => ({
         id: landmark.id,
-        section: 'Historic Map',
+        section: 'Map',
         tab: 'map' as TabId,
         title: landmark.title,
         subtitle: `${landmark.era} · ${landmark.gridRef} · ${landmark.category}`,
@@ -309,8 +337,7 @@ export const ARCHIVE_SEARCH_PROVIDERS: readonly ArchiveSearchProvider[] = [
           .includes(q)
       ).map((bh) => ({
         id: `bgs-borehole-${bh.id}`,
-        focusTargetId: bh.landmarkId,
-        section: 'Historic Map',
+        section: 'Map',
         tab: 'map' as TabId,
         title: `BGS Borehole ${bh.id} — ${bh.series} (${bh.year})`,
         subtitle: `${bh.depthLabel} · ${bh.location}`,
@@ -321,8 +348,7 @@ export const ARCHIVE_SEARCH_PROVIDERS: readonly ArchiveSearchProvider[] = [
           .includes(q)
       ).map((rec) => ({
         id: `statutory-heritage-${rec.id}`,
-        focusTargetId: rec.landmarkId,
-        section: 'Historic Map',
+        section: 'Map',
         tab: 'map' as TabId,
         title: `${rec.name} (${rec.reference})`,
         subtitle: `${rec.designation} · ${rec.distanceNote}`,
@@ -331,8 +357,9 @@ export const ARCHIVE_SEARCH_PROVIDERS: readonly ArchiveSearchProvider[] = [
   },
   {
     id: 'guided-tours',
-    section: 'Guided Tours',
+    section: 'Map · Guided Tours',
     tab: 'map',
+    overflowMode: 'inline-expand',
     search: (q) => {
       const hits: ArchiveSearchHit[] = [];
       for (const tour of GUIDED_TOURS) {
@@ -343,7 +370,7 @@ export const ARCHIVE_SEARCH_PROVIDERS: readonly ArchiveSearchProvider[] = [
           if (stopHaystack.includes(q)) {
             hits.push({
               id: `tour-${tour.id}-${stop.id}`,
-              section: 'Guided Tours',
+              section: 'Map · Guided Tours',
               tab: 'map',
               title: `${tour.shortTitle} · Stop ${stop.stepNumber}: ${stop.title}`,
               subtitle: `${stop.era} · ${stop.layerNote}`,
@@ -358,12 +385,12 @@ export const ARCHIVE_SEARCH_PROVIDERS: readonly ArchiveSearchProvider[] = [
   },
   {
     id: 'checklist',
-    section: 'Checklist',
+    section: 'Our House · Checklist',
     tab: 'checklist',
     search: (q) =>
       CHECKLIST.filter((item) => matchesChecklistQuery(item, q)).map((item) => ({
         id: getChecklistRecordId(item.id),
-        section: 'Checklist',
+        section: 'Our House · Checklist',
         tab: 'checklist',
         title: item.title,
         subtitle: `${item.priority} · ${item.reference}`,
@@ -371,7 +398,7 @@ export const ARCHIVE_SEARCH_PROVIDERS: readonly ArchiveSearchProvider[] = [
   },
   {
     id: 'unverified-leads',
-    section: 'Unverified Leads',
+    section: 'Our House · Leads to Check',
     tab: 'checklist',
     search: (q) => {
       const hits: ArchiveSearchHit[] = [];
@@ -379,10 +406,10 @@ export const ARCHIVE_SEARCH_PROVIDERS: readonly ArchiveSearchProvider[] = [
         if (matchesUnconfirmedLeadQuery(lead, q)) {
           hits.push({
             id: getLeadRecordId(lead.id),
-            section: 'Unverified Leads',
+            section: 'Our House · Leads to Check',
             tab: 'checklist',
             title: lead.title,
-            subtitle: `Unverified Lead · ${lead.repositoryCode} · ${lead.archiveReference}`,
+            subtitle: `Lead to check · ${lead.repositoryCode} · ${lead.archiveReference}`,
           });
         }
       }
@@ -390,15 +417,39 @@ export const ARCHIVE_SEARCH_PROVIDERS: readonly ArchiveSearchProvider[] = [
         if (matchesFollowUpTaskQuery(task, q)) {
           hits.push({
             id: getFollowUpRecordId(task.id),
-            section: 'Unverified Leads',
+            section: 'Our House · Leads to Check',
             tab: 'checklist',
             title: task.subject,
-            subtitle: `Pending Follow-Up · ${task.repositoryCode} · ${task.archiveReference}`,
+            subtitle: `Archive follow-up · ${task.repositoryCode} · ${task.archiveReference}`,
           });
         }
       }
       return hits;
     },
+  },
+  {
+    id: 'archival-sources',
+    section: 'Our House · Sources',
+    tab: 'sources',
+    overflowMode: 'inline-expand',
+    search: (q) =>
+      Object.values(SOURCES)
+        .filter((src) => {
+          const ref = 'archiveRef' in src ? (src.archiveRef ?? '') : '';
+          return `${src.id} ${src.label} ${src.repository} ${ref} ${src.sourceTier}`
+            .toLowerCase()
+            .includes(q);
+        })
+        .map((src) => {
+          const ref = 'archiveRef' in src ? (src.archiveRef ?? '') : '';
+          return {
+            id: getSourceRecordId(src.id),
+            section: 'Our House · Sources',
+            tab: 'sources',
+            title: src.label,
+            subtitle: `${src.repository}${ref ? ` · ${ref}` : ''}`,
+          };
+        }),
   },
 ];
 
@@ -410,7 +461,13 @@ export function searchArchive(rawQuery: string): ArchiveSearchGroup[] {
   for (const provider of ARCHIVE_SEARCH_PROVIDERS) {
     const hits = provider.search(q);
     if (hits.length > 0) {
-      groups.push({ section: provider.section, tab: provider.tab, hits });
+      groups.push({
+        providerId: provider.id,
+        section: provider.section,
+        tab: provider.tab,
+        overflowMode: provider.overflowMode ?? 'section-filter',
+        hits,
+      });
     }
   }
   return groups;

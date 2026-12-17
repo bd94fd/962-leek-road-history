@@ -1232,7 +1232,7 @@ describe('HistoricMapTab component', () => {
           /^https:\/\/api\.bgs\.ac\.uk\/sobi-scans\/v1\/borehole\/scans\/items\//
         );
       } else {
-        expect(bh.depthLabel).toMatch(/unrecorded/i);
+        expect(bh.depthLabel).toBe('Depth not listed');
       }
     }
 
@@ -1319,9 +1319,7 @@ describe('HistoricMapTab component', () => {
     // 2. More menu exposes Copy Link and NLS Side-by-Side
     const moreBtn = screen.getByRole('button', { name: /^More$/i });
     await user.click(moreBtn);
-    expect(
-      screen.getByRole('menuitem', { name: /Copy shareable link to current map view/i })
-    ).toBeTruthy();
+    expect(screen.getByRole('menuitem', { name: /Copy Link to current map view/i })).toBeTruthy();
     expect(
       screen.getByRole('menuitem', { name: /NLS Side-by-Side/i }).getAttribute('href')
     ).toContain('maps.nls.uk');

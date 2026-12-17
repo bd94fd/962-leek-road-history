@@ -101,7 +101,18 @@ export default function ExploreTab({
   const [fullMatcher, setFullMatcher] = useState<FullStoryMatcher | null>(null);
   const [showAllFilms, setShowAllFilms] = useState(false);
   const [allFilms, setAllFilms] = useState<readonly VideoLink[] | null>(null);
+  const [confirmingReset, setConfirmingReset] = useState(false);
+  const [undoSnapshot, setUndoSnapshot] = useState<string[] | null>(null);
+  const undoTimerRef = useRef<number | null>(null);
   const storiesSectionRef = useRef<HTMLElement | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (undoTimerRef.current !== null && typeof window !== 'undefined') {
+        window.clearTimeout(undoTimerRef.current);
+      }
+    };
+  }, []);
 
   // Sync external search query (e.g. "View all in Explore" or URL #q=)
   useEffect(() => {
@@ -166,6 +177,7 @@ export default function ExploreTab({
   }, [showAllFilms, allFilms]);
 
   const {
+    spottedIds,
     isSpotted,
     spottedCount,
     totalCount,
@@ -173,7 +185,36 @@ export default function ExploreTab({
     trailProgress,
     getTrailCount,
     resetPassport,
+    restorePassport,
   } = useWalkPassport();
+
+  const handleConfirmResetPassport = () => {
+    const snapshot = [...spottedIds];
+    resetPassport();
+    setConfirmingReset(false);
+    if (snapshot.length > 0) {
+      setUndoSnapshot(snapshot);
+      if (undoTimerRef.current !== null && typeof window !== 'undefined') {
+        window.clearTimeout(undoTimerRef.current);
+      }
+      if (typeof window !== 'undefined') {
+        undoTimerRef.current = window.setTimeout(() => {
+          setUndoSnapshot(null);
+          undoTimerRef.current = null;
+        }, 10000);
+      }
+    }
+  };
+
+  const handleUndoResetPassport = () => {
+    if (!undoSnapshot) return;
+    if (undoTimerRef.current !== null && typeof window !== 'undefined') {
+      window.clearTimeout(undoTimerRef.current);
+      undoTimerRef.current = null;
+    }
+    restorePassport(undoSnapshot);
+    setUndoSnapshot(null);
+  };
 
   const featuredStory = LOCAL_STORY_SUMMARIES[0];
   const heroPhoto = EXPLORE_MEDIA[featuredStory.heroImageFile];
@@ -299,7 +340,7 @@ export default function ExploreTab({
               <button
                 type="button"
                 onClick={() => onSelectTab('map')}
-                className="inline-flex items-center justify-center gap-2 px-5 py-3 min-h-[48px] rounded-2xl bg-white/15 text-white border border-white/30 hover:bg-white/25 backdrop-blur-sm text-sm font-semibold transition-colors cursor-pointer"
+                className="inline-flex items-center justify-center gap-2 px-5 py-3 min-h-[48px] rounded-2xl bg-white/15 text-white border border-white/60 hover:bg-white/25 backdrop-blur-sm text-sm font-semibold transition-colors cursor-pointer focus-visible:outline-[#F7F4EE]"
               >
                 <MapIcon className="w-4 h-4 shrink-0" aria-hidden="true" />
                 <span>Open Time Travel Map</span>
@@ -390,7 +431,11 @@ export default function ExploreTab({
                         prev === trail.adventureId ? null : trail.adventureId
                       )
                     }
-                    aria-label={`${trail.title} badge: ${trail.spotted} of ${trail.total} spotted${trail.completed ? ' (completed)' : ''}`}
+                    aria-label={
+                      trail.completed
+                        ? `${trail.title} badge: ${trail.spotted} of ${trail.total} spotted (completed)`
+                        : undefined
+                    }
                     className={`w-12 h-12 rounded-full flex flex-col items-center justify-center border-2 transition-[background-color,border-color,color,box-shadow] cursor-pointer shadow-inner ${
                       trail.completed
                         ? 'text-white border-white/60 shadow-sm stamp-pop'
@@ -401,9 +446,13 @@ export default function ExploreTab({
                     {trail.completed ? (
                       <Check className="w-5 h-5" aria-hidden="true" />
                     ) : (
-                      <span className="text-[11px] font-bold tabular-nums">
-                        {trail.spotted}/{trail.total}
-                      </span>
+                      <>
+                        <span className="sr-only">{trail.title} badge: </span>
+                        <span className="text-[11px] font-bold tabular-nums">
+                          {trail.spotted}/{trail.total}
+                        </span>
+                        <span className="sr-only"> spotted</span>
+                      </>
                     )}
                   </button>
                   <span className="text-[10px] font-semibold text-[#57524C] max-w-[74px] text-center leading-tight line-clamp-1">
@@ -413,18 +462,67 @@ export default function ExploreTab({
               ))}
             </ul>
 
-            {spottedCount > 0 && (
-              <button
-                type="button"
-                onClick={resetPassport}
-                className="inline-flex items-center gap-1 px-3 py-2 min-h-[40px] rounded-full bg-[#F8F5EE] text-[#57524C] border border-control-border hover:text-[#1F1C18] hover:bg-white text-xs font-semibold transition-colors cursor-pointer"
-              >
-                <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
-                <span>Reset</span>
-              </button>
-            )}
+            {spottedCount > 0 &&
+              (confirmingReset ? (
+                <span className="inline-flex flex-wrap items-center gap-1.5 rounded-full bg-[#9E3B2E]/10 border border-[#9E3B2E] px-3 py-1 text-xs">
+                  <span className="font-semibold text-[#9E3B2E]">Reset all stamps?</span>
+                  <button
+                    type="button"
+                    onClick={handleConfirmResetPassport}
+                    className="px-2.5 py-1 min-h-[32px] rounded-full bg-[#9E3B2E] text-white font-semibold hover:bg-[#822F24] cursor-pointer"
+                  >
+                    Confirm reset
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setConfirmingReset(false)}
+                    className="px-2.5 py-1 min-h-[32px] rounded-full bg-white border border-control-border text-[#1E1C1A] font-semibold hover:bg-[#EFEAE0] cursor-pointer"
+                  >
+                    Cancel
+                  </button>
+                </span>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => setConfirmingReset(true)}
+                  className="inline-flex items-center gap-1 px-3 py-2 min-h-[40px] rounded-full bg-[#F8F5EE] text-[#57524C] border border-control-border hover:text-[#1F1C18] hover:bg-white text-xs font-semibold transition-colors cursor-pointer"
+                >
+                  <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
+                  <span>Reset</span>
+                </button>
+              ))}
           </div>
         </div>
+
+        {/* Temporary Undo Banner after Stamp Book Reset */}
+        {undoSnapshot && spottedCount === 0 && (
+          <div
+            role="status"
+            aria-live="polite"
+            className="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 rounded-2xl bg-white border border-control-border text-xs sm:text-sm text-[#1F1C18]"
+          >
+            <span>
+              Walk Stamp Book cleared ({undoSnapshot.length}{' '}
+              {undoSnapshot.length === 1 ? 'stamp' : 'stamps'}).
+            </span>
+            <div className="flex items-center gap-2 shrink-0">
+              <button
+                type="button"
+                onClick={handleUndoResetPassport}
+                className="px-3 py-1.5 min-h-[36px] rounded-full bg-[#2B3A4A] text-white font-semibold hover:bg-[#1E2A36] cursor-pointer"
+              >
+                Undo reset
+              </button>
+              <button
+                type="button"
+                onClick={() => setUndoSnapshot(null)}
+                className="px-2.5 py-1.5 min-h-[36px] rounded-full text-[#57524C] hover:text-[#1F1C18] hover:bg-[#EFEAE0] font-semibold cursor-pointer"
+              >
+                Dismiss
+              </button>
+            </div>
+          </div>
+        )}
 
         {/* Celebratory Banner when a Trail or All 13 Clues are Completed */}
         {(allCompleted || completedTrails.length > 0) && (
@@ -803,7 +901,7 @@ export default function ExploreTab({
                             e.stopPropagation();
                             onJumpToCompare(comparisonPairId);
                           }}
-                          className="relative z-10 inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[40px] rounded-xl bg-[#F8F5EE] text-[#1F4E5F] border border-[#D8CEBC] hover:bg-[#EDE6D6] hover:border-[#B6A78E] text-xs font-semibold cursor-pointer transition-colors"
+                          className="relative z-10 inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[40px] rounded-xl bg-[#F8F5EE] text-[#1F4E5F] border border-control-border hover:bg-[#EDE6D6] hover:border-[#1F4E5F] text-xs font-semibold cursor-pointer transition-colors"
                         >
                           <Columns2 className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                           <span>Compare Then &amp; Now</span>

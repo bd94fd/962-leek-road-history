@@ -302,20 +302,17 @@ export default function PricesTab({
     );
   };
 
-  // Container-matched SVG coordinate helpers (renders at crisp 1:1 CSS pixels)
-  const SVG_W = Math.max(300, Math.round(chartWidth));
-  const isNarrowChart = SVG_W < 440;
+  // Container-matched SVG coordinate helpers (floored at 480px with horizontal scroll on narrow mobile)
+  const SVG_W = Math.max(480, Math.round(chartWidth));
   const showInPlotAvgLabels = SVG_W >= 480;
-  const SVG_H = isNarrowChart ? 250 : 270;
-  const PAD_L = isNarrowChart ? 44 : 56;
+  const SVG_H = 270;
+  const PAD_L = 56;
   const PAD_R = 16;
   const PAD_T = 22;
   const PAD_B = 34;
   const plotW = SVG_W - PAD_L - PAD_R;
   const plotH = SVG_H - PAD_T - PAD_B;
-  const xAxisYears = isNarrowChart
-    ? [1995, 2005, 2015, 2026]
-    : [1995, 2000, 2005, 2010, 2015, 2020, 2026];
+  const xAxisYears = [1995, 2000, 2005, 2010, 2015, 2020, 2026];
 
   const xForYear = (yr: number) =>
     PAD_L + ((yr - chartData.minYear) / (chartData.maxYear - chartData.minYear)) * plotW;
@@ -394,11 +391,13 @@ export default function PricesTab({
         </div>
 
         <div className="rounded-lg bg-[#F7F4EE] border border-[#DFD8CC] p-3">
-          <div ref={chartContainerRef} className="w-full">
+          <div ref={chartContainerRef} className="w-full overflow-x-auto print:overflow-visible">
+            {/* biome-ignore lint/a11y/useSemanticElements: interactive SVG chart uses ARIA group to expose nested data-point buttons */}
             <svg
               viewBox={`0 0 ${SVG_W} ${SVG_H}`}
-              role="img"
+              role="group"
               aria-labelledby="prices-trend-title prices-trend-desc"
+              style={isPrinting ? undefined : { minWidth: `${SVG_W}px` }}
               className="w-full h-auto block overflow-visible"
             >
               <title id="prices-trend-title">
@@ -574,7 +573,7 @@ export default function PricesTab({
                       onBlur={() =>
                         setHoveredChartPointId((prev) => (prev === pt.id ? null : prev))
                       }
-                      className="cursor-pointer focus:outline-none"
+                      className="cursor-pointer focus-visible:stroke-[#2B3A4A] focus-visible:stroke-[2.5]"
                     />
                     <circle
                       cx={cx}
@@ -634,7 +633,7 @@ export default function PricesTab({
                       onBlur={() =>
                         setHoveredChartPointId((prev) => (prev === pt.id ? null : prev))
                       }
-                      className="cursor-pointer focus:outline-none"
+                      className="cursor-pointer focus-visible:stroke-[#2B3A4A] focus-visible:stroke-[2.5]"
                     />
                     <circle
                       cx={cx}

@@ -41,15 +41,15 @@ describe('Phase 2A — OSGB36 grid conversion, quarantined leads UI, Firecrawl c
     expect(titles).toContain('Proctor');
 
     const proctorGroups = searchArchive('Proctor');
-    expect(proctorGroups.some((g) => g.section === 'Residents')).toBe(false);
-    const leadGroup = proctorGroups.find((g) => g.section === 'Unverified Leads');
+    expect(proctorGroups.some((g) => g.section === 'Our House · Residents')).toBe(false);
+    const leadGroup = proctorGroups.find((g) => g.section === 'Our House · Leads to Check');
     expect(leadGroup).toBeDefined();
     expect(leadGroup?.tab).toBe('checklist');
     expect(leadGroup?.hits.length).toBeGreaterThan(0);
 
     const matthewsGroups = searchArchive('Matthews');
-    expect(matthewsGroups.some((g) => g.section === 'Residents')).toBe(false);
-    expect(matthewsGroups.some((g) => g.section === 'Unverified Leads')).toBe(true);
+    expect(matthewsGroups.some((g) => g.section === 'Our House · Residents')).toBe(false);
+    expect(matthewsGroups.some((g) => g.section === 'Our House · Leads to Check')).toBe(true);
   });
 
   it('renders quarantined Unverified Leads & Follow-Up Queue inside ChecklistTab with type filters and badges', async () => {
@@ -57,30 +57,30 @@ describe('Phase 2A — OSGB36 grid conversion, quarantined leads UI, Firecrawl c
     render(<ChecklistTab />);
 
     expect(
-      screen.getByRole('heading', { level: 2, name: /Unverified Leads & Follow-Up Queue/i })
+      screen.getByRole('heading', { level: 2, name: /Leads Still Being Checked/i })
     ).toBeTruthy();
-    expect(screen.getAllByText(/Unverified Lead: Secondary Source Only/i).length).toBe(
-      UNCONFIRMED_LEADS.length
+    expect(screen.getAllByText(/^Needs original record$/i).length).toBe(
+      UNCONFIRMED_LEADS.length + 1
     );
-    expect(screen.getAllByText(/Pending Follow-Up/i).length).toBe(FOLLOW_UP_TASKS.length);
+    expect(screen.getAllByText(/^Open archive check$/i).length).toBe(FOLLOW_UP_TASKS.length);
 
     await user.click(
       screen.getByRole('button', {
-        name: new RegExp(`Unverified Leads \\(${UNCONFIRMED_LEADS.length}\\)`),
+        name: new RegExp(`Leads to Check \\(${UNCONFIRMED_LEADS.length}\\)`),
       })
     );
-    expect(screen.queryAllByText(/Pending Follow-Up/i)).toHaveLength(0);
-    expect(screen.getAllByText(/Unverified Lead: Secondary Source Only/i).length).toBe(
-      UNCONFIRMED_LEADS.length
+    expect(screen.queryAllByText(/^Open archive check$/i)).toHaveLength(0);
+    expect(screen.getAllByText(/^Needs original record$/i).length).toBe(
+      UNCONFIRMED_LEADS.length + 1
     );
 
     await user.click(
       screen.getByRole('button', {
-        name: new RegExp(`Follow-Up Tasks \\(${FOLLOW_UP_TASKS.length}\\)`),
+        name: new RegExp(`Open Checks \\(${FOLLOW_UP_TASKS.length}\\)`),
       })
     );
-    expect(screen.queryAllByText(/Unverified Lead: Secondary Source Only/i)).toHaveLength(0);
-    expect(screen.getAllByText(/Pending Follow-Up/i).length).toBe(FOLLOW_UP_TASKS.length);
+    expect(screen.getAllByText(/^Needs original record$/i)).toHaveLength(1);
+    expect(screen.getAllByText(/^Open archive check$/i).length).toBe(FOLLOW_UP_TASKS.length);
   });
 
   it('falls back to WEB_SECONDARY, validates sourceIds against sources.ts, formats structured Firecrawl extractions, and blocks excluded TNA IDs', async () => {

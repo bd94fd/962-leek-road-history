@@ -85,12 +85,16 @@ export default function TimelineTab({
   );
 
   const [keyword, setKeyword] = useState(initialQuery ?? '');
+  const [scanDensity, setScanDensity] = useState<'detailed' | 'compact'>('detailed');
+  const [expandedCompactIds, setExpandedCompactIds] = useState<ReadonlySet<string>>(
+    () => new Set()
+  );
   const [activeEventId, setActiveEventId] = useState<string | null>(null);
   const [overrideMapFile, setOverrideMapFile] = useState<{
     era: TimelineEraFilter;
     file: string;
   } | null>(null);
-  const [mobileEraMapOpen, setMobileEraMapOpen] = useState(true);
+  const [mobileEraMapOpen, setMobileEraMapOpen] = useState(false);
   const listRef = useRef<HTMLDivElement | null>(null);
   const searchInputRef = useRef<HTMLInputElement | null>(null);
   const lastQueryFocusNonceRef = useRef(0);
@@ -226,21 +230,59 @@ export default function TimelineTab({
         </p>
       </div>
 
-      {/* Filter Toolbar */}
-      <div className="print-hidden space-y-3 pt-1 pb-2 border-b border-[#DFD8CC]">
-        <div className="flex flex-col sm:flex-row sm:items-center gap-3 justify-between">
-          <SearchInput
-            id="timeline-search"
-            inputRef={searchInputRef}
-            label="Filter timeline events by keyword"
-            value={keyword}
-            onChange={handleKeywordChange}
-            placeholder="Filter timeline by keyword or year…"
-            clearLabel="Clear timeline filter"
-          />
+      {/* Keyword Filter */}
+      <div className="print-hidden pt-1">
+        <SearchInput
+          id="timeline-search"
+          inputRef={searchInputRef}
+          label="Filter timeline events by keyword"
+          value={keyword}
+          onChange={handleKeywordChange}
+          placeholder="Filter timeline by keyword or year…"
+          clearLabel="Clear timeline filter"
+        />
+      </div>
+
+      {/* Sticky Era Filter & Density Strip */}
+      <div
+        data-testid="timeline-sticky-era-bar"
+        className="print-hidden sticky top-0 md:top-[var(--sticky-nav-height,57px)] z-20 -mx-6 px-6 py-2.5 bg-white/95 backdrop-blur-sm border-y border-[#DFD8CC] space-y-2"
+      >
+        <div className="flex flex-wrap items-center justify-between gap-2">
           <span className="text-xs font-mono-ref text-[#57524C]" aria-live="polite" role="status">
             Showing {filteredEvents.length} of {TIMELINE.length} chronological entries
           </span>
+          {/* biome-ignore lint/a11y/useSemanticElements: segmented scan density toggle uses ARIA group */}
+          <div
+            role="group"
+            aria-label="Timeline scan density"
+            className="inline-flex items-center rounded-lg bg-[#F7F4EE] p-0.5 border border-control-border"
+          >
+            <button
+              type="button"
+              aria-pressed={scanDensity === 'detailed'}
+              onClick={() => setScanDensity('detailed')}
+              className={`px-3 py-1 min-h-[36px] rounded-md text-xs font-semibold transition-colors cursor-pointer ${
+                scanDensity === 'detailed'
+                  ? 'bg-[#2B3A4A] text-white shadow-xs'
+                  : 'text-[#57524C] hover:text-[#1E1C1A]'
+              }`}
+            >
+              Detailed
+            </button>
+            <button
+              type="button"
+              aria-pressed={scanDensity === 'compact'}
+              onClick={() => setScanDensity('compact')}
+              className={`px-3 py-1 min-h-[36px] rounded-md text-xs font-semibold transition-colors cursor-pointer ${
+                scanDensity === 'compact'
+                  ? 'bg-[#2B3A4A] text-white shadow-xs'
+                  : 'text-[#57524C] hover:text-[#1E1C1A]'
+              }`}
+            >
+              Compact
+            </button>
+          </div>
         </div>
 
         <HorizontalScrollStrip
@@ -269,7 +311,7 @@ export default function TimelineTab({
                   className={`shrink-0 whitespace-nowrap px-3.5 py-2 min-h-[40px] rounded-full text-xs font-medium border cursor-pointer transition-colors ${
                     active
                       ? 'bg-[#2B3A4A] text-white border-[#2B3A4A]'
-                      : 'bg-[#EFEAE0] text-[#1E1C1A] border-[#8C8377] hover:bg-[#DFD8CC]'
+                      : 'bg-[#EFEAE0] text-[#1E1C1A] border-control-border hover:bg-[#DFD8CC]'
                   }`}
                 >
                   {era} ({count})
@@ -291,12 +333,12 @@ export default function TimelineTab({
               {focusedEvent.year} — {focusedEvent.title}
             </strong>
           </span>
-          <div className="flex items-center gap-3 shrink-0">
+          <div className="flex items-center gap-2 shrink-0">
             {onReturnToSearch && (
               <button
                 type="button"
                 onClick={onReturnToSearch}
-                className="font-semibold text-[#2B3A4A] hover:underline cursor-pointer min-h-[24px] py-0.5"
+                className="font-semibold text-[#2B3A4A] hover:underline cursor-pointer min-h-[36px] px-2 py-1"
               >
                 Return to search
               </button>
@@ -305,7 +347,7 @@ export default function TimelineTab({
               <button
                 type="button"
                 onClick={onClearFocus}
-                className="font-semibold text-[#9E3B2E] hover:underline cursor-pointer min-h-[24px] py-0.5"
+                className="font-semibold text-[#9E3B2E] hover:underline cursor-pointer min-h-[36px] px-2 py-1"
               >
                 Dismiss highlight
               </button>
@@ -338,12 +380,32 @@ export default function TimelineTab({
               const recordId = getTimelineRecordId(ev.id);
               const isFocused = focusedItemId === recordId;
               const isSynced = activeEventId === ev.id;
+              const isCompactRow =
+                !isPrinting &&
+                scanDensity === 'compact' &&
+                !isFocused &&
+                !expandedCompactIds.has(ev.id);
+              const isExpandedFromCompact =
+                !isPrinting &&
+                scanDensity === 'compact' &&
+                (isFocused || expandedCompactIds.has(ev.id));
               const evidenceFiles = TIMELINE_EVIDENCE[ev.id] ?? [];
               const evidenceItems = resolveEvidenceItems(evidenceFiles);
               const leadPhoto = evidenceItems[0] ?? null;
               const landmarkId = ev.landmarkId;
               const landmark = landmarkId ? (LANDMARKS_BY_ID.get(landmarkId) ?? null) : null;
               const walk = landmark ? getWalkingDistanceFromHome(landmark.lat, landmark.lon) : null;
+              const toggleCompactExpand = () => {
+                setExpandedCompactIds((prev) => {
+                  const next = new Set(prev);
+                  if (next.has(ev.id)) {
+                    next.delete(ev.id);
+                  } else {
+                    next.add(ev.id);
+                  }
+                  return next;
+                });
+              };
 
               return (
                 <article
@@ -352,7 +414,9 @@ export default function TimelineTab({
                   tabIndex={-1}
                   onMouseEnter={() => setActiveEventId(ev.id)}
                   onFocus={() => setActiveEventId(ev.id)}
-                  className={`relative scroll-target-record rounded-xl border transition-colors p-4 sm:p-5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2B3A4A] ${
+                  className={`relative scroll-target-record rounded-xl border transition-colors ${
+                    isCompactRow ? 'px-3.5 py-2.5 sm:px-4 sm:py-3' : 'p-4 sm:p-5'
+                  } focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2B3A4A] ${
                     isFocused
                       ? 'bg-[#9E3B2E]/10 border-[#9E3B2E] ring-2 ring-[#9E3B2E]'
                       : isSynced
@@ -362,129 +426,181 @@ export default function TimelineTab({
                 >
                   <span
                     aria-hidden="true"
-                    className="absolute -left-[25px] sm:-left-[33px] top-5 w-3.5 h-3.5 rounded-full bg-[#9E3B2E] ring-4 ring-white"
+                    className={`absolute -left-[25px] sm:-left-[33px] ${
+                      isCompactRow ? 'top-3.5' : 'top-5'
+                    } w-3.5 h-3.5 rounded-full bg-[#9E3B2E] ring-4 ring-white`}
                   />
 
-                  <div className="flex flex-col md:flex-row gap-4">
-                    {leadPhoto &&
-                      (() => {
-                        const useLeadMatte = shouldUseArchivalMatte(leadPhoto.variant, 4 / 3);
-                        return (
-                          <div className="md:w-44 shrink-0">
-                            <button
-                              type="button"
-                              onClick={() => onSelectImage?.(leadPhoto, evidenceItems)}
-                              aria-label={`Inspect archival photograph: ${leadPhoto.caption}`}
-                              className={`aspect-[4/3] w-full rounded-lg overflow-hidden border border-[#DFD8CC] group cursor-pointer focus-visible:outline-[#2B3A4A] ${
-                                useLeadMatte
-                                  ? 'flex items-center justify-center bg-[#EFEAE0]/70 p-1.5'
-                                  : 'block bg-[#EFEAE0]'
-                              }`}
-                            >
-                              <ResponsivePicture
-                                file={leadPhoto.file}
-                                alt={leadPhoto.alt}
-                                variant={leadPhoto.variant}
-                                mode="thumbnail"
-                                sizes="(min-width: 768px) 176px, 92vw"
-                                width={leadPhoto.variant?.width ?? 480}
-                                height={leadPhoto.variant?.height ?? 320}
-                                loading={isPrinting ? 'eager' : 'lazy'}
-                                decoding="async"
-                                pictureClassName={
-                                  useLeadMatte
-                                    ? 'flex items-center justify-center w-full h-full'
-                                    : 'block w-full h-full'
-                                }
-                                className={
-                                  useLeadMatte
-                                    ? 'max-w-full max-h-full w-auto h-auto object-contain group-hover:scale-[1.01] transition-transform duration-200 motion-reduce:transform-none'
-                                    : 'w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-200 motion-reduce:transform-none'
-                                }
-                              />
-                            </button>
-                          </div>
-                        );
-                      })()}
-
-                    <div className="min-w-0 flex-1 space-y-2">
-                      <div className="flex flex-wrap items-center gap-1.5">
-                        <span className="text-xs font-bold tabular-nums px-2.5 py-0.5 rounded-full bg-[#1E1C1A] text-white">
-                          {ev.year}
-                        </span>
-                        <span className="text-xs font-medium tabular-nums px-2.5 py-0.5 rounded-full bg-[#EFEAE0] text-[#57524C]">
-                          {ev.era}
-                        </span>
-                        {walk && (
-                          <span className="inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-0.5 rounded-full bg-white border border-[#E5DEC9] text-[#1F4E5F]">
-                            <Footprints
-                              className="w-3 h-3 text-[#9E3B2E] shrink-0"
-                              aria-hidden="true"
-                            />
-                            <span>{walk.shortLabel}</span>
+                  {isCompactRow ? (
+                    <div className="flex items-start justify-between gap-3">
+                      <div className="min-w-0 flex-1 space-y-1">
+                        <div className="flex flex-wrap items-center gap-1.5">
+                          <span className="text-xs font-bold tabular-nums px-2 py-0.5 rounded-full bg-[#1E1C1A] text-white">
+                            {ev.year}
                           </span>
-                        )}
+                          <span className="text-xs font-medium tabular-nums px-2 py-0.5 rounded-full bg-[#EFEAE0] text-[#57524C]">
+                            {ev.era}
+                          </span>
+                          {walk && (
+                            <span className="inline-flex items-center gap-1 text-xs font-semibold px-2 py-0.5 rounded-full bg-white border border-[#E5DEC9] text-[#1F4E5F]">
+                              <Footprints
+                                className="w-3 h-3 text-[#9E3B2E] shrink-0"
+                                aria-hidden="true"
+                              />
+                              <span>{walk.shortLabel}</span>
+                            </span>
+                          )}
+                        </div>
+                        <h3 className="text-base font-medium text-[#1E1C1A] leading-snug">
+                          {ev.title}
+                        </h3>
+                        <p className="text-xs text-[#57524C] line-clamp-1">{ev.detail}</p>
                       </div>
-
-                      <h3 className="text-lg sm:text-xl font-medium text-[#1E1C1A] leading-snug">
-                        {ev.title}
-                      </h3>
-                      <p className="prose-measure text-[#47423C]">{ev.detail}</p>
-
-                      <div className="print-hidden flex flex-wrap items-center gap-2 pt-1">
-                        {landmark && onJumpToMap && (
-                          <button
-                            type="button"
-                            onClick={() => onJumpToMap(landmark.id)}
-                            className="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[40px] rounded-xl bg-[#1F4E5F] text-white hover:bg-[#163B49] text-xs font-semibold transition-colors cursor-pointer"
-                          >
-                            <MapPin className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                            <span>Show on Map ({landmark.shortTitle})</span>
-                          </button>
-                        )}
-                        {(() => {
-                          const comparisonPairId = landmark
-                            ? findComparisonIdForLandmark(landmark.id)
-                            : undefined;
-                          if (!comparisonPairId || !onJumpToCompare) return null;
+                      <button
+                        type="button"
+                        aria-expanded={false}
+                        onClick={toggleCompactExpand}
+                        className="shrink-0 inline-flex items-center gap-1 px-2.5 py-1.5 min-h-[36px] rounded-lg bg-white border border-control-border text-xs font-semibold text-[#2B3A4A] hover:bg-[#EFEAE0] transition-colors cursor-pointer"
+                      >
+                        <span>Expand</span>
+                        <ChevronDown className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                      </button>
+                    </div>
+                  ) : (
+                    <div className="flex flex-col md:flex-row gap-4">
+                      {leadPhoto &&
+                        (() => {
+                          const useLeadMatte = shouldUseArchivalMatte(leadPhoto.variant, 4 / 3);
                           return (
-                            <button
-                              type="button"
-                              onClick={() => onJumpToCompare(comparisonPairId)}
-                              className="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[40px] rounded-xl bg-[#F8F5EE] text-[#1F4E5F] border border-[#D8CEBC] hover:bg-[#EDE6D6] text-xs font-semibold transition-colors cursor-pointer"
-                            >
-                              <Columns2 className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                              <span>Compare Then &amp; Now</span>
-                            </button>
+                            <div className="md:w-44 shrink-0">
+                              <button
+                                type="button"
+                                onClick={() => onSelectImage?.(leadPhoto, evidenceItems)}
+                                aria-label={`Inspect archival photograph: ${leadPhoto.caption}`}
+                                className={`aspect-[4/3] w-full rounded-lg overflow-hidden border border-control-border group cursor-pointer focus-visible:outline-[#2B3A4A] ${
+                                  useLeadMatte
+                                    ? 'flex items-center justify-center bg-[#EFEAE0]/70 p-1.5'
+                                    : 'block bg-[#EFEAE0]'
+                                }`}
+                              >
+                                <ResponsivePicture
+                                  file={leadPhoto.file}
+                                  alt={leadPhoto.alt}
+                                  variant={leadPhoto.variant}
+                                  mode="thumbnail"
+                                  sizes="(min-width: 768px) 176px, 92vw"
+                                  width={leadPhoto.variant?.width ?? 480}
+                                  height={leadPhoto.variant?.height ?? 320}
+                                  loading={isPrinting ? 'eager' : 'lazy'}
+                                  decoding="async"
+                                  pictureClassName={
+                                    useLeadMatte
+                                      ? 'flex items-center justify-center w-full h-full'
+                                      : 'block w-full h-full'
+                                  }
+                                  className={
+                                    useLeadMatte
+                                      ? 'max-w-full max-h-full w-auto h-auto object-contain group-hover:scale-[1.01] transition-transform duration-200 motion-reduce:transform-none'
+                                      : 'w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-200 motion-reduce:transform-none'
+                                  }
+                                />
+                              </button>
+                            </div>
                           );
                         })()}
-                      </div>
 
-                      {evidenceItems.length > 0 && (
-                        <EvidencePills
-                          items={evidenceItems}
-                          onSelectImage={onSelectImage}
-                          maxVisible={6}
-                        />
-                      )}
-
-                      <details
-                        open={isPrinting || undefined}
-                        className="group pt-2 border-t border-[#E5DEC9]/80 text-xs"
-                      >
-                        <summary className="list-none inline-flex items-center gap-1.5 min-h-[24px] text-[#57524C] hover:text-[#1E1C1A] font-medium cursor-pointer py-0.5">
-                          <span>Sources ({ev.sourceIds.length})</span>
-                          <ChevronDown
-                            className="w-3.5 h-3.5 shrink-0 transition-transform duration-200 group-open:rotate-180 motion-reduce:transition-none"
-                            aria-hidden="true"
-                          />
-                        </summary>
-                        <div className="pt-2">
-                          <CitationList sourceIds={ev.sourceIds} sources={SOURCES} compact />
+                      <div className="min-w-0 flex-1 space-y-2">
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                          <div className="flex flex-wrap items-center gap-1.5">
+                            <span className="text-xs font-bold tabular-nums px-2.5 py-0.5 rounded-full bg-[#1E1C1A] text-white">
+                              {ev.year}
+                            </span>
+                            <span className="text-xs font-medium tabular-nums px-2.5 py-0.5 rounded-full bg-[#EFEAE0] text-[#57524C]">
+                              {ev.era}
+                            </span>
+                            {walk && (
+                              <span className="inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-0.5 rounded-full bg-white border border-[#E5DEC9] text-[#1F4E5F]">
+                                <Footprints
+                                  className="w-3 h-3 text-[#9E3B2E] shrink-0"
+                                  aria-hidden="true"
+                                />
+                                <span>{walk.shortLabel}</span>
+                              </span>
+                            )}
+                          </div>
+                          {isExpandedFromCompact && !isFocused && (
+                            <button
+                              type="button"
+                              aria-expanded={true}
+                              onClick={toggleCompactExpand}
+                              className="print-hidden shrink-0 inline-flex items-center gap-1 px-2.5 py-1.5 min-h-[36px] rounded-lg bg-white border border-control-border text-xs font-semibold text-[#2B3A4A] hover:bg-[#EFEAE0] transition-colors cursor-pointer"
+                            >
+                              <span>Collapse</span>
+                              <ChevronUp className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                            </button>
+                          )}
                         </div>
-                      </details>
+
+                        <h3 className="text-lg sm:text-xl font-medium text-[#1E1C1A] leading-snug">
+                          {ev.title}
+                        </h3>
+                        <p className="prose-measure text-[#47423C]">{ev.detail}</p>
+
+                        <div className="print-hidden flex flex-wrap items-center gap-2 pt-1">
+                          {landmark && onJumpToMap && (
+                            <button
+                              type="button"
+                              onClick={() => onJumpToMap(landmark.id)}
+                              className="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[40px] rounded-xl bg-[#1F4E5F] text-white hover:bg-[#163B49] text-xs font-semibold transition-colors cursor-pointer"
+                            >
+                              <MapPin className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                              <span>Show on Map ({landmark.shortTitle})</span>
+                            </button>
+                          )}
+                          {(() => {
+                            const comparisonPairId = landmark
+                              ? findComparisonIdForLandmark(landmark.id)
+                              : undefined;
+                            if (!comparisonPairId || !onJumpToCompare) return null;
+                            return (
+                              <button
+                                type="button"
+                                onClick={() => onJumpToCompare(comparisonPairId)}
+                                className="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[40px] rounded-xl bg-[#F8F5EE] text-[#1F4E5F] border border-control-border hover:bg-[#EDE6D6] text-xs font-semibold transition-colors cursor-pointer"
+                              >
+                                <Columns2 className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                                <span>Compare Then &amp; Now</span>
+                              </button>
+                            );
+                          })()}
+                        </div>
+
+                        {evidenceItems.length > 0 && (
+                          <EvidencePills
+                            items={evidenceItems}
+                            onSelectImage={onSelectImage}
+                            maxVisible={6}
+                          />
+                        )}
+
+                        <details
+                          open={isPrinting || undefined}
+                          className="group pt-2 border-t border-[#E5DEC9]/80 text-xs"
+                        >
+                          <summary className="list-none inline-flex items-center gap-1.5 min-h-[36px] text-[#57524C] hover:text-[#1E1C1A] font-medium cursor-pointer py-1.5">
+                            <span>Sources ({ev.sourceIds.length})</span>
+                            <ChevronDown
+                              className="w-3.5 h-3.5 shrink-0 transition-transform duration-200 group-open:rotate-180 motion-reduce:transition-none"
+                              aria-hidden="true"
+                            />
+                          </summary>
+                          <div className="pt-2">
+                            <CitationList sourceIds={ev.sourceIds} sources={SOURCES} compact />
+                          </div>
+                        </details>
+                      </div>
                     </div>
-                  </div>
+                  )}
                 </article>
               );
             })}
@@ -493,7 +609,7 @@ export default function TimelineTab({
           {/* Synchronized Sticky Era Map Panel (surfaced above timeline cards on mobile, sticky 5-col rail on desktop) */}
           <aside
             aria-label="Synchronized Era Map Panel"
-            className="print-hidden order-1 lg:order-2 lg:col-span-5 lg:sticky lg:top-20 rounded-xl bg-[#F7F4EE] border border-[#DFD8CC] p-4 space-y-3.5"
+            className="print-hidden order-1 lg:order-2 lg:col-span-5 lg:sticky lg:top-[calc(var(--sticky-nav-height,57px)+7.5rem)] rounded-xl bg-[#F7F4EE] border border-[#DFD8CC] p-4 space-y-3.5"
           >
             <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2">
               <div className="min-w-0">
@@ -680,7 +796,7 @@ export default function TimelineTab({
                                 className={`inline-flex items-center gap-1.5 px-2.5 py-1 min-h-[36px] rounded-full text-xs font-semibold border cursor-pointer transition-colors ${
                                   isActivePin
                                     ? 'bg-[#9E3B2E] text-white border-[#9E3B2E]'
-                                    : 'bg-white text-[#1E1C1A] border-[#D6CEC2] hover:bg-[#EFEAE0]'
+                                    : 'bg-white text-[#1E1C1A] border-control-border hover:bg-[#EFEAE0]'
                                 }`}
                               >
                                 <span
@@ -739,10 +855,10 @@ export default function TimelineTab({
                               : { era: effectiveSpatialEra, file }
                           )
                         }
-                        className={`px-2 py-0.5 min-h-[28px] rounded text-[11px] font-mono-ref border cursor-pointer transition-colors ${
+                        className={`px-2.5 py-1 min-h-[36px] lg:min-h-[32px] rounded text-[11px] font-mono-ref border cursor-pointer transition-colors ${
                           active
                             ? 'bg-[#2B3A4A] text-white border-[#2B3A4A]'
-                            : 'bg-white text-[#2B3A4A] border-[#8C8377] hover:bg-[#EFEAE0]'
+                            : 'bg-white text-[#2B3A4A] border-control-border hover:bg-[#EFEAE0]'
                         }`}
                       >
                         {buttonLabel}
@@ -769,7 +885,7 @@ export default function TimelineTab({
                           type="button"
                           onClick={() => onSelectImage?.(item, eraStripItems)}
                           aria-label={`Inspect era plate: ${item.caption}`}
-                          className={`aspect-[4/3] rounded overflow-hidden border border-[#DFD8CC] hover:border-[#9E3B2E] cursor-pointer ${
+                          className={`aspect-[4/3] rounded overflow-hidden border border-control-border hover:border-[#9E3B2E] cursor-pointer ${
                             useStripMatte
                               ? 'flex items-center justify-center bg-[#EFEAE0]/70 p-1'
                               : 'bg-[#EFEAE0]'

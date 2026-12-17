@@ -7,7 +7,7 @@ import HouseSubNav from './components/HouseSubNav';
 import PrintDossierView from './components/PrintDossierView';
 import { PrintModeContext } from './components/PrintModeContext';
 import { TabErrorBoundary } from './components/TabErrorBoundary';
-import { GALLERY_COUNT } from './data/landingData';
+import { GALLERY_COUNT, SOURCES_COUNT } from './data/landingData';
 import {
   getStorySummariesForAdventure,
   getStorySummaryById,
@@ -46,6 +46,7 @@ const loadGalleryView = () => import('./components/GalleryView');
 const loadHistoricMapTab = () => import('./components/HistoricMapTab');
 const loadHistoricMapPrintSummary = () => import('./components/HistoricMapPrintSummary');
 const loadChecklistTab = () => import('./components/ChecklistTab');
+const loadSourcesTab = () => import('./components/SourcesTab');
 
 export const PRINT_TAB_LOADERS = [
   loadOverviewTab,
@@ -56,6 +57,7 @@ export const PRINT_TAB_LOADERS = [
   loadGalleryView,
   loadHistoricMapPrintSummary,
   loadChecklistTab,
+  loadSourcesTab,
 ] as const;
 
 const lightboxLazy = createRetryableLazy(loadLightboxModal);
@@ -69,6 +71,7 @@ const galleryLazy = createRetryableLazy(loadGalleryView);
 const historicMapLazy = createRetryableLazy(loadHistoricMapTab);
 const historicMapPrintLazy = createRetryableLazy(loadHistoricMapPrintSummary);
 const checklistLazy = createRetryableLazy(loadChecklistTab);
+const sourcesLazy = createRetryableLazy(loadSourcesTab);
 
 const PRIMARY_TABS: {
   id: PrimaryNavId;
@@ -119,12 +122,13 @@ const TAB_TITLES: Record<TabId, string> = {
   map: 'Interactive Historic Map',
   gallery: `Archive Pictures (${GALLERY_COUNT} Images)`,
   timeline: 'Timeline (1066–2026)',
-  house: 'Our House — Overview & Audit',
-  overview: 'Our House — Overview & Audit',
+  house: 'Our House — Overview',
+  overview: 'Our House — Overview',
   terrace: 'Our House — Terrace & Architecture',
   residents: 'Our House — Residents',
   prices: 'Our House — Sold Prices (1995–2026)',
   checklist: 'Our House — Archive Checklist',
+  sources: `Our House — Archival Sources (${SOURCES_COUNT})`,
 };
 
 const ALL_STORY_IDS: readonly string[] = LOCAL_STORY_SUMMARIES.map((story) => story.id);
@@ -278,6 +282,7 @@ export default function App() {
   const HistoricMapTab = historicMapLazy.getComponent();
   const HistoricMapPrintSummary = historicMapPrintLazy.getComponent();
   const ChecklistTab = checklistLazy.getComponent();
+  const SourcesTab = sourcesLazy.getComponent();
 
   const isMountedRef = useRef(true);
   const topRef = useRef<HTMLDivElement | null>(null);
@@ -527,7 +532,7 @@ export default function App() {
 
   const waitForPrintSectionsReady = useCallback(async () => {
     await new Promise<void>((resolve) => {
-      const deadline = Date.now() + 3000;
+      const deadline = Date.now() + 8000;
       const check = () => {
         if (!isMountedRef.current) {
           resolve();
@@ -535,7 +540,7 @@ export default function App() {
         }
         const sections = document.querySelectorAll('.print-section').length;
         const fallbacks = document.querySelectorAll('[data-testid="tab-loading-fallback"]').length;
-        if ((sections >= 8 && fallbacks === 0) || Date.now() >= deadline) {
+        if ((sections >= 9 && fallbacks === 0) || Date.now() >= deadline) {
           resolve();
           return;
         }
@@ -831,7 +836,7 @@ export default function App() {
       setMobileSearchOpen(false);
       setAutoStartMapTour(false);
 
-      if (hit.section === 'Stories' && hit.story) {
+      if (hit.story) {
         const trailIds = getStorySummariesForAdventure(hit.story.adventureId).map((s) => s.id);
         setStoryReaderState({
           storyId: hit.story.id,
@@ -865,7 +870,22 @@ export default function App() {
         return;
       }
 
-      if (hit.section === 'Guided Tours' && hit.tourId) {
+      if (hit.comparePairId) {
+        commitUrlState(
+          {
+            tab: 'gallery',
+            compare: hit.comparePairId,
+            img: null,
+            story: null,
+            item: null,
+            q: null,
+          },
+          'push'
+        );
+        return;
+      }
+
+      if (hit.tourId) {
         const nextMap: MapUrlParams = {
           ...urlStateRef.current.map,
           tour: hit.tourId,
@@ -1171,6 +1191,26 @@ export default function App() {
     );
   }, [storyReaderState, commitUrlState]);
 
+  const handleLightboxViewOnMap = useCallback(
+    (landmarkId: string) => {
+      deepLinkRequestRef.current += 1;
+      lightboxFileRef.current = null;
+      setLightboxState(null);
+      handleJumpToMapLandmark(landmarkId);
+    },
+    [handleJumpToMapLandmark]
+  );
+
+  const handleLightboxCompare = useCallback(
+    (pairId: string) => {
+      deepLinkRequestRef.current += 1;
+      lightboxFileRef.current = null;
+      setLightboxState(null);
+      handleJumpToCompare(pairId);
+    },
+    [handleJumpToCompare]
+  );
+
   const openStoryReader = useCallback(
     (storyOrId: string | { id: string }, listOrIds: readonly (string | { id: string })[]) => {
       const storyId = typeof storyOrId === 'string' ? storyOrId : storyOrId.id;
@@ -1227,6 +1267,7 @@ export default function App() {
         else if (activeTab === 'residents') handleRetryLazy(residentsLazy);
         else if (activeTab === 'prices') handleRetryLazy(pricesLazy);
         else if (activeTab === 'checklist') handleRetryLazy(checklistLazy);
+        else if (activeTab === 'sources') handleRetryLazy(sourcesLazy);
       }}
     >
       <Suspense key={`${activeTab}-${lazyRetryTick}`} fallback={<TabLoadingFallback />}>
@@ -1235,6 +1276,8 @@ export default function App() {
             onSelectImage={openLightbox}
             focusedItemId={focusedItemId}
             focusRequestNonce={focusRequestNonce}
+            initialQuery={sectionQuery}
+            onQueryChange={handleSectionQueryChange}
             onClearFocus={handleClearFocus}
             onReturnToSearch={handleReturnToSearch}
           />
@@ -1246,6 +1289,8 @@ export default function App() {
             onSelectHouse={handleSelectTerraceBay}
             focusedItemId={focusedItemId}
             focusRequestNonce={focusRequestNonce}
+            initialQuery={sectionQuery}
+            onQueryChange={handleSectionQueryChange}
             onClearFocus={handleClearFocus}
             onReturnToSearch={handleReturnToSearch}
             onNavigateTab={handleNavigateFromTerrace}
@@ -1275,6 +1320,16 @@ export default function App() {
         )}
         {activeTab === 'checklist' && (
           <ChecklistTab
+            focusedItemId={focusedItemId}
+            focusRequestNonce={focusRequestNonce}
+            initialQuery={sectionQuery}
+            onQueryChange={handleSectionQueryChange}
+            onClearFocus={handleClearFocus}
+            onReturnToSearch={handleReturnToSearch}
+          />
+        )}
+        {activeTab === 'sources' && (
+          <SourcesTab
             focusedItemId={focusedItemId}
             focusRequestNonce={focusRequestNonce}
             initialQuery={sectionQuery}
@@ -1430,6 +1485,7 @@ export default function App() {
               galleryLazy={galleryLazy}
               historicMapPrintLazy={historicMapPrintLazy}
               checklistLazy={checklistLazy}
+              sourcesLazy={sourcesLazy}
               OverviewTab={OverviewTab}
               TimelineTab={TimelineTab}
               TerraceTab={TerraceTab}
@@ -1438,6 +1494,7 @@ export default function App() {
               GalleryView={GalleryView}
               HistoricMapPrintSummary={HistoricMapPrintSummary}
               ChecklistTab={ChecklistTab}
+              SourcesTab={SourcesTab}
             />
           ) : (
             <div
@@ -1663,6 +1720,8 @@ export default function App() {
                 items={lightboxState.items}
                 onNavigate={navigateLightbox}
                 onClose={closeLightbox}
+                onViewOnMap={handleLightboxViewOnMap}
+                onCompare={handleLightboxCompare}
               />
             </Suspense>
           </TabErrorBoundary>

@@ -97,9 +97,7 @@ describe('Visual presentation & mobile ergonomics refinements', () => {
     for (const cell of cellWrappers) {
       expect(cell.className).toContain('min-w-0');
     }
-    const fileDd = metaList?.querySelector('dd.break-all');
-    expect(fileDd?.textContent).toBe(GALLERY_ITEMS[0].file);
-    expect(fileDd?.getAttribute('title')).toBe(GALLERY_ITEMS[0].file);
+    expect(metaList?.textContent).not.toContain(GALLERY_ITEMS[0].file);
   });
 
   it('pins LightboxModal mobile navigation outside the Details scroll drawer and moves Download/Copy link into Details on mobile', () => {
@@ -179,7 +177,7 @@ describe('Visual presentation & mobile ergonomics refinements', () => {
     const user = userEvent.setup();
     render(<PricesTab />);
 
-    const chartSvg = screen.getByRole('img', {
+    const chartSvg = screen.getByRole('group', {
       name: /962 Leek Road and Trent Terrace Sold-Price Trend/i,
     });
     expect(chartSvg.getAttribute('class')).not.toContain('max-h-[260px]');
@@ -317,7 +315,7 @@ describe('Visual presentation & mobile ergonomics refinements', () => {
       expect(screen.getByTestId('chart-avg-label-2026')).toBeTruthy();
       expect(screen.getByTestId('chart-avg-label-3yr')).toBeTruthy();
 
-      // Narrow mobile chart (300px) omits in-plot label boxes so they never overlap No. 962's 2006 marker
+      // Narrow mobile container (300px) scrolls horizontally at >= 480px so in-plot labels remain legible without overlap
       if (observerCallback) {
         const cb = observerCallback as ResizeObserverCallback;
         act(() => {
@@ -327,10 +325,10 @@ describe('Visual presentation & mobile ergonomics refinements', () => {
           );
         });
       }
-      expect(screen.queryByTestId('chart-avg-label-2026')).toBeNull();
-      expect(screen.queryByTestId('chart-avg-label-3yr')).toBeNull();
-      expect(screen.getByText('2026 avg £92,833')).toBeTruthy();
-      expect(screen.getByText('3-yr avg £90,100')).toBeTruthy();
+      expect(screen.getByTestId('chart-avg-label-2026')).toBeTruthy();
+      expect(screen.getByTestId('chart-avg-label-3yr')).toBeTruthy();
+      expect(screen.getAllByText('2026 avg £92,833').length).toBeGreaterThanOrEqual(2);
+      expect(screen.getAllByText('3-yr avg £90,100').length).toBeGreaterThanOrEqual(2);
     } finally {
       vi.stubGlobal('ResizeObserver', OriginalResizeObserver);
     }

@@ -2,7 +2,8 @@ import { type GalleryCategory, TIMELINE_ERAS, type TimelineEvent } from '../data
 
 export type PrimaryNavId = 'explore' | 'map' | 'gallery' | 'timeline' | 'house';
 
-export type HouseSubTabId = 'overview' | 'terrace' | 'residents' | 'prices' | 'checklist';
+export type HouseSubTabId =
+  'overview' | 'terrace' | 'residents' | 'prices' | 'checklist' | 'sources';
 
 export type TabId =
   | 'explore'
@@ -14,6 +15,7 @@ export type TabId =
   | 'gallery'
   | 'map'
   | 'checklist'
+  | 'sources'
   | 'house';
 
 export type HashMapLayerId =
@@ -47,6 +49,7 @@ export const VALID_TABS: readonly TabId[] = [
   'gallery',
   'map',
   'checklist',
+  'sources',
   'house',
 ];
 
@@ -56,6 +59,7 @@ export const HOUSE_SUB_TABS: readonly HouseSubTabId[] = [
   'residents',
   'prices',
   'checklist',
+  'sources',
 ];
 
 const VALID_MAP_LAYERS: readonly HashMapLayerId[] = [
@@ -103,7 +107,8 @@ export function isHouseTab(tab: TabId): boolean {
     tab === 'terrace' ||
     tab === 'residents' ||
     tab === 'prices' ||
-    tab === 'checklist'
+    tab === 'checklist' ||
+    tab === 'sources'
   );
 }
 
@@ -115,7 +120,13 @@ export function getPrimaryNavId(tab: TabId): PrimaryNavId {
 }
 
 export function getHouseSubTab(tab: TabId): HouseSubTabId {
-  if (tab === 'terrace' || tab === 'residents' || tab === 'prices' || tab === 'checklist') {
+  if (
+    tab === 'terrace' ||
+    tab === 'residents' ||
+    tab === 'prices' ||
+    tab === 'checklist' ||
+    tab === 'sources'
+  ) {
     return tab;
   }
   return 'overview';
