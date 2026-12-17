@@ -146,15 +146,29 @@ export const COMPARISON_PAIRS: readonly ComparisonPair[] = [
     notes:
       'Compare the late-Victorian OS six-inch survey (before Trent Terrace was built, while the Biddulph Valley line and collieries were active) against the 2026 street and greenway layout.',
     landmarkId: '962-leek-road',
-    sourceIds: ['nls_os_maps', 'osm_terrace', 'vch_staffs_vol8'],
+    sourceIds: [
+      'nls_os_maps',
+      'nls_os_6inch_1st',
+      'nls_os_25inch_staffs',
+      'nls_os_25k_first_series',
+      'nls_os_natgrid_10k',
+      'osm_terrace',
+      'vch_staffs_vol8',
+    ],
     alternates: {
       before: [
         'commons_1883_1894_os_six_inch_staffs_012_sw.jpg',
         'commons_1883_1894_os_six_inch_staffs_012_se.jpg',
+        'commons_1883_1894_os_six_inch_staffs_012_nw.jpg',
+        'commons_1883_1894_os_six_inch_staffs_012_ne.jpg',
         'commons_1883_1894_os_six_inch_staffs_018_nw.jpg',
         'commons_1883_1894_os_six_inch_staffs_018_ne.jpg',
+        'nls_1874_1890_os_six_inch_staffs_xii_sw_corridor.png',
+        'nls_1898_1900_os_25inch_staffs_xii_14_corridor.png',
         'potteries_1900_os_abbey_hulton.jpg',
+        'nls_1937_1961_os_25k_first_series_sj84_sj94_corridor.png',
         'potteries_1940_os_abbey_hulton.png',
+        'nls_1949_1969_os_natgrid_10k_sj84ne_sj94nw_corridor.png',
         'sabre_1951_os25k_leek_road.png',
       ],
       after: [

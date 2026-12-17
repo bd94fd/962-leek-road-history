@@ -48,6 +48,8 @@ export const TIMELINE_EVIDENCE: Record<string, readonly string[]> = {
   ],
   '1771-turnpike-acts': ['commons_1775_yates_north_staffordshire.jpg'],
   '1777-caldon-canal-corridor': [
+    'commons_1771_grand_canal_trent_mersey.jpg',
+    'commons_1828_smith_geological_inland_navigation.jpg',
     'commons_2019_caldon_canal_east_northwood_6342032.jpg',
     'commons_2019_caldon_canal_northwood_6342028.jpg',
     'commons_2024_caldon_canal_northwood_7769322.jpg',
@@ -91,11 +93,13 @@ export const TIMELINE_EVIDENCE: Record<string, readonly string[]> = {
   ],
   '1840-leek-road-turnpike-act': [
     'commons_1836_osd_346_stoke.jpg',
+    'commons_1837_osd_347_cheadle.jpg',
     'commons_1818_1819_greenwood_walker_staffordshire.jpg',
   ],
   '1845-tithe-apportionment-finney': [
     'tithe_1840s_finney_plots.png',
     'commons_1836_osd_346_stoke.jpg',
+    'commons_1837_osd_347_cheadle.jpg',
   ],
   '1851-ubberley-lilly-dale-colliery-explosions': [
     'potteries_1880_os_hanley_bucknall_colliery.png',
@@ -120,8 +124,11 @@ export const TIMELINE_EVIDENCE: Record<string, readonly string[]> = {
   '1859-biddulph-valley-railway': [
     'commons_1883_1894_os_six_inch_staffs_012_sw.jpg',
     'commons_1883_1894_os_six_inch_staffs_012_se.jpg',
+    'commons_1883_1894_os_six_inch_staffs_012_nw.jpg',
+    'commons_1883_1894_os_six_inch_staffs_012_ne.jpg',
     'commons_1883_1894_os_six_inch_staffs_018_nw.jpg',
     'commons_1883_1894_os_six_inch_staffs_018_ne.jpg',
+    'commons_1920_north_staffordshire_railway_map.jpg',
     'pasttrack_1963_bucknall_station_35675.png',
     'pasttrack_1964_adderley_green_mineral_railway_38857.jpg',
     'commons_1962_bucknall_northwood_station.jpg',

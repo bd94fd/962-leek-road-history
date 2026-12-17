@@ -255,21 +255,27 @@
     {
       "id": "nls-maps",
       "priority": "Priority 2",
-      "title": "Inspect OS 25-inch Staffordshire XII.14 (1900, 1924, 1940) on NLS",
+      "title": "Inspect OS County Series & National Grid Sheets for SJ 898 477 on NLS & TNA",
       "repositoryCode": "NLS",
-      "archiveReference": "maps.nls.uk · Staffordshire Sheet XII.14 (or Alan Godfrey 12.14)",
+      "archiveReference": "SJ 898 477 · Staffs XII.14, Staffs XII.SW, SJ8947NE, SJ8947, SJ84NE, SJ94NW, SJ84 & Sheet 110",
       "archiveReferences": [
-        "OS 25-inch Staffs XII.14 (1900)",
-        "OS 25-inch Staffs XII.14 (1924)",
-        "OS 25-inch Staffs XII.14 (1940)"
+        "OS 25-inch Staffs XII.14 (1898–1900, 1924, 1937–1940; TNA IR 132/6/25, COAL 40/1744)",
+        "OS 6-inch Staffs XII.SW (1874–1890, 1900, 1926, 1951; TNA OS 40/25597–25600)",
+        "OS National Grid 1:1250 / 1:2500 SJ8947NE, SJ8947, SJ8847 & SJ8948 (TNA OS 67/24821, 24735, 24822)",
+        "OS National Grid 1:10,560 / 1:10,000 SJ84NE & SJ94NW (1949–1974; TNA OS 42/7423, ZOS 1/2926, OS 42/7426, OS 42/7528–7530)",
+        "OS 1:25,000 First Series SJ84 & SJ94 (1937–1961) & OS One-Inch Sheet 110 (1947, 1962)"
       ],
-      "detail": "Count the 41 physical bays along the east side from River Trent Bridge (bay 1 = 938/938a) to Heath House Lane (bay 41 = 1018), confirming bay 13 (962) and the dividing passage between 978 and 980.",
+      "detail": "Cross-check the 41 physical bays along the east side from River Trent Bridge (bay 1 = 938/938a) to Heath House Lane (bay 41 = 1018), confirming bay 13 (962) and the dividing passage between 978 and 980 across Staffs XII.14, Staffs XII.SW, SJ8947NE, SJ8947, SJ84NE, SJ94NW, SJ84, and Sheet 110.",
       "transcriptionStatus": "pending",
       "evidenceConfidence": "unconfirmed",
-      "sourceCitation": "National Library of Scotland OS 25-inch Staffordshire Sheet XII.14 (1900, 1924, 1940) and Alan Godfrey Maps Sheet 12.14.",
+      "sourceCitation": "National Library of Scotland OS County Series & National Grid sheets for SJ 898 477 (Staffs XII.14, Staffs XII.SW, SJ8947NE, SJ8947, SJ84NE, SJ94NW, SJ84, Sheet 110) and Alan Godfrey Maps Sheet 12.14.",
       "sourceUrl": "https://maps.nls.uk/",
       "sourceIds": [
         "nls_os_maps",
+        "nls_os_6inch_1st",
+        "nls_os_25inch_staffs",
+        "nls_os_25k_first_series",
+        "nls_os_natgrid_10k",
         "alan_godfrey_12_14"
       ],
       "providesNumberingBridge": false,
@@ -2805,7 +2811,10 @@
       "evidenceConfidence": "verified",
       "sourceCitation": "Old Velodromes (Track 802), citing Whit Monday 1887 racing and Staffordshire Advertiser, 14 February 1942.",
       "sourceUrl": "https://oldvelodromes.co.uk/HTML%20tracks/802.html",
-      "sourceIds": ["oldvelodromes_finney_gardens"],
+      "sourceIds": [
+        "oldvelodromes_finney_gardens",
+        "london_gazette_1890_finney"
+      ],
       "transcriptionText": "Bicycle racing at Finney Gardens up to Whit Monday 1887 (1-mile and 3-mile open handicaps). Put up for sale in 1890 and derelict until 1922, when it reopened as Stoke-on-Trent Constabulary Sports Club (hosting Co-op and school sports in the 1930s). Advertised in the Staffordshire Advertiser (14 February 1942): 'To be Let, with immediate possession... about 15 acres with bowling green, race and bicycle track, football and cricket ground, convenience for boating etc.' with three newly erected greenhouses.",
       "notes": "Establishes the exact 1890–1922 hiatus and 1942 wartime letting of the 15-acre Finney Gardens site opposite Trent Terrace."
     },
@@ -2818,7 +2827,10 @@
       "evidenceConfidence": "verified",
       "sourceCitation": "The Development of Sport in the Potteries during the Nineteenth Century (International Journal of the History of Sport, 2021).",
       "sourceUrl": "https://www.tandfonline.com/doi/full/10.1080/0047729X.2021.1921427",
-      "sourceIds": ["tandfonline_potteries_sport"],
+      "sourceIds": [
+        "tandfonline_potteries_sport",
+        "musical_times_1877_finney"
+      ],
       "transcriptionText": "In 1874, a Hanley Cricket Club vs Clowns match at Finney Gardens attracted up to 5,000 spectators. The study also documents Potteries public health conditions: pottery workers' life expectancy was 10 years lower than in other industries, and nearly half of all UK lead poisoning cases in 1898 were attributed to The Potteries.",
       "notes": "Provides peer-reviewed social and public-health context for Finney Gardens and the Potteries industrial corridor."
     },
@@ -2831,7 +2843,10 @@
       "evidenceConfidence": "verified",
       "sourceCitation": "thepotteries.org, Ivy House Paper Mill (Fourdrinier & Brittains Ltd, est. 1827).",
       "sourceUrl": "https://www.thepotteries.org/photo_wk/213.htm",
-      "sourceIds": ["thepotteries_ivy_house_mill"],
+      "sourceIds": [
+        "thepotteries_ivy_house_mill",
+        "ia_whites_1834_staffs"
+      ],
       "transcriptionText": "Originally a corn mill (1780s) and pumping house (1820s), Ivy House Paper Mill was established by Henry and George Henry Fourdrinier (1827–1854, inventors of the continuous paper-making machine) to produce pottery transfer tissue. Purchased in 1855 by Thomas Brittain & Son and amalgamated with Cheddleton Mill in 1890 as Brittains Ltd. Paper-making moved to Cheddleton in 1906 while Ivy House was rebuilt (by George Ellis to designs by Chapman & Snape) as a paper coating and finishing works (Decalcomania transfer paper and carbonising tissue); a 3-storey Sort & Pack Warehouse was built on Commercial Road in 1924 (demolished 2012).",
       "notes": "Documents the major Ivy House Paper Mill employer on the Caldon Canal / Leek Road corridor."
     },
@@ -2844,9 +2859,217 @@
       "evidenceConfidence": "verified",
       "sourceCitation": "thepotteries.org, J. & G. Meakin Eagle Pottery, Ivy House (1859–2004).",
       "sourceUrl": "https://www.thepotteries.org/works/hanley/eagle_pottery.htm",
-      "sourceIds": ["thepotteries_eagle_pottery"],
+      "sourceIds": [
+        "thepotteries_eagle_pottery",
+        "commons_os_six_inch_018_nw"
+      ],
       "transcriptionText": "Built in 1859 alongside the Caldon Canal opposite Goodwin's Foundry, J. & G. Meakin's Eagle Pottery produced over 1 million pieces of white granite dinner and tea ware per week in the 1950s for export to the USA and Commonwealth. Converted to gas-fired kilns by the 1960s; closed in 2004 and demolished in 2005 for Waterside housing.",
       "notes": "Documents the Eagle Pottery works directly opposite Goodwin's Foundry on the Ivy House / Leek Road corridor."
+    },
+    {
+      "id": "cat-tna-ir30-32-43",
+      "recordType": "archive_slot",
+      "repositoryCode": "TNA",
+      "archiveReference": "TNA IR 30/32/43 (C2306442, 1846)",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "The National Archives, IR 30/32/43 (C2306442, 1846): Tithe map of Bucknall, Bagnall and Eaves (scale 1:4752), accompanying apportionment IR 29/32/43.",
+      "sourceUrl": "https://discovery.nationalarchives.gov.uk/details/r/C2306442",
+      "sourceIds": [
+        "tna_ir30_32_43"
+      ],
+      "transcriptionText": "1846 manuscript tithe map (scale 1:4752) of Bucknall, Bagnall and Eaves in Stoke-on-Trent parish showing named buildings, parkland, watercourses, and the Caldon Canal with towpath.",
+      "notes": "Standalone TNA Discovery record for the Bucknall tithe map complementing IR 29/32/43 (C2294583)."
+    },
+    {
+      "id": "cat-tna-ir18-9285",
+      "recordType": "archive_slot",
+      "repositoryCode": "TNA",
+      "archiveReference": "TNA IR 18/9285 (C3256863, 1836–c.1870)",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "The National Archives, IR 18/9285 (C3256863): Tithe file for Bucknall township in Stoke-upon-Trent parish, Staffordshire (1836–c.1870).",
+      "sourceUrl": "https://discovery.nationalarchives.gov.uk/details/r/C3256863",
+      "sourceIds": [
+        "tna_ir18_9285"
+      ],
+      "transcriptionText": "Tithe Commissioners' correspondence and commutation file for Bucknall township confirming the award and apportionment.",
+      "notes": "Primary TNA tithe commutation file for Bucknall township, Stoke-upon-Trent parish, Staffordshire."
+    },
+    {
+      "id": "cat-sro-d997-maps-23",
+      "recordType": "archive_slot",
+      "repositoryCode": "SRO",
+      "archiveReference": "SRO D997/Maps/23 (74081ec7-bf67-4456-8c1b-f34cb44dcbad)",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "Staffordshire Record Office, D997/Maps/23: Ralph Sneyd Bucknall estate, railway and colliery plan by C. F. Cheffins, verified via TNA Discovery.",
+      "sourceUrl": "https://discovery.nationalarchives.gov.uk/details/r/74081ec7-bf67-4456-8c1b-f34cb44dcbad",
+      "sourceIds": [
+        "sro_d997_maps_23"
+      ],
+      "transcriptionText": "Standalone Ralph Sneyd Bucknall estate plan by C. F. Cheffins mapping colliery workings and railway alignments across Bucknall.",
+      "notes": "Primary estate cartography held at Staffordshire History Centre, Stafford."
+    },
+    {
+      "id": "cat-sro-d3098-14-46",
+      "recordType": "archive_slot",
+      "repositoryCode": "SRO",
+      "archiveReference": "SRO D3098/14/46 (18th cent., 2d1c8401-e695-416c-a061-bc4b6662ae94)",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "Staffordshire Record Office, D3098/14/46: 18th-century survey of Coalamore Farm, Bucknall by W. A. Keates (1 inch = 2 chains), verified via TNA Discovery.",
+      "sourceUrl": "https://discovery.nationalarchives.gov.uk/details/r/2d1c8401-e695-416c-a061-bc4b6662ae94",
+      "sourceIds": [
+        "sro_d3098_14_46"
+      ],
+      "transcriptionText": "18th-century estate survey of Coalamore Farm, Bucknall by surveyor W. A. Keates showing buildings and field acreages at 1 inch to 2 chains.",
+      "notes": "Primary pre-industrial agricultural estate plan for Bucknall held at Staffordshire History Centre."
+    },
+    {
+      "id": "cat-sca-sd4842-35-1",
+      "recordType": "archive_slot",
+      "repositoryCode": "SCA",
+      "archiveReference": "SCA SD4842/35/1 (30 Sep 1898, b6920026-7495-451c-bda0-433a1f77cf77)",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "Stoke-on-Trent City Archives, SD4842/35/1 (30 September 1898): Lease from trustees of the late C. J. Homer to Hanley Borough Colliery Co. Ltd. for mines under Mossfield estate.",
+      "sourceUrl": "https://discovery.nationalarchives.gov.uk/details/r/b6920026-7495-451c-bda0-433a1f77cf77",
+      "sourceIds": [
+        "sca_sd4842_35_1"
+      ],
+      "transcriptionText": "30 September 1898 38-year mining lease from the trustees of the late C. J. Homer to Hanley Borough Colliery Co. Ltd. covering mines under the Mossfield estate.",
+      "notes": "Standalone catalogue entry for the 1898 Mossfield estate mines lease at Stoke-on-Trent City Archives."
+    },
+    {
+      "id": "cat-sro-d3191-1-3",
+      "recordType": "archive_slot",
+      "repositoryCode": "SRO",
+      "archiveReference": "SRO D3191/1/3 (Early 19th c., bf5bad3c-a1b6-4dd4-87d0-e575bbaba68e)",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "Staffordshire Record Office, D3191/1/3: Early 19th-century Caldon Canal plan from Keeling's Bridge to Red Hill Bridge, verified via TNA Discovery.",
+      "sourceUrl": "https://discovery.nationalarchives.gov.uk/details/r/bf5bad3c-a1b6-4dd4-87d0-e575bbaba68e",
+      "sourceIds": [
+        "sro_d3191_1_3"
+      ],
+      "transcriptionText": "Early 19th-century plan of the Caldon Canal from Keeling's Bridge to Red Hill Bridge continuing immediately north-east of D3191/1/2.",
+      "notes": "Primary Caldon Canal engineering plan held at Staffordshire History Centre."
+    },
+    {
+      "id": "cat-yhl-1797-t1-caldon",
+      "recordType": "archive_slot",
+      "repositoryCode": "TNA",
+      "archiveReference": "Parliamentary Archives YHL/PO/PB/3/plan1797/T1 (1797, f24861e0-b38b-419a-9f82-00a7b2b365db)",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "Parliamentary Archives, YHL/PO/PB/3/plan1797/T1 (1797): Deposited parliamentary plan and estimate for the Caldon Branch to Leek signed by William Cross.",
+      "sourceUrl": "https://discovery.nationalarchives.gov.uk/details/r/f24861e0-b38b-419a-9f82-00a7b2b365db",
+      "sourceIds": [
+        "yhl_po_pb_3_plan1797_t1"
+      ],
+      "transcriptionText": "1797 deposited parliamentary plan and estimate for the Caldon Branch Canal to Leek signed by William Cross.",
+      "notes": "Primary Parliamentary Archives canal plan accessed via TNA Discovery."
+    },
+    {
+      "id": "cat-tna-t72-11-32",
+      "recordType": "archive_slot",
+      "repositoryCode": "TNA",
+      "archiveReference": "TNA T 72/11/32 (C9318900, 1831–1832)",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "The National Archives, T 72/11/32 (C9318900, 1831–1832): Manuscript map of the projected parliamentary borough of Stoke-upon-Trent by T. Hargreaves of Burslem (2 inches to 1 mile).",
+      "sourceUrl": "https://discovery.nationalarchives.gov.uk/details/r/C9318900",
+      "sourceIds": [
+        "tna_t72_11_32"
+      ],
+      "transcriptionText": "1831–1832 manuscript map titled 'projected borough' of Stoke-on-Trent including Burslem, Hanley and Tunstall, surveyed by T. Hargreaves (scale 2 inches to 1 mile) with 14-page boundary correspondence.",
+      "notes": "Primary Reform Act parliamentary borough boundary map held at TNA Kew."
+    },
+    {
+      "id": "cat-tna-os-xii-14-valuation-coal",
+      "recordType": "archive_slot",
+      "repositoryCode": "TNA",
+      "archiveReference": "TNA IR 132/6/25 (C1656991, c.1910) & COAL 40/1744 (C3552007, c.1947)",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "The National Archives, IR 132/6/25 (C1656991, c.1910 Valuation OS Staffs XII.14) and COAL 40/1744 (C3552007, c.1947 NCB OS Staffs XII.14).",
+      "sourceUrl": "https://discovery.nationalarchives.gov.uk/details/r/C1656991",
+      "sourceIds": [
+        "tna_ir132_6_25",
+        "tna_coal40_1744"
+      ],
+      "transcriptionText": "Ordnance Survey 25-inch Staffordshire Sheet XII.14 holdings at TNA Kew covering 962 Leek Road (SJ 898 477) for the c.1910 Finance Act valuation and c.1947 National Coal Board vesting.",
+      "notes": "Verified TNA Discovery sheet index for OS 25-inch Staffs XII.14."
+    },
+    {
+      "id": "cat-tna-os40-xii-sw-series",
+      "recordType": "archive_slot",
+      "repositoryCode": "TNA",
+      "archiveReference": "TNA OS 40/25597–25600 (C1769933–C1769936, Staffs XII.SW 1890–1951 eds.)",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "The National Archives, OS 40/25597 (1890 ed.), OS 40/25598 (1900 ed.), OS 40/25599 (1926 ed.), and OS 40/25600 (1951 ed.): OS Six-Inch Boundary Record Maps for Staffordshire XII.SW.",
+      "sourceUrl": "https://discovery.nationalarchives.gov.uk/details/r/C1769935",
+      "sourceIds": [
+        "tna_os40_25597",
+        "tna_os40_25598",
+        "tna_os40_25599",
+        "tna_os40_25600"
+      ],
+      "transcriptionText": "Four sequential Ordnance Survey Six-Inch Staffordshire XII.SW boundary-record editions (1890, 1900, 1926, and 1951) documenting Bucknall and Hanley parish and county borough changes across 1874–1955.",
+      "notes": "Verified TNA Discovery four-piece sequence for Staffs XII.SW."
+    },
+    {
+      "id": "cat-tna-os67-sj8947-natgrid",
+      "recordType": "archive_slot",
+      "repositoryCode": "TNA",
+      "archiveReference": "TNA OS 67/24821 (SJ8947), OS 67/24735 (SJ8847) & OS 67/24822 (SJ8948)",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "The National Archives, OS 67/24821 (C11383249, SJ8947), OS 67/24735 (C11383112, SJ8847), and OS 67/24822 (C11383250, SJ8948): OS National Grid 1:1250 / 1:2500 Record Maps (1943–1983).",
+      "sourceUrl": "https://discovery.nationalarchives.gov.uk/details/r/C11383249",
+      "sourceIds": [
+        "tna_os67_24821",
+        "tna_os67_24735",
+        "tna_os67_24822"
+      ],
+      "transcriptionText": "Post-war Ordnance Survey National Grid 1-km large-scale record maps centred on SJ8947 (962 Leek Road / Trent Terrace) with adjoining western (SJ8847, Hanley / Caldon Canal) and northern (SJ8948, Abbey Hulton) squares.",
+      "notes": "Verified TNA Discovery National Grid 1:1250 / 1:2500 sheet group."
+    },
+    {
+      "id": "cat-tna-os42-sj84ne-series",
+      "recordType": "archive_slot",
+      "repositoryCode": "TNA",
+      "archiveReference": "TNA OS 42/7423 (C1397528), ZOS 1/2926 (C3462985) & OS 42/7426 (C1397531) — SJ 84 NE",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "The National Archives, OS 42/7423 (1931–1955), ZOS 1/2926 (1955 Provisional), and OS 42/7426 (1974): OS National Grid 1:10,560 / 1:10,000 sheets for SJ 84 NE.",
+      "sourceUrl": "https://discovery.nationalarchives.gov.uk/details/r/C1397528",
+      "sourceIds": [
+        "tna_os42_7423",
+        "tna_zos1_2926",
+        "tna_os42_7426"
+      ],
+      "transcriptionText": "Post-war National Grid 1:10,560 and 1:10,000 sheets for SJ 84 NE (1931–1974) covering Trent Terrace, Hanley, Northwood, and the western Bucknall corridor.",
+      "notes": "Verified TNA Discovery sheet sequence for SJ 84 NE."
+    },
+    {
+      "id": "cat-tna-os42-sj94nw-series",
+      "recordType": "archive_slot",
+      "repositoryCode": "TNA",
+      "archiveReference": "TNA OS 42/7528–7530 (C1397633–C1397635, 1950–1970) — SJ 94 NW",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "The National Archives, OS 42/7528 (1950–1955), OS 42/7529 (1955–1966), and OS 42/7530 (1965–1970): OS National Grid 1:10,560 sheets for SJ 94 NW.",
+      "sourceUrl": "https://discovery.nationalarchives.gov.uk/details/r/C1397633",
+      "sourceIds": [
+        "tna_os42_7528",
+        "tna_os42_7529",
+        "tna_os42_7530"
+      ],
+      "transcriptionText": "Post-war National Grid 1:10,560 sheets for SJ 94 NW (1950–1970) covering eastern Bucknall, Bucknall Park, and Abbey Hulton immediately east of SJ 898 477.",
+      "notes": "Verified TNA Discovery three-piece sequence for SJ 94 NW."
     }
   ],
   "followUpTasks": [
