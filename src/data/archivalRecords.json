@@ -3070,6 +3070,58 @@
       ],
       "transcriptionText": "Post-war National Grid 1:10,560 sheets for SJ 94 NW (1950–1970) covering eastern Bucknall, Bucknall Park, and Abbey Hulton immediately east of SJ 898 477.",
       "notes": "Verified TNA Discovery three-piece sequence for SJ 94 NW."
+    },
+    {
+      "id": "rec-domesday-bucknall-1086",
+      "recordType": "archive_slot",
+      "repositoryCode": "TNA",
+      "archiveReference": "Domesday Book, Staffordshire 1,34 (1086)",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "Open Domesday, Bucknall (SJ9047), Pirehill Hundred, Staffordshire (Phillimore 1,34).",
+      "sourceUrl": "https://opendomesday.org/place/SJ9047/bucknall/",
+      "sourceIds": ["opendomesday_bucknall_1086"],
+      "transcriptionText": "Bucknall is recorded in the 1086 Domesday Survey in Pirehill Hundred, Staffordshire, assessed at 0.3 geld units with land for 3 ploughlands. Lord in 1066: Ketil of Bucknall; Lord and Tenant-in-chief in 1086: King William.",
+      "notes": "Earliest surviving national survey record for Bucknall, 940 years before the present day."
+    },
+    {
+      "id": "rec-hulton-abbey-1219-1538",
+      "recordType": "archive_slot",
+      "repositoryCode": "TNA",
+      "archiveReference": "VCH Staffordshire Vol. 3, pp. 235–237 (1219–1538)",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "Victoria County History, Staffordshire, Vol. 3 (1970), pp. 235–237, British History Online.",
+      "sourceUrl": "https://www.british-history.ac.uk/vch/staffs/vol3/pp235-237",
+      "sourceIds": ["bho_vch_hulton_abbey", "opendomesday_bucknall_1086"],
+      "transcriptionText": "Cistercian Abbey of St Mary at Hulton founded in 1219 by Henry de Audley (foundation charter 1223). Land at Bucknall was granted by Henry de Verdon and his wife Hawise; a 1256 royal confirmation mentions a mill and fishery. Sir James de Audley (Poitiers, 1356) was buried before the high altar. Surrendered to the Crown on 18 September 1538 (valued at £200/year, 9 monks).",
+      "notes": "Establishes medieval monastic landholding in Bucknall and the upper Trent valley."
+    },
+    {
+      "id": "rec-abbey-hulton-dissolution-hearth-tax-1538-1733",
+      "recordType": "archive_slot",
+      "repositoryCode": "POTTERIES",
+      "archiveReference": "thepotteries.org District 004 (1538–1733)",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "thepotteries.org, Abbey Hulton (District 004), citing 1539 Crown lease, 1611 Sneyd conveyance, and 1666 Hearth Tax.",
+      "sourceUrl": "https://www.thepotteries.org/districts/004.htm",
+      "sourceIds": ["thepotteries_abbey_hulton_early"],
+      "transcriptionText": "Monks of Hulton Abbey produced encaustic floor tiles and pottery (14th–16th c.) and worked a coal mine at Lee Field (leased by the Crown in 1539 to Stephen Bagot). Granted to Sir Edward Aston in 1543 and conveyed in 1611 to William Sneyd of Keele. In the 1666 Hearth Tax returns, only 30 houses were listed in Hulton; Abbey Bridge over the River Trent existed by 1733.",
+      "notes": "Documents the earliest recorded coal mining, pottery/tile making, and Sneyd estate ownership in the Hulton–Bucknall corridor."
+    },
+    {
+      "id": "rec-botteslow-farm-coal-1564-1748",
+      "recordType": "archive_slot",
+      "repositoryCode": "TNA",
+      "archiveReference": "VCH Staffordshire Vol. 8, pp. 246–247 (1564–1748)",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "Victoria County History, Staffordshire, Vol. 8 (1963), pp. 246–247, British History Online.",
+      "sourceUrl": "https://www.british-history.ac.uk/vch/staffs/vol8/pp246-247",
+      "sourceIds": ["bho_vch_botteslow", "opendomesday_bucknall_1086"],
+      "transcriptionText": "In adjacent Botteslow township, the Machin family lived at Lower Botteslow Farm by 1564 (assessed on two hearths in 1666, and still there in 1742). By 1748 the farm was owned by Godfrey Clarke of Sutton (Derbyshire) and was already the scene of coal mining.",
+      "notes": "Provides 16th–18th century rural and early coal-mining context for the Botteslow / Leek Road corridor."
     }
   ],
   "followUpTasks": [
