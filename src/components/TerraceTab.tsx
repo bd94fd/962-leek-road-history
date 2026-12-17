@@ -309,7 +309,7 @@ export default function TerraceTab({
       <section className="bg-white rounded-xl border border-[#DFD8CC] p-6 space-y-4">
         <div className="flex items-center gap-2">
           <Layers className="w-5 h-5 text-[#9E3B2E]" aria-hidden="true" />
-          <h2 className="text-2xl font-bold">Terrace Block Geometry (21 + 20 Bays)</h2>
+          <h2 className="text-2xl font-semibold">Terrace Block Geometry (21 + 20 Bays)</h2>
         </div>
         <p className="prose-measure text-[#57524C]">
           Verified from 28 official EPCs across <strong>41 physical bays</strong> (42 postal
@@ -364,7 +364,7 @@ export default function TerraceTab({
           </span>
         </section>
 
-        <p className="print-hidden text-xs text-[#57524C]">
+        <p className="print-hidden prose-measure text-xs text-[#57524C]">
           Select any bay to inspect its block geometry, Land Registry comparables, and linked
           archival plates. Use Left/Right Arrow, Home, and End keys to move across all 41 bays, or
           scroll horizontally on narrow screens.
@@ -686,7 +686,7 @@ export default function TerraceTab({
               </p>
             )}
 
-            <p className="text-copy-secondary text-[#57524C] border-t border-[#DFD8CC] pt-2.5">
+            <p className="prose-measure text-copy-secondary text-[#57524C] border-t border-[#DFD8CC] pt-2.5">
               <strong>Pre-1950s Trent Terrace number:</strong>{' '}
               {selectedBay.numberingBridge.status === 'unproven'
                 ? 'Unproven — awaiting TNA IR 58 / 1950s renumbering schedule.'
@@ -802,7 +802,7 @@ export default function TerraceTab({
             aria-label="Complete 41-Bay Trent Terrace Ledger"
             className="pt-4 border-t border-[#DFD8CC] space-y-2"
           >
-            <h3 className="text-base font-bold text-[#1E1C1A]">
+            <h3 className="text-base font-medium text-[#1E1C1A]">
               Complete 41-Bay Trent Terrace Ledger (Print Summary)
             </h3>
             <p className="text-xs text-[#57524C]">
@@ -864,7 +864,7 @@ export default function TerraceTab({
 
       <section className="grid grid-cols-1 md:grid-cols-2 gap-6">
         <div className="bg-white rounded-xl border border-[#DFD8CC] p-6 space-y-3">
-          <h3 className="text-xl font-bold">Edwardian Elevation &amp; Handed Pairing</h3>
+          <h3 className="text-xl font-medium">Edwardian Elevation &amp; Handed Pairing</h3>
           <ul className="prose-measure text-[#57524C] space-y-2 list-disc pl-5">
             <li>
               Flush-to-pavement frontage in <strong>Flemish bond</strong> over a Staffordshire{' '}
@@ -889,7 +889,7 @@ export default function TerraceTab({
           />
         </div>
         <div className="bg-white rounded-xl border border-[#DFD8CC] p-6 space-y-3">
-          <h3 className="text-xl font-bold">Comparable Interior Layouts (Nos. 956 &amp; 1018)</h3>
+          <h3 className="text-xl font-medium">Comparable Interior Layouts (Nos. 956 &amp; 1018)</h3>
           <ul className="prose-measure text-[#57524C] space-y-2 list-disc pl-5">
             <li>
               Mid-terrace comparable <strong>956 Leek Road</strong> (auction 19 Jan 2027) has an

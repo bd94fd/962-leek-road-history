@@ -67,7 +67,7 @@ export const PORTAL_CHROME_CROPS = Object.freeze({
     left: 440,
     top: 98,
     width: 760,
-    height: 570,
+    height: 530,
   }),
   'os_plan_964_962.png': Object.freeze({
     expectedWidth: 1280,

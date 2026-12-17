@@ -304,8 +304,9 @@ describe('Wave 1 — Area 5: Curated & paginated Gallery, era facets, CC BY 4.0 
     await user.click(screen.getByRole('button', { name: /Show 24 more/i }));
     expect(screen.getAllByRole('figure')).toHaveLength(48);
 
-    // Era facet resets pagination back to <= 24 and combines with category
+    // Era facet inside Filters & sort popover resets pagination back to <= 24 and combines with category
     await user.click(screen.getByRole('button', { name: /Historic Photographs \(/i }));
+    await user.click(screen.getByRole('button', { name: /Filters & sort/i }));
     await user.click(screen.getByRole('button', { name: /1950s-1960s/i }));
     const expectedCombined = GALLERY_ITEMS.filter(
       (item) =>
@@ -322,11 +323,11 @@ describe('Wave 1 — Area 5: Curated & paginated Gallery, era facets, CC BY 4.0 
     render(<GalleryView onSelectImage={vi.fn()} onJumpToMap={vi.fn()} />);
     const mapBtn = screen.getAllByRole('button', { name: /^View on map$/i })[0];
     expect(mapBtn.className).toContain('min-h-[44px]');
-    expect(mapBtn.className).toContain('sm:min-h-[32px]');
+    expect(mapBtn.className).toContain('sm:min-h-[40px]');
 
     const compareBtn = screen.getAllByRole('button', { name: /^Compare$/i })[0];
     expect(compareBtn.className).toContain('min-h-[44px]');
-    expect(compareBtn.className).toContain('sm:min-h-[32px]');
+    expect(compareBtn.className).toContain('sm:min-h-[40px]');
 
     cleanup();
     const { container } = render(

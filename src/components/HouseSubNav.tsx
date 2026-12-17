@@ -40,19 +40,20 @@ export default function HouseSubNav({
   return (
     <section
       aria-label="Our House section navigation"
-      className="print-hidden bg-white rounded-2xl border border-[#DFD8CC] p-3.5 sm:p-4 space-y-3 shadow-xs"
+      className="print-hidden bg-white rounded-2xl border border-[#DFD8CC] px-3.5 py-2 sm:px-4 sm:py-2.5 shadow-xs"
     >
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="flex items-center gap-2 min-w-0">
-          <span className="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-[#9E3B2E]/10 text-[#9E3B2E] shrink-0">
+      <div className="flex flex-wrap lg:flex-nowrap items-center justify-between gap-2 lg:gap-3">
+        <div className="flex items-center gap-2 min-w-0 shrink-0">
+          <span className="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-[#9E3B2E]/10 text-[#9E3B2E] border border-[#9E3B2E]/15 shrink-0">
             <Home className="w-4 h-4" aria-hidden="true" />
           </span>
           <div className="min-w-0">
-            <p className="text-sm font-bold text-[#1E1C1A] leading-tight">
-              Our House: 962 Leek Road (formerly Trent Terrace)
+            <p className="text-sm font-bold text-[#1E1C1A] leading-tight tracking-tight whitespace-nowrap">
+              962 Leek Road
             </p>
-            <p className="text-xs text-[#57524C]">
-              ST1 6AT · OS Sheet XII.14 · 41-bay terrace, residents, prices &amp; checklist
+            <p className="sr-only">
+              Our House: 962 Leek Road (formerly Trent Terrace) · ST1 6AT · OS Sheet XII.14 · 41-bay
+              terrace, residents, prices &amp; checklist
             </p>
           </div>
         </div>
@@ -62,46 +63,49 @@ export default function HouseSubNav({
           disabled={isPreparingPrint}
           aria-busy={isPreparingPrint || undefined}
           onClick={onPrintDossier}
-          className="print-hidden shrink-0 inline-flex items-center justify-center gap-1.5 px-3 py-2 min-h-[40px] rounded-xl text-xs font-sans font-semibold bg-[#F7F4EE] text-[#2B3A4A] border border-control-border hover:bg-[#2B3A4A] hover:text-white transition-colors cursor-pointer disabled:opacity-60 disabled:cursor-wait"
+          className="print-hidden lg:order-3 shrink-0 inline-flex items-center justify-center gap-1.5 px-3 py-1.5 min-h-[40px] rounded-xl text-xs font-sans font-semibold bg-[#F7F4EE] text-[#2B3A4A] border border-control-border hover:bg-[#2B3A4A] hover:text-white transition-colors cursor-pointer disabled:opacity-60 disabled:cursor-wait"
         >
           <Printer className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
           <span>{isPreparingPrint ? 'Preparing…' : 'Print Dossier'}</span>
         </button>
-      </div>
 
-      <HorizontalScrollStrip
-        activeKey={activeHouseSubTab}
-        surfaceColor="#FFFFFF"
-        nudgeLabel="Our House sections"
-      >
-        <AccessibleTabList
-          items={HOUSE_SUB_TABS}
-          activeId={activeHouseSubTab}
-          onSelect={onSelectTab}
-          ariaLabel="Our House sections"
-          idPrefix="house-tab-"
-          panelIdPrefix="house-panel-"
-          tabRefs={houseSubTabRefs}
-          className="flex flex-nowrap sm:flex-wrap gap-1.5 pb-0.5 w-max sm:w-auto"
-          getTabClassName={(active) =>
-            `inline-flex items-center gap-1.5 shrink-0 whitespace-nowrap min-h-[40px] px-3.5 py-2 rounded-full text-xs sm:text-sm font-medium transition-colors cursor-pointer ${
-              active
-                ? 'bg-[#2B3A4A] text-white shadow-xs'
-                : 'bg-[#F7F4EE] text-[#57524C] border border-control-border hover:bg-[#EFEAE0] hover:text-[#1E1C1A]'
-            }`
-          }
-          renderTabContent={(item) => {
-            const fullItem = HOUSE_SUB_TABS.find((t) => t.id === item.id);
-            const Icon = fullItem?.icon ?? BookOpen;
-            return (
-              <>
-                <Icon className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                <span>{item.label}</span>
-              </>
-            );
-          }}
-        />
-      </HorizontalScrollStrip>
+        <div className="w-full lg:w-auto lg:order-2 lg:flex-1 lg:min-w-0 lg:flex lg:justify-center">
+          <HorizontalScrollStrip
+            activeKey={activeHouseSubTab}
+            surfaceColor="#FFFFFF"
+            nudgeLabel="Our House sections"
+            className="w-full lg:w-auto lg:max-w-full"
+          >
+            <AccessibleTabList
+              items={HOUSE_SUB_TABS}
+              activeId={activeHouseSubTab}
+              onSelect={onSelectTab}
+              ariaLabel="Our House sections"
+              idPrefix="house-tab-"
+              panelIdPrefix="house-panel-"
+              tabRefs={houseSubTabRefs}
+              className="flex flex-nowrap gap-1.5 pb-0.5 lg:pb-0 w-max"
+              getTabClassName={(active) =>
+                `inline-flex items-center gap-1.5 shrink-0 whitespace-nowrap min-h-[40px] px-3 py-1.5 rounded-full text-xs font-semibold transition-colors cursor-pointer ${
+                  active
+                    ? 'bg-[#2B3A4A] text-white shadow-xs'
+                    : 'bg-[#F7F4EE] text-[#57524C] border border-control-border hover:bg-[#EFEAE0] hover:text-[#1E1C1A]'
+                }`
+              }
+              renderTabContent={(item) => {
+                const fullItem = HOUSE_SUB_TABS.find((t) => t.id === item.id);
+                const Icon = fullItem?.icon ?? BookOpen;
+                return (
+                  <>
+                    <Icon className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                    <span>{item.label}</span>
+                  </>
+                );
+              }}
+            />
+          </HorizontalScrollStrip>
+        </div>
+      </div>
     </section>
   );
 }

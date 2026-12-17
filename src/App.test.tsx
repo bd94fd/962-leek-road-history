@@ -112,7 +112,7 @@ describe('962 Leek Road House History Archive — core shell, navigation & Explo
       HERO_GALLERY_ITEM.variant?.w800 ?? HERO_GALLERY_ITEM.variant?.thumbNative
     );
     expect(heroImage.getAttribute('width')).toBe('760');
-    expect(heroImage.getAttribute('height')).toBe('570');
+    expect(heroImage.getAttribute('height')).toBe('530');
     expect(heroImage.getAttribute('decoding')).toBe('sync');
     expect(heroImage.getAttribute('fetchpriority')).toBe('high');
 
@@ -132,7 +132,7 @@ describe('962 Leek Road House History Archive — core shell, navigation & Explo
       '/images/optimized/facade_966_964_962_leek_road.full.'
     );
     expect(must(webpSource, 'webpSource').getAttribute('sizes')).toBe(
-      '(min-width: 1024px) 672px, 100vw'
+      '(min-width: 1024px) 600px, 100vw'
     );
   });
 
@@ -364,10 +364,10 @@ describe('962 Leek Road House History Archive — core shell, navigation & Explo
     window.history.replaceState(null, '', '/#tab=overview');
     render(<App />);
 
-    // Overview <dl> groups contain only <dt> and <dd> children
-    const keyFactsDl = document.querySelector('main dl');
-    expect(keyFactsDl).toBeTruthy();
-    const groups = must(keyFactsDl, 'keyFactsDl').querySelectorAll(':scope > div');
+    // Overview <dl> groups contain only <dt> and <dd> children across the 2x2 hero grid and 2-col footer strip
+    const keyFactsDls = document.querySelectorAll('main dl');
+    expect(keyFactsDls.length).toBe(2);
+    const groups = document.querySelectorAll('main dl > div');
     expect(groups.length).toBe(KEY_FACTS.length);
     for (const group of groups) {
       const childTags = [...group.children].map((el) => el.tagName.toLowerCase());
@@ -528,7 +528,7 @@ describe('962 Leek Road House History Archive — core shell, navigation & Explo
     }
   });
 
-  it('uses a clean local-history masthead, moves Print Dossier into Our House, and places 6 Key Facts in a 3-column lower hero band', () => {
+  it('uses a clean local-history masthead, moves Print Dossier into Our House, and places 6 Key Facts in a 2x2 right hero grid plus 2-col footer strip', () => {
     window.history.replaceState(null, '', '/#tab=overview');
     render(<App />);
 
@@ -543,30 +543,34 @@ describe('962 Leek Road House History Archive — core shell, navigation & Explo
     expect(screen.getByRole('button', { name: 'Print Dossier' })).toBeTruthy();
     expect(document.body.textContent).toContain('OS Sheet XII.14');
 
-    // Overview hero Key Facts <dl> uses 3-column desktop grid in lower band
-    const keyFactsDl = must(document.querySelector('main dl'), 'keyFactsDl');
-    expect(keyFactsDl.className).toContain('grid-cols-1');
-    expect(keyFactsDl.className).toContain('sm:grid-cols-2');
-    expect(keyFactsDl.className).toContain('lg:grid-cols-3');
+    // Overview hero Key Facts <dl> uses a 2x2 right-column grid + 2-column footer strip
+    const keyFactsDls = [...document.querySelectorAll('main dl')];
+    expect(keyFactsDls).toHaveLength(2);
+    expect(keyFactsDls[0].className).toContain('grid-cols-1');
+    expect(keyFactsDls[0].className).toContain('sm:grid-cols-2');
+    expect(keyFactsDls[1].className).toContain('grid-cols-1');
+    expect(keyFactsDls[1].className).toContain('sm:grid-cols-2');
 
-    // Hero citation links wrap cleanly without truncation or mouse-only title tooltips
-    const heroLinks = within(keyFactsDl as HTMLElement).getAllByRole('link');
+    // Hero citation links render single-row truncated labels with full-label title tooltips
+    const heroLinks = within(keyFactsDls[0] as HTMLElement).getAllByRole('link');
     expect(heroLinks.length).toBeGreaterThan(0);
     for (const link of heroLinks) {
-      expect(link.getAttribute('title')).toBeNull();
-      expect(link.querySelector('.truncate')).toBeNull();
+      expect(link.getAttribute('title')).toBeTruthy();
+      expect(link.querySelector('.truncate')).toBeTruthy();
     }
   });
 
   it('declares streamlined self-hosted WOFF2 fonts, Linux serif fallback, @theme font tokens, gallery content-visibility, WebKit search cancel hiding, and reduced-motion CSS in src/index.css', () => {
     const css = readFileSync(resolve(process.cwd(), 'src/index.css'), 'utf-8');
     expect(css).toContain('inter-latin-wght-normal.woff2');
+    expect(css).toContain('newsreader-latin-400-italic.woff2');
+    expect(css).toContain('newsreader-latin-500-normal.woff2');
+    expect(css).toContain('newsreader-latin-600-normal.woff2');
     expect(css).toContain('newsreader-latin-700-normal.woff2');
     expect(css).toContain('jetbrains-mono-latin-400-normal.woff2');
     expect(css).toContain('jetbrains-mono-latin-600-normal.woff2');
     // Unused initial faces are pruned to minimize transfer
     expect(css).not.toContain('inter-latin-wght-italic.woff2');
-    expect(css).not.toContain('newsreader-latin-600-normal.woff2');
     expect(css).not.toContain('jetbrains-mono-latin-700-normal.woff2');
     expect(css).not.toMatch(/\.woff['")\s]/);
     expect(css).toContain("local('Liberation Serif')");

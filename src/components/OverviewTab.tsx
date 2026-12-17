@@ -21,8 +21,17 @@ import { CitationList } from './CitationList';
 import { EvidencePills } from './EvidencePills';
 import { ResponsivePicture } from './ResponsivePicture';
 
-const HERO_SIZES = '(min-width: 1024px) 672px, 100vw';
+const HERO_SIZES = '(min-width: 1024px) 600px, 100vw';
 const AUDIT_EVIDENCE_KEYS = ['audit_numbering', 'audit_os_sheet', 'audit_terrace_bays'] as const;
+const HERO_PRIMARY_FACT_LABELS = new Set([
+  'Modern Address',
+  'Historic Name',
+  'Terrace Position',
+  'OS 25-inch Sheet',
+]);
+const HERO_PRIMARY_FACTS = KEY_FACTS.filter((fact) => HERO_PRIMARY_FACT_LABELS.has(fact.label));
+const HERO_FOOTER_FACTS = KEY_FACTS.filter((fact) => !HERO_PRIMARY_FACT_LABELS.has(fact.label));
+const SHARED_FILM_SOURCE_IDS = Array.from(new Set(VIDEOS.flatMap((v) => v.sourceIds)));
 
 export interface OverviewTabProps {
   onSelectImage: (item: GalleryItem, items?: GalleryItem[]) => void;
@@ -161,14 +170,14 @@ export default function OverviewTab({
         </div>
       )}
 
-      <section className="bg-white rounded-xl border border-[#DFD8CC] overflow-hidden shadow-xs">
+      <section className="bg-white rounded-2xl border border-[#DFD8CC] overflow-hidden shadow-xs">
         <div className="grid grid-cols-1 lg:grid-cols-12 lg:items-stretch">
-          <div className="lg:col-span-7 bg-[#2B3A4A] flex flex-col">
+          <div className="lg:col-span-6 bg-[#1E242B] flex flex-col">
             <button
               type="button"
               onClick={handleOpenHeroLightbox}
               aria-label={`Inspect full-resolution facade photograph: ${HERO_GALLERY_ITEM.caption}`}
-              className="w-full flex items-center justify-center p-2 sm:p-3 cursor-pointer group focus-visible:outline-[#F7F4EE] focus-visible:outline-offset-[-3px]"
+              className="relative flex-1 w-full block overflow-hidden cursor-pointer group focus-visible:outline-[#F7F4EE] focus-visible:outline-offset-[-3px]"
             >
               <ResponsivePicture
                 file={HERO_GALLERY_ITEM.file}
@@ -176,26 +185,26 @@ export default function OverviewTab({
                 variant={HERO_GALLERY_ITEM.variant}
                 mode="responsive"
                 sizes={HERO_SIZES}
-                width={HERO_GALLERY_ITEM.variant?.width ?? 1280}
-                height={HERO_GALLERY_ITEM.variant?.height ?? 712}
+                width={HERO_GALLERY_ITEM.variant?.width ?? 760}
+                height={HERO_GALLERY_ITEM.variant?.height ?? 530}
                 decoding="sync"
                 fetchPriority="high"
-                pictureClassName="block w-full"
-                className="w-full h-auto object-contain rounded-lg group-hover:opacity-95 transition-opacity"
+                pictureClassName="block w-full h-full"
+                className="w-full h-full object-cover block group-hover:opacity-95 transition-opacity"
               />
             </button>
-            <div className="bg-[#1E1C1A] text-[#F7F4EE] text-xs px-4 py-2.5 border-t border-white/10">
+            <div className="bg-[#1E242B] text-[#F7F4EE] text-xs leading-relaxed px-4 py-2.5 border-t border-white/10">
               Verified facade photograph showing 966, 964 and <strong>962 Leek Road</strong> (number
               plaque visible at right edge). Select to inspect full resolution &amp; provenance.
             </div>
           </div>
 
-          <div className="lg:col-span-5 p-6 flex flex-col justify-center gap-3">
+          <div className="lg:col-span-6 p-5 sm:p-6 flex flex-col justify-start gap-4">
             <div>
-              <span className="inline-block text-xs font-mono-ref uppercase tracking-wider px-2.5 py-1 rounded bg-[#9E3B2E]/10 text-[#9E3B2E] mb-3">
+              <span className="inline-block text-micro-label font-mono-ref px-2.5 py-1 rounded bg-[#9E3B2E]/10 text-[#9E3B2E] border border-[#9E3B2E]/15 mb-2.5">
                 Deep Historical Edition · Dec 2026
               </span>
-              <h2 className="text-2xl font-bold mb-2">Executive Headline</h2>
+              <h2 className="text-2xl font-semibold mb-2">Executive Headline</h2>
               <p className="prose-measure text-[#57524C]">
                 The starting premise that <strong>962 Leek Road</strong> carried 900s numbering in
                 the 1939 Register has been <strong>disproven</strong>. Stoke-on-Trent
@@ -206,11 +215,36 @@ export default function OverviewTab({
                 <strong>early 1950s</strong>.
               </p>
             </div>
+
+            <dl className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              {HERO_PRIMARY_FACTS.map((f) => {
+                const recordId = getOverviewFactId(f.label);
+                const isFocused = focusedItemId === recordId;
+                return (
+                  <div
+                    key={f.label}
+                    data-record-id={recordId}
+                    tabIndex={-1}
+                    className={`scroll-target-record rounded-xl p-3 border space-y-1 min-w-0 focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2B3A4A] ${
+                      isFocused
+                        ? 'bg-[#FFFBF4] border-[#9E3B2E] ring-2 ring-[#9E3B2E]/30'
+                        : 'bg-[#F7F4EE] border-[#DFD8CC]/80'
+                    }`}
+                  >
+                    <dt className="text-micro-label text-[#57524C]">{f.label}</dt>
+                    <dd className="text-copy-value font-semibold text-[#1E1C1A]">{f.value}</dd>
+                    <dd className="min-w-0 pt-0.5">
+                      <CitationList sourceIds={f.sourceIds} compact />
+                    </dd>
+                  </div>
+                );
+              })}
+            </dl>
           </div>
         </div>
 
-        <dl className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 p-5 sm:p-6 border-t border-[#DFD8CC]">
-          {KEY_FACTS.map((f) => {
+        <dl className="grid grid-cols-1 sm:grid-cols-2 gap-3 px-5 sm:px-6 py-3.5 border-t border-[#DFD8CC] bg-[#F7F4EE]/60">
+          {HERO_FOOTER_FACTS.map((f) => {
             const recordId = getOverviewFactId(f.label);
             const isFocused = focusedItemId === recordId;
             return (
@@ -218,15 +252,15 @@ export default function OverviewTab({
                 key={f.label}
                 data-record-id={recordId}
                 tabIndex={-1}
-                className={`scroll-target-record rounded-lg p-3 border space-y-1.5 min-w-0 focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2B3A4A] ${
+                className={`scroll-target-record rounded-lg p-2.5 border space-y-1 min-w-0 focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2B3A4A] ${
                   isFocused
                     ? 'bg-[#FFFBF4] border-[#9E3B2E] ring-2 ring-[#9E3B2E]/30'
-                    : 'bg-[#F7F4EE] border-[#DFD8CC]/70'
+                    : 'bg-white/80 border-[#DFD8CC]/80'
                 }`}
               >
-                <dt className="text-xs uppercase tracking-wider text-[#57524C]">{f.label}</dt>
+                <dt className="text-micro-label text-[#57524C]">{f.label}</dt>
                 <dd className="text-copy-value font-semibold text-[#1E1C1A]">{f.value}</dd>
-                <dd className="min-w-0">
+                <dd className="min-w-0 pt-0.5">
                   <CitationList sourceIds={f.sourceIds} compact />
                 </dd>
               </div>
@@ -237,7 +271,7 @@ export default function OverviewTab({
 
       {/* Research Audit Table */}
       <section className="bg-white rounded-xl border border-[#DFD8CC] p-6">
-        <h2 className="text-xl font-bold mb-4">
+        <h2 className="text-xl font-semibold mb-4">
           Research Audit: Original Brief vs Verified Reality
         </h2>
         <div className="space-y-3">
@@ -281,7 +315,7 @@ export default function OverviewTab({
         <section className="bg-white rounded-xl border border-[#DFD8CC] p-6 space-y-3">
           <div className="flex items-center gap-2 text-[#2B3A4A]">
             <Pickaxe className="w-5 h-5" aria-hidden="true" />
-            <h2 className="text-xl font-bold">Geology, Mining &amp; Environmental Context</h2>
+            <h2 className="text-xl font-semibold">Geology, Mining &amp; Environmental Context</h2>
           </div>
           <p
             data-record-id={getOverviewContextId('bedrock')}
@@ -339,7 +373,7 @@ export default function OverviewTab({
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2 text-[#9E3B2E]">
               <Film className="w-5 h-5" aria-hidden="true" />
-              <h2 className="text-xl font-bold">Archival &amp; Local Films</h2>
+              <h2 className="text-xl font-semibold">Archival &amp; Local Films</h2>
             </div>
             <span className="text-xs font-mono-ref text-[#57524C] shrink-0">
               {showAllFilms ? `${VIDEOS.length} films` : `Showing 6 of ${VIDEOS.length} films`}
@@ -378,9 +412,6 @@ export default function OverviewTab({
                   </a>
                   <p className="text-copy-meta font-mono-ref text-[#9E3B2E]">{v.channel}</p>
                   <p className="text-copy-secondary text-[#57524C]">{v.description}</p>
-                  <div className="pt-1">
-                    <CitationList sourceIds={v.sourceIds} compact />
-                  </div>
                 </li>
               );
             })}
@@ -397,6 +428,10 @@ export default function OverviewTab({
               </button>
             </div>
           )}
+          <div className="pt-3 border-t border-[#DFD8CC] flex flex-wrap items-center gap-2">
+            <span className="text-xs font-mono-ref text-[#57524C]">Shared film sources:</span>
+            <CitationList sourceIds={SHARED_FILM_SOURCE_IDS} compact />
+          </div>
         </section>
       </div>
     </div>

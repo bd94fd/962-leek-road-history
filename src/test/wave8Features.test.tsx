@@ -390,6 +390,7 @@ describe('Wave 8 UI components', () => {
     expect(
       screen.getByRole('button', { name: /Clear licence filter \(Open & reusable\)/i })
     ).toBeTruthy();
+    await user.click(screen.getByRole('button', { name: /Filters & sort/i }));
     await user.click(screen.getByRole('button', { name: /1950s-1960s/i }));
     expect(screen.getByText(/\d+ of 232 pictures/i)).toBeTruthy();
 

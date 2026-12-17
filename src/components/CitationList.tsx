@@ -25,15 +25,18 @@ const TIER_META: Record<SourceTier, { label: string; className: string }> = {
 export function CitationList({
   sourceIds,
   compact = false,
+  maxVisible,
   sources = OVERVIEW_SOURCES,
 }: {
   sourceIds: SourceId[];
   compact?: boolean;
+  maxVisible?: number;
   sources?: Partial<Record<SourceId, SourceRecord>>;
 }) {
   const isPrinting = useContext(PrintModeContext);
   const instanceId = useId();
   const [expandedIds, setExpandedIds] = useState<Record<string, boolean>>({});
+  const [showAllSources, setShowAllSources] = useState(false);
   const [copiedId, setCopiedId] = useState<string | null>(null);
 
   const toggleNote = (id: string) => {
@@ -61,20 +64,31 @@ export function CitationList({
     .map((id) => sources[id])
     .filter((src): src is SourceRecord => Boolean(src));
 
-  const visibleNotes = resolvedRecords.filter((src): src is SourceRecord & { accessNote: string } =>
-    Boolean(src.accessNote && (isPrinting || expandedIds[src.id]))
+  const effectiveMaxVisible = isPrinting ? undefined : maxVisible;
+  const hasOverflow =
+    effectiveMaxVisible !== undefined && resolvedRecords.length > effectiveMaxVisible;
+  const displayedRecords =
+    hasOverflow && !showAllSources
+      ? resolvedRecords.slice(0, effectiveMaxVisible)
+      : resolvedRecords;
+  const hiddenCount = resolvedRecords.length - displayedRecords.length;
+  const listId = `${instanceId}-list`;
+
+  const visibleNotes = displayedRecords.filter(
+    (src): src is SourceRecord & { accessNote: string } =>
+      Boolean(src.accessNote && (isPrinting || expandedIds[src.id]))
   );
 
   return (
     // biome-ignore lint/a11y/noStaticElementInteractions: listens for Escape bubbled from interactive disclosure buttons inside
     <span
       onKeyDown={handleKeyDown}
-      className={`inline-flex flex-col gap-1.5 max-w-full text-xs ${
+      className={`inline-flex flex-col gap-1.5 max-w-full min-w-0 text-xs ${
         compact ? 'leading-snug' : 'leading-normal'
       } font-mono-ref text-[#57524C]`}
     >
-      <span className="inline-flex flex-wrap items-center gap-1.5">
-        {resolvedRecords.map((src) => {
+      <span id={listId} className="inline-flex flex-wrap items-center gap-1.5 max-w-full min-w-0">
+        {displayedRecords.map((src) => {
           const id = src.id;
           const tier = TIER_META[src.sourceTier];
           const isExpanded = Boolean(expandedIds[id]);
@@ -83,31 +97,38 @@ export function CitationList({
           const nonLinkLabel = src.archiveRef ? `${src.label} [${src.archiveRef}]` : src.label;
 
           return (
-            <span key={id} className="inline-flex flex-wrap items-center gap-1 max-w-full min-w-0">
+            <span
+              key={id}
+              className="inline-flex flex-nowrap items-center gap-1 max-w-full min-w-0"
+            >
               {src.url ? (
                 <a
                   href={src.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="relative inline-flex items-center gap-1.5 min-h-[36px] sm:min-h-[28px] min-w-[36px] sm:min-w-[28px] px-2.5 py-1 sm:px-2 sm:py-0.5 rounded bg-[#EFEAE0] text-[#2B3A4A] border border-[#8C8377] hover:bg-[#9E3B2E] hover:text-white hover:border-[#9E3B2E] transition-colors group max-w-full"
+                  title={src.label}
+                  className="relative inline-flex items-center gap-1.5 min-h-[36px] sm:min-h-[28px] min-w-[36px] sm:min-w-[28px] flex-1 px-2 py-1 sm:px-2 sm:py-0.5 rounded bg-[#EFEAE0] text-[#2B3A4A] border border-[#8C8377] hover:bg-[#9E3B2E] hover:text-white hover:border-[#9E3B2E] transition-colors group overflow-hidden"
                 >
                   <span
                     className={`px-1.5 py-px rounded text-[10px] uppercase tracking-wider font-sans font-semibold shrink-0 ${tier.className}`}
                   >
                     {tier.label}
                   </span>
-                  <span className="min-w-0 wrap-break-word">{src.label}</span>
+                  <span className="min-w-0 truncate">{src.label}</span>
                   <ExternalLink className="w-3 h-3 shrink-0" aria-hidden="true" />
                   <span className="sr-only"> (opens in new tab)</span>
                 </a>
               ) : (
-                <span className="inline-flex items-center gap-1.5 min-h-[36px] sm:min-h-[28px] px-2.5 py-1 sm:px-2 sm:py-0.5 rounded bg-[#EFEAE0]/80 text-[#57524C] border border-[#DFD8CC] max-w-full">
+                <span
+                  title={nonLinkLabel}
+                  className="inline-flex items-center gap-1.5 min-h-[36px] sm:min-h-[28px] min-w-0 flex-1 px-2 py-1 sm:px-2 sm:py-0.5 rounded bg-[#EFEAE0]/80 text-[#57524C] border border-[#DFD8CC] overflow-hidden"
+                >
                   <span
                     className={`px-1.5 py-px rounded text-[10px] uppercase tracking-wider font-sans font-semibold shrink-0 ${tier.className}`}
                   >
                     {tier.label}
                   </span>
-                  <span className="min-w-0 wrap-break-word">{nonLinkLabel}</span>
+                  <span className="min-w-0 truncate">{nonLinkLabel}</span>
                 </span>
               )}
 
@@ -161,6 +182,20 @@ export function CitationList({
             </span>
           );
         })}
+
+        {hasOverflow && (
+          <button
+            type="button"
+            aria-expanded={showAllSources}
+            aria-controls={listId}
+            onClick={() => setShowAllSources((prev) => !prev)}
+            className="print-hidden inline-flex items-center justify-center gap-1 min-h-[36px] sm:min-h-[28px] px-2.5 py-1 sm:px-2 sm:py-0.5 rounded bg-[#FAF8F4] text-[#2B3A4A] border border-[#8C8377] hover:bg-[#EFEAE0] text-[11px] font-sans font-semibold whitespace-nowrap cursor-pointer transition-colors"
+          >
+            {showAllSources
+              ? 'Show fewer sources'
+              : `Show all ${resolvedRecords.length} sources (+${hiddenCount} more)`}
+          </button>
+        )}
       </span>
 
       <span className="sr-only" aria-live="polite" role="status">
