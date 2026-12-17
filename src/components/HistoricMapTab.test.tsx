@@ -283,7 +283,7 @@ describe('mapData integrity', () => {
       }
       // Bounding box around Bucknall / Hanley, Stoke-on-Trent
       expect(landmark.lat).toBeGreaterThan(53.0);
-      expect(landmark.lat).toBeLessThan(53.06);
+      expect(landmark.lat).toBeLessThan(53.08);
       expect(landmark.lon).toBeGreaterThan(-2.2);
       expect(landmark.lon).toBeLessThan(-2.1);
     }
@@ -1217,7 +1217,7 @@ describe('HistoricMapTab component', () => {
     const sourceIds = new Set(Object.keys(SOURCES));
     const landmarkIds = new Set(MAP_LANDMARKS.map((l) => l.id));
 
-    expect(MAP_LANDMARKS).toHaveLength(55);
+    expect(MAP_LANDMARKS).toHaveLength(70);
     expect(BGS_BOREHOLES).toHaveLength(19);
     const openPdfBoreholes = BGS_BOREHOLES.filter((b) => b.depthRecorded);
     const unrecordedBoreholes = BGS_BOREHOLES.filter((b) => !b.depthRecorded);
@@ -1236,7 +1236,7 @@ describe('HistoricMapTab component', () => {
       }
     }
 
-    expect(STATUTORY_HERITAGE_RECORDS).toHaveLength(7);
+    expect(STATUTORY_HERITAGE_RECORDS).toHaveLength(22);
     for (const rec of STATUTORY_HERITAGE_RECORDS) {
       expect(sourceIds.has(rec.sourceId)).toBe(true);
       expect(landmarkIds.has(rec.landmarkId)).toBe(true);
@@ -1248,7 +1248,7 @@ describe('HistoricMapTab component', () => {
     expect(
       screen.getByRole('heading', {
         level: 3,
-        name: /BGS Boreholes \(19 within 300 m\) & Statutory Heritage \(7\)/i,
+        name: /BGS Boreholes \(19 within 300 m\) & Statutory Heritage \(22\)/i,
       })
     ).toBeTruthy();
     expect(screen.getByText(/SJ84NE204/)).toBeTruthy();

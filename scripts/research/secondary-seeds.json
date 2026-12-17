@@ -14,44 +14,60 @@
   ],
   "seeds": [
     {
-      "id": "potteries_bucknall",
-      "title": "thepotteries.org — Bucknall Local History",
-      "url": "https://www.thepotteries.org/all_areas/bucknall.htm",
+      "id": "vch_staffs_vol8_hanley_churches",
+      "title": "British History Online — VCH Staffordshire Vol. 8 pp. 154–157 (Hanley: Churches)",
+      "url": "https://www.british-history.ac.uk/vch/staffs/vol8/pp154-157",
       "type": "html",
       "sourceCategory": "heritage_site",
-      "localities": ["Bucknall", "Trent Terrace", "962 Leek Road"]
+      "localities": ["Birches Head", "Bucknall", "Trent Terrace", "962 Leek Road"]
     },
     {
-      "id": "potteries_abbey_hulton",
-      "title": "thepotteries.org — Abbey Hulton & Hulton Abbey",
-      "url": "https://www.thepotteries.org/all_areas/abbey_hulton.htm",
+      "id": "vch_staffs_vol8_hanley_local_govt",
+      "title": "British History Online — VCH Staffordshire Vol. 8 pp. 157–173 (Hanley: Local government, economic history and social life)",
+      "url": "https://www.british-history.ac.uk/vch/staffs/vol8/pp157-173",
       "type": "html",
       "sourceCategory": "heritage_site",
-      "localities": ["Abbey Hulton", "Carmountside"]
+      "localities": ["Birches Head", "Bucknall", "Trent Terrace", "962 Leek Road"]
     },
     {
-      "id": "potteries_milton_foxley",
-      "title": "thepotteries.org — Milton & Foxley",
-      "url": "https://www.thepotteries.org/all_areas/milton.htm",
+      "id": "vch_staffs_vol8_stoke_churches",
+      "title": "British History Online — VCH Staffordshire Vol. 8 pp. 188–194 (Stoke-upon-Trent: Churches)",
+      "url": "https://www.british-history.ac.uk/vch/staffs/vol8/pp188-194",
+      "type": "html",
+      "sourceCategory": "heritage_site",
+      "localities": ["Bucknall", "Birches Head", "Abbey Hulton"]
+    },
+    {
+      "id": "vch_staffs_vol8_norton_milton",
+      "title": "British History Online — VCH Staffordshire Vol. 8 pp. 247–252 (Norton-in-the-Moors & Milton)",
+      "url": "https://www.british-history.ac.uk/vch/staffs/vol8/pp247-252",
       "type": "html",
       "sourceCategory": "heritage_site",
       "localities": ["Milton", "Foxley", "Caldon Canal"]
     },
     {
-      "id": "potteries_birches_head",
-      "title": "thepotteries.org — Birches Head & Northwood",
-      "url": "https://www.thepotteries.org/all_areas/birches_head.htm",
+      "id": "potteries_abbey_hulton_district",
+      "title": "thepotteries.org — Abbey Hulton District Overview",
+      "url": "https://www.thepotteries.org/districts/004.htm",
       "type": "html",
       "sourceCategory": "heritage_site",
-      "localities": ["Birches Head", "Caldon Canal"]
+      "localities": ["Abbey Hulton", "Carmountside"]
     },
     {
-      "id": "potteries_caldon_canal_walk",
-      "title": "thepotteries.org — Caldon Canal Heritage Walk",
-      "url": "https://www.thepotteries.org/walks/caldon/index.htm",
+      "id": "potteries_abbey_hulton_streets",
+      "title": "thepotteries.org — Abbey Hulton Streets",
+      "url": "https://www.thepotteries.org/streets/abbey_hulton.htm",
       "type": "html",
       "sourceCategory": "heritage_site",
-      "localities": ["Caldon Canal", "Bucknall", "Milton", "Birches Head"]
+      "localities": ["Abbey Hulton", "Carmountside"]
+    },
+    {
+      "id": "potteries_abbey_hulton_listed",
+      "title": "thepotteries.org — Listed Buildings: Abbey Farmhouse, Abbey Hulton",
+      "url": "https://www.thepotteries.org/listed/1a.html",
+      "type": "html",
+      "sourceCategory": "heritage_site",
+      "localities": ["Abbey Hulton"]
     },
     {
       "id": "vch_staffs_vol8_hanley_bucknall",
@@ -62,17 +78,17 @@
       "localities": ["Bucknall", "Abbey Hulton", "Milton", "Birches Head", "Carmountside", "Foxley"]
     },
     {
-      "id": "stoke_st_mary_bucknall_parish",
-      "title": "A Church Near You — St Mary the Virgin, Bucknall Parish Page",
-      "url": "https://www.achurchnearyou.com/church/4523/",
-      "type": "html",
-      "sourceCategory": "parish_page",
-      "localities": ["Bucknall", "Trent Terrace", "962 Leek Road"]
-    },
-    {
       "id": "caldon_uttoxeter_canal_trust",
       "title": "Caldon & Uttoxeter Canals Trust — Society News & Heritage",
       "url": "https://www.cuct.org.uk/",
+      "type": "html",
+      "sourceCategory": "society_page",
+      "localities": ["Caldon Canal", "Milton", "Foxley", "Birches Head"]
+    },
+    {
+      "id": "caldon_uttoxeter_canal_chronology",
+      "title": "Caldon & Uttoxeter Canals Trust — Caldon Canal Chronology",
+      "url": "https://www.cuct.org.uk/caldon/chronology",
       "type": "html",
       "sourceCategory": "society_page",
       "localities": ["Caldon Canal", "Milton", "Foxley", "Birches Head"]

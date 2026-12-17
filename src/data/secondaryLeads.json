@@ -4,28 +4,28 @@
   "quarantinePolicy": "Quarantined secondary research leads from local heritage sites, blogs, parish pages, society pages, and regional articles. Physically isolated from src/data/archivalRecords.json and deriveHistory.ts; claims require primary or official record verification before promotion.",
   "leads": [
     {
-      "id": "lead_potteries_bucknall_overview",
+      "id": "lead_vch_stoke_churches_bucknall",
       "sourceCategory": "heritage_site",
-      "sourceTitle": "thepotteries.org — Bucknall Local History Notes",
-      "sourceUrl": "https://www.thepotteries.org/all_areas/bucknall.htm",
+      "sourceTitle": "Victoria County History of Staffordshire Vol. 8 pp. 188–194 — Stoke-upon-Trent: Churches (Bucknall-cum-Bagnall)",
+      "sourceUrl": "https://www.british-history.ac.uk/vch/staffs/vol8/pp188-194",
       "retrievedDate": "2026-04-15",
       "verificationStatus": "unverified",
       "evidenceConfidence": "unconfirmed",
       "claims": [
-        "Summarises the historic parish of Bucknall, the River Trent valley crossing on Leek Road, and late-19th-century colliery and brickworks expansion along the eastern edge of Hanley."
+        "Summarises the historic parish of Bucknall-cum-Bagnall, the 1807 statutory division of Stoke-upon-Trent parish, and the ecclesiastical history of St Mary the Virgin, Bucknall."
       ],
-      "dates": ["1864", "1894", "1910"],
+      "dates": ["1718", "1807", "1856"],
       "personalNames": [],
-      "placeNames": ["Bucknall", "Leek Road", "River Trent", "Hanley"],
+      "placeNames": ["Bucknall", "Bagnall", "Stoke-upon-Trent"],
       "localityTags": ["Bucknall", "Trent Terrace", "962 Leek Road"],
       "citedPrimaryReferences": [
         {
-          "repository": "Staffordshire Record Office / Stoke City Archives",
-          "reference": "Bucknall parish & Hanley borough rate books",
-          "notes": "Secondary heritage compilation; corroborate any specific property dates against OS Six-Inch maps and rate books."
+          "repository": "Staffordshire Record Office / Lambeth Palace Library",
+          "reference": "VCH Staffs Vol. 8 pp. 188–194 footnotes; Staffs RO D3381, D6642",
+          "notes": "Secondary county-history chapter; corroborate parish dates against original parish registers, statutory Acts, and London Gazette orders."
         }
       ],
-      "notes": "Quarantined secondary orientation lead for Bucknall corridor research; do not cite alone as primary proof."
+      "notes": "Quarantined secondary orientation lead replacing the defunct HTTP 404 thepotteries.org/all_areas/bucknall.htm URL; do not cite alone as primary proof."
     },
     {
       "id": "lead_vch_hanley_milton_abbey_hulton",

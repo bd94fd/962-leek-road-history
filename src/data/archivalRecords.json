@@ -124,6 +124,42 @@
       "location": "Northwood Park Road / Shrewsbury County Court",
       "postcode": "SY1 / ST1",
       "reason": "Modern personal insolvency/bankruptcy notices (1994-2024, including London Gazette Issue 53637, p. 5456) are non-historical personal data and strictly excluded from the archive."
+    },
+    {
+      "name": "Bucknall, Lincolnshire (TNA CLARKE/3/50 & Thor 1/2/K10/2)",
+      "location": "Bucknall, Horncastle, Lincolnshire",
+      "postcode": "LN10",
+      "reason": "Out-of-county village homonym in Lincolnshire (including TNA CLARKE/3/50 and Thor 1/2/K10/2); strictly excluded from Bucknall, Stoke-on-Trent records."
+    },
+    {
+      "name": "Taunton, Somerset (TNA CRES 38/2410)",
+      "location": "Taunton, Somerset",
+      "postcode": "TA1",
+      "reason": "Out-of-county Crown Estate file (TNA CRES 38/2410, Taunton, Somerset); strictly excluded from Northwood / Birches Head / Bucknall corridor records."
+    },
+    {
+      "name": "Northwood, Ruislip, Middlesex (London Gazette Issue 43725, p. 7322)",
+      "location": "Ruislip-Northwood, Middlesex",
+      "postcode": "HA6",
+      "reason": "Out-of-county Middlesex ecclesiastical/civic notice (London Gazette Issue 43725, p. 7322); strictly excluded from Northwood, Hanley records."
+    },
+    {
+      "name": "St. Matthew's Etruria (1848–1849) & Stoke Old Road (1873 / 1922)",
+      "location": "Etruria & Stoke Old Road, Stoke-on-Trent",
+      "postcode": "ST1 / ST4",
+      "reason": "Distinct Stoke-on-Trent churches/districts (St. Matthew Etruria 1848–1849 and Stoke Old Road 1873/1922); must not be conflated with St. Matthew, Birches Head (Conventional District 1932, Parish 1952, church completed 1959)."
+    },
+    {
+      "name": "Lancashire Hulton (Little Hulton, Over Hulton & Middle Hulton)",
+      "location": "Bolton / Salford, Lancashire (Greater Manchester)",
+      "postcode": "M38 / BL5",
+      "reason": "Out-of-county Lancashire place-name homonyms (Little Hulton, Over Hulton, Middle Hulton); strictly excluded from Hulton Abbey and Abbey Hulton, Staffordshire records."
+    },
+    {
+      "name": "Out-of-Area Bucknall / Abbey Road Gazette Homonyms (Baddeley Green, Norton Green & Stockton Brook)",
+      "location": "Baddeley Green, Norton Green & Stockton Brook",
+      "postcode": "ST2 / ST6 / ST9",
+      "reason": "Excluded address homonym notices in London Gazette Issue 44085 p. 9120 (Baddeley Green), Issue 52018 p. 653 (Norton Green ST6 8PE), and Issue 52107 p. 7711 (Stockton Brook), plus out-of-county Milton/Caldon homonyms (London Gazette 33097, 26226; TNA YHL/PO/PB/5/65/22; DDKE/acc. 7840)."
     }
   ],
   "archives": [
@@ -279,6 +315,7 @@
       "sourceIds": [
         "staffs_ro_d4452",
         "tna_d4452_1_1",
+        "tna_d4452_1_2",
         "tna_d4452_1_3",
         "tna_d4452_1_4",
         "tna_d4452_1_5",
@@ -652,7 +689,8 @@
         "biography": "Frank Proctor married Amy Smart in 1897 (Stoke civil marriage, SRO/35/011). The family lived at 28 Heathcote Street in the 1911 Census and moved to 77 Trent Terrace by 1918. Son Frank (b. 1900, sisters Dorothy & Gladys) worked as an Apprentice Fitter on the North Staffordshire Railway, enlisted in the 4th Reserve Bn Dorsetshire Regt (41423), and died 15 Aug 1918 aged 18 (Londonderry City Cemetery). Father Frank died Mar 1947 aged 74 (registered as \"Procter\", LGN/12B/093).",
         "highlight": "WWI Fallen (15 Aug 1918)"
       },
-      "transcriptionText": "Private Frank Proctor (41423), 4th Reserve Bn Dorsetshire Regt, of 77 Trent Terrace, Leek Road, Hanley, died 15 August 1918 aged 18. Parents Frank Proctor & Amy Smart married 1897 (SRO/35/011); father Frank Procter died March 1947 aged 74, Longton (LGN/12B/093)."
+      "transcriptionText": "Private Frank Proctor (41423), 4th Reserve Bn Dorsetshire Regt, of 77 Trent Terrace, Leek Road, Hanley, died 15 August 1918 aged 18. Parents Frank Proctor & Amy Smart married 1897 (SRO/35/011); father Frank Procter died March 1947 aged 74, Longton (LGN/12B/093).",
+      "notes": "Unconfirmed pending primary CWGC or service-record verification: Fallen Railwaymen Project item 47800 cites the 1919 St Paul's Cathedral Order of Service, CWGC blocks automated lookup with HTTP 403, and TNA Discovery holds no WO 372 WWI medal index card for service number 41423."
     },
     {
       "id": "res-no81-dutton-1923",
@@ -1439,7 +1477,7 @@
         "addressAsRecorded": "38 Trent Terrace, Hanley",
         "parish": "Hanley"
       },
-      "notes": "Unconfirmed hypothesis linking H. F. Cooper to Shelton Iron, Steel & Coal Co. Strictly excluded from verified resident biographies until primary employment or 1921 Census confirmation."
+      "notes": "Unconfirmed hypothesis linking H. F. Cooper to Shelton Iron, Steel & Coal Co. Inspection of Transactions of the Ceramic Society Vol. 21 p. 32 shows admission in a cohort secured by Ashley Myott with no Shelton Iron link found. Strictly excluded from verified resident biographies until primary employment or 1921 Census confirmation."
     },
     {
       "id": "lead-unproven-death-candidates",
@@ -2547,6 +2585,216 @@
       ],
       "transcriptionText": "Official 1905 HMSO Geological Survey memoir detailing the seams, shafts, and stratigraphy of the North Staffordshire coalfields, including 80 references to Adderley Green, 16 to Mossfield, and 10 to Ubberley.",
       "notes": "Primary published Geological Survey memoir digitised on Internet Archive."
+    },
+    {
+      "id": "cat-sro-d4452-2-3-1-2",
+      "recordType": "archive_slot",
+      "repositoryCode": "SRO",
+      "archiveReference": "Staffs RO D4452/2/3/1/2 (25 Apr 1917)",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "Staffordshire County Record Office D4452/2/3/1/2 (25 April 1917): Counterpart lease of land in Abbey Road, Bucknall, Homer Trustees to James Cadman, £53 rent, 7-year term, plan by F. Heaton & Sons.",
+      "sourceUrl": "https://discovery.nationalarchives.gov.uk/details/r/4a79d3de-9404-4d93-81ef-2ae245374b88",
+      "sourceIds": [
+        "tna_d4452_1_2"
+      ],
+      "transcriptionText": "Counterpart lease dated 25 April 1917 between Homer Trustees and James Cadman for land in Abbey Road, Bucknall at £53 annual rent for a 7-year term, with survey plan by F. Heaton & Sons.",
+      "notes": "Primary Staffordshire Record Office lease linked to Abbey Road / Bucknall Saw Mills frontage."
+    },
+    {
+      "id": "cat-tna-c54-16824-2",
+      "recordType": "archive_slot",
+      "repositoryCode": "TNA",
+      "archiveReference": "TNA C 54/16824/2 (1868, C19275831)",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "The National Archives, Kew, C 54/16824/2 (1868): Chancery Close Roll enrolled charitable trust deed for land at Bucknall for National School.",
+      "sourceUrl": "https://discovery.nationalarchives.gov.uk/details/r/C19275831",
+      "sourceIds": [
+        "tna_c54_16824_2"
+      ],
+      "transcriptionText": "Chancery Close Roll enrolment (1868) of the charitable trust deed conveying land at Bucknall for the National School rebuilt by Henry Ward.",
+      "notes": "Primary Chancery enrolment corroborating the 1868 Bucknall National School rebuilding."
+    },
+    {
+      "id": "cat-tna-c54-16760-10",
+      "recordType": "archive_slot",
+      "repositoryCode": "TNA",
+      "archiveReference": "TNA C 54/16760/10 (1867, C19275441)",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "The National Archives, Kew, C 54/16760/10 (1867): Chancery Close Roll enrolled charitable trust deed for land at Bucknall for Primitive Methodists.",
+      "sourceUrl": "https://discovery.nationalarchives.gov.uk/details/r/C19275441",
+      "sourceIds": [
+        "tna_c54_16760_10"
+      ],
+      "transcriptionText": "Chancery Close Roll enrolment (1867) of a charitable trust deed conveying land at Bucknall for the Primitive Methodists.",
+      "notes": "Primary Chancery Close Roll trust deed."
+    },
+    {
+      "id": "cat-tna-e179-344-556",
+      "recordType": "archive_slot",
+      "repositoryCode": "TNA",
+      "archiveReference": "TNA E 179/344/556 (14 Oct 1670, C14913750)",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "The National Archives, Kew, E 179/344/556 (14 October 1670): Exchequer Hearth Tax exemption certificate for Stoke-upon-Trent including Bucknall and Eaves (25 names).",
+      "sourceUrl": "https://discovery.nationalarchives.gov.uk/details/r/C14913750",
+      "sourceIds": [
+        "tna_e179_344_556"
+      ],
+      "transcriptionText": "Exchequer Hearth Tax exemption certificate dated 14 October 1670 covering Stoke-upon-Trent including Bucknall and Eaves, listing 25 exempt householders.",
+      "notes": "Primary Exchequer Hearth Tax exemption record."
+    },
+    {
+      "id": "cat-tna-e179-344-562",
+      "recordType": "archive_slot",
+      "repositoryCode": "TNA",
+      "archiveReference": "TNA E 179/344/562 (5 Jun 1674, C14913756)",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "The National Archives, Kew, E 179/344/562 (5 June 1674): Exchequer Hearth Tax exemption certificate for Bucknall chapelry (20 names, 21 hearths).",
+      "sourceUrl": "https://discovery.nationalarchives.gov.uk/details/r/C14913756",
+      "sourceIds": [
+        "tna_e179_344_562"
+      ],
+      "transcriptionText": "Exchequer Hearth Tax exemption certificate dated 5 June 1674 for Bucknall chapelry listing 20 exempt householders representing 21 hearths.",
+      "notes": "Primary Exchequer Hearth Tax exemption record."
+    },
+    {
+      "id": "cat-sro-bv6-b28",
+      "recordType": "archive_slot",
+      "repositoryCode": "SRO",
+      "archiveReference": "Staffs RO B/V/6/B28 (1828)",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "Staffordshire County Record Office B/V/6/B28 (1828): Lichfield Diocesan Visitation Glebe Terrier for Bucknall, Staffordshire.",
+      "sourceUrl": "https://discovery.nationalarchives.gov.uk/details/r/c1f83cc7-4cfc-4d9b-9032-ac7d88d4603d",
+      "sourceIds": [
+        "sro_bv6_b28"
+      ],
+      "transcriptionText": "Lichfield Diocesan Visitation Glebe Terrier (1828) recording church lands, endowment property, and parish assets at Bucknall, Staffordshire.",
+      "notes": "Primary Lichfield Diocesan record held at Staffordshire Record Office."
+    },
+    {
+      "id": "cat-sro-d3272-1-21-1-127-132",
+      "recordType": "archive_slot",
+      "repositoryCode": "SRO",
+      "archiveReference": "Staffs RO D3272/1/21/1/127-132 (1815–1832)",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "Staffordshire County Record Office D3272/1/21/1/127-132 (1815–1832): Title deeds and mortgages for Townsend Meadow, Bucknall, Stoke-on-Trent.",
+      "sourceUrl": "https://discovery.nationalarchives.gov.uk/details/r/dca1514a-35eb-44f7-8061-c285fd9f087c",
+      "sourceIds": [
+        "sro_d3272_1_21_1_127_132"
+      ],
+      "transcriptionText": "Bundle of title deeds and mortgages (1815–1832) relating to Townsend Meadow in Bucknall, Stoke-on-Trent.",
+      "notes": "Primary Bucknall land title bundle."
+    },
+    {
+      "id": "cat-tna-ed70-3776",
+      "recordType": "archive_slot",
+      "repositoryCode": "TNA",
+      "archiveReference": "TNA ED 70/3776 (1906–1910, C3420548)",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "The National Archives, Kew, ED 70/3776 (1906–1910): Board of Education Practical Instruction Centres file for Bucknall, Stoke-on-Trent.",
+      "sourceUrl": "https://discovery.nationalarchives.gov.uk/details/r/C3420548",
+      "sourceIds": [
+        "tna_ed70_3776"
+      ],
+      "transcriptionText": "Board of Education Practical Instruction Centres file (1906–1910) documenting technical and practical schooling provision at Bucknall, Stoke-on-Trent.",
+      "notes": "Primary Board of Education record."
+    },
+    {
+      "id": "cat-tna-ed109-9084-3",
+      "recordType": "archive_slot",
+      "repositoryCode": "TNA",
+      "archiveReference": "TNA ED 109/9084/3 (1948–1955, C6650466)",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "The National Archives, Kew, ED 109/9084/3 (1948–1955): HM Inspectorate report on Bucknall County Secondary School, Stoke-on-Trent.",
+      "sourceUrl": "https://discovery.nationalarchives.gov.uk/details/r/C6650466",
+      "sourceIds": [
+        "tna_ed109_9084_3"
+      ],
+      "transcriptionText": "HM Inspectorate report (1948–1955) reviewing Bucknall County Secondary School in Stoke-on-Trent.",
+      "notes": "Primary Ministry of Education inspection file."
+    },
+    {
+      "id": "cat-tna-ed162-2589",
+      "recordType": "archive_slot",
+      "repositoryCode": "TNA",
+      "archiveReference": "TNA ED 162/2589 (1945–1970, C281698)",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "The National Archives, Kew, ED 162/2589 (1945–1970): Secondary Schools Digest file for Bucknall, Stoke-on-Trent.",
+      "sourceUrl": "https://discovery.nationalarchives.gov.uk/details/r/C281698",
+      "sourceIds": [
+        "tna_ed162_2589"
+      ],
+      "transcriptionText": "Ministry of Education / DES Secondary Schools Digest file (1945–1970) tracking postwar secondary school provision in Bucknall, Stoke-on-Trent.",
+      "notes": "Primary Education Digest record."
+    },
+    {
+      "id": "cat-tna-hlg45-1595",
+      "recordType": "archive_slot",
+      "repositoryCode": "TNA",
+      "archiveReference": "TNA HLG 45/1595 (1956–1957, C4289057)",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "The National Archives, Kew, HLG 45/1595 (1956–1957): Ministry of Housing and Local Government file on new burial ground at Bucknall, Stoke-on-Trent.",
+      "sourceUrl": "https://discovery.nationalarchives.gov.uk/details/r/C4289057",
+      "sourceIds": [
+        "tna_hlg45_1595"
+      ],
+      "transcriptionText": "Ministry of Housing and Local Government file (1956–1957) regarding the new burial ground at Bucknall, Stoke-on-Trent.",
+      "notes": "Primary Ministry of Housing and Local Government record."
+    },
+    {
+      "id": "cat-gazette-1925-33100-gould",
+      "recordType": "archive_slot",
+      "repositoryCode": "GAZETTE",
+      "archiveReference": "London Gazette Issue 33100, p. 7320 (6 Nov 1925)",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "The London Gazette, Issue 33100, p. 7320 (6 November 1925): Statutory creditor notice for Simeon Gould, Retired Cratemaker, 82 Abbey-road, Hanley, died 9 September 1925, will proved 30 October 1925.",
+      "sourceUrl": "https://www.thegazette.co.uk/London/issue/33100/page/7320",
+      "sourceIds": [
+        "london_gazette_1925_gould_82_abbey_road"
+      ],
+      "transcriptionText": "Creditor notice for Simeon Gould, Retired Cratemaker, of 82 Abbey-road, Hanley, who died 9 September 1925 (will proved 30 October 1925).",
+      "notes": "Primary London Gazette probate notice along Abbey Road, Hanley."
+    },
+    {
+      "id": "cat-gazette-1895-26684-tramway15",
+      "recordType": "archive_slot",
+      "repositoryCode": "GAZETTE",
+      "archiveReference": "London Gazette Issue 26684, p. 6923 (29 Nov 1895)",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "The London Gazette, Issue 26684, p. 6923 (29 November 1895): Statutory notice for Potteries Tramway No. 15 along Bucknall-road, Bucknall New-road, and Ivy House-road.",
+      "sourceUrl": "https://www.thegazette.co.uk/London/issue/26684/page/6923",
+      "sourceIds": [
+        "london_gazette_1895_tramway_15_bucknall"
+      ],
+      "transcriptionText": "Parliamentary/Board of Trade notice (29 November 1895) describing Potteries Tramway No. 15 routed along Bucknall-road, Bucknall New-road, and Ivy House-road.",
+      "notes": "Primary London Gazette transport notice."
+    },
+    {
+      "id": "cat-gazette-1973-46161-traffic",
+      "recordType": "archive_slot",
+      "repositoryCode": "GAZETTE",
+      "archiveReference": "London Gazette Issue 46161, p. 15324 (28 Dec 1973)",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "The London Gazette, Issue 46161, p. 15324 (28 December 1973): Stoke-on-Trent Draft Traffic Regulation (No. 24 and No. 25) Orders 1973 for Leek Road and Bucknall Road.",
+      "sourceUrl": "https://www.thegazette.co.uk/London/issue/46161/page/15324",
+      "sourceIds": [
+        "london_gazette_1973_traffic_orders_leek_bucknall"
+      ],
+      "transcriptionText": "Stoke-on-Trent City Council Draft Traffic Regulation (No. 24 and No. 25) Orders 1973 governing Leek Road and Bucknall Road.",
+      "notes": "Primary London Gazette highways notice."
     }
   ],
   "followUpTasks": [

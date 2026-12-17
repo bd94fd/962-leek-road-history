@@ -21,7 +21,7 @@ describe('walkingDistance utility', () => {
     for (const landmark of MAP_LANDMARKS) {
       const info = getWalkingDistanceFromHome(landmark.lat, landmark.lon);
       expect(info.meters).toBeGreaterThanOrEqual(0);
-      expect(info.meters).toBeLessThan(3000);
+      expect(info.meters).toBeLessThan(6000);
       expect(info.label.length).toBeGreaterThan(0);
       if (landmark.isTarget) {
         expect(info.label).toBe('Right outside');

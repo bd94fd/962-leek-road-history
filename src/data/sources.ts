@@ -3909,6 +3909,1359 @@ export const SOURCES = {
     archiveRef: 'Geograph 3856112',
     url: 'https://commons.wikimedia.org/wiki/File:Turner_Street,_Birches_Head_-_geograph.org.uk_-_3856112.jpg',
   },
+  // --- Wave 14: Cohesive Corridor Historical-Archive Rollout ---
+  tna_d4452_1_2: {
+    id: 'tna_d4452_1_2',
+    label:
+      'Staffordshire RO D4452/2/3/1/2 (25 Apr 1917 — Counterpart lease of land in Abbey Road, Bucknall, Homer Trustees to James Cadman, £53 rent, 7-year term, plan by F. Heaton & Sons)',
+    repository: 'Staffordshire Record Office (via TNA Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'Staffs RO D4452/2/3/1/2 (4a79d3de-9404-4d93-81ef-2ae245374b88)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/4a79d3de-9404-4d93-81ef-2ae245374b88',
+  },
+  tna_c54_16824_2: {
+    id: 'tna_c54_16824_2',
+    label:
+      'TNA C 54/16824/2 (1868 — Chancery Close Roll enrolled charitable trust deed for land at Bucknall for National School)',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA C 54/16824/2 (C19275831)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C19275831',
+  },
+  tna_c54_16760_10: {
+    id: 'tna_c54_16760_10',
+    label:
+      'TNA C 54/16760/10 (1867 — Chancery Close Roll enrolled charitable trust deed for land at Bucknall for Primitive Methodists)',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA C 54/16760/10 (C19275441)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C19275441',
+  },
+  tna_e179_344_556: {
+    id: 'tna_e179_344_556',
+    label:
+      'TNA E 179/344/556 (14 Oct 1670 — Exchequer Hearth Tax exemption certificate for Stoke-upon-Trent including Bucknall and Eaves, 25 names)',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA E 179/344/556 (C14913750)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C14913750',
+  },
+  tna_e179_344_562: {
+    id: 'tna_e179_344_562',
+    label:
+      'TNA E 179/344/562 (5 Jun 1674 — Exchequer Hearth Tax exemption certificate for Bucknall chapelry, 20 names, 21 hearths)',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA E 179/344/562 (C14913756)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C14913756',
+  },
+  sro_bv6_b28: {
+    id: 'sro_bv6_b28',
+    label:
+      'Staffordshire RO B/V/6/B28 (1828 — Lichfield Diocesan Visitation Glebe Terrier for Bucknall, Staffordshire)',
+    repository: 'Staffordshire Record Office (via TNA Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'Staffs RO B/V/6/B28 (c1f83cc7-4cfc-4d9b-9032-ac7d88d4603d)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/c1f83cc7-4cfc-4d9b-9032-ac7d88d4603d',
+  },
+  sro_d3272_1_21_1_127_132: {
+    id: 'sro_d3272_1_21_1_127_132',
+    label:
+      'Staffordshire RO D3272/1/21/1/127-132 (1815–1832 — Title deeds and mortgages for Townsend Meadow, Bucknall, Stoke-on-Trent)',
+    repository: 'Staffordshire Record Office (via TNA Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'Staffs RO D3272/1/21/1/127-132 (dca1514a-35eb-44f7-8061-c285fd9f087c)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/dca1514a-35eb-44f7-8061-c285fd9f087c',
+  },
+  tna_ed70_3776: {
+    id: 'tna_ed70_3776',
+    label:
+      'TNA ED 70/3776 (1906–1910 — Board of Education Practical Instruction Centres file for Bucknall, Stoke-on-Trent)',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA ED 70/3776 (C3420548)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C3420548',
+  },
+  tna_ed109_9084_3: {
+    id: 'tna_ed109_9084_3',
+    label:
+      'TNA ED 109/9084/3 (1948–1955 — HM Inspectorate report on Bucknall County Secondary School, Stoke-on-Trent)',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA ED 109/9084/3 (C6650466)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C6650466',
+  },
+  tna_ed162_2589: {
+    id: 'tna_ed162_2589',
+    label:
+      'TNA ED 162/2589 (1945–1970 — Secondary Schools Digest file for Bucknall, Stoke-on-Trent)',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA ED 162/2589 (C281698)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C281698',
+  },
+  tna_hlg45_1595: {
+    id: 'tna_hlg45_1595',
+    label:
+      'TNA HLG 45/1595 (1956–1957 — Ministry of Housing and Local Government file on new burial ground at Bucknall, Stoke-on-Trent)',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA HLG 45/1595 (C4289057)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C4289057',
+  },
+  london_gazette_1925_gould_82_abbey_road: {
+    id: 'london_gazette_1925_gould_82_abbey_road',
+    label:
+      'The London Gazette, Issue 33100, p. 7320 (6 Nov 1925 — Simeon Gould, Retired Cratemaker, 82 Abbey-road, Hanley, d. 9 Sep 1925)',
+    repository: 'The London Gazette',
+    sourceTier: 'primary',
+    archiveRef: 'London Gazette Issue 33100, p. 7320 (6 Nov 1925)',
+    url: 'https://www.thegazette.co.uk/London/issue/33100/page/7320',
+  },
+  london_gazette_1895_tramway_15_bucknall: {
+    id: 'london_gazette_1895_tramway_15_bucknall',
+    label:
+      'The London Gazette, Issue 26684, p. 6923 (29 Nov 1895 — Potteries Tramway No. 15 along Bucknall-road, Bucknall New-road, and Ivy House-road)',
+    repository: 'The London Gazette',
+    sourceTier: 'primary',
+    archiveRef: 'London Gazette Issue 26684, p. 6923 (29 Nov 1895)',
+    url: 'https://www.thegazette.co.uk/London/issue/26684/page/6923',
+  },
+  london_gazette_1973_traffic_orders_leek_bucknall: {
+    id: 'london_gazette_1973_traffic_orders_leek_bucknall',
+    label:
+      'The London Gazette, Issue 46161, p. 15324 (28 Dec 1973 — Stoke-on-Trent Draft Traffic Regulation (No. 24 and No. 25) Orders 1973 for Leek Road and Bucknall Road)',
+    repository: 'The London Gazette',
+    sourceTier: 'primary',
+    archiveRef: 'London Gazette Issue 46161, p. 15324 (28 Dec 1973)',
+    url: 'https://www.thegazette.co.uk/London/issue/46161/page/15324',
+  },
+  sro_d6671_birches_head_st_matthew: {
+    id: 'sro_d6671_birches_head_st_matthew',
+    label: "Staffordshire RO D6671 (1901–1980 — Birches Head St Matthew's parish records)",
+    repository: 'Staffordshire Record Office (via TNA Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'Staffs RO D6671 (N14498928)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/N14498928',
+  },
+  lpl_ece_11_7_88_5: {
+    id: 'lpl_ece_11_7_88_5',
+    label: 'Lambeth Palace Library ECE/11/7/88/5 (1954 — St Matthew, Birches Head district map)',
+    repository: 'Lambeth Palace Library (via TNA Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'Lambeth Palace Library ECE/11/7/88/5 (847ba689-f789-4036-96c4-ecf374e845b5)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/847ba689-f789-4036-96c4-ecf374e845b5',
+  },
+  lpl_cc_arch_4_20_6: {
+    id: 'lpl_cc_arch_4_20_6',
+    label:
+      'Lambeth Palace Library CC/ARCH/4/20/6 (1955–1958 — St Matthew, Birches Head architectural plans by Hennings, Homer and Lynch, builder Tom Foster & Sons Ltd, completed 1959)',
+    repository: 'Lambeth Palace Library (via TNA Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'Lambeth Palace Library CC/ARCH/4/20/6 (0ef71120-706a-4c23-a6a2-06fea4c87747)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/0ef71120-706a-4c23-a6a2-06fea4c87747',
+  },
+  sro_bc12_8_5: {
+    id: 'sro_bc12_8_5',
+    label:
+      'Staffordshire RO B/C/12/8/5 (12 Sep 1968 — St Matthew, Birches Head altar rail faculty)',
+    repository: 'Staffordshire Record Office (via TNA Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'Staffs RO B/C/12/8/5 (b9d77716-d97a-4720-bb3e-395f7b18a872)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/b9d77716-d97a-4720-bb3e-395f7b18a872',
+  },
+  tna_ed21_16123: {
+    id: 'tna_ed21_16123',
+    label:
+      'TNA ED 21/16123 (1913–1917 — Hanley Birches Head Roman Catholic School, School No. 115/33A)',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA ED 21/16123 (C5088623)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C5088623',
+  },
+  tna_ed21_39678: {
+    id: 'tna_ed21_39678',
+    label: 'TNA ED 21/39678 (1922–1935 — Birches Head Roman Catholic School interwar file)',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA ED 21/39678 (C5258996)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C5258996',
+  },
+  tna_ed161_13210: {
+    id: 'tna_ed161_13210',
+    label: 'TNA ED 161/13210 (1916–1974 — Birches Head RC Junior and Infants primary school file)',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA ED 161/13210 (C3699218)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C3699218',
+  },
+  sro_d4452_1_29_1_1: {
+    id: 'sro_d4452_1_29_1_1',
+    label:
+      'Staffordshire RO D4452/1/29/1/1 (1820–1906 — Hamilton Road, Birches Head copyhold land deeds)',
+    repository: 'Staffordshire Record Office (via TNA Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'Staffs RO D4452/1/29/1/1 (bdbaaeb3-f409-42a1-bf76-1ddfe8f3cbb6)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/bdbaaeb3-f409-42a1-bf76-1ddfe8f3cbb6',
+  },
+  sro_d4452_1_29_1_2: {
+    id: 'sro_d4452_1_29_1_2',
+    label:
+      'Staffordshire RO D4452/1/29/1/2 (17 Oct 1910 — No. 38 Hamilton Road fire insurance certificate, S. J. Simpson with Norwich Union)',
+    repository: 'Staffordshire Record Office (via TNA Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'Staffs RO D4452/1/29/1/2 (f87ef825-12ac-4eea-bd6b-9cc6d441f5a2)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/f87ef825-12ac-4eea-bd6b-9cc6d441f5a2',
+  },
+  sro_d4452_4_12_5: {
+    id: 'sro_d4452_4_12_5',
+    label:
+      'Staffordshire RO D4452/4/12/5 (1929–1961 — Birches Head Lane deeds and 1930 Col. Ralph Sneyd conveyance)',
+    repository: 'Staffordshire Record Office (via TNA Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'Staffs RO D4452/4/12/5 (5f4a2b03-1785-448e-9d29-7173a4fd1f71)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/5f4a2b03-1785-448e-9d29-7173a4fd1f71',
+  },
+  sro_d3690_northwood_holy_trinity: {
+    id: 'sro_d3690_northwood_holy_trinity',
+    label:
+      'Staffordshire RO D3690, D6673, D6925 (1927–1945 — Northwood, Holy Trinity, Hanley parish records)',
+    repository: 'Staffordshire Record Office (via TNA Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'Staffs RO D3690, D6673, D6925 (N13851789)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/N13851789',
+  },
+  sro_d3381_bucknall_st_mary: {
+    id: 'sro_d3381_bucknall_st_mary',
+    label:
+      'Staffordshire RO D3381, D6642 (1758–1998 — Bucknall St Mary parish registers, accounts, and vestry minutes)',
+    repository: 'Staffordshire Record Office (via TNA Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'Staffs RO D3381, D6642 (N14465990)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/N14465990',
+  },
+  tna_ho107_987: {
+    id: 'tna_ho107_987',
+    label:
+      'TNA HO 107/987 (1841 Census — Parish of Bucknall-cum-Bagnall: townships of Bagnall, Bucknall, Eaves, and Ubberley)',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA HO 107/987 (C3761720)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C3761720',
+  },
+  tna_ho107_2004: {
+    id: 'tna_ho107_2004',
+    label:
+      'TNA HO 107/2004 (1851 Census — Parish of Bucknall-cum-Bagnall, Stoke-upon-Trent RD 371, Hanley sub-district)',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA HO 107/2004 (C3762736)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C3762736',
+  },
+  lpl_ece_11_7_118_43: {
+    id: 'lpl_ece_11_7_118_43',
+    label:
+      'Lambeth Palace Library ECE/11/7/118/43 (1980 — Map of alteration of areas for Bucknall-cum-Bagnall and neighbouring parishes)',
+    repository: 'Lambeth Palace Library (via TNA Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'Lambeth Palace Library ECE/11/7/118/43 (b37aefff-e4c0-4050-a130-0683ec2c9c41)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/b37aefff-e4c0-4050-a130-0683ec2c9c41',
+  },
+  sro_bc12_13_13_bagnall_st_chad: {
+    id: 'sro_bc12_13_13_bagnall_st_chad',
+    label:
+      'Staffordshire RO B/C/12/13/13 (10 Dec 1973 — St Chad, Bagnall churchyard improvements faculty within the Bucknall with Bagnall united benefice)',
+    repository: 'Staffordshire Record Office (via TNA Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'Staffs RO B/C/12/13/13 (c68aec39-a8f9-4c86-8dd3-21673aaa65c3)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/c68aec39-a8f9-4c86-8dd3-21673aaa65c3',
+  },
+  london_gazette_1845_northwood_20499: {
+    id: 'london_gazette_1845_northwood_20499',
+    label:
+      'The London Gazette, Issue 20499, pp. 2536–2537 (20 Aug 1845 — Order in Council constituting Northwood Peel District out of Stoke-upon-Trent)',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 20499, pp. 2536–2537 (20 Aug 1845)',
+    url: 'https://www.thegazette.co.uk/London/issue/20499/page/2536',
+  },
+  london_gazette_1895_bucknall_26625: {
+    id: 'london_gazette_1895_bucknall_26625',
+    label:
+      'The London Gazette, Issue 26625, p. 2861 (17 May 1895 — Ecclesiastical Commissioners scheme for Bucknall-cum-Bagnall)',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 26625, p. 2861 (17 May 1895)',
+    url: 'https://www.thegazette.co.uk/London/issue/26625/page/2861',
+  },
+  london_gazette_1902_bucknall_caverswall_27504: {
+    id: 'london_gazette_1902_bucknall_caverswall_27504',
+    label:
+      'The London Gazette, Issue 27504, pp. 8667–8669 (16 Dec 1902 — Order in Council altering boundaries between Bucknall-cum-Bagnall and Caverswall, Ash Hall plot 474)',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 27504, pp. 8667–8669 (16 Dec 1902)',
+    url: 'https://www.thegazette.co.uk/London/issue/27504/page/8667',
+  },
+  london_gazette_1932_birches_head_33877: {
+    id: 'london_gazette_1932_birches_head_33877',
+    label:
+      'The London Gazette, Issue 33877, p. 6803 (28 Oct 1932 — Grant for Curate in Charge of St Matthew, Birches Head Conventional District)',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 33877, p. 6803 (28 Oct 1932)',
+    url: 'https://www.thegazette.co.uk/London/issue/33877/page/6803',
+  },
+  london_gazette_1937_birches_head_34448: {
+    id: 'london_gazette_1937_birches_head_34448',
+    label:
+      'The London Gazette, Issue 34448, p. 6729 (29 Oct 1937 — Further grant for Curate in Charge of St Matthew, Birches Head)',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 34448, p. 6729 (29 Oct 1937)',
+    url: 'https://www.thegazette.co.uk/London/issue/34448/page/6729',
+  },
+  london_gazette_1941_northwood_birches_head_35241: {
+    id: 'london_gazette_1941_northwood_birches_head_35241',
+    label:
+      'The London Gazette, Issue 35241, p. 4601 (8 Aug 1941 — Ecclesiastical Commissioners table linking Northwood vicarage with St Matthew, Birches Head)',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 35241, p. 4601 (8 Aug 1941)',
+    url: 'https://www.thegazette.co.uk/London/issue/35241/page/4601',
+  },
+  london_gazette_1952_birches_head_parish_39678: {
+    id: 'london_gazette_1952_birches_head_parish_39678',
+    label:
+      'The London Gazette, Issue 39678, pp. 5589–5590 (24 Oct 1952 — Order in Council constituting the new parish of St Matthew, Birches Head)',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 39678, pp. 5589–5590 (24 Oct 1952)',
+    url: 'https://www.thegazette.co.uk/London/issue/39678/page/5589',
+  },
+  london_gazette_1954_bucknall_northwood_40176: {
+    id: 'london_gazette_1954_bucknall_northwood_40176',
+    label:
+      'The London Gazette, Issue 40176, p. 2921 (18 May 1954 — Church Commissioners scheme for Bucknall-cum-Bagnall and Northwood Holy Trinity)',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 40176, p. 2921 (18 May 1954)',
+    url: 'https://www.thegazette.co.uk/London/issue/40176/page/2921',
+  },
+  london_gazette_1955_birches_head_40438: {
+    id: 'london_gazette_1955_birches_head_40438',
+    label:
+      'The London Gazette, Supplement 40438, p. 1790 (25 Mar 1955 — Church Commissioners statutory schedule listing Birches Head, St Matthew)',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Supplement 40438, p. 1790 (25 Mar 1955)',
+    url: 'https://www.thegazette.co.uk/London/issue/40438/supplement/1790',
+  },
+  london_gazette_1964_bucknall_43370: {
+    id: 'london_gazette_1964_bucknall_43370',
+    label:
+      'The London Gazette, Issue 43370, p. 5650 (30 Jun 1964 — Order in Council under New Parishes Measure 1943 for Bucknall-cum-Bagnall)',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 43370, p. 5650 (30 Jun 1964)',
+    url: 'https://www.thegazette.co.uk/London/issue/43370/page/5650',
+  },
+  vch_staffs_vol8_hanley_churches: {
+    id: 'vch_staffs_vol8_hanley_churches',
+    label:
+      'VCH Staffordshire Vol. 8 pp. 154–157 (Hanley: Churches — 1845 Northwood parish creation & 1848–1849 Holy Trinity construction)',
+    repository: 'British History Online',
+    sourceTier: 'secondary',
+    archiveRef: 'VCH Staffs Vol. 8 pp. 154–157',
+    url: 'https://www.british-history.ac.uk/vch/staffs/vol8/pp154-157',
+  },
+  vch_staffs_vol8_stoke_churches: {
+    id: 'vch_staffs_vol8_stoke_churches',
+    label:
+      'VCH Staffordshire Vol. 8 pp. 188–194 (Stoke-upon-Trent: Churches — 1807 statutory division of Stoke-upon-Trent parish)',
+    repository: 'British History Online',
+    sourceTier: 'secondary',
+    archiveRef: 'VCH Staffs Vol. 8 pp. 188–194',
+    url: 'https://www.british-history.ac.uk/vch/staffs/vol8/pp188-194',
+  },
+  he_listed_1281183: {
+    id: 'he_listed_1281183',
+    label:
+      'Historic England NHLE 1281183 — Eaves Farmhouse, Eaves Lane, Bucknall (Grade II, listed 8 Aug 1986)',
+    repository: 'Historic England',
+    sourceTier: 'official',
+    archiveRef: 'NHLE 1281183',
+    url: 'https://historicengland.org.uk/listing/the-list/list-entry/1281183',
+  },
+  he_listed_1037998: {
+    id: 'he_listed_1037998',
+    label:
+      'Historic England NHLE 1037998 — Brookhouse Lane Farmhouse, Bucknall (Grade II, listed 8 Aug 1986)',
+    repository: 'Historic England',
+    sourceTier: 'official',
+    archiveRef: 'NHLE 1037998',
+    url: 'https://historicengland.org.uk/listing/the-list/list-entry/1037998',
+  },
+  he_scheduled_1009965: {
+    id: 'he_scheduled_1009965',
+    label:
+      'Historic England NHLE 1009965 — Simfields Moated Site, Bucknall eastern edge (Scheduled Monument, scheduled 29 Oct 1968)',
+    repository: 'Historic England',
+    sourceTier: 'official',
+    archiveRef: 'NHLE 1009965',
+    url: 'https://historicengland.org.uk/listing/the-list/list-entry/1009965',
+  },
+  he_listed_1297938: {
+    id: 'he_listed_1297938',
+    label:
+      "Historic England NHLE 1297938 — Falcon Pot Works (Weatherby's), Northwood edge, Hanley (Grade II, listed 25 May 1989)",
+    repository: 'Historic England',
+    sourceTier: 'official',
+    archiveRef: 'NHLE 1297938',
+    url: 'https://historicengland.org.uk/listing/the-list/list-entry/1297938',
+  },
+  he_listed_1392575: {
+    id: 'he_listed_1392575',
+    label:
+      'Historic England NHLE 1392575 — The Golden Cup, Northwood edge, Hanley (Grade II, listed 28 Apr 2008)',
+    repository: 'Historic England',
+    sourceTier: 'official',
+    archiveRef: 'NHLE 1392575',
+    url: 'https://historicengland.org.uk/listing/the-list/list-entry/1392575',
+  },
+  tna_e322_106: {
+    id: 'tna_e322_106',
+    label:
+      'TNA E 322/106 (18 Sep 1538 — Court of Augmentations surrender deed of Hulton Abbey signed by the abbot and eight monks)',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA E 322/106 (C3880205)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C3880205',
+  },
+  sro_d1798_aston_6_2: {
+    id: 'sro_d1798_aston_6_2',
+    label:
+      'Staffordshire RO D1798/H.M.ASTON/6/2 (1537 — Letters Patent licencing Hulton Abbey to continue without dissolution)',
+    repository: 'Staffordshire Record Office (via TNA Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'Staffs RO D1798/H.M.ASTON/6/2 (1cc73bd2-f0c2-47cb-8d5f-d2f9d1dc4e7f)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/1cc73bd2-f0c2-47cb-8d5f-d2f9d1dc4e7f',
+  },
+  sro_d1798_aston_6_3: {
+    id: 'sro_d1798_aston_6_3',
+    label:
+      'Staffordshire RO D1798/H.M.ASTON/6/3 (1543 — Letters Patent granting former Hulton Abbey properties to Sir Edward Aston)',
+    repository: 'Staffordshire Record Office (via TNA Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'Staffs RO D1798/H.M.ASTON/6/3 (42b9ae50-dba2-46fd-83f7-77f7efbf4573)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/42b9ae50-dba2-46fd-83f7-77f7efbf4573',
+  },
+  sro_d1798_aston_6_1: {
+    id: 'sro_d1798_aston_6_1',
+    label:
+      'Staffordshire RO D1798/H.M.ASTON/6/1 (1384/5 — Inspeximus by Richard II of Edward III Letters Patent (1349) granting the advowson of Audley)',
+    repository: 'Staffordshire Record Office (via TNA Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'Staffs RO D1798/H.M.ASTON/6/1 (a57e5258-db73-4851-b3b9-85abd314aea9)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/a57e5258-db73-4851-b3b9-85abd314aea9',
+  },
+  tna_e210_11247: {
+    id: 'tna_e210_11247',
+    label:
+      'TNA E 210/11247 (1340 — Ancient Deed bond from Robert, abbot of Hulton Abbey, to Adam de Peshale for £7 sterling for corn)',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA E 210/11247 (C5523086)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C5523086',
+  },
+  tna_pro23_279: {
+    id: 'tna_pro23_279',
+    label:
+      'TNA PRO 23/279 (1880–1995 — Plaster mould cast of the 1538 red-wax monastic seal of Hulton Abbey)',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA PRO 23/279 (0752caaf35994a3b9d25cdf6eec112c5)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/0752caaf35994a3b9d25cdf6eec112c5',
+  },
+  sro_d4452_4_12_1: {
+    id: 'sro_d4452_4_12_1',
+    label:
+      'Staffordshire RO D4452/4/12/1 (11 Mar 1672/1673 — Feoffment of messuage and land at Abbey Hulton including Houldin Farm, Thomas Booth to Thomas Booth)',
+    repository: 'Staffordshire Record Office (via TNA Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'Staffs RO D4452/4/12/1 (fe23e101-90f0-4b9d-8baf-e5c89f4f485d)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/fe23e101-90f0-4b9d-8baf-e5c89f4f485d',
+  },
+  sro_qrpl_5_47: {
+    id: 'sro_qrpl_5_47',
+    label:
+      'Staffordshire RO Q/RPL/5/47 (1781–1831 — Staffordshire Quarter Sessions Land Tax Assessments, Pirehill North, Hulton Abbey)',
+    repository: 'Staffordshire Record Office (via TNA Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'Staffs RO Q/RPL/5/47 (ea623db3-0d64-4a81-944e-1274a1da0255)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/ea623db3-0d64-4a81-944e-1274a1da0255',
+  },
+  he_archive_al0264_079_02: {
+    id: 'he_archive_al0264_079_02',
+    label:
+      'Historic England Archive AL0264/079/02 (1924–1936 — Colour ground plan of Hulton Abbey, 5.75 x 7.25 ins)',
+    repository: 'Historic England Archive (via TNA Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'Historic England Archive AL0264/079/02 (9760d41c-d90b-4ccb-a58c-0de03e70236f)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/9760d41c-d90b-4ccb-a58c-0de03e70236f',
+  },
+  tna_hlg49_423: {
+    id: 'tna_hlg49_423',
+    label:
+      'TNA HLG 49/423 (1930–1931 — Ministry of Health housing sites file for Carmountside, Abbey Milton, and Greasley)',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA HLG 49/423 (C3239552)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C3239552',
+  },
+  tna_ho45_18583: {
+    id: 'tna_ho45_18583',
+    label:
+      'TNA HO 45/18583 (1939–1940 — Home Office file on Carmountside Crematorium, Stoke-on-Trent)',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA HO 45/18583 (C4756914)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C4756914',
+  },
+  tna_hlg45_1283: {
+    id: 'tna_hlg45_1283',
+    label:
+      'TNA HLG 45/1283 (1938–1951 — Ministry of Health Carmountside burial ground and cremation fee tables)',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA HLG 45/1283 (C4288741)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C4288741',
+  },
+  tna_ho45_21602: {
+    id: 'tna_ho45_21602',
+    label:
+      'TNA HO 45/21602 (1920–1948 — Home Office file on minister fees and consecration of Burslem and Carmountside Cemeteries)',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA HO 45/21602 (C4757389)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C4757389',
+  },
+  tna_ed21_61015: {
+    id: 'tna_ed21_61015',
+    label:
+      'TNA ED 21/61015 (1936–1944 — Board of Education file for Carmountside Senior Council School, opened 1938 on the abbey site)',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA ED 21/61015 (C5311029)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C5311029',
+  },
+  tna_ed77_190: {
+    id: 'tna_ed77_190',
+    label:
+      'TNA ED 77/190 (1948 — Ministry of Education file on schools in Carmountside and Abbey Hulton)',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA ED 77/190 (C1970189)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C1970189',
+  },
+  lpl_cc_arch_4_20_1: {
+    id: 'lpl_cc_arch_4_20_1',
+    label:
+      'Lambeth Palace Library CC/ARCH/4/20/1 (1953–c.1956 — Church Commissioners plans for St John, Abbey Hulton, by R. Scrivener and Sons)',
+    repository: 'Lambeth Palace Library (via TNA Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'Lambeth Palace Library CC/ARCH/4/20/1 (b6c73859-3f5c-4098-b130-93a7d253b109)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/b6c73859-3f5c-4098-b130-93a7d253b109',
+  },
+  he_listed_1195823: {
+    id: 'he_listed_1195823',
+    label:
+      'Historic England NHLE 1195823 — Abbey Farmhouse, Birches Head Road, Abbey Hulton (Grade II, listed 19 Apr 1972)',
+    repository: 'Historic England',
+    sourceTier: 'official',
+    archiveRef: 'NHLE 1195823',
+    url: 'https://historicengland.org.uk/listing/the-list/list-entry/1195823',
+  },
+  london_gazette_1853_abbey_hulton_21495: {
+    id: 'london_gazette_1853_abbey_hulton_21495',
+    label:
+      'The London Gazette, Issue 21495, pp. 3134–3135 (18 Nov 1853 — Statutory notice naming Abbey Hulton otherwise Hulton Abbey)',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 21495, pp. 3134–3135 (18 Nov 1853)',
+    url: 'https://www.thegazette.co.uk/London/issue/21495/page/3134',
+  },
+  london_gazette_1957_carmountside_41110: {
+    id: 'london_gazette_1957_carmountside_41110',
+    label:
+      'The London Gazette, Issue 41110, p. 3845 (25 Jun 1957 — Probate notice attesting 1501 Leek Road, Carmountside, Stoke-on-Trent)',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 41110, p. 3845 (25 Jun 1957)',
+    url: 'https://www.thegazette.co.uk/London/issue/41110/page/3845',
+  },
+  academic_klemperer_boothroyd_2004: {
+    id: 'academic_klemperer_boothroyd_2004',
+    label:
+      'Klemperer, W. D. & Boothroyd, N. (2004 / 2017) — Excavations at Hulton Abbey, Staffordshire 1987–1994, Society for Medieval Archaeology Monograph 21',
+    repository: 'Society for Medieval Archaeology / Routledge (DOI)',
+    sourceTier: 'secondary',
+    archiveRef: 'SMA Monograph 21 (ISBN 9781904350309 / DOI 10.4324/9781351196475)',
+    url: 'https://doi.org/10.4324/9781351196475',
+  },
+  academic_lewis_2008_antiquity: {
+    id: 'academic_lewis_2008_antiquity',
+    label:
+      "Lewis, Mary E. (2008) — A traitor's death? The identity of a drawn, hanged and quartered man from Hulton Abbey, Staffordshire, Antiquity Vol. 82 Issue 315 pp. 113–124",
+    repository: 'Antiquity / Cambridge University Press (DOI)',
+    sourceTier: 'secondary',
+    archiveRef: 'Antiquity 82(315):113–124 (DOI 10.1017/S0003598X00096484)',
+    url: 'https://doi.org/10.1017/S0003598X00096484',
+  },
+  academic_wise_1985_hulton_abbey: {
+    id: 'academic_wise_1985_hulton_abbey',
+    label:
+      'Wise, Philip J. (1985) — Hulton Abbey: A Century of Excavations, Stoke-on-Trent City Museum and Art Gallery',
+    repository: 'Open Library',
+    sourceTier: 'secondary',
+    archiveRef: 'OpenLibrary OL14669559M',
+    url: 'https://openlibrary.org/books/OL14669559M',
+  },
+  sro_d3191_1_3: {
+    id: 'sro_d3191_1_3',
+    label:
+      "Staffordshire RO D3191/1/3 (early 19th century — Caldon Canal plan from Keeling's Bridge to Red Hill Bridge)",
+    repository: 'Staffordshire Record Office (via TNA Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'Staffs RO D3191/1/3 (bf5bad3c-a1b6-4dd4-87d0-e575bbaba68e)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/bf5bad3c-a1b6-4dd4-87d0-e575bbaba68e',
+  },
+  sro_d3191_1_4: {
+    id: 'sro_d3191_1_4',
+    label:
+      'Staffordshire RO D3191/1/4 (early 19th century — Caldon Canal plan showing Milton township, Milton Mill, lime kilns, coal wharf, branch canal, Foxley Brook, and River Trent)',
+    repository: 'Staffordshire Record Office (via TNA Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'Staffs RO D3191/1/4 (d057bf44-8c0b-4c2c-a202-42d106f613ef)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/d057bf44-8c0b-4c2c-a202-42d106f613ef',
+  },
+  yhl_po_pb_3_plan1797_t1: {
+    id: 'yhl_po_pb_3_plan1797_t1',
+    label:
+      'Parliamentary Archives YHL/PO/PB/3/plan1797/T1 (1797 — Caldon Branch to Leek plan and estimate signed by William Cross)',
+    repository: 'Parliamentary Archives (via TNA Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'YHL/PO/PB/3/plan1797/T1 (f24861e0-b38b-419a-9f82-00a7b2b365db)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/f24861e0-b38b-419a-9f82-00a7b2b365db',
+  },
+  tna_mt124_646: {
+    id: 'tna_mt124_646',
+    label: 'TNA MT 124/646 (1961–1964 — Ministry of Transport file on future of Caldon Branch)',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA MT 124/646 (C4335934)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C4335934',
+  },
+  tna_mt88_310: {
+    id: 'tna_mt88_310',
+    label:
+      'TNA MT 88/310 (6 Sep 1971 – 31 Mar 1977 — Department of the Environment correspondence and case papers on Caldon Branch restoration)',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA MT 88/310 (C11086789)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C11086789',
+  },
+  tna_zlib3_125: {
+    id: 'tna_zlib3_125',
+    label:
+      'TNA ZLIB 3/125 (1974 — British Waterways Board souvenir brochure for Caldon Canal 1779–1974)',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA ZLIB 3/125 (C1866579)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C1866579',
+  },
+  sca_sd2018_british_aluminium: {
+    id: 'sca_sd2018_british_aluminium',
+    label:
+      'Stoke-on-Trent City Archives SD 2018 (1897–1913 — British Aluminium Company Milton wages, cash, and purchase books)',
+    repository: 'Stoke-on-Trent City Archives (via TNA Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'Stoke City Archives SD 2018 (N19391745)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/N19391745',
+  },
+  tna_rail792_4: {
+    id: 'tna_rail792_4',
+    label:
+      'TNA RAIL 792/4 (Mar 1936 — LMS Railway Research Department vibration measurements at British Aluminium Milton Works)',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA RAIL 792/4 (C1794290)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C1794290',
+  },
+  tna_rail532_185: {
+    id: 'tna_rail532_185',
+    label:
+      'TNA RAIL 532/185 (Jul 1919 — North Staffordshire Railway and Bullers Ltd siding agreement at Milton)',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA RAIL 532/185 (C6091276)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C6091276',
+  },
+  sro_4531_2_1_4_bullers: {
+    id: 'sro_4531_2_1_4_bullers',
+    label:
+      'Staffordshire RO 4531/2/1-4 (1951 — Hillier Parker ground plan of Bullers Works at Milton)',
+    repository: 'Staffordshire Record Office (via TNA Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'Staffs RO 4531/2/1-4 (669c9aef-91c9-4a9e-8861-6fa53cd1d713)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/669c9aef-91c9-4a9e-8861-6fa53cd1d713',
+  },
+  tna_mt6_629_4: {
+    id: 'tna_mt6_629_4',
+    label:
+      'TNA MT 6/629/4 (1893 — Board of Trade North Staffordshire Railway file for Milton Junction to Cheddleton Junction)',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA MT 6/629/4 (C1037961)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C1037961',
+  },
+  tna_rail491_1062_1954: {
+    id: 'tna_rail491_1062_1954',
+    label:
+      'TNA RAIL 491/1062/1954 (7 Jan 1918 — Midland Railway accident register entry for J. Mould at Milton Junction)',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA RAIL 491/1062/1954 (C17468686)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C17468686',
+  },
+  sro_d1798_167: {
+    id: 'sro_d1798_167',
+    label:
+      'Staffordshire RO D1798/167 (1724–1752 — Sparrow Papers for Norton-in-the-Moors and Milton including Milton Mill)',
+    repository: 'Staffordshire Record Office (via TNA Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'Staffs RO D1798/167 (e69732f6-e32d-4b2e-b7b4-d4505ce5668a)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/e69732f6-e32d-4b2e-b7b4-d4505ce5668a',
+  },
+  sro_d1798_174: {
+    id: 'sro_d1798_174',
+    label:
+      "Staffordshire RO D1798/174 (1737–1806 — Sparrow Papers plan of Hugh Ford's Estate at Milton and 1806 Manor of Norton maps)",
+    repository: 'Staffordshire Record Office (via TNA Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'Staffs RO D1798/174 (997f294f-3ad8-41bc-8dca-9827d628dced)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/997f294f-3ad8-41bc-8dca-9827d628dced',
+  },
+  tna_fs6_198_96staff: {
+    id: 'tna_fs6_198_96staff',
+    label:
+      'TNA FS 6/198/96STAFF (1853–1872 — Smallthorn Norton-in-the-Moors and Milton Benefit Building Society)',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA FS 6/198/96STAFF (C6630936)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C6630936',
+  },
+  tna_ed21_15898: {
+    id: 'tna_ed21_15898',
+    label:
+      "TNA ED 21/15898 (1876–1914 — Milton Council School, former Norton-in-the-Moors Boys' National School)",
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA ED 21/15898 (C5088398)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C5088398',
+  },
+  tna_ed21_15899: {
+    id: 'tna_ed21_15899',
+    label: "TNA ED 21/15899 (1883–1913 — Milton Girls' and Infants' Council School)",
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA ED 21/15899 (C5088399)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C5088399',
+  },
+  tna_ed21_39737: {
+    id: 'tna_ed21_39737',
+    label:
+      'TNA ED 21/39737 (1923–1934 — Milton Council School, formerly Smallthorne Milton Council School)',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA ED 21/39737 (C5259056)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C5259056',
+  },
+  tna_os31_2684: {
+    id: 'tna_os31_2684',
+    label:
+      'TNA OS 31/2684 (1898 — Ordnance Survey Boundary Record Map for Milton PH, Norton in the Moors PH, and Smallthorne UD)',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA OS 31/2684 (C3606639)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C3606639',
+  },
+  tna_hlg111_1972: {
+    id: 'tna_hlg111_1972',
+    label:
+      'TNA HLG 111/1972 (2 Jan 1953 — Stoke-on-Trent CB Bagnall Road and Heaton St, Milton CPO 1952)',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'TNA HLG 111/1972 (C3970179)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C3970179',
+  },
+  lpl_ece_11_7_102_32: {
+    id: 'lpl_ece_11_7_102_32',
+    label:
+      'Lambeth Palace Library ECE/11/7/102/32 (1966 — Ecclesiastical Commissioners boundary map for St Philip and St James, Milton)',
+    repository: 'Lambeth Palace Library (via TNA Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'Lambeth Palace Library ECE/11/7/102/32 (ec1e3094-8366-41ff-9245-e5ae2bbbbdbd)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/ec1e3094-8366-41ff-9245-e5ae2bbbbdbd',
+  },
+  london_gazette_1801_foxley_canal_15403: {
+    id: 'london_gazette_1801_foxley_canal_15403',
+    label:
+      'The London Gazette, Issue 15403, p. 1077 (1 Sep 1801 — Trent and Mersey Canal branch notice and Foxley to Knipersley railway notice)',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 15403, p. 1077 (1 Sep 1801)',
+    url: 'https://www.thegazette.co.uk/London/issue/15403/page/1077',
+  },
+  london_gazette_1865_milton_chapelry_23014: {
+    id: 'london_gazette_1865_milton_chapelry_23014',
+    label:
+      'The London Gazette, Issue 23014, p. 4463 (15 Sep 1865 — Order in Council creating the Consolidated Chapelry of St Philip and St James, Milton)',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 23014, p. 4463 (15 Sep 1865)',
+    url: 'https://www.thegazette.co.uk/London/issue/23014/page/4463',
+  },
+  london_gazette_1924_milton_benefice_32965: {
+    id: 'london_gazette_1924_milton_benefice_32965',
+    label:
+      'The London Gazette, Issue 32965, p. 6170 (15 Aug 1924 — Ecclesiastical Commissioners benefice grant for Milton St Philip and St James)',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 32965, p. 6170 (15 Aug 1924)',
+    url: 'https://www.thegazette.co.uk/London/issue/32965/page/6170',
+  },
+  london_gazette_1929_milton_benefice_33547: {
+    id: 'london_gazette_1929_milton_benefice_33547',
+    label:
+      'The London Gazette, Issue 33547, p. 6874 (29 Oct 1929 — Ecclesiastical Commissioners benefice grant for Milton St Philip and St James)',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 33547, p. 6874 (29 Oct 1929)',
+    url: 'https://www.thegazette.co.uk/London/issue/33547/page/6874',
+  },
+  london_gazette_1994_caldon_ca_53541: {
+    id: 'london_gazette_1994_caldon_ca_53541',
+    label:
+      'The London Gazette, Issue 53541, p. 243 (7 Jan 1994 — Stoke-on-Trent City Council notice of 30 Sep 1993 Caldon Canal Conservation Area designation)',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 53541, p. 243 (7 Jan 1994)',
+    url: 'https://www.thegazette.co.uk/London/issue/53541/page/243',
+  },
+  london_gazette_1996_caldon_ca_54471: {
+    id: 'london_gazette_1996_caldon_ca_54471',
+    label:
+      'The London Gazette, Issue 54471, p. 9789 (19 Jul 1996 — Staffordshire Moorlands District Council notice of 22 Jun 1996 Caldon Canal Conservation Area approval)',
+    repository: 'The London Gazette',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 54471, p. 9789 (19 Jul 1996)',
+    url: 'https://www.thegazette.co.uk/London/issue/54471/page/9789',
+  },
+  ukla_1921_stoke_extension_act: {
+    id: 'ukla_1921_stoke_extension_act',
+    label:
+      'Stoke-on-Trent Extension Act 1921 (11 & 12 Geo. 5 c. ciii — incorporating Milton and Bucknall into Stoke-on-Trent in 1922)',
+    repository: 'UK Legislation (legislation.gov.uk)',
+    sourceTier: 'official',
+    archiveRef: '11 & 12 Geo. 5 c. ciii',
+    url: 'https://www.legislation.gov.uk/ukla/Geo5/11-12/103',
+  },
+  ukpga_1968_transport_act_s104: {
+    id: 'ukpga_1968_transport_act_s104',
+    label:
+      'Transport Act 1968 (1968 c. 73, Section 104 & Schedule 12 — establishing Remainder Waterway status for the Caldon Canal)',
+    repository: 'UK Legislation (legislation.gov.uk)',
+    sourceTier: 'official',
+    archiveRef: '1968 c. 73 s. 104 / Sch. 12',
+    url: 'https://www.legislation.gov.uk/ukpga/1968/73/section/104/enacted',
+  },
+  he_listed_1374601: {
+    id: 'he_listed_1374601',
+    label:
+      'Historic England NHLE 1374601 — Lock at SJ 919 518 (Stockton Brook Top Lock, Caldon Canal, Grade II)',
+    repository: 'Historic England',
+    sourceTier: 'official',
+    archiveRef: 'NHLE 1374601',
+    url: 'https://historicengland.org.uk/listing/the-list/list-entry/1374601',
+  },
+  he_listed_1188517: {
+    id: 'he_listed_1188517',
+    label:
+      'Historic England NHLE 1188517 — Lock Keepers Cottage at SJ 919 518 (Stockton Brook Top Lock, Grade II)',
+    repository: 'Historic England',
+    sourceTier: 'official',
+    archiveRef: 'NHLE 1188517',
+    url: 'https://historicengland.org.uk/listing/the-list/list-entry/1188517',
+  },
+  he_listed_1038128: {
+    id: 'he_listed_1038128',
+    label:
+      'Historic England NHLE 1038128 — Caldon Canal / Stanley Road Bridge at SJ 919 518 (Stockton Brook, Grade II)',
+    repository: 'Historic England',
+    sourceTier: 'official',
+    archiveRef: 'NHLE 1038128',
+    url: 'https://historicengland.org.uk/listing/the-list/list-entry/1038128',
+  },
+  he_listed_1038127: {
+    id: 'he_listed_1038127',
+    label:
+      'Historic England NHLE 1038127 — Stables at SJ 919 518 (Stockton Brook Top Lock, Grade II)',
+    repository: 'Historic England',
+    sourceTier: 'official',
+    archiveRef: 'NHLE 1038127',
+    url: 'https://historicengland.org.uk/listing/the-list/list-entry/1038127',
+  },
+  he_listed_1038091: {
+    id: 'he_listed_1038091',
+    label:
+      'Historic England NHLE 1038091 — Bridge at SJ 925 527 (Caldon Canal, Endon / Stockton Brook, Grade II)',
+    repository: 'Historic England',
+    sourceTier: 'official',
+    archiveRef: 'NHLE 1038091',
+    url: 'https://historicengland.org.uk/listing/the-list/list-entry/1038091',
+  },
+  he_listed_1188955: {
+    id: 'he_listed_1188955',
+    label: 'Historic England NHLE 1188955 — Milepost at SJ 923 528 (Caldon Canal, Grade II)',
+    repository: 'Historic England',
+    sourceTier: 'official',
+    archiveRef: 'NHLE 1188955',
+    url: 'https://historicengland.org.uk/listing/the-list/list-entry/1188955',
+  },
+  he_listed_1188897: {
+    id: 'he_listed_1188897',
+    label:
+      'Historic England NHLE 1188897 — Bridge Number 29 at SJ 932 530 (Caldon Canal, Grade II)',
+    repository: 'Historic England',
+    sourceTier: 'official',
+    archiveRef: 'NHLE 1188897',
+    url: 'https://historicengland.org.uk/listing/the-list/list-entry/1188897',
+  },
+  he_listed_1374602: {
+    id: 'he_listed_1374602',
+    label:
+      'Historic England NHLE 1374602 — Jack Hayes Farmhouse, Milton / Bagnall border (Grade II)',
+    repository: 'Historic England',
+    sourceTier: 'official',
+    archiveRef: 'NHLE 1374602',
+    url: 'https://historicengland.org.uk/listing/the-list/list-entry/1374602',
+  },
+  planning_caldon_conservation_469: {
+    id: 'planning_caldon_conservation_469',
+    label:
+      'Staffordshire Moorlands Caldon Canal Conservation Area Ref 469 (GOV.UK Planning Data Entity 44006018)',
+    repository: 'Staffordshire Moorlands District Council / planning.data.gov.uk',
+    sourceTier: 'official',
+    archiveRef: 'Conservation Area Ref 469 (Entity 44006018)',
+    url: 'https://www.planning.data.gov.uk/entity/44006018',
+  },
+  commons_geograph_5618065: {
+    id: 'commons_geograph_5618065',
+    label:
+      'Geograph 5618065 — 25 November 2017 view of the Church of St Mary the Virgin, Bucknall (Geograph 5618065)',
+    repository: 'Wikimedia Commons / Geograph',
+    sourceTier: 'primary',
+    archiveRef: 'Geograph 5618065',
+    url: 'https://commons.wikimedia.org/wiki/File:The_Church_Of_St._Mary_The_Virgin,_Bucknall_(2017)_-_geograph.org.uk_-_5618065.jpg',
+  },
+  commons_geograph_5705042: {
+    id: 'commons_geograph_5705042',
+    label:
+      "Geograph 5705042 — 26 September 2012 view of St Mary's Church, Bucknall (Geograph 5705042)",
+    repository: 'Wikimedia Commons / Geograph',
+    sourceTier: 'primary',
+    archiveRef: 'Geograph 5705042',
+    url: 'https://commons.wikimedia.org/wiki/File:St_Mary%27s_Church,_Bucknall_-_geograph.org.uk_-_5705042.jpg',
+  },
+  commons_geograph_5441392: {
+    id: 'commons_geograph_5441392',
+    label:
+      'Geograph 5441392 — 19 June 2017 view of The Red Lion public house in Bucknall village (Geograph 5441392)',
+    repository: 'Wikimedia Commons / Geograph',
+    sourceTier: 'primary',
+    archiveRef: 'Geograph 5441392',
+    url: 'https://commons.wikimedia.org/wiki/File:The_Red_Lion,_Bucknall_-_geograph.org.uk_-_5441392.jpg',
+  },
+  commons_geograph_4068633: {
+    id: 'commons_geograph_4068633',
+    label:
+      'Geograph 4068633 — 12 July 2014 view of The Trent Tavern near Bucknall and the River Trent corridor (Geograph 4068633)',
+    repository: 'Wikimedia Commons / Geograph',
+    sourceTier: 'primary',
+    archiveRef: 'Geograph 4068633',
+    url: 'https://commons.wikimedia.org/wiki/File:The_Trent_Tavern_-_geograph.org.uk_-_4068633.jpg',
+  },
+  commons_geograph_3856888: {
+    id: 'commons_geograph_3856888',
+    label:
+      'Geograph 3856888 — 21 February 2014 view of The Birches Head public house on Birches Head Road (Geograph 3856888)',
+    repository: 'Wikimedia Commons / Geograph',
+    sourceTier: 'primary',
+    archiveRef: 'Geograph 3856888',
+    url: 'https://commons.wikimedia.org/wiki/File:The_Birches_Head_-_geograph.org.uk_-_3856888.jpg',
+  },
+  commons_geograph_3857134: {
+    id: 'commons_geograph_3857134',
+    label:
+      'Geograph 3857134 — 21 February 2014 view of The Fox and Duck public house in Birches Head (Geograph 3857134)',
+    repository: 'Wikimedia Commons / Geograph',
+    sourceTier: 'primary',
+    archiveRef: 'Geograph 3857134',
+    url: 'https://commons.wikimedia.org/wiki/File:The_Fox_and_Duck,_Birches_Head_-_geograph.org.uk_-_3857134.jpg',
+  },
+  commons_geograph_3579074: {
+    id: 'commons_geograph_3579074',
+    label:
+      'Geograph 3579074 — 1 August 2013 view of Turner Street in Birches Head (Geograph 3579074)',
+    repository: 'Wikimedia Commons / Geograph',
+    sourceTier: 'primary',
+    archiveRef: 'Geograph 3579074',
+    url: 'https://commons.wikimedia.org/wiki/File:Turner_Street,_Birches_Head_-_geograph.org.uk_-_3579074.jpg',
+  },
+  commons_geograph_3579116: {
+    id: 'commons_geograph_3579116',
+    label:
+      'Geograph 3579116 — 1 August 2013 view of Oak Street and Rose Street junction in Birches Head (Geograph 3579116)',
+    repository: 'Wikimedia Commons / Geograph',
+    sourceTier: 'primary',
+    archiveRef: 'Geograph 3579116',
+    url: 'https://commons.wikimedia.org/wiki/File:Oak_Street_and_Rose_Street,_Birches_Head_-_geograph.org.uk_-_3579116.jpg',
+  },
+  commons_geograph_6868687: {
+    id: 'commons_geograph_6868687',
+    label:
+      'Geograph 6868687 — 2 August 2015 view of the Caldon Canal near Birches Head, Stoke-on-Trent (Geograph 6868687)',
+    repository: 'Wikimedia Commons / Geograph',
+    sourceTier: 'primary',
+    archiveRef: 'Geograph 6868687',
+    url: 'https://commons.wikimedia.org/wiki/File:Caldon_Canal_near_Birches_Head,_Stoke-on-Trent_-_geograph.org.uk_-_6868687.jpg',
+  },
+  commons_geograph_6526355: {
+    id: 'commons_geograph_6526355',
+    label:
+      'Geograph 6526355 — 28 June 2020 view of Botany Bay Bridge No. 14 on the Caldon Canal at Birches Head (Geograph 6526355)',
+    repository: 'Wikimedia Commons / Geograph',
+    sourceTier: 'primary',
+    archiveRef: 'Geograph 6526355',
+    url: 'https://commons.wikimedia.org/wiki/File:Bottany_Bay_Bridge_No.14,_Caldon_Canal,_Birches_Head_-_geograph.org.uk_-_6526355.jpg',
+  },
+  commons_aerial_northwood_park_2024: {
+    id: 'commons_aerial_northwood_park_2024',
+    label:
+      'Wikimedia Commons (Aerial view of Northwoods Park Stoke-on-Trent) — 9 September 2024 aerial view of Northwood Park, Hanley, Stoke-on-Trent',
+    repository: 'Wikimedia Commons',
+    sourceTier: 'primary',
+    archiveRef: 'Wikimedia Commons (Aerial view of Northwoods Park Stoke-on-Trent)',
+    url: 'https://commons.wikimedia.org/wiki/File:Aerial_view_of_Northwoods_Park_Stoke-on-Trent.jpg',
+  },
+  commons_aerial_northwood_sport_2025: {
+    id: 'commons_aerial_northwood_sport_2025',
+    label:
+      'Wikimedia Commons (Aerial view of Northwood Community Sport) — 14 April 2025 aerial view of Northwood Community Sport and surrounding Hanley corridor',
+    repository: 'Wikimedia Commons',
+    sourceTier: 'primary',
+    archiveRef: 'Wikimedia Commons (Aerial view of Northwood Community Sport)',
+    url: 'https://commons.wikimedia.org/wiki/File:Aerial_view_of_Northwood_Community_Sport.jpg',
+  },
+  commons_geograph_3857145: {
+    id: 'commons_geograph_3857145',
+    label:
+      'Geograph 3857145 — 21 February 2014 view of Northwood Parish Hall, Hanley (Geograph 3857145)',
+    repository: 'Wikimedia Commons / Geograph',
+    sourceTier: 'primary',
+    archiveRef: 'Geograph 3857145',
+    url: 'https://commons.wikimedia.org/wiki/File:Northwood_Parish_Hall_-_geograph.org.uk_-_3857145.jpg',
+  },
+  commons_geograph_3857151: {
+    id: 'commons_geograph_3857151',
+    label:
+      'Geograph 3857151 — 21 February 2014 side elevation of Northwood Parish Hall, Hanley (Geograph 3857151)',
+    repository: 'Wikimedia Commons / Geograph',
+    sourceTier: 'primary',
+    archiveRef: 'Geograph 3857151',
+    url: 'https://commons.wikimedia.org/wiki/File:Northwood_Parish_Hall_-_geograph.org.uk_-_3857151.jpg',
+  },
+  commons_geograph_4435734: {
+    id: 'commons_geograph_4435734',
+    label:
+      'Geograph 4435734 — 1 August 2010 view of The Golden Cup Inn (Grade II NHLE 1392575), Hanley (Geograph 4435734)',
+    repository: 'Wikimedia Commons / Geograph',
+    sourceTier: 'primary',
+    archiveRef: 'Geograph 4435734',
+    url: 'https://commons.wikimedia.org/wiki/File:The_Golden_Cup_Inn,_Hanley_-_geograph.org.uk_-_4435734.jpg',
+  },
+  commons_geograph_1992584: {
+    id: 'commons_geograph_1992584',
+    label:
+      "Geograph 1992584 — 1 August 2010 view of Falcon Works / Weatherby's pottery (Grade II NHLE 1297938), Hanley (Geograph 1992584)",
+    repository: 'Wikimedia Commons / Geograph',
+    sourceTier: 'primary',
+    archiveRef: 'Geograph 1992584',
+    url: 'https://commons.wikimedia.org/wiki/File:Falcon_Works,_Hanley_-_geograph.org.uk_-_1992584.jpg',
+  },
+  commons_geograph_6040360: {
+    id: 'commons_geograph_6040360',
+    label:
+      'Geograph 6040360 — 31 January 2019 view of Carmountside Crematorium, Stoke-on-Trent (Geograph 6040360)',
+    repository: 'Wikimedia Commons / Geograph',
+    sourceTier: 'primary',
+    archiveRef: 'Geograph 6040360',
+    url: 'https://commons.wikimedia.org/wiki/File:Carmountside_Crematorium_-_geograph.org.uk_-_6040360.jpg',
+  },
+  commons_geograph_6040357: {
+    id: 'commons_geograph_6040357',
+    label:
+      'Geograph 6040357 — 31 January 2019 view of Carmountside Cemetery grounds, Stoke-on-Trent (Geograph 6040357)',
+    repository: 'Wikimedia Commons / Geograph',
+    sourceTier: 'primary',
+    archiveRef: 'Geograph 6040357',
+    url: 'https://commons.wikimedia.org/wiki/File:Carmountside_Cemetery_-_geograph.org.uk_-_6040357.jpg',
+  },
+  commons_geograph_197894: {
+    id: 'commons_geograph_197894',
+    label:
+      'Geograph 197894 — 7 July 2006 view of Carmountside Cemetery, Stoke-on-Trent (Geograph 197894)',
+    repository: 'Wikimedia Commons / Geograph',
+    sourceTier: 'primary',
+    archiveRef: 'Geograph 197894',
+    url: 'https://commons.wikimedia.org/wiki/File:Carmountside_Cemetery_-_geograph.org.uk_-_197894.jpg',
+  },
+  commons_geograph_534233: {
+    id: 'commons_geograph_534233',
+    label:
+      "Geograph 534233 — 24 August 2007 view of St John's Parish Church, Abbey Hulton (Geograph 534233)",
+    repository: 'Wikimedia Commons / Geograph',
+    sourceTier: 'primary',
+    archiveRef: 'Geograph 534233',
+    url: 'https://commons.wikimedia.org/wiki/File:Abbey_Hulton,_St._John_-_geograph.org.uk_-_534233.jpg',
+  },
+  commons_geograph_197901: {
+    id: 'commons_geograph_197901',
+    label:
+      'Geograph 197901 — 7 July 2006 view of St Benedict Roman Catholic Church, Abbey Hulton (Geograph 197901)',
+    repository: 'Wikimedia Commons / Geograph',
+    sourceTier: 'primary',
+    archiveRef: 'Geograph 197901',
+    url: 'https://commons.wikimedia.org/wiki/File:St_Benedict,_RC_Church,_Abbey_Hulton_-_geograph.org.uk_-_197901.jpg',
+  },
+  commons_geograph_5442435: {
+    id: 'commons_geograph_5442435',
+    label:
+      'Geograph 5442435 — 19 June 2017 view of Hulton Abbey Park, Abbey Hulton (Geograph 5442435)',
+    repository: 'Wikimedia Commons / Geograph',
+    sourceTier: 'primary',
+    archiveRef: 'Geograph 5442435',
+    url: 'https://commons.wikimedia.org/wiki/File:Hulton_Abbey_Park_-_geograph.org.uk_-_5442435.jpg',
+  },
+  commons_geograph_6341104: {
+    id: 'commons_geograph_6341104',
+    label:
+      'Geograph 6341104 — 15 September 2019 view of the Caldon Canal near Abbey Hulton, Stoke-on-Trent (Geograph 6341104)',
+    repository: 'Wikimedia Commons / Geograph',
+    sourceTier: 'primary',
+    archiveRef: 'Geograph 6341104',
+    url: 'https://commons.wikimedia.org/wiki/File:Caldon_Canal_near_Abbey_Hulton,_Stoke-on-Trent_-_geograph.org.uk_-_6341104.jpg',
+  },
+  commons_geograph_339384: {
+    id: 'commons_geograph_339384',
+    label:
+      'Geograph 339384 — 15 February 2007 view of housing along Eaves Lane, Abbey Hulton (Geograph 339384)',
+    repository: 'Wikimedia Commons / Geograph',
+    sourceTier: 'primary',
+    archiveRef: 'Geograph 339384',
+    url: 'https://commons.wikimedia.org/wiki/File:Housing_at_Eaves_Lane,_Abbey_Hulton_-_geograph.org.uk_-_339384.jpg',
+  },
+  commons_geograph_1415775: {
+    id: 'commons_geograph_1415775',
+    label:
+      'Geograph 1415775 — 25 July 2009 view of The Foxley hotel and public house near Milton (Geograph 1415775)',
+    repository: 'Wikimedia Commons / Geograph',
+    sourceTier: 'primary',
+    archiveRef: 'Geograph 1415775',
+    url: 'https://commons.wikimedia.org/wiki/File:The_Foxley_-_geograph.org.uk_-_1415775.jpg',
+  },
+  commons_geograph_2485897: {
+    id: 'commons_geograph_2485897',
+    label:
+      'Geograph 2485897 — 27 May 2011 view of Bridge No. 15 on the Caldon Canal south of Milton (Geograph 2485897)',
+    repository: 'Wikimedia Commons / Geograph',
+    sourceTier: 'primary',
+    archiveRef: 'Geograph 2485897',
+    url: 'https://commons.wikimedia.org/wiki/File:Bridge_No_15_south_of_Milton,_Stoke-on-Trent_-_geograph.org.uk_-_2485897.jpg',
+  },
+  commons_geograph_123515: {
+    id: 'commons_geograph_123515',
+    label:
+      'Geograph 123515 — 17 February 2006 view of historic cast-iron mile post on the Caldon Canal near Milton (Geograph 123515)',
+    repository: 'Wikimedia Commons / Geograph',
+    sourceTier: 'primary',
+    archiveRef: 'Geograph 123515',
+    url: 'https://commons.wikimedia.org/wiki/File:Mile_Post,_Caldon_Canal_-_geograph.org.uk_-_123515.jpg',
+  },
+  commons_geograph_2485638: {
+    id: 'commons_geograph_2485638',
+    label:
+      'Geograph 2485638 — 27 May 2011 view along the Caldon Canal south of Milton (Geograph 2485638)',
+    repository: 'Wikimedia Commons / Geograph',
+    sourceTier: 'primary',
+    archiveRef: 'Geograph 2485638',
+    url: 'https://commons.wikimedia.org/wiki/File:Caldon_Canal_south_of_Milton,_Stoke-on-Trent_-_geograph.org.uk_-_2485638.jpg',
+  },
+  commons_geograph_591182: {
+    id: 'commons_geograph_591182',
+    label:
+      'Geograph 591182 — 16 October 2007 view of the Caldon Canal between Abbey Hulton and Milton (Geograph 591182)',
+    repository: 'Wikimedia Commons / Geograph',
+    sourceTier: 'primary',
+    archiveRef: 'Geograph 591182',
+    url: 'https://commons.wikimedia.org/wiki/File:Caldon_Canal,_Abbey_Hulton,_Staffordshire_-_geograph.org.uk_-_591182.jpg',
+  },
+  commons_geograph_2485892: {
+    id: 'commons_geograph_2485892',
+    label:
+      'Geograph 2485892 — 27 May 2011 view of the Caldon Canal reach south of Milton (Geograph 2485892)',
+    repository: 'Wikimedia Commons / Geograph',
+    sourceTier: 'primary',
+    archiveRef: 'Geograph 2485892',
+    url: 'https://commons.wikimedia.org/wiki/File:Caldon_Canal_south_of_Milton,_Stoke-on-Trent_-_geograph.org.uk_-_2485892.jpg',
+  },
+  commons_geograph_2486095: {
+    id: 'commons_geograph_2486095',
+    label:
+      'Geograph 2486095 — 27 May 2011 view of the Caldon Canal north of Bridge No. 15 towards Milton (Geograph 2486095)',
+    repository: 'Wikimedia Commons / Geograph',
+    sourceTier: 'primary',
+    archiveRef: 'Geograph 2486095',
+    url: 'https://commons.wikimedia.org/wiki/File:Caldon_Canal_south_of_Milton,_Stoke-on-Trent_-_geograph.org.uk_-_2486095.jpg',
+  },
+  commons_geograph_6868648: {
+    id: 'commons_geograph_6868648',
+    label:
+      'Geograph 6868648 — 2 August 2015 view of the Caldon Canal south of Milton, Stoke-on-Trent (Geograph 6868648)',
+    repository: 'Wikimedia Commons / Geograph',
+    sourceTier: 'primary',
+    archiveRef: 'Geograph 6868648',
+    url: 'https://commons.wikimedia.org/wiki/File:Caldon_Canal_south_of_Milton,_Stoke-on-Trent_-_geograph.org.uk_-_6868648.jpg',
+  },
+  commons_geograph_6868635: {
+    id: 'commons_geograph_6868635',
+    label:
+      'Geograph 6868635 — 2 August 2015 view of the pipe bridge crossing the Caldon Canal near Milton (Geograph 6868635)',
+    repository: 'Wikimedia Commons / Geograph',
+    sourceTier: 'primary',
+    archiveRef: 'Geograph 6868635',
+    url: 'https://commons.wikimedia.org/wiki/File:Pipe_bridge_across_the_Caldon_Canal_near_Milton_-_geograph.org.uk_-_6868635.jpg',
+  },
+  commons_geograph_6868628: {
+    id: 'commons_geograph_6868628',
+    label:
+      'Geograph 6868628 — 2 August 2015 second view of the pipe bridge across the Caldon Canal near Milton (Geograph 6868628)',
+    repository: 'Wikimedia Commons / Geograph',
+    sourceTier: 'primary',
+    archiveRef: 'Geograph 6868628',
+    url: 'https://commons.wikimedia.org/wiki/File:Pipe_bridge_across_the_Caldon_Canal_near_Milton_-_geograph.org.uk_-_6868628.jpg',
+  },
+  commons_geograph_6868601: {
+    id: 'commons_geograph_6868601',
+    label:
+      'Geograph 6868601 — 2 August 2015 view of the Caldon Canal channel approaching Milton (Geograph 6868601)',
+    repository: 'Wikimedia Commons / Geograph',
+    sourceTier: 'primary',
+    archiveRef: 'Geograph 6868601',
+    url: 'https://commons.wikimedia.org/wiki/File:Caldon_Canal_south_of_Milton,_Stoke-on-Trent_-_geograph.org.uk_-_6868601.jpg',
+  },
+  commons_geograph_1479151: {
+    id: 'commons_geograph_1479151',
+    label:
+      'Geograph 1479151 — 1 September 2009 view of Stockton Brook Top Lock (Grade II NHLE 1374601) on the Caldon Canal (Geograph 1479151)',
+    repository: 'Wikimedia Commons / Geograph',
+    sourceTier: 'primary',
+    archiveRef: 'Geograph 1479151',
+    url: 'https://commons.wikimedia.org/wiki/File:Stockton_Brook_Top_Lock,_Staffordshire_-_geograph.org.uk_-_1479151.jpg',
+  },
+  commons_geograph_591149: {
+    id: 'commons_geograph_591149',
+    label:
+      'Geograph 591149 — 16 October 2007 view of the Caldon Canal below Stockton Brook, Staffordshire (Geograph 591149)',
+    repository: 'Wikimedia Commons / Geograph',
+    sourceTier: 'primary',
+    archiveRef: 'Geograph 591149',
+    url: 'https://commons.wikimedia.org/wiki/File:Caldon_Canal_below_Stockton_Brook,_Staffordshire_-_geograph.org.uk_-_591149.jpg',
+  },
+  commons_geograph_591148: {
+    id: 'commons_geograph_591148',
+    label:
+      'Geograph 591148 — 16 October 2007 view along the Caldon Canal below Stockton Brook (Geograph 591148)',
+    repository: 'Wikimedia Commons / Geograph',
+    sourceTier: 'primary',
+    archiveRef: 'Geograph 591148',
+    url: 'https://commons.wikimedia.org/wiki/File:Caldon_Canal,_below_Stockton_Brook,_Staffordshire_-_geograph.org.uk_-_591148.jpg',
+  },
+  commons_geograph_6105681: {
+    id: 'commons_geograph_6105681',
+    label:
+      'Geograph 6105681 — 30 March 2019 view of Lock 8 on the Caldon Canal at Stockton Brook (Geograph 6105681)',
+    repository: 'Wikimedia Commons / Geograph',
+    sourceTier: 'primary',
+    archiveRef: 'Geograph 6105681',
+    url: 'https://commons.wikimedia.org/wiki/File:Lock_%5E8_on_the_Caldon_Canal_-_geograph.org.uk_-_6105681.jpg',
+  },
+  commons_geograph_597758: {
+    id: 'commons_geograph_597758',
+    label:
+      'Geograph 597758 — 15 October 2007 view of the Caldon Canal near Stockton Brook, Staffordshire (Geograph 597758)',
+    repository: 'Wikimedia Commons / Geograph',
+    sourceTier: 'primary',
+    archiveRef: 'Geograph 597758',
+    url: 'https://commons.wikimedia.org/wiki/File:Caldon_Canal,_near_Stockton_Brook,_Staffordshire_-_geograph.org.uk_-_597758.jpg',
+  },
+  commons_geograph_7487676: {
+    id: 'commons_geograph_7487676',
+    label:
+      'Geograph 7487676 — 15 May 2023 view of the Caldon Canal at Stockton Brook (Geograph 7487676)',
+    repository: 'Wikimedia Commons / Geograph',
+    sourceTier: 'primary',
+    archiveRef: 'Geograph 7487676',
+    url: 'https://commons.wikimedia.org/wiki/File:Caldon_Canal,_Stockton_Brook_-_geograph.org.uk_-_7487676.jpg',
+  },
+  commons_geograph_3716907: {
+    id: 'commons_geograph_3716907',
+    label:
+      'Geograph 3716907 — 9 February 2013 winter view of the Caldon Canal at Stockton Brook (Geograph 3716907)',
+    repository: 'Wikimedia Commons / Geograph',
+    sourceTier: 'primary',
+    archiveRef: 'Geograph 3716907',
+    url: 'https://commons.wikimedia.org/wiki/File:Caldon_Canal,_Stockton_Brook_-_geograph.org.uk_-_3716907.jpg',
+  },
+  commons_geograph_590891: {
+    id: 'commons_geograph_590891',
+    label:
+      'Geograph 590891 — 16 October 2007 view of the Caldon Canal channel below Stockton Brook (Geograph 590891)',
+    repository: 'Wikimedia Commons / Geograph',
+    sourceTier: 'primary',
+    archiveRef: 'Geograph 590891',
+    url: 'https://commons.wikimedia.org/wiki/File:Caldon_Canal_below_Stockton_Brook,_Staffordshire_-_geograph.org.uk_-_590891.jpg',
+  },
+  commons_geograph_6105684: {
+    id: 'commons_geograph_6105684',
+    label:
+      'Geograph 6105684 — 30 March 2019 view of The Caldon Canal at Stockton Brook (Geograph 6105684)',
+    repository: 'Wikimedia Commons / Geograph',
+    sourceTier: 'primary',
+    archiveRef: 'Geograph 6105684',
+    url: 'https://commons.wikimedia.org/wiki/File:The_Caldon_Canal_at_Stockton_Brook_-_geograph.org.uk_-_6105684.jpg',
+  },
 } as const satisfies Record<string, SourceRecord>;
 
 export type SourceId = keyof typeof SOURCES;

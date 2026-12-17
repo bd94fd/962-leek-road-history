@@ -394,7 +394,7 @@ describe('Wave 8 UI components', () => {
     ).toBeTruthy();
     await user.click(screen.getByRole('button', { name: /Filters & sort/i }));
     await user.click(screen.getByRole('button', { name: /1950s-1960s/i }));
-    expect(screen.getByText(/\d+ of 251 pictures/i)).toBeTruthy();
+    expect(screen.getByText(/\d+ of 295 pictures/i)).toBeTruthy();
 
     await user.click(screen.getByRole('button', { name: /All eras/i }));
     await user.click(screen.getByRole('button', { name: /Georeferenced only/i }));
@@ -434,7 +434,7 @@ describe('Wave 8 UI components', () => {
     ).toBeTruthy();
 
     // Return to All eras and verify EvidencePills collapses large multi-plate events (e.g. 34 Bentley plates)
-    await user.click(screen.getByRole('button', { name: /All \(/i }));
+    await user.click(screen.getByRole('button', { name: /^All \(/i }));
     const expandBentleyBtn = screen.getByRole('button', { name: /Show all 34 plates \(\+28\)/i });
     expect(expandBentleyBtn.getAttribute('aria-expanded')).toBe('false');
     await user.click(expandBentleyBtn);

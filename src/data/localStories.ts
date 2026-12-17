@@ -349,7 +349,7 @@ export const LOCAL_STORIES: readonly LocalStory[] = [
     paragraphs: [
       'Bucknall is much older than the streets of Stoke-on-Trent around it. Back in 1086, William the Conqueror’s inspectors wrote it into the Domesday Book as "Buchenole"—a tiny farming village tucked above the River Trent.',
       'In 1718, villagers built St Mary the Virgin parish church (later rebuilt in 1856 by Hanley architects Ward & Son). The very next year, in 1719, a generous local man named William Shallcross left money in his will—paid from the rent of Blakelow Farm—so 12 poor Bucknall children could learn to read and write for free.',
-      'As the village grew in Victorian times, the school was rebuilt in 1868 by Henry Ward, the very same architect who designed Stoke Town Hall. Generations of Bucknall children walked up the hill to lessons beneath the church bells.',
+      'As the village grew in Victorian times, the school was rebuilt in 1868 by Henry Ward (the very same architect who designed Stoke Town Hall) on land conveyed under an enrolled Chancery charitable trust deed (TNA C 54/16824/2). Generations of Bucknall children walked up the hill to lessons beneath the church bells.',
     ],
     spotToday:
       'Climb the gentle hill up to St Mary’s Church in Bucknall—look back across the valley from the ridge to see how the old hilltop village watched over the river, railway, and canal below.',
@@ -358,6 +358,10 @@ export const LOCAL_STORIES: readonly LocalStory[] = [
     sourceIds: [
       'open_domesday_bucknall',
       'hearth_tax_1666',
+      'tna_e179_344_556',
+      'tna_e179_344_562',
+      'sro_bv6_b28',
+      'tna_c54_16824_2',
       'sro_d3272_1_21_2',
       'vch_staffs_vol8_schools',
       'vision_of_britain_bucknall',

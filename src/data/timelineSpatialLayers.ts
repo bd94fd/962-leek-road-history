@@ -83,7 +83,7 @@ export const TIMELINE_SPATIAL_LAYERS: Readonly<Record<TimelineEraFilter, Timelin
   },
   Medieval: {
     era: 'Medieval',
-    heading: 'Medieval Bucknall & Hulton Abbey (1066–1666)',
+    heading: 'Medieval Bucknall & Hulton Abbey (1066–1674)',
     mapFile: 'commons_1775_yates_north_staffordshire.jpg',
     mapLabel: 'William Yates Map of North Staffordshire (1775)',
     alternateMapFiles: ['commons_1818_1819_greenwood_walker_staffordshire.jpg'],
