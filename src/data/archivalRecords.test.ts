@@ -468,12 +468,12 @@ describe('Schema-validated archival transcription dataset & deriveHistory', () =
     secondaryOnlyDataset.transcriptions.push({
       id: 'bad-secondary-only-verified',
       recordType: 'archive_slot',
-      repositoryCode: 'SECONDARY',
+      repositoryCode: 'WEB_SECONDARY',
       archiveReference: 'Secondary-only test entry',
       transcriptionStatus: 'verified',
       evidenceConfidence: 'verified',
       sourceCitation: 'Secondary source only without primary or official backing.',
-      sourceIds: ['oldvelodromes_finney_gardens'],
+      sourceIds: ['vch_staffs_vol8'],
     });
     const secondaryResult = runValidatorCli(secondaryOnlyDataset);
     expect(secondaryResult.status).not.toBe(0);
