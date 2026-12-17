@@ -30,15 +30,15 @@ npm run verify
 - Do not bypass pre-commit hooks; fix reported lint or formatting issues before committing.
 
 ## Archive Invariants & Repair Scripts
-- **Private image binaries:** Never delete or alter the **251 verified images** under `public/images/` unless explicitly updating the archive.
-- **Responsive derivatives (1802 WebP and AVIF files: 982 WebP + 820 AVIF):** After any image addition or change under `public/images/`, run `npm run optimize:images` to regenerate `public/images/optimized/`, `src/data/imageVariants.json`, `src/data/heroVariant.json`, `src/data/heroManifest.json`, and `src/data/exploreMedia.json`.
+- **Private image binaries:** Never delete or alter the **295 verified images** under `public/images/` unless explicitly updating the archive.
+- **Responsive derivatives (2105 WebP and AVIF files: 1145 WebP + 960 AVIF):** After any image addition or change under `public/images/`, run `npm run optimize:images` to regenerate `public/images/optimized/`, `src/data/imageVariants.json`, `src/data/heroVariant.json`, `src/data/heroManifest.json`, and `src/data/exploreMedia.json`.
 - **Dossier captions:** After editing captions or metadata in `src/data/imageManifest.json`, run `npm run sync:dossier` to update `docs/962_leek_road_dossier.md` in place.
 - **Open dataset export (offline):** Run `npm run export:hf-dataset` to generate all 18 `.jsonl` splits, `README.md`, and `SHA256SUMS.txt` (20 allowlisted files) in `dist/hf-dataset/` (strictly excluding private image binaries and quarantined `src/data/secondaryLeads.json`).
 - **Archive scale & UI invariants:**
-  - **251 verified images** and **1802 optimized WebP and AVIF derivatives** (982 WebP + 820 AVIF)
+  - **295 verified images** and **2105 optimized WebP and AVIF derivatives** (1145 WebP + 960 AVIF)
   - **41-bay terrace geometry** (21 southern bays 938/938a–978 with **962 at bay 13 from the River Trent bridge**, central passage, 20 northern bays 980–1018)
-  - **55 map landmarks** (6 core + 49 geo-tagged), **2 Guided Tours (12 stops total: 6-stop Guided Era Tour + 6-stop Industrial Mining & Railway Tour)**, **19 BGS onshore boreholes**, and **6 statutory heritage records**
-  - **52 timeline entries** (`1066–2026`)
+  - **70 map landmarks** (6 core + 64 geo-tagged), **2 Guided Tours (12 stops total: 6-stop Guided Era Tour + 6-stop Industrial Mining & Railway Tour)**, **19 BGS onshore boreholes**, and **22 statutory heritage records**
+  - **67 timeline entries** (`1066–2026`)
   - **5-destination mobile-first UI** (`Explore` with Family Walk Stamp Book & Listen Together story reader, `Historic Map`, `Gallery`, `Timeline`, `Our House`)
   - **Cross-file documentation parity:** Every script in `package.json` must be documented in `README.md`; `DESIGN.md` must match active tabs and `GalleryCategory` labels in `src/data/types.ts`.
 

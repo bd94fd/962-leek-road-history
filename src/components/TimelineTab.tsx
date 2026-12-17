@@ -4,7 +4,7 @@ import { findComparisonIdForLandmark } from '../data/comparisonPairsIndex';
 import { resolveEvidenceItems, TIMELINE_EVIDENCE } from '../data/evidenceLinks';
 import { GALLERY_BY_FILE } from '../data/galleryData';
 import { LANDMARK_INDEX_BY_ID } from '../data/landmarkIndex';
-import { SOURCES } from '../data/sources';
+import { SOURCES, type SourceId } from '../data/sources';
 import { TIMELINE } from '../data/timelineData';
 import {
   type SpatialPinLabelPlacement,
@@ -39,6 +39,40 @@ function getPinLabelPositionClasses(placement: SpatialPinLabelPlacement = 'top')
     default:
       return 'bottom-full left-1/2 -translate-x-1/2 mb-1.5';
   }
+}
+
+function TimelineSourcesDisclosure({
+  sourceIds,
+  isPrinting,
+}: {
+  sourceIds: SourceId[];
+  isPrinting: boolean;
+}) {
+  const [hasOpened, setHasOpened] = useState(false);
+  return (
+    <details
+      open={isPrinting || undefined}
+      onToggle={(event) => {
+        if (event.currentTarget.open && !hasOpened) {
+          setHasOpened(true);
+        }
+      }}
+      className="group pt-2 border-t border-[#E5DEC9]/80 text-xs"
+    >
+      <summary className="list-none inline-flex items-center gap-1.5 min-h-[36px] text-[#57524C] hover:text-[#1E1C1A] font-medium cursor-pointer py-1.5">
+        <span>Sources ({sourceIds.length})</span>
+        <ChevronDown
+          className="w-3.5 h-3.5 shrink-0 transition-transform duration-200 group-open:rotate-180 motion-reduce:transition-none"
+          aria-hidden="true"
+        />
+      </summary>
+      {(isPrinting || hasOpened) && (
+        <div className="pt-2">
+          <CitationList sourceIds={sourceIds} sources={SOURCES} compact />
+        </div>
+      )}
+    </details>
+  );
 }
 
 interface TimelineTabProps {
@@ -583,21 +617,10 @@ export default function TimelineTab({
                           />
                         )}
 
-                        <details
-                          open={isPrinting || undefined}
-                          className="group pt-2 border-t border-[#E5DEC9]/80 text-xs"
-                        >
-                          <summary className="list-none inline-flex items-center gap-1.5 min-h-[36px] text-[#57524C] hover:text-[#1E1C1A] font-medium cursor-pointer py-1.5">
-                            <span>Sources ({ev.sourceIds.length})</span>
-                            <ChevronDown
-                              className="w-3.5 h-3.5 shrink-0 transition-transform duration-200 group-open:rotate-180 motion-reduce:transition-none"
-                              aria-hidden="true"
-                            />
-                          </summary>
-                          <div className="pt-2">
-                            <CitationList sourceIds={ev.sourceIds} sources={SOURCES} compact />
-                          </div>
-                        </details>
+                        <TimelineSourcesDisclosure
+                          sourceIds={ev.sourceIds}
+                          isPrinting={isPrinting}
+                        />
                       </div>
                     </div>
                   )}

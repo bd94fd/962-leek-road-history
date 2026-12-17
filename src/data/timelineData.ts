@@ -25,17 +25,39 @@ export const TIMELINE: TimelineEvent[] = [
       'vch_staffs_vol8_hulton',
       'vch_staffs_vol8',
       'thepotteries_hanley_bucknall',
+      'tna_e210_11247',
+      'sro_d1798_aston_6_1',
+      'he_archive_al0264_079_02',
+      'academic_klemperer_boothroyd_2004',
+      'academic_lewis_2008_antiquity',
+      'academic_wise_1985_hulton_abbey',
     ],
   },
   {
     id: '1327-early-village-tax-rolls',
-    year: '1327–1666',
+    year: '1327–1674',
     era: 'Medieval',
     title: 'Early Village Tax Rolls',
     detail:
-      '1327 Lay Subsidy lists 18 taxpayers in "Buckenale". 1666 Hearth Tax records 41 chargeable households (largest: John Beech, 5 hearths) plus 29 non-chargeable.',
+      '1327 Lay Subsidy lists 18 taxpayers in "Buckenale". 1666 Hearth Tax records 41 chargeable households (largest: John Beech, 5 hearths) plus 29 non-chargeable, supplemented by Exchequer Hearth Tax exemption certificates for Stoke-upon-Trent including Bucknall and Eaves (14 Oct 1670, TNA E 179/344/556, 25 names) and Bucknall chapelry (5 Jun 1674, TNA E 179/344/562, 20 names, 21 hearths).',
     landmarkId: 'st-mary-the-virgin-church-bucknall',
-    sourceIds: ['lay_subsidy_1327', 'hearth_tax_1666', 'pasttrack_21120'],
+    sourceIds: [
+      'lay_subsidy_1327',
+      'hearth_tax_1666',
+      'pasttrack_21120',
+      'tna_e179_344_556',
+      'tna_e179_344_562',
+    ],
+  },
+  {
+    id: '1537-hulton-abbey-dissolution-aston',
+    year: '1537–1543',
+    era: 'Medieval',
+    title: 'Hulton Abbey Dissolution, Surrender Deed & Aston Grant',
+    detail:
+      'Following a 1537 Letters Patent licencing Hulton Abbey to continue (Staffs RO D1798/H.M.ASTON/6/2), the abbot and eight monks executed the Court of Augmentations surrender deed on 18 September 1538 (TNA E 322/106; 1538 monastic seal cast TNA PRO 23/279; Valor Ecclesiasticus 1535 values £87 10s 1.5d gross, £76 14s 10.5d net). Former abbey estates were granted to Sir Edward Aston by Letters Patent in 1543 (Staffs RO D1798/H.M.ASTON/6/3).',
+    landmarkId: 'hulton-abbey-scheduled-monument',
+    sourceIds: ['sro_d1798_aston_6_2', 'tna_e322_106', 'tna_pro23_279', 'sro_d1798_aston_6_3'],
   },
   {
     id: '1556-bucknall-water-mills',
@@ -64,6 +86,21 @@ export const TIMELINE: TimelineEvent[] = [
     sourceIds: ['sro_d3272_1_21_1_126', 'vch_staffs_vol8', 'vch_staffs_vol8_hulton'],
   },
   {
+    id: '1672-abbey-hulton-feoffment-land-tax',
+    year: '1672–1853',
+    era: 'Medieval',
+    title: 'Abbey Hulton Feoffment, Land Tax & Grade II Abbey Farmhouse',
+    detail:
+      'Post-Dissolution landholding across Abbey Hulton is documented in the 11 March 1672/1673 feoffment of Houldin Farm and messuage (Staffs RO D4452/4/12/1), Pirehill North Quarter Sessions Land Tax assessments for Hulton Abbey (1781–1831, Staffs RO Q/RPL/5/47), and the 18 November 1853 London Gazette notice naming "Abbey Hulton otherwise Hulton Abbey" (Issue 21495, pp. 3134–3135), alongside Grade II listed Abbey Farmhouse on Birches Head Road (NHLE 1195823).',
+    landmarkId: 'abbey-farmhouse-abbey-hulton',
+    sourceIds: [
+      'sro_d4452_4_12_1',
+      'sro_qrpl_5_47',
+      'london_gazette_1853_abbey_hulton_21495',
+      'he_listed_1195823',
+    ],
+  },
+  {
     id: '1719-bucknall-school',
     year: '1719 / 1868',
     era: 'Georgian',
@@ -80,7 +117,22 @@ export const TIMELINE: TimelineEvent[] = [
       'vision_of_britain_bucknall',
       'vch_staffs_vol8',
       'pasttrack_21120',
+      'tna_c54_16824_2',
+      'tna_c54_16760_10',
+      'tna_ed70_3776',
+      'tna_ed109_9084_3',
+      'tna_ed162_2589',
     ],
+  },
+  {
+    id: '1724-milton-sparrow-papers-estates',
+    year: '1724–1806',
+    era: 'Georgian',
+    title: 'Milton Manor, Milton Mill & Sparrow Estate Plans',
+    detail:
+      "Staffordshire Record Office Sparrow Papers document Norton-in-the-Moors and Milton including Milton Mill (1724–1752, D1798/167) and the plan of Hugh Ford's Estate at Milton with 1806 Manor of Norton maps (1737–1806, D1798/174), establishing the pre-industrial landscape along the upper Trent and Foxley Brook before canal and rail expansion.",
+    landmarkId: 'bridge-15-milton-canal-reach',
+    sourceIds: ['sro_d1798_167', 'sro_d1798_174'],
   },
   {
     id: '1771-turnpike-acts',
@@ -100,7 +152,15 @@ export const TIMELINE: TimelineEvent[] = [
     detail:
       'Running parallel to Leek Road immediately west of Trent Terrace through Northwood and Birches Head, the Caldon Canal branch of the Trent & Mersey Canal is documented in an early 19th-century canal plan (Staffs RO D3191/1/2) and in The National Archives 1963–1964 closure and preservation file (TNA COU 1/231). Historic infrastructure including Cromer Road Bridge, an old towpath milemarker, and the Birches Head winding hole survives within 450 m of 962 Leek Road.',
     landmarkId: 'caldon-canal-cromer-road-bridge',
-    sourceIds: ['sro_d3191_1_2', 'tna_cou1_231', 'vch_staffs_vol8'],
+    sourceIds: [
+      'sro_d3191_1_2',
+      'tna_cou1_231',
+      'vch_staffs_vol8',
+      'sro_d3191_1_3',
+      'sro_d3191_1_4',
+      'yhl_po_pb_3_plan1797_t1',
+      'london_gazette_1801_foxley_canal_15403',
+    ],
   },
   {
     id: '1784-william-ridgway-keelings-lane',
@@ -142,6 +202,21 @@ export const TIMELINE: TimelineEvent[] = [
     sourceIds: ['tna_ir23_1798', 'sro_qrpl_5_22'],
   },
   {
+    id: '1807-stoke-parish-division-bucknall',
+    year: '1807–1832',
+    era: 'Georgian',
+    title: 'Stoke Parish Division, Bucknall Glebe Terrier & Townsend Meadow Deeds',
+    detail:
+      'Following the 1807 statutory division of Stoke-upon-Trent parish (VCH Staffs Vol. 8 pp. 188–194), Bucknall parish records (1758–1998, Staffs RO D3381, D6642), the 1828 Lichfield Diocesan Visitation Glebe Terrier (Staffs RO B/V/6/B28), and 1815–1832 Townsend Meadow title deeds and mortgages (Staffs RO D3272/1/21/1/127-132) document Bucknall-cum-Bagnall church lands and village estates.',
+    landmarkId: 'st-mary-the-virgin-church-bucknall',
+    sourceIds: [
+      'sro_d3381_bucknall_st_mary',
+      'sro_bv6_b28',
+      'sro_d3272_1_21_1_127_132',
+      'vch_staffs_vol8_stoke_churches',
+    ],
+  },
+  {
     id: '1813-turnpike-trust-bridge-directories',
     year: '1813–1875',
     era: 'Georgian',
@@ -169,6 +244,16 @@ export const TIMELINE: TimelineEvent[] = [
     sourceIds: ['ukla_1840_turnpike', 'vch_staffs_vol8_turnpike'],
   },
   {
+    id: '1841-bucknall-cum-bagnall-censuses',
+    year: '1841–1851',
+    era: 'Victorian',
+    title: '1841 & 1851 Censuses — Parish of Bucknall-cum-Bagnall',
+    detail:
+      'Primary enumerators’ schedules in TNA HO 107/987 (1841 Census covering Bagnall, Bucknall, Eaves, and Ubberley) and TNA HO 107/2004 (1851 Census, Stoke-upon-Trent RD 371, Hanley sub-district) establish the mid-19th-century population and rural-industrial transition across Bucknall and Eaves.',
+    landmarkId: 'eaves-farmhouse-bucknall',
+    sourceIds: ['tna_ho107_987', 'tna_ho107_2004'],
+  },
+  {
     id: '1845-tithe-apportionment-finney',
     year: '1845–1846',
     era: 'Victorian',
@@ -177,6 +262,20 @@ export const TIMELINE: TimelineEvent[] = [
       'Tithe apportionment (29 May 1845) and map (1846) for Bucknall, Bagnall & Eaves (B/A/15/420) and Hanley & Shelton (B/A/15/515). Lists "Sandy Finney" and "Big Finney" (plots 227–251) owned by Richard Mountford Baddeley, with John Leese occupying plots 250–251, and John Timmis occupying 24 plots in Bucknall.',
     landmarkId: 'finney-gardens',
     sourceIds: ['tna_tithe_1845'],
+  },
+  {
+    id: '1845-northwood-peel-district-holy-trinity',
+    year: '1845–1849',
+    era: 'Victorian',
+    title: 'Northwood Peel District Order in Council & Holy Trinity Church',
+    detail:
+      'An Order in Council gazetted on 20 August 1845 (London Gazette Issue 20499, pp. 2536–2537) constituted Northwood Peel District out of Stoke-upon-Trent, followed by the 1848–1849 construction of Holy Trinity Church (VCH Staffs Vol. 8 pp. 154–157; parish records Staffs RO D3690, D6673, D6925).',
+    landmarkId: 'northwood-parish-hall-hanley',
+    sourceIds: [
+      'london_gazette_1845_northwood_20499',
+      'sro_d3690_northwood_holy_trinity',
+      'vch_staffs_vol8_hanley_churches',
+    ],
   },
   {
     id: '1851-ubberley-lilly-dale-colliery-explosions',
@@ -226,6 +325,25 @@ export const TIMELINE: TimelineEvent[] = [
       'london_gazette_1857_hanley_burial_22069',
       'london_gazette_1859_hanley_lga_22225',
       'vch_staffs_vol8_hanley_charter',
+    ],
+  },
+  {
+    id: '1853-milton-chapelry-building-society-schools',
+    year: '1853–1934',
+    era: 'Victorian',
+    title: 'Milton Benefit Building Society, Chapelry & Schools',
+    detail:
+      'Primary civic, ecclesiastical, and educational records chart Milton’s Victorian and interwar growth: Smallthorn, Norton-in-the-Moors and Milton Benefit Building Society (1853–1872, TNA FS 6/198/96STAFF), the 15 September 1865 Order in Council creating the Consolidated Chapelry of St Philip & St James (London Gazette Issue 23014, p. 4463; benefice grants Issues 32965 & 33547), Milton Council School files (TNA ED 21/15898, ED 21/15899, ED 21/39737), and the 1898 OS Boundary Record Map (TNA OS 31/2684).',
+    landmarkId: 'bridge-15-milton-canal-reach',
+    sourceIds: [
+      'tna_fs6_198_96staff',
+      'london_gazette_1865_milton_chapelry_23014',
+      'tna_ed21_15898',
+      'tna_ed21_15899',
+      'tna_ed21_39737',
+      'tna_os31_2684',
+      'london_gazette_1924_milton_benefice_32965',
+      'london_gazette_1929_milton_benefice_33547',
     ],
   },
   {
@@ -400,6 +518,23 @@ export const TIMELINE: TimelineEvent[] = [
     sourceIds: ['tna_bt51_12184'],
   },
   {
+    id: '1893-milton-junction-aluminium-bullers',
+    year: '1893–1951',
+    era: 'Victorian',
+    title: 'Milton Junction Railway, British Aluminium & Bullers Works',
+    detail:
+      'Industrial and railway records anchor Milton’s manufacturing era: Board of Trade NSR file for Milton Junction to Cheddleton Junction (1893, TNA MT 6/629/4), British Aluminium Company Milton wages and purchase books (1897–1913, Stoke City Archives SD 2018) and 1936 LMS vibration measurements (TNA RAIL 792/4), the 7 January 1918 accident register entry for J. Mould at Milton Junction (TNA RAIL 491/1062/1954), and Bullers Ltd NSR siding agreement (1919, TNA RAIL 532/185) and 1951 Hillier Parker works ground plan (Staffs RO 4531/2/1-4).',
+    landmarkId: 'bridge-15-milton-canal-reach',
+    sourceIds: [
+      'tna_mt6_629_4',
+      'sca_sd2018_british_aluminium',
+      'tna_rail491_1062_1954',
+      'tna_rail532_185',
+      'tna_rail792_4',
+      'sro_4531_2_1_4_bullers',
+    ],
+  },
+  {
     id: '1895-wellington-ward-hanley',
     year: '1895',
     era: 'Victorian',
@@ -408,6 +543,22 @@ export const TIMELINE: TimelineEvent[] = [
       'An 1895 Order in Council gazetted in The London Gazette divided Hanley into municipal wards, placing the Abbey Road / Northwood corridor within Wellington Ward.',
     landmarkId: '962-leek-road',
     sourceIds: ['london_gazette_1895_wellington_ward'],
+  },
+  {
+    id: '1895-bucknall-tramway15-parish-orders',
+    year: '1895–1907',
+    era: 'Victorian',
+    title: 'Potteries Tramway No. 15, Northwood Ward & Birches Head Annexation',
+    detail:
+      'Statutory notices document late-Victorian and Edwardian boundary and transport shifts: Potteries Tramway No. 15 along Bucknall-road, Bucknall New-road, and Ivy House-road (29 Nov 1895, London Gazette Issue 26684, p. 6923), Ecclesiastical Commissioners schemes for Bucknall-cum-Bagnall and Caverswall / Ash Hall plot 474 (Issues 26625 & 27504), Northwood ward creation (1895, VCH Vol. 8 pp. 157–173), Birches Head annexation to Hanley (1905), and Northwood Park opening (1907).',
+    landmarkId: 'brookhouse-lane-farmhouse-bucknall',
+    sourceIds: [
+      'london_gazette_1895_tramway_15_bucknall',
+      'london_gazette_1895_bucknall_26625',
+      'london_gazette_1902_bucknall_caverswall_27504',
+      'vch_staffs_vol8_hanley_charter',
+      'vch_staffs_vol8_turnpike',
+    ],
   },
   {
     id: '1900-potteries-tramway-railway-no4',
@@ -491,6 +642,23 @@ export const TIMELINE: TimelineEvent[] = [
     ],
   },
   {
+    id: '1913-birches-head-rc-school-hamilton-deeds',
+    year: '1913–1974',
+    era: 'Edwardian & WWI',
+    title: 'Birches Head RC School & Hamilton Road / Birches Head Lane Deeds',
+    detail:
+      'Primary school and property deeds trace Birches Head’s residential growth: Hamilton Road copyhold land deeds (1820–1906, Staffs RO D4452/1/29/1/1), the 17 October 1910 Norwich Union fire insurance certificate for No. 38 Hamilton Road (D4452/1/29/1/2), Birches Head Roman Catholic School files (1913–1974, TNA ED 21/16123, ED 21/39678, ED 161/13210), and Birches Head Lane deeds including the 1930 Col. Ralph Sneyd conveyance (D4452/4/12/5).',
+    landmarkId: 'birches-head-st-matthew-corridor',
+    sourceIds: [
+      'tna_ed21_16123',
+      'tna_ed21_39678',
+      'tna_ed161_13210',
+      'sro_d4452_1_29_1_1',
+      'sro_d4452_1_29_1_2',
+      'sro_d4452_4_12_5',
+    ],
+  },
+  {
     id: '1917-wwi-gas-cylinder-depot',
     year: '1917–1920',
     era: 'Edwardian & WWI',
@@ -546,7 +714,11 @@ export const TIMELINE: TimelineEvent[] = [
     detail:
       'Bucknall parish was incorporated into the County Borough of Stoke-on-Trent in 1922 (VCH Vol. 8), uniting the administrative governance of both ends of Trent Terrace. Five years later, The London Gazette (1927) records Bucknall blacksmith Thomas Lockett in bankruptcy proceedings, documenting local craft trades along the village corridor.',
     landmarkId: 'st-mary-the-virgin-church-bucknall',
-    sourceIds: ['vch_staffs_vol8_county_borough', 'london_gazette_1927_lockett'],
+    sourceIds: [
+      'vch_staffs_vol8_county_borough',
+      'london_gazette_1927_lockett',
+      'ukla_1921_stoke_extension_act',
+    ],
   },
   {
     id: '1923-george-henry-dutton-81',
@@ -556,7 +728,7 @@ export const TIMELINE: TimelineEvent[] = [
     detail:
       'The London Gazette (10 April 1923, Issue 32813, p. 2696) records a Deed of Assignment dated 30 November 1922 for George Henry Dutton, "Potter’s Manager, formerly carrying on business as a Grocer at 215 Leek Road, Abbey Hulton", residing at 81 Trent Terrace — establishing No. 81 as the highest attested pre-1950s house number on the terrace.',
     landmarkId: '962-leek-road',
-    sourceIds: ['london_gazette_1923_dutton'],
+    sourceIds: ['london_gazette_1923_dutton', 'london_gazette_1925_gould_82_abbey_road'],
   },
   {
     id: '1930-council-repairs-tender',
@@ -569,6 +741,23 @@ export const TIMELINE: TimelineEvent[] = [
     sourceIds: ['ia_builder_1930_trent_terrace', 'ia_builder_1931_trent_terrace'],
   },
   {
+    id: '1930-carmountside-estates-school-crematorium',
+    year: '1930–1951',
+    era: 'Interwar & WWII',
+    title: 'Carmountside Estates, Senior Council School & Crematorium',
+    detail:
+      'Interwar municipal expansion north of Bucknall is recorded in Ministry of Health housing files for Carmountside, Abbey Milton, and Greasley (1930–1931, TNA HLG 49/423), Board of Education files for Carmountside Senior Council School opened 1938 on the abbey site (TNA ED 21/61015, ED 77/190), and Home Office / Ministry of Health files for Carmountside Cemetery consecration and Crematorium (TNA HO 45/21602, HO 45/18583, HLG 45/1283).',
+    landmarkId: 'carmountside-crematorium-cemetery',
+    sourceIds: [
+      'tna_hlg49_423',
+      'tna_ed21_61015',
+      'tna_ed77_190',
+      'tna_ho45_21602',
+      'tna_ho45_18583',
+      'tna_hlg45_1283',
+    ],
+  },
+  {
     id: '1931-aerofilms-aerial-survey',
     year: '1931–1937',
     era: 'Interwar & WWII',
@@ -577,6 +766,27 @@ export const TIMELINE: TimelineEvent[] = [
       'Between 1931 and 1937, Aerofilms captured seven oblique aerial photographs across the Hanley–Bucknall corridor (Britain from Above EPW036108–EPW053358), documenting the Caldon Canal, Hanley Electricity Works, Phoenix Chemical Works, Trent Sanitary Works, and Bucknall New Road during the peak interwar industrial era.',
     landmarkId: 'cauldon-canal',
     sourceIds: ['bfa_epw036110', 'bfa_epw053357', 'vch_staffs_vol8', 'thepotteries_goodwin'],
+  },
+  {
+    id: '1932-birches-head-st-matthew-parish',
+    year: '1932–1968',
+    era: 'Interwar & WWII',
+    title: 'St Matthew, Birches Head Conventional District, Parish & 1959 Church',
+    detail:
+      'London Gazette ecclesiastical orders (Issues 33877, 34448, 35241, 39678, 40176, Supplement 40438) trace St Matthew, Birches Head from Curate in Charge grants (1932–1941) to the 24 October 1952 Order in Council constituting the new parish, corroborated by Lambeth Palace district map (ECE/11/7/88/5) and church architectural plans by Hennings, Homer & Lynch (CC/ARCH/4/20/6, built by Tom Foster & Sons Ltd, completed 1959) and Staffs RO records (D6671, B/C/12/8/5).',
+    landmarkId: 'birches-head-st-matthew-corridor',
+    sourceIds: [
+      'london_gazette_1932_birches_head_33877',
+      'london_gazette_1937_birches_head_34448',
+      'london_gazette_1941_northwood_birches_head_35241',
+      'london_gazette_1952_birches_head_parish_39678',
+      'lpl_ece_11_7_88_5',
+      'london_gazette_1954_bucknall_northwood_40176',
+      'london_gazette_1955_birches_head_40438',
+      'lpl_cc_arch_4_20_6',
+      'sro_d6671_birches_head_st_matthew',
+      'sro_bc12_8_5',
+    ],
   },
   {
     id: '1933-sutton-dwellings-abbey-hulton',
@@ -731,6 +941,21 @@ export const TIMELINE: TimelineEvent[] = [
     ],
   },
   {
+    id: '1953-st-john-abbey-hulton-milton-cpo',
+    year: '1953–1957',
+    era: 'Post-War',
+    title: "St John's Abbey Hulton, Milton CPO, Bucknall Burial Ground & 1501 Leek Road",
+    detail:
+      'Postwar civic and ecclesiastical expansion across Abbey Hulton, Bucknall, and Milton is recorded in the 2 January 1953 Bagnall Road & Heaton Street Milton CPO (TNA HLG 111/1972), Lambeth Palace architectural plans for St John, Abbey Hulton by R. Scrivener & Sons (1953–c.1956, CC/ARCH/4/20/1), the 1956–1957 Bucknall new burial ground file (TNA HLG 45/1595), and the 25 June 1957 probate notice attesting 1501 Leek Road, Carmountside (London Gazette Issue 41110, p. 3845).',
+    landmarkId: 'st-john-church-abbey-hulton',
+    sourceIds: [
+      'lpl_cc_arch_4_20_1',
+      'tna_hlg111_1972',
+      'tna_hlg45_1595',
+      'london_gazette_1957_carmountside_41110',
+    ],
+  },
+  {
     id: '1956-bucknall-park-bentley-survey',
     year: '1956–1964',
     era: 'Post-War',
@@ -746,6 +971,25 @@ export const TIMELINE: TimelineEvent[] = [
     ],
   },
   {
+    id: '1961-caldon-canal-restoration-transport-act',
+    year: '1961–1980',
+    era: 'Post-War',
+    title: 'Caldon Canal Preservation, Transport Act 1968 & 1974 Restoration',
+    detail:
+      'Following Ministry of Transport deliberations on the future of the Caldon Branch (1961–1964, TNA MT 124/646) and Remainder Waterway status under the Transport Act 1968 (1968 c. 73 s. 104 & Sch. 12), Department of the Environment case papers (1971–1977, TNA MT 88/310) and the 1974 British Waterways Board souvenir brochure (TNA ZLIB 3/125) document full restoration. Concurrent parish maps and orders cover Bucknall-cum-Bagnall (London Gazette Issue 43370; Staffs RO B/C/12/13/13 for St Chad, Bagnall; Lambeth Palace ECE/11/7/118/43) and St Philip & St James, Milton (ECE/11/7/102/32).',
+    landmarkId: 'stockton-brook-top-lock-group',
+    sourceIds: [
+      'tna_mt124_646',
+      'ukpga_1968_transport_act_s104',
+      'tna_mt88_310',
+      'tna_zlib3_125',
+      'london_gazette_1964_bucknall_43370',
+      'lpl_ece_11_7_102_32',
+      'sro_bc12_13_13_bagnall_st_chad',
+      'lpl_ece_11_7_118_43',
+    ],
+  },
+  {
     id: '1972-river-trent-realignment-traffic-order',
     year: '1972–1974',
     era: 'Post-War',
@@ -758,6 +1002,7 @@ export const TIMELINE: TimelineEvent[] = [
       'ea_station_4040',
       'ea_flood_alert_033waf309',
       'london_gazette_1974_traffic_order',
+      'london_gazette_1973_traffic_orders_leek_bucknall',
     ],
   },
   {
@@ -769,6 +1014,29 @@ export const TIMELINE: TimelineEvent[] = [
       'The London Gazette (1991) published the statutory public footpath diversion order along the River Trent valley corridor at Bucknall.',
     landmarkId: 'river-trent-northwood-abbey-hulton',
     sourceIds: ['london_gazette_1991_footpath'],
+  },
+  {
+    id: '1993-caldon-canal-conservation-areas',
+    year: '1993–1996',
+    era: 'Modern',
+    title: 'Caldon Canal Conservation Areas & Upper Corridor Statutory Listings',
+    detail:
+      'Statutory conservation area designations protected both the Stoke-on-Trent reach (30 Sep 1993, gazetted 7 Jan 1994, London Gazette Issue 53541 p. 243; Ref 21) and the Staffordshire Moorlands upper reach (22 Jun 1996, gazetted 19 Jul 1996, London Gazette Issue 54471 p. 9789; Ref 469, Entity 44006018), framing Grade II listed structures at Stockton Brook Top Lock (NHLE 1374601, 1188517, 1038128, 1038127), upper canal bridges and milepost (1038091, 1188955, 1188897), and Jack Hayes Farmhouse (1374602).',
+    landmarkId: 'stockton-brook-top-lock-group',
+    sourceIds: [
+      'london_gazette_1994_caldon_ca_53541',
+      'london_gazette_1996_caldon_ca_54471',
+      'planning_caldon_conservation_21',
+      'planning_caldon_conservation_469',
+      'he_listed_1374601',
+      'he_listed_1188517',
+      'he_listed_1038128',
+      'he_listed_1038127',
+      'he_listed_1038091',
+      'he_listed_1188955',
+      'he_listed_1188897',
+      'he_listed_1374602',
+    ],
   },
   {
     id: '1998-land-registry-terrace-activity',

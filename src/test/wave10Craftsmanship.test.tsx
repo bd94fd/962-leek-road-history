@@ -212,7 +212,7 @@ describe('Wave 10 — Workstream 5: CitationList Disclosure, Residents Era Group
   it('caps staffs-ro citations at 3 on ChecklistTab and deduplicates quarantined lead subtitles', () => {
     render(<ChecklistTab />);
 
-    const staffsButton = screen.getByRole('button', { name: /Show all 21 sources/i });
+    const staffsButton = screen.getByRole('button', { name: /Show all 22 sources/i });
     expect(staffsButton).toBeTruthy();
 
     // Verify deriveUnconfirmedLeads produces distinct titles that do not duplicate archiveReference
