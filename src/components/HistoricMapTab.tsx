@@ -2181,7 +2181,7 @@ function HistoricMapTab({
         <div className="flex flex-wrap lg:flex-nowrap items-center justify-between gap-2 lg:gap-3">
           {/* Left: Short Title, Split/Fade Toggle, Inline Opacity Slider or Split Caption */}
           <div className="flex flex-wrap sm:flex-nowrap items-center gap-2 sm:gap-3 min-w-0 flex-1">
-            <h2 className="text-base sm:text-lg font-bold text-[#1E1C1A] leading-tight whitespace-nowrap">
+            <h2 className="text-base sm:text-lg font-semibold text-[#1E1C1A] leading-tight whitespace-nowrap">
               Time Travel Map<span className="sr-only"> — Bucknall &amp; Hanley</span>
             </h2>
 
@@ -3114,7 +3114,7 @@ function HistoricMapTab({
 
           {tourActive && railMode === 'tour' ? (
             /* Docked Guided Era Tour Panel */
-            <div className="flex-1 min-h-0 flex flex-col overflow-hidden">
+            <div className="view-reveal flex-1 min-h-0 flex flex-col overflow-hidden">
               <div className="sr-only" role="status" aria-live="polite">
                 {activeTour.title} — Stop {activeTourStop.stepNumber} of {activeTourStops.length}:{' '}
                 {activeTourStop.era} {activeTourStop.title}. {activeTourStop.layerNote}.
@@ -3170,7 +3170,7 @@ function HistoricMapTab({
                   </button>
                 </div>
 
-                <h3 className="text-base font-bold text-[#1E1C1A] leading-snug">
+                <h3 className="text-base font-medium text-[#1E1C1A] leading-snug">
                   {activeTourStop.title}
                 </h3>
 
@@ -3220,50 +3220,55 @@ function HistoricMapTab({
               </div>
 
               {/* Internally Scrollable Tour Narrative, Plates & Citations */}
-              <div className="flex-1 min-h-0 overflow-y-auto p-4 space-y-4">
-                <p className="text-xs font-mono-ref text-[#57524C] bg-[#F7F4EE] px-2.5 py-1.5 rounded border border-surface-divider">
-                  {activeTourStop.layerNote}
-                </p>
+              <div className="flex-1 min-h-0 overflow-y-auto p-4">
+                <div
+                  key={`${activeTour.id}-${activeTourStop.id}`}
+                  className="view-reveal space-y-4"
+                >
+                  <p className="text-xs font-mono-ref text-[#57524C] bg-[#F7F4EE] px-2.5 py-1.5 rounded border border-surface-divider">
+                    {activeTourStop.layerNote}
+                  </p>
 
-                <p className="text-copy-secondary text-[#1E1C1A]">{activeTourStop.narrative}</p>
+                  <p className="text-copy-secondary text-[#1E1C1A]">{activeTourStop.narrative}</p>
 
-                {/* Linked Archival Photo Thumbnails (Uncropped object-contain) */}
-                {activeTourGalleryItems.length > 0 && (
-                  <div className="space-y-2 pt-2 border-t border-surface-divider">
-                    <span className="block text-[11px] font-mono-ref uppercase tracking-wider text-[#57524C]">
-                      Era Evidence Plates ({activeTourGalleryItems.length})
-                    </span>
-                    <div className="grid grid-cols-2 gap-2.5">
-                      {activeTourGalleryItems.map((item) => (
-                        <PlateTriggerButton
-                          key={item.file}
-                          onClick={() => onSelectImage(item, activeTourGalleryItems)}
-                          srOnlyText={`, ${item.caption}`}
-                          className="group text-left bg-white rounded-lg border border-control-border overflow-hidden hover:border-[#9E3B2E] transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2B3A4A]"
-                        >
-                          <span className="h-36 bg-[#EFEAE0] p-1.5 flex items-center justify-center overflow-hidden">
-                            <ResponsivePicture
-                              file={item.file}
-                              alt=""
-                              variant={item.variant}
-                              mode="thumbnail"
-                              sizes="(min-width: 1024px) 180px, 45vw"
-                              loading="eager"
-                              pictureClassName="flex items-center justify-center w-full h-full"
-                              className="max-w-full max-h-full w-auto h-auto object-contain group-hover:scale-[1.02] transition-transform motion-reduce:transform-none motion-reduce:transition-none"
-                            />
-                          </span>
-                          <span className="block p-2 text-[11px] font-medium text-[#1E1C1A] leading-snug">
-                            {item.archiveRef || item.date}
-                          </span>
-                        </PlateTriggerButton>
-                      ))}
+                  {/* Linked Archival Photo Thumbnails (Uncropped object-contain) */}
+                  {activeTourGalleryItems.length > 0 && (
+                    <div className="space-y-2 pt-2 border-t border-surface-divider">
+                      <span className="block text-[11px] font-mono-ref uppercase tracking-wider text-[#57524C]">
+                        Era Evidence Plates ({activeTourGalleryItems.length})
+                      </span>
+                      <div className="grid grid-cols-2 gap-2.5">
+                        {activeTourGalleryItems.map((item) => (
+                          <PlateTriggerButton
+                            key={item.file}
+                            onClick={() => onSelectImage(item, activeTourGalleryItems)}
+                            srOnlyText={`, ${item.caption}`}
+                            className="group text-left bg-white rounded-lg border border-control-border overflow-hidden hover:border-[#9E3B2E] transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2B3A4A]"
+                          >
+                            <span className="h-36 bg-[#EFEAE0] p-1.5 flex items-center justify-center overflow-hidden">
+                              <ResponsivePicture
+                                file={item.file}
+                                alt=""
+                                variant={item.variant}
+                                mode="thumbnail"
+                                sizes="(min-width: 1024px) 180px, 45vw"
+                                loading="eager"
+                                pictureClassName="flex items-center justify-center w-full h-full"
+                                className="max-w-full max-h-full w-auto h-auto object-contain group-hover:scale-[1.02] transition-transform motion-reduce:transform-none motion-reduce:transition-none"
+                              />
+                            </span>
+                            <span className="block p-2 text-[11px] font-medium text-[#1E1C1A] leading-snug">
+                              {item.archiveRef || item.date}
+                            </span>
+                          </PlateTriggerButton>
+                        ))}
+                      </div>
                     </div>
-                  </div>
-                )}
+                  )}
 
-                <div className="pt-2 border-t border-surface-divider">
-                  <CitationList sourceIds={activeTourStop.sourceIds} sources={SOURCES} compact />
+                  <div className="pt-2 border-t border-surface-divider">
+                    <CitationList sourceIds={activeTourStop.sourceIds} sources={SOURCES} compact />
+                  </div>
                 </div>
               </div>
             </div>
@@ -3305,7 +3310,7 @@ function HistoricMapTab({
                 <div className="space-y-1.5">
                   {activeTrailStopIndex >= 0 && activeAdventure && (
                     <p
-                      className="text-[11px] font-bold uppercase tracking-wider font-mono-ref"
+                      className="text-[11px] font-semibold uppercase tracking-wider font-mono-ref"
                       style={{ color: activeAdventure.accentColor }}
                     >
                       STOP {activeTrailStopIndex + 1} OF {activeTrailStories.length} ·{' '}
@@ -3650,10 +3655,10 @@ function HistoricMapTab({
       <section className="bg-white rounded-xl border border-surface-divider p-5 sm:p-6 space-y-4">
         <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
           <div>
-            <h3 className="text-lg font-bold text-[#1E1C1A]">
+            <h3 className="text-lg font-medium text-[#1E1C1A]">
               Corridor Landmarks &amp; Geo-Tagged Archive Directory ({filteredLandmarks.length})
             </h3>
-            <p className="text-copy-secondary text-[#57524C]">
+            <p className="prose-measure text-copy-secondary text-[#57524C]">
               Select any landmark below to focus the map and inspect its linked historical plates
               with keyboard or screen reader navigation.
             </p>
@@ -3709,7 +3714,9 @@ function HistoricMapTab({
                         />
                         <span>{walk.shortLabel}</span>
                       </span>
-                      <span className="text-[11px] text-[#57524C] font-medium">{landmark.era}</span>
+                      <span className="text-[11px] text-[#57524C] font-medium tabular-nums">
+                        {landmark.era}
+                      </span>
                     </div>
                     <p className="text-copy-value font-semibold text-[#1E1C1A]">
                       {landmark.shortTitle}
@@ -3733,7 +3740,7 @@ function HistoricMapTab({
             BGS Boreholes ({BGS_BOREHOLES.length} within 300 m) &amp; Statutory Heritage (
             {STATUTORY_HERITAGE_RECORDS.length})
           </h3>
-          <p className="text-copy-secondary text-[#57524C]">
+          <p className="prose-measure text-copy-secondary text-[#57524C]">
             Verified official British Geological Survey onshore borehole index entries within 300 m
             of 962 Leek Road (10 open 1971 PDF scan logs + 9 unrecorded-depth GeoRecords entries)
             and statutory heritage designations via planning.data.gov.uk &amp; Historic England.
@@ -3755,7 +3762,7 @@ function HistoricMapTab({
                     className="rounded-lg bg-[#F7F4EE] border border-control-border p-3 space-y-1.5"
                   >
                     <div className="flex flex-wrap items-center justify-between gap-2">
-                      <span className="text-xs font-mono-ref font-bold px-2 py-0.5 rounded bg-[#2B3A4A] text-white">
+                      <span className="text-xs font-mono-ref font-semibold px-2 py-0.5 rounded bg-[#2B3A4A] text-white">
                         {rec.reference}
                       </span>
                       <span className="text-xs text-[#57524C]">{rec.designation}</span>
@@ -3810,7 +3817,7 @@ function HistoricMapTab({
                     className="rounded-lg bg-[#F7F4EE] border border-control-border p-3 space-y-1"
                   >
                     <div className="flex flex-wrap items-center justify-between gap-2">
-                      <span className="text-xs font-mono-ref font-bold text-[#1E1C1A]">
+                      <span className="text-xs font-mono-ref font-semibold text-[#1E1C1A]">
                         {bh.id} · {bh.year}
                       </span>
                       <span

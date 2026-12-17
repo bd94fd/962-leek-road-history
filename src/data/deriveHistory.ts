@@ -156,6 +156,18 @@ function isExcludedHomonymText(text?: string): boolean {
   return Boolean(text && EXCLUDED_HOMONYM_PATTERN.test(text));
 }
 
+function formatFallbackLeadTitle(record: TranscriptionRecord): string {
+  const slug = record.id
+    .replace(/^lead-/, '')
+    .replace(/-/g, ' ')
+    .trim();
+  const formattedSlug = slug
+    ? slug.replace(/\b\w/g, (ch) => ch.toUpperCase())
+    : 'Unconfirmed Archival Lead';
+  const oldNo = record.historicAddress?.pre1950sNumber;
+  return oldNo ? `${oldNo} Trent Terrace — ${formattedSlug}` : formattedSlug;
+}
+
 export function deriveUnconfirmedLeads(
   dataset: ArchivalDataset = ARCHIVAL_DATASET
 ): UnconfirmedLeadItem[] {
@@ -184,7 +196,7 @@ export function deriveUnconfirmedLeads(
         ? oldNo
           ? `${oldNo} Trent Terrace — ${record.resident.name}`
           : record.resident.name
-        : record.archiveReference;
+        : formatFallbackLeadTitle(record);
       const summary =
         record.resident?.biography ??
         record.transcriptionText ??

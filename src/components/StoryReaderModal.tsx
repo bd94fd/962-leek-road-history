@@ -126,6 +126,7 @@ export default function StoryReaderModal({
   const speechSessionRef = useRef(0);
   const speechRateRef = useRef<SpeechRate>(1);
   speechRateRef.current = speechRate;
+  const segmentRefs = useRef<(HTMLElement | null)[]>([]);
 
   const currentIndex = useMemo(
     () => stories.findIndex((entry) => entry.id === story.id),
@@ -340,6 +341,26 @@ export default function StoryReaderModal({
     ? Math.min(100, Math.round(((currentSegmentIndex + 1) / speechSegments.length) * 100))
     : 0;
 
+  // Scroll the active spoken segment into view while respecting prefers-reduced-motion
+  useEffect(() => {
+    if (!isPlaying) return;
+    const activeEl = segmentRefs.current[currentSegmentIndex];
+    if (!activeEl || typeof activeEl.scrollIntoView !== 'function') return;
+    const prefersReducedMotion =
+      typeof window !== 'undefined' &&
+      typeof window.matchMedia === 'function' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    activeEl.scrollIntoView({
+      behavior: prefersReducedMotion ? 'auto' : 'smooth',
+      block: 'nearest',
+    });
+  }, [isPlaying, currentSegmentIndex]);
+
+  const spotItSegmentIndex = story.paragraphs.length + 1;
+  const didYouKnowSegmentIndex = story.paragraphs.length + 2;
+  const isSpotItActive = isPlaying && currentSegmentIndex === spotItSegmentIndex;
+  const isDidYouKnowActive = isPlaying && currentSegmentIndex === didYouKnowSegmentIndex;
+
   return (
     // biome-ignore lint/a11y/useKeyWithClickEvents: native <dialog> handles Escape via onCancel and window keydown; onClick closes on backdrop click
     <dialog
@@ -369,7 +390,7 @@ export default function StoryReaderModal({
                 style={{ backgroundColor: trailAccent }}
                 aria-hidden="true"
               />
-              <p className="text-xs sm:text-sm font-semibold text-[#1F1C18] leading-snug min-w-0">
+              <p className="text-xs sm:text-sm font-semibold text-[#1F1C18] leading-snug min-w-0 tabular-nums">
                 <span className="block sm:inline">
                   Stop {safeIndex + 1} of {stories.length}
                 </span>
@@ -413,10 +434,13 @@ export default function StoryReaderModal({
           </div>
 
           {/* Thin Trail-Coloured Progress Bar */}
-          <div className="h-1 w-full bg-[#E5DEC9]" aria-hidden="true">
+          <div className="h-1 w-full bg-[#E5DEC9] overflow-hidden" aria-hidden="true">
             <div
-              className="h-full transition-[width] duration-300 motion-reduce:transition-none"
-              style={{ width: `${trailProgressPercent}%`, backgroundColor: trailAccent }}
+              className="h-full w-full origin-left transition-transform duration-300 motion-reduce:transition-none"
+              style={{
+                transform: `scaleX(${trailProgressPercent / 100})`,
+                backgroundColor: trailAccent,
+              }}
             />
           </div>
         </header>
@@ -428,7 +452,10 @@ export default function StoryReaderModal({
 
         {/* Scrollable Illustrated Story Body */}
         <div ref={scrollBodyRef} className="flex-1 min-h-0 overflow-y-auto">
-          <div className="px-4 sm:px-8 pt-5 pb-7 space-y-6 max-w-2xl mx-auto">
+          <div
+            key={story.id}
+            className="view-reveal px-4 sm:px-8 pt-5 pb-7 space-y-6 max-w-2xl mx-auto"
+          >
             {/* Refined Arched Archival Photo Hero */}
             {heroGalleryItem &&
               (() => {
@@ -470,7 +497,7 @@ export default function StoryReaderModal({
                           <Footprints className="w-3.5 h-3.5" aria-hidden="true" />
                           <span>{story.walk.shortLabel}</span>
                         </span>
-                        <span className="px-2.5 py-1 rounded-full bg-white/92 text-[#1F1C18] text-xs font-semibold shadow-sm">
+                        <span className="px-2.5 py-1 rounded-full bg-white/92 text-[#1F1C18] text-xs font-semibold tabular-nums shadow-sm">
                           {story.era}
                         </span>
                       </div>
@@ -495,14 +522,14 @@ export default function StoryReaderModal({
               })()}
 
             {/* Story Title & Hook */}
-            <div className="space-y-2.5">
+            <div className="space-y-2.5 pb-4 border-b border-[#E5DEC9]">
               <h2
                 id="story-reader-title"
-                className="text-2xl sm:text-3xl font-bold text-[#1F1C18] leading-tight"
+                className="text-2xl sm:text-3xl font-semibold text-[#1F1C18] leading-tight"
               >
                 {story.title}
               </h2>
-              <p className="text-base sm:text-lg text-[#57524C] leading-relaxed font-medium">
+              <p className="font-serif italic font-normal text-base sm:text-lg text-[#57524C] leading-relaxed">
                 {story.hook}
               </p>
             </div>
@@ -560,8 +587,8 @@ export default function StoryReaderModal({
                       className="col-span-3 row-start-2 sm:col-span-1 sm:col-start-2 h-2 w-full rounded-full bg-[#F8F5EE] border border-control-border overflow-hidden"
                     >
                       <div
-                        className="h-full bg-[#1F5E5B] rounded-full transition-[width] duration-300 motion-reduce:transition-none"
-                        style={{ width: `${readAloudPercent}%` }}
+                        className="h-full w-full origin-left bg-[#1F5E5B] transition-transform duration-300 motion-reduce:transition-none"
+                        style={{ transform: `scaleX(${readAloudPercent / 100})` }}
                       />
                     </div>
                   </div>
@@ -589,24 +616,57 @@ export default function StoryReaderModal({
             </section>
 
             {/* Read-Aloud Story Paragraphs */}
-            <div className="space-y-4 text-[16.5px] sm:text-[17px] leading-[1.72] text-[#2B2723]">
-              {story.paragraphs.map((paragraph) => (
-                <p key={paragraph}>{paragraph}</p>
-              ))}
+            <div className="space-y-3 text-[16.5px] sm:text-[17px] leading-[1.72] text-[#2B2723]">
+              {story.paragraphs.map((paragraph, idx) => {
+                const segIdx = idx + 1;
+                const isActiveSegment = isPlaying && currentSegmentIndex === segIdx;
+                return (
+                  <p
+                    key={paragraph}
+                    ref={(el) => {
+                      segmentRefs.current[segIdx] = el;
+                    }}
+                    data-active-segment={isActiveSegment ? 'true' : undefined}
+                    className={`rounded-r-xl border-l-4 transition-[background-color,border-color] duration-200 ${
+                      isActiveSegment
+                        ? 'border-[#9B3D26] bg-[#F2ECE0]/90 pl-3.5 pr-2 py-1.5 text-[#1F1C18]'
+                        : 'border-transparent pl-0 py-0.5'
+                    }`}
+                  >
+                    {speechAvailable ? (
+                      <button
+                        type="button"
+                        onClick={() => speakFromIndex(segIdx, speechRateRef.current)}
+                        aria-label={`Read aloud from paragraph ${idx + 1}`}
+                        className="block w-full text-left cursor-pointer rounded hover:bg-[#F2ECE0]/50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2B3A4A]"
+                      >
+                        {paragraph}
+                      </button>
+                    ) : (
+                      paragraph
+                    )}
+                  </p>
+                );
+              })}
             </div>
 
             {/* Interactive "Spot It on Your Walk" Ink-Stamp Card (Forest Moss) */}
             <section
+              ref={(el) => {
+                segmentRefs.current[spotItSegmentIndex] = el;
+              }}
+              data-active-segment={isSpotItActive ? 'true' : undefined}
               aria-labelledby="spot-it-heading"
-              className="rounded-2xl bg-[#EEF4F0] border-2 border-[#3E5C45]/55 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center gap-4 shadow-xs"
+              className={`rounded-2xl bg-[#EEF4F0] border-2 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center gap-4 shadow-xs transition-[border-color,box-shadow] duration-200 ${
+                isSpotItActive
+                  ? 'border-[#3E5C45]/55 border-l-4 border-l-[#9B3D26] ring-2 ring-[#9B3D26]/20'
+                  : 'border-[#3E5C45]/55'
+              }`}
             >
               <div className="flex-1 min-w-0 space-y-1.5">
                 <div className="flex items-center gap-2 text-[#3E5C45]">
                   <Compass className="w-4 h-4 shrink-0" aria-hidden="true" />
-                  <h3
-                    id="spot-it-heading"
-                    className="text-sm font-bold uppercase tracking-wide font-sans"
-                  >
+                  <h3 id="spot-it-heading" className="text-micro-label font-sans">
                     What to spot today · Spot it on your walk
                   </h3>
                 </div>
@@ -617,7 +677,7 @@ export default function StoryReaderModal({
                 type="button"
                 aria-pressed={spotted}
                 onClick={() => toggleSpotted(story.id)}
-                className={`shrink-0 self-center sm:self-auto w-24 h-24 rounded-full border-2 flex flex-col items-center justify-center text-center px-2 transition-all cursor-pointer ${
+                className={`shrink-0 self-center sm:self-auto w-24 h-24 rounded-full border-2 flex flex-col items-center justify-center text-center px-2 transition-[background-color,border-color,color,box-shadow] cursor-pointer ${
                   spotted
                     ? 'bg-[#3E5C45] text-white border-[#273E2C] shadow-md stamp-pop'
                     : 'bg-[#F8F5EE] text-[#3E5C45] border-dashed border-[#3E5C45] hover:bg-white'
@@ -640,12 +700,20 @@ export default function StoryReaderModal({
             </section>
 
             {/* Did You Know Callout */}
-            <section className="rounded-2xl bg-[#FDF6E7] border border-[#E7D09D] p-4 sm:p-5 space-y-1.5">
+            <section
+              ref={(el) => {
+                segmentRefs.current[didYouKnowSegmentIndex] = el;
+              }}
+              data-active-segment={isDidYouKnowActive ? 'true' : undefined}
+              className={`rounded-2xl bg-[#FDF6E7] border p-4 sm:p-5 space-y-1.5 transition-[border-color,box-shadow] duration-200 ${
+                isDidYouKnowActive
+                  ? 'border-[#E7D09D] border-l-4 border-l-[#9B3D26] ring-2 ring-[#9B3D26]/20'
+                  : 'border-[#E7D09D]'
+              }`}
+            >
               <div className="flex items-center gap-2 text-[#7A5311]">
                 <Lightbulb className="w-4 h-4 shrink-0" aria-hidden="true" />
-                <h3 className="text-sm font-bold uppercase tracking-wide font-sans">
-                  Did you know?
-                </h3>
+                <h3 className="text-micro-label font-sans">Did you know?</h3>
               </div>
               <p className="text-copy-secondary text-[#3A2B12]">{story.didYouKnow}</p>
             </section>
@@ -653,7 +721,7 @@ export default function StoryReaderModal({
             {/* Extra Archival Photographs Strip */}
             {extraPhotos.length > 0 && (
               <section aria-label="More photos from this story" className="space-y-2.5">
-                <h3 className="text-sm font-bold uppercase tracking-wider text-[#57524C] font-sans">
+                <h3 className="text-micro-label text-[#57524C] font-sans">
                   More photos from this place ({extraPhotos.length})
                 </h3>
                 <div className="flex gap-3 overflow-x-auto no-scrollbar pb-1">
@@ -706,10 +774,13 @@ export default function StoryReaderModal({
             )}
 
             {/* Quiet Collapsible Archive Sources Footer */}
-            <details className="pt-4 border-t border-[#E5DEC9] text-xs">
+            <details className="group pt-4 border-t border-[#E5DEC9] text-xs">
               <summary className="list-none flex items-center justify-between gap-2 text-[#57524C] hover:text-[#1F1C18] font-medium cursor-pointer py-1">
                 <span>Archive sources ({story.sourceIds.length})</span>
-                <ChevronDown className="w-4 h-4 shrink-0" aria-hidden="true" />
+                <ChevronDown
+                  className="w-4 h-4 shrink-0 transition-transform duration-200 group-open:rotate-180 motion-reduce:transition-none"
+                  aria-hidden="true"
+                />
               </summary>
               <div className="pt-2.5">
                 <CitationList sourceIds={story.sourceIds} sources={SOURCES} compact />

@@ -398,7 +398,7 @@ export default function ChecklistTab({
       <section className="bg-white rounded-xl border border-[#DFD8CC] p-6 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h2 className="text-2xl font-bold">Decisive Offline Archive Checklist</h2>
+            <h2 className="text-2xl font-semibold">Decisive Offline Archive Checklist</h2>
             <p className="prose-measure text-[#57524C]">
               Tick off steps as you obtain the 1910 Valuation Survey, 1950s renumbering schedule,
               and £7 HMLR Title Register.
@@ -709,8 +709,13 @@ export default function ChecklistTab({
                       <p className="prose-measure text-[#57524C]">{item.detail}</p>
                     </div>
                   </button>
-                  <div className="px-4 pt-1.5 pb-3 pl-12 flex items-center gap-1.5 flex-wrap">
-                    <CitationList sourceIds={item.sourceIds} sources={SOURCES} compact />
+                  <div className="px-4 pt-1.5 pb-3 pl-12 flex items-center gap-1.5 flex-wrap min-w-0">
+                    <CitationList
+                      sourceIds={item.sourceIds}
+                      sources={SOURCES}
+                      compact
+                      maxVisible={3}
+                    />
                   </div>
                   <div className="px-4 pb-3.5 pl-12 print-hidden">
                     <label
@@ -751,7 +756,7 @@ export default function ChecklistTab({
               <ShieldAlert className="w-3.5 h-3.5" aria-hidden="true" />
               <span>Quarantined Research Queue</span>
             </div>
-            <h2 id="quarantined-leads-heading" className="text-xl font-bold text-[#1E1C1A]">
+            <h2 id="quarantined-leads-heading" className="text-xl font-semibold text-[#1E1C1A]">
               Unverified Leads &amp; Follow-Up Queue
             </h2>
             <p className="prose-measure text-sm text-[#57524C]">
@@ -880,18 +885,26 @@ export default function ChecklistTab({
                       Status: {lead.transcriptionStatus}
                     </span>
                   </div>
-                  <h3 className="text-base font-bold text-[#1E1C1A]">{lead.title}</h3>
-                  <p className="text-copy-meta font-mono-ref text-[#7A5714]">
-                    {lead.archiveReference}
-                  </p>
+                  <h3 className="text-base font-medium text-[#1E1C1A]">{lead.title}</h3>
+                  {lead.archiveReference.trim().toLowerCase() !==
+                    lead.title.trim().toLowerCase() && (
+                    <p className="text-copy-meta font-mono-ref text-[#7A5714]">
+                      {lead.archiveReference}
+                    </p>
+                  )}
                   <p className="prose-measure text-sm text-[#57524C]">{lead.summary}</p>
                   {lead.notes && (
                     <p className="text-xs text-[#57524C] bg-[#F7F4EE] border border-[#DFD8CC] rounded-lg px-3 py-2">
                       <strong className="text-[#1E1C1A]">Verification gate:</strong> {lead.notes}
                     </p>
                   )}
-                  <div className="pt-1 flex items-center gap-1.5 flex-wrap">
-                    <CitationList sourceIds={lead.sourceIds} sources={SOURCES} compact />
+                  <div className="pt-1 flex items-center gap-1.5 flex-wrap min-w-0">
+                    <CitationList
+                      sourceIds={lead.sourceIds}
+                      sources={SOURCES}
+                      compact
+                      maxVisible={3}
+                    />
                   </div>
                 </article>
               );
@@ -920,13 +933,18 @@ export default function ChecklistTab({
                       {task.relatedOldNo ? ` · ${task.relatedOldNo} Trent Terrace` : ''}
                     </span>
                   </div>
-                  <h3 className="text-base font-bold text-[#1E1C1A]">{task.subject}</h3>
+                  <h3 className="text-base font-medium text-[#1E1C1A]">{task.subject}</h3>
                   <p className="text-copy-meta font-mono-ref text-[#7A5714]">
                     {task.archiveReference}
                   </p>
                   <p className="prose-measure text-sm text-[#57524C]">{task.notes}</p>
-                  <div className="pt-1 flex items-center gap-1.5 flex-wrap">
-                    <CitationList sourceIds={task.sourceIds} sources={SOURCES} compact />
+                  <div className="pt-1 flex items-center gap-1.5 flex-wrap min-w-0">
+                    <CitationList
+                      sourceIds={task.sourceIds}
+                      sources={SOURCES}
+                      compact
+                      maxVisible={3}
+                    />
                   </div>
                 </article>
               );

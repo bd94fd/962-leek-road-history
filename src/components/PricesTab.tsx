@@ -328,7 +328,7 @@ export default function PricesTab({
   return (
     <div className="space-y-6">
       <section className="bg-white rounded-xl border border-[#DFD8CC] p-6">
-        <h2 className="text-2xl font-bold mb-1">962 Leek Road — Complete 4-Sale Record</h2>
+        <h2 className="text-2xl font-semibold mb-1">962 Leek Road — Complete 4-Sale Record</h2>
         <p className="prose-measure text-[#57524C] mb-2">
           HM Land Registry Price Paid Data (1995–2026). All four transactions are Freehold.
         </p>
@@ -345,7 +345,7 @@ export default function PricesTab({
                 className="p-4 rounded-lg bg-[#F7F4EE] border border-[#DFD8CC] space-y-1.5"
               >
                 <div className="font-mono-ref text-xs text-[#57524C] tabular-nums">{s.date}</div>
-                <div className="font-mono-ref text-2xl font-bold text-[#9E3B2E] tabular-nums">
+                <div className="font-mono-ref text-2xl font-semibold text-[#9E3B2E] tabular-nums">
                   {s.price}
                 </div>
                 <div className="text-copy-secondary text-[#57524C]">{s.note}</div>
@@ -365,7 +365,7 @@ export default function PricesTab({
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2">
             <TrendingUp className="w-5 h-5 text-[#9E3B2E]" aria-hidden="true" />
-            <h2 className="text-xl font-bold">ST1 6AT Sold-Price Trend (1995–2026)</h2>
+            <h2 className="text-xl font-semibold">ST1 6AT Sold-Price Trend (1995–2026)</h2>
           </div>
           <div className="flex flex-wrap items-center gap-3 text-xs font-mono-ref text-[#57524C]">
             <span className="inline-flex items-center gap-1.5">
@@ -676,7 +676,7 @@ export default function PricesTab({
       >
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
-            <h2 className="text-xl font-bold mb-1">
+            <h2 className="text-xl font-semibold mb-1">
               Full Terrace Sold-Price Benchmark (ST1 6AT, 115 Sales)
             </h2>
             <p className="prose-measure text-[#57524C]">
@@ -712,7 +712,7 @@ export default function PricesTab({
             <CitationList sourceIds={[SHARED_HMLR_SOURCE_ID]} sources={SOURCES} compact />
           </div>
           <div className="mt-3 rounded-lg bg-[#F7F4EE] border border-[#DFD8CC] px-3.5 py-2.5 text-copy-secondary text-[#57524C] space-y-1.5">
-            <p>
+            <p className="prose-measure">
               <strong>EPC-only terrace houses (zero HMLR sales):</strong>{' '}
               {TERRACE_EPC_ONLY.map((entry, idx) => (
                 <span key={entry.houseNo}>
@@ -722,7 +722,7 @@ export default function PricesTab({
                     <button
                       type="button"
                       onClick={() => handleInspectHouse(entry.houseNo)}
-                      className="font-mono-ref font-bold text-[#2B3A4A] underline decoration-dotted hover:text-[#9E3B2E] cursor-pointer"
+                      className="font-mono-ref font-semibold text-[#2B3A4A] underline decoration-dotted hover:text-[#9E3B2E] cursor-pointer"
                     >
                       {entry.houseNo}
                     </button>

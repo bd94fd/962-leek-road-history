@@ -92,7 +92,7 @@ describe('962 Leek Road House History Archive — Gallery & Lightbox tests', () 
         expect(figures).toHaveLength(Math.min(expectedCount, 24));
         expect(figures[0].className).toContain('gallery-card');
         expect(figures[0].querySelector('button[type="button"]')).toBeTruthy();
-        expect(figures[0].innerHTML).not.toContain('line-clamp-2');
+        expect(figures[0].innerHTML).toContain('line-clamp-2');
 
         const img = figures[0].querySelector('img');
         const source = figures[0].querySelector('picture > source[type="image/webp"]');

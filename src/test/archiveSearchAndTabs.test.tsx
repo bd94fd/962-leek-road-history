@@ -318,7 +318,7 @@ describe('962 Leek Road House History Archive — Archive search & tab workflow 
     expect(screen.getAllByText('Official').length).toBeGreaterThan(0);
     expect(screen.getAllByText('Secondary').length).toBeGreaterThan(0);
 
-    // All 20 VIDEOS cards render their attributed MACE (Primary) or YouTube (Secondary) citation chips
+    // All 20 VIDEOS cards share one deduplicated portal footer listing MACE (Primary) and YouTube (Secondary)
     const filmsHeading = screen.getByRole('heading', { level: 2, name: 'Archival & Local Films' });
     const filmsSection = must(filmsHeading.closest('section'), 'filmsSection');
     const filmItems = within(filmsSection).getAllByRole('listitem');
@@ -329,16 +329,17 @@ describe('962 Leek Road House History Archive — Archive search & tab workflow 
     const youtubeCitations = within(filmsSection).getAllByRole('link', {
       name: /YouTube Archival & Local Walkthrough Footage/i,
     });
-    expect(maceCitations).toHaveLength(5);
-    expect(youtubeCitations).toHaveLength(15);
+    expect(maceCitations).toHaveLength(1);
+    expect(youtubeCitations).toHaveLength(1);
 
-    // No citation chip relies on hover-only title attribute for accessNote
+    // No citation chip relies on hover-only title attribute for accessNote (title holds full source label for truncated chips)
     const checklistTab = screen.getByRole('tab', { name: 'Checklist' });
     await user.click(checklistTab);
     const rg14Links = await screen.findAllByRole('link', {
       name: /1911 Census of England & Wales \(RG 14/i,
     });
-    expect(rg14Links[0].getAttribute('title')).toBeNull();
+    expect(rg14Links[0].getAttribute('title')).toMatch(/1911 Census of England & Wales/i);
+    expect(rg14Links[0].getAttribute('title')).not.toMatch(/awaiting/i);
 
     // Keyboard toggle (Enter / Escape) reveals and hides tna_1911_census_rg14 accessNote inline
     const rg14Toggles = screen.getAllByRole('button', {

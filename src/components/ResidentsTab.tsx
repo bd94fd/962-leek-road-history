@@ -165,7 +165,7 @@ export default function ResidentsTab({
     <section className="space-y-4">
       <div className="bg-white rounded-xl border border-[#DFD8CC] p-6 space-y-4">
         <div>
-          <h2 className="text-2xl font-bold mb-1">
+          <h2 className="text-2xl font-semibold mb-1">
             Verified Trent Terrace &amp; Leek Road Residents
           </h2>
           <p className="prose-measure text-[#57524C]">
@@ -268,56 +268,110 @@ export default function ResidentsTab({
           variant="card"
         />
       ) : (
-        <div ref={listRef} className="grid grid-cols-1 md:grid-cols-2 gap-4 items-start">
-          {filteredResidents.map((item) => {
-            const isPre = item.kind === 'pre-1950s';
-            const evidenceFiles = isPre ? (RESIDENT_EVIDENCE[item.data.oldNo] ?? []) : [];
-            const isFocused = focusedItemId === item.recordId;
-            return (
-              <article
-                key={item.recordId}
-                data-record-id={item.recordId}
-                tabIndex={-1}
-                className={`scroll-target-record rounded-xl border p-5 space-y-2.5 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2B3A4A] ${
-                  isFocused
-                    ? 'bg-[#9E3B2E]/10 border-[#9E3B2E] ring-2 ring-[#9E3B2E]'
-                    : 'bg-white border-[#DFD8CC]'
-                }`}
-              >
-                <div className="flex items-center justify-between gap-2 flex-wrap">
-                  <span
-                    className={`font-mono-ref text-xs font-bold px-2.5 py-1 rounded text-white ${
-                      isPre ? 'bg-[#2B3A4A]' : 'bg-[#1F4E5F]'
-                    }`}
-                  >
-                    {item.badge}
-                  </span>
-                  {item.data.highlight && (
-                    <span className="text-xs font-semibold px-2.5 py-1 rounded bg-[#B08434]/15 text-[#755318]">
-                      {item.data.highlight}
+        <div ref={listRef} className="space-y-6">
+          {(() => {
+            const renderResidentCard = (item: DisplayResident) => {
+              const isPre = item.kind === 'pre-1950s';
+              const evidenceFiles = isPre ? (RESIDENT_EVIDENCE[item.data.oldNo] ?? []) : [];
+              const isFocused = focusedItemId === item.recordId;
+              return (
+                <article
+                  key={item.recordId}
+                  data-record-id={item.recordId}
+                  tabIndex={-1}
+                  className={`scroll-target-record rounded-xl border p-5 space-y-2.5 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2B3A4A] ${
+                    isFocused
+                      ? 'bg-[#9E3B2E]/10 border-[#9E3B2E] ring-2 ring-[#9E3B2E]'
+                      : 'bg-white border-[#DFD8CC]'
+                  }`}
+                >
+                  <div className="flex items-center justify-between gap-2 flex-wrap">
+                    <span
+                      className={`font-mono-ref text-xs font-semibold px-2.5 py-1 rounded text-white ${
+                        isPre ? 'bg-[#2B3A4A]' : 'bg-[#1F4E5F]'
+                      }`}
+                    >
+                      {item.badge}
                     </span>
-                  )}
-                </div>
-                <h3 className="text-lg font-bold">{item.data.name}</h3>
-                <p className="text-copy-meta font-medium text-[#9E3B2E]">
-                  {item.data.dates} · {item.data.tradeOrRole}
-                </p>
-                <p className="prose-measure text-[#57524C]">{item.data.biography}</p>
-                <div className="pt-2 border-t border-[#DFD8CC] space-y-1.5">
-                  <div className="flex items-center gap-1.5 flex-wrap">
-                    <span className="text-xs font-mono-ref text-[#57524C]">Sources:</span>
-                    <CitationList sourceIds={item.data.sourceIds} sources={SOURCES} compact />
+                    {item.data.highlight && (
+                      <span className="text-xs font-semibold px-2.5 py-1 rounded bg-[#B08434]/15 text-[#755318]">
+                        {item.data.highlight}
+                      </span>
+                    )}
                   </div>
-                  {evidenceFiles.length > 0 && (
-                    <EvidencePills
-                      items={resolveEvidenceItems(evidenceFiles)}
-                      onSelectImage={onSelectImage}
-                    />
-                  )}
+                  <h3 className="text-lg font-medium">{item.data.name}</h3>
+                  <p className="text-copy-meta font-medium text-[#9E3B2E]">
+                    {item.data.dates} · {item.data.tradeOrRole}
+                  </p>
+                  <p className="prose-measure text-[#57524C]">{item.data.biography}</p>
+                  <div className="pt-2 border-t border-[#DFD8CC] space-y-1.5 min-w-0">
+                    <div className="flex items-start gap-1.5 flex-wrap min-w-0">
+                      <span className="text-xs font-mono-ref text-[#57524C] pt-1">Sources:</span>
+                      <CitationList
+                        sourceIds={item.data.sourceIds}
+                        sources={SOURCES}
+                        compact
+                        maxVisible={3}
+                      />
+                    </div>
+                    {evidenceFiles.length > 0 && (
+                      <EvidencePills
+                        items={resolveEvidenceItems(evidenceFiles)}
+                        onSelectImage={onSelectImage}
+                      />
+                    )}
+                  </div>
+                </article>
+              );
+            };
+
+            if (eraFilter !== 'all') {
+              return (
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4 items-start">
+                  {filteredResidents.map(renderResidentCard)}
                 </div>
-              </article>
+              );
+            }
+
+            const preResidents = filteredResidents.filter((item) => item.kind === 'pre-1950s');
+            const postResidents = filteredResidents.filter((item) => item.kind === 'post-1950s');
+
+            return (
+              <>
+                {preResidents.length > 0 && (
+                  <div className="space-y-3">
+                    <div className="flex items-baseline justify-between gap-2 pb-1.5 border-b border-[#DFD8CC]">
+                      <h3 className="text-lg font-medium text-[#1E1C1A]">
+                        Pre-1950s Trent Terrace
+                      </h3>
+                      <span className="text-xs font-mono-ref tabular-nums text-[#57524C]">
+                        {preResidents.length}{' '}
+                        {preResidents.length === 1 ? 'household' : 'households'}
+                      </span>
+                    </div>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4 items-start">
+                      {preResidents.map(renderResidentCard)}
+                    </div>
+                  </div>
+                )}
+
+                {postResidents.length > 0 && (
+                  <div className="space-y-3">
+                    <div className="flex items-baseline justify-between gap-2 pb-1.5 border-b border-[#DFD8CC]">
+                      <h3 className="text-lg font-medium text-[#1E1C1A]">Post-1950s Leek Road</h3>
+                      <span className="text-xs font-mono-ref tabular-nums text-[#57524C]">
+                        {postResidents.length}{' '}
+                        {postResidents.length === 1 ? 'household' : 'households'}
+                      </span>
+                    </div>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4 items-start">
+                      {postResidents.map(renderResidentCard)}
+                    </div>
+                  </div>
+                )}
+              </>
             );
-          })}
+          })()}
         </div>
       )}
     </section>

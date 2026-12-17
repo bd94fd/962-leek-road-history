@@ -277,7 +277,7 @@ export default function ExploreTab({
               </span>
             </div>
 
-            <h2 className="text-3xl sm:text-4xl lg:text-[2.75rem] font-bold text-white leading-[1.12] tracking-tight">
+            <h2 className="text-3xl sm:text-4xl lg:text-[2.75rem] font-semibold text-white leading-[1.12] tracking-tight">
               Walks Through Time in Bucknall &amp; Hanley
             </h2>
 
@@ -361,12 +361,10 @@ export default function ExploreTab({
             </div>
 
             <div className="min-w-0 space-y-1">
-              <p className="text-[11px] font-semibold uppercase tracking-wider text-[#9B3D26]">
-                Explorer Passport
-              </p>
+              <span className="block text-micro-label text-[#9B3D26]">Explorer Passport</span>
               <h2
                 id="family-stamp-book-heading"
-                className="text-xl sm:text-2xl font-bold text-[#1F1C18] leading-tight"
+                className="text-xl sm:text-2xl font-semibold text-[#1F1C18] leading-tight"
               >
                 Family Walk Stamp Book
               </h2>
@@ -393,7 +391,7 @@ export default function ExploreTab({
                       )
                     }
                     aria-label={`${trail.title} badge: ${trail.spotted} of ${trail.total} spotted${trail.completed ? ' (completed)' : ''}`}
-                    className={`w-12 h-12 rounded-full flex flex-col items-center justify-center border-2 transition-all cursor-pointer shadow-inner ${
+                    className={`w-12 h-12 rounded-full flex flex-col items-center justify-center border-2 transition-[background-color,border-color,color,box-shadow] cursor-pointer shadow-inner ${
                       trail.completed
                         ? 'text-white border-white/60 shadow-sm stamp-pop'
                         : 'bg-[#F8F5EE] text-[#57524C] border-dashed border-control-border hover:border-[#57524C]'
@@ -461,12 +459,10 @@ export default function ExploreTab({
       <section aria-labelledby="walking-adventures-heading" className="space-y-3.5">
         <div className="flex items-end justify-between gap-3">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-wider text-[#9B3D26]">
-              Choose a heritage trail
-            </p>
+            <span className="block text-micro-label text-[#9B3D26]">Choose a heritage trail</span>
             <h2
               id="walking-adventures-heading"
-              className="text-2xl sm:text-[1.7rem] font-bold text-[#1F1C18] leading-tight"
+              className="text-2xl sm:text-[1.7rem] font-semibold text-[#1F1C18] leading-tight"
             >
               Walking Adventures
             </h2>
@@ -493,7 +489,7 @@ export default function ExploreTab({
             return (
               <article
                 key={adventure.id}
-                className={`snap-start shrink-0 w-[84vw] max-w-[320px] md:w-auto md:max-w-none rounded-2xl overflow-hidden bg-[#F2ECE0] border transition-all flex flex-col ${
+                className={`snap-start shrink-0 w-[84vw] max-w-[320px] md:w-auto md:max-w-none rounded-2xl overflow-hidden bg-[#F2ECE0] border transition-[border-color,box-shadow] flex flex-col ${
                   active
                     ? 'shadow-md ring-2 ring-offset-2 ring-offset-[#F7F4EE]'
                     : 'border-[#DDD3C2] shadow-xs hover:shadow-md'
@@ -562,7 +558,7 @@ export default function ExploreTab({
                         )}
                       </span>
                     </div>
-                    <h3 className="text-lg font-bold text-white leading-snug">
+                    <h3 className="text-lg font-medium text-white leading-snug">
                       <button
                         type="button"
                         aria-pressed={active}
@@ -706,7 +702,7 @@ export default function ExploreTab({
                 <article
                   key={story.id}
                   data-lead-story={isLeadCard ? 'true' : undefined}
-                  className={`relative bg-white rounded-2xl border border-[#E6DFD3] overflow-hidden shadow-xs hover:shadow-md hover:border-[#C8BEB0] transition-all flex flex-col group has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-[#2B3A4A] ${
+                  className={`relative bg-white rounded-2xl border border-[#E6DFD3] overflow-hidden shadow-xs hover:shadow-md hover:border-[#C8BEB0] transition-[border-color,box-shadow] flex flex-col group has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-[#2B3A4A] ${
                     isLeadCard ? 'sm:col-span-2 lg:col-span-3 lg:flex-row' : ''
                   }`}
                 >
@@ -752,7 +748,7 @@ export default function ExploreTab({
                             aria-hidden="true"
                             className="absolute inset-x-0 bottom-0 h-20 bg-linear-to-t from-black/70 to-transparent"
                           />
-                          <span className="absolute top-3 left-3 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-black/70 text-white text-[11px] font-semibold backdrop-blur-xs border border-white/15">
+                          <span className="absolute top-3 left-3 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-black/70 text-white text-[11px] font-semibold tabular-nums backdrop-blur-xs border border-white/15">
                             <Images className="w-3 h-3 text-[#F4D39E]" aria-hidden="true" />
                             <span>{story.plateCount} plates</span>
                           </span>
@@ -761,11 +757,11 @@ export default function ExploreTab({
                               <span>Spotted ✓</span>
                             </span>
                           )}
-                          <span className="absolute bottom-3 left-3 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-black/70 text-white text-xs font-semibold backdrop-blur-xs">
+                          <span className="absolute bottom-3 left-3 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-black/70 text-white text-xs font-semibold tabular-nums backdrop-blur-xs">
                             <Footprints className="w-3.5 h-3.5 text-[#F4D39E]" aria-hidden="true" />
                             <span>{story.walk.shortLabel}</span>
                           </span>
-                          <span className="absolute bottom-3 right-3 px-2.5 py-1 rounded-full bg-white/90 text-[#1F1C18] text-[11px] font-semibold">
+                          <span className="absolute bottom-3 right-3 px-2.5 py-1 rounded-full bg-white/90 text-[#1F1C18] text-[11px] font-semibold tabular-nums">
                             {story.era}
                           </span>
                         </div>
@@ -866,7 +862,7 @@ export default function ExploreTab({
                   />
                   <span className="sr-only"> (opens in new tab)</span>
                 </a>
-                <p className="text-xs font-medium text-[#9B3D26]">{video.channel}</p>
+                <p className="text-copy-secondary font-medium text-[#9B3D26]">{video.channel}</p>
                 <p className="text-copy-secondary text-[#57524C]">{video.description}</p>
               </div>
             </li>

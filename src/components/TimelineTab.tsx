@@ -219,7 +219,7 @@ export default function TimelineTab({
   return (
     <section className="bg-white rounded-xl border border-[#DFD8CC] p-6 space-y-5">
       <div>
-        <h2 className="text-2xl font-bold mb-1">Chronological History: 1066–2026</h2>
+        <h2 className="text-2xl font-semibold mb-1">Chronological History: 1066–2026</h2>
         <p className="prose-measure text-[#57524C]">
           From Domesday Book Bucknall and Hulton Abbey coal pits through Victorian Finney Gardens,
           WWI, the 1942 air raid, Alderman Timmis’s 1946 O.B.E., and the early-1950s renumbering.
@@ -409,10 +409,10 @@ export default function TimelineTab({
 
                     <div className="min-w-0 flex-1 space-y-2">
                       <div className="flex flex-wrap items-center gap-1.5">
-                        <span className="text-xs font-bold px-2.5 py-0.5 rounded-full bg-[#1E1C1A] text-white">
+                        <span className="text-xs font-bold tabular-nums px-2.5 py-0.5 rounded-full bg-[#1E1C1A] text-white">
                           {ev.year}
                         </span>
-                        <span className="text-xs font-medium px-2.5 py-0.5 rounded-full bg-[#EFEAE0] text-[#57524C]">
+                        <span className="text-xs font-medium tabular-nums px-2.5 py-0.5 rounded-full bg-[#EFEAE0] text-[#57524C]">
                           {ev.era}
                         </span>
                         {walk && (
@@ -426,7 +426,7 @@ export default function TimelineTab({
                         )}
                       </div>
 
-                      <h3 className="text-lg sm:text-xl font-bold text-[#1E1C1A] leading-snug">
+                      <h3 className="text-lg sm:text-xl font-medium text-[#1E1C1A] leading-snug">
                         {ev.title}
                       </h3>
                       <p className="prose-measure text-[#47423C]">{ev.detail}</p>
@@ -470,11 +470,14 @@ export default function TimelineTab({
 
                       <details
                         open={isPrinting || undefined}
-                        className="pt-2 border-t border-[#E5DEC9]/80 text-xs"
+                        className="group pt-2 border-t border-[#E5DEC9]/80 text-xs"
                       >
                         <summary className="list-none inline-flex items-center gap-1.5 min-h-[24px] text-[#57524C] hover:text-[#1E1C1A] font-medium cursor-pointer py-0.5">
                           <span>Sources ({ev.sourceIds.length})</span>
-                          <ChevronDown className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                          <ChevronDown
+                            className="w-3.5 h-3.5 shrink-0 transition-transform duration-200 group-open:rotate-180 motion-reduce:transition-none"
+                            aria-hidden="true"
+                          />
                         </summary>
                         <div className="pt-2">
                           <CitationList sourceIds={ev.sourceIds} sources={SOURCES} compact />
@@ -498,7 +501,7 @@ export default function TimelineTab({
                   <Layers className="w-3.5 h-3.5" aria-hidden="true" />
                   <span>Era Spatial Context · {spatialLayer.era}</span>
                 </span>
-                <h3 className="text-base font-bold text-[#1E1C1A] leading-snug mt-0.5">
+                <h3 className="text-base font-medium text-[#1E1C1A] leading-snug mt-0.5">
                   {spatialLayer.heading}
                 </h3>
               </div>
@@ -633,7 +636,7 @@ export default function TimelineTab({
                                   aria-hidden="true"
                                   data-testid="timeline-mobile-pin-badge"
                                   style={{ left: `${pin.xPercent}%`, top: `${pin.yPercent}%` }}
-                                  className={`lg:hidden pointer-events-none absolute -translate-x-1/2 -translate-y-1/2 w-5 h-5 rounded-full border-2 border-white shadow flex items-center justify-center text-[10px] font-mono-ref font-bold leading-none ${
+                                  className={`lg:hidden pointer-events-none absolute -translate-x-1/2 -translate-y-1/2 w-5 h-5 rounded-full border-2 border-white shadow flex items-center justify-center text-[10px] font-mono-ref font-semibold leading-none ${
                                     isActivePin
                                       ? 'bg-[#9E3B2E] text-white scale-110'
                                       : 'bg-[#1F4E5F] text-white'
@@ -682,7 +685,7 @@ export default function TimelineTab({
                               >
                                 <span
                                   aria-hidden="true"
-                                  className={`inline-flex items-center justify-center w-4 h-4 rounded-full text-[10px] font-mono-ref font-bold ${
+                                  className={`inline-flex items-center justify-center w-4 h-4 rounded-full text-[10px] font-mono-ref font-semibold ${
                                     isActivePin
                                       ? 'bg-white text-[#9E3B2E]'
                                       : 'bg-[#1F4E5F] text-white'

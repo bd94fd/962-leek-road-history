@@ -545,7 +545,7 @@ export default function ImageComparisonViewer({
       <div className="bg-white rounded-2xl border border-[#E6DFD3] px-3 sm:px-3.5 py-2.5 space-y-2">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="hidden sm:flex flex-wrap items-baseline gap-x-2 gap-y-0.5 min-w-0">
-            <h3 className="text-base sm:text-lg font-bold text-[#1E1C1A]">
+            <h3 className="text-base sm:text-lg font-medium text-[#1E1C1A]">
               Then &amp; Now Location Comparisons{' '}
               <span className="text-xs font-mono-ref font-semibold text-[#6F685F] whitespace-nowrap tabular-nums">
                 ({activeIndex + 1} of {totalPairs})
@@ -1250,7 +1250,7 @@ export default function ImageComparisonViewer({
         {isPrinting && beforeItem && afterItem && (
           <div className="hidden print:grid grid-cols-2 gap-4">
             <div className="border border-[#DFD8CC] p-2">
-              <p className="text-xs font-mono-ref font-bold mb-1">Then: {beforeDisplayLabel}</p>
+              <p className="text-xs font-mono-ref font-semibold mb-1">Then: {beforeDisplayLabel}</p>
               <ResponsivePicture
                 file={beforeItem.file}
                 alt={beforeItem.alt}
@@ -1262,7 +1262,7 @@ export default function ImageComparisonViewer({
               <p className="text-xs mt-1">{beforeItem.caption}</p>
             </div>
             <div className="border border-[#DFD8CC] p-2">
-              <p className="text-xs font-mono-ref font-bold mb-1">Now: {afterDisplayLabel}</p>
+              <p className="text-xs font-mono-ref font-semibold mb-1">Now: {afterDisplayLabel}</p>
               <ResponsivePicture
                 file={afterItem.file}
                 alt={afterItem.alt}
