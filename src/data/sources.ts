@@ -1484,11 +1484,14 @@ export const SOURCES = {
   hansard_1881_lilly_dale: {
     id: 'hansard_1881_lilly_dale',
     label:
-      'House of Commons Hansard (13 May 1881 — Lilly Dale Colliery Explosion, Bucknall, 7 Killed)',
+      'House of Commons Hansard (13 May 1881, vol. 261, cols. 404–405 — Coal Mines Regulation Act: Lilly Dale Colliery)',
     repository: 'UK Parliament Hansard',
     sourceTier: 'primary',
-    archiveRef: 'HC Deb 13 May 1881 (db94ca3f-338e-45b8-96a0-38025a3c42c3)',
-    url: 'https://hansard.parliament.uk/commons/1881-05-13/debates/db94ca3f-338e-45b8-96a0-38025a3c42c3',
+    archiveRef:
+      'HC Deb 13 May 1881, vol. 261, cols. 404–405 (db94ca3f-338e-45b8-96a0-38025a3c42c3)',
+    url: 'https://api.parliament.uk/historic-hansard/commons/1881/may/13/coal-mines-regulation-act-lilly-dale',
+    accessNote:
+      'Verified primary parliamentary exchange (HC Deb 13 May 1881, vol. 261, cols. 404–405) reporting the interim figure of at least 7 killed, noting Lilly Dale worked without a certificated manager (permitted because ~12 men were normally employed) and that the owner had been fined £30 for negligence. Hansard does not name Enoch Perrins; owner attribution is sourced to DMM/NMRS and the 1884 C.4430 return.',
   },
   sca_sd4842_35_1: {
     id: 'sca_sd4842_35_1',
@@ -6295,13 +6298,13 @@ export const SOURCES = {
   dmm_1883_lillydale_u44602: {
     id: 'dmm_1883_lillydale_u44602',
     label:
-      'Durham Mining Museum — W. Moore (Aged 15), Lillydale Colliery Fatal Accident (31 December 1883, C.4078 p. 34)',
+      'Durham Mining Museum — W. Moore / "Moor" (Aged 15), Lillydale Colliery Fatal Accident (31 December 1883, C.4078 p. 34)',
     repository: 'Durham Mining Museum',
     sourceTier: 'secondary',
     archiveRef: 'DMM u44602 / Mines Inspector Report C.4078 p. 34, Accident No. 34',
     url: 'https://www.dmm.org.uk/indivdu4/u44602.htm',
     accessNote:
-      'Indexes the second fatal accident at Lillydale Colliery on 31 December 1883 (W. Moore, aged 15, fell off cage into sump; C.4078 p. 34, Accident No. 34).',
+      'Indexes the second fatal accident at Lillydale Colliery on 31 December 1883 (W. Moore, aged 15, fell off cage into sump; C.4078 p. 34, Accident No. 34). Surname is also spelled "Moor" in North Staffs casualty lists; original C.4078 p. 34 Acc. 34 remains uninspected and legacy DMM reference D/DMA 265 vs Durham RO D/DMA 21/1/12 remains unreconciled.',
   },
   mines_inspector_1881_c3241: {
     id: 'mines_inspector_1881_c3241',
@@ -6316,12 +6319,23 @@ export const SOURCES = {
   mines_inspector_1883_c4078: {
     id: 'mines_inspector_1883_c4078',
     label:
-      'HM Inspectors of Mines Report for 1883 (C.4078, p. 34, Accident No. 34) — W. Moore, Lillydale Colliery',
+      'HM Inspectors of Mines Report for 1883 (C.4078, p. 34, Accident No. 34) — W. Moore / "Moor", Lillydale Colliery',
     repository: 'HMSO / Durham Record Office',
     sourceTier: 'official',
-    archiveRef: 'C.4078 p. 34, Accident No. 34 (Durham RO D/DMA 21/1/12)',
+    archiveRef: 'C.4078 p. 34, Accident No. 34 (Durham RO D/DMA 21/1/12; legacy DMM ref D/DMA 265)',
     accessNote:
-      'Official Mines Inspector annual report for 1883; archival copy held at Durham Record Office (D/DMA 21/1/12).',
+      'Official Mines Inspector annual report for 1883; original C.4078 p. 34 Acc. 34 remains uninspected. W. Moore’s surname also appears as "Moor" in North Staffs casualty lists, Durham RO D/DMA 21/1/12 vs legacy DMM D/DMA 265 remain unreconciled, and the exact TNA POWE 7 piece number for 1883 is unconfirmed.',
+  },
+  tna_powe7_c11824: {
+    id: 'tna_powe7_c11824',
+    label:
+      'The National Archives POWE 7 (C11824, 1850–1968) — Home Office / Mines Department Annual Reports of Inspectors of Mines',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'official',
+    archiveRef: 'TNA POWE 7 (Series C11824, 1850–1968)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C11824',
+    accessNote:
+      'National Archives series for Annual Reports of Inspectors of Mines (1850–1968). The exact POWE 7 piece number for 1883 (C.4078) is unconfirmed; Durham RO D/DMA 21/1/12 vs legacy DMM reference D/DMA 265 remain unreconciled, and W. Moore’s surname is also spelled "Moor" in North Staffs casualty lists (original C.4078 p. 34 Acc. 34 remains uninspected).',
   },
   keele_sneyd_s2138_lillydale: {
     id: 'keele_sneyd_s2138_lillydale',
@@ -6336,13 +6350,36 @@ export const SOURCES = {
   nsmg_lillydale_abandoned_plans: {
     id: 'nsmg_lillydale_abandoned_plans',
     label:
-      'North Staffordshire Mining Group (Moulds Pits) — Lillydale Colliery Abandoned-Mine Plans (2426, 2801, 3193, 7423)',
+      'North Staffordshire Mining Group (Moulds Pits) — Lillydale Colliery Abandoned-Mine Plans (2426 [official BGS/MRA 2467], 2801, 3193, 7423)',
     repository: 'North Staffordshire Mining Group (Apedale)',
     sourceTier: 'secondary',
-    archiveRef: 'NSMG Abandoned-Mine Plans 2426, 2801, 3193, 7423',
+    archiveRef: 'NSMG Abandoned-Mine Plans 2426 (BGS/MRA 2467), 2801, 3193, 7423',
     url: 'https://nsmg.apedale.co.uk/Mouldspits/lpits.htm',
     accessNote:
-      'Lists abandoned-mine plan references for Lillydale: 2426 (Cockshead, 19 May 1890; MineArchive notes an unresolved 1881 discrepancy), 2801 (Banbury, July 1892), 3193 (Little Row, March 1894), and 7423 (Brick Kiln, 16 Jan 1922).',
+      'Lists abandoned-mine plan references for Lillydale: 2426 (Cockshead, 19 May 1890 — corrected to official BGS/MRA catalogue number 2467 via OGC API item 21923059; MineArchive also notes an unresolved 1881 discrepancy), 2801 (Banbury, July 1892), 3193 (Little Row, March 1894), and 7423 (Brick Kiln, 16 Jan 1922).',
+  },
+  bgs_mra_lillydale_plans: {
+    id: 'bgs_mra_lillydale_plans',
+    label:
+      'BGS / Mining Remediation Authority Mine Plans OGC API — Lillydale Colliery Catalogue Records (2467, 2801, 3193, 7423)',
+    repository: 'British Geological Survey / Mining Remediation Authority',
+    sourceTier: 'official',
+    archiveRef:
+      'BGS/MRA OGC API items 21923059 (2467), 21924424 (2801), 21925264 (3193), 21918218 (7423)',
+    url: 'https://ogcapi.bgs.ac.uk/collections/mine_plans/items/21923059?f=json',
+    accessNote:
+      'Official BGS/MRA OGC API catalogue records for Lillydale Colliery: 21923059 = MRA 2467 (Cockshead seam, abandoned 1890, 1:792 — correcting NSMG Mould’s Pits 2426), 21924424 = 2801 (Banbury, 1892, 1:792), 21925264 = 3193 (Little Row, 1894, 1:792), and 21918218 = 7423 (Brick-kiln, 1922, 1:1,584). All four records have has_public_visible_scans_yn = "N"; original plans are uninspected, and MRA’s 27 Feb 2026 terms exclude scanned plans from the Open Government Licence and prohibit AI/ML input or unauthorised website reproduction.',
+  },
+  bucknall_st_mary_mis: {
+    id: 'bucknall_st_mary_mis',
+    label:
+      'St Mary’s Churchyard, Bucknall — Memorial Inscription Transcriptions (B55 & B68, Biddulph Family)',
+    repository: 'Wishful Thinking (Staffordshire Parish Transcriptions)',
+    sourceTier: 'secondary',
+    archiveRef: 'St Mary’s Bucknall MIs B55 (Joseph & Elizabeth Biddulph) & B68 (Samuel Biddulph)',
+    url: 'https://places.wishful-thinking.org.uk/STS/Bucknall/MIs.html',
+    accessNote:
+      'Secondary memorial-inscription transcription citing B55 (Elizabeth, wife of Joseph Biddulph, 22 Abbey Terrace, Bucknall, d. 16 Oct 1890 aged 46; Joseph d. 15 Oct 1893 aged 53 at 15 Vine St, Hanley) and B68 (Samuel, son of William & Mary Biddulph, d. 3 May 1881 aged 17). Gravestone photographs and modern Leek Road house-number equivalence remain unverified.',
   },
   nottingham_re_dp_775_1092: {
     id: 'nottingham_re_dp_775_1092',
