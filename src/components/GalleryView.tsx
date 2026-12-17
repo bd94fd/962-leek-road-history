@@ -386,10 +386,10 @@ const GalleryView = memo(function GalleryView({
   };
 
   return (
-    <section className={isCompareMode ? 'space-y-3 sm:space-y-5' : 'space-y-4'}>
+    <section className={isCompareMode ? 'space-y-2.5' : 'space-y-4'}>
       <div
         className={`relative bg-white rounded-2xl border border-[#E6DFD3] shadow-xs ${
-          isCompareMode ? 'p-2.5 sm:p-4 space-y-2 sm:space-y-3' : 'p-3 sm:p-4 space-y-2.5'
+          isCompareMode ? 'p-2 sm:px-3.5 sm:py-2.5 space-y-2' : 'p-3 sm:p-4 space-y-2.5'
         }`}
       >
         {/* Row 1: Compact heading, live count, mode switch, inline search & Filters & sort popover trigger */}
@@ -458,9 +458,9 @@ const GalleryView = memo(function GalleryView({
                   label="Search gallery captions, sources or dates"
                   value={keyword}
                   onChange={handleKeywordChange}
-                  placeholder="Search caption, source or year…"
+                  placeholder="Search pictures…"
                   clearLabel="Clear gallery search"
-                  widthClass="flex-1 sm:w-56 md:w-64 md:max-w-sm"
+                  widthClass="flex-1 min-w-0 sm:w-56 md:w-64 md:max-w-sm"
                   variant="editorial"
                 />
 

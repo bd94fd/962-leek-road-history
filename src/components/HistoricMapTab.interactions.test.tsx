@@ -273,7 +273,9 @@ describe('HistoricMapTab component — interactions, trails & accessibility', ()
     await user.click(screen.getByRole('button', { name: /Layers & Filters/i }));
 
     // Plain editorial labels (no raw GIS acronyms)
-    expect(screen.getByRole('button', { name: 'Street Map' })).toBeTruthy();
+    const baseSelect = document.getElementById('historic-base-select') as HTMLSelectElement;
+    expect(baseSelect.textContent).toContain('OpenStreetMap Standard');
+    expect(screen.queryByRole('group', { name: 'Modern base layer' })).toBeNull();
     expect(screen.queryByText(/OSM Street/i)).toBeNull();
     expect(screen.queryByText(/Live BGS WMS/i)).toBeNull();
     expect(screen.queryByText(/No WMS/i)).toBeNull();

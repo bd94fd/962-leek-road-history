@@ -277,7 +277,7 @@ export default function OverviewTab({
           label="Filter overview facts, findings, context, and films"
           value={keyword}
           onChange={handleKeywordChange}
-          placeholder="Filter overview facts, findings, geology, or films…"
+          placeholder="Filter overview records…"
           clearLabel="Clear overview filter"
         />
         {isFiltering && (
@@ -296,115 +296,118 @@ export default function OverviewTab({
         />
       )}
 
-      <section className="bg-white rounded-2xl border border-[#DFD8CC] overflow-hidden shadow-xs">
-        <div className="grid grid-cols-1 lg:grid-cols-12 lg:items-stretch">
-          <div className="lg:col-span-6 bg-[#1E242B] flex flex-col">
-            <div className="flex-1 flex items-center justify-center">
-              <button
-                type="button"
-                onClick={handleOpenHeroLightbox}
-                aria-label={`Inspect full-resolution facade photograph: ${HERO_GALLERY_ITEM.caption}`}
-                style={{
-                  aspectRatio: `${HERO_GALLERY_ITEM.variant?.width ?? 760} / ${HERO_GALLERY_ITEM.variant?.height ?? 530}`,
-                }}
-                className="relative w-full block overflow-hidden cursor-pointer group focus-visible:outline-[#F7F4EE] focus-visible:outline-offset-[-3px]"
-              >
-                <ResponsivePicture
-                  file={HERO_GALLERY_ITEM.file}
-                  alt={HERO_GALLERY_ITEM.alt}
-                  variant={HERO_GALLERY_ITEM.variant}
-                  mode="responsive"
-                  sizes={HERO_SIZES}
-                  width={HERO_GALLERY_ITEM.variant?.width ?? 760}
-                  height={HERO_GALLERY_ITEM.variant?.height ?? 530}
-                  decoding="sync"
-                  fetchPriority="high"
-                  pictureClassName="block w-full h-auto"
-                  className="w-full h-auto object-contain block group-hover:opacity-95 transition-opacity"
-                />
-              </button>
-            </div>
-            <div className="bg-[#1E242B] text-[#F7F4EE] text-xs leading-relaxed px-4 py-2.5 border-t border-white/10">
-              Verified facade photograph showing 966, 964 and <strong>962 Leek Road</strong> (number
-              plaque visible at right edge). Select to inspect full resolution &amp; provenance.
-            </div>
-          </div>
-
-          <div className="lg:col-span-6 p-5 sm:p-6 flex flex-col justify-start gap-4">
-            <div>
-              <span className="inline-block text-micro-label font-mono-ref px-2.5 py-1 rounded bg-[#9E3B2E]/10 text-[#9E3B2E] border border-[#9E3B2E]/15 mb-2.5">
-                Deep Historical Edition · Dec 2026
-              </span>
-              <h2 className="text-2xl font-semibold mb-2">Executive Headline</h2>
-              <p className="prose-measure text-[#57524C]">
-                The starting premise that <strong>962 Leek Road</strong> carried 900s numbering in
-                the 1939 Register is <strong>qualified / under review</strong> rather than
-                categorically disproven. Stoke-on-Trent street-renaming schedules and{' '}
-                {RESIDENT_SUMMARY.count} confirmed {RESIDENT_SUMMARY.minYear}–
-                {RESIDENT_SUMMARY.maxYear} resident records confirm the terrace was known as{' '}
-                <strong>Trent Terrace</strong> (low mixed odd/even numbers spanning Nos.{' '}
-                {RESIDENT_SUMMARY.minNo}–{RESIDENT_SUMMARY.maxNo}) until the{' '}
-                <strong>early 1950s</strong>, while derivative 1931–1939 probate card-index leads
-                (pending original calendar checks) also cite 900-series Leek Road entries.
-              </p>
-            </div>
-
-            {filteredPrimaryFacts.length > 0 && (
-              <dl className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                {filteredPrimaryFacts.map((f) => {
-                  const recordId = getOverviewFactId(f.label);
-                  const isFocused = focusedItemId === recordId;
-                  return (
-                    <div
-                      key={f.label}
-                      data-record-id={recordId}
-                      tabIndex={-1}
-                      className={`scroll-target-record rounded-xl p-3 border space-y-1 min-w-0 focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2B3A4A] ${
-                        isFocused
-                          ? 'bg-[#FFFBF4] border-[#9E3B2E] ring-2 ring-[#9E3B2E]/30'
-                          : 'bg-[#F7F4EE] border-[#DFD8CC]/80'
-                      }`}
-                    >
-                      <dt className="text-micro-label text-[#57524C]">{f.label}</dt>
-                      <dd className="text-copy-value font-semibold text-[#1E1C1A]">{f.value}</dd>
-                      <dd className="min-w-0 pt-0.5">
-                        <CitationList sourceIds={f.sourceIds} compact />
-                      </dd>
-                    </div>
-                  );
-                })}
-              </dl>
-            )}
-          </div>
-        </div>
-
-        {filteredFooterFacts.length > 0 && (
-          <dl className="grid grid-cols-1 sm:grid-cols-2 gap-3 px-5 sm:px-6 py-3.5 border-t border-[#DFD8CC] bg-[#F7F4EE]/60">
-            {filteredFooterFacts.map((f) => {
-              const recordId = getOverviewFactId(f.label);
-              const isFocused = focusedItemId === recordId;
-              return (
-                <div
-                  key={f.label}
-                  data-record-id={recordId}
-                  tabIndex={-1}
-                  className={`scroll-target-record rounded-lg p-2.5 border space-y-1 min-w-0 focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2B3A4A] ${
-                    isFocused
-                      ? 'bg-[#FFFBF4] border-[#9E3B2E] ring-2 ring-[#9E3B2E]/30'
-                      : 'bg-white/80 border-[#DFD8CC]/80'
-                  }`}
+      {!(isFiltering && totalOverviewMatches === 0) && (
+        <section className="bg-white rounded-2xl border border-[#DFD8CC] overflow-hidden shadow-xs">
+          <div className="grid grid-cols-1 lg:grid-cols-12 lg:items-stretch">
+            <div className="lg:col-span-6 bg-[#1E242B] flex flex-col">
+              <div className="flex-1 flex items-center justify-center">
+                <button
+                  type="button"
+                  onClick={handleOpenHeroLightbox}
+                  aria-label={`Inspect full-resolution facade photograph: ${HERO_GALLERY_ITEM.caption}`}
+                  style={{
+                    aspectRatio: `${HERO_GALLERY_ITEM.variant?.width ?? 760} / ${HERO_GALLERY_ITEM.variant?.height ?? 530}`,
+                  }}
+                  className="relative w-full block overflow-hidden cursor-pointer group focus-visible:outline-[#F7F4EE] focus-visible:outline-offset-[-3px]"
                 >
-                  <dt className="text-micro-label text-[#57524C]">{f.label}</dt>
-                  <dd className="text-copy-value font-semibold text-[#1E1C1A]">{f.value}</dd>
-                  <dd className="min-w-0 pt-0.5">
-                    <CitationList sourceIds={f.sourceIds} compact />
-                  </dd>
-                </div>
-              );
-            })}
-          </dl>
-        )}
-      </section>
+                  <ResponsivePicture
+                    file={HERO_GALLERY_ITEM.file}
+                    alt={HERO_GALLERY_ITEM.alt}
+                    variant={HERO_GALLERY_ITEM.variant}
+                    mode="responsive"
+                    sizes={HERO_SIZES}
+                    width={HERO_GALLERY_ITEM.variant?.width ?? 760}
+                    height={HERO_GALLERY_ITEM.variant?.height ?? 530}
+                    decoding="sync"
+                    fetchPriority="high"
+                    pictureClassName="block w-full h-auto"
+                    className="w-full h-auto object-contain block group-hover:opacity-95 transition-opacity"
+                  />
+                </button>
+              </div>
+              <div className="bg-[#1E242B] text-[#F7F4EE] text-xs leading-relaxed px-4 py-2.5 border-t border-white/10">
+                Verified facade photograph showing 966, 964 and <strong>962 Leek Road</strong>{' '}
+                (number plaque visible at right edge). Select to inspect full resolution &amp;
+                provenance.
+              </div>
+            </div>
+
+            <div className="lg:col-span-6 p-5 sm:p-6 flex flex-col justify-start gap-4">
+              <div>
+                <span className="inline-block text-micro-label font-mono-ref px-2.5 py-1 rounded bg-[#9E3B2E]/10 text-[#9E3B2E] border border-[#9E3B2E]/15 mb-2.5">
+                  Deep Historical Edition · Dec 2026
+                </span>
+                <h2 className="text-2xl font-semibold mb-2">Executive Headline</h2>
+                <p className="prose-measure text-[#57524C]">
+                  The starting premise that <strong>962 Leek Road</strong> carried 900s numbering in
+                  the 1939 Register is <strong>qualified / under review</strong> rather than
+                  categorically disproven. Stoke-on-Trent street-renaming schedules and{' '}
+                  {RESIDENT_SUMMARY.count} confirmed {RESIDENT_SUMMARY.minYear}–
+                  {RESIDENT_SUMMARY.maxYear} resident records confirm the terrace was known as{' '}
+                  <strong>Trent Terrace</strong> (low mixed odd/even numbers spanning Nos.{' '}
+                  {RESIDENT_SUMMARY.minNo}–{RESIDENT_SUMMARY.maxNo}) until the{' '}
+                  <strong>early 1950s</strong>, while derivative 1931–1939 probate card-index leads
+                  (pending original calendar checks) also cite 900-series Leek Road entries.
+                </p>
+              </div>
+
+              {filteredPrimaryFacts.length > 0 && (
+                <dl className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  {filteredPrimaryFacts.map((f) => {
+                    const recordId = getOverviewFactId(f.label);
+                    const isFocused = focusedItemId === recordId;
+                    return (
+                      <div
+                        key={f.label}
+                        data-record-id={recordId}
+                        tabIndex={-1}
+                        className={`scroll-target-record rounded-xl p-3 border space-y-1 min-w-0 focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2B3A4A] ${
+                          isFocused
+                            ? 'bg-[#FFFBF4] border-[#9E3B2E] ring-2 ring-[#9E3B2E]/30'
+                            : 'bg-[#F7F4EE] border-[#DFD8CC]/80'
+                        }`}
+                      >
+                        <dt className="text-micro-label text-[#57524C]">{f.label}</dt>
+                        <dd className="text-copy-value font-semibold text-[#1E1C1A]">{f.value}</dd>
+                        <dd className="min-w-0 pt-0.5">
+                          <CitationList sourceIds={f.sourceIds} compact />
+                        </dd>
+                      </div>
+                    );
+                  })}
+                </dl>
+              )}
+            </div>
+          </div>
+
+          {filteredFooterFacts.length > 0 && (
+            <dl className="grid grid-cols-1 sm:grid-cols-2 gap-3 px-5 sm:px-6 py-3.5 border-t border-[#DFD8CC] bg-[#F7F4EE]/60">
+              {filteredFooterFacts.map((f) => {
+                const recordId = getOverviewFactId(f.label);
+                const isFocused = focusedItemId === recordId;
+                return (
+                  <div
+                    key={f.label}
+                    data-record-id={recordId}
+                    tabIndex={-1}
+                    className={`scroll-target-record rounded-lg p-2.5 border space-y-1 min-w-0 focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2B3A4A] ${
+                      isFocused
+                        ? 'bg-[#FFFBF4] border-[#9E3B2E] ring-2 ring-[#9E3B2E]/30'
+                        : 'bg-white/80 border-[#DFD8CC]/80'
+                    }`}
+                  >
+                    <dt className="text-micro-label text-[#57524C]">{f.label}</dt>
+                    <dd className="text-copy-value font-semibold text-[#1E1C1A]">{f.value}</dd>
+                    <dd className="min-w-0 pt-0.5">
+                      <CitationList sourceIds={f.sourceIds} compact />
+                    </dd>
+                  </div>
+                );
+              })}
+            </dl>
+          )}
+        </section>
+      )}
 
       {/* What the Archive Found Table */}
       {filteredAuditRows.length > 0 && (

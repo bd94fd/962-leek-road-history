@@ -309,7 +309,7 @@ export default function SourcesTab({
               label="Search sources by title, repository, or archive reference"
               value={keyword}
               onChange={handleKeywordChange}
-              placeholder="Search sources, call numbers (e.g. HO 107, SD 1085)…"
+              placeholder="Search sources or refs…"
               clearLabel="Clear sources search"
             />
           </div>

@@ -6510,6 +6510,78 @@ export const SOURCES = {
     accessNote:
       'Visually inspected pages 236–237 of White’s 1851 directory confirming 1841 population counts (Bucknall 638, Bagnall 374, Eaves 382, Ubberley 214; total 1,608) and local trades and inns.',
   },
+  commons_2015_baling_hay_off_eaves_lane_4574213: {
+    id: 'commons_2015_baling_hay_off_eaves_lane_4574213',
+    label:
+      'Baling Hay (off Eaves Lane) near Eaves Farmhouse, Bucknall (Geograph 4574213) (18 July 2015, Stu JP)',
+    repository: 'Wikimedia Commons / Geograph',
+    sourceTier: 'primary',
+    archiveRef: 'Geograph 4574213',
+    url: 'https://commons.wikimedia.org/wiki/File:Baling_Hay_(off_Eaves_Lane)_-_geograph.org.uk_-_4574213.jpg',
+  },
+  commons_2014_brookhouse_lane_bucknall_4189097: {
+    id: 'commons_2014_brookhouse_lane_bucknall_4189097',
+    label:
+      'Brookhouse Lane approaching Brookhouse Lane Farmhouse, Bucknall (Geograph 4189097) (20 September 2014, Richard Dorrell)',
+    repository: 'Wikimedia Commons / Geograph',
+    sourceTier: 'primary',
+    archiveRef: 'Geograph 4189097',
+    url: 'https://commons.wikimedia.org/wiki/File:Brookhouse_Lane_-_geograph.org.uk_-_4189097.jpg',
+  },
+  commons_2009_river_trent_downstream_abbey_farm_1500085: {
+    id: 'commons_2009_river_trent_downstream_abbey_farm_1500085',
+    label:
+      'River Trent downstream of Abbey Farm, Abbey Hulton (Geograph 1500085) (20 September 2009, John M)',
+    repository: 'Wikimedia Commons / Geograph',
+    sourceTier: 'primary',
+    archiveRef: 'Geograph 1500085',
+    url: 'https://commons.wikimedia.org/wiki/File:River_Trent_downstream_of_Abbey_Farm_-_geograph.org.uk_-_1500085.jpg',
+  },
+  commons_2018_abbey_farm_first_pipe_bridge_5748270: {
+    id: 'commons_2018_abbey_farm_first_pipe_bridge_5748270',
+    label:
+      'Abbey Farm First Pipe Bridge, Caldon Canal, Abbey Hulton (Geograph 5748270) (18 April 2018, Tim Heaton)',
+    repository: 'Wikimedia Commons / Geograph',
+    sourceTier: 'primary',
+    archiveRef: 'Geograph 5748270',
+    url: 'https://commons.wikimedia.org/wiki/File:Abbey_Farm_First_Pipe_Bridge,_Caldon_Canal_-_geograph.org.uk_-_5748270.jpg',
+  },
+  commons_2007_greenfields_farm_jack_hayes_lane_339381: {
+    id: 'commons_2007_greenfields_farm_jack_hayes_lane_339381',
+    label:
+      'Greenfields Farm, Kerry Hill on Jack Hayes Lane near Jack Hayes Farmhouse (Geograph 339381) (15 February 2007, Steven Birks)',
+    repository: 'Wikimedia Commons / Geograph',
+    sourceTier: 'primary',
+    archiveRef: 'Geograph 339381',
+    url: 'https://commons.wikimedia.org/wiki/File:Greenfields_Farm,_Kerry_Hill_-_geograph.org.uk_-_339381.jpg',
+  },
+  commons_2007_stone_cottage_jack_hays_lane_339376: {
+    id: 'commons_2007_stone_cottage_jack_hays_lane_339376',
+    label:
+      'Stone Cottage, Lightoaks on Jack Hayes Lane near Jack Hayes Farmhouse (Geograph 339376) (15 February 2007, Steven Birks)',
+    repository: 'Wikimedia Commons / Geograph',
+    sourceTier: 'primary',
+    archiveRef: 'Geograph 339376',
+    url: 'https://commons.wikimedia.org/wiki/File:Stone_Cottage,_Lightoaks_-_geograph.org.uk_-_339376.jpg',
+  },
+  commons_2015_track_to_simfields_bucknall_4578296: {
+    id: 'commons_2015_track_to_simfields_bucknall_4578296',
+    label:
+      'Track to Simfields beside Simfields Moated Site Scheduled Monument (Geograph 4578296) (20 June 2015, JThomas)',
+    repository: 'Wikimedia Commons / Geograph',
+    sourceTier: 'primary',
+    archiveRef: 'Geograph 4578296',
+    url: 'https://commons.wikimedia.org/wiki/File:Track_to_Simfields_-_geograph.org.uk_-_4578296.jpg',
+  },
+  commons_2015_farmland_near_simfields_bucknall_4533105: {
+    id: 'commons_2015_farmland_near_simfields_bucknall_4533105',
+    label:
+      'Farmland near Simfields Moated Site Scheduled Monument (Geograph 4533105) (20 June 2015, JThomas)',
+    repository: 'Wikimedia Commons / Geograph',
+    sourceTier: 'primary',
+    archiveRef: 'Geograph 4533105',
+    url: 'https://commons.wikimedia.org/wiki/File:Farmland_near_Simfields_-_geograph.org.uk_-_4533105.jpg',
+  },
 } as const satisfies Record<string, SourceRecord>;
 
 export type SourceId = keyof typeof SOURCES;

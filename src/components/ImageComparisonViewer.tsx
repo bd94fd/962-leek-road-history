@@ -35,7 +35,6 @@ import {
   stepLightboxZoom,
 } from '../utils/lightboxViewport';
 import { CitationList } from './CitationList';
-import { HorizontalScrollStrip } from './HorizontalScrollStrip';
 import { PrintModeContext } from './PrintModeContext';
 import { ResponsivePicture } from './ResponsivePicture';
 
@@ -540,23 +539,67 @@ export default function ImageComparisonViewer({
   const isZoomed = scale > LIGHTBOX_MIN_SCALE;
 
   return (
-    <div className="space-y-3">
-      {/* Compact Header, Mode Switcher, Site Switcher & Desktop Scrollable Location Strip */}
-      <div className="bg-white rounded-2xl border border-[#E6DFD3] px-3 sm:px-3.5 py-2.5 space-y-2">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="hidden sm:flex flex-wrap items-baseline gap-x-2 gap-y-0.5 min-w-0">
-            <h3 className="text-base sm:text-lg font-medium text-[#1E1C1A]">
-              Then &amp; Now Location Comparisons{' '}
-              <span className="text-xs font-mono-ref font-semibold text-[#6F685F] whitespace-nowrap tabular-nums">
-                ({activeIndex + 1} of {totalPairs})
-              </span>
-            </h3>
-            <span className="hidden md:inline text-xs text-[#57524C]">
-              Drag the divider or zoom in sync across all views
+    <div className="space-y-2.5">
+      {/* Compact Consolidated Site Switcher & Mode/Framing/Zoom Toolbar */}
+      <div className="bg-white rounded-2xl border border-[#E6DFD3] px-2.5 sm:px-3.5 py-2">
+        <h3 className="sr-only">
+          Then &amp; Now Location Comparisons ({activeIndex + 1} of {totalPairs})
+        </h3>
+
+        <div className="print-hidden flex flex-col xl:flex-row xl:items-center xl:justify-between gap-2">
+          {/* Inline Site Switcher Bar (Previous / Counter / Jump Select / Next) */}
+          {/* biome-ignore lint/a11y/noStaticElementInteractions: ArrowLeft/ArrowRight site stepping on selector bar ignoring inputs */}
+          <div
+            onKeyDown={handleSelectorBarKeyDown}
+            className="flex items-center gap-1.5 min-w-0 xl:flex-1 xl:max-w-lg"
+          >
+            <button
+              type="button"
+              onClick={handlePrevPair}
+              disabled={activeIndex === 0}
+              aria-label="Previous comparison site"
+              className="inline-flex items-center justify-center gap-1 px-2 sm:px-2.5 min-h-[36px] min-w-[36px] rounded-xl bg-[#FAF8F4] border border-control-border text-xs font-semibold text-[#1E1C1A] hover:bg-[#EFEAE0] disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer shrink-0"
+            >
+              <ChevronLeft className="w-4 h-4 shrink-0" aria-hidden="true" />
+              <span className="hidden sm:inline">Previous</span>
+            </button>
+
+            <span
+              data-testid="comparison-site-counter"
+              className="px-2 py-1 rounded-lg bg-[#F7F4EE] border border-[#E6DFD3] text-[11px] font-mono-ref font-semibold text-[#57524C] tabular-nums whitespace-nowrap shrink-0"
+            >
+              {activeIndex + 1} / {totalPairs}
             </span>
+
+            <label htmlFor="comparison-site-select" className="sr-only">
+              Jump to Bucknall comparison site
+            </label>
+            <select
+              id="comparison-site-select"
+              value={activePair.id}
+              onChange={(e) => onSelectPair(e.target.value)}
+              className="flex-1 min-w-0 min-h-[36px] px-2.5 py-1 rounded-xl bg-[#FAF8F4] border border-control-border text-xs font-semibold text-[#1E1C1A] cursor-pointer truncate"
+            >
+              {COMPARISON_PAIRS.map((pair, idx) => (
+                <option key={pair.id} value={pair.id}>
+                  {idx + 1}. {pair.title}
+                </option>
+              ))}
+            </select>
+
+            <button
+              type="button"
+              onClick={handleNextPair}
+              disabled={activeIndex === totalPairs - 1}
+              aria-label="Next comparison site"
+              className="inline-flex items-center justify-center gap-1 px-2 sm:px-2.5 min-h-[36px] min-w-[36px] rounded-xl bg-[#FAF8F4] border border-control-border text-xs font-semibold text-[#1E1C1A] hover:bg-[#EFEAE0] disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer shrink-0"
+            >
+              <span className="hidden sm:inline">Next</span>
+              <ChevronRight className="w-4 h-4 shrink-0" aria-hidden="true" />
+            </button>
           </div>
 
-          <div className="print-hidden flex flex-wrap items-center gap-1.5 w-full sm:w-auto justify-between sm:justify-end">
+          <div className="flex flex-wrap items-center gap-1.5 justify-between sm:justify-end xl:shrink-0">
             {/* Mode Toggle */}
             {/* biome-ignore lint/a11y/useSemanticElements: segmented mode switcher uses ARIA group */}
             <div
@@ -682,94 +725,6 @@ export default function ImageComparisonViewer({
               </div>
             </div>
           </div>
-        </div>
-
-        {/* Inline Site Switcher Bar (Previous / Counter / Jump Select / Next) */}
-        {/* biome-ignore lint/a11y/noStaticElementInteractions: ArrowLeft/ArrowRight site stepping on selector bar ignoring inputs */}
-        <div
-          onKeyDown={handleSelectorBarKeyDown}
-          className="print-hidden flex items-center gap-1.5"
-        >
-          <button
-            type="button"
-            onClick={handlePrevPair}
-            disabled={activeIndex === 0}
-            aria-label="Previous comparison site"
-            className="inline-flex items-center justify-center gap-1 px-2 sm:px-2.5 min-h-[36px] min-w-[36px] rounded-xl bg-[#FAF8F4] border border-control-border text-xs font-semibold text-[#1E1C1A] hover:bg-[#EFEAE0] disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer shrink-0"
-          >
-            <ChevronLeft className="w-4 h-4 shrink-0" aria-hidden="true" />
-            <span className="hidden sm:inline">Previous</span>
-          </button>
-
-          <span
-            data-testid="comparison-site-counter"
-            className="px-2 py-1 rounded-lg bg-[#F7F4EE] border border-[#E6DFD3] text-[11px] font-mono-ref font-semibold text-[#57524C] tabular-nums whitespace-nowrap shrink-0"
-          >
-            {activeIndex + 1} / {totalPairs}
-          </span>
-
-          <label htmlFor="comparison-site-select" className="sr-only">
-            Jump to Bucknall comparison site
-          </label>
-          <select
-            id="comparison-site-select"
-            value={activePair.id}
-            onChange={(e) => onSelectPair(e.target.value)}
-            className="flex-1 min-w-0 min-h-[36px] px-2.5 py-1 rounded-xl bg-[#FAF8F4] border border-control-border text-xs font-semibold text-[#1E1C1A] cursor-pointer truncate"
-          >
-            {COMPARISON_PAIRS.map((pair, idx) => (
-              <option key={pair.id} value={pair.id}>
-                {idx + 1}. {pair.title}
-              </option>
-            ))}
-          </select>
-
-          <button
-            type="button"
-            onClick={handleNextPair}
-            disabled={activeIndex === totalPairs - 1}
-            aria-label="Next comparison site"
-            className="inline-flex items-center justify-center gap-1 px-2 sm:px-2.5 min-h-[36px] min-w-[36px] rounded-xl bg-[#FAF8F4] border border-control-border text-xs font-semibold text-[#1E1C1A] hover:bg-[#EFEAE0] disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer shrink-0"
-          >
-            <span className="hidden sm:inline">Next</span>
-            <ChevronRight className="w-4 h-4 shrink-0" aria-hidden="true" />
-          </button>
-        </div>
-
-        {/* Desktop Scrollable Location Pair Strip with Visible Scroll Cues */}
-        <div className="print-hidden hidden sm:block">
-          <HorizontalScrollStrip
-            alwaysScrollable
-            activeKey={activePair.id}
-            surfaceColor="#FFFFFF"
-            nudgeLabel="Bucknall comparison locations"
-          >
-            {/* biome-ignore lint/a11y/useSemanticElements: location pair buttons use ARIA group */}
-            <div
-              className="flex flex-nowrap gap-1.5 pb-0.5 w-max"
-              role="group"
-              aria-label="Select Bucknall comparison location"
-            >
-              {COMPARISON_PAIRS.map((pair) => {
-                const active = pair.id === activePair.id;
-                return (
-                  <button
-                    key={pair.id}
-                    type="button"
-                    aria-pressed={active}
-                    onClick={() => onSelectPair(pair.id)}
-                    className={`shrink-0 whitespace-nowrap px-3 py-1 min-h-[34px] rounded-full text-xs font-semibold border cursor-pointer transition-colors ${
-                      active
-                        ? 'bg-[#9E3B2E] text-white border-[#9E3B2E]'
-                        : 'bg-[#FAF8F4] text-[#1E1C1A] border-control-border hover:bg-[#EFEAE0]'
-                    }`}
-                  >
-                    {pair.title}
-                  </button>
-                );
-              })}
-            </div>
-          </HorizontalScrollStrip>
         </div>
       </div>
 

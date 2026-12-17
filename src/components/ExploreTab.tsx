@@ -52,6 +52,7 @@ interface ExploreTabProps {
   onJumpToCompare?: (pairId: string) => void;
   onWalkTrailOnMap?: (trailId: WalkingAdventureId) => void;
   onPrintTrail?: (adventureId: WalkingAdventureId) => void;
+  isPreparingPrint?: boolean;
   onOpenStory: (storyId: string, storyIds: readonly string[]) => void;
   initialQuery?: string | null;
   onQueryChange?: (query: string) => void;
@@ -102,6 +103,7 @@ export default function ExploreTab({
   onJumpToCompare,
   onWalkTrailOnMap,
   onPrintTrail,
+  isPreparingPrint = false,
   onOpenStory,
   initialQuery = null,
   onQueryChange,
@@ -144,13 +146,18 @@ export default function ExploreTab({
   const [fullMatcher, setFullMatcher] = useState<FullStoryMatcher | null>(null);
   const [showAllFilms, setShowAllFilms] = useState(false);
   const [allFilms, setAllFilms] = useState<readonly VideoLink[] | null>(null);
+  const [isLoadingAllFilms, setIsLoadingAllFilms] = useState(false);
+  const [filmsLoadError, setFilmsLoadError] = useState(false);
+  const isMountedRef = useRef(true);
   const [confirmingReset, setConfirmingReset] = useState(false);
   const [undoSnapshot, setUndoSnapshot] = useState<string[] | null>(null);
   const undoTimerRef = useRef<number | null>(null);
   const storiesSectionRef = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
+    isMountedRef.current = true;
     return () => {
+      isMountedRef.current = false;
       if (undoTimerRef.current !== null && typeof window !== 'undefined') {
         window.clearTimeout(undoTimerRef.current);
       }
@@ -204,23 +211,40 @@ export default function ExploreTab({
     };
   }, [normalizedQuery, fullMatcher]);
 
-  // Lazily load full VIDEOS array from overviewData only when user expands all films
-  useEffect(() => {
-    if (!showAllFilms || allFilms) return;
-    let cancelled = false;
+  // Lazily load full VIDEOS array from overviewData with explicit loading/error/retry handling
+  const loadAllFilms = () => {
+    if (isLoadingAllFilms) return;
+    if (allFilms) {
+      setFilmsLoadError(false);
+      setShowAllFilms(true);
+      return;
+    }
+    setIsLoadingAllFilms(true);
+    setFilmsLoadError(false);
     import('../data/overviewData')
       .then(({ VIDEOS }) => {
-        if (!cancelled) {
-          setAllFilms(VIDEOS);
-        }
+        if (!isMountedRef.current) return;
+        setAllFilms(VIDEOS);
+        setShowAllFilms(true);
+        setIsLoadingAllFilms(false);
+        setFilmsLoadError(false);
       })
       .catch(() => {
-        // Keep featured films visible if chunk fails to load
+        if (!isMountedRef.current) return;
+        setIsLoadingAllFilms(false);
+        setShowAllFilms(false);
+        setFilmsLoadError(true);
       });
-    return () => {
-      cancelled = true;
-    };
-  }, [showAllFilms, allFilms]);
+  };
+
+  const handleToggleAllFilms = () => {
+    if (showAllFilms) {
+      setShowAllFilms(false);
+      setFilmsLoadError(false);
+      return;
+    }
+    loadAllFilms();
+  };
 
   const {
     spottedIds,
@@ -750,12 +774,14 @@ export default function ExploreTab({
                     {onPrintTrail && (
                       <button
                         type="button"
+                        disabled={isPreparingPrint}
+                        aria-busy={isPreparingPrint || undefined}
                         onClick={() => onPrintTrail(adventure.id)}
                         aria-label={`Print Trail: ${adventure.title}`}
-                        className="inline-flex items-center gap-1 px-2.5 py-2 min-h-[44px] rounded-xl text-xs font-semibold bg-white text-[#1F1C18] border border-control-border hover:bg-[#EFEAE0] transition-colors cursor-pointer shrink-0"
+                        className="inline-flex items-center gap-1 px-2.5 py-2 min-h-[44px] rounded-xl text-xs font-semibold bg-white text-[#1F1C18] border border-control-border hover:bg-[#EFEAE0] disabled:opacity-60 disabled:cursor-wait transition-colors cursor-pointer shrink-0"
                       >
                         <Printer className="w-3.5 h-3.5" aria-hidden="true" />
-                        <span>Print Trail</span>
+                        <span>{isPreparingPrint ? 'Preparing…' : 'Print Trail'}</span>
                       </button>
                     )}
                     <button
@@ -1040,13 +1066,36 @@ export default function ExploreTab({
         </ul>
 
         {VIDEOS_COUNT > FEATURED_VIDEOS.length && (
-          <div className="text-center pt-1">
+          <div className="text-center pt-1 space-y-2.5">
+            {filmsLoadError && (
+              <div
+                role="alert"
+                className="mx-auto max-w-md rounded-xl border border-[#9E3B2E]/35 bg-[#FFFBF4] px-3.5 py-2.5 text-xs text-[#1E1C1A] flex flex-wrap items-center justify-between gap-2 text-left"
+              >
+                <span>Could not load the full film list. Check your connection and try again.</span>
+                <button
+                  type="button"
+                  onClick={loadAllFilms}
+                  className="inline-flex items-center px-3 py-1.5 min-h-[36px] rounded-lg text-xs font-semibold bg-[#9E3B2E] text-white hover:bg-[#822F24] transition-colors cursor-pointer shrink-0"
+                >
+                  Retry
+                </button>
+              </div>
+            )}
             <button
               type="button"
-              onClick={() => setShowAllFilms((prev) => !prev)}
-              className="inline-flex items-center gap-1.5 px-4 py-2.5 min-h-[44px] rounded-full bg-[#F8F5EE] text-[#1F1C18] border border-control-border hover:bg-[#EFEAE0] text-xs font-semibold cursor-pointer"
+              disabled={isLoadingAllFilms}
+              aria-busy={isLoadingAllFilms || undefined}
+              onClick={handleToggleAllFilms}
+              className="inline-flex items-center gap-1.5 px-4 py-2.5 min-h-[44px] rounded-full bg-[#F8F5EE] text-[#1F1C18] border border-control-border hover:bg-[#EFEAE0] disabled:opacity-60 disabled:cursor-wait text-xs font-semibold cursor-pointer"
             >
-              <span>{showAllFilms ? 'Show fewer films' : `Show all ${VIDEOS_COUNT} films`}</span>
+              <span>
+                {isLoadingAllFilms
+                  ? 'Loading films…'
+                  : showAllFilms
+                    ? 'Show fewer films'
+                    : `Show all ${VIDEOS_COUNT} films`}
+              </span>
             </button>
           </div>
         )}

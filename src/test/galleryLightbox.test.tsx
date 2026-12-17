@@ -59,7 +59,7 @@ describe('962 Leek Road House History Archive — Gallery & Lightbox tests', () 
         GALLERY_ITEMS.filter((item) => item.category === cat).length;
 
       // Verify all manifest items have distinct alt >= 40 chars
-      expect(totalGallery).toBe(305);
+      expect(totalGallery).toBe(313);
       for (const item of GALLERY_ITEMS) {
         expect(item.alt.trim().length).toBeGreaterThanOrEqual(40);
         expect(item.alt.trim().toLowerCase()).not.toBe(item.caption.trim().toLowerCase());
@@ -143,7 +143,7 @@ describe('962 Leek Road House History Archive — Gallery & Lightbox tests', () 
     expect(allFigures[0].className).not.toContain('mb-4');
 
     const gallerySearch = screen.getByLabelText('Search gallery captions, sources or dates');
-    expect(gallerySearch.getAttribute('placeholder')).toBe('Search caption, source or year…');
+    expect(gallerySearch.getAttribute('placeholder')).toBe('Search pictures…');
     expect(gallerySearch.closest('.md\\:max-w-sm')).toBeTruthy();
 
     // Every gallery img retains native lazy loading, async decoding, explicit dimensions, uniform 4:3 mat, WebP srcset, and aspect-aware framing (object-cover for well-matched photos, object-contain in archival matte for document-lossless plates or aspect-mismatched photos)

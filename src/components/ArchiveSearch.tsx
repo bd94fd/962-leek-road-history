@@ -1,7 +1,9 @@
 import { Search, X } from 'lucide-react';
 import {
-  lazy,
+  Component,
+  type ErrorInfo,
   type KeyboardEvent as ReactKeyboardEvent,
+  type ReactNode,
   Suspense,
   useCallback,
   useEffect,
@@ -12,9 +14,69 @@ import {
 import type { GalleryItem } from '../data/types';
 import type { ArchiveSearchGroup, ArchiveSearchHit } from '../utils/archiveSearch';
 import type { TabId } from '../utils/hashState';
+import { createRetryableLazy } from '../utils/retryableLazy';
 import type { FlatSearchOption } from './ArchiveSearchPopover';
 
-const LazyArchiveSearchPopover = lazy(() => import('./ArchiveSearchPopover'));
+const archiveSearchPopoverLazy = createRetryableLazy(() => import('./ArchiveSearchPopover'));
+
+interface SearchPopoverErrorBoundaryProps {
+  resetKey: string;
+  onRetry: () => void;
+  children: ReactNode;
+}
+
+interface SearchPopoverErrorBoundaryState {
+  hasError: boolean;
+}
+
+class SearchPopoverErrorBoundary extends Component<
+  SearchPopoverErrorBoundaryProps,
+  SearchPopoverErrorBoundaryState
+> {
+  state: SearchPopoverErrorBoundaryState = { hasError: false };
+
+  static getDerivedStateFromError(): SearchPopoverErrorBoundaryState {
+    return { hasError: true };
+  }
+
+  componentDidUpdate(prevProps: SearchPopoverErrorBoundaryProps) {
+    if (this.state.hasError && prevProps.resetKey !== this.props.resetKey) {
+      this.setState({ hasError: false });
+    }
+  }
+
+  componentDidCatch(_error: Error, _info: ErrorInfo) {
+    // Handled gracefully with compact retry recovery UI
+  }
+
+  private handleRetry = () => {
+    this.props.onRetry();
+    this.setState({ hasError: false });
+  };
+
+  render() {
+    if (this.state.hasError) {
+      return (
+        <div className="p-4 space-y-2.5 text-sm text-[#1E1C1A]" role="alert">
+          <p className="font-semibold text-[#9E3B2E]">Unable to load search results</p>
+          <p className="text-xs text-[#57524C]">
+            A network or loading error interrupted archive search. Please try again.
+          </p>
+          <button
+            type="button"
+            onMouseDown={(e) => e.preventDefault()}
+            onClick={this.handleRetry}
+            className="inline-flex items-center px-3 py-1.5 min-h-[36px] rounded-lg text-xs font-semibold bg-[#9E3B2E] text-white hover:bg-[#822F24] transition-colors cursor-pointer"
+          >
+            Retry search
+          </button>
+        </div>
+      );
+    }
+
+    return this.props.children;
+  }
+}
 
 type SearchArchiveFn = (rawQuery: string) => ArchiveSearchGroup[];
 
@@ -43,10 +105,36 @@ export function ArchiveSearch({
   const [searchFn, setSearchFn] = useState<SearchArchiveFn | null>(null);
   const [isLoadingSearch, setIsLoadingSearch] = useState(false);
   const [searchError, setSearchError] = useState(false);
+  const [popoverRetryTick, setPopoverRetryTick] = useState(0);
+  const [useCompactPlaceholder, setUseCompactPlaceholder] = useState(false);
   const loadPromiseRef = useRef<Promise<SearchArchiveFn | null> | null>(null);
   const containerRef = useRef<HTMLDivElement | null>(null);
   const inputRef = useRef<HTMLInputElement | null>(null);
   const optionRefs = useRef<Array<HTMLDivElement | null>>([]);
+
+  const handleRetryPopover = useCallback(() => {
+    archiveSearchPopoverLazy.retry();
+    setPopoverRetryTick((n) => n + 1);
+  }, []);
+
+  const LazyArchiveSearchPopover = archiveSearchPopoverLazy.getComponent();
+
+  // Use a touch-appropriate placeholder without "(Ctrl+K)" on narrow or coarse-pointer viewports
+  useEffect(() => {
+    if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return;
+    const narrowMql = window.matchMedia('(max-width: 767px)');
+    const coarseMql = window.matchMedia('(pointer: coarse)');
+    const syncPlaceholder = () => {
+      setUseCompactPlaceholder(narrowMql.matches || coarseMql.matches);
+    };
+    syncPlaceholder();
+    narrowMql.addEventListener?.('change', syncPlaceholder);
+    coarseMql.addEventListener?.('change', syncPlaceholder);
+    return () => {
+      narrowMql.removeEventListener?.('change', syncPlaceholder);
+      coarseMql.removeEventListener?.('change', syncPlaceholder);
+    };
+  }, []);
 
   const ensureSearchLoaded = useCallback(() => {
     if (searchFn) return;
@@ -220,6 +308,20 @@ export function ArchiveSearch({
     return () => document.removeEventListener('mousedown', handlePointerDown);
   }, [open]);
 
+  // Dismiss search popover whenever URL hash or history state changes
+  useEffect(() => {
+    const handleRouteChange = () => {
+      setOpen(false);
+      setActiveIndex(-1);
+    };
+    window.addEventListener('hashchange', handleRouteChange);
+    window.addEventListener('popstate', handleRouteChange);
+    return () => {
+      window.removeEventListener('hashchange', handleRouteChange);
+      window.removeEventListener('popstate', handleRouteChange);
+    };
+  }, []);
+
   const activateOption = useCallback(
     (option: FlatSearchOption) => {
       if (option.kind === 'overflow' && option.overflowMode === 'inline-expand') {
@@ -350,7 +452,9 @@ export function ArchiveSearch({
             setOpen(true);
           }}
           onKeyDown={handleInputKeyDown}
-          placeholder="Search archive… (Ctrl+K)"
+          placeholder={
+            useCompactPlaceholder || isMobileOpen ? 'Search archive…' : 'Search archive… (Ctrl+K)'
+          }
           autoComplete="off"
           className="w-full min-h-[40px] pl-9 pr-9 py-1.5 rounded-lg bg-[#F7F4EE] border border-[#8C8377] text-sm text-[#1E1C1A] placeholder:text-[#57524C]"
         />
@@ -384,33 +488,39 @@ export function ArchiveSearch({
       </div>
 
       {showResults && (
-        <div className="popover-reveal absolute left-0 sm:left-auto sm:right-0 mt-1.5 w-[min(26rem,calc(100vw-2rem))] sm:w-[26rem] max-h-[26rem] overflow-y-auto rounded-xl bg-white border border-[#8C8377] shadow-lg z-40 divide-y divide-[#DFD8CC]">
-          <Suspense
-            fallback={
-              <div className="p-4 text-sm text-[#57524C]" role="status" aria-live="polite">
-                Loading archive search index…
-              </div>
-            }
+        <div className="popover-reveal absolute left-0 sm:left-auto sm:right-0 mt-1.5 w-[min(26rem,calc(100vw-2rem))] sm:w-[26rem] max-h-[26rem] flex flex-col overflow-hidden rounded-xl bg-white border border-[#8C8377] shadow-lg z-40 divide-y divide-[#DFD8CC]">
+          <SearchPopoverErrorBoundary
+            resetKey={`${query}-${popoverRetryTick}`}
+            onRetry={handleRetryPopover}
           >
-            <LazyArchiveSearchPopover
-              query={query}
-              groups={visibleGroups}
-              allGroups={groups}
-              selectedSection={effectiveSection}
-              onSelectSection={setSelectedSection}
-              onSelectSuggestion={handleSelectSuggestion}
-              expandedProviders={expandedProviders}
-              totalHits={totalHits}
-              activeIndex={activeIndex}
-              searchError={searchError}
-              waitingForSearch={waitingForSearch}
-              optionIndexByKey={optionIndexByKey}
-              optionRefs={optionRefs}
-              onRetrySearch={ensureSearchLoaded}
-              onSetActiveIndex={setActiveIndex}
-              onActivateOption={activateOption}
-            />
-          </Suspense>
+            <Suspense
+              key={`search-popover-${popoverRetryTick}`}
+              fallback={
+                <div className="p-4 text-sm text-[#57524C]" role="status" aria-live="polite">
+                  Loading archive search index…
+                </div>
+              }
+            >
+              <LazyArchiveSearchPopover
+                query={query}
+                groups={visibleGroups}
+                allGroups={groups}
+                selectedSection={effectiveSection}
+                onSelectSection={setSelectedSection}
+                onSelectSuggestion={handleSelectSuggestion}
+                expandedProviders={expandedProviders}
+                totalHits={totalHits}
+                activeIndex={activeIndex}
+                searchError={searchError}
+                waitingForSearch={waitingForSearch}
+                optionIndexByKey={optionIndexByKey}
+                optionRefs={optionRefs}
+                onRetrySearch={ensureSearchLoaded}
+                onSetActiveIndex={setActiveIndex}
+                onActivateOption={activateOption}
+              />
+            </Suspense>
+          </SearchPopoverErrorBoundary>
         </div>
       )}
     </div>

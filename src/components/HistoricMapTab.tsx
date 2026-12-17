@@ -643,8 +643,12 @@ function HistoricMapTab({
   });
   const [mapZoom, setMapZoom] = useState<number>(initialMapParams?.zoom ?? CORRIDOR_CENTER.zoom);
   const [expandedClusterId, setExpandedClusterId] = useState<string | null>(null);
-  const [showBoreholes, setShowBoreholes] = useState<boolean>(false);
-  const [showStatutoryHeritage, setShowStatutoryHeritage] = useState<boolean>(false);
+  const [showBoreholes, setShowBoreholes] = useState<boolean>(
+    initialMapParams?.showBoreholes ?? false
+  );
+  const [showStatutoryHeritage, setShowStatutoryHeritage] = useState<boolean>(
+    initialMapParams?.showStatutoryHeritage ?? false
+  );
   const [isTrackingGps, setIsTrackingGps] = useState<boolean>(false);
   const [userLocation, setUserLocation] = useState<{
     lat: number;
@@ -1101,6 +1105,8 @@ function HistoricMapTab({
       comparisonMode,
       splitPercent,
       showAerialViews,
+      showBoreholes,
+      showStatutoryHeritage,
       tileMode,
       wms: activeWmsIds,
       outline: showTerraceOutline,
@@ -1119,6 +1125,8 @@ function HistoricMapTab({
       comparisonMode,
       splitPercent,
       showAerialViews,
+      showBoreholes,
+      showStatutoryHeritage,
       tileMode,
       activeWmsIds,
       showTerraceOutline,
@@ -1140,6 +1148,8 @@ function HistoricMapTab({
     const mode = params?.comparisonMode ?? 'fade';
     const split = params?.splitPercent ?? DEFAULT_SPLIT_PERCENT;
     const aerial = params?.showAerialViews ?? false;
+    const boreholes = params?.showBoreholes ?? false;
+    const heritage = params?.showStatutoryHeritage ?? false;
     const tiles = params?.tileMode ?? 'live';
     const wms = [...(params?.wms ?? [])].sort().join(',');
     const outline = params?.outline ?? true;
@@ -1150,7 +1160,7 @@ function HistoricMapTab({
     const lat = params?.lat != null ? params.lat.toFixed(5) : CORRIDOR_CENTER.lat.toFixed(5);
     const lon = params?.lon != null ? params.lon.toFixed(5) : CORRIDOR_CENTER.lon.toFixed(5);
     const zoom = params?.zoom ?? CORRIDOR_CENTER.zoom;
-    return `${base}|${historic}|${opacity}|${mode}|${split}|${aerial}|${tiles}|${wms}|${outline}|${pinFilterVal}|${trail}|${tour}|${tourStep}|${lat}|${lon}|${zoom}`;
+    return `${base}|${historic}|${opacity}|${mode}|${split}|${aerial}|${boreholes}|${heritage}|${tiles}|${wms}|${outline}|${pinFilterVal}|${trail}|${tour}|${tourStep}|${lat}|${lon}|${zoom}`;
   }, []);
 
   // Sync map layer/tour state back to URL hash via App.tsx
@@ -1195,6 +1205,12 @@ function HistoricMapTab({
       if (initialMapParams?.showAerialViews !== undefined) {
         setShowAerialViews(initialMapParams.showAerialViews);
       }
+      if (initialMapParams?.showBoreholes !== undefined) {
+        setShowBoreholes(initialMapParams.showBoreholes);
+      }
+      if (initialMapParams?.showStatutoryHeritage !== undefined) {
+        setShowStatutoryHeritage(initialMapParams.showStatutoryHeritage);
+      }
       if (initialMapParams?.tileMode !== undefined) {
         setTileMode(initialMapParams.tileMode);
       }
@@ -1211,6 +1227,8 @@ function HistoricMapTab({
       setComparisonMode(initialMapParams?.comparisonMode ?? 'fade');
       setSplitPercent(initialMapParams?.splitPercent ?? DEFAULT_SPLIT_PERCENT);
       setShowAerialViews(initialMapParams?.showAerialViews ?? false);
+      setShowBoreholes(initialMapParams?.showBoreholes ?? false);
+      setShowStatutoryHeritage(initialMapParams?.showStatutoryHeritage ?? false);
       setTileMode(initialMapParams?.tileMode ?? 'live');
       setActiveWmsIds(initialMapParams?.wms ? [...initialMapParams.wms] : []);
       setShowTerraceOutline(initialMapParams?.outline ?? true);
@@ -2716,6 +2734,22 @@ function HistoricMapTab({
     (tileMode === 'local' ? 1 : 0) +
     (measureMode !== 'off' ? 1 : 0);
 
+  const handleResetAllLayersAndFilters = useCallback(() => {
+    if (selectedTrailId) {
+      setSelectedTrailId(null);
+      onSelectTrail?.(null);
+    }
+    setActiveWmsIds([]);
+    setShowAerialViews(false);
+    setShowBoreholes(false);
+    setShowStatutoryHeritage(false);
+    setPinFilter('All');
+    setTileMode('live');
+    setMeasureMode('off');
+    setMeasurePoints([]);
+    setLiveStatus('Reset all map layers and filters.');
+  }, [selectedTrailId, onSelectTrail]);
+
   // Print Dossier friendly fallback (static summary table)
   if (isPrinting) {
     return <HistoricMapPrintSummary />;
@@ -2731,9 +2765,9 @@ function HistoricMapTab({
       {/* Compact Time Travel Map Header + Direct Dual-Layer Comparison Bar + Anchored Popovers */}
       <section
         aria-label="Time Travel Map Controls"
-        className="bg-white rounded-xl border border-[#DFD8CC] px-3 sm:px-4 py-2 shadow-xs relative z-30 space-y-2"
+        className="bg-white rounded-xl border border-[#DFD8CC] px-2.5 sm:px-4 py-1.5 sm:py-2 shadow-xs relative z-30 space-y-1.5 sm:space-y-2"
       >
-        <div className="flex flex-wrap lg:flex-nowrap items-center justify-between gap-2 lg:gap-3">
+        <div className="flex flex-wrap lg:flex-nowrap items-center justify-between gap-1.5 sm:gap-2 lg:gap-3">
           {/* Left: Short Title, Split/Fade Toggle, Inline Opacity Slider or Split Caption */}
           <div className="flex flex-wrap sm:flex-nowrap items-center gap-2 sm:gap-3 min-w-0 flex-1">
             <h2 className="text-base sm:text-lg font-semibold text-[#1E1C1A] leading-tight whitespace-nowrap">
@@ -2850,14 +2884,13 @@ function HistoricMapTab({
               type="button"
               aria-label="Center on 962"
               onClick={handleRecenter}
-              className="inline-flex items-center justify-center gap-1.5 px-2.5 sm:px-3 py-1.5 min-h-[36px] rounded-lg bg-[#F7F4EE] text-[#2B3A4A] border border-control-border hover:bg-[#EFEAE0] text-xs font-semibold whitespace-nowrap cursor-pointer"
+              className="hidden sm:inline-flex items-center justify-center gap-1.5 px-2.5 sm:px-3 py-1.5 min-h-[36px] rounded-lg bg-[#F7F4EE] text-[#2B3A4A] border border-control-border hover:bg-[#EFEAE0] text-xs font-semibold whitespace-nowrap cursor-pointer"
             >
               <RotateCcw className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-              <span className="hidden sm:inline">Center on 962</span>
-              <span className="sm:hidden">962</span>
+              <span>Center on 962</span>
             </button>
 
-            {/* Compact More Menu (Copy Link, NLS Side-by-Side) */}
+            {/* Compact More Menu (Center on 962 on mobile, Copy Link, NLS Side-by-Side) */}
             <div className="relative">
               <button
                 ref={moreBtnRef}
@@ -2887,6 +2920,18 @@ function HistoricMapTab({
                   onKeyDown={handleMoreMenuKeyDown}
                   className="popover-reveal absolute left-0 sm:left-auto sm:right-0 top-full mt-1.5 w-48 max-w-[calc(100vw-2rem)] rounded-xl bg-white border border-[#DFD8CC] shadow-lg p-1.5 space-y-1 z-50"
                 >
+                  <button
+                    type="button"
+                    role="menuitem"
+                    onClick={() => {
+                      handleRecenter();
+                      setMoreMenuOpen(false);
+                    }}
+                    className="sm:hidden w-full flex items-center gap-2 px-2.5 py-2 min-h-[36px] rounded-lg text-xs font-semibold text-[#1E1C1A] hover:bg-[#F7F4EE] cursor-pointer transition-colors"
+                  >
+                    <RotateCcw className="w-3.5 h-3.5 shrink-0 text-[#57524C]" aria-hidden="true" />
+                    <span>Center on 962</span>
+                  </button>
                   <button
                     type="button"
                     role="menuitem"
@@ -3017,58 +3062,44 @@ function HistoricMapTab({
           </div>
         </div>
 
-        {/* Anchored Floating Layers & Filters Popover (anchored directly below header at any wrapped height) */}
+        {/* Responsive Layers & Filters Sheet (viewport-safe bottom sheet on mobile, anchored panel on desktop) */}
         {layersPopoverOpen && (
           <aside
             ref={layersPopoverRef}
             id="historic-map-layers-popover"
             aria-label="Layers and Filters"
-            className="popover-reveal absolute right-0 sm:right-2 lg:right-36 top-full mt-2 z-40 w-[380px] max-w-[calc(100vw-2rem)] max-h-[76vh] overflow-y-auto bg-white border border-[#DFD8CC] rounded-xl shadow-xl p-4 space-y-3.5"
+            className="popover-reveal fixed inset-x-2 bottom-[calc(4rem+env(safe-area-inset-bottom))] max-h-[min(70dvh,calc(100dvh-7.5rem))] rounded-2xl sm:absolute sm:inset-x-auto sm:bottom-auto sm:right-2 lg:right-36 sm:top-full sm:mt-2 sm:w-[380px] sm:max-w-[calc(100vw-2rem)] sm:max-h-[min(68vh,calc(100vh-14rem))] sm:rounded-xl z-40 overflow-y-auto overscroll-contain bg-white border border-[#DFD8CC] shadow-xl px-4 pb-4 pt-0 space-y-3.5"
           >
-            <div className="flex items-center justify-between border-b border-[#EFEAE0] pb-2">
+            <div className="sticky top-0 z-10 -mx-4 px-4 pt-3 pb-2 bg-white border-b border-[#EFEAE0] flex items-center justify-between gap-2">
               <span className="text-xs font-bold uppercase tracking-wider text-[#2B3A4A]">
                 Layers &amp; Filters
               </span>
-              <button
-                type="button"
-                onClick={() => {
-                  setLayersPopoverOpen(false);
-                  layersBtnRef.current?.focus();
-                }}
-                className="inline-flex items-center gap-1 px-2 py-1 min-h-[32px] rounded-lg text-xs font-semibold text-[#57524C] hover:text-[#1E1C1A] hover:bg-[#F7F4EE] cursor-pointer"
-              >
-                <span>Close</span>
-                <X className="w-3.5 h-3.5" aria-hidden="true" />
-              </button>
+              <div className="flex items-center gap-1.5">
+                {activeLayerFilterCount > 0 && (
+                  <button
+                    type="button"
+                    onClick={handleResetAllLayersAndFilters}
+                    className="inline-flex items-center gap-1 px-2 py-1 min-h-[32px] rounded-lg text-xs font-semibold text-[#9E3B2E] hover:bg-[#FDF4F2] cursor-pointer"
+                  >
+                    Reset all
+                  </button>
+                )}
+                <button
+                  type="button"
+                  onClick={() => {
+                    setLayersPopoverOpen(false);
+                    layersBtnRef.current?.focus();
+                  }}
+                  className="inline-flex items-center gap-1 px-2 py-1 min-h-[32px] rounded-lg text-xs font-semibold text-[#57524C] hover:text-[#1E1C1A] hover:bg-[#F7F4EE] cursor-pointer"
+                >
+                  <span>Close</span>
+                  <X className="w-3.5 h-3.5" aria-hidden="true" />
+                </button>
+              </div>
             </div>
 
-            {/* Section 1: Modern Base Quick Presets & Tile Source */}
+            {/* Section 1: Tile Source */}
             <div className="space-y-2.5">
-              <div className="flex items-center justify-between gap-2">
-                <span className="text-[11px] font-semibold text-[#57524C]">Modern Base Layer</span>
-                {/* biome-ignore lint/a11y/useSemanticElements: flex button toggle group uses ARIA group instead of fieldset */}
-                <div className="flex gap-1" role="group" aria-label="Modern base layer">
-                  {BASE_LAYERS.map((layer) => {
-                    const active = baseLayerId === layer.id;
-                    return (
-                      <button
-                        key={layer.id}
-                        type="button"
-                        aria-pressed={active}
-                        onClick={() => setBaseLayerId(layer.id)}
-                        className={`px-2.5 py-1 min-h-[32px] rounded-lg text-xs font-semibold border whitespace-nowrap transition-colors cursor-pointer ${
-                          active
-                            ? 'bg-[#2B3A4A] text-white border-[#2B3A4A]'
-                            : 'bg-[#F7F4EE] text-[#57524C] border-control-border hover:bg-[#EFEAE0]'
-                        }`}
-                      >
-                        {layer.shortLabel}
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-
               <div className="flex items-center justify-between gap-2">
                 <span className="text-[11px] font-semibold text-[#57524C]">Map Tile Source</span>
                 {/* biome-ignore lint/a11y/useSemanticElements: flex button toggle group uses ARIA group */}
@@ -3606,7 +3637,7 @@ function HistoricMapTab({
           </a>
           <div
             ref={mapWrapperRef}
-            className="relative isolate z-0 w-full h-[clamp(320px,45svh,380px)] sm:h-[500px] lg:h-auto lg:flex-1 lg:min-h-0 bg-[#EFEAE0]"
+            className="relative isolate z-0 w-full h-[clamp(360px,56svh,490px)] sm:h-[500px] lg:h-auto lg:flex-1 lg:min-h-0 bg-[#EFEAE0]"
           >
             {/* biome-ignore lint/a11y/useSemanticElements: Leaflet map container div exposes ARIA region landmark */}
             <div

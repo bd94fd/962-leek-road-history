@@ -94,7 +94,7 @@ describe('MAP_LANDMARKS & GUIDED_TOUR_STOPS data integrity', () => {
     const sourceIds = new Set(Object.keys(SOURCES));
     const landmarkIds = new Set(MAP_LANDMARKS.map((lm) => lm.id));
 
-    expect(manifestFiles.size).toBe(305);
+    expect(manifestFiles.size).toBe(313);
     expect(MAP_LANDMARKS.length).toBeGreaterThanOrEqual(40);
     expect(GUIDED_TOUR_STOPS).toHaveLength(6);
 
@@ -309,10 +309,8 @@ describe('Guided Era Tour interaction in HistoricMapTab', () => {
     const stop6Pill = within(tourBeforePrev).getByRole('button', { name: /6\.\s*2009–2026/i });
     await user.click(stop6Pill);
     expect(slider.value).toBe('0');
-    await user.click(screen.getByRole('button', { name: /Layers & Filters/i }));
-    expect(
-      screen.getByRole('button', { name: 'Aerial Satellite' }).getAttribute('aria-pressed')
-    ).toBe('true');
+    const baseSelect = document.getElementById('historic-base-select') as HTMLSelectElement;
+    expect(baseSelect.value).toBe('esri-aerial');
     const nextAtEnd = within(tourBeforePrev).getByRole('button', { name: 'Next' });
     expect(nextAtEnd.getAttribute('aria-disabled')).toBe('true');
     expect(nextAtEnd.hasAttribute('disabled')).toBe(false);

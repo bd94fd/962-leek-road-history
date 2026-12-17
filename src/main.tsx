@@ -2,6 +2,7 @@ import { StrictMode } from 'react';
 import { createRoot, hydrateRoot } from 'react-dom/client';
 import './index.css';
 import App from './App';
+import { RootErrorBoundary } from './components/RootErrorBoundary';
 import { parseHashState } from './utils/hashState';
 
 const rootEl = document.getElementById('root');
@@ -11,7 +12,9 @@ if (!rootEl) {
 
 const app = (
   <StrictMode>
-    <App />
+    <RootErrorBoundary>
+      <App />
+    </RootErrorBoundary>
   </StrictMode>
 );
 
