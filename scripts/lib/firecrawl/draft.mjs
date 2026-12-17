@@ -136,10 +136,8 @@ export function buildFirecrawlDraft(result, options = {}) {
   const archiveReference =
     options.archiveReference ?? `Firecrawl ${result.mode}: ${title.slice(0, 120)}`;
   const sourceCitation = `Firecrawl ${result.mode} draft from ${canonicalUrl} (unconfirmed; requires human archival verification)`;
-  const sourceIds =
-    Array.isArray(options.sourceIds) && options.sourceIds.length > 0
-      ? options.sourceIds
-      : ['firecrawl_unverified_lead'];
+  const hasExplicitSourceIds = Array.isArray(options.sourceIds) && options.sourceIds.length > 0;
+  const sourceIds = hasExplicitSourceIds ? options.sourceIds : ['unverified_firecrawl_draft'];
   const definedSourceIds = options.definedSourceIds ?? loadDefinedSourceIds();
 
   const draft = {

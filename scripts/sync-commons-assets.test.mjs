@@ -1,9 +1,17 @@
+// @vitest-environment node
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import sharp from 'sharp';
 import { afterEach, describe, expect, it } from 'vitest';
-import { isApprovedLicense, normalizeLicense, syncCommonsAssets } from './sync-commons-assets.mjs';
+import {
+  isApprovedLicense,
+  isRawCatalogCreator,
+  normalizeCreator,
+  normalizeLicense,
+  normalizeLicenseUrl,
+  syncCommonsAssets,
+} from './sync-commons-assets.mjs';
 
 const tempDirs = [];
 
@@ -134,5 +142,120 @@ describe('sync-commons-assets', () => {
     expect(merged.sourceId).toBe('preserved_source_id');
     expect(merged.focalPosition).toBe('center 25%');
     expect(merged.disableAutoTrim).toBe(true);
+  });
+
+  it('falls back to clean creatorFallback for raw library catalog strings under 140 chars and omits licenseUrl for Public domain / CC0', async () => {
+    expect(isRawCatalogCreator('[Stevens, Henry] - Draughtsman')).toBe(true);
+    expect(
+      isRawCatalogCreator(
+        'Greenwood, Charles Greenwood, John, 1791-1867 J. & C. Walker (Firm) Walker, John, 1786-1873 Creighton, Richard Neele, Josiah'
+      )
+    ).toBe(true);
+    expect(isRawCatalogCreator('Henry Stevens (Draughtsman)')).toBe(false);
+    expect(isRawCatalogCreator('Charles & John Greenwood and J. & C. Walker')).toBe(false);
+
+    expect(normalizeCreator('[Stevens, Henry] - Draughtsman', 'Henry Stevens (Draughtsman)')).toBe(
+      'Henry Stevens (Draughtsman)'
+    );
+    expect(
+      normalizeCreator(
+        'Greenwood, Charles Greenwood, John, 1791-1867 J. & C. Walker (Firm) Walker, John, 1786-1873 Creighton, Richard Neele, Josiah',
+        'Charles & John Greenwood and J. & C. Walker'
+      )
+    ).toBe('Charles & John Greenwood and J. & C. Walker');
+
+    expect(
+      normalizeLicenseUrl(
+        'https://creativecommons.org/publicdomain/zero/1.0/deed.en',
+        undefined,
+        'Public domain'
+      )
+    ).toBeUndefined();
+    expect(
+      normalizeLicenseUrl('https://creativecommons.org/licenses/by/4.0/', undefined, 'CC BY 4.0')
+    ).toBe('https://creativecommons.org/licenses/by/4.0/');
+
+    const dir = makeTempDir();
+    const imagesDir = path.join(dir, 'images');
+    fs.mkdirSync(imagesDir, { recursive: true });
+
+    const jpegBuffer = await sharp({
+      create: { width: 16, height: 16, channels: 3, background: { r: 100, g: 110, b: 120 } },
+    })
+      .jpeg()
+      .toBuffer();
+
+    const catalogPath = path.join(dir, 'commonsSources.json');
+    const manifestPath = path.join(dir, 'imageManifest.json');
+
+    fs.writeFileSync(
+      catalogPath,
+      JSON.stringify([
+        {
+          file: 'commons_test_catalog_pd.jpg',
+          commonsTitle: 'File:Test_Catalog_PD.jpg',
+          caption: 'Historic map test entry',
+          alt: 'Detailed archival alt description exceeding forty characters for schema compliance',
+          category: 'Maps & Aerials',
+          source: 'British Library / Wikimedia Commons',
+          archiveRef: 'Commons Test PD 1',
+          sourceId: 'commons_test_catalog_pd',
+          dateFallback: '1837',
+          creatorFallback: 'Henry Stevens (Draughtsman)',
+          licenseFallback: 'Public domain',
+          sourceUrl: 'https://commons.wikimedia.org/wiki/File:Test_Catalog_PD.jpg',
+        },
+      ])
+    );
+    fs.writeFileSync(manifestPath, JSON.stringify([]));
+
+    const mockFetch = async (url) => {
+      if (url.startsWith('https://commons.wikimedia.org/w/api.php')) {
+        return new Response(
+          JSON.stringify({
+            query: {
+              pages: [
+                {
+                  title: 'File:Test_Catalog_PD.jpg',
+                  imageinfo: [
+                    {
+                      url: 'https://upload.wikimedia.org/wikipedia/commons/test-pd.jpg',
+                      extmetadata: {
+                        LicenseShortName: { value: 'CC0' },
+                        LicenseUrl: {
+                          value: 'https://creativecommons.org/publicdomain/zero/1.0/deed.en',
+                        },
+                        Artist: { value: '[Stevens, Henry] - Draughtsman' },
+                        DateTimeOriginal: { value: '1837' },
+                      },
+                    },
+                  ],
+                },
+              ],
+            },
+          }),
+          { status: 200, headers: { 'content-type': 'application/json' } }
+        );
+      }
+      if (url === 'https://upload.wikimedia.org/wikipedia/commons/test-pd.jpg') {
+        return new Response(jpegBuffer, { status: 200 });
+      }
+      throw new Error(`Unexpected fetch URL: ${url}`);
+    };
+
+    const result = await syncCommonsAssets({
+      catalogPath,
+      manifestPath,
+      publicImagesDir: imagesDir,
+      fetchImpl: mockFetch,
+      syncDossier: false,
+      silent: true,
+    });
+
+    const synced = result.manifest[0];
+    expect(synced.creator).toBe('Henry Stevens (Draughtsman)');
+    expect(synced.license).toBe('Public domain');
+    expect(synced.licenseUrl).toBeUndefined();
+    expect(synced.sourceId).toBe('commons_test_catalog_pd');
   });
 });

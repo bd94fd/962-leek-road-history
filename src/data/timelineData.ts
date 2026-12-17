@@ -417,7 +417,7 @@ export const TIMELINE: TimelineEvent[] = [
   },
   {
     id: '1864-finney-gardens',
-    year: '1864–1935',
+    year: '1864–1942',
     era: 'Victorian',
     title: 'Finney Gardens Pleasure Grounds, Events & 1925–1935 Tipping',
     detail:

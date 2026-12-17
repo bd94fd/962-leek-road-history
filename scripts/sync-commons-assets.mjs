@@ -90,7 +90,43 @@ export function normalizeLicense(rawLicense, fallbackLicense) {
   return candidate;
 }
 
-export function normalizeLicenseUrl(rawUrl, fallbackUrl) {
+export function isRawCatalogCreator(rawCreator) {
+  const value = String(rawCreator || '').trim();
+  if (!value) return false;
+  // Bracketed library catalog format, e.g. "[Stevens, Henry] - Draughtsman"
+  if (/^\[[^[\]]+,\s*[^[\]]+\]\s*[-–—]\s*\S+/i.test(value)) {
+    return true;
+  }
+  // Unseparated multi-author life-date dump, e.g. "Greenwood, Charles Greenwood, John, 1791-1867 J. & C. Walker (Firm) ..."
+  const lifeDateMatches = value.match(/\b\d{4}[-–]\d{4}\b/g);
+  const surnameCommaMatches = value.match(/[A-Z][a-z]+,\s+[A-Z][a-z]+/g);
+  if (
+    ((lifeDateMatches && lifeDateMatches.length >= 2) || /\(Firm\)/i.test(value)) &&
+    surnameCommaMatches &&
+    surnameCommaMatches.length >= 2 &&
+    !value.includes(';')
+  ) {
+    return true;
+  }
+  return false;
+}
+
+export function normalizeCreator(apiCreator, creatorFallback) {
+  const cleanedApi = stripHtml(apiCreator);
+  const cleanedFallback = String(creatorFallback || '').trim();
+  if (!cleanedApi) {
+    return cleanedFallback || 'Unknown';
+  }
+  if (cleanedFallback && (cleanedApi.length > 140 || isRawCatalogCreator(cleanedApi))) {
+    return cleanedFallback;
+  }
+  return cleanedApi;
+}
+
+export function normalizeLicenseUrl(rawUrl, fallbackUrl, normalizedLicense) {
+  if (normalizedLicense === 'Public domain') {
+    return undefined;
+  }
   const candidate = String(rawUrl || fallbackUrl || '').trim();
   if (!candidate) return undefined;
   const httpsUrl = candidate.replace(/^http:\/\//i, 'https://');
@@ -510,11 +546,13 @@ export async function syncCommonsAssets(options = {}) {
     }
     const apiLicense = normalizeLicense(rawApiLicense, item.licenseFallback);
 
-    const apiCreator = stripHtml(meta.Artist?.value) || item.creatorFallback || 'Unknown';
-    const creator =
-      apiCreator.length > 140 && item.creatorFallback ? item.creatorFallback : apiCreator;
+    const creator = normalizeCreator(meta.Artist?.value, item.creatorFallback);
     const date = normalizeDate(meta.DateTimeOriginal?.value, item.dateFallback);
-    const licenseUrl = normalizeLicenseUrl(meta.LicenseUrl?.value, item.licenseUrlFallback);
+    const licenseUrl = normalizeLicenseUrl(
+      meta.LicenseUrl?.value,
+      item.licenseUrlFallback,
+      apiLicense
+    );
 
     return {
       item,

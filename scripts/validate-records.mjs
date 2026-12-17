@@ -180,6 +180,30 @@ export function validateArchivalDataset(dataset, schema, definedSourceIds, sourc
         record?.transcriptionStatus === 'verified' || record?.evidenceConfidence === 'verified';
       if (isVerifiedTranscription) {
         checkSourceTier(record?.sourceIds, loc);
+        if (record?.repositoryCode === 'WEB_SECONDARY') {
+          errors.push(
+            `${loc}: verified record cannot use repositoryCode "WEB_SECONDARY" (quarantine in src/data/secondaryLeads.json)`
+          );
+        }
+        if (sourceMetaById && typeof record?.sourceUrl === 'string' && record.sourceUrl.trim()) {
+          const normalizedRecordUrl = record.sourceUrl.trim();
+          const matchingSources = [...sourceMetaById.values()].filter(
+            (meta) => meta?.url === normalizedRecordUrl
+          );
+          const isSecondaryWebHost =
+            /^https?:\/\/(?:www\.)?(?:oldvelodromes\.co\.uk|tandfonline\.com|thepotteries\.org)\b/i.test(
+              normalizedRecordUrl
+            );
+          if (
+            isSecondaryWebHost &&
+            matchingSources.length > 0 &&
+            matchingSources.every((meta) => meta?.sourceTier === 'secondary')
+          ) {
+            errors.push(
+              `${loc}.sourceUrl: verified record cannot use a secondary-tier web sourceUrl ("${normalizedRecordUrl}")`
+            );
+          }
+        }
         if (
           typeof record?.sourceCitation === 'string' &&
           PENDING_VERIFICATION_TEXT_REGEX.test(record.sourceCitation)

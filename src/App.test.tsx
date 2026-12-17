@@ -210,7 +210,11 @@ describe('962 Leek Road House History Archive — core shell, navigation & Explo
       within(houseTablist).getByRole('tab', { name: 'Overview' }).getAttribute('aria-selected')
     ).toBe('true');
 
-    const houseTabExpectations: { tabName: string; heading: string; content: RegExp }[] = [
+    const houseTabExpectations: {
+      tabName: string | RegExp;
+      heading: string | RegExp;
+      content: RegExp;
+    }[] = [
       {
         tabName: 'Terrace (41 Bays)',
         heading: 'Terrace Block Geometry (21 + 20 Bays)',
@@ -230,6 +234,11 @@ describe('962 Leek Road House History Archive — core shell, navigation & Explo
         tabName: 'Checklist',
         heading: 'Decisive Offline Archive Checklist',
         content: /Order TNA 1910 Valuation Survey/i,
+      },
+      {
+        tabName: /^Sources \(/,
+        heading: /Sources & Repositories/i,
+        content: /Showing 1–/,
       },
     ];
 
@@ -481,6 +490,14 @@ describe('962 Leek Road House History Archive — core shell, navigation & Explo
     let sectionsAtPrint = 0;
     let fallbacksAtPrint = -1;
     const originalPrint = window.print;
+    const originalCompleteDesc = Object.getOwnPropertyDescriptor(
+      HTMLImageElement.prototype,
+      'complete'
+    );
+    const originalDecodeDesc = Object.getOwnPropertyDescriptor(
+      HTMLImageElement.prototype,
+      'decode'
+    );
     const printSpy = vi.fn(() => {
       sectionsAtPrint = document.querySelectorAll('.print-section').length;
       fallbacksAtPrint = document.querySelectorAll('[data-testid="tab-loading-fallback"]').length;
@@ -489,6 +506,15 @@ describe('962 Leek Road House History Archive — core shell, navigation & Explo
       configurable: true,
       writable: true,
       value: printSpy,
+    });
+    Object.defineProperty(HTMLImageElement.prototype, 'complete', {
+      configurable: true,
+      get: () => true,
+    });
+    Object.defineProperty(HTMLImageElement.prototype, 'decode', {
+      configurable: true,
+      writable: true,
+      value: () => Promise.resolve(),
     });
 
     try {
@@ -525,6 +551,16 @@ describe('962 Leek Road House History Archive — core shell, navigation & Explo
         writable: true,
         value: originalPrint,
       });
+      if (originalCompleteDesc) {
+        Object.defineProperty(HTMLImageElement.prototype, 'complete', originalCompleteDesc);
+      } else {
+        delete (HTMLImageElement.prototype as { complete?: unknown }).complete;
+      }
+      if (originalDecodeDesc) {
+        Object.defineProperty(HTMLImageElement.prototype, 'decode', originalDecodeDesc);
+      } else {
+        delete (HTMLImageElement.prototype as { decode?: unknown }).decode;
+      }
     }
   });
 

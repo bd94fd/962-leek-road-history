@@ -1,6 +1,7 @@
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
+import { isRawCatalogCreator as isRawCatalogCreatorString } from './sync-commons-assets.mjs';
 import { escapeMarkdownAlt, extractSection4dSlideFiles } from './sync-dossier-captions.mjs';
 import { validateAgainstSchema } from './validate-records.mjs';
 
@@ -243,10 +244,35 @@ manifestEntries.forEach((entry, index) => {
   validateOptionalHttpsUrl(entry.sourceUrl, 'sourceUrl', `${ctx} (${file || 'unknown'})`);
   validateOptionalHttpsUrl(entry.licenseUrl, 'licenseUrl', `${ctx} (${file || 'unknown'})`);
 
-  const expectedLicenseUrl =
-    typeof entry.license === 'string'
-      ? CANONICAL_LICENSE_URLS.get(entry.license.trim())
-      : undefined;
+  if (typeof entry.sourceId !== 'string' || !entry.sourceId.trim()) {
+    addError(`${ctx} (${file || 'unknown'}): missing or empty required "sourceId"`);
+  }
+
+  if (
+    typeof entry.sourceUrl === 'string' &&
+    /^https?:\/\/thepotteries\.org\//i.test(entry.sourceUrl.trim())
+  ) {
+    addError(
+      `${ctx} (${file || 'unknown'}): non-canonical thepotteries.org URL "${entry.sourceUrl}" (use https://www.thepotteries.org/)`
+    );
+  }
+
+  if (typeof entry.creator === 'string' && isRawCatalogCreatorString(entry.creator)) {
+    addError(
+      `${ctx} (${file || 'unknown'}): raw library catalog string in creator "${entry.creator}"`
+    );
+  }
+
+  const trimmedLicense = typeof entry.license === 'string' ? entry.license.trim() : '';
+  if (trimmedLicense === 'Public domain' && entry.licenseUrl) {
+    addError(
+      `${ctx} (${file || 'unknown'}): license "Public domain" must omit licenseUrl (got "${entry.licenseUrl}")`
+    );
+  }
+
+  const expectedLicenseUrl = trimmedLicense
+    ? CANONICAL_LICENSE_URLS.get(trimmedLicense)
+    : undefined;
   if (expectedLicenseUrl && entry.licenseUrl !== expectedLicenseUrl) {
     addError(
       `${ctx} (${file || 'unknown'}): license "${entry.license}" must use canonical licenseUrl "${expectedLicenseUrl}" (got "${entry.licenseUrl ?? 'undefined'}")`
@@ -291,9 +317,22 @@ if (!fs.existsSync(COMMONS_SOURCES_PATH)) {
           typeof entry.licenseFallback === 'string'
             ? CANONICAL_LICENSE_URLS.get(entry.licenseFallback.trim())
             : undefined;
+        if (entry.licenseFallback === 'Public domain' && entry.licenseUrlFallback) {
+          addError(
+            `${ctx} (${file}): licenseFallback "Public domain" must omit licenseUrlFallback (got "${entry.licenseUrlFallback}")`
+          );
+        }
         if (expectedLicUrl && entry.licenseUrlFallback !== expectedLicUrl) {
           addError(
             `${ctx} (${file}): licenseFallback "${entry.licenseFallback}" must use canonical licenseUrlFallback "${expectedLicUrl}" (got "${entry.licenseUrlFallback ?? 'undefined'}")`
+          );
+        }
+        if (
+          typeof entry.creatorFallback === 'string' &&
+          isRawCatalogCreatorString(entry.creatorFallback)
+        ) {
+          addError(
+            `${ctx} (${file}): raw library catalog string in creatorFallback "${entry.creatorFallback}"`
           );
         }
         const manifestEntry = manifestByFileForCommons.get(file);

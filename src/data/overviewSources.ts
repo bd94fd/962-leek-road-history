@@ -214,7 +214,7 @@ export const OVERVIEW_SOURCES = {
     repository: 'British Geological Survey',
     sourceTier: 'official',
     archiveRef: 'SJ84NE568–SJ84NE571 (1973)',
-    url: 'https://shop.bgs.ac.uk/GeoRecords/',
+    url: 'https://ogcapi.bgs.ac.uk/collections/onshoreboreholeindex/items?reference=SJ84NE568',
     accessNote: 'Confidential / unrecorded-depth logs available via BGS GeoRecords request.',
   },
   bgs_boreholes_1974_sewer: {
@@ -223,7 +223,7 @@ export const OVERVIEW_SOURCES = {
     repository: 'British Geological Survey',
     sourceTier: 'official',
     archiveRef: 'SJ84NE685–SJ84NE687 (1974)',
-    url: 'https://shop.bgs.ac.uk/GeoRecords/',
+    url: 'https://ogcapi.bgs.ac.uk/collections/onshoreboreholeindex/items?reference=SJ84NE685',
     accessNote: 'Unrecorded-depth sewer investigation logs available via BGS GeoRecords request.',
   },
   bgs_boreholes_1981_1044: {
@@ -232,7 +232,7 @@ export const OVERVIEW_SOURCES = {
     repository: 'British Geological Survey',
     sourceTier: 'official',
     archiveRef: 'SJ84NE950–SJ84NE951 (1981)',
-    url: 'https://shop.bgs.ac.uk/GeoRecords/',
+    url: 'https://ogcapi.bgs.ac.uk/collections/onshoreboreholeindex/items?reference=SJ84NE950',
     accessNote: 'Unrecorded-depth borehole logs available via BGS GeoRecords request.',
   },
   planning_caldon_conservation_21: {

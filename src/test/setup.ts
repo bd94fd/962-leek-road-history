@@ -1,23 +1,39 @@
-import { cleanup } from '@testing-library/react';
+import { cleanup, configure } from '@testing-library/react';
 import { afterEach } from 'vitest';
+
+configure({ asyncUtilTimeout: 5000 });
+
+const LOOPBACK_HOSTS = new Set(['localhost', '127.0.0.1', '::1', '[::1]']);
 
 const originalFetch = globalThis.fetch;
 if (typeof originalFetch === 'function') {
   globalThis.fetch = ((input: Parameters<typeof fetch>[0], init?: Parameters<typeof fetch>[1]) => {
     const rawUrl =
       typeof input === 'string' ? input : input instanceof URL ? input.href : input.url;
-    if (/^https?:\/\/discovery\.nationalarchives\.gov\.uk\b/i.test(rawUrl)) {
-      return Promise.reject(
-        new Error(
-          `Offline test guard blocked live network call to TNA Discovery: ${rawUrl}. Pass resolveHierarchy: false or mock fetchImpl.`
-        )
-      );
+    if (/^https?:\/\//i.test(rawUrl)) {
+      let hostname = '';
+      try {
+        hostname = new URL(rawUrl).hostname.toLowerCase();
+      } catch {
+        hostname = '';
+      }
+      if (!LOOPBACK_HOSTS.has(hostname)) {
+        return Promise.reject(
+          new Error(
+            `Offline test guard blocked live network call to non-loopback host: ${rawUrl}. Mock fetch or pass fetchImpl.`
+          )
+        );
+      }
     }
     return originalFetch(input, init);
   }) as typeof fetch;
 }
 
 afterEach(() => {
-  cleanup();
-  localStorage.clear();
+  if (typeof document !== 'undefined') {
+    cleanup();
+  }
+  if (typeof localStorage !== 'undefined' && typeof localStorage.clear === 'function') {
+    localStorage.clear();
+  }
 });

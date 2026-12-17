@@ -359,7 +359,7 @@ export const SOURCES = {
     repository: 'The National Archives / FamilySearch',
     sourceTier: 'secondary',
     archiveRef: 'TNA RG 14 (FamilySearch XW76-CBT)',
-    url: 'https://discovery.nationalarchives.gov.uk/details/r/C13339',
+    url: 'https://www.familysearch.org/ark:/61903/1:1:XW76-CBT',
     accessNote:
       'Original schedule at The National Archives; indexed on FamilySearch (ARK XW76-CBT).',
   },
@@ -370,7 +370,7 @@ export const SOURCES = {
     sourceTier: 'primary',
     archiveRef:
       'D4452/2/3/1/15; D4452/2/3/1/1–19 (incl. /1/1, /1/2, /1/3, /1/4, /1/5, /1/6, /1/8, /1/9, /1/10, /1/11, /1/12, /1/13, /1/14, /1/16, /1/17, /1/18, /1/19)',
-    url: 'https://discovery.nationalarchives.gov.uk/details/r/4d86ffa9-b175-4839-a23d-c591766a8554',
+    url: 'https://discovery.nationalarchives.gov.uk/results/r?_q=D4452%2F2%2F3%2F1',
     accessNote:
       'Offline deeds at Staffordshire History Centre, Stafford. Deeds D4452/2/3/1/10 (31 Jan 1963) and D4452/2/3/1/11 (15 May 1964) record the 1963–1964 conveyancing recital transition from Abbey Road to Leek Road following the early-1950s (by Nov 1953) municipal street renumbering; series runs through D4452/2/3/1/19 (1970).',
   },
@@ -1237,14 +1237,6 @@ export const SOURCES = {
     sourceTier: 'primary',
     archiveRef: 'Geograph 6370349',
     url: 'https://commons.wikimedia.org/wiki/File:Winding_hole_near_Birches_Head,_Stoke-on-Trent_-_geograph.org.uk_-_6370349.jpg',
-  },
-  firecrawl_unverified_lead: {
-    id: 'firecrawl_unverified_lead',
-    label: 'Firecrawl Unverified Web Research Draft (Secondary Lead)',
-    repository: 'Web Secondary Research Pipeline',
-    sourceTier: 'secondary',
-    accessNote:
-      'Placeholder sourceId for unconfirmed Firecrawl research drafts awaiting human primary-source verification.',
   },
   // --- Phase 2B-1: Turnpike, Statutory Ward, Tramway, Bridge & Depot Records ---
   yhl_po_pu_1771_11g3n135: {
@@ -5534,22 +5526,6 @@ export const SOURCES = {
     accessNote:
       'Offline OS National Grid Six-Inch sheet covering eastern Bucknall and Abbey Hulton; held at TNA Kew.',
   },
-  opendomesday_bucknall_1086: {
-    id: 'opendomesday_bucknall_1086',
-    label: 'Open Domesday — Bucknall, Pirehill Hundred (1086)',
-    repository: 'Open Domesday (Phillimore Domesday Book, Staffs 1,34)',
-    sourceTier: 'primary',
-    archiveRef: 'Domesday Book, Staffordshire 1,34 (SJ9047)',
-    url: 'https://opendomesday.org/place/SJ9047/bucknall/',
-  },
-  bho_vch_hulton_abbey: {
-    id: 'bho_vch_hulton_abbey',
-    label: 'Victoria County History — The Abbey of Hulton (1219–1538)',
-    repository: 'British History Online (VCH Staffordshire Vol. 3, pp. 235–237)',
-    sourceTier: 'secondary',
-    archiveRef: 'VCH Staffs Vol. 3, pp. 235–237 (1970)',
-    url: 'https://www.british-history.ac.uk/vch/staffs/vol3/pp235-237',
-  },
   thepotteries_abbey_hulton_early: {
     id: 'thepotteries_abbey_hulton_early',
     label: 'thepotteries.org — Abbey Hulton Manor, Dissolution & 1666 Hearth Tax',
@@ -5597,6 +5573,642 @@ export const SOURCES = {
     sourceTier: 'official',
     archiveRef: 'BGS Lexicon PMCM / Sheet 123 (Stoke-on-Trent)',
     url: 'https://earthwise.bgs.ac.uk/index.php/Pennine_Middle_Coal_Measures_Formation',
+  },
+  // --- Wave 18: Backfilled Gallery Image Sources (74 previously unlinked images) ---
+  pasttrack_38931: {
+    id: 'pasttrack_38931',
+    label:
+      'October 1964 Bert Bentley view west from Bucknall Park toward Trent Terrace rear (38931) (October 1964, Bert Bentley)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 38931 (SD1480/193-13)',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=38931',
+  },
+  pasttrack_38893: {
+    id: 'pasttrack_38893',
+    label:
+      'October 1964 Bert Bentley Bucknall Park bowling greens showing Trent Terrace rear roofline (38893) (October 1964, Bert Bentley)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 38893 (SD1480/193-10)',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=38893',
+  },
+  bfa_epw036109: {
+    id: 'bfa_epw036109',
+    label: 'Britain from Above — EPW036109 Hanley toward Bucknall Ridge (July 1931, Aerofilms Ltd)',
+    repository: 'Historic England / Britain from Above (Aerofilms)',
+    sourceTier: 'primary',
+    archiveRef: 'EPW036109',
+    url: 'https://www.britainfromabove.org.uk/image/epw036109?ref=22474',
+  },
+  bfa_sj898477_coverage: {
+    id: 'bfa_sj898477_coverage',
+    label: 'Britain from Above — Aerofilms Map Search Coverage around SJ898477',
+    repository: 'Historic England / Britain from Above',
+    sourceTier: 'official',
+    archiveRef: 'BFA SJ898477 coverage',
+    url: 'https://www.britainfromabove.org.uk/en/map?country=england&county=staffordshire&x=389800&y=347700&zoom=6',
+  },
+  thepotteries_abbey_hulton_os_extracts: {
+    id: 'thepotteries_abbey_hulton_os_extracts',
+    label: 'thepotteries.org — Abbey Hulton & Leek Road OS 25-inch Extracts (1880, 1900 & 1940)',
+    repository: 'Ordnance Survey / thepotteries.org',
+    sourceTier: 'secondary',
+    archiveRef: 'OS 25-inch Staffs XII.14 (1880, 1900 & 1940 extracts)',
+    url: 'https://www.thepotteries.org/streets/abbey_hulton.htm',
+  },
+  osm_corridor_overview_sj898477: {
+    id: 'osm_corridor_overview_sj898477',
+    label:
+      'OpenStreetMap Corridor Overview — Holdcroft, River Trent Bridge & Bucknall Park (SJ 898 477)',
+    repository: 'OpenStreetMap Contributors',
+    sourceTier: 'secondary',
+    archiveRef: 'OSM SJ 898 477 corridor',
+    url: 'https://www.openstreetmap.org/#map=16/53.0265/-2.1528',
+  },
+  sabre_maps_os_sheets: {
+    id: 'sabre_maps_os_sheets',
+    label: 'SABRE Maps — OS 1:25,000 SJ84 (Mar 1951) & OS One-Inch Sheet 110 (1960)',
+    repository: 'Ordnance Survey / SABRE Maps',
+    sourceTier: 'secondary',
+    archiveRef: 'OS 1:25,000 SJ84 Rev B (Mar 1951) & OS One-Inch Sheet 110 (1960)',
+    url: 'https://www.sabre-roads.org.uk/maps/',
+  },
+  pasttrack_38858: {
+    id: 'pasttrack_38858',
+    label:
+      'Past Track 38858: Finney Gardens police athletic ground, October 1964 (October 1964, Bert Bentley)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 38858',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=38858',
+  },
+  pasttrack_38988: {
+    id: 'pasttrack_38988',
+    label:
+      "George Edwards' Flint Mill on the River Trent mill race near Finney Gardens, c.1964 (Past Track 38988) (c.1964, Bert Bentley)",
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 38988',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=38988',
+  },
+  pasttrack_38824: {
+    id: 'pasttrack_38824',
+    label:
+      'Abbey Lane looking north from Heath House Lane — old Hanley & Bucknall Colliery ground on right, October 1964 (Past Track 38824) (October 1964, Bert Bentley)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 38824',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=38824',
+  },
+  pasttrack_39146: {
+    id: 'pasttrack_39146',
+    label:
+      'Western end of Werrington Road with Finney Gardens behind hoardings on left, c.1964 (Past Track 39146) (c.1964, Bert Bentley)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 39146',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=39146',
+  },
+  pasttrack_33078: {
+    id: 'pasttrack_33078',
+    label:
+      'River Trent meandering south towards Bucknall from the Leek Road railway bridge, June 1964 (Past Track 33078) (June 1964, Bert Bentley)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 33078 (SD1480/029-08)',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=33078',
+  },
+  commons_1836_osd_346_stoke: {
+    id: 'commons_1836_osd_346_stoke',
+    label:
+      '1836 Ordnance Survey Drawing — City of Stoke-on-Trent (OSD 346, pre-railway Bucknall & Hanley corridor) (1836, Henry Stevens (Draughtsman))',
+    repository: 'British Library / Wikimedia Commons',
+    sourceTier: 'primary',
+    archiveRef: 'British Library OSD 346',
+    url: 'https://commons.wikimedia.org/wiki/File:Ordnance_Survey_Drawings_-_City_Of_Stoke_On_Trent_(OSD_346).jpg',
+  },
+  commons_1883_1894_os_six_inch_staffs_012_sw: {
+    id: 'commons_1883_1894_os_six_inch_staffs_012_sw',
+    label:
+      '1883–1894 Ordnance Survey Six-Inch Sheet Staffordshire 012-SW (Hanley, Bucknall & Biddulph Valley line) (1883–1894, Ordnance Survey)',
+    repository: 'Ordnance Survey / Wikimedia Commons',
+    sourceTier: 'primary',
+    archiveRef: 'OS Six-Inch Staffordshire 012-SW',
+    url: 'https://commons.wikimedia.org/wiki/File:Map_of_Staffordshire_OS_Map_name_012-SW,_Ordnance_Survey,_1883-1894.tiff',
+  },
+  commons_1947_os_one_inch_sheet_110: {
+    id: 'commons_1947_os_one_inch_sheet_110',
+    label:
+      '1947 Ordnance Survey One-Inch Sheet 110 (Stoke-on-Trent) showing Leek Road corridor prior to 1950s renumbering (1947, Director General of the Ordnance Survey, UK)',
+    repository: 'Ordnance Survey / Wikimedia Commons',
+    sourceTier: 'primary',
+    archiveRef: 'OS One-Inch Sheet 110 (1947)',
+    url: 'https://commons.wikimedia.org/wiki/File:Ordnance_Survey_One-Inch_Sheet_110_Stoke_on_Trent,_Published_1947.jpg',
+  },
+  commons_1979_stoniers_bus_ivy_house_bridge_7449824: {
+    id: 'commons_1979_stoniers_bus_ivy_house_bridge_7449824',
+    label:
+      'July 1979 Stoniers bus breasting the rise at Ivy House Bridge on the Leek Road corridor (Geograph 7449824) (July 1979, Alan Murray-Rust)',
+    repository: 'Wikimedia Commons / Geograph',
+    sourceTier: 'primary',
+    archiveRef: 'Geograph 7449824',
+    url: 'https://commons.wikimedia.org/wiki/File:Breasting_the_rise_%E2%80%93_1979_-_geograph.org.uk_-_7449824.jpg',
+  },
+  commons_2009_disused_railway_bridge_river_trent_1500192: {
+    id: 'commons_2009_disused_railway_bridge_river_trent_1500192',
+    label:
+      'Disused Biddulph Valley railway bridge over the River Trent near Bucknall Park (Geograph 1500192) (20 September 2009, John M)',
+    repository: 'Wikimedia Commons / Geograph',
+    sourceTier: 'primary',
+    archiveRef: 'Geograph 1500192',
+    url: 'https://commons.wikimedia.org/wiki/File:Disused_railway_bridge_over_the_River_Trent_-_geograph.org.uk_-_1500192.jpg',
+  },
+  commons_2011_goodwin_filling_the_ladle: {
+    id: 'commons_2011_goodwin_filling_the_ladle',
+    label:
+      'Filling the ladle at Goodwin Steel Castings (Ivy House Foundry, Hanley — established 1883) (26 January 2011, Goodwin Steel Castings)',
+    repository: 'Wikimedia Commons',
+    sourceTier: 'primary',
+    archiveRef: 'Commons: Filling the ladle.jpg',
+    url: 'https://commons.wikimedia.org/wiki/File:Filling_the_ladle.jpg',
+  },
+  commons_2020_bucknall_northwood_station_6486867: {
+    id: 'commons_2020_bucknall_northwood_station_6486867',
+    label:
+      'Bucknall & Northwood Station (disused) trackbed behind Trent Terrace, May 2020 (Geograph 6486867) (20 May 2020, Brian Deegan)',
+    repository: 'Wikimedia Commons / Geograph',
+    sourceTier: 'primary',
+    archiveRef: 'Geograph 6486867',
+    url: 'https://commons.wikimedia.org/wiki/File:Bucknall_%26_Northwood_Station_(Disused)_(geograph_6486867).jpg',
+  },
+  commons_1775_yates_north_staffordshire: {
+    id: 'commons_1775_yates_north_staffordshire',
+    label:
+      '1775 William Yates Map of North Staffordshire showing the pre-turnpike Bucknall, Hanley and River Trent corridor (1775, W Yates)',
+    repository: 'Wikimedia Commons',
+    sourceTier: 'primary',
+    archiveRef: 'Yates 1775 Map of North Staffordshire',
+    url: 'https://commons.wikimedia.org/wiki/File:Yates1775MapOfNorthStaffordshire.jpg',
+  },
+  commons_1818_1819_greenwood_walker_staffordshire: {
+    id: 'commons_1818_1819_greenwood_walker_staffordshire',
+    label:
+      '1818–1819 Greenwood & Walker Map of the County of Stafford surveying the Potteries, Bucknall and Trent Valley corridor (1818–1819, Charles & John Greenwood and J. & C. Walker)',
+    repository: 'Internet Archive / Wikimedia Commons',
+    sourceTier: 'primary',
+    archiveRef: 'Greenwood & Walker Staffordshire Map (1818–19)',
+    url: 'https://commons.wikimedia.org/wiki/File:Map_of_the_county_of_Stafford,_from_an_actual_survey_made_in_the_years_1818_%26_1819_..._Corrected_to_the_present_period_and_(IA_dr_map-of-the-county-of-stafford-from-an-actual-survey-made-in-the-years-1818-13302034).jpg',
+  },
+  commons_1913_wedgwood_staffordshire_pottery_map: {
+    id: 'commons_1913_wedgwood_staffordshire_pottery_map',
+    label:
+      '1913 Josiah C. Wedgwood historical map from Staffordshire Pottery and its History illustrating the Six Towns and Bucknall hinterland (1913, Wedgwood, Josiah C. (Josiah Clement), 1872-1943)',
+    repository: 'Internet Archive / Flickr Commons / Wikimedia Commons',
+    sourceTier: 'primary',
+    archiveRef: 'Wedgwood (1913) Staffordshire Pottery Map',
+    url: 'https://commons.wikimedia.org/wiki/File:Staffordshire_pottery_and_its_history_(1913)_(14586934407).jpg',
+  },
+  commons_1962_os_one_inch_sheet_110: {
+    id: 'commons_1962_os_one_inch_sheet_110',
+    label:
+      '1962 Ordnance Survey One-Inch Sheet 110 (Stoke-on-Trent) showing Leek Road, Bucknall Park and the Biddulph Valley line in its final passenger year (1962, Director General of the Ordnance Survey, UK)',
+    repository: 'Ordnance Survey / Wikimedia Commons',
+    sourceTier: 'primary',
+    archiveRef: 'OS One-Inch Sheet 110 (1962)',
+    url: 'https://commons.wikimedia.org/wiki/File:Ordnance_Survey_One-Inch_Sheet_110_Stoke-on-Trent,_Published_1962.jpg',
+  },
+  commons_2009_river_trent_bucknall_park_1501636: {
+    id: 'commons_2009_river_trent_bucknall_park_1501636',
+    label:
+      'River Trent flowing through Bucknall Park immediately east of Trent Terrace (Geograph 1501636) (20 September 2009, John M)',
+    repository: 'Wikimedia Commons / Geograph',
+    sourceTier: 'primary',
+    archiveRef: 'Geograph 1501636',
+    url: 'https://commons.wikimedia.org/wiki/File:River_Trent_in_Bucknall_Park_-_geograph.org.uk_-_1501636.jpg',
+  },
+  commons_2009_river_trent_waterside_park_1500142: {
+    id: 'commons_2009_river_trent_waterside_park_1500142',
+    label:
+      'River Trent leaving Waterside Park along the Bucknall valley corridor (Geograph 1500142) (20 September 2009, John M)',
+    repository: 'Wikimedia Commons / Geograph',
+    sourceTier: 'primary',
+    archiveRef: 'Geograph 1500142',
+    url: 'https://commons.wikimedia.org/wiki/File:River_Trent_leaving_the_Waterside_Park_-_geograph.org.uk_-_1500142.jpg',
+  },
+  commons_2018_river_trent_northwood_abbey_hulton_5748224: {
+    id: 'commons_2018_river_trent_northwood_abbey_hulton_5748224',
+    label:
+      'The River Trent valley corridor between Northwood and Abbey Hulton, Stoke-on-Trent (Geograph 5748224) (18 April 2018, Tim Heaton)',
+    repository: 'Wikimedia Commons / Geograph',
+    sourceTier: 'primary',
+    archiveRef: 'Geograph 5748224',
+    url: 'https://commons.wikimedia.org/wiki/File:The_River_Trent_between_Northwood_and_Abbey_Hulton,_Stoke-On-Trent_-_geograph.org.uk_-_5748224.jpg',
+  },
+  commons_2015_werrington_road_a52_4578288: {
+    id: 'commons_2015_werrington_road_a52_4578288',
+    label:
+      'Werrington Road (A52) at Bucknall near the historic Finney Gardens and Ruxley Road corridor (Geograph 4578288) (20 June 2015, JThomas)',
+    repository: 'Wikimedia Commons / Geograph',
+    sourceTier: 'primary',
+    archiveRef: 'Geograph 4578288',
+    url: 'https://commons.wikimedia.org/wiki/File:Werrington_Road_(A52)_-_geograph.org.uk_-_4578288.jpg',
+  },
+  commons_2014_a5009_junction_a52_4074863: {
+    id: 'commons_2014_a5009_junction_a52_4074863',
+    label:
+      'A5009 Leek Road junction with the A52 at Bucknall, Stoke-on-Trent (Geograph 4074863) (16 July 2014, Steve Fareham)',
+    repository: 'Wikimedia Commons / Geograph',
+    sourceTier: 'primary',
+    archiveRef: 'Geograph 4074863',
+    url: 'https://commons.wikimedia.org/wiki/File:A5009_junction_with_A52_Stoke_on_Trent_-_geograph.org.uk_-_4074863.jpg',
+  },
+  commons_2014_course_disused_railway_4068618: {
+    id: 'commons_2014_course_disused_railway_4068618',
+    label:
+      'Course of the disused Biddulph Valley railway behind the Leek Road corridor (Geograph 4068618) (12 July 2014, JThomas)',
+    repository: 'Wikimedia Commons / Geograph',
+    sourceTier: 'primary',
+    archiveRef: 'Geograph 4068618',
+    url: 'https://commons.wikimedia.org/wiki/File:Course_of_disused_railway_-_geograph.org.uk_-_4068618.jpg',
+  },
+  commons_2019_disused_railway_bridge_canal_6080362: {
+    id: 'commons_2019_disused_railway_bridge_canal_6080362',
+    label:
+      'Disused Biddulph Valley railway bridge crossing the Caldon Canal near Hanley and Bucknall (Geograph 6080362) (26 February 2019, Brian Deegan)',
+    repository: 'Wikimedia Commons / Geograph',
+    sourceTier: 'primary',
+    archiveRef: 'Geograph 6080362',
+    url: 'https://commons.wikimedia.org/wiki/File:Disused_railway_Bridge_crossing_the_Canal_-_geograph.org.uk_-_6080362.jpg',
+  },
+  commons_2018_bucknall_northwood_station_site: {
+    id: 'commons_2018_bucknall_northwood_station_site',
+    label:
+      'Overgrown site of Bucknall and Northwood railway station in 2018, immediately south of Trent Terrace (26 June 2018, JoshuaIsTheFalco)',
+    repository: 'Wikimedia Commons',
+    sourceTier: 'primary',
+    archiveRef: 'Commons: Bucknall & Northwood station site (2018)',
+    url: 'https://commons.wikimedia.org/wiki/File:Bucknall_and_Northwood_station_site_(overgrown)_in_2018_.jpg',
+  },
+  commons_2011_goodwin_castings_heat_treatment: {
+    id: 'commons_2011_goodwin_castings_heat_treatment',
+    label:
+      'Heavy steel castings fresh from the heat treatment furnace at Goodwin Steel Castings, Ivy House Foundry, Hanley (5 March 2011, Goodwin Steel Castings)',
+    repository: 'Wikimedia Commons',
+    sourceTier: 'primary',
+    archiveRef: 'Commons: Castings from heat treatment furnace (Goodwin)',
+    url: 'https://commons.wikimedia.org/wiki/File:Castings_fresh_from_the_heat_treatment_furnace.jpg',
+  },
+  commons_2009_river_trent_leaving_bucknall_park_1501676: {
+    id: 'commons_2009_river_trent_leaving_bucknall_park_1501676',
+    label:
+      'River Trent leaving Bucknall Park towards the River Trent Bridge at the south end of Trent Terrace (Geograph 1501676) (20 September 2009, John M)',
+    repository: 'Wikimedia Commons / Geograph',
+    sourceTier: 'primary',
+    archiveRef: 'Geograph 1501676',
+    url: 'https://commons.wikimedia.org/wiki/File:River_Trent_leaving_Bucknall_Park_-_geograph.org.uk_-_1501676.jpg',
+  },
+  commons_2009_river_trent_downstream_finney_gardens_1501736: {
+    id: 'commons_2009_river_trent_downstream_finney_gardens_1501736',
+    label:
+      'River Trent downstream of Finney Gardens along the Bucknall valley floor (Geograph 1501736) (20 September 2009, John M)',
+    repository: 'Wikimedia Commons / Geograph',
+    sourceTier: 'primary',
+    archiveRef: 'Geograph 1501736',
+    url: 'https://commons.wikimedia.org/wiki/File:River_Trent_downstream_of_Finney_Gardens_-_geograph.org.uk_-_1501736.jpg',
+  },
+  commons_2017_across_trent_valley_5579837: {
+    id: 'commons_2017_across_trent_valley_5579837',
+    label:
+      'View across the Trent Valley near Stoke-on-Trent overlooking the Bucknall and Abbey Hulton ridge (Geograph 5579837) (31 July 2015, Roger Kidd)',
+    repository: 'Wikimedia Commons / Geograph',
+    sourceTier: 'primary',
+    archiveRef: 'Geograph 5579837',
+    url: 'https://commons.wikimedia.org/wiki/File:Across_the_Trent_Valley_near_Stoke-on-Trent_-_geograph.org.uk_-_5579837.jpg',
+  },
+  commons_2011_course_disused_railway_bucknall_2483684: {
+    id: 'commons_2011_course_disused_railway_bucknall_2483684',
+    label:
+      'Course of the disused Biddulph Valley railway near Bucknall, Stoke-on-Trent (Geograph 2483684) (27 May 2011, Roger Kidd)',
+    repository: 'Wikimedia Commons / Geograph',
+    sourceTier: 'primary',
+    archiveRef: 'Geograph 2483684',
+    url: 'https://commons.wikimedia.org/wiki/File:Course_of_disused_railway_near_Bucknall,_Stoke-on-Trent_-_geograph.org.uk_-_2483684.jpg',
+  },
+  pasttrack_38887: {
+    id: 'pasttrack_38887',
+    label:
+      'October 1964 Bert Bentley view along Holdcroft Road, Bucknall, immediately west of the Leek Road / Trent Terrace corridor (Past Track 38887) (October 1964, Bert Bentley)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 38887',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=38887',
+  },
+  commons_2014_leek_road_a5009_abbey_hulton_4074856: {
+    id: 'commons_2014_leek_road_a5009_abbey_hulton_4074856',
+    label:
+      'Leek Road (A5009) at Abbey Hulton looking along the modern corridor immediately north of Trent Terrace (Geograph 4074856) (16 July 2014, Steve Fareham)',
+    repository: 'Wikimedia Commons / Geograph',
+    sourceTier: 'primary',
+    archiveRef: 'Geograph 4074856',
+    url: 'https://commons.wikimedia.org/wiki/File:Leek_Road_A5009_Abbey_Hulton_-_geograph.org.uk_-_4074856.jpg',
+  },
+  pasttrack_33007: {
+    id: 'pasttrack_33007',
+    label:
+      'October 1964 Bert Bentley view along the River Trent between Leek Road and the dismantled Biddulph Valley railway line in Abbey Hulton (Past Track 33007) (October 1964, Bert Bentley)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 33007 (SD1480/024-23)',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=33007',
+  },
+  pasttrack_33008: {
+    id: 'pasttrack_33008',
+    label:
+      'June 1964 Bert Bentley view south along the Trent Valley floor near Abbey Hulton from the Caldon Canal and Biddulph Valley railway embankment (Past Track 33008) (June 1964, Bert Bentley)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 33008',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=33008',
+  },
+  pasttrack_33013: {
+    id: 'pasttrack_33013',
+    label:
+      'October 1964 Bert Bentley view south-east over the River Trent between Leek Road and the Caldon Canal north of Abbey Hulton showing new bungalows along Fishpond Way (Past Track 33013) (October 1964, Bert Bentley)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 33013',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=33013',
+  },
+  commons_2017_hulton_abbey_5487625: {
+    id: 'commons_2017_hulton_abbey_5487625',
+    label:
+      'Hulton Abbey Cistercian monastery ruins adjacent to Leek Road, Abbey Hulton — Scheduled Monument 1021284 (Geograph 5487625) (19 July 2017, Brian Deegan)',
+    repository: 'Wikimedia Commons / Geograph',
+    sourceTier: 'primary',
+    archiveRef: 'Geograph 5487625',
+    url: 'https://commons.wikimedia.org/wiki/File:Hulton_Abbey,_Abbey_Hulton_-_geograph.org.uk_-_5487625.jpg',
+  },
+  commons_2015_hulton_abbey_ruins_4393300: {
+    id: 'commons_2015_hulton_abbey_ruins_4393300',
+    label:
+      'Ruins of Hulton Abbey (founded 1223 by Henry de Audley) along the Leek Road corridor in Abbey Hulton (Geograph 4393300) (19 March 2015, Chris Beaver)',
+    repository: 'Wikimedia Commons / Geograph',
+    sourceTier: 'primary',
+    archiveRef: 'Geograph 4393300',
+    url: 'https://commons.wikimedia.org/wiki/File:Ruins_of_Hulton_Abbey_-_geograph.org.uk_-_4393300.jpg',
+  },
+  commons_2014_bridge_abbey_hulton_3855954: {
+    id: 'commons_2014_bridge_abbey_hulton_3855954',
+    label:
+      'Bridge near Abbey Hulton on the northern River Trent and Leek Road valley corridor (Geograph 3855954) (21 February 2014, David Weston)',
+    repository: 'Wikimedia Commons / Geograph',
+    sourceTier: 'primary',
+    archiveRef: 'Geograph 3855954',
+    url: 'https://commons.wikimedia.org/wiki/File:Bridge_near_Abbey_Hulton_-_geograph.org.uk_-_3855954.jpg',
+  },
+  commons_2014_leek_road_garage_4068583: {
+    id: 'commons_2014_leek_road_garage_4068583',
+    label:
+      'Garage on Leek Road at the southern industrial approach to the Bucknall and Trent Terrace corridor (Geograph 4068583) (12 July 2014, JThomas)',
+    repository: 'Wikimedia Commons / Geograph',
+    sourceTier: 'primary',
+    archiveRef: 'Geograph 4068583',
+    url: 'https://commons.wikimedia.org/wiki/File:Garage_on_Leek_Road_-_geograph.org.uk_-_4068583.jpg',
+  },
+  commons_2020_st_mary_church_bucknall_6493201: {
+    id: 'commons_2020_st_mary_church_bucknall_6493201',
+    label:
+      'St Mary the Virgin Parish Church, Bucknall (founded 1718, rebuilt 1856 by Ward & Son of Hanley; Geograph 6493201) (25 May 2020, Brian Deegan)',
+    repository: 'Wikimedia Commons / Geograph',
+    sourceTier: 'primary',
+    archiveRef: 'Geograph 6493201',
+    url: 'https://commons.wikimedia.org/wiki/File:St._Mary_The_Virgin_Church,_Bucknall_-_geograph.org.uk_-_6493201.jpg',
+  },
+  commons_2019_caldon_canal_east_northwood_6342032: {
+    id: 'commons_2019_caldon_canal_east_northwood_6342032',
+    label:
+      'Caldon Canal east of Northwood in Stoke-on-Trent running parallel to the Leek Road corridor (Geograph 6342032) (15 September 2019, Roger D Kidd)',
+    repository: 'Wikimedia Commons / Geograph',
+    sourceTier: 'primary',
+    archiveRef: 'Geograph 6342032',
+    url: 'https://commons.wikimedia.org/wiki/File:Caldon_Canal_east_of_Northwood_in_Stoke-on-Trent_-_geograph.org.uk_-_6342032.jpg',
+  },
+  commons_2011_caldon_canal_near_northwood_2483474: {
+    id: 'commons_2011_caldon_canal_near_northwood_2483474',
+    label:
+      'Caldon Canal near Northwood, Stoke-on-Trent, immediately west of 962 Leek Road (Geograph 2483474) (27 May 2011, Roger Kidd)',
+    repository: 'Wikimedia Commons / Geograph',
+    sourceTier: 'primary',
+    archiveRef: 'Geograph 2483474',
+    url: 'https://commons.wikimedia.org/wiki/File:Caldon_Canal_near_Northwood,_Stoke-on-Trent_-_geograph.org.uk_-_2483474.jpg',
+  },
+  commons_2011_cromer_road_bridge_northwood_2483507: {
+    id: 'commons_2011_cromer_road_bridge_northwood_2483507',
+    label:
+      'Cromer Road Bridge spanning the Caldon Canal at Northwood, Stoke-on-Trent (Geograph 2483507) (27 May 2011, Roger Kidd)',
+    repository: 'Wikimedia Commons / Geograph',
+    sourceTier: 'primary',
+    archiveRef: 'Geograph 2483507',
+    url: 'https://commons.wikimedia.org/wiki/File:Cromer_Road_Bridge_at_Northwood,_Stoke-on-Trent_-_geograph.org.uk_-_2483507.jpg',
+  },
+  commons_1983_cobridge_station_site_3311600: {
+    id: 'commons_1983_cobridge_station_site_3311600',
+    label:
+      'Site of Cobridge station on the Potteries Loop Line, August 1983 (Ben Brooksbank, Geograph 3311600) (28 August 1983, Ben Brooksbank)',
+    repository: 'Wikimedia Commons / Geograph',
+    sourceTier: 'primary',
+    archiveRef: 'Geograph 3311600',
+    url: 'https://commons.wikimedia.org/wiki/File:Cobridge_site_of_station_geograph-3311600-by-Ben-Brooksbank.jpg',
+  },
+  commons_2025_hanley_railway_station_site: {
+    id: 'commons_2025_hanley_railway_station_site',
+    label:
+      'Site of Hanley Railway Station on the former Potteries Loop Line, June 2025 (RailwayGuy25) (10 June 2025, RailwayGuy25)',
+    repository: 'Wikimedia Commons',
+    sourceTier: 'primary',
+    archiveRef: 'Commons: The site of Hanley Railway Station (2025)',
+    url: 'https://commons.wikimedia.org/wiki/File:The_site_of_Hanley_Railway_Station_2025.jpg',
+  },
+  commons_2015_abbey_hulton_low_bridge_4630742: {
+    id: 'commons_2015_abbey_hulton_low_bridge_4630742',
+    label:
+      "Abbey Hulton's Low Bridge on the Leek Road railway corridor near the former Bucknall Saw Mills site, August 2015 (Geograph 4630742) (25 August 2015, Stu JP)",
+    repository: 'Wikimedia Commons / Geograph',
+    sourceTier: 'primary',
+    archiveRef: 'Geograph 4630742',
+    url: 'https://commons.wikimedia.org/wiki/File:Abbey_Hulton%27s_Low_Bridge_-_geograph.org.uk_-_4630742.jpg',
+  },
+  commons_2018_mill_farm_railway_bridge_14a_5748234: {
+    id: 'commons_2018_mill_farm_railway_bridge_14a_5748234',
+    label:
+      'Mill Farm Railway Bridge No. 14A on the former Biddulph Valley railway corridor north of Bucknall, April 2018 (Geograph 5748234) (18 April 2018, Tim Heaton)',
+    repository: 'Wikimedia Commons / Geograph',
+    sourceTier: 'primary',
+    archiveRef: 'Geograph 5748234',
+    url: 'https://commons.wikimedia.org/wiki/File:Mill_Farm_Railway_Bridge_no._14A_-_geograph.org.uk_-_5748234.jpg',
+  },
+  commons_1993_ivy_house_lift_bridge_604014: {
+    id: 'commons_1993_ivy_house_lift_bridge_604014',
+    label:
+      'Ivy House Lift Bridge over the Caldon Canal at Hanley, May 1993 (David Stowell, Geograph 604014) (May 1993, David Stowell)',
+    repository: 'Wikimedia Commons / Geograph',
+    sourceTier: 'primary',
+    archiveRef: 'Geograph 604014',
+    url: 'https://commons.wikimedia.org/wiki/File:Ivy_House_Lift_Bridge_-_geograph.org.uk_-_604014.jpg',
+  },
+  commons_2006_berry_hill_stoke_120585: {
+    id: 'commons_2006_berry_hill_stoke_120585',
+    label:
+      'Reclaimed former colliery ground at Berry Hill overlooking Bucknall and Stoke-on-Trent, February 2006 (Geograph 120585) (9 February 2006, Phil Eptlett)',
+    repository: 'Wikimedia Commons / Geograph',
+    sourceTier: 'primary',
+    archiveRef: 'Geograph 120585',
+    url: 'https://commons.wikimedia.org/wiki/File:Berry_Hill,_Stoke_on_Trent_-_geograph.org.uk_-_120585.jpg',
+  },
+  commons_2017_st_mary_church_bucknall_5441341: {
+    id: 'commons_2017_st_mary_church_bucknall_5441341',
+    label:
+      'St Mary the Virgin Parish Church in Bucknall village, June 2017 (David Weston, Geograph 5441341) (19 June 2017, David Weston)',
+    repository: 'Wikimedia Commons / Geograph',
+    sourceTier: 'primary',
+    archiveRef: 'Geograph 5441341',
+    url: 'https://commons.wikimedia.org/wiki/File:St_Mary%27s_Church,_Bucknall_-_geograph.org.uk_-_5441341.jpg',
+  },
+  commons_2003_caldon_canal_replica_milemarker_6076505: {
+    id: 'commons_2003_caldon_canal_replica_milemarker_6076505',
+    label:
+      'Replica cast-iron milemarker beside the Caldon Canal west of Ivy House Lift Bridge, 2003 (Milestone Society, Geograph 6076505) (2003, Milestone Society)',
+    repository: 'Wikimedia Commons / Geograph',
+    sourceTier: 'primary',
+    archiveRef: 'Geograph 6076505',
+    url: 'https://commons.wikimedia.org/wiki/File:Replica_milemarker_by_the_Caldon_Canal,_west_of_Ivy_House_lift_bridge_-_geograph.org.uk_-_6076505.jpg',
+  },
+  commons_2015_new_finney_gardens_4535439: {
+    id: 'commons_2015_new_finney_gardens_4535439',
+    label:
+      'The New Finney Gardens public house beside the historic Finney Gardens corner in Bucknall, June 2015 (Geograph 4535439) (20 June 2015, JThomas)',
+    repository: 'Wikimedia Commons / Geograph',
+    sourceTier: 'primary',
+    archiveRef: 'Geograph 4535439',
+    url: 'https://commons.wikimedia.org/wiki/File:The_New_Finney_Gardens_-_geograph.org.uk_-_4535439.jpg',
+  },
+  commons_2012_bucknall_hospital_4255253: {
+    id: 'commons_2012_bucknall_hospital_4255253',
+    label:
+      'Bucknall Hospital entrance and Victorian brick buildings on Eaves Lane, September 2012 (Geograph 4255253) (14 September 2012, Jonathan Hutchins)',
+    repository: 'Wikimedia Commons / Geograph',
+    sourceTier: 'primary',
+    archiveRef: 'Geograph 4255253',
+    url: 'https://commons.wikimedia.org/wiki/File:Bucknall_Hospital_-_geograph.org.uk_-_4255253.jpg',
+  },
+  commons_2012_bucknall_hospital_abbey_view_4255303: {
+    id: 'commons_2012_bucknall_hospital_abbey_view_4255303',
+    label:
+      'Entrance to the Abbey View Rehabilitation Unit at Bucknall Hospital, September 2012 (Geograph 4255303) (14 September 2012, Jonathan Hutchins)',
+    repository: 'Wikimedia Commons / Geograph',
+    sourceTier: 'primary',
+    archiveRef: 'Geograph 4255303',
+    url: 'https://commons.wikimedia.org/wiki/File:Bucknall_Hospital,_entrance_to_the_Abbey_View_Rehabilitation_Unit_-_geograph.org.uk_-_4255303.jpg',
+  },
+  commons_2013_bucknall_hospital_waiting_hall_3569677: {
+    id: 'commons_2013_bucknall_hospital_waiting_hall_3569677',
+    label:
+      'Waiting Hall pavilion at Bucknall Hospital on Eaves Lane, July 2013 (Geograph 3569677) (24 July 2013, David Weston)',
+    repository: 'Wikimedia Commons / Geograph',
+    sourceTier: 'primary',
+    archiveRef: 'Geograph 3569677',
+    url: 'https://commons.wikimedia.org/wiki/File:Waiting_Hall_of_Bucknall_Hospital_-_geograph.org.uk_-_3569677.jpg',
+  },
+  commons_2017_ruxley_road_bucknall_5442403: {
+    id: 'commons_2017_ruxley_road_bucknall_5442403',
+    label:
+      'Ruxley Road in Bucknall looking along the modern residential streetscape, June 2017 (Geograph 5442403) (19 June 2017, David Weston)',
+    repository: 'Wikimedia Commons / Geograph',
+    sourceTier: 'primary',
+    archiveRef: 'Geograph 5442403',
+    url: 'https://commons.wikimedia.org/wiki/File:Ruxley_Road,_Bucknall_-_geograph.org.uk_-_5442403.jpg',
+  },
+  commons_2012_ruxley_road_west_bucknall_5705046: {
+    id: 'commons_2012_ruxley_road_west_bucknall_5705046',
+    label:
+      'Looking west down Ruxley Road toward Bucknall village and the River Trent valley, September 2012 (Geograph 5705046) (26 September 2012, Eirian Evans)',
+    repository: 'Wikimedia Commons / Geograph',
+    sourceTier: 'primary',
+    archiveRef: 'Geograph 5705046',
+    url: 'https://commons.wikimedia.org/wiki/File:Looking_west_down_Ruxley_Road,_Bucknall_-_geograph.org.uk_-_5705046.jpg',
+  },
+  commons_2013_werrington_road_bucknall_3569684: {
+    id: 'commons_2013_werrington_road_bucknall_3569684',
+    label:
+      'Werrington Road (A52) climbing through Bucknall village, July 2013 (Geograph 3569684) (24 July 2013, David Weston)',
+    repository: 'Wikimedia Commons / Geograph',
+    sourceTier: 'primary',
+    archiveRef: 'Geograph 3569684',
+    url: 'https://commons.wikimedia.org/wiki/File:Werrington_Road,_Bucknall_-_geograph.org.uk_-_3569684.jpg',
+  },
+  commons_2022_ash_road_terrace_werrington_road_7515022: {
+    id: 'commons_2022_ash_road_terrace_werrington_road_7515022',
+    label:
+      'Ash Road Terrace fronting Werrington Road in Bucknall, July 2022 (Geograph 7515022) (31 July 2022, Eirian Evans)',
+    repository: 'Wikimedia Commons / Geograph',
+    sourceTier: 'primary',
+    archiveRef: 'Geograph 7515022',
+    url: 'https://commons.wikimedia.org/wiki/File:Ash_Road_Terrace_on_Werrington_Road_-_geograph.org.uk_-_7515022.jpg',
+  },
+  commons_2009_bucknall_methodist_church_2449033: {
+    id: 'commons_2009_bucknall_methodist_church_2449033',
+    label:
+      'Bucknall Methodist Church on Werrington Road, November 2009 (Geograph 2449033) (15 November 2009, Carl Farnell)',
+    repository: 'Wikimedia Commons / Geograph',
+    sourceTier: 'primary',
+    archiveRef: 'Geograph 2449033',
+    url: 'https://commons.wikimedia.org/wiki/File:Bucknall_Methodist_Church_-_geograph.org.uk_-_2449033.jpg',
+  },
+  commons_2017_newhouse_court_abbey_hulton_5442630: {
+    id: 'commons_2017_newhouse_court_abbey_hulton_5442630',
+    label:
+      'Newhouse Court off Newhouse Road in Bucknall and Abbey Hulton, June 2017 (Geograph 5442630) (19 June 2017, David Weston)',
+    repository: 'Wikimedia Commons / Geograph',
+    sourceTier: 'primary',
+    archiveRef: 'Geograph 5442630',
+    url: 'https://commons.wikimedia.org/wiki/File:Newhouse_Court,_Abbey_Hulton_-_geograph.org.uk_-_5442630.jpg',
+  },
+  commons_2013_greasley_road_abbey_hulton_3568375: {
+    id: 'commons_2013_greasley_road_abbey_hulton_3568375',
+    label:
+      'Greasley Road in Abbey Hulton beside the Bucknall hillside corridor, July 2013 (Geograph 3568375) (24 July 2013, David Weston)',
+    repository: 'Wikimedia Commons / Geograph',
+    sourceTier: 'primary',
+    archiveRef: 'Geograph 3568375',
+    url: 'https://commons.wikimedia.org/wiki/File:Greasley_Road,_Abbey_Hulton_-_geograph.org.uk_-_3568375.jpg',
+  },
+  commons_2013_eaves_lane_abbey_hulton_3568354: {
+    id: 'commons_2013_eaves_lane_abbey_hulton_3568354',
+    label:
+      'Eaves Lane in Bucknall and Abbey Hulton near Bucknall Hospital, July 2013 (Geograph 3568354) (24 July 2013, David Weston)',
+    repository: 'Wikimedia Commons / Geograph',
+    sourceTier: 'primary',
+    archiveRef: 'Geograph 3568354',
+    url: 'https://commons.wikimedia.org/wiki/File:Eaves_Lane,_Abbey_Hulton_-_geograph.org.uk_-_3568354.jpg',
+  },
+  commons_2020_disused_railway_bridge_eaton_park_6487779: {
+    id: 'commons_2020_disused_railway_bridge_eaton_park_6487779',
+    label:
+      'Disused mineral railway bridge near Eaton Park and Bucknall, May 2020 (Geograph 6487779) (20 May 2020, Brian Deegan)',
+    repository: 'Wikimedia Commons / Geograph',
+    sourceTier: 'primary',
+    archiveRef: 'Geograph 6487779',
+    url: 'https://commons.wikimedia.org/wiki/File:Disused_Railway_Line_Bridge_,_Eaton_park_-_geograph.org.uk_-_6487779.jpg',
+  },
+  commons_2014_leek_road_a52_4068614: {
+    id: 'commons_2014_leek_road_a52_4068614',
+    label:
+      'Leek Road (A52) approach through Bucknall toward the city corridor, July 2014 (Geograph 4068614) (12 July 2014, JThomas)',
+    repository: 'Wikimedia Commons / Geograph',
+    sourceTier: 'primary',
+    archiveRef: 'Geograph 4068614',
+    url: 'https://commons.wikimedia.org/wiki/File:Leek_Road_(A52)_-_geograph.org.uk_-_4068614.jpg',
   },
 } as const satisfies Record<string, SourceRecord>;
 
