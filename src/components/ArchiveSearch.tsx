@@ -245,6 +245,7 @@ export function ArchiveSearch({
   // Focus search input when mobile panel expands or focusTrigger increments
   const prevMobileOpenRef = useRef(isMobileOpen);
   const prevFocusTriggerRef = useRef(focusTrigger);
+  const suppressNextFocusOpenRef = useRef(false);
   useEffect(() => {
     const mobileJustOpened = isMobileOpen && !prevMobileOpenRef.current;
     const triggerIncremented = focusTrigger !== prevFocusTriggerRef.current && focusTrigger > 0;
@@ -258,29 +259,17 @@ export function ArchiveSearch({
 
   useEffect(() => {
     const handleGlobalKey = (event: KeyboardEvent) => {
-      const isCmdK =
-        (event.metaKey || event.ctrlKey) && !event.altKey && event.key.toLowerCase() === 'k';
-      const isSlash = event.key === '/' && !event.metaKey && !event.ctrlKey && !event.altKey;
-      if (isCmdK || isSlash) {
-        const target = event.target as HTMLElement | null;
-        const tag = target?.tagName;
-        if (
-          tag === 'INPUT' ||
-          tag === 'TEXTAREA' ||
-          tag === 'SELECT' ||
-          target?.isContentEditable
-        ) {
-          return;
-        }
-        event.preventDefault();
-        inputRef.current?.focus();
-        setOpen(true);
-      } else if (event.key === 'Escape') {
+      if (event.key === 'Escape') {
         if (open) {
+          event.preventDefault();
           setOpen(false);
           setActiveIndex(-1);
-          inputRef.current?.focus();
+          if (document.activeElement !== inputRef.current) {
+            suppressNextFocusOpenRef.current = true;
+            inputRef.current?.focus();
+          }
         } else if (isMobileOpen && containerRef.current?.contains(document.activeElement)) {
+          event.preventDefault();
           onRequestCloseMobile?.();
         }
       }
@@ -462,6 +451,10 @@ export function ArchiveSearch({
           aria-activedescendant={activeOptionId}
           value={query}
           onFocus={() => {
+            if (suppressNextFocusOpenRef.current) {
+              suppressNextFocusOpenRef.current = false;
+              return;
+            }
             if (query.trim().length > 0) {
               ensureSearchLoaded();
             }

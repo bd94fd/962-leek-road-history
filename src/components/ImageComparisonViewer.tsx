@@ -1052,11 +1052,13 @@ export default function ImageComparisonViewer({
                         <button
                           type="button"
                           onClick={() => onSelectImage(beforeItem, [beforeItem, afterItem])}
-                          aria-label={`Open full-screen historic plate: ${beforeItem.caption}`}
                           className="inline-flex items-center gap-1 px-2 py-1 min-h-[32px] rounded-lg bg-[#FAF8F4] border border-control-border text-[#1E1C1A] hover:bg-[#EFEAE0] text-xs font-semibold cursor-pointer shrink-0"
                         >
                           <Expand className="w-3.5 h-3.5 text-[#9E3B2E]" aria-hidden="true" />
                           <span>Zoom Then</span>
+                          <span className="sr-only">
+                            — open full-screen historic plate: {beforeItem.caption}
+                          </span>
                         </button>
                       )}
                     </div>
@@ -1101,11 +1103,13 @@ export default function ImageComparisonViewer({
                         <button
                           type="button"
                           onClick={() => onSelectImage(afterItem, [beforeItem, afterItem])}
-                          aria-label={`Open full-screen modern plate: ${afterItem.caption}`}
                           className="inline-flex items-center gap-1 px-2 py-1 min-h-[32px] rounded-lg bg-[#FAF8F4] border border-control-border text-[#1E1C1A] hover:bg-[#EFEAE0] text-xs font-semibold cursor-pointer shrink-0"
                         >
                           <Expand className="w-3.5 h-3.5 text-[#2B3A4A]" aria-hidden="true" />
                           <span>Zoom Now</span>
+                          <span className="sr-only">
+                            — open full-screen modern plate: {afterItem.caption}
+                          </span>
                         </button>
                       )}
                     </div>

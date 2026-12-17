@@ -396,7 +396,7 @@ describe('Wave 8 UI components', () => {
     render(<GalleryView onSelectImage={vi.fn()} onJumpToMap={onJumpToMap} licenceTier="open" />);
 
     expect(
-      screen.getByRole('button', { name: /Clear licence filter \(Open & reusable\)/i })
+      screen.getByRole('button', { name: /Licence: Open & reusable — clear filter/i })
     ).toBeTruthy();
     await user.click(screen.getByRole('button', { name: /Filters & sort/i }));
     await user.click(screen.getByRole('button', { name: /1950s-1960s/i }));

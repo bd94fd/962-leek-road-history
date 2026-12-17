@@ -35,6 +35,7 @@ import {
 } from '../utils/citationFormat';
 import { LANDMARK_BY_GALLERY_FILE } from '../utils/galleryFilters';
 import { buildHashState } from '../utils/hashState';
+import { getLightboxZoomAction } from '../utils/keyboardShortcuts';
 import {
   clampLightboxPan,
   clampLightboxScale,
@@ -45,6 +46,7 @@ import {
   type LightboxPan,
   stepLightboxZoom,
 } from '../utils/lightboxViewport';
+import { CopyActionButton } from './CopyActionButton';
 import { buildAvifSrcSet, buildWebpSrcSet, ResponsivePicture } from './ResponsivePicture';
 
 interface LightboxModalProps {
@@ -150,6 +152,7 @@ export const LightboxModal = memo(function LightboxModal({
 }: LightboxModalProps) {
   const dialogRef = useRef<HTMLDialogElement | null>(null);
   const stageRef = useRef<HTMLDivElement | null>(null);
+  const zoomGroupRef = useRef<HTMLDivElement | null>(null);
   const transformWrapperRef = useRef<HTMLDivElement | null>(null);
   const closeButtonRef = useRef<HTMLButtonElement | null>(null);
   const previouslyFocusedRef = useRef<HTMLElement | null>(null);
@@ -391,17 +394,23 @@ export const LightboxModal = memo(function LightboxModal({
         return;
       }
 
-      if (event.key === '+' || event.key === '=') {
+      const activeEl = document.activeElement;
+      const isZoomControlFocused = Boolean(
+        activeEl &&
+          (zoomGroupRef.current?.contains(activeEl) || stageRef.current?.contains(activeEl))
+      );
+      const zoomAction = getLightboxZoomAction(event, isZoomControlFocused);
+      if (zoomAction === 'in') {
         event.preventDefault();
         applyScale(stepLightboxZoom(scale, 'in'));
         return;
       }
-      if (event.key === '-' || event.key === '_') {
+      if (zoomAction === 'out') {
         event.preventDefault();
         applyScale(stepLightboxZoom(scale, 'out'));
         return;
       }
-      if (event.key === '0') {
+      if (zoomAction === 'reset') {
         event.preventDefault();
         resetViewport();
         return;
@@ -719,44 +728,49 @@ export const LightboxModal = memo(function LightboxModal({
           </div>
 
           <div className="flex flex-nowrap items-center gap-1 sm:gap-1.5 shrink-0">
-            <button
-              type="button"
-              onClick={() => applyScale(stepLightboxZoom(scale, 'out'))}
-              disabled={scale <= LIGHTBOX_MIN_SCALE}
-              aria-label="Zoom out"
-              className="inline-flex items-center justify-center px-2 py-2 min-w-[44px] min-h-[44px] sm:min-w-[36px] sm:min-h-[36px] rounded text-xs font-mono-ref text-[#F7F4EE] bg-white/10 hover:bg-white/20 disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed transition-colors"
+            <div
+              ref={zoomGroupRef}
+              className="inline-flex flex-nowrap items-center gap-1 sm:gap-1.5"
             >
-              <ZoomOut className="w-4 h-4" aria-hidden="true" />
-            </button>
-            <button
-              type="button"
-              onClick={() => (zoomed ? resetViewport() : applyScale(2))}
-              aria-pressed={zoomed}
-              className="inline-flex items-center gap-1 sm:gap-1.5 px-2 sm:px-3 py-2 min-h-[44px] sm:min-h-[36px] rounded text-xs font-mono-ref text-[#F7F4EE] bg-white/10 hover:bg-white/20 cursor-pointer transition-colors"
-            >
-              {zoomed ? (
-                <>
-                  <ZoomOut className="hidden sm:inline w-4 h-4" aria-hidden="true" />
-                  <span>{zoomPercent}%</span>
-                  <span className="sr-only">, reset zoom to 100%</span>
-                </>
-              ) : (
-                <>
-                  <ZoomIn className="hidden sm:inline w-4 h-4" aria-hidden="true" />
-                  <span>100%</span>
-                  <span className="sr-only">, zoom image to 200%</span>
-                </>
-              )}
-            </button>
-            <button
-              type="button"
-              onClick={() => applyScale(stepLightboxZoom(scale, 'in'))}
-              disabled={scale >= LIGHTBOX_MAX_SCALE}
-              aria-label="Zoom in"
-              className="inline-flex items-center justify-center px-2 py-2 min-w-[44px] min-h-[44px] sm:min-w-[36px] sm:min-h-[36px] rounded text-xs font-mono-ref text-[#F7F4EE] bg-white/10 hover:bg-white/20 disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed transition-colors"
-            >
-              <ZoomIn className="w-4 h-4" aria-hidden="true" />
-            </button>
+              <button
+                type="button"
+                onClick={() => applyScale(stepLightboxZoom(scale, 'out'))}
+                disabled={scale <= LIGHTBOX_MIN_SCALE}
+                aria-label="Zoom out"
+                className="inline-flex items-center justify-center px-2 py-2 min-w-[44px] min-h-[44px] sm:min-w-[36px] sm:min-h-[36px] rounded text-xs font-mono-ref text-[#F7F4EE] bg-white/10 hover:bg-white/20 disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed transition-colors"
+              >
+                <ZoomOut className="w-4 h-4" aria-hidden="true" />
+              </button>
+              <button
+                type="button"
+                onClick={() => (zoomed ? resetViewport() : applyScale(2))}
+                aria-pressed={zoomed}
+                className="inline-flex items-center gap-1 sm:gap-1.5 px-2 sm:px-3 py-2 min-h-[44px] sm:min-h-[36px] rounded text-xs font-mono-ref text-[#F7F4EE] bg-white/10 hover:bg-white/20 cursor-pointer transition-colors"
+              >
+                {zoomed ? (
+                  <>
+                    <ZoomOut className="hidden sm:inline w-4 h-4" aria-hidden="true" />
+                    <span>{zoomPercent}%</span>
+                    <span className="sr-only">, reset zoom to 100%</span>
+                  </>
+                ) : (
+                  <>
+                    <ZoomIn className="hidden sm:inline w-4 h-4" aria-hidden="true" />
+                    <span>100%</span>
+                    <span className="sr-only">, zoom image to 200%</span>
+                  </>
+                )}
+              </button>
+              <button
+                type="button"
+                onClick={() => applyScale(stepLightboxZoom(scale, 'in'))}
+                disabled={scale >= LIGHTBOX_MAX_SCALE}
+                aria-label="Zoom in"
+                className="inline-flex items-center justify-center px-2 py-2 min-w-[44px] min-h-[44px] sm:min-w-[36px] sm:min-h-[36px] rounded text-xs font-mono-ref text-[#F7F4EE] bg-white/10 hover:bg-white/20 disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed transition-colors"
+              >
+                <ZoomIn className="w-4 h-4" aria-hidden="true" />
+              </button>
+            </div>
 
             {!isMobileViewport && (
               <>
@@ -770,28 +784,21 @@ export const LightboxModal = memo(function LightboxModal({
                   <span className="hidden sm:inline">Download</span>
                 </a>
 
-                <button
-                  type="button"
+                <CopyActionButton
+                  copied={copiedLink}
+                  idleLabel="Copy link"
+                  idleContext="to image"
+                  copiedContext="link to image"
+                  idleIcon={<Link2 className="w-4 h-4" aria-hidden="true" />}
+                  copiedIcon={<Check className="w-4 h-4" aria-hidden="true" />}
+                  labelClassName="hidden sm:inline"
                   onClick={() => void handleCopyLink()}
-                  aria-label="Copy link to image"
                   className={`inline-flex items-center justify-center gap-1.5 px-2 sm:px-2.5 py-2 min-w-[44px] min-h-[44px] sm:min-w-[36px] sm:min-h-[36px] rounded text-xs font-mono-ref cursor-pointer transition-colors ${
                     copiedLink
                       ? 'bg-[#2B593F] text-white'
                       : 'text-[#F7F4EE] bg-white/10 hover:bg-white/20'
                   }`}
-                >
-                  {copiedLink ? (
-                    <>
-                      <Check className="w-4 h-4" aria-hidden="true" />
-                      <span className="hidden sm:inline">Copied</span>
-                    </>
-                  ) : (
-                    <>
-                      <Link2 className="w-4 h-4" aria-hidden="true" />
-                      <span className="hidden sm:inline">Copy link</span>
-                    </>
-                  )}
-                </button>
+                />
               </>
             )}
 
@@ -1040,28 +1047,20 @@ export const LightboxModal = memo(function LightboxModal({
                   <Download className="w-4 h-4" aria-hidden="true" />
                   <span>Download</span>
                 </a>
-                <button
-                  type="button"
+                <CopyActionButton
+                  copied={copiedLink}
+                  idleLabel="Copy link"
+                  idleContext="to image"
+                  copiedContext="link to image"
+                  idleIcon={<Link2 className="w-4 h-4" aria-hidden="true" />}
+                  copiedIcon={<Check className="w-4 h-4" aria-hidden="true" />}
                   onClick={() => void handleCopyLink()}
-                  aria-label="Copy link to image"
                   className={`flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 min-h-[44px] rounded-lg text-xs font-mono-ref cursor-pointer transition-colors ${
                     copiedLink
                       ? 'bg-[#2B593F] text-white'
                       : 'text-[#F7F4EE] bg-white/10 hover:bg-white/20'
                   }`}
-                >
-                  {copiedLink ? (
-                    <>
-                      <Check className="w-4 h-4" aria-hidden="true" />
-                      <span>Copied</span>
-                    </>
-                  ) : (
-                    <>
-                      <Link2 className="w-4 h-4" aria-hidden="true" />
-                      <span>Copy link</span>
-                    </>
-                  )}
-                </button>
+                />
               </div>
             )}
             <div className="pt-1 flex flex-wrap items-center justify-between gap-2">
@@ -1148,11 +1147,11 @@ export const LightboxModal = memo(function LightboxModal({
               <span className="hidden sm:inline text-xs font-mono-ref text-[#DFD8CC]/80">
                 {zoomed
                   ? hasGalleryNav
-                    ? '+ / - / 0 Zoom · Drag or Arrows Pan · Shift+←/→ Navigate · Esc Close'
-                    : '+ / - / 0 Zoom · Drag or Arrows Pan · Esc Close'
+                    ? 'Alt + / - / 0 Zoom · Drag or Arrows Pan · Shift+←/→ Navigate · Esc Close'
+                    : 'Alt + / - / 0 Zoom · Drag or Arrows Pan · Esc Close'
                   : hasGalleryNav
-                    ? '+ / - Zoom · ← / → Navigate · Esc Close'
-                    : '+ / - Zoom · Esc Close'}
+                    ? 'Alt + / - Zoom · ← / → Navigate · Esc Close'
+                    : 'Alt + / - Zoom · Esc Close'}
               </span>
             </div>
           </div>

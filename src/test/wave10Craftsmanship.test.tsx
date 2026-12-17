@@ -155,10 +155,10 @@ describe('Wave 10 — Workstream 4: Compact Gallery Toolbar & Uniform Cards', ()
     expect(toggleBtn.getAttribute('aria-expanded')).toBe('false');
 
     // Active-filter chip appears and can clear the era filter
-    const clearEraChip = screen.getByRole('button', { name: /Clear era filter \(1950s-1960s\)/i });
+    const clearEraChip = screen.getByRole('button', { name: /Era: 1950s-1960s — clear filter/i });
     expect(clearEraChip).toBeTruthy();
     await user.click(clearEraChip);
-    expect(screen.queryByRole('button', { name: /Clear era filter \(1950s-1960s\)/i })).toBeNull();
+    expect(screen.queryByRole('button', { name: /Era: 1950s-1960s — clear filter/i })).toBeNull();
   });
 });
 

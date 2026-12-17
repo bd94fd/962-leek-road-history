@@ -111,7 +111,6 @@ export default function ArchiveSearchPopover({
               >
                 <button
                   type="button"
-                  tabIndex={-1}
                   aria-pressed={selectedSection === 'all'}
                   onMouseDown={(e) => e.preventDefault()}
                   onClick={() => onSelectSection('all')}
@@ -129,7 +128,6 @@ export default function ArchiveSearchPopover({
                     <button
                       key={group.providerId}
                       type="button"
-                      tabIndex={-1}
                       aria-pressed={active}
                       onMouseDown={(e) => e.preventDefault()}
                       onClick={() => onSelectSection(group.providerId)}
@@ -162,7 +160,6 @@ export default function ArchiveSearchPopover({
                   <button
                     key={suggestion}
                     type="button"
-                    tabIndex={-1}
                     onMouseDown={(e) => e.preventDefault()}
                     onClick={() => onSelectSuggestion(suggestion)}
                     className="px-2.5 py-1 min-h-[32px] rounded-full bg-[#FAF8F4] border border-control-border text-xs font-semibold text-[#2B3A4A] hover:bg-[#EFEAE0] transition-colors cursor-pointer"

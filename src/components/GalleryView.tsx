@@ -14,6 +14,7 @@ import {
 import { COMPARISON_PAIRS, findComparisonForFile } from '../data/comparisonPairs';
 import { GALLERY_ITEMS } from '../data/galleryData';
 import type { GalleryCategory, GalleryItem } from '../data/types';
+import { useFocusTrap } from '../hooks/useFocusTrap';
 import {
   GALLERY_ERA_OPTIONS,
   GALLERY_SORT_OPTIONS,
@@ -35,6 +36,7 @@ import { shouldUseArchivalMatte } from '../utils/mediaFraming';
 import { matchesGalleryQuery, normalizeQuery } from '../utils/searchPredicates';
 import { PrintModeContext } from './CitationList';
 import { EmptyFilterState } from './EmptyFilterState';
+import { FilterChipButton } from './FilterChipButton';
 import { HorizontalScrollStrip } from './HorizontalScrollStrip';
 import { PlateTriggerButton } from './PlateTriggerButton';
 import { ResponsivePicture } from './ResponsivePicture';
@@ -120,6 +122,23 @@ const GalleryView = memo(function GalleryView({
   const filtersPopoverRef = useRef<HTMLElement | null>(null);
   const filtersBackdropRef = useRef<HTMLDivElement | null>(null);
   const filtersToggleRef = useRef<HTMLButtonElement | null>(null);
+  const [isMobileViewport, setIsMobileViewport] = useState(() => {
+    if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return false;
+    return window.matchMedia('(max-width: 639px)').matches;
+  });
+
+  useEffect(() => {
+    if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return;
+    const mql = window.matchMedia('(max-width: 639px)');
+    const handleChange = (event: MediaQueryListEvent) => {
+      setIsMobileViewport(event.matches);
+    };
+    setIsMobileViewport(mql.matches);
+    mql.addEventListener?.('change', handleChange);
+    return () => {
+      mql.removeEventListener?.('change', handleChange);
+    };
+  }, []);
 
   const galleryCategory = category ?? internalCategory;
   const activeComparePairId =
@@ -306,6 +325,12 @@ const GalleryView = memo(function GalleryView({
     keyword,
     sortOrder,
   ]);
+
+  useFocusTrap({
+    active: !isCompareMode && filtersOpen && isMobileViewport,
+    containerRef: filtersPopoverRef,
+    returnFocusRef: filtersToggleRef,
+  });
 
   // Close the Filters & sort popover/sheet on Escape or outside click
   useEffect(() => {
@@ -505,14 +530,23 @@ const GalleryView = memo(function GalleryView({
               onClick={() => closeFiltersPanel(true)}
               className="print-hidden fixed inset-0 z-40 bg-black/45 sm:hidden"
             />
+            {/* biome-ignore lint/a11y/useAriaPropsSupportedByRole: aria-modal is applied only when role="dialog" is active on mobile viewports */}
             <section
               ref={filtersPopoverRef}
               id={`${galleryId}-secondary-filters`}
-              aria-label="Gallery secondary filters and sort"
+              role={isMobileViewport ? 'dialog' : undefined}
+              aria-modal={isMobileViewport ? 'true' : undefined}
+              aria-labelledby={isMobileViewport ? `${galleryId}-filters-heading` : undefined}
+              aria-label={isMobileViewport ? undefined : 'Gallery secondary filters and sort'}
               className="print-hidden popover-reveal fixed inset-x-0 bottom-[calc(var(--mobile-bottom-nav-height,4.25rem)+env(safe-area-inset-bottom,0px))] z-40 max-h-[min(78dvh,calc(100dvh-var(--mobile-bottom-nav-height,4.25rem)-env(safe-area-inset-bottom,0px)-1rem))] w-full rounded-t-2xl sm:rounded-2xl sm:inset-x-auto sm:bottom-auto sm:absolute sm:right-4 sm:top-full sm:mt-1.5 sm:z-20 sm:w-[min(calc(100vw-2rem),34rem)] sm:max-h-[min(75dvh,36rem)] bg-white border border-control-border shadow-xl sm:shadow-lg flex flex-col overflow-hidden"
             >
               <div className="shrink-0 flex items-center justify-between gap-2 px-4 pt-3.5 pb-2.5 border-b border-[#EFEAE0]">
-                <span className="text-micro-label text-[#57524C]">Filter by Era &amp; Sort</span>
+                <span
+                  id={`${galleryId}-filters-heading`}
+                  className="text-micro-label text-[#57524C]"
+                >
+                  Filter by Era &amp; Sort
+                </span>
                 <button
                   type="button"
                   onClick={() => closeFiltersPanel(true)}
@@ -722,60 +756,50 @@ const GalleryView = memo(function GalleryView({
             {(hasActiveFacetChips || sortOrder !== 'archive') && (
               <div className="flex flex-wrap items-center gap-1.5">
                 {eraFacet !== 'All' && (
-                  <button
-                    type="button"
+                  <FilterChipButton
                     onClick={() => setEraFacet('All')}
-                    aria-label={`Clear era filter (${activeEraLabel})`}
                     className="inline-flex items-center gap-1 px-2.5 py-1 min-h-[36px] rounded-full text-xs font-medium bg-[#2B3A4A] text-white hover:bg-[#1E1C1A] cursor-pointer transition-colors"
                   >
                     <span>Era: {activeEraLabel}</span>
                     <X className="w-3 h-3" aria-hidden="true" />
-                  </button>
+                  </FilterChipButton>
                 )}
                 {selectedDecade && (
-                  <button
-                    type="button"
+                  <FilterChipButton
                     onClick={() => setDecade(null)}
-                    aria-label={`Clear decade filter (${selectedDecade})`}
                     className="inline-flex items-center gap-1 px-2.5 py-1 min-h-[36px] rounded-full text-xs font-medium bg-[#9B3D26] text-white hover:bg-[#7F301D] cursor-pointer transition-colors"
                   >
                     <span>Decade: {selectedDecade}</span>
                     <X className="w-3 h-3" aria-hidden="true" />
-                  </button>
+                  </FilterChipButton>
                 )}
                 {selectedSource && (
-                  <button
-                    type="button"
+                  <FilterChipButton
                     onClick={() => setSource(null)}
-                    aria-label={`Clear source filter (${selectedSource})`}
                     className="inline-flex items-center gap-1 px-2.5 py-1 min-h-[36px] rounded-full text-xs font-medium bg-[#3E5C45] text-white hover:bg-[#2F4635] cursor-pointer transition-colors max-w-full"
                   >
                     <span className="truncate max-w-[220px]">Source: {selectedSource}</span>
                     <X className="w-3 h-3 shrink-0" aria-hidden="true" />
-                  </button>
+                  </FilterChipButton>
                 )}
                 {geoOnly && (
-                  <button
-                    type="button"
+                  <FilterChipButton
                     onClick={() => setGeoOnly(false)}
-                    aria-label="Clear georeferenced filter"
                     className="inline-flex items-center gap-1 px-2.5 py-1 min-h-[36px] rounded-full text-xs font-medium bg-[#1F4E5F] text-white hover:bg-[#163B49] cursor-pointer transition-colors"
                   >
                     <MapPin className="w-3 h-3" aria-hidden="true" />
                     <span>Georeferenced only</span>
                     <X className="w-3 h-3" aria-hidden="true" />
-                  </button>
+                  </FilterChipButton>
                 )}
                 {licenceTier !== 'All' && (
-                  <button
-                    type="button"
+                  <FilterChipButton
                     onClick={() => setLicenceTier('All')}
-                    aria-label={`Clear licence filter (${activeLicenceLabel})`}
                     className="inline-flex items-center gap-1 px-2.5 py-1 min-h-[36px] rounded-full text-xs font-medium bg-[#2B3A4A] text-white hover:bg-[#1E1C1A] cursor-pointer transition-colors"
                   >
                     <span>Licence: {activeLicenceLabel}</span>
                     <X className="w-3 h-3" aria-hidden="true" />
-                  </button>
+                  </FilterChipButton>
                 )}
                 <button
                   type="button"

@@ -382,7 +382,7 @@ describe('962 Leek Road House History Archive — Archive search & tab workflow 
     });
   });
 
-  it('enforces WAI-ARIA combobox/listbox semantics and Ctrl+K / Cmd+K / bare slash shortcut outside editable inputs', async () => {
+  it('enforces WAI-ARIA combobox/listbox semantics and Ctrl+K / Cmd+K shortcut without bare slash outside editable inputs', async () => {
     const user = userEvent.setup();
     render(<App />);
 
@@ -392,10 +392,10 @@ describe('962 Leek Road House History Archive — Archive search & tab workflow 
     expect(searchInput.hasAttribute('aria-controls')).toBe(false);
     expect(searchInput.getAttribute('placeholder')).toContain('Ctrl+K');
 
-    // Bare '/' outside editable inputs focuses global search
+    // Bare '/' outside editable inputs does NOT steal focus (WCAG 2.2 SC 2.1.4)
     document.body.focus();
     fireEvent.keyDown(window, { key: '/' });
-    expect(document.activeElement).toBe(searchInput);
+    expect(document.activeElement).not.toBe(searchInput);
 
     // Ctrl+K focuses search input
     searchInput.blur();
@@ -488,9 +488,14 @@ describe('962 Leek Road House History Archive — Archive search & tab workflow 
     const listbox = await screen.findByRole('listbox', { name: 'Archive search results' });
     expect(listbox.getAttribute('tabindex')).toBe('-1');
 
-    // Tabbing out of the search widget closes the popover
+    // Tabbing from input moves through clear button and section filter chips while keeping popover open
     await user.tab();
     await user.tab();
+    expect(screen.getByRole('listbox', { name: 'Archive search results' })).toBeTruthy();
+
+    // Moving focus outside the search widget closes the popover
+    searchInput.focus();
+    await user.tab({ shift: true });
     expect(screen.queryByRole('listbox', { name: 'Archive search results' })).toBeNull();
   });
 

@@ -520,7 +520,7 @@ export default function ExploreTab({
                       aria-label={
                         trail.completed
                           ? `${trail.title} badge: ${trail.spotted} of ${trail.total} spotted (completed)`
-                          : `Filter by ${trail.title} (${trail.spotted} of ${trail.total} spotted)`
+                          : undefined
                       }
                       className={`w-12 h-12 rounded-full flex flex-col items-center justify-center border-2 transition-[background-color,border-color,color,box-shadow] cursor-pointer shadow-inner ${
                         trail.completed
@@ -537,11 +537,10 @@ export default function ExploreTab({
                         <Check className="w-5 h-5" aria-hidden="true" />
                       ) : (
                         <>
-                          <span className="sr-only">{trail.title} badge: </span>
                           <span className="text-[11px] font-bold tabular-nums">
                             {trail.spotted}/{trail.total}
                           </span>
-                          <span className="sr-only"> spotted</span>
+                          <span className="sr-only"> spotted — filter by {trail.title}</span>
                         </>
                       )}
                     </button>
@@ -566,12 +565,12 @@ export default function ExploreTab({
                       aria-label={
                         tour.completed
                           ? `Open ${tour.title} on Historic Map (${tour.spotted} of ${tour.total} stamped, completed)`
-                          : `Open ${tour.title} on Historic Map (${tour.spotted} of ${tour.total} stamped)`
+                          : undefined
                       }
                       className={`w-12 h-12 rounded-full flex flex-col items-center justify-center border-2 transition-[background-color,border-color,color,box-shadow] cursor-pointer shadow-inner ${
                         tour.completed
                           ? 'text-white border-white/60 shadow-sm stamp-pop'
-                          : 'bg-[#F8F5EE] text-[#1F4E5F] border-dotted border-[#1F4E5F]/55 hover:border-[#1F4E5F]'
+                          : 'bg-[#F8F5EE] text-[#1F4E5F] border-dotted border-[#1F4E5F] hover:border-[#183E4C]'
                       }`}
                       style={tour.completed ? { backgroundColor: tour.accentColor } : undefined}
                     >
@@ -579,11 +578,13 @@ export default function ExploreTab({
                         <Check className="w-5 h-5" aria-hidden="true" />
                       ) : (
                         <>
-                          <span className="sr-only">{tour.title} badge: </span>
                           <span className="text-[11px] font-bold tabular-nums">
                             {tour.spotted}/{tour.total}
                           </span>
-                          <span className="sr-only"> stamped</span>
+                          <span className="sr-only">
+                            {' '}
+                            stamped — open {tour.title} on Historic Map
+                          </span>
                         </>
                       )}
                     </button>
@@ -828,11 +829,11 @@ export default function ExploreTab({
                         disabled={isPreparingPrint}
                         aria-busy={isPreparingPrint || undefined}
                         onClick={() => onPrintTrail(adventure.id)}
-                        aria-label={`Print Trail: ${adventure.title}`}
                         className="inline-flex items-center gap-1 px-2.5 py-2 min-h-[44px] rounded-xl text-xs font-semibold bg-white text-[#1F1C18] border border-control-border hover:bg-[#EFEAE0] disabled:opacity-60 disabled:cursor-wait transition-colors cursor-pointer shrink-0"
                       >
                         <Printer className="w-3.5 h-3.5" aria-hidden="true" />
                         <span>{isPreparingPrint ? 'Preparing…' : 'Print Trail'}</span>
+                        <span className="sr-only">— {adventure.title}</span>
                       </button>
                     )}
                     <button
