@@ -1,5 +1,4 @@
 import { CHECKLIST, FOLLOW_UP_TASKS, UNCONFIRMED_LEADS } from '../data/checklistData';
-import type { FollowUpTask, UnconfirmedLeadItem } from '../data/deriveHistory';
 import { GALLERY_ITEMS } from '../data/galleryData';
 import {
   ENRICHED_LOCAL_STORIES,
@@ -12,7 +11,6 @@ import {
   BGS_BOREHOLES,
   GUIDED_TOURS,
   MAP_LANDMARKS,
-  type MapLandmark,
   STATUTORY_HERITAGE_RECORDS,
 } from '../data/mapData';
 import { AUDIT_CORRECTIONS, KEY_FACTS, OVERVIEW_CONTEXT_ITEMS, VIDEOS } from '../data/overviewData';
@@ -20,14 +18,7 @@ import { TERRACE_EPC_ONLY, TERRACE_SALES } from '../data/pricesData';
 import { MODERN_RESIDENTS, RESIDENTS } from '../data/residentsData';
 import { TERRACE_BAYS } from '../data/terraceLedger';
 import { TIMELINE } from '../data/timelineData';
-import type {
-  ChecklistItem,
-  GalleryItem,
-  ModernResidentRecord,
-  ResidentRecord,
-  TerraceSale,
-  TimelineEvent,
-} from '../data/types';
+import type { GalleryItem } from '../data/types';
 import type { TabId } from './hashState';
 import {
   getChecklistRecordId,
@@ -44,6 +35,34 @@ import {
   getTimelineRecordId,
   TERRACE_PASSAGE_RECORD_ID,
 } from './recordIds';
+import {
+  matchesChecklistQuery,
+  matchesFollowUpTaskQuery,
+  matchesGalleryQuery,
+  matchesLandmarkQuery,
+  matchesModernResidentQuery,
+  matchesResidentQuery,
+  matchesSaleQuery,
+  matchesStoryQuery as matchesStoryQueryBase,
+  matchesTimelineQuery,
+  matchesUnconfirmedLeadQuery,
+  normalizeQuery,
+  type StoryAdventureMetadata,
+} from './searchPredicates';
+
+export {
+  matchesChecklistQuery,
+  matchesFollowUpTaskQuery,
+  matchesGalleryQuery,
+  matchesLandmarkQuery,
+  matchesModernResidentQuery,
+  matchesResidentQuery,
+  matchesSaleQuery,
+  matchesTimelineQuery,
+  matchesUnconfirmedLeadQuery,
+  normalizeQuery,
+  type StoryAdventureMetadata,
+};
 
 export interface ArchiveSearchHit {
   id: string;
@@ -72,87 +91,20 @@ export interface ArchiveSearchProvider {
   search: (normalizedQuery: string) => ArchiveSearchHit[];
 }
 
-export function normalizeQuery(query: string): string {
-  return query.trim().toLowerCase();
-}
-
-export function matchesTimelineQuery(ev: TimelineEvent, normalizedQuery: string): boolean {
-  if (!normalizedQuery) return true;
-  return `${ev.year} ${ev.era} ${ev.title} ${ev.detail}`.toLowerCase().includes(normalizedQuery);
-}
-
-export function matchesResidentQuery(r: ResidentRecord, normalizedQuery: string): boolean {
-  if (!normalizedQuery) return true;
-  return `${r.oldNo} ${r.name} ${r.dates} ${r.tradeOrRole} ${r.biography} ${r.highlight ?? ''}`
-    .toLowerCase()
-    .includes(normalizedQuery);
-}
-
-export function matchesModernResidentQuery(
-  r: ModernResidentRecord,
-  normalizedQuery: string
-): boolean {
-  if (!normalizedQuery) return true;
-  return `${r.modernHouseNo} Leek Road Bay ${r.bayIndexFromRiver} ${r.name} ${r.dates} ${r.tradeOrRole} ${r.biography} ${r.highlight ?? ''} post-1950s`
-    .toLowerCase()
-    .includes(normalizedQuery);
-}
-
-export function matchesSaleQuery(row: TerraceSale, normalizedQuery: string): boolean {
-  if (!normalizedQuery) return true;
-  return `${row.houseNo} ${row.area} ${row.epc} ${row.epcStatus ?? ''} ${row.epcValidUntil ?? ''} ${row.earliest} ${row.latest} ${row.notes}`
-    .toLowerCase()
-    .includes(normalizedQuery);
-}
-
-export function matchesGalleryQuery(item: GalleryItem, normalizedQuery: string): boolean {
-  if (!normalizedQuery) return true;
-  return `${item.caption} ${item.alt} ${item.category} ${item.source} ${item.date} ${item.creator ?? ''} ${item.license} ${item.archiveRef ?? ''} ${item.file}`
-    .toLowerCase()
-    .includes(normalizedQuery);
-}
-
-export function matchesLandmarkQuery(landmark: MapLandmark, normalizedQuery: string): boolean {
-  if (!normalizedQuery) return true;
-  return `${landmark.title} ${landmark.shortTitle} ${landmark.category} ${landmark.gridRef} ${landmark.era} ${landmark.summary}`
-    .toLowerCase()
-    .includes(normalizedQuery);
-}
-
-export function matchesChecklistQuery(item: ChecklistItem, normalizedQuery: string): boolean {
-  if (!normalizedQuery) return true;
-  return `${item.priority} ${item.title} ${item.reference} ${item.detail}`
-    .toLowerCase()
-    .includes(normalizedQuery);
-}
-
-export function matchesUnconfirmedLeadQuery(
-  lead: UnconfirmedLeadItem,
-  normalizedQuery: string
-): boolean {
-  if (!normalizedQuery) return true;
-  return `${lead.title} ${lead.oldNo ?? ''} ${lead.parish} ${lead.repositoryCode} ${lead.archiveReference} ${lead.sourceCitation} ${lead.summary} ${lead.notes ?? ''}`
-    .toLowerCase()
-    .includes(normalizedQuery);
-}
-
-export function matchesFollowUpTaskQuery(task: FollowUpTask, normalizedQuery: string): boolean {
-  if (!normalizedQuery) return true;
-  return `${task.subject} ${task.relatedOldNo ?? ''} ${task.repositoryCode} ${task.archiveReference} ${task.sourceCitation} ${task.notes}`
-    .toLowerCase()
-    .includes(normalizedQuery);
-}
-
 const ADVENTURE_BY_ID = new Map<WalkingAdventureId, WalkingAdventure>(
   WALKING_ADVENTURES.map((adventure) => [adventure.id, adventure])
 );
 
-export function matchesStoryQuery(story: EnrichedLocalStory, normalizedQuery: string): boolean {
-  if (!normalizedQuery) return true;
-  const adventure = ADVENTURE_BY_ID.get(story.adventureId);
-  return `${story.title} ${story.era} ${story.hook} ${story.paragraphs.join(' ')} ${story.spotToday} ${story.didYouKnow} ${story.landmark.title} ${adventure?.title ?? ''} ${adventure?.subtitle ?? ''} ${adventure?.description ?? ''}`
-    .toLowerCase()
-    .includes(normalizedQuery);
+export function matchesStoryQuery(
+  story: EnrichedLocalStory,
+  normalizedQuery: string,
+  adventure?: StoryAdventureMetadata
+): boolean {
+  return matchesStoryQueryBase(
+    story,
+    normalizedQuery,
+    adventure ?? ADVENTURE_BY_ID.get(story.adventureId)
+  );
 }
 
 export const ARCHIVE_SEARCH_PROVIDERS: readonly ArchiveSearchProvider[] = [

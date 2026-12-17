@@ -577,10 +577,12 @@ describe('962 Leek Road House History Archive — Archive search & tab workflow 
     expect(epcOnlyCallout?.textContent).toContain('942');
     expect(epcOnlyCallout?.textContent).toContain('1004');
 
-    // Two-way #q= sync in Sold Prices
+    // Two-way #q= sync in Sold Prices (debounced 150ms on non-empty keystrokes)
     const priceSearch = screen.getByLabelText('Filter sold prices by house number or notes');
     await user.type(priceSearch, '956');
-    expect(window.location.hash).toContain('q=956');
+    await waitFor(() => {
+      expect(window.location.hash).toContain('q=956');
+    });
     await user.clear(priceSearch);
     expect(window.location.hash).not.toContain('q=');
   });

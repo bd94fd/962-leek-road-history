@@ -35,7 +35,6 @@ const LOSSLESS_DOCUMENTS = new Set([
   'michelin_1938_mayor_timmis.png',
   'tithe_1840s_finney_plots.png',
   'tna_ir132_6_bucknall.png',
-  'commons_1902_bucknall_hospital_plan_wellcome_v0047600.jpg',
 ]);
 
 export const THUMB_WIDTHS = [480, 640, 800, 1600];
@@ -44,7 +43,7 @@ export const PHOTO_FULL_QUALITY = 82;
 export const WEBP_EFFORT = 6;
 export const AVIF_QUALITY = 55;
 export const AVIF_EFFORT = 4;
-const CACHE_SCHEMA_VERSION = 4;
+const CACHE_SCHEMA_VERSION = 5;
 
 /**
  * Explicit, non-destructive build-time crop regions for archival plates captured
@@ -645,7 +644,7 @@ export async function optimizeImages(options = {}) {
       });
 
     const needsThumbNative = width <= 800 || (isLossless && width <= 1600);
-    const needsFullAvif = width <= 1600 && !needsThumbNative;
+    const needsFullAvif = !isLossless && !needsThumbNative;
 
     const fullAvifTask = needsFullAvif
       ? basePipeline

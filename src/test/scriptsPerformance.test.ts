@@ -489,6 +489,49 @@ describe('scripts/optimize-images.mjs — concurrency, incremental cache, --forc
       true
     );
   });
+
+  it('emits full-resolution AVIF for non-lossless plates wider than 1600px and omits it for lossless documents', async () => {
+    const { optimizeImages } = await importScript('scripts/optimize-images.mjs');
+    const dir = makeTempDir('optimize-avif-full-');
+    const publicImagesDir = path.join(dir, 'public', 'images');
+    const optimizedDir = path.join(publicImagesDir, 'optimized');
+    const manifestPath = path.join(dir, 'imageManifest.json');
+    const variantsPath = path.join(dir, 'imageVariants.json');
+    const heroVariantPath = path.join(dir, 'heroVariant.json');
+    const cachePath = path.join(dir, 'cache', 'optimize-images-cache.json');
+    fs.mkdirSync(publicImagesDir, { recursive: true });
+
+    const widePhoto = 'commons_1902_bucknall_hospital_plan_wellcome_v0047600.jpg';
+    const losslessDoc = 'epc_962_leek_road.png';
+
+    await sharp({
+      create: { width: 1800, height: 1200, channels: 3, background: { r: 190, g: 170, b: 140 } },
+    })
+      .jpeg()
+      .toFile(path.join(publicImagesDir, widePhoto));
+    await sharp({
+      create: { width: 1800, height: 1200, channels: 3, background: { r: 245, g: 245, b: 245 } },
+    })
+      .png()
+      .toFile(path.join(publicImagesDir, losslessDoc));
+
+    fs.writeFileSync(manifestPath, JSON.stringify([{ file: widePhoto }, { file: losslessDoc }]));
+
+    const res = await optimizeImages({
+      publicImagesDir,
+      optimizedDir,
+      manifestPath,
+      variantsPath,
+      heroVariantPath,
+      cachePath,
+      heroFile: widePhoto,
+      concurrency: 2,
+      silent: true,
+    });
+
+    expect(res.variants[widePhoto].avif?.full).toMatch(/\.full\.[0-9a-f]{8}\.avif$/);
+    expect(res.variants[losslessDoc].avif?.full).toBeUndefined();
+  });
 });
 
 describe('scripts/research/* — bounded concurrency and deterministic ordering', () => {

@@ -1,5 +1,6 @@
 import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { Profiler } from 'react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { GALLERY_ITEMS } from '../data/galleryData';
 import {
@@ -26,6 +27,7 @@ const {
   wmsLayerInstances,
   markerInstances,
   polylineInstances,
+  mapHandlers,
   markerMock,
   setViewMock,
   panToMock,
@@ -68,6 +70,7 @@ const {
     coords: [number, number][];
     options: Record<string, unknown>;
   }>,
+  mapHandlers: {} as Record<string, ((event?: unknown) => void)[]>,
   markerMock: vi.fn(),
   setViewMock: vi.fn(),
   panToMock: vi.fn(),
@@ -111,8 +114,17 @@ vi.mock('leaflet', () => {
     invalidateSize: invalidateSizeMock,
     removeLayer: removeLayerMock,
     remove: removeMapMock,
-    on: vi.fn(),
-    off: vi.fn(),
+    on: vi.fn((event: string, cb: (evt?: unknown) => void) => {
+      mapHandlers[event] = mapHandlers[event] ?? [];
+      mapHandlers[event].push(cb);
+    }),
+    off: vi.fn((event: string, cb?: (evt?: unknown) => void) => {
+      if (!cb) {
+        delete mapHandlers[event];
+      } else if (mapHandlers[event]) {
+        mapHandlers[event] = mapHandlers[event].filter((fn) => fn !== cb);
+      }
+    }),
   };
 
   const tileLayer = Object.assign(
@@ -1626,5 +1638,69 @@ describe('HistoricMapTab component', () => {
     );
     const curtainSlider = screen.getByRole('slider', { name: /Compare|Split/i });
     expect(curtainSlider.getAttribute('aria-valuenow')).toBe('75');
+  });
+
+  it('isolates Leaflet mousemove OSGB36 readout and opacity slider drag ticks from parent re-renders and per-tick URL state commits', async () => {
+    const onMapStateChange = vi.fn();
+    let renderCount = 0;
+    const onRender = () => {
+      renderCount += 1;
+    };
+
+    const rafCallbacks: FrameRequestCallback[] = [];
+    const rafSpy = vi.spyOn(window, 'requestAnimationFrame').mockImplementation((cb) => {
+      rafCallbacks.push(cb);
+      return rafCallbacks.length;
+    });
+    const cafSpy = vi.spyOn(window, 'cancelAnimationFrame').mockImplementation(() => {});
+
+    try {
+      render(
+        <Profiler id="historic-map" onRender={onRender}>
+          <HistoricMapTab isActive onMapStateChange={onMapStateChange} onSelectImage={vi.fn()} />
+        </Profiler>
+      );
+
+      const rendersAfterMount = renderCount;
+      onMapStateChange.mockClear();
+
+      // 1. Repeated Leaflet mousemove events update readout via rAF without re-rendering HistoricMapTab
+      const handlers = mapHandlers.mousemove ?? [];
+      expect(handlers.length).toBeGreaterThan(0);
+      act(() => {
+        for (let i = 0; i < 6; i += 1) {
+          for (const cb of handlers) {
+            cb({ latlng: { lat: 53.02656 + i * 0.0001, lng: -2.15276 } });
+          }
+        }
+        while (rafCallbacks.length > 0) {
+          const fn = rafCallbacks.shift();
+          fn?.(16);
+        }
+      });
+
+      // Readout updated inside LiveOsgbReadout; 6 mousemoves coalesced into at most 1 child commit
+      expect(screen.getByTestId('live-osgb-readout').textContent).toContain('OS Grid: SJ');
+      expect(renderCount - rendersAfterMount).toBeLessThanOrEqual(1);
+
+      // 2. Rapid opacity slider drags apply Leaflet opacity immediately without firing onMapStateChange per tick
+      const opacitySlider = document.getElementById('time-travel-slider') as HTMLInputElement;
+      expect(opacitySlider).toBeTruthy();
+      fireEvent.change(opacitySlider, { target: { value: '50' } });
+      fireEvent.change(opacitySlider, { target: { value: '45' } });
+      fireEvent.change(opacitySlider, { target: { value: '40' } });
+
+      expect(onMapStateChange).not.toHaveBeenCalled();
+      const historicLayer = tileLayerInstances[tileLayerInstances.length - 1];
+      expect(historicLayer.opacity).toBeCloseTo(0.4, 2);
+
+      // Pointer up commits final opacity once
+      fireEvent.pointerUp(opacitySlider);
+      expect(onMapStateChange).toHaveBeenCalledTimes(1);
+      expect(onMapStateChange.mock.calls[0]?.[0]).toMatchObject({ opacity: 40 });
+    } finally {
+      rafSpy.mockRestore();
+      cafSpy.mockRestore();
+    }
   });
 });

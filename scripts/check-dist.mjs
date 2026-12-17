@@ -83,6 +83,7 @@ export function verifyDistDirectory({
   imageVariantsPath = path.resolve(distDir) === path.resolve(DEFAULT_DIST_DIR)
     ? DEFAULT_IMAGE_VARIANTS_PATH
     : null,
+  requirePrerender = path.resolve(distDir) === path.resolve(DEFAULT_DIST_DIR),
 } = {}) {
   const errors = [];
   let optimizedCount = 0;
@@ -99,6 +100,23 @@ export function verifyDistDirectory({
     errors.push(`Empty production entrypoint (0 bytes): ${indexHtmlPath}`);
   } else {
     const indexHtml = fs.readFileSync(indexHtmlPath, 'utf8');
+    if (requirePrerender) {
+      if (/<div\s+id=["']root["']\s*>\s*<\/div>/i.test(indexHtml)) {
+        errors.push(
+          'dist/index.html has an empty #root container; expected build-time prerendered Explore landing markup.'
+        );
+      } else if (!/<div\s+id=["']root["']\s*>[\s\S]*<picture\b/i.test(indexHtml)) {
+        errors.push('dist/index.html #root is missing prerendered Explore hero <picture> markup.');
+      }
+      const inlineScripts = [...indexHtml.matchAll(/<script\b([^>]*)>/gi)].filter(
+        (match) => !/\bsrc=/i.test(match[1])
+      );
+      if (inlineScripts.length > 0) {
+        errors.push(
+          `dist/index.html contains ${inlineScripts.length} inline <script> tag(s), violating strict CSP (script-src 'self').`
+        );
+      }
+    }
     const localAssets = extractLocalIndexHtmlAssets(indexHtml);
     for (const assetUrl of localAssets) {
       const assetRelPath = assetUrl.replace(/^\/+/, '');

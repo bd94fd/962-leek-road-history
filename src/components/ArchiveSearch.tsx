@@ -1,6 +1,8 @@
 import { Search, X } from 'lucide-react';
 import {
+  lazy,
   type KeyboardEvent as ReactKeyboardEvent,
+  Suspense,
   useCallback,
   useEffect,
   useMemo,
@@ -10,6 +12,9 @@ import {
 import type { GalleryItem } from '../data/types';
 import type { ArchiveSearchGroup, ArchiveSearchHit } from '../utils/archiveSearch';
 import type { TabId } from '../utils/hashState';
+import type { FlatSearchOption } from './ArchiveSearchPopover';
+
+const LazyArchiveSearchPopover = lazy(() => import('./ArchiveSearchPopover'));
 
 type SearchArchiveFn = (rawQuery: string) => ArchiveSearchGroup[];
 
@@ -21,22 +26,6 @@ interface ArchiveSearchProps {
   focusTrigger?: number;
   onRequestCloseMobile?: () => void;
 }
-
-type FlatSearchOption =
-  | {
-      kind: 'hit';
-      optionId: string;
-      index: number;
-      hit: ArchiveSearchHit;
-    }
-  | {
-      kind: 'overflow';
-      optionId: string;
-      index: number;
-      tab: TabId;
-      section: ArchiveSearchGroup['section'];
-      count: number;
-    };
 
 export function ArchiveSearch({
   onSelectHit,
@@ -142,7 +131,7 @@ export function ArchiveSearch({
     optionRefs.current[activeIndex]?.scrollIntoView?.({ block: 'nearest' });
   }, [activeIndex]);
 
-  // Focus search input after mobile panel expands or when explicitly triggered
+  // Focus search input when mobile panel expands or focusTrigger increments
   const prevMobileOpenRef = useRef(isMobileOpen);
   const prevFocusTriggerRef = useRef(focusTrigger);
   useEffect(() => {
@@ -352,124 +341,27 @@ export function ArchiveSearch({
           aria-label="Archive search results"
           className="popover-reveal absolute left-0 sm:left-auto sm:right-0 mt-1.5 w-[min(26rem,calc(100vw-2rem))] sm:w-[26rem] max-h-[26rem] overflow-y-auto rounded-xl bg-white border border-[#8C8377] shadow-lg z-40 divide-y divide-[#DFD8CC]"
         >
-          {searchError ? (
-            <div className="p-4 space-y-2.5 text-sm text-[#1E1C1A]" role="alert">
-              <p className="font-semibold text-[#9E3B2E]">Unable to load archive search index</p>
-              <p className="text-xs text-[#57524C]">
-                A network error interrupted downloading the search index. Check your connection and
-                try again.
-              </p>
-              <button
-                type="button"
-                onMouseDown={(e) => e.preventDefault()}
-                onClick={() => ensureSearchLoaded()}
-                className="inline-flex items-center px-3 py-1.5 min-h-[36px] rounded-lg text-xs font-semibold bg-[#9E3B2E] text-white hover:bg-[#822F24] transition-colors cursor-pointer"
-              >
-                Retry search
-              </button>
-            </div>
-          ) : waitingForSearch ? (
-            <div className="p-4 text-sm text-[#57524C]" role="status" aria-live="polite">
-              Loading archive search index…
-            </div>
-          ) : (
-            <>
-              <div className="px-3.5 py-2 bg-[#EFEAE0] flex flex-wrap items-center justify-between gap-2 text-xs font-mono-ref text-[#2B3A4A]">
-                <span>
-                  {totalHits} {totalHits === 1 ? 'match' : 'matches'} for “{query.trim()}”
-                </span>
-                <span className="text-[11px] text-[#57524C]">
-                  ↑↓ Navigate · Enter Open · Esc Close
-                </span>
+          <Suspense
+            fallback={
+              <div className="p-4 text-sm text-[#57524C]" role="status" aria-live="polite">
+                Loading archive search index…
               </div>
-
-              {groups.length === 0 ? (
-                <div className="p-4 text-sm text-[#57524C]">
-                  No verified records match “{query.trim()}”. Try a surname (e.g. Timmis), house
-                  number (e.g. 956), landmark (e.g. Ivy House), or year (e.g. 1964).
-                </div>
-              ) : (
-                groups.map((group) => {
-                  const groupHeadingId = `archive-search-group-${group.tab}`;
-                  const overflowOption = optionIndexByKey.get(`overflow:${group.section}`);
-                  return (
-                    // biome-ignore lint/a11y/useSemanticElements: WAI-ARIA listbox group requires role="group"
-                    <div
-                      key={group.section}
-                      role="group"
-                      aria-labelledby={groupHeadingId}
-                      className="p-2"
-                    >
-                      <div
-                        id={groupHeadingId}
-                        className="px-2 py-1 text-xs font-mono-ref uppercase tracking-wider text-[#9E3B2E] flex items-center justify-between"
-                      >
-                        <span>{group.section}</span>
-                        <span>{group.hits.length}</span>
-                      </div>
-                      <div className="space-y-0.5">
-                        {group.hits.slice(0, 6).map((hit) => {
-                          const opt = optionIndexByKey.get(`hit:${hit.id}`);
-                          if (!opt) return null;
-                          const isActive = opt.index === activeIndex;
-                          return (
-                            // biome-ignore lint/a11y/useFocusableInteractive: WAI-ARIA 1.2 combobox keeps focus on input via aria-activedescendant
-                            // biome-ignore lint/a11y/useKeyWithClickEvents: keyboard selection is handled by the combobox input
-                            <div
-                              key={hit.id}
-                              ref={(el) => {
-                                optionRefs.current[opt.index] = el;
-                              }}
-                              id={opt.optionId}
-                              role="option"
-                              aria-selected={isActive}
-                              onMouseEnter={() => setActiveIndex(opt.index)}
-                              onMouseDown={(e) => e.preventDefault()}
-                              onClick={() => activateOption(opt)}
-                              className={`w-full text-left px-2.5 py-2 rounded-lg transition-colors cursor-pointer ${
-                                isActive
-                                  ? 'bg-[#EFEAE0] ring-1 ring-[#9E3B2E]/50'
-                                  : 'hover:bg-[#F7F4EE]'
-                              }`}
-                            >
-                              <div className="text-sm font-semibold text-[#1E1C1A] leading-snug">
-                                {hit.title}
-                              </div>
-                              <div className="text-xs text-[#57524C] truncate mt-0.5">
-                                {hit.subtitle}
-                              </div>
-                            </div>
-                          );
-                        })}
-                        {overflowOption && (
-                          // biome-ignore lint/a11y/useFocusableInteractive: WAI-ARIA 1.2 combobox keeps focus on input via aria-activedescendant
-                          // biome-ignore lint/a11y/useKeyWithClickEvents: keyboard selection is handled by the combobox input
-                          <div
-                            ref={(el) => {
-                              optionRefs.current[overflowOption.index] = el;
-                            }}
-                            id={overflowOption.optionId}
-                            role="option"
-                            aria-selected={overflowOption.index === activeIndex}
-                            onMouseEnter={() => setActiveIndex(overflowOption.index)}
-                            onMouseDown={(e) => e.preventDefault()}
-                            onClick={() => activateOption(overflowOption)}
-                            className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs font-mono-ref text-[#2B3A4A] transition-colors cursor-pointer ${
-                              overflowOption.index === activeIndex
-                                ? 'bg-[#EFEAE0] underline ring-1 ring-[#9E3B2E]/50'
-                                : 'hover:bg-[#F7F4EE] hover:underline'
-                            }`}
-                          >
-                            View all {group.hits.length} matches in {group.section} →
-                          </div>
-                        )}
-                      </div>
-                    </div>
-                  );
-                })
-              )}
-            </>
-          )}
+            }
+          >
+            <LazyArchiveSearchPopover
+              query={query}
+              groups={groups}
+              totalHits={totalHits}
+              activeIndex={activeIndex}
+              searchError={searchError}
+              waitingForSearch={waitingForSearch}
+              optionIndexByKey={optionIndexByKey}
+              optionRefs={optionRefs}
+              onRetrySearch={ensureSearchLoaded}
+              onSetActiveIndex={setActiveIndex}
+              onActivateOption={activateOption}
+            />
+          </Suspense>
         </div>
       )}
     </div>

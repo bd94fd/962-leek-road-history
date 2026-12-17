@@ -4,12 +4,12 @@ import { MODERN_RESIDENTS, RESIDENTS } from '../data/residentsData';
 import { SOURCES } from '../data/sources';
 import type { GalleryItem, ModernResidentRecord, ResidentRecord } from '../data/types';
 import { useRecordFocusHandoff } from '../hooks/useRecordFocusHandoff';
+import { getResidentRecordId } from '../utils/recordIds';
 import {
   matchesModernResidentQuery,
   matchesResidentQuery,
   normalizeQuery,
-} from '../utils/archiveSearch';
-import { getResidentRecordId } from '../utils/recordIds';
+} from '../utils/searchPredicates';
 import { CitationList, PrintModeContext } from './CitationList';
 import { EmptyFilterState } from './EmptyFilterState';
 import { EvidencePills } from './EvidencePills';

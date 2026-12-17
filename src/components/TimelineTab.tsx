@@ -3,7 +3,7 @@ import { useCallback, useContext, useEffect, useMemo, useRef, useState } from 'r
 import { findComparisonIdForLandmark } from '../data/comparisonPairsIndex';
 import { resolveEvidenceItems, TIMELINE_EVIDENCE } from '../data/evidenceLinks';
 import { GALLERY_BY_FILE } from '../data/galleryData';
-import { MAP_LANDMARKS, type MapLandmark } from '../data/mapData';
+import { LANDMARK_INDEX_BY_ID } from '../data/landmarkIndex';
 import { SOURCES } from '../data/sources';
 import { TIMELINE } from '../data/timelineData';
 import {
@@ -13,9 +13,9 @@ import {
 } from '../data/timelineSpatialLayers';
 import { type GalleryItem, TIMELINE_ERAS, type TimelineEvent } from '../data/types';
 import { useRecordFocusHandoff } from '../hooks/useRecordFocusHandoff';
-import { matchesTimelineQuery, normalizeQuery } from '../utils/archiveSearch';
 import { getVariantAspectRatio, shouldUseArchivalMatte } from '../utils/mediaFraming';
 import { getTimelineRecordId } from '../utils/recordIds';
+import { matchesTimelineQuery, normalizeQuery } from '../utils/searchPredicates';
 import { getWalkingDistanceFromHome } from '../utils/walkingDistance';
 import { CitationList, PrintModeContext } from './CitationList';
 import { EmptyFilterState } from './EmptyFilterState';
@@ -26,9 +26,7 @@ import { SearchInput } from './SearchInput';
 
 const ERAS: readonly TimelineEraFilter[] = ['All', ...TIMELINE_ERAS];
 
-const LANDMARKS_BY_ID = new Map<string, MapLandmark>(
-  MAP_LANDMARKS.map((landmark) => [landmark.id, landmark])
-);
+const LANDMARKS_BY_ID = LANDMARK_INDEX_BY_ID;
 
 function getPinLabelPositionClasses(placement: SpatialPinLabelPlacement = 'top'): string {
   switch (placement) {
@@ -387,7 +385,7 @@ export default function TimelineTab({
                                 file={leadPhoto.file}
                                 alt={leadPhoto.alt}
                                 variant={leadPhoto.variant}
-                                mode="responsive"
+                                mode="thumbnail"
                                 sizes="(min-width: 768px) 176px, 92vw"
                                 width={leadPhoto.variant?.width ?? 480}
                                 height={leadPhoto.variant?.height ?? 320}

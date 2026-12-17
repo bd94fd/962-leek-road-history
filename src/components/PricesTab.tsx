@@ -3,7 +3,6 @@ import { useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { SOLD_PRICES_962, TERRACE_EPC_ONLY, TERRACE_SALES } from '../data/pricesData';
 import { SOURCES, type SourceId } from '../data/sources';
 import { useRecordFocusHandoff } from '../hooks/useRecordFocusHandoff';
-import { matchesSaleQuery, normalizeQuery } from '../utils/archiveSearch';
 import { buildPricesCsv, buildPricesJson, downloadTextFile } from '../utils/dataExport';
 import { normalizeTerraceBayParam } from '../utils/hashState';
 import {
@@ -14,6 +13,7 @@ import {
   parseSaleTimestamp,
 } from '../utils/priceParsers';
 import { getPriceRecordId } from '../utils/recordIds';
+import { matchesSaleQuery, normalizeQuery } from '../utils/searchPredicates';
 import { CitationList, PrintModeContext } from './CitationList';
 import { EmptyFilterState } from './EmptyFilterState';
 import { SearchInput } from './SearchInput';

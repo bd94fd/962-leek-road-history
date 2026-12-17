@@ -1,0 +1,107 @@
+import { Archive, BookOpen, Building2, Home, Printer, TrendingUp, Users } from 'lucide-react';
+import type { MutableRefObject } from 'react';
+import type { HouseSubTabId, TabId } from '../utils/hashState';
+import { AccessibleTabList } from './AccessibleTabList';
+import { HorizontalScrollStrip } from './HorizontalScrollStrip';
+
+const HOUSE_SUB_TABS: {
+  id: HouseSubTabId;
+  label: string;
+  fullTitle: string;
+  icon: typeof BookOpen;
+}[] = [
+  { id: 'overview', label: 'Overview & Audit', fullTitle: 'Overview & Audit', icon: BookOpen },
+  {
+    id: 'terrace',
+    label: 'Terrace (41 Bays)',
+    fullTitle: 'Terrace & Architecture',
+    icon: Building2,
+  },
+  { id: 'residents', label: 'Residents', fullTitle: 'Residents', icon: Users },
+  { id: 'prices', label: 'Sold Prices', fullTitle: 'Sold Prices (1995–2026)', icon: TrendingUp },
+  { id: 'checklist', label: 'Checklist', fullTitle: 'Archive Checklist', icon: Archive },
+];
+
+export interface HouseSubNavProps {
+  activeHouseSubTab: HouseSubTabId;
+  onSelectTab: (tab: TabId) => void;
+  houseSubTabRefs: MutableRefObject<Partial<Record<HouseSubTabId, HTMLButtonElement | null>>>;
+  isPreparingPrint: boolean;
+  onPrintDossier: () => void;
+}
+
+export default function HouseSubNav({
+  activeHouseSubTab,
+  onSelectTab,
+  houseSubTabRefs,
+  isPreparingPrint,
+  onPrintDossier,
+}: HouseSubNavProps) {
+  return (
+    <section
+      aria-label="Our House section navigation"
+      className="print-hidden bg-white rounded-2xl border border-[#DFD8CC] p-3.5 sm:p-4 space-y-3 shadow-xs"
+    >
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <div className="flex items-center gap-2 min-w-0">
+          <span className="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-[#9E3B2E]/10 text-[#9E3B2E] shrink-0">
+            <Home className="w-4 h-4" aria-hidden="true" />
+          </span>
+          <div className="min-w-0">
+            <p className="text-sm font-bold text-[#1E1C1A] leading-tight">
+              Our House: 962 Leek Road (formerly Trent Terrace)
+            </p>
+            <p className="text-xs text-[#57524C]">
+              ST1 6AT · OS Sheet XII.14 · 41-bay terrace, residents, prices &amp; checklist
+            </p>
+          </div>
+        </div>
+
+        <button
+          type="button"
+          disabled={isPreparingPrint}
+          aria-busy={isPreparingPrint || undefined}
+          onClick={onPrintDossier}
+          className="print-hidden shrink-0 inline-flex items-center justify-center gap-1.5 px-3 py-2 min-h-[40px] rounded-xl text-xs font-sans font-semibold bg-[#F7F4EE] text-[#2B3A4A] border border-control-border hover:bg-[#2B3A4A] hover:text-white transition-colors cursor-pointer disabled:opacity-60 disabled:cursor-wait"
+        >
+          <Printer className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+          <span>{isPreparingPrint ? 'Preparing…' : 'Print Dossier'}</span>
+        </button>
+      </div>
+
+      <HorizontalScrollStrip
+        activeKey={activeHouseSubTab}
+        surfaceColor="#FFFFFF"
+        nudgeLabel="Our House sections"
+      >
+        <AccessibleTabList
+          items={HOUSE_SUB_TABS}
+          activeId={activeHouseSubTab}
+          onSelect={onSelectTab}
+          ariaLabel="Our House sections"
+          idPrefix="house-tab-"
+          panelIdPrefix="house-panel-"
+          tabRefs={houseSubTabRefs}
+          className="flex flex-nowrap sm:flex-wrap gap-1.5 pb-0.5 w-max sm:w-auto"
+          getTabClassName={(active) =>
+            `inline-flex items-center gap-1.5 shrink-0 whitespace-nowrap min-h-[40px] px-3.5 py-2 rounded-full text-xs sm:text-sm font-medium transition-colors cursor-pointer ${
+              active
+                ? 'bg-[#2B3A4A] text-white shadow-xs'
+                : 'bg-[#F7F4EE] text-[#57524C] border border-control-border hover:bg-[#EFEAE0] hover:text-[#1E1C1A]'
+            }`
+          }
+          renderTabContent={(item) => {
+            const fullItem = HOUSE_SUB_TABS.find((t) => t.id === item.id);
+            const Icon = fullItem?.icon ?? BookOpen;
+            return (
+              <>
+                <Icon className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                <span>{item.label}</span>
+              </>
+            );
+          }}
+        />
+      </HorizontalScrollStrip>
+    </section>
+  );
+}

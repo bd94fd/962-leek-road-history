@@ -1,32 +1,19 @@
-import {
-  Archive,
-  BookOpen,
-  Building2,
-  Clock,
-  Compass,
-  Home,
-  Image as ImageIcon,
-  Map as MapIcon,
-  Printer,
-  Search,
-  TrendingUp,
-  Users,
-  X,
-} from 'lucide-react';
+import { Clock, Compass, Home, Image as ImageIcon, Map as MapIcon, Search, X } from 'lucide-react';
 import { Suspense, useCallback, useEffect, useMemo, useReducer, useRef, useState } from 'react';
 import { AccessibleTabList } from './components/AccessibleTabList';
 import { ArchiveSearch } from './components/ArchiveSearch';
 import ExploreTab from './components/ExploreTab';
-import { HorizontalScrollStrip } from './components/HorizontalScrollStrip';
+import HouseSubNav from './components/HouseSubNav';
+import PrintDossierView from './components/PrintDossierView';
 import { PrintModeContext } from './components/PrintModeContext';
 import { TabErrorBoundary } from './components/TabErrorBoundary';
+import { GALLERY_COUNT } from './data/landingData';
 import {
   getStorySummariesForAdventure,
   getStorySummaryById,
   LOCAL_STORY_SUMMARIES,
   type WalkingAdventureId,
 } from './data/localStoriesIndex';
-import { GALLERY_COUNT } from './data/overviewData';
 import type { GalleryCategory, GalleryItem } from './data/types';
 import type { ArchiveSearchHit } from './utils/archiveSearch';
 import {
@@ -125,24 +112,6 @@ const PRIMARY_TABS: {
     fullTitle: 'Our House — 962 Leek Road / Trent Terrace',
     icon: Home,
   },
-];
-
-const HOUSE_SUB_TABS: {
-  id: HouseSubTabId;
-  label: string;
-  fullTitle: string;
-  icon: typeof BookOpen;
-}[] = [
-  { id: 'overview', label: 'Overview & Audit', fullTitle: 'Overview & Audit', icon: BookOpen },
-  {
-    id: 'terrace',
-    label: 'Terrace (41 Bays)',
-    fullTitle: 'Terrace & Architecture',
-    icon: Building2,
-  },
-  { id: 'residents', label: 'Residents', fullTitle: 'Residents', icon: Users },
-  { id: 'prices', label: 'Sold Prices', fullTitle: 'Sold Prices (1995–2026)', icon: TrendingUp },
-  { id: 'checklist', label: 'Checklist', fullTitle: 'Archive Checklist', icon: Archive },
 ];
 
 const TAB_TITLES: Record<TabId, string> = {
@@ -276,10 +245,7 @@ export default function App() {
   const [activeMapTrailId, setActiveMapTrailId] = useState<WalkingAdventureId | null>(null);
   const [mobileSearchOpen, setMobileSearchOpen] = useState(false);
   const [searchFocusTrigger, setSearchFocusTrigger] = useState(0);
-  const [isDesktopViewport, setIsDesktopViewport] = useState<boolean>(() => {
-    if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return true;
-    return window.matchMedia('(min-width: 768px)').matches;
-  });
+  const [isDesktopViewport, setIsDesktopViewport] = useState<boolean>(true);
   const [lightboxState, setLightboxState] = useState<{
     item: GalleryItem;
     items?: GalleryItem[];
@@ -290,6 +256,8 @@ export default function App() {
     storyId: string;
     storyIds: readonly string[];
   } | null>(() => resolveStoryIdsForHash(initialUrlState.story));
+  const storyReaderIdRef = useRef<string | null>(null);
+  storyReaderIdRef.current = storyReaderState?.storyId ?? null;
   const [isPrinting, setIsPrinting] = useState(false);
   const [isPreparingPrint, setIsPreparingPrint] = useState(false);
   const [lazyRetryTick, setLazyRetryTick] = useState(0);
@@ -322,6 +290,14 @@ export default function App() {
   const houseSubTabRefs = useRef<Partial<Record<HouseSubTabId, HTMLButtonElement | null>>>({});
   const deepLinkRequestRef = useRef(0);
   const storyDeepLinkRequestRef = useRef(0);
+  const queryHashTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const cancelPendingQueryHashUpdate = useCallback(() => {
+    if (queryHashTimerRef.current !== null) {
+      clearTimeout(queryHashTimerRef.current);
+      queryHashTimerRef.current = null;
+    }
+  }, []);
 
   const activePrimaryNav = getPrimaryNavId(activeTab);
   const activeHouseSubTab = getHouseSubTab(activeTab);
@@ -333,8 +309,9 @@ export default function App() {
     isMountedRef.current = true;
     return () => {
       isMountedRef.current = false;
+      cancelPendingQueryHashUpdate();
     };
-  }, []);
+  }, [cancelPendingQueryHashUpdate]);
 
   // Track desktop (>= 768px) viewport so primary tabpanel avoids dangling aria-labelledby on mobile
   useEffect(() => {
@@ -373,6 +350,7 @@ export default function App() {
         ) {
           return;
         }
+        event.preventDefault();
         setMobileSearchOpen(true);
         setSearchFocusTrigger((n) => n + 1);
       }
@@ -444,21 +422,29 @@ export default function App() {
     }
   }, [initialUrlState.img, resolveDeepLinkImage]);
 
-  const pushUrlHash = useCallback((next: ArchiveUrlState) => {
-    if (typeof window === 'undefined') return;
-    const nextHash = buildHashState(next);
-    if (window.location.hash === nextHash) return;
-    const targetUrl = nextHash || `${window.location.pathname}${window.location.search}`;
-    window.history.pushState(null, '', targetUrl);
-  }, []);
+  const pushUrlHash = useCallback(
+    (next: ArchiveUrlState) => {
+      cancelPendingQueryHashUpdate();
+      if (typeof window === 'undefined') return;
+      const nextHash = buildHashState(next);
+      if (window.location.hash === nextHash) return;
+      const targetUrl = nextHash || `${window.location.pathname}${window.location.search}`;
+      window.history.pushState(null, '', targetUrl);
+    },
+    [cancelPendingQueryHashUpdate]
+  );
 
-  const replaceUrlHash = useCallback((next: ArchiveUrlState) => {
-    if (typeof window === 'undefined') return;
-    const nextHash = buildHashState(next);
-    if (window.location.hash === nextHash) return;
-    const targetUrl = nextHash || `${window.location.pathname}${window.location.search}`;
-    window.history.replaceState(null, '', targetUrl);
-  }, []);
+  const replaceUrlHash = useCallback(
+    (next: ArchiveUrlState) => {
+      cancelPendingQueryHashUpdate();
+      if (typeof window === 'undefined') return;
+      const nextHash = buildHashState(next);
+      if (window.location.hash === nextHash) return;
+      const targetUrl = nextHash || `${window.location.pathname}${window.location.search}`;
+      window.history.replaceState(null, '', targetUrl);
+    },
+    [cancelPendingQueryHashUpdate]
+  );
 
   const commitUrlState = useCallback(
     (patch: Partial<CanonicalUrlState>, historyMode: 'push' | 'replace' | 'none' = 'push') => {
@@ -486,6 +472,7 @@ export default function App() {
   useEffect(() => {
     const syncFromUrl = () => {
       if (isLandmarkHash(window.location.hash)) return;
+      cancelPendingQueryHashUpdate();
       const parsed = normalizeUrlState(parseHashState(window.location.hash));
       setHasNavigatedTab(true);
       urlStateRef.current = parsed;
@@ -503,7 +490,7 @@ export default function App() {
       window.removeEventListener('hashchange', syncFromUrl);
       window.removeEventListener('popstate', syncFromUrl);
     };
-  }, [resolveDeepLinkImage, resolveDeepLinkStory]);
+  }, [cancelPendingQueryHashUpdate, resolveDeepLinkImage, resolveDeepLinkStory]);
 
   // Print dossier mode hooks (beforeprint/afterprint + matchMedia('print'))
   useEffect(() => {
@@ -756,19 +743,32 @@ export default function App() {
     [commitUrlState]
   );
 
+  const handleJumpToGallery = useCallback(() => {
+    handleSelectTab('gallery');
+  }, [handleSelectTab]);
+
   const handleSectionQueryChange = useCallback(
     (query: string) => {
       const trimmed = query.trim() || null;
-      commitUrlState(
+      const next = commitUrlState(
         {
-          img: lightboxState?.item.file ?? null,
-          story: storyReaderState?.storyId ?? null,
+          img: lightboxFileRef.current,
+          story: storyReaderIdRef.current,
           q: trimmed,
         },
-        'replace'
+        'none'
       );
+      cancelPendingQueryHashUpdate();
+      if (trimmed === null) {
+        replaceUrlHash(next);
+        return;
+      }
+      queryHashTimerRef.current = setTimeout(() => {
+        queryHashTimerRef.current = null;
+        replaceUrlHash(next);
+      }, 150);
     },
-    [lightboxState, storyReaderState, commitUrlState]
+    [commitUrlState, cancelPendingQueryHashUpdate, replaceUrlHash]
   );
 
   const handleStartGuidedWalk = useCallback(() => {
@@ -930,12 +930,12 @@ export default function App() {
   const handleClearFocus = useCallback(() => {
     commitUrlState(
       {
-        img: lightboxState?.item.file ?? null,
+        img: lightboxFileRef.current,
         item: null,
       },
       'push'
     );
-  }, [lightboxState, commitUrlState]);
+  }, [commitUrlState]);
 
   const handleReturnToSearch = useCallback(() => {
     setMobileSearchOpen(true);
@@ -947,11 +947,7 @@ export default function App() {
         el.select?.();
       }
     };
-    if (typeof window !== 'undefined' && typeof window.requestAnimationFrame === 'function') {
-      window.requestAnimationFrame(focusSearch);
-    } else {
-      focusSearch();
-    }
+    focusSearch();
   }, []);
 
   const handleSkipToMain = useCallback((event: React.MouseEvent<HTMLAnchorElement>) => {
@@ -1088,13 +1084,13 @@ export default function App() {
       commitUrlState(
         {
           map: nextMap,
-          img: lightboxState?.item.file ?? null,
-          story: storyReaderState?.storyId ?? null,
+          img: lightboxFileRef.current,
+          story: storyReaderIdRef.current,
         },
         urlStateRef.current.tab === 'map' ? (replace ? 'replace' : 'push') : 'none'
       );
     },
-    [lightboxState, storyReaderState, commitUrlState]
+    [commitUrlState]
   );
 
   const handleInspectHouseFromPrices = useCallback(
@@ -1122,12 +1118,12 @@ export default function App() {
       commitUrlState(
         {
           img: item.file,
-          story: storyReaderState?.storyId ?? null,
+          story: storyReaderIdRef.current,
         },
         'push'
       );
     },
-    [storyReaderState, commitUrlState]
+    [commitUrlState]
   );
 
   const openSearchGalleryItem = useCallback(
@@ -1179,19 +1175,20 @@ export default function App() {
     (storyOrId: string | { id: string }, listOrIds: readonly (string | { id: string })[]) => {
       const storyId = typeof storyOrId === 'string' ? storyOrId : storyOrId.id;
       const storyIds = listOrIds.map((entry) => (typeof entry === 'string' ? entry : entry.id));
+      storyReaderIdRef.current = storyId;
       setStoryReaderState({
         storyId,
         storyIds: storyIds.length > 0 ? storyIds : [storyId],
       });
       commitUrlState(
         {
-          img: lightboxState?.item.file ?? null,
+          img: lightboxFileRef.current,
           story: storyId,
         },
         'push'
       );
     },
-    [lightboxState, commitUrlState]
+    [commitUrlState]
   );
 
   const navigateStoryReaderId = useCallback(
@@ -1420,106 +1417,28 @@ export default function App() {
           className="flex-1 w-full max-w-[1200px] mx-auto px-3.5 sm:px-6 lg:px-8 py-5 sm:py-7 pb-24 md:pb-8 space-y-6 focus:outline-none"
         >
           {isPrinting ? (
-            <div className="space-y-8">
-              <div className="print-section">
-                <TabErrorBoundary
-                  resetKey="print-overview"
-                  onRetry={() => handleRetryLazy(overviewLazy)}
-                >
-                  <Suspense
-                    key={`print-overview-${lazyRetryTick}`}
-                    fallback={<TabLoadingFallback />}
-                  >
-                    <OverviewTab onSelectImage={openLightbox} isPrinting />
-                  </Suspense>
-                </TabErrorBoundary>
-              </div>
-              <div className="print-section">
-                <TabErrorBoundary
-                  resetKey="print-timeline"
-                  onRetry={() => handleRetryLazy(timelineLazy)}
-                >
-                  <Suspense
-                    key={`print-timeline-${lazyRetryTick}`}
-                    fallback={<TabLoadingFallback />}
-                  >
-                    <TimelineTab onSelectImage={openLightbox} />
-                  </Suspense>
-                </TabErrorBoundary>
-              </div>
-              <div className="print-section">
-                <TabErrorBoundary
-                  resetKey="print-terrace"
-                  onRetry={() => handleRetryLazy(terraceLazy)}
-                >
-                  <Suspense
-                    key={`print-terrace-${lazyRetryTick}`}
-                    fallback={<TabLoadingFallback />}
-                  >
-                    <TerraceTab onSelectImage={openLightbox} />
-                  </Suspense>
-                </TabErrorBoundary>
-              </div>
-              <div className="print-section">
-                <TabErrorBoundary
-                  resetKey="print-residents"
-                  onRetry={() => handleRetryLazy(residentsLazy)}
-                >
-                  <Suspense
-                    key={`print-residents-${lazyRetryTick}`}
-                    fallback={<TabLoadingFallback />}
-                  >
-                    <ResidentsTab onSelectImage={openLightbox} />
-                  </Suspense>
-                </TabErrorBoundary>
-              </div>
-              <div className="print-section">
-                <TabErrorBoundary
-                  resetKey="print-prices"
-                  onRetry={() => handleRetryLazy(pricesLazy)}
-                >
-                  <Suspense key={`print-prices-${lazyRetryTick}`} fallback={<TabLoadingFallback />}>
-                    <PricesTab />
-                  </Suspense>
-                </TabErrorBoundary>
-              </div>
-              <div className="print-section">
-                <TabErrorBoundary
-                  resetKey="print-gallery"
-                  onRetry={() => handleRetryLazy(galleryLazy)}
-                >
-                  <Suspense
-                    key={`print-gallery-${lazyRetryTick}`}
-                    fallback={<TabLoadingFallback />}
-                  >
-                    <GalleryView category="All" onSelectImage={openLightbox} />
-                  </Suspense>
-                </TabErrorBoundary>
-              </div>
-              <div className="print-section">
-                <TabErrorBoundary
-                  resetKey="print-map"
-                  onRetry={() => handleRetryLazy(historicMapPrintLazy)}
-                >
-                  <Suspense key={`print-map-${lazyRetryTick}`} fallback={<TabLoadingFallback />}>
-                    <HistoricMapPrintSummary />
-                  </Suspense>
-                </TabErrorBoundary>
-              </div>
-              <div className="print-section">
-                <TabErrorBoundary
-                  resetKey="print-checklist"
-                  onRetry={() => handleRetryLazy(checklistLazy)}
-                >
-                  <Suspense
-                    key={`print-checklist-${lazyRetryTick}`}
-                    fallback={<TabLoadingFallback />}
-                  >
-                    <ChecklistTab />
-                  </Suspense>
-                </TabErrorBoundary>
-              </div>
-            </div>
+            <PrintDossierView
+              lazyRetryTick={lazyRetryTick}
+              fallback={<TabLoadingFallback />}
+              onSelectImage={openLightbox}
+              onRetryLazy={handleRetryLazy}
+              overviewLazy={overviewLazy}
+              timelineLazy={timelineLazy}
+              terraceLazy={terraceLazy}
+              residentsLazy={residentsLazy}
+              pricesLazy={pricesLazy}
+              galleryLazy={galleryLazy}
+              historicMapPrintLazy={historicMapPrintLazy}
+              checklistLazy={checklistLazy}
+              OverviewTab={OverviewTab}
+              TimelineTab={TimelineTab}
+              TerraceTab={TerraceTab}
+              ResidentsTab={ResidentsTab}
+              PricesTab={PricesTab}
+              GalleryView={GalleryView}
+              HistoricMapPrintSummary={HistoricMapPrintSummary}
+              ChecklistTab={ChecklistTab}
+            />
           ) : (
             <div
               role="tabpanel"
@@ -1528,74 +1447,15 @@ export default function App() {
               aria-label={isDesktopViewport ? undefined : activePrimaryTabObj.label}
               className="space-y-5"
             >
-              {/* Dedicated Our House Sub-Navigation Bar (kept mounted across sub-tab switches) */}
+              {/* Dedicated Our House Sub-Navigation Bar */}
               {showingHouse && (
-                <section
-                  aria-label="Our House section navigation"
-                  className="print-hidden bg-white rounded-2xl border border-[#DFD8CC] p-3.5 sm:p-4 space-y-3 shadow-xs"
-                >
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <div className="flex items-center gap-2 min-w-0">
-                      <span className="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-[#9E3B2E]/10 text-[#9E3B2E] shrink-0">
-                        <Home className="w-4 h-4" aria-hidden="true" />
-                      </span>
-                      <div className="min-w-0">
-                        <p className="text-sm font-bold text-[#1E1C1A] leading-tight">
-                          Our House: 962 Leek Road (formerly Trent Terrace)
-                        </p>
-                        <p className="text-xs text-[#57524C]">
-                          ST1 6AT · OS Sheet XII.14 · 41-bay terrace, residents, prices &amp;
-                          checklist
-                        </p>
-                      </div>
-                    </div>
-
-                    <button
-                      type="button"
-                      disabled={isPreparingPrint}
-                      aria-busy={isPreparingPrint || undefined}
-                      onClick={handlePrintDossier}
-                      className="print-hidden shrink-0 inline-flex items-center justify-center gap-1.5 px-3 py-2 min-h-[40px] rounded-xl text-xs font-sans font-semibold bg-[#F7F4EE] text-[#2B3A4A] border border-control-border hover:bg-[#2B3A4A] hover:text-white transition-colors cursor-pointer disabled:opacity-60 disabled:cursor-wait"
-                    >
-                      <Printer className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                      <span>{isPreparingPrint ? 'Preparing…' : 'Print Dossier'}</span>
-                    </button>
-                  </div>
-
-                  <HorizontalScrollStrip
-                    activeKey={activeHouseSubTab}
-                    surfaceColor="#FFFFFF"
-                    nudgeLabel="Our House sections"
-                  >
-                    <AccessibleTabList
-                      items={HOUSE_SUB_TABS}
-                      activeId={activeHouseSubTab}
-                      onSelect={handleSelectTab}
-                      ariaLabel="Our House sections"
-                      idPrefix="house-tab-"
-                      panelIdPrefix="house-panel-"
-                      tabRefs={houseSubTabRefs}
-                      className="flex flex-nowrap sm:flex-wrap gap-1.5 pb-0.5 w-max sm:w-auto"
-                      getTabClassName={(active) =>
-                        `inline-flex items-center gap-1.5 shrink-0 whitespace-nowrap min-h-[40px] px-3.5 py-2 rounded-full text-xs sm:text-sm font-medium transition-colors cursor-pointer ${
-                          active
-                            ? 'bg-[#2B3A4A] text-white shadow-xs'
-                            : 'bg-[#F7F4EE] text-[#57524C] border border-control-border hover:bg-[#EFEAE0] hover:text-[#1E1C1A]'
-                        }`
-                      }
-                      renderTabContent={(item) => {
-                        const fullItem = HOUSE_SUB_TABS.find((t) => t.id === item.id);
-                        const Icon = fullItem?.icon ?? BookOpen;
-                        return (
-                          <>
-                            <Icon className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                            <span>{item.label}</span>
-                          </>
-                        );
-                      }}
-                    />
-                  </HorizontalScrollStrip>
-                </section>
+                <HouseSubNav
+                  activeHouseSubTab={activeHouseSubTab}
+                  onSelectTab={handleSelectTab}
+                  houseSubTabRefs={houseSubTabRefs}
+                  isPreparingPrint={isPreparingPrint}
+                  onPrintDossier={handlePrintDossier}
+                />
               )}
 
               {activeTab !== 'map' && (
@@ -1690,12 +1550,12 @@ export default function App() {
                       <HistoricMapTab
                         isActive={activeTab === 'map'}
                         onSelectImage={openLightbox}
-                        onJumpToGallery={() => handleSelectTab('gallery')}
+                        onJumpToGallery={handleJumpToGallery}
                         onJumpToCompare={handleJumpToCompare}
                         onOpenStory={openStoryReader}
                         focusedItemId={focusedItemId}
                         focusRequestNonce={focusRequestNonce}
-                        initialQuery={sectionQuery}
+                        initialQuery={activeTab === 'map' ? sectionQuery : undefined}
                         onQueryChange={handleSectionQueryChange}
                         onClearFocus={handleClearFocus}
                         onReturnToSearch={handleReturnToSearch}
