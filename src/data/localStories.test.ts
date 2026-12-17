@@ -1,3 +1,4 @@
+// @vitest-environment node
 import { describe, expect, it } from 'vitest';
 import { wgs84ToOsgb36EastNorth } from '../utils/osgb';
 import { computeChainedLoopWalkingTime } from '../utils/walkingDistance';

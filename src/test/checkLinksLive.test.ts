@@ -1,3 +1,4 @@
+// @vitest-environment node
 import http from 'node:http';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';

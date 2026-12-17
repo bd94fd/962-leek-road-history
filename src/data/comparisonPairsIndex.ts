@@ -29,10 +29,45 @@ export const COMPARISON_PAIR_ID_BY_LANDMARK: Readonly<Record<string, string>> = 
 };
 
 /**
+ * Multi-pair eager index mapping Historic Map landmark IDs to ALL matching
+ * Then & Now comparison pair IDs in canonical `COMPARISON_PAIRS` order
+ * (covering all 20 pairs including `leek-road-cartography` and `greasley-road-eaves-lane`).
+ */
+export const COMPARISON_PAIR_IDS_BY_LANDMARK: Readonly<Record<string, readonly string[]>> = {
+  '962-leek-road': ['trent-terrace-facade', 'leek-road-cartography'],
+  'bucknall-northwood-station': ['bucknall-northwood-station'],
+  'finney-gardens': ['finney-gardens-corridor'],
+  'river-trent-bucknall-park': ['river-trent-bucknall-park'],
+  'goodwin-ivy-house-foundry': ['goodwin-ivy-house-foundry'],
+  'ivy-house-lift-bridge': ['ivy-house-lift-bridge'],
+  'hulton-abbey-scheduled-monument': ['hulton-abbey-ruins'],
+  'trent-valley-abbey-hulton-1964': ['trent-valley-overlook'],
+  'leek-road-a5009-abbey-hulton': ['abbey-lane-a5009', 'greasley-road-eaves-lane'],
+  'milton-railway-station': ['milton-railway-station'],
+  'st-mary-the-virgin-church-bucknall': ['st-mary-church-bucknall'],
+  'bucknall-hospital': ['bucknall-hospital-eaves-lane'],
+  'bucknall-flint-mill': ['ruxley-road-bucknall'],
+  'werrington-road-a52-finney': ['werrington-road-methodist-church'],
+  'abbey-lane-colliery-ground-1964': ['newhouse-court-abbey-hulton'],
+  'berry-hill-colliery': ['eaton-park-mineral-railway'],
+  'ivy-house-bridge-1979-bus': ['leek-road-a52-corridor'],
+  'milton-crossroads-caldon-canal': ['st-philip-st-james-milton'],
+};
+
+/**
  * Returns the first matching comparison pair ID for a given Historic Map landmark ID.
  */
 export function findComparisonIdForLandmark(landmarkId: string): string | undefined {
   return Object.hasOwn(COMPARISON_PAIR_ID_BY_LANDMARK, landmarkId)
     ? COMPARISON_PAIR_ID_BY_LANDMARK[landmarkId]
     : undefined;
+}
+
+/**
+ * Returns all matching comparison pair IDs for a given Historic Map landmark ID.
+ */
+export function findComparisonIdsForLandmark(landmarkId: string): readonly string[] {
+  return Object.hasOwn(COMPARISON_PAIR_IDS_BY_LANDMARK, landmarkId)
+    ? COMPARISON_PAIR_IDS_BY_LANDMARK[landmarkId]
+    : [];
 }

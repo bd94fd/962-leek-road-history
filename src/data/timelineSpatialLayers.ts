@@ -124,7 +124,9 @@ export const TIMELINE_SPATIAL_LAYERS: Readonly<Record<TimelineEraFilter, Timelin
     mapFile: 'commons_1775_yates_north_staffordshire.jpg',
     mapLabel: 'William Yates Map of North Staffordshire (1775)',
     alternateMapFiles: [
+      'commons_1771_grand_canal_trent_mersey.jpg',
       'commons_1818_1819_greenwood_walker_staffordshire.jpg',
+      'commons_1828_smith_geological_inland_navigation.jpg',
       'commons_1836_osd_346_stoke.jpg',
     ],
     summary:
@@ -164,10 +166,15 @@ export const TIMELINE_SPATIAL_LAYERS: Readonly<Record<TimelineEraFilter, Timelin
     mapFile: 'commons_1883_1894_os_six_inch_staffs_012_sw.jpg',
     mapLabel: 'OS Six-Inch Staffs 012-SW (1883–1894)',
     alternateMapFiles: [
+      'commons_1883_1894_os_six_inch_staffs_012_nw.jpg',
+      'commons_1883_1894_os_six_inch_staffs_012_ne.jpg',
       'commons_1883_1894_os_six_inch_staffs_012_se.jpg',
       'commons_1883_1894_os_six_inch_staffs_018_nw.jpg',
       'commons_1883_1894_os_six_inch_staffs_018_ne.jpg',
       'commons_1836_osd_346_stoke.jpg',
+      'commons_1837_osd_347_cheadle.jpg',
+      'nls_1874_1890_os_six_inch_staffs_xii_sw_corridor.png',
+      'nls_1898_1900_os_25inch_staffs_xii_14_corridor.png',
       'potteries_1880_os_hanley_bucknall_colliery.png',
       'potteries_1898_map_finney_gardens.png',
     ],
@@ -225,6 +232,7 @@ export const TIMELINE_SPATIAL_LAYERS: Readonly<Record<TimelineEraFilter, Timelin
     alternateMapFiles: [
       'commons_1902_bucknall_hospital_plan_wellcome_v0047600.jpg',
       'commons_1913_wedgwood_staffordshire_pottery_map.jpg',
+      'commons_1920_north_staffordshire_railway_map.jpg',
       'tna_ir132_6_bucknall.png',
     ],
     summary:
@@ -266,6 +274,7 @@ export const TIMELINE_SPATIAL_LAYERS: Readonly<Record<TimelineEraFilter, Timelin
     mapFile: 'potteries_1940_os_abbey_hulton.png',
     mapLabel: 'OS Extract — Abbey Terrace & Leek Road (1940)',
     alternateMapFiles: [
+      'nls_1937_1961_os_25k_first_series_sj84_sj94_corridor.png',
       'bfa_1931_epw036109_hanley.png',
       'bfa_1931_epw036108_hanley_park_caldon_canal.jpg',
       'bfa_1931_epw036110_trent_sanitary_works_east.jpg',
@@ -318,6 +327,7 @@ export const TIMELINE_SPATIAL_LAYERS: Readonly<Record<TimelineEraFilter, Timelin
     mapFile: 'sabre_1951_os25k_leek_road.png',
     mapLabel: 'OS 1:25,000 Sheet SJ84 (March 1951)',
     alternateMapFiles: [
+      'nls_1949_1969_os_natgrid_10k_sj84ne_sj94nw_corridor.png',
       'commons_1947_os_one_inch_sheet_110.jpg',
       'commons_1962_os_one_inch_sheet_110.jpg',
       'potteries_1950s_aerial_goodwin.png',

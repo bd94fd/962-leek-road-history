@@ -1,3 +1,4 @@
+// @vitest-environment node
 import { describe, expect, it } from 'vitest';
 import { GALLERY_ITEMS } from '../data/galleryData';
 import { ENRICHED_LOCAL_STORIES, WALKING_ADVENTURES } from '../data/localStories';

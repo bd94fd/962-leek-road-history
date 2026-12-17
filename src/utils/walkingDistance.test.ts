@@ -1,3 +1,4 @@
+// @vitest-environment node
 import { describe, expect, it } from 'vitest';
 import { MAP_LANDMARKS } from '../data/mapData';
 import {

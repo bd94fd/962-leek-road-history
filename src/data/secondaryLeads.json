@@ -66,6 +66,102 @@
         }
       ],
       "notes": "Quarantined county-history secondary lead; primary citations remain required for canonical timeline and resident records."
+    },
+    {
+      "id": "lead_finney_gardens_velodrome_1887_1942",
+      "sourceCategory": "heritage_site",
+      "sourceTitle": "Old Velodromes Track 802 — Finney Gardens Bicycle Track & 1942 Letting",
+      "sourceUrl": "https://oldvelodromes.co.uk/HTML%20tracks/802.html",
+      "retrievedDate": "2026-04-15",
+      "verificationStatus": "unverified",
+      "evidenceConfidence": "unconfirmed",
+      "claims": [
+        "Bicycle racing took place at Finney Gardens up to Whit Monday 1887 (1-mile and 3-mile open handicaps), with the site put up for sale in 1890, reopening in 1922 as Stoke-on-Trent Constabulary Sports Club, and advertised to let in the Staffordshire Advertiser on 14 February 1942 (about 15 acres with bowling green, race and bicycle track, football and cricket ground, boating, and three greenhouses)."
+      ],
+      "dates": ["1887", "1890", "1922", "1942"],
+      "personalNames": [],
+      "placeNames": ["Finney Gardens", "Bucknall", "Stoke-on-Trent"],
+      "localityTags": ["Bucknall", "Trent Terrace", "962 Leek Road"],
+      "citedPrimaryReferences": [
+        {
+          "repository": "Staffordshire Advertiser / British Newspaper Archive",
+          "reference": "Staffordshire Advertiser, 14 February 1942",
+          "notes": "Quarantined from archivalRecords.json (formerly rec-finney-gardens-velodrome-1887-1942); verify original 1887 and 1942 newspaper notices directly before promotion."
+        }
+      ],
+      "notes": "Quarantined secondary web lead; removed unrelated primary sourceId london_gazette_1890_finney."
+    },
+    {
+      "id": "lead_finney_gardens_cricket_1874_health",
+      "sourceCategory": "regional_article",
+      "sourceTitle": "The Development of Sport in the Potteries during the Nineteenth Century (International Journal of the History of Sport, 2021)",
+      "sourceUrl": "https://www.tandfonline.com/doi/full/10.1080/0047729X.2021.1921427",
+      "retrievedDate": "2026-04-15",
+      "verificationStatus": "unverified",
+      "evidenceConfidence": "unconfirmed",
+      "claims": [
+        "In 1874, a Hanley Cricket Club vs Clowns match at Finney Gardens attracted up to 5,000 spectators; the study also discusses 19th-century Potteries public health and lead-poisoning statistics."
+      ],
+      "dates": ["1874", "1898"],
+      "personalNames": [],
+      "placeNames": ["Finney Gardens", "Hanley", "Stoke-on-Trent"],
+      "localityTags": ["Bucknall", "Trent Terrace"],
+      "citedPrimaryReferences": [
+        {
+          "repository": "Taylor & Francis / International Journal of the History of Sport",
+          "reference": "DOI: 10.1080/0047729X.2021.1921427 (2021)",
+          "notes": "Quarantined secondary academic article (formerly rec-finney-gardens-cricket-1874-health); corroborate the 1874 match against contemporary 1874 local newspapers before promotion."
+        }
+      ],
+      "notes": "Quarantined secondary scholarly lead; removed unrelated primary sourceId musical_times_1877_finney."
+    },
+    {
+      "id": "lead_ivy_house_paper_mill_1827_2012",
+      "sourceCategory": "heritage_site",
+      "sourceTitle": "thepotteries.org — Ivy House Paper Mill (Fourdrinier & Brittains Ltd, est. 1827)",
+      "sourceUrl": "https://www.thepotteries.org/photo_wk/213.htm",
+      "retrievedDate": "2026-04-15",
+      "verificationStatus": "unverified",
+      "evidenceConfidence": "unconfirmed",
+      "claims": [
+        "Ivy House Paper Mill was established by Henry and George Henry Fourdrinier (1827–1854), purchased by Thomas Brittain & Son in 1855, amalgamated as Brittains Ltd in 1890, rebuilt after 1906 for transfer paper coating, expanded with a Commercial Road warehouse in 1924, and demolished in 2012."
+      ],
+      "dates": ["1827", "1855", "1890", "1906", "1924", "2012"],
+      "personalNames": ["Henry Fourdrinier", "George Henry Fourdrinier", "Thomas Brittain"],
+      "placeNames": ["Ivy House", "Hanley", "Caldon Canal", "Commercial Road"],
+      "localityTags": ["Caldon Canal", "Bucknall"],
+      "citedPrimaryReferences": [
+        {
+          "repository": "Staffordshire Past Track / Stoke-on-Trent City Archives",
+          "reference": "Past Track 50028 & 38453; Brittains Ltd company records",
+          "notes": "Quarantined secondary heritage summary (formerly rec-ivy-house-paper-mill-1827-2012); verify 1855–2012 mill history against primary deeds, trade directories, and planning files."
+        }
+      ],
+      "notes": "Quarantined secondary web lead; removed unrelated primary sourceId ia_whites_1834_staffs."
+    },
+    {
+      "id": "lead_eagle_pottery_ivy_house_1859_2004",
+      "sourceCategory": "heritage_site",
+      "sourceTitle": "thepotteries.org — J. & G. Meakin Eagle Pottery, Ivy House (1859–2004)",
+      "sourceUrl": "https://www.thepotteries.org/works/hanley/eagle_pottery.htm",
+      "retrievedDate": "2026-04-15",
+      "verificationStatus": "unverified",
+      "evidenceConfidence": "unconfirmed",
+      "claims": [
+        "Built in 1859 alongside the Caldon Canal opposite Goodwin's Foundry, J. & G. Meakin's Eagle Pottery produced over 1 million pieces of white granite ware per week in the 1950s, converted to gas-fired kilns by the 1960s, closed in 2004, and was demolished in 2005 for Waterside housing."
+      ],
+      "dates": ["1859", "1950s", "1960s", "2004", "2005"],
+      "personalNames": [],
+      "placeNames": ["Eagle Pottery", "Ivy House", "Hanley", "Caldon Canal"],
+      "localityTags": ["Caldon Canal", "Bucknall"],
+      "citedPrimaryReferences": [
+        {
+          "repository": "Stoke-on-Trent City Archives / OS 25-inch Plans",
+          "reference": "J. & G. Meakin Eagle Pottery building & closure records",
+          "notes": "Quarantined secondary heritage summary (formerly rec-eagle-pottery-ivy-house-1859-2004); corroborate 1950s output and 2004–2005 closure/demolition against primary records."
+        }
+      ],
+      "notes": "Quarantined secondary web lead; removed unrelated primary sourceId commons_os_six_inch_018_nw."
     }
   ]
 }

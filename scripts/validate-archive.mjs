@@ -1659,6 +1659,161 @@ for (const deedSuffix of ['/1/3', '/1/13', '/1/15', '/1/16']) {
   }
 }
 
+// 11. Wave 18 regression checks: source URL uniqueness, zero placeholder sources,
+// statutory heritage geodesic invariants, Wave 15 map wiring, and comparisonPairsIndex coverage
+{
+  // 11a. Unique URLs across sources.ts + overviewSources.ts
+  const urlOwners = new Map();
+  for (const [id, meta] of sourceMetaById.entries()) {
+    if (meta?.url) {
+      const owners = urlOwners.get(meta.url) ?? [];
+      owners.push(id);
+      urlOwners.set(meta.url, owners);
+    }
+    if (
+      id === 'firecrawl_unverified_lead' ||
+      (typeof meta?.accessNote === 'string' && /^Placeholder sourceId\b/i.test(meta.accessNote))
+    ) {
+      addError(`src/data/sources.ts: unreferenced placeholder SourceId "${id}" must be removed`);
+    }
+  }
+  for (const [url, owners] of urlOwners.entries()) {
+    if (owners.length > 1) {
+      addError(
+        `Duplicate source URL "${url}" shared by [${owners.join(', ')}] across sources.ts / overviewSources.ts`
+      );
+    }
+  }
+
+  // 11b. Statutory heritage geodesic distance, coordinate uniqueness, and landmark proximity
+  const haversineMeters = (lat1, lon1, lat2, lon2) => {
+    const R = 6371000;
+    const toRad = (d) => (d * Math.PI) / 180;
+    const dLat = toRad(lat2 - lat1);
+    const dLon = toRad(lon2 - lon1);
+    const a =
+      Math.sin(dLat / 2) ** 2 +
+      Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLon / 2) ** 2;
+    return 2 * R * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+  };
+
+  const corridorCenterLat = 53.02656;
+  const corridorCenterLon = -2.15276;
+  const landmarkCoordsById = new Map();
+  const landmarkIndexContent = fs.readFileSync(
+    path.join(ROOT, 'src', 'data', 'landmarkIndex.ts'),
+    'utf8'
+  );
+  for (const lmMatch of landmarkIndexContent.matchAll(
+    /id:\s*'([^']+)'[\s\S]*?lat:\s*([-\d.]+),\s*lon:\s*([-\d.]+)/g
+  )) {
+    landmarkCoordsById.set(lmMatch[1], {
+      lat: Number(lmMatch[2]),
+      lon: Number(lmMatch[3]),
+    });
+  }
+
+  const shrMatch = mapDataContent.match(
+    /export const STATUTORY_HERITAGE_RECORDS[\s\S]*?=\s*\[([\s\S]*?)\];/
+  );
+  if (shrMatch) {
+    const heritageEntries = [];
+    for (const m of shrMatch[1].matchAll(
+      /id:\s*'([^']+)'[\s\S]*?lat:\s*([-\d.]+),\s*lon:\s*([-\d.]+)[\s\S]*?distanceNote:\s*'([^']+)'[\s\S]*?landmarkId:\s*'([^']+)'/g
+    )) {
+      heritageEntries.push({
+        id: m[1],
+        lat: Number(m[2]),
+        lon: Number(m[3]),
+        distanceNote: m[4],
+        landmarkId: m[5],
+      });
+    }
+
+    for (const rec of heritageEntries) {
+      const distCenter = haversineMeters(corridorCenterLat, corridorCenterLon, rec.lat, rec.lon);
+      const withinMatch = rec.distanceNote.match(/\bWithin\s+([\d.]+)\s*(km|m)\b/i);
+      if (withinMatch) {
+        const limitMeters =
+          withinMatch[2].toLowerCase() === 'km'
+            ? Number(withinMatch[1]) * 1000
+            : Number(withinMatch[1]);
+        if (distCenter > limitMeters) {
+          addError(
+            `src/data/mapData.ts (${rec.id}): distanceNote "${rec.distanceNote}" contradicts actual distance ${Math.round(distCenter)} m from CORRIDOR_CENTER`
+          );
+        }
+      }
+      const boundCoord = landmarkCoordsById.get(rec.landmarkId);
+      if (boundCoord) {
+        const boundDist = haversineMeters(rec.lat, rec.lon, boundCoord.lat, boundCoord.lon);
+        if (boundDist > 2000) {
+          addError(
+            `src/data/mapData.ts (${rec.id}): landmarkId "${rec.landmarkId}" is ${Math.round(boundDist)} m away (> 2000 m); bind to a closer corridor landmark`
+          );
+        }
+      }
+    }
+
+    for (let i = 0; i < heritageEntries.length; i += 1) {
+      for (let j = i + 1; j < heritageEntries.length; j += 1) {
+        const a = heritageEntries[i];
+        const b = heritageEntries[j];
+        const sep = haversineMeters(a.lat, a.lon, b.lat, b.lon);
+        if (sep < 1) {
+          addError(
+            `src/data/mapData.ts: statutory heritage coordinate collision (${sep.toFixed(1)} m) between "${a.id}" and "${b.id}"`
+          );
+        }
+      }
+    }
+  }
+
+  // 11c. All 10 Wave 15 historic maps wired in timelineSpatialLayers.ts
+  const wave15MapFiles = [
+    'commons_1883_1894_os_six_inch_staffs_012_nw.jpg',
+    'commons_1883_1894_os_six_inch_staffs_012_ne.jpg',
+    'commons_1837_osd_347_cheadle.jpg',
+    'commons_1771_grand_canal_trent_mersey.jpg',
+    'commons_1828_smith_geological_inland_navigation.jpg',
+    'commons_1920_north_staffordshire_railway_map.jpg',
+    'nls_1898_1900_os_25inch_staffs_xii_14_corridor.png',
+    'nls_1949_1969_os_natgrid_10k_sj84ne_sj94nw_corridor.png',
+    'nls_1937_1961_os_25k_first_series_sj84_sj94_corridor.png',
+    'nls_1874_1890_os_six_inch_staffs_xii_sw_corridor.png',
+  ];
+  for (const mapFile of wave15MapFiles) {
+    if (!timelineSpatialLayersContent.includes(`'${mapFile}'`)) {
+      addError(
+        `src/data/timelineSpatialLayers.ts: Wave 15 historic map "${mapFile}" is not wired into any era layer`
+      );
+    }
+  }
+
+  // 11d. All COMPARISON_PAIRS IDs indexed in COMPARISON_PAIR_IDS_BY_LANDMARK
+  if (comparisonPairsIndexContent && comparisonPairsContent) {
+    const multiIndexMatch = comparisonPairsIndexContent.match(
+      /export const COMPARISON_PAIR_IDS_BY_LANDMARK[\s\S]*?=\s*\{([\s\S]*?)\};/
+    );
+    if (!multiIndexMatch) {
+      addError(
+        'src/data/comparisonPairsIndex.ts: missing export const COMPARISON_PAIR_IDS_BY_LANDMARK'
+      );
+    } else {
+      const indexedIds = new Set(
+        [...multiIndexMatch[1].matchAll(/'([a-z0-9-]+)'/g)].map((m) => m[1])
+      );
+      for (const pairMatch of comparisonPairsContent.matchAll(/^\s{4}id:\s*'([^']+)',/gm)) {
+        if (!indexedIds.has(pairMatch[1])) {
+          addError(
+            `src/data/comparisonPairsIndex.ts: comparison pair "${pairMatch[1]}" is missing from COMPARISON_PAIR_IDS_BY_LANDMARK`
+          );
+        }
+      }
+    }
+  }
+}
+
 if (errors.length > 0) {
   console.error(`Archive validation failed with ${errors.length} error(s):`);
   for (const err of errors) {

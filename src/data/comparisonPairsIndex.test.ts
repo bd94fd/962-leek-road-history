@@ -6,7 +6,9 @@ import { describe, expect, it } from 'vitest';
 import { COMPARISON_PAIRS, findComparisonForLandmark } from './comparisonPairs';
 import {
   COMPARISON_PAIR_ID_BY_LANDMARK,
+  COMPARISON_PAIR_IDS_BY_LANDMARK,
   findComparisonIdForLandmark,
+  findComparisonIdsForLandmark,
 } from './comparisonPairsIndex';
 
 describe('comparisonPairsIndex', () => {
@@ -20,18 +22,36 @@ describe('comparisonPairsIndex', () => {
     expect(Object.keys(COMPARISON_PAIR_ID_BY_LANDMARK).sort()).toEqual(
       [...uniqueLandmarkIds].sort()
     );
+    expect(Object.keys(COMPARISON_PAIR_IDS_BY_LANDMARK).sort()).toEqual(
+      [...uniqueLandmarkIds].sort()
+    );
+
+    const indexedPairIds = Object.values(COMPARISON_PAIR_IDS_BY_LANDMARK).flat();
+    expect(indexedPairIds).toHaveLength(COMPARISON_PAIRS.length);
+    expect([...indexedPairIds].sort()).toEqual(COMPARISON_PAIRS.map((p) => p.id).sort());
 
     for (const pair of COMPARISON_PAIRS) {
       if (!pair.landmarkId) continue;
       const expectedId = findComparisonForLandmark(pair.landmarkId)?.id;
       expect(findComparisonIdForLandmark(pair.landmarkId)).toBe(expectedId);
+      expect(findComparisonIdsForLandmark(pair.landmarkId)).toContain(pair.id);
     }
 
-    // Explicit first-match checks for duplicate landmarkIds
+    // Explicit first-match and multi-pair checks for duplicate landmarkIds
     expect(findComparisonIdForLandmark('962-leek-road')).toBe('trent-terrace-facade');
+    expect(findComparisonIdsForLandmark('962-leek-road')).toEqual([
+      'trent-terrace-facade',
+      'leek-road-cartography',
+    ]);
     expect(findComparisonIdForLandmark('leek-road-a5009-abbey-hulton')).toBe('abbey-lane-a5009');
+    expect(findComparisonIdsForLandmark('leek-road-a5009-abbey-hulton')).toEqual([
+      'abbey-lane-a5009',
+      'greasley-road-eaves-lane',
+    ]);
     expect(findComparisonIdForLandmark('unknown-landmark')).toBeUndefined();
+    expect(findComparisonIdsForLandmark('unknown-landmark')).toEqual([]);
     expect(findComparisonIdForLandmark('toString')).toBeUndefined();
+    expect(findComparisonIdsForLandmark('toString')).toEqual([]);
   });
 
   it('has zero runtime imports from comparisonPairs.ts and ExploreTab uses comparisonPairsIndex', () => {

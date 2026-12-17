@@ -311,7 +311,9 @@ export function validateCandidateTranscription(draft, options = {}) {
   // Optional sourceId existence check
   if (options.definedSourceIds instanceof Set && Array.isArray(rec.sourceIds)) {
     for (const id of rec.sourceIds) {
-      if (!options.definedSourceIds.has(id)) {
+      const isUnverifiedDraftSentinel =
+        rec.recordType === 'unconfirmed_lead' && id === 'unverified_firecrawl_draft';
+      if (!isUnverifiedDraftSentinel && !options.definedSourceIds.has(id)) {
         errors.push(`$.sourceIds: unknown sourceId "${id}" not defined in src/data/sources.ts`);
       }
     }

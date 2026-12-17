@@ -1,3 +1,4 @@
+// @vitest-environment node
 import fs from 'node:fs';
 import http from 'node:http';
 import os from 'node:os';
@@ -145,7 +146,7 @@ describe('scripts/lib/ingestion-gate.mjs — homonym, domain, and candidate sche
       evidenceConfidence: 'unconfirmed',
       sourceCitation: 'London Gazette Issue 29000, Bucknall, Stoke-on-Trent',
       sourceUrl: 'https://www.thegazette.co.uk/London/issue/29000',
-      sourceIds: ['firecrawl_unverified_lead'],
+      sourceIds: ['london_gazette_1890_finney'],
       transcriptionText: 'Notice mentioning Trent Terrace, Leek Road, Bucknall.',
       notes: 'Requires primary archive verification.',
     };
