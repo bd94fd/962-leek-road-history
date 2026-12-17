@@ -14,7 +14,6 @@ import {
 import { COMPARISON_PAIRS, findComparisonForFile } from '../data/comparisonPairs';
 import { GALLERY_ITEMS } from '../data/galleryData';
 import type { GalleryCategory, GalleryItem } from '../data/types';
-import { matchesGalleryQuery, normalizeQuery } from '../utils/archiveSearch';
 import {
   GALLERY_ERA_OPTIONS,
   GALLERY_SORT_OPTIONS,
@@ -29,6 +28,7 @@ import {
   sortGalleryItems,
 } from '../utils/galleryFilters';
 import { shouldUseArchivalMatte } from '../utils/mediaFraming';
+import { matchesGalleryQuery, normalizeQuery } from '../utils/searchPredicates';
 import { PrintModeContext } from './CitationList';
 import { EmptyFilterState } from './EmptyFilterState';
 import { HorizontalScrollStrip } from './HorizontalScrollStrip';

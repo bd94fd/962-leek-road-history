@@ -1,17 +1,13 @@
-import { wgs84ToOsGrid } from '../utils/osGrid';
-
-const CORRIDOR_LAT = 53.02656;
-const CORRIDOR_LON = -2.15276;
-const { gridRef: CORRIDOR_GRID_REF, gridSquare: CORRIDOR_GRID_SQUARE } = wgs84ToOsGrid(
-  CORRIDOR_LAT,
-  CORRIDOR_LON
-);
-
+/**
+ * Precomputed OS National Grid literals for CORRIDOR_CENTER (53.02656, -2.15276)
+ * so the entry chunk does not bundle src/utils/osGrid.ts. Verified against
+ * wgs84ToOsGrid(CORRIDOR_CENTER.lat, CORRIDOR_CENTER.lon) in governance tests.
+ */
 export const CORRIDOR_CENTER = {
-  lat: CORRIDOR_LAT,
-  lon: CORRIDOR_LON,
+  lat: 53.02656,
+  lon: -2.15276,
   zoom: 16,
-  gridRef: CORRIDOR_GRID_REF,
-  gridSquare: CORRIDOR_GRID_SQUARE,
+  gridRef: 'SJ 898 477',
+  gridSquare: 'SJ8947',
   postcode: 'ST1 6AT',
 } as const;

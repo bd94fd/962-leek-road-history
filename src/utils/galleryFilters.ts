@@ -1,4 +1,4 @@
-import { MAP_LANDMARKS } from '../data/mapData';
+import { LANDMARK_INDEX } from '../data/landmarkIndex';
 import type { GalleryItem, ImageLicense } from '../data/types';
 
 export type GallerySortOrder = 'archive' | 'date-asc' | 'date-desc' | 'caption-asc';
@@ -117,12 +117,12 @@ export function matchesGalleryEra(dateText: string, era: GalleryEraFacet): boole
 }
 
 /**
- * Reverse lookup mapping any gallery filename referenced by `MAP_LANDMARKS`
+ * Reverse lookup mapping any gallery filename referenced by `LANDMARK_INDEX`
  * (primary `imageFile` or `secondaryImageFiles`) to its landmark ID.
  */
 export const LANDMARK_BY_GALLERY_FILE: ReadonlyMap<string, string> = (() => {
   const map = new Map<string, string>();
-  for (const landmark of MAP_LANDMARKS) {
+  for (const landmark of LANDMARK_INDEX) {
     if (!map.has(landmark.imageFile)) {
       map.set(landmark.imageFile, landmark.id);
     }

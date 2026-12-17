@@ -22,15 +22,15 @@ import {
 import { CHECKLIST, FOLLOW_UP_TASKS, UNCONFIRMED_LEADS } from '../data/checklistData';
 import { SOURCES } from '../data/sources';
 import { useRecordFocusHandoff } from '../hooks/useRecordFocusHandoff';
+import { copyTextToClipboard } from '../utils/citationFormat';
+import { buildChecklistCsv, buildChecklistJson, downloadTextFile } from '../utils/dataExport';
+import { getChecklistRecordId, getFollowUpRecordId, getLeadRecordId } from '../utils/recordIds';
 import {
   matchesChecklistQuery,
   matchesFollowUpTaskQuery,
   matchesUnconfirmedLeadQuery,
   normalizeQuery,
-} from '../utils/archiveSearch';
-import { copyTextToClipboard } from '../utils/citationFormat';
-import { buildChecklistCsv, buildChecklistJson, downloadTextFile } from '../utils/dataExport';
-import { getChecklistRecordId, getFollowUpRecordId, getLeadRecordId } from '../utils/recordIds';
+} from '../utils/searchPredicates';
 import { CitationList, PrintModeContext } from './CitationList';
 import { EmptyFilterState } from './EmptyFilterState';
 import { SearchInput } from './SearchInput';

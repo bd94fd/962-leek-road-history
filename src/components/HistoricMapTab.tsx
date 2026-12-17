@@ -1,9 +1,12 @@
 import L from 'leaflet';
 import {
   type KeyboardEvent,
+  memo,
+  type RefObject,
   useCallback,
   useContext,
   useEffect,
+  useImperativeHandle,
   useMemo,
   useRef,
   useState,
@@ -73,7 +76,6 @@ import {
 } from '../data/mapData';
 import { SOURCES } from '../data/sources';
 import type { GalleryItem } from '../data/types';
-import { matchesLandmarkQuery, normalizeQuery } from '../utils/archiveSearch';
 import { copyTextToClipboard } from '../utils/citationFormat';
 import {
   buildHashState,
@@ -89,6 +91,7 @@ import {
   formatDistanceMetricImperial,
   wgs84ToOsgb36GridRef,
 } from '../utils/osgb';
+import { matchesLandmarkQuery, normalizeQuery } from '../utils/searchPredicates';
 import {
   applySplitClipToLayer,
   clearHistoricLayerClip,
@@ -224,12 +227,190 @@ const PIN_FILTER_COUNTS: Readonly<Record<PinFilter, number>> = {
   'Geology & Mining': MAP_LANDMARKS.filter((l) => l.category === 'Geology & Mining').length,
 };
 
+const LANDMARK_BY_ID: ReadonlyMap<string, MapLandmark> = new Map(
+  MAP_LANDMARKS.map((landmark) => [landmark.id, landmark])
+);
+
 const LANDMARK_WALK_BY_ID: ReadonlyMap<string, WalkingDistanceInfo> = new Map(
   MAP_LANDMARKS.map((landmark) => [
     landmark.id,
     getWalkingDistanceFromHome(landmark.lat, landmark.lon),
   ])
 );
+
+interface LiveOsgbReadoutHandle {
+  setCoords: (lat: number, lon: number) => void;
+}
+
+const LiveOsgbReadout = memo(function LiveOsgbReadout({
+  readoutRef,
+}: {
+  readoutRef: RefObject<LiveOsgbReadoutHandle | null>;
+}) {
+  const [coords, setCoords] = useState<{ lat: number; lon: number }>({
+    lat: CORRIDOR_CENTER.lat,
+    lon: CORRIDOR_CENTER.lon,
+  });
+  const coordsRef = useRef(coords);
+  coordsRef.current = coords;
+  const [copiedCoords, setCopiedCoords] = useState(false);
+
+  useImperativeHandle(
+    readoutRef,
+    () => ({
+      setCoords: (lat: number, lon: number) => {
+        coordsRef.current = { lat, lon };
+        setCoords({ lat, lon });
+      },
+    }),
+    []
+  );
+
+  const gridRef = wgs84ToOsgb36GridRef(coords.lat, coords.lon, 8) ?? CORRIDOR_CENTER.gridRef;
+
+  return (
+    <div className="inline-flex items-center gap-1.5 font-mono-ref text-[11px] bg-white px-2 py-0.5 rounded border border-[#DFD8CC] text-[#2B3A4A]">
+      <span data-testid="live-osgb-readout">
+        OS Grid: <strong>{gridRef}</strong>
+      </span>
+      <span className="text-[#57524C]" aria-hidden="true">
+        ·
+      </span>
+      <span className="tabular-nums">
+        {coords.lat.toFixed(5)}, {coords.lon.toFixed(5)}
+      </span>
+      <button
+        type="button"
+        onClick={() => {
+          const latest = coordsRef.current;
+          const grid = wgs84ToOsgb36GridRef(latest.lat, latest.lon, 8) ?? CORRIDOR_CENTER.gridRef;
+          const text = `${grid} (${latest.lat.toFixed(5)}, ${latest.lon.toFixed(5)})`;
+          void copyTextToClipboard(text).then((ok) => {
+            if (ok) {
+              setCopiedCoords(true);
+              window.setTimeout(() => setCopiedCoords(false), 1800);
+            }
+          });
+        }}
+        aria-label="Copy OSGB36 grid reference and coordinates"
+        className="inline-flex items-center gap-0.5 min-h-[32px] sm:min-h-[28px] px-2 sm:px-1.5 py-0.5 rounded bg-[#F7F4EE] hover:bg-[#EFEAE0] text-[#2B3A4A] cursor-pointer"
+      >
+        {copiedCoords ? (
+          <Check className="w-3 h-3 text-[#2B593F]" aria-hidden="true" />
+        ) : (
+          <Copy className="w-3 h-3" aria-hidden="true" />
+        )}
+        <span>{copiedCoords ? 'Copied' : 'Copy'}</span>
+      </button>
+    </div>
+  );
+});
+
+const TimeTravelFadeSlider = memo(function TimeTravelFadeSlider({
+  committedOpacity,
+  activeBaseBadgeLabel,
+  activeHistoricOverlayLabel,
+  activeHistoricOverlayShortLabel,
+  activeHistoricOverlayEra,
+  onPreviewOpacity,
+  onCommitOpacity,
+}: {
+  committedOpacity: number;
+  activeBaseBadgeLabel: string;
+  activeHistoricOverlayLabel: string;
+  activeHistoricOverlayShortLabel: string;
+  activeHistoricOverlayEra: string;
+  onPreviewOpacity: (next: number) => void;
+  onCommitOpacity: (next: number) => void;
+}) {
+  const [displayOpacity, setDisplayOpacity] = useState<number>(committedOpacity);
+  const displayOpacityRef = useRef<number>(committedOpacity);
+  displayOpacityRef.current = displayOpacity;
+  const pendingCommitRef = useRef<number | null>(null);
+  const commitTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const clearCommitTimer = useCallback(() => {
+    if (commitTimerRef.current !== null) {
+      clearTimeout(commitTimerRef.current);
+      commitTimerRef.current = null;
+    }
+  }, []);
+
+  useEffect(() => {
+    clearCommitTimer();
+    pendingCommitRef.current = null;
+    displayOpacityRef.current = committedOpacity;
+    setDisplayOpacity(committedOpacity);
+  }, [committedOpacity, clearCommitTimer]);
+
+  useEffect(() => clearCommitTimer, [clearCommitTimer]);
+
+  const flushCommit = useCallback(() => {
+    clearCommitTimer();
+    if (pendingCommitRef.current !== null) {
+      const valueToCommit = pendingCommitRef.current;
+      pendingCommitRef.current = null;
+      onCommitOpacity(valueToCommit);
+    }
+  }, [clearCommitTimer, onCommitOpacity]);
+
+  const handleChange = (next: number) => {
+    const prev = displayOpacityRef.current;
+    displayOpacityRef.current = next;
+    setDisplayOpacity(next);
+    onPreviewOpacity(next);
+
+    // Commit immediately when crossing between 0% and >0% so historic tile detach/reattach is instant
+    if ((prev === 0 && next > 0) || (prev > 0 && next === 0)) {
+      clearCommitTimer();
+      pendingCommitRef.current = null;
+      onCommitOpacity(next);
+      return;
+    }
+
+    pendingCommitRef.current = next;
+    clearCommitTimer();
+    commitTimerRef.current = setTimeout(() => {
+      commitTimerRef.current = null;
+      if (pendingCommitRef.current !== null) {
+        const valueToCommit = pendingCommitRef.current;
+        pendingCommitRef.current = null;
+        onCommitOpacity(valueToCommit);
+      }
+    }, 150);
+  };
+
+  return (
+    <div className="flex items-center gap-2 min-w-0 basis-full sm:basis-auto sm:flex-1 sm:max-w-[300px]">
+      <label htmlFor="time-travel-slider" className="sr-only">
+        Time-Travel Opacity ({activeBaseBadgeLabel} to {activeHistoricOverlayLabel})
+      </label>
+      <span className="text-[11px] font-semibold text-[#57524C] whitespace-nowrap shrink-0 max-w-[92px] truncate">
+        {activeBaseBadgeLabel}
+      </span>
+      <input
+        id="time-travel-slider"
+        type="range"
+        min={0}
+        max={100}
+        step={5}
+        value={displayOpacity}
+        onChange={(e) => handleChange(Number(e.target.value))}
+        onPointerUp={flushCommit}
+        onKeyUp={flushCommit}
+        onBlur={flushCommit}
+        aria-valuetext={`${displayOpacity}% ${activeHistoricOverlayShortLabel}, ${100 - displayOpacity}% ${activeBaseBadgeLabel}`}
+        className="w-full min-w-[72px] min-h-[36px] sm:min-h-[32px] py-1 accent-[#9E3B2E] cursor-pointer"
+      />
+      <span className="text-[11px] font-semibold text-[#57524C] whitespace-nowrap shrink-0 max-w-[92px] truncate">
+        {activeHistoricOverlayEra}
+      </span>
+      <span className="text-xs font-bold text-[#9E3B2E] tabular-nums w-8 text-right shrink-0">
+        {displayOpacity}%
+      </span>
+    </div>
+  );
+});
 
 function getPinColor(landmark: MapLandmark): string {
   if (landmark.isTarget) return '#9E3B2E';
@@ -320,7 +501,7 @@ function syncMarkerA11y(
   el.setAttribute('aria-pressed', options.isSelected ? 'true' : 'false');
 }
 
-export default function HistoricMapTab({
+function HistoricMapTab({
   onSelectImage,
   onJumpToGallery,
   onJumpToCompare,
@@ -393,11 +574,6 @@ export default function HistoricMapTab({
     initialMapParams?.tour ? 'tour' : 'landmark'
   );
   const [inspectorTab, setInspectorTab] = useState<'overview' | 'plates' | 'sources'>('overview');
-  const [cursorCoords, setCursorCoords] = useState<{ lat: number; lon: number }>({
-    lat: CORRIDOR_CENTER.lat,
-    lon: CORRIDOR_CENTER.lon,
-  });
-  const [copiedCoords, setCopiedCoords] = useState(false);
   const [copiedMapLink, setCopiedMapLink] = useState(false);
   const [copiedInspectorLink, setCopiedInspectorLink] = useState(false);
   const [measureMode, setMeasureMode] = useState<MeasureMode>('off');
@@ -411,6 +587,7 @@ export default function HistoricMapTab({
 
   const mapWrapperRef = useRef<HTMLDivElement | null>(null);
   const mapContainerRef = useRef<HTMLDivElement | null>(null);
+  const osgbReadoutRef = useRef<LiveOsgbReadoutHandle | null>(null);
   const inspectorRef = useRef<HTMLElement | null>(null);
   const inspectorHeadingRef = useRef<HTMLHeadingElement | null>(null);
   const tourToggleBtnRef = useRef<HTMLButtonElement | null>(null);
@@ -474,10 +651,10 @@ export default function HistoricMapTab({
 
   useEffect(() => {
     void focusRequestNonce;
-    if (initialQuery !== undefined) {
+    if (isActive && initialQuery !== undefined) {
       setKeyword(initialQuery ?? '');
     }
-  }, [initialQuery, focusRequestNonce]);
+  }, [isActive, initialQuery, focusRequestNonce]);
 
   const handleKeywordChange = useCallback(
     (value: string) => {
@@ -501,7 +678,7 @@ export default function HistoricMapTab({
   const selectedLandmark = useMemo(() => {
     return (
       filteredLandmarks.find((l) => l.id === selectedId) ??
-      MAP_LANDMARKS.find((l) => l.id === selectedId) ??
+      LANDMARK_BY_ID.get(selectedId) ??
       MAP_LANDMARKS[0]
     );
   }, [filteredLandmarks, selectedId]);
@@ -575,8 +752,7 @@ export default function HistoricMapTab({
   const activeTourStop = activeTourStops[tourStepIndex] ?? activeTourStops[0];
 
   const activeTourLandmarkWalk = useMemo(() => {
-    const lm =
-      MAP_LANDMARKS.find((item) => item.id === activeTourStop.landmarkId) ?? MAP_LANDMARKS[0];
+    const lm = LANDMARK_BY_ID.get(activeTourStop.landmarkId) ?? MAP_LANDMARKS[0];
     return getWalkingDistanceFromHome(lm.lat, lm.lon);
   }, [activeTourStop.landmarkId]);
 
@@ -591,8 +767,7 @@ export default function HistoricMapTab({
         GUIDED_TOURS[0];
       const clamped = Math.max(0, Math.min(tour.stops.length - 1, index));
       const stop = tour.stops[clamped];
-      const targetLandmark =
-        MAP_LANDMARKS.find((lm) => lm.id === stop.landmarkId) ?? MAP_LANDMARKS[0];
+      const targetLandmark = LANDMARK_BY_ID.get(stop.landmarkId) ?? MAP_LANDMARKS[0];
 
       if (tourOverrideId && tourOverrideId !== activeTourId) {
         setActiveTourId(tourOverrideId);
@@ -905,7 +1080,10 @@ export default function HistoricMapTab({
         cat: 'All',
         img: null,
         item: landmarkIdOverride ?? selectedLandmark.id,
-        map: buildCurrentMapUrlParams(),
+        map: {
+          ...buildCurrentMapUrlParams(),
+          opacity: historicOpacityRef.current,
+        },
       });
       const url = `${window.location.origin}${window.location.pathname}${hash}`;
       const ok = await copyTextToClipboard(url);
@@ -1007,15 +1185,39 @@ export default function HistoricMapTab({
     L.control?.scale?.({ metric: true, imperial: true, position: 'bottomleft' })?.addTo(map);
 
     // Track pointer/center coordinates for live OSGB36 National Grid readout & Measure tool clicks
+    let pendingPointerCoords: { lat: number; lon: number } | null = null;
+    let pointerRafId: number | null = null;
+    const cancelPointerRaf = () => {
+      if (pointerRafId !== null && typeof window !== 'undefined') {
+        window.cancelAnimationFrame?.(pointerRafId);
+        pointerRafId = null;
+      }
+      pendingPointerCoords = null;
+    };
+    const flushPointerCoords = () => {
+      pointerRafId = null;
+      if (pendingPointerCoords) {
+        const { lat, lon } = pendingPointerCoords;
+        pendingPointerCoords = null;
+        osgbReadoutRef.current?.setCoords(lat, lon);
+      }
+    };
     const handleMouseMove = (e: L.LeafletMouseEvent) => {
-      if (e?.latlng) {
-        setCursorCoords({ lat: e.latlng.lat, lon: e.latlng.lng });
+      if (!e?.latlng) return;
+      pendingPointerCoords = { lat: e.latlng.lat, lon: e.latlng.lng };
+      if (typeof window !== 'undefined' && typeof window.requestAnimationFrame === 'function') {
+        if (pointerRafId === null) {
+          pointerRafId = window.requestAnimationFrame(flushPointerCoords);
+        }
+      } else {
+        flushPointerCoords();
       }
     };
     const handleMoveEnd = () => {
       const center = map.getCenter?.();
       if (center) {
-        setCursorCoords({ lat: center.lat, lon: center.lng });
+        cancelPointerRaf();
+        osgbReadoutRef.current?.setCoords(center.lat, center.lng);
       }
     };
     const handleMapClick = (e: L.LeafletMouseEvent) => {
@@ -1027,6 +1229,7 @@ export default function HistoricMapTab({
     map.on?.('click', handleMapClick);
 
     return () => {
+      cancelPointerRaf();
       map.off?.('mousemove', handleMouseMove);
       map.off?.('moveend', handleMoveEnd);
       map.off?.('click', handleMapClick);
@@ -1135,7 +1338,7 @@ export default function HistoricMapTab({
             animate: !prefersReducedMotion(),
           });
         }
-        setCursorCoords({ lat: latitude, lon: longitude });
+        osgbReadoutRef.current?.setCoords(latitude, longitude);
         const accNote = Number.isFinite(accuracy) ? ` (±${Math.round(accuracy)} m)` : '';
         setLocationStatus(
           userGridRef
@@ -1196,7 +1399,7 @@ export default function HistoricMapTab({
   // Focus & center map when navigated from global search or URL #tab=map&item=<landmark_id>
   useEffect(() => {
     if (!focusedItemId || isPrinting || !isActive) return;
-    const landmark = MAP_LANDMARKS.find((lm) => lm.id === focusedItemId);
+    const landmark = LANDMARK_BY_ID.get(focusedItemId);
     if (!landmark) return;
 
     setSelectedTrailId((prevTrail) => {
@@ -1236,6 +1439,19 @@ export default function HistoricMapTab({
   const splitPercentRef = useRef(splitPercent);
   splitPercentRef.current = splitPercent;
   const isHistoricVisible = comparisonMode === 'split' || historicOpacity > 0;
+
+  const handlePreviewOpacity = useCallback((next: number) => {
+    historicOpacityRef.current = next;
+    const layer = historicTileRef.current;
+    if (layer && comparisonModeRef.current !== 'split') {
+      setHistoricLayerOpacity(layer, next / 100);
+    }
+  }, []);
+
+  const handleCommitOpacity = useCallback((next: number) => {
+    historicOpacityRef.current = next;
+    setHistoricOpacity(next);
+  }, []);
 
   const applyHistoricSplitClip = useCallback((pctOverride?: number) => {
     applySplitClipToLayer(
@@ -1418,7 +1634,7 @@ export default function HistoricMapTab({
     if (!tourActive) return;
 
     const coords: [number, number][] = activeTourStops
-      .map((stop) => MAP_LANDMARKS.find((lm) => lm.id === stop.landmarkId))
+      .map((stop) => LANDMARK_BY_ID.get(stop.landmarkId))
       .filter((lm): lm is MapLandmark => Boolean(lm))
       .map((lm) => [lm.lat, lm.lon]);
 
@@ -2005,31 +2221,15 @@ export default function HistoricMapTab({
             </div>
 
             {comparisonMode === 'fade' ? (
-              <div className="flex items-center gap-2 min-w-0 basis-full sm:basis-auto sm:flex-1 sm:max-w-[300px]">
-                <label htmlFor="time-travel-slider" className="sr-only">
-                  Time-Travel Opacity ({activeBaseBadgeLabel} to {activeHistoricOverlay.label})
-                </label>
-                <span className="text-[11px] font-semibold text-[#57524C] whitespace-nowrap shrink-0 max-w-[92px] truncate">
-                  {activeBaseBadgeLabel}
-                </span>
-                <input
-                  id="time-travel-slider"
-                  type="range"
-                  min={0}
-                  max={100}
-                  step={5}
-                  value={historicOpacity}
-                  onChange={(e) => setHistoricOpacity(Number(e.target.value))}
-                  aria-valuetext={`${historicOpacity}% ${activeHistoricOverlay.shortLabel}, ${100 - historicOpacity}% ${activeBaseBadgeLabel}`}
-                  className="w-full min-w-[72px] min-h-[36px] sm:min-h-[32px] py-1 accent-[#9E3B2E] cursor-pointer"
-                />
-                <span className="text-[11px] font-semibold text-[#57524C] whitespace-nowrap shrink-0 max-w-[92px] truncate">
-                  {activeHistoricOverlay.era}
-                </span>
-                <span className="text-xs font-bold text-[#9E3B2E] tabular-nums w-8 text-right shrink-0">
-                  {historicOpacity}%
-                </span>
-              </div>
+              <TimeTravelFadeSlider
+                committedOpacity={historicOpacity}
+                activeBaseBadgeLabel={activeBaseBadgeLabel}
+                activeHistoricOverlayLabel={activeHistoricOverlay.label}
+                activeHistoricOverlayShortLabel={activeHistoricOverlay.shortLabel}
+                activeHistoricOverlayEra={activeHistoricOverlay.era}
+                onPreviewOpacity={handlePreviewOpacity}
+                onCommitOpacity={handleCommitOpacity}
+              />
             ) : (
               <span className="text-xs font-medium text-[#1E1C1A] truncate">
                 <strong className="text-[#9E3B2E]">
@@ -2853,46 +3053,8 @@ export default function HistoricMapTab({
                 </span>
               </div>
 
-              {/* Live OSGB36 National Grid + WGS84 Readout */}
-              <div className="inline-flex items-center gap-1.5 font-mono-ref text-[11px] bg-white px-2 py-0.5 rounded border border-[#DFD8CC] text-[#2B3A4A]">
-                <span data-testid="live-osgb-readout">
-                  OS Grid:{' '}
-                  <strong>
-                    {wgs84ToOsgb36GridRef(cursorCoords.lat, cursorCoords.lon, 8) ??
-                      CORRIDOR_CENTER.gridRef}
-                  </strong>
-                </span>
-                <span className="text-[#57524C]" aria-hidden="true">
-                  ·
-                </span>
-                <span className="tabular-nums">
-                  {cursorCoords.lat.toFixed(5)}, {cursorCoords.lon.toFixed(5)}
-                </span>
-                <button
-                  type="button"
-                  onClick={() => {
-                    const grid =
-                      wgs84ToOsgb36GridRef(cursorCoords.lat, cursorCoords.lon, 8) ??
-                      CORRIDOR_CENTER.gridRef;
-                    const text = `${grid} (${cursorCoords.lat.toFixed(5)}, ${cursorCoords.lon.toFixed(5)})`;
-                    void copyTextToClipboard(text).then((ok) => {
-                      if (ok) {
-                        setCopiedCoords(true);
-                        window.setTimeout(() => setCopiedCoords(false), 1800);
-                      }
-                    });
-                  }}
-                  aria-label="Copy OSGB36 grid reference and coordinates"
-                  className="inline-flex items-center gap-0.5 min-h-[32px] sm:min-h-[28px] px-2 sm:px-1.5 py-0.5 rounded bg-[#F7F4EE] hover:bg-[#EFEAE0] text-[#2B3A4A] cursor-pointer"
-                >
-                  {copiedCoords ? (
-                    <Check className="w-3 h-3 text-[#2B593F]" aria-hidden="true" />
-                  ) : (
-                    <Copy className="w-3 h-3" aria-hidden="true" />
-                  )}
-                  <span>{copiedCoords ? 'Copied' : 'Copy'}</span>
-                </button>
-              </div>
+              {/* Live OSGB36 National Grid + WGS84 Readout (isolated child component) */}
+              <LiveOsgbReadout readoutRef={osgbReadoutRef} />
             </div>
             <span className="block font-mono-ref text-[11px]">
               <span className="fine-pointer-only">
@@ -3586,7 +3748,7 @@ export default function HistoricMapTab({
             </h4>
             <div className="space-y-2">
               {STATUTORY_HERITAGE_RECORDS.map((rec) => {
-                const targetLandmark = MAP_LANDMARKS.find((lm) => lm.id === rec.landmarkId);
+                const targetLandmark = LANDMARK_BY_ID.get(rec.landmarkId);
                 return (
                   <article
                     key={rec.id}
@@ -3641,7 +3803,7 @@ export default function HistoricMapTab({
             </h4>
             <div className="space-y-2 max-h-[460px] overflow-y-auto pr-1">
               {BGS_BOREHOLES.map((bh) => {
-                const targetLandmark = MAP_LANDMARKS.find((lm) => lm.id === bh.landmarkId);
+                const targetLandmark = LANDMARK_BY_ID.get(bh.landmarkId);
                 return (
                   <article
                     key={bh.id}
@@ -3709,3 +3871,5 @@ export default function HistoricMapTab({
     </div>
   );
 }
+
+export default memo(HistoricMapTab);

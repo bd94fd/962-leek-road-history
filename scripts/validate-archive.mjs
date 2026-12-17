@@ -17,6 +17,7 @@ const RESIDENTS_DATA_PATH = path.join(ROOT, 'src', 'data', 'residentsData.ts');
 const PRICES_DATA_PATH = path.join(ROOT, 'src', 'data', 'pricesData.ts');
 const CHECKLIST_DATA_PATH = path.join(ROOT, 'src', 'data', 'checklistData.ts');
 const MAP_DATA_PATH = path.join(ROOT, 'src', 'data', 'mapData.ts');
+const LANDMARK_INDEX_PATH = path.join(ROOT, 'src', 'data', 'landmarkIndex.ts');
 const CORRIDOR_CENTER_PATH = path.join(ROOT, 'src', 'data', 'corridorCenter.ts');
 const COMMONS_SOURCES_PATH = path.join(ROOT, 'src', 'data', 'commonsSources.json');
 const PASTTRACK_SOURCES_PATH = path.join(ROOT, 'src', 'data', 'pastTrackSources.json');
@@ -49,6 +50,9 @@ const residentsContent = fs.readFileSync(RESIDENTS_DATA_PATH, 'utf8');
 const pricesContent = fs.readFileSync(PRICES_DATA_PATH, 'utf8');
 const checklistContent = fs.readFileSync(CHECKLIST_DATA_PATH, 'utf8');
 const mapDataContent = fs.readFileSync(MAP_DATA_PATH, 'utf8');
+const landmarkIndexContent = fs.existsSync(LANDMARK_INDEX_PATH)
+  ? fs.readFileSync(LANDMARK_INDEX_PATH, 'utf8')
+  : '';
 const corridorCenterContent = fs.existsSync(CORRIDOR_CENTER_PATH)
   ? fs.readFileSync(CORRIDOR_CENTER_PATH, 'utf8')
   : '';
@@ -479,6 +483,31 @@ function computeBearingDeg(lat1, lon1, lat2, lon2) {
   return ((Math.atan2(y, x) * 180) / Math.PI + 360) % 360;
 }
 
+const landmarkIndexById = new Map();
+if (landmarkIndexContent) {
+  const indexArrayMatch = landmarkIndexContent.match(
+    /export const LANDMARK_INDEX[\s\S]*?=\s*(\[[\s\S]*?\n\]);/
+  );
+  if (indexArrayMatch) {
+    try {
+      const parsedIndex = JSON.parse(indexArrayMatch[1]);
+      for (const entry of parsedIndex) {
+        if (entry?.id) landmarkIndexById.set(entry.id, entry);
+      }
+    } catch {
+      // Fall back to regex extraction if landmarkIndex.ts is formatted with JS object syntax
+      for (const block of indexArrayMatch[1].split(/\n {2}\{\n/).slice(1)) {
+        const id = block.match(/["']?id["']?:\s*["']([^"']+)["']/)?.[1];
+        if (!id) continue;
+        const lat = Number(block.match(/["']?lat["']?:\s*([\d.-]+)/)?.[1]);
+        const lon = Number(block.match(/["']?lon["']?:\s*([\d.-]+)/)?.[1]);
+        const imageFile = block.match(/["']?imageFile["']?:\s*["']([^"']+)["']/)?.[1];
+        landmarkIndexById.set(id, { id, lat, lon, imageFile });
+      }
+    }
+  }
+}
+
 const mapLandmarksBlockMatch =
   mapDataContent.match(/const RAW_MAP_LANDMARKS[\s\S]*?=\s*\[([\s\S]*?)\n\];/) ??
   mapDataContent.match(/export const MAP_LANDMARKS[\s\S]*?=\s*\[([\s\S]*?)\n\];/);
@@ -499,13 +528,14 @@ if (!mapLandmarksBlockMatch) {
     const id = block.match(/\bid:\s*'([^']+)'/)?.[1];
     if (!id) continue;
     mapLandmarkIds.add(id);
-    const lat = Number(block.match(/\blat:\s*([\d.-]+)/)?.[1]);
-    const lon = Number(block.match(/\blon:\s*([\d.-]+)/)?.[1]);
+    const indexed = landmarkIndexById.get(id);
+    const lat = Number(block.match(/\blat:\s*([\d.-]+)/)?.[1] ?? indexed?.lat);
+    const lon = Number(block.match(/\blon:\s*([\d.-]+)/)?.[1] ?? indexed?.lon);
     const gridRef = block.match(/\bgridRef:\s*'([^']+)'/)?.[1];
     const gridSquare = block.match(/\bgridSquare:\s*'([^']+)'/)?.[1];
     const era = block.match(/\bera:\s*'([^']+)'/)?.[1] ?? '';
     const summary = block.match(/\bsummary:\s*\n?\s*'([^']*)'/)?.[1] ?? '';
-    const imageFile = block.match(/\bimageFile:\s*'([^']+)'/)?.[1];
+    const imageFile = block.match(/\bimageFile:\s*'([^']+)'/)?.[1] ?? indexed?.imageFile;
     parsedMapLandmarks.push({ id, lat, lon, gridRef, gridSquare, era, summary, imageFile });
 
     if (gridRef && gridSquare) {
@@ -1157,6 +1187,7 @@ try {
     ['src/data/localStories.ts', localStoriesContent],
     ['src/data/comparisonPairs.ts', comparisonPairsContent],
     ['src/data/timelineSpatialLayers.ts', timelineSpatialLayersContent],
+    ['src/data/landmarkIndex.ts', landmarkIndexContent],
     ['src/data/mapData.ts', mapDataContent],
   ]) {
     for (const evMatch of text.matchAll(evidenceFileRegex)) {

@@ -17,16 +17,17 @@ import {
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { findComparisonIdForLandmark } from '../data/comparisonPairsIndex';
 import exploreMediaJson from '../data/exploreMedia.json';
+import { FEATURED_VIDEOS, VIDEOS_COUNT } from '../data/landingData';
 import {
   LOCAL_STORY_SUMMARIES,
   type LocalStorySummary,
   WALKING_ADVENTURES_INDEX,
   type WalkingAdventureId,
 } from '../data/localStoriesIndex';
-import { HERO_GALLERY_ITEM, VIDEOS } from '../data/overviewData';
-import type { ImageVariant } from '../data/types';
+import type { ImageVariant, VideoLink } from '../data/types';
 import type { TabId } from '../utils/hashState';
 import { shouldUseArchivalMatte } from '../utils/mediaFraming';
+import { matchesStoryQuery } from '../utils/searchPredicates';
 import type { WalkingProximityBand } from '../utils/walkingDistance';
 import { useWalkPassport } from '../utils/walkPassport';
 import { EmptyFilterState } from './EmptyFilterState';
@@ -99,6 +100,7 @@ export default function ExploreTab({
   const [query, setQuery] = useState<string>(initialQuery ?? '');
   const [fullMatcher, setFullMatcher] = useState<FullStoryMatcher | null>(null);
   const [showAllFilms, setShowAllFilms] = useState(false);
+  const [allFilms, setAllFilms] = useState<readonly VideoLink[] | null>(null);
   const storiesSectionRef = useRef<HTMLElement | null>(null);
 
   // Sync external search query (e.g. "View all in Explore" or URL #q=)
@@ -122,18 +124,18 @@ export default function ExploreTab({
 
   const normalizedQuery = query.trim().toLowerCase();
 
-  // Lazily load full localStories + matchesStoryQuery only when the user searches
+  // Lazily load full localStories only when the user searches (never pulls archiveSearch)
   useEffect(() => {
     if (!normalizedQuery || fullMatcher) return;
     let cancelled = false;
-    Promise.all([import('../data/localStories'), import('../utils/archiveSearch')])
-      .then(([{ ENRICHED_LOCAL_STORIES }, { matchesStoryQuery }]) => {
+    import('../data/localStories')
+      .then(({ ENRICHED_LOCAL_STORIES }) => {
         if (cancelled) return;
         const matcher: FullStoryMatcher = (q: string) =>
           new Set(
-            ENRICHED_LOCAL_STORIES.filter((story) => matchesStoryQuery(story, q)).map(
-              (story) => story.id
-            )
+            ENRICHED_LOCAL_STORIES.filter((story) =>
+              matchesStoryQuery(story, q, ADVENTURE_BY_ID.get(story.adventureId))
+            ).map((story) => story.id)
           );
         setFullMatcher(() => matcher);
       })
@@ -144,6 +146,24 @@ export default function ExploreTab({
       cancelled = true;
     };
   }, [normalizedQuery, fullMatcher]);
+
+  // Lazily load full VIDEOS array from overviewData only when user expands all films
+  useEffect(() => {
+    if (!showAllFilms || allFilms) return;
+    let cancelled = false;
+    import('../data/overviewData')
+      .then(({ VIDEOS }) => {
+        if (!cancelled) {
+          setAllFilms(VIDEOS);
+        }
+      })
+      .catch(() => {
+        // Keep featured films visible if chunk fails to load
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [showAllFilms, allFilms]);
 
   const {
     isSpotted,
@@ -156,7 +176,7 @@ export default function ExploreTab({
   } = useWalkPassport();
 
   const featuredStory = LOCAL_STORY_SUMMARIES[0];
-  const heroPhoto = EXPLORE_MEDIA[featuredStory.heroImageFile] ?? HERO_GALLERY_ITEM;
+  const heroPhoto = EXPLORE_MEDIA[featuredStory.heroImageFile];
 
   const adventureCounts = useMemo(() => {
     const counts = new Map<WalkingAdventureId, number>();
@@ -211,7 +231,7 @@ export default function ExploreTab({
     onQueryChange?.('');
   };
 
-  const visibleFilms = showAllFilms ? VIDEOS : VIDEOS.slice(0, 4);
+  const visibleFilms = showAllFilms && allFilms ? allFilms : FEATURED_VIDEOS;
 
   const completedTrails = trailProgress.filter((t) => t.completed);
   const progressRatio = totalCount > 0 ? spottedCount / totalCount : 0;
@@ -331,7 +351,7 @@ export default function ExploreTab({
                 />
               </svg>
               <div className="absolute inset-0 flex flex-col items-center justify-center text-center leading-none">
-                <span className="text-base font-bold text-[#1F1C18] font-mono-ref">
+                <span className="text-base font-bold text-[#1F1C18] tabular-nums">
                   {spottedCount}/{totalCount}
                 </span>
                 <span className="text-[10px] font-semibold uppercase tracking-wide text-[#57524C] mt-0.5">
@@ -383,7 +403,7 @@ export default function ExploreTab({
                     {trail.completed ? (
                       <Check className="w-5 h-5" aria-hidden="true" />
                     ) : (
-                      <span className="text-[11px] font-bold font-mono-ref">
+                      <span className="text-[11px] font-bold tabular-nums">
                         {trail.spotted}/{trail.total}
                       </span>
                     )}
@@ -657,7 +677,7 @@ export default function ExploreTab({
           <p
             role="status"
             aria-live="polite"
-            className={`text-xs font-mono-ref text-[#57524C] ${hasActiveFilter ? '' : 'sr-only'}`}
+            className={`text-xs tabular-nums text-[#57524C] ${hasActiveFilter ? '' : 'sr-only'}`}
           >
             Showing {filteredStories.length} of {LOCAL_STORY_SUMMARIES.length} stories
             {normalizedQuery ? ` for “${query.trim()}”` : ''}
@@ -820,7 +840,7 @@ export default function ExploreTab({
                 Watch Local &amp; Archive Films
               </h2>
               <p className="text-copy-secondary text-[#57524C]">
-                Vintage Potteries newsreels and local walking tours ({VIDEOS.length} films)
+                Vintage Potteries newsreels and local walking tours ({VIDEOS_COUNT} films)
               </p>
             </div>
           </div>
@@ -853,14 +873,14 @@ export default function ExploreTab({
           ))}
         </ul>
 
-        {VIDEOS.length > 4 && (
+        {VIDEOS_COUNT > FEATURED_VIDEOS.length && (
           <div className="text-center pt-1">
             <button
               type="button"
               onClick={() => setShowAllFilms((prev) => !prev)}
               className="inline-flex items-center gap-1.5 px-4 py-2.5 min-h-[44px] rounded-full bg-[#F8F5EE] text-[#1F1C18] border border-control-border hover:bg-[#EFEAE0] text-xs font-semibold cursor-pointer"
             >
-              <span>{showAllFilms ? 'Show fewer films' : `Show all ${VIDEOS.length} films`}</span>
+              <span>{showAllFilms ? 'Show fewer films' : `Show all ${VIDEOS_COUNT} films`}</span>
             </button>
           </div>
         )}

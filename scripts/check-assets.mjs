@@ -1020,11 +1020,15 @@ for (const [docLabel, docPath] of [
 
 // 6. Verify every Guided Tour stop opens with a verified photograph and no historic photo / 1930s aerial is unlinked
 const MAP_DATA_PATH = path.join(ROOT, 'src', 'data', 'mapData.ts');
+const LANDMARK_INDEX_PATH = path.join(ROOT, 'src', 'data', 'landmarkIndex.ts');
 const UNLINKED_HISTORIC_PHOTO_ALLOWLIST = new Set([]);
 const manifestByFileForCoverage = new Map(manifestEntries.map((entry) => [entry.file, entry]));
 
 if (fs.existsSync(MAP_DATA_PATH) && fs.existsSync(LOCAL_STORIES_PATH)) {
   const mapDataSrc = fs.readFileSync(MAP_DATA_PATH, 'utf8');
+  const landmarkIndexSrc = fs.existsSync(LANDMARK_INDEX_PATH)
+    ? fs.readFileSync(LANDMARK_INDEX_PATH, 'utf8')
+    : '';
   const localStoriesSrc = fs.readFileSync(LOCAL_STORIES_PATH, 'utf8');
 
   // 6a. Check GUIDED_TOURS stops in mapData.ts have a verified photograph at imageFiles[0]
@@ -1073,7 +1077,7 @@ if (fs.existsSync(MAP_DATA_PATH) && fs.existsSync(LOCAL_STORIES_PATH)) {
   // 6b. Flag any unlinked Historic Photograph or Britain from Above 1930s aerial
   const linkedFiles = new Set();
   const fileLiteralRegex = /['"]([a-z0-9_.-]+\.(?:jpg|png))['"]/gi;
-  for (const src of [mapDataSrc, localStoriesSrc]) {
+  for (const src of [mapDataSrc, landmarkIndexSrc, localStoriesSrc]) {
     for (const match of src.matchAll(fileLiteralRegex)) {
       linkedFiles.add(match[1]);
     }

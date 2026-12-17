@@ -16,6 +16,7 @@ import {
   type KeyboardEvent as ReactKeyboardEvent,
   type PointerEvent as ReactPointerEvent,
   useCallback,
+  useContext,
   useEffect,
   useMemo,
   useRef,
@@ -35,6 +36,7 @@ import {
 } from '../utils/lightboxViewport';
 import { CitationList } from './CitationList';
 import { HorizontalScrollStrip } from './HorizontalScrollStrip';
+import { PrintModeContext } from './PrintModeContext';
 import { ResponsivePicture } from './ResponsivePicture';
 
 type CompareMode = 'wipe' | 'fade' | 'side-by-side' | 'toggle';
@@ -62,6 +64,7 @@ export default function ImageComparisonViewer({
   onSelectImage,
   onJumpToMap,
 }: ImageComparisonViewerProps) {
+  const isPrinting = useContext(PrintModeContext);
   const activeIndex = useMemo(() => {
     const idx = COMPARISON_PAIRS.findIndex((p) => p.id === selectedPairId);
     return Math.max(0, idx);
@@ -1243,8 +1246,8 @@ export default function ImageComparisonViewer({
           </div>
         )}
 
-        {/* Print-Friendly Side-by-Side Output */}
-        {beforeItem && afterItem && (
+        {/* Print-Friendly Side-by-Side Output (mounted only in print mode to prevent duplicate screen fetches) */}
+        {isPrinting && beforeItem && afterItem && (
           <div className="hidden print:grid grid-cols-2 gap-4">
             <div className="border border-[#DFD8CC] p-2">
               <p className="text-xs font-mono-ref font-bold mb-1">Then: {beforeDisplayLabel}</p>
@@ -1253,7 +1256,7 @@ export default function ImageComparisonViewer({
                 alt={beforeItem.alt}
                 variant={beforeItem.variant}
                 mode="display"
-                sizes="45vw"
+                sizes={COMPARE_SIZES}
                 className="w-full h-auto object-contain"
               />
               <p className="text-xs mt-1">{beforeItem.caption}</p>
@@ -1265,7 +1268,7 @@ export default function ImageComparisonViewer({
                 alt={afterItem.alt}
                 variant={afterItem.variant}
                 mode="display"
-                sizes="45vw"
+                sizes={COMPARE_SIZES}
                 className="w-full h-auto object-contain"
               />
               <p className="text-xs mt-1">{afterItem.caption}</p>
