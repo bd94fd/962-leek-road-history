@@ -336,11 +336,22 @@ describe('Hugging Face open dataset export (offline)', () => {
       .filter(Boolean);
     expect(workflowFiles).toEqual([...HF_EXPORT_ALLOWED_FILES]);
     expect(workflowFiles).toHaveLength(24);
+    expect(workflowContent).toContain('skip_verify:');
     expect(workflowContent).toContain(
-      "(github.event_name == 'workflow_dispatch' || github.event_name == 'workflow_call')"
+      "steps.hf-check.outputs.configured == 'true' && (github.event_name == 'workflow_dispatch' || (inputs.ref != '' && !inputs.skip_verify))"
     );
+    expect(workflowContent).not.toContain("github.event_name == 'workflow_call'");
     expect(workflowContent).toMatch(/rel="\$\{file#dist\/hf-dataset\/\}"/);
     expect(workflowContent).not.toContain('base=$(basename "$file")');
     expect(workflowContent).toContain('steps.verify-export.outputs.summary_files');
+
+    const autoMergePath = path.resolve(
+      process.cwd(),
+      '.github',
+      'workflows',
+      'auto-merge-stitch.yml'
+    );
+    const autoMergeContent = fs.readFileSync(autoMergePath, 'utf8');
+    expect(autoMergeContent).toContain('skip_verify: true');
   });
 });

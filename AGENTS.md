@@ -16,14 +16,13 @@ npm run verify
 `npm run verify` executes every CI check once in sequence (mirroring `.github/workflows/ci.yml`):
 1. `npm run validate:records` — Validate `src/data/archivalRecords.json` against `src/data/archivalRecords.schema.json` and provenance guardrails.
 2. `npm run typecheck` — Strict TypeScript check (`tsc --noEmit`).
-3. `npm run lint` — Biome strict linter (`biome lint --error-on-warnings .`) across `src/`, `scripts/`, `scripts/research/`, and `vite.config.ts`.
-4. `npm run format:check` — Biome formatting check (`biome format .`). Run `npm run format` (`biome format --write .`) to auto-format.
-5. `npm run check:assets` — Validate `src/data/imageManifest.json` and parity across `public/images/`, `public/images/optimized/`, `src/data/imageVariants.json`, `src/data/heroVariant.json`, `src/data/heroManifest.json`, `src/data/exploreMedia.json`, `index.html`, `docs/962_leek_road_dossier.md`, `README.md`, and `DESIGN.md`.
-6. `npm run check:links` — Offline HTTPS URL, markdown link, and checklist reference validation.
-7. `npm run check:archive` — Validate `SourceId` references, forbidden domains, 41-bay terrace geometry, EPC/HMLR invariants, video parity, and `README.md` / `DESIGN.md` / `AGENTS.md` parity.
-8. `npm test` — Run the Vitest unit, security, export, and UI test suite.
-9. `npm run build:bundle` — Run `vite build` followed by `node scripts/prerender-landing.mjs` (standalone `npm run build` also runs `validate:records` and `typecheck` first).
-10. `npm run check:dist` — Verify production `dist/` output (`dist/index.html`, `dist/_headers`, `dist/sw.js`, `dist/manifest.webmanifest`, preload `imagesrcset` targets, non-empty `dist/images/optimized/`, and zero leaked raw `.png`/`.jpg`/`.jpeg` files in `dist/images/`).
+3. `npm run check` — Unified Biome lint, format, and import-order check (`biome check --error-on-warnings .`) across `src/`, `scripts/`, `scripts/research/`, `public/sw.js`, and `vite.config.ts` (matching Husky pre-commit; standalone `npm run lint`, `npm run format`, and `npm run format:check` remain available).
+4. `npm run check:assets` — Validate `src/data/imageManifest.json` and parity across `public/images/`, `public/images/optimized/`, `src/data/imageVariants.json`, `src/data/heroVariant.json`, `src/data/heroManifest.json`, `src/data/exploreMedia.json`, `index.html`, `docs/962_leek_road_dossier.md`, `README.md`, and `DESIGN.md`.
+5. `npm run check:links` — Offline HTTPS URL, markdown link, and checklist reference validation.
+6. `npm run check:archive` — Validate `SourceId` references, forbidden domains, 41-bay terrace geometry, EPC/HMLR invariants, video parity, and `README.md` / `DESIGN.md` / `AGENTS.md` parity.
+7. `npm test` — Run the Vitest unit, security, export, and UI test suite.
+8. `npm run build:bundle` — Run `vite build` followed by `node scripts/prerender-landing.mjs` (standalone `npm run build` also runs `validate:records` and `typecheck` first).
+9. `npm run check:dist` — Verify production `dist/` output (`dist/index.html`, `dist/_headers`, `dist/sw.js`, `dist/manifest.webmanifest`, preload `imagesrcset` targets, non-empty `dist/images/optimized/`, and zero leaked raw `.png`/`.jpg`/`.jpeg` files in `dist/images/`).
 
 ## Pre-Commit Hooks
 - Husky (`.husky/pre-commit`) runs `npx --no-install lint-staged`, which runs `biome check --error-on-warnings --no-errors-on-unmatched` on staged `.ts`, `.tsx`, `.mjs`, `.js`, `.json`, and `.css` files.

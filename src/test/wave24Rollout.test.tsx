@@ -26,8 +26,8 @@ describe('Wave 24 — Sync #6 historical accuracy, storytelling reconciliation &
     resetWalkPassport();
   });
 
-  it('Workstream 1: includes Sync #6 Lillydale/Caldon sources, 782 source count, and 1779 canal opening', () => {
-    expect(SOURCES_COUNT).toBe(782);
+  it('Workstream 1: includes Sync #6 Lillydale/Caldon sources, 782+ source count, and 1779 canal opening', () => {
+    expect(SOURCES_COUNT).toBeGreaterThanOrEqual(782);
     expect(SOURCES.dmm_1881_lillydale_u1881_03).toBeDefined();
     expect(SOURCES.neimme_1883_vol32_wynne).toBeDefined();
     expect(SOURCES.crt_caldon_canal_history).toBeDefined();

@@ -25,7 +25,7 @@ concurrency:
 
 jobs:
   checks:
-    name: Static & Archive Checks
+    name: Static, Archive & Bundle
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -43,15 +43,20 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Run record, type, lint, format, asset, link, and archive checks
+      - name: Run record, type, Biome check, asset, link, and archive checks
         run: |
           npm run validate:records
           npm run typecheck
-          npm run lint
-          npm run format:check
+          npm run check
           npm run check:assets
           npm run check:links
           npm run check:archive
+
+      - name: Build production bundle
+        run: npm run build:bundle
+
+      - name: Verify production dist/ output
+        run: npm run check:dist
 
   test:
     name: Test Suite
@@ -75,46 +80,20 @@ jobs:
       - name: Run unit & UI tests
         run: npm test
 
-  build:
-    name: Production Bundle
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          ref: ${{ inputs.ref || '' }}
-
-      - name: Setup Node.js
-        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
-        with:
-          node-version-file: '.nvmrc'
-          cache: npm
-
-      - name: Install dependencies
-        run: npm ci
-
-      - name: Build production bundle
-        run: npm run build:bundle
-
-      - name: Verify production dist/ output
-        run: npm run check:dist
-
   verify:
     name: Verify
     runs-on: ubuntu-latest
     timeout-minutes: 5
-    needs: [checks, test, build]
+    needs: [checks, test]
     if: always()
     steps:
       - name: Check all verification jobs succeeded
         env:
           CHECKS_RESULT: ${{ needs.checks.result }}
           TEST_RESULT: ${{ needs.test.result }}
-          BUILD_RESULT: ${{ needs.build.result }}
         run: |
-          if [ "$CHECKS_RESULT" != "success" ] || [ "$TEST_RESULT" != "success" ] || [ "$BUILD_RESULT" != "success" ]; then
-            echo "::error::Verification failed (checks=$CHECKS_RESULT, test=$TEST_RESULT, build=$BUILD_RESULT)"
+          if [ "$CHECKS_RESULT" != "success" ] || [ "$TEST_RESULT" != "success" ]; then
+            echo "::error::Verification failed (checks=$CHECKS_RESULT, test=$TEST_RESULT)"
             exit 1
           fi
           echo "All CI verification jobs succeeded."

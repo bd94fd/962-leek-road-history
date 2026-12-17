@@ -2128,14 +2128,20 @@ const INDUSTRIAL_MINING_RAILWAY_STOPS: readonly GuidedTourStop[] = [
     activeWmsIds: [],
     showTerraceOutline: true,
     narrative:
-      'Trent Terrace (938–1018 Leek Road) housed the workforce of this industrial triangle—including NSR apprentice fitter Pte Frank Proctor (No. 77), trade-union secretary and Lord Mayor G. J. Timmis (No. 61), and pottery/colliery households documented from 1910 to 2026.',
+      'Trent Terrace (938–1018 Leek Road) housed the workforce of this industrial triangle—including verified resident G. J. Timmis (No. 61), trade-union secretary and Lord Mayor, alongside a post-war CWGC next-of-kin family-address lead for NSR apprentice fitter Pte Frank Proctor (No. 77) and pottery/colliery households documented from 1910 to 2026.',
     layerNote: 'OS 6-inch (35% opacity) over Aerial Satellite + Terrace Footprint',
     imageFiles: [
       'facade_966_964_962_leek_road.png',
       'os_plan_964_962.png',
       'pasttrack_1964_trent_terrace_rear.png',
     ],
-    sourceIds: ['epc_962', 'fallen_railwaymen_proctor', 'thepotteries_timmis', 'osm_terrace'],
+    sourceIds: [
+      'epc_962',
+      'fallen_railwaymen_proctor',
+      'iwm_memorial_13561_nsr_arch',
+      'thepotteries_timmis',
+      'osm_terrace',
+    ],
   },
 ];
 

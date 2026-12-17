@@ -667,14 +667,16 @@
       "id": "res-no77-proctor-1918-1947",
       "recordType": "resident_attestation",
       "repositoryCode": "FRP",
-      "archiveReference": "Fallen Railwaymen 47800 / Service No. 41423; Staffs BMD SRO/35/011 & LGN/12B/093",
+      "archiveReference": "Fallen Railwaymen 47800 / Service No. 41423; IWM WMR 13561; SMG 1998-9566 / 2009-7188; Staffs BMD SRO/35/011 & LGN/12B/093",
       "transcriptionStatus": "transcribed",
       "evidenceConfidence": "unconfirmed",
-      "sourceCitation": "Fallen Railwaymen Project Item 47800 (Pte Frank Proctor, 41423), Findmypast WWI Memorials (41423), and Staffordshire BMD (SRO/35/011 marriage 1897; Longton death index LGN/12B/093 Mar 1947, registered as 'Procter').",
+      "sourceCitation": "Fallen Railwaymen Project Item 47800 (Pte Frank Proctor, 41423), IWM War Memorials Register 13561 (NSR Arch, 1922: 'F Proctor'), Science Museum Group 1998-9566 / 2009-7188 (1919 St Paul's Order of Service), Findmypast WWI Memorials (41423), and Staffordshire BMD (SRO/35/011 marriage 1897; Longton death index LGN/12B/093 Mar 1947, registered as 'Procter').",
       "sourceUrl": "https://fallenrailwaymen.omeka.net/items/show/47800",
       "sourceIds": [
         "fallen_railwaymen_proctor",
         "findmypast_proctor",
+        "iwm_memorial_13561_nsr_arch",
+        "smg_1919_st_pauls_railwaymen",
         "staffs_bmd"
       ],
       "historicAddress": {
@@ -693,11 +695,11 @@
         "earliestAttested": "1918-08-15",
         "latestAttested": "1947-03",
         "tradeOrRole": "Potter's Decorator (father) · NSR Apprentice Fitter (son, WWI Fallen)",
-        "biography": "Frank Proctor married Amy Smart in 1897 (Stoke civil marriage, SRO/35/011). The family lived at 28 Heathcote Street in the 1911 Census and moved to 77 Trent Terrace by 1918. Son Frank (b. 1900, sisters Dorothy & Gladys) worked as an Apprentice Fitter on the North Staffordshire Railway, enlisted in the 4th Reserve Bn Dorsetshire Regt (41423), and died 15 Aug 1918 aged 18 (Londonderry City Cemetery). Father Frank died Mar 1947 aged 74 (registered as \"Procter\", LGN/12B/093).",
+        "biography": "Frank Proctor married Amy Smart in 1897 (Stoke civil marriage, SRO/35/011). CWGC additional-information notes (reproduced via Fallen Railwaymen 47800 and A Street Near You 661673) list parents Frank and Amy Proctor at 77 Trent Terrace, Leek Road, Hanley—which may reflect a post-war next-of-kin address rather than proof that Frank lived there or that the family moved from 28 Heathcote Street by 1918. Son Frank (b. 1900, sisters Dorothy & Gladys) worked as an Apprentice Fitter on the North Staffordshire Railway, enlisted in the 4th Reserve Bn Dorsetshire Regt (41423), died 15 Aug 1918 aged 18 (Londonderry City Cemetery), and is inscribed as \"F Proctor\" on the 1922 NSR Memorial Arch at Stoke-on-Trent station (IWM 13561). Father Frank died Mar 1947 aged 74 (registered as \"Procter\", LGN/12B/093).",
         "highlight": "WWI Fallen (15 Aug 1918)"
       },
-      "transcriptionText": "Private Frank Proctor (41423), 4th Reserve Bn Dorsetshire Regt, of 77 Trent Terrace, Leek Road, Hanley, died 15 August 1918 aged 18. Parents Frank Proctor & Amy Smart married 1897 (SRO/35/011); father Frank Procter died March 1947 aged 74, Longton (LGN/12B/093).",
-      "notes": "Unconfirmed pending primary CWGC or service-record verification: Fallen Railwaymen Project item 47800 cites the 1919 St Paul's Cathedral Order of Service, CWGC blocks automated lookup with HTTP 403, and TNA Discovery holds no WO 372 WWI medal index card for service number 41423."
+      "transcriptionText": "Private Frank Proctor (41423), 4th Reserve Bn Dorsetshire Regt, died 15 August 1918 aged 18 (inscribed \"F Proctor\" on the 1922 NSR Memorial Arch, IWM 13561); CWGC additional-information notes (reproduced via Fallen Railwaymen 47800 and A Street Near You 661673) list parents Frank and Amy Proctor at 77 Trent Terrace, Leek Road, Hanley (potentially a post-war next-of-kin address). Parents married 1897 (SRO/35/011); father Frank Procter died March 1947 aged 74, Longton (LGN/12B/093).",
+      "notes": "Unconfirmed pending primary census, directory, or electoral-register proof of the family's residence dates at 77 Trent Terrace: CWGC additional-information notes (reproduced via Fallen Railwaymen 47800 and A Street Near You 661673) list parents Frank and Amy Proctor at 77 Trent Terrace, Leek Road, Hanley, which may be a post-war next-of-kin address rather than proof that Frank lived there or moved by 1918. Verified museum records confirm \"F Proctor\" (Dorsetshire Regiment) on the 1922 NSR Memorial Arch (IWM 13561) and the 14 May 1919 St Paul's Cathedral Order of Service booklet in the Science Museum Group Collection (1998-9566 / 2009-7188; nominal roll not yet digitised in public IIIF, accessible via NRM Inreach). CWGC blocks automated lookup with HTTP 403, Findmypast flags its linked matches as AI-generated, and TNA Discovery holds no WO 372 WWI medal index card for service number 41423."
     },
     {
       "id": "res-no81-dutton-1923",
