@@ -12,10 +12,11 @@ import TimelineTab from '../components/TimelineTab';
 import { COMPARISON_PAIRS } from '../data/comparisonPairs';
 import { GALLERY_ITEMS } from '../data/galleryData';
 import { FEATURED_VIDEOS, GALLERY_COUNT, SOURCES_COUNT, VIDEOS_COUNT } from '../data/landingData';
-import { LANDMARK_INDEX } from '../data/landmarkIndex';
+import { LANDMARK_INDEX, LANDMARK_INDEX_BY_ID } from '../data/landmarkIndex';
 import { MAP_LANDMARKS } from '../data/mapData';
 import { VIDEOS } from '../data/overviewData';
 import { SOURCES } from '../data/sources';
+import { WALKTHROUGH_SUMMARIES } from '../data/walkthroughsIndex';
 
 const REPO_ROOT = path.resolve(__dirname, '..', '..');
 
@@ -89,6 +90,37 @@ describe('Wave 9 bundle isolation, prerender checks, and media performance', () 
     );
     expect(galleryFiltersSrc).not.toMatch(/from\s+['"]\.\.\/data\/mapData['"]/);
     expect(timelineTabSrc).not.toMatch(/from\s+['"]\.\.\/data\/mapData['"]/);
+
+    // walkthroughsIndex.ts stays decoupled from landmarkIndex.ts with 1:1 stop parity
+    const walkthroughsIndexSrc = fs.readFileSync(
+      path.join(REPO_ROOT, 'src', 'data', 'walkthroughsIndex.ts'),
+      'utf8'
+    );
+    expect(walkthroughsIndexSrc).not.toMatch(/from\s+['"]\.\/landmarkIndex['"]/);
+    for (const wt of WALKTHROUGH_SUMMARIES) {
+      for (const stop of wt.stops) {
+        const lm = LANDMARK_INDEX_BY_ID.get(stop.landmarkId);
+        expect(lm, `Missing landmark ${stop.landmarkId}`).toBeDefined();
+        if (lm) {
+          if (wt.kind === 'walking-trail') {
+            expect(stop.shortTitle).toBe(lm.shortTitle);
+          } else {
+            expect(stop.lat).toBe(lm.lat);
+            expect(stop.lon).toBe(lm.lon);
+          }
+        }
+      }
+    }
+
+    // ExploreTab.tsx does not statically import searchPredicates.ts
+    const exploreTabSrc = fs.readFileSync(
+      path.join(REPO_ROOT, 'src', 'components', 'ExploreTab.tsx'),
+      'utf8'
+    );
+    const staticSearchPredicateImports = exploreTabSrc
+      .split('\n')
+      .filter((line) => /^\s*import\s+(?!type\b).*searchPredicates/.test(line));
+    expect(staticSearchPredicateImports).toEqual([]);
   });
 
   it('keeps landingData.ts in sync with overviewData/galleryData and trims App.tsx / corridorCenter.ts eager imports', () => {
@@ -108,6 +140,8 @@ describe('Wave 9 bundle isolation, prerender checks, and media performance', () 
       .split('\n')
       .filter((line) => /^\s*import\s+(?!type\b)/.test(line));
     expect(runtimeAppImports.some((l) => /overviewData/.test(l))).toBe(false);
+    expect(runtimeAppImports.some((l) => /HouseSubNav/.test(l))).toBe(false);
+    expect(runtimeAppImports.some((l) => /PrintDossierView/.test(l))).toBe(false);
 
     const archiveSearchSrc = fs.readFileSync(
       path.join(REPO_ROOT, 'src', 'components', 'ArchiveSearch.tsx'),

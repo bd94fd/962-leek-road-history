@@ -49,7 +49,7 @@ interface ImageComparisonViewerProps {
   onJumpToMap?: (landmarkId: string) => void;
 }
 
-const COMPARE_SIZES = '(min-width: 1024px) 840px, 94vw';
+const COMPARE_SIZES = '(min-width: 768px) 614px, 94vw';
 const COMPARE_STAGE_PROPORTIONAL_BOUNDS_CLASS =
   'aspect-[4/3] max-h-[46vh] md:max-h-[min(56vh,460px)] w-full max-w-[calc(46vh*4/3)] md:max-w-[calc(min(56vh,460px)*4/3)] mx-auto';
 const COMPARE_SLIDER_ROW_WIDTH_CLASS = 'w-full md:max-w-[calc(min(56vh,460px)*4/3)] mx-auto';
@@ -826,7 +826,7 @@ export default function ImageComparisonViewer({
                         mode="display"
                         sizes={COMPARE_SIZES}
                         loading="eager"
-                        decoding="sync"
+                        decoding="async"
                         fetchPriority="high"
                         pictureClassName="w-full h-full block"
                         className={`w-full h-full ${plateFitClass} pointer-events-none`}
@@ -847,7 +847,7 @@ export default function ImageComparisonViewer({
                         mode="display"
                         sizes={COMPARE_SIZES}
                         loading="eager"
-                        decoding="sync"
+                        decoding="async"
                         fetchPriority="high"
                         pictureClassName="w-full h-full block"
                         className={`w-full h-full ${plateFitClass} pointer-events-none`}
@@ -981,7 +981,7 @@ export default function ImageComparisonViewer({
                         mode="display"
                         sizes={COMPARE_SIZES}
                         loading="eager"
-                        decoding="sync"
+                        decoding="async"
                         fetchPriority="high"
                         pictureClassName="w-full h-full block"
                         className={`w-full h-full ${plateFitClass} pointer-events-none`}
@@ -1002,7 +1002,7 @@ export default function ImageComparisonViewer({
                         mode="display"
                         sizes={COMPARE_SIZES}
                         loading="eager"
-                        decoding="sync"
+                        decoding="async"
                         fetchPriority="high"
                         pictureClassName="w-full h-full block"
                         className={`w-full h-full ${plateFitClass} pointer-events-none`}
@@ -1112,7 +1112,7 @@ export default function ImageComparisonViewer({
                           alt={beforeItem.alt}
                           variant={beforeItem.variant}
                           mode="display"
-                          sizes="(min-width: 768px) 46vw, 92vw"
+                          sizes="(min-width: 1200px) 560px, (min-width: 768px) 46vw, 92vw"
                           pictureClassName="w-full h-full flex items-center justify-center"
                           className="max-h-full max-w-full object-contain pointer-events-none"
                         />
@@ -1155,7 +1155,7 @@ export default function ImageComparisonViewer({
                           alt={afterItem.alt}
                           variant={afterItem.variant}
                           mode="display"
-                          sizes="(min-width: 768px) 46vw, 92vw"
+                          sizes="(min-width: 1200px) 560px, (min-width: 768px) 46vw, 92vw"
                           pictureClassName="w-full h-full flex items-center justify-center"
                           className="max-h-full max-w-full object-contain pointer-events-none"
                         />

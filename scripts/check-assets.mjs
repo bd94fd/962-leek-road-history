@@ -581,6 +581,7 @@ if (variantsMap) {
     checkDerivativePath(variant, 'w480', 'w480', false, '.webp');
     checkDerivativePath(variant, 'w640', 'w640', false, '.webp');
     checkDerivativePath(variant, 'w800', 'w800', false, '.webp');
+    checkDerivativePath(variant, 'w1200', 'w1200', false, '.webp');
     checkDerivativePath(variant, 'w1600', 'w1600', false, '.webp');
 
     if (variant.avif !== undefined) {
@@ -592,6 +593,7 @@ if (variantsMap) {
         checkDerivativePath(variant.avif, 'avif.w480', 'w480', false, '.avif');
         checkDerivativePath(variant.avif, 'avif.w640', 'w640', false, '.avif');
         checkDerivativePath(variant.avif, 'avif.w800', 'w800', false, '.avif');
+        checkDerivativePath(variant.avif, 'avif.w1200', 'w1200', false, '.avif');
         checkDerivativePath(variant.avif, 'avif.w1600', 'w1600', false, '.avif');
       }
     }
@@ -667,6 +669,7 @@ if (variantsMap) {
                 landingAvif.w480,
                 landingAvif.w640,
                 landingAvif.w800,
+                landingAvif.w1200,
                 landingAvif.w1600,
                 landingAvif.thumbNative ?? landingAvif.full,
               ].filter(Boolean);

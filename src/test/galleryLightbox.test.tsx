@@ -267,11 +267,13 @@ describe('962 Leek Road House History Archive — Gallery & Lightbox tests', () 
       w480: '/images/optimized/map.480w.bbbb2222.webp',
       w640: '/images/optimized/map.640w.eeee5555.webp',
       w800: '/images/optimized/map.800w.cccc3333.webp',
+      w1200: '/images/optimized/map.1200w.ffff6666.webp',
       w1600: '/images/optimized/map.1600w.dddd4444.webp',
       avif: {
         w480: '/images/optimized/map.480w.bbbb2222.avif',
         w640: '/images/optimized/map.640w.eeee5555.avif',
         w800: '/images/optimized/map.800w.cccc3333.avif',
+        w1200: '/images/optimized/map.1200w.ffff6666.avif',
         w1600: '/images/optimized/map.1600w.dddd4444.avif',
       },
     };
@@ -288,6 +290,20 @@ describe('962 Leek Road House History Archive — Gallery & Lightbox tests', () 
         w480: '/images/optimized/facade.480w.2222bbbb.avif',
         w640: '/images/optimized/facade.640w.4444dddd.avif',
         w800: '/images/optimized/facade.800w.3333cccc.avif',
+      },
+    };
+    const smallPhoto: ImageVariant = {
+      width: 760,
+      height: 530,
+      profile: 'photo',
+      full: '/images/optimized/small.full.1234aaaa.webp',
+      thumbNative: '/images/optimized/small.thumb.5678bbbb.webp',
+      w480: '/images/optimized/small.480w.9012cccc.webp',
+      w640: '/images/optimized/small.640w.3456dddd.webp',
+      avif: {
+        thumbNative: '/images/optimized/small.thumb.5678bbbb.avif',
+        w480: '/images/optimized/small.480w.9012cccc.avif',
+        w640: '/images/optimized/small.640w.3456dddd.avif',
       },
     };
     const smallLosslessDoc: ImageVariant = {
@@ -317,11 +333,12 @@ describe('962 Leek Road House History Archive — Gallery & Lightbox tests', () 
     expect(thumbSmallDoc).toContain('/images/optimized/doc.thumb.8888bbbb.webp 640w');
     expect(thumbSmallDoc).not.toContain('.full.');
 
-    // display mode caps high-res images at w1600 and omits .full.webp
+    // display mode caps high-res images at w1600 and includes w1200 while omitting .full.webp
     const displayHighRes = buildWebpSrcSet(highResMap, 'display');
     expect(displayHighRes).toContain('480w');
     expect(displayHighRes).toContain('640w');
     expect(displayHighRes).toContain('800w');
+    expect(displayHighRes).toContain('/images/optimized/map.1200w.ffff6666.webp 1200w');
     expect(displayHighRes).toContain('/images/optimized/map.1600w.dddd4444.webp 1600w');
     expect(displayHighRes).not.toContain('.full.');
 
@@ -329,17 +346,22 @@ describe('962 Leek Road House History Archive — Gallery & Lightbox tests', () 
     const displayStandard = buildWebpSrcSet(standardPhoto, 'display');
     expect(displayStandard).toContain('/images/optimized/facade.full.1111aaaa.webp 1280w');
 
-    // responsive mode includes w1600 plus full native width
+    // responsive mode includes w1200 and w1600 plus full native width
     const responsiveHighRes = buildWebpSrcSet(highResMap, 'responsive');
+    expect(responsiveHighRes).toContain('1200w');
     expect(responsiveHighRes).toContain('1600w');
     expect(responsiveHighRes).toContain('3399w');
 
     // full mode returns native .full.webp only
     expect(buildWebpSrcSet(highResMap, 'full')).toBe('/images/optimized/map.full.aaaa1111.webp');
 
-    // AVIF srcSet matches tiers and omits full mode for document-lossless
+    // AVIF srcSet matches tiers, includes 1200w in display/responsive, falls back to thumbNative in full mode for small photos, and omits full mode for document-lossless
     expect(buildAvifSrcSet(highResMap, 'thumbnail')).toContain('.640w.eeee5555.avif 640w');
+    expect(buildAvifSrcSet(highResMap, 'thumbnail')).not.toContain('1200w');
     expect(buildAvifSrcSet(highResMap, 'thumbnail')).not.toContain('1600w');
+    expect(buildAvifSrcSet(highResMap, 'display')).toContain('.1200w.ffff6666.avif 1200w');
+    expect(buildAvifSrcSet(highResMap, 'responsive')).toContain('.1200w.ffff6666.avif 1200w');
+    expect(buildAvifSrcSet(smallPhoto, 'full')).toBe('/images/optimized/small.thumb.5678bbbb.avif');
     expect(buildAvifSrcSet(smallLosslessDoc, 'thumbnail')).toContain('.thumb.8888bbbb.avif 640w');
     expect(buildAvifSrcSet(smallLosslessDoc, 'full')).toBeUndefined();
 

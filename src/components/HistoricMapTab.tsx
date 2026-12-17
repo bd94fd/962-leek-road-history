@@ -3943,7 +3943,7 @@ function HistoricMapTab({
                                 variant={item.variant}
                                 mode="thumbnail"
                                 sizes="(min-width: 1024px) 180px, 45vw"
-                                loading="eager"
+                                loading="lazy"
                                 pictureClassName="flex items-center justify-center w-full h-full"
                                 className="max-w-full max-h-full w-auto h-auto object-contain group-hover:scale-[1.02] transition-transform motion-reduce:transform-none motion-reduce:transition-none"
                               />

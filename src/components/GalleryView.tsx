@@ -54,7 +54,7 @@ const GALLERY_CATEGORIES: ('All' | GalleryCategory)[] = [
 const GALLERY_PAGE_SIZE = 24;
 
 const GALLERY_CARD_SIZES =
-  '(min-width: 1280px) 276px, (min-width: 1024px) 360px, (min-width: 640px) 48vw, calc(50vw - 20px)';
+  '(min-width: 1280px) 276px, (min-width: 1024px) 360px, (min-width: 640px) 48vw, calc(100vw - 28px)';
 
 interface GalleryViewProps {
   category?: 'All' | GalleryCategory;

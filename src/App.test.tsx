@@ -203,7 +203,11 @@ describe('962 Leek Road House History Archive — core shell, navigation & Explo
       await screen.findByRole('heading', { level: 2, name: 'Executive Headline' })
     ).toBeTruthy();
 
-    const houseTablist = screen.getByRole('tablist', { name: 'Our House sections' });
+    const houseTablist = await screen.findByRole(
+      'tablist',
+      { name: 'Our House sections' },
+      { timeout: 5000 }
+    );
     const houseTabs = within(houseTablist).getAllByRole('tab');
     expect(houseTabs).toHaveLength(6);
     expect(
@@ -520,7 +524,11 @@ describe('962 Leek Road House History Archive — core shell, navigation & Explo
     try {
       window.history.replaceState(null, '', '/#tab=overview');
       render(<App />);
-      const printBtn = screen.getByRole('button', { name: 'Print Dossier' });
+      const printBtn = await screen.findByRole(
+        'button',
+        { name: 'Print Dossier' },
+        { timeout: 5000 }
+      );
       await user.click(printBtn);
 
       await waitFor(
@@ -564,7 +572,7 @@ describe('962 Leek Road House History Archive — core shell, navigation & Explo
     }
   });
 
-  it('uses a clean local-history masthead, moves Print Dossier into Our House, and places 6 Key Facts in a 2x2 right hero grid plus 2-col footer strip', () => {
+  it('uses a clean local-history masthead, moves Print Dossier into Our House, and places 6 Key Facts in a 2x2 right hero grid plus 2-col footer strip', async () => {
     window.history.replaceState(null, '', '/#tab=overview');
     render(<App />);
 
@@ -576,7 +584,9 @@ describe('962 Leek Road House History Archive — core shell, navigation & Explo
     expect(within(header).queryByRole('button', { name: 'Print Dossier' })).toBeNull();
 
     // Print Dossier and OS Sheet XII.14 live inside the Our House research bar
-    expect(screen.getByRole('button', { name: 'Print Dossier' })).toBeTruthy();
+    expect(
+      await screen.findByRole('button', { name: 'Print Dossier' }, { timeout: 5000 })
+    ).toBeTruthy();
     expect(document.body.textContent).toContain('OS Sheet XII.14');
 
     // Overview hero Key Facts <dl> uses a 2x2 right-column grid + 2-column footer strip
@@ -597,17 +607,19 @@ describe('962 Leek Road House History Archive — core shell, navigation & Explo
     }
   });
 
-  it('declares streamlined self-hosted WOFF2 fonts, Linux serif fallback, @theme font tokens, gallery content-visibility, WebKit search cancel hiding, and reduced-motion CSS in src/index.css', () => {
+  it('declares streamlined self-hosted WOFF2 fonts, Linux serif fallback, @theme font tokens, desktop-scoped gallery content-visibility, WebKit search cancel hiding, and reduced-motion CSS in src/index.css', () => {
     const css = readFileSync(resolve(process.cwd(), 'src/index.css'), 'utf-8');
     expect(css).toContain('inter-latin-wght-normal.woff2');
-    expect(css).toContain('newsreader-latin-400-italic.woff2');
-    expect(css).toContain('newsreader-latin-500-normal.woff2');
-    expect(css).toContain('newsreader-latin-600-normal.woff2');
-    expect(css).toContain('newsreader-latin-700-normal.woff2');
+    expect(css).toContain('newsreader-latin-wght-normal.woff2');
     expect(css).toContain('jetbrains-mono-latin-400-normal.woff2');
     expect(css).toContain('jetbrains-mono-latin-600-normal.woff2');
-    // Unused initial faces are pruned to minimize transfer
+    // Static and italic faces are pruned to minimize transfer
     expect(css).not.toContain('inter-latin-wght-italic.woff2');
+    expect(css).not.toContain('newsreader-latin-wght-italic.woff2');
+    expect(css).not.toContain('newsreader-latin-400-italic.woff2');
+    expect(css).not.toContain('newsreader-latin-500-normal.woff2');
+    expect(css).not.toContain('newsreader-latin-600-normal.woff2');
+    expect(css).not.toContain('newsreader-latin-700-normal.woff2');
     expect(css).not.toContain('jetbrains-mono-latin-700-normal.woff2');
     expect(css).not.toMatch(/\.woff['")\s]/);
     expect(css).toContain("local('Liberation Serif')");
@@ -615,7 +627,9 @@ describe('962 Leek Road House History Archive — core shell, navigation & Explo
     expect(css).toContain('--font-serif:');
     expect(css).toContain('--font-mono:');
     expect(css).toContain('.gallery-card');
-    expect(css).toContain('content-visibility: auto;');
+    expect(css).toMatch(
+      /@media\s*\(min-width:\s*64rem\)\s*\{\s*\.gallery-card\s*\{[^}]*content-visibility:\s*auto;[^}]*contain-intrinsic-size:\s*auto\s+360px;/s
+    );
     expect(css).toContain('content-visibility: visible;');
     expect(css).toContain('::-webkit-search-cancel-button');
     expect(css).toContain('@media (prefers-reduced-motion: reduce)');
