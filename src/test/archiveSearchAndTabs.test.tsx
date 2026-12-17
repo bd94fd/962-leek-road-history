@@ -32,9 +32,9 @@ describe('962 Leek Road House History Archive — Archive search & tab workflow 
     await user.type(globalSearch, 'Timmis');
     const resultsListbox = screen.getByRole('listbox', { name: 'Archive search results' });
     expect(await within(resultsListbox).findByText('Timeline')).toBeTruthy();
-    expect(within(resultsListbox).getByText('Residents')).toBeTruthy();
-    expect(within(resultsListbox).getByText('Sold Prices')).toBeTruthy();
-    expect(within(resultsListbox).getByText('Gallery')).toBeTruthy();
+    expect(within(resultsListbox).getByText('Our House · Residents')).toBeTruthy();
+    expect(within(resultsListbox).getByText('Our House · Sold Prices')).toBeTruthy();
+    expect(within(resultsListbox).getByText('Pictures')).toBeTruthy();
 
     // Selecting a Timeline hit jumps straight to Timeline tab and highlights the record
     await user.click(
@@ -74,7 +74,7 @@ describe('962 Leek Road House History Archive — Archive search & tab workflow 
     // Inline evidence pill on Timeline opens Lightbox directly
     await user.click(screen.getByRole('button', { name: /TNA IR 132\/6\/128/i }));
     expect(await screen.findByRole('button', { name: 'Close lightbox' })).toBeTruthy();
-    expect(screen.getByText('tna_ir132_6_bucknall.png')).toBeTruthy();
+    expect(screen.queryByText('tna_ir132_6_bucknall.png')).toBeNull();
     await user.keyboard('{Escape}');
 
     // Residents keyword search (under Our House)
@@ -138,7 +138,7 @@ describe('962 Leek Road House History Archive — Archive search & tab workflow 
     expect(
       await screen.findByRole('button', { name: 'Close lightbox' }, { timeout: 5000 })
     ).toBeTruthy();
-    expect(screen.getByText('floorplan_956_cellar.png')).toBeTruthy();
+    expect(screen.queryByText('floorplan_956_cellar.png')).toBeNull();
     await user.keyboard('{Escape}');
 
     // Clicking an EPC-only bay (942) shows structured EPC record and None since 1995
@@ -419,7 +419,7 @@ describe('962 Leek Road House History Archive — Archive search & tab workflow 
     // All 55 landmarks are searchable under Historic Map
     expect(MAP_LANDMARKS).toHaveLength(55);
     const ivyGroups = searchArchive('Ivy House');
-    const mapGroup = ivyGroups.find((g) => g.section === 'Historic Map');
+    const mapGroup = ivyGroups.find((g) => g.section === 'Map');
     expect(mapGroup).toBeTruthy();
     expect(must(mapGroup, 'mapGroup').hits.length).toBeGreaterThan(0);
 

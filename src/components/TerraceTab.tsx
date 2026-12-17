@@ -24,9 +24,11 @@ import {
   getTerraceBayRecordId,
   TERRACE_PASSAGE_RECORD_ID,
 } from '../utils/recordIds';
+import { normalizeQuery } from '../utils/searchPredicates';
 import { CitationList, PrintModeContext } from './CitationList';
 import { EvidencePills } from './EvidencePills';
 import { ResponsivePicture } from './ResponsivePicture';
+import { SearchInput } from './SearchInput';
 
 interface TerraceTabProps {
   onSelectImage?: (item: GalleryItem, items?: GalleryItem[]) => void;
@@ -34,6 +36,8 @@ interface TerraceTabProps {
   onSelectHouse?: (displayLabel: string) => void;
   focusedItemId?: string | null;
   focusRequestNonce?: number;
+  initialQuery?: string | null;
+  onQueryChange?: (query: string) => void;
   onClearFocus?: () => void;
   onReturnToSearch?: () => void;
   onNavigateTab?: (target: { tab: TabId; item?: string | null; q?: string | null }) => void;
@@ -49,15 +53,20 @@ export default function TerraceTab({
   onSelectHouse,
   focusedItemId,
   focusRequestNonce = 0,
+  initialQuery,
+  onQueryChange,
   onClearFocus,
   onReturnToSearch,
   onNavigateTab,
 }: TerraceTabProps) {
   const isPrinting = useContext(PrintModeContext);
   const [internalSelectedHouse, setInternalSelectedHouse] = useState<string>('962');
+  const [keyword, setKeyword] = useState(initialQuery ?? '');
   const [copiedBayLink, setCopiedBayLink] = useState(false);
   const selectedHouse = controlledSelectedHouse ?? internalSelectedHouse;
   const bayButtonRefs = useRef<Map<string, HTMLButtonElement>>(new Map());
+  const searchInputRef = useRef<HTMLInputElement | null>(null);
+  const lastQueryFocusNonceRef = useRef(0);
   const southStripRef = useRef<HTMLDivElement | null>(null);
   const northStripRef = useRef<HTMLDivElement | null>(null);
   const hasCenteredInitialBayRef = useRef(false);
@@ -114,6 +123,53 @@ export default function TerraceTab({
 
   const southBays = useMemo(() => TERRACE_BAYS.filter((bay) => bay.block === 'south'), []);
   const northBays = useMemo(() => TERRACE_BAYS.filter((bay) => bay.block === 'north'), []);
+
+  useEffect(() => {
+    if (initialQuery !== undefined) {
+      setKeyword(initialQuery ?? '');
+      if (
+        initialQuery != null &&
+        focusRequestNonce > 0 &&
+        lastQueryFocusNonceRef.current !== focusRequestNonce
+      ) {
+        lastQueryFocusNonceRef.current = focusRequestNonce;
+        searchInputRef.current?.focus();
+      }
+    }
+  }, [initialQuery, focusRequestNonce]);
+
+  const handleKeywordChange = (next: string) => {
+    setKeyword(next);
+    onQueryChange?.(next);
+  };
+
+  const normalizedKeyword = normalizeQuery(keyword);
+  const matchingBayLabels = useMemo(() => {
+    if (!normalizedKeyword) return null;
+    const matches = new Set<string>();
+    for (const bay of TERRACE_BAYS) {
+      const normalized = normalizeBayHouseNo(bay.displayLabel);
+      const blockLabel = bay.block === 'south' ? 'Southern Block' : 'Northern Block';
+      const epcOnly = epcOnlyByHouse.get(normalized);
+      const sale = salesByHouse.get(normalized);
+      const searchable =
+        `No. ${bay.postalAddresses.join(' / ')} ${bay.displayLabel} Leek Road ${blockLabel} Bay ${bay.bayIndexFromRiver} of 41 ${bay.isTarget ? 'target property 962' : ''} ${epcOnly ? `EPC-only ${epcOnly.epcRef} ${epcOnly.epcValidUntil ?? ''} ${epcOnly.wallConstruction ?? ''}` : ''} ${sale ? `${sale.area} ${sale.epc} ${sale.latest} ${sale.notes}` : ''}`.toLowerCase();
+      if (searchable.includes(normalizedKeyword)) {
+        matches.add(bay.displayLabel);
+      }
+    }
+    return matches;
+  }, [normalizedKeyword, epcOnlyByHouse, salesByHouse]);
+
+  useEffect(() => {
+    if (!matchingBayLabels || matchingBayLabels.size === 0) return;
+    if (!matchingBayLabels.has(selectedHouse)) {
+      const firstMatch = TERRACE_BAYS.find((bay) => matchingBayLabels.has(bay.displayLabel));
+      if (firstMatch) {
+        selectHouse(firstMatch.displayLabel);
+      }
+    }
+  }, [matchingBayLabels, selectedHouse, selectHouse]);
 
   const selectedBay = useMemo(
     () => TERRACE_BAYS.find((bay) => bay.displayLabel === selectedHouse) ?? TARGET_BAY,
@@ -256,6 +312,7 @@ export default function TerraceTab({
     const hasEpcOnly = !hasComparable && epcOnlyByHouse.has(normalized);
     const isTarget = Boolean(bay.isTarget);
     const isSelected = selectedBay.displayLabel === bay.displayLabel;
+    const isDimmedByFilter = Boolean(matchingBayLabels && !matchingBayLabels.has(bay.displayLabel));
     const bayIndex = bay.bayIndexFromRiver - 1;
     const roleLabel = isTarget
       ? 'Target property'
@@ -290,8 +347,10 @@ export default function TerraceTab({
               ? 'bg-[#2B3A4A]/12 text-[#2B3A4A] font-semibold border border-dashed border-[#2B3A4A]'
               : hasEpcOnly
                 ? 'bg-[#6F4E37]/10 text-[#6F4E37] font-semibold border border-dotted border-[#6F4E37]'
-                : 'bg-[#F7F4EE] text-[#1E1C1A] border border-[#8C8377] hover:bg-[#EFEAE0]'
-        } ${isSelected ? 'ring-2 ring-[#9E3B2E] ring-offset-2' : ''}`}
+                : 'bg-[#F7F4EE] text-[#1E1C1A] border border-control-border hover:bg-[#EFEAE0]'
+        } ${isSelected ? 'ring-2 ring-[#9E3B2E] ring-offset-2' : ''} ${
+          isDimmedByFilter ? 'opacity-35' : ''
+        }`}
       >
         <span>{bay.displayLabel}</span>
         <span className="sr-only">
@@ -369,6 +428,23 @@ export default function TerraceTab({
           archival plates. Use Left/Right Arrow, Home, and End keys to move across all 41 bays, or
           scroll horizontally on narrow screens.
         </p>
+
+        <div className="print-hidden flex flex-col sm:flex-row sm:items-center justify-between gap-2 pt-1">
+          <SearchInput
+            id="terrace-search"
+            inputRef={searchInputRef}
+            label="Filter terrace bays by house number, block, or EPC"
+            value={keyword}
+            onChange={handleKeywordChange}
+            placeholder="Filter bays by house number (e.g. 962), block, or EPC…"
+            clearLabel="Clear terrace filter"
+          />
+          {matchingBayLabels && (
+            <span className="text-xs font-mono-ref text-[#57524C]" role="status" aria-live="polite">
+              {matchingBayLabels.size} of {TERRACE_BAYS.length} bays match “{keyword.trim()}”
+            </span>
+          )}
+        </div>
 
         {(focusedBay || isPassageFocused) && (
           <div
@@ -549,22 +625,29 @@ export default function TerraceTab({
                       }
                     });
                   }}
-                  aria-label={`Copy shareable link to No. ${selectedBay.postalAddresses.join(' / ')} Leek Road`}
-                  className={`print-hidden inline-flex items-center gap-1.5 px-2.5 py-1 min-h-[28px] rounded text-xs font-mono-ref border transition-colors cursor-pointer ${
+                  className={`print-hidden inline-flex items-center gap-1.5 px-2.5 py-1 min-h-[36px] rounded text-xs font-mono-ref border transition-colors cursor-pointer ${
                     copiedBayLink
                       ? 'bg-[#2B593F] text-white border-[#2B593F]'
-                      : 'bg-white text-[#2B3A4A] border-[#8C8377] hover:bg-[#EFEAE0]'
+                      : 'bg-white text-[#2B3A4A] border-control-border hover:bg-[#EFEAE0]'
                   }`}
                 >
                   {copiedBayLink ? (
                     <>
                       <Check className="w-3.5 h-3.5" aria-hidden="true" />
                       <span>Copied</span>
+                      <span className="sr-only">
+                        {' '}
+                        shareable link to No. {selectedBay.postalAddresses.join(' / ')} Leek Road
+                      </span>
                     </>
                   ) : (
                     <>
                       <Link2 className="w-3.5 h-3.5" aria-hidden="true" />
                       <span>Copy Link</span>
+                      <span className="sr-only">
+                        {' '}
+                        to No. {selectedBay.postalAddresses.join(' / ')} Leek Road
+                      </span>
                     </>
                   )}
                 </button>

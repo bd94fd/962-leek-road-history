@@ -76,6 +76,7 @@ import {
 } from '../data/mapData';
 import { SOURCES } from '../data/sources';
 import type { GalleryItem } from '../data/types';
+import { useRecordFocusHandoff } from '../hooks/useRecordFocusHandoff';
 import { copyTextToClipboard } from '../utils/citationFormat';
 import {
   buildHashState,
@@ -523,6 +524,7 @@ function HistoricMapTab({
   const { spottedIds, isSpotted, toggleSpotted } = useWalkPassport();
   const spottedIdsRef = useRef<ReadonlySet<string>>(spottedIds);
   spottedIdsRef.current = spottedIds;
+  const referenceSectionRef = useRef<HTMLElement | null>(null);
 
   const initialValidTour =
     initialMapParams?.tour && GUIDED_TOURS.some((t) => t.id === initialMapParams.tour)
@@ -1395,6 +1397,19 @@ function HistoricMapTab({
       }
     }
   }, [isActive, isPrinting]);
+
+  const isReferenceRecordFocused = Boolean(
+    focusedItemId &&
+      (focusedItemId.startsWith('bgs-borehole-') || focusedItemId.startsWith('statutory-heritage-'))
+  );
+
+  useRecordFocusHandoff({
+    focusedItemId: isReferenceRecordFocused ? focusedItemId : null,
+    focusRequestNonce,
+    containerRef: referenceSectionRef,
+    isVisible: isReferenceRecordFocused && isActive,
+    disabled: isPrinting,
+  });
 
   // Focus & center map when navigated from global search or URL #tab=map&item=<landmark_id>
   useEffect(() => {
@@ -2338,7 +2353,6 @@ function HistoricMapTab({
                     onClick={() => {
                       void handleCopyMapLink();
                     }}
-                    aria-label="Copy shareable link to current map view"
                     className={`w-full flex items-center gap-2 px-2.5 py-2 min-h-[36px] rounded-lg text-xs font-semibold cursor-pointer transition-colors ${
                       copiedMapLink
                         ? 'bg-[#2B593F] text-white'
@@ -2349,11 +2363,13 @@ function HistoricMapTab({
                       <>
                         <Check className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                         <span>Copied Link</span>
+                        <span className="sr-only"> to current map view</span>
                       </>
                     ) : (
                       <>
                         <Link2 className="w-3.5 h-3.5 shrink-0 text-[#57524C]" aria-hidden="true" />
                         <span>Copy Link</span>
+                        <span className="sr-only"> to current map view</span>
                       </>
                     )}
                   </button>
@@ -2995,7 +3011,7 @@ function HistoricMapTab({
               disabled={isLocating}
               aria-label="Locate me on the map"
               title="Locate Me"
-              className="absolute top-24 left-3 z-30 w-12 h-12 rounded-full bg-[#F8F5EE] text-[#1F5E5B] border border-[#BFB5A4] hover:bg-white hover:border-[#1F5E5B] shadow-md flex items-center justify-center transition-colors cursor-pointer disabled:opacity-60"
+              className="absolute top-24 left-3 z-30 w-12 h-12 rounded-full bg-[#F8F5EE] text-[#1F5E5B] border border-control-border hover:bg-white hover:border-[#1F5E5B] shadow-md flex items-center justify-center transition-colors cursor-pointer disabled:opacity-60"
             >
               <LocateFixed
                 className={`w-5 h-5 ${isLocating ? 'animate-spin motion-reduce:animate-none' : ''}`}
@@ -3361,23 +3377,25 @@ function HistoricMapTab({
                     <button
                       type="button"
                       onClick={() => void handleCopyMapLink(selectedLandmark.id)}
-                      aria-label={`Copy shareable link to ${selectedLandmark.title}`}
                       title="Copy link to landmark"
                       className={`shrink-0 inline-flex items-center gap-1 px-2.5 py-1 min-h-[36px] sm:min-h-[32px] rounded-md border text-[11px] font-mono-ref cursor-pointer transition-colors ${
                         copiedInspectorLink
                           ? 'bg-[#2B593F] text-white border-[#2B593F]'
-                          : 'bg-[#F8F5EE] text-[#2B3A4A] border-[#D4C9B8] hover:bg-white'
+                          : 'bg-[#F8F5EE] text-[#2B3A4A] border-control-border hover:bg-white'
                       }`}
                     >
                       {copiedInspectorLink ? (
                         <>
                           <Check className="w-3 h-3" aria-hidden="true" />
                           <span>Copied</span>
+                          <span className="sr-only"> link to {selectedLandmark.title}</span>
                         </>
                       ) : (
                         <>
                           <Link2 className="w-3 h-3" aria-hidden="true" />
+                          <span className="sr-only">Copy shareable </span>
                           <span>Link</span>
+                          <span className="sr-only"> to {selectedLandmark.title}</span>
                         </>
                       )}
                     </button>
@@ -3732,6 +3750,7 @@ function HistoricMapTab({
 
       {/* BGS Onshore Boreholes (19) & Statutory Heritage (6) Reference Panel */}
       <section
+        ref={referenceSectionRef}
         aria-label="BGS Boreholes and Statutory Heritage Reference"
         className="bg-white rounded-xl border border-surface-divider p-5 sm:p-6 space-y-5"
       >
@@ -3742,8 +3761,9 @@ function HistoricMapTab({
           </h3>
           <p className="prose-measure text-copy-secondary text-[#57524C]">
             Verified official British Geological Survey onshore borehole index entries within 300 m
-            of 962 Leek Road (10 open 1971 PDF scan logs + 9 unrecorded-depth GeoRecords entries)
-            and statutory heritage designations via planning.data.gov.uk &amp; Historic England.
+            of 962 Leek Road (10 open 1971 PDF scan logs + 9 GeoRecords entries without listed
+            depths) and statutory heritage designations via planning.data.gov.uk &amp; Historic
+            England.
           </p>
         </div>
 
@@ -3756,10 +3776,18 @@ function HistoricMapTab({
             <div className="space-y-2">
               {STATUTORY_HERITAGE_RECORDS.map((rec) => {
                 const targetLandmark = LANDMARK_BY_ID.get(rec.landmarkId);
+                const recordId = `statutory-heritage-${rec.id}`;
+                const isFocused = focusedItemId === recordId;
                 return (
                   <article
                     key={rec.id}
-                    className="rounded-lg bg-[#F7F4EE] border border-control-border p-3 space-y-1.5"
+                    data-record-id={recordId}
+                    tabIndex={-1}
+                    className={`scroll-target-record rounded-lg border p-3 space-y-1.5 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2B3A4A] ${
+                      isFocused
+                        ? 'bg-[#9E3B2E]/10 border-[#9E3B2E] ring-2 ring-[#9E3B2E]'
+                        : 'bg-[#F7F4EE] border-control-border'
+                    }`}
                   >
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <span className="text-xs font-mono-ref font-semibold px-2 py-0.5 rounded bg-[#2B3A4A] text-white">
@@ -3811,10 +3839,18 @@ function HistoricMapTab({
             <div className="space-y-2 max-h-[460px] overflow-y-auto pr-1">
               {BGS_BOREHOLES.map((bh) => {
                 const targetLandmark = LANDMARK_BY_ID.get(bh.landmarkId);
+                const recordId = `bgs-borehole-${bh.id}`;
+                const isFocused = focusedItemId === recordId;
                 return (
                   <article
                     key={bh.id}
-                    className="rounded-lg bg-[#F7F4EE] border border-control-border p-3 space-y-1"
+                    data-record-id={recordId}
+                    tabIndex={-1}
+                    className={`scroll-target-record rounded-lg border p-3 space-y-1 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2B3A4A] ${
+                      isFocused
+                        ? 'bg-[#9E3B2E]/10 border-[#9E3B2E] ring-2 ring-[#9E3B2E]'
+                        : 'bg-[#F7F4EE] border-control-border'
+                    }`}
                   >
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <span className="text-xs font-mono-ref font-semibold text-[#1E1C1A]">

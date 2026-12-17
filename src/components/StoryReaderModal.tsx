@@ -123,10 +123,29 @@ export default function StoryReaderModal({
   const [isPaused, setIsPaused] = useState(false);
   const [speechRate, setSpeechRate] = useState<SpeechRate>(1);
   const [currentSegmentIndex, setCurrentSegmentIndex] = useState(0);
+  const [speechError, setSpeechError] = useState<string | null>(null);
+  const preferredVoiceRef = useRef<SpeechSynthesisVoice | null>(selectPreferredVoice());
   const speechSessionRef = useRef(0);
   const speechRateRef = useRef<SpeechRate>(1);
   speechRateRef.current = speechRate;
   const segmentRefs = useRef<(HTMLElement | null)[]>([]);
+
+  // Refresh preferred en-GB voice when browsers load speech synthesis voices asynchronously
+  useEffect(() => {
+    if (!speechAvailable) return;
+    const synth = window.speechSynthesis;
+    const syncVoice = () => {
+      preferredVoiceRef.current = selectPreferredVoice();
+    };
+    syncVoice();
+    if (typeof synth.addEventListener === 'function') {
+      synth.addEventListener('voiceschanged', syncVoice);
+      return () => {
+        synth.removeEventListener?.('voiceschanged', syncVoice);
+      };
+    }
+    return undefined;
+  }, [speechAvailable]);
 
   const currentIndex = useMemo(
     () => stories.findIndex((entry) => entry.id === story.id),
@@ -165,6 +184,7 @@ export default function StoryReaderModal({
     }
     setIsPlaying(false);
     setIsPaused(false);
+    setSpeechError(null);
     setCurrentSegmentIndex(0);
   }, []);
 
@@ -172,6 +192,7 @@ export default function StoryReaderModal({
     (startIndex: number, rate: SpeechRate) => {
       if (!isSpeechSynthesisSupported()) return;
       const sessionId = ++speechSessionRef.current;
+      setSpeechError(null);
       window.speechSynthesis.cancel();
 
       const speakNext = (idx: number) => {
@@ -186,8 +207,9 @@ export default function StoryReaderModal({
         const utterance = new SpeechSynthesisUtterance(speechSegments[idx]);
         utterance.lang = 'en-GB';
         utterance.rate = rate;
-        const preferredVoice = selectPreferredVoice();
+        const preferredVoice = preferredVoiceRef.current ?? selectPreferredVoice();
         if (preferredVoice) {
+          preferredVoiceRef.current = preferredVoice;
           utterance.voice = preferredVoice;
         }
         utterance.onend = () => {
@@ -195,10 +217,15 @@ export default function StoryReaderModal({
             speakNext(idx + 1);
           }
         };
-        utterance.onerror = () => {
-          if (speechSessionRef.current === sessionId) {
-            setIsPlaying(false);
-            setIsPaused(false);
+        utterance.onerror = (event) => {
+          if (speechSessionRef.current !== sessionId) return;
+          const errorCode = (event as SpeechSynthesisErrorEvent | undefined)?.error;
+          setIsPlaying(false);
+          setIsPaused(false);
+          if (errorCode !== 'canceled' && errorCode !== 'interrupted') {
+            setSpeechError(
+              'Read-aloud could not start on this device. Tap play to try again or read the story below.'
+            );
           }
         };
         window.speechSynthesis.speak(utterance);
@@ -215,27 +242,20 @@ export default function StoryReaderModal({
     if (!speechAvailable) return;
 
     if (isPlaying && !isPaused) {
-      if (typeof window.speechSynthesis.pause === 'function') {
-        window.speechSynthesis.pause();
-        setIsPaused(true);
-      } else {
-        stopSpeech();
-      }
+      // Cancel current utterance and remember currentSegmentIndex so resume works reliably across mobile browsers
+      speechSessionRef.current += 1;
+      window.speechSynthesis.cancel();
+      setIsPaused(true);
       return;
     }
 
     if (isPlaying && isPaused) {
-      if (typeof window.speechSynthesis.resume === 'function') {
-        window.speechSynthesis.resume();
-        setIsPaused(false);
-      } else {
-        speakFromIndex(currentSegmentIndex, speechRateRef.current);
-      }
+      speakFromIndex(currentSegmentIndex, speechRateRef.current);
       return;
     }
 
     speakFromIndex(0, speechRateRef.current);
-  }, [speechAvailable, isPlaying, isPaused, currentSegmentIndex, speakFromIndex, stopSpeech]);
+  }, [speechAvailable, isPlaying, isPaused, currentSegmentIndex, speakFromIndex]);
 
   const handleToggleSpeed = useCallback(() => {
     const nextRate: SpeechRate = speechRate === 1 ? 0.85 : 1;
@@ -426,7 +446,7 @@ export default function StoryReaderModal({
                 type="button"
                 onClick={handleClose}
                 aria-label="Close story"
-                className="inline-flex items-center justify-center w-12 h-12 rounded-full bg-[#F2ECE0] text-[#1F1C18] hover:bg-[#E5DCCB] border border-[#D4C9B8] transition-colors cursor-pointer"
+                className="inline-flex items-center justify-center w-12 h-12 rounded-full bg-[#F2ECE0] text-[#1F1C18] hover:bg-[#E5DCCB] border border-control-border transition-colors cursor-pointer"
               >
                 <X className="w-5 h-5" aria-hidden="true" />
               </button>
@@ -504,12 +524,12 @@ export default function StoryReaderModal({
                       <button
                         type="button"
                         onClick={() => onSelectImage(heroGalleryItem, storyPhotos)}
-                        aria-label={`Zoom photograph: ${heroGalleryItem.caption}`}
                         className="absolute inset-0 z-10 flex items-start sm:items-end justify-end p-3 cursor-pointer focus:outline-none"
                       >
                         <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-black/75 text-white text-xs font-medium backdrop-blur-xs border border-white/15">
                           <Expand className="w-3.5 h-3.5" aria-hidden="true" />
                           <span>Tap to zoom</span>
+                          <span className="sr-only"> photograph: {heroGalleryItem.caption}</span>
                         </span>
                       </button>
                     </div>
@@ -595,13 +615,17 @@ export default function StoryReaderModal({
                   <p
                     role="status"
                     aria-live="polite"
-                    className="text-copy-secondary text-[#57524C] sm:pl-15"
+                    className={`text-copy-secondary sm:pl-15 ${
+                      speechError ? 'text-[#9E3B2E] font-medium' : 'text-[#57524C]'
+                    }`}
                   >
-                    {isPlaying
-                      ? isPaused
-                        ? 'Paused — tap play to continue reading aloud.'
-                        : `Reading aloud (${currentSegmentIndex + 1} of ${speechSegments.length})…`
-                      : 'Reads the story, spot-it clue, and fact aloud together.'}
+                    {speechError
+                      ? speechError
+                      : isPlaying
+                        ? isPaused
+                          ? 'Paused — tap play to continue reading aloud.'
+                          : `Reading aloud (${currentSegmentIndex + 1} of ${speechSegments.length})…`
+                        : 'Reads the story, spot-it clue, and fact aloud together.'}
                   </p>
                 </>
               ) : (
@@ -732,7 +756,7 @@ export default function StoryReaderModal({
                         key={photo.file}
                         type="button"
                         onClick={() => onSelectImage(photo, storyPhotos)}
-                        className="shrink-0 w-44 sm:w-48 text-left rounded-xl overflow-hidden bg-white border border-[#DFD8CC] hover:border-[#9B3D26] transition-colors cursor-pointer group"
+                        className="shrink-0 w-44 sm:w-48 text-left rounded-xl overflow-hidden bg-white border border-control-border hover:border-[#9B3D26] transition-colors cursor-pointer group"
                       >
                         <span
                           className={
@@ -793,7 +817,6 @@ export default function StoryReaderModal({
         <footer className="shrink-0 px-4 sm:px-6 py-3 bg-[#F2ECE0] border-t border-[#DDD3C2] flex items-center justify-between gap-2.5 sm:gap-3">
           <button
             type="button"
-            aria-label="Previous stop"
             aria-disabled={!prevStory || undefined}
             onClick={() => {
               if (!prevStory) return;
@@ -804,8 +827,10 @@ export default function StoryReaderModal({
             }`}
           >
             <ChevronLeft className="w-4 h-4 shrink-0" aria-hidden="true" />
-            <span className="sm:hidden">Prev</span>
-            <span className="hidden sm:inline">Previous Stop</span>
+            <span aria-hidden="true" className="sm:hidden">
+              Prev
+            </span>
+            <span className="sr-only sm:not-sr-only">Previous Stop</span>
           </button>
 
           <button

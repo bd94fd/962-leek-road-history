@@ -110,6 +110,10 @@ export function resetWalkPassport(): void {
   notifyListeners();
 }
 
+export function restoreSpottedStories(ids: readonly string[]): void {
+  writeSpottedIds([...ids]);
+}
+
 export function getTrailProgress(spottedSet: ReadonlySet<string>): TrailProgress[] {
   return WALKING_ADVENTURES_INDEX.map((adventure) => {
     const trailStories = LOCAL_STORY_SUMMARIES.filter(
@@ -167,6 +171,10 @@ export function useWalkPassport() {
     resetWalkPassport();
   }, []);
 
+  const restorePassport = useCallback((ids: readonly string[]) => {
+    restoreSpottedStories(ids);
+  }, []);
+
   const trailProgress = useMemo(() => getTrailProgress(spottedIds), [spottedIds]);
 
   const getTrailCount = useCallback(
@@ -193,5 +201,6 @@ export function useWalkPassport() {
     trailProgress,
     getTrailCount,
     resetPassport,
+    restorePassport,
   };
 }

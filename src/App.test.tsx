@@ -75,7 +75,7 @@ describe('962 Leek Road House History Archive — core shell, navigation & Explo
     expect(
       screen.getByRole('heading', {
         level: 2,
-        name: 'Research Audit: Original Brief vs Verified Reality',
+        name: 'What the Archive Found: Early Assumptions vs Verified Records',
       })
     ).toBeTruthy();
     for (const row of AUDIT_CORRECTIONS) {
@@ -205,11 +205,9 @@ describe('962 Leek Road House History Archive — core shell, navigation & Explo
 
     const houseTablist = screen.getByRole('tablist', { name: 'Our House sections' });
     const houseTabs = within(houseTablist).getAllByRole('tab');
-    expect(houseTabs).toHaveLength(5);
+    expect(houseTabs).toHaveLength(6);
     expect(
-      within(houseTablist)
-        .getByRole('tab', { name: 'Overview & Audit' })
-        .getAttribute('aria-selected')
+      within(houseTablist).getByRole('tab', { name: 'Overview' }).getAttribute('aria-selected')
     ).toBe('true');
 
     const houseTabExpectations: { tabName: string; heading: string; content: RegExp }[] = [
@@ -268,7 +266,9 @@ describe('962 Leek Road House History Archive — core shell, navigation & Explo
       screen.getByRole('button', { name: 'Archive Records (7)' }).getAttribute('aria-pressed')
     ).toBe('true');
     expect(await screen.findByRole('button', { name: 'Close lightbox' })).toBeTruthy();
-    expect(screen.getByText('ia_1914_john_bull_41_trent_terrace.png')).toBeTruthy();
+    expect(screen.queryByText('ia_1914_john_bull_41_trent_terrace.png')).toBeNull();
+    const lightboxDialog = screen.getByRole('dialog');
+    expect(within(lightboxDialog).getAllByText(/John Bull/i).length).toBeGreaterThan(0);
 
     // Closing lightbox clears img from hash while preserving tab & cat
     await user.click(screen.getByRole('button', { name: 'Close lightbox' }));
@@ -476,7 +476,7 @@ describe('962 Leek Road House History Archive — core shell, navigation & Explo
     }
   });
 
-  it('preloads all 7 lazy tabs before window.print() and cleans up on afterprint', async () => {
+  it('preloads all 9 lazy tabs before window.print() and cleans up on afterprint', async () => {
     const user = userEvent.setup();
     let sectionsAtPrint = 0;
     let fallbacksAtPrint = -1;
@@ -501,9 +501,9 @@ describe('962 Leek Road House History Archive — core shell, navigation & Explo
         () => {
           expect(printSpy).toHaveBeenCalledTimes(1);
         },
-        { timeout: 5000 }
+        { timeout: 8000 }
       );
-      expect(sectionsAtPrint).toBe(8);
+      expect(sectionsAtPrint).toBe(9);
       expect(fallbacksAtPrint).toBe(0);
 
       // Dispatch afterprint and confirm return to single-tab interactive mode

@@ -127,7 +127,7 @@ describe('Wave 1 — Area 3: Zero idle print prefetch & Print Dossier completene
   it('marks the Quarantined Research Queue as print-hidden in ChecklistTab', () => {
     render(<ChecklistTab />);
     const quarantineHeading = screen.getByRole('heading', {
-      name: /Unverified Leads & Follow-Up Queue/i,
+      name: /Leads Still Being Checked/i,
     });
     const printHiddenAncestor = quarantineHeading.closest('.print-hidden');
     expect(printHiddenAncestor).toBeTruthy();
@@ -159,14 +159,14 @@ describe('Wave 1 — Area 4: Guided Tour 1-indexed deep links, Georgian era & UR
 
     const firstHits = searchArchive(firstStop.title)
       .flatMap((g) => g.hits)
-      .filter((r) => r.section === 'Guided Tours' && r.tourStep !== undefined);
+      .filter((r) => r.section === 'Map · Guided Tours' && r.tourStep !== undefined);
     expect(firstHits.length).toBeGreaterThan(0);
     expect(firstHits[0].tourStep).toBe(firstStop.stepNumber);
     expect(firstHits[0].tourStep).toBe(1);
 
     const lastHits = searchArchive(lastStop.title)
       .flatMap((g) => g.hits)
-      .filter((r) => r.section === 'Guided Tours' && r.tourStep !== undefined);
+      .filter((r) => r.section === 'Map · Guided Tours' && r.tourStep !== undefined);
     expect(lastHits.length).toBeGreaterThan(0);
     expect(lastHits[0].tourStep).toBe(lastStop.stepNumber);
     expect(lastHits[0].tourStep).toBe(GUIDED_TOUR_STOPS.length);

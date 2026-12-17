@@ -1,5 +1,15 @@
-import { Archive, BookOpen, Building2, Home, Printer, TrendingUp, Users } from 'lucide-react';
+import {
+  Archive,
+  BookMarked,
+  BookOpen,
+  Building2,
+  Home,
+  Printer,
+  TrendingUp,
+  Users,
+} from 'lucide-react';
 import type { MutableRefObject } from 'react';
+import { SOURCES_COUNT } from '../data/landingData';
 import type { HouseSubTabId, TabId } from '../utils/hashState';
 import { AccessibleTabList } from './AccessibleTabList';
 import { HorizontalScrollStrip } from './HorizontalScrollStrip';
@@ -10,7 +20,7 @@ const HOUSE_SUB_TABS: {
   fullTitle: string;
   icon: typeof BookOpen;
 }[] = [
-  { id: 'overview', label: 'Overview & Audit', fullTitle: 'Overview & Audit', icon: BookOpen },
+  { id: 'overview', label: 'Overview', fullTitle: 'Overview', icon: BookOpen },
   {
     id: 'terrace',
     label: 'Terrace (41 Bays)',
@@ -20,6 +30,12 @@ const HOUSE_SUB_TABS: {
   { id: 'residents', label: 'Residents', fullTitle: 'Residents', icon: Users },
   { id: 'prices', label: 'Sold Prices', fullTitle: 'Sold Prices (1995–2026)', icon: TrendingUp },
   { id: 'checklist', label: 'Checklist', fullTitle: 'Archive Checklist', icon: Archive },
+  {
+    id: 'sources',
+    label: `Sources (${SOURCES_COUNT})`,
+    fullTitle: `Archival Sources (${SOURCES_COUNT})`,
+    icon: BookMarked,
+  },
 ];
 
 export interface HouseSubNavProps {

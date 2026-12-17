@@ -19,6 +19,7 @@ export interface PrintDossierViewProps {
   galleryLazy: RetryHandle;
   historicMapPrintLazy: RetryHandle;
   checklistLazy: RetryHandle;
+  sourcesLazy: RetryHandle;
   OverviewTab: ComponentType<{
     onSelectImage: (item: GalleryItem, items?: GalleryItem[]) => void;
     isPrinting?: boolean;
@@ -39,6 +40,7 @@ export interface PrintDossierViewProps {
   }>;
   HistoricMapPrintSummary: ComponentType<Record<string, never>>;
   ChecklistTab: ComponentType<Record<string, never>>;
+  SourcesTab: ComponentType<Record<string, never>>;
 }
 
 export default function PrintDossierView({
@@ -54,6 +56,7 @@ export default function PrintDossierView({
   galleryLazy,
   historicMapPrintLazy,
   checklistLazy,
+  sourcesLazy,
   OverviewTab,
   TimelineTab,
   TerraceTab,
@@ -62,6 +65,7 @@ export default function PrintDossierView({
   GalleryView,
   HistoricMapPrintSummary,
   ChecklistTab,
+  SourcesTab,
 }: PrintDossierViewProps) {
   return (
     <div className="space-y-8">
@@ -118,6 +122,13 @@ export default function PrintDossierView({
         <TabErrorBoundary resetKey="print-checklist" onRetry={() => onRetryLazy(checklistLazy)}>
           <Suspense key={`print-checklist-${lazyRetryTick}`} fallback={fallback}>
             <ChecklistTab />
+          </Suspense>
+        </TabErrorBoundary>
+      </div>
+      <div className="print-section">
+        <TabErrorBoundary resetKey="print-sources" onRetry={() => onRetryLazy(sourcesLazy)}>
+          <Suspense key={`print-sources-${lazyRetryTick}`} fallback={fallback}>
+            <SourcesTab />
           </Suspense>
         </TabErrorBoundary>
       </div>

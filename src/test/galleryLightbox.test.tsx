@@ -206,7 +206,7 @@ describe('962 Leek Road House History Archive — Gallery & Lightbox tests', () 
     expect(dialog?.getAttribute('aria-modal')).toBe('true');
     expect(document.activeElement).toBe(closeBtn);
     expect(document.body.style.overflow).toBe('hidden');
-    expect(screen.getByText('facade_966_964_962_leek_road.png')).toBeTruthy();
+    expect(screen.queryByText('facade_966_964_962_leek_road.png')).toBeNull();
     expect(screen.getByText('OnTheMarket 12615548 (facade)')).toBeTruthy();
 
     // Toggle zoom button
@@ -232,12 +232,12 @@ describe('962 Leek Road House History Archive — Gallery & Lightbox tests', () 
     );
     await user.click(firstCardBtn);
 
-    expect(screen.getByText('pasttrack_1964_trent_terrace_front.png')).toBeTruthy();
+    expect(screen.queryByText('pasttrack_1964_trent_terrace_front.png')).toBeNull();
     expect(screen.getByText(`1 of ${totalGallery}`)).toBeTruthy();
 
     await user.keyboard('{ArrowRight}');
     expect(screen.getByText(`2 of ${totalGallery}`)).toBeTruthy();
-    expect(screen.getByText('pasttrack_1964_trent_terrace_rear.png')).toBeTruthy();
+    expect(screen.queryByText('pasttrack_1964_trent_terrace_rear.png')).toBeNull();
 
     await user.keyboard('{ArrowLeft}');
     expect(screen.getByText(`1 of ${totalGallery}`)).toBeTruthy();
@@ -617,7 +617,7 @@ describe('962 Leek Road House History Archive — Gallery & Lightbox tests', () 
     ).toBeTruthy();
 
     // Check Overview Films scroll container print-unclipping classes & Lightbox broken-image fallback
-    await user.click(screen.getByRole('tab', { name: 'Overview & Audit' }));
+    await user.click(screen.getByRole('tab', { name: 'Overview' }));
     const filmsList = await screen.findByRole('list', { name: 'Archival and local films list' });
     expect(filmsList.className).toContain('print:max-h-none');
     expect(filmsList.className).toContain('print:overflow-visible');

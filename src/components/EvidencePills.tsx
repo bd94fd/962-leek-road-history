@@ -44,7 +44,7 @@ export function EvidencePills<T extends EvidencePillItem>({
           type="button"
           onClick={() => onSelectImage(item, itemList)}
           title={`Inspect plate: ${item.caption}`}
-          className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-[#F7F4EE] text-[#2B3A4A] border border-[#8C8377] hover:bg-[#9E3B2E] hover:text-white hover:border-[#9E3B2E] transition-colors cursor-pointer"
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[36px] rounded-full text-xs font-medium bg-[#F7F4EE] text-[#2B3A4A] border border-control-border hover:bg-[#9E3B2E] hover:text-white hover:border-[#9E3B2E] transition-colors cursor-pointer"
         >
           <ImageIcon className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
           <span>{shortPlateLabel(item)}</span>
@@ -55,7 +55,7 @@ export function EvidencePills<T extends EvidencePillItem>({
           type="button"
           aria-expanded={expanded}
           onClick={() => setExpanded((prev) => !prev)}
-          className="inline-flex items-center gap-1 px-2.5 py-1 min-h-[28px] rounded-full text-xs font-semibold bg-[#EFEAE0] text-[#1E1C1A] border border-[#8C8377] hover:bg-[#DFD8CC] transition-colors cursor-pointer"
+          className="inline-flex items-center gap-1 px-3 py-1.5 min-h-[36px] rounded-full text-xs font-semibold bg-[#EFEAE0] text-[#1E1C1A] border border-control-border hover:bg-[#DFD8CC] transition-colors cursor-pointer"
         >
           {expanded ? (
             <>

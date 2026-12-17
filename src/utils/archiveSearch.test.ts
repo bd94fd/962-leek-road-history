@@ -68,13 +68,13 @@ describe('archiveSearch predicates', () => {
     expect(bySection.get('Timeline') ?? 0).toBe(
       TIMELINE.filter((ev) => matchesTimelineQuery(ev, q)).length
     );
-    expect(bySection.get('Residents') ?? 0).toBe(
+    expect(bySection.get('Our House · Residents') ?? 0).toBe(
       RESIDENTS.filter((r) => matchesResidentQuery(r, q)).length
     );
-    expect(bySection.get('Sold Prices') ?? 0).toBe(
+    expect(bySection.get('Our House · Sold Prices') ?? 0).toBe(
       TERRACE_SALES.filter((row) => matchesSaleQuery(row, q)).length
     );
-    expect(bySection.get('Gallery') ?? 0).toBe(
+    expect(bySection.get('Pictures') ?? 0).toBe(
       GALLERY_ITEMS.filter((item) => matchesGalleryQuery(item, q)).length
     );
   });
@@ -83,20 +83,20 @@ describe('archiveSearch predicates', () => {
     const overviewRefs = ['61283', 'CON29M', 'Pennine Middle Coal Measures'];
     for (const token of overviewRefs) {
       const groups = searchArchive(token);
-      const overviewGroup = groups.find((g) => g.section === 'Overview');
+      const overviewGroup = groups.find((g) => g.section === 'Our House · Overview');
       expect(overviewGroup, `Expected Overview hit for ${token}`).toBeDefined();
       expect(overviewGroup?.hits.length).toBeGreaterThan(0);
     }
 
     for (const token of ['1004', '942', 'Central Passage']) {
       const groups = searchArchive(token);
-      const terraceGroup = groups.find((g) => g.section === 'Terrace');
+      const terraceGroup = groups.find((g) => g.section === 'Our House · Terrace');
       expect(terraceGroup, `Expected Terrace hit for ${token}`).toBeDefined();
       expect(terraceGroup?.hits.length).toBeGreaterThan(0);
     }
 
     const storyGroups = searchArchive('Caldon Canal');
-    const storiesGroup = storyGroups.find((g) => g.section === 'Stories');
+    const storiesGroup = storyGroups.find((g) => g.section === 'Explore · Stories');
     expect(storiesGroup).toBeDefined();
     expect(storiesGroup?.hits[0].story).toBeDefined();
   });
@@ -111,7 +111,7 @@ describe('archiveSearch predicates', () => {
 
     const trailSample = WALKING_ADVENTURES[0];
     const trailGroups = searchArchive(trailSample.title);
-    const trailsGroup = trailGroups.find((g) => g.section === 'Walking Trails');
+    const trailsGroup = trailGroups.find((g) => g.section === 'Explore · Walking Trails');
     expect(trailsGroup).toBeDefined();
     expect(trailsGroup?.hits.some((h) => h.adventureId === trailSample.id)).toBe(true);
   });

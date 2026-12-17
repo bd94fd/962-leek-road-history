@@ -107,13 +107,15 @@ describe('StoryReaderModal — Listen Together, Spot-It Stamp & Trail Navigation
     expect(speakMock).toHaveBeenCalledTimes(2);
     expect(spokenUtterances[1].text).toBe(trailStories[0].paragraphs[0]);
 
-    // Pause and resume
+    // Pause and resume (uses resilient cancel + restart at current segment index)
+    cancelMock.mockClear();
     const pauseBtn = screen.getByRole('button', { name: 'Pause read-aloud' });
     await user.click(pauseBtn);
-    expect(pauseMock).toHaveBeenCalledTimes(1);
+    expect(cancelMock).toHaveBeenCalledTimes(1);
 
     await user.click(screen.getByRole('button', { name: 'Play read-aloud' }));
-    expect(resumeMock).toHaveBeenCalledTimes(1);
+    expect(speakMock).toHaveBeenCalledTimes(3);
+    expect(spokenUtterances[2].text).toBe(trailStories[0].paragraphs[0]);
 
     // Toggle speed to Slow 0.85x (restarts current segment at 0.85x)
     const speedBtn = screen.getByRole('button', { name: /Read-aloud speed/i });

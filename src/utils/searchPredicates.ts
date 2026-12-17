@@ -33,7 +33,7 @@ export function matchesModernResidentQuery(
   normalizedQuery: string
 ): boolean {
   if (!normalizedQuery) return true;
-  return `${r.modernHouseNo} Leek Road Bay ${r.bayIndexFromRiver} ${r.name} ${r.dates} ${r.tradeOrRole} ${r.biography} ${r.highlight ?? ''} post-1950s`
+  return `${r.modernHouseNo} Leek Road Bay ${r.bayIndexFromRiver} ${r.addressAsRecorded ?? ''} ${r.parish ?? ''} ${r.name} ${r.dates} ${r.tradeOrRole} ${r.biography} ${r.highlight ?? ''} post-1950s`
     .toLowerCase()
     .includes(normalizedQuery);
 }
