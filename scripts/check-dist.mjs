@@ -14,6 +14,7 @@ import path from 'node:path';
 const ROOT = path.resolve(import.meta.dirname, '..');
 const DEFAULT_DIST_DIR = path.join(ROOT, 'dist');
 const DEFAULT_PUBLIC_HEADERS_PATH = path.join(ROOT, 'public', '_headers');
+const DEFAULT_PUBLIC_SW_PATH = path.join(ROOT, 'public', 'sw.js');
 const DEFAULT_IMAGE_VARIANTS_PATH = path.join(ROOT, 'src', 'data', 'imageVariants.json');
 const RAW_IMAGE_EXTENSIONS = new Set(['.png', '.jpg', '.jpeg']);
 const OPTIMIZED_EXTENSIONS = new Set(['.webp', '.avif']);
@@ -63,27 +64,50 @@ function extractLocalIndexHtmlAssets(indexHtml) {
   const assets = [];
   const scriptSrcRegex = /<script\b[^>]*\bsrc=["']([^"']+)["'][^>]*>/gi;
   const linkHrefRegex = /<link\b[^>]*\bhref=["']([^"']+)["'][^>]*>/gi;
+  const linkImageSrcSetRegex = /<link\b[^>]*\bimagesrcset=["']([^"']+)["'][^>]*>/gi;
+  const addLocalUrl = (rawUrl) => {
+    const trimmed = rawUrl.trim();
+    if (!trimmed || /^(?:https?:|data:|mailto:|tel:|\/\/|#)/i.test(trimmed)) return;
+    const cleanPath = trimmed.split(/[?#]/)[0];
+    if (cleanPath && cleanPath !== '/') {
+      assets.push(cleanPath);
+    }
+  };
   for (const regex of [scriptSrcRegex, linkHrefRegex]) {
     for (const match of indexHtml.matchAll(regex)) {
-      const rawUrl = match[1].trim();
-      if (!rawUrl || /^(?:https?:|data:|mailto:|tel:|\/\/|#)/i.test(rawUrl)) continue;
-      // Only check static local paths without srcset/template tokens
-      const cleanPath = rawUrl.split(/[?#]/)[0];
-      if (cleanPath && cleanPath !== '/') {
-        assets.push(cleanPath);
+      addLocalUrl(match[1]);
+    }
+  }
+  for (const match of indexHtml.matchAll(linkImageSrcSetRegex)) {
+    const candidates = match[1].split(',');
+    for (const candidate of candidates) {
+      // Strip trailing width/density descriptor (e.g. "480w" or "2x")
+      const urlPart = candidate.trim().split(/\s+/)[0];
+      if (urlPart) {
+        addLocalUrl(urlPart);
       }
     }
   }
   return [...new Set(assets)];
 }
 
+function extractShellUrls(swContent) {
+  const match = swContent.match(/\bSHELL_URLS\s*=\s*\[([\s\S]*?)\]/);
+  if (!match) return null;
+  return [...match[1].matchAll(/['"]([^'"]+)['"]/g)].map((m) => m[1].trim());
+}
+
 export function verifyDistDirectory({
   distDir = DEFAULT_DIST_DIR,
   publicHeadersPath = DEFAULT_PUBLIC_HEADERS_PATH,
+  publicSwPath = path.resolve(distDir) === path.resolve(DEFAULT_DIST_DIR)
+    ? DEFAULT_PUBLIC_SW_PATH
+    : null,
   imageVariantsPath = path.resolve(distDir) === path.resolve(DEFAULT_DIST_DIR)
     ? DEFAULT_IMAGE_VARIANTS_PATH
     : null,
   requirePrerender = path.resolve(distDir) === path.resolve(DEFAULT_DIST_DIR),
+  requirePwaAssets = path.resolve(distDir) === path.resolve(DEFAULT_DIST_DIR),
 } = {}) {
   const errors = [];
   let optimizedCount = 0;
@@ -164,6 +188,78 @@ export function verifyDistDirectory({
       if (distHeadersContent !== publicHeadersContent) {
         errors.push(`dist/_headers does not match ${publicHeadersPath}`);
       }
+    }
+  }
+
+  // Validate PWA service worker (dist/sw.js) and SHELL_URLS precache targets
+  const distSwPath = path.join(distDir, 'sw.js');
+  const swExists = fs.existsSync(distSwPath) && fs.statSync(distSwPath).isFile();
+  if (!swExists) {
+    if (requirePwaAssets) {
+      errors.push(`Missing PWA service worker: ${distSwPath}`);
+    }
+  } else {
+    const distSwContent = fs.readFileSync(distSwPath, 'utf8');
+    if (distSwContent.trim().length === 0) {
+      errors.push(`Empty PWA service worker (0 bytes): ${distSwPath}`);
+    } else {
+      if (publicSwPath && fs.existsSync(publicSwPath)) {
+        const publicSwContent = fs.readFileSync(publicSwPath, 'utf8');
+        if (distSwContent !== publicSwContent) {
+          errors.push(`dist/sw.js does not match ${publicSwPath}`);
+        }
+      }
+      const shellUrls = extractShellUrls(distSwContent);
+      if (!shellUrls || shellUrls.length === 0) {
+        errors.push('dist/sw.js: missing non-empty SHELL_URLS array');
+      } else {
+        for (const shellUrl of shellUrls) {
+          const cleanUrl = shellUrl.split(/[?#]/)[0];
+          const relTarget = cleanUrl === '/' ? 'index.html' : cleanUrl.replace(/^\/+/, '');
+          const fullTarget = path.join(distDir, relTarget);
+          if (!fs.existsSync(fullTarget) || !fs.statSync(fullTarget).isFile()) {
+            errors.push(`dist/sw.js SHELL_URLS references missing asset: ${shellUrl}`);
+          } else if (fs.statSync(fullTarget).size === 0) {
+            errors.push(`dist/sw.js SHELL_URLS references empty asset (0 bytes): ${shellUrl}`);
+          }
+        }
+      }
+    }
+  }
+
+  // Validate PWA web app manifest (dist/manifest.webmanifest) and icons[].src targets
+  const distManifestPath = path.join(distDir, 'manifest.webmanifest');
+  const manifestExists = fs.existsSync(distManifestPath) && fs.statSync(distManifestPath).isFile();
+  if (!manifestExists) {
+    if (requirePwaAssets) {
+      errors.push(`Missing PWA web app manifest: ${distManifestPath}`);
+    }
+  } else {
+    try {
+      const manifestRaw = fs.readFileSync(distManifestPath, 'utf8');
+      const manifest = JSON.parse(manifestRaw);
+      if (!manifest || typeof manifest !== 'object' || Array.isArray(manifest)) {
+        errors.push('dist/manifest.webmanifest: must be a JSON object');
+      } else if (!Array.isArray(manifest.icons) || manifest.icons.length === 0) {
+        errors.push('dist/manifest.webmanifest: missing non-empty icons array');
+      } else {
+        for (const icon of manifest.icons) {
+          const iconSrc = typeof icon?.src === 'string' ? icon.src.trim() : '';
+          if (!iconSrc) {
+            errors.push('dist/manifest.webmanifest: icon entry missing src');
+            continue;
+          }
+          const cleanSrc = iconSrc.split(/[?#]/)[0].replace(/^\/+/, '');
+          const iconFullPath = path.join(distDir, cleanSrc);
+          if (!fs.existsSync(iconFullPath) || !fs.statSync(iconFullPath).isFile()) {
+            errors.push(`dist/manifest.webmanifest references missing icon: ${iconSrc}`);
+          } else if (fs.statSync(iconFullPath).size === 0) {
+            errors.push(`dist/manifest.webmanifest references empty icon (0 bytes): ${iconSrc}`);
+          }
+        }
+      }
+    } catch (err) {
+      errors.push(`dist/manifest.webmanifest: invalid JSON (${err.message})`);
     }
   }
 

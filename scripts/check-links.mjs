@@ -254,6 +254,8 @@ export function collectRepoExternalLinks(rootDir = ROOT) {
   const designPath = path.join(rootDir, 'DESIGN.md');
   const agentsPath = path.join(rootDir, 'AGENTS.md');
   const overviewDataPath = path.join(rootDir, 'src', 'data', 'overviewData.ts');
+  const landingDataPath = path.join(rootDir, 'src', 'data', 'landingData.ts');
+  const comparisonPairsIndexPath = path.join(rootDir, 'src', 'data', 'comparisonPairsIndex.ts');
   const overviewSourcesPath = path.join(rootDir, 'src', 'data', 'overviewSources.ts');
   const mapDataPath = path.join(rootDir, 'src', 'data', 'mapData.ts');
   const localStoriesPath = path.join(rootDir, 'src', 'data', 'localStories.ts');
@@ -388,6 +390,38 @@ export function collectRepoExternalLinks(rootDir = ROOT) {
         if (!seenVideoUrls.has(match[0].trim())) {
           validateExternalUrl(match[0], `src/data/overviewData.ts:${idx + 1}`);
         }
+      }
+    });
+  }
+
+  // 2a. Parse src/data/landingData.ts (FEATURED_VIDEOS + all literal URLs) and src/data/comparisonPairsIndex.ts
+  if (fs.existsSync(landingDataPath)) {
+    const landingContent = fs.readFileSync(landingDataPath, 'utf8');
+    const seenLandingUrls = new Set();
+    const urlPropRegex = /\burl\s*:\s*['"`]([^'"`]*)['"`]/g;
+    let landingUrlIdx = 0;
+    for (const match of landingContent.matchAll(urlPropRegex)) {
+      seenLandingUrls.add(match[1].trim());
+      validateExternalUrl(match[1], `src/data/landingData.ts (url[${landingUrlIdx}])`);
+      landingUrlIdx += 1;
+    }
+    const landingLines = landingContent.split(/\r?\n/);
+    const literalUrlRegex = /\bhttps?:\/\/[^\s'"`<>)]+/gi;
+    landingLines.forEach((line, idx) => {
+      for (const match of line.matchAll(literalUrlRegex)) {
+        if (!seenLandingUrls.has(match[0].trim())) {
+          validateExternalUrl(match[0], `src/data/landingData.ts:${idx + 1}`);
+        }
+      }
+    });
+  }
+  if (fs.existsSync(comparisonPairsIndexPath)) {
+    const cmpIndexContent = fs.readFileSync(comparisonPairsIndexPath, 'utf8');
+    const cmpIndexLines = cmpIndexContent.split(/\r?\n/);
+    const literalUrlRegex = /\bhttps?:\/\/[^\s'"`<>)]+/gi;
+    cmpIndexLines.forEach((line, idx) => {
+      for (const match of line.matchAll(literalUrlRegex)) {
+        validateExternalUrl(match[0], `src/data/comparisonPairsIndex.ts:${idx + 1}`);
       }
     });
   }

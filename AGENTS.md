@@ -22,8 +22,8 @@ npm run verify
 6. `npm run check:links` — Offline HTTPS URL, markdown link, and checklist reference validation.
 7. `npm run check:archive` — Validate `SourceId` references, forbidden domains, 41-bay terrace geometry, EPC/HMLR invariants, video parity, and `README.md` / `DESIGN.md` / `AGENTS.md` parity.
 8. `npm test` — Run the Vitest unit, security, export, and UI test suite.
-9. `npm run build:bundle` — Run `vite build` (standalone `npm run build` also runs `validate:records` and `typecheck` first).
-10. `npm run check:dist` — Verify production `dist/` output (`dist/index.html`, `dist/_headers`, non-empty `dist/images/optimized/`, and zero leaked raw `.png`/`.jpg`/`.jpeg` files in `dist/images/`).
+9. `npm run build:bundle` — Run `vite build` followed by `node scripts/prerender-landing.mjs` (standalone `npm run build` also runs `validate:records` and `typecheck` first).
+10. `npm run check:dist` — Verify production `dist/` output (`dist/index.html`, `dist/_headers`, `dist/sw.js`, `dist/manifest.webmanifest`, preload `imagesrcset` targets, non-empty `dist/images/optimized/`, and zero leaked raw `.png`/`.jpg`/`.jpeg` files in `dist/images/`).
 
 ## Pre-Commit Hooks
 - Husky (`.husky/pre-commit`) runs `npx --no-install lint-staged`, which runs `biome check --error-on-warnings --no-errors-on-unmatched` on staged `.ts`, `.tsx`, `.mjs`, `.js`, `.json`, and `.css` files.
@@ -33,11 +33,11 @@ npm run verify
 - **Private image binaries:** Never delete or alter the **305 verified images** under `public/images/` unless explicitly updating the archive.
 - **Responsive derivatives (2197 WebP and AVIF files: 1191 WebP + 1006 AVIF):** After any image addition or change under `public/images/`, run `npm run optimize:images` to regenerate `public/images/optimized/`, `src/data/imageVariants.json`, `src/data/heroVariant.json`, `src/data/heroManifest.json`, and `src/data/exploreMedia.json`.
 - **Dossier captions:** After editing captions or metadata in `src/data/imageManifest.json`, run `npm run sync:dossier` to update `docs/962_leek_road_dossier.md` in place.
-- **Open dataset export (offline):** Run `npm run export:hf-dataset` to generate all 18 `.jsonl` splits, `README.md`, and `SHA256SUMS.txt` (20 allowlisted files) in `dist/hf-dataset/` (strictly excluding private image binaries and quarantined `src/data/secondaryLeads.json`).
+- **Open dataset export (offline):** Run `npm run export:hf-dataset` to generate all 22 `.jsonl` splits, `README.md`, and `SHA256SUMS.txt` (24 allowlisted files) in `dist/hf-dataset/` (strictly excluding private image binaries and quarantined `src/data/secondaryLeads.json`).
 - **Archive scale & UI invariants:**
-  - **305 verified images** and **2197 optimized WebP and AVIF derivatives** (1191 WebP + 1006 AVIF)
+  - **305 verified images** and **2197 optimized WebP and AVIF derivatives** (1191 WebP + 1006 AVIF), plus offline-capable PWA shell (`public/manifest.webmanifest` & `public/sw.js`)
   - **41-bay terrace geometry** (21 southern bays 938/938a–978 with **962 at bay 13 from the River Trent bridge**, central passage, 20 northern bays 980–1018)
-  - **70 map landmarks** (6 core + 64 geo-tagged), **2 Guided Tours (12 stops total: 6-stop Guided Era Tour + 6-stop Industrial Mining & Railway Tour)**, **19 BGS onshore boreholes**, and **22 statutory heritage records**
+  - **15 verified local stories**, **5 curated walkthroughs** (2 Historic Map Guided Tours + 3 Explore Walking Adventures), **70 map landmarks** (6 core + 64 geo-tagged), **19 BGS onshore boreholes**, and **22 statutory heritage records** (2 Conservation Areas + 18 Grade II Listed Buildings + 2 Scheduled Monuments)
   - **67 timeline entries** (`1066–2026`)
   - **5-destination mobile-first UI** (`Explore` with Family Walk Stamp Book & Listen Together story reader, `Historic Map`, `Gallery`, `Timeline`, `Our House`)
   - **Cross-file documentation parity:** Every script in `package.json` must be documented in `README.md`; `DESIGN.md` must match active tabs and `GalleryCategory` labels in `src/data/types.ts`.

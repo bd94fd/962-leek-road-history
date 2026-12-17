@@ -24,6 +24,7 @@ export const DEFAULT_SECONDARY_LEADS_PATH = path.join(ROOT, 'src', 'data', 'seco
 export const DEFAULT_OVERVIEW_SOURCES_PATH = path.join(ROOT, 'src', 'data', 'overviewSources.ts');
 export const DEFAULT_SOURCES_PATH = path.join(ROOT, 'src', 'data', 'sources.ts');
 export const DEFAULT_OVERVIEW_DATA_PATH = path.join(ROOT, 'src', 'data', 'overviewData.ts');
+export const DEFAULT_LANDING_DATA_PATH = path.join(ROOT, 'src', 'data', 'landingData.ts');
 
 const UNCITED_LEGACY_SPAN_REGEX = /1911[-–]1934\+|c\.\s*1912[-–]1947/i;
 const PENDING_VERIFICATION_TEXT_REGEX =
@@ -114,8 +115,8 @@ export function validateArchivalDataset(dataset, schema, definedSourceIds, sourc
 
   // 2. Validate archives templates & decisive offline archive coverage
   const allArchiveRefsText = [];
+  const archiveIds = new Set();
   if (Array.isArray(dataset.archives)) {
-    const archiveIds = new Set();
     dataset.archives.forEach((archive, idx) => {
       const loc = `$.archives[${idx}] (${archive?.id ?? 'unknown'})`;
       if (archive?.id) {
@@ -168,6 +169,12 @@ export function validateArchivalDataset(dataset, schema, definedSourceIds, sourc
       }
       checkSourceIds(record?.sourceIds, loc);
       checkUrl(record?.sourceUrl, loc);
+
+      if (record?.relatedArchiveId && !archiveIds.has(record.relatedArchiveId)) {
+        errors.push(
+          `${loc}.relatedArchiveId: unknown archive id "${record.relatedArchiveId}" not defined in dataset.archives`
+        );
+      }
 
       const isVerifiedTranscription =
         record?.transcriptionStatus === 'verified' || record?.evidenceConfidence === 'verified';
@@ -529,6 +536,22 @@ function runCli() {
     if (expectedOsSheet && !overviewContent.includes(`'${expectedOsSheet}'`)) {
       errors.push(
         `src/data/overviewData.ts: KEY_FACTS OS 25-inch Sheet out of sync with "${expectedOsSheet}"`
+      );
+    }
+  }
+
+  // Verify landingData.ts SOURCES_COUNT stays in sync with defined sources
+  if (
+    path.resolve(targetPath) === path.resolve(DEFAULT_DATA_PATH) &&
+    fs.existsSync(DEFAULT_LANDING_DATA_PATH)
+  ) {
+    const landingContent = fs.readFileSync(DEFAULT_LANDING_DATA_PATH, 'utf8');
+    const sourcesCountMatch = landingContent.match(/export const SOURCES_COUNT\s*=\s*(\d+)\s*;/);
+    if (!sourcesCountMatch) {
+      errors.push('src/data/landingData.ts: missing numeric SOURCES_COUNT export');
+    } else if (Number(sourcesCountMatch[1]) !== definedSourceIds.size) {
+      errors.push(
+        `src/data/landingData.ts: SOURCES_COUNT (${sourcesCountMatch[1]}) does not match defined sources count (${definedSourceIds.size})`
       );
     }
   }

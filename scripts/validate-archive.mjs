@@ -22,8 +22,10 @@ const CORRIDOR_CENTER_PATH = path.join(ROOT, 'src', 'data', 'corridorCenter.ts')
 const COMMONS_SOURCES_PATH = path.join(ROOT, 'src', 'data', 'commonsSources.json');
 const PASTTRACK_SOURCES_PATH = path.join(ROOT, 'src', 'data', 'pastTrackSources.json');
 const LOCAL_STORIES_PATH = path.join(ROOT, 'src', 'data', 'localStories.ts');
+const LANDING_DATA_PATH = path.join(ROOT, 'src', 'data', 'landingData.ts');
 const EVIDENCE_LINKS_PATH = path.join(ROOT, 'src', 'data', 'evidenceLinks.ts');
 const COMPARISON_PAIRS_PATH = path.join(ROOT, 'src', 'data', 'comparisonPairs.ts');
+const COMPARISON_PAIRS_INDEX_PATH = path.join(ROOT, 'src', 'data', 'comparisonPairsIndex.ts');
 const TIMELINE_SPATIAL_LAYERS_PATH = path.join(ROOT, 'src', 'data', 'timelineSpatialLayers.ts');
 const LEDGER_PATH = path.join(ROOT, 'src', 'data', 'terraceLedger.ts');
 const DERIVE_HISTORY_PATH = path.join(ROOT, 'src', 'data', 'deriveHistory.ts');
@@ -63,8 +65,14 @@ const pastTrackSourcesContent = fs.existsSync(PASTTRACK_SOURCES_PATH)
   ? fs.readFileSync(PASTTRACK_SOURCES_PATH, 'utf8')
   : '';
 const localStoriesContent = fs.readFileSync(LOCAL_STORIES_PATH, 'utf8');
+const landingDataContent = fs.existsSync(LANDING_DATA_PATH)
+  ? fs.readFileSync(LANDING_DATA_PATH, 'utf8')
+  : '';
 const evidenceLinksContent = fs.readFileSync(EVIDENCE_LINKS_PATH, 'utf8');
 const comparisonPairsContent = fs.readFileSync(COMPARISON_PAIRS_PATH, 'utf8');
+const comparisonPairsIndexContent = fs.existsSync(COMPARISON_PAIRS_INDEX_PATH)
+  ? fs.readFileSync(COMPARISON_PAIRS_INDEX_PATH, 'utf8')
+  : '';
 const timelineSpatialLayersContent = fs.readFileSync(TIMELINE_SPATIAL_LAYERS_PATH, 'utf8');
 const ledgerContent = fs.readFileSync(LEDGER_PATH, 'utf8');
 const deriveHistoryContent = fs.readFileSync(DERIVE_HISTORY_PATH, 'utf8');
@@ -75,9 +83,11 @@ const dossierContent = fs.readFileSync(DOSSIER_PATH, 'utf8');
 const packageJsonContent = fs.readFileSync(PACKAGE_JSON_PATH, 'utf8');
 const readmeContent = fs.readFileSync(README_PATH, 'utf8');
 const designContent = fs.readFileSync(DESIGN_PATH, 'utf8');
+const agentsContent = fs.existsSync(AGENTS_PATH) ? fs.readFileSync(AGENTS_PATH, 'utf8') : '';
 
 const dataModules = [
   ['src/data/overviewData.ts', overviewContent],
+  ['src/data/landingData.ts', landingDataContent],
   ['src/data/timelineData.ts', timelineContent],
   ['src/data/residentsData.ts', residentsContent],
   ['src/data/pricesData.ts', pricesContent],
@@ -1207,12 +1217,13 @@ try {
     }
   }
 
-  // Verify every landmarkId in mapData.ts, localStories.ts, localStoriesIndex.ts, walkthroughsIndex.ts, walkthroughs.ts, comparisonPairs.ts, and timelineSpatialLayers.ts exists in MAP_LANDMARKS
+  // Verify every landmarkId in mapData.ts, timelineData.ts, localStories.ts, localStoriesIndex.ts, walkthroughsIndex.ts, walkthroughs.ts, comparisonPairs.ts, comparisonPairsIndex.ts, and timelineSpatialLayers.ts exists in MAP_LANDMARKS
   const localStoriesIndexPath = path.join(ROOT, 'src', 'data', 'localStoriesIndex.ts');
   const walkthroughsIndexPath = path.join(ROOT, 'src', 'data', 'walkthroughsIndex.ts');
   const walkthroughsPath = path.join(ROOT, 'src', 'data', 'walkthroughs.ts');
   const landmarkRefSources = [
     ['src/data/mapData.ts', mapDataContent],
+    ['src/data/timelineData.ts', timelineContent],
     ['src/data/localStories.ts', localStoriesContent],
     ['src/data/comparisonPairs.ts', comparisonPairsContent],
     ['src/data/timelineSpatialLayers.ts', timelineSpatialLayersContent],
@@ -1241,6 +1252,24 @@ try {
         addError(
           `${label}: landmarkId "${lmMatch[1]}" does not exist in export const MAP_LANDMARKS in src/data/mapData.ts`
         );
+      }
+    }
+  }
+  if (comparisonPairsIndexContent) {
+    const indexObjMatch = comparisonPairsIndexContent.match(
+      /export const COMPARISON_PAIR_ID_BY_LANDMARK[\s\S]*?=\s*\{([\s\S]*?)\};/
+    );
+    if (!indexObjMatch) {
+      addError(
+        'src/data/comparisonPairsIndex.ts: could not locate export const COMPARISON_PAIR_ID_BY_LANDMARK'
+      );
+    } else {
+      for (const entryMatch of indexObjMatch[1].matchAll(/'([^']+)':\s*'([^']+)'/g)) {
+        if (!mapLandmarkIds.has(entryMatch[1])) {
+          addError(
+            `src/data/comparisonPairsIndex.ts: landmark key "${entryMatch[1]}" does not exist in export const MAP_LANDMARKS in src/data/mapData.ts`
+          );
+        }
       }
     }
   }
@@ -1488,9 +1517,9 @@ if (!navLineMatch) {
 const coreLandmarkCount = (mapDataContent.match(/isCoreLandmark:\s*true/g) ?? []).length;
 const additionalLandmarkCount = (mapDataContent.match(/isCoreLandmark:\s*false/g) ?? []).length;
 const totalLandmarkCount = coreLandmarkCount + additionalLandmarkCount;
-if (totalLandmarkCount < 55 || coreLandmarkCount < 5) {
+if (totalLandmarkCount < 70 || coreLandmarkCount < 6) {
   addError(
-    `src/data/mapData.ts: expected at least 55 map landmarks including 5 core landmarks (found ${totalLandmarkCount} total, ${coreLandmarkCount} core)`
+    `src/data/mapData.ts: expected at least 70 map landmarks including 6 core landmarks (found ${totalLandmarkCount} total, ${coreLandmarkCount} core)`
   );
 }
 if (!/Historic Map|map landmarks/i.test(readmeContent)) {
@@ -1498,6 +1527,112 @@ if (!/Historic Map|map landmarks/i.test(readmeContent)) {
 }
 if (!/Historic Map/i.test(designContent)) {
   addError('DESIGN.md: missing Interactive Historic Map section reference');
+}
+
+// 13b. Verify src/data/landingData.ts hardcoded counts match live archive counts
+if (landingDataContent) {
+  const manifestCount = JSON.parse(manifestContent).length;
+  const videosBlock = overviewContent.match(/export const VIDEOS[\s\S]*?=\s*\[([\s\S]*?)\n\];/);
+  const liveVideosCount = videosBlock ? (videosBlock[1].match(/\btitle:\s*['"]/g) ?? []).length : 0;
+
+  const sourcesCountMatch = landingDataContent.match(/export const SOURCES_COUNT\s*=\s*(\d+)\s*;/);
+  if (!sourcesCountMatch) {
+    addError('src/data/landingData.ts: missing numeric SOURCES_COUNT export');
+  } else if (Number(sourcesCountMatch[1]) !== definedSourceIds.size) {
+    addError(
+      `src/data/landingData.ts: SOURCES_COUNT (${sourcesCountMatch[1]}) does not match live SOURCES count (${definedSourceIds.size})`
+    );
+  }
+
+  const galleryCountMatch = landingDataContent.match(/export const GALLERY_COUNT\s*=\s*(\d+)\s*;/);
+  if (!galleryCountMatch) {
+    addError('src/data/landingData.ts: missing numeric GALLERY_COUNT export');
+  } else if (Number(galleryCountMatch[1]) !== manifestCount) {
+    addError(
+      `src/data/landingData.ts: GALLERY_COUNT (${galleryCountMatch[1]}) does not match imageManifest.json count (${manifestCount})`
+    );
+  }
+
+  const videosCountMatch = landingDataContent.match(/export const VIDEOS_COUNT\s*=\s*(\d+)\s*;/);
+  if (!videosCountMatch) {
+    addError('src/data/landingData.ts: missing numeric VIDEOS_COUNT export');
+  } else if (liveVideosCount > 0 && Number(videosCountMatch[1]) !== liveVideosCount) {
+    addError(
+      `src/data/landingData.ts: VIDEOS_COUNT (${videosCountMatch[1]}) does not match overviewData.ts VIDEOS count (${liveVideosCount})`
+    );
+  }
+}
+
+// 13c. Verify every carousel block in docs/962_leek_road_dossier.md separates each image with <!-- slide -->
+const carouselBlocks = [...dossierContent.matchAll(/````carousel\r?\n([\s\S]*?)````/g)];
+if (carouselBlocks.length === 0) {
+  addError('docs/962_leek_road_dossier.md: expected at least one carousel block');
+} else {
+  carouselBlocks.forEach((block, idx) => {
+    const lines = block[1].split(/\r?\n/).map((line) => line.trim());
+    const imageCount = lines.filter((line) => line.startsWith('![')).length;
+    const separatorCount = lines.filter((line) => line === '<!-- slide -->').length;
+    if (imageCount > 0 && separatorCount !== imageCount - 1) {
+      addError(
+        `docs/962_leek_road_dossier.md: carousel block #${idx + 1} has ${imageCount} images but ${separatorCount} "<!-- slide -->" separators (expected ${imageCount - 1})`
+      );
+    }
+  });
+}
+
+// 13d. Verify live story, landmark, and statutory heritage counts across README.md, DESIGN.md, AGENTS.md, and dossier
+const localStoriesBlock = localStoriesContent.match(
+  /export const LOCAL_STORIES[\s\S]*?=\s*\[([\s\S]*?)\n\];/
+);
+const liveStoryCount = localStoriesBlock
+  ? (localStoriesBlock[1].match(/\bheroImageFile:\s*'/g) ?? []).length
+  : 0;
+const statutoryBlock = mapDataContent.match(
+  /export const STATUTORY_HERITAGE[\s\S]*?=\s*\[([\s\S]*?)\n\];/
+);
+const liveStatutoryCount = statutoryBlock
+  ? (statutoryBlock[1].match(/\bdesignation:\s*'/g) ?? []).length
+  : 0;
+
+if (liveStoryCount > 0) {
+  for (const [docLabel, docText] of [
+    ['README.md', readmeContent],
+    ['DESIGN.md', designContent],
+    ['AGENTS.md', agentsContent],
+  ]) {
+    if (!new RegExp(`\\b${liveStoryCount}\\b`).test(docText)) {
+      addError(`${docLabel}: missing live local story count (${liveStoryCount})`);
+    }
+  }
+}
+for (const [docLabel, docText] of [
+  ['README.md', readmeContent],
+  ['DESIGN.md', designContent],
+  ['AGENTS.md', agentsContent],
+]) {
+  if (!new RegExp(`\\b${totalLandmarkCount}\\s+map landmarks\\b`, 'i').test(docText)) {
+    addError(
+      `${docLabel}: missing live map landmark count ("${totalLandmarkCount} map landmarks")`
+    );
+  }
+}
+if (liveStatutoryCount > 0) {
+  for (const [docLabel, docText] of [
+    ['README.md', readmeContent],
+    ['DESIGN.md', designContent],
+    ['AGENTS.md', agentsContent],
+    ['docs/962_leek_road_dossier.md', dossierContent],
+  ]) {
+    if (
+      !new RegExp(`\\b${liveStatutoryCount}\\s+(?:statutory heritage|records)\\b`, 'i').test(
+        docText
+      )
+    ) {
+      addError(
+        `${docLabel}: missing live statutory heritage count (${liveStatutoryCount} statutory heritage records)`
+      );
+    }
+  }
 }
 
 for (const requiredCitation of [
