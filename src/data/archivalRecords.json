@@ -2803,6 +2803,70 @@
       "notes": "Primary London Gazette highways notice."
     },
     {
+      "id": "rec-finney-gardens-velodrome-1887-1942",
+      "recordType": "archive_slot",
+      "repositoryCode": "POTTERIES",
+      "archiveReference": "Old Velodromes Track 802 / Staffordshire Advertiser (14 Feb 1942)",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "Old Velodromes (Track 802), citing Whit Monday 1887 racing and Staffordshire Advertiser, 14 February 1942.",
+      "sourceUrl": "https://oldvelodromes.co.uk/HTML%20tracks/802.html",
+      "sourceIds": [
+        "oldvelodromes_finney_gardens",
+        "london_gazette_1890_finney"
+      ],
+      "transcriptionText": "Bicycle racing at Finney Gardens up to Whit Monday 1887 (1-mile and 3-mile open handicaps). Put up for sale in 1890 and derelict until 1922, when it reopened as Stoke-on-Trent Constabulary Sports Club (hosting Co-op and school sports in the 1930s). Advertised in the Staffordshire Advertiser (14 February 1942): 'To be Let, with immediate possession... about 15 acres with bowling green, race and bicycle track, football and cricket ground, convenience for boating etc.' with three newly erected greenhouses.",
+      "notes": "Establishes the exact 1890–1922 hiatus and 1942 wartime letting of the 15-acre Finney Gardens site opposite Trent Terrace."
+    },
+    {
+      "id": "rec-finney-gardens-cricket-1874-health",
+      "recordType": "archive_slot",
+      "repositoryCode": "POTTERIES",
+      "archiveReference": "DOI: 10.1080/0047729X.2021.1921427 (Taylor & Francis, 2021)",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "The Development of Sport in the Potteries during the Nineteenth Century (International Journal of the History of Sport, 2021).",
+      "sourceUrl": "https://www.tandfonline.com/doi/full/10.1080/0047729X.2021.1921427",
+      "sourceIds": [
+        "tandfonline_potteries_sport",
+        "musical_times_1877_finney"
+      ],
+      "transcriptionText": "In 1874, a Hanley Cricket Club vs Clowns match at Finney Gardens attracted up to 5,000 spectators. The study also documents Potteries public health conditions: pottery workers' life expectancy was 10 years lower than in other industries, and nearly half of all UK lead poisoning cases in 1898 were attributed to The Potteries.",
+      "notes": "Provides peer-reviewed social and public-health context for Finney Gardens and the Potteries industrial corridor."
+    },
+    {
+      "id": "rec-ivy-house-paper-mill-1827-2012",
+      "recordType": "archive_slot",
+      "repositoryCode": "POTTERIES",
+      "archiveReference": "thepotteries.org / Past Track 50028 & 38453",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "thepotteries.org, Ivy House Paper Mill (Fourdrinier & Brittains Ltd, est. 1827).",
+      "sourceUrl": "https://www.thepotteries.org/photo_wk/213.htm",
+      "sourceIds": [
+        "thepotteries_ivy_house_mill",
+        "ia_whites_1834_staffs"
+      ],
+      "transcriptionText": "Originally a corn mill (1780s) and pumping house (1820s), Ivy House Paper Mill was established by Henry and George Henry Fourdrinier (1827–1854, inventors of the continuous paper-making machine) to produce pottery transfer tissue. Purchased in 1855 by Thomas Brittain & Son and amalgamated with Cheddleton Mill in 1890 as Brittains Ltd. Paper-making moved to Cheddleton in 1906 while Ivy House was rebuilt (by George Ellis to designs by Chapman & Snape) as a paper coating and finishing works (Decalcomania transfer paper and carbonising tissue); a 3-storey Sort & Pack Warehouse was built on Commercial Road in 1924 (demolished 2012).",
+      "notes": "Documents the major Ivy House Paper Mill employer on the Caldon Canal / Leek Road corridor."
+    },
+    {
+      "id": "rec-eagle-pottery-ivy-house-1859-2004",
+      "recordType": "archive_slot",
+      "repositoryCode": "POTTERIES",
+      "archiveReference": "thepotteries.org — J. & G. Meakin Eagle Pottery",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "thepotteries.org, J. & G. Meakin Eagle Pottery, Ivy House (1859–2004).",
+      "sourceUrl": "https://www.thepotteries.org/works/hanley/eagle_pottery.htm",
+      "sourceIds": [
+        "thepotteries_eagle_pottery",
+        "commons_os_six_inch_018_nw"
+      ],
+      "transcriptionText": "Built in 1859 alongside the Caldon Canal opposite Goodwin's Foundry, J. & G. Meakin's Eagle Pottery produced over 1 million pieces of white granite dinner and tea ware per week in the 1950s for export to the USA and Commonwealth. Converted to gas-fired kilns by the 1960s; closed in 2004 and demolished in 2005 for Waterside housing.",
+      "notes": "Documents the Eagle Pottery works directly opposite Goodwin's Foundry on the Ivy House / Leek Road corridor."
+    },
+    {
       "id": "cat-tna-ir30-32-43",
       "recordType": "archive_slot",
       "repositoryCode": "TNA",
