@@ -206,14 +206,15 @@
         "SD 1680/3/1",
         "GB169_AL02"
       ],
-      "detail": "Request the early-1950s street-renumbering schedule (Trent Terrace → 938–1018 Leek Road), 1950 vs 1955 electoral registers, and c.1900–1920 building plans / rate books to lock surnames across the renaming.",
+      "detail": "Request the early-1950s street-renumbering schedule (Trent Terrace → 938–1018 Leek Road), 1950 vs 1955 Stoke-on-Trent Central electoral registers (Ward 28, S.I. 1955/172, per Staffordshire Archive Service Guide No. 9; note City Archives relocation to Potteries Museum & Art Gallery, ST1 3DW, and copying restrictions), and c.1900–1920 building plans / rate books to lock surnames across the renaming.",
       "transcriptionStatus": "pending",
       "evidenceConfidence": "unconfirmed",
-      "sourceCitation": "Stoke-on-Trent City Archives SD 1085, SD 1222 (renumbering schedule and electoral registers) & Staffordshire History Centre GB169_AL02.",
+      "sourceCitation": "Stoke-on-Trent City Archives SD 1085, SD 1222 (renumbering schedule and electoral registers), Staffordshire History Centre GB169_AL02, and Staffordshire Archive Service Guide to Sources No. 9 (2010).",
       "sourceUrl": "https://www.staffordshirehistory.org.uk/collections/getrecord/GB169_AL02",
       "sourceIds": [
         "stoke_archives_renumbering",
-        "staffs_history_centre"
+        "staffs_history_centre",
+        "staffs_archive_guide_9_electoral"
       ],
       "providesNumberingBridge": true,
       "expectedFields": [
@@ -3110,6 +3111,217 @@
       "sourceIds": ["bgs_earthwise_pmcm"],
       "transcriptionText": "The type area for the Carboniferous Pennine Middle Coal Measures Formation (Duckmantian to Bolsovian stages, ~315–310 million years ago) is the Potteries (North Staffordshire) Coalfield at Stoke-on-Trent, reaching up to 600 m in thickness and deposited in a delta-top environment with coal seams, mudstones, siltstones, and sandstones.",
       "notes": "Geological foundation of Bucknall's coal seams and the Potteries' industrial clay and ironstone."
+    },
+    {
+      "id": "rec-hm-cylinder-depot-pringle-2026-shufflebotham-1920",
+      "recordType": "archive_slot",
+      "repositoryCode": "TNA",
+      "archiveReference": "BJMH 12(3):153–171 (2026) · Proc. R. Soc. Med. 13:84 (1920) · TNA WO 142/253 & MUN 5/383/1600/14",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "Pringle et al. (Nov 2026), BJMH 12(3):153–171 (DOI 10.25602/GOLD.bjmh.v12i3.1999); Dr Frank Shufflebotham (1920), Proc. R. Soc. Med. 13:84; TNA WO 142/253 & MUN 5/383/1600/14; Staffs RO D4452/2/3/1/1.",
+      "sourceUrl": "https://journals.sagepub.com/doi/pdf/10.1177/003591572001302229",
+      "sourceIds": [
+        "rsm_shufflebotham_1920_gas_wards",
+        "bjmh_pringle_2026_cylinder_depot",
+        "tna_wo142_253",
+        "tna_mun5_383_1600_14",
+        "tna_d4452_1_1",
+        "hmso_munitions_vol11"
+      ],
+      "transcriptionText": "Pringle et al. (Nov 2026) document the 1916 Bucknall Saw Mills contract, July 1917 nationalisation as H.M. Cylinder Depot, over 650,000 cylinders processed, and an all-female processing workforce, citing TNA WO 142/253 and MUN 5/383/1600/14. Dr Frank Shufflebotham's 1920 paper (Proc. R. Soc. Med. 13:84) confirms the October 1918 North Staffordshire Infirmary oxygen wards.",
+      "notes": "Corrects BJMH footnote 49 surname misspelling ('Shufflebottom' -> Shufflebotham). Treats the 1918 accident table sum (2,273 vs stated 2,255) and Sowry's 69-of-70 outcomes cautiously."
+    },
+    {
+      "id": "rec-bucknall-collieries-sequence-1831-1884",
+      "recordType": "archive_slot",
+      "repositoryCode": "PASTTRACK",
+      "archiveReference": "Past Track 16477 (3 May 1831) · Mineral Statistics 1856 pp. 168–169 · C.4430 (1884) pp. 136–137 · GB 172 S/2138",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "Staffordshire Past Track 16477 (3 May 1831 coal-masters notice); Mineral Statistics (1856, pp. 168–169); Mining & Mineral Statistics (1884, C.4430 pp. 136–137); Keele Sneyd Papers GB 172 S/2138 (1876–79); NSMG abandoned-mine plans 2426, 2801, 3193, 7423.",
+      "sourceUrl": "https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=16477",
+      "sourceIds": [
+        "pasttrack_16477_1831_coal_masters",
+        "mineral_statistics_1856_bucknall",
+        "mining_mineral_statistics_1884_c4430",
+        "keele_sneyd_s2138_lillydale",
+        "nsmg_lillydale_abandoned_plans"
+      ],
+      "transcriptionText": "Visually inspected 3 May 1831 coal-masters notice lists both William Forrister and John Forrister. Official 1856 Mineral Statistics (pp. 168–169) record Harp & Wain at Brownfield and Robert Forrister at Bucknall (with c.1856 founding operators Forrester, Gerrard & Hawkes at Lilly Dale). The 1884 Mining & Mineral Statistics return (C.4430 pp. 136–137) records Townsend (Holdcroft & Co.), Lilly Dale (E. Perrins), Ubberley Hall (Harp & Co.), Brownsfield (Booth & Sons), and Standing's Bucknall (Elijah Lingard Standing). Keele Sneyd Papers preserve Lilly Dale Bullhurst accounts (GB 172 S/2138, 1876–79) and estate-office mine-plan links; NSMG abandoned-mine plans list 2426 (Cockshead, 19 May 1890; noting MineArchive's unresolved 1881 discrepancy), 2801 (Banbury, July 1892), 3193 (Little Row, March 1894), and 7423 (Brick Kiln, 16 Jan 1922).",
+      "notes": "Establishes the primary and official 1831–1884 Bucknall colliery sequence and abandoned-mine plan retrieval routes."
+    },
+    {
+      "id": "rec-lillydale-colliery-disasters-1881-1883",
+      "recordType": "archive_slot",
+      "repositoryCode": "HANSARD",
+      "archiveReference": "C.3241 (Durham RO D/DMA 21/1/10) · C.4078 p. 34 Acc. 34 (D/DMA 21/1/12) · NMRS & DMM u1881-03 / u44602",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "HM Inspectors of Mines Reports C.3241 (1881, Durham RO D/DMA 21/1/10) & C.4078 (1883, p. 34 Accident No. 34, D/DMA 21/1/12); Hansard 13 May 1881; NMRS & Durham Mining Museum (u1881-03, u44602).",
+      "sourceUrl": "https://nmrs.org.uk/mines-map/accidents-disasters/staffordshire/lillydale-colliery-inrush-and-explosion-hanley-1881/",
+      "sourceIds": [
+        "mines_inspector_1881_c3241",
+        "mines_inspector_1883_c4078",
+        "hansard_1881_lilly_dale",
+        "nmrs_1881_lillydale",
+        "dmm_1883_lillydale_u44602"
+      ],
+      "transcriptionText": "The 3 May 1881 Lillydale Colliery inrush and explosion caused 9 fatalities (corroborated by NMRS and Durham Mining Museum u1881-03, updating the 13 May 1881 Hansard interim figure of 'at least 7'; unresolved Tabiner/Phyllis spelling discrepancies noted). Distinct roles are recorded for Abbey Terrace butty Joseph Biddulph and inquest witness William Biddulph (with William's unverified 1890 manager certificate No. 940 lead), alongside 17-year-old Samuel Biddulph and Elizabeth Biddulph at 22 Abbey Terrace in 1890 (Bucknall MIs B55/B68). The inquest was held at the Red Lion Inn (266 Ruxley Road, ~200 m from SJ 906 471). A second fatal accident occurred on 31 December 1883 when W. Moore (aged 15) fell off the cage into the sump (C.4078 p. 34, Accident No. 34, DMM u44602).",
+      "notes": "Upgrades 1881 Lillydale coverage from Hansard's interim count to the corroborated 9 fatalities and documents the 1883 fatality and Durham RO C.3241 / C.4078 retrieval routes."
+    },
+    {
+      "id": "rec-leek-road-1930s-1950s-archival-routes",
+      "recordType": "archive_slot",
+      "repositoryCode": "SHC",
+      "archiveReference": "TNA IR 58 / IR 132/6/128 · Nottingham RE/DP/936 item 418 (1940) & RE/DP/775 item 1092 (1953) · 1932 Kelly's / K 4 33 · Staffs Guide No. 9",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "University of Nottingham Manuscripts RE/DP/936 item 418 (1940) & RE/DP/775 item 1092 (1953); 1932 Kelly's Directory of Staffordshire (Midland Ancestors K 4 33); Staffordshire Archive Service Guide to Sources No. 9 (2010); TNA IR 58 & IR 132/6/128.",
+      "sourceUrl": "https://staffordshirehistorycentre.blog/wp-content/uploads/2023/05/guide-to-sources-no.9-electoral-registers-2010.pdf",
+      "sourceIds": [
+        "nottingham_re_dp_936_418",
+        "nottingham_re_dp_775_1092",
+        "kellys_directory_1932_staffs",
+        "staffs_archive_guide_9_electoral",
+        "tna_ir58_valuation",
+        "tna_ir132_plan"
+      ],
+      "transcriptionText": "Additional offline archival lookup routes for resolving 962 Leek Road / Trent Terrace numbering: 1910 Valuation Office Survey (IR 58 / IR 132/6/128), University of Nottingham gas-main plans RE/DP/936 item 418 (1940) and RE/DP/775 item 1092 (1953), 1932 Kelly's Directory of Staffordshire (Midland Ancestors K 4 33), and Staffordshire Archive Service Guide No. 9 confirming Stoke-on-Trent Central 1950s electoral-register holdings (Ward 28, S.I. 1955/172), the City Archives relocation to Potteries Museum & Art Gallery (ST1 3DW), and copying restrictions.",
+      "notes": "Complements the primary archive order list with newly verified 1930s–1950s municipal, utility-plan, and electoral-register routes."
+    },
+    {
+      "id": "lead-toms-wills-1931-1939-leek-road-renumbering",
+      "recordType": "unconfirmed_lead",
+      "repositoryCode": "WEB_SECONDARY",
+      "archiveReference": "Tom's Wills Stoke-on-Trent Card Index (1931–1939, page 3)",
+      "transcriptionStatus": "transcribed",
+      "evidenceConfidence": "unconfirmed",
+      "sourceCitation": "Tom's Wills Stoke-on-Trent Probate Card Index (derivative card-index leads pending original probate calendar verification).",
+      "sourceUrl": "https://www.haine.org.uk/toms_wills/wills_data.php?page=3&parish=Stoke-on-Trent",
+      "sourceIds": [
+        "toms_wills_stoke_index",
+        "stoke_archives_renumbering"
+      ],
+      "transcriptionText": "Derivative 1931–1939 probate card-index leads for Stoke-on-Trent list entries at 940, 946, 976, 978 Trent Terrace (Brereton), 994, and 1108 Leek Road, alongside 14 low-numbered Trent Terrace leads (Nos. 4 to 84A) and 4 Abbey Terrace leads (91, Mayfair, 120). Qualifies earlier categorical statements that 1930s 900-series numbering on Leek Road was disproven, pending verification against original National Probate Calendar entries.",
+      "notes": "Strictly quarantined as derivative card-index leads pending original probate calendar checks; does not establish a verified bay bridge for 962 Leek Road."
+    },
+    {
+      "id": "rec-keele-sneyd-bucknall-deeds-1373-1856",
+      "recordType": "archive_slot",
+      "repositoryCode": "SRO",
+      "archiveReference": "Keele University Special Collections GB 172 S (Sneyd Deeds A–K: items 168, 177–181, 187–189)",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "Keele University Special Collections, Sneyd Family Papers (GB 172 S), Deeds A–K Handlist (1373–1856).",
+      "sourceUrl": "https://www.keele.ac.uk/media/keeleuniversity/academicservices/library/specialcollections/Sneyd%20Deeds%20A%20to%20K%20ocr.pdf",
+      "sourceIds": [
+        "keele_sneyd_deeds_a_k",
+        "hearth_tax_1666"
+      ],
+      "transcriptionText": "Keele Sneyd Family Papers Bucknall deeds (GB 172 S, Deeds A–K): 26 May 1373 gift of messuage formerly held by Randolf the smith of Bucknall (item 168); 1681–1707 Bucknall & Eaves deeds with Shallcrosse variants (items 177–181); 1698 Thomas Brunt husbandman deed (distinct from the 1716 blacksmith pending proof); separate 1758 Samuel Dale farm deed; 1795–1814 Paddock Mill flint-grinding water-mill deed and 1814 sale bill; and 1835–1856 Forrester coalmining and beer shop deeds (items 187–189). Also notes that the 1666 Hearth Tax return (41 chargeable households + 29 exempt) covered Bucknall, Eaves, and Ubberley combined rather than Bucknall village alone.",
+      "notes": "Extends verified Bucknall property and craft documentation back to 1373 and corrects 1666 Hearth Tax geographic scope."
+    },
+    {
+      "id": "rec-keele-sneyd-abbey-hulton-manorial-1680-1922",
+      "recordType": "archive_slot",
+      "repositoryCode": "SRO",
+      "archiveReference": "Keele University Special Collections GB 172 S (NRA List 381: 1517, 1526, 1604, 1607, 1629, 1634, 1815, 1819, 1859, 2000, 2023, 2224, 2251, 2409–2413)",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "Keele University Special Collections, Sneyd Family Papers Estate & Manorial Handlist (GB 172 S, NRA List 381, 1680–1922).",
+      "sourceUrl": "https://www.keele.ac.uk/media/k-web/k-central-services/libraries/specialcollections/pdfs/GB172S%20sneyd%20papers%20estate%20and%20manorial.pdf",
+      "sourceIds": [
+        "keele_sneyd_estate_manorial",
+        "keele_sneyd_collection_overview"
+      ],
+      "transcriptionText": "Keele Sneyd Estate & Manorial records for Abbey Hulton (GB 172 S, NRA List 381): manorial court rolls & estreats (2409–2413, 1729–1840), 1680 rental (1859), tenant list (1604), 1727 timber survey (1607), c. 1760s Trent & Mersey Canal memo (1629), 1772–1775 farm surveys (1634), 1849 & 1873 books of reference (2224, 2251), 1797–1805 weekly coal tonnage returns for Abbey Hulton & Sneyd Green (2000, 2023), 1889–1905 Shelton Iron & Steel lease papers (1517), and 1902–1922 Foxley mines records (1526, 1815, 1819).",
+      "notes": "Provides comprehensive 1680–1922 manorial, agricultural, canal, and coalmining archival retrieval routes for Abbey Hulton."
+    },
+    {
+      "id": "rec-prehistoric-roman-hulton-abbey-evidence-limits",
+      "recordType": "archive_slot",
+      "repositoryCode": "HE",
+      "archiveReference": "Stoke Local Plan Heritage Topic Paper · SMA Monograph 21 (2004) · Tomkinson (1994) · BL Cotton Ch XI/38 (1232)",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "Stoke-on-Trent Local Plan Heritage Topic Paper; Klemperer & Boothroyd (2004, SMA Monograph 21); Tomkinson (1994, ADS 3099471); British Library Cotton Charter XI/38 (1232); Historic England 1021284.",
+      "sourceUrl": "https://www.stoke.gov.uk/download/downloads/id/3417/stoke-on-trent_local_plan_heritage_topic_paper_and_impact_assessment.pdf",
+      "sourceIds": [
+        "stoke_local_plan_heritage_topic_paper",
+        "academic_klemperer_boothroyd_2004",
+        "tomkinson_1994_hulton_abbey_charter",
+        "bl_cotton_ch_xi_38_1232",
+        "historic_england_hulton_abbey",
+        "open_domesday_bucknall"
+      ],
+      "transcriptionText": "Stoke-on-Trent Local Plan Heritage Topic Paper establishes the prehistoric and Roman archaeological baseline and highlights the separate Stoke-on-Trent City HER vs Staffordshire County HER evidence boundaries. Klemperer & Boothroyd (2004, SMA Monograph 21) document 91 excavated individuals, a wax chalice, wooden wands, flax/hemp/hops pollen, and prehistoric flint tools at Hulton Abbey. Domesday notes fiscal 'waste' and the Ketil/Chetel personal-name forms. For Hulton Abbey's foundation, the 1219 monastic arrival is separated from the disputed 1223 charter transcript (challenged as a likely later forgery by Tomkinson 1994 and The Place-Names of Staffordshire vol. II), noting the Parker 1909 p. 8 citation mismatch, independent 1204/1272 de Verdon Bucknall landholding records (without overclaiming an abbey gift), the separate 1232 Mixon/Bradnop grant (BL Cotton Ch XI/38), and the unlocated 1256 royal confirmation.",
+      "notes": "Establishes strict archaeological and diplomatic evidence boundaries for prehistoric, Roman, Domesday, and early Hulton Abbey records."
+    },
+    {
+      "id": "rec-hugh-bourne-dnb-1772-1852",
+      "recordType": "archive_slot",
+      "repositoryCode": "SRO",
+      "archiveReference": "DNB (1885–1900) Vol. 6: Bourne, Hugh · Bucknall Parish Registers (Staffs RO D3381)",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "Dictionary of National Biography (1885–1900), Bourne, Hugh (Wikisource); Bucknall St Mary parish records (Staffs RO D3381); TNA C 54/16760/10 (1867 Bucknall Primitive Methodists).",
+      "sourceUrl": "https://en.wikisource.org/wiki/Dictionary_of_National_Biography%2C_1885-1900/Bourne%2C_Hugh",
+      "sourceIds": [
+        "dnb_hugh_bourne_1885",
+        "sro_d3381_bucknall_st_mary",
+        "tna_c54_16760_10"
+      ],
+      "transcriptionText": "Hugh Bourne (1772–1852), co-founder of Primitive Methodism, was born at Ford Hayes and baptised at Bucknall, anchoring Bucknall's early nonconformist heritage alongside the later 1867 Bucknall Primitive Methodists enrolled Chancery trust deed (TNA C 54/16760/10).",
+      "notes": "Verified biographical anchor from DNB (1885–1900) paired with primary Bucknall parish and Primitive Methodist records."
+    },
+    {
+      "id": "lead-pasttrack-21120-brook-house-local-traditions",
+      "recordType": "unconfirmed_lead",
+      "repositoryCode": "PASTTRACK",
+      "archiveReference": "Staffordshire Past Track 21120 (Local-History Exhibition Leads)",
+      "transcriptionStatus": "transcribed",
+      "evidenceConfidence": "unconfirmed",
+      "sourceCitation": "Staffordshire Past Track ResourceID 21120 (Bucknall local-history exhibition text; primary verification pending).",
+      "sourceUrl": "https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=21120",
+      "sourceIds": [
+        "pasttrack_21120"
+      ],
+      "transcriptionText": "Local-history exhibition leads preserved in Staffordshire Past Track 21120 record Brook House's c. 1636 date and 1974 reconstruction at Knighton, Bucknall Pickled Onion Wakes, John Tomlinson's 1868 school land gift, and traditions of reused Hulton Abbey stone in Bucknall buildings.",
+      "notes": "Explicitly framed as local-history exhibition leads pending independent primary archival verification."
+    },
+    {
+      "id": "rec-thomas-brunt-will-inventory-1716",
+      "recordType": "archive_slot",
+      "repositoryCode": "PASTTRACK",
+      "archiveReference": "Staffordshire Past Track 21373 (7 November 1716)",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "Staffordshire Past Track ResourceID 21373 — Digitized Will and Inventory of Thomas Brunt, Blacksmith of Bucknall (7 November 1716).",
+      "sourceUrl": "https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=21373",
+      "sourceIds": [
+        "pasttrack_21373_brunt_will_1716"
+      ],
+      "transcriptionText": "Digitized 7 November 1716 will and inventory of Bucknall blacksmith Thomas Brunt naming five children — William, Thomas, Mary Rowley, Ellen Whitehurst, and James — and itemising livestock, blacksmith tools, and Michaelmas rent.",
+      "notes": "Primary probate record of an early 18th-century Bucknall craftsman; kept distinct from the 1698 Sneyd deed for Thomas Brunt, husbandman, pending proof of identity."
+    },
+    {
+      "id": "rec-bucknall-tithe-1845-whites-1851",
+      "recordType": "archive_slot",
+      "repositoryCode": "PASTTRACK",
+      "archiveReference": "Past Track 21355 (B/A/15/420, 1845 Tithe Map & Plot 823) · Past Track 21375 (White's 1851 Directory pp. 236–237)",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "Staffordshire Past Track 21355 (1845 Bucknall & Bagnall tithe map exhibition, B/A/15/420); Staffordshire Name Indexes (Plot 823); Staffordshire Past Track 21375 (White's 1851 Directory pp. 236–237).",
+      "sourceUrl": "https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=21355",
+      "sourceIds": [
+        "pasttrack_21355_tithe_1845",
+        "pasttrack_21375_whites_1851",
+        "tna_tithe_1845",
+        "ia_whites_1851_staffs"
+      ],
+      "transcriptionText": "Digitized 1845 Bucknall & Bagnall tithe map exhibition (Past Track 21355, B/A/15/420, 25 KB apportionment transcript) paired with Staffordshire Name Indexes plot-level entry for Plot 823 (John James / Joseph Wilshaw, 16 perches). Visually inspected pages 236–237 of White's 1851 directory (Past Track 21375) confirm 1841 population counts — Bucknall 638, Bagnall 374, Eaves 382, Ubberley 214 (total 1,608) — alongside local trades and inns.",
+      "notes": "Links digitized Past Track 1845 tithe and 1851 directory scans directly to existing TNA tithe and Internet Archive directory records."
     }
   ],
   "followUpTasks": [

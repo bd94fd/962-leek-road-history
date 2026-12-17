@@ -163,7 +163,7 @@ export const TIMELINE_SPATIAL_LAYERS: Readonly<Record<TimelineEraFilter, Timelin
   },
   Georgian: {
     era: 'Georgian',
-    heading: 'Georgian Parish, Caldon Canal & Land Tax (1719–1836)',
+    heading: 'Georgian Parish, Caldon Canal & Land Tax (1716–1836)',
     mapFile: 'commons_1775_yates_north_staffordshire.jpg',
     mapLabel: 'William Yates Map of North Staffordshire (1775)',
     alternateMapFiles: [

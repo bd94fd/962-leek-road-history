@@ -111,7 +111,7 @@ export const LOCAL_STORIES: readonly LocalStory[] = [
     title: 'The Secret WWI Poison Gas Depot',
     hook: 'During the First World War, a quiet sawmill yard just up Leek Road became a top-secret Ministry of Munitions cylinder depot.',
     adventureId: 'coal-mills-secrets',
-    era: '1917–1920',
+    era: '1916–1920',
     landmarkId: 'bucknall-saw-mills-gas-depot',
     heroImageFile: 'commons_2014_leek_road_a5009_abbey_hulton_4074856.jpg',
     galleryImageFiles: [
@@ -121,15 +121,19 @@ export const LOCAL_STORIES: readonly LocalStory[] = [
       'potteries_1900_os_abbey_hulton.jpg',
     ],
     paragraphs: [
-      'Hardly anyone walking past the northern end of Bucknall today guesses what happened here in July 1917. At the height of the First World War, the government’s Ministry of Munitions took over Bucknall Saw Mills—right beside the railway line—and turned it into a National Poison Gas Cylinder Depot.',
-      'Heavy metal cylinders were filled, tested, and loaded onto railway wagons bound for the Western Front. It was nerve-wracking, dangerous work: the official History of the Ministry of Munitions records 459 gas-escape incidents at the Bucknall depot during the war.',
+      'Hardly anyone walking past the northern end of Bucknall today guesses what happened here during the First World War. Beginning with a 1916 contract at Bucknall Saw Mills—right beside the railway line—the government nationalised the site in July 1917 as H.M. Cylinder Depot.',
+      'An all-female processing workforce handled more than 650,000 heavy metal gas cylinders, testing and dispatching them onto railway wagons bound for the Western Front. It was nerve-wracking, hazardous work: the official History of the Ministry of Munitions records 459 gas-escape incidents, and Dr Frank Shufflebotham’s 1920 medical paper confirms dedicated oxygen wards opened at the North Staffordshire Infirmary in October 1918.',
       'Once peace returned, the depot was dismantled. In January 1920, an advert in The Builder magazine offered surplus government cylinders for sale from the "Cylinder Depot, Abbey-road, Hanley, Staffs."—and the yard eventually went back to timber and local trades.',
     ],
     spotToday:
       'Walk north along Leek Road past Heath House Lane toward Abbey Hulton; back in 1917 this stretch was called Abbey Road, and the old sawmill sidings sat right between the road and the railway embankment.',
     didYouKnow:
-      'Staffordshire Record Office still holds 19 original parchment and paper deeds for this exact Bucknall Saw Mills site—and the 1963 and 1964 deeds reflect the conveyancing shift to the renamed Leek Road address (already in civic use by November 1953)!',
+      'A November 2026 peer-reviewed study in the British Journal for Military History (Pringle et al.) traced more than 650,000 cylinders through H.M. Cylinder Depot, Bucknall, alongside 19 surviving Staffordshire Record Office deeds for the Bucknall Saw Mills site!',
     sourceIds: [
+      'bjmh_pringle_2026_cylinder_depot',
+      'rsm_shufflebotham_1920_gas_wards',
+      'tna_wo142_253',
+      'tna_mun5_383_1600_14',
       'hmso_munitions_vol11',
       'tna_d4452_1_1',
       'tna_d4452_1_10',
@@ -144,7 +148,7 @@ export const LOCAL_STORIES: readonly LocalStory[] = [
     title: 'Deep Underground: Coal Miners Beneath Bucknall',
     hook: 'Long before there were streets or parks here, tropical swamps turned into thick black seams of coal—and miners dug deep shafts to fetch it.',
     adventureId: 'coal-mills-secrets',
-    era: '1869–1905',
+    era: '1831–1905',
     landmarkId: 'hanley-bucknall-colliery',
     heroImageFile: 'potteries_1925_adderley_green_colliery.jpg',
     galleryImageFiles: [
@@ -158,15 +162,24 @@ export const LOCAL_STORIES: readonly LocalStory[] = [
       'coal_shallow_workings_2026.png',
     ],
     paragraphs: [
-      'More than 300 million years ago, long before dinosaurs walked the earth, Bucknall was a steamy prehistoric swamp. Layers of fallen giant ferns were squashed into the Pennine Middle Coal Measures—rock packed with rich coal seams that powered Stoke-on-Trent’s famous pottery bottle ovens.',
-      'By 1869, Hanley & Bucknall Colliery (near Fellbrook, just east of Leek Road) was raising coal from deep underground shafts. Miners rode wooden cages down into the dark with safety lamps, while huge winding wheels spun at the pithead and railway wagons queued along the branch line to carry coal away.',
-      'The colliery buildings are long gone, and Bert Bentley photographed the quiet open ground along Abbey Lane in 1964. Yet official 2026 Mining Remediation Authority maps still trace the buried mine shafts and shallow workings sleeping quietly beneath the valley.',
+      'More than 300 million years ago, Bucknall was a steamy prehistoric swamp whose fallen giant ferns became the Pennine Middle Coal Measures. By 1831, coal-masters notices already list William and John Forrister working Bucknall coal, followed in the 1856 and 1884 official Mineral Statistics by collieries at Brownfield, Townsend, Ubberley Hall, Standing’s Bucknall, Hanley & Bucknall, and Lillydale.',
+      'Mining here carried grave danger. On 3 May 1881, an inrush and explosion at Lillydale Colliery killed nine men—with the inquest held nearby at the Red Lion Inn on Ruxley Road and Abbey Terrace’s Biddulph family among those caught in the disaster—followed by a second fatal shaft accident on 31 December 1883 claiming 15-year-old W. Moore.',
+      'The colliery buildings are long gone, and Bert Bentley photographed the quiet open ground along Abbey Lane in 1964. Yet official 2026 Mining Remediation Authority maps and abandoned-mine plans (1890–1922) still trace the buried shafts and shallow workings sleeping quietly beneath the valley.',
     ],
     spotToday:
       'Look east up the slope from Abbey Lane and Bucknall Park—then switch to the Time Travel Map and toggle the underground "Coal Seams & Faults" layer to see where the coal beds run beneath your feet.',
     didYouKnow:
-      'The coal beneath Bucknall is over 310 million years old—older than Tyrannosaurus rex by more than 240 million years!',
+      'The 3 May 1881 Lillydale Colliery disaster claimed nine lives (corroborated by Mines Inspector report C.3241, NMRS, and Durham Mining Museum—updating the interim parliamentary figure of "at least 7" given ten days later).',
     sourceIds: [
+      'pasttrack_16477_1831_coal_masters',
+      'mineral_statistics_1856_bucknall',
+      'mining_mineral_statistics_1884_c4430',
+      'mines_inspector_1881_c3241',
+      'mines_inspector_1883_c4078',
+      'nmrs_1881_lillydale',
+      'dmm_1883_lillydale_u44602',
+      'keele_sneyd_s2138_lillydale',
+      'nsmg_lillydale_abandoned_plans',
       'hoc_return_1869_colliery',
       'tna_bt31_1963_8315',
       'mining_journal_1885_colliery',
@@ -248,13 +261,13 @@ export const LOCAL_STORIES: readonly LocalStory[] = [
     ],
     paragraphs: [
       'During the Second World War, blackout curtains covered every window along Leek Road so enemy bombers flying overhead could not spot the factories, railways, and collieries of Stoke-on-Trent.',
-      'On 23 August 1942, the war landed right on Bucknall’s doorstep. A German bomb plunged into a field directly behind Heath House Lane—just a short walk from Leek Road—blasting a deep, muddy crater into the grass and rattling tiles and glass on the surrounding houses.',
-      'The next morning, civil defence photographers arrived to record the scene you can see here. Amazingly, even though nearby homes were damaged by the blast, Staffordshire Past Track records no recorded casualties.',
+      'On 23 August 1942, the war landed right on Bucknall’s doorstep. A German bomb plunged into a field directly behind Heath House Lane—just a short walk from Leek Road—blasting a deep crater into the ground and damaging nearby houses.',
+      'Staffordshire Past Track (Ref. 21244) preserves this wartime photograph alongside David Salt’s attributed recollection of sheltering in an Anderson shelter during the raid and the local belief that the aircraft had been aiming for the British Aluminium Works at Milton.',
     ],
     spotToday:
       'Walk up to Heath House Lane and look out across the open green ground behind the houses—it is hard to picture a wartime bomb crater where birds and walkers pass peacefully today.',
     didYouKnow:
-      'The Staffordshire Past Track archive (Ref. 21244) preserves this wartime photograph showing blast damage to houses near Heath House Lane on 23 August 1942, with no recorded casualties.',
+      'Staffordshire Past Track (Ref. 21244) pairs this 23 August 1942 photograph with David Salt’s recollection of waiting out the blast in an Anderson shelter and believing the bomber aimed at the British Aluminium Works at Milton.',
     sourceIds: ['pasttrack_21244'],
   },
   {
@@ -262,7 +275,7 @@ export const LOCAL_STORIES: readonly LocalStory[] = [
     title: 'The Medieval Monks of Hulton Abbey',
     hook: 'Walk 20 minutes up the valley and you can step right inside the stone ruins of an 800-year-old monastery.',
     adventureId: 'abbey-village',
-    era: '1223–1538',
+    era: '1219–1538',
     landmarkId: 'hulton-abbey-scheduled-monument',
     heroImageFile: 'commons_2017_hulton_abbey_5487625.jpg',
     galleryImageFiles: [
@@ -275,16 +288,19 @@ export const LOCAL_STORIES: readonly LocalStory[] = [
       'commons_1883_1894_os_six_inch_staffs_012_se.jpg',
     ],
     paragraphs: [
-      'In the year 1223—when knights wore chainmail and King Henry III was still a teenager—a local baron named Henry de Audley founded Hulton Abbey right beside the River Trent. He invited Cistercian monks, who wore simple undyed wool robes and built peaceful abbeys in quiet river valleys.',
-      'The monks were far from idle. Royal charters confirm they ran a water-mill, farmed sheep across Bucknall, dug early surface coal from the hillsides, and kept carefully stocked fishponds along the Trent so they always had fish for Friday suppers.',
-      'Hulton Abbey stood for more than 300 years until King Henry VIII closed England’s monasteries in 1538. Today its excavated stone foundations sit in open parkland—a protected Scheduled Monument where you can still trace the giant abbey church and cloister on foot.',
+      'Cistercian monks arrived beside the River Trent at Hulton Abbey in 1219 under the local baron Henry de Audley. Although a famous 1223 foundation charter transcript was long quoted, historians (including Tomkinson 1994 and The Place-Names of Staffordshire vol. II) now treat that 1223 text as a likely later forgery, separating the 1219 arrival from later grants such as the separate 1232 Mixon/Bradnop charter (BL Cotton Ch XI/38).',
+      'Archaeology reveals far more than legends: excavations published by Klemperer & Boothroyd (2004, SMA Monograph 21) uncovered 91 medieval burials, a wax chalice, wooden burial wands, pollen from flax, hemp, and hops, and even prehistoric flint tools beneath the abbey grounds—alongside evidence of medieval fishponds and valley farming.',
+      'Hulton Abbey stood for more than 300 years until the abbot and eight monks signed the surrender deed in September 1538. Today its excavated stone foundations sit in open parkland—a protected Scheduled Monument where you can still trace the abbey church and cloister on foot.',
     ],
     spotToday:
       'Walk around the low stone walls of the abbey ruins in Abbey Hulton and look for the street name "Fishpond Way" nearby—it remembers the medieval monks’ fishponds!',
     didYouKnow:
-      'Hulton Abbey’s monks were some of the very first coal miners in North Staffordshire, digging coal from the Bucknall hills more than 700 years ago!',
+      'Archaeologists excavating Hulton Abbey (Klemperer & Boothroyd 2004) found 91 individuals, a rare wax chalice, wooden wands, and pollen from flax, hemp, and hops—plus prehistoric flint tools predating the monks by millennia!',
     sourceIds: [
       'historic_england_hulton_abbey',
+      'academic_klemperer_boothroyd_2004',
+      'tomkinson_1994_hulton_abbey_charter',
+      'bl_cotton_ch_xi_38_1232',
       'vch_staffs_vol3_hulton_abbey',
       'vch_staffs_vol8_hulton',
       'vch_staffs_vol8',
@@ -347,19 +363,21 @@ export const LOCAL_STORIES: readonly LocalStory[] = [
       'commons_2017_across_trent_valley_5579837.jpg',
     ],
     paragraphs: [
-      'Bucknall is much older than the streets of Stoke-on-Trent around it. Back in 1086, William the Conqueror’s inspectors wrote it into the Domesday Book as "Buchenole"—a tiny farming village tucked above the River Trent.',
-      'In 1718, villagers built St Mary the Virgin parish church (later rebuilt in 1856 by Hanley architects Ward & Son). The very next year, in 1719, a generous local man named William Shallcross left money in his will—paid from the rent of Blakelow Farm—so 12 poor Bucknall children could learn to read and write for free.',
-      'As the village grew in Victorian times, the school was rebuilt in 1868 by Henry Ward (the very same architect who designed Stoke Town Hall) on land conveyed under an enrolled Chancery charitable trust deed (TNA C 54/16824/2). Generations of Bucknall children walked up the hill to lessons beneath the church bells.',
+      'Bucknall is much older than the streets of Stoke-on-Trent around it. Back in 1086, William the Conqueror’s inspectors wrote it into the Domesday Book as "Buchenole"—and by 1718 villagers built St Mary the Virgin parish church (later rebuilt in 1856 by Hanley architects Ward & Son), where Hugh Bourne (1772–1852), co-founder of Primitive Methodism born at Ford Hayes, was baptised.',
+      'In 1719, a local benefactor named William Shallcross (spelled Shallcrosse/Shawcross in early deeds) left money in his will—paid from the rent of Blakelow Farm—so 12 poor Bucknall children could learn to read and write for free. As the village grew, the school was rebuilt in 1868 by Henry Ward (architect of Stoke Town Hall) under an enrolled Chancery charitable trust deed (TNA C 54/16824/2).',
+      'Local-history exhibition notes preserved on Staffordshire Past Track (Ref. 21120) also collect village traditions awaiting primary verification—including timber-framed Brook House (traditionally dated c. 1636 and reconstructed at Knighton in 1974), Bucknall Pickled Onion Wakes, John Tomlinson’s 1868 school land gift, and stories of reused Hulton Abbey stone.',
     ],
     spotToday:
       'Climb the gentle hill up to St Mary’s Church in Bucknall—look back across the valley from the ridge to see how the old hilltop village watched over the river, railway, and canal below.',
     didYouKnow:
-      'In the 1666 Hearth Tax roll, the whole of Bucknall village had just 41 tax-paying households—and the biggest house in the village belonged to John Beech, who had 5 fireplaces!',
+      'In the 1666 Hearth Tax roll, 41 chargeable households (plus 29 exempt) covered Bucknall, Eaves, and Ubberley combined—not Bucknall village alone—with John Beech assessed on 5 hearths!',
     sourceIds: [
       'open_domesday_bucknall',
       'hearth_tax_1666',
       'tna_e179_344_556',
       'tna_e179_344_562',
+      'dnb_hugh_bourne_1885',
+      'pasttrack_21120',
       'sro_bv6_b28',
       'tna_c54_16824_2',
       'sro_d3272_1_21_2',

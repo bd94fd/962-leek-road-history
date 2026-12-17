@@ -243,4 +243,36 @@ export const OVERVIEW_SOURCES = {
     archiveRef: 'Conservation Area Ref 21 (entity 44014432)',
     url: 'https://www.planning.data.gov.uk/entity/44014432',
   },
+  toms_wills_stoke_index: {
+    id: 'toms_wills_stoke_index',
+    label:
+      'Tom’s Wills Stoke-on-Trent Probate Card Index (1931–1939 Leek Road, Trent Terrace & Abbey Terrace Leads)',
+    repository: 'Tom’s Wills Online Index (Derivative)',
+    sourceTier: 'secondary',
+    archiveRef: 'Tom’s Wills Stoke-on-Trent Index (page 3)',
+    url: 'https://www.haine.org.uk/toms_wills/wills_data.php?page=3&parish=Stoke-on-Trent',
+    accessNote:
+      'Derivative card-index leads pending original probate calendar checks: 1931–1939 entries at 940, 946, 976, 978 Trent Terrace (Brereton), 994, and 1108 Leek Road, plus 14 low-numbered Trent Terrace leads (4 to 84A) and 4 Abbey Terrace leads (91, Mayfair, 120).',
+  },
+  nottingham_re_dp_936_418: {
+    id: 'nottingham_re_dp_936_418',
+    label:
+      'University of Nottingham Manuscripts — 1940 Gas-Main Plan (RE/DP/936 item 418, Leek Road / Bucknall Corridor)',
+    repository: 'University of Nottingham Manuscripts and Special Collections',
+    sourceTier: 'primary',
+    archiveRef: 'RE/DP/936 item 418 (1940)',
+    url: 'https://mss-cat.nottingham.ac.uk/CALMVIEW/TreeBrowse.aspx?field=RefNo&key=RE%2FDP%2F936&src=CalmView.Catalog',
+    accessNote:
+      'Offline 1940 gas-main plan catalogued in CalmView (RE/DP/936 item 418); key archival route for 1930s–1940s Leek Road / Trent Terrace numbering.',
+  },
+  staffs_archive_guide_9_electoral: {
+    id: 'staffs_archive_guide_9_electoral',
+    label: 'Staffordshire Archive Service Guide to Sources No. 9: Electoral Registers (2010)',
+    repository: 'Staffordshire History Centre / Archive Service',
+    sourceTier: 'official',
+    archiveRef: 'Guide to Sources No. 9 (Ward 28, S.I. 1955/172)',
+    url: 'https://staffordshirehistorycentre.blog/wp-content/uploads/2023/05/guide-to-sources-no.9-electoral-registers-2010.pdf',
+    accessNote:
+      'Confirms Stoke-on-Trent Central 1950s electoral-register holdings (Ward 28, S.I. 1955/172), Stoke-on-Trent City Archives move to Potteries Museum & Art Gallery (ST1 3DW), and copying restrictions.',
+  },
 } satisfies Record<string, SourceRecord>;

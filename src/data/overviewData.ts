@@ -66,14 +66,17 @@ export const KEY_FACTS: KeyFact[] = [
 export const AUDIT_CORRECTIONS: AuditCorrection[] = [
   {
     premise: '900s even numbering was active in the 1930s (1939 Register under 962 Leek Road)',
-    verdict: 'Disproven',
+    verdict: 'Qualified / Under Review',
     reality:
-      'Stoke-on-Trent street-renaming tables prove Trent Terrace, Abbey Terrace, Abbey Road and Winton Terrace were absorbed into Leek Road and renumbered (R) in the early 1950s. Six confirmed 1911–1960 residents carried low mixed odd/even numbers spanning Nos. 16–81.',
+      'Stoke-on-Trent street-renaming tables record Trent Terrace, Abbey Terrace, Abbey Road and Winton Terrace being absorbed into Leek Road and renumbered (R) in the early 1950s, and six confirmed 1911–1960 residents carried low mixed odd/even numbers spanning Nos. 16–81. However, 1930s 900-series numbering on Leek Road cannot be categorically dismissed: derivative 1931–1939 Tom’s Wills Stoke-on-Trent probate card-index leads (pending original probate calendar checks) list 940, 946, 976, 978 Trent Terrace (Brereton), 994, and 1108 Leek Road alongside 14 low-numbered Trent Terrace leads (4 to 84A) and 4 Abbey Terrace leads (91, Mayfair, 120). Definitive resolution requires offline archival checks (TNA IR 58 / IR 132/6/128, 1940 & 1953 gas-main plans RE/DP/936 item 418 & RE/DP/775 item 1092, 1932 Kelly’s Directory / Midland Ancestors K 4 33, and 1950s Ward 28 electoral registers per Staffs Archive Guide No. 9).',
     sourceIds: [
       'thepotteries_renaming',
       'ia_john_bull_1913',
       'london_gazette_1923_dutton',
       'stoke_archives_renumbering',
+      'toms_wills_stoke_index',
+      'nottingham_re_dp_936_418',
+      'staffs_archive_guide_9_electoral',
     ],
   },
   {
