@@ -1,9 +1,10 @@
-import { fireEvent, render, screen, within } from '@testing-library/react';
+import { act, fireEvent, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 import { TIMELINE } from '../data/timelineData';
 import { TIMELINE_SPATIAL_LAYERS } from '../data/timelineSpatialLayers';
 import { getTimelineRecordId } from '../utils/recordIds';
+import { PrintModeContext } from './PrintModeContext';
 import TimelineTab from './TimelineTab';
 
 describe('TimelineTab — era-scoped synchronized map plate override', () => {
@@ -122,5 +123,97 @@ describe('TimelineTab — era-scoped synchronized map plate override', () => {
     expect(within(mapPanel).getAllByRole('img')[0].getAttribute('src') ?? '').toContain(
       medievalPrimary.replace(/\.[^.]+$/, '')
     );
+  });
+
+  it('syncs --sticky-subbar-height via ResizeObserver, clears in print mode, and cleans up on unmount (WCAG 2.4.11)', () => {
+    const callbacks: Array<{ cb: ResizeObserverCallback; targets: Element[] }> = [];
+    const disconnectMock = vi.fn();
+    const observeMock = vi.fn();
+
+    class MockResizeObserver {
+      private entry: { cb: ResizeObserverCallback; targets: Element[] };
+      constructor(cb: ResizeObserverCallback) {
+        this.entry = { cb, targets: [] };
+        callbacks.push(this.entry);
+      }
+      observe = (target: Element) => {
+        this.entry.targets.push(target);
+        observeMock(target);
+      };
+      unobserve = vi.fn();
+      disconnect = disconnectMock;
+    }
+
+    vi.stubGlobal('ResizeObserver', MockResizeObserver);
+    const rectSpy = vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockReturnValue({
+      width: 1200,
+      height: 114,
+      top: 57,
+      left: 0,
+      bottom: 171,
+      right: 1200,
+      x: 0,
+      y: 57,
+      toJSON: () => ({}),
+    });
+
+    try {
+      const { rerender, unmount } = render(
+        <PrintModeContext.Provider value={false}>
+          <TimelineTab />
+        </PrintModeContext.Provider>
+      );
+
+      const stickyBar = screen.getByTestId('timeline-sticky-era-bar');
+      expect(observeMock).toHaveBeenCalledWith(stickyBar);
+      expect(document.documentElement.style.getPropertyValue('--sticky-subbar-height')).toBe(
+        '114px'
+      );
+
+      // Simulate height change (e.g., 200% text zoom or wrapped era pills)
+      rectSpy.mockReturnValue({
+        width: 760,
+        height: 148,
+        top: 57,
+        left: 0,
+        bottom: 205,
+        right: 760,
+        x: 0,
+        y: 57,
+        toJSON: () => ({}),
+      });
+      const stickyBarObserver = callbacks.find((entry) => entry.targets.includes(stickyBar));
+      act(() => {
+        stickyBarObserver?.cb([], {} as ResizeObserver);
+      });
+      expect(document.documentElement.style.getPropertyValue('--sticky-subbar-height')).toBe(
+        '148px'
+      );
+
+      // Print mode clears --sticky-subbar-height
+      rerender(
+        <PrintModeContext.Provider value={true}>
+          <TimelineTab />
+        </PrintModeContext.Provider>
+      );
+      expect(document.documentElement.style.getPropertyValue('--sticky-subbar-height')).toBe('');
+
+      // Restore normal mode and verify unmount cleanup
+      rerender(
+        <PrintModeContext.Provider value={false}>
+          <TimelineTab />
+        </PrintModeContext.Provider>
+      );
+      expect(document.documentElement.style.getPropertyValue('--sticky-subbar-height')).toBe(
+        '148px'
+      );
+
+      unmount();
+      expect(disconnectMock).toHaveBeenCalled();
+      expect(document.documentElement.style.getPropertyValue('--sticky-subbar-height')).toBe('');
+    } finally {
+      rectSpy.mockRestore();
+      vi.unstubAllGlobals();
+    }
   });
 });

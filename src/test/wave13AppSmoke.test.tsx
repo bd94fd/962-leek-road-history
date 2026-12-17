@@ -164,7 +164,7 @@ describe('Wave 13 App-level shell smoke tests', () => {
     try {
       render(<App />);
       const printTrailBtns = await screen.findAllByRole('button', {
-        name: /Print Trail:/i,
+        name: /Print Trail —/i,
       });
       expect(printTrailBtns.length).toBeGreaterThan(0);
       await user.click(printTrailBtns[0]);

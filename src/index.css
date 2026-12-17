@@ -77,7 +77,11 @@
 
 @layer base {
   html {
-    scroll-padding-top: calc(var(--sticky-nav-height, 57px) + 16px);
+    scroll-padding-top: calc(
+      var(--sticky-nav-height, 57px) +
+      var(--sticky-subbar-height, 0px) +
+      16px
+    );
     scroll-padding-bottom: calc(var(--mobile-bottom-nav-height, 75px) + 16px);
   }
 
@@ -246,7 +250,7 @@ dialog.lightbox-dialog[open]::backdrop {
 }
 
 .scroll-target-record {
-  scroll-margin-top: calc(var(--sticky-nav-height, 57px) + 20px);
+  scroll-margin-top: calc(var(--sticky-nav-height, 57px) + var(--sticky-subbar-height, 0px) + 20px);
 }
 
 @keyframes archive-fade-in {

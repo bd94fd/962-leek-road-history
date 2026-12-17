@@ -65,7 +65,7 @@ describe('Wave 23 — UX Resilience, Responsive Layout & 100% Photo Coverage', (
       />
     );
 
-    const printBtn = screen.getByRole('button', { name: 'Print Trail: Trains & Canal Walk' });
+    const printBtn = screen.getByRole('button', { name: 'Preparing… — Trains & Canal Walk' });
     expect(printBtn.textContent).toContain('Preparing…');
     expect(printBtn.hasAttribute('disabled')).toBe(true);
     expect(printBtn.getAttribute('aria-busy')).toBe('true');

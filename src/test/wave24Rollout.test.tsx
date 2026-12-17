@@ -241,7 +241,9 @@ describe('Wave 24 — Sync #6 historical accuracy, storytelling reconciliation &
     fireEvent.doubleClick(beforeStage);
     expect(onSelectImage).not.toHaveBeenCalled();
 
-    const zoomThenBtn = screen.getByRole('button', { name: /Open full-screen historic plate/i });
+    const zoomThenBtn = screen.getByRole('button', {
+      name: /^Zoom Then — open full-screen historic plate/i,
+    });
     await user.click(zoomThenBtn);
     expect(onSelectImage).toHaveBeenCalledTimes(1);
 

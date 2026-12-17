@@ -591,6 +591,43 @@ export default function TimelineTab({
     activeMapFile !== spatialLayer.mapFile && activePlatePins.length === 0;
 
   const hasFilters = selectedEra !== 'All' || keyword.trim().length > 0;
+  const stickyEraBarRef = useRef<HTMLDivElement | null>(null);
+
+  // Sync CSS custom property --sticky-subbar-height with sticky era bar height (WCAG 2.4.11)
+  useEffect(() => {
+    if (typeof document === 'undefined') return;
+    if (isPrinting) {
+      document.documentElement.style.removeProperty('--sticky-subbar-height');
+      return;
+    }
+
+    const bar = stickyEraBarRef.current;
+    if (!bar) return;
+
+    const syncStickySubbarHeight = () => {
+      const measured = Math.ceil(bar.getBoundingClientRect().height);
+      if (measured > 0) {
+        document.documentElement.style.setProperty('--sticky-subbar-height', `${measured}px`);
+      } else {
+        document.documentElement.style.removeProperty('--sticky-subbar-height');
+      }
+    };
+
+    syncStickySubbarHeight();
+
+    let observer: ResizeObserver | null = null;
+    if (typeof ResizeObserver !== 'undefined') {
+      observer = new ResizeObserver(syncStickySubbarHeight);
+      observer.observe(bar);
+    }
+    window.addEventListener('resize', syncStickySubbarHeight);
+
+    return () => {
+      observer?.disconnect();
+      window.removeEventListener('resize', syncStickySubbarHeight);
+      document.documentElement.style.removeProperty('--sticky-subbar-height');
+    };
+  }, [isPrinting]);
 
   return (
     <section className="bg-white rounded-xl border border-[#DFD8CC] p-6 space-y-5">
@@ -618,6 +655,7 @@ export default function TimelineTab({
 
       {/* Sticky Era Filter & Density Strip */}
       <div
+        ref={stickyEraBarRef}
         data-testid="timeline-sticky-era-bar"
         className="print-hidden sticky top-0 md:top-[var(--sticky-nav-height,57px)] z-20 -mx-6 px-6 py-2.5 bg-white/95 backdrop-blur-sm border-y border-[#DFD8CC] space-y-2"
       >
@@ -909,7 +947,7 @@ export default function TimelineTab({
                                   />
                                   <span
                                     data-placement={placement}
-                                    className={`absolute ${getPinLabelPositionClasses(placement)} px-1.5 py-0.5 rounded text-[10px] font-mono-ref font-semibold shadow whitespace-nowrap transition-transform group-hover:scale-105 group-focus-visible:ring-2 group-focus-visible:ring-[#2B3A4A] ${
+                                    className={`absolute ${getPinLabelPositionClasses(placement)} px-1.5 py-0.5 rounded text-[10px] font-mono-ref font-semibold shadow whitespace-nowrap transition-transform group-hover:scale-105 group-focus-visible:ring-2 group-focus-visible:ring-[#F8F5EE] group-focus-visible:outline-2 group-focus-visible:outline-offset-2 group-focus-visible:outline-[#1E1C1A] ${
                                       isActivePin
                                         ? 'bg-[#9E3B2E] text-white ring-2 ring-white'
                                         : 'bg-[#1E1C1A]/85 text-white group-hover:bg-[#9E3B2E]'

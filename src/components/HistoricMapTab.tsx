@@ -122,6 +122,7 @@ import {
 } from '../utils/walkingDistance';
 import { useWalkPassport } from '../utils/walkPassport';
 import { CitationList } from './CitationList';
+import { CopyActionButton } from './CopyActionButton';
 import { EmptyFilterState } from './EmptyFilterState';
 import HistoricMapPrintSummary from './HistoricMapPrintSummary';
 import { MapStatusBanner } from './MapStatusBanner';
@@ -315,8 +316,13 @@ const LiveOsgbReadout = memo(function LiveOsgbReadout({
       <span className="tabular-nums">
         {coords.lat.toFixed(5)}, {coords.lon.toFixed(5)}
       </span>
-      <button
-        type="button"
+      <CopyActionButton
+        copied={copiedCoords}
+        idleLabel="Copy"
+        idleContext="OSGB36 grid reference and coordinates"
+        copiedContext="OSGB36 grid reference and coordinates"
+        idleIcon={<Copy className="w-3 h-3" aria-hidden="true" />}
+        copiedIcon={<Check className="w-3 h-3 text-[#2B593F]" aria-hidden="true" />}
         onClick={() => {
           const latest = coordsRef.current;
           const grid = wgs84ToOsgb36GridRef(latest.lat, latest.lon, 8) ?? CORRIDOR_CENTER.gridRef;
@@ -328,16 +334,8 @@ const LiveOsgbReadout = memo(function LiveOsgbReadout({
             }
           });
         }}
-        aria-label="Copy OSGB36 grid reference and coordinates"
         className="inline-flex items-center gap-0.5 min-h-[32px] sm:min-h-[28px] px-2 sm:px-1.5 py-0.5 rounded bg-[#F7F4EE] hover:bg-[#EFEAE0] text-[#2B3A4A] cursor-pointer"
-      >
-        {copiedCoords ? (
-          <Check className="w-3 h-3 text-[#2B593F]" aria-hidden="true" />
-        ) : (
-          <Copy className="w-3 h-3" aria-hidden="true" />
-        )}
-        <span>{copiedCoords ? 'Copied' : 'Copy'}</span>
-      </button>
+      />
     </div>
   );
 });
@@ -3904,7 +3902,7 @@ function HistoricMapTab({
             <button
               type="button"
               onClick={() => handleSelectLandmark(nearestStop.stop, { scrollAndFocus: false })}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[36px] rounded-full bg-white text-[#1F5E5B] border border-[#1F5E5B]/40 hover:bg-[#F8F5EE] font-semibold cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[36px] rounded-full bg-white text-[#1F5E5B] border border-[#1F5E5B] hover:bg-[#F8F5EE] font-semibold cursor-pointer"
             >
               <Footprints className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
               <span>
@@ -4193,7 +4191,7 @@ function HistoricMapTab({
                       className={`inline-flex items-center gap-1 px-2.5 py-1 min-h-[32px] rounded-full text-[11px] font-semibold border transition-colors cursor-pointer ${
                         isSpotted(activeTourStop.id)
                           ? 'bg-[#3E5C45] text-white border-[#3E5C45]'
-                          : 'bg-[#F8F5EE] text-[#3E5C45] border-[#3E5C45]/50 hover:bg-white'
+                          : 'bg-[#F8F5EE] text-[#3E5C45] border-[#3E5C45] hover:bg-white'
                       }`}
                     >
                       {isSpotted(activeTourStop.id) ? (
@@ -4385,7 +4383,7 @@ function HistoricMapTab({
                         className={`inline-flex items-center gap-1 px-2.5 py-1 min-h-[32px] rounded-full text-[11px] font-semibold border transition-colors cursor-pointer ${
                           isSpotted(selectedLandmarkStory.id)
                             ? 'bg-[#3E5C45] text-white border-[#3E5C45]'
-                            : 'bg-[#F8F5EE] text-[#3E5C45] border-[#3E5C45]/50 hover:bg-white'
+                            : 'bg-[#F8F5EE] text-[#3E5C45] border-[#3E5C45] hover:bg-white'
                         }`}
                       >
                         {isSpotted(selectedLandmarkStory.id) ? (
@@ -4482,7 +4480,7 @@ function HistoricMapTab({
                       <PlateTriggerButton
                         onClick={() => onSelectImage(selectedGalleryItem, GALLERY_ITEMS)}
                         srOnlyText={`: ${selectedGalleryItem.caption}`}
-                        className="flex items-center justify-center w-full bg-[#EFEAE0] p-2 border-b border-[#DFD8CC] relative group cursor-pointer focus-visible:outline-[#2B3A4A] focus-visible:outline-offset-[-3px]"
+                        className="flex items-center justify-center w-full bg-[#EFEAE0] p-2 border-b border-control-border relative group cursor-pointer focus-visible:outline-[#2B3A4A] focus-visible:outline-offset-[-3px]"
                       >
                         <ResponsivePicture
                           file={selectedGalleryItem.file}

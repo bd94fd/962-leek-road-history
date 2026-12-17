@@ -37,6 +37,7 @@ import {
   parseHashStateWithDiagnostics,
   type TabId,
 } from './utils/hashState';
+import { isEditableTarget, isGlobalSearchShortcut } from './utils/keyboardShortcuts';
 import { loadAllSources } from './utils/lazySources';
 import { prefersReducedMotion } from './utils/motion';
 import { createRetryableLazy } from './utils/retryableLazy';
@@ -439,21 +440,11 @@ export default function App() {
     }
   }, [activeTab]);
 
-  // Ensure Ctrl+K / Cmd+K or / expands mobile search only when focus is not in an editable field
+  // Ensure Ctrl+K / Cmd+K expands and focuses global archive search outside editable fields (WCAG 2.1.4)
   useEffect(() => {
     const handleShortcut = (event: KeyboardEvent) => {
-      const isSearchShortcut =
-        ((event.metaKey || event.ctrlKey) && !event.altKey && event.key.toLowerCase() === 'k') ||
-        (event.key === '/' && !event.metaKey && !event.ctrlKey && !event.altKey);
-      if (isSearchShortcut) {
-        const target = event.target as HTMLElement | null;
-        const tag = target?.tagName;
-        if (
-          tag === 'INPUT' ||
-          tag === 'TEXTAREA' ||
-          tag === 'SELECT' ||
-          target?.isContentEditable
-        ) {
+      if (isGlobalSearchShortcut(event)) {
+        if (isEditableTarget(event.target)) {
           return;
         }
         event.preventDefault();

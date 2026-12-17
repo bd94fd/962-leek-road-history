@@ -14,6 +14,7 @@ import {
 } from 'lucide-react';
 import {
   type ChangeEvent,
+  type KeyboardEvent as ReactKeyboardEvent,
   useCallback,
   useContext,
   useEffect,
@@ -133,10 +134,29 @@ export default function ChecklistTab({
   const searchInputRef = useRef<HTMLInputElement | null>(null);
   const restoreInputRef = useRef<HTMLInputElement | null>(null);
   const manageMenuRef = useRef<HTMLDivElement | null>(null);
+  const manageTriggerRef = useRef<HTMLButtonElement | null>(null);
+  const confirmResetBtnRef = useRef<HTMLButtonElement | null>(null);
+  const pendingMenuFocusRef = useRef<'first' | 'last'>('first');
+  const restoreManageTriggerOnResetExitRef = useRef(false);
   const lastQueryFocusNonceRef = useRef(0);
 
   useEffect(() => {
     if (!manageMenuOpen) return;
+    const focusMenuItem = () => {
+      const items = Array.from(
+        manageMenuRef.current?.querySelectorAll<HTMLElement>('[role="menuitem"]') ?? []
+      );
+      if (items.length === 0) return;
+      const target = pendingMenuFocusRef.current === 'last' ? items[items.length - 1] : items[0];
+      target?.focus();
+    };
+    let rafId: number | null = null;
+    if (typeof window !== 'undefined' && typeof window.requestAnimationFrame === 'function') {
+      rafId = window.requestAnimationFrame(focusMenuItem);
+    } else {
+      focusMenuItem();
+    }
+
     const handlePointerDown = (event: MouseEvent) => {
       if (manageMenuRef.current && !manageMenuRef.current.contains(event.target as Node)) {
         setManageMenuOpen(false);
@@ -144,16 +164,75 @@ export default function ChecklistTab({
     };
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
+        event.preventDefault();
         setManageMenuOpen(false);
+        manageTriggerRef.current?.focus();
       }
     };
     document.addEventListener('mousedown', handlePointerDown);
     document.addEventListener('keydown', handleKeyDown);
     return () => {
+      if (rafId !== null) {
+        window.cancelAnimationFrame?.(rafId);
+      }
       document.removeEventListener('mousedown', handlePointerDown);
       document.removeEventListener('keydown', handleKeyDown);
     };
   }, [manageMenuOpen]);
+
+  useEffect(() => {
+    if (confirmingReset) {
+      restoreManageTriggerOnResetExitRef.current = true;
+      confirmResetBtnRef.current?.focus();
+    } else if (restoreManageTriggerOnResetExitRef.current) {
+      restoreManageTriggerOnResetExitRef.current = false;
+      manageTriggerRef.current?.focus();
+    }
+  }, [confirmingReset]);
+
+  const handleManageTriggerKeyDown = useCallback((event: ReactKeyboardEvent<HTMLButtonElement>) => {
+    if (event.key === 'ArrowDown') {
+      event.preventDefault();
+      pendingMenuFocusRef.current = 'first';
+      setManageMenuOpen(true);
+    } else if (event.key === 'ArrowUp') {
+      event.preventDefault();
+      pendingMenuFocusRef.current = 'last';
+      setManageMenuOpen(true);
+    }
+  }, []);
+
+  const handleManageMenuKeyDown = useCallback((event: ReactKeyboardEvent<HTMLDivElement>) => {
+    const items = Array.from(
+      manageMenuRef.current?.querySelectorAll<HTMLElement>('[role="menuitem"]') ?? []
+    );
+    if (items.length === 0) return;
+    const currentIndex = items.indexOf(document.activeElement as HTMLElement);
+
+    if (event.key === 'ArrowDown') {
+      event.preventDefault();
+      const nextIndex = currentIndex >= 0 ? (currentIndex + 1) % items.length : 0;
+      items[nextIndex]?.focus();
+    } else if (event.key === 'ArrowUp') {
+      event.preventDefault();
+      const prevIndex =
+        currentIndex >= 0 ? (currentIndex - 1 + items.length) % items.length : items.length - 1;
+      items[prevIndex]?.focus();
+    } else if (event.key === 'Home') {
+      event.preventDefault();
+      items[0]?.focus();
+    } else if (event.key === 'End') {
+      event.preventDefault();
+      items[items.length - 1]?.focus();
+    } else if (event.key === 'Escape') {
+      event.preventDefault();
+      event.stopPropagation();
+      setManageMenuOpen(false);
+      manageTriggerRef.current?.focus();
+    } else if (event.key === 'Tab') {
+      setManageMenuOpen(false);
+    }
+  }, []);
 
   useEffect(() => {
     if (initialQuery !== undefined) {
@@ -569,6 +648,7 @@ export default function ChecklistTab({
                 <span className="inline-flex items-center gap-1 rounded-lg bg-[#9E3B2E]/10 border border-[#9E3B2E] px-2 py-1 text-xs">
                   <span className="font-mono-ref text-[#9E3B2E]">Clear notes &amp; ticks?</span>
                   <button
+                    ref={confirmResetBtnRef}
                     type="button"
                     onClick={handleConfirmReset}
                     className="px-2 py-0.5 min-h-[28px] rounded bg-[#9E3B2E] text-white font-semibold cursor-pointer"
@@ -586,11 +666,16 @@ export default function ChecklistTab({
               ) : (
                 <div ref={manageMenuRef} className="relative">
                   <button
+                    ref={manageTriggerRef}
                     type="button"
                     aria-haspopup="menu"
                     aria-expanded={manageMenuOpen}
                     aria-controls="checklist-manage-data-menu"
-                    onClick={() => setManageMenuOpen((prev) => !prev)}
+                    onClick={() => {
+                      pendingMenuFocusRef.current = 'first';
+                      setManageMenuOpen((prev) => !prev);
+                    }}
+                    onKeyDown={handleManageTriggerKeyDown}
                     className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[36px] rounded-lg border border-control-border bg-[#F7F4EE] text-[#2B3A4A] text-xs font-semibold hover:bg-[#EFEAE0] cursor-pointer transition-colors"
                   >
                     <SlidersHorizontal className="w-3.5 h-3.5" aria-hidden="true" />
@@ -605,6 +690,7 @@ export default function ChecklistTab({
                       id="checklist-manage-data-menu"
                       role="menu"
                       aria-label="Manage checklist data"
+                      onKeyDown={handleManageMenuKeyDown}
                       className="popover-reveal absolute right-0 top-full mt-1.5 z-30 w-52 rounded-xl bg-white border border-control-border shadow-lg p-1.5 space-y-0.5"
                     >
                       <button
@@ -613,6 +699,7 @@ export default function ChecklistTab({
                         onClick={() => {
                           handleExportCsv();
                           setManageMenuOpen(false);
+                          manageTriggerRef.current?.focus();
                         }}
                         className="w-full flex items-center gap-2 px-2.5 py-2 min-h-[36px] rounded-lg text-xs font-medium text-[#1E1C1A] hover:bg-[#EFEAE0] cursor-pointer text-left"
                       >
@@ -625,6 +712,7 @@ export default function ChecklistTab({
                         onClick={() => {
                           handleExportJson();
                           setManageMenuOpen(false);
+                          manageTriggerRef.current?.focus();
                         }}
                         className="w-full flex items-center gap-2 px-2.5 py-2 min-h-[36px] rounded-lg text-xs font-medium text-[#1E1C1A] hover:bg-[#EFEAE0] cursor-pointer text-left"
                       >
@@ -637,6 +725,7 @@ export default function ChecklistTab({
                         onClick={() => {
                           handleDownloadBackup();
                           setManageMenuOpen(false);
+                          manageTriggerRef.current?.focus();
                         }}
                         className="w-full flex items-center gap-2 px-2.5 py-2 min-h-[36px] rounded-lg text-xs font-medium text-[#1E1C1A] hover:bg-[#EFEAE0] cursor-pointer text-left"
                       >
