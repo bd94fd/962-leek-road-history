@@ -17,9 +17,13 @@ export const TIMELINE: TimelineEvent[] = [
     era: 'Deep Time & Early',
     title: 'Bronze Age Barrows & Celtic River Trent ("Trisantona")',
     detail:
-      'Pre-Roman occupation across the North Staffordshire district is attested by Bronze Age barrows (until c. 1400 BC), bronze spearheads and daggers, and enduring Celtic place-names including the River Trent (Trisantona), Lyme (as in Burslem), and Penkhull.',
+      'Pre-Roman occupation across the North Staffordshire district is attested by Bronze Age barrows (until c. 1400 BC), bronze spearheads and daggers, prehistoric flint tools recovered during the Hulton Abbey excavations (Klemperer & Boothroyd 2004, SMA Monograph 21), and enduring Celtic place-names including the River Trent (Trisantona), Lyme (as in Burslem), and Penkhull. Grounded in the Stoke-on-Trent Local Plan Heritage Topic Paper, noting that Stoke-on-Trent City HER and Staffordshire County HER maintain separate archaeological evidence boundaries.',
     landmarkId: 'river-trent-bucknall-park',
-    sourceIds: ['thepotteries_prehistoric_trent'],
+    sourceIds: [
+      'stoke_local_plan_heritage_topic_paper',
+      'academic_klemperer_boothroyd_2004',
+      'thepotteries_prehistoric_trent',
+    ],
   },
   {
     id: 'roman-stoke-rykeneld-trent-vale',
@@ -27,9 +31,9 @@ export const TIMELINE: TimelineEvent[] = [
     era: 'Deep Time & Early',
     title: 'Roman Rykeneld Street & Trent Vale Pottery Kiln',
     detail:
-      'During Roman Britain (1st–4th centuries AD), Rykeneld Street ran from Burton-upon-Trent through Lane End and Wolstanton to the Roman fort at Chesterton and on towards Chester. At Trent Vale on the banks of the River Trent, a Roman pottery kiln was established soon after the conquest—the earliest dated pottery production in the district.',
+      'During Roman Britain (1st–4th centuries AD), Rykeneld Street ran from Burton-upon-Trent through Lane End and Wolstanton to the Roman fort at Chesterton and on towards Chester, while a Roman pottery kiln at Trent Vale on the River Trent marks the earliest dated pottery production in the district. The Stoke-on-Trent Local Plan Heritage Topic Paper frames this Roman baseline and highlights the separate Stoke-on-Trent City HER vs Staffordshire County HER evidence boundaries.',
     landmarkId: 'river-trent-bucknall-park',
-    sourceIds: ['thepotteries_romans_stoke'],
+    sourceIds: ['stoke_local_plan_heritage_topic_paper', 'thepotteries_romans_stoke'],
   },
   {
     id: 'anglo-saxon-bucknall-etymology',
@@ -47,17 +51,17 @@ export const TIMELINE: TimelineEvent[] = [
     era: 'Medieval',
     title: 'Domesday Book — Bucknall ("Buchenole")',
     detail:
-      'Held in 1066 by Ketil of Bucknall and by 1086 directly by King William (Pirehill Hundred, 0.33 geld units, 3 ploughlands).',
+      'Held in 1066 by Ketil (also rendered Chetel) of Bucknall and by 1086 directly by King William (Pirehill Hundred, 0.33 geld units, 3 ploughlands; recorded as fiscal "waste", which in Domesday denotes nil taxable assessment rather than necessarily total depopulation).',
     landmarkId: 'st-mary-the-virgin-church-bucknall',
     sourceIds: ['open_domesday_bucknall'],
   },
   {
     id: '1223-hulton-abbey',
-    year: '1223–1538',
+    year: '1219–1538',
     era: 'Medieval',
-    title: 'Hulton Abbey Cistercian Coal & Fishponds',
+    title: 'Hulton Abbey Cistercian Monastery, Excavations & Evidence Limits',
     detail:
-      'Founded in 1223 by Henry de Audley with Bucknall lands (royal confirmation 1256 citing a mill and fishery); Cistercian monks of Hulton Abbey (Scheduled Monument 1021284) worked surface coal outcrops around Bucknall and maintained fishponds along the River Trent. Later Hulton manor court frankpledge (1611) covered Bucknall, and "Abbey Bridge" carried the Hanley road over the Trent by 1733.',
+      'Cistercian monks arrived at Hulton Abbey (Scheduled Monument 1021284) in 1219 under Henry de Audley; the traditional 1223 foundation charter transcript has been challenged as a likely later forgery by Tomkinson (1994) and The Place-Names of Staffordshire vol. II (noting also the Parker 1909 p. 8 citation mismatch). Independent 1204 and 1272 records document de Verdon landholding in Bucknall without proving an abbey gift; a separate 1232 charter (BL Cotton Ch XI/38) records a Mixon/Bradnop grant, and the cited 1256 royal confirmation remains unlocated. Excavations by Klemperer & Boothroyd (2004, SMA Monograph 21) recovered 91 individuals, a wax chalice, wooden wands, flax/hemp/hops pollen, and prehistoric flint tools. Later Hulton manor court frankpledge (1611) covered Bucknall, and "Abbey Bridge" carried the Hanley road over the Trent by 1733.',
     landmarkId: 'hulton-abbey-scheduled-monument',
     sourceIds: [
       'historic_england_hulton_abbey',
@@ -71,18 +75,21 @@ export const TIMELINE: TimelineEvent[] = [
       'academic_klemperer_boothroyd_2004',
       'academic_lewis_2008_antiquity',
       'academic_wise_1985_hulton_abbey',
+      'tomkinson_1994_hulton_abbey_charter',
+      'bl_cotton_ch_xi_38_1232',
     ],
   },
   {
     id: '1327-early-village-tax-rolls',
     year: '1327–1674',
     era: 'Medieval',
-    title: 'Early Village Tax Rolls',
+    title: 'Early Village Tax Rolls & 1373 Sneyd Bucknall Deed',
     detail:
-      '1327 Lay Subsidy lists 18 taxpayers in "Buckenale". 1666 Hearth Tax records 41 chargeable households (largest: John Beech, 5 hearths) plus 29 non-chargeable, supplemented by Exchequer Hearth Tax exemption certificates for Stoke-upon-Trent including Bucknall and Eaves (14 Oct 1670, TNA E 179/344/556, 25 names) and Bucknall chapelry (5 Jun 1674, TNA E 179/344/562, 20 names, 21 hearths).',
+      '1327 Lay Subsidy (TNA E 179/177/1, "Buckenale", 18 taxpayers; primary manuscript verification of printed transcripts and Shawcross/Shallcross surname variants noted). Keele Sneyd Papers (GB 172 S, Deeds A–K item 168) record a 26 May 1373 gift of a messuage formerly held by Randolf the smith of Bucknall. The 1666 Hearth Tax (TNA E 179/256/31) records 41 chargeable households (largest: John Beech, 5 hearths) plus 29 exempt covering Bucknall, Eaves, and Ubberley combined (not Bucknall village alone), supplemented by Exchequer Hearth Tax exemption certificates for Stoke-upon-Trent including Bucknall and Eaves (14 Oct 1670, TNA E 179/344/556, 25 names) and Bucknall chapelry (5 Jun 1674, TNA E 179/344/562, 20 names, 21 hearths).',
     landmarkId: 'st-mary-the-virgin-church-bucknall',
     sourceIds: [
       'lay_subsidy_1327',
+      'keele_sneyd_deeds_a_k',
       'hearth_tax_1666',
       'pasttrack_21120',
       'tna_e179_344_556',
@@ -103,13 +110,14 @@ export const TIMELINE: TimelineEvent[] = [
     id: '1556-bucknall-water-mills',
     year: '1556–1964',
     era: 'Medieval',
-    title: 'Bucknall Water-Mills & George Edwards’ Flint Mill',
+    title: 'Bucknall Water-Mills, Paddock Mill & George Edwards’ Flint Mill',
     detail:
-      'Water-milling in Bucknall is documented from Tudor Chancery proceedings (TNA C 1/1402/86-89, 1556–1558, Bucknall v Bucknall over a water-mill drowning a coalmine) and a 1608 licence to alienate a water mill and lands across Abbey Hulton, Bucknall, and Milton (Staffs RO D1798/H.M.ASTON/18/14). By 1846 Ridgway/Kinnersley deeds (D3272/1/9/12/1-40) record the Bucknall watermill used for grinding flint, its dam, and Wheatley close, followed by 1854–1862 Bucknall Mill flint-mill leases among Ridgway, Taylor & Pearl, Rigby & Co, and Meakin detailing Pool Bank, Mill Pool, and labourer cottages (D3272/1/15/2/3-5). Later 19th–20th century business records of Geoffrey Edwards & Son, flint grinders (Stoke-on-Trent City Archives SD 1395), link directly to George Edwards’ Flint Mill on the River Trent mill race near Finney Gardens, photographed c.1964 before road realignment.',
+      'Water-milling in Bucknall is documented from Tudor Chancery proceedings (TNA C 1/1402/86-89, 1556–1558, Bucknall v Bucknall over a water-mill drowning a coalmine), a 1608 licence to alienate a water mill and lands across Abbey Hulton, Bucknall, and Milton (Staffs RO D1798/H.M.ASTON/18/14), and Keele Sneyd Papers 1795–1814 deeds and an 1814 sale bill for Paddock Mill flint-grinding water-mill (GB 172 S). By 1846 Ridgway/Kinnersley deeds (D3272/1/9/12/1-40) record the Bucknall watermill used for grinding flint, its dam, and Wheatley close, followed by 1854–1862 Bucknall Mill flint-mill leases among Ridgway, Taylor & Pearl, Rigby & Co, and Meakin detailing Pool Bank, Mill Pool, and labourer cottages (D3272/1/15/2/3-5). Later 19th–20th century business records of Geoffrey Edwards & Son, flint grinders (Stoke-on-Trent City Archives SD 1395), link directly to George Edwards’ Flint Mill on the River Trent mill race near Finney Gardens, photographed c.1964 before road realignment.',
     landmarkId: 'bucknall-flint-mill',
     sourceIds: [
       'tna_c1_1402_86_89',
       'sro_d1798_aston_18_14',
+      'keele_sneyd_deeds_a_k',
       'sro_d3272_1_9_12',
       'sro_d3272_1_15_2_3_5',
       'sca_sd1395_edwards',
@@ -127,14 +135,17 @@ export const TIMELINE: TimelineEvent[] = [
   },
   {
     id: '1672-abbey-hulton-feoffment-land-tax',
-    year: '1672–1853',
+    year: '1672–1922',
     era: 'Medieval',
-    title: 'Abbey Hulton Feoffment, Land Tax & Grade II Abbey Farmhouse',
+    title: 'Abbey Hulton Feoffment, Sneyd Manorial & Colliery Archive & Land Tax',
     detail:
-      'Post-Dissolution landholding across Abbey Hulton is documented in the 11 March 1672/1673 feoffment of Houldin Farm and messuage (Staffs RO D4452/4/12/1), Pirehill North Quarter Sessions Land Tax assessments for Hulton Abbey (1781–1831, Staffs RO Q/RPL/5/47), and the 18 November 1853 London Gazette notice naming "Abbey Hulton otherwise Hulton Abbey" (Issue 21495, pp. 3134–3135), alongside Grade II listed Abbey Farmhouse on Birches Head Road (NHLE 1195823).',
+      'Post-Dissolution landholding across Abbey Hulton and Bucknall is documented in the 11 March 1672/1673 feoffment of Houldin Farm (Staffs RO D4452/4/12/1), Keele Sneyd Family Papers (GB 172 S) covering Bucknall & Eaves Shallcrosse deeds (1681–1707, items 177–181), a 1698 Thomas Brunt husbandman deed (distinct from the 1716 blacksmith pending proof), a 1758 Samuel Dale farm deed, and Abbey Hulton manorial and colliery records (NRA List 381: 1680 rental 1859, tenant list 1604, 1727 timber survey 1607, 1729–1840 court rolls & estreats 2409–2413, c. 1760s Trent & Mersey Canal memo 1629, 1772–1775 farm surveys 1634, 1797–1805 weekly coal tonnage returns for Abbey Hulton & Sneyd Green 2000/2023, 1849 & 1873 books of reference 2224/2251, 1889–1905 Shelton Iron & Steel lease papers 1517, and 1902–1922 Foxley mines records 1526/1815/1819), alongside Quarter Sessions Land Tax rolls (1781–1831, Q/RPL/5/47), the 1853 Gazette notice (Issue 21495), and Grade II Abbey Farmhouse (NHLE 1195823).',
     landmarkId: 'abbey-farmhouse-abbey-hulton',
     sourceIds: [
       'sro_d4452_4_12_1',
+      'keele_sneyd_deeds_a_k',
+      'keele_sneyd_estate_manorial',
+      'keele_sneyd_collection_overview',
       'sro_qrpl_5_47',
       'london_gazette_1853_abbey_hulton_21495',
       'he_listed_1195823',
@@ -142,13 +153,15 @@ export const TIMELINE: TimelineEvent[] = [
   },
   {
     id: '1719-bucknall-school',
-    year: '1719 / 1868',
+    year: '1716 / 1868',
     era: 'Georgian',
-    title: 'Bucknall School Endowment & Rebuilding',
+    title: '1716 Thomas Brunt Will, Bucknall School, Hugh Bourne & Village Heritage',
     detail:
-      'Endowed in 1719 under William Shallcross’s will for 12 poor children (charged on Blakelow Farm, whose 1715–1891 title deeds survive in Staffs RO D3272/1/21/2/1-15) and rebuilt in 1868 by Henry Ward (architect of Stoke Town Hall). Primary Board of Education files (TNA ED 21/15920, ED 21/39686, and ED 21/61010) trace Bucknall Parish and Council School from 1870 to 1939 alongside St Mary the Virgin parish church and the 1870–72 Imperial Gazetteer.',
+      'Early 18th-century village craft life is documented in the digitized 7 November 1716 will and inventory of Bucknall blacksmith Thomas Brunt (Past Track 21373: five children William, Thomas, Mary Rowley, Ellen Whitehurst, and James; livestock, blacksmith tools, and Michaelmas rent). Bucknall School was endowed in 1719 under William Shallcross’s will for 12 poor children (charged on Blakelow Farm, Staffs RO D3272/1/21/2/1-15) and rebuilt in 1868 by Henry Ward (Board of Education files TNA ED 21/15920, ED 21/39686, ED 21/61010). Hugh Bourne (1772–1852), co-founder of Primitive Methodism, was born at Ford Hayes and baptised at Bucknall (DNB 1885–1900). Local-history exhibition leads in Past Track 21120 also note Brook House (c. 1636, reconstructed at Knighton in 1974), Bucknall Pickled Onion Wakes, John Tomlinson’s 1868 school land gift, and reused abbey stone pending primary archival verification.',
     landmarkId: 'st-mary-the-virgin-church-bucknall',
     sourceIds: [
+      'pasttrack_21373_brunt_will_1716',
+      'dnb_hugh_bourne_1885',
       'sro_d3272_1_21_2',
       'tna_ed21_15920',
       'tna_ed21_39686',
@@ -262,7 +275,7 @@ export const TIMELINE: TimelineEvent[] = [
     era: 'Georgian',
     title: 'Turnpike Trust Accounts, 1830 Bucknall Bridge & White’s Directories',
     detail:
-      'Following the 1813 Hanley and Bucknall Turnpike Act (53 Geo. III c. 135), annual accounts of the Newcastle-under-Lyme & Leek Turnpike Trust survive for 1823–1875 (Staffs RO Q/RUt/3/31/1-51), flanked by 1862 and 1864 London Gazette trust notices. Bucknall Bridge over the River Trent was rebuilt in 1830 (VCH Vol. 8), and William White’s 1834 and 1851 Staffordshire Directories record Bucknall’s village trades, mills, and turnpike connections.',
+      'Following the 1813 Hanley and Bucknall Turnpike Act (53 Geo. III c. 135), annual accounts of the Newcastle-under-Lyme & Leek Turnpike Trust survive for 1823–1875 (Staffs RO Q/RUt/3/31/1-51), flanked by 1862 and 1864 London Gazette trust notices. Bucknall Bridge over the River Trent was rebuilt in 1830 (VCH Vol. 8), and William White’s 1834 and visually inspected 1851 Staffordshire Directory pages 236–237 (Past Track 21375) confirm 1841 population counts (Bucknall 638, Bagnall 374, Eaves 382, Ubberley 214; total 1,608) alongside village trades, inns, and mills.',
     landmarkId: 'river-trent-bridge-railway',
     sourceIds: [
       'sro_qrut_3_31_1_51',
@@ -271,6 +284,7 @@ export const TIMELINE: TimelineEvent[] = [
       'vch_staffs_vol8_turnpike',
       'ia_whites_1834_staffs',
       'ia_whites_1851_staffs',
+      'pasttrack_21375_whites_1851',
     ],
   },
   {
@@ -299,9 +313,9 @@ export const TIMELINE: TimelineEvent[] = [
     era: 'Victorian',
     title: 'Tithe Apportionment — Finney Fields & Bucknall Plots',
     detail:
-      'Tithe apportionment (29 May 1845) and map (1846) for Bucknall, Bagnall & Eaves (B/A/15/420) and Hanley & Shelton (B/A/15/515). Lists "Sandy Finney" and "Big Finney" (plots 227–251) owned by Richard Mountford Baddeley, with John Leese occupying plots 250–251, and John Timmis occupying 24 plots in Bucknall.',
+      'Tithe apportionment (29 May 1845) and map (1846) for Bucknall, Bagnall & Eaves (B/A/15/420, digitized exhibition & 25 KB apportionment transcript in Past Track 21355; Staffordshire Name Indexes Plot 823: John James / Joseph Wilshaw, 16 perches) and Hanley & Shelton (B/A/15/515). Lists "Sandy Finney" and "Big Finney" (plots 227–251) owned by Richard Mountford Baddeley, with John Leese occupying plots 250–251, and John Timmis occupying 24 plots in Bucknall.',
     landmarkId: 'finney-gardens',
-    sourceIds: ['tna_tithe_1845'],
+    sourceIds: ['tna_tithe_1845', 'pasttrack_21355_tithe_1845'],
   },
   {
     id: '1845-northwood-peel-district-holy-trinity',
@@ -319,13 +333,23 @@ export const TIMELINE: TimelineEvent[] = [
   },
   {
     id: '1851-ubberley-lilly-dale-colliery-explosions',
-    year: '1851 / 1881',
+    year: '1851–1884',
     era: 'Victorian',
-    title: 'Adderley Green, Ubberley & Lilly Dale Collieries & Mineral Deeds',
+    title: 'Bucknall, Ubberley & Lillydale Collieries (1831–1884) & 1881/1883 Disasters',
     detail:
-      'Home Office files document the 1851 Ubberley Colliery explosion (TNA HO 45/3493) and the 1 September 1851 Mines Inspector letter to Stirrup & Pye at Adderley Green Colliery (TNA HO 45/3505), followed by the 1881 Lilly Dale explosion questioned in Parliament (Hansard, 1881). Primary Chancery, county, and geological records trace Ubberley (TNA J 90/556, 1823–1832; Staffs RO D1798/684/26/4–7; Cheshire Archives DDX426/21; D4452/10/1/1 Oak Tree Footrill 1922) and Adderley Green (Staffs RO D4452/1/19/2/1, /1/7, /1/10; Stoke City Archives SD4842/11/1/149; TNA COAL 80/1268/1 & 80/11/1; London Gazette Issues 20647 & 23500; and the 1905 Geological Survey memoir, cu31924057829776) alongside the 1867 Bucknall lease (D3272/5/20/2/52), Cheffins’ plan (D997/Maps/23), and 1898 lease (SD4842/35/1).',
+      'Bucknall’s 1831–1884 colliery sequence spans the visually inspected 3 May 1831 coal-masters notice (Past Track 16477, listing William & John Forrister), 1835–1856 Sneyd Forrester coalmining/beer-shop deeds (items 187–189), 1856 Mineral Statistics (pp. 168–169: Harp & Wain at Brownfield, Robert Forrister at Bucknall; c.1856 Lilly Dale founders Forrester, Gerrard & Hawkes), and the 1884 Mining & Mineral Statistics return (C.4430 pp. 136–137: Townsend under Holdcroft & Co., Lilly Dale under E. Perrins, Ubberley Hall under Harp & Co., Brownsfield under Booth & Sons, Standing’s Bucknall under Elijah Lingard Standing). Home Office files record the 1851 Ubberley explosion (TNA HO 45/3493) and Adderley Green letter (HO 45/3505). On 3 May 1881, the Lillydale Colliery inrush and explosion killed 9 men (corroborated by NMRS and Durham Mining Museum u1881-03, updating the 13 May 1881 Hansard interim "at least 7"; unresolved Tabiner/Phyllis spelling discrepancies noted; inquest at Red Lion Inn, 266 Ruxley Road, ~200 m from SJ 906 471; distinct roles for Abbey Terrace butty Joseph Biddulph and witness William Biddulph [unverified 1890 manager cert No. 940 lead], plus 17-year-old Samuel Biddulph and Elizabeth Biddulph at 22 Abbey Terrace in 1890 MIs B55/B68). A second Lillydale fatality occurred on 31 December 1883 (W. Moore, aged 15, fell off cage into sump; C.4078 p. 34, Accident No. 34, DMM u44602). Archival routes include C.3241 (Durham RO D/DMA 21/1/10), C.4078 (D/DMA 21/1/12), Keele Sneyd Lilly Dale Bullhurst accounts (GB 172 S/2138, 1876–79), NSMG abandoned-mine plans (2426 Cockshead 19 May 1890 [noting MineArchive 1881 discrepancy], 2801 Banbury July 1892, 3193 Little Row March 1894, 7423 Brick Kiln 16 Jan 1922), and primary Ubberley/Adderley Green deeds.',
     landmarkId: 'hanley-bucknall-colliery',
     sourceIds: [
+      'pasttrack_16477_1831_coal_masters',
+      'mineral_statistics_1856_bucknall',
+      'mining_mineral_statistics_1884_c4430',
+      'mines_inspector_1881_c3241',
+      'mines_inspector_1883_c4078',
+      'nmrs_1881_lillydale',
+      'dmm_1883_lillydale_u44602',
+      'keele_sneyd_s2138_lillydale',
+      'nsmg_lillydale_abandoned_plans',
+      'keele_sneyd_deeds_a_k',
       'tna_ho45_3493',
       'tna_ho45_3505',
       'hansard_1881_lilly_dale',
@@ -700,13 +724,18 @@ export const TIMELINE: TimelineEvent[] = [
   },
   {
     id: '1917-wwi-gas-cylinder-depot',
-    year: '1917–1920',
+    year: '1916–1920',
     era: 'Edwardian & WWI',
-    title: 'WWI National Poison Gas Cylinder Depot & Matron Ellen Payne M.B.E.',
+    title:
+      'WWI National Poison Gas Cylinder Depot & Matron Ellen Payne M.B.E. (H.M. Cylinder Depot)',
     detail:
-      'During the First World War, the Ministry of Munitions operated a National Poison Gas Cylinder Depot at Bucknall Saw Mills on the Abbey Road / Leek Road corridor (July 1917 Cadman lease, Staffs RO D4452/2/3/1/1). HMSO History of the Ministry of Munitions (Vol. 11) records 459 gas-escape incidents at Bucknall, The Builder (9 Jan 1920, p. 32) advertises Government surplus cylinders at "Cylinder Depot, Abbey-road, Hanley, Staffs.", and the 1920 Honours lists (London & Edinburgh Gazettes) record the M.B.E. awarded to Matron Ellen Payne of the Ambulance Station at the Bucknall Cylinder Filling Depot.',
+      'Beginning with a 1916 Bucknall Saw Mills contract and nationalised in July 1917 (Cadman lease, Staffs RO D4452/2/3/1/1), the Ministry of Munitions operated H.M. Cylinder Depot on the Abbey Road / Leek Road corridor. Pringle et al. (Nov 2026, BJMH 12(3):153–171) document over 650,000 cylinders processed by an all-female processing workforce and cite TNA WO 142/253 and MUN 5/383/1600/14 (treating the 1918 accident table sum 2,273 vs stated 2,255 and Sowry’s 69-of-70 outcomes cautiously). Dr Frank Shufflebotham’s 1920 paper (Proc. R. Soc. Med. 13:84; misspelled "Shufflebottom" in BJMH footnote 49) confirms the October 1918 North Staffordshire Infirmary oxygen wards. HMSO History of the Ministry of Munitions (Vol. 11) records 459 gas-escape incidents, The Builder (9 Jan 1920, p. 32) advertises surplus cylinders at "Cylinder Depot, Abbey-road, Hanley, Staffs.", and the 1920 Honours lists award the M.B.E. to Matron Ellen Payne of the Bucknall Ambulance Station.',
     landmarkId: 'bucknall-saw-mills-gas-depot',
     sourceIds: [
+      'bjmh_pringle_2026_cylinder_depot',
+      'rsm_shufflebotham_1920_gas_wards',
+      'tna_wo142_253',
+      'tna_mun5_383_1600_14',
       'hmso_munitions_vol11',
       'tna_d4452_1_1',
       'ia_builder_1920_cylinder_depot',
@@ -900,7 +929,7 @@ export const TIMELINE: TimelineEvent[] = [
     era: 'Interwar & WWII',
     title: 'WWII Bomb Damage Behind Heath House Lane',
     detail:
-      'A German bomb fell in a field to the rear of Heath House Lane immediately north of Trent Terrace, damaging nearby houses with no recorded casualties (Staffordshire Past Track 21244).',
+      'A German bomb fell in a field to the rear of Heath House Lane immediately north of Trent Terrace on 23 August 1942, as recorded in Staffordshire Past Track 21244 alongside David Salt’s attributed recollection of sheltering in an Anderson shelter and local belief that the aircraft was aiming for the British Aluminium Works at Milton.',
     landmarkId: 'heath-house-1942-bomb',
     sourceIds: ['pasttrack_21244'],
   },
@@ -955,13 +984,18 @@ export const TIMELINE: TimelineEvent[] = [
     id: '1953-renumbering-leek-road',
     year: '1950–1986',
     era: 'Post-War',
-    title: 'Renumbering into Leek Road (938–1018) & 1950s Bucknall Street Renamings',
+    title: 'Renumbering into Leek Road (938–1018) & 1930s–1950s Archival Routes',
     detail:
-      'Stoke-on-Trent’s phased post-war street renaming programme absorbed Trent Terrace, Abbey Terrace and Abbey Road into Leek Road and renumbered local streets. Journal of the British Interplanetary Society (Nov 1953, p. 68) already lists member #2157 George Ronald Bourne at "1039, Leek Road, Bucknall, Stoke-on-Trent, Staffs.", establishing a dated November 1953 terminus ante quem for the 1000s Leek Road numbering immediately north of Trent Terrace, while compulsory purchase orders (TNA HLG 111/2291, HLG 111/3131, HLG 111/4078, 1953–1954) and London Gazette notices bracket the Longton Road to Dividy Road renaming between 18 December 1951 (Issues 39002 & 39412) and 24 June 1955 (Issue 40557), with post-renaming Gazette schedules attesting Gladwyn Street (1966), Tanners Road (1975), and 1985–1986 traffic orders (Issues 50150 & 50459). Staffordshire Record Office deeds D4452/2/3/1/10 (31 Jan 1963) and D4452/2/3/1/11 (15 May 1964) record the adjacent parcel’s conveyancing wording shift, and verified Gazette probate notices attest Arthur Bratt Chell at 980 Leek Road (Bay 22, 1967), Mary Jane Lawton at 978 Leek Road (Bay 21, 1969), and May Billings at 964 Leek Road (Bay 14, immediately next door to 962, 1983).',
+      'Stoke-on-Trent’s phased post-war street renaming programme absorbed Trent Terrace, Abbey Terrace and Abbey Road into Leek Road and renumbered local streets (while derivative 1931–1939 Tom’s Wills probate card-index leads at 940, 946, 976, 978 Trent Terrace [Brereton], 994, and 1108 Leek Road qualify categorical claims about 1930s numbering pending original probate calendar checks). Journal of the British Interplanetary Society (Nov 1953, p. 68) already lists member #2157 George Ronald Bourne at "1039, Leek Road, Bucknall, Stoke-on-Trent, Staffs.", while offline archival lookup routes include TNA IR 58 / IR 132/6/128, 1940 and 1953 gas-main plans (RE/DP/936 item 418; RE/DP/775 item 1092), 1932 Kelly’s Directory (Midland Ancestors K 4 33), and Staffordshire Archive Service Guide No. 9 confirming Stoke-on-Trent Central 1950s electoral-register holdings (Ward 28, S.I. 1955/172; City Archives move to Potteries Museum ST1 3DW). Compulsory purchase orders (TNA HLG 111/2291, HLG 111/3131, HLG 111/4078, 1953–1954), London Gazette notices (1950–1986), Staffordshire RO deeds D4452/2/3/1/10–11 (1963–1964), and Gazette probate notices attest Arthur Bratt Chell at 980 Leek Road (1967), Mary Jane Lawton at 978 Leek Road (1969), and May Billings at 964 Leek Road (1983).',
     landmarkId: '962-leek-road',
     sourceIds: [
       'thepotteries_renaming',
       'stoke_archives_renumbering',
+      'toms_wills_stoke_index',
+      'nottingham_re_dp_936_418',
+      'nottingham_re_dp_775_1092',
+      'kellys_directory_1932_staffs',
+      'staffs_archive_guide_9_electoral',
       'ia_jbis_1953_1039_leek_road',
       'tna_hlg111_2291',
       'tna_hlg111_3131',
