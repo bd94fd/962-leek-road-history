@@ -305,6 +305,7 @@ export default function PricesTab({
   // Container-matched SVG coordinate helpers (renders at crisp 1:1 CSS pixels)
   const SVG_W = Math.max(300, Math.round(chartWidth));
   const isNarrowChart = SVG_W < 440;
+  const showInPlotAvgLabels = SVG_W >= 480;
   const SVG_H = isNarrowChart ? 250 : 270;
   const PAD_L = isNarrowChart ? 44 : 56;
   const PAD_R = 16;
@@ -375,12 +376,19 @@ export default function PricesTab({
               <span className="w-2.5 h-2.5 rounded-full bg-[#2B3A4A]/70" aria-hidden="true" />
               <span>Terrace latest sales</span>
             </span>
-            <span className="inline-flex items-center gap-1.5">
+            <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-[#F7F4EE] border border-[#DFD8CC] text-[#6F4E37]">
               <span
                 className="w-4 h-0 border-t-2 border-dashed border-[#6F4E37]"
                 aria-hidden="true"
               />
-              <span>£92,833 / £90,100 avgs</span>
+              <span>2026 avg £92,833</span>
+            </span>
+            <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-[#F7F4EE] border border-[#DFD8CC] text-[#2B3A4A]">
+              <span
+                className="w-4 h-0 border-t-2 border-dotted border-[#2B3A4A]"
+                aria-hidden="true"
+              />
+              <span>3-yr avg £90,100</span>
             </span>
           </div>
         </div>
@@ -457,7 +465,7 @@ export default function PricesTab({
                 );
               })}
 
-              {/* Reference line: 2026 Postcode Avg £92,833 (label positioned in open upper-left) */}
+              {/* Reference line: 2026 Postcode Avg £92,833 (label shown in-plot at >=480px; header pill carries value on narrow mobile) */}
               <line
                 x1={PAD_L}
                 x2={SVG_W - PAD_R}
@@ -467,27 +475,33 @@ export default function PricesTab({
                 strokeWidth="1.25"
                 strokeDasharray="5 4"
               />
-              <rect
-                x={PAD_L + 4}
-                y={yForPrice(AVG_2026_POSTCODE) - 19}
-                width={124}
-                height={15}
-                rx={3}
-                fill="#F7F4EE"
-                fillOpacity="0.92"
-              />
-              <text
-                x={PAD_L + 7}
-                y={yForPrice(AVG_2026_POSTCODE) - 8}
-                textAnchor="start"
-                fontSize="11"
-                fill="#6F4E37"
-                fontFamily="ui-monospace, SFMono-Regular, monospace"
-              >
-                2026 avg £92,833
-              </text>
+              {showInPlotAvgLabels && (
+                <g data-testid="chart-avg-label-2026">
+                  <rect
+                    x={PAD_L + 8}
+                    y={yForPrice(AVG_2026_POSTCODE) - 19}
+                    width={124}
+                    height={15}
+                    rx={3}
+                    fill="#F7F4EE"
+                    fillOpacity="0.95"
+                    stroke="#DFD8CC"
+                    strokeWidth="0.75"
+                  />
+                  <text
+                    x={PAD_L + 11}
+                    y={yForPrice(AVG_2026_POSTCODE) - 8}
+                    textAnchor="start"
+                    fontSize="11"
+                    fill="#6F4E37"
+                    fontFamily="ui-monospace, SFMono-Regular, monospace"
+                  >
+                    2026 avg £92,833
+                  </text>
+                </g>
+              )}
 
-              {/* Reference line: 3-yr terraced avg £90,100 (label positioned below line in open left) */}
+              {/* Reference line: 3-yr terraced avg £90,100 (label shown in-plot at >=480px; header pill carries value on narrow mobile) */}
               <line
                 x1={PAD_L}
                 x2={SVG_W - PAD_R}
@@ -498,25 +512,31 @@ export default function PricesTab({
                 strokeDasharray="2 3"
                 opacity="0.7"
               />
-              <rect
-                x={PAD_L + 4}
-                y={yForPrice(AVG_3YR_TERRACED) + 3}
-                width={120}
-                height={15}
-                rx={3}
-                fill="#F7F4EE"
-                fillOpacity="0.92"
-              />
-              <text
-                x={PAD_L + 7}
-                y={yForPrice(AVG_3YR_TERRACED) + 14}
-                textAnchor="start"
-                fontSize="11"
-                fill="#2B3A4A"
-                fontFamily="ui-monospace, SFMono-Regular, monospace"
-              >
-                3-yr avg £90,100
-              </text>
+              {showInPlotAvgLabels && (
+                <g data-testid="chart-avg-label-3yr">
+                  <rect
+                    x={PAD_L + 8}
+                    y={yForPrice(AVG_3YR_TERRACED) + 3}
+                    width={120}
+                    height={15}
+                    rx={3}
+                    fill="#F7F4EE"
+                    fillOpacity="0.95"
+                    stroke="#DFD8CC"
+                    strokeWidth="0.75"
+                  />
+                  <text
+                    x={PAD_L + 11}
+                    y={yForPrice(AVG_3YR_TERRACED) + 14}
+                    textAnchor="start"
+                    fontSize="11"
+                    fill="#2B3A4A"
+                    fontFamily="ui-monospace, SFMono-Regular, monospace"
+                  >
+                    3-yr avg £90,100
+                  </text>
+                </g>
+              )}
 
               {/* Terrace comparable scatter dots with >=24px transparent tap targets */}
               {chartData.scatterPoints.map((pt) => {

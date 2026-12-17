@@ -1,6 +1,8 @@
 import { Check, Layers, Link2 } from 'lucide-react';
 import {
+  type Dispatch,
   type KeyboardEvent as ReactKeyboardEvent,
+  type SetStateAction,
   useCallback,
   useContext,
   useEffect,
@@ -66,17 +68,19 @@ export default function TerraceTab({
   const lastHandledFocusKeyRef = useRef<string | null>(null);
 
   const syncStripFades = useCallback(
-    (el: HTMLDivElement | null, setter: (next: { left: boolean; right: boolean }) => void) => {
+    (
+      el: HTMLDivElement | null,
+      setter: Dispatch<SetStateAction<{ left: boolean; right: boolean }>>
+    ) => {
       if (!el) return;
       const maxScroll = el.scrollWidth - el.clientWidth;
-      if (maxScroll <= 1) {
-        setter({ left: false, right: false });
-        return;
-      }
-      setter({
-        left: el.scrollLeft > 1,
-        right: el.scrollLeft < maxScroll - 1,
-      });
+      const nextLeft = maxScroll > 1 && el.scrollLeft > 1;
+      const nextRight = maxScroll > 1 && el.scrollLeft < maxScroll - 1;
+      setter((prev) =>
+        prev.left === nextLeft && prev.right === nextRight
+          ? prev
+          : { left: nextLeft, right: nextRight }
+      );
     },
     []
   );
@@ -725,7 +729,7 @@ export default function TerraceTab({
                       onClick={() => onSelectImage?.(img, selectedHouseImages)}
                       className="group text-left bg-white rounded-lg border border-[#8C8377] overflow-hidden hover:border-[#9E3B2E] transition-colors cursor-pointer"
                     >
-                      <div className="bg-[#EFEAE0] p-1.5 flex items-center justify-center h-28">
+                      <div className="bg-[#EFEAE0] p-1.5 flex items-center justify-center h-28 overflow-hidden">
                         <ResponsivePicture
                           file={img.file}
                           alt={img.alt}
@@ -733,7 +737,8 @@ export default function TerraceTab({
                           mode="thumbnail"
                           sizes="240px"
                           loading="lazy"
-                          className="max-h-full w-auto object-contain"
+                          pictureClassName="flex items-center justify-center w-full h-full"
+                          className="max-h-full max-w-full w-auto h-auto object-contain"
                         />
                       </div>
                       <div className="p-2 text-xs text-[#1E1C1A] leading-snug">{img.caption}</div>

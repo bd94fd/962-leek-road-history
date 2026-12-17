@@ -1,5 +1,6 @@
-import { fireEvent, render, screen, within } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { Profiler } from 'react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import ChecklistTab from '../components/ChecklistTab';
 import GalleryView from '../components/GalleryView';
@@ -281,8 +282,10 @@ describe('Wave 8 UI components', () => {
     fireEvent.change(slider, { target: { value: '65' } });
     expect(slider.value).toBe('65');
 
-    // Direct pointer drag on the wipe stage updates slider position
+    // Direct pointer drag on the wipe stage updates slider position and preserves proportional 4:3 width bounds
     const stage = screen.getByTestId('comparison-wipe-stage');
+    expect(stage.className).toContain('max-w-[calc(46vh*4/3)]');
+    expect(stage.className).toContain('md:max-w-[calc(min(56vh,460px)*4/3)]');
     vi.spyOn(stage, 'getBoundingClientRect').mockReturnValue({
       left: 0,
       top: 0,
@@ -315,10 +318,50 @@ describe('Wave 8 UI components', () => {
     await user.click(screen.getByRole('button', { name: /Toggle/i }));
     expect(screen.getByRole('button', { name: /^Then \(/i })).toBeTruthy();
     expect(screen.getByRole('button', { name: /^Now \(/i })).toBeTruthy();
+    const toggleStage = screen.getByTestId('comparison-toggle-stage');
+    expect(toggleStage.className).toContain('max-w-[calc(46vh*4/3)]');
+    expect(toggleStage.className).toContain('md:max-w-[calc(min(56vh,460px)*4/3)]');
 
     // Lightbox trigger works in Toggle mode
     await user.click(screen.getByRole('button', { name: /Open full-screen historic plate:/i }));
     expect(onSelectImage).toHaveBeenCalledTimes(2);
+  });
+
+  it('avoids React commits during ImageComparisonViewer wipe slider scrub and commits on pointerUp/Home/End', () => {
+    let updateCommits = 0;
+    render(
+      <Profiler
+        id="comparison-wipe"
+        onRender={(_id, phase) => {
+          if (phase === 'update') updateCommits += 1;
+        }}
+      >
+        <ImageComparisonViewer
+          selectedPairId={COMPARISON_PAIRS[0].id}
+          onSelectPair={vi.fn()}
+          onSelectImage={vi.fn()}
+          onJumpToMap={vi.fn()}
+        />
+      </Profiler>
+    );
+
+    const slider = screen.getByRole('slider') as HTMLInputElement;
+    const commitsBeforeScrub = updateCommits;
+
+    for (let pct = 51; pct <= 70; pct += 1) {
+      fireEvent.change(slider, { target: { value: String(pct) } });
+    }
+    expect(updateCommits).toBe(commitsBeforeScrub);
+
+    fireEvent.pointerUp(slider);
+    expect(updateCommits).toBe(commitsBeforeScrub + 1);
+    expect(slider.value).toBe('70');
+
+    fireEvent.keyDown(slider, { key: 'Home' });
+    expect(slider.value).toBe('0');
+    fireEvent.keyDown(slider, { key: 'End' });
+    expect(slider.value).toBe('100');
+    cleanup();
   });
 
   it('opens every Guided Tour stop with a verified photograph at imageFiles[0]', () => {
