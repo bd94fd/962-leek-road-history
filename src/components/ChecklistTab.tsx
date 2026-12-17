@@ -1042,9 +1042,11 @@ export default function ChecklistTab({
                   )}
                   <p className="prose-measure text-sm text-[#57524C]">{lead.summary}</p>
                   {lead.notes && (
-                    <p className="text-xs text-[#57524C] bg-[#F7F4EE] border border-[#DFD8CC] rounded-lg px-3 py-2">
-                      <strong className="text-[#1E1C1A]">Still needed:</strong> {lead.notes}
-                    </p>
+                    <div className="bg-[#F7F4EE] border border-[#DFD8CC] rounded-lg px-3 py-2">
+                      <p className="prose-measure text-[#57524C]">
+                        <strong className="text-[#1E1C1A]">Still needed:</strong> {lead.notes}
+                      </p>
+                    </div>
                   )}
                   <div className="pt-1 flex items-center gap-1.5 flex-wrap min-w-0">
                     <CitationList

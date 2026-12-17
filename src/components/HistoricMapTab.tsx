@@ -2886,12 +2886,12 @@ function HistoricMapTab({
         <div
           ref={comparisonBarRef}
           data-testid="map-dual-layer-bar"
-          className="flex flex-wrap sm:flex-nowrap items-center gap-1.5 sm:gap-2 pt-1.5 border-t border-[#EFEAE0]"
+          className="grid grid-cols-[minmax(0,1fr)_auto] sm:flex sm:flex-nowrap items-center gap-1.5 sm:gap-2 pt-1.5 border-t border-[#EFEAE0]"
         >
-          <div className="flex items-center gap-1.5 min-w-0 flex-1">
+          <div className="col-start-1 row-start-1 sm:col-auto sm:row-auto flex items-center gap-1.5 min-w-0 sm:flex-1">
             <label
               htmlFor="historic-os-select"
-              className="text-[11px] font-semibold text-[#9E3B2E] whitespace-nowrap shrink-0"
+              className="w-12 sm:w-auto text-[11px] font-semibold text-[#9E3B2E] whitespace-nowrap shrink-0"
             >
               <span aria-hidden="true">{comparisonMode === 'split' ? 'Left:' : 'Overlay:'}</span>
               <span className="sr-only">
@@ -2928,16 +2928,16 @@ function HistoricMapTab({
             onClick={handleSwapComparisonLayers}
             aria-label="Swap comparison map layers"
             title="Swap left/overlay and right/base map layers"
-            className="inline-flex items-center justify-center gap-1 px-2.5 py-1 min-h-[36px] min-w-[36px] rounded-lg bg-[#FAF8F4] text-[#2B3A4A] border border-control-border hover:bg-[#EFEAE0] text-xs font-semibold whitespace-nowrap cursor-pointer shrink-0"
+            className="col-start-2 row-start-1 row-span-2 self-stretch sm:col-auto sm:row-auto sm:row-span-1 sm:self-auto inline-flex items-center justify-center gap-1 px-2.5 py-1 min-h-[36px] min-w-[36px] rounded-lg bg-[#FAF8F4] text-[#2B3A4A] border border-control-border hover:bg-[#EFEAE0] text-xs font-semibold whitespace-nowrap cursor-pointer shrink-0"
           >
             <ArrowLeftRight className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
             <span className="hidden md:inline">Swap</span>
           </button>
 
-          <div className="flex items-center gap-1.5 min-w-0 flex-1">
+          <div className="col-start-1 row-start-2 sm:col-auto sm:row-auto flex items-center gap-1.5 min-w-0 sm:flex-1">
             <label
               htmlFor="historic-base-select"
-              className="text-[11px] font-semibold text-[#2B3A4A] whitespace-nowrap shrink-0"
+              className="w-12 sm:w-auto text-[11px] font-semibold text-[#2B3A4A] whitespace-nowrap shrink-0"
             >
               <span aria-hidden="true">{comparisonMode === 'split' ? 'Right:' : 'Base:'}</span>
               <span className="sr-only">
@@ -3557,7 +3557,7 @@ function HistoricMapTab({
           </a>
           <div
             ref={mapWrapperRef}
-            className="relative isolate z-0 w-full h-[460px] sm:h-[500px] lg:h-auto lg:flex-1 lg:min-h-0 bg-[#EFEAE0]"
+            className="relative isolate z-0 w-full h-[clamp(320px,45svh,380px)] sm:h-[500px] lg:h-auto lg:flex-1 lg:min-h-0 bg-[#EFEAE0]"
           >
             {/* biome-ignore lint/a11y/useSemanticElements: Leaflet map container div exposes ARIA region landmark */}
             <div
@@ -4441,10 +4441,8 @@ function HistoricMapTab({
                       </span>
                       <span className="text-xs text-[#57524C]">{rec.designation}</span>
                     </div>
-                    <p className="text-sm font-semibold text-[#1E1C1A] leading-relaxed">
-                      {rec.name}
-                    </p>
-                    <p className="text-sm text-[#57524C] leading-relaxed">
+                    <p className="text-copy-value font-semibold text-[#1E1C1A]">{rec.name}</p>
+                    <p className="text-copy-secondary text-[#57524C]">
                       {rec.distanceNote}
                       {rec.designatedDate ? ` · Designated ${rec.designatedDate}` : ''} ·{' '}
                       {rec.authority}
@@ -4522,10 +4520,8 @@ function HistoricMapTab({
                         {bh.depthLabel}
                       </span>
                     </div>
-                    <p className="text-sm font-semibold text-[#1E1C1A] leading-relaxed">
-                      {bh.series}
-                    </p>
-                    <p className="text-sm text-[#57524C] leading-relaxed">{bh.accessNote}</p>
+                    <p className="text-copy-value font-semibold text-[#1E1C1A]">{bh.series}</p>
+                    <p className="text-copy-secondary text-[#57524C]">{bh.accessNote}</p>
                     <div className="print-hidden flex flex-wrap items-center gap-3 pt-0.5">
                       {bh.scanUrl ? (
                         <a

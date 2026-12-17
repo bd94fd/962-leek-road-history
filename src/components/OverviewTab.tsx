@@ -299,26 +299,31 @@ export default function OverviewTab({
       <section className="bg-white rounded-2xl border border-[#DFD8CC] overflow-hidden shadow-xs">
         <div className="grid grid-cols-1 lg:grid-cols-12 lg:items-stretch">
           <div className="lg:col-span-6 bg-[#1E242B] flex flex-col">
-            <button
-              type="button"
-              onClick={handleOpenHeroLightbox}
-              aria-label={`Inspect full-resolution facade photograph: ${HERO_GALLERY_ITEM.caption}`}
-              className="relative flex-1 w-full block overflow-hidden cursor-pointer group focus-visible:outline-[#F7F4EE] focus-visible:outline-offset-[-3px]"
-            >
-              <ResponsivePicture
-                file={HERO_GALLERY_ITEM.file}
-                alt={HERO_GALLERY_ITEM.alt}
-                variant={HERO_GALLERY_ITEM.variant}
-                mode="responsive"
-                sizes={HERO_SIZES}
-                width={HERO_GALLERY_ITEM.variant?.width ?? 760}
-                height={HERO_GALLERY_ITEM.variant?.height ?? 530}
-                decoding="sync"
-                fetchPriority="high"
-                pictureClassName="block w-full h-full"
-                className="w-full h-full object-cover block group-hover:opacity-95 transition-opacity"
-              />
-            </button>
+            <div className="flex-1 flex items-center justify-center">
+              <button
+                type="button"
+                onClick={handleOpenHeroLightbox}
+                aria-label={`Inspect full-resolution facade photograph: ${HERO_GALLERY_ITEM.caption}`}
+                style={{
+                  aspectRatio: `${HERO_GALLERY_ITEM.variant?.width ?? 760} / ${HERO_GALLERY_ITEM.variant?.height ?? 530}`,
+                }}
+                className="relative w-full block overflow-hidden cursor-pointer group focus-visible:outline-[#F7F4EE] focus-visible:outline-offset-[-3px]"
+              >
+                <ResponsivePicture
+                  file={HERO_GALLERY_ITEM.file}
+                  alt={HERO_GALLERY_ITEM.alt}
+                  variant={HERO_GALLERY_ITEM.variant}
+                  mode="responsive"
+                  sizes={HERO_SIZES}
+                  width={HERO_GALLERY_ITEM.variant?.width ?? 760}
+                  height={HERO_GALLERY_ITEM.variant?.height ?? 530}
+                  decoding="sync"
+                  fetchPriority="high"
+                  pictureClassName="block w-full h-auto"
+                  className="w-full h-auto object-contain block group-hover:opacity-95 transition-opacity"
+                />
+              </button>
+            </div>
             <div className="bg-[#1E242B] text-[#F7F4EE] text-xs leading-relaxed px-4 py-2.5 border-t border-white/10">
               Verified facade photograph showing 966, 964 and <strong>962 Leek Road</strong> (number
               plaque visible at right edge). Select to inspect full resolution &amp; provenance.

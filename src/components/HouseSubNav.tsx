@@ -64,9 +64,9 @@ export default function HouseSubNav({
             <Home className="w-4 h-4" aria-hidden="true" />
           </span>
           <div className="min-w-0">
-            <p className="text-sm font-bold text-[#1E1C1A] leading-tight tracking-tight whitespace-nowrap">
+            <span className="block text-sm font-bold text-[#1E1C1A] leading-tight tracking-tight whitespace-nowrap">
               962 Leek Road
-            </p>
+            </span>
             <p className="sr-only">
               Our House: 962 Leek Road (formerly Trent Terrace) · ST1 6AT · OS Sheet XII.14 · 41-bay
               terrace, residents, prices &amp; checklist

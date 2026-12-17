@@ -63,6 +63,9 @@ describe('Wave 10 — Workstream 1: Overview Hero Spread & Slim HouseSubNav', ()
     const subTablist = screen.getByRole('tablist', { name: /Our House/i });
     expect(within(subTablist).getAllByRole('tab')).toHaveLength(6);
     expect(screen.getByRole('button', { name: 'Print Dossier' })).toBeTruthy();
+
+    const brandLabel = screen.getByText('962 Leek Road');
+    expect(brandLabel.tagName).toBe('SPAN');
   });
 });
 
@@ -222,6 +225,16 @@ describe('Wave 10 — Workstream 5: CitationList Disclosure, Residents Era Group
       expect(lead?.title.trim().toLowerCase()).not.toBe(
         lead?.archiveReference.trim().toLowerCase()
       );
+    }
+
+    // Still needed: lead notes render with prose-measure and without text-xs
+    const stillNeededLabels = screen.getAllByText('Still needed:');
+    expect(stillNeededLabels.length).toBeGreaterThan(0);
+    for (const strongEl of stillNeededLabels) {
+      const noteParagraph = strongEl.closest('p');
+      expect(noteParagraph).toBeTruthy();
+      expect(noteParagraph?.className).toContain('prose-measure');
+      expect(noteParagraph?.className).not.toContain('text-xs');
     }
   });
 });

@@ -302,17 +302,20 @@ export default function PricesTab({
     );
   };
 
-  // Container-matched SVG coordinate helpers (floored at 480px with horizontal scroll on narrow mobile)
-  const SVG_W = Math.max(480, Math.round(chartWidth));
-  const showInPlotAvgLabels = SVG_W >= 480;
+  // Container-matched SVG coordinate helpers (scales down to 240px on mobile with zero horizontal overflow)
+  const SVG_W = Math.max(240, Math.round(chartWidth));
+  const showInPlotAvgLabels = chartWidth >= 480;
+  const isNarrowChart = chartWidth < 480;
   const SVG_H = 270;
-  const PAD_L = 56;
-  const PAD_R = 16;
+  const PAD_L = isNarrowChart ? 46 : 56;
+  const PAD_R = isNarrowChart ? 18 : 16;
   const PAD_T = 22;
   const PAD_B = 34;
   const plotW = SVG_W - PAD_L - PAD_R;
   const plotH = SVG_H - PAD_T - PAD_B;
-  const xAxisYears = [1995, 2000, 2005, 2010, 2015, 2020, 2026];
+  const xAxisYears = isNarrowChart
+    ? [1995, 2005, 2015, 2026]
+    : [1995, 2000, 2005, 2010, 2015, 2020, 2026];
 
   const xForYear = (yr: number) =>
     PAD_L + ((yr - chartData.minYear) / (chartData.maxYear - chartData.minYear)) * plotW;
@@ -391,13 +394,12 @@ export default function PricesTab({
         </div>
 
         <div className="rounded-lg bg-[#F7F4EE] border border-[#DFD8CC] p-3">
-          <div ref={chartContainerRef} className="w-full overflow-x-auto print:overflow-visible">
+          <div ref={chartContainerRef} className="w-full">
             {/* biome-ignore lint/a11y/useSemanticElements: interactive SVG chart uses ARIA group to expose nested data-point buttons */}
             <svg
               viewBox={`0 0 ${SVG_W} ${SVG_H}`}
               role="group"
               aria-labelledby="prices-trend-title prices-trend-desc"
-              style={isPrinting ? undefined : { minWidth: `${SVG_W}px` }}
               className="w-full h-auto block overflow-visible"
             >
               <title id="prices-trend-title">
@@ -427,7 +429,7 @@ export default function PricesTab({
                       x={PAD_L - 8}
                       y={y + 4}
                       textAnchor="end"
-                      fontSize="11"
+                      fontSize="12"
                       fill="#57524C"
                       fontFamily="ui-monospace, SFMono-Regular, monospace"
                     >
@@ -454,7 +456,7 @@ export default function PricesTab({
                       x={x}
                       y={SVG_H - 10}
                       textAnchor="middle"
-                      fontSize="11"
+                      fontSize="12"
                       fill="#57524C"
                       fontFamily="ui-monospace, SFMono-Regular, monospace"
                     >
@@ -478,9 +480,9 @@ export default function PricesTab({
                 <g data-testid="chart-avg-label-2026">
                   <rect
                     x={PAD_L + 8}
-                    y={yForPrice(AVG_2026_POSTCODE) - 19}
-                    width={124}
-                    height={15}
+                    y={yForPrice(AVG_2026_POSTCODE) - 21}
+                    width={136}
+                    height={17}
                     rx={3}
                     fill="#F7F4EE"
                     fillOpacity="0.95"
@@ -488,10 +490,10 @@ export default function PricesTab({
                     strokeWidth="0.75"
                   />
                   <text
-                    x={PAD_L + 11}
+                    x={PAD_L + 12}
                     y={yForPrice(AVG_2026_POSTCODE) - 8}
                     textAnchor="start"
-                    fontSize="11"
+                    fontSize="12"
                     fill="#6F4E37"
                     fontFamily="ui-monospace, SFMono-Regular, monospace"
                   >
@@ -516,8 +518,8 @@ export default function PricesTab({
                   <rect
                     x={PAD_L + 8}
                     y={yForPrice(AVG_3YR_TERRACED) + 3}
-                    width={120}
-                    height={15}
+                    width={132}
+                    height={17}
                     rx={3}
                     fill="#F7F4EE"
                     fillOpacity="0.95"
@@ -525,10 +527,10 @@ export default function PricesTab({
                     strokeWidth="0.75"
                   />
                   <text
-                    x={PAD_L + 11}
-                    y={yForPrice(AVG_3YR_TERRACED) + 14}
+                    x={PAD_L + 12}
+                    y={yForPrice(AVG_3YR_TERRACED) + 15}
                     textAnchor="start"
-                    fontSize="11"
+                    fontSize="12"
                     fill="#2B3A4A"
                     fontFamily="ui-monospace, SFMono-Regular, monospace"
                   >

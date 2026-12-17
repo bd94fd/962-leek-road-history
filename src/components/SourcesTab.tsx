@@ -14,6 +14,7 @@ import { PrintModeContext } from './PrintModeContext';
 import { SearchInput } from './SearchInput';
 
 const ALL_SOURCES: readonly SourceRecord[] = Object.values(SOURCES);
+const SOURCES_PER_PAGE = 25;
 
 const TIER_META: Record<SourceTier, { label: string; badgeClassName: string }> = {
   primary: {
@@ -67,16 +68,19 @@ export default function SourcesTab({
   const [tierFilter, setTierFilter] = useState<TierFilter>('all');
   const [repositoryFilter, setRepositoryFilter] = useState<string>('all');
   const [citationStyle, setCitationStyle] = useState<CitationStyle>('bho');
+  const [currentPage, setCurrentPage] = useState(1);
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const [liveNotice, setLiveNotice] = useState('');
   const listRef = useRef<HTMLDivElement | null>(null);
   const searchInputRef = useRef<HTMLInputElement | null>(null);
   const lastQueryFocusNonceRef = useRef(0);
   const lastHandledFocusKeyRef = useRef<string | null>(null);
+  const lastSyncedPageFocusKeyRef = useRef<string | null>(null);
 
   useEffect(() => {
     if (initialQuery !== undefined) {
       setKeyword(initialQuery ?? '');
+      setCurrentPage(1);
       if (
         initialQuery != null &&
         focusRequestNonce > 0 &&
@@ -90,7 +94,24 @@ export default function SourcesTab({
 
   const handleKeywordChange = (next: string) => {
     setKeyword(next);
+    setCurrentPage(1);
     onQueryChange?.(next);
+  };
+
+  const handleRepositoryFilterChange = (next: string) => {
+    setRepositoryFilter(next);
+    setCurrentPage(1);
+  };
+
+  const handleTierFilterChange = (next: TierFilter) => {
+    setTierFilter(next);
+    setCurrentPage(1);
+  };
+
+  const handleResetFilters = () => {
+    setTierFilter('all');
+    setRepositoryFilter('all');
+    handleKeywordChange('');
   };
 
   const tierCounts = useMemo(() => {
@@ -131,14 +152,26 @@ export default function SourcesTab({
     });
   }, [isPrinting, keyword, tierFilter, repositoryFilter]);
 
+  const totalPages = Math.max(1, Math.ceil(filteredSources.length / SOURCES_PER_PAGE));
+  const safePage = Math.min(currentPage, totalPages);
+
+  const visibleSources = useMemo(() => {
+    if (isPrinting) return filteredSources;
+    const startIndex = (safePage - 1) * SOURCES_PER_PAGE;
+    return filteredSources.slice(startIndex, startIndex + SOURCES_PER_PAGE);
+  }, [isPrinting, filteredSources, safePage]);
+
+  const rangeStart = filteredSources.length === 0 ? 0 : (safePage - 1) * SOURCES_PER_PAGE + 1;
+  const rangeEnd = Math.min(safePage * SOURCES_PER_PAGE, filteredSources.length);
+
   const isFocusedVisible = useMemo(
     () =>
       Boolean(
         focusedItemId &&
           focusedSource &&
-          filteredSources.some((src) => getSourceRecordId(src.id) === focusedItemId)
+          visibleSources.some((src) => getSourceRecordId(src.id) === focusedItemId)
       ),
-    [focusedItemId, focusedSource, filteredSources]
+    [focusedItemId, focusedSource, visibleSources]
   );
 
   // Auto-clear conflicting filters when arriving from global search
@@ -158,6 +191,36 @@ export default function SourcesTab({
       return q && !matchesSourceQuery(focusedSource, q) ? '' : prev;
     });
   }, [focusedItemId, focusedSource, focusRequestNonce, tierFilter, repositoryFilter]);
+
+  // Sync current page to the page containing focusedSource once it is present in filteredSources
+  useEffect(() => {
+    if (isPrinting || !focusedItemId || !focusedSource || focusRequestNonce < 0) return;
+    const focusKey = `${focusedItemId}:${focusRequestNonce}`;
+    if (lastSyncedPageFocusKeyRef.current === focusKey) return;
+    const focusedIndex = filteredSources.findIndex(
+      (src) => getSourceRecordId(src.id) === focusedItemId
+    );
+    if (focusedIndex === -1) return;
+    lastSyncedPageFocusKeyRef.current = focusKey;
+    const targetPage = Math.floor(focusedIndex / SOURCES_PER_PAGE) + 1;
+    setCurrentPage(targetPage);
+  }, [isPrinting, focusedItemId, focusedSource, focusRequestNonce, filteredSources]);
+
+  const pageNumbers = useMemo(() => {
+    if (totalPages <= 7) {
+      return Array.from({ length: totalPages }, (_, i) => i + 1);
+    }
+    const pages: (number | 'ellipsis-start' | 'ellipsis-end')[] = [1];
+    const windowStart = Math.max(2, safePage - 1);
+    const windowEnd = Math.min(totalPages - 1, safePage + 1);
+    if (windowStart > 2) pages.push('ellipsis-start');
+    for (let p = windowStart; p <= windowEnd; p += 1) {
+      pages.push(p);
+    }
+    if (windowEnd < totalPages - 1) pages.push('ellipsis-end');
+    pages.push(totalPages);
+    return pages;
+  }, [safePage, totalPages]);
 
   useRecordFocusHandoff({
     focusedItemId,
@@ -208,7 +271,9 @@ export default function SourcesTab({
           role="status"
           className="font-mono-ref text-xs px-3 py-1 rounded-full bg-[#EFEAE0] text-[#2B3A4A] border border-control-border shrink-0"
         >
-          Showing {filteredSources.length} of {ALL_SOURCES.length} sources
+          {isPrinting || filteredSources.length === 0
+            ? `Showing ${filteredSources.length} of ${ALL_SOURCES.length} sources`
+            : `Showing ${rangeStart}–${rangeEnd} of ${filteredSources.length} sources`}
         </span>
       </div>
 
@@ -234,7 +299,7 @@ export default function SourcesTab({
             <select
               id="sources-repository-filter"
               value={repositoryFilter}
-              onChange={(e) => setRepositoryFilter(e.target.value)}
+              onChange={(e) => handleRepositoryFilterChange(e.target.value)}
               className="w-full min-h-[40px] px-3 py-1.5 rounded-lg bg-[#FAF8F4] border border-control-border text-xs font-medium text-[#1E1C1A]"
             >
               <option value="all">All repositories ({repositories.length})</option>
@@ -293,7 +358,7 @@ export default function SourcesTab({
                   key={chip.id}
                   type="button"
                   aria-pressed={active}
-                  onClick={() => setTierFilter(chip.id)}
+                  onClick={() => handleTierFilterChange(chip.id)}
                   className={`px-3 py-1.5 min-h-[40px] rounded-full text-xs font-semibold border transition-colors cursor-pointer ${
                     active
                       ? 'bg-[#2B3A4A] text-white border-[#2B3A4A]'
@@ -309,11 +374,7 @@ export default function SourcesTab({
           {hasFilters && (
             <button
               type="button"
-              onClick={() => {
-                setTierFilter('all');
-                setRepositoryFilter('all');
-                handleKeywordChange('');
-              }}
+              onClick={handleResetFilters}
               className="px-3 py-1.5 min-h-[40px] rounded-lg bg-[#FAF8F4] border border-control-border text-xs font-semibold text-[#9E3B2E] hover:bg-[#EFEAE0] cursor-pointer transition-colors"
             >
               Reset filters
@@ -361,104 +422,157 @@ export default function SourcesTab({
         <EmptyFilterState
           message="No sources match the active tier, repository, or keyword filter."
           resetLabel={hasFilters ? 'Reset source filters' : undefined}
-          onReset={
-            hasFilters
-              ? () => {
-                  setTierFilter('all');
-                  setRepositoryFilter('all');
-                  handleKeywordChange('');
-                }
-              : undefined
-          }
+          onReset={hasFilters ? handleResetFilters : undefined}
         />
       ) : (
-        <div className="space-y-3">
-          {filteredSources.map((src) => {
-            const recordId = getSourceRecordId(src.id);
-            const isFocused = focusedItemId === recordId;
-            const tier = TIER_META[src.sourceTier];
-            const isCopied = copiedId === src.id;
+        <>
+          <div className="space-y-3">
+            {visibleSources.map((src) => {
+              const recordId = getSourceRecordId(src.id);
+              const isFocused = focusedItemId === recordId;
+              const tier = TIER_META[src.sourceTier];
+              const isCopied = copiedId === src.id;
 
-            return (
-              <article
-                key={src.id}
-                data-record-id={recordId}
-                tabIndex={-1}
-                className={`scroll-target-record rounded-xl border p-4 space-y-2 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2B3A4A] ${
-                  isFocused
-                    ? 'bg-[#9E3B2E]/10 border-[#9E3B2E] ring-2 ring-[#9E3B2E]'
-                    : 'bg-[#F7F4EE]/70 border-[#DFD8CC]'
-                }`}
-              >
-                <div className="flex flex-wrap items-start justify-between gap-2">
-                  <div className="space-y-1 min-w-0 flex-1">
-                    <div className="flex flex-wrap items-center gap-1.5">
-                      <span
-                        className={`px-2 py-0.5 rounded text-[10px] uppercase tracking-wider font-sans font-semibold ${tier.badgeClassName}`}
-                      >
-                        {tier.label}
-                      </span>
-                      <span className="text-xs font-mono-ref text-[#2B3A4A] font-semibold">
-                        {src.repository}
-                      </span>
-                      {src.archiveRef && (
-                        <span className="text-xs font-mono-ref px-2 py-0.5 rounded bg-white border border-[#DFD8CC] text-[#57524C]">
-                          {src.archiveRef}
+              return (
+                <article
+                  key={src.id}
+                  data-record-id={recordId}
+                  tabIndex={-1}
+                  className={`scroll-target-record rounded-xl border p-4 space-y-2.5 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2B3A4A] ${
+                    isFocused
+                      ? 'bg-[#9E3B2E]/10 border-[#9E3B2E] ring-2 ring-[#9E3B2E]'
+                      : 'bg-[#F7F4EE]/70 border-[#DFD8CC]'
+                  }`}
+                >
+                  <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3">
+                    <div className="space-y-1.5 min-w-0 flex-1">
+                      <div className="flex flex-wrap items-center gap-1.5">
+                        <span
+                          className={`px-2 py-0.5 rounded text-[10px] uppercase tracking-wider font-sans font-semibold ${tier.badgeClassName}`}
+                        >
+                          {tier.label}
                         </span>
-                      )}
+                        <span className="text-xs font-mono-ref text-[#2B3A4A] font-semibold">
+                          {src.repository}
+                        </span>
+                        {src.archiveRef && (
+                          <span className="text-xs font-mono-ref px-2 py-0.5 rounded bg-white border border-[#DFD8CC] text-[#57524C] break-all">
+                            {src.archiveRef}
+                          </span>
+                        )}
+                      </div>
+                      <h3 className="text-base font-semibold text-[#1E1C1A] leading-snug">
+                        {src.label}
+                      </h3>
                     </div>
-                    <h3 className="text-base font-semibold text-[#1E1C1A] leading-snug">
-                      {src.label}
-                    </h3>
-                  </div>
 
-                  <div className="print-hidden flex flex-wrap items-center gap-1.5 shrink-0">
-                    {src.url && (
-                      <a
-                        href={src.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[40px] rounded-lg bg-white text-[#2B3A4A] border border-control-border hover:bg-[#9E3B2E] hover:text-white hover:border-[#9E3B2E] text-xs font-semibold transition-colors"
-                      >
-                        <span>Open record</span>
-                        <ExternalLink className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                        <span className="sr-only"> (opens in new tab)</span>
-                      </a>
-                    )}
-                    <button
-                      type="button"
-                      onClick={() => void handleCopyCitation(src)}
-                      className={`inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[40px] rounded-lg border text-xs font-semibold transition-colors cursor-pointer ${
-                        isCopied
-                          ? 'bg-[#2B593F] text-white border-[#2B593F]'
-                          : 'bg-white text-[#2B3A4A] border-control-border hover:bg-[#EFEAE0]'
-                      }`}
-                    >
-                      {isCopied ? (
-                        <>
-                          <Check className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                          <span>Copied</span>
-                        </>
-                      ) : (
-                        <>
-                          <Copy className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                          <span>Copy {citationStyle.toUpperCase()}</span>
-                        </>
+                    <div className="print-hidden flex flex-wrap items-center gap-2 sm:gap-1.5 w-full sm:w-auto sm:shrink-0">
+                      {src.url && (
+                        <a
+                          href={src.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-3 py-1.5 min-h-[40px] rounded-lg bg-white text-[#2B3A4A] border border-control-border hover:bg-[#9E3B2E] hover:text-white hover:border-[#9E3B2E] text-xs font-semibold transition-colors"
+                        >
+                          <span>Open record</span>
+                          <ExternalLink className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                          <span className="sr-only"> (opens in new tab)</span>
+                        </a>
                       )}
-                      <span className="sr-only"> citation for {src.label}</span>
-                    </button>
+                      <button
+                        type="button"
+                        onClick={() => void handleCopyCitation(src)}
+                        className={`flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-3 py-1.5 min-h-[40px] rounded-lg border text-xs font-semibold transition-colors cursor-pointer ${
+                          isCopied
+                            ? 'bg-[#2B593F] text-white border-[#2B593F]'
+                            : 'bg-white text-[#2B3A4A] border-control-border hover:bg-[#EFEAE0]'
+                        }`}
+                      >
+                        {isCopied ? (
+                          <>
+                            <Check className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                            <span>Copied</span>
+                          </>
+                        ) : (
+                          <>
+                            <Copy className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                            <span>Copy {citationStyle.toUpperCase()}</span>
+                          </>
+                        )}
+                        <span className="sr-only"> citation for {src.label}</span>
+                      </button>
+                    </div>
                   </div>
-                </div>
 
-                {src.accessNote && (
-                  <p className="text-xs text-[#57524C] bg-white/80 border border-[#DFD8CC] rounded-lg px-3 py-2 leading-relaxed">
-                    {src.accessNote}
-                  </p>
-                )}
-              </article>
-            );
-          })}
-        </div>
+                  {src.accessNote && (
+                    <p className="text-[15px] leading-relaxed text-[#57524C] bg-white/80 border border-[#DFD8CC] rounded-lg px-3.5 py-2.5">
+                      {src.accessNote}
+                    </p>
+                  )}
+                </article>
+              );
+            })}
+          </div>
+
+          {!isPrinting && totalPages > 1 && (
+            <nav
+              aria-label="Sources pagination"
+              className="print-hidden flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-[#DFD8CC]"
+            >
+              <button
+                type="button"
+                disabled={safePage <= 1}
+                onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
+                className="inline-flex items-center justify-center px-3.5 py-1.5 min-h-[40px] rounded-lg border border-control-border bg-[#FAF8F4] text-xs font-semibold text-[#2B3A4A] hover:bg-[#EFEAE0] transition-colors cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed"
+              >
+                Previous
+              </button>
+
+              <div className="flex items-center gap-1">
+                <span className="sm:hidden font-mono-ref text-xs text-[#57524C]">
+                  Page {safePage} of {totalPages}
+                </span>
+                <div className="hidden sm:flex items-center gap-1">
+                  {pageNumbers.map((entry) =>
+                    typeof entry === 'number' ? (
+                      <button
+                        key={entry}
+                        type="button"
+                        aria-current={entry === safePage ? 'page' : undefined}
+                        aria-label={`Page ${entry}`}
+                        onClick={() => setCurrentPage(entry)}
+                        className={`inline-flex items-center justify-center min-w-[40px] min-h-[40px] px-2.5 rounded-lg text-xs font-mono-ref font-semibold border transition-colors cursor-pointer ${
+                          entry === safePage
+                            ? 'bg-[#2B3A4A] text-white border-[#2B3A4A]'
+                            : 'bg-[#FAF8F4] text-[#1E1C1A] border-control-border hover:bg-[#EFEAE0]'
+                        }`}
+                      >
+                        {entry}
+                      </button>
+                    ) : (
+                      <span
+                        key={entry}
+                        aria-hidden="true"
+                        className="px-1.5 text-xs font-mono-ref text-[#57524C]"
+                      >
+                        …
+                      </span>
+                    )
+                  )}
+                </div>
+              </div>
+
+              <button
+                type="button"
+                disabled={safePage >= totalPages}
+                onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
+                className="inline-flex items-center justify-center px-4 py-1.5 min-h-[40px] rounded-lg bg-[#2B3A4A] text-white border border-[#2B3A4A] hover:bg-[#1E2B38] text-xs font-semibold transition-colors cursor-pointer disabled:opacity-45 disabled:bg-[#FAF8F4] disabled:text-[#57524C] disabled:border-control-border disabled:cursor-not-allowed"
+              >
+                Next
+              </button>
+            </nav>
+          )}
+        </>
       )}
     </section>
   );

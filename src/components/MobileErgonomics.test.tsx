@@ -79,6 +79,20 @@ describe('Visual presentation & mobile ergonomics refinements', () => {
     const mapButtons = screen.getAllByRole('button', { name: 'View on map' });
     expect(mapButtons.length).toBeGreaterThan(0);
     expect(mapButtons[0].className).toContain('whitespace-nowrap');
+    expect(mapButtons[0].parentElement?.className).toContain('relative');
+    expect(mapButtons[0].parentElement?.className).toContain('z-10');
+
+    // Licence badges never truncate and source attributions wrap to 2 lines instead of single-line truncate
+    const firstCard = mapButtons[0].closest('figure');
+    expect(firstCard).toBeTruthy();
+    const licencePill = firstCard?.querySelector('figcaption span[title]');
+    expect(licencePill).toBeTruthy();
+    expect(licencePill?.className).not.toContain('truncate');
+    const sourceLine = firstCard?.querySelector('figcaption p[title]');
+    if (sourceLine) {
+      expect(sourceLine.className).toContain('line-clamp-2');
+      expect(sourceLine.className).not.toContain('truncate');
+    }
   });
 
   it('renders LightboxModal mobile Details toggle and removes mobile 60vh image cap', async () => {
@@ -188,8 +202,22 @@ describe('Visual presentation & mobile ergonomics refinements', () => {
     });
     fireEvent.scroll(scroller);
 
-    expect(screen.getByTestId('scroll-cue-left')).toBeTruthy();
-    expect(screen.getByTestId('scroll-cue-right')).toBeTruthy();
+    const leftCue = screen.getByTestId('scroll-cue-left');
+    const rightCue = screen.getByTestId('scroll-cue-right');
+    expect(leftCue).toBeTruthy();
+    expect(rightCue).toBeTruthy();
+    expect(leftCue.className).not.toContain('absolute');
+    expect(rightCue.className).not.toContain('absolute');
+    expect(scroller.contains(leftCue)).toBe(false);
+    expect(scroller.contains(rightCue)).toBe(false);
+
+    // At the start edge, left chevron stays mounted and disabled instead of unmounting
+    scroller.scrollLeft = 0;
+    fireEvent.scroll(scroller);
+    const leftBtn = within(screen.getByTestId('scroll-cue-left')).getByRole('button');
+    const rightBtn = within(screen.getByTestId('scroll-cue-right')).getByRole('button');
+    expect((leftBtn as HTMLButtonElement).disabled).toBe(true);
+    expect((rightBtn as HTMLButtonElement).disabled).toBe(false);
   });
 
   it('supports tap/click selection on PricesTab SVG chart points and removes max-h-[260px]', async () => {
@@ -334,7 +362,7 @@ describe('Visual presentation & mobile ergonomics refinements', () => {
       expect(screen.getByTestId('chart-avg-label-2026')).toBeTruthy();
       expect(screen.getByTestId('chart-avg-label-3yr')).toBeTruthy();
 
-      // Narrow mobile container (300px) scrolls horizontally at >= 480px so in-plot labels remain legible without overlap
+      // Narrow mobile container (300px) scales SVG to container width, hides duplicate in-plot labels, and compacts X-axis ticks
       if (observerCallback) {
         const cb = observerCallback as ResizeObserverCallback;
         act(() => {
@@ -344,10 +372,18 @@ describe('Visual presentation & mobile ergonomics refinements', () => {
           );
         });
       }
-      expect(screen.getByTestId('chart-avg-label-2026')).toBeTruthy();
-      expect(screen.getByTestId('chart-avg-label-3yr')).toBeTruthy();
-      expect(screen.getAllByText('2026 avg £92,833').length).toBeGreaterThanOrEqual(2);
-      expect(screen.getAllByText('3-yr avg £90,100').length).toBeGreaterThanOrEqual(2);
+      expect(screen.queryByTestId('chart-avg-label-2026')).toBeNull();
+      expect(screen.queryByTestId('chart-avg-label-3yr')).toBeNull();
+      expect(screen.getAllByText('2026 avg £92,833').length).toBe(1);
+      expect(screen.getAllByText('3-yr avg £90,100').length).toBe(1);
+      const narrowSvg = screen.getByRole('group', {
+        name: /962 Leek Road and Trent Terrace Sold-Price Trend/i,
+      });
+      expect(narrowSvg.getAttribute('viewBox')).toBe('0 0 300 270');
+      const tickLabels = Array.from(narrowSvg.querySelectorAll('text')).map((t) => t.textContent);
+      expect(tickLabels).toContain('1995');
+      expect(tickLabels).toContain('2026');
+      expect(tickLabels).not.toContain('2000');
     } finally {
       vi.stubGlobal('ResizeObserver', OriginalResizeObserver);
     }
@@ -444,5 +480,26 @@ describe('Visual presentation & mobile ergonomics refinements', () => {
       expect(copyBtn?.className).toContain('min-h-[36px]');
       expect(copyBtn?.className).toContain('sm:min-h-[28px]');
     }
+
+    // Citation titles wrap cleanly across multiple lines without single-line truncate or overflow-hidden
+    const epcLink = screen.getAllByRole('link', { name: /962 Leek Road EPC/i })[0];
+    expect(epcLink.className).not.toContain('overflow-hidden');
+    expect(epcLink.className).toContain('whitespace-normal');
+    expect(epcLink.querySelector('.truncate')).toBeNull();
+  });
+
+  it('frames OverviewTab hero facade photo at its natural 760:530 ratio with object-contain', () => {
+    render(<OverviewTab onSelectImage={vi.fn()} />);
+
+    const heroBtn = screen.getByRole('button', {
+      name: /Inspect full-resolution facade photograph/i,
+    });
+    expect(heroBtn.style.aspectRatio).toBe('760 / 530');
+    expect(heroBtn.className).not.toContain('flex-1');
+
+    const heroImg = heroBtn.querySelector('img');
+    expect(heroImg).toBeTruthy();
+    expect(heroImg?.className).toContain('object-contain');
+    expect(heroImg?.className).not.toContain('object-cover');
   });
 });

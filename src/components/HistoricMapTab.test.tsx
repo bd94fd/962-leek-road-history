@@ -1701,4 +1701,53 @@ describe('HistoricMapTab component', () => {
       cafSpy.mockRestore();
     }
   });
+
+  it('stacks mobile map layer selectors in a two-row grid, caps mobile canvas height, and uses editorial typography tokens on heritage and borehole cards', async () => {
+    const user = userEvent.setup();
+    render(<HistoricMapTab onSelectImage={vi.fn()} />);
+
+    const dualBar = screen.getByTestId('map-dual-layer-bar');
+    expect(dualBar.className).toContain('grid');
+    expect(dualBar.className).toContain('grid-cols-[minmax(0,1fr)_auto]');
+    expect(dualBar.className).toContain('sm:flex');
+    expect(dualBar.className).toContain('sm:flex-nowrap');
+
+    const osSelect = document.getElementById('historic-os-select') as HTMLSelectElement;
+    const baseSelect = document.getElementById('historic-base-select') as HTMLSelectElement;
+    const initialOs = osSelect.value;
+    const initialBase = baseSelect.value;
+    await user.click(screen.getByRole('button', { name: 'Swap comparison map layers' }));
+    expect(osSelect.value).toBe(initialBase);
+    expect(baseSelect.value).toBe(initialOs);
+
+    const mapCanvas = screen.getByTestId('historic-map-canvas');
+    const mapWrapper = mapCanvas.parentElement;
+    expect(mapWrapper?.className).toContain('h-[clamp(320px,45svh,380px)]');
+    expect(mapWrapper?.className).not.toContain('h-[460px]');
+
+    const refSection = screen.getByRole('region', {
+      name: 'BGS Boreholes and Statutory Heritage Reference',
+    });
+    const heritageCards = refSection.querySelectorAll(
+      'article[data-record-id^="statutory-heritage-"]'
+    );
+    expect(heritageCards.length).toBeGreaterThan(0);
+    for (const card of heritageCards) {
+      const paragraphs = card.querySelectorAll('p');
+      expect(paragraphs[0]?.className).toContain('text-copy-value');
+      expect(paragraphs[0]?.className).not.toContain('text-sm');
+      expect(paragraphs[1]?.className).toContain('text-copy-secondary');
+      expect(paragraphs[1]?.className).not.toContain('text-sm');
+    }
+
+    const boreholeCards = refSection.querySelectorAll('article[data-record-id^="bgs-borehole-"]');
+    expect(boreholeCards.length).toBeGreaterThan(0);
+    for (const card of boreholeCards) {
+      const paragraphs = card.querySelectorAll('p');
+      expect(paragraphs[0]?.className).toContain('text-copy-value');
+      expect(paragraphs[0]?.className).not.toContain('text-sm');
+      expect(paragraphs[1]?.className).toContain('text-copy-secondary');
+      expect(paragraphs[1]?.className).not.toContain('text-sm');
+    }
+  });
 });

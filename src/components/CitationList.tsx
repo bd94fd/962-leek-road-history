@@ -83,11 +83,11 @@ export function CitationList({
     // biome-ignore lint/a11y/noStaticElementInteractions: listens for Escape bubbled from interactive disclosure buttons inside
     <span
       onKeyDown={handleKeyDown}
-      className={`inline-flex flex-col gap-1.5 max-w-full min-w-0 text-xs ${
+      className={`flex flex-col gap-1.5 w-full max-w-full min-w-0 text-xs ${
         compact ? 'leading-snug' : 'leading-normal'
       } font-mono-ref text-[#57524C]`}
     >
-      <span id={listId} className="inline-flex flex-wrap items-center gap-1.5 max-w-full min-w-0">
+      <span id={listId} className="flex flex-col gap-1.5 w-full max-w-full min-w-0">
         {displayedRecords.map((src) => {
           const id = src.id;
           const tier = TIER_META[src.sourceTier];
@@ -99,7 +99,7 @@ export function CitationList({
           return (
             <span
               key={id}
-              className="inline-flex flex-nowrap items-center gap-1 max-w-full min-w-0"
+              className="flex flex-col gap-1.5 w-full max-w-full min-w-0 rounded-lg bg-[#EFEAE0]/75 border border-[#DFD8CC] px-2.5 py-2"
             >
               {src.url ? (
                 <a
@@ -107,77 +107,82 @@ export function CitationList({
                   target="_blank"
                   rel="noopener noreferrer"
                   title={src.label}
-                  className="relative inline-flex items-center gap-1.5 min-h-[36px] sm:min-h-[28px] min-w-[36px] sm:min-w-[28px] flex-1 px-2 py-1 sm:px-2 sm:py-0.5 rounded bg-[#EFEAE0] text-[#2B3A4A] border border-[#8C8377] hover:bg-[#9E3B2E] hover:text-white hover:border-[#9E3B2E] transition-colors group overflow-hidden"
+                  className="inline-flex items-center min-h-[36px] sm:min-h-[28px] min-w-[36px] sm:min-w-[28px] w-full text-left text-[#2B3A4A] hover:text-[#9E3B2E] hover:underline transition-colors whitespace-normal break-words"
                 >
-                  <span
-                    className={`px-1.5 py-px rounded text-[10px] uppercase tracking-wider font-sans font-semibold shrink-0 ${tier.className}`}
-                  >
-                    {tier.label}
+                  <span className="min-w-0 whitespace-normal break-words">
+                    {src.label}
+                    <ExternalLink
+                      className="inline-block w-3 h-3 ml-1 align-[-0.1em] shrink-0"
+                      aria-hidden="true"
+                    />
                   </span>
-                  <span className="min-w-0 truncate">{src.label}</span>
-                  <ExternalLink className="w-3 h-3 shrink-0" aria-hidden="true" />
                   <span className="sr-only"> (opens in new tab)</span>
                 </a>
               ) : (
                 <span
                   title={nonLinkLabel}
-                  className="inline-flex items-center gap-1.5 min-h-[36px] sm:min-h-[28px] min-w-0 flex-1 px-2 py-1 sm:px-2 sm:py-0.5 rounded bg-[#EFEAE0]/80 text-[#57524C] border border-[#DFD8CC] overflow-hidden"
+                  className="inline-flex items-center min-h-[36px] sm:min-h-[28px] w-full text-[#57524C] whitespace-normal break-words"
                 >
-                  <span
-                    className={`px-1.5 py-px rounded text-[10px] uppercase tracking-wider font-sans font-semibold shrink-0 ${tier.className}`}
-                  >
-                    {tier.label}
-                  </span>
-                  <span className="min-w-0 truncate">{nonLinkLabel}</span>
+                  <span className="min-w-0 whitespace-normal break-words">{nonLinkLabel}</span>
                 </span>
               )}
 
-              <span className="print-hidden inline-flex items-center gap-1 shrink-0">
-                <button
-                  type="button"
-                  onClick={() => void handleCopyCitation(src)}
-                  aria-label={
-                    isCopied ? `Copied citation for ${src.label}` : `Copy citation for ${src.label}`
-                  }
-                  title="Copy formatted citation"
-                  className={`print-hidden shrink-0 inline-flex items-center justify-center gap-1 min-h-[36px] sm:min-h-[28px] min-w-[36px] sm:min-w-[28px] px-2 py-1 sm:px-1.5 sm:py-0.5 rounded border text-[11px] font-normal transition-colors cursor-pointer ${
-                    isCopied
-                      ? 'bg-[#2B593F] text-white border-[#2B593F]'
-                      : 'bg-white text-[#2B3A4A] border-[#8C8377] hover:bg-[#EFEAE0]'
-                  }`}
+              <span className="flex flex-wrap items-center justify-between gap-2 min-w-0">
+                <span
+                  className={`px-1.5 py-0.5 rounded text-[10px] uppercase tracking-wider font-sans font-semibold shrink-0 ${tier.className}`}
                 >
-                  {isCopied ? (
-                    <>
-                      <Check className="w-3 h-3 shrink-0" aria-hidden="true" />
-                      <span>Copied</span>
-                    </>
-                  ) : (
-                    <Copy className="w-3 h-3 shrink-0" aria-hidden="true" />
-                  )}
-                </button>
+                  {tier.label}
+                </span>
 
-                {src.accessNote && (
+                <span className="print-hidden inline-flex items-center gap-1 shrink-0">
                   <button
                     type="button"
-                    aria-expanded={isExpanded}
-                    aria-controls={notePanelId}
-                    aria-label={`${isExpanded ? 'Hide' : 'Show'} verification note for ${src.label}`}
-                    onClick={() => toggleNote(id)}
-                    className={`print-hidden shrink-0 inline-flex items-center justify-center gap-1 min-h-[36px] sm:min-h-[28px] min-w-[36px] sm:min-w-[28px] px-2.5 py-1 sm:px-2 sm:py-0.5 rounded border text-[11px] font-normal transition-colors cursor-pointer ${
-                      isExpanded
-                        ? 'bg-[#2B3A4A] text-white border-[#2B3A4A]'
+                    onClick={() => void handleCopyCitation(src)}
+                    aria-label={
+                      isCopied
+                        ? `Copied citation for ${src.label}`
+                        : `Copy citation for ${src.label}`
+                    }
+                    title="Copy formatted citation"
+                    className={`print-hidden shrink-0 inline-flex items-center justify-center gap-1 min-h-[36px] sm:min-h-[28px] min-w-[36px] sm:min-w-[28px] px-2 py-1 sm:px-1.5 sm:py-0.5 rounded border text-[11px] font-normal transition-colors cursor-pointer ${
+                      isCopied
+                        ? 'bg-[#2B593F] text-white border-[#2B593F]'
                         : 'bg-white text-[#2B3A4A] border-[#8C8377] hover:bg-[#EFEAE0]'
                     }`}
                   >
-                    <Info className="w-3 h-3 shrink-0" aria-hidden="true" />
-                    <span>Note</span>
-                    {isExpanded ? (
-                      <ChevronUp className="w-3 h-3 shrink-0" aria-hidden="true" />
+                    {isCopied ? (
+                      <>
+                        <Check className="w-3 h-3 shrink-0" aria-hidden="true" />
+                        <span>Copied</span>
+                      </>
                     ) : (
-                      <ChevronDown className="w-3 h-3 shrink-0" aria-hidden="true" />
+                      <Copy className="w-3 h-3 shrink-0" aria-hidden="true" />
                     )}
                   </button>
-                )}
+
+                  {src.accessNote && (
+                    <button
+                      type="button"
+                      aria-expanded={isExpanded}
+                      aria-controls={notePanelId}
+                      aria-label={`${isExpanded ? 'Hide' : 'Show'} verification note for ${src.label}`}
+                      onClick={() => toggleNote(id)}
+                      className={`print-hidden shrink-0 inline-flex items-center justify-center gap-1 min-h-[36px] sm:min-h-[28px] min-w-[36px] sm:min-w-[28px] px-2.5 py-1 sm:px-2 sm:py-0.5 rounded border text-[11px] font-normal transition-colors cursor-pointer ${
+                        isExpanded
+                          ? 'bg-[#2B3A4A] text-white border-[#2B3A4A]'
+                          : 'bg-white text-[#2B3A4A] border-[#8C8377] hover:bg-[#EFEAE0]'
+                      }`}
+                    >
+                      <Info className="w-3 h-3 shrink-0" aria-hidden="true" />
+                      <span>Note</span>
+                      {isExpanded ? (
+                        <ChevronUp className="w-3 h-3 shrink-0" aria-hidden="true" />
+                      ) : (
+                        <ChevronDown className="w-3 h-3 shrink-0" aria-hidden="true" />
+                      )}
+                    </button>
+                  )}
+                </span>
               </span>
             </span>
           );
@@ -189,7 +194,7 @@ export function CitationList({
             aria-expanded={showAllSources}
             aria-controls={listId}
             onClick={() => setShowAllSources((prev) => !prev)}
-            className="print-hidden inline-flex items-center justify-center gap-1 min-h-[36px] sm:min-h-[28px] px-2.5 py-1 sm:px-2 sm:py-0.5 rounded bg-[#FAF8F4] text-[#2B3A4A] border border-[#8C8377] hover:bg-[#EFEAE0] text-[11px] font-sans font-semibold whitespace-nowrap cursor-pointer transition-colors"
+            className="print-hidden self-start inline-flex items-center justify-center gap-1 min-h-[36px] sm:min-h-[28px] px-2.5 py-1 sm:px-2 sm:py-0.5 rounded bg-[#FAF8F4] text-[#2B3A4A] border border-[#8C8377] hover:bg-[#EFEAE0] text-[11px] font-sans font-semibold whitespace-nowrap cursor-pointer transition-colors"
           >
             {showAllSources
               ? 'Show fewer sources'
