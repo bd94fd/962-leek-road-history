@@ -6,17 +6,33 @@ import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { COMPARISON_PAIRS } from './comparisonPairs';
 import { ARCHIVAL_DATASET, deriveModernResidents, deriveResidents } from './deriveHistory';
-import { HF_EXPORT_ALLOWED_FILES, HF_EXPORT_SPLIT_FILES } from './hfDatasetMappers';
+import { TIMELINE_EVIDENCE } from './evidenceLinks';
+import {
+  EXCLUDED_HOMONYM_REGEX,
+  HF_EXPORT_ALLOWED_FILES,
+  HF_EXPORT_SPLIT_FILES,
+} from './hfDatasetMappers';
 import imageManifestJson from './imageManifest.json';
 import { LOCAL_STORIES, WALKING_ADVENTURES } from './localStories';
-import { BGS_BOREHOLES, GUIDED_TOURS, MAP_LANDMARKS, STATUTORY_HERITAGE_RECORDS } from './mapData';
+import {
+  BGS_BOREHOLES,
+  GEOLOGY_WMS_OVERLAYS,
+  GUIDED_TOURS,
+  HISTORIC_AERIAL_VIEWS,
+  HISTORIC_OVERLAYS,
+  LOCAL_MAP_PLATES,
+  MAP_LANDMARKS,
+  STATUTORY_HERITAGE_RECORDS,
+} from './mapData';
+import { VIDEOS } from './overviewData';
 import { SOLD_PRICES_962, TERRACE_EPC_ONLY, TERRACE_SALES } from './pricesData';
 import { SOURCES } from './sources';
 import { TIMELINE } from './timelineData';
 import { TIMELINE_SPATIAL_LAYERS } from './timelineSpatialLayers';
+import { WALKTHROUGHS } from './walkthroughs';
 
 describe('Hugging Face open dataset export (offline)', () => {
-  it('exports all 18 JSONL splits and Dataset Card YAML frontmatter without private image binaries', () => {
+  it('exports all 22 JSONL splits and Dataset Card YAML frontmatter without private image binaries', () => {
     const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'leek962-hf-export-'));
     try {
       const scriptPath = path.resolve(process.cwd(), 'scripts', 'export-hf-dataset.mjs');
@@ -109,12 +125,58 @@ describe('Hugging Face open dataset export (offline)', () => {
       expect(rowsByFile['statutory_heritage.jsonl']).toHaveLength(
         STATUTORY_HERITAGE_RECORDS.length
       );
+      const expectedWalkthroughStops = WALKTHROUGHS.reduce((sum, wt) => sum + wt.stops.length, 0);
+      const historicOverlayIds = new Set<string>(HISTORIC_OVERLAYS.map((o) => o.id));
+      const baseOnlyPlatesCount = Object.values(LOCAL_MAP_PLATES).filter(
+        (p) => !historicOverlayIds.has(p.layerId)
+      ).length;
+      const expectedMapLayers =
+        HISTORIC_OVERLAYS.length + GEOLOGY_WMS_OVERLAYS.length + baseOnlyPlatesCount;
+
       expect(rowsByFile['comparison_pairs.jsonl']).toHaveLength(COMPARISON_PAIRS.length);
       expect(rowsByFile['timeline_spatial_layers.jsonl']).toHaveLength(
         Object.keys(TIMELINE_SPATIAL_LAYERS).length
       );
+      expect(rowsByFile['historic_aerial_views.jsonl']).toHaveLength(HISTORIC_AERIAL_VIEWS.length);
+      expect(rowsByFile['videos.jsonl']).toHaveLength(VIDEOS.length);
+      expect(rowsByFile['walkthroughs.jsonl']).toHaveLength(expectedWalkthroughStops);
+      expect(rowsByFile['map_layers.jsonl']).toHaveLength(expectedMapLayers);
 
-      // Guided tour split spans both chronological-era and industrial-mining-railway tours
+      // Restored WGS84 coordinates on boreholes, statutory heritage, guided tour, and historic aerials
+      for (const row of rowsByFile['bgs_boreholes.jsonl']) {
+        expect(typeof row.lat).toBe('number');
+        expect(typeof row.lon).toBe('number');
+      }
+      for (const row of rowsByFile['statutory_heritage.jsonl']) {
+        expect(typeof row.lat).toBe('number');
+        expect(typeof row.lon).toBe('number');
+      }
+      for (const row of rowsByFile['historic_aerial_views.jsonl']) {
+        expect(typeof row.lat).toBe('number');
+        expect(typeof row.lon).toBe('number');
+        expect(typeof row.image_file).toBe('string');
+      }
+
+      // Timeline split includes landmark_id and joined evidence_image_files
+      const firstTimeline = rowsByFile['timeline.jsonl'][0];
+      expect(firstTimeline).toHaveProperty('landmark_id');
+      expect(Array.isArray(firstTimeline.evidence_image_files)).toBe(true);
+      const expectedFirstEvidence = TIMELINE_EVIDENCE[String(firstTimeline.id)] ?? [];
+      expect(firstTimeline.evidence_image_files).toEqual([...expectedFirstEvidence]);
+
+      // Landmarks split includes secondary_image_files array
+      const landmarksWithSecondary = rowsByFile['landmarks.jsonl'].filter(
+        (r) => Array.isArray(r.secondary_image_files) && r.secondary_image_files.length > 0
+      );
+      expect(landmarksWithSecondary.length).toBeGreaterThan(0);
+
+      // Comparison pairs emit null-safe landmark_id (never undefined)
+      for (const row of rowsByFile['comparison_pairs.jsonl']) {
+        expect(row).toHaveProperty('landmark_id');
+        expect(row.landmark_id === null || typeof row.landmark_id === 'string').toBe(true);
+      }
+
+      // Guided tour split spans both chronological-era and industrial-mining-railway tours with metadata & WGS84 coordinates
       const tourIds = new Set(rowsByFile['guided_tour.jsonl'].map((r) => r.tour_id));
       expect(tourIds).toEqual(new Set(['chronological-era', 'industrial-mining-railway']));
       for (const row of rowsByFile['guided_tour.jsonl']) {
@@ -122,10 +184,30 @@ describe('Hugging Face open dataset export (offline)', () => {
         expect(String(row.tour_id).length).toBeGreaterThan(0);
         expect(typeof row.tour_title).toBe('string');
         expect(String(row.tour_title).length).toBeGreaterThan(0);
+        expect(typeof row.tour_short_title).toBe('string');
+        expect(typeof row.tour_subtitle).toBe('string');
+        expect(typeof row.route_color).toBe('string');
+        expect(typeof row.route_dashed).toBe('boolean');
+        expect(typeof row.lat).toBe('number');
+        expect(typeof row.lon).toBe('number');
       }
 
-      // Residents split must have non-null dates, earliest_attested, latest_attested matching deriveResidents()
+      // Walkthroughs split includes both walking-trail and guided-tour kinds with coordinates and canonical stamp_id
+      const walkthroughKinds = new Set(rowsByFile['walkthroughs.jsonl'].map((r) => r.kind));
+      expect(walkthroughKinds).toEqual(new Set(['walking-trail', 'guided-tour']));
+      for (const row of rowsByFile['walkthroughs.jsonl']) {
+        expect(typeof row.stamp_id).toBe('string');
+        expect(typeof row.lat).toBe('number');
+        expect(typeof row.lon).toBe('number');
+      }
+
+      // Residents split must have non-null dates, earliest_attested, latest_attested, and restored provenance fields
       for (const row of rowsByFile['residents.jsonl']) {
+        expect(typeof row.repository_code).toBe('string');
+        expect(Array.isArray(row.surname_variants)).toBe(true);
+        expect(typeof row.parish).toBe('string');
+        expect(row).toHaveProperty('postcode');
+        expect(row).toHaveProperty('highlight');
         expect(typeof row.dates).toBe('string');
         expect(String(row.dates).length).toBeGreaterThan(0);
         expect(typeof row.earliest_attested).toBe('string');
@@ -178,20 +260,23 @@ describe('Hugging Face open dataset export (offline)', () => {
         expect(String(row.creator).length).toBeGreaterThan(0);
       }
 
-      // Validate Dataset Card YAML frontmatter, multi-license table, dynamic resident span (1911–1983), and all 18 splits
+      // Validate Dataset Card YAML frontmatter, multi-license table, dynamic resident span (1911–1983), and all 22 splits
       const readme = fs.readFileSync(path.join(tmpDir, 'README.md'), 'utf8');
       expect(readme.startsWith('---\n')).toBe(true);
       expect(readme).toContain('configs:');
       expect(readme).toContain('data_files:');
       expect(readme).toContain('license: other');
-      expect(readme).toContain('license_name:');
+      expect(readme).toMatch(/^license_name:\s*[a-z0-9-.]+$/m);
       expect(readme).toContain('Total `image_manifest.jsonl` rows:** 305');
       expect(readme).toContain('1911–1983');
       expect(readme).not.toContain('1911–1946');
       expect(readme).toContain('`source_tier`');
       expect(readme).not.toContain('`sourceTier`');
       expect(readme).toContain('secondaryLeads.json');
-      expect(HF_EXPORT_SPLIT_FILES).toHaveLength(18);
+      expect(readme).toContain('2 Conservation Areas');
+      expect(readme).toContain('18 Historic England Grade II Listed Buildings');
+      expect(readme).toContain('2 Scheduled Monuments');
+      expect(HF_EXPORT_SPLIT_FILES).toHaveLength(22);
       for (const splitFile of HF_EXPORT_SPLIT_FILES) {
         expect(readme).toContain(splitFile);
       }
@@ -199,6 +284,10 @@ describe('Hugging Face open dataset export (offline)', () => {
       expect(readme).toContain('statutory_heritage.jsonl');
       expect(readme).toContain('comparison_pairs.jsonl');
       expect(readme).toContain('timeline_spatial_layers.jsonl');
+      expect(readme).toContain('historic_aerial_views.jsonl');
+      expect(readme).toContain('videos.jsonl');
+      expect(readme).toContain('walkthroughs.jsonl');
+      expect(readme).toContain('map_layers.jsonl');
       expect(readme).toContain('huggingface-cli upload');
 
       // Validate residents.jsonl includes source_citation and source_url
@@ -218,7 +307,19 @@ describe('Hugging Face open dataset export (offline)', () => {
     }
   });
 
-  it('keeps publish-hf-dataset.yml EXPECTED_FILES allowlist in exact parity with HF_EXPORT_ALLOWED_FILES', () => {
+  it('keeps EXCLUDED_HOMONYM_REGEX aligned with deriveHistory.ts EXCLUDED_HOMONYM_PATTERN', () => {
+    const deriveHistoryPath = path.resolve(process.cwd(), 'src', 'data', 'deriveHistory.ts');
+    const deriveHistorySrc = fs.readFileSync(deriveHistoryPath, 'utf8');
+    const match = deriveHistorySrc.match(
+      /const EXCLUDED_HOMONYM_PATTERN\s*=\s*\n?\s*(\/[^\n]+\/[a-z]*);/
+    );
+    expect(match).not.toBeNull();
+    expect(EXCLUDED_HOMONYM_REGEX.toString()).toBe(match?.[1]);
+    expect(EXCLUDED_HOMONYM_REGEX.test('Bucknall, Lincolnshire')).toBe(true);
+    expect(EXCLUDED_HOMONYM_REGEX.test('Lincolnshire Regiment')).toBe(false);
+  });
+
+  it('keeps publish-hf-dataset.yml allowlist, workflow_call verification, relative-path check, and summary in sync', () => {
     const workflowPath = path.resolve(
       process.cwd(),
       '.github',
@@ -233,5 +334,12 @@ describe('Hugging Face open dataset export (offline)', () => {
       .map((line) => line.trim())
       .filter(Boolean);
     expect(workflowFiles).toEqual([...HF_EXPORT_ALLOWED_FILES]);
+    expect(workflowFiles).toHaveLength(24);
+    expect(workflowContent).toContain(
+      "(github.event_name == 'workflow_dispatch' || github.event_name == 'workflow_call')"
+    );
+    expect(workflowContent).toMatch(/rel="\$\{file#dist\/hf-dataset\/\}"/);
+    expect(workflowContent).not.toContain('base=$(basename "$file")');
+    expect(workflowContent).toContain('steps.verify-export.outputs.summary_files');
   });
 });

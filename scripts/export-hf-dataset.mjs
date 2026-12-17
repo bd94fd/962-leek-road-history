@@ -1,16 +1,16 @@
-#!/usr/bin/env node
 /**
  * Offline Hugging Face Open Dataset Exporter for 962 Leek Road / Trent Terrace.
  *
- * Exports verified structured historical data across 18 normalized .jsonl splits
+ * Exports verified structured historical data across 22 normalized .jsonl splits
  * (terrace ledger, timeline, resident attestations, verified sources, corridor
  * landmarks, sold prices & EPC-only records, guided tours, image metadata, local
  * stories, walking adventures, verified archival catalogue records, excluded
  * homonyms, archive checklist templates, follow-up tasks, BGS boreholes,
- * statutory heritage designations, curated Then & Now comparison pairs, and
- * timeline spatial layers — explicitly EXCLUDING all private image binaries and
- * quarantined unconfirmed secondary leads) into a Hugging Face Datasets-ready
- * directory (`dist/hf-dataset/` by default).
+ * statutory heritage designations, curated Then & Now comparison pairs,
+ * timeline spatial layers, historic aerial views, archival videos, unified
+ * walkthroughs, and structured map layers — explicitly EXCLUDING all private
+ * image binaries and quarantined unconfirmed secondary leads) into a Hugging
+ * Face Datasets-ready directory (`dist/hf-dataset/` by default).
  *
  * Does NOT auto-publish externally.
  */
@@ -26,7 +26,7 @@ function printHelp() {
   console.log(`Usage: node scripts/export-hf-dataset.mjs [options]
 
 Exports verified structured historical archive data into a Hugging Face
-Datasets-ready local directory containing 18 normalized .jsonl splits and a
+Datasets-ready local directory containing 22 normalized .jsonl splits and a
 complete Dataset Card (README.md). Private image binaries are strictly excluded.
 
 Options:
@@ -50,7 +50,7 @@ async function importTsModule(absPath) {
   });
   const code = result.outputFiles[0].text;
   const dataUrl = `data:text/javascript;base64,${Buffer.from(code, 'utf8').toString('base64')}`;
-  return import(dataUrl);
+  return import(/* @vite-ignore */ dataUrl);
 }
 
 function writeJsonl(filePath, records) {
@@ -58,14 +58,14 @@ function writeJsonl(filePath, records) {
   fs.writeFileSync(filePath, `${lines.join('\n')}\n`, 'utf8');
 }
 
-function buildDatasetCard({ counts, residentSpan, licenseSummary, exportedAt }) {
+export function buildDatasetCard({ counts, residentSpan, licenseSummary, exportedAt }) {
   const licenseRows = licenseSummary
     .map(({ license, count }) => `| ${license} | ${count} |`)
     .join('\n');
   return `---
 pretty_name: "962 Leek Road (formerly Trent Terrace), Stoke-on-Trent — House History Archive"
 license: other
-license_name: "CC BY 4.0 (original structured text) with per-row third-party image metadata licences"
+license_name: cc-by-4.0-with-third-party-metadata
 language:
   - en
 task_categories:
@@ -152,6 +152,22 @@ configs:
     data_files:
       - split: train
         path: timeline_spatial_layers.jsonl
+  - config_name: historic_aerial_views
+    data_files:
+      - split: train
+        path: historic_aerial_views.jsonl
+  - config_name: videos
+    data_files:
+      - split: train
+        path: videos.jsonl
+  - config_name: walkthroughs
+    data_files:
+      - split: train
+        path: walkthroughs.jsonl
+  - config_name: map_layers
+    data_files:
+      - split: train
+        path: map_layers.jsonl
 ---
 
 # 962 Leek Road (formerly Trent Terrace), Stoke-on-Trent, ST1 6AT — Structured Historical Dataset
@@ -170,7 +186,7 @@ A verified, citation-backed local history and historical GIS dataset tracing **9
 | \`sources.jsonl\` | ${counts.sources} | Full provenance registry with \`source_tier\` (\`primary\`, \`official\`, \`secondary\`), repository, archive reference, and deep links. |
 | \`landmarks.jsonl\` | ${counts.landmarks} | Geo-tagged Bucknall / Hanley corridor landmarks and archive photo coordinates (\`WGS84\` + OS Grid Reference) joined with non-binary manifest metadata. |
 | \`prices.jsonl\` | ${counts.prices} | Verified HM Land Registry Price Paid records (parsed integer \`price_gbp\`, separate \`date\` and \`price_display\`) and official GOV.UK EPC metrics for 962 Leek Road, neighbouring Trent Terrace comparables, and EPC-only terrace houses (\`scope\`: \`962_leek_road\` / \`terrace_comparable\` / \`terrace_epc_only\`). |
-| \`guided_tour.jsonl\` | ${counts.guidedTour} | Curated multi-tour Guided Map waypoints (\`chronological-era\` and \`industrial-mining-railway\`) with \`tour_id\`, \`tour_title\`, historic OS overlay presets, and camera coordinates. |
+| \`guided_tour.jsonl\` | ${counts.guidedTour} | Curated multi-tour Guided Map waypoints (\`chronological-era\` and \`industrial-mining-railway\`) with \`tour_id\`, \`tour_title\`, \`tour_short_title\`, \`tour_subtitle\`, \`route_color\`, \`route_dashed\`, historic OS overlay presets, and resolved WGS84 \`lat\`/\`lon\` coordinates. |
 | \`image_manifest.jsonl\` | ${counts.imageManifest} | Non-binary provenance metadata (caption, alt text, creator, date, archive reference, licence, source URL) for all ${counts.imageManifest} verified archive plates. |
 | \`local_stories.jsonl\` | ${counts.localStories} | Verified read-aloud local history stories along the Bucknall & Caldon Canal walking corridor (with image filenames as metadata only). |
 | \`walking_adventures.jsonl\` | ${counts.walkingAdventures} | Curated themed walking adventure loops derived from verified corridor landmark coordinates (with image filenames as metadata only). |
@@ -178,10 +194,14 @@ A verified, citation-backed local history and historical GIS dataset tracing **9
 | \`excluded_homonyms.jsonl\` | ${counts.excludedHomonyms} | Explicit homonym exclusion rules (e.g. Trent Terrace, Ball Lane, Norton Green \`ST6 8PE\`; Bucknall, Lincolnshire) enforced across ingestion and validation. |
 | \`archives.jsonl\` | ${counts.archives} | Prioritised offline archive checklist templates (TNA, Stoke City Archives, HMLR, NLS, Staffordshire RO, census/tithe, mining, turnpike accounts) with repository codes and request guidance. |
 | \`follow_up_tasks.jsonl\` | ${counts.followUpTasks} | Open offline research follow-up tasks awaiting primary-source verification. |
-| \`bgs_boreholes.jsonl\` | ${counts.bgsBoreholes} | British Geological Survey (BGS) Onshore Borehole Index records within 300 m of 962 Leek Road (\`ST1 6AT\`), including direct SOBI PDF scan links where available. |
-| \`statutory_heritage.jsonl\` | ${counts.statutoryHeritage} | Official statutory heritage designations near \`ST1 6AT\` (Caldon Canal Conservation Area Ref 21 and Historic England Grade II listed buildings via \`planning.data.gov.uk\`). |
+| \`bgs_boreholes.jsonl\` | ${counts.bgsBoreholes} | British Geological Survey (BGS) Onshore Borehole Index records within 300 m of 962 Leek Road (\`ST1 6AT\`) with WGS84 \`lat\`/\`lon\` coordinates and direct SOBI PDF scan links where available. |
+| \`statutory_heritage.jsonl\` | ${counts.statutoryHeritage} | Official statutory heritage designations along the Bucknall, Hanley & Caldon Canal corridor (2 Conservation Areas — Ref 21 & Ref 469, 18 Historic England Grade II Listed Buildings, and 2 Scheduled Monuments — Hulton Abbey & Simfields Moated Site) with WGS84 \`lat\`/\`lon\` coordinates. |
 | \`comparison_pairs.jsonl\` | ${counts.comparisonPairs} | Curated Then & Now corridor comparison pairs referencing verified archival plate filenames as metadata only (zero image binaries). |
 | \`timeline_spatial_layers.jsonl\` | ${counts.timelineSpatialLayers} | Era-scoped timeline spatial map layers and landmark overlay coordinates (image filenames as metadata only). |
+| \`historic_aerial_views.jsonl\` | ${counts.historicAerialViews} | Georeferenced interwar Aerofilms / Britain from Above aerial views (1931–1937) across Hanley, Bucknall New Road, and the Caldon Canal with WGS84 \`lat\`/\`lon\` coordinates (image filenames as metadata only). |
+| \`videos.jsonl\` | ${counts.videos} | Curated MACE archival newsreels, BFI documentaries, and local corridor film references with channel, URL, description, and \`source_ids\`. |
+| \`walkthroughs.jsonl\` | ${counts.walkthroughs} | Unified walkthrough registry combining all 3 walking trails and 2 guided tours with stop coordinates (\`lat\`/\`lon\`) and canonical \`stamp_id\` links. |
+| \`map_layers.jsonl\` | ${counts.mapLayers} | Structured Historic Map overlay registry combining NLS historic OS overlays, BGS 1:50,000 geology WMS layers, and calibrated local map plate bounds (no image binaries). |
 
 ## Licensing
 
@@ -238,6 +258,9 @@ export async function exportHfDataset({ outDir = DEFAULT_OUT_DIR } = {}) {
     localStoriesMod,
     comparisonMod,
     spatialLayersMod,
+    evidenceLinksMod,
+    overviewMod,
+    walkthroughsMod,
     mappersMod,
   ] = await Promise.all([
     importTsModule(path.join(ROOT, 'src', 'data', 'terraceLedger.ts')),
@@ -248,6 +271,9 @@ export async function exportHfDataset({ outDir = DEFAULT_OUT_DIR } = {}) {
     importTsModule(path.join(ROOT, 'src', 'data', 'localStories.ts')),
     importTsModule(path.join(ROOT, 'src', 'data', 'comparisonPairs.ts')),
     importTsModule(path.join(ROOT, 'src', 'data', 'timelineSpatialLayers.ts')),
+    importTsModule(path.join(ROOT, 'src', 'data', 'evidenceLinks.ts')),
+    importTsModule(path.join(ROOT, 'src', 'data', 'overviewData.ts')),
+    importTsModule(path.join(ROOT, 'src', 'data', 'walkthroughs.ts')),
     importTsModule(path.join(ROOT, 'src', 'data', 'hfDatasetMappers.ts')),
   ]);
 
@@ -258,9 +284,13 @@ export async function exportHfDataset({ outDir = DEFAULT_OUT_DIR } = {}) {
     fs.readFileSync(path.join(ROOT, 'src', 'data', 'imageManifest.json'), 'utf8')
   );
   const manifestByFile = new Map(imageManifest.map((entry) => [entry.file, entry]));
+  const landmarksById = new Map((mapMod.MAP_LANDMARKS ?? []).map((lm) => [lm.id, lm]));
 
   const terraceRows = mappersMod.mapTerraceLedgerRows(terraceMod.TERRACE_BAYS ?? []);
-  const timelineRows = mappersMod.mapTimelineRows(timelineMod.TIMELINE ?? []);
+  const timelineRows = mappersMod.mapTimelineRows(
+    timelineMod.TIMELINE ?? [],
+    evidenceLinksMod.TIMELINE_EVIDENCE ?? {}
+  );
   const residentRows = mappersMod.mapResidentRows(archivalRecords);
   const sourceRows = mappersMod.mapSourceRows(sourcesMod.SOURCES ?? {});
   const landmarkRows = mappersMod.mapLandmarkRows(mapMod.MAP_LANDMARKS ?? [], manifestByFile);
@@ -269,7 +299,7 @@ export async function exportHfDataset({ outDir = DEFAULT_OUT_DIR } = {}) {
     pricesMod.TERRACE_SALES ?? [],
     pricesMod.TERRACE_EPC_ONLY ?? []
   );
-  const guidedTourRows = mappersMod.mapGuidedTourRows(mapMod.GUIDED_TOURS ?? []);
+  const guidedTourRows = mappersMod.mapGuidedTourRows(mapMod.GUIDED_TOURS ?? [], landmarksById);
   const imageManifestRows = mappersMod.mapImageManifestRows(imageManifest);
   const localStoryRows = mappersMod.mapLocalStoryRows(localStoriesMod.LOCAL_STORIES ?? []);
   const walkingAdventureRows = mappersMod.mapWalkingAdventureRows(
@@ -286,6 +316,16 @@ export async function exportHfDataset({ outDir = DEFAULT_OUT_DIR } = {}) {
   const comparisonPairRows = mappersMod.mapComparisonPairRows(comparisonMod.COMPARISON_PAIRS ?? []);
   const timelineSpatialLayerRows = mappersMod.mapTimelineSpatialLayerRows(
     spatialLayersMod.TIMELINE_SPATIAL_LAYERS ?? {}
+  );
+  const historicAerialViewRows = mappersMod.mapHistoricAerialViewRows(
+    mapMod.HISTORIC_AERIAL_VIEWS ?? []
+  );
+  const videoRows = mappersMod.mapVideoRows(overviewMod.VIDEOS ?? []);
+  const walkthroughRows = mappersMod.mapWalkthroughRows(walkthroughsMod.WALKTHROUGHS ?? []);
+  const mapLayerRows = mappersMod.mapMapLayerRows(
+    mapMod.LOCAL_MAP_PLATES ?? {},
+    mapMod.HISTORIC_OVERLAYS ?? [],
+    mapMod.GEOLOGY_WMS_OVERLAYS ?? []
   );
   const licenseSummary = mappersMod.summarizeImageManifestLicenses(imageManifest);
 
@@ -307,6 +347,10 @@ export async function exportHfDataset({ outDir = DEFAULT_OUT_DIR } = {}) {
   writeJsonl(path.join(resolvedOutDir, 'statutory_heritage.jsonl'), statutoryHeritageRows);
   writeJsonl(path.join(resolvedOutDir, 'comparison_pairs.jsonl'), comparisonPairRows);
   writeJsonl(path.join(resolvedOutDir, 'timeline_spatial_layers.jsonl'), timelineSpatialLayerRows);
+  writeJsonl(path.join(resolvedOutDir, 'historic_aerial_views.jsonl'), historicAerialViewRows);
+  writeJsonl(path.join(resolvedOutDir, 'videos.jsonl'), videoRows);
+  writeJsonl(path.join(resolvedOutDir, 'walkthroughs.jsonl'), walkthroughRows);
+  writeJsonl(path.join(resolvedOutDir, 'map_layers.jsonl'), mapLayerRows);
 
   const counts = {
     terraceLedger: terraceRows.length,
@@ -327,6 +371,10 @@ export async function exportHfDataset({ outDir = DEFAULT_OUT_DIR } = {}) {
     statutoryHeritage: statutoryHeritageRows.length,
     comparisonPairs: comparisonPairRows.length,
     timelineSpatialLayers: timelineSpatialLayerRows.length,
+    historicAerialViews: historicAerialViewRows.length,
+    videos: videoRows.length,
+    walkthroughs: walkthroughRows.length,
+    mapLayers: mapLayerRows.length,
   };
   const residentSpan = mappersMod.computeResidentSpan(residentRows);
 
@@ -372,7 +420,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === import.meta.filename) {
       .then(({ outDir, counts }) => {
         console.log(`Hugging Face dataset export complete -> ${outDir}`);
         console.log(
-          `  Splits (18): terrace_ledger (${counts.terraceLedger}), timeline (${counts.timeline}), residents (${counts.residents}), sources (${counts.sources}), landmarks (${counts.landmarks}), prices (${counts.prices}), guided_tour (${counts.guidedTour}), image_manifest (${counts.imageManifest}), local_stories (${counts.localStories}), walking_adventures (${counts.walkingAdventures}), archival_catalogue (${counts.archivalCatalogue}), excluded_homonyms (${counts.excludedHomonyms}), archives (${counts.archives}), follow_up_tasks (${counts.followUpTasks}), bgs_boreholes (${counts.bgsBoreholes}), statutory_heritage (${counts.statutoryHeritage}), comparison_pairs (${counts.comparisonPairs}), timeline_spatial_layers (${counts.timelineSpatialLayers})`
+          `  Splits (22): terrace_ledger (${counts.terraceLedger}), timeline (${counts.timeline}), residents (${counts.residents}), sources (${counts.sources}), landmarks (${counts.landmarks}), prices (${counts.prices}), guided_tour (${counts.guidedTour}), image_manifest (${counts.imageManifest}), local_stories (${counts.localStories}), walking_adventures (${counts.walkingAdventures}), archival_catalogue (${counts.archivalCatalogue}), excluded_homonyms (${counts.excludedHomonyms}), archives (${counts.archives}), follow_up_tasks (${counts.followUpTasks}), bgs_boreholes (${counts.bgsBoreholes}), statutory_heritage (${counts.statutoryHeritage}), comparison_pairs (${counts.comparisonPairs}), timeline_spatial_layers (${counts.timelineSpatialLayers}), historic_aerial_views (${counts.historicAerialViews}), videos (${counts.videos}), walkthroughs (${counts.walkthroughs}), map_layers (${counts.mapLayers})`
         );
         console.log('  Dataset Card: README.md (private image binaries excluded)');
       })

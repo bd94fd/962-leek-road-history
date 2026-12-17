@@ -2,7 +2,11 @@ import type { ArchivalDataset, TranscriptionRecord } from './deriveHistory';
 import type { LocalStory, WalkingAdventure } from './localStories';
 import type {
   BgsBoreholeRecord,
+  GeologyWmsOverlay,
   GuidedTour,
+  HistoricAerialView,
+  HistoricOverlayLayer,
+  LocalMapPlate,
   MapLandmark,
   StatutoryHeritageRecord,
 } from './mapData';
@@ -15,7 +19,9 @@ import type {
   TerraceEpcOnlyRecord,
   TerraceSale,
   TimelineEvent,
+  VideoLink,
 } from './types';
+import type { Walkthrough } from './walkthroughs';
 
 export interface ImageManifestRecord {
   file: string;
@@ -51,6 +57,10 @@ export const HF_EXPORT_SPLIT_FILES = [
   'statutory_heritage.jsonl',
   'comparison_pairs.jsonl',
   'timeline_spatial_layers.jsonl',
+  'historic_aerial_views.jsonl',
+  'videos.jsonl',
+  'walkthroughs.jsonl',
+  'map_layers.jsonl',
 ] as const;
 
 export const HF_EXPORT_ALLOWED_FILES = [
@@ -59,8 +69,8 @@ export const HF_EXPORT_ALLOWED_FILES = [
   'SHA256SUMS.txt',
 ] as const;
 
-const EXCLUDED_HOMONYM_REGEX =
-  /ST6\s*8PE|Norton\s+Green|Ball\s+Lane|Lincolnshire|\bLincs\.?\b|Lindsey|Horncastle/i;
+export const EXCLUDED_HOMONYM_REGEX =
+  /ST6\s*8PE|Norton\s+Green|Ball\s+Lane|Bucknall,\s*(?:Lincolnshire|Lincs|Lindsey)|Horncastle/i;
 
 export function parseGbpAmount(rawPrice: string): number {
   const match = rawPrice.match(/£\s*([\d,]+)/);
@@ -139,7 +149,10 @@ export function mapTerraceLedgerRows(bays: readonly TerraceBay[]) {
   }));
 }
 
-export function mapTimelineRows(events: readonly TimelineEvent[]) {
+export function mapTimelineRows(
+  events: readonly TimelineEvent[],
+  timelineEvidence: Readonly<Record<string, readonly string[]>> = {}
+) {
   return events.map((ev, index) => ({
     order: index + 1,
     id: ev.id,
@@ -147,6 +160,8 @@ export function mapTimelineRows(events: readonly TimelineEvent[]) {
     era: ev.era,
     title: ev.title,
     detail: ev.detail,
+    landmark_id: ev.landmarkId ?? null,
+    evidence_image_files: [...(timelineEvidence[ev.id] ?? [])],
     source_ids: ev.sourceIds,
   }));
 }
@@ -164,6 +179,7 @@ export function mapResidentRows(dataset: ArchivalDataset) {
     .map((rec) => ({
       id: rec.id,
       era_group: rec.modernAddress ? 'post_1950s' : 'pre_1950s',
+      repository_code: rec.repositoryCode,
       transcription_status: rec.transcriptionStatus,
       evidence_confidence: rec.evidenceConfidence,
       old_trent_terrace_no: rec.historicAddress?.pre1950sNumber ?? null,
@@ -172,12 +188,16 @@ export function mapResidentRows(dataset: ArchivalDataset) {
       bay_index_from_river: rec.modernAddress?.bayIndexFromRiver ?? null,
       address_as_recorded:
         rec.historicAddress?.addressAsRecorded ?? rec.modernAddress?.addressAsRecorded ?? null,
+      parish: rec.historicAddress?.parish ?? rec.modernAddress?.parish ?? null,
+      postcode: rec.historicAddress?.postcode ?? rec.modernAddress?.postcode ?? null,
       name: rec.resident?.name ?? null,
+      surname_variants: [...(rec.resident?.surnameVariants ?? [])],
       dates: rec.resident?.attestedDateDisplay ?? null,
       earliest_attested: rec.resident?.earliestAttested ?? null,
       latest_attested: rec.resident?.latestAttested ?? null,
       trade_or_role: rec.resident?.tradeOrRole ?? null,
       biography: rec.resident?.biography ?? null,
+      highlight: rec.resident?.highlight ?? null,
       transcription_text: rec.transcriptionText ?? null,
       archive_reference: rec.archiveReference ?? null,
       source_citation: rec.sourceCitation ?? null,
@@ -217,6 +237,7 @@ export function mapLandmarkRows(
       os_grid_square: lm.gridSquare,
       era: lm.era,
       summary: lm.summary,
+      secondary_image_files: [...(lm.secondaryImageFiles ?? [])],
       source_ids: lm.sourceIds,
       linked_image_metadata: meta
         ? {
@@ -322,28 +343,40 @@ export function mapPriceRows(
   return [...targetRows, ...comparableRows, ...epcOnlyRows];
 }
 
-export function mapGuidedTourRows(tours: readonly GuidedTour[]) {
+export function mapGuidedTourRows(
+  tours: readonly GuidedTour[],
+  landmarksById: ReadonlyMap<string, Pick<MapLandmark, 'lat' | 'lon'>> = new Map()
+) {
   return tours.flatMap((tour) =>
-    tour.stops.map((stop) => ({
-      tour_id: tour.id,
-      tour_title: tour.title,
-      step_number: stop.stepNumber,
-      id: stop.id,
-      era: stop.era,
-      title: stop.title,
-      short_title: stop.shortTitle,
-      landmark_id: stop.landmarkId,
-      zoom: stop.zoom,
-      base_layer_id: stop.baseLayerId,
-      historic_layer_id: stop.historicLayerId,
-      historic_opacity: stop.historicOpacity,
-      active_wms_ids: stop.activeWmsIds ?? [],
-      show_terrace_outline: Boolean(stop.showTerraceOutline),
-      narrative: stop.narrative,
-      layer_note: stop.layerNote,
-      image_files: stop.imageFiles ?? [],
-      source_ids: stop.sourceIds ?? [],
-    }))
+    tour.stops.map((stop) => {
+      const landmark = landmarksById.get(stop.landmarkId);
+      return {
+        tour_id: tour.id,
+        tour_title: tour.title,
+        tour_short_title: tour.shortTitle,
+        tour_subtitle: tour.subtitle,
+        route_color: tour.routeColor,
+        route_dashed: Boolean(tour.routeDashed),
+        step_number: stop.stepNumber,
+        id: stop.id,
+        era: stop.era,
+        title: stop.title,
+        short_title: stop.shortTitle,
+        landmark_id: stop.landmarkId,
+        lat: landmark?.lat ?? null,
+        lon: landmark?.lon ?? null,
+        zoom: stop.zoom,
+        base_layer_id: stop.baseLayerId,
+        historic_layer_id: stop.historicLayerId,
+        historic_opacity: stop.historicOpacity,
+        active_wms_ids: stop.activeWmsIds ?? [],
+        show_terrace_outline: Boolean(stop.showTerraceOutline),
+        narrative: stop.narrative,
+        layer_note: stop.layerNote,
+        image_files: stop.imageFiles ?? [],
+        source_ids: stop.sourceIds ?? [],
+      };
+    })
   );
 }
 
@@ -468,6 +501,8 @@ export function mapBgsBoreholeRows(boreholes: readonly BgsBoreholeRecord[]) {
     series: bh.series,
     year: bh.year,
     location: bh.location,
+    lat: bh.lat,
+    lon: bh.lon,
     depth_label: bh.depthLabel,
     depth_recorded: bh.depthRecorded,
     scan_url: bh.scanUrl ?? null,
@@ -484,6 +519,8 @@ export function mapStatutoryHeritageRows(records: readonly StatutoryHeritageReco
     designation: rec.designation,
     reference: rec.reference,
     name: rec.name,
+    lat: rec.lat,
+    lon: rec.lon,
     distance_note: rec.distanceNote,
     designated_date: rec.designatedDate ?? null,
     authority: rec.authority,
@@ -504,7 +541,7 @@ export function mapComparisonPairRows(pairs: readonly ComparisonPair[]) {
     before_label: pair.beforeLabel,
     after_label: pair.afterLabel,
     notes: pair.notes,
-    landmark_id: pair.landmarkId,
+    landmark_id: pair.landmarkId ?? null,
     source_ids: [...pair.sourceIds],
     alternate_before_files: [...(pair.alternates?.before ?? [])],
     alternate_after_files: [...(pair.alternates?.after ?? [])],
@@ -531,6 +568,164 @@ export function mapTimelineSpatialLayerRows(
       label_placement: pin.labelPlacement ?? null,
     })),
   }));
+}
+
+export function mapHistoricAerialViewRows(views: readonly HistoricAerialView[]) {
+  return views.map((view, index) => ({
+    order: index + 1,
+    id: view.id,
+    archive_ref: view.archiveRef,
+    year: view.year,
+    title: view.title,
+    view_direction: view.viewDirection,
+    lat: view.lat,
+    lon: view.lon,
+    image_file: view.imageFile,
+    source_id: view.sourceId,
+  }));
+}
+
+export function mapVideoRows(videos: readonly VideoLink[]) {
+  return videos.map((video, index) => ({
+    order: index + 1,
+    title: video.title,
+    channel: video.channel,
+    url: video.url,
+    description: video.description,
+    source_ids: [...video.sourceIds],
+  }));
+}
+
+export function mapWalkthroughRows(walkthroughs: readonly Walkthrough[]) {
+  let rowOrder = 0;
+  return walkthroughs.flatMap((wt) =>
+    wt.stops.map((stop, stopIdx) => {
+      rowOrder += 1;
+      return {
+        order: rowOrder,
+        walkthrough_id: wt.id,
+        kind: wt.kind,
+        walkthrough_title: wt.title,
+        walkthrough_short_title: wt.shortTitle,
+        subtitle: wt.subtitle,
+        accent_color: wt.accentColor,
+        route_dashed: Boolean(wt.routeDashed),
+        duration_label: wt.durationLabel ?? null,
+        adventure_id: wt.adventureId ?? null,
+        guided_tour_id: wt.guidedTourId ?? null,
+        stop_order: stopIdx + 1,
+        stop_id: stop.id,
+        stamp_id: stop.stampId,
+        landmark_id: stop.landmarkId,
+        title: stop.title,
+        short_title: stop.shortTitle,
+        era: stop.era,
+        lat: stop.lat,
+        lon: stop.lon,
+        story_id: stop.story?.id ?? null,
+        tour_stop_id: stop.tourStop?.id ?? null,
+      };
+    })
+  );
+}
+
+export function mapMapLayerRows(
+  localMapPlates: Readonly<Record<string, LocalMapPlate>>,
+  historicOverlays: readonly HistoricOverlayLayer[],
+  geologyWmsOverlays: readonly GeologyWmsOverlay[]
+) {
+  let order = 0;
+  const rows: Array<Record<string, unknown>> = [];
+
+  for (const overlay of historicOverlays) {
+    order += 1;
+    const plate = localMapPlates[overlay.id];
+    rows.push({
+      order,
+      layer_kind: 'historic_overlay',
+      id: overlay.id,
+      label: overlay.label,
+      short_label: overlay.shortLabel,
+      era: overlay.era,
+      description: overlay.description,
+      tile_url: overlay.url ?? null,
+      wms_url: null,
+      wms_layers: null,
+      tms: Boolean(overlay.tms),
+      max_zoom: overlay.maxZoom,
+      max_native_zoom: overlay.maxNativeZoom,
+      legend_color: null,
+      default_opacity: null,
+      local_plate_file: plate?.imageFile ?? null,
+      bounds: plate?.bounds ?? null,
+      sheets:
+        plate?.sheets?.map((sheet) => ({
+          image_file: sheet.imageFile,
+          label: sheet.label,
+          bounds: sheet.bounds,
+        })) ?? [],
+      attribution: overlay.attribution,
+    });
+  }
+
+  for (const wms of geologyWmsOverlays) {
+    order += 1;
+    rows.push({
+      order,
+      layer_kind: 'geology_wms',
+      id: wms.id,
+      label: wms.label,
+      short_label: wms.shortLabel,
+      era: null,
+      description: wms.description,
+      tile_url: null,
+      wms_url: wms.wmsUrl,
+      wms_layers: wms.layers,
+      tms: false,
+      max_zoom: null,
+      max_native_zoom: null,
+      legend_color: wms.legendColor,
+      default_opacity: wms.defaultOpacity,
+      local_plate_file: null,
+      bounds: null,
+      sheets: [],
+      attribution: wms.attribution,
+    });
+  }
+
+  const historicIds = new Set<string>(historicOverlays.map((o) => o.id));
+  for (const plate of Object.values(localMapPlates)) {
+    if (historicIds.has(plate.layerId)) continue;
+    order += 1;
+    rows.push({
+      order,
+      layer_kind: 'local_base_plate',
+      id: plate.layerId,
+      label: plate.label,
+      short_label: plate.layerId,
+      era: null,
+      description: plate.label,
+      tile_url: null,
+      wms_url: null,
+      wms_layers: null,
+      tms: false,
+      max_zoom: null,
+      max_native_zoom: null,
+      legend_color: null,
+      default_opacity: null,
+      local_plate_file: plate.imageFile,
+      bounds: plate.bounds,
+      sheets:
+        plate.sheets?.map((sheet) => ({
+          image_file: sheet.imageFile,
+          label: sheet.label,
+          bounds: sheet.bounds,
+        })) ?? [],
+      attribution: null,
+    });
+  }
+
+  return rows;
 }
 
 export function summarizeImageManifestLicenses(

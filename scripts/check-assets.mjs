@@ -20,10 +20,14 @@ const EXPLORE_TAB_PATH = path.join(ROOT, 'src', 'components', 'ExploreTab.tsx');
 const LOCAL_STORIES_PATH = path.join(ROOT, 'src', 'data', 'localStories.ts');
 const LOCAL_STORIES_INDEX_PATH = path.join(ROOT, 'src', 'data', 'localStoriesIndex.ts');
 const OVERVIEW_DATA_PATH = path.join(ROOT, 'src', 'data', 'overviewData.ts');
+const LANDING_DATA_PATH = path.join(ROOT, 'src', 'data', 'landingData.ts');
 const OVERVIEW_EVIDENCE_PATH = path.join(ROOT, 'src', 'data', 'overviewEvidence.ts');
 const EVIDENCE_LINKS_PATH = path.join(ROOT, 'src', 'data', 'evidenceLinks.ts');
 const COMPONENTS_DIR = path.join(ROOT, 'src', 'components');
 const INDEX_HTML_PATH = path.join(ROOT, 'index.html');
+const PUBLIC_DIR = path.join(ROOT, 'public');
+const PUBLIC_MANIFEST_PATH = path.join(PUBLIC_DIR, 'manifest.webmanifest');
+const PUBLIC_SW_PATH = path.join(PUBLIC_DIR, 'sw.js');
 const APP_PATH = path.join(ROOT, 'src', 'App.tsx');
 const DOSSIER_PATH = path.join(ROOT, 'docs', '962_leek_road_dossier.md');
 const README_PATH = path.join(ROOT, 'README.md');
@@ -679,6 +683,18 @@ if (fs.existsSync(OVERVIEW_DATA_PATH)) {
   }
 }
 
+if (fs.existsSync(LANDING_DATA_PATH)) {
+  const landingContent = fs.readFileSync(LANDING_DATA_PATH, 'utf8');
+  const landingGalleryMatch = landingContent.match(/export const GALLERY_COUNT\s*=\s*(\d+)\s*;/);
+  if (!landingGalleryMatch) {
+    addError('src/data/landingData.ts: missing static literal GALLERY_COUNT export');
+  } else if (Number(landingGalleryMatch[1]) !== manifestFiles.size) {
+    addError(
+      `src/data/landingData.ts: GALLERY_COUNT (${landingGalleryMatch[1]}) does not match imageManifest.json count (${manifestFiles.size})`
+    );
+  }
+}
+
 if (fs.existsSync(LOCAL_STORIES_PATH) && variantsMap) {
   const localStoriesContent = fs.readFileSync(LOCAL_STORIES_PATH, 'utf8');
   const expectedExploreFiles = [
@@ -1079,6 +1095,94 @@ if (fs.existsSync(MAP_DATA_PATH) && fs.existsSync(LOCAL_STORIES_PATH)) {
     ) {
       addError(
         `Unlinked historic photograph / aerial "${entry.file}" (${entry.category}) is not referenced in src/data/mapData.ts or src/data/localStories.ts`
+      );
+    }
+  }
+}
+
+// 7. Validate PWA assets (public/manifest.webmanifest, public/sw.js) and theme_color parity across manifest, index.html, and DESIGN.md
+let manifestThemeColor = '';
+if (!fs.existsSync(PUBLIC_MANIFEST_PATH)) {
+  addError('Missing PWA manifest: public/manifest.webmanifest');
+} else {
+  try {
+    const pwaManifest = JSON.parse(fs.readFileSync(PUBLIC_MANIFEST_PATH, 'utf8'));
+    manifestThemeColor =
+      typeof pwaManifest?.theme_color === 'string' ? pwaManifest.theme_color.trim() : '';
+    if (!/^#[0-9A-Fa-f]{6}$/.test(manifestThemeColor)) {
+      addError(
+        `public/manifest.webmanifest: invalid or missing hex theme_color ("${manifestThemeColor}")`
+      );
+    }
+    if (!Array.isArray(pwaManifest?.icons) || pwaManifest.icons.length === 0) {
+      addError('public/manifest.webmanifest: must declare at least one icon');
+    } else {
+      for (const icon of pwaManifest.icons) {
+        const src = typeof icon?.src === 'string' ? icon.src.trim() : '';
+        if (!src.startsWith('/')) {
+          addError(`public/manifest.webmanifest: invalid icon src "${src}"`);
+          continue;
+        }
+        const iconDiskPath = path.join(PUBLIC_DIR, src.replace(/^\/+/, ''));
+        if (!fs.existsSync(iconDiskPath) || fs.statSync(iconDiskPath).size === 0) {
+          addError(`public/manifest.webmanifest: icon "${src}" is missing or empty under public/`);
+        }
+      }
+    }
+  } catch (err) {
+    addError(`public/manifest.webmanifest: invalid JSON (${err.message})`);
+  }
+}
+
+if (!fs.existsSync(PUBLIC_SW_PATH)) {
+  addError('Missing service worker: public/sw.js');
+} else {
+  const swContent = fs.readFileSync(PUBLIC_SW_PATH, 'utf8');
+  if (!swContent.trim()) {
+    addError('public/sw.js: service worker is empty');
+  } else {
+    const shellUrlsMatch = swContent.match(/\bSHELL_URLS\s*=\s*\[([\s\S]*?)\]/);
+    if (!shellUrlsMatch) {
+      addError('public/sw.js: missing SHELL_URLS array');
+    } else {
+      for (const urlMatch of shellUrlsMatch[1].matchAll(/['"]([^'"]+)['"]/g)) {
+        const entry = urlMatch[1].trim();
+        if (entry === '/' || entry === '/index.html') continue;
+        if (!entry.startsWith('/')) {
+          addError(`public/sw.js: SHELL_URLS entry "${entry}" must be root-relative`);
+          continue;
+        }
+        const assetDiskPath = path.join(PUBLIC_DIR, entry.replace(/^\/+/, ''));
+        if (!fs.existsSync(assetDiskPath) || fs.statSync(assetDiskPath).size === 0) {
+          addError(`public/sw.js: SHELL_URLS asset "${entry}" is missing or empty under public/`);
+        }
+      }
+    }
+  }
+}
+
+if (manifestThemeColor) {
+  if (fs.existsSync(INDEX_HTML_PATH)) {
+    const htmlContent = fs.readFileSync(INDEX_HTML_PATH, 'utf8');
+    const htmlThemeMatch = htmlContent.match(
+      /<meta\s+name="theme-color"\s+content="(#[0-9A-Fa-f]{6})"/i
+    );
+    if (!htmlThemeMatch) {
+      addError('index.html: missing <meta name="theme-color" content="#...">');
+    } else if (htmlThemeMatch[1].toUpperCase() !== manifestThemeColor.toUpperCase()) {
+      addError(
+        `index.html: theme-color "${htmlThemeMatch[1]}" does not match public/manifest.webmanifest theme_color "${manifestThemeColor}"`
+      );
+    }
+  }
+  if (fs.existsSync(DESIGN_PATH)) {
+    const designText = fs.readFileSync(DESIGN_PATH, 'utf8');
+    const brickMatch = designText.match(/\|\s*`potteries-brick`\s*\|\s*`(#[0-9A-Fa-f]{6})`\s*\|/i);
+    if (!brickMatch) {
+      addError('DESIGN.md: missing `potteries-brick` hex token in Colour Palette table');
+    } else if (brickMatch[1].toUpperCase() !== manifestThemeColor.toUpperCase()) {
+      addError(
+        `DESIGN.md: potteries-brick (${brickMatch[1]}) does not match public/manifest.webmanifest theme_color (${manifestThemeColor})`
       );
     }
   }

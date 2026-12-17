@@ -921,16 +921,22 @@ Pulled from 28 official EPC certificates along the even run (**41 physical bays*
 
 Street-level imagery: Mapillary has **no coverage** of this stretch of Leek Road.
 
-## 9. Timeline of the Site, 1570–2026
+## 9. Timeline of the Site, 1066–2026
 
 | Date | Event | Primary / Official Source |
 | :--- | :--- | :--- |
+| **1066 / 1086** | **Domesday Book — Bucknall (*Buchenole*)**: Held in 1066 by Ketil of Bucknall and in 1086 directly by King William (Pirehill Hundred, 0.33 geld units, 3 ploughlands, Phillimore `1,34`). | [Open Domesday — Bucknall](https://opendomesday.org/place/SJ9047/bucknall/) |
+| **1223–1538** | **Hulton Abbey Cistercian Coal & Fishponds**: Founded 1223 by Henry de Audley with Bucknall lands; royal confirmation 1256 citing a mill and fishery; surface coal outcrops and River Trent fishponds; Scheduled Monument `1021284`. | [Historic England `1021284`](https://historicengland.org.uk/listing/the-list/list-entry/1021284); [VCH Staffs Vol. 3 pp. 235–237](https://www.british-history.ac.uk/vch/staffs/vol3/pp235-237); [VCH Staffs Vol. 8 pp. 247–252](https://www.british-history.ac.uk/vch/staffs/vol8/pp247-252) |
+| **1327–1666** | **Early Village Tax Rolls**: 1327 Lay Subsidy (*Buckenale*, 18 taxpayers, `E 179/177/1`) and 1666 Hearth Tax (41 chargeable households + 29 non-chargeable, `E 179/256/31`). | [TNA `E 179/177/1`](https://discovery.nationalarchives.gov.uk/details/r/C4324862); [TNA `E 179/256/31`](https://discovery.nationalarchives.gov.uk/details/r/C4331853); [Past Track `21120`](https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=21120) |
 | **1537–1543** | **Hulton Abbey Dissolution, Surrender Deed & Aston Grant**: 1537 continuation licence (`D1798/H.M.ASTON/6/2`), 18 Sep 1538 surrender deed signed by abbot and eight monks (`E 322/106`; seal cast `PRO 23/279`; *Valor Ecclesiasticus* 1535 £87 10s 1.5d gross / £76 14s 10.5d net), and 1543 grant to Sir Edward Aston (`D1798/H.M.ASTON/6/3`), corroborated by Klemperer & Boothroyd (2004/2017, SMA Monograph 21), Lewis (2008, *Antiquity*), and Wise (1985). | [TNA `E 322/106`](https://discovery.nationalarchives.gov.uk/details/r/C3880205); [Staffs RO `D1798/H.M.ASTON/6/2`](https://discovery.nationalarchives.gov.uk/details/r/1cc73bd2-f0c2-47cb-8d5f-d2f9d1dc4e7f); [`D1798/H.M.ASTON/6/3`](https://discovery.nationalarchives.gov.uk/details/r/42b9ae50-dba2-46fd-83f7-77f7efbf4573); [DOI `10.4324/9781351196475`](https://doi.org/10.4324/9781351196475); [DOI `10.1017/S0003598X00096484`](https://doi.org/10.1017/S0003598X00096484) |
+| **1556–1964** | **Bucknall Water-Mills & George Edwards' Flint Mill**: 1556–1558 Chancery suit *Bucknall v Bucknall* (`C 1/1402/86-89`), 1608 water-mill licence (`D1798/H.M.ASTON/18/14`), 1846–1862 Ridgway/Meakin flint-mill deeds (`D3272/1/9/12/1-40`, `D3272/1/15/2/3-5`), and Geoffrey Edwards & Son business archive (`SD 1395`). | [TNA `C 1/1402/86-89`](https://discovery.nationalarchives.gov.uk/details/r/C7503494); [Staffs RO `D1798/H.M.ASTON/18/14`](https://discovery.nationalarchives.gov.uk/details/r/7076edf2-9326-4a30-b8b6-eb290f81426f); [`D3272/1/9/12/1-40`](https://discovery.nationalarchives.gov.uk/details/r/e5648852-6867-46a5-adc7-048bfd215a14); [SCA `SD 1395`](https://discovery.nationalarchives.gov.uk/details/r/N13919067) |
 | **1570–1907** | **Trent Hay Farm & Valley Landscape**: First recorded 1570 and farmed through 1907 in the Bucknall River Trent valley; corroborated by the 1797 Abbey Mill Estate & Trent Hay deed (`D3272/1/21/1/126`). | [Staffs RO `D3272/1/21/1/126`](https://discovery.nationalarchives.gov.uk/details/r/0524831f-68d0-4f3b-be69-277c2f3f0688); [VCH Staffordshire Vol. 8](https://www.british-history.ac.uk/vch/staffs/vol8/pp247-252) |
 | **1670–1674** | **Bucknall & Eaves Hearth Tax Exemptions & Abbey Hulton Feoffment**: Exchequer Hearth Tax exemption certificates for Stoke-upon-Trent including Bucknall & Eaves (14 Oct 1670, 25 names, `E 179/344/556`) and Bucknall chapelry (5 Jun 1674, 20 names / 21 hearths, `E 179/344/562`), plus 11 Mar 1672/3 feoffment of Houldin Farm, Abbey Hulton (`D4452/4/12/1`). | [TNA `E 179/344/556`](https://discovery.nationalarchives.gov.uk/details/r/C14913750); [`E 179/344/562`](https://discovery.nationalarchives.gov.uk/details/r/C14913756); [Staffs RO `D4452/4/12/1`](https://discovery.nationalarchives.gov.uk/details/r/fe23e101-90f0-4b9d-8baf-e5c89f4f485d) |
+| **1719 / 1868** | **Bucknall School Endowment & Rebuilding**: Endowed 1719 under William Shallcross's will charged on Blakelow Farm (`D3272/1/21/2/1-15`), rebuilt 1868 by Henry Ward, with TNA Board of Education files `ED 21/15920`, `ED 21/39686`, and `ED 21/61010`. | [Staffs RO `D3272/1/21/2/1-15`](https://discovery.nationalarchives.gov.uk/details/r/e5642840-65e6-4ab2-88ea-64159bed2118); [TNA `ED 21/15920`](https://discovery.nationalarchives.gov.uk/details/r/C5088420); [`ED 21/39686`](https://discovery.nationalarchives.gov.uk/details/r/C5259004); [VCH Staffs Vol. 8 pp. 307–328](https://www.british-history.ac.uk/vch/staffs/vol8/pp307-328) |
 | **1724–1806** | **Milton Manor, Milton Mill & Sparrow Estate Plans**: Sparrow Papers for Norton-in-the-Moors and Milton including Milton Mill (1724–1752, `D1798/167`) and plan of Hugh Ford's Estate at Milton & 1806 Manor of Norton maps (`D1798/174`), plus 1797 Leek branch plan (`YHL/PO/PB/3/plan1797/T1`) and 1 Sep 1801 Foxley canal/railway notice (Issue `15403`). | [Staffs RO `D1798/167`](https://discovery.nationalarchives.gov.uk/details/r/e69732f6-e32d-4b2e-b7b4-d4505ce5668a); [`D1798/174`](https://discovery.nationalarchives.gov.uk/details/r/997f294f-3ad8-41bc-8dca-9827d628dced); [London Gazette `15403` p. 1077](https://www.thegazette.co.uk/London/issue/15403/page/1077) |
 | **1771 / 1792** | **Early Hanley–Bucknall–Leek Turnpike Acts (`11 Geo. 3 c. 87` & `32 Geo. 3 c. 160`)**: Established and renewed statutory turnpike governance along the Shelton–Bucknall–Leek corridor. | [Parliamentary Archives `YHL/PO/PU/1/1771/11G3n135`](https://discovery.nationalarchives.gov.uk/details/r/3764bf00-d50e-4ccf-9dc6-3c1fd9d92fb4); [`YHL/PO/PU/1/1792/32G3n229`](https://discovery.nationalarchives.gov.uk/details/r/877d8187-7fd2-46c0-8d43-4efeb8b842fb) |
 | **1777–1964** | **Caldon Canal Corridor**: Parallel Trent & Mersey branch canal immediately west of Trent Terrace through Northwood and Birches Head (Cromer Road Bridge, old milemarker, Birches Head winding hole; designated Conservation Area Ref 21 on 15 Dec 2022). | [Staffs RO `D3191/1/2`](https://discovery.nationalarchives.gov.uk/details/r/f7f3eae5-80f8-4e30-a1ce-ad1bbddf6f1a); [TNA `COU 1/231`](https://discovery.nationalarchives.gov.uk/details/r/C2088434); [Planning Data Entity `44014432`](https://www.planning.data.gov.uk/entity/44014432) |
+| **1784–1854** | **William Ridgway's Northwood Hamlet & Keelings Lane Deeds**: Freehold land conveyances across Northwood and Keelings Lane (`D3272/1/8/1/1-2`, `D3272/1/15/1/1-2`) and 1848 Northwood Gazette notice (Issue `20886`). | [Staffs RO `D3272/1/8/1/1-2`](https://discovery.nationalarchives.gov.uk/details/r/4a60471f-53de-4189-91f5-12da0eb579c2); [`D3272/1/15/1/1-2`](https://discovery.nationalarchives.gov.uk/details/r/3e2b7b01-9120-4f87-9a2d-5f961dae81f8); [London Gazette `20886` p. 3025](https://www.thegazette.co.uk/London/issue/20886/page/3025) |
 | **1797–1819** | **Abbey Mill Estate, Trent Hay & Bucknall Turnpike Deeds**: 1797 conveyance of Abbey Mill Estate & Trent Hay (`D3272/1/21/1/126`) and 1800–1819 deeds for Hanley buildings and potworks adjoining the Bucknall turnpike (`D3272/1/21/1/68-78`). | [Staffs RO `D3272/1/21/1/126`](https://discovery.nationalarchives.gov.uk/details/r/0524831f-68d0-4f3b-be69-277c2f3f0688); [`D3272/1/21/1/68-78`](https://discovery.nationalarchives.gov.uk/details/r/41c92231-4287-4243-ac36-9f6799993524) |
 | **1798** | Land tax assessment, Bucknall (part of the 1781–1831 Quarter Sessions series) | [TNA `IR 23/79/16`](https://discovery.nationalarchives.gov.uk/details/r/C11824176); [Staffs RO `Q/RPL/5/22`](https://discovery.nationalarchives.gov.uk/details/r/180743b6-e1c0-4df5-9a41-538e57972c01) |
 | **1807–1832** | **Stoke Parish Division, Bucknall Registers, 1828 Glebe Terrier & Townsend Meadow Deeds**: 1807 division of Stoke parish (VCH Vol. 8 pp. 188–194), Bucknall St Mary parish registers (`D3381, D6642`), 1828 Glebe Terrier (`B/V/6/B28`), and 1815–1832 Townsend Meadow deeds (`D3272/1/21/1/127-132`). | [Staffs RO `B/V/6/B28`](https://discovery.nationalarchives.gov.uk/details/r/c1f83cc7-4cfc-4d9b-9032-ac7d88d4603d); [`D3272/1/21/1/127-132`](https://discovery.nationalarchives.gov.uk/details/r/dca1514a-35eb-44f7-8061-c285fd9f087c); [`D3381, D6642`](https://discovery.nationalarchives.gov.uk/details/r/N14465990) |
@@ -939,22 +945,28 @@ Street-level imagery: Mapillary has **no coverage** of this stretch of Leek Road
 | **1841–1851** | **Bucknall-cum-Bagnall Censuses & Northwood Peel District (1845)**: 1841 (`HO 107/987`) and 1851 (`HO 107/2004`) censuses for Bucknall-cum-Bagnall, plus 20 Aug 1845 Order in Council constituting Northwood Peel District (Issue `20499`, pp. 2536–2537; Holy Trinity built 1848–1849). | [TNA `HO 107/987`](https://discovery.nationalarchives.gov.uk/details/r/C3761720); [`HO 107/2004`](https://discovery.nationalarchives.gov.uk/details/r/C3762736); [London Gazette `20499` p. 2536](https://www.thegazette.co.uk/London/issue/20499/page/2536) |
 | **1845–46** | Tithe apportionment (29 May 1845) and map (1846) for Bucknall, Bagnall & Eaves (`B/A/15/420`) and Hanley & Shelton (`B/A/15/515`). Lists the **"Finney" fields** (plots 227–251: *Sandy Finney*, *Big Finney*) owned by **Richard Mountford Baddeley**, with **John Leese** occupying plots 250–251; in Bucknall, **John Timmis** occupies 24 plots and plot 207, *Heath Lane*, belongs to John Coates (occupier Ellen Heath). | [TNA `IR 29/32/43`](https://discovery.nationalarchives.gov.uk/details/r/C2294583), [TNA `IR 30/32/43`](https://discovery.nationalarchives.gov.uk/details/r/C2306442); Staffs Tithe Index `B/A/15/420`, `B/A/15/515` |
 | **1851 / 1881** | **Ubberley & Lilly Dale Colliery Explosions & Mineral Leases**: 25 Aug 1851 Ubberley Colliery explosion (7 killed, `HO 45/3493`), 1867 turnpike coal lease (`D3272/5/20/2/52`), C. F. Cheffins' Bucknall colliery/railway plan (`D997/Maps/23`), 13 May 1881 Lilly Dale Colliery explosion (7 killed, Hansard), and 1898 C. J. Homer / Mossfield 38-year mine lease (`SD4842/35/1`). | [TNA `HO 45/3493`](https://discovery.nationalarchives.gov.uk/details/r/C5096599); [Staffs RO `D3272/5/20/2/52`](https://discovery.nationalarchives.gov.uk/details/r/8741e7f7-f506-441f-8730-8fb398602df3); [`D997/Maps/23`](https://discovery.nationalarchives.gov.uk/details/r/30b05092-9217-4292-bf16-77f186366970); [Hansard 13 May 1881](https://api.parliament.uk/historic-hansard/commons/1881/may/13/coal-mines-the-lilly-dale-colliery); [SCA `SD4842/35/1`](https://discovery.nationalarchives.gov.uk/details/r/a7582a23-6810-4b4e-8789-24cc7b98f068) |
+| **1851–1859** | **Hanley 1857 Charter of Incorporation & Local Government Act Adoption**: Municipal incorporation of Hanley & Shelton (`22022`) and adoption of the Local Government Act (`22225`). | [London Gazette `22022` p. 2476](https://www.thegazette.co.uk/London/issue/22022/page/2476); [VCH Staffs Vol. 8 pp. 157–173](https://www.british-history.ac.uk/vch/staffs/vol8/pp157-173) |
+| **1857–1971** | **Northwood Schools — National, C of E, Council & Nursery Schools**: Enrolled trust deeds (`C 54/15235/1`) and TNA Board of Education administration files (`ED 21/16153`). | [TNA `C 54/15235/1`](https://discovery.nationalarchives.gov.uk/details/r/C19124473); [`ED 21/16153`](https://discovery.nationalarchives.gov.uk/details/r/C5088654) |
 | **1859 / 1860 / 1864** | The North Staffordshire Railway's Biddulph Valley line behind the future terrace has a partial ceremonial opening on **3 August 1859**, opens fully to mineral traffic in **1860**, and opens to passenger services on **1 June 1864** (Bucknall & Northwood Station); transferred under the 1894 Act (`57 & 58 Vict. c. xciii`). | [Railway Transfer Act 1894 (`57 & 58 Vict. c. xciii`)](https://www.legislation.gov.uk/ukla/Vict/57-58/93/contents/enacted); [TNA `BT 41/786/4249`](https://discovery.nationalarchives.gov.uk/details/r/C3435802); [`YHL/PO/PB/3/plan1866/L8`](https://discovery.nationalarchives.gov.uk/details/r/47a24d20-fa51-4478-8478-78673a339151); [`BT 285/274`](https://discovery.nationalarchives.gov.uk/details/r/C434216); [`MT 6/76/5`](https://discovery.nationalarchives.gov.uk/details/r/C1030214); [`MT 6/457/16`](https://discovery.nationalarchives.gov.uk/details/r/C1035687); [`YHL/PO/PB/1/1894/57and58V1n145`](https://discovery.nationalarchives.gov.uk/details/r/ec724ac0-7b39-4910-a8e3-562ecdc79dc7); [`MT 6/975/1`](https://discovery.nationalarchives.gov.uk/details/r/C1041436); [`MT 6/2565/10`](https://discovery.nationalarchives.gov.uk/details/r/C1052589); [`RAIL 532/47`](https://discovery.nationalarchives.gov.uk/details/r/C1843444); [`RAIL 1057/3039` (1954 secondary paper by Dr J R Hollick)](https://discovery.nationalarchives.gov.uk/details/r/C2957976); [Past Track `35675`](https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=35675) |
 | **1864–1935** | **Finney Gardens**: Theophilus Cartlidge's 16-acre nursery and pleasure ground, hosting a July 1877 brass band contest, Mary Price's 1890–1892 insolvency notices (Issues `26088`, `26090`, `26164`, `26185`, `26277`), 1899 reference in *The Builder*, **408 loads** tipped in 1925 (Health Report `b30139417`), and **3,668 tons** of controlled municipal tipping in 1935. | [*The Musical Times* (1 Aug 1877)](https://archive.org/details/sim_musical-times_1877-08-01_18_414); [London Gazette `26088`](https://www.thegazette.co.uk/London/issue/26088/page/5028), [`26090`](https://www.thegazette.co.uk/London/issue/26090/page/5110), [`26164`](https://www.thegazette.co.uk/London/issue/26164/page/2795), [`26185`](https://www.thegazette.co.uk/London/issue/26185/page/3945), [`26277`](https://www.thegazette.co.uk/London/issue/26277/page/2236); [*The Builder* (29 Jul 1899)](https://archive.org/details/sim_building-uk_1899-07-29_77_2947); [Stoke Health Report 1925](https://archive.org/details/b30139417); [Stoke Annual Report 1935](https://archive.org/details/b30139466) |
 | **1865–1868** | **Milton Consolidated Chapelry (1865) & Bucknall Enrolled Trust Deeds (1867–1868)**: Order in Council creating St Philip & St James, Milton (15 Sep 1865, Issue `23014` p. 4463), Chancery Close Roll deeds for Bucknall Primitive Methodists (1867, `C 54/16760/10`) and Bucknall National School (1868, `C 54/16824/2`). | [London Gazette `23014` p. 4463](https://www.thegazette.co.uk/London/issue/23014/page/4463); [TNA `C 54/16760/10`](https://discovery.nationalarchives.gov.uk/details/r/C19275441); [`C 54/16824/2`](https://discovery.nationalarchives.gov.uk/details/r/C19275831) |
 | **1867–1932** | **Hanley & Bucknall Colliery (Fellbrook) & Central Colliery**: Documented from 1867 incorporation (`BT 31/1376/3816`), 1869 House of Commons Return, 1874–1932 company/liquidator files (`BT 31/1963/8315`, `BT 31/2725/14734`, `BT 31/3216/18760`, `BT 34/337/18760`, `BT 31/23980/149770`), Chancery proceedings (`PL 31/398/1`, `PL 31/375/3`), Gazette notices (1874, 1879, 1883, 1899, 1905), *The Mining Journal* (1885), 1892 colliery lease opinion (`SD4842/42/72`), and Wheelton Hind (1894). | [TNA `BT 31/1376/3816`](https://discovery.nationalarchives.gov.uk/details/r/C4801157); [HoC Return 1869](https://archive.org/details/guncottoncreturn0010grea); [`BT 31/1963/8315`](https://discovery.nationalarchives.gov.uk/details/r/C4805086); [`BT 31/2725/14734`](https://discovery.nationalarchives.gov.uk/details/r/C4810478); [`BT 31/3216/18760`](https://discovery.nationalarchives.gov.uk/details/r/C4814424); [`BT 34/337/18760`](https://discovery.nationalarchives.gov.uk/details/r/C4879300); [`BT 31/23980/149770`](https://discovery.nationalarchives.gov.uk/details/r/C4842900); [`PL 31/398/1`](https://discovery.nationalarchives.gov.uk/details/r/C9542840); [`PL 31/375/3`](https://discovery.nationalarchives.gov.uk/details/r/C9542758); [SCA `SD4842/42/72`](https://discovery.nationalarchives.gov.uk/details/r/41e4a5fc-13fa-4415-80da-d8bd295d41cd) |
+| **1867–1916** | **Blakelow, Greasley Side & Abbey Hulton Collieries**: Company registrations, 1878 Blakelow winding-up order (`24624`), and 1916 strike-off (`BT 31/13871/121423`). | [TNA `BT 31/1645/5692`](https://discovery.nationalarchives.gov.uk/details/r/C4802797); [London Gazette `24624` p. 5143](https://www.thegazette.co.uk/London/issue/24624/page/5143); [TNA `BT 31/13871/121423`](https://discovery.nationalarchives.gov.uk/details/r/C4888844) |
 | **1881** | **Longton, Adderley Green & Bucknall Railway Bill** advertised in *The London Gazette* (29 Nov 1881). | [London Gazette `25042` p. 6225](https://www.thegazette.co.uk/London/issue/25042/page/6225) |
 | **1883** | R. Goodwin & Sons (Ivy House Foundry) established nearby; according to local industrial history, its first casting (20 Apr 1883) supplied cage guides and gig pulleys to Hanley Colliery Co. | [ThePotteries.org `photo_wk/067.htm`](https://www.thepotteries.org/photo_wk/067.htm) |
 | **2 Sep 1884** | **Elijah Brookes, Machinist, `29 Abbey Road, Hanley`** registers Design No. 12184 (Class 1 metal goods: toasting forks) — earliest verified TNA primary tradesman/resident record on the Abbey Road corridor. | [TNA `BT 51/7/12184` (`C10158607`)](https://discovery.nationalarchives.gov.uk/details/r/C10158607) |
 | **1893–1951** | **Milton Junction Railway, British Aluminium & Bullers Works**: Board of Trade NSR Milton–Cheddleton file (`MT 6/629/4`), British Aluminium Milton books (`SD 2018`, `RAIL 792/4`), Bullers siding agreement (`RAIL 532/185`) & 1951 works plan (`4531/2/1-4`). | [TNA `MT 6/629/4`](https://discovery.nationalarchives.gov.uk/details/r/C1037961); [SCA `SD 2018`](https://discovery.nationalarchives.gov.uk/details/r/N19391745); [TNA `RAIL 532/185`](https://discovery.nationalarchives.gov.uk/details/r/C6091276); [Staffs RO `4531/2/1-4`](https://discovery.nationalarchives.gov.uk/details/r/669c9aef-91c9-4a9e-8861-6fa53cd1d713) |
 | **1895** | **Wellington Ward (Hanley Ward No. 5)** created by Order in Council (15 Oct 1895), placing the Leek Road frontage in Wellington Ward bounded at Bucknall Bridge. | [London Gazette `26671` p. 5638](https://www.thegazette.co.uk/London/issue/26671/page/5638) |
+| **1895–1907** | **Potteries Tramway No. 15, Northwood Ward & Birches Head Annexation**: Bucknall tramway notice (`26684`) and 1902 Bucknall/Caverswall extension (`27504`). | [London Gazette `26684` p. 6923](https://www.thegazette.co.uk/London/issue/26684/page/6923); [`27504` p. 8667](https://www.thegazette.co.uk/London/issue/27504/page/8667) |
 | **1898** | OS map shows Finney Gardens (bandstand, athletic grounds) and Bucknall & Northwood station. | 1898 OS extract |
 | **1900** | **Potteries Light Railways (Extensions) Order — `Railway No. 4`**: Statutory tramway notice proposing an electric tramway terminus on Bucknall Bridge. | [London Gazette `27251` p. 7916](https://www.thegazette.co.uk/London/issue/27251/page/7916) |
 | **c.1900–1910** | **Trent Terrace built** (41 bays between Leek Road and the Biddulph Valley line with Edwardian Flemish-bond elevations; 28 certificates across 27 bays: 26 houses, flat 938a, and shop 938). | EPC census + facade inspection |
+| **1903–1953** | **Northwood Park (1907 Jubilee Opening) & Surrounding Housing**: Land acquisition deeds (`D4452/1/1/1`) and municipal housing loan sanction (`HLG 49/414`). | [Staffs RO `D4452/1/1/1`](https://discovery.nationalarchives.gov.uk/details/r/c7a6a680-fd79-414a-bd88-1dd17fc1eebe); [TNA `HLG 49/414`](https://discovery.nationalarchives.gov.uk/details/r/C3239543) |
 | **1910–15** | **Lloyd George "Domesday" Valuation.** Record plan: **`IR 132/6/128` (Staffordshire XII.14 SE, Bucknall)**. Field books: **`IR 58/79861–79936` (Hanley North)** or **`IR 58/79937–80011` (Hanley South)**. | [TNA Discovery `IR 132/6/128`](https://discovery.nationalarchives.gov.uk/details/r/C1657094) |
 | **1911–1966** | **Bucknall Infectious Diseases Hospital**: Extension loans (`MH 48/413`), nursing/HMC files (`DT 33/1528`, `DT 35/241`), and 25 Jun 1956 Hansard reply on post-1950 chronic sick bed allocation. | [TNA `MH 48/413`](https://discovery.nationalarchives.gov.uk/details/r/C1870670); [`DT 33/1528`](https://discovery.nationalarchives.gov.uk/details/r/C4212650); [`DT 35/241`](https://discovery.nationalarchives.gov.uk/details/r/C4213191); [Hansard 25 Jun 1956](https://api.parliament.uk/historic-hansard/commons/1956/jun/25/bucknall-hospital-stoke-on-trent) |
 | **15 Apr 1913** | **Consolidated Chapelry of All Saints, Hanley** created by Order in Council along Ivy House Bridge, Caldon Canal, Leek Road, and the River Trent. | [London Gazette `28710` p. 2714](https://www.thegazette.co.uk/London/issue/28710/page/2714) |
 | **19 Jul 1913** | **W. Callear, `16, Trent-terr., Hanley`** is named in *John Bull* (lowering the attested pre-1950s numbering floor from No. 24 to No. 16) | [*John Bull* #372 Vol. 15 p. 107 (IA)](https://archive.org/details/john-bull/1910-1919/1913/John%20Bull%20%230372v015%20%281913-07-19%29%20%28BNA%29/page/n35/mode/1up?q=%22Trent-terr%22) |
+| **1913–1974** | **Birches Head RC School & Hamilton Road / Birches Head Lane Deeds**: Board of Education school files (`ED 21/16123`) and corridor land deeds (`D4452/1/29/1/1`). | [TNA `ED 21/16123`](https://discovery.nationalarchives.gov.uk/details/r/C5088623); [Staffs RO `D4452/1/29/1/1`](https://discovery.nationalarchives.gov.uk/details/r/bdbaaeb3-f409-42a1-bf76-1ddfe8f3cbb6) |
 | **7 Nov 1914** | **Sam Brereton, 41 Trent Terrace, Abbey Rd., Hanley** is named in *John Bull* | [Internet Archive](https://archive.org/details/john-bull/1910-1919/1914/John%20Bull%20%230440v017%20%281914-11-07%29%20%28BNA%29/page/n30/mode/1up?q=%22Trent+Terrace%22) |
 | **1917–1920** | **WWI National Poison Gas Cylinder Depot & Matron Ellen Payne M.B.E.**: Ministry of Munitions operated a poison gas cylinder depot at Bucknall Saw Mills (July 1917 Cadman lease `D4452/2/3/1/1`; HMSO records **459 gas-escape incidents**); post-war disposal confirmed **9 January 1920** (*The Builder* Vol. 118 p. 32), and **Matron Ellen Payne** of the on-site Ambulance Station received the **M.B.E.** (1920 London & Edinburgh Gazettes). | [HMSO Ministry of Munitions Vol. 11](https://archive.org/details/history-ministry-munitions-vol.-11); [TNA `D4452/2/3/1/1`](https://discovery.nationalarchives.gov.uk/details/r/e56d7617-e60e-472e-b3d4-772adfb63f37); [*The Builder* 9 Jan 1920 p. 32 (IA)](https://archive.org/details/sim_building-uk_1920-01-09_118_4014/page/32/mode/1up?q=%22Abbey-road%2C+Hanley%22); [London Gazette `31840` p. 3853](https://www.thegazette.co.uk/London/issue/31840/supplement/3853); [Edinburgh Gazette `13582` p. 989](https://www.thegazette.co.uk/Edinburgh/issue/13582/page/989) |
 | **1917–1981** | Abbey Road / Leek Road, Bucknall deed series (`D4452/2/3/1/1–19`) & liquidation: July 1917 Cadman lease (`/1/1`), 1917 lease (`/1/2`), 1924–1938 deed schedules (`/1/3`), interim estate deeds (`/1/4`, `/1/5`, `/1/6`, `/1/8`, `/1/12`, `/1/18`), 28 July 1938 Abbey Road dedication deed (`/1/9`, £21), 31 Jan 1963 Abbey Road conveyance (`/1/10`) and 15 May 1964 Leek Road conveyance (`/1/11`) reflecting the adjacent parcel's conveyancing wording shift after the early-1950s (by Nov 1953) street renaming, 1965–1970 conveyances (`/1/13`–`/1/19`, with `/1/15` reciting `"Leek Road (formerly Abbey Road), Bucknall"`), and 1980–1981 liquidation. | [Staffs RO `D4452`](https://discovery.nationalarchives.gov.uk/details/r/4d86ffa9-b175-4839-a23d-c591766a8554); [London Gazette `48276` p. 11450](https://www.thegazette.co.uk/London/issue/48276/page/11450), [p. 11453](https://www.thegazette.co.uk/London/issue/48276/page/11453); [Supp. `48542` p. 3117](https://www.thegazette.co.uk/London/issue/48542/supplement/3117) |
@@ -964,6 +976,7 @@ Street-level imagery: Mapillary has **no coverage** of this stretch of Leek Road
 | **30 Nov 1922 / 10 Apr 1923** | **George Henry Dutton, "Potter's Manager, formerly carrying on business as a Grocer at 215 Leek Road, Abbey Hulton", residing at 81 Trent Terrace** (Deed of Assignment dated 30 Nov 1922, gazetted 10 Apr 1923; establishes No. 81 as highest pre-1950s number). | [London Gazette `32813` p. 2696](https://www.thegazette.co.uk/London/issue/32813/page/2696) |
 | **26 Dec 1930 – 14 Jan 1931** | **Stoke-on-Trent Town Council repairs tender for houses at `Trent-terr., Bucknall`**: Town Clerk **E. B. Sharpley** advertises tenders (closing 14 January 1931) for municipal repairs to houses at Trent Terrace — confirming `Trent Terrace, Bucknall` remained in official civic use in 1931 and demonstrating direct municipal maintenance interest. | [*The Builder* Vol. 139 #4586 p. 1100 (IA)](https://archive.org/details/sim_building-uk_1930-12-26_139_4586/page/1100/mode/1up?q=%22Trent-terr%22); [*The Builder* Vol. 140 #4587 p. 30 (IA)](https://archive.org/details/sim_building-uk_1931-01-02_140_4587/page/30/mode/1up?q=%22Trent-terr%22) |
 | **1930–1959** | **Carmountside Crematorium, St Matthew Birches Head & St John Abbey Hulton**: Carmountside housing (`HLG 49/423`), Senior Council School (`ED 21/61015`), Cemetery & Crematorium (`HO 45/18583`, `HLG 45/1283`, `HO 45/21602`); St Matthew Birches Head parish creation (`39678`, `ECE/11/7/88/5`, `CC/ARCH/4/20/6`); St John Abbey Hulton plans (`CC/ARCH/4/20/1`). | [TNA `HO 45/18583`](https://discovery.nationalarchives.gov.uk/details/r/C4756914); [`ED 21/61015`](https://discovery.nationalarchives.gov.uk/details/r/C5311029); [London Gazette `39678` p. 5589](https://www.thegazette.co.uk/London/issue/39678/page/5589); [Lambeth `CC/ARCH/4/20/1`](https://discovery.nationalarchives.gov.uk/details/r/b6c73859-3f5c-4098-b130-93a7d253b109) |
+| **1931–1937** | **Interwar Aerofilms Aerial Survey of Hanley, Caldon Canal & Bucknall New Road**: Oblique aerial photographs capturing the Caldon Canal, Eagle Pottery, Ivy House Foundry, and Bucknall New Road corridor (`EPW036110`, `EPW053357`). | [Britain from Above `EPW036110`](https://www.britainfromabove.org.uk/en/image/EPW036110); [`EPW053357`](https://www.britainfromabove.org.uk/en/image/EPW053357) |
 | **1934–1981** | **Sutton Dwellings Trust Estate, Abbey Hulton**: Charitable model housing estate immediately north-east of Trent Terrace documented at The London Archives via indexed tenants' register (`ACC/2983/219`, 1934–1964) and 46 provincial estate photographs (`ACC/2983/255/1-46`, 1938–1981). | [The London Archives `ACC/2983/219`](https://discovery.nationalarchives.gov.uk/details/r/93f7bbe2-3981-45df-8571-9940a2c3667a); [`ACC/2983/255/1-46`](https://discovery.nationalarchives.gov.uk/details/r/26fb6f04-f982-4c19-874e-945c09fdade4) |
 | **1935 & 1939** | **Interwar Leek Road & Abbey Road corridor expansion**: **86 houses** approved on `Leek Road, Bucknall` for J. Withington (8 Mar 1935), electricity mains in `Abbey Road, Hanley` diverted at a cost of **£2,300** (3 Mar 1939), alongside municipal housing estates (`Leek Road, Hanley`: 172 houses; `Newhouse Farm, Bucknall`: 508; `Townsend, Bucknall`: 262), **Trent (formerly Leek Road) Council Infants' School** (opened 1913), branch libraries at Abbey Hulton (1938) & Bucknall (1955), and Lawn Cemetery on Leek Road (1940). | [*The Electrical Review* 8 Mar 1935 p. 35 (IA)](https://archive.org/details/sim_electrical-review_1935-03-08_116_2989/page/35/mode/1up?q=%22Leek+Road%2C+Bucknall%22); [*The Electrical Review* 3 Mar 1939 p. 27 (IA)](https://archive.org/details/sim_electrical-review_1939-03-03_124_3197/page/27/mode/1up?q=%22Abbey+Road%2C+Hanley%22); [VCH Staffs Vol. 8 pp. 259–271](https://www.british-history.ac.uk/vch/staffs/vol8/pp259-271); [VCH Staffs Vol. 8 pp. 307–328](https://www.british-history.ac.uk/vch/staffs/vol8/pp307-328); [VCH Staffs Vol. 8 pp. 247–252](https://www.british-history.ac.uk/vch/staffs/vol8/pp247-252) |
 | **1937–1939** | **Alderman G. J. Timmis (61 Trent Terrace)** serves as **Lord Mayor of Stoke-on-Trent (1937–38)** (Michelin Sports Day, June 1938) and **Deputy Lord Mayor (27 Jan 1939)** (1938 Longton Hospital Annual Report, Wellcome `b31695358`). | Michelin Index `SD 1680/3/1`, Stoke City Archives; [Wellcome `b31695358`](https://wellcomecollection.org/works/c2s57g68) |
@@ -972,6 +985,7 @@ Street-level imagery: Mapillary has **no coverage** of this stretch of Leek Road
 | **18 Jun 1946** | **Alderman George James Timmis, J.P.** appointed **O.B.E.** in the Birthday Honours (gazetted 18 June 1946; later Vice-President, National Smoke Abatement Society, 1949) | [London Gazette `37617` pp. 3119 & 3124 (18 Jun 1946)](https://www.thegazette.co.uk/London/issue/37617/supplement/3124); [*Smokeless Air* 1949 (IA)](https://archive.org/details/b20277994/page/535/mode/1up) |
 | **Mar 1947** | Frank Procter dies, aged 74, Longton (`LGN/12B/093`) | [Staffordshire BMD](https://www.staffordshirebmd.org.uk/) |
 | **1948–1956** | **A.52 Bucknall Bridge Strengthening & Bucknall Saw Mills Private Sidings**: *Engineering* Vol. 166 p. 59 (1948, Fletcher) reports A.52 Bucknall bridge strengthening; *Marketing Survey of the UK* (1948) profiles Stoke-on-Trent; *Official Hand-Book of Stations* (1956) confirms Bucknall Saw Mills private rail sidings. | [*Engineering* Vol. 166 p. 59 (1948)](https://archive.org/details/sim_engineering_july-2-december-31-1948_166/page/59/mode/1up); [*Marketing Survey* 1948](https://archive.org/details/marketingsurveyo0000unse); [*Official Hand-Book of Stations* 1956](https://archive.org/details/officialhandbook0000brit) |
+| **1949–1968** | **Mossfield & Adderley Green Colliery Liquidations & Mineral Line Closures**: NCB vesting and compensation files (`COAL 36/634`) and 1966 railway closure notice (`44132`). | [TNA `COAL 36/634`](https://discovery.nationalarchives.gov.uk/details/r/C5000410); [London Gazette `44132` p. 10720](https://www.thegazette.co.uk/London/issue/44132/page/10720) |
 | **Mar 1951** | OS 1:25k First Series SJ84 (Rev B) shows Finney Gardens, Bucknall & Northwood station and the colliery (disused) | SABRE Maps |
 | **Early 1950s (by Nov 1953)** | **Trent Terrace absorbed into Leek Road and renumbered (`R`) to 938–1018**; dated **Nov 1953** terminus ante quem for the 1000s Leek Road numbering (`1039, Leek Road, Bucknall`, member #2157 George Ronald Bourne); subsequently attested post-1950s residents at **980** (1967), **978** (1969), and **964** (1983). | [ThePotteries.org renaming tables](https://www.thepotteries.org/streets/re_dist_01.htm); [*JBIS* Vol. 12 No. 6 Nov 1953 p. 68 (IA)](https://archive.org/details/sim_journal-of-the-british-interplanetary-society_1953-11_12_6/page/68/mode/1up?q=%22Leek+Road%2C+Bucknall%22) |
 | **c.1950s** | Aerial views from Limekiln Bank show the long terrace between Leek Road and the railway | [ThePotteries.org `photo_wk/153.htm`](https://www.thepotteries.org/photo_wk/153.htm) |
@@ -1021,9 +1035,9 @@ Street-level imagery: Mapillary has **no coverage** of this stretch of Leek Road
 
 | Modern No. | Bay | Name | Attested Date(s) | Primary Source | Verified Notes |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **964 Leek Road** | Bay 14 (immediately north of No. 962) | **May Billings** | Died 22 Nov 1982 (gazetted 21 Jan 1983) | *The London Gazette* `49243` p. 1030 | Widow of 964 Leek Road, Hanley, Stoke-on-Trent; earliest verified post-1950s next-door neighbour to 962 Leek Road. |
-| **978 Leek Road** | Bay 21 (south block end-terrace) | **Mary Jane Lawton** | Died 12 Jan 1969 (gazetted 4 Feb 1969) | *The London Gazette* `44780` p. 1291 | Widow of 978 Leek Road, Hanley, Stoke-on-Trent (south block end-terrace by the central passage). |
-| **980 Leek Road** | Bay 22 (north block end-terrace) | **Arthur Bratt Chell** | Died 13 Sep 1967 (gazetted 20 Oct 1967) | *The London Gazette* `44434` p. 11446 | Retired Potter's Placer of 980 Leek Road, Hanley, Stoke-on-Trent (north block end-terrace by the central passage). |
+| **964 Leek Road** | Bay 14 (immediately north of No. 962) | **May Billings** | Died 5 Mar 1983 (gazetted 16 May 1983) | [*The London Gazette* `49351` p. 6644 (Notice 085)](https://www.thegazette.co.uk/London/issue/49351/page/6644) | Widow of 964 Leek Road, Hanley, Stoke-on-Trent; earliest verified post-1950s next-door neighbour to 962 Leek Road. |
+| **978 Leek Road** | Bay 21 (south block end-terrace) | **Mary Jane Lawton** | Died 18 Jul 1969 (gazetted 29 Aug 1969) | [*The London Gazette* `44926` p. 8996](https://www.thegazette.co.uk/London/issue/44926/page/8996) | Widow of 978 Leek Road, Hanley, Stoke-on-Trent (south block end-terrace by the central passage). |
+| **980 Leek Road** | Bay 22 (north block end-terrace) | **Arthur Bratt Chell** | Died 21 Feb 1967 (gazetted 31 Mar 1967) | [*The London Gazette* `44280` p. 3677](https://www.thegazette.co.uk/London/issue/44280/page/3677) | Retired Painter and Decorator of 980 Leek Road, Hanley, Stoke-on-Trent (north block end-terrace by the central passage). |
 
 ````carousel
 ![John Bull, 19 Jul 1913 (p. 107) — W. Callear, 16, Trent-terr., Hanley (earliest exact-date Hanley attestation)](../public/images/ia_1913_john_bull_16_trent_terrace.png)
@@ -1050,7 +1064,7 @@ Links: [John Bull 1913 (IA)](https://archive.org/details/john-bull/1910-1919/191
 
 - **Bedrock:** Pennine Middle Coal Measures (mudstone, siltstone, sandstone; 309.5–318 Ma). **Superficial deposits:** Devensian glaciofluvial sand and gravel, with River Trent alluvium nearby (BGS).
 - **BGS Onshore Borehole Index (19 boreholes within 300 m of 962 Leek Road):** `SJ84NE204`–`SJ84NE213` (1971, Proposed City Works, Cromer Road — 10 open PDF scan logs at `api.bgs.ac.uk/sobi-scans/v1/borehole/scans/items/995089`–`995098`), `SJ84NE568`–`SJ84NE571` (1973, Leek Road), `SJ84NE685`–`SJ84NE687` (1974, Eastern Valley Intercepting Sewer), and `SJ84NE950`–`SJ84NE951` (1981, 1044 Leek Road). The nine 1973–1981 entries record `-1.0 m` (unrecorded depth) in the open index and are obtainable via BGS GeoRecords.
-- **Statutory Heritage & Planning Designations:** Caldon Canal Conservation Area Ref 21 (designated 15 Dec 2022, Stoke-on-Trent City Council, `planning.data.gov.uk/entity/44014432`) lies within 500 m west; five Historic England Grade II listed buildings lie within 1.2 km (`1119707`, `1245925`, `1290918`, `1291067`, `1297963`); the A5009 corridor sits within Stoke-on-Trent AQMA (`entity/35060`) and EA Flood Alert `033WAF309` (gauging station `4040`, Bucknall).
+- **Statutory Heritage & Planning Designations (22 records across the corridor):** **2 Conservation Areas** — Caldon Canal Conservation Area Ref 21 (Stoke-on-Trent City Council, `planning.data.gov.uk/entity/44014432`) and Caldon Canal Conservation Area Ref 469 (Staffordshire Moorlands, `entity/44006018`); **18 Grade II Listed Buildings** spanning Hanley, Northwood, Bucknall, Abbey Hulton, and the upper Caldon Canal corridor (`1119707`, `1245925`, `1290918`, `1291067`, `1297963`, `1281183`, `1037998`, `1297938`, `1392575`, `1195823`, `1374601`, `1188517`, `1038128`, `1038127`, `1038091`, `1188955`, `1188897`, `1374602`); and **2 Scheduled Monuments** — Hulton Abbey (`1021284`) and Simfields Moated Site (`1009965`). The A5009 corridor sits within Stoke-on-Trent AQMA (`entity/35060`) and EA Flood Alert `033WAF309` (gauging station `4040`, Bucknall).
 - **Mining Remediation Authority (formerly Coal Authority) 2026 layers:** **no recorded mine entry at the property**, but dense shafts lie to the west and east (Hanley & Bucknall Colliery). 962 sits **in a gap between two bands of probable shallow workings**. The Development High Risk Area layer requires a conveyancer login; order a CON29M mining search before purchase or remortgage.
 
 ````carousel
@@ -1071,6 +1085,7 @@ Links: [John Bull 1913 (IA)](https://archive.org/details/john-bull/1910-1919/191
 5. **TNA tithe `IR 29/32/43` / `IR 30/32/43`** and Staffs RO `B/A/15/420` / `B/A/15/515` for pre-development field boundaries.
 6. **Bucknall School, Blakelow Farm & Land Tax primary holdings:** Staffs RO [`D3272/1/21/2/1-15`](https://discovery.nationalarchives.gov.uk/details/r/e5642840-65e6-4ab2-88ea-64159bed2118) (1715–1891 Blakelow Farm deeds), Staffs RO [`Q/RPL/5/22`](https://discovery.nationalarchives.gov.uk/details/r/180743b6-e1c0-4df5-9a41-538e57972c01) (1781–1831 Bucknall Land Tax), and verified Staffordshire TNA Board of Education files [`ED 21/15920`](https://discovery.nationalarchives.gov.uk/details/r/C5088420) (1877–1914), [`ED 21/39686`](https://discovery.nationalarchives.gov.uk/details/r/C5259004) (1922–1935), and [`ED 21/61010`](https://discovery.nationalarchives.gov.uk/details/r/C5311024) (1938–1939 proposed Senior Council School).
 7. **Corridor Transport, Canal, Mill & Sutton Trust holdings:** Staffs RO [`Q/RUt/3/31/1-51`](https://discovery.nationalarchives.gov.uk/details/r/4f249137-df5c-4af5-b196-c438dea3a954) (51 annual account volumes, 1822–1875, Newcastle-under-Lyme & Leek / Hanley & Bucknall Turnpike Trust, offline at Staffordshire RO); Staffs RO [`D3191/1/2`](https://discovery.nationalarchives.gov.uk/details/r/f7f3eae5-80f8-4e30-a1ce-ad1bbddf6f1a) and TNA [`COU 1/231`](https://discovery.nationalarchives.gov.uk/details/r/C2088434) (Caldon Canal); The London Archives [`ACC/2983/219`](https://discovery.nationalarchives.gov.uk/details/r/93f7bbe2-3981-45df-8571-9940a2c3667a) (1934–1964 indexed tenants' register) & [`ACC/2983/255/1-46`](https://discovery.nationalarchives.gov.uk/details/r/26fb6f04-f982-4c19-874e-945c09fdade4) (1938–1981 provincial estate photographs, Sutton Dwellings Trust Abbey Hulton estate); and Stoke-on-Trent City Archives [`SD 1395`](https://discovery.nationalarchives.gov.uk/details/r/N13919067) (Geoffrey Edwards & Son, flint grinders).
+8. **Wave 15 TNA Ordnance Survey Sheet Series (`SJ 898 477` / Staffs XII.14):** 25-inch Valuation & NCB sheets ([`IR 132/6/25`](https://discovery.nationalarchives.gov.uk/details/r/C1656991) & [`COAL 40/1744`](https://discovery.nationalarchives.gov.uk/details/r/C3552007)), Six-Inch Boundary Record series ([`OS 40/25597`](https://discovery.nationalarchives.gov.uk/details/r/C1769933)–[`OS 40/25600`](https://discovery.nationalarchives.gov.uk/details/r/C1769936), 1890–1951 eds.), National Grid 1:1250 / 1:2500 record maps ([`OS 67/24821`](https://discovery.nationalarchives.gov.uk/details/r/C11383249) `SJ8947`, [`OS 67/24735`](https://discovery.nationalarchives.gov.uk/details/r/C11383112) `SJ8847`, [`OS 67/24822`](https://discovery.nationalarchives.gov.uk/details/r/C11383250) `SJ8948`), `SJ 84 NE` 1:10,560 / 1:10,000 sheets ([`OS 42/7423`](https://discovery.nationalarchives.gov.uk/details/r/C1397528), [`ZOS 1/2926`](https://discovery.nationalarchives.gov.uk/details/r/C3462985), [`OS 42/7426`](https://discovery.nationalarchives.gov.uk/details/r/C1397531)), and `SJ 94 NW` 1:10,560 sheets ([`OS 42/7528`](https://discovery.nationalarchives.gov.uk/details/r/C1397633)–[`OS 42/7530`](https://discovery.nationalarchives.gov.uk/details/r/C1397635)).
 
 **Blocked for automated research (open in a standard browser):** `thegazette.co.uk`, `cwgc.org`, `rootschat.com`, `britishnewspaperarchive.co.uk`, Leicester historical directories, Heritage Gateway, `underthehammer.com`, `maps.nls.uk`, HMLR search service, `staffordshirehistory.org.uk`, Historic England aerial archive, `geograph.org.uk`, `planning.stoke.gov.uk`, Mining Remediation Authority DHRA layer.
 
@@ -1109,109 +1124,109 @@ Before Trent Terrace was built around 1900–1910, the narrow valley strip betwe
 ![Western end of Werrington Road with Finney Gardens behind hoardings on left, c.1964 (Past Track 39146)](../public/images/pasttrack_1964_werrington_rd_finney_39146.png)
 <!-- slide -->
 ![River Trent meandering south towards Bucknall from the Leek Road railway bridge, June 1964 (Past Track 33078)](../public/images/pasttrack_1964_river_trent_33078.png)
-
+<!-- slide -->
 ![c.1910–1916 postcard of Werrington Windmill franked to Milton (48496)](../public/images/pasttrack_1916_werrington_windmill_postcard_48496.jpg)
-
+<!-- slide -->
 ![c.1940–1944 postcard of Windmill Hotel, Werrington written from Bucknall (48753)](../public/images/pasttrack_1944_windmill_hotel_werrington_postcard_48753.jpg)
-
+<!-- slide -->
 ![1900–1920 William Blake view of Brook House, Bucknall (11571)](../public/images/pasttrack_1900_1920_brook_house_bucknall_11571.jpg)
-
+<!-- slide -->
 ![1900–1920 William Blake oblique view of Brook House, Bucknall (11573)](../public/images/pasttrack_1900_1920_brook_house_bucknall_side_11573.jpg)
-
+<!-- slide -->
 ![1900–1940 William Blake architectural study of Brook House, Bucknall (11671)](../public/images/pasttrack_1900_1940_brook_house_bucknall_detail_11671.jpg)
-
+<!-- slide -->
 ![1930–1940 William Blake photograph of Brook House, Bucknall (12310)](../public/images/pasttrack_1930_1940_brook_house_bucknall_12310.jpg)
-
+<!-- slide -->
 ![1955–1956 photograph of St Mary’s Parish Church, Bucknall (49558)](../public/images/pasttrack_1955_1956_st_marys_church_bucknall_49558.jpg)
-
+<!-- slide -->
 ![1955–1956 portrait of Rev. E. K. Victor Pearce, Rector of St Mary’s, Bucknall (49561)](../public/images/pasttrack_1955_1956_rev_pearce_bucknall_49561.jpg)
-
+<!-- slide -->
 ![1950–1959 photograph of Bucknall midwife Nurse Rhoda Hordern tending mother and newborn (21428)](../public/images/pasttrack_1950s_midwife_rhoda_hordern_bucknall_21428.jpg)
-
+<!-- slide -->
 ![1937 group photograph of senior staff outside J & G Meakin Ltd, Eagle Pottery, Hanley (33292)](../public/images/pasttrack_1937_meakin_eagle_pottery_hanley_33292.jpg)
-
+<!-- slide -->
 ![1940–1960 view of the Caldon Canal running past a potbank near Lichfield Street, Hanley (513)](../public/images/pasttrack_1940_1960_caldon_canal_lichfield_street_513.jpg)
-
+<!-- slide -->
 ![1900–1901 group portrait of pottery mouldmakers, possibly Johnson Brothers, Joiners Square (16266)](../public/images/pasttrack_1900_1901_mouldmakers_joiners_square_16266.jpg)
-
+<!-- slide -->
 ![1950–1960 photograph of Grove Junior School off Keelings Road, Northwood, Hanley (26617)](../public/images/pasttrack_1950_1960_grove_junior_school_northwood_26617.jpg)
-
+<!-- slide -->
 ![1946 portrait of Northwood Church of England School reserve football team, Hanley (6637)](../public/images/pasttrack_1946_northwood_football_team_hanley_6637.jpg)
-
+<!-- slide -->
 ![1950–1959 view of Millfield Junction where the Adderley Green & Bucknall branch diverged (21968)](../public/images/pasttrack_1950_1959_millfield_junction_adderley_green_21968.jpg)
-
+<!-- slide -->
 ![1900 view of Burslem Co-operative Society shop and Post Office on Birches Head Road (7072)](../public/images/pasttrack_1900_birches_head_coop_7072.jpg)
-
+<!-- slide -->
 ![1900–1910 view of Josiah Hardman’s railway wagons on the bridge over the Caldon Canal, Milton (30530)](../public/images/pasttrack_1900_1910_hardmans_railway_bridge_milton_30530.jpg)
-
+<!-- slide -->
 ![1900–1910 view of a Hardman open-cab pannier tank locomotive on the Leek Line at Milton (31632)](../public/images/pasttrack_1900_1910_hardmans_locomotive_leek_line_milton_31632.jpg)
-
+<!-- slide -->
 ![1915–1920 military funeral procession at Milton Crossroads looking north along Leek Road (48513)](../public/images/pasttrack_1915_1920_military_funeral_milton_crossroads_48513.jpg)
-
+<!-- slide -->
 ![1930–1940 view of the Caldon Canal and Johnson Brothers pottery narrowboats at Milton (30539)](../public/images/pasttrack_1930_1940_caldon_canal_johnson_boats_milton_30539.jpg)
-
+<!-- slide -->
 ![1960 view of the medieval cruck-built house on Easters Road, Milton before demolition (10682)](../public/images/pasttrack_1960_cruck_house_easters_road_milton_10682.jpg)
-
+<!-- slide -->
 ![June 1964 Bert Bentley view of the entrance and ticket office at Milton Railway Station (33178)](../public/images/pasttrack_1964_milton_station_entrance_33178.jpg)
-
+<!-- slide -->
 ![June 1964 Bert Bentley view north from Milton Station platform towards Leek New Road bridge (33141)](../public/images/pasttrack_1964_milton_station_platform_33141.jpg)
-
+<!-- slide -->
 ![June 1964 Bert Bentley view north along the Caldon Canal from Leek Road bridge, Milton (33171)](../public/images/pasttrack_1964_caldon_canal_milton_bridge_33171.jpg)
-
+<!-- slide -->
 ![June 1964 Bert Bentley view of British Aluminium rolling mills on Redhills Road, Milton (33196)](../public/images/pasttrack_1964_milton_aluminium_works_redhills_33196.jpg)
-
+<!-- slide -->
 ![June 1964 Bert Bentley view of Millrise Congregational Chapel from Leek Road corner, Milton (33157)](../public/images/pasttrack_1964_congregational_chapel_millrise_milton_33157.jpg)
-
+<!-- slide -->
 ![June 1964 Bert Bentley view east along Millrise Road past Milton Bowling Club (33181)](../public/images/pasttrack_1964_millrise_road_milton_33181.jpg)
-
+<!-- slide -->
 ![June 1964 Bert Bentley view of Leigh Memorial Methodist Chapel, Leek Road, Milton (33177)](../public/images/pasttrack_1964_leigh_memorial_chapel_milton_33177.jpg)
-
+<!-- slide -->
 ![1920 Bert Bentley archive view of the Caldon Canal near Carmountside, Hanley (32848)](../public/images/pasttrack_1920_caldon_canal_carmountside_32848.jpg)
-
+<!-- slide -->
 ![October 1964 Bert Bentley view of Hulton Abbey Cistercian ruins at Carmountside, Abbey Hulton (33113)](../public/images/pasttrack_1964_hulton_abbey_33113.jpg)
-
+<!-- slide -->
 ![23 February 1965 view of Abbey Level Crossing and Caldon Canal bridge, Abbey Hulton (31637)](../public/images/pasttrack_1965_abbey_crossing_31637.jpg)
-
+<!-- slide -->
 ![October 1964 Bert Bentley view of Carmountside Junior High School on Leek Road, Abbey Hulton (33152)](../public/images/pasttrack_1964_carmountside_school_33152.jpg)
-
+<!-- slide -->
 ![October 1964 Bert Bentley view south along Leek Road from Birches Head Road, Abbey Hulton (33154)](../public/images/pasttrack_1964_leek_road_abbey_hulton_33154.jpg)
-
+<!-- slide -->
 ![June 1964 Bert Bentley view of the NSR railway bridge over the Caldon Canal, Abbey Hulton (33092)](../public/images/pasttrack_1964_caldon_canal_abbey_hulton_33092.jpg)
-
+<!-- slide -->
 ![1910–1912 group portrait of Loyal Order of Ancient Shepherds, John Milton Lodge No. 1932 (48508)](../public/images/pasttrack_1910_1912_ancient_shepherds_milton_48508.jpg)
-
+<!-- slide -->
 ![June 1964 Bert Bentley view of the Stoke–Leek railway line and Buller’s factory near Milton (33174)](../public/images/pasttrack_1964_stoke_leek_line_bullers_milton_33174.jpg)
-
+<!-- slide -->
 ![June 1964 Bert Bentley view of the Biddulph Valley mineral railway at Milton Road (33155)](../public/images/pasttrack_1964_biddulph_valley_milton_road_33155.jpg)
-
+<!-- slide -->
 ![June 1964 Bert Bentley view of the Biddulph Valley Branch alongside Norton Colliery (33197)](../public/images/pasttrack_1964_biddulph_valley_norton_colliery_33197.jpg)
-
+<!-- slide -->
 ![1900–1920 postcard of St Philip & St James Church on Leek Road, Milton](../public/images/potteries_1900s_st_philip_st_james_milton_postcard.jpg)
-
+<!-- slide -->
 ![c.1910 postcard of Park Terrace, Baskerville Road overlooking Northwood Park](../public/images/potteries_1910_park_terrace_northwood_postcard.jpg)
-
+<!-- slide -->
 ![c.1957 photograph of Northwood Church of England Junior School, Hanley](../public/images/potteries_1957_northwood_junior_school.jpg)
-
+<!-- slide -->
 ![1925 photograph of Adderley Green Colliery headgear and pit yard](../public/images/potteries_1925_adderley_green_colliery.jpg)
-
+<!-- slide -->
 ![c.1953 Ewart Morris photograph of the Biddulph Valley railway crossing and cottage on Birches Head Road](../public/images/potteries_1953_birches_head_railway_crossing.jpg)
-
+<!-- slide -->
 ![1985 view of two unladen Johnson Brothers narrowboats on the Caldon Canal at Milton](../public/images/commons_1985_johnson_narrowboats_milton_3318467.jpg)
-
+<!-- slide -->
 ![10 June 2015 view of the Church of St Philip and St James on Leek Road, Milton](../public/images/commons_2015_st_philip_st_james_milton_4518074.jpg)
-
+<!-- slide -->
 ![12 September 2019 view of the historic cast-iron Caldon Canal milemarker near Milton](../public/images/commons_2019_canal_milemarker_milton_6378905.jpg)
-
+<!-- slide -->
 ![19 March 2015 view of carved medieval sandstone masonry blocks at Hulton Abbey remains](../public/images/commons_2015_hulton_abbey_stone_blocks_4393327.jpg)
-
+<!-- slide -->
 ![19 March 2015 view across the excavated stone foundations of Hulton Abbey](../public/images/commons_2015_hulton_abbey_foundations_4393311.jpg)
-
+<!-- slide -->
 ![26 June 2018 view of the surviving former North Staffordshire Railway station building at Milton](../public/images/commons_2018_former_milton_station_building.jpg)
-
+<!-- slide -->
 ![20 February 2019 view of the disused Stoke–Leek railway station site at Milton](../public/images/commons_2019_milton_disused_station_6067313.jpg)
-
+<!-- slide -->
 ![27 May 2011 view of the Caldon Canal running alongside the disused railway at Milton](../public/images/commons_2011_canal_disused_railway_milton_2488125.jpg)
-
+<!-- slide -->
 ![3 January 2020 view of the Biddulph Valley Way footpath and cycleway along the former railway at Milton](../public/images/commons_2020_biddulph_valley_way_milton_6411441.jpg)
 ````
 

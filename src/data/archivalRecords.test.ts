@@ -462,4 +462,37 @@ describe('Schema-validated archival transcription dataset & deriveHistory', () =
     expect(dupResult.status).not.toBe(0);
     expect(dupResult.output).toMatch(/duplicate followUpTask id/i);
   });
+
+  it('rejects a verified transcription citing only secondary sources and rejects an unknown relatedArchiveId', () => {
+    const secondaryOnlyDataset = cloneDataset();
+    secondaryOnlyDataset.transcriptions.push({
+      id: 'bad-secondary-only-verified',
+      recordType: 'archive_slot',
+      repositoryCode: 'SECONDARY',
+      archiveReference: 'Secondary-only test entry',
+      transcriptionStatus: 'verified',
+      evidenceConfidence: 'verified',
+      sourceCitation: 'Secondary source only without primary or official backing.',
+      sourceIds: ['oldvelodromes_finney_gardens'],
+    });
+    const secondaryResult = runValidatorCli(secondaryOnlyDataset);
+    expect(secondaryResult.status).not.toBe(0);
+    expect(secondaryResult.output).toMatch(/sourceTier "primary" or "official"/i);
+
+    const badArchiveIdDataset = cloneDataset();
+    badArchiveIdDataset.transcriptions.push({
+      id: 'bad-related-archive-id',
+      recordType: 'archive_slot',
+      repositoryCode: 'TNA',
+      archiveReference: 'TNA IR 132/6/128',
+      transcriptionStatus: 'verified',
+      evidenceConfidence: 'verified',
+      sourceCitation: 'Test record with an unknown relatedArchiveId.',
+      sourceIds: ['tna_ir132_plan'],
+      relatedArchiveId: 'nonexistent-archive-id',
+    });
+    const archiveIdResult = runValidatorCli(badArchiveIdDataset);
+    expect(archiveIdResult.status).not.toBe(0);
+    expect(archiveIdResult.output).toMatch(/relatedArchiveId.*nonexistent-archive-id/i);
+  });
 });

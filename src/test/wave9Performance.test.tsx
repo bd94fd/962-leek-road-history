@@ -11,10 +11,11 @@ import { PrintModeContext } from '../components/PrintModeContext';
 import TimelineTab from '../components/TimelineTab';
 import { COMPARISON_PAIRS } from '../data/comparisonPairs';
 import { GALLERY_ITEMS } from '../data/galleryData';
-import { FEATURED_VIDEOS, GALLERY_COUNT, VIDEOS_COUNT } from '../data/landingData';
+import { FEATURED_VIDEOS, GALLERY_COUNT, SOURCES_COUNT, VIDEOS_COUNT } from '../data/landingData';
 import { LANDMARK_INDEX } from '../data/landmarkIndex';
 import { MAP_LANDMARKS } from '../data/mapData';
 import { VIDEOS } from '../data/overviewData';
+import { SOURCES } from '../data/sources';
 
 const REPO_ROOT = path.resolve(__dirname, '..', '..');
 
@@ -92,6 +93,7 @@ describe('Wave 9 bundle isolation, prerender checks, and media performance', () 
 
   it('keeps landingData.ts in sync with overviewData/galleryData and trims App.tsx / corridorCenter.ts eager imports', () => {
     expect(GALLERY_COUNT).toBe(GALLERY_ITEMS.length);
+    expect(SOURCES_COUNT).toBe(Object.keys(SOURCES).length);
     expect(VIDEOS_COUNT).toBe(VIDEOS.length);
     expect(FEATURED_VIDEOS).toEqual(VIDEOS.slice(0, 4));
 

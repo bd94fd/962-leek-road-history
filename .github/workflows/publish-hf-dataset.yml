@@ -108,8 +108,8 @@ jobs:
         if: steps.hf-check.outputs.configured == 'true'
         run: npm ci
 
-      - name: Run verification suite (manual dispatch)
-        if: steps.hf-check.outputs.configured == 'true' && github.event_name == 'workflow_dispatch'
+      - name: Run verification suite (manual dispatch or reusable workflow call)
+        if: steps.hf-check.outputs.configured == 'true' && (github.event_name == 'workflow_dispatch' || github.event_name == 'workflow_call')
         run: npm run verify
 
       - name: Export open structured dataset
@@ -117,6 +117,7 @@ jobs:
         run: npm run export:hf-dataset
 
       - name: Verify exported dataset contains no binary files and valid SHA-256 checksums
+        id: verify-export
         if: steps.hf-check.outputs.configured == 'true'
         run: |
           set -euo pipefail
@@ -153,6 +154,10 @@ jobs:
             statutory_heritage.jsonl
             comparison_pairs.jsonl
             timeline_spatial_layers.jsonl
+            historic_aerial_views.jsonl
+            videos.jsonl
+            walkthroughs.jsonl
+            map_layers.jsonl
             README.md
             SHA256SUMS.txt
           )
@@ -163,10 +168,10 @@ jobs:
             fi
           done
           while IFS= read -r file; do
-            base=$(basename "$file")
+            rel="${file#dist/hf-dataset/}"
             matched=false
             for allowed in "${EXPECTED_FILES[@]}"; do
-              if [ "$base" = "$allowed" ]; then
+              if [ "$rel" = "$allowed" ]; then
                 matched=true
                 break
               fi
@@ -177,7 +182,10 @@ jobs:
             fi
           done < <(find dist/hf-dataset -type f)
           (cd dist/hf-dataset && sha256sum -c SHA256SUMS.txt)
-          echo "Safety check passed: dist/hf-dataset/ contains only the 20 allowlisted structured text files, verified SHA-256 checksums, and no image/PDF binaries."
+          SUMMARY_FILES=$(printf '`%s`, ' "${EXPECTED_FILES[@]}")
+          SUMMARY_FILES="${SUMMARY_FILES%, }"
+          echo "summary_files=${SUMMARY_FILES}" >> "$GITHUB_OUTPUT"
+          echo "Safety check passed: dist/hf-dataset/ contains only the ${#EXPECTED_FILES[@]} allowlisted structured text files, verified SHA-256 checksums, and no image/PDF binaries."
 
       - name: Upload checksummed dataset artifact
         if: steps.hf-check.outputs.configured == 'true'
@@ -235,6 +243,7 @@ jobs:
         if: steps.hf-check.outputs.configured == 'true'
         env:
           TARGET_SHA: ${{ inputs.ref || github.event.workflow_run.head_sha || github.sha }}
+          SUMMARY_FILES: ${{ steps.verify-export.outputs.summary_files }}
         run: |
           SHORT_SHA="${TARGET_SHA:0:7}"
           {
@@ -242,5 +251,5 @@ jobs:
             echo ""
             echo "- **Dataset:** [Bd94/962-leek-road-history-archive](https://huggingface.co/datasets/Bd94/962-leek-road-history-archive)"
             echo "- **Source commit:** \`${SHORT_SHA}\`"
-            echo "- **Files:** \`terrace_ledger.jsonl\`, \`timeline.jsonl\`, \`residents.jsonl\`, \`sources.jsonl\`, \`landmarks.jsonl\`, \`prices.jsonl\`, \`guided_tour.jsonl\`, \`image_manifest.jsonl\`, \`local_stories.jsonl\`, \`walking_adventures.jsonl\`, \`archival_catalogue.jsonl\`, \`excluded_homonyms.jsonl\`, \`archives.jsonl\`, \`follow_up_tasks.jsonl\`, \`bgs_boreholes.jsonl\`, \`statutory_heritage.jsonl\`, \`comparison_pairs.jsonl\`, \`timeline_spatial_layers.jsonl\`, \`README.md\`, \`SHA256SUMS.txt\` (no image binaries)"
+            echo "- **Files:** ${SUMMARY_FILES} (no image binaries)"
           } >> "$GITHUB_STEP_SUMMARY"
