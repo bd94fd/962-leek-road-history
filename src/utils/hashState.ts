@@ -44,9 +44,13 @@ export type HashPinFilter =
   | 'Railway & Transport'
   | 'Civic & Heritage';
 export type HashWalkingTrailId = 'trains-canal' | 'coal-mills-secrets' | 'abbey-village';
+export type HashWalkProximity = 'all' | 'doorstep' | 'short' | 'adventure';
 export type HashGallerySort = 'archive' | 'date-asc' | 'date-desc' | 'caption-asc';
 export type HashLicenceTier = 'All' | 'open' | 'public-domain' | 'private';
 export type HashTimelineEra = 'All' | TimelineEvent['era'];
+export type HashGalleryEra =
+  'All' | 'pre-1900' | '1900-1949' | '1950s-1960s' | '1970s-1990s' | '2000s-2020s';
+export type HashEra = HashTimelineEra | HashGalleryEra;
 
 export const VALID_TABS: readonly TabId[] = [
   'explore',
@@ -101,10 +105,16 @@ const VALID_PIN_FILTERS: readonly HashPinFilter[] = [
   'Railway & Transport',
   'Civic & Heritage',
 ];
-const VALID_WALKING_TRAIL_IDS: readonly HashWalkingTrailId[] = [
+export const VALID_WALKING_TRAIL_IDS: readonly HashWalkingTrailId[] = [
   'trains-canal',
   'coal-mills-secrets',
   'abbey-village',
+];
+export const VALID_WALK_PROXIMITIES: readonly HashWalkProximity[] = [
+  'all',
+  'doorstep',
+  'short',
+  'adventure',
 ];
 const MIN_MAP_ZOOM = 13;
 const MAX_MAP_ZOOM = 19;
@@ -118,7 +128,23 @@ const VALID_GALLERY_SORTS: readonly HashGallerySort[] = [
 const VALID_LICENCE_TIERS: readonly HashLicenceTier[] = ['All', 'open', 'public-domain', 'private'];
 export const DEFAULT_HISTORIC_OPACITY = 65;
 
-const VALID_TIMELINE_ERAS: readonly HashTimelineEra[] = ['All', ...TIMELINE_ERAS];
+export const VALID_TIMELINE_ERAS: readonly HashTimelineEra[] = ['All', ...TIMELINE_ERAS];
+export const VALID_GALLERY_ERAS: readonly HashGalleryEra[] = [
+  'All',
+  'pre-1900',
+  '1900-1949',
+  '1950s-1960s',
+  '1970s-1990s',
+  '2000s-2020s',
+];
+
+export function isHashTimelineEra(value: string | null | undefined): value is HashTimelineEra {
+  return Boolean(value && (VALID_TIMELINE_ERAS as readonly string[]).includes(value));
+}
+
+export function isHashGalleryEra(value: string | null | undefined): value is HashGalleryEra {
+  return Boolean(value && (VALID_GALLERY_ERAS as readonly string[]).includes(value));
+}
 
 export function isHouseTab(tab: TabId): boolean {
   return (
@@ -220,13 +246,15 @@ export interface ArchiveUrlState {
   item?: string | null;
   q?: string | null;
   bay?: string | null;
-  era?: HashTimelineEra;
+  era?: HashEra;
   compare?: string | null;
   sort?: HashGallerySort;
   lic?: HashLicenceTier;
   geo?: boolean;
   decade?: string | null;
   source?: string | null;
+  trail?: HashWalkingTrailId | null;
+  walk?: HashWalkProximity;
   map?: MapUrlParams;
 }
 
@@ -411,6 +439,8 @@ export function parseHashState(hash: string, validFiles?: ReadonlySet<string>): 
   const rawGeo = params.get('geo');
   const rawDecade = params.get('decade');
   const rawSource = params.get('source');
+  const rawTrail = params.get('trail')?.trim() ?? null;
+  const rawWalk = params.get('walk')?.trim() ?? null;
 
   const normalizedTab: TabId = isValidTab(rawTab)
     ? rawTab === 'house'
@@ -427,8 +457,12 @@ export function parseHashState(hash: string, validFiles?: ReadonlySet<string>): 
 
   const state: ArchiveUrlState = { tab, cat, img, story, item, q, bay };
 
-  if (rawEra && (VALID_TIMELINE_ERAS as readonly string[]).includes(rawEra) && rawEra !== 'All') {
-    state.era = rawEra as HashTimelineEra;
+  if (tab === 'gallery') {
+    if (rawEra && isHashGalleryEra(rawEra) && rawEra !== 'All') {
+      state.era = rawEra;
+    }
+  } else if (rawEra && isHashTimelineEra(rawEra) && rawEra !== 'All') {
+    state.era = rawEra;
   }
   if (rawCompare && rawCompare.trim().length > 0) {
     state.compare = rawCompare.trim();
@@ -452,10 +486,27 @@ export function parseHashState(hash: string, validFiles?: ReadonlySet<string>): 
   if (rawSource && rawSource.trim().length > 0) {
     state.source = rawSource.trim();
   }
+  if (tab === 'explore') {
+    if (rawTrail && (VALID_WALKING_TRAIL_IDS as readonly string[]).includes(rawTrail)) {
+      state.trail = rawTrail as HashWalkingTrailId;
+    }
+    if (
+      rawWalk &&
+      (VALID_WALK_PROXIMITIES as readonly string[]).includes(rawWalk) &&
+      rawWalk !== 'all'
+    ) {
+      state.walk = rawWalk as HashWalkProximity;
+    }
+  }
 
   const mapParams = parseMapParams(params);
-  if (mapParams) {
+  if (mapParams && tab !== 'explore') {
     state.map = mapParams;
+  } else if (mapParams && tab === 'explore') {
+    const { trail: _exploreTrail, ...restMapParams } = mapParams;
+    if (Object.keys(restMapParams).length > 0) {
+      state.map = restMapParams;
+    }
   }
 
   return state;
@@ -473,7 +524,25 @@ export function buildHashState(state: ArchiveUrlState): string {
   const normalizedBay = normalizeTerraceBayParam(state.bay ?? null);
   const bay =
     state.tab === 'terrace' && normalizedBay && normalizedBay !== '962' ? normalizedBay : null;
-  const era = state.tab === 'timeline' && state.era && state.era !== 'All' ? state.era : null;
+  const era =
+    state.tab === 'timeline' && state.era && state.era !== 'All' && isHashTimelineEra(state.era)
+      ? state.era
+      : state.tab === 'gallery' && state.era && state.era !== 'All' && isHashGalleryEra(state.era)
+        ? state.era
+        : null;
+  const exploreTrail =
+    state.tab === 'explore' &&
+    state.trail &&
+    (VALID_WALKING_TRAIL_IDS as readonly string[]).includes(state.trail)
+      ? state.trail
+      : null;
+  const exploreWalk =
+    state.tab === 'explore' &&
+    state.walk &&
+    state.walk !== 'all' &&
+    (VALID_WALK_PROXIMITIES as readonly string[]).includes(state.walk)
+      ? state.walk
+      : null;
   const compare = state.tab === 'gallery' && state.compare?.trim() ? state.compare.trim() : null;
   const sort =
     state.tab === 'gallery' && state.sort && state.sort !== 'archive' ? state.sort : null;
@@ -539,9 +608,17 @@ export function buildHashState(state: ArchiveUrlState): string {
     geo ||
     decade ||
     source ||
+    exploreTrail ||
+    exploreWalk ||
     hasMapOverrides
   ) {
     params.set('tab', effectiveTab);
+  }
+  if (exploreTrail) {
+    params.set('trail', exploreTrail);
+  }
+  if (exploreWalk) {
+    params.set('walk', exploreWalk);
   }
   if (state.tab === 'gallery' && state.cat !== 'All') {
     params.set('cat', state.cat);

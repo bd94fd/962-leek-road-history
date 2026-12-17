@@ -19,6 +19,16 @@ export function resolveEvidenceItems(files: readonly string[]): GalleryItem[] {
  * Covers all 44 chronological entries.
  */
 export const TIMELINE_EVIDENCE: Record<string, readonly string[]> = {
+  'carboniferous-pennine-coal-measures': [
+    'commons_1828_smith_geological_inland_navigation.jpg',
+    'coal_mine_entries_2026.png',
+  ],
+  'bronze-age-celtic-trent': [
+    'commons_1775_yates_north_staffordshire.jpg',
+    'commons_2024_aerial_bucknall_park_pond.jpg',
+  ],
+  'roman-stoke-rykeneld-trent-vale': ['commons_1775_yates_north_staffordshire.jpg'],
+  'anglo-saxon-bucknall-etymology': ['commons_1775_yates_north_staffordshire.jpg'],
   '1066-domesday-bucknall': ['commons_1775_yates_north_staffordshire.jpg'],
   '1223-hulton-abbey': [
     'commons_2017_hulton_abbey_5487625.jpg',

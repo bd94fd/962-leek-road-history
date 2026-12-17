@@ -171,7 +171,7 @@ describe('962 Leek Road House History Archive — core shell, navigation & Explo
     expect(
       await screen.findByRole(
         'heading',
-        { level: 2, name: 'Chronological History: 1066–2026' },
+        { level: 2, name: 'Chronological History: Deep Time–2026' },
         { timeout: 5000 }
       )
     ).toBeTruthy();
@@ -738,7 +738,10 @@ describe('962 Leek Road House History Archive — core shell, navigation & Explo
     // Timeline renders inline archival photographs and Show on Map buttons
     await user.click(within(mobileNav).getByRole('button', { name: 'Timeline' }));
     expect(
-      await screen.findByRole('heading', { level: 2, name: 'Chronological History: 1066–2026' })
+      await screen.findByRole('heading', {
+        level: 2,
+        name: 'Chronological History: Deep Time–2026',
+      })
     ).toBeTruthy();
     expect(screen.getAllByRole('button', { name: /Show on Map/i }).length).toBeGreaterThan(0);
 

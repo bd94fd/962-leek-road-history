@@ -232,7 +232,7 @@ describe('Wave 8 utilities', () => {
         'bucknall-hospital-1902',
       ])
     );
-    expect(LOCAL_MAP_PLATES['nls-6inch'].sheets).toHaveLength(4);
+    expect(LOCAL_MAP_PLATES['nls-6inch'].sheets).toHaveLength(6);
     expect(TIMELINE_SPATIAL_LAYERS.Victorian.landmarks.length).toBeGreaterThan(0);
 
     // Every TimelineEvent.landmarkId resolves to a real MAP_LANDMARKS entry

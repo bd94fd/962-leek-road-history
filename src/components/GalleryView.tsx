@@ -72,6 +72,8 @@ interface GalleryViewProps {
   onLicenceTierChange?: (lic: LicenceTier) => void;
   geoOnly?: boolean;
   onGeoOnlyChange?: (geo: boolean) => void;
+  eraFacet?: GalleryEraFacet;
+  onEraFacetChange?: (era: GalleryEraFacet) => void;
   decade?: string | null;
   onDecadeChange?: (decade: string | null) => void;
   source?: string | null;
@@ -95,6 +97,8 @@ const GalleryView = memo(function GalleryView({
   onLicenceTierChange,
   geoOnly: controlledGeoOnly,
   onGeoOnlyChange,
+  eraFacet: controlledEraFacet,
+  onEraFacetChange,
   decade: controlledDecade,
   onDecadeChange,
   source: controlledSource,
@@ -110,10 +114,11 @@ const GalleryView = memo(function GalleryView({
   const [internalGeoOnly, setInternalGeoOnly] = useState(false);
   const [internalDecade, setInternalDecade] = useState<string | null>(null);
   const [internalSource, setInternalSource] = useState<string | null>(null);
-  const [eraFacet, setEraFacet] = useState<GalleryEraFacet>('All');
+  const [internalEraFacet, setInternalEraFacet] = useState<GalleryEraFacet>('All');
   const [visibleCount, setVisibleCount] = useState<number>(GALLERY_PAGE_SIZE);
   const [filtersOpen, setFiltersOpen] = useState(false);
   const filtersPopoverRef = useRef<HTMLElement | null>(null);
+  const filtersBackdropRef = useRef<HTMLDivElement | null>(null);
   const filtersToggleRef = useRef<HTMLButtonElement | null>(null);
 
   const galleryCategory = category ?? internalCategory;
@@ -122,6 +127,7 @@ const GalleryView = memo(function GalleryView({
   const sortOrder = controlledSortOrder ?? internalSortOrder;
   const licenceTier = controlledLicenceTier ?? internalLicenceTier;
   const geoOnly = controlledGeoOnly ?? internalGeoOnly;
+  const eraFacet = controlledEraFacet ?? internalEraFacet;
   const selectedDecade = controlledDecade !== undefined ? controlledDecade : internalDecade;
   const selectedSource = controlledSource !== undefined ? controlledSource : internalSource;
   const isCompareMode = Boolean(activeComparePairId);
@@ -181,10 +187,23 @@ const GalleryView = memo(function GalleryView({
     }
   };
 
+  const setEraFacet = (next: GalleryEraFacet) => {
+    if (onEraFacetChange) {
+      onEraFacetChange(next);
+    } else {
+      setInternalEraFacet(next);
+    }
+  };
+
   const setDecade = (next: string | null) => {
     const normalized = next?.trim() ? next.trim() : null;
-    if (normalized && eraFacet !== 'All' && !isDecadeCompatibleWithEra(normalized, eraFacet)) {
-      setEraFacet('All');
+    if (
+      !onEraFacetChange &&
+      normalized &&
+      eraFacet !== 'All' &&
+      !isDecadeCompatibleWithEra(normalized, eraFacet)
+    ) {
+      setInternalEraFacet('All');
     }
     if (onDecadeChange) {
       onDecadeChange(normalized);
@@ -205,6 +224,7 @@ const GalleryView = memo(function GalleryView({
   const handleEraChange = (nextEra: GalleryEraFacet) => {
     setEraFacet(nextEra);
     if (
+      !onEraFacetChange &&
       nextEra !== 'All' &&
       selectedDecade &&
       !isDecadeCompatibleWithEra(selectedDecade, nextEra)
@@ -214,6 +234,13 @@ const GalleryView = memo(function GalleryView({
       } else {
         setInternalDecade(null);
       }
+    }
+  };
+
+  const closeFiltersPanel = (restoreFocus = false) => {
+    setFiltersOpen(false);
+    if (restoreFocus) {
+      filtersToggleRef.current?.focus();
     }
   };
 
@@ -280,7 +307,7 @@ const GalleryView = memo(function GalleryView({
     sortOrder,
   ]);
 
-  // Close the Filters & sort popover on Escape or outside click
+  // Close the Filters & sort popover/sheet on Escape or outside click
   useEffect(() => {
     if (!filtersOpen) return;
     const handleKeyDown = (event: KeyboardEvent) => {
@@ -294,6 +321,7 @@ const GalleryView = memo(function GalleryView({
       const target = event.target as Node | null;
       if (
         target &&
+        target !== filtersBackdropRef.current &&
         !filtersPopoverRef.current?.contains(target) &&
         !filtersToggleRef.current?.contains(target)
       ) {
@@ -325,6 +353,27 @@ const GalleryView = memo(function GalleryView({
     Boolean(selectedSource) ||
     licenceTier !== 'All' ||
     geoOnly;
+  const hasAnyResettableFilter =
+    galleryCategory !== 'All' ||
+    hasActiveFacetChips ||
+    sortOrder !== 'archive' ||
+    Boolean(keyword.trim());
+
+  const handleResetAllFilters = () => {
+    setKeyword('');
+    if (onResetFilters) {
+      onResetFilters();
+    } else {
+      handleKeywordChange('');
+      handleCategoryChange('All');
+      setEraFacet('All');
+      setDecade(null);
+      setSource(null);
+      setLicenceTier('All');
+      setGeoOnly(false);
+      setSortOrder('archive');
+    }
+  };
 
   const handleCategoryChange = (cat: 'All' | GalleryCategory) => {
     startTransition(() => {
@@ -446,151 +495,190 @@ const GalleryView = memo(function GalleryView({
           </div>
         </div>
 
-        {/* Collapsible Popover Drawer for Secondary Filters & Sort (does not push grid down) */}
+        {/* Collapsible Mobile Bottom Sheet (< sm) & Desktop Popover (sm+) for Secondary Filters & Sort */}
         {!isCompareMode && filtersOpen && (
-          <section
-            ref={filtersPopoverRef}
-            id={`${galleryId}-secondary-filters`}
-            aria-label="Gallery secondary filters and sort"
-            className="print-hidden popover-reveal absolute right-3 sm:right-4 top-full mt-1.5 z-20 w-[min(calc(100vw-2rem),34rem)] rounded-2xl bg-white border border-control-border shadow-lg p-4 space-y-3.5"
-          >
-            <div className="flex items-center justify-between gap-2 pb-2 border-b border-[#EFEAE0]">
-              <span className="text-micro-label text-[#57524C]">Filter by Era &amp; Sort</span>
-              <button
-                type="button"
-                onClick={() => setFiltersOpen(false)}
-                aria-label="Close filters and sort"
-                className="inline-flex items-center justify-center w-8 h-8 rounded-lg text-[#57524C] hover:bg-[#EFEAE0] hover:text-[#1E1C1A] cursor-pointer"
-              >
-                <X className="w-4 h-4" aria-hidden="true" />
-              </button>
-            </div>
-
-            <div className="space-y-1.5">
-              <span className="block text-xs font-semibold text-[#57524C]">Era</span>
-              {/* biome-ignore lint/a11y/useSemanticElements: era filter pills use ARIA group */}
-              <div
-                className="flex flex-wrap items-center gap-1.5"
-                role="group"
-                aria-label="Filter gallery by era"
-              >
-                {GALLERY_ERA_OPTIONS.map((opt) => {
-                  const active = eraFacet === opt.value;
-                  return (
-                    <button
-                      key={opt.value}
-                      type="button"
-                      aria-pressed={active}
-                      onClick={() => handleEraChange(opt.value)}
-                      className={`px-2.5 py-1.5 min-h-[40px] sm:min-h-[36px] rounded-full text-xs font-medium tabular-nums border cursor-pointer transition-colors ${
-                        active
-                          ? 'bg-[#2B3A4A] text-white border-[#2B3A4A]'
-                          : 'bg-[#FAF8F4] text-[#57524C] border-control-border hover:bg-[#EFEAE0]'
-                      }`}
-                    >
-                      {opt.label}
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-2 border-t border-[#EFEAE0]">
-              <div className="space-y-1">
-                <label
-                  htmlFor="gallery-decade-select"
-                  className="block text-xs font-semibold text-[#57524C]"
-                >
-                  Decade
-                </label>
-                <select
-                  id="gallery-decade-select"
-                  value={selectedDecade ?? ''}
-                  onChange={(e) => setDecade(e.target.value || null)}
-                  className="w-full min-h-[44px] sm:min-h-[38px] px-2.5 py-1.5 rounded-lg bg-[#FAF8F4] border border-control-border text-xs font-medium text-[#1E1C1A]"
-                >
-                  <option value="">All decades ({decadeOptions.length})</option>
-                  {decadeOptions.map((opt) => (
-                    <option key={opt.value} value={opt.value}>
-                      {opt.value} ({opt.count})
-                    </option>
-                  ))}
-                </select>
-              </div>
-              <div className="space-y-1">
-                <label
-                  htmlFor="gallery-source-select"
-                  className="block text-xs font-semibold text-[#57524C]"
-                >
-                  Source
-                </label>
-                <select
-                  id="gallery-source-select"
-                  value={selectedSource ?? ''}
-                  onChange={(e) => setSource(e.target.value || null)}
-                  className="w-full min-h-[44px] sm:min-h-[38px] px-2.5 py-1.5 rounded-lg bg-[#FAF8F4] border border-control-border text-xs font-medium text-[#1E1C1A]"
-                >
-                  <option value="">All archive sources ({sourceOptions.length})</option>
-                  {sourceOptions.map((opt) => (
-                    <option key={opt.value} value={opt.value}>
-                      {opt.value} ({opt.count})
-                    </option>
-                  ))}
-                </select>
-              </div>
-            </div>
-
-            <div className="flex flex-wrap items-center justify-between gap-2.5 pt-2 border-t border-[#EFEAE0]">
-              <div className="flex flex-wrap items-center gap-1.5">
+          <>
+            <div
+              ref={filtersBackdropRef}
+              data-testid="gallery-filters-backdrop"
+              aria-hidden="true"
+              onClick={() => closeFiltersPanel(true)}
+              className="print-hidden fixed inset-0 z-40 bg-black/45 sm:hidden"
+            />
+            <section
+              ref={filtersPopoverRef}
+              id={`${galleryId}-secondary-filters`}
+              aria-label="Gallery secondary filters and sort"
+              className="print-hidden popover-reveal fixed inset-x-0 bottom-[calc(var(--mobile-bottom-nav-height,4.25rem)+env(safe-area-inset-bottom,0px))] z-40 max-h-[min(78dvh,calc(100dvh-var(--mobile-bottom-nav-height,4.25rem)-env(safe-area-inset-bottom,0px)-1rem))] w-full rounded-t-2xl sm:rounded-2xl sm:inset-x-auto sm:bottom-auto sm:absolute sm:right-4 sm:top-full sm:mt-1.5 sm:z-20 sm:w-[min(calc(100vw-2rem),34rem)] sm:max-h-[min(75dvh,36rem)] bg-white border border-control-border shadow-xl sm:shadow-lg flex flex-col overflow-hidden"
+            >
+              <div className="shrink-0 flex items-center justify-between gap-2 px-4 pt-3.5 pb-2.5 border-b border-[#EFEAE0]">
+                <span className="text-micro-label text-[#57524C]">Filter by Era &amp; Sort</span>
                 <button
                   type="button"
-                  aria-pressed={geoOnly}
-                  onClick={() => setGeoOnly(!geoOnly)}
-                  className={`inline-flex items-center gap-1 px-3 py-1.5 min-h-[40px] sm:min-h-[36px] rounded-full text-xs font-medium tabular-nums border cursor-pointer transition-colors ${
-                    geoOnly
-                      ? 'bg-[#1F4E5F] text-white border-[#1F4E5F]'
-                      : 'bg-[#FAF8F4] text-[#1F4E5F] border-control-border hover:bg-[#EFEAE0]'
-                  }`}
+                  onClick={() => closeFiltersPanel(true)}
+                  aria-label="Close filters and sort"
+                  className="inline-flex items-center justify-center w-8 h-8 rounded-lg text-[#57524C] hover:bg-[#EFEAE0] hover:text-[#1E1C1A] cursor-pointer"
                 >
-                  <MapPin className="w-3.5 h-3.5" aria-hidden="true" />
-                  <span>Georeferenced only ({georeferencedCount})</span>
+                  <X className="w-4 h-4" aria-hidden="true" />
                 </button>
+              </div>
 
-                {licenceTier !== 'All' && (
+              <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain px-4 py-3 space-y-3.5">
+                <div className="space-y-1.5">
+                  <span className="block text-xs font-semibold text-[#57524C]">Era</span>
+                  {/* biome-ignore lint/a11y/useSemanticElements: era filter pills use ARIA group */}
+                  <div
+                    className="flex flex-wrap items-center gap-1.5"
+                    role="group"
+                    aria-label="Filter gallery by era"
+                  >
+                    {GALLERY_ERA_OPTIONS.map((opt) => {
+                      const active = eraFacet === opt.value;
+                      return (
+                        <button
+                          key={opt.value}
+                          type="button"
+                          aria-pressed={active}
+                          onClick={() => handleEraChange(opt.value)}
+                          className={`px-2.5 py-1.5 min-h-[40px] sm:min-h-[36px] rounded-full text-xs font-medium tabular-nums border cursor-pointer transition-colors ${
+                            active
+                              ? 'bg-[#2B3A4A] text-white border-[#2B3A4A]'
+                              : 'bg-[#FAF8F4] text-[#57524C] border-control-border hover:bg-[#EFEAE0]'
+                          }`}
+                        >
+                          {opt.label}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-2 border-t border-[#EFEAE0]">
+                  <div className="space-y-1">
+                    <label
+                      htmlFor="gallery-decade-select"
+                      className="block text-xs font-semibold text-[#57524C]"
+                    >
+                      Decade
+                    </label>
+                    <select
+                      id="gallery-decade-select"
+                      value={selectedDecade ?? ''}
+                      onChange={(e) => setDecade(e.target.value || null)}
+                      className="w-full min-h-[44px] sm:min-h-[38px] px-2.5 py-1.5 rounded-lg bg-[#FAF8F4] border border-control-border text-xs font-medium text-[#1E1C1A]"
+                    >
+                      <option value="">All decades ({decadeOptions.length})</option>
+                      {decadeOptions.map((opt) => (
+                        <option key={opt.value} value={opt.value}>
+                          {opt.value} ({opt.count})
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                  <div className="space-y-1">
+                    <label
+                      htmlFor="gallery-source-select"
+                      className="block text-xs font-semibold text-[#57524C]"
+                    >
+                      Source
+                    </label>
+                    <select
+                      id="gallery-source-select"
+                      value={selectedSource ?? ''}
+                      onChange={(e) => setSource(e.target.value || null)}
+                      className="w-full min-h-[44px] sm:min-h-[38px] px-2.5 py-1.5 rounded-lg bg-[#FAF8F4] border border-control-border text-xs font-medium text-[#1E1C1A]"
+                    >
+                      <option value="">All archive sources ({sourceOptions.length})</option>
+                      {sourceOptions.map((opt) => (
+                        <option key={opt.value} value={opt.value}>
+                          {opt.value} ({opt.count})
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                  <div className="space-y-1">
+                    <label
+                      htmlFor="gallery-licence-select"
+                      className="block text-xs font-semibold text-[#57524C]"
+                    >
+                      Licence
+                    </label>
+                    <select
+                      id="gallery-licence-select"
+                      value={licenceTier}
+                      onChange={(e) => setLicenceTier(e.target.value as LicenceTier)}
+                      className="w-full min-h-[44px] sm:min-h-[38px] px-2.5 py-1.5 rounded-lg bg-[#FAF8F4] border border-control-border text-xs font-medium text-[#1E1C1A]"
+                    >
+                      {LICENCE_TIER_OPTIONS.map((opt) => (
+                        <option key={opt.value} value={opt.value}>
+                          {opt.label}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                  <div className="space-y-1">
+                    <label
+                      htmlFor="gallery-sort-select"
+                      className="block text-xs font-semibold text-[#57524C]"
+                    >
+                      Sort by
+                    </label>
+                    <select
+                      id="gallery-sort-select"
+                      value={sortOrder}
+                      onChange={(e) => setSortOrder(e.target.value as GallerySortOrder)}
+                      className="w-full min-h-[44px] sm:min-h-[38px] px-2.5 py-1.5 rounded-lg bg-[#FAF8F4] border border-control-border text-xs font-medium text-[#1E1C1A]"
+                    >
+                      {GALLERY_SORT_OPTIONS.map((opt) => (
+                        <option key={opt.value} value={opt.value}>
+                          {opt.label}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                </div>
+
+                <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-[#EFEAE0]">
                   <button
                     type="button"
-                    onClick={() => setLicenceTier('All')}
-                    aria-label={`Clear licence filter (${activeLicenceLabel})`}
-                    className="inline-flex items-center gap-1 px-3 py-1.5 min-h-[40px] sm:min-h-[36px] rounded-full text-xs font-medium bg-[#2B3A4A] text-white border border-[#2B3A4A] hover:bg-[#1E1C1A] cursor-pointer transition-colors"
+                    aria-pressed={geoOnly}
+                    onClick={() => setGeoOnly(!geoOnly)}
+                    className={`inline-flex items-center gap-1 px-3 py-1.5 min-h-[40px] sm:min-h-[36px] rounded-full text-xs font-medium tabular-nums border cursor-pointer transition-colors ${
+                      geoOnly
+                        ? 'bg-[#1F4E5F] text-white border-[#1F4E5F]'
+                        : 'bg-[#FAF8F4] text-[#1F4E5F] border-control-border hover:bg-[#EFEAE0]'
+                    }`}
                   >
-                    <span>Licence: {activeLicenceLabel}</span>
-                    <X className="w-3 h-3" aria-hidden="true" />
+                    <MapPin className="w-3.5 h-3.5" aria-hidden="true" />
+                    <span>Georeferenced only ({georeferencedCount})</span>
                   </button>
-                )}
+                </div>
               </div>
 
-              <div className="flex items-center gap-2">
-                <label
-                  htmlFor="gallery-sort-select"
-                  className="text-xs font-mono-ref text-[#57524C]"
+              <div className="shrink-0 flex items-center justify-between gap-2 px-4 py-2.5 border-t border-[#EFEAE0] bg-[#FAF8F4]">
+                {hasAnyResettableFilter ? (
+                  <button
+                    type="button"
+                    onClick={handleResetAllFilters}
+                    className="inline-flex items-center gap-1 px-3 py-1.5 min-h-[40px] sm:min-h-[36px] rounded-lg border border-control-border bg-white text-xs font-semibold text-[#9E3B2E] hover:bg-[#EFEAE0] cursor-pointer transition-colors"
+                  >
+                    Reset all
+                  </button>
+                ) : (
+                  <span className="text-[11px] font-mono-ref tabular-nums text-[#57524C]">
+                    {filteredGallery.length} of {GALLERY_ITEMS.length} pictures
+                  </span>
+                )}
+                <button
+                  type="button"
+                  onClick={() => closeFiltersPanel(true)}
+                  className="ml-auto inline-flex items-center justify-center px-4 py-1.5 min-h-[40px] sm:min-h-[36px] rounded-lg bg-[#2B3A4A] text-white text-xs font-semibold hover:bg-[#1E1C1A] cursor-pointer transition-colors"
                 >
-                  Sort by:
-                </label>
-                <select
-                  id="gallery-sort-select"
-                  value={sortOrder}
-                  onChange={(e) => setSortOrder(e.target.value as GallerySortOrder)}
-                  className="min-h-[40px] sm:min-h-[36px] px-2.5 py-1 rounded-lg bg-[#FAF8F4] border border-control-border text-xs font-medium text-[#1E1C1A]"
-                >
-                  {GALLERY_SORT_OPTIONS.map((opt) => (
-                    <option key={opt.value} value={opt.value}>
-                      {opt.label}
-                    </option>
-                  ))}
-                </select>
+                  Done
+                </button>
               </div>
-            </div>
-          </section>
+            </section>
+          </>
         )}
 
         {/* Row 2: Single non-wrapping category pill strip */}
@@ -630,8 +718,8 @@ const GalleryView = memo(function GalleryView({
               </div>
             </HorizontalScrollStrip>
 
-            {/* Compact dismissible active-filter chips shown only when secondary filters are active */}
-            {hasActiveFacetChips && (
+            {/* Compact dismissible active-filter chips shown only when secondary filters or non-default sort are active */}
+            {(hasActiveFacetChips || sortOrder !== 'archive') && (
               <div className="flex flex-wrap items-center gap-1.5">
                 {eraFacet !== 'All' && (
                   <button
@@ -689,6 +777,13 @@ const GalleryView = memo(function GalleryView({
                     <X className="w-3 h-3" aria-hidden="true" />
                   </button>
                 )}
+                <button
+                  type="button"
+                  onClick={handleResetAllFilters}
+                  className="inline-flex items-center gap-1 px-2.5 py-1 min-h-[36px] rounded-full text-xs font-semibold text-[#9E3B2E] border border-control-border bg-[#FAF8F4] hover:bg-[#EFEAE0] cursor-pointer transition-colors"
+                >
+                  Reset all
+                </button>
               </div>
             )}
           </div>
@@ -714,21 +809,7 @@ const GalleryView = memo(function GalleryView({
         <EmptyFilterState
           message="No pictures match the current category, era, decade, source, licence, and search filters."
           resetLabel="Reset gallery filters"
-          onReset={() => {
-            setEraFacet('All');
-            setKeyword('');
-            if (onResetFilters) {
-              onResetFilters();
-            } else {
-              handleKeywordChange('');
-              handleCategoryChange('All');
-              setDecade(null);
-              setSource(null);
-              setLicenceTier('All');
-              setGeoOnly(false);
-              setSortOrder('archive');
-            }
-          }}
+          onReset={handleResetAllFilters}
           variant="editorial"
         />
       ) : (

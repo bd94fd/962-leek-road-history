@@ -126,12 +126,12 @@ describe('Wave 12 Rollout — UI Ergonomics, Sources, Lightbox, Copy, Search & W
     expect(document.querySelectorAll('article[data-record-id]').length).toBe(totalSources);
     expect(screen.queryByRole('navigation', { name: 'Sources pagination' })).toBeNull();
 
-    // Global search indexes Sources with inline-expand overflow
+    // Global search indexes Sources with section-filter overflow
     const sourceGroups = searchArchive('Historic England');
     const sourcesGroup = sourceGroups.find((g) => g.providerId === 'archival-sources');
     expect(sourcesGroup).toBeTruthy();
     expect(sourcesGroup?.section).toBe('Our House · Sources');
-    expect(sourcesGroup?.overflowMode).toBe('inline-expand');
+    expect(sourcesGroup?.overflowMode).toBe('section-filter');
     expect(sourcesGroup?.hits[0].tab).toBe('sources');
   });
 

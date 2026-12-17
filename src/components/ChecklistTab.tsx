@@ -30,6 +30,7 @@ import { getChecklistRecordId, getFollowUpRecordId, getLeadRecordId } from '../u
 import {
   matchesChecklistQuery,
   matchesFollowUpTaskQuery,
+  matchesQueryText,
   matchesUnconfirmedLeadQuery,
   normalizeQuery,
 } from '../utils/searchPredicates';
@@ -335,7 +336,7 @@ export default function ChecklistTab({
       if (statusFilter === 'remaining' && checked) return false;
       if (!q) return true;
       const noteText = notes[item.id] ?? '';
-      return matchesChecklistQuery(item, q) || noteText.toLowerCase().includes(q);
+      return matchesChecklistQuery(item, q) || matchesQueryText(noteText, q);
     });
   }, [doneIds, notes, statusFilter, keyword]);
 

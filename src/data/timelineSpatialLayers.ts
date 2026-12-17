@@ -27,19 +27,25 @@ export interface TimelineSpatialLayer {
 export const TIMELINE_SPATIAL_LAYERS: Readonly<Record<TimelineEraFilter, TimelineSpatialLayer>> = {
   All: {
     era: 'All',
-    heading: 'Full Corridor Overview (1066–2026)',
+    heading: 'Full Corridor Overview (Deep Time–2026)',
     mapFile: 'osm_corridor_overview.png',
     mapLabel: 'OpenStreetMap Corridor (Dec 2026)',
     alternateMapFiles: [
       'commons_1883_1894_os_six_inch_staffs_012_sw.jpg',
+      'nls_1874_1890_os_six_inch_staffs_xii_sw_corridor.png',
+      'nls_1898_1900_os_25inch_staffs_xii_14_corridor.png',
       'potteries_1900_os_abbey_hulton.jpg',
+      'nls_1937_1961_os_25k_first_series_sj84_sj94_corridor.png',
       'sabre_1951_os25k_leek_road.png',
+      'nls_1949_1969_os_natgrid_10k_sj84ne_sj94nw_corridor.png',
     ],
     summary:
       'Select any era filter or hover/click a timeline event to synchronise the archival map layer, Bucknall landmarks, and era evidence plates.',
     eraPlateFiles: [
       'commons_1775_yates_north_staffordshire.jpg',
+      'nls_1898_1900_os_25inch_staffs_xii_14_corridor.png',
       'potteries_1900_os_abbey_hulton.jpg',
+      'nls_1949_1969_os_natgrid_10k_sj84ne_sj94nw_corridor.png',
       'pasttrack_1964_trent_terrace_front.png',
       'facade_966_964_962_leek_road.png',
     ],
@@ -78,6 +84,43 @@ export const TIMELINE_SPATIAL_LAYERS: Readonly<Record<TimelineEraFilter, Timelin
         xPercent: 28,
         yPercent: 82,
         labelPlacement: 'top',
+      },
+    ],
+  },
+  'Deep Time & Early': {
+    era: 'Deep Time & Early',
+    heading: 'Deep Time, Roman & Anglo-Saxon Bucknall (~315 Ma–1066)',
+    mapFile: 'commons_1828_smith_geological_inland_navigation.jpg',
+    mapLabel: 'C. Smith Geological & Inland Navigation Map of Staffordshire (1828)',
+    alternateMapFiles: ['commons_1775_yates_north_staffordshire.jpg', 'coal_mine_entries_2026.png'],
+    summary:
+      'From Carboniferous Pennine Middle Coal Measures (~315–310 Ma) through Bronze Age barrows, Celtic river toponymy ("Trisantona"), Roman Rykeneld Street and Trent Vale pottery kilns, to Anglo-Saxon Bucknall ("bucca + halh").',
+    eraPlateFiles: [
+      'commons_1828_smith_geological_inland_navigation.jpg',
+      'coal_mine_entries_2026.png',
+      'commons_1775_yates_north_staffordshire.jpg',
+    ],
+    landmarks: [
+      {
+        landmarkId: 'hanley-bucknall-colliery',
+        label: 'Coal Measures',
+        xPercent: 54,
+        yPercent: 44,
+        labelPlacement: 'top',
+      },
+      {
+        landmarkId: 'river-trent-bucknall-park',
+        label: 'River Trent',
+        xPercent: 46,
+        yPercent: 56,
+        labelPlacement: 'left',
+      },
+      {
+        landmarkId: 'st-mary-the-virgin-church-bucknall',
+        label: 'Bucknall',
+        xPercent: 60,
+        yPercent: 58,
+        labelPlacement: 'right',
       },
     ],
   },
@@ -128,13 +171,17 @@ export const TIMELINE_SPATIAL_LAYERS: Readonly<Record<TimelineEraFilter, Timelin
       'commons_1818_1819_greenwood_walker_staffordshire.jpg',
       'commons_1828_smith_geological_inland_navigation.jpg',
       'commons_1836_osd_346_stoke.jpg',
+      'commons_1837_osd_347_cheadle.jpg',
     ],
     summary:
       'During the Georgian period, William Shallcross endowed Bucknall School (1719), the Caldon Canal corridor opened parallel to the Hanley–Bucknall road (1777), and the 1798 Land Tax mapped parish freeholds ahead of the 1840 turnpike.',
     eraPlateFiles: [
+      'commons_1771_grand_canal_trent_mersey.jpg',
       'commons_1775_yates_north_staffordshire.jpg',
       'commons_1818_1819_greenwood_walker_staffordshire.jpg',
+      'commons_1828_smith_geological_inland_navigation.jpg',
       'commons_1836_osd_346_stoke.jpg',
+      'commons_1837_osd_347_cheadle.jpg',
     ],
     landmarks: [
       {
@@ -182,6 +229,9 @@ export const TIMELINE_SPATIAL_LAYERS: Readonly<Record<TimelineEraFilter, Timelin
       'The 1840 Leek Road Turnpike, 1859–64 Biddulph Valley Railway, Hanley & Bucknall Colliery, Goodwin’s Foundry, and Finney Gardens transformed open tithe meadows into an industrial corridor.',
     eraPlateFiles: [
       'commons_1836_osd_346_stoke.jpg',
+      'commons_1837_osd_347_cheadle.jpg',
+      'nls_1874_1890_os_six_inch_staffs_xii_sw_corridor.png',
+      'nls_1898_1900_os_25inch_staffs_xii_14_corridor.png',
       'potteries_1880_os_hanley_bucknall_colliery.png',
       'potteries_1898_map_finney_gardens.png',
       'potteries_goodwin_foundry_casting.jpg',
@@ -230,6 +280,7 @@ export const TIMELINE_SPATIAL_LAYERS: Readonly<Record<TimelineEraFilter, Timelin
     mapFile: 'potteries_1900_os_abbey_hulton.jpg',
     mapLabel: 'OS 25-inch Extract — Abbey Hulton & Leek Road (1900)',
     alternateMapFiles: [
+      'nls_1898_1900_os_25inch_staffs_xii_14_corridor.png',
       'commons_1902_bucknall_hospital_plan_wellcome_v0047600.jpg',
       'commons_1913_wedgwood_staffordshire_pottery_map.jpg',
       'commons_1920_north_staffordshire_railway_map.jpg',
@@ -239,7 +290,9 @@ export const TIMELINE_SPATIAL_LAYERS: Readonly<Record<TimelineEraFilter, Timelin
       'All 41 Edwardian bays of Trent Terrace rose between Abbey Road and the Biddulph Valley line c.1900–1910, recorded in the 1910–15 Lloyd George Valuation Survey before WWI munitions use at Bucknall Saw Mills.',
     eraPlateFiles: [
       'potteries_1900_os_abbey_hulton.jpg',
+      'nls_1898_1900_os_25inch_staffs_xii_14_corridor.png',
       'commons_1902_bucknall_hospital_plan_wellcome_v0047600.jpg',
+      'commons_1920_north_staffordshire_railway_map.jpg',
       'tna_ir132_6_bucknall.png',
       'ia_1913_john_bull_16_trent_terrace.png',
       'ia_1914_john_bull_41_trent_terrace.png',
@@ -274,6 +327,7 @@ export const TIMELINE_SPATIAL_LAYERS: Readonly<Record<TimelineEraFilter, Timelin
     mapFile: 'potteries_1940_os_abbey_hulton.png',
     mapLabel: 'OS Extract — Abbey Terrace & Leek Road (1940)',
     alternateMapFiles: [
+      'commons_1920_north_staffordshire_railway_map.jpg',
       'nls_1937_1961_os_25k_first_series_sj84_sj94_corridor.png',
       'bfa_1931_epw036109_hanley.png',
       'bfa_1931_epw036108_hanley_park_caldon_canal.jpg',
@@ -287,6 +341,8 @@ export const TIMELINE_SPATIAL_LAYERS: Readonly<Record<TimelineEraFilter, Timelin
       'Council housing expanded across Abbey Hulton and Bucknall, resident G. J. Timmis served as Lord Mayor (1937–38), and a German bomb fell behind Heath House Lane on 23 August 1942.',
     eraPlateFiles: [
       'potteries_1940_os_abbey_hulton.png',
+      'commons_1920_north_staffordshire_railway_map.jpg',
+      'nls_1937_1961_os_25k_first_series_sj84_sj94_corridor.png',
       'ia_1930_builder_trent_terrace_repairs.png',
       'michelin_1938_mayor_timmis.png',
       'pasttrack_1942_bomb_damage_heath_house_lane.png',
@@ -327,6 +383,7 @@ export const TIMELINE_SPATIAL_LAYERS: Readonly<Record<TimelineEraFilter, Timelin
     mapFile: 'sabre_1951_os25k_leek_road.png',
     mapLabel: 'OS 1:25,000 Sheet SJ84 (March 1951)',
     alternateMapFiles: [
+      'nls_1937_1961_os_25k_first_series_sj84_sj94_corridor.png',
       'nls_1949_1969_os_natgrid_10k_sj84ne_sj94nw_corridor.png',
       'commons_1947_os_one_inch_sheet_110.jpg',
       'commons_1962_os_one_inch_sheet_110.jpg',
@@ -336,6 +393,8 @@ export const TIMELINE_SPATIAL_LAYERS: Readonly<Record<TimelineEraFilter, Timelin
       'Trent Terrace became 938–1018 Leek Road by Nov 1953, Bucknall Park opened in 1956, Bucknall & Northwood Station closed in 1962, and Bert Bentley photographed the terrace in October 1964.',
     eraPlateFiles: [
       'sabre_1951_os25k_leek_road.png',
+      'nls_1937_1961_os_25k_first_series_sj84_sj94_corridor.png',
+      'nls_1949_1969_os_natgrid_10k_sj84ne_sj94nw_corridor.png',
       'commons_1962_bucknall_northwood_station.jpg',
       'pasttrack_1964_trent_terrace_front.png',
       'pasttrack_1964_bucknall_park_view.png',

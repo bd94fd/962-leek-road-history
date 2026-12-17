@@ -45,14 +45,14 @@ describe('962 Leek Road House History Archive — Archive search & tab workflow 
     expect(
       await screen.findByRole(
         'heading',
-        { level: 2, name: 'Chronological History: 1066–2026' },
+        { level: 2, name: 'Chronological History: Deep Time–2026' },
         { timeout: 5000 }
       )
     ).toBeTruthy();
 
     // Timeline era filter & keyword search
     const edwardianCount = TIMELINE.filter((ev) => ev.era === 'Edwardian & WWI').length;
-    expect(TIMELINE).toHaveLength(67);
+    expect(TIMELINE).toHaveLength(71);
     expect(edwardianCount).toBe(8);
     const edwardianBtn = screen.getByRole('button', {
       name: new RegExp(`Edwardian & WWI \\(${edwardianCount}\\)`, 'i'),
@@ -540,7 +540,7 @@ describe('962 Leek Road House History Archive — Archive search & tab workflow 
     await user.type(searchInput, '1004');
     const terraceListbox = await screen.findByRole('listbox', { name: 'Archive search results' });
     const bay1004Opt = await within(terraceListbox).findByRole('option', {
-      name: /No\. 1004 Leek Road/i,
+      name: /No\. 1004 Leek Road\s+Northern Block/i,
     });
     await user.click(bay1004Opt);
 

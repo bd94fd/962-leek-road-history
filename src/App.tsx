@@ -16,15 +16,21 @@ import {
 } from './data/localStoriesIndex';
 import type { GalleryCategory, GalleryItem } from './data/types';
 import type { ArchiveSearchHit } from './utils/archiveSearch';
+import { isDecadeCompatibleWithEra } from './utils/galleryFilters';
 import {
   type ArchiveUrlState,
   buildHashState,
   getHouseSubTab,
   getPrimaryNavId,
+  type HashEra,
+  type HashGalleryEra,
   type HashGallerySort,
   type HashLicenceTier,
   type HashTimelineEra,
+  type HashWalkProximity,
   type HouseSubTabId,
+  isHashGalleryEra,
+  isHashTimelineEra,
   isHouseTab,
   isLandmarkHash,
   type MapUrlParams,
@@ -107,7 +113,7 @@ const PRIMARY_TABS: {
     id: 'timeline',
     label: 'Timeline',
     mobileLabel: 'Timeline',
-    fullTitle: 'Timeline (1066–2026)',
+    fullTitle: 'Timeline (Deep Time–2026)',
     icon: Clock,
   },
   {
@@ -123,7 +129,7 @@ const TAB_TITLES: Record<TabId, string> = {
   explore: 'Explore Local History Within Walking Distance',
   map: 'Interactive Historic Map',
   gallery: `Archive Pictures (${GALLERY_COUNT} Images)`,
-  timeline: 'Timeline (1066–2026)',
+  timeline: 'Timeline (Deep Time–2026)',
   house: 'Our House — Overview',
   overview: 'Our House — Overview',
   terrace: 'Our House — Terrace & Architecture',
@@ -177,7 +183,9 @@ interface CanonicalUrlState {
   item: string | null;
   q: string | null;
   bay: string;
-  era: HashTimelineEra;
+  era: HashEra;
+  trail: WalkingAdventureId | null;
+  walk: HashWalkProximity;
   compare: string | null;
   sort: HashGallerySort;
   lic: HashLicenceTier;
@@ -197,6 +205,8 @@ function normalizeUrlState(parsed: ArchiveUrlState): CanonicalUrlState {
     q: parsed.q ?? null,
     bay: parsed.bay ?? '962',
     era: parsed.era ?? 'All',
+    trail: parsed.trail ?? null,
+    walk: parsed.walk ?? 'all',
     compare: parsed.compare ?? null,
     sort: parsed.sort ?? 'archive',
     lic: parsed.lic ?? 'All',
@@ -238,12 +248,16 @@ export default function App() {
     geo: galleryGeoOnly,
     decade: galleryDecade,
     source: gallerySource,
-    era: timelineEra,
+    era: rawEra,
+    trail: exploreTrail,
+    walk: exploreWalk,
     map: mapParams,
     bay: selectedBay,
     item: focusedItemId,
     q: sectionQuery,
   } = urlState;
+  const timelineEra: HashTimelineEra = isHashTimelineEra(rawEra) ? rawEra : 'All';
+  const galleryEra: HashGalleryEra = isHashGalleryEra(rawEra) ? rawEra : 'All';
   const activeMapTrailId: WalkingAdventureId | null = mapParams.trail ?? null;
 
   const [hasNavigatedTab, setHasNavigatedTab] = useState(false);
@@ -252,8 +266,6 @@ export default function App() {
     getHouseSubTab(initialUrlState.tab)
   );
   const [focusRequestNonce, setFocusRequestNonce] = useState(0);
-  const [selectedExploreAdventure, setSelectedExploreAdventure] =
-    useState<WalkingAdventureId | null>(null);
   const [autoStartMapTour, setAutoStartMapTour] = useState(false);
   const [mobileSearchOpen, setMobileSearchOpen] = useState(false);
   const [searchFocusTrigger, setSearchFocusTrigger] = useState(0);
@@ -785,6 +797,16 @@ export default function App() {
           img: null,
           item: nextItem,
           q: nextQ,
+          ...(target.tab === 'map'
+            ? {
+                map: {
+                  ...urlStateRef.current.map,
+                  trail: null,
+                  tour: null,
+                  tourStep: null,
+                },
+              }
+            : {}),
         },
         'push'
       );
@@ -880,6 +902,7 @@ export default function App() {
   const handleJumpToMapLandmark = useCallback(
     (landmarkId: string) => {
       setHasNavigatedTab(true);
+      storyReaderIdRef.current = null;
       setStoryReaderState(null);
       setLightboxState(null);
       lightboxFileRef.current = null;
@@ -895,10 +918,20 @@ export default function App() {
           map: {
             ...urlStateRef.current.map,
             trail: null,
+            tour: null,
+            tourStep: null,
           },
         },
         'push'
       );
+    },
+    [commitUrlState]
+  );
+
+  const handleSelectMapLandmarkId = useCallback(
+    (landmarkId: string | null) => {
+      if (urlStateRef.current.tab !== 'map') return;
+      commitUrlState({ item: landmarkId }, 'replace');
     },
     [commitUrlState]
   );
@@ -929,11 +962,12 @@ export default function App() {
       }
 
       if (hit.adventureId) {
-        setSelectedExploreAdventure(hit.adventureId);
         setFocusRequestNonce((n) => n + 1);
         commitUrlState(
           {
             tab: 'explore',
+            trail: hit.adventureId,
+            walk: 'all',
             img: null,
             item: null,
             q: null,
@@ -944,6 +978,8 @@ export default function App() {
       }
 
       if (hit.comparePairId) {
+        storyReaderIdRef.current = null;
+        setStoryReaderState(null);
         commitUrlState(
           {
             tab: 'gallery',
@@ -979,6 +1015,98 @@ export default function App() {
         return;
       }
 
+      if (hit.historicLayerId) {
+        commitUrlState(
+          {
+            tab: 'map',
+            img: null,
+            story: null,
+            item: null,
+            q: null,
+            map: {
+              ...urlStateRef.current.map,
+              historic: hit.historicLayerId,
+              opacity: Math.max(urlStateRef.current.map.opacity ?? 70, 70),
+              tour: null,
+              tourStep: null,
+              trail: null,
+            },
+          },
+          'push'
+        );
+        return;
+      }
+
+      if (hit.wmsLayerId) {
+        const currentWms = urlStateRef.current.map.wms ?? [];
+        const nextWms = currentWms.includes(hit.wmsLayerId)
+          ? currentWms
+          : [...currentWms, hit.wmsLayerId];
+        commitUrlState(
+          {
+            tab: 'map',
+            img: null,
+            story: null,
+            item: null,
+            q: null,
+            map: {
+              ...urlStateRef.current.map,
+              wms: nextWms,
+              tour: null,
+              tourStep: null,
+              trail: null,
+            },
+          },
+          'push'
+        );
+        return;
+      }
+
+      if (hit.aerialViewId) {
+        setFocusRequestNonce((n) => n + 1);
+        commitUrlState(
+          {
+            tab: 'map',
+            img: null,
+            story: null,
+            item: hit.id,
+            q: null,
+            map: {
+              ...urlStateRef.current.map,
+              showAerialViews: true,
+              tour: null,
+              tourStep: null,
+              trail: null,
+            },
+          },
+          'push'
+        );
+        return;
+      }
+
+      if (hit.localPlateLayerId) {
+        commitUrlState(
+          {
+            tab: 'map',
+            img: null,
+            story: null,
+            item: null,
+            q: null,
+            map: {
+              ...urlStateRef.current.map,
+              tileMode: 'local',
+              historic: hit.localPlateLayerId,
+              opacity: Math.max(urlStateRef.current.map.opacity ?? 80, 80),
+              tour: null,
+              tourStep: null,
+              trail: null,
+            },
+          },
+          'push'
+        );
+        return;
+      }
+
       const bayFromHit =
         hit.tab === 'terrace' && hit.id.startsWith('terrace-bay-')
           ? hit.id.slice('terrace-bay-'.length)
@@ -993,6 +1121,16 @@ export default function App() {
           item: targetItemId,
           q: null,
           ...(bayFromHit ? { bay: bayFromHit } : {}),
+          ...(hit.tab === 'map'
+            ? {
+                map: {
+                  ...urlStateRef.current.map,
+                  trail: null,
+                  tour: null,
+                  tourStep: null,
+                },
+              }
+            : {}),
         },
         'push'
       );
@@ -1013,6 +1151,22 @@ export default function App() {
           img: null,
           item: null,
           q: trimmed,
+          compare: null,
+          cat: 'All',
+          lic: 'All',
+          geo: false,
+          decade: null,
+          source: null,
+          era: 'All',
+          trail: null,
+          walk: 'all',
+          map: {
+            ...urlStateRef.current.map,
+            pinFilter: 'All',
+            trail: null,
+            tour: null,
+            tourStep: null,
+          },
         },
         'push'
       );
@@ -1092,11 +1246,14 @@ export default function App() {
   const handleJumpToCompare = useCallback(
     (pairId: string) => {
       setHasNavigatedTab(true);
+      storyReaderIdRef.current = null;
+      setStoryReaderState(null);
       commitUrlState(
         {
           tab: 'gallery',
           compare: pairId,
           img: null,
+          story: null,
           item: null,
           q: null,
         },
@@ -1145,11 +1302,35 @@ export default function App() {
     [lightboxState, commitUrlState]
   );
 
+  const handleGalleryEraChange = useCallback(
+    (era: HashGalleryEra) => {
+      const currentDecade = urlStateRef.current.decade;
+      const shouldClearDecade =
+        era !== 'All' && currentDecade && !isDecadeCompatibleWithEra(currentDecade, era);
+      commitUrlState(
+        {
+          era,
+          ...(shouldClearDecade ? { decade: null } : {}),
+          img: lightboxState?.item.file ?? null,
+        },
+        'replace'
+      );
+    },
+    [lightboxState, commitUrlState]
+  );
+
   const handleGalleryDecadeChange = useCallback(
     (decade: string | null) => {
+      const currentEra = urlStateRef.current.era;
+      const shouldClearEra =
+        decade &&
+        isHashGalleryEra(currentEra) &&
+        currentEra !== 'All' &&
+        !isDecadeCompatibleWithEra(decade, currentEra);
       commitUrlState(
         {
           decade,
+          ...(shouldClearEra ? { era: 'All' as const } : {}),
           img: lightboxState?.item.file ?? null,
         },
         'replace'
@@ -1175,6 +1356,7 @@ export default function App() {
     commitUrlState(
       {
         cat: 'All',
+        era: 'All',
         q: null,
         lic: 'All',
         geo: false,
@@ -1186,6 +1368,32 @@ export default function App() {
       'replace'
     );
   }, [lightboxState, commitUrlState]);
+
+  const handleExploreTrailChange = useCallback(
+    (trail: WalkingAdventureId | null) => {
+      commitUrlState(
+        {
+          trail,
+          img: lightboxState?.item.file ?? null,
+        },
+        'push'
+      );
+    },
+    [lightboxState, commitUrlState]
+  );
+
+  const handleExploreWalkChange = useCallback(
+    (walk: HashWalkProximity) => {
+      commitUrlState(
+        {
+          walk,
+          img: lightboxState?.item.file ?? null,
+        },
+        'push'
+      );
+    },
+    [lightboxState, commitUrlState]
+  );
 
   const handleTimelineEraChange = useCallback(
     (era: HashTimelineEra) => {
@@ -1644,7 +1852,10 @@ export default function App() {
                       initialQuery={sectionQuery}
                       onQueryChange={handleSectionQueryChange}
                       focusRequestNonce={focusRequestNonce}
-                      initialAdventureId={selectedExploreAdventure}
+                      selectedAdventureId={exploreTrail}
+                      onSelectAdventure={handleExploreTrailChange}
+                      proximityFilter={exploreWalk}
+                      onProximityFilterChange={handleExploreWalkChange}
                     />
                   )}
 
@@ -1702,6 +1913,8 @@ export default function App() {
                             onLicenceTierChange={handleGalleryLicenceChange}
                             geoOnly={galleryGeoOnly}
                             onGeoOnlyChange={handleGalleryGeoOnlyChange}
+                            eraFacet={galleryEra}
+                            onEraFacetChange={handleGalleryEraChange}
                             decade={galleryDecade}
                             onDecadeChange={handleGalleryDecadeChange}
                             source={gallerySource}
@@ -1741,6 +1954,7 @@ export default function App() {
                         onSelectTrail={handleSelectMapTrail}
                         initialMapParams={mapParams}
                         onMapStateChange={handleMapStateChange}
+                        onSelectLandmarkId={handleSelectMapLandmarkId}
                       />
                     </Suspense>
                   </TabErrorBoundary>

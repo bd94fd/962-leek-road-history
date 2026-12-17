@@ -12,8 +12,13 @@ import {
   parsePoundPrice,
   parseSaleTimestamp,
 } from '../utils/priceParsers';
-import { getPriceRecordId } from '../utils/recordIds';
-import { matchesSaleQuery, normalizeQuery } from '../utils/searchPredicates';
+import { getEpcOnlyRecordId, getPriceRecordId, getSoldPrice962RecordId } from '../utils/recordIds';
+import {
+  matchesEpcOnlyQuery,
+  matchesSaleQuery,
+  matchesSoldPrice962Query,
+  normalizeQuery,
+} from '../utils/searchPredicates';
 import { CitationList, PrintModeContext } from './CitationList';
 import { EmptyFilterState } from './EmptyFilterState';
 import { SearchInput } from './SearchInput';
@@ -76,6 +81,7 @@ export default function PricesTab({
   const activeChartPointId = hoveredChartPointId ?? pinnedChartPointId;
   const [chartWidth, setChartWidth] = useState<number>(640);
   const chartContainerRef = useRef<HTMLDivElement | null>(null);
+  const containerRef = useRef<HTMLDivElement | null>(null);
   const benchmarkRef = useRef<HTMLElement | null>(null);
   const searchInputRef = useRef<HTMLInputElement | null>(null);
   const lastQueryFocusNonceRef = useRef(0);
@@ -137,6 +143,42 @@ export default function PricesTab({
         ? (TERRACE_SALES.find((row) => getPriceRecordId(row.houseNo) === focusedItemId) ?? null)
         : null,
     [focusedItemId]
+  );
+
+  const focusedSoldPrice962 = useMemo(
+    () =>
+      focusedItemId
+        ? (SOLD_PRICES_962.find((sale) => getSoldPrice962RecordId(sale.date) === focusedItemId) ??
+          null)
+        : null,
+    [focusedItemId]
+  );
+
+  const focusedEpcOnly = useMemo(
+    () =>
+      focusedItemId
+        ? (TERRACE_EPC_ONLY.find((entry) => getEpcOnlyRecordId(entry.houseNo) === focusedItemId) ??
+          null)
+        : null,
+    [focusedItemId]
+  );
+
+  const normalizedQuery = useMemo(() => normalizeQuery(keyword), [keyword]);
+
+  const filteredSoldPrices962 = useMemo(
+    () =>
+      isPrinting || !normalizedQuery
+        ? SOLD_PRICES_962
+        : SOLD_PRICES_962.filter((sale) => matchesSoldPrice962Query(sale, normalizedQuery)),
+    [isPrinting, normalizedQuery]
+  );
+
+  const filteredEpcOnly = useMemo(
+    () =>
+      isPrinting || !normalizedQuery
+        ? TERRACE_EPC_ONLY
+        : TERRACE_EPC_ONLY.filter((entry) => matchesEpcOnlyQuery(entry, normalizedQuery)),
+    [isPrinting, normalizedQuery]
   );
 
   const handleSort = (key: SortKey) => {
@@ -243,24 +285,43 @@ export default function PricesTab({
     () =>
       Boolean(
         focusedItemId &&
-          focusedSale &&
-          filteredAndSorted.some((row) => getPriceRecordId(row.houseNo) === focusedItemId)
+          ((focusedSale &&
+            filteredAndSorted.some((row) => getPriceRecordId(row.houseNo) === focusedItemId)) ||
+            (focusedSoldPrice962 &&
+              filteredSoldPrices962.some(
+                (sale) => getSoldPrice962RecordId(sale.date) === focusedItemId
+              )) ||
+            (focusedEpcOnly &&
+              filteredEpcOnly.some((entry) => getEpcOnlyRecordId(entry.houseNo) === focusedItemId)))
       ),
-    [focusedItemId, focusedSale, filteredAndSorted]
+    [
+      focusedItemId,
+      focusedSale,
+      filteredAndSorted,
+      focusedSoldPrice962,
+      filteredSoldPrices962,
+      focusedEpcOnly,
+      filteredEpcOnly,
+    ]
   );
 
   useEffect(() => {
-    if (!focusedItemId || !focusedSale || focusRequestNonce < 0) return;
+    if (!focusedItemId || focusRequestNonce < 0) return;
+    if (!focusedSale && !focusedSoldPrice962 && !focusedEpcOnly) return;
     setKeyword((prev) => {
       const q = normalizeQuery(prev);
-      return q && !matchesSaleQuery(focusedSale, q) ? '' : prev;
+      if (!q) return prev;
+      if (focusedSale && !matchesSaleQuery(focusedSale, q)) return '';
+      if (focusedSoldPrice962 && !matchesSoldPrice962Query(focusedSoldPrice962, q)) return '';
+      if (focusedEpcOnly && !matchesEpcOnlyQuery(focusedEpcOnly, q)) return '';
+      return prev;
     });
-  }, [focusedItemId, focusedSale, focusRequestNonce]);
+  }, [focusedItemId, focusedSale, focusedSoldPrice962, focusedEpcOnly, focusRequestNonce]);
 
   useRecordFocusHandoff({
     focusedItemId,
     focusRequestNonce,
-    containerRef: benchmarkRef,
+    containerRef,
     isVisible: isFocusedVisible,
     disabled: isPrinting,
   });
@@ -326,9 +387,16 @@ export default function PricesTab({
     .join(' ');
 
   return (
-    <div className="space-y-6">
+    <div ref={containerRef} className="space-y-6">
       <section className="bg-white rounded-xl border border-[#DFD8CC] p-6">
-        <h2 className="text-2xl font-semibold mb-1">962 Leek Road — Complete 4-Sale Record</h2>
+        <div className="flex flex-wrap items-baseline justify-between gap-2 mb-1">
+          <h2 className="text-2xl font-semibold">962 Leek Road — Complete 4-Sale Record</h2>
+          {normalizedQuery && (
+            <span className="text-xs font-mono-ref text-[#57524C] tabular-nums">
+              Showing {filteredSoldPrices962.length} of {SOLD_PRICES_962.length} sales
+            </span>
+          )}
+        </div>
         <p className="prose-measure text-[#57524C] mb-2">
           HM Land Registry Price Paid Data (1995–2026). All four transactions are Freehold.
         </p>
@@ -336,28 +404,75 @@ export default function PricesTab({
           <span className="text-xs font-mono-ref text-[#57524C]">Shared dataset:</span>
           <CitationList sourceIds={[SHARED_HMLR_SOURCE_ID]} sources={SOURCES} compact />
         </div>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-          {SOLD_PRICES_962.map((s) => {
-            const extraSources = getDistinctSources(s.sourceIds);
-            return (
-              <div
-                key={s.date}
-                className="p-4 rounded-lg bg-[#F7F4EE] border border-[#DFD8CC] space-y-1.5"
-              >
-                <div className="font-mono-ref text-xs text-[#57524C] tabular-nums">{s.date}</div>
-                <div className="font-mono-ref text-2xl font-semibold text-[#9E3B2E] tabular-nums">
-                  {s.price}
-                </div>
-                <div className="text-copy-secondary text-[#57524C]">{s.note}</div>
-                {extraSources.length > 0 && (
-                  <div className="pt-1">
-                    <CitationList sourceIds={extraSources} sources={SOURCES} compact />
+        {focusedSoldPrice962 && (
+          <div
+            role="status"
+            className="print-hidden mb-3 flex flex-wrap items-center justify-between gap-2 px-3.5 py-2 rounded-lg bg-[#9E3B2E]/10 border border-[#9E3B2E]/35 text-xs text-[#1E1C1A]"
+          >
+            <span>
+              Showing search match:{' '}
+              <strong>
+                962 Leek Road — {focusedSoldPrice962.price} ({focusedSoldPrice962.date})
+              </strong>
+            </span>
+            <div className="flex items-center gap-3 shrink-0">
+              {onReturnToSearch && (
+                <button
+                  type="button"
+                  onClick={onReturnToSearch}
+                  className="font-semibold text-[#2B3A4A] hover:underline cursor-pointer min-h-[24px] py-0.5"
+                >
+                  Return to search
+                </button>
+              )}
+              {onClearFocus && (
+                <button
+                  type="button"
+                  onClick={onClearFocus}
+                  className="font-semibold text-[#9E3B2E] hover:underline cursor-pointer min-h-[24px] py-0.5"
+                >
+                  Dismiss highlight
+                </button>
+              )}
+            </div>
+          </div>
+        )}
+        {filteredSoldPrices962.length > 0 ? (
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            {filteredSoldPrices962.map((s) => {
+              const extraSources = getDistinctSources(s.sourceIds);
+              const recordId = getSoldPrice962RecordId(s.date);
+              const isFocused = focusedItemId === recordId;
+              return (
+                <div
+                  key={s.date}
+                  data-record-id={recordId}
+                  tabIndex={isFocused ? -1 : undefined}
+                  className={`p-4 rounded-lg border space-y-1.5 transition-colors ${
+                    isFocused
+                      ? 'bg-[#FFF5F2] border-[#9E3B2E] ring-2 ring-[#9E3B2E]/30'
+                      : 'bg-[#F7F4EE] border-[#DFD8CC]'
+                  }`}
+                >
+                  <div className="font-mono-ref text-xs text-[#57524C] tabular-nums">{s.date}</div>
+                  <div className="font-mono-ref text-2xl font-semibold text-[#9E3B2E] tabular-nums">
+                    {s.price}
                   </div>
-                )}
-              </div>
-            );
-          })}
-        </div>
+                  <div className="text-copy-secondary text-[#57524C]">{s.note}</div>
+                  {extraSources.length > 0 && (
+                    <div className="pt-1">
+                      <CitationList sourceIds={extraSources} sources={SOURCES} compact />
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+        ) : (
+          <p className="text-xs text-[#57524C] italic">
+            No 962 Leek Road sales match “{keyword.trim()}”.
+          </p>
+        )}
       </section>
 
       {/* Inline Zero-Dependency SVG Sold-Price Trend Chart */}
@@ -712,39 +827,60 @@ export default function PricesTab({
             <span className="text-xs font-mono-ref text-[#57524C]">Shared sales source:</span>
             <CitationList sourceIds={[SHARED_HMLR_SOURCE_ID]} sources={SOURCES} compact />
           </div>
-          <div className="mt-3 rounded-lg bg-[#F7F4EE] border border-[#DFD8CC] px-3.5 py-2.5 text-copy-secondary text-[#57524C] space-y-1.5">
-            <p className="prose-measure">
-              <strong>EPC-only terrace houses (zero HMLR sales):</strong>{' '}
-              {TERRACE_EPC_ONLY.map((entry, idx) => (
-                <span key={entry.houseNo}>
-                  {idx > 0 ? ' and ' : ''}
-                  No.{' '}
-                  {onInspectHouse ? (
-                    <button
-                      type="button"
-                      onClick={() => handleInspectHouse(entry.houseNo)}
-                      className="font-mono-ref font-semibold text-[#2B3A4A] underline decoration-dotted hover:text-[#9E3B2E] cursor-pointer"
+          {filteredEpcOnly.length > 0 && (
+            <div className="mt-3 rounded-lg bg-[#F7F4EE] border border-[#DFD8CC] px-3.5 py-2.5 text-copy-secondary text-[#57524C] space-y-1.5">
+              <p className="prose-measure">
+                <strong>
+                  EPC-only terrace houses (zero HMLR sales
+                  {normalizedQuery
+                    ? ` · ${filteredEpcOnly.length} of ${TERRACE_EPC_ONLY.length}`
+                    : ''}
+                  ):
+                </strong>{' '}
+                {filteredEpcOnly.map((entry, idx) => {
+                  const epcRecordId = getEpcOnlyRecordId(entry.houseNo);
+                  const isFocusedEpc = focusedItemId === epcRecordId;
+                  return (
+                    <span
+                      key={entry.houseNo}
+                      data-record-id={epcRecordId}
+                      tabIndex={isFocusedEpc ? -1 : undefined}
+                      className={
+                        isFocusedEpc
+                          ? 'inline-block rounded px-1.5 py-0.5 bg-[#FFF5F2] ring-2 ring-[#9E3B2E]/40 text-[#1E1C1A]'
+                          : undefined
+                      }
                     >
-                      {entry.houseNo}
-                    </button>
-                  ) : (
-                    <strong className="font-mono-ref text-[#1E1C1A]">{entry.houseNo}</strong>
-                  )}{' '}
-                  ({entry.area}, {entry.epc}
-                  {entry.wallConstruction ? `, ${entry.wallConstruction}` : ''}
-                  {entry.epcValidUntil ? `, valid until ${entry.epcValidUntil}` : ''}, EPC{' '}
-                  <span className="font-mono-ref">{entry.epcRef}</span>)
-                </span>
-              ))}{' '}
-              hold official GOV.UK EPCs with no logged Land Registry sales since 1995 (completing
-              the 28 certificates across 27 bays).
-            </p>
-            <CitationList
-              sourceIds={[...new Set(TERRACE_EPC_ONLY.flatMap((entry) => entry.sourceIds))]}
-              sources={SOURCES}
-              compact
-            />
-          </div>
+                      {idx > 0 ? ' and ' : ''}
+                      No.{' '}
+                      {onInspectHouse ? (
+                        <button
+                          type="button"
+                          onClick={() => handleInspectHouse(entry.houseNo)}
+                          className="font-mono-ref font-semibold text-[#2B3A4A] underline decoration-dotted hover:text-[#9E3B2E] cursor-pointer"
+                        >
+                          {entry.houseNo}
+                        </button>
+                      ) : (
+                        <strong className="font-mono-ref text-[#1E1C1A]">{entry.houseNo}</strong>
+                      )}{' '}
+                      ({entry.area}, {entry.epc}
+                      {entry.wallConstruction ? `, ${entry.wallConstruction}` : ''}
+                      {entry.epcValidUntil ? `, valid until ${entry.epcValidUntil}` : ''}, EPC{' '}
+                      <span className="font-mono-ref">{entry.epcRef}</span>)
+                    </span>
+                  );
+                })}{' '}
+                hold official GOV.UK EPCs with no logged Land Registry sales since 1995 (completing
+                the 28 certificates across 27 bays).
+              </p>
+              <CitationList
+                sourceIds={[...new Set(filteredEpcOnly.flatMap((entry) => entry.sourceIds))]}
+                sources={SOURCES}
+                compact
+              />
+            </div>
+          )}
         </div>
 
         {/* Filter & Sort Controls */}
@@ -785,19 +921,34 @@ export default function PricesTab({
               <option value="area:desc">Floor Area (Largest first)</option>
             </select>
             <span className="text-xs font-mono-ref text-[#57524C]" aria-live="polite" role="status">
-              Showing {filteredAndSorted.length} of {TERRACE_SALES.length} houses
+              {normalizedQuery && filteredAndSorted.length === 0 && filteredEpcOnly.length > 0
+                ? `Showing ${filteredEpcOnly.length} EPC-only ${filteredEpcOnly.length === 1 ? 'house' : 'houses'} (0 HMLR sales)`
+                : normalizedQuery &&
+                    filteredAndSorted.length === 0 &&
+                    filteredSoldPrices962.length > 0
+                  ? `Showing ${filteredSoldPrices962.length} of ${SOLD_PRICES_962.length} No. 962 sales`
+                  : `Showing ${filteredAndSorted.length} of ${TERRACE_SALES.length} houses`}
             </span>
           </div>
         </div>
 
-        {focusedSale && (
+        {(focusedSale || focusedEpcOnly) && (
           <div
             role="status"
             className="print-hidden flex flex-wrap items-center justify-between gap-2 px-3.5 py-2 rounded-lg bg-[#9E3B2E]/10 border border-[#9E3B2E]/35 text-xs text-[#1E1C1A]"
           >
             <span>
-              Showing search match: <strong>No. {focusedSale.houseNo} Leek Road</strong> (
-              {focusedSale.latest})
+              {focusedSale ? (
+                <>
+                  Showing search match: <strong>No. {focusedSale.houseNo} Leek Road</strong> (
+                  {focusedSale.latest})
+                </>
+              ) : focusedEpcOnly ? (
+                <>
+                  Showing search match: <strong>No. {focusedEpcOnly.houseNo} Leek Road</strong> (
+                  {focusedEpcOnly.epc} · EPC-only)
+                </>
+              ) : null}
             </span>
             <div className="flex items-center gap-3 shrink-0">
               {onReturnToSearch && (
@@ -823,11 +974,29 @@ export default function PricesTab({
         )}
 
         {filteredAndSorted.length === 0 ? (
-          <EmptyFilterState
-            message={`No terrace comparable records match “${keyword.trim()}”.`}
-            resetLabel="Reset price filter"
-            onReset={() => handleKeywordChange('')}
-          />
+          filteredEpcOnly.length > 0 || filteredSoldPrices962.length > 0 ? (
+            <div className="rounded-lg border border-[#DFD8CC] bg-[#F7F4EE] px-4 py-3 text-xs text-[#57524C] flex flex-wrap items-center justify-between gap-2">
+              <span>
+                No HMLR terrace comparable rows match “{keyword.trim()}”, but matching{' '}
+                {filteredEpcOnly.length > 0 ? 'EPC-only terrace' : 'No. 962 sold-price'} record
+                {(filteredEpcOnly.length > 1 || filteredSoldPrices962.length > 1) && 's'} are shown
+                above.
+              </span>
+              <button
+                type="button"
+                onClick={() => handleKeywordChange('')}
+                className="font-semibold text-[#9E3B2E] hover:underline cursor-pointer"
+              >
+                Reset price filter
+              </button>
+            </div>
+          ) : (
+            <EmptyFilterState
+              message={`No terrace comparable records match “${keyword.trim()}”.`}
+              resetLabel="Reset price filter"
+              onReset={() => handleKeywordChange('')}
+            />
+          )
         ) : (
           <>
             {/* Desktop Semantic Table (>= lg and print) */}

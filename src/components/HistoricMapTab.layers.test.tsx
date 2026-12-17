@@ -118,14 +118,14 @@ describe('HistoricMapTab component — layers, overlays & performance', () => {
     await user.keyboard('{Escape}');
     expect(document.activeElement).toBe(moreBtn);
 
-    // 3. Switching to Local Plates mounts all 4 OS 6-inch sheets
+    // 3. Switching to Local Plates mounts all 6 OS 6-inch sheets
     await user.click(layersBtn);
     imageOverlayInstances.length = 0;
     await user.click(screen.getByRole('button', { name: 'Local Plates' }));
     const osSheets = imageOverlayInstances.filter((img) =>
       img.url.includes('commons_1883_1894_os_six_inch_staffs_')
     );
-    expect(osSheets).toHaveLength(4);
+    expect(osSheets).toHaveLength(6);
 
     // 4. Selecting local-only 1902 Bucknall Hospital plan mounts its local plate and updates Split Curtain labels
     const historicSelect = screen.getByLabelText(/Historic OS Map Overlay/i) as HTMLSelectElement;
@@ -185,14 +185,14 @@ describe('HistoricMapTab component — layers, overlays & performance', () => {
         urlPart: 'os/six-inch-staffordshire/',
         maxNativeZoom: 17,
         tms: false,
-        fallbackPart: 'commons_1883_1894_os_six_inch_staffs_012_sw',
+        fallbackPart: 'nls_1874_1890_os_six_inch_staffs_xii_sw_corridor',
       },
       {
         id: 'nls-25inch',
         urlPart: '25_inch/stafford/',
         maxNativeZoom: 18,
         tms: false,
-        fallbackPart: 'potteries_1900_os_abbey_hulton',
+        fallbackPart: 'nls_1898_1900_os_25inch_staffs_xii_14_corridor',
       },
       {
         id: 'nls-1inch',
@@ -206,14 +206,14 @@ describe('HistoricMapTab component — layers, overlays & performance', () => {
         urlPart: 'os/25000/',
         maxNativeZoom: 16,
         tms: true,
-        fallbackPart: 'sabre_1951_os25k_leek_road',
+        fallbackPart: 'nls_1937_1961_os_25k_first_series_sj84_sj94_corridor',
       },
       {
         id: 'nls-natgrid-10k',
         urlPart: 'os/britain10knatgrid/',
         maxNativeZoom: 16,
         tms: false,
-        fallbackPart: 'sabre_1951_os25k_leek_road',
+        fallbackPart: 'nls_1949_1969_os_natgrid_10k_sj84ne_sj94nw_corridor',
       },
     ];
 

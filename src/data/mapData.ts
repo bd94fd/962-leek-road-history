@@ -172,13 +172,29 @@ export const LOCAL_MAP_PLATES: Readonly<Record<LocalMapPlate['layerId'], LocalMa
   },
   'nls-6inch': {
     layerId: 'nls-6inch',
-    label: 'Local 1883–1894 OS Six-Inch 4-Sheet Mosaic (Staffs 012-SW/SE & 018-NW/NE)',
+    label: 'Local 1883–1894 OS Six-Inch 6-Sheet Mosaic (Staffs 012-NW/NE/SW/SE & 018-NW/NE)',
     imageFile: 'commons_1883_1894_os_six_inch_staffs_012_sw.jpg',
     bounds: [
       [53.0015, -2.1675],
-      [53.0355, -2.1095],
+      [53.0525, -2.1095],
     ],
     sheets: [
+      {
+        imageFile: 'commons_1883_1894_os_six_inch_staffs_012_nw.jpg',
+        label: 'OS Six-Inch Staffs 012-NW (Milton, Baddeley Green, Foxley & Northern Caldon Canal)',
+        bounds: [
+          [53.0355, -2.1675],
+          [53.0525, -2.1385],
+        ],
+      },
+      {
+        imageFile: 'commons_1883_1894_os_six_inch_staffs_012_ne.jpg',
+        label: 'OS Six-Inch Staffs 012-NE (Bagnall, Endon Edge & Northern Bucknall Fringe)',
+        bounds: [
+          [53.0355, -2.1385],
+          [53.0525, -2.1095],
+        ],
+      },
       {
         imageFile: 'commons_1883_1894_os_six_inch_staffs_012_sw.jpg',
         label: 'OS Six-Inch Staffs 012-SW (Bucknall, Trent Terrace & Hanley North)',
@@ -215,8 +231,8 @@ export const LOCAL_MAP_PLATES: Readonly<Record<LocalMapPlate['layerId'], LocalMa
   },
   'nls-6inch-1st': {
     layerId: 'nls-6inch-1st',
-    label: 'Local 1883–1894 OS Six-Inch Sheet Staffs 012-SW Fallback Plate',
-    imageFile: 'commons_1883_1894_os_six_inch_staffs_012_sw.jpg',
+    label: 'Local 1874–1890 OS Six-Inch 1st Ed. Stitched Corridor Plate (Staffs XII.SW)',
+    imageFile: 'nls_1874_1890_os_six_inch_staffs_xii_sw_corridor.png',
     bounds: [
       [53.0185, -2.1675],
       [53.0355, -2.1385],
@@ -224,8 +240,8 @@ export const LOCAL_MAP_PLATES: Readonly<Record<LocalMapPlate['layerId'], LocalMa
   },
   'nls-25inch': {
     layerId: 'nls-25inch',
-    label: 'Local c.1900 OS 25-inch Abbey Hulton & Leek Road Fallback Plate',
-    imageFile: 'potteries_1900_os_abbey_hulton.jpg',
+    label: 'Local 1898–1900 OS 25-inch Stitched Corridor Plate (Staffs XII.14)',
+    imageFile: 'nls_1898_1900_os_25inch_staffs_xii_14_corridor.png',
     bounds: [
       [53.0225, -2.1595],
       [53.0325, -2.1425],
@@ -242,8 +258,8 @@ export const LOCAL_MAP_PLATES: Readonly<Record<LocalMapPlate['layerId'], LocalMa
   },
   'nls-25k': {
     layerId: 'nls-25k',
-    label: 'Local 1951 OS 1:25,000 First Series Corridor Fallback Plate (SJ 84/94)',
-    imageFile: 'sabre_1951_os25k_leek_road.png',
+    label: 'Local 1937–1961 OS 1:25,000 First Series Stitched Corridor Plate (SJ 84/94)',
+    imageFile: 'nls_1937_1961_os_25k_first_series_sj84_sj94_corridor.png',
     bounds: [
       [53.0175, -2.1695],
       [53.0365, -2.1355],
@@ -251,8 +267,8 @@ export const LOCAL_MAP_PLATES: Readonly<Record<LocalMapPlate['layerId'], LocalMa
   },
   'nls-natgrid-10k': {
     layerId: 'nls-natgrid-10k',
-    label: 'Local 1951 OS National Grid Corridor Fallback Plate (SJ 84NE / SJ 94NW)',
-    imageFile: 'sabre_1951_os25k_leek_road.png',
+    label: 'Local 1949–1969 OS 1:10,560 National Grid Stitched Corridor Plate (SJ84NE / SJ94NW)',
+    imageFile: 'nls_1949_1969_os_natgrid_10k_sj84ne_sj94nw_corridor.png',
     bounds: [
       [53.0175, -2.1695],
       [53.0365, -2.1355],
@@ -297,7 +313,7 @@ export const HISTORIC_OVERLAYS: readonly HistoricOverlayLayer[] = [
     shortLabel: 'OS 6-inch (1888–1913)',
     era: '1888–1913',
     description:
-      'Ordnance Survey Six-inch to the mile County Series via National Library of Scotland open tiles (4-sheet local mosaic offline).',
+      'Ordnance Survey Six-inch to the mile County Series via National Library of Scotland open tiles (6-sheet local mosaic offline).',
     url: 'https://mapseries-tilesets.s3.amazonaws.com/os/6inchsecond/{z}/{x}/{y}.png',
     attribution:
       'Historic Map: <a href="https://maps.nls.uk/" target="_blank" rel="noopener noreferrer">National Library of Scotland<span class="sr-only"> (opens in new tab)</span></a> (OS 6-inch, 1888–1913)',
