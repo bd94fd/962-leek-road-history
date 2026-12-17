@@ -1,9 +1,21 @@
 import type { ArchivalDataset, TranscriptionRecord } from './deriveHistory';
 import type { LocalStory, WalkingAdventure } from './localStories';
-import type { GuidedTourStop, MapLandmark } from './mapData';
+import type {
+  BgsBoreholeRecord,
+  GuidedTour,
+  MapLandmark,
+  StatutoryHeritageRecord,
+} from './mapData';
 import type { SourceRecord } from './sources';
 import type { TerraceBay } from './terraceLedger';
-import type { SoldPriceRecord, TerraceSale, TimelineEvent } from './types';
+import type { TimelineEraFilter, TimelineSpatialLayer } from './timelineSpatialLayers';
+import type {
+  ComparisonPair,
+  SoldPriceRecord,
+  TerraceEpcOnlyRecord,
+  TerraceSale,
+  TimelineEvent,
+} from './types';
 
 export interface ImageManifestRecord {
   file: string;
@@ -35,6 +47,10 @@ export const HF_EXPORT_SPLIT_FILES = [
   'excluded_homonyms.jsonl',
   'archives.jsonl',
   'follow_up_tasks.jsonl',
+  'bgs_boreholes.jsonl',
+  'statutory_heritage.jsonl',
+  'comparison_pairs.jsonl',
+  'timeline_spatial_layers.jsonl',
 ] as const;
 
 export const HF_EXPORT_ALLOWED_FILES = [
@@ -220,17 +236,19 @@ export function mapLandmarkRows(
 }
 
 export interface HfPriceRow {
-  scope: '962_leek_road' | 'terrace_comparable';
+  scope: '962_leek_road' | 'terrace_comparable' | 'terrace_epc_only';
   house_no: string;
-  date: string;
+  date: string | null;
   earliest_sale: string | null;
-  price_display: string;
-  price_gbp: number;
+  price_display: string | null;
+  price_gbp: number | null;
   type: string;
   tenure: string | null;
   epc_rating: string | null;
   epc_status: string | null;
   epc_valid_until: string | null;
+  wall_construction: string | null;
+  epc_ref: string | null;
   floor_area: string | null;
   notes: string | null;
   source_ids: string[];
@@ -238,7 +256,8 @@ export interface HfPriceRow {
 
 export function mapPriceRows(
   soldPrices962: readonly SoldPriceRecord[],
-  terraceSales: readonly TerraceSale[]
+  terraceSales: readonly TerraceSale[],
+  terraceEpcOnly: readonly TerraceEpcOnlyRecord[] = []
 ): HfPriceRow[] {
   const targetRows: HfPriceRow[] = soldPrices962.map((sale) => ({
     scope: '962_leek_road',
@@ -252,6 +271,8 @@ export function mapPriceRows(
     epc_rating: null,
     epc_status: null,
     epc_valid_until: null,
+    wall_construction: null,
+    epc_ref: null,
     floor_area: null,
     notes: sale.note,
     source_ids: [...sale.sourceIds],
@@ -271,34 +292,59 @@ export function mapPriceRows(
       epc_rating: row.epc,
       epc_status: row.epcStatus ?? null,
       epc_valid_until: row.epcValidUntil ?? null,
+      wall_construction: null,
+      epc_ref: null,
       floor_area: row.area,
       notes: row.notes || null,
       source_ids: [...row.sourceIds],
     };
   });
 
-  return [...targetRows, ...comparableRows];
+  const epcOnlyRows: HfPriceRow[] = terraceEpcOnly.map((row) => ({
+    scope: 'terrace_epc_only',
+    house_no: row.houseNo,
+    date: null,
+    earliest_sale: null,
+    price_display: null,
+    price_gbp: null,
+    type: 'Terraced',
+    tenure: null,
+    epc_rating: row.epc,
+    epc_status: row.epcStatus,
+    epc_valid_until: row.epcValidUntil ?? null,
+    wall_construction: row.wallConstruction ?? null,
+    epc_ref: row.epcRef ?? null,
+    floor_area: row.area,
+    notes: row.notes || null,
+    source_ids: [...row.sourceIds],
+  }));
+
+  return [...targetRows, ...comparableRows, ...epcOnlyRows];
 }
 
-export function mapGuidedTourRows(stops: readonly GuidedTourStop[]) {
-  return stops.map((stop) => ({
-    step_number: stop.stepNumber,
-    id: stop.id,
-    era: stop.era,
-    title: stop.title,
-    short_title: stop.shortTitle,
-    landmark_id: stop.landmarkId,
-    zoom: stop.zoom,
-    base_layer_id: stop.baseLayerId,
-    historic_layer_id: stop.historicLayerId,
-    historic_opacity: stop.historicOpacity,
-    active_wms_ids: stop.activeWmsIds ?? [],
-    show_terrace_outline: Boolean(stop.showTerraceOutline),
-    narrative: stop.narrative,
-    layer_note: stop.layerNote,
-    image_files: stop.imageFiles ?? [],
-    source_ids: stop.sourceIds ?? [],
-  }));
+export function mapGuidedTourRows(tours: readonly GuidedTour[]) {
+  return tours.flatMap((tour) =>
+    tour.stops.map((stop) => ({
+      tour_id: tour.id,
+      tour_title: tour.title,
+      step_number: stop.stepNumber,
+      id: stop.id,
+      era: stop.era,
+      title: stop.title,
+      short_title: stop.shortTitle,
+      landmark_id: stop.landmarkId,
+      zoom: stop.zoom,
+      base_layer_id: stop.baseLayerId,
+      historic_layer_id: stop.historicLayerId,
+      historic_opacity: stop.historicOpacity,
+      active_wms_ids: stop.activeWmsIds ?? [],
+      show_terrace_outline: Boolean(stop.showTerraceOutline),
+      narrative: stop.narrative,
+      layer_note: stop.layerNote,
+      image_files: stop.imageFiles ?? [],
+      source_ids: stop.sourceIds ?? [],
+    }))
+  );
 }
 
 export function mapImageManifestRows(manifest: readonly ImageManifestRecord[]) {
@@ -412,6 +458,78 @@ export function mapFollowUpTaskRows(dataset: ArchivalDataset) {
     source_url: task.sourceUrl ?? null,
     notes: task.notes,
     source_ids: task.sourceIds ?? [],
+  }));
+}
+
+export function mapBgsBoreholeRows(boreholes: readonly BgsBoreholeRecord[]) {
+  return boreholes.map((bh, index) => ({
+    order: index + 1,
+    id: bh.id,
+    series: bh.series,
+    year: bh.year,
+    location: bh.location,
+    depth_label: bh.depthLabel,
+    depth_recorded: bh.depthRecorded,
+    scan_url: bh.scanUrl ?? null,
+    access_note: bh.accessNote,
+    landmark_id: bh.landmarkId,
+    source_id: bh.sourceId,
+  }));
+}
+
+export function mapStatutoryHeritageRows(records: readonly StatutoryHeritageRecord[]) {
+  return records.map((rec, index) => ({
+    order: index + 1,
+    id: rec.id,
+    designation: rec.designation,
+    reference: rec.reference,
+    name: rec.name,
+    distance_note: rec.distanceNote,
+    designated_date: rec.designatedDate ?? null,
+    authority: rec.authority,
+    url: rec.url,
+    landmark_id: rec.landmarkId,
+    source_id: rec.sourceId,
+  }));
+}
+
+export function mapComparisonPairRows(pairs: readonly ComparisonPair[]) {
+  return pairs.map((pair, index) => ({
+    order: index + 1,
+    id: pair.id,
+    title: pair.title,
+    location: pair.location,
+    before_file: pair.beforeFile,
+    after_file: pair.afterFile,
+    before_label: pair.beforeLabel,
+    after_label: pair.afterLabel,
+    notes: pair.notes,
+    landmark_id: pair.landmarkId,
+    source_ids: [...pair.sourceIds],
+    alternate_before_files: [...(pair.alternates?.before ?? [])],
+    alternate_after_files: [...(pair.alternates?.after ?? [])],
+  }));
+}
+
+export function mapTimelineSpatialLayerRows(
+  layers: Readonly<Record<TimelineEraFilter, TimelineSpatialLayer>>
+) {
+  return Object.values(layers).map((layer, index) => ({
+    order: index + 1,
+    era: layer.era,
+    heading: layer.heading,
+    map_file: layer.mapFile,
+    map_label: layer.mapLabel,
+    alternate_map_files: [...layer.alternateMapFiles],
+    summary: layer.summary,
+    era_plate_files: [...layer.eraPlateFiles],
+    landmarks: layer.landmarks.map((pin) => ({
+      landmark_id: pin.landmarkId,
+      label: pin.label,
+      x_percent: pin.xPercent,
+      y_percent: pin.yPercent,
+      label_placement: pin.labelPlacement ?? null,
+    })),
   }));
 }
 

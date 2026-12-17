@@ -161,12 +161,15 @@ export async function downloadPastTrackImage(
     );
   }
 
+  const targetExt = path.extname(outputPath).toLowerCase();
+  const targetFormat = targetExt === '.png' ? 'png' : 'jpeg';
   let outBuffer = rawBuffer;
-  if (metadata.format !== 'jpeg') {
-    outBuffer = await sharp(rawBuffer, { limitInputPixels })
-      .rotate()
-      .jpeg({ quality: 90, mozjpeg: true })
-      .toBuffer();
+  if (metadata.format !== targetFormat) {
+    const pipeline = sharp(rawBuffer, { limitInputPixels }).rotate();
+    outBuffer =
+      targetFormat === 'png'
+        ? await pipeline.png().toBuffer()
+        : await pipeline.jpeg({ quality: 90, mozjpeg: true }).toBuffer();
   }
 
   await fs.promises.writeFile(outputPath, outBuffer);
@@ -174,6 +177,7 @@ export async function downloadPastTrackImage(
     width: metadata.width,
     height: metadata.height,
     bytes: outBuffer.byteLength,
+    format: targetFormat,
   };
 }
 
@@ -184,6 +188,7 @@ export async function syncPastTrackAssets(options = {}) {
     publicImagesDir = PUBLIC_IMAGES_DIR,
     fetchImpl = fetch,
     delayMs = REQUEST_DELAY_MS,
+    skipExisting = false,
     syncDossier = true,
     silent = false,
   } = options;
@@ -206,20 +211,30 @@ export async function syncPastTrackAssets(options = {}) {
     const pageUrl =
       item.sourceUrl ??
       `https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=${item.resourceId}`;
-
-    const pageRes = await fetchWithRetry(pageUrl, 3, fetchImpl, {
-      allowedHosts: ALLOWED_PAGE_HOSTS,
-    });
-    const html = await pageRes.text();
-    const cdnUrl = extractOgImageUrl(html);
-
     const outputPath = path.join(publicImagesDir, item.file);
-    const dl = await downloadPastTrackImage(cdnUrl, outputPath, fetchImpl);
 
-    if (!silent) {
-      console.log(
-        `[${i + 1}/${catalog.length}] ${item.file} (${dl.width}x${dl.height}) · ${(dl.bytes / 1024).toFixed(0)} KiB · ${cdnUrl}`
-      );
+    if (skipExisting && fs.existsSync(outputPath) && fs.statSync(outputPath).size > 0) {
+      if (!silent) {
+        console.log(`[${i + 1}/${catalog.length}] ${item.file} (cached on disk)`);
+      }
+    } else {
+      const pageRes = await fetchWithRetry(pageUrl, 3, fetchImpl, {
+        allowedHosts: ALLOWED_PAGE_HOSTS,
+      });
+      const html = await pageRes.text();
+      const cdnUrl = extractOgImageUrl(html);
+
+      const dl = await downloadPastTrackImage(cdnUrl, outputPath, fetchImpl);
+
+      if (!silent) {
+        console.log(
+          `[${i + 1}/${catalog.length}] ${item.file} (${dl.width}x${dl.height}) · ${(dl.bytes / 1024).toFixed(0)} KiB · ${cdnUrl}`
+        );
+      }
+
+      if (delayMs > 0 && i < catalog.length - 1) {
+        await sleep(delayMs);
+      }
     }
 
     syncedEntries.push({
@@ -235,10 +250,6 @@ export async function syncPastTrackAssets(options = {}) {
       license: item.license ?? 'Private archive copy (attributed)',
       sourceUrl: pageUrl,
     });
-
-    if (delayMs > 0 && i < catalog.length - 1) {
-      await sleep(delayMs);
-    }
   }
 
   const manifestIndexByFile = new Map(manifest.map((entry, idx) => [entry.file, idx]));
@@ -247,9 +258,15 @@ export async function syncPastTrackAssets(options = {}) {
     if (existingIdx !== undefined) {
       const existing = manifest[existingIdx];
       const preservedSourceId = manifestEntry.sourceId ?? existing?.sourceId;
+      const preservedCategory = existing?.category ?? manifestEntry.category;
       manifest[existingIdx] = {
         ...manifestEntry,
+        ...(preservedCategory ? { category: preservedCategory } : {}),
         ...(preservedSourceId ? { sourceId: preservedSourceId } : {}),
+        ...(existing?.focalPosition !== undefined ? { focalPosition: existing.focalPosition } : {}),
+        ...(existing?.disableAutoTrim !== undefined
+          ? { disableAutoTrim: existing.disableAutoTrim }
+          : {}),
       };
     } else {
       manifestIndexByFile.set(manifestEntry.file, manifest.length);
@@ -269,7 +286,8 @@ export async function syncPastTrackAssets(options = {}) {
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === import.meta.filename) {
-  syncPastTrackAssets().catch((err) => {
+  const onlyMissing = process.argv.includes('--only-missing');
+  syncPastTrackAssets({ skipExisting: onlyMissing }).catch((err) => {
     console.error(`Past Track asset sync failed: ${err.message}`);
     process.exit(1);
   });

@@ -157,7 +157,11 @@ describe('localStories verified archive dataset', () => {
     for (let i = 0; i < WALKING_ADVENTURES.length; i++) {
       expect(WALKING_ADVENTURES_INDEX[i].id).toBe(WALKING_ADVENTURES[i].id);
       expect(WALKING_ADVENTURES_INDEX[i].title).toBe(WALKING_ADVENTURES[i].title);
+      expect(WALKING_ADVENTURES_INDEX[i].subtitle).toBe(WALKING_ADVENTURES[i].subtitle);
       expect(WALKING_ADVENTURES_INDEX[i].durationLabel).toBe(WALKING_ADVENTURES[i].durationLabel);
+      expect(WALKING_ADVENTURES_INDEX[i].accentColor).toBe(WALKING_ADVENTURES[i].accentColor);
+      expect(WALKING_ADVENTURES_INDEX[i].heroImageFile).toBe(WALKING_ADVENTURES[i].heroImageFile);
+      expect(WALKING_ADVENTURES_INDEX[i].description).toBe(WALKING_ADVENTURES[i].description);
     }
 
     expect(LOCAL_STORY_SUMMARIES).toHaveLength(ENRICHED_LOCAL_STORIES.length);
@@ -172,7 +176,9 @@ describe('localStories verified archive dataset', () => {
       expect(summary.era).toBe(full.era);
       expect(summary.heroImageFile).toBe(full.heroImageFile);
       expect(summary.plateCount).toBe(1 + (full.galleryImageFiles?.length ?? 0));
+      expect(summary.walk.meters).toBe(full.walk.meters);
       expect(summary.walk.minutes).toBe(full.walk.minutes);
+      expect(summary.walk.shortLabel).toBe(full.walk.shortLabel);
     }
   });
 });

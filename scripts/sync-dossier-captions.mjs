@@ -5,6 +5,13 @@ const ROOT = path.resolve(import.meta.dirname, '..');
 
 export const DEFAULT_MANIFEST_PATH = path.join(ROOT, 'src', 'data', 'imageManifest.json');
 export const DEFAULT_DOSSIER_PATH = path.join(ROOT, 'docs', '962_leek_road_dossier.md');
+export const DEFAULT_COMMONS_SOURCES_PATH = path.join(ROOT, 'src', 'data', 'commonsSources.json');
+export const DEFAULT_PASTTRACK_SOURCES_PATH = path.join(
+  ROOT,
+  'src',
+  'data',
+  'pastTrackSources.json'
+);
 
 export function escapeMarkdownAlt(caption) {
   return String(caption).replace(/\[/g, '\\[').replace(/\]/g, '\\]');
@@ -44,11 +51,19 @@ export function formatSection4dCreditLine(entry, index) {
 export function syncDossierCaptions({
   manifestPath = DEFAULT_MANIFEST_PATH,
   dossierPath = DEFAULT_DOSSIER_PATH,
+  commonsSourcesPath = DEFAULT_COMMONS_SOURCES_PATH,
+  pastTrackSourcesPath = DEFAULT_PASTTRACK_SOURCES_PATH,
 } = {}) {
   const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
   if (!Array.isArray(manifest)) {
     throw new Error('src/data/imageManifest.json must be a JSON array');
   }
+  const commonsCount = fs.existsSync(commonsSourcesPath)
+    ? JSON.parse(fs.readFileSync(commonsSourcesPath, 'utf8')).length
+    : 0;
+  const pastTrackCount = fs.existsSync(pastTrackSourcesPath)
+    ? JSON.parse(fs.readFileSync(pastTrackSourcesPath, 'utf8')).length
+    : 0;
 
   const captionByFile = new Map();
   const entryByFile = new Map();
@@ -100,7 +115,9 @@ export function syncDossierCaptions({
   );
 
   // Sync <!-- sync:section-4d-credits:start -->...<!-- sync:section-4d-credits:end -->
+  // and <!-- sync:section-4d-summary:start -->...<!-- sync:section-4d-summary:end -->
   let creditsSynced = 0;
+  let summarySynced = false;
   const slideFiles = extractSection4dSlideFiles(updated);
   if (slideFiles.length > 0) {
     const creditLines = slideFiles.map((file, idx) => {
@@ -118,18 +135,27 @@ export function syncDossierCaptions({
         return replacementBlock;
       }
     );
+    updated = updated.replace(
+      /<!-- sync:section-4d-summary:start -->[\s\S]*?<!-- sync:section-4d-summary:end -->/,
+      (fullMatch) => {
+        const replacement = `<!-- sync:section-4d-summary:start -->including **${commonsCount} entries** in \`src/data/commonsSources.json\`, **${pastTrackCount} entries** in \`src/data/pastTrackSources.json\`, and **${slideFiles.length} numbered credits** below<!-- sync:section-4d-summary:end -->`;
+        if (fullMatch !== replacement) summarySynced = true;
+        return replacement;
+      }
+    );
   }
 
   if (updated !== original) {
     fs.writeFileSync(dossierPath, updated, 'utf8');
   }
 
-  return { totalEmbeds, updatedCount, countSynced, creditsSynced };
+  return { totalEmbeds, updatedCount, countSynced, creditsSynced, summarySynced };
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === import.meta.filename) {
-  const { totalEmbeds, updatedCount, countSynced, creditsSynced } = syncDossierCaptions();
+  const { totalEmbeds, updatedCount, countSynced, creditsSynced, summarySynced } =
+    syncDossierCaptions();
   console.log(
-    `Dossier caption sync complete: ${updatedCount} caption(s) updated across ${totalEmbeds} local image embed(s), image-count ${countSynced ? 'updated' : 'unchanged'}, Section 4D credits ${creditsSynced ? `regenerated (${creditsSynced})` : 'unchanged'} in docs/962_leek_road_dossier.md.`
+    `Dossier caption sync complete: ${updatedCount} caption(s) updated across ${totalEmbeds} local image embed(s), image-count ${countSynced ? 'updated' : 'unchanged'}, Section 4D summary ${summarySynced ? 'updated' : 'unchanged'}, Section 4D credits ${creditsSynced ? `regenerated (${creditsSynced})` : 'unchanged'} in docs/962_leek_road_dossier.md.`
   );
 }

@@ -575,7 +575,7 @@ describe('scripts/research/* — bounded concurrency and deterministic ordering'
       ]);
 
       const [tna, planning, gazette] = await Promise.all([
-        queryTnaDiscovery({ apiBaseUrl: `${mock.url}/tna` }),
+        queryTnaDiscovery({ apiBaseUrl: `${mock.url}/tna`, resolveHierarchy: false }),
         queryPlanningData({ apiBaseUrl: `${mock.url}/planning` }),
         queryLondonGazette({ apiBaseUrl: `${mock.url}/gazette` }),
       ]);
@@ -743,6 +743,7 @@ describe('scripts/lib/canonical-url.mjs & scripts/lib/http-cache.mjs — canonic
       const tna1 = await queryTnaDiscovery({
         apiBaseUrl: `${mock.url}/tna`,
         queries: ['"Trent Terrace"', '"Bucknall Saw Mills"'],
+        resolveHierarchy: false,
         ...common,
       });
       expect(tna1.records).toHaveLength(1);
@@ -750,6 +751,7 @@ describe('scripts/lib/canonical-url.mjs & scripts/lib/http-cache.mjs — canonic
       await queryTnaDiscovery({
         apiBaseUrl: `${mock.url}/tna`,
         queries: ['"Trent Terrace"', '"Bucknall Saw Mills"'],
+        resolveHierarchy: false,
         ...common,
       });
       expect(requestCount).toBe(countAfterTna);
@@ -824,7 +826,12 @@ describe('scripts/lib/firecrawl-guard.mjs — concurrency cap <= 2, quota ledger
     const cacheDir = makeTempDir('guard-pool-cache-');
     try {
       await Promise.all([
-        queryTnaDiscovery({ apiBaseUrl: `${mock.url}/tna`, cacheDir, pool }),
+        queryTnaDiscovery({
+          apiBaseUrl: `${mock.url}/tna`,
+          cacheDir,
+          pool,
+          resolveHierarchy: false,
+        }),
         queryPlanningData({ apiBaseUrl: `${mock.url}/planning`, cacheDir, pool }),
         queryLondonGazette({ apiBaseUrl: `${mock.url}/gazette`, cacheDir, pool }),
       ]);

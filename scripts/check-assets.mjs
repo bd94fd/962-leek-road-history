@@ -11,12 +11,14 @@ const OPTIMIZED_IMAGES_DIR = path.join(PUBLIC_IMAGES_DIR, 'optimized');
 const MANIFEST_PATH = path.join(ROOT, 'src', 'data', 'imageManifest.json');
 const MANIFEST_SCHEMA_PATH = path.join(ROOT, 'src', 'data', 'imageManifest.schema.json');
 const COMMONS_SOURCES_PATH = path.join(ROOT, 'src', 'data', 'commonsSources.json');
+const PASTTRACK_SOURCES_PATH = path.join(ROOT, 'src', 'data', 'pastTrackSources.json');
 const VARIANTS_PATH = path.join(ROOT, 'src', 'data', 'imageVariants.json');
 const HERO_VARIANT_PATH = path.join(ROOT, 'src', 'data', 'heroVariant.json');
 const HERO_MANIFEST_PATH = path.join(ROOT, 'src', 'data', 'heroManifest.json');
 const EXPLORE_MEDIA_PATH = path.join(ROOT, 'src', 'data', 'exploreMedia.json');
 const EXPLORE_TAB_PATH = path.join(ROOT, 'src', 'components', 'ExploreTab.tsx');
 const LOCAL_STORIES_PATH = path.join(ROOT, 'src', 'data', 'localStories.ts');
+const LOCAL_STORIES_INDEX_PATH = path.join(ROOT, 'src', 'data', 'localStoriesIndex.ts');
 const OVERVIEW_DATA_PATH = path.join(ROOT, 'src', 'data', 'overviewData.ts');
 const OVERVIEW_EVIDENCE_PATH = path.join(ROOT, 'src', 'data', 'overviewEvidence.ts');
 const EVIDENCE_LINKS_PATH = path.join(ROOT, 'src', 'data', 'evidenceLinks.ts');
@@ -26,6 +28,7 @@ const APP_PATH = path.join(ROOT, 'src', 'App.tsx');
 const DOSSIER_PATH = path.join(ROOT, 'docs', '962_leek_road_dossier.md');
 const README_PATH = path.join(ROOT, 'README.md');
 const DESIGN_PATH = path.join(ROOT, 'DESIGN.md');
+const AGENTS_PATH = path.join(ROOT, 'AGENTS.md');
 const HERO_FILE = 'facade_966_964_962_leek_road.png';
 
 const ALLOWED_EXTENSIONS = new Set(['.png', '.jpg']);
@@ -48,8 +51,11 @@ const REQUIRED_PROVENANCE_FIELDS = [
   'license',
 ];
 const CANONICAL_LICENSE_URLS = new Map([
+  ['CC BY 2.0', 'https://creativecommons.org/licenses/by/2.0/'],
+  ['CC BY 3.0', 'https://creativecommons.org/licenses/by/3.0/'],
   ['CC BY 4.0', 'https://creativecommons.org/licenses/by/4.0/'],
   ['CC BY-SA 2.0', 'https://creativecommons.org/licenses/by-sa/2.0/'],
+  ['CC BY-SA 3.0', 'https://creativecommons.org/licenses/by-sa/3.0/'],
   ['CC BY-SA 4.0', 'https://creativecommons.org/licenses/by-sa/4.0/'],
   [
     'Open Government Licence v1.0',
@@ -332,6 +338,103 @@ if (!fs.existsSync(COMMONS_SOURCES_PATH)) {
     }
   } catch (err) {
     addError(`Failed to read/parse src/data/commonsSources.json: ${err.message}`);
+  }
+}
+
+// 2a-ii. Validate src/data/pastTrackSources.json parity with pasttrack_* manifest files
+if (!fs.existsSync(PASTTRACK_SOURCES_PATH)) {
+  addError('Missing catalog file: src/data/pastTrackSources.json');
+} else {
+  try {
+    const pastTrackCatalog = JSON.parse(fs.readFileSync(PASTTRACK_SOURCES_PATH, 'utf8'));
+    if (!Array.isArray(pastTrackCatalog)) {
+      addError('src/data/pastTrackSources.json must be a JSON array');
+    } else {
+      const manifestByFileForPt = new Map(manifestEntries.map((e) => [e.file, e]));
+      const ptFiles = new Set();
+      const ptResourceIds = new Set();
+      pastTrackCatalog.forEach((entry, idx) => {
+        const ctx = `src/data/pastTrackSources.json[${idx}]`;
+        const file = typeof entry?.file === 'string' ? entry.file.trim() : '';
+        const resourceId = typeof entry?.resourceId === 'string' ? entry.resourceId.trim() : '';
+        if (!file) {
+          addError(`${ctx}: missing or empty "file"`);
+          return;
+        }
+        if (ptFiles.has(file)) {
+          addError(`${ctx}: duplicate catalog file "${file}"`);
+        }
+        ptFiles.add(file);
+        if (!resourceId) {
+          addError(`${ctx} (${file}): missing or empty "resourceId"`);
+        } else if (ptResourceIds.has(resourceId)) {
+          addError(`${ctx} (${file}): duplicate resourceId "${resourceId}"`);
+        } else {
+          ptResourceIds.add(resourceId);
+        }
+        if (!manifestFiles.has(file)) {
+          addError(`${ctx}: catalog file "${file}" is missing from src/data/imageManifest.json`);
+        }
+        if (typeof entry.date !== 'string' || !UK_ARCHIVAL_DATE_REGEX.test(entry.date.trim())) {
+          addError(`${ctx} (${file}): date "${entry.date}" must match UkArchivalDate format`);
+        }
+        validateOptionalHttpsUrl(entry.sourceUrl, 'sourceUrl', `${ctx} (${file})`);
+        if (!entry.sourceUrl) {
+          addError(`${ctx} (${file}): missing required "sourceUrl"`);
+        }
+        const manifestEntry = manifestByFileForPt.get(file);
+        if (manifestEntry) {
+          if (entry.date !== manifestEntry.date) {
+            addError(
+              `${ctx} (${file}): date "${entry.date}" does not match imageManifest.json date "${manifestEntry.date}"`
+            );
+          }
+          if (entry.creator !== manifestEntry.creator) {
+            addError(
+              `${ctx} (${file}): creator "${entry.creator}" does not match imageManifest.json creator "${manifestEntry.creator}"`
+            );
+          }
+          if (entry.license !== manifestEntry.license) {
+            addError(
+              `${ctx} (${file}): license "${entry.license}" does not match imageManifest.json license "${manifestEntry.license}"`
+            );
+          }
+          if (entry.archiveRef !== manifestEntry.archiveRef) {
+            addError(
+              `${ctx} (${file}): archiveRef "${entry.archiveRef}" does not match imageManifest.json archiveRef "${manifestEntry.archiveRef}"`
+            );
+          }
+          if (entry.sourceUrl !== manifestEntry.sourceUrl) {
+            addError(
+              `${ctx} (${file}): sourceUrl "${entry.sourceUrl}" does not match imageManifest.json sourceUrl "${manifestEntry.sourceUrl}"`
+            );
+          }
+          const catalogSourceId =
+            typeof entry.sourceId === 'string' && entry.sourceId.trim()
+              ? entry.sourceId.trim()
+              : undefined;
+          const manifestSourceId =
+            typeof manifestEntry.sourceId === 'string' && manifestEntry.sourceId.trim()
+              ? manifestEntry.sourceId.trim()
+              : undefined;
+          if (catalogSourceId !== manifestSourceId) {
+            addError(
+              `${ctx} (${file}): sourceId "${catalogSourceId ?? 'undefined'}" does not match imageManifest.json sourceId "${manifestSourceId ?? 'undefined'}"`
+            );
+          }
+        }
+      });
+
+      for (const file of manifestFiles) {
+        if (file.startsWith('pasttrack_') && !ptFiles.has(file)) {
+          addError(
+            `src/data/pastTrackSources.json: missing catalog entry for pasttrack manifest file "${file}"`
+          );
+        }
+      }
+    }
+  } catch (err) {
+    addError(`Failed to read/parse src/data/pastTrackSources.json: ${err.message}`);
   }
 }
 
@@ -619,6 +722,39 @@ if (fs.existsSync(LOCAL_STORIES_PATH) && variantsMap) {
           );
         }
       }
+      if (fs.existsSync(LOCAL_STORIES_INDEX_PATH)) {
+        const indexContent = fs.readFileSync(LOCAL_STORIES_INDEX_PATH, 'utf8');
+        const indexHeroFiles = [
+          ...new Set(
+            [...indexContent.matchAll(/heroImageFile:\s*['"]([^'"]+)['"]/g)].map((m) => m[1])
+          ),
+        ];
+        for (const file of indexHeroFiles) {
+          if (!manifestByFile.has(file)) {
+            addError(
+              `src/data/localStoriesIndex.ts: heroImageFile "${file}" does not exist in src/data/imageManifest.json`
+            );
+          }
+          if (!exploreMedia[file]) {
+            addError(
+              `src/data/localStoriesIndex.ts: heroImageFile "${file}" is missing from src/data/exploreMedia.json`
+            );
+          }
+          if (!expectedSet.has(file)) {
+            addError(
+              `src/data/localStoriesIndex.ts: heroImageFile "${file}" is not referenced in src/data/localStories.ts`
+            );
+          }
+        }
+        const indexHeroSet = new Set(indexHeroFiles);
+        for (const file of expectedExploreFiles) {
+          if (!indexHeroSet.has(file)) {
+            addError(
+              `src/data/localStoriesIndex.ts: missing heroImageFile "${file}" from src/data/localStories.ts`
+            );
+          }
+        }
+      }
     }
   } catch (err) {
     addError(`Failed to validate src/data/exploreMedia.json: ${err.message}`);
@@ -723,7 +859,15 @@ if (!fs.existsSync(DOSSIER_PATH)) {
   const creditsBlockMatch = dossierContent.match(
     /<!-- sync:section-4d-credits:start -->([\s\S]*?)<!-- sync:section-4d-credits:end -->/
   );
+  const summaryBlockMatch = dossierContent.match(
+    /<!-- sync:section-4d-summary:start -->([\s\S]*?)<!-- sync:section-4d-summary:end -->/
+  );
   const section4dSlides = extractSection4dSlideFiles(dossierContent);
+  if (!summaryBlockMatch) {
+    addError(
+      'docs/962_leek_road_dossier.md: missing sync:section-4d-summary markers in Section 4D (run "npm run sync:dossier")'
+    );
+  }
   if (!creditsBlockMatch) {
     addError(
       'docs/962_leek_road_dossier.md: missing sync:section-4d-credits markers in Section 4D'
@@ -840,12 +984,13 @@ if (appReferencedFiles.size === 0) {
   addError(`src/App.tsx / src/data/overviewData.ts: expected at least one static image reference`);
 }
 
-// 5. Verify README.md and DESIGN.md image-count references match src/data/imageManifest.json
+// 5. Verify README.md, DESIGN.md, and AGENTS.md image-count references match src/data/imageManifest.json
 const docImageCountRegex =
-  /(?:\b(\d+)-image\b|\ball\s+\*{0,2}(\d+)\s+(?:verified\s+)?(?:historic\s+photographs|images)\b)/gi;
+  /(?:\b(\d+)-image\b|\ball\s+\*{0,2}(\d+)\s+(?:verified\s+)?(?:historic\s+photographs|images)\b|\b(\d+)\s+verified\s+(?:images|plates)\b)/gi;
 for (const [docLabel, docPath] of [
   ['README.md', README_PATH],
   ['DESIGN.md', DESIGN_PATH],
+  ['AGENTS.md', AGENTS_PATH],
 ]) {
   if (!fs.existsSync(docPath)) {
     addError(`Missing documentation file: ${docLabel}`);
@@ -858,7 +1003,7 @@ for (const [docLabel, docPath] of [
     const lineNum = idx + 1;
     for (const match of line.matchAll(docImageCountRegex)) {
       foundCountRef += 1;
-      const reportedCount = Number(match[1] ?? match[2]);
+      const reportedCount = Number(match[1] ?? match[2] ?? match[3]);
       if (reportedCount !== manifestFiles.size) {
         addError(
           `${docLabel}:${lineNum}: image count (${reportedCount}) does not match src/data/imageManifest.json (${manifestFiles.size})`

@@ -344,9 +344,9 @@ export const TIMELINE: TimelineEvent[] = [
     id: '1913-hanley-attestation-wwi-fallen',
     year: '1913–1918',
     era: 'Edwardian & WWI',
-    title: 'Earliest Hanley Attestation & Two Confirmed WWI Fallen',
+    title: 'Earliest Hanley Attestation & WWI Fallen (Confirmed & Unconfirmed Lead)',
     detail:
-      'W. Callear (16, Trent-terr., Hanley) appears in John Bull on 19 Jul 1913 — the earliest exact-date Hanley postal attestation, lowering the attested floor to No. 16 — followed by Sam Brereton (No. 41, 7 Nov 1914). Pte Francis James Leese (No. 24) was killed in action 21 Mar 1918 (Arras Memorial) and Pte Frank Proctor (No. 77, NSR apprentice fitter) died 15 Aug 1918 aged 18 (Londonderry City Cemetery).',
+      'W. Callear (16, Trent-terr., Hanley) appears in John Bull on 19 Jul 1913 — the earliest exact-date Hanley postal attestation, lowering the attested floor to No. 16 — followed by Sam Brereton (No. 41, 7 Nov 1914). Pte Francis James Leese (No. 24) is confirmed killed in action 21 Mar 1918 (Arras Memorial, CWGC 782781); a secondary Fallen Railwaymen lead also links Pte Frank Proctor (No. 77, NSR apprentice fitter, d. 15 Aug 1918 aged 18, Londonderry City Cemetery), retained as unconfirmed pending primary address verification.',
     landmarkId: '962-leek-road',
     sourceIds: [
       'ia_john_bull_1913',

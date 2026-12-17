@@ -33,17 +33,17 @@ npm run verify
 - **Private image binaries:** Never delete or alter the **232 verified images** under `public/images/` unless explicitly updating the archive.
 - **Responsive derivatives (1650 WebP and AVIF files: 916 WebP + 734 AVIF):** After any image addition or change under `public/images/`, run `npm run optimize:images` to regenerate `public/images/optimized/`, `src/data/imageVariants.json`, `src/data/heroVariant.json`, `src/data/heroManifest.json`, and `src/data/exploreMedia.json`.
 - **Dossier captions:** After editing captions or metadata in `src/data/imageManifest.json`, run `npm run sync:dossier` to update `docs/962_leek_road_dossier.md` in place.
-- **Open dataset export (offline):** Run `npm run export:hf-dataset` to generate all 11 `.jsonl` splits, `README.md`, and `SHA256SUMS.txt` in `dist/hf-dataset/` (strictly excluding private image binaries).
+- **Open dataset export (offline):** Run `npm run export:hf-dataset` to generate all 18 `.jsonl` splits, `README.md`, and `SHA256SUMS.txt` (20 allowlisted files) in `dist/hf-dataset/` (strictly excluding private image binaries and quarantined `src/data/secondaryLeads.json`).
 - **Archive scale & UI invariants:**
   - **232 verified images** and **1650 optimized WebP and AVIF derivatives** (916 WebP + 734 AVIF)
   - **41-bay terrace geometry** (21 southern bays 938/938a–978 with **962 at bay 13 from the River Trent bridge**, central passage, 20 northern bays 980–1018)
-  - **53 map landmarks** (6 core + 47 geo-tagged) and **6-stop Guided Era Tour**
-  - **28 timeline entries** (`1066–2026`)
+  - **53 map landmarks** (6 core + 47 geo-tagged), **2 Guided Tours (12 stops total: 6-stop Guided Era Tour + 6-stop Industrial Mining & Railway Tour)**, **19 BGS onshore boreholes**, and **6 statutory heritage records**
+  - **46 timeline entries** (`1066–2026`)
   - **5-destination mobile-first UI** (`Explore` with Family Walk Stamp Book & Listen Together story reader, `Historic Map`, `Gallery`, `Timeline`, `Our House`)
   - **Cross-file documentation parity:** Every script in `package.json` must be documented in `README.md`; `DESIGN.md` must match active tabs and `GalleryCategory` labels in `src/data/types.ts`.
 
 ## Network-Dependent Helpers (Never Run in Offline CI)
 - `npm run check:links:live` — Live HTTP probe of external archive links.
 - `npm run sync:commons` — Download and normalize Wikimedia Commons assets from `src/data/commonsSources.json` (enforces HTTPS Wikimedia host allowlist, manual redirects, byte ceiling, and bounded Sharp pixel limits).
-- `npm run sync:pasttrack` — Fetch unwatermarked Staffordshire Past Track `og:image` JPEGs from `src/data/pastTrackSources.json` (rate-limited, strict host allowlist, watermark rejection).
-- `npm run research:geograph`, `npm run research:ia`, `npm run research:uk-gov`, `npm run research:ocr`, `npm run research:firecrawl` — On-demand archival research CLI helpers under `scripts/research/`.
+- `npm run sync:pasttrack` — Fetch unwatermarked Staffordshire Past Track `og:image` images from `src/data/pastTrackSources.json` (rate-limited, strict host allowlist, watermark rejection, `--only-missing` supported).
+- `npm run research:geograph`, `npm run research:ia`, `npm run research:uk-gov`, `npm run research:ocr`, `npm run research:firecrawl`, `npm run research:secondary` — On-demand archival research CLI helpers under `scripts/research/`.

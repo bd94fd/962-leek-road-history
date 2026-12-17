@@ -168,6 +168,7 @@ jobs:
     uses: ./.github/workflows/deploy-cloudflare-pages.yml
     with:
       ref: ${{ needs.auto-merge.outputs.merge_sha }}
+      branch: main
     secrets: inherit
 
   publish-hf-dataset:

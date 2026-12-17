@@ -160,7 +160,7 @@ export const TIMELINE_SPATIAL_LAYERS: Readonly<Record<TimelineEraFilter, Timelin
   },
   Victorian: {
     era: 'Victorian',
-    heading: 'Turnpike, Tithe, Railway & Collieries (1840–1899)',
+    heading: 'Turnpike, Tithe, Railway & Collieries (1840–1900)',
     mapFile: 'commons_1883_1894_os_six_inch_staffs_012_sw.jpg',
     mapLabel: 'OS Six-Inch Staffs 012-SW (1883–1894)',
     alternateMapFiles: [
@@ -314,7 +314,7 @@ export const TIMELINE_SPATIAL_LAYERS: Readonly<Record<TimelineEraFilter, Timelin
   },
   'Post-War': {
     era: 'Post-War',
-    heading: 'Renumbering, Park Opening & Bert Bentley Survey (1946–1967)',
+    heading: 'Renumbering, Park Opening & Bert Bentley Survey (1946–1983)',
     mapFile: 'sabre_1951_os25k_leek_road.png',
     mapLabel: 'OS 1:25,000 Sheet SJ84 (March 1951)',
     alternateMapFiles: [
@@ -363,7 +363,7 @@ export const TIMELINE_SPATIAL_LAYERS: Readonly<Record<TimelineEraFilter, Timelin
   },
   Modern: {
     era: 'Modern',
-    heading: 'Greenway, Land Registry & Modern Terrace (1998–2026)',
+    heading: 'Greenway, Land Registry & Modern Terrace (1991–2026)',
     mapFile: 'osm_terrace_blocks_zoom.png',
     mapLabel: 'OpenStreetMap 41-Bay Terrace Zoom (Dec 2026)',
     alternateMapFiles: ['commons_2024_aerial_bucknall_park_pond.jpg', 'os_plan_964_962.png'],

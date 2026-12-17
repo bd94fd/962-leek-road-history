@@ -256,6 +256,7 @@ describe('scripts/lib/ingestion-gate.mjs — homonym, domain, and candidate sche
         apiBaseUrl: `${mock.url}/tna`,
         queries: ['"Trent Terrace"'],
         cacheDir,
+        resolveHierarchy: false,
       });
       expect(tna.records.map((r: { id: string }) => r.id)).toEqual(['C100']);
       expect(tna.rejected).toHaveLength(1);

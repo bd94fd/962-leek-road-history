@@ -672,19 +672,6 @@
       "notes": "Pending £7 digital download of 962 Leek Road Title Register & Plan to check root 1900–1910 conveyance for cited Trent Terrace number."
     },
     {
-      "id": "slot-sro-d4452-deed-15",
-      "recordType": "archive_slot",
-      "repositoryCode": "SRO",
-      "archiveReference": "D4452/2/3/1/15 (within D4452/2/3/1/1–19)",
-      "transcriptionStatus": "pending",
-      "evidenceConfidence": "unconfirmed",
-      "sourceCitation": "Staffordshire Record Office D4452/2/3/1/15 (1967) and companion deeds D4452/2/3/1/1–19 (1917–1970).",
-      "sourceUrl": "https://discovery.nationalarchives.gov.uk/details/r/4d86ffa9-b175-4839-a23d-c591766a8554",
-      "sourceIds": ["staffs_ro_d4452", "tna_d4452_1_15"],
-      "relatedArchiveId": "staffs-ro",
-      "notes": "Pending offline inspection of D4452/2/3/1/1–19 to verify whether any deed covers part of the 938–1018 terrace run. The adjacent lead deed D4452/2/3/1/1 (1891–1948) confirms the corridor boundary of Leek Road from Bucknall to Abbey Hulton, while D4452/2/3/1/15 (29 December 1967) explicitly recites 'Leek Road (formerly Abbey Road)'."
-    },
-    {
       "id": "cat-sca-sd4842-42-72-1892",
       "recordType": "archive_slot",
       "repositoryCode": "SCA",
@@ -1229,7 +1216,7 @@
       "transcriptionStatus": "verified",
       "evidenceConfidence": "verified",
       "sourceCitation": "Parliamentary Archives Public Act 32 Geo. III c. 160 (1792), YHL/PO/PU/1/1792/32G3n229 via TNA Discovery.",
-      "sourceUrl": "https://discovery.nationalarchives.gov.uk/details/r/3764bf00-d50e-4ccf-9dc6-3c1fd9d92fb4",
+      "sourceUrl": "https://discovery.nationalarchives.gov.uk/details/r/e7bea518-748c-4aa6-b75f-fe4d2d32997f",
       "sourceIds": ["yhl_po_pu_1792_32g3n229"],
       "transcriptionText": "Public Act 32 Geo. III c. 160 (1792) renewing and continuing the 1771 Shelton, Bucknall and Leek turnpike trust.",
       "notes": "Primary Georgian statutory renewal of the Bucknall turnpike road."
@@ -1255,7 +1242,7 @@
       "transcriptionStatus": "verified",
       "evidenceConfidence": "verified",
       "sourceCitation": "Staffordshire Record Office D3272/1/21/1/68-78 (1800–1819), verified via TNA Discovery.",
-      "sourceUrl": "https://discovery.nationalarchives.gov.uk/details/r/3764bf00-d50e-4ccf-9dc6-3c1fd9d92fb4",
+      "sourceUrl": "https://discovery.nationalarchives.gov.uk/details/r/8cfb6f66-2ce3-47ff-8b0c-7b40e6eebdf5",
       "sourceIds": ["sro_d3272_1_21_1_68_78"],
       "transcriptionText": "Deeds (1800–1819) relating to buildings and potworks in Hanley adjoining the Bucknall turnpike road.",
       "notes": "Confirms early-19th-century ceramic and building plots bordering the turnpike corridor."
@@ -1307,7 +1294,7 @@
       "transcriptionStatus": "verified",
       "evidenceConfidence": "verified",
       "sourceCitation": "Staffordshire Record Office D3272/5/20/2/52 (1867 coal lease by Stoke-to-Leek turnpike) and D997/Maps/23 (C. F. Cheffins' Bucknall plan), with Stoke City Archives SD4842/35/1 (1898 C. J. Homer/Mossfield 38-year mine lease).",
-      "sourceUrl": "https://discovery.nationalarchives.gov.uk/details/r/C5096599",
+      "sourceUrl": "https://discovery.nationalarchives.gov.uk/details/r/ede343c8-c951-449e-a560-ce0f188d9fb3",
       "sourceIds": ["sro_d3272_5_20_2_52", "sro_d997_maps_23", "sca_sd4842_35_1"],
       "transcriptionText": "1867 coal lease adjoining the Stoke-to-Leek turnpike road, C. F. Cheffins' Bucknall railway and colliery plan, and 1898 38-year mine lease between C. J. Homer and Mossfield Colliery.",
       "notes": "Primary leases and cartographic plan documenting subsurface coal workings beneath the Leek Road corridor."
