@@ -22,7 +22,7 @@ afterEach(() => {
 
 describe('Visual presentation & mobile ergonomics refinements', () => {
   it('promotes the Explore lead story card when count % 3 === 1 and removes line-clamp-2 from story hooks', () => {
-    render(
+    const { unmount } = render(
       <ExploreTab
         onSelectTab={vi.fn()}
         onStartGuidedWalk={vi.fn()}
@@ -34,14 +34,33 @@ describe('Visual presentation & mobile ergonomics refinements', () => {
 
     const storyGrid = document.querySelector('.grid.grid-cols-1.sm\\:grid-cols-2.lg\\:grid-cols-3');
     expect(storyGrid).toBeTruthy();
-    const cards = storyGrid?.querySelectorAll('article') ?? [];
-    expect(cards.length).toBe(13);
-    expect(cards[0].className).toContain('lg:col-span-3');
-    expect(cards[1].className).not.toContain('lg:col-span-3');
+    const allCards = storyGrid?.querySelectorAll('article') ?? [];
+    expect(allCards.length).toBe(15);
 
-    for (const card of cards) {
+    for (const card of allCards) {
       expect(card.innerHTML).not.toContain('line-clamp-2');
     }
+    unmount();
+
+    // Filter to a subset with count % 3 === 1 ('abbey' -> 7 stories) so the lead story card is promoted to lg:col-span-3
+    render(
+      <ExploreTab
+        onSelectTab={vi.fn()}
+        onStartGuidedWalk={vi.fn()}
+        onJumpToMapLandmark={vi.fn()}
+        onWalkTrailOnMap={vi.fn()}
+        onOpenStory={vi.fn()}
+        initialQuery="196"
+      />
+    );
+    const filteredGrid = document.querySelector(
+      '.grid.grid-cols-1.sm\\:grid-cols-2.lg\\:grid-cols-3'
+    );
+    const filteredCards = filteredGrid?.querySelectorAll('article') ?? [];
+    expect(filteredCards.length).toBeGreaterThanOrEqual(4);
+    expect(filteredCards.length % 3).toBe(1);
+    expect(filteredCards[0].className).toContain('lg:col-span-3');
+    expect(filteredCards[1].className).not.toContain('lg:col-span-3');
   });
 
   it('collapses secondary Gallery filters behind Filters & sort disclosure with active count badge', async () => {

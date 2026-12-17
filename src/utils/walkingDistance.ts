@@ -64,11 +64,21 @@ export function formatDistanceLabel(meters: number): string {
   return `${km.toFixed(1)} km`;
 }
 
+export interface GeoPoint {
+  lat: number;
+  lon: number;
+}
+
 /**
- * Computes walking distance and approximate walking time from 962 Leek Road to any verified coordinate.
+ * Computes walking distance and approximate walking time from any origin coordinate
+ * to a target coordinate.
  */
-export function getWalkingDistanceFromHome(lat: number, lon: number): WalkingDistanceInfo {
-  const meters = Math.round(computeDistanceMeters(HOME_COORDS.lat, HOME_COORDS.lon, lat, lon));
+export function getWalkingDistanceFromOrigin(
+  origin: GeoPoint,
+  targetLat: number,
+  targetLon: number
+): WalkingDistanceInfo {
+  const meters = Math.round(computeDistanceMeters(origin.lat, origin.lon, targetLat, targetLon));
   if (meters < 40) {
     return {
       meters,
@@ -95,6 +105,59 @@ export function getWalkingDistanceFromHome(lat: number, lon: number): WalkingDis
     distanceLabel,
     band,
   };
+}
+
+/**
+ * Computes walking distance and approximate walking time from 962 Leek Road to any verified coordinate.
+ */
+export function getWalkingDistanceFromHome(lat: number, lon: number): WalkingDistanceInfo {
+  return getWalkingDistanceFromOrigin(HOME_COORDS, lat, lon);
+}
+
+/**
+ * Finds the nearest stop from an arbitrary origin coordinate (such as a live GPS fix).
+ */
+export function findNearestStop<T extends { id: string; lat: number; lon: number }>(
+  origin: GeoPoint,
+  stops: readonly T[]
+): { stop: T; walk: WalkingDistanceInfo } | null {
+  if (stops.length === 0) return null;
+  let bestStop = stops[0];
+  let bestMeters = computeDistanceMeters(origin.lat, origin.lon, bestStop.lat, bestStop.lon);
+
+  for (let i = 1; i < stops.length; i += 1) {
+    const candidate = stops[i];
+    const meters = computeDistanceMeters(origin.lat, origin.lon, candidate.lat, candidate.lon);
+    if (meters < bestMeters) {
+      bestMeters = meters;
+      bestStop = candidate;
+    }
+  }
+
+  return {
+    stop: bestStop,
+    walk: getWalkingDistanceFromOrigin(origin, bestStop.lat, bestStop.lon),
+  };
+}
+
+/**
+ * Builds an external walking directions URL (Google Maps walking mode) to a stop,
+ * optionally including the walker's live origin coordinate.
+ */
+export function buildWalkingDirectionsUrl(
+  destLat: number,
+  destLon: number,
+  origin?: GeoPoint | null
+): string {
+  const params = new URLSearchParams({
+    api: '1',
+    destination: `${destLat.toFixed(6)},${destLon.toFixed(6)}`,
+    travelmode: 'walking',
+  });
+  if (origin && Number.isFinite(origin.lat) && Number.isFinite(origin.lon)) {
+    params.set('origin', `${origin.lat.toFixed(6)},${origin.lon.toFixed(6)}`);
+  }
+  return `https://www.google.com/maps/dir/?${params.toString()}`;
 }
 
 export interface LoopWalkingEstimate {

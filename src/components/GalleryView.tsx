@@ -19,8 +19,12 @@ import {
   GALLERY_SORT_OPTIONS,
   type GalleryEraFacet,
   type GallerySortOrder,
+  getGalleryDecadeOptions,
+  getGalleryItemDecade,
+  getGallerySourceOptions,
   getLicenceShortBadge,
   getLicenceTier,
+  isDecadeCompatibleWithEra,
   LANDMARK_BY_GALLERY_FILE,
   LICENCE_TIER_OPTIONS,
   type LicenceTier,
@@ -68,6 +72,10 @@ interface GalleryViewProps {
   onLicenceTierChange?: (lic: LicenceTier) => void;
   geoOnly?: boolean;
   onGeoOnlyChange?: (geo: boolean) => void;
+  decade?: string | null;
+  onDecadeChange?: (decade: string | null) => void;
+  source?: string | null;
+  onSourceChange?: (source: string | null) => void;
   onResetFilters?: () => void;
 }
 
@@ -87,6 +95,10 @@ const GalleryView = memo(function GalleryView({
   onLicenceTierChange,
   geoOnly: controlledGeoOnly,
   onGeoOnlyChange,
+  decade: controlledDecade,
+  onDecadeChange,
+  source: controlledSource,
+  onSourceChange,
   onResetFilters,
 }: GalleryViewProps) {
   const isPrinting = useContext(PrintModeContext);
@@ -96,6 +108,8 @@ const GalleryView = memo(function GalleryView({
   const [internalSortOrder, setInternalSortOrder] = useState<GallerySortOrder>('archive');
   const [internalLicenceTier, setInternalLicenceTier] = useState<LicenceTier>('All');
   const [internalGeoOnly, setInternalGeoOnly] = useState(false);
+  const [internalDecade, setInternalDecade] = useState<string | null>(null);
+  const [internalSource, setInternalSource] = useState<string | null>(null);
   const [eraFacet, setEraFacet] = useState<GalleryEraFacet>('All');
   const [visibleCount, setVisibleCount] = useState<number>(GALLERY_PAGE_SIZE);
   const [filtersOpen, setFiltersOpen] = useState(false);
@@ -108,6 +122,8 @@ const GalleryView = memo(function GalleryView({
   const sortOrder = controlledSortOrder ?? internalSortOrder;
   const licenceTier = controlledLicenceTier ?? internalLicenceTier;
   const geoOnly = controlledGeoOnly ?? internalGeoOnly;
+  const selectedDecade = controlledDecade !== undefined ? controlledDecade : internalDecade;
+  const selectedSource = controlledSource !== undefined ? controlledSource : internalSource;
   const isCompareMode = Boolean(activeComparePairId);
 
   const [keyword, setKeyword] = useState(initialQuery ?? '');
@@ -165,6 +181,45 @@ const GalleryView = memo(function GalleryView({
     }
   };
 
+  const setDecade = (next: string | null) => {
+    const normalized = next?.trim() ? next.trim() : null;
+    if (normalized && eraFacet !== 'All' && !isDecadeCompatibleWithEra(normalized, eraFacet)) {
+      setEraFacet('All');
+    }
+    if (onDecadeChange) {
+      onDecadeChange(normalized);
+    } else {
+      setInternalDecade(normalized);
+    }
+  };
+
+  const setSource = (next: string | null) => {
+    const normalized = next?.trim() ? next.trim() : null;
+    if (onSourceChange) {
+      onSourceChange(normalized);
+    } else {
+      setInternalSource(normalized);
+    }
+  };
+
+  const handleEraChange = (nextEra: GalleryEraFacet) => {
+    setEraFacet(nextEra);
+    if (
+      nextEra !== 'All' &&
+      selectedDecade &&
+      !isDecadeCompatibleWithEra(selectedDecade, nextEra)
+    ) {
+      if (onDecadeChange) {
+        onDecadeChange(null);
+      } else {
+        setInternalDecade(null);
+      }
+    }
+  };
+
+  const decadeOptions = useMemo(() => getGalleryDecadeOptions(GALLERY_ITEMS), []);
+  const sourceOptions = useMemo(() => getGallerySourceOptions(GALLERY_ITEMS), []);
+
   const categoryCounts = useMemo(() => {
     const counts = new Map<string, number>();
     counts.set('All', GALLERY_ITEMS.length);
@@ -181,6 +236,8 @@ const GalleryView = memo(function GalleryView({
 
   const activeSecondaryFilterCount =
     (eraFacet !== 'All' ? 1 : 0) +
+    (selectedDecade ? 1 : 0) +
+    (selectedSource ? 1 : 0) +
     (licenceTier !== 'All' ? 1 : 0) +
     (geoOnly ? 1 : 0) +
     (sortOrder !== 'archive' ? 1 : 0);
@@ -190,18 +247,38 @@ const GalleryView = memo(function GalleryView({
     const matched = GALLERY_ITEMS.filter((item) => {
       if (galleryCategory !== 'All' && item.category !== galleryCategory) return false;
       if (eraFacet !== 'All' && !matchesGalleryEra(item.date, eraFacet)) return false;
+      if (selectedDecade && getGalleryItemDecade(item.date) !== selectedDecade) return false;
+      if (selectedSource && item.source.trim() !== selectedSource) return false;
       if (licenceTier !== 'All' && getLicenceTier(item.license) !== licenceTier) return false;
       if (geoOnly && !LANDMARK_BY_GALLERY_FILE.has(item.file)) return false;
       return matchesGalleryQuery(item, q);
     });
     return sortGalleryItems(matched, sortOrder);
-  }, [galleryCategory, eraFacet, licenceTier, geoOnly, keyword, sortOrder]);
+  }, [
+    galleryCategory,
+    eraFacet,
+    selectedDecade,
+    selectedSource,
+    licenceTier,
+    geoOnly,
+    keyword,
+    sortOrder,
+  ]);
 
   // Reset pagination to the first 24 cards whenever any filter or sort order changes
   // biome-ignore lint/correctness/useExhaustiveDependencies: intentional reset when gallery filter inputs change
   useEffect(() => {
     setVisibleCount(GALLERY_PAGE_SIZE);
-  }, [galleryCategory, eraFacet, licenceTier, geoOnly, keyword, sortOrder]);
+  }, [
+    galleryCategory,
+    eraFacet,
+    selectedDecade,
+    selectedSource,
+    licenceTier,
+    geoOnly,
+    keyword,
+    sortOrder,
+  ]);
 
   // Close the Filters & sort popover on Escape or outside click
   useEffect(() => {
@@ -242,7 +319,12 @@ const GalleryView = memo(function GalleryView({
 
   const activeEraLabel =
     GALLERY_ERA_OPTIONS.find((opt) => opt.value === eraFacet)?.label ?? eraFacet;
-  const hasActiveFacetChips = eraFacet !== 'All' || licenceTier !== 'All' || geoOnly;
+  const hasActiveFacetChips =
+    eraFacet !== 'All' ||
+    Boolean(selectedDecade) ||
+    Boolean(selectedSource) ||
+    licenceTier !== 'All' ||
+    geoOnly;
 
   const handleCategoryChange = (cat: 'All' | GalleryCategory) => {
     startTransition(() => {
@@ -399,7 +481,7 @@ const GalleryView = memo(function GalleryView({
                       key={opt.value}
                       type="button"
                       aria-pressed={active}
-                      onClick={() => setEraFacet(opt.value)}
+                      onClick={() => handleEraChange(opt.value)}
                       className={`px-2.5 py-1.5 min-h-[40px] sm:min-h-[36px] rounded-full text-xs font-medium tabular-nums border cursor-pointer transition-colors ${
                         active
                           ? 'bg-[#2B3A4A] text-white border-[#2B3A4A]'
@@ -410,6 +492,51 @@ const GalleryView = memo(function GalleryView({
                     </button>
                   );
                 })}
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-2 border-t border-[#EFEAE0]">
+              <div className="space-y-1">
+                <label
+                  htmlFor="gallery-decade-select"
+                  className="block text-xs font-semibold text-[#57524C]"
+                >
+                  Decade
+                </label>
+                <select
+                  id="gallery-decade-select"
+                  value={selectedDecade ?? ''}
+                  onChange={(e) => setDecade(e.target.value || null)}
+                  className="w-full min-h-[44px] sm:min-h-[38px] px-2.5 py-1.5 rounded-lg bg-[#FAF8F4] border border-control-border text-xs font-medium text-[#1E1C1A]"
+                >
+                  <option value="">All decades ({decadeOptions.length})</option>
+                  {decadeOptions.map((opt) => (
+                    <option key={opt.value} value={opt.value}>
+                      {opt.value} ({opt.count})
+                    </option>
+                  ))}
+                </select>
+              </div>
+              <div className="space-y-1">
+                <label
+                  htmlFor="gallery-source-select"
+                  className="block text-xs font-semibold text-[#57524C]"
+                >
+                  Source
+                </label>
+                <select
+                  id="gallery-source-select"
+                  value={selectedSource ?? ''}
+                  onChange={(e) => setSource(e.target.value || null)}
+                  className="w-full min-h-[44px] sm:min-h-[38px] px-2.5 py-1.5 rounded-lg bg-[#FAF8F4] border border-control-border text-xs font-medium text-[#1E1C1A]"
+                >
+                  <option value="">All archive sources ({sourceOptions.length})</option>
+                  {sourceOptions.map((opt) => (
+                    <option key={opt.value} value={opt.value}>
+                      {opt.value} ({opt.count})
+                    </option>
+                  ))}
+                </select>
               </div>
             </div>
 
@@ -517,6 +644,28 @@ const GalleryView = memo(function GalleryView({
                     <X className="w-3 h-3" aria-hidden="true" />
                   </button>
                 )}
+                {selectedDecade && (
+                  <button
+                    type="button"
+                    onClick={() => setDecade(null)}
+                    aria-label={`Clear decade filter (${selectedDecade})`}
+                    className="inline-flex items-center gap-1 px-2.5 py-1 min-h-[36px] rounded-full text-xs font-medium bg-[#9B3D26] text-white hover:bg-[#7F301D] cursor-pointer transition-colors"
+                  >
+                    <span>Decade: {selectedDecade}</span>
+                    <X className="w-3 h-3" aria-hidden="true" />
+                  </button>
+                )}
+                {selectedSource && (
+                  <button
+                    type="button"
+                    onClick={() => setSource(null)}
+                    aria-label={`Clear source filter (${selectedSource})`}
+                    className="inline-flex items-center gap-1 px-2.5 py-1 min-h-[36px] rounded-full text-xs font-medium bg-[#3E5C45] text-white hover:bg-[#2F4635] cursor-pointer transition-colors max-w-full"
+                  >
+                    <span className="truncate max-w-[220px]">Source: {selectedSource}</span>
+                    <X className="w-3 h-3 shrink-0" aria-hidden="true" />
+                  </button>
+                )}
                 {geoOnly && (
                   <button
                     type="button"
@@ -563,7 +712,7 @@ const GalleryView = memo(function GalleryView({
         </Suspense>
       ) : filteredGallery.length === 0 ? (
         <EmptyFilterState
-          message="No pictures match the current category, era, licence, and search filters."
+          message="No pictures match the current category, era, decade, source, licence, and search filters."
           resetLabel="Reset gallery filters"
           onReset={() => {
             setEraFacet('All');
@@ -573,6 +722,8 @@ const GalleryView = memo(function GalleryView({
             } else {
               handleKeywordChange('');
               handleCategoryChange('All');
+              setDecade(null);
+              setSource(null);
               setLicenceTier('All');
               setGeoOnly(false);
               setSortOrder('archive');

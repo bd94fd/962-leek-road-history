@@ -45,10 +45,10 @@ describe('walkPassport persistence helper & useWalkPassport hook', () => {
     expect(localStorage.getItem(WALK_PASSPORT_STORAGE_KEY)).toBeNull();
   });
 
-  it('tracks per-trail completion counts and allCompleted across all 13 stories via useWalkPassport', () => {
+  it('tracks per-trail completion counts and allCompleted across all stories via useWalkPassport', () => {
     const { result } = renderHook(() => useWalkPassport());
 
-    expect(result.current.totalCount).toBe(13);
+    expect(result.current.totalCount).toBe(LOCAL_STORIES.length);
     expect(result.current.spottedCount).toBe(0);
     expect(result.current.allCompleted).toBe(false);
     expect(result.current.trailProgress).toHaveLength(WALKING_ADVENTURES.length);
@@ -79,7 +79,7 @@ describe('walkPassport persistence helper & useWalkPassport hook', () => {
       }
     });
 
-    expect(result.current.spottedCount).toBe(13);
+    expect(result.current.spottedCount).toBe(LOCAL_STORIES.length);
     expect(result.current.allCompleted).toBe(true);
     expect(result.current.trailProgress.every((t) => t.completed)).toBe(true);
 

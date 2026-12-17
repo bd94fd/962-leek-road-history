@@ -456,6 +456,66 @@ export const LOCAL_STORIES: readonly LocalStory[] = [
       'commons_birches_head_winding_hole_2019',
     ],
   },
+  {
+    id: 'bucknall-hospital-and-ash-hall',
+    title: 'Pavilion Wards at Bucknall Hospital & Ash Hall',
+    hook: 'High above Eaves Lane stood an Edwardian fever hospital—and nearby Ash Hall hosted the pioneering Cassel Hospital during the Second World War.',
+    adventureId: 'abbey-village',
+    era: '1902–1964',
+    landmarkId: 'bucknall-hospital',
+    heroImageFile: 'pasttrack_1964_bucknall_hospital_gates_38833.jpg',
+    galleryImageFiles: [
+      'pasttrack_1964_bucknall_hospital_wards_38832.jpg',
+      'commons_1902_bucknall_hospital_plan_wellcome_v0047600.jpg',
+      'commons_2012_bucknall_hospital_4255253.jpg',
+      'commons_2012_bucknall_hospital_abbey_view_4255303.jpg',
+      'commons_2013_bucknall_hospital_waiting_hall_3569677.jpg',
+    ],
+    paragraphs: [
+      'Built on airy high ground off Eaves Lane to serve Hanley, Stoke, and Fenton, Bucknall Hospital was designed around detached brick pavilion wards so fresh hillside air could circulate between patients with scarlet fever, diphtheria, and typhoid. The 1902 Wellcome Collection architectural block plan (V0047600) maps every ward, administrative block, and laundry yard on the ridge.',
+      'In October 1964, local photographer Bert Bentley recorded the hospital’s stone gateposts and long single-storey wards still standing in active NHS use—the very same month he photographed Trent Terrace and Bucknall village. Modern redevelopment replaced the wards after 2013, leaving the archival photographs and 1902 block plan as a vivid record of local public health.',
+      'Bucknall’s medical story also reaches a short distance east to Ash Hall, which during the Second World War became the evacuated home of the Cassel Hospital for Functional Nervous Disorders (relocated from Penshurst, Kent). Documented in the Wellcome Collection, Ash Hall gave Bucknall a quiet but pioneering role in twentieth-century British psychiatric care.',
+    ],
+    spotToday:
+      'Walk up Eaves Lane from Bucknall village toward the former hospital ridge overlooking the Trent Valley, and open the Historic Map tab to toggle the 1902 Bucknall Hospital Block Plan overlay directly over modern streets.',
+    didYouKnow:
+      'The 1902 pavilion plan kept infectious wards deliberately separated by open grassed courts—a Victorian and Edwardian public-health design principle pioneered after Florence Nightingale’s hospital reforms.',
+    sourceIds: [
+      'commons_wellcome_v0047600',
+      'pasttrack_38833',
+      'pasttrack_38832',
+      'wellcome_cassel_ash_hall',
+    ],
+  },
+  {
+    id: 'statutory-heritage-caldon-and-abbey',
+    title: 'Protected Heritage: Caldon Conservation Area & Listed Landmarks',
+    hook: 'From the Caldon Canal Conservation Area to five Grade II listed buildings and Hulton Abbey’s Scheduled Monument, official protections trace the valley’s story.',
+    adventureId: 'trains-canal',
+    era: '1223–2022',
+    landmarkId: 'caldon-canal-cromer-road-bridge',
+    heroImageFile: 'commons_2011_cromer_road_bridge_northwood_2483507.jpg',
+    galleryImageFiles: [
+      'commons_2011_caldon_canal_near_northwood_2483474.jpg',
+      'commons_2019_caldon_canal_east_northwood_6342032.jpg',
+      'commons_2017_hulton_abbey_5487625.jpg',
+    ],
+    paragraphs: [
+      'Within a short walk of Trent Terrace, seven official statutory heritage designations protect the physical evidence of Bucknall and Northwood’s past. Closest of all is the Caldon Canal Conservation Area (Ref 21, Entity 44014432), designated by Stoke-on-Trent City Council to safeguard the historic bridges, locks, and brick towpath boundaries less than 500 metres west of Leek Road.',
+      'Across the surrounding 1.2 km radius, Historic England’s National Heritage List protects five Grade II listed buildings—including the Pair of Bottle Ovens at Johnson’s Pottery (NHLE 1291067), the Pot Bank in Occupation of Allied Insulators Limited (NHLE 1290918), Hanley St Luke’s C of E Primary School Infant Building (NHLE 1119707), Church of All Saints (NHLE 1245925), and Church of the Holy Trinity (NHLE 1297963).',
+      'Further north along the Trent Valley stands Hulton Abbey (NHLE 1021284), a nationally protected Scheduled Monument preserving the Cistercian monastery founded in 1223. On the Historic Map tab, toggle the Statutory Heritage layer to plot every single designation at its verified Historic England and planning.data.gov.uk coordinates.',
+    ],
+    spotToday:
+      'Stand on Cromer Road Bridge over the Caldon Canal to see the red-brick towpath wall inside Conservation Area Ref 21, then switch on the Statutory Heritage layer on the Historic Map to inspect all seven protected sites.',
+    didYouKnow:
+      'Caldon Canal Conservation Area Ref 21 is officially recorded on GOV.UK’s planning.data.gov.uk register (Entity 44014432) alongside five Grade II listed buildings and Hulton Abbey Scheduled Monument.',
+    sourceIds: [
+      'planning_caldon_conservation_21',
+      'he_listed_1119707',
+      'he_listed_1291067',
+      'historic_england_hulton_abbey',
+    ],
+  },
 ];
 
 const LANDMARK_BY_ID = new Map<string, MapLandmark>(

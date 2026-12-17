@@ -6,7 +6,13 @@ import type { SourceId } from './sources';
 export { CORRIDOR_CENTER };
 
 export type MapPinCategory =
-  'Core Landmark' | 'Terrace & Architecture' | 'Historic Photo' | 'Geology & Mining';
+  | 'Core Landmark'
+  | 'Terrace & Architecture'
+  | 'Waterway & Canal'
+  | 'Railway & Transport'
+  | 'Civic & Heritage'
+  | 'Historic Photo'
+  | 'Geology & Mining';
 
 export interface MapBaseLayer {
   id: 'osm' | 'esri-aerial';
@@ -786,7 +792,7 @@ const RAW_MAP_LANDMARKS: readonly RawMapLandmark[] = [
   {
     id: 'river-trent-bridge-railway',
     title: 'River Trent Bridge & Disused Railway Crossing',
-    category: 'Historic Photo',
+    category: 'Railway & Transport',
     isCoreLandmark: false,
     era: '1813–2009',
     summary:
@@ -804,7 +810,7 @@ const RAW_MAP_LANDMARKS: readonly RawMapLandmark[] = [
   {
     id: 'goodwin-ivy-house-foundry',
     title: 'R. Goodwin & Sons — Ivy House Foundry (est. 1883)',
-    category: 'Historic Photo',
+    category: 'Civic & Heritage',
     isCoreLandmark: false,
     era: '1883–2011',
     summary:
@@ -814,7 +820,7 @@ const RAW_MAP_LANDMARKS: readonly RawMapLandmark[] = [
   {
     id: 'bucknall-flint-mill',
     title: "George Edwards' Flint Mill (River Trent Mill Race)",
-    category: 'Historic Photo',
+    category: 'Waterway & Canal',
     isCoreLandmark: false,
     era: '1556–1964',
     summary:
@@ -874,7 +880,7 @@ const RAW_MAP_LANDMARKS: readonly RawMapLandmark[] = [
   {
     id: 'ivy-house-lift-bridge',
     title: 'Ivy House Lift Bridge (Caldon Canal, Southern Gateway)',
-    category: 'Historic Photo',
+    category: 'Waterway & Canal',
     isCoreLandmark: false,
     era: '2015 (Geograph 6868887)',
     summary:
@@ -893,7 +899,7 @@ const RAW_MAP_LANDMARKS: readonly RawMapLandmark[] = [
   {
     id: 'ivy-house-bridge-1979-bus',
     title: 'Ivy House Bridge — Stoniers Bus (1979)',
-    category: 'Historic Photo',
+    category: 'Railway & Transport',
     isCoreLandmark: false,
     era: '1979 (Geograph 7449824)',
     summary:
@@ -903,7 +909,7 @@ const RAW_MAP_LANDMARKS: readonly RawMapLandmark[] = [
   {
     id: 'a5009-a52-bucknall-junction',
     title: 'A5009 Leek Road Junction with A52 (Bucknall)',
-    category: 'Historic Photo',
+    category: 'Railway & Transport',
     isCoreLandmark: false,
     era: '2014 (Geograph 4074863)',
     summary:
@@ -913,7 +919,7 @@ const RAW_MAP_LANDMARKS: readonly RawMapLandmark[] = [
   {
     id: 'new-finney-gardens-pub',
     title: 'The New Finney Gardens Public House (Bucknall Road)',
-    category: 'Historic Photo',
+    category: 'Civic & Heritage',
     isCoreLandmark: false,
     era: '2010 (Geograph 1878497)',
     summary:
@@ -923,7 +929,7 @@ const RAW_MAP_LANDMARKS: readonly RawMapLandmark[] = [
   {
     id: 'werrington-road-a52-finney',
     title: 'Werrington Road (A52) & Ruxley Approach (1964 / 2015)',
-    category: 'Historic Photo',
+    category: 'Railway & Transport',
     isCoreLandmark: false,
     era: '1964 & 2015',
     summary:
@@ -953,7 +959,7 @@ const RAW_MAP_LANDMARKS: readonly RawMapLandmark[] = [
   {
     id: 'river-trent-bucknall-park',
     title: 'River Trent through Bucknall Park (2009)',
-    category: 'Historic Photo',
+    category: 'Waterway & Canal',
     isCoreLandmark: false,
     era: '20 Sep 2009',
     summary:
@@ -963,7 +969,7 @@ const RAW_MAP_LANDMARKS: readonly RawMapLandmark[] = [
   {
     id: 'river-trent-waterside-park',
     title: 'River Trent Leaving Waterside Park (2009)',
-    category: 'Historic Photo',
+    category: 'Waterway & Canal',
     isCoreLandmark: false,
     era: '20 Sep 2009',
     summary:
@@ -973,7 +979,7 @@ const RAW_MAP_LANDMARKS: readonly RawMapLandmark[] = [
   {
     id: 'river-trent-northwood-abbey-hulton',
     title: 'River Trent between Northwood & Abbey Hulton (2018)',
-    category: 'Historic Photo',
+    category: 'Waterway & Canal',
     isCoreLandmark: false,
     era: '2018 (Geograph 5748224)',
     summary:
@@ -983,7 +989,7 @@ const RAW_MAP_LANDMARKS: readonly RawMapLandmark[] = [
   {
     id: 'disused-railway-trackbed-south',
     title: 'Disused Biddulph Valley Railway Trackbed — South (1963 / 2014–18)',
-    category: 'Historic Photo',
+    category: 'Railway & Transport',
     isCoreLandmark: false,
     era: '1963–2018',
     summary:
@@ -1000,7 +1006,7 @@ const RAW_MAP_LANDMARKS: readonly RawMapLandmark[] = [
   {
     id: 'disused-railway-trackbed-north',
     title: 'Disused Biddulph Valley Railway Trackbed — North (2011–2020)',
-    category: 'Historic Photo',
+    category: 'Railway & Transport',
     isCoreLandmark: false,
     era: '2011–2020 (Geograph 2483684–6483738)',
     summary:
@@ -1048,7 +1054,7 @@ const RAW_MAP_LANDMARKS: readonly RawMapLandmark[] = [
   {
     id: 'leek-road-a5009-abbey-hulton',
     title: 'Leek Road (A5009) at Abbey Hulton (2014)',
-    category: 'Historic Photo',
+    category: 'Railway & Transport',
     isCoreLandmark: false,
     era: '1925–1986 / 2013–2014',
     summary:
@@ -1096,7 +1102,7 @@ const RAW_MAP_LANDMARKS: readonly RawMapLandmark[] = [
   {
     id: 'hulton-abbey-scheduled-monument',
     title: 'Hulton Abbey (Scheduled Monument 1021284)',
-    category: 'Historic Photo',
+    category: 'Civic & Heritage',
     isCoreLandmark: false,
     era: '1223–1538 / 2015–2017',
     summary:
@@ -1137,7 +1143,7 @@ const RAW_MAP_LANDMARKS: readonly RawMapLandmark[] = [
   {
     id: 'bridge-near-abbey-hulton-2014',
     title: 'Bridge near Abbey Hulton (2014)',
-    category: 'Historic Photo',
+    category: 'Railway & Transport',
     isCoreLandmark: false,
     era: '21 Feb 2014 (Geograph 3855954)',
     summary:
@@ -1157,7 +1163,7 @@ const RAW_MAP_LANDMARKS: readonly RawMapLandmark[] = [
   {
     id: 'st-mary-the-virgin-church-bucknall',
     title: 'St Mary the Virgin Parish Church, Bucknall (1718 / 1856)',
-    category: 'Historic Photo',
+    category: 'Civic & Heritage',
     isCoreLandmark: false,
     era: '1718–2020 (Geograph 6493201)',
     summary:
@@ -1174,7 +1180,7 @@ const RAW_MAP_LANDMARKS: readonly RawMapLandmark[] = [
   {
     id: 'caldon-canal-cromer-road-bridge',
     title: 'Cromer Road Bridge, Caldon Canal (Northwood)',
-    category: 'Historic Photo',
+    category: 'Waterway & Canal',
     isCoreLandmark: false,
     era: '2011 (Geograph 2483507)',
     summary:
@@ -1184,7 +1190,7 @@ const RAW_MAP_LANDMARKS: readonly RawMapLandmark[] = [
   {
     id: 'caldon-canal-old-milemarker',
     title: 'Old Milemarker by the Caldon Canal (Northwood)',
-    category: 'Historic Photo',
+    category: 'Waterway & Canal',
     isCoreLandmark: false,
     era: '2003 (Geograph 6077232)',
     summary:
@@ -1194,7 +1200,7 @@ const RAW_MAP_LANDMARKS: readonly RawMapLandmark[] = [
   {
     id: 'caldon-canal-birches-head-winding-hole',
     title: 'Birches Head Winding Hole, Caldon Canal',
-    category: 'Historic Photo',
+    category: 'Waterway & Canal',
     isCoreLandmark: false,
     era: '2019 (Geograph 6370349)',
     summary:
@@ -1214,7 +1220,7 @@ const RAW_MAP_LANDMARKS: readonly RawMapLandmark[] = [
   {
     id: 'potteries-loop-line',
     title: 'Potteries Loop Line Junction Corridor',
-    category: 'Historic Photo',
+    category: 'Railway & Transport',
     isCoreLandmark: false,
     era: '1873–1964 (MACE Film Archive)',
     summary:
@@ -1225,7 +1231,7 @@ const RAW_MAP_LANDMARKS: readonly RawMapLandmark[] = [
   {
     id: 'bucknall-hospital',
     title: 'Bucknall Hospital (Hanley, Stoke & Fenton Joint Infectious Diseases Hospital)',
-    category: 'Historic Photo',
+    category: 'Civic & Heritage',
     isCoreLandmark: false,
     era: '1902–1964 (Wellcome & Bert Bentley)',
     summary:
@@ -1235,7 +1241,7 @@ const RAW_MAP_LANDMARKS: readonly RawMapLandmark[] = [
   {
     id: 'cromer-road-destructor',
     title: 'Cromer Road Refuse Destructor Works, Hanley',
-    category: 'Historic Photo',
+    category: 'Civic & Heritage',
     isCoreLandmark: false,
     era: 'October 1964 (Past Track 38983)',
     summary:
@@ -1245,7 +1251,7 @@ const RAW_MAP_LANDMARKS: readonly RawMapLandmark[] = [
   {
     id: 'botany-bay-bridge-caldon-canal',
     title: 'Botany Bay Bridge, Caldon Canal (Northwood)',
-    category: 'Historic Photo',
+    category: 'Waterway & Canal',
     isCoreLandmark: false,
     era: '2019 (Geograph 6370228)',
     summary:
@@ -1255,7 +1261,7 @@ const RAW_MAP_LANDMARKS: readonly RawMapLandmark[] = [
   {
     id: 'bridge-14-caldon-canal',
     title: 'Bridge 14 on the Caldon Canal (Birches Head)',
-    category: 'Historic Photo',
+    category: 'Waterway & Canal',
     isCoreLandmark: false,
     era: '2024 (Geograph 7770331)',
     summary:
@@ -1265,7 +1271,7 @@ const RAW_MAP_LANDMARKS: readonly RawMapLandmark[] = [
   {
     id: 'meakin-cricket-club',
     title: 'J & G Meakin Cricket Club, Ivy House Road',
-    category: 'Historic Photo',
+    category: 'Civic & Heritage',
     isCoreLandmark: false,
     era: '2015 (Geograph 5078882)',
     summary:
@@ -1275,7 +1281,7 @@ const RAW_MAP_LANDMARKS: readonly RawMapLandmark[] = [
   {
     id: 'bucknall-china-works',
     title: 'Bucknall China Works, Bucknall Village',
-    category: 'Historic Photo',
+    category: 'Civic & Heritage',
     isCoreLandmark: false,
     era: '2015 (Geograph 4535434)',
     summary:
@@ -1285,7 +1291,7 @@ const RAW_MAP_LANDMARKS: readonly RawMapLandmark[] = [
   {
     id: 'railway-bridge-north-bucknall',
     title: 'Disused Biddulph Valley Railway Bridge, North of Bucknall',
-    category: 'Historic Photo',
+    category: 'Railway & Transport',
     isCoreLandmark: false,
     era: '2011–2019 (Geograph 6341108)',
     summary:
@@ -1295,7 +1301,7 @@ const RAW_MAP_LANDMARKS: readonly RawMapLandmark[] = [
   {
     id: 'trent-valley-caldon-canal-panorama',
     title: 'Trent Valley Overlook from the Caldon Canal',
-    category: 'Historic Photo',
+    category: 'Waterway & Canal',
     isCoreLandmark: false,
     era: '2015 (Geograph 6868726)',
     summary:
@@ -1305,7 +1311,7 @@ const RAW_MAP_LANDMARKS: readonly RawMapLandmark[] = [
   {
     id: 'milton-railway-station',
     title: 'Milton Railway Station (Stoke–Leek Line)',
-    category: 'Historic Photo',
+    category: 'Railway & Transport',
     isCoreLandmark: false,
     era: '1867–1964 / 2018–2020',
     summary:
@@ -1323,7 +1329,7 @@ const RAW_MAP_LANDMARKS: readonly RawMapLandmark[] = [
   {
     id: 'milton-crossroads-caldon-canal',
     title: 'Milton Crossroads, St Philip & St James & Caldon Canal',
-    category: 'Historic Photo',
+    category: 'Waterway & Canal',
     isCoreLandmark: false,
     era: '1900–2019',
     summary:
@@ -1346,7 +1352,7 @@ const RAW_MAP_LANDMARKS: readonly RawMapLandmark[] = [
   {
     id: 'hardmans-tar-works-milton-leek-line',
     title: 'Hardman’s Tar Works, British Aluminium & Leek Line, Milton',
-    category: 'Historic Photo',
+    category: 'Civic & Heritage',
     isCoreLandmark: false,
     era: '1900–2011',
     summary:
@@ -1362,7 +1368,7 @@ const RAW_MAP_LANDMARKS: readonly RawMapLandmark[] = [
   {
     id: 'northwood-park-hanley',
     title: 'Northwood Park & Hanley 1857 Charter Jubilee (1907)',
-    category: 'Historic Photo',
+    category: 'Civic & Heritage',
     isCoreLandmark: false,
     era: '1857 / 1903–1953 / 2014–2017',
     summary:
@@ -1388,7 +1394,7 @@ const RAW_MAP_LANDMARKS: readonly RawMapLandmark[] = [
   {
     id: 'northwood-school-hanley',
     title: 'Northwood Schools & William Ridgway’s Hamlet (1784–1971)',
-    category: 'Historic Photo',
+    category: 'Civic & Heritage',
     isCoreLandmark: false,
     era: '1784–1971 / 2013–2014',
     summary:
@@ -1817,6 +1823,8 @@ export interface BgsBoreholeRecord {
   series: string;
   year: number;
   location: string;
+  lat: number;
+  lon: number;
   depthLabel: string;
   depthRecorded: boolean;
   scanUrl?: string;
@@ -1825,20 +1833,46 @@ export interface BgsBoreholeRecord {
   sourceId: SourceId;
 }
 
+const BGS_BOREHOLE_COORDS: Readonly<Record<string, { lat: number; lon: number }>> = {
+  SJ84NE204: { lat: 53.026757, lon: -2.155466 },
+  SJ84NE205: { lat: 53.026937, lon: -2.155616 },
+  SJ84NE206: { lat: 53.026756, lon: -2.155913 },
+  SJ84NE207: { lat: 53.026577, lon: -2.155764 },
+  SJ84NE208: { lat: 53.026757, lon: -2.155764 },
+  SJ84NE209: { lat: 53.027026, lon: -2.155765 },
+  SJ84NE210: { lat: 53.027385, lon: -2.156214 },
+  SJ84NE211: { lat: 53.026935, lon: -2.15651 },
+  SJ84NE212: { lat: 53.027206, lon: -2.156064 },
+  SJ84NE213: { lat: 53.027116, lon: -2.156213 },
+  SJ84NE568: { lat: 53.02586, lon: -2.153674 },
+  SJ84NE569: { lat: 53.02613, lon: -2.153377 },
+  SJ84NE570: { lat: 53.02784, lon: -2.152041 },
+  SJ84NE571: { lat: 53.02892, lon: -2.15115 },
+  SJ84NE685: { lat: 53.025497, lon: -2.156803 },
+  SJ84NE686: { lat: 53.027386, lon: -2.155618 },
+  SJ84NE687: { lat: 53.028376, lon: -2.154428 },
+  SJ84NE950: { lat: 53.028471, lon: -2.15085 },
+  SJ84NE951: { lat: 53.02856, lon: -2.151149 },
+};
+
 /**
  * 19 BGS onshore boreholes within 300 m of 962 Leek Road (ST1 6AT),
  * queried from the official BGS Onshore Borehole Index (OGC API).
- * Kept separate from MAP_LANDMARKS to preserve the 42 photo-backed map pins.
+ * Kept separate from MAP_LANDMARKS as a toggleable geocoded subsurface layer.
  */
 export const BGS_BOREHOLES: readonly BgsBoreholeRecord[] = [
   ...Array.from({ length: 10 }, (_, i) => {
     const num = 204 + i;
     const itemId = 995089 + i;
+    const id = `SJ84NE${num}`;
+    const coords = BGS_BOREHOLE_COORDS[id];
     return {
-      id: `SJ84NE${num}`,
+      id,
       series: 'Proposed City Works, Cromer Road',
       year: 1971,
       location: 'Cromer Road / Northwood (within 300 m west of 962 Leek Road)',
+      lat: coords.lat,
+      lon: coords.lon,
       depthLabel: 'Open PDF scan log',
       depthRecorded: true,
       scanUrl: `https://api.bgs.ac.uk/sobi-scans/v1/borehole/scans/items/${itemId}`,
@@ -1847,46 +1881,66 @@ export const BGS_BOREHOLES: readonly BgsBoreholeRecord[] = [
       sourceId: 'bgs_boreholes_1971_cromer' as SourceId,
     };
   }),
-  ...([568, 569, 570, 571] as const).map((num) => ({
-    id: `SJ84NE${num}`,
-    series: 'Leek Road Site Investigation',
-    year: 1973,
-    location: 'Leek Road corridor (within 300 m of 962 Leek Road)',
-    depthLabel: 'Depth not listed',
-    depthRecorded: false,
-    accessNote: 'Depth not listed in open index; request log via BGS GeoRecords.',
-    landmarkId: '962-leek-road',
-    sourceId: 'bgs_boreholes_1973_leek_rd' as SourceId,
-  })),
-  ...([685, 686, 687] as const).map((num) => ({
-    id: `SJ84NE${num}`,
-    series: 'Eastern Valley Intercepting Sewer',
-    year: 1974,
-    location: 'River Trent valley / Eastern Valley corridor (within 300 m)',
-    depthLabel: 'Depth not listed',
-    depthRecorded: false,
-    accessNote: 'Depth not listed in open index; request log via BGS GeoRecords.',
-    landmarkId: 'river-trent-bridge-railway',
-    sourceId: 'bgs_boreholes_1974_sewer' as SourceId,
-  })),
-  ...([950, 951] as const).map((num) => ({
-    id: `SJ84NE${num}`,
-    series: '1044 Leek Road Investigation',
-    year: 1981,
-    location: '1044 Leek Road, immediately north of Trent Terrace (within 300 m)',
-    depthLabel: 'Depth not listed',
-    depthRecorded: false,
-    accessNote: 'Depth not listed in open index; request log via BGS GeoRecords.',
-    landmarkId: '1018-leek-road-end-terrace',
-    sourceId: 'bgs_boreholes_1981_1044' as SourceId,
-  })),
+  ...([568, 569, 570, 571] as const).map((num) => {
+    const id = `SJ84NE${num}`;
+    const coords = BGS_BOREHOLE_COORDS[id];
+    return {
+      id,
+      series: 'Leek Road Site Investigation',
+      year: 1973,
+      location: 'Leek Road corridor (within 300 m of 962 Leek Road)',
+      lat: coords.lat,
+      lon: coords.lon,
+      depthLabel: 'Depth not listed',
+      depthRecorded: false,
+      accessNote: 'Depth not listed in open index; request log via BGS GeoRecords.',
+      landmarkId: '962-leek-road',
+      sourceId: 'bgs_boreholes_1973_leek_rd' as SourceId,
+    };
+  }),
+  ...([685, 686, 687] as const).map((num) => {
+    const id = `SJ84NE${num}`;
+    const coords = BGS_BOREHOLE_COORDS[id];
+    return {
+      id,
+      series: 'Eastern Valley Intercepting Sewer',
+      year: 1974,
+      location: 'River Trent valley / Eastern Valley corridor (within 300 m)',
+      lat: coords.lat,
+      lon: coords.lon,
+      depthLabel: 'Depth not listed',
+      depthRecorded: false,
+      accessNote: 'Depth not listed in open index; request log via BGS GeoRecords.',
+      landmarkId: 'river-trent-bridge-railway',
+      sourceId: 'bgs_boreholes_1974_sewer' as SourceId,
+    };
+  }),
+  ...([950, 951] as const).map((num) => {
+    const id = `SJ84NE${num}`;
+    const coords = BGS_BOREHOLE_COORDS[id];
+    return {
+      id,
+      series: '1044 Leek Road Investigation',
+      year: 1981,
+      location: '1044 Leek Road, immediately north of Trent Terrace (within 300 m)',
+      lat: coords.lat,
+      lon: coords.lon,
+      depthLabel: 'Depth not listed',
+      depthRecorded: false,
+      accessNote: 'Depth not listed in open index; request log via BGS GeoRecords.',
+      landmarkId: '1018-leek-road-end-terrace',
+      sourceId: 'bgs_boreholes_1981_1044' as SourceId,
+    };
+  }),
 ];
 
 export interface StatutoryHeritageRecord {
   id: string;
-  designation: 'Conservation Area' | 'Grade II Listed Building';
+  designation: 'Conservation Area' | 'Grade II Listed Building' | 'Scheduled Monument';
   reference: string;
   name: string;
+  lat: number;
+  lon: number;
   distanceNote: string;
   designatedDate?: string;
   authority: string;
@@ -1896,9 +1950,10 @@ export interface StatutoryHeritageRecord {
 }
 
 /**
- * 6 official statutory heritage designations near 962 Leek Road (ST1 6AT):
- * Caldon Canal Conservation Area Ref 21 (within 500 m) and 5 Historic England
- * Grade II listed buildings within 1.2 km (verified via planning.data.gov.uk).
+ * 7 official statutory heritage designations near 962 Leek Road (ST1 6AT):
+ * Caldon Canal Conservation Area Ref 21 (within 500 m), 5 Historic England
+ * Grade II listed buildings within 1.2 km, and Hulton Abbey Scheduled Monument
+ * (NHLE 1021284), verified via planning.data.gov.uk & Historic England.
  */
 export const STATUTORY_HERITAGE_RECORDS: readonly StatutoryHeritageRecord[] = [
   {
@@ -1906,6 +1961,8 @@ export const STATUTORY_HERITAGE_RECORDS: readonly StatutoryHeritageRecord[] = [
     designation: 'Conservation Area',
     reference: 'Ref 21 (Entity 44014432)',
     name: 'Caldon Canal Conservation Area',
+    lat: 53.035729,
+    lon: -2.15949,
     distanceNote: 'Within 500 m west of 962 Leek Road',
     designatedDate: '15 Dec 2022',
     authority: 'Stoke-on-Trent City Council / planning.data.gov.uk',
@@ -1918,6 +1975,8 @@ export const STATUTORY_HERITAGE_RECORDS: readonly StatutoryHeritageRecord[] = [
     designation: 'Grade II Listed Building',
     reference: 'NHLE 1119707',
     name: "Hanley St Luke's Church of England Aided Primary School Infant Building",
+    lat: 53.024368,
+    lon: -2.167258,
     distanceNote: 'Within 1.2 km of ST1 6AT',
     authority: 'Historic England',
     url: 'https://historicengland.org.uk/listing/the-list/list-entry/1119707',
@@ -1929,6 +1988,8 @@ export const STATUTORY_HERITAGE_RECORDS: readonly StatutoryHeritageRecord[] = [
     designation: 'Grade II Listed Building',
     reference: 'NHLE 1245925',
     name: 'Church of All Saints',
+    lat: 53.01737,
+    lon: -2.166566,
     distanceNote: 'Within 1.2 km of ST1 6AT',
     authority: 'Historic England',
     url: 'https://historicengland.org.uk/listing/the-list/list-entry/1245925',
@@ -1940,6 +2001,8 @@ export const STATUTORY_HERITAGE_RECORDS: readonly StatutoryHeritageRecord[] = [
     designation: 'Grade II Listed Building',
     reference: 'NHLE 1290918',
     name: 'Pot Bank in Occupation of Allied Insulators Limited',
+    lat: 53.018358,
+    lon: -2.170193,
     distanceNote: 'Within 1.2 km of ST1 6AT',
     authority: 'Historic England',
     url: 'https://historicengland.org.uk/listing/the-list/list-entry/1290918',
@@ -1951,6 +2014,8 @@ export const STATUTORY_HERITAGE_RECORDS: readonly StatutoryHeritageRecord[] = [
     designation: 'Grade II Listed Building',
     reference: 'NHLE 1291067',
     name: "Pair of Bottle Ovens at Johnson's Pottery",
+    lat: 53.021067,
+    lon: -2.16822,
     distanceNote: 'Within 1.2 km of ST1 6AT',
     authority: 'Historic England',
     url: 'https://historicengland.org.uk/listing/the-list/list-entry/1291067',
@@ -1962,11 +2027,26 @@ export const STATUTORY_HERITAGE_RECORDS: readonly StatutoryHeritageRecord[] = [
     designation: 'Grade II Listed Building',
     reference: 'NHLE 1297963',
     name: 'Church of the Holy Trinity',
+    lat: 53.029904,
+    lon: -2.16754,
     distanceNote: 'Within 1.2 km of ST1 6AT',
     authority: 'Historic England',
     url: 'https://historicengland.org.uk/listing/the-list/list-entry/1297963',
     landmarkId: 'hulton-abbey-scheduled-monument',
     sourceId: 'he_listed_1297963',
+  },
+  {
+    id: 'hulton-abbey-1021284',
+    designation: 'Scheduled Monument',
+    reference: 'NHLE 1021284',
+    name: 'Hulton Abbey (Cistercian Abbey Remains)',
+    lat: 53.039,
+    lon: -2.1427,
+    distanceNote: 'Approx. 1.5 km north along the Trent Valley',
+    authority: 'Historic England',
+    url: 'https://historicengland.org.uk/listing/the-list/list-entry/1021284',
+    landmarkId: 'hulton-abbey-scheduled-monument',
+    sourceId: 'historic_england_hulton_abbey',
   },
 ];
 

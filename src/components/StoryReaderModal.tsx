@@ -46,7 +46,22 @@ interface StoryReaderModalProps {
   isLightboxOpen?: boolean;
 }
 
-type SpeechRate = 0.85 | 1;
+type SpeechRate = 0.85 | 1 | 1.25 | 1.5;
+
+const SPEECH_RATES: readonly SpeechRate[] = [1, 0.85, 1.25, 1.5];
+
+function getSpeechRateMeta(rate: SpeechRate): { prefix: string; badge: string } {
+  switch (rate) {
+    case 0.85:
+      return { prefix: 'Slow ', badge: '0.85x' };
+    case 1:
+      return { prefix: 'Normal ', badge: '1.0x' };
+    case 1.25:
+      return { prefix: 'Brisk ', badge: '1.25x' };
+    case 1.5:
+      return { prefix: 'Fast ', badge: '1.5x' };
+  }
+}
 
 function isSpeechSynthesisSupported(): boolean {
   return (
@@ -254,11 +269,17 @@ export default function StoryReaderModal({
       return;
     }
 
+    if (speechError) {
+      speakFromIndex(currentSegmentIndex, speechRateRef.current);
+      return;
+    }
+
     speakFromIndex(0, speechRateRef.current);
-  }, [speechAvailable, isPlaying, isPaused, currentSegmentIndex, speakFromIndex]);
+  }, [speechAvailable, isPlaying, isPaused, speechError, currentSegmentIndex, speakFromIndex]);
 
   const handleToggleSpeed = useCallback(() => {
-    const nextRate: SpeechRate = speechRate === 1 ? 0.85 : 1;
+    const currentIdx = SPEECH_RATES.indexOf(speechRate);
+    const nextRate: SpeechRate = SPEECH_RATES[(currentIdx + 1) % SPEECH_RATES.length];
     setSpeechRate(nextRate);
     speechRateRef.current = nextRate;
     if (isPlaying) {
@@ -585,17 +606,20 @@ export default function StoryReaderModal({
                       </span>
                     </div>
 
-                    <button
-                      type="button"
-                      onClick={handleToggleSpeed}
-                      aria-label={`Read-aloud speed: ${speechRate === 0.85 ? 'Slow 0.85x' : 'Normal 1.0x'}. Tap to toggle.`}
-                      className="col-start-3 row-start-1 sm:row-span-2 px-3 py-2 min-h-[44px] rounded-full bg-[#F8F5EE] text-[#1F1C18] border border-control-border hover:bg-white text-xs font-semibold whitespace-nowrap cursor-pointer shrink-0"
-                    >
-                      <span className="hidden sm:inline">
-                        {speechRate === 0.85 ? 'Slow ' : 'Normal '}
-                      </span>
-                      <span>{speechRate === 0.85 ? '0.85x' : '1.0x'}</span>
-                    </button>
+                    {(() => {
+                      const rateMeta = getSpeechRateMeta(speechRate);
+                      return (
+                        <button
+                          type="button"
+                          onClick={handleToggleSpeed}
+                          aria-label={`Read-aloud speed: ${rateMeta.prefix}${rateMeta.badge}. Tap to cycle speed.`}
+                          className="col-start-3 row-start-1 sm:row-span-2 px-3 py-2 min-h-[44px] rounded-full bg-[#F8F5EE] text-[#1F1C18] border border-control-border hover:bg-white text-xs font-semibold whitespace-nowrap cursor-pointer shrink-0 tabular-nums"
+                        >
+                          <span className="hidden sm:inline">{rateMeta.prefix}</span>
+                          <span>{rateMeta.badge}</span>
+                        </button>
+                      );
+                    })()}
 
                     {/* Canal Teal Progress Bar: full width on mobile, inline on sm+ */}
                     <div
@@ -612,21 +636,33 @@ export default function StoryReaderModal({
                       />
                     </div>
                   </div>
-                  <p
-                    role="status"
-                    aria-live="polite"
-                    className={`text-copy-secondary sm:pl-15 ${
-                      speechError ? 'text-[#9E3B2E] font-medium' : 'text-[#57524C]'
-                    }`}
-                  >
-                    {speechError
-                      ? speechError
-                      : isPlaying
+                  {speechError ? (
+                    <div
+                      role="alert"
+                      className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-[#9E3B2E]/10 border border-[#9E3B2E]/35 px-3 py-2 text-xs text-[#9E3B2E]"
+                    >
+                      <span className="font-medium">{speechError}</span>
+                      <button
+                        type="button"
+                        onClick={() => speakFromIndex(currentSegmentIndex, speechRateRef.current)}
+                        className="inline-flex items-center gap-1 px-3 py-1.5 min-h-[36px] rounded-full bg-[#9E3B2E] text-white font-semibold hover:bg-[#7F301D] transition-colors cursor-pointer shrink-0"
+                      >
+                        Retry
+                      </button>
+                    </div>
+                  ) : (
+                    <p
+                      role="status"
+                      aria-live="polite"
+                      className="text-copy-secondary sm:pl-15 text-[#57524C]"
+                    >
+                      {isPlaying
                         ? isPaused
                           ? 'Paused — tap play to continue reading aloud.'
                           : `Reading aloud (${currentSegmentIndex + 1} of ${speechSegments.length})…`
                         : 'Reads the story, spot-it clue, and fact aloud together.'}
-                  </p>
+                    </p>
+                  )}
                 </>
               ) : (
                 <div className="flex items-start gap-2.5 text-copy-secondary text-[#57524C]">
@@ -643,33 +679,39 @@ export default function StoryReaderModal({
             <div className="space-y-3 text-[16.5px] sm:text-[17px] leading-[1.72] text-[#2B2723]">
               {story.paragraphs.map((paragraph, idx) => {
                 const segIdx = idx + 1;
-                const isActiveSegment = isPlaying && currentSegmentIndex === segIdx;
+                const isActiveSegment =
+                  (isPlaying || Boolean(speechError)) && currentSegmentIndex === segIdx;
                 return (
-                  <p
+                  <div
                     key={paragraph}
                     ref={(el) => {
                       segmentRefs.current[segIdx] = el;
                     }}
+                    aria-current={isActiveSegment ? 'true' : undefined}
                     data-active-segment={isActiveSegment ? 'true' : undefined}
-                    className={`rounded-r-xl border-l-4 transition-[background-color,border-color] duration-200 ${
+                    className={`flex items-start gap-2.5 rounded-r-xl border-l-4 transition-[background-color,border-color] duration-200 ${
                       isActiveSegment
-                        ? 'border-[#9B3D26] bg-[#F2ECE0]/90 pl-3.5 pr-2 py-1.5 text-[#1F1C18]'
+                        ? 'border-[#1F5E5B] bg-[#1F5E5B]/8 pl-3.5 pr-2.5 py-2 text-[#1F1C18]'
                         : 'border-transparent pl-0 py-0.5'
                     }`}
                   >
-                    {speechAvailable ? (
+                    <p className="flex-1 min-w-0 m-0">{paragraph}</p>
+                    {speechAvailable && (
                       <button
                         type="button"
                         onClick={() => speakFromIndex(segIdx, speechRateRef.current)}
                         aria-label={`Read aloud from paragraph ${idx + 1}`}
-                        className="block w-full text-left cursor-pointer rounded hover:bg-[#F2ECE0]/50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2B3A4A]"
+                        title={`Listen from paragraph ${idx + 1}`}
+                        className={`shrink-0 mt-0.5 inline-flex items-center justify-center w-9 h-9 rounded-full border transition-colors cursor-pointer ${
+                          isActiveSegment
+                            ? 'bg-[#1F5E5B] text-white border-[#1F5E5B]'
+                            : 'bg-[#F2ECE0] text-[#1F5E5B] border-control-border hover:bg-[#1F5E5B] hover:text-white'
+                        }`}
                       >
-                        {paragraph}
+                        <Volume2 className="w-4 h-4" aria-hidden="true" />
                       </button>
-                    ) : (
-                      paragraph
                     )}
-                  </p>
+                  </div>
                 );
               })}
             </div>

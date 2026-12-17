@@ -45,6 +45,7 @@ const loadPricesTab = () => import('./components/PricesTab');
 const loadGalleryView = () => import('./components/GalleryView');
 const loadHistoricMapTab = () => import('./components/HistoricMapTab');
 const loadHistoricMapPrintSummary = () => import('./components/HistoricMapPrintSummary');
+const loadTrailPrintSheet = () => import('./components/TrailPrintSheet');
 const loadChecklistTab = () => import('./components/ChecklistTab');
 const loadSourcesTab = () => import('./components/SourcesTab');
 
@@ -70,6 +71,7 @@ const pricesLazy = createRetryableLazy(loadPricesTab);
 const galleryLazy = createRetryableLazy(loadGalleryView);
 const historicMapLazy = createRetryableLazy(loadHistoricMapTab);
 const historicMapPrintLazy = createRetryableLazy(loadHistoricMapPrintSummary);
+const trailPrintLazy = createRetryableLazy(loadTrailPrintSheet);
 const checklistLazy = createRetryableLazy(loadChecklistTab);
 const sourcesLazy = createRetryableLazy(loadSourcesTab);
 
@@ -180,6 +182,8 @@ interface CanonicalUrlState {
   sort: HashGallerySort;
   lic: HashLicenceTier;
   geo: boolean;
+  decade: string | null;
+  source: string | null;
   map: MapUrlParams;
 }
 
@@ -197,6 +201,8 @@ function normalizeUrlState(parsed: ArchiveUrlState): CanonicalUrlState {
     sort: parsed.sort ?? 'archive',
     lic: parsed.lic ?? 'All',
     geo: Boolean(parsed.geo),
+    decade: parsed.decade ?? null,
+    source: parsed.source ?? null,
     map: parsed.map ?? {},
   };
 }
@@ -230,12 +236,15 @@ export default function App() {
     sort: gallerySort,
     lic: galleryLicence,
     geo: galleryGeoOnly,
+    decade: galleryDecade,
+    source: gallerySource,
     era: timelineEra,
     map: mapParams,
     bay: selectedBay,
     item: focusedItemId,
     q: sectionQuery,
   } = urlState;
+  const activeMapTrailId: WalkingAdventureId | null = mapParams.trail ?? null;
 
   const [hasNavigatedTab, setHasNavigatedTab] = useState(false);
   const [hasVisitedMap, setHasVisitedMap] = useState(initialUrlState.tab === 'map');
@@ -246,7 +255,6 @@ export default function App() {
   const [selectedExploreAdventure, setSelectedExploreAdventure] =
     useState<WalkingAdventureId | null>(null);
   const [autoStartMapTour, setAutoStartMapTour] = useState(false);
-  const [activeMapTrailId, setActiveMapTrailId] = useState<WalkingAdventureId | null>(null);
   const [mobileSearchOpen, setMobileSearchOpen] = useState(false);
   const [searchFocusTrigger, setSearchFocusTrigger] = useState(0);
   const [isDesktopViewport, setIsDesktopViewport] = useState<boolean>(true);
@@ -263,6 +271,7 @@ export default function App() {
   const storyReaderIdRef = useRef<string | null>(null);
   storyReaderIdRef.current = storyReaderState?.storyId ?? null;
   const [isPrinting, setIsPrinting] = useState(false);
+  const [printTrailId, setPrintTrailId] = useState<WalkingAdventureId | 'all' | null>(null);
   const [isPreparingPrint, setIsPreparingPrint] = useState(false);
   const [lazyRetryTick, setLazyRetryTick] = useState(0);
 
@@ -281,6 +290,7 @@ export default function App() {
   const GalleryView = galleryLazy.getComponent();
   const HistoricMapTab = historicMapLazy.getComponent();
   const HistoricMapPrintSummary = historicMapPrintLazy.getComponent();
+  const TrailPrintSheet = trailPrintLazy.getComponent();
   const ChecklistTab = checklistLazy.getComponent();
   const SourcesTab = sourcesLazy.getComponent();
 
@@ -507,6 +517,7 @@ export default function App() {
     };
     const handleAfterPrint = () => {
       setIsPrinting(false);
+      setPrintTrailId(null);
       setIsPreparingPrint(false);
     };
     window.addEventListener('beforeprint', handleBeforePrint);
@@ -518,6 +529,7 @@ export default function App() {
         handleBeforePrint();
       } else {
         setIsPrinting(false);
+        setPrintTrailId(null);
         setIsPreparingPrint(false);
       }
     };
@@ -530,7 +542,7 @@ export default function App() {
     };
   }, []);
 
-  const waitForPrintSectionsReady = useCallback(async () => {
+  const waitForPrintSectionsReady = useCallback(async (expectedSections = 9) => {
     await new Promise<void>((resolve) => {
       const deadline = Date.now() + 8000;
       const check = () => {
@@ -540,7 +552,7 @@ export default function App() {
         }
         const sections = document.querySelectorAll('.print-section').length;
         const fallbacks = document.querySelectorAll('[data-testid="tab-loading-fallback"]').length;
-        if ((sections >= 9 && fallbacks === 0) || Date.now() >= deadline) {
+        if ((sections >= expectedSections && fallbacks === 0) || Date.now() >= deadline) {
           resolve();
           return;
         }
@@ -607,8 +619,9 @@ export default function App() {
     try {
       await Promise.allSettled(PRINT_TAB_LOADERS.map((loader) => loader()));
       if (!isMountedRef.current) return;
+      setPrintTrailId(null);
       setIsPrinting(true);
-      await waitForPrintSectionsReady();
+      await waitForPrintSectionsReady(9);
       if (!isMountedRef.current) return;
       try {
         window.print();
@@ -625,6 +638,37 @@ export default function App() {
       }
     }
   }, [isPreparingPrint, waitForPrintSectionsReady]);
+
+  const handlePrintTrail = useCallback(
+    async (adventureId: WalkingAdventureId) => {
+      if (isPreparingPrint) return;
+      setIsPreparingPrint(true);
+      try {
+        await loadTrailPrintSheet();
+        if (!isMountedRef.current) return;
+        setPrintTrailId(adventureId);
+        setIsPrinting(true);
+        await waitForPrintSectionsReady(1);
+        if (!isMountedRef.current) return;
+        try {
+          window.print();
+        } catch {
+          setIsPrinting(false);
+          setPrintTrailId(null);
+        }
+      } catch {
+        if (isMountedRef.current) {
+          setIsPrinting(false);
+          setPrintTrailId(null);
+        }
+      } finally {
+        if (isMountedRef.current) {
+          setIsPreparingPrint(false);
+        }
+      }
+    },
+    [isPreparingPrint, waitForPrintSectionsReady]
+  );
 
   // Sync CSS custom property --sticky-nav-height with sticky navigation bar height (WCAG 2.4.11)
   useEffect(() => {
@@ -778,7 +822,6 @@ export default function App() {
 
   const handleStartGuidedWalk = useCallback(() => {
     setHasNavigatedTab(true);
-    setActiveMapTrailId(null);
     setAutoStartMapTour(true);
     commitUrlState(
       {
@@ -786,6 +829,10 @@ export default function App() {
         img: null,
         item: null,
         q: null,
+        map: {
+          ...urlStateRef.current.map,
+          trail: null,
+        },
       },
       'push'
     );
@@ -795,15 +842,36 @@ export default function App() {
     (trailId: WalkingAdventureId) => {
       setHasNavigatedTab(true);
       setAutoStartMapTour(false);
-      setActiveMapTrailId(trailId);
       commitUrlState(
         {
           tab: 'map',
           img: null,
           item: null,
           q: null,
+          map: {
+            ...urlStateRef.current.map,
+            trail: trailId,
+            tour: null,
+            tourStep: null,
+          },
         },
         'push'
+      );
+    },
+    [commitUrlState]
+  );
+
+  const handleSelectMapTrail = useCallback(
+    (trailId: WalkingAdventureId | null) => {
+      commitUrlState(
+        {
+          map: {
+            ...urlStateRef.current.map,
+            trail: trailId,
+            ...(trailId ? { tour: null, tourStep: null } : {}),
+          },
+        },
+        'replace'
       );
     },
     [commitUrlState]
@@ -813,9 +881,10 @@ export default function App() {
     (landmarkId: string) => {
       setHasNavigatedTab(true);
       setStoryReaderState(null);
+      setLightboxState(null);
+      lightboxFileRef.current = null;
       setFocusRequestNonce((n) => n + 1);
       setAutoStartMapTour(false);
-      setActiveMapTrailId(null);
       commitUrlState(
         {
           tab: 'map',
@@ -823,6 +892,10 @@ export default function App() {
           story: null,
           item: landmarkId,
           q: null,
+          map: {
+            ...urlStateRef.current.map,
+            trail: null,
+          },
         },
         'push'
       );
@@ -890,8 +963,8 @@ export default function App() {
           ...urlStateRef.current.map,
           tour: hit.tourId,
           tourStep: hit.tourStep ?? 1,
+          trail: null,
         };
-        setActiveMapTrailId(null);
         commitUrlState(
           {
             tab: 'map',
@@ -1072,6 +1145,32 @@ export default function App() {
     [lightboxState, commitUrlState]
   );
 
+  const handleGalleryDecadeChange = useCallback(
+    (decade: string | null) => {
+      commitUrlState(
+        {
+          decade,
+          img: lightboxState?.item.file ?? null,
+        },
+        'replace'
+      );
+    },
+    [lightboxState, commitUrlState]
+  );
+
+  const handleGallerySourceChange = useCallback(
+    (source: string | null) => {
+      commitUrlState(
+        {
+          source,
+          img: lightboxState?.item.file ?? null,
+        },
+        'replace'
+      );
+    },
+    [lightboxState, commitUrlState]
+  );
+
   const handleResetGalleryFilters = useCallback(() => {
     commitUrlState(
       {
@@ -1079,6 +1178,8 @@ export default function App() {
         q: null,
         lic: 'All',
         geo: false,
+        decade: null,
+        source: null,
         sort: 'archive',
         img: lightboxState?.item.file ?? null,
       },
@@ -1472,30 +1573,44 @@ export default function App() {
           className="flex-1 w-full max-w-[1200px] mx-auto px-3.5 sm:px-6 lg:px-8 py-5 sm:py-7 pb-24 md:pb-8 space-y-6 focus:outline-none"
         >
           {isPrinting ? (
-            <PrintDossierView
-              lazyRetryTick={lazyRetryTick}
-              fallback={<TabLoadingFallback />}
-              onSelectImage={openLightbox}
-              onRetryLazy={handleRetryLazy}
-              overviewLazy={overviewLazy}
-              timelineLazy={timelineLazy}
-              terraceLazy={terraceLazy}
-              residentsLazy={residentsLazy}
-              pricesLazy={pricesLazy}
-              galleryLazy={galleryLazy}
-              historicMapPrintLazy={historicMapPrintLazy}
-              checklistLazy={checklistLazy}
-              sourcesLazy={sourcesLazy}
-              OverviewTab={OverviewTab}
-              TimelineTab={TimelineTab}
-              TerraceTab={TerraceTab}
-              ResidentsTab={ResidentsTab}
-              PricesTab={PricesTab}
-              GalleryView={GalleryView}
-              HistoricMapPrintSummary={HistoricMapPrintSummary}
-              ChecklistTab={ChecklistTab}
-              SourcesTab={SourcesTab}
-            />
+            printTrailId ? (
+              <TabErrorBoundary
+                resetKey={`print-trail-${printTrailId}`}
+                onRetry={() => handleRetryLazy(trailPrintLazy)}
+              >
+                <Suspense
+                  key={`print-trail-${printTrailId}-${lazyRetryTick}`}
+                  fallback={<TabLoadingFallback />}
+                >
+                  <TrailPrintSheet adventureId={printTrailId} />
+                </Suspense>
+              </TabErrorBoundary>
+            ) : (
+              <PrintDossierView
+                lazyRetryTick={lazyRetryTick}
+                fallback={<TabLoadingFallback />}
+                onSelectImage={openLightbox}
+                onRetryLazy={handleRetryLazy}
+                overviewLazy={overviewLazy}
+                timelineLazy={timelineLazy}
+                terraceLazy={terraceLazy}
+                residentsLazy={residentsLazy}
+                pricesLazy={pricesLazy}
+                galleryLazy={galleryLazy}
+                historicMapPrintLazy={historicMapPrintLazy}
+                checklistLazy={checklistLazy}
+                sourcesLazy={sourcesLazy}
+                OverviewTab={OverviewTab}
+                TimelineTab={TimelineTab}
+                TerraceTab={TerraceTab}
+                ResidentsTab={ResidentsTab}
+                PricesTab={PricesTab}
+                GalleryView={GalleryView}
+                HistoricMapPrintSummary={HistoricMapPrintSummary}
+                ChecklistTab={ChecklistTab}
+                SourcesTab={SourcesTab}
+              />
+            )
           ) : (
             <div
               role="tabpanel"
@@ -1524,6 +1639,7 @@ export default function App() {
                       onJumpToMapLandmark={handleJumpToMapLandmark}
                       onJumpToCompare={handleJumpToCompare}
                       onWalkTrailOnMap={handleWalkTrailOnMap}
+                      onPrintTrail={handlePrintTrail}
                       onOpenStory={openStoryReader}
                       initialQuery={sectionQuery}
                       onQueryChange={handleSectionQueryChange}
@@ -1586,6 +1702,10 @@ export default function App() {
                             onLicenceTierChange={handleGalleryLicenceChange}
                             geoOnly={galleryGeoOnly}
                             onGeoOnlyChange={handleGalleryGeoOnlyChange}
+                            decade={galleryDecade}
+                            onDecadeChange={handleGalleryDecadeChange}
+                            source={gallerySource}
+                            onSourceChange={handleGallerySourceChange}
                             onResetFilters={handleResetGalleryFilters}
                           />
                         )}
@@ -1618,7 +1738,7 @@ export default function App() {
                         onReturnToSearch={handleReturnToSearch}
                         autoStartTour={autoStartMapTour}
                         activeTrailId={activeMapTrailId}
-                        onSelectTrail={setActiveMapTrailId}
+                        onSelectTrail={handleSelectMapTrail}
                         initialMapParams={mapParams}
                         onMapStateChange={handleMapStateChange}
                       />

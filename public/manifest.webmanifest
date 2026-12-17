@@ -1,0 +1,25 @@
+{
+  "name": "Bucknall & the Caldon Canal — Local History on Foot",
+  "short_name": "Bucknall History",
+  "description": "Verified local history guide, interactive historic maps, and family walking trails for Bucknall, 962 Leek Road, and the Caldon Canal.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#F7F4EE",
+  "theme_color": "#9B3D26",
+  "lang": "en-GB",
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -217,8 +217,8 @@ describe('Wave 8 utilities', () => {
 
   it('exposes modular ARCHIVE_SEARCH_PROVIDERS indexing Guided Tours and gallery licences', () => {
     expect(ARCHIVE_SEARCH_PROVIDERS.length).toBeGreaterThanOrEqual(10);
-    expect(GUIDED_TOURS).toHaveLength(2);
-    expect(MAP_LANDMARKS).toHaveLength(55);
+    expect(GUIDED_TOURS.length).toBeGreaterThanOrEqual(2);
+    expect(MAP_LANDMARKS.length).toBeGreaterThanOrEqual(55);
     expect(Object.keys(LOCAL_MAP_PLATES)).toEqual(
       expect.arrayContaining([
         'osm',

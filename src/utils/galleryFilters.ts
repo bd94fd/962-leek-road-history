@@ -117,6 +117,73 @@ export function matchesGalleryEra(dateText: string, era: GalleryEraFacet): boole
 }
 
 /**
+ * Returns a decade label (e.g. '1960s') derived from `parseGalleryDateYear`, or `null` if unavailable.
+ */
+export function getGalleryItemDecade(dateText: string): string | null {
+  const year = parseGalleryDateYear(dateText);
+  if (year === null) return null;
+  const decadeStart = Math.floor(year / 10) * 10;
+  return `${decadeStart}s`;
+}
+
+/**
+ * Checks whether a specific decade (e.g. '1960s') falls within a coarse era facet.
+ */
+export function isDecadeCompatibleWithEra(decade: string, era: GalleryEraFacet): boolean {
+  if (era === 'All') return true;
+  const match = decade.match(/^(\d{4})s$/);
+  if (!match) return false;
+  const startYear = Number(match[1]);
+  switch (era) {
+    case 'pre-1900':
+      return startYear < 1900;
+    case '1900-1949':
+      return startYear >= 1900 && startYear <= 1940;
+    case '1950s-1960s':
+      return startYear >= 1950 && startYear <= 1960;
+    case '1970s-1990s':
+      return startYear >= 1970 && startYear <= 1990;
+    case '2000s-2020s':
+      return startYear >= 2000;
+  }
+}
+
+export interface GalleryFacetOption {
+  value: string;
+  count: number;
+}
+
+/**
+ * Returns sorted per-decade options (ascending chronologically) with plate counts.
+ */
+export function getGalleryDecadeOptions(items: readonly GalleryItem[]): GalleryFacetOption[] {
+  const counts = new Map<string, number>();
+  for (const item of items) {
+    const decade = getGalleryItemDecade(item.date);
+    if (!decade) continue;
+    counts.set(decade, (counts.get(decade) ?? 0) + 1);
+  }
+  return Array.from(counts.entries())
+    .map(([value, count]) => ({ value, count }))
+    .sort((a, b) => Number(a.value.slice(0, 4)) - Number(b.value.slice(0, 4)));
+}
+
+/**
+ * Returns sorted archive-source options (alphabetical en-GB) with plate counts.
+ */
+export function getGallerySourceOptions(items: readonly GalleryItem[]): GalleryFacetOption[] {
+  const counts = new Map<string, number>();
+  for (const item of items) {
+    const src = item.source.trim();
+    if (!src) continue;
+    counts.set(src, (counts.get(src) ?? 0) + 1);
+  }
+  return Array.from(counts.entries())
+    .map(([value, count]) => ({ value, count }))
+    .sort((a, b) => a.value.localeCompare(b.value, 'en-GB'));
+}
+
+/**
  * Reverse lookup mapping any gallery filename referenced by `LANDMARK_INDEX`
  * (primary `imageFile` or `secondaryImageFiles`) to its landmark ID.
  */

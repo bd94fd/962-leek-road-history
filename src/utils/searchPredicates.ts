@@ -16,16 +16,34 @@ export function normalizeQuery(query: string): string {
   return query.trim().toLowerCase();
 }
 
+export function tokenizeQuery(normalizedQuery: string): string[] {
+  const cleaned = normalizeQuery(normalizedQuery);
+  if (!cleaned) return [];
+  return cleaned.split(/\s+/).filter(Boolean);
+}
+
+/**
+ * Tokenized AND matcher: every whitespace-separated token in `normalizedQuery`
+ * must appear somewhere in `text` (case-insensitive).
+ */
+export function matchesQueryText(text: string, normalizedQuery: string): boolean {
+  const tokens = tokenizeQuery(normalizedQuery);
+  if (tokens.length === 0) return true;
+  const haystack = text.toLowerCase();
+  return tokens.every((token) => haystack.includes(token));
+}
+
 export function matchesTimelineQuery(ev: TimelineEvent, normalizedQuery: string): boolean {
   if (!normalizedQuery) return true;
-  return `${ev.year} ${ev.era} ${ev.title} ${ev.detail}`.toLowerCase().includes(normalizedQuery);
+  return matchesQueryText(`${ev.year} ${ev.era} ${ev.title} ${ev.detail}`, normalizedQuery);
 }
 
 export function matchesResidentQuery(r: ResidentRecord, normalizedQuery: string): boolean {
   if (!normalizedQuery) return true;
-  return `${r.oldNo} ${r.name} ${r.dates} ${r.tradeOrRole} ${r.biography} ${r.highlight ?? ''}`
-    .toLowerCase()
-    .includes(normalizedQuery);
+  return matchesQueryText(
+    `${r.oldNo} ${r.name} ${r.dates} ${r.tradeOrRole} ${r.biography} ${r.highlight ?? ''}`,
+    normalizedQuery
+  );
 }
 
 export function matchesModernResidentQuery(
@@ -33,37 +51,42 @@ export function matchesModernResidentQuery(
   normalizedQuery: string
 ): boolean {
   if (!normalizedQuery) return true;
-  return `${r.modernHouseNo} Leek Road Bay ${r.bayIndexFromRiver} ${r.addressAsRecorded ?? ''} ${r.parish ?? ''} ${r.name} ${r.dates} ${r.tradeOrRole} ${r.biography} ${r.highlight ?? ''} post-1950s`
-    .toLowerCase()
-    .includes(normalizedQuery);
+  return matchesQueryText(
+    `${r.modernHouseNo} Leek Road Bay ${r.bayIndexFromRiver} ${r.addressAsRecorded ?? ''} ${r.parish ?? ''} ${r.name} ${r.dates} ${r.tradeOrRole} ${r.biography} ${r.highlight ?? ''} post-1950s`,
+    normalizedQuery
+  );
 }
 
 export function matchesSaleQuery(row: TerraceSale, normalizedQuery: string): boolean {
   if (!normalizedQuery) return true;
-  return `${row.houseNo} ${row.area} ${row.epc} ${row.epcStatus ?? ''} ${row.epcValidUntil ?? ''} ${row.earliest} ${row.latest} ${row.notes}`
-    .toLowerCase()
-    .includes(normalizedQuery);
+  return matchesQueryText(
+    `${row.houseNo} ${row.area} ${row.epc} ${row.epcStatus ?? ''} ${row.epcValidUntil ?? ''} ${row.earliest} ${row.latest} ${row.notes}`,
+    normalizedQuery
+  );
 }
 
 export function matchesGalleryQuery(item: GalleryItem, normalizedQuery: string): boolean {
   if (!normalizedQuery) return true;
-  return `${item.caption} ${item.alt} ${item.category} ${item.source} ${item.date} ${item.creator ?? ''} ${item.license} ${item.archiveRef ?? ''} ${item.file}`
-    .toLowerCase()
-    .includes(normalizedQuery);
+  return matchesQueryText(
+    `${item.caption} ${item.alt} ${item.category} ${item.source} ${item.date} ${item.creator ?? ''} ${item.license} ${item.archiveRef ?? ''} ${item.file}`,
+    normalizedQuery
+  );
 }
 
 export function matchesLandmarkQuery(landmark: MapLandmark, normalizedQuery: string): boolean {
   if (!normalizedQuery) return true;
-  return `${landmark.title} ${landmark.shortTitle} ${landmark.category} ${landmark.gridRef} ${landmark.era} ${landmark.summary}`
-    .toLowerCase()
-    .includes(normalizedQuery);
+  return matchesQueryText(
+    `${landmark.title} ${landmark.shortTitle} ${landmark.category} ${landmark.gridRef} ${landmark.era} ${landmark.summary}`,
+    normalizedQuery
+  );
 }
 
 export function matchesChecklistQuery(item: ChecklistItem, normalizedQuery: string): boolean {
   if (!normalizedQuery) return true;
-  return `${item.priority} ${item.title} ${item.reference} ${item.detail}`
-    .toLowerCase()
-    .includes(normalizedQuery);
+  return matchesQueryText(
+    `${item.priority} ${item.title} ${item.reference} ${item.detail}`,
+    normalizedQuery
+  );
 }
 
 export function matchesUnconfirmedLeadQuery(
@@ -71,16 +94,18 @@ export function matchesUnconfirmedLeadQuery(
   normalizedQuery: string
 ): boolean {
   if (!normalizedQuery) return true;
-  return `${lead.title} ${lead.oldNo ?? ''} ${lead.parish} ${lead.repositoryCode} ${lead.archiveReference} ${lead.sourceCitation} ${lead.summary} ${lead.notes ?? ''}`
-    .toLowerCase()
-    .includes(normalizedQuery);
+  return matchesQueryText(
+    `${lead.title} ${lead.oldNo ?? ''} ${lead.parish} ${lead.repositoryCode} ${lead.archiveReference} ${lead.sourceCitation} ${lead.summary} ${lead.notes ?? ''}`,
+    normalizedQuery
+  );
 }
 
 export function matchesFollowUpTaskQuery(task: FollowUpTask, normalizedQuery: string): boolean {
   if (!normalizedQuery) return true;
-  return `${task.subject} ${task.relatedOldNo ?? ''} ${task.repositoryCode} ${task.archiveReference} ${task.sourceCitation} ${task.notes}`
-    .toLowerCase()
-    .includes(normalizedQuery);
+  return matchesQueryText(
+    `${task.subject} ${task.relatedOldNo ?? ''} ${task.repositoryCode} ${task.archiveReference} ${task.sourceCitation} ${task.notes}`,
+    normalizedQuery
+  );
 }
 
 export function matchesStoryQuery(
@@ -89,7 +114,8 @@ export function matchesStoryQuery(
   adventure?: StoryAdventureMetadata
 ): boolean {
   if (!normalizedQuery) return true;
-  return `${story.title} ${story.era} ${story.hook} ${story.paragraphs.join(' ')} ${story.spotToday} ${story.didYouKnow} ${story.landmark.title} ${adventure?.title ?? ''} ${adventure?.subtitle ?? ''} ${adventure?.description ?? ''}`
-    .toLowerCase()
-    .includes(normalizedQuery);
+  return matchesQueryText(
+    `${story.title} ${story.era} ${story.hook} ${story.paragraphs.join(' ')} ${story.spotToday} ${story.didYouKnow} ${story.landmark.title} ${adventure?.title ?? ''} ${adventure?.subtitle ?? ''} ${adventure?.description ?? ''}`,
+    normalizedQuery
+  );
 }
