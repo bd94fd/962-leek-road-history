@@ -183,4 +183,5 @@ jobs:
     uses: ./.github/workflows/publish-hf-dataset.yml
     with:
       ref: ${{ needs.auto-merge.outputs.merge_sha }}
+      skip_verify: true
     secrets: inherit

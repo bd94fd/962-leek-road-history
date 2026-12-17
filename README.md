@@ -34,10 +34,11 @@ npm run verify
 ### Verification, Asset & Build Commands
 - `npm run dev` — Start the Vite local development server.
 - `npm run preview` — Preview the production Vite build locally.
-- `npm run verify` — Run the full CI verification gate locally (`validate:records`, `typecheck`, `lint`, `format:check`, `check:assets`, `check:links`, `check:archive`, `test`, `build:bundle`, and `check:dist`) — 100% deterministic offline.
+- `npm run verify` — Run the full CI verification gate locally (`validate:records`, `typecheck`, `check`, `check:assets`, `check:links`, `check:archive`, `test`, `build:bundle`, and `check:dist`) — 100% deterministic offline.
 - `npm run validate:records` — Validate `src/data/archivalRecords.json` against `src/data/archivalRecords.schema.json` and provenance guardrails.
 - `npm run typecheck` — Run strict TypeScript typechecking (`tsc --noEmit`).
-- `npm run lint` — Run Biome strict linting (`biome lint --error-on-warnings .`) across `src/`, `scripts/`, `scripts/research/`, and `vite.config.ts`.
+- `npm run check` — Run unified Biome linting, formatting, and import-order checks (`biome check --error-on-warnings .`) across `src/`, `scripts/`, `scripts/research/`, `public/sw.js`, and `vite.config.ts`.
+- `npm run lint` — Run Biome strict linting (`biome lint --error-on-warnings .`) across `src/`, `scripts/`, `scripts/research/`, `public/sw.js`, and `vite.config.ts`.
 - `npm run format` — Auto-format tracked code and scripts with Biome (`biome format --write .`).
 - `npm run format:check` — Verify Biome formatting without modifying files (`biome format .`).
 - `npm run check:assets` — Validate `src/data/imageManifest.json` against `src/data/imageManifest.schema.json` and verify parity across `public/images/`, `public/images/optimized/`, `src/data/imageVariants.json`, `src/data/overviewData.ts`, `docs/962_leek_road_dossier.md` captions, `README.md`, and `DESIGN.md`.

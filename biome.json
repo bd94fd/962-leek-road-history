@@ -9,6 +9,7 @@
     "includes": [
       "src/**",
       "scripts/**",
+      "public/sw.js",
       "vite.config.ts",
       "!dist",
       "!node_modules",

@@ -446,7 +446,7 @@ export const LOCAL_STORIES: readonly LocalStory[] = [
     ],
     paragraphs: [
       'Two hundred years ago, travelling between Hanley, Bucknall, and Leek meant bumping over narrow, muddy lanes. In 1840, Parliament passed a special Turnpike Act to build a wide, straighter toll road right along the valley floor—creating the route we know as Leek Road today.',
-      'For more than a century, different stretches of the road went by different names: Abbey Road, Trent Terrace, and Abbey Terrace. Only in the 1950s and 1960s did Stoke-on-Trent Council stitch them all together into one long Leek Road with high numbers in the 900s and 1000s.',
+      'For more than a century, this stretch of road was known as Abbey Road, lined with named rows such as Trent Terrace and Abbey Terrace. In the early 1950s—recorded in Stoke-on-Trent’s official March 1955 street-renaming booklet, with property deeds and numbering records catching up across the post-war decades—the council absorbed Abbey Road and its terraces into one continuous Leek Road numbered in the 900s and 1000s.',
       'After the local steam trains stopped carrying passengers in 1956, colourful buses took over. This July 1979 photo catches a classic Stoniers bus climbing the hump of Ivy House Bridge on its run between Hanley and Bucknall.',
     ],
     spotToday:

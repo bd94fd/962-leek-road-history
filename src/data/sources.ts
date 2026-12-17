@@ -653,6 +653,29 @@ export const SOURCES = {
     sourceTier: 'secondary',
     archiveRef: 'Service No. 41423',
     url: 'https://www.findmypast.co.uk/discover/world-war-i/memorials/stoke-on-trent-staffordshire-13561/frank-proctor-41423',
+    accessNote:
+      "Findmypast's memorial profile flags its linked historical-record matches as AI-generated and awaiting original census verification.",
+  },
+  iwm_memorial_13561_nsr_arch: {
+    id: 'iwm_memorial_13561_nsr_arch',
+    label: 'IWM War Memorials Register 13561 (NSR Company Arch, Stoke-on-Trent Station)',
+    repository: 'Imperial War Museums',
+    sourceTier: 'primary',
+    archiveRef: 'IWM WMR 13561 ("F Proctor", Dorsetshire Regiment)',
+    url: 'https://memorials.iwm.org.uk/memorial/13561',
+    accessNote:
+      'North Staffordshire Railway Company Memorial Arch at Stoke-on-Trent station, unveiled 15 August 1922; literal bronze plaque inscription records "F Proctor" (Dorsetshire Regiment).',
+  },
+  smg_1919_st_pauls_railwaymen: {
+    id: 'smg_1919_st_pauls_railwaymen',
+    label:
+      "Science Museum Group 1998-9566 / 2009-7188 (14 May 1919 St Paul's Fallen Railwaymen Service)",
+    repository: 'Science Museum Group / National Railway Museum',
+    sourceTier: 'primary',
+    archiveRef: 'SMG 1998-9566 (co445435) & 2009-7188 (co8185602)',
+    url: 'https://collection.sciencemuseumgroup.org.uk/objects/co445435/st-pauls-cathedral-divine-service',
+    accessNote:
+      "14 May 1919 St Paul's Cathedral Order of Service booklet for fallen railwaymen (companion copy SMG 2009-7188 at https://collection.sciencemuseumgroup.org.uk/objects/co8185602/st-pauls-cathedral-divine-service-in-memory-of-those-railwaymen-who-laid-down-their-lives-for-their-country-in-the-great-war-1914-1918-wednesday-may-14th-1919). Nominal roll is not yet digitised in public IIIF; accessible via NRM Inreach.",
   },
   staffs_bmd: {
     id: 'staffs_bmd',

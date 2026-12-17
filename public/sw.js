@@ -59,7 +59,7 @@ self.addEventListener('fetch', (event) => {
     event.respondWith(
       fetch(request)
         .then((response) => {
-          if (response && response.ok) {
+          if (response?.ok) {
             const copy = response.clone();
             const cacheWrite = caches
               .open(APP_CACHE)
@@ -95,7 +95,7 @@ self.addEventListener('fetch', (event) => {
         cache.match(request).then((cached) => {
           const networkRefresh = fetch(request)
             .then((response) => {
-              if (response && response.ok) {
+              if (response?.ok) {
                 const copy = response.clone();
                 cache.put(request, copy).catch(() => {});
               }
@@ -123,7 +123,7 @@ self.addEventListener('fetch', (event) => {
         cache.match(request).then((cached) => {
           if (cached) return cached;
           return fetch(request).then((response) => {
-            if (response && response.ok) {
+            if (response?.ok) {
               const copy = response.clone();
               const cacheWrite = cache.put(request, copy).catch(() => {});
               if (typeof event.waitUntil === 'function') {
@@ -145,7 +145,7 @@ self.addEventListener('fetch', (event) => {
         cache.match(request).then((cached) => {
           if (cached) return cached;
           return fetch(request).then((response) => {
-            if (response && response.ok) {
+            if (response?.ok) {
               const copy = response.clone();
               const cacheWrite = cache
                 .put(request, copy)
