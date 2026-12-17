@@ -38,6 +38,8 @@ export const LANDMARK_INDEX: readonly LandmarkIndexEntry[] = [
     secondaryImageFiles: [
       'pasttrack_1963_bucknall_station_35675.png',
       'commons_2020_bucknall_northwood_station_6486867.jpg',
+      'commons_1962_biddulph_station_remains_1797404.jpg',
+      'commons_1962_black_bull_station_remains_1810541.jpg',
     ],
   },
   {
@@ -74,6 +76,12 @@ export const LANDMARK_INDEX: readonly LandmarkIndexEntry[] = [
     secondaryImageFiles: [
       'potteries_1880_os_hanley_bucknall_colliery.png',
       'pasttrack_1964_adderley_green_mineral_railway_38857.jpg',
+      'potteries_1925_adderley_green_colliery.jpg',
+      'commons_2006_berryhill_pithead_wheels_331953.jpg',
+      'commons_2015_berryhill_pithead_wheels_4769094.jpg',
+      'commons_2015_fenton_park_miners_poem_4769080.jpg',
+      'commons_2014_anchor_road_adderley_green_4068718.jpg',
+      'commons_2014_path_anchor_road_adderley_green_4068716.jpg',
       'coal_mine_entries_2026.png',
       'coal_shallow_workings_2026.png',
       'bgs_geology_st1_6at.png',
@@ -299,6 +307,12 @@ export const LANDMARK_INDEX: readonly LandmarkIndexEntry[] = [
     lat: 53.03358,
     lon: -2.1478,
     imageFile: 'commons_2011_course_disused_railway_bucknall_2483684.jpg',
+    secondaryImageFiles: [
+      'commons_2011_disused_railway_north_bucknall_2484131.jpg',
+      'commons_2011_disused_railway_north_bucknall_2484146.jpg',
+      'commons_2011_overgrown_railway_north_bucknall_2484242.jpg',
+      'commons_2020_biddulph_valley_railway_line_6483738.jpg',
+    ],
   },
   {
     id: 'abbey-lane-colliery-ground-1964',
@@ -348,6 +362,8 @@ export const LANDMARK_INDEX: readonly LandmarkIndexEntry[] = [
       'pasttrack_1964_sutton_dwellings_trust_abbey_hulton_33079.jpg',
       'commons_2013_greasley_road_abbey_hulton_3568375.jpg',
       'commons_2013_eaves_lane_abbey_hulton_3568354.jpg',
+      'commons_2014_dividy_road_bucknall_4068649.jpg',
+      'commons_2013_gladwyn_street_bucknall_3568463.jpg',
       'commons_1883_1894_os_six_inch_staffs_012_se.jpg',
     ],
   },
@@ -605,6 +621,30 @@ export const LANDMARK_INDEX: readonly LandmarkIndexEntry[] = [
       'pasttrack_1964_milton_aluminium_works_redhills_33196.jpg',
       'pasttrack_1964_stoke_leek_line_bullers_milton_33174.jpg',
       'commons_2011_canal_disused_railway_milton_2488125.jpg',
+    ],
+  },
+  {
+    id: 'northwood-park-hanley',
+    shortTitle: 'Northwood Park (1907)',
+    lat: 53.0309,
+    lon: -2.1626,
+    imageFile: 'potteries_1910_park_terrace_northwood_postcard.jpg',
+    secondaryImageFiles: [
+      'commons_2017_bucknall_old_road_northwood_5404973.jpg',
+      'commons_2017_dyke_street_northwood_5405134.jpg',
+      'commons_2015_monsal_grove_northwood_5579831.jpg',
+      'commons_2014_eaton_street_northwood_4279971.jpg',
+    ],
+  },
+  {
+    id: 'northwood-school-hanley',
+    shortTitle: 'Northwood School (1857–1971)',
+    lat: 53.0282,
+    lon: -2.1656,
+    imageFile: 'potteries_1957_northwood_junior_school.jpg',
+    secondaryImageFiles: [
+      'commons_2013_oak_street_northwood_3579086.jpg',
+      'commons_2014_turner_street_northwood_3856112.jpg',
     ],
   },
 ];

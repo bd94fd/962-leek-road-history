@@ -218,7 +218,7 @@ describe('Wave 8 utilities', () => {
   it('exposes modular ARCHIVE_SEARCH_PROVIDERS indexing Guided Tours and gallery licences', () => {
     expect(ARCHIVE_SEARCH_PROVIDERS.length).toBeGreaterThanOrEqual(10);
     expect(GUIDED_TOURS).toHaveLength(2);
-    expect(MAP_LANDMARKS).toHaveLength(53);
+    expect(MAP_LANDMARKS).toHaveLength(55);
     expect(Object.keys(LOCAL_MAP_PLATES)).toEqual(
       expect.arrayContaining([
         'osm',
@@ -392,7 +392,7 @@ describe('Wave 8 UI components', () => {
     ).toBeTruthy();
     await user.click(screen.getByRole('button', { name: /Filters & sort/i }));
     await user.click(screen.getByRole('button', { name: /1950s-1960s/i }));
-    expect(screen.getByText(/\d+ of 232 pictures/i)).toBeTruthy();
+    expect(screen.getByText(/\d+ of 251 pictures/i)).toBeTruthy();
 
     await user.click(screen.getByRole('button', { name: /All eras/i }));
     await user.click(screen.getByRole('button', { name: /Georeferenced only/i }));
