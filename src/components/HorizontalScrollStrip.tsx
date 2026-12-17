@@ -34,6 +34,7 @@ export function HorizontalScrollStrip({
 }: HorizontalScrollStripProps) {
   const scrollerRef = useRef<HTMLDivElement | null>(null);
   const hasMountedRef = useRef(false);
+  const [isOverflowing, setIsOverflowing] = useState(false);
   const [canScrollLeft, setCanScrollLeft] = useState(false);
   const [canScrollRight, setCanScrollRight] = useState(false);
 
@@ -42,10 +43,12 @@ export function HorizontalScrollStrip({
     if (!el) return;
     const maxScrollLeft = el.scrollWidth - el.clientWidth;
     if (maxScrollLeft <= SCROLL_TOLERANCE) {
+      setIsOverflowing(false);
       setCanScrollLeft(false);
       setCanScrollRight(false);
       return;
     }
+    setIsOverflowing(true);
     setCanScrollLeft(el.scrollLeft > SCROLL_TOLERANCE);
     setCanScrollRight(el.scrollLeft < maxScrollLeft - SCROLL_TOLERANCE);
   }, []);
@@ -107,48 +110,68 @@ export function HorizontalScrollStrip({
     syncScrollCues();
   };
 
-  return (
-    <div className={`relative min-w-0 ${className}`}>
-      <div
-        ref={scrollerRef}
-        onScroll={syncScrollCues}
-        className={`overflow-x-auto no-scrollbar ${alwaysScrollable ? '' : 'sm:overflow-visible '}${scrollerClassName}`}
-      >
-        {children}
-      </div>
+  const showFlankingButtons = isOverflowing;
 
-      {canScrollLeft && (
+  return (
+    <div className={`flex items-center gap-1.5 min-w-0 ${className}`}>
+      {showFlankingButtons && (
         <div
           data-testid="scroll-cue-left"
-          className={`print-hidden ${alwaysScrollable ? '' : 'sm:hidden '}pointer-events-none absolute inset-y-0 left-0 flex items-center pl-0.5 pr-5`}
-          style={{
-            background: `linear-gradient(to right, ${surfaceColor} 45%, transparent)`,
-          }}
+          className={`print-hidden ${alwaysScrollable ? '' : 'sm:hidden '}shrink-0 flex items-center`}
         >
           <button
             type="button"
+            disabled={!canScrollLeft}
             onClick={() => handleNudge(-1)}
             aria-label={`Scroll ${nudgeLabel} left`}
-            className="pointer-events-auto inline-flex items-center justify-center w-11 h-11 rounded-full bg-white/95 text-[#1E1C1A] border border-control-border shadow-xs hover:bg-[#EFEAE0] cursor-pointer"
+            className="inline-flex items-center justify-center w-11 h-11 rounded-full bg-white text-[#1E1C1A] border border-control-border shadow-xs hover:bg-[#EFEAE0] transition-colors cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-white"
           >
             <ChevronLeft className="w-4 h-4" aria-hidden="true" />
           </button>
         </div>
       )}
 
-      {canScrollRight && (
+      <div className="relative flex-1 min-w-0">
+        <div
+          ref={scrollerRef}
+          onScroll={syncScrollCues}
+          className={`overflow-x-auto no-scrollbar ${alwaysScrollable ? '' : 'sm:overflow-visible '}${scrollerClassName}`}
+        >
+          {children}
+        </div>
+
+        {canScrollLeft && (
+          <div
+            aria-hidden="true"
+            className={`print-hidden ${alwaysScrollable ? '' : 'sm:hidden '}pointer-events-none absolute inset-y-0 left-0 w-5`}
+            style={{
+              background: `linear-gradient(to right, ${surfaceColor}, transparent)`,
+            }}
+          />
+        )}
+
+        {canScrollRight && (
+          <div
+            aria-hidden="true"
+            className={`print-hidden ${alwaysScrollable ? '' : 'sm:hidden '}pointer-events-none absolute inset-y-0 right-0 w-5`}
+            style={{
+              background: `linear-gradient(to left, ${surfaceColor}, transparent)`,
+            }}
+          />
+        )}
+      </div>
+
+      {showFlankingButtons && (
         <div
           data-testid="scroll-cue-right"
-          className={`print-hidden ${alwaysScrollable ? '' : 'sm:hidden '}pointer-events-none absolute inset-y-0 right-0 flex items-center pl-5 pr-0.5`}
-          style={{
-            background: `linear-gradient(to left, ${surfaceColor} 45%, transparent)`,
-          }}
+          className={`print-hidden ${alwaysScrollable ? '' : 'sm:hidden '}shrink-0 flex items-center`}
         >
           <button
             type="button"
+            disabled={!canScrollRight}
             onClick={() => handleNudge(1)}
             aria-label={`Scroll ${nudgeLabel} right`}
-            className="pointer-events-auto inline-flex items-center justify-center w-11 h-11 rounded-full bg-white/95 text-[#1E1C1A] border border-control-border shadow-xs hover:bg-[#EFEAE0] cursor-pointer"
+            className="inline-flex items-center justify-center w-11 h-11 rounded-full bg-white text-[#1E1C1A] border border-control-border shadow-xs hover:bg-[#EFEAE0] transition-colors cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-white"
           >
             <ChevronRight className="w-4 h-4" aria-hidden="true" />
           </button>

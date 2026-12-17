@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import axe from 'axe-core';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
@@ -9,6 +9,7 @@ import GalleryView from '../components/GalleryView';
 import ImageComparisonViewer from '../components/ImageComparisonViewer';
 import LightboxModal from '../components/LightboxModal';
 import PricesTab from '../components/PricesTab';
+import { PrintModeContext } from '../components/PrintModeContext';
 import SourcesTab from '../components/SourcesTab';
 import StoryReaderModal from '../components/StoryReaderModal';
 import TerraceTab from '../components/TerraceTab';
@@ -73,18 +74,57 @@ describe('Wave 12 Rollout — UI Ergonomics, Sources, Lightbox, Copy, Search & W
     expect(screen.getByRole('heading', { level: 2, name: /Sources & Repositories/i })).toBeTruthy();
 
     const totalSources = Object.keys(SOURCES).length;
-    expect(screen.getByText(new RegExp(`Showing ${totalSources} of ${totalSources}`))).toBeTruthy();
+    expect(screen.getByText(new RegExp(`Showing 1–25 of ${totalSources} sources`))).toBeTruthy();
+    const initialCards = document.querySelectorAll('article[data-record-id]');
+    expect(initialCards.length).toBe(25);
+    expect(initialCards[0].querySelector('.flex-col.sm\\:flex-row')).toBeTruthy();
 
-    // Filter by Primary tier
+    // Every rendered accessNote paragraph uses 15px leading-relaxed instead of text-xs
+    const accessNoteParagraphs = Array.from(document.querySelectorAll('article p'));
+    expect(accessNoteParagraphs.length).toBeGreaterThan(0);
+    for (const p of accessNoteParagraphs) {
+      expect(p.className).toContain('text-[15px]');
+      expect(p.className).toContain('leading-relaxed');
+      expect(p.className).not.toContain('text-xs');
+    }
+
+    // Pagination Next/Previous controls work and filter changes reset to page 1
+    const prevBtn = screen.getByRole('button', { name: 'Previous' }) as HTMLButtonElement;
+    const nextBtn = screen.getByRole('button', { name: 'Next' }) as HTMLButtonElement;
+    expect(prevBtn.disabled).toBe(true);
+    expect(nextBtn.disabled).toBe(false);
+    await user.click(nextBtn);
+    expect(screen.getByText(new RegExp(`Showing 26–50 of ${totalSources} sources`))).toBeTruthy();
+    expect(prevBtn.disabled).toBe(false);
+
+    // Filter by Primary tier resets pagination back to page 1
     await user.click(screen.getByRole('button', { name: /^Primary \(/i }));
     const primaryCount = Object.values(SOURCES).filter((s) => s.sourceTier === 'primary').length;
-    expect(screen.getByText(new RegExp(`Showing ${primaryCount} of ${totalSources}`))).toBeTruthy();
+    expect(screen.getByText(new RegExp(`Showing 1–25 of ${primaryCount} sources`))).toBeTruthy();
 
     // Copy citation in Chicago style
     await user.click(screen.getByRole('button', { name: 'Chicago' }));
     const copyButtons = screen.getAllByRole('button', { name: /Copy CHICAGO citation for/i });
     await user.click(copyButtons[0]);
     expect(writeText).toHaveBeenCalledTimes(1);
+
+    // Focusing a deep source record automatically switches to its page
+    cleanup();
+    const allSourcesList = Object.values(SOURCES);
+    const deepSource = allSourcesList[60];
+    render(<SourcesTab focusedItemId={`source-${deepSource.id}`} focusRequestNonce={1} />);
+    expect(screen.getByText(new RegExp(`Showing 51–75 of ${totalSources} sources`))).toBeTruthy();
+    expect(document.querySelector(`[data-record-id="source-${deepSource.id}"]`)).toBeTruthy();
+
+    // PrintModeContext bypasses pagination and renders all sources
+    cleanup();
+    render(
+      <PrintModeContext value={true}>
+        <SourcesTab />
+      </PrintModeContext>
+    );
+    expect(document.querySelectorAll('article[data-record-id]').length).toBe(totalSources);
+    expect(screen.queryByRole('navigation', { name: 'Sources pagination' })).toBeNull();
 
     // Global search indexes Sources with inline-expand overflow
     const sourceGroups = searchArchive('Historic England');
@@ -233,15 +273,22 @@ describe('Wave 12 Rollout — UI Ergonomics, Sources, Lightbox, Copy, Search & W
     await expectNoAxeViolations(container, ['aria-required-children', 'aria-required-parent']);
   });
 
-  it('Workstream 6: PricesTab chart exposes role="group", overflow-x-auto, wide viewBox, and visible focus on circles; axe-core passes label-content-name-mismatch across key components', async () => {
+  it('Workstream 6: PricesTab chart exposes role="group", responsive viewBox without overflow-x-auto, 12px SVG labels, and visible focus on circles; axe-core passes label-content-name-mismatch across key components', async () => {
     const { unmount: unmountPrices } = render(<PricesTab />);
     const chartSvg = screen.getByRole('group', {
       name: /962 Leek Road and Trent Terrace Sold-Price Trend/i,
     });
-    expect(chartSvg.closest('.overflow-x-auto')).toBeTruthy();
+    expect(chartSvg.closest('.overflow-x-auto')).toBeNull();
+    expect((chartSvg as HTMLElement).style.minWidth).toBe('');
     const viewBox = chartSvg.getAttribute('viewBox') ?? '';
     const svgWidth = Number(viewBox.split(' ')[2]);
-    expect(svgWidth).toBeGreaterThanOrEqual(480);
+    expect(svgWidth).toBeGreaterThanOrEqual(240);
+
+    const svgTexts = Array.from(chartSvg.querySelectorAll('text'));
+    expect(svgTexts.length).toBeGreaterThan(0);
+    for (const textNode of svgTexts) {
+      expect(Number(textNode.getAttribute('font-size'))).toBeGreaterThanOrEqual(12);
+    }
 
     const circleTargets = chartSvg.querySelectorAll('circle[tabindex="0"]');
     expect(circleTargets.length).toBeGreaterThan(0);

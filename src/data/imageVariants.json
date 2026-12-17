@@ -13,14 +13,14 @@
   },
   "bfa_1931_epw036109_hanley.png": {
     "width": 579,
-    "height": 442,
+    "height": 390,
     "profile": "photo",
-    "full": "/images/optimized/bfa_1931_epw036109_hanley.full.099c557f.webp",
-    "thumbNative": "/images/optimized/bfa_1931_epw036109_hanley.thumb.5419c2b4.webp",
-    "w480": "/images/optimized/bfa_1931_epw036109_hanley.480w.dadde309.webp",
+    "full": "/images/optimized/bfa_1931_epw036109_hanley.full.f322b202.webp",
+    "thumbNative": "/images/optimized/bfa_1931_epw036109_hanley.thumb.0cb73742.webp",
+    "w480": "/images/optimized/bfa_1931_epw036109_hanley.480w.1a096b58.webp",
     "avif": {
-      "thumbNative": "/images/optimized/bfa_1931_epw036109_hanley.thumb.5012f9a9.avif",
-      "w480": "/images/optimized/bfa_1931_epw036109_hanley.480w.f1973a20.avif"
+      "thumbNative": "/images/optimized/bfa_1931_epw036109_hanley.thumb.0fbe044a.avif",
+      "w480": "/images/optimized/bfa_1931_epw036109_hanley.480w.7e862025.avif"
     }
   },
   "bfa_1931_epw036110_trent_sanitary_works_east.jpg": {
@@ -99,18 +99,17 @@
     }
   },
   "bgs_geology_st1_6at.png": {
-    "width": 1280,
-    "height": 886,
+    "width": 700,
+    "height": 627,
     "profile": "photo",
-    "full": "/images/optimized/bgs_geology_st1_6at.full.ee6f908e.webp",
-    "w480": "/images/optimized/bgs_geology_st1_6at.480w.b45355fc.webp",
-    "w640": "/images/optimized/bgs_geology_st1_6at.640w.8590be94.webp",
-    "w800": "/images/optimized/bgs_geology_st1_6at.800w.86b97e69.webp",
+    "full": "/images/optimized/bgs_geology_st1_6at.full.6b14524b.webp",
+    "thumbNative": "/images/optimized/bgs_geology_st1_6at.thumb.d91bc841.webp",
+    "w480": "/images/optimized/bgs_geology_st1_6at.480w.d82f8ce9.webp",
+    "w640": "/images/optimized/bgs_geology_st1_6at.640w.f6ec069f.webp",
     "avif": {
-      "full": "/images/optimized/bgs_geology_st1_6at.full.e59333ce.avif",
-      "w480": "/images/optimized/bgs_geology_st1_6at.480w.1b87ace9.avif",
-      "w640": "/images/optimized/bgs_geology_st1_6at.640w.0e0222d1.avif",
-      "w800": "/images/optimized/bgs_geology_st1_6at.800w.c64478d3.avif"
+      "thumbNative": "/images/optimized/bgs_geology_st1_6at.thumb.18c212b6.avif",
+      "w480": "/images/optimized/bgs_geology_st1_6at.480w.e367a004.avif",
+      "w640": "/images/optimized/bgs_geology_st1_6at.640w.ed671c6e.avif"
     }
   },
   "coal_mine_entries_2026.png": {
@@ -2520,19 +2519,19 @@
     }
   },
   "epc_962_leek_road.png": {
-    "width": 1264,
-    "height": 457,
+    "width": 1024,
+    "height": 322,
     "profile": "document-lossless",
-    "full": "/images/optimized/epc_962_leek_road.full.a2bcc3e6.webp",
-    "thumbNative": "/images/optimized/epc_962_leek_road.thumb.5cd5430f.webp",
-    "w480": "/images/optimized/epc_962_leek_road.480w.f125760e.webp",
-    "w640": "/images/optimized/epc_962_leek_road.640w.149fb0c1.webp",
-    "w800": "/images/optimized/epc_962_leek_road.800w.c1fd69a5.webp",
+    "full": "/images/optimized/epc_962_leek_road.full.24d1f9de.webp",
+    "thumbNative": "/images/optimized/epc_962_leek_road.thumb.11bf8cac.webp",
+    "w480": "/images/optimized/epc_962_leek_road.480w.9efb3151.webp",
+    "w640": "/images/optimized/epc_962_leek_road.640w.d9695f76.webp",
+    "w800": "/images/optimized/epc_962_leek_road.800w.741a972f.webp",
     "avif": {
-      "thumbNative": "/images/optimized/epc_962_leek_road.thumb.1d5c2070.avif",
-      "w480": "/images/optimized/epc_962_leek_road.480w.0b1e55f3.avif",
-      "w640": "/images/optimized/epc_962_leek_road.640w.25856e47.avif",
-      "w800": "/images/optimized/epc_962_leek_road.800w.be55af56.avif"
+      "thumbNative": "/images/optimized/epc_962_leek_road.thumb.b51a498b.avif",
+      "w480": "/images/optimized/epc_962_leek_road.480w.bff99cb1.avif",
+      "w640": "/images/optimized/epc_962_leek_road.640w.39763e66.avif",
+      "w800": "/images/optimized/epc_962_leek_road.800w.35e30592.avif"
     }
   },
   "facade_1018_end_terrace.png": {
@@ -2662,17 +2661,13 @@
     }
   },
   "michelin_1938_mayor_timmis.png": {
-    "width": 680,
+    "width": 480,
     "height": 454,
     "profile": "document-lossless",
-    "full": "/images/optimized/michelin_1938_mayor_timmis.full.fa169cd4.webp",
-    "thumbNative": "/images/optimized/michelin_1938_mayor_timmis.thumb.de187810.webp",
-    "w480": "/images/optimized/michelin_1938_mayor_timmis.480w.bf12500c.webp",
-    "w640": "/images/optimized/michelin_1938_mayor_timmis.640w.8a54612e.webp",
+    "full": "/images/optimized/michelin_1938_mayor_timmis.full.fa625833.webp",
+    "thumbNative": "/images/optimized/michelin_1938_mayor_timmis.thumb.f1994881.webp",
     "avif": {
-      "thumbNative": "/images/optimized/michelin_1938_mayor_timmis.thumb.47d3a7a8.avif",
-      "w480": "/images/optimized/michelin_1938_mayor_timmis.480w.f699fcd5.avif",
-      "w640": "/images/optimized/michelin_1938_mayor_timmis.640w.44cdfc8d.avif"
+      "thumbNative": "/images/optimized/michelin_1938_mayor_timmis.thumb.f5047a84.avif"
     }
   },
   "nls_1874_1890_os_six_inch_staffs_xii_sw_corridor.png": {
@@ -4286,49 +4281,47 @@
   },
   "sabre_1960_one_inch.png": {
     "width": 976,
-    "height": 805,
+    "height": 702,
     "profile": "photo",
-    "full": "/images/optimized/sabre_1960_one_inch.full.7659f016.webp",
-    "w480": "/images/optimized/sabre_1960_one_inch.480w.3db9f11c.webp",
-    "w640": "/images/optimized/sabre_1960_one_inch.640w.35f215fa.webp",
-    "w800": "/images/optimized/sabre_1960_one_inch.800w.75bfebdd.webp",
+    "full": "/images/optimized/sabre_1960_one_inch.full.c58267c1.webp",
+    "w480": "/images/optimized/sabre_1960_one_inch.480w.0b5ee4dc.webp",
+    "w640": "/images/optimized/sabre_1960_one_inch.640w.c48b85a6.webp",
+    "w800": "/images/optimized/sabre_1960_one_inch.800w.aaf6161f.webp",
     "avif": {
-      "full": "/images/optimized/sabre_1960_one_inch.full.0a809643.avif",
-      "w480": "/images/optimized/sabre_1960_one_inch.480w.2ed2c9b1.avif",
-      "w640": "/images/optimized/sabre_1960_one_inch.640w.d0037e3e.avif",
-      "w800": "/images/optimized/sabre_1960_one_inch.800w.905fc51d.avif"
+      "full": "/images/optimized/sabre_1960_one_inch.full.6d99bbb6.avif",
+      "w480": "/images/optimized/sabre_1960_one_inch.480w.100ba314.avif",
+      "w640": "/images/optimized/sabre_1960_one_inch.640w.237d1b68.avif",
+      "w800": "/images/optimized/sabre_1960_one_inch.800w.3f27e51a.avif"
     }
   },
   "tithe_1840s_finney_plots.png": {
     "width": 1250,
-    "height": 397,
+    "height": 162,
     "profile": "document-lossless",
-    "full": "/images/optimized/tithe_1840s_finney_plots.full.0e4259fb.webp",
-    "thumbNative": "/images/optimized/tithe_1840s_finney_plots.thumb.2ea2a78c.webp",
-    "w480": "/images/optimized/tithe_1840s_finney_plots.480w.7294eb4e.webp",
-    "w640": "/images/optimized/tithe_1840s_finney_plots.640w.a053a1fc.webp",
-    "w800": "/images/optimized/tithe_1840s_finney_plots.800w.e29aa040.webp",
+    "full": "/images/optimized/tithe_1840s_finney_plots.full.ca73ebaa.webp",
+    "thumbNative": "/images/optimized/tithe_1840s_finney_plots.thumb.73a7caf0.webp",
+    "w480": "/images/optimized/tithe_1840s_finney_plots.480w.cb8f9224.webp",
+    "w640": "/images/optimized/tithe_1840s_finney_plots.640w.48da3af0.webp",
+    "w800": "/images/optimized/tithe_1840s_finney_plots.800w.5d78c808.webp",
     "avif": {
-      "thumbNative": "/images/optimized/tithe_1840s_finney_plots.thumb.d1ce9c36.avif",
-      "w480": "/images/optimized/tithe_1840s_finney_plots.480w.e8ee6d74.avif",
-      "w640": "/images/optimized/tithe_1840s_finney_plots.640w.c4bfaddd.avif",
-      "w800": "/images/optimized/tithe_1840s_finney_plots.800w.4cdc320d.avif"
+      "thumbNative": "/images/optimized/tithe_1840s_finney_plots.thumb.c26565f0.avif",
+      "w480": "/images/optimized/tithe_1840s_finney_plots.480w.7d8fbd0d.avif",
+      "w640": "/images/optimized/tithe_1840s_finney_plots.640w.1ebc4444.avif",
+      "w800": "/images/optimized/tithe_1840s_finney_plots.800w.aabc731b.avif"
     }
   },
   "tna_ir132_6_bucknall.png": {
-    "width": 1228,
-    "height": 365,
+    "width": 790,
+    "height": 260,
     "profile": "document-lossless",
-    "full": "/images/optimized/tna_ir132_6_bucknall.full.2e22d118.webp",
-    "thumbNative": "/images/optimized/tna_ir132_6_bucknall.thumb.b12c81fb.webp",
-    "w480": "/images/optimized/tna_ir132_6_bucknall.480w.fc4d7ffb.webp",
-    "w640": "/images/optimized/tna_ir132_6_bucknall.640w.5087698d.webp",
-    "w800": "/images/optimized/tna_ir132_6_bucknall.800w.0d29e9d0.webp",
+    "full": "/images/optimized/tna_ir132_6_bucknall.full.ddd7004a.webp",
+    "thumbNative": "/images/optimized/tna_ir132_6_bucknall.thumb.2ca44d04.webp",
+    "w480": "/images/optimized/tna_ir132_6_bucknall.480w.499efa6b.webp",
+    "w640": "/images/optimized/tna_ir132_6_bucknall.640w.447af7ec.webp",
     "avif": {
-      "thumbNative": "/images/optimized/tna_ir132_6_bucknall.thumb.ff4adb24.avif",
-      "w480": "/images/optimized/tna_ir132_6_bucknall.480w.5d8c42c5.avif",
-      "w640": "/images/optimized/tna_ir132_6_bucknall.640w.519e6d1f.avif",
-      "w800": "/images/optimized/tna_ir132_6_bucknall.800w.3352e809.avif"
+      "thumbNative": "/images/optimized/tna_ir132_6_bucknall.thumb.18d1cbe6.avif",
+      "w480": "/images/optimized/tna_ir132_6_bucknall.480w.9e1e713b.avif",
+      "w640": "/images/optimized/tna_ir132_6_bucknall.640w.e2fb5730.avif"
     }
   }
 }

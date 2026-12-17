@@ -422,6 +422,50 @@ describe('scripts/optimize-images.mjs — concurrency, incremental cache, --forc
       expect(osmCrop.left + osmCrop.width).toBeLessThanOrEqual(1230);
     }
 
+    // Tightened portal-chrome bounds for the 7 Wave 17 archival plates
+    expect(PORTAL_CHROME_CROPS['epc_962_leek_road.png']).toMatchObject({
+      left: 120,
+      top: 390,
+      width: 1024,
+      height: 322,
+    });
+    expect(PORTAL_CHROME_CROPS['bfa_1931_epw036109_hanley.png']).toMatchObject({
+      left: 344,
+      top: 322,
+      width: 579,
+      height: 390,
+    });
+    expect(PORTAL_CHROME_CROPS['michelin_1938_mayor_timmis.png']).toMatchObject({
+      left: 10,
+      top: 258,
+      width: 480,
+      height: 454,
+    });
+    expect(PORTAL_CHROME_CROPS['tithe_1840s_finney_plots.png']).toMatchObject({
+      left: 10,
+      top: 550,
+      width: 1250,
+      height: 162,
+    });
+    expect(PORTAL_CHROME_CROPS['tna_ir132_6_bucknall.png']).toMatchObject({
+      left: 445,
+      top: 448,
+      width: 790,
+      height: 260,
+    });
+    expect(PORTAL_CHROME_CROPS['sabre_1960_one_inch.png']).toMatchObject({
+      left: 304,
+      top: 145,
+      width: 976,
+      height: 702,
+    });
+    expect(PORTAL_CHROME_CROPS['bgs_geology_st1_6at.png']).toMatchObject({
+      left: 290,
+      top: 323,
+      width: 700,
+      height: 627,
+    });
+
     // Unknown file and mismatched dimensions return null safely
     expect(resolveExplicitCrop('unknown_file.png', 1280, 712)).toBeNull();
     expect(resolveExplicitCrop('epc_962_leek_road.png', 600, 400)).toBeNull();

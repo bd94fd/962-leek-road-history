@@ -787,21 +787,29 @@ const GalleryView = memo(function GalleryView({
                     <p className="text-copy-value font-medium text-[#1E1C1A] line-clamp-2">
                       {item.caption}
                     </p>
-                    <p
-                      title={`${item.date}${item.source ? ` · ${item.source}` : ''}`}
-                      className="mt-auto pt-0.5 text-copy-meta text-[#57524C] truncate"
-                    >
-                      <span className="font-semibold text-[#9E3B2E]">{item.date}</span>
-                      {item.source ? ` · ${item.source}` : ''}
-                    </p>
-                    <div className="relative z-10 flex flex-nowrap items-center justify-between gap-1.5 pt-1 min-w-0">
-                      <span
-                        title={licenceBadge}
-                        className="text-[10px] font-mono-ref px-1.5 py-0.5 rounded bg-[#F7F4EE] text-[#57524C] border border-[#DFD8CC] truncate min-w-0"
-                      >
-                        {licenceBadge}
-                      </span>
-                      <div className="print-hidden flex flex-nowrap items-center gap-1 shrink-0">
+                    <div className="mt-auto pt-0.5 space-y-1">
+                      <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
+                        <span className="text-xs font-mono-ref font-semibold text-[#9E3B2E]">
+                          {item.date}
+                        </span>
+                        <span
+                          title={licenceBadge}
+                          className="text-[10px] font-mono-ref px-1.5 py-0.5 rounded bg-[#F7F4EE] text-[#57524C] border border-[#DFD8CC] whitespace-nowrap shrink-0"
+                        >
+                          {licenceBadge}
+                        </span>
+                      </div>
+                      {item.source && (
+                        <p
+                          title={item.source}
+                          className="text-xs leading-snug text-[#57524C] line-clamp-2"
+                        >
+                          {item.source}
+                        </p>
+                      )}
+                    </div>
+                    {(comparisonPair || (landmarkId && onJumpToMap)) && (
+                      <div className="print-hidden relative z-10 flex flex-wrap items-center gap-1.5 pt-1">
                         {comparisonPair && (
                           <button
                             type="button"
@@ -833,7 +841,7 @@ const GalleryView = memo(function GalleryView({
                           </button>
                         )}
                       </div>
-                    </div>
+                    )}
                   </figcaption>
                 </figure>
               );

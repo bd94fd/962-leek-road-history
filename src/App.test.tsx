@@ -551,12 +551,13 @@ describe('962 Leek Road House History Archive — core shell, navigation & Explo
     expect(keyFactsDls[1].className).toContain('grid-cols-1');
     expect(keyFactsDls[1].className).toContain('sm:grid-cols-2');
 
-    // Hero citation links render single-row truncated labels with full-label title tooltips
+    // Hero citation links wrap cleanly across multiple lines with full-label title tooltips
     const heroLinks = within(keyFactsDls[0] as HTMLElement).getAllByRole('link');
     expect(heroLinks.length).toBeGreaterThan(0);
     for (const link of heroLinks) {
       expect(link.getAttribute('title')).toBeTruthy();
-      expect(link.querySelector('.truncate')).toBeTruthy();
+      expect(link.className).toContain('whitespace-normal');
+      expect(link.querySelector('.truncate')).toBeNull();
     }
   });
 
