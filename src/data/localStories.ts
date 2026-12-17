@@ -525,6 +525,9 @@ export const LOCAL_STORIES: readonly LocalStory[] = [
       'commons_2011_caldon_canal_near_northwood_2483474.jpg',
       'commons_2019_caldon_canal_east_northwood_6342032.jpg',
       'commons_2017_hulton_abbey_5487625.jpg',
+      'pasttrack_1964_hulton_abbey_33113.jpg',
+      'potteries_1957_northwood_junior_school.jpg',
+      'commons_1993_ivy_house_lift_bridge_604014.jpg',
     ],
     paragraphs: [
       'Within a short walk of Trent Terrace, seven official statutory heritage designations protect the physical evidence of Bucknall and Northwood’s past. Closest of all is the Caldon Canal Conservation Area (Ref 21, Entity 44014432), designated by Stoke-on-Trent City Council to safeguard the historic bridges, locks, and brick towpath boundaries less than 500 metres west of Leek Road.',

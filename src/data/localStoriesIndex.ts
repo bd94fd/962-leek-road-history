@@ -210,7 +210,7 @@ const STORY_SUMMARY_BASES: readonly LocalStorySummaryBase[] = [
     era: '1223–2022',
     landmarkId: 'caldon-canal-cromer-road-bridge',
     heroImageFile: 'commons_2011_cromer_road_bridge_northwood_2483507.jpg',
-    plateCount: 4,
+    plateCount: 7,
     lat: 53.028031,
     lon: -2.157767,
   },

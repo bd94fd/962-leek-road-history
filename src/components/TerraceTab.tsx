@@ -26,6 +26,7 @@ import {
 } from '../utils/recordIds';
 import { matchesQueryText, normalizeQuery } from '../utils/searchPredicates';
 import { CitationList, PrintModeContext } from './CitationList';
+import { EmptyFilterState } from './EmptyFilterState';
 import { EvidencePills } from './EvidencePills';
 import { ResponsivePicture } from './ResponsivePicture';
 import { SearchInput } from './SearchInput';
@@ -435,7 +436,7 @@ export default function TerraceTab({
             label="Filter terrace bays by house number, block, or EPC"
             value={keyword}
             onChange={handleKeywordChange}
-            placeholder="Filter bays by house number (e.g. 962), block, or EPC…"
+            placeholder="Filter bays or EPC…"
             clearLabel="Clear terrace filter"
           />
           {matchingBayLabels && (
@@ -481,398 +482,430 @@ export default function TerraceTab({
           </div>
         )}
 
-        {/* Interactive Linear Terrace Strip with Explicit Central Passage Divider */}
-        <div className="space-y-4 pt-1">
-          <div>
-            <span className="block text-xs font-mono-ref uppercase text-[#57524C] mb-1.5">
-              Southern Block · River Trent Bridge End → Central Passage ({SOUTH_BLOCK.length} bays)
-            </span>
-            <div className="relative">
-              {/* biome-ignore lint/a11y/useSemanticElements: scrollable bay strip exposes ARIA region landmark */}
-              <div
-                ref={southStripRef}
-                role="region"
-                aria-label="Southern block terrace bays"
-                // biome-ignore lint/a11y/noNoninteractiveTabindex: horizontally scrollable region must be keyboard focusable
-                tabIndex={0}
-                onScroll={() => syncStripFades(southStripRef.current, setSouthFades)}
-                className="relative overflow-x-auto pb-2"
-              >
-                <div className="flex items-stretch gap-1.5 lg:gap-1 w-max lg:w-full lg:grid lg:grid-cols-21">
-                  {southBays.map(renderBayButton)}
-                </div>
-              </div>
-              {southFades.left && (
-                <div
-                  aria-hidden="true"
-                  data-testid="south-strip-fade-left"
-                  className="print-hidden lg:hidden pointer-events-none absolute inset-y-0 left-0 w-8 bg-gradient-to-r from-white to-transparent"
-                />
-              )}
-              {southFades.right && (
-                <div
-                  aria-hidden="true"
-                  data-testid="south-strip-fade-right"
-                  className="print-hidden lg:hidden pointer-events-none absolute inset-y-0 right-0 w-8 bg-gradient-to-l from-white to-transparent"
-                />
-              )}
-            </div>
-          </div>
-
-          {/* Explicit Central Passage Divider */}
-          <div
-            ref={passageRef}
-            data-record-id={TERRACE_PASSAGE_RECORD_ID}
-            tabIndex={-1}
-            className={`scroll-target-record py-1 rounded-lg transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2B3A4A] ${
-              isPassageFocused ? 'bg-[#9E3B2E]/10 ring-2 ring-[#9E3B2E] px-2' : ''
-            }`}
-          >
-            {/* biome-ignore lint/a11y/useSemanticElements: labeled visual divider with child text cannot use void <hr> */}
-            <div
-              className="flex items-center gap-3"
-              role="separator"
-              aria-label="Central Passage between 978 and 980"
-            >
-              <div className="h-px flex-1 bg-[#8C8377]/60" />
-              <span className="text-xs font-mono-ref uppercase tracking-wider px-3 py-1 rounded-full bg-[#EFEAE0] text-[#2B3A4A] border border-[#8C8377]">
-                Central Passage · Between No. 978 &amp; No. 980
-              </span>
-              <div className="h-px flex-1 bg-[#8C8377]/60" />
-            </div>
-          </div>
-
-          <div>
-            <span className="block text-xs font-mono-ref uppercase text-[#57524C] mb-1.5">
-              Northern Block · Central Passage → Heath House Lane ({NORTH_BLOCK.length} houses)
-            </span>
-            <div className="relative">
-              {/* biome-ignore lint/a11y/useSemanticElements: scrollable bay strip exposes ARIA region landmark */}
-              <div
-                ref={northStripRef}
-                role="region"
-                aria-label="Northern block terrace bays"
-                // biome-ignore lint/a11y/noNoninteractiveTabindex: horizontally scrollable region must be keyboard focusable
-                tabIndex={0}
-                onScroll={() => syncStripFades(northStripRef.current, setNorthFades)}
-                className="relative overflow-x-auto pb-2"
-              >
-                <div className="flex items-stretch gap-1.5 lg:gap-1 w-max lg:w-full lg:grid lg:grid-cols-20">
-                  {northBays.map(renderBayButton)}
-                </div>
-              </div>
-              {northFades.left && (
-                <div
-                  aria-hidden="true"
-                  data-testid="north-strip-fade-left"
-                  className="print-hidden lg:hidden pointer-events-none absolute inset-y-0 left-0 w-8 bg-gradient-to-r from-white to-transparent"
-                />
-              )}
-              {northFades.right && (
-                <div
-                  aria-hidden="true"
-                  data-testid="north-strip-fade-right"
-                  className="print-hidden lg:hidden pointer-events-none absolute inset-y-0 right-0 w-8 bg-gradient-to-l from-white to-transparent"
-                />
-              )}
-            </div>
-          </div>
-        </div>
-
-        {/* Inline Bay Inspector Panel */}
-        <section
-          aria-live="polite"
-          aria-label="Selected terrace bay inspector"
-          className="rounded-xl bg-[#F7F4EE] border border-[#8C8377] p-5"
-        >
-          <div key={selectedBay.displayLabel} className="view-reveal space-y-4">
-            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#DFD8CC] pb-3">
+        {matchingBayLabels !== null && matchingBayLabels.size === 0 ? (
+          <EmptyFilterState
+            message={`No terrace bays match “${keyword.trim()}”.`}
+            resetLabel="Clear terrace filter"
+            onReset={() => handleKeywordChange('')}
+          />
+        ) : (
+          <>
+            {/* Interactive Linear Terrace Strip with Explicit Central Passage Divider */}
+            <div className="space-y-4 pt-1">
               <div>
-                <span className="text-xs font-mono-ref uppercase tracking-wider text-[#9E3B2E]">
-                  Bay Inspector ·{' '}
-                  {selectedBay.block === 'south' ? 'Southern Block' : 'Northern Block'}
+                <span className="block text-xs font-mono-ref uppercase text-[#57524C] mb-1.5">
+                  Southern Block · River Trent Bridge End → Central Passage ({SOUTH_BLOCK.length}{' '}
+                  bays)
                 </span>
-                <h3
-                  ref={inspectorHeadingRef}
-                  tabIndex={-1}
-                  className="text-xl font-bold text-[#1E1C1A] focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2B3A4A]"
-                >
-                  {selectedBay.postalAddresses.join(' / ')} Leek Road
-                  {selectedBay.isTarget && ' (Target Property)'}
-                </h3>
-              </div>
-              <div className="flex flex-wrap items-center gap-2">
-                <span className="text-xs font-mono-ref px-2.5 py-1 rounded bg-[#2B3A4A] text-white">
-                  Bay {selectedBay.bayIndexFromRiver} of 41 · {selectedBay.positionFromPassage}
-                  {selectedBay.block === 'south' ? ' S of passage' : ' N of passage'}
-                </span>
-                <button
-                  type="button"
-                  onClick={() => {
-                    if (typeof window === 'undefined') return;
-                    const hash = buildHashState({
-                      tab: 'terrace',
-                      cat: 'All',
-                      img: null,
-                      bay: selectedBay.displayLabel,
-                    });
-                    const url = `${window.location.origin}${window.location.pathname}${hash}`;
-                    void copyTextToClipboard(url).then((ok) => {
-                      if (ok) {
-                        setCopiedBayLink(true);
-                        window.setTimeout(() => setCopiedBayLink(false), 1800);
-                      }
-                    });
-                  }}
-                  className={`print-hidden inline-flex items-center gap-1.5 px-2.5 py-1 min-h-[36px] rounded text-xs font-mono-ref border transition-colors cursor-pointer ${
-                    copiedBayLink
-                      ? 'bg-[#2B593F] text-white border-[#2B593F]'
-                      : 'bg-white text-[#2B3A4A] border-control-border hover:bg-[#EFEAE0]'
-                  }`}
-                >
-                  {copiedBayLink ? (
-                    <>
-                      <Check className="w-3.5 h-3.5" aria-hidden="true" />
-                      <span>Copied</span>
-                      <span className="sr-only">
-                        {' '}
-                        shareable link to No. {selectedBay.postalAddresses.join(' / ')} Leek Road
-                      </span>
-                    </>
-                  ) : (
-                    <>
-                      <Link2 className="w-3.5 h-3.5" aria-hidden="true" />
-                      <span>Copy Link</span>
-                      <span className="sr-only">
-                        {' '}
-                        to No. {selectedBay.postalAddresses.join(' / ')} Leek Road
-                      </span>
-                    </>
+                <div className="relative">
+                  {/* biome-ignore lint/a11y/useSemanticElements: scrollable bay strip exposes ARIA region landmark */}
+                  <div
+                    ref={southStripRef}
+                    role="region"
+                    aria-label="Southern block terrace bays"
+                    // biome-ignore lint/a11y/noNoninteractiveTabindex: horizontally scrollable region must be keyboard focusable
+                    tabIndex={0}
+                    onScroll={() => syncStripFades(southStripRef.current, setSouthFades)}
+                    className="relative overflow-x-auto pb-2"
+                  >
+                    <div className="flex items-stretch gap-1.5 lg:gap-1 w-max lg:w-full lg:grid lg:grid-cols-21">
+                      {southBays.map(renderBayButton)}
+                    </div>
+                  </div>
+                  {southFades.left && (
+                    <div
+                      aria-hidden="true"
+                      data-testid="south-strip-fade-left"
+                      className="print-hidden lg:hidden pointer-events-none absolute inset-y-0 left-0 w-8 bg-gradient-to-r from-white to-transparent"
+                    />
                   )}
-                </button>
+                  {southFades.right && (
+                    <div
+                      aria-hidden="true"
+                      data-testid="south-strip-fade-right"
+                      className="print-hidden lg:hidden pointer-events-none absolute inset-y-0 right-0 w-8 bg-gradient-to-l from-white to-transparent"
+                    />
+                  )}
+                </div>
+              </div>
+
+              {/* Explicit Central Passage Divider */}
+              <div
+                ref={passageRef}
+                data-record-id={TERRACE_PASSAGE_RECORD_ID}
+                tabIndex={-1}
+                className={`scroll-target-record py-1 rounded-lg transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2B3A4A] ${
+                  isPassageFocused ? 'bg-[#9E3B2E]/10 ring-2 ring-[#9E3B2E] px-2' : ''
+                }`}
+              >
+                {/* biome-ignore lint/a11y/useSemanticElements: labeled visual divider with child text cannot use void <hr> */}
+                <div
+                  className="flex items-center gap-3"
+                  role="separator"
+                  aria-label="Central Passage between 978 and 980"
+                >
+                  <div className="h-px flex-1 bg-[#8C8377]/60" />
+                  <span className="text-xs font-mono-ref uppercase tracking-wider px-3 py-1 rounded-full bg-[#EFEAE0] text-[#2B3A4A] border border-[#8C8377]">
+                    Central Passage · Between No. 978 &amp; No. 980
+                  </span>
+                  <div className="h-px flex-1 bg-[#8C8377]/60" />
+                </div>
+              </div>
+
+              <div>
+                <span className="block text-xs font-mono-ref uppercase text-[#57524C] mb-1.5">
+                  Northern Block · Central Passage → Heath House Lane ({NORTH_BLOCK.length} houses)
+                </span>
+                <div className="relative">
+                  {/* biome-ignore lint/a11y/useSemanticElements: scrollable bay strip exposes ARIA region landmark */}
+                  <div
+                    ref={northStripRef}
+                    role="region"
+                    aria-label="Northern block terrace bays"
+                    // biome-ignore lint/a11y/noNoninteractiveTabindex: horizontally scrollable region must be keyboard focusable
+                    tabIndex={0}
+                    onScroll={() => syncStripFades(northStripRef.current, setNorthFades)}
+                    className="relative overflow-x-auto pb-2"
+                  >
+                    <div className="flex items-stretch gap-1.5 lg:gap-1 w-max lg:w-full lg:grid lg:grid-cols-20">
+                      {northBays.map(renderBayButton)}
+                    </div>
+                  </div>
+                  {northFades.left && (
+                    <div
+                      aria-hidden="true"
+                      data-testid="north-strip-fade-left"
+                      className="print-hidden lg:hidden pointer-events-none absolute inset-y-0 left-0 w-8 bg-gradient-to-r from-white to-transparent"
+                    />
+                  )}
+                  {northFades.right && (
+                    <div
+                      aria-hidden="true"
+                      data-testid="north-strip-fade-right"
+                      className="print-hidden lg:hidden pointer-events-none absolute inset-y-0 right-0 w-8 bg-gradient-to-l from-white to-transparent"
+                    />
+                  )}
+                </div>
               </div>
             </div>
 
-            {selectedSale ? (
-              <div className="space-y-3">
-                <dl className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-                  <div className="bg-white rounded-lg p-3 border border-[#DFD8CC]">
-                    <dt className="text-xs uppercase tracking-wider text-[#57524C]">Floor Area</dt>
-                    <dd className="text-copy-value font-semibold font-mono-ref text-[#1E1C1A] mt-0.5">
-                      {selectedSale.area}
-                    </dd>
-                  </div>
-                  <div className="bg-white rounded-lg p-3 border border-[#DFD8CC]">
-                    <dt className="text-xs uppercase tracking-wider text-[#57524C]">EPC Band</dt>
-                    <dd className="text-copy-value font-semibold font-mono-ref text-[#1E1C1A] mt-0.5 flex flex-wrap items-center gap-1.5">
-                      <span>{selectedSale.epc}</span>
-                      {selectedSale.epcStatus === 'expired' && (
-                        <span className="text-xs font-semibold px-1.5 py-0.5 rounded bg-[#9E3B2E]/12 text-[#9E3B2E] border border-[#9E3B2E]/35">
-                          Expired
-                          {selectedSale.epcValidUntil ? ` (${selectedSale.epcValidUntil})` : ''}
-                        </span>
-                      )}
-                    </dd>
-                  </div>
-                  <div className="bg-white rounded-lg p-3 border border-[#DFD8CC]">
-                    <dt className="text-xs uppercase tracking-wider text-[#57524C]">
-                      Earliest Sale
-                    </dt>
-                    <dd className="text-copy-value font-semibold font-mono-ref text-[#1E1C1A] mt-0.5">
-                      {selectedSale.earliest}
-                    </dd>
-                  </div>
-                  <div className="bg-white rounded-lg p-3 border border-[#DFD8CC]">
-                    <dt className="text-xs uppercase tracking-wider text-[#57524C]">
-                      Most Recent Sale
-                    </dt>
-                    <dd className="text-copy-value font-semibold font-mono-ref text-[#9E3B2E] mt-0.5">
-                      {selectedSale.latest}
-                    </dd>
-                  </div>
-                </dl>
-                <p className="prose-measure text-[#57524C]">
-                  <strong>Archive notes:</strong> {selectedSale.notes}
-                </p>
-                <div className="flex items-center gap-1.5 flex-wrap">
-                  <span className="text-xs font-mono-ref text-[#57524C]">Sources:</span>
-                  <CitationList sourceIds={selectedSale.sourceIds} sources={SOURCES} compact />
-                </div>
-              </div>
-            ) : selectedEpcOnly ? (
-              <div className="space-y-3">
-                <dl className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-                  <div className="bg-white rounded-lg p-3 border border-[#DFD8CC]">
-                    <dt className="text-xs uppercase tracking-wider text-[#57524C]">Floor Area</dt>
-                    <dd className="text-copy-value font-semibold font-mono-ref text-[#1E1C1A] mt-0.5">
-                      {selectedEpcOnly.area}
-                    </dd>
-                  </div>
-                  <div className="bg-white rounded-lg p-3 border border-[#DFD8CC]">
-                    <dt className="text-xs uppercase tracking-wider text-[#57524C]">EPC Band</dt>
-                    <dd className="text-copy-value font-semibold font-mono-ref text-[#1E1C1A] mt-0.5 flex flex-wrap items-center gap-1.5">
-                      <span>{selectedEpcOnly.epc}</span>
-                      {selectedEpcOnly.epcStatus === 'expired' ? (
-                        <span className="text-xs font-semibold px-1.5 py-0.5 rounded bg-[#9E3B2E]/12 text-[#9E3B2E] border border-[#9E3B2E]/35">
-                          Expired
-                          {selectedEpcOnly.epcValidUntil
-                            ? ` (${selectedEpcOnly.epcValidUntil})`
-                            : ''}
-                        </span>
-                      ) : selectedEpcOnly.epcValidUntil ? (
-                        <span className="text-xs font-semibold px-1.5 py-0.5 rounded bg-[#2B593F]/12 text-[#2B593F] border border-[#2B593F]/30">
-                          Valid until {selectedEpcOnly.epcValidUntil}
-                        </span>
-                      ) : null}
-                    </dd>
-                  </div>
-                  <div className="bg-white rounded-lg p-3 border border-[#DFD8CC]">
-                    <dt className="text-xs uppercase tracking-wider text-[#57524C]">HMLR Sales</dt>
-                    <dd className="text-copy-value font-semibold font-mono-ref text-[#57524C] mt-0.5">
-                      None since 1995
-                    </dd>
-                  </div>
-                  <div className="bg-white rounded-lg p-3 border border-[#DFD8CC]">
-                    <dt className="text-xs uppercase tracking-wider text-[#57524C]">
-                      EPC Reference
-                    </dt>
-                    <dd className="text-copy-value font-semibold font-mono-ref text-[#6F4E37] mt-0.5">
-                      {selectedEpcOnly.epcRef}
-                    </dd>
-                  </div>
-                  {selectedEpcOnly.wallConstruction && (
-                    <div className="bg-white rounded-lg p-3 border border-[#DFD8CC]">
-                      <dt className="text-xs uppercase tracking-wider text-[#57524C]">
-                        Wall Construction
-                      </dt>
-                      <dd className="text-copy-value font-semibold font-mono-ref text-[#1E1C1A] mt-0.5">
-                        {selectedEpcOnly.wallConstruction}
-                      </dd>
-                    </div>
-                  )}
-                </dl>
-                <p className="prose-measure text-[#57524C]">
-                  <strong>Archive notes:</strong> {selectedEpcOnly.notes}
-                </p>
-                <div className="flex items-center gap-1.5 flex-wrap">
-                  <span className="text-xs font-mono-ref text-[#57524C]">Sources:</span>
-                  <CitationList sourceIds={selectedEpcOnly.sourceIds} sources={SOURCES} compact />
-                </div>
-              </div>
-            ) : (
-              <p className="prose-measure text-[#57524C]">
-                No individual HM Land Registry comparable record is logged for{' '}
-                <strong>No. {selectedBay.postalAddresses.join('/')}</strong> in the current
-                benchmark table. It occupies bay {selectedBay.bayIndexFromRiver} from the River
-                Trent bridge in the {selectedBay.block === 'south' ? 'southern' : 'northern'} block.
-              </p>
-            )}
-
-            <p className="prose-measure text-copy-secondary text-[#57524C] border-t border-[#DFD8CC] pt-2.5">
-              <strong>Pre-1950s Trent Terrace number:</strong>{' '}
-              {selectedBay.numberingBridge.status === 'unproven'
-                ? 'Unproven — awaiting TNA IR 58 / 1950s renumbering schedule.'
-                : selectedBay.numberingBridge.pre1950sNumber}
-            </p>
-
-            {MODERN_RESIDENTS.filter((r) => r.modernHouseNo === normalizedSelected).map(
-              (resident) => (
-                <div
-                  key={`${resident.modernHouseNo}-${resident.name}`}
-                  className="rounded-lg bg-white border border-[#1F4E5F]/30 p-3.5 space-y-1.5"
-                >
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="text-xs font-mono-ref uppercase tracking-wider font-semibold text-[#1F4E5F]">
-                      Verified Post-1950s Resident · {resident.modernHouseNo} Leek Road (Bay{' '}
-                      {resident.bayIndexFromRiver})
+            {/* Inline Bay Inspector Panel */}
+            <section
+              aria-live="polite"
+              aria-label="Selected terrace bay inspector"
+              className="rounded-xl bg-[#F7F4EE] border border-[#8C8377] p-5"
+            >
+              <div key={selectedBay.displayLabel} className="view-reveal space-y-4">
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#DFD8CC] pb-3">
+                  <div>
+                    <span className="text-xs font-mono-ref uppercase tracking-wider text-[#9E3B2E]">
+                      Bay Inspector ·{' '}
+                      {selectedBay.block === 'south' ? 'Southern Block' : 'Northern Block'}
                     </span>
-                    <span className="text-xs font-mono-ref text-[#57524C]">{resident.dates}</span>
-                  </div>
-                  <p className="text-sm font-bold text-[#1E1C1A]">
-                    {resident.name}{' '}
-                    <span className="font-normal text-[#57524C]">— {resident.tradeOrRole}</span>
-                  </p>
-                  <p className="text-copy-secondary text-[#57524C]">{resident.biography}</p>
-                  <CitationList sourceIds={resident.sourceIds} sources={SOURCES} compact />
-                </div>
-              )
-            )}
-
-            {selectedHouseImages.length > 0 && (
-              <div className="space-y-2 pt-2 border-t border-[#DFD8CC]">
-                <h4 className="text-xs font-mono-ref uppercase tracking-wider text-[#2B3A4A]">
-                  Linked Archival Plates for No. {normalizedSelected} ({selectedHouseImages.length})
-                </h4>
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-                  {selectedHouseImages.map((img) => (
-                    <button
-                      key={img.file}
-                      type="button"
-                      onClick={() => onSelectImage?.(img, selectedHouseImages)}
-                      className="group text-left bg-white rounded-lg border border-[#8C8377] overflow-hidden hover:border-[#9E3B2E] transition-colors cursor-pointer"
+                    <h3
+                      ref={inspectorHeadingRef}
+                      tabIndex={-1}
+                      className="text-xl font-bold text-[#1E1C1A] focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2B3A4A]"
                     >
-                      <div className="bg-[#EFEAE0] p-1.5 flex items-center justify-center h-28 overflow-hidden">
-                        <ResponsivePicture
-                          file={img.file}
-                          alt={img.alt}
-                          variant={img.variant}
-                          mode="thumbnail"
-                          sizes="240px"
-                          loading="lazy"
-                          pictureClassName="flex items-center justify-center w-full h-full"
-                          className="max-h-full max-w-full w-auto h-auto object-contain"
-                        />
-                      </div>
-                      <div className="p-2 text-xs text-[#1E1C1A] leading-snug">{img.caption}</div>
+                      {selectedBay.postalAddresses.join(' / ')} Leek Road
+                      {selectedBay.isTarget && ' (Target Property)'}
+                    </h3>
+                  </div>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="text-xs font-mono-ref px-2.5 py-1 rounded bg-[#2B3A4A] text-white">
+                      Bay {selectedBay.bayIndexFromRiver} of 41 · {selectedBay.positionFromPassage}
+                      {selectedBay.block === 'south' ? ' S of passage' : ' N of passage'}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        if (typeof window === 'undefined') return;
+                        const hash = buildHashState({
+                          tab: 'terrace',
+                          cat: 'All',
+                          img: null,
+                          bay: selectedBay.displayLabel,
+                        });
+                        const url = `${window.location.origin}${window.location.pathname}${hash}`;
+                        void copyTextToClipboard(url).then((ok) => {
+                          if (ok) {
+                            setCopiedBayLink(true);
+                            window.setTimeout(() => setCopiedBayLink(false), 1800);
+                          }
+                        });
+                      }}
+                      className={`print-hidden inline-flex items-center gap-1.5 px-2.5 py-1 min-h-[36px] rounded text-xs font-mono-ref border transition-colors cursor-pointer ${
+                        copiedBayLink
+                          ? 'bg-[#2B593F] text-white border-[#2B593F]'
+                          : 'bg-white text-[#2B3A4A] border-control-border hover:bg-[#EFEAE0]'
+                      }`}
+                    >
+                      {copiedBayLink ? (
+                        <>
+                          <Check className="w-3.5 h-3.5" aria-hidden="true" />
+                          <span>Copied</span>
+                          <span className="sr-only">
+                            {' '}
+                            shareable link to No. {selectedBay.postalAddresses.join(' / ')} Leek
+                            Road
+                          </span>
+                        </>
+                      ) : (
+                        <>
+                          <Link2 className="w-3.5 h-3.5" aria-hidden="true" />
+                          <span>Copy Link</span>
+                          <span className="sr-only">
+                            {' '}
+                            to No. {selectedBay.postalAddresses.join(' / ')} Leek Road
+                          </span>
+                        </>
+                      )}
                     </button>
-                  ))}
+                  </div>
                 </div>
-              </div>
-            )}
 
-            {onNavigateTab && (
-              <div className="print-hidden flex flex-wrap items-center gap-2 pt-3 border-t border-[#DFD8CC]">
-                <span className="text-xs font-mono-ref uppercase tracking-wider text-[#57524C] mr-1">
-                  Related views:
-                </span>
-                <button
-                  type="button"
-                  onClick={() =>
-                    onNavigateTab(
-                      selectedSale
-                        ? { tab: 'prices', item: getPriceRecordId(normalizedSelected) }
-                        : { tab: 'prices' }
-                    )
-                  }
-                  className="inline-flex items-center min-h-[32px] px-3 py-1 rounded-full text-xs font-semibold bg-white text-[#2B3A4A] border border-control-border hover:bg-[#EFEAE0] cursor-pointer transition-colors"
-                >
-                  View in Sold Prices
-                </button>
-                <button
-                  type="button"
-                  onClick={() => onNavigateTab({ tab: 'map', item: '962-leek-road' })}
-                  className="inline-flex items-center min-h-[32px] px-3 py-1 rounded-full text-xs font-semibold bg-white text-[#2B3A4A] border border-control-border hover:bg-[#EFEAE0] cursor-pointer transition-colors"
-                >
-                  View on Historic Map
-                </button>
-                <button
-                  type="button"
-                  onClick={() => onNavigateTab({ tab: 'residents' })}
-                  className="inline-flex items-center min-h-[32px] px-3 py-1 rounded-full text-xs font-semibold bg-white text-[#2B3A4A] border border-control-border hover:bg-[#EFEAE0] cursor-pointer transition-colors"
-                >
-                  Pre-1950s Residents
-                </button>
-                <button
-                  type="button"
-                  onClick={() => onNavigateTab({ tab: 'checklist' })}
-                  className="inline-flex items-center min-h-[32px] px-3 py-1 rounded-full text-xs font-semibold bg-white text-[#2B3A4A] border border-control-border hover:bg-[#EFEAE0] cursor-pointer transition-colors"
-                >
-                  Archive Checklist
-                </button>
+                {selectedSale ? (
+                  <div className="space-y-3">
+                    <dl className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                      <div className="bg-white rounded-lg p-3 border border-[#DFD8CC]">
+                        <dt className="text-xs uppercase tracking-wider text-[#57524C]">
+                          Floor Area
+                        </dt>
+                        <dd className="text-copy-value font-semibold font-mono-ref text-[#1E1C1A] mt-0.5">
+                          {selectedSale.area}
+                        </dd>
+                      </div>
+                      <div className="bg-white rounded-lg p-3 border border-[#DFD8CC]">
+                        <dt className="text-xs uppercase tracking-wider text-[#57524C]">
+                          EPC Band
+                        </dt>
+                        <dd className="text-copy-value font-semibold font-mono-ref text-[#1E1C1A] mt-0.5 flex flex-wrap items-center gap-1.5">
+                          <span>{selectedSale.epc}</span>
+                          {selectedSale.epcStatus === 'expired' && (
+                            <span className="text-xs font-semibold px-1.5 py-0.5 rounded bg-[#9E3B2E]/12 text-[#9E3B2E] border border-[#9E3B2E]/35">
+                              Expired
+                              {selectedSale.epcValidUntil ? ` (${selectedSale.epcValidUntil})` : ''}
+                            </span>
+                          )}
+                        </dd>
+                      </div>
+                      <div className="bg-white rounded-lg p-3 border border-[#DFD8CC]">
+                        <dt className="text-xs uppercase tracking-wider text-[#57524C]">
+                          Earliest Sale
+                        </dt>
+                        <dd className="text-copy-value font-semibold font-mono-ref text-[#1E1C1A] mt-0.5">
+                          {selectedSale.earliest}
+                        </dd>
+                      </div>
+                      <div className="bg-white rounded-lg p-3 border border-[#DFD8CC]">
+                        <dt className="text-xs uppercase tracking-wider text-[#57524C]">
+                          Most Recent Sale
+                        </dt>
+                        <dd className="text-copy-value font-semibold font-mono-ref text-[#9E3B2E] mt-0.5">
+                          {selectedSale.latest}
+                        </dd>
+                      </div>
+                    </dl>
+                    <p className="prose-measure text-[#57524C]">
+                      <strong>Archive notes:</strong> {selectedSale.notes}
+                    </p>
+                    <div className="flex items-center gap-1.5 flex-wrap">
+                      <span className="text-xs font-mono-ref text-[#57524C]">Sources:</span>
+                      <CitationList sourceIds={selectedSale.sourceIds} sources={SOURCES} compact />
+                    </div>
+                  </div>
+                ) : selectedEpcOnly ? (
+                  <div className="space-y-3">
+                    <dl className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                      <div className="bg-white rounded-lg p-3 border border-[#DFD8CC]">
+                        <dt className="text-xs uppercase tracking-wider text-[#57524C]">
+                          Floor Area
+                        </dt>
+                        <dd className="text-copy-value font-semibold font-mono-ref text-[#1E1C1A] mt-0.5">
+                          {selectedEpcOnly.area}
+                        </dd>
+                      </div>
+                      <div className="bg-white rounded-lg p-3 border border-[#DFD8CC]">
+                        <dt className="text-xs uppercase tracking-wider text-[#57524C]">
+                          EPC Band
+                        </dt>
+                        <dd className="text-copy-value font-semibold font-mono-ref text-[#1E1C1A] mt-0.5 flex flex-wrap items-center gap-1.5">
+                          <span>{selectedEpcOnly.epc}</span>
+                          {selectedEpcOnly.epcStatus === 'expired' ? (
+                            <span className="text-xs font-semibold px-1.5 py-0.5 rounded bg-[#9E3B2E]/12 text-[#9E3B2E] border border-[#9E3B2E]/35">
+                              Expired
+                              {selectedEpcOnly.epcValidUntil
+                                ? ` (${selectedEpcOnly.epcValidUntil})`
+                                : ''}
+                            </span>
+                          ) : selectedEpcOnly.epcValidUntil ? (
+                            <span className="text-xs font-semibold px-1.5 py-0.5 rounded bg-[#2B593F]/12 text-[#2B593F] border border-[#2B593F]/30">
+                              Valid until {selectedEpcOnly.epcValidUntil}
+                            </span>
+                          ) : null}
+                        </dd>
+                      </div>
+                      <div className="bg-white rounded-lg p-3 border border-[#DFD8CC]">
+                        <dt className="text-xs uppercase tracking-wider text-[#57524C]">
+                          HMLR Sales
+                        </dt>
+                        <dd className="text-copy-value font-semibold font-mono-ref text-[#57524C] mt-0.5">
+                          None since 1995
+                        </dd>
+                      </div>
+                      <div className="bg-white rounded-lg p-3 border border-[#DFD8CC]">
+                        <dt className="text-xs uppercase tracking-wider text-[#57524C]">
+                          EPC Reference
+                        </dt>
+                        <dd className="text-copy-value font-semibold font-mono-ref text-[#6F4E37] mt-0.5">
+                          {selectedEpcOnly.epcRef}
+                        </dd>
+                      </div>
+                      {selectedEpcOnly.wallConstruction && (
+                        <div className="bg-white rounded-lg p-3 border border-[#DFD8CC]">
+                          <dt className="text-xs uppercase tracking-wider text-[#57524C]">
+                            Wall Construction
+                          </dt>
+                          <dd className="text-copy-value font-semibold font-mono-ref text-[#1E1C1A] mt-0.5">
+                            {selectedEpcOnly.wallConstruction}
+                          </dd>
+                        </div>
+                      )}
+                    </dl>
+                    <p className="prose-measure text-[#57524C]">
+                      <strong>Archive notes:</strong> {selectedEpcOnly.notes}
+                    </p>
+                    <div className="flex items-center gap-1.5 flex-wrap">
+                      <span className="text-xs font-mono-ref text-[#57524C]">Sources:</span>
+                      <CitationList
+                        sourceIds={selectedEpcOnly.sourceIds}
+                        sources={SOURCES}
+                        compact
+                      />
+                    </div>
+                  </div>
+                ) : (
+                  <p className="prose-measure text-[#57524C]">
+                    No individual HM Land Registry comparable record is logged for{' '}
+                    <strong>No. {selectedBay.postalAddresses.join('/')}</strong> in the current
+                    benchmark table. It occupies bay {selectedBay.bayIndexFromRiver} from the River
+                    Trent bridge in the {selectedBay.block === 'south' ? 'southern' : 'northern'}{' '}
+                    block.
+                  </p>
+                )}
+
+                <p className="prose-measure text-copy-secondary text-[#57524C] border-t border-[#DFD8CC] pt-2.5">
+                  <strong>Pre-1950s Trent Terrace number:</strong>{' '}
+                  {selectedBay.numberingBridge.status === 'unproven'
+                    ? 'Unproven — awaiting TNA IR 58 / 1950s renumbering schedule.'
+                    : selectedBay.numberingBridge.pre1950sNumber}
+                </p>
+
+                {MODERN_RESIDENTS.filter((r) => r.modernHouseNo === normalizedSelected).map(
+                  (resident) => (
+                    <div
+                      key={`${resident.modernHouseNo}-${resident.name}`}
+                      className="rounded-lg bg-white border border-[#1F4E5F]/30 p-3.5 space-y-1.5"
+                    >
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <span className="text-xs font-mono-ref uppercase tracking-wider font-semibold text-[#1F4E5F]">
+                          Verified Post-1950s Resident · {resident.modernHouseNo} Leek Road (Bay{' '}
+                          {resident.bayIndexFromRiver})
+                        </span>
+                        <span className="text-xs font-mono-ref text-[#57524C]">
+                          {resident.dates}
+                        </span>
+                      </div>
+                      <p className="text-sm font-bold text-[#1E1C1A]">
+                        {resident.name}{' '}
+                        <span className="font-normal text-[#57524C]">— {resident.tradeOrRole}</span>
+                      </p>
+                      <p className="text-copy-secondary text-[#57524C]">{resident.biography}</p>
+                      <CitationList sourceIds={resident.sourceIds} sources={SOURCES} compact />
+                    </div>
+                  )
+                )}
+
+                {selectedHouseImages.length > 0 && (
+                  <div className="space-y-2 pt-2 border-t border-[#DFD8CC]">
+                    <h4 className="text-xs font-mono-ref uppercase tracking-wider text-[#2B3A4A]">
+                      Linked Archival Plates for No. {normalizedSelected} (
+                      {selectedHouseImages.length})
+                    </h4>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                      {selectedHouseImages.map((img) => (
+                        <button
+                          key={img.file}
+                          type="button"
+                          onClick={() => onSelectImage?.(img, selectedHouseImages)}
+                          className="group text-left bg-white rounded-lg border border-[#8C8377] overflow-hidden hover:border-[#9E3B2E] transition-colors cursor-pointer"
+                        >
+                          <div className="bg-[#EFEAE0] p-1.5 flex items-center justify-center h-28 overflow-hidden">
+                            <ResponsivePicture
+                              file={img.file}
+                              alt={img.alt}
+                              variant={img.variant}
+                              mode="thumbnail"
+                              sizes="240px"
+                              loading="lazy"
+                              pictureClassName="flex items-center justify-center w-full h-full"
+                              className="max-h-full max-w-full w-auto h-auto object-contain"
+                            />
+                          </div>
+                          <div className="p-2 text-xs text-[#1E1C1A] leading-snug">
+                            {img.caption}
+                          </div>
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                {onNavigateTab && (
+                  <div className="print-hidden flex flex-wrap items-center gap-2 pt-3 border-t border-[#DFD8CC]">
+                    <span className="text-xs font-mono-ref uppercase tracking-wider text-[#57524C] mr-1">
+                      Related views:
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        onNavigateTab(
+                          selectedSale
+                            ? { tab: 'prices', item: getPriceRecordId(normalizedSelected) }
+                            : { tab: 'prices' }
+                        )
+                      }
+                      className="inline-flex items-center min-h-[32px] px-3 py-1 rounded-full text-xs font-semibold bg-white text-[#2B3A4A] border border-control-border hover:bg-[#EFEAE0] cursor-pointer transition-colors"
+                    >
+                      View in Sold Prices
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => onNavigateTab({ tab: 'map', item: '962-leek-road' })}
+                      className="inline-flex items-center min-h-[32px] px-3 py-1 rounded-full text-xs font-semibold bg-white text-[#2B3A4A] border border-control-border hover:bg-[#EFEAE0] cursor-pointer transition-colors"
+                    >
+                      View on Historic Map
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => onNavigateTab({ tab: 'residents' })}
+                      className="inline-flex items-center min-h-[32px] px-3 py-1 rounded-full text-xs font-semibold bg-white text-[#2B3A4A] border border-control-border hover:bg-[#EFEAE0] cursor-pointer transition-colors"
+                    >
+                      Pre-1950s Residents
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => onNavigateTab({ tab: 'checklist' })}
+                      className="inline-flex items-center min-h-[32px] px-3 py-1 rounded-full text-xs font-semibold bg-white text-[#2B3A4A] border border-control-border hover:bg-[#EFEAE0] cursor-pointer transition-colors"
+                    >
+                      Archive Checklist
+                    </button>
+                  </div>
+                )}
               </div>
-            )}
-          </div>
-        </section>
+            </section>
+          </>
+        )}
 
         <EvidencePills
           items={resolveEvidenceItems(TERRACE_EVIDENCE.geometry)}

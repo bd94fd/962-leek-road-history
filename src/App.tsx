@@ -19,6 +19,7 @@ import {
   buildHashState,
   getHouseSubTab,
   getPrimaryNavId,
+  type HashDiagnostic,
   type HashEra,
   type HashGalleryEra,
   type HashGallerySort,
@@ -33,7 +34,7 @@ import {
   isLandmarkHash,
   type MapUrlParams,
   type PrimaryNavId,
-  parseHashState,
+  parseHashStateWithDiagnostics,
   type TabId,
 } from './utils/hashState';
 import { prefersReducedMotion } from './utils/motion';
@@ -158,6 +159,50 @@ function resolveStoryIdsForHash(storyId: string | null | undefined): {
   };
 }
 
+function describeHashDiagnostics(diagnostics: HashDiagnostic[]): string {
+  const first = diagnostics[0];
+  if (!first) return '';
+  switch (first.kind) {
+    case 'invalid_tab':
+      return `That section link (“${first.rawValue}”) was not recognised. Showing Explore instead.`;
+    case 'invalid_img':
+      return 'That photograph could not be found in the archive. Showing the Pictures gallery instead.';
+    case 'invalid_compare':
+      return 'That Then & Now comparison could not be found. Showing the Pictures gallery instead.';
+    case 'invalid_era':
+      return `That era filter (“${first.rawValue}”) was not recognised, so all eras are shown.`;
+    case 'invalid_map_param':
+      return 'Some map settings in the link were not recognised and have been reset to defaults.';
+  }
+}
+
+function ModalLoadingFallback({ label, onClose }: { label: string; onClose: () => void }) {
+  return (
+    <div
+      role="status"
+      aria-live="polite"
+      data-testid="modal-loading-fallback"
+      className="print-hidden fixed inset-0 z-50 flex items-center justify-center bg-[#1E1C1A]/60 backdrop-blur-xs p-4"
+    >
+      <div className="bg-white rounded-2xl border border-[#DFD8CC] shadow-2xl px-5 py-4 flex items-center gap-4 max-w-sm w-full">
+        <span
+          aria-hidden="true"
+          className="w-5 h-5 rounded-full border-2 border-[#DFD8CC] border-t-[#9E3B2E] animate-spin motion-reduce:animate-none shrink-0"
+        />
+        <span className="text-sm font-medium text-[#1E1C1A] flex-1">{label}</span>
+        <button
+          type="button"
+          onClick={onClose}
+          aria-label="Close loading overlay"
+          className="inline-flex items-center justify-center w-8 h-8 rounded-lg text-[#57524C] hover:text-[#1E1C1A] hover:bg-[#F7F4EE] cursor-pointer shrink-0"
+        >
+          <X className="w-4 h-4" aria-hidden="true" />
+        </button>
+      </div>
+    </div>
+  );
+}
+
 function TabLoadingFallback() {
   return (
     <div
@@ -227,16 +272,26 @@ function urlStateReducer(_prev: CanonicalUrlState, action: UrlStateAction): Cano
 }
 
 export default function App() {
-  const initialUrlState = useMemo<CanonicalUrlState>(() => {
+  const initialParse = useMemo(() => {
     if (typeof window === 'undefined') {
-      return normalizeUrlState({
-        tab: 'explore',
-        cat: 'All',
-        img: null,
-      });
+      return {
+        state: normalizeUrlState({
+          tab: 'explore',
+          cat: 'All',
+          img: null,
+        }),
+        diagnostics: [] as HashDiagnostic[],
+        shouldRewrite: false,
+      };
     }
-    return normalizeUrlState(parseHashState(window.location.hash));
+    const parsed = parseHashStateWithDiagnostics(window.location.hash);
+    return {
+      state: normalizeUrlState(parsed.state),
+      diagnostics: parsed.diagnostics,
+      shouldRewrite: parsed.shouldRewrite,
+    };
   }, []);
+  const initialUrlState = initialParse.state;
 
   const [urlState, dispatchUrlState] = useReducer(urlStateReducer, initialUrlState);
   const urlStateRef = useRef<CanonicalUrlState>(urlState);
@@ -288,6 +343,16 @@ export default function App() {
   const [isPrinting, setIsPrinting] = useState(false);
   const [printTrailId, setPrintTrailId] = useState<WalkingAdventureId | 'all' | null>(null);
   const [isPreparingPrint, setIsPreparingPrint] = useState(false);
+  const [printError, setPrintError] = useState<{ message: string; retry: () => void } | null>(null);
+  const [routeNotice, setRouteNotice] = useState<{
+    message: string;
+    actionLabel?: string;
+    actionTab?: TabId;
+  } | null>(() =>
+    initialParse.diagnostics.length > 0
+      ? { message: describeHashDiagnostics(initialParse.diagnostics) }
+      : null
+  );
   const [lazyRetryTick, setLazyRetryTick] = useState(0);
 
   const handleRetryLazy = useCallback((handle: { retry: () => void }) => {
@@ -322,6 +387,7 @@ export default function App() {
   const houseSubTabRefs = useRef<Partial<Record<HouseSubTabId, HTMLButtonElement | null>>>({});
   const deepLinkRequestRef = useRef(0);
   const storyDeepLinkRequestRef = useRef(0);
+  const compareDeepLinkRequestRef = useRef(0);
   const queryHashTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const cancelPendingQueryHashUpdate = useCallback(() => {
@@ -368,10 +434,13 @@ export default function App() {
     }
   }, [activeTab]);
 
-  // Ensure Ctrl+K / Cmd+K expands mobile search only when focus is not in an editable field
+  // Ensure Ctrl+K / Cmd+K or / expands mobile search only when focus is not in an editable field
   useEffect(() => {
     const handleShortcut = (event: KeyboardEvent) => {
-      if ((event.metaKey || event.ctrlKey) && !event.altKey && event.key.toLowerCase() === 'k') {
+      const isSearchShortcut =
+        ((event.metaKey || event.ctrlKey) && !event.altKey && event.key.toLowerCase() === 'k') ||
+        (event.key === '/' && !event.metaKey && !event.ctrlKey && !event.altKey);
+      if (isSearchShortcut) {
         const target = event.target as HTMLElement | null;
         const tag = target?.tagName;
         if (
@@ -395,64 +464,6 @@ export default function App() {
     setMobileSearchOpen(false);
     mobileSearchToggleRef.current?.focus();
   }, []);
-
-  const resolveDeepLinkImage = useCallback((imgFile: string | null) => {
-    const requestId = ++deepLinkRequestRef.current;
-    if (!imgFile) {
-      setLightboxState(null);
-      return;
-    }
-    import('./data/galleryData')
-      .then(({ GALLERY_BY_FILE, GALLERY_ITEMS }) => {
-        if (deepLinkRequestRef.current !== requestId) return;
-        const found = GALLERY_BY_FILE.get(imgFile);
-        setLightboxState(found ? { item: found, items: GALLERY_ITEMS } : null);
-      })
-      .catch(() => {
-        if (deepLinkRequestRef.current !== requestId) return;
-        setLightboxState(null);
-      });
-  }, []);
-
-  const resolveDeepLinkStory = useCallback((storyId: string | null | undefined) => {
-    const requestId = ++storyDeepLinkRequestRef.current;
-    if (!storyId) {
-      setStoryReaderState(null);
-      return;
-    }
-    const quick = resolveStoryIdsForHash(storyId);
-    if (quick) {
-      setStoryReaderState(quick);
-      return;
-    }
-    import('./data/localStories')
-      .then(({ ENRICHED_LOCAL_STORIES }) => {
-        if (storyDeepLinkRequestRef.current !== requestId) return;
-        const found = ENRICHED_LOCAL_STORIES.find((s) => s.id === storyId);
-        if (!found) {
-          setStoryReaderState(null);
-          return;
-        }
-        const trailIds = ENRICHED_LOCAL_STORIES.filter(
-          (s) => s.adventureId === found.adventureId
-        ).map((s) => s.id);
-        setStoryReaderState({
-          storyId: found.id,
-          storyIds: trailIds.length > 0 ? trailIds : ALL_STORY_IDS,
-        });
-      })
-      .catch(() => {
-        if (storyDeepLinkRequestRef.current !== requestId) return;
-        setStoryReaderState(null);
-      });
-  }, []);
-
-  // Resolve initial #img=... deep link asynchronously without hoisting GALLERY_ITEMS into entry chunk
-  useEffect(() => {
-    if (initialUrlState.img) {
-      resolveDeepLinkImage(initialUrlState.img);
-    }
-  }, [initialUrlState.img, resolveDeepLinkImage]);
 
   const pushUrlHash = useCallback(
     (next: ArchiveUrlState) => {
@@ -493,6 +504,150 @@ export default function App() {
     [pushUrlHash, replaceUrlHash]
   );
 
+  const resolveDeepLinkImage = useCallback(
+    (imgFile: string | null) => {
+      const requestId = ++deepLinkRequestRef.current;
+      if (!imgFile) {
+        setLightboxState(null);
+        return;
+      }
+      import('./data/galleryData')
+        .then(({ GALLERY_BY_FILE, GALLERY_ITEMS }) => {
+          if (deepLinkRequestRef.current !== requestId) return;
+          const found = GALLERY_BY_FILE.get(imgFile);
+          if (found) {
+            setLightboxState({ item: found, items: GALLERY_ITEMS });
+          } else {
+            setLightboxState(null);
+            if (urlStateRef.current.img === imgFile) {
+              commitUrlState({ img: null }, 'replace');
+            }
+            setRouteNotice({
+              message:
+                'That photograph could not be found in the archive. Showing the current archive view instead.',
+              actionLabel: 'Browse Pictures',
+              actionTab: 'gallery',
+            });
+          }
+        })
+        .catch(() => {
+          if (deepLinkRequestRef.current !== requestId) return;
+          setLightboxState(null);
+          if (urlStateRef.current.img === imgFile) {
+            commitUrlState({ img: null }, 'replace');
+          }
+          setRouteNotice({
+            message: 'That photograph could not be loaded from the archive.',
+            actionLabel: 'Browse Pictures',
+            actionTab: 'gallery',
+          });
+        });
+    },
+    [commitUrlState]
+  );
+
+  const resolveDeepLinkStory = useCallback(
+    (storyId: string | null | undefined) => {
+      const requestId = ++storyDeepLinkRequestRef.current;
+      if (!storyId) {
+        setStoryReaderState(null);
+        return;
+      }
+      const quick = resolveStoryIdsForHash(storyId);
+      if (quick) {
+        setStoryReaderState(quick);
+        return;
+      }
+      import('./data/localStories')
+        .then(({ ENRICHED_LOCAL_STORIES }) => {
+          if (storyDeepLinkRequestRef.current !== requestId) return;
+          const found = ENRICHED_LOCAL_STORIES.find((s) => s.id === storyId);
+          if (!found) {
+            setStoryReaderState(null);
+            if (urlStateRef.current.story === storyId) {
+              commitUrlState({ story: null }, 'replace');
+            }
+            setRouteNotice({
+              message: 'That story could not be found in the archive. Showing Explore instead.',
+              actionLabel: 'Browse Explore',
+              actionTab: 'explore',
+            });
+            return;
+          }
+          const trailIds = ENRICHED_LOCAL_STORIES.filter(
+            (s) => s.adventureId === found.adventureId
+          ).map((s) => s.id);
+          setStoryReaderState({
+            storyId: found.id,
+            storyIds: trailIds.length > 0 ? trailIds : ALL_STORY_IDS,
+          });
+        })
+        .catch(() => {
+          if (storyDeepLinkRequestRef.current !== requestId) return;
+          setStoryReaderState(null);
+          if (urlStateRef.current.story === storyId) {
+            commitUrlState({ story: null }, 'replace');
+          }
+          setRouteNotice({
+            message: 'That story could not be loaded from the archive.',
+            actionLabel: 'Browse Explore',
+            actionTab: 'explore',
+          });
+        });
+    },
+    [commitUrlState]
+  );
+
+  const resolveDeepLinkCompare = useCallback(
+    (compareId: string | null | undefined) => {
+      const requestId = ++compareDeepLinkRequestRef.current;
+      if (!compareId) return;
+      import('./data/comparisonPairs')
+        .then(({ COMPARISON_PAIRS }) => {
+          if (compareDeepLinkRequestRef.current !== requestId) return;
+          const exists = COMPARISON_PAIRS.some((pair) => pair.id === compareId);
+          if (!exists && urlStateRef.current.compare === compareId) {
+            commitUrlState({ compare: null }, 'replace');
+            setRouteNotice({
+              message:
+                'That Then & Now comparison could not be found. Showing the Pictures gallery instead.',
+            });
+          }
+        })
+        .catch(() => {
+          // Leave compare param untouched on transient chunk error
+        });
+    },
+    [commitUrlState]
+  );
+
+  // Clean up invalid initial deep-link URL params via history.replaceState on mount
+  useEffect(() => {
+    if (initialParse.shouldRewrite) {
+      replaceUrlHash(initialParse.state);
+    }
+  }, [initialParse, replaceUrlHash]);
+
+  // Resolve initial #img=..., #story=..., and #compare=... deep links asynchronously
+  useEffect(() => {
+    if (initialUrlState.img) {
+      resolveDeepLinkImage(initialUrlState.img);
+    }
+    if (initialUrlState.story && !resolveStoryIdsForHash(initialUrlState.story)) {
+      resolveDeepLinkStory(initialUrlState.story);
+    }
+    if (initialUrlState.compare) {
+      resolveDeepLinkCompare(initialUrlState.compare);
+    }
+  }, [
+    initialUrlState.img,
+    initialUrlState.story,
+    initialUrlState.compare,
+    resolveDeepLinkImage,
+    resolveDeepLinkStory,
+    resolveDeepLinkCompare,
+  ]);
+
   // Sync document title with active tab
   useEffect(() => {
     const subtitle = TAB_TITLES[activeTab] ?? TAB_TITLES.explore;
@@ -505,15 +660,26 @@ export default function App() {
     const syncFromUrl = () => {
       if (isLandmarkHash(window.location.hash)) return;
       cancelPendingQueryHashUpdate();
-      const parsed = normalizeUrlState(parseHashState(window.location.hash));
+      setMobileSearchOpen(false);
+      const result = parseHashStateWithDiagnostics(window.location.hash);
+      const parsed = normalizeUrlState(result.state);
       setHasNavigatedTab(true);
       urlStateRef.current = parsed;
       dispatchUrlState({ type: 'SET', state: parsed });
       setAutoStartMapTour(false);
+      if (result.diagnostics.length > 0) {
+        setRouteNotice({ message: describeHashDiagnostics(result.diagnostics) });
+        if (result.shouldRewrite) {
+          replaceUrlHash(parsed);
+        }
+      } else {
+        setRouteNotice(null);
+      }
       resolveDeepLinkStory(parsed.story);
       if (parsed.img !== lightboxFileRef.current) {
         resolveDeepLinkImage(parsed.img);
       }
+      resolveDeepLinkCompare(parsed.compare);
     };
 
     window.addEventListener('hashchange', syncFromUrl);
@@ -522,7 +688,13 @@ export default function App() {
       window.removeEventListener('hashchange', syncFromUrl);
       window.removeEventListener('popstate', syncFromUrl);
     };
-  }, [cancelPendingQueryHashUpdate, resolveDeepLinkImage, resolveDeepLinkStory]);
+  }, [
+    cancelPendingQueryHashUpdate,
+    replaceUrlHash,
+    resolveDeepLinkImage,
+    resolveDeepLinkStory,
+    resolveDeepLinkCompare,
+  ]);
 
   // Print dossier mode hooks (beforeprint/afterprint + matchMedia('print'))
   useEffect(() => {
@@ -632,10 +804,21 @@ export default function App() {
 
   const handlePrintDossier = useCallback(async () => {
     if (isPreparingPrint) return;
+    setPrintError(null);
     setIsPreparingPrint(true);
     try {
-      await Promise.allSettled(PRINT_TAB_LOADERS.map((loader) => loader()));
+      const settled = await Promise.allSettled(PRINT_TAB_LOADERS.map((loader) => loader()));
       if (!isMountedRef.current) return;
+      if (settled.some((result) => result.status === 'rejected')) {
+        setIsPrinting(false);
+        setPrintError({
+          message: 'Some printable dossier sections could not be loaded. Please try again.',
+          retry: () => {
+            void handlePrintDossier();
+          },
+        });
+        return;
+      }
       setPrintTrailId(null);
       setIsPrinting(true);
       await waitForPrintSectionsReady(9);
@@ -644,10 +827,22 @@ export default function App() {
         window.print();
       } catch {
         setIsPrinting(false);
+        setPrintError({
+          message: 'Your browser could not open the print dialog. Please try again.',
+          retry: () => {
+            void handlePrintDossier();
+          },
+        });
       }
     } catch {
       if (isMountedRef.current) {
         setIsPrinting(false);
+        setPrintError({
+          message: 'Unable to prepare the printable dossier. Please try again.',
+          retry: () => {
+            void handlePrintDossier();
+          },
+        });
       }
     } finally {
       if (isMountedRef.current) {
@@ -659,6 +854,7 @@ export default function App() {
   const handlePrintTrail = useCallback(
     async (adventureId: WalkingAdventureId) => {
       if (isPreparingPrint) return;
+      setPrintError(null);
       setIsPreparingPrint(true);
       try {
         await loadTrailPrintSheet();
@@ -672,11 +868,23 @@ export default function App() {
         } catch {
           setIsPrinting(false);
           setPrintTrailId(null);
+          setPrintError({
+            message: 'Your browser could not open the print dialog for this trail sheet.',
+            retry: () => {
+              void handlePrintTrail(adventureId);
+            },
+          });
         }
       } catch {
         if (isMountedRef.current) {
           setIsPrinting(false);
           setPrintTrailId(null);
+          setPrintError({
+            message: 'Unable to load the printable trail sheet. Please try again.',
+            retry: () => {
+              void handlePrintTrail(adventureId);
+            },
+          });
         }
       } finally {
         if (isMountedRef.current) {
@@ -761,6 +969,7 @@ export default function App() {
       const resolvedTab: TabId = tab === 'house' ? lastHouseSubTab : tab;
       setHasNavigatedTab(true);
       setAutoStartMapTour(false);
+      setRouteNotice(null);
       commitUrlState(
         {
           tab: resolvedTab,
@@ -768,6 +977,7 @@ export default function App() {
           story: storyReaderState?.storyId ?? null,
           item: null,
           q: null,
+          ...(resolvedTab === 'gallery' ? { compare: null } : {}),
         },
         'push'
       );
@@ -1448,6 +1658,7 @@ export default function App() {
     (item: GalleryItem, items?: GalleryItem[]) => {
       deepLinkRequestRef.current += 1;
       lightboxFileRef.current = item.file;
+      setRouteNotice(null);
       setLightboxState({ item, items });
       commitUrlState(
         {
@@ -1530,6 +1741,7 @@ export default function App() {
       const storyId = typeof storyOrId === 'string' ? storyOrId : storyOrId.id;
       const storyIds = listOrIds.map((entry) => (typeof entry === 'string' ? entry : entry.id));
       storyReaderIdRef.current = storyId;
+      setRouteNotice(null);
       setStoryReaderState({
         storyId,
         storyIds: storyIds.length > 0 ? storyIds : [storyId],
@@ -1785,6 +1997,64 @@ export default function App() {
           tabIndex={-1}
           className="flex-1 w-full max-w-[1200px] mx-auto px-3.5 sm:px-6 lg:px-8 py-5 sm:py-7 pb-24 md:pb-8 space-y-6 focus:outline-none"
         >
+          {!isPrinting && printError && (
+            <div
+              role="alert"
+              data-testid="print-error-banner"
+              className="print-hidden bg-[#FDF4F2] border border-[#E6B8AF] rounded-xl px-4 py-3 flex flex-wrap items-center justify-between gap-3 text-sm text-[#1E1C1A]"
+            >
+              <p className="font-medium text-[#7F2E24]">{printError.message}</p>
+              <div className="flex items-center gap-2 shrink-0">
+                <button
+                  type="button"
+                  onClick={printError.retry}
+                  className="inline-flex items-center px-3 py-1.5 min-h-[34px] rounded-lg text-xs font-semibold bg-[#9E3B2E] text-white hover:bg-[#822F24] cursor-pointer"
+                >
+                  Retry print
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setPrintError(null)}
+                  className="inline-flex items-center px-3 py-1.5 min-h-[34px] rounded-lg text-xs font-semibold bg-white text-[#57524C] border border-control-border hover:bg-[#F7F4EE] cursor-pointer"
+                >
+                  Dismiss
+                </button>
+              </div>
+            </div>
+          )}
+
+          {!isPrinting && routeNotice && (
+            <div
+              role="status"
+              aria-live="polite"
+              data-testid="route-notice-banner"
+              className="print-hidden bg-[#FAF6EE] border border-[#DFD8CC] rounded-xl px-4 py-3 flex flex-wrap items-center justify-between gap-3 text-sm text-[#1E1C1A]"
+            >
+              <p className="text-[#2B3A4A]">{routeNotice.message}</p>
+              <div className="flex items-center gap-2 shrink-0">
+                {routeNotice.actionLabel && routeNotice.actionTab && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const target = routeNotice.actionTab;
+                      if (target) handleSelectTab(target);
+                    }}
+                    className="inline-flex items-center px-3 py-1.5 min-h-[34px] rounded-lg text-xs font-semibold bg-[#2B3A4A] text-white hover:bg-[#1E2A36] cursor-pointer"
+                  >
+                    {routeNotice.actionLabel}
+                  </button>
+                )}
+                <button
+                  type="button"
+                  onClick={() => setRouteNotice(null)}
+                  className="inline-flex items-center px-3 py-1.5 min-h-[34px] rounded-lg text-xs font-semibold bg-white text-[#57524C] border border-control-border hover:bg-[#F7F4EE] cursor-pointer"
+                >
+                  Dismiss
+                </button>
+              </div>
+            </div>
+          )}
+
           {isPrinting ? (
             printTrailId ? (
               <TabErrorBoundary
@@ -1868,22 +2138,29 @@ export default function App() {
               {activeTab !== 'map' && (
                 <div key={activeTab} className={hasNavigatedTab ? 'view-reveal' : undefined}>
                   {activeTab === 'explore' && (
-                    <ExploreTab
-                      onSelectTab={handleSelectTab}
-                      onStartGuidedWalk={handleStartGuidedWalk}
-                      onJumpToMapLandmark={handleJumpToMapLandmark}
-                      onJumpToCompare={handleJumpToCompare}
-                      onWalkTrailOnMap={handleWalkTrailOnMap}
-                      onPrintTrail={handlePrintTrail}
-                      onOpenStory={openStoryReader}
-                      initialQuery={sectionQuery}
-                      onQueryChange={handleSectionQueryChange}
-                      focusRequestNonce={focusRequestNonce}
-                      selectedAdventureId={exploreTrail}
-                      onSelectAdventure={handleExploreTrailChange}
-                      proximityFilter={exploreWalk}
-                      onProximityFilterChange={handleExploreWalkChange}
-                    />
+                    <TabErrorBoundary
+                      resetKey="explore"
+                      title="Unable to load Explore section"
+                      retryLabel="Retry section"
+                    >
+                      <ExploreTab
+                        onSelectTab={handleSelectTab}
+                        onStartGuidedWalk={handleStartGuidedWalk}
+                        onJumpToMapLandmark={handleJumpToMapLandmark}
+                        onJumpToCompare={handleJumpToCompare}
+                        onWalkTrailOnMap={handleWalkTrailOnMap}
+                        onPrintTrail={handlePrintTrail}
+                        isPreparingPrint={isPreparingPrint}
+                        onOpenStory={openStoryReader}
+                        initialQuery={sectionQuery}
+                        onQueryChange={handleSectionQueryChange}
+                        focusRequestNonce={focusRequestNonce}
+                        selectedAdventureId={exploreTrail}
+                        onSelectAdventure={handleExploreTrailChange}
+                        proximityFilter={exploreWalk}
+                        onProximityFilterChange={handleExploreWalkChange}
+                      />
+                    </TabErrorBoundary>
                   )}
 
                   {showingHouse && (
@@ -2052,7 +2329,10 @@ export default function App() {
             onRetry={() => handleRetryLazy(storyReaderLazy)}
             onClose={closeStoryReader}
           >
-            <Suspense key={`story-${lazyRetryTick}`} fallback={null}>
+            <Suspense
+              key={`story-${lazyRetryTick}`}
+              fallback={<ModalLoadingFallback label="Loading story…" onClose={closeStoryReader} />}
+            >
               <StoryReaderModal
                 storyId={storyReaderState.storyId}
                 storyIds={storyReaderState.storyIds}
@@ -2075,7 +2355,12 @@ export default function App() {
             onRetry={() => handleRetryLazy(lightboxLazy)}
             onClose={closeLightbox}
           >
-            <Suspense key={`lightbox-${lazyRetryTick}`} fallback={null}>
+            <Suspense
+              key={`lightbox-${lazyRetryTick}`}
+              fallback={
+                <ModalLoadingFallback label="Loading archival plate…" onClose={closeLightbox} />
+              }
+            >
               <LightboxModal
                 item={lightboxState.item}
                 items={lightboxState.items}

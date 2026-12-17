@@ -94,7 +94,7 @@ export default function ArchiveSearchPopover({
         </div>
       ) : (
         <>
-          <div className="px-3.5 py-2 bg-[#EFEAE0] flex flex-wrap items-center justify-between gap-2 text-xs font-mono-ref text-[#2B3A4A]">
+          <div className="shrink-0 px-3.5 py-2 bg-[#EFEAE0] flex flex-wrap items-center justify-between gap-2 text-xs font-mono-ref text-[#2B3A4A]">
             <span>
               {totalHits} {totalHits === 1 ? 'match' : 'matches'} for “{query.trim()}”
             </span>
@@ -102,51 +102,57 @@ export default function ArchiveSearchPopover({
           </div>
 
           {allGroups.length > 1 && (
-            // biome-ignore lint/a11y/useSemanticElements: horizontal filter chips inside combobox popover use ARIA group
-            <div
-              role="group"
-              aria-label="Filter search results by section"
-              className="px-3 py-2 bg-[#FAF8F4] flex flex-wrap items-center gap-1.5"
-            >
-              <button
-                type="button"
-                tabIndex={-1}
-                aria-pressed={selectedSection === 'all'}
-                onMouseDown={(e) => e.preventDefault()}
-                onClick={() => onSelectSection('all')}
-                className={`px-2.5 py-1 rounded-full text-[11px] font-semibold tabular-nums border transition-colors cursor-pointer ${
-                  selectedSection === 'all'
-                    ? 'bg-[#2B3A4A] text-white border-[#2B3A4A]'
-                    : 'bg-white text-[#57524C] border-control-border hover:bg-[#EFEAE0]'
-                }`}
+            <div className="shrink-0 relative bg-[#FAF8F4]">
+              {/* biome-ignore lint/a11y/useSemanticElements: horizontal filter chips inside combobox popover use ARIA group */}
+              <div
+                role="group"
+                aria-label="Filter search results by section"
+                className="px-3 py-1.5 pr-8 flex flex-nowrap items-center gap-1.5 overflow-x-auto no-scrollbar"
               >
-                All ({totalHits})
-              </button>
-              {allGroups.map((group) => {
-                const active = selectedSection === group.providerId;
-                return (
-                  <button
-                    key={group.providerId}
-                    type="button"
-                    tabIndex={-1}
-                    aria-pressed={active}
-                    onMouseDown={(e) => e.preventDefault()}
-                    onClick={() => onSelectSection(group.providerId)}
-                    className={`px-2.5 py-1 rounded-full text-[11px] font-semibold tabular-nums border transition-colors cursor-pointer ${
-                      active
-                        ? 'bg-[#9E3B2E] text-white border-[#9E3B2E]'
-                        : 'bg-white text-[#57524C] border-control-border hover:bg-[#EFEAE0]'
-                    }`}
-                  >
-                    {group.section} ({group.hits.length})
-                  </button>
-                );
-              })}
+                <button
+                  type="button"
+                  tabIndex={-1}
+                  aria-pressed={selectedSection === 'all'}
+                  onMouseDown={(e) => e.preventDefault()}
+                  onClick={() => onSelectSection('all')}
+                  className={`shrink-0 whitespace-nowrap px-2.5 py-1 rounded-full text-[11px] font-semibold tabular-nums border transition-colors cursor-pointer ${
+                    selectedSection === 'all'
+                      ? 'bg-[#2B3A4A] text-white border-[#2B3A4A]'
+                      : 'bg-white text-[#57524C] border-control-border hover:bg-[#EFEAE0]'
+                  }`}
+                >
+                  All ({totalHits})
+                </button>
+                {allGroups.map((group) => {
+                  const active = selectedSection === group.providerId;
+                  return (
+                    <button
+                      key={group.providerId}
+                      type="button"
+                      tabIndex={-1}
+                      aria-pressed={active}
+                      onMouseDown={(e) => e.preventDefault()}
+                      onClick={() => onSelectSection(group.providerId)}
+                      className={`shrink-0 whitespace-nowrap px-2.5 py-1 rounded-full text-[11px] font-semibold tabular-nums border transition-colors cursor-pointer ${
+                        active
+                          ? 'bg-[#9E3B2E] text-white border-[#9E3B2E]'
+                          : 'bg-white text-[#57524C] border-control-border hover:bg-[#EFEAE0]'
+                      }`}
+                    >
+                      {group.section} ({group.hits.length})
+                    </button>
+                  );
+                })}
+              </div>
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-y-0 right-0 w-8 bg-gradient-to-l from-[#FAF8F4] to-transparent"
+              />
             </div>
           )}
 
           {groups.length === 0 ? (
-            <div className="p-4 space-y-2.5 text-sm text-[#57524C]">
+            <div className="p-4 space-y-2.5 text-sm text-[#57524C] overflow-y-auto">
               <p>
                 No verified records match “{query.trim()}”. Try one of these verified archive
                 queries:
@@ -172,7 +178,7 @@ export default function ArchiveSearchPopover({
               role="listbox"
               tabIndex={-1}
               aria-label="Archive search results"
-              className="divide-y divide-[#DFD8CC]"
+              className="flex-1 min-h-0 overflow-y-auto divide-y divide-[#DFD8CC]"
             >
               {groups.map((group) => {
                 const groupHeadingId = `archive-search-group-${group.providerId}`;

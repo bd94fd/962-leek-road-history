@@ -47,10 +47,10 @@ export const LANDMARK_INDEX: readonly LandmarkIndexEntry[] = [
     shortTitle: 'Bucknall Saw Mills (1917 Gas Depot)',
     lat: 53.0291,
     lon: -2.1489,
-    imageFile: 'potteries_1940_os_abbey_hulton.png',
+    imageFile: 'commons_2015_abbey_hulton_low_bridge_4630742.jpg',
     secondaryImageFiles: [
-      'commons_2015_abbey_hulton_low_bridge_4630742.jpg',
       'commons_2018_mill_farm_railway_bridge_14a_5748234.jpg',
+      'potteries_1940_os_abbey_hulton.png',
       'potteries_1900_os_abbey_hulton.jpg',
     ],
   },
@@ -226,6 +226,10 @@ export const LANDMARK_INDEX: readonly LandmarkIndexEntry[] = [
     lat: 53.02397,
     lon: -2.1559,
     imageFile: 'commons_2014_a5009_junction_a52_4074863.jpg',
+    secondaryImageFiles: [
+      'commons_2017_red_lion_bucknall_5441392.jpg',
+      'commons_2014_trent_tavern_bucknall_4068633.jpg',
+    ],
   },
   {
     id: 'new-finney-gardens-pub',
@@ -362,6 +366,7 @@ export const LANDMARK_INDEX: readonly LandmarkIndexEntry[] = [
       'pasttrack_1964_sutton_dwellings_trust_abbey_hulton_33079.jpg',
       'commons_2013_greasley_road_abbey_hulton_3568375.jpg',
       'commons_2013_eaves_lane_abbey_hulton_3568354.jpg',
+      'commons_2007_housing_eaves_lane_abbey_hulton_339384.jpg',
       'commons_2014_dividy_road_bucknall_4068649.jpg',
       'commons_2013_gladwyn_street_bucknall_3568463.jpg',
       'commons_1883_1894_os_six_inch_staffs_012_se.jpg',
@@ -389,6 +394,7 @@ export const LANDMARK_INDEX: readonly LandmarkIndexEntry[] = [
       'commons_2015_hulton_abbey_ruins_4393300.jpg',
       'commons_2015_hulton_abbey_foundations_4393311.jpg',
       'commons_2015_hulton_abbey_stone_blocks_4393327.jpg',
+      'commons_2017_hulton_abbey_park_5442435.jpg',
     ],
   },
   {
@@ -407,6 +413,7 @@ export const LANDMARK_INDEX: readonly LandmarkIndexEntry[] = [
       'pasttrack_1964_caldon_canal_abbey_hulton_33092.jpg',
       'pasttrack_1920_caldon_canal_carmountside_32848.jpg',
       'pasttrack_1900_birches_head_coop_7072.jpg',
+      'commons_2019_caldon_canal_abbey_hulton_6341104.jpg',
     ],
   },
   {
@@ -435,6 +442,8 @@ export const LANDMARK_INDEX: readonly LandmarkIndexEntry[] = [
     imageFile: 'commons_2020_st_mary_church_bucknall_6493201.jpg',
     secondaryImageFiles: [
       'commons_2017_st_mary_church_bucknall_5441341.jpg',
+      'commons_2017_st_mary_church_bucknall_5618065.jpg',
+      'commons_2012_st_mary_church_bucknall_5705042.jpg',
       'pasttrack_1964_bucknall_parish_church_hall_39145.jpg',
       'pasttrack_1964_bucknall_secondary_school_malthouse_38890.jpg',
       'pasttrack_1964_malthouse_road_bucknall_38989.jpg',
@@ -652,23 +661,36 @@ export const LANDMARK_INDEX: readonly LandmarkIndexEntry[] = [
     shortTitle: 'Eaves Farmhouse (Grade II, NHLE 1281183)',
     lat: 53.033405,
     lon: -2.12332,
-    imageFile: 'commons_2017_red_lion_bucknall_5441392.jpg',
-    secondaryImageFiles: ['commons_2014_trent_tavern_bucknall_4068633.jpg'],
+    imageFile: 'pasttrack_1964_great_eaves_farm_bucknall_38855.jpg',
+    secondaryImageFiles: [
+      'pasttrack_1964_little_eaves_lane_bucknall_38856.jpg',
+      'commons_2013_eaves_lane_abbey_hulton_3568354.jpg',
+      'commons_2015_baling_hay_off_eaves_lane_4574213.jpg',
+    ],
   },
   {
     id: 'brookhouse-lane-farmhouse-bucknall',
     shortTitle: 'Brookhouse Lane Farmhouse (Grade II, NHLE 1037998)',
     lat: 53.026547,
     lon: -2.118235,
-    imageFile: 'commons_2017_st_mary_church_bucknall_5618065.jpg',
-    secondaryImageFiles: ['commons_2012_st_mary_church_bucknall_5705042.jpg'],
+    imageFile: 'pasttrack_1900_1920_brook_house_bucknall_11571.jpg',
+    secondaryImageFiles: [
+      'pasttrack_1900_1920_brook_house_bucknall_side_11573.jpg',
+      'pasttrack_1900_1940_brook_house_bucknall_detail_11671.jpg',
+      'pasttrack_1930_1940_brook_house_bucknall_12310.jpg',
+      'commons_2014_brookhouse_lane_bucknall_4189097.jpg',
+    ],
   },
   {
     id: 'simfields-moated-site-bucknall',
     shortTitle: 'Simfields Moated Site (Scheduled Monument 1009965)',
     lat: 53.019329,
     lon: -2.119148,
-    imageFile: 'commons_1775_yates_north_staffordshire.jpg',
+    imageFile: 'commons_2015_track_to_simfields_bucknall_4578296.jpg',
+    secondaryImageFiles: [
+      'commons_2015_farmland_near_simfields_bucknall_4533105.jpg',
+      'commons_1775_yates_north_staffordshire.jpg',
+    ],
   },
   {
     id: 'falcon-pot-works-northwood',
@@ -715,11 +737,8 @@ export const LANDMARK_INDEX: readonly LandmarkIndexEntry[] = [
     shortTitle: 'Abbey Farmhouse, Abbey Hulton (Grade II, NHLE 1195823)',
     lat: 53.040219,
     lon: -2.147028,
-    imageFile: 'commons_2017_hulton_abbey_park_5442435.jpg',
-    secondaryImageFiles: [
-      'commons_2019_caldon_canal_abbey_hulton_6341104.jpg',
-      'commons_2007_housing_eaves_lane_abbey_hulton_339384.jpg',
-    ],
+    imageFile: 'commons_2009_river_trent_downstream_abbey_farm_1500085.jpg',
+    secondaryImageFiles: ['commons_2018_abbey_farm_first_pipe_bridge_5748270.jpg'],
   },
   {
     id: 'carmountside-crematorium-cemetery',
@@ -793,7 +812,8 @@ export const LANDMARK_INDEX: readonly LandmarkIndexEntry[] = [
     shortTitle: 'Jack Hayes Farmhouse & Upper Caldon Bridges (Grade II)',
     lat: 53.046141,
     lon: -2.113883,
-    imageFile: 'commons_2019_caldon_canal_stockton_brook_6105684.jpg',
+    imageFile: 'commons_2007_greenfields_farm_jack_hayes_lane_339381.jpg',
+    secondaryImageFiles: ['commons_2007_stone_cottage_jack_hays_lane_339376.jpg'],
   },
 ];
 

@@ -514,7 +514,7 @@ describe('HistoricMapTab component — layers, overlays & performance', () => {
 
     const mapCanvas = screen.getByTestId('historic-map-canvas');
     const mapWrapper = mapCanvas.parentElement;
-    expect(mapWrapper?.className).toContain('h-[clamp(320px,45svh,380px)]');
+    expect(mapWrapper?.className).toContain('h-[clamp(360px,56svh,490px)]');
     expect(mapWrapper?.className).not.toContain('h-[460px]');
 
     const refSection = screen.getByRole('region', {

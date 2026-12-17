@@ -248,6 +248,8 @@ export interface MapUrlParams {
   comparisonMode?: HashComparisonMode;
   splitPercent?: number;
   showAerialViews?: boolean;
+  showBoreholes?: boolean;
+  showStatutoryHeritage?: boolean;
   tileMode?: HashTileMode;
   wms?: HashWmsId[];
   outline?: boolean;
@@ -258,6 +260,26 @@ export interface MapUrlParams {
   lat?: number;
   lon?: number;
   zoom?: number;
+}
+
+export type HashDiagnosticKind =
+  'invalid_tab' | 'invalid_era' | 'invalid_compare' | 'invalid_map_param' | 'invalid_img';
+
+export interface HashDiagnostic {
+  kind: HashDiagnosticKind;
+  param: string;
+  rawValue: string;
+}
+
+export interface ParseHashOptions {
+  validFiles?: ReadonlySet<string>;
+  validCompareIds?: ReadonlySet<string>;
+}
+
+export interface ParseHashStateResult {
+  state: ArchiveUrlState;
+  diagnostics: HashDiagnostic[];
+  shouldRewrite: boolean;
 }
 
 export interface ArchiveUrlState {
@@ -288,92 +310,185 @@ function isValidCategory(value: string | null): value is 'All' | GalleryCategory
   return value !== null && (VALID_GALLERY_CATEGORIES as readonly string[]).includes(value);
 }
 
-function parseMapParams(params: URLSearchParams): MapUrlParams | undefined {
+function parseMapParamsWithDiagnostics(
+  params: URLSearchParams,
+  tab: TabId
+): { mapParams: MapUrlParams | undefined; diagnostics: HashDiagnostic[] } {
   const result: MapUrlParams = {};
+  const diagnostics: HashDiagnostic[] = [];
   let hasAny = false;
 
+  const rawLayer = params.get('layer');
+  if (rawLayer !== null) {
+    diagnostics.push({ kind: 'invalid_map_param', param: 'layer', rawValue: rawLayer });
+  }
+
   const rawBase = params.get('base');
-  if (rawBase && (VALID_BASE_LAYERS as readonly string[]).includes(rawBase)) {
-    result.base = rawBase as HashBaseLayerId;
-    hasAny = true;
+  if (rawBase !== null) {
+    if ((VALID_BASE_LAYERS as readonly string[]).includes(rawBase)) {
+      result.base = rawBase as HashBaseLayerId;
+      hasAny = true;
+    } else if (rawBase.trim() !== '') {
+      diagnostics.push({ kind: 'invalid_map_param', param: 'base', rawValue: rawBase });
+    }
   }
 
   const rawHistoric = params.get('historic') ?? params.get('overlay');
-  if (rawHistoric && (VALID_HISTORIC_LAYERS as readonly string[]).includes(rawHistoric)) {
-    result.historic = rawHistoric as HashHistoricLayerId;
-    hasAny = true;
+  if (rawHistoric !== null) {
+    if ((VALID_HISTORIC_LAYERS as readonly string[]).includes(rawHistoric)) {
+      result.historic = rawHistoric as HashHistoricLayerId;
+      hasAny = true;
+    } else if (rawHistoric.trim() !== '') {
+      diagnostics.push({
+        kind: 'invalid_map_param',
+        param: params.has('historic') ? 'historic' : 'overlay',
+        rawValue: rawHistoric,
+      });
+    }
   }
 
   const rawOpacity = params.get('opacity');
-  if (rawOpacity !== null && /^\d{1,3}$/.test(rawOpacity)) {
-    const parsed = Number(rawOpacity);
-    if (parsed >= 0 && parsed <= 100) {
-      result.opacity = parsed;
-      hasAny = true;
+  if (rawOpacity !== null) {
+    if (/^\d{1,3}$/.test(rawOpacity)) {
+      const parsed = Number(rawOpacity);
+      if (parsed >= 0 && parsed <= 100) {
+        result.opacity = parsed;
+        hasAny = true;
+      } else {
+        diagnostics.push({ kind: 'invalid_map_param', param: 'opacity', rawValue: rawOpacity });
+      }
+    } else if (rawOpacity.trim() !== '') {
+      diagnostics.push({ kind: 'invalid_map_param', param: 'opacity', rawValue: rawOpacity });
     }
   }
 
   const rawMode = params.get('mapMode') ?? params.get('mode');
-  if (rawMode === 'split' || rawMode === 'fade') {
-    result.comparisonMode = rawMode;
-    hasAny = true;
+  if (rawMode !== null) {
+    if (rawMode === 'split' || rawMode === 'fade') {
+      result.comparisonMode = rawMode;
+      hasAny = true;
+    } else if (rawMode.trim() !== '') {
+      diagnostics.push({
+        kind: 'invalid_map_param',
+        param: params.has('mapMode') ? 'mapMode' : 'mode',
+        rawValue: rawMode,
+      });
+    }
   }
 
   const rawSplit = params.get('split');
-  if (rawSplit !== null && /^\d{1,3}$/.test(rawSplit)) {
-    const parsed = Number(rawSplit);
-    if (parsed >= 0 && parsed <= 100) {
-      result.splitPercent = parsed;
-      hasAny = true;
+  if (rawSplit !== null) {
+    if (/^\d{1,3}$/.test(rawSplit)) {
+      const parsed = Number(rawSplit);
+      if (parsed >= 0 && parsed <= 100) {
+        result.splitPercent = parsed;
+        hasAny = true;
+      } else {
+        diagnostics.push({ kind: 'invalid_map_param', param: 'split', rawValue: rawSplit });
+      }
+    } else if (rawSplit.trim() !== '') {
+      diagnostics.push({ kind: 'invalid_map_param', param: 'split', rawValue: rawSplit });
     }
   }
 
   const rawAerial = params.get('aerial');
-  if (rawAerial === '1' || rawAerial === 'true') {
-    result.showAerialViews = true;
-    hasAny = true;
-  } else if (rawAerial === '0' || rawAerial === 'false') {
-    result.showAerialViews = false;
-    hasAny = true;
+  if (rawAerial !== null) {
+    if (rawAerial === '1' || rawAerial === 'true') {
+      result.showAerialViews = true;
+      hasAny = true;
+    } else if (rawAerial === '0' || rawAerial === 'false') {
+      result.showAerialViews = false;
+      hasAny = true;
+    } else if (rawAerial.trim() !== '') {
+      diagnostics.push({ kind: 'invalid_map_param', param: 'aerial', rawValue: rawAerial });
+    }
+  }
+
+  const rawBoreholes = params.get('boreholes');
+  if (rawBoreholes !== null) {
+    if (rawBoreholes === '1' || rawBoreholes === 'true') {
+      result.showBoreholes = true;
+      hasAny = true;
+    } else if (rawBoreholes === '0' || rawBoreholes === 'false') {
+      result.showBoreholes = false;
+      hasAny = true;
+    } else if (rawBoreholes.trim() !== '') {
+      diagnostics.push({ kind: 'invalid_map_param', param: 'boreholes', rawValue: rawBoreholes });
+    }
+  }
+
+  const rawHeritage = params.get('heritage');
+  if (rawHeritage !== null) {
+    if (rawHeritage === '1' || rawHeritage === 'true') {
+      result.showStatutoryHeritage = true;
+      hasAny = true;
+    } else if (rawHeritage === '0' || rawHeritage === 'false') {
+      result.showStatutoryHeritage = false;
+      hasAny = true;
+    } else if (rawHeritage.trim() !== '') {
+      diagnostics.push({ kind: 'invalid_map_param', param: 'heritage', rawValue: rawHeritage });
+    }
   }
 
   const rawTiles = params.get('tiles');
-  if (rawTiles === 'local' || rawTiles === 'live') {
-    result.tileMode = rawTiles;
-    hasAny = true;
+  if (rawTiles !== null) {
+    if (rawTiles === 'local' || rawTiles === 'live') {
+      result.tileMode = rawTiles;
+      hasAny = true;
+    } else if (rawTiles.trim() !== '') {
+      diagnostics.push({ kind: 'invalid_map_param', param: 'tiles', rawValue: rawTiles });
+    }
   }
 
   const rawWms = params.get('wms');
-  if (rawWms) {
-    const wmsList = rawWms
+  if (rawWms !== null && rawWms.trim() !== '') {
+    const tokens = rawWms
       .split(',')
       .map((s) => s.trim())
-      .filter((s): s is HashWmsId => (VALID_WMS_IDS as readonly string[]).includes(s));
+      .filter(Boolean);
+    const wmsList = tokens.filter((s): s is HashWmsId =>
+      (VALID_WMS_IDS as readonly string[]).includes(s)
+    );
     if (wmsList.length > 0) {
       result.wms = Array.from(new Set(wmsList));
       hasAny = true;
     }
+    if (wmsList.length !== tokens.length) {
+      diagnostics.push({ kind: 'invalid_map_param', param: 'wms', rawValue: rawWms });
+    }
   }
 
   const rawOutline = params.get('outline');
-  if (rawOutline === '0' || rawOutline === 'false') {
-    result.outline = false;
-    hasAny = true;
-  } else if (rawOutline === '1' || rawOutline === 'true') {
-    result.outline = true;
-    hasAny = true;
+  if (rawOutline !== null) {
+    if (rawOutline === '0' || rawOutline === 'false') {
+      result.outline = false;
+      hasAny = true;
+    } else if (rawOutline === '1' || rawOutline === 'true') {
+      result.outline = true;
+      hasAny = true;
+    } else if (rawOutline.trim() !== '') {
+      diagnostics.push({ kind: 'invalid_map_param', param: 'outline', rawValue: rawOutline });
+    }
   }
 
   const rawPinFilter = params.get('pinFilter');
-  if (rawPinFilter && (VALID_PIN_FILTERS as readonly string[]).includes(rawPinFilter)) {
-    result.pinFilter = rawPinFilter as HashPinFilter;
-    hasAny = true;
+  if (rawPinFilter !== null) {
+    if ((VALID_PIN_FILTERS as readonly string[]).includes(rawPinFilter)) {
+      result.pinFilter = rawPinFilter as HashPinFilter;
+      hasAny = true;
+    } else if (rawPinFilter.trim() !== '') {
+      diagnostics.push({ kind: 'invalid_map_param', param: 'pinFilter', rawValue: rawPinFilter });
+    }
   }
 
-  const rawTrail = params.get('trail')?.trim();
-  if (rawTrail && (VALID_WALKING_TRAIL_IDS as readonly string[]).includes(rawTrail)) {
-    result.trail = rawTrail as HashWalkingTrailId;
-    hasAny = true;
+  const rawTrail = params.get('trail')?.trim() ?? null;
+  if (rawTrail !== null && rawTrail !== '') {
+    if ((VALID_WALKING_TRAIL_IDS as readonly string[]).includes(rawTrail)) {
+      result.trail = rawTrail as HashWalkingTrailId;
+      hasAny = true;
+    } else if (tab === 'map') {
+      diagnostics.push({ kind: 'invalid_map_param', param: 'trail', rawValue: rawTrail });
+    }
   }
 
   const rawTour = params.get('tour')?.trim();
@@ -383,56 +498,98 @@ function parseMapParams(params: URLSearchParams): MapUrlParams | undefined {
   }
 
   const rawTourStep = params.get('tourStep');
-  if (rawTourStep && /^\d+$/.test(rawTourStep)) {
-    const step = Number(rawTourStep);
-    if (step >= 1 && step <= 20) {
-      result.tourStep = step;
-      hasAny = true;
+  if (rawTourStep !== null && rawTourStep.trim() !== '') {
+    if (/^\d+$/.test(rawTourStep)) {
+      const step = Number(rawTourStep);
+      if (step >= 1 && step <= 20) {
+        result.tourStep = step;
+        hasAny = true;
+      } else {
+        diagnostics.push({ kind: 'invalid_map_param', param: 'tourStep', rawValue: rawTourStep });
+      }
+    } else {
+      diagnostics.push({ kind: 'invalid_map_param', param: 'tourStep', rawValue: rawTourStep });
     }
   }
 
   const rawLat = params.get('lat');
   const rawLon = params.get('lon');
-  if (rawLat !== null && rawLon !== null && rawLat.trim() !== '' && rawLon.trim() !== '') {
-    const lat = Number(rawLat);
-    const lon = Number(rawLon);
-    if (
-      Number.isFinite(lat) &&
-      Number.isFinite(lon) &&
-      lat >= -90 &&
-      lat <= 90 &&
-      lon >= -180 &&
-      lon <= 180
-    ) {
-      result.lat = Number(lat.toFixed(5));
-      result.lon = Number(lon.toFixed(5));
-      hasAny = true;
+  const rawLng = params.get('lng');
+  if (rawLng !== null) {
+    diagnostics.push({ kind: 'invalid_map_param', param: 'lng', rawValue: rawLng });
+  }
+  if (rawLat !== null || rawLon !== null) {
+    if (rawLat !== null && rawLon !== null && rawLat.trim() !== '' && rawLon.trim() !== '') {
+      const lat = Number(rawLat);
+      const lon = Number(rawLon);
+      if (
+        Number.isFinite(lat) &&
+        Number.isFinite(lon) &&
+        lat >= -90 &&
+        lat <= 90 &&
+        lon >= -180 &&
+        lon <= 180
+      ) {
+        result.lat = Number(lat.toFixed(5));
+        result.lon = Number(lon.toFixed(5));
+        hasAny = true;
+      } else {
+        if (!Number.isFinite(lat) || lat < -90 || lat > 90) {
+          diagnostics.push({ kind: 'invalid_map_param', param: 'lat', rawValue: rawLat });
+        }
+        if (!Number.isFinite(lon) || lon < -180 || lon > 180) {
+          diagnostics.push({ kind: 'invalid_map_param', param: 'lon', rawValue: rawLon });
+        }
+      }
+    } else {
+      if (rawLat !== null) {
+        diagnostics.push({ kind: 'invalid_map_param', param: 'lat', rawValue: rawLat });
+      }
+      if (rawLon !== null) {
+        diagnostics.push({ kind: 'invalid_map_param', param: 'lon', rawValue: rawLon });
+      }
     }
   }
 
   const rawZoom = params.get('zoom');
-  if (rawZoom !== null && /^\d{1,2}$/.test(rawZoom.trim())) {
-    const zoom = Number(rawZoom.trim());
-    if (zoom >= MIN_MAP_ZOOM && zoom <= MAX_MAP_ZOOM) {
-      result.zoom = zoom;
-      hasAny = true;
+  if (rawZoom !== null && rawZoom.trim() !== '') {
+    if (/^\d{1,2}$/.test(rawZoom.trim())) {
+      const zoom = Number(rawZoom.trim());
+      if (zoom >= MIN_MAP_ZOOM && zoom <= MAX_MAP_ZOOM) {
+        result.zoom = zoom;
+        hasAny = true;
+      } else {
+        diagnostics.push({ kind: 'invalid_map_param', param: 'zoom', rawValue: rawZoom });
+      }
+    } else {
+      diagnostics.push({ kind: 'invalid_map_param', param: 'zoom', rawValue: rawZoom });
     }
   }
 
-  return hasAny ? result : undefined;
+  return { mapParams: hasAny ? result : undefined, diagnostics };
 }
 
 /**
- * Parses URL hash parameters into validated archive state.
- * Supports canonical `#tab=gallery&cat=...&img=...&item=...&q=...&bay=...` as well as
- * `#/gallery?category=...&image=...`, shorthand `#residents`, and Wave 8 map/gallery/timeline deep links.
+ * Parses URL hash parameters into validated archive state along with structured
+ * diagnostics for any invalid or dropped parameters. Valid legacy hash aliases
+ * (such as `#house`, `#residents`, and `#/gallery?category=...`) produce zero diagnostics.
  */
-export function parseHashState(hash: string, validFiles?: ReadonlySet<string>): ArchiveUrlState {
+export function parseHashStateWithDiagnostics(
+  hash: string,
+  options?: ParseHashOptions
+): ParseHashStateResult {
+  const validFiles = options?.validFiles;
+  const validCompareIds = options?.validCompareIds;
   const cleaned = hash.replace(/^#/, '').trim();
   if (!cleaned) {
-    return { tab: 'explore', cat: 'All', img: null, story: null, item: null, q: null, bay: null };
+    return {
+      state: { tab: 'explore', cat: 'All', img: null, story: null, item: null, q: null, bay: null },
+      diagnostics: [],
+      shouldRewrite: false,
+    };
   }
 
+  const diagnostics: HashDiagnostic[] = [];
   let rawTab: string | null = null;
   let params = new URLSearchParams();
 
@@ -464,6 +621,10 @@ export function parseHashState(hash: string, validFiles?: ReadonlySet<string>): 
   const rawTrail = params.get('trail')?.trim() ?? null;
   const rawWalk = params.get('walk')?.trim() ?? null;
 
+  if (rawTab !== null && rawTab.trim() !== '' && !isValidTab(rawTab)) {
+    diagnostics.push({ kind: 'invalid_tab', param: 'tab', rawValue: rawTab });
+  }
+
   const normalizedTab: TabId = isValidTab(rawTab)
     ? rawTab === 'house'
       ? 'overview'
@@ -471,7 +632,14 @@ export function parseHashState(hash: string, validFiles?: ReadonlySet<string>): 
     : 'explore';
   const tab: TabId = normalizedTab;
   const cat: 'All' | GalleryCategory = isValidCategory(rawCat) ? rawCat : 'All';
-  const img = rawImg && (!validFiles || validFiles.has(rawImg)) ? rawImg : null;
+  let img: string | null = null;
+  if (rawImg && rawImg.trim().length > 0) {
+    if (!validFiles || validFiles.has(rawImg)) {
+      img = rawImg;
+    } else {
+      diagnostics.push({ kind: 'invalid_img', param: 'img', rawValue: rawImg });
+    }
+  }
   const story = rawStory && rawStory.trim().length > 0 ? rawStory.trim() : null;
   const item = rawItem && rawItem.trim().length > 0 ? rawItem.trim() : null;
   const q = rawQuery && rawQuery.trim().length > 0 ? rawQuery.trim() : null;
@@ -479,16 +647,29 @@ export function parseHashState(hash: string, validFiles?: ReadonlySet<string>): 
 
   const state: ArchiveUrlState = { tab, cat, img, story, item, q, bay };
 
-  if (tab === 'gallery') {
-    if (rawEra && isHashGalleryEra(rawEra) && rawEra !== 'All') {
+  if (rawEra && rawEra.trim().length > 0 && rawEra !== 'All') {
+    if (tab === 'gallery') {
+      if (isHashGalleryEra(rawEra)) {
+        state.era = rawEra;
+      } else {
+        diagnostics.push({ kind: 'invalid_era', param: 'era', rawValue: rawEra });
+      }
+    } else if (isHashTimelineEra(rawEra)) {
       state.era = rawEra;
+    } else {
+      diagnostics.push({ kind: 'invalid_era', param: 'era', rawValue: rawEra });
     }
-  } else if (rawEra && isHashTimelineEra(rawEra) && rawEra !== 'All') {
-    state.era = rawEra;
   }
+
   if (rawCompare && rawCompare.trim().length > 0) {
-    state.compare = rawCompare.trim();
+    const trimmedCompare = rawCompare.trim();
+    if (!validCompareIds || validCompareIds.has(trimmedCompare)) {
+      state.compare = trimmedCompare;
+    } else {
+      diagnostics.push({ kind: 'invalid_compare', param: 'compare', rawValue: trimmedCompare });
+    }
   }
+
   if (
     rawSort &&
     (VALID_GALLERY_SORTS as readonly string[]).includes(rawSort) &&
@@ -521,7 +702,10 @@ export function parseHashState(hash: string, validFiles?: ReadonlySet<string>): 
     }
   }
 
-  const mapParams = parseMapParams(params);
+  const { mapParams, diagnostics: mapDiagnostics } = parseMapParamsWithDiagnostics(params, tab);
+  if (mapDiagnostics.length > 0) {
+    diagnostics.push(...mapDiagnostics);
+  }
   if (mapParams && tab !== 'explore') {
     state.map = mapParams;
   } else if (mapParams && tab === 'explore') {
@@ -531,7 +715,20 @@ export function parseHashState(hash: string, validFiles?: ReadonlySet<string>): 
     }
   }
 
-  return state;
+  return {
+    state,
+    diagnostics,
+    shouldRewrite: diagnostics.length > 0,
+  };
+}
+
+/**
+ * Parses URL hash parameters into validated archive state.
+ * Supports canonical `#tab=gallery&cat=...&img=...&item=...&q=...&bay=...` as well as
+ * `#/gallery?category=...&image=...`, shorthand `#residents`, and Wave 8 map/gallery/timeline deep links.
+ */
+export function parseHashState(hash: string, validFiles?: ReadonlySet<string>): ArchiveUrlState {
+  return parseHashStateWithDiagnostics(hash, { validFiles }).state;
 }
 
 /**
@@ -604,6 +801,8 @@ export function buildHashState(state: ArchiveUrlState): string {
         (mapParams.splitPercent !== undefined &&
           mapParams.splitPercent !== DEFAULT_SPLIT_PERCENT) ||
         mapParams.showAerialViews === true ||
+        mapParams.showBoreholes === true ||
+        mapParams.showStatutoryHeritage === true ||
         mapParams.tileMode === 'local' ||
         (mapParams.wms && mapParams.wms.length > 0) ||
         mapParams.outline === false ||
@@ -687,6 +886,12 @@ export function buildHashState(state: ArchiveUrlState): string {
     }
     if (mapParams.showAerialViews === true) {
       params.set('aerial', '1');
+    }
+    if (mapParams.showBoreholes === true) {
+      params.set('boreholes', '1');
+    }
+    if (mapParams.showStatutoryHeritage === true) {
+      params.set('heritage', '1');
     }
     if (mapParams.tileMode === 'local') {
       params.set('tiles', 'local');

@@ -189,10 +189,11 @@ describe('HistoricMapTab component — core controls & inspector', () => {
     // Open floating Layers & Filters popover for base layer, opacity presets, historic edition, geology WMS, and pin filters
     await user.click(screen.getByRole('button', { name: /Layers & Filters/i }));
 
-    // Base layer toggle switches from OSM to Esri World Imagery
-    const aerialBtn = screen.getByRole('button', { name: 'Aerial Satellite' });
-    await user.click(aerialBtn);
-    expect(aerialBtn.getAttribute('aria-pressed')).toBe('true');
+    // Base layer select switches from OSM to Esri World Imagery (no duplicate Modern Base Layer group in popover)
+    expect(screen.queryByRole('group', { name: 'Modern base layer' })).toBeNull();
+    const baseSelect = document.getElementById('historic-base-select') as HTMLSelectElement;
+    await user.selectOptions(baseSelect, 'esri-aerial');
+    expect(baseSelect.value).toBe('esri-aerial');
     expect(tileLayerInstances.some((t) => t.url.includes('arcgisonline.com'))).toBe(true);
 
     // Time-travel presets (0%, 50%, 100%) & slider
