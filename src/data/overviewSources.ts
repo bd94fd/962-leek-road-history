@@ -252,7 +252,7 @@ export const OVERVIEW_SOURCES = {
     archiveRef: 'Tom’s Wills Stoke-on-Trent Index (page 3)',
     url: 'https://www.haine.org.uk/toms_wills/wills_data.php?page=3&parish=Stoke-on-Trent',
     accessNote:
-      'Derivative card-index leads pending original probate calendar checks: 1931–1939 entries at 940, 946, 976, 978 Trent Terrace (Brereton), 994, and 1108 Leek Road, plus 14 low-numbered Trent Terrace leads (4 to 84A) and 4 Abbey Terrace leads (91, Mayfair, 120).',
+      'Derivative card-index leads pending original probate calendar checks: 1931–1939 entries at 940, 946, 976, 978 Trent Terrace (Brereton), 994, and 1108 Leek Road, plus 14 low-numbered Trent Terrace leads (4 to 84A) and 4 Abbey Terrace leads (91, Mayfair, 120). Detail-page anomaly: opening BRERETON of 978 Trent Terrace Leek Road Hanley on haine.org.uk (index titled 1931–1939) returned Year: 1958 and truncated name "BRERE.." with no forename, grant date, or folio; treat its date and identity as disputed/unverified pending original National Probate Calendar inspection—do not cite it as confirmed 1930s or 1958 address evidence or conflate it with Sam Brereton of No. 41 Trent Terrace (1914).',
   },
   nottingham_re_dp_936_418: {
     id: 'nottingham_re_dp_936_418',

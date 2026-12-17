@@ -1823,12 +1823,16 @@ for (const deedSuffix of ['/1/3', '/1/13', '/1/15', '/1/16']) {
     }
   }
   const wave15LocalPlateFiles = [
-    'commons_1883_1894_os_six_inch_staffs_012_nw.jpg',
-    'commons_1883_1894_os_six_inch_staffs_012_ne.jpg',
+    'nls_1888_1913_os_six_inch_2nd_ed_corridor.png',
+    'nls_1898_1904_os_one_inch_2nd_ed_corridor.png',
     'nls_1874_1890_os_six_inch_staffs_xii_sw_corridor.png',
     'nls_1898_1900_os_25inch_staffs_xii_14_corridor.png',
+    'nls_1919_1926_os_one_inch_popular_corridor.png',
+    'nls_1930s_land_utilisation_survey_corridor.png',
     'nls_1937_1961_os_25k_first_series_sj84_sj94_corridor.png',
+    'nls_1945_1947_os_one_inch_new_popular_corridor.png',
     'nls_1949_1969_os_natgrid_10k_sj84ne_sj94nw_corridor.png',
+    'nls_bgs_sheet123_geology_corridor.png',
   ];
   for (const plateFile of wave15LocalPlateFiles) {
     if (!mapDataContent.includes(`'${plateFile}'`)) {

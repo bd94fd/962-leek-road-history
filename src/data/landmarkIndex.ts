@@ -98,6 +98,7 @@ export const LANDMARK_INDEX: readonly LandmarkIndexEntry[] = [
       'commons_2011_caldon_canal_near_northwood_2483474.jpg',
       'potteries_1950s_aerial_goodwin.png',
       'bfa_1931_epw036108_hanley_park_caldon_canal.jpg',
+      'commons_2023_hanley_park_caldon_canal_7487625.jpg',
       'bfa_1933_epw042669_electricity_works_caldon_canal.jpg',
       'bfa_1933_epw042671_phoenix_chemical_works.jpg',
       'commons_1993_ivy_house_lift_bridge_604014.jpg',
@@ -313,6 +314,7 @@ export const LANDMARK_INDEX: readonly LandmarkIndexEntry[] = [
     imageFile: 'commons_2011_course_disused_railway_bucknall_2483684.jpg',
     secondaryImageFiles: [
       'commons_2011_disused_railway_north_bucknall_2484131.jpg',
+      'commons_2012_mill_farm_bridge_14a_3022052.jpg',
       'commons_2011_disused_railway_north_bucknall_2484146.jpg',
       'commons_2011_overgrown_railway_north_bucknall_2484242.jpg',
       'commons_2020_biddulph_valley_railway_line_6483738.jpg',
@@ -381,6 +383,7 @@ export const LANDMARK_INDEX: readonly LandmarkIndexEntry[] = [
     secondaryImageFiles: [
       'potteries_1950s_aerial_leek_road_finney.png',
       'bfa_1931_epw036109_hanley.png',
+      'commons_2011_bucknall_new_road_hanley_2455197.jpg',
     ],
   },
   {
@@ -432,6 +435,9 @@ export const LANDMARK_INDEX: readonly LandmarkIndexEntry[] = [
     secondaryImageFiles: [
       'commons_2014_leek_road_a52_4068614.jpg',
       'commons_1883_1894_os_six_inch_staffs_018_nw.jpg',
+      'commons_2008_bottle_kilns_bullers_hanley_5110790.jpg',
+      'commons_2012_lichfield_street_caldon_canal_3022072.jpg',
+      'commons_2015_joiners_square_caldon_canal_5576721.jpg',
     ],
   },
   {
@@ -602,12 +608,15 @@ export const LANDMARK_INDEX: readonly LandmarkIndexEntry[] = [
   {
     id: 'milton-crossroads-caldon-canal',
     shortTitle: 'Milton Crossroads & Canal',
-    lat: 53.0468,
-    lon: -2.1338,
+    lat: 53.0498,
+    lon: -2.1401,
     imageFile: 'pasttrack_1964_caldon_canal_milton_bridge_33171.jpg',
     secondaryImageFiles: [
       'potteries_1900s_st_philip_st_james_milton_postcard.jpg',
       'commons_2015_st_philip_st_james_milton_4518074.jpg',
+      'commons_2007_milton_crossroads_339274.jpg',
+      'commons_2018_millrise_road_milton_5748328.jpg',
+      'commons_2015_millrise_road_milton_4518093.jpg',
       'pasttrack_1915_1920_military_funeral_milton_crossroads_48513.jpg',
       'pasttrack_1910_1912_ancient_shepherds_milton_48508.jpg',
       'pasttrack_1930_1940_caldon_canal_johnson_boats_milton_30539.jpg',
@@ -714,6 +723,8 @@ export const LANDMARK_INDEX: readonly LandmarkIndexEntry[] = [
     imageFile: 'commons_2014_the_birches_head_3856888.jpg',
     secondaryImageFiles: [
       'commons_2014_fox_and_duck_birches_head_3857134.jpg',
+      'commons_2017_birches_head_bridge_15_5564170.jpg',
+      'commons_2019_birches_head_bridge_15_6372217.jpg',
       'commons_2013_turner_street_birches_head_3579074.jpg',
       'commons_2013_oak_street_rose_street_birches_head_3579116.jpg',
       'commons_2015_caldon_canal_birches_head_6868687.jpg',
@@ -771,6 +782,11 @@ export const LANDMARK_INDEX: readonly LandmarkIndexEntry[] = [
     lat: 53.04775,
     lon: -2.1496,
     imageFile: 'commons_2009_the_foxley_1415775.jpg',
+    secondaryImageFiles: [
+      'commons_2024_bridge_18_caldon_canal_7770328.jpg',
+      'commons_2023_milton_bridge_caldon_canal_7637895.jpg',
+      'commons_2011_milton_bridge_caldon_canal_2486980.jpg',
+    ],
   },
   {
     id: 'bridge-15-milton-canal-reach',
@@ -824,6 +840,53 @@ export const LANDMARK_INDEX: readonly LandmarkIndexEntry[] = [
     secondaryImageFiles: [
       'coal_shallow_workings_2026.png',
       'commons_2017_red_lion_bucknall_5441392.jpg',
+    ],
+  },
+  {
+    id: 'eaves-lane-greasley-road-abbey-hulton',
+    shortTitle: 'Eaves Lane & Greasley Road',
+    lat: 53.0307,
+    lon: -2.1292,
+    imageFile: 'pasttrack_1964_little_eaves_lane_bucknall_38856.jpg',
+    secondaryImageFiles: [
+      'pasttrack_1964_sutton_dwellings_trust_abbey_hulton_33079.jpg',
+      'commons_2013_eaves_lane_abbey_hulton_3568354.jpg',
+      'commons_2013_greasley_road_abbey_hulton_3568375.jpg',
+    ],
+  },
+  {
+    id: 'bucknall-village-werrington-road-methodist',
+    shortTitle: 'Bucknall Village & Methodist Church',
+    lat: 53.0256,
+    lon: -2.1374,
+    imageFile: 'pasttrack_1964_werrington_road_townsend_38990.jpg',
+    secondaryImageFiles: [
+      'pasttrack_1964_townsend_chapel_bucknall_38831.jpg',
+      'commons_2013_werrington_road_bucknall_3569684.jpg',
+      'commons_2009_bucknall_methodist_church_2449033.jpg',
+    ],
+  },
+  {
+    id: 'eaton-park-mineral-railway-bridge',
+    shortTitle: 'Eaton Park Mineral Railway Bridge',
+    lat: 53.0169,
+    lon: -2.1429,
+    imageFile: 'pasttrack_1964_adderley_green_mineral_railway_38857.jpg',
+    secondaryImageFiles: [
+      'commons_2020_disused_railway_bridge_eaton_park_6487779.jpg',
+      'potteries_1925_adderley_green_colliery.jpg',
+      'commons_2014_path_anchor_road_adderley_green_4068716.jpg',
+    ],
+  },
+  {
+    id: 'newhouse-court-abbey-hulton',
+    shortTitle: 'Newhouse Road & Newhouse Court',
+    lat: 53.0295,
+    lon: -2.1392,
+    imageFile: 'pasttrack_1964_newhouse_road_court_bucknall_38891.jpg',
+    secondaryImageFiles: [
+      'pasttrack_1964_newhouse_road_werrington_38892.jpg',
+      'commons_2017_newhouse_court_abbey_hulton_5442630.jpg',
     ],
   },
 ];

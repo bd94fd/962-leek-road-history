@@ -2853,13 +2853,13 @@ function HistoricMapTab({
     () => ALL_MAP_LAYERS.find((l) => l.id === historicLayerId) ?? ALL_MAP_LAYERS[0],
     [historicLayerId]
   );
-  const nls6InchSheetCount = LOCAL_MAP_PLATES['nls-6inch'].sheets?.length ?? 6;
+  const nls6InchSheetCount = LOCAL_MAP_PLATES['nls-6inch'].sheets?.length ?? 0;
   const activeHistoricBadgeLabel =
-    historicLayerId === 'nls-6inch' && tileMode === 'local'
+    historicLayerId === 'nls-6inch' && tileMode === 'local' && nls6InchSheetCount > 0
       ? `OS 6-inch (${nls6InchSheetCount} Sheets)`
       : activeHistoricOverlay.shortLabel;
   const activeBaseBadgeLabel =
-    baseLayerId === 'nls-6inch' && tileMode === 'local'
+    baseLayerId === 'nls-6inch' && tileMode === 'local' && nls6InchSheetCount > 0
       ? `OS 6-inch (${nls6InchSheetCount} Sheets)`
       : activeBaseLayer.shortLabel;
 
