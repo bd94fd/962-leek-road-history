@@ -25,14 +25,28 @@ export function tokenizeQuery(normalizedQuery: string): string[] {
 }
 
 /**
+ * Fast pre-tokenized AND matcher against an already-lowercased haystack string.
+ */
+export function matchesPreNormalizedTokens(
+  lowercasedHaystack: string,
+  tokens: readonly string[]
+): boolean {
+  for (let i = 0; i < tokens.length; i += 1) {
+    if (!lowercasedHaystack.includes(tokens[i])) {
+      return false;
+    }
+  }
+  return true;
+}
+
+/**
  * Tokenized AND matcher: every whitespace-separated token in `normalizedQuery`
  * must appear somewhere in `text` (case-insensitive).
  */
 export function matchesQueryText(text: string, normalizedQuery: string): boolean {
   const tokens = tokenizeQuery(normalizedQuery);
   if (tokens.length === 0) return true;
-  const haystack = text.toLowerCase();
-  return tokens.every((token) => haystack.includes(token));
+  return matchesPreNormalizedTokens(text.toLowerCase(), tokens);
 }
 
 export function matchesTimelineQuery(ev: TimelineEvent, normalizedQuery: string): boolean {

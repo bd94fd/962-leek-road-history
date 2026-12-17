@@ -2,7 +2,7 @@
 /**
  * Post-build production dist/ output verification script.
  *
- * Ensures Vite's production build and stripRawDistImages() plugin leave:
+ * Ensures Vite's production build and copyFilteredPublicDir() plugin leave:
  * - dist/index.html present and non-empty
  * - dist/_headers present and matching public/_headers (when publicHeadersPath is provided)
  * - dist/images/optimized/ present and containing WebP/AVIF derivatives
@@ -312,7 +312,7 @@ export function verifyDistDirectory({
     const leakedRaw = findRawImagesRecursively(distImagesDir, distImagesDir);
     for (const relPath of leakedRaw) {
       errors.push(
-        `Leaked raw image in dist/images/: ${relPath} (stripRawDistImages() should remove raw PNG/JPG files)`
+        `Leaked raw image in dist/images/: ${relPath} (copyFilteredPublicDir() should skip raw PNG/JPG files under public/images/)`
       );
     }
   }

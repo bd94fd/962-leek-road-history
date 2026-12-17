@@ -4,6 +4,7 @@ import os from 'node:os';
 import path from 'node:path';
 import vm from 'node:vm';
 import { afterEach, describe, expect, it } from 'vitest';
+import viteConfig, { shouldCopyPublicFile } from '../vite.config.ts';
 import { verifyDistDirectory } from './check-dist.mjs';
 
 const tempDirs = [];
@@ -449,5 +450,60 @@ describe('public/sw.js runtime caching and eviction behavior', () => {
     expect(imageBucket.has('/images/optimized/plate-5.480w.aaaa1111.avif')).toBe(false);
     expect(imageBucket.has('/images/optimized/plate-6.480w.aaaa1111.avif')).toBe(true);
     expect(imageBucket.has('/images/optimized/plate-155.480w.aaaa1111.avif')).toBe(true);
+  });
+});
+
+describe('vite.config.ts filtered public copy', () => {
+  it('disables build.copyPublicDir so Vite does not copy raw public/images/ into dist/', () => {
+    expect(viteConfig.build?.copyPublicDir).toBe(false);
+  });
+
+  it('skips raw .png/.jpg/.jpeg under public/images/ (including nested and uppercase) while preserving optimized assets, PWA icons, and root public files', () => {
+    const publicDir = path.resolve('/tmp/fake-repo/public');
+
+    // Skipped raw images under public/images/
+    expect(shouldCopyPublicFile(path.join(publicDir, 'images', 'plate.png'), publicDir)).toBe(
+      false
+    );
+    expect(shouldCopyPublicFile(path.join(publicDir, 'images', 'photo.jpg'), publicDir)).toBe(
+      false
+    );
+    expect(shouldCopyPublicFile(path.join(publicDir, 'images', 'scan.jpeg'), publicDir)).toBe(
+      false
+    );
+    expect(
+      shouldCopyPublicFile(path.join(publicDir, 'images', 'nested', 'RAW.PNG'), publicDir)
+    ).toBe(false);
+    expect(
+      shouldCopyPublicFile(path.join(publicDir, 'images', 'nested', 'UPPER.JPEG'), publicDir)
+    ).toBe(false);
+
+    // Preserved directories, optimized WebP/AVIF derivatives, PWA icons, and root files
+    expect(shouldCopyPublicFile(publicDir, publicDir)).toBe(true);
+    expect(shouldCopyPublicFile(path.join(publicDir, 'images'), publicDir)).toBe(true);
+    expect(shouldCopyPublicFile(path.join(publicDir, 'images', 'optimized'), publicDir)).toBe(true);
+    expect(
+      shouldCopyPublicFile(
+        path.join(publicDir, 'images', 'optimized', 'plate.480w.abc12345.webp'),
+        publicDir
+      )
+    ).toBe(true);
+    expect(
+      shouldCopyPublicFile(
+        path.join(publicDir, 'images', 'optimized', 'plate.480w.abc12345.avif'),
+        publicDir
+      )
+    ).toBe(true);
+    expect(shouldCopyPublicFile(path.join(publicDir, 'icons', 'icon-192.png'), publicDir)).toBe(
+      true
+    );
+    expect(shouldCopyPublicFile(path.join(publicDir, 'icons', 'icon-512.png'), publicDir)).toBe(
+      true
+    );
+    expect(shouldCopyPublicFile(path.join(publicDir, '_headers'), publicDir)).toBe(true);
+    expect(shouldCopyPublicFile(path.join(publicDir, 'sw.js'), publicDir)).toBe(true);
+    expect(shouldCopyPublicFile(path.join(publicDir, 'manifest.webmanifest'), publicDir)).toBe(
+      true
+    );
   });
 });

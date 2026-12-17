@@ -37,6 +37,7 @@ import {
   parseHashStateWithDiagnostics,
   type TabId,
 } from './utils/hashState';
+import { loadAllSources } from './utils/lazySources';
 import { prefersReducedMotion } from './utils/motion';
 import { createRetryableLazy } from './utils/retryableLazy';
 
@@ -323,6 +324,8 @@ export default function App() {
   const [lastHouseSubTab, setLastHouseSubTab] = useState<HouseSubTabId>(() =>
     getHouseSubTab(initialUrlState.tab)
   );
+  const lastHouseSubTabRef = useRef<HouseSubTabId>(lastHouseSubTab);
+  lastHouseSubTabRef.current = lastHouseSubTab;
   const [focusRequestNonce, setFocusRequestNonce] = useState(0);
   const [autoStartMapTour, setAutoStartMapTour] = useState(false);
   const [mobileSearchOpen, setMobileSearchOpen] = useState(false);
@@ -705,6 +708,7 @@ export default function App() {
         for (const loader of PRINT_TAB_LOADERS) {
           loader().catch(() => {});
         }
+        loadAllSources().catch(() => {});
       }
       setIsPrinting(true);
     };
@@ -976,15 +980,15 @@ export default function App() {
 
   const handleSelectTab = useCallback(
     (tab: TabId) => {
-      const resolvedTab: TabId = tab === 'house' ? lastHouseSubTab : tab;
+      const resolvedTab: TabId = tab === 'house' ? lastHouseSubTabRef.current : tab;
       setHasNavigatedTab(true);
       setAutoStartMapTour(false);
       setRouteNotice(null);
       commitUrlState(
         {
           tab: resolvedTab,
-          img: lightboxState?.item.file ?? null,
-          story: storyReaderState?.storyId ?? null,
+          img: lightboxFileRef.current,
+          story: storyReaderIdRef.current,
           item: null,
           q: null,
           ...(resolvedTab === 'gallery' ? { compare: null } : {}),
@@ -992,7 +996,7 @@ export default function App() {
         'push'
       );
     },
-    [lastHouseSubTab, lightboxState, storyReaderState, commitUrlState]
+    [commitUrlState]
   );
 
   const handleSelectTerraceBay = useCallback(
@@ -1000,13 +1004,13 @@ export default function App() {
       commitUrlState(
         {
           tab: 'terrace',
-          img: lightboxState?.item.file ?? null,
+          img: lightboxFileRef.current,
           bay: house,
         },
         'push'
       );
     },
-    [lightboxState, commitUrlState]
+    [commitUrlState]
   );
 
   const handleNavigateFromTerrace = useCallback(
@@ -2264,8 +2268,8 @@ export default function App() {
                         onJumpToGallery={handleJumpToGallery}
                         onJumpToCompare={handleJumpToCompare}
                         onOpenStory={openStoryReader}
-                        focusedItemId={focusedItemId}
-                        focusRequestNonce={focusRequestNonce}
+                        focusedItemId={activeTab === 'map' ? focusedItemId : null}
+                        focusRequestNonce={activeTab === 'map' ? focusRequestNonce : 0}
                         initialQuery={activeTab === 'map' ? sectionQuery : undefined}
                         onQueryChange={handleSectionQueryChange}
                         onClearFocus={handleClearFocus}

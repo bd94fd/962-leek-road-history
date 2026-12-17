@@ -23,7 +23,10 @@ const COMMONS_SOURCES_PATH = path.join(ROOT, 'src', 'data', 'commonsSources.json
 const PASTTRACK_SOURCES_PATH = path.join(ROOT, 'src', 'data', 'pastTrackSources.json');
 const LOCAL_STORIES_PATH = path.join(ROOT, 'src', 'data', 'localStories.ts');
 const LANDING_DATA_PATH = path.join(ROOT, 'src', 'data', 'landingData.ts');
-const EVIDENCE_LINKS_PATH = path.join(ROOT, 'src', 'data', 'evidenceLinks.ts');
+const EVIDENCE_LINKS_PATH = path.join(ROOT, 'src', 'data', 'evidenceLinkFiles.ts');
+const OVERVIEW_EVIDENCE_PATH = path.join(ROOT, 'src', 'data', 'overviewEvidence.ts');
+const HOUSE_PLATE_STUBS_PATH = path.join(ROOT, 'src', 'data', 'housePlateStubs.ts');
+const IMAGE_VARIANTS_PATH = path.join(ROOT, 'src', 'data', 'imageVariants.json');
 const COMPARISON_PAIRS_PATH = path.join(ROOT, 'src', 'data', 'comparisonPairs.ts');
 const COMPARISON_PAIRS_INDEX_PATH = path.join(ROOT, 'src', 'data', 'comparisonPairsIndex.ts');
 const TIMELINE_SPATIAL_LAYERS_PATH = path.join(ROOT, 'src', 'data', 'timelineSpatialLayers.ts');
@@ -2100,6 +2103,73 @@ for (const deedSuffix of ['/1/3', '/1/13', '/1/15', '/1/16']) {
       }
     }
   }
+}
+
+// 11f. Validate lightweight plate stubs in overviewEvidence.ts and housePlateStubs.ts
+// against src/data/imageManifest.json and src/data/imageVariants.json so stubs never drift.
+{
+  const manifestEntries = JSON.parse(manifestContent);
+  const manifestByFile = new Map(manifestEntries.map((entry) => [entry.file, entry]));
+  const variantsByFile = JSON.parse(fs.readFileSync(IMAGE_VARIANTS_PATH, 'utf8'));
+
+  const validateStubFile = (filePath, label) => {
+    if (!fs.existsSync(filePath)) {
+      addError(`${label}: file missing`);
+      return;
+    }
+    const content = fs.readFileSync(filePath, 'utf8');
+    // Match each stub object literal containing file: '...' and caption: '...'
+    const stubRe =
+      /\{\s*file:\s*'([^']+)'\s*,\s*caption:\s*(?:'((?:\\'|[^'])*)'|"((?:\\"|[^"])*)")(?:\s*,\s*alt:\s*(?:'((?:\\'|[^'])*)'|"((?:\\"|[^"])*)"))?(?:\s*,\s*archiveRef:\s*(?:'((?:\\'|[^'])*)'|"((?:\\"|[^"])*)"))?/g;
+    let count = 0;
+    for (const match of content.matchAll(stubRe)) {
+      count += 1;
+      const file = match[1];
+      const caption = (match[2] ?? match[3] ?? '').replace(/\\'/g, "'").replace(/\\"/g, '"');
+      const alt = match[4] ?? match[5];
+      const archiveRef = match[6] ?? match[7];
+      const manifestEntry = manifestByFile.get(file);
+      if (!manifestEntry) {
+        addError(`${label}: stub "${file}" not found in src/data/imageManifest.json`);
+        continue;
+      }
+      if (caption !== manifestEntry.caption) {
+        addError(`${label}: caption mismatch for "${file}" vs src/data/imageManifest.json`);
+      }
+      if (alt !== undefined) {
+        const unescapedAlt = alt.replace(/\\'/g, "'").replace(/\\"/g, '"');
+        if (unescapedAlt !== manifestEntry.alt) {
+          addError(`${label}: alt mismatch for "${file}" vs src/data/imageManifest.json`);
+        }
+      }
+      if (archiveRef !== undefined) {
+        const unescapedRef = archiveRef.replace(/\\'/g, "'").replace(/\\"/g, '"');
+        if (unescapedRef !== (manifestEntry.archiveRef ?? '')) {
+          addError(`${label}: archiveRef mismatch for "${file}" vs src/data/imageManifest.json`);
+        }
+      }
+    }
+    if (count === 0) {
+      addError(`${label}: parsed 0 plate stubs`);
+    }
+    // Also verify any full WebP URLs in housePlateStubs.ts match imageVariants.json
+    if (filePath === HOUSE_PLATE_STUBS_PATH) {
+      for (const match of content.matchAll(
+        /'([^']+\.(?:png|jpe?g))':\s*\{[\s\S]*?full:\s*'(\/images\/optimized\/[^']+\.webp)'/g
+      )) {
+        const [, file, fullUrl] = match;
+        const expectedFull = variantsByFile[file]?.full;
+        if (expectedFull !== fullUrl) {
+          addError(
+            `${label}: variant.full mismatch for "${file}" (${fullUrl} !== ${expectedFull})`
+          );
+        }
+      }
+    }
+  };
+
+  validateStubFile(OVERVIEW_EVIDENCE_PATH, 'src/data/overviewEvidence.ts');
+  validateStubFile(HOUSE_PLATE_STUBS_PATH, 'src/data/housePlateStubs.ts');
 }
 
 if (errors.length > 0) {

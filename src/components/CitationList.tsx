@@ -3,6 +3,7 @@ import { type KeyboardEvent as ReactKeyboardEvent, useContext, useId, useState }
 import { OVERVIEW_SOURCES } from '../data/overviewSources';
 import type { SourceId, SourceRecord, SourceTier } from '../data/sources';
 import { copyTextToClipboard, formatSourceCitation } from '../utils/citationFormat';
+import { useResolvedSources } from '../utils/lazySources';
 import { PrintModeContext } from './PrintModeContext';
 
 export { PrintModeContext };
@@ -60,8 +61,10 @@ export function CitationList({
     }
   };
 
+  const resolvedSources = useResolvedSources(sourceIds, sources);
+
   const resolvedRecords = sourceIds
-    .map((id) => sources[id])
+    .map((id) => resolvedSources[id])
     .filter((src): src is SourceRecord => Boolean(src));
 
   const effectiveMaxVisible = isPrinting ? undefined : maxVisible;

@@ -10,10 +10,14 @@ import {
   useRef,
   useState,
 } from 'react';
-import { HOUSE_GALLERY_FILES, resolveEvidenceItems, TERRACE_EVIDENCE } from '../data/evidenceLinks';
+import { HOUSE_GALLERY_FILES, TERRACE_EVIDENCE } from '../data/evidenceLinkFiles';
+import {
+  loadGalleryItemsByFiles,
+  type PlateStub,
+  resolveTerracePlateStubs,
+} from '../data/housePlateStubs';
 import { TERRACE_EPC_ONLY, TERRACE_SALES } from '../data/pricesData';
 import { MODERN_RESIDENTS } from '../data/residentsData';
-import { SOURCES } from '../data/sources';
 import { NORTH_BLOCK, SOUTH_BLOCK, TARGET_BAY, TERRACE_BAYS } from '../data/terraceLedger';
 import type { GalleryItem, TerraceEpcOnlyRecord, TerraceSale } from '../data/types';
 import { copyTextToClipboard } from '../utils/citationFormat';
@@ -226,8 +230,26 @@ export default function TerraceTab({
   const normalizedSelected = normalizeBayHouseNo(selectedBay.displayLabel);
   const selectedSale = salesByHouse.get(normalizedSelected);
   const selectedEpcOnly = epcOnlyByHouse.get(normalizedSelected);
+  const evidenceRequestRef = useRef(0);
+  const handleSelectPlateStub = useCallback(
+    (stub: PlateStub, stubs?: readonly PlateStub[]) => {
+      if (!onSelectImage) return;
+      const requestId = ++evidenceRequestRef.current;
+      const groupFiles = stubs ? stubs.map((entry) => entry.file) : [stub.file];
+      void loadGalleryItemsByFiles(stub.file, groupFiles)
+        .then((resolved) => {
+          if (!resolved || evidenceRequestRef.current !== requestId) return;
+          onSelectImage(resolved.target, resolved.groupItems);
+        })
+        .catch(() => {
+          // Ignore transient chunk load error
+        });
+    },
+    [onSelectImage]
+  );
+
   const selectedHouseImages = useMemo(
-    () => resolveEvidenceItems(HOUSE_GALLERY_FILES[normalizedSelected] ?? []),
+    () => resolveTerracePlateStubs(HOUSE_GALLERY_FILES[normalizedSelected] ?? []),
     [normalizedSelected]
   );
 
@@ -711,7 +733,7 @@ export default function TerraceTab({
                     </p>
                     <div className="flex items-center gap-1.5 flex-wrap">
                       <span className="text-xs font-mono-ref text-[#57524C]">Sources:</span>
-                      <CitationList sourceIds={selectedSale.sourceIds} sources={SOURCES} compact />
+                      <CitationList sourceIds={selectedSale.sourceIds} compact />
                     </div>
                   </div>
                 ) : selectedEpcOnly ? (
@@ -777,11 +799,7 @@ export default function TerraceTab({
                     </p>
                     <div className="flex items-center gap-1.5 flex-wrap">
                       <span className="text-xs font-mono-ref text-[#57524C]">Sources:</span>
-                      <CitationList
-                        sourceIds={selectedEpcOnly.sourceIds}
-                        sources={SOURCES}
-                        compact
-                      />
+                      <CitationList sourceIds={selectedEpcOnly.sourceIds} compact />
                     </div>
                   </div>
                 ) : (
@@ -821,7 +839,7 @@ export default function TerraceTab({
                         <span className="font-normal text-[#57524C]">— {resident.tradeOrRole}</span>
                       </p>
                       <p className="text-copy-secondary text-[#57524C]">{resident.biography}</p>
-                      <CitationList sourceIds={resident.sourceIds} sources={SOURCES} compact />
+                      <CitationList sourceIds={resident.sourceIds} compact />
                     </div>
                   )
                 )}
@@ -837,7 +855,7 @@ export default function TerraceTab({
                         <button
                           key={img.file}
                           type="button"
-                          onClick={() => onSelectImage?.(img, selectedHouseImages)}
+                          onClick={() => handleSelectPlateStub(img, selectedHouseImages)}
                           className="group text-left bg-white rounded-lg border border-[#8C8377] overflow-hidden hover:border-[#9E3B2E] transition-colors cursor-pointer"
                         >
                           <div className="bg-[#EFEAE0] p-1.5 flex items-center justify-center h-28 overflow-hidden">
@@ -908,8 +926,8 @@ export default function TerraceTab({
         )}
 
         <EvidencePills
-          items={resolveEvidenceItems(TERRACE_EVIDENCE.geometry)}
-          onSelectImage={onSelectImage}
+          items={resolveTerracePlateStubs(TERRACE_EVIDENCE.geometry)}
+          onSelectImage={onSelectImage ? handleSelectPlateStub : undefined}
         />
 
         {isPrinting && (
@@ -999,8 +1017,8 @@ export default function TerraceTab({
             </li>
           </ul>
           <EvidencePills
-            items={resolveEvidenceItems(TERRACE_EVIDENCE.elevation)}
-            onSelectImage={onSelectImage}
+            items={resolveTerracePlateStubs(TERRACE_EVIDENCE.elevation)}
+            onSelectImage={onSelectImage ? handleSelectPlateStub : undefined}
           />
         </div>
         <div className="bg-white rounded-xl border border-[#DFD8CC] p-6 space-y-3">
@@ -1028,12 +1046,11 @@ export default function TerraceTab({
           <div className="pt-2 border-t border-[#DFD8CC] space-y-2">
             <CitationList
               sourceIds={['epc_962', 'property_956_listing', 'epc_1018', 'property_1018_listing']}
-              sources={SOURCES}
               compact
             />
             <EvidencePills
-              items={resolveEvidenceItems(TERRACE_EVIDENCE.comparables)}
-              onSelectImage={onSelectImage}
+              items={resolveTerracePlateStubs(TERRACE_EVIDENCE.comparables)}
+              onSelectImage={onSelectImage ? handleSelectPlateStub : undefined}
             />
           </div>
         </div>

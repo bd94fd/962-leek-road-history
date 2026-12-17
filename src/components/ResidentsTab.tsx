@@ -1,7 +1,10 @@
-import { useContext, useEffect, useMemo, useRef, useState } from 'react';
-import { RESIDENT_EVIDENCE, resolveEvidenceItems } from '../data/evidenceLinks';
+import { useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
+import {
+  loadGalleryItemsByFiles,
+  type PlateStub,
+  RESIDENT_EVIDENCE_STUBS,
+} from '../data/housePlateStubs';
 import { MODERN_RESIDENTS, RESIDENTS } from '../data/residentsData';
-import { SOURCES } from '../data/sources';
 import type { GalleryItem, ModernResidentRecord, ResidentRecord } from '../data/types';
 import { useRecordFocusHandoff } from '../hooks/useRecordFocusHandoff';
 import { getResidentRecordId } from '../utils/recordIds';
@@ -50,6 +53,24 @@ export default function ResidentsTab({
   const [keyword, setKeyword] = useState(initialQuery ?? '');
   const [eraFilter, setEraFilter] = useState<ResidentEraFilter>('all');
   const listRef = useRef<HTMLDivElement | null>(null);
+  const evidenceRequestRef = useRef(0);
+
+  const handleSelectPlateStub = useCallback(
+    (stub: PlateStub, stubs?: PlateStub[]) => {
+      if (!onSelectImage) return;
+      const requestId = ++evidenceRequestRef.current;
+      const groupFiles = stubs ? stubs.map((entry) => entry.file) : [stub.file];
+      void loadGalleryItemsByFiles(stub.file, groupFiles)
+        .then((resolved) => {
+          if (!resolved || evidenceRequestRef.current !== requestId) return;
+          onSelectImage(resolved.target, resolved.groupItems);
+        })
+        .catch(() => {
+          // Ignore transient chunk load error
+        });
+    },
+    [onSelectImage]
+  );
   const searchInputRef = useRef<HTMLInputElement | null>(null);
   const lastQueryFocusNonceRef = useRef(0);
 
@@ -272,7 +293,7 @@ export default function ResidentsTab({
           {(() => {
             const renderResidentCard = (item: DisplayResident) => {
               const isPre = item.kind === 'pre-1950s';
-              const evidenceFiles = isPre ? (RESIDENT_EVIDENCE[item.data.oldNo] ?? []) : [];
+              const evidenceStubs = isPre ? (RESIDENT_EVIDENCE_STUBS[item.data.oldNo] ?? []) : [];
               const isFocused = focusedItemId === item.recordId;
               return (
                 <article
@@ -307,17 +328,12 @@ export default function ResidentsTab({
                   <div className="pt-2 border-t border-[#DFD8CC] space-y-1.5 min-w-0">
                     <div className="flex items-start gap-1.5 flex-wrap min-w-0">
                       <span className="text-xs font-mono-ref text-[#57524C] pt-1">Sources:</span>
-                      <CitationList
-                        sourceIds={item.data.sourceIds}
-                        sources={SOURCES}
-                        compact
-                        maxVisible={3}
-                      />
+                      <CitationList sourceIds={item.data.sourceIds} compact maxVisible={3} />
                     </div>
-                    {evidenceFiles.length > 0 && (
+                    {evidenceStubs.length > 0 && (
                       <EvidencePills
-                        items={resolveEvidenceItems(evidenceFiles)}
-                        onSelectImage={onSelectImage}
+                        items={evidenceStubs}
+                        onSelectImage={onSelectImage ? handleSelectPlateStub : undefined}
                       />
                     )}
                   </div>

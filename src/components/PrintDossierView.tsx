@@ -1,5 +1,6 @@
-import { type ComponentType, type ReactNode, Suspense } from 'react';
+import { type ComponentType, type ReactNode, Suspense, useEffect } from 'react';
 import type { GalleryCategory, GalleryItem } from '../data/types';
+import { loadAllSources } from '../utils/lazySources';
 import { TabErrorBoundary } from './TabErrorBoundary';
 
 interface RetryHandle {
@@ -67,6 +68,10 @@ export default function PrintDossierView({
   ChecklistTab,
   SourcesTab,
 }: PrintDossierViewProps) {
+  useEffect(() => {
+    void loadAllSources();
+  }, []);
+
   return (
     <div className="space-y-8">
       <div className="print-section">

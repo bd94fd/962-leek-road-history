@@ -7,20 +7,38 @@ import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import { defineConfig, type Plugin } from 'vite';
 
-function stripRawDistImages(): Plugin {
+const RAW_PUBLIC_IMAGE_EXTENSIONS = new Set(['.png', '.jpg', '.jpeg']);
+
+export function shouldCopyPublicFile(srcPath: string, publicDir: string): boolean {
+  const relPath = path.relative(publicDir, srcPath);
+  if (!relPath || relPath.startsWith('..')) return true;
+  const segments = relPath.split(path.sep);
+  if (segments[0] === 'images' && segments.length >= 2) {
+    const ext = path.extname(srcPath).toLowerCase();
+    if (RAW_PUBLIC_IMAGE_EXTENSIONS.has(ext)) {
+      return false;
+    }
+  }
+  return true;
+}
+
+function copyFilteredPublicDir(): Plugin {
+  let resolvedPublicDir = path.resolve(import.meta.dirname, 'public');
+  let resolvedOutDir = path.resolve(import.meta.dirname, 'dist');
+
   return {
-    name: 'strip-raw-dist-images',
+    name: 'copy-filtered-public-dir',
     apply: 'build',
-    closeBundle() {
-      const distImagesDir = path.resolve(import.meta.dirname, 'dist', 'images');
-      if (!fs.existsSync(distImagesDir)) return;
-      for (const entry of fs.readdirSync(distImagesDir, { withFileTypes: true })) {
-        if (!entry.isFile()) continue;
-        const ext = path.extname(entry.name).toLowerCase();
-        if (ext === '.png' || ext === '.jpg' || ext === '.jpeg') {
-          fs.unlinkSync(path.join(distImagesDir, entry.name));
-        }
-      }
+    configResolved(config) {
+      resolvedPublicDir = config.publicDir;
+      resolvedOutDir = path.resolve(config.root, config.build.outDir);
+    },
+    writeBundle() {
+      if (!resolvedPublicDir || !fs.existsSync(resolvedPublicDir)) return;
+      fs.cpSync(resolvedPublicDir, resolvedOutDir, {
+        recursive: true,
+        filter: (src) => shouldCopyPublicFile(src, resolvedPublicDir),
+      });
     },
   };
 }
@@ -49,8 +67,9 @@ function stampServiceWorkerCacheVersion(): Plugin {
 }
 
 export default defineConfig({
-  plugins: [react(), tailwindcss(), stripRawDistImages(), stampServiceWorkerCacheVersion()],
+  plugins: [react(), tailwindcss(), copyFilteredPublicDir(), stampServiceWorkerCacheVersion()],
   build: {
+    copyPublicDir: false,
     rollupOptions: {
       output: {
         manualChunks(id) {

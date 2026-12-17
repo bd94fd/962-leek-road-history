@@ -24,7 +24,6 @@ import {
 } from 'react';
 import { COMPARISON_PAIRS } from '../data/comparisonPairs';
 import { GALLERY_BY_FILE } from '../data/galleryData';
-import { SOURCES } from '../data/sources';
 import type { ComparisonPair, GalleryItem } from '../data/types';
 import {
   clampLightboxPan,
@@ -1308,7 +1307,7 @@ export default function ImageComparisonViewer({
               </div>
             </div>
           )}
-          <CitationList sourceIds={activePair.sourceIds} sources={SOURCES} compact />
+          <CitationList sourceIds={activePair.sourceIds} compact />
         </div>
       </article>
     </div>

@@ -6,6 +6,7 @@ import {
   type ReactNode,
   Suspense,
   useCallback,
+  useDeferredValue,
   useEffect,
   useMemo,
   useRef,
@@ -157,7 +158,11 @@ export function ArchiveSearch({
     }
   }, [searchFn]);
 
-  const groups = useMemo(() => (searchFn ? searchFn(query) : []), [searchFn, query]);
+  const deferredQuery = useDeferredValue(query);
+  const groups = useMemo(
+    () => (searchFn ? searchFn(deferredQuery) : []),
+    [searchFn, deferredQuery]
+  );
   const totalHits = useMemo(
     () => groups.reduce((sum, group) => sum + group.hits.length, 0),
     [groups]
@@ -225,27 +230,17 @@ export function ArchiveSearch({
   const showResults = open && hasQuery;
   const hasListbox = showResults && !searchError && !waitingForSearch && groups.length > 0;
 
-  // Reset inline-expanded groups and section filter whenever query changes
-  useEffect(() => {
-    void query;
-    setExpandedProviders(new Set());
-    setSelectedSection('all');
-  }, [query]);
-
-  // Reset active option when query or result set changes
-  useEffect(() => {
-    if (!showResults || !query.trim() || flatOptions.length === 0) {
-      setActiveIndex(-1);
-    } else {
-      setActiveIndex(0);
-    }
-  }, [showResults, query, flatOptions.length]);
+  const resolvedActiveIndex = useMemo(() => {
+    if (!hasListbox || flatOptions.length === 0) return -1;
+    if (activeIndex < 0) return 0;
+    return activeIndex >= flatOptions.length ? flatOptions.length - 1 : activeIndex;
+  }, [hasListbox, flatOptions.length, activeIndex]);
 
   // Keep active option visible inside scrollable listbox
   useEffect(() => {
-    if (activeIndex < 0) return;
-    optionRefs.current[activeIndex]?.scrollIntoView?.({ block: 'nearest' });
-  }, [activeIndex]);
+    if (resolvedActiveIndex < 0) return;
+    optionRefs.current[resolvedActiveIndex]?.scrollIntoView?.({ block: 'nearest' });
+  }, [resolvedActiveIndex]);
 
   // Focus search input when mobile panel expands or focusTrigger increments
   const prevMobileOpenRef = useRef(isMobileOpen);
@@ -257,10 +252,9 @@ export function ArchiveSearch({
     prevFocusTriggerRef.current = focusTrigger;
 
     if (mobileJustOpened || triggerIncremented) {
-      ensureSearchLoaded();
       inputRef.current?.focus();
     }
-  }, [isMobileOpen, focusTrigger, ensureSearchLoaded]);
+  }, [isMobileOpen, focusTrigger]);
 
   useEffect(() => {
     const handleGlobalKey = (event: KeyboardEvent) => {
@@ -279,7 +273,6 @@ export function ArchiveSearch({
           return;
         }
         event.preventDefault();
-        ensureSearchLoaded();
         inputRef.current?.focus();
         setOpen(true);
       } else if (event.key === 'Escape') {
@@ -294,7 +287,7 @@ export function ArchiveSearch({
     };
     window.addEventListener('keydown', handleGlobalKey);
     return () => window.removeEventListener('keydown', handleGlobalKey);
-  }, [open, isMobileOpen, onRequestCloseMobile, ensureSearchLoaded]);
+  }, [open, isMobileOpen, onRequestCloseMobile]);
 
   useEffect(() => {
     if (!open) return;
@@ -337,6 +330,18 @@ export function ArchiveSearch({
       if (option.kind === 'hit') {
         if (option.hit.galleryItem) {
           onSelectGalleryItem(option.hit.galleryItem);
+        } else if (option.hit.galleryFile) {
+          const file = option.hit.galleryFile;
+          void import('../data/galleryData')
+            .then(({ GALLERY_BY_FILE }) => {
+              const resolved = GALLERY_BY_FILE.get(file);
+              if (resolved) {
+                onSelectGalleryItem(resolved);
+              }
+            })
+            .catch(() => {
+              onSelectHit(option.hit);
+            });
         } else {
           onSelectHit(option.hit);
         }
@@ -372,7 +377,7 @@ export function ArchiveSearch({
         return;
       }
       if (flatOptions.length > 0) {
-        setActiveIndex((prev) => (prev + 1) % flatOptions.length);
+        setActiveIndex((prev) => (Math.max(prev, 0) + 1) % flatOptions.length);
       }
     } else if (event.key === 'ArrowUp') {
       event.preventDefault();
@@ -390,26 +395,40 @@ export function ArchiveSearch({
     } else if (event.key === 'End' && open && flatOptions.length > 0) {
       event.preventDefault();
       setActiveIndex(flatOptions.length - 1);
-    } else if (event.key === 'Enter' && open && activeIndex >= 0 && flatOptions[activeIndex]) {
+    } else if (
+      event.key === 'Enter' &&
+      open &&
+      resolvedActiveIndex >= 0 &&
+      flatOptions[resolvedActiveIndex]
+    ) {
       event.preventDefault();
-      activateOption(flatOptions[activeIndex]);
+      activateOption(flatOptions[resolvedActiveIndex]);
     }
   };
 
   const handleSelectSuggestion = useCallback(
     (suggestion: string) => {
-      ensureSearchLoaded();
+      if (suggestion.trim().length > 0) {
+        ensureSearchLoaded();
+      }
       setQuery(suggestion);
+      setExpandedProviders(new Set());
       setSelectedSection('all');
+      setActiveIndex(suggestion.trim().length > 0 ? 0 : -1);
       setOpen(true);
       inputRef.current?.focus();
     },
     [ensureSearchLoaded]
   );
 
+  const handleSelectSection = useCallback((section: string) => {
+    setSelectedSection(section);
+    setActiveIndex(0);
+  }, []);
+
   const activeOptionId =
-    hasListbox && activeIndex >= 0 && flatOptions[activeIndex]
-      ? flatOptions[activeIndex].optionId
+    hasListbox && resolvedActiveIndex >= 0 && flatOptions[resolvedActiveIndex]
+      ? flatOptions[resolvedActiveIndex].optionId
       : undefined;
 
   return (
@@ -443,12 +462,21 @@ export function ArchiveSearch({
           aria-activedescendant={activeOptionId}
           value={query}
           onFocus={() => {
-            ensureSearchLoaded();
+            if (query.trim().length > 0) {
+              ensureSearchLoaded();
+            }
             setOpen(true);
           }}
           onChange={(e) => {
-            ensureSearchLoaded();
-            setQuery(e.target.value);
+            const nextValue = e.target.value;
+            const nextHasQuery = nextValue.trim().length > 0;
+            if (nextHasQuery) {
+              ensureSearchLoaded();
+            }
+            setQuery(nextValue);
+            setExpandedProviders(new Set());
+            setSelectedSection('all');
+            setActiveIndex(nextHasQuery ? 0 : -1);
             setOpen(true);
           }}
           onKeyDown={handleInputKeyDown}
@@ -463,6 +491,8 @@ export function ArchiveSearch({
             type="button"
             onClick={() => {
               setQuery('');
+              setExpandedProviders(new Set());
+              setSelectedSection('all');
               setOpen(false);
               setActiveIndex(-1);
               inputRef.current?.focus();
@@ -506,11 +536,11 @@ export function ArchiveSearch({
                 groups={visibleGroups}
                 allGroups={groups}
                 selectedSection={effectiveSection}
-                onSelectSection={setSelectedSection}
+                onSelectSection={handleSelectSection}
                 onSelectSuggestion={handleSelectSuggestion}
                 expandedProviders={expandedProviders}
                 totalHits={totalHits}
-                activeIndex={activeIndex}
+                activeIndex={resolvedActiveIndex}
                 searchError={searchError}
                 waitingForSearch={waitingForSearch}
                 optionIndexByKey={optionIndexByKey}
