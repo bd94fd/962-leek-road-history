@@ -188,6 +188,7 @@ export interface ImageAvifVariant {
   w480?: string;
   w640?: string;
   w800?: string;
+  w1200?: string;
   w1600?: string;
 }
 
@@ -201,6 +202,7 @@ export interface ImageVariant {
   w480?: string;
   w640?: string;
   w800?: string;
+  w1200?: string;
   w1600?: string;
   avif?: ImageAvifVariant;
 }

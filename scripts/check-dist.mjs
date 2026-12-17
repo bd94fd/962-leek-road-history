@@ -23,13 +23,44 @@ const FORBIDDEN_EAGER_COMPARISON_MARKERS = [
   'Bucknall & Leek Road Cartography (1883 vs 2026)',
   'trent-terrace-facade',
 ];
+const FORBIDDEN_EAGER_ENTRY_CHECKS = [
+  {
+    label: 'landmarkIndex',
+    markers: ['1964 Terrace Rear & Railway', 'bfa_1931_epw036108_hanley_park_caldon_canal.jpg'],
+    hint: 'keep walkthroughsIndex.ts decoupled from src/data/landmarkIndex.ts',
+  },
+  {
+    label: 'HouseSubNav',
+    markers: ['Our House section navigation', 'OS Sheet XII.14'],
+    hint: 'lazy-load src/components/HouseSubNav.tsx via createRetryableLazy',
+  },
+  {
+    label: 'PrintDossierView',
+    markers: ['print-overview', 'print-residents'],
+    hint: 'lazy-load src/components/PrintDossierView.tsx via createRetryableLazy',
+  },
+  {
+    label: 'searchPredicates',
+    markers: ['borehole bgs', 'epc-only'],
+    hint: 'dynamically import src/utils/searchPredicates.ts in ExploreTab.tsx',
+  },
+];
+const SW_BUILD_CACHE_PLACEHOLDER = '__BUILD_CACHE_VERSION__';
+const SW_STAMPED_CACHE_REGEX = /bucknall-archive-app-[0-9a-f]{12}/g;
+
+function normalizeSwCacheVersion(swContent) {
+  return swContent.replace(
+    SW_STAMPED_CACHE_REGEX,
+    `bucknall-archive-app-${SW_BUILD_CACHE_PLACEHOLDER}`
+  );
+}
 
 function collectExpectedOptimizedFiles(imageVariantsPath) {
   const variantsMap = JSON.parse(fs.readFileSync(imageVariantsPath, 'utf8'));
   const expected = new Set();
   for (const variant of Object.values(variantsMap)) {
     if (!variant || typeof variant !== 'object') continue;
-    for (const key of ['full', 'thumbNative', 'w480', 'w640', 'w800', 'w1600']) {
+    for (const key of ['full', 'thumbNative', 'w480', 'w640', 'w800', 'w1200', 'w1600']) {
       if (typeof variant[key] === 'string' && variant[key].startsWith('/images/optimized/')) {
         expected.add(variant[key].slice('/images/optimized/'.length));
       }
@@ -172,6 +203,14 @@ export function verifyDistDirectory({
             `Eager entry chunk ${entryRelPath} contains full COMPARISON_PAIRS payload (${leakedMarkers.join(', ')}); import from src/data/comparisonPairsIndex.ts instead.`
           );
         }
+        for (const check of FORBIDDEN_EAGER_ENTRY_CHECKS) {
+          const hits = check.markers.filter((marker) => entryContent.includes(marker));
+          if (hits.length > 0) {
+            errors.push(
+              `Eager entry chunk ${entryRelPath} leaked ${check.label} (${hits.join(', ')}); ${check.hint}.`
+            );
+          }
+        }
       }
     }
   }
@@ -203,9 +242,14 @@ export function verifyDistDirectory({
     if (distSwContent.trim().length === 0) {
       errors.push(`Empty PWA service worker (0 bytes): ${distSwPath}`);
     } else {
+      if (distSwContent.includes(SW_BUILD_CACHE_PLACEHOLDER)) {
+        errors.push(
+          `dist/sw.js still contains unreplaced ${SW_BUILD_CACHE_PLACEHOLDER} placeholder`
+        );
+      }
       if (publicSwPath && fs.existsSync(publicSwPath)) {
         const publicSwContent = fs.readFileSync(publicSwPath, 'utf8');
-        if (distSwContent !== publicSwContent) {
+        if (normalizeSwCacheVersion(distSwContent) !== publicSwContent) {
           errors.push(`dist/sw.js does not match ${publicSwPath}`);
         }
       }

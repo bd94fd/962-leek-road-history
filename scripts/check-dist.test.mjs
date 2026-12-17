@@ -2,6 +2,7 @@
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import vm from 'node:vm';
 import { afterEach, describe, expect, it } from 'vitest';
 import { verifyDistDirectory } from './check-dist.mjs';
 
@@ -113,17 +114,19 @@ describe('check-dist verifyDistDirectory', () => {
     ).toBe(true);
   });
 
-  it('passes when valid PWA assets (sw.js, manifest.webmanifest, icons) and preload imagesrcset are present', () => {
+  it('passes when valid PWA assets (sw.js with stamped cache version, manifest.webmanifest, icons) and preload imagesrcset are present', () => {
     const { root, distDir, variantsPath } = createFixtureDist();
     const iconsDir = path.join(distDir, 'icons');
     fs.mkdirSync(iconsDir, { recursive: true });
     fs.writeFileSync(path.join(iconsDir, 'icon-192.png'), Buffer.from('PNG192'));
     fs.writeFileSync(path.join(iconsDir, 'icon-512.png'), Buffer.from('PNG512'));
-    const swContent =
-      "const SHELL_URLS = ['/', '/index.html', '/manifest.webmanifest', '/icons/icon-192.png', '/icons/icon-512.png'];\n";
+    const publicSwContent =
+      "const APP_CACHE = 'bucknall-archive-app-__BUILD_CACHE_VERSION__';\nconst SHELL_URLS = ['/index.html'];\n";
+    const distSwContent =
+      "const APP_CACHE = 'bucknall-archive-app-0123456789ab';\nconst SHELL_URLS = ['/index.html'];\n";
     const publicSwPath = path.join(root, 'public-sw.js');
-    fs.writeFileSync(publicSwPath, swContent);
-    fs.writeFileSync(path.join(distDir, 'sw.js'), swContent);
+    fs.writeFileSync(publicSwPath, publicSwContent);
+    fs.writeFileSync(path.join(distDir, 'sw.js'), distSwContent);
     fs.writeFileSync(
       path.join(distDir, 'manifest.webmanifest'),
       JSON.stringify({
@@ -149,6 +152,34 @@ describe('check-dist verifyDistDirectory', () => {
     expect(result.errors).toEqual([]);
   });
 
+  it('rejects unreplaced __BUILD_CACHE_VERSION__ in dist/sw.js and catches entry-chunk leaks', () => {
+    const { root, distDir, assetsDir, variantsPath } = createFixtureDist();
+    const publicSwContent =
+      "const APP_CACHE = 'bucknall-archive-app-__BUILD_CACHE_VERSION__';\nconst SHELL_URLS = ['/index.html'];\n";
+    const publicSwPath = path.join(root, 'public-sw.js');
+    fs.writeFileSync(publicSwPath, publicSwContent);
+    fs.writeFileSync(path.join(distDir, 'sw.js'), publicSwContent);
+    fs.writeFileSync(
+      path.join(assetsDir, 'index.js'),
+      'const a="1964 Terrace Rear & Railway";const b="Our House section navigation";const c="print-overview";const d="borehole bgs";'
+    );
+
+    const result = verifyDistDirectory({
+      distDir,
+      publicHeadersPath: null,
+      publicSwPath,
+      imageVariantsPath: variantsPath,
+      requirePwaAssets: false,
+    });
+    expect(
+      result.errors.some((e) => e.includes('unreplaced __BUILD_CACHE_VERSION__ placeholder'))
+    ).toBe(true);
+    expect(result.errors.some((e) => e.includes('leaked landmarkIndex'))).toBe(true);
+    expect(result.errors.some((e) => e.includes('leaked HouseSubNav'))).toBe(true);
+    expect(result.errors.some((e) => e.includes('leaked PrintDossierView'))).toBe(true);
+    expect(result.errors.some((e) => e.includes('leaked searchPredicates'))).toBe(true);
+  });
+
   it('detects missing or mismatched dist/sw.js and missing SHELL_URLS targets', () => {
     const { root, distDir, variantsPath } = createFixtureDist();
     const missingResult = verifyDistDirectory({
@@ -161,10 +192,10 @@ describe('check-dist verifyDistDirectory', () => {
     expect(missingResult.errors.some((e) => e.includes('Missing PWA web app manifest'))).toBe(true);
 
     const publicSwPath = path.join(root, 'public-sw.js');
-    fs.writeFileSync(publicSwPath, "const SHELL_URLS = ['/'];\n");
+    fs.writeFileSync(publicSwPath, "const SHELL_URLS = ['/index.html'];\n");
     fs.writeFileSync(
       path.join(distDir, 'sw.js'),
-      "const SHELL_URLS = ['/', '/icons/missing-icon.png'];\n"
+      "const SHELL_URLS = ['/index.html', '/icons/missing-icon.png'];\n"
     );
     const mismatchResult = verifyDistDirectory({
       distDir,
@@ -219,5 +250,204 @@ describe('check-dist verifyDistDirectory', () => {
         e.includes('references missing local asset: /images/optimized/missing.480w.avif')
       )
     ).toBe(true);
+  });
+});
+
+function createMockSwHarness(fetchImpl) {
+  const store = new Map();
+  const normalizeKey = (req) => {
+    if (typeof req === 'string') {
+      return req.startsWith('http') ? new URL(req).pathname : req;
+    }
+    return new URL(req.url).pathname;
+  };
+  const getCacheBucket = (name) => {
+    if (!store.has(name)) {
+      store.set(name, new Map());
+    }
+    const bucket = store.get(name);
+    return {
+      async addAll(urls) {
+        for (const u of urls) {
+          const res = await fetchImpl({ url: `https://example.test${u}`, method: 'GET' });
+          bucket.set(normalizeKey(u), res);
+        }
+      },
+      async put(req, res) {
+        bucket.set(normalizeKey(req), res);
+      },
+      async match(req) {
+        return bucket.get(normalizeKey(req));
+      },
+      async keys() {
+        return [...bucket.keys()];
+      },
+      async delete(key) {
+        return bucket.delete(normalizeKey(key));
+      },
+    };
+  };
+
+  const cachesMock = {
+    async open(name) {
+      return getCacheBucket(name);
+    },
+    async keys() {
+      return [...store.keys()];
+    },
+    async delete(name) {
+      return store.delete(name);
+    },
+    async match(req) {
+      for (const bucket of store.values()) {
+        const hit = bucket.get(normalizeKey(req));
+        if (hit) return hit;
+      }
+      return undefined;
+    },
+  };
+
+  const listeners = new Map();
+  const selfMock = {
+    location: { origin: 'https://example.test' },
+    addEventListener(type, fn) {
+      listeners.set(type, fn);
+    },
+    skipWaiting: async () => {},
+    clients: { claim: async () => {} },
+  };
+
+  const swPath = path.resolve(import.meta.dirname, '..', 'public', 'sw.js');
+  const swCode = fs
+    .readFileSync(swPath, 'utf8')
+    .replaceAll('__BUILD_CACHE_VERSION__', 'abc123def456');
+
+  vm.runInNewContext(swCode, {
+    self: selfMock,
+    caches: cachesMock,
+    fetch: fetchImpl,
+    URL,
+    Response,
+    Promise,
+    Set,
+  });
+
+  async function dispatchLifecycle(type) {
+    const waits = [];
+    const fn = listeners.get(type);
+    fn({ waitUntil: (p) => waits.push(p) });
+    await Promise.all(waits);
+  }
+
+  async function dispatchFetch(request) {
+    let responded = null;
+    const waits = [];
+    const fn = listeners.get('fetch');
+    fn({
+      request,
+      respondWith: (p) => {
+        responded = p;
+      },
+      waitUntil: (p) => waits.push(p),
+    });
+    const res = responded ? await responded : undefined;
+    await Promise.all(waits);
+    return res;
+  }
+
+  return { store, dispatchLifecycle, dispatchFetch };
+}
+
+describe('public/sw.js runtime caching and eviction behavior', () => {
+  it('precaches only /index.html, refreshes it on online navigation, serves fresh /index.html offline, and purges legacy bucknall-archive-v1', async () => {
+    let online = true;
+    let htmlVersion = 'v1-shell';
+    const harness = createMockSwHarness(async (req) => {
+      if (!online) throw new Error('offline');
+      const url = typeof req === 'string' ? req : req.url;
+      if (url.endsWith('/index.html') || url.endsWith('/')) {
+        return new Response(`<html>${htmlVersion}</html>`, { status: 200 });
+      }
+      return new Response('ok', { status: 200 });
+    });
+
+    // Seed stale legacy cache to verify activate purges it
+    harness.store.set('bucknall-archive-v1', new Map([['/', new Response('stale')]]));
+
+    await harness.dispatchLifecycle('install');
+    const appBucket = harness.store.get('bucknall-archive-app-abc123def456');
+    expect([...appBucket.keys()]).toEqual(['/index.html']);
+
+    await harness.dispatchLifecycle('activate');
+    expect(harness.store.has('bucknall-archive-v1')).toBe(false);
+
+    // Online navigation to "/" updates /index.html
+    htmlVersion = 'v2-fresh';
+    const onlineRes = await harness.dispatchFetch({
+      url: 'https://example.test/',
+      method: 'GET',
+      mode: 'navigate',
+    });
+    expect(await onlineRes.text()).toBe('<html>v2-fresh</html>');
+
+    // Offline navigation to "/" returns fresh /index.html
+    online = false;
+    const offlineRes = await harness.dispatchFetch({
+      url: 'https://example.test/',
+      method: 'GET',
+      mode: 'navigate',
+    });
+    expect(await offlineRes.text()).toBe('<html>v2-fresh</html>');
+  });
+
+  it('serves /manifest.webmanifest and /icons/ stale-while-revalidate and caps /images/optimized/ at 150 FIFO entries', async () => {
+    let manifestBody = '{"version":1}';
+    const harness = createMockSwHarness(async (req) => {
+      const url = typeof req === 'string' ? req : req.url;
+      if (url.endsWith('/manifest.webmanifest')) {
+        return new Response(manifestBody, { status: 200 });
+      }
+      return new Response(`img:${url}`, { status: 200 });
+    });
+
+    // First manifest fetch populates cache
+    const m1 = await harness.dispatchFetch({
+      url: 'https://example.test/manifest.webmanifest',
+      method: 'GET',
+      mode: 'cors',
+    });
+    expect(await m1.text()).toBe('{"version":1}');
+
+    // Second fetch returns stale v1 immediately while revalidating v2 into cache
+    manifestBody = '{"version":2}';
+    const m2 = await harness.dispatchFetch({
+      url: 'https://example.test/manifest.webmanifest',
+      method: 'GET',
+      mode: 'cors',
+    });
+    expect(await m2.text()).toBe('{"version":1}');
+
+    // Third fetch receives updated v2
+    const m3 = await harness.dispatchFetch({
+      url: 'https://example.test/manifest.webmanifest',
+      method: 'GET',
+      mode: 'cors',
+    });
+    expect(await m3.text()).toBe('{"version":2}');
+
+    // Insert 155 optimized images and verify FIFO eviction caps IMAGE_CACHE at 150
+    for (let i = 1; i <= 155; i += 1) {
+      await harness.dispatchFetch({
+        url: `https://example.test/images/optimized/plate-${i}.480w.aaaa1111.avif`,
+        method: 'GET',
+        mode: 'no-cors',
+      });
+    }
+    const imageBucket = harness.store.get('bucknall-archive-images-v1');
+    expect(imageBucket.size).toBe(150);
+    expect(imageBucket.has('/images/optimized/plate-1.480w.aaaa1111.avif')).toBe(false);
+    expect(imageBucket.has('/images/optimized/plate-5.480w.aaaa1111.avif')).toBe(false);
+    expect(imageBucket.has('/images/optimized/plate-6.480w.aaaa1111.avif')).toBe(true);
+    expect(imageBucket.has('/images/optimized/plate-155.480w.aaaa1111.avif')).toBe(true);
   });
 });

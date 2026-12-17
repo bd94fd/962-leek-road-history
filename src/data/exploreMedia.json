@@ -26,11 +26,13 @@
       "w480": "/images/optimized/commons_1979_stoniers_bus_ivy_house_bridge_7449824.480w.7e566b04.webp",
       "w640": "/images/optimized/commons_1979_stoniers_bus_ivy_house_bridge_7449824.640w.3fe70865.webp",
       "w800": "/images/optimized/commons_1979_stoniers_bus_ivy_house_bridge_7449824.800w.fcf13420.webp",
+      "w1200": "/images/optimized/commons_1979_stoniers_bus_ivy_house_bridge_7449824.1200w.305a5af1.webp",
       "avif": {
         "full": "/images/optimized/commons_1979_stoniers_bus_ivy_house_bridge_7449824.full.c6b12801.avif",
         "w480": "/images/optimized/commons_1979_stoniers_bus_ivy_house_bridge_7449824.480w.ae9853aa.avif",
         "w640": "/images/optimized/commons_1979_stoniers_bus_ivy_house_bridge_7449824.640w.d20b3476.avif",
-        "w800": "/images/optimized/commons_1979_stoniers_bus_ivy_house_bridge_7449824.800w.430b7a1a.avif"
+        "w800": "/images/optimized/commons_1979_stoniers_bus_ivy_house_bridge_7449824.800w.430b7a1a.avif",
+        "w1200": "/images/optimized/commons_1979_stoniers_bus_ivy_house_bridge_7449824.1200w.3e500523.avif"
       }
     }
   },
@@ -72,19 +74,21 @@
     "file": "commons_2011_goodwin_transferring_molten_metal.jpg",
     "alt": "Colour industrial photograph inside Goodwin Steel Castings Ivy House Foundry showing sparks and bright orange molten steel pouring from a furnace into a ladle",
     "variant": {
-      "width": 3056,
-      "height": 2292,
+      "width": 2400,
+      "height": 1800,
       "profile": "photo",
-      "full": "/images/optimized/commons_2011_goodwin_transferring_molten_metal.full.6a10b015.webp",
+      "full": "/images/optimized/commons_2011_goodwin_transferring_molten_metal.full.d668a0af.webp",
       "w480": "/images/optimized/commons_2011_goodwin_transferring_molten_metal.480w.404ca784.webp",
       "w640": "/images/optimized/commons_2011_goodwin_transferring_molten_metal.640w.ed34af2b.webp",
       "w800": "/images/optimized/commons_2011_goodwin_transferring_molten_metal.800w.e4f5e4ee.webp",
+      "w1200": "/images/optimized/commons_2011_goodwin_transferring_molten_metal.1200w.39dc012d.webp",
       "w1600": "/images/optimized/commons_2011_goodwin_transferring_molten_metal.1600w.6382765e.webp",
       "avif": {
-        "full": "/images/optimized/commons_2011_goodwin_transferring_molten_metal.full.1c78677c.avif",
+        "full": "/images/optimized/commons_2011_goodwin_transferring_molten_metal.full.4a9b3aa6.avif",
         "w480": "/images/optimized/commons_2011_goodwin_transferring_molten_metal.480w.6b22ece4.avif",
         "w640": "/images/optimized/commons_2011_goodwin_transferring_molten_metal.640w.94bd3fd0.avif",
         "w800": "/images/optimized/commons_2011_goodwin_transferring_molten_metal.800w.46b69fd0.avif",
+        "w1200": "/images/optimized/commons_2011_goodwin_transferring_molten_metal.1200w.06f30ec4.avif",
         "w1600": "/images/optimized/commons_2011_goodwin_transferring_molten_metal.1600w.2a6fb339.avif"
       }
     }
@@ -112,19 +116,21 @@
     "file": "commons_2017_hulton_abbey_5487625.jpg",
     "alt": "Colour photograph taken in July 2017 showing the low stone foundation walls and grassy grounds of the medieval Cistercian Hulton Abbey ruins beside Leek Road in Abbey Hulton",
     "variant": {
-      "width": 4032,
-      "height": 3024,
+      "width": 2400,
+      "height": 1800,
       "profile": "photo",
-      "full": "/images/optimized/commons_2017_hulton_abbey_5487625.full.9d5c0468.webp",
+      "full": "/images/optimized/commons_2017_hulton_abbey_5487625.full.87ba77e5.webp",
       "w480": "/images/optimized/commons_2017_hulton_abbey_5487625.480w.7a61ad66.webp",
       "w640": "/images/optimized/commons_2017_hulton_abbey_5487625.640w.4d3fc7ec.webp",
       "w800": "/images/optimized/commons_2017_hulton_abbey_5487625.800w.ef0a0bcc.webp",
+      "w1200": "/images/optimized/commons_2017_hulton_abbey_5487625.1200w.96921d2a.webp",
       "w1600": "/images/optimized/commons_2017_hulton_abbey_5487625.1600w.1db7224a.webp",
       "avif": {
-        "full": "/images/optimized/commons_2017_hulton_abbey_5487625.full.e7c5b849.avif",
+        "full": "/images/optimized/commons_2017_hulton_abbey_5487625.full.cf48604b.avif",
         "w480": "/images/optimized/commons_2017_hulton_abbey_5487625.480w.a6fadffc.avif",
         "w640": "/images/optimized/commons_2017_hulton_abbey_5487625.640w.001697a1.avif",
         "w800": "/images/optimized/commons_2017_hulton_abbey_5487625.800w.6b19483b.avif",
+        "w1200": "/images/optimized/commons_2017_hulton_abbey_5487625.1200w.75f938d5.avif",
         "w1600": "/images/optimized/commons_2017_hulton_abbey_5487625.1600w.2dea3ff4.avif"
       }
     }
@@ -133,19 +139,21 @@
     "file": "commons_2018_ivy_house_lift_bridge_no11_5748194.jpg",
     "alt": "Colour photograph of Ivy House Lift Bridge No. 11 crossing the Caldon Canal in Hanley with road barriers, steel deck and canal towpath",
     "variant": {
-      "width": 3776,
-      "height": 2520,
+      "width": 2400,
+      "height": 1602,
       "profile": "photo",
-      "full": "/images/optimized/commons_2018_ivy_house_lift_bridge_no11_5748194.full.cd8afcd4.webp",
+      "full": "/images/optimized/commons_2018_ivy_house_lift_bridge_no11_5748194.full.ad525ef8.webp",
       "w480": "/images/optimized/commons_2018_ivy_house_lift_bridge_no11_5748194.480w.1a9655da.webp",
       "w640": "/images/optimized/commons_2018_ivy_house_lift_bridge_no11_5748194.640w.63be24d6.webp",
       "w800": "/images/optimized/commons_2018_ivy_house_lift_bridge_no11_5748194.800w.f731dd4b.webp",
+      "w1200": "/images/optimized/commons_2018_ivy_house_lift_bridge_no11_5748194.1200w.6b07601b.webp",
       "w1600": "/images/optimized/commons_2018_ivy_house_lift_bridge_no11_5748194.1600w.cdc42df2.webp",
       "avif": {
-        "full": "/images/optimized/commons_2018_ivy_house_lift_bridge_no11_5748194.full.cd79bba1.avif",
+        "full": "/images/optimized/commons_2018_ivy_house_lift_bridge_no11_5748194.full.3ee8ec6a.avif",
         "w480": "/images/optimized/commons_2018_ivy_house_lift_bridge_no11_5748194.480w.eddfba1e.avif",
         "w640": "/images/optimized/commons_2018_ivy_house_lift_bridge_no11_5748194.640w.ae4adaeb.avif",
         "w800": "/images/optimized/commons_2018_ivy_house_lift_bridge_no11_5748194.800w.675805ce.avif",
+        "w1200": "/images/optimized/commons_2018_ivy_house_lift_bridge_no11_5748194.1200w.1073a42d.avif",
         "w1600": "/images/optimized/commons_2018_ivy_house_lift_bridge_no11_5748194.1600w.656aae19.avif"
       }
     }
@@ -161,11 +169,13 @@
       "w480": "/images/optimized/commons_2019_winding_hole_birches_head_6370349.480w.fd75c6f1.webp",
       "w640": "/images/optimized/commons_2019_winding_hole_birches_head_6370349.640w.ad4754a5.webp",
       "w800": "/images/optimized/commons_2019_winding_hole_birches_head_6370349.800w.9ae32161.webp",
+      "w1200": "/images/optimized/commons_2019_winding_hole_birches_head_6370349.1200w.bcb30b3f.webp",
       "avif": {
         "full": "/images/optimized/commons_2019_winding_hole_birches_head_6370349.full.f6d8453e.avif",
         "w480": "/images/optimized/commons_2019_winding_hole_birches_head_6370349.480w.371ea700.avif",
         "w640": "/images/optimized/commons_2019_winding_hole_birches_head_6370349.640w.73042297.avif",
-        "w800": "/images/optimized/commons_2019_winding_hole_birches_head_6370349.800w.1c89a719.avif"
+        "w800": "/images/optimized/commons_2019_winding_hole_birches_head_6370349.800w.1c89a719.avif",
+        "w1200": "/images/optimized/commons_2019_winding_hole_birches_head_6370349.1200w.9b4ba698.avif"
       }
     }
   },
@@ -180,12 +190,14 @@
       "w480": "/images/optimized/commons_2020_st_mary_church_bucknall_6493201.480w.889edc92.webp",
       "w640": "/images/optimized/commons_2020_st_mary_church_bucknall_6493201.640w.aa67a394.webp",
       "w800": "/images/optimized/commons_2020_st_mary_church_bucknall_6493201.800w.31d5b198.webp",
+      "w1200": "/images/optimized/commons_2020_st_mary_church_bucknall_6493201.1200w.e1d76ad8.webp",
       "w1600": "/images/optimized/commons_2020_st_mary_church_bucknall_6493201.1600w.f76a1a85.webp",
       "avif": {
         "full": "/images/optimized/commons_2020_st_mary_church_bucknall_6493201.full.7310d29c.avif",
         "w480": "/images/optimized/commons_2020_st_mary_church_bucknall_6493201.480w.7939a6a0.avif",
         "w640": "/images/optimized/commons_2020_st_mary_church_bucknall_6493201.640w.6314b229.avif",
         "w800": "/images/optimized/commons_2020_st_mary_church_bucknall_6493201.800w.bc5d754b.avif",
+        "w1200": "/images/optimized/commons_2020_st_mary_church_bucknall_6493201.1200w.71fbbf99.avif",
         "w1600": "/images/optimized/commons_2020_st_mary_church_bucknall_6493201.1600w.290338bb.avif"
       }
     }

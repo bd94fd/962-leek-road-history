@@ -72,7 +72,11 @@ describe('Wave 13 App-level shell smoke tests', () => {
     expect(
       await screen.findByRole('heading', { level: 2, name: /Sources & Repositories/i })
     ).toBeTruthy();
-    const houseTablist = screen.getByRole('tablist', { name: 'Our House sections' });
+    const houseTablist = await screen.findByRole(
+      'tablist',
+      { name: 'Our House sections' },
+      { timeout: 5000 }
+    );
     expect(
       within(houseTablist)
         .getByRole('tab', { name: /^Sources \(/ })

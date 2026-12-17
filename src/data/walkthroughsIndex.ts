@@ -1,9 +1,108 @@
-import { LANDMARK_INDEX_BY_ID } from './landmarkIndex';
 import {
   LOCAL_STORY_SUMMARIES,
   WALKING_ADVENTURES_INDEX,
   type WalkingAdventureId,
 } from './localStoriesIndex';
+
+/**
+ * Minimal stop metadata for walkthroughs so walkthroughsIndex.ts never pulls the
+ * full 800-line landmarkIndex.ts into the initial Explore entry bundle.
+ * Verified 1:1 against LANDMARK_INDEX_BY_ID in unit tests.
+ */
+const WALKTHROUGH_LANDMARK_META: Readonly<
+  Record<string, { shortTitle: string; lat: number; lon: number }>
+> = {
+  '962-leek-road': {
+    shortTitle: '962 Leek Road (Trent Terrace)',
+    lat: 53.02656,
+    lon: -2.15276,
+  },
+  'berry-hill-colliery': {
+    shortTitle: 'Berry Hill Colliery',
+    lat: 53.0198,
+    lon: -2.1558,
+  },
+  'bucknall-flint-mill': {
+    shortTitle: 'Bucknall Flint Mill',
+    lat: 53.0241,
+    lon: -2.1489,
+  },
+  'bucknall-hospital': {
+    shortTitle: 'Bucknall Hospital',
+    lat: 53.0308,
+    lon: -2.1338,
+  },
+  'bucknall-northwood-station': {
+    shortTitle: 'Bucknall & Northwood Station',
+    lat: 53.0243,
+    lon: -2.1536,
+  },
+  'bucknall-saw-mills-gas-depot': {
+    shortTitle: 'Bucknall Saw Mills (1917 Gas Depot)',
+    lat: 53.0291,
+    lon: -2.1489,
+  },
+  'caldon-canal-birches-head-winding-hole': {
+    shortTitle: 'Birches Head Winding Hole',
+    lat: 53.030985,
+    lon: -2.151903,
+  },
+  'caldon-canal-cromer-road-bridge': {
+    shortTitle: 'Cromer Road Bridge (Canal)',
+    lat: 53.028031,
+    lon: -2.157767,
+  },
+  'finney-gardens': {
+    shortTitle: 'Finney Gardens',
+    lat: 53.0249,
+    lon: -2.1498,
+  },
+  'goodwin-ivy-house-foundry': {
+    shortTitle: 'Goodwin Ivy House Foundry',
+    lat: 53.0226,
+    lon: -2.1604,
+  },
+  'hanley-bucknall-colliery': {
+    shortTitle: 'Hanley & Bucknall Colliery',
+    lat: 53.0298,
+    lon: -2.1462,
+  },
+  'heath-house-1942-bomb': {
+    shortTitle: '1942 WWII Bomb Crater',
+    lat: 53.0274,
+    lon: -2.149,
+  },
+  'hulton-abbey-scheduled-monument': {
+    shortTitle: 'Hulton Abbey Ruins',
+    lat: 53.039,
+    lon: -2.1427,
+  },
+  'ivy-house-bridge-1979-bus': {
+    shortTitle: '1979 Ivy House Bridge Bus',
+    lat: 53.02414,
+    lon: -2.15844,
+  },
+  'ivy-house-lift-bridge': {
+    shortTitle: 'Ivy House Lift Bridge',
+    lat: 53.02235,
+    lon: -2.16097,
+  },
+  'potteries-loop-line': {
+    shortTitle: 'Potteries Loop Line',
+    lat: 53.0308,
+    lon: -2.1645,
+  },
+  'river-trent-bucknall-park': {
+    shortTitle: 'River Trent (Bucknall Park)',
+    lat: 53.02429,
+    lon: -2.152,
+  },
+  'st-mary-the-virgin-church-bucknall': {
+    shortTitle: 'St Mary the Virgin Church',
+    lat: 53.024517,
+    lon: -2.142219,
+  },
+};
 
 export type WalkthroughKind = 'walking-trail' | 'guided-tour';
 
@@ -175,7 +274,7 @@ const WALKING_TRAIL_SUMMARIES: readonly WalkthroughSummary[] = WALKING_ADVENTURE
       stampId: story.id,
       landmarkId: story.landmarkId,
       title: story.title,
-      shortTitle: LANDMARK_INDEX_BY_ID.get(story.landmarkId)?.shortTitle ?? story.title,
+      shortTitle: WALKTHROUGH_LANDMARK_META[story.landmarkId]?.shortTitle ?? story.title,
       era: story.era,
       lat: story.lat,
       lon: story.lon,
@@ -206,7 +305,7 @@ const GUIDED_TOUR_SUMMARIES: readonly WalkthroughSummary[] = GUIDED_TOUR_SEEDS.m
   routeDashed: tour.routeDashed,
   guidedTourId: tour.id,
   stops: tour.stops.map((stop) => {
-    const landmark = LANDMARK_INDEX_BY_ID.get(stop.landmarkId);
+    const landmark = WALKTHROUGH_LANDMARK_META[stop.landmarkId];
     const linkedStoryId = STORY_ID_BY_LANDMARK_ID.get(stop.landmarkId);
     return {
       id: stop.id,

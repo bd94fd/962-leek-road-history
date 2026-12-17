@@ -37,13 +37,14 @@ const LOSSLESS_DOCUMENTS = new Set([
   'tna_ir132_6_bucknall.png',
 ]);
 
-export const THUMB_WIDTHS = [480, 640, 800, 1600];
+export const THUMB_WIDTHS = [480, 640, 800, 1200, 1600];
+export const MAX_PHOTO_FULL_LONG_EDGE = 2400;
 export const THUMB_QUALITY = 78;
 export const PHOTO_FULL_QUALITY = 82;
 export const WEBP_EFFORT = 6;
 export const AVIF_QUALITY = 55;
 export const AVIF_EFFORT = 4;
-const CACHE_SCHEMA_VERSION = 5;
+const CACHE_SCHEMA_VERSION = 6;
 
 /**
  * Explicit, non-destructive build-time crop regions for archival plates captured
@@ -441,6 +442,7 @@ function buildEncodingConfig(profile, options = {}) {
     avifQuality: AVIF_QUALITY,
     avifEffort: AVIF_EFFORT,
     thumbWidths: THUMB_WIDTHS,
+    maxPhotoFullLongEdge: options.capFullLongEdge ? MAX_PHOTO_FULL_LONG_EDGE : null,
     autoTrimDarkMatte: profile === 'photo' && !options.disableAutoTrim,
     ...(options.explicitCrop ? { explicitCrop: options.explicitCrop } : {}),
     ...(options.focalPosition ? { focalPosition: options.focalPosition } : {}),
@@ -474,6 +476,7 @@ function extractDerivativePaths(record) {
   if (record.w480) paths.push({ key: 'w480', rel: record.w480 });
   if (record.w640) paths.push({ key: 'w640', rel: record.w640 });
   if (record.w800) paths.push({ key: 'w800', rel: record.w800 });
+  if (record.w1200) paths.push({ key: 'w1200', rel: record.w1200 });
   if (record.w1600) paths.push({ key: 'w1600', rel: record.w1600 });
   if (record.avif && typeof record.avif === 'object') {
     if (record.avif.full) paths.push({ key: 'avifFull', rel: record.avif.full });
@@ -483,6 +486,7 @@ function extractDerivativePaths(record) {
     if (record.avif.w480) paths.push({ key: 'avifW480', rel: record.avif.w480 });
     if (record.avif.w640) paths.push({ key: 'avifW640', rel: record.avif.w640 });
     if (record.avif.w800) paths.push({ key: 'avifW800', rel: record.avif.w800 });
+    if (record.avif.w1200) paths.push({ key: 'avifW1200', rel: record.avif.w1200 });
     if (record.avif.w1600) paths.push({ key: 'avifW1600', rel: record.avif.w1600 });
   }
   return paths;
@@ -596,10 +600,12 @@ export async function optimizeImages(options = {}) {
     const explicitCrop = disableAutoTrim
       ? null
       : resolveExplicitCrop(file, metadata.width, metadata.height);
+    const capFullLongEdge = !isLossless && entry.category !== 'Maps & Aerials';
     const encodingConfig = buildEncodingConfig(profile, {
       focalPosition,
       disableAutoTrim,
       explicitCrop,
+      capFullLongEdge,
     });
 
     if (!force) {
@@ -626,28 +632,41 @@ export async function optimizeImages(options = {}) {
       (profile === 'photo' && !disableAutoTrim ? await detectDarkMatteCrop(inputBuffer) : null);
     const basePipeline = cropRegion ? sharp(inputBuffer).extract(cropRegion) : sharp(inputBuffer);
 
-    const width = cropRegion ? cropRegion.width : metadata.width;
-    const height = cropRegion ? cropRegion.height : metadata.height;
+    const rawWidth = cropRegion ? cropRegion.width : metadata.width;
+    const rawHeight = cropRegion ? cropRegion.height : metadata.height;
+    const shouldCapFull =
+      capFullLongEdge && Math.max(rawWidth, rawHeight) > MAX_PHOTO_FULL_LONG_EDGE;
+    const fullPipeline = shouldCapFull
+      ? basePipeline.clone().resize({
+          width: MAX_PHOTO_FULL_LONG_EDGE,
+          height: MAX_PHOTO_FULL_LONG_EDGE,
+          fit: 'inside',
+          withoutEnlargement: true,
+        })
+      : basePipeline.clone();
 
-    const fullWebpTask = basePipeline
+    const fullWebpTask = fullPipeline
       .clone()
       .webp(
         isLossless
           ? { lossless: true, effort: WEBP_EFFORT }
           : { quality: PHOTO_FULL_QUALITY, effort: WEBP_EFFORT }
       )
-      .toBuffer()
-      .then(async (buffer) => {
+      .toBuffer({ resolveWithObject: true })
+      .then(async ({ data: buffer, info }) => {
         const filename = `${baseName}.full.${shortHash(buffer)}.webp`;
         await fs.promises.writeFile(path.join(optimizedDir, filename), buffer);
-        return { filename, bytes: buffer.length };
+        return { filename, bytes: buffer.length, width: info.width, height: info.height };
       });
 
-    const needsThumbNative = width <= 800 || (isLossless && width <= 1600);
+    const cappedWidth = shouldCapFull
+      ? Math.round(rawWidth * (MAX_PHOTO_FULL_LONG_EDGE / Math.max(rawWidth, rawHeight)))
+      : rawWidth;
+    const needsThumbNative = cappedWidth <= 800 || (isLossless && cappedWidth <= 1600);
     const needsFullAvif = !isLossless && !needsThumbNative;
 
     const fullAvifTask = needsFullAvif
-      ? basePipeline
+      ? fullPipeline
           .clone()
           .avif({ quality: AVIF_QUALITY, effort: AVIF_EFFORT })
           .toBuffer()
@@ -682,7 +701,7 @@ export async function optimizeImages(options = {}) {
           })
       : Promise.resolve(null);
 
-    const thumbWidthsForImage = THUMB_WIDTHS.filter((targetWidth) => width > targetWidth);
+    const thumbWidthsForImage = THUMB_WIDTHS.filter((targetWidth) => cappedWidth > targetWidth);
     const thumbWebpTasks = thumbWidthsForImage.map((targetWidth) =>
       basePipeline
         .clone()
@@ -722,8 +741,8 @@ export async function optimizeImages(options = {}) {
     const avifRecord = {};
 
     const record = {
-      width,
-      height,
+      width: fullResult.width,
+      height: fullResult.height,
       profile,
       ...(focalPosition ? { focalPosition } : {}),
       full: `/images/optimized/${fullResult.filename}`,
@@ -759,6 +778,8 @@ export async function optimizeImages(options = {}) {
       } else if (thumb.targetWidth === 800) {
         target.w800 = rel;
         if (thumb.format === 'webp') bytes800 = thumb.bytes;
+      } else if (thumb.targetWidth === 1200) {
+        target.w1200 = rel;
       } else if (thumb.targetWidth === 1600) {
         target.w1600 = rel;
         if (thumb.format === 'webp') bytes1600 = thumb.bytes;
@@ -889,6 +910,7 @@ export async function optimizeImages(options = {}) {
         if (avif.w480) parts.push(`${avif.w480} 480w`);
         if (avif.w640) parts.push(`${avif.w640} 640w`);
         if (avif.w800) parts.push(`${avif.w800} 800w`);
+        if (avif.w1200) parts.push(`${avif.w1200} 1200w`);
         if (avif.w1600) parts.push(`${avif.w1600} 1600w`);
         const maxUrl = avif.thumbNative ?? avif.full;
         if (maxUrl) parts.push(`${maxUrl} ${landingVariant.width}w`);

@@ -70,11 +70,14 @@ describe('Wave 10 — Workstream 1: Overview Hero Spread & Slim HouseSubNav', ()
 });
 
 describe('Wave 10 — Workstreams 2 & 3: Editorial Type Scale, GPU Motion & Read-Aloud Highlighting', () => {
-  it('declares authentic Newsreader 400 italic, 500, 600, distinct heading weights, and .text-micro-label in src/index.css', () => {
+  it('declares variable upright Newsreader WOFF2, distinct heading weights, and .text-micro-label in src/index.css', () => {
     const css = readFileSync(resolve(process.cwd(), 'src/index.css'), 'utf-8');
-    expect(css).toContain('newsreader-latin-400-italic.woff2');
-    expect(css).toContain('newsreader-latin-500-normal.woff2');
-    expect(css).toContain('newsreader-latin-600-normal.woff2');
+    expect(css).toContain('newsreader-latin-wght-normal.woff2');
+    expect(css).not.toContain('newsreader-latin-wght-italic.woff2');
+    expect(css).not.toContain('newsreader-latin-400-italic.woff2');
+    expect(css).not.toContain('newsreader-latin-500-normal.woff2');
+    expect(css).not.toContain('newsreader-latin-600-normal.woff2');
+    expect(css).not.toContain('newsreader-latin-700-normal.woff2');
     expect(css).toContain('.text-micro-label');
     expect(css).toMatch(/h2\s*\{[^}]*font-weight:\s*600/s);
     expect(css).toMatch(/h3\s*\{[^}]*font-weight:\s*500/s);

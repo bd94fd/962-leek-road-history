@@ -1,5 +1,6 @@
 /// <reference types="vitest/config" />
 
+import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import tailwindcss from '@tailwindcss/vite';
@@ -24,8 +25,31 @@ function stripRawDistImages(): Plugin {
   };
 }
 
+function stampServiceWorkerCacheVersion(): Plugin {
+  return {
+    name: 'stamp-sw-cache-version',
+    apply: 'build',
+    closeBundle() {
+      const distDir = path.resolve(import.meta.dirname, 'dist');
+      const indexHtmlPath = path.join(distDir, 'index.html');
+      const distSwPath = path.join(distDir, 'sw.js');
+      if (!fs.existsSync(indexHtmlPath) || !fs.existsSync(distSwPath)) return;
+      const hash = crypto
+        .createHash('sha256')
+        .update(fs.readFileSync(indexHtmlPath))
+        .digest('hex')
+        .slice(0, 12);
+      const swContent = fs.readFileSync(distSwPath, 'utf8');
+      const stamped = swContent.replaceAll('__BUILD_CACHE_VERSION__', hash);
+      if (stamped !== swContent) {
+        fs.writeFileSync(distSwPath, stamped, 'utf8');
+      }
+    },
+  };
+}
+
 export default defineConfig({
-  plugins: [react(), tailwindcss(), stripRawDistImages()],
+  plugins: [react(), tailwindcss(), stripRawDistImages(), stampServiceWorkerCacheVersion()],
   build: {
     rollupOptions: {
       output: {

@@ -29,7 +29,6 @@ import type { ImageVariant, VideoLink } from '../data/types';
 import type { HashWalkProximity, TabId } from '../utils/hashState';
 import { shouldUseArchivalMatte } from '../utils/mediaFraming';
 import { prefersReducedMotion } from '../utils/motion';
-import { matchesQueryText, matchesStoryQuery } from '../utils/searchPredicates';
 import type { WalkingProximityBand } from '../utils/walkingDistance';
 import { useWalkPassport } from '../utils/walkPassport';
 import { EmptyFilterState } from './EmptyFilterState';
@@ -80,10 +79,17 @@ const ADVENTURE_BY_ID = new Map(
 
 const ALL_STORY_IDS: readonly string[] = LOCAL_STORY_SUMMARIES.map((story) => story.id);
 
+function matchesSummaryText(text: string, normalizedQuery: string): boolean {
+  const tokens = normalizedQuery.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  if (tokens.length === 0) return true;
+  const haystack = text.toLowerCase();
+  return tokens.every((token) => haystack.includes(token));
+}
+
 function matchesSummaryQuery(story: LocalStorySummary, normalizedQuery: string): boolean {
   if (!normalizedQuery) return true;
   const adventure = ADVENTURE_BY_ID.get(story.adventureId);
-  return matchesQueryText(
+  return matchesSummaryText(
     `${story.title} ${story.era} ${story.hook} ${adventure?.title ?? ''} ${adventure?.subtitle ?? ''} ${adventure?.description ?? ''}`,
     normalizedQuery
   );
@@ -175,12 +181,12 @@ export default function ExploreTab({
 
   const normalizedQuery = query.trim().toLowerCase();
 
-  // Lazily load full localStories only when the user searches (never pulls archiveSearch)
+  // Lazily load full localStories and searchPredicates only when the user searches
   useEffect(() => {
     if (!normalizedQuery || fullMatcher) return;
     let cancelled = false;
-    import('../data/localStories')
-      .then(({ ENRICHED_LOCAL_STORIES }) => {
+    Promise.all([import('../data/localStories'), import('../utils/searchPredicates')])
+      .then(([{ ENRICHED_LOCAL_STORIES }, { matchesStoryQuery }]) => {
         if (cancelled) return;
         const matcher: FullStoryMatcher = (q: string) =>
           new Set(
@@ -668,7 +674,7 @@ export default function ExploreTab({
                           alt=""
                           variant={photo.variant}
                           mode="thumbnail"
-                          sizes="(min-width: 768px) 380px, 84vw"
+                          sizes="(min-width: 768px) 380px, (min-width: 381px) 320px, 84vw"
                           width={photo.variant?.width ?? 640}
                           height={photo.variant?.height ?? 420}
                           loading="lazy"

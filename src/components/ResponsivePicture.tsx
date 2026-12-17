@@ -28,6 +28,7 @@ export function buildWebpSrcSet(
     return entries.join(', ');
   }
 
+  if (variant.w1200) entries.push(`${variant.w1200} 1200w`);
   if (variant.w1600) entries.push(`${variant.w1600} 1600w`);
   if (mode === 'display') {
     if (!variant.w1600) {
@@ -49,7 +50,7 @@ export function buildAvifSrcSet(
 
   if (mode === 'full') {
     if (variant.profile === 'document-lossless') return undefined;
-    return avif.full;
+    return avif.full ?? avif.thumbNative;
   }
 
   const entries: string[] = [];
@@ -67,6 +68,7 @@ export function buildAvifSrcSet(
     return entries.length > 0 ? entries.join(', ') : undefined;
   }
 
+  if (avif.w1200) entries.push(`${avif.w1200} 1200w`);
   if (avif.w1600) entries.push(`${avif.w1600} 1600w`);
   if (mode === 'display') {
     if (!avif.w1600) {

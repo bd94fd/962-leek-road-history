@@ -126,27 +126,7 @@ export function getGalleryItemDecade(dateText: string): string | null {
   return `${decadeStart}s`;
 }
 
-/**
- * Checks whether a specific decade (e.g. '1960s') falls within a coarse era facet.
- */
-export function isDecadeCompatibleWithEra(decade: string, era: GalleryEraFacet): boolean {
-  if (era === 'All') return true;
-  const match = decade.match(/^(\d{4})s$/);
-  if (!match) return false;
-  const startYear = Number(match[1]);
-  switch (era) {
-    case 'pre-1900':
-      return startYear < 1900;
-    case '1900-1949':
-      return startYear >= 1900 && startYear <= 1940;
-    case '1950s-1960s':
-      return startYear >= 1950 && startYear <= 1960;
-    case '1970s-1990s':
-      return startYear >= 1970 && startYear <= 1990;
-    case '2000s-2020s':
-      return startYear >= 2000;
-  }
-}
+export { isDecadeCompatibleWithEra } from './hashState';
 
 export interface GalleryFacetOption {
   value: string;

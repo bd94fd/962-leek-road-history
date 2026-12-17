@@ -3,8 +3,6 @@ import { Suspense, useCallback, useEffect, useMemo, useReducer, useRef, useState
 import { AccessibleTabList } from './components/AccessibleTabList';
 import { ArchiveSearch } from './components/ArchiveSearch';
 import ExploreTab from './components/ExploreTab';
-import HouseSubNav from './components/HouseSubNav';
-import PrintDossierView from './components/PrintDossierView';
 import { PrintModeContext } from './components/PrintModeContext';
 import { TabErrorBoundary } from './components/TabErrorBoundary';
 import { GALLERY_COUNT, SOURCES_COUNT } from './data/landingData';
@@ -16,7 +14,6 @@ import {
 } from './data/localStoriesIndex';
 import type { GalleryCategory, GalleryItem } from './data/types';
 import type { ArchiveSearchHit } from './utils/archiveSearch';
-import { isDecadeCompatibleWithEra } from './utils/galleryFilters';
 import {
   type ArchiveUrlState,
   buildHashState,
@@ -29,6 +26,7 @@ import {
   type HashTimelineEra,
   type HashWalkProximity,
   type HouseSubTabId,
+  isDecadeCompatibleWithEra,
   isHashGalleryEra,
   isHashTimelineEra,
   isHouseTab,
@@ -41,6 +39,8 @@ import {
 import { prefersReducedMotion } from './utils/motion';
 import { createRetryableLazy } from './utils/retryableLazy';
 
+const loadHouseSubNav = () => import('./components/HouseSubNav');
+const loadPrintDossierView = () => import('./components/PrintDossierView');
 const loadLightboxModal = () => import('./components/LightboxModal');
 const loadStoryReaderModal = () => import('./components/StoryReaderModal');
 const loadOverviewTab = () => import('./components/OverviewTab');
@@ -56,6 +56,7 @@ const loadChecklistTab = () => import('./components/ChecklistTab');
 const loadSourcesTab = () => import('./components/SourcesTab');
 
 export const PRINT_TAB_LOADERS = [
+  loadPrintDossierView,
   loadOverviewTab,
   loadTimelineTab,
   loadTerraceTab,
@@ -67,6 +68,8 @@ export const PRINT_TAB_LOADERS = [
   loadSourcesTab,
 ] as const;
 
+const houseSubNavLazy = createRetryableLazy(loadHouseSubNav);
+const printDossierViewLazy = createRetryableLazy(loadPrintDossierView);
 const lightboxLazy = createRetryableLazy(loadLightboxModal);
 const storyReaderLazy = createRetryableLazy(loadStoryReaderModal);
 const overviewLazy = createRetryableLazy(loadOverviewTab);
@@ -292,6 +295,8 @@ export default function App() {
     setLazyRetryTick((n) => n + 1);
   }, []);
 
+  const HouseSubNav = houseSubNavLazy.getComponent();
+  const PrintDossierView = printDossierViewLazy.getComponent();
   const LightboxModal = lightboxLazy.getComponent();
   const StoryReaderModal = storyReaderLazy.getComponent();
   const OverviewTab = overviewLazy.getComponent();
@@ -1794,30 +1799,37 @@ export default function App() {
                 </Suspense>
               </TabErrorBoundary>
             ) : (
-              <PrintDossierView
-                lazyRetryTick={lazyRetryTick}
-                fallback={<TabLoadingFallback />}
-                onSelectImage={openLightbox}
-                onRetryLazy={handleRetryLazy}
-                overviewLazy={overviewLazy}
-                timelineLazy={timelineLazy}
-                terraceLazy={terraceLazy}
-                residentsLazy={residentsLazy}
-                pricesLazy={pricesLazy}
-                galleryLazy={galleryLazy}
-                historicMapPrintLazy={historicMapPrintLazy}
-                checklistLazy={checklistLazy}
-                sourcesLazy={sourcesLazy}
-                OverviewTab={OverviewTab}
-                TimelineTab={TimelineTab}
-                TerraceTab={TerraceTab}
-                ResidentsTab={ResidentsTab}
-                PricesTab={PricesTab}
-                GalleryView={GalleryView}
-                HistoricMapPrintSummary={HistoricMapPrintSummary}
-                ChecklistTab={ChecklistTab}
-                SourcesTab={SourcesTab}
-              />
+              <TabErrorBoundary
+                resetKey="print-dossier"
+                onRetry={() => handleRetryLazy(printDossierViewLazy)}
+              >
+                <Suspense key={`print-dossier-${lazyRetryTick}`} fallback={<TabLoadingFallback />}>
+                  <PrintDossierView
+                    lazyRetryTick={lazyRetryTick}
+                    fallback={<TabLoadingFallback />}
+                    onSelectImage={openLightbox}
+                    onRetryLazy={handleRetryLazy}
+                    overviewLazy={overviewLazy}
+                    timelineLazy={timelineLazy}
+                    terraceLazy={terraceLazy}
+                    residentsLazy={residentsLazy}
+                    pricesLazy={pricesLazy}
+                    galleryLazy={galleryLazy}
+                    historicMapPrintLazy={historicMapPrintLazy}
+                    checklistLazy={checklistLazy}
+                    sourcesLazy={sourcesLazy}
+                    OverviewTab={OverviewTab}
+                    TimelineTab={TimelineTab}
+                    TerraceTab={TerraceTab}
+                    ResidentsTab={ResidentsTab}
+                    PricesTab={PricesTab}
+                    GalleryView={GalleryView}
+                    HistoricMapPrintSummary={HistoricMapPrintSummary}
+                    ChecklistTab={ChecklistTab}
+                    SourcesTab={SourcesTab}
+                  />
+                </Suspense>
+              </TabErrorBoundary>
             )
           ) : (
             <div
@@ -1829,13 +1841,28 @@ export default function App() {
             >
               {/* Dedicated Our House Sub-Navigation Bar */}
               {showingHouse && (
-                <HouseSubNav
-                  activeHouseSubTab={activeHouseSubTab}
-                  onSelectTab={handleSelectTab}
-                  houseSubTabRefs={houseSubTabRefs}
-                  isPreparingPrint={isPreparingPrint}
-                  onPrintDossier={handlePrintDossier}
-                />
+                <TabErrorBoundary
+                  resetKey="house-sub-nav"
+                  onRetry={() => handleRetryLazy(houseSubNavLazy)}
+                >
+                  <Suspense
+                    key={`house-sub-nav-${lazyRetryTick}`}
+                    fallback={
+                      <div
+                        aria-hidden="true"
+                        className="print-hidden h-[58px] bg-white rounded-2xl border border-[#DFD8CC]"
+                      />
+                    }
+                  >
+                    <HouseSubNav
+                      activeHouseSubTab={activeHouseSubTab}
+                      onSelectTab={handleSelectTab}
+                      houseSubTabRefs={houseSubTabRefs}
+                      isPreparingPrint={isPreparingPrint}
+                      onPrintDossier={handlePrintDossier}
+                    />
+                  </Suspense>
+                </TabErrorBoundary>
               )}
 
               {activeTab !== 'map' && (
