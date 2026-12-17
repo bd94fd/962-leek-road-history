@@ -1,0 +1,83 @@
+import { describe, expect, it } from 'vitest';
+import { LOCAL_MAP_PLATES } from '../data/mapData';
+
+function tile2lon(x: number, z: number): number {
+  return (x / 2 ** z) * 360 - 180;
+}
+
+function tile2lat(y: number, z: number): number {
+  const n = Math.PI - (2 * Math.PI * y) / 2 ** z;
+  return (180 / Math.PI) * Math.atan(0.5 * (Math.exp(n) - Math.exp(-n)));
+}
+
+function expectedGridBounds(
+  z: number,
+  xStart: number,
+  xCount: number,
+  yStart: number,
+  yCount: number
+): [[number, number], [number, number]] {
+  const south = tile2lat(yStart + yCount, z);
+  const north = tile2lat(yStart, z);
+  const west = tile2lon(xStart, z);
+  const east = tile2lon(xStart + xCount, z);
+  return [
+    [south, west],
+    [north, east],
+  ];
+}
+
+describe('LOCAL_MAP_PLATES Web Mercator bounds regression', () => {
+  const stitchedNlsGrids: ReadonlyArray<{
+    layerId: keyof typeof LOCAL_MAP_PLATES;
+    z: number;
+    xStart: number;
+    yStart: number;
+  }> = [
+    { layerId: 'nls-6inch', z: 16, xStart: 32374, yStart: 21338 },
+    { layerId: 'nls-6inch-1st', z: 16, xStart: 32374, yStart: 21338 },
+    { layerId: 'nls-25inch', z: 17, xStart: 64750, yStart: 42678 },
+    { layerId: 'nls-1inch', z: 16, xStart: 32374, yStart: 21338 },
+    { layerId: 'nls-popular-1919', z: 15, xStart: 16186, yStart: 10668 },
+    { layerId: 'nls-land-use-1930s', z: 16, xStart: 32374, yStart: 21338 },
+    { layerId: 'nls-25k', z: 16, xStart: 32374, yStart: 21338 },
+    { layerId: 'nls-newpopular-1945', z: 16, xStart: 32374, yStart: 21338 },
+    { layerId: 'nls-natgrid-10k', z: 16, xStart: 32374, yStart: 21338 },
+    { layerId: 'nls-bgs-sheet123', z: 16, xStart: 32374, yStart: 21338 },
+  ];
+
+  it.each(stitchedNlsGrids)(
+    '$layerId matches exact EPSG:3857 5x4 tile-edge bounds within 1e-5 degrees',
+    ({ layerId, z, xStart, yStart }) => {
+      const plate = LOCAL_MAP_PLATES[layerId];
+      expect(plate.imageFile).toMatch(/^nls_.*\.png$/);
+      expect(plate.sheets).toBeUndefined();
+
+      const [[expS, expW], [expN, expE]] = expectedGridBounds(z, xStart, 5, yStart, 4);
+      const [[actS, actW], [actN, actE]] = plate.bounds;
+
+      expect(Math.abs(actS - expS)).toBeLessThan(1e-5);
+      expect(Math.abs(actW - expW)).toBeLessThan(1e-5);
+      expect(Math.abs(actN - expN)).toBeLessThan(1e-5);
+      expect(Math.abs(actE - expE)).toBeLessThan(1e-5);
+    }
+  );
+
+  it('bucknall-hospital-1902 spans a plausible ~180 m x ~140 m architectural footprint at Eaves Lane', () => {
+    const [[south, west], [north, east]] = LOCAL_MAP_PLATES['bucknall-hospital-1902'].bounds;
+    const midLat = (south + north) / 2;
+    const midLon = (west + east) / 2;
+
+    // Centered on the Eaves Lane hospital site (53.0308, -2.1338)
+    expect(Math.abs(midLat - 53.0308)).toBeLessThan(0.0005);
+    expect(Math.abs(midLon - -2.1338)).toBeLessThan(0.0005);
+
+    const heightMetres = (north - south) * 111_320;
+    const widthMetres = (east - west) * 111_320 * Math.cos((midLat * Math.PI) / 180);
+
+    expect(widthMetres).toBeGreaterThan(155);
+    expect(widthMetres).toBeLessThan(205);
+    expect(heightMetres).toBeGreaterThan(120);
+    expect(heightMetres).toBeLessThan(165);
+  });
+});

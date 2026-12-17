@@ -118,14 +118,14 @@ describe('HistoricMapTab component — layers, overlays & performance', () => {
     await user.keyboard('{Escape}');
     expect(document.activeElement).toBe(moreBtn);
 
-    // 3. Switching to Local Plates mounts all 6 OS 6-inch sheets
+    // 3. Switching to Local Plates mounts the stitched OS 6-inch corridor plate
     await user.click(layersBtn);
     imageOverlayInstances.length = 0;
     await user.click(screen.getByRole('button', { name: 'Local Plates' }));
-    const osSheets = imageOverlayInstances.filter((img) =>
-      img.url.includes('commons_1883_1894_os_six_inch_staffs_')
+    const osPlates = imageOverlayInstances.filter((img) =>
+      img.url.includes('nls_1888_1913_os_six_inch_2nd_ed_corridor')
     );
-    expect(osSheets).toHaveLength(6);
+    expect(osPlates).toHaveLength(1);
 
     // 4. Selecting local-only 1902 Bucknall Hospital plan mounts its local plate and updates Split Curtain labels
     const historicSelect = screen.getByLabelText(/Historic OS Map Overlay/i) as HTMLSelectElement;
@@ -158,7 +158,7 @@ describe('HistoricMapTab component — layers, overlays & performance', () => {
     expect(onSelectImage.mock.calls[0][0].file).toBe(HISTORIC_AERIAL_VIEWS[0].imageFile);
   });
 
-  it('mounts all 6 NLS S3 overlays with verified maxNativeZoom, propagates tms: true only for nls-25k, provides local fallbacks, and round-trips URL hashes', async () => {
+  it('mounts all 10 NLS S3 overlays with verified maxNativeZoom, propagates tms: true only for nls-25k, provides local fallbacks, and round-trips URL hashes', async () => {
     const user = userEvent.setup();
     render(<HistoricMapTab onSelectImage={vi.fn()} />);
 
@@ -178,7 +178,7 @@ describe('HistoricMapTab component — layers, overlays & performance', () => {
         urlPart: 'os/6inchsecond/',
         maxNativeZoom: 17,
         tms: false,
-        fallbackPart: 'commons_1883_1894_os_six_inch_staffs_012_sw',
+        fallbackPart: 'nls_1888_1913_os_six_inch_2nd_ed_corridor',
       },
       {
         id: 'nls-6inch-1st',
@@ -199,7 +199,21 @@ describe('HistoricMapTab component — layers, overlays & performance', () => {
         urlPart: '1inch_2nd_ed/',
         maxNativeZoom: 16,
         tms: false,
-        fallbackPart: 'commons_1947_os_one_inch_sheet_110',
+        fallbackPart: 'nls_1898_1904_os_one_inch_2nd_ed_corridor',
+      },
+      {
+        id: 'nls-popular-1919',
+        urlPart: 'os/popular-england/',
+        maxNativeZoom: 15,
+        tms: false,
+        fallbackPart: 'nls_1919_1926_os_one_inch_popular_corridor',
+      },
+      {
+        id: 'nls-land-use-1930s',
+        urlPart: 'land_uti_eng/',
+        maxNativeZoom: 16,
+        tms: false,
+        fallbackPart: 'nls_1930s_land_utilisation_survey_corridor',
       },
       {
         id: 'nls-25k',
@@ -209,11 +223,25 @@ describe('HistoricMapTab component — layers, overlays & performance', () => {
         fallbackPart: 'nls_1937_1961_os_25k_first_series_sj84_sj94_corridor',
       },
       {
+        id: 'nls-newpopular-1945',
+        urlPart: 'os/newpopular/',
+        maxNativeZoom: 16,
+        tms: false,
+        fallbackPart: 'nls_1945_1947_os_one_inch_new_popular_corridor',
+      },
+      {
         id: 'nls-natgrid-10k',
         urlPart: 'os/britain10knatgrid/',
         maxNativeZoom: 16,
         tms: false,
         fallbackPart: 'nls_1949_1969_os_natgrid_10k_sj84ne_sj94nw_corridor',
+      },
+      {
+        id: 'nls-bgs-sheet123',
+        urlPart: 'geological/oneincheng/',
+        maxNativeZoom: 16,
+        tms: false,
+        fallbackPart: 'nls_bgs_sheet123_geology_corridor',
       },
     ];
 

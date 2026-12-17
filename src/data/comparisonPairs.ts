@@ -116,7 +116,7 @@ export const COMPARISON_PAIRS: readonly ComparisonPair[] = [
     location: 'Ivy House Road / Leek Road industrial approach',
     beforeFile: 'potteries_goodwin_foundry_casting.jpg',
     afterFile: 'commons_2011_goodwin_filling_the_ladle.jpg',
-    beforeLabel: 'c.1883 (Historic Foundry Casting)',
+    beforeLabel: 'Undated (post-1883, Historic Foundry Casting)',
     afterLabel: '26 Jan 2011 (Goodwin Steel Castings)',
     notes:
       'Founded in 1883 supplying cage guides and gig pulleys to Hanley Colliery Co., Goodwin’s Ivy House Foundry continues heavy steel casting on the same industrial corridor more than a century later.',
@@ -150,8 +150,12 @@ export const COMPARISON_PAIRS: readonly ComparisonPair[] = [
       'nls_os_maps',
       'nls_os_6inch_1st',
       'nls_os_25inch_staffs',
+      'nls_os_popular_1919',
+      'nls_land_use_1930s',
       'nls_os_25k_first_series',
+      'nls_os_newpopular_1945',
       'nls_os_natgrid_10k',
+      'nls_bgs_sheet123',
       'osm_terrace',
       'vch_staffs_vol8',
     ],
@@ -164,11 +168,17 @@ export const COMPARISON_PAIRS: readonly ComparisonPair[] = [
         'commons_1883_1894_os_six_inch_staffs_018_nw.jpg',
         'commons_1883_1894_os_six_inch_staffs_018_ne.jpg',
         'nls_1874_1890_os_six_inch_staffs_xii_sw_corridor.png',
+        'nls_1888_1913_os_six_inch_2nd_ed_corridor.png',
         'nls_1898_1900_os_25inch_staffs_xii_14_corridor.png',
+        'nls_1898_1904_os_one_inch_2nd_ed_corridor.png',
         'potteries_1900_os_abbey_hulton.jpg',
+        'nls_1919_1926_os_one_inch_popular_corridor.png',
+        'nls_1930s_land_utilisation_survey_corridor.png',
         'nls_1937_1961_os_25k_first_series_sj84_sj94_corridor.png',
         'potteries_1940_os_abbey_hulton.png',
+        'nls_1945_1947_os_one_inch_new_popular_corridor.png',
         'nls_1949_1969_os_natgrid_10k_sj84ne_sj94nw_corridor.png',
+        'nls_bgs_sheet123_geology_corridor.png',
         'sabre_1951_os25k_leek_road.png',
       ],
       after: [
@@ -384,7 +394,7 @@ export const COMPARISON_PAIRS: readonly ComparisonPair[] = [
     afterLabel: '24 Jul 2013 (Werrington Road A52)',
     notes:
       'Compare 1964 views of Werrington Road, Townsend Chapel, and Ruxley Road Methodist Chapel against the modern A52 streetscape, Ash Road Terrace, and Bucknall Methodist Church.',
-    landmarkId: 'werrington-road-a52-finney',
+    landmarkId: 'bucknall-village-werrington-road-methodist',
     sourceIds: ['thepotteries_hanley_bucknall', 'pasttrack_38831'],
     alternates: {
       before: [
@@ -409,7 +419,7 @@ export const COMPARISON_PAIRS: readonly ComparisonPair[] = [
     afterLabel: '19 Jun 2017 (Newhouse Court)',
     notes:
       'Bert Bentley’s October 1964 photographs of Newhouse Road and Newhouse Court compared against the modern cul-de-sac housing occupying the same Bucknall hillside.',
-    landmarkId: 'abbey-lane-colliery-ground-1964',
+    landmarkId: 'newhouse-court-abbey-hulton',
     sourceIds: ['pasttrack_38891', 'pasttrack_38892'],
     alternates: {
       before: [
@@ -429,7 +439,7 @@ export const COMPARISON_PAIRS: readonly ComparisonPair[] = [
     afterLabel: '24 Jul 2013 (Eaves Lane)',
     notes:
       'Compare 1964 views of Little Eaves Lane and the Sutton Dwellings Trust estate against modern streetscapes along Eaves Lane and Greasley Road.',
-    landmarkId: 'leek-road-a5009-abbey-hulton',
+    landmarkId: 'eaves-lane-greasley-road-abbey-hulton',
     sourceIds: ['pasttrack_38856', 'tla_acc2983_219'],
     alternates: {
       before: [
@@ -452,7 +462,7 @@ export const COMPARISON_PAIRS: readonly ComparisonPair[] = [
     afterLabel: '20 May 2020 (Eaton Park Bridge)',
     notes:
       'The active 1964 Adderley Green mineral branch and Fenton Road colliery trackway contrasted with the surviving disused railway bridge at Eaton Park and reclaimed Berry Hill fields.',
-    landmarkId: 'berry-hill-colliery',
+    landmarkId: 'eaton-park-mineral-railway-bridge',
     sourceIds: ['pasttrack_38857', 'coal_authority_2026'],
     alternates: {
       before: [
@@ -501,13 +511,254 @@ export const COMPARISON_PAIRS: readonly ComparisonPair[] = [
     notes:
       'Compare the Edwardian postcard of Milton’s 1848 stone parish church along Leek Road against the surviving Victorian elevation photographed over a century later.',
     landmarkId: 'milton-crossroads-caldon-canal',
-    sourceIds: ['potteries_milton_st_philip_james', 'commons_geograph_4518074'],
+    sourceIds: [
+      'potteries_milton_st_philip_james',
+      'commons_geograph_4518074',
+      'commons_geograph_339274',
+    ],
     alternates: {
       before: [
         'potteries_1900s_st_philip_st_james_milton_postcard.jpg',
         'pasttrack_1915_1920_military_funeral_milton_crossroads_48513.jpg',
       ],
-      after: ['commons_2015_st_philip_st_james_milton_4518074.jpg'],
+      after: [
+        'commons_2015_st_philip_st_james_milton_4518074.jpg',
+        'commons_2007_milton_crossroads_339274.jpg',
+      ],
+    },
+  },
+  {
+    id: 'abbey-hulton-canal-rail-bridge',
+    title: 'Caldon Canal & Mill Farm Railway Bridge (14A), Abbey Hulton',
+    location: 'Caldon Canal / Disused Mineral Line, Abbey Hulton',
+    beforeFile: 'pasttrack_1964_caldon_canal_abbey_hulton_33092.jpg',
+    afterFile: 'commons_2018_mill_farm_railway_bridge_14a_5748234.jpg',
+    beforeLabel: 'Jun 1964 (Caldon Canal, Abbey Hulton)',
+    afterLabel: '18 Apr 2018 (Mill Farm Bridge 14A)',
+    notes:
+      'Compare Bert Bentley’s June 1964 view of the Caldon Canal railway crossing at Abbey Hulton against the surviving Mill Farm railway bridge (Bridge 14A) carrying the disused trackbed over the canal.',
+    landmarkId: 'disused-railway-trackbed-north',
+    sourceIds: [
+      'pasttrack_33092',
+      'commons_2018_mill_farm_railway_bridge_14a_5748234',
+      'commons_geograph_3022052',
+    ],
+    alternates: {
+      before: ['pasttrack_1964_caldon_canal_abbey_hulton_33092.jpg'],
+      after: [
+        'commons_2018_mill_farm_railway_bridge_14a_5748234.jpg',
+        'commons_2012_mill_farm_bridge_14a_3022052.jpg',
+      ],
+    },
+  },
+  {
+    id: 'caldon-canal-milton-narrowboats',
+    title: 'Caldon Canal Narrowboats & Milton Corridor',
+    location: 'Caldon Canal, Milton',
+    beforeFile: 'pasttrack_1930_1940_caldon_canal_johnson_boats_milton_30539.jpg',
+    afterFile: 'commons_2011_canal_disused_railway_milton_2488125.jpg',
+    beforeLabel: '1930–1940 (Johnson Boats, Milton)',
+    afterLabel: '27 May 2011 (Caldon Canal, Milton)',
+    notes:
+      'Working Johnson Brothers narrowboats on the Caldon Canal at Milton in the 1930s compared with the quiet modern canal reach and disused railway embankment.',
+    landmarkId: 'milton-crossroads-caldon-canal',
+    sourceIds: ['pasttrack_30539', 'commons_geograph_2488125', 'crt_caldon_canal_history'],
+    alternates: {
+      before: [
+        'pasttrack_1930_1940_caldon_canal_johnson_boats_milton_30539.jpg',
+        'commons_1985_johnson_narrowboats_milton_3318467.jpg',
+      ],
+      after: ['commons_2011_canal_disused_railway_milton_2488125.jpg'],
+    },
+  },
+  {
+    id: 'adderley-green-colliery-greenway',
+    title: 'Adderley Green Colliery & Anchor Road Greenway',
+    location: 'Adderley Green / Anchor Road, Bucknall',
+    beforeFile: 'potteries_1925_adderley_green_colliery.jpg',
+    afterFile: 'commons_2014_path_anchor_road_adderley_green_4068716.jpg',
+    beforeLabel: '1925 (Adderley Green Colliery)',
+    afterLabel: '12 Jul 2014 (Anchor Road Path)',
+    notes:
+      'Compare the 1925 pithead winding gear and sidings at Adderley Green Colliery against the greenway footpath skirting Anchor Road after post-mining reclamation.',
+    landmarkId: 'eaton-park-mineral-railway-bridge',
+    sourceIds: [
+      'potteries_adderley_green_colliery_1925',
+      'commons_geograph_4068716',
+      'coal_authority_2026',
+    ],
+    alternates: {
+      before: ['potteries_1925_adderley_green_colliery.jpg'],
+      after: ['commons_2014_path_anchor_road_adderley_green_4068716.jpg'],
+    },
+  },
+  {
+    id: 'northwood-park-terrace',
+    title: 'Park Terrace & Northwood Park, Hanley',
+    location: 'Northwood Park (opened 1907), Hanley',
+    beforeFile: 'potteries_1910_park_terrace_northwood_postcard.jpg',
+    afterFile: 'commons_2024_aerial_northwood_park.jpg',
+    beforeLabel: 'c.1910 (Park Terrace Postcard)',
+    afterLabel: '9 Sep 2024 (Northwood Park Aerial)',
+    notes:
+      'Compare the c.1910 Edwardian postcard of Park Terrace bordering newly opened Northwood Park against the 2024 aerial view of the mature parkland and surrounding streets.',
+    landmarkId: 'northwood-park-hanley',
+    sourceIds: ['potteries_northwood_park_terrace_1910', 'commons_aerial_northwood_park_2024'],
+    alternates: {
+      before: ['potteries_1910_park_terrace_northwood_postcard.jpg'],
+      after: ['commons_2024_aerial_northwood_park.jpg'],
+    },
+  },
+  {
+    id: 'birches-head-caldon-crossing',
+    title: 'Birches Head Crossing & Bridge 15, Caldon Canal',
+    location: 'Birches Head Road / Caldon Canal, Hanley',
+    beforeFile: 'potteries_1953_birches_head_railway_crossing.jpg',
+    afterFile: 'commons_2014_the_birches_head_3856888.jpg',
+    beforeLabel: 'c.1953 (Birches Head Crossing)',
+    afterLabel: '21 Feb 2014 (The Birches Head)',
+    notes:
+      'Compare the c.1953 view of the Birches Head mineral railway level crossing against modern Birches Head and Bridge 15 carrying Birches Head Road over the Caldon Canal.',
+    landmarkId: 'birches-head-st-matthew-corridor',
+    sourceIds: [
+      'potteries_birches_head_crossing_1953',
+      'commons_geograph_3856888',
+      'commons_geograph_5564170',
+      'commons_geograph_6372217',
+    ],
+    alternates: {
+      before: ['potteries_1953_birches_head_railway_crossing.jpg'],
+      after: [
+        'commons_2014_the_birches_head_3856888.jpg',
+        'commons_2017_birches_head_bridge_15_5564170.jpg',
+        'commons_2019_birches_head_bridge_15_6372217.jpg',
+      ],
+    },
+  },
+  {
+    id: 'carmountside-caldon-canal',
+    title: 'Caldon Canal at Carmountside & Birches Head',
+    location: 'Caldon Canal, Carmountside / Birches Head',
+    beforeFile: 'pasttrack_1920_caldon_canal_carmountside_32848.jpg',
+    afterFile: 'commons_2015_caldon_canal_birches_head_6868687.jpg',
+    beforeLabel: '1920 (Caldon Canal, Carmountside)',
+    afterLabel: '2 Aug 2015 (Caldon Canal Reach)',
+    notes:
+      'Compare the 1920 industrial canal reach at Carmountside against the wooded modern Caldon Canal towpath along the Birches Head–Abbey Hulton valley floor.',
+    landmarkId: 'trent-valley-abbey-hulton-1964',
+    sourceIds: ['pasttrack_32848', 'commons_geograph_6868687', 'crt_caldon_canal_history'],
+    alternates: {
+      before: ['pasttrack_1920_caldon_canal_carmountside_32848.jpg'],
+      after: ['commons_2015_caldon_canal_birches_head_6868687.jpg'],
+    },
+  },
+  {
+    id: 'hanley-park-caldon-canal',
+    title: 'Hanley Park & Caldon Canal Corridor',
+    location: 'Hanley Park / Caldon Canal, Stoke-on-Trent',
+    beforeFile: 'bfa_1931_epw036108_hanley_park_caldon_canal.jpg',
+    afterFile: 'commons_2024_aerial_hanley_park.jpg',
+    beforeLabel: '1931 (Britain from Above EPW036108)',
+    afterLabel: '3 Sep 2024 (Hanley Park Aerial)',
+    notes:
+      'Compare the 1931 Aerofilms oblique aerial of Hanley Park and the Caldon Canal amidst surrounding pottery works against the 2024 drone aerial and towpath views of the restored Victorian park.',
+    landmarkId: 'cauldon-canal',
+    sourceIds: ['bfa_epw036108', 'commons_2024_aerial_hanley_park', 'commons_geograph_7487625'],
+    alternates: {
+      before: ['bfa_1931_epw036108_hanley_park_caldon_canal.jpg'],
+      after: [
+        'commons_2024_aerial_hanley_park.jpg',
+        'commons_2023_hanley_park_caldon_canal_7487625.jpg',
+      ],
+    },
+  },
+  {
+    id: 'milton-bridge-no18-caldon-canal',
+    title: 'Milton Bridge (No. 18) on the Caldon Canal',
+    location: 'Bagnall Road / Bridge 18, Milton',
+    beforeFile: 'pasttrack_1964_caldon_canal_milton_bridge_33171.jpg',
+    afterFile: 'commons_2024_bridge_18_caldon_canal_7770328.jpg',
+    beforeLabel: 'Jun 1964 (Bert Bentley 33171)',
+    afterLabel: '4 May 2024 (Bridge 18, Caldon Canal)',
+    notes:
+      'Bert Bentley’s June 1964 photograph of Milton Bridge on the Caldon Canal compared sixty years later against Bridge 18 and its moored leisure narrowboats.',
+    landmarkId: 'the-foxley-milton',
+    sourceIds: [
+      'pasttrack_33171',
+      'commons_geograph_7770328',
+      'commons_geograph_7637895',
+      'commons_geograph_2486980',
+    ],
+    alternates: {
+      before: ['pasttrack_1964_caldon_canal_milton_bridge_33171.jpg'],
+      after: [
+        'commons_2024_bridge_18_caldon_canal_7770328.jpg',
+        'commons_2023_milton_bridge_caldon_canal_7637895.jpg',
+        'commons_2011_milton_bridge_caldon_canal_2486980.jpg',
+      ],
+    },
+  },
+  {
+    id: 'millrise-road-milton',
+    title: 'Millrise Road, Milton',
+    location: 'Millrise Road, Milton Crossroads',
+    beforeFile: 'pasttrack_1964_millrise_road_milton_33181.jpg',
+    afterFile: 'commons_2018_millrise_road_milton_5748328.jpg',
+    beforeLabel: 'Jun 1964 (Millrise Road, Milton)',
+    afterLabel: '18 Apr 2018 (Millrise Road)',
+    notes:
+      'Compare Bert Bentley’s June 1964 street view of Millrise Road in Milton village against modern local shops and terraces along the same approach.',
+    landmarkId: 'milton-crossroads-caldon-canal',
+    sourceIds: ['pasttrack_33181', 'commons_geograph_5748328', 'commons_geograph_4518093'],
+    alternates: {
+      before: ['pasttrack_1964_millrise_road_milton_33181.jpg'],
+      after: [
+        'commons_2018_millrise_road_milton_5748328.jpg',
+        'commons_2015_millrise_road_milton_4518093.jpg',
+      ],
+    },
+  },
+  {
+    id: 'lichfield-street-joiners-square-canal',
+    title: 'Lichfield Street, Joiners Square & Caldon Canal Kilns',
+    location: 'Lichfield Street / Joiners Square, Hanley',
+    beforeFile: 'pasttrack_1940_1960_caldon_canal_lichfield_street_513.jpg',
+    afterFile: 'commons_2008_bottle_kilns_bullers_hanley_5110790.jpg',
+    beforeLabel: '1940–1960 (Caldon Canal, Lichfield St)',
+    afterLabel: '13 Jul 2008 (Bullers Works Bottle Kilns)',
+    notes:
+      'Compare the mid-20th-century industrial view of the Caldon Canal at Lichfield Street against the surviving bottle kilns at Bullers Works and the regenerated canal reach near Joiners Square.',
+    landmarkId: 'leek-road-corridor-south-2014',
+    sourceIds: [
+      'pasttrack_513',
+      'commons_geograph_5110790',
+      'commons_geograph_3022072',
+      'commons_geograph_5576721',
+    ],
+    alternates: {
+      before: ['pasttrack_1940_1960_caldon_canal_lichfield_street_513.jpg'],
+      after: [
+        'commons_2008_bottle_kilns_bullers_hanley_5110790.jpg',
+        'commons_2012_lichfield_street_caldon_canal_3022072.jpg',
+        'commons_2015_joiners_square_caldon_canal_5576721.jpg',
+      ],
+    },
+  },
+  {
+    id: 'bucknall-new-road-hanley',
+    title: 'Bucknall New Road, Hanley',
+    location: 'Bucknall New Road / Limekiln Bank, Hanley',
+    beforeFile: 'bfa_1937_epw053357_bucknall_new_road.jpg',
+    afterFile: 'commons_2011_bucknall_new_road_hanley_2455197.jpg',
+    beforeLabel: '1937 (Britain from Above EPW053357)',
+    afterLabel: '11 Jun 2011 (Bucknall New Road)',
+    notes:
+      'Compare the 1937 Aerofilms view of dense potbanks and terraces flanking Bucknall New Road against the cleared post-industrial corridor and modern road alignment in 2011.',
+    landmarkId: 'limekiln-bank-1950s-aerial',
+    sourceIds: ['bfa_epw053357', 'commons_geograph_2455197'],
+    alternates: {
+      before: ['bfa_1937_epw053357_bucknall_new_road.jpg'],
+      after: ['commons_2011_bucknall_new_road_hanley_2455197.jpg'],
     },
   },
 ];

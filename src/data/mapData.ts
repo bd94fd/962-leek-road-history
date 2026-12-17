@@ -29,8 +29,12 @@ export interface HistoricOverlayLayer {
     | 'nls-6inch-1st'
     | 'nls-25inch'
     | 'nls-1inch'
+    | 'nls-popular-1919'
+    | 'nls-land-use-1930s'
     | 'nls-25k'
+    | 'nls-newpopular-1945'
     | 'nls-natgrid-10k'
+    | 'nls-bgs-sheet123'
     | 'bucknall-hospital-1902';
   label: string;
   shortLabel: string;
@@ -172,61 +176,11 @@ export const LOCAL_MAP_PLATES: Readonly<Record<LocalMapPlate['layerId'], LocalMa
   },
   'nls-6inch': {
     layerId: 'nls-6inch',
-    label: 'Local 1883–1894 OS Six-Inch 6-Sheet Mosaic (Staffs 012-NW/NE/SW/SE & 018-NW/NE)',
-    imageFile: 'commons_1883_1894_os_six_inch_staffs_012_sw.jpg',
+    label: 'Local 1888–1913 OS Six-Inch 2nd Ed. Stitched Corridor Plate (Staffs XII.SW)',
+    imageFile: 'nls_1888_1913_os_six_inch_2nd_ed_corridor.png',
     bounds: [
-      [53.0015, -2.1675],
-      [53.0525, -2.1095],
-    ],
-    sheets: [
-      {
-        imageFile: 'commons_1883_1894_os_six_inch_staffs_012_nw.jpg',
-        label: 'OS Six-Inch Staffs 012-NW (Milton, Baddeley Green, Foxley & Northern Caldon Canal)',
-        bounds: [
-          [53.0355, -2.1675],
-          [53.0525, -2.1385],
-        ],
-      },
-      {
-        imageFile: 'commons_1883_1894_os_six_inch_staffs_012_ne.jpg',
-        label: 'OS Six-Inch Staffs 012-NE (Bagnall, Endon Edge & Northern Bucknall Fringe)',
-        bounds: [
-          [53.0355, -2.1385],
-          [53.0525, -2.1095],
-        ],
-      },
-      {
-        imageFile: 'commons_1883_1894_os_six_inch_staffs_012_sw.jpg',
-        label: 'OS Six-Inch Staffs 012-SW (Bucknall, Trent Terrace & Hanley North)',
-        bounds: [
-          [53.0185, -2.1675],
-          [53.0355, -2.1385],
-        ],
-      },
-      {
-        imageFile: 'commons_1883_1894_os_six_inch_staffs_012_se.jpg',
-        label: 'OS Six-Inch Staffs 012-SE (Eastern Bucknall, Eaves Lane & Bucknall Hospital)',
-        bounds: [
-          [53.0185, -2.1385],
-          [53.0355, -2.1095],
-        ],
-      },
-      {
-        imageFile: 'commons_1883_1894_os_six_inch_staffs_018_nw.jpg',
-        label: 'OS Six-Inch Staffs 018-NW (Hanley, Ivy House, Caldon Canal & Berry Hill)',
-        bounds: [
-          [53.0015, -2.1675],
-          [53.0185, -2.1385],
-        ],
-      },
-      {
-        imageFile: 'commons_1883_1894_os_six_inch_staffs_018_ne.jpg',
-        label: 'OS Six-Inch Staffs 018-NE (Adderley Green, Bucknall Mineral Railway & Ubberley)',
-        bounds: [
-          [53.0015, -2.1385],
-          [53.0185, -2.1095],
-        ],
-      },
+      [53.021392, -2.164307],
+      [53.034607, -2.136841],
     ],
   },
   'nls-6inch-1st': {
@@ -234,8 +188,8 @@ export const LOCAL_MAP_PLATES: Readonly<Record<LocalMapPlate['layerId'], LocalMa
     label: 'Local 1874–1890 OS Six-Inch 1st Ed. Stitched Corridor Plate (Staffs XII.SW)',
     imageFile: 'nls_1874_1890_os_six_inch_staffs_xii_sw_corridor.png',
     bounds: [
-      [53.0185, -2.1675],
-      [53.0355, -2.1385],
+      [53.021392, -2.164307],
+      [53.034607, -2.136841],
     ],
   },
   'nls-25inch': {
@@ -243,17 +197,35 @@ export const LOCAL_MAP_PLATES: Readonly<Record<LocalMapPlate['layerId'], LocalMa
     label: 'Local 1898–1900 OS 25-inch Stitched Corridor Plate (Staffs XII.14)',
     imageFile: 'nls_1898_1900_os_25inch_staffs_xii_14_corridor.png',
     bounds: [
-      [53.0225, -2.1595],
-      [53.0325, -2.1425],
+      [53.024696, -2.158813],
+      [53.031304, -2.145081],
     ],
   },
   'nls-1inch': {
     layerId: 'nls-1inch',
-    label: 'Local 1947 OS One-Inch Sheet 110 Plate',
-    imageFile: 'commons_1947_os_one_inch_sheet_110.jpg',
+    label: 'Local 1898–1904 OS One-Inch 2nd Ed. Stitched Corridor Plate',
+    imageFile: 'nls_1898_1904_os_one_inch_2nd_ed_corridor.png',
     bounds: [
-      [53.0155, -2.1725],
-      [53.0385, -2.1325],
+      [53.021392, -2.164307],
+      [53.034607, -2.136841],
+    ],
+  },
+  'nls-popular-1919': {
+    layerId: 'nls-popular-1919',
+    label: 'Local 1919–1926 OS One-Inch Popular Edition Stitched Corridor Plate',
+    imageFile: 'nls_1919_1926_os_one_inch_popular_corridor.png',
+    bounds: [
+      [53.014783, -2.175293],
+      [53.041213, -2.120361],
+    ],
+  },
+  'nls-land-use-1930s': {
+    layerId: 'nls-land-use-1930s',
+    label: 'Local 1930s Land Utilisation Survey Stitched Corridor Plate',
+    imageFile: 'nls_1930s_land_utilisation_survey_corridor.png',
+    bounds: [
+      [53.021392, -2.164307],
+      [53.034607, -2.136841],
     ],
   },
   'nls-25k': {
@@ -261,8 +233,17 @@ export const LOCAL_MAP_PLATES: Readonly<Record<LocalMapPlate['layerId'], LocalMa
     label: 'Local 1937–1961 OS 1:25,000 First Series Stitched Corridor Plate (SJ 84/94)',
     imageFile: 'nls_1937_1961_os_25k_first_series_sj84_sj94_corridor.png',
     bounds: [
-      [53.0175, -2.1695],
-      [53.0365, -2.1355],
+      [53.021392, -2.164307],
+      [53.034607, -2.136841],
+    ],
+  },
+  'nls-newpopular-1945': {
+    layerId: 'nls-newpopular-1945',
+    label: 'Local 1945–1947 OS One-Inch New Popular Stitched Corridor Plate (Sheet 110)',
+    imageFile: 'nls_1945_1947_os_one_inch_new_popular_corridor.png',
+    bounds: [
+      [53.021392, -2.164307],
+      [53.034607, -2.136841],
     ],
   },
   'nls-natgrid-10k': {
@@ -270,8 +251,17 @@ export const LOCAL_MAP_PLATES: Readonly<Record<LocalMapPlate['layerId'], LocalMa
     label: 'Local 1949–1969 OS 1:10,560 National Grid Stitched Corridor Plate (SJ84NE / SJ94NW)',
     imageFile: 'nls_1949_1969_os_natgrid_10k_sj84ne_sj94nw_corridor.png',
     bounds: [
-      [53.0175, -2.1695],
-      [53.0365, -2.1355],
+      [53.021392, -2.164307],
+      [53.034607, -2.136841],
+    ],
+  },
+  'nls-bgs-sheet123': {
+    layerId: 'nls-bgs-sheet123',
+    label: 'Local Historic BGS Sheet 123 Geology Stitched Corridor Plate',
+    imageFile: 'nls_bgs_sheet123_geology_corridor.png',
+    bounds: [
+      [53.021392, -2.164307],
+      [53.034607, -2.136841],
     ],
   },
   'bucknall-hospital-1902': {
@@ -279,8 +269,8 @@ export const LOCAL_MAP_PLATES: Readonly<Record<LocalMapPlate['layerId'], LocalMa
     label: '1902 Bucknall Hospital Architectural Block Plan (Wellcome V0047600)',
     imageFile: 'commons_1902_bucknall_hospital_plan_wellcome_v0047600.jpg',
     bounds: [
-      [53.0294, -2.1362],
-      [53.0322, -2.1314],
+      [53.03017, -2.13514],
+      [53.03143, -2.13246],
     ],
   },
 };
@@ -313,7 +303,7 @@ export const HISTORIC_OVERLAYS: readonly HistoricOverlayLayer[] = [
     shortLabel: 'OS 6-inch (1888–1913)',
     era: '1888–1913',
     description:
-      'Ordnance Survey Six-inch to the mile County Series via National Library of Scotland open tiles (6-sheet local mosaic offline).',
+      'Ordnance Survey Six-inch to the mile County Series via National Library of Scotland open tiles (stitched local corridor plate offline).',
     url: 'https://mapseries-tilesets.s3.amazonaws.com/os/6inchsecond/{z}/{x}/{y}.png',
     attribution:
       'Historic Map: <a href="https://maps.nls.uk/" target="_blank" rel="noopener noreferrer">National Library of Scotland<span class="sr-only"> (opens in new tab)</span></a> (OS 6-inch, 1888–1913)',
@@ -360,6 +350,34 @@ export const HISTORIC_OVERLAYS: readonly HistoricOverlayLayer[] = [
     maxNativeZoom: 16,
   },
   {
+    id: 'nls-popular-1919',
+    label: 'OS One-Inch Popular Edition (1919–1926)',
+    shortLabel: 'OS Popular (1919–1926)',
+    era: '1919–1926',
+    description:
+      'Interwar Ordnance Survey One-Inch Popular Edition (England & Wales) capturing completed Trent Terrace and Bucknall Hospital before the 1927–1939 Abbey Hulton council estate.',
+    url: 'https://mapseries-tilesets.s3.amazonaws.com/os/popular-england/{z}/{x}/{y}.png',
+    tms: false,
+    attribution:
+      'Historic Map: <a href="https://maps.nls.uk/" target="_blank" rel="noopener noreferrer">National Library of Scotland<span class="sr-only"> (opens in new tab)</span></a> (OS One-Inch Popular, 1919–1926)',
+    maxZoom: 17,
+    maxNativeZoom: 15,
+  },
+  {
+    id: 'nls-land-use-1930s',
+    label: '1930s Land Utilisation Survey (L. Dudley Stamp)',
+    shortLabel: '1930s Land Use',
+    era: '1930s',
+    description:
+      'Colour-coded 1930s Land Utilisation Survey of Britain showing urban housing, industrial workings, meadows, and pasture across Hanley, Trent Terrace, Birches Head, and the River Trent valley.',
+    url: 'https://mapseries-tilesets.s3.amazonaws.com/land_uti_eng/{z}/{x}/{y}.png',
+    tms: false,
+    attribution:
+      'Historic Map: <a href="https://maps.nls.uk/" target="_blank" rel="noopener noreferrer">National Library of Scotland<span class="sr-only"> (opens in new tab)</span></a> (Land Utilisation Survey, 1930s)',
+    maxZoom: 18,
+    maxNativeZoom: 16,
+  },
+  {
     id: 'nls-25k',
     label: 'OS 1:25,000 First Series Colour (1937–1961)',
     shortLabel: 'OS 1:25k Colour (1937–1961)',
@@ -374,6 +392,20 @@ export const HISTORIC_OVERLAYS: readonly HistoricOverlayLayer[] = [
     maxNativeZoom: 16,
   },
   {
+    id: 'nls-newpopular-1945',
+    label: 'OS One-Inch New Popular Edition (1945–1947)',
+    shortLabel: 'OS New Popular (1945–1947)',
+    era: '1945–1947',
+    description:
+      'Post-war Ordnance Survey One-Inch New Popular Edition (Sheet 110) showing the completed Abbey Hulton estate, classified road numbers (A.5008, B.5049), and early National Grid overprint.',
+    url: 'https://mapseries-tilesets.s3.amazonaws.com/os/newpopular/{z}/{x}/{y}.png',
+    tms: false,
+    attribution:
+      'Historic Map: <a href="https://maps.nls.uk/" target="_blank" rel="noopener noreferrer">National Library of Scotland<span class="sr-only"> (opens in new tab)</span></a> (OS One-Inch New Popular, 1945–1947)',
+    maxZoom: 18,
+    maxNativeZoom: 16,
+  },
+  {
     id: 'nls-natgrid-10k',
     label: 'OS 1:10,560 National Grid (1949–1969)',
     shortLabel: 'OS 1:10,560 Nat. Grid (1949–1969)',
@@ -383,6 +415,20 @@ export const HISTORIC_OVERLAYS: readonly HistoricOverlayLayer[] = [
     url: 'https://mapseries-tilesets.s3.amazonaws.com/os/britain10knatgrid/{z}/{x}/{y}.png',
     attribution:
       'Historic Map: <a href="https://maps.nls.uk/" target="_blank" rel="noopener noreferrer">National Library of Scotland<span class="sr-only"> (opens in new tab)</span></a> (OS 1:10,560 National Grid, 1949–1969)',
+    maxZoom: 18,
+    maxNativeZoom: 16,
+  },
+  {
+    id: 'nls-bgs-sheet123',
+    label: 'Historic BGS Sheet 123 Geology (Stoke-upon-Trent)',
+    shortLabel: 'BGS Sheet 123 Geology',
+    era: '1902–1924',
+    description:
+      'Historic British Geological Survey One-Inch Sheet 123 (Stoke-upon-Trent) via NLS open tiles marking coal seams, marl workings, geological dip angles, faults, and River Trent alluvium beneath the corridor.',
+    url: 'https://mapseries-tilesets.s3.amazonaws.com/geological/oneincheng/{z}/{x}/{y}.png',
+    tms: false,
+    attribution:
+      'Historic Map: <a href="https://maps.nls.uk/" target="_blank" rel="noopener noreferrer">National Library of Scotland<span class="sr-only"> (opens in new tab)</span></a> / British Geological Survey (Sheet 123)',
     maxZoom: 18,
     maxNativeZoom: 16,
   },
@@ -1768,6 +1814,46 @@ const RAW_MAP_LANDMARKS: readonly RawMapLandmark[] = [
       'nsmg_lillydale_abandoned_plans',
       'bucknall_st_mary_mis',
     ],
+  },
+  {
+    id: 'eaves-lane-greasley-road-abbey-hulton',
+    title: 'Eaves Lane & Greasley Road, Abbey Hulton',
+    category: 'Historic Photo',
+    isCoreLandmark: false,
+    era: '1927–2013',
+    summary:
+      'Eastern Abbey Hulton residential corridor linking Little Eaves Lane, the 1930s Sutton Dwellings Trust estate, and Greasley Road, documented by Bert Bentley in October 1964 and revisited in 2013.',
+    sourceIds: ['pasttrack_38856', 'tla_acc2983_219'],
+  },
+  {
+    id: 'bucknall-village-werrington-road-methodist',
+    title: 'Bucknall Village, Werrington Road & Methodist Church',
+    category: 'Civic & Heritage',
+    isCoreLandmark: false,
+    era: '1964–2022',
+    summary:
+      'Historic village core of Bucknall along Werrington Road (A52) and Townsend, pairing Bert Bentley’s October 1964 street and chapel views with Bucknall Methodist Church and Ash Road Terrace.',
+    sourceIds: ['thepotteries_hanley_bucknall', 'pasttrack_38831'],
+  },
+  {
+    id: 'eaton-park-mineral-railway-bridge',
+    title: 'Eaton Park & Adderley Green Mineral Railway Bridge',
+    category: 'Railway & Transport',
+    isCoreLandmark: false,
+    era: '1925–2020',
+    summary:
+      'Surviving brick overbridge and reclaimed greenway along the former Adderley Green mineral branch serving Berry Hill and Adderley Green collieries on the southern Bucknall ridge.',
+    sourceIds: ['pasttrack_38857', 'coal_authority_2026'],
+  },
+  {
+    id: 'newhouse-court-abbey-hulton',
+    title: 'Newhouse Road & Newhouse Court, Bucknall / Abbey Hulton',
+    category: 'Historic Photo',
+    isCoreLandmark: false,
+    era: '1964–2017',
+    summary:
+      'Hillside residential streetscape off Newhouse Road connecting Bucknall and Abbey Hulton, captured by Bert Bentley in October 1964 and compared against modern Newhouse Court.',
+    sourceIds: ['pasttrack_38891', 'pasttrack_38892'],
   },
 ];
 

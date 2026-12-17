@@ -12,7 +12,7 @@ const ROOT = process.cwd();
 describe('Wave 25 — Historical Sync #7 & CI/CD Hardening', () => {
   it('Workstream 1: integrates Sync #7 Proctor sources, CWGC next-of-kin caveat, and March 1955 Turnpike story wording', () => {
     expect(SOURCES_COUNT).toBe(Object.keys(SOURCES).length);
-    expect(SOURCES_COUNT).toBe(784);
+    expect(SOURCES_COUNT).toBe(803);
 
     expect(SOURCES.iwm_memorial_13561_nsr_arch).toMatchObject({
       id: 'iwm_memorial_13561_nsr_arch',

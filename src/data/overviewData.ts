@@ -8,7 +8,7 @@ import type { AuditCorrection, GalleryItem, ImageVariant, KeyFact, VideoLink } f
  * hoist all 305 gallery records. Validated for exact canonical parity in
  * scripts/check-assets.mjs and src/App.test.tsx.
  */
-export const GALLERY_COUNT = 313;
+export const GALLERY_COUNT = 334;
 
 /**
  * Precomputed from src/data/archivalRecords.json so the Overview entry chunk does not
@@ -68,7 +68,7 @@ export const AUDIT_CORRECTIONS: AuditCorrection[] = [
     premise: '900s even numbering was active in the 1930s (1939 Register under 962 Leek Road)',
     verdict: 'Qualified / Under Review',
     reality:
-      'Stoke-on-Trent street-renaming tables record Trent Terrace, Abbey Terrace, Abbey Road and Winton Terrace being absorbed into Leek Road and renumbered (R) in the early 1950s, and six confirmed 1911–1960 residents carried low mixed odd/even numbers spanning Nos. 16–81. However, 1930s 900-series numbering on Leek Road cannot be categorically dismissed: derivative 1931–1939 Tom’s Wills Stoke-on-Trent probate card-index leads (pending original probate calendar checks) list 940, 946, 976, 978 Trent Terrace (Brereton), 994, and 1108 Leek Road alongside 14 low-numbered Trent Terrace leads (4 to 84A) and 4 Abbey Terrace leads (91, Mayfair, 120). Definitive resolution requires offline archival checks (TNA IR 58 / IR 132/6/128, 1940 & 1953 gas-main plans RE/DP/936 item 418 & RE/DP/775 item 1092, 1932 Kelly’s Directory / Midland Ancestors K 4 33, and 1950s Ward 28 electoral registers per Staffs Archive Guide No. 9).',
+      'Stoke-on-Trent street-renaming tables record Trent Terrace, Abbey Terrace, Abbey Road and Winton Terrace being absorbed into Leek Road and renumbered (R) in the early 1950s, and six confirmed 1911–1960 residents carried low mixed odd/even numbers spanning Nos. 16–81. However, 1930s 900-series numbering on Leek Road cannot be categorically dismissed: derivative 1931–1939 Tom’s Wills Stoke-on-Trent probate card-index leads (pending original probate calendar checks) list 940, 946, 976, 978 Trent Terrace (Brereton), 994, and 1108 Leek Road alongside 14 low-numbered Trent Terrace leads (4 to 84A) and 4 Abbey Terrace leads (91, Mayfair, 120). Caution on 978 Trent Terrace (Brereton): opening the detail view on Tom’s Wills (haine.org.uk, index titled 1931–1939) returned Year: 1958 and truncated name "BRERE.." with no forename, grant date, or folio—its date and identity are disputed/unverified pending original National Probate Calendar inspection; do not treat it as proof of a 1930s or 1958 978 Trent Terrace address or conflate it with Sam Brereton of No. 41 Trent Terrace (1914). Definitive resolution requires offline archival checks (TNA IR 58 / IR 132/6/128, 1940 & 1953 gas-main plans RE/DP/936 item 418 & RE/DP/775 item 1092, 1932 Kelly’s Directory / Midland Ancestors K 4 33, and 1950s Ward 28 electoral registers per Staffs Archive Guide No. 9).',
     sourceIds: [
       'thepotteries_renaming',
       'ia_john_bull_1913',

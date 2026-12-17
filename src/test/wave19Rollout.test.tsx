@@ -217,16 +217,11 @@ describe('Wave 19 Rollout — Search, Routing, Map Layers & Filter Polish', () =
     expect(searchArchive('Superficial Deposits').some((g) => g.providerId === 'map')).toBe(true);
   });
 
-  it('Workstream 6: Wave 15 6-sheet OS 6-inch mosaic, stitched NLS corridor plates, and Timeline spatial layers are wired', () => {
+  it('Workstream 6: stitched NLS corridor plates and Timeline spatial layers are wired', () => {
     const sixInch = LOCAL_MAP_PLATES['nls-6inch'];
-    expect(sixInch.sheets).toHaveLength(6);
-    expect(sixInch.bounds[1][0]).toBe(53.0525);
-    expect(
-      sixInch.sheets?.some((s) => s.imageFile === 'commons_1883_1894_os_six_inch_staffs_012_nw.jpg')
-    ).toBe(true);
-    expect(
-      sixInch.sheets?.some((s) => s.imageFile === 'commons_1883_1894_os_six_inch_staffs_012_ne.jpg')
-    ).toBe(true);
+    expect(sixInch.imageFile).toBe('nls_1888_1913_os_six_inch_2nd_ed_corridor.png');
+    expect(sixInch.sheets).toBeUndefined();
+    expect(sixInch.bounds[1][0]).toBe(53.034607);
 
     expect(LOCAL_MAP_PLATES['nls-6inch-1st'].imageFile).toBe(
       'nls_1874_1890_os_six_inch_staffs_xii_sw_corridor.png'
@@ -234,11 +229,26 @@ describe('Wave 19 Rollout — Search, Routing, Map Layers & Filter Polish', () =
     expect(LOCAL_MAP_PLATES['nls-25inch'].imageFile).toBe(
       'nls_1898_1900_os_25inch_staffs_xii_14_corridor.png'
     );
+    expect(LOCAL_MAP_PLATES['nls-1inch'].imageFile).toBe(
+      'nls_1898_1904_os_one_inch_2nd_ed_corridor.png'
+    );
+    expect(LOCAL_MAP_PLATES['nls-popular-1919'].imageFile).toBe(
+      'nls_1919_1926_os_one_inch_popular_corridor.png'
+    );
+    expect(LOCAL_MAP_PLATES['nls-land-use-1930s'].imageFile).toBe(
+      'nls_1930s_land_utilisation_survey_corridor.png'
+    );
     expect(LOCAL_MAP_PLATES['nls-25k'].imageFile).toBe(
       'nls_1937_1961_os_25k_first_series_sj84_sj94_corridor.png'
     );
+    expect(LOCAL_MAP_PLATES['nls-newpopular-1945'].imageFile).toBe(
+      'nls_1945_1947_os_one_inch_new_popular_corridor.png'
+    );
     expect(LOCAL_MAP_PLATES['nls-natgrid-10k'].imageFile).toBe(
       'nls_1949_1969_os_natgrid_10k_sj84ne_sj94nw_corridor.png'
+    );
+    expect(LOCAL_MAP_PLATES['nls-bgs-sheet123'].imageFile).toBe(
+      'nls_bgs_sheet123_geology_corridor.png'
     );
 
     const allLayerFiles = Object.values(TIMELINE_SPATIAL_LAYERS).flatMap((layer) => [

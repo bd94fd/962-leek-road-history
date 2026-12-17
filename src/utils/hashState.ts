@@ -26,8 +26,12 @@ export type HashMapLayerId =
   | 'nls-6inch-1st'
   | 'nls-25inch'
   | 'nls-1inch'
+  | 'nls-popular-1919'
+  | 'nls-land-use-1930s'
   | 'nls-25k'
+  | 'nls-newpopular-1945'
   | 'nls-natgrid-10k'
+  | 'nls-bgs-sheet123'
   | 'bucknall-hospital-1902';
 export type HashBaseLayerId = HashMapLayerId;
 export type HashHistoricLayerId = HashMapLayerId;
@@ -104,8 +108,12 @@ const VALID_MAP_LAYERS: readonly HashMapLayerId[] = [
   'nls-6inch-1st',
   'nls-25inch',
   'nls-1inch',
+  'nls-popular-1919',
+  'nls-land-use-1930s',
   'nls-25k',
+  'nls-newpopular-1945',
   'nls-natgrid-10k',
+  'nls-bgs-sheet123',
   'bucknall-hospital-1902',
 ];
 const VALID_BASE_LAYERS: readonly HashBaseLayerId[] = VALID_MAP_LAYERS;

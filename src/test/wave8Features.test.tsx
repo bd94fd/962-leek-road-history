@@ -227,12 +227,18 @@ describe('Wave 8 utilities', () => {
         'nls-6inch-1st',
         'nls-25inch',
         'nls-1inch',
+        'nls-popular-1919',
+        'nls-land-use-1930s',
         'nls-25k',
+        'nls-newpopular-1945',
         'nls-natgrid-10k',
+        'nls-bgs-sheet123',
         'bucknall-hospital-1902',
       ])
     );
-    expect(LOCAL_MAP_PLATES['nls-6inch'].sheets).toHaveLength(6);
+    expect(LOCAL_MAP_PLATES['nls-6inch'].imageFile).toBe(
+      'nls_1888_1913_os_six_inch_2nd_ed_corridor.png'
+    );
     expect(TIMELINE_SPATIAL_LAYERS.Victorian.landmarks.length).toBeGreaterThan(0);
 
     // Every TimelineEvent.landmarkId resolves to a real MAP_LANDMARKS entry
@@ -394,7 +400,7 @@ describe('Wave 8 UI components', () => {
     ).toBeTruthy();
     await user.click(screen.getByRole('button', { name: /Filters & sort/i }));
     await user.click(screen.getByRole('button', { name: /1950s-1960s/i }));
-    expect(screen.getByText(/\d+ of 313 pictures/i)).toBeTruthy();
+    expect(screen.getByText(/\d+ of 334 pictures/i)).toBeTruthy();
 
     await user.click(screen.getByRole('button', { name: /All eras/i }));
     await user.click(screen.getByRole('button', { name: /Georeferenced only/i }));

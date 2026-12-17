@@ -55,7 +55,9 @@ describe('Wave 24 — Sync #6 historical accuracy, storytelling reconciliation &
   });
 
   it('Workstream 2: TrailPrintSheet unifies walking trails & guided tours with live Walk Passport stamps', () => {
-    expect(LOCAL_MAP_PLATES['nls-6inch'].sheets).toHaveLength(6);
+    expect(LOCAL_MAP_PLATES['nls-6inch'].imageFile).toBe(
+      'nls_1888_1913_os_six_inch_2nd_ed_corridor.png'
+    );
 
     restoreSpottedStories(['steam-trains-down-the-road', '962-leek-road']);
 
@@ -208,7 +210,7 @@ describe('Wave 24 — Sync #6 historical accuracy, storytelling reconciliation &
     const user = userEvent.setup();
     const terracePairs = findComparisonIdsForLandmark('962-leek-road');
     expect(terracePairs).toEqual(['trent-terrace-facade', 'leek-road-cartography']);
-    expect(getComparisonPairLabel('trent-terrace-facade')).toBe('Facade (1964 vs 2026)');
+    expect(getComparisonPairLabel('trent-terrace-facade')).toBe('Facade (1964 vs 2022–2023)');
     expect(getComparisonPairLabel('leek-road-cartography')).toBe('Cartography (1883 vs 2026)');
 
     const onSelectImage = vi.fn();

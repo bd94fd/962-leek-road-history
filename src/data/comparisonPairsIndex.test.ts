@@ -38,6 +38,7 @@ describe('comparisonPairsIndex', () => {
     }
 
     // Explicit first-match and multi-pair checks for duplicate landmarkIds
+    expect(COMPARISON_PAIRS).toHaveLength(31);
     expect(findComparisonIdForLandmark('962-leek-road')).toBe('trent-terrace-facade');
     expect(findComparisonIdsForLandmark('962-leek-road')).toEqual([
       'trent-terrace-facade',
@@ -46,7 +47,14 @@ describe('comparisonPairsIndex', () => {
     expect(findComparisonIdForLandmark('leek-road-a5009-abbey-hulton')).toBe('abbey-lane-a5009');
     expect(findComparisonIdsForLandmark('leek-road-a5009-abbey-hulton')).toEqual([
       'abbey-lane-a5009',
+    ]);
+    expect(findComparisonIdsForLandmark('eaves-lane-greasley-road-abbey-hulton')).toEqual([
       'greasley-road-eaves-lane',
+    ]);
+    expect(findComparisonIdsForLandmark('milton-crossroads-caldon-canal')).toEqual([
+      'st-philip-st-james-milton',
+      'caldon-canal-milton-narrowboats',
+      'millrise-road-milton',
     ]);
     expect(findComparisonIdForLandmark('unknown-landmark')).toBeUndefined();
     expect(findComparisonIdsForLandmark('unknown-landmark')).toEqual([]);
