@@ -2,6 +2,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import sharp from 'sharp';
 import { mapWithConcurrency } from './lib/concurrency.mjs';
+import { readBoundedResponseBuffer as readBoundedResponseBufferBase } from './lib/http-body.mjs';
+import { resolveSafeAssetPath } from './lib/safe-asset-path.mjs';
 import { syncDossierCaptions } from './sync-dossier-captions.mjs';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
@@ -315,54 +317,7 @@ export async function fetchWithRetry(
 }
 
 export async function readBoundedResponseBuffer(res, maxBytes = MAX_DOWNLOAD_BYTES) {
-  const contentLengthHeader = res.headers?.get?.('content-length');
-  if (
-    contentLengthHeader !== null &&
-    contentLengthHeader !== undefined &&
-    contentLengthHeader !== ''
-  ) {
-    const declaredBytes = Number(contentLengthHeader);
-    if (Number.isFinite(declaredBytes) && declaredBytes > maxBytes) {
-      if (res.body && typeof res.body.cancel === 'function') {
-        await res.body.cancel().catch(() => {});
-      }
-      throw new Error(
-        `Response Content-Length (${declaredBytes} bytes) exceeds maximum allowed (${maxBytes} bytes)`
-      );
-    }
-  }
-
-  if (res.body && typeof res.body.getReader === 'function') {
-    const reader = res.body.getReader();
-    const chunks = [];
-    let totalBytes = 0;
-    try {
-      while (true) {
-        const { done, value } = await reader.read();
-        if (done) break;
-        const chunk = Buffer.from(value);
-        totalBytes += chunk.byteLength;
-        if (totalBytes > maxBytes) {
-          await reader.cancel().catch(() => {});
-          throw new Error(
-            `Downloaded payload (${totalBytes} bytes) exceeds maximum allowed (${maxBytes} bytes)`
-          );
-        }
-        chunks.push(chunk);
-      }
-    } finally {
-      reader.releaseLock();
-    }
-    return Buffer.concat(chunks, totalBytes);
-  }
-
-  const rawBuffer = Buffer.from(await res.arrayBuffer());
-  if (rawBuffer.byteLength > maxBytes) {
-    throw new Error(
-      `Downloaded payload (${rawBuffer.byteLength} bytes) exceeds maximum allowed (${maxBytes} bytes)`
-    );
-  }
-  return rawBuffer;
+  return readBoundedResponseBufferBase(res, maxBytes);
 }
 
 /**
@@ -525,6 +480,12 @@ export async function syncCommonsAssets(options = {}) {
     throw new Error('src/data/imageManifest.json must be a JSON array');
   }
 
+  // Validate ALL catalog filenames and directory containment fail-closed BEFORE any network fetch
+  const outputPathByFile = new Map();
+  for (const item of catalog) {
+    outputPathByFile.set(item.file, resolveSafeAssetPath(publicImagesDir, item.file));
+  }
+
   await fs.promises.mkdir(publicImagesDir, { recursive: true });
 
   // 1. Batch-fetch MediaWiki imageinfo metadata in chunks of up to 50 titles
@@ -578,7 +539,9 @@ export async function syncCommonsAssets(options = {}) {
   // 3. Download and normalize images with bounded concurrency while preserving catalog order
   let completedCount = 0;
   const downloadedItems = await mapWithConcurrency(preparedItems, concurrency, async (prepared) => {
-    const outputPath = path.join(publicImagesDir, prepared.item.file);
+    const outputPath =
+      outputPathByFile.get(prepared.item.file) ??
+      resolveSafeAssetPath(publicImagesDir, prepared.item.file);
     if (skipExisting && fs.existsSync(outputPath) && fs.statSync(outputPath).size > 0) {
       completedCount += 1;
       if (!silent) {

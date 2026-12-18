@@ -1,15 +1,16 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { canonicalizeUrl } from './lib/canonical-url.mjs';
+import { mapWithConcurrency } from './lib/concurrency.mjs';
 import {
   createCircuitBreaker,
+  createSlotPool,
   drainResponseBody,
-  FIRECRAWL_MAX_CONCURRENCY,
   fetchWithGuard,
-  mapWithFirecrawlConcurrency,
+  OutboundUrlError,
   TRANSIENT_STATUSES,
 } from './lib/firecrawl-guard.mjs';
-import { isExcludedHomonym } from './lib/ingestion-gate.mjs';
+import { isDisallowedUrl, isExcludedHomonym } from './lib/ingestion-gate.mjs';
 import { isDisallowedHostname, isExcludedTnaId, parseSourcesContent } from './lib/provenance.mjs';
 import { resolveTnaRecordHierarchy } from './lib/tna-discovery.mjs';
 
@@ -17,7 +18,8 @@ const ROOT = path.resolve(import.meta.dirname, '..');
 
 export const ALLOWLIST_PATH = path.join(ROOT, 'scripts', 'link-allowlist.json');
 
-export const CHECK_LINKS_CONCURRENCY = FIRECRAWL_MAX_CONCURRENCY;
+export const CHECK_LINKS_CONCURRENCY = 8;
+export const CHECK_LINKS_PER_HOST_CONCURRENCY = 2;
 const REQUEST_TIMEOUT_MS = 10_000;
 const TNA_DETAILS_REGEX =
   /^https:\/\/discovery\.nationalarchives\.gov\.uk\/details\/r\/([A-Za-z0-9-]+)\/?$/;
@@ -741,6 +743,7 @@ export async function probeTnaDiscoveryUrl(
     timeoutMs = REQUEST_TIMEOUT_MS,
     baseDelayMs = 500,
     fetchImpl = globalThis.fetch,
+    lookup,
     sleepFn = sleep,
     tnaCache = new Map(),
   } = options;
@@ -758,22 +761,37 @@ export async function probeTnaDiscoveryUrl(
     accept: 'application/json',
   };
   try {
-    const res = await fetchWithGuard(
-      apiUrl,
-      { method: 'GET', redirect: 'follow', headers },
-      { timeoutMs, maxRetries: 2, baseDelayMs, circuitBreaker, fetchImpl, sleep: sleepFn }
-    );
-    if (!res.ok) {
-      await drainResponseBody(res);
-      return { ok: false, status: res.status, error: `TNA API HTTP ${res.status} (${apiUrl})` };
+    let data;
+    let status = 200;
+    if (tnaCache.has(recordId)) {
+      data = tnaCache.get(recordId);
+    } else {
+      const res = await fetchWithGuard(
+        apiUrl,
+        { method: 'GET', headers },
+        {
+          timeoutMs,
+          maxRetries: 2,
+          baseDelayMs,
+          circuitBreaker,
+          fetchImpl,
+          ...(lookup ? { lookup } : {}),
+          sleep: sleepFn,
+        }
+      );
+      status = res.status;
+      if (!res.ok) {
+        await drainResponseBody(res);
+        return { ok: false, status: res.status, error: `TNA API HTTP ${res.status} (${apiUrl})` };
+      }
+      data = await res.json();
+      tnaCache.set(recordId, data);
     }
-    const data = await res.json();
-    tnaCache.set(recordId, data);
     const citableRef = String(data?.citableReference || '').trim();
     if (!citableRef) {
       return {
         ok: false,
-        status: res.status,
+        status,
         error: `TNA API returned empty citableReference for ${recordId}`,
       };
     }
@@ -782,7 +800,7 @@ export async function probeTnaDiscoveryUrl(
       if (!citableRefMatchesArchiveRef(citableRef, declared)) {
         return {
           ok: false,
-          status: res.status,
+          status,
           error: `TNA Discovery ${recordId} citableReference "${citableRef}" does not match declared archiveRef "${declared}"`,
         };
       }
@@ -792,7 +810,7 @@ export async function probeTnaDiscoveryUrl(
     if (isExcludedHomonym(directText)) {
       return {
         ok: false,
-        status: res.status,
+        status,
         error: `TNA Discovery ${recordId} matches excluded out-of-county homonym in record metadata`,
       };
     }
@@ -801,6 +819,7 @@ export async function probeTnaDiscoveryUrl(
         detailsBaseUrl: apiBaseUrl,
         cache: tnaCache,
         fetchImpl,
+        ...(lookup ? { lookup } : {}),
         timeoutMs,
         circuitBreaker,
         sleep: sleepFn,
@@ -808,12 +827,12 @@ export async function probeTnaDiscoveryUrl(
       if (hierarchy.excludedHomonym) {
         return {
           ok: false,
-          status: res.status,
+          status,
           error: `TNA Discovery ${recordId} sits under an excluded county hierarchy (${hierarchy.parentChainText})`,
         };
       }
     }
-    return { ok: true, status: res.status };
+    return { ok: true, status };
   } catch (err) {
     if (err?.code === 'HTTP_402' || err?.code === 'CIRCUIT_OPEN') {
       throw err;
@@ -827,6 +846,7 @@ export async function probeUrl(url, circuitBreaker, options = {}) {
     timeoutMs = REQUEST_TIMEOUT_MS,
     baseDelayMs = 500,
     fetchImpl = globalThis.fetch,
+    lookup,
     sleepFn = sleep,
   } = options;
   const headers = {
@@ -834,13 +854,30 @@ export async function probeUrl(url, circuitBreaker, options = {}) {
       '962-leek-road-history-link-checker/1.0 (+https://github.com/bd94fd/962-leek-road-history)',
     accept: 'text/html,application/xhtml+xml,*/*;q=0.8',
   };
+  const validateUrl = (candidateUrl, parsed) => {
+    if (isDisallowedHostname(parsed.hostname) || isDisallowedUrl(candidateUrl)) {
+      throw new OutboundUrlError(`Disallowed redirect/target domain "${parsed.hostname}"`, {
+        code: 'DISALLOWED_HOST',
+        url: candidateUrl,
+      });
+    }
+  };
 
   let headThrew = false;
   try {
     const headRes = await fetchWithGuard(
       url,
-      { method: 'HEAD', redirect: 'follow', headers },
-      { timeoutMs, maxRetries: 2, baseDelayMs, circuitBreaker, fetchImpl, sleep: sleepFn }
+      { method: 'HEAD', headers },
+      {
+        timeoutMs,
+        maxRetries: 2,
+        baseDelayMs,
+        circuitBreaker,
+        fetchImpl,
+        ...(lookup ? { lookup } : {}),
+        validateUrl,
+        sleep: sleepFn,
+      }
     );
     await drainResponseBody(headRes);
     if (headRes.ok) {
@@ -853,6 +890,9 @@ export async function probeUrl(url, circuitBreaker, options = {}) {
     if (err?.code === 'HTTP_402' || err?.code === 'CIRCUIT_OPEN') {
       throw err;
     }
+    if (err instanceof OutboundUrlError) {
+      return { ok: false, status: 0, error: err.message };
+    }
     headThrew = true;
     // Fall through to single GET fallback attempt
   }
@@ -860,13 +900,15 @@ export async function probeUrl(url, circuitBreaker, options = {}) {
   try {
     const getRes = await fetchWithGuard(
       url,
-      { method: 'GET', redirect: 'follow', headers },
+      { method: 'GET', headers },
       {
         timeoutMs,
         maxRetries: headThrew ? 0 : 2,
         baseDelayMs,
         circuitBreaker,
         fetchImpl,
+        ...(lookup ? { lookup } : {}),
+        validateUrl,
         sleep: sleepFn,
       }
     );
@@ -887,6 +929,8 @@ export async function runTnaQueue(
   options = {}
 ) {
   const { tnaDelayMs = TNA_RATE_LIMIT_DELAY_MS, sleepFn = sleep, probeOptions = {} } = options;
+  const sharedTnaCache = probeOptions.tnaCache ?? new Map();
+  const sharedProbeOptions = { ...probeOptions, tnaCache: sharedTnaCache };
   const results = [];
   for (let i = 0; i < tnaToCheck.length; i += 1) {
     const { item, recordId } = tnaToCheck[i];
@@ -898,11 +942,22 @@ export async function runTnaQueue(
       recordId,
       sourceArchiveRefsByUrl,
       circuitBreaker,
-      probeOptions
+      sharedProbeOptions
     );
     results.push({ item, result });
   }
   return results;
+}
+
+function getHostKey(item, targetUrl) {
+  if (typeof item?.hostname === 'string' && item.hostname.trim()) {
+    return item.hostname.trim().toLowerCase();
+  }
+  try {
+    return new URL(targetUrl).hostname.toLowerCase();
+  } catch {
+    return '__unknown__';
+  }
 }
 
 export async function runLiveLinkChecks({
@@ -911,18 +966,29 @@ export async function runLiveLinkChecks({
   sourceArchiveRefsByUrl,
   circuitBreaker = createCircuitBreaker(),
   concurrency = CHECK_LINKS_CONCURRENCY,
+  perHostConcurrency = CHECK_LINKS_PER_HOST_CONCURRENCY,
   tnaDelayMs = TNA_RATE_LIMIT_DELAY_MS,
   sleepFn = sleep,
   probeOptions = {},
   tnaProbeOptions = {},
 }) {
+  const hostPools = new Map();
+  const getHostPool = (hostKey) => {
+    let pool = hostPools.get(hostKey);
+    if (!pool) {
+      pool = createSlotPool(perHostConcurrency, { enforceFirecrawlCap: false });
+      hostPools.set(hostKey, pool);
+    }
+    return pool;
+  };
+
   const [standardResults, tnaResults] = await Promise.all([
     standardToCheck.length > 0
-      ? mapWithFirecrawlConcurrency(standardToCheck, concurrency, async (item) => {
-          const result = await probeUrl(
-            item.canonicalUrl ?? item.url,
-            circuitBreaker,
-            probeOptions
+      ? mapWithConcurrency(standardToCheck, concurrency, async (item) => {
+          const targetUrl = item.canonicalUrl ?? item.url;
+          const hostPool = getHostPool(getHostKey(item, targetUrl));
+          const result = await hostPool.run(() =>
+            probeUrl(targetUrl, circuitBreaker, probeOptions)
           );
           return { item, result };
         })

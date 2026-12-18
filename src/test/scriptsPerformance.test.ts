@@ -4,7 +4,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import sharp from 'sharp';
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 
 const REPO_ROOT = path.resolve(__dirname, '..', '..');
 
@@ -14,7 +14,12 @@ async function importScript(relPath: string) {
 
 async function startMockServer(
   handler: (req: http.IncomingMessage, res: http.ServerResponse) => void
-): Promise<{ url: string; close: () => Promise<void> }> {
+): Promise<{
+  url: string;
+  publicUrl: string;
+  fetchImpl: typeof fetch;
+  close: () => Promise<void>;
+}> {
   const server = http.createServer((req, res) => {
     res.setHeader('access-control-allow-origin', '*');
     res.setHeader('access-control-allow-headers', '*');
@@ -30,8 +35,20 @@ async function startMockServer(
   if (!address || typeof address === 'string') {
     throw new Error('Failed to bind local mock HTTP server');
   }
+  const localUrl = `http://127.0.0.1:${address.port}`;
+  const publicUrl = `https://mock-archive-${address.port}.example.org`;
+  const fetchImpl: typeof fetch = (input, init) => {
+    const rawUrl =
+      typeof input === 'string' ? input : input instanceof URL ? input.href : input.url;
+    if (rawUrl.startsWith(publicUrl)) {
+      return fetch(`${localUrl}${rawUrl.slice(publicUrl.length)}`, init);
+    }
+    return fetch(input, init);
+  };
   return {
-    url: `http://127.0.0.1:${address.port}`,
+    url: localUrl,
+    publicUrl,
+    fetchImpl,
     close: () =>
       new Promise<void>((resolve, reject) =>
         server.close((err) => (err ? reject(err) : resolve()))
@@ -576,6 +593,144 @@ describe('scripts/optimize-images.mjs — concurrency, incremental cache, --forc
     expect(res.variants[widePhoto].avif?.full).toMatch(/\.full\.[0-9a-f]{8}\.avif$/);
     expect(res.variants[losslessDoc].avif?.full).toBeUndefined();
   });
+
+  it('rejects path traversal filenames in optimizeImages before reading from disk', async () => {
+    const { optimizeImages } = await importScript('scripts/optimize-images.mjs');
+    const dir = makeTempDir('optimize-traversal-');
+    const publicImagesDir = path.join(dir, 'public', 'images');
+    const optimizedDir = path.join(publicImagesDir, 'optimized');
+    const manifestPath = path.join(dir, 'imageManifest.json');
+    const variantsPath = path.join(dir, 'imageVariants.json');
+    const heroVariantPath = path.join(dir, 'heroVariant.json');
+    const cachePath = path.join(dir, 'cache', 'optimize-images-cache.json');
+    fs.mkdirSync(publicImagesDir, { recursive: true });
+    fs.writeFileSync(manifestPath, JSON.stringify([{ file: '../package.json' }]));
+
+    await expect(
+      optimizeImages({
+        publicImagesDir,
+        optimizedDir,
+        manifestPath,
+        variantsPath,
+        heroVariantPath,
+        cachePath,
+        heroFile: '../package.json',
+        concurrency: 1,
+        silent: true,
+      })
+    ).rejects.toThrow(/Unsafe asset filename|Invalid asset filename/i);
+  });
+
+  it('uses stat fast path on warm cache runs without calling readFile and invalidates on mtime/content/config changes', async () => {
+    const { optimizeImages } = await importScript('scripts/optimize-images.mjs');
+    const dir = makeTempDir('optimize-stat-fastpath-');
+    const publicImagesDir = path.join(dir, 'public', 'images');
+    const optimizedDir = path.join(publicImagesDir, 'optimized');
+    const manifestPath = path.join(dir, 'imageManifest.json');
+    const variantsPath = path.join(dir, 'imageVariants.json');
+    const heroVariantPath = path.join(dir, 'heroVariant.json');
+    const cachePath = path.join(dir, 'cache', 'optimize-images-cache.json');
+    fs.mkdirSync(publicImagesDir, { recursive: true });
+
+    const heroFile = 'facade_966_964_962_leek_road.png';
+    const heroPath = path.join(publicImagesDir, heroFile);
+    await sharp({
+      create: { width: 640, height: 420, channels: 3, background: { r: 140, g: 110, b: 95 } },
+    })
+      .png()
+      .toFile(heroPath);
+    fs.writeFileSync(manifestPath, JSON.stringify([{ file: heroFile }]));
+
+    const opts = {
+      publicImagesDir,
+      optimizedDir,
+      manifestPath,
+      variantsPath,
+      heroVariantPath,
+      cachePath,
+      heroFile,
+      concurrency: 1,
+      silent: true,
+    };
+
+    const run1 = await optimizeImages(opts);
+    expect(run1.encodedCount).toBe(1);
+
+    const cacheJson = JSON.parse(fs.readFileSync(cachePath, 'utf8'));
+    expect(cacheJson.entries[heroFile].sourceSize).toBeGreaterThan(0);
+    expect(cacheJson.entries[heroFile].sourceMtimeMs).toBeGreaterThan(0);
+    expect(cacheJson.entries[heroFile].sourceWidth).toBe(640);
+    expect(cacheJson.entries[heroFile].sourceHeight).toBe(420);
+
+    // Warm run must hit stat fast path and skip fs.promises.readFile for the source image
+    const readFileSpy = vi.spyOn(fs.promises, 'readFile');
+    try {
+      const run2 = await optimizeImages(opts);
+      expect(run2.encodedCount).toBe(0);
+      expect(run2.cachedCount).toBe(1);
+      expect(readFileSpy).not.toHaveBeenCalledWith(heroPath);
+    } finally {
+      readFileSpy.mockRestore();
+    }
+
+    // Touching mtime without editing bytes misses stat fast path, falls back to SHA-256 reuse without re-encoding
+    const future = new Date(Date.now() + 60_000);
+    fs.utimesSync(heroPath, future, future);
+    const run3 = await optimizeImages(opts);
+    expect(run3.encodedCount).toBe(0);
+    expect(run3.cachedCount).toBe(1);
+
+    // Changing focalPosition invalidates encodingConfig even when stat matches
+    fs.writeFileSync(
+      manifestPath,
+      JSON.stringify([{ file: heroFile, focalPosition: 'center 20%' }])
+    );
+    const run4 = await optimizeImages(opts);
+    expect(run4.encodedCount).toBe(1);
+    expect(run4.cachedCount).toBe(0);
+
+    // Replacing file bytes invalidates cache and re-encodes
+    await sharp({
+      create: { width: 640, height: 420, channels: 3, background: { r: 20, g: 40, b: 80 } },
+    })
+      .png()
+      .toFile(heroPath);
+    const run5 = await optimizeImages(opts);
+    expect(run5.encodedCount).toBe(1);
+    expect(run5.cachedCount).toBe(0);
+  });
+
+  it('buckets files by stat.size in check-assets.mjs so unique-size directories hash zero files while still detecting exact duplicates and empty files', async () => {
+    const { scanPublicImagesDir } = await importScript('scripts/check-assets.mjs');
+    const dir = makeTempDir('check-assets-bucket-');
+    const imagesDir = path.join(dir, 'public', 'images');
+    fs.mkdirSync(imagesDir, { recursive: true });
+
+    // 1. Unique sizes -> 0 files hashed, 0 errors
+    fs.writeFileSync(path.join(imagesDir, 'a.jpg'), Buffer.alloc(100, 1));
+    fs.writeFileSync(path.join(imagesDir, 'b.jpg'), Buffer.alloc(200, 2));
+    fs.writeFileSync(path.join(imagesDir, 'c.png'), Buffer.alloc(300, 3));
+    const uniqueRes = scanPublicImagesDir(imagesDir, dir);
+    expect(uniqueRes.errors).toEqual([]);
+    expect(uniqueRes.hashedCount).toBe(0);
+    expect(uniqueRes.diskFiles.size).toBe(3);
+
+    // 2. Same-size distinct binaries -> hashes only that bucket, 0 false positives
+    fs.writeFileSync(path.join(imagesDir, 'd.jpg'), Buffer.alloc(200, 9));
+    const sameSizeDistinctRes = scanPublicImagesDir(imagesDir, dir);
+    expect(sameSizeDistinctRes.errors).toEqual([]);
+    expect(sameSizeDistinctRes.hashedCount).toBe(2);
+
+    // 3. Exact duplicate + 0-byte file -> reports both accurately
+    fs.writeFileSync(path.join(imagesDir, 'dup.jpg'), Buffer.alloc(200, 2));
+    fs.writeFileSync(path.join(imagesDir, 'empty.png'), Buffer.alloc(0));
+    const dupRes = scanPublicImagesDir(imagesDir, dir);
+    expect(dupRes.hashedCount).toBe(3);
+    expect(dupRes.errors.some((e: string) => /Duplicate image binary \(SHA-256/.test(e))).toBe(
+      true
+    );
+    expect(dupRes.errors.some((e: string) => /Empty image file \(0 bytes\)/.test(e))).toBe(true);
+  });
 });
 
 describe('scripts/research/* — bounded concurrency and deterministic ordering', () => {
@@ -637,12 +792,13 @@ describe('scripts/research/* — bounded concurrency and deterministic ordering'
         }
         res.writeHead(404);
         res.end();
-      }, 25);
+      }, 40);
     });
 
     try {
       const geo = await querySquares(['SJ9047', 'FAIL_SQ', 'SJ8947', 'SJ9046'], 5, {
-        apiBaseUrl: `${mock.url}/geograph`,
+        apiBaseUrl: `${mock.publicUrl}/geograph`,
+        fetchImpl: mock.fetchImpl,
       });
       expect(geo.results.map((r: { square: string }) => r.square)).toEqual([
         'SJ9047',
@@ -653,7 +809,8 @@ describe('scripts/research/* — bounded concurrency and deterministic ordering'
       expect(peakActive).toBeGreaterThan(1);
 
       const ia = await searchQueries(['"Trent Terrace"', '"Trent-terr"', '"Leek Road"'], 5, {
-        apiBaseUrl: `${mock.url}/ia`,
+        apiBaseUrl: `${mock.publicUrl}/ia`,
+        fetchImpl: mock.fetchImpl,
       });
       expect(ia.groups.map((g: { query: string }) => g.query)).toEqual([
         '"Trent Terrace"',
@@ -662,9 +819,13 @@ describe('scripts/research/* — bounded concurrency and deterministic ordering'
       ]);
 
       const [tna, planning, gazette] = await Promise.all([
-        queryTnaDiscovery({ apiBaseUrl: `${mock.url}/tna`, resolveHierarchy: false }),
-        queryPlanningData({ apiBaseUrl: `${mock.url}/planning` }),
-        queryLondonGazette({ apiBaseUrl: `${mock.url}/gazette` }),
+        queryTnaDiscovery({
+          apiBaseUrl: `${mock.publicUrl}/tna`,
+          fetchImpl: mock.fetchImpl,
+          resolveHierarchy: false,
+        }),
+        queryPlanningData({ apiBaseUrl: `${mock.publicUrl}/planning`, fetchImpl: mock.fetchImpl }),
+        queryLondonGazette({ apiBaseUrl: `${mock.publicUrl}/gazette`, fetchImpl: mock.fetchImpl }),
       ]);
       expect(tna.records.map((r: { query: string }) => r.query)).toEqual([
         '"Trent Terrace"',
@@ -804,31 +965,40 @@ describe('scripts/lib/canonical-url.mjs & scripts/lib/http-cache.mjs — canonic
 
     const cacheDir = makeTempDir('research-cache-test-');
     const nowMs = Date.parse('2026-06-15T12:00:00Z');
-    const common = { cacheDir, cacheTtlSeconds: 120, now: () => nowMs, sleep: async () => {} };
+    const common = {
+      cacheDir,
+      cacheTtlSeconds: 120,
+      now: () => nowMs,
+      sleep: async () => {},
+      fetchImpl: mock.fetchImpl,
+    };
 
     try {
       // Duplicate grid squares collapse to 1 request
       await querySquares(['SJ9047', 'sj9047'], 5, {
-        apiBaseUrl: `${mock.url}/geograph`,
+        apiBaseUrl: `${mock.publicUrl}/geograph`,
         ...common,
       });
       expect(requestCount).toBe(1);
       // Repeat run within TTL makes 0 requests
-      await querySquares(['SJ9047'], 5, { apiBaseUrl: `${mock.url}/geograph`, ...common });
+      await querySquares(['SJ9047'], 5, { apiBaseUrl: `${mock.publicUrl}/geograph`, ...common });
       expect(requestCount).toBe(1);
 
       // Duplicate IA queries collapse to 1 request, repeat run makes 0 requests
       await searchQueries(['"Trent Terrace"', '"Trent Terrace"'], 5, {
-        apiBaseUrl: `${mock.url}/ia`,
+        apiBaseUrl: `${mock.publicUrl}/ia`,
         ...common,
       });
       expect(requestCount).toBe(2);
-      await searchQueries(['"Trent Terrace"'], 5, { apiBaseUrl: `${mock.url}/ia`, ...common });
+      await searchQueries(['"Trent Terrace"'], 5, {
+        apiBaseUrl: `${mock.publicUrl}/ia`,
+        ...common,
+      });
       expect(requestCount).toBe(2);
 
       // TNA, Planning, Gazette deduplicate outputs & hit cache on repeat run
       const tna1 = await queryTnaDiscovery({
-        apiBaseUrl: `${mock.url}/tna`,
+        apiBaseUrl: `${mock.publicUrl}/tna`,
         queries: ['"Trent Terrace"', '"Bucknall Saw Mills"'],
         resolveHierarchy: false,
         ...common,
@@ -836,28 +1006,31 @@ describe('scripts/lib/canonical-url.mjs & scripts/lib/http-cache.mjs — canonic
       expect(tna1.records).toHaveLength(1);
       const countAfterTna = requestCount;
       await queryTnaDiscovery({
-        apiBaseUrl: `${mock.url}/tna`,
+        apiBaseUrl: `${mock.publicUrl}/tna`,
         queries: ['"Trent Terrace"', '"Bucknall Saw Mills"'],
         resolveHierarchy: false,
         ...common,
       });
       expect(requestCount).toBe(countAfterTna);
 
-      const planning1 = await queryPlanningData({ apiBaseUrl: `${mock.url}/planning`, ...common });
+      const planning1 = await queryPlanningData({
+        apiBaseUrl: `${mock.publicUrl}/planning`,
+        ...common,
+      });
       expect(planning1.entities).toHaveLength(3);
       const countAfterPlanning = requestCount;
-      await queryPlanningData({ apiBaseUrl: `${mock.url}/planning`, ...common });
+      await queryPlanningData({ apiBaseUrl: `${mock.publicUrl}/planning`, ...common });
       expect(requestCount).toBe(countAfterPlanning);
 
       const gaz1 = await queryLondonGazette({
-        apiBaseUrl: `${mock.url}/gazette`,
+        apiBaseUrl: `${mock.publicUrl}/gazette`,
         queries: ['"Trent Terrace"', '"Leek Road, Bucknall"'],
         ...common,
       });
       expect(gaz1.notices).toHaveLength(1);
       const countAfterGaz = requestCount;
       await queryLondonGazette({
-        apiBaseUrl: `${mock.url}/gazette`,
+        apiBaseUrl: `${mock.publicUrl}/gazette`,
         queries: ['"Trent Terrace"', '"Leek Road, Bucknall"'],
         ...common,
       });
@@ -914,13 +1087,24 @@ describe('scripts/lib/firecrawl-guard.mjs — concurrency cap <= 2, quota ledger
     try {
       await Promise.all([
         queryTnaDiscovery({
-          apiBaseUrl: `${mock.url}/tna`,
+          apiBaseUrl: `${mock.publicUrl}/tna`,
           cacheDir,
           pool,
+          fetchImpl: mock.fetchImpl,
           resolveHierarchy: false,
         }),
-        queryPlanningData({ apiBaseUrl: `${mock.url}/planning`, cacheDir, pool }),
-        queryLondonGazette({ apiBaseUrl: `${mock.url}/gazette`, cacheDir, pool }),
+        queryPlanningData({
+          apiBaseUrl: `${mock.publicUrl}/planning`,
+          cacheDir,
+          pool,
+          fetchImpl: mock.fetchImpl,
+        }),
+        queryLondonGazette({
+          apiBaseUrl: `${mock.publicUrl}/gazette`,
+          cacheDir,
+          pool,
+          fetchImpl: mock.fetchImpl,
+        }),
       ]);
       expect(peakActive).toBeLessThanOrEqual(2);
       expect(peakActive).toBe(2);
@@ -998,9 +1182,9 @@ describe('scripts/lib/firecrawl-guard.mjs — concurrency cap <= 2, quota ledger
       const cb402 = createCircuitBreaker();
       await expect(
         fetchWithGuard(
-          mock.url,
+          mock.publicUrl,
           {},
-          { circuitBreaker: cb402, sleep: async () => {}, maxRetries: 2 }
+          { circuitBreaker: cb402, fetchImpl: mock.fetchImpl, sleep: async () => {}, maxRetries: 2 }
         )
       ).rejects.toThrow(/402/);
       expect(hits).toBe(1); // zero retries on 402
@@ -1008,7 +1192,11 @@ describe('scripts/lib/firecrawl-guard.mjs — concurrency cap <= 2, quota ledger
 
       // Subsequent call is blocked immediately without hitting server
       await expect(
-        fetchWithGuard(mock.url, {}, { circuitBreaker: cb402, sleep: async () => {} })
+        fetchWithGuard(
+          mock.publicUrl,
+          {},
+          { circuitBreaker: cb402, fetchImpl: mock.fetchImpl, sleep: async () => {} }
+        )
       ).rejects.toThrow(/Circuit breaker open/i);
       expect(hits).toBe(1);
 
@@ -1017,18 +1205,18 @@ describe('scripts/lib/firecrawl-guard.mjs — concurrency cap <= 2, quota ledger
       hits = 0;
       const cb429 = createCircuitBreaker({ maxConsecutiveRateLimits: 2 });
       const res1 = await fetchWithGuard(
-        mock.url,
+        mock.publicUrl,
         {},
-        { circuitBreaker: cb429, sleep: async () => {}, maxRetries: 2 }
+        { circuitBreaker: cb429, fetchImpl: mock.fetchImpl, sleep: async () => {}, maxRetries: 2 }
       );
       expect(res1.status).toBe(429);
       expect(hits).toBe(3); // 1 initial + 2 retries
       expect(cb429.isOpen).toBe(false);
 
       const res2 = await fetchWithGuard(
-        mock.url,
+        mock.publicUrl,
         {},
-        { circuitBreaker: cb429, sleep: async () => {}, maxRetries: 2 }
+        { circuitBreaker: cb429, fetchImpl: mock.fetchImpl, sleep: async () => {}, maxRetries: 2 }
       );
       expect(res2.status).toBe(429);
       expect(cb429.isOpen).toBe(true);

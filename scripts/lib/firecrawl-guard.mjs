@@ -15,6 +15,12 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { mapWithConcurrency } from './concurrency.mjs';
 import { writeJsonAtomic } from './http-cache.mjs';
+import {
+  assertSafeOutboundUrl,
+  DEFAULT_MAX_REDIRECTS,
+  OutboundUrlError,
+  REDIRECT_STATUSES,
+} from './outbound-url-guard.mjs';
 
 const REPO_ROOT = path.resolve(import.meta.dirname, '..', '..');
 
@@ -29,15 +35,15 @@ export const DEFAULT_LEDGER_PATH = path.join(REPO_ROOT, '.cache', 'firecrawl', '
 
 export const TRANSIENT_STATUSES = new Set([429, 500, 502, 503, 504]);
 
+export { OutboundUrlError };
+
 export async function drainResponseBody(res) {
   try {
     if (!res?.body || res.bodyUsed) return;
-    if (typeof res.body.dump === 'function') {
-      await res.body.dump();
-    } else if (typeof res.arrayBuffer === 'function') {
-      await res.arrayBuffer();
-    } else if (typeof res.body.cancel === 'function') {
+    if (typeof res.body.cancel === 'function') {
       await res.body.cancel();
+    } else if (typeof res.body.dump === 'function') {
+      await res.body.dump();
     }
   } catch {
     // Ignore cleanup errors on aborted or bodyless responses
@@ -481,10 +487,38 @@ function parseRetryAfterMs(headerValue, nowMs = Date.now(), maxDelayMs = 30_000)
   return null;
 }
 
+function stripSensitiveHeadersForCrossOrigin(headers) {
+  if (!headers) return headers;
+  if (headers instanceof Headers) {
+    const cloned = new Headers(headers);
+    cloned.delete('authorization');
+    cloned.delete('cookie');
+    return cloned;
+  }
+  if (Array.isArray(headers)) {
+    return headers.filter(([key]) => {
+      const lower = String(key).toLowerCase();
+      return lower !== 'authorization' && lower !== 'cookie';
+    });
+  }
+  if (typeof headers === 'object') {
+    const cleaned = {};
+    for (const [key, value] of Object.entries(headers)) {
+      const lower = key.toLowerCase();
+      if (lower !== 'authorization' && lower !== 'cookie') {
+        cleaned[key] = value;
+      }
+    }
+    return cleaned;
+  }
+  return headers;
+}
+
 /**
- * Shared fail-closed HTTP fetch helper with AbortSignal.timeout, Retry-After /
- * exponential backoff on HTTP 429 & 5xx (up to maxRetries), and immediate
- * zero-retry circuit-breaker tripping on HTTP 402.
+ * Shared fail-closed HTTP fetch helper with outbound SSRF validation, manual
+ * per-hop redirect validation, AbortSignal.timeout, Retry-After / exponential
+ * backoff on HTTP 429 & 5xx (up to maxRetries), and immediate zero-retry
+ * circuit-breaker tripping on HTTP 402.
  */
 export async function fetchWithGuard(
   url,
@@ -494,8 +528,11 @@ export async function fetchWithGuard(
     maxRetries = 2,
     baseDelayMs = 500,
     maxDelayMs = 30_000,
+    maxRedirects = DEFAULT_MAX_REDIRECTS,
     circuitBreaker = null,
     fetchImpl = globalThis.fetch,
+    lookup,
+    validateUrl = null,
     sleep = defaultSleep,
     now = () => Date.now(),
     throwOnRateLimit = false,
@@ -504,6 +541,15 @@ export async function fetchWithGuard(
   if (circuitBreaker) {
     circuitBreaker.assertClosed();
   }
+
+  const skipDnsLookup = !lookup && fetchImpl !== globalThis.fetch;
+  const guardUrlOptions = {
+    ...(lookup ? { lookup } : {}),
+    skipDnsLookup,
+    validateUrl,
+  };
+
+  const validatedInitialUrl = await assertSafeOutboundUrl(url, guardUrlOptions);
 
   const maxAttempts = Math.max(1, maxRetries + 1);
   let lastRes = null;
@@ -515,15 +561,74 @@ export async function fetchWithGuard(
     }
 
     try {
-      const res = await fetchImpl(url, {
-        ...fetchOptions,
-        signal: fetchOptions.signal ?? AbortSignal.timeout(timeoutMs),
-      });
+      let currentUrl = validatedInitialUrl;
+      let currentOptions = { ...fetchOptions };
+      let res = null;
+
+      for (let hop = 0; hop <= maxRedirects; hop += 1) {
+        res = await fetchImpl(currentUrl, {
+          ...currentOptions,
+          redirect: 'manual',
+          signal: currentOptions.signal ?? AbortSignal.timeout(timeoutMs),
+        });
+
+        if (!REDIRECT_STATUSES.has(res.status)) {
+          break;
+        }
+
+        const location = res.headers?.get?.('location');
+        await drainResponseBody(res);
+
+        if (!location) {
+          throw new OutboundUrlError(
+            `Redirect HTTP ${res.status} for ${currentUrl} without Location header`,
+            { code: 'REDIRECT_MISSING_LOCATION', url: currentUrl }
+          );
+        }
+        if (hop === maxRedirects) {
+          throw new OutboundUrlError(
+            `Exceeded maximum redirects (${maxRedirects}) starting from ${validatedInitialUrl}`,
+            { code: 'TOO_MANY_REDIRECTS', url: currentUrl }
+          );
+        }
+
+        let resolvedNext;
+        try {
+          resolvedNext = new URL(location, currentUrl).toString();
+        } catch {
+          throw new OutboundUrlError(
+            `Malformed redirect Location "${location}" from ${currentUrl}`,
+            { code: 'INVALID_REDIRECT_URL', url: currentUrl }
+          );
+        }
+
+        const nextSafeUrl = await assertSafeOutboundUrl(resolvedNext, guardUrlOptions);
+
+        const prevOrigin = new URL(currentUrl).origin;
+        const nextOrigin = new URL(nextSafeUrl).origin;
+        if (prevOrigin !== nextOrigin && currentOptions.headers) {
+          currentOptions = {
+            ...currentOptions,
+            headers: stripSensitiveHeadersForCrossOrigin(currentOptions.headers),
+          };
+        }
+        if (res.status === 303 && currentOptions.method) {
+          const upper = String(currentOptions.method).toUpperCase();
+          if (upper !== 'GET' && upper !== 'HEAD') {
+            const { body: _ignoredBody, ...restOptions } = currentOptions;
+            currentOptions = { ...restOptions, method: 'GET' };
+          }
+        }
+
+        currentUrl = nextSafeUrl;
+      }
+
       lastRes = res;
 
       // Immediate fail-closed halt on HTTP 402 (zero retries)
       if (res.status === 402) {
-        const msg = `HTTP 402 Payment Required / Quota Exhausted for ${url}`;
+        await drainResponseBody(res);
+        const msg = `HTTP 402 Payment Required / Quota Exhausted for ${currentUrl}`;
         if (circuitBreaker) {
           circuitBreaker.trip(msg);
         }
@@ -554,19 +659,26 @@ export async function fetchWithGuard(
       if (res.status === 429) {
         if (circuitBreaker) {
           circuitBreaker.recordRateLimit(
-            `HTTP 429 persisted after ${maxAttempts} attempts for ${url}`
+            `HTTP 429 persisted after ${maxAttempts} attempts for ${currentUrl}`
           );
         }
         if (throwOnRateLimit) {
-          throw new QuotaError(`HTTP 429 Rate Limited after ${maxAttempts} attempts for ${url}`, {
-            code: 'RATE_LIMITED',
-            status: 429,
-          });
+          throw new QuotaError(
+            `HTTP 429 Rate Limited after ${maxAttempts} attempts for ${currentUrl}`,
+            {
+              code: 'RATE_LIMITED',
+              status: 429,
+            }
+          );
         }
       }
       return res;
     } catch (err) {
-      if (err instanceof QuotaError || err instanceof CircuitBreakerOpenError) {
+      if (
+        err instanceof QuotaError ||
+        err instanceof CircuitBreakerOpenError ||
+        err instanceof OutboundUrlError
+      ) {
         throw err;
       }
       lastErr = err;

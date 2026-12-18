@@ -14,7 +14,12 @@ async function importScript(relPath: string) {
 
 async function startMockServer(
   handler: (req: http.IncomingMessage, res: http.ServerResponse) => void
-): Promise<{ url: string; close: () => Promise<void> }> {
+): Promise<{
+  url: string;
+  publicUrl: string;
+  fetchImpl: typeof fetch;
+  close: () => Promise<void>;
+}> {
   const server = http.createServer((req, res) => {
     res.setHeader('access-control-allow-origin', '*');
     res.setHeader('access-control-allow-headers', '*');
@@ -30,8 +35,17 @@ async function startMockServer(
   if (!address || typeof address === 'string') {
     throw new Error('Failed to bind local mock HTTP server');
   }
+  const url = `http://127.0.0.1:${address.port}`;
+  const publicUrl = `https://mock-gate-${address.port}.example.org`;
+  const fetchImpl: typeof fetch = (input, init) => {
+    const raw = typeof input === 'string' ? input : input instanceof URL ? input.href : input.url;
+    const rewritten = raw.startsWith(publicUrl) ? `${url}${raw.slice(publicUrl.length)}` : raw;
+    return fetch(rewritten, init);
+  };
   return {
-    url: `http://127.0.0.1:${address.port}`,
+    url,
+    publicUrl,
+    fetchImpl,
     close: () =>
       new Promise<void>((resolve, reject) =>
         server.close((err) => (err ? reject(err) : resolve()))
@@ -254,26 +268,29 @@ describe('scripts/lib/ingestion-gate.mjs — homonym, domain, and candidate sche
     const cacheDir = makeTempDir('ingestion-gate-cache-');
     try {
       const tna = await queryTnaDiscovery({
-        apiBaseUrl: `${mock.url}/tna`,
+        apiBaseUrl: `${mock.publicUrl}/tna`,
         queries: ['"Trent Terrace"'],
         cacheDir,
         resolveHierarchy: false,
+        fetchImpl: mock.fetchImpl,
       });
       expect(tna.records.map((r: { id: string }) => r.id)).toEqual(['C100']);
       expect(tna.rejected).toHaveLength(1);
       expect(tna.rejected[0].record.id).toBe('C101');
 
       const gazette = await queryLondonGazette({
-        apiBaseUrl: `${mock.url}/gazette`,
+        apiBaseUrl: `${mock.publicUrl}/gazette`,
         queries: ['"Trent Terrace"'],
         cacheDir,
+        fetchImpl: mock.fetchImpl,
       });
       expect(gazette.notices.map((n: { id: string }) => n.id)).toEqual(['gaz-1']);
       expect(gazette.rejected).toHaveLength(2);
 
       const ia = await searchQueries(['"Trent Terrace"'], 10, {
-        apiBaseUrl: `${mock.url}/ia`,
+        apiBaseUrl: `${mock.publicUrl}/ia`,
         cacheDir,
+        fetchImpl: mock.fetchImpl,
       });
       expect(ia.groups[0].hits.map((h: { identifier: string }) => h.identifier)).toEqual([
         'bucknall-1913',

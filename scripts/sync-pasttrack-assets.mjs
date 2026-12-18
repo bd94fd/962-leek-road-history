@@ -1,6 +1,9 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import sharp from 'sharp';
+import { mapWithConcurrency } from './lib/concurrency.mjs';
+import { readBoundedResponseBuffer, readBoundedResponseText } from './lib/http-body.mjs';
+import { resolveSafeAssetPath } from './lib/safe-asset-path.mjs';
 import { syncDossierCaptions } from './sync-dossier-captions.mjs';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
@@ -15,8 +18,10 @@ export const ALLOWED_PAGE_HOSTS = new Set([
 ]);
 export const ALLOWED_CDN_HOSTS = new Set(['cdn.staffordshire.gov.uk']);
 export const REQUEST_DELAY_MS = 350;
+export const DEFAULT_DOWNLOAD_CONCURRENCY = 4;
 export const REQUEST_TIMEOUT_MS = 30_000;
 export const MAX_DOWNLOAD_BYTES = 25 * 1024 * 1024;
+export const MAX_PAGE_HTML_BYTES = 2 * 1024 * 1024;
 export const MAX_INPUT_PIXELS = 100_000_000;
 export const MAX_REDIRECTS = 3;
 
@@ -142,14 +147,9 @@ export async function downloadPastTrackImage(
   { maxBytes = MAX_DOWNLOAD_BYTES, limitInputPixels = MAX_INPUT_PIXELS } = {}
 ) {
   const res = await fetchWithRetry(imageUrl, 3, fetchImpl, { allowedHosts: ALLOWED_CDN_HOSTS });
-  const rawBuffer = Buffer.from(await res.arrayBuffer());
+  const rawBuffer = await readBoundedResponseBuffer(res, maxBytes);
   if (rawBuffer.byteLength === 0) {
     throw new Error(`Empty response body for ${imageUrl}`);
-  }
-  if (rawBuffer.byteLength > maxBytes) {
-    throw new Error(
-      `Downloaded payload (${rawBuffer.byteLength} bytes) exceeds maximum allowed (${maxBytes} bytes)`
-    );
   }
   const metadata = await sharp(rawBuffer, { limitInputPixels }).metadata();
   if (!metadata.width || !metadata.height) {
@@ -187,6 +187,7 @@ export async function syncPastTrackAssets(options = {}) {
     manifestPath = MANIFEST_PATH,
     publicImagesDir = PUBLIC_IMAGES_DIR,
     fetchImpl = fetch,
+    concurrency = DEFAULT_DOWNLOAD_CONCURRENCY,
     delayMs = REQUEST_DELAY_MS,
     skipExisting = false,
     syncDossier = true,
@@ -203,54 +204,63 @@ export async function syncPastTrackAssets(options = {}) {
     throw new Error('src/data/imageManifest.json must be a JSON array');
   }
 
+  // Validate ALL catalog filenames and directory containment fail-closed BEFORE any fetch/write
+  const preparedCatalog = catalog.map((item) => ({
+    item,
+    pageUrl:
+      item.sourceUrl ??
+      `https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=${item.resourceId}`,
+    outputPath: resolveSafeAssetPath(publicImagesDir, item.file),
+  }));
+
   await fs.promises.mkdir(publicImagesDir, { recursive: true });
 
-  const syncedEntries = [];
-  for (let i = 0; i < catalog.length; i += 1) {
-    const item = catalog[i];
-    const pageUrl =
-      item.sourceUrl ??
-      `https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=${item.resourceId}`;
-    const outputPath = path.join(publicImagesDir, item.file);
+  let completedCount = 0;
+  const syncedEntries = await mapWithConcurrency(
+    preparedCatalog,
+    concurrency,
+    async ({ item, pageUrl, outputPath }) => {
+      if (skipExisting && fs.existsSync(outputPath) && fs.statSync(outputPath).size > 0) {
+        completedCount += 1;
+        if (!silent) {
+          console.log(`[${completedCount}/${catalog.length}] ${item.file} (cached on disk)`);
+        }
+      } else {
+        const pageRes = await fetchWithRetry(pageUrl, 3, fetchImpl, {
+          allowedHosts: ALLOWED_PAGE_HOSTS,
+        });
+        const html = await readBoundedResponseText(pageRes, MAX_PAGE_HTML_BYTES);
+        const cdnUrl = extractOgImageUrl(html);
 
-    if (skipExisting && fs.existsSync(outputPath) && fs.statSync(outputPath).size > 0) {
-      if (!silent) {
-        console.log(`[${i + 1}/${catalog.length}] ${item.file} (cached on disk)`);
+        const dl = await downloadPastTrackImage(cdnUrl, outputPath, fetchImpl);
+        completedCount += 1;
+
+        if (!silent) {
+          console.log(
+            `[${completedCount}/${catalog.length}] ${item.file} (${dl.width}x${dl.height}) · ${(dl.bytes / 1024).toFixed(0)} KiB · ${cdnUrl}`
+          );
+        }
+
+        if (delayMs > 0) {
+          await sleep(delayMs);
+        }
       }
-    } else {
-      const pageRes = await fetchWithRetry(pageUrl, 3, fetchImpl, {
-        allowedHosts: ALLOWED_PAGE_HOSTS,
-      });
-      const html = await pageRes.text();
-      const cdnUrl = extractOgImageUrl(html);
 
-      const dl = await downloadPastTrackImage(cdnUrl, outputPath, fetchImpl);
-
-      if (!silent) {
-        console.log(
-          `[${i + 1}/${catalog.length}] ${item.file} (${dl.width}x${dl.height}) · ${(dl.bytes / 1024).toFixed(0)} KiB · ${cdnUrl}`
-        );
-      }
-
-      if (delayMs > 0 && i < catalog.length - 1) {
-        await sleep(delayMs);
-      }
+      return {
+        file: item.file,
+        caption: item.caption,
+        alt: item.alt,
+        category: item.category ?? 'Historic Photographs',
+        source: item.source ?? 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+        archiveRef: item.archiveRef,
+        ...(item.sourceId ? { sourceId: item.sourceId } : {}),
+        date: item.date,
+        creator: item.creator ?? 'Bert Bentley',
+        license: item.license ?? 'Private archive copy (attributed)',
+        sourceUrl: pageUrl,
+      };
     }
-
-    syncedEntries.push({
-      file: item.file,
-      caption: item.caption,
-      alt: item.alt,
-      category: item.category ?? 'Historic Photographs',
-      source: item.source ?? 'Stoke-on-Trent City Archives / Staffordshire Past Track',
-      archiveRef: item.archiveRef,
-      ...(item.sourceId ? { sourceId: item.sourceId } : {}),
-      date: item.date,
-      creator: item.creator ?? 'Bert Bentley',
-      license: item.license ?? 'Private archive copy (attributed)',
-      sourceUrl: pageUrl,
-    });
-  }
+  );
 
   const manifestIndexByFile = new Map(manifest.map((entry, idx) => [entry.file, idx]));
   for (const manifestEntry of syncedEntries) {

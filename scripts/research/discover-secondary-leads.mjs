@@ -18,7 +18,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { canonicalizeUrl, deduplicateByCanonicalUrl } from '../lib/canonical-url.mjs';
 import { mapWithConcurrency } from '../lib/concurrency.mjs';
-import { createCircuitBreaker, fetchWithGuard } from '../lib/firecrawl-guard.mjs';
+import { createCircuitBreaker, fetchWithGuard, OutboundUrlError } from '../lib/firecrawl-guard.mjs';
+import { readBoundedResponseText } from '../lib/http-body.mjs';
 import { createHttpCache } from '../lib/http-cache.mjs';
 import {
   isDisallowedUrl,
@@ -32,6 +33,7 @@ export const DEFAULT_SEEDS_PATH = path.join(import.meta.dirname, 'secondary-seed
 export const DEFAULT_CACHE_DIR = path.join(REPO_ROOT, '.cache', 'secondary-leads');
 export const DEFAULT_CACHE_TTL_SECONDS = 7 * 24 * 3600;
 export const MAX_SECONDARY_CONCURRENCY = 2;
+export const MAX_SECONDARY_RESPONSE_BYTES = 5 * 1024 * 1024;
 
 const PROTECTED_CANONICAL_FILES = new Set([
   path.resolve(REPO_ROOT, 'src', 'data', 'archivalRecords.json'),
@@ -317,6 +319,7 @@ export async function runSecondaryHarvester(
     seedsPath = DEFAULT_SEEDS_PATH,
     cacheDir = DEFAULT_CACHE_DIR,
     fetchImpl = globalThis.fetch,
+    lookup,
     sleep,
     now = () => Date.now(),
     silent = false,
@@ -426,7 +429,6 @@ export async function runSecondaryHarvester(
             targetUrl,
             {
               method: 'GET',
-              redirect: 'follow',
               headers: {
                 'user-agent':
                   '962-leek-road-history-secondary-harvester/1.0 (+https://github.com/bd94fd/962-leek-road-history)',
@@ -440,11 +442,20 @@ export async function runSecondaryHarvester(
               baseDelayMs: 500,
               circuitBreaker,
               fetchImpl,
+              ...(lookup ? { lookup } : {}),
+              validateUrl: (candidateUrl) => {
+                if (isDisallowedUrl(candidateUrl)) {
+                  throw new OutboundUrlError(`Disallowed secondary domain: ${candidateUrl}`, {
+                    code: 'DISALLOWED_HOST',
+                    url: candidateUrl,
+                  });
+                }
+              },
               ...(sleep ? { sleep } : {}),
               now,
             }
           );
-          const text = await res.text();
+          const text = await readBoundedResponseText(res, MAX_SECONDARY_RESPONSE_BYTES);
           return {
             status: res.status,
             headers: Object.fromEntries(res.headers.entries()),
