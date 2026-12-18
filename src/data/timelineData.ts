@@ -342,9 +342,17 @@ export const TIMELINE: TimelineEvent[] = [
     era: 'Victorian',
     title: 'Tithe Apportionment — Finney Fields & Bucknall Plots',
     detail:
-      'Tithe apportionment (29 May 1845) and map (1846) for Bucknall, Bagnall & Eaves (B/A/15/420, digitized exhibition & 25 KB apportionment transcript in Past Track 21355; Staffordshire Name Indexes Plot 823: John James / Joseph Wilshaw, 16 perches) and Hanley & Shelton (B/A/15/515). Lists "Sandy Finney" and "Big Finney" (plots 227–251) owned by Richard Mountford Baddeley, with John Leese occupying plots 250–251, and John Timmis occupying 24 plots in Bucknall.',
+      'Tithe apportionment (29 May 1845) and map (1846; SRO / FoSSA digitisation in Past Track 42601, B/A/15/62, 42 × 66 in, noting an unresolved 1845 vs 1850 date discrepancy in the 2020 bridleway applicant statement in Staffs County Council’s 17 Jan 2025 CROW Panel pack) for Bucknall, Bagnall & Eaves (B/A/15/420, Past Track 21355; Past Track 21120’s listed 25 KB attachment did not return a readable plain transcript on inspection) and Hanley & Shelton (B/A/15/515). Lists "Sandy Finney" and "Big Finney" (plots 227–251) owned by Richard Mountford Baddeley, with John Leese occupying plots 250–251, John Timmis occupying 24 plots in Bucknall, and Plot 823 (John James / Joseph Wilshaw, 16 perches). Verified Staffordshire Name Indexes (B/A/15/420) entries also record the Ridgway / Harrison Goodwin & Co leasehold group (Plots 1305–1321, including Plot 1310 "Mill Pool, Garden etc" and Plot 1318 "Engine, Yard, Road, Cottages, Buildings etc"), William Ridgway’s Plot 1248 ("Mill, Mill Pool & Plantation"), John Ridgway’s "Mill Holme" plots (1238–1239), and the Trent & Mersey Canal Company’s Stanley Reservoir (Plots 153 & 153a). Provenance caveats: plot positions on modern maps, engine power type on Plot 1318 (not confirmed as steam-powered, a paper mill, or a flint mill), identity of the indexed John & William Ridgway as specific master potters, and any direct linkage to the 1846–1862 Ridgway flint-mill deeds (D3272/1/9/12/1-40, D3272/1/15/2/3-5) remain unconfirmed until original map and deed plans are inspected; Stanley Reservoir and other pool/well tithe parcels must be kept distinct from Pool House Farm, John Smith’s 1820 waterworks, and the Ivy House Paper Mill reservoir.',
     landmarkId: 'finney-gardens',
-    sourceIds: ['tna_tithe_1845', 'pasttrack_21355_tithe_1845'],
+    sourceIds: [
+      'tna_tithe_1845',
+      'pasttrack_21355_tithe_1845',
+      'pasttrack_42601_tithe_map_1845',
+      'staffs_name_index_tithe_1845_ridgway_1305_1321',
+      'staffs_name_index_tithe_1845_ridgway_1248',
+      'staffs_name_index_tithe_1845_ridgway_1238_1239',
+      'staffs_name_index_tithe_1845_stanley_reservoir_153',
+    ],
   },
   {
     id: '1845-northwood-peel-district-holy-trinity',

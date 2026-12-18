@@ -3400,16 +3400,23 @@ function HistoricMapTab({
                 onCommitOpacity={handleCommitOpacity}
               />
             ) : comparisonMode === 'spyglass' ? (
-              <span className="text-xs font-medium text-ink-primary truncate">
-                <strong className="text-potteries-brick">Lens: {activeHistoricBadgeLabel}</strong>{' '}
-                over <strong>Base: {activeBaseBadgeLabel}</strong>
+              <span
+                data-testid="map-comparison-summary"
+                className="inline-flex flex-wrap items-baseline gap-x-1 gap-y-0.5 text-xs font-medium leading-snug text-ink-primary"
+              >
+                <strong className="text-potteries-brick">Lens: {activeHistoricBadgeLabel}</strong>
+                <span>over</span>
+                <strong>Base: {activeBaseBadgeLabel}</strong>
               </span>
             ) : (
-              <span className="text-xs font-medium text-ink-primary truncate">
+              <span
+                data-testid="map-comparison-summary"
+                className="inline-flex flex-wrap items-baseline gap-x-1 gap-y-0.5 text-xs font-medium leading-snug text-ink-primary"
+              >
                 <strong className="text-potteries-brick">
                   {activeHistoricBadgeLabel} ({splitPercent}%)
-                </strong>{' '}
-                vs{' '}
+                </strong>
+                <span>vs</span>
                 <strong>
                   {activeBaseBadgeLabel} ({100 - splitPercent}%)
                 </strong>
@@ -4615,7 +4622,7 @@ function HistoricMapTab({
                   aria-label="Select guided tour"
                   value={activeTour.id}
                   onChange={(event) => applyTourStop(0, event.target.value as typeof activeTour.id)}
-                  className="min-w-0 flex-1 max-w-[175px] px-2 py-1.5 min-h-[36px] rounded-lg bg-card-surface text-ink-primary border border-control-border text-xs font-semibold cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-brick"
+                  className="w-full min-w-[200px] flex-1 pl-2.5 pr-8 py-1.5 min-h-[36px] rounded-lg bg-card-surface text-ink-primary border border-control-border text-xs font-semibold cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-brick"
                 >
                   {GUIDED_TOURS.map((tour) => (
                     <option key={tour.id} value={tour.id}>
@@ -5195,34 +5202,34 @@ function HistoricMapTab({
                     aria-labelledby="inspector-tab-plates"
                     className="p-4 space-y-2.5"
                   >
-                    <p className="text-[11px] font-mono-ref uppercase tracking-wider text-ink-secondary">
+                    <p className="text-micro-label font-mono-ref text-ink-secondary">
                       Linked Archival Plates ({secondaryGalleryItems.length})
                     </p>
-                    <div className="space-y-2">
+                    <div className="space-y-3">
                       {secondaryGalleryItems.map((item) => (
                         <button
                           key={item.file}
                           type="button"
                           onClick={() => onSelectImage(item, GALLERY_ITEMS)}
-                          className="w-full text-left flex items-center gap-3 p-2 rounded-lg bg-paper-bg border border-control-border hover:border-potteries-brick hover:bg-surface-muted/70 transition-colors cursor-pointer group focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-brick"
+                          className="w-full text-left flex flex-col gap-2.5 p-2.5 rounded-lg bg-paper-bg border border-control-border hover:border-potteries-brick hover:bg-surface-muted/70 transition-colors cursor-pointer group focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-brick"
                         >
-                          <span className="w-16 h-12 shrink-0 rounded bg-surface-muted p-0.5 flex items-center justify-center overflow-hidden border border-surface-divider">
+                          <span className="w-full min-h-[112px] max-h-44 rounded-md bg-surface-muted p-1.5 flex items-center justify-center overflow-hidden border border-surface-divider">
                             <ResponsivePicture
                               file={item.file}
                               alt=""
                               variant={item.variant}
                               mode="thumbnail"
-                              sizes="64px"
+                              sizes="(min-width: 1024px) 340px, 90vw"
                               loading="lazy"
                               pictureClassName="flex items-center justify-center w-full h-full"
-                              className="max-w-full max-h-full w-auto h-auto object-contain"
+                              className="max-w-full max-h-40 w-auto h-auto object-contain"
                             />
                           </span>
-                          <span className="min-w-0 flex-1 space-y-0.5">
-                            <span className="block text-xs font-semibold text-ink-primary group-hover:text-potteries-brick truncate">
+                          <span className="min-w-0 w-full space-y-1">
+                            <span className="block text-xs font-semibold text-ink-primary group-hover:text-potteries-brick break-words leading-snug">
                               {item.archiveRef || item.date}
                             </span>
-                            <span className="block text-[11px] text-ink-secondary line-clamp-2 leading-snug">
+                            <span className="block text-xs text-ink-secondary line-clamp-2 leading-snug">
                               {item.caption}
                             </span>
                           </span>

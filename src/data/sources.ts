@@ -6581,7 +6581,58 @@ export const SOURCES = {
     archiveRef: 'Past Track 21355 · Staffs RO B/A/15/420 (1845)',
     url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=21355',
     accessNote:
-      'Digitized 1845 Bucknall & Bagnall tithe map exhibition (B/A/15/420, 25 KB apportionment transcript) paired with Staffordshire Name Indexes plot-level entry (Plot 823: John James / Joseph Wilshaw, 16 perches).',
+      'Digitized 1845 Bucknall & Bagnall tithe map exhibition (B/A/15/420) paired with Staffordshire Name Indexes plot-level entries (including Plot 823: John James / Joseph Wilshaw, 16 perches). Inspection note: Past Track 21120’s listed 25 KB apportionment attachment did not return a readable plain transcript on inspection; remote digital copying is available via Staffordshire Archives (£9.50 per 15 min research/copying fee; £10 for a Past Track map image).',
+  },
+  pasttrack_42601_tithe_map_1845: {
+    id: 'pasttrack_42601_tithe_map_1845',
+    label:
+      'Staffordshire Past Track 42601 — 1845 Bucknall & Bagnall Tithe Map (SRO B/A/15/62, 42 × 66 in)',
+    repository: 'Staffordshire Past Track / Staffordshire Record Office',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 42601 · Staffs RO B/A/15/62 (1845, 42 × 66 in)',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=42601',
+    accessNote:
+      'SRO / Friends of Staffordshire & Stoke-on-Trent Archives (FoSSA) digitisation of the 1845 Bucknall & Bagnall tithe map (42 × 66 in, ref. B/A/15/62). Unresolved date discrepancy noted: the 2020 bridleway applicant statement in the Staffordshire County Council 17 Jan 2025 CROW Panel pack cites 1850 rather than 1845.',
+  },
+  staffs_name_index_tithe_1845_ridgway_1305_1321: {
+    id: 'staffs_name_index_tithe_1845_ridgway_1305_1321',
+    label:
+      'Staffordshire Name Indexes — 1845 Bucknall & Bagnall Tithe Plots 1305–1321 (Ridgway / Harrison Goodwin & Co Leasehold Group, B/A/15/420)',
+    repository: 'Staffordshire Name Indexes / Staffordshire Record Office',
+    sourceTier: 'primary',
+    archiveRef: 'Staffs RO B/A/15/420 · Plots 1305–1321 (incl. Plots 1310 & 1318)',
+    accessNote:
+      'Verified Staffordshire Name Indexes extract from the 1845 Bucknall & Bagnall tithe apportionment (B/A/15/420) for the Ridgway / Harrison Goodwin & Co leasehold group (Plots 1305–1321), including Plot 1310 ("Mill Pool, Garden etc") and Plot 1318 ("Engine, Yard, Road, Cottages, Buildings etc"). Provenance caveats: do not assume the indexed John & William Ridgway are specific master potters without deed or probate corroboration; do not describe Plot 1318 as steam-powered, a paper mill, or a flint mill; modern map positions, engine power type, and any link to the 1846–1862 Ridgway flint-mill deeds (D3272/1/9/12/1-40, D3272/1/15/2/3-5) remain unconfirmed until original map and deed plans are inspected.',
+  },
+  staffs_name_index_tithe_1845_ridgway_1248: {
+    id: 'staffs_name_index_tithe_1845_ridgway_1248',
+    label:
+      'Staffordshire Name Indexes — 1845 Bucknall & Bagnall Tithe Plot 1248 (William Ridgway: Mill, Mill Pool & Plantation, B/A/15/420)',
+    repository: 'Staffordshire Name Indexes / Staffordshire Record Office',
+    sourceTier: 'primary',
+    archiveRef: 'Staffs RO B/A/15/420 · Plot 1248',
+    accessNote:
+      'Verified Staffordshire Name Indexes extract from the 1845 Bucknall & Bagnall tithe apportionment (B/A/15/420) recording William Ridgway at Plot 1248 ("Mill, Mill Pool & Plantation"). Provenance caveats: do not assume identity as a specific master potter without deed/probate corroboration, and keep this mill pool distinct from Pool House Farm, John Smith’s 1820 waterworks, and the Ivy House Paper Mill reservoir pending original tithe map and deed-plan inspection.',
+  },
+  staffs_name_index_tithe_1845_ridgway_1238_1239: {
+    id: 'staffs_name_index_tithe_1845_ridgway_1238_1239',
+    label:
+      'Staffordshire Name Indexes — 1845 Bucknall & Bagnall Tithe Plots 1238–1239 (John Ridgway: Mill Holme, B/A/15/420)',
+    repository: 'Staffordshire Name Indexes / Staffordshire Record Office',
+    sourceTier: 'primary',
+    archiveRef: 'Staffs RO B/A/15/420 · Plots 1238–1239',
+    accessNote:
+      'Verified Staffordshire Name Indexes extract from the 1845 Bucknall & Bagnall tithe apportionment (B/A/15/420) recording John Ridgway at Plots 1238–1239 ("Mill Holme"). Do not assume identity as a specific master potter or confirm modern map positions without original tithe map and deed/probate corroboration.',
+  },
+  staffs_name_index_tithe_1845_stanley_reservoir_153: {
+    id: 'staffs_name_index_tithe_1845_stanley_reservoir_153',
+    label:
+      'Staffordshire Name Indexes — 1845 Bucknall & Bagnall Tithe Plots 153 & 153a (Trent & Mersey Canal Company: Stanley Reservoir, B/A/15/420)',
+    repository: 'Staffordshire Name Indexes / Staffordshire Record Office',
+    sourceTier: 'primary',
+    archiveRef: 'Staffs RO B/A/15/420 · Plots 153 & 153a',
+    accessNote:
+      'Verified Staffordshire Name Indexes extract from the 1845 Bucknall & Bagnall tithe apportionment (B/A/15/420) recording the Trent & Mersey Canal Company at Plots 153 & 153a (Stanley Reservoir). Provenance guardrail: keep Stanley Reservoir and other pool/well tithe parcels strictly distinct from Pool House Farm, John Smith’s 1820 waterworks, and the Ivy House Paper Mill reservoir.',
   },
   pasttrack_21375_whites_1851: {
     id: 'pasttrack_21375_whites_1851',

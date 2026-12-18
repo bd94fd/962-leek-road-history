@@ -23,6 +23,7 @@ import type { GalleryItem, TerraceEpcOnlyRecord, TerraceSale } from '../data/typ
 import { useTabSearchQuerySync } from '../hooks/useTabSearchQuerySync';
 import { copyTextToClipboard } from '../utils/citationFormat';
 import { buildHashState, type TabId } from '../utils/hashState';
+import { getVariantAspectRatio, shouldUseArchivalMatte } from '../utils/mediaFraming';
 import { prefersReducedMotion } from '../utils/motion';
 import {
   getPriceRecordId,
@@ -697,7 +698,7 @@ export default function TerraceTab({
                     </p>
                     <div className="flex items-center gap-1.5 flex-wrap">
                       <span className="text-xs font-mono-ref text-ink-secondary">Sources:</span>
-                      <CitationList sourceIds={selectedSale.sourceIds} compact />
+                      <CitationList sourceIds={selectedSale.sourceIds} compact collapsible />
                     </div>
                   </div>
                 ) : selectedEpcOnly ? (
@@ -763,7 +764,7 @@ export default function TerraceTab({
                     </p>
                     <div className="flex items-center gap-1.5 flex-wrap">
                       <span className="text-xs font-mono-ref text-ink-secondary">Sources:</span>
-                      <CitationList sourceIds={selectedEpcOnly.sourceIds} compact />
+                      <CitationList sourceIds={selectedEpcOnly.sourceIds} compact collapsible />
                     </div>
                   </div>
                 ) : (
@@ -805,7 +806,7 @@ export default function TerraceTab({
                         </span>
                       </p>
                       <p className="text-copy-secondary text-ink-secondary">{resident.biography}</p>
-                      <CitationList sourceIds={resident.sourceIds} compact />
+                      <CitationList sourceIds={resident.sourceIds} compact collapsible />
                     </div>
                   )
                 )}
@@ -816,31 +817,55 @@ export default function TerraceTab({
                       Linked Archival Plates for No. {normalizedSelected} (
                       {selectedHouseImages.length})
                     </h4>
-                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-                      {selectedHouseImages.map((img) => (
-                        <button
-                          key={img.file}
-                          type="button"
-                          onClick={() => handleSelectPlateStub(img, selectedHouseImages)}
-                          className="group text-left bg-white rounded-lg border border-border-interactive overflow-hidden hover:border-potteries-brick transition-colors cursor-pointer"
-                        >
-                          <div className="bg-surface-muted p-1.5 flex items-center justify-center h-28 overflow-hidden">
-                            <ResponsivePicture
-                              file={img.file}
-                              alt={img.alt}
-                              variant={img.variant}
-                              mode="thumbnail"
-                              sizes="240px"
-                              loading="lazy"
-                              pictureClassName="flex items-center justify-center w-full h-full"
-                              className="max-h-full max-w-full w-auto h-auto object-contain"
-                            />
-                          </div>
-                          <div className="p-2 text-xs text-ink-primary leading-snug">
-                            {img.caption}
-                          </div>
-                        </button>
-                      ))}
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 items-start">
+                      {selectedHouseImages.map((img) => {
+                        const useMatte = shouldUseArchivalMatte(img.variant, 4 / 3);
+                        const naturalAspect = getVariantAspectRatio(img.variant);
+                        const matteAspect =
+                          naturalAspect !== null
+                            ? Math.min(3.2, Math.max(1, naturalAspect))
+                            : 4 / 3;
+                        return (
+                          <button
+                            key={img.file}
+                            type="button"
+                            onClick={() => handleSelectPlateStub(img, selectedHouseImages)}
+                            className="group flex flex-col text-left bg-white rounded-lg border border-border-interactive overflow-hidden hover:border-potteries-brick transition-colors cursor-pointer"
+                          >
+                            <div
+                              data-terrace-plate-mode={useMatte ? 'matte' : 'cover'}
+                              style={useMatte ? { aspectRatio: String(matteAspect) } : undefined}
+                              className={
+                                useMatte
+                                  ? 'w-full bg-surface-muted/80 p-1.5 flex items-center justify-center overflow-hidden'
+                                  : 'w-full aspect-[4/3] bg-surface-muted overflow-hidden'
+                              }
+                            >
+                              <ResponsivePicture
+                                file={img.file}
+                                alt={img.alt}
+                                variant={img.variant}
+                                mode="thumbnail"
+                                sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
+                                loading="lazy"
+                                pictureClassName={
+                                  useMatte
+                                    ? 'flex items-center justify-center w-full h-full'
+                                    : 'block w-full h-full'
+                                }
+                                className={
+                                  useMatte
+                                    ? 'max-h-full max-w-full w-auto h-auto object-contain'
+                                    : 'w-full h-full object-cover'
+                                }
+                              />
+                            </div>
+                            <div className="p-2.5 text-sm text-ink-primary leading-normal">
+                              {img.caption}
+                            </div>
+                          </button>
+                        );
+                      })}
                     </div>
                   </div>
                 )}

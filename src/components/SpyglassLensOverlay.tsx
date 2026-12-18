@@ -248,12 +248,17 @@ export function SpyglassLensOverlay({
       data-spyglass-radius={value.radius}
       className="print-hidden absolute inset-0 z-20 pointer-events-none select-none"
     >
-      <span className="absolute top-3 left-14 max-w-[calc(50%-3.75rem)] sm:max-w-[42%] truncate px-2.5 sm:px-3 py-1 rounded-full bg-ink-primary/85 text-paper-bg text-[11px] sm:text-xs font-semibold shadow-floating backdrop-blur-xs border border-white/20">
-        Lens: {lensLabel}
-      </span>
-      <span className="absolute top-3 right-3 max-w-[calc(50%-1.25rem)] sm:max-w-[42%] truncate px-2.5 sm:px-3 py-1 rounded-full bg-paper-bg/95 text-ink-primary text-[11px] sm:text-xs font-semibold shadow-floating border border-border-hairline">
-        Base: {baseLabel}
-      </span>
+      <div
+        data-testid="spyglass-overlay-pills"
+        className="absolute top-3 left-14 right-3 flex flex-wrap items-start justify-between gap-1.5"
+      >
+        <span className="px-2.5 sm:px-3 py-1 rounded-full bg-ink-primary/85 text-paper-bg text-xs font-semibold leading-snug shadow-floating backdrop-blur-xs border border-white/20">
+          Lens: {lensLabel}
+        </span>
+        <span className="px-2.5 sm:px-3 py-1 rounded-full bg-paper-bg/95 text-ink-primary text-xs font-semibold leading-snug shadow-floating border border-border-hairline">
+          Base: {baseLabel}
+        </span>
+      </div>
 
       {/* Circular Spyglass Ring & Draggable Handle */}
       <div
@@ -290,9 +295,9 @@ export function SpyglassLensOverlay({
       <div
         role="group"
         aria-label="Spyglass lens size"
-        className="pointer-events-auto absolute bottom-3 left-1/2 -translate-x-1/2 inline-flex items-center gap-1 p-1 rounded-full bg-paper-bg/95 border border-border-hairline shadow-floating backdrop-blur-xs"
+        className="pointer-events-auto absolute bottom-14 sm:bottom-9 left-1/2 -translate-x-1/2 inline-flex items-center gap-1 p-1 rounded-full bg-paper-bg/95 border border-border-hairline shadow-floating backdrop-blur-xs"
       >
-        <span className="hidden sm:inline pl-2 pr-1 text-[11px] font-semibold text-ink-secondary">
+        <span className="hidden sm:inline pl-2 pr-1 text-xs font-semibold text-ink-secondary">
           Lens size
         </span>
         {SPYGLASS_RADIUS_PRESETS.map((preset) => {

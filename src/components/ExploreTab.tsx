@@ -31,6 +31,7 @@ import type { ImageVariant, VideoLink } from '../data/types';
 import { WALKTHROUGH_SUMMARIES } from '../data/walkthroughsIndex';
 import { downloadTextFile } from '../utils/dataExport';
 import type { HashWalkProximity, TabId } from '../utils/hashState';
+import { shouldUseArchivalMatte } from '../utils/mediaFraming';
 import { prefersReducedMotion } from '../utils/motion';
 import { useOfflineTrails, useOnlineStatus } from '../utils/offlineTrails';
 import {
@@ -49,12 +50,24 @@ import { ResponsivePicture } from './ResponsivePicture';
 import { SearchInput } from './SearchInput';
 
 /**
- * Explore story & walking adventure cards frame photographic plates (`profile === 'photo'`)
- * edge-to-edge (`object-cover`) for visual cohesion, reserving uncropped archival matte mode
- * strictly for `document-lossless` scans (maps, deeds, press cuttings).
+ * Explore story & walking adventure cards frame standard-ratio photographic plates
+ * edge-to-edge (`object-cover`) for visual cohesion, while switching to uncropped
+ * archival matte mode for `document-lossless` scans and panoramic/mismatched photos
+ * whose aspect ratio exceeds the 1.25x archival threshold against the card frame.
  */
-export function shouldUseExploreCardMatte(variant?: Pick<ImageVariant, 'profile'>): boolean {
-  return variant?.profile === 'document-lossless';
+export function shouldUseExploreCardMatte(
+  variant?: Pick<ImageVariant, 'profile'> & Partial<Pick<ImageVariant, 'width' | 'height'>>,
+  frameAspectRatio = 4 / 3
+): boolean {
+  if (!variant) return false;
+  return shouldUseArchivalMatte(
+    {
+      profile: variant.profile,
+      width: variant.width ?? 0,
+      height: variant.height ?? 0,
+    },
+    frameAspectRatio
+  );
 }
 
 interface ExploreMediaEntry {
@@ -747,7 +760,7 @@ export default function ExploreTab({
           )}
         </div>
 
-        <div className="flex overflow-x-auto no-scrollbar snap-x snap-mandatory gap-3.5 -mx-3.5 px-3.5 pb-1 md:mx-0 md:px-0 md:grid md:grid-cols-3 md:overflow-visible">
+        <div className="relative flex overflow-x-auto no-scrollbar snap-x snap-mandatory gap-3.5 -mx-3.5 px-3.5 pb-1 md:mx-0 md:px-0 md:grid md:grid-cols-3 md:overflow-visible">
           {WALKING_ADVENTURES_INDEX.map((adventure) => {
             const active = selectedAdventure === adventure.id;
             const photo = EXPLORE_MEDIA[adventure.heroImageFile];
@@ -757,7 +770,7 @@ export default function ExploreTab({
             return (
               <article
                 key={adventure.id}
-                className={`snap-start shrink-0 w-[84vw] max-w-[320px] md:w-auto md:max-w-none rounded-2xl overflow-hidden bg-surface-muted border transition-[border-color,box-shadow] flex flex-col ${
+                className={`relative snap-start shrink-0 w-[84vw] max-w-[320px] md:w-auto md:max-w-none rounded-2xl overflow-hidden bg-surface-muted border transition-[border-color,box-shadow] flex flex-col ${
                   active
                     ? 'shadow-floating ring-2 ring-offset-2 ring-offset-paper-bg'
                     : 'border-border-hairline shadow-card hover:shadow-floating'
@@ -901,7 +914,7 @@ export default function ExploreTab({
                           disabled={isPreparingPrint}
                           aria-busy={isPreparingPrint || undefined}
                           onClick={() => onPrintTrail(adventure.id)}
-                          className="inline-flex items-center gap-1 px-2.5 py-2 min-h-[44px] rounded-xl text-xs font-semibold bg-white text-ink-primary border border-control-border hover:bg-surface-muted disabled:opacity-60 disabled:cursor-wait transition-colors cursor-pointer shrink-0"
+                          className="relative inline-flex items-center gap-1 px-2.5 py-2 min-h-[44px] rounded-xl text-xs font-semibold bg-white text-ink-primary border border-control-border hover:bg-surface-muted disabled:opacity-60 disabled:cursor-wait transition-colors cursor-pointer shrink-0"
                         >
                           <Printer className="w-3.5 h-3.5" aria-hidden="true" />
                           <span>{isPreparingPrint ? 'Preparing…' : 'Print Trail'}</span>
@@ -939,7 +952,7 @@ export default function ExploreTab({
                           disabled={isSaving || !isOnline}
                           aria-busy={isSaving || undefined}
                           onClick={() => void saveTrail(adventure.id)}
-                          className={`inline-flex items-center gap-1 px-2.5 py-1.5 min-h-[44px] rounded-xl text-xs font-semibold border transition-colors cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed ${
+                          className={`relative inline-flex items-center gap-1 px-2.5 py-1.5 min-h-[44px] rounded-xl text-xs font-semibold border transition-colors cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed ${
                             saved
                               ? 'bg-[#EEF4F0] text-[#2B593F] border-[#3E5C45]/40 hover:bg-white'
                               : 'bg-white text-ink-primary border-control-border hover:bg-paper-bg'
@@ -966,7 +979,7 @@ export default function ExploreTab({
                                   'application/gpx+xml;charset=utf-8'
                                 )
                               }
-                              className="inline-flex items-center gap-1 px-2.5 py-1.5 min-h-[44px] rounded-xl text-xs font-semibold bg-white text-ink-primary border border-control-border hover:bg-paper-bg transition-colors cursor-pointer"
+                              className="relative inline-flex items-center gap-1 px-2.5 py-1.5 min-h-[44px] rounded-xl text-xs font-semibold bg-white text-ink-primary border border-control-border hover:bg-paper-bg transition-colors cursor-pointer"
                             >
                               <Download className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                               <span>GPX</span>
@@ -981,7 +994,7 @@ export default function ExploreTab({
                                   'application/geo+json;charset=utf-8'
                                 )
                               }
-                              className="inline-flex items-center gap-1 px-2.5 py-1.5 min-h-[44px] rounded-xl text-xs font-semibold bg-white text-ink-primary border border-control-border hover:bg-paper-bg transition-colors cursor-pointer"
+                              className="relative inline-flex items-center gap-1 px-2.5 py-1.5 min-h-[44px] rounded-xl text-xs font-semibold bg-white text-ink-primary border border-control-border hover:bg-paper-bg transition-colors cursor-pointer"
                             >
                               <Download className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                               <span>GeoJSON</span>
@@ -994,7 +1007,7 @@ export default function ExploreTab({
                             href={multiStopUrl}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1 px-2.5 py-1.5 min-h-[44px] rounded-xl text-xs font-semibold bg-white text-[#1F5E5B] border border-control-border hover:bg-paper-bg transition-colors"
+                            className="relative inline-flex items-center gap-1 px-2.5 py-1.5 min-h-[44px] rounded-xl text-xs font-semibold bg-white text-[#1F5E5B] border border-control-border hover:bg-paper-bg transition-colors"
                           >
                             <span>Route in Maps</span>
                             <ExternalLink className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />

@@ -690,6 +690,7 @@ export default function TimelineTab({
           activeKey={selectedEra}
           surfaceColor="#FFFFFF"
           nudgeLabel="timeline eras"
+          mobileControls="fade-only"
         >
           {/* biome-ignore lint/a11y/useSemanticElements: flex button toggle group uses ARIA group instead of fieldset */}
           <div
@@ -793,7 +794,7 @@ export default function TimelineTab({
           >
             <div className="shrink-0 px-4 pt-3.5 pb-3 border-b border-border-hairline flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2 bg-paper-bg">
               <div className="min-w-0">
-                <span className="inline-flex items-center gap-1 text-[11px] font-mono-ref uppercase tracking-wider text-potteries-brick">
+                <span className="inline-flex items-center gap-1 text-xs font-mono-ref uppercase tracking-wider text-potteries-brick">
                   <Layers className="w-3.5 h-3.5" aria-hidden="true" />
                   <span>Era Spatial Context · {spatialLayer.era}</span>
                 </span>
@@ -914,7 +915,7 @@ export default function TimelineTab({
                                   />
                                   <span
                                     data-placement={placement}
-                                    className={`absolute ${getPinLabelPositionClasses(placement)} px-1.5 py-0.5 rounded text-[10px] font-mono-ref font-semibold shadow-floating whitespace-nowrap transition-transform group-hover:scale-105 group-focus-visible:ring-2 group-focus-visible:ring-paper-bg group-focus-visible:outline-2 group-focus-visible:outline-offset-2 group-focus-visible:outline-ink-primary ${
+                                    className={`absolute ${getPinLabelPositionClasses(placement)} px-1.5 py-0.5 rounded text-xs font-mono-ref font-semibold shadow-floating whitespace-nowrap transition-transform group-hover:scale-105 group-focus-visible:ring-2 group-focus-visible:ring-paper-bg group-focus-visible:outline-2 group-focus-visible:outline-offset-2 group-focus-visible:outline-ink-primary ${
                                       isActivePin
                                         ? 'bg-potteries-brick text-white ring-2 ring-white'
                                         : 'bg-ink-primary/85 text-white group-hover:bg-potteries-brick'
@@ -951,7 +952,7 @@ export default function TimelineTab({
                         <button
                           type="button"
                           onClick={() => onSelectImage?.(activeMapItem, mapInspectLightboxItems)}
-                          className="w-full lg:w-auto lg:absolute lg:bottom-2 lg:right-2 px-2.5 py-1.5 min-h-[36px] lg:min-h-[32px] rounded bg-ink-primary/85 text-white text-[11px] font-mono-ref hover:bg-potteries-brick cursor-pointer"
+                          className="w-full lg:w-auto lg:absolute lg:bottom-2 lg:right-2 px-2.5 py-1.5 min-h-[36px] lg:min-h-[32px] rounded bg-ink-primary/85 text-white text-xs font-mono-ref hover:bg-potteries-brick cursor-pointer"
                         >
                           Inspect map plate
                         </button>
@@ -1011,7 +1012,7 @@ export default function TimelineTab({
               {/* Map Layer Switcher */}
               {spatialLayer.alternateMapFiles.length > 0 && (
                 <div className="flex flex-wrap items-center gap-1.5">
-                  <span className="text-[11px] font-mono-ref text-ink-secondary">Map layer:</span>
+                  <span className="text-xs font-mono-ref text-ink-secondary">Map layer:</span>
                   {[spatialLayer.mapFile, ...spatialLayer.alternateMapFiles].map((file) => {
                     const item = GALLERY_BY_FILE.get(file);
                     const active = activeMapFile === file;
@@ -1036,7 +1037,7 @@ export default function TimelineTab({
                               : { era: effectiveSpatialEra, file }
                           )
                         }
-                        className={`px-2.5 py-1 min-h-[36px] lg:min-h-[32px] rounded text-[11px] font-mono-ref border cursor-pointer transition-colors ${
+                        className={`px-2.5 py-1 min-h-[36px] lg:min-h-[32px] rounded text-xs font-mono-ref border cursor-pointer transition-colors ${
                           active
                             ? 'bg-blue-brick text-white border-blue-brick'
                             : 'bg-white text-blue-brick border-control-border hover:bg-surface-muted'
@@ -1049,12 +1050,12 @@ export default function TimelineTab({
                 </div>
               )}
 
-              <p className="text-sm text-ink-secondary leading-relaxed">{spatialLayer.summary}</p>
+              <p className="text-base text-ink-secondary leading-relaxed">{spatialLayer.summary}</p>
 
               {/* Era Plate Strip (single-row horizontal strip on desktop & mobile) */}
               {eraStripItems.length > 0 && (
                 <div className="space-y-1.5 pt-2 border-t border-border-hairline">
-                  <span className="block text-[11px] font-mono-ref uppercase tracking-wider text-ink-secondary">
+                  <span className="block text-xs font-mono-ref uppercase tracking-wider text-ink-secondary">
                     Key Era Plates ({eraStripItems.length})
                   </span>
                   <HorizontalScrollStrip

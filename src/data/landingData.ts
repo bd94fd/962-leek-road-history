@@ -8,7 +8,7 @@ import type { VideoLink } from './types';
  */
 export const GALLERY_COUNT = 499;
 
-export const SOURCES_COUNT = 1012;
+export const SOURCES_COUNT = 1017;
 
 export const VIDEOS_COUNT = 20;
 

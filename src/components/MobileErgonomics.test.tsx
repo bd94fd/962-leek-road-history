@@ -322,24 +322,68 @@ describe('Visual presentation & mobile ergonomics refinements', () => {
     expect(screen.getByTestId('south-strip-fade-right')).toBeTruthy();
   });
 
-  it('bounds TerraceTab linked archival plate frames with overflow-hidden, full-size picture wrappers, and object-contain', () => {
+  it('frames TerraceTab linked archival plates adaptively (4:3 cover for photos, clamped aspect matte for documents) with 14px captions across bays', async () => {
+    const user = userEvent.setup();
     render(<TerraceTab />);
     const heading = screen.getByRole('heading', { name: /Linked Archival Plates for No\. 962/i });
     const section = heading.parentElement;
     expect(section).toBeTruthy();
-    const pictures = section?.querySelectorAll('picture') ?? [];
-    expect(pictures.length).toBeGreaterThan(0);
+    const grid = section?.querySelector('div.grid');
+    expect(grid?.className).toContain('items-start');
 
-    for (const picture of pictures) {
-      const frame = picture.parentElement;
-      expect(frame?.className).toContain('h-28');
-      expect(frame?.className).toContain('overflow-hidden');
-      expect(picture.className).toContain('w-full');
-      expect(picture.className).toContain('h-full');
-      const img = picture.querySelector('img');
-      expect(img?.className).toContain('max-h-full');
-      expect(img?.className).toContain('max-w-full');
-      expect(img?.className).toContain('object-contain');
+    const buttons = Array.from(section?.querySelectorAll('button') ?? []);
+    expect(buttons.length).toBe(3);
+
+    for (const btn of buttons) {
+      expect(btn.className).toContain('flex-col');
+      const captionDiv = btn.lastElementChild as HTMLElement;
+      expect(captionDiv.className).toContain('text-sm');
+      expect(captionDiv.className).toContain('leading-normal');
+
+      const frame = btn.firstElementChild as HTMLElement;
+      const mode = frame.getAttribute('data-terrace-plate-mode');
+      const img = btn.querySelector('img');
+      expect(frame.className).toContain('overflow-hidden');
+      if (mode === 'cover') {
+        expect(frame.className).toContain('aspect-[4/3]');
+        expect(frame.className).not.toContain('h-28');
+        expect(img?.className).toContain('object-cover');
+      } else {
+        expect(mode).toBe('matte');
+        expect(frame.style.aspectRatio).toBeTruthy();
+        const aspect = Number.parseFloat(frame.style.aspectRatio);
+        expect(aspect).toBeGreaterThanOrEqual(1);
+        expect(aspect).toBeLessThanOrEqual(3.2);
+        expect(img?.className).toContain('object-contain');
+      }
+    }
+
+    // Bay 962 includes 1 photo (cover) + 2 document-lossless plates (matte)
+    expect(section?.querySelectorAll('[data-terrace-plate-mode="cover"]').length).toBe(1);
+    expect(section?.querySelectorAll('[data-terrace-plate-mode="matte"]').length).toBe(2);
+
+    // Bay 956 (landscape cellar floorplan) and Bay 1018 (portrait floorplan clamped >= 1) stay uncropped
+    await user.click(screen.getByRole('button', { name: /^956 Leek Road/i }));
+    const heading956 = screen.getByRole('heading', {
+      name: /Linked Archival Plates for No\. 956/i,
+    });
+    const matte956 = heading956.parentElement?.querySelectorAll(
+      '[data-terrace-plate-mode="matte"]'
+    );
+    expect(matte956?.length ?? 0).toBeGreaterThan(0);
+
+    await user.click(screen.getByRole('button', { name: /^1018 Leek Road/i }));
+    const heading1018 = screen.getByRole('heading', {
+      name: /Linked Archival Plates for No\. 1018/i,
+    });
+    const matte1018 = Array.from(
+      heading1018.parentElement?.querySelectorAll<HTMLElement>(
+        '[data-terrace-plate-mode="matte"]'
+      ) ?? []
+    );
+    expect(matte1018.length).toBeGreaterThan(0);
+    for (const el of matte1018) {
+      expect(Number.parseFloat(el.style.aspectRatio)).toBeGreaterThanOrEqual(1);
     }
   });
 
@@ -500,8 +544,13 @@ describe('Visual presentation & mobile ergonomics refinements', () => {
     expect(lightboxUpdates).toBeGreaterThan(commitsAfterPointerDown);
   });
 
-  it('keeps CitationList Copy and Note buttons grouped together with 36px mobile / 28px desktop tap targets', () => {
+  it('keeps CitationList Copy and Note buttons grouped together with 36px mobile / 28px desktop tap targets', async () => {
+    const user = userEvent.setup();
     render(<OverviewTab onSelectImage={vi.fn()} />);
+
+    // Expand the EPC & Floor Area collapsible source disclosure first
+    const epcFactCard = screen.getByText('EPC & Floor Area').closest('div') as HTMLElement;
+    await user.click(within(epcFactCard).getByTestId('citation-disclosure-toggle'));
 
     const noteButtons = screen.getAllByRole('button', { name: /Show verification note for/i });
     expect(noteButtons.length).toBeGreaterThan(0);
@@ -526,6 +575,58 @@ describe('Visual presentation & mobile ergonomics refinements', () => {
     expect(epcLink.className).not.toContain('overflow-hidden');
     expect(epcLink.className).toContain('whitespace-normal');
     expect(epcLink.querySelector('.truncate')).toBeNull();
+  });
+
+  it('establishes relative containing blocks on Walking Adventures carousel, cards, and footer sr-only controls', () => {
+    render(
+      <ExploreTab
+        onSelectTab={vi.fn()}
+        onStartGuidedWalk={vi.fn()}
+        onJumpToMapLandmark={vi.fn()}
+        onPrintTrail={vi.fn()}
+        onOpenStory={vi.fn()}
+      />
+    );
+
+    const adventuresHeading = screen.getByRole('heading', { name: /Walking Adventures/i });
+    const adventuresSection = adventuresHeading.closest('section') as HTMLElement;
+    const carousel = adventuresSection.querySelector('.overflow-x-auto') as HTMLElement;
+    expect(carousel).toBeTruthy();
+    expect(carousel.className).toContain('relative');
+
+    const adventureCards = Array.from(carousel.querySelectorAll('article'));
+    expect(adventureCards.length).toBe(3);
+    for (const card of adventureCards) {
+      expect(card.className).toContain('relative');
+      const srOnlySpans = Array.from(card.querySelectorAll('button .sr-only, a .sr-only'));
+      expect(srOnlySpans.length).toBeGreaterThanOrEqual(4);
+      for (const span of srOnlySpans) {
+        const control = span.closest('button, a');
+        expect(control?.className).toContain('relative');
+      }
+    }
+  });
+
+  it('omits flanking chevron buttons on HorizontalScrollStrip when mobileControls="fade-only"', () => {
+    render(
+      <HorizontalScrollStrip mobileControls="fade-only" nudgeLabel="eras">
+        <div className="flex gap-2">
+          <button type="button" aria-pressed="true">
+            All
+          </button>
+          <button type="button">Victorian</button>
+        </div>
+      </HorizontalScrollStrip>
+    );
+
+    const scroller = document.querySelector('.overflow-x-auto') as HTMLElement;
+    Object.defineProperty(scroller, 'clientWidth', { configurable: true, value: 312 });
+    Object.defineProperty(scroller, 'scrollWidth', { configurable: true, value: 900 });
+    Object.defineProperty(scroller, 'scrollLeft', { configurable: true, writable: true, value: 0 });
+    fireEvent.scroll(scroller);
+
+    expect(screen.queryByTestId('scroll-cue-left')).toBeNull();
+    expect(screen.queryByTestId('scroll-cue-right')).toBeNull();
   });
 
   it('frames OverviewTab hero facade photo at its natural 760:530 ratio with object-contain', () => {

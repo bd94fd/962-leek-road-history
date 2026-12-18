@@ -491,7 +491,7 @@ export default function SourcesTab({
                     <div className="space-y-1.5 min-w-0 flex-1">
                       <div className="flex flex-wrap items-center gap-1.5">
                         <span
-                          className={`px-2 py-0.5 rounded text-[10px] uppercase tracking-wider font-sans font-semibold ${tier.badgeClassName}`}
+                          className={`px-2 py-0.5 rounded text-xs uppercase tracking-wider font-sans font-semibold ${tier.badgeClassName}`}
                         >
                           {tier.label}
                         </span>

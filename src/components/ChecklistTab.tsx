@@ -845,7 +845,7 @@ export default function ChecklistTab({
                           {item.priority}
                         </span>
                         {isRepoVerified && (
-                          <span className="inline-flex items-center gap-1 text-[11px] font-mono-ref px-2 py-0.5 rounded bg-[#2B593F] text-white">
+                          <span className="inline-flex items-center gap-1 text-xs font-mono-ref px-2 py-0.5 rounded bg-[#2B593F] text-white">
                             <Lock className="w-3 h-3" aria-hidden="true" />
                             <span>Verified in repository</span>
                           </span>
@@ -868,7 +868,7 @@ export default function ChecklistTab({
                   <div className="px-4 pb-3.5 pl-12 print-hidden">
                     <label
                       htmlFor={noteId}
-                      className="block text-[11px] font-mono-ref uppercase tracking-wider text-ink-secondary mb-1"
+                      className="block text-xs font-mono-ref uppercase tracking-wider text-ink-secondary mb-1"
                     >
                       Research notes
                     </label>
@@ -900,7 +900,7 @@ export default function ChecklistTab({
       >
         <div className="flex flex-wrap items-start justify-between gap-2">
           <div className="space-y-1">
-            <div className="inline-flex items-center gap-1.5 text-[11px] font-mono-ref uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-surface-muted text-[#7A5714] border border-control-border">
+            <div className="inline-flex items-center gap-1.5 text-xs font-mono-ref uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-surface-muted text-[#7A5714] border border-control-border">
               <ShieldExclamationPoint className="w-3.5 h-3.5" aria-hidden="true" />
               <span>Needs Original Record</span>
             </div>
@@ -959,7 +959,7 @@ export default function ChecklistTab({
           <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
             {parishOptions.length > 0 && (
               <div className="flex flex-wrap items-center gap-1.5">
-                <span className="text-[11px] font-mono-ref text-ink-secondary">Parish:</span>
+                <span className="text-xs font-mono-ref text-ink-secondary">Parish:</span>
                 {/* biome-ignore lint/a11y/useSemanticElements: button toggle group uses ARIA group */}
                 <div
                   className="flex flex-wrap gap-1.5"
@@ -1002,9 +1002,7 @@ export default function ChecklistTab({
 
             {repoOptions.length > 0 && (
               <div className="flex flex-wrap items-center gap-1.5">
-                <span className="text-[11px] font-mono-ref text-ink-secondary">
-                  Archive source:
-                </span>
+                <span className="text-xs font-mono-ref text-ink-secondary">Archive source:</span>
                 {/* biome-ignore lint/a11y/useSemanticElements: button toggle group uses ARIA group */}
                 <div
                   className="flex flex-wrap gap-1.5"
@@ -1075,13 +1073,13 @@ export default function ChecklistTab({
                   }`}
                 >
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="text-[11px] font-mono-ref uppercase px-2 py-0.5 rounded bg-[#9A6E1C] text-white">
+                    <span className="text-xs font-mono-ref uppercase px-2 py-0.5 rounded bg-[#9A6E1C] text-white">
                       Needs original record
                     </span>
-                    <span className="text-[11px] font-mono-ref px-2 py-0.5 rounded bg-surface-muted text-blue-brick border border-control-border">
+                    <span className="text-xs font-mono-ref px-2 py-0.5 rounded bg-surface-muted text-blue-brick border border-control-border">
                       {formatRepositoryName(lead.repositoryCode)} · {lead.parish}
                     </span>
-                    <span className="text-[11px] font-mono-ref px-2 py-0.5 rounded bg-paper-bg text-ink-secondary border border-border-hairline">
+                    <span className="text-xs font-mono-ref px-2 py-0.5 rounded bg-paper-bg text-ink-secondary border border-border-hairline">
                       {formatLeadStatus(lead.transcriptionStatus)}
                     </span>
                   </div>
@@ -1122,10 +1120,10 @@ export default function ChecklistTab({
                   }`}
                 >
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="text-[11px] font-mono-ref uppercase px-2 py-0.5 rounded bg-ink-secondary text-white">
+                    <span className="text-xs font-mono-ref uppercase px-2 py-0.5 rounded bg-ink-secondary text-white">
                       Open archive check
                     </span>
-                    <span className="text-[11px] font-mono-ref px-2 py-0.5 rounded bg-surface-muted text-blue-brick border border-control-border">
+                    <span className="text-xs font-mono-ref px-2 py-0.5 rounded bg-surface-muted text-blue-brick border border-control-border">
                       {formatRepositoryName(task.repositoryCode)}
                       {task.relatedOldNo ? ` · ${task.relatedOldNo} Trent Terrace` : ''}
                     </span>

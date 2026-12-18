@@ -494,7 +494,7 @@ const GalleryView = memo(function GalleryView({
             {/* Segmented Mode Switch: All Plates | Map View | Then & Now */}
             {/* biome-ignore lint/a11y/useSemanticElements: segmented mode switcher uses ARIA group */}
             <div
-              className="print-hidden inline-flex items-center gap-1 rounded-xl bg-surface-muted p-1 border border-border-hairline shrink-0"
+              className="print-hidden flex sm:inline-flex w-full sm:w-auto max-w-full items-center gap-0.5 sm:gap-1 rounded-xl bg-surface-muted p-1 border border-border-hairline sm:shrink-0"
               role="group"
               aria-label="Gallery view mode"
             >
@@ -505,7 +505,7 @@ const GalleryView = memo(function GalleryView({
                   setComparePair(null);
                   setViewMode('grid');
                 }}
-                className={`px-2.5 py-1.5 min-h-[44px] sm:min-h-[36px] rounded-lg text-xs font-semibold tabular-nums cursor-pointer transition-colors whitespace-nowrap ${
+                className={`flex-1 sm:flex-initial inline-flex items-center justify-center px-1.5 sm:px-2.5 py-1.5 min-h-[44px] sm:min-h-[36px] rounded-lg text-xs font-semibold tabular-nums cursor-pointer transition-colors whitespace-nowrap ${
                   !isCompareMode && !isMapView
                     ? 'bg-ink-primary text-white'
                     : 'text-ink-primary hover:bg-white/70'
@@ -520,30 +520,36 @@ const GalleryView = memo(function GalleryView({
                   setComparePair(null);
                   setViewMode('map');
                 }}
-                className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 min-h-[44px] sm:min-h-[36px] rounded-lg text-xs font-semibold tabular-nums cursor-pointer transition-colors whitespace-nowrap ${
+                className={`flex-1 sm:flex-initial inline-flex items-center justify-center gap-1 sm:gap-1.5 px-1.5 sm:px-2.5 py-1.5 min-h-[44px] sm:min-h-[36px] rounded-lg text-xs font-semibold tabular-nums cursor-pointer transition-colors whitespace-nowrap ${
                   isMapView ? 'bg-[#1F4E5F] text-white' : 'text-ink-primary hover:bg-white/70'
                 }`}
               >
-                <MapIcon className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                <MapIcon
+                  className="hidden sm:inline-block w-3.5 h-3.5 shrink-0"
+                  aria-hidden="true"
+                />
                 <span>Map View</span>
               </button>
               <button
                 type="button"
                 aria-pressed={isCompareMode}
                 onClick={() => setComparePair(activeComparePairId ?? COMPARISON_PAIRS[0].id)}
-                className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 min-h-[44px] sm:min-h-[36px] rounded-lg text-xs font-semibold tabular-nums cursor-pointer transition-colors whitespace-nowrap ${
+                className={`flex-1 sm:flex-initial inline-flex items-center justify-center gap-1 sm:gap-1.5 px-1.5 sm:px-2.5 py-1.5 min-h-[44px] sm:min-h-[36px] rounded-lg text-xs font-semibold tabular-nums cursor-pointer transition-colors whitespace-nowrap ${
                   isCompareMode
                     ? 'bg-potteries-brick text-white'
                     : 'text-ink-primary hover:bg-white/70'
                 }`}
               >
-                <SquareAxisVertical className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                <SquareAxisVertical
+                  className="hidden sm:inline-block w-3.5 h-3.5 shrink-0"
+                  aria-hidden="true"
+                />
                 <span>Then &amp; Now ({COMPARISON_PAIRS.length})</span>
               </button>
             </div>
 
             {!isCompareMode && (
-              <div className="print-hidden flex flex-wrap items-center gap-2 w-full sm:w-auto sm:flex-initial min-w-0">
+              <div className="print-hidden flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-2 w-full sm:w-auto sm:flex-initial min-w-0">
                 <SearchInput
                   id="gallery-search"
                   inputRef={searchInputRef}
@@ -552,57 +558,59 @@ const GalleryView = memo(function GalleryView({
                   onChange={handleKeywordChange}
                   placeholder="Search pictures…"
                   clearLabel="Clear gallery search"
-                  widthClass="flex-1 min-w-0 sm:w-48 md:w-56 md:max-w-sm"
+                  widthClass="w-full sm:w-48 md:w-56 md:max-w-sm"
                   variant="editorial"
                 />
 
-                <button
-                  type="button"
-                  aria-pressed={savedOnly}
-                  onClick={() => setSavedOnly((prev) => !prev)}
-                  className={`shrink-0 inline-flex items-center gap-1.5 px-2.5 py-1.5 min-h-[44px] sm:min-h-[36px] rounded-xl border text-xs font-semibold tabular-nums cursor-pointer transition-colors whitespace-nowrap ${
-                    savedOnly
-                      ? 'bg-potteries-brick text-white border-potteries-brick'
-                      : 'bg-paper-bg border-control-border text-ink-primary hover:bg-surface-muted'
-                  }`}
-                >
-                  <Bookmark className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                  <span>Saved only ({plateSet.size})</span>
-                </button>
-
-                <ExportMenu
-                  label="Export"
-                  itemCount={filteredGallery.length}
-                  filenamePrefix="962-leek-road-gallery"
-                  buildContent={handleBuildGalleryExport}
-                />
-
-                <button
-                  ref={filtersToggleRef}
-                  type="button"
-                  aria-expanded={filtersOpen}
-                  aria-controls={`${galleryId}-secondary-filters`}
-                  onClick={() => setFiltersOpen((prev) => !prev)}
-                  className={`shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[40px] sm:min-h-[36px] rounded-xl border text-xs font-semibold cursor-pointer transition-colors whitespace-nowrap ${
-                    filtersOpen || activeSecondaryFilterCount > 0
-                      ? 'bg-blue-brick text-white border-blue-brick'
-                      : 'bg-paper-bg border-control-border text-ink-primary hover:bg-surface-muted'
-                  }`}
-                >
-                  <SlidersHorizontal className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                  <span>Filters &amp; sort</span>
-                  {activeSecondaryFilterCount > 0 && (
-                    <span className="inline-flex items-center justify-center min-w-[18px] h-[18px] px-1 rounded-full bg-potteries-brick text-white text-[10px] font-mono-ref tabular-nums">
-                      {activeSecondaryFilterCount}
-                    </span>
-                  )}
-                  <ChevronDown
-                    className={`w-3.5 h-3.5 transition-transform duration-200 motion-reduce:transition-none ${
-                      filtersOpen ? 'rotate-180' : ''
+                <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto">
+                  <button
+                    type="button"
+                    aria-pressed={savedOnly}
+                    onClick={() => setSavedOnly((prev) => !prev)}
+                    className={`shrink-0 inline-flex items-center gap-1.5 px-2.5 py-1.5 min-h-[44px] sm:min-h-[36px] rounded-xl border text-xs font-semibold tabular-nums cursor-pointer transition-colors whitespace-nowrap ${
+                      savedOnly
+                        ? 'bg-potteries-brick text-white border-potteries-brick'
+                        : 'bg-paper-bg border-control-border text-ink-primary hover:bg-surface-muted'
                     }`}
-                    aria-hidden="true"
+                  >
+                    <Bookmark className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                    <span>Saved only ({plateSet.size})</span>
+                  </button>
+
+                  <ExportMenu
+                    label="Export"
+                    itemCount={filteredGallery.length}
+                    filenamePrefix="962-leek-road-gallery"
+                    buildContent={handleBuildGalleryExport}
                   />
-                </button>
+
+                  <button
+                    ref={filtersToggleRef}
+                    type="button"
+                    aria-expanded={filtersOpen}
+                    aria-controls={`${galleryId}-secondary-filters`}
+                    onClick={() => setFiltersOpen((prev) => !prev)}
+                    className={`shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[40px] sm:min-h-[36px] rounded-xl border text-xs font-semibold cursor-pointer transition-colors whitespace-nowrap ${
+                      filtersOpen || activeSecondaryFilterCount > 0
+                        ? 'bg-blue-brick text-white border-blue-brick'
+                        : 'bg-paper-bg border-control-border text-ink-primary hover:bg-surface-muted'
+                    }`}
+                  >
+                    <SlidersHorizontal className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                    <span>Filters &amp; sort</span>
+                    {activeSecondaryFilterCount > 0 && (
+                      <span className="inline-flex items-center justify-center min-w-[18px] h-[18px] px-1 rounded-full bg-potteries-brick text-white text-[10px] font-mono-ref tabular-nums">
+                        {activeSecondaryFilterCount}
+                      </span>
+                    )}
+                    <ChevronDown
+                      className={`w-3.5 h-3.5 transition-transform duration-200 motion-reduce:transition-none ${
+                        filtersOpen ? 'rotate-180' : ''
+                      }`}
+                      aria-hidden="true"
+                    />
+                  </button>
+                </div>
               </div>
             )}
           </div>
@@ -1006,12 +1014,12 @@ const GalleryView = memo(function GalleryView({
                   </PlateTriggerButton>
                   <figcaption
                     id={captionId}
-                    className="flex-1 flex flex-col p-2.5 sm:p-3 gap-1.5 border-t border-surface-muted"
+                    className="flex-1 flex flex-col p-3 sm:p-3.5 gap-2 border-t border-surface-muted"
                   >
                     <p className="text-copy-value font-medium text-ink-primary line-clamp-2">
                       {item.caption}
                     </p>
-                    <div className="pt-0.5 space-y-1">
+                    <div className="pt-0.5 space-y-1.5">
                       <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
                         <span className="text-xs font-mono-ref font-semibold text-potteries-brick">
                           {item.date}
@@ -1026,7 +1034,7 @@ const GalleryView = memo(function GalleryView({
                       {item.source && (
                         <p
                           title={item.source}
-                          className="text-xs leading-snug text-ink-secondary line-clamp-2"
+                          className="text-copy-secondary text-ink-secondary line-clamp-2"
                         >
                           {item.source}
                         </p>
@@ -1096,7 +1104,7 @@ const GalleryView = memo(function GalleryView({
 
           {!isPrinting && remainingCount > 0 && (
             <div className="print-hidden flex flex-col sm:flex-row items-center justify-between gap-3 rounded-2xl bg-white border border-border-hairline px-4 py-3.5 shadow-card">
-              <p className="text-xs font-mono-ref text-ink-secondary">
+              <p className="text-copy-meta font-mono-ref text-ink-secondary">
                 Showing {visibleGallery.length} of {filteredGallery.length} pictures
               </p>
               <div className="flex flex-wrap items-center justify-center gap-2">
