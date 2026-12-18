@@ -30,6 +30,7 @@ import {
   MissingApiKeyError,
 } from '../lib/firecrawl/index.mjs';
 import {
+  DEFAULT_SAFETY_RESERVE_CREDITS,
   FIRECRAWL_MAX_CONCURRENCY,
   MAX_CRAWL_DEPTH,
   MAX_CRAWL_PAGES,
@@ -56,8 +57,11 @@ Options:
   --max-depth <n>      Maximum crawl depth (0..${MAX_CRAWL_DEPTH}; default: 0)
   --ttl-hours <n>      Disk cache TTL in hours (default: ${DEFAULT_FIRECRAWL_TTL_HOURS} = 7 days)
   --concurrency <n>    Max concurrent requests (1..${FIRECRAWL_MAX_CONCURRENCY}; default: ${FIRECRAWL_MAX_CONCURRENCY})
+  --safety-reserve <n> Monthly credit safety reserve (default: ${DEFAULT_SAFETY_RESERVE_CREDITS})
   --no-cache           Bypass local disk cache and fetch fresh responses
-  --live-quota-check   Query /v1/team/credit-usage before scraping
+  --live-quota-check   Query live /v1/team/credit-usage (and token-usage in extract mode) before uncached requests (default: enabled)
+  --skip-live-quota-check, --no-live-quota-check
+                       Disable automatic live quota reconciliation before uncached requests
   --dry-run            Preview canonical URLs, cache hits, and estimated credits with zero network calls
   --json               Print full JSON report to stdout
   --out <path>         Write reviewable JSON draft report to file (refuses src/data/archivalRecords.json)
@@ -87,8 +91,9 @@ export function parseArgs(argv) {
     maxDepth: 0,
     ttlHours: DEFAULT_FIRECRAWL_TTL_HOURS,
     concurrency: FIRECRAWL_MAX_CONCURRENCY,
+    safetyReserveCredits: DEFAULT_SAFETY_RESERVE_CREDITS,
     noCache: false,
-    liveQuotaCheck: false,
+    liveQuotaCheck: true,
     dryRun: false,
     json: false,
     out: null,
@@ -107,6 +112,14 @@ export function parseArgs(argv) {
       opts.noCache = true;
     } else if (arg === '--live-quota-check') {
       opts.liveQuotaCheck = true;
+    } else if (arg === '--skip-live-quota-check' || arg === '--no-live-quota-check') {
+      opts.liveQuotaCheck = false;
+    } else if (arg === '--safety-reserve' && argv[i + 1]) {
+      const parsed = Number.parseInt(argv[++i], 10);
+      if (!Number.isFinite(parsed) || parsed < 0) {
+        throw new RangeError(`Invalid --safety-reserve value: expected integer >= 0`);
+      }
+      opts.safetyReserveCredits = parsed;
     } else if (arg === '--json') {
       opts.json = true;
     } else if (arg === '--url' && argv[i + 1]) {
@@ -165,14 +178,20 @@ export function parseArgs(argv) {
   return opts;
 }
 
+const TEMPLATE_URL_FILTER_RE = /\$\{|\{[zxy]\}/i;
+
 /**
  * Collects all external URLs across repository sources that match bot-blocked
- * domains in scripts/link-allowlist.json.
+ * domains in scripts/link-allowlist.json, excluding tile/template URLs and
+ * entries marked `skipLive`.
  */
 export function collectAllowlistedRepoUrls(rootDir = REPO_ROOT, allowlistPath = ALLOWLIST_PATH) {
   const allowlistDomains = loadAllowlistDomains(allowlistPath);
   const { externalLinks } = collectRepoExternalLinks(rootDir);
-  const uniqueByUrl = buildUniqueLinksMap(externalLinks);
+  const liveScrapeableLinks = externalLinks.filter(
+    (item) => !item.skipLive && !TEMPLATE_URL_FILTER_RE.test(String(item.url ?? ''))
+  );
+  const uniqueByUrl = buildUniqueLinksMap(liveScrapeableLinks);
 
   const matched = [];
   for (const item of uniqueByUrl.values()) {
@@ -234,15 +253,13 @@ export async function runFirecrawlCli(
     cacheDir,
     ttlHours: opts.ttlHours,
     maxCredits: opts.maxCredits,
+    safetyReserveCredits: opts.safetyReserveCredits,
+    autoReconcileLiveQuota: opts.liveQuotaCheck,
     concurrency: opts.concurrency,
     ...(fetchImpl ? { fetchImpl } : {}),
     ...(sleep ? { sleep } : {}),
     ...(now ? { now } : {}),
   });
-
-  if (opts.liveQuotaCheck && !opts.dryRun && apiKey) {
-    await client.checkCreditUsage();
-  }
 
   let report;
   try {
@@ -301,8 +318,11 @@ export async function runFirecrawlCli(
       console.log(`  Uncached URLs:           ${payload.uncachedCount}`);
       console.log(`  Estimated credits:       ${payload.estimatedCredits}`);
       console.log(
-        `  Monthly budget:          ${payload.budget.creditsRemaining} / ${payload.budget.monthlyPlanCredits} remaining (per-run cap: ${opts.maxCredits})`
+        `  Monthly budget:          ${payload.budget.creditsRemaining} / ${payload.budget.monthlyPlanCredits} remaining (safety reserve: ${payload.budget.safetyReserveCredits}, per-run cap: ${opts.maxCredits})`
       );
+      if (payload.budget.lastReconciledAt) {
+        console.log(`  Last live reconcile:     ${payload.budget.lastReconciledAt}`);
+      }
       if (payload.rejected.length > 0) {
         console.log(`  Rejected by gate:        ${payload.rejected.length}`);
       }
@@ -319,9 +339,16 @@ export async function runFirecrawlCli(
       console.log(`  Credits spent:           ${payload.creditsSpent}`);
       console.log(`  Accepted draft records:  ${payload.drafts.length}`);
       console.log(`  Rejected by gate:        ${payload.rejected.length}`);
+      console.log(`  Failed requests:         ${payload.failed?.length ?? 0}`);
+      if (payload.halted) {
+        console.log(`  Halted early:            ${payload.haltReason ?? 'fatal error'}`);
+      }
       console.log(
-        `  Monthly budget:          ${payload.budget.creditsRemaining} / ${payload.budget.monthlyPlanCredits} remaining`
+        `  Monthly budget:          ${payload.budget.creditsRemaining} / ${payload.budget.monthlyPlanCredits} remaining (safety reserve: ${payload.budget.safetyReserveCredits})`
       );
+      if (payload.budget.lastReconciledAt) {
+        console.log(`  Last live reconcile:     ${payload.budget.lastReconciledAt}`);
+      }
       if (opts.out) {
         console.log(`\nSaved reviewable JSON drafts to ${path.resolve(opts.out)}`);
       }
@@ -332,10 +359,16 @@ export async function runFirecrawlCli(
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === import.meta.filename) {
-  runFirecrawlCli(process.argv.slice(2)).catch((err) => {
-    console.error(
-      `Firecrawl research CLI failed: ${err instanceof Error ? err.message : String(err)}`
-    );
-    process.exit(1);
-  });
+  runFirecrawlCli(process.argv.slice(2))
+    .then((payload) => {
+      if (payload?.halted || (Array.isArray(payload?.failed) && payload.failed.length > 0)) {
+        process.exitCode = 1;
+      }
+    })
+    .catch((err) => {
+      console.error(
+        `Firecrawl research CLI failed: ${err instanceof Error ? err.message : String(err)}`
+      );
+      process.exit(1);
+    });
 }

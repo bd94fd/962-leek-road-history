@@ -8,14 +8,17 @@
  *  - Bounded retries on HTTP 429/5xx and immediate fail-closed halt on HTTP 402
  *  - Disallowed domain rejection before spending credits
  */
+import crypto from 'node:crypto';
 import path from 'node:path';
 import { canonicalizeUrl, deduplicateByCanonicalUrl } from '../canonical-url.mjs';
 import { mapWithConcurrency } from '../concurrency.mjs';
 import {
+  CircuitBreakerOpenError,
   createCircuitBreaker,
   createQuotaLedger,
   createSlotPool,
   DEFAULT_PER_RUN_EXTRACT_TOKENS,
+  DEFAULT_SAFETY_RESERVE_CREDITS,
   defaultFirecrawlPool,
   FIRECRAWL_MAX_CONCURRENCY,
   fetchWithGuard,
@@ -82,6 +85,45 @@ export class MissingApiKeyError extends Error {
   }
 }
 
+const TEMPLATE_URL_PATTERN = /\$\{|\$%7B/i;
+
+function defaultSleep(ms) {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
+function canonicalizeValue(value) {
+  if (value === null || value === undefined || typeof value !== 'object') {
+    return value;
+  }
+  if (Array.isArray(value)) {
+    return value.map((item) => canonicalizeValue(item));
+  }
+  const sorted = {};
+  for (const key of Object.keys(value).sort()) {
+    if (value[key] !== undefined) {
+      sorted[key] = canonicalizeValue(value[key]);
+    }
+  }
+  return sorted;
+}
+
+function hashExtractSchema(schema) {
+  if (!schema) return null;
+  const serialized = JSON.stringify(canonicalizeValue(schema));
+  return crypto.createHash('sha256').update(serialized).digest('hex');
+}
+
+function isValidFirecrawlSuccessBody(body) {
+  return (
+    Boolean(body) &&
+    typeof body === 'object' &&
+    !Array.isArray(body) &&
+    body.success === true &&
+    body.data !== undefined &&
+    body.data !== null
+  );
+}
+
 /**
  * Creates a quota-enforced, disk-cached Firecrawl client.
  */
@@ -95,7 +137,12 @@ export function createFirecrawlClient({
   maxExtractTokens = DEFAULT_PER_RUN_EXTRACT_TOKENS,
   monthlyPlanCredits = MONTHLY_PLAN_CREDITS,
   monthlyExtractTokens = MONTHLY_EXTRACT_TOKENS,
-  safetyReserveCredits = 0,
+  safetyReserveCredits = DEFAULT_SAFETY_RESERVE_CREDITS,
+  safetyReserveTokens = 0,
+  autoReconcileLiveQuota = true,
+  reconcileTtlMs = 5 * 60 * 1000,
+  extractPollIntervalMs = 500,
+  extractMaxPolls = 20,
   concurrency = FIRECRAWL_MAX_CONCURRENCY,
   timeoutMs = DEFAULT_FIRECRAWL_TIMEOUT_MS,
   maxRetries = 2,
@@ -126,8 +173,13 @@ export function createFirecrawlClient({
     maxRunCredits: maxCredits,
     maxRunExtractTokens: maxExtractTokens,
     safetyReserveCredits,
+    safetyReserveTokens,
     now,
   });
+
+  let lastCreditReconcileMs = 0;
+  let lastTokenReconcileMs = 0;
+  let inFlightReconcile = null;
 
   function requireApiKey() {
     if (!apiKey) {
@@ -135,7 +187,10 @@ export function createFirecrawlClient({
     }
   }
 
-  async function requestJson(endpointPath, { method = 'POST', body = null } = {}) {
+  async function requestJson(
+    endpointPath,
+    { method = 'POST', body = null, requireSuccess = false } = {}
+  ) {
     requireApiKey();
     const url = `${normalizedBaseUrl}${endpointPath}`;
     const headers = {
@@ -165,24 +220,54 @@ export function createFirecrawlClient({
 
     const text = await res.text();
     let parsed = null;
+    let parseFailed = false;
     try {
       parsed = text ? JSON.parse(text) : null;
     } catch {
-      parsed = { rawText: text };
+      parseFailed = true;
     }
 
     if (!res.ok) {
-      const detail = parsed?.error || parsed?.message || text.slice(0, 200);
-      throw new Error(
+      const detail = (!parseFailed && (parsed?.error || parsed?.message)) || text.slice(0, 200);
+      const err = new Error(
         `Firecrawl ${method} ${endpointPath} failed with HTTP ${res.status}: ${detail}`
       );
+      err.status = res.status;
+      err.code = `HTTP_${res.status}`;
+      throw err;
+    }
+
+    if (parseFailed || parsed === null || typeof parsed !== 'object') {
+      const err = new Error(
+        `Firecrawl ${method} ${endpointPath} returned non-JSON payload with HTTP ${res.status}: ${text.slice(0, 200)}`
+      );
+      err.status = res.status;
+      err.code = 'INVALID_JSON_RESPONSE';
+      throw err;
+    }
+
+    if (parsed.success === false) {
+      const detail = parsed.error || parsed.message || 'Firecrawl returned success=false';
+      const err = new Error(`Firecrawl ${method} ${endpointPath} failed: ${detail}`);
+      err.status = res.status;
+      err.code = 'FIRECRAWL_UNSUCCESSFUL';
+      throw err;
+    }
+
+    if (requireSuccess && parsed.success !== true) {
+      const err = new Error(
+        `Firecrawl ${method} ${endpointPath} returned HTTP ${res.status} without success=true`
+      );
+      err.status = res.status;
+      err.code = 'FIRECRAWL_MISSING_SUCCESS';
+      throw err;
     }
 
     return { status: res.status, headers: Object.fromEntries(res.headers.entries()), body: parsed };
   }
 
   /**
-   * Optional live credit pre-check against `/v1/team/credit-usage`.
+   * Live credit pre-check against `/v1/team/credit-usage`.
    */
   async function checkCreditUsage() {
     const res = await requestJson('/v1/team/credit-usage', { method: 'GET' });
@@ -199,8 +284,102 @@ export function createFirecrawlClient({
         : typeof data.planCredits === 'number'
           ? data.planCredits
           : undefined;
-    const summary = ledger.reconcileLiveQuota({ remainingCredits, planCredits });
+    const billingPeriodStart =
+      typeof data.billing_period_start === 'string'
+        ? data.billing_period_start
+        : typeof data.billingPeriodStart === 'string'
+          ? data.billingPeriodStart
+          : undefined;
+    const billingPeriodEnd =
+      typeof data.billing_period_end === 'string'
+        ? data.billing_period_end
+        : typeof data.billingPeriodEnd === 'string'
+          ? data.billingPeriodEnd
+          : undefined;
+    const summary = ledger.reconcileLiveQuota({
+      remainingCredits,
+      planCredits,
+      billingPeriodStart,
+      billingPeriodEnd,
+    });
+    lastCreditReconcileMs = now();
     return { live: data, summary };
+  }
+
+  /**
+   * Live extract token pre-check against `/v1/team/token-usage`.
+   */
+  async function checkTokenUsage() {
+    const res = await requestJson('/v1/team/token-usage', { method: 'GET' });
+    const data = res.body?.data ?? res.body ?? {};
+    const remainingTokens =
+      typeof data.remaining_tokens === 'number'
+        ? data.remaining_tokens
+        : typeof data.remainingTokens === 'number'
+          ? data.remainingTokens
+          : undefined;
+    const planTokens =
+      typeof data.plan_tokens === 'number'
+        ? data.plan_tokens
+        : typeof data.planTokens === 'number'
+          ? data.planTokens
+          : undefined;
+    const billingPeriodStart =
+      typeof data.billing_period_start === 'string'
+        ? data.billing_period_start
+        : typeof data.billingPeriodStart === 'string'
+          ? data.billingPeriodStart
+          : undefined;
+    const billingPeriodEnd =
+      typeof data.billing_period_end === 'string'
+        ? data.billing_period_end
+        : typeof data.billingPeriodEnd === 'string'
+          ? data.billingPeriodEnd
+          : undefined;
+    const summary = ledger.reconcileLiveQuota({
+      remainingTokens,
+      planTokens,
+      billingPeriodStart,
+      billingPeriodEnd,
+    });
+    lastTokenReconcileMs = now();
+    return { live: data, summary };
+  }
+
+  async function ensureLiveQuotaReconciled({ includeTokens = false } = {}) {
+    if (!autoReconcileLiveQuota || !apiKey) {
+      return null;
+    }
+    const nowMs = now();
+    const needsCredits =
+      lastCreditReconcileMs === 0 || nowMs - lastCreditReconcileMs >= reconcileTtlMs;
+    const needsTokens =
+      includeTokens &&
+      (lastTokenReconcileMs === 0 || nowMs - lastTokenReconcileMs >= reconcileTtlMs);
+    if (!needsCredits && !needsTokens) {
+      return ledger.getSummary();
+    }
+
+    if (inFlightReconcile) {
+      await inFlightReconcile;
+      return ensureLiveQuotaReconciled({ includeTokens });
+    }
+
+    const pending = (async () => {
+      if (needsCredits) {
+        await checkCreditUsage();
+      }
+      if (needsTokens) {
+        await checkTokenUsage();
+      }
+      return ledger.getSummary();
+    })();
+    inFlightReconcile = pending;
+    try {
+      return await pending;
+    } finally {
+      inFlightReconcile = null;
+    }
   }
 
   /**
@@ -224,17 +403,36 @@ export function createFirecrawlClient({
       canonicalUrl,
       async (targetUrl) => {
         requireApiKey();
-        ledger.checkBudget({ credits: 1 });
-        const response = await pool.run(() =>
-          requestJson('/v1/scrape', {
-            method: 'POST',
-            body: { url: targetUrl, formats, onlyMainContent },
-          })
-        );
-        ledger.recordUsage({ credits: 1 });
-        return response;
+        await ensureLiveQuotaReconciled({ includeTokens: false });
+        const reservation = ledger.reserve({ credits: 1 });
+        try {
+          const response = await pool.run(() =>
+            requestJson('/v1/scrape', {
+              method: 'POST',
+              body: { url: targetUrl, formats, onlyMainContent },
+              requireSuccess: true,
+            })
+          );
+          reservation.commit({ credits: 1 });
+          return response;
+        } catch (err) {
+          reservation.release();
+          if (err instanceof QuotaError && err.status === 402) {
+            ledger.reconcileLiveQuota({ remainingCredits: 0 });
+          }
+          throw err;
+        }
       },
-      { ttlSeconds: effectiveTtlSeconds, noCache, keyExtra }
+      {
+        ttlSeconds: effectiveTtlSeconds,
+        noCache,
+        keyExtra,
+        shouldCache: (res) =>
+          typeof res?.status === 'number' &&
+          res.status >= 200 &&
+          res.status < 300 &&
+          isValidFirecrawlSuccessBody(res.body),
+      }
     );
 
     const payload = entry.body?.data ?? entry.body ?? {};
@@ -252,6 +450,7 @@ export function createFirecrawlClient({
 
   /**
    * Extracts structured archival fields from a single URL via `/v1/extract`.
+   * Supports both synchronous and asynchronous (`/v1/extract/{id}`) job responses.
    */
   async function extract(
     rawUrl,
@@ -270,29 +469,104 @@ export function createFirecrawlClient({
       );
     }
 
-    const keyExtra = { mode: 'extract', prompt, hasSchema: Boolean(schema) };
+    const keyExtra = {
+      mode: 'extract',
+      prompt,
+      schemaHash: hashExtractSchema(schema),
+    };
     const effectiveTtlSeconds =
       typeof ttlHoursOverride === 'number' ? Math.max(0, ttlHoursOverride * 3600) : ttlSeconds;
+    const sleepFn = sleep ?? defaultSleep;
 
     const entry = await cache.getOrFetch(
       canonicalUrl,
       async (targetUrl) => {
         requireApiKey();
-        ledger.checkBudget({ credits: 1, extractTokens: estimatedTokens });
-        const body = {
-          urls: [targetUrl],
-          prompt,
-          ...(schema ? { schema } : {}),
-        };
-        const response = await pool.run(() => requestJson('/v1/extract', { method: 'POST', body }));
-        const tokensUsed =
-          typeof response.body?.tokensUsed === 'number'
-            ? response.body.tokensUsed
-            : estimatedTokens;
-        ledger.recordUsage({ credits: 1, extractTokens: tokensUsed });
-        return response;
+        await ensureLiveQuotaReconciled({ includeTokens: true });
+        const reservation = ledger.reserve({ credits: 1, extractTokens: estimatedTokens });
+        try {
+          const body = {
+            urls: [targetUrl],
+            prompt,
+            ...(schema ? { schema } : {}),
+          };
+          let response = await pool.run(() =>
+            requestJson('/v1/extract', { method: 'POST', body, requireSuccess: true })
+          );
+
+          const jobId = typeof response.body?.id === 'string' ? response.body.id : null;
+          const isPending =
+            jobId &&
+            (response.body?.data === undefined ||
+              response.body?.data === null ||
+              response.body?.status === 'processing' ||
+              response.body?.status === 'pending');
+
+          if (isPending) {
+            let completed = false;
+            for (let poll = 0; poll < extractMaxPolls; poll += 1) {
+              if (extractPollIntervalMs > 0) {
+                await sleepFn(extractPollIntervalMs);
+              }
+              const pollRes = await pool.run(() =>
+                requestJson(`/v1/extract/${encodeURIComponent(jobId)}`, {
+                  method: 'GET',
+                  requireSuccess: true,
+                })
+              );
+              const pollStatus = pollRes.body?.status;
+              if (pollStatus === 'failed' || pollStatus === 'cancelled') {
+                const err = new Error(
+                  `Firecrawl extract job ${jobId} ${pollStatus}: ${pollRes.body?.error ?? 'unknown error'}`
+                );
+                err.code = 'EXTRACT_JOB_FAILED';
+                throw err;
+              }
+              if (
+                pollStatus === 'completed' ||
+                (pollRes.body?.data !== undefined &&
+                  pollRes.body?.data !== null &&
+                  pollStatus !== 'processing' &&
+                  pollStatus !== 'pending')
+              ) {
+                response = pollRes;
+                completed = true;
+                break;
+              }
+            }
+            if (!completed) {
+              const err = new Error(
+                `Firecrawl extract job ${jobId} timed out after ${extractMaxPolls} polls`
+              );
+              err.code = 'EXTRACT_JOB_TIMEOUT';
+              throw err;
+            }
+          }
+
+          const tokensUsed =
+            typeof response.body?.tokensUsed === 'number'
+              ? response.body.tokensUsed
+              : estimatedTokens;
+          reservation.commit({ credits: 1, extractTokens: tokensUsed });
+          return response;
+        } catch (err) {
+          reservation.release();
+          if (err instanceof QuotaError && err.status === 402) {
+            ledger.reconcileLiveQuota({ remainingCredits: 0 });
+          }
+          throw err;
+        }
       },
-      { ttlSeconds: effectiveTtlSeconds, noCache, keyExtra }
+      {
+        ttlSeconds: effectiveTtlSeconds,
+        noCache,
+        keyExtra,
+        shouldCache: (res) =>
+          typeof res?.status === 'number' &&
+          res.status >= 200 &&
+          res.status < 300 &&
+          isValidFirecrawlSuccessBody(res.body),
+      }
     );
 
     const payload = entry.body?.data ?? entry.body ?? {};
@@ -319,32 +593,42 @@ export function createFirecrawlClient({
       throw new Error(`Disallowed secondary source domain rejected before crawl: ${canonicalUrl}`);
     }
     requireApiKey();
-    ledger.checkBudget({ credits: validated.maxPages });
+    await ensureLiveQuotaReconciled({ includeTokens: false });
+    const reservation = ledger.reserve({ credits: validated.maxPages });
 
-    const response = await pool.run(() =>
-      requestJson('/v1/crawl', {
-        method: 'POST',
-        body: {
-          url: canonicalUrl,
-          limit: validated.maxPages,
-          maxDepth: validated.maxDepth,
-        },
-      })
-    );
-    ledger.recordUsage({ credits: validated.maxPages });
-    return {
-      mode: 'crawl',
-      canonicalUrl,
-      maxPages: validated.maxPages,
-      maxDepth: validated.maxDepth,
-      raw: response.body,
-    };
+    try {
+      const response = await pool.run(() =>
+        requestJson('/v1/crawl', {
+          method: 'POST',
+          body: {
+            url: canonicalUrl,
+            limit: validated.maxPages,
+            maxDepth: validated.maxDepth,
+          },
+          requireSuccess: true,
+        })
+      );
+      reservation.commit({ credits: validated.maxPages });
+      return {
+        mode: 'crawl',
+        canonicalUrl,
+        maxPages: validated.maxPages,
+        maxDepth: validated.maxDepth,
+        raw: response.body,
+      };
+    } catch (err) {
+      reservation.release();
+      if (err instanceof QuotaError && err.status === 402) {
+        ledger.reconcileLiveQuota({ remainingCredits: 0 });
+      }
+      throw err;
+    }
   }
 
   /**
    * Processes a batch of URLs with canonical deduplication, disallowed-domain
    * rejection, optional dry-run cost estimation, bounded concurrency (<= 2),
-   * and schema-validated draft generation.
+   * per-URL error isolation, and schema-validated draft generation.
    */
   async function processBatch(
     urls,
@@ -356,6 +640,7 @@ export function createFirecrawlClient({
       noCache = false,
       extractPrompt = DEFAULT_CORRIDOR_EXTRACT_PROMPT,
       extractSchema = DEFAULT_CORRIDOR_EXTRACT_SCHEMA,
+      estimatedTokens = 100,
       sourceIds,
       definedSourceIds,
     } = {}
@@ -367,9 +652,19 @@ export function createFirecrawlClient({
       validateCrawlOptions({ mode, maxPages, maxDepth });
     }
 
-    const { unique, duplicates } = deduplicateByCanonicalUrl(urls, (u) => String(u));
-    const eligible = [];
     const rejected = [];
+    const nonTemplateUrls = [];
+    for (const raw of urls) {
+      const str = String(raw);
+      if (TEMPLATE_URL_PATTERN.test(str)) {
+        rejected.push({ url: str, reasons: [`template_url: ${str}`] });
+        continue;
+      }
+      nonTemplateUrls.push(str);
+    }
+
+    const { unique, duplicates } = deduplicateByCanonicalUrl(nonTemplateUrls, (u) => String(u));
+    const eligible = [];
 
     for (const raw of unique) {
       let canonical;
@@ -394,7 +689,7 @@ export function createFirecrawlClient({
         ? {
             mode: 'extract',
             prompt: extractPrompt,
-            hasSchema: Boolean(extractSchema),
+            schemaHash: hashExtractSchema(extractSchema),
           }
         : { mode: 'scrape', formats: ['markdown'], onlyMainContent: true };
 
@@ -426,19 +721,69 @@ export function createFirecrawlClient({
     const targetUncached = targets.filter((u) => noCache || !cache.hasFresh(u, keyExtra)).length;
     if (targetUncached > 0) {
       requireApiKey();
-      ledger.checkBudget({ credits: targetUncached });
+      await ensureLiveQuotaReconciled({ includeTokens: mode === 'extract' });
+      ledger.checkBudget({
+        credits: targetUncached,
+        extractTokens: mode === 'extract' ? targetUncached * estimatedTokens : 0,
+      });
     }
 
-    const results = await mapWithConcurrency(targets, concurrency, async (canonicalUrl) => {
-      if (mode === 'extract') {
-        return extract(canonicalUrl, {
-          prompt: extractPrompt,
-          schema: extractSchema,
-          noCache,
-        });
+    let halted = false;
+    let haltReason = null;
+
+    const outcomes = await mapWithConcurrency(targets, concurrency, async (canonicalUrl) => {
+      if (halted || circuitBreaker.isOpen) {
+        if (!halted && circuitBreaker.isOpen) {
+          halted = true;
+          haltReason = circuitBreaker.reason ?? 'Circuit breaker open';
+        }
+        return { ok: false, skippedAfterHalt: true, canonicalUrl };
       }
-      return scrape(canonicalUrl, { noCache });
+
+      try {
+        const data =
+          mode === 'extract'
+            ? await extract(canonicalUrl, {
+                prompt: extractPrompt,
+                schema: extractSchema,
+                estimatedTokens,
+                noCache,
+              })
+            : await scrape(canonicalUrl, { noCache });
+        return { ok: true, data };
+      } catch (err) {
+        const message = err instanceof Error ? err.message : String(err);
+        const code = err?.code ?? 'REQUEST_FAILED';
+        const isFatal =
+          err instanceof QuotaError ||
+          err instanceof MissingApiKeyError ||
+          err instanceof CircuitBreakerOpenError ||
+          code === 'HTTP_402' ||
+          code === 'CIRCUIT_OPEN';
+        if (isFatal && !halted) {
+          halted = true;
+          haltReason = message;
+        }
+        return {
+          ok: false,
+          skippedAfterHalt: false,
+          canonicalUrl,
+          error: message,
+          code,
+          fatal: isFatal,
+        };
+      }
     });
+
+    const results = outcomes.filter((o) => o.ok).map((o) => o.data);
+    const failed = outcomes
+      .filter((o) => !o.ok && !o.skippedAfterHalt)
+      .map((o) => ({
+        url: o.canonicalUrl,
+        error: o.error,
+        code: o.code,
+        fatal: o.fatal,
+      }));
 
     const drafts = [];
     const gatedRejected = [...rejected];
@@ -471,6 +816,9 @@ export function createFirecrawlClient({
       creditsSpent,
       drafts,
       rejected: gatedRejected,
+      failed,
+      halted,
+      haltReason,
       budget: ledger.getSummary(),
     };
   }
@@ -480,6 +828,7 @@ export function createFirecrawlClient({
     ledger,
     circuitBreaker,
     checkCreditUsage,
+    checkTokenUsage,
     scrape,
     extract,
     crawl,
@@ -487,4 +836,4 @@ export function createFirecrawlClient({
   };
 }
 
-export { createSlotPool, QuotaError };
+export { CircuitBreakerOpenError, createSlotPool, QuotaError };

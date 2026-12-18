@@ -27,10 +27,6 @@
     {
       "domain": "findmypast.co.uk",
       "reason": "Paywalled / bot-blocked genealogy portal"
-    },
-    {
-      "domain": "british-history.ac.uk",
-      "reason": "British History Online intermittently blocks automated HEAD/GET bots"
     }
   ]
 }

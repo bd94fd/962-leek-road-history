@@ -86,6 +86,7 @@ describe('scripts/lib/firecrawl/ & scripts/research/crawl-firecrawl.mjs', () => 
       apiKey: 'fc-test-key',
       cacheDir,
       ttlHours: 24,
+      autoReconcileLiveQuota: false,
       fetchImpl: mockFetch,
       sleep: async () => {},
       now: () => nowMs,
@@ -133,6 +134,7 @@ describe('scripts/lib/firecrawl/ & scripts/research/crawl-firecrawl.mjs', () => 
       apiKey: 'fc-test-key',
       cacheDir,
       maxCredits: 2,
+      autoReconcileLiveQuota: false,
       fetchImpl: mockFetch,
     });
 
@@ -177,6 +179,7 @@ describe('scripts/lib/firecrawl/ & scripts/research/crawl-firecrawl.mjs', () => 
     const client = createFirecrawlClient({
       apiKey: 'fc-test-key',
       cacheDir,
+      autoReconcileLiveQuota: false,
       fetchImpl: retryFetch,
       sleep: async (ms: number) => {
         sleepCalls.push(ms);
@@ -193,6 +196,7 @@ describe('scripts/lib/firecrawl/ & scripts/research/crawl-firecrawl.mjs', () => 
     const client402 = createFirecrawlClient({
       apiKey: 'fc-test-key',
       cacheDir: makeTempDir('firecrawl-402-'),
+      autoReconcileLiveQuota: false,
       fetchImpl: paymentFetch,
       sleep: async () => {},
     });
@@ -232,6 +236,7 @@ describe('scripts/lib/firecrawl/ & scripts/research/crawl-firecrawl.mjs', () => 
     const client = createFirecrawlClient({
       apiKey: 'fc-test-key',
       cacheDir,
+      autoReconcileLiveQuota: false,
       fetchImpl: mockFetch,
       sleep: async () => {},
     });
@@ -270,5 +275,384 @@ describe('scripts/lib/firecrawl/ & scripts/research/crawl-firecrawl.mjs', () => 
         { cacheDir: makeTempDir('firecrawl-protect-'), silent: true }
       )
     ).rejects.toThrow(/Refusing to overwrite/i);
+  });
+
+  it('reserves credits synchronously under concurrency=2, rolls back on failure, and rolls over live billing windows accurately', async () => {
+    const { createFirecrawlClient } = await importScript('scripts/lib/firecrawl/index.mjs');
+    const { createQuotaLedger } = await importScript('scripts/lib/firecrawl-guard.mjs');
+
+    // Concurrent reservation: maxCredits=1 with concurrency=2 allows only 1 live fetch
+    const cacheDir = makeTempDir('firecrawl-reserve-');
+    let fetchCalls = 0;
+    const slowFetch = vi.fn(async () => {
+      fetchCalls += 1;
+      await new Promise((r) => setTimeout(r, 20));
+      return makeJsonResponse({
+        success: true,
+        data: { markdown: 'Trent Terrace, Bucknall', metadata: { title: 'Record' } },
+      });
+    });
+
+    const client = createFirecrawlClient({
+      apiKey: 'fc-test-key',
+      cacheDir,
+      maxCredits: 1,
+      concurrency: 2,
+      autoReconcileLiveQuota: false,
+      fetchImpl: slowFetch,
+    });
+
+    const settled = await Promise.allSettled([
+      client.scrape('https://www.thegazette.co.uk/London/issue/40001'),
+      client.scrape('https://www.thegazette.co.uk/London/issue/40002'),
+    ]);
+    expect(settled.filter((s) => s.status === 'fulfilled')).toHaveLength(1);
+    expect(settled.filter((s) => s.status === 'rejected')).toHaveLength(1);
+    expect(fetchCalls).toBe(1);
+    expect(client.ledger.getSummary().reservedCredits).toBe(0);
+
+    // Failed request releases reserved credits back to 0
+    const failFetch = vi.fn(async () => makeJsonResponse({ error: 'bad request' }, 400));
+    const failClient = createFirecrawlClient({
+      apiKey: 'fc-test-key',
+      cacheDir: makeTempDir('firecrawl-rollback-'),
+      maxCredits: 1,
+      autoReconcileLiveQuota: false,
+      fetchImpl: failFetch,
+    });
+    await expect(
+      failClient.scrape('https://www.thegazette.co.uk/London/issue/40003')
+    ).rejects.toThrow(/HTTP 400/);
+    expect(failClient.ledger.getSummary().creditsUsed).toBe(0);
+    expect(failClient.ledger.getSummary().reservedCredits).toBe(0);
+
+    // Live billing window rollover: 2026-12-12 -> 2027-01-12 does NOT reset on Jan 2, DOES reset on Jan 15
+    let nowMs = Date.parse('2026-12-20T00:00:00.000Z');
+    const ledger = createQuotaLedger({
+      ledgerPath: path.join(makeTempDir('firecrawl-billing-'), 'quota-ledger.json'),
+      now: () => nowMs,
+    });
+    ledger.reconcileLiveQuota({
+      remainingCredits: 400,
+      planCredits: 1000,
+      billingPeriodStart: '2026-12-12T00:00:00.000Z',
+      billingPeriodEnd: '2027-01-12T00:00:00.000Z',
+    });
+    expect(ledger.getSummary().creditsUsed).toBe(600);
+
+    nowMs = Date.parse('2027-01-02T00:00:00.000Z');
+    expect(ledger.getSummary().creditsUsed).toBe(600);
+    expect(ledger.getSummary().billingPeriodEnd).toBe('2027-01-12T00:00:00.000Z');
+
+    nowMs = Date.parse('2027-01-15T00:00:00.000Z');
+    const rolled = ledger.getSummary();
+    expect(rolled.creditsUsed).toBe(0);
+    expect(rolled.billingPeriodStart).toBe('2027-01-12T00:00:00.000Z');
+    expect(rolled.billingPeriodEnd).toBe('2027-02-12T00:00:00.000Z');
+  });
+
+  it('reconciles live credit & token usage by default, enforces safetyReserveTokens, and skips reconcile on 100% cache hit', async () => {
+    const { createFirecrawlClient } = await importScript('scripts/lib/firecrawl/index.mjs');
+    const { parseArgs } = await importScript('scripts/research/crawl-firecrawl.mjs');
+    const cacheDir = makeTempDir('firecrawl-live-quota-');
+
+    const defaultOpts = parseArgs(['--url', 'https://www.thegazette.co.uk/London/issue/1']);
+    expect(defaultOpts.liveQuotaCheck).toBe(true);
+    expect(defaultOpts.safetyReserveCredits).toBe(10);
+
+    const skippedOpts = parseArgs([
+      '--url',
+      'https://www.thegazette.co.uk/London/issue/1',
+      '--skip-live-quota-check',
+      '--safety-reserve',
+      '25',
+    ]);
+    expect(skippedOpts.liveQuotaCheck).toBe(false);
+    expect(skippedOpts.safetyReserveCredits).toBe(25);
+
+    const noCheckOpts = parseArgs([
+      '--url',
+      'https://www.thegazette.co.uk/London/issue/1',
+      '--no-live-quota-check',
+    ]);
+    expect(noCheckOpts.liveQuotaCheck).toBe(false);
+
+    const calledEndpoints: string[] = [];
+    const mockFetch = vi.fn(async (url: string) => {
+      const pathname = new URL(url).pathname;
+      calledEndpoints.push(pathname);
+      if (pathname === '/v1/team/credit-usage') {
+        return makeJsonResponse({
+          success: true,
+          data: {
+            remainingCredits: 800,
+            planCredits: 1000,
+            billingPeriodStart: '2026-06-10T00:00:00.000Z',
+            billingPeriodEnd: '2026-07-10T00:00:00.000Z',
+          },
+        });
+      }
+      if (pathname === '/v1/team/token-usage') {
+        return makeJsonResponse({
+          success: true,
+          data: { remaining_tokens: 12000, plan_tokens: 15000 },
+        });
+      }
+      return makeJsonResponse({
+        success: true,
+        tokensUsed: 150,
+        data: {
+          claims: ['Caldon Canal served Bucknall in 1777.'],
+          dates: ['1777'],
+          names: [],
+          localities: ['Bucknall', 'Caldon Canal'],
+          primaryCitations: ['D4452/2/3/1/1'],
+        },
+      });
+    });
+
+    const client = createFirecrawlClient({
+      apiKey: 'fc-test-key',
+      cacheDir,
+      safetyReserveCredits: 10,
+      safetyReserveTokens: 500,
+      fetchImpl: mockFetch,
+      sleep: async () => {},
+    });
+
+    await client.extract('https://www.thegazette.co.uk/London/issue/50001');
+    expect(calledEndpoints).toEqual([
+      '/v1/team/credit-usage',
+      '/v1/team/token-usage',
+      '/v1/extract',
+    ]);
+    expect(client.ledger.getSummary().safetyReserveTokens).toBe(500);
+    expect(client.ledger.getSummary().extractTokensUsed).toBe(3150);
+
+    // Second client pointing at the same warm cache dir makes ZERO network calls (no live quota check)
+    const zeroFetch = vi.fn();
+    const warmClient = createFirecrawlClient({
+      apiKey: 'fc-test-key',
+      cacheDir,
+      fetchImpl: zeroFetch,
+    });
+    const batch = await warmClient.processBatch(
+      ['https://www.thegazette.co.uk/London/issue/50001'],
+      { mode: 'extract' }
+    );
+    expect(batch.cacheHits).toBe(1);
+    expect(zeroFetch).not.toHaveBeenCalled();
+  });
+
+  it('isolates per-URL 404 failures, halts early on HTTP 402 preserving drafts, and filters template URLs', async () => {
+    const { createFirecrawlClient } = await importScript('scripts/lib/firecrawl/index.mjs');
+    const { collectAllowlistedRepoUrls, runFirecrawlCli } = await importScript(
+      'scripts/research/crawl-firecrawl.mjs'
+    );
+
+    // Allowlisted collector must never return tile/template URLs
+    const allowlisted = collectAllowlistedRepoUrls();
+    expect(allowlisted.some((a: { url: string }) => /\$\{|\{[zxy]\}/i.test(a.url))).toBe(false);
+
+    // Per-URL 404 isolation + template URL rejection
+    const cacheDir = makeTempDir('firecrawl-isolate-');
+    const outPath = path.join(cacheDir, 'partial-out.json');
+    const mockFetch = vi.fn(async (_url: string, init?: RequestInit) => {
+      const body = JSON.parse(String(init?.body ?? '{}'));
+      if (body.url.includes('missing-404')) {
+        return makeJsonResponse({ error: 'Not found' }, 404);
+      }
+      return makeJsonResponse({
+        success: true,
+        data: {
+          markdown: '16 Trent Terrace, Leek Road, Bucknall, ST1 6AT.',
+          metadata: { title: 'Valid Bucknall Record' },
+        },
+      });
+    });
+
+    const report = await runFirecrawlCli(
+      [
+        '--url',
+        'https://www.thegazette.co.uk/London/issue/ok-1',
+        '--url',
+        'https://www.thegazette.co.uk/London/issue/missing-404',
+        '--url',
+        // biome-ignore lint/suspicious/noTemplateCurlyInString: intentionally testing literal template URL rejection
+        'https://maps.example.org/tiles/${z}/${x}/${y}.png',
+        '--skip-live-quota-check',
+        '--out',
+        outPath,
+      ],
+      { apiKey: 'fc-test-key', cacheDir, fetchImpl: mockFetch, sleep: async () => {}, silent: true }
+    );
+
+    expect(report.drafts).toHaveLength(1);
+    expect(report.failed).toHaveLength(1);
+    expect(report.halted).toBe(false);
+    expect(
+      report.rejected.some((r: { reasons: string[] }) =>
+        r.reasons.some((reason) => reason.startsWith('template_url:'))
+      )
+    ).toBe(true);
+    expect(fs.existsSync(outPath)).toBe(true);
+    const saved = JSON.parse(fs.readFileSync(outPath, 'utf8'));
+    expect(saved.drafts).toHaveLength(1);
+    expect(saved.failed).toHaveLength(1);
+
+    // Fatal HTTP 402 halts batch early and preserves earlier completed draft
+    let callIdx = 0;
+    const fetch402 = vi.fn(async () => {
+      callIdx += 1;
+      if (callIdx === 1) {
+        return makeJsonResponse({
+          success: true,
+          data: {
+            markdown: '16 Trent Terrace, Leek Road, Bucknall.',
+            metadata: { title: 'First OK' },
+          },
+        });
+      }
+      return makeJsonResponse({ error: 'Payment required' }, 402);
+    });
+
+    const client402 = createFirecrawlClient({
+      apiKey: 'fc-test-key',
+      cacheDir: makeTempDir('firecrawl-halt402-'),
+      concurrency: 1,
+      autoReconcileLiveQuota: false,
+      fetchImpl: fetch402,
+      sleep: async () => {},
+    });
+    const batch402 = await client402.processBatch([
+      'https://www.thegazette.co.uk/London/issue/first-ok',
+      'https://www.thegazette.co.uk/London/issue/second-402',
+      'https://www.thegazette.co.uk/London/issue/third-skipped',
+    ]);
+    expect(batch402.drafts).toHaveLength(1);
+    expect(batch402.halted).toBe(true);
+    expect(batch402.haltReason).toMatch(/402/);
+    expect(fetch402).toHaveBeenCalledTimes(2);
+  });
+
+  it('rejects non-JSON and success=false 2xx payloads without caching, hashes extract schemas deeply, polls async extract jobs, and enforces direct slot handoff', async () => {
+    const { createFirecrawlClient, createSlotPool } = await importScript(
+      'scripts/lib/firecrawl/index.mjs'
+    );
+
+    // 1. Direct slot handoff prevents >2 active under same-turn microtask race
+    const pool = createSlotPool(2);
+    let active = 0;
+    let peak = 0;
+    let releaseFirst!: () => void;
+    const firstGate = new Promise<void>((r) => {
+      releaseFirst = r;
+    });
+    const runJob = (waitForGate: boolean) =>
+      pool.run(async () => {
+        active += 1;
+        peak = Math.max(peak, active);
+        if (waitForGate) await firstGate;
+        else await new Promise((r) => setTimeout(r, 15));
+        active -= 1;
+      });
+    const p1 = runJob(true);
+    const p2 = runJob(false);
+    const p3 = runJob(false); // queued waiter
+    releaseFirst();
+    const p4 = runJob(false); // arrives in same turn as releaseFirst()
+    await Promise.all([p1, p2, p3, p4]);
+    expect(peak).toBeLessThanOrEqual(2);
+    expect(pool.activeCount).toBe(0);
+
+    // 2. Non-JSON 2xx & success:false 2xx are rejected and NEVER cached
+    const badDir = makeTempDir('firecrawl-bad2xx-');
+    const htmlFetch = vi.fn(
+      async () => new Response('<html>Cloudflare challenge</html>', { status: 200 })
+    );
+    const htmlClient = createFirecrawlClient({
+      apiKey: 'fc-test-key',
+      cacheDir: badDir,
+      autoReconcileLiveQuota: false,
+      fetchImpl: htmlFetch,
+    });
+    await expect(
+      htmlClient.scrape('https://www.thegazette.co.uk/London/issue/html200')
+    ).rejects.toThrow(/non-JSON/i);
+    expect(
+      htmlClient.cache.hasFresh('https://www.thegazette.co.uk/London/issue/html200', {
+        mode: 'scrape',
+        formats: ['markdown'],
+        onlyMainContent: true,
+      })
+    ).toBe(false);
+
+    const falseFetch = vi.fn(async () =>
+      makeJsonResponse({ success: false, error: 'Scrape failed' }, 200)
+    );
+    const falseClient = createFirecrawlClient({
+      apiKey: 'fc-test-key',
+      cacheDir: makeTempDir('firecrawl-false2xx-'),
+      autoReconcileLiveQuota: false,
+      fetchImpl: falseFetch,
+    });
+    await expect(
+      falseClient.scrape('https://www.thegazette.co.uk/London/issue/false200')
+    ).rejects.toThrow(/Scrape failed/i);
+
+    // 3. Schema hashing differentiates schemas & polls async /v1/extract/{id}
+    const extractDir = makeTempDir('firecrawl-async-extract-');
+    let extractPosts = 0;
+    let extractPolls = 0;
+    const asyncExtractFetch = vi.fn(async (url: string, init?: RequestInit) => {
+      const pathname = new URL(url).pathname;
+      if (pathname === '/v1/extract' && init?.method === 'POST') {
+        extractPosts += 1;
+        return makeJsonResponse({ success: true, id: `job-${extractPosts}`, status: 'processing' });
+      }
+      if (pathname.startsWith('/v1/extract/job-')) {
+        extractPolls += 1;
+        return makeJsonResponse({
+          success: true,
+          status: 'completed',
+          tokensUsed: 80,
+          data: { claims: [`Extracted job ${extractPosts}`] },
+        });
+      }
+      return makeJsonResponse({ error: 'unexpected' }, 404);
+    });
+
+    const extractClient = createFirecrawlClient({
+      apiKey: 'fc-test-key',
+      cacheDir: extractDir,
+      autoReconcileLiveQuota: false,
+      extractPollIntervalMs: 0,
+      fetchImpl: asyncExtractFetch,
+      sleep: async () => {},
+    });
+
+    const schemaA = { type: 'object', properties: { claims: { type: 'array' } } };
+    const schemaAReordered = { properties: { claims: { type: 'array' } }, type: 'object' };
+    const schemaB = { type: 'object', properties: { names: { type: 'array' } } };
+
+    const r1 = await extractClient.extract('https://www.thegazette.co.uk/London/issue/60001', {
+      schema: schemaA,
+    });
+    expect(r1.fromCache).toBe(false);
+    expect(extractPolls).toBe(1);
+
+    // Reordered keys produce identical schema hash -> cache hit
+    const r2 = await extractClient.extract('https://www.thegazette.co.uk/London/issue/60001', {
+      schema: schemaAReordered,
+    });
+    expect(r2.fromCache).toBe(true);
+    expect(extractPosts).toBe(1);
+
+    // Different schema produces distinct schema hash -> cache miss
+    const r3 = await extractClient.extract('https://www.thegazette.co.uk/London/issue/60001', {
+      schema: schemaB,
+    });
+    expect(r3.fromCache).toBe(false);
+    expect(extractPosts).toBe(2);
   });
 });

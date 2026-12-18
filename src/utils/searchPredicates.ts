@@ -10,6 +10,7 @@ import type {
   MapLandmark,
   StatutoryHeritageRecord,
 } from '../data/mapData';
+import type { SecondaryLeadRecord } from '../data/secondaryLeadsData';
 import type {
   ChecklistItem,
   GalleryItem,
@@ -312,6 +313,32 @@ export function matchesExcludedHomonymQuery(
 ): boolean {
   if (!normalizedQuery) return true;
   return matchesQueryText(getExcludedHomonymSearchText(homonym), normalizedQuery);
+}
+
+export function getSecondaryLeadSearchText(lead: SecondaryLeadRecord): string {
+  const refsText = lead.citedPrimaryReferences
+    .map((ref) => `${ref.repository} ${ref.reference} ${ref.notes ?? ''}`)
+    .join(' ');
+  return [
+    lead.sourceTitle,
+    lead.sourceCategory,
+    lead.claims.join(' '),
+    lead.dates.join(' '),
+    lead.personalNames.join(' '),
+    lead.placeNames.join(' '),
+    lead.localityTags.join(' '),
+    refsText,
+    lead.notes ?? '',
+    'secondary lead unverified',
+  ].join(' ');
+}
+
+export function matchesSecondaryLeadQuery(
+  lead: SecondaryLeadRecord,
+  normalizedQuery: string
+): boolean {
+  if (!normalizedQuery) return true;
+  return matchesQueryText(getSecondaryLeadSearchText(lead), normalizedQuery);
 }
 
 export const TERRACE_CENTRAL_PASSAGE_SEARCH_TEXT =

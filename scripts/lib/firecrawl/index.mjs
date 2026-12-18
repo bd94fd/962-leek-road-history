@@ -1,4 +1,5 @@
 export {
+  CircuitBreakerOpenError,
   createFirecrawlClient,
   createSlotPool,
   DEFAULT_CORRIDOR_EXTRACT_PROMPT,

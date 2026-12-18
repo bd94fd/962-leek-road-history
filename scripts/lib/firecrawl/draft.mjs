@@ -7,6 +7,7 @@ import crypto from 'node:crypto';
 import { loadDefinedSourceIds } from '../../validate-records.mjs';
 import {
   isDisallowedUrl,
+  isExcludedBankruptcyReference,
   isExcludedHomonym,
   isExcludedTnaId,
   validateCandidateSecondaryLead,
@@ -160,7 +161,10 @@ export function buildFirecrawlDraft(result, options = {}) {
     gateReasons.push(`disallowed_domain: ${canonicalUrl}`);
   }
   if (isExcludedHomonym(title) || isExcludedHomonym(rawText)) {
-    gateReasons.push('excluded_homonym: matched Norton Green / Ball Lane / ST6 8PE / Lincolnshire');
+    gateReasons.push('excluded_homonym: matched excluded homonym or off-corridor locality');
+  }
+  if (isExcludedBankruptcyReference(title) || isExcludedBankruptcyReference(rawText)) {
+    gateReasons.push('excluded_bankruptcy: matched blocked or modern personal bankruptcy notice');
   }
   if (isExcludedTnaId(canonicalUrl) || isExcludedTnaId(rawText)) {
     gateReasons.push('excluded_tna_id: matched blocked Lincolnshire TNA Discovery ID');

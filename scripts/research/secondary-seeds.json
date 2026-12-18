@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "description": "Curated secondary local-history, heritage, parish, society, and regional article seed URLs covering all 9 Stoke-on-Trent eastern corridor localities. Harvested leads are strictly quarantined for manual verification.",
+  "description": "Curated secondary local-history, heritage, parish, society, and regional article seed URLs covering all 9 Stoke-on-Trent eastern corridor localities and all 5 source categories (including live RSS). Harvested leads are strictly quarantined for manual verification.",
   "corridorLocalities": [
     "962 Leek Road",
     "Trent Terrace",
@@ -13,6 +13,22 @@
     "Caldon Canal"
   ],
   "seeds": [
+    {
+      "id": "vch_staffs_vol3_hulton_abbey",
+      "title": "British History Online — VCH Staffordshire Vol. 3 pp. 235–237 (Hulton Abbey)",
+      "url": "https://www.british-history.ac.uk/vch/staffs/vol3/pp235-237",
+      "type": "html",
+      "sourceCategory": "heritage_site",
+      "localities": ["Abbey Hulton", "Carmountside", "Bucknall"]
+    },
+    {
+      "id": "vch_staffs_vol8_hanley_buildings_manors",
+      "title": "British History Online — VCH Staffordshire Vol. 8 pp. 142–154 (Hanley: Buildings, manors and estates)",
+      "url": "https://www.british-history.ac.uk/vch/staffs/vol8/pp142-154",
+      "type": "html",
+      "sourceCategory": "heritage_site",
+      "localities": ["Birches Head", "Bucknall", "Trent Terrace", "962 Leek Road"]
+    },
     {
       "id": "vch_staffs_vol8_hanley_churches",
       "title": "British History Online — VCH Staffordshire Vol. 8 pp. 154–157 (Hanley: Churches)",
@@ -30,6 +46,14 @@
       "localities": ["Birches Head", "Bucknall", "Trent Terrace", "962 Leek Road"]
     },
     {
+      "id": "vch_staffs_vol8_stoke_buildings_manors",
+      "title": "British History Online — VCH Staffordshire Vol. 8 pp. 173–188 (Stoke-upon-Trent: Buildings, manors and estates)",
+      "url": "https://www.british-history.ac.uk/vch/staffs/vol8/pp173-188",
+      "type": "html",
+      "sourceCategory": "heritage_site",
+      "localities": ["Bucknall", "Trent Terrace", "962 Leek Road", "Caldon Canal"]
+    },
+    {
       "id": "vch_staffs_vol8_stoke_churches",
       "title": "British History Online — VCH Staffordshire Vol. 8 pp. 188–194 (Stoke-upon-Trent: Churches)",
       "url": "https://www.british-history.ac.uk/vch/staffs/vol8/pp188-194",
@@ -38,12 +62,28 @@
       "localities": ["Bucknall", "Birches Head", "Abbey Hulton"]
     },
     {
-      "id": "vch_staffs_vol8_norton_milton",
-      "title": "British History Online — VCH Staffordshire Vol. 8 pp. 247–252 (Norton-in-the-Moors & Milton)",
+      "id": "vch_staffs_vol8_hulton_lordship",
+      "title": "British History Online — VCH Staffordshire Vol. 8 pp. 247–252 (Lordship & Manor of Hulton)",
       "url": "https://www.british-history.ac.uk/vch/staffs/vol8/pp247-252",
       "type": "html",
       "sourceCategory": "heritage_site",
-      "localities": ["Milton", "Foxley", "Caldon Canal"]
+      "localities": ["Abbey Hulton", "Milton", "Foxley", "Carmountside", "Caldon Canal"]
+    },
+    {
+      "id": "vch_staffs_vol8_nonconformity",
+      "title": "British History Online — VCH Staffordshire Vol. 8 pp. 276–307 (Nonconformity)",
+      "url": "https://www.british-history.ac.uk/vch/staffs/vol8/pp276-307",
+      "type": "html",
+      "sourceCategory": "heritage_site",
+      "localities": ["Bucknall", "Milton", "Carmountside", "Birches Head"]
+    },
+    {
+      "id": "vch_staffs_vol8_schools",
+      "title": "British History Online — VCH Staffordshire Vol. 8 pp. 307–328 (Schools)",
+      "url": "https://www.british-history.ac.uk/vch/staffs/vol8/pp307-328",
+      "type": "html",
+      "sourceCategory": "heritage_site",
+      "localities": ["Bucknall", "Milton", "Abbey Hulton", "Birches Head", "Carmountside"]
     },
     {
       "id": "potteries_abbey_hulton_district",
@@ -51,15 +91,39 @@
       "url": "https://www.thepotteries.org/districts/004.htm",
       "type": "html",
       "sourceCategory": "heritage_site",
-      "localities": ["Abbey Hulton", "Carmountside"]
+      "localities": ["Abbey Hulton", "Carmountside", "Foxley", "Birches Head"]
+    },
+    {
+      "id": "potteries_milton_district",
+      "title": "thepotteries.org — Milton District Overview",
+      "url": "https://www.thepotteries.org/districts/005.htm",
+      "type": "html",
+      "sourceCategory": "heritage_site",
+      "localities": ["Milton", "Foxley", "Caldon Canal"]
     },
     {
       "id": "potteries_abbey_hulton_streets",
-      "title": "thepotteries.org — Abbey Hulton Streets",
+      "title": "thepotteries.org — Abbey Hulton Streets (Trent Terrace & Abbey Terrace)",
       "url": "https://www.thepotteries.org/streets/abbey_hulton.htm",
       "type": "html",
       "sourceCategory": "heritage_site",
-      "localities": ["Abbey Hulton", "Carmountside"]
+      "localities": ["Abbey Hulton", "Carmountside", "Trent Terrace", "962 Leek Road"]
+    },
+    {
+      "id": "potteries_bucknall_streets",
+      "title": "thepotteries.org — Bucknall Streets (1950s Renamings)",
+      "url": "https://www.thepotteries.org/streets/bucknall.htm",
+      "type": "html",
+      "sourceCategory": "heritage_site",
+      "localities": ["Bucknall", "Trent Terrace", "962 Leek Road"]
+    },
+    {
+      "id": "potteries_milton_streets",
+      "title": "thepotteries.org — Milton Streets (1950s Renamings)",
+      "url": "https://www.thepotteries.org/streets/milton.htm",
+      "type": "html",
+      "sourceCategory": "heritage_site",
+      "localities": ["Milton", "Foxley", "Caldon Canal"]
     },
     {
       "id": "potteries_abbey_hulton_listed",
@@ -70,12 +134,60 @@
       "localities": ["Abbey Hulton"]
     },
     {
-      "id": "vch_staffs_vol8_hanley_bucknall",
-      "title": "British History Online — VCH Staffordshire Vol. 8 (Hanley, Bucknall, Abbey Hulton, Milton)",
-      "url": "https://www.british-history.ac.uk/vch/staffs/vol8/pp142-173",
+      "id": "red_haired_stokie_rss",
+      "title": "The Red Haired Stokie — Staffordshire Local History Blog RSS Feed",
+      "url": "https://www.theredhairedstokie.co.uk/feed/",
+      "type": "rss",
+      "sourceCategory": "local_blog",
+      "localities": ["Abbey Hulton", "Bucknall", "Birches Head", "Carmountside", "Caldon Canal"]
+    },
+    {
+      "id": "bucknall_online_past_present",
+      "title": "Our Bucknall — Past & Present Local History Blog",
+      "url": "https://www.bucknallonline.co.uk/past-present",
       "type": "html",
-      "sourceCategory": "heritage_site",
-      "localities": ["Bucknall", "Abbey Hulton", "Milton", "Birches Head", "Carmountside", "Foxley"]
+      "sourceCategory": "local_blog",
+      "localities": ["Bucknall", "Trent Terrace", "962 Leek Road"]
+    },
+    {
+      "id": "bucknall_online_history",
+      "title": "Our Bucknall — Village & Colliery History",
+      "url": "https://www.bucknallonline.co.uk/history",
+      "type": "html",
+      "sourceCategory": "local_blog",
+      "localities": ["Bucknall", "Trent Terrace", "962 Leek Road"]
+    },
+    {
+      "id": "acny_bucknall_st_mary",
+      "title": "A Church Near You — St Mary the Virgin, Bucknall (ST2 9BJ)",
+      "url": "https://www.achurchnearyou.com/church/4187/",
+      "type": "html",
+      "sourceCategory": "parish_page",
+      "localities": ["Bucknall", "Trent Terrace", "962 Leek Road"]
+    },
+    {
+      "id": "acny_milton_st_philip_james",
+      "title": "A Church Near You — St Philip & St James, Leek Road, Milton (ST2 7AJ)",
+      "url": "https://www.achurchnearyou.com/church/4400/",
+      "type": "html",
+      "sourceCategory": "parish_page",
+      "localities": ["Milton", "Foxley"]
+    },
+    {
+      "id": "genuki_bucknall_cum_bagnall",
+      "title": "GENUKI — Bucknall-cum-Bagnall Parish Guide & Registers",
+      "url": "https://www.genuki.org.uk/big/eng/STS/BucknallCumBagnall",
+      "type": "html",
+      "sourceCategory": "parish_page",
+      "localities": ["Bucknall", "Abbey Hulton"]
+    },
+    {
+      "id": "genuki_norton_in_the_moors",
+      "title": "GENUKI — Norton-in-the-Moors & Milton Parish Guide",
+      "url": "https://www.genuki.org.uk/big/eng/STS/NortonInTheMoors",
+      "type": "html",
+      "sourceCategory": "parish_page",
+      "localities": ["Milton", "Foxley", "Abbey Hulton"]
     },
     {
       "id": "caldon_uttoxeter_canal_trust",
@@ -92,6 +204,46 @@
       "type": "html",
       "sourceCategory": "society_page",
       "localities": ["Caldon Canal", "Milton", "Foxley", "Birches Head"]
+    },
+    {
+      "id": "potteries_heritage_society_abbey_hulton",
+      "title": "Potteries Heritage Society — Abbey Hulton",
+      "url": "https://potteries.org.uk/abbey-hulton",
+      "type": "html",
+      "sourceCategory": "society_page",
+      "localities": ["Abbey Hulton", "Carmountside"]
+    },
+    {
+      "id": "ukbmd_leek_rd",
+      "title": "UKBMD — Leek Registration District (Pre-1965 Milton & Foxley BMD)",
+      "url": "https://www.ukbmd.org.uk/reg/districts/leek.html",
+      "type": "html",
+      "sourceCategory": "society_page",
+      "localities": ["Milton", "Foxley"]
+    },
+    {
+      "id": "potteries_fred_hughes_milton",
+      "title": "thepotteries.org — Fred Hughes City Limits: Milton",
+      "url": "https://www.thepotteries.org/city_limits/010.htm",
+      "type": "html",
+      "sourceCategory": "regional_article",
+      "localities": ["Milton", "Foxley", "Caldon Canal"]
+    },
+    {
+      "id": "potteries_fred_hughes_hulton",
+      "title": "thepotteries.org — Fred Hughes Lost Roads: Hulton Abbey",
+      "url": "https://www.thepotteries.org/walks/lost_roads/17_hulton.htm",
+      "type": "html",
+      "sourceCategory": "regional_article",
+      "localities": ["Abbey Hulton", "Birches Head", "Carmountside"]
+    },
+    {
+      "id": "bbc_stoke_carmountside_cemetery",
+      "title": "BBC News Stoke & Staffordshire — Carmountside Cemetery Expansion (2023)",
+      "url": "https://www.bbc.co.uk/news/uk-england-stoke-staffordshire-67122005",
+      "type": "html",
+      "sourceCategory": "regional_article",
+      "localities": ["Carmountside", "Abbey Hulton", "Milton"]
     }
   ]
 }

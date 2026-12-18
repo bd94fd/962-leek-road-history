@@ -220,4 +220,165 @@ describe('Secondary seed harvester, OCR draft schema alignment & secondaryLeads.
     );
     expect(deriveHistorySource).not.toContain('secondaryLeads');
   });
+
+  it('rejects HTTP 404/500 responses and 0-locality pages, and strips boilerplate + decodes hex entities + extracts names & archive refs', async () => {
+    const { runSecondaryHarvester, stripTags, decodeHtmlEntities, extractCitedReferences } =
+      await importScript('scripts/research/discover-secondary-leads.mjs');
+
+    // Boilerplate stripping & hex entity decoding
+    const cleaned = stripTags(
+      '<header><nav>Skip to content Menu</nav></header><main><p>Bucknall&#x2019;s wharf &#x2013; John &amp; Sons</p></main><footer>Copyright 2026</footer>'
+    );
+    expect(cleaned).not.toContain('Skip to content');
+    expect(cleaned).not.toContain('Copyright 2026');
+    expect(cleaned).toContain('Bucknall’s wharf – John & Sons');
+    expect(decodeHtmlEntities('&#x2019;&#x2014;&#39;')).toBe("’—'");
+
+    // Expanded archive reference extraction (TNA PROB/C/E, NHLE, HMLR SF, OS sheet)
+    const refs = extractCitedReferences(
+      'See TNA PROB 11/2045, C 13/120, E 179/177, Historic England 1297942, HMLR SF123456, and OS Staffordshire XII.14.'
+    );
+    const refText = refs.map((r: { reference: string }) => r.reference).join(' | ');
+    expect(refText).toContain('PROB 11/2045');
+    expect(refText).toContain('SF123456');
+    expect(refText).toContain('Staffordshire XII.14');
+
+    const tmpDir = makeTempDir('sec-harvester-hardened-');
+    const seedsPath = path.join(tmpDir, 'seeds.json');
+    const cacheDir = path.join(tmpDir, 'cache');
+
+    fs.writeFileSync(
+      seedsPath,
+      JSON.stringify({
+        seeds: [
+          {
+            id: 'dead_404',
+            title: 'Missing Page',
+            url: 'https://example-heritage.org.uk/missing-404',
+            type: 'html',
+            sourceCategory: 'heritage_site',
+            localities: ['Bucknall'],
+          },
+          {
+            id: 'off_topic_page',
+            title: 'Off Topic Page',
+            url: 'https://example-heritage.org.uk/unrelated',
+            type: 'html',
+            sourceCategory: 'local_blog',
+            localities: ['Bucknall'],
+          },
+          {
+            id: 'rich_corridor_page',
+            title: 'Bucknall Rich Page',
+            url: 'https://example-heritage.org.uk/rich-bucknall',
+            type: 'html',
+            sourceCategory: 'heritage_site',
+            localities: ['Bucknall'],
+          },
+        ],
+      }),
+      'utf8'
+    );
+
+    const mockFetch = vi.fn(async (url: string) => {
+      if (url.includes('missing-404')) {
+        return new Response('Not Found', { status: 404, headers: { 'content-type': 'text/html' } });
+      }
+      if (url.includes('unrelated')) {
+        return new Response(
+          '<html><head><title>Cornish Tin Mines</title></head><body><p>A guide to Penzance and St Ives tin mining in 1840.</p></body></html>',
+          { status: 200, headers: { 'content-type': 'text/html' } }
+        );
+      }
+      return new Response(
+        '<html><head><title>Bucknall &amp; Abbey Hulton Notes</title></head><body><nav>Home About Contact</nav><article><p>In 1891 the wharf was built by Hugh Henshall and surveyed by Mr. Thomas Lockett near Bucknall and Abbey Hulton on the Caldon Canal (TNA PROB 11/2045).</p></article><footer>Site Footer</footer></body></html>',
+        { status: 200, headers: { 'content-type': 'text/html' } }
+      );
+    });
+
+    const report = await runSecondaryHarvester([], {
+      seedsPath,
+      cacheDir,
+      fetchImpl: mockFetch,
+      sleep: async () => {},
+      silent: true,
+    });
+
+    expect(report.leads).toHaveLength(1);
+    expect(report.leads[0].personalNames.length).toBeGreaterThan(0);
+    expect(report.leads[0].placeNames).toContain('Bucknall');
+    expect(
+      report.rejected.some((r: { rejectionReason?: string }) => r.rejectionReason === 'http_error')
+    ).toBe(true);
+    expect(
+      report.rejected.some(
+        (r: { rejectionReason?: string }) => r.rejectionReason === 'no_corridor_locality_match'
+      )
+    ).toBe(true);
+  });
+
+  it('maintains verified secondaryLeads.json & secondary-seeds.json coverage across all 5 categories, 9 localities, RSS seed, and check-links scanning', async () => {
+    const { collectRepoExternalLinks } = await importScript('scripts/check-links.mjs');
+    const seedsData = JSON.parse(
+      fs.readFileSync(path.join(REPO_ROOT, 'scripts', 'research', 'secondary-seeds.json'), 'utf8')
+    );
+    const leadsData = JSON.parse(
+      fs.readFileSync(path.join(REPO_ROOT, 'src', 'data', 'secondaryLeads.json'), 'utf8')
+    );
+
+    // No dead VCH pp142-173 URLs remain in seeds or leads
+    expect(seedsData.seeds.some((s: { url: string }) => s.url.includes('pp142-173'))).toBe(false);
+    expect(
+      leadsData.leads.some((l: { sourceUrl: string }) => l.sourceUrl.includes('pp142-173'))
+    ).toBe(false);
+
+    // At least one live RSS seed exists
+    expect(seedsData.seeds.some((s: { type: string }) => s.type === 'rss')).toBe(true);
+
+    // All 5 source categories and all 9 localities are represented in secondaryLeads.json
+    const categories = new Set(
+      leadsData.leads.map((l: { sourceCategory: string }) => l.sourceCategory)
+    );
+    for (const cat of [
+      'local_blog',
+      'heritage_site',
+      'parish_page',
+      'society_page',
+      'regional_article',
+    ]) {
+      expect(categories.has(cat)).toBe(true);
+    }
+
+    const localities = new Set(
+      leadsData.leads.flatMap((l: { localityTags: string[] }) => l.localityTags)
+    );
+    for (const loc of [
+      '962 Leek Road',
+      'Trent Terrace',
+      'Milton',
+      'Abbey Hulton',
+      'Bucknall',
+      'Birches Head',
+      'Carmountside',
+      'Foxley',
+      'Caldon Canal',
+    ]) {
+      expect(localities.has(loc)).toBe(true);
+    }
+
+    // 100% quarantine compliance (no promoted leads in secondaryLeads.json)
+    for (const lead of leadsData.leads) {
+      expect(lead.evidenceConfidence).toBe('unconfirmed');
+      expect(['unverified', 'in_review', 'rejected']).toContain(lead.verificationStatus);
+      expect(lead.promotedRecordId ?? null).toBeNull();
+    }
+
+    // check-links scans scripts/research/secondary-seeds.json
+    const { externalLinks } = collectRepoExternalLinks(REPO_ROOT);
+    expect(
+      externalLinks.some((item: { location: string }) =>
+        item.location.includes('secondary-seeds.json')
+      )
+    ).toBe(true);
+  });
 });

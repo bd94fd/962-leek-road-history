@@ -291,6 +291,7 @@ export function collectRepoExternalLinks(rootDir = ROOT) {
   const commonsSourcesPath = path.join(rootDir, 'src', 'data', 'commonsSources.json');
   const pastTrackSourcesPath = path.join(rootDir, 'src', 'data', 'pastTrackSources.json');
   const secondaryLeadsPath = path.join(rootDir, 'src', 'data', 'secondaryLeads.json');
+  const secondarySeedsPath = path.join(rootDir, 'scripts', 'research', 'secondary-seeds.json');
   const heroManifestPath = path.join(rootDir, 'src', 'data', 'heroManifest.json');
   const exploreMediaPath = path.join(rootDir, 'src', 'data', 'exploreMedia.json');
   const archivalRecordsPath = path.join(rootDir, 'src', 'data', 'archivalRecords.json');
@@ -688,6 +689,23 @@ export function collectRepoExternalLinks(rootDir = ROOT) {
       });
     } catch (err) {
       addError(`Failed to parse src/data/secondaryLeads.json: ${err.message}`);
+    }
+  }
+
+  if (fs.existsSync(secondarySeedsPath)) {
+    try {
+      const seedsData = JSON.parse(fs.readFileSync(secondarySeedsPath, 'utf8'));
+      const seeds = Array.isArray(seedsData?.seeds) ? seedsData.seeds : [];
+      seeds.forEach((seed, idx) => {
+        if (seed?.url) {
+          validateExternalUrl(
+            seed.url,
+            `scripts/research/secondary-seeds.json[${idx}] (${seed.id ?? 'unknown'}).url`
+          );
+        }
+      });
+    } catch (err) {
+      addError(`Failed to parse scripts/research/secondary-seeds.json: ${err.message}`);
     }
   }
 

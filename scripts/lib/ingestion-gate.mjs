@@ -19,15 +19,39 @@ const DEFAULT_SECONDARY_LEADS_SCHEMA_PATH = path.join(
   'data',
   'secondaryLeads.schema.json'
 );
+const DEFAULT_HOMONYM_EXCLUSIONS_PATH = path.join(
+  REPO_ROOT,
+  'src',
+  'data',
+  'homonymExclusions.json'
+);
 
-export const EXCLUDED_HOMONYM_REGEX =
-  /\bST6\s*8PE\b|\bNorton\s+Green\b|\bBall\s+Lane\b|\bLincolnshire\b|\bLincs\b|\bLindsey\b|\bHorncastle\b/i;
+const HOMONYM_POLICY = JSON.parse(fs.readFileSync(DEFAULT_HOMONYM_EXCLUSIONS_PATH, 'utf8'));
+
+export const HOMONYM_EXCLUSIONS = Object.freeze([...HOMONYM_POLICY.homonymPatterns]);
+
+export const EXCLUDED_HOMONYM_REGEX = new RegExp(HOMONYM_POLICY.homonymPatterns.join('|'), 'i');
 
 export const EXCLUDED_TNA_IDS = Object.freeze(['C6284245', 'C5083351']);
 export const EXCLUDED_TNA_ID_REGEX = new RegExp(`\\b(?:${EXCLUDED_TNA_IDS.join('|')})\\b`, 'i');
 
-export const EXCLUDED_BANKRUPTCY_REGEX =
-  /\blondon_gazette_1975_tanners_rd_23\b|\b(?:issue\/|Issue\s+)46732\b|\bReceiving\s+Order\b|\bDebtor['’]s\s+Petition\b/i;
+export const EXCLUDED_BANKRUPTCY_REGEX = new RegExp(
+  HOMONYM_POLICY.excludedBankruptcyPatterns.join('|'),
+  'i'
+);
+
+const MODERN_PERSONAL_BANKRUPTCY_INDICATOR_REGEX = new RegExp(
+  HOMONYM_POLICY.modernPersonalBankruptcyIndicators.join('|'),
+  'i'
+);
+const MODERN_PERSONAL_BANKRUPTCY_KEYWORD_REGEX = new RegExp(
+  HOMONYM_POLICY.modernPersonalBankruptcyKeywords,
+  'i'
+);
+const MODERN_PERSONAL_BANKRUPTCY_YEAR_REGEX = new RegExp(
+  HOMONYM_POLICY.modernPersonalBankruptcyYearPattern,
+  'i'
+);
 
 export const DISALLOWED_DOMAINS = Object.freeze([
   'wikipedia.org',
@@ -74,8 +98,32 @@ export function isExcludedTnaId(value) {
 }
 
 /**
+ * Returns true if the supplied text references a modern personal insolvency /
+ * bankruptcy notice (Insolvency Act 1986, Individual Insolvency Register, Debt
+ * Relief Order, Bankruptcy Order, or post-1980 bankruptcy/insolvency notices),
+ * while preserving verified 1890–1927 historical trade bankruptcy records.
+ *
+ * @param {unknown} value
+ * @returns {boolean}
+ */
+export function isModernPersonalBankruptcy(value) {
+  if (typeof value !== 'string' || !value.trim()) {
+    return false;
+  }
+  const normalized = value.replace(/\s+/g, ' ');
+  if (MODERN_PERSONAL_BANKRUPTCY_INDICATOR_REGEX.test(normalized)) {
+    return true;
+  }
+  return (
+    MODERN_PERSONAL_BANKRUPTCY_KEYWORD_REGEX.test(normalized) &&
+    MODERN_PERSONAL_BANKRUPTCY_YEAR_REGEX.test(normalized)
+  );
+}
+
+/**
  * Returns true if the supplied text or URL references a blocked personal bankruptcy
- * notice (e.g. London Gazette Issue 46732 / Receiving Order / Debtor's Petition).
+ * notice (e.g. London Gazette Issue 46732, Receiving Order, Debtor's Petition,
+ * or modern post-1980 personal insolvency notices).
  *
  * @param {unknown} value
  * @returns {boolean}
@@ -84,12 +132,14 @@ export function isExcludedBankruptcyReference(value) {
   if (typeof value !== 'string' || !value.trim()) {
     return false;
   }
-  return EXCLUDED_BANKRUPTCY_REGEX.test(value);
+  return EXCLUDED_BANKRUPTCY_REGEX.test(value) || isModernPersonalBankruptcy(value);
 }
 
 /**
- * Returns true if the supplied text references the excluded Norton Green /
- * Ball Lane (ST6 8PE) Trent Terrace homonym. Safely handles null/non-strings.
+ * Returns true if the supplied text references an excluded homonym or
+ * off-corridor neighboring locality (Norton Green / Ball Lane / ST6 8PE,
+ * Lincolnshire, Cambridgeshire, County Carlow, Baddeley Green, Stockton Brook).
+ * Safely handles null/non-strings.
  *
  * @param {unknown} text
  * @returns {boolean}
@@ -101,6 +151,8 @@ export function isExcludedHomonym(text) {
   const normalized = text.replace(/\s+/g, ' ');
   return EXCLUDED_HOMONYM_REGEX.test(normalized);
 }
+
+export const checkHomonymExclusion = isExcludedHomonym;
 
 /**
  * Returns true if the supplied URL points to a disallowed secondary domain
@@ -213,7 +265,7 @@ export function filterResearchRecords(records, options = {}) {
     for (const [field, value] of textEntries) {
       if (isExcludedHomonym(value)) {
         reasons.push(
-          `excluded_homonym (${field}): matched excluded homonym (Norton Green / ST6 8PE / Lincolnshire)`
+          `excluded_homonym (${field}): matched excluded homonym or off-corridor locality`
         );
       }
       if (isExcludedTnaId(value)) {
@@ -221,7 +273,7 @@ export function filterResearchRecords(records, options = {}) {
       }
       if (isExcludedBankruptcyReference(value)) {
         reasons.push(
-          `excluded_bankruptcy (${field}): references blocked personal bankruptcy notice or Issue 46732`
+          `excluded_bankruptcy (${field}): references blocked or modern personal bankruptcy notice`
         );
       }
       if (DISALLOWED_DOMAIN_REGEX.test(value)) {
@@ -372,6 +424,22 @@ export function validateCandidateSecondaryLead(draft, options = {}) {
   const rec = /** @type {Record<string, any>} */ (draft);
   if (typeof rec.sourceUrl === 'string' && isDisallowedUrl(rec.sourceUrl)) {
     errors.push(`$.sourceUrl: disallowed secondary domain in URL "${rec.sourceUrl}"`);
+  }
+
+  // Enforce verificationStatus <-> promotedRecordId parity
+  const hasPromotedRecordId =
+    typeof rec.promotedRecordId === 'string' && rec.promotedRecordId.trim().length > 0;
+  if (rec.verificationStatus === 'promoted' && !hasPromotedRecordId) {
+    const msg =
+      '$.promotedRecordId: verificationStatus "promoted" requires a non-empty promotedRecordId';
+    if (!errors.some((e) => e.includes('promotedRecordId'))) {
+      errors.push(msg);
+    }
+  } else if (rec.verificationStatus !== 'promoted' && rec.promotedRecordId != null) {
+    const msg = `$.promotedRecordId: verificationStatus "${rec.verificationStatus}" must not set promotedRecordId`;
+    if (!errors.some((e) => e.includes('promotedRecordId'))) {
+      errors.push(msg);
+    }
   }
 
   for (const [fieldPath, str] of collectAllNestedStrings(draft, '$')) {

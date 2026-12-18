@@ -84,6 +84,85 @@ describe('scripts/lib/ingestion-gate.mjs — homonym, domain, and candidate sche
     expect(isExcludedHomonym(null)).toBe(false);
     expect(isExcludedHomonym(undefined)).toBe(false);
     expect(isExcludedHomonym(12345)).toBe(false);
+
+    // Wave 54 expanded homonym exclusions (Cambridgeshire, County Carlow, Baddeley Green, Stockton Brook)
+    expect(isExcludedHomonym('Milton, Cambridgeshire')).toBe(true);
+    expect(isExcludedHomonym('Milton, Cambs')).toBe(true);
+    expect(isExcludedHomonym('Abbey Hulton, County Carlow')).toBe(true);
+    expect(isExcludedHomonym('Leek New Road, Baddeley Green')).toBe(true);
+    expect(isExcludedHomonym('Leek New Road, Stockton Brook')).toBe(true);
+    expect(isExcludedHomonym('Bucknall, Lincolnshire')).toBe(true);
+    expect(isExcludedHomonym('Private John Smith, 2nd Battalion Lincolnshire Regiment')).toBe(
+      false
+    );
+  });
+
+  it('filters modern post-2000 personal bankruptcy notices while preserving historical 1890s/1927 bankruptcies', async () => {
+    const { isModernPersonalBankruptcy, isExcludedBankruptcyReference } = await importScript(
+      'scripts/lib/ingestion-gate.mjs'
+    );
+
+    expect(
+      isModernPersonalBankruptcy(
+        'Individual Insolvency Register: Jane Doe, 962 Leek Road, Stoke-on-Trent, Bankruptcy Order 2019'
+      )
+    ).toBe(true);
+    expect(
+      isExcludedBankruptcyReference(
+        'London Gazette Personal Insolvency Notice (2022) — 962 Leek Road, Bucknall'
+      )
+    ).toBe(true);
+
+    // Historical bankruptcies at Trent Terrace (1890-1892 Mary Price, 1927 Thomas Lockett) must be preserved
+    expect(
+      isModernPersonalBankruptcy(
+        'Mary Price, 14 Trent Terrace, Bucknall — Bankruptcy Receiving Order 1890'
+      )
+    ).toBe(false);
+    expect(
+      isExcludedBankruptcyReference(
+        'Thomas Lockett, Trent Terrace, Bucknall — Bankruptcy Discharge 1927'
+      )
+    ).toBe(false);
+  });
+
+  it('enforces verificationStatus <-> promotedRecordId parity in validateCandidateSecondaryLead', async () => {
+    const { validateCandidateSecondaryLead } = await importScript('scripts/lib/ingestion-gate.mjs');
+
+    const baseLead = {
+      id: 'lead_parity_test',
+      sourceCategory: 'local_blog',
+      sourceTitle: 'Bucknall Canal Wharf Notes',
+      sourceUrl: 'https://example-heritage.org.uk/bucknall-wharf',
+      retrievedDate: '2026-06-01',
+      verificationStatus: 'unverified',
+      evidenceConfidence: 'unconfirmed',
+      promotedRecordId: null,
+      claims: ['Caldon Canal wharf served Bucknall collieries.'],
+      dates: ['1850'],
+      personalNames: [],
+      placeNames: ['Bucknall'],
+      localityTags: ['Bucknall'],
+      citedPrimaryReferences: [],
+    };
+
+    expect(validateCandidateSecondaryLead(baseLead).valid).toBe(true);
+
+    const promotedWithoutId = validateCandidateSecondaryLead({
+      ...baseLead,
+      verificationStatus: 'promoted',
+      promotedRecordId: null,
+    });
+    expect(promotedWithoutId.valid).toBe(false);
+    expect(promotedWithoutId.errors.some((e: string) => e.includes('promotedRecordId'))).toBe(true);
+
+    const unverifiedWithId = validateCandidateSecondaryLead({
+      ...baseLead,
+      verificationStatus: 'unverified',
+      promotedRecordId: 'census_1911_no16',
+    });
+    expect(unverifiedWithId.valid).toBe(false);
+    expect(unverifiedWithId.errors.some((e: string) => e.includes('promotedRecordId'))).toBe(true);
   });
 
   it('rejects disallowed domains and subdomains while allowing primary archival domains', async () => {

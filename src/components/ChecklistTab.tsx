@@ -5,6 +5,7 @@ import {
   CircleCheck,
   Copy,
   Download,
+  ExternalLink,
   Lock,
   RotateCcw,
   ShieldExclamationPoint,
@@ -28,6 +29,11 @@ import {
   FOLLOW_UP_TASKS,
   UNCONFIRMED_LEADS,
 } from '../data/checklistData';
+import {
+  SECONDARY_LEAD_CATEGORY_LABELS,
+  SECONDARY_LEADS,
+  type SecondarySourceCategory,
+} from '../data/secondaryLeadsData';
 import { useRecordFocusHandoff } from '../hooks/useRecordFocusHandoff';
 import { useTabSearchQuerySync } from '../hooks/useTabSearchQuerySync';
 import { copyTextToClipboard } from '../utils/citationFormat';
@@ -38,12 +44,14 @@ import {
   getExcludedHomonymRecordId,
   getFollowUpRecordId,
   getLeadRecordId,
+  getSecondaryLeadRecordId,
 } from '../utils/recordIds';
 import {
   matchesChecklistQuery,
   matchesExcludedHomonymQuery,
   matchesFollowUpTaskQuery,
   matchesQueryText,
+  matchesSecondaryLeadQuery,
   matchesUnconfirmedLeadQuery,
   normalizeQuery,
 } from '../utils/searchPredicates';
@@ -87,6 +95,14 @@ function formatRepositoryName(code: string): string {
 function formatLeadStatus(status: string): string {
   if (status === 'transcribed') return 'Transcript found — needs original';
   if (status === 'pending') return 'Awaiting original record';
+  return status;
+}
+
+function formatSecondaryVerificationStatus(status: string): string {
+  if (status === 'unverified') return 'Unverified';
+  if (status === 'in_review') return 'In review';
+  if (status === 'promoted') return 'Promoted';
+  if (status === 'rejected') return 'Rejected';
   return status;
 }
 
@@ -178,6 +194,10 @@ export default function ChecklistTab({
   const [internalQueueTypeFilter, setInternalQueueTypeFilter] = useState<QueueTypeFilter>('all');
   const [internalParishFilter, setInternalParishFilter] = useState<string>('all');
   const [internalRepoFilter, setInternalRepoFilter] = useState<string>('all');
+  const [secondaryLocalityFilter, setSecondaryLocalityFilter] = useState<string>('all');
+  const [secondaryCategoryFilter, setSecondaryCategoryFilter] = useState<
+    'all' | SecondarySourceCategory
+  >('all');
 
   const statusFilter: StatusFilter = controlledStatusFilter ?? internalStatusFilter;
   const queueTypeFilter: QueueTypeFilter = controlledQueueTypeFilter ?? internalQueueTypeFilter;
@@ -241,6 +261,8 @@ export default function ChecklistTab({
       }
       setParishFilter('all');
       setRepoFilter('all');
+      setSecondaryLocalityFilter('all');
+      setSecondaryCategoryFilter('all');
     },
   });
   const listRef = useRef<HTMLDivElement | null>(null);
@@ -380,11 +402,21 @@ export default function ChecklistTab({
     [focusedItemId]
   );
 
+  const focusedSecondaryLead = useMemo(
+    () =>
+      focusedItemId
+        ? (SECONDARY_LEADS.find((lead) => getSecondaryLeadRecordId(lead.id) === focusedItemId) ??
+          null)
+        : null,
+    [focusedItemId]
+  );
+
   const focusedLabel =
     focusedTask?.title ??
     focusedLead?.title ??
     focusedFollowUp?.subject ??
-    (focusedHomonym ? `${focusedHomonym.name} (Excluded Homonym)` : null);
+    (focusedHomonym ? `${focusedHomonym.name} (Excluded Homonym)` : null) ??
+    (focusedSecondaryLead ? `${focusedSecondaryLead.sourceTitle} (Secondary Lead)` : null);
 
   const persistState = useCallback((nextDone: string[], nextNotes: Record<string, string>) => {
     const payload: ChecklistStorageV2 = {
@@ -535,8 +567,34 @@ export default function ChecklistTab({
     return [...set].sort((a, b) => formatRepositoryName(a).localeCompare(formatRepositoryName(b)));
   }, []);
 
+  const secondaryLocalityOptions = useMemo(() => {
+    const set = new Set<string>();
+    for (const lead of SECONDARY_LEADS) {
+      for (const tag of lead.localityTags) {
+        set.add(tag);
+      }
+    }
+    return [...set].sort((a, b) => a.localeCompare(b));
+  }, []);
+
+  const secondaryCategoryOptions = useMemo(() => {
+    const set = new Set<SecondarySourceCategory>();
+    for (const lead of SECONDARY_LEADS) {
+      set.add(lead.sourceCategory);
+    }
+    return [...set].sort((a, b) =>
+      SECONDARY_LEAD_CATEGORY_LABELS[a].localeCompare(SECONDARY_LEAD_CATEGORY_LABELS[b])
+    );
+  }, []);
+
   const filteredLeads = useMemo(() => {
-    if (queueTypeFilter === 'followups' || queueTypeFilter === 'homonyms') return [];
+    if (
+      queueTypeFilter === 'followups' ||
+      queueTypeFilter === 'homonyms' ||
+      queueTypeFilter === 'secondary'
+    ) {
+      return [];
+    }
     const q = normalizeQuery(keyword);
     return UNCONFIRMED_LEADS.filter((lead) => {
       if (parishFilter !== 'all' && lead.parish !== parishFilter) {
@@ -550,7 +608,13 @@ export default function ChecklistTab({
   }, [queueTypeFilter, parishFilter, repoFilter, keyword]);
 
   const filteredFollowUps = useMemo(() => {
-    if (queueTypeFilter === 'leads' || queueTypeFilter === 'homonyms') return [];
+    if (
+      queueTypeFilter === 'leads' ||
+      queueTypeFilter === 'homonyms' ||
+      queueTypeFilter === 'secondary'
+    ) {
+      return [];
+    }
     if (parishFilter !== 'all') return [];
     const q = normalizeQuery(keyword);
     return FOLLOW_UP_TASKS.filter((task) => {
@@ -562,17 +626,60 @@ export default function ChecklistTab({
   }, [queueTypeFilter, parishFilter, repoFilter, keyword]);
 
   const filteredHomonyms = useMemo(() => {
-    if (queueTypeFilter === 'leads' || queueTypeFilter === 'followups') return [];
+    if (
+      queueTypeFilter === 'leads' ||
+      queueTypeFilter === 'followups' ||
+      queueTypeFilter === 'secondary'
+    ) {
+      return [];
+    }
     if (parishFilter !== 'all' || repoFilter !== 'all') return [];
     const q = normalizeQuery(keyword);
     if (!q) return EXCLUDED_HOMONYMS;
     return EXCLUDED_HOMONYMS.filter((homonym) => matchesExcludedHomonymQuery(homonym, q));
   }, [queueTypeFilter, parishFilter, repoFilter, keyword]);
 
+  const filteredSecondaryLeads = useMemo(() => {
+    if (
+      queueTypeFilter === 'leads' ||
+      queueTypeFilter === 'followups' ||
+      queueTypeFilter === 'homonyms'
+    ) {
+      return [];
+    }
+    if (parishFilter !== 'all' || repoFilter !== 'all') return [];
+    const q = normalizeQuery(keyword);
+    return SECONDARY_LEADS.filter((lead) => {
+      if (
+        secondaryLocalityFilter !== 'all' &&
+        !lead.localityTags.includes(secondaryLocalityFilter as (typeof lead.localityTags)[number])
+      ) {
+        return false;
+      }
+      if (secondaryCategoryFilter !== 'all' && lead.sourceCategory !== secondaryCategoryFilter) {
+        return false;
+      }
+      return matchesSecondaryLeadQuery(lead, q);
+    });
+  }, [
+    queueTypeFilter,
+    parishFilter,
+    repoFilter,
+    secondaryLocalityFilter,
+    secondaryCategoryFilter,
+    keyword,
+  ]);
+
   const totalQuarantinedCount =
-    UNCONFIRMED_LEADS.length + FOLLOW_UP_TASKS.length + EXCLUDED_HOMONYMS.length;
+    UNCONFIRMED_LEADS.length +
+    FOLLOW_UP_TASKS.length +
+    EXCLUDED_HOMONYMS.length +
+    SECONDARY_LEADS.length;
   const visibleQuarantinedCount =
-    filteredLeads.length + filteredFollowUps.length + filteredHomonyms.length;
+    filteredLeads.length +
+    filteredFollowUps.length +
+    filteredHomonyms.length +
+    filteredSecondaryLeads.length;
 
   const isFocusedVisible = useMemo(
     () =>
@@ -587,6 +694,10 @@ export default function ChecklistTab({
             (focusedHomonym &&
               filteredHomonyms.some(
                 (homonym) => getExcludedHomonymRecordId(homonym.name) === focusedItemId
+              )) ||
+            (focusedSecondaryLead &&
+              filteredSecondaryLeads.some(
+                (lead) => getSecondaryLeadRecordId(lead.id) === focusedItemId
               )))
       ),
     [
@@ -595,10 +706,12 @@ export default function ChecklistTab({
       focusedLead,
       focusedFollowUp,
       focusedHomonym,
+      focusedSecondaryLead,
       filteredItems,
       filteredLeads,
       filteredFollowUps,
       filteredHomonyms,
+      filteredSecondaryLeads,
     ]
   );
 
@@ -607,7 +720,15 @@ export default function ChecklistTab({
       lastHandledFocusKeyRef.current = null;
       return;
     }
-    if (!focusedTask && !focusedLead && !focusedFollowUp && !focusedHomonym) return;
+    if (
+      !focusedTask &&
+      !focusedLead &&
+      !focusedFollowUp &&
+      !focusedHomonym &&
+      !focusedSecondaryLead
+    ) {
+      return;
+    }
     const focusKey = `${focusedItemId}:${focusRequestNonce}`;
     if (lastHandledFocusKeyRef.current === focusKey) return;
     lastHandledFocusKeyRef.current = focusKey;
@@ -642,6 +763,16 @@ export default function ChecklistTab({
         const q = normalizeQuery(prev);
         return q && !matchesExcludedHomonymQuery(focusedHomonym, q) ? '' : prev;
       });
+    } else if (focusedSecondaryLead) {
+      setQueueTypeFilter('secondary');
+      setParishFilter('all');
+      setRepoFilter('all');
+      setSecondaryLocalityFilter('all');
+      setSecondaryCategoryFilter('all');
+      setKeyword((prev) => {
+        const q = normalizeQuery(prev);
+        return q && !matchesSecondaryLeadQuery(focusedSecondaryLead, q) ? '' : prev;
+      });
     }
   }, [
     focusedItemId,
@@ -650,6 +781,7 @@ export default function ChecklistTab({
     focusedLead,
     focusedFollowUp,
     focusedHomonym,
+    focusedSecondaryLead,
     isFocusedVisible,
     setKeyword,
     setParishFilter,
@@ -1078,6 +1210,7 @@ export default function ChecklistTab({
                 [
                   { id: 'all', label: `All (${totalQuarantinedCount})` },
                   { id: 'leads', label: `Leads to Check (${UNCONFIRMED_LEADS.length})` },
+                  { id: 'secondary', label: `Secondary Leads (${SECONDARY_LEADS.length})` },
                   { id: 'followups', label: `Open Checks (${FOLLOW_UP_TASKS.length})` },
                   { id: 'homonyms', label: `Excluded Homonyms (${EXCLUDED_HOMONYMS.length})` },
                 ] as const
@@ -1091,10 +1224,18 @@ export default function ChecklistTab({
                     onClick={() => {
                       setQueueTypeFilter(chip.id);
                       if (
-                        (chip.id === 'followups' || chip.id === 'homonyms') &&
+                        (chip.id === 'followups' ||
+                          chip.id === 'homonyms' ||
+                          chip.id === 'secondary') &&
                         parishFilter !== 'all'
                       ) {
                         setParishFilter('all');
+                      }
+                      if (
+                        (chip.id === 'homonyms' || chip.id === 'secondary') &&
+                        repoFilter !== 'all'
+                      ) {
+                        setRepoFilter('all');
                       }
                     }}
                     className={`px-3 py-1.5 min-h-[36px] rounded-full text-xs font-medium border cursor-pointer transition-colors ${
@@ -1113,7 +1254,8 @@ export default function ChecklistTab({
           <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
             {parishOptions.length > 0 &&
               queueTypeFilter !== 'followups' &&
-              queueTypeFilter !== 'homonyms' && (
+              queueTypeFilter !== 'homonyms' &&
+              queueTypeFilter !== 'secondary' && (
                 <div className="flex flex-wrap items-center gap-1.5">
                   <span className="text-xs font-mono-ref text-ink-secondary">Parish:</span>
                   {/* biome-ignore lint/a11y/useSemanticElements: button toggle group uses ARIA group */}
@@ -1162,48 +1304,141 @@ export default function ChecklistTab({
               </p>
             )}
 
-            {repoOptions.length > 0 && (
-              <div className="flex flex-wrap items-center gap-1.5">
-                <span className="text-xs font-mono-ref text-ink-secondary">Archive source:</span>
-                {/* biome-ignore lint/a11y/useSemanticElements: button toggle group uses ARIA group */}
-                <div
-                  className="flex flex-wrap gap-1.5"
-                  role="group"
-                  aria-label="Filter leads and checks by archive source"
-                >
-                  <button
-                    type="button"
-                    aria-pressed={repoFilter === 'all'}
-                    onClick={() => setRepoFilter('all')}
-                    className={`px-2.5 py-1 min-h-[32px] rounded-full text-xs font-medium border cursor-pointer transition-colors ${
-                      repoFilter === 'all'
-                        ? 'bg-blue-brick text-white border-blue-brick'
-                        : 'bg-white text-ink-primary border-control-border hover:bg-surface-muted'
-                    }`}
+            {repoOptions.length > 0 &&
+              queueTypeFilter !== 'homonyms' &&
+              queueTypeFilter !== 'secondary' && (
+                <div className="flex flex-wrap items-center gap-1.5">
+                  <span className="text-xs font-mono-ref text-ink-secondary">Archive source:</span>
+                  {/* biome-ignore lint/a11y/useSemanticElements: button toggle group uses ARIA group */}
+                  <div
+                    className="flex flex-wrap gap-1.5"
+                    role="group"
+                    aria-label="Filter leads and checks by archive source"
                   >
-                    All archives
-                  </button>
-                  {repoOptions.map((code) => {
-                    const active = repoFilter === code;
-                    return (
-                      <button
-                        key={code}
-                        type="button"
-                        aria-pressed={active}
-                        onClick={() => setRepoFilter(code)}
-                        className={`px-2.5 py-1 min-h-[32px] rounded-full text-xs font-medium border cursor-pointer transition-colors ${
-                          active
-                            ? 'bg-blue-brick text-white border-blue-brick'
-                            : 'bg-white text-ink-primary border-control-border hover:bg-surface-muted'
-                        }`}
-                      >
-                        {formatRepositoryName(code)}
-                      </button>
-                    );
-                  })}
+                    <button
+                      type="button"
+                      aria-pressed={repoFilter === 'all'}
+                      onClick={() => setRepoFilter('all')}
+                      className={`px-2.5 py-1 min-h-[32px] rounded-full text-xs font-medium border cursor-pointer transition-colors ${
+                        repoFilter === 'all'
+                          ? 'bg-blue-brick text-white border-blue-brick'
+                          : 'bg-white text-ink-primary border-control-border hover:bg-surface-muted'
+                      }`}
+                    >
+                      All archives
+                    </button>
+                    {repoOptions.map((code) => {
+                      const active = repoFilter === code;
+                      return (
+                        <button
+                          key={code}
+                          type="button"
+                          aria-pressed={active}
+                          onClick={() => setRepoFilter(code)}
+                          className={`px-2.5 py-1 min-h-[32px] rounded-full text-xs font-medium border cursor-pointer transition-colors ${
+                            active
+                              ? 'bg-blue-brick text-white border-blue-brick'
+                              : 'bg-white text-ink-primary border-control-border hover:bg-surface-muted'
+                          }`}
+                        >
+                          {formatRepositoryName(code)}
+                        </button>
+                      );
+                    })}
+                  </div>
                 </div>
-              </div>
-            )}
+              )}
+            {(queueTypeFilter === 'all' || queueTypeFilter === 'secondary') &&
+              secondaryLocalityOptions.length > 0 && (
+                <div className="flex flex-wrap items-center gap-1.5">
+                  <span className="text-xs font-mono-ref text-ink-secondary">
+                    Corridor locality:
+                  </span>
+                  {/* biome-ignore lint/a11y/useSemanticElements: button toggle group uses ARIA group */}
+                  <div
+                    className="flex flex-wrap gap-1.5"
+                    role="group"
+                    aria-label="Filter secondary leads by corridor locality"
+                  >
+                    <button
+                      type="button"
+                      aria-pressed={secondaryLocalityFilter === 'all'}
+                      onClick={() => setSecondaryLocalityFilter('all')}
+                      className={`px-2.5 py-1 min-h-[32px] rounded-full text-xs font-medium border cursor-pointer transition-colors ${
+                        secondaryLocalityFilter === 'all'
+                          ? 'bg-blue-brick text-white border-blue-brick'
+                          : 'bg-white text-ink-primary border-control-border hover:bg-surface-muted'
+                      }`}
+                    >
+                      All localities
+                    </button>
+                    {secondaryLocalityOptions.map((locality) => {
+                      const active = secondaryLocalityFilter === locality;
+                      return (
+                        <button
+                          key={locality}
+                          type="button"
+                          aria-pressed={active}
+                          onClick={() => setSecondaryLocalityFilter(locality)}
+                          className={`px-2.5 py-1 min-h-[32px] rounded-full text-xs font-medium border cursor-pointer transition-colors ${
+                            active
+                              ? 'bg-blue-brick text-white border-blue-brick'
+                              : 'bg-white text-ink-primary border-control-border hover:bg-surface-muted'
+                          }`}
+                        >
+                          {locality}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
+
+            {(queueTypeFilter === 'all' || queueTypeFilter === 'secondary') &&
+              secondaryCategoryOptions.length > 0 && (
+                <div className="flex flex-wrap items-center gap-1.5">
+                  <span className="text-xs font-mono-ref text-ink-secondary">
+                    Secondary source:
+                  </span>
+                  {/* biome-ignore lint/a11y/useSemanticElements: button toggle group uses ARIA group */}
+                  <div
+                    className="flex flex-wrap gap-1.5"
+                    role="group"
+                    aria-label="Filter secondary leads by source category"
+                  >
+                    <button
+                      type="button"
+                      aria-pressed={secondaryCategoryFilter === 'all'}
+                      onClick={() => setSecondaryCategoryFilter('all')}
+                      className={`px-2.5 py-1 min-h-[32px] rounded-full text-xs font-medium border cursor-pointer transition-colors ${
+                        secondaryCategoryFilter === 'all'
+                          ? 'bg-blue-brick text-white border-blue-brick'
+                          : 'bg-white text-ink-primary border-control-border hover:bg-surface-muted'
+                      }`}
+                    >
+                      All categories
+                    </button>
+                    {secondaryCategoryOptions.map((category) => {
+                      const active = secondaryCategoryFilter === category;
+                      return (
+                        <button
+                          key={category}
+                          type="button"
+                          aria-pressed={active}
+                          onClick={() => setSecondaryCategoryFilter(category)}
+                          className={`px-2.5 py-1 min-h-[32px] rounded-full text-xs font-medium border cursor-pointer transition-colors ${
+                            active
+                              ? 'bg-blue-brick text-white border-blue-brick'
+                              : 'bg-white text-ink-primary border-control-border hover:bg-surface-muted'
+                          }`}
+                        >
+                          {SECONDARY_LEAD_CATEGORY_LABELS[category]}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
           </div>
         </div>
 
@@ -1215,6 +1450,8 @@ export default function ChecklistTab({
               setQueueTypeFilter('all');
               setParishFilter('all');
               setRepoFilter('all');
+              setSecondaryLocalityFilter('all');
+              setSecondaryCategoryFilter('all');
               handleKeywordChange('');
             }}
           />
@@ -1301,6 +1538,135 @@ export default function ChecklistTab({
                 </article>
               );
             })}
+
+            {filteredSecondaryLeads.length > 0 && (
+              <div className="pt-3 mt-3 border-t border-border-hairline space-y-3">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div>
+                    <h3 className="text-base font-semibold text-ink-primary">
+                      Quarantined Secondary Leads ({filteredSecondaryLeads.length})
+                    </h3>
+                    <p className="text-copy-secondary text-ink-secondary max-w-[65ch]">
+                      Local history blogs, heritage society posts, museum essays, and community
+                      threads held in strict quarantine until corroborated against primary archival
+                      records.
+                    </p>
+                  </div>
+                </div>
+                <div className="space-y-3">
+                  {filteredSecondaryLeads.map((lead) => {
+                    const recordId = getSecondaryLeadRecordId(lead.id);
+                    const isFocused = focusedItemId === recordId;
+                    return (
+                      <article
+                        key={lead.id}
+                        data-record-id={recordId}
+                        tabIndex={-1}
+                        className={`scroll-target-record rounded-xl border p-4 space-y-2.5 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-brick ${
+                          isFocused
+                            ? 'bg-potteries-brick/10 border-potteries-brick ring-2 ring-potteries-brick'
+                            : 'bg-white border-control-border border-l-4 border-l-[#7A5714]'
+                        }`}
+                      >
+                        <div className="flex flex-wrap items-center gap-2">
+                          <span className="text-xs font-mono-ref uppercase px-2 py-0.5 rounded bg-[#7A5714] text-white">
+                            Unverified — Secondary Lead Only
+                          </span>
+                          <span className="text-xs font-mono-ref px-2 py-0.5 rounded bg-surface-muted text-blue-brick border border-control-border">
+                            {SECONDARY_LEAD_CATEGORY_LABELS[lead.sourceCategory]}
+                          </span>
+                          <span className="text-xs font-mono-ref px-2 py-0.5 rounded bg-paper-bg text-ink-secondary border border-border-hairline">
+                            {formatSecondaryVerificationStatus(lead.verificationStatus)}
+                          </span>
+                          <span className="text-xs font-mono-ref text-ink-secondary">
+                            Retrieved {lead.retrievedDate}
+                          </span>
+                        </div>
+                        <div className="flex flex-wrap items-start justify-between gap-2">
+                          <h4 className="text-base font-semibold text-ink-primary">
+                            {lead.sourceTitle}
+                          </h4>
+                          <a
+                            href={lead.sourceUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1 text-xs font-mono-ref text-blue-brick hover:text-potteries-brick hover:underline shrink-0"
+                          >
+                            <span>Open source</span>
+                            <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
+                          </a>
+                        </div>
+                        <div className="flex flex-wrap gap-1.5">
+                          {lead.localityTags.map((tag) => (
+                            <span
+                              key={tag}
+                              className="text-xs font-mono-ref px-2 py-0.5 rounded-full bg-paper-bg text-ink-primary border border-border-hairline"
+                            >
+                              {tag}
+                            </span>
+                          ))}
+                        </div>
+                        <ul className="list-disc pl-5 space-y-1 text-sm text-ink-secondary prose-measure">
+                          {lead.claims.map((claim) => (
+                            <li key={`${lead.id}-${claim}`}>{claim}</li>
+                          ))}
+                        </ul>
+                        {(lead.dates.length > 0 ||
+                          lead.personalNames.length > 0 ||
+                          lead.placeNames.length > 0 ||
+                          lead.citedPrimaryReferences.length > 0) && (
+                          <dl className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs bg-paper-bg border border-border-hairline rounded-lg px-3 py-2">
+                            {lead.dates.length > 0 && (
+                              <div>
+                                <dt className="font-mono-ref uppercase text-ink-secondary">
+                                  Dates mentioned
+                                </dt>
+                                <dd className="text-ink-primary">{lead.dates.join(', ')}</dd>
+                              </div>
+                            )}
+                            {lead.personalNames.length > 0 && (
+                              <div>
+                                <dt className="font-mono-ref uppercase text-ink-secondary">
+                                  Personal names
+                                </dt>
+                                <dd className="text-ink-primary">
+                                  {lead.personalNames.join(', ')}
+                                </dd>
+                              </div>
+                            )}
+                            {lead.placeNames.length > 0 && (
+                              <div>
+                                <dt className="font-mono-ref uppercase text-ink-secondary">
+                                  Places mentioned
+                                </dt>
+                                <dd className="text-ink-primary">{lead.placeNames.join(', ')}</dd>
+                              </div>
+                            )}
+                            {lead.citedPrimaryReferences.length > 0 && (
+                              <div>
+                                <dt className="font-mono-ref uppercase text-ink-secondary">
+                                  Cited primary references
+                                </dt>
+                                <dd className="font-mono-ref text-[#7A5714]">
+                                  {lead.citedPrimaryReferences
+                                    .map((ref) => `${ref.repository}: ${ref.reference}`)
+                                    .join('; ')}
+                                </dd>
+                              </div>
+                            )}
+                          </dl>
+                        )}
+                        {lead.notes && (
+                          <p className="text-xs text-ink-secondary prose-measure">
+                            <strong className="text-ink-primary">Notes:</strong> {lead.notes}
+                          </p>
+                        )}
+                      </article>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
 
             {filteredHomonyms.length > 0 && (
               <div className="pt-3 mt-3 border-t border-border-hairline space-y-3">

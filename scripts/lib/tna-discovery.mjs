@@ -7,6 +7,7 @@
  * Bucknall homonyms) and flag secondary historical papers before ingestion.
  */
 import { fetchWithGuard, mapWithFirecrawlConcurrency } from './firecrawl-guard.mjs';
+import { createHttpCache, DEFAULT_CACHE_TTL_SECONDS } from './http-cache.mjs';
 import { isExcludedHomonym, isExcludedTnaId } from './ingestion-gate.mjs';
 
 export const DEFAULT_TNA_DETAILS_BASE_URL =
@@ -79,9 +80,15 @@ export async function resolveTnaRecordHierarchy(
     detailsBaseUrl = DEFAULT_TNA_DETAILS_BASE_URL,
     maxDepth = DEFAULT_TNA_MAX_DEPTH,
     cache = new Map(),
+    httpCache = null,
+    cacheDir = null,
+    noCache = false,
+    cacheTtlSeconds = DEFAULT_CACHE_TTL_SECONDS,
+    now,
     fetchImpl,
     lookup,
     timeoutMs = 15_000,
+    maxRetries = 2,
     circuitBreaker = null,
     sleep,
     userAgent = DEFAULT_TNA_USER_AGENT,
@@ -92,17 +99,23 @@ export async function resolveTnaRecordHierarchy(
     throw new Error(`Invalid TNA Discovery record ID: "${recordId}"`);
   }
 
-  async function fetchDetails(id) {
-    if (cache.has(id)) {
-      return cache.get(id);
-    }
-    const url = `${detailsBaseUrl.replace(/\/$/, '')}/${encodeURIComponent(id)}`;
+  const effectiveHttpCache =
+    httpCache ??
+    (cacheDir
+      ? createHttpCache({
+          cacheDir,
+          defaultTtlSeconds: cacheTtlSeconds,
+          ...(now ? { now } : {}),
+        })
+      : null);
+
+  async function fetchDetailsLive(url, id) {
     const response = await fetchWithGuard(
       url,
       { headers: { 'user-agent': userAgent, accept: 'application/json' } },
       {
         timeoutMs,
-        maxRetries: 2,
+        maxRetries,
         circuitBreaker,
         ...(sleep ? { sleep } : {}),
         ...(fetchImpl ? { fetchImpl } : {}),
@@ -112,7 +125,34 @@ export async function resolveTnaRecordHierarchy(
     if (!response.ok) {
       throw new Error(`TNA Discovery details HTTP ${response.status} for ${id}`);
     }
-    const json = await response.json();
+    const body = await response.json();
+    return {
+      status: response.status,
+      headers: response.headers ? Object.fromEntries(response.headers.entries()) : {},
+      body,
+    };
+  }
+
+  async function fetchDetails(id) {
+    if (cache.has(id)) {
+      return cache.get(id);
+    }
+    const url = `${detailsBaseUrl.replace(/\/$/, '')}/${encodeURIComponent(id)}`;
+    let json;
+    if (effectiveHttpCache) {
+      const entry = await effectiveHttpCache.getOrFetch(
+        url,
+        (targetUrl) => fetchDetailsLive(targetUrl, id),
+        {
+          ttlSeconds: cacheTtlSeconds,
+          noCache,
+        }
+      );
+      json = entry.body;
+    } else {
+      const res = await fetchDetailsLive(url, id);
+      json = res.body;
+    }
     cache.set(id, json);
     return json;
   }
@@ -191,6 +231,15 @@ export async function resolveTnaRecordHierarchy(
 export async function enrichTnaSearchHits(hits, options = {}) {
   const sharedCache = options.cache ?? new Map();
   const concurrency = options.concurrency ?? 2;
+  const sharedHttpCache =
+    options.httpCache ??
+    (options.cacheDir
+      ? createHttpCache({
+          cacheDir: options.cacheDir,
+          defaultTtlSeconds: options.cacheTtlSeconds ?? DEFAULT_CACHE_TTL_SECONDS,
+          ...(options.now ? { now: options.now } : {}),
+        })
+      : null);
 
   return mapWithFirecrawlConcurrency(
     hits,
@@ -202,6 +251,7 @@ export async function enrichTnaSearchHits(hits, options = {}) {
         const resolved = await resolveTnaRecordHierarchy(recordId, {
           ...options,
           cache: sharedCache,
+          ...(sharedHttpCache ? { httpCache: sharedHttpCache } : {}),
         });
         return {
           ...hit,

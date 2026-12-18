@@ -1,19 +1,25 @@
 import fs from 'node:fs';
 import {
+  checkHomonymExclusion,
   DISALLOWED_DOMAIN_REGEX,
   DISALLOWED_DOMAINS,
   EXCLUDED_HOMONYM_REGEX,
   EXCLUDED_TNA_ID_REGEX,
   EXCLUDED_TNA_IDS,
+  HOMONYM_EXCLUSIONS,
   isExcludedTnaId,
+  isModernPersonalBankruptcy,
 } from './ingestion-gate.mjs';
 
 export {
+  checkHomonymExclusion,
   DISALLOWED_DOMAIN_REGEX,
   DISALLOWED_DOMAINS,
   EXCLUDED_TNA_ID_REGEX,
   EXCLUDED_TNA_IDS,
+  HOMONYM_EXCLUSIONS,
   isExcludedTnaId,
+  isModernPersonalBankruptcy,
 };
 
 /**

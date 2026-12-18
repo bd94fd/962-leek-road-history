@@ -69,3 +69,7 @@ export function getExcludedHomonymRecordId(name: string): string {
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-|-$/g, '')}`;
 }
+
+export function getSecondaryLeadRecordId(id: string): string {
+  return `secondary-lead-${id}`;
+}
