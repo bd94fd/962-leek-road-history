@@ -284,9 +284,7 @@ export default function GalleryMapView({
           maxZoom: 16,
         });
       }
-      if (typeof map.getZoom === 'function') {
-        setMapZoom(map.getZoom());
-      }
+      setMapZoom(typeof map.getZoom === 'function' ? map.getZoom() : CORRIDOR_CENTER.zoom);
     }
   }, [groups]);
 

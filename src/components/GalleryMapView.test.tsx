@@ -1,4 +1,4 @@
-import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { GALLERY_ITEMS } from '../data/galleryData';
 import { LANDMARKS_BY_GALLERY_FILE } from '../utils/galleryFilters';
@@ -88,9 +88,11 @@ describe('GalleryMapView accessibility & keyboard navigation', () => {
 
     // Activate via Enter keydown on Leaflet marker
     const enterEvent = new KeyboardEvent('keydown', { key: 'Enter', cancelable: true });
-    for (const handler of firstMarker.handlers.keydown ?? []) {
-      handler({ originalEvent: enterEvent });
-    }
+    act(() => {
+      for (const handler of firstMarker.handlers.keydown ?? []) {
+        handler({ originalEvent: enterEvent });
+      }
+    });
 
     const popup = await screen.findByTestId('gallery-map-popup');
     expect(popup).toBeTruthy();
@@ -128,9 +130,11 @@ describe('GalleryMapView accessibility & keyboard navigation', () => {
 
     const firstMarker = leafletState.markerInstances[0];
     const spaceEvent = new KeyboardEvent('keydown', { key: ' ', cancelable: true });
-    for (const handler of firstMarker.handlers.keydown ?? []) {
-      handler({ originalEvent: spaceEvent });
-    }
+    act(() => {
+      for (const handler of firstMarker.handlers.keydown ?? []) {
+        handler({ originalEvent: spaceEvent });
+      }
+    });
 
     expect(await screen.findByTestId('gallery-map-popup')).toBeTruthy();
     expect(spaceEvent.defaultPrevented).toBe(true);
@@ -208,9 +212,11 @@ describe('GalleryMapView accessibility & keyboard navigation', () => {
     // Clicking a cluster below z17 zooms in via fitBounds or setView
     leafletState.fitBoundsMock.mockClear();
     leafletState.setViewMock.mockClear();
-    for (const handler of firstCluster.handlers.click ?? []) {
-      handler();
-    }
+    act(() => {
+      for (const handler of firstCluster.handlers.click ?? []) {
+        handler();
+      }
+    });
     expect(
       leafletState.fitBoundsMock.mock.calls.length + leafletState.setViewMock.mock.calls.length
     ).toBeGreaterThan(0);
@@ -219,9 +225,11 @@ describe('GalleryMapView accessibility & keyboard navigation', () => {
     leafletState.markerInstances.length = 0;
     leafletState.polylineInstances.length = 0;
     leafletState.getZoomMock.mockReturnValue(17);
-    for (const handler of leafletState.mapHandlers.zoomend ?? []) {
-      handler();
-    }
+    act(() => {
+      for (const handler of leafletState.mapHandlers.zoomend ?? []) {
+        handler();
+      }
+    });
 
     await waitFor(() => {
       expect(leafletState.markerInstances.length).toBeGreaterThan(0);
@@ -232,9 +240,11 @@ describe('GalleryMapView accessibility & keyboard navigation', () => {
     );
     expect(z17Clusters.length).toBeGreaterThan(0);
     leafletState.polylineInstances.length = 0;
-    for (const handler of z17Clusters[0].handlers.click ?? []) {
-      handler();
-    }
+    act(() => {
+      for (const handler of z17Clusters[0].handlers.click ?? []) {
+        handler();
+      }
+    });
     await waitFor(() => {
       expect(leafletState.polylineInstances.length).toBeGreaterThan(0);
     });
