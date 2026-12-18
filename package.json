@@ -14,7 +14,7 @@
     "lint": "biome lint --error-on-warnings .",
     "format": "biome format --write .",
     "format:check": "biome format .",
-    "build:bundle": "vite build && node scripts/prerender-landing.mjs",
+    "build:bundle": "node scripts/generate-storytelling-indexes.mjs --backlinks && vite build && node scripts/prerender-landing.mjs",
     "build": "npm run validate:records && npm run typecheck && npm run build:bundle",
     "test": "vitest run",
     "check:assets": "node scripts/check-assets.mjs",

@@ -1,16 +1,19 @@
 import { ChevronDown, Columns2, Footprints, Layers, MapPin, X } from 'lucide-react';
 import { memo, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { findComparisonIdsForLandmark, getComparisonPairLabel } from '../data/comparisonPairsIndex';
-import { resolveEvidenceItems, TIMELINE_EVIDENCE } from '../data/evidenceLinks';
-import { GALLERY_BY_FILE } from '../data/galleryData';
+import { TIMELINE_EVIDENCE } from '../data/evidenceLinkFiles';
 import { LANDMARK_INDEX_BY_ID, type LandmarkIndexEntry } from '../data/landmarkIndex';
-import { SOURCES, type SourceId } from '../data/sources';
+import type { SourceId } from '../data/sources';
 import { TIMELINE } from '../data/timelineData';
 import {
   resolveTimelineMapHandoff,
   TIMELINE_SPATIAL_LAYERS,
   type TimelineEraFilter,
 } from '../data/timelineSpatialLayers';
+import {
+  resolveTimelineSpatialPlates,
+  TIMELINE_SPATIAL_PLATES_BY_FILE,
+} from '../data/timelineSpatialPlatesIndex';
 import { type GalleryItem, TIMELINE_ERAS, type TimelineEvent } from '../data/types';
 import { useFocusTrap } from '../hooks/useFocusTrap';
 import { useRecordFocusHandoff } from '../hooks/useRecordFocusHandoff';
@@ -44,35 +47,67 @@ interface PrecomputedTimelineEventMeta {
   comparisonPairIds: readonly string[];
 }
 
-const PRECOMPUTED_TIMELINE_META_BY_ID = new Map<string, PrecomputedTimelineEventMeta>(
-  TIMELINE.map((ev) => {
-    const evidenceFiles = TIMELINE_EVIDENCE[ev.id] ?? [];
-    const evidenceItems = resolveEvidenceItems(evidenceFiles);
-    const leadPhoto = evidenceItems[0] ?? null;
-    const useLeadMatte = leadPhoto ? shouldUseArchivalMatte(leadPhoto.variant, 4 / 3) : false;
-    const landmark = ev.landmarkId ? (LANDMARKS_BY_ID.get(ev.landmarkId) ?? null) : null;
-    const walk = landmark ? getWalkingDistanceFromHome(landmark.lat, landmark.lon) : null;
-    const comparisonPairIds = landmark ? findComparisonIdsForLandmark(landmark.id) : [];
-    return [
-      ev.id,
-      {
-        event: ev,
-        recordId: getTimelineRecordId(ev.id),
-        evidenceItems,
-        leadPhoto,
-        useLeadMatte,
-        landmark,
-        walk,
-        comparisonPairIds,
-      },
-    ];
-  })
-);
+function buildTimelineMetaById(
+  platesByFile: ReadonlyMap<string, GalleryItem>
+): ReadonlyMap<string, PrecomputedTimelineEventMeta> {
+  return new Map<string, PrecomputedTimelineEventMeta>(
+    TIMELINE.map((ev) => {
+      const evidenceFiles = TIMELINE_EVIDENCE[ev.id] ?? [];
+      const evidenceItems: GalleryItem[] = [];
+      for (const file of evidenceFiles) {
+        const item = platesByFile.get(file);
+        if (item) evidenceItems.push(item);
+      }
+      const leadPhoto = evidenceItems[0] ?? null;
+      const useLeadMatte = leadPhoto ? shouldUseArchivalMatte(leadPhoto.variant, 4 / 3) : false;
+      const landmark = ev.landmarkId ? (LANDMARKS_BY_ID.get(ev.landmarkId) ?? null) : null;
+      const walk = landmark ? getWalkingDistanceFromHome(landmark.lat, landmark.lon) : null;
+      const comparisonPairIds = landmark ? findComparisonIdsForLandmark(landmark.id) : [];
+      return [
+        ev.id,
+        {
+          event: ev,
+          recordId: getTimelineRecordId(ev.id),
+          evidenceItems,
+          leadPhoto,
+          useLeadMatte,
+          landmark,
+          walk,
+          comparisonPairIds,
+        },
+      ];
+    })
+  );
+}
+
+const INITIAL_TIMELINE_META_BY_ID = buildTimelineMetaById(TIMELINE_SPATIAL_PLATES_BY_FILE);
+
+let cachedFullTimelineMetaById: ReadonlyMap<string, PrecomputedTimelineEventMeta> | null = null;
+let fullTimelineMetaPromise: Promise<ReadonlyMap<string, PrecomputedTimelineEventMeta>> | null =
+  null;
+
+function loadFullTimelineMetaById(): Promise<ReadonlyMap<string, PrecomputedTimelineEventMeta>> {
+  if (cachedFullTimelineMetaById) {
+    return Promise.resolve(cachedFullTimelineMetaById);
+  }
+  if (!fullTimelineMetaPromise) {
+    fullTimelineMetaPromise = import('../data/galleryData')
+      .then(({ GALLERY_BY_FILE }) => {
+        cachedFullTimelineMetaById = buildTimelineMetaById(GALLERY_BY_FILE);
+        return cachedFullTimelineMetaById;
+      })
+      .catch(() => {
+        fullTimelineMetaPromise = null;
+        return INITIAL_TIMELINE_META_BY_ID;
+      });
+  }
+  return fullTimelineMetaPromise;
+}
 
 const ERA_PLATE_ITEMS_BY_ERA: Record<TimelineEraFilter, GalleryItem[]> = Object.fromEntries(
   (Object.keys(TIMELINE_SPATIAL_LAYERS) as TimelineEraFilter[]).map((era) => [
     era,
-    resolveEvidenceItems(TIMELINE_SPATIAL_LAYERS[era].eraPlateFiles),
+    resolveTimelineSpatialPlates(TIMELINE_SPATIAL_LAYERS[era].eraPlateFiles),
   ])
 ) as Record<TimelineEraFilter, GalleryItem[]>;
 
@@ -375,7 +410,7 @@ function TimelineSourcesDisclosure({
       </summary>
       {(isPrinting || hasOpened) && (
         <div className="pt-2">
-          <CitationList sourceIds={sourceIds} sources={SOURCES} compact />
+          <CitationList sourceIds={sourceIds} compact />
         </div>
       )}
     </details>
@@ -539,6 +574,23 @@ export default function TimelineTab({
     setOverrideMapFile(null);
   }
 
+  const [timelineMetaById, setTimelineMetaById] = useState<
+    ReadonlyMap<string, PrecomputedTimelineEventMeta>
+  >(() => cachedFullTimelineMetaById ?? INITIAL_TIMELINE_META_BY_ID);
+
+  useEffect(() => {
+    if (cachedFullTimelineMetaById) return;
+    let active = true;
+    void loadFullTimelineMetaById().then((resolved) => {
+      if (active) {
+        setTimelineMetaById(resolved);
+      }
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
+
   const validSpatialMapFiles = [spatialLayer.mapFile, ...spatialLayer.alternateMapFiles];
   const activeMapFile =
     overrideMapFile &&
@@ -547,7 +599,8 @@ export default function TimelineTab({
       ? overrideMapFile.file
       : spatialLayer.mapFile;
   const activeMapItem =
-    GALLERY_BY_FILE.get(activeMapFile) ?? GALLERY_BY_FILE.get(spatialLayer.mapFile);
+    TIMELINE_SPATIAL_PLATES_BY_FILE.get(activeMapFile) ??
+    TIMELINE_SPATIAL_PLATES_BY_FILE.get(spatialLayer.mapFile);
 
   const spatialMapStateRef = useRef({ effectiveSpatialEra, activeMapFile });
   spatialMapStateRef.current = { effectiveSpatialEra, activeMapFile };
@@ -882,7 +935,7 @@ export default function TimelineTab({
             className="order-2 lg:order-1 lg:col-span-7 relative border-l-2 border-border-hairline ml-2 sm:ml-3 space-y-5 pl-4 sm:pl-6"
           >
             {filteredEvents.map((ev) => {
-              const meta = PRECOMPUTED_TIMELINE_META_BY_ID.get(ev.id);
+              const meta = timelineMetaById.get(ev.id);
               if (!meta) return null;
               const isFocused = focusedItemId === meta.recordId;
               const isSynced = activeEventId === ev.id;
@@ -1063,7 +1116,7 @@ export default function TimelineTab({
                       className="flex flex-wrap items-center gap-1.5"
                     >
                       {[spatialLayer.mapFile, ...spatialLayer.alternateMapFiles].map((file) => {
-                        const item = GALLERY_BY_FILE.get(file);
+                        const item = TIMELINE_SPATIAL_PLATES_BY_FILE.get(file);
                         const active = activeMapFile === file;
                         const buttonLabel = formatEraMapLayerLabel(file, item);
                         return (
@@ -1333,7 +1386,7 @@ export default function TimelineTab({
                   className="flex flex-wrap items-center gap-1.5"
                 >
                   {[spatialLayer.mapFile, ...spatialLayer.alternateMapFiles].map((file) => {
-                    const item = GALLERY_BY_FILE.get(file);
+                    const item = TIMELINE_SPATIAL_PLATES_BY_FILE.get(file);
                     const active = activeMapFile === file;
                     return (
                       <button

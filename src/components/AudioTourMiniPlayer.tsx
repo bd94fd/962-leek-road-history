@@ -11,11 +11,47 @@ import {
   Volume2,
   X,
 } from 'lucide-react';
-import { getSpeechRateMeta, useAudioTour } from '../contexts/audioTourTypes';
+import {
+  getSpeechRateMeta,
+  useAudioTourActions,
+  useAudioTourPlayback,
+  useAudioTourProgress,
+} from '../contexts/audioTourTypes';
 
 export interface AudioTourMiniPlayerProps {
   onOpenStory: (storyId: string, queueStoryIds: readonly string[]) => void;
   onOpenGuidedStop?: (tourId: string, stopId: string, landmarkId?: string) => void;
+}
+
+function MiniPlayerSegmentStatus() {
+  const { currentSegmentIndex, totalSegments } = useAudioTourProgress();
+  if (totalSegments <= 0) return null;
+  return (
+    <>{` · Segment ${Math.min(currentSegmentIndex + 1, totalSegments)} of ${totalSegments}`}</>
+  );
+}
+
+function MiniPlayerRetryButton() {
+  const { activeStory, activeGuidedStop, queueStoryIds } = useAudioTourPlayback();
+  const { currentSegmentIndex } = useAudioTourProgress();
+  const { playStory, playGuidedStop } = useAudioTourActions();
+
+  return (
+    <button
+      type="button"
+      onClick={() => {
+        if (activeStory) {
+          playStory(activeStory, queueStoryIds, currentSegmentIndex);
+        } else if (activeGuidedStop) {
+          void playGuidedStop(activeGuidedStop.tourId, activeGuidedStop.stopId);
+        }
+      }}
+      className="inline-flex items-center justify-center gap-1 px-3 min-h-[36px] rounded-full bg-potteries-brick hover:bg-potteries-brick-hover text-white text-xs font-semibold transition-colors cursor-pointer"
+    >
+      <RotateCcw className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+      <span>Retry</span>
+    </button>
+  );
 }
 
 export function AudioTourMiniPlayer({ onOpenStory, onOpenGuidedStop }: AudioTourMiniPlayerProps) {
@@ -26,30 +62,24 @@ export function AudioTourMiniPlayer({ onOpenStory, onOpenGuidedStop }: AudioTour
     isPlaying,
     isPaused,
     speechRate,
-    currentSegmentIndex,
-    totalSegments,
     speechError,
     autoAdvance,
     hasPrev,
     hasNext,
-    playStory,
-    playGuidedStop,
+  } = useAudioTourPlayback();
+  const {
     toggleMiniPlayPause,
     cycleSpeechRate,
     toggleAutoAdvance,
     skipPrevious,
     skipNext,
     stopSpeech,
-  } = useAudioTour();
+  } = useAudioTourActions();
 
   if ((!activeStory && !activeGuidedStop) || (!isPlaying && !speechError)) return null;
 
   const activeTitle = activeStory?.title ?? activeGuidedStop?.stopTitle ?? 'Audio tour';
   const rateMeta = getSpeechRateMeta(speechRate);
-  const segmentStatus =
-    totalSegments > 0
-      ? `Segment ${Math.min(currentSegmentIndex + 1, totalSegments)} of ${totalSegments}`
-      : null;
 
   return (
     <aside
@@ -75,20 +105,7 @@ export function AudioTourMiniPlayer({ onOpenStory, onOpenGuidedStop }: AudioTour
             </div>
           </div>
           <div className="flex items-center justify-end gap-1.5 shrink-0">
-            <button
-              type="button"
-              onClick={() => {
-                if (activeStory) {
-                  playStory(activeStory, queueStoryIds, currentSegmentIndex);
-                } else if (activeGuidedStop) {
-                  void playGuidedStop(activeGuidedStop.tourId, activeGuidedStop.stopId);
-                }
-              }}
-              className="inline-flex items-center justify-center gap-1 px-3 min-h-[36px] rounded-full bg-potteries-brick hover:bg-potteries-brick-hover text-white text-xs font-semibold transition-colors cursor-pointer"
-            >
-              <RotateCcw className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-              <span>Retry</span>
-            </button>
+            <MiniPlayerRetryButton />
             <button
               type="button"
               onClick={stopSpeech}
@@ -114,7 +131,7 @@ export function AudioTourMiniPlayer({ onOpenStory, onOpenGuidedStop }: AudioTour
                 <p className="text-xs font-semibold text-white truncate">{activeTitle}</p>
                 <p className="text-[11px] text-white/75 truncate tabular-nums">
                   {isPaused ? 'Paused' : 'Playing audio tour'}
-                  {segmentStatus ? ` · ${segmentStatus}` : ''}
+                  <MiniPlayerSegmentStatus />
                   {autoAdvance ? ' · Auto-advance on' : ''}
                 </p>
               </div>

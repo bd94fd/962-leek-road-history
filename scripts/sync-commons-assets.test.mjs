@@ -10,6 +10,7 @@ import {
   normalizeCreator,
   normalizeLicense,
   normalizeLicenseUrl,
+  queryCommonsImageInfoBatch,
   syncCommonsAssets,
 } from './sync-commons-assets.mjs';
 
@@ -312,5 +313,126 @@ describe('sync-commons-assets', () => {
 
     expect(fetchCalls).toBe(0);
     expect(fs.existsSync(path.join(dir, 'canary-commons-traversal.jpg'))).toBe(false);
+  });
+
+  it('fetches MediaWiki metadata chunks concurrently and preserves deterministic requested-title order', async () => {
+    const titles = ['File:A.jpg', 'File:B.jpg', 'File:C.jpg', 'File:D.jpg', 'File:E.jpg'];
+    let inFlight = 0;
+    let maxInFlight = 0;
+
+    const mockFetch = async (url) => {
+      inFlight += 1;
+      maxInFlight = Math.max(maxInFlight, inFlight);
+      const parsed = new URL(url);
+      const chunkTitles = (parsed.searchParams.get('titles') ?? '').split('|');
+      await new Promise((resolve) => setTimeout(resolve, 15));
+      inFlight -= 1;
+      return new Response(
+        JSON.stringify({
+          query: {
+            pages: chunkTitles.map((title) => ({
+              title,
+              imageinfo: [{ url: `https://upload.wikimedia.org/wikipedia/commons/${title}` }],
+            })),
+          },
+        }),
+        { status: 200, headers: { 'content-type': 'application/json' } }
+      );
+    };
+
+    const result = await queryCommonsImageInfoBatch(titles, {
+      fetchImpl: mockFetch,
+      chunkSize: 2,
+      concurrency: 3,
+    });
+
+    expect(maxInFlight).toBeGreaterThan(1);
+    expect([...result.keys()]).toEqual(titles);
+    for (const title of titles) {
+      expect(result.get(title)?.url).toBe(
+        `https://upload.wikimedia.org/wikipedia/commons/${title}`
+      );
+    }
+  });
+
+  it('downloads missing assets concurrently in skipExisting mode without fixed 500ms sleeps while preserving catalog order', async () => {
+    const dir = makeTempDir();
+    const imagesDir = path.join(dir, 'images');
+    fs.mkdirSync(imagesDir, { recursive: true });
+
+    const jpegBuffer = await sharp({
+      create: { width: 16, height: 16, channels: 3, background: { r: 80, g: 90, b: 100 } },
+    })
+      .jpeg()
+      .toBuffer();
+
+    const catalog = [1, 2, 3, 4].map((idx) => ({
+      file: `commons_concurrent_${idx}.jpg`,
+      commonsTitle: `File:Concurrent_${idx}.jpg`,
+      caption: `Concurrent test ${idx}`,
+      alt: 'Detailed archival alt description exceeding forty characters for schema compliance',
+      category: 'Historic Photographs',
+      source: 'Wikimedia Commons',
+      archiveRef: `Commons Concurrent ${idx}`,
+      dateFallback: '1964',
+      creatorFallback: 'Test Creator',
+      licenseFallback: 'Public domain',
+      sourceUrl: `https://commons.wikimedia.org/wiki/File:Concurrent_${idx}.jpg`,
+    }));
+
+    const catalogPath = path.join(dir, 'commonsSources.json');
+    const manifestPath = path.join(dir, 'imageManifest.json');
+    fs.writeFileSync(catalogPath, JSON.stringify(catalog));
+    fs.writeFileSync(manifestPath, JSON.stringify([]));
+
+    let activeDownloads = 0;
+    let maxActiveDownloads = 0;
+
+    const mockFetch = async (url) => {
+      if (url.startsWith('https://commons.wikimedia.org/w/api.php')) {
+        return new Response(
+          JSON.stringify({
+            query: {
+              pages: catalog.map((item) => ({
+                title: item.commonsTitle,
+                imageinfo: [
+                  {
+                    url: `https://upload.wikimedia.org/wikipedia/commons/${item.file}`,
+                    extmetadata: {
+                      LicenseShortName: { value: 'Public domain' },
+                      Artist: { value: 'Test Creator' },
+                      DateTimeOriginal: { value: '1964' },
+                    },
+                  },
+                ],
+              })),
+            },
+          }),
+          { status: 200, headers: { 'content-type': 'application/json' } }
+        );
+      }
+      activeDownloads += 1;
+      maxActiveDownloads = Math.max(maxActiveDownloads, activeDownloads);
+      await new Promise((resolve) => setTimeout(resolve, 15));
+      activeDownloads -= 1;
+      return new Response(jpegBuffer, { status: 200 });
+    };
+
+    const startMs = Date.now();
+    const result = await syncCommonsAssets({
+      catalogPath,
+      manifestPath,
+      publicImagesDir: imagesDir,
+      fetchImpl: mockFetch,
+      skipExisting: true,
+      syncDossier: false,
+      silent: true,
+    });
+    const elapsedMs = Date.now() - startMs;
+
+    expect(maxActiveDownloads).toBeGreaterThan(1);
+    expect(elapsedMs).toBeLessThan(450);
+    expect(result.syncedCount).toBe(4);
+    expect(result.manifest.map((entry) => entry.file)).toEqual(catalog.map((item) => item.file));
   });
 });

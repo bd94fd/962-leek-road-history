@@ -48,9 +48,18 @@ export function ArchiveSearch({
   const [popoverRetryTick, setPopoverRetryTick] = useState(0);
   const [useCompactPlaceholder, setUseCompactPlaceholder] = useState(false);
   const loadPromiseRef = useRef<Promise<SearchArchiveFn | null> | null>(null);
+  const idleWarmupCleanupRef = useRef<(() => void) | null>(null);
+  const navigationSourceRef = useRef<'keyboard' | 'pointer'>('pointer');
   const containerRef = useRef<HTMLDivElement | null>(null);
   const inputRef = useRef<HTMLInputElement | null>(null);
   const optionRefs = useRef<Array<HTMLDivElement | null>>([]);
+
+  useEffect(() => {
+    return () => {
+      idleWarmupCleanupRef.current?.();
+      idleWarmupCleanupRef.current = null;
+    };
+  }, []);
 
   const handleRetryPopover = useCallback(() => {
     archiveSearchPopoverLazy.retry();
@@ -86,6 +95,26 @@ export function ArchiveSearch({
           setSearchFn(() => mod.searchArchive);
           setIsLoadingSearch(false);
           setSearchError(false);
+          if (typeof mod.warmSearchIndex === 'function' && typeof window !== 'undefined') {
+            idleWarmupCleanupRef.current?.();
+            const win = window as Window & {
+              requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
+              cancelIdleCallback?: (id: number) => void;
+            };
+            if (typeof win.requestIdleCallback === 'function') {
+              const id = win.requestIdleCallback(() => {
+                idleWarmupCleanupRef.current = null;
+                mod.warmSearchIndex();
+              });
+              idleWarmupCleanupRef.current = () => win.cancelIdleCallback?.(id);
+            } else {
+              const id = window.setTimeout(() => {
+                idleWarmupCleanupRef.current = null;
+                mod.warmSearchIndex();
+              }, 0);
+              idleWarmupCleanupRef.current = () => window.clearTimeout(id);
+            }
+          }
           return mod.searchArchive;
         })
         .catch(() => {
@@ -175,9 +204,9 @@ export function ArchiveSearch({
     return activeIndex >= flatOptions.length ? flatOptions.length - 1 : activeIndex;
   }, [hasListbox, flatOptions.length, activeIndex]);
 
-  // Keep active option visible inside scrollable listbox
+  // Keep active option visible inside scrollable listbox only during keyboard navigation
   useEffect(() => {
-    if (resolvedActiveIndex < 0) return;
+    if (resolvedActiveIndex < 0 || navigationSourceRef.current !== 'keyboard') return;
     optionRefs.current[resolvedActiveIndex]?.scrollIntoView?.({ block: 'nearest' });
   }, [resolvedActiveIndex]);
 
@@ -299,6 +328,7 @@ export function ArchiveSearch({
 
     if (event.key === 'ArrowDown') {
       event.preventDefault();
+      navigationSourceRef.current = 'keyboard';
       if (!open) {
         setOpen(true);
         if (flatOptions.length > 0) setActiveIndex(0);
@@ -309,6 +339,7 @@ export function ArchiveSearch({
       }
     } else if (event.key === 'ArrowUp') {
       event.preventDefault();
+      navigationSourceRef.current = 'keyboard';
       if (!open) {
         setOpen(true);
         if (flatOptions.length > 0) setActiveIndex(flatOptions.length - 1);
@@ -319,9 +350,11 @@ export function ArchiveSearch({
       }
     } else if (event.key === 'Home' && open && flatOptions.length > 0) {
       event.preventDefault();
+      navigationSourceRef.current = 'keyboard';
       setActiveIndex(0);
     } else if (event.key === 'End' && open && flatOptions.length > 0) {
       event.preventDefault();
+      navigationSourceRef.current = 'keyboard';
       setActiveIndex(flatOptions.length - 1);
     } else if (
       event.key === 'Enter' &&
@@ -352,6 +385,11 @@ export function ArchiveSearch({
   const handleSelectSection = useCallback((section: string) => {
     setSelectedSection(section);
     setActiveIndex(0);
+  }, []);
+
+  const handlePointerActiveIndex = useCallback((index: number) => {
+    navigationSourceRef.current = 'pointer';
+    setActiveIndex(index);
   }, []);
 
   const activeOptionId =
@@ -481,7 +519,7 @@ export function ArchiveSearch({
                 optionIndexByKey={optionIndexByKey}
                 optionRefs={optionRefs}
                 onRetrySearch={ensureSearchLoaded}
-                onSetActiveIndex={setActiveIndex}
+                onSetActiveIndex={handlePointerActiveIndex}
                 onActivateOption={activateOption}
               />
             </Suspense>

@@ -1,4 +1,3 @@
-#!/usr/bin/env node
 /**
  * Static export boundary check for `src/**`.
  *
@@ -81,6 +80,8 @@ const ALLOWED_UNUSED_EXPORTS = new Set([
   'src/utils/savedCollection.ts:toggleSavedPlate',
   'src/utils/savedCollection.ts:toggleSavedSource',
   'src/utils/spatialExport.ts:escapeXml',
+  // Consumed at build time by scripts/generate-storytelling-indexes.mjs (via esbuild loadTsModule)
+  'src/utils/sourceBacklinks.ts:getSourceBacklinkIndex',
   'src/utils/walkingDistance.ts:MAX_GOOGLE_MAPS_WAYPOINTS',
 ]);
 
@@ -114,63 +115,60 @@ function walkFiles(dir, extensions) {
   return results;
 }
 
+const STRIP_COMMENTS_RE =
+  /'(?:\\.|[^'\\])*'|"(?:\\.|[^"\\])*"|`(?:\\.|[^`\\])*`|\/\/[^\r\n]*|\/\*[\s\S]*?(?:\*\/|$)/g;
+
 /**
  * Strips JS/TS comments while preserving string and template literals so
  * `https://` and regexes inside strings are not misparsed.
  */
-function stripComments(source) {
-  let out = '';
-  let i = 0;
-  const len = source.length;
-  while (i < len) {
-    const ch = source[i];
-    const next = source[i + 1];
-
-    // String or template literal
-    if (ch === "'" || ch === '"' || ch === '`') {
-      const quote = ch;
-      out += ch;
-      i += 1;
-      while (i < len) {
-        const c = source[i];
-        out += c;
-        if (c === '\\' && i + 1 < len) {
-          out += source[i + 1];
-          i += 2;
-          continue;
-        }
-        i += 1;
-        if (c === quote) break;
-      }
-      continue;
-    }
-
-    // Single-line comment
-    if (ch === '/' && next === '/') {
-      while (i < len && source[i] !== '\n') i += 1;
-      continue;
-    }
-
-    // Multi-line comment
-    if (ch === '/' && next === '*') {
-      i += 2;
-      while (i < len && !(source[i] === '*' && source[i + 1] === '/')) {
-        if (source[i] === '\n') out += '\n';
-        i += 1;
-      }
-      i += 2;
-      continue;
-    }
-
-    out += ch;
-    i += 1;
-  }
-  return out;
+export function stripComments(source) {
+  return source.replace(STRIP_COMMENTS_RE, (match) => {
+    if (match.startsWith('//')) return '';
+    if (match.startsWith('/*')) return match.replace(/[^\n]/g, '');
+    return match;
+  });
 }
 
-function resolveImportTarget(fromFileAbs, specifier) {
+function createCheckCaches(knownFilesSet = null) {
+  return {
+    strippedSourceByPath: new Map(),
+    importTargetByKey: new Map(),
+    isFileByPath: new Map(),
+    knownFilesSet,
+  };
+}
+
+function isExistingFile(candidatePath, caches) {
+  if (caches?.knownFilesSet?.has(candidatePath)) return true;
+  const cached = caches?.isFileByPath.get(candidatePath);
+  if (cached !== undefined) return cached;
+  let result = false;
+  try {
+    result = fs.statSync(candidatePath).isFile();
+  } catch {
+    result = false;
+  }
+  caches?.isFileByPath.set(candidatePath, result);
+  return result;
+}
+
+export function getStrippedSource(absPath, caches = null) {
+  const cached = caches?.strippedSourceByPath.get(absPath);
+  if (cached !== undefined) return cached;
+  const cleaned = stripComments(fs.readFileSync(absPath, 'utf8'));
+  caches?.strippedSourceByPath.set(absPath, cleaned);
+  return cleaned;
+}
+
+export function resolveImportTarget(fromFileAbs, specifier, caches = null) {
   if (!specifier.startsWith('.')) return null;
-  const base = path.resolve(path.dirname(fromFileAbs), specifier);
+  const fromDir = path.dirname(fromFileAbs);
+  const cacheKey = `${fromDir}\0${specifier}`;
+  if (caches?.importTargetByKey.has(cacheKey)) {
+    return caches.importTargetByKey.get(cacheKey);
+  }
+  const base = path.resolve(fromDir, specifier);
   const candidates = [
     base,
     `${base}.ts`,
@@ -180,12 +178,15 @@ function resolveImportTarget(fromFileAbs, specifier) {
     path.join(base, 'index.ts'),
     path.join(base, 'index.tsx'),
   ];
+  let resolved = null;
   for (const candidate of candidates) {
-    if (fs.existsSync(candidate) && fs.statSync(candidate).isFile()) {
-      return toPosixRel(candidate);
+    if (isExistingFile(candidate, caches)) {
+      resolved = toPosixRel(candidate);
+      break;
     }
   }
-  return null;
+  caches?.importTargetByKey.set(cacheKey, resolved);
+  return resolved;
 }
 
 function parseNamedSpecifiers(braceBody, pickLocal = false) {
@@ -205,8 +206,8 @@ function parseNamedSpecifiers(braceBody, pickLocal = false) {
   return names;
 }
 
-function collectRuntimeExports(absPath) {
-  const cleaned = stripComments(fs.readFileSync(absPath, 'utf8'));
+export function collectRuntimeExports(absPath, caches = null) {
+  const cleaned = getStrippedSource(absPath, caches);
   const exportedNames = new Set();
 
   // export [async] function|const|let|var|class|enum NAME
@@ -227,8 +228,8 @@ function collectRuntimeExports(absPath) {
   return exportedNames;
 }
 
-function collectImports(absPath, usedByFile, wildcardFiles) {
-  const cleaned = stripComments(fs.readFileSync(absPath, 'utf8'));
+export function collectImports(absPath, usedByFile, wildcardFiles, caches = null) {
+  const cleaned = getStrippedSource(absPath, caches);
 
   const markUsed = (targetRel, name) => {
     if (!usedByFile.has(targetRel)) {
@@ -242,7 +243,7 @@ function collectImports(absPath, usedByFile, wildcardFiles) {
   for (const match of cleaned.matchAll(importRe)) {
     const clause = match[1].trim();
     const specifier = match[2];
-    const targetRel = resolveImportTarget(absPath, specifier);
+    const targetRel = resolveImportTarget(absPath, specifier, caches);
     if (!targetRel) continue;
 
     if (/\*\s+as\s+[A-Za-z_$][\w$]*/.test(clause)) {
@@ -259,7 +260,7 @@ function collectImports(absPath, usedByFile, wildcardFiles) {
   // Re-exports: `export { a, b as c } from '...'`
   const reExportRe = /(?:^|\n)\s*export\s+(?!type\b)\{([\s\S]*?)\}\s+from\s+['"]([^'"]+)['"]/g;
   for (const match of cleaned.matchAll(reExportRe)) {
-    const targetRel = resolveImportTarget(absPath, match[2]);
+    const targetRel = resolveImportTarget(absPath, match[2], caches);
     if (!targetRel) continue;
     for (const name of parseNamedSpecifiers(match[1], true)) {
       markUsed(targetRel, name);
@@ -270,14 +271,14 @@ function collectImports(absPath, usedByFile, wildcardFiles) {
   const starReExportRe =
     /(?:^|\n)\s*export\s+\*\s+(?:as\s+[A-Za-z_$][\w$]*\s+)?from\s+['"]([^'"]+)['"]/g;
   for (const match of cleaned.matchAll(starReExportRe)) {
-    const targetRel = resolveImportTarget(absPath, match[1]);
+    const targetRel = resolveImportTarget(absPath, match[1], caches);
     if (targetRel) wildcardFiles.add(targetRel);
   }
 
   // Dynamic imports: `import('...')`
   const dynImportRe = /\bimport\s*\(\s*['"]([^'"]+)['"]\s*\)/g;
   for (const match of cleaned.matchAll(dynImportRe)) {
-    const targetRel = resolveImportTarget(absPath, match[1]);
+    const targetRel = resolveImportTarget(absPath, match[1], caches);
     if (targetRel) wildcardFiles.add(targetRel);
   }
 
@@ -287,67 +288,81 @@ function collectImports(absPath, usedByFile, wildcardFiles) {
     const segments = [...match[1].matchAll(/['"]([^'"]+)['"]/g)].map((m) => m[1]);
     if (segments.length > 0) {
       const targetAbs = path.join(ROOT, ...segments);
-      if (fs.existsSync(targetAbs) && fs.statSync(targetAbs).isFile()) {
+      if (isExistingFile(targetAbs, caches)) {
         wildcardFiles.add(toPosixRel(targetAbs));
       }
     }
   }
 }
 
-const srcProdFiles = walkFiles(SRC_DIR, ['.ts', '.tsx']).filter((absPath) => {
-  const rel = toPosixRel(absPath);
-  return !isTestFile(rel) && !IGNORED_SRC_FILES.has(rel);
-});
+export function runExportBoundaryCheck() {
+  const allSrcFiles = walkFiles(SRC_DIR, ['.ts', '.tsx']);
+  const allScriptFiles = walkFiles(SCRIPTS_DIR, ['.mjs', '.js', '.ts']);
 
-const callerFiles = [
-  ...walkFiles(SRC_DIR, ['.ts', '.tsx']).filter((absPath) => !isTestFile(toPosixRel(absPath))),
-  ...walkFiles(SCRIPTS_DIR, ['.mjs', '.js', '.ts']).filter(
-    (absPath) => !isTestFile(toPosixRel(absPath))
-  ),
-];
+  const srcProdFiles = allSrcFiles.filter((absPath) => {
+    const rel = toPosixRel(absPath);
+    return !isTestFile(rel) && !IGNORED_SRC_FILES.has(rel);
+  });
 
-const viteConfig = path.join(ROOT, 'vite.config.ts');
-if (fs.existsSync(viteConfig)) {
-  callerFiles.push(viteConfig);
-}
+  const callerFiles = [
+    ...allSrcFiles.filter((absPath) => !isTestFile(toPosixRel(absPath))),
+    ...allScriptFiles.filter((absPath) => !isTestFile(toPosixRel(absPath))),
+  ];
 
-const usedByFile = new Map();
-const wildcardFiles = new Set();
-
-for (const absPath of callerFiles) {
-  collectImports(absPath, usedByFile, wildcardFiles);
-}
-
-const violations = [];
-let totalExportsChecked = 0;
-
-for (const absPath of srcProdFiles) {
-  const rel = toPosixRel(absPath);
-  const exportedNames = collectRuntimeExports(absPath);
-  const usedNames = usedByFile.get(rel) ?? new Set();
-  const isWildcardImported = wildcardFiles.has(rel);
-
-  for (const name of exportedNames) {
-    totalExportsChecked += 1;
-    if (isWildcardImported || usedNames.has(name)) continue;
-    if (ALLOWED_UNUSED_EXPORTS.has(`${rel}:${name}`)) continue;
-    violations.push(`${rel}: ${name}`);
+  const viteConfig = path.join(ROOT, 'vite.config.ts');
+  if (fs.existsSync(viteConfig)) {
+    callerFiles.push(viteConfig);
   }
-}
 
-if (violations.length > 0) {
-  console.error(
-    `\nExport boundary check failed — ${violations.length} runtime export(s) have no non-test production caller:\n`
-  );
-  for (const v of violations.sort()) {
-    console.error(`  - ${v}`);
+  const caches = createCheckCaches(new Set(callerFiles));
+  const usedByFile = new Map();
+  const wildcardFiles = new Set();
+
+  for (const absPath of callerFiles) {
+    collectImports(absPath, usedByFile, wildcardFiles, caches);
   }
-  console.error(
-    '\nUn-export internal helpers, delete dead exports, or migrate test-only callers to public APIs.'
-  );
-  process.exit(1);
+
+  const violations = [];
+  let totalExportsChecked = 0;
+
+  for (const absPath of srcProdFiles) {
+    const rel = toPosixRel(absPath);
+    const exportedNames = collectRuntimeExports(absPath, caches);
+    const usedNames = usedByFile.get(rel) ?? new Set();
+    const isWildcardImported = wildcardFiles.has(rel);
+
+    for (const name of exportedNames) {
+      totalExportsChecked += 1;
+      if (isWildcardImported || usedNames.has(name)) continue;
+      if (ALLOWED_UNUSED_EXPORTS.has(`${rel}:${name}`)) continue;
+      violations.push(`${rel}: ${name}`);
+    }
+  }
+
+  return {
+    violations,
+    totalExportsChecked,
+    moduleCount: srcProdFiles.length,
+  };
 }
 
-console.log(
-  `✓ Export boundary check passed (${totalExportsChecked} runtime exports across ${srcProdFiles.length} production modules verified).`
-);
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  const { violations, totalExportsChecked, moduleCount } = runExportBoundaryCheck();
+
+  if (violations.length > 0) {
+    console.error(
+      `\nExport boundary check failed — ${violations.length} runtime export(s) have no non-test production caller:\n`
+    );
+    for (const v of violations.sort()) {
+      console.error(`  - ${v}`);
+    }
+    console.error(
+      '\nUn-export internal helpers, delete dead exports, or migrate test-only callers to public APIs.'
+    );
+    process.exit(1);
+  }
+
+  console.log(
+    `✓ Export boundary check passed (${totalExportsChecked} runtime exports across ${moduleCount} production modules verified).`
+  );
+}

@@ -2,6 +2,7 @@ import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { loadTsModule } from './generate-storytelling-indexes.mjs';
+import { hydrateImageVariantsMap } from './lib/image-variant-hydration.mjs';
 import { isRawCatalogCreator as isRawCatalogCreatorString } from './sync-commons-assets.mjs';
 import {
   escapeMarkdownAlt,
@@ -673,10 +674,12 @@ async function runCheckAssets() {
   let variantsMap = null;
   const referencedOptimizedFiles = new Set();
   try {
-    variantsMap = JSON.parse(fs.readFileSync(VARIANTS_PATH, 'utf8'));
-    if (!variantsMap || typeof variantsMap !== 'object' || Array.isArray(variantsMap)) {
+    const rawVariantsMap = JSON.parse(fs.readFileSync(VARIANTS_PATH, 'utf8'));
+    if (!rawVariantsMap || typeof rawVariantsMap !== 'object' || Array.isArray(rawVariantsMap)) {
       addError('src/data/imageVariants.json must be a JSON object keyed by filename');
       variantsMap = null;
+    } else {
+      variantsMap = hydrateImageVariantsMap(rawVariantsMap);
     }
   } catch (err) {
     addError(`Failed to read/parse src/data/imageVariants.json: ${err.message}`);

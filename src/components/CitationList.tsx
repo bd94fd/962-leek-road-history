@@ -1,5 +1,5 @@
 import { BookOpen, Check, ChevronDown, Copy, ExternalLink, Info } from 'lucide-react';
-import { type KeyboardEvent as ReactKeyboardEvent, useContext, useId, useState } from 'react';
+import { memo, type KeyboardEvent as ReactKeyboardEvent, useContext, useId, useState } from 'react';
 import { OVERVIEW_SOURCES } from '../data/overviewSources';
 import type { SourceId, SourceRecord, SourceTier } from '../data/sources';
 import { copyTextToClipboard, formatSourceCitation } from '../utils/citationFormat';
@@ -48,7 +48,7 @@ function splitTrailingWord(label: string): { prefix: string; trailing: string } 
   };
 }
 
-export function CitationList({
+export const CitationList = memo(function CitationList({
   sourceIds,
   compact = false,
   variant = 'card',
@@ -328,4 +328,4 @@ export function CitationList({
       )}
     </span>
   );
-}
+});

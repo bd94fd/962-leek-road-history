@@ -13,25 +13,45 @@ import { getExploreMediaVariant } from '../utils/exploreMedia';
 import type { PendingAudioAction } from './AudioTourShellProvider';
 import {
   type ActiveGuidedStop,
+  AudioTourActionsContext,
+  type AudioTourActionsContextValue,
   AudioTourContext,
   type AudioTourContextValue,
+  type AudioTourControllerBundle,
+  AudioTourPlaybackContext,
+  type AudioTourPlaybackContextValue,
+  AudioTourProgressContext,
+  type AudioTourProgressContextValue,
   getSpeechRateMeta,
   isSpeechSynthesisSupported,
   SPEECH_RATES,
   type SpeechRate,
   useAudioTour,
+  useAudioTourActions,
+  useAudioTourActionsOptional,
   useAudioTourOptional,
+  useAudioTourPlayback,
+  useAudioTourPlaybackOptional,
+  useAudioTourProgress,
 } from './audioTourTypes';
 
 export {
   type ActiveGuidedStop,
+  type AudioTourActionsContextValue,
   type AudioTourContextValue,
+  type AudioTourPlaybackContextValue,
+  type AudioTourProgressContextValue,
   getSpeechRateMeta,
   isSpeechSynthesisSupported,
   SPEECH_RATES,
   type SpeechRate,
   useAudioTour,
+  useAudioTourActions,
+  useAudioTourActionsOptional,
   useAudioTourOptional,
+  useAudioTourPlayback,
+  useAudioTourPlaybackOptional,
+  useAudioTourProgress,
 };
 
 export function buildStorySpeechSegments(story: EnrichedLocalStory): string[] {
@@ -72,7 +92,7 @@ interface WakeLockSentinelLike {
   release: () => Promise<void>;
 }
 
-function useAudioTourEngineValue(): AudioTourContextValue {
+function useAudioTourEngineValue(): AudioTourControllerBundle {
   const speechAvailable = isSpeechSynthesisSupported();
   const [isPlaying, setIsPlaying] = useState(false);
   const [isPaused, setIsPaused] = useState(false);
@@ -86,10 +106,12 @@ function useAudioTourEngineValue(): AudioTourContextValue {
   const [guidedStopQueue, setGuidedStopQueue] = useState<readonly ActiveGuidedStop[]>([]);
   const [autoAdvance, setAutoAdvanceState] = useState(false);
 
-  const preferredVoiceRef = useRef<SpeechSynthesisVoice | null>(selectPreferredVoice());
+  const preferredVoiceRef = useRef<SpeechSynthesisVoice | null>(null);
   const speechSessionRef = useRef(0);
   const speechRateRef = useRef<SpeechRate>(1);
   speechRateRef.current = speechRate;
+  const speechErrorRef = useRef<string | null>(null);
+  speechErrorRef.current = speechError;
   const activeStoryRef = useRef<EnrichedLocalStory | null>(null);
   activeStoryRef.current = activeStory;
   const activeGuidedStopRef = useRef<ActiveGuidedStop | null>(null);
@@ -543,14 +565,14 @@ function useAudioTourEngineValue(): AudioTourContextValue {
         return;
       }
 
-      if (sameStory && speechError) {
+      if (sameStory && speechErrorRef.current) {
         speakStoryFromIndex(story, currentSegmentIndexRef.current, speechRateRef.current, queueIds);
         return;
       }
 
       speakStoryFromIndex(story, 0, speechRateRef.current, queueIds);
     },
-    [speechAvailable, speechError, pauseCurrentSpeech, speakStoryFromIndex]
+    [speechAvailable, pauseCurrentSpeech, speakStoryFromIndex]
   );
 
   const toggleMiniPlayPause = useCallback(() => {
@@ -777,21 +799,9 @@ function useAudioTourEngineValue(): AudioTourContextValue {
     stopSpeech,
   ]);
 
-  const value = useMemo<AudioTourContextValue>(
+  const actions = useMemo<AudioTourActionsContextValue>(
     () => ({
       speechAvailable,
-      isPlaying,
-      isPaused,
-      speechRate,
-      currentSegmentIndex,
-      totalSegments,
-      speechError,
-      activeStory,
-      activeGuidedStop,
-      queueStoryIds,
-      autoAdvance,
-      hasPrev,
-      hasNext,
       playStory,
       playStoryById,
       playGuidedStop,
@@ -807,18 +817,6 @@ function useAudioTourEngineValue(): AudioTourContextValue {
     }),
     [
       speechAvailable,
-      isPlaying,
-      isPaused,
-      speechRate,
-      currentSegmentIndex,
-      totalSegments,
-      speechError,
-      activeStory,
-      activeGuidedStop,
-      queueStoryIds,
-      autoAdvance,
-      hasPrev,
-      hasNext,
       playStory,
       playStoryById,
       playGuidedStop,
@@ -834,12 +832,69 @@ function useAudioTourEngineValue(): AudioTourContextValue {
     ]
   );
 
-  return value;
+  const playback = useMemo<AudioTourPlaybackContextValue>(
+    () => ({
+      speechAvailable,
+      isPlaying,
+      isPaused,
+      speechRate,
+      speechError,
+      activeStory,
+      activeGuidedStop,
+      queueStoryIds,
+      autoAdvance,
+      hasPrev,
+      hasNext,
+    }),
+    [
+      speechAvailable,
+      isPlaying,
+      isPaused,
+      speechRate,
+      speechError,
+      activeStory,
+      activeGuidedStop,
+      queueStoryIds,
+      autoAdvance,
+      hasPrev,
+      hasNext,
+    ]
+  );
+
+  const progress = useMemo<AudioTourProgressContextValue>(
+    () => ({
+      currentSegmentIndex,
+      totalSegments,
+    }),
+    [currentSegmentIndex, totalSegments]
+  );
+
+  const combined = useMemo<AudioTourContextValue>(
+    () => ({
+      ...actions,
+      ...playback,
+      ...progress,
+    }),
+    [actions, playback, progress]
+  );
+
+  return useMemo<AudioTourControllerBundle>(
+    () => ({ actions, playback, progress, combined }),
+    [actions, playback, progress, combined]
+  );
 }
 
 export function AudioTourProvider({ children }: { children: ReactNode }) {
-  const value = useAudioTourEngineValue();
-  return <AudioTourContext.Provider value={value}>{children}</AudioTourContext.Provider>;
+  const bundle = useAudioTourEngineValue();
+  return (
+    <AudioTourActionsContext.Provider value={bundle.actions}>
+      <AudioTourPlaybackContext.Provider value={bundle.playback}>
+        <AudioTourProgressContext.Provider value={bundle.progress}>
+          <AudioTourContext.Provider value={bundle.combined}>{children}</AudioTourContext.Provider>
+        </AudioTourProgressContext.Provider>
+      </AudioTourPlaybackContext.Provider>
+    </AudioTourActionsContext.Provider>
+  );
 }
 
 /**
@@ -851,18 +906,18 @@ export function AudioTourEngine({
   pendingActionsRef,
   initialAdvanceListenerRef,
 }: {
-  onControllerChange: (value: AudioTourContextValue) => void;
+  onControllerChange: (bundle: AudioTourControllerBundle) => void;
   pendingActionsRef: MutableRefObject<PendingAudioAction[]>;
   initialAdvanceListenerRef: MutableRefObject<((storyId: string) => void) | null>;
 }) {
-  const value = useAudioTourEngineValue();
-  const valueRef = useRef(value);
-  valueRef.current = value;
+  const bundle = useAudioTourEngineValue();
+  const valueRef = useRef(bundle.combined);
+  valueRef.current = bundle.combined;
   const flushedRef = useRef(false);
 
   useEffect(() => {
-    onControllerChange(value);
-  }, [onControllerChange, value]);
+    onControllerChange(bundle);
+  }, [onControllerChange, bundle]);
 
   useEffect(() => {
     if (flushedRef.current) return;

@@ -70,6 +70,9 @@ const COMPARE_SIZES = '(min-width: 1200px) 1080px, (min-width: 768px) 90vw, 94vw
 const COMPARE_STAGE_HEIGHT_CAP_CSS = 'min(58vh, 540px)';
 const COMPARE_STAGE_HEIGHT_CAP_CLASS = 'max-h-[min(58vh,540px)] w-full mx-auto';
 const COMPARE_SLIDER_ROW_WIDTH_CLASS = 'w-full mx-auto';
+const COMPARISON_PAIR_INDEX_BY_ID = new Map<string, number>(
+  COMPARISON_PAIRS.map((pair, idx) => [pair.id, idx])
+);
 
 function clampPercent(raw: number): number {
   return Math.max(0, Math.min(100, Math.round(raw)));
@@ -100,10 +103,7 @@ export default function ImageComparisonViewer({
 }: ImageComparisonViewerProps) {
   const isPrinting = useContext(PrintModeContext);
   const { isComparisonSaved, toggleComparison } = useSavedCollection();
-  const activeIndex = useMemo(() => {
-    const idx = COMPARISON_PAIRS.findIndex((p) => p.id === selectedPairId);
-    return Math.max(0, idx);
-  }, [selectedPairId]);
+  const activeIndex = COMPARISON_PAIR_INDEX_BY_ID.get(selectedPairId) ?? 0;
 
   const activePair: ComparisonPair = COMPARISON_PAIRS[activeIndex] ?? COMPARISON_PAIRS[0];
   const totalPairs = COMPARISON_PAIRS.length;
@@ -199,7 +199,18 @@ export default function ImageComparisonViewer({
   const wipeRafIdRef = useRef<number | null>(null);
   const pendingPercentRef = useRef<number>(50);
 
-  // Synced pan drag refs
+  // Fade slider DOM refs (rAF-throttled to avoid per-tick React commits)
+  const fadeOverlayRef = useRef<HTMLDivElement | null>(null);
+  const fadeSliderInputRef = useRef<HTMLInputElement | null>(null);
+  const fadeReadoutRef = useRef<HTMLSpanElement | null>(null);
+  const fadeRafIdRef = useRef<number | null>(null);
+  const pendingFadeOpacityRef = useRef<number>(50);
+
+  // Synced pan drag & rAF transform preview refs
+  const panBeforeTransformRef = useRef<HTMLDivElement | null>(null);
+  const panAfterTransformRef = useRef<HTMLDivElement | null>(null);
+  const panRafIdRef = useRef<number | null>(null);
+  const pendingPanRef = useRef<LightboxPan>({ x: 0, y: 0 });
   const panDragRef = useRef<{
     active: boolean;
     pointerId: number;
@@ -242,6 +253,75 @@ export default function ImageComparisonViewer({
     if (wipeRafIdRef.current !== null && typeof window !== 'undefined') {
       window.cancelAnimationFrame?.(wipeRafIdRef.current);
       wipeRafIdRef.current = null;
+    }
+  }, []);
+
+  const cancelFadeRaf = useCallback(() => {
+    if (fadeRafIdRef.current !== null && typeof window !== 'undefined') {
+      window.cancelAnimationFrame?.(fadeRafIdRef.current);
+      fadeRafIdRef.current = null;
+    }
+  }, []);
+
+  const cancelPanRaf = useCallback(() => {
+    if (panRafIdRef.current !== null && typeof window !== 'undefined') {
+      window.cancelAnimationFrame?.(panRafIdRef.current);
+      panRafIdRef.current = null;
+    }
+  }, []);
+
+  const applyFadeDomPercent = useCallback((pct: number) => {
+    if (fadeOverlayRef.current) {
+      fadeOverlayRef.current.style.opacity = String(pct / 100);
+    }
+    if (fadeSliderInputRef.current) {
+      fadeSliderInputRef.current.value = String(pct);
+      fadeSliderInputRef.current.setAttribute(
+        'aria-valuetext',
+        `${pct}% modern view, ${100 - pct}% historic view`
+      );
+    }
+    if (fadeReadoutRef.current) {
+      fadeReadoutRef.current.textContent = `${pct}%`;
+    }
+  }, []);
+
+  const scheduleFadeDomPercent = useCallback(
+    (pct: number) => {
+      pendingFadeOpacityRef.current = pct;
+      if (typeof window !== 'undefined' && typeof window.requestAnimationFrame === 'function') {
+        if (fadeRafIdRef.current === null) {
+          fadeRafIdRef.current = window.requestAnimationFrame(() => {
+            fadeRafIdRef.current = null;
+            applyFadeDomPercent(pendingFadeOpacityRef.current);
+          });
+        }
+      } else {
+        applyFadeDomPercent(pct);
+      }
+    },
+    [applyFadeDomPercent]
+  );
+
+  const commitFadePercent = useCallback(
+    (pct: number) => {
+      cancelFadeRaf();
+      pendingFadeOpacityRef.current = pct;
+      applyFadeDomPercent(pct);
+      setFadeOpacity(pct);
+    },
+    [applyFadeDomPercent, cancelFadeRaf]
+  );
+
+  const applyPanDomTransform = useCallback((nextPan: LightboxPan, currentScale: number) => {
+    const transform = `translate3d(${nextPan.x}px, ${nextPan.y}px, 0) scale(${currentScale})`;
+    if (panBeforeTransformRef.current) {
+      panBeforeTransformRef.current.style.transform = transform;
+      panBeforeTransformRef.current.style.transition = 'none';
+    }
+    if (panAfterTransformRef.current) {
+      panAfterTransformRef.current.style.transform = transform;
+      panAfterTransformRef.current.style.transition = 'none';
     }
   }, []);
 
@@ -289,15 +369,27 @@ export default function ImageComparisonViewer({
     if (prevPairIdRef.current === activePair.id) return;
     prevPairIdRef.current = activePair.id;
     cancelWipeRaf();
+    cancelFadeRaf();
+    cancelPanRaf();
     setSliderPos(50);
     setFadeOpacity(50);
     pendingPercentRef.current = 50;
+    pendingFadeOpacityRef.current = 50;
+    pendingPanRef.current = { x: 0, y: 0 };
     applyWipeDomPercent(50);
+    applyFadeDomPercent(50);
     setShowAfterInToggle(false);
     setScale(LIGHTBOX_MIN_SCALE);
     setPan({ x: 0, y: 0 });
     setCopiedLink(false);
-  }, [activePair.id, applyWipeDomPercent, cancelWipeRaf]);
+  }, [
+    activePair.id,
+    applyFadeDomPercent,
+    applyWipeDomPercent,
+    cancelFadeRaf,
+    cancelPanRaf,
+    cancelWipeRaf,
+  ]);
 
   // Sync controlled alternate plate indices without resetting zoom, pan, slider, fade, or toggle state
   const prevControlledSyncRef = useRef({
@@ -351,11 +443,21 @@ export default function ImageComparisonViewer({
     }
   }, [sliderPos, mode, applyWipeDomPercent]);
 
+  // Keep uncontrolled fade DOM refs synced when state or mode changes externally
+  useEffect(() => {
+    if (mode === 'fade') {
+      pendingFadeOpacityRef.current = fadeOpacity;
+      applyFadeDomPercent(fadeOpacity);
+    }
+  }, [fadeOpacity, mode, applyFadeDomPercent]);
+
   useEffect(() => {
     return () => {
       cancelWipeRaf();
+      cancelFadeRaf();
+      cancelPanRaf();
     };
-  }, [cancelWipeRaf]);
+  }, [cancelWipeRaf, cancelFadeRaf, cancelPanRaf]);
 
   // Re-clamp pan when mode or window size changes
   useEffect(() => {
@@ -599,10 +701,28 @@ export default function ImageComparisonViewer({
     [applyWipeDomPercent, cancelWipeRaf]
   );
 
+  const schedulePanDomTransform = useCallback(
+    (nextPan: LightboxPan) => {
+      pendingPanRef.current = nextPan;
+      if (typeof window !== 'undefined' && typeof window.requestAnimationFrame === 'function') {
+        if (panRafIdRef.current === null) {
+          panRafIdRef.current = window.requestAnimationFrame(() => {
+            panRafIdRef.current = null;
+            applyPanDomTransform(pendingPanRef.current, scaleRef.current);
+          });
+        }
+      } else {
+        applyPanDomTransform(nextPan, scaleRef.current);
+      }
+    },
+    [applyPanDomTransform]
+  );
+
   const startPanDrag = useCallback(
     (event: ReactPointerEvent<HTMLElement>) => {
       if (scale <= LIGHTBOX_MIN_SCALE) return false;
       const rect = event.currentTarget.getBoundingClientRect();
+      pendingPanRef.current = pan;
       panDragRef.current = {
         active: true,
         pointerId: event.pointerId,
@@ -630,25 +750,31 @@ export default function ImageComparisonViewer({
       if (Math.hypot(dx, dy) > 4) {
         drag.moved = true;
       }
-      setPan(
-        clampLightboxPan(
-          { x: drag.originX + dx, y: drag.originY + dy },
-          scale,
-          drag.stageWidth,
-          drag.stageHeight
-        )
+      const nextPan = clampLightboxPan(
+        { x: drag.originX + dx, y: drag.originY + dy },
+        scale,
+        drag.stageWidth,
+        drag.stageHeight
       );
+      schedulePanDomTransform(nextPan);
     },
-    [scale]
+    [scale, schedulePanDomTransform]
   );
 
-  const endPanDrag = useCallback((event: ReactPointerEvent<HTMLElement>) => {
-    const drag = panDragRef.current;
-    if (!drag?.active) return;
-    panDragRef.current = null;
-    setIsPanning(false);
-    event.currentTarget.releasePointerCapture?.(event.pointerId);
-  }, []);
+  const endPanDrag = useCallback(
+    (event: ReactPointerEvent<HTMLElement>) => {
+      const drag = panDragRef.current;
+      if (!drag?.active) return;
+      panDragRef.current = null;
+      cancelPanRaf();
+      const finalPan = pendingPanRef.current;
+      applyPanDomTransform(finalPan, scaleRef.current);
+      setPan(finalPan);
+      setIsPanning(false);
+      event.currentTarget.releasePointerCapture?.(event.pointerId);
+    },
+    [applyPanDomTransform, cancelPanRaf]
+  );
 
   const handleWipeStagePointerDown = useCallback(
     (event: ReactPointerEvent<HTMLDivElement>) => {
@@ -674,6 +800,8 @@ export default function ImageComparisonViewer({
         }
         if (panDragRef.current?.active) {
           panDragRef.current = null;
+          cancelPanRaf();
+          setPan(pendingPanRef.current);
           setIsPanning(false);
         }
         lastTouchTapRef.current = null;
@@ -708,7 +836,7 @@ export default function ImageComparisonViewer({
         }
       }
     },
-    [cancelWipeRaf, handleStageDoubleClick]
+    [cancelPanRaf, cancelWipeRaf, handleStageDoubleClick]
   );
 
   const handleStageTouchMove = useCallback(
@@ -814,18 +942,25 @@ export default function ImageComparisonViewer({
   };
 
   const handleFadeSliderKeyDown = (event: ReactKeyboardEvent<HTMLInputElement>) => {
+    const current = pendingFadeOpacityRef.current;
     if (event.key === 'Home') {
       event.preventDefault();
-      setFadeOpacity(0);
+      commitFadePercent(0);
     } else if (event.key === 'End') {
       event.preventDefault();
-      setFadeOpacity(100);
+      commitFadePercent(100);
     } else if (event.key === 'PageUp') {
       event.preventDefault();
-      setFadeOpacity((prev) => clampPercent(prev + 10));
+      commitFadePercent(clampPercent(current + 10));
     } else if (event.key === 'PageDown') {
       event.preventDefault();
-      setFadeOpacity((prev) => clampPercent(prev - 10));
+      commitFadePercent(clampPercent(current - 10));
+    } else if (event.key === 'ArrowLeft' || event.key === 'ArrowDown') {
+      event.preventDefault();
+      commitFadePercent(clampPercent(current - 1));
+    } else if (event.key === 'ArrowRight' || event.key === 'ArrowUp') {
+      event.preventDefault();
+      commitFadePercent(clampPercent(current + 1));
     }
   };
 
@@ -1192,7 +1327,7 @@ export default function ImageComparisonViewer({
             ) : (
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 max-h-80 overflow-y-auto pr-0.5">
                 {filteredBrowserPairs.map((pair) => {
-                  const pairIdx = COMPARISON_PAIRS.findIndex((p) => p.id === pair.id);
+                  const pairIdx = COMPARISON_PAIR_INDEX_BY_ID.get(pair.id) ?? 0;
                   const isCurrent = pair.id === activePair.id;
                   const thumbItem = GALLERY_BY_FILE.get(pair.beforeFile);
                   return (
@@ -1319,7 +1454,11 @@ export default function ImageComparisonViewer({
                 >
                   {/* After (Right / Base) */}
                   <div className="absolute inset-0 flex items-center justify-center bg-ink-primary overflow-hidden">
-                    <div className="w-full h-full" style={imageTransformStyle}>
+                    <div
+                      ref={panAfterTransformRef}
+                      className="w-full h-full"
+                      style={imageTransformStyle}
+                    >
                       <ResponsivePicture
                         file={afterItem.file}
                         alt={afterItem.alt}
@@ -1340,7 +1479,11 @@ export default function ImageComparisonViewer({
                     className="absolute inset-0 flex items-center justify-center bg-ink-primary overflow-hidden"
                     style={{ clipPath: `inset(0 ${100 - sliderPos}% 0 0)` }}
                   >
-                    <div className="w-full h-full" style={imageTransformStyle}>
+                    <div
+                      ref={panBeforeTransformRef}
+                      className="w-full h-full"
+                      style={imageTransformStyle}
+                    >
                       <ResponsivePicture
                         file={beforeItem.file}
                         alt={beforeItem.alt}
@@ -1494,7 +1637,11 @@ export default function ImageComparisonViewer({
                 >
                   {/* Historic (Base) */}
                   <div className="absolute inset-0 flex items-center justify-center bg-ink-primary overflow-hidden">
-                    <div className="w-full h-full" style={imageTransformStyle}>
+                    <div
+                      ref={panBeforeTransformRef}
+                      className="w-full h-full"
+                      style={imageTransformStyle}
+                    >
                       <ResponsivePicture
                         file={beforeItem.file}
                         alt={beforeItem.alt}
@@ -1511,11 +1658,16 @@ export default function ImageComparisonViewer({
                   </div>
                   {/* Modern (Crossfaded Overlay) */}
                   <div
+                    ref={fadeOverlayRef}
                     data-testid="comparison-fade-overlay"
                     className="absolute inset-0 flex items-center justify-center bg-ink-primary overflow-hidden"
                     style={{ opacity: fadeOpacity / 100 }}
                   >
-                    <div className="w-full h-full" style={imageTransformStyle}>
+                    <div
+                      ref={panAfterTransformRef}
+                      className="w-full h-full"
+                      style={imageTransformStyle}
+                    >
                       <ResponsivePicture
                         file={afterItem.file}
                         alt={afterItem.alt}
@@ -1544,17 +1696,23 @@ export default function ImageComparisonViewer({
                     Fade opacity
                   </label>
                   <input
+                    ref={fadeSliderInputRef}
                     id="comparison-fade-slider"
                     type="range"
                     min={0}
                     max={100}
-                    value={fadeOpacity}
-                    onChange={(e) => setFadeOpacity(clampPercent(Number(e.target.value)))}
+                    defaultValue={fadeOpacity}
+                    onChange={(e) => scheduleFadeDomPercent(clampPercent(Number(e.target.value)))}
+                    onPointerUp={() => commitFadePercent(pendingFadeOpacityRef.current)}
+                    onBlur={() => commitFadePercent(pendingFadeOpacityRef.current)}
                     onKeyDown={handleFadeSliderKeyDown}
                     aria-valuetext={`${fadeOpacity}% modern view, ${100 - fadeOpacity}% historic view`}
                     className="flex-1 min-w-[140px] accent-potteries-brick cursor-pointer"
                   />
-                  <span className="text-xs font-mono-ref text-ink-primary tabular-nums w-10 text-right">
+                  <span
+                    ref={fadeReadoutRef}
+                    className="text-xs font-mono-ref text-ink-primary tabular-nums w-10 text-right"
+                  >
                     {fadeOpacity}%
                   </span>
                   {onSelectImage && (
@@ -1618,6 +1776,7 @@ export default function ImageComparisonViewer({
                     } ${isZoomed ? (isPanning ? 'cursor-grabbing' : 'cursor-grab') : ''}`}
                   >
                     <div
+                      ref={panBeforeTransformRef}
                       className="w-full h-full flex items-center justify-center"
                       style={imageTransformStyle}
                     >
@@ -1681,6 +1840,7 @@ export default function ImageComparisonViewer({
                     } ${isZoomed ? (isPanning ? 'cursor-grabbing' : 'cursor-grab') : ''}`}
                   >
                     <div
+                      ref={panAfterTransformRef}
                       className="w-full h-full flex items-center justify-center"
                       style={imageTransformStyle}
                     >
@@ -1795,6 +1955,7 @@ export default function ImageComparisonViewer({
                   } ${isZoomed ? (isPanning ? 'cursor-grabbing' : 'cursor-grab') : ''}`}
                 >
                   <div
+                    ref={panBeforeTransformRef}
                     className="w-full h-full flex items-center justify-center"
                     style={imageTransformStyle}
                   >

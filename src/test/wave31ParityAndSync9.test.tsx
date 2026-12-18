@@ -326,7 +326,7 @@ describe('Wave 31 — Saved Collections, Data Export, Gallery Map, Lightbox Sibl
       );
 
       // Shared preview banner appears, localStorage NOT overwritten yet
-      expect(screen.getByTestId('shared-collection-preview-banner')).toBeDefined();
+      expect(await screen.findByTestId('shared-collection-preview-banner')).toBeDefined();
       expect(readSavedCollection().plates).toEqual([localPlate]);
 
       // Click Merge into my collection

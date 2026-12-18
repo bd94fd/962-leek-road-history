@@ -1230,8 +1230,9 @@ describe('index.html Explore hero AVIF preload parity & scripts/check-dist.mjs',
   it('preloads LOCAL_STORIES[0].heroImageFile as AVIF matching ResponsivePicture display srcSet and ExploreTab sizes', async () => {
     const { LOCAL_STORIES } = await import('../data/localStories');
     const { buildAvifSrcSet } = await import('../components/ResponsivePicture');
-    const imageVariants = JSON.parse(
-      fs.readFileSync(path.join(REPO_ROOT, 'src', 'data', 'imageVariants.json'), 'utf8')
+    const { hydrateImageVariantsMap } = await import('../utils/imageVariantHydration');
+    const imageVariants = hydrateImageVariantsMap(
+      JSON.parse(fs.readFileSync(path.join(REPO_ROOT, 'src', 'data', 'imageVariants.json'), 'utf8'))
     );
     const html = fs.readFileSync(path.join(REPO_ROOT, 'index.html'), 'utf8');
     const exploreTabSource = fs.readFileSync(

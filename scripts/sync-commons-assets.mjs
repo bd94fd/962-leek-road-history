@@ -6,7 +6,6 @@ import {
   fetchWithRetry as fetchWithRetryShared,
   mergeAndWriteImageManifest,
   readBoundedResponseBuffer as readBoundedResponseBufferShared,
-  sleep,
   validateAndNormalizeImageBuffer,
   validateHttpsAllowlistedUrl,
 } from './lib/asset-sync.mjs';
@@ -259,13 +258,14 @@ export async function queryCommonsImageInfoBatch(titles, options = {}) {
     apiBaseUrl = DEFAULT_API_BASE_URL,
     fetchImpl = fetch,
     chunkSize = MEDIAWIKI_MAX_TITLES_PER_QUERY,
+    concurrency = DEFAULT_DOWNLOAD_CONCURRENCY,
   } = options;
 
   const infoByRequestedTitle = new Map();
   const uniqueTitles = [...new Set(titles)];
   const chunks = chunkArray(uniqueTitles, chunkSize);
 
-  for (const chunk of chunks) {
+  const chunkResults = await mapWithConcurrency(chunks, concurrency, async (chunk) => {
     const params = new URLSearchParams({
       action: 'query',
       titles: chunk.join('|'),
@@ -300,6 +300,7 @@ export async function queryCommonsImageInfoBatch(titles, options = {}) {
       }
     }
 
+    const resolvedEntries = [];
     for (const requestedTitle of chunk) {
       let resolvedTitle = requestedTitle;
       for (let hop = 0; hop < 5; hop += 1) {
@@ -320,7 +321,14 @@ export async function queryCommonsImageInfoBatch(titles, options = {}) {
       if (!page || page.missing || !Array.isArray(page.imageinfo) || page.imageinfo.length === 0) {
         throw new Error(`Wikimedia Commons image not found for "${requestedTitle}"`);
       }
-      infoByRequestedTitle.set(requestedTitle, page.imageinfo[0]);
+      resolvedEntries.push([requestedTitle, page.imageinfo[0]]);
+    }
+    return resolvedEntries;
+  });
+
+  for (const entries of chunkResults) {
+    for (const [requestedTitle, imageInfo] of entries) {
+      infoByRequestedTitle.set(requestedTitle, imageInfo);
     }
   }
 
@@ -383,7 +391,7 @@ export async function syncCommonsAssets(options = {}) {
   // 1. Batch-fetch MediaWiki imageinfo metadata in chunks of up to 50 titles
   const infoByTitle = await queryCommonsImageInfoBatch(
     catalog.map((item) => item.commonsTitle),
-    { apiBaseUrl, fetchImpl }
+    { apiBaseUrl, fetchImpl, concurrency }
   );
 
   // 2. Validate ALL licences fail-closed BEFORE downloading any image
@@ -472,9 +480,6 @@ export async function syncCommonsAssets(options = {}) {
         `[${completedCount}/${catalog.length}] ${prepared.item.file}${resizeNote} · ${(dl.bytes / 1024).toFixed(0)} KiB · ${prepared.apiLicense}`
       );
     }
-    if (skipExisting) {
-      await sleep(500);
-    }
     return prepared.manifestEntry;
   });
 
@@ -500,7 +505,6 @@ if (process.argv[1] && path.resolve(process.argv[1]) === import.meta.filename) {
   const onlyMissing = process.argv.includes('--only-missing');
   syncCommonsAssets({
     skipExisting: onlyMissing,
-    ...(onlyMissing ? { concurrency: 1 } : {}),
   }).catch((err) => {
     console.error(`Commons asset sync failed: ${err.message}`);
     process.exit(1);

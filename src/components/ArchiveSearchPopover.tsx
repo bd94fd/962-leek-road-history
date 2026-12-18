@@ -1,5 +1,5 @@
 import { ChevronLeft, ChevronRight } from 'lucide-react';
-import { type RefObject, useCallback, useEffect, useRef, useState } from 'react';
+import { memo, type RefObject, useCallback, useEffect, useRef, useState } from 'react';
 import type {
   ArchiveSearchGroup,
   ArchiveSearchHit,
@@ -55,25 +55,24 @@ export interface ArchiveSearchPopoverProps {
   onActivateOption: (option: FlatSearchOption) => void;
 }
 
-export default function ArchiveSearchPopover({
+type HitSearchOption = Extract<FlatSearchOption, { kind: 'hit' }>;
+type OverflowSearchOption = Extract<FlatSearchOption, { kind: 'overflow' }>;
+
+interface SearchSectionPillBarProps {
+  query: string;
+  allGroups: ArchiveSearchGroup[];
+  selectedSection: string;
+  totalHits: number;
+  onSelectSection: (section: string) => void;
+}
+
+const SearchSectionPillBar = memo(function SearchSectionPillBar({
   query,
-  groups,
   allGroups,
   selectedSection,
-  onSelectSection,
-  onSelectSuggestion,
-  expandedProviders,
   totalHits,
-  activeIndex,
-  searchError,
-  waitingForSearch,
-  isCompactViewport = false,
-  optionIndexByKey,
-  optionRefs,
-  onRetrySearch,
-  onSetActiveIndex,
-  onActivateOption,
-}: ArchiveSearchPopoverProps) {
+  onSelectSection,
+}: SearchSectionPillBarProps) {
   const chipStripRef = useRef<HTMLDivElement | null>(null);
   const [canScrollLeft, setCanScrollLeft] = useState(false);
   const [canScrollRight, setCanScrollRight] = useState(false);
@@ -114,6 +113,226 @@ export default function ArchiveSearchPopover({
     }
   }, []);
 
+  if (allGroups.length <= 1) return null;
+
+  return (
+    <div className="shrink-0 relative bg-paper-bg">
+      {/* biome-ignore lint/a11y/useSemanticElements: horizontal filter chips inside combobox popover use ARIA group */}
+      <div
+        ref={chipStripRef}
+        role="group"
+        aria-label="Filter search results by section"
+        onScroll={syncChipScrollState}
+        className={`py-1.5 flex flex-nowrap items-center gap-1.5 overflow-x-auto no-scrollbar ${
+          canScrollLeft ? 'pl-9' : 'pl-3'
+        } ${canScrollRight ? 'pr-9' : 'pr-3'}`}
+      >
+        <button
+          type="button"
+          aria-pressed={selectedSection === 'all'}
+          onMouseDown={(e) => e.preventDefault()}
+          onClick={() => onSelectSection('all')}
+          className={`shrink-0 whitespace-nowrap px-2.5 py-1 rounded-full text-[11px] font-semibold tabular-nums border transition-colors cursor-pointer ${
+            selectedSection === 'all'
+              ? 'bg-blue-brick text-white border-blue-brick'
+              : 'bg-white text-ink-secondary border-control-border hover:bg-surface-muted'
+          }`}
+        >
+          All ({totalHits})
+        </button>
+        {allGroups.map((group) => {
+          const active = selectedSection === group.providerId;
+          return (
+            <button
+              key={group.providerId}
+              type="button"
+              aria-pressed={active}
+              onMouseDown={(e) => e.preventDefault()}
+              onClick={() => onSelectSection(group.providerId)}
+              className={`shrink-0 whitespace-nowrap px-2.5 py-1 rounded-full text-[11px] font-semibold tabular-nums border transition-colors cursor-pointer ${
+                active
+                  ? 'bg-potteries-brick text-white border-potteries-brick'
+                  : 'bg-white text-ink-secondary border-control-border hover:bg-surface-muted'
+              }`}
+            >
+              {group.section} ({group.hits.length})
+            </button>
+          );
+        })}
+      </div>
+      {canScrollLeft && (
+        <>
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-y-0 left-0 w-10 bg-linear-to-r from-paper-bg via-paper-bg/90 to-transparent"
+          />
+          <button
+            type="button"
+            aria-label="Scroll section filters left"
+            onMouseDown={(e) => e.preventDefault()}
+            onClick={() => scrollChipsBy(-180)}
+            className="absolute inset-y-0 left-1 my-auto h-7 w-7 inline-flex items-center justify-center rounded-full bg-white border border-control-border text-ink-primary hover:bg-surface-muted shadow-card cursor-pointer"
+          >
+            <ChevronLeft className="w-3.5 h-3.5" aria-hidden="true" />
+          </button>
+        </>
+      )}
+      {canScrollRight && (
+        <>
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-y-0 right-0 w-10 bg-linear-to-l from-paper-bg via-paper-bg/90 to-transparent"
+          />
+          <button
+            type="button"
+            aria-label="Scroll section filters right"
+            onMouseDown={(e) => e.preventDefault()}
+            onClick={() => scrollChipsBy(180)}
+            className="absolute inset-y-0 right-1 my-auto h-7 w-7 inline-flex items-center justify-center rounded-full bg-white border border-control-border text-ink-primary hover:bg-surface-muted shadow-card cursor-pointer"
+          >
+            <ChevronRight className="w-3.5 h-3.5" aria-hidden="true" />
+          </button>
+        </>
+      )}
+    </div>
+  );
+});
+
+interface SearchOptionRowProps {
+  option: HitSearchOption;
+  isActive: boolean;
+  onRegisterRef: (index: number, el: HTMLDivElement | null) => void;
+  onHoverIndex: (index: number) => void;
+  onActivateOption: (option: FlatSearchOption) => void;
+}
+
+const SearchOptionRow = memo(function SearchOptionRow({
+  option,
+  isActive,
+  onRegisterRef,
+  onHoverIndex,
+  onActivateOption,
+}: SearchOptionRowProps) {
+  const handleRef = useCallback(
+    (el: HTMLDivElement | null) => {
+      onRegisterRef(option.index, el);
+    },
+    [onRegisterRef, option.index]
+  );
+
+  const handleMouseEnter = useCallback(() => {
+    onHoverIndex(option.index);
+  }, [onHoverIndex, option.index]);
+
+  const handleClick = useCallback(() => {
+    onActivateOption(option);
+  }, [onActivateOption, option]);
+
+  return (
+    // biome-ignore lint/a11y/useFocusableInteractive: WAI-ARIA 1.2 combobox keeps focus on input via aria-activedescendant
+    // biome-ignore lint/a11y/useKeyWithClickEvents: keyboard selection is handled by the combobox input
+    <div
+      ref={handleRef}
+      id={option.optionId}
+      role="option"
+      aria-selected={isActive}
+      onMouseEnter={handleMouseEnter}
+      onMouseDown={(e) => e.preventDefault()}
+      onClick={handleClick}
+      className={`w-full text-left px-2.5 py-2 rounded-lg transition-colors cursor-pointer ${
+        isActive ? 'bg-surface-muted ring-1 ring-potteries-brick/50' : 'hover:bg-paper-bg'
+      }`}
+    >
+      <div className="text-sm font-semibold text-ink-primary leading-snug">{option.hit.title}</div>
+      <div className="text-xs text-ink-secondary truncate mt-0.5">{option.hit.subtitle}</div>
+    </div>
+  );
+});
+
+interface SearchOverflowRowProps {
+  option: OverflowSearchOption;
+  groupSection: string;
+  groupHitCount: number;
+  isActive: boolean;
+  onRegisterRef: (index: number, el: HTMLDivElement | null) => void;
+  onHoverIndex: (index: number) => void;
+  onActivateOption: (option: FlatSearchOption) => void;
+}
+
+const SearchOverflowRow = memo(function SearchOverflowRow({
+  option,
+  groupSection,
+  groupHitCount,
+  isActive,
+  onRegisterRef,
+  onHoverIndex,
+  onActivateOption,
+}: SearchOverflowRowProps) {
+  const handleRef = useCallback(
+    (el: HTMLDivElement | null) => {
+      onRegisterRef(option.index, el);
+    },
+    [onRegisterRef, option.index]
+  );
+
+  const handleMouseEnter = useCallback(() => {
+    onHoverIndex(option.index);
+  }, [onHoverIndex, option.index]);
+
+  const handleClick = useCallback(() => {
+    onActivateOption(option);
+  }, [onActivateOption, option]);
+
+  return (
+    // biome-ignore lint/a11y/useFocusableInteractive: WAI-ARIA 1.2 combobox keeps focus on input via aria-activedescendant
+    // biome-ignore lint/a11y/useKeyWithClickEvents: keyboard selection is handled by the combobox input
+    <div
+      ref={handleRef}
+      id={option.optionId}
+      role="option"
+      aria-selected={isActive}
+      onMouseEnter={handleMouseEnter}
+      onMouseDown={(e) => e.preventDefault()}
+      onClick={handleClick}
+      className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs font-mono-ref text-blue-brick transition-colors cursor-pointer ${
+        isActive
+          ? 'bg-surface-muted underline ring-1 ring-potteries-brick/50'
+          : 'hover:bg-paper-bg hover:underline'
+      }`}
+    >
+      {option.overflowMode === 'inline-expand'
+        ? `Show ${option.remainingCount} more ${option.remainingCount === 1 ? 'match' : 'matches'} in ${groupSection}`
+        : `View all ${groupHitCount} matches in ${groupSection} →`}
+    </div>
+  );
+});
+
+const ArchiveSearchPopover = memo(function ArchiveSearchPopover({
+  query,
+  groups,
+  allGroups,
+  selectedSection,
+  onSelectSection,
+  onSelectSuggestion,
+  expandedProviders,
+  totalHits,
+  activeIndex,
+  searchError,
+  waitingForSearch,
+  isCompactViewport = false,
+  optionIndexByKey,
+  optionRefs,
+  onRetrySearch,
+  onSetActiveIndex,
+  onActivateOption,
+}: ArchiveSearchPopoverProps) {
+  const registerOptionRef = useCallback(
+    (index: number, el: HTMLDivElement | null) => {
+      optionRefs.current[index] = el;
+    },
+    [optionRefs]
+  );
+
   return (
     <>
       {searchError ? (
@@ -149,87 +368,13 @@ export default function ArchiveSearchPopover({
             )}
           </div>
 
-          {allGroups.length > 1 && (
-            <div className="shrink-0 relative bg-paper-bg">
-              {/* biome-ignore lint/a11y/useSemanticElements: horizontal filter chips inside combobox popover use ARIA group */}
-              <div
-                ref={chipStripRef}
-                role="group"
-                aria-label="Filter search results by section"
-                onScroll={syncChipScrollState}
-                className={`py-1.5 flex flex-nowrap items-center gap-1.5 overflow-x-auto no-scrollbar ${
-                  canScrollLeft ? 'pl-9' : 'pl-3'
-                } ${canScrollRight ? 'pr-9' : 'pr-3'}`}
-              >
-                <button
-                  type="button"
-                  aria-pressed={selectedSection === 'all'}
-                  onMouseDown={(e) => e.preventDefault()}
-                  onClick={() => onSelectSection('all')}
-                  className={`shrink-0 whitespace-nowrap px-2.5 py-1 rounded-full text-[11px] font-semibold tabular-nums border transition-colors cursor-pointer ${
-                    selectedSection === 'all'
-                      ? 'bg-blue-brick text-white border-blue-brick'
-                      : 'bg-white text-ink-secondary border-control-border hover:bg-surface-muted'
-                  }`}
-                >
-                  All ({totalHits})
-                </button>
-                {allGroups.map((group) => {
-                  const active = selectedSection === group.providerId;
-                  return (
-                    <button
-                      key={group.providerId}
-                      type="button"
-                      aria-pressed={active}
-                      onMouseDown={(e) => e.preventDefault()}
-                      onClick={() => onSelectSection(group.providerId)}
-                      className={`shrink-0 whitespace-nowrap px-2.5 py-1 rounded-full text-[11px] font-semibold tabular-nums border transition-colors cursor-pointer ${
-                        active
-                          ? 'bg-potteries-brick text-white border-potteries-brick'
-                          : 'bg-white text-ink-secondary border-control-border hover:bg-surface-muted'
-                      }`}
-                    >
-                      {group.section} ({group.hits.length})
-                    </button>
-                  );
-                })}
-              </div>
-              {canScrollLeft && (
-                <>
-                  <div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-y-0 left-0 w-10 bg-linear-to-r from-paper-bg via-paper-bg/90 to-transparent"
-                  />
-                  <button
-                    type="button"
-                    aria-label="Scroll section filters left"
-                    onMouseDown={(e) => e.preventDefault()}
-                    onClick={() => scrollChipsBy(-180)}
-                    className="absolute inset-y-0 left-1 my-auto h-7 w-7 inline-flex items-center justify-center rounded-full bg-white border border-control-border text-ink-primary hover:bg-surface-muted shadow-card cursor-pointer"
-                  >
-                    <ChevronLeft className="w-3.5 h-3.5" aria-hidden="true" />
-                  </button>
-                </>
-              )}
-              {canScrollRight && (
-                <>
-                  <div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-y-0 right-0 w-10 bg-linear-to-l from-paper-bg via-paper-bg/90 to-transparent"
-                  />
-                  <button
-                    type="button"
-                    aria-label="Scroll section filters right"
-                    onMouseDown={(e) => e.preventDefault()}
-                    onClick={() => scrollChipsBy(180)}
-                    className="absolute inset-y-0 right-1 my-auto h-7 w-7 inline-flex items-center justify-center rounded-full bg-white border border-control-border text-ink-primary hover:bg-surface-muted shadow-card cursor-pointer"
-                  >
-                    <ChevronRight className="w-3.5 h-3.5" aria-hidden="true" />
-                  </button>
-                </>
-              )}
-            </div>
-          )}
+          <SearchSectionPillBar
+            query={query}
+            allGroups={allGroups}
+            selectedSection={selectedSection}
+            totalHits={totalHits}
+            onSelectSection={onSelectSection}
+          />
 
           {groups.length === 0 ? (
             <div className="p-4 space-y-2.5 text-sm text-ink-secondary overflow-y-auto">
@@ -282,60 +427,28 @@ export default function ArchiveSearchPopover({
                     <div className="space-y-0.5">
                       {visibleHits.map((hit) => {
                         const opt = optionIndexByKey.get(`hit:${hit.id}`);
-                        if (!opt) return null;
-                        const isActive = opt.index === activeIndex;
+                        if (opt?.kind !== 'hit') return null;
                         return (
-                          // biome-ignore lint/a11y/useFocusableInteractive: WAI-ARIA 1.2 combobox keeps focus on input via aria-activedescendant
-                          // biome-ignore lint/a11y/useKeyWithClickEvents: keyboard selection is handled by the combobox input
-                          <div
+                          <SearchOptionRow
                             key={hit.id}
-                            ref={(el) => {
-                              optionRefs.current[opt.index] = el;
-                            }}
-                            id={opt.optionId}
-                            role="option"
-                            aria-selected={isActive}
-                            onMouseEnter={() => onSetActiveIndex(opt.index)}
-                            onMouseDown={(e) => e.preventDefault()}
-                            onClick={() => onActivateOption(opt)}
-                            className={`w-full text-left px-2.5 py-2 rounded-lg transition-colors cursor-pointer ${
-                              isActive
-                                ? 'bg-surface-muted ring-1 ring-potteries-brick/50'
-                                : 'hover:bg-paper-bg'
-                            }`}
-                          >
-                            <div className="text-sm font-semibold text-ink-primary leading-snug">
-                              {hit.title}
-                            </div>
-                            <div className="text-xs text-ink-secondary truncate mt-0.5">
-                              {hit.subtitle}
-                            </div>
-                          </div>
+                            option={opt}
+                            isActive={opt.index === activeIndex}
+                            onRegisterRef={registerOptionRef}
+                            onHoverIndex={onSetActiveIndex}
+                            onActivateOption={onActivateOption}
+                          />
                         );
                       })}
                       {overflowOption && overflowOption.kind === 'overflow' && (
-                        // biome-ignore lint/a11y/useFocusableInteractive: WAI-ARIA 1.2 combobox keeps focus on input via aria-activedescendant
-                        // biome-ignore lint/a11y/useKeyWithClickEvents: keyboard selection is handled by the combobox input
-                        <div
-                          ref={(el) => {
-                            optionRefs.current[overflowOption.index] = el;
-                          }}
-                          id={overflowOption.optionId}
-                          role="option"
-                          aria-selected={overflowOption.index === activeIndex}
-                          onMouseEnter={() => onSetActiveIndex(overflowOption.index)}
-                          onMouseDown={(e) => e.preventDefault()}
-                          onClick={() => onActivateOption(overflowOption)}
-                          className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs font-mono-ref text-blue-brick transition-colors cursor-pointer ${
-                            overflowOption.index === activeIndex
-                              ? 'bg-surface-muted underline ring-1 ring-potteries-brick/50'
-                              : 'hover:bg-paper-bg hover:underline'
-                          }`}
-                        >
-                          {overflowOption.overflowMode === 'inline-expand'
-                            ? `Show ${overflowOption.remainingCount} more ${overflowOption.remainingCount === 1 ? 'match' : 'matches'} in ${group.section}`
-                            : `View all ${group.hits.length} matches in ${group.section} →`}
-                        </div>
+                        <SearchOverflowRow
+                          option={overflowOption}
+                          groupSection={group.section}
+                          groupHitCount={group.hits.length}
+                          isActive={overflowOption.index === activeIndex}
+                          onRegisterRef={registerOptionRef}
+                          onHoverIndex={onSetActiveIndex}
+                          onActivateOption={onActivateOption}
+                        />
                       )}
                     </div>
                   </div>
@@ -347,4 +460,6 @@ export default function ArchiveSearchPopover({
       )}
     </>
   );
-}
+});
+
+export default ArchiveSearchPopover;

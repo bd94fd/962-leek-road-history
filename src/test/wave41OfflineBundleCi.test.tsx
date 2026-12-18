@@ -12,6 +12,7 @@ import imageVariantsJson from '../data/imageVariants.json';
 import { ENRICHED_LOCAL_STORIES } from '../data/localStories';
 import { LOCAL_STORY_SUMMARIES, WALKING_ADVENTURES_INDEX } from '../data/localStoriesIndex';
 import { getExploreMediaVariant } from '../utils/exploreMedia';
+import { hydrateImageVariantsMap, type RawImageVariantEntry } from '../utils/imageVariantHydration';
 import {
   collectTrailOfflineAssetUrls,
   SAVED_TRAIL_CACHE_NAME,
@@ -54,7 +55,9 @@ describe('Wave 41 — Offline Trail Caching, Initial JS Budget Gate & CI Hardeni
       expect(candidate).toMatch(/^\/images\/optimized\/.+\.webp$/);
     }
 
-    const variantsMap = imageVariantsJson as Record<string, { full?: string }>;
+    const variantsMap = hydrateImageVariantsMap(
+      imageVariantsJson as unknown as Record<string, RawImageVariantEntry>
+    );
     const expectedFullPlates = [
       'osm_corridor_overview.png',
       'nls_1888_1913_os_six_inch_2nd_ed_corridor.png',
@@ -295,10 +298,9 @@ describe('Wave 41 — Offline Trail Caching, Initial JS Budget Gate & CI Hardeni
       const urls = await collectWithAvif('trains-canal');
       expect(urls.length).toBeGreaterThan(0);
       expect(urls.some((u) => u.endsWith('.avif'))).toBe(true);
-      const variantsMap = imageVariantsJson as Record<
-        string,
-        { full?: string; avif?: { full?: string } }
-      >;
+      const variantsMap = hydrateImageVariantsMap(
+        imageVariantsJson as unknown as Record<string, RawImageVariantEntry>
+      );
       for (const plate of [
         'osm_corridor_overview.png',
         'nls_1888_1913_os_six_inch_2nd_ed_corridor.png',
@@ -485,7 +487,7 @@ describe('Wave 41 — Offline Trail Caching, Initial JS Budget Gate & CI Hardeni
     expect(appSource).not.toMatch(/^import\s+.*from\s+['"]\.\/utils\/savedCollection['"]/m);
     expect(appSource).not.toMatch(/^import\s+.*from\s+['"]\.\/utils\/offlineTrails['"]/m);
     expect(appSource).toContain("from './contexts/AudioTourShellProvider'");
-    expect(appSource).toContain("from './utils/savedCollectionCount'");
+    expect(appSource).toContain("from './components/SavedCollectionTrigger'");
     expect(appSource).toContain("from './utils/onlineStatus'");
 
     expect(exploreSource).not.toMatch(/^import\s+.*from\s+['"]\.\.\/utils\/dataExport['"]/m);
@@ -616,7 +618,9 @@ describe('Wave 41 — Offline Trail Caching, Initial JS Budget Gate & CI Hardeni
 
   it('Wave 55: collects all 13 LOCAL_MAP_PLATES, both guided tours, tiered story galleryImageFiles, and offlineTrails code chunk', async () => {
     const { LOCAL_MAP_PLATES, GUIDED_TOURS } = await import('../data/mapData');
-    const variantsMap = imageVariantsJson as Record<string, { full?: string }>;
+    const variantsMap = hydrateImageVariantsMap(
+      imageVariantsJson as unknown as Record<string, RawImageVariantEntry>
+    );
 
     const expectedPlateUrls = Object.values(LOCAL_MAP_PLATES).flatMap((plate) => {
       const files = [plate.imageFile, ...(plate.sheets?.map((s) => s.imageFile) ?? [])];

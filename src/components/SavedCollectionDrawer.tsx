@@ -13,9 +13,7 @@ import {
   X,
 } from 'lucide-react';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { COMPARISON_PAIRS } from '../data/comparisonPairs';
-import { GALLERY_BY_FILE } from '../data/galleryData';
-import { SOURCES, type SourceRecord } from '../data/sources';
+import type { SourceRecord } from '../data/sources';
 import type { ComparisonPair, GalleryItem } from '../data/types';
 import { useFocusTrap } from '../hooks/useFocusTrap';
 import {
@@ -43,12 +41,31 @@ import {
 import { ExportMenu } from './ExportMenu';
 import { ResponsivePicture } from './ResponsivePicture';
 
-const VALID_PLATE_FILES = new Set<string>(GALLERY_BY_FILE.keys());
-const COMPARISON_BY_ID = new Map<string, ComparisonPair>(
-  COMPARISON_PAIRS.map((pair) => [pair.id, pair])
-);
-const VALID_COMPARISON_IDS = new Set<string>(COMPARISON_BY_ID.keys());
-const VALID_SOURCE_IDS = new Set<string>(Object.keys(SOURCES));
+let cachedGalleryByFile: ReadonlyMap<string, GalleryItem> | null = null;
+let cachedComparisonById: ReadonlyMap<string, ComparisonPair> | null = null;
+let cachedSourcesById: Readonly<Record<string, SourceRecord>> | null = null;
+
+async function loadGalleryByFile(): Promise<ReadonlyMap<string, GalleryItem>> {
+  if (cachedGalleryByFile) return cachedGalleryByFile;
+  const { GALLERY_BY_FILE } = await import('../data/galleryData');
+  cachedGalleryByFile = GALLERY_BY_FILE;
+  return GALLERY_BY_FILE;
+}
+
+async function loadComparisonById(): Promise<ReadonlyMap<string, ComparisonPair>> {
+  if (cachedComparisonById) return cachedComparisonById;
+  const { COMPARISON_PAIRS } = await import('../data/comparisonPairs');
+  const map = new Map<string, ComparisonPair>(COMPARISON_PAIRS.map((pair) => [pair.id, pair]));
+  cachedComparisonById = map;
+  return map;
+}
+
+async function loadSourcesRecord(): Promise<Readonly<Record<string, SourceRecord>>> {
+  if (cachedSourcesById) return cachedSourcesById;
+  const { SOURCES } = await import('../data/sources');
+  cachedSourcesById = SOURCES;
+  return SOURCES;
+}
 
 const CITATION_STYLES: readonly { id: CitationStyle; label: string }[] = [
   { id: 'bho', label: 'British History Online' },
@@ -274,17 +291,92 @@ export default function SavedCollectionDrawer({
     };
   }, [open, onClose]);
 
-  const decodedShared = useMemo(() => {
-    if (!sharedColParam) return null;
-    const result = decodeCollectionParam(sharedColParam, {
-      validPlates: VALID_PLATE_FILES,
-      validComparisons: VALID_COMPARISON_IDS,
-      validSources: VALID_SOURCE_IDS,
-    });
-    return result.totalValid > 0 ? result : null;
-  }, [sharedColParam]);
+  const [galleryByFile, setGalleryByFile] = useState<ReadonlyMap<string, GalleryItem> | null>(
+    () => cachedGalleryByFile
+  );
+  const [comparisonById, setComparisonById] = useState<ReadonlyMap<string, ComparisonPair> | null>(
+    () => cachedComparisonById
+  );
+  const [sourcesById, setSourcesById] = useState<Readonly<Record<string, SourceRecord>> | null>(
+    () => cachedSourcesById
+  );
 
-  const isInvalidSharedCol = Boolean(sharedColParam && !decodedShared);
+  const rawSharedDecoded = useMemo(
+    () => (sharedColParam ? decodeCollectionParam(sharedColParam) : null),
+    [sharedColParam]
+  );
+
+  const needsPlates =
+    open &&
+    ((rawSharedDecoded?.collection.plates.length ?? 0) > 0 || localCollection.plates.length > 0);
+  const needsComparisons =
+    open &&
+    ((rawSharedDecoded?.collection.comparisons.length ?? 0) > 0 ||
+      localCollection.comparisons.length > 0);
+  const needsSources =
+    open &&
+    ((rawSharedDecoded?.collection.sources.length ?? 0) > 0 || localCollection.sources.length > 0);
+
+  const isLoadingRequiredData =
+    (needsPlates && !galleryByFile) ||
+    (needsComparisons && !comparisonById) ||
+    (needsSources && !sourcesById);
+
+  useEffect(() => {
+    if (!open) return;
+    let active = true;
+
+    if (needsPlates && !galleryByFile) {
+      void loadGalleryByFile()
+        .then((map) => {
+          if (active) setGalleryByFile(map);
+        })
+        .catch(() => {});
+    }
+    if (needsComparisons && !comparisonById) {
+      void loadComparisonById()
+        .then((map) => {
+          if (active) setComparisonById(map);
+        })
+        .catch(() => {});
+    }
+    if (needsSources && !sourcesById) {
+      void loadSourcesRecord()
+        .then((record) => {
+          if (active) setSourcesById(record);
+        })
+        .catch(() => {});
+    }
+
+    return () => {
+      active = false;
+    };
+  }, [
+    open,
+    needsPlates,
+    needsComparisons,
+    needsSources,
+    galleryByFile,
+    comparisonById,
+    sourcesById,
+  ]);
+
+  const validationSets = useMemo(
+    () => ({
+      validPlates: galleryByFile ? new Set<string>(galleryByFile.keys()) : undefined,
+      validComparisons: comparisonById ? new Set<string>(comparisonById.keys()) : undefined,
+      validSources: sourcesById ? new Set<string>(Object.keys(sourcesById)) : undefined,
+    }),
+    [galleryByFile, comparisonById, sourcesById]
+  );
+
+  const decodedShared = useMemo(() => {
+    if (!sharedColParam || isLoadingRequiredData) return null;
+    const result = decodeCollectionParam(sharedColParam, validationSets);
+    return result.totalValid > 0 ? result : null;
+  }, [sharedColParam, isLoadingRequiredData, validationSets]);
+
+  const isInvalidSharedCol = Boolean(sharedColParam && !isLoadingRequiredData && !decodedShared);
 
   useEffect(() => {
     if (open && isInvalidSharedCol) {
@@ -299,26 +391,32 @@ export default function SavedCollectionDrawer({
 
   const resolvedPlates = useMemo(
     () =>
-      activeCollection.plates
-        .map((file) => GALLERY_BY_FILE.get(file))
-        .filter((item): item is GalleryItem => Boolean(item)),
-    [activeCollection.plates]
+      galleryByFile
+        ? activeCollection.plates
+            .map((file) => galleryByFile.get(file))
+            .filter((item): item is GalleryItem => Boolean(item))
+        : [],
+    [activeCollection.plates, galleryByFile]
   );
 
   const resolvedComparisons = useMemo(
     () =>
-      activeCollection.comparisons
-        .map((id) => COMPARISON_BY_ID.get(id))
-        .filter((pair): pair is ComparisonPair => Boolean(pair)),
-    [activeCollection.comparisons]
+      comparisonById
+        ? activeCollection.comparisons
+            .map((id) => comparisonById.get(id))
+            .filter((pair): pair is ComparisonPair => Boolean(pair))
+        : [],
+    [activeCollection.comparisons, comparisonById]
   );
 
   const resolvedSources = useMemo(
     () =>
-      activeCollection.sources
-        .map((id) => (SOURCES as Record<string, SourceRecord | undefined>)[id])
-        .filter((src): src is SourceRecord => Boolean(src)),
-    [activeCollection.sources]
+      sourcesById
+        ? activeCollection.sources
+            .map((id) => sourcesById[id])
+            .filter((src): src is SourceRecord => Boolean(src))
+        : [],
+    [activeCollection.sources, sourcesById]
   );
 
   const activeTotalCount =
@@ -469,11 +567,7 @@ export default function SavedCollectionDrawer({
 
   const handleMergeShared = () => {
     if (!decodedShared) return;
-    mergeCollection(decodedShared.collection, {
-      validPlates: VALID_PLATE_FILES,
-      validComparisons: VALID_COMPARISON_IDS,
-      validSources: VALID_SOURCE_IDS,
-    });
+    mergeCollection(decodedShared.collection, validationSets);
     setLiveNotice(`Merged ${decodedShared.totalValid} shared items into your collection`);
     onDismissSharedPreview?.();
   };
@@ -489,11 +583,7 @@ export default function SavedCollectionDrawer({
       ...(localCollection.notes ? { notes: { ...localCollection.notes } } : {}),
       ...(localCollection.tags ? { tags: { ...localCollection.tags } } : {}),
     };
-    replaceCollection(decodedShared.collection, {
-      validPlates: VALID_PLATE_FILES,
-      validComparisons: VALID_COMPARISON_IDS,
-      validSources: VALID_SOURCE_IDS,
-    });
+    replaceCollection(decodedShared.collection, validationSets);
     setPendingAction(null);
     scheduleUndoBanner(
       previousSnapshot,
@@ -774,7 +864,15 @@ export default function SavedCollectionDrawer({
 
         {/* Saved items list */}
         <div className="flex-1 min-h-0 overflow-y-auto px-4 py-3 space-y-4">
-          {activeTotalCount === 0 ? (
+          {isLoadingRequiredData && activeTotalCount === 0 ? (
+            <div className="py-10 text-center space-y-2" role="status">
+              <Bookmark
+                className="w-8 h-8 text-ink-secondary/50 mx-auto animate-pulse"
+                aria-hidden="true"
+              />
+              <p className="text-sm font-semibold text-ink-primary">Loading saved items…</p>
+            </div>
+          ) : activeTotalCount === 0 ? (
             <div className="py-10 text-center space-y-2">
               <Bookmark className="w-8 h-8 text-ink-secondary/50 mx-auto" aria-hidden="true" />
               <p className="text-sm font-semibold text-ink-primary">No saved items yet</p>

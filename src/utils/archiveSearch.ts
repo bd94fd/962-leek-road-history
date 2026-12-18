@@ -776,6 +776,10 @@ function getSearchIndex(): IndexedProvider[] {
   return cachedIndex ?? buildSearchIndex();
 }
 
+export function warmSearchIndex(): void {
+  getSearchIndex();
+}
+
 const PROVIDER_TIE_PRIORITY: Readonly<Record<string, number>> = {
   overview: 15,
   terrace: 14,

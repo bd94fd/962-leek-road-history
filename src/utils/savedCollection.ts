@@ -57,16 +57,32 @@ const EMPTY_COLLECTION: SavedCollectionState = Object.freeze({
 const listeners = new Set<() => void>();
 let memoryFallback: SavedCollectionState = EMPTY_COLLECTION;
 let storageFallbackActive = false;
+let cachedRawStorageString: string | null | undefined;
+let cachedRawState: SavedCollectionState = EMPTY_COLLECTION;
 let cachedSnapshotKey = '|||';
 let cachedSnapshot: SavedCollectionState = EMPTY_COLLECTION;
+let cachedPlateSet: ReadonlySet<string> = new Set();
+let cachedComparisonSet: ReadonlySet<string> = new Set();
+let cachedSourceSet: ReadonlySet<string> = new Set();
 let storageListenerAttached = false;
+
+function updateCachedSets(state: SavedCollectionState): void {
+  cachedPlateSet = new Set(state.plates);
+  cachedComparisonSet = new Set(state.comparisons);
+  cachedSourceSet = new Set(state.sources);
+}
 
 function notifyListeners(): void {
   for (const listener of listeners) {
     listener();
   }
   if (typeof window !== 'undefined' && typeof window.dispatchEvent === 'function') {
-    window.dispatchEvent(new Event(SAVED_COLLECTION_CHANGE_EVENT));
+    const count = getSavedCollectionCount(memoryFallback);
+    window.dispatchEvent(
+      typeof CustomEvent === 'function'
+        ? new CustomEvent(SAVED_COLLECTION_CHANGE_EVENT, { detail: count })
+        : new Event(SAVED_COLLECTION_CHANGE_EVENT)
+    );
   }
 }
 
@@ -202,11 +218,18 @@ function readRawCollection(): SavedCollectionState {
   }
   try {
     const raw = window.localStorage.getItem(SAVED_COLLECTION_STORAGE_KEY);
+    if (raw === cachedRawStorageString) {
+      return cachedRawState;
+    }
+    cachedRawStorageString = raw;
     if (raw === null) {
+      cachedRawState = EMPTY_COLLECTION;
+      memoryFallback = EMPTY_COLLECTION;
       return EMPTY_COLLECTION;
     }
     const parsed: unknown = JSON.parse(raw);
     const normalized = normalizeCollection(parsed);
+    cachedRawState = normalized;
     memoryFallback = normalized;
     return normalized;
   } catch {
@@ -217,12 +240,16 @@ function readRawCollection(): SavedCollectionState {
 function writeCollection(next: SavedCollectionState): void {
   const normalized = normalizeCollection(next);
   memoryFallback = normalized;
+  cachedRawState = normalized;
   if (typeof window !== 'undefined') {
     try {
-      window.localStorage.setItem(SAVED_COLLECTION_STORAGE_KEY, JSON.stringify(normalized));
+      const serialized = JSON.stringify(normalized);
+      window.localStorage.setItem(SAVED_COLLECTION_STORAGE_KEY, serialized);
+      cachedRawStorageString = serialized;
       storageFallbackActive = false;
     } catch {
       // Private browsing / quota exceeded — keep in-memory fallback
+      cachedRawStorageString = undefined;
       storageFallbackActive = true;
     }
   }
@@ -231,10 +258,14 @@ function writeCollection(next: SavedCollectionState): void {
 
 export function readSavedCollection(): SavedCollectionState {
   const state = readRawCollection();
+  if (state === cachedSnapshot) {
+    return cachedSnapshot;
+  }
   const key = collectionKey(state);
   if (key !== cachedSnapshotKey) {
     cachedSnapshotKey = key;
     cachedSnapshot = state;
+    updateCachedSets(state);
   }
   return cachedSnapshot;
 }
@@ -284,12 +315,15 @@ export function removeSavedItem(kind: SavedItemKind, id: string): void {
 
 export function clearSavedCollection(): void {
   memoryFallback = EMPTY_COLLECTION;
+  cachedRawState = EMPTY_COLLECTION;
   if (typeof window !== 'undefined') {
     try {
       window.localStorage.removeItem(SAVED_COLLECTION_STORAGE_KEY);
+      cachedRawStorageString = null;
       storageFallbackActive = false;
     } catch {
       // Storage unavailable — memory already cleared
+      cachedRawStorageString = undefined;
       storageFallbackActive = true;
     }
   }
@@ -516,6 +550,7 @@ function subscribeCollection(listener: () => void): () => void {
     storageListenerAttached = true;
     window.addEventListener('storage', (event) => {
       if (event.key === null || event.key === SAVED_COLLECTION_STORAGE_KEY) {
+        cachedRawStorageString = undefined;
         storageFallbackActive = false;
         notifyListeners();
       }
@@ -528,6 +563,71 @@ function subscribeCollection(listener: () => void): () => void {
 
 function getServerSnapshot(): SavedCollectionState {
   return EMPTY_COLLECTION;
+}
+
+function getServerFalse(): boolean {
+  return false;
+}
+
+function getServerZero(): number {
+  return 0;
+}
+
+/**
+ * Granular subscription hook for a single saved item's boolean state.
+ * Only re-renders the subscribing card/button when that specific item's saved status flips.
+ */
+export function useIsSavedItem(kind: SavedItemKind, id: string): boolean {
+  const getSnapshot = useCallback(() => {
+    readSavedCollection();
+    if (kind === 'plate') return cachedPlateSet.has(id);
+    if (kind === 'comparison') return cachedComparisonSet.has(id);
+    return cachedSourceSet.has(id);
+  }, [kind, id]);
+
+  return useSyncExternalStore(subscribeCollection, getSnapshot, getServerFalse);
+}
+
+const EMPTY_SAVED_SET: ReadonlySet<string> = new Set();
+
+function noopSubscribe(): () => void {
+  return () => {};
+}
+
+function getEmptySet(): ReadonlySet<string> {
+  return EMPTY_SAVED_SET;
+}
+
+/**
+ * Granular subscription hook for the saved ID set of a single kind.
+ * When `enabled` is false, does not subscribe to collection mutations at all.
+ */
+export function useSavedKindSet(kind: SavedItemKind, enabled: boolean): ReadonlySet<string> {
+  const subscribe = enabled ? subscribeCollection : noopSubscribe;
+  const getSnapshot = useCallback(() => {
+    if (!enabled) return EMPTY_SAVED_SET;
+    readSavedCollection();
+    if (kind === 'plate') return cachedPlateSet;
+    if (kind === 'comparison') return cachedComparisonSet;
+    return cachedSourceSet;
+  }, [kind, enabled]);
+
+  return useSyncExternalStore(subscribe, getSnapshot, getEmptySet);
+}
+
+/**
+ * Granular subscription hook for the count of saved items of a single kind.
+ * Only re-renders when the count for that kind changes.
+ */
+export function useSavedKindCount(kind: SavedItemKind): number {
+  const getSnapshot = useCallback(() => {
+    const state = readSavedCollection();
+    if (kind === 'plate') return state.plates.length;
+    if (kind === 'comparison') return state.comparisons.length;
+    return state.sources.length;
+  }, [kind]);
+
+  return useSyncExternalStore(subscribeCollection, getSnapshot, getServerZero);
 }
 
 export function useSavedCollection() {

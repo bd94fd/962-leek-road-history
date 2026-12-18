@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import * as esbuild from 'esbuild';
+import { compactImageVariant, hydrateImageVariantsMap } from './lib/image-variant-hydration.mjs';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 
@@ -12,6 +13,18 @@ const MAP_DATA_PATH = path.join(ROOT, 'src', 'data', 'mapData.ts');
 const LOCAL_STORIES_PATH = path.join(ROOT, 'src', 'data', 'localStories.ts');
 const LOCAL_STORIES_INDEX_PATH = path.join(ROOT, 'src', 'data', 'localStoriesIndex.ts');
 const WALKTHROUGHS_INDEX_PATH = path.join(ROOT, 'src', 'data', 'walkthroughsIndex.ts');
+const TIMELINE_SPATIAL_LAYERS_PATH = path.join(ROOT, 'src', 'data', 'timelineSpatialLayers.ts');
+const IMAGE_MANIFEST_PATH = path.join(ROOT, 'src', 'data', 'imageManifest.json');
+const IMAGE_VARIANTS_PATH = path.join(ROOT, 'src', 'data', 'imageVariants.json');
+const MAP_PLATES_INDEX_PATH = path.join(ROOT, 'src', 'data', 'mapPlatesIndex.json');
+const TIMELINE_SPATIAL_PLATES_INDEX_PATH = path.join(
+  ROOT,
+  'src',
+  'data',
+  'timelineSpatialPlatesIndex.json'
+);
+const SOURCE_BACKLINKS_UTIL_PATH = path.join(ROOT, 'src', 'utils', 'sourceBacklinks.ts');
+const SOURCE_BACKLINKS_JSON_PATH = path.join(ROOT, 'src', 'data', 'sourceBacklinks.json');
 
 /**
  * Legacy guided-tour stop landmarks that must remain in WALKTHROUGH_LANDMARK_META.
@@ -274,18 +287,124 @@ function syncLocalStoriesIndexContent(currentSource, localStories, landmarkIndex
   return currentSource.replace(summaryBlockRe, `${match[1]}${updatedEntries}${match[3]}`);
 }
 
+function loadHydratedGalleryMap() {
+  const manifest = JSON.parse(fs.readFileSync(IMAGE_MANIFEST_PATH, 'utf8'));
+  const rawVariants = JSON.parse(fs.readFileSync(IMAGE_VARIANTS_PATH, 'utf8'));
+  const variants = hydrateImageVariantsMap(rawVariants);
+  const byFile = new Map();
+  for (const item of manifest) {
+    byFile.set(item.file, {
+      ...item,
+      variant: variants[item.file],
+    });
+  }
+  return byFile;
+}
+
+function collectMapPlateFiles(mapMod) {
+  const files = new Set();
+  for (const plate of Object.values(mapMod.LOCAL_MAP_PLATES ?? {})) {
+    if (plate?.imageFile) files.add(plate.imageFile);
+    for (const sheet of plate?.sheets ?? []) {
+      if (sheet?.imageFile) files.add(sheet.imageFile);
+    }
+  }
+  for (const landmark of mapMod.MAP_LANDMARKS ?? []) {
+    if (landmark?.imageFile) files.add(landmark.imageFile);
+    for (const secondary of landmark?.secondaryImageFiles ?? []) {
+      if (secondary) files.add(secondary);
+    }
+  }
+  for (const tour of mapMod.GUIDED_TOURS ?? []) {
+    for (const stop of tour?.stops ?? []) {
+      for (const file of stop?.imageFiles ?? []) {
+        if (file) files.add(file);
+      }
+    }
+  }
+  for (const view of mapMod.HISTORIC_AERIAL_VIEWS ?? []) {
+    if (view?.imageFile) files.add(view.imageFile);
+  }
+  return [...files].sort((a, b) => a.localeCompare(b));
+}
+
+function collectTimelineSpatialPlateFiles(timelineSpatialMod) {
+  const files = new Set();
+  for (const layer of Object.values(timelineSpatialMod.TIMELINE_SPATIAL_LAYERS ?? {})) {
+    if (layer?.mapFile) files.add(layer.mapFile);
+    for (const file of layer?.alternateMapFiles ?? []) {
+      if (file) files.add(file);
+    }
+    for (const file of layer?.eraPlateFiles ?? []) {
+      if (file) files.add(file);
+    }
+    for (const file of Object.keys(layer?.pinsByMapFile ?? {})) {
+      if (file) files.add(file);
+    }
+    for (const file of Object.keys(layer?.mapHandoffByFile ?? {})) {
+      if (file) files.add(file);
+    }
+  }
+  return [...files].sort((a, b) => a.localeCompare(b));
+}
+
+function buildScopedPlateIndexJson({ files, galleryByFile }) {
+  const items = files.map((file) => {
+    const item = galleryByFile.get(file);
+    if (!item) {
+      throw new Error(`Scoped plate index generator: "${file}" not found in imageManifest.json`);
+    }
+    const { variant, ...rest } = item;
+    return {
+      ...rest,
+      ...(variant ? { v: compactImageVariant(file, variant) } : {}),
+    };
+  });
+
+  return `${JSON.stringify(items, null, 2)}\n`;
+}
+
+export async function computeSourceBacklinksOutput() {
+  const backlinksMod = await loadTsModule(SOURCE_BACKLINKS_UTIL_PATH);
+  const indexMap = backlinksMod.getSourceBacklinkIndex();
+  const sortedObj = Object.fromEntries(
+    [...indexMap.entries()].sort(([a], [b]) => a.localeCompare(b))
+  );
+  return `${JSON.stringify(sortedObj, null, 2)}\n`;
+}
+
 /**
  * Computes the expected contents of all derived eager storytelling indexes
  * from the canonical data modules without writing to disk.
  */
 export async function computeStorytellingIndexOutputs() {
-  const [comparisonMod, landmarkMod, mapMod, localStoriesMod, storiesIndexMod] = await Promise.all([
+  const [
+    comparisonMod,
+    landmarkMod,
+    mapMod,
+    localStoriesMod,
+    storiesIndexMod,
+    timelineSpatialMod,
+    sourceBacklinksJson,
+  ] = await Promise.all([
     loadTsModule(COMPARISON_PAIRS_PATH),
     loadTsModule(LANDMARK_INDEX_PATH),
     loadTsModule(MAP_DATA_PATH),
     loadTsModule(LOCAL_STORIES_PATH),
     loadTsModule(LOCAL_STORIES_INDEX_PATH),
+    loadTsModule(TIMELINE_SPATIAL_LAYERS_PATH),
+    computeSourceBacklinksOutput(),
   ]);
+
+  const galleryByFile = loadHydratedGalleryMap();
+  const mapPlatesIndex = buildScopedPlateIndexJson({
+    files: collectMapPlateFiles(mapMod),
+    galleryByFile,
+  });
+  const timelineSpatialPlatesIndex = buildScopedPlateIndexJson({
+    files: collectTimelineSpatialPlateFiles(timelineSpatialMod),
+    galleryByFile,
+  });
 
   const comparisonPairsIndex = buildComparisonPairsIndexContent(comparisonMod.COMPARISON_PAIRS);
 
@@ -323,7 +442,14 @@ export async function computeStorytellingIndexOutputs() {
     comparisonPairsIndex,
     walkthroughsIndex,
     localStoriesIndex,
+    mapPlatesIndex,
+    timelineSpatialPlatesIndex,
+    sourceBacklinksJson,
   };
+}
+
+function readFileIfExists(filePath) {
+  return fs.existsSync(filePath) ? fs.readFileSync(filePath, 'utf8') : null;
 }
 
 /**
@@ -331,9 +457,12 @@ export async function computeStorytellingIndexOutputs() {
  */
 export async function checkStorytellingIndexParity() {
   const expected = await computeStorytellingIndexOutputs();
-  const actualComparison = fs.readFileSync(COMPARISON_PAIRS_INDEX_PATH, 'utf8');
-  const actualWalkthroughs = fs.readFileSync(WALKTHROUGHS_INDEX_PATH, 'utf8');
-  const actualLocalStories = fs.readFileSync(LOCAL_STORIES_INDEX_PATH, 'utf8');
+  const actualComparison = readFileIfExists(COMPARISON_PAIRS_INDEX_PATH);
+  const actualWalkthroughs = readFileIfExists(WALKTHROUGHS_INDEX_PATH);
+  const actualLocalStories = readFileIfExists(LOCAL_STORIES_INDEX_PATH);
+  const actualMapPlates = readFileIfExists(MAP_PLATES_INDEX_PATH);
+  const actualTimelineSpatialPlates = readFileIfExists(TIMELINE_SPATIAL_PLATES_INDEX_PATH);
+  const actualSourceBacklinks = readFileIfExists(SOURCE_BACKLINKS_JSON_PATH);
   const drifted = [];
   if (actualComparison !== expected.comparisonPairsIndex) {
     drifted.push('src/data/comparisonPairsIndex.ts');
@@ -344,11 +473,31 @@ export async function checkStorytellingIndexParity() {
   if (actualLocalStories !== expected.localStoriesIndex) {
     drifted.push('src/data/localStoriesIndex.ts');
   }
+  if (actualMapPlates !== expected.mapPlatesIndex) {
+    drifted.push('src/data/mapPlatesIndex.json');
+  }
+  if (actualTimelineSpatialPlates !== expected.timelineSpatialPlatesIndex) {
+    drifted.push('src/data/timelineSpatialPlatesIndex.json');
+  }
+  if (actualSourceBacklinks !== expected.sourceBacklinksJson) {
+    drifted.push('src/data/sourceBacklinks.json');
+  }
   return drifted;
 }
 
 async function main() {
   const checkOnly = process.argv.includes('--check');
+  const backlinksOnly = process.argv.includes('--backlinks');
+
+  if (backlinksOnly) {
+    const sourceBacklinksJson = await computeSourceBacklinksOutput();
+    if (readFileIfExists(SOURCE_BACKLINKS_JSON_PATH) !== sourceBacklinksJson) {
+      fs.writeFileSync(SOURCE_BACKLINKS_JSON_PATH, sourceBacklinksJson, 'utf8');
+      console.log('Generated src/data/sourceBacklinks.json.');
+    }
+    return;
+  }
+
   const expected = await computeStorytellingIndexOutputs();
 
   if (checkOnly) {
@@ -364,17 +513,19 @@ async function main() {
   }
 
   let updated = 0;
-  if (fs.readFileSync(COMPARISON_PAIRS_INDEX_PATH, 'utf8') !== expected.comparisonPairsIndex) {
-    fs.writeFileSync(COMPARISON_PAIRS_INDEX_PATH, expected.comparisonPairsIndex, 'utf8');
-    updated += 1;
-  }
-  if (fs.readFileSync(WALKTHROUGHS_INDEX_PATH, 'utf8') !== expected.walkthroughsIndex) {
-    fs.writeFileSync(WALKTHROUGHS_INDEX_PATH, expected.walkthroughsIndex, 'utf8');
-    updated += 1;
-  }
-  if (fs.readFileSync(LOCAL_STORIES_INDEX_PATH, 'utf8') !== expected.localStoriesIndex) {
-    fs.writeFileSync(LOCAL_STORIES_INDEX_PATH, expected.localStoriesIndex, 'utf8');
-    updated += 1;
+  const targets = [
+    [COMPARISON_PAIRS_INDEX_PATH, expected.comparisonPairsIndex],
+    [WALKTHROUGHS_INDEX_PATH, expected.walkthroughsIndex],
+    [LOCAL_STORIES_INDEX_PATH, expected.localStoriesIndex],
+    [MAP_PLATES_INDEX_PATH, expected.mapPlatesIndex],
+    [TIMELINE_SPATIAL_PLATES_INDEX_PATH, expected.timelineSpatialPlatesIndex],
+    [SOURCE_BACKLINKS_JSON_PATH, expected.sourceBacklinksJson],
+  ];
+  for (const [filePath, content] of targets) {
+    if (readFileIfExists(filePath) !== content) {
+      fs.writeFileSync(filePath, content, 'utf8');
+      updated += 1;
+    }
   }
   console.log(
     updated > 0

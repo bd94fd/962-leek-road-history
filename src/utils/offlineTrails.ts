@@ -2,6 +2,7 @@ import type { WalkingAdventureId } from '../data/localStoriesIndex';
 import type { CanonicalGuidedTourId } from '../data/mapRegistry';
 import { detectAvifSupport } from './avifSupport';
 import { getExploreMediaVariant } from './exploreMedia';
+import { hydrateImageVariant, type RawImageVariantEntry } from './imageVariantHydration';
 import { resolveLocalPlateVariantUrl } from './localPlateUrl';
 
 export type OfflineWalkthroughId = WalkingAdventureId | CanonicalGuidedTourId;
@@ -84,14 +85,16 @@ async function collectTieredTrailOfflineAssetUrls(
     import('../data/walkthroughs').catch(() => null),
   ]);
 
-  const variantsMap = (variantsModule?.default ?? variantsModule ?? {}) as Record<
+  const rawVariantsMap = (variantsModule?.default ?? variantsModule ?? {}) as Record<
     string,
-    VariantEntry
+    RawImageVariantEntry
   >;
+  const getVariant = (file: string): VariantEntry | undefined =>
+    hydrateImageVariant(file, rawVariantsMap[file]);
 
   const resolveMobileImage = (file: string): string | null =>
     pickMobileVariantUrl(getExploreMediaVariant(file), preferAvif) ??
-    pickMobileVariantUrl(variantsMap[file], preferAvif);
+    pickMobileVariantUrl(getVariant(file), preferAvif);
 
   // Tier 1a: All local map plates (including multi-sheet plates) from LOCAL_MAP_PLATES
   if (mapDataModule?.LOCAL_MAP_PLATES) {
@@ -101,7 +104,7 @@ async function collectTieredTrailOfflineAssetUrls(
         ...(plate.sheets?.map((sheet) => sheet.imageFile) ?? []),
       ];
       for (const plateFile of plateFiles) {
-        const plateUrl = resolveLocalPlateVariantUrl(variantsMap[plateFile], plateFile, preferAvif);
+        const plateUrl = resolveLocalPlateVariantUrl(getVariant(plateFile), plateFile, preferAvif);
         if (plateUrl.startsWith('/images/optimized/')) {
           requiredSet.add(plateUrl);
         }

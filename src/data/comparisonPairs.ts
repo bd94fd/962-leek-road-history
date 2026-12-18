@@ -1038,30 +1038,41 @@ export interface ComparisonFileMatch {
  * so primary plates are never shadowed by earlier alternates, then falls back
  * to the first pair containing `file` in `alternates.before` or `alternates.after`.
  */
-export function findComparisonForFile(file: string): ComparisonFileMatch | undefined {
+const COMPARISON_FILE_MATCH_MAP: ReadonlyMap<string, ComparisonFileMatch> = (() => {
+  const map = new Map<string, ComparisonFileMatch>();
+  // Pass 1: primary beforeFile / afterFile always win over alternates
   for (const pair of COMPARISON_PAIRS) {
-    if (pair.beforeFile === file) {
+    if (!map.has(pair.beforeFile)) {
       const beforeList = pair.alternates?.before?.length
         ? pair.alternates.before
         : [pair.beforeFile];
-      const idx = beforeList.indexOf(file);
-      return { pair, beforeIndex: Math.max(idx, 0), afterIndex: 0 };
+      const idx = beforeList.indexOf(pair.beforeFile);
+      map.set(pair.beforeFile, { pair, beforeIndex: Math.max(idx, 0), afterIndex: 0 });
     }
-    if (pair.afterFile === file) {
+    if (!map.has(pair.afterFile)) {
       const afterList = pair.alternates?.after?.length ? pair.alternates.after : [pair.afterFile];
-      const idx = afterList.indexOf(file);
-      return { pair, beforeIndex: 0, afterIndex: Math.max(idx, 0) };
+      const idx = afterList.indexOf(pair.afterFile);
+      map.set(pair.afterFile, { pair, beforeIndex: 0, afterIndex: Math.max(idx, 0) });
     }
   }
+  // Pass 2: alternates fill in any filenames not already matched as primary
   for (const pair of COMPARISON_PAIRS) {
-    const beforeIdx = pair.alternates?.before?.indexOf(file) ?? -1;
-    if (beforeIdx >= 0) {
-      return { pair, beforeIndex: beforeIdx, afterIndex: 0 };
+    const altBefore = pair.alternates?.before ?? [];
+    for (let i = 0; i < altBefore.length; i += 1) {
+      if (!map.has(altBefore[i])) {
+        map.set(altBefore[i], { pair, beforeIndex: i, afterIndex: 0 });
+      }
     }
-    const afterIdx = pair.alternates?.after?.indexOf(file) ?? -1;
-    if (afterIdx >= 0) {
-      return { pair, beforeIndex: 0, afterIndex: afterIdx };
+    const altAfter = pair.alternates?.after ?? [];
+    for (let i = 0; i < altAfter.length; i += 1) {
+      if (!map.has(altAfter[i])) {
+        map.set(altAfter[i], { pair, beforeIndex: 0, afterIndex: i });
+      }
     }
   }
-  return undefined;
+  return map;
+})();
+
+export function findComparisonForFile(file: string): ComparisonFileMatch | undefined {
+  return COMPARISON_FILE_MATCH_MAP.get(file);
 }
