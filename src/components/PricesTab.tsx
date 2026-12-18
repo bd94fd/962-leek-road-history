@@ -3,6 +3,7 @@ import { memo, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { SOLD_PRICES_962, TERRACE_EPC_ONLY, TERRACE_SALES } from '../data/pricesData';
 import type { SourceId } from '../data/sources';
 import { useRecordFocusHandoff } from '../hooks/useRecordFocusHandoff';
+import { useTabSearchQuerySync } from '../hooks/useTabSearchQuerySync';
 import { buildPricesCsv, buildPricesJson, downloadTextFile } from '../utils/dataExport';
 import { normalizeTerraceBayParam } from '../utils/hashState';
 import {
@@ -22,6 +23,7 @@ import {
 import { CitationList, PrintModeContext } from './CitationList';
 import { EmptyFilterState } from './EmptyFilterState';
 import { SearchInput } from './SearchInput';
+import { SearchMatchBanner } from './SearchMatchBanner';
 
 type SortKey = 'house' | 'area' | 'earliest' | 'latest' | 'latestDate' | 'pricePerSqm';
 type SortDir = 'asc' | 'desc';
@@ -203,10 +205,150 @@ const TREND_CHART_DATA = (() => {
   return { targetPoints, scatterPoints, minYear, maxYear, yCeil };
 })();
 
+interface ChartReferenceLineProps {
+  y: number;
+  x1: number;
+  x2: number;
+  stroke: string;
+  strokeWidth: string;
+  strokeDasharray: string;
+  opacity?: string;
+  showLabel: boolean;
+  labelTestId: string;
+  labelText: string;
+  labelWidth: number;
+  labelPosition: 'above' | 'below';
+}
+
+function ChartReferenceLine({
+  y,
+  x1,
+  x2,
+  stroke,
+  strokeWidth,
+  strokeDasharray,
+  opacity,
+  showLabel,
+  labelTestId,
+  labelText,
+  labelWidth,
+  labelPosition,
+}: ChartReferenceLineProps) {
+  const rectY = labelPosition === 'above' ? y - 21 : y + 3;
+  const textY = labelPosition === 'above' ? y - 8 : y + 15;
+  return (
+    <>
+      <line
+        x1={x1}
+        x2={x2}
+        y1={y}
+        y2={y}
+        stroke={stroke}
+        strokeWidth={strokeWidth}
+        strokeDasharray={strokeDasharray}
+        opacity={opacity}
+      />
+      {showLabel && (
+        <g data-testid={labelTestId}>
+          <rect
+            x={x1 + 8}
+            y={rectY}
+            width={labelWidth}
+            height={17}
+            rx={3}
+            fill="#F7F4EE"
+            fillOpacity="0.95"
+            stroke="#DFD8CC"
+            strokeWidth="0.75"
+          />
+          <text
+            x={x1 + 12}
+            y={textY}
+            textAnchor="start"
+            fontSize="12"
+            fill={stroke}
+            fontFamily="ui-monospace, SFMono-Regular, monospace"
+          >
+            {labelText}
+          </text>
+        </g>
+      )}
+    </>
+  );
+}
+
+interface ChartPointMarkerProps {
+  point: ChartPoint;
+  cx: number;
+  cy: number;
+  isSelected: boolean;
+  isPinned: boolean;
+  onTogglePin: (id: string) => void;
+  onHoverStart: (id: string) => void;
+  onHoverEnd: (id: string) => void;
+}
+
+function ChartPointMarker({
+  point,
+  cx,
+  cy,
+  isSelected,
+  isPinned,
+  onTogglePin,
+  onHoverStart,
+  onHoverEnd,
+}: ChartPointMarkerProps) {
+  return (
+    <g>
+      {/* biome-ignore lint/a11y/useSemanticElements: SVG data point hit target cannot use HTML button */}
+      <circle
+        cx={cx}
+        cy={cy}
+        r={12}
+        fill="transparent"
+        tabIndex={0}
+        role="button"
+        aria-pressed={isPinned}
+        aria-label={`${point.label}: ${point.detail}`}
+        onClick={() => onTogglePin(point.id)}
+        onKeyDown={(e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            onTogglePin(point.id);
+          }
+        }}
+        onMouseEnter={() => onHoverStart(point.id)}
+        onFocus={() => onHoverStart(point.id)}
+        onMouseLeave={() => onHoverEnd(point.id)}
+        onBlur={() => onHoverEnd(point.id)}
+        className="cursor-pointer focus-visible:stroke-blue-brick focus-visible:stroke-[2.5]"
+      />
+      <circle
+        cx={cx}
+        cy={cy}
+        r={isSelected ? (point.isTarget ? 7.5 : 6) : point.isTarget ? 5.5 : 4}
+        fill={point.isTarget ? '#9E3B2E' : '#2B3A4A'}
+        fillOpacity={point.isTarget ? undefined : isSelected ? 1 : 0.7}
+        stroke="#FFFFFF"
+        strokeWidth={point.isTarget ? '1.5' : '1.25'}
+        pointerEvents="none"
+      />
+    </g>
+  );
+}
+
 const SoldPriceTrendChart = memo(function SoldPriceTrendChart() {
   const [hoveredChartPointId, setHoveredChartPointId] = useState<string | null>(null);
   const [pinnedChartPointId, setPinnedChartPointId] = useState<string | null>(null);
   const activeChartPointId = hoveredChartPointId ?? pinnedChartPointId;
+
+  const handleTogglePin = (id: string) => {
+    setPinnedChartPointId((prev) => (prev === id ? null : id));
+    setHoveredChartPointId(null);
+  };
+  const handleHoverStart = (id: string) => setHoveredChartPointId(id);
+  const handleHoverEnd = (id: string) =>
+    setHoveredChartPointId((prev) => (prev === id ? null : prev));
   const [chartWidth, setChartWidth] = useState<number>(640);
   const chartContainerRef = useRef<HTMLDivElement | null>(null);
 
@@ -383,127 +525,50 @@ const SoldPriceTrendChart = memo(function SoldPriceTrendChart() {
             })}
 
             {/* Reference line: 2026 Postcode Avg £92,833 (label shown in-plot at >=480px; header pill carries value on narrow mobile) */}
-            <line
+            <ChartReferenceLine
+              y={yForPrice(AVG_2026_POSTCODE)}
               x1={PAD_L}
               x2={SVG_W - PAD_R}
-              y1={yForPrice(AVG_2026_POSTCODE)}
-              y2={yForPrice(AVG_2026_POSTCODE)}
               stroke="#6F4E37"
               strokeWidth="1.25"
               strokeDasharray="5 4"
+              showLabel={showInPlotAvgLabels}
+              labelTestId="chart-avg-label-2026"
+              labelText="2026 avg £92,833"
+              labelWidth={136}
+              labelPosition="above"
             />
-            {showInPlotAvgLabels && (
-              <g data-testid="chart-avg-label-2026">
-                <rect
-                  x={PAD_L + 8}
-                  y={yForPrice(AVG_2026_POSTCODE) - 21}
-                  width={136}
-                  height={17}
-                  rx={3}
-                  fill="#F7F4EE"
-                  fillOpacity="0.95"
-                  stroke="#DFD8CC"
-                  strokeWidth="0.75"
-                />
-                <text
-                  x={PAD_L + 12}
-                  y={yForPrice(AVG_2026_POSTCODE) - 8}
-                  textAnchor="start"
-                  fontSize="12"
-                  fill="#6F4E37"
-                  fontFamily="ui-monospace, SFMono-Regular, monospace"
-                >
-                  2026 avg £92,833
-                </text>
-              </g>
-            )}
 
             {/* Reference line: 3-yr terraced avg £90,100 (label shown in-plot at >=480px; header pill carries value on narrow mobile) */}
-            <line
+            <ChartReferenceLine
+              y={yForPrice(AVG_3YR_TERRACED)}
               x1={PAD_L}
               x2={SVG_W - PAD_R}
-              y1={yForPrice(AVG_3YR_TERRACED)}
-              y2={yForPrice(AVG_3YR_TERRACED)}
               stroke="#2B3A4A"
               strokeWidth="1"
               strokeDasharray="2 3"
               opacity="0.7"
+              showLabel={showInPlotAvgLabels}
+              labelTestId="chart-avg-label-3yr"
+              labelText="3-yr avg £90,100"
+              labelWidth={132}
+              labelPosition="below"
             />
-            {showInPlotAvgLabels && (
-              <g data-testid="chart-avg-label-3yr">
-                <rect
-                  x={PAD_L + 8}
-                  y={yForPrice(AVG_3YR_TERRACED) + 3}
-                  width={132}
-                  height={17}
-                  rx={3}
-                  fill="#F7F4EE"
-                  fillOpacity="0.95"
-                  stroke="#DFD8CC"
-                  strokeWidth="0.75"
-                />
-                <text
-                  x={PAD_L + 12}
-                  y={yForPrice(AVG_3YR_TERRACED) + 15}
-                  textAnchor="start"
-                  fontSize="12"
-                  fill="#2B3A4A"
-                  fontFamily="ui-monospace, SFMono-Regular, monospace"
-                >
-                  3-yr avg £90,100
-                </text>
-              </g>
-            )}
 
             {/* Terrace comparable scatter dots with >=24px transparent tap targets */}
-            {TREND_CHART_DATA.scatterPoints.map((pt) => {
-              const cx = xForYear(pt.year);
-              const cy = yForPrice(pt.price);
-              const isSelected = activeChartPointId === pt.id;
-              return (
-                <g key={pt.id}>
-                  {/* biome-ignore lint/a11y/useSemanticElements: SVG data point hit target cannot use HTML button */}
-                  <circle
-                    cx={cx}
-                    cy={cy}
-                    r={12}
-                    fill="transparent"
-                    tabIndex={0}
-                    role="button"
-                    aria-pressed={pinnedChartPointId === pt.id}
-                    aria-label={`${pt.label}: ${pt.detail}`}
-                    onClick={() => {
-                      setPinnedChartPointId((prev) => (prev === pt.id ? null : pt.id));
-                      setHoveredChartPointId(null);
-                    }}
-                    onKeyDown={(e) => {
-                      if (e.key === 'Enter' || e.key === ' ') {
-                        e.preventDefault();
-                        setPinnedChartPointId((prev) => (prev === pt.id ? null : pt.id));
-                        setHoveredChartPointId(null);
-                      }
-                    }}
-                    onMouseEnter={() => setHoveredChartPointId(pt.id)}
-                    onFocus={() => setHoveredChartPointId(pt.id)}
-                    onMouseLeave={() =>
-                      setHoveredChartPointId((prev) => (prev === pt.id ? null : prev))
-                    }
-                    onBlur={() => setHoveredChartPointId((prev) => (prev === pt.id ? null : prev))}
-                    className="cursor-pointer focus-visible:stroke-blue-brick focus-visible:stroke-[2.5]"
-                  />
-                  <circle
-                    cx={cx}
-                    cy={cy}
-                    r={isSelected ? 6 : 4}
-                    fill="#2B3A4A"
-                    fillOpacity={isSelected ? 1 : 0.7}
-                    stroke="#FFFFFF"
-                    strokeWidth="1.25"
-                    pointerEvents="none"
-                  />
-                </g>
-              );
-            })}
+            {TREND_CHART_DATA.scatterPoints.map((pt) => (
+              <ChartPointMarker
+                key={pt.id}
+                point={pt}
+                cx={xForYear(pt.year)}
+                cy={yForPrice(pt.price)}
+                isSelected={activeChartPointId === pt.id}
+                isPinned={pinnedChartPointId === pt.id}
+                onTogglePin={handleTogglePin}
+                onHoverStart={handleHoverStart}
+                onHoverEnd={handleHoverEnd}
+              />
+            ))}
 
             {/* No. 962 trend polyline */}
             <polyline
@@ -514,53 +579,19 @@ const SoldPriceTrendChart = memo(function SoldPriceTrendChart() {
             />
 
             {/* No. 962 interactive markers with >=24px transparent tap targets */}
-            {TREND_CHART_DATA.targetPoints.map((pt) => {
-              const cx = xForYear(pt.year);
-              const cy = yForPrice(pt.price);
-              const isSelected = activeChartPointId === pt.id;
-              return (
-                <g key={pt.id}>
-                  {/* biome-ignore lint/a11y/useSemanticElements: SVG data point hit target cannot use HTML button */}
-                  <circle
-                    cx={cx}
-                    cy={cy}
-                    r={12}
-                    fill="transparent"
-                    tabIndex={0}
-                    role="button"
-                    aria-pressed={pinnedChartPointId === pt.id}
-                    aria-label={`${pt.label}: ${pt.detail}`}
-                    onClick={() => {
-                      setPinnedChartPointId((prev) => (prev === pt.id ? null : pt.id));
-                      setHoveredChartPointId(null);
-                    }}
-                    onKeyDown={(e) => {
-                      if (e.key === 'Enter' || e.key === ' ') {
-                        e.preventDefault();
-                        setPinnedChartPointId((prev) => (prev === pt.id ? null : pt.id));
-                        setHoveredChartPointId(null);
-                      }
-                    }}
-                    onMouseEnter={() => setHoveredChartPointId(pt.id)}
-                    onFocus={() => setHoveredChartPointId(pt.id)}
-                    onMouseLeave={() =>
-                      setHoveredChartPointId((prev) => (prev === pt.id ? null : prev))
-                    }
-                    onBlur={() => setHoveredChartPointId((prev) => (prev === pt.id ? null : prev))}
-                    className="cursor-pointer focus-visible:stroke-blue-brick focus-visible:stroke-[2.5]"
-                  />
-                  <circle
-                    cx={cx}
-                    cy={cy}
-                    r={isSelected ? 7.5 : 5.5}
-                    fill="#9E3B2E"
-                    stroke="#FFFFFF"
-                    strokeWidth="1.5"
-                    pointerEvents="none"
-                  />
-                </g>
-              );
-            })}
+            {TREND_CHART_DATA.targetPoints.map((pt) => (
+              <ChartPointMarker
+                key={pt.id}
+                point={pt}
+                cx={xForYear(pt.year)}
+                cy={yForPrice(pt.price)}
+                isSelected={activeChartPointId === pt.id}
+                isPinned={pinnedChartPointId === pt.id}
+                onTogglePin={handleTogglePin}
+                onHoverStart={handleHoverStart}
+                onHoverEnd={handleHoverEnd}
+              />
+            ))}
           </svg>
         </div>
 
@@ -595,32 +626,15 @@ export default function PricesTab({
 }: PricesTabProps) {
   const isPrinting = useContext(PrintModeContext);
   const showDesktopTable = useIsDesktopOrPrint(isPrinting);
-  const [keyword, setKeyword] = useState(initialQuery ?? '');
+  const { keyword, setKeyword, handleKeywordChange, searchInputRef } = useTabSearchQuerySync({
+    initialQuery,
+    focusRequestNonce,
+    onQueryChange,
+  });
   const [sortKey, setSortKey] = useState<SortKey>('house');
   const [sortDir, setSortDir] = useState<SortDir>('asc');
   const containerRef = useRef<HTMLDivElement | null>(null);
   const benchmarkRef = useRef<HTMLElement | null>(null);
-  const searchInputRef = useRef<HTMLInputElement | null>(null);
-  const lastQueryFocusNonceRef = useRef(0);
-
-  useEffect(() => {
-    if (initialQuery !== undefined) {
-      setKeyword(initialQuery ?? '');
-      if (
-        initialQuery != null &&
-        focusRequestNonce > 0 &&
-        lastQueryFocusNonceRef.current !== focusRequestNonce
-      ) {
-        lastQueryFocusNonceRef.current = focusRequestNonce;
-        searchInputRef.current?.focus();
-      }
-    }
-  }, [initialQuery, focusRequestNonce]);
-
-  const handleKeywordChange = (next: string) => {
-    setKeyword(next);
-    onQueryChange?.(next);
-  };
 
   const focusedSale = useMemo(
     () =>
@@ -745,7 +759,14 @@ export default function PricesTab({
       if (focusedEpcOnly && !matchesEpcOnlyQuery(focusedEpcOnly, q)) return '';
       return prev;
     });
-  }, [focusedItemId, focusedSale, focusedSoldPrice962, focusedEpcOnly, focusRequestNonce]);
+  }, [
+    focusedItemId,
+    focusedSale,
+    focusedSoldPrice962,
+    focusedEpcOnly,
+    focusRequestNonce,
+    setKeyword,
+  ]);
 
   useRecordFocusHandoff({
     focusedItemId,
@@ -814,37 +835,16 @@ export default function PricesTab({
           <CitationList sourceIds={[SHARED_HMLR_SOURCE_ID]} compact />
         </div>
         {focusedSoldPrice962 && (
-          <div
-            role="status"
-            className="print-hidden mb-3 flex flex-wrap items-center justify-between gap-2 px-3.5 py-2 rounded-lg bg-potteries-brick/10 border border-potteries-brick/35 text-xs text-ink-primary"
+          <SearchMatchBanner
+            className="mb-3"
+            onReturnToSearch={onReturnToSearch}
+            onClearFocus={onClearFocus}
           >
-            <span>
-              Showing search match:{' '}
-              <strong>
-                962 Leek Road — {focusedSoldPrice962.price} ({focusedSoldPrice962.date})
-              </strong>
-            </span>
-            <div className="flex items-center gap-3 shrink-0">
-              {onReturnToSearch && (
-                <button
-                  type="button"
-                  onClick={onReturnToSearch}
-                  className="font-semibold text-blue-brick hover:underline cursor-pointer min-h-[24px] py-0.5"
-                >
-                  Return to search
-                </button>
-              )}
-              {onClearFocus && (
-                <button
-                  type="button"
-                  onClick={onClearFocus}
-                  className="font-semibold text-potteries-brick hover:underline cursor-pointer min-h-[24px] py-0.5"
-                >
-                  Dismiss highlight
-                </button>
-              )}
-            </div>
-          </div>
+            Showing search match:{' '}
+            <strong>
+              962 Leek Road — {focusedSoldPrice962.price} ({focusedSoldPrice962.date})
+            </strong>
+          </SearchMatchBanner>
         )}
         {filteredSoldPrices962.length > 0 ? (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
@@ -1039,44 +1039,19 @@ export default function PricesTab({
         </div>
 
         {(focusedSale || focusedEpcOnly) && (
-          <div
-            role="status"
-            className="print-hidden flex flex-wrap items-center justify-between gap-2 px-3.5 py-2 rounded-lg bg-potteries-brick/10 border border-potteries-brick/35 text-xs text-ink-primary"
-          >
-            <span>
-              {focusedSale ? (
-                <>
-                  Showing search match: <strong>No. {focusedSale.houseNo} Leek Road</strong> (
-                  {focusedSale.latest})
-                </>
-              ) : focusedEpcOnly ? (
-                <>
-                  Showing search match: <strong>No. {focusedEpcOnly.houseNo} Leek Road</strong> (
-                  {focusedEpcOnly.epc} · EPC-only)
-                </>
-              ) : null}
-            </span>
-            <div className="flex items-center gap-3 shrink-0">
-              {onReturnToSearch && (
-                <button
-                  type="button"
-                  onClick={onReturnToSearch}
-                  className="font-semibold text-blue-brick hover:underline cursor-pointer min-h-[24px] py-0.5"
-                >
-                  Return to search
-                </button>
-              )}
-              {onClearFocus && (
-                <button
-                  type="button"
-                  onClick={onClearFocus}
-                  className="font-semibold text-potteries-brick hover:underline cursor-pointer min-h-[24px] py-0.5"
-                >
-                  Dismiss highlight
-                </button>
-              )}
-            </div>
-          </div>
+          <SearchMatchBanner onReturnToSearch={onReturnToSearch} onClearFocus={onClearFocus}>
+            {focusedSale ? (
+              <>
+                Showing search match: <strong>No. {focusedSale.houseNo} Leek Road</strong> (
+                {focusedSale.latest})
+              </>
+            ) : focusedEpcOnly ? (
+              <>
+                Showing search match: <strong>No. {focusedEpcOnly.houseNo} Leek Road</strong> (
+                {focusedEpcOnly.epc} · EPC-only)
+              </>
+            ) : null}
+          </SearchMatchBanner>
         )}
 
         {filteredAndSorted.length === 0 ? (

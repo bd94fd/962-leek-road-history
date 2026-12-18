@@ -14,6 +14,7 @@ import {
 } from '../data/timelineSpatialLayers';
 import { type GalleryItem, TIMELINE_ERAS, type TimelineEvent } from '../data/types';
 import { useRecordFocusHandoff } from '../hooks/useRecordFocusHandoff';
+import { useTabSearchQuerySync } from '../hooks/useTabSearchQuerySync';
 import type { MapUrlParams } from '../utils/hashState';
 import { getVariantAspectRatio, shouldUseArchivalMatte } from '../utils/mediaFraming';
 import { getTimelineRecordId } from '../utils/recordIds';
@@ -25,6 +26,7 @@ import { EvidencePills } from './EvidencePills';
 import { HorizontalScrollStrip } from './HorizontalScrollStrip';
 import { ResponsivePicture } from './ResponsivePicture';
 import { SearchInput } from './SearchInput';
+import { SearchMatchBanner } from './SearchMatchBanner';
 
 const ERAS: readonly TimelineEraFilter[] = ['All', ...TIMELINE_ERAS];
 
@@ -404,7 +406,11 @@ export default function TimelineTab({
     [onEraChange]
   );
 
-  const [keyword, setKeyword] = useState(initialQuery ?? '');
+  const { keyword, setKeyword, searchInputRef, handleKeywordChange } = useTabSearchQuerySync({
+    initialQuery,
+    focusRequestNonce,
+    onQueryChange,
+  });
   const [scanDensity, setScanDensity] = useState<'detailed' | 'compact'>('detailed');
   const [expandedCompactIds, setExpandedCompactIds] = useState<ReadonlySet<string>>(
     () => new Set()
@@ -416,28 +422,7 @@ export default function TimelineTab({
   } | null>(null);
   const [mobileEraMapOpen, setMobileEraMapOpen] = useState(false);
   const listRef = useRef<HTMLDivElement | null>(null);
-  const searchInputRef = useRef<HTMLInputElement | null>(null);
-  const lastQueryFocusNonceRef = useRef(0);
   const lastHandledFocusKeyRef = useRef<string | null>(null);
-
-  useEffect(() => {
-    if (initialQuery !== undefined) {
-      setKeyword(initialQuery ?? '');
-      if (
-        initialQuery != null &&
-        focusRequestNonce > 0 &&
-        lastQueryFocusNonceRef.current !== focusRequestNonce
-      ) {
-        lastQueryFocusNonceRef.current = focusRequestNonce;
-        searchInputRef.current?.focus();
-      }
-    }
-  }, [initialQuery, focusRequestNonce]);
-
-  const handleKeywordChange = (next: string) => {
-    setKeyword(next);
-    onQueryChange?.(next);
-  };
 
   const focusedEvent = useMemo(
     () =>
@@ -496,6 +481,7 @@ export default function TimelineTab({
     setSelectedEra,
     keyword,
     onQueryChange,
+    setKeyword,
   ]);
 
   useRecordFocusHandoff({
@@ -738,37 +724,12 @@ export default function TimelineTab({
       </div>
 
       {focusedEvent && (
-        <div
-          role="status"
-          className="print-hidden flex flex-wrap items-center justify-between gap-2 px-3.5 py-2 rounded-lg bg-potteries-brick/10 border border-potteries-brick/35 text-xs text-ink-primary"
-        >
-          <span>
-            Showing search match:{' '}
-            <strong>
-              {focusedEvent.year} — {focusedEvent.title}
-            </strong>
-          </span>
-          <div className="flex items-center gap-2 shrink-0">
-            {onReturnToSearch && (
-              <button
-                type="button"
-                onClick={onReturnToSearch}
-                className="font-semibold text-blue-brick hover:underline cursor-pointer min-h-[36px] px-2 py-1"
-              >
-                Return to search
-              </button>
-            )}
-            {onClearFocus && (
-              <button
-                type="button"
-                onClick={onClearFocus}
-                className="font-semibold text-potteries-brick hover:underline cursor-pointer min-h-[36px] px-2 py-1"
-              >
-                Dismiss highlight
-              </button>
-            )}
-          </div>
-        </div>
+        <SearchMatchBanner onReturnToSearch={onReturnToSearch} onClearFocus={onClearFocus}>
+          Showing search match:{' '}
+          <strong>
+            {focusedEvent.year} — {focusedEvent.title}
+          </strong>
+        </SearchMatchBanner>
       )}
 
       {filteredEvents.length === 0 ? (

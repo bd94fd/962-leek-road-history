@@ -7,6 +7,7 @@ import {
 import { MODERN_RESIDENTS, RESIDENTS } from '../data/residentsData';
 import type { GalleryItem, ModernResidentRecord, ResidentRecord } from '../data/types';
 import { useRecordFocusHandoff } from '../hooks/useRecordFocusHandoff';
+import { useTabSearchQuerySync } from '../hooks/useTabSearchQuerySync';
 import { getResidentRecordId } from '../utils/recordIds';
 import {
   matchesModernResidentQuery,
@@ -17,6 +18,7 @@ import { CitationList, PrintModeContext } from './CitationList';
 import { EmptyFilterState } from './EmptyFilterState';
 import { EvidencePills } from './EvidencePills';
 import { SearchInput } from './SearchInput';
+import { SearchMatchBanner } from './SearchMatchBanner';
 
 type ResidentEraFilter = 'all' | 'pre-1950s' | 'post-1950s';
 
@@ -50,7 +52,11 @@ export default function ResidentsTab({
   onReturnToSearch,
 }: ResidentsTabProps) {
   const isPrinting = useContext(PrintModeContext);
-  const [keyword, setKeyword] = useState(initialQuery ?? '');
+  const { keyword, setKeyword, searchInputRef, handleKeywordChange } = useTabSearchQuerySync({
+    initialQuery,
+    focusRequestNonce,
+    onQueryChange,
+  });
   const [eraFilter, setEraFilter] = useState<ResidentEraFilter>('all');
   const listRef = useRef<HTMLDivElement | null>(null);
   const evidenceRequestRef = useRef(0);
@@ -71,27 +77,6 @@ export default function ResidentsTab({
     },
     [onSelectImage]
   );
-  const searchInputRef = useRef<HTMLInputElement | null>(null);
-  const lastQueryFocusNonceRef = useRef(0);
-
-  useEffect(() => {
-    if (initialQuery !== undefined) {
-      setKeyword(initialQuery ?? '');
-      if (
-        initialQuery != null &&
-        focusRequestNonce > 0 &&
-        lastQueryFocusNonceRef.current !== focusRequestNonce
-      ) {
-        lastQueryFocusNonceRef.current = focusRequestNonce;
-        searchInputRef.current?.focus();
-      }
-    }
-  }, [initialQuery, focusRequestNonce]);
-
-  const handleKeywordChange = (next: string) => {
-    setKeyword(next);
-    onQueryChange?.(next);
-  };
 
   const allResidents = useMemo<DisplayResident[]>(
     () => [
@@ -166,7 +151,7 @@ export default function ResidentsTab({
           : matchesModernResidentQuery(focusedResident.data, q);
       return matches ? prev : '';
     });
-  }, [eraFilter, focusedItemId, focusedResident, focusRequestNonce]);
+  }, [eraFilter, focusedItemId, focusedResident, focusRequestNonce, setKeyword]);
 
   useRecordFocusHandoff({
     focusedItemId,
@@ -248,34 +233,9 @@ export default function ResidentsTab({
       </div>
 
       {focusedResident && (
-        <div
-          role="status"
-          className="print-hidden flex flex-wrap items-center justify-between gap-2 px-3.5 py-2 rounded-lg bg-potteries-brick/10 border border-potteries-brick/35 text-xs text-ink-primary"
-        >
-          <span>
-            Showing search match: <strong>{focusedResident.label}</strong>
-          </span>
-          <div className="flex items-center gap-3 shrink-0">
-            {onReturnToSearch && (
-              <button
-                type="button"
-                onClick={onReturnToSearch}
-                className="font-semibold text-blue-brick hover:underline cursor-pointer min-h-[24px] py-0.5"
-              >
-                Return to search
-              </button>
-            )}
-            {onClearFocus && (
-              <button
-                type="button"
-                onClick={onClearFocus}
-                className="font-semibold text-potteries-brick hover:underline cursor-pointer min-h-[24px] py-0.5"
-              >
-                Dismiss highlight
-              </button>
-            )}
-          </div>
-        </div>
+        <SearchMatchBanner onReturnToSearch={onReturnToSearch} onClearFocus={onClearFocus}>
+          Showing search match: <strong>{focusedResident.label}</strong>
+        </SearchMatchBanner>
       )}
 
       {filteredResidents.length === 0 ? (

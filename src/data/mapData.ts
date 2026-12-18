@@ -1,4 +1,4 @@
-import { wgs84ToOsGrid } from '../utils/osGrid';
+import { wgs84ToOsGrid } from '../utils/osgb';
 import { CORRIDOR_CENTER } from './corridorCenter';
 import { LANDMARK_INDEX_BY_ID } from './landmarkIndex';
 import type { SourceId } from './sources';

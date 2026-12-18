@@ -1,15 +1,15 @@
 import {
-  AlertTriangle,
   Check,
-  CheckCircle2,
   ChevronDown,
   Circle,
+  CircleCheck,
   Copy,
   Download,
   Lock,
   RotateCcw,
-  ShieldAlert,
+  ShieldExclamationPoint,
   SlidersHorizontal,
+  TriangleExclamationPoint,
   Upload,
 } from 'lucide-react';
 import {
@@ -24,6 +24,7 @@ import {
 } from 'react';
 import { CHECKLIST, FOLLOW_UP_TASKS, UNCONFIRMED_LEADS } from '../data/checklistData';
 import { useRecordFocusHandoff } from '../hooks/useRecordFocusHandoff';
+import { useTabSearchQuerySync } from '../hooks/useTabSearchQuerySync';
 import { copyTextToClipboard } from '../utils/citationFormat';
 import { buildChecklistCsv, buildChecklistJson, downloadTextFile } from '../utils/dataExport';
 import { getChecklistRecordId, getFollowUpRecordId, getLeadRecordId } from '../utils/recordIds';
@@ -37,6 +38,7 @@ import {
 import { CitationList, PrintModeContext } from './CitationList';
 import { EmptyFilterState } from './EmptyFilterState';
 import { SearchInput } from './SearchInput';
+import { SearchMatchBanner } from './SearchMatchBanner';
 
 const STORAGE_KEY = 'leek962-checklist';
 
@@ -129,16 +131,18 @@ export default function ChecklistTab({
   const [queueTypeFilter, setQueueTypeFilter] = useState<QueueTypeFilter>('all');
   const [parishFilter, setParishFilter] = useState<string>('all');
   const [repoFilter, setRepoFilter] = useState<string>('all');
-  const [keyword, setKeyword] = useState(initialQuery ?? '');
+  const { keyword, setKeyword, handleKeywordChange, searchInputRef } = useTabSearchQuerySync({
+    initialQuery,
+    focusRequestNonce,
+    onQueryChange,
+  });
   const listRef = useRef<HTMLDivElement | null>(null);
-  const searchInputRef = useRef<HTMLInputElement | null>(null);
   const restoreInputRef = useRef<HTMLInputElement | null>(null);
   const manageMenuRef = useRef<HTMLDivElement | null>(null);
   const manageTriggerRef = useRef<HTMLButtonElement | null>(null);
   const confirmResetBtnRef = useRef<HTMLButtonElement | null>(null);
   const pendingMenuFocusRef = useRef<'first' | 'last'>('first');
   const restoreManageTriggerOnResetExitRef = useRef(false);
-  const lastQueryFocusNonceRef = useRef(0);
 
   useEffect(() => {
     if (!manageMenuOpen) return;
@@ -233,25 +237,6 @@ export default function ChecklistTab({
       setManageMenuOpen(false);
     }
   }, []);
-
-  useEffect(() => {
-    if (initialQuery !== undefined) {
-      setKeyword(initialQuery ?? '');
-      if (
-        initialQuery != null &&
-        focusRequestNonce > 0 &&
-        lastQueryFocusNonceRef.current !== focusRequestNonce
-      ) {
-        lastQueryFocusNonceRef.current = focusRequestNonce;
-        searchInputRef.current?.focus();
-      }
-    }
-  }, [initialQuery, focusRequestNonce]);
-
-  const handleKeywordChange = (next: string) => {
-    setKeyword(next);
-    onQueryChange?.(next);
-  };
 
   const focusedTask = useMemo(
     () =>
@@ -513,7 +498,7 @@ export default function ChecklistTab({
         return q && !matchesFollowUpTaskQuery(focusedFollowUp, q) ? '' : prev;
       });
     }
-  }, [focusedItemId, focusedTask, focusedLead, focusedFollowUp, isFocusedVisible]);
+  }, [focusedItemId, focusedTask, focusedLead, focusedFollowUp, isFocusedVisible, setKeyword]);
 
   useRecordFocusHandoff({
     focusedItemId,
@@ -550,7 +535,7 @@ export default function ChecklistTab({
             className="print-hidden rounded-lg bg-potteries-brick/10 border border-potteries-brick p-3.5 text-xs text-ink-primary flex flex-wrap items-center justify-between gap-3"
           >
             <div className="flex items-start gap-2 min-w-0">
-              <AlertTriangle
+              <TriangleExclamationPoint
                 className="w-4 h-4 text-potteries-brick shrink-0 mt-0.5"
                 aria-hidden="true"
               />
@@ -789,34 +774,9 @@ export default function ChecklistTab({
         </div>
 
         {focusedLabel && (
-          <div
-            role="status"
-            className="print-hidden flex flex-wrap items-center justify-between gap-2 px-3.5 py-2 rounded-lg bg-potteries-brick/10 border border-potteries-brick/35 text-xs text-ink-primary"
-          >
-            <span>
-              Showing search match: <strong>{focusedLabel}</strong>
-            </span>
-            <div className="flex items-center gap-3 shrink-0">
-              {onReturnToSearch && (
-                <button
-                  type="button"
-                  onClick={onReturnToSearch}
-                  className="font-semibold text-blue-brick hover:underline cursor-pointer min-h-[24px] py-0.5"
-                >
-                  Return to search
-                </button>
-              )}
-              {onClearFocus && (
-                <button
-                  type="button"
-                  onClick={onClearFocus}
-                  className="font-semibold text-potteries-brick hover:underline cursor-pointer min-h-[24px] py-0.5"
-                >
-                  Dismiss highlight
-                </button>
-              )}
-            </div>
-          </div>
+          <SearchMatchBanner onReturnToSearch={onReturnToSearch} onClearFocus={onClearFocus}>
+            Showing search match: <strong>{focusedLabel}</strong>
+          </SearchMatchBanner>
         )}
 
         {filteredItems.length === 0 ? (
@@ -869,7 +829,7 @@ export default function ChecklistTab({
                     }`}
                   >
                     {checked ? (
-                      <CheckCircle2
+                      <CircleCheck
                         className="w-5 h-5 text-potteries-brick shrink-0 mt-0.5"
                         aria-hidden="true"
                       />
@@ -941,7 +901,7 @@ export default function ChecklistTab({
         <div className="flex flex-wrap items-start justify-between gap-2">
           <div className="space-y-1">
             <div className="inline-flex items-center gap-1.5 text-[11px] font-mono-ref uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-surface-muted text-[#7A5714] border border-control-border">
-              <ShieldAlert className="w-3.5 h-3.5" aria-hidden="true" />
+              <ShieldExclamationPoint className="w-3.5 h-3.5" aria-hidden="true" />
               <span>Needs Original Record</span>
             </div>
             <h2 id="quarantined-leads-heading" className="text-xl font-semibold text-ink-primary">

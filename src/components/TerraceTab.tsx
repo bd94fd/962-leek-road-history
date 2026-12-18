@@ -1,4 +1,4 @@
-import { Check, Layers, Link2 } from 'lucide-react';
+import { Check, Layers, LinkHorizontal } from 'lucide-react';
 import {
   type Dispatch,
   type KeyboardEvent as ReactKeyboardEvent,
@@ -20,6 +20,7 @@ import { TERRACE_EPC_ONLY, TERRACE_SALES } from '../data/pricesData';
 import { MODERN_RESIDENTS } from '../data/residentsData';
 import { NORTH_BLOCK, SOUTH_BLOCK, TARGET_BAY, TERRACE_BAYS } from '../data/terraceLedger';
 import type { GalleryItem, TerraceEpcOnlyRecord, TerraceSale } from '../data/types';
+import { useTabSearchQuerySync } from '../hooks/useTabSearchQuerySync';
 import { copyTextToClipboard } from '../utils/citationFormat';
 import { buildHashState, type TabId } from '../utils/hashState';
 import { prefersReducedMotion } from '../utils/motion';
@@ -34,6 +35,7 @@ import { EmptyFilterState } from './EmptyFilterState';
 import { EvidencePills } from './EvidencePills';
 import { ResponsivePicture } from './ResponsivePicture';
 import { SearchInput } from './SearchInput';
+import { SearchMatchBanner } from './SearchMatchBanner';
 
 interface TerraceTabProps {
   onSelectImage?: (item: GalleryItem, items?: GalleryItem[]) => void;
@@ -66,12 +68,14 @@ export default function TerraceTab({
 }: TerraceTabProps) {
   const isPrinting = useContext(PrintModeContext);
   const [internalSelectedHouse, setInternalSelectedHouse] = useState<string>('962');
-  const [keyword, setKeyword] = useState(initialQuery ?? '');
+  const { keyword, handleKeywordChange, searchInputRef } = useTabSearchQuerySync({
+    initialQuery,
+    focusRequestNonce,
+    onQueryChange,
+  });
   const [copiedBayLink, setCopiedBayLink] = useState(false);
   const selectedHouse = controlledSelectedHouse ?? internalSelectedHouse;
   const bayButtonRefs = useRef<Map<string, HTMLButtonElement>>(new Map());
-  const searchInputRef = useRef<HTMLInputElement | null>(null);
-  const lastQueryFocusNonceRef = useRef(0);
   const southStripRef = useRef<HTMLDivElement | null>(null);
   const northStripRef = useRef<HTMLDivElement | null>(null);
   const hasCenteredInitialBayRef = useRef(false);
@@ -128,25 +132,6 @@ export default function TerraceTab({
 
   const southBays = useMemo(() => TERRACE_BAYS.filter((bay) => bay.block === 'south'), []);
   const northBays = useMemo(() => TERRACE_BAYS.filter((bay) => bay.block === 'north'), []);
-
-  useEffect(() => {
-    if (initialQuery !== undefined) {
-      setKeyword(initialQuery ?? '');
-      if (
-        initialQuery != null &&
-        focusRequestNonce > 0 &&
-        lastQueryFocusNonceRef.current !== focusRequestNonce
-      ) {
-        lastQueryFocusNonceRef.current = focusRequestNonce;
-        searchInputRef.current?.focus();
-      }
-    }
-  }, [initialQuery, focusRequestNonce]);
-
-  const handleKeywordChange = (next: string) => {
-    setKeyword(next);
-    onQueryChange?.(next);
-  };
 
   const normalizedKeyword = normalizeQuery(keyword);
   const matchingBayLabels = useMemo(() => {
@@ -473,39 +458,14 @@ export default function TerraceTab({
         </div>
 
         {(focusedBay || isPassageFocused) && (
-          <div
-            role="status"
-            className="print-hidden flex flex-wrap items-center justify-between gap-2 px-3.5 py-2 rounded-lg bg-potteries-brick/10 border border-potteries-brick/35 text-xs text-ink-primary"
-          >
-            <span>
-              Showing search match:{' '}
-              <strong>
-                {isPassageFocused
-                  ? 'Central Passage (Between No. 978 & No. 980)'
-                  : `No. ${focusedBay?.postalAddresses.join(' / ')} Leek Road (Bay ${focusedBay?.bayIndexFromRiver} of 41)`}
-              </strong>
-            </span>
-            <div className="flex items-center gap-3 shrink-0">
-              {onReturnToSearch && (
-                <button
-                  type="button"
-                  onClick={onReturnToSearch}
-                  className="font-semibold text-blue-brick hover:underline cursor-pointer min-h-[24px] py-0.5"
-                >
-                  Return to search
-                </button>
-              )}
-              {onClearFocus && (
-                <button
-                  type="button"
-                  onClick={onClearFocus}
-                  className="font-semibold text-potteries-brick hover:underline cursor-pointer min-h-[24px] py-0.5"
-                >
-                  Dismiss highlight
-                </button>
-              )}
-            </div>
-          </div>
+          <SearchMatchBanner onReturnToSearch={onReturnToSearch} onClearFocus={onClearFocus}>
+            Showing search match:{' '}
+            <strong>
+              {isPassageFocused
+                ? 'Central Passage (Between No. 978 & No. 980)'
+                : `No. ${focusedBay?.postalAddresses.join(' / ')} Leek Road (Bay ${focusedBay?.bayIndexFromRiver} of 41)`}
+            </strong>
+          </SearchMatchBanner>
         )}
 
         {matchingBayLabels !== null && matchingBayLabels.size === 0 ? (
@@ -542,14 +502,14 @@ export default function TerraceTab({
                     <div
                       aria-hidden="true"
                       data-testid="south-strip-fade-left"
-                      className="print-hidden lg:hidden pointer-events-none absolute inset-y-0 left-0 w-8 bg-gradient-to-r from-white to-transparent"
+                      className="print-hidden lg:hidden pointer-events-none absolute inset-y-0 left-0 w-8 bg-linear-to-r from-white to-transparent"
                     />
                   )}
                   {southFades.right && (
                     <div
                       aria-hidden="true"
                       data-testid="south-strip-fade-right"
-                      className="print-hidden lg:hidden pointer-events-none absolute inset-y-0 right-0 w-8 bg-gradient-to-l from-white to-transparent"
+                      className="print-hidden lg:hidden pointer-events-none absolute inset-y-0 right-0 w-8 bg-linear-to-l from-white to-transparent"
                     />
                   )}
                 </div>
@@ -601,14 +561,14 @@ export default function TerraceTab({
                     <div
                       aria-hidden="true"
                       data-testid="north-strip-fade-left"
-                      className="print-hidden lg:hidden pointer-events-none absolute inset-y-0 left-0 w-8 bg-gradient-to-r from-white to-transparent"
+                      className="print-hidden lg:hidden pointer-events-none absolute inset-y-0 left-0 w-8 bg-linear-to-r from-white to-transparent"
                     />
                   )}
                   {northFades.right && (
                     <div
                       aria-hidden="true"
                       data-testid="north-strip-fade-right"
-                      className="print-hidden lg:hidden pointer-events-none absolute inset-y-0 right-0 w-8 bg-gradient-to-l from-white to-transparent"
+                      className="print-hidden lg:hidden pointer-events-none absolute inset-y-0 right-0 w-8 bg-linear-to-l from-white to-transparent"
                     />
                   )}
                 </div>
@@ -678,7 +638,7 @@ export default function TerraceTab({
                         </>
                       ) : (
                         <>
-                          <Link2 className="w-3.5 h-3.5" aria-hidden="true" />
+                          <LinkHorizontal className="w-3.5 h-3.5" aria-hidden="true" />
                           <span>Copy Link</span>
                           <span className="sr-only">
                             {' '}

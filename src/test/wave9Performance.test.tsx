@@ -133,7 +133,7 @@ describe('Wave 9 bundle isolation, prerender checks, and media performance', () 
       path.join(REPO_ROOT, 'src', 'data', 'corridorCenter.ts'),
       'utf8'
     );
-    expect(corridorSrc).not.toMatch(/^\s*import\s+.*osGrid/m);
+    expect(corridorSrc).not.toMatch(/^\s*import\s+.*os(?:Grid|gb)/m);
 
     const appSrc = fs.readFileSync(path.join(REPO_ROOT, 'src', 'App.tsx'), 'utf8');
     const runtimeAppImports = appSrc

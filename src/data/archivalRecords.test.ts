@@ -9,6 +9,7 @@ import {
   type ArchivalDataset,
   deriveBayNumberingBridge,
   deriveChecklist,
+  deriveModernResidents,
   deriveResidents,
 } from './deriveHistory';
 import { RESIDENT_SUMMARY } from './overviewData';
@@ -107,6 +108,228 @@ describe('Schema-validated archival transcription dataset & deriveHistory', () =
     expect(serialized).not.toContain('Shelton Iron');
     expect(serialized).not.toContain('Procter');
     expect(serialized).not.toContain('Matthews');
+  });
+
+  it('filters unverified, blank-citation, and homonym records, sorts deterministically, and omits empty highlight in deriveResidents and deriveModernResidents', () => {
+    const dataset = cloneDataset();
+    dataset.transcriptions = [
+      {
+        id: 'res-historic-b',
+        recordType: 'resident_attestation',
+        repositoryCode: 'TNA',
+        archiveReference: 'REF-B',
+        transcriptionStatus: 'verified',
+        evidenceConfidence: 'verified',
+        sourceCitation: 'Verified citation B',
+        sourceIds: ['tna_ir58_valuation'],
+        historicAddress: {
+          pre1950sNumber: 'No. 40',
+          numericOrder: 40,
+          addressAsRecorded: '40 Trent Terrace, Hanley',
+          parish: 'Hanley',
+        },
+        resident: {
+          name: 'Arthur Second',
+          surnameVariants: ['Second'],
+          attestedDateDisplay: '1911',
+          earliestAttested: '1911',
+          latestAttested: '1911',
+          tradeOrRole: 'Potter',
+          biography: 'Verified biography without highlight.',
+        },
+      },
+      {
+        id: 'res-historic-a',
+        recordType: 'resident_attestation',
+        repositoryCode: 'TNA',
+        archiveReference: 'REF-A',
+        transcriptionStatus: 'verified',
+        evidenceConfidence: 'verified',
+        sourceCitation: 'Verified citation A',
+        sourceIds: ['tna_ir58_valuation'],
+        historicAddress: {
+          pre1950sNumber: 'No. 12',
+          numericOrder: 12,
+          addressAsRecorded: '12 Trent Terrace, Hanley',
+          parish: 'Hanley',
+        },
+        resident: {
+          name: 'Clara First',
+          surnameVariants: ['First'],
+          attestedDateDisplay: '1910',
+          earliestAttested: '1910',
+          latestAttested: '1910',
+          tradeOrRole: 'Clerk',
+          biography: 'Verified biography with highlight.',
+          highlight: 'Notable highlight',
+        },
+      },
+      {
+        id: 'res-historic-unverified',
+        recordType: 'resident_attestation',
+        repositoryCode: 'TNA',
+        archiveReference: 'REF-U',
+        transcriptionStatus: 'transcribed',
+        evidenceConfidence: 'verified',
+        sourceCitation: 'Should be filtered',
+        sourceIds: ['tna_ir58_valuation'],
+        historicAddress: {
+          pre1950sNumber: 'No. 15',
+          numericOrder: 15,
+          addressAsRecorded: '15 Trent Terrace, Hanley',
+          parish: 'Hanley',
+        },
+        resident: {
+          name: 'Unverified Person',
+          surnameVariants: [],
+          attestedDateDisplay: '1911',
+          earliestAttested: '1911',
+          latestAttested: '1911',
+          tradeOrRole: 'Miner',
+          biography: 'Unverified.',
+        },
+      },
+      {
+        id: 'res-historic-blank-citation',
+        recordType: 'resident_attestation',
+        repositoryCode: 'TNA',
+        archiveReference: 'REF-C',
+        transcriptionStatus: 'verified',
+        evidenceConfidence: 'verified',
+        sourceCitation: '   ',
+        sourceIds: ['tna_ir58_valuation'],
+        historicAddress: {
+          pre1950sNumber: 'No. 18',
+          numericOrder: 18,
+          addressAsRecorded: '18 Trent Terrace, Hanley',
+          parish: 'Hanley',
+        },
+        resident: {
+          name: 'Blank Citation',
+          surnameVariants: [],
+          attestedDateDisplay: '1911',
+          earliestAttested: '1911',
+          latestAttested: '1911',
+          tradeOrRole: 'Miner',
+          biography: 'Blank citation.',
+        },
+      },
+      {
+        id: 'res-historic-homonym',
+        recordType: 'resident_attestation',
+        repositoryCode: 'TNA',
+        archiveReference: 'REF-H',
+        transcriptionStatus: 'verified',
+        evidenceConfidence: 'verified',
+        sourceCitation: 'Verified citation H',
+        sourceIds: ['tna_ir58_valuation'],
+        historicAddress: {
+          pre1950sNumber: 'No. 20',
+          numericOrder: 20,
+          addressAsRecorded: '20 Trent Terrace, Norton Green',
+          parish: 'Bucknall',
+        },
+        resident: {
+          name: 'Homonym Resident',
+          surnameVariants: [],
+          attestedDateDisplay: '1911',
+          earliestAttested: '1911',
+          latestAttested: '1911',
+          tradeOrRole: 'Miner',
+          biography: 'Homonym.',
+        },
+      },
+      {
+        id: 'res-modern-b',
+        recordType: 'resident_attestation',
+        repositoryCode: 'LG',
+        archiveReference: 'MOD-B',
+        transcriptionStatus: 'verified',
+        evidenceConfidence: 'verified',
+        sourceCitation: 'Modern citation B',
+        sourceIds: ['tna_ir58_valuation'],
+        modernAddress: {
+          modernHouseNo: '970',
+          bayIndexFromRiver: 17,
+          addressAsRecorded: '970 Leek Road, Bucknall',
+          parish: 'Stoke-on-Trent',
+          postcode: 'ST1 6AT',
+        },
+        resident: {
+          name: 'Modern Second',
+          surnameVariants: [],
+          attestedDateDisplay: '1965',
+          earliestAttested: '1965',
+          latestAttested: '1965',
+          tradeOrRole: 'Engineer',
+          biography: 'Modern without highlight.',
+        },
+      },
+      {
+        id: 'res-modern-a',
+        recordType: 'resident_attestation',
+        repositoryCode: 'LG',
+        archiveReference: 'MOD-A',
+        transcriptionStatus: 'verified',
+        evidenceConfidence: 'verified',
+        sourceCitation: 'Modern citation A',
+        sourceIds: ['tna_ir58_valuation'],
+        modernAddress: {
+          modernHouseNo: '962',
+          bayIndexFromRiver: 13,
+          addressAsRecorded: '962 Leek Road, Bucknall',
+          parish: 'Stoke-on-Trent',
+          postcode: 'ST1 6AT',
+        },
+        resident: {
+          name: 'Modern First',
+          surnameVariants: [],
+          attestedDateDisplay: '1960',
+          earliestAttested: '1960',
+          latestAttested: '1960',
+          tradeOrRole: 'Teacher',
+          biography: 'Modern with highlight.',
+          highlight: 'Bay 13',
+        },
+      },
+      {
+        id: 'res-modern-homonym-text',
+        recordType: 'resident_attestation',
+        repositoryCode: 'LG',
+        archiveReference: 'MOD-H',
+        transcriptionStatus: 'verified',
+        evidenceConfidence: 'verified',
+        sourceCitation: 'Modern citation H',
+        sourceIds: ['tna_ir58_valuation'],
+        transcriptionText: 'Refers to ST6 8PE Norton Green',
+        modernAddress: {
+          modernHouseNo: '972',
+          bayIndexFromRiver: 18,
+          addressAsRecorded: '972 Leek Road, Bucknall',
+          parish: 'Stoke-on-Trent',
+          postcode: 'ST1 6AT',
+        },
+        resident: {
+          name: 'Modern Homonym',
+          surnameVariants: [],
+          attestedDateDisplay: '1966',
+          earliestAttested: '1966',
+          latestAttested: '1966',
+          tradeOrRole: 'Driver',
+          biography: 'Excluded by transcriptionText homonym.',
+        },
+      },
+    ];
+
+    const historic = deriveResidents(dataset);
+    expect(historic.map((r) => r.name)).toEqual(['Clara First', 'Arthur Second']);
+    expect(historic[0].highlight).toBe('Notable highlight');
+    expect('highlight' in historic[1]).toBe(false);
+
+    const modern = deriveModernResidents(dataset);
+    expect(modern.map((r) => r.name)).toEqual(['Modern First', 'Modern Second']);
+    expect(modern[0].highlight).toBe('Bay 13');
+    expect('highlight' in modern[1]).toBe(false);
   });
 
   it('keeps 962 pre-1950s number unproven until a verified numbering-bridge links bay 13, then resolves automatically', () => {

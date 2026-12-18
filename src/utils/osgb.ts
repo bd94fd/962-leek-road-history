@@ -170,6 +170,44 @@ export function wgs84ToOsgb36GridRef(
   return formatOsgbGridRef(easting, northing, digits);
 }
 
+export interface OsGridResult {
+  gridRef: string;
+  gridSquare: string;
+  easting: number;
+  northing: number;
+}
+
+/**
+ * Converts WGS84 latitude/longitude (degrees) to OSGB36 National Grid
+ * easting/northing (metres), 6-figure grid reference (e.g. "SJ 898 477"),
+ * and 1 km monad square (e.g. "SJ8947"). Falls back to `??` grid letters
+ * when coordinates fall outside Great Britain bounds.
+ */
+export function wgs84ToOsGrid(latDeg: number, lonDeg: number): OsGridResult {
+  const { easting, northing } = wgs84ToOsgb36EastNorth(latDeg, lonDeg);
+  const formatted = formatOsgbGridRef(easting, northing, 6);
+  if (formatted) {
+    const [letters, east3, north3] = formatted.split(' ');
+    return {
+      gridRef: formatted,
+      gridSquare: `${letters}${east3.slice(0, 2)}${north3.slice(0, 2)}`,
+      easting: Math.round(easting),
+      northing: Math.round(northing),
+    };
+  }
+  const east3 = String(Math.floor((((easting % 100000) + 100000) % 100000) / 100)).padStart(3, '0');
+  const north3 = String(Math.floor((((northing % 100000) + 100000) % 100000) / 100)).padStart(
+    3,
+    '0'
+  );
+  return {
+    gridRef: `?? ${east3} ${north3}`,
+    gridSquare: `??${east3.slice(0, 2)}${north3.slice(0, 2)}`,
+    easting: Math.round(easting),
+    northing: Math.round(northing),
+  };
+}
+
 export interface Wgs84Coords {
   lat: number;
   lon: number;

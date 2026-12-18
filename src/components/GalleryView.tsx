@@ -4,7 +4,7 @@ import {
   Map as MapIcon,
   MapPin,
   SlidersHorizontal,
-  SplitSquareHorizontal,
+  SquareAxisVertical,
   X,
 } from 'lucide-react';
 import {
@@ -23,6 +23,7 @@ import { COMPARISON_PAIRS, findComparisonForFile } from '../data/comparisonPairs
 import { GALLERY_ITEMS } from '../data/galleryData';
 import type { GalleryCategory, GalleryItem } from '../data/types';
 import { useFocusTrap } from '../hooks/useFocusTrap';
+import { useTabSearchQuerySync } from '../hooks/useTabSearchQuerySync';
 import {
   buildGalleryBibtex,
   buildGalleryCsv,
@@ -199,28 +200,11 @@ const GalleryView = memo(function GalleryView({
     }
   };
 
-  const [keyword, setKeyword] = useState(initialQuery ?? '');
-  const searchInputRef = useRef<HTMLInputElement | null>(null);
-  const lastQueryFocusNonceRef = useRef(0);
-
-  useEffect(() => {
-    if (initialQuery !== undefined) {
-      setKeyword(initialQuery ?? '');
-      if (
-        initialQuery != null &&
-        focusRequestNonce > 0 &&
-        lastQueryFocusNonceRef.current !== focusRequestNonce
-      ) {
-        lastQueryFocusNonceRef.current = focusRequestNonce;
-        searchInputRef.current?.focus();
-      }
-    }
-  }, [initialQuery, focusRequestNonce]);
-
-  const handleKeywordChange = (next: string) => {
-    setKeyword(next);
-    onQueryChange?.(next);
-  };
+  const { keyword, setKeyword, searchInputRef, handleKeywordChange } = useTabSearchQuerySync({
+    initialQuery,
+    focusRequestNonce,
+    onQueryChange,
+  });
 
   const setComparePair = (nextPairId: string | null) => {
     if (onComparePairChange) {
@@ -553,7 +537,7 @@ const GalleryView = memo(function GalleryView({
                     : 'text-ink-primary hover:bg-white/70'
                 }`}
               >
-                <SplitSquareHorizontal className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                <SquareAxisVertical className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                 <span>Then &amp; Now ({COMPARISON_PAIRS.length})</span>
               </button>
             </div>
@@ -1076,10 +1060,7 @@ const GalleryView = memo(function GalleryView({
                             }}
                             className="inline-flex items-center gap-1 px-2 py-1 min-h-[44px] sm:min-h-[30px] rounded-md bg-potteries-brick/10 text-potteries-brick border border-potteries-brick/75 hover:bg-potteries-brick hover:text-white text-[11px] font-semibold whitespace-nowrap cursor-pointer transition-colors"
                           >
-                            <SplitSquareHorizontal
-                              className="w-3 h-3 shrink-0"
-                              aria-hidden="true"
-                            />
+                            <SquareAxisVertical className="w-3 h-3 shrink-0" aria-hidden="true" />
                             <span>Compare</span>
                           </button>
                         )}

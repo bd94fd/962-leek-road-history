@@ -9,7 +9,7 @@ import { CORRIDOR_CENTER } from '../data/corridorCenter';
 import { ARCHIVAL_DATASET, deriveUnconfirmedLeads } from '../data/deriveHistory';
 import { MAP_LANDMARKS } from '../data/mapData';
 import { searchArchive } from '../utils/archiveSearch';
-import { wgs84ToOsGrid } from '../utils/osGrid';
+import { wgs84ToOsGrid, wgs84ToOsgb36EastNorth, wgs84ToOsgb36GridRef } from '../utils/osgb';
 
 const REPO_ROOT = path.resolve(__dirname, '..', '..');
 
@@ -22,6 +22,14 @@ describe('Phase 2A — OSGB36 grid conversion, quarantined leads UI, Firecrawl c
     const center = wgs84ToOsGrid(CORRIDOR_CENTER.lat, CORRIDOR_CENTER.lon);
     expect(center.gridRef).toBe('SJ 898 477');
     expect(center.gridSquare).toBe('SJ8947');
+    expect(center.gridRef).toBe(wgs84ToOsgb36GridRef(CORRIDOR_CENTER.lat, CORRIDOR_CENTER.lon, 6));
+    const centerEn = wgs84ToOsgb36EastNorth(CORRIDOR_CENTER.lat, CORRIDOR_CENTER.lon);
+    expect(center.easting).toBe(Math.round(centerEn.easting));
+    expect(center.northing).toBe(Math.round(centerEn.northing));
+
+    const outOfBounds = wgs84ToOsGrid(0, 0);
+    expect(outOfBounds.gridRef).toMatch(/^\?\? \d{3} \d{3}$/);
+    expect(outOfBounds.gridSquare).toMatch(/^\?\?\d{4}$/);
 
     const sawMills = MAP_LANDMARKS.find((lm) => lm.id === 'bucknall-saw-mills-gas-depot');
     expect(sawMills).toBeDefined();

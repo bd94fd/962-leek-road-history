@@ -220,7 +220,7 @@ describe('Visual presentation & mobile ergonomics refinements', () => {
     expect((rightBtn as HTMLButtonElement).disabled).toBe(false);
   });
 
-  it('supports tap/click selection on PricesTab SVG chart points and removes max-h-[260px]', async () => {
+  it('supports tap/click and keyboard selection on PricesTab SVG chart points and removes max-h-[260px]', async () => {
     const user = userEvent.setup();
     render(<PricesTab />);
 
@@ -230,11 +230,51 @@ describe('Visual presentation & mobile ergonomics refinements', () => {
     expect(chartSvg.getAttribute('class')).not.toContain('max-h-[260px]');
     expect(screen.getByText(/Tap, hover, or Tab onto any plotted sale point/i)).toBeTruthy();
 
-    const hitTarget = screen.getByRole('button', { name: /No\. 962 \(.*2007\)/i });
-    expect(Number(hitTarget.getAttribute('r'))).toBeGreaterThanOrEqual(11);
-    await user.click(hitTarget);
-    const statuses = screen.getAllByRole('status');
-    expect(statuses.some((el) => el.textContent?.includes('£65,000'))).toBe(true);
+    // Both reference-line labels render at default desktop width
+    expect(screen.getByTestId('chart-avg-label-2026').textContent).toContain('2026 avg £92,833');
+    expect(screen.getByTestId('chart-avg-label-3yr').textContent).toContain('3-yr avg £90,100');
+
+    // No. 962 target marker: click pins, Enter toggles off, Space toggles back on
+    const targetHit = screen.getByRole('button', { name: /No\. 962 \(.*2007\)/i });
+    expect(Number(targetHit.getAttribute('r'))).toBeGreaterThanOrEqual(11);
+    expect(targetHit.getAttribute('aria-pressed')).toBe('false');
+    await user.click(targetHit);
+    expect(targetHit.getAttribute('aria-pressed')).toBe('true');
+    expect(screen.getAllByRole('status').some((el) => el.textContent?.includes('£65,000'))).toBe(
+      true
+    );
+
+    fireEvent.keyDown(targetHit, { key: 'Enter' });
+    expect(targetHit.getAttribute('aria-pressed')).toBe('false');
+    fireEvent.keyDown(targetHit, { key: ' ' });
+    expect(targetHit.getAttribute('aria-pressed')).toBe('true');
+    fireEvent.keyDown(targetHit, { key: ' ' });
+    expect(targetHit.getAttribute('aria-pressed')).toBe('false');
+
+    // Terrace scatter marker: focus updates status, blur clears, Enter/Space pins
+    const scatterHit = within(chartSvg)
+      .getAllByRole('button')
+      .find((el) => el.getAttribute('aria-label')?.includes('Leek Road:'));
+    expect(scatterHit).toBeTruthy();
+    if (scatterHit) {
+      expect(scatterHit.getAttribute('aria-pressed')).toBe('false');
+      const scatterLabel = scatterHit.getAttribute('aria-label') ?? '';
+      const housePrefix = scatterLabel.split(':')[0];
+      fireEvent.focus(scatterHit);
+      expect(
+        screen.getAllByRole('status').some((el) => el.textContent?.includes(housePrefix))
+      ).toBe(true);
+      fireEvent.blur(scatterHit);
+      expect(screen.getByText(/Tap, hover, or Tab onto any plotted sale point/i)).toBeTruthy();
+
+      fireEvent.keyDown(scatterHit, { key: 'Enter' });
+      expect(scatterHit.getAttribute('aria-pressed')).toBe('true');
+      expect(
+        screen.getAllByRole('status').some((el) => el.textContent?.includes(housePrefix))
+      ).toBe(true);
+      fireEvent.keyDown(scatterHit, { key: ' ' });
+      expect(scatterHit.getAttribute('aria-pressed')).toBe('false');
+    }
   });
 
   it('shows 6 Overview films initially, expands to all 20 on click, and auto-expands deep-linked films', async () => {

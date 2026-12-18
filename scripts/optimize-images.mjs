@@ -14,7 +14,7 @@ const DEFAULT_MANIFEST_PATH = path.join(ROOT, 'src', 'data', 'imageManifest.json
 const DEFAULT_VARIANTS_PATH = path.join(ROOT, 'src', 'data', 'imageVariants.json');
 const DEFAULT_HERO_VARIANT_PATH = path.join(ROOT, 'src', 'data', 'heroVariant.json');
 const DEFAULT_HERO_MANIFEST_PATH = path.join(ROOT, 'src', 'data', 'heroManifest.json');
-const DEFAULT_LOCAL_STORIES_PATH = path.join(ROOT, 'src', 'data', 'localStories.ts');
+const DEFAULT_LOCAL_STORIES_PATH = path.join(ROOT, 'src', 'data', 'localStoriesIndex.ts');
 const DEFAULT_EXPLORE_MEDIA_PATH = path.join(ROOT, 'src', 'data', 'exploreMedia.json');
 export const DEFAULT_CACHE_PATH = path.join(
   ROOT,
@@ -961,7 +961,9 @@ export async function optimizeImages(options = {}) {
   let landingHeroAvifSrcSet = null;
   if (localStoriesPath && fs.existsSync(localStoriesPath)) {
     const localStoriesContent = await fs.promises.readFile(localStoriesPath, 'utf8');
-    const storiesIdx = localStoriesContent.indexOf('export const LOCAL_STORIES');
+    const summaryIdx = localStoriesContent.indexOf('STORY_SUMMARY_BASES');
+    const storiesIdx =
+      summaryIdx >= 0 ? summaryIdx : localStoriesContent.indexOf('export const LOCAL_STORIES');
     const storiesSlice =
       storiesIdx >= 0 ? localStoriesContent.slice(storiesIdx) : localStoriesContent;
     const firstMatch = storiesSlice.match(/heroImageFile:\s*['"]([^'"]+)['"]/);

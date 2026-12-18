@@ -53,9 +53,7 @@ export interface ResidentTranscriptionFields {
   highlight?: string;
 }
 
-export interface TranscriptionRecord {
-  id: string;
-  recordType: 'resident_attestation' | 'numbering_bridge' | 'archive_slot' | 'unconfirmed_lead';
+interface ArchivalProvenanceFields {
   repositoryCode: string;
   archiveReference: string;
   transcriptionStatus: TranscriptionStatus;
@@ -63,6 +61,11 @@ export interface TranscriptionRecord {
   sourceCitation: string;
   sourceUrl?: string;
   sourceIds: SourceId[];
+}
+
+export interface TranscriptionRecord extends ArchivalProvenanceFields {
+  id: string;
+  recordType: 'resident_attestation' | 'numbering_bridge' | 'archive_slot' | 'unconfirmed_lead';
   relatedArchiveId?: string;
   historicAddress?: HistoricAddress;
   modernAddress?: ModernAddress;
@@ -72,34 +75,20 @@ export interface TranscriptionRecord {
   notes?: string;
 }
 
-export interface ArchiveIngestionTemplate {
+export interface ArchiveIngestionTemplate extends ArchivalProvenanceFields {
   id: string;
   priority: 'Priority 1' | 'Priority 2' | 'Priority 3';
   title: string;
-  repositoryCode: string;
-  archiveReference: string;
   archiveReferences: string[];
   detail: string;
-  transcriptionStatus: TranscriptionStatus;
-  evidenceConfidence: EvidenceConfidence;
-  sourceCitation: string;
-  sourceUrl?: string;
-  sourceIds: SourceId[];
   providesNumberingBridge?: boolean;
   expectedFields: string[];
 }
 
-export interface FollowUpTask {
+export interface FollowUpTask extends ArchivalProvenanceFields {
   id: string;
   relatedOldNo?: string;
   subject: string;
-  repositoryCode: string;
-  archiveReference: string;
-  transcriptionStatus: TranscriptionStatus;
-  evidenceConfidence: EvidenceConfidence;
-  sourceCitation: string;
-  sourceUrl?: string;
-  sourceIds: SourceId[];
   notes: string;
 }
 
@@ -142,15 +131,8 @@ export interface UnconfirmedLeadItem {
   notes?: string;
 }
 
-export interface ArchiveSlotRecord {
+export interface ArchiveSlotRecord extends ArchivalProvenanceFields {
   id: string;
-  repositoryCode: string;
-  archiveReference: string;
-  transcriptionStatus: TranscriptionStatus;
-  evidenceConfidence: EvidenceConfidence;
-  sourceCitation: string;
-  sourceUrl?: string;
-  sourceIds: SourceId[];
   transcriptionText: string;
   notes?: string;
   parish?: HistoricAddress['parish'];
@@ -284,6 +266,38 @@ export function deriveArchiveSlots(
     );
 }
 
+function isVerifiedResidentTranscription(
+  record: TranscriptionRecord
+): record is TranscriptionRecord & { resident: ResidentTranscriptionFields } {
+  if (record.recordType !== 'resident_attestation') return false;
+  if (record.transcriptionStatus !== 'verified' || record.evidenceConfidence !== 'verified') {
+    return false;
+  }
+  if (!record.resident || !record.sourceCitation.trim() || record.sourceIds.length === 0) {
+    return false;
+  }
+  if (isExcludedHomonymText(record.transcriptionText)) {
+    return false;
+  }
+  return true;
+}
+
+function mapResidentCoreFields(
+  record: TranscriptionRecord & { resident: ResidentTranscriptionFields }
+): Pick<
+  ResidentRecord,
+  'name' | 'dates' | 'tradeOrRole' | 'biography' | 'sourceIds' | 'highlight'
+> {
+  return {
+    name: record.resident.name,
+    dates: record.resident.attestedDateDisplay,
+    tradeOrRole: record.resident.tradeOrRole,
+    biography: record.resident.biography,
+    sourceIds: record.sourceIds,
+    ...(record.resident.highlight ? { highlight: record.resident.highlight } : {}),
+  };
+}
+
 export function deriveResidents(dataset: ArchivalDataset = ARCHIVAL_DATASET): ResidentRecord[] {
   return dataset.transcriptions
     .filter(
@@ -293,44 +307,27 @@ export function deriveResidents(dataset: ArchivalDataset = ARCHIVAL_DATASET): Re
         historicAddress: HistoricAddress & { pre1950sNumber: string; numericOrder: number };
         resident: ResidentTranscriptionFields;
       } => {
-        if (record.recordType !== 'resident_attestation') return false;
-        if (record.transcriptionStatus !== 'verified' || record.evidenceConfidence !== 'verified') {
-          return false;
-        }
+        if (!isVerifiedResidentTranscription(record)) return false;
         if (
           !record.historicAddress?.pre1950sNumber ||
           typeof record.historicAddress.numericOrder !== 'number'
         ) {
           return false;
         }
-        if (!record.resident || !record.sourceCitation.trim() || record.sourceIds.length === 0) {
-          return false;
-        }
-        if (
-          isExcludedHomonymText(record.historicAddress.addressAsRecorded) ||
-          isExcludedHomonymText(record.transcriptionText)
-        ) {
+        if (isExcludedHomonymText(record.historicAddress.addressAsRecorded)) {
           return false;
         }
         return true;
       }
     )
     .sort((a, b) => a.historicAddress.numericOrder - b.historicAddress.numericOrder)
-    .map((record): ResidentRecord => {
-      const base: ResidentRecord = {
+    .map(
+      (record): ResidentRecord => ({
         oldNo: record.historicAddress.pre1950sNumber,
         numericOrder: record.historicAddress.numericOrder,
-        name: record.resident.name,
-        dates: record.resident.attestedDateDisplay,
-        tradeOrRole: record.resident.tradeOrRole,
-        biography: record.resident.biography,
-        sourceIds: record.sourceIds,
-      };
-      if (record.resident.highlight) {
-        base.highlight = record.resident.highlight;
-      }
-      return base;
-    });
+        ...mapResidentCoreFields(record),
+      })
+    );
 }
 
 export function deriveModernResidents(
@@ -344,23 +341,16 @@ export function deriveModernResidents(
         modernAddress: ModernAddress;
         resident: ResidentTranscriptionFields;
       } => {
-        if (record.recordType !== 'resident_attestation') return false;
-        if (record.transcriptionStatus !== 'verified' || record.evidenceConfidence !== 'verified') {
-          return false;
-        }
+        if (!isVerifiedResidentTranscription(record)) return false;
         if (
           !record.modernAddress?.modernHouseNo ||
           typeof record.modernAddress.bayIndexFromRiver !== 'number'
         ) {
           return false;
         }
-        if (!record.resident || !record.sourceCitation.trim() || record.sourceIds.length === 0) {
-          return false;
-        }
         if (
           isExcludedHomonymText(record.modernAddress.addressAsRecorded) ||
-          isExcludedHomonymText(record.modernAddress.postcode) ||
-          isExcludedHomonymText(record.transcriptionText)
+          isExcludedHomonymText(record.modernAddress.postcode)
         ) {
           return false;
         }
@@ -368,24 +358,16 @@ export function deriveModernResidents(
       }
     )
     .sort((a, b) => a.modernAddress.bayIndexFromRiver - b.modernAddress.bayIndexFromRiver)
-    .map((record): ModernResidentRecord => {
-      const base: ModernResidentRecord = {
+    .map(
+      (record): ModernResidentRecord => ({
         id: record.id,
         modernHouseNo: record.modernAddress.modernHouseNo,
         bayIndexFromRiver: record.modernAddress.bayIndexFromRiver,
         addressAsRecorded: record.modernAddress.addressAsRecorded,
         parish: record.modernAddress.parish,
-        name: record.resident.name,
-        dates: record.resident.attestedDateDisplay,
-        tradeOrRole: record.resident.tradeOrRole,
-        biography: record.resident.biography,
-        sourceIds: record.sourceIds,
-      };
-      if (record.resident.highlight) {
-        base.highlight = record.resident.highlight;
-      }
-      return base;
-    });
+        ...mapResidentCoreFields(record),
+      })
+    );
 }
 
 const UNPROVEN_NUMBERING_BRIDGE: NumberingBridge = {

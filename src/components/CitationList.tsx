@@ -116,9 +116,9 @@ export function CitationList({
                   target="_blank"
                   rel="noopener noreferrer"
                   title={src.label}
-                  className="inline-flex items-center min-h-[36px] sm:min-h-[28px] min-w-[36px] sm:min-w-[28px] w-full text-left text-blue-brick hover:text-potteries-brick hover:underline transition-colors whitespace-normal break-words"
+                  className="inline-flex items-center min-h-[36px] sm:min-h-[28px] min-w-[36px] sm:min-w-[28px] w-full text-left text-blue-brick hover:text-potteries-brick hover:underline transition-colors whitespace-normal wrap-break-word"
                 >
-                  <span className="min-w-0 whitespace-normal break-words">
+                  <span className="min-w-0 whitespace-normal wrap-break-word">
                     {src.label}
                     <ExternalLink
                       className="inline-block w-3 h-3 ml-1 align-[-0.1em] shrink-0"
@@ -130,9 +130,9 @@ export function CitationList({
               ) : (
                 <span
                   title={nonLinkLabel}
-                  className="inline-flex items-center min-h-[36px] sm:min-h-[28px] w-full text-ink-secondary whitespace-normal break-words"
+                  className="inline-flex items-center min-h-[36px] sm:min-h-[28px] w-full text-ink-secondary whitespace-normal wrap-break-word"
                 >
-                  <span className="min-w-0 whitespace-normal break-words">{nonLinkLabel}</span>
+                  <span className="min-w-0 whitespace-normal wrap-break-word">{nonLinkLabel}</span>
                 </span>
               )}
 

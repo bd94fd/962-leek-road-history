@@ -763,10 +763,6 @@ export const COMPARISON_PAIRS: readonly ComparisonPair[] = [
   },
 ];
 
-export const COMPARISON_BY_ID: ReadonlyMap<string, ComparisonPair> = new Map(
-  COMPARISON_PAIRS.map((pair) => [pair.id, pair])
-);
-
 /**
  * Returns the first matching ComparisonPair for a given gallery filename
  * (checking primary before/after files and alternates).

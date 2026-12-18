@@ -1,11 +1,11 @@
 import {
-  BookMarked,
+  BookBookmark,
   Bookmark,
   Check,
   Copy,
   Image as ImageIcon,
-  Link2,
-  SplitSquareHorizontal,
+  LinkHorizontal,
+  SquareAxisVertical,
   Trash2,
   X,
 } from 'lucide-react';
@@ -325,7 +325,7 @@ export default function SavedCollectionDrawer({
                 {copiedLinkNotice ? (
                   <Check className="w-3.5 h-3.5 text-[#2B593F] shrink-0" aria-hidden="true" />
                 ) : (
-                  <Link2 className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                  <LinkHorizontal className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                 )}
                 <span>{copiedLinkNotice ? 'Link copied' : 'Copy collection link'}</span>
               </button>
@@ -471,7 +471,7 @@ export default function SavedCollectionDrawer({
               {resolvedComparisons.length > 0 && (
                 <section aria-label="Saved Then and Now comparisons" className="space-y-2">
                   <h3 className="flex items-center gap-1.5 text-xs font-mono-ref uppercase tracking-wider text-ink-secondary">
-                    <SplitSquareHorizontal className="w-3.5 h-3.5" aria-hidden="true" />
+                    <SquareAxisVertical className="w-3.5 h-3.5" aria-hidden="true" />
                     <span>Then &amp; Now Comparisons ({resolvedComparisons.length})</span>
                   </h3>
                   <ul className="space-y-2">
@@ -514,7 +514,7 @@ export default function SavedCollectionDrawer({
               {resolvedSources.length > 0 && (
                 <section aria-label="Saved bibliography sources" className="space-y-2">
                   <h3 className="flex items-center gap-1.5 text-xs font-mono-ref uppercase tracking-wider text-ink-secondary">
-                    <BookMarked className="w-3.5 h-3.5" aria-hidden="true" />
+                    <BookBookmark className="w-3.5 h-3.5" aria-hidden="true" />
                     <span>Bibliography Sources ({resolvedSources.length})</span>
                   </h3>
                   <ul className="space-y-2">

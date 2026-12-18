@@ -76,13 +76,6 @@ export interface SecondaryLead {
   notes?: string;
 }
 
-export interface SecondaryLeadsDataset {
-  $schema?: string;
-  datasetVersion: string;
-  quarantinePolicy: string;
-  leads: SecondaryLead[];
-}
-
 export interface ComparisonPair {
   id: string;
   title: string;

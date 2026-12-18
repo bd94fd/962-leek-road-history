@@ -2,7 +2,7 @@ import {
   Bookmark,
   Clock,
   Compass,
-  Home,
+  House,
   Image as ImageIcon,
   Map as MapIcon,
   Search,
@@ -146,7 +146,7 @@ const PRIMARY_TABS: {
     label: 'Our House',
     mobileLabel: 'House',
     fullTitle: 'Our House — 962 Leek Road / Trent Terrace',
-    icon: Home,
+    icon: House,
   },
 ];
 
