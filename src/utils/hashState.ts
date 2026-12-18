@@ -1,10 +1,12 @@
 import { CORRIDOR_CENTER } from '../data/corridorCenter';
 import {
   ALL_MAP_LAYER_IDS,
+  type CanonicalGuidedTourId,
   type CanonicalMapLayerId,
   type CanonicalPinFilterId,
   type CanonicalWalkingAdventureId,
   type CanonicalWmsId,
+  GUIDED_TOUR_IDS,
   MAP_PIN_FILTER_IDS,
   WALKING_ADVENTURE_IDS,
   WMS_LAYER_IDS,
@@ -514,10 +516,14 @@ function parseMapParamsWithDiagnostics(
     }
   }
 
-  const rawTour = params.get('tour')?.trim();
-  if (rawTour) {
-    result.tour = rawTour;
-    hasAny = true;
+  const rawTour = params.get('tour')?.trim() ?? null;
+  if (rawTour !== null && rawTour !== '') {
+    if ((GUIDED_TOUR_IDS as readonly string[]).includes(rawTour)) {
+      result.tour = rawTour as CanonicalGuidedTourId;
+      hasAny = true;
+    } else {
+      diagnostics.push({ kind: 'invalid_map_param', param: 'tour', rawValue: rawTour });
+    }
   }
 
   const rawTourStep = params.get('tourStep');

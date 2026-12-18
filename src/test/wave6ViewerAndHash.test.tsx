@@ -346,4 +346,22 @@ describe('Wave 6 — ImageComparisonViewer, GalleryView, HorizontalScrollStrip, 
     expect(copiedUrl).toContain(`compare=${COMPARISON_PAIRS[0].id}`);
     expect(copiedUrl).toContain('cmode=side-by-side');
   });
+
+  it('Wave 55: validates tour param against canonical GUIDED_TOUR_IDS and records invalid_map_param diagnostic for unknown tour', async () => {
+    const { GUIDED_TOUR_IDS } = await import('../data/mapRegistry');
+    const { parseHashStateWithDiagnostics } = await import('../utils/hashState');
+    for (const tourId of GUIDED_TOUR_IDS) {
+      const { state, diagnostics } = parseHashStateWithDiagnostics(`#tab=map&tour=${tourId}`);
+      expect(state.map?.tour).toBe(tourId);
+      expect(diagnostics).toHaveLength(0);
+    }
+
+    const { state: unknownState, diagnostics: unknownDiagnostics } = parseHashStateWithDiagnostics(
+      '#tab=map&tour=not-a-real-tour'
+    );
+    expect(unknownState.map?.tour).toBeUndefined();
+    expect(
+      unknownDiagnostics.some((d) => d.kind === 'invalid_map_param' && d.param === 'tour')
+    ).toBe(true);
+  });
 });

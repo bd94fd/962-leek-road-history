@@ -103,6 +103,7 @@ const LOCAL_STORY_BODIES: Readonly<Record<string, LocalStoryBody>> = {
       'crt_1954_bw192_3_2_1_5_16_inspection_boat_vide.jpg',
       'crt_1973_bw192_3_2_1_5_1_engine_lock_restoration.jpg',
       'crt_1969_bw200_1_18_12_etruria_junction_1.jpg',
+      'crt_1969_bw200_1_18_12_etruria_junction_2.jpg',
       'crt_1969_bw200_1_52_1_43_etruria_staircase_locks.jpg',
     ],
     paragraphs: [
@@ -486,6 +487,7 @@ const LOCAL_STORY_BODIES: Readonly<Record<string, LocalStoryBody>> = {
       'crt_1954_bw192_3_2_1_5_20_caldon_canal_milestone.jpg',
       'crt_1962_bw200_1_18_10_foxley_milton_1.jpg',
       'crt_1971_bw200_1_18_18_foxley_lift_bridge_1.jpg',
+      'crt_1969_bw200_1_18_12_etruria_junction_2.jpg',
     ],
     paragraphs: [
       'Here is a great canal puzzle: a traditional narrowboat is only 7 feet wide, but it can be up to 70 feet long—longer than two double-decker buses! On a narrow canal like the Caldon, you simply cannot do a U-turn.',

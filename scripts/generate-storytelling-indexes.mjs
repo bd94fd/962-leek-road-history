@@ -9,53 +9,9 @@ const COMPARISON_PAIRS_PATH = path.join(ROOT, 'src', 'data', 'comparisonPairs.ts
 const COMPARISON_PAIRS_INDEX_PATH = path.join(ROOT, 'src', 'data', 'comparisonPairsIndex.ts');
 const LANDMARK_INDEX_PATH = path.join(ROOT, 'src', 'data', 'landmarkIndex.ts');
 const MAP_DATA_PATH = path.join(ROOT, 'src', 'data', 'mapData.ts');
+const LOCAL_STORIES_PATH = path.join(ROOT, 'src', 'data', 'localStories.ts');
 const LOCAL_STORIES_INDEX_PATH = path.join(ROOT, 'src', 'data', 'localStoriesIndex.ts');
 const WALKTHROUGHS_INDEX_PATH = path.join(ROOT, 'src', 'data', 'walkthroughsIndex.ts');
-
-/**
- * Curated compact button labels for comparison pairs. Any new pair not listed
- * here falls back deterministically to its canonical `pair.title`.
- */
-const CURATED_SHORT_LABELS = {
-  'trent-terrace-facade': 'Facade (1964 vs 2022–2023)',
-  'leek-road-cartography': 'Cartography (1883 vs 2026)',
-  'bucknall-northwood-station': 'Station & Trackbed',
-  'finney-gardens-corridor': 'Finney Gardens (A52)',
-  'river-trent-bucknall-park': 'Bucknall Park Valley',
-  'goodwin-ivy-house-foundry': 'Goodwin’s Foundry',
-  'ivy-house-lift-bridge': 'Ivy House Lift Bridge',
-  'hulton-abbey-ruins': 'Hulton Abbey Ruins',
-  'trent-valley-overlook': 'Trent Valley Overlook',
-  'abbey-lane-a5009': 'Leek Rd (A5009)',
-  'greasley-road-eaves-lane': 'Greasley Rd & Eaves Ln',
-  'milton-railway-station': 'Milton Station',
-  'st-mary-church-bucknall': 'St Mary’s Church',
-  'bucknall-hospital-eaves-lane': 'Bucknall Hospital',
-  'ruxley-road-bucknall': 'Ruxley Rd & Flint Mill',
-  'werrington-road-methodist-church': 'Werrington Rd Church',
-  'newhouse-court-abbey-hulton': 'Newhouse Court',
-  'eaton-park-mineral-railway': 'Berry Hill Mineral Line',
-  'leek-road-a52-corridor': 'Leek Rd (A52) Approach',
-  'st-philip-st-james-milton': 'St Philip & St James',
-  'abbey-hulton-canal-rail-bridge': 'Mill Farm Bridge 14A',
-  'caldon-canal-milton-narrowboats': 'Milton Narrowboats',
-  'adderley-green-colliery-greenway': 'Adderley Green Greenway',
-  'northwood-park-terrace': 'Northwood Park Terrace',
-  'birches-head-caldon-crossing': 'Birches Head Crossing',
-  'carmountside-caldon-canal': 'Carmountside Canal',
-  'hanley-park-caldon-canal': 'Hanley Park & Canal',
-  'milton-bridge-no18-caldon-canal': 'Milton Bridge No. 18',
-  'millrise-road-milton': 'Millrise Road, Milton',
-  'lichfield-street-joiners-square-canal': 'Lichfield St & Kilns',
-  'bucknall-new-road-hanley': 'Bucknall New Road',
-  'trent-sanitary-works-1931-1951-aerials': 'Trent Sanitary Works (1931/37 vs 1951)',
-  'bucknall-new-road-hanley-pottery-1937-1951': 'Hanley Pottery & Bucknall New Rd (1937 vs 1951)',
-  'trent-terrace-rightmove-frontages': 'Rightmove Frontages (2006 vs 2020–26)',
-  'trent-terrace-rightmove-interiors-gardens': 'Interiors & Rear Gardens (2006 vs 2020–26)',
-  'caldon-canal-bucknall-trent-valley-1954': 'Trent Valley from Canal (1954 vs 2015)',
-  'foxley-lift-bridge-caldon-canal': 'Foxley Lift Bridge (1962 vs 2009–24)',
-  'caldon-canal-bedford-botteslow-hanley': 'Bedford St & Botteslow Bridge (1963 vs 2012)',
-};
 
 /**
  * Legacy guided-tour stop landmarks that must remain in WALKTHROUGH_LANDMARK_META.
@@ -122,9 +78,7 @@ function buildComparisonPairsIndexContent(comparisonPairs) {
   }
 
   const labelLines = comparisonPairs.map((pair) => {
-    const label = Object.hasOwn(CURATED_SHORT_LABELS, pair.id)
-      ? CURATED_SHORT_LABELS[pair.id]
-      : pair.title;
+    const label = pair.shortLabel ?? pair.title;
     return `  ${quoteStr(pair.id)}: ${quoteStr(label)},`;
   });
 
@@ -275,19 +229,72 @@ function replaceBlock(source, beginMarker, endMarker, fallbackRegex, replacement
   return source.replace(fallbackRegex, replacement);
 }
 
+function syncLocalStoriesIndexContent(currentSource, localStories, landmarkIndex) {
+  const storyById = new Map(localStories.map((story) => [story.id, story]));
+  const landmarkById = new Map(landmarkIndex.map((lm) => [lm.id, lm]));
+
+  const summaryBlockRe =
+    /(export const STORY_SUMMARY_BASES: readonly LocalStorySummaryBase\[\] = \[)([\s\S]*?)(\n\];)/;
+  const match = currentSource.match(summaryBlockRe);
+  if (!match) {
+    throw new Error('Could not locate STORY_SUMMARY_BASES in src/data/localStoriesIndex.ts');
+  }
+
+  const updatedEntries = match[2].replace(
+    /(\{\s*\n\s*id:\s*'([^']+)',[\s\S]*?landmarkId:\s*'([^']+)',[\s\S]*?plateCount:\s*)(\d+)(,\s*\n\s*lat:\s*)(-?\d+(?:\.\d+)?)(,\s*\n\s*lon:\s*)(-?\d+(?:\.\d+)?)(,)/g,
+    (
+      _full,
+      prefix,
+      storyId,
+      landmarkId,
+      _oldPlate,
+      latPrefix,
+      _oldLat,
+      lonPrefix,
+      _oldLon,
+      tail
+    ) => {
+      const story = storyById.get(storyId);
+      const landmark = landmarkById.get(landmarkId);
+      if (!story) {
+        throw new Error(
+          `localStoriesIndex generator: story "${storyId}" not found in LOCAL_STORIES`
+        );
+      }
+      if (!landmark) {
+        throw new Error(
+          `localStoriesIndex generator: landmark "${landmarkId}" not found in LANDMARK_INDEX`
+        );
+      }
+      const nextPlateCount = 1 + (story.galleryImageFiles?.length ?? 0);
+      return `${prefix}${nextPlateCount}${latPrefix}${landmark.lat}${lonPrefix}${landmark.lon}${tail}`;
+    }
+  );
+
+  return currentSource.replace(summaryBlockRe, `${match[1]}${updatedEntries}${match[3]}`);
+}
+
 /**
- * Computes the expected contents of both derived eager storytelling indexes
+ * Computes the expected contents of all derived eager storytelling indexes
  * from the canonical data modules without writing to disk.
  */
 export async function computeStorytellingIndexOutputs() {
-  const [comparisonMod, landmarkMod, mapMod, storiesIndexMod] = await Promise.all([
+  const [comparisonMod, landmarkMod, mapMod, localStoriesMod, storiesIndexMod] = await Promise.all([
     loadTsModule(COMPARISON_PAIRS_PATH),
     loadTsModule(LANDMARK_INDEX_PATH),
     loadTsModule(MAP_DATA_PATH),
+    loadTsModule(LOCAL_STORIES_PATH),
     loadTsModule(LOCAL_STORIES_INDEX_PATH),
   ]);
 
   const comparisonPairsIndex = buildComparisonPairsIndexContent(comparisonMod.COMPARISON_PAIRS);
+
+  const currentLocalStoriesIndex = fs.readFileSync(LOCAL_STORIES_INDEX_PATH, 'utf8');
+  const localStoriesIndex = syncLocalStoriesIndexContent(
+    currentLocalStoriesIndex,
+    localStoriesMod.LOCAL_STORIES,
+    landmarkMod.LANDMARK_INDEX
+  );
 
   const currentWalkthroughs = fs.readFileSync(WALKTHROUGHS_INDEX_PATH, 'utf8');
   const landmarkMetaBlock = buildWalkthroughLandmarkMetaBlock(
@@ -315,6 +322,7 @@ export async function computeStorytellingIndexOutputs() {
   return {
     comparisonPairsIndex,
     walkthroughsIndex,
+    localStoriesIndex,
   };
 }
 
@@ -325,12 +333,16 @@ export async function checkStorytellingIndexParity() {
   const expected = await computeStorytellingIndexOutputs();
   const actualComparison = fs.readFileSync(COMPARISON_PAIRS_INDEX_PATH, 'utf8');
   const actualWalkthroughs = fs.readFileSync(WALKTHROUGHS_INDEX_PATH, 'utf8');
+  const actualLocalStories = fs.readFileSync(LOCAL_STORIES_INDEX_PATH, 'utf8');
   const drifted = [];
   if (actualComparison !== expected.comparisonPairsIndex) {
     drifted.push('src/data/comparisonPairsIndex.ts');
   }
   if (actualWalkthroughs !== expected.walkthroughsIndex) {
     drifted.push('src/data/walkthroughsIndex.ts');
+  }
+  if (actualLocalStories !== expected.localStoriesIndex) {
+    drifted.push('src/data/localStoriesIndex.ts');
   }
   return drifted;
 }
@@ -358,6 +370,10 @@ async function main() {
   }
   if (fs.readFileSync(WALKTHROUGHS_INDEX_PATH, 'utf8') !== expected.walkthroughsIndex) {
     fs.writeFileSync(WALKTHROUGHS_INDEX_PATH, expected.walkthroughsIndex, 'utf8');
+    updated += 1;
+  }
+  if (fs.readFileSync(LOCAL_STORIES_INDEX_PATH, 'utf8') !== expected.localStoriesIndex) {
+    fs.writeFileSync(LOCAL_STORIES_INDEX_PATH, expected.localStoriesIndex, 'utf8');
     updated += 1;
   }
   console.log(

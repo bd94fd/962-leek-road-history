@@ -52,6 +52,7 @@ export const TRAIL_CODE_CHUNK_PREFIXES = [
   'AudioTourContext',
   'leaflet-vendor',
   'localStories',
+  'offlineTrails',
 ] as const;
 
 const STATIC_ES_FROM_REGEX =

@@ -1,30 +1,30 @@
 import { useCallback, useEffect, useState } from 'react';
-import type { WalkingAdventureId } from '../data/localStoriesIndex';
+import type { OfflineWalkthroughId } from './offlineTrails';
 
 const OFFLINE_TRAILS_STORAGE_KEY = 'bucknall-archive:offline-trails:v1';
 
-function readStoredOfflineTrailIds(): WalkingAdventureId[] {
+function readStoredOfflineTrailIds(): OfflineWalkthroughId[] {
   if (typeof window === 'undefined') return [];
   try {
     const raw = window.localStorage.getItem(OFFLINE_TRAILS_STORAGE_KEY);
     if (!raw) return [];
     const parsed = JSON.parse(raw) as unknown;
     if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) return [];
-    return Object.keys(parsed) as WalkingAdventureId[];
+    return Object.keys(parsed) as OfflineWalkthroughId[];
   } catch {
     return [];
   }
 }
 
 /**
- * Lightweight hook for ExploreTab that reads stored offline trail IDs and loads
- * `src/utils/offlineTrails.ts` on demand only when verifying stored trails or saving a trail.
+ * Lightweight hook for ExploreTab and HistoricMapTab that reads stored offline walkthrough IDs
+ * and loads `src/utils/offlineTrails.ts` on demand only when verifying or saving a walkthrough.
  */
 export function useOfflineTrailStatus() {
-  const [savedTrailIds, setSavedTrailIds] = useState<WalkingAdventureId[]>(() =>
+  const [savedTrailIds, setSavedTrailIds] = useState<OfflineWalkthroughId[]>(() =>
     readStoredOfflineTrailIds()
   );
-  const [savingTrailId, setSavingTrailId] = useState<WalkingAdventureId | null>(null);
+  const [savingTrailId, setSavingTrailId] = useState<OfflineWalkthroughId | null>(null);
   const [offlineError, setOfflineError] = useState<string | null>(null);
 
   useEffect(() => {
@@ -46,14 +46,16 @@ export function useOfflineTrailStatus() {
     };
   }, []);
 
-  const saveTrail = useCallback(async (adventureId: WalkingAdventureId) => {
-    setSavingTrailId(adventureId);
+  const saveTrail = useCallback(async (walkthroughId: OfflineWalkthroughId) => {
+    setSavingTrailId(walkthroughId);
     setOfflineError(null);
     try {
       const { saveTrailForOffline } = await import('./offlineTrails');
-      const result = await saveTrailForOffline(adventureId);
+      const result = await saveTrailForOffline(walkthroughId);
       if (result.ok) {
-        setSavedTrailIds((prev) => (prev.includes(adventureId) ? prev : [...prev, adventureId]));
+        setSavedTrailIds((prev) =>
+          prev.includes(walkthroughId) ? prev : [...prev, walkthroughId]
+        );
       } else {
         setOfflineError('Could not cache every trail image right now. Try again when on Wi-Fi.');
       }
@@ -67,7 +69,7 @@ export function useOfflineTrailStatus() {
   }, []);
 
   const isTrailSaved = useCallback(
-    (adventureId: WalkingAdventureId) => savedTrailIds.includes(adventureId),
+    (walkthroughId: OfflineWalkthroughId) => savedTrailIds.includes(walkthroughId),
     [savedTrailIds]
   );
 

@@ -613,4 +613,46 @@ describe('Wave 41 — Offline Trail Caching, Initial JS Budget Gate & CI Hardeni
     );
     expect(linkCheckYml).toContain('persist-credentials: false');
   });
+
+  it('Wave 55: collects all 13 LOCAL_MAP_PLATES, both guided tours, tiered story galleryImageFiles, and offlineTrails code chunk', async () => {
+    const { LOCAL_MAP_PLATES, GUIDED_TOURS } = await import('../data/mapData');
+    const variantsMap = imageVariantsJson as Record<string, { full?: string }>;
+
+    const expectedPlateUrls = Object.values(LOCAL_MAP_PLATES).flatMap((plate) => {
+      const files = [plate.imageFile, ...(plate.sheets?.map((s) => s.imageFile) ?? [])];
+      return files.map((file) => variantsMap[file]?.full).filter((u): u is string => Boolean(u));
+    });
+    expect(Object.keys(LOCAL_MAP_PLATES)).toHaveLength(13);
+    expect(expectedPlateUrls.length).toBeGreaterThanOrEqual(13);
+
+    // Guided tours collect all 13 local plates + stop photos
+    for (const tour of GUIDED_TOURS) {
+      const urls = await collectTrailOfflineAssetUrls(
+        tour.id as import('../utils/offlineTrails').OfflineWalkthroughId
+      );
+      for (const plateUrl of expectedPlateUrls) {
+        expect(urls).toContain(plateUrl);
+      }
+      expect(urls.length).toBeGreaterThan(expectedPlateUrls.length);
+    }
+
+    // Walking adventures also include mobile-sized story galleryImageFiles
+    const canalUrls = await collectTrailOfflineAssetUrls('trains-canal');
+    for (const plateUrl of expectedPlateUrls) {
+      expect(canalUrls).toContain(plateUrl);
+    }
+    const canalStoriesWithGallery = ENRICHED_LOCAL_STORIES.filter(
+      (s) => s.adventureId === 'trains-canal' && (s.galleryImageFiles?.length ?? 0) > 0
+    );
+    expect(canalStoriesWithGallery.length).toBeGreaterThan(0);
+    expect(canalUrls.length).toBeGreaterThan(expectedPlateUrls.length + 5);
+
+    // offlineTrails chunk is included in TRAIL_CODE_CHUNK_PREFIXES
+    const tmpDist = fs.mkdtempSync(path.join(os.tmpdir(), 'wave55-trail-chunks-'));
+    tempDirs.push(tmpDist);
+    fs.mkdirSync(path.join(tmpDist, 'assets'), { recursive: true });
+    fs.writeFileSync(path.join(tmpDist, 'assets', 'offlineTrails-abc123.js'), 'export {};');
+    const chunks = collectTrailCodePrecacheChunks(tmpDist);
+    expect(chunks).toContain('/assets/offlineTrails-abc123.js');
+  });
 });

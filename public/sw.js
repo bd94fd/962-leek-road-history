@@ -72,25 +72,42 @@ self.addEventListener('message', (event) => {
   const work = (async () => {
     let cachedCount = 0;
     let failedCount = 0;
+    let quotaExceeded = false;
+    const PRECACHE_CONCURRENCY = 6;
     try {
       const cache = await caches.open(SAVED_TRAIL_CACHE);
-      for (const assetUrl of validUrls) {
-        try {
-          const existing = await cache.match(assetUrl);
-          if (existing) {
-            cachedCount += 1;
-            continue;
-          }
-          const response = await fetch(assetUrl);
-          if (response?.ok) {
-            await cache.put(assetUrl, response.clone());
-            cachedCount += 1;
-          } else {
-            failedCount += 1;
-          }
-        } catch {
-          failedCount += 1;
-        }
+      for (let i = 0; i < validUrls.length && !quotaExceeded; i += PRECACHE_CONCURRENCY) {
+        const batch = validUrls.slice(i, i + PRECACHE_CONCURRENCY);
+        await Promise.all(
+          batch.map(async (assetUrl) => {
+            if (quotaExceeded) {
+              failedCount += 1;
+              return;
+            }
+            try {
+              const existing = await cache.match(assetUrl);
+              if (existing) {
+                cachedCount += 1;
+                return;
+              }
+              const response = await fetch(assetUrl);
+              if (response?.ok) {
+                await cache.put(assetUrl, response.clone());
+                cachedCount += 1;
+              } else {
+                failedCount += 1;
+              }
+            } catch (err) {
+              if (err && err.name === 'QuotaExceededError') {
+                quotaExceeded = true;
+              }
+              failedCount += 1;
+            }
+          })
+        );
+      }
+      if (quotaExceeded) {
+        failedCount = validUrls.length - cachedCount;
       }
       // Also warm build-stamped map/story/audio trail code chunks into APP_CACHE
       const trailCodeUrls = Array.isArray(TRAIL_CODE_CHUNK_URLS)

@@ -1,6 +1,7 @@
 import { X } from 'lucide-react';
 import { Suspense } from 'react';
 import type { GalleryItem } from '../data/types';
+import type { MapUrlParams } from '../utils/hashState';
 import { createRetryableLazy } from '../utils/retryableLazy';
 import { TabErrorBoundary } from './TabErrorBoundary';
 
@@ -45,7 +46,7 @@ export interface AppModalsProps {
   storyReaderState: { storyId: string; storyIds: readonly string[] } | null;
   onNavigateStoryReaderId: (storyId: string) => void;
   onCloseStoryReader: () => void;
-  onJumpToMapLandmark: (landmarkId: string) => void;
+  onJumpToMapLandmark: (landmarkId: string, mapOverrides?: Partial<MapUrlParams>) => void;
   openLightbox: (item: GalleryItem, items?: GalleryItem[]) => void;
   collectionDrawerOpen: boolean;
   onCloseCollectionDrawer: () => void;
@@ -108,7 +109,10 @@ export default function AppModals({
               storyIds={storyReaderState.storyIds}
               onNavigateId={onNavigateStoryReaderId}
               onClose={onCloseStoryReader}
-              onShowOnMap={onJumpToMapLandmark}
+              onShowOnMap={(landmarkId, trailId) =>
+                onJumpToMapLandmark(landmarkId, trailId ? { trail: trailId } : undefined)
+              }
+              onJumpToCompare={onJumpToCompare}
               onSelectImage={openLightbox}
               isLightboxOpen={Boolean(lightboxState)}
             />

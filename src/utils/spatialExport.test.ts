@@ -1,6 +1,11 @@
 // @vitest-environment node
 import { describe, expect, it } from 'vitest';
-import { MAP_LANDMARKS } from '../data/mapData';
+import {
+  BGS_BOREHOLES,
+  HISTORIC_AERIAL_VIEWS,
+  MAP_LANDMARKS,
+  STATUTORY_HERITAGE_RECORDS,
+} from '../data/mapData';
 import { WALKTHROUGH_SUMMARIES } from '../data/walkthroughsIndex';
 import {
   escapeXml,
@@ -114,5 +119,50 @@ describe('spatialExport GPX 1.1 & GeoJSON serializers', () => {
     const waypoints = (parsedUrl.searchParams.get('waypoints') ?? '').split('|').filter(Boolean);
     expect(waypoints).toHaveLength(MAX_GOOGLE_MAPS_WAYPOINTS);
     expect(MAX_GOOGLE_MAPS_WAYPOINTS).toBe(9);
+  });
+
+  it('Wave 55: serializes boreholes, statutory heritage, and aerial views into GPX 1.1 and RFC 7946 GeoJSON with layer tags', () => {
+    const layers = {
+      boreholes: BGS_BOREHOLES.slice(0, 2),
+      statutoryHeritage: STATUTORY_HERITAGE_RECORDS.slice(0, 2),
+      aerialViews: HISTORIC_AERIAL_VIEWS.slice(0, 2),
+    };
+    const landmarks = MAP_LANDMARKS.slice(0, 1);
+
+    const gpx = serializeLandmarksToGpx(landmarks, '962 Leek Road Layers & Views', layers);
+    expect(gpx.match(/<wpt /g)).toHaveLength(1 + 2 + 2 + 2);
+    expect(gpx).not.toMatch(/&(?!amp;|lt;|gt;|quot;|apos;)/);
+    expect(gpx).toContain(BGS_BOREHOLES[0].id);
+    expect(gpx).toContain(STATUTORY_HERITAGE_RECORDS[0].name.replace(/&/g, '&amp;'));
+    expect(gpx).toContain(HISTORIC_AERIAL_VIEWS[0].archiveRef);
+
+    const geo = JSON.parse(serializeLandmarksToGeoJson(landmarks, layers)) as {
+      type: string;
+      features: Array<{
+        geometry: { type: string; coordinates: [number, number] };
+        properties: { layer: string; id: string };
+      }>;
+    };
+    expect(geo.type).toBe('FeatureCollection');
+    expect(geo.features).toHaveLength(7);
+
+    const byLayer = (layerName: string) =>
+      geo.features.filter((f) => f.properties.layer === layerName);
+    expect(byLayer('landmark')).toHaveLength(1);
+    expect(byLayer('borehole')).toHaveLength(2);
+    expect(byLayer('statutory-heritage')).toHaveLength(2);
+    expect(byLayer('aerial-view')).toHaveLength(2);
+
+    // Verify RFC 7946 [lon, lat] coordinate order for borehole and heritage features
+    expect(byLayer('borehole')[0].geometry.coordinates[0]).toBeCloseTo(BGS_BOREHOLES[0].lon, 5);
+    expect(byLayer('borehole')[0].geometry.coordinates[1]).toBeCloseTo(BGS_BOREHOLES[0].lat, 5);
+    expect(byLayer('statutory-heritage')[0].geometry.coordinates[0]).toBeCloseTo(
+      STATUTORY_HERITAGE_RECORDS[0].lon,
+      5
+    );
+    expect(byLayer('aerial-view')[0].geometry.coordinates[0]).toBeCloseTo(
+      HISTORIC_AERIAL_VIEWS[0].lon,
+      5
+    );
   });
 });

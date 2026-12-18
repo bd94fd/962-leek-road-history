@@ -1,6 +1,7 @@
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
+import { loadTsModule } from './generate-storytelling-indexes.mjs';
 import { isRawCatalogCreator as isRawCatalogCreatorString } from './sync-commons-assets.mjs';
 import {
   escapeMarkdownAlt,
@@ -154,7 +155,7 @@ export function scanPublicImagesDir(publicImagesDir = PUBLIC_IMAGES_DIR, rootDir
   return { diskFiles, errors: scanErrors, hashedCount };
 }
 
-function runCheckAssets() {
+async function runCheckAssets() {
   const errors = [];
 
   function addError(message) {
@@ -1228,10 +1229,7 @@ function runCheckAssets() {
   // 6. Verify every Guided Tour stop opens with a verified photograph and no historic photo / 1930s aerial is unlinked
   const MAP_DATA_PATH = path.join(ROOT, 'src', 'data', 'mapData.ts');
   const LANDMARK_INDEX_PATH = path.join(ROOT, 'src', 'data', 'landmarkIndex.ts');
-  const UNLINKED_HISTORIC_PHOTO_ALLOWLIST = new Set([
-    // Linked in src/data/evidenceLinkFiles.ts (Timeline) and intentionally excluded from unrelated Bedford Street Locks pin
-    'crt_1969_bw200_1_18_12_etruria_junction_2.jpg',
-  ]);
+  const UNLINKED_HISTORIC_PHOTO_ALLOWLIST = new Set([]);
   const manifestByFileForCoverage = new Map(manifestEntries.map((entry) => [entry.file, entry]));
 
   if (fs.existsSync(MAP_DATA_PATH) && fs.existsSync(LOCAL_STORIES_PATH)) {
@@ -1245,24 +1243,23 @@ function runCheckAssets() {
       : '';
 
     // 6a. Check GUIDED_TOURS stops in mapData.ts have a verified photograph at imageFiles[0]
-    const tourBlockNames = ['CHRONOLOGICAL_ERA_STOPS', 'INDUSTRIAL_MINING_RAILWAY_STOPS'];
+    const mapDataMod = await loadTsModule(MAP_DATA_PATH);
+    const guidedTours = Array.isArray(mapDataMod.GUIDED_TOURS) ? mapDataMod.GUIDED_TOURS : [];
     let verifiedTourStops = 0;
-    for (const blockName of tourBlockNames) {
-      const startIdx = mapDataSrc.indexOf(`const ${blockName}`);
-      if (startIdx === -1) {
-        addError(`src/data/mapData.ts: missing ${blockName} definition`);
-        continue;
-      }
-      const endIdx = mapDataSrc.indexOf('];', startIdx);
-      const block = endIdx !== -1 ? mapDataSrc.slice(startIdx, endIdx) : mapDataSrc.slice(startIdx);
-      const stopRegex = /id:\s*'([^']+)'[\s\S]*?imageFiles:\s*\[\s*'([^']+\.(?:jpg|png))'/g;
-      for (const match of block.matchAll(stopRegex)) {
+    for (const tour of guidedTours) {
+      for (const stop of tour.stops ?? []) {
+        const leadFile = stop.imageFiles?.[0];
+        if (!leadFile) {
+          addError(
+            `src/data/mapData.ts (${tour.id} / ${stop.id}): guided tour stop is missing a lead photograph in imageFiles[0]`
+          );
+          continue;
+        }
         verifiedTourStops += 1;
-        const [, stopId, leadFile] = match;
         const entry = manifestByFileForCoverage.get(leadFile);
         if (!entry) {
           addError(
-            `src/data/mapData.ts (${blockName} / ${stopId}): lead image "${leadFile}" is missing from imageManifest.json`
+            `src/data/mapData.ts (${tour.id} / ${stop.id}): lead image "${leadFile}" is missing from imageManifest.json`
           );
           continue;
         }
@@ -1276,7 +1273,7 @@ function runCheckAssets() {
           /(?:^os_|_map_|tithe_|mra_|corridor_overview|plan_)/.test(leadFile);
         if (isNonPhotoLead) {
           addError(
-            `src/data/mapData.ts (${blockName} / ${stopId}): guided tour lead image "${leadFile}" (${entry.category}) must be a verified photograph`
+            `src/data/mapData.ts (${tour.id} / ${stop.id}): guided tour lead image "${leadFile}" (${entry.category}) must be a verified photograph`
           );
         }
       }
@@ -1417,5 +1414,8 @@ function runCheckAssets() {
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === import.meta.filename) {
-  runCheckAssets();
+  runCheckAssets().catch((err) => {
+    console.error(err);
+    process.exit(1);
+  });
 }

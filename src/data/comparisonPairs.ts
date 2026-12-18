@@ -8,6 +8,7 @@ export const COMPARISON_PAIRS: readonly ComparisonPair[] = [
   {
     id: 'trent-terrace-facade',
     title: 'Trent Terrace Frontage (Leek Road)',
+    shortLabel: 'Facade (1964 vs 2022–2023)',
     location: '938–1018 Leek Road (formerly Trent Terrace)',
     beforeFile: 'pasttrack_1964_trent_terrace_front.png',
     afterFile: 'facade_966_964_962_leek_road.png',
@@ -31,6 +32,7 @@ export const COMPARISON_PAIRS: readonly ComparisonPair[] = [
   {
     id: 'bucknall-northwood-station',
     title: 'Bucknall & Northwood Station & Trackbed',
+    shortLabel: 'Station & Trackbed',
     location: 'Biddulph Valley Railway behind Trent Terrace',
     beforeFile: 'commons_1962_bucknall_northwood_station.jpg',
     afterFile: 'commons_2020_bucknall_northwood_station_6486867.jpg',
@@ -58,6 +60,7 @@ export const COMPARISON_PAIRS: readonly ComparisonPair[] = [
   {
     id: 'finney-gardens-corridor',
     title: 'Finney Gardens & Werrington Road (A52)',
+    shortLabel: 'Finney Gardens (A52)',
     location: 'Finney Gardens / A52 Werrington Road, Bucknall',
     beforeFile: 'pasttrack_1964_werrington_rd_finney_39146.png',
     afterFile: 'commons_2015_werrington_road_a52_4578288.jpg',
@@ -85,6 +88,7 @@ export const COMPARISON_PAIRS: readonly ComparisonPair[] = [
   {
     id: 'river-trent-bucknall-park',
     title: 'River Trent & Bucknall Park Valley',
+    shortLabel: 'Bucknall Park Valley',
     location: 'Bucknall Park & River Trent east of Trent Terrace',
     beforeFile: 'pasttrack_1964_river_trent_33078.png',
     afterFile: 'commons_2009_river_trent_bucknall_park_1501636.jpg',
@@ -113,6 +117,7 @@ export const COMPARISON_PAIRS: readonly ComparisonPair[] = [
   {
     id: 'goodwin-ivy-house-foundry',
     title: 'Goodwin’s Ivy House Foundry, Hanley',
+    shortLabel: 'Goodwin’s Foundry',
     location: 'Ivy House Road / Leek Road industrial approach',
     beforeFile: 'potteries_goodwin_foundry_casting.jpg',
     afterFile: 'commons_2011_goodwin_filling_the_ladle.jpg',
@@ -138,6 +143,7 @@ export const COMPARISON_PAIRS: readonly ComparisonPair[] = [
   {
     id: 'leek-road-cartography',
     title: 'Bucknall & Leek Road Cartography (1883 vs 2026)',
+    shortLabel: 'Cartography (1883 vs 2026)',
     location: 'SJ 898 477 — Hanley, Bucknall & Abbey Hulton Corridor',
     beforeFile: 'commons_1883_1894_os_six_inch_staffs_012_sw.jpg',
     afterFile: 'osm_corridor_overview.png',
@@ -191,6 +197,7 @@ export const COMPARISON_PAIRS: readonly ComparisonPair[] = [
   {
     id: 'ivy-house-lift-bridge',
     title: 'Ivy House Lift Bridge & Caldon Canal',
+    shortLabel: 'Ivy House Lift Bridge',
     location: 'Caldon Canal, Ivy House Road, Hanley',
     beforeFile: 'commons_1993_ivy_house_lift_bridge_604014.jpg',
     afterFile: 'commons_2018_ivy_house_lift_bridge_no11_5748194.jpg',
@@ -221,6 +228,7 @@ export const COMPARISON_PAIRS: readonly ComparisonPair[] = [
   {
     id: 'hulton-abbey-ruins',
     title: 'Hulton Abbey Monastic Ruins',
+    shortLabel: 'Hulton Abbey Ruins',
     location: 'Abbey Hulton (Scheduled Monument 1021284)',
     beforeFile: 'pasttrack_1964_hulton_abbey_33113.jpg',
     afterFile: 'commons_2017_hulton_abbey_5487625.jpg',
@@ -243,6 +251,7 @@ export const COMPARISON_PAIRS: readonly ComparisonPair[] = [
   {
     id: 'trent-valley-overlook',
     title: 'Trent Valley Overlook from Caldon Canal',
+    shortLabel: 'Trent Valley Overlook',
     location: 'River Trent Valley & Abbey Hulton Ridge',
     beforeFile: 'pasttrack_1964_trent_valley_33008.jpg',
     afterFile: 'commons_2015_trent_valley_from_caldon_canal_6868726.jpg',
@@ -268,6 +277,7 @@ export const COMPARISON_PAIRS: readonly ComparisonPair[] = [
   {
     id: 'abbey-lane-a5009',
     title: 'Leek Road (A5009), Abbey Hulton',
+    shortLabel: 'Leek Rd (A5009)',
     location: 'Leek Road A5009, Abbey Hulton',
     beforeFile: 'pasttrack_1964_leek_road_abbey_hulton_33154.jpg',
     afterFile: 'commons_2014_leek_road_a5009_abbey_hulton_4074856.jpg',
@@ -294,6 +304,7 @@ export const COMPARISON_PAIRS: readonly ComparisonPair[] = [
   {
     id: 'milton-railway-station',
     title: 'Milton Railway Station Building',
+    shortLabel: 'Milton Station',
     location: 'Maunders Road, Milton (Stoke–Leek Line)',
     beforeFile: 'pasttrack_1964_milton_station_entrance_33178.jpg',
     afterFile: 'commons_2018_former_milton_station_building.jpg',
@@ -318,6 +329,7 @@ export const COMPARISON_PAIRS: readonly ComparisonPair[] = [
   {
     id: 'st-mary-church-bucknall',
     title: 'St Mary the Virgin Church, Bucknall',
+    shortLabel: 'St Mary’s Church',
     location: 'Werrington Road / Malthouse Road, Bucknall',
     beforeFile: 'pasttrack_1955_1956_st_marys_church_bucknall_49558.jpg',
     afterFile: 'commons_2020_st_mary_church_bucknall_6493201.jpg',
@@ -342,6 +354,7 @@ export const COMPARISON_PAIRS: readonly ComparisonPair[] = [
   {
     id: 'bucknall-hospital-eaves-lane',
     title: 'Bucknall Hospital, Eaves Lane',
+    shortLabel: 'Bucknall Hospital',
     location: 'Eaves Lane, Bucknall (est. 1885 / 1902)',
     beforeFile: 'pasttrack_1964_bucknall_hospital_gates_38833.jpg',
     afterFile: 'commons_2012_bucknall_hospital_4255253.jpg',
@@ -367,6 +380,7 @@ export const COMPARISON_PAIRS: readonly ComparisonPair[] = [
   {
     id: 'ruxley-road-bucknall',
     title: 'Ruxley Road & Flint Mill Approach',
+    shortLabel: 'Ruxley Rd & Flint Mill',
     location: 'Ruxley Road, Bucknall',
     beforeFile: 'pasttrack_1964_ruxley_road_west_38933.jpg',
     afterFile: 'commons_2017_ruxley_road_bucknall_5442403.jpg',
@@ -391,6 +405,7 @@ export const COMPARISON_PAIRS: readonly ComparisonPair[] = [
   {
     id: 'werrington-road-methodist-church',
     title: 'Werrington Road & Methodist Church',
+    shortLabel: 'Werrington Rd Church',
     location: 'Werrington Road (A52) & Townsend, Bucknall',
     beforeFile: 'pasttrack_1964_werrington_road_townsend_38990.jpg',
     afterFile: 'commons_2013_werrington_road_bucknall_3569684.jpg',
@@ -416,6 +431,7 @@ export const COMPARISON_PAIRS: readonly ComparisonPair[] = [
   {
     id: 'newhouse-court-abbey-hulton',
     title: 'Newhouse Road & Newhouse Court',
+    shortLabel: 'Newhouse Court',
     location: 'Newhouse Road, Bucknall / Abbey Hulton',
     beforeFile: 'pasttrack_1964_newhouse_road_court_bucknall_38891.jpg',
     afterFile: 'commons_2017_newhouse_court_abbey_hulton_5442630.jpg',
@@ -436,6 +452,7 @@ export const COMPARISON_PAIRS: readonly ComparisonPair[] = [
   {
     id: 'greasley-road-eaves-lane',
     title: 'Greasley Road & Eaves Lane, Abbey Hulton',
+    shortLabel: 'Greasley Rd & Eaves Ln',
     location: 'Eaves Lane & Greasley Road, Abbey Hulton',
     beforeFile: 'pasttrack_1964_little_eaves_lane_bucknall_38856.jpg',
     afterFile: 'commons_2013_eaves_lane_abbey_hulton_3568354.jpg',
@@ -459,6 +476,7 @@ export const COMPARISON_PAIRS: readonly ComparisonPair[] = [
   {
     id: 'eaton-park-mineral-railway',
     title: 'Eaton Park & Berry Hill Mineral Railway',
+    shortLabel: 'Berry Hill Mineral Line',
     location: 'Adderley Green Mineral Branch, Bucknall / Berry Hill',
     beforeFile: 'pasttrack_1964_adderley_green_mineral_railway_38857.jpg',
     afterFile: 'commons_2020_disused_railway_bridge_eaton_park_6487779.jpg',
@@ -483,6 +501,7 @@ export const COMPARISON_PAIRS: readonly ComparisonPair[] = [
   {
     id: 'leek-road-a52-corridor',
     title: 'Leek Road (A52) & Ivy House Approach',
+    shortLabel: 'Leek Rd (A52) Approach',
     location: 'Leek Road A52 / Ivy House Bridge, Hanley–Bucknall',
     beforeFile: 'commons_1979_stoniers_bus_ivy_house_bridge_7449824.jpg',
     afterFile: 'commons_2014_leek_road_a52_4068614.jpg',
@@ -507,6 +526,7 @@ export const COMPARISON_PAIRS: readonly ComparisonPair[] = [
   {
     id: 'st-philip-st-james-milton',
     title: 'St Philip & St James Church, Milton',
+    shortLabel: 'St Philip & St James',
     location: 'Leek Road, Milton Crossroads',
     beforeFile: 'potteries_1900s_st_philip_st_james_milton_postcard.jpg',
     afterFile: 'commons_2015_st_philip_st_james_milton_4518074.jpg',
@@ -535,6 +555,7 @@ export const COMPARISON_PAIRS: readonly ComparisonPair[] = [
   {
     id: 'abbey-hulton-canal-rail-bridge',
     title: 'Caldon Canal & Mill Farm Railway Bridge (14A), Abbey Hulton',
+    shortLabel: 'Mill Farm Bridge 14A',
     location: 'Caldon Canal / Disused Mineral Line, Abbey Hulton',
     beforeFile: 'pasttrack_1964_caldon_canal_abbey_hulton_33092.jpg',
     afterFile: 'commons_2018_mill_farm_railway_bridge_14a_5748234.jpg',
@@ -559,6 +580,7 @@ export const COMPARISON_PAIRS: readonly ComparisonPair[] = [
   {
     id: 'caldon-canal-milton-narrowboats',
     title: 'Caldon Canal Narrowboats & Milton Corridor',
+    shortLabel: 'Milton Narrowboats',
     location: 'Caldon Canal, Milton',
     beforeFile: 'pasttrack_1930_1940_caldon_canal_johnson_boats_milton_30539.jpg',
     afterFile: 'commons_2011_canal_disused_railway_milton_2488125.jpg',
@@ -581,6 +603,7 @@ export const COMPARISON_PAIRS: readonly ComparisonPair[] = [
   {
     id: 'adderley-green-colliery-greenway',
     title: 'Adderley Green Colliery & Anchor Road Greenway',
+    shortLabel: 'Adderley Green Greenway',
     location: 'Adderley Green / Anchor Road, Bucknall',
     beforeFile: 'potteries_1925_adderley_green_colliery.jpg',
     afterFile: 'commons_2014_path_anchor_road_adderley_green_4068716.jpg',
@@ -602,6 +625,7 @@ export const COMPARISON_PAIRS: readonly ComparisonPair[] = [
   {
     id: 'northwood-park-terrace',
     title: 'Park Terrace & Northwood Park, Hanley',
+    shortLabel: 'Northwood Park Terrace',
     location: 'Northwood Park (opened 1907), Hanley',
     beforeFile: 'potteries_1910_park_terrace_northwood_postcard.jpg',
     afterFile: 'commons_2024_aerial_northwood_park.jpg',
@@ -623,6 +647,7 @@ export const COMPARISON_PAIRS: readonly ComparisonPair[] = [
   {
     id: 'birches-head-caldon-crossing',
     title: 'Birches Head Crossing & Bridge 15, Caldon Canal',
+    shortLabel: 'Birches Head Crossing',
     location: 'Birches Head Road / Caldon Canal, Hanley',
     beforeFile: 'potteries_1953_birches_head_railway_crossing.jpg',
     afterFile: 'commons_2014_the_birches_head_3856888.jpg',
@@ -650,6 +675,7 @@ export const COMPARISON_PAIRS: readonly ComparisonPair[] = [
   {
     id: 'carmountside-caldon-canal',
     title: 'Caldon Canal at Carmountside & Birches Head',
+    shortLabel: 'Carmountside Canal',
     location: 'Caldon Canal, Carmountside / Birches Head',
     beforeFile: 'pasttrack_1920_caldon_canal_carmountside_32848.jpg',
     afterFile: 'commons_2015_caldon_canal_birches_head_6868687.jpg',
@@ -667,6 +693,7 @@ export const COMPARISON_PAIRS: readonly ComparisonPair[] = [
   {
     id: 'hanley-park-caldon-canal',
     title: 'Hanley Park & Caldon Canal Corridor',
+    shortLabel: 'Hanley Park & Canal',
     location: 'Hanley Park / Caldon Canal, Stoke-on-Trent',
     beforeFile: 'bfa_1931_epw036108_hanley_park_caldon_canal.jpg',
     afterFile: 'commons_2024_aerial_hanley_park.jpg',
@@ -691,6 +718,7 @@ export const COMPARISON_PAIRS: readonly ComparisonPair[] = [
   {
     id: 'milton-bridge-no18-caldon-canal',
     title: 'Milton Bridge (No. 18) on the Caldon Canal',
+    shortLabel: 'Milton Bridge No. 18',
     location: 'Bagnall Road / Bridge 18, Milton',
     beforeFile: 'pasttrack_1964_caldon_canal_milton_bridge_33171.jpg',
     afterFile: 'commons_2024_bridge_18_caldon_canal_7770328.jpg',
@@ -721,6 +749,7 @@ export const COMPARISON_PAIRS: readonly ComparisonPair[] = [
   {
     id: 'millrise-road-milton',
     title: 'Millrise Road, Milton',
+    shortLabel: 'Millrise Road, Milton',
     location: 'Millrise Road, Milton Crossroads',
     beforeFile: 'pasttrack_1964_millrise_road_milton_33181.jpg',
     afterFile: 'commons_2018_millrise_road_milton_5748328.jpg',
@@ -741,6 +770,7 @@ export const COMPARISON_PAIRS: readonly ComparisonPair[] = [
   {
     id: 'lichfield-street-joiners-square-canal',
     title: 'Lichfield Street, Joiners Square & Caldon Canal Kilns',
+    shortLabel: 'Lichfield St & Kilns',
     location: 'Lichfield Street / Joiners Square, Hanley',
     beforeFile: 'pasttrack_1940_1960_caldon_canal_lichfield_street_513.jpg',
     afterFile: 'commons_2008_bottle_kilns_bullers_hanley_5110790.jpg',
@@ -767,6 +797,7 @@ export const COMPARISON_PAIRS: readonly ComparisonPair[] = [
   {
     id: 'bucknall-new-road-hanley',
     title: 'Bucknall New Road, Hanley',
+    shortLabel: 'Bucknall New Road',
     location: 'Bucknall New Road / Limekiln Bank, Hanley',
     beforeFile: 'bfa_1937_epw053357_bucknall_new_road.jpg',
     afterFile: 'commons_2011_bucknall_new_road_hanley_2455197.jpg',
@@ -784,6 +815,7 @@ export const COMPARISON_PAIRS: readonly ComparisonPair[] = [
   {
     id: 'trent-sanitary-works-1931-1951-aerials',
     title: 'Trent Sanitary Works & Caldon Canal (1931/1937 vs 18 May 1951)',
+    shortLabel: 'Trent Sanitary Works (1931/37 vs 1951)',
     location: 'Joiners Square / Caldon Canal / Bucknall New Road, Hanley (SJ889470)',
     beforeFile: 'bfa_1937_epw053358_trent_sanitary_works.jpg',
     afterFile: 'bfa_1951_eaw036100_trent_sanitary_works_hanley.jpg',
@@ -814,6 +846,7 @@ export const COMPARISON_PAIRS: readonly ComparisonPair[] = [
   {
     id: 'bucknall-new-road-hanley-pottery-1937-1951',
     title: 'Bucknall New Road & Hanley Pottery (1937 vs 18 May 1951)',
+    shortLabel: 'Hanley Pottery & Bucknall New Rd (1937 vs 1951)',
     location: 'Bucknall New Road / Hanley Pottery, Hanley (SJ888471)',
     beforeFile: 'bfa_1937_epw053357_bucknall_new_road.jpg',
     afterFile: 'bfa_1951_eaw036104_hanley_pottery_bucknall_new_road.jpg',
@@ -834,6 +867,7 @@ export const COMPARISON_PAIRS: readonly ComparisonPair[] = [
   {
     id: 'trent-terrace-rightmove-frontages',
     title: 'Trent Terrace Front Elevations (2006–2007 vs 2020–2026)',
+    shortLabel: 'Rightmove Frontages (2006 vs 2020–26)',
     location: '950–970 Leek Road (Trent Terrace Southern Bays)',
     beforeFile: 'rightmove_2006_2007_962_leek_road_front_facade.jpg',
     afterFile: 'rightmove_2026_966_leek_road_front_facade.jpg',
@@ -865,6 +899,7 @@ export const COMPARISON_PAIRS: readonly ComparisonPair[] = [
   {
     id: 'trent-terrace-rightmove-interiors-gardens',
     title: 'Trent Terrace Rear Elevations, Gardens & Interiors (2006–2007 vs 2020–2026)',
+    shortLabel: 'Interiors & Rear Gardens (2006 vs 2020–26)',
     location: '950–970 Leek Road (Trent Terrace Rear Yards & Outbuildings)',
     beforeFile: 'rightmove_2006_2007_962_leek_road_conservatory.jpg',
     afterFile: 'rightmove_2026_970_leek_road_rear_elevation.jpg',
@@ -901,6 +936,7 @@ export const COMPARISON_PAIRS: readonly ComparisonPair[] = [
   {
     id: 'caldon-canal-bucknall-trent-valley-1954',
     title: 'River Trent Valley from Caldon Canal (1954 vs 2015)',
+    shortLabel: 'Trent Valley from Canal (1954 vs 2015)',
     location: 'Caldon Canal Towpath overlooking Bucknall & River Trent Valley',
     beforeFile: 'crt_1954_bw192_3_2_1_5_24_river_trent_bucknall.jpg',
     afterFile: 'commons_2015_trent_valley_from_caldon_canal_6868726.jpg',
@@ -930,6 +966,7 @@ export const COMPARISON_PAIRS: readonly ComparisonPair[] = [
   {
     id: 'foxley-lift-bridge-caldon-canal',
     title: 'Foxley Lift Bridge (No. 17) & Milton Reach (1962 vs 2009–2024)',
+    shortLabel: 'Foxley Lift Bridge (1962 vs 2009–24)',
     location: 'Foxley Bridge No. 17 & Milton Reach, Caldon Canal',
     beforeFile: 'crt_1962_bw200_1_18_10_foxley_milton_3.jpg',
     afterFile: 'commons_2009_the_foxley_1415775.jpg',
@@ -960,6 +997,7 @@ export const COMPARISON_PAIRS: readonly ComparisonPair[] = [
   {
     id: 'caldon-canal-bedford-botteslow-hanley',
     title: 'Caldon Canal at Bedford Street & Botteslow Bridge (1963 vs 2012–2015)',
+    shortLabel: 'Bedford St & Botteslow Bridge (1963 vs 2012)',
     location: 'Bedford Street Lock & Botteslow Street Bridge, Hanley',
     beforeFile: 'pasttrack_1963_bedford_street_lock_mellors_millers_38342.jpg',
     afterFile: 'commons_2012_lichfield_street_caldon_canal_3022072.jpg',

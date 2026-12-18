@@ -354,4 +354,34 @@ describe('Guided Era Tour interaction in HistoricMapTab', () => {
       expect(screen.getByText(new RegExp(stop.title))).toBeTruthy();
     }
   });
+
+  it('Wave 55: initializes named tour stop layers synchronously on first mount, honours deep-link opacity override, and exposes Save for offline button', async () => {
+    const user = userEvent.setup();
+    const stop1 = GUIDED_TOURS[1].stops[0];
+    render(
+      <HistoricMapTab
+        onSelectImage={vi.fn()}
+        initialMapParams={{
+          tour: GUIDED_TOURS[1].id,
+          opacity: 42,
+        }}
+      />
+    );
+
+    const tourRegion = screen.getByRole('complementary', { name: 'Guided Era Tour' });
+    expect(within(tourRegion).getByRole('heading', { level: 3, name: stop1.title })).toBeTruthy();
+
+    // Save for offline button is rendered in the guided tour header
+    expect(within(tourRegion).getByTestId('guided-tour-offline-save')).toBeTruthy();
+
+    // Deep-link opacity override applies on top of stop default
+    const slider = screen.getByLabelText(/Time-Travel Opacity/i) as HTMLInputElement;
+    expect(slider.value).toBe('42');
+
+    // Layers & Filters reflects Stop 1's historic layer immediately
+    await user.click(screen.getByRole('button', { name: /Layers & Filters/i }));
+    expect((screen.getByLabelText(/Historic OS Map Overlay/i) as HTMLSelectElement).value).toBe(
+      stop1.historicLayerId
+    );
+  });
 });

@@ -1,5 +1,16 @@
-import type { MapLandmark } from '../data/mapData';
+import type {
+  BgsBoreholeRecord,
+  HistoricAerialView,
+  MapLandmark,
+  StatutoryHeritageRecord,
+} from '../data/mapData';
 import type { WalkthroughSummary } from '../data/walkthroughsIndex';
+
+export interface SpatialExportLayers {
+  boreholes?: readonly BgsBoreholeRecord[];
+  statutoryHeritage?: readonly StatutoryHeritageRecord[];
+  aerialViews?: readonly HistoricAerialView[];
+}
 
 /**
  * Escapes XML special characters so GPX text nodes remain strictly well-formed.
@@ -137,24 +148,63 @@ export function serializeWalkthroughToGeoJson(walkthrough: WalkthroughSummary): 
 }
 
 /**
- * Serializes a collection of `MapLandmark` records into GPX 1.1 waypoints.
+ * Serializes a collection of `MapLandmark` records (plus optional active borehole,
+ * statutory heritage, and historic aerial viewpoint layers) into GPX 1.1 waypoints.
  */
 export function serializeLandmarksToGpx(
   landmarks: readonly MapLandmark[],
-  name = '962 Leek Road Corridor Landmarks'
+  name = '962 Leek Road Corridor Landmarks',
+  layers?: SpatialExportLayers
 ): string {
-  const waypointsXml = landmarks
-    .map((lm) => {
-      const desc = escapeXml(`${lm.era} · ${lm.gridRef} · ${lm.summary}`);
-      return [
-        `  <wpt lat="${formatCoord(lm.lat)}" lon="${formatCoord(lm.lon)}">`,
-        `    <name>${escapeXml(lm.title)}</name>`,
+  const waypointBlocks: string[] = landmarks.map((lm) => {
+    const desc = escapeXml(`${lm.era} · ${lm.gridRef} · ${lm.summary}`);
+    return [
+      `  <wpt lat="${formatCoord(lm.lat)}" lon="${formatCoord(lm.lon)}">`,
+      `    <name>${escapeXml(lm.title)}</name>`,
+      `    <desc>${desc}</desc>`,
+      `    <type>${escapeXml(lm.category)}</type>`,
+      '  </wpt>',
+    ].join('\n');
+  });
+
+  for (const bh of layers?.boreholes ?? []) {
+    const desc = escapeXml(`${bh.series} · ${bh.depthLabel}`);
+    waypointBlocks.push(
+      [
+        `  <wpt lat="${formatCoord(bh.lat)}" lon="${formatCoord(bh.lon)}">`,
+        `    <name>${escapeXml(`${bh.id} (${bh.year})`)}</name>`,
         `    <desc>${desc}</desc>`,
-        `    <type>${escapeXml(lm.category)}</type>`,
+        '    <type>BGS Borehole</type>',
         '  </wpt>',
-      ].join('\n');
-    })
-    .join('\n');
+      ].join('\n')
+    );
+  }
+
+  for (const rec of layers?.statutoryHeritage ?? []) {
+    const desc = escapeXml(`${rec.designation} · ${rec.reference} · ${rec.authority}`);
+    waypointBlocks.push(
+      [
+        `  <wpt lat="${formatCoord(rec.lat)}" lon="${formatCoord(rec.lon)}">`,
+        `    <name>${escapeXml(rec.name)}</name>`,
+        `    <desc>${desc}</desc>`,
+        `    <type>${escapeXml(rec.designation)}</type>`,
+        '  </wpt>',
+      ].join('\n')
+    );
+  }
+
+  for (const view of layers?.aerialViews ?? []) {
+    const desc = escapeXml(`${view.viewDirection} · ${view.title} (${view.year})`);
+    waypointBlocks.push(
+      [
+        `  <wpt lat="${formatCoord(view.lat)}" lon="${formatCoord(view.lon)}">`,
+        `    <name>${escapeXml(`${view.archiveRef} (${view.year}) — ${view.title}`)}</name>`,
+        `    <desc>${desc}</desc>`,
+        '    <type>Historic Aerial Viewpoint</type>',
+        '  </wpt>',
+      ].join('\n')
+    );
+  }
 
   return [
     '<?xml version="1.0" encoding="UTF-8"?>',
@@ -162,36 +212,104 @@ export function serializeLandmarksToGpx(
     '  <metadata>',
     `    <name>${escapeXml(name)}</name>`,
     '  </metadata>',
-    waypointsXml,
+    waypointBlocks.join('\n'),
     '</gpx>',
     '',
   ].join('\n');
 }
 
 /**
- * Serializes a collection of `MapLandmark` records into RFC 7946 GeoJSON Point features.
+ * Serializes a collection of `MapLandmark` records (plus optional active borehole,
+ * statutory heritage, and historic aerial viewpoint layers) into RFC 7946 GeoJSON Point features.
  */
-export function serializeLandmarksToGeoJson(landmarks: readonly MapLandmark[]): string {
+export function serializeLandmarksToGeoJson(
+  landmarks: readonly MapLandmark[],
+  layers?: SpatialExportLayers
+): string {
+  const features: Array<{
+    type: 'Feature';
+    geometry: { type: 'Point'; coordinates: [number, number] };
+    properties: Record<string, unknown>;
+  }> = landmarks.map((lm) => ({
+    type: 'Feature',
+    geometry: {
+      type: 'Point',
+      coordinates: [Number(lm.lon.toFixed(6)), Number(lm.lat.toFixed(6))],
+    },
+    properties: {
+      layer: 'landmark',
+      id: lm.id,
+      title: lm.title,
+      shortTitle: lm.shortTitle,
+      category: lm.category,
+      era: lm.era,
+      gridRef: lm.gridRef,
+      summary: lm.summary,
+    },
+  }));
+
+  for (const bh of layers?.boreholes ?? []) {
+    features.push({
+      type: 'Feature',
+      geometry: {
+        type: 'Point',
+        coordinates: [Number(bh.lon.toFixed(6)), Number(bh.lat.toFixed(6))],
+      },
+      properties: {
+        layer: 'borehole',
+        id: bh.id,
+        year: bh.year,
+        series: bh.series,
+        depthLabel: bh.depthLabel,
+        depthRecorded: bh.depthRecorded,
+        ...(bh.scanUrl ? { scanUrl: bh.scanUrl } : {}),
+      },
+    });
+  }
+
+  for (const rec of layers?.statutoryHeritage ?? []) {
+    features.push({
+      type: 'Feature',
+      geometry: {
+        type: 'Point',
+        coordinates: [Number(rec.lon.toFixed(6)), Number(rec.lat.toFixed(6))],
+      },
+      properties: {
+        layer: 'statutory-heritage',
+        id: rec.id,
+        name: rec.name,
+        designation: rec.designation,
+        reference: rec.reference,
+        authority: rec.authority,
+        url: rec.url,
+      },
+    });
+  }
+
+  for (const view of layers?.aerialViews ?? []) {
+    features.push({
+      type: 'Feature',
+      geometry: {
+        type: 'Point',
+        coordinates: [Number(view.lon.toFixed(6)), Number(view.lat.toFixed(6))],
+      },
+      properties: {
+        layer: 'aerial-view',
+        id: view.id,
+        archiveRef: view.archiveRef,
+        year: view.year,
+        title: view.title,
+        viewDirection: view.viewDirection,
+        sourceId: view.sourceId,
+      },
+    });
+  }
+
   return `${JSON.stringify(
     {
       type: 'FeatureCollection',
       name: '962 Leek Road Corridor Landmarks',
-      features: landmarks.map((lm) => ({
-        type: 'Feature',
-        geometry: {
-          type: 'Point',
-          coordinates: [Number(lm.lon.toFixed(6)), Number(lm.lat.toFixed(6))],
-        },
-        properties: {
-          id: lm.id,
-          title: lm.title,
-          shortTitle: lm.shortTitle,
-          category: lm.category,
-          era: lm.era,
-          gridRef: lm.gridRef,
-          summary: lm.summary,
-        },
-      })),
+      features,
     },
     null,
     2

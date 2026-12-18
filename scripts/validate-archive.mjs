@@ -2057,6 +2057,35 @@ for (const deedSuffix of ['/1/3', '/1/13', '/1/15', '/1/16']) {
       }
     }
 
+    const [lsiMod, lsMod, lmiMod] = await Promise.all([
+      loadTsModule(localStoriesIndexFile),
+      loadTsModule(path.join(ROOT, 'src', 'data', 'localStories.ts')),
+      loadTsModule(path.join(ROOT, 'src', 'data', 'landmarkIndex.ts')),
+    ]);
+    const fullStoriesById = new Map(lsMod.LOCAL_STORIES.map((story) => [story.id, story]));
+    const landmarksByIdForStories = new Map(lmiMod.LANDMARK_INDEX.map((lm) => [lm.id, lm]));
+    for (const summary of lsiMod.STORY_SUMMARY_BASES) {
+      const fullStory = fullStoriesById.get(summary.id);
+      if (fullStory) {
+        const expectedPlateCount = 1 + (fullStory.galleryImageFiles?.length ?? 0);
+        if (summary.plateCount !== expectedPlateCount) {
+          addError(
+            `src/data/localStoriesIndex.ts: story "${summary.id}" plateCount (${summary.plateCount}) !== expected (${expectedPlateCount}) — run "npm run sync:storytelling-indexes"`
+          );
+        }
+      }
+      const landmark = landmarksByIdForStories.get(summary.landmarkId);
+      if (!landmark) {
+        addError(
+          `src/data/localStoriesIndex.ts: story "${summary.id}" landmarkId "${summary.landmarkId}" not found in landmarkIndex.ts`
+        );
+      } else if (summary.lat !== landmark.lat || summary.lon !== landmark.lon) {
+        addError(
+          `src/data/localStoriesIndex.ts: story "${summary.id}" coords (${summary.lat}, ${summary.lon}) !== landmark "${summary.landmarkId}" (${landmark.lat}, ${landmark.lon}) — run "npm run sync:storytelling-indexes"`
+        );
+      }
+    }
+
     const indexAdvBlock = lsiContent.match(
       /export const WALKING_ADVENTURES_INDEX[\s\S]*?=\s*\[([\s\S]*?)\n\];/
     );
@@ -2420,7 +2449,6 @@ for (const deedSuffix of ['/1/3', '/1/13', '/1/15', '/1/16']) {
     'commons_1993_etruria_caldon_canal_junction.jpg',
     'commons_1999_bridgewater_pottery_works_eastwood_344857.jpg',
     'commons_1999_canal_lock_etruria_344859.jpg',
-    'commons_1999_reclaimed_coal_spoil_heap_hanley_344864.jpg',
     'crt_1969_bw200_1_18_12_etruria_junction_1.jpg',
     'crt_1969_bw200_1_18_12_etruria_junction_2.jpg',
     'crt_1969_bw200_1_52_1_43_etruria_staircase_locks.jpg',
@@ -2489,6 +2517,31 @@ for (const deedSuffix of ['/1/3', '/1/13', '/1/15', '/1/16']) {
     addError(
       `src/data/mapRegistry.ts: WALKING_ADVENTURE_IDS [${mapRegistryMod.WALKING_ADVENTURE_IDS.join(', ')}] !== localStoriesIndex.ts WALKING_ADVENTURES_INDEX [${declaredAdventures.join(', ')}]`
     );
+  }
+  const declaredTours = mapDataMod.GUIDED_TOURS.map((tour) => tour.id);
+  if (declaredTours.join(',') !== mapRegistryMod.GUIDED_TOUR_IDS.join(',')) {
+    addError(
+      `src/data/mapRegistry.ts: GUIDED_TOUR_IDS [${mapRegistryMod.GUIDED_TOUR_IDS.join(', ')}] !== mapData.ts GUIDED_TOURS [${declaredTours.join(', ')}]`
+    );
+  }
+  const landmarkCategorySet = new Set(mapDataMod.MAP_LANDMARKS.map((lm) => lm.category));
+  const pinFilterSet = new Set(mapRegistryMod.MAP_PIN_FILTER_IDS);
+  if (!pinFilterSet.has('All')) {
+    addError('src/data/mapRegistry.ts: MAP_PIN_FILTER_IDS must include "All"');
+  }
+  for (const cat of landmarkCategorySet) {
+    if (!pinFilterSet.has(cat)) {
+      addError(
+        `src/data/mapRegistry.ts: MAP_PIN_FILTER_IDS is missing MAP_LANDMARKS category "${cat}"`
+      );
+    }
+  }
+  for (const filterId of mapRegistryMod.MAP_PIN_FILTER_IDS) {
+    if (filterId !== 'All' && !landmarkCategorySet.has(filterId)) {
+      addError(
+        `src/data/mapRegistry.ts: MAP_PIN_FILTER_IDS contains unused category "${filterId}" not present in MAP_LANDMARKS`
+      );
+    }
   }
 
   // 2) LOCAL_MAP_PLATES files, sheets, and numeric bounds

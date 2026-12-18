@@ -2340,9 +2340,9 @@ const RAW_MAP_LANDMARKS: readonly RawMapLandmark[] = [
     title: 'Hanley Deep Pit & Central Forest Park',
     category: 'Geology & Mining',
     isCoreLandmark: false,
-    era: '1854–1962 / 2018–2024 (TNA COAL & Geograph)',
+    era: '1854–1962 / 1999–2024 (TNA COAL & Geograph)',
     summary:
-      'Former Hanley Deep Colliery (Shelton Iron, Steel & Coal Co. Ltd.), site of the 1935 Edward Medal roof-fall rescue (London Gazette 34192) and reclaimed after closure as Central Forest Park with its memorial pithead wheel (photographed 2018–2024).',
+      'Former Hanley Deep Colliery (Shelton Iron, Steel & Coal Co. Ltd.), site of the 1935 Edward Medal roof-fall rescue (London Gazette 34192) and reclaimed after closure as Central Forest Park with its memorial pithead wheel (photographed 1999–2024).',
     sourceIds: [
       'commons_2024_pithead_wheel_at_central_forest_park_7928041',
       'commons_2024_arches_at_entrance_to_central_forest_park_7928064',
@@ -2381,9 +2381,9 @@ const RAW_MAP_LANDMARKS: readonly RawMapLandmark[] = [
     title: 'Botteslow, Bucknall & Milton Mill Corridor',
     category: 'Geology & Mining',
     isCoreLandmark: false,
-    era: '1795–1968 / 2007–2020 (SRO D1798 & Geograph)',
+    era: '1795–1968 / 1963–2020 (SRO D1798, Past Track & Geograph)',
     summary:
-      'Water- and flint-grinding mill corridor along the River Trent and Caldon Canal documented through Botteslow Flint Mill deeds (SRO D1798/554/2/2, BT 31/13930/122973, 1915 Gazette 29171) and Bucknall Mill on Ruxley Road (1968 Gazette 44710). Photographed 2007–2020.',
+      'Water- and flint-grinding mill corridor along the River Trent and Caldon Canal documented through Botteslow Flint Mill deeds (SRO D1798/554/2/2, BT 31/13930/122973, 1915 Gazette 29171) and Bucknall Mill on Ruxley Road (1968 Gazette 44710). Photographed 1963–2020.',
     sourceIds: [
       'commons_2020_the_caldon_canal_between_bridges_15_and_14_6644895',
       'commons_2011_caldon_canal_north_of_bucknall_stoke_on_tr_2484121',
@@ -2446,9 +2446,9 @@ const RAW_MAP_LANDMARKS: readonly RawMapLandmark[] = [
     title: 'Hanley Park (Grade II* Registered Park & Garden)',
     category: 'Civic & Heritage',
     isCoreLandmark: false,
-    era: '1892–1897 / 2009–2021 (NHLE 1001328, CA 22 & Geograph)',
+    era: '1892–1897 / 1928–2021 (NHLE 1001328, CA 22, BfA, Past Track & Geograph)',
     summary:
-      'Grade II* Registered Park and Garden (NHLE 1001328; Stoke Conservation Area 22, adjacent to Caldon Canal CA 21), designed by Thomas H. Mawson (WDB 86/9/27; HLG 6/852) and opened in 1897 with Pavilion, Bandstand, Boathouse, and Caldon Canal bridges. Photographed 2009–2021.',
+      'Grade II* Registered Park and Garden (NHLE 1001328; Stoke Conservation Area 22, adjacent to Caldon Canal CA 21), designed by Thomas H. Mawson (WDB 86/9/27; HLG 6/852) and opened in 1897 with Pavilion, Bandstand, Boathouse, and Caldon Canal bridges. Photographed 1928–2021.',
     sourceIds: [
       'commons_2021_hanley_park_bandstand_and_pavilion_6758938',
       'commons_2009_upper_park_bridge_1415672',
@@ -2468,9 +2468,9 @@ const RAW_MAP_LANDMARKS: readonly RawMapLandmark[] = [
     title: 'Joiners Square, Bullers Works & Caldon Quay Gateway',
     category: 'Civic & Heritage',
     isCoreLandmark: false,
-    era: '1863–1980 / 2009–2024 (SRO 4531, Gazette & Geograph)',
+    era: '1863–1980 / 1900–2024 (SRO 4531, Gazette, Past Track & Geograph)',
     summary:
-      'Western Leek Road and Caldon Canal gateway documented by the 1863 ceramic patent (Gazette 22753), 1867 Honey Field conveyance (D3272/5/11/38), 1951–1959 Bullers Ltd. Joiners Square Works plans (4531/3/1–6), 1966 Joiners Square Post Office file (NSC 62/56), and 1980 Pastoral Measure Order (Gazette 48195). Photographed 2009–2024.',
+      'Western Leek Road and Caldon Canal gateway documented by the 1863 ceramic patent (Gazette 22753), 1867 Honey Field conveyance (D3272/5/11/38), 1951–1959 Bullers Ltd. Joiners Square Works plans (4531/3/1–6), 1966 Joiners Square Post Office file (NSC 62/56), and 1980 Pastoral Measure Order (Gazette 48195). Photographed 1900–2024.',
     sourceIds: [
       'commons_2012_joiners_square_3234064',
       'commons_2014_leek_road_a52_4068561',
@@ -2489,9 +2489,9 @@ const RAW_MAP_LANDMARKS: readonly RawMapLandmark[] = [
     title: 'Bentilee, Ubberley & Bucknall New Road Post-War Renewal',
     category: 'Civic & Heritage',
     isCoreLandmark: false,
-    era: '1950–1972 / 2011–2019 (TNA HLG, Gazette & Geograph)',
+    era: '1950–1972 / 1960s–2019 (TNA HLG, Gazette, Past Track & Geograph)',
     summary:
-      'Post-war civic renewal across Bentilee, Ubberley, Birches Head, and Bucknall New Road: 1950 atmospheric pollution file (HLG 55/58), 1951 Ubberley Road Housing Order (HLG 23/29056), 1959 Commons Ubberley sub-post office reply, 1962 & 1966 Clean Air Smoke Control Orders (Gazette 42812, 43910), and Birches Head allotments CPOs (MAF 48/807, 847). Photographed 2011–2019.',
+      'Post-war civic renewal across Bentilee, Ubberley, Birches Head, and Bucknall New Road: 1950 atmospheric pollution file (HLG 55/58), 1951 Ubberley Road Housing Order (HLG 23/29056), 1959 Commons Ubberley sub-post office reply, 1962 & 1966 Clean Air Smoke Control Orders (Gazette 42812, 43910), and Birches Head allotments CPOs (MAF 48/807, 847). Photographed 1960s–2019.',
     sourceIds: [
       'commons_2019_bentilee_community_centre_6212250',
       'commons_2019_the_hollybush_bentilee_6212255',
@@ -2548,9 +2548,9 @@ const RAW_MAP_LANDMARKS: readonly RawMapLandmark[] = [
     title: 'Bucknall Methodist & Pentecostal Chapels (1821–2009)',
     category: 'Civic & Heritage',
     isCoreLandmark: false,
-    era: '1813–1851 / 2007–2009 (TNA HO 129, VCH & Geograph)',
+    era: '1813–1851 / 1964–2009 (TNA HO 129, VCH, Past Track & Geograph)',
     summary:
-      'Corridor Nonconformist heritage verified through 1813/1821 Quarter Sessions meeting-house certificates (Q/SBm/Bdle 24), 1851 Religious Census returns (HO 129/371/41 Bucknall Methodist New Connexion erected 1821; HO 129/371/13 Bucknall Wesleyan; HO 129/371/9 Northwood), Chancery C 54 trust deeds, and VCH Staffordshire Vol. 8 pp. 276–307. Photographed 2007–2009.',
+      'Corridor Nonconformist heritage verified through 1813/1821 Quarter Sessions meeting-house certificates (Q/SBm/Bdle 24), 1851 Religious Census returns (HO 129/371/41 Bucknall Methodist New Connexion erected 1821; HO 129/371/13 Bucknall Wesleyan; HO 129/371/9 Northwood), Chancery C 54 trust deeds, and VCH Staffordshire Vol. 8 pp. 276–307. Photographed 1964–2009.',
     sourceIds: [
       'commons_2009_bucknall_methodist_church_2449041',
       'commons_2007_bucknall_pentecostal_church_339402',
