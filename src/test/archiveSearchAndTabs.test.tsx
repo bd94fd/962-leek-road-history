@@ -248,6 +248,7 @@ describe('962 Leek Road House History Archive — Archive search & tab workflow 
     expect(row994.textContent).toContain('76 m²');
     expect(row994.textContent).toContain('E (53)');
     expect(row994.textContent).toContain('Expired (7 May 2022)');
+    await user.click(within(row994).getByTestId('citation-disclosure-toggle'));
     const epc994Link = within(row994).getByRole('link', {
       name: /994 Leek Road EPC \(2478-7067-6214-9172-8980, expired\)/i,
     });
@@ -319,7 +320,15 @@ describe('962 Leek Road House History Archive — Archive search & tab workflow 
     window.history.replaceState(null, '', '/#tab=overview');
     render(<App />);
 
-    // Tier labels render on Overview citations
+    // Tier labels render on Overview citations (expand first collapsible disclosure bar)
+    const disclosureToggles = await screen.findAllByTestId(
+      'citation-disclosure-toggle',
+      {},
+      { timeout: 5000 }
+    );
+    for (const toggle of disclosureToggles.slice(0, 3)) {
+      await user.click(toggle);
+    }
     expect((await screen.findAllByText('Primary', {}, { timeout: 5000 })).length).toBeGreaterThan(
       0
     );

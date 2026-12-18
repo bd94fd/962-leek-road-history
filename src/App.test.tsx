@@ -62,6 +62,13 @@ describe('962 Leek Road House History Archive — core shell, navigation & Explo
     }
 
     // Clickable inline citation check (e.g. 962 EPC certificate) with new-tab notice
+    const user = userEvent.setup();
+    const epcFactCard = screen.getByText('EPC & Floor Area').closest('div');
+    expect(epcFactCard).toBeTruthy();
+    const epcDisclosure = within(epcFactCard as HTMLElement).getByTestId(
+      'citation-disclosure-toggle'
+    );
+    await user.click(epcDisclosure);
     const epcCitationLink = screen.getAllByRole('link', {
       name: /962 Leek Road EPC \(0857-2826-7964-9103-2761\)/i,
     })[0];
@@ -399,6 +406,8 @@ describe('962 Leek Road House History Archive — core shell, navigation & Explo
     }
 
     // CitationList links and Note buttons enforce 36px mobile / 28px desktop minimum target size classes
+    const epcFactCard = screen.getByText('EPC & Floor Area').closest('div');
+    await user.click(within(epcFactCard as HTMLElement).getByTestId('citation-disclosure-toggle'));
     const epcLink = screen.getAllByRole('link', {
       name: /962 Leek Road EPC/i,
     })[0];
@@ -597,6 +606,12 @@ describe('962 Leek Road House History Archive — core shell, navigation & Explo
     expect(keyFactsDls[0].className).toContain('lg:grid-cols-3');
 
     // Hero citation links wrap cleanly across multiple lines with full-label title tooltips
+    const user = userEvent.setup();
+    const keyFactToggles = within(keyFactsDls[0] as HTMLElement).getAllByTestId(
+      'citation-disclosure-toggle'
+    );
+    expect(keyFactToggles.length).toBe(KEY_FACTS.length);
+    await user.click(keyFactToggles[0]);
     const heroLinks = within(keyFactsDls[0] as HTMLElement).getAllByRole('link');
     expect(heroLinks.length).toBeGreaterThan(0);
     for (const link of heroLinks) {

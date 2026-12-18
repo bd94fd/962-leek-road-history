@@ -65,7 +65,8 @@ interface ImageComparisonViewerProps {
 }
 
 const COMPARE_SIZES = '(min-width: 1200px) 1080px, (min-width: 768px) 90vw, 94vw';
-const COMPARE_STAGE_HEIGHT_CAP_CLASS = 'max-h-[46vh] md:max-h-[min(43vh,420px)] w-full mx-auto';
+const COMPARE_STAGE_HEIGHT_CAP_CSS = 'min(58vh, 540px)';
+const COMPARE_STAGE_HEIGHT_CAP_CLASS = 'max-h-[min(58vh,540px)] w-full mx-auto';
 const COMPARE_SLIDER_ROW_WIDTH_CLASS = 'w-full mx-auto';
 
 function clampPercent(raw: number): number {
@@ -322,9 +323,17 @@ export default function ImageComparisonViewer({
     setPlateFit(getDefaultPlateFit(beforeItem?.variant, afterItem?.variant, nextAspect));
   }, [beforeItem?.variant, afterItem?.variant]);
 
+  const stageWidthStyle = useMemo(
+    () => ({
+      maxWidth: `calc(${COMPARE_STAGE_HEIGHT_CAP_CSS} * ${stageAspect})`,
+    }),
+    [stageAspect]
+  );
+
   const stageBoundsStyle = useMemo(
     () => ({
       aspectRatio: String(stageAspect),
+      maxWidth: `calc(${COMPARE_STAGE_HEIGHT_CAP_CSS} * ${stageAspect})`,
     }),
     [stageAspect]
   );
@@ -789,7 +798,7 @@ export default function ImageComparisonViewer({
               })}
             </div>
 
-            <div className="inline-flex items-center gap-1.5">
+            <div className="inline-flex flex-wrap items-center gap-1.5 max-w-full">
               {/* Fit / Fill Framing Toggle (Wipe & Fade modes) */}
               {(mode === 'wipe' || mode === 'fade') && (
                 /* biome-ignore lint/a11y/useSemanticElements: framing toggle uses ARIA group */
@@ -1048,6 +1057,7 @@ export default function ImageComparisonViewer({
                 {/* Exterior Then / Now Label Bar (untruncated on mobile & desktop) */}
                 <div
                   data-testid="comparison-exterior-labels"
+                  style={stageWidthStyle}
                   className="w-full mx-auto flex flex-wrap items-center justify-between gap-x-4 gap-y-1 px-1 text-xs font-mono-ref"
                 >
                   <span className="inline-flex items-baseline gap-1.5 text-ink-primary">
@@ -1144,6 +1154,7 @@ export default function ImageComparisonViewer({
 
                 {/* Accessible Range Slider + Lightbox Zoom Triggers */}
                 <div
+                  style={stageWidthStyle}
                   className={`${COMPARE_SLIDER_ROW_WIDTH_CLASS} flex flex-wrap items-center gap-2.5 px-1`}
                 >
                   <label
@@ -1209,6 +1220,7 @@ export default function ImageComparisonViewer({
                 {/* Exterior Then / Now Label Bar (untruncated on mobile & desktop) */}
                 <div
                   data-testid="comparison-exterior-labels"
+                  style={stageWidthStyle}
                   className="w-full mx-auto flex flex-wrap items-center justify-between gap-x-4 gap-y-1 px-1 text-xs font-mono-ref"
                 >
                   <span className="inline-flex items-baseline gap-1.5 text-ink-primary">
@@ -1282,6 +1294,7 @@ export default function ImageComparisonViewer({
 
                 {/* Accessible Fade Opacity Slider + Lightbox Zoom Triggers */}
                 <div
+                  style={stageWidthStyle}
                   className={`${COMPARE_SLIDER_ROW_WIDTH_CLASS} flex flex-wrap items-center gap-2.5 px-1`}
                 >
                   <label

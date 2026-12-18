@@ -261,8 +261,11 @@ describe('Wave 29 — Visual Craftsmanship Rollout', () => {
     expect(bevelMountCount).toBeGreaterThan(0);
   });
 
-  it('frames photographic Explore cards edge-to-edge while preserving archival matte for document-lossless scans and leaving Gallery matte logic intact', () => {
+  it('frames standard photographic Explore cards edge-to-edge while matting document-lossless scans and panoramic photos (>1.25x mismatch)', () => {
     expect(shouldUseExploreCardMatte({ profile: 'photo' })).toBe(false);
+    expect(shouldUseExploreCardMatte({ profile: 'photo', width: 1280, height: 836 })).toBe(false);
+    expect(shouldUseExploreCardMatte({ profile: 'photo', width: 502, height: 470 })).toBe(false);
+    expect(shouldUseExploreCardMatte({ profile: 'photo', width: 640, height: 337 })).toBe(true);
     expect(shouldUseExploreCardMatte({ profile: 'document-lossless' })).toBe(true);
     expect(shouldUseExploreCardMatte(undefined)).toBe(false);
 
@@ -278,11 +281,21 @@ describe('Wave 29 — Visual Craftsmanship Rollout', () => {
       />
     );
 
-    // First story card (photo profile) renders full-bleed object-cover without archival matte
+    // First story card (standard photo ratio) renders full-bleed object-cover without archival matte
     const storyCards = [...container.querySelectorAll('article')];
     expect(storyCards.length).toBeGreaterThan(0);
     const firstCardImg = storyCards[0].querySelector('img');
     expect(firstCardImg?.className).toContain('object-cover');
     expect(firstCardImg?.className).not.toContain('object-contain');
+
+    // 1962 Bucknall & Northwood station panoramic photo (640x337) renders uncropped on archival matte in its story card
+    const stationImg = container.querySelector(
+      '[data-explore-media-mode] img[src*="commons_1962_bucknall_northwood_station"]'
+    );
+    expect(stationImg).toBeTruthy();
+    expect(stationImg?.className).toContain('object-contain');
+    expect(
+      stationImg?.closest('[data-explore-media-mode]')?.getAttribute('data-explore-media-mode')
+    ).toBe('matte');
   });
 });

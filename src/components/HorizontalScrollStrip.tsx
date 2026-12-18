@@ -18,6 +18,8 @@ export interface HorizontalScrollStripProps {
   scrollerClassName?: string;
   /** Keep horizontal scrolling and left/right chevron cues visible on sm+ desktop viewports. */
   alwaysScrollable?: boolean;
+  /** Mobile scroll cue presentation: flanking 44px chevron buttons (default) or edge fades only. */
+  mobileControls?: 'flanking' | 'fade-only';
 }
 
 const SCROLL_TOLERANCE = 1;
@@ -31,6 +33,7 @@ export function HorizontalScrollStrip({
   className = '',
   scrollerClassName = '',
   alwaysScrollable = false,
+  mobileControls = 'flanking',
 }: HorizontalScrollStripProps) {
   const scrollerRef = useRef<HTMLDivElement | null>(null);
   const hasMountedRef = useRef(false);
@@ -110,7 +113,7 @@ export function HorizontalScrollStrip({
     syncScrollCues();
   };
 
-  const showFlankingButtons = isOverflowing;
+  const showFlankingButtons = isOverflowing && (alwaysScrollable || mobileControls !== 'fade-only');
 
   return (
     <div className={`flex items-center gap-1.5 min-w-0 ${className}`}>

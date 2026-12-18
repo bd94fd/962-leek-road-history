@@ -341,7 +341,7 @@ export default function OverviewTab({
                     <dt className="text-micro-label text-ink-secondary">{f.label}</dt>
                     <dd className="text-copy-value font-semibold text-ink-primary">{f.value}</dd>
                     <dd className="min-w-0 pt-0.5">
-                      <CitationList sourceIds={f.sourceIds} compact variant="flat" />
+                      <CitationList sourceIds={f.sourceIds} compact variant="flat" collapsible />
                     </dd>
                   </div>
                 );
@@ -380,9 +380,31 @@ export default function OverviewTab({
                     </span>
                     <p className="text-base font-semibold">{row.premise}</p>
                   </div>
-                  <div className="md:col-span-8 space-y-2">
-                    <p className="prose-measure text-ink-secondary">{row.reality}</p>
-                    <CitationList sourceIds={row.sourceIds} compact />
+                  <div className="md:col-span-8 space-y-2.5">
+                    {(() => {
+                      const segments = row.reality
+                        .split(
+                          /(?=However, 1930s|Caution on 978 Trent Terrace|Definitive resolution requires)/
+                        )
+                        .map((part) => part.trim())
+                        .filter(Boolean);
+                      if (segments.length <= 1) {
+                        return <p className="prose-measure text-ink-secondary">{row.reality}</p>;
+                      }
+                      return (
+                        <div className="space-y-2" data-testid="audit-structured-prose">
+                          {segments.map((segment) => (
+                            <p
+                              key={segment.slice(0, 32)}
+                              className="prose-measure text-ink-secondary"
+                            >
+                              {segment}
+                            </p>
+                          ))}
+                        </div>
+                      );
+                    })()}
+                    <CitationList sourceIds={row.sourceIds} compact collapsible />
                     {evidenceItems.length > 0 && (
                       <EvidencePills items={evidenceItems} onSelectImage={openOverviewEvidence} />
                     )}

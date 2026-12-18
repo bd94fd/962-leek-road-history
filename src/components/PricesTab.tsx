@@ -1181,7 +1181,7 @@ export default function PricesTab({
                             {row.area} · {row.epc}
                           </span>
                           {row.epcStatus === 'expired' && (
-                            <span className="inline-flex items-center px-1.5 py-0.5 rounded text-[11px] font-mono-ref font-semibold bg-potteries-brick/12 text-potteries-brick border border-potteries-brick/35">
+                            <span className="inline-flex items-center px-1.5 py-0.5 rounded text-xs font-mono-ref font-semibold bg-potteries-brick/12 text-potteries-brick border border-potteries-brick/35">
                               Expired{row.epcValidUntil ? ` (${row.epcValidUntil})` : ''}
                             </span>
                           )}
@@ -1199,7 +1199,7 @@ export default function PricesTab({
                       <td className="py-2.5 px-3 text-xs text-ink-secondary space-y-1">
                         <div>{row.notes}</div>
                         {extraSources.length > 0 && (
-                          <CitationList sourceIds={extraSources} compact />
+                          <CitationList sourceIds={extraSources} compact collapsible />
                         )}
                       </td>
                     </tr>
@@ -1254,7 +1254,7 @@ export default function PricesTab({
                         EPC {row.epc}
                       </span>
                       {row.epcStatus === 'expired' && (
-                        <span className="text-[11px] font-mono-ref font-semibold px-1.5 py-0.5 rounded bg-potteries-brick/12 text-potteries-brick border border-potteries-brick/35">
+                        <span className="text-xs font-mono-ref font-semibold px-1.5 py-0.5 rounded bg-potteries-brick/12 text-potteries-brick border border-potteries-brick/35">
                           Expired
                         </span>
                       )}
@@ -1283,7 +1283,9 @@ export default function PricesTab({
                     </div>
                   </dl>
                   <p className="text-copy-secondary text-ink-secondary">{row.notes}</p>
-                  {extraSources.length > 0 && <CitationList sourceIds={extraSources} compact />}
+                  {extraSources.length > 0 && (
+                    <CitationList sourceIds={extraSources} compact collapsible />
+                  )}
                 </article>
               );
             })}

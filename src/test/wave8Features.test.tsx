@@ -316,7 +316,7 @@ describe('Wave 8 UI components', () => {
     // Direct pointer drag on the wipe stage updates slider position and uses full-width adaptive bounds
     const stage = screen.getByTestId('comparison-wipe-stage');
     expect(stage.className).toContain('w-full');
-    expect(stage.className).toContain('md:max-h-[min(43vh,420px)]');
+    expect(stage.className).toContain('max-h-[min(58vh,540px)]');
     vi.spyOn(stage, 'getBoundingClientRect').mockReturnValue({
       left: 0,
       top: 0,
@@ -353,7 +353,7 @@ describe('Wave 8 UI components', () => {
     expect(screen.getByRole('button', { name: /^Now \(/i })).toBeTruthy();
     const toggleStage = screen.getByTestId('comparison-toggle-stage');
     expect(toggleStage.className).toContain('w-full');
-    expect(toggleStage.className).toContain('md:max-h-[min(43vh,420px)]');
+    expect(toggleStage.className).toContain('max-h-[min(58vh,540px)]');
 
     // Lightbox trigger works in Toggle mode
     await user.click(screen.getByRole('button', { name: /Full screen.*historic plate/i }));
