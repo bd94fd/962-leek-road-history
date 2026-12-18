@@ -6,6 +6,14 @@ import { CORRIDOR_CENTER } from '../data/corridorCenter';
 import { LANDMARK_INDEX, type LandmarkIndexEntry } from '../data/landmarkIndex';
 import type { GalleryItem } from '../data/types';
 import { LANDMARKS_BY_GALLERY_FILE } from '../utils/galleryFilters';
+import {
+  clusterProjectedPins,
+  computeSpiderfyPositions,
+  findCoincidentPinGroups,
+  getClusterRadiusForZoom,
+  type ProjectedPin,
+} from '../utils/mapClustering';
+import { prefersReducedMotion } from '../utils/motion';
 import { ResponsivePicture } from './ResponsivePicture';
 
 export interface GalleryMapViewProps {
@@ -31,6 +39,10 @@ function formatPinAriaLabel(shortTitle: string, count: number): string {
   return `${shortTitle} (${count} ${count === 1 ? 'plate' : 'plates'})`;
 }
 
+function formatClusterLabel(landmarkCount: number, plateCount: number): string {
+  return `${landmarkCount} ${landmarkCount === 1 ? 'landmark' : 'landmarks'} · ${plateCount} ${plateCount === 1 ? 'plate' : 'plates'}`;
+}
+
 function createPinIcon(count: number, isSelected: boolean): L.DivIcon {
   const bg = isSelected ? '#A63D2F' : '#1F4E5F';
   const ring = isSelected ? '0 0 0 3px rgba(166,61,47,0.28)' : '0 2px 6px rgba(0,0,0,0.28)';
@@ -40,6 +52,19 @@ function createPinIcon(count: number, isSelected: boolean): L.DivIcon {
     html: `<span aria-hidden="true" style="display:flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:9999px;background:${bg};color:#ffffff;font-family:var(--font-mono,monospace);font-size:12px;font-weight:700;border:2px solid #ffffff;box-shadow:${ring};cursor:pointer;">${label}</span>`,
     iconSize: [30, 30],
     iconAnchor: [15, 15],
+  });
+}
+
+function createClusterIcon(plateCount: number, hasSelected: boolean): L.DivIcon {
+  const bg = hasSelected ? '#A63D2F' : '#1F4E5F';
+  const outerRing = hasSelected ? 'rgba(166,61,47,0.28)' : 'rgba(31,78,95,0.24)';
+  const size = plateCount >= 100 ? 44 : 38;
+  const anchor = size / 2;
+  return L.divIcon({
+    className: 'gallery-map-cluster-icon',
+    html: `<span aria-hidden="true" style="display:flex;align-items:center;justify-content:center;width:${size}px;height:${size}px;border-radius:9999px;background:${bg};color:#ffffff;font-family:var(--font-mono,monospace);font-size:12px;font-weight:700;border:2.5px solid #ffffff;box-shadow:0 0 0 5px ${outerRing}, 0 2px 8px rgba(0,0,0,0.28);cursor:pointer;">${plateCount}</span>`,
+    iconSize: [size, size],
+    iconAnchor: [anchor, anchor],
   });
 }
 
@@ -66,12 +91,29 @@ export default function GalleryMapView({
   const mapContainerRef = useRef<HTMLDivElement | null>(null);
   const mapRef = useRef<L.Map | null>(null);
   const markersLayerRef = useRef<L.LayerGroup | null>(null);
+  const spiderfyLayerRef = useRef<L.LayerGroup | null>(null);
   const markerByIdRef = useRef<Map<string, L.Marker>>(new Map());
+  const clusterMetaByIdRef = useRef<
+    Map<
+      string,
+      {
+        marker: L.Marker;
+        plateCount: number;
+        landmarkIds: Set<string>;
+      }
+    >
+  >(new Map());
   const popupOpenerRef = useRef<PopupOpener | null>(null);
   const closePopupBtnRef = useRef<HTMLButtonElement | null>(null);
   const [selectedLandmarkId, setSelectedLandmarkId] = useState<string | null>(null);
   const selectedLandmarkIdRef = useRef<string | null>(selectedLandmarkId);
   selectedLandmarkIdRef.current = selectedLandmarkId;
+  const [mapZoom, setMapZoom] = useState<number | null>(null);
+  const mapZoomRef = useRef<number>(CORRIDOR_CENTER.zoom);
+  if (mapZoom !== null) {
+    mapZoomRef.current = mapZoom;
+  }
+  const [expandedClusterId, setExpandedClusterId] = useState<string | null>(null);
 
   const { groups, mappedPlateCount, unmappedPlateCount } = useMemo(() => {
     const grouped = new Map<string, GalleryItem[]>();
@@ -188,42 +230,89 @@ export default function GalleryMapView({
       maxZoom: 19,
     }).addTo(map);
 
+    const spiderfyGroup = L.layerGroup().addTo(map);
     const layerGroup = L.layerGroup().addTo(map);
     mapRef.current = map;
+    spiderfyLayerRef.current = spiderfyGroup;
     markersLayerRef.current = layerGroup;
 
+    const handleZoomEnd = () => {
+      const nextZoom = typeof map.getZoom === 'function' ? map.getZoom() : CORRIDOR_CENTER.zoom;
+      setMapZoom(nextZoom);
+      setExpandedClusterId(null);
+    };
+    map.on('zoomend', handleZoomEnd);
+
     return () => {
+      map.off('zoomend', handleZoomEnd);
       markerByIdRef.current.clear();
+      clusterMetaByIdRef.current.clear();
       map.remove();
       mapRef.current = null;
       markersLayerRef.current = null;
+      spiderfyLayerRef.current = null;
     };
   }, []);
 
-  // Build markers and auto-fit bounds whenever filtered groups change
+  // Auto-fit bounds whenever filtered groups change
   useEffect(() => {
     const map = mapRef.current;
-    const layerGroup = markersLayerRef.current;
-    if (!map || !layerGroup) return;
+    if (!map) return;
 
-    layerGroup.clearLayers();
-    markerByIdRef.current.clear();
+    setExpandedClusterId(null);
+
+    if (typeof map.invalidateSize === 'function') {
+      map.invalidateSize();
+    }
 
     if (groups.length === 0) {
       map.setView([CORRIDOR_CENTER.lat, CORRIDOR_CENTER.lon], CORRIDOR_CENTER.zoom);
+      setMapZoom(CORRIDOR_CENTER.zoom);
       return;
     }
 
-    const boundsPoints: [number, number][] = [];
-    for (const group of groups) {
+    if (!selectedLandmarkIdRef.current) {
+      if (groups.length === 1) {
+        map.setView([groups[0].landmark.lat, groups[0].landmark.lon], 16);
+      } else {
+        const boundsPoints: [number, number][] = groups.map((g) => [
+          g.landmark.lat,
+          g.landmark.lon,
+        ]);
+        map.fitBounds(L.latLngBounds(boundsPoints), {
+          padding: [32, 32],
+          maxZoom: 16,
+        });
+      }
+      setMapZoom(typeof map.getZoom === 'function' ? map.getZoom() : CORRIDOR_CENTER.zoom);
+    }
+  }, [groups]);
+
+  // Build clustered / spiderfied markers whenever groups, zoom, or expanded cluster changes
+  useEffect(() => {
+    const map = mapRef.current;
+    const layerGroup = markersLayerRef.current;
+    const spiderfyGroup = spiderfyLayerRef.current;
+    if (!map || !layerGroup || mapZoom === null) return;
+
+    layerGroup.clearLayers();
+    spiderfyGroup?.clearLayers();
+    markerByIdRef.current.clear();
+    clusterMetaByIdRef.current.clear();
+
+    if (groups.length === 0) {
+      return;
+    }
+
+    const mountSinglePin = (group: LandmarkGroup, overrideLatLng?: [number, number]) => {
       const { landmark, plates } = group;
-      boundsPoints.push([landmark.lat, landmark.lon]);
       const isSelected = landmark.id === selectedLandmarkIdRef.current;
       const ariaLabel = formatPinAriaLabel(landmark.shortTitle, plates.length);
-      const marker = L.marker([landmark.lat, landmark.lon], {
+      const marker = L.marker(overrideLatLng ?? [landmark.lat, landmark.lon], {
         icon: createPinIcon(plates.length, isSelected),
         title: ariaLabel,
         alt: ariaLabel,
+        zIndexOffset: isSelected ? 400 : 100,
       });
 
       marker.on('click', () => {
@@ -244,25 +333,161 @@ export default function GalleryMapView({
       marker.addTo(layerGroup);
       syncGalleryMarkerA11y(marker, landmark.shortTitle, plates.length, isSelected);
       markerByIdRef.current.set(landmark.id, marker);
+    };
+
+    const canProject =
+      typeof map.latLngToLayerPoint === 'function' && typeof map.layerPointToLatLng === 'function';
+
+    if (!canProject) {
+      for (const group of groups) {
+        mountSinglePin(group);
+      }
+      return;
     }
 
-    if (typeof map.invalidateSize === 'function') {
-      map.invalidateSize();
+    const projected: ProjectedPin<LandmarkGroup>[] = groups.map((group) => {
+      const pt = map.latLngToLayerPoint([group.landmark.lat, group.landmark.lon]);
+      return {
+        id: group.landmark.id,
+        lat: group.landmark.lat,
+        lon: group.landmark.lon,
+        x: pt.x,
+        y: pt.y,
+        item: group,
+      };
+    });
+
+    const spiderfyGroupPins = (
+      hub: { lat: number; lon: number; x: number; y: number },
+      pins: ProjectedPin<LandmarkGroup>[],
+      minRadiusPx: number,
+      dashArray: string
+    ) => {
+      const offsets = computeSpiderfyPositions({ x: hub.x, y: hub.y }, pins.length, minRadiusPx);
+      pins.forEach((pin, idx) => {
+        const offset = offsets[idx];
+        const fannedLatLng = map.layerPointToLatLng(L.point(offset.x, offset.y));
+        if (spiderfyGroup) {
+          L.polyline(
+            [
+              [hub.lat, hub.lon],
+              [fannedLatLng.lat, fannedLatLng.lng],
+            ],
+            {
+              color: '#57524C',
+              weight: 1.5,
+              dashArray,
+              opacity: 0.8,
+            }
+          ).addTo(spiderfyGroup);
+        }
+        mountSinglePin(pin.item, [fannedLatLng.lat, fannedLatLng.lng]);
+      });
+    };
+
+    const radius = getClusterRadiusForZoom(mapZoom);
+    if (radius === 0) {
+      const { coincidentGroups, standalonePins } = findCoincidentPinGroups(projected, 5);
+      for (const pin of standalonePins) {
+        mountSinglePin(pin.item);
+      }
+      for (const groupPins of coincidentGroups) {
+        const cx = groupPins.reduce((acc, p) => acc + p.x, 0) / groupPins.length;
+        const cy = groupPins.reduce((acc, p) => acc + p.y, 0) / groupPins.length;
+        const hubLat = groupPins.reduce((acc, p) => acc + p.lat, 0) / groupPins.length;
+        const hubLon = groupPins.reduce((acc, p) => acc + p.lon, 0) / groupPins.length;
+        spiderfyGroupPins({ lat: hubLat, lon: hubLon, x: cx, y: cy }, groupPins, 32, '3 3');
+      }
+      return;
     }
 
-    if (!selectedLandmarkIdRef.current) {
-      if (boundsPoints.length === 1) {
-        map.setView(boundsPoints[0], 16);
+    const nodes = clusterProjectedPins(projected, radius);
+    for (const node of nodes) {
+      if (node.kind === 'single') {
+        mountSinglePin(node.pin.item);
+      } else if (expandedClusterId === node.id) {
+        spiderfyGroupPins(
+          { lat: node.lat, lon: node.lon, x: node.x, y: node.y },
+          node.pins,
+          34,
+          '4 3'
+        );
       } else {
-        map.fitBounds(L.latLngBounds(boundsPoints), {
-          padding: [32, 32],
-          maxZoom: 16,
+        const landmarkCount = node.pins.length;
+        const plateCount = node.pins.reduce((sum, p) => sum + p.item.plates.length, 0);
+        const landmarkIds = new Set(node.pins.map((p) => p.id));
+        const hasSelected =
+          selectedLandmarkIdRef.current !== null && landmarkIds.has(selectedLandmarkIdRef.current);
+        const summary = formatClusterLabel(landmarkCount, plateCount);
+        const actionHint = mapZoom >= 17 ? 'expand' : 'zoom in';
+        const tooltipLabel = `${summary} — click to ${actionHint}`;
+        const ariaLabel = `${summary} — press Enter to ${actionHint}`;
+
+        const clusterMarker = L.marker([node.lat, node.lon], {
+          icon: createClusterIcon(plateCount, hasSelected),
+          title: tooltipLabel,
+          alt: ariaLabel,
+          zIndexOffset: hasSelected ? 350 : 250,
+        });
+        clusterMarker.bindTooltip?.(tooltipLabel, { direction: 'top', offset: [0, -20] });
+
+        const activateCluster = () => {
+          const currentZoom = mapZoomRef.current;
+          if (currentZoom >= 17) {
+            setExpandedClusterId(node.id);
+            return;
+          }
+          const animate = !prefersReducedMotion();
+          const hasSpread = node.pins.some(
+            (p) =>
+              Math.abs(p.lat - node.pins[0].lat) > 1e-5 || Math.abs(p.lon - node.pins[0].lon) > 1e-5
+          );
+          if (hasSpread && typeof map.fitBounds === 'function') {
+            map.fitBounds(
+              L.latLngBounds(node.pins.map((p) => [p.lat, p.lon] as [number, number])),
+              {
+                padding: [48, 48],
+                maxZoom: 17,
+                animate,
+              }
+            );
+            const afterZoom = typeof map.getZoom === 'function' ? map.getZoom() : currentZoom;
+            if (afterZoom <= currentZoom && typeof map.setView === 'function') {
+              map.setView([node.lat, node.lon], Math.min(17, currentZoom + 2), { animate });
+            }
+          } else if (typeof map.setView === 'function') {
+            map.setView([node.lat, node.lon], Math.min(17, currentZoom + 2), { animate });
+          }
+        };
+
+        clusterMarker.on('click', activateCluster);
+        clusterMarker.on('keydown', (leafletEvent: L.LeafletKeyboardEvent) => {
+          const orig = (leafletEvent as { originalEvent?: globalThis.KeyboardEvent })
+            ?.originalEvent;
+          if (!orig) return;
+          if (orig.key === 'Enter' || orig.key === ' ' || orig.key === 'Spacebar') {
+            orig.preventDefault();
+            orig.stopPropagation();
+            activateCluster();
+          }
+        });
+        clusterMarker.addTo(layerGroup);
+        const el = clusterMarker.getElement?.();
+        if (el) {
+          el.setAttribute('role', 'button');
+          el.setAttribute('tabindex', '0');
+          el.setAttribute('aria-label', ariaLabel);
+        }
+        clusterMetaByIdRef.current.set(node.id, {
+          marker: clusterMarker,
+          plateCount,
+          landmarkIds,
         });
       }
     }
-  }, [groups]);
+  }, [groups, mapZoom, expandedClusterId]);
 
-  // Update live marker icons and aria-pressed in place on selection change
+  // Update live marker and cluster icons in place on selection change
   useEffect(() => {
     for (const { landmark, plates } of groups) {
       const marker = markerByIdRef.current.get(landmark.id);
@@ -270,6 +495,10 @@ export default function GalleryMapView({
       const isSelected = landmark.id === selectedLandmarkId;
       marker.setIcon(createPinIcon(plates.length, isSelected));
       syncGalleryMarkerA11y(marker, landmark.shortTitle, plates.length, isSelected);
+    }
+    for (const meta of clusterMetaByIdRef.current.values()) {
+      const hasSelected = selectedLandmarkId !== null && meta.landmarkIds.has(selectedLandmarkId);
+      meta.marker.setIcon(createClusterIcon(meta.plateCount, hasSelected));
     }
   }, [groups, selectedLandmarkId]);
 
@@ -429,7 +658,10 @@ export default function GalleryMapView({
                   onClick={(event) => {
                     popupOpenerRef.current = { kind: 'chip', element: event.currentTarget };
                     setSelectedLandmarkId(landmark.id);
-                    mapRef.current?.setView([landmark.lat, landmark.lon], 16);
+                    setExpandedClusterId(null);
+                    mapRef.current?.setView([landmark.lat, landmark.lon], 18, {
+                      animate: !prefersReducedMotion(),
+                    });
                   }}
                   className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 min-h-[44px] sm:min-h-[32px] rounded-full text-xs font-medium border cursor-pointer transition-colors ${
                     active

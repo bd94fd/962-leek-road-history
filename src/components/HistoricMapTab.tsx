@@ -159,7 +159,11 @@ import { ResponsivePicture } from './ResponsivePicture';
 import { SearchInput } from './SearchInput';
 import { SearchMatchBanner } from './SearchMatchBanner';
 import { SplitCurtainSlider } from './SplitCurtainSlider';
-import { SpyglassLensOverlay } from './SpyglassLensOverlay';
+import {
+  clampSpyglassLens,
+  getResponsiveSpyglassPresets,
+  SpyglassLensOverlay,
+} from './SpyglassLensOverlay';
 import { StepperControls } from './StepperControls';
 
 interface HistoricMapTabProps {
@@ -2212,15 +2216,80 @@ function HistoricMapTab({
     [applyHistoricSplitClip]
   );
 
+  const [mapViewportSize, setMapViewportSize] = useState<{ width: number; height: number }>({
+    width: 640,
+    height: 480,
+  });
+
+  useEffect(() => {
+    const el = mapWrapperRef.current;
+    if (!el || typeof window === 'undefined') return undefined;
+    const syncSize = () => {
+      const rect = el.getBoundingClientRect();
+      if (rect.width > 0 && rect.height > 0) {
+        setMapViewportSize((prev) =>
+          prev.width === Math.round(rect.width) && prev.height === Math.round(rect.height)
+            ? prev
+            : { width: Math.round(rect.width), height: Math.round(rect.height) }
+        );
+      }
+    };
+    syncSize();
+    window.addEventListener('resize', syncSize);
+    let observer: ResizeObserver | null = null;
+    if (typeof ResizeObserver !== 'undefined') {
+      observer = new ResizeObserver(syncSize);
+      observer.observe(el);
+    }
+    return () => {
+      window.removeEventListener('resize', syncSize);
+      observer?.disconnect();
+    };
+  }, []);
+
+  const spyglassPresets = useMemo(
+    () => getResponsiveSpyglassPresets(mapViewportSize.width, mapViewportSize.height),
+    [mapViewportSize.width, mapViewportSize.height]
+  );
+
+  const handleSelectSpyglassPreset = useCallback(
+    (radius: number) => {
+      const rect = mapWrapperRef.current?.getBoundingClientRect();
+      const width = rect && rect.width > 0 ? rect.width : mapViewportSize.width;
+      const height = rect && rect.height > 0 ? rect.height : mapViewportSize.height;
+      const next = clampSpyglassLens(
+        {
+          ...spyglassLensRef.current,
+          radius,
+        },
+        width,
+        height
+      );
+      spyglassLensRef.current = next;
+      setSpyglassLens(next);
+      applyHistoricSplitClip(undefined, next);
+    },
+    [applyHistoricSplitClip, mapViewportSize.height, mapViewportSize.width]
+  );
+
   const handleSelectComparisonMode = useCallback((nextMode: ComparisonMode) => {
     if (nextMode === 'spyglass' && mapWrapperRef.current) {
       const rect = mapWrapperRef.current.getBoundingClientRect();
       if (rect.width > 0 && rect.height > 0) {
-        const centered: SpyglassLensCoords = {
-          x: Math.round(rect.width / 2),
-          y: Math.round(rect.height / 2),
-          radius: spyglassLensRef.current.radius,
-        };
+        const presets = getResponsiveSpyglassPresets(rect.width, rect.height);
+        const mediumRadius = presets[1].radius;
+        const currentRadius = spyglassLensRef.current.radius;
+        const nextRadius =
+          currentRadius === 120 || currentRadius > presets[2].radius ? mediumRadius : currentRadius;
+        const centered = clampSpyglassLens(
+          {
+            x: Math.round(rect.width / 2),
+            y: Math.round(rect.height / 2),
+            radius: nextRadius,
+          },
+          rect.width,
+          rect.height
+        );
         spyglassLensRef.current = centered;
         setSpyglassLens(centered);
       }
@@ -3504,14 +3573,45 @@ function HistoricMapTab({
                 onCommitOpacity={handleCommitOpacity}
               />
             ) : comparisonMode === 'spyglass' ? (
-              <span
-                data-testid="map-comparison-summary"
-                className="inline-flex flex-wrap items-baseline gap-x-1 gap-y-0.5 text-xs font-medium leading-snug text-ink-primary"
-              >
-                <strong className="text-potteries-brick">Lens: {activeHistoricBadgeLabel}</strong>
-                <span>over</span>
-                <strong>Base: {activeBaseBadgeLabel}</strong>
-              </span>
+              <div className="flex flex-wrap items-center gap-2 min-w-0">
+                <span
+                  data-testid="map-comparison-summary"
+                  className="inline-flex flex-wrap items-baseline gap-x-1 gap-y-0.5 text-xs font-medium leading-snug text-ink-primary"
+                >
+                  <strong className="text-potteries-brick">Lens: {activeHistoricBadgeLabel}</strong>
+                  <span>over</span>
+                  <strong>Base: {activeBaseBadgeLabel}</strong>
+                </span>
+                {/* biome-ignore lint/a11y/useSemanticElements: compact toolbar preset buttons use ARIA group */}
+                <div
+                  role="group"
+                  aria-label="Spyglass lens size"
+                  className="inline-flex items-center gap-0.5 p-0.5 rounded-full bg-surface-muted border border-control-border shrink-0"
+                >
+                  <span className="hidden sm:inline pl-2 pr-1 text-xs font-semibold text-ink-secondary">
+                    Size
+                  </span>
+                  {spyglassPresets.map((preset) => {
+                    const active = Math.abs(spyglassLens.radius - preset.radius) <= 10;
+                    return (
+                      <button
+                        key={preset.id}
+                        type="button"
+                        aria-pressed={active}
+                        aria-label={`${preset.label} spyglass lens (${preset.radius}px radius)`}
+                        onClick={() => handleSelectSpyglassPreset(preset.radius)}
+                        className={`px-3 py-1 min-h-[44px] sm:min-h-[32px] rounded-full text-xs font-semibold transition-colors cursor-pointer ${
+                          active
+                            ? 'bg-potteries-brick text-white shadow-card'
+                            : 'text-ink-primary hover:bg-white/70'
+                        }`}
+                      >
+                        {preset.label}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
             ) : (
               <span
                 data-testid="map-comparison-summary"
@@ -5422,7 +5522,7 @@ function HistoricMapTab({
                 Matching Map Layers, Aerial Viewpoints &amp; Local Plates (
                 {totalMatchingLayersAndPlates})
               </p>
-              <span className="text-[11px] font-mono-ref text-ink-secondary">
+              <span className="text-xs font-mono-ref text-ink-secondary">
                 Click any match to activate on the map
               </span>
             </div>

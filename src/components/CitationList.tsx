@@ -36,6 +36,18 @@ function summarizeTiers(records: SourceRecord[]): string {
   return parts.join(', ');
 }
 
+function splitTrailingWord(label: string): { prefix: string; trailing: string } {
+  const trimmed = label.trimEnd();
+  const lastSpaceIdx = trimmed.lastIndexOf(' ');
+  if (lastSpaceIdx === -1) {
+    return { prefix: '', trailing: trimmed };
+  }
+  return {
+    prefix: trimmed.slice(0, lastSpaceIdx + 1),
+    trailing: trimmed.slice(lastSpaceIdx + 1),
+  };
+}
+
 export function CitationList({
   sourceIds,
   compact = false,
@@ -113,7 +125,7 @@ export function CitationList({
     // biome-ignore lint/a11y/noStaticElementInteractions: listens for Escape bubbled from interactive disclosure buttons inside
     <span
       onKeyDown={handleKeyDown}
-      className={`flex flex-col gap-1.5 w-full max-w-full min-w-0 text-xs ${
+      className={`@container flex flex-col gap-1.5 w-full max-w-full min-w-0 text-xs ${
         compact ? 'leading-snug' : 'leading-normal'
       } font-mono-ref text-ink-secondary`}
     >
@@ -147,14 +159,15 @@ export function CitationList({
             const isCopied = copiedId === id;
             const notePanelId = `${instanceId}-note-${id}`;
             const nonLinkLabel = src.archiveRef ? `${src.label} [${src.archiveRef}]` : src.label;
+            const { prefix: labelPrefix, trailing: labelTrailing } = splitTrailingWord(src.label);
 
             return (
               <span
                 key={id}
                 className={
                   variant === 'flat'
-                    ? 'flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1.5 sm:gap-2 w-full max-w-full min-w-0 py-0.5'
-                    : 'flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1.5 sm:gap-2 w-full max-w-full min-w-0 rounded-lg bg-surface-muted/75 border border-border-hairline px-2.5 py-1.5'
+                    ? 'flex flex-col @[520px]:flex-row @[520px]:items-center @[520px]:justify-between gap-1.5 @[520px]:gap-2 w-full max-w-full min-w-0 py-0.5'
+                    : 'flex flex-col @[520px]:flex-row @[520px]:items-center @[520px]:justify-between gap-1.5 @[520px]:gap-2 w-full max-w-full min-w-0 rounded-lg bg-surface-muted/75 border border-border-hairline px-2.5 py-1.5'
                 }
               >
                 {src.url ? (
@@ -166,11 +179,25 @@ export function CitationList({
                     className="inline-flex items-center min-h-[36px] sm:min-h-[28px] min-w-[36px] sm:min-w-[28px] flex-1 text-left text-blue-brick hover:text-potteries-brick hover:underline transition-colors whitespace-normal wrap-break-word"
                   >
                     <span className="min-w-0 whitespace-normal wrap-break-word">
-                      {src.label}
-                      <ExternalLink
-                        className="inline-block w-3 h-3 ml-1 align-[-0.1em] shrink-0"
-                        aria-hidden="true"
-                      />
+                      {labelPrefix}
+                      {labelTrailing.length <= 24 ? (
+                        <span className="whitespace-nowrap">
+                          {labelTrailing}
+                          <ExternalLink
+                            className="inline-block w-3 h-3 ml-1 align-[-0.1em] shrink-0"
+                            aria-hidden="true"
+                          />
+                        </span>
+                      ) : (
+                        <>
+                          {labelTrailing}
+                          {'\u00A0'}
+                          <ExternalLink
+                            className="inline-block w-3 h-3 align-[-0.1em] shrink-0"
+                            aria-hidden="true"
+                          />
+                        </>
+                      )}
                     </span>
                     <span className="sr-only"> (opens in new tab)</span>
                   </a>
@@ -185,7 +212,7 @@ export function CitationList({
                   </span>
                 )}
 
-                <span className="flex flex-wrap items-center justify-between sm:justify-end gap-1.5 shrink-0">
+                <span className="flex flex-wrap items-center justify-between @[520px]:justify-end gap-1.5 min-w-0 max-w-full">
                   <span
                     className={`px-1.5 py-0.5 rounded text-xs uppercase tracking-wider font-sans font-semibold shrink-0 ${tier.className}`}
                   >
@@ -202,7 +229,7 @@ export function CitationList({
                         className="print-hidden shrink-0 inline-flex items-center justify-center gap-1 min-h-[36px] sm:min-h-[28px] min-w-[36px] sm:min-w-[28px] px-2 py-1 sm:px-1.5 sm:py-0.5 rounded border text-xs font-normal bg-white text-blue-brick border-border-interactive hover:bg-surface-muted transition-colors cursor-pointer"
                       >
                         <BookOpen className="w-3 h-3 shrink-0" aria-hidden="true" />
-                        <span className="hidden sm:inline">Sources</span>
+                        <span className="hidden @[340px]:inline">Sources</span>
                       </button>
                     )}
 

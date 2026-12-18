@@ -713,7 +713,7 @@ export default function ImageComparisonViewer({
 
             <span
               data-testid="comparison-site-counter"
-              className="px-2 py-1 rounded-lg bg-paper-bg border border-border-hairline text-[11px] font-mono-ref font-semibold text-ink-secondary tabular-nums whitespace-nowrap shrink-0"
+              className="px-2 py-1 rounded-lg bg-paper-bg border border-border-hairline text-xs font-mono-ref font-semibold text-ink-secondary tabular-nums whitespace-nowrap shrink-0"
             >
               {activeIndex + 1} / {totalPairs}
             </span>
@@ -811,7 +811,7 @@ export default function ImageComparisonViewer({
                     type="button"
                     aria-pressed={plateFit === 'contain'}
                     onClick={() => setPlateFit('contain')}
-                    className={`px-2 h-8 rounded-lg text-[11px] font-semibold cursor-pointer transition-colors ${
+                    className={`px-2 h-8 rounded-lg text-xs font-semibold cursor-pointer transition-colors ${
                       plateFit === 'contain'
                         ? 'bg-blue-brick text-white'
                         : 'text-ink-primary hover:bg-surface-muted'
@@ -823,7 +823,7 @@ export default function ImageComparisonViewer({
                     type="button"
                     aria-pressed={plateFit === 'cover'}
                     onClick={() => setPlateFit('cover')}
-                    className={`px-2 h-8 rounded-lg text-[11px] font-semibold cursor-pointer transition-colors ${
+                    className={`px-2 h-8 rounded-lg text-xs font-semibold cursor-pointer transition-colors ${
                       plateFit === 'cover'
                         ? 'bg-blue-brick text-white'
                         : 'text-ink-primary hover:bg-surface-muted'
@@ -854,7 +854,7 @@ export default function ImageComparisonViewer({
                   type="button"
                   onClick={handleZoomReset}
                   disabled={!isZoomed}
-                  className="inline-flex items-center gap-1 px-2 h-8 rounded-lg text-[11px] font-mono-ref font-semibold text-ink-primary hover:bg-surface-muted disabled:opacity-60 cursor-pointer tabular-nums"
+                  className="inline-flex items-center gap-1 px-2 h-8 rounded-lg text-xs font-mono-ref font-semibold text-ink-primary hover:bg-surface-muted disabled:opacity-60 cursor-pointer tabular-nums"
                 >
                   {isZoomed && <RotateCcw className="w-3 h-3" aria-hidden="true" />}
                   <span>{Math.round(scale * 100)}%</span>
@@ -1010,7 +1010,7 @@ export default function ImageComparisonViewer({
                         ) : null}
                       </span>
                       <span className="min-w-0 flex-1 space-y-0.5">
-                        <span className="block text-[10px] font-mono-ref font-semibold text-potteries-brick">
+                        <span className="block text-xs font-mono-ref font-semibold text-potteries-brick">
                           #{pairIdx + 1} · {pair.location}
                         </span>
                         <span className="block text-xs font-semibold text-ink-primary line-clamp-2 leading-snug">
@@ -1030,7 +1030,7 @@ export default function ImageComparisonViewer({
       <article className="bg-white rounded-2xl border border-border-hairline p-3 sm:p-4 space-y-2.5 sm:space-y-3 shadow-card">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="min-w-0">
-            <p className="hidden sm:block text-[11px] font-mono-ref uppercase tracking-wider text-potteries-brick truncate">
+            <p className="hidden sm:block text-xs font-mono-ref uppercase tracking-wider text-potteries-brick truncate">
               {activePair.location}
             </p>
             <h4 className="text-base sm:text-xl font-bold text-ink-primary leading-tight">
@@ -1061,13 +1061,13 @@ export default function ImageComparisonViewer({
                   className="w-full mx-auto flex flex-wrap items-center justify-between gap-x-4 gap-y-1 px-1 text-xs font-mono-ref"
                 >
                   <span className="inline-flex items-baseline gap-1.5 text-ink-primary">
-                    <span className="px-1.5 py-0.5 rounded bg-potteries-brick text-white text-[10px] font-semibold uppercase tracking-wider shrink-0">
+                    <span className="px-1.5 py-0.5 rounded bg-potteries-brick text-white text-xs font-semibold uppercase tracking-wider shrink-0">
                       Then
                     </span>
                     <span className="font-semibold">{beforeDisplayLabel}</span>
                   </span>
                   <span className="inline-flex items-baseline gap-1.5 text-ink-primary">
-                    <span className="px-1.5 py-0.5 rounded bg-blue-brick text-white text-[10px] font-semibold uppercase tracking-wider shrink-0">
+                    <span className="px-1.5 py-0.5 rounded bg-blue-brick text-white text-xs font-semibold uppercase tracking-wider shrink-0">
                       Now
                     </span>
                     <span className="font-semibold">{afterDisplayLabel}</span>
@@ -1224,13 +1224,13 @@ export default function ImageComparisonViewer({
                   className="w-full mx-auto flex flex-wrap items-center justify-between gap-x-4 gap-y-1 px-1 text-xs font-mono-ref"
                 >
                   <span className="inline-flex items-baseline gap-1.5 text-ink-primary">
-                    <span className="px-1.5 py-0.5 rounded bg-potteries-brick text-white text-[10px] font-semibold uppercase tracking-wider shrink-0">
+                    <span className="px-1.5 py-0.5 rounded bg-potteries-brick text-white text-xs font-semibold uppercase tracking-wider shrink-0">
                       Then
                     </span>
                     <span className="font-semibold">{beforeDisplayLabel}</span>
                   </span>
                   <span className="inline-flex items-baseline gap-1.5 text-ink-primary">
-                    <span className="px-1.5 py-0.5 rounded bg-blue-brick text-white text-[10px] font-semibold uppercase tracking-wider shrink-0">
+                    <span className="px-1.5 py-0.5 rounded bg-blue-brick text-white text-xs font-semibold uppercase tracking-wider shrink-0">
                       Now
                     </span>
                     <span className="font-semibold">{afterDisplayLabel}</span>

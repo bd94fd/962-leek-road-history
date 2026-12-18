@@ -624,7 +624,7 @@ const GalleryView = memo(function GalleryView({
                     <SlidersHorizontal className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                     <span>Filters &amp; sort</span>
                     {activeSecondaryFilterCount > 0 && (
-                      <span className="inline-flex items-center justify-center min-w-[18px] h-[18px] px-1 rounded-full bg-potteries-brick text-white text-[10px] font-mono-ref tabular-nums">
+                      <span className="inline-flex items-center justify-center min-w-[20px] h-[20px] px-1 rounded-full bg-potteries-brick text-white text-xs font-mono-ref tabular-nums">
                         {activeSecondaryFilterCount}
                       </span>
                     )}
@@ -820,7 +820,7 @@ const GalleryView = memo(function GalleryView({
                     Reset all
                   </button>
                 ) : (
-                  <span className="text-[11px] font-mono-ref tabular-nums text-ink-secondary">
+                  <span className="text-xs font-mono-ref tabular-nums text-ink-secondary">
                     {filteredGallery.length} of {GALLERY_ITEMS.length} pictures
                   </span>
                 )}
@@ -1051,7 +1051,7 @@ const GalleryView = memo(function GalleryView({
                         </span>
                         <span
                           title={licenceBadge}
-                          className="text-[10px] font-mono-ref px-1.5 py-0.5 rounded bg-paper-bg text-ink-secondary border border-border-hairline whitespace-nowrap shrink-0"
+                          className="text-xs font-mono-ref px-1.5 py-0.5 rounded bg-paper-bg text-ink-secondary border border-border-hairline whitespace-nowrap shrink-0"
                         >
                           {licenceBadge}
                         </span>
@@ -1074,7 +1074,7 @@ const GalleryView = memo(function GalleryView({
                             e.stopPropagation();
                             togglePlate(item.file);
                           }}
-                          className={`inline-flex items-center gap-1 px-2 py-1 min-h-[44px] sm:min-h-[30px] rounded-md border text-[11px] font-semibold whitespace-nowrap cursor-pointer transition-colors ${
+                          className={`inline-flex items-center gap-1 px-2 py-1 min-h-[44px] sm:min-h-[30px] rounded-md border text-xs font-semibold whitespace-nowrap cursor-pointer transition-colors ${
                             isPlateSaved(item.file)
                               ? 'bg-potteries-brick text-white border-potteries-brick'
                               : 'bg-paper-bg text-ink-primary border-control-border hover:bg-surface-muted'
@@ -1091,7 +1091,7 @@ const GalleryView = memo(function GalleryView({
                               e.stopPropagation();
                               setComparePair(comparisonPair.id);
                             }}
-                            className="inline-flex items-center gap-1 px-2 py-1 min-h-[44px] sm:min-h-[30px] rounded-md bg-potteries-brick/10 text-potteries-brick border border-potteries-brick/75 hover:bg-potteries-brick hover:text-white text-[11px] font-semibold whitespace-nowrap cursor-pointer transition-colors"
+                            className="inline-flex items-center gap-1 px-2 py-1 min-h-[44px] sm:min-h-[30px] rounded-md bg-potteries-brick/10 text-potteries-brick border border-potteries-brick/75 hover:bg-potteries-brick hover:text-white text-xs font-semibold whitespace-nowrap cursor-pointer transition-colors"
                           >
                             <SquareAxisVertical className="w-3 h-3 shrink-0" aria-hidden="true" />
                             <span>Compare</span>
@@ -1105,7 +1105,7 @@ const GalleryView = memo(function GalleryView({
                               e.stopPropagation();
                               onJumpToMap(landmarkId);
                             }}
-                            className="inline-flex items-center gap-1 px-2 py-1 min-h-[44px] sm:min-h-[30px] rounded-md bg-[#1F4E5F]/10 text-[#1F4E5F] border border-[#1F4E5F]/75 hover:bg-[#1F4E5F] hover:text-white text-[11px] font-semibold whitespace-nowrap cursor-pointer transition-colors"
+                            className="inline-flex items-center gap-1 px-2 py-1 min-h-[44px] sm:min-h-[30px] rounded-md bg-[#1F4E5F]/10 text-[#1F4E5F] border border-[#1F4E5F]/75 hover:bg-[#1F4E5F] hover:text-white text-xs font-semibold whitespace-nowrap cursor-pointer transition-colors"
                           >
                             <MapPin className="w-3 h-3 shrink-0" aria-hidden="true" />
                             <span>Map</span>
@@ -1114,7 +1114,7 @@ const GalleryView = memo(function GalleryView({
                         {!comparisonPair && !(landmarkId && onJumpToMap) && (
                           <span
                             aria-hidden="true"
-                            className="ml-auto inline-flex items-center gap-1 text-[11px] font-medium text-ink-secondary group-hover:text-potteries-brick transition-colors pointer-events-none"
+                            className="ml-auto inline-flex items-center gap-1 text-xs font-medium text-ink-secondary group-hover:text-potteries-brick transition-colors pointer-events-none"
                           >
                             <span>View plate</span>
                           </span>

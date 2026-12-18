@@ -187,10 +187,10 @@ export function SplitCurtainSlider({
       data-split-percent={value}
       className="absolute inset-0 z-20 pointer-events-none select-none"
     >
-      <span className="absolute top-3 left-14 max-w-[calc(50%-3.75rem)] sm:max-w-[42%] truncate px-2.5 sm:px-3 py-1 rounded-full bg-ink-primary/85 text-paper-bg text-[11px] sm:text-xs font-semibold shadow-floating backdrop-blur-xs border border-white/20">
+      <span className="hidden sm:inline-block absolute top-3 left-14 max-w-[42%] truncate px-3 py-1 rounded-full bg-ink-primary/85 text-paper-bg text-xs font-semibold shadow-floating backdrop-blur-xs border border-white/20">
         {leftLabel}
       </span>
-      <span className="absolute top-3 right-3 max-w-[calc(50%-1.25rem)] sm:max-w-[42%] truncate px-2.5 sm:px-3 py-1 rounded-full bg-paper-bg/95 text-ink-primary text-[11px] sm:text-xs font-semibold shadow-floating border border-border-hairline">
+      <span className="hidden sm:inline-block absolute top-3 right-3 max-w-[42%] truncate px-3 py-1 rounded-full bg-paper-bg/95 text-ink-primary text-xs font-semibold shadow-floating border border-border-hairline">
         {rightLabel}
       </span>
 

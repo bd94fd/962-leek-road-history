@@ -6,12 +6,16 @@ import { GALLERY_ITEMS } from '../data/galleryData';
 import { VIDEOS } from '../data/overviewData';
 import { TIMELINE_SPATIAL_LAYERS } from '../data/timelineSpatialLayers';
 import { getOverviewVideoId } from '../utils/recordIds';
+import ChecklistTab from './ChecklistTab';
+import { CitationList } from './CitationList';
 import ExploreTab from './ExploreTab';
 import GalleryView from './GalleryView';
 import { HorizontalScrollStrip } from './HorizontalScrollStrip';
 import LightboxModal from './LightboxModal';
 import OverviewTab from './OverviewTab';
 import PricesTab from './PricesTab';
+import { PrintModeContext } from './PrintModeContext';
+import { SourceNavigationContext } from './SourceNavigationContext';
 import TerraceTab from './TerraceTab';
 import TimelineTab from './TimelineTab';
 
@@ -642,5 +646,107 @@ describe('Visual presentation & mobile ergonomics refinements', () => {
     expect(heroImg).toBeTruthy();
     expect(heroImg?.className).toContain('object-contain');
     expect(heroImg?.className).not.toContain('object-cover');
+  });
+
+  it('sizes all 9 ChecklistTab Research notes textareas to two rows with min-h-[48px] and sm:pl-12 wrapper', () => {
+    const { container } = render(<ChecklistTab />);
+    const textareas = Array.from(container.querySelectorAll('textarea'));
+    expect(textareas.length).toBe(9);
+    for (const ta of textareas) {
+      expect(ta.getAttribute('rows')).toBe('2');
+      expect(ta.className).toContain('min-h-[48px]');
+      const wrapper = ta.parentElement;
+      expect(wrapper).toBeTruthy();
+      expect(wrapper?.className).toContain('sm:pl-12');
+      expect(wrapper?.className.split(/\s+/)).not.toContain('pl-12');
+    }
+  });
+
+  it('uses container queries, compact Sources button label, and non-orphan icon markup in CitationList', () => {
+    const { container } = render(
+      <SourceNavigationContext value={vi.fn()}>
+        <CitationList sourceIds={['hmlr_price_paid']} />
+      </SourceNavigationContext>
+    );
+
+    const outer = container.firstElementChild as HTMLElement;
+    expect(outer.className).toContain('@container');
+
+    const row = outer.querySelector('[id$="-list"] > span');
+    expect(row?.className).toContain('@[520px]:flex-row');
+    expect(row?.className).not.toContain('sm:flex-row');
+
+    const sourcesBtn = screen.getByRole('button', { name: /Inspect .* in Sources/i });
+    const sourcesLabel = within(sourcesBtn).getByText('Sources');
+    expect(sourcesLabel.className).toContain('hidden');
+    expect(sourcesLabel.className).toContain('@[340px]:inline');
+    expect(sourcesLabel.className).not.toContain('sm:inline');
+
+    const link = screen.getByRole('link', { name: /HM Land Registry/i });
+    const nowrapJoin = link.querySelector('span.whitespace-nowrap');
+    expect(nowrapJoin).toBeTruthy();
+    expect(nowrapJoin?.querySelector('svg')).toBeTruthy();
+  });
+
+  it('collapses Overview Geology and Terrace Comparable citations by default, top-aligns Terrace cards, and expands all in PrintMode', async () => {
+    const user = userEvent.setup();
+
+    const overviewRender = render(<OverviewTab onSelectImage={vi.fn()} />);
+    const geologyToggle = within(overviewRender.container).getByRole('button', {
+      name: /13 sources · 13 Official/i,
+    });
+    expect(geologyToggle.getAttribute('aria-expanded')).toBe('false');
+    await user.click(geologyToggle);
+    expect(geologyToggle.getAttribute('aria-expanded')).toBe('true');
+    expect(
+      within(overviewRender.container).getByRole('button', {
+        name: /Show all 13 sources \(\+10 more\)/i,
+      })
+    ).toBeTruthy();
+    overviewRender.unmount();
+
+    const terraceRender = render(<TerraceTab />);
+    const comparablesHeading = within(terraceRender.container).getByRole('heading', {
+      name: /Comparable Interior Layouts/i,
+    });
+    const pairedGrid = comparablesHeading.closest('section');
+    expect(pairedGrid?.className).toContain('items-start');
+
+    const terraceToggle = within(terraceRender.container).getByRole('button', {
+      name: /10 sources · 2 Official, 8 Secondary/i,
+    });
+    expect(terraceToggle.getAttribute('aria-expanded')).toBe('false');
+    await user.click(terraceToggle);
+    expect(terraceToggle.getAttribute('aria-expanded')).toBe('true');
+    expect(
+      within(terraceRender.container).getByRole('button', {
+        name: /Show all 10 sources \(\+7 more\)/i,
+      })
+    ).toBeTruthy();
+    terraceRender.unmount();
+
+    // PrintMode renders all 13 Overview Geology and all 10 Terrace Comparable citations expanded
+    const printOverview = render(
+      <PrintModeContext.Provider value={true}>
+        <OverviewTab onSelectImage={vi.fn()} />
+      </PrintModeContext.Provider>
+    );
+    const geologyHeading = within(printOverview.container).getByRole('heading', {
+      name: /Geology, Mining & Environmental Context/i,
+    });
+    const geologySection = geologyHeading.closest('section') as HTMLElement;
+    expect(within(geologySection).getAllByRole('link').length).toBeGreaterThanOrEqual(13);
+    printOverview.unmount();
+
+    const printTerrace = render(
+      <PrintModeContext.Provider value={true}>
+        <TerraceTab />
+      </PrintModeContext.Provider>
+    );
+    const printComparablesHeading = within(printTerrace.container).getByRole('heading', {
+      name: /Comparable Interior Layouts/i,
+    });
+    const printComparablesCard = printComparablesHeading.closest('div') as HTMLElement;
+    expect(within(printComparablesCard).getAllByRole('link').length).toBeGreaterThanOrEqual(10);
   });
 });

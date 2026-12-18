@@ -1032,7 +1032,7 @@ export default function ChecklistTab({
                   <div className="px-4 pt-1.5 pb-3 pl-12 flex items-center gap-1.5 flex-wrap min-w-0">
                     <CitationList sourceIds={item.sourceIds} compact maxVisible={3} />
                   </div>
-                  <div className="px-4 pb-3.5 pl-12 print-hidden">
+                  <div className="px-4 pb-3.5 sm:pl-12 print-hidden">
                     <label
                       htmlFor={noteId}
                       className="block text-xs font-mono-ref uppercase tracking-wider text-ink-secondary mb-1"
@@ -1041,11 +1041,11 @@ export default function ChecklistTab({
                     </label>
                     <textarea
                       id={noteId}
-                      rows={noteValue ? 2 : 1}
+                      rows={2}
                       value={noteValue}
                       onChange={(e) => updateNote(item.id, e.target.value)}
                       placeholder="Add archive reference numbers, call slips, or personal findings…"
-                      className="w-full rounded-lg border border-control-border bg-white px-3 py-1.5 text-xs text-ink-primary placeholder:text-ink-secondary focus:border-blue-brick"
+                      className="w-full min-h-[48px] rounded-lg border border-control-border bg-white px-3 py-1.5 text-xs text-ink-primary placeholder:text-ink-secondary focus:border-blue-brick"
                     />
                   </div>
                   {noteValue && (
@@ -1337,10 +1337,10 @@ export default function ChecklistTab({
                         }`}
                       >
                         <div className="flex flex-wrap items-center gap-1.5">
-                          <span className="text-[11px] font-mono-ref uppercase px-2 py-0.5 rounded bg-surface-muted text-ink-primary border border-control-border">
+                          <span className="text-xs font-mono-ref uppercase px-2 py-0.5 rounded bg-surface-muted text-ink-primary border border-control-border">
                             Excluded Homonym
                           </span>
-                          <span className="text-[11px] font-mono-ref text-blue-brick">
+                          <span className="text-xs font-mono-ref text-blue-brick">
                             {homonym.location}
                             {homonym.postcode ? ` · ${homonym.postcode}` : ''}
                           </span>

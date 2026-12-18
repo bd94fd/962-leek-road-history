@@ -1,14 +1,21 @@
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { createRef } from 'react';
 import { describe, expect, it, vi } from 'vitest';
 import { CitationList } from '../components/CitationList';
 import GalleryView from '../components/GalleryView';
+import HistoricMapTab from '../components/HistoricMapTab';
 import { HorizontalScrollStrip } from '../components/HorizontalScrollStrip';
 import ImageComparisonViewer from '../components/ImageComparisonViewer';
 import OverviewTab from '../components/OverviewTab';
 import { PrintModeContext } from '../components/PrintModeContext';
-import { SpyglassLensOverlay } from '../components/SpyglassLensOverlay';
+import {
+  clampSpyglassLens,
+  getResponsiveSpyglassPresets,
+  SpyglassLensOverlay,
+} from '../components/SpyglassLensOverlay';
 import TimelineTab from '../components/TimelineTab';
 import { COMPARISON_PAIRS } from '../data/comparisonPairs';
 import { SOURCES_COUNT } from '../data/landingData';
@@ -138,7 +145,7 @@ describe('Wave 39 — Visual Polish & Sync #11 1845 Tithe-Index Integration', ()
     expect(structuredProse.textContent).toContain('Trent Terrace');
   });
 
-  it('raises SpyglassLensOverlay controls above attribution bar and prevents pill collision', () => {
+  it('hides duplicate Spyglass pills on mobile, removes floating size bar from canvas, and clamps mobile radii', () => {
     const containerRef = createRef<HTMLDivElement>();
     render(
       <div ref={containerRef} style={{ width: 800, height: 500, position: 'relative' }}>
@@ -153,14 +160,54 @@ describe('Wave 39 — Visual Polish & Sync #11 1845 Tithe-Index Integration', ()
     );
 
     const pills = screen.getByTestId('spyglass-overlay-pills');
+    expect(pills.className).toContain('hidden');
+    expect(pills.className).toContain('sm:flex');
     expect(pills.className).toContain('left-14');
     expect(pills.className).toContain('right-3');
     expect(pills.className).toContain('flex-wrap');
     expect(pills.innerHTML).not.toContain('truncate');
 
-    const sizeBar = screen.getByRole('group', { name: /Spyglass lens size/i });
-    expect(sizeBar.className).toContain('bottom-14');
-    expect(sizeBar.className).toContain('sm:bottom-9');
+    // Size controls now live in HistoricMapTab toolbar rather than floating on the canvas
+    expect(screen.queryByRole('group', { name: /Spyglass lens size/i })).toBeNull();
+
+    // Mobile presets stay distinct and clear of mobile GPS button / canvas edges
+    const mobilePresets = getResponsiveSpyglassPresets(366, 472);
+    expect(mobilePresets[0].radius).toBeLessThan(mobilePresets[1].radius);
+    expect(mobilePresets[1].radius).toBeLessThan(mobilePresets[2].radius);
+    expect(mobilePresets[2].radius).toBeLessThan(120);
+
+    // Desktop presets retain 75 / 120 / 170px defaults
+    const desktopPresets = getResponsiveSpyglassPresets(800, 600);
+    expect(desktopPresets.map((p) => p.radius)).toEqual([75, 120, 170]);
+
+    // Clamping keeps the 32x32px drag handle inside a 366x472 mobile canvas
+    const clamped = clampSpyglassLens({ x: 183, y: 460, radius: 115 }, 366, 472);
+    expect(clamped.y + clamped.radius + 22).toBeLessThanOrEqual(472);
+  });
+
+  it('enforces a 12px minimum typography floor across archival components and map matching layers', async () => {
+    const guardedComponents = [
+      'src/components/GalleryView.tsx',
+      'src/components/ExploreTab.tsx',
+      'src/components/ImageComparisonViewer.tsx',
+      'src/components/LightboxModal.tsx',
+      'src/components/SourcesTab.tsx',
+      'src/components/ChecklistTab.tsx',
+    ];
+    for (const relPath of guardedComponents) {
+      const source = readFileSync(resolve(process.cwd(), relPath), 'utf8');
+      expect(source, `${relPath} must not contain text-[10px]`).not.toContain('text-[10px]');
+      expect(source, `${relPath} must not contain text-[11px]`).not.toContain('text-[11px]');
+    }
+
+    const user = userEvent.setup();
+    render(<HistoricMapTab onSelectImage={vi.fn()} />);
+    const searchInput = document.getElementById('map-search') as HTMLInputElement;
+    expect(searchInput).toBeTruthy();
+    await user.type(searchInput, '1900');
+    const matchingLayers = await screen.findByTestId('map-matching-layers');
+    expect(matchingLayers.innerHTML).not.toContain('text-[10px]');
+    expect(matchingLayers.innerHTML).not.toContain('text-[11px]');
   });
 
   it('supports fade-only mobile scroll strip and readable TimelineTab map typography', () => {
