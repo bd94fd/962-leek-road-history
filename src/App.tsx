@@ -184,19 +184,19 @@ function ModalLoadingFallback({ label, onClose }: { label: string; onClose: () =
       role="status"
       aria-live="polite"
       data-testid="modal-loading-fallback"
-      className="print-hidden fixed inset-0 z-50 flex items-center justify-center bg-[#1E1C1A]/60 backdrop-blur-xs p-4"
+      className="print-hidden fixed inset-0 z-50 flex items-center justify-center bg-ink-primary/60 backdrop-blur-xs p-4"
     >
-      <div className="bg-white rounded-2xl border border-[#DFD8CC] shadow-2xl px-5 py-4 flex items-center gap-4 max-w-sm w-full">
+      <div className="bg-white rounded-2xl border border-border-hairline shadow-modal px-5 py-4 flex items-center gap-4 max-w-sm w-full">
         <span
           aria-hidden="true"
-          className="w-5 h-5 rounded-full border-2 border-[#DFD8CC] border-t-[#9E3B2E] animate-spin motion-reduce:animate-none shrink-0"
+          className="w-5 h-5 rounded-full border-2 border-border-hairline border-t-potteries-brick animate-spin motion-reduce:animate-none shrink-0"
         />
-        <span className="text-sm font-medium text-[#1E1C1A] flex-1">{label}</span>
+        <span className="text-sm font-medium text-ink-primary flex-1">{label}</span>
         <button
           type="button"
           onClick={onClose}
           aria-label="Close loading overlay"
-          className="inline-flex items-center justify-center w-8 h-8 rounded-lg text-[#57524C] hover:text-[#1E1C1A] hover:bg-[#F7F4EE] cursor-pointer shrink-0"
+          className="inline-flex items-center justify-center w-8 h-8 rounded-lg text-ink-secondary hover:text-ink-primary hover:bg-paper-bg cursor-pointer shrink-0"
         >
           <X className="w-4 h-4" aria-hidden="true" />
         </button>
@@ -211,14 +211,14 @@ function TabLoadingFallback() {
       data-testid="tab-loading-fallback"
       role="status"
       aria-live="polite"
-      className="print-hidden bg-white rounded-xl border border-[#DFD8CC] p-6 space-y-4 animate-pulse motion-reduce:animate-none"
+      className="print-hidden bg-white rounded-xl border border-border-hairline p-6 space-y-4 animate-pulse motion-reduce:animate-none"
     >
-      <div className="h-6 w-64 rounded bg-[#EFEAE0]" />
-      <div className="h-4 w-full max-w-2xl rounded bg-[#EFEAE0]/80" />
+      <div className="h-6 w-64 rounded bg-surface-muted" />
+      <div className="h-4 w-full max-w-2xl rounded bg-surface-muted/80" />
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 pt-2">
-        <div className="h-32 rounded-lg bg-[#F7F4EE] border border-[#DFD8CC]/70" />
-        <div className="h-32 rounded-lg bg-[#F7F4EE] border border-[#DFD8CC]/70" />
-        <div className="h-32 rounded-lg bg-[#F7F4EE] border border-[#DFD8CC]/70" />
+        <div className="h-32 rounded-lg bg-paper-bg border border-border-hairline/70" />
+        <div className="h-32 rounded-lg bg-paper-bg border border-border-hairline/70" />
+        <div className="h-32 rounded-lg bg-paper-bg border border-border-hairline/70" />
       </div>
       <span className="sr-only">Loading archive section…</span>
     </div>
@@ -1886,27 +1886,27 @@ export default function App() {
         id="top"
         ref={topRef}
         tabIndex={-1}
-        className="min-h-screen bg-[#F7F4EE] text-[#1E1C1A] flex flex-col overflow-x-clip focus:outline-none"
+        className="min-h-screen bg-paper-bg text-ink-primary flex flex-col overflow-x-clip focus:outline-none"
       >
         {/* Skip to Main Content Link */}
         {/* biome-ignore lint/a11y/useValidAnchor: in-page landmark link prevents hash overwrite while preserving semantic anchor navigation */}
         <a
           href="#main-content"
           onClick={handleSkipToMain}
-          className="print-hidden sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2.5 focus:rounded-lg focus:bg-[#2B3A4A] focus:text-white focus:text-sm focus:font-semibold focus:shadow-lg"
+          className="print-hidden sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2.5 focus:rounded-lg focus:bg-blue-brick focus:text-white focus:text-sm focus:font-semibold focus:shadow-floating"
         >
           Skip to main content
         </a>
 
         {/* Sleek Editorial Masthead */}
-        <header className="relative z-40 border-b border-[#E6DFD3] bg-white/95 backdrop-blur-sm">
+        <header className="relative z-40 border-b border-border-hairline bg-white/95 backdrop-blur-sm">
           <div className="max-w-[1200px] mx-auto px-3.5 sm:px-6 lg:px-8 py-2.5 sm:py-3.5">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="min-w-0 flex-1">
-                <p className="text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-[#9E3B2E] truncate">
+                <p className="text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-potteries-brick truncate">
                   Local History on Foot · Stoke-on-Trent
                 </p>
-                <h1 className="text-lg sm:text-2xl font-bold tracking-tight text-[#1E1C1A] leading-tight truncate">
+                <h1 className="text-lg sm:text-2xl font-bold tracking-tight text-ink-primary leading-tight truncate">
                   Bucknall &amp; the Caldon Canal
                 </h1>
               </div>
@@ -1928,7 +1928,7 @@ export default function App() {
                   aria-expanded={mobileSearchOpen}
                   aria-controls="mobile-archive-search-panel"
                   aria-label={mobileSearchOpen ? 'Hide archive search' : 'Open archive search'}
-                  className="md:hidden print-hidden inline-flex items-center justify-center min-w-[44px] min-h-[44px] rounded-full bg-[#F7F4EE] text-[#1E1C1A] border border-control-border hover:bg-[#EFEAE0] transition-colors cursor-pointer"
+                  className="md:hidden print-hidden inline-flex items-center justify-center min-w-[44px] min-h-[44px] rounded-full bg-paper-bg text-ink-primary border border-control-border hover:bg-surface-muted transition-colors cursor-pointer"
                 >
                   {mobileSearchOpen ? (
                     <X className="w-4 h-4" aria-hidden="true" />
@@ -1983,8 +1983,8 @@ export default function App() {
                 getTabClassName={(active) =>
                   `inline-flex items-center gap-2 shrink-0 min-h-[44px] px-4 py-2 rounded-full text-sm font-medium whitespace-nowrap transition-colors cursor-pointer ${
                     active
-                      ? 'bg-[#9E3B2E] text-white shadow-xs'
-                      : 'bg-[#F7F4EE]/85 text-[#57524C] border border-control-border hover:bg-[#EFEAE0] hover:text-[#1E1C1A]'
+                      ? 'bg-potteries-brick text-white shadow-card'
+                      : 'bg-paper-bg/85 text-ink-secondary border border-control-border hover:bg-surface-muted hover:text-ink-primary'
                   }`
                 }
                 renderTabContent={(item) => {
@@ -2013,21 +2013,21 @@ export default function App() {
             <div
               role="alert"
               data-testid="print-error-banner"
-              className="print-hidden bg-[#FDF4F2] border border-[#E6B8AF] rounded-xl px-4 py-3 flex flex-wrap items-center justify-between gap-3 text-sm text-[#1E1C1A]"
+              className="print-hidden bg-paper-bg border border-[#E6B8AF] rounded-xl px-4 py-3 flex flex-wrap items-center justify-between gap-3 text-sm text-ink-primary"
             >
-              <p className="font-medium text-[#7F2E24]">{printError.message}</p>
+              <p className="font-medium text-potteries-brick-hover">{printError.message}</p>
               <div className="flex items-center gap-2 shrink-0">
                 <button
                   type="button"
                   onClick={printError.retry}
-                  className="inline-flex items-center px-3 py-1.5 min-h-[34px] rounded-lg text-xs font-semibold bg-[#9E3B2E] text-white hover:bg-[#822F24] cursor-pointer"
+                  className="inline-flex items-center px-3 py-1.5 min-h-[34px] rounded-lg text-xs font-semibold bg-potteries-brick text-white hover:bg-potteries-brick-hover cursor-pointer"
                 >
                   Retry print
                 </button>
                 <button
                   type="button"
                   onClick={() => setPrintError(null)}
-                  className="inline-flex items-center px-3 py-1.5 min-h-[34px] rounded-lg text-xs font-semibold bg-white text-[#57524C] border border-control-border hover:bg-[#F7F4EE] cursor-pointer"
+                  className="inline-flex items-center px-3 py-1.5 min-h-[34px] rounded-lg text-xs font-semibold bg-white text-ink-secondary border border-control-border hover:bg-paper-bg cursor-pointer"
                 >
                   Dismiss
                 </button>
@@ -2040,9 +2040,9 @@ export default function App() {
               role="status"
               aria-live="polite"
               data-testid="route-notice-banner"
-              className="print-hidden bg-[#FAF6EE] border border-[#DFD8CC] rounded-xl px-4 py-3 flex flex-wrap items-center justify-between gap-3 text-sm text-[#1E1C1A]"
+              className="print-hidden bg-paper-bg border border-border-hairline rounded-xl px-4 py-3 flex flex-wrap items-center justify-between gap-3 text-sm text-ink-primary"
             >
-              <p className="text-[#2B3A4A]">{routeNotice.message}</p>
+              <p className="text-blue-brick">{routeNotice.message}</p>
               <div className="flex items-center gap-2 shrink-0">
                 {routeNotice.actionLabel && routeNotice.actionTab && (
                   <button
@@ -2051,7 +2051,7 @@ export default function App() {
                       const target = routeNotice.actionTab;
                       if (target) handleSelectTab(target);
                     }}
-                    className="inline-flex items-center px-3 py-1.5 min-h-[34px] rounded-lg text-xs font-semibold bg-[#2B3A4A] text-white hover:bg-[#1E2A36] cursor-pointer"
+                    className="inline-flex items-center px-3 py-1.5 min-h-[34px] rounded-lg text-xs font-semibold bg-blue-brick text-white hover:bg-blue-brick-hover cursor-pointer"
                   >
                     {routeNotice.actionLabel}
                   </button>
@@ -2059,7 +2059,7 @@ export default function App() {
                 <button
                   type="button"
                   onClick={() => setRouteNotice(null)}
-                  className="inline-flex items-center px-3 py-1.5 min-h-[34px] rounded-lg text-xs font-semibold bg-white text-[#57524C] border border-control-border hover:bg-[#F7F4EE] cursor-pointer"
+                  className="inline-flex items-center px-3 py-1.5 min-h-[34px] rounded-lg text-xs font-semibold bg-white text-ink-secondary border border-control-border hover:bg-paper-bg cursor-pointer"
                 >
                   Dismiss
                 </button>
@@ -2132,7 +2132,7 @@ export default function App() {
                     fallback={
                       <div
                         aria-hidden="true"
-                        className="print-hidden h-[58px] bg-white rounded-2xl border border-[#DFD8CC]"
+                        className="print-hidden h-[58px] bg-white rounded-2xl border border-border-hairline"
                       />
                     }
                   >
@@ -2281,8 +2281,8 @@ export default function App() {
         </main>
 
         {/* Editorial Footer Landmark */}
-        <footer className="border-t border-[#E6DFD3] bg-white mt-4 pb-20 md:pb-0">
-          <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 text-xs text-[#57524C]">
+        <footer className="border-t border-border-hairline bg-white mt-4 pb-20 md:pb-0">
+          <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 text-xs text-ink-secondary">
             <p>
               Verified local history from Stoke-on-Trent City Archives, Staffordshire Past Track,
               The National Archives, NLS Historic Maps &amp; Geograph UK.
@@ -2291,7 +2291,7 @@ export default function App() {
             <a
               href="#top"
               onClick={handleBackToTop}
-              className="print-hidden inline-flex items-center min-h-[24px] py-0.5 font-semibold text-[#2B3A4A] hover:text-[#9E3B2E] underline shrink-0"
+              className="print-hidden inline-flex items-center min-h-[24px] py-0.5 font-semibold text-blue-brick hover:text-potteries-brick underline shrink-0"
             >
               Back to top ↑
             </a>
@@ -2302,7 +2302,7 @@ export default function App() {
         <nav
           ref={mobileBottomNavRef}
           aria-label="Mobile navigation"
-          className="print-hidden md:hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur-md border-t border-[#DFD8CC] shadow-[0_-2px_10px_rgba(30,28,26,0.06)] pb-[env(safe-area-inset-bottom)]"
+          className="print-hidden md:hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur-md border-t border-border-hairline shadow-[0_-2px_10px_rgba(30,28,26,0.06)] pb-[env(safe-area-inset-bottom)]"
         >
           <div className="grid grid-cols-5 max-w-lg mx-auto">
             {PRIMARY_TABS.map(({ id, mobileLabel, fullTitle, icon: Icon }) => {
@@ -2315,13 +2315,13 @@ export default function App() {
                   aria-current={active ? 'page' : undefined}
                   onClick={() => handleSelectTab(id)}
                   className={`flex flex-col items-center justify-center gap-0.5 py-2 px-1 min-h-[58px] text-[11px] font-semibold transition-colors cursor-pointer relative ${
-                    active ? 'text-[#9E3B2E]' : 'text-[#57524C] hover:text-[#1E1C1A]'
+                    active ? 'text-potteries-brick' : 'text-ink-secondary hover:text-ink-primary'
                   }`}
                 >
                   {active && (
                     <span
                       aria-hidden="true"
-                      className="absolute top-0 inset-x-3 h-0.5 rounded-full bg-[#9E3B2E]"
+                      className="absolute top-0 inset-x-3 h-0.5 rounded-full bg-potteries-brick"
                     />
                   )}
                   <Icon className="w-5 h-5 shrink-0" aria-hidden="true" />

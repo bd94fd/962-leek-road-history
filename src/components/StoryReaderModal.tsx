@@ -26,7 +26,20 @@ import type { GalleryItem } from '../data/types';
 import { shouldUseArchivalMatte } from '../utils/mediaFraming';
 import { useWalkPassport } from '../utils/walkPassport';
 import { CitationList } from './CitationList';
+import { HorizontalScrollStrip } from './HorizontalScrollStrip';
 import { ResponsivePicture } from './ResponsivePicture';
+
+export function formatExtraPhotoCaption(date: string, caption: string): string {
+  const trimmedDate = date.trim();
+  const trimmedCaption = caption.trim();
+  if (!trimmedDate) return trimmedCaption;
+  const normalize = (value: string) =>
+    value.replace(/[–—]/g, '-').replace(/\s+/g, ' ').trim().toLowerCase();
+  if (normalize(trimmedCaption).startsWith(normalize(trimmedDate))) {
+    return trimmedCaption;
+  }
+  return `${trimmedDate} · ${trimmedCaption}`;
+}
 
 const ENRICHED_STORY_BY_ID = new Map<string, EnrichedLocalStory>(
   ENRICHED_LOCAL_STORIES.map((entry) => [entry.id, entry])
@@ -420,11 +433,11 @@ export default function StoryReaderModal({
           handleClose();
         }
       }}
-      className="lightbox-dialog fixed inset-0 z-40 m-0 sm:m-auto w-full h-full max-w-none max-h-none sm:w-[calc(100%-2rem)] sm:max-w-3xl sm:h-[92dvh] sm:max-h-[92dvh] bg-[#F8F5EE] text-[#1F1C18] p-0 sm:rounded-3xl shadow-2xl overflow-hidden backdrop:bg-black/75 backdrop:backdrop-blur-xs"
+      className="lightbox-dialog fixed inset-0 z-40 m-0 sm:m-auto w-full h-full max-w-none max-h-none sm:w-[calc(100%-2rem)] sm:max-w-3xl sm:h-[92dvh] sm:max-h-[92dvh] bg-paper-bg text-ink-primary p-0 sm:rounded-3xl shadow-modal overflow-hidden backdrop:bg-black/75 backdrop:backdrop-blur-xs"
     >
       <div className="lightbox-panel-reveal flex flex-col h-full w-full overflow-hidden">
         {/* Top Trail Progress Bar */}
-        <header className="shrink-0 bg-[#F8F5EE] border-b border-[#DDD3C2]">
+        <header className="shrink-0 bg-paper-bg border-b border-border-hairline">
           <div className="px-4 sm:px-6 py-2.5 flex items-center justify-between gap-2">
             <div className="min-w-0 flex items-center gap-2">
               <span
@@ -432,14 +445,14 @@ export default function StoryReaderModal({
                 style={{ backgroundColor: trailAccent }}
                 aria-hidden="true"
               />
-              <p className="text-xs sm:text-sm font-semibold text-[#1F1C18] leading-snug min-w-0 tabular-nums">
+              <p className="text-xs sm:text-sm font-semibold text-ink-primary leading-snug min-w-0 tabular-nums">
                 <span className="block sm:inline">
                   Stop {safeIndex + 1} of {stories.length}
                 </span>
                 {adventure && (
                   <>
                     <span className="hidden sm:inline"> · </span>
-                    <span className="block sm:inline truncate text-[#57524C] sm:text-[#1F1C18] font-medium sm:font-semibold">
+                    <span className="block sm:inline truncate text-ink-secondary sm:text-ink-primary font-medium sm:font-semibold">
                       {adventure.title}
                     </span>
                   </>
@@ -455,7 +468,7 @@ export default function StoryReaderModal({
                   onShowOnMap(story.landmarkId);
                 }}
                 aria-label="Show on Map"
-                className="inline-flex items-center gap-1.5 px-3 py-2 min-h-[44px] sm:min-h-[40px] rounded-full bg-[#1F5E5B] text-white hover:bg-[#174846] text-xs font-semibold transition-colors cursor-pointer shadow-xs"
+                className="inline-flex items-center gap-1.5 px-3 py-2 min-h-[44px] sm:min-h-[40px] rounded-full bg-[#1F5E5B] text-white hover:bg-[#174846] text-xs font-semibold transition-colors cursor-pointer shadow-card"
               >
                 <MapPin className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                 <span>
@@ -468,7 +481,7 @@ export default function StoryReaderModal({
                 type="button"
                 onClick={handleClose}
                 aria-label="Close story"
-                className="inline-flex items-center justify-center w-12 h-12 rounded-full bg-[#F2ECE0] text-[#1F1C18] hover:bg-[#E5DCCB] border border-control-border transition-colors cursor-pointer"
+                className="inline-flex items-center justify-center w-12 h-12 rounded-full bg-surface-muted text-ink-primary hover:bg-border-hairline border border-control-border transition-colors cursor-pointer"
               >
                 <X className="w-5 h-5" aria-hidden="true" />
               </button>
@@ -476,7 +489,7 @@ export default function StoryReaderModal({
           </div>
 
           {/* Thin Trail-Coloured Progress Bar */}
-          <div className="h-1 w-full bg-[#E5DEC9] overflow-hidden" aria-hidden="true">
+          <div className="h-1 w-full bg-border-hairline overflow-hidden" aria-hidden="true">
             <div
               className="h-full w-full origin-left transition-transform duration-300 motion-reduce:transition-none"
               style={{
@@ -503,10 +516,10 @@ export default function StoryReaderModal({
               (() => {
                 const useHeroMatte = shouldUseArchivalMatte(heroGalleryItem.variant, 16 / 10);
                 return (
-                  <figure className="bg-[#F2ECE0] rounded-3xl border border-[#DDD3C2] p-3 sm:p-4 space-y-2.5 shadow-xs">
+                  <figure className="bg-surface-muted rounded-3xl border border-border-hairline p-3 sm:p-4 space-y-2.5 shadow-card">
                     <div
                       className={`relative group rounded-t-[2.25rem] rounded-b-2xl overflow-hidden has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-[#1F5E5B] ${
-                        useHeroMatte ? 'bg-[#EFEAE0]/70' : 'bg-[#1A1816]'
+                        useHeroMatte ? 'bg-surface-muted/70' : 'bg-[#1A1816]'
                       }`}
                     >
                       <ResponsivePicture
@@ -535,11 +548,11 @@ export default function StoryReaderModal({
                         className="absolute inset-x-0 bottom-0 h-20 bg-linear-to-t from-black/75 to-transparent"
                       />
                       <div className="absolute bottom-3 left-3 right-3 sm:right-32 flex flex-wrap items-center gap-1.5 pointer-events-none">
-                        <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#9B3D26] text-white text-xs font-semibold shadow-sm">
+                        <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-potteries-brick text-white text-xs font-semibold shadow-card">
                           <Footprints className="w-3.5 h-3.5" aria-hidden="true" />
                           <span>{story.walk.shortLabel}</span>
                         </span>
-                        <span className="px-2.5 py-1 rounded-full bg-white/92 text-[#1F1C18] text-xs font-semibold tabular-nums shadow-sm">
+                        <span className="px-2.5 py-1 rounded-full bg-white/92 text-ink-primary text-xs font-semibold tabular-nums shadow-card">
                           {story.era}
                         </span>
                       </div>
@@ -555,8 +568,8 @@ export default function StoryReaderModal({
                         </span>
                       </button>
                     </div>
-                    <figcaption className="px-1 text-copy-secondary text-[#57524C]">
-                      <strong className="text-[#1F1C18]">{heroGalleryItem.date}</strong> ·{' '}
+                    <figcaption className="px-1 text-copy-secondary text-ink-secondary">
+                      <strong className="text-ink-primary">{heroGalleryItem.date}</strong> ·{' '}
                       {heroGalleryItem.caption}
                     </figcaption>
                   </figure>
@@ -564,14 +577,14 @@ export default function StoryReaderModal({
               })()}
 
             {/* Story Title & Hook */}
-            <div className="space-y-2.5 pb-4 border-b border-[#E5DEC9]">
+            <div className="space-y-2.5 pb-4 border-b border-border-hairline">
               <h2
                 id="story-reader-title"
-                className="text-2xl sm:text-3xl font-semibold text-[#1F1C18] leading-tight"
+                className="text-2xl sm:text-3xl font-semibold text-ink-primary leading-tight"
               >
                 {story.title}
               </h2>
-              <p className="font-serif italic font-normal text-base sm:text-lg text-[#57524C] leading-relaxed">
+              <p className="font-serif italic font-normal text-base sm:text-lg text-ink-secondary leading-relaxed">
                 {story.hook}
               </p>
             </div>
@@ -579,7 +592,7 @@ export default function StoryReaderModal({
             {/* "Listen Together" Read-Aloud Audio Player */}
             <section
               aria-label="Listen Together read-aloud player"
-              className="rounded-2xl bg-[#F2ECE0] border border-[#D8CFC0] p-3.5 sm:p-4 space-y-2.5"
+              className="rounded-2xl bg-surface-muted border border-border-hairline p-3.5 sm:p-4 space-y-2.5"
             >
               {speechAvailable ? (
                 <>
@@ -588,7 +601,7 @@ export default function StoryReaderModal({
                       type="button"
                       onClick={handleTogglePlayPause}
                       aria-label={isPlaying && !isPaused ? 'Pause read-aloud' : 'Play read-aloud'}
-                      className="col-start-1 row-start-1 sm:row-span-2 inline-flex items-center justify-center w-12 h-12 rounded-full bg-[#9B3D26] text-white hover:bg-[#7F301D] transition-colors cursor-pointer shrink-0 shadow-xs"
+                      className="col-start-1 row-start-1 sm:row-span-2 inline-flex items-center justify-center w-12 h-12 rounded-full bg-potteries-brick text-white hover:bg-potteries-brick-hover transition-colors cursor-pointer shrink-0 shadow-card"
                     >
                       {isPlaying && !isPaused ? (
                         <Pause className="w-5 h-5" aria-hidden="true" />
@@ -598,11 +611,11 @@ export default function StoryReaderModal({
                     </button>
 
                     <div className="col-start-2 row-start-1 min-w-0 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-0.5 sm:gap-2">
-                      <span className="inline-flex items-center gap-1.5 text-sm font-bold text-[#1F1C18] whitespace-nowrap">
+                      <span className="inline-flex items-center gap-1.5 text-sm font-bold text-ink-primary whitespace-nowrap">
                         <Volume2 className="w-4 h-4 text-[#1F5E5B] shrink-0" aria-hidden="true" />
                         <span>Listen Together</span>
                       </span>
-                      <span className="text-xs font-medium text-[#57524C] whitespace-nowrap">
+                      <span className="text-xs font-medium text-ink-secondary whitespace-nowrap">
                         ~{estimatedMinutes} min read
                       </span>
                     </div>
@@ -614,7 +627,7 @@ export default function StoryReaderModal({
                           type="button"
                           onClick={handleToggleSpeed}
                           aria-label={`Read-aloud speed: ${rateMeta.prefix}${rateMeta.badge}. Tap to cycle speed.`}
-                          className="col-start-3 row-start-1 sm:row-span-2 px-3 py-2 min-h-[44px] rounded-full bg-[#F8F5EE] text-[#1F1C18] border border-control-border hover:bg-white text-xs font-semibold whitespace-nowrap cursor-pointer shrink-0 tabular-nums"
+                          className="col-start-3 row-start-1 sm:row-span-2 px-3 py-2 min-h-[44px] rounded-full bg-paper-bg text-ink-primary border border-control-border hover:bg-white text-xs font-semibold whitespace-nowrap cursor-pointer shrink-0 tabular-nums"
                         >
                           <span className="hidden sm:inline">{rateMeta.prefix}</span>
                           <span>{rateMeta.badge}</span>
@@ -629,7 +642,7 @@ export default function StoryReaderModal({
                       aria-valuemin={0}
                       aria-valuemax={100}
                       aria-valuenow={readAloudPercent}
-                      className="col-span-3 row-start-2 sm:col-span-1 sm:col-start-2 h-2 w-full rounded-full bg-[#F8F5EE] border border-control-border overflow-hidden"
+                      className="col-span-3 row-start-2 sm:col-span-1 sm:col-start-2 h-2 w-full rounded-full bg-paper-bg border border-control-border overflow-hidden"
                     >
                       <div
                         className="h-full w-full origin-left bg-[#1F5E5B] transition-transform duration-300 motion-reduce:transition-none"
@@ -640,13 +653,13 @@ export default function StoryReaderModal({
                   {speechError ? (
                     <div
                       role="alert"
-                      className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-[#9E3B2E]/10 border border-[#9E3B2E]/35 px-3 py-2 text-xs text-[#9E3B2E]"
+                      className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-potteries-brick/10 border border-potteries-brick/35 px-3 py-2 text-xs text-potteries-brick"
                     >
                       <span className="font-medium">{speechError}</span>
                       <button
                         type="button"
                         onClick={() => speakFromIndex(currentSegmentIndex, speechRateRef.current)}
-                        className="inline-flex items-center gap-1 px-3 py-1.5 min-h-[36px] rounded-full bg-[#9E3B2E] text-white font-semibold hover:bg-[#7F301D] transition-colors cursor-pointer shrink-0"
+                        className="inline-flex items-center gap-1 px-3 py-1.5 min-h-[36px] rounded-full bg-potteries-brick text-white font-semibold hover:bg-potteries-brick-hover transition-colors cursor-pointer shrink-0"
                       >
                         Retry
                       </button>
@@ -655,7 +668,7 @@ export default function StoryReaderModal({
                     <p
                       role="status"
                       aria-live="polite"
-                      className="text-copy-secondary sm:pl-15 text-[#57524C]"
+                      className="text-copy-secondary sm:pl-15 text-ink-secondary"
                     >
                       {isPlaying
                         ? isPaused
@@ -666,11 +679,11 @@ export default function StoryReaderModal({
                   )}
                 </>
               ) : (
-                <div className="flex items-start gap-2.5 text-copy-secondary text-[#57524C]">
+                <div className="flex items-start gap-2.5 text-copy-secondary text-ink-secondary">
                   <Volume2 className="w-4 h-4 text-[#1F5E5B] shrink-0 mt-1" aria-hidden="true" />
                   <span>
-                    <strong className="text-[#1F1C18]">Listen Together:</strong> Read-aloud audio is
-                    unavailable in this browser, but you can read the full story below.
+                    <strong className="text-ink-primary">Listen Together:</strong> Read-aloud audio
+                    is unavailable in this browser, but you can read the full story below.
                   </span>
                 </div>
               )}
@@ -692,7 +705,7 @@ export default function StoryReaderModal({
                     data-active-segment={isActiveSegment ? 'true' : undefined}
                     className={`flex items-start gap-2.5 rounded-r-xl border-l-4 transition-[background-color,border-color] duration-200 ${
                       isActiveSegment
-                        ? 'border-[#1F5E5B] bg-[#1F5E5B]/8 pl-3.5 pr-2.5 py-2 text-[#1F1C18]'
+                        ? 'border-[#1F5E5B] bg-[#1F5E5B]/8 pl-3.5 pr-2.5 py-2 text-ink-primary'
                         : 'border-transparent pl-0 py-0.5'
                     }`}
                   >
@@ -706,7 +719,7 @@ export default function StoryReaderModal({
                         className={`shrink-0 mt-0.5 inline-flex items-center justify-center w-9 h-9 rounded-full border transition-colors cursor-pointer ${
                           isActiveSegment
                             ? 'bg-[#1F5E5B] text-white border-[#1F5E5B]'
-                            : 'bg-[#F2ECE0] text-[#1F5E5B] border-control-border hover:bg-[#1F5E5B] hover:text-white'
+                            : 'bg-surface-muted text-[#1F5E5B] border-control-border hover:bg-[#1F5E5B] hover:text-white'
                         }`}
                       >
                         <Volume2 className="w-4 h-4" aria-hidden="true" />
@@ -724,9 +737,9 @@ export default function StoryReaderModal({
               }}
               data-active-segment={isSpotItActive ? 'true' : undefined}
               aria-labelledby="spot-it-heading"
-              className={`rounded-2xl bg-[#EEF4F0] border-2 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center gap-4 shadow-xs transition-[border-color,box-shadow] duration-200 ${
+              className={`rounded-2xl bg-[#EEF4F0] border-2 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center gap-4 shadow-card transition-[border-color,box-shadow] duration-200 ${
                 isSpotItActive
-                  ? 'border-[#3E5C45]/55 border-l-4 border-l-[#9B3D26] ring-2 ring-[#9B3D26]/20'
+                  ? 'border-[#3E5C45]/55 border-l-4 border-l-potteries-brick ring-2 ring-potteries-brick/20'
                   : 'border-[#3E5C45]/55'
               }`}
             >
@@ -746,8 +759,8 @@ export default function StoryReaderModal({
                 onClick={() => toggleSpotted(story.id)}
                 className={`shrink-0 self-center sm:self-auto w-24 h-24 rounded-full border-2 flex flex-col items-center justify-center text-center px-2 transition-[background-color,border-color,color,box-shadow] cursor-pointer ${
                   spotted
-                    ? 'bg-[#3E5C45] text-white border-[#273E2C] shadow-md stamp-pop'
-                    : 'bg-[#F8F5EE] text-[#3E5C45] border-dashed border-[#3E5C45] hover:bg-white'
+                    ? 'bg-[#3E5C45] text-white border-[#273E2C] shadow-floating stamp-pop'
+                    : 'bg-paper-bg text-[#3E5C45] border-dashed border-[#3E5C45] hover:bg-white'
                 }`}
               >
                 {spotted ? (
@@ -774,7 +787,7 @@ export default function StoryReaderModal({
               data-active-segment={isDidYouKnowActive ? 'true' : undefined}
               className={`rounded-2xl bg-[#FDF6E7] border p-4 sm:p-5 space-y-1.5 transition-[border-color,box-shadow] duration-200 ${
                 isDidYouKnowActive
-                  ? 'border-[#E7D09D] border-l-4 border-l-[#9B3D26] ring-2 ring-[#9B3D26]/20'
+                  ? 'border-[#E7D09D] border-l-4 border-l-potteries-brick ring-2 ring-potteries-brick/20'
                   : 'border-[#E7D09D]'
               }`}
             >
@@ -788,68 +801,78 @@ export default function StoryReaderModal({
             {/* Extra Archival Photographs Strip */}
             {extraPhotos.length > 0 && (
               <section aria-label="More photos from this story" className="space-y-2.5">
-                <h3 className="text-micro-label text-[#57524C] font-sans">
+                <h3 className="text-micro-label text-ink-secondary font-sans">
                   More photos from this place ({extraPhotos.length})
                 </h3>
-                <div className="flex gap-3 overflow-x-auto no-scrollbar pb-1">
-                  {extraPhotos.map((photo) => {
-                    const useTileMatte = shouldUseArchivalMatte(photo.variant, 4 / 3);
-                    return (
-                      <button
-                        key={photo.file}
-                        type="button"
-                        onClick={() => onSelectImage(photo, storyPhotos)}
-                        className="shrink-0 w-44 sm:w-48 text-left rounded-xl overflow-hidden bg-white border border-control-border hover:border-[#9B3D26] transition-colors cursor-pointer group"
-                      >
-                        <span
-                          className={
-                            useTileMatte
-                              ? 'aspect-[4/3] w-full flex items-center justify-center bg-[#EFEAE0]/70 p-1.5 overflow-hidden'
-                              : 'aspect-[4/3] w-full block bg-[#EFEAE0] overflow-hidden'
-                          }
+                <HorizontalScrollStrip
+                  key={story.id}
+                  alwaysScrollable
+                  surfaceColor="#F7F4EE"
+                  nudgeLabel="more photos from this place"
+                  scrollerClassName="pb-1"
+                >
+                  <div className="flex gap-3 w-max">
+                    {extraPhotos.map((photo) => {
+                      const useTileMatte = shouldUseArchivalMatte(photo.variant, 4 / 3);
+                      return (
+                        <button
+                          key={photo.file}
+                          type="button"
+                          onClick={() => onSelectImage(photo, storyPhotos)}
+                          className="shrink-0 w-44 sm:w-48 text-left rounded-xl overflow-hidden bg-white border border-control-border hover:border-potteries-brick transition-colors cursor-pointer group"
                         >
-                          <ResponsivePicture
-                            file={photo.file}
-                            alt=""
-                            variant={photo.variant}
-                            mode="thumbnail"
-                            sizes="192px"
-                            width={photo.variant?.width ?? 400}
-                            height={photo.variant?.height ?? 300}
-                            loading="lazy"
-                            decoding="async"
-                            pictureClassName={
-                              useTileMatte
-                                ? 'flex items-center justify-center w-full h-full'
-                                : 'block w-full h-full'
-                            }
+                          <span
                             className={
                               useTileMatte
-                                ? 'max-w-full max-h-full w-auto h-auto object-contain group-hover:scale-[1.02] transition-transform duration-200 motion-reduce:transform-none'
-                                : 'w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-200 motion-reduce:transform-none'
+                                ? 'aspect-[4/3] w-full flex items-center justify-center bg-surface-muted/70 p-1.5 overflow-hidden'
+                                : 'aspect-[4/3] w-full block bg-surface-muted overflow-hidden'
                             }
-                          />
-                        </span>
-                        <span className="block p-2.5 text-sm text-[#1F1C18] font-medium leading-relaxed line-clamp-2">
-                          {photo.date} · {photo.caption}
-                        </span>
-                      </button>
-                    );
-                  })}
-                </div>
+                          >
+                            <ResponsivePicture
+                              file={photo.file}
+                              alt=""
+                              variant={photo.variant}
+                              mode="thumbnail"
+                              sizes="192px"
+                              width={photo.variant?.width ?? 400}
+                              height={photo.variant?.height ?? 300}
+                              loading="lazy"
+                              decoding="async"
+                              pictureClassName={
+                                useTileMatte
+                                  ? 'flex items-center justify-center w-full h-full'
+                                  : 'block w-full h-full'
+                              }
+                              className={
+                                useTileMatte
+                                  ? 'max-w-full max-h-full w-auto h-auto object-contain group-hover:scale-[1.02] transition-transform duration-200 motion-reduce:transform-none'
+                                  : 'w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-200 motion-reduce:transform-none'
+                              }
+                            />
+                          </span>
+                          <span className="block p-2.5">
+                            <span className="text-sm text-ink-primary font-medium leading-snug line-clamp-2">
+                              {formatExtraPhotoCaption(photo.date, photo.caption)}
+                            </span>
+                          </span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </HorizontalScrollStrip>
               </section>
             )}
 
             {/* Quiet Collapsible Archive Sources Footer */}
             <details
-              className="group pt-4 border-t border-[#E5DEC9] text-xs"
+              className="group pt-4 border-t border-border-hairline text-xs"
               onToggle={(event) => {
                 if (event.currentTarget.open) {
                   setSourcesExpanded(true);
                 }
               }}
             >
-              <summary className="list-none flex items-center justify-between gap-2 text-[#57524C] hover:text-[#1F1C18] font-medium cursor-pointer py-1">
+              <summary className="list-none flex items-center justify-between gap-2 text-ink-secondary hover:text-ink-primary font-medium cursor-pointer py-1">
                 <span>Archive sources ({story.sourceIds.length})</span>
                 <ChevronDown
                   className="w-4 h-4 shrink-0 transition-transform duration-200 group-open:rotate-180 motion-reduce:transition-none"
@@ -866,7 +889,7 @@ export default function StoryReaderModal({
         </div>
 
         {/* Trail-Aware Sticky Footer */}
-        <footer className="shrink-0 px-4 sm:px-6 py-3 bg-[#F2ECE0] border-t border-[#DDD3C2] flex items-center justify-between gap-2.5 sm:gap-3">
+        <footer className="shrink-0 px-4 sm:px-6 py-3 bg-surface-muted border-t border-border-hairline flex items-center justify-between gap-2.5 sm:gap-3">
           <button
             type="button"
             aria-disabled={!prevStory || undefined}
@@ -874,7 +897,7 @@ export default function StoryReaderModal({
               if (!prevStory) return;
               handleNavigate(prevStory);
             }}
-            className={`inline-flex items-center justify-center gap-1 px-3 sm:px-3.5 py-2.5 min-w-[48px] min-h-[48px] rounded-xl bg-[#F8F5EE] text-[#1F1C18] border border-control-border text-xs sm:text-sm font-semibold transition-colors shrink-0 ${
+            className={`inline-flex items-center justify-center gap-1 px-3 sm:px-3.5 py-2.5 min-w-[48px] min-h-[48px] rounded-xl bg-paper-bg text-ink-primary border border-control-border text-xs sm:text-sm font-semibold transition-colors shrink-0 ${
               prevStory ? 'hover:bg-white cursor-pointer' : 'opacity-40 cursor-not-allowed'
             }`}
           >
@@ -892,8 +915,10 @@ export default function StoryReaderModal({
               if (!nextStory) return;
               handleNavigate(nextStory);
             }}
-            className={`flex-1 sm:flex-initial min-w-0 inline-flex items-center justify-between sm:justify-center gap-2 px-3.5 sm:px-4 py-2 min-h-[48px] rounded-xl bg-[#9B3D26] text-white text-xs sm:text-sm font-semibold transition-colors ${
-              nextStory ? 'hover:bg-[#7F301D] cursor-pointer' : 'opacity-40 cursor-not-allowed'
+            className={`flex-1 sm:flex-initial min-w-0 inline-flex items-center justify-between sm:justify-center gap-2 px-3.5 sm:px-4 py-2 min-h-[48px] rounded-xl bg-potteries-brick text-white text-xs sm:text-sm font-semibold transition-colors ${
+              nextStory
+                ? 'hover:bg-potteries-brick-hover cursor-pointer'
+                : 'opacity-40 cursor-not-allowed'
             }`}
           >
             <span className="flex flex-col items-start text-left min-w-0 sm:hidden">

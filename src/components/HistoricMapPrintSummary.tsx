@@ -2,11 +2,11 @@ import { CORRIDOR_CENTER, GUIDED_TOURS, MAP_LANDMARKS } from '../data/mapData';
 
 export default function HistoricMapPrintSummary() {
   return (
-    <section className="bg-white rounded-xl border border-[#DFD8CC] p-6 space-y-4">
+    <section className="bg-white rounded-xl border border-border-hairline p-6 space-y-4">
       <h2 className="text-xl font-bold">
         Interactive Historic Map — Plotted Corridor Landmarks ({CORRIDOR_CENTER.gridRef})
       </h2>
-      <p className="text-sm text-[#57524C]">
+      <p className="text-sm text-ink-secondary">
         Centred on 962 Leek Road / Trent Terrace ({CORRIDOR_CENTER.lat.toFixed(5)}°N,{' '}
         {Math.abs(CORRIDOR_CENTER.lon).toFixed(5)}°W · OS Grid {CORRIDOR_CENTER.gridRef} ·{' '}
         {CORRIDOR_CENTER.postcode}). Interactive NLS Ordnance Survey, OpenStreetMap, Esri Aerial,
@@ -14,7 +14,7 @@ export default function HistoricMapPrintSummary() {
       </p>
       <table className="w-full text-left text-xs border-collapse">
         <thead>
-          <tr className="border-b border-[#DFD8CC] text-[#57524C]">
+          <tr className="border-b border-border-hairline text-ink-secondary">
             <th className="py-1.5 pr-3">Landmark</th>
             <th className="py-1.5 pr-3">Era</th>
             <th className="py-1.5 pr-3">Grid Ref</th>
@@ -23,7 +23,7 @@ export default function HistoricMapPrintSummary() {
         </thead>
         <tbody>
           {MAP_LANDMARKS.map((lm) => (
-            <tr key={lm.id} className="border-b border-[#DFD8CC]/60">
+            <tr key={lm.id} className="border-b border-border-hairline/60">
               <td className="py-1.5 pr-3 font-medium">{lm.title}</td>
               <td className="py-1.5 pr-3">{lm.era}</td>
               <td className="py-1.5 pr-3 font-mono-ref">{lm.gridRef}</td>
@@ -35,16 +35,16 @@ export default function HistoricMapPrintSummary() {
         </tbody>
       </table>
 
-      <div className="pt-4 border-t border-[#DFD8CC] space-y-5">
+      <div className="pt-4 border-t border-border-hairline space-y-5">
         {GUIDED_TOURS.map((tour) => (
           <div key={tour.id} className="space-y-2.5">
             <div>
-              <h3 className="text-base font-bold text-[#1E1C1A]">
+              <h3 className="text-base font-bold text-ink-primary">
                 {tour.title} ({tour.stops.length} Stops)
               </h3>
-              <p className="text-xs text-[#57524C]">{tour.subtitle}</p>
+              <p className="text-xs text-ink-secondary">{tour.subtitle}</p>
             </div>
-            <ol className="space-y-2.5 text-xs text-[#1E1C1A]">
+            <ol className="space-y-2.5 text-xs text-ink-primary">
               {tour.stops.map((stop) => (
                 <li
                   key={stop.id}
@@ -54,8 +54,8 @@ export default function HistoricMapPrintSummary() {
                   <p className="font-semibold">
                     {stop.stepNumber}. {stop.era} · {stop.title}
                   </p>
-                  <p className="text-[#57524C]">{stop.narrative}</p>
-                  <p className="font-mono-ref text-[11px] text-[#57524C]">
+                  <p className="text-ink-secondary">{stop.narrative}</p>
+                  <p className="font-mono-ref text-[11px] text-ink-secondary">
                     Map Preset: {stop.layerNote}
                   </p>
                 </li>

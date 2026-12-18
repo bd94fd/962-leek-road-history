@@ -292,7 +292,7 @@ describe('HistoricMapTab component — core controls & inspector', () => {
     const mineEntriesBtn = screen.getByRole('button', { name: 'View 2026 MRA Mine Entries Plate' });
     const separator = mineEntriesBtn.nextElementSibling;
     expect(separator?.textContent?.trim()).toBe('·');
-    expect(separator?.className).toContain('text-[#57524C]');
+    expect(separator?.className).toContain('text-ink-secondary');
     expect(separator?.className).not.toContain('text-[#DFD8CC]');
 
     // Inspector hero preview uses object-contain inside warm archival matte and invokes onSelectImage
@@ -302,7 +302,7 @@ describe('HistoricMapTab component — core controls & inspector', () => {
     const heroPlateBtn = within(inspector).getByRole('button', {
       name: /^Inspect Plate\s*:/i,
     });
-    expect(heroPlateBtn.className).toContain('bg-[#EFEAE0]');
+    expect(heroPlateBtn.className).toContain('bg-surface-muted');
     const heroImg = heroPlateBtn.querySelector('img');
     expect(heroImg?.className).toContain('object-contain');
     expect(heroImg?.className).not.toContain('object-cover');

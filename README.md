@@ -34,7 +34,7 @@ npm run verify
 ### Verification, Asset & Build Commands
 - `npm run dev` — Start the Vite local development server.
 - `npm run preview` — Preview the production Vite build locally.
-- `npm run verify` — Run the full CI verification gate locally (`validate:records`, `typecheck`, `check`, `check:assets`, `check:links`, `check:archive`, `test`, `build:bundle`, and `check:dist`) — 100% deterministic offline.
+- `npm run verify` — Run the full CI verification gate locally (`validate:records`, `typecheck`, `check`, `check:assets`, `check:links`, `check:archive`, `check:tokens`, `test`, `build:bundle`, and `check:dist`) — 100% deterministic offline.
 - `npm run validate:records` — Validate `src/data/archivalRecords.json` against `src/data/archivalRecords.schema.json` and provenance guardrails.
 - `npm run typecheck` — Run strict TypeScript typechecking (`tsc --noEmit`).
 - `npm run check` — Run unified Biome linting, formatting, and import-order checks (`biome check --error-on-warnings .`) across `src/`, `scripts/`, `scripts/research/`, `public/sw.js`, and `vite.config.ts`.
@@ -45,6 +45,7 @@ npm run verify
 - `npm run check:links` — Offline validation of external HTTPS URLs, markdown links, and checklist references.
 - `npm run check:links:live` — Live HTTP probe of non-allowlisted external URLs (skips bot-blocked domains in `scripts/link-allowlist.json`).
 - `npm run check:archive` — Validate source IDs, forbidden domains, 41-bay terrace geometry, EPC/HMLR invariants, dossier-to-app video parity, and `README.md` / `DESIGN.md` / `AGENTS.md` metadata parity.
+- `npm run check:tokens` — Enforce Tailwind v4 `@theme` archival colour tokens and 3-tier elevation utilities (`shadow-card`, `shadow-floating`, `shadow-modal`) across `src/` and `index.html`.
 - `npm run check:dist` — Verify production `dist/` output (`dist/index.html`, `dist/_headers`, non-empty `dist/images/optimized/`, and zero leaked raw `.png`/`.jpg`/`.jpeg` files in `dist/images/`).
 - `npm run optimize:images` — Generate responsive WebP and AVIF derivatives (2644 files: 1419 WebP + 1225 AVIF) in `public/images/optimized/` and update `src/data/imageVariants.json`, `src/data/heroVariant.json`, `src/data/heroManifest.json`, and `src/data/exploreMedia.json`.
 - `npm run sync:commons` — Download and normalize Wikimedia Commons assets from `src/data/commonsSources.json` into `public/images/`, update `src/data/imageManifest.json` with UK dates and canonical licences, and sync dossier captions.

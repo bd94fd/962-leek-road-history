@@ -111,27 +111,27 @@ const TimelineCardBody = memo(function TimelineCardBody({
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0 flex-1 space-y-1">
           <div className="flex flex-wrap items-center gap-1.5">
-            <span className="text-xs font-bold tabular-nums px-2 py-0.5 rounded-full bg-[#1E1C1A] text-white">
+            <span className="text-xs font-bold tabular-nums px-2 py-0.5 rounded-full bg-ink-primary text-white">
               {ev.year}
             </span>
-            <span className="text-xs font-medium tabular-nums px-2 py-0.5 rounded-full bg-[#EFEAE0] text-[#57524C]">
+            <span className="text-xs font-medium tabular-nums px-2 py-0.5 rounded-full bg-surface-muted text-ink-secondary">
               {ev.era}
             </span>
             {walk && (
-              <span className="inline-flex items-center gap-1 text-xs font-semibold px-2 py-0.5 rounded-full bg-white border border-[#E5DEC9] text-[#1F4E5F]">
-                <Footprints className="w-3 h-3 text-[#9E3B2E] shrink-0" aria-hidden="true" />
+              <span className="inline-flex items-center gap-1 text-xs font-semibold px-2 py-0.5 rounded-full bg-white border border-border-hairline text-[#1F4E5F]">
+                <Footprints className="w-3 h-3 text-potteries-brick shrink-0" aria-hidden="true" />
                 <span>{walk.shortLabel}</span>
               </span>
             )}
           </div>
-          <h3 className="text-base font-medium text-[#1E1C1A] leading-snug">{ev.title}</h3>
-          <p className="text-xs text-[#57524C] line-clamp-1">{ev.detail}</p>
+          <h3 className="text-base font-medium text-ink-primary leading-snug">{ev.title}</h3>
+          <p className="text-xs text-ink-secondary line-clamp-1">{ev.detail}</p>
         </div>
         <button
           type="button"
           aria-expanded={false}
           onClick={() => onToggleCompactExpand(ev.id)}
-          className="shrink-0 inline-flex items-center gap-1 px-2.5 py-1.5 min-h-[36px] rounded-lg bg-white border border-control-border text-xs font-semibold text-[#2B3A4A] hover:bg-[#EFEAE0] transition-colors cursor-pointer"
+          className="shrink-0 inline-flex items-center gap-1 px-2.5 py-1.5 min-h-[36px] rounded-lg bg-white border border-control-border text-xs font-semibold text-blue-brick hover:bg-surface-muted transition-colors cursor-pointer"
         >
           <span>Expand</span>
           <ChevronDown className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
@@ -150,10 +150,10 @@ const TimelineCardBody = memo(function TimelineCardBody({
             type="button"
             onClick={() => onSelectImage?.(leadPhoto, evidenceItems)}
             aria-label={`Inspect archival photograph: ${leadPhoto.caption}`}
-            className={`aspect-[4/3] w-full rounded-lg overflow-hidden border border-control-border group cursor-pointer focus-visible:outline-[#2B3A4A] ${
+            className={`aspect-[4/3] w-full rounded-lg overflow-hidden border border-control-border group cursor-pointer focus-visible:outline-blue-brick ${
               useLeadMatte
-                ? 'flex items-center justify-center bg-[#EFEAE0]/70 p-1.5'
-                : 'block bg-[#EFEAE0]'
+                ? 'flex items-center justify-center bg-surface-muted/70 p-1.5'
+                : 'block bg-surface-muted'
             }`}
           >
             <ResponsivePicture
@@ -184,15 +184,15 @@ const TimelineCardBody = memo(function TimelineCardBody({
       <div className="min-w-0 flex-1 space-y-2">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex flex-wrap items-center gap-1.5">
-            <span className="text-xs font-bold tabular-nums px-2.5 py-0.5 rounded-full bg-[#1E1C1A] text-white">
+            <span className="text-xs font-bold tabular-nums px-2.5 py-0.5 rounded-full bg-ink-primary text-white">
               {ev.year}
             </span>
-            <span className="text-xs font-medium tabular-nums px-2.5 py-0.5 rounded-full bg-[#EFEAE0] text-[#57524C]">
+            <span className="text-xs font-medium tabular-nums px-2.5 py-0.5 rounded-full bg-surface-muted text-ink-secondary">
               {ev.era}
             </span>
             {walk && (
-              <span className="inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-0.5 rounded-full bg-white border border-[#E5DEC9] text-[#1F4E5F]">
-                <Footprints className="w-3 h-3 text-[#9E3B2E] shrink-0" aria-hidden="true" />
+              <span className="inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-0.5 rounded-full bg-white border border-border-hairline text-[#1F4E5F]">
+                <Footprints className="w-3 h-3 text-potteries-brick shrink-0" aria-hidden="true" />
                 <span>{walk.shortLabel}</span>
               </span>
             )}
@@ -202,7 +202,7 @@ const TimelineCardBody = memo(function TimelineCardBody({
               type="button"
               aria-expanded={true}
               onClick={() => onToggleCompactExpand(ev.id)}
-              className="print-hidden shrink-0 inline-flex items-center gap-1 px-2.5 py-1.5 min-h-[36px] rounded-lg bg-white border border-control-border text-xs font-semibold text-[#2B3A4A] hover:bg-[#EFEAE0] transition-colors cursor-pointer"
+              className="print-hidden shrink-0 inline-flex items-center gap-1 px-2.5 py-1.5 min-h-[36px] rounded-lg bg-white border border-control-border text-xs font-semibold text-blue-brick hover:bg-surface-muted transition-colors cursor-pointer"
             >
               <span>Collapse</span>
               <ChevronUp className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
@@ -210,8 +210,8 @@ const TimelineCardBody = memo(function TimelineCardBody({
           )}
         </div>
 
-        <h3 className="text-lg sm:text-xl font-medium text-[#1E1C1A] leading-snug">{ev.title}</h3>
-        <p className="prose-measure text-[#47423C]">{ev.detail}</p>
+        <h3 className="text-lg sm:text-xl font-medium text-ink-primary leading-snug">{ev.title}</h3>
+        <p className="prose-measure text-ink-secondary">{ev.detail}</p>
 
         <div className="print-hidden flex flex-wrap items-center gap-2 pt-1">
           {landmark && onShowOnMap && (
@@ -231,7 +231,7 @@ const TimelineCardBody = memo(function TimelineCardBody({
                 key={pairId}
                 type="button"
                 onClick={() => onJumpToCompare(pairId)}
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[40px] rounded-xl bg-[#F8F5EE] text-[#1F4E5F] border border-control-border hover:bg-[#EDE6D6] text-xs font-semibold transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[40px] rounded-xl bg-paper-bg text-[#1F4E5F] border border-control-border hover:bg-surface-muted text-xs font-semibold transition-colors cursor-pointer"
               >
                 <Columns2 className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                 <span>
@@ -285,19 +285,19 @@ const TimelineCard = memo(function TimelineCard({
       onClick={handleActivate}
       className={`relative scroll-target-record rounded-xl border transition-colors ${
         isCompactRow ? 'px-3.5 py-2.5 sm:px-4 sm:py-3' : 'p-4 sm:p-5'
-      } focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2B3A4A] ${
+      } focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-brick ${
         isFocused
-          ? 'bg-[#9E3B2E]/10 border-[#9E3B2E] ring-2 ring-[#9E3B2E]'
+          ? 'bg-potteries-brick/10 border-potteries-brick ring-2 ring-potteries-brick'
           : isSynced
-            ? 'bg-[#F7F4EE] border-[#9E3B2E]/60'
-            : 'bg-[#F7F4EE]/60 border-[#DFD8CC]'
+            ? 'bg-paper-bg border-potteries-brick/60'
+            : 'bg-paper-bg/60 border-border-hairline'
       }`}
     >
       <span
         aria-hidden="true"
         className={`absolute -left-[25px] sm:-left-[33px] ${
           isCompactRow ? 'top-3.5' : 'top-5'
-        } w-3.5 h-3.5 rounded-full bg-[#9E3B2E] ring-4 ring-white`}
+        } w-3.5 h-3.5 rounded-full bg-potteries-brick ring-4 ring-white`}
       />
       <TimelineCardBody
         meta={meta}
@@ -343,9 +343,9 @@ function TimelineSourcesDisclosure({
           setHasOpened(true);
         }
       }}
-      className="group pt-2 border-t border-[#E5DEC9]/80 text-xs"
+      className="group pt-2 border-t border-border-hairline/80 text-xs"
     >
-      <summary className="list-none inline-flex items-center gap-1.5 min-h-[36px] text-[#57524C] hover:text-[#1E1C1A] font-medium cursor-pointer py-1.5">
+      <summary className="list-none inline-flex items-center gap-1.5 min-h-[36px] text-ink-secondary hover:text-ink-primary font-medium cursor-pointer py-1.5">
         <span>Sources ({sourceIds.length})</span>
         <ChevronDown
           className="w-3.5 h-3.5 shrink-0 transition-transform duration-200 group-open:rotate-180 motion-reduce:transition-none"
@@ -630,10 +630,10 @@ export default function TimelineTab({
   }, [isPrinting]);
 
   return (
-    <section className="bg-white rounded-xl border border-[#DFD8CC] p-6 space-y-5">
+    <section className="bg-white rounded-xl border border-border-hairline p-6 space-y-5">
       <div>
         <h2 className="text-2xl font-semibold mb-1">Chronological History: Deep Time–2026</h2>
-        <p className="prose-measure text-[#57524C]">
+        <p className="prose-measure text-ink-secondary">
           From Carboniferous Coal Measures, Bronze Age and Roman Stoke, and Anglo-Saxon Bucknall
           through Domesday Book, Hulton Abbey coal pits, Victorian Finney Gardens, WWI, the 1942 air
           raid, Alderman Timmis’s 1946 O.B.E., and the early-1950s renumbering.
@@ -657,17 +657,21 @@ export default function TimelineTab({
       <div
         ref={stickyEraBarRef}
         data-testid="timeline-sticky-era-bar"
-        className="print-hidden sticky top-0 md:top-[var(--sticky-nav-height,57px)] z-20 -mx-6 px-6 py-2.5 bg-white/95 backdrop-blur-sm border-y border-[#DFD8CC] space-y-2"
+        className="print-hidden sticky top-0 md:top-[var(--sticky-nav-height,57px)] z-20 -mx-6 px-6 py-2.5 bg-white/95 backdrop-blur-sm border-y border-border-hairline space-y-2"
       >
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <span className="text-xs font-mono-ref text-[#57524C]" aria-live="polite" role="status">
+          <span
+            className="text-xs font-mono-ref text-ink-secondary"
+            aria-live="polite"
+            role="status"
+          >
             Showing {filteredEvents.length} of {TIMELINE.length} chronological entries
           </span>
           {/* biome-ignore lint/a11y/useSemanticElements: segmented scan density toggle uses ARIA group */}
           <div
             role="group"
             aria-label="Timeline scan density"
-            className="inline-flex items-center rounded-lg bg-[#F7F4EE] p-0.5 border border-control-border"
+            className="inline-flex items-center rounded-lg bg-paper-bg p-0.5 border border-control-border"
           >
             <button
               type="button"
@@ -675,8 +679,8 @@ export default function TimelineTab({
               onClick={() => setScanDensity('detailed')}
               className={`px-3 py-1 min-h-[36px] rounded-md text-xs font-semibold transition-colors cursor-pointer ${
                 scanDensity === 'detailed'
-                  ? 'bg-[#2B3A4A] text-white shadow-xs'
-                  : 'text-[#57524C] hover:text-[#1E1C1A]'
+                  ? 'bg-blue-brick text-white shadow-card'
+                  : 'text-ink-secondary hover:text-ink-primary'
               }`}
             >
               Detailed
@@ -687,8 +691,8 @@ export default function TimelineTab({
               onClick={() => setScanDensity('compact')}
               className={`px-3 py-1 min-h-[36px] rounded-md text-xs font-semibold transition-colors cursor-pointer ${
                 scanDensity === 'compact'
-                  ? 'bg-[#2B3A4A] text-white shadow-xs'
-                  : 'text-[#57524C] hover:text-[#1E1C1A]'
+                  ? 'bg-blue-brick text-white shadow-card'
+                  : 'text-ink-secondary hover:text-ink-primary'
               }`}
             >
               Compact
@@ -721,8 +725,8 @@ export default function TimelineTab({
                   }}
                   className={`shrink-0 whitespace-nowrap px-3.5 py-2 min-h-[40px] rounded-full text-xs font-medium border cursor-pointer transition-colors ${
                     active
-                      ? 'bg-[#2B3A4A] text-white border-[#2B3A4A]'
-                      : 'bg-[#EFEAE0] text-[#1E1C1A] border-control-border hover:bg-[#DFD8CC]'
+                      ? 'bg-blue-brick text-white border-blue-brick'
+                      : 'bg-surface-muted text-ink-primary border-control-border hover:bg-border-hairline'
                   }`}
                 >
                   {era} ({count})
@@ -736,7 +740,7 @@ export default function TimelineTab({
       {focusedEvent && (
         <div
           role="status"
-          className="print-hidden flex flex-wrap items-center justify-between gap-2 px-3.5 py-2 rounded-lg bg-[#9E3B2E]/10 border border-[#9E3B2E]/35 text-xs text-[#1E1C1A]"
+          className="print-hidden flex flex-wrap items-center justify-between gap-2 px-3.5 py-2 rounded-lg bg-potteries-brick/10 border border-potteries-brick/35 text-xs text-ink-primary"
         >
           <span>
             Showing search match:{' '}
@@ -749,7 +753,7 @@ export default function TimelineTab({
               <button
                 type="button"
                 onClick={onReturnToSearch}
-                className="font-semibold text-[#2B3A4A] hover:underline cursor-pointer min-h-[36px] px-2 py-1"
+                className="font-semibold text-blue-brick hover:underline cursor-pointer min-h-[36px] px-2 py-1"
               >
                 Return to search
               </button>
@@ -758,7 +762,7 @@ export default function TimelineTab({
               <button
                 type="button"
                 onClick={onClearFocus}
-                className="font-semibold text-[#9E3B2E] hover:underline cursor-pointer min-h-[36px] px-2 py-1"
+                className="font-semibold text-potteries-brick hover:underline cursor-pointer min-h-[36px] px-2 py-1"
               >
                 Dismiss highlight
               </button>
@@ -785,7 +789,7 @@ export default function TimelineTab({
           {/* Chronological Feed (7 cols on desktop, appears below mobile Era Map Panel on < lg) */}
           <div
             ref={listRef}
-            className="order-2 lg:order-1 lg:col-span-7 relative border-l-2 border-[#DFD8CC] ml-2 sm:ml-3 space-y-5 pl-4 sm:pl-6"
+            className="order-2 lg:order-1 lg:col-span-7 relative border-l-2 border-border-hairline ml-2 sm:ml-3 space-y-5 pl-4 sm:pl-6"
           >
             {filteredEvents.map((ev) => {
               const meta = PRECOMPUTED_TIMELINE_META_BY_ID.get(ev.id);
@@ -821,18 +825,18 @@ export default function TimelineTab({
             })}
           </div>
 
-          {/* Synchronized Sticky Era Map Panel (surfaced above timeline cards on mobile, sticky 5-col rail on desktop) */}
+          {/* Synchronized Sticky Era Map Panel (surfaced above timeline cards on mobile, bounded sticky 5-col rail on desktop) */}
           <aside
             aria-label="Synchronized Era Map Panel"
-            className="print-hidden order-1 lg:order-2 lg:col-span-5 lg:sticky lg:top-[calc(var(--sticky-nav-height,57px)+7.5rem)] rounded-xl bg-[#F7F4EE] border border-[#DFD8CC] p-4 space-y-3.5"
+            className="print-hidden order-1 lg:order-2 lg:col-span-5 lg:sticky lg:top-[calc(var(--sticky-nav-height,57px)+7.5rem)] lg:max-h-[calc(100vh-var(--sticky-nav-height,57px)-8.5rem)] rounded-2xl bg-paper-bg border border-border-hairline shadow-card flex flex-col overflow-hidden"
           >
-            <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2">
+            <div className="shrink-0 px-4 pt-3.5 pb-3 border-b border-border-hairline flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2 bg-paper-bg">
               <div className="min-w-0">
-                <span className="inline-flex items-center gap-1 text-[11px] font-mono-ref uppercase tracking-wider text-[#9E3B2E]">
+                <span className="inline-flex items-center gap-1 text-[11px] font-mono-ref uppercase tracking-wider text-potteries-brick">
                   <Layers className="w-3.5 h-3.5" aria-hidden="true" />
                   <span>Era Spatial Context · {spatialLayer.era}</span>
                 </span>
-                <h3 className="text-base font-medium text-[#1E1C1A] leading-snug mt-0.5">
+                <h3 className="text-base font-medium text-ink-primary leading-snug mt-0.5">
                   {spatialLayer.heading}
                 </h3>
               </div>
@@ -842,7 +846,7 @@ export default function TimelineTab({
                   aria-expanded={mobileEraMapOpen}
                   aria-controls="timeline-era-map-body"
                   onClick={() => setMobileEraMapOpen((prev) => !prev)}
-                  className="lg:hidden inline-flex items-center gap-1 px-2.5 py-1.5 min-h-[36px] rounded-lg bg-white border border-[#8C8377] text-[#1E1C1A] text-xs font-semibold hover:bg-[#EFEAE0] cursor-pointer"
+                  className="lg:hidden inline-flex items-center gap-1 px-2.5 py-1.5 min-h-[36px] rounded-lg bg-white border border-border-interactive text-ink-primary text-xs font-semibold hover:bg-surface-muted cursor-pointer"
                 >
                   <span>{mobileEraMapOpen ? 'Hide map' : 'Show map'}</span>
                   {mobileEraMapOpen ? (
@@ -873,7 +877,7 @@ export default function TimelineTab({
 
             <div
               id="timeline-era-map-body"
-              className={`${mobileEraMapOpen ? 'block' : 'hidden lg:block'} space-y-3.5`}
+              className={`${mobileEraMapOpen ? 'block' : 'hidden lg:block'} px-4 py-3 space-y-3 lg:flex-1 lg:min-h-0 lg:overflow-y-auto spatial-scroll`}
             >
               {/* Map Plate + Circular CSS Landmark Pins (scoped to active plate) */}
               {activeMapItem &&
@@ -881,7 +885,9 @@ export default function TimelineTab({
                   const rawMapAspect = getVariantAspectRatio(activeMapItem.variant);
                   const frameAspect =
                     rawMapAspect !== null ? Math.min(2.2, Math.max(0.85, rawMapAspect)) : 4 / 3;
-                  const useMapMatte = shouldUseArchivalMatte(activeMapItem.variant, frameAspect);
+                  const useMapMatte =
+                    shouldUseArchivalMatte(activeMapItem.variant, frameAspect) ||
+                    (rawMapAspect !== null && rawMapAspect < 1.45);
                   const innerFrameStyle =
                     useMapMatte && rawMapAspect !== null
                       ? {
@@ -896,10 +902,10 @@ export default function TimelineTab({
                         <div
                           data-testid="timeline-era-map-frame"
                           style={{ aspectRatio: String(frameAspect) }}
-                          className={`relative w-full max-h-[420px] rounded-lg overflow-hidden border border-[#DFD8CC] ${
+                          className={`relative w-full max-h-[320px] lg:max-h-[248px] rounded-xl overflow-hidden border border-border-hairline ${
                             useMapMatte
-                              ? 'flex items-center justify-center bg-[#EFEAE0]/70 p-1.5'
-                              : 'bg-[#EFEAE0]'
+                              ? 'flex items-center justify-center bg-surface-muted/80 p-1.5'
+                              : 'bg-surface-muted'
                           }`}
                         >
                           <div
@@ -939,18 +945,18 @@ export default function TimelineTab({
                                   <span
                                     aria-hidden="true"
                                     data-testid="timeline-pin-dot"
-                                    className={`block rounded-full border-2 border-white shadow transition-transform group-hover:scale-110 ${
+                                    className={`block rounded-full border-2 border-white shadow-floating transition-transform group-hover:scale-110 ${
                                       isActivePin
-                                        ? 'w-3.5 h-3.5 bg-[#9E3B2E]'
+                                        ? 'w-3.5 h-3.5 bg-potteries-brick'
                                         : 'w-3 h-3 bg-[#1F4E5F]'
                                     }`}
                                   />
                                   <span
                                     data-placement={placement}
-                                    className={`absolute ${getPinLabelPositionClasses(placement)} px-1.5 py-0.5 rounded text-[10px] font-mono-ref font-semibold shadow whitespace-nowrap transition-transform group-hover:scale-105 group-focus-visible:ring-2 group-focus-visible:ring-[#F8F5EE] group-focus-visible:outline-2 group-focus-visible:outline-offset-2 group-focus-visible:outline-[#1E1C1A] ${
+                                    className={`absolute ${getPinLabelPositionClasses(placement)} px-1.5 py-0.5 rounded text-[10px] font-mono-ref font-semibold shadow-floating whitespace-nowrap transition-transform group-hover:scale-105 group-focus-visible:ring-2 group-focus-visible:ring-paper-bg group-focus-visible:outline-2 group-focus-visible:outline-offset-2 group-focus-visible:outline-ink-primary ${
                                       isActivePin
-                                        ? 'bg-[#9E3B2E] text-white ring-2 ring-white'
-                                        : 'bg-[#1E1C1A]/85 text-white group-hover:bg-[#9E3B2E]'
+                                        ? 'bg-potteries-brick text-white ring-2 ring-white'
+                                        : 'bg-ink-primary/85 text-white group-hover:bg-potteries-brick'
                                     }`}
                                   >
                                     {pin.label}
@@ -968,9 +974,9 @@ export default function TimelineTab({
                                   aria-hidden="true"
                                   data-testid="timeline-mobile-pin-badge"
                                   style={{ left: `${pin.xPercent}%`, top: `${pin.yPercent}%` }}
-                                  className={`lg:hidden pointer-events-none absolute -translate-x-1/2 -translate-y-1/2 w-5 h-5 rounded-full border-2 border-white shadow flex items-center justify-center text-[10px] font-mono-ref font-semibold leading-none ${
+                                  className={`lg:hidden pointer-events-none absolute -translate-x-1/2 -translate-y-1/2 w-5 h-5 rounded-full border-2 border-white shadow-floating flex items-center justify-center text-[10px] font-mono-ref font-semibold leading-none ${
                                     isActivePin
-                                      ? 'bg-[#9E3B2E] text-white scale-110'
+                                      ? 'bg-potteries-brick text-white scale-110'
                                       : 'bg-[#1F4E5F] text-white'
                                   }`}
                                 >
@@ -984,7 +990,7 @@ export default function TimelineTab({
                         <button
                           type="button"
                           onClick={() => onSelectImage?.(activeMapItem, mapInspectLightboxItems)}
-                          className="w-full lg:w-auto lg:absolute lg:bottom-2 lg:right-2 px-2.5 py-1.5 min-h-[36px] lg:min-h-[32px] rounded bg-[#1E1C1A]/85 text-white text-[11px] font-mono-ref hover:bg-[#9E3B2E] cursor-pointer"
+                          className="w-full lg:w-auto lg:absolute lg:bottom-2 lg:right-2 px-2.5 py-1.5 min-h-[36px] lg:min-h-[32px] rounded bg-ink-primary/85 text-white text-[11px] font-mono-ref hover:bg-potteries-brick cursor-pointer"
                         >
                           Inspect map plate
                         </button>
@@ -1009,15 +1015,15 @@ export default function TimelineTab({
                                 aria-label={`${idx + 1}. ${pin.label}`}
                                 className={`inline-flex items-center gap-1.5 px-2.5 py-1 min-h-[36px] rounded-full text-xs font-semibold border cursor-pointer transition-colors ${
                                   isActivePin
-                                    ? 'bg-[#9E3B2E] text-white border-[#9E3B2E]'
-                                    : 'bg-white text-[#1E1C1A] border-control-border hover:bg-[#EFEAE0]'
+                                    ? 'bg-potteries-brick text-white border-potteries-brick'
+                                    : 'bg-white text-ink-primary border-control-border hover:bg-surface-muted'
                                 }`}
                               >
                                 <span
                                   aria-hidden="true"
                                   className={`inline-flex items-center justify-center w-4 h-4 rounded-full text-[10px] font-mono-ref font-semibold ${
                                     isActivePin
-                                      ? 'bg-white text-[#9E3B2E]'
+                                      ? 'bg-white text-potteries-brick'
                                       : 'bg-[#1F4E5F] text-white'
                                   }`}
                                 >
@@ -1034,7 +1040,7 @@ export default function TimelineTab({
                 })()}
 
               {isAlternatePlateWithoutPins && (
-                <p className="text-xs text-[#57524C] bg-white/80 border border-[#DFD8CC] rounded-lg px-2.5 py-1.5 leading-snug">
+                <p className="text-xs text-ink-secondary bg-white/80 border border-border-hairline rounded-lg px-2.5 py-1.5 leading-snug">
                   Corridor pin overlays are calibrated to the primary era map plate — use{' '}
                   <strong>Full Map</strong> or <strong>Inspect map plate</strong> to explore this
                   alternate plate.
@@ -1044,7 +1050,7 @@ export default function TimelineTab({
               {/* Map Layer Switcher */}
               {spatialLayer.alternateMapFiles.length > 0 && (
                 <div className="flex flex-wrap items-center gap-1.5">
-                  <span className="text-[11px] font-mono-ref text-[#57524C]">Map layer:</span>
+                  <span className="text-[11px] font-mono-ref text-ink-secondary">Map layer:</span>
                   {[spatialLayer.mapFile, ...spatialLayer.alternateMapFiles].map((file) => {
                     const item = GALLERY_BY_FILE.get(file);
                     const active = activeMapFile === file;
@@ -1071,8 +1077,8 @@ export default function TimelineTab({
                         }
                         className={`px-2.5 py-1 min-h-[36px] lg:min-h-[32px] rounded text-[11px] font-mono-ref border cursor-pointer transition-colors ${
                           active
-                            ? 'bg-[#2B3A4A] text-white border-[#2B3A4A]'
-                            : 'bg-white text-[#2B3A4A] border-control-border hover:bg-[#EFEAE0]'
+                            ? 'bg-blue-brick text-white border-blue-brick'
+                            : 'bg-white text-blue-brick border-control-border hover:bg-surface-muted'
                         }`}
                       >
                         {buttonLabel}
@@ -1082,51 +1088,61 @@ export default function TimelineTab({
                 </div>
               )}
 
-              <p className="text-sm text-[#47423C] leading-relaxed">{spatialLayer.summary}</p>
+              <p className="text-sm text-ink-secondary leading-relaxed">{spatialLayer.summary}</p>
 
-              {/* Era Plate Strip */}
+              {/* Era Plate Strip (single-row horizontal strip on desktop & mobile) */}
               {eraStripItems.length > 0 && (
-                <div className="space-y-1.5 pt-2 border-t border-[#DFD8CC]">
-                  <span className="block text-[11px] font-mono-ref uppercase tracking-wider text-[#57524C]">
+                <div className="space-y-1.5 pt-2 border-t border-border-hairline">
+                  <span className="block text-[11px] font-mono-ref uppercase tracking-wider text-ink-secondary">
                     Key Era Plates ({eraStripItems.length})
                   </span>
-                  <div className="grid grid-cols-4 gap-1.5">
-                    {eraStripItems.map((item) => {
-                      const useStripMatte = shouldUseArchivalMatte(item.variant, 4 / 3);
-                      return (
-                        <button
-                          key={item.file}
-                          type="button"
-                          onClick={() => onSelectImage?.(item, eraStripItems)}
-                          aria-label={`Inspect era plate: ${item.caption}`}
-                          className={`aspect-[4/3] rounded overflow-hidden border border-control-border hover:border-[#9E3B2E] cursor-pointer ${
-                            useStripMatte
-                              ? 'flex items-center justify-center bg-[#EFEAE0]/70 p-1'
-                              : 'bg-[#EFEAE0]'
-                          }`}
-                        >
-                          <ResponsivePicture
-                            file={item.file}
-                            alt={item.alt}
-                            variant={item.variant}
-                            mode="thumbnail"
-                            sizes="96px"
-                            loading="lazy"
-                            pictureClassName={
+                  <HorizontalScrollStrip
+                    key={effectiveSpatialEra}
+                    alwaysScrollable
+                    surfaceColor="#F7F4EE"
+                    nudgeLabel="key era plates"
+                  >
+                    <div
+                      data-testid="timeline-era-plates-strip"
+                      className="flex items-center gap-2 w-max"
+                    >
+                      {eraStripItems.map((item) => {
+                        const useStripMatte = shouldUseArchivalMatte(item.variant, 4 / 3);
+                        return (
+                          <button
+                            key={item.file}
+                            type="button"
+                            onClick={() => onSelectImage?.(item, eraStripItems)}
+                            aria-label={`Inspect era plate: ${item.caption}`}
+                            className={`shrink-0 w-[92px] aspect-[4/3] rounded-lg overflow-hidden border border-control-border hover:border-potteries-brick cursor-pointer transition-colors ${
                               useStripMatte
-                                ? 'flex items-center justify-center w-full h-full'
-                                : 'w-full h-full block'
-                            }
-                            className={
-                              useStripMatte
-                                ? 'max-w-full max-h-full w-auto h-auto object-contain'
-                                : 'w-full h-full object-cover'
-                            }
-                          />
-                        </button>
-                      );
-                    })}
-                  </div>
+                                ? 'flex items-center justify-center bg-surface-muted/80 p-1'
+                                : 'bg-surface-muted'
+                            }`}
+                          >
+                            <ResponsivePicture
+                              file={item.file}
+                              alt={item.alt}
+                              variant={item.variant}
+                              mode="thumbnail"
+                              sizes="96px"
+                              loading="lazy"
+                              pictureClassName={
+                                useStripMatte
+                                  ? 'flex items-center justify-center w-full h-full'
+                                  : 'w-full h-full block'
+                              }
+                              className={
+                                useStripMatte
+                                  ? 'max-w-full max-h-full w-auto h-auto object-contain'
+                                  : 'w-full h-full object-cover'
+                              }
+                            />
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </HorizontalScrollStrip>
                 </div>
               )}
             </div>

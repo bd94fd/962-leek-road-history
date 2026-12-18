@@ -187,10 +187,10 @@ export function SplitCurtainSlider({
       data-split-percent={value}
       className="absolute inset-0 z-20 pointer-events-none select-none"
     >
-      <span className="absolute top-3 left-14 max-w-[calc(50%-3.75rem)] sm:max-w-[42%] truncate px-2.5 sm:px-3 py-1 rounded-full bg-[#1F1C18]/85 text-[#F8F5EE] text-[11px] sm:text-xs font-semibold shadow-md backdrop-blur-xs border border-white/20">
+      <span className="absolute top-3 left-14 max-w-[calc(50%-3.75rem)] sm:max-w-[42%] truncate px-2.5 sm:px-3 py-1 rounded-full bg-ink-primary/85 text-paper-bg text-[11px] sm:text-xs font-semibold shadow-floating backdrop-blur-xs border border-white/20">
         {leftLabel}
       </span>
-      <span className="absolute top-3 right-3 max-w-[calc(50%-1.25rem)] sm:max-w-[42%] truncate px-2.5 sm:px-3 py-1 rounded-full bg-[#F8F5EE]/95 text-[#1F1C18] text-[11px] sm:text-xs font-semibold shadow-md border border-[#D4C9B8]">
+      <span className="absolute top-3 right-3 max-w-[calc(50%-1.25rem)] sm:max-w-[42%] truncate px-2.5 sm:px-3 py-1 rounded-full bg-paper-bg/95 text-ink-primary text-[11px] sm:text-xs font-semibold shadow-floating border border-border-hairline">
         {rightLabel}
       </span>
 
@@ -198,7 +198,7 @@ export function SplitCurtainSlider({
       <div
         ref={lineRef}
         aria-hidden="true"
-        className="absolute inset-y-0 -translate-x-1/2 w-0.5 bg-[#F8F5EE] shadow-[0_0_6px_rgba(31,28,24,0.65)]"
+        className="absolute inset-y-0 -translate-x-1/2 w-0.5 bg-paper-bg shadow-[0_0_6px_rgba(31,28,24,0.65)]"
         style={{ left: `${value}%` }}
       />
 
@@ -218,7 +218,7 @@ export function SplitCurtainSlider({
         onPointerCancel={finishDrag}
         onKeyDown={handleKeyDown}
         style={{ left: `clamp(28px, ${value}%, calc(100% - 28px))` }}
-        className="pointer-events-auto touch-none absolute top-1/2 -translate-x-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-[#9B3D26] text-white border-2 border-[#F8F5EE] shadow-lg flex items-center justify-center cursor-ew-resize hover:bg-[#7F301D] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1F1C18]"
+        className="pointer-events-auto touch-none absolute top-1/2 -translate-x-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-potteries-brick text-white border-2 border-paper-bg shadow-floating flex items-center justify-center cursor-ew-resize hover:bg-potteries-brick-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink-primary"
       >
         <ChevronLeft className="w-4 h-4 -mr-0.5" aria-hidden="true" />
         <ChevronRight className="w-4 h-4 -ml-0.5" aria-hidden="true" />

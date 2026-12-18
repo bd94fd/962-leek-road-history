@@ -112,7 +112,7 @@ describe('EmptyFilterState', () => {
       <EmptyFilterState message="Editorial" variant="editorial" />
     );
 
-    expect(insetContainer.firstElementChild?.className).toContain('bg-[#F7F4EE]');
+    expect(insetContainer.firstElementChild?.className).toContain('bg-paper-bg');
     expect(cardContainer.firstElementChild?.className).toContain('bg-white rounded-xl');
     expect(editorialContainer.firstElementChild?.className).toContain('bg-white rounded-2xl');
   });

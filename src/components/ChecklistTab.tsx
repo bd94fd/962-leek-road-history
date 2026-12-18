@@ -525,11 +525,11 @@ export default function ChecklistTab({
 
   return (
     <div ref={listRef} className="space-y-6">
-      <section className="bg-white rounded-xl border border-[#DFD8CC] p-6 space-y-4">
+      <section className="bg-white rounded-xl border border-border-hairline p-6 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
             <h2 className="text-2xl font-semibold">Decisive Offline Archive Checklist</h2>
-            <p className="prose-measure text-[#57524C]">
+            <p className="prose-measure text-ink-secondary">
               Tick off steps as you obtain the 1910 Valuation Survey, 1950s renumbering schedule,
               and £7 HMLR Title Register.
             </p>
@@ -537,7 +537,7 @@ export default function ChecklistTab({
           <span
             aria-live="polite"
             role="status"
-            className="font-mono-ref text-xs px-3 py-1 rounded-full bg-[#EFEAE0] text-[#2B3A4A] border border-[#8C8377]"
+            className="font-mono-ref text-xs px-3 py-1 rounded-full bg-surface-muted text-blue-brick border border-border-interactive"
           >
             {completedCount} / {CHECKLIST.length} completed
           </span>
@@ -547,11 +547,11 @@ export default function ChecklistTab({
         {storageError && (
           <div
             role="alert"
-            className="print-hidden rounded-lg bg-[#9E3B2E]/10 border border-[#9E3B2E] p-3.5 text-xs text-[#1E1C1A] flex flex-wrap items-center justify-between gap-3"
+            className="print-hidden rounded-lg bg-potteries-brick/10 border border-potteries-brick p-3.5 text-xs text-ink-primary flex flex-wrap items-center justify-between gap-3"
           >
             <div className="flex items-start gap-2 min-w-0">
               <AlertTriangle
-                className="w-4 h-4 text-[#9E3B2E] shrink-0 mt-0.5"
+                className="w-4 h-4 text-potteries-brick shrink-0 mt-0.5"
                 aria-hidden="true"
               />
               <span>{storageError}</span>
@@ -560,14 +560,14 @@ export default function ChecklistTab({
               <button
                 type="button"
                 onClick={() => persistState(doneIds, notes)}
-                className="px-2.5 py-1 min-h-[28px] rounded bg-[#9E3B2E] text-white font-semibold hover:bg-[#822F24] cursor-pointer"
+                className="px-2.5 py-1 min-h-[28px] rounded bg-potteries-brick text-white font-semibold hover:bg-potteries-brick-hover cursor-pointer"
               >
                 Retry save
               </button>
               <button
                 type="button"
                 onClick={() => void handleCopyBackup()}
-                className="inline-flex items-center gap-1 px-2.5 py-1 min-h-[28px] rounded bg-white border border-[#8C8377] text-[#2B3A4A] font-semibold hover:bg-[#EFEAE0] cursor-pointer"
+                className="inline-flex items-center gap-1 px-2.5 py-1 min-h-[28px] rounded bg-white border border-border-interactive text-blue-brick font-semibold hover:bg-surface-muted cursor-pointer"
               >
                 {copiedBackup ? (
                   <>
@@ -586,7 +586,7 @@ export default function ChecklistTab({
         )}
 
         {/* Status Filter Pills, Keyword Filter & Data Utilities */}
-        <div className="print-hidden space-y-3 pt-1 pb-2 border-b border-[#DFD8CC]">
+        <div className="print-hidden space-y-3 pt-1 pb-2 border-b border-border-hairline">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <SearchInput
               id="checklist-search"
@@ -597,7 +597,11 @@ export default function ChecklistTab({
               placeholder="Filter checklist by keyword, reference or notes…"
               clearLabel="Clear checklist filter"
             />
-            <span className="text-xs font-mono-ref text-[#57524C]" aria-live="polite" role="status">
+            <span
+              className="text-xs font-mono-ref text-ink-secondary"
+              aria-live="polite"
+              role="status"
+            >
               Showing {filteredItems.length} of {CHECKLIST.length} archive tasks
             </span>
           </div>
@@ -625,8 +629,8 @@ export default function ChecklistTab({
                     onClick={() => setStatusFilter(tab.id)}
                     className={`px-3 py-1.5 min-h-[36px] rounded-full text-xs font-medium border cursor-pointer transition-colors ${
                       active
-                        ? 'bg-[#2B3A4A] text-white border-[#2B3A4A]'
-                        : 'bg-[#EFEAE0] text-[#1E1C1A] border-[#8C8377] hover:bg-[#DFD8CC]'
+                        ? 'bg-blue-brick text-white border-blue-brick'
+                        : 'bg-surface-muted text-ink-primary border-border-interactive hover:bg-border-hairline'
                     }`}
                   >
                     {tab.label}
@@ -645,20 +649,22 @@ export default function ChecklistTab({
                 aria-label="Restore checklist backup JSON file"
               />
               {confirmingReset ? (
-                <span className="inline-flex items-center gap-1 rounded-lg bg-[#9E3B2E]/10 border border-[#9E3B2E] px-2 py-1 text-xs">
-                  <span className="font-mono-ref text-[#9E3B2E]">Clear notes &amp; ticks?</span>
+                <span className="inline-flex items-center gap-1 rounded-lg bg-potteries-brick/10 border border-potteries-brick px-2 py-1 text-xs">
+                  <span className="font-mono-ref text-potteries-brick">
+                    Clear notes &amp; ticks?
+                  </span>
                   <button
                     ref={confirmResetBtnRef}
                     type="button"
                     onClick={handleConfirmReset}
-                    className="px-2 py-0.5 min-h-[28px] rounded bg-[#9E3B2E] text-white font-semibold cursor-pointer"
+                    className="px-2 py-0.5 min-h-[28px] rounded bg-potteries-brick text-white font-semibold cursor-pointer"
                   >
                     Confirm
                   </button>
                   <button
                     type="button"
                     onClick={() => setConfirmingReset(false)}
-                    className="px-2 py-0.5 min-h-[28px] rounded bg-white border border-control-border text-[#1E1C1A] cursor-pointer"
+                    className="px-2 py-0.5 min-h-[28px] rounded bg-white border border-control-border text-ink-primary cursor-pointer"
                   >
                     Cancel
                   </button>
@@ -676,7 +682,7 @@ export default function ChecklistTab({
                       setManageMenuOpen((prev) => !prev);
                     }}
                     onKeyDown={handleManageTriggerKeyDown}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[36px] rounded-lg border border-control-border bg-[#F7F4EE] text-[#2B3A4A] text-xs font-semibold hover:bg-[#EFEAE0] cursor-pointer transition-colors"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[36px] rounded-lg border border-control-border bg-paper-bg text-blue-brick text-xs font-semibold hover:bg-surface-muted cursor-pointer transition-colors"
                   >
                     <SlidersHorizontal className="w-3.5 h-3.5" aria-hidden="true" />
                     <span>Manage data</span>
@@ -691,7 +697,7 @@ export default function ChecklistTab({
                       role="menu"
                       aria-label="Manage checklist data"
                       onKeyDown={handleManageMenuKeyDown}
-                      className="popover-reveal absolute right-0 top-full mt-1.5 z-30 w-52 rounded-xl bg-white border border-control-border shadow-lg p-1.5 space-y-0.5"
+                      className="popover-reveal absolute right-0 top-full mt-1.5 z-30 w-52 rounded-xl bg-white border border-control-border shadow-floating p-1.5 space-y-0.5"
                     >
                       <button
                         type="button"
@@ -701,9 +707,9 @@ export default function ChecklistTab({
                           setManageMenuOpen(false);
                           manageTriggerRef.current?.focus();
                         }}
-                        className="w-full flex items-center gap-2 px-2.5 py-2 min-h-[36px] rounded-lg text-xs font-medium text-[#1E1C1A] hover:bg-[#EFEAE0] cursor-pointer text-left"
+                        className="w-full flex items-center gap-2 px-2.5 py-2 min-h-[36px] rounded-lg text-xs font-medium text-ink-primary hover:bg-surface-muted cursor-pointer text-left"
                       >
-                        <Download className="w-3.5 h-3.5 text-[#2B3A4A]" aria-hidden="true" />
+                        <Download className="w-3.5 h-3.5 text-blue-brick" aria-hidden="true" />
                         <span>Export CSV</span>
                       </button>
                       <button
@@ -714,9 +720,9 @@ export default function ChecklistTab({
                           setManageMenuOpen(false);
                           manageTriggerRef.current?.focus();
                         }}
-                        className="w-full flex items-center gap-2 px-2.5 py-2 min-h-[36px] rounded-lg text-xs font-medium text-[#1E1C1A] hover:bg-[#EFEAE0] cursor-pointer text-left"
+                        className="w-full flex items-center gap-2 px-2.5 py-2 min-h-[36px] rounded-lg text-xs font-medium text-ink-primary hover:bg-surface-muted cursor-pointer text-left"
                       >
-                        <Download className="w-3.5 h-3.5 text-[#2B3A4A]" aria-hidden="true" />
+                        <Download className="w-3.5 h-3.5 text-blue-brick" aria-hidden="true" />
                         <span>Export JSON</span>
                       </button>
                       <button
@@ -727,9 +733,9 @@ export default function ChecklistTab({
                           setManageMenuOpen(false);
                           manageTriggerRef.current?.focus();
                         }}
-                        className="w-full flex items-center gap-2 px-2.5 py-2 min-h-[36px] rounded-lg text-xs font-medium text-[#1E1C1A] hover:bg-[#EFEAE0] cursor-pointer text-left"
+                        className="w-full flex items-center gap-2 px-2.5 py-2 min-h-[36px] rounded-lg text-xs font-medium text-ink-primary hover:bg-surface-muted cursor-pointer text-left"
                       >
-                        <Download className="w-3.5 h-3.5 text-[#2B3A4A]" aria-hidden="true" />
+                        <Download className="w-3.5 h-3.5 text-blue-brick" aria-hidden="true" />
                         <span>Backup progress</span>
                       </button>
                       <button
@@ -739,12 +745,12 @@ export default function ChecklistTab({
                           setManageMenuOpen(false);
                           restoreInputRef.current?.click();
                         }}
-                        className="w-full flex items-center gap-2 px-2.5 py-2 min-h-[36px] rounded-lg text-xs font-medium text-[#1E1C1A] hover:bg-[#EFEAE0] cursor-pointer text-left"
+                        className="w-full flex items-center gap-2 px-2.5 py-2 min-h-[36px] rounded-lg text-xs font-medium text-ink-primary hover:bg-surface-muted cursor-pointer text-left"
                       >
-                        <Upload className="w-3.5 h-3.5 text-[#2B3A4A]" aria-hidden="true" />
+                        <Upload className="w-3.5 h-3.5 text-blue-brick" aria-hidden="true" />
                         <span>Restore backup</span>
                       </button>
-                      <div className="my-1 border-t border-[#DFD8CC]" />
+                      <div className="my-1 border-t border-border-hairline" />
                       <button
                         type="button"
                         role="menuitem"
@@ -752,7 +758,7 @@ export default function ChecklistTab({
                           setManageMenuOpen(false);
                           setConfirmingReset(true);
                         }}
-                        className="w-full flex items-center gap-2 px-2.5 py-2 min-h-[36px] rounded-lg text-xs font-semibold text-[#9E3B2E] hover:bg-[#9E3B2E]/10 cursor-pointer text-left"
+                        className="w-full flex items-center gap-2 px-2.5 py-2 min-h-[36px] rounded-lg text-xs font-semibold text-potteries-brick hover:bg-potteries-brick/10 cursor-pointer text-left"
                       >
                         <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
                         <span>Reset progress</span>
@@ -768,13 +774,13 @@ export default function ChecklistTab({
             <div
               role="status"
               aria-live="polite"
-              className="text-xs font-mono-ref text-[#2B3A4A] bg-[#EFEAE0] border border-[#DFD8CC] rounded-lg px-3 py-1.5 flex items-center justify-between gap-2"
+              className="text-xs font-mono-ref text-blue-brick bg-surface-muted border border-border-hairline rounded-lg px-3 py-1.5 flex items-center justify-between gap-2"
             >
               <span>{restoreFeedback}</span>
               <button
                 type="button"
                 onClick={() => setRestoreFeedback(null)}
-                className="text-[#9E3B2E] hover:underline cursor-pointer"
+                className="text-potteries-brick hover:underline cursor-pointer"
               >
                 Dismiss
               </button>
@@ -785,7 +791,7 @@ export default function ChecklistTab({
         {focusedLabel && (
           <div
             role="status"
-            className="print-hidden flex flex-wrap items-center justify-between gap-2 px-3.5 py-2 rounded-lg bg-[#9E3B2E]/10 border border-[#9E3B2E]/35 text-xs text-[#1E1C1A]"
+            className="print-hidden flex flex-wrap items-center justify-between gap-2 px-3.5 py-2 rounded-lg bg-potteries-brick/10 border border-potteries-brick/35 text-xs text-ink-primary"
           >
             <span>
               Showing search match: <strong>{focusedLabel}</strong>
@@ -795,7 +801,7 @@ export default function ChecklistTab({
                 <button
                   type="button"
                   onClick={onReturnToSearch}
-                  className="font-semibold text-[#2B3A4A] hover:underline cursor-pointer min-h-[24px] py-0.5"
+                  className="font-semibold text-blue-brick hover:underline cursor-pointer min-h-[24px] py-0.5"
                 >
                   Return to search
                 </button>
@@ -804,7 +810,7 @@ export default function ChecklistTab({
                 <button
                   type="button"
                   onClick={onClearFocus}
-                  className="font-semibold text-[#9E3B2E] hover:underline cursor-pointer min-h-[24px] py-0.5"
+                  className="font-semibold text-potteries-brick hover:underline cursor-pointer min-h-[24px] py-0.5"
                 >
                   Dismiss highlight
                 </button>
@@ -843,12 +849,12 @@ export default function ChecklistTab({
                   data-record-id={recordId}
                   tabIndex={-1}
                   data-completed={checked ? 'true' : 'false'}
-                  className={`scroll-target-record rounded-xl border transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2B3A4A] ${
+                  className={`scroll-target-record rounded-xl border transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-brick ${
                     isFocused
-                      ? 'bg-[#9E3B2E]/10 border-[#9E3B2E] ring-2 ring-[#9E3B2E]'
+                      ? 'bg-potteries-brick/10 border-potteries-brick ring-2 ring-potteries-brick'
                       : checked
-                        ? 'bg-[#EFEAE0] border-[#8C8377] border-l-4 border-l-[#9E3B2E]'
-                        : 'bg-[#F7F4EE] border-[#8C8377] hover:border-[#9E3B2E]'
+                        ? 'bg-surface-muted border-border-interactive border-l-4 border-l-potteries-brick'
+                        : 'bg-paper-bg border-border-interactive hover:border-potteries-brick'
                   }`}
                 >
                   {/* biome-ignore lint/a11y/useSemanticElements: full-card interactive toggle preserves ARIA checkbox semantics */}
@@ -864,18 +870,18 @@ export default function ChecklistTab({
                   >
                     {checked ? (
                       <CheckCircle2
-                        className="w-5 h-5 text-[#9E3B2E] shrink-0 mt-0.5"
+                        className="w-5 h-5 text-potteries-brick shrink-0 mt-0.5"
                         aria-hidden="true"
                       />
                     ) : (
                       <Circle
-                        className="w-5 h-5 text-[#57524C] shrink-0 mt-0.5"
+                        className="w-5 h-5 text-ink-secondary shrink-0 mt-0.5"
                         aria-hidden="true"
                       />
                     )}
                     <div className="space-y-1">
                       <div className="flex flex-wrap items-center gap-2">
-                        <span className="text-xs font-mono-ref uppercase px-2 py-0.5 rounded bg-[#2B3A4A] text-white">
+                        <span className="text-xs font-mono-ref uppercase px-2 py-0.5 rounded bg-blue-brick text-white">
                           {item.priority}
                         </span>
                         {isRepoVerified && (
@@ -885,15 +891,15 @@ export default function ChecklistTab({
                           </span>
                         )}
                         <span
-                          className={`text-base font-bold text-[#1E1C1A] ${checked ? 'line-through' : ''}`}
+                          className={`text-base font-bold text-ink-primary ${checked ? 'line-through' : ''}`}
                         >
                           {item.title}
                         </span>
                       </div>
-                      <p className="text-copy-meta font-mono-ref text-[#9E3B2E]">
+                      <p className="text-copy-meta font-mono-ref text-potteries-brick">
                         {item.reference}
                       </p>
-                      <p className="prose-measure text-[#57524C]">{item.detail}</p>
+                      <p className="prose-measure text-ink-secondary">{item.detail}</p>
                     </div>
                   </button>
                   <div className="px-4 pt-1.5 pb-3 pl-12 flex items-center gap-1.5 flex-wrap min-w-0">
@@ -902,7 +908,7 @@ export default function ChecklistTab({
                   <div className="px-4 pb-3.5 pl-12 print-hidden">
                     <label
                       htmlFor={noteId}
-                      className="block text-[11px] font-mono-ref uppercase tracking-wider text-[#57524C] mb-1"
+                      className="block text-[11px] font-mono-ref uppercase tracking-wider text-ink-secondary mb-1"
                     >
                       Research notes
                     </label>
@@ -912,11 +918,11 @@ export default function ChecklistTab({
                       value={noteValue}
                       onChange={(e) => updateNote(item.id, e.target.value)}
                       placeholder="Add archive reference numbers, call slips, or personal findings…"
-                      className="w-full rounded-lg border border-control-border bg-white px-3 py-1.5 text-xs text-[#1E1C1A] placeholder:text-[#57524C] focus:border-[#2B3A4A]"
+                      className="w-full rounded-lg border border-control-border bg-white px-3 py-1.5 text-xs text-ink-primary placeholder:text-ink-secondary focus:border-blue-brick"
                     />
                   </div>
                   {noteValue && (
-                    <div className="hidden print:block px-4 pb-3 pl-12 text-xs text-[#1E1C1A]">
+                    <div className="hidden print:block px-4 pb-3 pl-12 text-xs text-ink-primary">
                       <strong>Research notes:</strong> {noteValue}
                     </div>
                   )}
@@ -930,18 +936,18 @@ export default function ChecklistTab({
       {/* Leads Still Being Checked & Open Archive Checks */}
       <section
         aria-labelledby="quarantined-leads-heading"
-        className="print-hidden bg-[#FAF8F4] rounded-xl border border-control-border p-6 space-y-4"
+        className="print-hidden bg-paper-bg rounded-xl border border-control-border p-6 space-y-4"
       >
         <div className="flex flex-wrap items-start justify-between gap-2">
           <div className="space-y-1">
-            <div className="inline-flex items-center gap-1.5 text-[11px] font-mono-ref uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#EFEAE0] text-[#7A5714] border border-control-border">
+            <div className="inline-flex items-center gap-1.5 text-[11px] font-mono-ref uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-surface-muted text-[#7A5714] border border-control-border">
               <ShieldAlert className="w-3.5 h-3.5" aria-hidden="true" />
               <span>Needs Original Record</span>
             </div>
-            <h2 id="quarantined-leads-heading" className="text-xl font-semibold text-[#1E1C1A]">
+            <h2 id="quarantined-leads-heading" className="text-xl font-semibold text-ink-primary">
               Leads Still Being Checked
             </h2>
-            <p className="prose-measure text-sm text-[#57524C]">
+            <p className="prose-measure text-sm text-ink-secondary">
               Secondary leads and open archive checks are kept separate from the verified Residents
               register and Timeline until confirmed against an original or official record.
             </p>
@@ -949,13 +955,13 @@ export default function ChecklistTab({
           <span
             aria-live="polite"
             role="status"
-            className="font-mono-ref text-xs px-3 py-1 rounded-full bg-[#EFEAE0] text-[#57524C] border border-control-border"
+            className="font-mono-ref text-xs px-3 py-1 rounded-full bg-surface-muted text-ink-secondary border border-control-border"
           >
             Showing {visibleQuarantinedCount} of {totalQuarantinedCount} leads &amp; checks
           </span>
         </div>
 
-        <div className="print-hidden space-y-2.5 pt-1 pb-2 border-b border-[#DFD8CC]">
+        <div className="print-hidden space-y-2.5 pt-1 pb-2 border-b border-border-hairline">
           <div className="flex flex-wrap items-center justify-between gap-2">
             {/* biome-ignore lint/a11y/useSemanticElements: button toggle group uses ARIA group */}
             <div
@@ -980,7 +986,7 @@ export default function ChecklistTab({
                     className={`px-3 py-1.5 min-h-[36px] rounded-full text-xs font-medium border cursor-pointer transition-colors ${
                       active
                         ? 'bg-[#7A5714] text-white border-[#7A5714]'
-                        : 'bg-[#EFEAE0] text-[#1E1C1A] border-control-border hover:bg-[#E5DEC9]'
+                        : 'bg-surface-muted text-ink-primary border-control-border hover:bg-border-hairline'
                     }`}
                   >
                     {chip.label}
@@ -993,7 +999,7 @@ export default function ChecklistTab({
           <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
             {parishOptions.length > 0 && (
               <div className="flex flex-wrap items-center gap-1.5">
-                <span className="text-[11px] font-mono-ref text-[#57524C]">Parish:</span>
+                <span className="text-[11px] font-mono-ref text-ink-secondary">Parish:</span>
                 {/* biome-ignore lint/a11y/useSemanticElements: button toggle group uses ARIA group */}
                 <div
                   className="flex flex-wrap gap-1.5"
@@ -1006,8 +1012,8 @@ export default function ChecklistTab({
                     onClick={() => setParishFilter('all')}
                     className={`px-2.5 py-1 min-h-[32px] rounded-full text-xs font-medium border cursor-pointer transition-colors ${
                       parishFilter === 'all'
-                        ? 'bg-[#2B3A4A] text-white border-[#2B3A4A]'
-                        : 'bg-white text-[#1E1C1A] border-control-border hover:bg-[#EFEAE0]'
+                        ? 'bg-blue-brick text-white border-blue-brick'
+                        : 'bg-white text-ink-primary border-control-border hover:bg-surface-muted'
                     }`}
                   >
                     All parishes
@@ -1022,8 +1028,8 @@ export default function ChecklistTab({
                         onClick={() => setParishFilter(parish)}
                         className={`px-2.5 py-1 min-h-[32px] rounded-full text-xs font-medium border cursor-pointer transition-colors ${
                           active
-                            ? 'bg-[#2B3A4A] text-white border-[#2B3A4A]'
-                            : 'bg-white text-[#1E1C1A] border-control-border hover:bg-[#EFEAE0]'
+                            ? 'bg-blue-brick text-white border-blue-brick'
+                            : 'bg-white text-ink-primary border-control-border hover:bg-surface-muted'
                         }`}
                       >
                         {parish}
@@ -1036,7 +1042,9 @@ export default function ChecklistTab({
 
             {repoOptions.length > 0 && (
               <div className="flex flex-wrap items-center gap-1.5">
-                <span className="text-[11px] font-mono-ref text-[#57524C]">Archive source:</span>
+                <span className="text-[11px] font-mono-ref text-ink-secondary">
+                  Archive source:
+                </span>
                 {/* biome-ignore lint/a11y/useSemanticElements: button toggle group uses ARIA group */}
                 <div
                   className="flex flex-wrap gap-1.5"
@@ -1049,8 +1057,8 @@ export default function ChecklistTab({
                     onClick={() => setRepoFilter('all')}
                     className={`px-2.5 py-1 min-h-[32px] rounded-full text-xs font-medium border cursor-pointer transition-colors ${
                       repoFilter === 'all'
-                        ? 'bg-[#2B3A4A] text-white border-[#2B3A4A]'
-                        : 'bg-white text-[#1E1C1A] border-control-border hover:bg-[#EFEAE0]'
+                        ? 'bg-blue-brick text-white border-blue-brick'
+                        : 'bg-white text-ink-primary border-control-border hover:bg-surface-muted'
                     }`}
                   >
                     All archives
@@ -1065,8 +1073,8 @@ export default function ChecklistTab({
                         onClick={() => setRepoFilter(code)}
                         className={`px-2.5 py-1 min-h-[32px] rounded-full text-xs font-medium border cursor-pointer transition-colors ${
                           active
-                            ? 'bg-[#2B3A4A] text-white border-[#2B3A4A]'
-                            : 'bg-white text-[#1E1C1A] border-control-border hover:bg-[#EFEAE0]'
+                            ? 'bg-blue-brick text-white border-blue-brick'
+                            : 'bg-white text-ink-primary border-control-border hover:bg-surface-muted'
                         }`}
                       >
                         {formatRepositoryName(code)}
@@ -1100,9 +1108,9 @@ export default function ChecklistTab({
                   key={lead.id}
                   data-record-id={recordId}
                   tabIndex={-1}
-                  className={`scroll-target-record rounded-xl border p-4 space-y-2 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2B3A4A] ${
+                  className={`scroll-target-record rounded-xl border p-4 space-y-2 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-brick ${
                     isFocused
-                      ? 'bg-[#9E3B2E]/10 border-[#9E3B2E] ring-2 ring-[#9E3B2E]'
+                      ? 'bg-potteries-brick/10 border-potteries-brick ring-2 ring-potteries-brick'
                       : 'bg-white border-control-border border-l-4 border-l-[#9A6E1C]'
                   }`}
                 >
@@ -1110,25 +1118,25 @@ export default function ChecklistTab({
                     <span className="text-[11px] font-mono-ref uppercase px-2 py-0.5 rounded bg-[#9A6E1C] text-white">
                       Needs original record
                     </span>
-                    <span className="text-[11px] font-mono-ref px-2 py-0.5 rounded bg-[#EFEAE0] text-[#2B3A4A] border border-control-border">
+                    <span className="text-[11px] font-mono-ref px-2 py-0.5 rounded bg-surface-muted text-blue-brick border border-control-border">
                       {formatRepositoryName(lead.repositoryCode)} · {lead.parish}
                     </span>
-                    <span className="text-[11px] font-mono-ref px-2 py-0.5 rounded bg-[#F7F4EE] text-[#57524C] border border-[#DFD8CC]">
+                    <span className="text-[11px] font-mono-ref px-2 py-0.5 rounded bg-paper-bg text-ink-secondary border border-border-hairline">
                       {formatLeadStatus(lead.transcriptionStatus)}
                     </span>
                   </div>
-                  <h3 className="text-base font-medium text-[#1E1C1A]">{lead.title}</h3>
+                  <h3 className="text-base font-medium text-ink-primary">{lead.title}</h3>
                   {lead.archiveReference.trim().toLowerCase() !==
                     lead.title.trim().toLowerCase() && (
                     <p className="text-copy-meta font-mono-ref text-[#7A5714]">
                       {lead.archiveReference}
                     </p>
                   )}
-                  <p className="prose-measure text-sm text-[#57524C]">{lead.summary}</p>
+                  <p className="prose-measure text-sm text-ink-secondary">{lead.summary}</p>
                   {lead.notes && (
-                    <div className="bg-[#F7F4EE] border border-[#DFD8CC] rounded-lg px-3 py-2">
-                      <p className="prose-measure text-[#57524C]">
-                        <strong className="text-[#1E1C1A]">Still needed:</strong> {lead.notes}
+                    <div className="bg-paper-bg border border-border-hairline rounded-lg px-3 py-2">
+                      <p className="prose-measure text-ink-secondary">
+                        <strong className="text-ink-primary">Still needed:</strong> {lead.notes}
                       </p>
                     </div>
                   )}
@@ -1147,26 +1155,26 @@ export default function ChecklistTab({
                   key={task.id}
                   data-record-id={recordId}
                   tabIndex={-1}
-                  className={`scroll-target-record rounded-xl border p-4 space-y-2 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2B3A4A] ${
+                  className={`scroll-target-record rounded-xl border p-4 space-y-2 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-brick ${
                     isFocused
-                      ? 'bg-[#9E3B2E]/10 border-[#9E3B2E] ring-2 ring-[#9E3B2E]'
-                      : 'bg-white border-control-border border-l-4 border-l-[#6B6258]'
+                      ? 'bg-potteries-brick/10 border-potteries-brick ring-2 ring-potteries-brick'
+                      : 'bg-white border-control-border border-l-4 border-l-ink-secondary'
                   }`}
                 >
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="text-[11px] font-mono-ref uppercase px-2 py-0.5 rounded bg-[#6B6258] text-white">
+                    <span className="text-[11px] font-mono-ref uppercase px-2 py-0.5 rounded bg-ink-secondary text-white">
                       Open archive check
                     </span>
-                    <span className="text-[11px] font-mono-ref px-2 py-0.5 rounded bg-[#EFEAE0] text-[#2B3A4A] border border-control-border">
+                    <span className="text-[11px] font-mono-ref px-2 py-0.5 rounded bg-surface-muted text-blue-brick border border-control-border">
                       {formatRepositoryName(task.repositoryCode)}
                       {task.relatedOldNo ? ` · ${task.relatedOldNo} Trent Terrace` : ''}
                     </span>
                   </div>
-                  <h3 className="text-base font-medium text-[#1E1C1A]">{task.subject}</h3>
+                  <h3 className="text-base font-medium text-ink-primary">{task.subject}</h3>
                   <p className="text-copy-meta font-mono-ref text-[#7A5714]">
                     {task.archiveReference}
                   </p>
-                  <p className="prose-measure text-sm text-[#57524C]">{task.notes}</p>
+                  <p className="prose-measure text-sm text-ink-secondary">{task.notes}</p>
                   <div className="pt-1 flex items-center gap-1.5 flex-wrap min-w-0">
                     <CitationList sourceIds={task.sourceIds} compact maxVisible={3} />
                   </div>

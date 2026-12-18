@@ -364,13 +364,13 @@ export default function TerraceTab({
         onKeyDown={(e) => handleBayKeyDown(e, bayIndex)}
         className={`relative shrink-0 min-w-[46px] lg:min-w-0 min-h-[44px] px-1.5 lg:px-0.5 py-1.5 rounded text-xs font-mono-ref flex flex-col items-center justify-center gap-0.5 cursor-pointer transition-colors ${
           isTarget
-            ? 'bg-[#9E3B2E] text-white font-bold border-2 border-[#9E3B2E] shadow-xs'
+            ? 'bg-potteries-brick text-white font-bold border-2 border-potteries-brick shadow-card'
             : hasComparable
-              ? 'bg-[#2B3A4A]/12 text-[#2B3A4A] font-semibold border border-dashed border-[#2B3A4A]'
+              ? 'bg-blue-brick/12 text-blue-brick font-semibold border border-dashed border-blue-brick'
               : hasEpcOnly
                 ? 'bg-[#6F4E37]/10 text-[#6F4E37] font-semibold border border-dotted border-[#6F4E37]'
-                : 'bg-[#F7F4EE] text-[#1E1C1A] border border-control-border hover:bg-[#EFEAE0]'
-        } ${isSelected ? 'ring-2 ring-[#9E3B2E] ring-offset-2' : ''} ${
+                : 'bg-paper-bg text-ink-primary border border-control-border hover:bg-surface-muted'
+        } ${isSelected ? 'ring-2 ring-potteries-brick ring-offset-2' : ''} ${
           isDimmedByFilter ? 'opacity-35' : ''
         }`}
       >
@@ -387,12 +387,12 @@ export default function TerraceTab({
 
   return (
     <div className="space-y-6">
-      <section className="bg-white rounded-xl border border-[#DFD8CC] p-6 space-y-4">
+      <section className="bg-white rounded-xl border border-border-hairline p-6 space-y-4">
         <div className="flex items-center gap-2">
-          <Layers className="w-5 h-5 text-[#9E3B2E]" aria-hidden="true" />
+          <Layers className="w-5 h-5 text-potteries-brick" aria-hidden="true" />
           <h2 className="text-2xl font-semibold">Terrace Block Geometry (21 + 20 Bays)</h2>
         </div>
-        <p className="prose-measure text-[#57524C]">
+        <p className="prose-measure text-ink-secondary">
           Verified from 28 official EPCs across <strong>41 physical bays</strong> (42 postal
           addresses, since <strong>938</strong> and <strong>938a</strong> occupy bay 1). The
           southern block runs <strong>938/938a + 940–978</strong> ({SOUTH_BLOCK.length} bays, mean
@@ -404,13 +404,13 @@ export default function TerraceTab({
 
         {/* Non-colour 4-item legend */}
         <section
-          className="flex flex-wrap items-center gap-4 pt-1 text-xs text-[#1E1C1A]"
+          className="flex flex-wrap items-center gap-4 pt-1 text-xs text-ink-primary"
           aria-label="Terrace bay legend"
         >
           <span className="inline-flex items-center gap-2">
             <span
               aria-hidden="true"
-              className="inline-flex items-center justify-center w-6 h-6 rounded bg-[#9E3B2E] text-white font-bold border-2 border-[#9E3B2E]"
+              className="inline-flex items-center justify-center w-6 h-6 rounded bg-potteries-brick text-white font-bold border-2 border-potteries-brick"
             >
               ★
             </span>
@@ -419,7 +419,7 @@ export default function TerraceTab({
           <span className="inline-flex items-center gap-2">
             <span
               aria-hidden="true"
-              className="inline-flex items-center justify-center w-6 h-6 rounded bg-[#2B3A4A]/12 text-[#2B3A4A] font-semibold border border-dashed border-[#2B3A4A]"
+              className="inline-flex items-center justify-center w-6 h-6 rounded bg-blue-brick/12 text-blue-brick font-semibold border border-dashed border-blue-brick"
             >
               ◆
             </span>
@@ -437,7 +437,7 @@ export default function TerraceTab({
           <span className="inline-flex items-center gap-2">
             <span
               aria-hidden="true"
-              className="inline-flex items-center justify-center w-6 h-6 rounded bg-[#F7F4EE] text-[#1E1C1A] border border-[#8C8377]"
+              className="inline-flex items-center justify-center w-6 h-6 rounded bg-paper-bg text-ink-primary border border-border-interactive"
             >
               ·
             </span>
@@ -445,7 +445,7 @@ export default function TerraceTab({
           </span>
         </section>
 
-        <p className="print-hidden prose-measure text-xs text-[#57524C]">
+        <p className="print-hidden prose-measure text-xs text-ink-secondary">
           Select any bay to inspect its block geometry, Land Registry comparables, and linked
           archival plates. Use Left/Right Arrow, Home, and End keys to move across all 41 bays, or
           scroll horizontally on narrow screens.
@@ -462,7 +462,11 @@ export default function TerraceTab({
             clearLabel="Clear terrace filter"
           />
           {matchingBayLabels && (
-            <span className="text-xs font-mono-ref text-[#57524C]" role="status" aria-live="polite">
+            <span
+              className="text-xs font-mono-ref text-ink-secondary"
+              role="status"
+              aria-live="polite"
+            >
               {matchingBayLabels.size} of {TERRACE_BAYS.length} bays match “{keyword.trim()}”
             </span>
           )}
@@ -471,7 +475,7 @@ export default function TerraceTab({
         {(focusedBay || isPassageFocused) && (
           <div
             role="status"
-            className="print-hidden flex flex-wrap items-center justify-between gap-2 px-3.5 py-2 rounded-lg bg-[#9E3B2E]/10 border border-[#9E3B2E]/35 text-xs text-[#1E1C1A]"
+            className="print-hidden flex flex-wrap items-center justify-between gap-2 px-3.5 py-2 rounded-lg bg-potteries-brick/10 border border-potteries-brick/35 text-xs text-ink-primary"
           >
             <span>
               Showing search match:{' '}
@@ -486,7 +490,7 @@ export default function TerraceTab({
                 <button
                   type="button"
                   onClick={onReturnToSearch}
-                  className="font-semibold text-[#2B3A4A] hover:underline cursor-pointer min-h-[24px] py-0.5"
+                  className="font-semibold text-blue-brick hover:underline cursor-pointer min-h-[24px] py-0.5"
                 >
                   Return to search
                 </button>
@@ -495,7 +499,7 @@ export default function TerraceTab({
                 <button
                   type="button"
                   onClick={onClearFocus}
-                  className="font-semibold text-[#9E3B2E] hover:underline cursor-pointer min-h-[24px] py-0.5"
+                  className="font-semibold text-potteries-brick hover:underline cursor-pointer min-h-[24px] py-0.5"
                 >
                   Dismiss highlight
                 </button>
@@ -515,7 +519,7 @@ export default function TerraceTab({
             {/* Interactive Linear Terrace Strip with Explicit Central Passage Divider */}
             <div className="space-y-4 pt-1">
               <div>
-                <span className="block text-xs font-mono-ref uppercase text-[#57524C] mb-1.5">
+                <span className="block text-xs font-mono-ref uppercase text-ink-secondary mb-1.5">
                   Southern Block · River Trent Bridge End → Central Passage ({SOUTH_BLOCK.length}{' '}
                   bays)
                 </span>
@@ -556,8 +560,8 @@ export default function TerraceTab({
                 ref={passageRef}
                 data-record-id={TERRACE_PASSAGE_RECORD_ID}
                 tabIndex={-1}
-                className={`scroll-target-record py-1 rounded-lg transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2B3A4A] ${
-                  isPassageFocused ? 'bg-[#9E3B2E]/10 ring-2 ring-[#9E3B2E] px-2' : ''
+                className={`scroll-target-record py-1 rounded-lg transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-brick ${
+                  isPassageFocused ? 'bg-potteries-brick/10 ring-2 ring-potteries-brick px-2' : ''
                 }`}
               >
                 {/* biome-ignore lint/a11y/useSemanticElements: labeled visual divider with child text cannot use void <hr> */}
@@ -566,16 +570,16 @@ export default function TerraceTab({
                   role="separator"
                   aria-label="Central Passage between 978 and 980"
                 >
-                  <div className="h-px flex-1 bg-[#8C8377]/60" />
-                  <span className="text-xs font-mono-ref uppercase tracking-wider px-3 py-1 rounded-full bg-[#EFEAE0] text-[#2B3A4A] border border-[#8C8377]">
+                  <div className="h-px flex-1 bg-border-interactive/60" />
+                  <span className="text-xs font-mono-ref uppercase tracking-wider px-3 py-1 rounded-full bg-surface-muted text-blue-brick border border-border-interactive">
                     Central Passage · Between No. 978 &amp; No. 980
                   </span>
-                  <div className="h-px flex-1 bg-[#8C8377]/60" />
+                  <div className="h-px flex-1 bg-border-interactive/60" />
                 </div>
               </div>
 
               <div>
-                <span className="block text-xs font-mono-ref uppercase text-[#57524C] mb-1.5">
+                <span className="block text-xs font-mono-ref uppercase text-ink-secondary mb-1.5">
                   Northern Block · Central Passage → Heath House Lane ({NORTH_BLOCK.length} houses)
                 </span>
                 <div className="relative">
@@ -615,26 +619,26 @@ export default function TerraceTab({
             <section
               aria-live="polite"
               aria-label="Selected terrace bay inspector"
-              className="rounded-xl bg-[#F7F4EE] border border-[#8C8377] p-5"
+              className="rounded-xl bg-paper-bg border border-border-interactive p-5"
             >
               <div key={selectedBay.displayLabel} className="view-reveal space-y-4">
-                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#DFD8CC] pb-3">
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border-hairline pb-3">
                   <div>
-                    <span className="text-xs font-mono-ref uppercase tracking-wider text-[#9E3B2E]">
+                    <span className="text-xs font-mono-ref uppercase tracking-wider text-potteries-brick">
                       Bay Inspector ·{' '}
                       {selectedBay.block === 'south' ? 'Southern Block' : 'Northern Block'}
                     </span>
                     <h3
                       ref={inspectorHeadingRef}
                       tabIndex={-1}
-                      className="text-xl font-bold text-[#1E1C1A] focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2B3A4A]"
+                      className="text-xl font-bold text-ink-primary focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-brick"
                     >
                       {selectedBay.postalAddresses.join(' / ')} Leek Road
                       {selectedBay.isTarget && ' (Target Property)'}
                     </h3>
                   </div>
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="text-xs font-mono-ref px-2.5 py-1 rounded bg-[#2B3A4A] text-white">
+                    <span className="text-xs font-mono-ref px-2.5 py-1 rounded bg-blue-brick text-white">
                       Bay {selectedBay.bayIndexFromRiver} of 41 · {selectedBay.positionFromPassage}
                       {selectedBay.block === 'south' ? ' S of passage' : ' N of passage'}
                     </span>
@@ -659,7 +663,7 @@ export default function TerraceTab({
                       className={`print-hidden inline-flex items-center gap-1.5 px-2.5 py-1 min-h-[36px] rounded text-xs font-mono-ref border transition-colors cursor-pointer ${
                         copiedBayLink
                           ? 'bg-[#2B593F] text-white border-[#2B593F]'
-                          : 'bg-white text-[#2B3A4A] border-control-border hover:bg-[#EFEAE0]'
+                          : 'bg-white text-blue-brick border-control-border hover:bg-surface-muted'
                       }`}
                     >
                       {copiedBayLink ? (
@@ -689,72 +693,72 @@ export default function TerraceTab({
                 {selectedSale ? (
                   <div className="space-y-3">
                     <dl className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-                      <div className="bg-white rounded-lg p-3 border border-[#DFD8CC]">
-                        <dt className="text-xs uppercase tracking-wider text-[#57524C]">
+                      <div className="bg-white rounded-lg p-3 border border-border-hairline">
+                        <dt className="text-xs uppercase tracking-wider text-ink-secondary">
                           Floor Area
                         </dt>
-                        <dd className="text-copy-value font-semibold font-mono-ref text-[#1E1C1A] mt-0.5">
+                        <dd className="text-copy-value font-semibold font-mono-ref text-ink-primary mt-0.5">
                           {selectedSale.area}
                         </dd>
                       </div>
-                      <div className="bg-white rounded-lg p-3 border border-[#DFD8CC]">
-                        <dt className="text-xs uppercase tracking-wider text-[#57524C]">
+                      <div className="bg-white rounded-lg p-3 border border-border-hairline">
+                        <dt className="text-xs uppercase tracking-wider text-ink-secondary">
                           EPC Band
                         </dt>
-                        <dd className="text-copy-value font-semibold font-mono-ref text-[#1E1C1A] mt-0.5 flex flex-wrap items-center gap-1.5">
+                        <dd className="text-copy-value font-semibold font-mono-ref text-ink-primary mt-0.5 flex flex-wrap items-center gap-1.5">
                           <span>{selectedSale.epc}</span>
                           {selectedSale.epcStatus === 'expired' && (
-                            <span className="text-xs font-semibold px-1.5 py-0.5 rounded bg-[#9E3B2E]/12 text-[#9E3B2E] border border-[#9E3B2E]/35">
+                            <span className="text-xs font-semibold px-1.5 py-0.5 rounded bg-potteries-brick/12 text-potteries-brick border border-potteries-brick/35">
                               Expired
                               {selectedSale.epcValidUntil ? ` (${selectedSale.epcValidUntil})` : ''}
                             </span>
                           )}
                         </dd>
                       </div>
-                      <div className="bg-white rounded-lg p-3 border border-[#DFD8CC]">
-                        <dt className="text-xs uppercase tracking-wider text-[#57524C]">
+                      <div className="bg-white rounded-lg p-3 border border-border-hairline">
+                        <dt className="text-xs uppercase tracking-wider text-ink-secondary">
                           Earliest Sale
                         </dt>
-                        <dd className="text-copy-value font-semibold font-mono-ref text-[#1E1C1A] mt-0.5">
+                        <dd className="text-copy-value font-semibold font-mono-ref text-ink-primary mt-0.5">
                           {selectedSale.earliest}
                         </dd>
                       </div>
-                      <div className="bg-white rounded-lg p-3 border border-[#DFD8CC]">
-                        <dt className="text-xs uppercase tracking-wider text-[#57524C]">
+                      <div className="bg-white rounded-lg p-3 border border-border-hairline">
+                        <dt className="text-xs uppercase tracking-wider text-ink-secondary">
                           Most Recent Sale
                         </dt>
-                        <dd className="text-copy-value font-semibold font-mono-ref text-[#9E3B2E] mt-0.5">
+                        <dd className="text-copy-value font-semibold font-mono-ref text-potteries-brick mt-0.5">
                           {selectedSale.latest}
                         </dd>
                       </div>
                     </dl>
-                    <p className="prose-measure text-[#57524C]">
+                    <p className="prose-measure text-ink-secondary">
                       <strong>Archive notes:</strong> {selectedSale.notes}
                     </p>
                     <div className="flex items-center gap-1.5 flex-wrap">
-                      <span className="text-xs font-mono-ref text-[#57524C]">Sources:</span>
+                      <span className="text-xs font-mono-ref text-ink-secondary">Sources:</span>
                       <CitationList sourceIds={selectedSale.sourceIds} compact />
                     </div>
                   </div>
                 ) : selectedEpcOnly ? (
                   <div className="space-y-3">
                     <dl className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-                      <div className="bg-white rounded-lg p-3 border border-[#DFD8CC]">
-                        <dt className="text-xs uppercase tracking-wider text-[#57524C]">
+                      <div className="bg-white rounded-lg p-3 border border-border-hairline">
+                        <dt className="text-xs uppercase tracking-wider text-ink-secondary">
                           Floor Area
                         </dt>
-                        <dd className="text-copy-value font-semibold font-mono-ref text-[#1E1C1A] mt-0.5">
+                        <dd className="text-copy-value font-semibold font-mono-ref text-ink-primary mt-0.5">
                           {selectedEpcOnly.area}
                         </dd>
                       </div>
-                      <div className="bg-white rounded-lg p-3 border border-[#DFD8CC]">
-                        <dt className="text-xs uppercase tracking-wider text-[#57524C]">
+                      <div className="bg-white rounded-lg p-3 border border-border-hairline">
+                        <dt className="text-xs uppercase tracking-wider text-ink-secondary">
                           EPC Band
                         </dt>
-                        <dd className="text-copy-value font-semibold font-mono-ref text-[#1E1C1A] mt-0.5 flex flex-wrap items-center gap-1.5">
+                        <dd className="text-copy-value font-semibold font-mono-ref text-ink-primary mt-0.5 flex flex-wrap items-center gap-1.5">
                           <span>{selectedEpcOnly.epc}</span>
                           {selectedEpcOnly.epcStatus === 'expired' ? (
-                            <span className="text-xs font-semibold px-1.5 py-0.5 rounded bg-[#9E3B2E]/12 text-[#9E3B2E] border border-[#9E3B2E]/35">
+                            <span className="text-xs font-semibold px-1.5 py-0.5 rounded bg-potteries-brick/12 text-potteries-brick border border-potteries-brick/35">
                               Expired
                               {selectedEpcOnly.epcValidUntil
                                 ? ` (${selectedEpcOnly.epcValidUntil})`
@@ -767,16 +771,16 @@ export default function TerraceTab({
                           ) : null}
                         </dd>
                       </div>
-                      <div className="bg-white rounded-lg p-3 border border-[#DFD8CC]">
-                        <dt className="text-xs uppercase tracking-wider text-[#57524C]">
+                      <div className="bg-white rounded-lg p-3 border border-border-hairline">
+                        <dt className="text-xs uppercase tracking-wider text-ink-secondary">
                           HMLR Sales
                         </dt>
-                        <dd className="text-copy-value font-semibold font-mono-ref text-[#57524C] mt-0.5">
+                        <dd className="text-copy-value font-semibold font-mono-ref text-ink-secondary mt-0.5">
                           None since 1995
                         </dd>
                       </div>
-                      <div className="bg-white rounded-lg p-3 border border-[#DFD8CC]">
-                        <dt className="text-xs uppercase tracking-wider text-[#57524C]">
+                      <div className="bg-white rounded-lg p-3 border border-border-hairline">
+                        <dt className="text-xs uppercase tracking-wider text-ink-secondary">
                           EPC Reference
                         </dt>
                         <dd className="text-copy-value font-semibold font-mono-ref text-[#6F4E37] mt-0.5">
@@ -784,26 +788,26 @@ export default function TerraceTab({
                         </dd>
                       </div>
                       {selectedEpcOnly.wallConstruction && (
-                        <div className="bg-white rounded-lg p-3 border border-[#DFD8CC]">
-                          <dt className="text-xs uppercase tracking-wider text-[#57524C]">
+                        <div className="bg-white rounded-lg p-3 border border-border-hairline">
+                          <dt className="text-xs uppercase tracking-wider text-ink-secondary">
                             Wall Construction
                           </dt>
-                          <dd className="text-copy-value font-semibold font-mono-ref text-[#1E1C1A] mt-0.5">
+                          <dd className="text-copy-value font-semibold font-mono-ref text-ink-primary mt-0.5">
                             {selectedEpcOnly.wallConstruction}
                           </dd>
                         </div>
                       )}
                     </dl>
-                    <p className="prose-measure text-[#57524C]">
+                    <p className="prose-measure text-ink-secondary">
                       <strong>Archive notes:</strong> {selectedEpcOnly.notes}
                     </p>
                     <div className="flex items-center gap-1.5 flex-wrap">
-                      <span className="text-xs font-mono-ref text-[#57524C]">Sources:</span>
+                      <span className="text-xs font-mono-ref text-ink-secondary">Sources:</span>
                       <CitationList sourceIds={selectedEpcOnly.sourceIds} compact />
                     </div>
                   </div>
                 ) : (
-                  <p className="prose-measure text-[#57524C]">
+                  <p className="prose-measure text-ink-secondary">
                     No individual HM Land Registry comparable record is logged for{' '}
                     <strong>No. {selectedBay.postalAddresses.join('/')}</strong> in the current
                     benchmark table. It occupies bay {selectedBay.bayIndexFromRiver} from the River
@@ -812,7 +816,7 @@ export default function TerraceTab({
                   </p>
                 )}
 
-                <p className="prose-measure text-copy-secondary text-[#57524C] border-t border-[#DFD8CC] pt-2.5">
+                <p className="prose-measure text-copy-secondary text-ink-secondary border-t border-border-hairline pt-2.5">
                   <strong>Pre-1950s Trent Terrace number:</strong>{' '}
                   {selectedBay.numberingBridge.status === 'unproven'
                     ? 'Unproven — awaiting TNA IR 58 / 1950s renumbering schedule.'
@@ -830,23 +834,25 @@ export default function TerraceTab({
                           Verified Post-1950s Resident · {resident.modernHouseNo} Leek Road (Bay{' '}
                           {resident.bayIndexFromRiver})
                         </span>
-                        <span className="text-xs font-mono-ref text-[#57524C]">
+                        <span className="text-xs font-mono-ref text-ink-secondary">
                           {resident.dates}
                         </span>
                       </div>
-                      <p className="text-sm font-bold text-[#1E1C1A]">
+                      <p className="text-sm font-bold text-ink-primary">
                         {resident.name}{' '}
-                        <span className="font-normal text-[#57524C]">— {resident.tradeOrRole}</span>
+                        <span className="font-normal text-ink-secondary">
+                          — {resident.tradeOrRole}
+                        </span>
                       </p>
-                      <p className="text-copy-secondary text-[#57524C]">{resident.biography}</p>
+                      <p className="text-copy-secondary text-ink-secondary">{resident.biography}</p>
                       <CitationList sourceIds={resident.sourceIds} compact />
                     </div>
                   )
                 )}
 
                 {selectedHouseImages.length > 0 && (
-                  <div className="space-y-2 pt-2 border-t border-[#DFD8CC]">
-                    <h4 className="text-xs font-mono-ref uppercase tracking-wider text-[#2B3A4A]">
+                  <div className="space-y-2 pt-2 border-t border-border-hairline">
+                    <h4 className="text-xs font-mono-ref uppercase tracking-wider text-blue-brick">
                       Linked Archival Plates for No. {normalizedSelected} (
                       {selectedHouseImages.length})
                     </h4>
@@ -856,9 +862,9 @@ export default function TerraceTab({
                           key={img.file}
                           type="button"
                           onClick={() => handleSelectPlateStub(img, selectedHouseImages)}
-                          className="group text-left bg-white rounded-lg border border-[#8C8377] overflow-hidden hover:border-[#9E3B2E] transition-colors cursor-pointer"
+                          className="group text-left bg-white rounded-lg border border-border-interactive overflow-hidden hover:border-potteries-brick transition-colors cursor-pointer"
                         >
-                          <div className="bg-[#EFEAE0] p-1.5 flex items-center justify-center h-28 overflow-hidden">
+                          <div className="bg-surface-muted p-1.5 flex items-center justify-center h-28 overflow-hidden">
                             <ResponsivePicture
                               file={img.file}
                               alt={img.alt}
@@ -870,7 +876,7 @@ export default function TerraceTab({
                               className="max-h-full max-w-full w-auto h-auto object-contain"
                             />
                           </div>
-                          <div className="p-2 text-xs text-[#1E1C1A] leading-snug">
+                          <div className="p-2 text-xs text-ink-primary leading-snug">
                             {img.caption}
                           </div>
                         </button>
@@ -880,8 +886,8 @@ export default function TerraceTab({
                 )}
 
                 {onNavigateTab && (
-                  <div className="print-hidden flex flex-wrap items-center gap-2 pt-3 border-t border-[#DFD8CC]">
-                    <span className="text-xs font-mono-ref uppercase tracking-wider text-[#57524C] mr-1">
+                  <div className="print-hidden flex flex-wrap items-center gap-2 pt-3 border-t border-border-hairline">
+                    <span className="text-xs font-mono-ref uppercase tracking-wider text-ink-secondary mr-1">
                       Related views:
                     </span>
                     <button
@@ -893,28 +899,28 @@ export default function TerraceTab({
                             : { tab: 'prices' }
                         )
                       }
-                      className="inline-flex items-center min-h-[32px] px-3 py-1 rounded-full text-xs font-semibold bg-white text-[#2B3A4A] border border-control-border hover:bg-[#EFEAE0] cursor-pointer transition-colors"
+                      className="inline-flex items-center min-h-[32px] px-3 py-1 rounded-full text-xs font-semibold bg-white text-blue-brick border border-control-border hover:bg-surface-muted cursor-pointer transition-colors"
                     >
                       View in Sold Prices
                     </button>
                     <button
                       type="button"
                       onClick={() => onNavigateTab({ tab: 'map', item: '962-leek-road' })}
-                      className="inline-flex items-center min-h-[32px] px-3 py-1 rounded-full text-xs font-semibold bg-white text-[#2B3A4A] border border-control-border hover:bg-[#EFEAE0] cursor-pointer transition-colors"
+                      className="inline-flex items-center min-h-[32px] px-3 py-1 rounded-full text-xs font-semibold bg-white text-blue-brick border border-control-border hover:bg-surface-muted cursor-pointer transition-colors"
                     >
                       View on Historic Map
                     </button>
                     <button
                       type="button"
                       onClick={() => onNavigateTab({ tab: 'residents' })}
-                      className="inline-flex items-center min-h-[32px] px-3 py-1 rounded-full text-xs font-semibold bg-white text-[#2B3A4A] border border-control-border hover:bg-[#EFEAE0] cursor-pointer transition-colors"
+                      className="inline-flex items-center min-h-[32px] px-3 py-1 rounded-full text-xs font-semibold bg-white text-blue-brick border border-control-border hover:bg-surface-muted cursor-pointer transition-colors"
                     >
                       Pre-1950s Residents
                     </button>
                     <button
                       type="button"
                       onClick={() => onNavigateTab({ tab: 'checklist' })}
-                      className="inline-flex items-center min-h-[32px] px-3 py-1 rounded-full text-xs font-semibold bg-white text-[#2B3A4A] border border-control-border hover:bg-[#EFEAE0] cursor-pointer transition-colors"
+                      className="inline-flex items-center min-h-[32px] px-3 py-1 rounded-full text-xs font-semibold bg-white text-blue-brick border border-control-border hover:bg-surface-muted cursor-pointer transition-colors"
                     >
                       Archive Checklist
                     </button>
@@ -933,28 +939,40 @@ export default function TerraceTab({
         {isPrinting && (
           <section
             aria-label="Complete 41-Bay Trent Terrace Ledger"
-            className="pt-4 border-t border-[#DFD8CC] space-y-2"
+            className="pt-4 border-t border-border-hairline space-y-2"
           >
-            <h3 className="text-base font-medium text-[#1E1C1A]">
+            <h3 className="text-base font-medium text-ink-primary">
               Complete 41-Bay Trent Terrace Ledger (Print Summary)
             </h3>
-            <p className="text-xs text-[#57524C]">
+            <p className="text-xs text-ink-secondary">
               All 41 physical bays along Leek Road (21 southern bays 938/938a–978, central passage,
               and 20 northern bays 980–1018).
             </p>
-            <table className="w-full text-left text-xs border-collapse border border-[#DFD8CC]">
+            <table className="w-full text-left text-xs border-collapse border border-border-hairline">
               <thead>
-                <tr className="bg-[#F7F4EE] border-b border-[#DFD8CC]">
-                  <th scope="col" className="px-2 py-1.5 font-semibold border-r border-[#DFD8CC]">
+                <tr className="bg-paper-bg border-b border-border-hairline">
+                  <th
+                    scope="col"
+                    className="px-2 py-1.5 font-semibold border-r border-border-hairline"
+                  >
                     Bay #
                   </th>
-                  <th scope="col" className="px-2 py-1.5 font-semibold border-r border-[#DFD8CC]">
+                  <th
+                    scope="col"
+                    className="px-2 py-1.5 font-semibold border-r border-border-hairline"
+                  >
                     Block
                   </th>
-                  <th scope="col" className="px-2 py-1.5 font-semibold border-r border-[#DFD8CC]">
+                  <th
+                    scope="col"
+                    className="px-2 py-1.5 font-semibold border-r border-border-hairline"
+                  >
                     Postal Address
                   </th>
-                  <th scope="col" className="px-2 py-1.5 font-semibold border-r border-[#DFD8CC]">
+                  <th
+                    scope="col"
+                    className="px-2 py-1.5 font-semibold border-r border-border-hairline"
+                  >
                     Passage Position
                   </th>
                   <th scope="col" className="px-2 py-1.5 font-semibold">
@@ -966,19 +984,19 @@ export default function TerraceTab({
                 {TERRACE_BAYS.map((bay) => (
                   <tr
                     key={bay.displayLabel}
-                    className={`border-b border-[#DFD8CC] ${bay.isTarget ? 'bg-[#FFFBF4] font-semibold' : ''}`}
+                    className={`border-b border-border-hairline ${bay.isTarget ? 'bg-paper-bg font-semibold' : ''}`}
                   >
-                    <td className="px-2 py-1 font-mono-ref border-r border-[#DFD8CC]">
+                    <td className="px-2 py-1 font-mono-ref border-r border-border-hairline">
                       {bay.bayIndexFromRiver}
                     </td>
-                    <td className="px-2 py-1 border-r border-[#DFD8CC]">
+                    <td className="px-2 py-1 border-r border-border-hairline">
                       {bay.block === 'south' ? 'Southern' : 'Northern'}
                     </td>
-                    <td className="px-2 py-1 font-mono-ref border-r border-[#DFD8CC]">
+                    <td className="px-2 py-1 font-mono-ref border-r border-border-hairline">
                       {bay.postalAddresses.join(' / ')} Leek Road
                       {bay.isTarget ? ' (Target)' : ''}
                     </td>
-                    <td className="px-2 py-1 border-r border-[#DFD8CC]">
+                    <td className="px-2 py-1 border-r border-border-hairline">
                       {bay.positionFromPassage}{' '}
                       {bay.block === 'south' ? 'S of passage' : 'N of passage'}
                     </td>
@@ -996,9 +1014,9 @@ export default function TerraceTab({
       </section>
 
       <section className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <div className="bg-white rounded-xl border border-[#DFD8CC] p-6 space-y-3">
+        <div className="bg-white rounded-xl border border-border-hairline p-6 space-y-3">
           <h3 className="text-xl font-medium">Edwardian Elevation &amp; Handed Pairing</h3>
-          <ul className="prose-measure text-[#57524C] space-y-2 list-disc pl-5">
+          <ul className="prose-measure text-ink-secondary space-y-2 list-disc pl-5">
             <li>
               Flush-to-pavement frontage in <strong>Flemish bond</strong> over a Staffordshire{' '}
               <strong>blue-brick plinth</strong>.
@@ -1021,9 +1039,9 @@ export default function TerraceTab({
             onSelectImage={onSelectImage ? handleSelectPlateStub : undefined}
           />
         </div>
-        <div className="bg-white rounded-xl border border-[#DFD8CC] p-6 space-y-3">
+        <div className="bg-white rounded-xl border border-border-hairline p-6 space-y-3">
           <h3 className="text-xl font-medium">Comparable Interior Layouts (Nos. 956 &amp; 1018)</h3>
-          <ul className="prose-measure text-[#57524C] space-y-2 list-disc pl-5">
+          <ul className="prose-measure text-ink-secondary space-y-2 list-disc pl-5">
             <li>
               Mid-terrace comparable <strong>956 Leek Road</strong> (auction 19 Jan 2027) has an
               official EPC area of <strong>79 m²</strong> and an agent floorplan measuring{' '}
@@ -1043,7 +1061,7 @@ export default function TerraceTab({
               red-brick, slate-roofed double outbuilding at the garden foot.
             </li>
           </ul>
-          <div className="pt-2 border-t border-[#DFD8CC] space-y-2">
+          <div className="pt-2 border-t border-border-hairline space-y-2">
             <CitationList
               sourceIds={['epc_962', 'property_956_listing', 'epc_1018', 'property_1018_listing']}
               compact

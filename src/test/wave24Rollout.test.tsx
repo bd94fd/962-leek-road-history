@@ -230,10 +230,10 @@ describe('Wave 24 — Sync #6 historical accuracy, storytelling reconciliation &
     fireEvent.keyDown(slider, { key: 'ArrowDown' });
     expect(Number(slider.value)).toBe(initialVal);
 
-    // Fade mode overlay carries archival matte background bg-[#EFEAE0]
+    // Fade mode overlay carries dark archival matte background bg-ink-primary
     await user.click(screen.getByRole('button', { name: /^Fade$/i }));
     const fadeOverlay = screen.getByTestId('comparison-fade-overlay');
-    expect(fadeOverlay.className).toContain('bg-[#EFEAE0]');
+    expect(fadeOverlay.className).toContain('bg-ink-primary');
 
     // Side-by-Side mode: double-clicking a stage zooms without opening lightbox; explicit button opens lightbox
     await user.click(screen.getByRole('button', { name: /Side-by-Side/i }));

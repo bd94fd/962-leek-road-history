@@ -36,15 +36,15 @@ export class RootErrorBoundary extends Component<RootErrorBoundaryProps, RootErr
   render() {
     if (this.state.hasError) {
       return (
-        <div className="min-h-screen bg-[#F7F4EE] text-[#1E1C1A] flex items-center justify-center p-6">
+        <div className="min-h-screen bg-paper-bg text-ink-primary flex items-center justify-center p-6">
           <main
             role="alert"
-            className="max-w-md w-full bg-white rounded-2xl border border-[#DFD8CC] p-6 text-center space-y-3 shadow-xs"
+            className="max-w-md w-full bg-white rounded-2xl border border-border-hairline p-6 text-center space-y-3 shadow-card"
           >
-            <h1 className="text-xl font-bold text-[#1E1C1A]">
+            <h1 className="text-xl font-bold text-ink-primary">
               Something went wrong loading the archive
             </h1>
-            <p className="text-sm text-[#57524C]">
+            <p className="text-sm text-ink-secondary">
               An unexpected error interrupted this page. Try again or reload the archive to continue
               browsing.
             </p>
@@ -52,14 +52,14 @@ export class RootErrorBoundary extends Component<RootErrorBoundaryProps, RootErr
               <button
                 type="button"
                 onClick={this.handleRetry}
-                className="inline-flex items-center justify-center px-4 py-2 min-h-[44px] rounded-lg text-sm font-semibold bg-[#9E3B2E] text-white hover:bg-[#822F24] transition-colors cursor-pointer"
+                className="inline-flex items-center justify-center px-4 py-2 min-h-[44px] rounded-lg text-sm font-semibold bg-potteries-brick text-white hover:bg-potteries-brick-hover transition-colors cursor-pointer"
               >
                 Try again
               </button>
               <button
                 type="button"
                 onClick={this.handleReload}
-                className="inline-flex items-center justify-center px-4 py-2 min-h-[44px] rounded-lg text-sm font-semibold bg-[#F7F4EE] text-[#2B3A4A] border border-control-border hover:bg-[#EFEAE0] transition-colors cursor-pointer"
+                className="inline-flex items-center justify-center px-4 py-2 min-h-[44px] rounded-lg text-sm font-semibold bg-paper-bg text-blue-brick border border-control-border hover:bg-surface-muted transition-colors cursor-pointer"
               >
                 Reload archive
               </button>

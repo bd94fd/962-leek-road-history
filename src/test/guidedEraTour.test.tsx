@@ -284,7 +284,7 @@ describe('Guided Era Tour interaction in HistoricMapTab', () => {
     expect(thumbImg?.getAttribute('alt')).toBe('');
     expect(thumbImg?.className).toContain('object-contain');
     expect(thumbImg?.className).not.toContain('object-cover');
-    expect(firstPlateBtn.querySelector('span')?.className).toContain('bg-[#EFEAE0]');
+    expect(firstPlateBtn.querySelector('span')?.className).toContain('bg-surface-muted');
     await user.click(firstPlateBtn);
     expect(onSelectImage).toHaveBeenCalledTimes(1);
     expect(onSelectImage.mock.calls[0][0].file).toBe('facade_966_964_962_leek_road.png');
@@ -315,8 +315,11 @@ describe('Guided Era Tour interaction in HistoricMapTab', () => {
     expect(nextAtEnd.getAttribute('aria-disabled')).toBe('true');
     expect(nextAtEnd.hasAttribute('disabled')).toBe(false);
 
-    // Exit the Guided Era Tour
-    await user.click(within(tourBeforePrev).getByRole('button', { name: 'Exit Guided Era Tour' }));
+    // Exit the Guided Era Tour via the single toolbar button (no duplicate X inside sidebar)
+    expect(
+      within(tourBeforePrev).queryByRole('button', { name: 'Exit Guided Era Tour' })
+    ).toBeNull();
+    await user.click(screen.getByRole('button', { name: 'Exit Era Tour' }));
     expect(screen.queryByRole('complementary', { name: 'Guided Era Tour' })).toBeNull();
   });
 

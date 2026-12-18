@@ -6,17 +6,17 @@ export interface EmptyFilterStateProps {
 }
 
 const CONTAINER_VARIANT_CLASSES: Record<NonNullable<EmptyFilterStateProps['variant']>, string> = {
-  inset: 'rounded-lg bg-[#F7F4EE] border border-[#8C8377] p-6 text-center space-y-3',
-  card: 'bg-white rounded-xl border border-[#8C8377] p-6 text-center space-y-3',
-  editorial: 'bg-white rounded-2xl border border-[#E6DFD3] p-6 text-center space-y-3',
+  inset: 'rounded-lg bg-paper-bg border border-border-interactive p-6 text-center space-y-3',
+  card: 'bg-white rounded-xl border border-border-interactive p-6 text-center space-y-3',
+  editorial: 'bg-white rounded-2xl border border-border-hairline p-6 text-center space-y-3',
 };
 
 const BUTTON_VARIANT_CLASSES: Record<NonNullable<EmptyFilterStateProps['variant']>, string> = {
   inset:
-    'px-4 py-2 min-h-[40px] rounded-lg bg-[#9E3B2E] text-white text-sm font-medium cursor-pointer hover:bg-[#822E23]',
-  card: 'px-4 py-2 min-h-[40px] rounded-lg bg-[#9E3B2E] text-white text-sm font-medium cursor-pointer hover:bg-[#822E23]',
+    'px-4 py-2 min-h-[40px] rounded-lg bg-potteries-brick text-white text-sm font-medium cursor-pointer hover:bg-potteries-brick-hover',
+  card: 'px-4 py-2 min-h-[40px] rounded-lg bg-potteries-brick text-white text-sm font-medium cursor-pointer hover:bg-potteries-brick-hover',
   editorial:
-    'px-4 py-2 min-h-[44px] rounded-xl bg-[#9E3B2E] text-white text-sm font-semibold cursor-pointer hover:bg-[#822E23]',
+    'px-4 py-2 min-h-[44px] rounded-xl bg-potteries-brick text-white text-sm font-semibold cursor-pointer hover:bg-potteries-brick-hover',
 };
 
 export function EmptyFilterState({
@@ -27,7 +27,7 @@ export function EmptyFilterState({
 }: EmptyFilterStateProps) {
   return (
     <div className={CONTAINER_VARIANT_CLASSES[variant]}>
-      <p className="text-base text-[#57524C]">{message}</p>
+      <p className="text-base text-ink-secondary">{message}</p>
       {onReset && resetLabel && (
         <button type="button" onClick={onReset} className={BUTTON_VARIANT_CLASSES[variant]}>
           {resetLabel}

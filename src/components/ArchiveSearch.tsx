@@ -58,16 +58,16 @@ class SearchPopoverErrorBoundary extends Component<
   render() {
     if (this.state.hasError) {
       return (
-        <div className="p-4 space-y-2.5 text-sm text-[#1E1C1A]" role="alert">
-          <p className="font-semibold text-[#9E3B2E]">Unable to load search results</p>
-          <p className="text-xs text-[#57524C]">
+        <div className="p-4 space-y-2.5 text-sm text-ink-primary" role="alert">
+          <p className="font-semibold text-potteries-brick">Unable to load search results</p>
+          <p className="text-xs text-ink-secondary">
             A network or loading error interrupted archive search. Please try again.
           </p>
           <button
             type="button"
             onMouseDown={(e) => e.preventDefault()}
             onClick={this.handleRetry}
-            className="inline-flex items-center px-3 py-1.5 min-h-[36px] rounded-lg text-xs font-semibold bg-[#9E3B2E] text-white hover:bg-[#822F24] transition-colors cursor-pointer"
+            className="inline-flex items-center px-3 py-1.5 min-h-[36px] rounded-lg text-xs font-semibold bg-potteries-brick text-white hover:bg-potteries-brick-hover transition-colors cursor-pointer"
           >
             Retry search
           </button>
@@ -437,7 +437,7 @@ export function ArchiveSearch({
       </label>
       <div className="relative flex items-center">
         <Search
-          className="w-4 h-4 text-[#57524C] pointer-events-none absolute left-3"
+          className="w-4 h-4 text-ink-secondary pointer-events-none absolute left-3"
           aria-hidden="true"
         />
         <input
@@ -477,7 +477,7 @@ export function ArchiveSearch({
             useCompactPlaceholder || isMobileOpen ? 'Search archive…' : 'Search archive… (Ctrl+K)'
           }
           autoComplete="off"
-          className="w-full min-h-[40px] pl-9 pr-9 py-1.5 rounded-lg bg-[#F7F4EE] border border-[#8C8377] text-sm text-[#1E1C1A] placeholder:text-[#57524C]"
+          className="w-full min-h-[40px] pl-9 pr-9 py-1.5 rounded-lg bg-paper-bg border border-border-interactive text-sm text-ink-primary placeholder:text-ink-secondary"
         />
         {hasQuery && (
           <button
@@ -491,7 +491,7 @@ export function ArchiveSearch({
               inputRef.current?.focus();
             }}
             aria-label="Clear archive search"
-            className="absolute right-2 p-1 rounded text-[#57524C] hover:text-[#1E1C1A] cursor-pointer"
+            className="absolute right-2 p-1 rounded text-ink-secondary hover:text-ink-primary cursor-pointer"
           >
             <X className="w-4 h-4" aria-hidden="true" />
           </button>
@@ -511,7 +511,7 @@ export function ArchiveSearch({
       </div>
 
       {showResults && (
-        <div className="popover-reveal absolute left-0 sm:left-auto sm:right-0 mt-1.5 w-[min(26rem,calc(100vw-2rem))] sm:w-[26rem] max-h-[26rem] flex flex-col overflow-hidden rounded-xl bg-white border border-[#8C8377] shadow-lg z-40 divide-y divide-[#DFD8CC]">
+        <div className="popover-reveal absolute left-0 sm:left-auto sm:right-0 mt-1.5 w-[min(26rem,calc(100vw-2rem))] sm:w-[26rem] max-h-[26rem] flex flex-col overflow-hidden rounded-xl bg-white border border-border-interactive shadow-floating z-40 divide-y divide-border-hairline">
           <SearchPopoverErrorBoundary
             resetKey={`${query}-${popoverRetryTick}`}
             onRetry={handleRetryPopover}
@@ -519,7 +519,7 @@ export function ArchiveSearch({
             <Suspense
               key={`search-popover-${popoverRetryTick}`}
               fallback={
-                <div className="p-4 text-sm text-[#57524C]" role="status" aria-live="polite">
+                <div className="p-4 text-sm text-ink-secondary" role="status" aria-live="polite">
                   Loading archive search index…
                 </div>
               }

@@ -56,15 +56,15 @@ export default function HouseSubNav({
   return (
     <section
       aria-label="Our House section navigation"
-      className="print-hidden bg-white rounded-2xl border border-[#DFD8CC] px-3.5 py-2 sm:px-4 sm:py-2.5 shadow-xs"
+      className="print-hidden bg-white rounded-2xl border border-border-hairline px-3.5 py-2 sm:px-4 sm:py-2.5 shadow-card"
     >
       <div className="flex flex-wrap lg:flex-nowrap items-center justify-between gap-2 lg:gap-3">
         <div className="flex items-center gap-2 min-w-0 shrink-0">
-          <span className="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-[#9E3B2E]/10 text-[#9E3B2E] border border-[#9E3B2E]/15 shrink-0">
+          <span className="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-potteries-brick/10 text-potteries-brick border border-potteries-brick/15 shrink-0">
             <Home className="w-4 h-4" aria-hidden="true" />
           </span>
           <div className="min-w-0">
-            <span className="block text-sm font-bold text-[#1E1C1A] leading-tight tracking-tight whitespace-nowrap">
+            <span className="block text-sm font-bold text-ink-primary leading-tight tracking-tight whitespace-nowrap">
               962 Leek Road
             </span>
             <p className="sr-only">
@@ -79,7 +79,7 @@ export default function HouseSubNav({
           disabled={isPreparingPrint}
           aria-busy={isPreparingPrint || undefined}
           onClick={onPrintDossier}
-          className="print-hidden lg:order-3 shrink-0 inline-flex items-center justify-center gap-1.5 px-3 py-1.5 min-h-[40px] rounded-xl text-xs font-sans font-semibold bg-[#F7F4EE] text-[#2B3A4A] border border-control-border hover:bg-[#2B3A4A] hover:text-white transition-colors cursor-pointer disabled:opacity-60 disabled:cursor-wait"
+          className="print-hidden lg:order-3 shrink-0 inline-flex items-center justify-center gap-1.5 px-3 py-1.5 min-h-[40px] rounded-xl text-xs font-sans font-semibold bg-paper-bg text-blue-brick border border-control-border hover:bg-blue-brick hover:text-white transition-colors cursor-pointer disabled:opacity-60 disabled:cursor-wait"
         >
           <Printer className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
           <span>{isPreparingPrint ? 'Preparing…' : 'Print Dossier'}</span>
@@ -104,8 +104,8 @@ export default function HouseSubNav({
               getTabClassName={(active) =>
                 `inline-flex items-center gap-1.5 shrink-0 whitespace-nowrap min-h-[40px] px-3 py-1.5 rounded-full text-xs font-semibold transition-colors cursor-pointer ${
                   active
-                    ? 'bg-[#2B3A4A] text-white shadow-xs'
-                    : 'bg-[#F7F4EE] text-[#57524C] border border-control-border hover:bg-[#EFEAE0] hover:text-[#1E1C1A]'
+                    ? 'bg-blue-brick text-white shadow-card'
+                    : 'bg-paper-bg text-ink-secondary border border-control-border hover:bg-surface-muted hover:text-ink-primary'
                 }`
               }
               renderTabContent={(item) => {

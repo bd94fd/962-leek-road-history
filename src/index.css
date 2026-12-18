@@ -1,8 +1,23 @@
 @import 'tailwindcss';
 
 @theme {
+  --color-paper-bg: #f7f4ee;
+  --color-card-surface: #ffffff;
+  --color-surface-muted: #efeae0;
+  --color-ink-primary: #1e1c1a;
+  --color-ink-secondary: #57524c;
+  --color-potteries-brick: #9b3d26;
+  --color-potteries-brick-hover: #7f301d;
+  --color-blue-brick: #2b3a4a;
+  --color-blue-brick-hover: #1e2a36;
+  --color-brass-gold: #b08434;
+  --color-border-hairline: #dfd8cc;
+  --color-border-interactive: #8c8377;
   --color-control-border: #8c8377;
   --color-surface-divider: #dfd8cc;
+  --shadow-card: 0 1px 2px 0 rgba(30, 28, 26, 0.06);
+  --shadow-floating: 0 4px 12px -2px rgba(30, 28, 26, 0.14), 0 2px 4px -2px rgba(30, 28, 26, 0.08);
+  --shadow-modal: 0 18px 40px -12px rgba(30, 28, 26, 0.28), 0 6px 14px -6px rgba(30, 28, 26, 0.14);
   --font-sans: 'Inter', 'Inter Fallback', system-ui, -apple-system, sans-serif;
   --font-serif: 'Newsreader', 'Newsreader Fallback', Georgia, serif;
   --font-mono: 'JetBrains Mono', 'JetBrains Mono Fallback', ui-monospace, monospace;
@@ -364,6 +379,25 @@ dialog.lightbox-dialog[open]::backdrop {
 }
 .no-scrollbar {
   scrollbar-width: none;
+}
+
+.spatial-scroll::-webkit-scrollbar {
+  width: 5px;
+}
+.spatial-scroll::-webkit-scrollbar-track {
+  background: rgba(223, 216, 204, 0.35);
+  border-radius: 9999px;
+}
+.spatial-scroll::-webkit-scrollbar-thumb {
+  background: rgba(140, 131, 119, 0.45);
+  border-radius: 9999px;
+}
+.spatial-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(140, 131, 119, 0.7);
+}
+.spatial-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(140, 131, 119, 0.45) rgba(223, 216, 204, 0.35);
 }
 
 @media (min-width: 64rem) {

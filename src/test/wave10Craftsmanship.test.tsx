@@ -21,7 +21,7 @@ afterEach(() => {
 });
 
 describe('Wave 10 — Workstream 1: Overview Hero Spread & Slim HouseSubNav', () => {
-  it('renders flush 760x530 facade hero with 2x2 primary Key Facts grid and 2-column footer strip', () => {
+  it('renders flush 760x530 facade hero with unified 6-fact Key Facts band below', () => {
     const { container } = render(<OverviewTab onSelectImage={vi.fn()} />);
 
     const heroImg = screen.getByRole('img', { name: /962 Leek Road/i });
@@ -30,20 +30,18 @@ describe('Wave 10 — Workstream 1: Overview Hero Spread & Slim HouseSubNav', ()
     expect(heroImg.closest('.bg-\\[\\#2B3A4A\\]')).toBeNull();
 
     const dls = [...container.querySelectorAll('dl')];
-    expect(dls).toHaveLength(2);
+    expect(dls).toHaveLength(1);
 
-    // Primary 2x2 grid holds the 4 core facts
-    const primaryLabels = [...dls[0].querySelectorAll('dt')].map((el) => el.textContent?.trim());
-    expect(primaryLabels).toEqual([
+    // Unified 3-column Key Facts band holds all 6 core facts
+    const factLabels = [...dls[0].querySelectorAll('dt')].map((el) => el.textContent?.trim());
+    expect(factLabels).toEqual([
       'Modern Address',
       'Historic Name',
       'Terrace Position',
       'OS 25-inch Sheet',
+      'Pre-1950s Number',
+      'EPC & Floor Area',
     ]);
-
-    // Footer 2-column strip holds the remaining 2 facts
-    const footerLabels = [...dls[1].querySelectorAll('dt')].map((el) => el.textContent?.trim());
-    expect(footerLabels).toEqual(['Pre-1950s Number', 'EPC & Floor Area']);
   });
 
   it('renders HouseSubNav as a single slim desktop bar with Print Dossier button', () => {

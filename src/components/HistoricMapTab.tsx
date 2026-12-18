@@ -306,11 +306,11 @@ const LiveOsgbReadout = memo(function LiveOsgbReadout({
   const gridRef = wgs84ToOsgb36GridRef(coords.lat, coords.lon, 8) ?? CORRIDOR_CENTER.gridRef;
 
   return (
-    <div className="inline-flex items-center gap-1.5 font-mono-ref text-[11px] bg-white px-2 py-0.5 rounded border border-[#DFD8CC] text-[#2B3A4A]">
+    <div className="inline-flex items-center gap-1.5 font-mono-ref text-[11px] bg-white px-2 py-0.5 rounded border border-border-hairline text-blue-brick">
       <span data-testid="live-osgb-readout">
         OS Grid: <strong>{gridRef}</strong>
       </span>
-      <span className="text-[#57524C]" aria-hidden="true">
+      <span className="text-ink-secondary" aria-hidden="true">
         ·
       </span>
       <span className="tabular-nums">
@@ -334,7 +334,7 @@ const LiveOsgbReadout = memo(function LiveOsgbReadout({
             }
           });
         }}
-        className="inline-flex items-center gap-0.5 min-h-[32px] sm:min-h-[28px] px-2 sm:px-1.5 py-0.5 rounded bg-[#F7F4EE] hover:bg-[#EFEAE0] text-[#2B3A4A] cursor-pointer"
+        className="inline-flex items-center gap-0.5 min-h-[32px] sm:min-h-[28px] px-2 sm:px-1.5 py-0.5 rounded bg-paper-bg hover:bg-surface-muted text-blue-brick cursor-pointer"
       />
     </div>
   );
@@ -419,7 +419,7 @@ const TimeTravelFadeSlider = memo(function TimeTravelFadeSlider({
       <label htmlFor="time-travel-slider" className="sr-only">
         Time-Travel Opacity ({activeBaseBadgeLabel} to {activeHistoricOverlayLabel})
       </label>
-      <span className="text-[11px] font-semibold text-[#57524C] whitespace-nowrap shrink-0 max-w-[92px] truncate">
+      <span className="text-[11px] font-semibold text-ink-secondary whitespace-nowrap shrink-0 max-w-[92px] truncate">
         {activeBaseBadgeLabel}
       </span>
       <input
@@ -434,12 +434,12 @@ const TimeTravelFadeSlider = memo(function TimeTravelFadeSlider({
         onKeyUp={flushCommit}
         onBlur={flushCommit}
         aria-valuetext={`${displayOpacity}% ${activeHistoricOverlayShortLabel}, ${100 - displayOpacity}% ${activeBaseBadgeLabel}`}
-        className="w-full min-w-[72px] min-h-[36px] sm:min-h-[32px] py-1 accent-[#9E3B2E] cursor-pointer"
+        className="w-full min-w-[72px] min-h-[36px] sm:min-h-[32px] py-1 accent-potteries-brick cursor-pointer"
       />
-      <span className="text-[11px] font-semibold text-[#57524C] whitespace-nowrap shrink-0 max-w-[92px] truncate">
+      <span className="text-[11px] font-semibold text-ink-secondary whitespace-nowrap shrink-0 max-w-[92px] truncate">
         {activeHistoricOverlayEra}
       </span>
-      <span className="text-xs font-bold text-[#9E3B2E] tabular-nums w-8 text-right shrink-0">
+      <span className="text-xs font-bold text-potteries-brick tabular-nums w-8 text-right shrink-0">
         {displayOpacity}%
       </span>
     </div>
@@ -3076,12 +3076,12 @@ function HistoricMapTab({
       {/* Compact Time Travel Map Header + Direct Dual-Layer Comparison Bar + Anchored Popovers */}
       <section
         aria-label="Time Travel Map Controls"
-        className="bg-white rounded-xl border border-[#DFD8CC] px-2.5 sm:px-4 py-1.5 sm:py-2 shadow-xs relative z-30 space-y-1.5 sm:space-y-2"
+        className="bg-white rounded-xl border border-border-hairline px-2.5 sm:px-4 py-1.5 sm:py-2 shadow-card relative z-30 space-y-1.5 sm:space-y-2"
       >
         <div className="flex flex-wrap lg:flex-nowrap items-center justify-between gap-1.5 sm:gap-2 lg:gap-3">
           {/* Left: Short Title, Split/Fade Toggle, Inline Opacity Slider or Split Caption */}
           <div className="flex flex-wrap sm:flex-nowrap items-center gap-2 sm:gap-3 min-w-0 flex-1">
-            <h2 className="text-base sm:text-lg font-semibold text-[#1E1C1A] leading-tight whitespace-nowrap">
+            <h2 className="text-base sm:text-lg font-semibold text-ink-primary leading-tight whitespace-nowrap">
               Time Travel Map<span className="sr-only"> — Bucknall &amp; Hanley</span>
             </h2>
 
@@ -3090,7 +3090,7 @@ function HistoricMapTab({
             <div
               role="group"
               aria-label="Time-travel comparison mode"
-              className="inline-flex p-0.5 rounded-full bg-[#EFEAE0] border border-control-border shrink-0"
+              className="inline-flex p-0.5 rounded-full bg-surface-muted border border-control-border shrink-0"
             >
               <button
                 type="button"
@@ -3099,8 +3099,8 @@ function HistoricMapTab({
                 onClick={() => setComparisonMode('split')}
                 className={`px-2.5 py-1 min-h-[32px] rounded-full text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer ${
                   comparisonMode === 'split'
-                    ? 'bg-[#9E3B2E] text-white shadow-xs'
-                    : 'text-[#1E1C1A] hover:bg-white/70'
+                    ? 'bg-potteries-brick text-white shadow-card'
+                    : 'text-ink-primary hover:bg-white/70'
                 }`}
               >
                 Split
@@ -3112,8 +3112,8 @@ function HistoricMapTab({
                 onClick={() => setComparisonMode('fade')}
                 className={`px-2.5 py-1 min-h-[32px] rounded-full text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer ${
                   comparisonMode === 'fade'
-                    ? 'bg-[#9E3B2E] text-white shadow-xs'
-                    : 'text-[#1E1C1A] hover:bg-white/70'
+                    ? 'bg-potteries-brick text-white shadow-card'
+                    : 'text-ink-primary hover:bg-white/70'
                 }`}
               >
                 Fade
@@ -3131,8 +3131,8 @@ function HistoricMapTab({
                 onCommitOpacity={handleCommitOpacity}
               />
             ) : (
-              <span className="text-xs font-medium text-[#1E1C1A] truncate">
-                <strong className="text-[#9E3B2E]">
+              <span className="text-xs font-medium text-ink-primary truncate">
+                <strong className="text-potteries-brick">
                   {activeHistoricBadgeLabel} ({splitPercent}%)
                 </strong>{' '}
                 vs{' '}
@@ -3150,10 +3150,10 @@ function HistoricMapTab({
               type="button"
               aria-pressed={tourActive}
               onClick={handleToggleTour}
-              className={`inline-flex items-center justify-center gap-1.5 px-2.5 sm:px-3 py-1.5 min-h-[36px] rounded-lg text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2B3A4A] ${
+              className={`inline-flex items-center justify-center gap-1.5 px-2.5 sm:px-3 py-1.5 min-h-[36px] rounded-lg text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-brick ${
                 tourActive
-                  ? 'bg-[#1E1C1A] text-white hover:bg-[#2B3A4A]'
-                  : 'bg-[#9E3B2E] text-white hover:bg-[#7F2E24]'
+                  ? 'bg-ink-primary text-white hover:bg-blue-brick'
+                  : 'bg-potteries-brick text-white hover:bg-potteries-brick-hover'
               }`}
             >
               {tourActive ? (
@@ -3175,8 +3175,8 @@ function HistoricMapTab({
               }}
               className={`inline-flex items-center justify-center gap-1.5 px-2.5 sm:px-3 py-1.5 min-h-[36px] rounded-lg text-xs font-semibold whitespace-nowrap border transition-colors cursor-pointer ${
                 layersPopoverOpen
-                  ? 'bg-[#9E3B2E]/10 text-[#9E3B2E] border-[#9E3B2E]'
-                  : 'bg-[#F7F4EE] text-[#1E1C1A] border-control-border hover:bg-[#EFEAE0]'
+                  ? 'bg-potteries-brick/10 text-potteries-brick border-potteries-brick'
+                  : 'bg-paper-bg text-ink-primary border-control-border hover:bg-surface-muted'
               }`}
             >
               <SlidersHorizontal className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
@@ -3184,7 +3184,7 @@ function HistoricMapTab({
               {activeLayerFilterCount > 0 && (
                 <span
                   data-testid="layers-active-count"
-                  className="inline-flex items-center justify-center min-w-[18px] h-[18px] px-1 rounded-full bg-[#9E3B2E] text-white text-[10px] font-mono-ref"
+                  className="inline-flex items-center justify-center min-w-[18px] h-[18px] px-1 rounded-full bg-potteries-brick text-white text-[10px] font-mono-ref"
                 >
                   {activeLayerFilterCount}
                 </span>
@@ -3195,7 +3195,7 @@ function HistoricMapTab({
               type="button"
               aria-label="Center on 962"
               onClick={handleRecenter}
-              className="hidden sm:inline-flex items-center justify-center gap-1.5 px-2.5 sm:px-3 py-1.5 min-h-[36px] rounded-lg bg-[#F7F4EE] text-[#2B3A4A] border border-control-border hover:bg-[#EFEAE0] text-xs font-semibold whitespace-nowrap cursor-pointer"
+              className="hidden sm:inline-flex items-center justify-center gap-1.5 px-2.5 sm:px-3 py-1.5 min-h-[36px] rounded-lg bg-paper-bg text-blue-brick border border-control-border hover:bg-surface-muted text-xs font-semibold whitespace-nowrap cursor-pointer"
             >
               <RotateCcw className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
               <span>Center on 962</span>
@@ -3213,7 +3213,7 @@ function HistoricMapTab({
                   setLayersPopoverOpen(false);
                   setMoreMenuOpen((prev) => !prev);
                 }}
-                className="inline-flex items-center justify-center gap-1 px-2.5 py-1.5 min-h-[36px] rounded-lg bg-[#F7F4EE] text-[#2B3A4A] border border-control-border hover:bg-[#EFEAE0] text-xs font-semibold whitespace-nowrap cursor-pointer"
+                className="inline-flex items-center justify-center gap-1 px-2.5 py-1.5 min-h-[36px] rounded-lg bg-paper-bg text-blue-brick border border-control-border hover:bg-surface-muted text-xs font-semibold whitespace-nowrap cursor-pointer"
               >
                 <span>More</span>
                 <ChevronDown
@@ -3229,7 +3229,7 @@ function HistoricMapTab({
                   role="menu"
                   aria-label="More map actions"
                   onKeyDown={handleMoreMenuKeyDown}
-                  className="popover-reveal absolute left-0 sm:left-auto sm:right-0 top-full mt-1.5 w-48 max-w-[calc(100vw-2rem)] rounded-xl bg-white border border-[#DFD8CC] shadow-lg p-1.5 space-y-1 z-50"
+                  className="popover-reveal absolute left-0 sm:left-auto sm:right-0 top-full mt-1.5 w-48 max-w-[calc(100vw-2rem)] rounded-xl bg-white border border-border-hairline shadow-floating p-1.5 space-y-1 z-50"
                 >
                   <button
                     type="button"
@@ -3238,9 +3238,12 @@ function HistoricMapTab({
                       handleRecenter();
                       setMoreMenuOpen(false);
                     }}
-                    className="sm:hidden w-full flex items-center gap-2 px-2.5 py-2 min-h-[36px] rounded-lg text-xs font-semibold text-[#1E1C1A] hover:bg-[#F7F4EE] cursor-pointer transition-colors"
+                    className="sm:hidden w-full flex items-center gap-2 px-2.5 py-2 min-h-[36px] rounded-lg text-xs font-semibold text-ink-primary hover:bg-paper-bg cursor-pointer transition-colors"
                   >
-                    <RotateCcw className="w-3.5 h-3.5 shrink-0 text-[#57524C]" aria-hidden="true" />
+                    <RotateCcw
+                      className="w-3.5 h-3.5 shrink-0 text-ink-secondary"
+                      aria-hidden="true"
+                    />
                     <span>Center on 962</span>
                   </button>
                   <button
@@ -3252,7 +3255,7 @@ function HistoricMapTab({
                     className={`w-full flex items-center gap-2 px-2.5 py-2 min-h-[36px] rounded-lg text-xs font-semibold cursor-pointer transition-colors ${
                       copiedMapLink
                         ? 'bg-[#2B593F] text-white'
-                        : 'text-[#1E1C1A] hover:bg-[#F7F4EE]'
+                        : 'text-ink-primary hover:bg-paper-bg'
                     }`}
                   >
                     {copiedMapLink ? (
@@ -3263,7 +3266,10 @@ function HistoricMapTab({
                       </>
                     ) : (
                       <>
-                        <Link2 className="w-3.5 h-3.5 shrink-0 text-[#57524C]" aria-hidden="true" />
+                        <Link2
+                          className="w-3.5 h-3.5 shrink-0 text-ink-secondary"
+                          aria-hidden="true"
+                        />
                         <span>Copy Link</span>
                         <span className="sr-only"> to current map view</span>
                       </>
@@ -3275,7 +3281,7 @@ function HistoricMapTab({
                     target="_blank"
                     rel="noopener noreferrer"
                     onClick={() => setMoreMenuOpen(false)}
-                    className="w-full flex items-center justify-between gap-2 px-2.5 py-2 min-h-[36px] rounded-lg text-xs font-semibold text-[#1F4E5F] hover:bg-[#F7F4EE]"
+                    className="w-full flex items-center justify-between gap-2 px-2.5 py-2 min-h-[36px] rounded-lg text-xs font-semibold text-[#1F4E5F] hover:bg-paper-bg"
                   >
                     <span>NLS Side-by-Side</span>
                     <ExternalLink className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
@@ -3291,12 +3297,12 @@ function HistoricMapTab({
         <div
           ref={comparisonBarRef}
           data-testid="map-dual-layer-bar"
-          className="grid grid-cols-[minmax(0,1fr)_auto] sm:flex sm:flex-nowrap items-center gap-1.5 sm:gap-2 pt-1.5 border-t border-[#EFEAE0]"
+          className="grid grid-cols-[minmax(0,1fr)_auto] sm:flex sm:flex-nowrap items-center gap-1.5 sm:gap-2 pt-1.5 border-t border-surface-muted"
         >
           <div className="col-start-1 row-start-1 sm:col-auto sm:row-auto flex items-center gap-1.5 min-w-0 sm:flex-1">
             <label
               htmlFor="historic-os-select"
-              className="w-12 sm:w-auto text-[11px] font-semibold text-[#9E3B2E] whitespace-nowrap shrink-0"
+              className="w-12 sm:w-auto text-[11px] font-semibold text-potteries-brick whitespace-nowrap shrink-0"
             >
               <span aria-hidden="true">{comparisonMode === 'split' ? 'Left:' : 'Overlay:'}</span>
               <span className="sr-only">
@@ -3309,7 +3315,7 @@ function HistoricMapTab({
               id="historic-os-select"
               value={historicLayerId}
               onChange={(e) => setHistoricLayerId(e.target.value as MapComparisonLayerId)}
-              className="w-full min-w-0 px-2 py-1 min-h-[36px] rounded-lg text-xs font-semibold bg-[#F7F4EE] text-[#1E1C1A] border border-control-border focus:border-[#2B3A4A] cursor-pointer truncate"
+              className="w-full min-w-0 px-2 py-1 min-h-[36px] rounded-lg text-xs font-semibold bg-paper-bg text-ink-primary border border-control-border focus:border-blue-brick cursor-pointer truncate"
             >
               <optgroup label="Historic Maps">
                 {HISTORIC_OVERLAYS.map((layer) => (
@@ -3333,7 +3339,7 @@ function HistoricMapTab({
             onClick={handleSwapComparisonLayers}
             aria-label="Swap comparison map layers"
             title="Swap left/overlay and right/base map layers"
-            className="col-start-2 row-start-1 row-span-2 self-stretch sm:col-auto sm:row-auto sm:row-span-1 sm:self-auto inline-flex items-center justify-center gap-1 px-2.5 py-1 min-h-[36px] min-w-[36px] rounded-lg bg-[#FAF8F4] text-[#2B3A4A] border border-control-border hover:bg-[#EFEAE0] text-xs font-semibold whitespace-nowrap cursor-pointer shrink-0"
+            className="col-start-2 row-start-1 row-span-2 self-stretch sm:col-auto sm:row-auto sm:row-span-1 sm:self-auto inline-flex items-center justify-center gap-1 px-2.5 py-1 min-h-[36px] min-w-[36px] rounded-lg bg-paper-bg text-blue-brick border border-control-border hover:bg-surface-muted text-xs font-semibold whitespace-nowrap cursor-pointer shrink-0"
           >
             <ArrowLeftRight className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
             <span className="hidden md:inline">Swap</span>
@@ -3342,7 +3348,7 @@ function HistoricMapTab({
           <div className="col-start-1 row-start-2 sm:col-auto sm:row-auto flex items-center gap-1.5 min-w-0 sm:flex-1">
             <label
               htmlFor="historic-base-select"
-              className="w-12 sm:w-auto text-[11px] font-semibold text-[#2B3A4A] whitespace-nowrap shrink-0"
+              className="w-12 sm:w-auto text-[11px] font-semibold text-blue-brick whitespace-nowrap shrink-0"
             >
               <span aria-hidden="true">{comparisonMode === 'split' ? 'Right:' : 'Base:'}</span>
               <span className="sr-only">
@@ -3353,7 +3359,7 @@ function HistoricMapTab({
               id="historic-base-select"
               value={baseLayerId}
               onChange={(e) => setBaseLayerId(e.target.value as MapComparisonLayerId)}
-              className="w-full min-w-0 px-2 py-1 min-h-[36px] rounded-lg text-xs font-semibold bg-[#F7F4EE] text-[#1E1C1A] border border-control-border focus:border-[#2B3A4A] cursor-pointer truncate"
+              className="w-full min-w-0 px-2 py-1 min-h-[36px] rounded-lg text-xs font-semibold bg-paper-bg text-ink-primary border border-control-border focus:border-blue-brick cursor-pointer truncate"
             >
               <optgroup label="Historic Maps">
                 {HISTORIC_OVERLAYS.map((layer) => (
@@ -3379,10 +3385,10 @@ function HistoricMapTab({
             ref={layersPopoverRef}
             id="historic-map-layers-popover"
             aria-label="Layers and Filters"
-            className="popover-reveal fixed inset-x-2 bottom-[calc(4rem+env(safe-area-inset-bottom))] max-h-[min(70dvh,calc(100dvh-7.5rem))] rounded-2xl sm:absolute sm:inset-x-auto sm:bottom-auto sm:right-2 lg:right-36 sm:top-full sm:mt-2 sm:w-[380px] sm:max-w-[calc(100vw-2rem)] sm:max-h-[min(68vh,calc(100vh-14rem))] sm:rounded-xl z-40 overflow-y-auto overscroll-contain bg-white border border-[#DFD8CC] shadow-xl px-4 pb-4 pt-0 space-y-3.5"
+            className="popover-reveal fixed inset-x-2 bottom-[calc(4rem+env(safe-area-inset-bottom))] max-h-[min(70dvh,calc(100dvh-7.5rem))] rounded-2xl sm:absolute sm:inset-x-auto sm:bottom-auto sm:right-2 lg:right-36 sm:top-full sm:mt-2 sm:w-[380px] sm:max-w-[calc(100vw-2rem)] sm:max-h-[min(68vh,calc(100vh-14rem))] sm:rounded-xl z-40 overflow-y-auto overscroll-contain bg-white border border-border-hairline shadow-modal px-4 pb-4 pt-0 space-y-3.5"
           >
-            <div className="sticky top-0 z-10 -mx-4 px-4 pt-3 pb-2 bg-white border-b border-[#EFEAE0] flex items-center justify-between gap-2">
-              <span className="text-xs font-bold uppercase tracking-wider text-[#2B3A4A]">
+            <div className="sticky top-0 z-10 -mx-4 px-4 pt-3 pb-2 bg-white border-b border-surface-muted flex items-center justify-between gap-2">
+              <span className="text-xs font-bold uppercase tracking-wider text-blue-brick">
                 Layers &amp; Filters
               </span>
               <div className="flex items-center gap-1.5">
@@ -3390,7 +3396,7 @@ function HistoricMapTab({
                   <button
                     type="button"
                     onClick={handleResetAllLayersAndFilters}
-                    className="inline-flex items-center gap-1 px-2 py-1 min-h-[32px] rounded-lg text-xs font-semibold text-[#9E3B2E] hover:bg-[#FDF4F2] cursor-pointer"
+                    className="inline-flex items-center gap-1 px-2 py-1 min-h-[32px] rounded-lg text-xs font-semibold text-potteries-brick hover:bg-paper-bg cursor-pointer"
                   >
                     Reset all
                   </button>
@@ -3401,7 +3407,7 @@ function HistoricMapTab({
                     setLayersPopoverOpen(false);
                     layersBtnRef.current?.focus();
                   }}
-                  className="inline-flex items-center gap-1 px-2 py-1 min-h-[32px] rounded-lg text-xs font-semibold text-[#57524C] hover:text-[#1E1C1A] hover:bg-[#F7F4EE] cursor-pointer"
+                  className="inline-flex items-center gap-1 px-2 py-1 min-h-[32px] rounded-lg text-xs font-semibold text-ink-secondary hover:text-ink-primary hover:bg-paper-bg cursor-pointer"
                 >
                   <span>Close</span>
                   <X className="w-3.5 h-3.5" aria-hidden="true" />
@@ -3412,7 +3418,9 @@ function HistoricMapTab({
             {/* Section 1: Tile Source */}
             <div className="space-y-2.5">
               <div className="flex items-center justify-between gap-2">
-                <span className="text-[11px] font-semibold text-[#57524C]">Map Tile Source</span>
+                <span className="text-[11px] font-semibold text-ink-secondary">
+                  Map Tile Source
+                </span>
                 {/* biome-ignore lint/a11y/useSemanticElements: flex button toggle group uses ARIA group */}
                 <div className="flex gap-1" role="group" aria-label="Map tile source mode">
                   <button
@@ -3421,8 +3429,8 @@ function HistoricMapTab({
                     onClick={() => setTileMode('live')}
                     className={`px-2.5 py-1 min-h-[32px] rounded-lg text-xs font-semibold border whitespace-nowrap transition-colors cursor-pointer ${
                       tileMode === 'live'
-                        ? 'bg-[#2B3A4A] text-white border-[#2B3A4A]'
-                        : 'bg-[#F7F4EE] text-[#57524C] border-control-border hover:bg-[#EFEAE0]'
+                        ? 'bg-blue-brick text-white border-blue-brick'
+                        : 'bg-paper-bg text-ink-secondary border-control-border hover:bg-surface-muted'
                     }`}
                   >
                     Live Tiles
@@ -3433,8 +3441,8 @@ function HistoricMapTab({
                     onClick={() => setTileMode('local')}
                     className={`px-2.5 py-1 min-h-[32px] rounded-lg text-xs font-semibold border whitespace-nowrap transition-colors cursor-pointer ${
                       tileMode === 'local'
-                        ? 'bg-[#9E3B2E] text-white border-[#9E3B2E]'
-                        : 'bg-[#F7F4EE] text-[#57524C] border-control-border hover:bg-[#EFEAE0]'
+                        ? 'bg-potteries-brick text-white border-potteries-brick'
+                        : 'bg-paper-bg text-ink-secondary border-control-border hover:bg-surface-muted'
                     }`}
                   >
                     Local Plates
@@ -3444,7 +3452,9 @@ function HistoricMapTab({
 
               {/* 1931–1937 Britain from Above Oblique Aerials Toggle */}
               <div className="flex items-center justify-between gap-2">
-                <span className="text-[11px] font-semibold text-[#57524C]">Oblique Aerials</span>
+                <span className="text-[11px] font-semibold text-ink-secondary">
+                  Oblique Aerials
+                </span>
                 <button
                   type="button"
                   aria-pressed={showAerialViews}
@@ -3462,7 +3472,7 @@ function HistoricMapTab({
                   className={`inline-flex items-center gap-1.5 px-2.5 py-1 min-h-[32px] rounded-lg text-xs font-semibold border whitespace-nowrap transition-colors cursor-pointer ${
                     showAerialViews
                       ? 'bg-[#1F4E5F] text-white border-[#1F4E5F]'
-                      : 'bg-[#F7F4EE] text-[#1E1C1A] border-control-border hover:bg-[#EFEAE0]'
+                      : 'bg-paper-bg text-ink-primary border-control-border hover:bg-surface-muted'
                   }`}
                 >
                   <Camera className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
@@ -3472,7 +3482,9 @@ function HistoricMapTab({
 
               {/* Geocoded BGS Boreholes (19) & Statutory Heritage (7) Layer Toggles */}
               <div className="flex items-center justify-between gap-2">
-                <span className="text-[11px] font-semibold text-[#57524C]">Geocoded Layers</span>
+                <span className="text-[11px] font-semibold text-ink-secondary">
+                  Geocoded Layers
+                </span>
                 {/* biome-ignore lint/a11y/useSemanticElements: geocoded layer toggles use ARIA group */}
                 <div
                   className="flex flex-wrap justify-end gap-1"
@@ -3496,7 +3508,7 @@ function HistoricMapTab({
                     className={`px-2 py-1 min-h-[32px] rounded-lg text-xs font-semibold border whitespace-nowrap transition-colors cursor-pointer ${
                       showBoreholes
                         ? 'bg-[#2B593F] text-white border-[#2B593F]'
-                        : 'bg-[#F7F4EE] text-[#1E1C1A] border-control-border hover:bg-[#EFEAE0]'
+                        : 'bg-paper-bg text-ink-primary border-control-border hover:bg-surface-muted'
                     }`}
                   >
                     Boreholes ({BGS_BOREHOLES.length})
@@ -3518,7 +3530,7 @@ function HistoricMapTab({
                     className={`px-2 py-1 min-h-[32px] rounded-lg text-xs font-semibold border whitespace-nowrap transition-colors cursor-pointer ${
                       showStatutoryHeritage
                         ? 'bg-[#6D28D9] text-white border-[#6D28D9]'
-                        : 'bg-[#F7F4EE] text-[#1E1C1A] border-control-border hover:bg-[#EFEAE0]'
+                        : 'bg-paper-bg text-ink-primary border-control-border hover:bg-surface-muted'
                     }`}
                   >
                     Statutory Heritage ({STATUTORY_HERITAGE_RECORDS.length})
@@ -3529,7 +3541,9 @@ function HistoricMapTab({
               {/* Quick Opacity Presets (Fade Mode) */}
               {comparisonMode === 'fade' && (
                 <div className="flex items-center justify-between gap-2">
-                  <span className="text-[11px] font-semibold text-[#57524C]">Opacity Presets</span>
+                  <span className="text-[11px] font-semibold text-ink-secondary">
+                    Opacity Presets
+                  </span>
                   {/* biome-ignore lint/a11y/useSemanticElements: flex button toggle group uses ARIA group instead of fieldset */}
                   <div
                     className="flex items-center gap-1"
@@ -3548,8 +3562,8 @@ function HistoricMapTab({
                         aria-pressed={historicOpacity === preset.value}
                         className={`min-h-[36px] sm:min-h-[30px] px-2 py-1 rounded-full text-[11px] font-semibold border whitespace-nowrap cursor-pointer transition-colors ${
                           historicOpacity === preset.value
-                            ? 'bg-[#9E3B2E] text-white border-[#9E3B2E]'
-                            : 'bg-white text-[#57524C] border-control-border hover:bg-[#EFEAE0]'
+                            ? 'bg-potteries-brick text-white border-potteries-brick'
+                            : 'bg-white text-ink-secondary border-control-border hover:bg-surface-muted'
                         }`}
                       >
                         {preset.label}
@@ -3561,8 +3575,8 @@ function HistoricMapTab({
             </div>
 
             {/* Section 2: Walking Trail Routes */}
-            <div className="space-y-1.5 pt-2.5 border-t border-[#EFEAE0]">
-              <span className="block text-[11px] font-semibold text-[#57524C]">
+            <div className="space-y-1.5 pt-2.5 border-t border-surface-muted">
+              <span className="block text-[11px] font-semibold text-ink-secondary">
                 Walking Trail Routes
               </span>
               {/* biome-ignore lint/a11y/useSemanticElements: flex button toggle group uses ARIA group instead of fieldset */}
@@ -3577,8 +3591,8 @@ function HistoricMapTab({
                   onClick={() => handleSelectTrailFilter(null)}
                   className={`inline-flex items-center gap-1 px-2.5 py-1 min-h-[36px] sm:min-h-[32px] rounded-full text-xs font-semibold border whitespace-nowrap transition-colors cursor-pointer ${
                     selectedTrailId === null
-                      ? 'bg-[#1E1C1A] text-white border-[#1E1C1A]'
-                      : 'bg-[#F7F4EE] text-[#1E1C1A] border-control-border hover:bg-[#EFEAE0]'
+                      ? 'bg-ink-primary text-white border-ink-primary'
+                      : 'bg-paper-bg text-ink-primary border-control-border hover:bg-surface-muted'
                   }`}
                 >
                   <span>All Stops ({MAP_LANDMARKS.length})</span>
@@ -3595,7 +3609,7 @@ function HistoricMapTab({
                       className={`inline-flex items-center gap-1.5 px-2.5 py-1 min-h-[36px] sm:min-h-[32px] rounded-full text-xs font-semibold border whitespace-nowrap transition-colors cursor-pointer ${
                         active
                           ? 'text-white border-transparent'
-                          : 'bg-[#F7F4EE] text-[#1E1C1A] border-control-border hover:bg-[#EFEAE0]'
+                          : 'bg-paper-bg text-ink-primary border-control-border hover:bg-surface-muted'
                       }`}
                       style={active ? { backgroundColor: adventure.accentColor } : undefined}
                     >
@@ -3614,8 +3628,8 @@ function HistoricMapTab({
             </div>
 
             {/* Section 3: Measure Tools */}
-            <div className="flex items-center justify-between gap-2 pt-2.5 border-t border-[#EFEAE0]">
-              <span className="text-[11px] font-semibold text-[#57524C]">Measure on Map</span>
+            <div className="flex items-center justify-between gap-2 pt-2.5 border-t border-surface-muted">
+              <span className="text-[11px] font-semibold text-ink-secondary">Measure on Map</span>
               {/* biome-ignore lint/a11y/useSemanticElements: measure mode toggle group uses ARIA group */}
               <div className="flex gap-1" role="group" aria-label="Map measurement tool">
                 <button
@@ -3627,8 +3641,8 @@ function HistoricMapTab({
                   }}
                   className={`inline-flex items-center gap-1 px-2.5 py-1 min-h-[32px] rounded-lg text-xs font-semibold border whitespace-nowrap transition-colors cursor-pointer ${
                     measureMode === 'distance'
-                      ? 'bg-[#9E3B2E] text-white border-[#9E3B2E]'
-                      : 'bg-[#F7F4EE] text-[#2B3A4A] border-control-border hover:bg-[#EFEAE0]'
+                      ? 'bg-potteries-brick text-white border-potteries-brick'
+                      : 'bg-paper-bg text-blue-brick border-control-border hover:bg-surface-muted'
                   }`}
                 >
                   <Ruler className="w-3.5 h-3.5" aria-hidden="true" />
@@ -3643,8 +3657,8 @@ function HistoricMapTab({
                   }}
                   className={`inline-flex items-center gap-1 px-2.5 py-1 min-h-[32px] rounded-lg text-xs font-semibold border whitespace-nowrap transition-colors cursor-pointer ${
                     measureMode === 'area'
-                      ? 'bg-[#9E3B2E] text-white border-[#9E3B2E]'
-                      : 'bg-[#F7F4EE] text-[#2B3A4A] border-control-border hover:bg-[#EFEAE0]'
+                      ? 'bg-potteries-brick text-white border-potteries-brick'
+                      : 'bg-paper-bg text-blue-brick border-control-border hover:bg-surface-muted'
                   }`}
                 >
                   <span>Area</span>
@@ -3653,8 +3667,8 @@ function HistoricMapTab({
             </div>
 
             {/* Section 4: Underground Colliery & Geology Layers */}
-            <div className="space-y-2 pt-2.5 border-t border-[#EFEAE0]">
-              <div className="flex items-center gap-1.5 text-[11px] font-semibold text-[#2B3A4A]">
+            <div className="space-y-2 pt-2.5 border-t border-surface-muted">
+              <div className="flex items-center gap-1.5 text-[11px] font-semibold text-blue-brick">
                 <Pickaxe className="w-3.5 h-3.5" aria-hidden="true" />
                 <span>Underground Colliery &amp; Geology Layers</span>
               </div>
@@ -3675,8 +3689,8 @@ function HistoricMapTab({
                       title={overlay.description}
                       className={`inline-flex items-center gap-1.5 px-2.5 py-1 min-h-[32px] rounded-full text-xs font-medium border transition-colors cursor-pointer ${
                         enabled
-                          ? 'bg-[#2B3A4A] text-white border-[#2B3A4A]'
-                          : 'bg-[#F7F4EE] text-[#1E1C1A] border-control-border hover:bg-[#EFEAE0]'
+                          ? 'bg-blue-brick text-white border-blue-brick'
+                          : 'bg-paper-bg text-ink-primary border-control-border hover:bg-surface-muted'
                       }`}
                     >
                       <span
@@ -3695,8 +3709,8 @@ function HistoricMapTab({
                   onClick={() => setShowTerraceOutline((prev) => !prev)}
                   className={`inline-flex items-center gap-1.5 px-2.5 py-1 min-h-[32px] rounded-full text-xs font-medium border transition-colors cursor-pointer ${
                     showTerraceOutline
-                      ? 'bg-[#9E3B2E] text-white border-[#9E3B2E]'
-                      : 'bg-[#F7F4EE] text-[#1E1C1A] border-control-border hover:bg-[#EFEAE0]'
+                      ? 'bg-potteries-brick text-white border-potteries-brick'
+                      : 'bg-paper-bg text-ink-primary border-control-border hover:bg-surface-muted'
                   }`}
                 >
                   <Layers className="w-3.5 h-3.5" aria-hidden="true" />
@@ -3707,17 +3721,17 @@ function HistoricMapTab({
                 <button
                   type="button"
                   onClick={() => openPlateByFilename('coal_mine_entries_2026.png')}
-                  className="inline-flex items-center min-h-[36px] sm:min-h-[32px] px-2 py-1 rounded text-[#9E3B2E] hover:bg-[#9E3B2E]/10 hover:underline font-medium cursor-pointer"
+                  className="inline-flex items-center min-h-[36px] sm:min-h-[32px] px-2 py-1 rounded text-potteries-brick hover:bg-potteries-brick/10 hover:underline font-medium cursor-pointer"
                 >
                   View 2026 MRA Mine Entries Plate
                 </button>
-                <span aria-hidden="true" className="text-[#57524C]">
+                <span aria-hidden="true" className="text-ink-secondary">
                   ·
                 </span>
                 <button
                   type="button"
                   onClick={() => openPlateByFilename('coal_shallow_workings_2026.png')}
-                  className="inline-flex items-center min-h-[36px] sm:min-h-[32px] px-2 py-1 rounded text-[#9E3B2E] hover:bg-[#9E3B2E]/10 hover:underline font-medium cursor-pointer"
+                  className="inline-flex items-center min-h-[36px] sm:min-h-[32px] px-2 py-1 rounded text-potteries-brick hover:bg-potteries-brick/10 hover:underline font-medium cursor-pointer"
                 >
                   View 2026 Shallow Workings Plate
                 </button>
@@ -3725,8 +3739,8 @@ function HistoricMapTab({
             </div>
 
             {/* Section 5: Map Pin Category Filters */}
-            <div className="space-y-1.5 pt-2.5 border-t border-[#EFEAE0]">
-              <span className="block text-[11px] font-semibold text-[#57524C]">Map Pins</span>
+            <div className="space-y-1.5 pt-2.5 border-t border-surface-muted">
+              <span className="block text-[11px] font-semibold text-ink-secondary">Map Pins</span>
               {/* biome-ignore lint/a11y/useSemanticElements: flex button toggle group uses ARIA group instead of fieldset */}
               <div
                 role="group"
@@ -3753,8 +3767,8 @@ function HistoricMapTab({
                       }}
                       className={`px-2.5 py-1 min-h-[32px] rounded-full text-xs font-medium border transition-colors cursor-pointer ${
                         active
-                          ? 'bg-[#9E3B2E] text-white border-[#9E3B2E]'
-                          : 'bg-[#F7F4EE] text-[#57524C] border-control-border hover:bg-[#EFEAE0]'
+                          ? 'bg-potteries-brick text-white border-potteries-brick'
+                          : 'bg-paper-bg text-ink-secondary border-control-border hover:bg-surface-muted'
                       }`}
                     >
                       {filter} ({count})
@@ -3772,14 +3786,14 @@ function HistoricMapTab({
         <div
           role="status"
           aria-live="polite"
-          className="flex flex-wrap items-center justify-between gap-2 px-3.5 py-2 rounded-lg bg-[#9E3B2E]/10 border border-[#9E3B2E]/35 text-xs text-[#1E1C1A]"
+          className="flex flex-wrap items-center justify-between gap-2 px-3.5 py-2 rounded-lg bg-potteries-brick/10 border border-potteries-brick/35 text-xs text-ink-primary"
         >
           <div className="flex flex-wrap items-center gap-2">
-            <Ruler className="w-4 h-4 text-[#9E3B2E] shrink-0" aria-hidden="true" />
+            <Ruler className="w-4 h-4 text-potteries-brick shrink-0" aria-hidden="true" />
             <span className="font-semibold">
               {measureMode === 'distance' ? 'Distance Measure' : 'Area Measure'}:
             </span>
-            <span className="font-mono-ref text-[#2B3A4A]">
+            <span className="font-mono-ref text-blue-brick">
               {measureMode === 'distance'
                 ? measurePoints.length >= 2
                   ? formatDistanceMetricImperial(computePolylineDistanceMeters(measurePoints))
@@ -3788,7 +3802,7 @@ function HistoricMapTab({
                   ? formatAreaMetricImperial(computePolygonAreaSqMeters(measurePoints))
                   : 'Click three or more points to enclose an area'}
             </span>
-            <span className="text-[11px] font-mono-ref text-[#57524C]">
+            <span className="text-[11px] font-mono-ref text-ink-secondary">
               ({measurePoints.length} pt{measurePoints.length === 1 ? '' : 's'} · Esc to exit)
             </span>
           </div>
@@ -3797,7 +3811,7 @@ function HistoricMapTab({
               type="button"
               disabled={measurePoints.length === 0}
               onClick={() => setMeasurePoints((prev) => prev.slice(0, -1))}
-              className="inline-flex items-center gap-1 px-2.5 py-1.5 min-h-[36px] sm:min-h-[32px] rounded bg-white border border-control-border text-[#2B3A4A] hover:bg-[#EFEAE0] disabled:opacity-45 cursor-pointer"
+              className="inline-flex items-center gap-1 px-2.5 py-1.5 min-h-[36px] sm:min-h-[32px] rounded bg-white border border-control-border text-blue-brick hover:bg-surface-muted disabled:opacity-45 cursor-pointer"
             >
               <Undo2 className="w-3 h-3" aria-hidden="true" />
               <span>Undo</span>
@@ -3806,7 +3820,7 @@ function HistoricMapTab({
               type="button"
               disabled={measurePoints.length === 0}
               onClick={() => setMeasurePoints([])}
-              className="inline-flex items-center px-2.5 py-1.5 min-h-[36px] sm:min-h-[32px] rounded bg-white border border-control-border text-[#2B3A4A] hover:bg-[#EFEAE0] disabled:opacity-45 cursor-pointer"
+              className="inline-flex items-center px-2.5 py-1.5 min-h-[36px] sm:min-h-[32px] rounded bg-white border border-control-border text-blue-brick hover:bg-surface-muted disabled:opacity-45 cursor-pointer"
             >
               Clear
             </button>
@@ -3826,7 +3840,7 @@ function HistoricMapTab({
                     }
                   });
                 }}
-                className="inline-flex items-center gap-1 px-2.5 py-1.5 min-h-[36px] sm:min-h-[32px] rounded bg-[#2B3A4A] text-white hover:bg-[#1F2C38] cursor-pointer"
+                className="inline-flex items-center gap-1 px-2.5 py-1.5 min-h-[36px] sm:min-h-[32px] rounded bg-blue-brick text-white hover:bg-blue-brick-hover cursor-pointer"
               >
                 {copiedMeasure ? <Check className="w-3 h-3" /> : <Copy className="w-3 h-3" />}
                 <span>{copiedMeasure ? 'Copied' : 'Copy'}</span>
@@ -3838,7 +3852,7 @@ function HistoricMapTab({
                 setMeasureMode('off');
                 setMeasurePoints([]);
               }}
-              className="inline-flex items-center px-2.5 py-1.5 min-h-[36px] sm:min-h-[32px] rounded bg-[#9E3B2E] text-white font-semibold cursor-pointer"
+              className="inline-flex items-center px-2.5 py-1.5 min-h-[36px] sm:min-h-[32px] rounded bg-potteries-brick text-white font-semibold cursor-pointer"
             >
               Done
             </button>
@@ -3854,7 +3868,10 @@ function HistoricMapTab({
           className="flex items-start justify-between gap-3 p-3 rounded-lg bg-[#FDF3E7] border border-[#D4A373] text-xs text-[#5C3A14]"
         >
           <div className="flex items-start gap-2">
-            <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5 text-[#9E3B2E]" aria-hidden="true" />
+            <AlertTriangle
+              className="w-4 h-4 shrink-0 mt-0.5 text-potteries-brick"
+              aria-hidden="true"
+            />
             <div>
               <p className="font-semibold">
                 External map tile service temporarily unavailable or blocked offline
@@ -3870,7 +3887,7 @@ function HistoricMapTab({
               <button
                 type="button"
                 onClick={() => setTileMode('local')}
-                className="inline-flex items-center justify-center min-h-[36px] sm:min-h-[32px] px-3 py-1.5 rounded bg-[#9E3B2E] text-white text-xs font-semibold hover:bg-[#7F2E24] cursor-pointer"
+                className="inline-flex items-center justify-center min-h-[36px] sm:min-h-[32px] px-3 py-1.5 rounded bg-potteries-brick text-white text-xs font-semibold hover:bg-potteries-brick-hover cursor-pointer"
               >
                 Use Local Plates
               </button>
@@ -3902,7 +3919,7 @@ function HistoricMapTab({
             <button
               type="button"
               onClick={() => handleSelectLandmark(nearestStop.stop, { scrollAndFocus: false })}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[36px] rounded-full bg-white text-[#1F5E5B] border border-[#1F5E5B] hover:bg-[#F8F5EE] font-semibold cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[36px] rounded-full bg-white text-[#1F5E5B] border border-[#1F5E5B] hover:bg-paper-bg font-semibold cursor-pointer"
             >
               <Footprints className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
               <span>
@@ -3927,7 +3944,7 @@ function HistoricMapTab({
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
         <section
           aria-label="Interactive corridor map"
-          className="lg:col-span-8 bg-white rounded-xl border border-surface-divider overflow-hidden shadow-xs flex flex-col lg:h-[646px]"
+          className="lg:col-span-8 bg-white rounded-xl border border-surface-divider overflow-hidden shadow-card flex flex-col lg:h-[646px]"
         >
           {/* biome-ignore lint/a11y/useValidAnchor: in-page landmark link prevents hash overwrite while preserving semantic anchor navigation */}
           <a
@@ -3942,13 +3959,13 @@ function HistoricMapTab({
                 preventScroll: true,
               });
             }}
-            className="print-hidden sr-only focus:not-sr-only focus:inline-flex focus:items-center focus:justify-center focus:self-start focus:m-2 focus:px-3 focus:py-2 focus:min-h-[36px] focus:rounded-lg focus:bg-[#2B3A4A] focus:text-white focus:text-xs focus:font-semibold focus:outline-2 focus:outline-offset-2 focus:outline-[#9E3B2E]"
+            className="print-hidden sr-only focus:not-sr-only focus:inline-flex focus:items-center focus:justify-center focus:self-start focus:m-2 focus:px-3 focus:py-2 focus:min-h-[36px] focus:rounded-lg focus:bg-blue-brick focus:text-white focus:text-xs focus:font-semibold focus:outline-2 focus:outline-offset-2 focus:outline-potteries-brick"
           >
             Skip to landmark details
           </a>
           <div
             ref={mapWrapperRef}
-            className="relative isolate z-0 w-full h-[clamp(360px,56svh,490px)] sm:h-[500px] lg:h-auto lg:flex-1 lg:min-h-0 bg-[#EFEAE0]"
+            className="relative isolate z-0 w-full h-[clamp(360px,56svh,490px)] sm:h-[500px] lg:h-auto lg:flex-1 lg:min-h-0 bg-surface-muted"
           >
             {/* biome-ignore lint/a11y/useSemanticElements: Leaflet map container div exposes ARIA region landmark */}
             <div
@@ -3980,10 +3997,10 @@ function HistoricMapTab({
               aria-pressed={isTrackingGps}
               aria-label={isTrackingGps ? 'Stop live GPS walking mode' : 'Locate me on the map'}
               title={isTrackingGps ? 'Stop live GPS tracking' : 'Locate Me (Live GPS)'}
-              className={`absolute top-24 left-3 z-30 w-12 h-12 rounded-full border shadow-md flex items-center justify-center transition-colors cursor-pointer disabled:opacity-60 ${
+              className={`absolute top-24 left-3 z-30 w-12 h-12 rounded-full border shadow-floating flex items-center justify-center transition-colors cursor-pointer disabled:opacity-60 ${
                 isTrackingGps
                   ? 'bg-[#1F5E5B] text-white border-[#1F5E5B] hover:bg-[#174846]'
-                  : 'bg-[#F8F5EE] text-[#1F5E5B] border-control-border hover:bg-white hover:border-[#1F5E5B]'
+                  : 'bg-paper-bg text-[#1F5E5B] border-control-border hover:bg-white hover:border-[#1F5E5B]'
               }`}
             >
               <LocateFixed
@@ -3997,13 +4014,13 @@ function HistoricMapTab({
           {tourActive && (
             <nav
               aria-label="Mobile era tour controls"
-              className="lg:hidden px-3 py-2.5 bg-[#F7F4EE] border-t-2 border-[#9E3B2E] flex flex-wrap items-center justify-between gap-2"
+              className="lg:hidden px-3 py-2.5 bg-paper-bg border-t-2 border-potteries-brick flex flex-wrap items-center justify-between gap-2"
             >
               <div className="min-w-0 flex flex-wrap items-center gap-1.5 text-xs font-mono-ref">
-                <span className="px-2 py-0.5 rounded bg-[#9E3B2E] text-white font-semibold whitespace-nowrap">
+                <span className="px-2 py-0.5 rounded bg-potteries-brick text-white font-semibold whitespace-nowrap">
                   Stop {activeTourStop.stepNumber}/{activeTourStops.length}
                 </span>
-                <span className="text-[#1E1C1A] font-semibold">{activeTourStop.era}</span>
+                <span className="text-ink-primary font-semibold">{activeTourStop.era}</span>
               </div>
               <StepperControls
                 onPrev={() => applyTourStop(tourStepIndex - 1)}
@@ -4021,15 +4038,18 @@ function HistoricMapTab({
           )}
 
           {/* Legend, Live OSGB36 Grid Reference & Attribution Strip */}
-          <div className="shrink-0 px-4 py-2.5 bg-[#F7F4EE] border-t border-surface-divider space-y-1.5 text-xs text-[#57524C]">
+          <div className="shrink-0 px-4 py-2.5 bg-paper-bg border-t border-surface-divider space-y-1.5 text-xs text-ink-secondary">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex flex-wrap items-center gap-3">
                 <span className="inline-flex items-center gap-1.5">
-                  <span className="w-2.5 h-2.5 rounded-full bg-[#9E3B2E]" aria-hidden="true" />
+                  <span
+                    className="w-2.5 h-2.5 rounded-full bg-potteries-brick"
+                    aria-hidden="true"
+                  />
                   <span>962 Target</span>
                 </span>
                 <span className="inline-flex items-center gap-1.5">
-                  <span className="w-2.5 h-2.5 rounded-full bg-[#2B3A4A]" aria-hidden="true" />
+                  <span className="w-2.5 h-2.5 rounded-full bg-blue-brick" aria-hidden="true" />
                   <span>Core Landmark</span>
                 </span>
                 <span className="inline-flex items-center gap-1.5">
@@ -4062,25 +4082,25 @@ function HistoricMapTab({
           aria-label={
             tourActive && railMode === 'tour' ? 'Guided Era Tour' : 'Selected map landmark details'
           }
-          className="scroll-target-record lg:col-span-4 bg-white rounded-xl border border-surface-divider overflow-hidden shadow-xs flex flex-col lg:h-[646px] lg:max-h-[646px] print:h-auto print:max-h-none print:overflow-visible focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2B3A4A]"
+          className="scroll-target-record lg:col-span-4 bg-white rounded-xl border border-surface-divider overflow-hidden shadow-card flex flex-col lg:h-[646px] lg:max-h-[646px] print:h-auto print:max-h-none print:overflow-visible focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-brick"
         >
-          {/* Compact Rail Mode Switcher when Guided Era Tour is Active */}
+          {/* Consolidated Top Utility Row when Guided Era Tour is Active */}
           {tourActive && (
-            <div className="shrink-0 p-2.5 bg-[#F7F4EE] border-b border-surface-divider">
-              {/* biome-ignore lint/a11y/useSemanticElements: flex button toggle group uses ARIA group instead of fieldset */}
+            <div className="shrink-0 px-3 py-2 bg-paper-bg border-b border-surface-divider flex flex-wrap items-center justify-between gap-2">
+              {/* biome-ignore lint/a11y/useSemanticElements: compact rail mode toggle group uses ARIA group instead of fieldset */}
               <div
                 role="group"
                 aria-label="Side rail mode"
-                className="grid grid-cols-2 gap-1 p-1 bg-[#EFEAE0] rounded-lg border border-surface-divider"
+                className="inline-flex items-center gap-0.5 p-0.5 bg-surface-muted rounded-lg border border-surface-divider shrink-0"
               >
                 <button
                   type="button"
                   aria-pressed={railMode === 'tour'}
                   onClick={() => setRailMode('tour')}
-                  className={`py-2 px-2 min-h-[44px] text-xs font-semibold rounded-md transition-colors cursor-pointer ${
+                  className={`px-2.5 py-1.5 min-h-[36px] text-xs font-semibold rounded-md transition-colors cursor-pointer ${
                     railMode === 'tour'
-                      ? 'bg-[#9E3B2E] text-white shadow-xs'
-                      : 'text-[#1E1C1A] hover:bg-white/70'
+                      ? 'bg-potteries-brick text-white shadow-card'
+                      : 'text-ink-primary hover:bg-white/70'
                   }`}
                 >
                   Era Tour
@@ -4089,15 +4109,30 @@ function HistoricMapTab({
                   type="button"
                   aria-pressed={railMode === 'landmark'}
                   onClick={() => setRailMode('landmark')}
-                  className={`py-2 px-2 min-h-[44px] text-xs font-semibold rounded-md transition-colors cursor-pointer ${
+                  className={`px-2.5 py-1.5 min-h-[36px] text-xs font-semibold rounded-md transition-colors cursor-pointer ${
                     railMode === 'landmark'
-                      ? 'bg-[#2B3A4A] text-white shadow-xs'
-                      : 'text-[#1E1C1A] hover:bg-white/70'
+                      ? 'bg-blue-brick text-white shadow-card'
+                      : 'text-ink-primary hover:bg-white/70'
                   }`}
                 >
                   Landmark Details
                 </button>
               </div>
+
+              {railMode === 'tour' && (
+                <select
+                  aria-label="Select guided tour"
+                  value={activeTour.id}
+                  onChange={(event) => applyTourStop(0, event.target.value as typeof activeTour.id)}
+                  className="min-w-0 flex-1 max-w-[175px] px-2 py-1.5 min-h-[36px] rounded-lg bg-card-surface text-ink-primary border border-control-border text-xs font-semibold cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-brick"
+                >
+                  {GUIDED_TOURS.map((tour) => (
+                    <option key={tour.id} value={tour.id}>
+                      {tour.shortTitle}
+                    </option>
+                  ))}
+                </select>
+              )}
             </div>
           )}
 
@@ -4109,78 +4144,55 @@ function HistoricMapTab({
                 {activeTourStop.era} {activeTourStop.title}. {activeTourStop.layerNote}.
               </div>
 
-              {/* Fixed Tour Header, Multi-Tour Selector & Stepper Controls */}
-              <div className="shrink-0 p-4 pb-3 border-b border-surface-divider space-y-2.5">
-                {/* Multi-Tour Switcher */}
-                {/* biome-ignore lint/a11y/useSemanticElements: tour switcher pills use ARIA group */}
-                <div
-                  role="group"
-                  aria-label="Select guided tour"
-                  className="grid grid-cols-2 gap-1 p-0.5 rounded-lg bg-[#EFEAE0] border border-surface-divider"
-                >
-                  {GUIDED_TOURS.map((tour) => {
-                    const isCurrentTour = tour.id === activeTour.id;
-                    return (
-                      <button
-                        key={tour.id}
-                        type="button"
-                        aria-pressed={isCurrentTour}
-                        onClick={() => applyTourStop(0, tour.id)}
-                        className={`px-2 py-2 min-h-[44px] rounded-md text-xs font-semibold transition-colors cursor-pointer truncate ${
-                          isCurrentTour
-                            ? 'bg-[#2B3A4A] text-white shadow-xs'
-                            : 'text-[#1E1C1A] hover:bg-white/70'
-                        }`}
-                      >
-                        {tour.shortTitle}
-                      </button>
-                    );
-                  })}
-                </div>
-
-                {/* Row 1: Stop badge, untruncated Era badge & Exit button */}
-                <div className="flex items-center justify-between gap-2">
-                  <div className="flex flex-wrap items-center gap-1.5 text-[11px] font-mono-ref min-w-0">
-                    <span className="px-1.5 py-0.5 rounded bg-[#9E3B2E] text-white font-semibold whitespace-nowrap">
-                      Stop {activeTourStop.stepNumber} of {activeTourStops.length}
-                    </span>
-                    <span className="px-1.5 py-0.5 rounded bg-[#EFEAE0] text-[#2B3A4A] font-semibold">
-                      {activeTourStop.era}
-                    </span>
-                  </div>
-
-                  <button
-                    type="button"
-                    onClick={handleExitTour}
-                    aria-label="Exit Guided Era Tour"
-                    className="inline-flex items-center justify-center p-2 min-h-[44px] min-w-[44px] rounded-lg bg-white text-[#2B3A4A] border border-control-border hover:bg-[#EFEAE0] shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2B3A4A]"
-                  >
-                    <X className="w-4 h-4" aria-hidden="true" />
-                  </button>
-                </div>
-
-                <h3 className="text-base font-medium text-[#1E1C1A] leading-snug">
-                  {activeTourStop.title}
-                </h3>
-
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#F7F4EE] border border-surface-divider text-xs font-mono-ref text-[#2B3A4A]">
+              {/* Compact Pinned Stop Context Header */}
+              <div
+                data-testid="guided-tour-header"
+                className="shrink-0 px-4 py-3 border-b border-surface-divider space-y-1.5 bg-card-surface"
+              >
+                <div className="flex flex-wrap items-center gap-1.5 text-[11px] font-mono-ref">
+                  <span className="px-2 py-0.5 rounded-md bg-potteries-brick text-white font-semibold whitespace-nowrap">
+                    Stop {activeTourStop.stepNumber} of {activeTourStops.length}
+                  </span>
+                  <span className="px-2 py-0.5 rounded-md bg-surface-muted text-blue-brick font-semibold">
+                    {activeTourStop.era}
+                  </span>
+                  <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-paper-bg border border-surface-divider text-blue-brick">
                     <Footprints
-                      className="w-3.5 h-3.5 text-[#9E3B2E] shrink-0"
+                      className="w-3 h-3 text-potteries-brick shrink-0"
                       aria-hidden="true"
                     />
                     <span>
                       {activeTourLandmarkWalk.label} {userLocation ? 'from you' : 'from 962'}
                     </span>
-                  </div>
-                  <div className="flex flex-wrap items-center gap-1.5">
+                  </span>
+                </div>
+
+                <h3 className="text-base font-medium text-ink-primary leading-snug">
+                  {activeTourStop.title}
+                </h3>
+              </div>
+
+              {/* Internally Scrollable Tour Narrative, Actions, Plates & Citations */}
+              <div className="flex-1 min-h-0 overflow-y-auto spatial-scroll p-4">
+                <div
+                  key={`${activeTour.id}-${activeTourStop.id}`}
+                  className="view-reveal space-y-3.5"
+                >
+                  <p className="text-xs font-mono-ref text-ink-secondary bg-paper-bg px-2.5 py-1.5 rounded-md border border-surface-divider">
+                    {activeTourStop.layerNote}
+                  </p>
+
+                  <p className="text-copy-secondary text-ink-primary">{activeTourStop.narrative}</p>
+
+                  {/* Inline Secondary Actions inside Scrollable Narrative Body */}
+                  <div className="flex flex-wrap items-center gap-1.5 pt-0.5">
                     {activeTourStopStory && onOpenStory && (
                       <button
                         type="button"
                         onClick={() => onOpenStory(activeTourStopStory, ENRICHED_LOCAL_STORIES)}
-                        className="inline-flex items-center gap-1 px-2.5 py-1 min-h-[32px] rounded-full bg-[#9B3D26] text-white hover:bg-[#7F301D] text-[11px] font-semibold transition-colors cursor-pointer"
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[36px] rounded-lg bg-potteries-brick text-white hover:bg-potteries-brick-hover text-xs font-semibold transition-colors cursor-pointer"
                       >
-                        <BookOpen className="w-3 h-3 shrink-0" aria-hidden="true" />
+                        <BookOpen className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                         <span>Read &amp; Listen</span>
                       </button>
                     )}
@@ -4188,17 +4200,17 @@ function HistoricMapTab({
                       type="button"
                       aria-pressed={isSpotted(activeTourStop.id)}
                       onClick={() => toggleSpotted(activeTourStop.id)}
-                      className={`inline-flex items-center gap-1 px-2.5 py-1 min-h-[32px] rounded-full text-[11px] font-semibold border transition-colors cursor-pointer ${
+                      className={`inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[36px] rounded-lg text-xs font-semibold border transition-colors cursor-pointer ${
                         isSpotted(activeTourStop.id)
                           ? 'bg-[#3E5C45] text-white border-[#3E5C45]'
-                          : 'bg-[#F8F5EE] text-[#3E5C45] border-[#3E5C45] hover:bg-white'
+                          : 'bg-paper-bg text-[#3E5C45] border-[#3E5C45] hover:bg-white'
                       }`}
                     >
                       {isSpotted(activeTourStop.id) ? (
                         <span>Spotted ✓</span>
                       ) : (
                         <>
-                          <Stamp className="w-3 h-3" aria-hidden="true" />
+                          <Stamp className="w-3.5 h-3.5" aria-hidden="true" />
                           <span>Mark Spotted</span>
                         </>
                       )}
@@ -4211,73 +4223,20 @@ function HistoricMapTab({
                           href={buildWalkingDirectionsUrl(stopLm.lat, stopLm.lon, userLocation)}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1 px-2.5 py-1 min-h-[32px] rounded-full bg-[#F7F4EE] text-[#1F5E5B] border border-control-border hover:bg-white text-[11px] font-semibold"
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[36px] rounded-lg bg-paper-bg text-[#1F5E5B] border border-control-border hover:bg-white text-xs font-semibold"
                         >
                           <span>Directions</span>
-                          <ExternalLink className="w-3 h-3 shrink-0" aria-hidden="true" />
+                          <ExternalLink className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                           <span className="sr-only"> (opens walking directions in new tab)</span>
                         </a>
                       );
                     })()}
                   </div>
-                </div>
-
-                {/* Two-row 44px Tour Stepper: 6-col numbered stops + full-width Prev/Next */}
-                <div className="space-y-2 pt-0.5">
-                  <nav aria-label="Guided Era Tour stops" className="grid grid-cols-6 gap-1.5">
-                    {activeTourStops.map((stop, idx) => {
-                      const isCurrent = idx === tourStepIndex;
-                      return (
-                        <button
-                          key={stop.id}
-                          type="button"
-                          aria-current={isCurrent ? 'step' : undefined}
-                          onClick={() => applyTourStop(idx)}
-                          title={`${stop.stepNumber}. ${stop.era} · ${stop.shortTitle}`}
-                          className={`relative w-full min-h-[44px] rounded-lg text-xs font-semibold font-mono-ref border transition-colors cursor-pointer flex items-center justify-center focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2B3A4A] ${
-                            isCurrent
-                              ? 'bg-[#9E3B2E] text-white border-[#9E3B2E]'
-                              : 'bg-[#F7F4EE] text-[#1E1C1A] border-control-border hover:bg-[#EFEAE0]'
-                          }`}
-                        >
-                          <span aria-hidden="true">{stop.stepNumber}</span>
-                          <span className="sr-only">
-                            {stop.stepNumber}. {stop.era} · {stop.shortTitle}
-                          </span>
-                        </button>
-                      );
-                    })}
-                  </nav>
-
-                  <StepperControls
-                    onPrev={() => applyTourStop(tourStepIndex - 1)}
-                    onNext={() => applyTourStop(tourStepIndex + 1)}
-                    canPrev={tourStepIndex > 0}
-                    canNext={tourStepIndex < activeTourStops.length - 1}
-                    prevLabel="Previous"
-                    nextLabel="Next"
-                    size="md"
-                    className="grid grid-cols-2 gap-2"
-                  />
-                </div>
-              </div>
-
-              {/* Internally Scrollable Tour Narrative, Plates & Citations */}
-              <div className="flex-1 min-h-0 overflow-y-auto p-4">
-                <div
-                  key={`${activeTour.id}-${activeTourStop.id}`}
-                  className="view-reveal space-y-4"
-                >
-                  <p className="text-xs font-mono-ref text-[#57524C] bg-[#F7F4EE] px-2.5 py-1.5 rounded border border-surface-divider">
-                    {activeTourStop.layerNote}
-                  </p>
-
-                  <p className="text-copy-secondary text-[#1E1C1A]">{activeTourStop.narrative}</p>
 
                   {/* Linked Archival Photo Thumbnails (Uncropped object-contain) */}
                   {activeTourGalleryItems.length > 0 && (
                     <div className="space-y-2 pt-2 border-t border-surface-divider">
-                      <span className="block text-[11px] font-mono-ref uppercase tracking-wider text-[#57524C]">
+                      <span className="block text-[11px] font-mono-ref uppercase tracking-wider text-ink-secondary">
                         Era Evidence Plates ({activeTourGalleryItems.length})
                       </span>
                       <div className="grid grid-cols-2 gap-2.5">
@@ -4286,9 +4245,9 @@ function HistoricMapTab({
                             key={item.file}
                             onClick={() => onSelectImage(item, activeTourGalleryItems)}
                             srOnlyText={`, ${item.caption}`}
-                            className="group text-left bg-white rounded-lg border border-control-border overflow-hidden hover:border-[#9E3B2E] transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2B3A4A]"
+                            className="group text-left bg-white rounded-lg border border-control-border overflow-hidden hover:border-potteries-brick transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-brick"
                           >
-                            <span className="h-36 bg-[#EFEAE0] p-1.5 flex items-center justify-center overflow-hidden">
+                            <span className="h-36 bg-surface-muted p-1.5 flex items-center justify-center overflow-hidden">
                               <ResponsivePicture
                                 file={item.file}
                                 alt=""
@@ -4300,7 +4259,7 @@ function HistoricMapTab({
                                 className="max-w-full max-h-full w-auto h-auto object-contain group-hover:scale-[1.02] transition-transform motion-reduce:transform-none motion-reduce:transition-none"
                               />
                             </span>
-                            <span className="block p-2 text-[11px] font-medium text-[#1E1C1A] leading-snug">
+                            <span className="block p-2 text-[11px] font-medium text-ink-primary leading-snug">
                               {item.archiveRef || item.date}
                             </span>
                           </PlateTriggerButton>
@@ -4314,16 +4273,62 @@ function HistoricMapTab({
                   </div>
                 </div>
               </div>
+
+              {/* Anchored Single-Row Bottom Tour Stepper Footer */}
+              <div
+                data-testid="guided-tour-footer"
+                className="shrink-0 px-3 py-2 bg-paper-bg border-t border-surface-divider"
+              >
+                <StepperControls
+                  onPrev={() => applyTourStop(tourStepIndex - 1)}
+                  onNext={() => applyTourStop(tourStepIndex + 1)}
+                  canPrev={tourStepIndex > 0}
+                  canNext={tourStepIndex < activeTourStops.length - 1}
+                  prevLabel="Previous"
+                  nextLabel="Next"
+                  size="md"
+                  className="flex items-center justify-between gap-1.5"
+                  centerContent={
+                    <nav
+                      aria-label="Guided Era Tour stops"
+                      className="flex items-center justify-center gap-1 min-w-0"
+                    >
+                      {activeTourStops.map((stop, idx) => {
+                        const isCurrent = idx === tourStepIndex;
+                        return (
+                          <button
+                            key={stop.id}
+                            type="button"
+                            aria-current={isCurrent ? 'step' : undefined}
+                            onClick={() => applyTourStop(idx)}
+                            title={`${stop.stepNumber}. ${stop.era} · ${stop.shortTitle}`}
+                            className={`w-7 h-7 min-h-[36px] rounded-md text-[11px] font-semibold font-mono-ref border transition-colors cursor-pointer flex items-center justify-center focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-brick ${
+                              isCurrent
+                                ? 'bg-potteries-brick text-white border-potteries-brick'
+                                : 'bg-card-surface text-ink-primary border-control-border hover:bg-surface-muted'
+                            }`}
+                          >
+                            <span aria-hidden="true">{stop.stepNumber}</span>
+                            <span className="sr-only">
+                              {stop.stepNumber}. {stop.era} · {stop.shortTitle}
+                            </span>
+                          </button>
+                        );
+                      })}
+                    </nav>
+                  }
+                />
+              </div>
             </div>
           ) : (
             /* Selected-Landmark Warm Parchment Stop Card with Fixed Header, 3-Tab Switcher & Scrollable Body */
-            <div className="flex-1 min-h-0 flex flex-col overflow-hidden bg-[#F2ECE0]">
+            <div className="flex-1 min-h-0 flex flex-col overflow-hidden bg-surface-muted">
               {/* Fixed Landmark Header & Tablist */}
-              <div className="shrink-0 px-4 pt-3.5 pb-2.5 border-b border-[#DDD3C2] space-y-2.5 bg-[#F2ECE0]">
+              <div className="shrink-0 px-4 pt-3.5 pb-2.5 border-b border-border-hairline space-y-2.5 bg-surface-muted">
                 {focusedItemId && focusedItemId === selectedLandmark.id && (
                   <div
                     role="status"
-                    className="print-hidden flex flex-wrap items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg bg-[#9B3D26]/10 border border-[#9B3D26]/35 text-xs text-[#1F1C18]"
+                    className="print-hidden flex flex-wrap items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg bg-potteries-brick/10 border border-potteries-brick/35 text-xs text-ink-primary"
                   >
                     <span>
                       Focused landmark: <strong>{selectedLandmark.shortTitle}</strong>
@@ -4333,7 +4338,7 @@ function HistoricMapTab({
                         <button
                           type="button"
                           onClick={onReturnToSearch}
-                          className="inline-flex items-center min-h-[36px] sm:min-h-[32px] px-2.5 py-1 rounded text-xs font-semibold text-[#2B3A4A] hover:bg-[#2B3A4A]/10 hover:underline cursor-pointer"
+                          className="inline-flex items-center min-h-[36px] sm:min-h-[32px] px-2.5 py-1 rounded text-xs font-semibold text-blue-brick hover:bg-blue-brick/10 hover:underline cursor-pointer"
                         >
                           Return to search
                         </button>
@@ -4342,7 +4347,7 @@ function HistoricMapTab({
                         <button
                           type="button"
                           onClick={onClearFocus}
-                          className="inline-flex items-center min-h-[36px] sm:min-h-[32px] px-2.5 py-1 rounded text-xs font-semibold text-[#9B3D26] hover:bg-[#9B3D26]/10 hover:underline cursor-pointer"
+                          className="inline-flex items-center min-h-[36px] sm:min-h-[32px] px-2.5 py-1 rounded text-xs font-semibold text-potteries-brick hover:bg-potteries-brick/10 hover:underline cursor-pointer"
                         >
                           Dismiss
                         </button>
@@ -4370,7 +4375,7 @@ function HistoricMapTab({
                             : selectedLandmarkWalk.shortLabel}
                         </span>
                       </span>
-                      <span className="px-2.5 py-0.5 rounded-full bg-[#9B3D26]/12 text-[#9B3D26] font-semibold">
+                      <span className="px-2.5 py-0.5 rounded-full bg-potteries-brick/12 text-potteries-brick font-semibold">
                         {selectedLandmark.era}
                       </span>
                     </div>
@@ -4383,7 +4388,7 @@ function HistoricMapTab({
                         className={`inline-flex items-center gap-1 px-2.5 py-1 min-h-[32px] rounded-full text-[11px] font-semibold border transition-colors cursor-pointer ${
                           isSpotted(selectedLandmarkStory.id)
                             ? 'bg-[#3E5C45] text-white border-[#3E5C45]'
-                            : 'bg-[#F8F5EE] text-[#3E5C45] border-[#3E5C45] hover:bg-white'
+                            : 'bg-paper-bg text-[#3E5C45] border-[#3E5C45] hover:bg-white'
                         }`}
                       >
                         {isSpotted(selectedLandmarkStory.id) ? (
@@ -4401,7 +4406,7 @@ function HistoricMapTab({
                     <h3
                       ref={inspectorHeadingRef}
                       tabIndex={-1}
-                      className="text-lg font-bold text-[#1F1C18] leading-snug rounded focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2B3A4A]"
+                      className="text-lg font-bold text-ink-primary leading-snug rounded focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-brick"
                     >
                       {selectedLandmark.title}
                     </h3>
@@ -4412,7 +4417,7 @@ function HistoricMapTab({
                       className={`shrink-0 inline-flex items-center gap-1 px-2.5 py-1 min-h-[36px] sm:min-h-[32px] rounded-md border text-[11px] font-mono-ref cursor-pointer transition-colors ${
                         copiedInspectorLink
                           ? 'bg-[#2B593F] text-white border-[#2B593F]'
-                          : 'bg-[#F8F5EE] text-[#2B3A4A] border-control-border hover:bg-white'
+                          : 'bg-paper-bg text-blue-brick border-control-border hover:bg-white'
                       }`}
                     >
                       {copiedInspectorLink ? (
@@ -4437,7 +4442,7 @@ function HistoricMapTab({
                 <div
                   role="tablist"
                   aria-label="Landmark inspector sections"
-                  className="flex items-center gap-1 p-1 bg-[#E7DEC9] rounded-lg border border-[#D4C9B8]"
+                  className="flex items-center gap-1 p-1 bg-border-hairline rounded-lg border border-border-hairline"
                 >
                   {inspectorTabs.map((tab, idx) => {
                     const active = inspectorTab === tab.id;
@@ -4455,10 +4460,10 @@ function HistoricMapTab({
                         tabIndex={active ? 0 : -1}
                         onClick={() => setInspectorTab(tab.id)}
                         onKeyDown={(e) => handleInspectorTabKeyDown(e, idx)}
-                        className={`flex-1 py-1.5 px-2 rounded-md text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2B3A4A] ${
+                        className={`flex-1 py-1.5 px-2 rounded-md text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-brick ${
                           active
-                            ? 'bg-[#2B3A4A] text-white shadow-xs'
-                            : 'text-[#57524C] hover:text-[#1F1C18] hover:bg-white/70'
+                            ? 'bg-blue-brick text-white shadow-card'
+                            : 'text-ink-secondary hover:text-ink-primary hover:bg-white/70'
                         }`}
                       >
                         {tab.label}
@@ -4469,7 +4474,7 @@ function HistoricMapTab({
               </div>
 
               {/* Internally Scrollable Tab Panel Content */}
-              <div className="flex-1 min-h-0 overflow-y-auto print:overflow-visible bg-[#F8F5EE]">
+              <div className="flex-1 min-h-0 overflow-y-auto print:overflow-visible bg-paper-bg">
                 {inspectorTab === 'overview' && (
                   <div
                     role="tabpanel"
@@ -4480,7 +4485,7 @@ function HistoricMapTab({
                       <PlateTriggerButton
                         onClick={() => onSelectImage(selectedGalleryItem, GALLERY_ITEMS)}
                         srOnlyText={`: ${selectedGalleryItem.caption}`}
-                        className="flex items-center justify-center w-full bg-[#EFEAE0] p-2 border-b border-control-border relative group cursor-pointer focus-visible:outline-[#2B3A4A] focus-visible:outline-offset-[-3px]"
+                        className="flex items-center justify-center w-full bg-surface-muted p-2 border-b border-control-border relative group cursor-pointer focus-visible:outline-blue-brick focus-visible:outline-offset-[-3px]"
                       >
                         <ResponsivePicture
                           file={selectedGalleryItem.file}
@@ -4492,15 +4497,15 @@ function HistoricMapTab({
                           pictureClassName="flex items-center justify-center w-full"
                           className="max-w-full max-h-72 w-auto h-auto object-contain group-hover:opacity-95 transition-opacity"
                         />
-                        <span className="absolute bottom-2 right-2 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#1F1C18]/85 text-[#F8F5EE] text-xs font-medium">
+                        <span className="absolute bottom-2 right-2 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-ink-primary/85 text-paper-bg text-xs font-medium">
                           <Eye className="w-3.5 h-3.5" aria-hidden="true" />
                           <span>Inspect Plate</span>
                         </span>
                       </PlateTriggerButton>
                     )}
 
-                    <div className="p-4 space-y-3.5 bg-[#F2ECE0]/55">
-                      <p className="text-copy-secondary text-[#47423C]">
+                    <div className="p-4 space-y-3.5 bg-surface-muted/55">
+                      <p className="text-copy-secondary text-ink-secondary">
                         {selectedLandmarkStory
                           ? selectedLandmarkStory.hook
                           : selectedLandmark.summary}
@@ -4519,7 +4524,7 @@ function HistoricMapTab({
                                   : ENRICHED_LOCAL_STORIES
                               )
                             }
-                            className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 min-h-[48px] rounded-xl bg-[#9B3D26] text-white hover:bg-[#7F301D] text-xs font-semibold cursor-pointer shadow-xs"
+                            className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 min-h-[48px] rounded-xl bg-potteries-brick text-white hover:bg-potteries-brick-hover text-xs font-semibold cursor-pointer shadow-card"
                           >
                             <BookOpen className="w-4 h-4 shrink-0" aria-hidden="true" />
                             <span>Read &amp; Listen</span>
@@ -4534,7 +4539,7 @@ function HistoricMapTab({
                             prevLabel="Prev Stop"
                             nextLabel="Next Stop"
                             size="md"
-                            nextAccentClassName="bg-[#1F5E5B] text-white hover:bg-[#174846] shadow-xs"
+                            nextAccentClassName="bg-[#1F5E5B] text-white hover:bg-[#174846] shadow-card"
                             className="inline-flex items-center gap-1.5"
                           />
                         )}
@@ -4544,8 +4549,8 @@ function HistoricMapTab({
                             onClick={() => onSelectImage(selectedGalleryItem, GALLERY_ITEMS)}
                             className={`inline-flex items-center gap-1.5 px-3 py-2 min-h-[40px] rounded-xl text-xs font-semibold cursor-pointer ${
                               selectedLandmarkStory && onOpenStory
-                                ? 'bg-[#F8F5EE] text-[#1F1C18] border border-control-border hover:bg-white'
-                                : 'bg-[#9B3D26] text-white hover:bg-[#7F301D]'
+                                ? 'bg-paper-bg text-ink-primary border border-control-border hover:bg-white'
+                                : 'bg-potteries-brick text-white hover:bg-potteries-brick-hover'
                             }`}
                           >
                             <ImageIcon className="w-3.5 h-3.5" aria-hidden="true" />
@@ -4563,7 +4568,7 @@ function HistoricMapTab({
                               key={pairId}
                               type="button"
                               onClick={() => onJumpToCompare(pairId)}
-                              className="inline-flex items-center gap-1.5 px-3 py-2 min-h-[40px] rounded-xl bg-[#1F4E5F] text-white hover:bg-[#163B49] text-xs font-semibold cursor-pointer shadow-xs"
+                              className="inline-flex items-center gap-1.5 px-3 py-2 min-h-[40px] rounded-xl bg-[#1F4E5F] text-white hover:bg-[#163B49] text-xs font-semibold cursor-pointer shadow-card"
                             >
                               <Columns2 className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                               <span>
@@ -4578,7 +4583,7 @@ function HistoricMapTab({
                           <button
                             type="button"
                             onClick={onJumpToGallery}
-                            className="inline-flex items-center gap-1.5 px-3 py-2 min-h-[40px] rounded-xl bg-[#F8F5EE] text-[#2B3A4A] border border-control-border hover:bg-white text-xs font-semibold cursor-pointer"
+                            className="inline-flex items-center gap-1.5 px-3 py-2 min-h-[40px] rounded-xl bg-paper-bg text-blue-brick border border-control-border hover:bg-white text-xs font-semibold cursor-pointer"
                           >
                             <span>Browse Full Gallery</span>
                           </button>
@@ -4602,7 +4607,7 @@ function HistoricMapTab({
 
                       {/* Open Street-Level & Historic Map Deep Links */}
                       <div className="space-y-2 pt-3 border-t border-surface-divider">
-                        <div className="flex items-center gap-1.5 text-[11px] font-mono-ref uppercase tracking-wider text-[#57524C]">
+                        <div className="flex items-center gap-1.5 text-[11px] font-mono-ref uppercase tracking-wider text-ink-secondary">
                           <Compass className="w-3.5 h-3.5" aria-hidden="true" />
                           <span>Free Open Street-Level &amp; Map Views</span>
                         </div>
@@ -4611,7 +4616,7 @@ function HistoricMapTab({
                             href={buildPanoramaxUrl(selectedLandmark.lat, selectedLandmark.lon)}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="relative inline-flex items-center justify-between px-2.5 py-2 rounded-lg bg-[#F7F4EE] border border-control-border text-[#2B3A4A] hover:border-[#2B3A4A] font-medium"
+                            className="relative inline-flex items-center justify-between px-2.5 py-2 rounded-lg bg-paper-bg border border-control-border text-blue-brick hover:border-blue-brick font-medium"
                           >
                             <span>Panoramax</span>
                             <ExternalLink className="w-3 h-3 shrink-0" aria-hidden="true" />
@@ -4621,7 +4626,7 @@ function HistoricMapTab({
                             href={buildMapillaryUrl(selectedLandmark.lat, selectedLandmark.lon)}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="relative inline-flex items-center justify-between px-2.5 py-2 rounded-lg bg-[#F7F4EE] border border-control-border text-[#2B3A4A] hover:border-[#2B3A4A] font-medium"
+                            className="relative inline-flex items-center justify-between px-2.5 py-2 rounded-lg bg-paper-bg border border-control-border text-blue-brick hover:border-blue-brick font-medium"
                           >
                             <span>Mapillary</span>
                             <ExternalLink className="w-3 h-3 shrink-0" aria-hidden="true" />
@@ -4631,7 +4636,7 @@ function HistoricMapTab({
                             href={buildGeographUrl(selectedLandmark.gridSquare)}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="relative inline-flex items-center justify-between px-2.5 py-2 rounded-lg bg-[#F7F4EE] border border-control-border text-[#2B3A4A] hover:border-[#2B3A4A] font-medium"
+                            className="relative inline-flex items-center justify-between px-2.5 py-2 rounded-lg bg-paper-bg border border-control-border text-blue-brick hover:border-blue-brick font-medium"
                           >
                             <span>Geograph {selectedLandmark.gridSquare}</span>
                             <ExternalLink className="w-3 h-3 shrink-0" aria-hidden="true" />
@@ -4641,7 +4646,7 @@ function HistoricMapTab({
                             href={buildNlsSideBySideUrl(selectedLandmark.lat, selectedLandmark.lon)}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="relative inline-flex items-center justify-between px-2.5 py-2 rounded-lg bg-[#F7F4EE] border border-control-border text-[#2B3A4A] hover:border-[#2B3A4A] font-medium"
+                            className="relative inline-flex items-center justify-between px-2.5 py-2 rounded-lg bg-paper-bg border border-control-border text-blue-brick hover:border-blue-brick font-medium"
                           >
                             <span>NLS Side-by-Side</span>
                             <ExternalLink className="w-3 h-3 shrink-0" aria-hidden="true" />
@@ -4660,7 +4665,7 @@ function HistoricMapTab({
                     aria-labelledby="inspector-tab-plates"
                     className="p-4 space-y-2.5"
                   >
-                    <p className="text-[11px] font-mono-ref uppercase tracking-wider text-[#57524C]">
+                    <p className="text-[11px] font-mono-ref uppercase tracking-wider text-ink-secondary">
                       Linked Archival Plates ({secondaryGalleryItems.length})
                     </p>
                     <div className="space-y-2">
@@ -4669,9 +4674,9 @@ function HistoricMapTab({
                           key={item.file}
                           type="button"
                           onClick={() => onSelectImage(item, GALLERY_ITEMS)}
-                          className="w-full text-left flex items-center gap-3 p-2 rounded-lg bg-[#F7F4EE] border border-control-border hover:border-[#9E3B2E] hover:bg-[#EFEAE0]/70 transition-colors cursor-pointer group focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2B3A4A]"
+                          className="w-full text-left flex items-center gap-3 p-2 rounded-lg bg-paper-bg border border-control-border hover:border-potteries-brick hover:bg-surface-muted/70 transition-colors cursor-pointer group focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-brick"
                         >
-                          <span className="w-16 h-12 shrink-0 rounded bg-[#EFEAE0] p-0.5 flex items-center justify-center overflow-hidden border border-surface-divider">
+                          <span className="w-16 h-12 shrink-0 rounded bg-surface-muted p-0.5 flex items-center justify-center overflow-hidden border border-surface-divider">
                             <ResponsivePicture
                               file={item.file}
                               alt=""
@@ -4684,10 +4689,10 @@ function HistoricMapTab({
                             />
                           </span>
                           <span className="min-w-0 flex-1 space-y-0.5">
-                            <span className="block text-xs font-semibold text-[#1E1C1A] group-hover:text-[#9E3B2E] truncate">
+                            <span className="block text-xs font-semibold text-ink-primary group-hover:text-potteries-brick truncate">
                               {item.archiveRef || item.date}
                             </span>
-                            <span className="block text-[11px] text-[#57524C] line-clamp-2 leading-snug">
+                            <span className="block text-[11px] text-ink-secondary line-clamp-2 leading-snug">
                               {item.caption}
                             </span>
                           </span>
@@ -4704,9 +4709,9 @@ function HistoricMapTab({
                     aria-labelledby="inspector-tab-sources"
                     className="p-4 space-y-3"
                   >
-                    <p className="text-xs font-mono-ref text-[#57524C]">
+                    <p className="text-xs font-mono-ref text-ink-secondary">
                       OS Grid Ref:{' '}
-                      <strong className="text-[#1E1C1A]">{selectedLandmark.gridRef}</strong> ·{' '}
+                      <strong className="text-ink-primary">{selectedLandmark.gridRef}</strong> ·{' '}
                       {selectedLandmark.lat.toFixed(5)}°N,{' '}
                       {Math.abs(selectedLandmark.lon).toFixed(5)}°W
                     </p>
@@ -4727,10 +4732,10 @@ function HistoricMapTab({
       <section className="bg-white rounded-xl border border-surface-divider p-5 sm:p-6 space-y-4">
         <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
           <div>
-            <h3 className="text-lg font-medium text-[#1E1C1A]">
+            <h3 className="text-lg font-medium text-ink-primary">
               Corridor Landmarks &amp; Geo-Tagged Archive Directory ({filteredLandmarks.length})
             </h3>
-            <p className="prose-measure text-copy-secondary text-[#57524C]">
+            <p className="prose-measure text-copy-secondary text-ink-secondary">
               Select any landmark below to focus the map and inspect its linked historical plates
               with keyboard or screen reader navigation.
             </p>
@@ -4775,26 +4780,26 @@ function HistoricMapTab({
                     onClick={() => handleSelectLandmark(landmark, { scrollAndFocus: true })}
                     className={`w-full text-left p-3.5 rounded-lg border transition-colors cursor-pointer space-y-1.5 ${
                       active
-                        ? 'bg-[#EFEAE0] border-[#9E3B2E] ring-1 ring-[#9E3B2E]'
-                        : 'bg-[#F7F4EE] border-control-border hover:bg-[#EFEAE0]/70'
+                        ? 'bg-surface-muted border-potteries-brick ring-1 ring-potteries-brick'
+                        : 'bg-paper-bg border-control-border hover:bg-surface-muted/70'
                     }`}
                   >
                     <div className="flex items-center justify-between gap-2">
                       <span className="inline-flex items-center gap-1 text-xs text-[#1F4E5F] font-semibold">
                         <Footprints
-                          className="w-3 h-3 shrink-0 text-[#9E3B2E]"
+                          className="w-3 h-3 shrink-0 text-potteries-brick"
                           aria-hidden="true"
                         />
                         <span>{userLocation ? `${walk.label} from you` : walk.shortLabel}</span>
                       </span>
-                      <span className="text-[11px] text-[#57524C] font-medium tabular-nums">
+                      <span className="text-[11px] text-ink-secondary font-medium tabular-nums">
                         {landmark.era}
                       </span>
                     </div>
-                    <p className="text-copy-value font-semibold text-[#1E1C1A]">
+                    <p className="text-copy-value font-semibold text-ink-primary">
                       {landmark.shortTitle}
                     </p>
-                    <p className="text-copy-meta text-[#57524C]">{landmark.category}</p>
+                    <p className="text-copy-meta text-ink-secondary">{landmark.category}</p>
                   </button>
                 </li>
               );
@@ -4810,11 +4815,11 @@ function HistoricMapTab({
         className="bg-white rounded-xl border border-surface-divider p-5 sm:p-6 space-y-5"
       >
         <div>
-          <h3 className="text-lg font-bold text-[#1E1C1A]">
+          <h3 className="text-lg font-bold text-ink-primary">
             BGS Boreholes ({BGS_BOREHOLES.length} within 300 m) &amp; Statutory Heritage (
             {STATUTORY_HERITAGE_RECORDS.length})
           </h3>
-          <p className="prose-measure text-copy-secondary text-[#57524C]">
+          <p className="prose-measure text-copy-secondary text-ink-secondary">
             Verified official British Geological Survey onshore borehole index entries within 300 m
             of 962 Leek Road (10 open 1971 PDF scan logs + 9 GeoRecords entries without listed
             depths) and statutory heritage designations via planning.data.gov.uk &amp; Historic
@@ -4825,7 +4830,7 @@ function HistoricMapTab({
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 items-start">
           {/* Statutory Heritage */}
           <div className="space-y-3">
-            <h4 className="text-xs font-mono-ref uppercase tracking-wider font-semibold text-[#2B3A4A]">
+            <h4 className="text-xs font-mono-ref uppercase tracking-wider font-semibold text-blue-brick">
               Statutory Heritage Designations (
               {q
                 ? `${filteredStatutoryHeritage.length} of ${STATUTORY_HERITAGE_RECORDS.length}`
@@ -4834,7 +4839,7 @@ function HistoricMapTab({
             </h4>
             <div className="space-y-2">
               {filteredStatutoryHeritage.length === 0 ? (
-                <p className="text-xs text-[#57524C] italic">
+                <p className="text-xs text-ink-secondary italic">
                   No statutory heritage designations match “{keyword.trim()}”.
                 </p>
               ) : (
@@ -4847,20 +4852,20 @@ function HistoricMapTab({
                       key={rec.id}
                       data-record-id={recordId}
                       tabIndex={-1}
-                      className={`scroll-target-record rounded-lg border p-3 space-y-1.5 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2B3A4A] ${
+                      className={`scroll-target-record rounded-lg border p-3 space-y-1.5 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-brick ${
                         isFocused
-                          ? 'bg-[#9E3B2E]/10 border-[#9E3B2E] ring-2 ring-[#9E3B2E]'
-                          : 'bg-[#F7F4EE] border-control-border'
+                          ? 'bg-potteries-brick/10 border-potteries-brick ring-2 ring-potteries-brick'
+                          : 'bg-paper-bg border-control-border'
                       }`}
                     >
                       <div className="flex flex-wrap items-center justify-between gap-2">
-                        <span className="text-xs font-mono-ref font-semibold px-2 py-0.5 rounded bg-[#2B3A4A] text-white">
+                        <span className="text-xs font-mono-ref font-semibold px-2 py-0.5 rounded bg-blue-brick text-white">
                           {rec.reference}
                         </span>
-                        <span className="text-xs text-[#57524C]">{rec.designation}</span>
+                        <span className="text-xs text-ink-secondary">{rec.designation}</span>
                       </div>
-                      <p className="text-copy-value font-semibold text-[#1E1C1A]">{rec.name}</p>
-                      <p className="text-copy-secondary text-[#57524C]">
+                      <p className="text-copy-value font-semibold text-ink-primary">{rec.name}</p>
+                      <p className="text-copy-secondary text-ink-secondary">
                         {rec.distanceNote}
                         {rec.designatedDate ? ` · Designated ${rec.designatedDate}` : ''} ·{' '}
                         {rec.authority}
@@ -4870,7 +4875,7 @@ function HistoricMapTab({
                           href={rec.url}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1 text-xs font-semibold text-[#9E3B2E] hover:underline"
+                          className="inline-flex items-center gap-1 text-xs font-semibold text-potteries-brick hover:underline"
                         >
                           <span>Official Record</span>
                           <ExternalLink className="w-3 h-3" aria-hidden="true" />
@@ -4907,13 +4912,13 @@ function HistoricMapTab({
 
           {/* BGS Onshore Boreholes */}
           <div className="space-y-3">
-            <h4 className="text-xs font-mono-ref uppercase tracking-wider font-semibold text-[#2B3A4A]">
+            <h4 className="text-xs font-mono-ref uppercase tracking-wider font-semibold text-blue-brick">
               BGS Onshore Boreholes within 300 m (
               {q ? `${filteredBoreholes.length} of ${BGS_BOREHOLES.length}` : BGS_BOREHOLES.length})
             </h4>
             <div className="space-y-2 max-h-[460px] overflow-y-auto pr-1">
               {filteredBoreholes.length === 0 ? (
-                <p className="text-xs text-[#57524C] italic">
+                <p className="text-xs text-ink-secondary italic">
                   No BGS boreholes match “{keyword.trim()}”.
                 </p>
               ) : (
@@ -4925,35 +4930,35 @@ function HistoricMapTab({
                       key={bh.id}
                       data-record-id={recordId}
                       tabIndex={-1}
-                      className={`scroll-target-record rounded-lg border p-3 space-y-1 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2B3A4A] ${
+                      className={`scroll-target-record rounded-lg border p-3 space-y-1 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-brick ${
                         isFocused
-                          ? 'bg-[#9E3B2E]/10 border-[#9E3B2E] ring-2 ring-[#9E3B2E]'
-                          : 'bg-[#F7F4EE] border-control-border'
+                          ? 'bg-potteries-brick/10 border-potteries-brick ring-2 ring-potteries-brick'
+                          : 'bg-paper-bg border-control-border'
                       }`}
                     >
                       <div className="flex flex-wrap items-center justify-between gap-2">
-                        <span className="text-xs font-mono-ref font-semibold text-[#1E1C1A]">
+                        <span className="text-xs font-mono-ref font-semibold text-ink-primary">
                           {bh.id} · {bh.year}
                         </span>
                         <span
                           className={`text-[11px] font-semibold px-2 py-0.5 rounded ${
                             bh.depthRecorded
                               ? 'bg-[#2B593F]/12 text-[#2B593F]'
-                              : 'bg-[#B08434]/15 text-[#755318]'
+                              : 'bg-brass-gold/15 text-[#755318]'
                           }`}
                         >
                           {bh.depthLabel}
                         </span>
                       </div>
-                      <p className="text-copy-value font-semibold text-[#1E1C1A]">{bh.series}</p>
-                      <p className="text-copy-secondary text-[#57524C]">{bh.accessNote}</p>
+                      <p className="text-copy-value font-semibold text-ink-primary">{bh.series}</p>
+                      <p className="text-copy-secondary text-ink-secondary">{bh.accessNote}</p>
                       <div className="print-hidden flex flex-wrap items-center gap-3 pt-0.5">
                         {bh.scanUrl ? (
                           <a
                             href={bh.scanUrl}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1 text-xs font-semibold text-[#9E3B2E] hover:underline"
+                            className="inline-flex items-center gap-1 text-xs font-semibold text-potteries-brick hover:underline"
                           >
                             <span>Open 1971 BGS PDF Scan</span>
                             <ExternalLink className="w-3 h-3" aria-hidden="true" />
@@ -4963,7 +4968,7 @@ function HistoricMapTab({
                             href="https://shop.bgs.ac.uk/GeoRecords/"
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1 text-xs font-semibold text-[#57524C] hover:text-[#1E1C1A] hover:underline"
+                            className="inline-flex items-center gap-1 text-xs font-semibold text-ink-secondary hover:text-ink-primary hover:underline"
                           >
                             <span>Request via BGS GeoRecords</span>
                             <ExternalLink className="w-3 h-3" aria-hidden="true" />
