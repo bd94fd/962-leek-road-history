@@ -41,7 +41,7 @@ import {
   Undo2,
   X,
 } from 'lucide-react';
-import { useAudioTourOptional } from '../contexts/AudioTourContext';
+import { useAudioTourOptional } from '../contexts/audioTourTypes';
 import { findComparisonIdsForLandmark, getComparisonPairLabel } from '../data/comparisonPairsIndex';
 import { resolveEvidenceItems } from '../data/evidenceLinks';
 import { GALLERY_BY_FILE, GALLERY_ITEMS } from '../data/galleryData';
@@ -98,7 +98,7 @@ import {
   type ProjectedPin,
 } from '../utils/mapClustering';
 import { prefersReducedMotion } from '../utils/motion';
-import { useOnlineStatus } from '../utils/offlineTrails';
+import { useOnlineStatus } from '../utils/onlineStatus';
 import {
   computePolygonAreaSqMeters,
   computePolylineDistanceMeters,
@@ -2472,12 +2472,13 @@ function HistoricMapTab({
     }
   }, [measureMode, measurePoints]);
 
-  // Sync BGS Geology & Colliery WMS overlays
+  // Sync BGS Geology & Colliery WMS overlays (skip and remove external WMS layers when offline or in local plate mode)
   useEffect(() => {
     const map = mapInstanceRef.current;
     if (!map) return;
 
-    const activeSet = new Set<string>(activeWmsIds);
+    const allowExternalWms = isOnline && tileMode !== 'local';
+    const activeSet = allowExternalWms ? new Set<string>(activeWmsIds) : new Set<string>();
     for (const [id, existing] of wmsLayersRef.current.entries()) {
       if (!activeSet.has(id)) {
         map.removeLayer(existing);
@@ -2485,6 +2486,8 @@ function HistoricMapTab({
         clearTileError(`wms-${id}`);
       }
     }
+
+    if (!allowExternalWms) return;
 
     for (const overlay of GEOLOGY_WMS_OVERLAYS) {
       if (activeSet.has(overlay.id) && !wmsLayersRef.current.has(overlay.id)) {
@@ -2502,7 +2505,7 @@ function HistoricMapTab({
         wmsLayersRef.current.set(overlay.id, wms);
       }
     }
-  }, [activeWmsIds, recordTileError, clearTileError]);
+  }, [activeWmsIds, isOnline, tileMode, recordTileError, clearTileError]);
 
   // Sync Trent Terrace corridor footprint lines
   useEffect(() => {

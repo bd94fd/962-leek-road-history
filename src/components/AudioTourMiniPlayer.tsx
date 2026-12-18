@@ -1,5 +1,5 @@
 import { BookOpen, Pause, Play, Repeat, SkipBack, SkipForward, Volume2, X } from 'lucide-react';
-import { useAudioTour } from '../contexts/AudioTourContext';
+import { useAudioTour } from '../contexts/audioTourTypes';
 
 export interface AudioTourMiniPlayerProps {
   onOpenStory: (storyId: string, queueStoryIds: readonly string[]) => void;
@@ -133,3 +133,5 @@ export function AudioTourMiniPlayer({ onOpenStory }: AudioTourMiniPlayerProps) {
     </aside>
   );
 }
+
+export default AudioTourMiniPlayer;

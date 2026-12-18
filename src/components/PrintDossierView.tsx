@@ -1,7 +1,18 @@
-import { type ComponentType, type ReactNode, Suspense, useEffect } from 'react';
-import type { GalleryCategory, GalleryItem } from '../data/types';
+import { type ReactNode, Suspense, useEffect } from 'react';
+import type { GalleryItem } from '../data/types';
 import { loadAllSources } from '../utils/lazySources';
 import { TabErrorBoundary } from './TabErrorBoundary';
+import {
+  checklistLazy,
+  galleryLazy,
+  historicMapPrintLazy,
+  overviewLazy,
+  pricesLazy,
+  residentsLazy,
+  sourcesLazy,
+  terraceLazy,
+  timelineLazy,
+} from './tabLoaders';
 
 interface RetryHandle {
   retry: () => void;
@@ -12,36 +23,6 @@ export interface PrintDossierViewProps {
   fallback: ReactNode;
   onSelectImage: (item: GalleryItem, items?: GalleryItem[]) => void;
   onRetryLazy: (handle: RetryHandle) => void;
-  overviewLazy: RetryHandle;
-  timelineLazy: RetryHandle;
-  terraceLazy: RetryHandle;
-  residentsLazy: RetryHandle;
-  pricesLazy: RetryHandle;
-  galleryLazy: RetryHandle;
-  historicMapPrintLazy: RetryHandle;
-  checklistLazy: RetryHandle;
-  sourcesLazy: RetryHandle;
-  OverviewTab: ComponentType<{
-    onSelectImage: (item: GalleryItem, items?: GalleryItem[]) => void;
-    isPrinting?: boolean;
-  }>;
-  TimelineTab: ComponentType<{
-    onSelectImage?: (item: GalleryItem, items?: GalleryItem[]) => void;
-  }>;
-  TerraceTab: ComponentType<{
-    onSelectImage?: (item: GalleryItem, items?: GalleryItem[]) => void;
-  }>;
-  ResidentsTab: ComponentType<{
-    onSelectImage?: (item: GalleryItem, items?: GalleryItem[]) => void;
-  }>;
-  PricesTab: ComponentType<Record<string, never>>;
-  GalleryView: ComponentType<{
-    category: 'All' | GalleryCategory;
-    onSelectImage: (item: GalleryItem, contextItems: GalleryItem[]) => void;
-  }>;
-  HistoricMapPrintSummary: ComponentType<Record<string, never>>;
-  ChecklistTab: ComponentType<Record<string, never>>;
-  SourcesTab: ComponentType<Record<string, never>>;
 }
 
 export default function PrintDossierView({
@@ -49,28 +30,20 @@ export default function PrintDossierView({
   fallback,
   onSelectImage,
   onRetryLazy,
-  overviewLazy,
-  timelineLazy,
-  terraceLazy,
-  residentsLazy,
-  pricesLazy,
-  galleryLazy,
-  historicMapPrintLazy,
-  checklistLazy,
-  sourcesLazy,
-  OverviewTab,
-  TimelineTab,
-  TerraceTab,
-  ResidentsTab,
-  PricesTab,
-  GalleryView,
-  HistoricMapPrintSummary,
-  ChecklistTab,
-  SourcesTab,
 }: PrintDossierViewProps) {
   useEffect(() => {
     void loadAllSources();
   }, []);
+
+  const OverviewTab = overviewLazy.getComponent();
+  const TimelineTab = timelineLazy.getComponent();
+  const TerraceTab = terraceLazy.getComponent();
+  const ResidentsTab = residentsLazy.getComponent();
+  const PricesTab = pricesLazy.getComponent();
+  const GalleryView = galleryLazy.getComponent();
+  const HistoricMapPrintSummary = historicMapPrintLazy.getComponent();
+  const ChecklistTab = checklistLazy.getComponent();
+  const SourcesTab = sourcesLazy.getComponent();
 
   return (
     <div className="space-y-8">

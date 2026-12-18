@@ -26,6 +26,10 @@ npm run verify
 10. `npm run build:bundle` — Run `vite build` followed by `node scripts/prerender-landing.mjs` (standalone `npm run build` also runs `validate:records` and `typecheck` first).
 11. `npm run check:dist` — Verify production `dist/` output (`dist/index.html`, `dist/_headers`, `dist/sw.js`, `dist/manifest.webmanifest`, preload `imagesrcset` targets, non-empty `dist/images/optimized/`, and zero leaked raw `.png`/`.jpg`/`.jpeg` files in `dist/images/`).
 
+## CI & Deployment Gates
+- **Authoritative PR merge gate:** GitHub Actions **`Verify`** (`.github/workflows/ci.yml`) is the sole authoritative merge gate for pull requests into `main`. Once `npm run verify` passes locally and GitHub Actions `Verify` succeeds on the PR head commit, the PR is verified for merge.
+- **External Cloudflare preview checks (`Workers Builds`):** Preview builds use the repo-tracked static asset config in `wrangler.jsonc` (`assets.directory: "./dist"`). If an external `Workers Builds` check fails opaquely with empty logs (`text: null`, `annotations_count: 0`) on a PR—especially on an already-merged PR whose `main` commit passes—treat it as an external preview infrastructure issue and **do not** trigger repair retries or follow-up fix loops. Production deployments run on `main` via `.github/workflows/deploy-cloudflare-pages.yml`.
+
 ## Pre-Commit Hooks
 - Husky (`.husky/pre-commit`) runs `npx --no-install lint-staged`, which runs `biome check --error-on-warnings --no-errors-on-unmatched` on staged `.ts`, `.tsx`, `.mjs`, `.js`, `.json`, and `.css` files.
 - Do not bypass pre-commit hooks; fix reported lint or formatting issues before committing.

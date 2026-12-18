@@ -1,9 +1,6 @@
 import { Search, X } from 'lucide-react';
 import {
-  Component,
-  type ErrorInfo,
   type KeyboardEvent as ReactKeyboardEvent,
-  type ReactNode,
   Suspense,
   useCallback,
   useDeferredValue,
@@ -17,67 +14,9 @@ import type { ArchiveSearchGroup, ArchiveSearchHit } from '../utils/archiveSearc
 import type { TabId } from '../utils/hashState';
 import { createRetryableLazy } from '../utils/retryableLazy';
 import type { FlatSearchOption } from './ArchiveSearchPopover';
+import { TabErrorBoundary } from './TabErrorBoundary';
 
 const archiveSearchPopoverLazy = createRetryableLazy(() => import('./ArchiveSearchPopover'));
-
-interface SearchPopoverErrorBoundaryProps {
-  resetKey: string;
-  onRetry: () => void;
-  children: ReactNode;
-}
-
-interface SearchPopoverErrorBoundaryState {
-  hasError: boolean;
-}
-
-class SearchPopoverErrorBoundary extends Component<
-  SearchPopoverErrorBoundaryProps,
-  SearchPopoverErrorBoundaryState
-> {
-  state: SearchPopoverErrorBoundaryState = { hasError: false };
-
-  static getDerivedStateFromError(): SearchPopoverErrorBoundaryState {
-    return { hasError: true };
-  }
-
-  componentDidUpdate(prevProps: SearchPopoverErrorBoundaryProps) {
-    if (this.state.hasError && prevProps.resetKey !== this.props.resetKey) {
-      this.setState({ hasError: false });
-    }
-  }
-
-  componentDidCatch(_error: Error, _info: ErrorInfo) {
-    // Handled gracefully with compact retry recovery UI
-  }
-
-  private handleRetry = () => {
-    this.props.onRetry();
-    this.setState({ hasError: false });
-  };
-
-  render() {
-    if (this.state.hasError) {
-      return (
-        <div className="p-4 space-y-2.5 text-sm text-ink-primary" role="alert">
-          <p className="font-semibold text-potteries-brick">Unable to load search results</p>
-          <p className="text-xs text-ink-secondary">
-            A network or loading error interrupted archive search. Please try again.
-          </p>
-          <button
-            type="button"
-            onMouseDown={(e) => e.preventDefault()}
-            onClick={this.handleRetry}
-            className="inline-flex items-center px-3 py-1.5 min-h-[36px] rounded-lg text-xs font-semibold bg-potteries-brick text-white hover:bg-potteries-brick-hover transition-colors cursor-pointer"
-          >
-            Retry search
-          </button>
-        </div>
-      );
-    }
-
-    return this.props.children;
-  }
-}
 
 type SearchArchiveFn = (rawQuery: string) => ArchiveSearchGroup[];
 
@@ -512,8 +451,10 @@ export function ArchiveSearch({
 
       {showResults && (
         <div className="popover-reveal absolute left-0 sm:left-auto sm:right-0 mt-1.5 w-[min(26rem,calc(100vw-2rem))] sm:w-[26rem] max-h-[26rem] flex flex-col overflow-hidden rounded-xl bg-white border border-border-interactive shadow-floating z-40 divide-y divide-border-hairline">
-          <SearchPopoverErrorBoundary
+          <TabErrorBoundary
             resetKey={`${query}-${popoverRetryTick}`}
+            title="Unable to load search results"
+            retryLabel="Retry search"
             onRetry={handleRetryPopover}
           >
             <Suspense
@@ -543,7 +484,7 @@ export function ArchiveSearch({
                 onActivateOption={activateOption}
               />
             </Suspense>
-          </SearchPopoverErrorBoundary>
+          </TabErrorBoundary>
         </div>
       )}
     </div>

@@ -51,23 +51,66 @@ export const CORE_PRECACHE_CHUNK_PREFIXES = [
   'localStories',
 ] as const;
 
+const STATIC_ES_FROM_REGEX =
+  /(?:^|[;{}()\s])(?:import|export)\s*[\w$*,\s{}]+?from\s*["'](\.\/[^"']+\.(?:js|css))["']/g;
+const STATIC_ES_SIDE_EFFECT_REGEX = /(?:^|[;{}()\s])import\s*["'](\.\/[^"']+\.(?:js|css))["']/g;
+const CSS_ASSET_IMPORT_REGEX = /@import\s+(?:url\()?["'](\.\/[^"']+\.css)["']\)?/g;
+
+function extractStaticAssetDependencies(filePath: string): string[] {
+  const ext = path.extname(filePath).toLowerCase();
+  const content = fs.readFileSync(filePath, 'utf8');
+  const deps: string[] = [];
+  const regexes =
+    ext === '.css' ? [CSS_ASSET_IMPORT_REGEX] : [STATIC_ES_FROM_REGEX, STATIC_ES_SIDE_EFFECT_REGEX];
+  for (const regex of regexes) {
+    regex.lastIndex = 0;
+    for (const match of content.matchAll(regex)) {
+      const rawRel = match[1];
+      if (rawRel) {
+        deps.push(path.posix.normalize(rawRel.replace(/^\.\//, '')));
+      }
+    }
+  }
+  return deps;
+}
+
 export function collectCorePrecacheChunks(distDir: string): string[] {
   const assetsDir = path.join(distDir, 'assets');
   if (!fs.existsSync(assetsDir) || !fs.statSync(assetsDir).isDirectory()) {
     return [];
   }
   const files = fs.readdirSync(assetsDir).sort();
-  const matched: string[] = [];
+  const assetFileSet = new Set(files);
+  const queue: string[] = [];
+  const visited = new Set<string>();
+
   for (const file of files) {
     if (!/\.(?:js|css)$/.test(file)) continue;
     const isCoreChunk = CORE_PRECACHE_CHUNK_PREFIXES.some(
       (prefix) => file.startsWith(`${prefix}-`) || file.startsWith(`${prefix}.`)
     );
-    if (isCoreChunk) {
-      matched.push(`/assets/${file}`);
+    if (isCoreChunk && !visited.has(file)) {
+      visited.add(file);
+      queue.push(file);
     }
   }
-  return matched;
+
+  while (queue.length > 0) {
+    const current = queue.shift();
+    if (!current) continue;
+    const fullPath = path.join(assetsDir, current);
+    if (!fs.existsSync(fullPath) || !fs.statSync(fullPath).isFile()) continue;
+    for (const dep of extractStaticAssetDependencies(fullPath)) {
+      if (assetFileSet.has(dep) && !visited.has(dep)) {
+        visited.add(dep);
+        queue.push(dep);
+      }
+    }
+  }
+
+  return Array.from(visited)
+    .sort()
+    .map((file) => `/assets/${file}`);
 }
 
 function stampServiceWorkerCacheVersion(): Plugin {

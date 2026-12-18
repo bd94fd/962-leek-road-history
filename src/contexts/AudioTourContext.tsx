@@ -1,18 +1,32 @@
 import {
-  createContext,
+  type MutableRefObject,
   type ReactNode,
   useCallback,
-  useContext,
   useEffect,
   useMemo,
   useRef,
   useState,
 } from 'react';
-import exploreMediaJson from '../data/exploreMedia.json';
 import type { EnrichedLocalStory } from '../data/localStories';
 import { getStorySummariesForAdventure, WALKING_ADVENTURES_INDEX } from '../data/localStoriesIndex';
+import { getExploreMediaVariant } from '../utils/exploreMedia';
+import type { PendingAudioAction } from './AudioTourShellProvider';
+import {
+  AudioTourContext,
+  type AudioTourContextValue,
+  isSpeechSynthesisSupported,
+  type SpeechRate,
+  useAudioTour,
+  useAudioTourOptional,
+} from './audioTourTypes';
 
-export type SpeechRate = 0.85 | 1 | 1.25 | 1.5;
+export {
+  type AudioTourContextValue,
+  isSpeechSynthesisSupported,
+  type SpeechRate,
+  useAudioTour,
+  useAudioTourOptional,
+};
 
 export const SPEECH_RATES: readonly SpeechRate[] = [1, 0.85, 1.25, 1.5];
 
@@ -38,17 +52,6 @@ export function buildStorySpeechSegments(story: EnrichedLocalStory): string[] {
   ];
 }
 
-export function isSpeechSynthesisSupported(): boolean {
-  return (
-    typeof window !== 'undefined' &&
-    typeof window.speechSynthesis !== 'undefined' &&
-    window.speechSynthesis !== null &&
-    typeof window.speechSynthesis.speak === 'function' &&
-    typeof window.speechSynthesis.cancel === 'function' &&
-    typeof SpeechSynthesisUtterance !== 'undefined'
-  );
-}
-
 function selectPreferredVoice(): SpeechSynthesisVoice | null {
   if (!isSpeechSynthesisSupported() || typeof window.speechSynthesis.getVoices !== 'function') {
     return null;
@@ -72,46 +75,7 @@ interface WakeLockSentinelLike {
   release: () => Promise<void>;
 }
 
-export interface AudioTourContextValue {
-  speechAvailable: boolean;
-  isPlaying: boolean;
-  isPaused: boolean;
-  speechRate: SpeechRate;
-  currentSegmentIndex: number;
-  speechError: string | null;
-  activeStory: EnrichedLocalStory | null;
-  queueStoryIds: readonly string[];
-  autoAdvance: boolean;
-  hasPrev: boolean;
-  hasNext: boolean;
-  playStory: (story: EnrichedLocalStory, queueIds?: readonly string[], startIndex?: number) => void;
-  playStoryById: (storyId: string, queueIds?: readonly string[]) => Promise<boolean>;
-  togglePlayPause: (story: EnrichedLocalStory, queueIds?: readonly string[]) => void;
-  toggleMiniPlayPause: () => void;
-  cycleSpeechRate: () => void;
-  toggleAutoAdvance: () => void;
-  setAutoAdvance: (enabled: boolean) => void;
-  skipPrevious: () => void;
-  skipNext: () => void;
-  stopSpeech: () => void;
-  registerStoryAdvanceListener: (listener: ((storyId: string) => void) | null) => void;
-}
-
-const AudioTourContext = createContext<AudioTourContextValue | null>(null);
-
-export function useAudioTourOptional(): AudioTourContextValue | null {
-  return useContext(AudioTourContext);
-}
-
-export function useAudioTour(): AudioTourContextValue {
-  const ctx = useContext(AudioTourContext);
-  if (!ctx) {
-    throw new Error('useAudioTour must be used within an AudioTourProvider');
-  }
-  return ctx;
-}
-
-export function AudioTourProvider({ children }: { children: ReactNode }) {
+function useAudioTourEngineValue(): AudioTourContextValue {
   const speechAvailable = isSpeechSynthesisSupported();
   const [isPlaying, setIsPlaying] = useState(false);
   const [isPaused, setIsPaused] = useState(false);
@@ -527,11 +491,7 @@ export function AudioTourProvider({ children }: { children: ReactNode }) {
         const adventure = WALKING_ADVENTURES_INDEX.find(
           (entry) => entry.id === activeStory.adventureId
         );
-        const mediaMap = exploreMediaJson as Record<
-          string,
-          { w480?: string; w640?: string; full?: string }
-        >;
-        const heroVariant = mediaMap[activeStory.heroImageFile];
+        const heroVariant = getExploreMediaVariant(activeStory.heroImageFile);
         const artworkSrc = heroVariant?.w480 ?? heroVariant?.w640 ?? heroVariant?.full;
         ms.metadata = new MediaMetadata({
           title: activeStory.title,
@@ -643,5 +603,67 @@ export function AudioTourProvider({ children }: { children: ReactNode }) {
     ]
   );
 
+  return value;
+}
+
+export function AudioTourProvider({ children }: { children: ReactNode }) {
+  const value = useAudioTourEngineValue();
   return <AudioTourContext.Provider value={value}>{children}</AudioTourContext.Provider>;
+}
+
+/**
+ * Headless audio engine mounted lazily inside `AudioTourShellProvider` when a visitor
+ * initiates playback or configures audio controls.
+ */
+export function AudioTourEngine({
+  onControllerChange,
+  pendingActionsRef,
+  initialAdvanceListenerRef,
+}: {
+  onControllerChange: (value: AudioTourContextValue) => void;
+  pendingActionsRef: MutableRefObject<PendingAudioAction[]>;
+  initialAdvanceListenerRef: MutableRefObject<((storyId: string) => void) | null>;
+}) {
+  const value = useAudioTourEngineValue();
+  const valueRef = useRef(value);
+  valueRef.current = value;
+  const flushedRef = useRef(false);
+
+  useEffect(() => {
+    onControllerChange(value);
+  }, [onControllerChange, value]);
+
+  useEffect(() => {
+    if (flushedRef.current) return;
+    flushedRef.current = true;
+    const ctrl = valueRef.current;
+    if (initialAdvanceListenerRef.current) {
+      ctrl.registerStoryAdvanceListener(initialAdvanceListenerRef.current);
+    }
+    const pending = pendingActionsRef.current.splice(0);
+    for (const action of pending) {
+      switch (action.type) {
+        case 'playStory':
+          ctrl.playStory(action.story, action.queueIds, action.startIndex);
+          break;
+        case 'playStoryById':
+          void ctrl.playStoryById(action.storyId, action.queueIds).then(action.resolve);
+          break;
+        case 'togglePlayPause':
+          ctrl.togglePlayPause(action.story, action.queueIds);
+          break;
+        case 'cycleSpeechRate':
+          ctrl.cycleSpeechRate();
+          break;
+        case 'toggleAutoAdvance':
+          ctrl.toggleAutoAdvance();
+          break;
+        case 'setAutoAdvance':
+          ctrl.setAutoAdvance(action.enabled);
+          break;
+      }
+    }
+  }, [initialAdvanceListenerRef, pendingActionsRef]);
+
+  return null;
 }

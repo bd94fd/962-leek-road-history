@@ -28,7 +28,7 @@ jobs:
     steps:
       - name: Squash-merge eligible Stitch PR after CI passes
         id: merge
-        uses: actions/github-script@60a0d83039c74a4aee543508d2ffcb1c3799cdea # v7.0.1
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
         with:
           script: |
             const run = context.payload.workflow_run;
@@ -106,7 +106,9 @@ jobs:
                 continue;
               }
 
-              core.info(`PR #${pullNumber} ("${pr.title}") passed all guards; squash-merging...`);
+              core.info(
+                `PR #${pullNumber} ("${pr.title}") passed all guards; GitHub Actions Verify satisfied the authoritative merge gate — squash-merging...`
+              );
               try {
                 const { data: mergeResult } = await github.rest.pulls.merge({
                   owner,
@@ -115,7 +117,15 @@ jobs:
                   merge_method: 'squash',
                   sha: headSha,
                 });
-                core.info(`PR #${pullNumber} squash-merged successfully (${mergeResult.sha || 'unknown sha'}).`);
+                core.info(
+                  `PR #${pullNumber} squash-merged successfully (${mergeResult.sha || 'unknown sha'}) after GitHub Actions Verify passed.`
+                );
+                await core.summary
+                  .addHeading(`Auto-Merged PR #${pullNumber}`, 3)
+                  .addRaw(
+                    `GitHub Actions **Verify** satisfied the authoritative merge gate for \`${prHeadRef}\` (\`${headSha.slice(0, 7)}\`). Squash-merged into \`main\` as \`${(mergeResult.sha || 'unknown').slice(0, 7)}\`.`
+                  )
+                  .write();
                 if (mergeResult.merged && mergeResult.sha) {
                   core.setOutput('merged', 'true');
                   core.setOutput('merge_sha', mergeResult.sha);
@@ -164,7 +174,6 @@ jobs:
       needs.post-merge-ci.result == 'success'
     permissions:
       contents: read
-      deployments: write
     uses: ./.github/workflows/deploy-cloudflare-pages.yml
     with:
       ref: ${{ needs.auto-merge.outputs.merge_sha }}

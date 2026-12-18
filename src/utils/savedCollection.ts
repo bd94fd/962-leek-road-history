@@ -1,6 +1,10 @@
 import { useCallback, useMemo, useSyncExternalStore } from 'react';
+import {
+  SAVED_COLLECTION_CHANGE_EVENT,
+  SAVED_COLLECTION_STORAGE_KEY,
+} from './savedCollectionCount';
 
-export const SAVED_COLLECTION_STORAGE_KEY = 'bucknall-saved-collection-v1';
+export { SAVED_COLLECTION_STORAGE_KEY };
 export const MAX_SHARED_COLLECTION_ITEMS = 50;
 
 export type SavedItemKind = 'plate' | 'comparison' | 'source';
@@ -46,6 +50,9 @@ let storageListenerAttached = false;
 function notifyListeners(): void {
   for (const listener of listeners) {
     listener();
+  }
+  if (typeof window !== 'undefined' && typeof window.dispatchEvent === 'function') {
+    window.dispatchEvent(new Event(SAVED_COLLECTION_CHANGE_EVENT));
   }
 }
 

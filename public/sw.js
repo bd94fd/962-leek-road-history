@@ -111,6 +111,43 @@ function isOptimizedImageAsset(pathname) {
   return pathname.startsWith('/images/optimized/');
 }
 
+function getOptimizedImageStemPrefix(pathname) {
+  if (!isOptimizedImageAsset(pathname)) return null;
+  const filename = pathname.slice('/images/optimized/'.length);
+  const dotIdx = filename.indexOf('.');
+  if (dotIdx <= 0) return null;
+  return `/images/optimized/${filename.slice(0, dotIdx)}.`;
+}
+
+async function findCachedImageByStem(pathname) {
+  const stemPrefix = getOptimizedImageStemPrefix(pathname);
+  if (!stemPrefix) return null;
+
+  for (const cacheName of [SAVED_TRAIL_CACHE, IMAGE_CACHE]) {
+    const cache = await caches.open(cacheName);
+    const keys = await cache.keys();
+    let fallbackMatch = null;
+    for (const key of keys) {
+      try {
+        const keyUrl = new URL(typeof key === 'string' ? key : key.url, self.location.origin);
+        if (keyUrl.origin !== self.location.origin) continue;
+        if (!keyUrl.pathname.startsWith(stemPrefix)) continue;
+        if (keyUrl.pathname.endsWith('.webp')) {
+          const hit = await cache.match(key);
+          if (hit) return hit;
+        } else if (!fallbackMatch) {
+          fallbackMatch = await cache.match(key);
+        }
+      } catch {
+        // Ignore malformed cache keys
+      }
+    }
+    if (fallbackMatch) return fallbackMatch;
+  }
+
+  return null;
+}
+
 function isRevalidatedMetadataAsset(pathname) {
   return pathname === '/manifest.webmanifest' || pathname.startsWith('/icons/');
 }
@@ -223,19 +260,25 @@ self.addEventListener('fetch', (event) => {
           return caches.open(IMAGE_CACHE).then((cache) =>
             cache.match(request).then((cached) => {
               if (cached) return cached;
-              return fetch(request).then((response) => {
-                if (response?.ok) {
-                  const copy = response.clone();
-                  const cacheWrite = cache
-                    .put(request, copy)
-                    .then(() => trimCacheEntries(cache, MAX_IMAGE_CACHE_ENTRIES))
-                    .catch(() => {});
-                  if (typeof event.waitUntil === 'function') {
-                    event.waitUntil(cacheWrite);
+              return fetch(request)
+                .then((response) => {
+                  if (response?.ok) {
+                    const copy = response.clone();
+                    const cacheWrite = cache
+                      .put(request, copy)
+                      .then(() => trimCacheEntries(cache, MAX_IMAGE_CACHE_ENTRIES))
+                      .catch(() => {});
+                    if (typeof event.waitUntil === 'function') {
+                      event.waitUntil(cacheWrite);
+                    }
                   }
-                }
-                return response;
-              });
+                  return response;
+                })
+                .catch(async (err) => {
+                  const stemFallback = await findCachedImageByStem(url.pathname);
+                  if (stemFallback) return stemFallback;
+                  throw err;
+                });
             })
           );
         })

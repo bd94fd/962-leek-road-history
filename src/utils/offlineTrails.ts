@@ -1,6 +1,5 @@
-import { useCallback, useEffect, useState } from 'react';
-import exploreMediaJson from '../data/exploreMedia.json';
 import { getStorySummariesForAdventure, type WalkingAdventureId } from '../data/localStoriesIndex';
+import { getExploreMediaVariant } from './exploreMedia';
 
 const OFFLINE_TRAILS_STORAGE_KEY = 'bucknall-archive:offline-trails:v1';
 export const SAVED_TRAIL_CACHE_NAME = 'bucknall-archive-saved-trails-v1';
@@ -62,18 +61,21 @@ function writeStoredOfflineTrails(records: StoredOfflineTrailMap): void {
 
 /**
  * Collects the same-origin `/images/optimized/` URLs for a walking trail's story hero images
- * and core local OS archival map plates (using the mobile-appropriate responsive WebP variant).
+ * and core local OS archival map plates (matching HistoricMapTab's `.full` local plate URLs).
  */
 export async function collectTrailOfflineAssetUrls(
   adventureId: WalkingAdventureId
 ): Promise<string[]> {
   const urls = new Set<string>();
+  const resolvedHeroFiles = new Set<string>();
   const stories = getStorySummariesForAdventure(adventureId);
-  const exploreMedia = exploreMediaJson as Record<string, VariantEntry>;
 
   for (const story of stories) {
-    const url = pickMobileVariantUrl(exploreMedia[story.heroImageFile]);
-    if (url) urls.add(url);
+    const url = pickMobileVariantUrl(getExploreMediaVariant(story.heroImageFile));
+    if (url) {
+      urls.add(url);
+      resolvedHeroFiles.add(story.heroImageFile);
+    }
   }
 
   // Lazily load full imageVariants.json so entry bundle stays lean while resolving map plates
@@ -81,14 +83,18 @@ export async function collectTrailOfflineAssetUrls(
     const variantsModule = await import('../data/imageVariants.json');
     const variantsMap = (variantsModule.default ?? variantsModule) as Record<string, VariantEntry>;
     for (const story of stories) {
-      if (!exploreMedia[story.heroImageFile]) {
+      if (!resolvedHeroFiles.has(story.heroImageFile)) {
         const url = pickMobileVariantUrl(variantsMap[story.heroImageFile]);
-        if (url) urls.add(url);
+        if (url) {
+          urls.add(url);
+          resolvedHeroFiles.add(story.heroImageFile);
+        }
       }
     }
     for (const plateFile of CORE_LOCAL_MAP_PLATE_FILES) {
       const variant = variantsMap[plateFile];
-      const plateUrl = variant?.w1200 ?? variant?.w800 ?? variant?.full;
+      // Align with resolveLocalPlateFileUrl in HistoricMapTab.tsx which requests variant.full
+      const plateUrl = variant?.full ?? variant?.w1200 ?? variant?.w800;
       if (typeof plateUrl === 'string' && plateUrl.startsWith('/images/optimized/')) {
         urls.add(plateUrl);
       }
@@ -227,7 +233,8 @@ export async function saveTrailForOffline(
 }
 
 /**
- * Verifies stored offline trail records against the Cache API when available.
+ * Verifies stored offline trail records against the Cache API when available,
+ * requiring every recorded asset URL for a trail to exist in SAVED_TRAIL_CACHE.
  */
 export async function verifyStoredOfflineTrails(): Promise<WalkingAdventureId[]> {
   const stored = readStoredOfflineTrails();
@@ -243,8 +250,15 @@ export async function verifyStoredOfflineTrails(): Promise<WalkingAdventureId[]>
     const verified: WalkingAdventureId[] = [];
     for (const [id, record] of entries) {
       if (!record?.urls || record.urls.length === 0) continue;
-      const sampleHit = await cache.match(record.urls[0]);
-      if (sampleHit) {
+      let allPresent = true;
+      for (const url of record.urls) {
+        const hit = await cache.match(url);
+        if (!hit) {
+          allPresent = false;
+          break;
+        }
+      }
+      if (allPresent) {
         verified.push(id);
       }
     }
@@ -252,84 +266,4 @@ export async function verifyStoredOfflineTrails(): Promise<WalkingAdventureId[]>
   } catch {
     return entries.map(([id]) => id);
   }
-}
-
-/**
- * Tracks browser online/offline connectivity via `navigator.onLine`, `online`, and `offline` events.
- */
-export function useOnlineStatus(): boolean {
-  const [isOnline, setIsOnline] = useState<boolean>(() =>
-    typeof navigator !== 'undefined' && typeof navigator.onLine === 'boolean'
-      ? navigator.onLine
-      : true
-  );
-
-  useEffect(() => {
-    if (typeof window === 'undefined') return undefined;
-    const handleOnline = () => setIsOnline(true);
-    const handleOffline = () => setIsOnline(false);
-    window.addEventListener('online', handleOnline);
-    window.addEventListener('offline', handleOffline);
-    return () => {
-      window.removeEventListener('online', handleOnline);
-      window.removeEventListener('offline', handleOffline);
-    };
-  }, []);
-
-  return isOnline;
-}
-
-/**
- * Hook for managing on-demand offline trail saving and cached-ready state in ExploreTab.
- */
-export function useOfflineTrails() {
-  const [savedTrailIds, setSavedTrailIds] = useState<WalkingAdventureId[]>(
-    () => Object.keys(readStoredOfflineTrails()) as WalkingAdventureId[]
-  );
-  const [savingTrailId, setSavingTrailId] = useState<WalkingAdventureId | null>(null);
-  const [offlineError, setOfflineError] = useState<string | null>(null);
-
-  useEffect(() => {
-    let active = true;
-    void verifyStoredOfflineTrails().then((verified) => {
-      if (active) {
-        setSavedTrailIds(verified);
-      }
-    });
-    return () => {
-      active = false;
-    };
-  }, []);
-
-  const saveTrail = useCallback(async (adventureId: WalkingAdventureId) => {
-    setSavingTrailId(adventureId);
-    setOfflineError(null);
-    try {
-      const result = await saveTrailForOffline(adventureId);
-      if (result.ok) {
-        setSavedTrailIds((prev) => (prev.includes(adventureId) ? prev : [...prev, adventureId]));
-      } else {
-        setOfflineError('Could not cache every trail image right now. Try again when on Wi-Fi.');
-      }
-      return result;
-    } catch {
-      setOfflineError('Offline saving is unavailable in this browser session.');
-      return { ok: false, cachedCount: 0, totalCount: 0, viaServiceWorker: false };
-    } finally {
-      setSavingTrailId(null);
-    }
-  }, []);
-
-  const isTrailSaved = useCallback(
-    (adventureId: WalkingAdventureId) => savedTrailIds.includes(adventureId),
-    [savedTrailIds]
-  );
-
-  return {
-    savedTrailIds,
-    savingTrailId,
-    offlineError,
-    saveTrail,
-    isTrailSaved,
-  };
 }

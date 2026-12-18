@@ -19,7 +19,6 @@ import {
 } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { findComparisonIdsForLandmark, getComparisonPairLabel } from '../data/comparisonPairsIndex';
-import exploreMediaJson from '../data/exploreMedia.json';
 import { FEATURED_VIDEOS, VIDEOS_COUNT } from '../data/landingData';
 import {
   LOCAL_STORY_SUMMARIES,
@@ -28,21 +27,15 @@ import {
   type WalkingAdventureId,
 } from '../data/localStoriesIndex';
 import type { ImageVariant, VideoLink } from '../data/types';
-import { WALKTHROUGH_SUMMARIES } from '../data/walkthroughsIndex';
-import { downloadTextFile } from '../utils/dataExport';
+import { WALKTHROUGH_SUMMARIES, type WalkthroughSummary } from '../data/walkthroughsIndex';
+import { getExploreMediaEntry } from '../utils/exploreMedia';
 import type { HashWalkProximity, TabId } from '../utils/hashState';
 import { shouldUseArchivalMatte } from '../utils/mediaFraming';
 import { prefersReducedMotion } from '../utils/motion';
-import { useOfflineTrails, useOnlineStatus } from '../utils/offlineTrails';
-import {
-  sanitizeExportFilename,
-  serializeWalkthroughToGeoJson,
-  serializeWalkthroughToGpx,
-} from '../utils/spatialExport';
-import {
-  buildMultiStopWalkingDirectionsUrl,
-  type WalkingProximityBand,
-} from '../utils/walkingDistance';
+import { useOfflineTrailStatus } from '../utils/offlineTrailStatus';
+import { useOnlineStatus } from '../utils/onlineStatus';
+import { buildMultiStopWalkingDirectionsUrl } from '../utils/walkingDirectionsUrl';
+import type { WalkingProximityBand } from '../utils/walkingDistance';
 import { useWalkPassport } from '../utils/walkPassport';
 import { EmptyFilterState } from './EmptyFilterState';
 import { OfflineStatusBanner } from './OfflineStatusBanner';
@@ -69,14 +62,6 @@ export function shouldUseExploreCardMatte(
     frameAspectRatio
   );
 }
-
-interface ExploreMediaEntry {
-  file: string;
-  alt: string;
-  variant: ImageVariant;
-}
-
-const EXPLORE_MEDIA = exploreMediaJson as Record<string, ExploreMediaEntry>;
 
 type ProximityFilter = 'all' | WalkingProximityBand;
 
@@ -295,7 +280,30 @@ export default function ExploreTab({
   } = useWalkPassport();
 
   const isOnline = useOnlineStatus();
-  const { savingTrailId, offlineError, saveTrail, isTrailSaved } = useOfflineTrails();
+  const { savingTrailId, offlineError, saveTrail, isTrailSaved } = useOfflineTrailStatus();
+
+  const handleDownloadWalkthrough = async (
+    walkthrough: WalkthroughSummary,
+    format: 'gpx' | 'geojson'
+  ) => {
+    const [
+      { downloadTextFile },
+      { sanitizeExportFilename, serializeWalkthroughToGeoJson, serializeWalkthroughToGpx },
+    ] = await Promise.all([import('../utils/dataExport'), import('../utils/spatialExport')]);
+    if (format === 'gpx') {
+      downloadTextFile(
+        sanitizeExportFilename(walkthrough.title, 'gpx'),
+        serializeWalkthroughToGpx(walkthrough),
+        'application/gpx+xml;charset=utf-8'
+      );
+      return;
+    }
+    downloadTextFile(
+      sanitizeExportFilename(walkthrough.title, 'geojson'),
+      serializeWalkthroughToGeoJson(walkthrough),
+      'application/geo+json;charset=utf-8'
+    );
+  };
 
   const walkthroughByAdventureId = useMemo(
     () =>
@@ -334,7 +342,7 @@ export default function ExploreTab({
   };
 
   const featuredStory = LOCAL_STORY_SUMMARIES[0];
-  const heroPhoto = EXPLORE_MEDIA[featuredStory.heroImageFile];
+  const heroPhoto = getExploreMediaEntry(featuredStory.heroImageFile);
 
   const adventureCounts = useMemo(() => {
     const counts = new Map<WalkingAdventureId, number>();
@@ -409,13 +417,13 @@ export default function ExploreTab({
         <div className="relative sm:min-h-[440px] lg:min-h-[480px] flex flex-col sm:justify-end">
           <div className="relative w-full aspect-[16/10] sm:aspect-auto sm:absolute sm:inset-0 sm:h-full overflow-hidden">
             <ResponsivePicture
-              file={heroPhoto.file}
-              alt={heroPhoto.alt}
-              variant={heroPhoto.variant}
+              file={heroPhoto?.file ?? featuredStory.heroImageFile}
+              alt={heroPhoto?.alt ?? featuredStory.title}
+              variant={heroPhoto?.variant}
               mode="display"
               sizes="(min-width: 1200px) 1152px, 100vw"
-              width={heroPhoto.variant?.width ?? 1280}
-              height={heroPhoto.variant?.height ?? 850}
+              width={heroPhoto?.variant?.width ?? 1280}
+              height={heroPhoto?.variant?.height ?? 850}
               decoding="sync"
               fetchPriority="high"
               pictureClassName="block w-full h-full"
@@ -763,7 +771,7 @@ export default function ExploreTab({
         <div className="relative flex overflow-x-auto no-scrollbar snap-x snap-mandatory gap-3.5 -mx-3.5 px-3.5 pb-1 md:mx-0 md:px-0 md:grid md:grid-cols-3 md:overflow-visible">
           {WALKING_ADVENTURES_INDEX.map((adventure) => {
             const active = selectedAdventure === adventure.id;
-            const photo = EXPLORE_MEDIA[adventure.heroImageFile];
+            const photo = getExploreMediaEntry(adventure.heroImageFile);
             const count = adventureCounts.get(adventure.id) ?? 0;
             const trailStats = getTrailCount(adventure.id);
 
@@ -972,13 +980,7 @@ export default function ExploreTab({
                           <>
                             <button
                               type="button"
-                              onClick={() =>
-                                downloadTextFile(
-                                  sanitizeExportFilename(wt.title, 'gpx'),
-                                  serializeWalkthroughToGpx(wt),
-                                  'application/gpx+xml;charset=utf-8'
-                                )
-                              }
+                              onClick={() => void handleDownloadWalkthrough(wt, 'gpx')}
                               className="relative inline-flex items-center gap-1 px-2.5 py-1.5 min-h-[44px] rounded-xl text-xs font-semibold bg-white text-ink-primary border border-control-border hover:bg-paper-bg transition-colors cursor-pointer"
                             >
                               <Download className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
@@ -987,13 +989,7 @@ export default function ExploreTab({
                             </button>
                             <button
                               type="button"
-                              onClick={() =>
-                                downloadTextFile(
-                                  sanitizeExportFilename(wt.title, 'geojson'),
-                                  serializeWalkthroughToGeoJson(wt),
-                                  'application/geo+json;charset=utf-8'
-                                )
-                              }
+                              onClick={() => void handleDownloadWalkthrough(wt, 'geojson')}
                               className="relative inline-flex items-center gap-1 px-2.5 py-1.5 min-h-[44px] rounded-xl text-xs font-semibold bg-white text-ink-primary border border-control-border hover:bg-paper-bg transition-colors cursor-pointer"
                             >
                               <Download className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
@@ -1120,7 +1116,7 @@ export default function ExploreTab({
         ) : (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
             {filteredStories.map((story, idx) => {
-              const photo = EXPLORE_MEDIA[story.heroImageFile];
+              const photo = getExploreMediaEntry(story.heroImageFile);
               const spotted = isSpotted(story.id);
               const comparisonPairIds = findComparisonIdsForLandmark(story.landmarkId);
               const hasMultipleComparisonPairs = comparisonPairIds.length > 1;

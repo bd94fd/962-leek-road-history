@@ -10,6 +10,7 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
+import zlib from 'node:zlib';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 const DEFAULT_DIST_DIR = path.join(ROOT, 'dist');
@@ -18,6 +19,7 @@ const DEFAULT_PUBLIC_SW_PATH = path.join(ROOT, 'public', 'sw.js');
 const DEFAULT_IMAGE_VARIANTS_PATH = path.join(ROOT, 'src', 'data', 'imageVariants.json');
 const RAW_IMAGE_EXTENSIONS = new Set(['.png', '.jpg', '.jpeg']);
 const OPTIMIZED_EXTENSIONS = new Set(['.webp', '.avif']);
+export const MAX_INITIAL_JS_GZIP_BYTES = 130_000;
 const FORBIDDEN_EAGER_COMPARISON_MARKERS = [
   'Bert Bentley’s October 1964 documentary view along the east-side frontage',
   'Bucknall & Leek Road Cartography (1883 vs 2026)',
@@ -43,6 +45,26 @@ const FORBIDDEN_EAGER_ENTRY_CHECKS = [
     label: 'searchPredicates',
     markers: ['borehole bgs', 'epc-only'],
     hint: 'dynamically import src/utils/searchPredicates.ts in ExploreTab.tsx',
+  },
+  {
+    label: 'AudioTourMiniPlayer',
+    markers: ['Audio tour mini-player', 'Previous audio stop'],
+    hint: 'lazy-load src/components/AudioTourMiniPlayer.tsx via createRetryableLazy in App.tsx',
+  },
+  {
+    label: 'AudioTourContext engine',
+    markers: ['Read-aloud could not start on this device', 'Bucknall & Caldon Canal Audio Tour'],
+    hint: 'defer src/contexts/AudioTourContext.tsx via AudioTourShellProvider in App.tsx',
+  },
+  {
+    label: 'spatialExport',
+    markers: ['http://www.topografix.com/GPX/1/1', 'FeatureCollection'],
+    hint: 'dynamically import src/utils/spatialExport.ts on GPX/GeoJSON button click in ExploreTab.tsx',
+  },
+  {
+    label: 'offlineTrails',
+    markers: ['PRECACHE_TRAIL_RESULT', 'nls_1888_1913_os_six_inch_2nd_ed_corridor.png'],
+    hint: 'load src/utils/offlineTrails.ts on demand via offlineTrailStatus.ts',
   },
 ];
 const SW_BUILD_CACHE_PLACEHOLDER = '__BUILD_CACHE_VERSION__';
@@ -132,6 +154,33 @@ function extractShellUrls(swContent) {
   return [...match[1].matchAll(/['"]([^'"]+)['"]/g)].map((m) => m[1].trim());
 }
 
+function extractInitialJsAssets(indexHtml) {
+  const jsUrls = [];
+  const entryScriptRegex =
+    /<script\b[^>]*\btype=["']module["'][^>]*\bsrc=["']([^"']+\.js)["'][^>]*>/gi;
+  const entryScriptAltRegex =
+    /<script\b[^>]*\bsrc=["']([^"']+\.js)["'][^>]*\btype=["']module["'][^>]*>/gi;
+  const modulePreloadRegex =
+    /<link\b[^>]*\brel=["']modulepreload["'][^>]*\bhref=["']([^"']+\.js)["'][^>]*>/gi;
+  const modulePreloadAltRegex =
+    /<link\b[^>]*\bhref=["']([^"']+\.js)["'][^>]*\brel=["']modulepreload["'][^>]*>/gi;
+
+  for (const regex of [
+    entryScriptRegex,
+    entryScriptAltRegex,
+    modulePreloadRegex,
+    modulePreloadAltRegex,
+  ]) {
+    for (const match of indexHtml.matchAll(regex)) {
+      const cleanPath = match[1].trim().split(/[?#]/)[0];
+      if (cleanPath && !/^(?:https?:|\/\/)/i.test(cleanPath)) {
+        jsUrls.push(cleanPath);
+      }
+    }
+  }
+  return [...new Set(jsUrls)];
+}
+
 export function verifyDistDirectory({
   distDir = DEFAULT_DIST_DIR,
   publicHeadersPath = DEFAULT_PUBLIC_HEADERS_PATH,
@@ -143,9 +192,11 @@ export function verifyDistDirectory({
     : null,
   requirePrerender = path.resolve(distDir) === path.resolve(DEFAULT_DIST_DIR),
   requirePwaAssets = path.resolve(distDir) === path.resolve(DEFAULT_DIST_DIR),
+  maxInitialJsGzipBytes = MAX_INITIAL_JS_GZIP_BYTES,
 } = {}) {
   const errors = [];
   let optimizedCount = 0;
+  let initialJsGzipBytes = 0;
 
   if (!fs.existsSync(distDir) || !fs.statSync(distDir).isDirectory()) {
     errors.push(`Missing production dist directory: ${distDir} (run "npm run build:bundle")`);
@@ -187,35 +238,44 @@ export function verifyDistDirectory({
       }
     }
 
-    const entryMatch = indexHtml.match(
-      /<script[^>]+type=["']module["'][^>]+src=["']([^"']+\.js)["'][^>]*>/i
-    );
-    if (entryMatch) {
-      const entryRelPath = entryMatch[1].replace(/^\/+/, '');
-      const entryFilePath = path.join(distDir, entryRelPath);
-      if (fs.existsSync(entryFilePath) && fs.statSync(entryFilePath).isFile()) {
-        const entryContent = fs.readFileSync(entryFilePath, 'utf8');
+    const initialJsAssets = extractInitialJsAssets(indexHtml);
+    for (const jsUrl of initialJsAssets) {
+      const jsRelPath = jsUrl.replace(/^\/+/, '');
+      const jsFilePath = path.join(distDir, jsRelPath);
+      if (fs.existsSync(jsFilePath) && fs.statSync(jsFilePath).isFile()) {
+        const jsBuffer = fs.readFileSync(jsFilePath);
+        initialJsGzipBytes += zlib.gzipSync(jsBuffer).byteLength;
+        const jsContent = jsBuffer.toString('utf8');
         const leakedMarkers = FORBIDDEN_EAGER_COMPARISON_MARKERS.filter((marker) =>
-          entryContent.includes(marker)
+          jsContent.includes(marker)
         );
         // `trent-terrace-facade` alone is allowed in the lightweight index; fail if full COMPARISON_PAIRS payload strings leak
         if (
-          entryContent.includes(FORBIDDEN_EAGER_COMPARISON_MARKERS[0]) ||
-          entryContent.includes(FORBIDDEN_EAGER_COMPARISON_MARKERS[1])
+          jsContent.includes(FORBIDDEN_EAGER_COMPARISON_MARKERS[0]) ||
+          jsContent.includes(FORBIDDEN_EAGER_COMPARISON_MARKERS[1])
         ) {
           errors.push(
-            `Eager entry chunk ${entryRelPath} contains full COMPARISON_PAIRS payload (${leakedMarkers.join(', ')}); import from src/data/comparisonPairsIndex.ts instead.`
+            `Initial JS chunk ${jsRelPath} contains full COMPARISON_PAIRS payload (${leakedMarkers.join(', ')}); import from src/data/comparisonPairsIndex.ts instead.`
           );
         }
         for (const check of FORBIDDEN_EAGER_ENTRY_CHECKS) {
-          const hits = check.markers.filter((marker) => entryContent.includes(marker));
+          const hits = check.markers.filter((marker) => jsContent.includes(marker));
           if (hits.length > 0) {
             errors.push(
-              `Eager entry chunk ${entryRelPath} leaked ${check.label} (${hits.join(', ')}); ${check.hint}.`
+              `Initial JS chunk ${jsRelPath} leaked ${check.label} (${hits.join(', ')}); ${check.hint}.`
             );
           }
         }
       }
+    }
+    if (
+      typeof maxInitialJsGzipBytes === 'number' &&
+      maxInitialJsGzipBytes > 0 &&
+      initialJsGzipBytes > maxInitialJsGzipBytes
+    ) {
+      errors.push(
+        `Initial JS gzipped size (${(initialJsGzipBytes / 1000).toFixed(2)} kB across ${initialJsAssets.length} chunk(s)) exceeds the ${(maxInitialJsGzipBytes / 1000).toFixed(0)} kB budget.`
+      );
     }
   }
 
@@ -383,14 +443,14 @@ export function verifyDistDirectory({
     }
   }
 
-  return { errors, optimizedCount };
+  return { errors, optimizedCount, initialJsGzipBytes };
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === import.meta.filename) {
   const targetDir = process.argv[2]
     ? path.resolve(process.cwd(), process.argv[2])
     : DEFAULT_DIST_DIR;
-  const { errors, optimizedCount } = verifyDistDirectory({
+  const { errors, optimizedCount, initialJsGzipBytes } = verifyDistDirectory({
     distDir: targetDir,
     publicHeadersPath:
       path.resolve(targetDir) === path.resolve(DEFAULT_DIST_DIR)
@@ -407,6 +467,6 @@ if (process.argv[1] && path.resolve(process.argv[1]) === import.meta.filename) {
   }
 
   console.log(
-    `Dist check passed: dist/index.html, dist/_headers, ${optimizedCount} optimized WebP/AVIF derivatives, and 0 leaked raw images.`
+    `Dist check passed: dist/index.html, dist/_headers, ${optimizedCount} optimized WebP/AVIF derivatives, ${(initialJsGzipBytes / 1000).toFixed(2)} kB initial JS gzipped (<= ${(MAX_INITIAL_JS_GZIP_BYTES / 1000).toFixed(0)} kB), and 0 leaked raw images.`
   );
 }
