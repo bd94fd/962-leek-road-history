@@ -434,7 +434,7 @@ describe('962 Leek Road House History Archive — Archive search & tab workflow 
 
   it('indexes all 53 MAP_LANDMARKS, supports combobox keyboard navigation, and deep-links to focused records with highlight', async () => {
     // All 55 landmarks are searchable under Historic Map
-    expect(MAP_LANDMARKS).toHaveLength(76);
+    expect(MAP_LANDMARKS).toHaveLength(85);
     const ivyGroups = searchArchive('Ivy House');
     const mapGroup = ivyGroups.find((g) => g.section === 'Map');
     expect(mapGroup).toBeTruthy();

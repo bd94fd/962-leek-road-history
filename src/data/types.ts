@@ -201,9 +201,13 @@ export interface ImageVariant {
 }
 
 export type ImageLicense =
+  | 'CC BY 2.0'
+  | 'CC BY 3.0'
   | 'CC BY 4.0'
   | 'CC BY-SA 2.0'
+  | 'CC BY-SA 3.0'
   | 'CC BY-SA 4.0'
+  | 'CC BY-NC-SA 4.0'
   | 'ODbL 1.0 / CC BY-SA 2.0'
   | 'Open Government Licence v1.0'
   | 'Open Government Licence v3.0'

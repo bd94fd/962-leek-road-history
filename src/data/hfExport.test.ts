@@ -267,7 +267,7 @@ describe('Hugging Face open dataset export (offline)', () => {
       expect(readme).toContain('data_files:');
       expect(readme).toContain('license: other');
       expect(readme).toMatch(/^license_name:\s*[a-z0-9-.]+$/m);
-      expect(readme).toContain('Total `image_manifest.jsonl` rows:** 431');
+      expect(readme).toContain('Total `image_manifest.jsonl` rows:** 499');
       expect(readme).toContain('1911–1983');
       expect(readme).not.toContain('1911–1946');
       expect(readme).toContain('`source_tier`');

@@ -8213,6 +8213,503 @@ export const SOURCES = {
     archiveRef: 'EPW058281',
     url: 'https://www.britainfromabove.org.uk/en/image/EPW058281',
   },
+  // Wave 38 — Potteries Loop Line, NSR, Caldon Canal, Heritage & Trent Terrace listings
+  pasttrack_38993: {
+    id: 'pasttrack_38993',
+    label:
+      'September 1964 Bert Bentley view of the Adderley Green to Bucknall mineral railway at Bentilee (Past Track 38993)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 38993 (SD1480/198-05)',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=38993',
+  },
+  pasttrack_39174: {
+    id: 'pasttrack_39174',
+    label:
+      'September 1964 Bert Bentley view of the mineral railway and Hall Hill Drive bridge, Adderley Green (Past Track 39174)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 39174 (SD1480/199-12)',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=39174',
+  },
+  pasttrack_38752: {
+    id: 'pasttrack_38752',
+    label:
+      'April 1963 Bert Bentley photograph of Fenton Manor Station on the Potteries Loop Line branch (Past Track 38752)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 38752 (SD1480/216-02)',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=38752',
+  },
+  pasttrack_38312: {
+    id: 'pasttrack_38312',
+    label:
+      'May 1963 Bert Bentley view of Hanley Railway Station on the Potteries Loop Line (Past Track 38312)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 38312 (SD1480/183-01)',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=38312',
+  },
+  pasttrack_38311: {
+    id: 'pasttrack_38311',
+    label:
+      'May 1963 Bert Bentley view of Hanley Station platforms and canopy on the Potteries Loop Line (Past Track 38311)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 38311 (SD1480/183-02)',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=38311',
+  },
+  pasttrack_38395: {
+    id: 'pasttrack_38395',
+    label: 'May 1963 Bert Bentley view of Hanley Station buildings and approach (Past Track 38395)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 38395 (SD1480/182-24)',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=38395',
+  },
+  pasttrack_35583: {
+    id: 'pasttrack_35583',
+    label:
+      'May 1963 Bert Bentley view of Hanley Station tracks and retaining walls (Past Track 35583)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 35583 (SD1480/182-23)',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=35583',
+  },
+  pasttrack_35931: {
+    id: 'pasttrack_35931',
+    label:
+      'May 1963 Bert Bentley view of the Potteries Loop Line between Hanley and Etruria (Past Track 35931)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 35931 (SD1480/135-13)',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=35931',
+  },
+  pasttrack_35924: {
+    id: 'pasttrack_35924',
+    label:
+      'March 1964 Bert Bentley view of the Potteries Loop Line junction at Etruria (Past Track 35924)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 35924 (SD1480/134-09)',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=35924',
+  },
+  pasttrack_35728: {
+    id: 'pasttrack_35728',
+    label:
+      'October 1963 Bert Bentley view of Cobridge Tunnel portal on the Potteries Loop Line (Past Track 35728)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 35728 (SD1480/124-06)',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=35728',
+  },
+  pasttrack_35789: {
+    id: 'pasttrack_35789',
+    label:
+      'November 1963 Bert Bentley view of the Potteries Loop Line at Cobridge (Past Track 35789)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 35789 (SD1480/127-12)',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=35789',
+  },
+  pasttrack_35746: {
+    id: 'pasttrack_35746',
+    label:
+      "November 1963 Bert Bentley view of Cobridge Station and Moorcroft's Pottery (Past Track 35746)",
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 35746 (SD1480/126-23)',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=35746',
+  },
+  pasttrack_16138: {
+    id: 'pasttrack_16138',
+    label:
+      '1932 archival photograph of a steam coal train passing Cobridge Station on the Potteries Loop Line (Past Track 16138)',
+    repository: 'Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 16138 (109/16138)',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=16138',
+  },
+  pasttrack_35403: {
+    id: 'pasttrack_35403',
+    label:
+      'November 1963 Bert Bentley view of Burslem Railway Station on the Potteries Loop Line (Past Track 35403)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 35403 (SD1480/104-19)',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=35403',
+  },
+  pasttrack_37951: {
+    id: 'pasttrack_37951',
+    label:
+      'November 1963 Bert Bentley view of the Potteries Loop Line bridge over Hot Lane, Burslem (Past Track 37951)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 37951 (SD1480/101-18)',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=37951',
+  },
+  pasttrack_35036: {
+    id: 'pasttrack_35036',
+    label:
+      'March 1964 Bert Bentley view of Newfields Junction on the Potteries Loop Line, Tunstall (Past Track 35036)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 35036 (SD1480/081-02)',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=35036',
+  },
+  pasttrack_16050: {
+    id: 'pasttrack_16050',
+    label:
+      '1912 archival photograph of a North Staffordshire Railway Knotty steam rail motor (Past Track 16050)',
+    repository: 'Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 16050 (109/16050)',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=16050',
+  },
+  pasttrack_38315: {
+    id: 'pasttrack_38315',
+    label:
+      'October 1963 Bert Bentley view of the timber manual canal lift bridge at Ivy House Road, Hanley (Past Track 38315)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 38315 (SD1480/168-16)',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=38315',
+  },
+  pasttrack_21981: {
+    id: 'pasttrack_21981',
+    label:
+      '1960–1970 archival view of the Caldon Canal bridge at Ivy House Road, Hanley (Past Track 21981)',
+    repository: 'Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 21981 (171/21981)',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=21981',
+  },
+  pasttrack_35801: {
+    id: 'pasttrack_35801',
+    label:
+      'September 1963 Bert Bentley view of the Caldon Canal passing through Hanley Park (Past Track 35801)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 35801 (SD1480/129-04)',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=35801',
+  },
+  pasttrack_38353: {
+    id: 'pasttrack_38353',
+    label:
+      'October 1963 Bert Bentley view of the Caldon Canal and footbridge in Hanley Park (Past Track 38353)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 38353 (SD1480/168-23)',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=38353',
+  },
+  pasttrack_38342: {
+    id: 'pasttrack_38342',
+    label:
+      "October 1963 Bert Bentley view of Bedford Street Lock and Mellor's Millers on the Caldon Canal, Hanley (Past Track 38342)",
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 38342 (SD1480/168-17)',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=38342',
+  },
+  pasttrack_38343: {
+    id: 'pasttrack_38343',
+    label:
+      'September 1963 Bert Bentley view of the Caldon Canal from Bedford Street bridge, Hanley (Past Track 38343)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 38343 (SD1480/168-18)',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=38343',
+  },
+  pasttrack_38377: {
+    id: 'pasttrack_38377',
+    label:
+      'August 1963 Bert Bentley view of the Caldon Canal near Botteslow Street bridge, Hanley (Past Track 38377)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 38377 (SD1480/169-01)',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=38377',
+  },
+  pasttrack_17685: {
+    id: 'pasttrack_17685',
+    label:
+      '1970–1972 archival view of the Caldon Canal and Shelton Bar steelworks skyline (Past Track 17685)',
+    repository: 'Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 17685 (149/17685)',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=17685',
+  },
+  pasttrack_17686: {
+    id: 'pasttrack_17686',
+    label:
+      '1970–1972 archival view of the Caldon Canal basin and locks at Etruria (Past Track 17686)',
+    repository: 'Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 17686 (149/17686)',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=17686',
+  },
+  pasttrack_31652: {
+    id: 'pasttrack_31652',
+    label:
+      '1915–1925 archival photograph of working narrow boat Nora on the Caldon Canal (Past Track 31652)',
+    repository: 'Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 31652 (P2016.003.0167)',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=31652',
+  },
+  commons_1970s_hanley_railway_station: {
+    id: 'commons_1970s_hanley_railway_station',
+    label:
+      'Mid-1970s photograph of the disused Hanley Railway Station buildings a decade after Potteries Loop Line closure',
+    repository: 'Wikimedia Commons',
+    sourceTier: 'secondary',
+    archiveRef: 'Commons: Hanley Railway Station mid 1970s',
+    url: 'https://commons.wikimedia.org/wiki/File:(Hanley_Railway_Station_mid_1970%27s).jpg',
+  },
+  commons_1962_burslem_railway_station_1952820: {
+    id: 'commons_1962_burslem_railway_station_1952820',
+    label:
+      '3 August 1962 view south-east across Burslem Railway Station towards Hanley and Etruria on the Potteries Loop Line (Geograph 1952820)',
+    repository: 'Wikimedia Commons / Geograph',
+    sourceTier: 'secondary',
+    archiveRef: 'Geograph 1952820',
+    url: 'https://commons.wikimedia.org/wiki/File:Burslem_railway_station_1952820_dbe40abb.jpg',
+  },
+  commons_1906_nsr_express_locomotive_no_19: {
+    id: 'commons_1906_nsr_express_locomotive_no_19',
+    label:
+      '1906 postcard photograph of North Staffordshire Railway Express Passenger Locomotive No. 19',
+    repository: 'Wikimedia Commons',
+    sourceTier: 'secondary',
+    archiveRef: 'Commons: Express Passenger Locomotive No. 19, North Staffordshire Ry (1906)',
+    url: 'https://commons.wikimedia.org/wiki/File:Express_Passenger_Locomotive_No._19,_North_Staffordshire_Ry.jpg',
+  },
+  commons_1874_1892_nsr_locomotive_no_39: {
+    id: 'commons_1874_1892_nsr_locomotive_no_39',
+    label:
+      '1874–1892 photograph of North Staffordshire Railway locomotive No. 39 designed by T. W. Dodds',
+    repository: 'Wikimedia Commons',
+    sourceTier: 'secondary',
+    archiveRef: 'Commons: NSR Locomotive No. 39 (Richard Bleasdale, 1874–1892)',
+    url: 'https://commons.wikimedia.org/wiki/File:NSR39.jpg',
+  },
+  commons_c1910_nsr_g_class_4_4_0: {
+    id: 'commons_c1910_nsr_g_class_4_4_0',
+    label:
+      'c.1910 antique postcard of North Staffordshire Railway G Class 4-4-0 locomotive No. 86 built at Stoke Works',
+    repository: 'Wikimedia Commons',
+    sourceTier: 'secondary',
+    archiveRef: 'Commons: NSR G Class 4-4-0 No. 86 (c.1910)',
+    url: 'https://commons.wikimedia.org/wiki/File:NSR_G_class_4-4-0.jpg',
+  },
+  commons_c1910_nsr_k_class_55: {
+    id: 'commons_c1910_nsr_k_class_55',
+    label:
+      'Early twentieth-century archival photograph of North Staffordshire Railway K Class steam locomotive No. 55',
+    repository: 'Wikimedia Commons',
+    sourceTier: 'secondary',
+    archiveRef: 'Commons: North Staffordshire Railway K Class No. 55',
+    url: 'https://commons.wikimedia.org/wiki/File:%C3%85nglok_North_Staffordshire_Railway,_NSR_K_55.jpg',
+  },
+  commons_1982_caldon_canal_fenton_road_6437842: {
+    id: 'commons_1982_caldon_canal_fenton_road_6437842',
+    label:
+      '13 September 1982 view along the Caldon Canal east of the Fenton Road crossing (Geograph 6437842)',
+    repository: 'Wikimedia Commons / Geograph',
+    sourceTier: 'secondary',
+    archiveRef: 'Geograph 6437842',
+    url: 'https://commons.wikimedia.org/wiki/File:On_the_Caldon_Canal_east_of_the_Fenton_Road_crossing_-_geograph.org.uk_-_6437842.jpg',
+  },
+  commons_1993_planet_lock_caldon_canal_603962: {
+    id: 'commons_1993_planet_lock_caldon_canal_603962',
+    label:
+      'May 1993 view of Planet Lock on the Caldon Canal above Bedford Street Staircase Locks (Geograph 603962)',
+    repository: 'Wikimedia Commons / Geograph',
+    sourceTier: 'secondary',
+    archiveRef: 'Geograph 603962',
+    url: 'https://commons.wikimedia.org/wiki/File:Planet_Lock_-_geograph.org.uk_-_603962.jpg',
+  },
+  commons_1993_potteries_boats_caldon_canal_604019: {
+    id: 'commons_1993_potteries_boats_caldon_canal_604019',
+    label:
+      'May 1993 view of traditional Potteries working narrowboats moored on the Caldon Canal (Geograph 604019)',
+    repository: 'Wikimedia Commons / Geograph',
+    sourceTier: 'secondary',
+    archiveRef: 'Geograph 604019',
+    url: 'https://commons.wikimedia.org/wiki/File:Potteries_boats,_Caldon_Canal_-_geograph.org.uk_-_604019.jpg',
+  },
+  commons_2019_railway_bridge_north_bucknall_6341155: {
+    id: 'commons_2019_railway_bridge_north_bucknall_6341155',
+    label:
+      '15 September 2019 view of the disused Biddulph Valley railway bridge north of Bucknall (Geograph 6341155)',
+    repository: 'Wikimedia Commons / Geograph',
+    sourceTier: 'secondary',
+    archiveRef: 'Geograph 6341155',
+    url: 'https://commons.wikimedia.org/wiki/File:Railway_Bridge_north_of_Bucknall,_Stoke-on-Trent_-_geograph.org.uk_-_6341155.jpg',
+  },
+  commons_2011_bridge_14a_north_bucknall_2483660: {
+    id: 'commons_2011_bridge_14a_north_bucknall_2483660',
+    label: '27 May 2011 view of Caldon Canal Bridge No. 14A north of Bucknall (Geograph 2483660)',
+    repository: 'Wikimedia Commons / Geograph',
+    sourceTier: 'secondary',
+    archiveRef: 'Geograph 2483660',
+    url: 'https://commons.wikimedia.org/wiki/File:Bridge_No_14A_north_of_Bucknall,_Stoke-on-Trent_-_geograph.org.uk_-_2483660.jpg',
+  },
+  commons_2019_botany_bay_bridge_northwood_6370234: {
+    id: 'commons_2019_botany_bay_bridge_northwood_6370234',
+    label:
+      '12 September 2019 view of Botany Bay Bridge over the Caldon Canal near Northwood (Geograph 6370234)',
+    repository: 'Wikimedia Commons / Geograph',
+    sourceTier: 'secondary',
+    archiveRef: 'Geograph 6370234',
+    url: 'https://commons.wikimedia.org/wiki/File:Botany_Bay_Bridge_near_Northwood,_Stoke-on-Trent_-_geograph.org.uk_-_6370234.jpg',
+  },
+  commons_2009_narrowboat_planet_lock_shelton_6110622: {
+    id: 'commons_2009_narrowboat_planet_lock_shelton_6110622',
+    label:
+      '4 September 2009 view of a narrowboat leaving Planet Lock on the Caldon Canal near Shelton (Geograph 6110622)',
+    repository: 'Wikimedia Commons / Geograph',
+    sourceTier: 'secondary',
+    archiveRef: 'Geograph 6110622',
+    url: 'https://commons.wikimedia.org/wiki/File:Narrowboat_leaving_Planet_Lock_near_Shelton,_Stoke-on-Trent_-_geograph.org.uk_-_6110622.jpg',
+  },
+  commons_2010_caldon_canal_hanley_park_1682606: {
+    id: 'commons_2010_caldon_canal_hanley_park_1682606',
+    label:
+      '26 January 2010 view of the Caldon Canal curving through Hanley Park from Bridge 5A (Geograph 1682606)',
+    repository: 'Wikimedia Commons / Geograph',
+    sourceTier: 'secondary',
+    archiveRef: 'Geograph 1682606',
+    url: 'https://commons.wikimedia.org/wiki/File:Caldon_Canal,_Hanley_Park-geograph-1682606-by-Stephen-McKay.jpg',
+  },
+  commons_2007_ash_hall_bucknall_335671: {
+    id: 'commons_2007_ash_hall_bucknall_335671',
+    label:
+      '11 February 2007 view of Ash Hall, Bucknall—wartime home of the Cassel Hospital (Geograph 335671)',
+    repository: 'Wikimedia Commons / Geograph',
+    sourceTier: 'secondary',
+    archiveRef: 'Geograph 335671',
+    url: 'https://commons.wikimedia.org/wiki/File:Ash_Hall_-_geograph.org.uk_-_335671.jpg',
+  },
+  commons_2017_st_mary_church_bucknall_1: {
+    id: 'commons_2017_st_mary_church_bucknall_1',
+    label:
+      '19 June 2017 north-east view of St Mary the Virgin parish church, Bucknall (Wikimedia Commons)',
+    repository: 'Wikimedia Commons',
+    sourceTier: 'secondary',
+    archiveRef: "Commons: St Mary's Church, Bucknall 1",
+    url: 'https://commons.wikimedia.org/wiki/File:St_Mary%27s_Church,_Bucknall_1.jpg',
+  },
+  commons_2016_all_saints_joiners_square_30719115083: {
+    id: 'commons_2016_all_saints_joiners_square_30719115083',
+    label:
+      '7 December 2016 exterior view of Grade II listed All Saints Church, Joiners Square, Hanley (National Churches Trust)',
+    repository: 'Wikimedia Commons / The National Churches Trust',
+    sourceTier: 'secondary',
+    archiveRef: 'Flickr / National Churches Trust 30719115083',
+    url: 'https://commons.wikimedia.org/wiki/File:Staffordshire,_HANLEY,_All_Saints_Joiners_Square_(30719115083).jpg',
+  },
+  nrm_1976_9284: {
+    id: 'nrm_1976_9284',
+    label:
+      '1951 Cuthbert Hamilton Ellis oil painting: Travel in 1885 — North Staffordshire Railway up Manchester Express near Stoke (NRM 1976-9284)',
+    repository: 'Science Museum Group / National Railway Museum',
+    sourceTier: 'primary',
+    archiveRef: 'NRM 1976-9284 (co226838)',
+    url: 'https://collection.sciencemuseumgroup.org.uk/objects/co226838',
+  },
+  nrm_1976_9296: {
+    id: 'nrm_1976_9296',
+    label:
+      '1951 Cuthbert Hamilton Ellis oil painting: Travel in 1915 — North Staffordshire Railway No. 8 entering Stone Junction (NRM 1976-9296)',
+    repository: 'Science Museum Group / National Railway Museum',
+    sourceTier: 'primary',
+    archiveRef: 'NRM 1976-9296 (co226850)',
+    url: 'https://collection.sciencemuseumgroup.org.uk/objects/co226850',
+  },
+  nrm_1978_7004: {
+    id: 'nrm_1978_7004',
+    label:
+      '1917 North Staffordshire Railway electric battery locomotive built for T. Bolton & Sons (NRM 1978-7004)',
+    repository: 'Science Museum Group / National Railway Museum',
+    sourceTier: 'primary',
+    archiveRef: 'NRM 1978-7004 (co205761)',
+    url: 'https://collection.sciencemuseumgroup.org.uk/objects/co205761',
+  },
+  nrm_1988_7129: {
+    id: 'nrm_1988_7129',
+    label:
+      '1897 ceramic tiled mural depicting the Bridge Inn at Hanley and a North Staffordshire Railway Loop Line train (NRM 1988-7129)',
+    repository: 'Science Museum Group / National Railway Museum',
+    sourceTier: 'primary',
+    archiveRef: 'NRM 1988-7129 (co208446)',
+    url: 'https://collection.sciencemuseumgroup.org.uk/objects/co208446',
+  },
+  nrm_1990_7043: {
+    id: 'nrm_1990_7043',
+    label:
+      '19 July 1873 Midland & North Staffordshire Railways letterpress excursion poster to Alton Towers and Dovedale (NRM 1990-7043)',
+    repository: 'Science Museum Group / National Railway Museum',
+    sourceTier: 'primary',
+    archiveRef: 'NRM 1990-7043 (co228190)',
+    url: 'https://collection.sciencemuseumgroup.org.uk/objects/co228190',
+  },
+  nrm_1986_8856: {
+    id: 'nrm_1986_8856',
+    label:
+      'North Staffordshire Railway double-royal poster advertising Rudyard Lake boating, fishing, and golfing (NRM 1986-8856)',
+    repository: 'Science Museum Group / National Railway Museum',
+    sourceTier: 'primary',
+    archiveRef: 'NRM 1986-8856 (co229521)',
+    url: 'https://collection.sciencemuseumgroup.org.uk/objects/co229521',
+  },
+  property_962_listing: {
+    id: 'property_962_listing',
+    label: '962 Leek Road Rightmove Sold House Prices Listing & Photographs (2006–2007)',
+    repository: 'Rightmove Sold House Prices (ST1 6AT)',
+    sourceTier: 'secondary',
+    archiveRef: 'Rightmove f2606513-8bfc-4969-8680-78d03fc477f0',
+    url: 'https://www.rightmove.co.uk/house-prices/details/f2606513-8bfc-4969-8680-78d03fc477f0',
+  },
+  property_950_listing: {
+    id: 'property_950_listing',
+    label: '950 Leek Road Rightmove Sold House Prices Listing & Photographs (May 2021)',
+    repository: 'Rightmove Sold House Prices (ST1 6AT)',
+    sourceTier: 'secondary',
+    archiveRef: 'Rightmove 7ac9fcab-d280-4537-bf9a-ab2359ebf9aa',
+    url: 'https://www.rightmove.co.uk/house-prices/details/7ac9fcab-d280-4537-bf9a-ab2359ebf9aa',
+  },
+  property_952_listing: {
+    id: 'property_952_listing',
+    label: '952 Leek Road Rightmove Sold House Prices Listing & Photographs (October 2020)',
+    repository: 'Rightmove Sold House Prices (ST1 6AT)',
+    sourceTier: 'secondary',
+    archiveRef: 'Rightmove 778e98a1-c35a-407d-8f10-069d04ec9d8c',
+    url: 'https://www.rightmove.co.uk/house-prices/details/778e98a1-c35a-407d-8f10-069d04ec9d8c',
+  },
+  property_966_listing: {
+    id: 'property_966_listing',
+    label: '966 Leek Road Rightmove Sold House Prices Listing & Photographs (March 2026)',
+    repository: 'Rightmove Sold House Prices (ST1 6AT)',
+    sourceTier: 'secondary',
+    archiveRef: 'Rightmove b407d4e6-e042-428a-9a4c-3ba441fd4bd3',
+    url: 'https://www.rightmove.co.uk/house-prices/details/b407d4e6-e042-428a-9a4c-3ba441fd4bd3',
+  },
+  property_968_listing: {
+    id: 'property_968_listing',
+    label: '968 Leek Road Rightmove Sold House Prices Listing & Photographs (June 2021)',
+    repository: 'Rightmove Sold House Prices (ST1 6AT)',
+    sourceTier: 'secondary',
+    archiveRef: 'Rightmove fa887d57-faef-40c8-ba31-3738aeb39ef6',
+    url: 'https://www.rightmove.co.uk/house-prices/details/fa887d57-faef-40c8-ba31-3738aeb39ef6',
+  },
+  property_970_listing: {
+    id: 'property_970_listing',
+    label: '970 Leek Road Rightmove Sold House Prices Listing & Photographs (June 2026)',
+    repository: 'Rightmove Sold House Prices (ST1 6AT)',
+    sourceTier: 'secondary',
+    archiveRef: 'Rightmove 203e175c-992f-4f57-9082-39c76f82efac',
+    url: 'https://www.rightmove.co.uk/house-prices/details/203e175c-992f-4f57-9082-39c76f82efac',
+  },
 } as const satisfies Record<string, SourceRecord>;
 
 export type SourceId = keyof typeof SOURCES;

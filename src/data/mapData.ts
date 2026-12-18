@@ -986,6 +986,9 @@ const RAW_MAP_LANDMARKS: readonly RawMapLandmark[] = [
       'commons_geograph_5748194',
       'crt_bw192_3_2_1_5_2',
       'crt_bw192_3_2_1_30_124',
+      'pasttrack_38315',
+      'pasttrack_21981',
+      'pasttrack_31652',
       'thepotteries_goodwin',
       'vch_staffs_vol8',
     ],
@@ -1380,7 +1383,24 @@ const RAW_MAP_LANDMARKS: readonly RawMapLandmark[] = [
     era: '1873–1964 (MACE Film Archive)',
     summary:
       'North Staffordshire Railway’s Potteries Loop Line through Hanley and Etruria immediately west of the Biddulph Valley mineral branch, captured in its final months of passenger operation by ATV Midlands on 23 September 1964 (MACE Archive).',
-    sourceIds: ['mace_1964_potteries_loop_line', 'tna_rail532_47', 'tna_rail1057_3039'],
+    sourceIds: [
+      'mace_1964_potteries_loop_line',
+      'tna_rail532_47',
+      'tna_rail1057_3039',
+      'pasttrack_35931',
+      'pasttrack_35924',
+      'pasttrack_35036',
+      'pasttrack_16050',
+      'commons_1906_nsr_express_locomotive_no_19',
+      'commons_1874_1892_nsr_locomotive_no_39',
+      'commons_c1910_nsr_g_class_4_4_0',
+      'commons_c1910_nsr_k_class_55',
+      'nrm_1976_9284',
+      'nrm_1976_9296',
+      'nrm_1978_7004',
+      'nrm_1990_7043',
+      'nrm_1986_8856',
+    ],
   },
   // Phase 2B-2: Verified Bucknall Corridor & Caldon Canal Historic Photo Pins
   {
@@ -1433,17 +1453,25 @@ const RAW_MAP_LANDMARKS: readonly RawMapLandmark[] = [
     era: '2019 (Geograph 6370228)',
     summary:
       'Historic brick canal bridge carrying local access across the Caldon Canal between Northwood and Birches Head (Roger D Kidd, CC BY-SA 2.0).',
-    sourceIds: ['commons_geograph_6370228', 'commons_geograph_4578284'],
+    sourceIds: [
+      'commons_geograph_6370228',
+      'commons_2019_botany_bay_bridge_northwood_6370234',
+      'commons_geograph_4578284',
+    ],
   },
   {
     id: 'bridge-14-caldon-canal',
     title: 'Bridge 14 on the Caldon Canal (Birches Head)',
     category: 'Waterway & Canal',
     isCoreLandmark: false,
-    era: '2024 (Geograph 7770331)',
+    era: '2011–2024 (Geograph 2483660 / 7770331)',
     summary:
-      'Brick accommodation bridge No. 14 over the Caldon Canal north-west of Trent Terrace (Andrew Abbott, CC BY-SA 2.0).',
-    sourceIds: ['commons_geograph_7770331', 'sro_d3191_1_2'],
+      'Brick accommodation bridge No. 14 and nearby Bridge No. 14A over the Caldon Canal north-west of Trent Terrace (Andrew Abbott & Roger Kidd, CC BY-SA 2.0).',
+    sourceIds: [
+      'commons_geograph_7770331',
+      'commons_2011_bridge_14a_north_bucknall_2483660',
+      'sro_d3191_1_2',
+    ],
   },
   {
     id: 'meakin-cricket-club',
@@ -1473,7 +1501,11 @@ const RAW_MAP_LANDMARKS: readonly RawMapLandmark[] = [
     era: '2011–2019 (Geograph 6341108)',
     summary:
       'Surviving Victorian brick arch bridge and wooded cutting along the disused Biddulph Valley railway trackbed north of Bucknall (Roger D Kidd, CC BY-SA 2.0).',
-    sourceIds: ['commons_geograph_6341108', 'commons_geograph_2484135'],
+    sourceIds: [
+      'commons_geograph_6341108',
+      'commons_2019_railway_bridge_north_bucknall_6341155',
+      'commons_geograph_2484135',
+    ],
   },
   {
     id: 'trent-valley-caldon-canal-panorama',
@@ -2002,6 +2034,121 @@ const RAW_MAP_LANDMARKS: readonly RawMapLandmark[] = [
     summary:
       'Staffordshire Bucknall WWI stone obelisk at the junction of Marychurch Road and Werrington Road (A52, OSGB36 SJ906474), registered on War Memorials Online (WMO 110138) and the Imperial War Museums War Memorials Register (IWM WMR 13666). Photographed on 25 January 2006 (Phil Eptlett, Geograph 120594, CC BY-SA 2.0). Official UK Planning Data NHLE checks confirm unlisted status (distinct from Lincolnshire Bucknall war memorials WMO 156898 and WMO 266061).',
     sourceIds: ['wmo_110138_bucknall_war_memorial', 'commons_2006_bucknall_war_memorial_120594'],
+  },
+  {
+    id: 'hanley-railway-station',
+    title: 'Hanley Railway Station (Potteries Loop Line)',
+    category: 'Railway & Transport',
+    isCoreLandmark: false,
+    era: '1873–1964 / mid-1970s (Past Track 38312)',
+    summary:
+      'Principal Hanley station on the North Staffordshire Railway Potteries Loop Line, photographed by Bert Bentley in May 1963 shortly before passenger closure in March 1964, paired with a mid-1970s disused view and the 1897 National Railway Museum tiled mural of the Bridge Inn and Loop Line train.',
+    sourceIds: [
+      'pasttrack_38312',
+      'pasttrack_38311',
+      'pasttrack_38395',
+      'pasttrack_35583',
+      'commons_1970s_hanley_railway_station',
+      'nrm_1988_7129',
+    ],
+  },
+  {
+    id: 'cobridge-station-and-tunnel',
+    title: 'Cobridge Station, Tunnel & Moorcroft’s Pottery (Loop Line)',
+    category: 'Railway & Transport',
+    isCoreLandmark: false,
+    era: '1932–1963 (Past Track 35746 / 35728)',
+    summary:
+      'Potteries Loop Line corridor at Cobridge combining a 1932 steam coal train passing Cobridge Station with Bert Bentley’s October–November 1963 views of Cobridge Tunnel portal, trackbed, and Moorcroft’s Pottery beside the platforms.',
+    sourceIds: ['pasttrack_35746', 'pasttrack_35728', 'pasttrack_35789', 'pasttrack_16138'],
+  },
+  {
+    id: 'burslem-railway-station',
+    title: 'Burslem Railway Station & Hot Lane Bridge (Loop Line)',
+    category: 'Railway & Transport',
+    isCoreLandmark: false,
+    era: '1962–1963 (Past Track 35403 / Geograph 1952820)',
+    summary:
+      'North Staffordshire Railway Loop Line station at Burslem and the nearby Hot Lane railway bridge, captured by Ben Brooksbank in August 1962 and Bert Bentley in November 1963 before the 1964 passenger closure.',
+    sourceIds: [
+      'pasttrack_35403',
+      'commons_1962_burslem_railway_station_1952820',
+      'pasttrack_37951',
+    ],
+  },
+  {
+    id: 'fenton-manor-station',
+    title: 'Fenton Manor Station (Biddulph Valley & Loop Line Approach)',
+    category: 'Railway & Transport',
+    isCoreLandmark: false,
+    era: 'April 1963 (Past Track 38752)',
+    summary:
+      'Junction station on the southern approach to the Biddulph Valley line and Bucknall corridor, photographed by Bert Bentley in April 1963.',
+    sourceIds: ['pasttrack_38752'],
+  },
+  {
+    id: 'adderley-green-bucknall-mineral-railway',
+    title: 'Adderley Green to Bucknall Mineral Railway (Bentilee)',
+    category: 'Railway & Transport',
+    isCoreLandmark: false,
+    era: 'September 1964 (Past Track 38993 / 39174)',
+    summary:
+      'Colliery mineral railway connecting Adderley Green collieries northward toward the Bucknall junction and Biddulph Valley line, recorded by Bert Bentley in September 1964 including the Hall Hill Drive overbridge.',
+    sourceIds: ['pasttrack_38993', 'pasttrack_39174'],
+  },
+  {
+    id: 'bedford-street-locks-caldon-canal',
+    title: 'Bedford Street Staircase & Planet Locks (Caldon Canal)',
+    category: 'Waterway & Canal',
+    isCoreLandmark: false,
+    era: '1963–2009 (Past Track 38342 / Geograph 603962)',
+    summary:
+      'Historic lock flight climbing from Etruria and Shelton Bar into Hanley on the Caldon Canal, pairing Bert Bentley’s 1963 photographs of Bedford Street Lock and Mellor’s Millers with 1970–1972 Etruria/Shelton Bar scenes and 1993–2009 Planet Lock narrowboat views.',
+    sourceIds: [
+      'pasttrack_38342',
+      'pasttrack_38343',
+      'commons_1993_planet_lock_caldon_canal_603962',
+      'commons_2009_narrowboat_planet_lock_shelton_6110622',
+      'commons_1993_potteries_boats_caldon_canal_604019',
+      'pasttrack_17685',
+      'pasttrack_17686',
+    ],
+  },
+  {
+    id: 'hanley-park-caldon-canal',
+    title: 'Hanley Park & Botteslow Stretch (Caldon Canal)',
+    category: 'Waterway & Canal',
+    isCoreLandmark: false,
+    era: '1963–2010 (Past Track 35801 / Geograph 1682606)',
+    summary:
+      'Caldon Canal corridor running through Hanley Park and eastward past Botteslow Street and Fenton Road toward Ivy House Foundry, contrasting Bert Bentley’s 1963 photographs with 1982 and 2010 colour canal views.',
+    sourceIds: [
+      'pasttrack_35801',
+      'pasttrack_38353',
+      'commons_2010_caldon_canal_hanley_park_1682606',
+      'pasttrack_38377',
+      'commons_1982_caldon_canal_fenton_road_6437842',
+    ],
+  },
+  {
+    id: 'ash-hall-bucknall',
+    title: 'Ash Hall, Bucknall (WWII Cassel Hospital)',
+    category: 'Civic & Heritage',
+    isCoreLandmark: false,
+    era: '1837 / 1941–1945 / 2007 (Wellcome & Geograph 335671)',
+    summary:
+      'Former residence built by potter Job Meigh after acquiring the Ash Estate in 1837, which served during the Second World War as the evacuated home of the Cassel Hospital for Functional Nervous Disorders (documented in the 1941, 1943, and 1945 Wellcome Collection annual reports).',
+    sourceIds: ['commons_2007_ash_hall_bucknall_335671', 'wellcome_cassel_ash_hall'],
+  },
+  {
+    id: 'all-saints-church-joiners-square',
+    title: 'Church of All Saints, Joiners Square (Grade II)',
+    category: 'Civic & Heritage',
+    isCoreLandmark: false,
+    era: '1913 / 2016 (National Churches Trust)',
+    summary:
+      'Grade II listed parish church at Joiners Square, Hanley (NHLE 1245925), consecrated as a chapelry serving the southern Leek Road and Hanley corridor (National Churches Trust, CC BY 2.0).',
+    sourceIds: ['he_listed_1245925', 'commons_2016_all_saints_joiners_square_30719115083'],
   },
 ];
 
