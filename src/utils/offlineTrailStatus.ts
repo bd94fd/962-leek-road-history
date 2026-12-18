@@ -72,9 +72,12 @@ export function useOfflineTrailStatus() {
   );
 
   return {
+    savedTrailCount: savedTrailIds.length,
     savingTrailId,
     offlineError,
     saveTrail,
     isTrailSaved,
   };
 }
+
+export type OfflineTrailStatus = ReturnType<typeof useOfflineTrailStatus>;

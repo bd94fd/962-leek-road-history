@@ -20,6 +20,7 @@ const DEFAULT_IMAGE_VARIANTS_PATH = path.join(ROOT, 'src', 'data', 'imageVariant
 const RAW_IMAGE_EXTENSIONS = new Set(['.png', '.jpg', '.jpeg']);
 const OPTIMIZED_EXTENSIONS = new Set(['.webp', '.avif']);
 export const MAX_INITIAL_JS_GZIP_BYTES = 130_000;
+export const MAX_INSTALL_PRECACHE_GZIP_BYTES = 160 * 1024;
 const FORBIDDEN_EAGER_COMPARISON_MARKERS = [
   'Bert Bentley’s October 1964 documentary view along the east-side frontage',
   'Bucknall & Leek Road Cartography (1883 vs 2026)',
@@ -69,8 +70,10 @@ const FORBIDDEN_EAGER_ENTRY_CHECKS = [
 ];
 const SW_BUILD_CACHE_PLACEHOLDER = '__BUILD_CACHE_VERSION__';
 const SW_PRECACHE_CHUNKS_PLACEHOLDER = '__PRECACHE_CORE_CHUNKS__';
+const SW_PRECACHE_TRAIL_CHUNKS_PLACEHOLDER = '__PRECACHE_TRAIL_CHUNKS__';
 const SW_STAMPED_CACHE_REGEX = /bucknall-archive-app-[0-9a-f]{12}/g;
 const SW_STAMPED_CHUNKS_REGEX = /const CORE_CHUNK_URLS = \[[^\]]*\];/g;
+const SW_STAMPED_TRAIL_CHUNKS_REGEX = /const TRAIL_CODE_CHUNK_URLS = \[[^\]]*\];/g;
 
 function normalizeSwCacheVersion(swContent) {
   return swContent
@@ -78,6 +81,10 @@ function normalizeSwCacheVersion(swContent) {
     .replace(
       SW_STAMPED_CHUNKS_REGEX,
       `const CORE_CHUNK_URLS = /* ${SW_PRECACHE_CHUNKS_PLACEHOLDER} */ [];`
+    )
+    .replace(
+      SW_STAMPED_TRAIL_CHUNKS_REGEX,
+      `const TRAIL_CODE_CHUNK_URLS = /* ${SW_PRECACHE_TRAIL_CHUNKS_PLACEHOLDER} */ [];`
     );
 }
 
@@ -181,6 +188,23 @@ function extractInitialJsAssets(indexHtml) {
   return [...new Set(jsUrls)];
 }
 
+function extractIndexStylesheetAssets(indexHtml) {
+  const cssUrls = [];
+  const stylesheetRegex =
+    /<link\b[^>]*\brel=["']stylesheet["'][^>]*\bhref=["']([^"']+\.css)["'][^>]*>/gi;
+  const stylesheetAltRegex =
+    /<link\b[^>]*\bhref=["']([^"']+\.css)["'][^>]*\brel=["']stylesheet["'][^>]*>/gi;
+  for (const regex of [stylesheetRegex, stylesheetAltRegex]) {
+    for (const match of indexHtml.matchAll(regex)) {
+      const cleanPath = match[1].trim().split(/[?#]/)[0];
+      if (cleanPath && !/^(?:https?:|\/\/)/i.test(cleanPath)) {
+        cssUrls.push(cleanPath.startsWith('/') ? cleanPath : `/${cleanPath.replace(/^\.\//, '')}`);
+      }
+    }
+  }
+  return [...new Set(cssUrls)];
+}
+
 export function verifyDistDirectory({
   distDir = DEFAULT_DIST_DIR,
   publicHeadersPath = DEFAULT_PUBLIC_HEADERS_PATH,
@@ -193,10 +217,13 @@ export function verifyDistDirectory({
   requirePrerender = path.resolve(distDir) === path.resolve(DEFAULT_DIST_DIR),
   requirePwaAssets = path.resolve(distDir) === path.resolve(DEFAULT_DIST_DIR),
   maxInitialJsGzipBytes = MAX_INITIAL_JS_GZIP_BYTES,
+  maxInstallPrecacheGzipBytes = MAX_INSTALL_PRECACHE_GZIP_BYTES,
 } = {}) {
   const errors = [];
   let optimizedCount = 0;
   let initialJsGzipBytes = 0;
+  let installPrecacheGzipBytes = 0;
+  let indexStylesheetAssets = [];
 
   if (!fs.existsSync(distDir) || !fs.statSync(distDir).isDirectory()) {
     errors.push(`Missing production dist directory: ${distDir} (run "npm run build:bundle")`);
@@ -239,6 +266,7 @@ export function verifyDistDirectory({
     }
 
     const initialJsAssets = extractInitialJsAssets(indexHtml);
+    indexStylesheetAssets = extractIndexStylesheetAssets(indexHtml);
     for (const jsUrl of initialJsAssets) {
       const jsRelPath = jsUrl.replace(/^\/+/, '');
       const jsFilePath = path.join(distDir, jsRelPath);
@@ -316,19 +344,55 @@ export function verifyDistDirectory({
           `dist/sw.js still contains unreplaced ${SW_PRECACHE_CHUNKS_PLACEHOLDER} placeholder`
         );
       }
+      if (distSwContent.includes(SW_PRECACHE_TRAIL_CHUNKS_PLACEHOLDER)) {
+        errors.push(
+          `dist/sw.js still contains unreplaced ${SW_PRECACHE_TRAIL_CHUNKS_PLACEHOLDER} placeholder`
+        );
+      }
+      let parsedCoreChunkUrls = [];
       const coreChunksMatch = distSwContent.match(/\bCORE_CHUNK_URLS\s*=\s*(\[[^\]]*\])/);
       if (coreChunksMatch) {
         try {
-          const coreChunkUrls = JSON.parse(coreChunksMatch[1]);
-          for (const chunkUrl of coreChunkUrls) {
+          parsedCoreChunkUrls = JSON.parse(coreChunksMatch[1]);
+          for (const chunkUrl of parsedCoreChunkUrls) {
             const relChunk = String(chunkUrl).replace(/^\/+/, '');
             const fullChunk = path.join(distDir, relChunk);
             if (!fs.existsSync(fullChunk) || !fs.statSync(fullChunk).isFile()) {
               errors.push(`dist/sw.js CORE_CHUNK_URLS references missing asset: ${chunkUrl}`);
+            } else if (fs.statSync(fullChunk).size === 0) {
+              errors.push(
+                `dist/sw.js CORE_CHUNK_URLS references empty asset (0 bytes): ${chunkUrl}`
+              );
+            }
+          }
+          for (const cssUrl of indexStylesheetAssets) {
+            if (!parsedCoreChunkUrls.includes(cssUrl)) {
+              errors.push(
+                `dist/sw.js CORE_CHUNK_URLS is missing dist/index.html stylesheet: ${cssUrl}`
+              );
             }
           }
         } catch (err) {
           errors.push(`dist/sw.js CORE_CHUNK_URLS is invalid JSON (${err.message})`);
+        }
+      }
+      const trailChunksMatch = distSwContent.match(/\bTRAIL_CODE_CHUNK_URLS\s*=\s*(\[[^\]]*\])/);
+      if (trailChunksMatch) {
+        try {
+          const trailChunkUrls = JSON.parse(trailChunksMatch[1]);
+          for (const chunkUrl of trailChunkUrls) {
+            const relChunk = String(chunkUrl).replace(/^\/+/, '');
+            const fullChunk = path.join(distDir, relChunk);
+            if (!fs.existsSync(fullChunk) || !fs.statSync(fullChunk).isFile()) {
+              errors.push(`dist/sw.js TRAIL_CODE_CHUNK_URLS references missing asset: ${chunkUrl}`);
+            } else if (fs.statSync(fullChunk).size === 0) {
+              errors.push(
+                `dist/sw.js TRAIL_CODE_CHUNK_URLS references empty asset (0 bytes): ${chunkUrl}`
+              );
+            }
+          }
+        } catch (err) {
+          errors.push(`dist/sw.js TRAIL_CODE_CHUNK_URLS is invalid JSON (${err.message})`);
         }
       }
       if (publicSwPath && fs.existsSync(publicSwPath)) {
@@ -350,6 +414,24 @@ export function verifyDistDirectory({
           } else if (fs.statSync(fullTarget).size === 0) {
             errors.push(`dist/sw.js SHELL_URLS references empty asset (0 bytes): ${shellUrl}`);
           }
+        }
+        const installPrecacheSet = new Set([...shellUrls, ...parsedCoreChunkUrls]);
+        for (const precacheUrl of installPrecacheSet) {
+          const cleanUrl = String(precacheUrl).split(/[?#]/)[0];
+          const relTarget = cleanUrl === '/' ? 'index.html' : cleanUrl.replace(/^\/+/, '');
+          const fullTarget = path.join(distDir, relTarget);
+          if (fs.existsSync(fullTarget) && fs.statSync(fullTarget).isFile()) {
+            installPrecacheGzipBytes += zlib.gzipSync(fs.readFileSync(fullTarget)).byteLength;
+          }
+        }
+        if (
+          typeof maxInstallPrecacheGzipBytes === 'number' &&
+          maxInstallPrecacheGzipBytes > 0 &&
+          installPrecacheGzipBytes > maxInstallPrecacheGzipBytes
+        ) {
+          errors.push(
+            `dist/sw.js install precache gzipped size (${(installPrecacheGzipBytes / 1024).toFixed(2)} KiB across ${installPrecacheSet.size} asset(s)) exceeds the ${(maxInstallPrecacheGzipBytes / 1024).toFixed(0)} KiB budget.`
+          );
         }
       }
     }
@@ -443,7 +525,7 @@ export function verifyDistDirectory({
     }
   }
 
-  return { errors, optimizedCount, initialJsGzipBytes };
+  return { errors, optimizedCount, initialJsGzipBytes, installPrecacheGzipBytes };
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === import.meta.filename) {

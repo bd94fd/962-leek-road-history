@@ -5,7 +5,7 @@ import { pathToFileURL } from 'node:url';
 import vm from 'node:vm';
 import { act, render, waitFor } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { collectCorePrecacheChunks } from '../../vite.config';
+import { collectAppShellPrecacheAssets, collectTrailCodePrecacheChunks } from '../../vite.config';
 import { AudioTourProvider, useAudioTour } from '../contexts/AudioTourContext';
 import { AudioTourShellProvider } from '../contexts/AudioTourShellProvider';
 import imageVariantsJson from '../data/imageVariants.json';
@@ -244,6 +244,28 @@ describe('Wave 41 — Offline Trail Caching, Initial JS Budget Gate & CI Hardeni
     try {
       const verified = await verifyStoredOfflineTrails();
       expect(verified).toEqual(['village-lanes']);
+      // Incomplete canal-waterfront record must be pruned from localStorage
+      const remaining = JSON.parse(
+        window.localStorage.getItem('bucknall-archive:offline-trails:v1') ?? '{}'
+      ) as Record<string, unknown>;
+      expect(Object.keys(remaining)).toEqual(['village-lanes']);
+
+      // When Cache API throws or is unavailable, verifyStoredOfflineTrails must return []
+      Object.defineProperty(globalThis, 'caches', {
+        configurable: true,
+        value: {
+          open: vi.fn(async () => {
+            throw new Error('Cache storage unavailable');
+          }),
+        },
+      });
+      expect(await verifyStoredOfflineTrails()).toEqual([]);
+
+      Object.defineProperty(globalThis, 'caches', {
+        configurable: true,
+        value: undefined,
+      });
+      expect(await verifyStoredOfflineTrails()).toEqual([]);
     } finally {
       Object.defineProperty(globalThis, 'caches', {
         configurable: true,
@@ -252,12 +274,58 @@ describe('Wave 41 — Offline Trail Caching, Initial JS Budget Gate & CI Hardeni
     }
   });
 
-  it('Part 1.4: collectCorePrecacheChunks walks transitive static ES imports and CSS dependencies', () => {
+  it('Part 1.3b: collectTrailOfflineAssetUrls prefers AVIF story heroes & map plates when AVIF is supported', async () => {
+    const originalImage = globalThis.Image;
+    class AvifSuccessImage {
+      width = 1;
+      height = 1;
+      onload: (() => void) | null = null;
+      onerror: (() => void) | null = null;
+      set src(_val: string) {
+        queueMicrotask(() => this.onload?.());
+      }
+    }
+    vi.stubGlobal('Image', AvifSuccessImage);
+    vi.resetModules();
+
+    try {
+      const { collectTrailOfflineAssetUrls: collectWithAvif } = await import(
+        '../utils/offlineTrails'
+      );
+      const urls = await collectWithAvif('trains-canal');
+      expect(urls.length).toBeGreaterThan(0);
+      expect(urls.some((u) => u.endsWith('.avif'))).toBe(true);
+      const variantsMap = imageVariantsJson as Record<
+        string,
+        { full?: string; avif?: { full?: string } }
+      >;
+      for (const plate of [
+        'osm_corridor_overview.png',
+        'nls_1888_1913_os_six_inch_2nd_ed_corridor.png',
+        'nls_1898_1900_os_25inch_staffs_xii_14_corridor.png',
+      ]) {
+        const expectedPlate = variantsMap[plate]?.avif?.full ?? variantsMap[plate]?.full;
+        expect(urls).toContain(expectedPlate);
+      }
+    } finally {
+      vi.stubGlobal('Image', originalImage);
+      vi.resetModules();
+    }
+  });
+
+  it('Part 1.4: collectAppShellPrecacheAssets collects index.html JS/CSS and collectTrailCodePrecacheChunks walks transitive trail code dependencies', () => {
     const tmpDist = fs.mkdtempSync(path.join(os.tmpdir(), 'wave41-precache-'));
     tempDirs.push(tmpDist);
     const assetsDir = path.join(tmpDist, 'assets');
     fs.mkdirSync(assetsDir, { recursive: true });
 
+    fs.writeFileSync(
+      path.join(tmpDist, 'index.html'),
+      '<!doctype html><html><head><link rel="stylesheet" href="/assets/index-css111.css"><link rel="modulepreload" href="/assets/react-vendor-222.js"><script type="module" src="/assets/index-js333.js"></script></head><body><div id="root"></div></body></html>'
+    );
+    fs.writeFileSync(path.join(assetsDir, 'index-css111.css'), 'body{margin:0}');
+    fs.writeFileSync(path.join(assetsDir, 'react-vendor-222.js'), 'export const r = 1;');
+    fs.writeFileSync(path.join(assetsDir, 'index-js333.js'), 'export const i = 1;');
     fs.writeFileSync(
       path.join(assetsDir, 'HistoricMapTab-aaa111.js'),
       'import{a}from"./mapData-bbb222.js";import"./HistoricMapTab-ccc333.css";const lazy=()=>import("./TimelineTab-zzz999.js");export{a,lazy};'
@@ -272,30 +340,47 @@ describe('Wave 41 — Offline Trail Caching, Initial JS Budget Gate & CI Hardeni
       'export { x } from "./sources-eee555.js";'
     );
     fs.writeFileSync(path.join(assetsDir, 'sources-eee555.js'), 'export const x = 1;');
+    fs.writeFileSync(path.join(assetsDir, 'AppModals-fff666.js'), 'export const m = 1;');
+    fs.writeFileSync(path.join(assetsDir, 'AudioTourContext-ggg777.js'), 'export const ac = 1;');
     fs.writeFileSync(path.join(assetsDir, 'TimelineTab-zzz999.js'), 'export const t = 2;');
 
-    const chunks = collectCorePrecacheChunks(tmpDist);
-    expect(chunks).toEqual([
+    const appShellChunks = collectAppShellPrecacheAssets(tmpDist);
+    expect(appShellChunks).toEqual([
+      '/assets/index-css111.css',
+      '/assets/index-js333.js',
+      '/assets/react-vendor-222.js',
+    ]);
+    expect(appShellChunks).not.toContain('/assets/HistoricMapTab-aaa111.js');
+
+    const trailChunks = collectTrailCodePrecacheChunks(tmpDist);
+    expect(trailChunks).toEqual([
+      '/assets/AppModals-fff666.js',
+      '/assets/AudioTourContext-ggg777.js',
       '/assets/HistoricMapTab-aaa111.js',
       '/assets/HistoricMapTab-ccc333.css',
       '/assets/leaflet-extra-ddd444.css',
       '/assets/mapData-bbb222.js',
       '/assets/sources-eee555.js',
     ]);
-    expect(chunks).not.toContain('/assets/TimelineTab-zzz999.js');
+    expect(trailChunks).not.toContain('/assets/TimelineTab-zzz999.js');
   });
 
-  it('Part 1.5: public/sw.js falls back by image stem when AVIF or alternate-width lookup misses offline', async () => {
+  it('Part 1.5: public/sw.js prefers requested extension on stem fallback and falls back to alternate format when missing', async () => {
     const swSource = fs
       .readFileSync(path.resolve(ROOT, 'public/sw.js'), 'utf8')
       .replaceAll('__BUILD_CACHE_VERSION__', 'abc123456789');
 
     const listeners = new Map<string, (event: unknown) => void>();
     const savedWebpResponse = { ok: true, status: 200, variant: 'cached-webp-800w' };
+    const savedAvifResponse = { ok: true, status: 200, variant: 'cached-avif-800w' };
     const savedMap = new Map<string, unknown>([
       [
         'https://example.org/images/optimized/commons_1962_bucknall_northwood_station.800w.12345678.webp',
         savedWebpResponse,
+      ],
+      [
+        'https://example.org/images/optimized/commons_1962_bucknall_northwood_station.800w.87654321.avif',
+        savedAvifResponse,
       ],
     ]);
     const imageMap = new Map<string, unknown>();
@@ -344,7 +429,8 @@ describe('Wave 41 — Offline Trail Caching, Initial JS Budget Gate & CI Hardeni
     const fetchHandler = listeners.get('fetch');
     expect(fetchHandler).toBeDefined();
 
-    let responsePromise: Promise<unknown> | null = null;
+    // 1. Requesting .avif prefers the cached .avif stem over .webp
+    let avifPromise: Promise<unknown> | null = null;
     fetchHandler?.({
       request: {
         method: 'GET',
@@ -352,13 +438,29 @@ describe('Wave 41 — Offline Trail Caching, Initial JS Budget Gate & CI Hardeni
         url: 'https://example.org/images/optimized/commons_1962_bucknall_northwood_station.480w.b36991b4.avif',
       },
       respondWith: (p: Promise<unknown>) => {
-        responsePromise = p;
+        avifPromise = p;
       },
       waitUntil: () => {},
     });
+    expect(await avifPromise).toBe(savedAvifResponse);
 
-    const result = await responsePromise;
-    expect(result).toBe(savedWebpResponse);
+    // 2. When .avif is absent from cache, .avif request falls back to cached .webp stem
+    savedMap.delete(
+      'https://example.org/images/optimized/commons_1962_bucknall_northwood_station.800w.87654321.avif'
+    );
+    let fallbackPromise: Promise<unknown> | null = null;
+    fetchHandler?.({
+      request: {
+        method: 'GET',
+        mode: 'no-cors',
+        url: 'https://example.org/images/optimized/commons_1962_bucknall_northwood_station.480w.b36991b4.avif',
+      },
+      respondWith: (p: Promise<unknown>) => {
+        fallbackPromise = p;
+      },
+      waitUntil: () => {},
+    });
+    expect(await fallbackPromise).toBe(savedWebpResponse);
   });
 
   it('Part 2: enforces deferred imports in App.tsx, ExploreTab.tsx, ResponsivePicture.tsx, and 130 kB gzip budget in check-dist.mjs', async () => {
@@ -429,22 +531,37 @@ describe('Wave 41 — Offline Trail Caching, Initial JS Budget Gate & CI Hardeni
     fs.writeFileSync(path.join(tmpDist, 'images/optimized/sample.webp'), 'ok');
     fs.writeFileSync(
       path.join(tmpDist, 'index.html'),
-      '<!doctype html><html><head><script type="module" src="/assets/index-abc.js"></script></head><body><div id="root"></div></body></html>'
+      '<!doctype html><html><head><link rel="stylesheet" href="/assets/index-css.css"><script type="module" src="/assets/index-abc.js"></script></head><body><div id="root"></div></body></html>'
     );
+    fs.writeFileSync(path.join(tmpDist, 'assets/index-css.css'), 'body{color:#111}');
     fs.writeFileSync(
       path.join(tmpDist, 'assets/index-abc.js'),
       'console.log("Audio tour mini-player");'
+    );
+    fs.writeFileSync(
+      path.join(tmpDist, 'sw.js'),
+      "const APP_CACHE = 'bucknall-archive-app-abcdef012345';\nconst SHELL_URLS = ['/index.html'];\nconst CORE_CHUNK_URLS = [\"/assets/index-abc.js\"];\nconst TRAIL_CODE_CHUNK_URLS = [];\n"
     );
 
     const result = verifyDistDirectory({
       distDir: tmpDist,
       publicHeadersPath: null,
+      publicSwPath: null,
       requirePrerender: false,
       requirePwaAssets: false,
       maxInitialJsGzipBytes: 10,
+      maxInstallPrecacheGzipBytes: 10,
     });
     expect(result.errors.some((e: string) => e.includes('exceeds the'))).toBe(true);
     expect(result.errors.some((e: string) => e.includes('leaked AudioTourMiniPlayer'))).toBe(true);
+    expect(
+      result.errors.some((e: string) =>
+        e.includes('CORE_CHUNK_URLS is missing dist/index.html stylesheet: /assets/index-css.css')
+      )
+    ).toBe(true);
+    expect(result.errors.some((e: string) => e.includes('install precache gzipped size'))).toBe(
+      true
+    );
   });
 
   it('Part 3: adds wrangler.jsonc, codifies CI gate guidance, and hardens all GitHub Actions workflows', () => {

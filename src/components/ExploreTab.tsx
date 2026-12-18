@@ -32,13 +32,12 @@ import { getExploreMediaEntry } from '../utils/exploreMedia';
 import type { HashWalkProximity, TabId } from '../utils/hashState';
 import { shouldUseArchivalMatte } from '../utils/mediaFraming';
 import { prefersReducedMotion } from '../utils/motion';
-import { useOfflineTrailStatus } from '../utils/offlineTrailStatus';
+import { type OfflineTrailStatus, useOfflineTrailStatus } from '../utils/offlineTrailStatus';
 import { useOnlineStatus } from '../utils/onlineStatus';
 import { buildMultiStopWalkingDirectionsUrl } from '../utils/walkingDirectionsUrl';
 import type { WalkingProximityBand } from '../utils/walkingDistance';
 import { useWalkPassport } from '../utils/walkPassport';
 import { EmptyFilterState } from './EmptyFilterState';
-import { OfflineStatusBanner } from './OfflineStatusBanner';
 import { ResponsivePicture } from './ResponsivePicture';
 import { SearchInput } from './SearchInput';
 
@@ -82,6 +81,7 @@ interface ExploreTabProps {
   onSelectAdventure?: (adventureId: WalkingAdventureId | null) => void;
   proximityFilter?: HashWalkProximity;
   onProximityFilterChange?: (band: HashWalkProximity) => void;
+  offlineTrailStatus?: OfflineTrailStatus;
 }
 
 const PROXIMITY_FILTERS: { id: ProximityFilter; label: string }[] = [
@@ -134,6 +134,7 @@ export default function ExploreTab({
   onSelectAdventure,
   proximityFilter: controlledProximityFilter,
   onProximityFilterChange,
+  offlineTrailStatus: externalOfflineTrailStatus,
 }: ExploreTabProps) {
   const [internalSelectedAdventure, setInternalSelectedAdventure] =
     useState<WalkingAdventureId | null>(initialAdventureId);
@@ -280,7 +281,9 @@ export default function ExploreTab({
   } = useWalkPassport();
 
   const isOnline = useOnlineStatus();
-  const { savingTrailId, offlineError, saveTrail, isTrailSaved } = useOfflineTrailStatus();
+  const fallbackOfflineTrailStatus = useOfflineTrailStatus();
+  const { savingTrailId, offlineError, saveTrail, isTrailSaved } =
+    externalOfflineTrailStatus ?? fallbackOfflineTrailStatus;
 
   const handleDownloadWalkthrough = async (
     walkthrough: WalkthroughSummary,
@@ -1021,12 +1024,6 @@ export default function ExploreTab({
             );
           })}
         </div>
-        {!isOnline && (
-          <OfflineStatusBanner
-            compact
-            message="Offline mode active. Saved trails and cached local stories open without mobile signal."
-          />
-        )}
         {offlineError && (
           <p role="status" aria-live="polite" className="text-xs text-potteries-brick font-medium">
             {offlineError}

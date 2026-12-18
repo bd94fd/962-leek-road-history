@@ -4,17 +4,31 @@ const SAVED_TRAIL_CACHE = 'bucknall-archive-saved-trails-v1';
 const MAX_IMAGE_CACHE_ENTRIES = 150;
 const SHELL_URLS = ['/index.html'];
 const CORE_CHUNK_URLS = /* __PRECACHE_CORE_CHUNKS__ */ [];
+const TRAIL_CODE_CHUNK_URLS = /* __PRECACHE_TRAIL_CHUNKS__ */ [];
+
+async function fetchAndPut(cache, assetUrl) {
+  const response = await fetch(assetUrl);
+  if (!response?.ok) {
+    throw new Error(`Failed to precache ${assetUrl}`);
+  }
+  await cache.put(assetUrl, response.clone ? response.clone() : response);
+}
 
 self.addEventListener('install', (event) => {
-  const precacheUrls = Array.isArray(CORE_CHUNK_URLS)
-    ? [...new Set([...SHELL_URLS, ...CORE_CHUNK_URLS])]
-    : SHELL_URLS;
+  const coreUrls = Array.isArray(CORE_CHUNK_URLS)
+    ? [...new Set(CORE_CHUNK_URLS)].filter((url) => !SHELL_URLS.includes(url))
+    : [];
   event.waitUntil(
-    caches
-      .open(APP_CACHE)
-      .then((cache) => cache.addAll(precacheUrls))
-      .then(() => self.skipWaiting())
-      .catch(() => self.skipWaiting())
+    (async () => {
+      const cache = await caches.open(APP_CACHE);
+      // Require every shell entry (/index.html) to cache cleanly before activating
+      for (const shellUrl of SHELL_URLS) {
+        await fetchAndPut(cache, shellUrl);
+      }
+      // Cache app-shell JS/CSS chunks independently so one transient blip never drops the rest
+      await Promise.allSettled(coreUrls.map((chunkUrl) => fetchAndPut(cache, chunkUrl)));
+      await self.skipWaiting();
+    })()
   );
 });
 
@@ -78,6 +92,38 @@ self.addEventListener('message', (event) => {
           failedCount += 1;
         }
       }
+      // Also warm build-stamped map/story/audio trail code chunks into APP_CACHE
+      const trailCodeUrls = Array.isArray(TRAIL_CODE_CHUNK_URLS)
+        ? [
+            ...new Set(
+              TRAIL_CODE_CHUNK_URLS.filter((raw) => {
+                if (typeof raw !== 'string') return false;
+                try {
+                  const parsed = new URL(raw, self.location.origin);
+                  return (
+                    parsed.origin === self.location.origin && isHashedAppAsset(parsed.pathname)
+                  );
+                } catch {
+                  return false;
+                }
+              })
+            ),
+          ]
+        : [];
+      if (trailCodeUrls.length > 0) {
+        try {
+          const appCache = await caches.open(APP_CACHE);
+          await Promise.allSettled(
+            trailCodeUrls.map(async (chunkUrl) => {
+              const existing = await appCache.match(chunkUrl);
+              if (existing) return;
+              await fetchAndPut(appCache, chunkUrl);
+            })
+          );
+        } catch {
+          // Non-fatal: saved trail images remain cached in SAVED_TRAIL_CACHE
+        }
+      }
       replyTarget?.postMessage?.({
         type: 'PRECACHE_TRAIL_RESULT',
         trailId,
@@ -122,17 +168,19 @@ function getOptimizedImageStemPrefix(pathname) {
 async function findCachedImageByStem(pathname) {
   const stemPrefix = getOptimizedImageStemPrefix(pathname);
   if (!stemPrefix) return null;
+  const lastDotIdx = pathname.lastIndexOf('.');
+  const preferredExt = lastDotIdx > 0 ? pathname.slice(lastDotIdx).toLowerCase() : '.webp';
 
+  let fallbackMatch = null;
   for (const cacheName of [SAVED_TRAIL_CACHE, IMAGE_CACHE]) {
     const cache = await caches.open(cacheName);
     const keys = await cache.keys();
-    let fallbackMatch = null;
     for (const key of keys) {
       try {
         const keyUrl = new URL(typeof key === 'string' ? key : key.url, self.location.origin);
         if (keyUrl.origin !== self.location.origin) continue;
         if (!keyUrl.pathname.startsWith(stemPrefix)) continue;
-        if (keyUrl.pathname.endsWith('.webp')) {
+        if (keyUrl.pathname.toLowerCase().endsWith(preferredExt)) {
           const hit = await cache.match(key);
           if (hit) return hit;
         } else if (!fallbackMatch) {
@@ -142,10 +190,9 @@ async function findCachedImageByStem(pathname) {
         // Ignore malformed cache keys
       }
     }
-    if (fallbackMatch) return fallbackMatch;
   }
 
-  return null;
+  return fallbackMatch;
 }
 
 function isRevalidatedMetadataAsset(pathname) {
@@ -235,16 +282,24 @@ self.addEventListener('fetch', (event) => {
       caches.open(APP_CACHE).then((cache) =>
         cache.match(request).then((cached) => {
           if (cached) return cached;
-          return fetch(request).then((response) => {
-            if (response?.ok) {
-              const copy = response.clone();
-              const cacheWrite = cache.put(request, copy).catch(() => {});
-              if (typeof event.waitUntil === 'function') {
-                event.waitUntil(cacheWrite);
+          return fetch(request)
+            .then((response) => {
+              if (response?.ok) {
+                const copy = response.clone();
+                const cacheWrite = cache.put(request, copy).catch(() => {});
+                if (typeof event.waitUntil === 'function') {
+                  event.waitUntil(cacheWrite);
+                }
               }
-            }
-            return response;
-          });
+              return response;
+            })
+            .catch(
+              () =>
+                new Response('Offline', {
+                  status: 503,
+                  headers: { 'Content-Type': 'text/plain; charset=utf-8' },
+                })
+            );
         })
       )
     );
@@ -274,10 +329,10 @@ self.addEventListener('fetch', (event) => {
                   }
                   return response;
                 })
-                .catch(async (err) => {
+                .catch(async () => {
                   const stemFallback = await findCachedImageByStem(url.pathname);
                   if (stemFallback) return stemFallback;
-                  throw err;
+                  return new Response('', { status: 504 });
                 });
             })
           );

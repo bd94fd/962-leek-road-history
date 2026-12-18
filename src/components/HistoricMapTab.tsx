@@ -82,6 +82,7 @@ import { SOURCES } from '../data/sources';
 import type { GalleryItem } from '../data/types';
 import { WALKTHROUGH_SUMMARIES } from '../data/walkthroughsIndex';
 import { useRecordFocusHandoff } from '../hooks/useRecordFocusHandoff';
+import { detectAvifSupport, getCachedAvifSupport } from '../utils/avifSupport';
 import { copyTextToClipboard } from '../utils/citationFormat';
 import { downloadTextFile } from '../utils/dataExport';
 import {
@@ -90,6 +91,7 @@ import {
   DEFAULT_SPLIT_PERCENT,
   type MapUrlParams,
 } from '../utils/hashState';
+import { resolveLocalPlateVariantUrl } from '../utils/localPlateUrl';
 import {
   clusterProjectedPins,
   computeSpiderfyPositions,
@@ -151,7 +153,6 @@ import { CopyActionButton } from './CopyActionButton';
 import { EmptyFilterState } from './EmptyFilterState';
 import HistoricMapPrintSummary from './HistoricMapPrintSummary';
 import { MapStatusBanner } from './MapStatusBanner';
-import { OfflineStatusBanner } from './OfflineStatusBanner';
 import { PlateTriggerButton } from './PlateTriggerButton';
 import { PrintModeContext } from './PrintModeContext';
 import { ResponsivePicture } from './ResponsivePicture';
@@ -179,6 +180,8 @@ interface HistoricMapTabProps {
   initialMapParams?: MapUrlParams;
   onMapStateChange?: (params: MapUrlParams, replace?: boolean) => void;
   onSelectLandmarkId?: (landmarkId: string | null) => void;
+  onTileModeChange?: (mode: 'live' | 'local') => void;
+  forceLocalPlatesNonce?: number;
 }
 
 type MeasureMode = 'off' | 'distance' | 'area';
@@ -189,7 +192,7 @@ const COMPARISON_WMS_PANE = 'comparisonWmsPane';
 
 function resolveLocalPlateFileUrl(imageFile: string): string {
   const item = GALLERY_BY_FILE.get(imageFile);
-  return item?.variant?.full ?? `/images/${imageFile}`;
+  return resolveLocalPlateVariantUrl(item?.variant, imageFile, getCachedAvifSupport() === true);
 }
 
 function createLocalPlateOverlay(
@@ -705,6 +708,8 @@ function HistoricMapTab({
   initialMapParams,
   onMapStateChange,
   onSelectLandmarkId,
+  onTileModeChange,
+  forceLocalPlatesNonce = 0,
 }: HistoricMapTabProps) {
   const isPrinting = useContext(PrintModeContext);
   const { spottedIds, isSpotted, toggleSpotted } = useWalkPassport();
@@ -728,6 +733,21 @@ function HistoricMapTab({
   const [tileMode, setTileMode] = useState<'live' | 'local'>(
     initialMapParams?.tileMode ?? (isOnline ? 'live' : 'local')
   );
+
+  // Warm cached AVIF support probe on mount so local plate overlays prefer AVIF when supported
+  useEffect(() => {
+    void detectAvifSupport();
+  }, []);
+
+  useEffect(() => {
+    onTileModeChange?.(tileMode);
+  }, [onTileModeChange, tileMode]);
+
+  useEffect(() => {
+    if (forceLocalPlatesNonce > 0) {
+      setTileMode('local');
+    }
+  }, [forceLocalPlatesNonce]);
   const [comparisonMode, setComparisonMode] = useState<ComparisonMode>(
     initialMapParams?.comparisonMode ?? 'fade'
   );
@@ -4291,16 +4311,6 @@ function HistoricMapTab({
             </button>
           </div>
         </div>
-      )}
-
-      {/* Offline Status Banner with Immediate Local Archival Plates Option */}
-      {!isOnline && (
-        <OfflineStatusBanner
-          compact
-          message="You are offline. Local archival OS plates and all corridor landmarks remain available."
-          actionLabel={tileMode === 'live' ? 'Use Local Plates' : undefined}
-          onAction={tileMode === 'live' ? () => setTileMode('local') : undefined}
-        />
       )}
 
       {/* Dismissible Coordinate Lookup Pin Card */}

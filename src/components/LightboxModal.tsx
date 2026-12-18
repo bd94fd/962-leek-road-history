@@ -31,6 +31,7 @@ import { findComparisonForFile } from '../data/comparisonPairs';
 import { GALLERY_BY_FILE } from '../data/galleryData';
 import { LANDMARK_INDEX_BY_ID } from '../data/landmarkIndex';
 import type { GalleryItem } from '../data/types';
+import { detectAvifSupport, getCachedAvifSupport, markAvifSupported } from '../utils/avifSupport';
 import {
   type CitationStyle,
   copyTextToClipboard,
@@ -83,36 +84,6 @@ function shouldSkipNeighborPreload(): boolean {
   if (connection.saveData) return true;
   if (connection.effectiveType && SLOW_EFFECTIVE_TYPES.has(connection.effectiveType)) return true;
   return false;
-}
-
-const AVIF_PROBE_DATA_URI =
-  'data:image/avif;base64,AAAAIGZ0eXBhdmlmAAAAAGF2aWZtaWYxbWlhZk1BMUIAAADybWV0YQAAAAAAAAAoaGRscgAAAAAAAAAAcGljdAAAAAAAAAAAAAAAAGxpYmF2aWYAAAAADnBpdG0AAAAAAAEAAAAeaWxvYwAAAABEAAABAAEAAAABAAABGgAAAB0AAAAoaWluZgAAAAAAAQAAABppbmZlAgAAAAABAABhdjAxQ29sb3IAAAAAamlwcnAAAABLaXBjbwAAABRpc3BlAAAAAAAAAAEAAAABAAAAEHBpeGkAAAAAAwgICAAAAAxhdjFDgQ0MAAAAABNjb2xybmNseAACAAIAAYAAAAAXaXBtYQAAAAAAAAABAAEEAQKDBAAAACVtZGF0EgAKCBgANogQEAwgMg8f8D///8WfJJB8+8k=';
-
-let cachedAvifSupport: boolean | null = null;
-let avifProbePromise: Promise<boolean> | null = null;
-
-function detectAvifSupport(): Promise<boolean> {
-  if (cachedAvifSupport !== null) {
-    return Promise.resolve(cachedAvifSupport);
-  }
-  if (typeof window === 'undefined' || typeof Image === 'undefined') {
-    return Promise.resolve(false);
-  }
-  if (!avifProbePromise) {
-    avifProbePromise = new Promise<boolean>((resolve) => {
-      const probe = new Image();
-      probe.onload = () => {
-        cachedAvifSupport = probe.width > 0 && probe.height > 0;
-        resolve(cachedAvifSupport);
-      };
-      probe.onerror = () => {
-        cachedAvifSupport = false;
-        resolve(false);
-      };
-      probe.src = AVIF_PROBE_DATA_URI;
-    });
-  }
-  return avifProbePromise;
 }
 
 function selectNeighborPreloadUrl(
@@ -624,8 +595,9 @@ export const LightboxModal = memo(function LightboxModal({
         }
       };
 
-      if (cachedAvifSupport !== null) {
-        startPreload(cachedAvifSupport);
+      const cached = getCachedAvifSupport();
+      if (cached !== null) {
+        startPreload(cached);
       } else {
         void detectAvifSupport().then(startPreload);
       }
@@ -979,7 +951,7 @@ export const LightboxModal = memo(function LightboxModal({
                   onLoad={(event) => {
                     const activeSrc = event.currentTarget.currentSrc || event.currentTarget.src;
                     if (activeSrc.includes('.avif')) {
-                      cachedAvifSupport = true;
+                      markAvifSupported();
                     }
                     setFailedFile(null);
                     setLoadedFile(item.file);

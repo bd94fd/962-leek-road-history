@@ -8,7 +8,7 @@ export interface OfflineStatusBannerProps {
 }
 
 export function OfflineStatusBanner({
-  message = 'You are offline. Saved trails, stories, and local archival map plates remain ready.',
+  message = 'You are offline. Previously viewed pages and cached assets remain available.',
   actionLabel,
   onAction,
   compact = false,
