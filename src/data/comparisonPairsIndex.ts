@@ -126,15 +126,6 @@ export function getComparisonPairLabel(pairId: string): string {
 }
 
 /**
- * Returns the first matching comparison pair ID for a given Historic Map landmark ID.
- */
-export function findComparisonIdForLandmark(landmarkId: string): string | undefined {
-  return Object.hasOwn(COMPARISON_PAIR_ID_BY_LANDMARK, landmarkId)
-    ? COMPARISON_PAIR_ID_BY_LANDMARK[landmarkId]
-    : undefined;
-}
-
-/**
  * Returns all matching comparison pair IDs for a given Historic Map landmark ID.
  */
 export function findComparisonIdsForLandmark(landmarkId: string): readonly string[] {

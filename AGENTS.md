@@ -3,7 +3,7 @@
 This file documents the local verification gate, pre-commit hooks, repair scripts, and cross-file archive invariants enforced by CI (`.github/workflows/ci.yml`).
 
 ## Runtime & Setup
-- **Node.js:** Pin to Node.js 22 LTS (`>=22.13.0`, declared in `.nvmrc` and `package.json#engines`).
+- **Node.js:** Pin to Node.js 22 LTS (`>=22.18.0`, declared in `.nvmrc` and `package.json#engines`).
 - **Install dependencies:** `npm ci` (or `npm install`, which automatically configures Husky git hooks via `npm run prepare`).
 
 ## Full Local CI Gate (100% Offline)
@@ -21,9 +21,10 @@ npm run verify
 5. `npm run check:links` — Offline HTTPS URL, markdown link, and checklist reference validation.
 6. `npm run check:archive` — Validate `SourceId` references, forbidden domains, 41-bay terrace geometry, EPC/HMLR invariants, video parity, and `README.md` / `DESIGN.md` / `AGENTS.md` parity.
 7. `npm run check:tokens` — Enforce Tailwind v4 `@theme` archival colour tokens and 3-tier elevation utilities across `src/` and `index.html`.
-8. `npm test` — Run the Vitest unit, security, export, and UI test suite.
-9. `npm run build:bundle` — Run `vite build` followed by `node scripts/prerender-landing.mjs` (standalone `npm run build` also runs `validate:records` and `typecheck` first).
-10. `npm run check:dist` — Verify production `dist/` output (`dist/index.html`, `dist/_headers`, `dist/sw.js`, `dist/manifest.webmanifest`, preload `imagesrcset` targets, non-empty `dist/images/optimized/`, and zero leaked raw `.png`/`.jpg`/`.jpeg` files in `dist/images/`).
+8. `npm run check:exports` — Statically verify that every runtime export in production `src/` modules has at least one non-test caller (preventing dead or test-only exports).
+9. `npm test` — Run the Vitest unit, security, export, and UI test suite.
+10. `npm run build:bundle` — Run `vite build` followed by `node scripts/prerender-landing.mjs` (standalone `npm run build` also runs `validate:records` and `typecheck` first).
+11. `npm run check:dist` — Verify production `dist/` output (`dist/index.html`, `dist/_headers`, `dist/sw.js`, `dist/manifest.webmanifest`, preload `imagesrcset` targets, non-empty `dist/images/optimized/`, and zero leaked raw `.png`/`.jpg`/`.jpeg` files in `dist/images/`).
 
 ## Pre-Commit Hooks
 - Husky (`.husky/pre-commit`) runs `npx --no-install lint-staged`, which runs `biome check --error-on-warnings --no-errors-on-unmatched` on staged `.ts`, `.tsx`, `.mjs`, `.js`, `.json`, and `.css` files.

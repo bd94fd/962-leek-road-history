@@ -10,7 +10,7 @@ import OverviewTab from '../components/OverviewTab';
 import TerraceTab from '../components/TerraceTab';
 import TimelineTab from '../components/TimelineTab';
 import { GALLERY_ITEMS } from '../data/galleryData';
-import { GUIDED_TOUR_STOPS } from '../data/mapData';
+import { GUIDED_TOURS } from '../data/mapData';
 import { AUDIT_CORRECTIONS, GEOLOGY_SOURCE_IDS, KEY_FACTS, VIDEOS } from '../data/overviewData';
 import { OVERVIEW_SOURCES } from '../data/overviewSources';
 import { SOURCES } from '../data/sources';
@@ -153,9 +153,10 @@ describe('Wave 1 — Area 3: Zero idle print prefetch & Print Dossier completene
 });
 
 describe('Wave 1 — Area 4: Guided Tour 1-indexed deep links, Georgian era & URL hash preservation', () => {
-  it('emits 1-indexed tourStep matching GUIDED_TOUR_STOPS.stepNumber in archiveSearch', () => {
-    const firstStop = GUIDED_TOUR_STOPS[0];
-    const lastStop = GUIDED_TOUR_STOPS[GUIDED_TOUR_STOPS.length - 1];
+  it('emits 1-indexed tourStep matching guided tour stop stepNumber in archiveSearch', () => {
+    const guidedTourStops = GUIDED_TOURS[0].stops;
+    const firstStop = guidedTourStops[0];
+    const lastStop = guidedTourStops[guidedTourStops.length - 1];
 
     const firstHits = searchArchive(firstStop.title)
       .flatMap((g) => g.hits)
@@ -169,7 +170,7 @@ describe('Wave 1 — Area 4: Guided Tour 1-indexed deep links, Georgian era & UR
       .filter((r) => r.section === 'Map · Guided Tours' && r.tourStep !== undefined);
     expect(lastHits.length).toBeGreaterThan(0);
     expect(lastHits[0].tourStep).toBe(lastStop.stepNumber);
-    expect(lastHits[0].tourStep).toBe(GUIDED_TOUR_STOPS.length);
+    expect(lastHits[0].tourStep).toBe(guidedTourStops.length);
   });
 
   it('supports Georgian era and DEFAULT_HISTORIC_OPACITY (65) in hashState round-trips', () => {

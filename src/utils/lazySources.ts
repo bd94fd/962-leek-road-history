@@ -7,10 +7,6 @@ export type SourceMap = Partial<Record<SourceId, SourceRecord>>;
 let cachedAllSources: SourceMap | null = null;
 let loadPromise: Promise<SourceMap> | null = null;
 
-export function getCachedAllSources(): SourceMap | null {
-  return cachedAllSources;
-}
-
 export function loadAllSources(): Promise<SourceMap> {
   if (cachedAllSources) {
     return Promise.resolve(cachedAllSources);

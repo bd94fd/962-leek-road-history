@@ -63,16 +63,10 @@ export const HF_EXPORT_SPLIT_FILES = [
   'map_layers.jsonl',
 ] as const;
 
-export const HF_EXPORT_ALLOWED_FILES = [
-  ...HF_EXPORT_SPLIT_FILES,
-  'README.md',
-  'SHA256SUMS.txt',
-] as const;
-
 export const EXCLUDED_HOMONYM_REGEX =
   /ST6\s*8PE|Norton\s+Green|Ball\s+Lane|Bucknall,\s*(?:Lincolnshire|Lincs|Lindsey)|Horncastle/i;
 
-export function parseGbpAmount(rawPrice: string): number {
+function parseGbpAmount(rawPrice: string): number {
   const match = rawPrice.match(/£\s*([\d,]+)/);
   if (!match) {
     throw new Error(`Unable to parse GBP amount from "${rawPrice}"`);
@@ -84,7 +78,7 @@ export function parseGbpAmount(rawPrice: string): number {
   return parsed;
 }
 
-export function splitTerraceSaleLatest(latest: string): {
+function splitTerraceSaleLatest(latest: string): {
   date: string;
   priceDisplay: string;
   priceGbp: number;
@@ -102,7 +96,7 @@ export function splitTerraceSaleLatest(latest: string): {
   };
 }
 
-export function isVerifiedResidentRecord(rec: TranscriptionRecord): boolean {
+function isVerifiedResidentRecord(rec: TranscriptionRecord): boolean {
   if (
     rec.recordType !== 'resident_attestation' ||
     rec.transcriptionStatus !== 'verified' ||
@@ -116,7 +110,7 @@ export function isVerifiedResidentRecord(rec: TranscriptionRecord): boolean {
   return !EXCLUDED_HOMONYM_REGEX.test(combined);
 }
 
-export function isVerifiedArchiveSlotRecord(rec: TranscriptionRecord): boolean {
+function isVerifiedArchiveSlotRecord(rec: TranscriptionRecord): boolean {
   if (
     rec.recordType !== 'archive_slot' ||
     rec.transcriptionStatus !== 'verified' ||

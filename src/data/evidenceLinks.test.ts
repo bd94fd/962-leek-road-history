@@ -1,13 +1,18 @@
 // @vitest-environment node
 import { describe, expect, it } from 'vitest';
 import {
-  GALLERY_ONLY_FILES,
   HOUSE_GALLERY_FILES,
   RESIDENT_EVIDENCE,
   resolveEvidenceItems,
   TERRACE_EVIDENCE,
   TIMELINE_EVIDENCE,
 } from './evidenceLinks';
+
+const GALLERY_ONLY_FILES: readonly string[] = [
+  'bfa_map_sj898477_coverage.png',
+  'sabre_1960_one_inch.png',
+];
+
 import { GALLERY_BY_FILE, GALLERY_ITEMS } from './galleryData';
 import { RESIDENTS } from './residentsData';
 import { TERRACE_BAYS } from './terraceLedger';

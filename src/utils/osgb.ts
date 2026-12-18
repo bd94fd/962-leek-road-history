@@ -125,7 +125,7 @@ export function wgs84ToOsgb36EastNorth(latDeg: number, lonDeg: number): OsgbEast
  * (e.g. 8-figure `SJ 8982 4771` or 6-figure `SJ 898 477`).
  * Returns `null` if coordinates fall outside the GB National Grid bounds.
  */
-export function formatOsgbGridRef(
+function formatOsgbGridRef(
   easting: number,
   northing: number,
   digits: 6 | 8 | 10 = 8

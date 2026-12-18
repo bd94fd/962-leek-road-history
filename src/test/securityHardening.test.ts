@@ -344,7 +344,7 @@ describe('Security hardening — outbound URL & redirect SSRF guard, stream canc
 
   it('forwards guardOptions in the 3rd argument of fetchWithGuard in resolveTnaRecordHierarchy and propagates fail-closed errors', async () => {
     const { resolveTnaRecordHierarchy } = await importScript('scripts/lib/tna-discovery.mjs');
-    const { createCircuitBreaker, CircuitBreakerOpenError, QuotaError } = await importScript(
+    const { createCircuitBreaker, QuotaError } = await importScript(
       'scripts/lib/firecrawl-guard.mjs'
     );
 
@@ -367,7 +367,7 @@ describe('Security hardening — outbound URL & redirect SSRF guard, stream canc
           timeoutMs: 250,
           sleep: async () => {},
         })
-      ).rejects.toBeInstanceOf(CircuitBreakerOpenError);
+      ).rejects.toMatchObject({ name: 'CircuitBreakerOpenError' });
       expect(customFetch).not.toHaveBeenCalled();
       expect(globalFetchSpy).not.toHaveBeenCalled();
 

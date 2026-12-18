@@ -36,7 +36,7 @@ export const LICENCE_TIER_OPTIONS: readonly { value: LicenceTier; label: string 
  * so representative October 1964 Bert Bentley photographs open the gallery ahead of
  * technical document scans such as `epc_962_leek_road.png`.
  */
-export const FEATURED_GALLERY_LEAD_FILES: readonly string[] = [
+const FEATURED_GALLERY_LEAD_FILES: readonly string[] = [
   'pasttrack_1964_trent_terrace_front.png',
   'pasttrack_1964_trent_terrace_rear.png',
   'pasttrack_1964_bucknall_park_view.png',
@@ -90,7 +90,7 @@ export function getLicenceShortBadge(license: ImageLicense): string {
  * such as `'1883–1894'`, `'c.1950s'`, `'October 1964'`, `'6 June 2017'`, `'2022–2023'`.
  * Returns `null` if no 4-digit year is present.
  */
-export function parseGalleryDateYear(dateText: string): number | null {
+function parseGalleryDateYear(dateText: string): number | null {
   const match = dateText.match(/\b(1[0-9]{3}|20[0-9]{2})s?\b/);
   return match ? Number(match[1]) : null;
 }

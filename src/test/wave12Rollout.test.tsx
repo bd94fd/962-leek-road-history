@@ -1,4 +1,13 @@
-import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
+import {
+  act,
+  cleanup,
+  fireEvent,
+  render,
+  renderHook,
+  screen,
+  waitFor,
+  within,
+} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import axe from 'axe-core';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
@@ -19,7 +28,7 @@ import { GALLERY_BY_FILE, GALLERY_ITEMS } from '../data/galleryData';
 import { getStoriesForAdventure } from '../data/localStories';
 import { SOURCES } from '../data/sources';
 import { searchArchive } from '../utils/archiveSearch';
-import { readSpottedStoryIds, toggleSpottedStory } from '../utils/walkPassport';
+import { readSpottedStoryIds, useWalkPassport } from '../utils/walkPassport';
 
 async function expectNoAxeViolations(container: HTMLElement, rules: string[]) {
   const results = await axe.run(container, {
@@ -212,7 +221,11 @@ describe('Wave 12 Rollout — UI Ergonomics, Sources, Lightbox, Copy, Search & W
     unmount();
 
     // ExploreTab Walk Stamp Book two-step reset + Undo
-    toggleSpottedStory('steam-trains-down-the-road');
+    const { result: passportHook, unmount: unmountPassport } = renderHook(() => useWalkPassport());
+    act(() => {
+      passportHook.current.toggleSpotted('steam-trains-down-the-road');
+    });
+    unmountPassport();
     expect(readSpottedStoryIds()).toContain('steam-trains-down-the-road');
 
     render(

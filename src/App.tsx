@@ -76,7 +76,7 @@ const loadTrailPrintSheet = () => import('./components/TrailPrintSheet');
 const loadChecklistTab = () => import('./components/ChecklistTab');
 const loadSourcesTab = () => import('./components/SourcesTab');
 
-export const PRINT_TAB_LOADERS = [
+const PRINT_TAB_LOADERS = [
   loadPrintDossierView,
   loadOverviewTab,
   loadTimelineTab,

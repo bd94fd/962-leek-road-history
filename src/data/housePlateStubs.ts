@@ -53,7 +53,7 @@ export const RESIDENT_EVIDENCE_STUBS: Record<string, readonly PlateStub[]> = {
  * Lightweight plate stubs for TerraceTab (13 unique plates), validated against
  * src/data/imageManifest.json and src/data/imageVariants.json by scripts/validate-archive.mjs.
  */
-export const TERRACE_PLATE_STUBS_BY_FILE: Record<string, HousePlateStub> = {
+const TERRACE_PLATE_STUBS_BY_FILE: Record<string, HousePlateStub> = {
   'osm_terrace_blocks_zoom.png': {
     file: 'osm_terrace_blocks_zoom.png',
     caption:

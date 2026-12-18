@@ -10,21 +10,19 @@
  * NOT run during offline CI (`npm run verify`).
  */
 import path from 'node:path';
-import { parseArgs as nodeParseArgs } from 'node:util';
 import { canonicalizeUrl } from '../lib/canonical-url.mjs';
-import {
-  defaultFirecrawlPool,
-  FIRECRAWL_MAX_CONCURRENCY,
-  mapWithFirecrawlConcurrency,
-} from '../lib/firecrawl-guard.mjs';
-import {
-  createHttpCache,
-  DEFAULT_CACHE_TTL_SECONDS,
-  DEFAULT_HTTP_CACHE_DIR,
-} from '../lib/http-cache.mjs';
+import { defaultFirecrawlPool, FIRECRAWL_MAX_CONCURRENCY } from '../lib/firecrawl-guard.mjs';
+import { DEFAULT_CACHE_TTL_SECONDS, DEFAULT_HTTP_CACHE_DIR } from '../lib/http-cache.mjs';
 import { filterResearchRecords } from '../lib/ingestion-gate.mjs';
 import { DEFAULT_TNA_DETAILS_BASE_URL, enrichTnaSearchHits } from '../lib/tna-discovery.mjs';
-import { fetchJson, REQUEST_TIMEOUT_MS, runMain, USER_AGENT, writeJsonFile } from './lib.mjs';
+import {
+  fetchCachedJson,
+  parseCommonResearchArgs,
+  runCachedBatchQueries,
+  runMain,
+  USER_AGENT,
+  writeJsonFile,
+} from './lib.mjs';
 
 const CORRIDOR_LAT = 53.02656;
 const CORRIDOR_LON = -2.15276;
@@ -54,66 +52,8 @@ Examples:
 }
 
 export function parseArgs(argv) {
-  const { values } = nodeParseArgs({
-    args: argv,
-    strict: false,
-    options: {
-      help: { type: 'boolean', short: 'h', default: false },
-      json: { type: 'boolean', default: false },
-      'no-cache': { type: 'boolean', default: false },
-      out: { type: 'string' },
-      'cache-ttl': { type: 'string' },
-    },
-  });
-
-  const opts = {
-    json: Boolean(values.json),
-    out: typeof values.out === 'string' && values.out ? values.out : null,
-    help: Boolean(values.help),
-    noCache: Boolean(values['no-cache']),
-    cacheTtlSeconds: DEFAULT_CACHE_TTL_SECONDS,
-  };
-  if (typeof values['cache-ttl'] === 'string') {
-    const parsed = Number.parseInt(values['cache-ttl'], 10);
-    if (Number.isFinite(parsed) && parsed >= 0) opts.cacheTtlSeconds = parsed;
-  }
-  return opts;
-}
-
-async function fetchJsonCached(
-  url,
-  headers,
-  {
-    cache,
-    noCache = false,
-    cacheTtlSeconds = DEFAULT_CACHE_TTL_SECONDS,
-    circuitBreaker = null,
-    sleep,
-    fetchImpl,
-  }
-) {
-  const result = await cache.getOrFetch(
-    url,
-    async (canonicalUrl) => {
-      const data = await fetchJson(canonicalUrl, {
-        headers,
-        userAgent: USER_AGENT,
-        timeoutMs: REQUEST_TIMEOUT_MS,
-        useGuard: true,
-        maxRetries: 2,
-        circuitBreaker,
-        ...(sleep ? { sleep } : {}),
-        ...(fetchImpl ? { fetchImpl } : {}),
-      });
-      return {
-        status: 200,
-        headers: { 'content-type': 'application/json' },
-        body: data,
-      };
-    },
-    { ttlSeconds: cacheTtlSeconds, noCache }
-  );
-  return result.body;
+  const { json, out, help, noCache, cacheTtlSeconds } = parseCommonResearchArgs(argv);
+  return { json, out, help, noCache, cacheTtlSeconds };
 }
 
 function dedupeByStableKey(items, getKey) {
@@ -158,50 +98,37 @@ export async function queryTnaDiscovery({
   circuitBreaker = null,
   fetchImpl,
 } = {}) {
-  const cache = createHttpCache({
-    cacheDir,
-    defaultTtlSeconds: cacheTtlSeconds,
-    ...(now ? { now } : {}),
-  });
-  const uniqueQueries = Array.from(new Set(queries.map((q) => String(q).trim()).filter(Boolean)));
-
-  const outcomes = await mapWithFirecrawlConcurrency(
-    uniqueQueries,
-    concurrency,
-    async (q) => {
+  const { successes, errors } = await runCachedBatchQueries(
+    queries,
+    async (q, ctx) => {
       const url = `${apiBaseUrl}?sps.searchQuery=${encodeURIComponent(q)}&sps.resultsPageSize=10`;
-      try {
-        const data = await fetchJsonCached(
-          url,
-          { 'user-agent': USER_AGENT, accept: 'application/json' },
-          { cache, noCache, cacheTtlSeconds, circuitBreaker, sleep, fetchImpl }
-        );
-        const hits = Array.isArray(data?.records) ? data.records : [];
-        return {
-          ok: true,
-          records: hits.map((rec) => ({
-            query: q,
-            id: rec.id ?? null,
-            reference: rec.reference ?? null,
-            title: rec.title ?? '',
-            coveringDates: rec.coveringDates ?? null,
-            heldBy: Array.isArray(rec.heldBy) ? rec.heldBy.join('; ') : (rec.heldBy ?? null),
-            url: rec.id ? `https://discovery.nationalarchives.gov.uk/details/r/${rec.id}` : null,
-          })),
-        };
-      } catch (err) {
-        return { ok: false, query: q, error: err instanceof Error ? err.message : String(err) };
-      }
+      const { body: data } = await fetchCachedJson(url, ctx);
+      const hits = Array.isArray(data?.records) ? data.records : [];
+      return hits.map((rec) => ({
+        query: q,
+        id: rec.id ?? null,
+        reference: rec.reference ?? null,
+        title: rec.title ?? '',
+        coveringDates: rec.coveringDates ?? null,
+        heldBy: Array.isArray(rec.heldBy) ? rec.heldBy.join('; ') : (rec.heldBy ?? null),
+        url: rec.id ? `https://discovery.nationalarchives.gov.uk/details/r/${rec.id}` : null,
+      }));
     },
-    { pool }
+    {
+      concurrency,
+      cacheDir,
+      noCache,
+      cacheTtlSeconds,
+      now,
+      sleep,
+      pool,
+      circuitBreaker,
+      fetchImpl,
+      errorKey: 'query',
+    }
   );
 
-  const rawRecords = [];
-  const errors = [];
-  for (const outcome of outcomes) {
-    if (outcome.ok) rawRecords.push(...outcome.records);
-    else errors.push({ query: outcome.query, error: outcome.error });
-  }
+  const rawRecords = successes.flat();
 
   const deduped = dedupeByStableKey(rawRecords, stableRecordKey);
   const enriched = resolveHierarchy
@@ -232,50 +159,37 @@ export async function queryPlanningData({
   circuitBreaker = null,
   fetchImpl,
 } = {}) {
-  const cache = createHttpCache({
-    cacheDir,
-    defaultTtlSeconds: cacheTtlSeconds,
-    ...(now ? { now } : {}),
-  });
   const pointWkt = `POINT(${CORRIDOR_LON} ${CORRIDOR_LAT})`;
-  const uniqueDatasets = Array.from(new Set(datasets.map((d) => String(d).trim()).filter(Boolean)));
-
-  const outcomes = await mapWithFirecrawlConcurrency(
-    uniqueDatasets,
-    concurrency,
-    async (dataset) => {
+  const { successes, errors } = await runCachedBatchQueries(
+    datasets,
+    async (dataset, ctx) => {
       const url = `${apiBaseUrl}?dataset=${encodeURIComponent(dataset)}&geometry=${encodeURIComponent(pointWkt)}&geometry_relation=intersects&limit=20`;
-      try {
-        const data = await fetchJsonCached(
-          url,
-          { 'user-agent': USER_AGENT, accept: 'application/json' },
-          { cache, noCache, cacheTtlSeconds, circuitBreaker, sleep, fetchImpl }
-        );
-        const rows = Array.isArray(data?.entities) ? data.entities : [];
-        return {
-          ok: true,
-          entities: rows.map((e) => ({
-            dataset,
-            entity: e.entity ?? null,
-            reference: e.reference ?? null,
-            name: e.name ?? e['site-address'] ?? '',
-            entryDate: e['entry-date'] ?? null,
-            url: e.entity ? `https://www.planning.data.gov.uk/entity/${e.entity}` : null,
-          })),
-        };
-      } catch (err) {
-        return { ok: false, dataset, error: err instanceof Error ? err.message : String(err) };
-      }
+      const { body: data } = await fetchCachedJson(url, ctx);
+      const rows = Array.isArray(data?.entities) ? data.entities : [];
+      return rows.map((e) => ({
+        dataset,
+        entity: e.entity ?? null,
+        reference: e.reference ?? null,
+        name: e.name ?? e['site-address'] ?? '',
+        entryDate: e['entry-date'] ?? null,
+        url: e.entity ? `https://www.planning.data.gov.uk/entity/${e.entity}` : null,
+      }));
     },
-    { pool }
+    {
+      concurrency,
+      cacheDir,
+      noCache,
+      cacheTtlSeconds,
+      now,
+      sleep,
+      pool,
+      circuitBreaker,
+      fetchImpl,
+      errorKey: 'dataset',
+    }
   );
 
-  const rawEntities = [];
-  const errors = [];
-  for (const outcome of outcomes) {
-    if (outcome.ok) rawEntities.push(...outcome.entities);
-    else errors.push({ dataset: outcome.dataset, error: outcome.error });
-  }
+  const rawEntities = successes.flat();
 
   const entities = dedupeByStableKey(
     rawEntities,
@@ -297,50 +211,37 @@ export async function queryLondonGazette({
   circuitBreaker = null,
   fetchImpl,
 } = {}) {
-  const cache = createHttpCache({
-    cacheDir,
-    defaultTtlSeconds: cacheTtlSeconds,
-    ...(now ? { now } : {}),
-  });
-  const uniqueQueries = Array.from(new Set(queries.map((q) => String(q).trim()).filter(Boolean)));
-
-  const outcomes = await mapWithFirecrawlConcurrency(
-    uniqueQueries,
-    concurrency,
-    async (q) => {
+  const { successes, errors } = await runCachedBatchQueries(
+    queries,
+    async (q, ctx) => {
       const url = `${apiBaseUrl}?text=${encodeURIComponent(q)}&results-page-size=10`;
-      try {
-        const data = await fetchJsonCached(
-          url,
-          { 'user-agent': USER_AGENT, accept: 'application/json' },
-          { cache, noCache, cacheTtlSeconds, circuitBreaker, sleep, fetchImpl }
-        );
-        const entries = Array.isArray(data?.entry) ? data.entry : data?.entry ? [data.entry] : [];
-        return {
-          ok: true,
-          notices: entries.map((entry) => ({
-            query: q,
-            id: entry.id ?? null,
-            title: entry.title ?? '',
-            published: entry.published ?? entry.updated ?? null,
-            url: Array.isArray(entry.link)
-              ? (entry.link.find((l) => l['@rel'] === 'alternate')?.['@href'] ?? entry.id ?? null)
-              : (entry.id ?? null),
-          })),
-        };
-      } catch (err) {
-        return { ok: false, query: q, error: err instanceof Error ? err.message : String(err) };
-      }
+      const { body: data } = await fetchCachedJson(url, ctx);
+      const entries = Array.isArray(data?.entry) ? data.entry : data?.entry ? [data.entry] : [];
+      return entries.map((entry) => ({
+        query: q,
+        id: entry.id ?? null,
+        title: entry.title ?? '',
+        published: entry.published ?? entry.updated ?? null,
+        url: Array.isArray(entry.link)
+          ? (entry.link.find((l) => l['@rel'] === 'alternate')?.['@href'] ?? entry.id ?? null)
+          : (entry.id ?? null),
+      }));
     },
-    { pool }
+    {
+      concurrency,
+      cacheDir,
+      noCache,
+      cacheTtlSeconds,
+      now,
+      sleep,
+      pool,
+      circuitBreaker,
+      fetchImpl,
+      errorKey: 'query',
+    }
   );
 
-  const rawNotices = [];
-  const errors = [];
-  for (const outcome of outcomes) {
-    if (outcome.ok) rawNotices.push(...outcome.notices);
-    else errors.push({ query: outcome.query, error: outcome.error });
-  }
+  const rawNotices = successes.flat();
 
   const deduped = dedupeByStableKey(rawNotices, stableRecordKey);
   const { accepted: notices, rejected } = filterResearchRecords(deduped);
@@ -363,20 +264,16 @@ async function queryOptionalEpc({
     };
   }
 
-  const cache = createHttpCache({ cacheDir, defaultTtlSeconds: cacheTtlSeconds });
   const auth = Buffer.from(`${email}:${apiKey}`).toString('base64');
   const url = `https://epc.opendatacommunities.org/api/v1/domestic/search?postcode=${encodeURIComponent(POSTCODE)}`;
   try {
-    const data = await pool.run(() =>
-      fetchJsonCached(
-        url,
-        {
-          'user-agent': USER_AGENT,
-          accept: 'application/json',
-          authorization: `Basic ${auth}`,
-        },
-        { cache, noCache, cacheTtlSeconds }
-      )
+    const { body: data } = await pool.run(() =>
+      fetchCachedJson(url, {
+        headers: { authorization: `Basic ${auth}` },
+        cacheDir,
+        noCache,
+        cacheTtlSeconds,
+      })
     );
     const rows = Array.isArray(data?.rows) ? data.rows : [];
     return { status: 'ok', count: rows.length, rows };

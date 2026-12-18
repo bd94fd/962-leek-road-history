@@ -2,7 +2,6 @@ import { GALLERY_BY_FILE } from './galleryData';
 import type { GalleryItem } from './types';
 
 export {
-  GALLERY_ONLY_FILES,
   HOUSE_GALLERY_FILES,
   RESIDENT_EVIDENCE,
   TERRACE_EVIDENCE,

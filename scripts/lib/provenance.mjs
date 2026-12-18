@@ -101,7 +101,7 @@ export function parseSourcesContent(content, sourceLabel = 'src/data/sources.ts'
  * @param {string} filePath
  * @param {string} [sourceLabel]
  */
-export function parseSourcesFile(filePath, sourceLabel = filePath) {
+function parseSourcesFile(filePath, sourceLabel = filePath) {
   const content = fs.readFileSync(filePath, 'utf8');
   return parseSourcesContent(content, sourceLabel);
 }

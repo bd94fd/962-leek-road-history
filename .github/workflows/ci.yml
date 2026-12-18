@@ -52,6 +52,7 @@ jobs:
           npm run check:links
           npm run check:archive
           npm run check:tokens
+          npm run check:exports
 
       - name: Build production bundle
         run: npm run build:bundle

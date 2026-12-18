@@ -76,7 +76,7 @@ interface NetworkInformationLike {
   effectiveType?: string;
 }
 
-export function shouldSkipNeighborPreload(): boolean {
+function shouldSkipNeighborPreload(): boolean {
   if (typeof navigator === 'undefined') return false;
   const connection = (navigator as Navigator & { connection?: NetworkInformationLike }).connection;
   if (!connection) return false;
@@ -91,7 +91,7 @@ const AVIF_PROBE_DATA_URI =
 let cachedAvifSupport: boolean | null = null;
 let avifProbePromise: Promise<boolean> | null = null;
 
-export function detectAvifSupport(): Promise<boolean> {
+function detectAvifSupport(): Promise<boolean> {
   if (cachedAvifSupport !== null) {
     return Promise.resolve(cachedAvifSupport);
   }
@@ -115,7 +115,7 @@ export function detectAvifSupport(): Promise<boolean> {
   return avifProbePromise;
 }
 
-export function selectNeighborPreloadUrl(
+function selectNeighborPreloadUrl(
   item: GalleryItem,
   viewportWidth: number,
   preferAvif = false

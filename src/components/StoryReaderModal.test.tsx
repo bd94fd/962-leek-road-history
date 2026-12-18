@@ -1,8 +1,8 @@
-import { act, render, screen } from '@testing-library/react';
+import { act, render, renderHook, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { getStoriesForAdventure } from '../data/localStories';
-import { isStorySpotted, resetWalkPassport } from '../utils/walkPassport';
+import { readSpottedStoryIds, useWalkPassport } from '../utils/walkPassport';
 import StoryReaderModal from './StoryReaderModal';
 
 class MockSpeechSynthesisUtterance {
@@ -32,7 +32,11 @@ describe('StoryReaderModal — Listen Together, Spot-It Stamp & Trail Navigation
 
   beforeEach(() => {
     localStorage.clear();
-    resetWalkPassport();
+    const { result, unmount } = renderHook(() => useWalkPassport());
+    act(() => {
+      result.current.resetPassport();
+    });
+    unmount();
     spokenUtterances = [];
 
     speakMock = vi.fn((utterance: MockSpeechSynthesisUtterance) => {
@@ -170,12 +174,12 @@ describe('StoryReaderModal — Listen Together, Spot-It Stamp & Trail Navigation
     // Interactive Spot-It ink-stamp button synced with walkPassport
     const stampBtn = screen.getByRole('button', { name: /Tap to Stamp: Spotted!/i });
     expect(stampBtn.getAttribute('aria-pressed')).toBe('false');
-    expect(isStorySpotted(trailStories[1].id)).toBe(false);
+    expect(readSpottedStoryIds()).not.toContain(trailStories[1].id);
 
     await user.click(stampBtn);
     expect(stampBtn.getAttribute('aria-pressed')).toBe('true');
     expect(stampBtn.textContent).toContain('Spotted! ✓');
-    expect(isStorySpotted(trailStories[1].id)).toBe(true);
+    expect(readSpottedStoryIds()).toContain(trailStories[1].id);
 
     // Previous Stop navigation
     await user.click(screen.getByRole('button', { name: /Previous Stop/i }));

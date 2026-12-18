@@ -11,8 +11,8 @@ import { isExcludedHomonym, isExcludedTnaId } from './ingestion-gate.mjs';
 
 export const DEFAULT_TNA_DETAILS_BASE_URL =
   'https://discovery.nationalarchives.gov.uk/API/records/v1/details';
-export const DEFAULT_TNA_MAX_DEPTH = 6;
-export const DEFAULT_TNA_USER_AGENT =
+const DEFAULT_TNA_MAX_DEPTH = 6;
+const DEFAULT_TNA_USER_AGENT =
   '962-leek-road-history/1.0 (https://github.com/bd94fd/962-leek-road-history; polite-research-script)';
 
 const SECONDARY_PAPER_REGEX = /\bhistorical\s+paper\b/i;
@@ -23,7 +23,7 @@ const SECONDARY_PAPER_REGEX = /\bhistorical\s+paper\b/i;
  * @param {string} urlOrId
  * @returns {string | null}
  */
-export function extractTnaRecordId(urlOrId) {
+function extractTnaRecordId(urlOrId) {
   if (typeof urlOrId !== 'string' || !urlOrId.trim()) return null;
   const trimmed = urlOrId.trim();
   const match = trimmed.match(/discovery\.nationalarchives\.gov\.uk\/details\/r\/([^/?#]+)/i);
