@@ -13878,6 +13878,2286 @@ export const SOURCES = {
     archiveRef: 'HC Deb 7 October 2020 (15FC9CA3-C786-4DB2-B1BD-4C6B35D4011)',
     url: 'https://hansard.parliament.uk/commons/2020-10-07/debates/15FC9CA3-C786-4DB2-B1BD-4C6B35D4011/',
   },
+  // =========================================================================
+  // Wave 53 — Bundle 1: 106 Staffordshire Past Track Corridor Photographs
+  // =========================================================================
+  pasttrack_33110: {
+    id: 'pasttrack_33110',
+    label:
+      'Staffordshire Past Track — Our Lady & St Benedict Roman Catholic Church and Presbytery, Abbey Hulton, Stoke-on-Trent (October 1963, ResourceID 33110)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 33110',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=33110',
+  },
+  pasttrack_33009: {
+    id: 'pasttrack_33009',
+    label:
+      'Staffordshire Past Track — Birches Head Road, Caldon Canal, Abbey Hulton, Stoke on Trent (June 1964, ResourceID 33009)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 33009',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=33009',
+  },
+  pasttrack_33073: {
+    id: 'pasttrack_33073',
+    label:
+      'Staffordshire Past Track — Woodhead Road, Carmountside, near Bagnall, Stoke-on-Trent (June 1964, ResourceID 33073)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 33073',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=33073',
+  },
+  pasttrack_33158: {
+    id: 'pasttrack_33158',
+    label: 'Staffordshire Past Track — Barratt Gardens, Abbey Hulton (June 1964, ResourceID 33158)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 33158',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=33158',
+  },
+  pasttrack_33076: {
+    id: 'pasttrack_33076',
+    label:
+      'Staffordshire Past Track — Whitehouse Road, Abbey Hulton, Stoke-on-Trent (October 1964, ResourceID 33076)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 33076',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=33076',
+  },
+  pasttrack_33111: {
+    id: 'pasttrack_33111',
+    label:
+      'Staffordshire Past Track — Greasley Road, Abbey Hulton (October 1964, ResourceID 33111)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 33111',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=33111',
+  },
+  pasttrack_33146: {
+    id: 'pasttrack_33146',
+    label:
+      'Staffordshire Past Track — Trotting cart at Mill Farm, Abbey Hulton (October 1964, ResourceID 33146)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 33146',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=33146',
+  },
+  pasttrack_33147: {
+    id: 'pasttrack_33147',
+    label:
+      'Staffordshire Past Track — Carmountside Junior High School, Beard Grove, Abbey Hulton (October 1964, ResourceID 33147)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 33147',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=33147',
+  },
+  pasttrack_33148: {
+    id: 'pasttrack_33148',
+    label:
+      'Staffordshire Past Track — Birches Head Road, Abbey Hulton (October 1964, ResourceID 33148)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 33148',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=33148',
+  },
+  pasttrack_33149: {
+    id: 'pasttrack_33149',
+    label:
+      'Staffordshire Past Track — Greasley Road, Abbey Hulton (October 1964, ResourceID 33149)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 33149',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=33149',
+  },
+  pasttrack_33150: {
+    id: 'pasttrack_33150',
+    label:
+      'Staffordshire Past Track — Carmountside Junior High School, Abbey Hulton (October 1964, ResourceID 33150)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 33150',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=33150',
+  },
+  pasttrack_33153: {
+    id: 'pasttrack_33153',
+    label:
+      'Staffordshire Past Track — Carmountside Junior High School, Abbey Hulton (October 1964, ResourceID 33153)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 33153',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=33153',
+  },
+  pasttrack_21440: {
+    id: 'pasttrack_21440',
+    label:
+      'Staffordshire Past Track — Charabanc outside Wellington Road Garage, Hanley (1920, ResourceID 21440)',
+    repository: 'Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 21440',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=21440',
+  },
+  pasttrack_21441: {
+    id: 'pasttrack_21441',
+    label: 'Staffordshire Past Track — Wellington Road Garage , Hanley (1920, ResourceID 21441)',
+    repository: 'Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 21441',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=21441',
+  },
+  pasttrack_13137: {
+    id: 'pasttrack_13137',
+    label: 'Staffordshire Past Track — Ash Hall, Werrington (1960–1970, ResourceID 13137)',
+    repository: 'Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 13137',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=13137',
+  },
+  pasttrack_21372: {
+    id: 'pasttrack_21372',
+    label: 'Staffordshire Past Track — The Brook House, Bucknall (1960–1970, ResourceID 21372)',
+    repository: 'Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 21372',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=21372',
+  },
+  pasttrack_38615: {
+    id: 'pasttrack_38615',
+    label:
+      'Staffordshire Past Track — Wood, Mitchell & Co. Printers, Lindop Street, Hanley (September 1960, ResourceID 38615)',
+    repository: 'Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 38615',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=38615',
+  },
+  pasttrack_38314: {
+    id: 'pasttrack_38314',
+    label:
+      "Staffordshire Past Track — St Michael's Anglican Mission Church, Bucknall Old Road, Hanley (September 1963, ResourceID 38314)",
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 38314',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=38314',
+  },
+  pasttrack_38351: {
+    id: 'pasttrack_38351',
+    label:
+      'Staffordshire Past Track — Old Weighbridge, Bucknall New Road, Hanley (September 1963, ResourceID 38351)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 38351',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=38351',
+  },
+  pasttrack_38376: {
+    id: 'pasttrack_38376',
+    label:
+      'Staffordshire Past Track — Old weighbridge, Bucknall New Road, Hanley (September 1963, ResourceID 38376)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 38376',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=38376',
+  },
+  pasttrack_38581: {
+    id: 'pasttrack_38581',
+    label: 'Staffordshire Past Track — Keelings Road, Bucknall (September 1963, ResourceID 38581)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 38581',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=38581',
+  },
+  pasttrack_38585: {
+    id: 'pasttrack_38585',
+    label: 'Staffordshire Past Track — Keelings Road, Bucknall (September 1963, ResourceID 38585)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 38585',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=38585',
+  },
+  pasttrack_38733: {
+    id: 'pasttrack_38733',
+    label:
+      'Staffordshire Past Track — Wellington Secondary School, Hanley (October 1963, ResourceID 38733)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 38733',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=38733',
+  },
+  pasttrack_38854: {
+    id: 'pasttrack_38854',
+    label:
+      'Staffordshire Past Track — Townsend Infants’ School, Bucknall (October 1964, ResourceID 38854)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 38854',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=38854',
+  },
+  pasttrack_39147: {
+    id: 'pasttrack_39147',
+    label:
+      'Staffordshire Past Track — Birchgate in Townsend, Bucknall (October 1964, ResourceID 39147)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 39147',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=39147',
+  },
+  pasttrack_39148: {
+    id: 'pasttrack_39148',
+    label:
+      'Staffordshire Past Track — The Werrington Hotel, Bucknall (October 1964, ResourceID 39148)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 39148',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=39148',
+  },
+  pasttrack_39149: {
+    id: 'pasttrack_39149',
+    label:
+      'Staffordshire Past Track — Prefabricated houses on Westfield Road, Bucknall (October 1964, ResourceID 39149)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 39149',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=39149',
+  },
+  pasttrack_6571: {
+    id: 'pasttrack_6571',
+    label:
+      'Staffordshire Past Track — Caldon Canal, near Lichfield Street, Stoke-on-Trent (1940–1960, ResourceID 6571)',
+    repository: 'Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 6571',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=6571',
+  },
+  pasttrack_6582: {
+    id: 'pasttrack_6582',
+    label:
+      'Staffordshire Past Track — Etruria Industrial Museum, Lower Bedford Street, Etruria (1960–1970, ResourceID 6582)',
+    repository: 'Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 6582',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=6582',
+  },
+  pasttrack_7077: {
+    id: 'pasttrack_7077',
+    label:
+      'Staffordshire Past Track — Caldon Canal, Etruria, Stoke-on-Trent (1961, ResourceID 7077)',
+    repository: 'Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 7077',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=7077',
+  },
+  pasttrack_32689: {
+    id: 'pasttrack_32689',
+    label:
+      "Staffordshire Past Track — Eastwood Road bridge and Johnson's Pottery, Caldon Canal, Hanley (August 1963, ResourceID 32689)",
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 32689',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=32689',
+  },
+  pasttrack_32696: {
+    id: 'pasttrack_32696',
+    label:
+      'Staffordshire Past Track — Eastwood Pottery, Lichfield Street, Hanley (August 1963, ResourceID 32696)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 32696',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=32696',
+  },
+  pasttrack_32697: {
+    id: 'pasttrack_32697',
+    label:
+      "Staffordshire Past Track — Howson's Sanitary ware, Lichfield Street, Hanley (August 1963, ResourceID 32697)",
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 32697',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=32697',
+  },
+  pasttrack_32698: {
+    id: 'pasttrack_32698',
+    label:
+      "Staffordshire Past Track — Goodwin's Potters Millers on the Caldon Canal, Hanley (August 1963, ResourceID 32698)",
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 32698',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=32698',
+  },
+  pasttrack_38296: {
+    id: 'pasttrack_38296',
+    label:
+      'Staffordshire Past Track — Nelson Pottery and the Caldon Canal, Hanley (August 1963, ResourceID 38296)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 38296',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=38296',
+  },
+  pasttrack_38344: {
+    id: 'pasttrack_38344',
+    label:
+      "Staffordshire Past Track — Johnson's Imperial Pottery and the Caldon Canal, Hanley (August 1963, ResourceID 38344)",
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 38344',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=38344',
+  },
+  pasttrack_38349: {
+    id: 'pasttrack_38349',
+    label:
+      'Staffordshire Past Track — Hargreaves Mills on Botteslow Street, Hanley (August 1963, ResourceID 38349)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 38349',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=38349',
+  },
+  pasttrack_38438: {
+    id: 'pasttrack_38438',
+    label:
+      "Staffordshire Past Track — Johnson Brothers' Hanley Pottery, Eastwood Road, Hanley (August 1963, ResourceID 38438)",
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 38438',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=38438',
+  },
+  pasttrack_38454: {
+    id: 'pasttrack_38454',
+    label:
+      "Staffordshire Past Track — Brittain's paper works, Commercial Road, Hanley (August 1963, ResourceID 38454)",
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 38454',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=38454',
+  },
+  pasttrack_35800: {
+    id: 'pasttrack_35800',
+    label:
+      'Staffordshire Past Track — Panorama from Bedford Street, Shelton, Stoke-on-Trent (September 1963, ResourceID 35800)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 35800',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=35800',
+  },
+  pasttrack_35845: {
+    id: 'pasttrack_35845',
+    label:
+      'Staffordshire Past Track — Etruria Vale Mills on the Caldon Canal, Stoke-on-Trent (September 1963, ResourceID 35845)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 35845',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=35845',
+  },
+  pasttrack_38354: {
+    id: 'pasttrack_38354',
+    label:
+      'Staffordshire Past Track — Caldon Canal near Pyenest Street, Stoke-on-Trent (September 1963, ResourceID 38354)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 38354',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=38354',
+  },
+  pasttrack_38352: {
+    id: 'pasttrack_38352',
+    label:
+      'Staffordshire Past Track — Stoke-on-Trent Corporation Electricty Works on the Caldon Canal, Hanley (October 1963, ResourceID 38352)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 38352',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=38352',
+  },
+  pasttrack_38597: {
+    id: 'pasttrack_38597',
+    label:
+      'Staffordshire Past Track — 29 Lichfield Street, Hanley (February 1964, ResourceID 38597)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 38597',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=38597',
+  },
+  pasttrack_33640: {
+    id: 'pasttrack_33640',
+    label:
+      'Staffordshire Past Track — Bedford Street, Cliffe Vale, Stoke-on-Trent (1980–1985, ResourceID 33640)',
+    repository: 'Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 33640',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=33640',
+  },
+  pasttrack_33632: {
+    id: 'pasttrack_33632',
+    label:
+      'Staffordshire Past Track — Butchers shop, near Lichfield Street, Hanley (1985, ResourceID 33632)',
+    repository: 'Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 33632',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=33632',
+  },
+  pasttrack_6887: {
+    id: 'pasttrack_6887',
+    label: 'Staffordshire Past Track — Park Avenue, Hanley (1928, ResourceID 6887)',
+    repository: 'Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 6887',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=6887',
+  },
+  pasttrack_6888: {
+    id: 'pasttrack_6888',
+    label: 'Staffordshire Past Track — Boughey Road, Stoke-on-Trent (1928, ResourceID 6888)',
+    repository: 'Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 6888',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=6888',
+  },
+  pasttrack_6568: {
+    id: 'pasttrack_6568',
+    label:
+      'Staffordshire Past Track — Broom Street Nursery School, Hanley (1930–1940, ResourceID 6568)',
+    repository: 'Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 6568',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=6568',
+  },
+  pasttrack_22176: {
+    id: 'pasttrack_22176',
+    label:
+      'Staffordshire Past Track — Stoke-on-Trent Historical Pageant & Wedgwood Bicentenary Celebrations, Hanley Park (May 1930, ResourceID 22176)',
+    repository: 'Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 22176',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=22176',
+  },
+  pasttrack_22181: {
+    id: 'pasttrack_22181',
+    label:
+      'Staffordshire Past Track — Stoke-on-Trent Historical Pageant & Wedgwood Bicentenary Celebrations, Hanley Park (May 1930, ResourceID 22181)',
+    repository: 'Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 22181',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=22181',
+  },
+  pasttrack_22184: {
+    id: 'pasttrack_22184',
+    label:
+      'Staffordshire Past Track — Stoke-on-Trent Historical Pageant & Wedgwood Bicentenary Celebrations, Hanley Park (May 1930, ResourceID 22184)',
+    repository: 'Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 22184',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=22184',
+  },
+  pasttrack_6567: {
+    id: 'pasttrack_6567',
+    label:
+      'Staffordshire Past Track — Children at Broom Street Nursery School, Hanley (1940–1950, ResourceID 6567)',
+    repository: 'Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 6567',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=6567',
+  },
+  pasttrack_21270: {
+    id: 'pasttrack_21270',
+    label: 'Staffordshire Past Track — Sea Cadets, Hanley Park (1949, ResourceID 21270)',
+    repository: 'Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 21270',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=21270',
+  },
+  pasttrack_6876: {
+    id: 'pasttrack_6876',
+    label: 'Staffordshire Past Track — Broom Street School, Hanley (1950, ResourceID 6876)',
+    repository: 'Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 6876',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=6876',
+  },
+  pasttrack_38443: {
+    id: 'pasttrack_38443',
+    label:
+      'Staffordshire Past Track — Looking over Hanley Park towards Mossfield and Berry Hill, Stoke-on-Trent (August 1963, ResourceID 38443)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 38443',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=38443',
+  },
+  pasttrack_32682: {
+    id: 'pasttrack_32682',
+    label: 'Staffordshire Past Track — Broom Street, Hanley (October 1963, ResourceID 32682)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 32682',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=32682',
+  },
+  pasttrack_32695: {
+    id: 'pasttrack_32695',
+    label:
+      'Staffordshire Past Track — Grove Secondary School, Northwood, Hanley (October 1963, ResourceID 32695)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 32695',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=32695',
+  },
+  pasttrack_33109: {
+    id: 'pasttrack_33109',
+    label:
+      'Staffordshire Past Track — Birches Head RC School, Boulton Street, Hanley (October 1963, ResourceID 33109)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 33109',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=33109',
+  },
+  pasttrack_38375: {
+    id: 'pasttrack_38375',
+    label:
+      'Staffordshire Past Track — Deep Pit from Broom Street, Hanley (October 1963, ResourceID 38375)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 38375',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=38375',
+  },
+  pasttrack_38440: {
+    id: 'pasttrack_38440',
+    label:
+      'Staffordshire Past Track — Providence Methodist Church, Far Green, Hanley (October 1963, ResourceID 38440)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 38440',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=38440',
+  },
+  pasttrack_38604: {
+    id: 'pasttrack_38604',
+    label:
+      'Staffordshire Past Track — Northwood C of E Junior and Infants school, Hanley (October 1963, ResourceID 38604)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 38604',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=38604',
+  },
+  pasttrack_38685: {
+    id: 'pasttrack_38685',
+    label:
+      'Staffordshire Past Track — Mount Street, Northwood, Hanley (October 1963, ResourceID 38685)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 38685',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=38685',
+  },
+  pasttrack_38766: {
+    id: 'pasttrack_38766',
+    label: 'Staffordshire Past Track — Broom Street, Hanley (October 1963, ResourceID 38766)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 38766',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=38766',
+  },
+  pasttrack_33169: {
+    id: 'pasttrack_33169',
+    label:
+      'Staffordshire Past Track — Level crossing on the Birches Head Road, Stoke-on-Trent (June 1964, ResourceID 33169)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 33169',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=33169',
+  },
+  pasttrack_33170: {
+    id: 'pasttrack_33170',
+    label:
+      'Staffordshire Past Track — Birches Head Road, Stoke-on-Trent (June 1964, ResourceID 33170)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 33170',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=33170',
+  },
+  pasttrack_38285: {
+    id: 'pasttrack_38285',
+    label:
+      'Staffordshire Past Track — Barthomley Road, Birches Head, Stoke-on-Trent (June 1964, ResourceID 38285)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 38285',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=38285',
+  },
+  pasttrack_38327: {
+    id: 'pasttrack_38327',
+    label:
+      'Staffordshire Past Track — Archbishop McIntyre School, Birches Head, Stoke-on-Trent (June 1964, ResourceID 38327)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 38327',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=38327',
+  },
+  pasttrack_38328: {
+    id: 'pasttrack_38328',
+    label:
+      'Staffordshire Past Track — Archbishop McIntyre School, Birches Head, Stoke-on-Trent (June 1964, ResourceID 38328)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 38328',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=38328',
+  },
+  pasttrack_17639: {
+    id: 'pasttrack_17639',
+    label: 'Staffordshire Past Track — Hanley Park (1969, ResourceID 17639)',
+    repository: 'Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 17639',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=17639',
+  },
+  pasttrack_17644: {
+    id: 'pasttrack_17644',
+    label: 'Staffordshire Past Track — Hanley Park (1969–1970, ResourceID 17644)',
+    repository: 'Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 17644',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=17644',
+  },
+  pasttrack_38500: {
+    id: 'pasttrack_38500',
+    label:
+      "Staffordshire Past Track — J & G Meakin's Eagle Pottery, Hanley (August 1963, ResourceID 38500)",
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 38500',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=38500',
+  },
+  pasttrack_38767: {
+    id: 'pasttrack_38767',
+    label: 'Staffordshire Past Track — Trent Walk Pottery, Hanley (August 1963, ResourceID 38767)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 38767',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=38767',
+  },
+  pasttrack_38594: {
+    id: 'pasttrack_38594',
+    label: 'Staffordshire Past Track — Leek Road, Hanley (September 1963, ResourceID 38594)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 38594',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=38594',
+  },
+  pasttrack_32997: {
+    id: 'pasttrack_32997',
+    label:
+      'Staffordshire Past Track — National Coal Board Office, Leek Road, Stoke-on-Trent (November 1963, ResourceID 32997)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 32997',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=32997',
+  },
+  pasttrack_33151: {
+    id: 'pasttrack_33151',
+    label:
+      'Staffordshire Past Track — Starland Bingo Hall, Leek Road, Abbey Hulton (October 1964, ResourceID 33151)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 33151',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=33151',
+  },
+  pasttrack_330: {
+    id: 'pasttrack_330',
+    label: "Staffordshire Past Track — Traveller's Rest, Leek Road, Milton (1982, ResourceID 330)",
+    repository: 'Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 330',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=330',
+  },
+  pasttrack_436: {
+    id: 'pasttrack_436',
+    label: 'Staffordshire Past Track — Bowden Hotel, 26 Leek Road, Stoke (1982, ResourceID 436)',
+    repository: 'Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 436',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=436',
+  },
+  pasttrack_33156: {
+    id: 'pasttrack_33156',
+    label:
+      'Staffordshire Past Track — Adams Street, Milton, Stoke-on-Trent (June 1964, ResourceID 33156)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 33156',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=33156',
+  },
+  pasttrack_33159: {
+    id: 'pasttrack_33159',
+    label:
+      'Staffordshire Past Track — Bagnall Road, Milton, Stoke-on-Trent (June 1964, ResourceID 33159)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 33159',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=33159',
+  },
+  pasttrack_33175: {
+    id: 'pasttrack_33175',
+    label:
+      'Staffordshire Past Track — Leek New Road, Milton, Stoke-on-Trent (June 1964, ResourceID 33175)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 33175',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=33175',
+  },
+  pasttrack_33176: {
+    id: 'pasttrack_33176',
+    label:
+      "Staffordshire Past Track — Shraff Tip at Buller's electrical porcelain works, Milton, Stoke-on-Trent (June 1964, ResourceID 33176)",
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 33176',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=33176',
+  },
+  pasttrack_33179: {
+    id: 'pasttrack_33179',
+    label:
+      'Staffordshire Past Track — Bakery, Maunders Road, Milton, Stoke-on-Trent (June 1964, ResourceID 33179)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 33179',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=33179',
+  },
+  pasttrack_33180: {
+    id: 'pasttrack_33180',
+    label:
+      'Staffordshire Past Track — Milton Recreation and Bowling Club, Stoke-on-Trent (June 1964, ResourceID 33180)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 33180',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=33180',
+  },
+  pasttrack_33182: {
+    id: 'pasttrack_33182',
+    label:
+      "Staffordshire Past Track — The view east over Buller's Electrical Porcelain works, Norton Lane, Stoke-on-Trent (June 1964, ResourceID 33182)",
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 33182',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=33182',
+  },
+  pasttrack_33212: {
+    id: 'pasttrack_33212',
+    label:
+      'Staffordshire Past Track — Milton, Norton and beyond from Forresters Bank (Baddeley Edge) (August 1965, ResourceID 33212)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 33212',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=33212',
+  },
+  pasttrack_324: {
+    id: 'pasttrack_324',
+    label:
+      "Staffordshire Past Track — Miner's Arms, 125 Millrise Road, Milton (1982, ResourceID 324)",
+    repository: 'Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 324',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=324',
+  },
+  pasttrack_11626: {
+    id: 'pasttrack_11626',
+    label: 'Staffordshire Past Track — Etruria Railway Station (1950–1960, ResourceID 11626)',
+    repository: 'Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 11626',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=11626',
+  },
+  pasttrack_39415: {
+    id: 'pasttrack_39415',
+    label:
+      'Staffordshire Past Track — Fenton Manor House Farm, Fenton (December 1962, ResourceID 39415)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 39415',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=39415',
+  },
+  pasttrack_39859: {
+    id: 'pasttrack_39859',
+    label:
+      'Staffordshire Past Track — Looking south from Fenton Manor Station, Fenton (April 1963, ResourceID 39859)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 39859',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=39859',
+  },
+  pasttrack_38992: {
+    id: 'pasttrack_38992',
+    label: 'Staffordshire Past Track — Fenton Manor marlpit, Fenton (May 1963, ResourceID 38992)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 38992',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=38992',
+  },
+  pasttrack_16087: {
+    id: 'pasttrack_16087',
+    label: 'Staffordshire Past Track — Goods train at Etruria (24 August 1963, ResourceID 16087)',
+    repository: 'Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 16087',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=16087',
+  },
+  pasttrack_35730: {
+    id: 'pasttrack_35730',
+    label:
+      'Staffordshire Past Track — Fireclay pit off Waterloo Road, Cobridge (October 1963, ResourceID 35730)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 35730',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=35730',
+  },
+  pasttrack_35790: {
+    id: 'pasttrack_35790',
+    label:
+      'Staffordshire Past Track — The route of the Deep Pit mineral railway, Cobridge (October 1963, ResourceID 35790)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 35790',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=35790',
+  },
+  pasttrack_35791: {
+    id: 'pasttrack_35791',
+    label:
+      'Staffordshire Past Track — Waterloo Road Station, Cobridge (October 1963, ResourceID 35791)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 35791',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=35791',
+  },
+  pasttrack_35794: {
+    id: 'pasttrack_35794',
+    label:
+      "Staffordshire Past Track — Simpson's Elder Works, Waterloo Road, Cobridge (November 1963, ResourceID 35794)",
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 35794',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=35794',
+  },
+  pasttrack_35797: {
+    id: 'pasttrack_35797',
+    label:
+      'Staffordshire Past Track — Cobridge Hall, Waterloo Road, Cobridge (November 1963, ResourceID 35797)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 35797',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=35797',
+  },
+  pasttrack_35798: {
+    id: 'pasttrack_35798',
+    label:
+      'Staffordshire Past Track — Ridgway Potteries Ltd, Waterloo Road, Cobridge (November 1963, ResourceID 35798)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 35798',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=35798',
+  },
+  pasttrack_35909: {
+    id: 'pasttrack_35909',
+    label:
+      'Staffordshire Past Track — Etruria Station, Stoke-on-Trent (March 1964, ResourceID 35909)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 35909',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=35909',
+  },
+  pasttrack_35932: {
+    id: 'pasttrack_35932',
+    label:
+      'Staffordshire Past Track — Etruria Station, Stoke-on-Trent (March 1964, ResourceID 35932)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 35932',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=35932',
+  },
+  pasttrack_35933: {
+    id: 'pasttrack_35933',
+    label:
+      'Staffordshire Past Track — Etruria junction, Stoke-on-Trent (March 1964, ResourceID 35933)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 35933',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=35933',
+  },
+  pasttrack_35936: {
+    id: 'pasttrack_35936',
+    label:
+      'Staffordshire Past Track — Etruria Station, Stoke-on-Trent (March 1964, ResourceID 35936)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 35936',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=35936',
+  },
+  pasttrack_39232: {
+    id: 'pasttrack_39232',
+    label: 'Staffordshire Past Track — Fenton Manor Farm Estate (March 1965, ResourceID 39232)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 39232',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=39232',
+  },
+  pasttrack_39234: {
+    id: 'pasttrack_39234',
+    label: 'Staffordshire Past Track — The gates to Fenton Manor (March 1965, ResourceID 39234)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 39234',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=39234',
+  },
+  pasttrack_39414: {
+    id: 'pasttrack_39414',
+    label:
+      'Staffordshire Past Track — Fenton Manor Farm from Victoria Road, fenton (March 1965, ResourceID 39414)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 39414',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=39414',
+  },
+  pasttrack_49900: {
+    id: 'pasttrack_49900',
+    label:
+      'Staffordshire Past Track — Etruria railway station, Stoke-on-Trent (1 January 2004, ResourceID 49900)',
+    repository: 'Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 49900',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=49900',
+  },
+
+  // =========================================================================
+  // Wave 53 — Bundle 2: 24 Britain from Above Aerofilms Aerials
+  // =========================================================================
+  bfa_eaw036095: {
+    id: 'bfa_eaw036095',
+    label:
+      'Britain from Above (Aerofilms) — EAW036095: Trent Sanitary Works, Joiners Square / Hanley (18 May 1951, SJ889470)',
+    repository: 'Historic England / Britain from Above (Aerofilms)',
+    sourceTier: 'primary',
+    archiveRef: 'EAW036095',
+    url: 'https://www.britainfromabove.org.uk/en/image/EAW036095',
+  },
+  bfa_eaw036097: {
+    id: 'bfa_eaw036097',
+    label:
+      'Britain from Above (Aerofilms) — EAW036097: Trent Sanitary Works, Joiners Square / Hanley (18 May 1951, SJ889470)',
+    repository: 'Historic England / Britain from Above (Aerofilms)',
+    sourceTier: 'primary',
+    archiveRef: 'EAW036097',
+    url: 'https://www.britainfromabove.org.uk/en/image/EAW036097',
+  },
+  bfa_eaw036098: {
+    id: 'bfa_eaw036098',
+    label:
+      'Britain from Above (Aerofilms) — EAW036098: Trent Sanitary Works, Joiners Square / Hanley (18 May 1951, SJ889470)',
+    repository: 'Historic England / Britain from Above (Aerofilms)',
+    sourceTier: 'primary',
+    archiveRef: 'EAW036098',
+    url: 'https://www.britainfromabove.org.uk/en/image/EAW036098',
+  },
+  bfa_eaw036101: {
+    id: 'bfa_eaw036101',
+    label:
+      'Britain from Above (Aerofilms) — EAW036101: Imperial Pottery, Joiners Square / Hanley (18 May 1951, SJ888469)',
+    repository: 'Historic England / Britain from Above (Aerofilms)',
+    sourceTier: 'primary',
+    archiveRef: 'EAW036101',
+    url: 'https://www.britainfromabove.org.uk/en/image/EAW036101',
+  },
+  bfa_epw028007: {
+    id: 'bfa_epw028007',
+    label: 'Britain from Above (Aerofilms) — EPW028007: Etruria Road, Hanley (July 1929, SJ880476)',
+    repository: 'Historic England / Britain from Above (Aerofilms)',
+    sourceTier: 'primary',
+    archiveRef: 'EPW028007',
+    url: 'https://www.britainfromabove.org.uk/en/image/EPW028007',
+  },
+  bfa_epw028010: {
+    id: 'bfa_epw028010',
+    label: 'Britain from Above (Aerofilms) — EPW028010: Hanley town centre (July 1929, SJ882475)',
+    repository: 'Historic England / Britain from Above (Aerofilms)',
+    sourceTier: 'primary',
+    archiveRef: 'EPW028010',
+    url: 'https://www.britainfromabove.org.uk/en/image/EPW028010',
+  },
+  bfa_epw041801: {
+    id: 'bfa_epw041801',
+    label: 'Britain from Above (Aerofilms) — EPW041801: Hanley Park (June 1933, SJ882460)',
+    repository: 'Historic England / Britain from Above (Aerofilms)',
+    sourceTier: 'primary',
+    archiveRef: 'EPW041801',
+    url: 'https://www.britainfromabove.org.uk/en/image/EPW041801',
+  },
+  bfa_epw042666: {
+    id: 'bfa_epw042666',
+    label:
+      'Britain from Above (Aerofilms) — EPW042666: Westwood and New Mills, Hanley (August 1933, SJ886467)',
+    repository: 'Historic England / Britain from Above (Aerofilms)',
+    sourceTier: 'primary',
+    archiveRef: 'EPW042666',
+    url: 'https://www.britainfromabove.org.uk/en/image/EPW042666',
+  },
+  bfa_epw042667: {
+    id: 'bfa_epw042667',
+    label:
+      'Britain from Above (Aerofilms) — EPW042667: Central Mill, Hanley (August 1933, SJ887464)',
+    repository: 'Historic England / Britain from Above (Aerofilms)',
+    sourceTier: 'primary',
+    archiveRef: 'EPW042667',
+    url: 'https://www.britainfromabove.org.uk/en/image/EPW042667',
+  },
+  bfa_epw042672: {
+    id: 'bfa_epw042672',
+    label:
+      'Britain from Above (Aerofilms) — EPW042672: Harrison and Son Phoenix Chemical Works, Hanley (August 1933, SJ886477)',
+    repository: 'Historic England / Britain from Above (Aerofilms)',
+    sourceTier: 'primary',
+    archiveRef: 'EPW042672',
+    url: 'https://www.britainfromabove.org.uk/en/image/EPW042672',
+  },
+  bfa_epw042673: {
+    id: 'bfa_epw042673',
+    label:
+      'Britain from Above (Aerofilms) — EPW042673: Harrison and Son Phoenix Chemical Works, Hanley (August 1933, SJ886477)',
+    repository: 'Historic England / Britain from Above (Aerofilms)',
+    sourceTier: 'primary',
+    archiveRef: 'EPW042673',
+    url: 'https://www.britainfromabove.org.uk/en/image/EPW042673',
+  },
+  bfa_epw042674: {
+    id: 'bfa_epw042674',
+    label:
+      'Britain from Above (Aerofilms) — EPW042674: Harrison and Son Phoenix Chemical Works, Hanley (August 1933, SJ886477)',
+    repository: 'Historic England / Britain from Above (Aerofilms)',
+    sourceTier: 'primary',
+    archiveRef: 'EPW042674',
+    url: 'https://www.britainfromabove.org.uk/en/image/EPW042674',
+  },
+  bfa_epw042675: {
+    id: 'bfa_epw042675',
+    label:
+      'Britain from Above (Aerofilms) — EPW042675: Harrison and Son Phoenix Chemical Works, Hanley (August 1933, SJ886477)',
+    repository: 'Historic England / Britain from Above (Aerofilms)',
+    sourceTier: 'primary',
+    archiveRef: 'EPW042675',
+    url: 'https://www.britainfromabove.org.uk/en/image/EPW042675',
+  },
+  bfa_epw042676: {
+    id: 'bfa_epw042676',
+    label:
+      'Britain from Above (Aerofilms) — EPW042676: Harrison and Son Phoenix Chemical Works, Hanley (August 1933, SJ886477)',
+    repository: 'Historic England / Britain from Above (Aerofilms)',
+    sourceTier: 'primary',
+    archiveRef: 'EPW042676',
+    url: 'https://www.britainfromabove.org.uk/en/image/EPW042676',
+  },
+  bfa_epw045335: {
+    id: 'bfa_epw045335',
+    label:
+      'Britain from Above (Aerofilms) — EPW045335: Fairfield, Britannia and Vulcan Potteries, Slippery Lane, Hanley (July 1934, SJ879472)',
+    repository: 'Historic England / Britain from Above (Aerofilms)',
+    sourceTier: 'primary',
+    archiveRef: 'EPW045335',
+    url: 'https://www.britainfromabove.org.uk/en/image/EPW045335',
+  },
+  bfa_epw045337: {
+    id: 'bfa_epw045337',
+    label:
+      'Britain from Above (Aerofilms) — EPW045337: Fairfield, Britannia and Vulcan Potteries, Slippery Lane, Hanley (July 1934, SJ879472)',
+    repository: 'Historic England / Britain from Above (Aerofilms)',
+    sourceTier: 'primary',
+    archiveRef: 'EPW045337',
+    url: 'https://www.britainfromabove.org.uk/en/image/EPW045337',
+  },
+  bfa_epw045339: {
+    id: 'bfa_epw045339',
+    label:
+      'Britain from Above (Aerofilms) — EPW045339: Fairfield, Britannia and Vulcan Potteries, Slippery Lane, Hanley (July 1934, SJ878472)',
+    repository: 'Historic England / Britain from Above (Aerofilms)',
+    sourceTier: 'primary',
+    archiveRef: 'EPW045339',
+    url: 'https://www.britainfromabove.org.uk/en/image/EPW045339',
+  },
+  bfa_epw047683: {
+    id: 'bfa_epw047683',
+    label:
+      'Britain from Above (Aerofilms) — EPW047683: Greyhound Racing Track, Hanley (June 1935, SJ877472)',
+    repository: 'Historic England / Britain from Above (Aerofilms)',
+    sourceTier: 'primary',
+    archiveRef: 'EPW047683',
+    url: 'https://www.britainfromabove.org.uk/en/image/EPW047683',
+  },
+  bfa_epw053353: {
+    id: 'bfa_epw053353',
+    label: 'Britain from Above (Aerofilms) — EPW053353: Hanley town centre (30 May 1937, SJ883476)',
+    repository: 'Historic England / Britain from Above (Aerofilms)',
+    sourceTier: 'primary',
+    archiveRef: 'EPW053353',
+    url: 'https://www.britainfromabove.org.uk/en/image/EPW053353',
+  },
+  bfa_epw053354: {
+    id: 'bfa_epw053354',
+    label: 'Britain from Above (Aerofilms) — EPW053354: Hanley town centre (30 May 1937, SJ883477)',
+    repository: 'Historic England / Britain from Above (Aerofilms)',
+    sourceTier: 'primary',
+    archiveRef: 'EPW053354',
+    url: 'https://www.britainfromabove.org.uk/en/image/EPW053354',
+  },
+  bfa_epw058277: {
+    id: 'bfa_epw058277',
+    label:
+      'Britain from Above (Aerofilms) — EPW058277: Howard Pottery, Caldon Canal and Cauldon Place, Hanley (22 July 1938, SJ879465)',
+    repository: 'Historic England / Britain from Above (Aerofilms)',
+    sourceTier: 'primary',
+    archiveRef: 'EPW058277',
+    url: 'https://www.britainfromabove.org.uk/en/image/EPW058277',
+  },
+  bfa_epw058278: {
+    id: 'bfa_epw058278',
+    label:
+      'Britain from Above (Aerofilms) — EPW058278: Howard Pottery, Caldon Canal and Cauldon Place, Hanley (22 July 1938, SJ879465)',
+    repository: 'Historic England / Britain from Above (Aerofilms)',
+    sourceTier: 'primary',
+    archiveRef: 'EPW058278',
+    url: 'https://www.britainfromabove.org.uk/en/image/EPW058278',
+  },
+  bfa_epw058280: {
+    id: 'bfa_epw058280',
+    label:
+      'Britain from Above (Aerofilms) — EPW058280: Howard Pottery, Caldon Canal and Cauldon Place, Hanley (22 July 1938, SJ879465)',
+    repository: 'Historic England / Britain from Above (Aerofilms)',
+    sourceTier: 'primary',
+    archiveRef: 'EPW058280',
+    url: 'https://www.britainfromabove.org.uk/en/image/EPW058280',
+  },
+  bfa_epw058282: {
+    id: 'bfa_epw058282',
+    label:
+      'Britain from Above (Aerofilms) — EPW058282: Howard Pottery, Caldon Canal and Cauldon Place, Hanley (22 July 1938, SJ879465)',
+    repository: 'Historic England / Britain from Above (Aerofilms)',
+    sourceTier: 'primary',
+    archiveRef: 'EPW058282',
+    url: 'https://www.britainfromabove.org.uk/en/image/EPW058282',
+  },
+
+  // =========================================================================
+  // Wave 53 — Bundle 3: 28 CRT, SMG/NRM & Wellcome National Archive Visuals
+  // =========================================================================
+  crt_d4099_1: {
+    id: 'crt_d4099_1',
+    label:
+      'Canal & River Trust Collections — D4099.1: Engineering cross-section drawing of Cauldon Bridge on the Caldon Branch of the Trent and Mersey Canal',
+    repository: 'Canal & River Trust Collections',
+    sourceTier: 'primary',
+    archiveRef: 'D4099.1',
+    url: 'https://collections.canalrivertrust.org.uk/d4099.1',
+  },
+  crt_d0901_02: {
+    id: 'crt_d0901_02',
+    label:
+      'Canal & River Trust Collections — D0901.02: 1949 mining subsidence engineering plan along the Caldon Canal corridor in Stoke-on-Trent',
+    repository: 'Canal & River Trust Collections',
+    sourceTier: 'primary',
+    archiveRef: 'D0901.02',
+    url: 'https://collections.canalrivertrust.org.uk/MAPSPLANSONE965',
+  },
+  crt_d0901_18: {
+    id: 'crt_d0901_18',
+    label:
+      'Canal & River Trust Collections — D0901.18: 1941 wartime coal-mining subsidence survey plan for the Caldon Canal corridor',
+    repository: 'Canal & River Trust Collections',
+    sourceTier: 'primary',
+    archiveRef: 'D0901.18',
+    url: 'https://collections.canalrivertrust.org.uk/MAPSPLANSONE981',
+  },
+  crt_bw109_1_2_5: {
+    id: 'crt_bw109_1_2_5',
+    label:
+      'Canal & River Trust Collections — BW109/1/2/5: Henry Fowler survey of the Caldon Branch of the Trent and Mersey Canal (19th century to 1932, sheet 1; CRT BW109/1/2/5)',
+    repository: 'Canal & River Trust Collections',
+    sourceTier: 'primary',
+    archiveRef: 'BW109/1/2/5',
+    url: 'https://collections.canalrivertrust.org.uk/bw109.1.2.5',
+  },
+  crt_bw192_3_2_1_5_10: {
+    id: 'crt_bw192_3_2_1_5_10',
+    label:
+      'Canal & River Trust Collections — BW192/3/2/1/5/10: 19 September 1954 British Waterways inspection photograph along the Caldon Canal corridor',
+    repository: 'Canal & River Trust Collections',
+    sourceTier: 'primary',
+    archiveRef: 'BW192/3/2/1/5/10',
+    url: 'https://collections.canalrivertrust.org.uk/bw192.3.2.1.5.10',
+  },
+  crt_bw192_3_2_1_5_17: {
+    id: 'crt_bw192_3_2_1_5_17',
+    label:
+      'Canal & River Trust Collections — BW192/3/2/1/5/17: 19 September 1954 British Waterways inspection view of the Caldon Canal banks and bridges',
+    repository: 'Canal & River Trust Collections',
+    sourceTier: 'primary',
+    archiveRef: 'BW192/3/2/1/5/17',
+    url: 'https://collections.canalrivertrust.org.uk/bw192.3.2.1.5.17',
+  },
+  crt_bw192_3_2_1_5_18: {
+    id: 'crt_bw192_3_2_1_5_18',
+    label:
+      'Canal & River Trust Collections — BW192/3/2/1/5/18: 19 September 1954 British Waterways inspection photograph along the Caldon Canal in Hanley and Bucknall',
+    repository: 'Canal & River Trust Collections',
+    sourceTier: 'primary',
+    archiveRef: 'BW192/3/2/1/5/18',
+    url: 'https://collections.canalrivertrust.org.uk/bw192.3.2.1.5.18',
+  },
+  crt_bw192_3_2_1_5_26: {
+    id: 'crt_bw192_3_2_1_5_26',
+    label:
+      'Canal & River Trust Collections — BW192/3/2/1/5/26: 18 May 1982 photograph of a horse-drawn trip boat operating on the restored Caldon Canal',
+    repository: 'Canal & River Trust Collections',
+    sourceTier: 'primary',
+    archiveRef: 'BW192/3/2/1/5/26',
+    url: 'https://collections.canalrivertrust.org.uk/bw192.3.2.1.5.26',
+  },
+  crt_bw192_3_2_1_30_50: {
+    id: 'crt_bw192_3_2_1_30_50',
+    label:
+      'Canal & River Trust Collections — BW192/3/2/1/30/50: 1950s photograph of lock gates and stonework at the Caldon Canal junction in Etruria (wider corridor context, CRT BW192/3/2/1/30/50)',
+    repository: 'Canal & River Trust Collections',
+    sourceTier: 'primary',
+    archiveRef: 'BW192/3/2/1/30/50',
+    url: 'https://collections.canalrivertrust.org.uk/bw192.3.2.1.30.50',
+  },
+  crt_bw200_1_99_25: {
+    id: 'crt_bw200_1_99_25',
+    label:
+      'Canal & River Trust Collections — BW200/1/99/25: Whitsun 1955 photograph of the Caldon Canal in Hanley showing industrial canal-side buildings',
+    repository: 'Canal & River Trust Collections',
+    sourceTier: 'primary',
+    archiveRef: 'BW200/1/99/25',
+    url: 'https://collections.canalrivertrust.org.uk/bw200.1.99.25',
+  },
+  crt_bw200_1_99_29: {
+    id: 'crt_bw200_1_99_29',
+    label:
+      'Canal & River Trust Collections — BW200/1/99/29: Mid-1950s view of Etruria locks on the Trent and Mersey and Caldon Canal junction (wider corridor context, CRT BW200/1/99/29)',
+    repository: 'Canal & River Trust Collections',
+    sourceTier: 'primary',
+    archiveRef: 'BW200/1/99/29',
+    url: 'https://collections.canalrivertrust.org.uk/bw200.1.99.29',
+  },
+  crt_bw200_1_99_90: {
+    id: 'crt_bw200_1_99_90',
+    label:
+      'Canal & River Trust Collections — BW200/1/99/90: 1969 photograph of the Etruria and Caldon Canal junction prior to full restoration (wider corridor context, plate 1; CRT BW200/1/99/90)',
+    repository: 'Canal & River Trust Collections',
+    sourceTier: 'primary',
+    archiveRef: 'BW200/1/99/90',
+    url: 'https://collections.canalrivertrust.org.uk/bw200.1.99.90',
+  },
+  crt_bw197_2_11_44: {
+    id: 'crt_bw197_2_11_44',
+    label:
+      'Canal & River Trust Collections — BW197/2/11/44: 1970s photograph of Etruria Top Lock on the Trent and Mersey and Caldon Canal corridor (wider corridor context, CRT BW197/2/11/44)',
+    repository: 'Canal & River Trust Collections',
+    sourceTier: 'primary',
+    archiveRef: 'BW197/2/11/44',
+    url: 'https://collections.canalrivertrust.org.uk/bw197.2.11.44',
+  },
+  crt_bw197_2_11_55: {
+    id: 'crt_bw197_2_11_55',
+    label:
+      'Canal & River Trust Collections — BW197/2/11/55: 1970s photograph of a lift bridge and cast-iron milepost along the Caldon Canal in Stoke-on-Trent',
+    repository: 'Canal & River Trust Collections',
+    sourceTier: 'primary',
+    archiveRef: 'BW197/2/11/55',
+    url: 'https://collections.canalrivertrust.org.uk/bw197.2.11.55',
+  },
+  crt_20022_0651: {
+    id: 'crt_20022_0651',
+    label:
+      'Canal & River Trust Collections — 20022.0651: c.1910 archival view of the Trent and Mersey and Caldon Canal corridor in Hanley (wider Potteries context, CRT 20022.0651)',
+    repository: 'Canal & River Trust Collections',
+    sourceTier: 'primary',
+    archiveRef: '20022.0651',
+    url: 'https://collections.canalrivertrust.org.uk/20022.0651',
+  },
+  crt_r2039: {
+    id: 'crt_r2039',
+    label:
+      'Canal & River Trust Collections — R2039: Historic view of Hanley potteries and bottle ovens lining the canal corridor (wider Potteries context, CRT R2039 / EXTRASIMAGE1008)',
+    repository: 'Canal & River Trust Collections',
+    sourceTier: 'primary',
+    archiveRef: 'R2039',
+    url: 'https://collections.canalrivertrust.org.uk/EXTRASIMAGE1008',
+  },
+  smg_co228592: {
+    id: 'smg_co228592',
+    label: 'Science Museum Group / NRM — 1993-8117 (co228592): staffordshire potteries',
+    repository: 'Science Museum Group / National Railway Museum',
+    sourceTier: 'primary',
+    archiveRef: '1993-8117 (co228592)',
+    url: 'https://collection.sciencemuseumgroup.org.uk/objects/co228592',
+  },
+  smg_co230490: {
+    id: 'smg_co230490',
+    label: 'Science Museum Group / NRM — 1986-9095 (co230490): North Stafford Hotel Stoke-on-Trent',
+    repository: 'Science Museum Group / National Railway Museum',
+    sourceTier: 'primary',
+    archiveRef: '1986-9095 (co230490)',
+    url: 'https://collection.sciencemuseumgroup.org.uk/objects/co230490',
+  },
+  smg_co445954: {
+    id: 'smg_co445954',
+    label:
+      'Science Museum Group / NRM — 1998-10076 (co445954): City of Stoke on Trent - Golden Jubilee Celebrations',
+    repository: 'Science Museum Group / National Railway Museum',
+    sourceTier: 'primary',
+    archiveRef: '1998-10076 (co445954)',
+    url: 'https://collection.sciencemuseumgroup.org.uk/objects/co445954',
+  },
+  smg_co8184723: {
+    id: 'smg_co8184723',
+    label:
+      'Science Museum Group / NRM — 1995-7850/2 (co8184723): Stained Glass sheet - North Staffordshire Railway',
+    repository: 'Science Museum Group / National Railway Museum',
+    sourceTier: 'primary',
+    archiveRef: '1995-7850/2 (co8184723)',
+    url: 'https://collection.sciencemuseumgroup.org.uk/objects/co8184723',
+  },
+  smg_co8184724: {
+    id: 'smg_co8184724',
+    label:
+      'Science Museum Group / NRM — 1995-7850/3 (co8184724): Stained Glass  sheet- North Staffordshire Railway',
+    repository: 'Science Museum Group / National Railway Museum',
+    sourceTier: 'primary',
+    archiveRef: '1995-7850/3 (co8184724)',
+    url: 'https://collection.sciencemuseumgroup.org.uk/objects/co8184724',
+  },
+  smg_co8828940: {
+    id: 'smg_co8828940',
+    label:
+      'Science Museum Group / NRM — 1983-5236/56031 (co8828940): A photographic print of Industry, Metal - Iron & Steel, Works - At Shelton, Stoke-on-Trent',
+    repository: 'Science Museum Group / National Railway Museum',
+    sourceTier: 'primary',
+    archiveRef: '1983-5236/56031 (co8828940)',
+    url: 'https://collection.sciencemuseumgroup.org.uk/objects/co8828940',
+  },
+  smg_co8828942: {
+    id: 'smg_co8828942',
+    label:
+      'Science Museum Group / NRM — 1983-5236/56033 (co8828942): A photographic print of Industry, Metal - Iron & Steel, Works - At Shelton, Stoke-on-Trent',
+    repository: 'Science Museum Group / National Railway Museum',
+    sourceTier: 'primary',
+    archiveRef: '1983-5236/56033 (co8828942)',
+    url: 'https://collection.sciencemuseumgroup.org.uk/objects/co8828942',
+  },
+  wellcome_tbmmrb6c: {
+    id: 'wellcome_tbmmrb6c',
+    label:
+      'Wellcome Collection — tbmmrb6c (b13040935): Medical and general reports and accounts for the year ended 31st December, 1942 : (from Swaylands, Penshurst, Kent.) Pre',
+    repository: 'Wellcome Collection',
+    sourceTier: 'primary',
+    archiveRef: 'Wellcome tbmmrb6c (b13040935)',
+    url: 'https://wellcomecollection.org/works/tbmmrb6c',
+  },
+  wellcome_dnjvbe35: {
+    id: 'wellcome_dnjvbe35',
+    label:
+      'Wellcome Collection — dnjvbe35 (b13040996): Medical and general reports and accounts for the year ended 31st December, 1944 : Present Address: Ash Hall, Bucknall, S',
+    repository: 'Wellcome Collection',
+    sourceTier: 'primary',
+    archiveRef: 'Wellcome dnjvbe35 (b13040996)',
+    url: 'https://wellcomecollection.org/works/dnjvbe35',
+  },
+  wellcome_su8bnvaz: {
+    id: 'wellcome_su8bnvaz',
+    label:
+      'Wellcome Collection — su8bnvaz (18050i): North Staffordshire New Infirmary, Hartshill, Stoke-upon-Trent. Wood engraving by W.E. Hodgkin, 1866, after B. Sly after',
+    repository: 'Wellcome Collection',
+    sourceTier: 'primary',
+    archiveRef: 'Wellcome su8bnvaz (18050i)',
+    url: 'https://wellcomecollection.org/works/su8bnvaz',
+  },
+  wellcome_qddrct9t: {
+    id: 'wellcome_qddrct9t',
+    label:
+      'Wellcome Collection — qddrct9t (36380i): Crowds of people gathered at an entertainment at Basford, Staffordshire, including music and a balloon. Coloured wood en',
+    repository: 'Wellcome Collection',
+    sourceTier: 'primary',
+    archiveRef: 'Wellcome qddrct9t (36380i)',
+    url: 'https://wellcomecollection.org/works/qddrct9t',
+  },
+  wellcome_h3cuknsg: {
+    id: 'wellcome_h3cuknsg',
+    label:
+      'Wellcome Collection — h3cuknsg (WT/D/1/20/1/29/6): M0003525: Newspaper cutting of the landscape of potteries amongst factories',
+    repository: 'Wellcome Collection',
+    sourceTier: 'primary',
+    archiveRef: 'Wellcome h3cuknsg (WT/D/1/20/1/29/6)',
+    url: 'https://wellcomecollection.org/works/h3cuknsg',
+  },
+
+  // =========================================================================
+  // Wave 53 — Bundle 4: Rightmove ST1 6AT Trent Terrace & Flickr Archival Finds
+  // =========================================================================
+  property_940_listing: {
+    id: 'property_940_listing',
+    label:
+      'Rightmove Sold House Prices — 940 Leek Road, Bucknall, ST1 6AT (southern end of Trent Terrace)',
+    repository: 'Rightmove Sold House Prices Archive',
+    sourceTier: 'secondary',
+    archiveRef: 'Rightmove ST1 6AT (940 Leek Road, a3283c2c)',
+    url: 'https://www.rightmove.co.uk/house-prices/details/a3283c2c-1d65-4bda-9c1e-d09d14f2457d',
+  },
+  property_972_listing: {
+    id: 'property_972_listing',
+    label:
+      'Rightmove Sold House Prices — 972 Leek Road, Bucknall, ST1 6AT (southern terrace bay north of 962 Leek Road)',
+    repository: 'Rightmove Sold House Prices Archive',
+    sourceTier: 'secondary',
+    archiveRef: 'Rightmove ST1 6AT (972 Leek Road, 3a112396)',
+    url: 'https://www.rightmove.co.uk/house-prices/details/3a112396-4c5c-4d7f-b271-9d57ffb48c1b',
+  },
+  property_974_listing: {
+    id: 'property_974_listing',
+    label:
+      'Rightmove Sold House Prices — 974 Leek Road, Bucknall, ST1 6AT (southern terrace bay near central passage)',
+    repository: 'Rightmove Sold House Prices Archive',
+    sourceTier: 'secondary',
+    archiveRef: 'Rightmove ST1 6AT (974 Leek Road, 28611697)',
+    url: 'https://www.rightmove.co.uk/house-prices/details/28611697-983a-4a8d-aa0d-dd84b79ebe69',
+  },
+  property_976_listing: {
+    id: 'property_976_listing',
+    label:
+      'Rightmove Sold House Prices — 976 Leek Road, Bucknall, ST1 6AT (southern terrace bay approaching central passage)',
+    repository: 'Rightmove Sold House Prices Archive',
+    sourceTier: 'secondary',
+    archiveRef: 'Rightmove ST1 6AT (976 Leek Road, 11018eab)',
+    url: 'https://www.rightmove.co.uk/house-prices/details/11018eab-1abc-42cc-b473-375bf7530375',
+  },
+  property_978_listing: {
+    id: 'property_978_listing',
+    label:
+      'Rightmove Sold House Prices — 978 Leek Road, Bucknall, ST1 6AT (southern central-passage flank of Trent Terrace)',
+    repository: 'Rightmove Sold House Prices Archive',
+    sourceTier: 'secondary',
+    archiveRef: 'Rightmove ST1 6AT (978 Leek Road, 907559bf)',
+    url: 'https://www.rightmove.co.uk/house-prices/details/907559bf-a9de-4ccc-9417-6c825f4f5db9',
+  },
+  property_980_listing: {
+    id: 'property_980_listing',
+    label:
+      'Rightmove Sold House Prices — 980 Leek Road, Bucknall, ST1 6AT (northern central-passage flank of Trent Terrace)',
+    repository: 'Rightmove Sold House Prices Archive',
+    sourceTier: 'secondary',
+    archiveRef: 'Rightmove ST1 6AT (980 Leek Road, 0a2f71f3)',
+    url: 'https://www.rightmove.co.uk/house-prices/details/0a2f71f3-9636-4ecd-a7a2-088b799ab216',
+  },
+  property_982_listing: {
+    id: 'property_982_listing',
+    label:
+      'Rightmove Sold House Prices — 982 Leek Road, Bucknall, ST1 6AT (northern terrace bay north of central passage)',
+    repository: 'Rightmove Sold House Prices Archive',
+    sourceTier: 'secondary',
+    archiveRef: 'Rightmove ST1 6AT (982 Leek Road, 7f0fc766)',
+    url: 'https://www.rightmove.co.uk/house-prices/details/7f0fc766-653a-464b-81ae-5d239df619c3',
+  },
+  property_984_listing: {
+    id: 'property_984_listing',
+    label:
+      'Rightmove Sold House Prices — 984 Leek Road, Bucknall, ST1 6AT (northern terrace bay on Trent Terrace)',
+    repository: 'Rightmove Sold House Prices Archive',
+    sourceTier: 'secondary',
+    archiveRef: 'Rightmove ST1 6AT (984 Leek Road, e08032e3)',
+    url: 'https://www.rightmove.co.uk/house-prices/details/e08032e3-25d2-47d6-b647-29648c042a1c',
+  },
+  property_990_listing: {
+    id: 'property_990_listing',
+    label:
+      'Rightmove Sold House Prices — 990 Leek Road, Bucknall, ST1 6AT (northern terrace bay on Trent Terrace)',
+    repository: 'Rightmove Sold House Prices Archive',
+    sourceTier: 'secondary',
+    archiveRef: 'Rightmove ST1 6AT (990 Leek Road, 959fa370)',
+    url: 'https://www.rightmove.co.uk/house-prices/details/959fa370-aee9-4137-9285-743bdcf7438d',
+  },
+  property_994_listing: {
+    id: 'property_994_listing',
+    label:
+      'Rightmove Sold House Prices — 994 Leek Road, Bucknall, ST1 6AT (northern terrace bay on Trent Terrace)',
+    repository: 'Rightmove Sold House Prices Archive',
+    sourceTier: 'secondary',
+    archiveRef: 'Rightmove ST1 6AT (994 Leek Road, bd1a8538)',
+    url: 'https://www.rightmove.co.uk/house-prices/details/bd1a8538-b6ab-4cb4-85a2-0fa6356aae64',
+  },
+  flickr_14921527866: {
+    id: 'flickr_14921527866',
+    label: 'Flickr Archival Photo — Etruria Vale, Caldon Canal (1963) (robert_laynton, 1963)',
+    repository: 'Flickr / Openverse',
+    sourceTier: 'primary',
+    archiveRef: 'Flickr 14921527866',
+    url: 'https://www.flickr.com/photos/robert_laynton/14921527866/',
+  },
+  flickr_14955203532: {
+    id: 'flickr_14955203532',
+    label:
+      'Flickr Archival Photo — Hanley, Caldon Canal near Eastwood Road (1995) (robert_laynton, 1995)',
+    repository: 'Flickr / Openverse',
+    sourceTier: 'primary',
+    archiveRef: 'Flickr 14955203532',
+    url: 'https://www.flickr.com/photos/robert_laynton/14955203532/',
+  },
+  flickr_14952753151: {
+    id: 'flickr_14952753151',
+    label: 'Flickr Archival Photo — Hanley Park monochrome view (c.1975) (robert_laynton, c.1975)',
+    repository: 'Flickr / Openverse',
+    sourceTier: 'primary',
+    archiveRef: 'Flickr 14952753151',
+    url: 'https://www.flickr.com/photos/robert_laynton/14952753151/',
+  },
+  flickr_14769306667: {
+    id: 'flickr_14769306667',
+    label: 'Flickr Archival Photo — Hanley Park conservatory (1979) (robert_laynton, 1979)',
+    repository: 'Flickr / Openverse',
+    sourceTier: 'primary',
+    archiveRef: 'Flickr 14769306667',
+    url: 'https://www.flickr.com/photos/robert_laynton/14769306667/',
+  },
+  flickr_29333544505: {
+    id: 'flickr_29333544505',
+    label:
+      'Flickr Archival Photo — Thomas Mawson original design plan of Hanley Park (Futurilla, c.1897)',
+    repository: 'Flickr / Openverse',
+    sourceTier: 'primary',
+    archiveRef: 'Flickr 29333544505',
+    url: 'https://www.flickr.com/photos/futurilla/29333544505/',
+  },
+  flickr_8149094138: {
+    id: 'flickr_8149094138',
+    label:
+      'Flickr Archival Photo — Historical map of Hanley Park, Stoke-on-Trent (Futurilla, c.1900)',
+    repository: 'Flickr / Openverse',
+    sourceTier: 'primary',
+    archiveRef: 'Flickr 8149094138',
+    url: 'https://www.flickr.com/photos/futurilla/8149094138/',
+  },
+  flickr_14192000016: {
+    id: 'flickr_14192000016',
+    label: 'Flickr Archival Photo — Bucknall New Road, Hanley streetscape (Gene Hunt, 2014)',
+    repository: 'Flickr / Openverse',
+    sourceTier: 'primary',
+    archiveRef: 'Flickr 14192000016',
+    url: 'https://www.flickr.com/photos/raver_mikey/14192000016/',
+  },
+  flickr_14047240787: {
+    id: 'flickr_14047240787',
+    label: 'Flickr Archival Photo — Bucknall New Road, Hanley corridor view (Gene Hunt, 2014)',
+    repository: 'Flickr / Openverse',
+    sourceTier: 'primary',
+    archiveRef: 'Flickr 14047240787',
+    url: 'https://www.flickr.com/photos/raver_mikey/14047240787/',
+  },
+  flickr_14226004675: {
+    id: 'flickr_14226004675',
+    label: 'Flickr Archival Photo — Bucknall New Road, Hanley terraced frontage (Gene Hunt, 2014)',
+    repository: 'Flickr / Openverse',
+    sourceTier: 'primary',
+    archiveRef: 'Flickr 14226004675',
+    url: 'https://www.flickr.com/photos/raver_mikey/14226004675/',
+  },
+  flickr_8102961276: {
+    id: 'flickr_8102961276',
+    label: 'Flickr Archival Photo — Stoke-on-Trent, Bucknall corridor view (Keltek Trust, 2012)',
+    repository: 'Flickr / Openverse',
+    sourceTier: 'primary',
+    archiveRef: 'Flickr 8102961276',
+    url: 'https://www.flickr.com/photos/keltektrust/8102961276/',
+  },
+
+  // =========================================================================
+  // Wave 53 — Bundle 4: ThePotteries.org Corridor Heritage Pages
+  // =========================================================================
+  thepotteries_parks_hanley_index: {
+    id: 'thepotteries_parks_hanley_index',
+    label: 'ThePotteries.org — Hanley Park overview and historic gateway (parks/hanley/index.htm)',
+    repository: 'ThePotteries.org (Steve Birks Local History Archive)',
+    sourceTier: 'secondary',
+    archiveRef: 'ThePotteries.org Hanley Park (index)',
+    url: 'https://www.thepotteries.org/parks/hanley/index.htm',
+  },
+  thepotteries_parks_hanley_1: {
+    id: 'thepotteries_parks_hanley_1',
+    label: 'ThePotteries.org — Hanley Park entrance and main avenue (parks/hanley/1.htm)',
+    repository: 'ThePotteries.org (Steve Birks Local History Archive)',
+    sourceTier: 'secondary',
+    archiveRef: 'ThePotteries.org Hanley Park (1)',
+    url: 'https://www.thepotteries.org/parks/hanley/1.htm',
+  },
+  thepotteries_parks_hanley_2: {
+    id: 'thepotteries_parks_hanley_2',
+    label: 'ThePotteries.org — Hanley Park lake and boathouse (parks/hanley/2.htm)',
+    repository: 'ThePotteries.org (Steve Birks Local History Archive)',
+    sourceTier: 'secondary',
+    archiveRef: 'ThePotteries.org Hanley Park (2)',
+    url: 'https://www.thepotteries.org/parks/hanley/2.htm',
+  },
+  thepotteries_parks_hanley_3: {
+    id: 'thepotteries_parks_hanley_3',
+    label: 'ThePotteries.org — Hanley Park pavilion and terrace (parks/hanley/3.htm)',
+    repository: 'ThePotteries.org (Steve Birks Local History Archive)',
+    sourceTier: 'secondary',
+    archiveRef: 'ThePotteries.org Hanley Park (3)',
+    url: 'https://www.thepotteries.org/parks/hanley/3.htm',
+  },
+  thepotteries_parks_hanley_4: {
+    id: 'thepotteries_parks_hanley_4',
+    label: 'ThePotteries.org — Hanley Park conservatory and gardens (parks/hanley/4.htm)',
+    repository: 'ThePotteries.org (Steve Birks Local History Archive)',
+    sourceTier: 'secondary',
+    archiveRef: 'ThePotteries.org Hanley Park (4)',
+    url: 'https://www.thepotteries.org/parks/hanley/4.htm',
+  },
+  thepotteries_parks_hanley_5: {
+    id: 'thepotteries_parks_hanley_5',
+    label: 'ThePotteries.org — Hanley Park bandstand and lawns (parks/hanley/5.htm)',
+    repository: 'ThePotteries.org (Steve Birks Local History Archive)',
+    sourceTier: 'secondary',
+    archiveRef: 'ThePotteries.org Hanley Park (5)',
+    url: 'https://www.thepotteries.org/parks/hanley/5.htm',
+  },
+  thepotteries_parks_hanley_6: {
+    id: 'thepotteries_parks_hanley_6',
+    label: 'ThePotteries.org — Hanley Park Caldon Canal footbridge (parks/hanley/6.htm)',
+    repository: 'ThePotteries.org (Steve Birks Local History Archive)',
+    sourceTier: 'secondary',
+    archiveRef: 'ThePotteries.org Hanley Park (6)',
+    url: 'https://www.thepotteries.org/parks/hanley/6.htm',
+  },
+  thepotteries_parks_hanley_7: {
+    id: 'thepotteries_parks_hanley_7',
+    label: 'ThePotteries.org — Hanley Park bowling greens and lodges (parks/hanley/7.htm)',
+    repository: 'ThePotteries.org (Steve Birks Local History Archive)',
+    sourceTier: 'secondary',
+    archiveRef: 'ThePotteries.org Hanley Park (7)',
+    url: 'https://www.thepotteries.org/parks/hanley/7.htm',
+  },
+  thepotteries_parks_hanley_8: {
+    id: 'thepotteries_parks_hanley_8',
+    label:
+      'ThePotteries.org — Hanley Park Edwardian postcard views (series 8) (parks/hanley/8.htm)',
+    repository: 'ThePotteries.org (Steve Birks Local History Archive)',
+    sourceTier: 'secondary',
+    archiveRef: 'ThePotteries.org Hanley Park (8)',
+    url: 'https://www.thepotteries.org/parks/hanley/8.htm',
+  },
+  thepotteries_parks_hanley_9: {
+    id: 'thepotteries_parks_hanley_9',
+    label:
+      'ThePotteries.org — Hanley Park Edwardian postcard views (series 9) (parks/hanley/9.htm)',
+    repository: 'ThePotteries.org (Steve Birks Local History Archive)',
+    sourceTier: 'secondary',
+    archiveRef: 'ThePotteries.org Hanley Park (9)',
+    url: 'https://www.thepotteries.org/parks/hanley/9.htm',
+  },
+  thepotteries_parks_hanley_10: {
+    id: 'thepotteries_parks_hanley_10',
+    label:
+      'ThePotteries.org — Hanley Park Edwardian postcard views (series 10) (parks/hanley/10.htm)',
+    repository: 'ThePotteries.org (Steve Birks Local History Archive)',
+    sourceTier: 'secondary',
+    archiveRef: 'ThePotteries.org Hanley Park (10)',
+    url: 'https://www.thepotteries.org/parks/hanley/10.htm',
+  },
+  thepotteries_parks_hanley_11: {
+    id: 'thepotteries_parks_hanley_11',
+    label:
+      'ThePotteries.org — Hanley Park Edwardian postcard views (series 11) (parks/hanley/11.htm)',
+    repository: 'ThePotteries.org (Steve Birks Local History Archive)',
+    sourceTier: 'secondary',
+    archiveRef: 'ThePotteries.org Hanley Park (11)',
+    url: 'https://www.thepotteries.org/parks/hanley/11.htm',
+  },
+  thepotteries_parks_hanley_12: {
+    id: 'thepotteries_parks_hanley_12',
+    label:
+      'ThePotteries.org — Hanley Park Edwardian postcard views (series 12) (parks/hanley/12.htm)',
+    repository: 'ThePotteries.org (Steve Birks Local History Archive)',
+    sourceTier: 'secondary',
+    archiveRef: 'ThePotteries.org Hanley Park (12)',
+    url: 'https://www.thepotteries.org/parks/hanley/12.htm',
+  },
+  thepotteries_photo_wk_186: {
+    id: 'thepotteries_photo_wk_186',
+    label: 'ThePotteries.org — Westwood Mills and Caldon Canal, Hanley (photo_wk/186.htm)',
+    repository: 'ThePotteries.org (Steve Birks Local History Archive)',
+    sourceTier: 'secondary',
+    archiveRef: 'ThePotteries.org Photo of the Week 186',
+    url: 'https://www.thepotteries.org/photo_wk/186.htm',
+  },
+  thepotteries_photo_wk_183: {
+    id: 'thepotteries_photo_wk_183',
+    label:
+      'ThePotteries.org — Etruria Staircase Locks and Caldon Canal junction (photo_wk/183.htm)',
+    repository: 'ThePotteries.org (Steve Birks Local History Archive)',
+    sourceTier: 'secondary',
+    archiveRef: 'ThePotteries.org Photo of the Week 183',
+    url: 'https://www.thepotteries.org/photo_wk/183.htm',
+  },
+  thepotteries_photo_wk_195: {
+    id: 'thepotteries_photo_wk_195',
+    label: 'ThePotteries.org — Ash Hall, Bucknall / Werrington (photo_wk/195.htm)',
+    repository: 'ThePotteries.org (Steve Birks Local History Archive)',
+    sourceTier: 'secondary',
+    archiveRef: 'ThePotteries.org Photo of the Week 195',
+    url: 'https://www.thepotteries.org/photo_wk/195.htm',
+  },
+  thepotteries_photos_set_13: {
+    id: 'thepotteries_photos_set_13',
+    label: 'ThePotteries.org — Potteries Loop Line — Hanley Railway Station (photos_set/13.htm)',
+    repository: 'ThePotteries.org (Steve Birks Local History Archive)',
+    sourceTier: 'secondary',
+    archiveRef: 'ThePotteries.org Photo Set 13',
+    url: 'https://www.thepotteries.org/photos_set/13.htm',
+  },
+  thepotteries_districts_001: {
+    id: 'thepotteries_districts_001',
+    label:
+      'ThePotteries.org — Botteslow district, Hanley and Leek Road corridor (districts/001.htm)',
+    repository: 'ThePotteries.org (Steve Birks Local History Archive)',
+    sourceTier: 'secondary',
+    archiveRef: 'ThePotteries.org District 001',
+    url: 'https://www.thepotteries.org/districts/001.htm',
+  },
+  thepotteries_maps_1899_ash: {
+    id: 'thepotteries_maps_1899_ash',
+    label:
+      'ThePotteries.org — 1899 Ordnance Survey map of Ash Hall and Bucknall corridor (maps/1899_ash.htm)',
+    repository: 'ThePotteries.org (Steve Birks Local History Archive)',
+    sourceTier: 'secondary',
+    archiveRef: 'ThePotteries.org 1899 Ash OS Map',
+    url: 'https://www.thepotteries.org/maps/1899_ash.htm',
+  },
+  thepotteries_maps_1937_ash: {
+    id: 'thepotteries_maps_1937_ash',
+    label:
+      'ThePotteries.org — 1937 Ordnance Survey map of Ash Hall and Bucknall corridor (maps/1937_ash.htm)',
+    repository: 'ThePotteries.org (Steve Birks Local History Archive)',
+    sourceTier: 'secondary',
+    archiveRef: 'ThePotteries.org 1937 Ash OS Map',
+    url: 'https://www.thepotteries.org/maps/1937_ash.htm',
+  },
+  thepotteries_parks_northwood_1: {
+    id: 'thepotteries_parks_northwood_1',
+    label: 'ThePotteries.org — Northwood Park, Hanley historic views (parks/northwood/1.htm)',
+    repository: 'ThePotteries.org (Steve Birks Local History Archive)',
+    sourceTier: 'secondary',
+    archiveRef: 'ThePotteries.org Northwood Park (1)',
+    url: 'https://www.thepotteries.org/parks/northwood/1.htm',
+  },
+  thepotteries_photo_wk_006: {
+    id: 'thepotteries_photo_wk_006',
+    label: 'ThePotteries.org — Caldon Canal and Hanley industrial corridor (photo_wk/006.htm)',
+    repository: 'ThePotteries.org (Steve Birks Local History Archive)',
+    sourceTier: 'secondary',
+    archiveRef: 'ThePotteries.org Photo of the Week 006',
+    url: 'https://www.thepotteries.org/photo_wk/006.htm',
+  },
+  thepotteries_photo_wk_042: {
+    id: 'thepotteries_photo_wk_042',
+    label: 'ThePotteries.org — Potteries Loop Line and Hanley railway heritage (photo_wk/042.htm)',
+    repository: 'ThePotteries.org (Steve Birks Local History Archive)',
+    sourceTier: 'secondary',
+    archiveRef: 'ThePotteries.org Photo of the Week 042',
+    url: 'https://www.thepotteries.org/photo_wk/042.htm',
+  },
+  thepotteries_photo_wk_088: {
+    id: 'thepotteries_photo_wk_088',
+    label: 'ThePotteries.org — Joiners Square and Leek Road corridor (photo_wk/088.htm)',
+    repository: 'ThePotteries.org (Steve Birks Local History Archive)',
+    sourceTier: 'secondary',
+    archiveRef: 'ThePotteries.org Photo of the Week 088',
+    url: 'https://www.thepotteries.org/photo_wk/088.htm',
+  },
+  thepotteries_photo_wk_112: {
+    id: 'thepotteries_photo_wk_112',
+    label: 'ThePotteries.org — Milton and Caldon Canal corridor (photo_wk/112.htm)',
+    repository: 'ThePotteries.org (Steve Birks Local History Archive)',
+    sourceTier: 'secondary',
+    archiveRef: 'ThePotteries.org Photo of the Week 112',
+    url: 'https://www.thepotteries.org/photo_wk/112.htm',
+  },
+  thepotteries_photo_wk_145: {
+    id: 'thepotteries_photo_wk_145',
+    label: 'ThePotteries.org — Bucknall and Abbey Hulton corridor view (photo_wk/145.htm)',
+    repository: 'ThePotteries.org (Steve Birks Local History Archive)',
+    sourceTier: 'secondary',
+    archiveRef: 'ThePotteries.org Photo of the Week 145',
+    url: 'https://www.thepotteries.org/photo_wk/145.htm',
+  },
+  thepotteries_photo_wk_168: {
+    id: 'thepotteries_photo_wk_168',
+    label: 'ThePotteries.org — Hanley Park and Cauldon Place canal corridor (photo_wk/168.htm)',
+    repository: 'ThePotteries.org (Steve Birks Local History Archive)',
+    sourceTier: 'secondary',
+    archiveRef: 'ThePotteries.org Photo of the Week 168',
+    url: 'https://www.thepotteries.org/photo_wk/168.htm',
+  },
+  thepotteries_photo_wk_199: {
+    id: 'thepotteries_photo_wk_199',
+    label: 'ThePotteries.org — Northwood and Birches Head corridor view (photo_wk/199.htm)',
+    repository: 'ThePotteries.org (Steve Birks Local History Archive)',
+    sourceTier: 'secondary',
+    archiveRef: 'ThePotteries.org Photo of the Week 199',
+    url: 'https://www.thepotteries.org/photo_wk/199.htm',
+  },
+
+  // =========================================================================
+  // Wave 53 — Bundle 5: Wikimedia Commons & Geograph Pre-2000 & Tier-B Landmarks
+  // =========================================================================
+  commons_nsr_locomotive_no_12_at_cheadle: {
+    id: 'commons_nsr_locomotive_no_12_at_cheadle',
+    label:
+      'Wikimedia Commons — North Staffordshire Railway locomotive No. 12 at Cheadle (1908; wider NSR heritage context)',
+    repository: 'Wikimedia Commons',
+    sourceTier: 'primary',
+    archiveRef: 'File:NSR locomotive no. 12 at Cheadle.jpg',
+    url: 'https://commons.wikimedia.org/wiki/File:NSR_locomotive_no._12_at_Cheadle.jpg',
+  },
+  commons_nsr_bel1: {
+    id: 'commons_nsr_bel1',
+    label:
+      'Wikimedia Commons — North Staffordshire Railway battery-electric locomotive BEL1 (1918; wider NSR heritage context)',
+    repository: 'Wikimedia Commons',
+    sourceTier: 'primary',
+    archiveRef: 'File:NSR BEL1.jpg',
+    url: 'https://commons.wikimedia.org/wiki/File:NSR_BEL1.jpg',
+  },
+  commons_summit_lock_etruria_alias_stoke_top_lock_1: {
+    id: 'commons_summit_lock_etruria_alias_stoke_top_lock_1',
+    label:
+      'Geograph / Wikimedia Commons — 1961 photograph of Summit Lock (Stoke Top Lock) at Etruria near the Caldon Canal junction (Geograph 1608980)',
+    repository: 'Geograph Britain and Ireland / Wikimedia Commons',
+    sourceTier: 'primary',
+    archiveRef: 'Geograph 1608980',
+    url: 'https://commons.wikimedia.org/wiki/File:Summit_Lock%2C_Etruria%2C_alias_Stoke_Top_Lock%2C_1961_-_geograph.org.uk_-_1608980.jpg',
+  },
+  commons_stoke_on_trent_station_geograph_2158139: {
+    id: 'commons_stoke_on_trent_station_geograph_2158139',
+    label:
+      'Geograph / Wikimedia Commons — 1965 Ben Brooksbank photograph of Stoke-on-Trent railway station on the North Staffordshire Railway main line (Geograph ',
+    repository: 'Geograph Britain and Ireland / Wikimedia Commons',
+    sourceTier: 'primary',
+    archiveRef: 'Geograph 2158139',
+    url: 'https://commons.wikimedia.org/wiki/File:Stoke-on-Trent_Station_geograph-2158139.jpg',
+  },
+  commons_tower_block_uk_photo_m4_33: {
+    id: 'commons_tower_block_uk_photo_m4_33',
+    label:
+      'Wikimedia Commons — 1984 Tower Block UK architectural survey photograph of Stoke-on-Trent post-war housing (m4-33)',
+    repository: 'Wikimedia Commons',
+    sourceTier: 'primary',
+    archiveRef: 'File:Tower Block UK photo m4-33.jpg',
+    url: 'https://commons.wikimedia.org/wiki/File:Tower_Block_UK_photo_m4-33.jpg',
+  },
+  commons_tower_block_uk_photo_m4_39: {
+    id: 'commons_tower_block_uk_photo_m4_39',
+    label:
+      'Wikimedia Commons — 1984 Tower Block UK architectural survey photograph of Stoke-on-Trent post-war housing (m4-39)',
+    repository: 'Wikimedia Commons',
+    sourceTier: 'primary',
+    archiveRef: 'File:Tower Block UK photo m4-39.jpg',
+    url: 'https://commons.wikimedia.org/wiki/File:Tower_Block_UK_photo_m4-39.jpg',
+  },
+  commons_nsr_battery_loco: {
+    id: 'commons_nsr_battery_loco',
+    label:
+      'Wikimedia Commons — 1986 photograph of the preserved North Staffordshire Railway battery-electric locomotive No. 1 (wider NSR heritage conte',
+    repository: 'Wikimedia Commons',
+    sourceTier: 'primary',
+    archiveRef: 'File:NSR battery loco.jpg',
+    url: 'https://commons.wikimedia.org/wiki/File:NSR_battery_loco.jpg',
+  },
+  commons_etruria_joining_the_caldon_canal_geograph_: {
+    id: 'commons_etruria_joining_the_caldon_canal_geograph_',
+    label:
+      'Geograph / Wikimedia Commons — 1993 photograph of a narrowboat joining the Caldon Canal at Etruria junction (Geograph 603971)',
+    repository: 'Geograph Britain and Ireland / Wikimedia Commons',
+    sourceTier: 'primary',
+    archiveRef: 'Geograph 603971',
+    url: 'https://commons.wikimedia.org/wiki/File:Etruria_-_joining_the_Caldon_Canal_-_geograph.org.uk_-_603971.jpg',
+  },
+  commons_hanley_fire_station_geograph_344875: {
+    id: 'commons_hanley_fire_station_geograph_344875',
+    label:
+      'Geograph / Wikimedia Commons — 1999 photograph of Hanley Fire Station on Lower Bethesda Street near the Hanley corridor (Geograph 344875)',
+    repository: 'Geograph Britain and Ireland / Wikimedia Commons',
+    sourceTier: 'primary',
+    archiveRef: 'Geograph 344875',
+    url: 'https://commons.wikimedia.org/wiki/File:Hanley_Fire_Station_-_geograph.org.uk_-_344875.jpg',
+  },
+  commons_the_smithfield_public_house_hanley_geograp: {
+    id: 'commons_the_smithfield_public_house_hanley_geograp',
+    label:
+      'Geograph / Wikimedia Commons — 1999 photograph of The Smithfield public house in Hanley before demolition (Geograph 344869)',
+    repository: 'Geograph Britain and Ireland / Wikimedia Commons',
+    sourceTier: 'primary',
+    archiveRef: 'Geograph 344869',
+    url: 'https://commons.wikimedia.org/wiki/File:The_Smithfield_public_house%2C_Hanley_-_geograph.org.uk_-_344869.jpg',
+  },
+  commons_nsr_m_class_no_11: {
+    id: 'commons_nsr_m_class_no_11',
+    label:
+      'Wikimedia Commons — North Staffordshire Railway M Class tank locomotive No. 11 (wider NSR heritage context)',
+    repository: 'Wikimedia Commons',
+    sourceTier: 'primary',
+    archiveRef: 'File:NSR M Class No. 11.jpg',
+    url: 'https://commons.wikimedia.org/wiki/File:NSR_M_Class_No._11.jpg',
+  },
+  commons_ivy_house_road_lift_bridge_hanley_geograph: {
+    id: 'commons_ivy_house_road_lift_bridge_hanley_geograph',
+    label:
+      'Geograph / Wikimedia Commons — Ivy House Road lift bridge (Bridge No. 11) crossing the Caldon Canal in Hanley near Bucknall (Geograph 344576)',
+    repository: 'Geograph Britain and Ireland / Wikimedia Commons',
+    sourceTier: 'primary',
+    archiveRef: 'Geograph 344576',
+    url: 'https://commons.wikimedia.org/wiki/File:Ivy_House_Road_lift_bridge%2C_Hanley_-_geograph.org.uk_-_344576.jpg',
+  },
+  commons_old_milemarker_by_the_caldon_canal_milton_: {
+    id: 'commons_old_milemarker_by_the_caldon_canal_milton_',
+    label:
+      'Geograph / Wikimedia Commons — Historic cast-iron milemarker beside the Caldon Canal at Milton along the Leek Road corridor (Geograph 6077259)',
+    repository: 'Geograph Britain and Ireland / Wikimedia Commons',
+    sourceTier: 'primary',
+    archiveRef: 'Geograph 6077259',
+    url: 'https://commons.wikimedia.org/wiki/File:Old_milemarker_by_the_Caldon_Canal%2C_Milton_-_geograph.org.uk_-_6077259.jpg',
+  },
+  commons_replica_milemarker_by_the_caldon_canal_sto: {
+    id: 'commons_replica_milemarker_by_the_caldon_canal_sto',
+    label:
+      'Geograph / Wikimedia Commons — Replica cast-iron milemarker on the Caldon Canal towpath in Stoke-on-Trent (Geograph 6077197)',
+    repository: 'Geograph Britain and Ireland / Wikimedia Commons',
+    sourceTier: 'primary',
+    archiveRef: 'Geograph 6077197',
+    url: 'https://commons.wikimedia.org/wiki/File:Replica_milemarker_by_the_Caldon_Canal%2C_Stoke-on-Trent_-_geograph.org.uk_-_6077197.jpg',
+  },
+  commons_old_milemarker_by_the_caldon_canal_etruria: {
+    id: 'commons_old_milemarker_by_the_caldon_canal_etruria',
+    label:
+      'Geograph / Wikimedia Commons — Historic cast-iron milemarker at Etruria Junction marking the start of the Caldon Canal (Geograph 6095581)',
+    repository: 'Geograph Britain and Ireland / Wikimedia Commons',
+    sourceTier: 'primary',
+    archiveRef: 'Geograph 6095581',
+    url: 'https://commons.wikimedia.org/wiki/File:Old_milemarker_by_the_Caldon_Canal%2C_Etruria_Junction_-_geograph.org.uk_-_6095581.jpg',
+  },
+  commons_canal_footbridge_in_etruria_geograph_31583: {
+    id: 'commons_canal_footbridge_in_etruria_geograph_31583',
+    label:
+      'Geograph / Wikimedia Commons — Cast-iron canal footbridge spanning the Caldon and Trent and Mersey Canal junction at Etruria (Geograph 315835)',
+    repository: 'Geograph Britain and Ireland / Wikimedia Commons',
+    sourceTier: 'primary',
+    archiveRef: 'Geograph 315835',
+    url: 'https://commons.wikimedia.org/wiki/File:Canal_Footbridge_in_Etruria_-_geograph.org.uk_-_315835.jpg',
+  },
+  commons_etruria_staircase_lock_geograph_315836: {
+    id: 'commons_etruria_staircase_lock_geograph_315836',
+    label:
+      'Geograph / Wikimedia Commons — Etruria Staircase Lock on the Caldon Canal at Etruria (wider corridor context, Geograph 315836)',
+    repository: 'Geograph Britain and Ireland / Wikimedia Commons',
+    sourceTier: 'primary',
+    archiveRef: 'Geograph 315836',
+    url: 'https://commons.wikimedia.org/wiki/File:Etruria_Staircase_Lock_-_geograph.org.uk_-_315836.jpg',
+  },
+  commons_caldon_canal_at_ivy_house_geograph_343834: {
+    id: 'commons_caldon_canal_at_ivy_house_geograph_343834',
+    label:
+      'Geograph / Wikimedia Commons — Caldon Canal passing Ivy House in Hanley along the approach toward Bucknall (Geograph 343834)',
+    repository: 'Geograph Britain and Ireland / Wikimedia Commons',
+    sourceTier: 'primary',
+    archiveRef: 'Geograph 343834',
+    url: 'https://commons.wikimedia.org/wiki/File:Caldon_Canal_at_Ivy_House_-_geograph.org.uk_-_343834.jpg',
+  },
+  commons_caldon_canal_at_birches_head_geograph_1713: {
+    id: 'commons_caldon_canal_at_birches_head_geograph_1713',
+    label:
+      'Geograph / Wikimedia Commons — Caldon Canal and Birches Head Bridge 14 along the Bucknall and Hanley corridor (Geograph 171370)',
+    repository: 'Geograph Britain and Ireland / Wikimedia Commons',
+    sourceTier: 'primary',
+    archiveRef: 'Geograph 171370',
+    url: 'https://commons.wikimedia.org/wiki/File:Caldon_Canal_at_Birches_Head_-_geograph.org.uk_-_171370.jpg',
+  },
+  commons_st_mary_s_church_bucknall_geograph_111815: {
+    id: 'commons_st_mary_s_church_bucknall_geograph_111815',
+    label:
+      "Geograph / Wikimedia Commons — St Mary's Parish Church in Bucknall, the historic Anglican parish church serving Trent Terrace (Geograph 111815)",
+    repository: 'Geograph Britain and Ireland / Wikimedia Commons',
+    sourceTier: 'primary',
+    archiveRef: 'Geograph 111815',
+    url: 'https://commons.wikimedia.org/wiki/File:St_Mary%27s_church%2C_Bucknall_-_geograph.org.uk_-_111815.jpg',
+  },
+  commons_baptist_church_milton_geograph_339283: {
+    id: 'commons_baptist_church_milton_geograph_339283',
+    label:
+      'Geograph / Wikimedia Commons — Milton Baptist Church on the Leek Road corridor north of Bucknall (Geograph 339283)',
+    repository: 'Geograph Britain and Ireland / Wikimedia Commons',
+    sourceTier: 'primary',
+    archiveRef: 'Geograph 339283',
+    url: 'https://commons.wikimedia.org/wiki/File:Baptist_Church%2C_Milton_-_geograph.org.uk_-_339283.jpg',
+  },
+  commons_st_phillip_and_st_james_church_milton_geog: {
+    id: 'commons_st_phillip_and_st_james_church_milton_geog',
+    label:
+      'Geograph / Wikimedia Commons — St Philip and St James Parish Church, Milton, north of Abbey Hulton along the corridor (Geograph 339267)',
+    repository: 'Geograph Britain and Ireland / Wikimedia Commons',
+    sourceTier: 'primary',
+    archiveRef: 'Geograph 339267',
+    url: 'https://commons.wikimedia.org/wiki/File:St_Phillip_and_St._James_Church%2C_Milton_-_geograph.org.uk_-_339267.jpg',
+  },
+  commons_health_centre_milton_geograph_341017: {
+    id: 'commons_health_centre_milton_geograph_341017',
+    label:
+      'Geograph / Wikimedia Commons — Historic 1904 Edwardian brick building housing Milton Health Centre on the Leek Road corridor (Geograph 341017)',
+    repository: 'Geograph Britain and Ireland / Wikimedia Commons',
+    sourceTier: 'primary',
+    archiveRef: 'Geograph 341017',
+    url: 'https://commons.wikimedia.org/wiki/File:Health_Centre%2C_Milton_-_geograph.org.uk_-_341017.jpg',
+  },
+  commons_preserved_bottle_kilns_hanley_staffordshir: {
+    id: 'commons_preserved_bottle_kilns_hanley_staffordshir',
+    label:
+      'Geograph / Wikimedia Commons — Preserved pottery bottle kilns in Hanley along the western corridor approach (Geograph 598198)',
+    repository: 'Geograph Britain and Ireland / Wikimedia Commons',
+    sourceTier: 'primary',
+    archiveRef: 'Geograph 598198',
+    url: 'https://commons.wikimedia.org/wiki/File:Preserved_Bottle_Kilns%2C_Hanley%2C_Staffordshire_-_geograph.org.uk_-_598198.jpg',
+  },
+  commons_botteslow_road_bridge_near_hanley_stoke_on: {
+    id: 'commons_botteslow_road_bridge_near_hanley_stoke_on',
+    label:
+      'Geograph / Wikimedia Commons — Botteslow Road Bridge crossing the Caldon Canal between Hanley and Bucknall (Geograph 6108898)',
+    repository: 'Geograph Britain and Ireland / Wikimedia Commons',
+    sourceTier: 'primary',
+    archiveRef: 'Geograph 6108898',
+    url: 'https://commons.wikimedia.org/wiki/File:Botteslow_Road_Bridge_near_Hanley%2C_Stoke-on-Trent_-_geograph.org.uk_-_6108898.jpg',
+  },
+  commons_canal_at_planet_lock_near_shelton_stoke_on: {
+    id: 'commons_canal_at_planet_lock_near_shelton_stoke_on',
+    label:
+      'Geograph / Wikimedia Commons — Caldon Canal at Planet Lock near Shelton and Hanley Park (Geograph 6110626)',
+    repository: 'Geograph Britain and Ireland / Wikimedia Commons',
+    sourceTier: 'primary',
+    archiveRef: 'Geograph 6110626',
+    url: 'https://commons.wikimedia.org/wiki/File:Canal_at_Planet_Lock_near_Shelton%2C_Stoke-on-Trent_-_geograph.org.uk_-_6110626.jpg',
+  },
+  commons_river_trent_downstream_of_leek_road_geogra: {
+    id: 'commons_river_trent_downstream_of_leek_road_geogra',
+    label:
+      'Geograph / Wikimedia Commons — River Trent channel immediately downstream of Leek Road bridge beside Trent Terrace, Bucknall (Geograph 1497990)',
+    repository: 'Geograph Britain and Ireland / Wikimedia Commons',
+    sourceTier: 'primary',
+    archiveRef: 'Geograph 1497990',
+    url: 'https://commons.wikimedia.org/wiki/File:River_Trent_downstream_of_Leek_Road_-_geograph.org.uk_-_1497990.jpg',
+  },
+  commons_former_potteries_loop_line_bridge_geograph: {
+    id: 'commons_former_potteries_loop_line_bridge_geograph',
+    label:
+      'Geograph / Wikimedia Commons — Former Potteries Loop Line railway bridge preserved along the greenway corridor (Geograph 6877545)',
+    repository: 'Geograph Britain and Ireland / Wikimedia Commons',
+    sourceTier: 'primary',
+    archiveRef: 'Geograph 6877545',
+    url: 'https://commons.wikimedia.org/wiki/File:Former_Potteries_Loop_Line_Bridge_-_geograph.org.uk_-_6877545.jpg',
+  },
+  commons_dsc08449_hanley_railway_station: {
+    id: 'commons_dsc08449_hanley_railway_station',
+    label:
+      'Wikimedia Commons — Site of the former Hanley Railway Station on the Potteries Loop Line in Hanley',
+    repository: 'Wikimedia Commons',
+    sourceTier: 'primary',
+    archiveRef: 'File:DSC08449 (Hanley Railway Station).jpg',
+    url: 'https://commons.wikimedia.org/wiki/File:DSC08449_(Hanley_Railway_Station).jpg',
+  },
+  commons_railway_signal_potteries_loop_line_dismant: {
+    id: 'commons_railway_signal_potteries_loop_line_dismant',
+    label:
+      'Geograph / Wikimedia Commons — Surviving railway signal heritage feature along the dismantled Potteries Loop Line (Geograph 6876733)',
+    repository: 'Geograph Britain and Ireland / Wikimedia Commons',
+    sourceTier: 'primary',
+    archiveRef: 'Geograph 6876733',
+    url: 'https://commons.wikimedia.org/wiki/File:Railway_Signal%2C_Potteries_Loop_Line_(Dismantled)_-_geograph.org.uk_-_6876733.jpg',
+  },
+  commons_hanley_park_boathouse_geograph_5183328: {
+    id: 'commons_hanley_park_boathouse_geograph_5183328',
+    label:
+      'Geograph / Wikimedia Commons — Grade II* Registered Hanley Park boathouse beside the boating lake (Geograph 5183328)',
+    repository: 'Geograph Britain and Ireland / Wikimedia Commons',
+    sourceTier: 'primary',
+    archiveRef: 'Geograph 5183328',
+    url: 'https://commons.wikimedia.org/wiki/File:Hanley_Park%2C_boathouse_-_geograph.org.uk_-_5183328.jpg',
+  },
+  commons_hanley_park_pavilion_geograph_5183531: {
+    id: 'commons_hanley_park_pavilion_geograph_5183531',
+    label:
+      'Geograph / Wikimedia Commons — Victorian pavilion in Grade II* Registered Hanley Park (Geograph 5183531)',
+    repository: 'Geograph Britain and Ireland / Wikimedia Commons',
+    sourceTier: 'primary',
+    archiveRef: 'Geograph 5183531',
+    url: 'https://commons.wikimedia.org/wiki/File:Hanley_Park%2C_pavilion_-_geograph.org.uk_-_5183531.jpg',
+  },
+  commons_hanley_park_caldon_canal_and_footbridge_ge: {
+    id: 'commons_hanley_park_caldon_canal_and_footbridge_ge',
+    label:
+      'Geograph / Wikimedia Commons — Caldon Canal and ornamental footbridge running through Hanley Park (Geograph 5183357)',
+    repository: 'Geograph Britain and Ireland / Wikimedia Commons',
+    sourceTier: 'primary',
+    archiveRef: 'Geograph 5183357',
+    url: 'https://commons.wikimedia.org/wiki/File:Hanley_Park%2C_Caldon_Canal_and_footbridge_-_geograph.org.uk_-_5183357.jpg',
+  },
+  commons_new_footbridge_across_the_caldon_canal_nea: {
+    id: 'commons_new_footbridge_across_the_caldon_canal_nea',
+    label:
+      'Geograph / Wikimedia Commons — Pedestrian footbridge crossing the Caldon Canal near Hanley along the corridor (Geograph 6110295)',
+    repository: 'Geograph Britain and Ireland / Wikimedia Commons',
+    sourceTier: 'primary',
+    archiveRef: 'Geograph 6110295',
+    url: 'https://commons.wikimedia.org/wiki/File:New_footbridge_across_the_Caldon_canal_near_Hanley_-_geograph.org.uk_-_6110295.jpg',
+  },
+  commons_hanley_park_bridge_over_caldon_canal_geogr: {
+    id: 'commons_hanley_park_bridge_over_caldon_canal_geogr',
+    label:
+      'Geograph / Wikimedia Commons — Historic road and pedestrian bridge carrying Hanley Park across the Caldon Canal (Geograph 5182575)',
+    repository: 'Geograph Britain and Ireland / Wikimedia Commons',
+    sourceTier: 'primary',
+    archiveRef: 'Geograph 5182575',
+    url: 'https://commons.wikimedia.org/wiki/File:Hanley_Park%2C_bridge_over_Caldon_Canal_-_geograph.org.uk_-_5182575.jpg',
+  },
+  commons_bridge_over_the_canal_to_the_etruria_indus: {
+    id: 'commons_bridge_over_the_canal_to_the_etruria_indus',
+    label:
+      'Geograph / Wikimedia Commons — Canal footbridge leading to the Etruria Industrial Museum at the Caldon Canal junction (Geograph 1576290)',
+    repository: 'Geograph Britain and Ireland / Wikimedia Commons',
+    sourceTier: 'primary',
+    archiveRef: 'Geograph 1576290',
+    url: 'https://commons.wikimedia.org/wiki/File:Bridge_over_the_canal_to_the_Etruria_Industrial_Museum_-_geograph.org.uk_-_1576290.jpg',
+  },
+  commons_brindleystatue: {
+    id: 'commons_brindleystatue',
+    label:
+      'Wikimedia Commons — Statue of canal engineer James Brindley at Etruria beside the Caldon and Trent and Mersey Canal junction',
+    repository: 'Wikimedia Commons',
+    sourceTier: 'primary',
+    archiveRef: 'File:BrindleyStatue.JPG',
+    url: 'https://commons.wikimedia.org/wiki/File:BrindleyStatue.JPG',
+  },
+  commons_caldon_canal_bridge_no_4_geograph_7788193: {
+    id: 'commons_caldon_canal_bridge_no_4_geograph_7788193',
+    label:
+      'Geograph / Wikimedia Commons — Caldon Canal Bridge No. 4 in Stoke-on-Trent along the western canal corridor (Geograph 7788193)',
+    repository: 'Geograph Britain and Ireland / Wikimedia Commons',
+    sourceTier: 'primary',
+    archiveRef: 'Geograph 7788193',
+    url: 'https://commons.wikimedia.org/wiki/File:Caldon_Canal_-_Bridge_No._4_-_geograph.org.uk_-_7788193.jpg',
+  },
+  commons_caldon_canal_by_stoke_on_trent_college_geo: {
+    id: 'commons_caldon_canal_by_stoke_on_trent_college_geo',
+    label:
+      'Geograph / Wikimedia Commons — Caldon Canal passing Stoke-on-Trent College near Cauldon Place and Hanley Park (Geograph 6385623)',
+    repository: 'Geograph Britain and Ireland / Wikimedia Commons',
+    sourceTier: 'primary',
+    archiveRef: 'Geograph 6385623',
+    url: 'https://commons.wikimedia.org/wiki/File:Caldon_Canal_by_Stoke-on-Trent_College_-_geograph.org.uk_-_6385623.jpg',
+  },
+  commons_caldon_canal_near_joiner_s_square_in_stoke: {
+    id: 'commons_caldon_canal_near_joiner_s_square_in_stoke',
+    label:
+      "Geograph / Wikimedia Commons — Caldon Canal passing Joiner's Square on the approach toward Ivy House and Bucknall (Geograph 6110381)",
+    repository: 'Geograph Britain and Ireland / Wikimedia Commons',
+    sourceTier: 'primary',
+    archiveRef: 'Geograph 6110381',
+    url: 'https://commons.wikimedia.org/wiki/File:Caldon_Canal_near_Joiner%27s_Square_in_Stoke-on-Trent_-_geograph.org.uk_-_6110381.jpg',
+  },
+  commons_birches_head_pub: {
+    id: 'commons_birches_head_pub',
+    label:
+      'Wikimedia Commons — The Birches Head public house on the ridge overlooking the Caldon Canal and Bucknall corridor',
+    repository: 'Wikimedia Commons',
+    sourceTier: 'primary',
+    archiveRef: 'File:Birches Head pub.jpg',
+    url: 'https://commons.wikimedia.org/wiki/File:Birches_Head_pub.jpg',
+  },
+  commons_severn_trent_reservoir_at_birches_head_sne: {
+    id: 'commons_severn_trent_reservoir_at_birches_head_sne',
+    label:
+      'Geograph / Wikimedia Commons — Severn Trent water reservoir on the Birches Head ridge above the Bucknall corridor (Geograph 358730)',
+    repository: 'Geograph Britain and Ireland / Wikimedia Commons',
+    sourceTier: 'primary',
+    archiveRef: 'Geograph 358730',
+    url: 'https://commons.wikimedia.org/wiki/File:Severn_Trent_Reservoir_at_Birches_Head-Sneyd_Green_-_geograph.org.uk_-_358730.jpg',
+  },
+  commons_lake_in_central_forest_park_hanley_geograp: {
+    id: 'commons_lake_in_central_forest_park_hanley_geograp',
+    label:
+      'Geograph / Wikimedia Commons — Reclaimed colliery-tip lake in Central Forest Park (former Hanley Deep Pit site) near Birches Head (Geograph 6727643)',
+    repository: 'Geograph Britain and Ireland / Wikimedia Commons',
+    sourceTier: 'primary',
+    archiveRef: 'Geograph 6727643',
+    url: 'https://commons.wikimedia.org/wiki/File:Lake_in_Central_Forest_Park%2C_Hanley_-_geograph.org.uk_-_6727643.jpg',
+  },
+  commons_dean_street_bucknall_geograph_3569231: {
+    id: 'commons_dean_street_bucknall_geograph_3569231',
+    label:
+      'Geograph / Wikimedia Commons — Victorian terraced streetscape on Dean Street in Bucknall near Werrington Road (Geograph 3569231)',
+    repository: 'Geograph Britain and Ireland / Wikimedia Commons',
+    sourceTier: 'primary',
+    archiveRef: 'Geograph 3569231',
+    url: 'https://commons.wikimedia.org/wiki/File:Dean_Street%2C_Bucknall_-_geograph.org.uk_-_3569231.jpg',
+  },
+  commons_social_club_abbey_hulton_geograph_3568452: {
+    id: 'commons_social_club_abbey_hulton_geograph_3568452',
+    label:
+      'Geograph / Wikimedia Commons — Abbey Hulton Social Club along the Leek Road and Abbey Hulton corridor (Geograph 3568452)',
+    repository: 'Geograph Britain and Ireland / Wikimedia Commons',
+    sourceTier: 'primary',
+    archiveRef: 'Geograph 3568452',
+    url: 'https://commons.wikimedia.org/wiki/File:Social_club%2C_Abbey_Hulton_-_geograph.org.uk_-_3568452.jpg',
+  },
+  commons_terraced_housing_on_werrington_road_geogra: {
+    id: 'commons_terraced_housing_on_werrington_road_geogra',
+    label:
+      'Geograph / Wikimedia Commons — Victorian red-brick terraced housing on Werrington Road in Bucknall close to Trent Terrace (Geograph 4533098)',
+    repository: 'Geograph Britain and Ireland / Wikimedia Commons',
+    sourceTier: 'primary',
+    archiveRef: 'Geograph 4533098',
+    url: 'https://commons.wikimedia.org/wiki/File:Terraced_housing_on_Werrington_Road_-_geograph.org.uk_-_4533098.jpg',
+  },
+  commons_trent_country_club_near_abbey_hulton_geogr: {
+    id: 'commons_trent_country_club_near_abbey_hulton_geogr',
+    label:
+      'Geograph / Wikimedia Commons — Trent Country Club near Abbey Hulton and the upper River Trent valley (Geograph 3856071)',
+    repository: 'Geograph Britain and Ireland / Wikimedia Commons',
+    sourceTier: 'primary',
+    archiveRef: 'Geograph 3856071',
+    url: 'https://commons.wikimedia.org/wiki/File:Trent_Country_Club%2C_near_Abbey_Hulton_-_geograph.org.uk_-_3856071.jpg',
+  },
+  commons_trig_point_at_townsend_near_stoke_on_trent: {
+    id: 'commons_trig_point_at_townsend_near_stoke_on_trent',
+    label:
+      'Geograph / Wikimedia Commons — Ordnance Survey triangulation pillar at Townsend overlooking Bucknall and the Trent valley (Geograph 6326959)',
+    repository: 'Geograph Britain and Ireland / Wikimedia Commons',
+    sourceTier: 'primary',
+    archiveRef: 'Geograph 6326959',
+    url: 'https://commons.wikimedia.org/wiki/File:Trig_Point_at_Townsend_near_Stoke-on-Trent_-_geograph.org.uk_-_6326959.jpg',
+  },
+  commons_werrington_road_a52_geograph_4578293: {
+    id: 'commons_werrington_road_a52_geograph_4578293',
+    label:
+      'Geograph / Wikimedia Commons — Werrington Road (A52) running east from Bucknall junction near 962 Leek Road (Geograph 4578293)',
+    repository: 'Geograph Britain and Ireland / Wikimedia Commons',
+    sourceTier: 'primary',
+    archiveRef: 'Geograph 4578293',
+    url: 'https://commons.wikimedia.org/wiki/File:Werrington_Road_(A52)_-_geograph.org.uk_-_4578293.jpg',
+  },
+  property_956_rightmove_sold: {
+    id: 'property_956_rightmove_sold',
+    label:
+      'Rightmove Sold House Prices — 956 Leek Road, Bucknall, ST1 6AT (southern terrace bay near 962 Leek Road)',
+    repository: 'Rightmove Sold House Prices Archive',
+    sourceTier: 'secondary',
+    archiveRef: 'Rightmove ST1 6AT (956 Leek Road, 6860451d)',
+    url: 'https://www.rightmove.co.uk/house-prices/details/6860451d-f615-4e09-9bb2-3a567d448d18',
+  },
+  property_1018_rightmove_sold: {
+    id: 'property_1018_rightmove_sold',
+    label:
+      'Rightmove Sold House Prices — 1018 Leek Road, Bucknall, ST1 6AT (northernmost bay of 41-bay Trent Terrace)',
+    repository: 'Rightmove Sold House Prices Archive',
+    sourceTier: 'secondary',
+    archiveRef: 'Rightmove ST1 6AT (1018 Leek Road, 1da3191a)',
+    url: 'https://www.rightmove.co.uk/house-prices/details/1da3191a-4764-459c-8436-0c112146df3b',
+  },
 } as const satisfies Record<string, SourceRecord>;
 
 export type SourceId = keyof typeof SOURCES;

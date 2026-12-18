@@ -706,6 +706,11 @@ export const TIMELINE_SPATIAL_LAYERS: Readonly<Record<TimelineEraFilter, Timelin
       'potteries_1890_os_milton_overview.jpg',
       'potteries_1898_map_finney_gardens.png',
       'potteries_goodwin_foundry_casting.jpg',
+
+      'crt_1900_d4099_1_cauldon_bridge_cross_section.jpg',
+      'flickr_29333544505_mawson_plan_hanley_park.jpg',
+      'flickr_8149094138_map_of_hanley_park.jpg',
+      'thepotteries_maps_1899_ash_p1.jpg',
     ],
     landmarks: [
       {
@@ -1159,6 +1164,30 @@ export const TIMELINE_SPATIAL_LAYERS: Readonly<Record<TimelineEraFilter, Timelin
       'bfa_1933_epw042671_phoenix_chemical_works.jpg',
       'bfa_1937_epw053357_bucknall_new_road.jpg',
       'bfa_1937_epw053358_trent_sanitary_works.jpg',
+
+      'crt_1932_bw109_1_2_5_fowler_caldon_survey_sheet1.jpg',
+      'crt_1932_bw109_1_2_5_fowler_caldon_survey_sheet8.jpg',
+      'bfa_1929_epw028007_etruria_road_hanley.jpg',
+      'bfa_1929_epw028010_hanley_town_centre.jpg',
+      'bfa_1933_epw041801_hanley_park.jpg',
+      'bfa_1933_epw042666_westwood_and_new_mills_hanley.jpg',
+      'bfa_1933_epw042667_central_mill_hanley.jpg',
+      'bfa_1933_epw042672_harrison_and_son_phoenix_chemical_wo.jpg',
+      'bfa_1933_epw042673_harrison_and_son_phoenix_chemical_wo.jpg',
+      'bfa_1933_epw042674_harrison_and_son_phoenix_chemical_wo.jpg',
+      'bfa_1933_epw042675_harrison_and_son_phoenix_chemical_wo.jpg',
+      'bfa_1933_epw042676_harrison_and_son_phoenix_chemical_wo.jpg',
+      'bfa_1934_epw045335_fairfield_britannia_and_vulcan_potte.jpg',
+      'bfa_1934_epw045337_fairfield_britannia_and_vulcan_potte.jpg',
+      'bfa_1934_epw045339_fairfield_britannia_and_vulcan_potte.jpg',
+      'bfa_1935_epw047683_greyhound_racing_track_hanley.jpg',
+      'bfa_1937_epw053353_hanley_town_centre.jpg',
+      'bfa_1937_epw053354_hanley_town_centre.jpg',
+      'bfa_1938_epw058277_howard_pottery_caldon_canal_and_caul.jpg',
+      'bfa_1938_epw058278_howard_pottery_caldon_canal_and_caul.jpg',
+      'bfa_1938_epw058280_howard_pottery_caldon_canal_and_caul.jpg',
+      'bfa_1938_epw058282_howard_pottery_caldon_canal_and_caul.jpg',
+      'thepotteries_maps_1937_ash_p1.jpg',
     ],
     landmarks: [
       {
@@ -1359,6 +1388,11 @@ export const TIMELINE_SPATIAL_LAYERS: Readonly<Record<TimelineEraFilter, Timelin
       'commons_1962_bucknall_northwood_station.jpg',
       'pasttrack_1964_trent_terrace_front.png',
       'pasttrack_1964_bucknall_park_view.png',
+
+      'bfa_1951_eaw036095_trent_sanitary_works_joiners_square.jpg',
+      'bfa_1951_eaw036097_trent_sanitary_works_joiners_square.jpg',
+      'bfa_1951_eaw036098_trent_sanitary_works_joiners_square.jpg',
+      'bfa_1951_eaw036101_imperial_pottery_joiners_square_hanl.jpg',
     ],
     landmarks: [
       {
