@@ -494,6 +494,68 @@
       "w1600": "/images/optimized/commons_1962_os_one_inch_sheet_110.1600w.e2b186d8.avif"
     }
   },
+  "commons_1970_bus_leaving_hanley_bus_station_7052508.jpg": {
+    "width": 1280,
+    "height": 864,
+    "profile": "photo",
+    "full": "/images/optimized/commons_1970_bus_leaving_hanley_bus_station_7052508.full.09cd0970.webp",
+    "w480": "/images/optimized/commons_1970_bus_leaving_hanley_bus_station_7052508.480w.16da5a54.webp",
+    "w640": "/images/optimized/commons_1970_bus_leaving_hanley_bus_station_7052508.640w.07f8f293.webp",
+    "w800": "/images/optimized/commons_1970_bus_leaving_hanley_bus_station_7052508.800w.3bf6bb4c.webp",
+    "w1200": "/images/optimized/commons_1970_bus_leaving_hanley_bus_station_7052508.1200w.95da31c6.webp",
+    "avif": {
+      "full": "/images/optimized/commons_1970_bus_leaving_hanley_bus_station_7052508.full.38405983.avif",
+      "w480": "/images/optimized/commons_1970_bus_leaving_hanley_bus_station_7052508.480w.501818c4.avif",
+      "w640": "/images/optimized/commons_1970_bus_leaving_hanley_bus_station_7052508.640w.cf31b4f8.avif",
+      "w800": "/images/optimized/commons_1970_bus_leaving_hanley_bus_station_7052508.800w.fde46e07.avif",
+      "w1200": "/images/optimized/commons_1970_bus_leaving_hanley_bus_station_7052508.1200w.2f60ed40.avif"
+    }
+  },
+  "commons_1978_bottom_chamber_etruria_locks_6996438.jpg": {
+    "width": 768,
+    "height": 1024,
+    "profile": "photo",
+    "full": "/images/optimized/commons_1978_bottom_chamber_etruria_locks_6996438.full.bfaf608f.webp",
+    "thumbNative": "/images/optimized/commons_1978_bottom_chamber_etruria_locks_6996438.thumb.6758cb30.webp",
+    "w480": "/images/optimized/commons_1978_bottom_chamber_etruria_locks_6996438.480w.c25163c9.webp",
+    "w640": "/images/optimized/commons_1978_bottom_chamber_etruria_locks_6996438.640w.0430ba11.webp",
+    "avif": {
+      "thumbNative": "/images/optimized/commons_1978_bottom_chamber_etruria_locks_6996438.thumb.19ee1d65.avif",
+      "w480": "/images/optimized/commons_1978_bottom_chamber_etruria_locks_6996438.480w.41714fba.avif",
+      "w640": "/images/optimized/commons_1978_bottom_chamber_etruria_locks_6996438.640w.e3feb2b7.avif"
+    }
+  },
+  "commons_1978_etruria_bottom_lock_caldon_canal_4464810.jpg": {
+    "width": 2400,
+    "height": 1603,
+    "profile": "photo",
+    "full": "/images/optimized/commons_1978_etruria_bottom_lock_caldon_canal_4464810.full.12ad0db5.webp",
+    "w480": "/images/optimized/commons_1978_etruria_bottom_lock_caldon_canal_4464810.480w.7d04c9b9.webp",
+    "w640": "/images/optimized/commons_1978_etruria_bottom_lock_caldon_canal_4464810.640w.59e57101.webp",
+    "w800": "/images/optimized/commons_1978_etruria_bottom_lock_caldon_canal_4464810.800w.7e60a623.webp",
+    "w1200": "/images/optimized/commons_1978_etruria_bottom_lock_caldon_canal_4464810.1200w.62c63373.webp",
+    "w1600": "/images/optimized/commons_1978_etruria_bottom_lock_caldon_canal_4464810.1600w.1583d8f7.webp",
+    "avif": {
+      "full": "/images/optimized/commons_1978_etruria_bottom_lock_caldon_canal_4464810.full.60a6c4b1.avif",
+      "w480": "/images/optimized/commons_1978_etruria_bottom_lock_caldon_canal_4464810.480w.92d06329.avif",
+      "w640": "/images/optimized/commons_1978_etruria_bottom_lock_caldon_canal_4464810.640w.a89baa90.avif",
+      "w800": "/images/optimized/commons_1978_etruria_bottom_lock_caldon_canal_4464810.800w.bd2182e8.avif",
+      "w1200": "/images/optimized/commons_1978_etruria_bottom_lock_caldon_canal_4464810.1200w.98df3a95.avif",
+      "w1600": "/images/optimized/commons_1978_etruria_bottom_lock_caldon_canal_4464810.1600w.18b90a00.avif"
+    }
+  },
+  "commons_1978_locks_1_and_2_caldon_canal_2464313.jpg": {
+    "width": 640,
+    "height": 428,
+    "profile": "photo",
+    "full": "/images/optimized/commons_1978_locks_1_and_2_caldon_canal_2464313.full.b0165e8e.webp",
+    "thumbNative": "/images/optimized/commons_1978_locks_1_and_2_caldon_canal_2464313.thumb.f3c78dd6.webp",
+    "w480": "/images/optimized/commons_1978_locks_1_and_2_caldon_canal_2464313.480w.c45eaba4.webp",
+    "avif": {
+      "thumbNative": "/images/optimized/commons_1978_locks_1_and_2_caldon_canal_2464313.thumb.e6223379.avif",
+      "w480": "/images/optimized/commons_1978_locks_1_and_2_caldon_canal_2464313.480w.be654f74.avif"
+    }
+  },
   "commons_1979_stoniers_bus_ivy_house_bridge_7449824.jpg": {
     "width": 1280,
     "height": 836,
@@ -509,6 +571,33 @@
       "w640": "/images/optimized/commons_1979_stoniers_bus_ivy_house_bridge_7449824.640w.d20b3476.avif",
       "w800": "/images/optimized/commons_1979_stoniers_bus_ivy_house_bridge_7449824.800w.430b7a1a.avif",
       "w1200": "/images/optimized/commons_1979_stoniers_bus_ivy_house_bridge_7449824.1200w.3e500523.avif"
+    }
+  },
+  "commons_1981_bedford_street_staircase_caldon_canal_603944.jpg": {
+    "width": 639,
+    "height": 430,
+    "profile": "photo",
+    "full": "/images/optimized/commons_1981_bedford_street_staircase_caldon_canal_603944.full.3976ff32.webp",
+    "thumbNative": "/images/optimized/commons_1981_bedford_street_staircase_caldon_canal_603944.thumb.28c41fd9.webp",
+    "w480": "/images/optimized/commons_1981_bedford_street_staircase_caldon_canal_603944.480w.0d0ba78e.webp",
+    "avif": {
+      "thumbNative": "/images/optimized/commons_1981_bedford_street_staircase_caldon_canal_603944.thumb.1fb626be.avif",
+      "w480": "/images/optimized/commons_1981_bedford_street_staircase_caldon_canal_603944.480w.c5f3c853.avif"
+    }
+  },
+  "commons_1982_bottle_kilns_dresden_mills_hanley_6437845.jpg": {
+    "width": 1199,
+    "height": 1799,
+    "profile": "photo",
+    "full": "/images/optimized/commons_1982_bottle_kilns_dresden_mills_hanley_6437845.full.fcfc163f.webp",
+    "w480": "/images/optimized/commons_1982_bottle_kilns_dresden_mills_hanley_6437845.480w.8e7d6ba7.webp",
+    "w640": "/images/optimized/commons_1982_bottle_kilns_dresden_mills_hanley_6437845.640w.806d3b0c.webp",
+    "w800": "/images/optimized/commons_1982_bottle_kilns_dresden_mills_hanley_6437845.800w.d408f2f1.webp",
+    "avif": {
+      "full": "/images/optimized/commons_1982_bottle_kilns_dresden_mills_hanley_6437845.full.1211f28c.avif",
+      "w480": "/images/optimized/commons_1982_bottle_kilns_dresden_mills_hanley_6437845.480w.4dded7a2.avif",
+      "w640": "/images/optimized/commons_1982_bottle_kilns_dresden_mills_hanley_6437845.640w.81553ee9.avif",
+      "w800": "/images/optimized/commons_1982_bottle_kilns_dresden_mills_hanley_6437845.800w.37f5b4e5.avif"
     }
   },
   "commons_1983_cobridge_station_site_3311600.jpg": {
@@ -545,6 +634,57 @@
       "w800": "/images/optimized/commons_1985_johnson_narrowboats_milton_3318467.800w.a70762e1.avif"
     }
   },
+  "commons_1985_loading_johnsons_pottery_imperial_works_3318415.jpg": {
+    "width": 1024,
+    "height": 705,
+    "profile": "photo",
+    "full": "/images/optimized/commons_1985_loading_johnsons_pottery_imperial_works_3318415.full.2b42948c.webp",
+    "w480": "/images/optimized/commons_1985_loading_johnsons_pottery_imperial_works_3318415.480w.9dca8e91.webp",
+    "w640": "/images/optimized/commons_1985_loading_johnsons_pottery_imperial_works_3318415.640w.1aec8a52.webp",
+    "w800": "/images/optimized/commons_1985_loading_johnsons_pottery_imperial_works_3318415.800w.b9736446.webp",
+    "avif": {
+      "full": "/images/optimized/commons_1985_loading_johnsons_pottery_imperial_works_3318415.full.3bc50cd7.avif",
+      "w480": "/images/optimized/commons_1985_loading_johnsons_pottery_imperial_works_3318415.480w.d0452ec0.avif",
+      "w640": "/images/optimized/commons_1985_loading_johnsons_pottery_imperial_works_3318415.640w.27327b93.avif",
+      "w800": "/images/optimized/commons_1985_loading_johnsons_pottery_imperial_works_3318415.800w.75b760fb.avif"
+    }
+  },
+  "commons_1986_shirleys_etruscan_bone_stone_mill_637717.jpg": {
+    "width": 640,
+    "height": 421,
+    "profile": "photo",
+    "full": "/images/optimized/commons_1986_shirleys_etruscan_bone_stone_mill_637717.full.697f557e.webp",
+    "thumbNative": "/images/optimized/commons_1986_shirleys_etruscan_bone_stone_mill_637717.thumb.61ca2259.webp",
+    "w480": "/images/optimized/commons_1986_shirleys_etruscan_bone_stone_mill_637717.480w.b3f76608.webp",
+    "avif": {
+      "thumbNative": "/images/optimized/commons_1986_shirleys_etruscan_bone_stone_mill_637717.thumb.5113835a.avif",
+      "w480": "/images/optimized/commons_1986_shirleys_etruscan_bone_stone_mill_637717.480w.b7c34f29.avif"
+    }
+  },
+  "commons_1993_caldon_canal_hanley_3858.jpg": {
+    "width": 640,
+    "height": 480,
+    "profile": "photo",
+    "full": "/images/optimized/commons_1993_caldon_canal_hanley_3858.full.d6480768.webp",
+    "thumbNative": "/images/optimized/commons_1993_caldon_canal_hanley_3858.thumb.9c525ded.webp",
+    "w480": "/images/optimized/commons_1993_caldon_canal_hanley_3858.480w.3664a26d.webp",
+    "avif": {
+      "thumbNative": "/images/optimized/commons_1993_caldon_canal_hanley_3858.thumb.9ae90f41.avif",
+      "w480": "/images/optimized/commons_1993_caldon_canal_hanley_3858.480w.31412725.avif"
+    }
+  },
+  "commons_1993_etruria_caldon_canal_junction.jpg": {
+    "width": 640,
+    "height": 480,
+    "profile": "photo",
+    "full": "/images/optimized/commons_1993_etruria_caldon_canal_junction.full.b627ef67.webp",
+    "thumbNative": "/images/optimized/commons_1993_etruria_caldon_canal_junction.thumb.72abbc78.webp",
+    "w480": "/images/optimized/commons_1993_etruria_caldon_canal_junction.480w.72636084.webp",
+    "avif": {
+      "thumbNative": "/images/optimized/commons_1993_etruria_caldon_canal_junction.thumb.61561d96.avif",
+      "w480": "/images/optimized/commons_1993_etruria_caldon_canal_junction.480w.96554dd8.avif"
+    }
+  },
   "commons_1993_ivy_house_lift_bridge_604014.jpg": {
     "width": 639,
     "height": 430,
@@ -555,6 +695,42 @@
     "avif": {
       "thumbNative": "/images/optimized/commons_1993_ivy_house_lift_bridge_604014.thumb.84731ca8.avif",
       "w480": "/images/optimized/commons_1993_ivy_house_lift_bridge_604014.480w.d4de8161.avif"
+    }
+  },
+  "commons_1999_bridgewater_pottery_works_eastwood_344857.jpg": {
+    "width": 640,
+    "height": 379,
+    "profile": "photo",
+    "full": "/images/optimized/commons_1999_bridgewater_pottery_works_eastwood_344857.full.9250a2b7.webp",
+    "thumbNative": "/images/optimized/commons_1999_bridgewater_pottery_works_eastwood_344857.thumb.4ff9a1b3.webp",
+    "w480": "/images/optimized/commons_1999_bridgewater_pottery_works_eastwood_344857.480w.0a91e51f.webp",
+    "avif": {
+      "thumbNative": "/images/optimized/commons_1999_bridgewater_pottery_works_eastwood_344857.thumb.eb1d6dc3.avif",
+      "w480": "/images/optimized/commons_1999_bridgewater_pottery_works_eastwood_344857.480w.30f05e2d.avif"
+    }
+  },
+  "commons_1999_canal_lock_etruria_344859.jpg": {
+    "width": 640,
+    "height": 480,
+    "profile": "photo",
+    "full": "/images/optimized/commons_1999_canal_lock_etruria_344859.full.271e6a4a.webp",
+    "thumbNative": "/images/optimized/commons_1999_canal_lock_etruria_344859.thumb.7ee8fdf0.webp",
+    "w480": "/images/optimized/commons_1999_canal_lock_etruria_344859.480w.9862da76.webp",
+    "avif": {
+      "thumbNative": "/images/optimized/commons_1999_canal_lock_etruria_344859.thumb.b309b27e.avif",
+      "w480": "/images/optimized/commons_1999_canal_lock_etruria_344859.480w.17bfe68f.avif"
+    }
+  },
+  "commons_1999_reclaimed_coal_spoil_heap_hanley_344864.jpg": {
+    "width": 640,
+    "height": 480,
+    "profile": "photo",
+    "full": "/images/optimized/commons_1999_reclaimed_coal_spoil_heap_hanley_344864.full.3d052878.webp",
+    "thumbNative": "/images/optimized/commons_1999_reclaimed_coal_spoil_heap_hanley_344864.thumb.be806957.webp",
+    "w480": "/images/optimized/commons_1999_reclaimed_coal_spoil_heap_hanley_344864.480w.290b5c6a.webp",
+    "avif": {
+      "thumbNative": "/images/optimized/commons_1999_reclaimed_coal_spoil_heap_hanley_344864.thumb.4c20dd3b.avif",
+      "w480": "/images/optimized/commons_1999_reclaimed_coal_spoil_heap_hanley_344864.480w.48dcfd6a.avif"
     }
   },
   "commons_2003_caldon_canal_replica_milemarker_6076505.jpg": {
@@ -4809,6 +4985,178 @@
       "w640": "/images/optimized/pasttrack_1965_abbey_crossing_31637.640w.6d1b5b60.avif"
     }
   },
+  "pasttrack_1970s_lake_hanley_park_caldon_canal_46013.jpg": {
+    "width": 720,
+    "height": 461,
+    "profile": "photo",
+    "full": "/images/optimized/pasttrack_1970s_lake_hanley_park_caldon_canal_46013.full.dd0ce33e.webp",
+    "thumbNative": "/images/optimized/pasttrack_1970s_lake_hanley_park_caldon_canal_46013.thumb.50385a12.webp",
+    "w480": "/images/optimized/pasttrack_1970s_lake_hanley_park_caldon_canal_46013.480w.703ae8eb.webp",
+    "w640": "/images/optimized/pasttrack_1970s_lake_hanley_park_caldon_canal_46013.640w.794dfb7d.webp",
+    "avif": {
+      "thumbNative": "/images/optimized/pasttrack_1970s_lake_hanley_park_caldon_canal_46013.thumb.afca4362.avif",
+      "w480": "/images/optimized/pasttrack_1970s_lake_hanley_park_caldon_canal_46013.480w.c95cf5b1.avif",
+      "w640": "/images/optimized/pasttrack_1970s_lake_hanley_park_caldon_canal_46013.640w.9585d2cb.avif"
+    }
+  },
+  "pasttrack_1972_shop_northwood_6654.jpg": {
+    "width": 402,
+    "height": 720,
+    "profile": "photo",
+    "full": "/images/optimized/pasttrack_1972_shop_northwood_6654.full.d035ce53.webp",
+    "thumbNative": "/images/optimized/pasttrack_1972_shop_northwood_6654.thumb.57c9dc8c.webp",
+    "avif": {
+      "thumbNative": "/images/optimized/pasttrack_1972_shop_northwood_6654.thumb.34a0fff3.avif"
+    }
+  },
+  "pasttrack_1972_windsor_street_botteslow_street_17687.jpg": {
+    "width": 720,
+    "height": 433,
+    "profile": "photo",
+    "full": "/images/optimized/pasttrack_1972_windsor_street_botteslow_street_17687.full.c09294d8.webp",
+    "thumbNative": "/images/optimized/pasttrack_1972_windsor_street_botteslow_street_17687.thumb.3276ad57.webp",
+    "w480": "/images/optimized/pasttrack_1972_windsor_street_botteslow_street_17687.480w.86689a29.webp",
+    "w640": "/images/optimized/pasttrack_1972_windsor_street_botteslow_street_17687.640w.27fba69a.webp",
+    "avif": {
+      "thumbNative": "/images/optimized/pasttrack_1972_windsor_street_botteslow_street_17687.thumb.4fb8eb3c.avif",
+      "w480": "/images/optimized/pasttrack_1972_windsor_street_botteslow_street_17687.480w.06b85620.avif",
+      "w640": "/images/optimized/pasttrack_1972_windsor_street_botteslow_street_17687.640w.4bc07538.avif"
+    }
+  },
+  "pasttrack_1974_1975_hanley_power_station_ridgway_road_6657.jpg": {
+    "width": 720,
+    "height": 386,
+    "profile": "photo",
+    "full": "/images/optimized/pasttrack_1974_1975_hanley_power_station_ridgway_road_6657.full.38c498b0.webp",
+    "thumbNative": "/images/optimized/pasttrack_1974_1975_hanley_power_station_ridgway_road_6657.thumb.b7778894.webp",
+    "w480": "/images/optimized/pasttrack_1974_1975_hanley_power_station_ridgway_road_6657.480w.dcfbbff0.webp",
+    "w640": "/images/optimized/pasttrack_1974_1975_hanley_power_station_ridgway_road_6657.640w.ce4870c8.webp",
+    "avif": {
+      "thumbNative": "/images/optimized/pasttrack_1974_1975_hanley_power_station_ridgway_road_6657.thumb.ffe34dc5.avif",
+      "w480": "/images/optimized/pasttrack_1974_1975_hanley_power_station_ridgway_road_6657.480w.9146189a.avif",
+      "w640": "/images/optimized/pasttrack_1974_1975_hanley_power_station_ridgway_road_6657.640w.5b60e04b.avif"
+    }
+  },
+  "pasttrack_1974_brook_house_bucknall_13145.jpg": {
+    "width": 494,
+    "height": 720,
+    "profile": "photo",
+    "full": "/images/optimized/pasttrack_1974_brook_house_bucknall_13145.full.f7cbec73.webp",
+    "thumbNative": "/images/optimized/pasttrack_1974_brook_house_bucknall_13145.thumb.35c14774.webp",
+    "w480": "/images/optimized/pasttrack_1974_brook_house_bucknall_13145.480w.8915edaa.webp",
+    "avif": {
+      "thumbNative": "/images/optimized/pasttrack_1974_brook_house_bucknall_13145.thumb.64bdc721.avif",
+      "w480": "/images/optimized/pasttrack_1974_brook_house_bucknall_13145.480w.258d6df8.avif"
+    }
+  },
+  "pasttrack_1974_lichfield_street_bridge_inn_caldon_canal_17668.jpg": {
+    "width": 720,
+    "height": 478,
+    "profile": "photo",
+    "full": "/images/optimized/pasttrack_1974_lichfield_street_bridge_inn_caldon_canal_17668.full.a1a6b2f3.webp",
+    "thumbNative": "/images/optimized/pasttrack_1974_lichfield_street_bridge_inn_caldon_canal_17668.thumb.0ce7c842.webp",
+    "w480": "/images/optimized/pasttrack_1974_lichfield_street_bridge_inn_caldon_canal_17668.480w.47c336a9.webp",
+    "w640": "/images/optimized/pasttrack_1974_lichfield_street_bridge_inn_caldon_canal_17668.640w.8118dcb9.webp",
+    "avif": {
+      "thumbNative": "/images/optimized/pasttrack_1974_lichfield_street_bridge_inn_caldon_canal_17668.thumb.d7439b72.avif",
+      "w480": "/images/optimized/pasttrack_1974_lichfield_street_bridge_inn_caldon_canal_17668.480w.93733ed4.avif",
+      "w640": "/images/optimized/pasttrack_1974_lichfield_street_bridge_inn_caldon_canal_17668.640w.90b757d2.avif"
+    }
+  },
+  "pasttrack_1974_lichfield_street_joiners_square_17667.jpg": {
+    "width": 720,
+    "height": 454,
+    "profile": "photo",
+    "full": "/images/optimized/pasttrack_1974_lichfield_street_joiners_square_17667.full.a17c6819.webp",
+    "thumbNative": "/images/optimized/pasttrack_1974_lichfield_street_joiners_square_17667.thumb.205820ea.webp",
+    "w480": "/images/optimized/pasttrack_1974_lichfield_street_joiners_square_17667.480w.c5613257.webp",
+    "w640": "/images/optimized/pasttrack_1974_lichfield_street_joiners_square_17667.640w.4fb0b6e4.webp",
+    "avif": {
+      "thumbNative": "/images/optimized/pasttrack_1974_lichfield_street_joiners_square_17667.thumb.2946f87d.avif",
+      "w480": "/images/optimized/pasttrack_1974_lichfield_street_joiners_square_17667.480w.ee820e6b.avif",
+      "w640": "/images/optimized/pasttrack_1974_lichfield_street_joiners_square_17667.640w.febc55bb.avif"
+    }
+  },
+  "pasttrack_1974_pottery_calcining_ovens_werrington_road_15362.jpg": {
+    "width": 720,
+    "height": 582,
+    "profile": "photo",
+    "full": "/images/optimized/pasttrack_1974_pottery_calcining_ovens_werrington_road_15362.full.8f853318.webp",
+    "thumbNative": "/images/optimized/pasttrack_1974_pottery_calcining_ovens_werrington_road_15362.thumb.c346c1c7.webp",
+    "w480": "/images/optimized/pasttrack_1974_pottery_calcining_ovens_werrington_road_15362.480w.1ed23bc6.webp",
+    "w640": "/images/optimized/pasttrack_1974_pottery_calcining_ovens_werrington_road_15362.640w.9ddf0d67.webp",
+    "avif": {
+      "thumbNative": "/images/optimized/pasttrack_1974_pottery_calcining_ovens_werrington_road_15362.thumb.992cba11.avif",
+      "w480": "/images/optimized/pasttrack_1974_pottery_calcining_ovens_werrington_road_15362.480w.f49a5659.avif",
+      "w640": "/images/optimized/pasttrack_1974_pottery_calcining_ovens_werrington_road_15362.640w.1fae0319.avif"
+    }
+  },
+  "pasttrack_1979_milton_queen_caldon_canal_17662.jpg": {
+    "width": 448,
+    "height": 720,
+    "profile": "photo",
+    "full": "/images/optimized/pasttrack_1979_milton_queen_caldon_canal_17662.full.55268f21.webp",
+    "thumbNative": "/images/optimized/pasttrack_1979_milton_queen_caldon_canal_17662.thumb.1d037eeb.webp",
+    "avif": {
+      "thumbNative": "/images/optimized/pasttrack_1979_milton_queen_caldon_canal_17662.thumb.9ead059a.avif"
+    }
+  },
+  "pasttrack_1982_roebuck_hotel_leek_road_435.jpg": {
+    "width": 720,
+    "height": 535,
+    "profile": "photo",
+    "full": "/images/optimized/pasttrack_1982_roebuck_hotel_leek_road_435.full.f664c288.webp",
+    "thumbNative": "/images/optimized/pasttrack_1982_roebuck_hotel_leek_road_435.thumb.d656b172.webp",
+    "w480": "/images/optimized/pasttrack_1982_roebuck_hotel_leek_road_435.480w.b7869668.webp",
+    "w640": "/images/optimized/pasttrack_1982_roebuck_hotel_leek_road_435.640w.d75cbf66.webp",
+    "avif": {
+      "thumbNative": "/images/optimized/pasttrack_1982_roebuck_hotel_leek_road_435.thumb.0377262d.avif",
+      "w480": "/images/optimized/pasttrack_1982_roebuck_hotel_leek_road_435.480w.e7592d0c.avif",
+      "w640": "/images/optimized/pasttrack_1982_roebuck_hotel_leek_road_435.640w.5441b404.avif"
+    }
+  },
+  "pasttrack_1984_top_staircase_lock_caldon_canal_33643.jpg": {
+    "width": 720,
+    "height": 466,
+    "profile": "photo",
+    "full": "/images/optimized/pasttrack_1984_top_staircase_lock_caldon_canal_33643.full.2201416f.webp",
+    "thumbNative": "/images/optimized/pasttrack_1984_top_staircase_lock_caldon_canal_33643.thumb.d1102574.webp",
+    "w480": "/images/optimized/pasttrack_1984_top_staircase_lock_caldon_canal_33643.480w.f51bd041.webp",
+    "w640": "/images/optimized/pasttrack_1984_top_staircase_lock_caldon_canal_33643.640w.ca392626.webp",
+    "avif": {
+      "thumbNative": "/images/optimized/pasttrack_1984_top_staircase_lock_caldon_canal_33643.thumb.c7cf9e9d.avif",
+      "w480": "/images/optimized/pasttrack_1984_top_staircase_lock_caldon_canal_33643.480w.a06ab04b.avif",
+      "w640": "/images/optimized/pasttrack_1984_top_staircase_lock_caldon_canal_33643.640w.1e1d1221.avif"
+    }
+  },
+  "pasttrack_1985_public_sculpture_bucknall_new_road_35085.jpg": {
+    "width": 720,
+    "height": 457,
+    "profile": "photo",
+    "full": "/images/optimized/pasttrack_1985_public_sculpture_bucknall_new_road_35085.full.2369230e.webp",
+    "thumbNative": "/images/optimized/pasttrack_1985_public_sculpture_bucknall_new_road_35085.thumb.02cafd67.webp",
+    "w480": "/images/optimized/pasttrack_1985_public_sculpture_bucknall_new_road_35085.480w.09142de4.webp",
+    "w640": "/images/optimized/pasttrack_1985_public_sculpture_bucknall_new_road_35085.640w.0ee7b23b.webp",
+    "avif": {
+      "thumbNative": "/images/optimized/pasttrack_1985_public_sculpture_bucknall_new_road_35085.thumb.0c0b2ca0.avif",
+      "w480": "/images/optimized/pasttrack_1985_public_sculpture_bucknall_new_road_35085.480w.75a1e7be.avif",
+      "w640": "/images/optimized/pasttrack_1985_public_sculpture_bucknall_new_road_35085.640w.01e0254b.avif"
+    }
+  },
+  "pasttrack_1992_royal_mail_sorting_office_leek_road_33627.jpg": {
+    "width": 720,
+    "height": 516,
+    "profile": "photo",
+    "full": "/images/optimized/pasttrack_1992_royal_mail_sorting_office_leek_road_33627.full.1101d11b.webp",
+    "thumbNative": "/images/optimized/pasttrack_1992_royal_mail_sorting_office_leek_road_33627.thumb.7d7bffac.webp",
+    "w480": "/images/optimized/pasttrack_1992_royal_mail_sorting_office_leek_road_33627.480w.bf542de2.webp",
+    "w640": "/images/optimized/pasttrack_1992_royal_mail_sorting_office_leek_road_33627.640w.d131d6db.webp",
+    "avif": {
+      "thumbNative": "/images/optimized/pasttrack_1992_royal_mail_sorting_office_leek_road_33627.thumb.cba220bc.avif",
+      "w480": "/images/optimized/pasttrack_1992_royal_mail_sorting_office_leek_road_33627.480w.f1e2cee8.avif",
+      "w640": "/images/optimized/pasttrack_1992_royal_mail_sorting_office_leek_road_33627.640w.4bffa931.avif"
+    }
+  },
   "potteries_1880_os_hanley_bucknall_colliery.png": {
     "width": 802,
     "height": 639,
@@ -4822,6 +5170,36 @@
       "w480": "/images/optimized/potteries_1880_os_hanley_bucknall_colliery.480w.b14d9715.avif",
       "w640": "/images/optimized/potteries_1880_os_hanley_bucknall_colliery.640w.81718b8f.avif",
       "w800": "/images/optimized/potteries_1880_os_hanley_bucknall_colliery.800w.3b5392d5.avif"
+    }
+  },
+  "potteries_1890_os_milton_caldon_trent.jpg": {
+    "width": 977,
+    "height": 402,
+    "profile": "photo",
+    "full": "/images/optimized/potteries_1890_os_milton_caldon_trent.full.cd49a3cc.webp",
+    "w480": "/images/optimized/potteries_1890_os_milton_caldon_trent.480w.5df19723.webp",
+    "w640": "/images/optimized/potteries_1890_os_milton_caldon_trent.640w.a64c596b.webp",
+    "w800": "/images/optimized/potteries_1890_os_milton_caldon_trent.800w.f5cefa37.webp",
+    "avif": {
+      "full": "/images/optimized/potteries_1890_os_milton_caldon_trent.full.fad1fab9.avif",
+      "w480": "/images/optimized/potteries_1890_os_milton_caldon_trent.480w.3dcb5ce9.avif",
+      "w640": "/images/optimized/potteries_1890_os_milton_caldon_trent.640w.59cc80fb.avif",
+      "w800": "/images/optimized/potteries_1890_os_milton_caldon_trent.800w.46c8846d.avif"
+    }
+  },
+  "potteries_1890_os_milton_overview.jpg": {
+    "width": 945,
+    "height": 798,
+    "profile": "photo",
+    "full": "/images/optimized/potteries_1890_os_milton_overview.full.7b67099c.webp",
+    "w480": "/images/optimized/potteries_1890_os_milton_overview.480w.b8773a28.webp",
+    "w640": "/images/optimized/potteries_1890_os_milton_overview.640w.a6260684.webp",
+    "w800": "/images/optimized/potteries_1890_os_milton_overview.800w.40e25db8.webp",
+    "avif": {
+      "full": "/images/optimized/potteries_1890_os_milton_overview.full.59f2d606.avif",
+      "w480": "/images/optimized/potteries_1890_os_milton_overview.480w.090e0093.avif",
+      "w640": "/images/optimized/potteries_1890_os_milton_overview.640w.757295b5.avif",
+      "w800": "/images/optimized/potteries_1890_os_milton_overview.800w.a1e42d90.avif"
     }
   },
   "potteries_1898_map_finney_gardens.png": {
@@ -4861,6 +5239,50 @@
     "thumbNative": "/images/optimized/potteries_1900s_st_philip_st_james_milton_postcard.thumb.f14a7f38.webp",
     "avif": {
       "thumbNative": "/images/optimized/potteries_1900s_st_philip_st_james_milton_postcard.thumb.7be401bb.avif"
+    }
+  },
+  "potteries_1904_abbey_hulton_corn_mill.jpg": {
+    "width": 812,
+    "height": 582,
+    "profile": "photo",
+    "full": "/images/optimized/potteries_1904_abbey_hulton_corn_mill.full.deb253e6.webp",
+    "w480": "/images/optimized/potteries_1904_abbey_hulton_corn_mill.480w.51b88aec.webp",
+    "w640": "/images/optimized/potteries_1904_abbey_hulton_corn_mill.640w.219b8512.webp",
+    "w800": "/images/optimized/potteries_1904_abbey_hulton_corn_mill.800w.e36da785.webp",
+    "avif": {
+      "full": "/images/optimized/potteries_1904_abbey_hulton_corn_mill.full.207df086.avif",
+      "w480": "/images/optimized/potteries_1904_abbey_hulton_corn_mill.480w.a6fd1ac7.avif",
+      "w640": "/images/optimized/potteries_1904_abbey_hulton_corn_mill.640w.fca162f4.avif",
+      "w800": "/images/optimized/potteries_1904_abbey_hulton_corn_mill.800w.7f2c5f9e.avif"
+    }
+  },
+  "potteries_1907_james_moss_milton_advert.jpg": {
+    "width": 850,
+    "height": 718,
+    "profile": "photo",
+    "full": "/images/optimized/potteries_1907_james_moss_milton_advert.full.257693f0.webp",
+    "w480": "/images/optimized/potteries_1907_james_moss_milton_advert.480w.d87e523b.webp",
+    "w640": "/images/optimized/potteries_1907_james_moss_milton_advert.640w.8bd2f512.webp",
+    "w800": "/images/optimized/potteries_1907_james_moss_milton_advert.800w.aa01cd39.webp",
+    "avif": {
+      "full": "/images/optimized/potteries_1907_james_moss_milton_advert.full.fa2577f7.avif",
+      "w480": "/images/optimized/potteries_1907_james_moss_milton_advert.480w.5a560063.avif",
+      "w640": "/images/optimized/potteries_1907_james_moss_milton_advert.640w.cd5b4837.avif",
+      "w800": "/images/optimized/potteries_1907_james_moss_milton_advert.800w.2305d00c.avif"
+    }
+  },
+  "potteries_1909_british_aluminium_milton_advert.jpg": {
+    "width": 760,
+    "height": 546,
+    "profile": "photo",
+    "full": "/images/optimized/potteries_1909_british_aluminium_milton_advert.full.e964602d.webp",
+    "thumbNative": "/images/optimized/potteries_1909_british_aluminium_milton_advert.thumb.779a54a7.webp",
+    "w480": "/images/optimized/potteries_1909_british_aluminium_milton_advert.480w.d28b7116.webp",
+    "w640": "/images/optimized/potteries_1909_british_aluminium_milton_advert.640w.0c938ba6.webp",
+    "avif": {
+      "thumbNative": "/images/optimized/potteries_1909_british_aluminium_milton_advert.thumb.30bcb559.avif",
+      "w480": "/images/optimized/potteries_1909_british_aluminium_milton_advert.480w.9a39c3c8.avif",
+      "w640": "/images/optimized/potteries_1909_british_aluminium_milton_advert.640w.c4222142.avif"
     }
   },
   "potteries_1910_park_terrace_northwood_postcard.jpg": {
@@ -4973,6 +5395,165 @@
       "thumbNative": "/images/optimized/potteries_1957_northwood_junior_school.thumb.860af575.avif",
       "w480": "/images/optimized/potteries_1957_northwood_junior_school.480w.4cb54900.avif",
       "w640": "/images/optimized/potteries_1957_northwood_junior_school.640w.92a84e87.avif"
+    }
+  },
+  "potteries_1958_jackson_bros_milton_foundry.jpg": {
+    "width": 822,
+    "height": 539,
+    "profile": "photo",
+    "full": "/images/optimized/potteries_1958_jackson_bros_milton_foundry.full.66b50c87.webp",
+    "w480": "/images/optimized/potteries_1958_jackson_bros_milton_foundry.480w.6148657f.webp",
+    "w640": "/images/optimized/potteries_1958_jackson_bros_milton_foundry.640w.e0a94314.webp",
+    "w800": "/images/optimized/potteries_1958_jackson_bros_milton_foundry.800w.23dd301e.webp",
+    "avif": {
+      "full": "/images/optimized/potteries_1958_jackson_bros_milton_foundry.full.716a0841.avif",
+      "w480": "/images/optimized/potteries_1958_jackson_bros_milton_foundry.480w.e260aa58.avif",
+      "w640": "/images/optimized/potteries_1958_jackson_bros_milton_foundry.640w.d8615d14.avif",
+      "w800": "/images/optimized/potteries_1958_jackson_bros_milton_foundry.800w.25d4ac1a.avif"
+    }
+  },
+  "potteries_1960s_bucknall_new_road_clearance.jpg": {
+    "width": 458,
+    "height": 276,
+    "profile": "photo",
+    "full": "/images/optimized/potteries_1960s_bucknall_new_road_clearance.full.1bb58d9a.webp",
+    "thumbNative": "/images/optimized/potteries_1960s_bucknall_new_road_clearance.thumb.92ccbcc0.webp",
+    "avif": {
+      "thumbNative": "/images/optimized/potteries_1960s_bucknall_new_road_clearance.thumb.4c1862fe.avif"
+    }
+  },
+  "potteries_1960s_bucknall_new_road_flats_1.jpg": {
+    "width": 458,
+    "height": 318,
+    "profile": "photo",
+    "full": "/images/optimized/potteries_1960s_bucknall_new_road_flats_1.full.1455a2ad.webp",
+    "thumbNative": "/images/optimized/potteries_1960s_bucknall_new_road_flats_1.thumb.4b6f852e.webp",
+    "avif": {
+      "thumbNative": "/images/optimized/potteries_1960s_bucknall_new_road_flats_1.thumb.472b9857.avif"
+    }
+  },
+  "potteries_1960s_bucknall_new_road_flats_2.jpg": {
+    "width": 452,
+    "height": 292,
+    "profile": "photo",
+    "full": "/images/optimized/potteries_1960s_bucknall_new_road_flats_2.full.b807ad3f.webp",
+    "thumbNative": "/images/optimized/potteries_1960s_bucknall_new_road_flats_2.thumb.b0a3fa10.webp",
+    "avif": {
+      "thumbNative": "/images/optimized/potteries_1960s_bucknall_new_road_flats_2.thumb.c903b498.avif"
+    }
+  },
+  "potteries_1960s_bucknall_new_road_flats_3.jpg": {
+    "width": 455,
+    "height": 304,
+    "profile": "photo",
+    "full": "/images/optimized/potteries_1960s_bucknall_new_road_flats_3.full.5228a3fc.webp",
+    "thumbNative": "/images/optimized/potteries_1960s_bucknall_new_road_flats_3.thumb.8d8c1f73.webp",
+    "avif": {
+      "thumbNative": "/images/optimized/potteries_1960s_bucknall_new_road_flats_3.thumb.8b0b58c6.avif"
+    }
+  },
+  "potteries_1960s_bucknall_new_road_footbridge.jpg": {
+    "width": 672,
+    "height": 247,
+    "profile": "photo",
+    "full": "/images/optimized/potteries_1960s_bucknall_new_road_footbridge.full.2ad75da7.webp",
+    "thumbNative": "/images/optimized/potteries_1960s_bucknall_new_road_footbridge.thumb.a0a911bd.webp",
+    "w480": "/images/optimized/potteries_1960s_bucknall_new_road_footbridge.480w.8f71b137.webp",
+    "w640": "/images/optimized/potteries_1960s_bucknall_new_road_footbridge.640w.d5685e71.webp",
+    "avif": {
+      "thumbNative": "/images/optimized/potteries_1960s_bucknall_new_road_footbridge.thumb.937118f9.avif",
+      "w480": "/images/optimized/potteries_1960s_bucknall_new_road_footbridge.480w.1f7706a5.avif",
+      "w640": "/images/optimized/potteries_1960s_bucknall_new_road_footbridge.640w.dcf4699e.avif"
+    }
+  },
+  "potteries_1963_1964_abbey_lane_infants_school.jpg": {
+    "width": 802,
+    "height": 511,
+    "profile": "photo",
+    "full": "/images/optimized/potteries_1963_1964_abbey_lane_infants_school.full.a4f6daa6.webp",
+    "w480": "/images/optimized/potteries_1963_1964_abbey_lane_infants_school.480w.e317d72b.webp",
+    "w640": "/images/optimized/potteries_1963_1964_abbey_lane_infants_school.640w.51defb00.webp",
+    "w800": "/images/optimized/potteries_1963_1964_abbey_lane_infants_school.800w.f1c511da.webp",
+    "avif": {
+      "full": "/images/optimized/potteries_1963_1964_abbey_lane_infants_school.full.26b56eee.avif",
+      "w480": "/images/optimized/potteries_1963_1964_abbey_lane_infants_school.480w.1ade0ef3.avif",
+      "w640": "/images/optimized/potteries_1963_1964_abbey_lane_infants_school.640w.abe9b41e.avif",
+      "w800": "/images/optimized/potteries_1963_1964_abbey_lane_infants_school.800w.aba9890c.avif"
+    }
+  },
+  "potteries_1963_1964_abbey_lane_rc_junior_school.jpg": {
+    "width": 802,
+    "height": 536,
+    "profile": "photo",
+    "full": "/images/optimized/potteries_1963_1964_abbey_lane_rc_junior_school.full.774598ce.webp",
+    "w480": "/images/optimized/potteries_1963_1964_abbey_lane_rc_junior_school.480w.79ab25ce.webp",
+    "w640": "/images/optimized/potteries_1963_1964_abbey_lane_rc_junior_school.640w.0ab9ac2c.webp",
+    "w800": "/images/optimized/potteries_1963_1964_abbey_lane_rc_junior_school.800w.e81d4dc0.webp",
+    "avif": {
+      "full": "/images/optimized/potteries_1963_1964_abbey_lane_rc_junior_school.full.ba739bde.avif",
+      "w480": "/images/optimized/potteries_1963_1964_abbey_lane_rc_junior_school.480w.a8f2823a.avif",
+      "w640": "/images/optimized/potteries_1963_1964_abbey_lane_rc_junior_school.640w.4779ae15.avif",
+      "w800": "/images/optimized/potteries_1963_1964_abbey_lane_rc_junior_school.800w.60af4e0e.avif"
+    }
+  },
+  "potteries_1963_1964_abbey_lane_st_benedict_chapter_walk.jpg": {
+    "width": 802,
+    "height": 511,
+    "profile": "photo",
+    "full": "/images/optimized/potteries_1963_1964_abbey_lane_st_benedict_chapter_walk.full.90538b2d.webp",
+    "w480": "/images/optimized/potteries_1963_1964_abbey_lane_st_benedict_chapter_walk.480w.3ee1c547.webp",
+    "w640": "/images/optimized/potteries_1963_1964_abbey_lane_st_benedict_chapter_walk.640w.04ace81c.webp",
+    "w800": "/images/optimized/potteries_1963_1964_abbey_lane_st_benedict_chapter_walk.800w.edd85d26.webp",
+    "avif": {
+      "full": "/images/optimized/potteries_1963_1964_abbey_lane_st_benedict_chapter_walk.full.9d83d0fd.avif",
+      "w480": "/images/optimized/potteries_1963_1964_abbey_lane_st_benedict_chapter_walk.480w.30888860.avif",
+      "w640": "/images/optimized/potteries_1963_1964_abbey_lane_st_benedict_chapter_walk.640w.db8ee15c.avif",
+      "w800": "/images/optimized/potteries_1963_1964_abbey_lane_st_benedict_chapter_walk.800w.489cd322.avif"
+    }
+  },
+  "potteries_1963_1964_abbey_lane_st_benedict_church.jpg": {
+    "width": 802,
+    "height": 517,
+    "profile": "photo",
+    "full": "/images/optimized/potteries_1963_1964_abbey_lane_st_benedict_church.full.5911cc74.webp",
+    "w480": "/images/optimized/potteries_1963_1964_abbey_lane_st_benedict_church.480w.a4f306f5.webp",
+    "w640": "/images/optimized/potteries_1963_1964_abbey_lane_st_benedict_church.640w.aed78e72.webp",
+    "w800": "/images/optimized/potteries_1963_1964_abbey_lane_st_benedict_church.800w.94f0cdc8.webp",
+    "avif": {
+      "full": "/images/optimized/potteries_1963_1964_abbey_lane_st_benedict_church.full.2d070dc7.avif",
+      "w480": "/images/optimized/potteries_1963_1964_abbey_lane_st_benedict_church.480w.217504b2.avif",
+      "w640": "/images/optimized/potteries_1963_1964_abbey_lane_st_benedict_church.640w.f7f78cad.avif",
+      "w800": "/images/optimized/potteries_1963_1964_abbey_lane_st_benedict_church.800w.f8f9523c.avif"
+    }
+  },
+  "potteries_2001_bucknall_methodist_church_chapel_st.jpg": {
+    "width": 402,
+    "height": 268,
+    "profile": "photo",
+    "full": "/images/optimized/potteries_2001_bucknall_methodist_church_chapel_st.full.1b3b72ea.webp",
+    "thumbNative": "/images/optimized/potteries_2001_bucknall_methodist_church_chapel_st.thumb.0f50bc69.webp",
+    "avif": {
+      "thumbNative": "/images/optimized/potteries_2001_bucknall_methodist_church_chapel_st.thumb.a50281d1.avif"
+    }
+  },
+  "potteries_2001_st_mary_church_bucknall_front.jpg": {
+    "width": 402,
+    "height": 302,
+    "profile": "photo",
+    "full": "/images/optimized/potteries_2001_st_mary_church_bucknall_front.full.0370e152.webp",
+    "thumbNative": "/images/optimized/potteries_2001_st_mary_church_bucknall_front.thumb.f9d64622.webp",
+    "avif": {
+      "thumbNative": "/images/optimized/potteries_2001_st_mary_church_bucknall_front.thumb.4ef47394.avif"
+    }
+  },
+  "potteries_2001_st_mary_church_bucknall_side.jpg": {
+    "width": 402,
+    "height": 302,
+    "profile": "photo",
+    "full": "/images/optimized/potteries_2001_st_mary_church_bucknall_side.full.d66ee0b5.webp",
+    "thumbNative": "/images/optimized/potteries_2001_st_mary_church_bucknall_side.thumb.cf85ab9d.webp",
+    "avif": {
+      "thumbNative": "/images/optimized/potteries_2001_st_mary_church_bucknall_side.thumb.86e45ba3.avif"
     }
   },
   "potteries_goodwin_foundry_casting.jpg": {

@@ -7557,6 +7557,303 @@ export const SOURCES = {
     archiveRef: 'Geograph 4397935 (24 March 2015)',
     url: 'https://commons.wikimedia.org/wiki/File:Damaged_Wall,_Bucknall_Hospital_-_geograph.org.uk_-_4397935.jpg',
   },
+  pasttrack_13145: {
+    id: 'pasttrack_13145',
+    label:
+      'Staffordshire Past Track 13145 — 1974 I.P. Bailey photograph of The Brook House, Bucknall (built c.1636)',
+    repository: 'Staffordshire County Archaeology Department / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 13145 (C/P/65/7/1/3/31/1 / 43/13145)',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=13145',
+  },
+  pasttrack_15362: {
+    id: 'pasttrack_15362',
+    label:
+      'Staffordshire Past Track 15362 — 1974 Phil Hewitt photograph of two pottery calcining ovens, Werrington Road, Bucknall',
+    repository: 'Gladstone Pottery Museum Photographic Collection / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 15362 (88/15362)',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=15362',
+  },
+  pasttrack_6654: {
+    id: 'pasttrack_6654',
+    label:
+      'Staffordshire Past Track 6654 — 1972 photograph of a 19th-century shop in Northwood, Stoke-on-Trent',
+    repository: 'Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 6654 (5/6654)',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=6654',
+  },
+  pasttrack_35085: {
+    id: 'pasttrack_35085',
+    label:
+      'Staffordshire Past Track 35085 — 1985 Keith Harris photograph of public sculpture at 21 Bucknall New Road, Hanley',
+    repository: 'Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 35085 (210/35085)',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=35085',
+  },
+  pasttrack_17662: {
+    id: 'pasttrack_17662',
+    label:
+      'Staffordshire Past Track 17662 — 1979 photograph of the Milton Queen pottery narrowboat on the Caldon Canal at Johnsons Pottery, Hanley',
+    repository: 'Stoke-on-Trent Museums / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 17662 (149/17662)',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=17662',
+  },
+  pasttrack_17668: {
+    id: 'pasttrack_17668',
+    label:
+      'Staffordshire Past Track 17668 — 1974 photograph of Lichfield Street and the Bridge Inn beside Caldon Canal bridge, Hanley',
+    repository: 'Stoke-on-Trent Museums / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 17668 (149/17668)',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=17668',
+  },
+  pasttrack_17667: {
+    id: 'pasttrack_17667',
+    label:
+      'Staffordshire Past Track 17667 — 1974 photograph of Lichfield Street looking towards Joiners Square and Victoria Road, Hanley',
+    repository: 'Stoke-on-Trent Museums / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 17667 (149/17667)',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=17667',
+  },
+  pasttrack_17687: {
+    id: 'pasttrack_17687',
+    label:
+      'Staffordshire Past Track 17687 — 1972 photograph of Windsor Street from the top of Botteslow Street, Hanley',
+    repository: 'Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 17687 (149/17687)',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=17687',
+  },
+  pasttrack_6657: {
+    id: 'pasttrack_6657',
+    label:
+      'Staffordshire Past Track 6657 — 1974–1975 W. Elliott photograph of Hanley Power Station, Ridgway Road (built 1894)',
+    repository: 'Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 6657 (5/6657)',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=6657',
+  },
+  pasttrack_46013: {
+    id: 'pasttrack_46013',
+    label:
+      'Staffordshire Past Track 46013 — c.1970s photograph of The Lake, Hanley Park near Caldon Canal Bridges 5a and 6',
+    repository: 'Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 46013 (P2021.020.0009 / 37/46013)',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=46013',
+  },
+  pasttrack_33643: {
+    id: 'pasttrack_33643',
+    label:
+      'Staffordshire Past Track 33643 — 1984 photograph of Top Staircase Lock, Caldon Canal, Cliffe Vale',
+    repository: 'Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 33643 (210/33643)',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=33643',
+  },
+  pasttrack_33627: {
+    id: 'pasttrack_33627',
+    label:
+      'Staffordshire Past Track 33627 — 1992 photograph of the Royal Mail Delivery and Sorting Office, Leek Road, Stoke-on-Trent',
+    repository: 'Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 33627 (210/33627)',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=33627',
+  },
+  pasttrack_435: {
+    id: 'pasttrack_435',
+    label:
+      'Staffordshire Past Track 435 — 1982 Historic Buildings Survey photograph of The Roebuck Hotel, 16 Leek Road, Stoke (built c.1848–1857)',
+    repository: 'Stoke-on-Trent Historic Buildings Survey / Staffordshire Past Track',
+    sourceTier: 'primary',
+    archiveRef: 'Past Track 435 (4/435)',
+    url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=435',
+  },
+  commons_1982_bottle_kilns_dresden_mills_6437845: {
+    id: 'commons_1982_bottle_kilns_dresden_mills_6437845',
+    label:
+      'Wikimedia Commons / Geograph 6437845 — Bottle kilns at the former Dresden Mills, Hanley (Colin Park, 13 Sep 1982, CC BY-SA 2.0)',
+    repository: 'Wikimedia Commons / Geograph',
+    sourceTier: 'primary',
+    archiveRef: 'Geograph 6437845',
+    url: 'https://commons.wikimedia.org/wiki/File:Bottle_kilns_at_the_former_Dresden_Mills,_Hanley_-_geograph.org.uk_-_6437845.jpg',
+  },
+  commons_1985_loading_johnsons_pottery_3318415: {
+    id: 'commons_1985_loading_johnsons_pottery_3318415',
+    label:
+      'Wikimedia Commons / Geograph 3318415 — Loading Johnson’s pottery, Imperial Works (Christine Johnstone, 1985, CC BY-SA 2.0)',
+    repository: 'Wikimedia Commons / Geograph',
+    sourceTier: 'primary',
+    archiveRef: 'Geograph 3318415',
+    url: 'https://commons.wikimedia.org/wiki/File:Loading_Johnson%27s_pottery,_Imperial_Works_-_geograph.org.uk_-_3318415.jpg',
+  },
+  commons_1993_caldon_canal_hanley_3858: {
+    id: 'commons_1993_caldon_canal_hanley_3858',
+    label:
+      'Wikimedia Commons / Geograph 3858 — Caldon Canal at Hanley (David Stowell, May 1993, CC BY-SA 2.0)',
+    repository: 'Wikimedia Commons / Geograph',
+    sourceTier: 'primary',
+    archiveRef: 'Geograph 3858',
+    url: 'https://commons.wikimedia.org/wiki/File:Caldon_Canal_at_Hanley_-_geograph.org.uk_-_3858.jpg',
+  },
+  commons_1978_etruria_bottom_lock_4464810: {
+    id: 'commons_1978_etruria_bottom_lock_4464810',
+    label:
+      'Wikimedia Commons / Geograph 4464810 — Etruria Bottom Lock, Caldon Canal (Guy Butler-Madden, Apr 1978, CC BY-SA 2.0)',
+    repository: 'Wikimedia Commons / Geograph',
+    sourceTier: 'primary',
+    archiveRef: 'Geograph 4464810',
+    url: 'https://commons.wikimedia.org/wiki/File:Etruria_Bottom_Lock,_Caldon_Canal_1978_-_geograph.org.uk_-_4464810.jpg',
+  },
+  commons_1978_bottom_chamber_etruria_locks_6996438: {
+    id: 'commons_1978_bottom_chamber_etruria_locks_6996438',
+    label:
+      'Wikimedia Commons / Geograph 6996438 — Bottom chamber, Etruria locks, Caldon Canal (Robin Webster, 27 May 1978, CC BY-SA 2.0)',
+    repository: 'Wikimedia Commons / Geograph',
+    sourceTier: 'primary',
+    archiveRef: 'Geograph 6996438',
+    url: 'https://commons.wikimedia.org/wiki/File:Bottom_chamber,_Etruria_locks,_Caldon_Canal,_1978_-_geograph.org.uk_-_6996438.jpg',
+  },
+  commons_1978_locks_1_and_2_caldon_canal_2464313: {
+    id: 'commons_1978_locks_1_and_2_caldon_canal_2464313',
+    label:
+      'Wikimedia Commons / Geograph 2464313 — Locks 1 and 2, Caldon Canal (Robin Webster, 27 May 1978, CC BY-SA 2.0)',
+    repository: 'Wikimedia Commons / Geograph',
+    sourceTier: 'primary',
+    archiveRef: 'Geograph 2464313',
+    url: 'https://commons.wikimedia.org/wiki/File:Locks_1_and_2,_Caldon_Canal,_1978_-_geograph.org.uk_-_2464313.jpg',
+  },
+  commons_1981_bedford_street_staircase_603944: {
+    id: 'commons_1981_bedford_street_staircase_603944',
+    label:
+      'Wikimedia Commons / Geograph 603944 — Bedford Street Staircase, Caldon Canal (David Stowell, Sep 1981, CC BY-SA 2.0)',
+    repository: 'Wikimedia Commons / Geograph',
+    sourceTier: 'primary',
+    archiveRef: 'Geograph 603944',
+    url: 'https://commons.wikimedia.org/wiki/File:Bedford_Street_Staircase,_Caldon_Canal_-_geograph.org.uk_-_603944.jpg',
+  },
+  commons_1986_shirleys_etruscan_mill_637717: {
+    id: 'commons_1986_shirleys_etruscan_mill_637717',
+    label:
+      'Wikimedia Commons / Geograph 637717 — Shirley’s Etruscan bone and stone mill, Etruria (Chris Allen, 6 Jul 1986, CC BY-SA 2.0)',
+    repository: 'Wikimedia Commons / Geograph',
+    sourceTier: 'primary',
+    archiveRef: 'Geograph 637717',
+    url: 'https://commons.wikimedia.org/wiki/File:Shirley%27s_Etruscan_bone_and_stone_mill,_Etruria_-_geograph.org.uk_-_637717.jpg',
+  },
+  commons_1993_etruria_caldon_canal: {
+    id: 'commons_1993_etruria_caldon_canal',
+    label:
+      'Wikimedia Commons — Etruria canal junction along the Caldon Canal (David Stowell, May 1993, CC BY-SA 2.0)',
+    repository: 'Wikimedia Commons / Geograph',
+    sourceTier: 'primary',
+    archiveRef: 'Commons:Etruria.jpg',
+    url: 'https://commons.wikimedia.org/wiki/File:Etruria.jpg',
+  },
+  commons_1999_bridgewater_pottery_works_344857: {
+    id: 'commons_1999_bridgewater_pottery_works_344857',
+    label:
+      'Wikimedia Commons / Geograph 344857 — Bridgewater Pottery Works, Eastwood, Hanley (Steven Birks, 14 Sep 1999, CC BY-SA 2.0)',
+    repository: 'Wikimedia Commons / Geograph',
+    sourceTier: 'primary',
+    archiveRef: 'Geograph 344857',
+    url: 'https://commons.wikimedia.org/wiki/File:Bridgewater_Pottery_Works,_Eastwood,_Hanley_-_geograph.org.uk_-_344857.jpg',
+  },
+  commons_1999_canal_lock_etruria_344859: {
+    id: 'commons_1999_canal_lock_etruria_344859',
+    label:
+      'Wikimedia Commons / Geograph 344859 — Canal Lock at Etruria (Steven Birks, 14 Sep 1999, CC BY-SA 2.0)',
+    repository: 'Wikimedia Commons / Geograph',
+    sourceTier: 'primary',
+    archiveRef: 'Geograph 344859',
+    url: 'https://commons.wikimedia.org/wiki/File:Canal_Lock_at_Etruria_-_geograph.org.uk_-_344859.jpg',
+  },
+  commons_1970_hanley_bus_station_7052508: {
+    id: 'commons_1970_hanley_bus_station_7052508',
+    label:
+      'Wikimedia Commons / Geograph 7052508 — Bus leaving Hanley Bus Station (Alan Murray-Rust, 31 Aug 1970, CC BY-SA 2.0)',
+    repository: 'Wikimedia Commons / Geograph',
+    sourceTier: 'primary',
+    archiveRef: 'Geograph 7052508',
+    url: 'https://commons.wikimedia.org/wiki/File:Bus_leaving_Hanley_Bus_Station_%E2%80%93_1970_-_geograph.org.uk_-_7052508.jpg',
+  },
+  commons_1999_reclaimed_coal_spoil_heap_344864: {
+    id: 'commons_1999_reclaimed_coal_spoil_heap_344864',
+    label:
+      'Wikimedia Commons / Geograph 344864 — Reclaimed Coal Spoil Heap, Hanley (Steven Birks, 16 Sep 1999, CC BY-SA 2.0)',
+    repository: 'Wikimedia Commons / Geograph',
+    sourceTier: 'primary',
+    archiveRef: 'Geograph 344864',
+    url: 'https://commons.wikimedia.org/wiki/File:Reclaimed_Coal_Spoil_Heap,_Hanley_-_geograph.org.uk_-_344864.jpg',
+  },
+  potteries_abbey_lane_bentley_1963: {
+    id: 'potteries_abbey_lane_bentley_1963',
+    label:
+      'ThePotteries.org Abbey Lane — 1963–1964 Bert Bentley photographs of Abbey Hulton schools and Our Lady & St Benedict Church',
+    repository: 'ThePotteries.org / Stoke Sentinel Archive (Bert Bentley)',
+    sourceTier: 'secondary',
+    archiveRef: 'ThePotteries.org Abbey Lane (1963–1964)',
+    url: 'https://www.thepotteries.org/streets/abbey_hulton/Abbey_lane.htm',
+  },
+  potteries_milton_district_005: {
+    id: 'potteries_milton_district_005',
+    label:
+      'ThePotteries.org District 005 (Milton) — 1890 OS maps, 1907–1909 industrial adverts, and May 1958 Jackson Bros Milton foundry',
+    repository: 'ThePotteries.org Local Heritage Archive (Steve Birks)',
+    sourceTier: 'secondary',
+    archiveRef: 'ThePotteries.org District 005 (Milton)',
+    url: 'https://www.thepotteries.org/districts/005.htm',
+  },
+  potteries_pete_late60s_bucknall_new_rd_2: {
+    id: 'potteries_pete_late60s_bucknall_new_rd_2',
+    label:
+      'ThePotteries.org Pete_late60s/2 — Late-1960s Peter Longshaw photograph of clearance at the top of Bucknall New Road',
+    repository: 'ThePotteries.org (Peter Longshaw late-1960s collection)',
+    sourceTier: 'secondary',
+    archiveRef: 'ThePotteries.org Pete_late60s/2',
+    url: 'https://www.thepotteries.org/photos/Pete_late60s/2.htm',
+  },
+  potteries_pete_late60s_bucknall_new_rd_3: {
+    id: 'potteries_pete_late60s_bucknall_new_rd_3',
+    label:
+      'ThePotteries.org Pete_late60s/3 — Late-1960s Peter Longshaw photographs of tower flats construction on Bucknall New Road',
+    repository: 'ThePotteries.org (Peter Longshaw late-1960s collection)',
+    sourceTier: 'secondary',
+    archiveRef: 'ThePotteries.org Pete_late60s/3',
+    url: 'https://www.thepotteries.org/photos/Pete_late60s/3.htm',
+  },
+  potteries_pete_late60s_bucknall_new_rd_4: {
+    id: 'potteries_pete_late60s_bucknall_new_rd_4',
+    label:
+      'ThePotteries.org Pete_late60s/4 — Late-1960s Peter Longshaw photograph of building the Bucknall New Road footbridge',
+    repository: 'ThePotteries.org (Peter Longshaw late-1960s collection)',
+    sourceTier: 'secondary',
+    archiveRef: 'ThePotteries.org Pete_late60s/4',
+    url: 'https://www.thepotteries.org/photos/Pete_late60s/4.htm',
+  },
+  potteries_bucknall_st_mary_church_2001: {
+    id: 'potteries_bucknall_st_mary_church_2001',
+    label:
+      'ThePotteries.org Bucknall Marychurch — July 2001 Steve Birks photographs of St Mary the Virgin Parish Church, Bucknall',
+    repository: 'ThePotteries.org Local Heritage Archive (Steve Birks)',
+    sourceTier: 'secondary',
+    archiveRef: 'ThePotteries.org Bucknall Marychurch',
+    url: 'https://www.thepotteries.org/church/bucknall/marychurch.htm',
+  },
+  potteries_bucknall_methodist_chapel_st: {
+    id: 'potteries_bucknall_methodist_chapel_st',
+    label:
+      'ThePotteries.org Bucknall Chapel Street Methodist Church — Sean Simms / Steve Birks archival photograph',
+    repository: 'ThePotteries.org Local Heritage Archive (Steve Birks)',
+    sourceTier: 'secondary',
+    archiveRef: 'ThePotteries.org Bucknall Chapel Street Methodist Church',
+    url: 'https://www.thepotteries.org/church/bucknall/chapel_st.htm',
+  },
 } as const satisfies Record<string, SourceRecord>;
 
 export type SourceId = keyof typeof SOURCES;

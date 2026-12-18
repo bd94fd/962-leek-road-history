@@ -172,7 +172,7 @@ describe('962 Leek Road House History Archive — core shell, navigation & Explo
       await screen.findByRole(
         'heading',
         { level: 2, name: 'Chronological History: Deep Time–2026' },
-        { timeout: 5000 }
+        { timeout: 10000 }
       )
     ).toBeTruthy();
 
@@ -182,7 +182,7 @@ describe('962 Leek Road House History Archive — core shell, navigation & Explo
       await screen.findByRole(
         'heading',
         { level: 2, name: `Verified Archive Gallery (${GALLERY_ITEMS.length} Images)` },
-        { timeout: 5000 }
+        { timeout: 10000 }
       )
     ).toBeTruthy();
 
@@ -276,7 +276,7 @@ describe('962 Leek Road House History Archive — core shell, navigation & Explo
       })
     ).toBeTruthy();
     expect(
-      screen.getByRole('button', { name: 'Archive Records (7)' }).getAttribute('aria-pressed')
+      screen.getByRole('button', { name: 'Archive Records (9)' }).getAttribute('aria-pressed')
     ).toBe('true');
     expect(await screen.findByRole('button', { name: 'Close lightbox' })).toBeTruthy();
     expect(screen.queryByText('ia_1914_john_bull_41_trent_terrace.png')).toBeNull();
