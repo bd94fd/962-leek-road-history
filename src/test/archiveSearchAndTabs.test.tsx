@@ -57,7 +57,7 @@ describe('962 Leek Road House History Archive — Archive search & tab workflow 
 
     // Timeline era filter & keyword search
     const edwardianCount = TIMELINE.filter((ev) => ev.era === 'Edwardian & WWI').length;
-    expect(TIMELINE).toHaveLength(96);
+    expect(TIMELINE).toHaveLength(101);
     expect(edwardianCount).toBe(10);
     const edwardianBtn = screen.getByRole('button', {
       name: new RegExp(`Edwardian & WWI \\(${edwardianCount}\\)`, 'i'),

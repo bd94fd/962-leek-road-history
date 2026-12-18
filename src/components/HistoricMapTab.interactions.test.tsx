@@ -461,15 +461,15 @@ describe('HistoricMapTab component — interactions, trails & accessibility', ()
     expect(dismissTileBtn.className).toContain('min-h-[36px]');
   });
 
-  it('validates and renders all 19 BGS boreholes and 7 statutory heritage records', () => {
+  it('validates and renders all 69 BGS boreholes and 29 statutory heritage records', () => {
     const sourceIds = new Set(Object.keys(SOURCES));
     const landmarkIds = new Set(MAP_LANDMARKS.map((l) => l.id));
 
     expect(MAP_LANDMARKS).toHaveLength(97);
-    expect(BGS_BOREHOLES).toHaveLength(19);
+    expect(BGS_BOREHOLES).toHaveLength(69);
     const openPdfBoreholes = BGS_BOREHOLES.filter((b) => b.depthRecorded);
     const unrecordedBoreholes = BGS_BOREHOLES.filter((b) => !b.depthRecorded);
-    expect(openPdfBoreholes).toHaveLength(10);
+    expect(openPdfBoreholes).toHaveLength(60);
     expect(unrecordedBoreholes).toHaveLength(9);
 
     for (const bh of BGS_BOREHOLES) {
@@ -498,7 +498,7 @@ describe('HistoricMapTab component — interactions, trails & accessibility', ()
     expect(
       screen.getByRole('heading', {
         level: 3,
-        name: /BGS Boreholes \(19 within 300 m\) & Statutory Heritage \(29\)/i,
+        name: /BGS Boreholes \(69 in Bucknall corridor\) & Statutory Heritage \(29\)/i,
       })
     ).toBeTruthy();
     expect(screen.getByText(/SJ84NE204/)).toBeTruthy();

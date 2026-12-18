@@ -25,6 +25,10 @@ export const TIMELINE_EVIDENCE: Record<string, readonly string[]> = {
     'commons_1775_yates_north_staffordshire.jpg',
     'commons_1818_1819_greenwood_walker_staffordshire.jpg',
   ],
+  '1504-bucknall-tudor-stuart-deeds-wills': [
+    'commons_1775_yates_north_staffordshire.jpg',
+    'commons_2017_hulton_abbey_5487625.jpg',
+  ],
   '1556-bucknall-water-mills': [
     'pasttrack_1964_bucknall_flint_mill_38988.png',
     'pasttrack_1964_george_edwards_flint_mill_38984.jpg',
@@ -251,6 +255,7 @@ export const TIMELINE_EVIDENCE: Record<string, readonly string[]> = {
     'pasttrack_1964_abbey_lane_38824.png',
   ],
   '1922-bucknall-incorporation-lockett': ['potteries_1940_os_abbey_hulton.png'],
+  '1923-interwar-transport-omnibus-regulation': ['potteries_1940_os_abbey_hulton.png'],
   '1923-george-henry-dutton-81': [
     'ia_1925_ceramic_society_38_trent_terrace.png',
     'potteries_1940_os_abbey_hulton.png',
@@ -411,9 +416,17 @@ export const TIMELINE_EVIDENCE: Record<string, readonly string[]> = {
     'commons_2017_red_lion_bucknall_5441392.jpg',
     'commons_2014_trent_tavern_bucknall_4068633.jpg',
   ],
+  '1807-ivy-house-paper-mill-fourdrinier': [
+    'commons_2021_ivy_house_lift_bridge_6868887.jpg',
+    'pasttrack_1964_bucknall_flint_mill_38988.png',
+  ],
   '1841-bucknall-cum-bagnall-censuses': [
     'commons_2017_st_mary_church_bucknall_5618065.jpg',
     'commons_2017_red_lion_bucknall_5441392.jpg',
+  ],
+  '1851-bucknall-religious-census-schools': [
+    'commons_2017_st_mary_church_bucknall_5618065.jpg',
+    'potteries_2001_bucknall_methodist_church_chapel_st.jpg',
   ],
   '1845-northwood-peel-district-holy-trinity': [
     'commons_2014_northwood_parish_hall_3857145.jpg',
@@ -566,6 +579,7 @@ export const TIMELINE_EVIDENCE: Record<string, readonly string[]> = {
     'commons_2019_carmountside_crematorium_6040360.jpg',
   ],
   '1947-stoke-postwar-fire-service': ['commons_2006_bucknall_war_memorial_120594.jpg'],
+  '1947-timmis-clean-air-leadership-1961-exit': ['facade_966_964_962_leek_road.png'],
   '1564-botteslow-manor-pottery-colliery': [
     'commons_1775_yates_north_staffordshire.jpg',
     'commons_1818_1819_greenwood_walker_staffordshire.jpg',

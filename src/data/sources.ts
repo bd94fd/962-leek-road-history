@@ -12653,6 +12653,1231 @@ export const SOURCES = {
     archiveRef: 'D1798/684/26/2 (TNA Discovery c4ddb028-1e23-4e1f-8d03-de1656c4440f)',
     url: 'https://discovery.nationalarchives.gov.uk/details/r/c4ddb028-1e23-4e1f-8d03-de1656c4440f',
   },
+  // =========================================================================
+  // Wave 52 — Bundle 1: BGS Boreholes (50 Open-PDF Logs), 1998 Memoir & 7 Gazetteers (18 net-new)
+  // =========================================================================
+  bgs_borehole_sj84ne13_northwood_colliery: {
+    id: 'bgs_borehole_sj84ne13_northwood_colliery',
+    label:
+      'BGS Onshore Borehole Index — Northwood Colliery No. 1 Pit Shaft Log (SJ84NE13, 705.92 m, open PDF)',
+    repository: 'British Geological Survey',
+    sourceTier: 'official',
+    archiveRef: 'SJ84NE13 (sobi-scans items/994893; OSGB 389300,347610)',
+    url: 'https://api.bgs.ac.uk/sobi-scans/v1/borehole/scans/items/994893',
+  },
+  bgs_borehole_sj94nw1_new_ubberley_colliery: {
+    id: 'bgs_borehole_sj94nw1_new_ubberley_colliery',
+    label:
+      'BGS Onshore Borehole Index — New Ubberley Colliery Bucknall Shaft Log (SJ94NW1, 389.15 m, open PDF)',
+    repository: 'British Geological Survey',
+    sourceTier: 'official',
+    archiveRef: 'SJ94NW1 (sobi-scans items/183606; OSGB 390500,346790)',
+    url: 'https://api.bgs.ac.uk/sobi-scans/v1/borehole/scans/items/183606',
+  },
+  bgs_boreholes_1965_canal_bridge_cromer: {
+    id: 'bgs_boreholes_1965_canal_bridge_cromer',
+    label:
+      'BGS Onshore Borehole Index — 1965 Canal Bridge Cromer Road Series (SJ84NE214–217, 4 open PDFs, 12.19–14.96 m)',
+    repository: 'British Geological Survey',
+    sourceTier: 'official',
+    archiveRef: 'SJ84NE214–SJ84NE217 (sobi-scans items/995099–995102)',
+    url: 'https://api.bgs.ac.uk/sobi-scans/v1/borehole/scans/items/995099',
+  },
+  bgs_boreholes_1968_ivy_house_canal_bridge: {
+    id: 'bgs_boreholes_1968_ivy_house_canal_bridge',
+    label:
+      'BGS Onshore Borehole Index — 1968 Ivy House Canal Bridge Series (SJ84NE218–223, 6 open PDFs, 12.34–17.37 m)',
+    repository: 'British Geological Survey',
+    sourceTier: 'official',
+    archiveRef: 'SJ84NE218–SJ84NE223 (sobi-scans items/995103–995108)',
+    url: 'https://api.bgs.ac.uk/sobi-scans/v1/borehole/scans/items/995103',
+  },
+  bgs_boreholes_1984_ivy_house_drawbridge: {
+    id: 'bgs_boreholes_1984_ivy_house_drawbridge',
+    label:
+      'BGS Onshore Borehole Index — 1984 Ivy House Drawbridge BH1–BH3 Series (SJ84NE2118–2120, 3 open PDFs, 30.0 m)',
+    repository: 'British Geological Survey',
+    sourceTier: 'official',
+    archiveRef: 'SJ84NE2118–SJ84NE2120 (sobi-scans items/997003–997005)',
+    url: 'https://api.bgs.ac.uk/sobi-scans/v1/borehole/scans/items/997003',
+  },
+  bgs_boreholes_1990_trent_service_station: {
+    id: 'bgs_boreholes_1990_trent_service_station',
+    label:
+      'BGS Onshore Borehole Index — 1990 Trent Service Station Bucknall 1 & 2 (SJ84NE2721–2722, 2 open PDFs, 5.7–6.5 m)',
+    repository: 'British Geological Survey',
+    sourceTier: 'official',
+    archiveRef: 'SJ84NE2721–SJ84NE2722 (sobi-scans items/18181959–18181960)',
+    url: 'https://api.bgs.ac.uk/sobi-scans/v1/borehole/scans/items/18181959',
+  },
+  bgs_boreholes_ce_school_bucknall: {
+    id: 'bgs_boreholes_ce_school_bucknall',
+    label:
+      'BGS Onshore Borehole Index — C of E School Bucknall 1–7 Series (SJ94NW156–162, 7 open PDFs, 21.33–30.48 m)',
+    repository: 'British Geological Survey',
+    sourceTier: 'official',
+    archiveRef: 'SJ94NW156–SJ94NW162 (sobi-scans items/183761–183767)',
+    url: 'https://api.bgs.ac.uk/sobi-scans/v1/borehole/scans/items/183761',
+  },
+  bgs_boreholes_1980_caldon_canal_stoke: {
+    id: 'bgs_boreholes_1980_caldon_canal_stoke',
+    label:
+      'BGS Onshore Borehole Index — 1980 Caldon Canal Stoke P1 & P3–P11A (SJ84NE1610 & 1612–1621, 11 open PDFs, 3.0–30.0 m)',
+    repository: 'British Geological Survey',
+    sourceTier: 'official',
+    archiveRef: 'SJ84NE1610 & SJ84NE1612–SJ84NE1621 (sobi-scans items/996495 & 996497–996506)',
+    url: 'https://api.bgs.ac.uk/sobi-scans/v1/borehole/scans/items/996495',
+  },
+  bgs_boreholes_stoke_site_7: {
+    id: 'bgs_boreholes_stoke_site_7',
+    label:
+      'BGS Onshore Borehole Index — Stoke Site 7 BH1–BH7 Series (SJ84NE158–164, 7 open PDFs, 4.57–16.76 m)',
+    repository: 'British Geological Survey',
+    sourceTier: 'official',
+    archiveRef: 'SJ84NE158–SJ84NE164 (sobi-scans items/995043–995049)',
+    url: 'https://api.bgs.ac.uk/sobi-scans/v1/borehole/scans/items/995043',
+  },
+  bgs_boreholes_2002_stoke_uids: {
+    id: 'bgs_boreholes_2002_stoke_uids',
+    label:
+      "BGS Onshore Borehole Index — 2002 Stoke UID's 10 & WS 17–23 (SJ94NW404–411, 8 open PDFs, 0.6–6.0 m)",
+    repository: 'British Geological Survey',
+    sourceTier: 'official',
+    archiveRef: 'SJ94NW404–SJ94NW411 (sobi-scans items/16104545–16104547 & 16104570–16104575)',
+    url: 'https://api.bgs.ac.uk/sobi-scans/v1/borehole/scans/items/16104545',
+  },
+  bgs_memoir_1998_stoke_sheet_123: {
+    id: 'bgs_memoir_1998_stoke_sheet_123',
+    label:
+      'J. G. Rees & A. A. Wilson (1998), Geology of the country around Stoke-on-Trent: Memoir for 1:50 000 Geological Sheet 123',
+    repository: 'British Geological Survey / Internet Archive',
+    sourceTier: 'official',
+    archiveRef: 'BGS Memoir Sheet 123 (1998; IA geologyofcountry0000rees)',
+    url: 'https://archive.org/details/geologyofcountry0000rees',
+  },
+  ia_pitt_1817_topographical_staffs_bucknall: {
+    id: 'ia_pitt_1817_topographical_staffs_bucknall',
+    label:
+      'William Pitt (1817), A Topographical History of Staffordshire, pp. 373–374 — Bucknall 1811 Census (344 pop., 76 houses), 1718 Frescoes & 1805 Act',
+    repository: 'Internet Archive (Digitized Printed History)',
+    sourceTier: 'primary',
+    archiveRef: 'Pitt (1817) pp. 373–374 (IA topographicalhis00pittrich, leaf n400)',
+    url: 'https://archive.org/details/topographicalhis00pittrich/page/n400/mode/1up',
+  },
+  ia_erdeswick_harwood_1820_survey_staffs_bucknall: {
+    id: 'ia_erdeswick_harwood_1820_survey_staffs_bucknall',
+    label:
+      'Sampson Erdeswick & Thomas Harwood (1820), A Survey of Staffordshire, leaf 74 — Sir John Verdon, Lord of Ansley, Biddulph & Bucknall',
+    repository: 'Internet Archive (Digitized County Survey)',
+    sourceTier: 'primary',
+    archiveRef: 'Erdeswick & Harwood (1820) leaf 74 (IA bub_gb_KrUHAAAAQAAJ)',
+    url: 'https://archive.org/details/bub_gb_KrUHAAAAQAAJ/page/n73/mode/1up',
+  },
+  ia_shaw_1829_history_staffs_potteries_bucknall: {
+    id: 'ia_shaw_1829_history_staffs_potteries_bucknall',
+    label:
+      'Simeon Shaw (1829 / 1900 reprint), History of the Staffordshire Potteries, pp. 29 & 76 — Bucknall & Potteries Topography',
+    repository: 'Internet Archive (Digitized Contemporary History)',
+    sourceTier: 'primary',
+    archiveRef: 'Shaw (1829/1900) pp. 29 & 76 (IA cu31924014935229)',
+    url: 'https://archive.org/details/cu31924014935229/page/76/mode/1up',
+  },
+  wellcome_gorton_1833_topographical_dict_bucknall: {
+    id: 'wellcome_gorton_1833_topographical_dict_bucknall',
+    label:
+      'John Gorton (1833), A Topographical Dictionary of Great Britain and Ireland, Vol. 1 p. 327 — Bucknall, co. Stafford & Rev. Edward Powys',
+    repository: 'Wellcome Collection / Internet Archive',
+    sourceTier: 'primary',
+    archiveRef: 'Gorton (1833) Vol. 1 p. 327 (Wellcome b29326151_0001, leaf n350)',
+    url: 'https://archive.org/details/b29326151_0001/page/n350/mode/1up',
+  },
+  ia_parliamentary_gazetteer_1851_bucknall: {
+    id: 'ia_parliamentary_gazetteer_1851_bucknall',
+    label:
+      'The Parliamentary Gazetteer of England and Wales, Vol. 1 (1851), p. 348 — Bucknall Population (344 in 1811, 574 in 1831), 150 Houses & Two Daily Schools',
+    repository: 'Internet Archive (Digitized Gazetteer)',
+    sourceTier: 'primary',
+    archiveRef: 'Parliamentary Gazetteer Vol. 1 (1851) p. 348 (IA parliamentaryga03unkngoog)',
+    url: 'https://archive.org/details/parliamentaryga03unkngoog/page/n392/mode/1up',
+  },
+  ia_wilson_1870_imperial_gazetteer_bucknall: {
+    id: 'ia_wilson_1870_imperial_gazetteer_bucknall',
+    label:
+      'John Marius Wilson (1870), The Imperial Gazetteer of England and Wales, Vols. 1–2 — Eaves (pop. 248, 50 houses) & Bagnall (pop. 424, 75 houses) in Bucknall Parish',
+    repository: 'Internet Archive (Digitized Gazetteer)',
+    sourceTier: 'primary',
+    archiveRef: 'Wilson (1870) Vol. 1 leaf 112 & Vol. 2 p. 241 (IA imperialgazettee02wils)',
+    url: 'https://archive.org/details/imperialgazettee02wils/page/240/mode/1up',
+  },
+  ia_bartholomew_1904_survey_gazetteer_bucknall: {
+    id: 'ia_bartholomew_1904_survey_gazetteer_bucknall',
+    label:
+      'J. G. Bartholomew (1904), The Survey Gazetteer of the British Isles, p. 124 — Bucknall & Northwood NSR Station, Post & Telegraph Office, Bucknall-cum-Bagnall',
+    repository: 'Internet Archive (Digitized Gazetteer)',
+    sourceTier: 'primary',
+    archiveRef: 'Bartholomew (1904) p. 124 (IA surveygazetteero00bartuoft)',
+    url: 'https://archive.org/details/surveygazetteero00bartuoft/page/124/mode/1up',
+  },
+
+  // =========================================================================
+  // Wave 52 — Bundle 2: Ivy House Paper Mill, Eagle Pottery, Hallfield Marl & River Trent (37 net-new; 2 already on main reused)
+  // =========================================================================
+  london_gazette_16015_fourdrinier_1807: {
+    id: 'london_gazette_16015_fourdrinier_1807',
+    label:
+      'The London Gazette — Issue 16015, p. 411 (31 March 1807): Fourdrinier Paper-Making Machine Patent & Commercial Notice',
+    repository: 'The London Gazette (Official Public Record)',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 16015, p. 411 (31 March 1807)',
+    url: 'https://www.thegazette.co.uk/London/issue/16015/page/411',
+  },
+  tna_b3_1669_fourdrinier_bankruptcy_1810: {
+    id: 'tna_b3_1669_fourdrinier_bankruptcy_1810',
+    label:
+      'The National Archives, Kew — B 3/1669: Court of Bankruptcy Commission File — Henry & Sealy Fourdrinier (1810)',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'B 3/1669 (TNA Discovery C477786)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C477786',
+  },
+  tna_b3_1670_fourdrinier_bankruptcy_1810: {
+    id: 'tna_b3_1670_fourdrinier_bankruptcy_1810',
+    label:
+      'The National Archives, Kew — B 3/1670: Court of Bankruptcy Commission File — Henry & Sealy Fourdrinier (1810, Part 2)',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'B 3/1670 (TNA Discovery C477787)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C477787',
+  },
+  sro_d4452_1_10_2_1_ivy_house_mill: {
+    id: 'sro_d4452_1_10_2_1_ivy_house_mill',
+    label:
+      'Staffordshire Record Office — D4452/1/10/2/1: Ivy House Paper Mill & Hanley Estate Title Deeds',
+    repository: 'Staffordshire Record Office (via TNA Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'D4452/1/10/2/1 (TNA Discovery cc45eb9a-dddc-41d0-a850-cf4e760bab10)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/cc45eb9a-dddc-41d0-a850-cf4e760bab10',
+  },
+  london_gazette_18968_fourdrinier_1832: {
+    id: 'london_gazette_18968_fourdrinier_1832',
+    label:
+      'The London Gazette — Issue 18968, p. 1920 (August 1832): Fourdrinier Paper Mill & Hanley Partnership Notice',
+    repository: 'The London Gazette (Official Public Record)',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 18968, p. 1920 (1832)',
+    url: 'https://www.thegazette.co.uk/London/issue/18968/page/1920',
+  },
+  hansard_1837_06_15_fourdriniers_patent: {
+    id: 'hansard_1837_06_15_fourdriniers_patent',
+    label:
+      "UK Parliament Historic Hansard — HC Deb 15 June 1837 Vol. 38: Fourdriniers' Patent (Paper-Making Machinery & Hanley Works)",
+    repository: 'UK Parliament Historic Hansard',
+    sourceTier: 'official',
+    archiveRef: 'HC Deb 15 June 1837 Vol. 38 (FourdriniersPatent)',
+    url: 'https://hansard.parliament.uk/commons/1837-06-15/debates/1003f4c7-6037-431a-8e3e-e6a15a913776/FourdriniersPatent',
+  },
+  hansard_1839_04_25_fourdriniers_claim: {
+    id: 'hansard_1839_04_25_fourdriniers_claim',
+    label:
+      "UK Parliament Historic Hansard — HC Deb 25 April 1839 Vol. 47: Fourdriniers' Claim (Parliamentary Compensation Debate)",
+    repository: 'UK Parliament Historic Hansard',
+    sourceTier: 'official',
+    archiveRef: 'HC Deb 25 April 1839 Vol. 47 (FourdriniersClaim)',
+    url: 'https://hansard.parliament.uk/commons/1839-04-25/debates/6995332f-bce6-4645-a342-236b5770992a/FourdriniersClaim',
+  },
+  sheffield_wwm_misc_203_fourdrinier: {
+    id: 'sheffield_wwm_misc_203_fourdrinier',
+    label:
+      'Sheffield City Archives — WWM/Misc/203: Wentworth Woodhouse Muniments — Fourdrinier Paper-Making Correspondence',
+    repository: 'Sheffield City Archives (via TNA Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'WWM/Misc/203 (TNA Discovery f5bf7e8a-76e3-4bb4-b49c-6cdfc6005308)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/f5bf7e8a-76e3-4bb4-b49c-6cdfc6005308',
+  },
+  sro_d3272_1_17_4_36_37_ivy_house_mill_leases: {
+    id: 'sro_d3272_1_17_4_36_37_ivy_house_mill_leases',
+    label:
+      'Staffordshire Record Office — D3272/1/17/4/36–37: Counterpart Leases (Smith / Fourdrinier) of Ivy House Paper Mill, Steam Engine House, Boiler House & 1852 Machinery Schedule (1852–1853)',
+    repository: 'Staffordshire Record Office (via TNA Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'D3272/1/17/4/36-37 (TNA Discovery 39a5fa1f-1d60-4815-a378-7ce38f4ba30f)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/39a5fa1f-1d60-4815-a378-7ce38f4ba30f',
+  },
+  london_gazette_23292_ivy_house_mill_1867: {
+    id: 'london_gazette_23292_ivy_house_mill_1867',
+    label:
+      'The London Gazette — Issue 23292, p. 4578 (August 1867): Ivy House Paper Mill / Brittains Partnership Notice',
+    repository: 'The London Gazette (Official Public Record)',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 23292, p. 4578 (1867)',
+    url: 'https://www.thegazette.co.uk/London/issue/23292/page/4578',
+  },
+  sro_d6325_brittains_ivy_house: {
+    id: 'sro_d6325_brittains_ivy_house',
+    label:
+      'Staffordshire Record Office — Acc. No. D6325: Brittains Ltd, Ivy House Paper Mills Archive',
+    repository: 'Staffordshire Record Office (via TNA Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'Acc. No. D6325 (TNA Discovery N13779185)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/N13779185',
+  },
+  ia_pottery_gazette_v31_p127_brittains_1906: {
+    id: 'ia_pottery_gazette_v31_p127_brittains_1906',
+    label:
+      'The Pottery Gazette & Glass Trade Review, Vol. 31 (1906), p. 127 — Brittains Ltd, Ivy House Paper Mills Pottery Tissue Trade Notice',
+    repository: 'Internet Archive (Digitized Trade Journal)',
+    sourceTier: 'primary',
+    archiveRef: 'Pottery Gazette Vol. 31 (1906) p. 127 (IA potterygazettegl3119unse)',
+    url: 'https://archive.org/details/potterygazettegl3119unse/page/127/mode/1up',
+  },
+  sro_d3447_4_20_brittains_plant: {
+    id: 'sro_d3447_4_20_brittains_plant',
+    label:
+      'Staffordshire Record Office — D3447/4/20: Brittains Ltd, Ivy House Paper Mills — Plant & Machinery Register',
+    repository: 'Staffordshire Record Office (via TNA Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'D3447/4/20 (TNA Discovery b9266732-ef57-47d0-9eb9-fc40c1fbbe15)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/b9266732-ef57-47d0-9eb9-fc40c1fbbe15',
+  },
+  sro_d3447_4_11_brittains_valuation: {
+    id: 'sro_d3447_4_11_brittains_valuation',
+    label:
+      'Staffordshire Record Office — D3447/4/11: Brittains Ltd, Ivy House Paper Mills — Mill Valuation & Inventory',
+    repository: 'Staffordshire Record Office (via TNA Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'D3447/4/11 (TNA Discovery ed552936-08bd-484b-8775-63962c0fed29)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/ed552936-08bd-484b-8775-63962c0fed29',
+  },
+  sro_d3447_4_21_brittains_plant: {
+    id: 'sro_d3447_4_21_brittains_plant',
+    label:
+      'Staffordshire Record Office — D3447/4/21: Brittains Ltd, Ivy House Paper Mills — Plant Register & Buildings Schedule',
+    repository: 'Staffordshire Record Office (via TNA Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'D3447/4/21 (TNA Discovery 811d3c1c-6bb5-47d0-9ba1-c1917b6e71ae)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/811d3c1c-6bb5-47d0-9ba1-c1917b6e71ae',
+  },
+  sro_d3447_4_12_brittains_valuation: {
+    id: 'sro_d3447_4_12_brittains_valuation',
+    label:
+      'Staffordshire Record Office — D3447/4/12: Brittains Ltd, Ivy House Paper Mills — Machinery Valuation Volume',
+    repository: 'Staffordshire Record Office (via TNA Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'D3447/4/12 (TNA Discovery 24ca6e63-e020-4801-b1ce-8f6d43376eac)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/24ca6e63-e020-4801-b1ce-8f6d43376eac',
+  },
+  sro_d3447_31_brittains_records: {
+    id: 'sro_d3447_31_brittains_records',
+    label:
+      'Staffordshire Record Office — D3447/31: Brittains Ltd, Ivy House Paper Mills — Corporate & Mill Records',
+    repository: 'Staffordshire Record Office (via TNA Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'D3447/31 (TNA Discovery 1e2a608f-25c6-4d90-aaa1-de24b7141305)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/1e2a608f-25c6-4d90-aaa1-de24b7141305',
+  },
+  sro_d3447_4_43_44_brittains_registers: {
+    id: 'sro_d3447_4_43_44_brittains_registers',
+    label:
+      'Staffordshire Record Office — D3447/4/43–44: Brittains Ltd, Ivy House Paper Mills — Plant & Asset Registers',
+    repository: 'Staffordshire Record Office (via TNA Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'D3447/4/43-44 (TNA Discovery f3ae6ea9-1f43-4e83-812f-7c29fcac162c)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/f3ae6ea9-1f43-4e83-812f-7c29fcac162c',
+  },
+  london_gazette_24757_meakin_1879: {
+    id: 'london_gazette_24757_meakin_1879',
+    label:
+      'The London Gazette — Issue 24757, p. 5279 (29 August 1879): J. & G. Meakin, Eagle Pottery, Hanley Partnership Notice',
+    repository: 'The London Gazette (Official Public Record)',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 24757, p. 5279 (29 August 1879)',
+    url: 'https://www.thegazette.co.uk/London/issue/24757/page/5279',
+  },
+  tna_bt31_4984_33335_meakin_ltd: {
+    id: 'tna_bt31_4984_33335_meakin_ltd',
+    label:
+      'The National Archives, Kew — BT 31/4984/33335: Companies Registration Office File — J. & G. Meakin, Ltd. (catalogued as "L and G Meakin, Ltd.")',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'BT 31/4984/33335 (TNA Discovery C4825441)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C4825441',
+    accessNote:
+      'Catalogue transcription caveat: TNA Discovery indexes this company file as "L and G Meakin, Ltd." rather than "J. & G. Meakin, Ltd." due to an archival transcription slip on the initial J.',
+  },
+  ia_pottery_gazette_v31_p960_meakin_1906: {
+    id: 'ia_pottery_gazette_v31_p960_meakin_1906',
+    label:
+      'The Pottery Gazette, Vol. 31 (1906), p. 960 — J. & G. Meakin Ltd, Eagle Pottery, Hanley Trade & Design Notice',
+    repository: 'Internet Archive (Digitized Trade Journal)',
+    sourceTier: 'primary',
+    archiveRef: 'Pottery Gazette Vol. 31 (1906) p. 960 (IA potterygazettegl3119unse)',
+    url: 'https://archive.org/details/potterygazettegl3119unse/page/960/mode/1up',
+  },
+  ia_pottery_gazette_v32_p978_meakin_1907: {
+    id: 'ia_pottery_gazette_v32_p978_meakin_1907',
+    label:
+      'The Pottery Gazette, Vol. 32 (1907), p. 978 — J. & G. Meakin Ltd, Eagle Pottery, Hanley Trade & Design Notice',
+    repository: 'Internet Archive (Digitized Trade Journal)',
+    sourceTier: 'primary',
+    archiveRef: 'Pottery Gazette Vol. 32 (1907) p. 978 (IA potterygazettegl3219unse)',
+    url: 'https://archive.org/details/potterygazettegl3219unse/page/978/mode/1up',
+  },
+  ia_pottery_gazette_v33_p75_meakin_1908: {
+    id: 'ia_pottery_gazette_v33_p75_meakin_1908',
+    label:
+      'The Pottery Gazette, Vol. 33 (1908), p. 75 — J. & G. Meakin Ltd, Eagle Pottery Export Profile',
+    repository: 'Internet Archive (Digitized Trade Journal)',
+    sourceTier: 'primary',
+    archiveRef: 'Pottery Gazette Vol. 33 (1908) p. 75 (IA potterygazettegl3319unse)',
+    url: 'https://archive.org/details/potterygazettegl3319unse/page/75/mode/1up',
+  },
+  ia_pottery_gazette_v33_p1201_meakin_fire_1908: {
+    id: 'ia_pottery_gazette_v33_p1201_meakin_fire_1908',
+    label:
+      'The Pottery Gazette, Vol. 33 (1908), p. 1201 — Report of 12 September 1908 Packing-House Fire at J. & G. Meakin Eagle Pottery, Hanley',
+    repository: 'Internet Archive (Digitized Trade Journal)',
+    sourceTier: 'primary',
+    archiveRef: 'Pottery Gazette Vol. 33 (1908) p. 1201 (IA potterygazettegl3319unse)',
+    url: 'https://archive.org/details/potterygazettegl3319unse/page/1201/mode/1up',
+  },
+  wellcome_cd5219_1910_meakin_lead_glazes: {
+    id: 'wellcome_cd5219_1910_meakin_lead_glazes',
+    label:
+      'UK Parliamentary Paper Cd. 5219 (1910), p. 40 — Departmental Committee on Lead & Dust in Earthenware Manufacture: Sworn Evidence of G. E. Meakin (J. & G. Meakin Ltd, Hanley)',
+    repository: 'Wellcome Collection / UK Parliamentary Papers (Internet Archive)',
+    sourceTier: 'official',
+    archiveRef: 'Cd. 5219 (1910) p. 40 (Wellcome / IA b21353049)',
+    url: 'https://archive.org/details/b21353049/page/40/mode/1up',
+  },
+  ia_pottery_gazette_v37_p1342_meakin_1912: {
+    id: 'ia_pottery_gazette_v37_p1342_meakin_1912',
+    label:
+      'The Pottery Gazette, Vol. 37 (1912), p. 1342 — J. & G. Meakin Ltd, Eagle Pottery, Hanley Registered Designs & Trade Notice',
+    repository: 'Internet Archive (Digitized Trade Journal)',
+    sourceTier: 'primary',
+    archiveRef: 'Pottery Gazette Vol. 37 (1912) p. 1342 (IA potterygazettegl3719unse)',
+    url: 'https://archive.org/details/potterygazettegl3719unse/page/1342/mode/1up',
+  },
+  ia_pottery_gazette_v38_p211_meakin_1913: {
+    id: 'ia_pottery_gazette_v38_p211_meakin_1913',
+    label:
+      'The Pottery Gazette, Vol. 38 (1913), p. 211 — J. & G. Meakin Ltd, Eagle Pottery, Hanley Trademarks & Trade Notice',
+    repository: 'Internet Archive (Digitized Trade Journal)',
+    sourceTier: 'primary',
+    archiveRef: 'Pottery Gazette Vol. 38 (1913) p. 211 (IA potterygazettegl3819unse)',
+    url: 'https://archive.org/details/potterygazettegl3819unse/page/211/mode/1up',
+  },
+  ia_ceramic_society_v20_p25_meakin: {
+    id: 'ia_ceramic_society_v20_p25_meakin',
+    label:
+      'Transactions of the Ceramic Society, Vol. 20 (1920–1921), p. 25 — J. & G. Meakin Ltd, Eagle Pottery Technical Proceedings',
+    repository: 'Internet Archive (Digitized Technical Journal)',
+    sourceTier: 'primary',
+    archiveRef: 'Transactions of the Ceramic Society Vol. 20 p. 25 (IA transactionsofce20stok)',
+    url: 'https://archive.org/details/transactionsofce20stok/page/n25/mode/1up',
+  },
+  tna_lab36_318_meakin_1967_68: {
+    id: 'tna_lab36_318_meakin_1967_68',
+    label:
+      'The National Archives, Kew — LAB 36/318: Ministry of Labour Industrial Relations File — J. & G. Meakin Ltd, Eagle Pottery (1967–1968)',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'LAB 36/318 (TNA Discovery C2033974)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C2033974',
+  },
+  sro_d3272_1_17_4_39_hallfield_marl_lease_1865: {
+    id: 'sro_d3272_1_17_4_39_hallfield_marl_lease_1865',
+    label:
+      'Staffordshire Record Office — D3272/1/17/4/39: 15-Year Counterpart Lease (Smith / Lockett) with Plan for Marl & Clay Strata at Hallfield adjoining the Old Hanley–Bucknall Road (1865)',
+    repository: 'Staffordshire Record Office (via TNA Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'D3272/1/17/4/39 (TNA Discovery 891d3ab0-bdf2-4049-a50a-167d2184ffe6)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/891d3ab0-bdf2-4049-a50a-167d2184ffe6',
+  },
+  ia_pottery_gazette_v31_p846_bucknall_flint_mill_1906: {
+    id: 'ia_pottery_gazette_v31_p846_bucknall_flint_mill_1906',
+    label:
+      'The Pottery Gazette, Vol. 31 (1906), p. 846 — George Edwards, Bucknall Flint Mill Creditor & Trade Entry',
+    repository: 'Internet Archive (Digitized Trade Journal)',
+    sourceTier: 'primary',
+    archiveRef: 'Pottery Gazette Vol. 31 (1906) p. 846 (IA potterygazettegl3119unse)',
+    url: 'https://archive.org/details/potterygazettegl3119unse/page/846/mode/1up',
+  },
+  tna_d4452_1_7: {
+    id: 'tna_d4452_1_7',
+    label:
+      'Staffordshire Record Office — D4452/2/3/1/7: Statutory Declaration relating to Homer Estate Deeds, Leek Road / Abbey Road, Bucknall (1924)',
+    repository: 'Staffordshire Record Office (via TNA Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'D4452/2/3/1/7 (TNA Discovery 9fc69d12-3830-4d14-9c2a-180d948eddef)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/9fc69d12-3830-4d14-9c2a-180d948eddef',
+  },
+  sro_4974_b_4_39_caldon_dane_feeder: {
+    id: 'sro_4974_b_4_39_caldon_dane_feeder',
+    label:
+      'Staffordshire Record Office — 4974/B/4/39: Caldon Canal Dane Feeder Water Supply & Engineering File (1883–1887)',
+    repository: 'Staffordshire Record Office (via TNA Discovery)',
+    sourceTier: 'primary',
+    archiveRef: '4974/B/4/39 (TNA Discovery 38b3dd34-3c1e-41a7-9ebb-038ffb7584fc)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/38b3dd34-3c1e-41a7-9ebb-038ffb7584fc',
+  },
+  hansard_1948_05_12_river_board_trent: {
+    id: 'hansard_1948_05_12_river_board_trent',
+    label:
+      'UK Parliament Historic Hansard — HC Deb 12 May 1948 Vol. 450: River Boards Bill Third Schedule (River Trent Basin Pollution)',
+    repository: 'UK Parliament Historic Hansard',
+    sourceTier: 'official',
+    archiveRef: 'HC Deb 12 May 1948 Vol. 450',
+    url: 'https://hansard.parliament.uk/commons/1948-05-12/debates/15552a42-772a-4cf7-b04f-2f4a01877a58/ThirdScheduleApplicationOfEnactMentsInRelationToRiverBoardAreas',
+  },
+  hansard_1957_01_22_hanley_sewage_works: {
+    id: 'hansard_1957_01_22_hanley_sewage_works',
+    label:
+      'UK Parliament Historic Hansard — HC Deb 22 January 1957 Vol. 563: Hanley Sewage Works Capacity & River Trent Discharge',
+    repository: 'UK Parliament Historic Hansard',
+    sourceTier: 'official',
+    archiveRef: 'HC Deb 22 January 1957 Vol. 563 (HanleySewageWorks)',
+    url: 'https://hansard.parliament.uk/commons/1957-01-22/debates/066e5ff2-f483-4110-87e1-8bd513efa93f/HanleySewageWorks',
+  },
+  hansard_1957_01_22_gas_liquor_effluent: {
+    id: 'hansard_1957_01_22_gas_liquor_effluent',
+    label:
+      'UK Parliament Historic Hansard — HC Deb 22 January 1957 Vol. 563: Gas Liquor Effluent, Stoke-on-Trent & River Trent Pollution',
+    repository: 'UK Parliament Historic Hansard',
+    sourceTier: 'official',
+    archiveRef: 'HC Deb 22 January 1957 Vol. 563 (GasLiquorEffluentStokeOnTrent)',
+    url: 'https://hansard.parliament.uk/commons/1957-01-22/debates/a44dc9b4-1d50-44d6-89f9-fd581e200ba3/GasLiquorEffluentStokeOnTrent',
+  },
+  wyas_c299_caldon_canal_1960_64: {
+    id: 'wyas_c299_caldon_canal_1960_64',
+    label:
+      'West Yorkshire Archive Service — C299: Caldon Canal Preservation & Waterways Archive (1960–1964)',
+    repository: 'West Yorkshire Archive Service (via TNA Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'C299 (TNA Discovery N13717649)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/N13717649',
+  },
+
+  // =========================================================================
+  // Wave 52 — Bundle 3: Early Bucknall Wills, Deeds, Censuses (1861–1901), Military Files & Gazette Notices (33 net-new; 2 already on main reused)
+  // =========================================================================
+  tna_prob11_217_647_george_fenton_1651: {
+    id: 'tna_prob11_217_647_george_fenton_1651',
+    label:
+      'The National Archives, Kew — PROB 11/217/647: Will of George Fenton, Husbandman of Bucknall, Staffordshire (proved 18 July 1651)',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'PROB 11/217/647 (TNA Discovery D784814)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/D784814',
+  },
+  tna_ir26_354_844_daniel_dale_1803: {
+    id: 'tna_ir26_354_844_daniel_dale_1803',
+    label:
+      'The National Archives, Kew — IR 26/354/844: Death Duty Register Abstract — Administration of Daniel Dale, Yeoman of Bucknall (25 October 1803)',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'IR 26/354/844 (TNA Discovery D7182723)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/D7182723',
+  },
+  tna_ir26_359_280_samuel_dale_1809: {
+    id: 'tna_ir26_359_280_samuel_dale_1809',
+    label:
+      'The National Archives, Kew — IR 26/359/280: Death Duty Register Abstract — Will of Samuel Dale, Gentleman of Bucknall (28 October 1809, proved at Lichfield)',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'IR 26/359/280 (TNA Discovery D7184262)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/D7184262',
+  },
+  tna_prob11_1951_135_hannah_empson_1841: {
+    id: 'tna_prob11_1951_135_hannah_empson_1841',
+    label:
+      'The National Archives, Kew — PROB 11/1951/135: Will of Hannah Empson, Widow of Bucknall, Staffordshire (proved 8 September 1841)',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'PROB 11/1951/135 (TNA Discovery D70122)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/D70122',
+  },
+  tna_c1_344_67_bucknall_chancery_1504: {
+    id: 'tna_c1_344_67_bucknall_chancery_1504',
+    label:
+      'The National Archives, Kew — C 1/344/67: Early Chancery Proceedings — Land in Bucknall, Staffordshire (1504–1515)',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'C 1/344/67 (TNA Discovery C7467107)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C7467107',
+  },
+  tna_c1_822_58_59_bucknall_chancery_1533: {
+    id: 'tna_c1_822_58_59_bucknall_chancery_1533',
+    label:
+      'The National Archives, Kew — C 1/822/58–59: Early Chancery Proceedings — Bucknall Lands & Tenements (1533–1538)',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'C 1/822/58-59 (TNA Discovery C7482540)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C7482540',
+  },
+  tna_e326_7234_hulton_abbey_grant_1538: {
+    id: 'tna_e326_7234_hulton_abbey_grant_1538',
+    label:
+      'The National Archives, Kew — E 326/7234: Ancient Deeds Series B — Pre-Dissolution Hulton Abbey Grant (1538–1539)',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'E 326/7234 (TNA Discovery C4533087)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C4533087',
+  },
+  sro_d1798_164_manor_of_bucknall_deeds: {
+    id: 'sro_d1798_164_manor_of_bucknall_deeds',
+    label:
+      'Staffordshire Record Office — D1798/164: Manor of Bucknall Deeds & Court Roll Abstracts (1590–1805)',
+    repository: 'Staffordshire Record Office (via TNA Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'D1798/164 (TNA Discovery 5041b724-4121-44c7-9920-b19d03a5a609)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/5041b724-4121-44c7-9920-b19d03a5a609',
+  },
+  sro_d1798_hm_aston_6_6_bucknall_1611: {
+    id: 'sro_d1798_hm_aston_6_6_bucknall_1611',
+    label:
+      'Staffordshire Record Office — D1798/H.M.ASTON/6/6: Bucknall Estate & Manorial Conveyance (1611)',
+    repository: 'Staffordshire Record Office (via TNA Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'D1798/H.M.ASTON/6/6 (TNA Discovery 317c777a-4d79-496d-b4b3-e7161f421b44)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/317c777a-4d79-496d-b4b3-e7161f421b44',
+  },
+  tna_c6_42_91_bucknall_chancery_1659: {
+    id: 'tna_c6_42_91_bucknall_chancery_1659',
+    label:
+      'The National Archives, Kew — C 6/42/91: Court of Chancery Collins Division — Bucknall Land Suit (1659)',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'C 6/42/91 (TNA Discovery C5199450)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C5199450',
+  },
+  sro_d4731_6_1_7_bucknall_deeds_1661: {
+    id: 'sro_d4731_6_1_7_bucknall_deeds_1661',
+    label:
+      'Staffordshire Record Office — D4731/6/1–7: Bucknall & Eaves Property Deeds Bundle (1661–1780)',
+    repository: 'Staffordshire Record Office (via TNA Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'D4731/6/1-7 (TNA Discovery 7e90902e-3b2d-4961-92e4-8be35d5c97ef)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/7e90902e-3b2d-4961-92e4-8be35d5c97ef',
+  },
+  tna_c6_79_126_bucknall_chancery_1670: {
+    id: 'tna_c6_79_126_bucknall_chancery_1670',
+    label:
+      'The National Archives, Kew — C 6/79/126: Court of Chancery Collins Division — Bucknall Estate Dispute (1670)',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'C 6/79/126 (TNA Discovery C5203649)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C5203649',
+  },
+  tna_c11_1749_74_bucknall_chancery_1731: {
+    id: 'tna_c11_1749_74_bucknall_chancery_1731',
+    label:
+      'The National Archives, Kew — C 11/1749/74: Court of Chancery Pleadings — Bucknall Tenement & Land Suit (1731)',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'C 11/1749/74 (TNA Discovery C10508476)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C10508476',
+  },
+  tna_c11_1770_78_bucknall_chancery_1731: {
+    id: 'tna_c11_1770_78_bucknall_chancery_1731',
+    label:
+      'The National Archives, Kew — C 11/1770/78: Court of Chancery Pleadings — Bucknall Companion Suit (1731)',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'C 11/1770/78 (TNA Discovery C10513451)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C10513451',
+  },
+  sca_sd1256_emt7_807b_ivy_house_court_1807: {
+    id: 'sca_sd1256_emt7_807b_ivy_house_court_1807',
+    label:
+      'Stoke-on-Trent City Archives — SD1256/EMT7/807B: Ivy House Court & Hanley-Bucknall Boundary Deed (1807)',
+    repository: 'Stoke-on-Trent City Archives (via TNA Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'SD1256/EMT7/807B (TNA Discovery 8608cd8c-2617-44c6-9eb1-bb6a29a803af)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/8608cd8c-2617-44c6-9eb1-bb6a29a803af',
+  },
+  bho_lewis_1848_bucknall_staffs: {
+    id: 'bho_lewis_1848_bucknall_staffs',
+    label:
+      'Samuel Lewis (1848), A Topographical Dictionary of England, pp. 424–428 — Bucknall, Staffordshire (British History Online)',
+    repository: 'British History Online',
+    sourceTier: 'primary',
+    archiveRef: 'Lewis (1848) pp. 424–428 (BHO topographical-dict/england/pp424-428)',
+    url: 'https://www.british-history.ac.uk/topographical-dict/england/pp424-428',
+  },
+  ia_chetwynd_1679_pirehill_wsas_1909: {
+    id: 'ia_chetwynd_1679_pirehill_wsas_1909',
+    label:
+      'Walter Chetwynd (1679), A Short Account of Staffordshire (Pirehill Hundred), William Salt Archaeological Society NS Vol. XII (1909), p. 30 — Bucknall & Hulton Manorial Descent',
+    repository: 'Internet Archive (William Salt Archaeological Society)',
+    sourceTier: 'primary',
+    archiveRef: 'WSAS NS Vol. XII (1909) p. 30 (IA newcollectionsfo12stafuoft)',
+    url: 'https://archive.org/details/newcollectionsfo12stafuoft/page/30/mode/1up',
+  },
+  tna_rg9_1933_census_1861_bucknall: {
+    id: 'tna_rg9_1933_census_1861_bucknall',
+    label:
+      'The National Archives, Kew — RG 9/1933: 1861 Census of England & Wales — Hanley Sub-District, Bucknall, Staffordshire',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'RG 9/1933 (TNA Discovery C3099968)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C3099968',
+  },
+  tna_rg10_2861_census_1871_bucknall: {
+    id: 'tna_rg10_2861_census_1871_bucknall',
+    label:
+      'The National Archives, Kew — RG 10/2861: 1871 Census of England & Wales — Hanley Sub-District, Bucknall, Staffordshire',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'RG 10/2861 (TNA Discovery C3141901)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C3141901',
+  },
+  tna_rg11_2721_census_1881_bucknall: {
+    id: 'tna_rg11_2721_census_1881_bucknall',
+    label:
+      'The National Archives, Kew — RG 11/2721: 1881 Census of England & Wales — Hanley Sub-District, Bucknall, Staffordshire',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'RG 11/2721 (TNA Discovery C3748873)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C3748873',
+  },
+  tna_rg12_2169_census_1891_bucknall: {
+    id: 'tna_rg12_2169_census_1891_bucknall',
+    label:
+      'The National Archives, Kew — RG 12/2169: 1891 Census of England & Wales — Hanley Sub-District, Bucknall, Staffordshire',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'RG 12/2169 (TNA Discovery C3743614)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C3743614',
+  },
+  tna_rg13_2603_census_1901_bucknall: {
+    id: 'tna_rg13_2603_census_1901_bucknall',
+    label:
+      'The National Archives, Kew — RG 13/2603: 1901 Census of England & Wales — Hanley Sub-District, Bucknall, Staffordshire',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'RG 13/2603 (TNA Discovery C10981257)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C10981257',
+  },
+  tna_adm188_95_89210_charles_dutton: {
+    id: 'tna_adm188_95_89210_charles_dutton',
+    label:
+      'The National Archives, Kew — ADM 188/95/89210: Royal Navy Service Record — Charles Henry Dutton (born Bucknall, Staffordshire)',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'ADM 188/95/89210 (TNA Discovery D6620245)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/D6620245',
+  },
+  tna_adm188_287_174684_arthur_oates: {
+    id: 'tna_adm188_287_174684_arthur_oates',
+    label:
+      'The National Archives, Kew — ADM 188/287/174684: Royal Navy Service Record — Arthur Oates (born Bucknall, Staffordshire)',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'ADM 188/287/174684 (TNA Discovery D6688984)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/D6688984',
+  },
+  tna_adm188_304_182357_joseph_oates: {
+    id: 'tna_adm188_304_182357_joseph_oates',
+    label:
+      'The National Archives, Kew — ADM 188/304/182357: Royal Navy Service Record — Joseph Oates (born Bucknall, Staffordshire)',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'ADM 188/304/182357 (TNA Discovery D6694176)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/D6694176',
+  },
+  tna_adm188_954_43807_george_lymer: {
+    id: 'tna_adm188_954_43807_george_lymer',
+    label:
+      'The National Archives, Kew — ADM 188/954/43807: Royal Navy Service Record — George James Lymer (born Bucknall, Staffordshire)',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'ADM 188/954/43807 (TNA Discovery D7001646)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/D7001646',
+  },
+  tna_adm157_2803_53_bertram_padfield: {
+    id: 'tna_adm157_2803_53_bertram_padfield',
+    label:
+      'The National Archives, Kew — ADM 157/2803/53: Royal Marines Attestation — Bertram James Padfield (born Bucknall, Staffordshire, 1920)',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'ADM 157/2803/53 (TNA Discovery C16632680)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C16632680',
+  },
+  tna_adm362_55_110_samuel_barlow: {
+    id: 'tna_adm362_55_110_samuel_barlow',
+    label:
+      'The National Archives, Kew — ADM 362/55/110: Royal Navy Service Record — Samuel Barlow (born Bucknall, Staffordshire)',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'ADM 362/55/110 (TNA Discovery C14788542)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C14788542',
+  },
+  tna_wo416_60_359_george_caton_pow: {
+    id: 'tna_wo416_60_359_george_caton_pow',
+    label:
+      'The National Archives, Kew — WO 416/60/359: WWII German POW Index Card — Pte George Caton, RASC (Bucknall, Staffordshire; Stalag XVIIIA Wolfsberg)',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'WO 416/60/359 (TNA Discovery C16643753)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C16643753',
+  },
+  london_gazette_25967_austin_bucknall_1889: {
+    id: 'london_gazette_25967_austin_bucknall_1889',
+    label:
+      'The London Gazette — Issue 25967, p. 4658 (23 August 1889): William John Austin, Werrington Road, Bucknall Trade Notice',
+    repository: 'The London Gazette (Official Public Record)',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 25967, p. 4658 (23 August 1889)',
+    url: 'https://www.thegazette.co.uk/London/issue/25967/page/4658',
+  },
+  london_gazette_33850_washington_bucknall_1932: {
+    id: 'london_gazette_33850_washington_bucknall_1932',
+    label:
+      'The London Gazette — Issue 33850, Supplement p. 4980 (29 July 1932): George Washington, 79 Werrington Road, Bucknall Notice',
+    repository: 'The London Gazette (Official Public Record)',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 33850, suppl. p. 4980 (29 July 1932)',
+    url: 'https://www.thegazette.co.uk/London/issue/33850/supplement/4980',
+  },
+  london_gazette_40063_ubberley_farm_estates_1954: {
+    id: 'london_gazette_40063_ubberley_farm_estates_1954',
+    label:
+      'The London Gazette — Issue 40063, p. 112 (1 January 1954): Ubberley Farm Estates (Bucknall) Ltd Winding-Up Notice',
+    repository: 'The London Gazette (Official Public Record)',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 40063, p. 112 (1 January 1954)',
+    url: 'https://www.thegazette.co.uk/London/issue/40063/page/112',
+  },
+  london_gazette_47181_baileys_garage_leek_rd_1977: {
+    id: 'london_gazette_47181_baileys_garage_leek_rd_1977',
+    label:
+      'The London Gazette — Issue 47181, p. 4058 (24 March 1977): HM Land Registry Notice — Land at Rear of Leek Road, Bucknall (Baileys Garage Ltd)',
+    repository: 'The London Gazette (Official Public Record)',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 47181, p. 4058 (24 March 1977)',
+    url: 'https://www.thegazette.co.uk/London/issue/47181/page/4058',
+  },
+
+  // =========================================================================
+  // Wave 52 — Bundle 4: Bucknall Parish, Chapel, School, Finney Gardens & WWI Depot Records (25 net-new; 8 already on main reused)
+  // =========================================================================
+  sro_dw3222_157_1_12_bucknall_separation_1807: {
+    id: 'sro_dw3222_157_1_12_bucknall_separation_1807',
+    label:
+      'Staffordshire Record Office — DW3222/157/1–12: Stoke-upon-Trent Rectory & Bucknall-cum-Bagnall Parish Separation Papers (1807)',
+    repository: 'Staffordshire Record Office (via TNA Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'DW3222/157/1-12 (TNA Discovery b5fbd4c9-8a5a-45ba-8826-55206aef15bf)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/b5fbd4c9-8a5a-45ba-8826-55206aef15bf',
+  },
+  tna_ho129_371_11_bucknall_st_mary_1851: {
+    id: 'tna_ho129_371_11_bucknall_st_mary_1851',
+    label:
+      'The National Archives, Kew — HO 129/371/11: 1851 Religious Census Return — Bucknall Parish Church (St Mary the Virgin, Staffordshire)',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'HO 129/371/11 (TNA Discovery C17370007)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C17370007',
+  },
+  tna_ho129_371_12_bagnall_chapel_1851: {
+    id: 'tna_ho129_371_12_bagnall_chapel_1851',
+    label:
+      'The National Archives, Kew — HO 129/371/12: 1851 Religious Census Return — Bagnall Chapelry (Bucknall-cum-Bagnall Parish)',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'HO 129/371/12 (TNA Discovery C17370008)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C17370008',
+  },
+  tna_c54_19531_21_mossfield_methodist_1891: {
+    id: 'tna_c54_19531_21_mossfield_methodist_1891',
+    label:
+      'The National Archives, Kew — C 54/19531/21: Chancery Close Roll — Mossfield Methodist Chapel Trust Deed (1891)',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'C 54/19531/21 (TNA Discovery C19332580)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C19332580',
+  },
+  sro_d6640_st_john_abbey_hulton_registers: {
+    id: 'sro_d6640_st_john_abbey_hulton_registers',
+    label:
+      'Staffordshire Record Office — D6640: St John the Baptist, Abbey Hulton Parish Registers & Records',
+    repository: 'Staffordshire Record Office (via TNA Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'D6640 (TNA Discovery N14465988)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/N14465988',
+  },
+  ia_sprs_bucknall_cum_bagnall_registers_1762_1812: {
+    id: 'ia_sprs_bucknall_cum_bagnall_registers_1762_1812',
+    label:
+      'Staffordshire Parish Register Society — Bucknall-cum-Bagnall Parish Register (1762–1812)',
+    repository: 'Internet Archive (Staffordshire Parish Register Society)',
+    sourceTier: 'primary',
+    archiveRef: 'SPRS Bucknall-cum-Bagnall (1762–1812; IA bucknallcumbagna00buck)',
+    url: 'https://archive.org/details/bucknallcumbagna00buck',
+  },
+  ia_sprs_stoke_upon_trent_registers_1629_1754: {
+    id: 'ia_sprs_stoke_upon_trent_registers_1629_1754',
+    label:
+      'Staffordshire Parish Register Society — Stoke-upon-Trent Parish Register Vol. 1 (1629–1754, covering pre-separation Bucknall)',
+    repository: 'Internet Archive (Staffordshire Parish Register Society)',
+    sourceTier: 'primary',
+    archiveRef: 'SPRS Stoke-upon-Trent Vol. 1 (1629–1754; IA stokeupontrentpa01hutc)',
+    url: 'https://archive.org/details/stokeupontrentpa01hutc',
+  },
+  london_gazette_42925_bethesda_bucknall_1963: {
+    id: 'london_gazette_42925_bethesda_bucknall_1963',
+    label:
+      'The London Gazette — Issue 42925, p. 1633 (1963): Marriage Act Registration Notice — Bethesda Mission / Bucknall Old Road Chapel',
+    repository: 'The London Gazette (Official Public Record)',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 42925, p. 1633 (1963)',
+    url: 'https://www.thegazette.co.uk/London/issue/42925/page/1633',
+  },
+  london_gazette_43397_new_elim_bucknall_1964: {
+    id: 'london_gazette_43397_new_elim_bucknall_1964',
+    label:
+      'The London Gazette — Issue 43397, p. 6534 (1964): Marriage Act Registration Notice — New Elim Church, Bucknall Old Road',
+    repository: 'The London Gazette (Official Public Record)',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 43397, p. 6534 (1964)',
+    url: 'https://www.thegazette.co.uk/London/issue/43397/page/6534',
+  },
+  ia_griffith_1860_free_schools_staffs_bucknall: {
+    id: 'ia_griffith_1860_free_schools_staffs_bucknall',
+    label:
+      'George Griffith (1860), The Free Schools and Endowments of Staffordshire — William Shallcross (1719) & Pare (1732) Bucknall School Endowments',
+    repository: 'Internet Archive (Charity Commissioners Compendium)',
+    sourceTier: 'primary',
+    archiveRef: 'Griffith (1860) leaf n521 (IA freeschoolsande00grifgoog)',
+    url: 'https://archive.org/details/freeschoolsande00grifgoog/page/n521/mode/1up',
+  },
+  sro_d812_1_122_127_bucknall_school_plans: {
+    id: 'sro_d812_1_122_127_bucknall_school_plans',
+    label:
+      'Staffordshire Record Office — D812/1/122–127: Charles Palmer Architectural Plans for Bucknall National School (1866–1871)',
+    repository: 'Staffordshire Record Office (via TNA Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'D812/1/122-127 (TNA Discovery 3efa7d3c-3cb3-4cb5-89e9-b96af3883998)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/3efa7d3c-3cb3-4cb5-89e9-b96af3883998',
+  },
+  tna_ed21_15919_bucknall_ce_school: {
+    id: 'tna_ed21_15919_bucknall_ce_school',
+    label:
+      'The National Archives, Kew — ED 21/15919: Board of Education School File — Bucknall Church of England School (Staffordshire)',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'ED 21/15919 (TNA Discovery C5088419)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C5088419',
+  },
+  tna_ed21_61008_bucknall_ce_school: {
+    id: 'tna_ed21_61008_bucknall_ce_school',
+    label:
+      'The National Archives, Kew — ED 21/61008: Ministry of Education School File — Bucknall C of E Primary School (Staffordshire)',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'ED 21/61008 (TNA Discovery C5311022)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C5311022',
+  },
+  tna_ed21_61009_bucknall_chapel_st_school: {
+    id: 'tna_ed21_61009_bucknall_chapel_st_school',
+    label:
+      'The National Archives, Kew — ED 21/61009: Ministry of Education School File — Bucknall Chapel Street Temporary School',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'ED 21/61009 (TNA Discovery C5311023)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C5311023',
+  },
+  tna_ed21_39673_abbey_hulton_junior_school: {
+    id: 'tna_ed21_39673_abbey_hulton_junior_school',
+    label:
+      'The National Archives, Kew — ED 21/39673: Board of Education School File — Abbey Hulton Junior Council School',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'ED 21/39673 (TNA Discovery C5258991)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C5258991',
+  },
+  tna_ed21_39674_abbey_hulton_senior_school: {
+    id: 'tna_ed21_39674_abbey_hulton_senior_school',
+    label:
+      'The National Archives, Kew — ED 21/39674: Board of Education School File — Abbey Hulton Senior Council School',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'ED 21/39674 (TNA Discovery C5258992)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C5258992',
+  },
+  tna_ed21_60998_abbey_hulton_council_school: {
+    id: 'tna_ed21_60998_abbey_hulton_council_school',
+    label:
+      'The National Archives, Kew — ED 21/60998: Ministry of Education School File — Abbey Hulton Council School',
+    repository: 'The National Archives, Kew',
+    sourceTier: 'primary',
+    archiveRef: 'ED 21/60998 (TNA Discovery C5311012)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C5311012',
+  },
+  ia_ny_clipper_1882_finney_handicap_1879: {
+    id: 'ia_ny_clipper_1882_finney_handicap_1879',
+    label:
+      "The New York Clipper, Vol. 30 No. 4 (15 April 1882) — Report of Price's 120-Yard Cash-Prize Handicap at Finney Gardens (3 May 1879)",
+    repository: 'Internet Archive (Digitized Victorian Periodical)',
+    sourceTier: 'primary',
+    archiveRef:
+      'New York Clipper 15 April 1882 (IA per_new-york-clipper_new-york-clipper_1882-04-15_30_4)',
+    url: 'https://archive.org/details/per_new-york-clipper_new-york-clipper_1882-04-15_30_4/page/n1/mode/2up',
+  },
+  ia_british_lithographer_1891_finney_gala: {
+    id: 'ia_british_lithographer_1891_finney_gala',
+    label:
+      'The British Lithographer, Vol. 1 (1891–1892), p. 332 — Messrs. Allbut & Daniel Annual Sports Gala (~1,000 Visitors, Hanley Excelsior Prize Band) at Finney Gardens',
+    repository: 'Internet Archive (Digitized Victorian Trade Journal)',
+    sourceTier: 'primary',
+    archiveRef: 'The British Lithographer Vol. 1 (1891–92) p. 332 (IA britishlithograp01unse)',
+    url: 'https://archive.org/details/britishlithograp01unse/page/332/mode/2up',
+  },
+  ia_gardeners_chronicle_1893_v13_finney: {
+    id: 'ia_gardeners_chronicle_1893_v13_finney',
+    label:
+      "The Gardeners' Chronicle, Vol. XIII (1893), p. 636 — A. Barker's Commercial Nursery & Pleasure Grounds at Finney Gardens, Bucknall",
+    repository: 'Internet Archive (Digitized Victorian Periodical)',
+    sourceTier: 'primary',
+    archiveRef: "Gardeners' Chronicle Vol. XIII (1893) p. 636 (IA gardenerschronic313lond)",
+    url: 'https://archive.org/details/gardenerschronic313lond/page/636/mode/2up',
+  },
+  ia_gardeners_chronicle_1893_v14_finney: {
+    id: 'ia_gardeners_chronicle_1893_v14_finney',
+    label:
+      "The Gardeners' Chronicle, Vol. XIV (1893), p. 272 — A. Barker's Finney Gardens Nursery & Florist Notice",
+    repository: 'Internet Archive (Digitized Victorian Periodical)',
+    sourceTier: 'primary',
+    archiveRef: "Gardeners' Chronicle Vol. XIV (1893) p. 272 (IA gardenerschronic314lond)",
+    url: 'https://archive.org/details/gardenerschronic314lond/page/272/mode/2up',
+  },
+  ia_ny_clipper_1899_finney_hurst_bacon: {
+    id: 'ia_ny_clipper_1899_finney_hurst_bacon',
+    label:
+      'The New York Clipper, Vol. 47 No. 20 (15 July 1899) — Len Hurst vs F. E. Bacon 10-Mile Championship Race before 1,500 Spectators at Finney Gardens (26 June 1899)',
+    repository: 'Internet Archive (Digitized Victorian Periodical)',
+    sourceTier: 'primary',
+    archiveRef:
+      'New York Clipper 15 July 1899 (IA per_new-york-clipper_new-york-clipper_1899-07-15_47_20)',
+    url: 'https://archive.org/details/per_new-york-clipper_new-york-clipper_1899-07-15_47_20/page/n9/mode/2up',
+  },
+  ia_the_builder_1919_v117_cylinder_depot: {
+    id: 'ia_the_builder_1919_v117_cylinder_depot',
+    label:
+      'The Builder, Vol. 117 (1919), p. 1065 — Government Surplus Gas Cylinders Inspection Notice, Cylinder Depot, Abbey Road, Hanley, Staffs',
+    repository: 'Internet Archive (Digitized Trade Journal)',
+    sourceTier: 'primary',
+    archiveRef: 'The Builder Vol. 117 (1919) p. 1065 (IA the-builder-london-117)',
+    url: 'https://archive.org/details/the-builder-london-117/page/1065/mode/2up',
+  },
+  ia_electrical_journal_1919_v83_cylinder_depot: {
+    id: 'ia_electrical_journal_1919_v83_cylinder_depot',
+    label:
+      'The Electrical Journal, Vol. 83 (1919), p. 782 — Government Surplus Disposal Notice, Cylinder Depot, Abbey Road, Hanley, Staffs',
+    repository: 'Internet Archive (Digitized Trade Journal)',
+    sourceTier: 'primary',
+    archiveRef: 'The Electrical Journal Vol. 83 (1919) p. 782 (IA electricaljourna83lond)',
+    url: 'https://archive.org/details/electricaljourna83lond/page/782/mode/2up',
+  },
+  ia_the_engineer_1920_v129_cylinder_depot: {
+    id: 'ia_the_engineer_1920_v129_cylinder_depot',
+    label:
+      'The Engineer, Vol. 129 (January–June 1920), p. 2 — Government Surplus Gas Cylinders Notice, Cylinder Depot, Abbey Road, Hanley, Staffs',
+    repository: 'Internet Archive (Digitized Trade Journal)',
+    sourceTier: 'primary',
+    archiveRef: 'The Engineer Vol. 129 (Jan–Jun 1920) p. 2 (IA sim_engineer_january-june-1920_129)',
+    url: 'https://archive.org/details/sim_engineer_january-june-1920_129/page/2/mode/2up',
+  },
+
+  // =========================================================================
+  // Wave 52 — Bundle 5: Alderman G. J. Timmis & Lady Mayoress Gladys Timmis (7 net-new)
+  // =========================================================================
+  wellcome_stoke_health_1961_b30139727: {
+    id: 'wellcome_stoke_health_1961_b30139727',
+    label:
+      'City of Stoke-on-Trent Annual Report on the Health of the City for 1961 (p. 8) — Health Committee Membership Confirming Alderman G. J. Timmis Exit',
+    repository: 'Wellcome Collection / Internet Archive',
+    sourceTier: 'primary',
+    archiveRef: 'Wellcome b30139727, p. 8 (December 1961)',
+    url: 'https://archive.org/details/b30139727/page/8/mode/1up',
+  },
+  wellcome_nsri_1938_pottery_queen_timmis: {
+    id: 'wellcome_nsri_1938_pottery_queen_timmis',
+    label:
+      'North Staffordshire Royal Infirmary Annual Report 1938 (p. 18, leaf n27) — Lady Mayoress Mrs. G. J. Timmis at June 1938 Pottery Queen Selection',
+    repository: 'Wellcome Collection / Internet Archive',
+    sourceTier: 'primary',
+    archiveRef: 'Wellcome b31699352, p. 18 (leaf n27)',
+    url: 'https://archive.org/details/b31699352/page/n27/mode/1up',
+  },
+  wellcome_nsri_1938_mayoral_ball_timmis: {
+    id: 'wellcome_nsri_1938_mayoral_ball_timmis',
+    label:
+      'North Staffordshire Royal Infirmary Annual Report 1938 (leaf 118 / n117) — Lord Mayor Alderman G. J. Timmis Mayoral Ball Donation',
+    repository: 'Wellcome Collection / Internet Archive',
+    sourceTier: 'primary',
+    archiveRef: 'Wellcome b31699352, leaf 118 (leaf n117)',
+    url: 'https://archive.org/details/b31699352/page/n117/mode/1up',
+  },
+  wellcome_nsas_yearbooks_1947_1957_timmis: {
+    id: 'wellcome_nsas_yearbooks_1947_1957_timmis',
+    label:
+      'National Smoke Abatement Society Handbooks & Yearbooks (1947–1957) — Alderman G. J. Timmis Vice-President (1947–57), West Midlands Chairman (1952), Penkhull AGM (1952–53) & 1954 Pioneer Tribute',
+    repository: 'Wellcome Collection / Internet Archive',
+    sourceTier: 'primary',
+    archiveRef: 'Wellcome b20278524 (leaf n257; 13 verified entries 1947–1957)',
+    url: 'https://archive.org/details/b20278524/page/n257/mode/1up',
+  },
+  wellcome_nsas_harrogate_1949_timmis: {
+    id: 'wellcome_nsas_harrogate_1949_timmis',
+    label:
+      'National Smoke Abatement Society Harrogate Conference Delegate List (1949, leaf 332) — Ald. G. J. Timmis, O.B.E., J.P. (Stoke-on-Trent Delegate)',
+    repository: 'Wellcome Collection / Internet Archive',
+    sourceTier: 'primary',
+    archiveRef: 'Wellcome b20277647, leaf 332 (leaf n331)',
+    url: 'https://archive.org/details/b20277647/page/n331/mode/1up',
+  },
+  wellcome_nsas_annual_reports_1947_1948_timmis: {
+    id: 'wellcome_nsas_annual_reports_1947_1948_timmis',
+    label:
+      'National Smoke Abatement Society Annual Reports (1947–1948, leaves 472 & 500) — Alderman G. J. Timmis Listed as Vice-President',
+    repository: 'Wellcome Collection / Internet Archive',
+    sourceTier: 'primary',
+    archiveRef: 'Wellcome b20277362, leaves 472 & 500 (leaf n471)',
+    url: 'https://archive.org/details/b20277362/page/n471/mode/1up',
+  },
+  ia_incorporated_accountants_1938_05_timmis: {
+    id: 'ia_incorporated_accountants_1938_05_timmis',
+    label:
+      "The Incorporated Accountants' Journal (May 1938, Vol. 49 No. 8, leaf 30) — Lord Mayor Alderman G. J. Timmis Apology for Absence due to Indisposition",
+    repository: 'Internet Archive (Digitized Professional Journal)',
+    sourceTier: 'primary',
+    archiveRef:
+      'Incorporated Accountants Journal May 1938 leaf 30 (IA sim_accountancy_1938-05_49_8)',
+    url: 'https://archive.org/details/sim_accountancy_1938-05_49_8/page/n29/mode/1up',
+  },
+
+  // =========================================================================
+  // Wave 52 — Bundle 6: Statutory Transport, Canal, Colliery & Parliamentary Hansard Records (13 net-new; 2 already on main reused)
+  // =========================================================================
+  london_gazette_27797_light_railway_1905: {
+    id: 'london_gazette_27797_light_railway_1905',
+    label:
+      'The London Gazette — Issue 27797, p. 3697 (23 May 1905): Light Railway Commissioners Application — Bucknall & Adderley Green Branches',
+    repository: 'The London Gazette (Official Public Record)',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 27797, p. 3697 (23 May 1905)',
+    url: 'https://www.thegazette.co.uk/London/issue/27797/page/3697',
+  },
+  london_gazette_45253_caldon_abstraction_1970: {
+    id: 'london_gazette_45253_caldon_abstraction_1970',
+    label:
+      'The London Gazette — Issue 45253, p. 13680 (15 December 1970): Caldon Canal Industrial Water Abstraction Notice at Eastwood Road, Hanley',
+    repository: 'The London Gazette (Official Public Record)',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 45253, p. 13680 (15 December 1970)',
+    url: 'https://www.thegazette.co.uk/London/issue/45253/page/13680',
+  },
+  london_gazette_45325_birches_head_weight_1971: {
+    id: 'london_gazette_45325_birches_head_weight_1971',
+    label:
+      'The London Gazette — Issue 45325, p. 2561 (19 March 1971): Birches Head & Red Hills Canal Bridge Weight Limits and Leek Road Diversion Corridor',
+    repository: 'The London Gazette (Official Public Record)',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 45325, p. 2561 (19 March 1971)',
+    url: 'https://www.thegazette.co.uk/London/issue/45325/page/2561',
+  },
+  london_gazette_52622_birches_head_metric_1991: {
+    id: 'london_gazette_52622_birches_head_metric_1991',
+    label:
+      'The London Gazette — Issue 52622, p. 11919 (5 August 1991): Birches Head Canal Bridge 7.5-Tonne Metric Weight Restriction Order',
+    repository: 'The London Gazette (Official Public Record)',
+    sourceTier: 'official',
+    archiveRef: 'London Gazette Issue 52622, p. 11919 (5 August 1991)',
+    url: 'https://www.thegazette.co.uk/London/issue/52622/page/11919',
+  },
+  ukla_1921_north_staffordshire_railway_act: {
+    id: 'ukla_1921_north_staffordshire_railway_act',
+    label:
+      'North Staffordshire Railway Act 1921 (11 & 12 Geo. 5 c. cxvii) — Biddulph Valley & Bucknall Branch Powers',
+    repository: 'legislation.gov.uk (UK Local Acts)',
+    sourceTier: 'official',
+    archiveRef: '11 & 12 Geo. 5 c. cxvii (ukla/Geo5/11-12/117)',
+    url: 'https://www.legislation.gov.uk/ukla/Geo5/11-12/117/contents/enacted',
+  },
+  hansard_1855_06_27_formation_of_parishes: {
+    id: 'hansard_1855_06_27_formation_of_parishes',
+    label:
+      'UK Parliament Historic Hansard — HC Deb 27 June 1855: Formation, &c. of Parishes Bill (Stoke-upon-Trent & Bucknall Parish Context)',
+    repository: 'UK Parliament Historic Hansard',
+    sourceTier: 'official',
+    archiveRef: 'HC Deb 27 June 1855 (e89ea4c8-a4aa-4ba4-958e-9ebee6066e0a)',
+    url: 'https://hansard.parliament.uk/commons/1855-06-27/debates/e89ea4c8-a4aa-4ba4-958e-9ebee6066e0a/',
+  },
+  hansard_1902_03_03_mines_eight_hours_bucknall: {
+    id: 'hansard_1902_03_03_mines_eight_hours_bucknall',
+    label:
+      'UK Parliament Historic Hansard — HC Deb 3 March 1902: Mines (Eight Hours) Bill — Bucknall Colliery Petition',
+    repository: 'UK Parliament Historic Hansard',
+    sourceTier: 'official',
+    archiveRef: 'HC Deb 3 March 1902 (29da6d09-fc74-44ed-947d-f4b9de3dbef4)',
+    url: 'https://hansard.parliament.uk/commons/1902-03-03/debates/29da6d09-fc74-44ed-947d-f4b9de3dbef4/',
+  },
+  hansard_1907_03_27_coal_mines_eight_hours_bucknall: {
+    id: 'hansard_1907_03_27_coal_mines_eight_hours_bucknall',
+    label:
+      'UK Parliament Historic Hansard — HC Deb 27 March 1907: Coal Mines (Eight Hours) Bill — Bucknall Petition',
+    repository: 'UK Parliament Historic Hansard',
+    sourceTier: 'official',
+    archiveRef: 'HC Deb 27 March 1907 (fac77aea-a825-41ff-888f-0863646d2ad9)',
+    url: 'https://hansard.parliament.uk/commons/1907-03-27/debates/fac77aea-a825-41ff-888f-0863646d2ad9/',
+  },
+  hansard_1923_07_31_stoke_corporation_clause_107: {
+    id: 'hansard_1923_07_31_stoke_corporation_clause_107',
+    label:
+      'UK Parliament Historic Hansard — HC Deb 31 July 1923: Stoke-on-Trent Corporation Bill Clause 107 (Omnibus Regulation)',
+    repository: 'UK Parliament Historic Hansard',
+    sourceTier: 'official',
+    archiveRef: 'HC Deb 31 July 1923 (1b1ee4b5-4a73-4814-9441-7d18cfa53b71)',
+    url: 'https://hansard.parliament.uk/commons/1923-07-31/debates/1b1ee4b5-4a73-4814-9441-7d18cfa53b71/',
+  },
+  hansard_1937_03_03_north_staffs_road_transport: {
+    id: 'hansard_1937_03_03_north_staffs_road_transport',
+    label:
+      'UK Parliament Historic Hansard — HC Deb 3 March 1937: North Staffordshire Road Transport Board Bill',
+    repository: 'UK Parliament Historic Hansard',
+    sourceTier: 'official',
+    archiveRef: 'HC Deb 3 March 1937 (63c5fa96-bf44-416f-8fae-f3c64ca9802a)',
+    url: 'https://hansard.parliament.uk/commons/1937-03-03/debates/63c5fa96-bf44-416f-8fae-f3c64ca9802a/',
+  },
+  hansard_1963_03_27_caldon_canal_closure: {
+    id: 'hansard_1963_03_27_caldon_canal_closure',
+    label:
+      'UK Parliament Historic Hansard — HC Deb 27 March 1963: Caldon Canal, Staffordshire Closure Debate',
+    repository: 'UK Parliament Historic Hansard',
+    sourceTier: 'official',
+    archiveRef: 'HC Deb 27 March 1963 (27ec870c-3d0f-455b-bd11-75f75865d7fe)',
+    url: 'https://hansard.parliament.uk/commons/1963-03-27/debates/27ec870c-3d0f-455b-bd11-75f75865d7fe/',
+  },
+  hansard_1968_07_22_transport_bill_caldon_lords: {
+    id: 'hansard_1968_07_22_transport_bill_caldon_lords',
+    label:
+      'UK Parliament Historic Hansard — HL Deb 22 July 1968: Transport Bill Lords Amendments 274 & 275 (Caldon Canal Cruiseway Status)',
+    repository: 'UK Parliament Historic Hansard',
+    sourceTier: 'official',
+    archiveRef: 'HL Deb 22 July 1968 (228f0bf0-c3e9-4e15-84c0-ee8e24daf135)',
+    url: 'https://hansard.parliament.uk/lords/1968-07-22/debates/228f0bf0-c3e9-4e15-84c0-ee8e24daf135/',
+  },
+  hansard_2020_10_07_flooding_staffordshire_bucknall: {
+    id: 'hansard_2020_10_07_flooding_staffordshire_bucknall',
+    label:
+      'UK Parliament Hansard — HC Deb 7 October 2020: Flooding: Staffordshire (Bucknall Park & Hulton Abbey Park)',
+    repository: 'UK Parliament Hansard',
+    sourceTier: 'official',
+    archiveRef: 'HC Deb 7 October 2020 (15FC9CA3-C786-4DB2-B1BD-4C6B35D4011)',
+    url: 'https://hansard.parliament.uk/commons/2020-10-07/debates/15FC9CA3-C786-4DB2-B1BD-4C6B35D4011/',
+  },
 } as const satisfies Record<string, SourceRecord>;
 
 export type SourceId = keyof typeof SOURCES;

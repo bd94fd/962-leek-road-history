@@ -17,7 +17,7 @@ describe('Wave 49 — Cohesive Integration of All 8 Historical Lead Bundles', ()
     expect(SOURCES_COUNT).toBeGreaterThanOrEqual(1275);
     expect(MAP_LANDMARKS).toHaveLength(97);
     expect(STATUTORY_HERITAGE_RECORDS).toHaveLength(29);
-    expect(TIMELINE).toHaveLength(96);
+    expect(TIMELINE).toHaveLength(101);
     expect(archivalRecords.excludedHomonyms).toHaveLength(46);
   });
 
