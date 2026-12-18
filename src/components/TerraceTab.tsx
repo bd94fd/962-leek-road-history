@@ -1023,7 +1023,18 @@ export default function TerraceTab({
           </ul>
           <div className="pt-2 border-t border-border-hairline space-y-2">
             <CitationList
-              sourceIds={['epc_962', 'property_956_listing', 'epc_1018', 'property_1018_listing']}
+              sourceIds={[
+                'epc_962',
+                'property_962_listing',
+                'property_950_listing',
+                'property_952_listing',
+                'property_956_listing',
+                'property_966_listing',
+                'property_968_listing',
+                'property_970_listing',
+                'epc_1018',
+                'property_1018_listing',
+              ]}
               compact
             />
             <EvidencePills

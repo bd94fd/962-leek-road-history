@@ -55,7 +55,7 @@ describe('962 Leek Road House History Archive — Gallery & Lightbox tests', () 
         GALLERY_ITEMS.filter((item) => item.category === cat).length;
 
       // Verify all manifest items have distinct alt >= 40 chars
-      expect(totalGallery).toBe(431);
+      expect(totalGallery).toBe(499);
       for (const item of GALLERY_ITEMS) {
         expect(item.alt.trim().length).toBeGreaterThanOrEqual(40);
         expect(item.alt.trim().toLowerCase()).not.toBe(item.caption.trim().toLowerCase());

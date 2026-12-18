@@ -191,7 +191,7 @@ Comparing `962`'s neighbours documents the Edwardian terrace fabric (note that `
   - **`964 Leek Road`** (next door): [OnTheMarket `12615548`](https://www.onthemarket.com/details/12615548/)
 
 ### D. Newly Verified Public-Domain OS Maps & CC BY-SA Corridor Photographs (Wikimedia Commons)
-Added alongside the existing archive images with full structured provenance (<!-- sync:image-count:start -->**431 verified images total**<!-- sync:image-count:end --> across the archive, <!-- sync:section-4d-summary:start -->including **206 entries** in `src/data/commonsSources.json`, **105 entries** in `src/data/pastTrackSources.json`, and **230 numbered credits** below<!-- sync:section-4d-summary:end -->):
+Added alongside the existing archive images with full structured provenance (<!-- sync:image-count:start -->**499 verified images total**<!-- sync:image-count:end --> across the archive, <!-- sync:section-4d-summary:start -->including **223 entries** in `src/data/commonsSources.json`, **132 entries** in `src/data/pastTrackSources.json`, and **230 numbered credits** below<!-- sync:section-4d-summary:end -->):
 
 <!-- sync:section-4d-credits:start -->
 1. **1836 Ordnance Survey Drawing — City of Stoke-on-Trent (OSD 346, pre-railway Bucknall & Hanley corridor)** — Henry Stevens (Draughtsman), Open Government Licence v1.0 ([Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Ordnance_Survey_Drawings_-_City_Of_Stoke_On_Trent_(OSD_346).jpg) | [Open Government Licence v1.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/1/)).
@@ -1515,6 +1515,142 @@ Before Trent Terrace was built around 1900–1910, the narrow valley strip betwe
 ![Britain from Above 22 July 1938 EPW058276 interwar aerial of Howard Pottery, the Caldon Canal, and Cauldon Place China and Earthenware Manufactory, Shelton (SJ879465)](../public/images/bfa_1938_epw058276_howard_pottery_cauldon_place_canal.jpg)
 <!-- slide -->
 ![Britain from Above 22 July 1938 EPW058281 interwar aerial of Howard Pottery, the Caldon Canal, and Shelton industrial environs (SJ879465)](../public/images/bfa_1938_epw058281_howard_pottery_caldon_canal_shelton.jpg)
+<!-- slide -->
+![September 1964 Bert Bentley view of the Adderley Green to Bucknall mineral railway at Bentilee (Past Track 38993)](../public/images/pasttrack_1964_adderley_green_bucknall_mineral_railway_38993.jpg)
+<!-- slide -->
+![September 1964 Bert Bentley view of the mineral railway and Hall Hill Drive bridge, Adderley Green (Past Track 39174)](../public/images/pasttrack_1964_mineral_railway_hall_hill_drive_bridge_39174.jpg)
+<!-- slide -->
+![April 1963 Bert Bentley photograph of Fenton Manor Station on the Potteries Loop Line branch (Past Track 38752)](../public/images/pasttrack_1963_fenton_manor_station_38752.jpg)
+<!-- slide -->
+![May 1963 Bert Bentley view of Hanley Railway Station on the Potteries Loop Line (Past Track 38312)](../public/images/pasttrack_1963_hanley_station_38312.jpg)
+<!-- slide -->
+![May 1963 Bert Bentley view of Hanley Station platforms and canopy on the Potteries Loop Line (Past Track 38311)](../public/images/pasttrack_1963_hanley_station_38311.jpg)
+<!-- slide -->
+![May 1963 Bert Bentley view of Hanley Station buildings and approach (Past Track 38395)](../public/images/pasttrack_1963_hanley_station_38395.jpg)
+<!-- slide -->
+![May 1963 Bert Bentley view of Hanley Station tracks and retaining walls (Past Track 35583)](../public/images/pasttrack_1963_hanley_station_35583.jpg)
+<!-- slide -->
+![May 1963 Bert Bentley view of the Potteries Loop Line between Hanley and Etruria (Past Track 35931)](../public/images/pasttrack_1963_potteries_loop_line_hanley_etruria_35931.jpg)
+<!-- slide -->
+![March 1964 Bert Bentley view of the Potteries Loop Line junction at Etruria (Past Track 35924)](../public/images/pasttrack_1964_potteries_loop_line_etruria_junction_35924.jpg)
+<!-- slide -->
+![October 1963 Bert Bentley view of Cobridge Tunnel portal on the Potteries Loop Line (Past Track 35728)](../public/images/pasttrack_1963_cobridge_tunnel_loop_line_35728.jpg)
+<!-- slide -->
+![November 1963 Bert Bentley view of the Potteries Loop Line at Cobridge (Past Track 35789)](../public/images/pasttrack_1963_potteries_loop_line_cobridge_35789.jpg)
+<!-- slide -->
+![November 1963 Bert Bentley view of Cobridge Station and Moorcroft's Pottery (Past Track 35746)](../public/images/pasttrack_1963_cobridge_station_moorcroft_pottery_35746.jpg)
+<!-- slide -->
+![1932 archival photograph of a steam coal train passing Cobridge Station on the Potteries Loop Line (Past Track 16138)](../public/images/pasttrack_1932_coal_train_cobridge_station_16138.jpg)
+<!-- slide -->
+![November 1963 Bert Bentley view of Burslem Railway Station on the Potteries Loop Line (Past Track 35403)](../public/images/pasttrack_1963_burslem_railway_station_35403.jpg)
+<!-- slide -->
+![November 1963 Bert Bentley view of the Potteries Loop Line bridge over Hot Lane, Burslem (Past Track 37951)](../public/images/pasttrack_1963_loop_line_bridge_hot_lane_burslem_37951.jpg)
+<!-- slide -->
+![March 1964 Bert Bentley view of Newfields Junction on the Potteries Loop Line, Tunstall (Past Track 35036)](../public/images/pasttrack_1964_newfields_junction_loop_line_tunstall_35036.jpg)
+<!-- slide -->
+![1912 archival photograph of a North Staffordshire Railway Knotty steam rail motor (Past Track 16050)](../public/images/pasttrack_1912_knotty_rail_motor_16050.jpg)
+<!-- slide -->
+![October 1963 Bert Bentley view of the timber manual canal lift bridge at Ivy House Road, Hanley (Past Track 38315)](../public/images/pasttrack_1963_canal_lift_bridge_ivy_house_road_38315.jpg)
+<!-- slide -->
+![1960–1970 archival view of the Caldon Canal bridge at Ivy House Road, Hanley (Past Track 21981)](../public/images/pasttrack_1960_1970_canal_bridge_ivy_house_road_21981.jpg)
+<!-- slide -->
+![September 1963 Bert Bentley view of the Caldon Canal passing through Hanley Park (Past Track 35801)](../public/images/pasttrack_1963_caldon_canal_hanley_park_35801.jpg)
+<!-- slide -->
+![October 1963 Bert Bentley view of the Caldon Canal and footbridge in Hanley Park (Past Track 38353)](../public/images/pasttrack_1963_caldon_canal_hanley_park_38353.jpg)
+<!-- slide -->
+![October 1963 Bert Bentley view of Bedford Street Lock and Mellor's Millers on the Caldon Canal, Hanley (Past Track 38342)](../public/images/pasttrack_1963_bedford_street_lock_mellors_millers_38342.jpg)
+<!-- slide -->
+![September 1963 Bert Bentley view of the Caldon Canal from Bedford Street bridge, Hanley (Past Track 38343)](../public/images/pasttrack_1963_caldon_canal_bedford_street_bridge_38343.jpg)
+<!-- slide -->
+![August 1963 Bert Bentley view of the Caldon Canal near Botteslow Street bridge, Hanley (Past Track 38377)](../public/images/pasttrack_1963_caldon_canal_botteslow_street_bridge_38377.jpg)
+<!-- slide -->
+![1970–1972 archival view of the Caldon Canal and Shelton Bar steelworks skyline (Past Track 17685)](../public/images/pasttrack_1970_1972_caldon_canal_shelton_bar_17685.jpg)
+<!-- slide -->
+![1970–1972 archival view of the Caldon Canal basin and locks at Etruria (Past Track 17686)](../public/images/pasttrack_1970_1972_caldon_canal_etruria_17686.jpg)
+<!-- slide -->
+![1915–1925 archival photograph of working narrow boat Nora on the Caldon Canal (Past Track 31652)](../public/images/pasttrack_1915_1925_narrow_boat_nora_caldon_canal_31652.jpg)
+<!-- slide -->
+![Mid-1970s photograph of the disused Hanley Railway Station buildings a decade after Potteries Loop Line closure](../public/images/commons_1970s_hanley_railway_station.jpg)
+<!-- slide -->
+![3 August 1962 view south-east across Burslem Railway Station towards Hanley and Etruria on the Potteries Loop Line (Geograph 1952820)](../public/images/commons_1962_burslem_railway_station_1952820.jpg)
+<!-- slide -->
+![1906 postcard photograph of North Staffordshire Railway Express Passenger Locomotive No. 19](../public/images/commons_1906_nsr_express_locomotive_no_19.jpg)
+<!-- slide -->
+![1874–1892 photograph of North Staffordshire Railway locomotive No. 39 designed by T. W. Dodds](../public/images/commons_1874_1892_nsr_locomotive_no_39.jpg)
+<!-- slide -->
+![c.1910 antique postcard of North Staffordshire Railway G Class 4-4-0 locomotive No. 86 built at Stoke Works](../public/images/commons_c1910_nsr_g_class_4_4_0.jpg)
+<!-- slide -->
+![Early twentieth-century archival photograph of North Staffordshire Railway K Class steam locomotive No. 55](../public/images/commons_c1910_nsr_k_class_55.jpg)
+<!-- slide -->
+![13 September 1982 view along the Caldon Canal east of the Fenton Road crossing (Geograph 6437842)](../public/images/commons_1982_caldon_canal_fenton_road_6437842.jpg)
+<!-- slide -->
+![May 1993 view of Planet Lock on the Caldon Canal above Bedford Street Staircase Locks (Geograph 603962)](../public/images/commons_1993_planet_lock_caldon_canal_603962.jpg)
+<!-- slide -->
+![May 1993 view of traditional Potteries working narrowboats moored on the Caldon Canal (Geograph 604019)](../public/images/commons_1993_potteries_boats_caldon_canal_604019.jpg)
+<!-- slide -->
+![15 September 2019 view of the disused Biddulph Valley railway bridge north of Bucknall (Geograph 6341155)](../public/images/commons_2019_railway_bridge_north_bucknall_6341155.jpg)
+<!-- slide -->
+![27 May 2011 view of Caldon Canal Bridge No. 14A north of Bucknall (Geograph 2483660)](../public/images/commons_2011_bridge_14a_north_bucknall_2483660.jpg)
+<!-- slide -->
+![12 September 2019 view of Botany Bay Bridge over the Caldon Canal near Northwood (Geograph 6370234)](../public/images/commons_2019_botany_bay_bridge_northwood_6370234.jpg)
+<!-- slide -->
+![4 September 2009 view of a narrowboat leaving Planet Lock on the Caldon Canal near Shelton (Geograph 6110622)](../public/images/commons_2009_narrowboat_planet_lock_shelton_6110622.jpg)
+<!-- slide -->
+![26 January 2010 view of the Caldon Canal curving through Hanley Park from Bridge 5A (Geograph 1682606)](../public/images/commons_2010_caldon_canal_hanley_park_1682606.jpg)
+<!-- slide -->
+![11 February 2007 view of Ash Hall, Bucknall—wartime home of the Cassel Hospital (Geograph 335671)](../public/images/commons_2007_ash_hall_bucknall_335671.jpg)
+<!-- slide -->
+![19 June 2017 north-east view of St Mary the Virgin parish church, Bucknall (Wikimedia Commons)](../public/images/commons_2017_st_mary_church_bucknall_1.jpg)
+<!-- slide -->
+![7 December 2016 exterior view of Grade II listed All Saints Church, Joiners Square, Hanley (National Churches Trust)](../public/images/commons_2016_all_saints_joiners_square_30719115083.jpg)
+<!-- slide -->
+![1951 Cuthbert Hamilton Ellis oil painting: Travel in 1885 — North Staffordshire Railway up Manchester Express near Stoke (NRM 1976-9284)](../public/images/nrm_1951_1976_9284_nsr_manchester_express_1885.jpg)
+<!-- slide -->
+![1951 Cuthbert Hamilton Ellis oil painting: Travel in 1915 — North Staffordshire Railway No. 8 entering Stone Junction (NRM 1976-9296)](../public/images/nrm_1951_1976_9296_nsr_stone_junction_1915.jpg)
+<!-- slide -->
+![1917 North Staffordshire Railway electric battery locomotive built for T. Bolton & Sons (NRM 1978-7004)](../public/images/nrm_1917_1978_7004_nsr_battery_locomotive.jpg)
+<!-- slide -->
+![1897 ceramic tiled mural depicting the Bridge Inn at Hanley and a North Staffordshire Railway Loop Line train (NRM 1988-7129)](../public/images/nrm_1897_1988_7129_nsr_bridge_inn_hanley_mural.jpg)
+<!-- slide -->
+![19 July 1873 Midland & North Staffordshire Railways letterpress excursion poster to Alton Towers and Dovedale (NRM 1990-7043)](../public/images/nrm_1873_1990_7043_nsr_midland_excursion_poster.jpg)
+<!-- slide -->
+![North Staffordshire Railway double-royal poster advertising Rudyard Lake boating, fishing, and golfing (NRM 1986-8856)](../public/images/nrm_undated_1986_8856_nsr_rudyard_lake_poster.jpg)
+<!-- slide -->
+![1941 annual report cover of the Cassel Hospital for Functional Nervous Disorders evacuated to Ash Hall, Bucknall (Wellcome sa6wzjjn)](../public/images/wellcome_1941_cassel_hospital_ash_hall.jpg)
+<!-- slide -->
+![1943 annual report cover of the Cassel Hospital at Ash Hall, Bucknall, bearing Ministry of Health Library stamp (Wellcome p9uqmacr)](../public/images/wellcome_1943_cassel_hospital_ash_hall.jpg)
+<!-- slide -->
+![1945 annual report cover of the Cassel Hospital for Functional Nervous Disorders at Ash Hall, Bucknall (Wellcome kfptadws)](../public/images/wellcome_1945_cassel_hospital_ash_hall.jpg)
+<!-- slide -->
+![2006–2007 Rightmove front elevation of 962 Leek Road (Bay 13 of Trent Terrace) showing red-brick frontage and sawtooth string course](../public/images/rightmove_2006_2007_962_leek_road_front_facade.jpg)
+<!-- slide -->
+![2006–2007 Rightmove interior view of the ground-floor front reception room at 962 Leek Road](../public/images/rightmove_2006_2007_962_leek_road_front_reception.jpg)
+<!-- slide -->
+![2006–2007 Rightmove view of the first-floor front principal bedroom at 962 Leek Road showing twin front window openings](../public/images/rightmove_2006_2007_962_leek_road_front_bedroom.jpg)
+<!-- slide -->
+![2006–2007 Rightmove view of the rear galley kitchen at 962 Leek Road leading toward the conservatory](../public/images/rightmove_2006_2007_962_leek_road_kitchen.jpg)
+<!-- slide -->
+![2006–2007 Rightmove view of the rear glazed conservatory extension at 962 Leek Road overlooking the rear garden](../public/images/rightmove_2006_2007_962_leek_road_conservatory.jpg)
+<!-- slide -->
+![May 2021 Rightmove front facade of 950 Leek Road (Trent Terrace comparable bay) showing paired doorways and red-brick detailing](../public/images/rightmove_2021_950_leek_road_front_facade.jpg)
+<!-- slide -->
+![May 2021 Rightmove view of the rear garden of 950 Leek Road backing onto the wooded Biddulph Valley railway embankment](../public/images/rightmove_2021_950_leek_road_rear_garden.jpg)
+<!-- slide -->
+![October 2020 Rightmove front facade of 952 Leek Road (Trent Terrace comparable bay) showing Victorian red brickwork and white lintels](../public/images/rightmove_2020_952_leek_road_front_facade.jpg)
+<!-- slide -->
+![October 2020 Rightmove view of the rear garden and brick double outbuilding at 952 Leek Road](../public/images/rightmove_2020_952_leek_road_rear_garden_outbuilding.jpg)
+<!-- slide -->
+![March 2026 Rightmove front facade of 966 Leek Road (two doors north of 962) showing matching Victorian terrace elevations](../public/images/rightmove_2026_966_leek_road_front_facade.jpg)
+<!-- slide -->
+![March 2026 Rightmove interior view of the canted rear bay window in 966 Leek Road, a characteristic Trent Terrace period detail](../public/images/rightmove_2026_966_leek_road_rear_bay_window.jpg)
+<!-- slide -->
+![June 2021 Rightmove front facade of 968 Leek Road showing paired Trent Terrace bays, chimney stack, and sawtooth brickwork](../public/images/rightmove_2021_968_leek_road_front_facade.jpg)
+<!-- slide -->
+![June 2021 Rightmove view of the surviving Victorian red-brick, slate-roofed double outbuilding in the rear garden of 968 Leek Road](../public/images/rightmove_2021_968_leek_road_rear_outbuilding.jpg)
+<!-- slide -->
+![June 2026 Rightmove front facade of 970 Leek Road (highest recorded Trent Terrace sale comparable)](../public/images/rightmove_2026_970_leek_road_front_facade.jpg)
+<!-- slide -->
+![June 2026 Rightmove rear elevation of 970 Leek Road and neighbouring Trent Terrace bays viewed from the long rear garden](../public/images/rightmove_2026_970_leek_road_rear_elevation.jpg)
 ````
 
 *(Note: Past Track `38374`, Bucknall & Northwood Station looking south towards Berry Hill spoil tip, is embedded in Section 4A item 5.)*

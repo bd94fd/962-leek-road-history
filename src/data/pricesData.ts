@@ -17,13 +17,13 @@ export const SOLD_PRICES_962: SoldPriceRecord[] = [
     date: '23 Feb 2006',
     price: '£80,000',
     note: 'Highest recorded sale price for 962 (Freehold)',
-    sourceIds: ['hmlr_price_paid'],
+    sourceIds: ['hmlr_price_paid', 'property_962_listing'],
   },
   {
     date: '15 Jan 2007',
     price: '£65,000',
     note: 'Last recorded sale (held 19+ years; Freehold)',
-    sourceIds: ['hmlr_price_paid'],
+    sourceIds: ['hmlr_price_paid', 'property_962_listing'],
   },
 ];
 
@@ -60,7 +60,7 @@ export const TERRACE_SALES: TerraceSale[] = [
     earliest: 'Feb 2001 (£29,500)',
     latest: 'May 2021 (£78,500)',
     notes: 'Synced from ST1 6AT HMLR dataset',
-    sourceIds: ['hmlr_price_paid', 'epc_950'],
+    sourceIds: ['hmlr_price_paid', 'epc_950', 'property_950_listing'],
   },
   {
     houseNo: '952',
@@ -71,7 +71,7 @@ export const TERRACE_SALES: TerraceSale[] = [
     earliest: 'Dec 1998 (£14,000)',
     latest: 'Oct 2020 (£79,000)',
     notes: '4 sales logged',
-    sourceIds: ['hmlr_price_paid', 'epc_952'],
+    sourceIds: ['hmlr_price_paid', 'epc_952', 'property_952_listing'],
   },
   {
     houseNo: '954',
@@ -118,7 +118,7 @@ export const TERRACE_SALES: TerraceSale[] = [
     notes:
       'Target property — 13th bay from River Trent bridge (12th north of 940; 4 sales; EPC 0857-2826-7964-9103-2761)',
     isTarget: true,
-    sourceIds: ['hmlr_price_paid', 'epc_962'],
+    sourceIds: ['hmlr_price_paid', 'epc_962', 'property_962_listing'],
   },
   {
     houseNo: '964',
@@ -141,7 +141,7 @@ export const TERRACE_SALES: TerraceSale[] = [
     earliest: 'Sep 2002 (£33,500)',
     latest: '10 Mar 2026 (£85,500)',
     notes: 'Recent 2026 comparable',
-    sourceIds: ['hmlr_price_paid', 'epc_966'],
+    sourceIds: ['hmlr_price_paid', 'epc_966', 'property_966_listing'],
   },
   {
     houseNo: '968',
@@ -152,7 +152,7 @@ export const TERRACE_SALES: TerraceSale[] = [
     earliest: 'Jun 2021 (£78,000)',
     latest: 'Jun 2021 (£78,000)',
     notes: 'Single logged sale; EPC expired 18 Dec 2025',
-    sourceIds: ['hmlr_price_paid', 'epc_968'],
+    sourceIds: ['hmlr_price_paid', 'epc_968', 'property_968_listing'],
   },
   {
     houseNo: '970',
@@ -163,7 +163,7 @@ export const TERRACE_SALES: TerraceSale[] = [
     earliest: 'Feb 2003 (£17,500)',
     latest: '19 Jun 2026 (£110,000)',
     notes: 'Highest 2026 sale on the terrace',
-    sourceIds: ['hmlr_price_paid', 'epc_970'],
+    sourceIds: ['hmlr_price_paid', 'epc_970', 'property_970_listing'],
   },
   {
     houseNo: '972',
