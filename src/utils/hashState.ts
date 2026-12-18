@@ -1,4 +1,14 @@
 import { CORRIDOR_CENTER } from '../data/corridorCenter';
+import {
+  ALL_MAP_LAYER_IDS,
+  type CanonicalMapLayerId,
+  type CanonicalPinFilterId,
+  type CanonicalWalkingAdventureId,
+  type CanonicalWmsId,
+  MAP_PIN_FILTER_IDS,
+  WALKING_ADVENTURE_IDS,
+  WMS_LAYER_IDS,
+} from '../data/mapRegistry';
 import { type GalleryCategory, TIMELINE_ERAS, type TimelineEvent } from '../data/types';
 
 export type PrimaryNavId = 'explore' | 'map' | 'gallery' | 'timeline' | 'house';
@@ -19,35 +29,14 @@ export type TabId =
   | 'sources'
   | 'house';
 
-export type HashMapLayerId =
-  | 'osm'
-  | 'esri-aerial'
-  | 'nls-6inch'
-  | 'nls-6inch-1st'
-  | 'nls-25inch'
-  | 'nls-1inch'
-  | 'nls-popular-1919'
-  | 'nls-land-use-1930s'
-  | 'nls-25k'
-  | 'nls-newpopular-1945'
-  | 'nls-natgrid-10k'
-  | 'nls-bgs-sheet123'
-  | 'bucknall-hospital-1902';
+export type HashMapLayerId = CanonicalMapLayerId;
 export type HashBaseLayerId = HashMapLayerId;
 export type HashHistoricLayerId = HashMapLayerId;
 export type HashComparisonMode = 'fade' | 'split' | 'spyglass';
 export type HashTileMode = 'live' | 'local';
-export type HashWmsId = 'bgs-bedrock' | 'bgs-superficial' | 'bgs-linear' | 'bgs-artificial';
-export type HashPinFilter =
-  | 'All'
-  | 'Core Landmark'
-  | 'Terrace & Architecture'
-  | 'Historic Photo'
-  | 'Geology & Mining'
-  | 'Waterway & Canal'
-  | 'Railway & Transport'
-  | 'Civic & Heritage';
-export type HashWalkingTrailId = 'trains-canal' | 'coal-mills-secrets' | 'abbey-village';
+export type HashWmsId = CanonicalWmsId;
+export type HashPinFilter = CanonicalPinFilterId;
+export type HashWalkingTrailId = CanonicalWalkingAdventureId;
 export type HashWalkProximity = 'all' | 'doorstep' | 'short' | 'adventure';
 export type HashGallerySort = 'archive' | 'date-asc' | 'date-desc' | 'caption-asc';
 export type HashGalleryViewMode = 'grid' | 'map';
@@ -109,45 +98,13 @@ export const HOUSE_SUB_TABS: readonly HouseSubTabId[] = [
   'sources',
 ];
 
-const VALID_MAP_LAYERS: readonly HashMapLayerId[] = [
-  'osm',
-  'esri-aerial',
-  'nls-6inch',
-  'nls-6inch-1st',
-  'nls-25inch',
-  'nls-1inch',
-  'nls-popular-1919',
-  'nls-land-use-1930s',
-  'nls-25k',
-  'nls-newpopular-1945',
-  'nls-natgrid-10k',
-  'nls-bgs-sheet123',
-  'bucknall-hospital-1902',
-];
+const VALID_MAP_LAYERS: readonly HashMapLayerId[] = ALL_MAP_LAYER_IDS;
 const VALID_BASE_LAYERS: readonly HashBaseLayerId[] = VALID_MAP_LAYERS;
 const VALID_HISTORIC_LAYERS: readonly HashHistoricLayerId[] = VALID_MAP_LAYERS;
 export const DEFAULT_SPLIT_PERCENT = 50;
-const VALID_WMS_IDS: readonly HashWmsId[] = [
-  'bgs-bedrock',
-  'bgs-superficial',
-  'bgs-linear',
-  'bgs-artificial',
-];
-const VALID_PIN_FILTERS: readonly HashPinFilter[] = [
-  'All',
-  'Core Landmark',
-  'Terrace & Architecture',
-  'Historic Photo',
-  'Geology & Mining',
-  'Waterway & Canal',
-  'Railway & Transport',
-  'Civic & Heritage',
-];
-export const VALID_WALKING_TRAIL_IDS: readonly HashWalkingTrailId[] = [
-  'trains-canal',
-  'coal-mills-secrets',
-  'abbey-village',
-];
+const VALID_WMS_IDS: readonly HashWmsId[] = WMS_LAYER_IDS;
+const VALID_PIN_FILTERS: readonly HashPinFilter[] = MAP_PIN_FILTER_IDS;
+export const VALID_WALKING_TRAIL_IDS: readonly HashWalkingTrailId[] = WALKING_ADVENTURE_IDS;
 const VALID_WALK_PROXIMITIES: readonly HashWalkProximity[] = [
   'all',
   'doorstep',

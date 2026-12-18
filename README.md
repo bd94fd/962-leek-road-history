@@ -53,6 +53,7 @@ npm run verify
 - `npm run sync:pasttrack` — Fetch unwatermarked `og:image` JPEGs from `src/data/pastTrackSources.json` into `public/images/`, merge attributed Staffordshire Past Track provenance into `src/data/imageManifest.json`, and sync dossier captions.
 - `npm run sync:crt` — Fetch verified Caldon Canal photographs and engineering plans from `src/data/canalRiverTrustSources.json` into `public/images/`, merge attributed Canal & River Trust Collections provenance into `src/data/imageManifest.json`, and sync dossier captions (`--only-missing` supported).
 - `npm run sync:dossier` — Synchronise local image alt captions in `docs/962_leek_road_dossier.md` in place from `src/data/imageManifest.json`.
+- `npm run sync:storytelling-indexes` — Deterministically regenerate the lightweight eager storytelling indexes (`src/data/comparisonPairsIndex.ts` and the derived `WALKTHROUGH_LANDMARK_META` / `GUIDED_TOUR_SEEDS` blocks in `src/data/walkthroughsIndex.ts`) from canonical `comparisonPairs.ts`, `landmarkIndex.ts`, `mapData.ts`, and `localStoriesIndex.ts` (`--check` verifies zero drift).
 - `npm test` (`npm run test`) — Run the Vitest UI & data test suite.
 - `npm run build:bundle` — Run the Vite production bundle (`vite build`) followed by the static landing-shell prerender (`node scripts/prerender-landing.mjs`) without re-running pre-build validation checks.
 - `npm run build` — Run `npm run validate:records`, `npm run typecheck`, and `npm run build:bundle`.

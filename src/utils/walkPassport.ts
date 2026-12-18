@@ -34,6 +34,7 @@ export interface WalkthroughProgress {
   walkthroughId: string;
   kind: WalkthroughKind;
   title: string;
+  shortTitle: string;
   accentColor: string;
   spotted: number;
   total: number;
@@ -163,6 +164,7 @@ function getWalkthroughProgress(spottedSet: ReadonlySet<string>): WalkthroughPro
       walkthroughId: wt.id,
       kind: wt.kind,
       title: wt.title,
+      shortTitle: wt.shortTitle,
       accentColor: wt.accentColor,
       spotted,
       total,

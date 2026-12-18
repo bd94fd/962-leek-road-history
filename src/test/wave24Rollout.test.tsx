@@ -42,6 +42,18 @@ describe('Wave 24 — Sync #6 historical accuracy, storytelling reconciliation &
     const lillydaleLandmark = MAP_LANDMARKS.find((lm) => lm.id === 'lillydale-colliery');
     expect(lillydaleLandmark).toBeDefined();
     expect(LANDMARK_INDEX_BY_ID.get('lillydale-colliery')).toBeDefined();
+    const lillydaleHero = GALLERY_ITEMS.find((item) => item.file === lillydaleLandmark?.imageFile);
+    expect(lillydaleLandmark?.imageFile).toBe('commons_2017_red_lion_bucknall_5441392.jpg');
+    expect(lillydaleHero?.category).toBe('Historic Photographs');
+    expect(lillydaleLandmark?.secondaryImageFiles).toContain('coal_mine_entries_2026.png');
+    expect(lillydaleLandmark?.secondaryImageFiles).toContain('coal_shallow_workings_2026.png');
+    expect(lillydaleLandmark?.secondaryImageFiles).toContain(
+      'pasttrack_1964_ruxley_road_west_38933.jpg'
+    );
+    expect(lillydaleLandmark?.secondaryImageFiles).toContain(
+      'commons_2012_ruxley_road_west_bucknall_5705046.jpg'
+    );
+    expect(lillydaleLandmark?.secondaryImageFiles).not.toContain(lillydaleLandmark?.imageFile);
 
     const lillydaleEvent = TIMELINE.find(
       (ev) => ev.id === '1851-ubberley-lilly-dale-colliery-explosions'
@@ -221,7 +233,12 @@ describe('Wave 24 — Sync #6 historical accuracy, storytelling reconciliation &
   it('Workstream 6: exposes multi-pair comparison links, Fade matte, ArrowUp/Down wipe keys, and decoupled Side-by-Side zoom', async () => {
     const user = userEvent.setup();
     const terracePairs = findComparisonIdsForLandmark('962-leek-road');
-    expect(terracePairs).toEqual(['trent-terrace-facade', 'leek-road-cartography']);
+    expect(terracePairs).toEqual([
+      'trent-terrace-facade',
+      'leek-road-cartography',
+      'trent-terrace-rightmove-frontages',
+      'trent-terrace-rightmove-interiors-gardens',
+    ]);
     expect(getComparisonPairLabel('trent-terrace-facade')).toBe('Facade (1964 vs 2022–2023)');
     expect(getComparisonPairLabel('leek-road-cartography')).toBe('Cartography (1883 vs 2026)');
 

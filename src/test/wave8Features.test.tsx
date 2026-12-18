@@ -415,6 +415,36 @@ describe('Wave 8 UI components', () => {
     }
   });
 
+  it('pairs every Guided Tour stop with at least one pre-2000 and one 2000-or-later manifest photograph', () => {
+    const galleryByFile = new Map(GALLERY_ITEMS.map((item) => [item.file, item]));
+    const isPhotoOrAerial = (file: string, category: string | undefined): boolean =>
+      category === 'Historic Photographs' ||
+      category === 'Architecture & 962' ||
+      (file.startsWith('bfa_') && !file.startsWith('bfa_map_')) ||
+      file.startsWith('commons_2024_aerial_');
+
+    const extractYear = (dateStr: string): number | null => {
+      const match = dateStr.match(/\b(1\d{3}|20\d{2})\b/);
+      return match ? Number(match[1]) : null;
+    };
+
+    const allStops = GUIDED_TOURS.flatMap((tour) => tour.stops);
+    expect(allStops).toHaveLength(12);
+    for (const stop of allStops) {
+      let hasPre2000 = false;
+      let hasModern = false;
+      for (const file of stop.imageFiles) {
+        const item = galleryByFile.get(file);
+        if (!item || !isPhotoOrAerial(file, item.category)) continue;
+        const year = extractYear(item.date);
+        if (year !== null && year < 2000) hasPre2000 = true;
+        if (year !== null && year >= 2000) hasModern = true;
+      }
+      expect(hasPre2000, `${stop.id} should include a pre-2000 photograph`).toBe(true);
+      expect(hasModern, `${stop.id} should include a 2000-or-later photograph`).toBe(true);
+    }
+  });
+
   it('supports GalleryView Then & Now mode, sorting, era filters, URL licence filter, and georeferenced toggle', async () => {
     const user = userEvent.setup();
     const onJumpToMap = vi.fn();
@@ -450,13 +480,17 @@ describe('Wave 8 UI components', () => {
     // Primary Victorian plate renders landmark pins; switching to an alternate OS sheet hides pins & shows note
     const eraPanel = screen.getByRole('complementary', { name: 'Synchronized Era Map Panel' });
     for (const pin of TIMELINE_SPATIAL_LAYERS.Victorian.landmarks) {
-      expect(within(eraPanel).getByRole('button', { name: pin.label })).toBeTruthy();
+      expect(
+        within(eraPanel).getByRole('button', { name: `Open ${pin.label} on Full Map` })
+      ).toBeTruthy();
     }
 
     const altPlateBtn = within(eraPanel).getByRole('button', { name: /012-SE/i });
     await user.click(altPlateBtn);
     for (const pin of TIMELINE_SPATIAL_LAYERS.Victorian.landmarks) {
-      expect(within(eraPanel).queryByRole('button', { name: pin.label })).toBeNull();
+      expect(
+        within(eraPanel).queryByRole('button', { name: `Open ${pin.label} on Full Map` })
+      ).toBeNull();
     }
     expect(
       within(eraPanel).getByText(

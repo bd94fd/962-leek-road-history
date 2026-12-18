@@ -1448,7 +1448,7 @@ export default function App() {
   );
 
   const handleJumpToCompare = useCallback(
-    (pairId: string) => {
+    (pairId: string, indices?: { beforeIndex?: number; afterIndex?: number }) => {
       deepLinkRequestRef.current += 1;
       setHasNavigatedTab(true);
       setCollectionDrawerOpen(false);
@@ -1461,8 +1461,8 @@ export default function App() {
           tab: 'gallery',
           compare: pairId,
           cmode: 'wipe',
-          cb: 0,
-          ca: 0,
+          cb: Math.max(0, Math.floor(indices?.beforeIndex ?? 0)),
+          ca: Math.max(0, Math.floor(indices?.afterIndex ?? 0)),
           img: null,
           story: null,
           item: null,
@@ -1719,11 +1719,11 @@ export default function App() {
   );
 
   const handleLightboxCompare = useCallback(
-    (pairId: string) => {
+    (pairId: string, indices?: { beforeIndex?: number; afterIndex?: number }) => {
       deepLinkRequestRef.current += 1;
       lightboxFileRef.current = null;
       setLightboxState(null);
-      handleJumpToCompare(pairId);
+      handleJumpToCompare(pairId, indices);
     },
     [handleJumpToCompare]
   );

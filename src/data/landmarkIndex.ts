@@ -937,10 +937,12 @@ export const LANDMARK_INDEX: readonly LandmarkIndexEntry[] = [
     shortTitle: 'Lillydale Colliery (1856–1922)',
     lat: 53.0212,
     lon: -2.1416,
-    imageFile: 'coal_mine_entries_2026.png',
+    imageFile: 'commons_2017_red_lion_bucknall_5441392.jpg',
     secondaryImageFiles: [
+      'coal_mine_entries_2026.png',
       'coal_shallow_workings_2026.png',
-      'commons_2017_red_lion_bucknall_5441392.jpg',
+      'pasttrack_1964_ruxley_road_west_38933.jpg',
+      'commons_2012_ruxley_road_west_bucknall_5705046.jpg',
     ],
   },
   {

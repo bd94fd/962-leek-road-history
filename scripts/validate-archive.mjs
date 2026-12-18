@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { wgs84ToOsgb36EastNorth } from '../src/utils/osgb.ts';
+import { checkStorytellingIndexParity, loadTsModule } from './generate-storytelling-indexes.mjs';
 import {
   createDisallowedDomainUrlRegex,
   EXCLUDED_HOMONYM_RE,
@@ -1977,10 +1978,13 @@ for (const deedSuffix of ['/1/3', '/1/13', '/1/15', '/1/16']) {
       : [];
     if (fs.existsSync(hashStateFile)) {
       const hashContent = fs.readFileSync(hashStateFile, 'utf8');
+      const usesCanonicalRegistry =
+        hashContent.includes('WALKING_ADVENTURE_IDS') &&
+        hashContent.includes('export const VALID_WALKING_TRAIL_IDS');
       const validTrailsMatch = hashContent.match(
-        /export const VALID_WALKING_TRAIL_IDS[\s\S]*?=\s*\[([\s\S]*?)\];/
+        /export const VALID_WALKING_TRAIL_IDS(?::[^=]+)?\s*=\s*\[([\s\S]*?)\];/
       );
-      if (validTrailsMatch && indexAdvIds.length > 0) {
+      if (!usesCanonicalRegistry && validTrailsMatch && indexAdvIds.length > 0) {
         const hashTrailIds = [...validTrailsMatch[1].matchAll(/'([^']+)'/g)].map((m) => m[1]);
         if (hashTrailIds.join(',') !== indexAdvIds.join(',')) {
           addError(
@@ -2358,6 +2362,284 @@ for (const deedSuffix of ['/1/3', '/1/13', '/1/15', '/1/16']) {
     ) {
       addError(
         `src/data/evidenceLinkFiles.ts: Wave 37 CRT plate "${entry.file}" is not linked in TIMELINE_EVIDENCE`
+      );
+    }
+  }
+}
+
+// 11g. Wave 47 Structured Registry & Cross-Module Parity (via esbuild)
+{
+  const [mapRegistryMod, mapDataMod, comparisonPairsMod, timelineSpatialMod, localStoriesIndexMod] =
+    await Promise.all([
+      loadTsModule(path.join(ROOT, 'src', 'data', 'mapRegistry.ts')),
+      loadTsModule(MAP_DATA_PATH),
+      loadTsModule(COMPARISON_PAIRS_PATH),
+      loadTsModule(TIMELINE_SPATIAL_LAYERS_PATH),
+      loadTsModule(LOCAL_STORIES_INDEX_PATH),
+    ]);
+
+  const manifestEntries = JSON.parse(manifestContent);
+  const manifestFiles = new Set(manifestEntries.map((entry) => entry.file));
+  const mapLayerIdSet = new Set(mapRegistryMod.ALL_MAP_LAYER_IDS);
+  const wmsLayerIdSet = new Set(mapRegistryMod.WMS_LAYER_IDS);
+  const mapLandmarkIdSet = new Set(mapDataMod.MAP_LANDMARKS.map((lm) => lm.id));
+
+  // 1) mapRegistry.ts <-> mapData.ts & localStoriesIndex.ts parity
+  const declaredMapLayers = mapDataMod.ALL_MAP_LAYERS.map((layer) => layer.id);
+  if (declaredMapLayers.join(',') !== mapRegistryMod.ALL_MAP_LAYER_IDS.join(',')) {
+    addError(
+      `src/data/mapRegistry.ts: ALL_MAP_LAYER_IDS [${mapRegistryMod.ALL_MAP_LAYER_IDS.join(', ')}] !== mapData.ts ALL_MAP_LAYERS [${declaredMapLayers.join(', ')}]`
+    );
+  }
+  const declaredWmsLayers = mapDataMod.GEOLOGY_WMS_OVERLAYS.map((layer) => layer.id);
+  if (declaredWmsLayers.join(',') !== mapRegistryMod.WMS_LAYER_IDS.join(',')) {
+    addError(
+      `src/data/mapRegistry.ts: WMS_LAYER_IDS [${mapRegistryMod.WMS_LAYER_IDS.join(', ')}] !== mapData.ts GEOLOGY_WMS_OVERLAYS [${declaredWmsLayers.join(', ')}]`
+    );
+  }
+  const declaredAdventures = localStoriesIndexMod.WALKING_ADVENTURES_INDEX.map((adv) => adv.id);
+  if (declaredAdventures.join(',') !== mapRegistryMod.WALKING_ADVENTURE_IDS.join(',')) {
+    addError(
+      `src/data/mapRegistry.ts: WALKING_ADVENTURE_IDS [${mapRegistryMod.WALKING_ADVENTURE_IDS.join(', ')}] !== localStoriesIndex.ts WALKING_ADVENTURES_INDEX [${declaredAdventures.join(', ')}]`
+    );
+  }
+
+  // 2) LOCAL_MAP_PLATES files, sheets, and numeric bounds
+  const localPlateFiles = new Set();
+  for (const [layerId, plate] of Object.entries(mapDataMod.LOCAL_MAP_PLATES)) {
+    if (!mapLayerIdSet.has(layerId)) {
+      addError(
+        `src/data/mapData.ts: LOCAL_MAP_PLATES key "${layerId}" is not in ALL_MAP_LAYER_IDS`
+      );
+    }
+    if (!manifestFiles.has(plate.imageFile)) {
+      addError(
+        `src/data/mapData.ts: LOCAL_MAP_PLATES["${layerId}"].imageFile "${plate.imageFile}" not in imageManifest.json`
+      );
+    }
+    localPlateFiles.add(plate.imageFile);
+    const validateBounds = (bounds, label) => {
+      if (
+        !Array.isArray(bounds) ||
+        bounds.length !== 2 ||
+        !Array.isArray(bounds[0]) ||
+        !Array.isArray(bounds[1])
+      ) {
+        addError(`src/data/mapData.ts: ${label} has invalid bounds shape`);
+        return;
+      }
+      const [[south, west], [north, east]] = bounds;
+      if (
+        !Number.isFinite(south) ||
+        !Number.isFinite(west) ||
+        !Number.isFinite(north) ||
+        !Number.isFinite(east) ||
+        south >= north ||
+        west >= east
+      ) {
+        addError(
+          `src/data/mapData.ts: ${label} has invalid bounds [[${south}, ${west}], [${north}, ${east}]]`
+        );
+      }
+    };
+    validateBounds(plate.bounds, `LOCAL_MAP_PLATES["${layerId}"]`);
+    if (Array.isArray(plate.sheets)) {
+      plate.sheets.forEach((sheet, idx) => {
+        if (!manifestFiles.has(sheet.imageFile)) {
+          addError(
+            `src/data/mapData.ts: LOCAL_MAP_PLATES["${layerId}"].sheets[${idx}].imageFile "${sheet.imageFile}" not in imageManifest.json`
+          );
+        }
+        localPlateFiles.add(sheet.imageFile);
+        validateBounds(sheet.bounds, `LOCAL_MAP_PLATES["${layerId}"].sheets[${idx}]`);
+      });
+    }
+  }
+  const offlineTrailsContent = fs.readFileSync(
+    path.join(ROOT, 'src', 'utils', 'offlineTrails.ts'),
+    'utf8'
+  );
+  const offlinePlatesMatch = offlineTrailsContent.match(
+    /const CORE_LOCAL_MAP_PLATES\s*=\s*\[([\s\S]*?)\]\s*as const;/
+  );
+  const coreLocalMapPlateFiles = offlinePlatesMatch
+    ? [...offlinePlatesMatch[1].matchAll(/'([^']+)'/g)].map((m) => m[1])
+    : [];
+  for (const corePlateFile of coreLocalMapPlateFiles) {
+    if (!manifestFiles.has(corePlateFile)) {
+      addError(
+        `src/utils/offlineTrails.ts: CORE_LOCAL_MAP_PLATES entry "${corePlateFile}" not in imageManifest.json`
+      );
+    }
+    if (!localPlateFiles.has(corePlateFile) && corePlateFile !== 'osm_corridor_overview.png') {
+      addError(
+        `src/utils/offlineTrails.ts: CORE_LOCAL_MAP_PLATES entry "${corePlateFile}" is not registered in LOCAL_MAP_PLATES`
+      );
+    }
+  }
+
+  // 3) COMPARISON_PAIRS structured manifest, optional landmarkId, and zero-drift index check
+  for (const pair of comparisonPairsMod.COMPARISON_PAIRS) {
+    for (const field of ['beforeFile', 'afterFile']) {
+      if (!manifestFiles.has(pair[field])) {
+        addError(
+          `src/data/comparisonPairs.ts (${pair.id}): ${field} "${pair[field]}" not in imageManifest.json`
+        );
+      }
+    }
+    for (const side of ['before', 'after']) {
+      for (const altFile of pair.alternates?.[side] ?? []) {
+        if (!manifestFiles.has(altFile)) {
+          addError(
+            `src/data/comparisonPairs.ts (${pair.id}): alternates.${side} "${altFile}" not in imageManifest.json`
+          );
+        }
+      }
+    }
+    if (pair.landmarkId && !mapLandmarkIdSet.has(pair.landmarkId)) {
+      addError(
+        `src/data/comparisonPairs.ts (${pair.id}): landmarkId "${pair.landmarkId}" not found in MAP_LANDMARKS`
+      );
+    }
+  }
+
+  const driftedIndexes = await checkStorytellingIndexParity();
+  for (const driftedFile of driftedIndexes) {
+    addError(
+      `${driftedFile}: drifted from canonical data modules (run "npm run sync:storytelling-indexes")`
+    );
+  }
+
+  // 4) TIMELINE_SPATIAL_LAYERS mapHandoff, mapHandoffByFile, pinsByMapFile, and pin bounds
+  const baseLayerIdSet = new Set(mapDataMod.BASE_LAYERS.map((layer) => layer.id));
+  const historicOverlayIdSet = new Set(mapDataMod.HISTORIC_OVERLAYS.map((layer) => layer.id));
+  const timelineLinkedMapFiles = new Set();
+  const validateHandoff = (handoff, label) => {
+    if (!handoff || typeof handoff !== 'object') {
+      addError(`src/data/timelineSpatialLayers.ts (${label}): missing mapHandoff object`);
+      return;
+    }
+    if (handoff.base !== undefined && !baseLayerIdSet.has(handoff.base)) {
+      addError(
+        `src/data/timelineSpatialLayers.ts (${label}): invalid mapHandoff base "${handoff.base}"`
+      );
+    }
+    if (
+      handoff.historic !== undefined &&
+      handoff.historic !== 'none' &&
+      !historicOverlayIdSet.has(handoff.historic)
+    ) {
+      addError(
+        `src/data/timelineSpatialLayers.ts (${label}): invalid mapHandoff historic "${handoff.historic}"`
+      );
+    }
+    if (Array.isArray(handoff.wms)) {
+      for (const wmsId of handoff.wms) {
+        if (!wmsLayerIdSet.has(wmsId)) {
+          addError(
+            `src/data/timelineSpatialLayers.ts (${label}): invalid mapHandoff wms "${wmsId}"`
+          );
+        }
+      }
+    }
+    if (
+      handoff.opacity !== undefined &&
+      (!Number.isFinite(handoff.opacity) || handoff.opacity < 0 || handoff.opacity > 100)
+    ) {
+      addError(
+        `src/data/timelineSpatialLayers.ts (${label}): invalid mapHandoff opacity "${handoff.opacity}"`
+      );
+    }
+  };
+  const validatePins = (pins, label) => {
+    for (const pin of pins ?? []) {
+      if (!mapLandmarkIdSet.has(pin.landmarkId)) {
+        addError(
+          `src/data/timelineSpatialLayers.ts (${label}): pin landmarkId "${pin.landmarkId}" not found in MAP_LANDMARKS`
+        );
+      }
+      if (
+        !Number.isFinite(pin.xPercent) ||
+        pin.xPercent < 0 ||
+        pin.xPercent > 100 ||
+        !Number.isFinite(pin.yPercent) ||
+        pin.yPercent < 0 ||
+        pin.yPercent > 100
+      ) {
+        addError(
+          `src/data/timelineSpatialLayers.ts (${label}): pin "${pin.landmarkId}" out of 0..100 bounds (${pin.xPercent}, ${pin.yPercent})`
+        );
+      }
+    }
+  };
+
+  for (const [era, layer] of Object.entries(timelineSpatialMod.TIMELINE_SPATIAL_LAYERS)) {
+    if (!manifestFiles.has(layer.mapFile)) {
+      addError(
+        `src/data/timelineSpatialLayers.ts (${era}): mapFile "${layer.mapFile}" not in imageManifest.json`
+      );
+    }
+    timelineLinkedMapFiles.add(layer.mapFile);
+    const altSet = new Set(layer.alternateMapFiles ?? []);
+    const eraFileSet = new Set([layer.mapFile, ...altSet]);
+    for (const altFile of altSet) {
+      if (!manifestFiles.has(altFile)) {
+        addError(
+          `src/data/timelineSpatialLayers.ts (${era}): alternateMapFile "${altFile}" not in imageManifest.json`
+        );
+      }
+      timelineLinkedMapFiles.add(altFile);
+    }
+    validateHandoff(layer.mapHandoff, `${era}.mapHandoff`);
+    for (const [fileKey, handoff] of Object.entries(layer.mapHandoffByFile ?? {})) {
+      if (!eraFileSet.has(fileKey)) {
+        addError(
+          `src/data/timelineSpatialLayers.ts (${era}): mapHandoffByFile key "${fileKey}" is not in era mapFile/alternateMapFiles`
+        );
+      }
+      validateHandoff(handoff, `${era}.mapHandoffByFile["${fileKey}"]`);
+    }
+    validatePins(layer.landmarks, `${era}.landmarks`);
+    for (const [fileKey, altPins] of Object.entries(layer.pinsByMapFile ?? {})) {
+      if (!altSet.has(fileKey)) {
+        addError(
+          `src/data/timelineSpatialLayers.ts (${era}): pinsByMapFile key "${fileKey}" is not in alternateMapFiles`
+        );
+      }
+      validatePins(altPins, `${era}.pinsByMapFile["${fileKey}"]`);
+    }
+  }
+
+  // 5) Ensure all Maps & Aerials manifest plates are discoverable via Timeline, Map, Landmarks, Evidence, or Comparisons
+  const aerialFiles = new Set(
+    (mapDataMod.HISTORIC_AERIAL_VIEWS ?? []).map((view) => view.imageFile)
+  );
+  const landmarkLinkedFiles = new Set();
+  for (const lm of mapDataMod.MAP_LANDMARKS) {
+    if (lm.imageFile) landmarkLinkedFiles.add(lm.imageFile);
+    for (const sec of lm.secondaryImageFiles ?? []) {
+      landmarkLinkedFiles.add(sec);
+    }
+  }
+  const comparisonLinkedFiles = new Set();
+  for (const pair of comparisonPairsMod.COMPARISON_PAIRS) {
+    comparisonLinkedFiles.add(pair.beforeFile);
+    comparisonLinkedFiles.add(pair.afterFile);
+    for (const f of pair.alternates?.before ?? []) comparisonLinkedFiles.add(f);
+    for (const f of pair.alternates?.after ?? []) comparisonLinkedFiles.add(f);
+  }
+  for (const entry of manifestEntries) {
+    if (
+      entry.category === 'Maps & Aerials' &&
+      !timelineLinkedMapFiles.has(entry.file) &&
+      !localPlateFiles.has(entry.file) &&
+      !aerialFiles.has(entry.file) &&
+      !landmarkLinkedFiles.has(entry.file) &&
+      !comparisonLinkedFiles.has(entry.file) &&
+      !evidenceLinksContent.includes(`'${entry.file}'`)
+    ) {
+      addError(
+        `src/data/timelineSpatialLayers.ts: Maps & Aerials plate "${entry.file}" is not linked in any timeline era, map layer, landmark, evidence link, or comparison pair`
       );
     }
   }

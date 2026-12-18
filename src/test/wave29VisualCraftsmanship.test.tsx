@@ -77,7 +77,7 @@ describe('Wave 29 — Visual Craftsmanship Rollout', () => {
     const aside = container.querySelector('aside') as HTMLElement;
     expect(aside).toBeTruthy();
     expect(aside.className).toContain(
-      'lg:max-h-[calc(100vh-var(--sticky-nav-height,57px)-8.5rem)]'
+      'lg:max-h-[calc(100vh-var(--sticky-nav-height,57px)-var(--sticky-subbar-height,7.5rem)-2rem)]'
     );
     expect(aside.className).toContain('flex-col');
 

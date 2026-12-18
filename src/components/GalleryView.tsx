@@ -89,7 +89,10 @@ interface GalleryViewProps {
   onQueryChange?: (query: string) => void;
   focusRequestNonce?: number;
   comparePairId?: string | null;
-  onComparePairChange?: (pairId: string | null) => void;
+  onComparePairChange?: (
+    pairId: string | null,
+    indices?: { beforeIndex?: number; afterIndex?: number }
+  ) => void;
   compareMode?: HashImageCompareMode;
   onCompareModeChange?: (mode: HashImageCompareMode) => void;
   compareBeforeIndex?: number;
@@ -156,6 +159,8 @@ const GalleryView = memo(function GalleryView({
   const galleryId = useId();
   const [internalCategory, setInternalCategory] = useState<'All' | GalleryCategory>('All');
   const [internalComparePairId, setInternalComparePairId] = useState<string | null>(null);
+  const [internalCompareBeforeIndex, setInternalCompareBeforeIndex] = useState<number>(0);
+  const [internalCompareAfterIndex, setInternalCompareAfterIndex] = useState<number>(0);
   const [internalViewMode, setInternalViewMode] = useState<HashGalleryViewMode>('grid');
   const [internalSortOrder, setInternalSortOrder] = useState<GallerySortOrder>('archive');
   const [internalLicenceTier, setInternalLicenceTier] = useState<LicenceTier>('All');
@@ -237,11 +242,18 @@ const GalleryView = memo(function GalleryView({
     },
   });
 
-  const setComparePair = (nextPairId: string | null) => {
+  const setComparePair = (
+    nextPairId: string | null,
+    indices?: { beforeIndex?: number; afterIndex?: number }
+  ) => {
+    const nextBefore = Math.max(0, Math.floor(indices?.beforeIndex ?? 0));
+    const nextAfter = Math.max(0, Math.floor(indices?.afterIndex ?? 0));
     if (onComparePairChange) {
-      onComparePairChange(nextPairId);
+      onComparePairChange(nextPairId, indices);
     } else {
       setInternalComparePairId(nextPairId);
+      setInternalCompareBeforeIndex(nextPairId ? nextBefore : 0);
+      setInternalCompareAfterIndex(nextPairId ? nextAfter : 0);
     }
   };
 
@@ -962,10 +974,10 @@ const GalleryView = memo(function GalleryView({
             onJumpToMap={onJumpToMap}
             compareMode={compareMode}
             onCompareModeChange={onCompareModeChange}
-            beforeIndex={compareBeforeIndex}
-            onBeforeIndexChange={onCompareBeforeIndexChange}
-            afterIndex={compareAfterIndex}
-            onAfterIndexChange={onCompareAfterIndexChange}
+            beforeIndex={compareBeforeIndex ?? internalCompareBeforeIndex}
+            onBeforeIndexChange={onCompareBeforeIndexChange ?? setInternalCompareBeforeIndex}
+            afterIndex={compareAfterIndex ?? internalCompareAfterIndex}
+            onAfterIndexChange={onCompareAfterIndexChange ?? setInternalCompareAfterIndex}
           />
         </Suspense>
       ) : isMapView ? (
@@ -996,7 +1008,7 @@ const GalleryView = memo(function GalleryView({
             {visibleGallery.map((item, idx) => {
               const useMatte = shouldUseArchivalMatte(item.variant, 4 / 3);
               const captionId = `${galleryId}-caption-${idx}`;
-              const comparisonPair = findComparisonForFile(item.file);
+              const comparisonMatch = findComparisonForFile(item.file);
               const landmarkIds = LANDMARKS_BY_GALLERY_FILE.get(item.file) ?? [];
               const isMapPickerOpen = openMapPickerFile === item.file;
               const licenceBadge = getLicenceShortBadge(item.license);
@@ -1087,12 +1099,15 @@ const GalleryView = memo(function GalleryView({
                           <span>{isPlateSaved(item.file) ? 'Saved' : 'Save'}</span>
                           <span className="sr-only"> {item.caption}</span>
                         </button>
-                        {comparisonPair && (
+                        {comparisonMatch && (
                           <button
                             type="button"
                             onClick={(e) => {
                               e.stopPropagation();
-                              setComparePair(comparisonPair.id);
+                              setComparePair(comparisonMatch.pair.id, {
+                                beforeIndex: comparisonMatch.beforeIndex,
+                                afterIndex: comparisonMatch.afterIndex,
+                              });
                             }}
                             className="inline-flex items-center gap-1 px-2 py-1 min-h-[44px] sm:min-h-[30px] rounded-md bg-potteries-brick/10 text-potteries-brick border border-potteries-brick/75 hover:bg-potteries-brick hover:text-white text-xs font-semibold whitespace-nowrap cursor-pointer transition-colors"
                           >
@@ -1145,7 +1160,7 @@ const GalleryView = memo(function GalleryView({
                             </button>
                           </div>
                         )}
-                        {!comparisonPair && !(landmarkIds.length > 0 && onJumpToMap) && (
+                        {!comparisonMatch && !(landmarkIds.length > 0 && onJumpToMap) && (
                           <span
                             aria-hidden="true"
                             className="ml-auto inline-flex items-center gap-1 text-xs font-medium text-ink-secondary group-hover:text-potteries-brick transition-colors pointer-events-none"
