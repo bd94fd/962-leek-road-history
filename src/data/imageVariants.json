@@ -1,4 +1,28 @@
 {
+  "bfa_1929_epw027585_market_square_fountain_square_hanley.jpg": {
+    "width": 580,
+    "height": 493,
+    "profile": "photo",
+    "full": "/images/optimized/bfa_1929_epw027585_market_square_fountain_square_hanley.full.a60abc42.webp",
+    "thumbNative": "/images/optimized/bfa_1929_epw027585_market_square_fountain_square_hanley.thumb.b25db455.webp",
+    "w480": "/images/optimized/bfa_1929_epw027585_market_square_fountain_square_hanley.480w.0f9dd0c9.webp",
+    "avif": {
+      "thumbNative": "/images/optimized/bfa_1929_epw027585_market_square_fountain_square_hanley.thumb.e56e948f.avif",
+      "w480": "/images/optimized/bfa_1929_epw027585_market_square_fountain_square_hanley.480w.2fa28bdd.avif"
+    }
+  },
+  "bfa_1929_epw028008_hanley_park_shelton.jpg": {
+    "width": 580,
+    "height": 503,
+    "profile": "photo",
+    "full": "/images/optimized/bfa_1929_epw028008_hanley_park_shelton.full.25bdba39.webp",
+    "thumbNative": "/images/optimized/bfa_1929_epw028008_hanley_park_shelton.thumb.849431c7.webp",
+    "w480": "/images/optimized/bfa_1929_epw028008_hanley_park_shelton.480w.c27ee5dd.webp",
+    "avif": {
+      "thumbNative": "/images/optimized/bfa_1929_epw028008_hanley_park_shelton.thumb.35f0669f.avif",
+      "w480": "/images/optimized/bfa_1929_epw028008_hanley_park_shelton.480w.ab8208d2.avif"
+    }
+  },
   "bfa_1931_epw036108_hanley_park_caldon_canal.jpg": {
     "width": 580,
     "height": 462,
@@ -35,6 +59,42 @@
       "w480": "/images/optimized/bfa_1931_epw036110_trent_sanitary_works_east.480w.7f9d720b.avif"
     }
   },
+  "bfa_1931_epw036111_hanley_park_south_west.jpg": {
+    "width": 580,
+    "height": 490,
+    "profile": "photo",
+    "full": "/images/optimized/bfa_1931_epw036111_hanley_park_south_west.full.75094054.webp",
+    "thumbNative": "/images/optimized/bfa_1931_epw036111_hanley_park_south_west.thumb.e00ed272.webp",
+    "w480": "/images/optimized/bfa_1931_epw036111_hanley_park_south_west.480w.7202a72d.webp",
+    "avif": {
+      "thumbNative": "/images/optimized/bfa_1931_epw036111_hanley_park_south_west.thumb.d8e9195a.avif",
+      "w480": "/images/optimized/bfa_1931_epw036111_hanley_park_south_west.480w.ee963e08.avif"
+    }
+  },
+  "bfa_1933_epw042665_westwood_new_mills_caldon_canal.jpg": {
+    "width": 580,
+    "height": 487,
+    "profile": "photo",
+    "full": "/images/optimized/bfa_1933_epw042665_westwood_new_mills_caldon_canal.full.880046cb.webp",
+    "thumbNative": "/images/optimized/bfa_1933_epw042665_westwood_new_mills_caldon_canal.thumb.fcae444c.webp",
+    "w480": "/images/optimized/bfa_1933_epw042665_westwood_new_mills_caldon_canal.480w.9688f155.webp",
+    "avif": {
+      "thumbNative": "/images/optimized/bfa_1933_epw042665_westwood_new_mills_caldon_canal.thumb.1b664f74.avif",
+      "w480": "/images/optimized/bfa_1933_epw042665_westwood_new_mills_caldon_canal.480w.8b522700.avif"
+    }
+  },
+  "bfa_1933_epw042668_central_flint_mill_hanley.jpg": {
+    "width": 580,
+    "height": 485,
+    "profile": "photo",
+    "full": "/images/optimized/bfa_1933_epw042668_central_flint_mill_hanley.full.fb196554.webp",
+    "thumbNative": "/images/optimized/bfa_1933_epw042668_central_flint_mill_hanley.thumb.75753870.webp",
+    "w480": "/images/optimized/bfa_1933_epw042668_central_flint_mill_hanley.480w.f7c0e24c.webp",
+    "avif": {
+      "thumbNative": "/images/optimized/bfa_1933_epw042668_central_flint_mill_hanley.thumb.83edb465.avif",
+      "w480": "/images/optimized/bfa_1933_epw042668_central_flint_mill_hanley.480w.3852527e.avif"
+    }
+  },
   "bfa_1933_epw042669_electricity_works_caldon_canal.jpg": {
     "width": 580,
     "height": 454,
@@ -47,6 +107,18 @@
       "w480": "/images/optimized/bfa_1933_epw042669_electricity_works_caldon_canal.480w.f08bef25.avif"
     }
   },
+  "bfa_1933_epw042670_electricity_works_flint_mills_caldon_canal.jpg": {
+    "width": 580,
+    "height": 487,
+    "profile": "photo",
+    "full": "/images/optimized/bfa_1933_epw042670_electricity_works_flint_mills_caldon_canal.full.c5e6f479.webp",
+    "thumbNative": "/images/optimized/bfa_1933_epw042670_electricity_works_flint_mills_caldon_canal.thumb.9b1faeec.webp",
+    "w480": "/images/optimized/bfa_1933_epw042670_electricity_works_flint_mills_caldon_canal.480w.4865368d.webp",
+    "avif": {
+      "thumbNative": "/images/optimized/bfa_1933_epw042670_electricity_works_flint_mills_caldon_canal.thumb.b8bdd2e4.avif",
+      "w480": "/images/optimized/bfa_1933_epw042670_electricity_works_flint_mills_caldon_canal.480w.b1f72f8b.avif"
+    }
+  },
   "bfa_1933_epw042671_phoenix_chemical_works.jpg": {
     "width": 580,
     "height": 462,
@@ -57,6 +129,30 @@
     "avif": {
       "thumbNative": "/images/optimized/bfa_1933_epw042671_phoenix_chemical_works.thumb.0f76e8d0.avif",
       "w480": "/images/optimized/bfa_1933_epw042671_phoenix_chemical_works.480w.f1cbc51e.avif"
+    }
+  },
+  "bfa_1937_epw053355_port_vale_ground_hanley.jpg": {
+    "width": 580,
+    "height": 491,
+    "profile": "photo",
+    "full": "/images/optimized/bfa_1937_epw053355_port_vale_ground_hanley.full.22b8f2d8.webp",
+    "thumbNative": "/images/optimized/bfa_1937_epw053355_port_vale_ground_hanley.thumb.d1d05445.webp",
+    "w480": "/images/optimized/bfa_1937_epw053355_port_vale_ground_hanley.480w.351ecf4d.webp",
+    "avif": {
+      "thumbNative": "/images/optimized/bfa_1937_epw053355_port_vale_ground_hanley.thumb.269c9d6f.avif",
+      "w480": "/images/optimized/bfa_1937_epw053355_port_vale_ground_hanley.480w.f6732475.avif"
+    }
+  },
+  "bfa_1937_epw053356_fountain_square_hanley.jpg": {
+    "width": 580,
+    "height": 494,
+    "profile": "photo",
+    "full": "/images/optimized/bfa_1937_epw053356_fountain_square_hanley.full.ae514269.webp",
+    "thumbNative": "/images/optimized/bfa_1937_epw053356_fountain_square_hanley.thumb.3542f1ae.webp",
+    "w480": "/images/optimized/bfa_1937_epw053356_fountain_square_hanley.480w.2e9c30c7.webp",
+    "avif": {
+      "thumbNative": "/images/optimized/bfa_1937_epw053356_fountain_square_hanley.thumb.9333af30.avif",
+      "w480": "/images/optimized/bfa_1937_epw053356_fountain_square_hanley.480w.8b07ae27.avif"
     }
   },
   "bfa_1937_epw053357_bucknall_new_road.jpg": {
@@ -81,6 +177,162 @@
     "avif": {
       "thumbNative": "/images/optimized/bfa_1937_epw053358_trent_sanitary_works.thumb.7d4ee597.avif",
       "w480": "/images/optimized/bfa_1937_epw053358_trent_sanitary_works.480w.5baf0252.avif"
+    }
+  },
+  "bfa_1937_epw053359_broom_street_northwood.jpg": {
+    "width": 580,
+    "height": 483,
+    "profile": "photo",
+    "full": "/images/optimized/bfa_1937_epw053359_broom_street_northwood.full.85f50f62.webp",
+    "thumbNative": "/images/optimized/bfa_1937_epw053359_broom_street_northwood.thumb.dd48120b.webp",
+    "w480": "/images/optimized/bfa_1937_epw053359_broom_street_northwood.480w.6b52e3ea.webp",
+    "avif": {
+      "thumbNative": "/images/optimized/bfa_1937_epw053359_broom_street_northwood.thumb.8f15f6c6.avif",
+      "w480": "/images/optimized/bfa_1937_epw053359_broom_street_northwood.480w.10242e4e.avif"
+    }
+  },
+  "bfa_1938_epw058276_howard_pottery_cauldon_place_canal.jpg": {
+    "width": 580,
+    "height": 483,
+    "profile": "photo",
+    "full": "/images/optimized/bfa_1938_epw058276_howard_pottery_cauldon_place_canal.full.cb0fca09.webp",
+    "thumbNative": "/images/optimized/bfa_1938_epw058276_howard_pottery_cauldon_place_canal.thumb.5bd50f7a.webp",
+    "w480": "/images/optimized/bfa_1938_epw058276_howard_pottery_cauldon_place_canal.480w.7eab3837.webp",
+    "avif": {
+      "thumbNative": "/images/optimized/bfa_1938_epw058276_howard_pottery_cauldon_place_canal.thumb.8e5f6b20.avif",
+      "w480": "/images/optimized/bfa_1938_epw058276_howard_pottery_cauldon_place_canal.480w.a6cff042.avif"
+    }
+  },
+  "bfa_1938_epw058281_howard_pottery_caldon_canal_shelton.jpg": {
+    "width": 580,
+    "height": 484,
+    "profile": "photo",
+    "full": "/images/optimized/bfa_1938_epw058281_howard_pottery_caldon_canal_shelton.full.b5c5c766.webp",
+    "thumbNative": "/images/optimized/bfa_1938_epw058281_howard_pottery_caldon_canal_shelton.thumb.18864dcc.webp",
+    "w480": "/images/optimized/bfa_1938_epw058281_howard_pottery_caldon_canal_shelton.480w.2146a4c3.webp",
+    "avif": {
+      "thumbNative": "/images/optimized/bfa_1938_epw058281_howard_pottery_caldon_canal_shelton.thumb.f288d171.avif",
+      "w480": "/images/optimized/bfa_1938_epw058281_howard_pottery_caldon_canal_shelton.480w.73fb2901.avif"
+    }
+  },
+  "bfa_1946_eaw001875_sneyd_colliery_burslem.jpg": {
+    "width": 580,
+    "height": 543,
+    "profile": "photo",
+    "full": "/images/optimized/bfa_1946_eaw001875_sneyd_colliery_burslem.full.da2529c5.webp",
+    "thumbNative": "/images/optimized/bfa_1946_eaw001875_sneyd_colliery_burslem.thumb.e15efc8f.webp",
+    "w480": "/images/optimized/bfa_1946_eaw001875_sneyd_colliery_burslem.480w.530911a4.webp",
+    "avif": {
+      "thumbNative": "/images/optimized/bfa_1946_eaw001875_sneyd_colliery_burslem.thumb.fd99ff00.avif",
+      "w480": "/images/optimized/bfa_1946_eaw001875_sneyd_colliery_burslem.480w.b1e3223b.avif"
+    }
+  },
+  "bfa_1946_eaw001882_sneyd_colliery_environs_burslem.jpg": {
+    "width": 580,
+    "height": 537,
+    "profile": "photo",
+    "full": "/images/optimized/bfa_1946_eaw001882_sneyd_colliery_environs_burslem.full.f200ada6.webp",
+    "thumbNative": "/images/optimized/bfa_1946_eaw001882_sneyd_colliery_environs_burslem.thumb.6101451e.webp",
+    "w480": "/images/optimized/bfa_1946_eaw001882_sneyd_colliery_environs_burslem.480w.cba2cf6a.webp",
+    "avif": {
+      "thumbNative": "/images/optimized/bfa_1946_eaw001882_sneyd_colliery_environs_burslem.thumb.6c178b1c.avif",
+      "w480": "/images/optimized/bfa_1946_eaw001882_sneyd_colliery_environs_burslem.480w.6393143d.avif"
+    }
+  },
+  "bfa_1947_eaw008522_elder_earthenware_cobridge.jpg": {
+    "width": 580,
+    "height": 538,
+    "profile": "photo",
+    "full": "/images/optimized/bfa_1947_eaw008522_elder_earthenware_cobridge.full.cea51e11.webp",
+    "thumbNative": "/images/optimized/bfa_1947_eaw008522_elder_earthenware_cobridge.thumb.cac7cfe2.webp",
+    "w480": "/images/optimized/bfa_1947_eaw008522_elder_earthenware_cobridge.480w.9d615871.webp",
+    "avif": {
+      "thumbNative": "/images/optimized/bfa_1947_eaw008522_elder_earthenware_cobridge.thumb.6f258072.avif",
+      "w480": "/images/optimized/bfa_1947_eaw008522_elder_earthenware_cobridge.480w.15ed8cec.avif"
+    }
+  },
+  "bfa_1948_eaw013143_stoke_station_potteries_hartshill.jpg": {
+    "width": 580,
+    "height": 526,
+    "profile": "photo",
+    "full": "/images/optimized/bfa_1948_eaw013143_stoke_station_potteries_hartshill.full.05423a86.webp",
+    "thumbNative": "/images/optimized/bfa_1948_eaw013143_stoke_station_potteries_hartshill.thumb.cd306635.webp",
+    "w480": "/images/optimized/bfa_1948_eaw013143_stoke_station_potteries_hartshill.480w.d53e0370.webp",
+    "avif": {
+      "thumbNative": "/images/optimized/bfa_1948_eaw013143_stoke_station_potteries_hartshill.thumb.966da7a6.avif",
+      "w480": "/images/optimized/bfa_1948_eaw013143_stoke_station_potteries_hartshill.480w.25119479.avif"
+    }
+  },
+  "bfa_1951_eaw036096_trent_sanitary_works_canal.jpg": {
+    "width": 580,
+    "height": 616,
+    "profile": "photo",
+    "full": "/images/optimized/bfa_1951_eaw036096_trent_sanitary_works_canal.full.0ca4a169.webp",
+    "thumbNative": "/images/optimized/bfa_1951_eaw036096_trent_sanitary_works_canal.thumb.26440193.webp",
+    "w480": "/images/optimized/bfa_1951_eaw036096_trent_sanitary_works_canal.480w.c73b5aac.webp",
+    "avif": {
+      "thumbNative": "/images/optimized/bfa_1951_eaw036096_trent_sanitary_works_canal.thumb.d65c5f7a.avif",
+      "w480": "/images/optimized/bfa_1951_eaw036096_trent_sanitary_works_canal.480w.2025b7f0.avif"
+    }
+  },
+  "bfa_1951_eaw036099_trent_sanitary_works_environs.jpg": {
+    "width": 580,
+    "height": 616,
+    "profile": "photo",
+    "full": "/images/optimized/bfa_1951_eaw036099_trent_sanitary_works_environs.full.43353738.webp",
+    "thumbNative": "/images/optimized/bfa_1951_eaw036099_trent_sanitary_works_environs.thumb.6cb5beeb.webp",
+    "w480": "/images/optimized/bfa_1951_eaw036099_trent_sanitary_works_environs.480w.e4e10ffa.webp",
+    "avif": {
+      "thumbNative": "/images/optimized/bfa_1951_eaw036099_trent_sanitary_works_environs.thumb.8b69a549.avif",
+      "w480": "/images/optimized/bfa_1951_eaw036099_trent_sanitary_works_environs.480w.a5fe2079.avif"
+    }
+  },
+  "bfa_1951_eaw036100_trent_sanitary_works_hanley.jpg": {
+    "width": 580,
+    "height": 599,
+    "profile": "photo",
+    "full": "/images/optimized/bfa_1951_eaw036100_trent_sanitary_works_hanley.full.278b5468.webp",
+    "thumbNative": "/images/optimized/bfa_1951_eaw036100_trent_sanitary_works_hanley.thumb.4adb5d1e.webp",
+    "w480": "/images/optimized/bfa_1951_eaw036100_trent_sanitary_works_hanley.480w.56c5be06.webp",
+    "avif": {
+      "thumbNative": "/images/optimized/bfa_1951_eaw036100_trent_sanitary_works_hanley.thumb.27a42e1c.avif",
+      "w480": "/images/optimized/bfa_1951_eaw036100_trent_sanitary_works_hanley.480w.c0f5d301.avif"
+    }
+  },
+  "bfa_1951_eaw036102_imperial_pottery_hanley.jpg": {
+    "width": 580,
+    "height": 615,
+    "profile": "photo",
+    "full": "/images/optimized/bfa_1951_eaw036102_imperial_pottery_hanley.full.8169bbf4.webp",
+    "thumbNative": "/images/optimized/bfa_1951_eaw036102_imperial_pottery_hanley.thumb.bb80a479.webp",
+    "w480": "/images/optimized/bfa_1951_eaw036102_imperial_pottery_hanley.480w.1a2d9f07.webp",
+    "avif": {
+      "thumbNative": "/images/optimized/bfa_1951_eaw036102_imperial_pottery_hanley.thumb.b4328bef.avif",
+      "w480": "/images/optimized/bfa_1951_eaw036102_imperial_pottery_hanley.480w.422fdf6b.avif"
+    }
+  },
+  "bfa_1951_eaw036103_hanley_pottery_environs.jpg": {
+    "width": 580,
+    "height": 597,
+    "profile": "photo",
+    "full": "/images/optimized/bfa_1951_eaw036103_hanley_pottery_environs.full.aad88d9d.webp",
+    "thumbNative": "/images/optimized/bfa_1951_eaw036103_hanley_pottery_environs.thumb.98a45da9.webp",
+    "w480": "/images/optimized/bfa_1951_eaw036103_hanley_pottery_environs.480w.d427ee76.webp",
+    "avif": {
+      "thumbNative": "/images/optimized/bfa_1951_eaw036103_hanley_pottery_environs.thumb.0bb363a5.avif",
+      "w480": "/images/optimized/bfa_1951_eaw036103_hanley_pottery_environs.480w.25829748.avif"
+    }
+  },
+  "bfa_1951_eaw036104_hanley_pottery_bucknall_new_road.jpg": {
+    "width": 580,
+    "height": 616,
+    "profile": "photo",
+    "full": "/images/optimized/bfa_1951_eaw036104_hanley_pottery_bucknall_new_road.full.69eee217.webp",
+    "thumbNative": "/images/optimized/bfa_1951_eaw036104_hanley_pottery_bucknall_new_road.thumb.b3e84ec1.webp",
+    "w480": "/images/optimized/bfa_1951_eaw036104_hanley_pottery_bucknall_new_road.480w.550ad1ac.webp",
+    "avif": {
+      "thumbNative": "/images/optimized/bfa_1951_eaw036104_hanley_pottery_bucknall_new_road.thumb.566b33d0.avif",
+      "w480": "/images/optimized/bfa_1951_eaw036104_hanley_pottery_bucknall_new_road.480w.0dd45507.avif"
     }
   },
   "bfa_map_sj898477_coverage.png": {
@@ -3326,6 +3578,308 @@
       "w800": "/images/optimized/commons_2025_hanley_railway_station_site.800w.426ba334.avif",
       "w1200": "/images/optimized/commons_2025_hanley_railway_station_site.1200w.0f9bee28.avif",
       "w1600": "/images/optimized/commons_2025_hanley_railway_station_site.1600w.7f70e9c8.avif"
+    }
+  },
+  "crt_1890_1947_bw109_1_2_6_caldon_sheet1_shelton_hanley.png": {
+    "width": 600,
+    "height": 397,
+    "profile": "document-lossless",
+    "full": "/images/optimized/crt_1890_1947_bw109_1_2_6_caldon_sheet1_shelton_hanley.full.d94caeb0.webp",
+    "thumbNative": "/images/optimized/crt_1890_1947_bw109_1_2_6_caldon_sheet1_shelton_hanley.thumb.987728f5.webp",
+    "w480": "/images/optimized/crt_1890_1947_bw109_1_2_6_caldon_sheet1_shelton_hanley.480w.6cf5c552.webp",
+    "avif": {
+      "thumbNative": "/images/optimized/crt_1890_1947_bw109_1_2_6_caldon_sheet1_shelton_hanley.thumb.5675c662.avif",
+      "w480": "/images/optimized/crt_1890_1947_bw109_1_2_6_caldon_sheet1_shelton_hanley.480w.0c28304d.avif"
+    }
+  },
+  "crt_1890_1947_bw109_1_2_6_caldon_sheet2_hanley_bucknall.png": {
+    "width": 600,
+    "height": 395,
+    "profile": "document-lossless",
+    "full": "/images/optimized/crt_1890_1947_bw109_1_2_6_caldon_sheet2_hanley_bucknall.full.98500024.webp",
+    "thumbNative": "/images/optimized/crt_1890_1947_bw109_1_2_6_caldon_sheet2_hanley_bucknall.thumb.188699ea.webp",
+    "w480": "/images/optimized/crt_1890_1947_bw109_1_2_6_caldon_sheet2_hanley_bucknall.480w.d888fed5.webp",
+    "avif": {
+      "thumbNative": "/images/optimized/crt_1890_1947_bw109_1_2_6_caldon_sheet2_hanley_bucknall.thumb.05eb78de.avif",
+      "w480": "/images/optimized/crt_1890_1947_bw109_1_2_6_caldon_sheet2_hanley_bucknall.480w.eeb5954e.avif"
+    }
+  },
+  "crt_1890_1947_bw109_1_2_6_caldon_sheet3_milton.png": {
+    "width": 600,
+    "height": 393,
+    "profile": "document-lossless",
+    "full": "/images/optimized/crt_1890_1947_bw109_1_2_6_caldon_sheet3_milton.full.c4f80bee.webp",
+    "thumbNative": "/images/optimized/crt_1890_1947_bw109_1_2_6_caldon_sheet3_milton.thumb.21db2166.webp",
+    "w480": "/images/optimized/crt_1890_1947_bw109_1_2_6_caldon_sheet3_milton.480w.8ce95456.webp",
+    "avif": {
+      "thumbNative": "/images/optimized/crt_1890_1947_bw109_1_2_6_caldon_sheet3_milton.thumb.90960843.avif",
+      "w480": "/images/optimized/crt_1890_1947_bw109_1_2_6_caldon_sheet3_milton.480w.0eb446eb.avif"
+    }
+  },
+  "crt_1900_bw192_3_2_1_5_2_ivy_house_bridge.jpg": {
+    "width": 600,
+    "height": 402,
+    "profile": "photo",
+    "full": "/images/optimized/crt_1900_bw192_3_2_1_5_2_ivy_house_bridge.full.528f31d0.webp",
+    "thumbNative": "/images/optimized/crt_1900_bw192_3_2_1_5_2_ivy_house_bridge.thumb.70e0e295.webp",
+    "w480": "/images/optimized/crt_1900_bw192_3_2_1_5_2_ivy_house_bridge.480w.111f01e9.webp",
+    "avif": {
+      "thumbNative": "/images/optimized/crt_1900_bw192_3_2_1_5_2_ivy_house_bridge.thumb.ed9f6c9a.avif",
+      "w480": "/images/optimized/crt_1900_bw192_3_2_1_5_2_ivy_house_bridge.480w.c640b867.avif"
+    }
+  },
+  "crt_1905_d4099_2_cauldon_bridge_raising_section.png": {
+    "width": 600,
+    "height": 515,
+    "profile": "document-lossless",
+    "full": "/images/optimized/crt_1905_d4099_2_cauldon_bridge_raising_section.full.9b062640.webp",
+    "thumbNative": "/images/optimized/crt_1905_d4099_2_cauldon_bridge_raising_section.thumb.17bf0886.webp",
+    "w480": "/images/optimized/crt_1905_d4099_2_cauldon_bridge_raising_section.480w.53e52320.webp",
+    "avif": {
+      "thumbNative": "/images/optimized/crt_1905_d4099_2_cauldon_bridge_raising_section.thumb.efcda83e.avif",
+      "w480": "/images/optimized/crt_1905_d4099_2_cauldon_bridge_raising_section.480w.7972a6cc.avif"
+    }
+  },
+  "crt_1905_d4099_3_caldon_place_bridge_girder_plan.png": {
+    "width": 600,
+    "height": 308,
+    "profile": "document-lossless",
+    "full": "/images/optimized/crt_1905_d4099_3_caldon_place_bridge_girder_plan.full.db89abae.webp",
+    "thumbNative": "/images/optimized/crt_1905_d4099_3_caldon_place_bridge_girder_plan.thumb.f01e67bd.webp",
+    "w480": "/images/optimized/crt_1905_d4099_3_caldon_place_bridge_girder_plan.480w.0c5d89f5.webp",
+    "avif": {
+      "thumbNative": "/images/optimized/crt_1905_d4099_3_caldon_place_bridge_girder_plan.thumb.4aed0a88.avif",
+      "w480": "/images/optimized/crt_1905_d4099_3_caldon_place_bridge_girder_plan.480w.6bad9f12.avif"
+    }
+  },
+  "crt_1950s_r2768_caldon_canal_milton.jpg": {
+    "width": 600,
+    "height": 372,
+    "profile": "photo",
+    "full": "/images/optimized/crt_1950s_r2768_caldon_canal_milton.full.754e0eb8.webp",
+    "thumbNative": "/images/optimized/crt_1950s_r2768_caldon_canal_milton.thumb.355bdd42.webp",
+    "w480": "/images/optimized/crt_1950s_r2768_caldon_canal_milton.480w.adc4d1fe.webp",
+    "avif": {
+      "thumbNative": "/images/optimized/crt_1950s_r2768_caldon_canal_milton.thumb.76fb8e87.avif",
+      "w480": "/images/optimized/crt_1950s_r2768_caldon_canal_milton.480w.b6c00d71.avif"
+    }
+  },
+  "crt_1954_bw192_3_2_1_30_124_ivy_house_lift_bridge.jpg": {
+    "width": 600,
+    "height": 399,
+    "profile": "photo",
+    "full": "/images/optimized/crt_1954_bw192_3_2_1_30_124_ivy_house_lift_bridge.full.6afc485a.webp",
+    "thumbNative": "/images/optimized/crt_1954_bw192_3_2_1_30_124_ivy_house_lift_bridge.thumb.49c536cd.webp",
+    "w480": "/images/optimized/crt_1954_bw192_3_2_1_30_124_ivy_house_lift_bridge.480w.66e452ec.webp",
+    "avif": {
+      "thumbNative": "/images/optimized/crt_1954_bw192_3_2_1_30_124_ivy_house_lift_bridge.thumb.30c44a2b.avif",
+      "w480": "/images/optimized/crt_1954_bw192_3_2_1_30_124_ivy_house_lift_bridge.480w.ef99ea5e.avif"
+    }
+  },
+  "crt_1954_bw192_3_2_1_5_15_railway_swing_bridge.jpg": {
+    "width": 600,
+    "height": 401,
+    "profile": "photo",
+    "full": "/images/optimized/crt_1954_bw192_3_2_1_5_15_railway_swing_bridge.full.a9b5c862.webp",
+    "thumbNative": "/images/optimized/crt_1954_bw192_3_2_1_5_15_railway_swing_bridge.thumb.8f5419d6.webp",
+    "w480": "/images/optimized/crt_1954_bw192_3_2_1_5_15_railway_swing_bridge.480w.ec03080c.webp",
+    "avif": {
+      "thumbNative": "/images/optimized/crt_1954_bw192_3_2_1_5_15_railway_swing_bridge.thumb.ffd34fce.avif",
+      "w480": "/images/optimized/crt_1954_bw192_3_2_1_5_15_railway_swing_bridge.480w.ffbc4cf7.avif"
+    }
+  },
+  "crt_1954_bw192_3_2_1_5_16_inspection_boat_vide.jpg": {
+    "width": 600,
+    "height": 400,
+    "profile": "photo",
+    "full": "/images/optimized/crt_1954_bw192_3_2_1_5_16_inspection_boat_vide.full.0b979e12.webp",
+    "thumbNative": "/images/optimized/crt_1954_bw192_3_2_1_5_16_inspection_boat_vide.thumb.24ac9b8c.webp",
+    "w480": "/images/optimized/crt_1954_bw192_3_2_1_5_16_inspection_boat_vide.480w.dd721510.webp",
+    "avif": {
+      "thumbNative": "/images/optimized/crt_1954_bw192_3_2_1_5_16_inspection_boat_vide.thumb.2a90eae3.avif",
+      "w480": "/images/optimized/crt_1954_bw192_3_2_1_5_16_inspection_boat_vide.480w.279d3723.avif"
+    }
+  },
+  "crt_1954_bw192_3_2_1_5_20_caldon_canal_milestone.jpg": {
+    "width": 393,
+    "height": 600,
+    "profile": "photo",
+    "full": "/images/optimized/crt_1954_bw192_3_2_1_5_20_caldon_canal_milestone.full.4f44d8be.webp",
+    "thumbNative": "/images/optimized/crt_1954_bw192_3_2_1_5_20_caldon_canal_milestone.thumb.013ebaea.webp",
+    "avif": {
+      "thumbNative": "/images/optimized/crt_1954_bw192_3_2_1_5_20_caldon_canal_milestone.thumb.5fcce2eb.avif"
+    }
+  },
+  "crt_1954_bw192_3_2_1_5_24_river_trent_bucknall.jpg": {
+    "width": 600,
+    "height": 399,
+    "profile": "photo",
+    "full": "/images/optimized/crt_1954_bw192_3_2_1_5_24_river_trent_bucknall.full.57abbdfe.webp",
+    "thumbNative": "/images/optimized/crt_1954_bw192_3_2_1_5_24_river_trent_bucknall.thumb.c82a18ec.webp",
+    "w480": "/images/optimized/crt_1954_bw192_3_2_1_5_24_river_trent_bucknall.480w.56ba1cfa.webp",
+    "avif": {
+      "thumbNative": "/images/optimized/crt_1954_bw192_3_2_1_5_24_river_trent_bucknall.thumb.4a9dfb66.avif",
+      "w480": "/images/optimized/crt_1954_bw192_3_2_1_5_24_river_trent_bucknall.480w.a9503904.avif"
+    }
+  },
+  "crt_1954_bw192_3_2_1_5_25_river_trent_bucknall_valley.jpg": {
+    "width": 600,
+    "height": 399,
+    "profile": "photo",
+    "full": "/images/optimized/crt_1954_bw192_3_2_1_5_25_river_trent_bucknall_valley.full.b7cd5237.webp",
+    "thumbNative": "/images/optimized/crt_1954_bw192_3_2_1_5_25_river_trent_bucknall_valley.thumb.d9eb5f4f.webp",
+    "w480": "/images/optimized/crt_1954_bw192_3_2_1_5_25_river_trent_bucknall_valley.480w.687770ac.webp",
+    "avif": {
+      "thumbNative": "/images/optimized/crt_1954_bw192_3_2_1_5_25_river_trent_bucknall_valley.thumb.1cffc8ff.avif",
+      "w480": "/images/optimized/crt_1954_bw192_3_2_1_5_25_river_trent_bucknall_valley.480w.521d7da1.avif"
+    }
+  },
+  "crt_1954_bw192_3_2_1_5_9_british_aluminium_bridge.jpg": {
+    "width": 600,
+    "height": 400,
+    "profile": "photo",
+    "full": "/images/optimized/crt_1954_bw192_3_2_1_5_9_british_aluminium_bridge.full.66744ad7.webp",
+    "thumbNative": "/images/optimized/crt_1954_bw192_3_2_1_5_9_british_aluminium_bridge.thumb.8fd33074.webp",
+    "w480": "/images/optimized/crt_1954_bw192_3_2_1_5_9_british_aluminium_bridge.480w.74304dfa.webp",
+    "avif": {
+      "thumbNative": "/images/optimized/crt_1954_bw192_3_2_1_5_9_british_aluminium_bridge.thumb.4d7c57ed.avif",
+      "w480": "/images/optimized/crt_1954_bw192_3_2_1_5_9_british_aluminium_bridge.480w.376862ef.avif"
+    }
+  },
+  "crt_1962_bw200_1_18_10_foxley_milton_1.jpg": {
+    "width": 414,
+    "height": 600,
+    "profile": "photo",
+    "full": "/images/optimized/crt_1962_bw200_1_18_10_foxley_milton_1.full.ac4d7774.webp",
+    "thumbNative": "/images/optimized/crt_1962_bw200_1_18_10_foxley_milton_1.thumb.fd0f415c.webp",
+    "avif": {
+      "thumbNative": "/images/optimized/crt_1962_bw200_1_18_10_foxley_milton_1.thumb.3b1f1001.avif"
+    }
+  },
+  "crt_1962_bw200_1_18_10_foxley_milton_2.jpg": {
+    "width": 396,
+    "height": 600,
+    "profile": "photo",
+    "full": "/images/optimized/crt_1962_bw200_1_18_10_foxley_milton_2.full.b12b5abe.webp",
+    "thumbNative": "/images/optimized/crt_1962_bw200_1_18_10_foxley_milton_2.thumb.10ebe2a5.webp",
+    "avif": {
+      "thumbNative": "/images/optimized/crt_1962_bw200_1_18_10_foxley_milton_2.thumb.33064eb5.avif"
+    }
+  },
+  "crt_1962_bw200_1_18_10_foxley_milton_3.jpg": {
+    "width": 600,
+    "height": 394,
+    "profile": "photo",
+    "full": "/images/optimized/crt_1962_bw200_1_18_10_foxley_milton_3.full.7e81fbfd.webp",
+    "thumbNative": "/images/optimized/crt_1962_bw200_1_18_10_foxley_milton_3.thumb.6b2624a8.webp",
+    "w480": "/images/optimized/crt_1962_bw200_1_18_10_foxley_milton_3.480w.60116599.webp",
+    "avif": {
+      "thumbNative": "/images/optimized/crt_1962_bw200_1_18_10_foxley_milton_3.thumb.5b66ce53.avif",
+      "w480": "/images/optimized/crt_1962_bw200_1_18_10_foxley_milton_3.480w.cd180ae8.avif"
+    }
+  },
+  "crt_1962_bw200_1_18_10_foxley_milton_4.jpg": {
+    "width": 600,
+    "height": 387,
+    "profile": "photo",
+    "full": "/images/optimized/crt_1962_bw200_1_18_10_foxley_milton_4.full.08becc70.webp",
+    "thumbNative": "/images/optimized/crt_1962_bw200_1_18_10_foxley_milton_4.thumb.7e161592.webp",
+    "w480": "/images/optimized/crt_1962_bw200_1_18_10_foxley_milton_4.480w.9ece443d.webp",
+    "avif": {
+      "thumbNative": "/images/optimized/crt_1962_bw200_1_18_10_foxley_milton_4.thumb.b4f513af.avif",
+      "w480": "/images/optimized/crt_1962_bw200_1_18_10_foxley_milton_4.480w.f0b12aef.avif"
+    }
+  },
+  "crt_1969_bw200_1_18_12_etruria_junction_1.jpg": {
+    "width": 600,
+    "height": 432,
+    "profile": "photo",
+    "full": "/images/optimized/crt_1969_bw200_1_18_12_etruria_junction_1.full.0b341542.webp",
+    "thumbNative": "/images/optimized/crt_1969_bw200_1_18_12_etruria_junction_1.thumb.2a5017e0.webp",
+    "w480": "/images/optimized/crt_1969_bw200_1_18_12_etruria_junction_1.480w.66fd185f.webp",
+    "avif": {
+      "thumbNative": "/images/optimized/crt_1969_bw200_1_18_12_etruria_junction_1.thumb.138f0b08.avif",
+      "w480": "/images/optimized/crt_1969_bw200_1_18_12_etruria_junction_1.480w.86e9f6aa.avif"
+    }
+  },
+  "crt_1969_bw200_1_18_12_etruria_junction_2.jpg": {
+    "width": 436,
+    "height": 600,
+    "profile": "photo",
+    "full": "/images/optimized/crt_1969_bw200_1_18_12_etruria_junction_2.full.7e7ba52f.webp",
+    "thumbNative": "/images/optimized/crt_1969_bw200_1_18_12_etruria_junction_2.thumb.7a9ec28e.webp",
+    "avif": {
+      "thumbNative": "/images/optimized/crt_1969_bw200_1_18_12_etruria_junction_2.thumb.97c7bb81.avif"
+    }
+  },
+  "crt_1969_bw200_1_52_1_43_etruria_staircase_locks.jpg": {
+    "width": 419,
+    "height": 600,
+    "profile": "photo",
+    "full": "/images/optimized/crt_1969_bw200_1_52_1_43_etruria_staircase_locks.full.1239557d.webp",
+    "thumbNative": "/images/optimized/crt_1969_bw200_1_52_1_43_etruria_staircase_locks.thumb.4479c599.webp",
+    "avif": {
+      "thumbNative": "/images/optimized/crt_1969_bw200_1_52_1_43_etruria_staircase_locks.thumb.136993d0.avif"
+    }
+  },
+  "crt_1971_bw200_1_18_16_milton_pottery_factory.jpg": {
+    "width": 600,
+    "height": 419,
+    "profile": "photo",
+    "full": "/images/optimized/crt_1971_bw200_1_18_16_milton_pottery_factory.full.b01ad52c.webp",
+    "thumbNative": "/images/optimized/crt_1971_bw200_1_18_16_milton_pottery_factory.thumb.81964563.webp",
+    "w480": "/images/optimized/crt_1971_bw200_1_18_16_milton_pottery_factory.480w.91c7f847.webp",
+    "avif": {
+      "thumbNative": "/images/optimized/crt_1971_bw200_1_18_16_milton_pottery_factory.thumb.41b6a427.avif",
+      "w480": "/images/optimized/crt_1971_bw200_1_18_16_milton_pottery_factory.480w.652dfa9a.avif"
+    }
+  },
+  "crt_1971_bw200_1_18_18_foxley_lift_bridge_1.jpg": {
+    "width": 600,
+    "height": 385,
+    "profile": "photo",
+    "full": "/images/optimized/crt_1971_bw200_1_18_18_foxley_lift_bridge_1.full.cfc1e4cd.webp",
+    "thumbNative": "/images/optimized/crt_1971_bw200_1_18_18_foxley_lift_bridge_1.thumb.d6d9b6fb.webp",
+    "w480": "/images/optimized/crt_1971_bw200_1_18_18_foxley_lift_bridge_1.480w.cf70b91c.webp",
+    "avif": {
+      "thumbNative": "/images/optimized/crt_1971_bw200_1_18_18_foxley_lift_bridge_1.thumb.20349576.avif",
+      "w480": "/images/optimized/crt_1971_bw200_1_18_18_foxley_lift_bridge_1.480w.897ddf26.avif"
+    }
+  },
+  "crt_1971_bw200_1_18_18_foxley_lift_bridge_2.jpg": {
+    "width": 600,
+    "height": 443,
+    "profile": "photo",
+    "full": "/images/optimized/crt_1971_bw200_1_18_18_foxley_lift_bridge_2.full.b7cfa411.webp",
+    "thumbNative": "/images/optimized/crt_1971_bw200_1_18_18_foxley_lift_bridge_2.thumb.18be9a60.webp",
+    "w480": "/images/optimized/crt_1971_bw200_1_18_18_foxley_lift_bridge_2.480w.5ddbb104.webp",
+    "avif": {
+      "thumbNative": "/images/optimized/crt_1971_bw200_1_18_18_foxley_lift_bridge_2.thumb.1d808bba.avif",
+      "w480": "/images/optimized/crt_1971_bw200_1_18_18_foxley_lift_bridge_2.480w.59d4c71f.avif"
+    }
+  },
+  "crt_1973_bw192_3_2_1_5_1_engine_lock_restoration.jpg": {
+    "width": 600,
+    "height": 402,
+    "profile": "photo",
+    "full": "/images/optimized/crt_1973_bw192_3_2_1_5_1_engine_lock_restoration.full.8ddc4e8f.webp",
+    "thumbNative": "/images/optimized/crt_1973_bw192_3_2_1_5_1_engine_lock_restoration.thumb.62f0f07c.webp",
+    "w480": "/images/optimized/crt_1973_bw192_3_2_1_5_1_engine_lock_restoration.480w.faa1e0cb.webp",
+    "avif": {
+      "thumbNative": "/images/optimized/crt_1973_bw192_3_2_1_5_1_engine_lock_restoration.thumb.292d8a6e.avif",
+      "w480": "/images/optimized/crt_1973_bw192_3_2_1_5_1_engine_lock_restoration.480w.3ad887b3.avif"
+    }
+  },
+  "crt_1998_crt_mor_2_19_caldon_canal_railway_bridge.jpg": {
+    "width": 600,
+    "height": 397,
+    "profile": "photo",
+    "full": "/images/optimized/crt_1998_crt_mor_2_19_caldon_canal_railway_bridge.full.9039bbba.webp",
+    "thumbNative": "/images/optimized/crt_1998_crt_mor_2_19_caldon_canal_railway_bridge.thumb.fe552ee6.webp",
+    "w480": "/images/optimized/crt_1998_crt_mor_2_19_caldon_canal_railway_bridge.480w.66b1e4b6.webp",
+    "avif": {
+      "thumbNative": "/images/optimized/crt_1998_crt_mor_2_19_caldon_canal_railway_bridge.thumb.8ef6583b.avif",
+      "w480": "/images/optimized/crt_1998_crt_mor_2_19_caldon_canal_railway_bridge.480w.65acdc12.avif"
     }
   },
   "epc_962_leek_road.png": {

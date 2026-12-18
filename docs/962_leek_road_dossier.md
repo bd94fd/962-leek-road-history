@@ -191,7 +191,7 @@ Comparing `962`'s neighbours documents the Edwardian terrace fabric (note that `
   - **`964 Leek Road`** (next door): [OnTheMarket `12615548`](https://www.onthemarket.com/details/12615548/)
 
 ### D. Newly Verified Public-Domain OS Maps & CC BY-SA Corridor Photographs (Wikimedia Commons)
-Added alongside the existing archive images with full structured provenance (<!-- sync:image-count:start -->**384 verified images total**<!-- sync:image-count:end --> across the archive, <!-- sync:section-4d-summary:start -->including **206 entries** in `src/data/commonsSources.json`, **105 entries** in `src/data/pastTrackSources.json`, and **230 numbered credits** below<!-- sync:section-4d-summary:end -->):
+Added alongside the existing archive images with full structured provenance (<!-- sync:image-count:start -->**431 verified images total**<!-- sync:image-count:end --> across the archive, <!-- sync:section-4d-summary:start -->including **206 entries** in `src/data/commonsSources.json`, **105 entries** in `src/data/pastTrackSources.json`, and **230 numbered credits** below<!-- sync:section-4d-summary:end -->):
 
 <!-- sync:section-4d-credits:start -->
 1. **1836 Ordnance Survey Drawing — City of Stoke-on-Trent (OSD 346, pre-railway Bucknall & Hanley corridor)** — Henry Stevens (Draughtsman), Open Government Licence v1.0 ([Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Ordnance_Survey_Drawings_-_City_Of_Stoke_On_Trent_(OSD_346).jpg) | [Open Government Licence v1.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/1/)).
@@ -1421,6 +1421,100 @@ Before Trent Terrace was built around 1900–1910, the narrow valley strip betwe
 ![July 2001 Steve Birks side elevation photograph of St Mary the Virgin Parish Church and churchyard, Bucknall](../public/images/potteries_2001_st_mary_church_bucknall_side.jpg)
 <!-- slide -->
 ![c.2001 ThePotteries.org record of Bucknall Methodist Church, Chapel Street (1992 photograph by Sean Simms, archived August 2001 by Steve Birks)](../public/images/potteries_2001_bucknall_methodist_church_chapel_st.jpg)
+<!-- slide -->
+![Ivy House Bridge on the Caldon Canal, c.1900, showing a stone-laden knobstick narrowboat in the foreground and a wharf crane with counterweight beyond the bridge (BW192/3/2/1/5/2)](../public/images/crt_1900_bw192_3_2_1_5_2_ivy_house_bridge.jpg)
+<!-- slide -->
+![Ivy House wooden lift bridge (Bridge No. 11) on the Caldon Branch of the Trent and Mersey Canal shown semi-lifted during the 19 September 1954 inspection (BW192/3/2/1/30/124)](../public/images/crt_1954_bw192_3_2_1_30_124_ivy_house_lift_bridge.jpg)
+<!-- slide -->
+![River Trent valley viewed from the Caldon Canal towpath at Bucknall on 19 September 1954, showing houses and industrial works across the valley (catalogued under the original typo 'Buckland', BW192/3/2/1/5/24)](../public/images/crt_1954_bw192_3_2_1_5_24_river_trent_bucknall.jpg)
+<!-- slide -->
+![Meandering River Trent seen from the Caldon Canal towpath at Bucknall on 19 September 1954 (indexed under the original 'Buckland' catalogue typo, BW192/3/2/1/5/25)](../public/images/crt_1954_bw192_3_2_1_5_25_river_trent_bucknall_valley.jpg)
+<!-- slide -->
+![Cast-iron Caldon Canal milestone reading 'Etruria 3 Miles' and 'Uttoxeter 17 Miles' in the Botany Bay / Bucknall reach, photographed on 19 September 1954 (BW192/3/2/1/5/20)](../public/images/crt_1954_bw192_3_2_1_5_20_caldon_canal_milestone.jpg)
+<!-- slide -->
+![British Aluminium Bridge spanning the Caldon Canal beside the Milton rolling-mills industrial frontage on 19 September 1954 (BW192/3/2/1/5/9)](../public/images/crt_1954_bw192_3_2_1_5_9_british_aluminium_bridge.jpg)
+<!-- slide -->
+![Railway swing bridge across the Caldon Canal operated by canal staff during the 19 September 1954 inspection, with a second bridge visible beyond (BW192/3/2/1/5/15)](../public/images/crt_1954_bw192_3_2_1_5_15_railway_swing_bridge.jpg)
+<!-- slide -->
+![British Waterways inspection launch 'Vide' with four officials aboard approaching a bridge on the Caldon Canal on 19 September 1954 (BW192/3/2/1/5/16)](../public/images/crt_1954_bw192_3_2_1_5_16_inspection_boat_vide.jpg)
+<!-- slide -->
+![Caldon Canal at Foxley Bridge and Milton Bridge No. 18 (Whitsun 1962, plate 1 of 4), showing canalside cottages and approaches (BW200/1/18/10)](../public/images/crt_1962_bw200_1_18_10_foxley_milton_1.jpg)
+<!-- slide -->
+![Caldon Canal at Foxley Bridge and Milton Bridge No. 18 (Whitsun 1962, plate 2 of 4), documenting canalside shops and housing along the Milton reach (BW200/1/18/10)](../public/images/crt_1962_bw200_1_18_10_foxley_milton_2.jpg)
+<!-- slide -->
+![Caldon Canal at Foxley Lift Bridge No. 17 (Whitsun 1962, plate 3 of 4), showing the pre-restoration lift bridge structure and towpath (BW200/1/18/10)](../public/images/crt_1962_bw200_1_18_10_foxley_milton_3.jpg)
+<!-- slide -->
+![Caldon Canal at Foxley Lift Bridge No. 17 and Milton reach (Whitsun 1962, plate 4 of 4, BW200/1/18/10)](../public/images/crt_1962_bw200_1_18_10_foxley_milton_4.jpg)
+<!-- slide -->
+![Canalside Milton Pottery Factory beside the Caldon Canal at Milton, photographed in June 1971 prior to full canal restoration (BW200/1/18/16)](../public/images/crt_1971_bw200_1_18_16_milton_pottery_factory.jpg)
+<!-- slide -->
+![Foxley wooden lift bridge on the Caldon Canal, June 1971 (plate 1 of 2, BW200/1/18/18)](../public/images/crt_1971_bw200_1_18_18_foxley_lift_bridge_1.jpg)
+<!-- slide -->
+![Foxley wooden lift bridge on the Caldon Canal, June 1971 (plate 2 of 2), alternate towpath elevation (BW200/1/18/18)](../public/images/crt_1971_bw200_1_18_18_foxley_lift_bridge_2.jpg)
+<!-- slide -->
+![Sir Frank Price lowering a new lock gate into Engine Lock, c.1973, marking the official launch of the Caldon Canal restoration (BW192/3/2/1/5/1)](../public/images/crt_1973_bw192_3_2_1_5_1_engine_lock_restoration.jpg)
+<!-- slide -->
+![Caldon Canal at Etruria Junction in 1969 (plate 1), documenting the western terminus before the 1970s restoration (BW200/1/18/12)](../public/images/crt_1969_bw200_1_18_12_etruria_junction_1.jpg)
+<!-- slide -->
+![Caldon Canal at Etruria Junction in 1969 (plate 2), showing the canal closure notice, milepost, and staircase lock approach (BW200/1/18/12)](../public/images/crt_1969_bw200_1_18_12_etruria_junction_2.jpg)
+<!-- slide -->
+![Etruria staircase locks on the Caldon Canal in 1969, showing the lower chamber, adjoining factories, and overhead girder bridge (BW200/1/52/1/43)](../public/images/crt_1969_bw200_1_52_1_43_etruria_staircase_locks.jpg)
+<!-- slide -->
+![Caldon Canal main line at Milton from the Michael Ware waterways collection, c.1950s (CRT ref. R2768)](../public/images/crt_1950s_r2768_caldon_canal_milton.jpg)
+<!-- slide -->
+![Restored Caldon Canal passing beneath an abandoned mineral railway bridge, c.1998 — reversing the 19th-century rail-over-canal rivalry (CRT/MOR/2/19)](../public/images/crt_1998_crt_mor_2_19_caldon_canal_railway_bridge.jpg)
+<!-- slide -->
+![North Staffordshire Railway engineering cross-section drawing for the reconstruction of Caldon Place Canal Bridge, September 1905, detailing wrought-iron girders at 1 inch to 1 foot (D4099.3)](../public/images/crt_1905_d4099_3_caldon_place_bridge_girder_plan.png)
+<!-- slide -->
+![County Borough of Hanley section drawing of Cauldon Bridge Raising dated 29 September 1905, showing road levels before and after raising and tram rails from Chatham Street to Cemetery Road (D4099.2)](../public/images/crt_1905_d4099_2_cauldon_bridge_raising_section.png)
+<!-- slide -->
+![North Staffordshire Railway Trent & Mersey Canal Caldon Branch Plan Sheet No. 1 (1890–1947), mapping the canal from Etruria through Shelton and Hanley with later property annotations (BW109/1/2/6)](../public/images/crt_1890_1947_bw109_1_2_6_caldon_sheet1_shelton_hanley.png)
+<!-- slide -->
+![North Staffordshire Railway Trent & Mersey Canal Caldon Branch Plan Sheet No. 2 (1890–1947), covering Hanley, Ivy House, Bucknall, and Abbey Hulton directly adjacent to 962 Leek Road (BW109/1/2/6)](../public/images/crt_1890_1947_bw109_1_2_6_caldon_sheet2_hanley_bucknall.png)
+<!-- slide -->
+![North Staffordshire Railway Trent & Mersey Canal Caldon Branch Plan Sheet No. 3 (1890–1947), covering Norton-in-the-Moors, Foxley, and Milton crossroads (BW109/1/2/6)](../public/images/crt_1890_1947_bw109_1_2_6_caldon_sheet3_milton.png)
+<!-- slide -->
+![Britain from Above 18 May 1951 EAW036100 post-war aerial of Trent Sanitary Works, Joiners Square, and the Caldon Canal corridor (SJ889470 — easternmost Aerofilms coverage; no Aerofilms coverage exists east of Easting 389000)](../public/images/bfa_1951_eaw036100_trent_sanitary_works_hanley.jpg)
+<!-- slide -->
+![Britain from Above 18 May 1951 EAW036099 post-war aerial of Trent Sanitary Works and Bucknall New Road industrial environs, Hanley (SJ889470; no Aerofilms coverage east of Easting 389000)](../public/images/bfa_1951_eaw036099_trent_sanitary_works_environs.jpg)
+<!-- slide -->
+![Britain from Above 18 May 1951 EAW036096 post-war aerial of Trent Sanitary Works, Joiners Square, and the Caldon Canal basin, Hanley (SJ889470; eastern edge of Aerofilms coverage west of Easting 389000)](../public/images/bfa_1951_eaw036096_trent_sanitary_works_canal.jpg)
+<!-- slide -->
+![Britain from Above 18 May 1951 EAW036104 post-war aerial of Hanley Pottery and Bucknall New Road environs, Hanley (SJ888471)](../public/images/bfa_1951_eaw036104_hanley_pottery_bucknall_new_road.jpg)
+<!-- slide -->
+![Britain from Above 18 May 1951 EAW036103 post-war aerial of Hanley Pottery and surrounding industrial streets, Hanley (SJ888471)](../public/images/bfa_1951_eaw036103_hanley_pottery_environs.jpg)
+<!-- slide -->
+![Britain from Above 18 May 1951 EAW036102 post-war aerial of the Imperial Pottery (Earthenware) and Caldon Canal environs, Hanley (SJ888469)](../public/images/bfa_1951_eaw036102_imperial_pottery_hanley.jpg)
+<!-- slide -->
+![Britain from Above 12 July 1946 EAW001875 post-war aerial of Sneyd Colliery and Brick Works, Burslem, looking from the south across the North Staffordshire coalfield (SJ877494)](../public/images/bfa_1946_eaw001875_sneyd_colliery_burslem.jpg)
+<!-- slide -->
+![Britain from Above 12 July 1946 EAW001882 post-war aerial of Sneyd Colliery, Brick Works, and surrounding northern Potteries corridor, Burslem (SJ876498)](../public/images/bfa_1946_eaw001882_sneyd_colliery_environs_burslem.jpg)
+<!-- slide -->
+![Britain from Above 22 July 1947 EAW008522 post-war aerial of the Elder Earthenware Works and Greyhound Racing Track, Cobridge (SJ876488)](../public/images/bfa_1947_eaw008522_elder_earthenware_cobridge.jpg)
+<!-- slide -->
+![Britain from Above 4 February 1948 EAW013143 post-war aerial of Stoke-on-Trent railway station and the Potteries from the north-east (SJ878456)](../public/images/bfa_1948_eaw013143_stoke_station_potteries_hartshill.jpg)
+<!-- slide -->
+![Britain from Above 30 May 1937 EPW053359 interwar aerial of pottery works around Broom Street and residential terraces in Northwood, immediately west of 962 Leek Road (SJ886480)](../public/images/bfa_1937_epw053359_broom_street_northwood.jpg)
+<!-- slide -->
+![Britain from Above 30 May 1937 EPW053356 interwar aerial of Fountain Square, Upper Market Square, and central Hanley (SJ884476)](../public/images/bfa_1937_epw053356_fountain_square_hanley.jpg)
+<!-- slide -->
+![Britain from Above 30 May 1937 EPW053355 interwar aerial of the Old Recreation Ground (Port Vale Football Ground) and surroundings, Hanley (SJ883479)](../public/images/bfa_1937_epw053355_port_vale_ground_hanley.jpg)
+<!-- slide -->
+![Britain from Above August 1933 EPW042665 interwar aerial of Westwood and New Mills (Flint and Stone) beside the Caldon Canal, Hanley (SJ886467)](../public/images/bfa_1933_epw042665_westwood_new_mills_caldon_canal.jpg)
+<!-- slide -->
+![Britain from Above August 1933 EPW042670 interwar aerial of Stoke-on-Trent Corporation Electricity Works and flint and stone mills beside the Caldon Canal, Hanley (SJ887465)](../public/images/bfa_1933_epw042670_electricity_works_flint_mills_caldon_canal.jpg)
+<!-- slide -->
+![Britain from Above August 1933 EPW042668 interwar aerial of Central Mill (Flint and Stone) beside the Caldon Canal corridor, Hanley (SJ887464)](../public/images/bfa_1933_epw042668_central_flint_mill_hanley.jpg)
+<!-- slide -->
+![Britain from Above 18 June 1929 EPW027585 interwar aerial of Market Square, Fountain Square, and Lloyds Bank in central Hanley (SJ884477)](../public/images/bfa_1929_epw027585_market_square_fountain_square_hanley.jpg)
+<!-- slide -->
+![Britain from Above July 1931 EPW036111 interwar aerial of Hanley Park, the Caldon Canal, and surrounding potteries from the south-west (SJ882466)](../public/images/bfa_1931_epw036111_hanley_park_south_west.jpg)
+<!-- slide -->
+![Britain from Above July 1929 EPW028008 interwar aerial of Hanley Park and the Caldon Canal corridor, Shelton (SJ882464)](../public/images/bfa_1929_epw028008_hanley_park_shelton.jpg)
+<!-- slide -->
+![Britain from Above 22 July 1938 EPW058276 interwar aerial of Howard Pottery, the Caldon Canal, and Cauldon Place China and Earthenware Manufactory, Shelton (SJ879465)](../public/images/bfa_1938_epw058276_howard_pottery_cauldon_place_canal.jpg)
+<!-- slide -->
+![Britain from Above 22 July 1938 EPW058281 interwar aerial of Howard Pottery, the Caldon Canal, and Shelton industrial environs (SJ879465)](../public/images/bfa_1938_epw058281_howard_pottery_caldon_canal_shelton.jpg)
 ````
 
 *(Note: Past Track `38374`, Bucknall & Northwood Station looking south towards Berry Hill spoil tip, is embedded in Section 4A item 5.)*

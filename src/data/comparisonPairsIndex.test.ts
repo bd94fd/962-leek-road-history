@@ -38,7 +38,7 @@ describe('comparisonPairsIndex', () => {
     }
 
     // Explicit first-match and multi-pair checks for duplicate landmarkIds
-    expect(COMPARISON_PAIRS).toHaveLength(31);
+    expect(COMPARISON_PAIRS).toHaveLength(33);
     expect(COMPARISON_PAIR_ID_BY_LANDMARK['962-leek-road']).toBe('trent-terrace-facade');
     expect(findComparisonIdsForLandmark('962-leek-road')).toEqual([
       'trent-terrace-facade',

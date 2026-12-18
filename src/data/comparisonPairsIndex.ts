@@ -74,7 +74,11 @@ export const COMPARISON_PAIR_IDS_BY_LANDMARK: Readonly<Record<string, readonly s
   'cauldon-canal': ['hanley-park-caldon-canal'],
   'the-foxley-milton': ['milton-bridge-no18-caldon-canal'],
   'leek-road-corridor-south-2014': ['lichfield-street-joiners-square-canal'],
-  'limekiln-bank-1950s-aerial': ['bucknall-new-road-hanley'],
+  'limekiln-bank-1950s-aerial': [
+    'bucknall-new-road-hanley',
+    'trent-sanitary-works-1931-1951-aerials',
+    'bucknall-new-road-hanley-pottery-1937-1951',
+  ],
 };
 
 /**
@@ -114,6 +118,8 @@ export const COMPARISON_PAIR_SHORT_LABELS: Readonly<Record<string, string>> = {
   'millrise-road-milton': 'Millrise Road, Milton',
   'lichfield-street-joiners-square-canal': 'Lichfield St & Kilns',
   'bucknall-new-road-hanley': 'Bucknall New Road',
+  'trent-sanitary-works-1931-1951-aerials': 'Trent Sanitary Works (1931/37 vs 1951)',
+  'bucknall-new-road-hanley-pottery-1937-1951': 'Hanley Pottery & Bucknall New Rd (1937 vs 1951)',
 };
 
 /**

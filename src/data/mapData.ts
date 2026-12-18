@@ -827,7 +827,27 @@ const RAW_MAP_LANDMARKS: readonly RawMapLandmark[] = [
     era: '1777–2026',
     summary:
       'Historic Trent & Mersey branch canal running parallel to the Leek Road industrial corridor through Hanley, Northwood, and Bucknall, documented in Staffs RO D3191/1/2 (early 19th-century plan) and TNA COU 1/231 (1963–1964 closure and preservation file).',
-    sourceIds: ['sro_d3191_1_2', 'tna_cou1_231', 'vch_staffs_vol8', 'thepotteries_goodwin'],
+    sourceIds: [
+      'sro_d3191_1_2',
+      'tna_cou1_231',
+      'vch_staffs_vol8',
+      'thepotteries_goodwin',
+      'crt_bw192_3_2_1_5_16',
+      'crt_bw192_3_2_1_5_1',
+      'crt_bw200_1_18_12',
+      'crt_bw200_1_52_1_43',
+      'crt_mor_2_19',
+      'crt_d4099_3',
+      'crt_d4099_2',
+      'crt_bw109_1_2_6',
+      'bfa_epw042665',
+      'bfa_epw042670',
+      'bfa_epw042668',
+      'bfa_epw058276',
+      'bfa_epw058281',
+      'bfa_epw036111',
+      'bfa_epw028008',
+    ],
   },
   // Additional geo-tagged corridor photographs & architecture pins from imageManifest.json
   {
@@ -964,6 +984,8 @@ const RAW_MAP_LANDMARKS: readonly RawMapLandmark[] = [
       'commons_geograph_2482205',
       'commons_geograph_4074871',
       'commons_geograph_5748194',
+      'crt_bw192_3_2_1_5_2',
+      'crt_bw192_3_2_1_30_124',
       'thepotteries_goodwin',
       'vch_staffs_vol8',
     ],
@@ -1174,7 +1196,17 @@ const RAW_MAP_LANDMARKS: readonly RawMapLandmark[] = [
     era: '1931 & 1950s',
     summary:
       '1950s oblique aerial views over Limekiln Bank, Leek Road, and Finney Gardens paired with the 1931 Britain From Above aerial (EPW036109) showing the industrial corridor before late-20th-century redevelopment.',
-    sourceIds: ['ukla_1840_turnpike', 'thepotteries_goodwin', 'thepotteries_hanley_bucknall'],
+    sourceIds: [
+      'ukla_1840_turnpike',
+      'thepotteries_goodwin',
+      'thepotteries_hanley_bucknall',
+      'bfa_eaw036100',
+      'bfa_eaw036099',
+      'bfa_eaw036096',
+      'bfa_eaw036104',
+      'bfa_eaw036103',
+      'bfa_eaw036102',
+    ],
   },
   {
     id: 'hulton-abbey-scheduled-monument',
@@ -1291,7 +1323,12 @@ const RAW_MAP_LANDMARKS: readonly RawMapLandmark[] = [
     era: '2003 (Geograph 6077232)',
     summary:
       'Surviving historic canal milemarker standing along the Caldon Canal towpath at Northwood, roughly 470 m north of 962 Leek Road (Milestone Society, CC BY-SA 2.0).',
-    sourceIds: ['sro_d3191_1_2', 'tna_cou1_231', 'commons_caldon_milemarker_2003'],
+    sourceIds: [
+      'sro_d3191_1_2',
+      'tna_cou1_231',
+      'commons_caldon_milemarker_2003',
+      'crt_bw192_3_2_1_5_20',
+    ],
   },
   {
     id: 'caldon-canal-birches-head-winding-hole',
@@ -1446,7 +1483,13 @@ const RAW_MAP_LANDMARKS: readonly RawMapLandmark[] = [
     era: '2015 (Geograph 6868726)',
     summary:
       'Elevated towpath view looking across the River Trent valley floor towards Bucknall and Abbey Hulton from the Caldon Canal embankment (Roger D Kidd, CC BY-SA 2.0).',
-    sourceIds: ['commons_geograph_6868726', 'commons_geograph_6868760'],
+    sourceIds: [
+      'commons_geograph_6868726',
+      'commons_geograph_6868760',
+      'crt_bw192_3_2_1_5_24',
+      'crt_bw192_3_2_1_5_25',
+      'bfa_eaw036100',
+    ],
   },
   {
     id: 'milton-railway-station',
@@ -1487,6 +1530,9 @@ const RAW_MAP_LANDMARKS: readonly RawMapLandmark[] = [
       'pasttrack_33157',
       'pasttrack_33181',
       'pasttrack_33177',
+      'crt_bw200_1_18_16',
+      'crt_r2768',
+      'crt_bw109_1_2_6',
     ],
   },
   {
@@ -1518,6 +1564,8 @@ const RAW_MAP_LANDMARKS: readonly RawMapLandmark[] = [
       'pasttrack_33196',
       'pasttrack_33174',
       'commons_geograph_2488125',
+      'crt_bw192_3_2_1_5_9',
+      'crt_bw192_3_2_1_5_15',
     ],
   },
   {
@@ -1544,6 +1592,7 @@ const RAW_MAP_LANDMARKS: readonly RawMapLandmark[] = [
       'commons_geograph_5405134',
       'commons_geograph_5579831',
       'commons_geograph_4279971',
+      'bfa_epw053359',
     ],
   },
   {
@@ -1786,6 +1835,8 @@ const RAW_MAP_LANDMARKS: readonly RawMapLandmark[] = [
       'sro_d3191_1_4',
       'stoke_caldon_canal_caa_2012',
       'commons_geograph_1415775',
+      'crt_bw200_1_18_10',
+      'crt_bw200_1_18_18',
     ],
   },
   {
