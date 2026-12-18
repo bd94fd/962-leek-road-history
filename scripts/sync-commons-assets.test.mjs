@@ -258,4 +258,59 @@ describe('sync-commons-assets', () => {
     expect(synced.licenseUrl).toBeUndefined();
     expect(synced.sourceId).toBe('commons_test_catalog_pd');
   });
+
+  it('rejects path traversal, nested paths, and absolute paths before any network fetch or file write', async () => {
+    const dir = makeTempDir();
+    const imagesDir = path.join(dir, 'images');
+    fs.mkdirSync(imagesDir, { recursive: true });
+    const manifestPath = path.join(dir, 'imageManifest.json');
+    fs.writeFileSync(manifestPath, JSON.stringify([]));
+
+    let fetchCalls = 0;
+    const mockFetch = async () => {
+      fetchCalls += 1;
+      throw new Error('fetch should not be called for invalid filenames');
+    };
+
+    for (const unsafeFile of [
+      '../canary-commons-traversal.jpg',
+      'subdir/test.jpg',
+      '/tmp/test.jpg',
+    ]) {
+      const catalogPath = path.join(dir, 'commonsSources.json');
+      fs.writeFileSync(
+        catalogPath,
+        JSON.stringify([
+          {
+            file: unsafeFile,
+            commonsTitle: 'File:Traversal.jpg',
+            caption: 'Traversal test',
+            alt: 'Detailed archival alt description exceeding forty characters for schema compliance',
+            category: 'Historic Photographs',
+            source: 'Wikimedia Commons',
+            archiveRef: 'Commons Traversal',
+            dateFallback: '1964',
+            creatorFallback: 'Test Creator',
+            licenseFallback: 'Public domain',
+            sourceUrl: 'https://commons.wikimedia.org/wiki/File:Traversal.jpg',
+          },
+        ])
+      );
+
+      await expect(
+        syncCommonsAssets({
+          catalogPath,
+          manifestPath,
+          publicImagesDir: imagesDir,
+          fetchImpl: mockFetch,
+          skipExisting: false,
+          syncDossier: false,
+          silent: true,
+        })
+      ).rejects.toThrow(/Unsafe asset filename|Invalid asset filename/i);
+    }
+
+    expect(fetchCalls).toBe(0);
+    expect(fs.existsSync(path.join(dir, 'canary-commons-traversal.jpg'))).toBe(false);
+  });
 });

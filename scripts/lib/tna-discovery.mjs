@@ -80,6 +80,7 @@ export async function resolveTnaRecordHierarchy(
     maxDepth = DEFAULT_TNA_MAX_DEPTH,
     cache = new Map(),
     fetchImpl,
+    lookup,
     timeoutMs = 15_000,
     circuitBreaker = null,
     sleep,
@@ -96,14 +97,18 @@ export async function resolveTnaRecordHierarchy(
       return cache.get(id);
     }
     const url = `${detailsBaseUrl.replace(/\/$/, '')}/${encodeURIComponent(id)}`;
-    const response = await fetchWithGuard(url, {
-      headers: { 'user-agent': userAgent, accept: 'application/json' },
-      timeoutMs,
-      maxRetries: 2,
-      circuitBreaker,
-      ...(sleep ? { sleep } : {}),
-      ...(fetchImpl ? { fetchImpl } : {}),
-    });
+    const response = await fetchWithGuard(
+      url,
+      { headers: { 'user-agent': userAgent, accept: 'application/json' } },
+      {
+        timeoutMs,
+        maxRetries: 2,
+        circuitBreaker,
+        ...(sleep ? { sleep } : {}),
+        ...(fetchImpl ? { fetchImpl } : {}),
+        ...(lookup ? { lookup } : {}),
+      }
+    );
     if (!response.ok) {
       throw new Error(`TNA Discovery details HTTP ${response.status} for ${id}`);
     }
@@ -128,7 +133,14 @@ export async function resolveTnaRecordHierarchy(
       parentChain.push(summary);
       currentParentId = summary.parentId;
       depth += 1;
-    } catch {
+    } catch (err) {
+      if (
+        err?.code === 'CIRCUIT_OPEN' ||
+        err?.code === 'HTTP_402' ||
+        err?.code === 'RATE_LIMITED'
+      ) {
+        throw err;
+      }
       break;
     }
   }

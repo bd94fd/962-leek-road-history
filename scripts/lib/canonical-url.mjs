@@ -50,6 +50,16 @@ export function canonicalizeUrl(rawUrl) {
 
   const parsed = new URL(rawUrl.trim());
   parsed.protocol = parsed.protocol.toLowerCase();
+  if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') {
+    throw new TypeError(
+      `Disallowed URL scheme "${parsed.protocol}": only http: and https: are permitted`
+    );
+  }
+  if (parsed.username || parsed.password) {
+    throw new TypeError(
+      `Disallowed embedded credentials in URL "${parsed.origin}${parsed.pathname}"`
+    );
+  }
   parsed.hostname = parsed.hostname.toLowerCase();
 
   // Strip default ports explicitly

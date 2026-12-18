@@ -4,6 +4,7 @@ import os from 'node:os';
 import path from 'node:path';
 import sharp from 'sharp';
 import { mapWithConcurrency } from './lib/concurrency.mjs';
+import { resolveSafeAssetPath } from './lib/safe-asset-path.mjs';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 
@@ -574,7 +575,67 @@ export async function optimizeImages(options = {}) {
 
   const entryResults = await mapWithConcurrency(manifest, concurrency, async (entry) => {
     const file = entry.file;
-    const inputPath = path.join(publicImagesDir, file);
+    const inputPath = resolveSafeAssetPath(publicImagesDir, file);
+
+    let stat;
+    try {
+      stat = await fs.promises.stat(inputPath);
+    } catch {
+      throw new Error(`Missing source image: public/images/${file}`);
+    }
+
+    const baseName = path.parse(file).name;
+    const isLossless = LOSSLESS_DOCUMENTS.has(file);
+    const profile = isLossless ? 'document-lossless' : 'photo';
+    const focalPosition =
+      typeof entry.focalPosition === 'string' && entry.focalPosition.trim()
+        ? entry.focalPosition.trim()
+        : undefined;
+    const disableAutoTrim = Boolean(entry.disableAutoTrim);
+    const capFullLongEdge = !isLossless && entry.category !== 'Maps & Aerials';
+    const cachedEntry = cache.entries[file];
+
+    // Stat fast path: avoid reading, hashing, and decoding unchanged source files
+    if (
+      !force &&
+      cachedEntry &&
+      cachedEntry.sourceSize === stat.size &&
+      cachedEntry.sourceMtimeMs === stat.mtimeMs &&
+      Number.isInteger(cachedEntry.sourceWidth) &&
+      cachedEntry.sourceWidth > 0 &&
+      Number.isInteger(cachedEntry.sourceHeight) &&
+      cachedEntry.sourceHeight > 0
+    ) {
+      const fastExplicitCrop = disableAutoTrim
+        ? null
+        : resolveExplicitCrop(file, cachedEntry.sourceWidth, cachedEntry.sourceHeight);
+      const fastEncodingConfig = buildEncodingConfig(profile, {
+        focalPosition,
+        disableAutoTrim,
+        explicitCrop: fastExplicitCrop,
+        capFullLongEdge,
+      });
+      const reused = await tryReuseCachedEntry(
+        cachedEntry,
+        cachedEntry.sourceSha256,
+        fastEncodingConfig,
+        optimizedDir
+      );
+      if (reused) {
+        return {
+          file,
+          originalBytes: stat.size,
+          cached: true,
+          sourceSha256: cachedEntry.sourceSha256,
+          sourceSize: stat.size,
+          sourceMtimeMs: stat.mtimeMs,
+          sourceWidth: cachedEntry.sourceWidth,
+          sourceHeight: cachedEntry.sourceHeight,
+          encodingConfig: fastEncodingConfig,
+          ...reused,
+        };
+      }
+    }
 
     let inputBuffer;
     try {
@@ -585,14 +646,6 @@ export async function optimizeImages(options = {}) {
 
     const originalBytes = inputBuffer.length;
     const sourceSha256 = sha256Hex(inputBuffer);
-    const baseName = path.parse(file).name;
-    const isLossless = LOSSLESS_DOCUMENTS.has(file);
-    const profile = isLossless ? 'document-lossless' : 'photo';
-    const focalPosition =
-      typeof entry.focalPosition === 'string' && entry.focalPosition.trim()
-        ? entry.focalPosition.trim()
-        : undefined;
-    const disableAutoTrim = Boolean(entry.disableAutoTrim);
     const metadata = await sharp(inputBuffer).metadata();
     if (!metadata.width || !metadata.height) {
       throw new Error(`Could not determine dimensions for public/images/${file}`);
@@ -600,7 +653,6 @@ export async function optimizeImages(options = {}) {
     const explicitCrop = disableAutoTrim
       ? null
       : resolveExplicitCrop(file, metadata.width, metadata.height);
-    const capFullLongEdge = !isLossless && entry.category !== 'Maps & Aerials';
     const encodingConfig = buildEncodingConfig(profile, {
       focalPosition,
       disableAutoTrim,
@@ -610,7 +662,7 @@ export async function optimizeImages(options = {}) {
 
     if (!force) {
       const reused = await tryReuseCachedEntry(
-        cache.entries[file],
+        cachedEntry,
         sourceSha256,
         encodingConfig,
         optimizedDir
@@ -621,6 +673,10 @@ export async function optimizeImages(options = {}) {
           originalBytes,
           cached: true,
           sourceSha256,
+          sourceSize: stat.size,
+          sourceMtimeMs: stat.mtimeMs,
+          sourceWidth: metadata.width,
+          sourceHeight: metadata.height,
           encodingConfig,
           ...reused,
         };
@@ -793,6 +849,10 @@ export async function optimizeImages(options = {}) {
       originalBytes,
       cached: false,
       sourceSha256,
+      sourceSize: stat.size,
+      sourceMtimeMs: stat.mtimeMs,
+      sourceWidth: metadata.width,
+      sourceHeight: metadata.height,
       encodingConfig,
       record,
       generatedFilenames,
@@ -821,6 +881,10 @@ export async function optimizeImages(options = {}) {
     }
     nextCacheEntries[res.file] = {
       sourceSha256: res.sourceSha256,
+      sourceSize: res.sourceSize,
+      sourceMtimeMs: res.sourceMtimeMs,
+      sourceWidth: res.sourceWidth,
+      sourceHeight: res.sourceHeight,
       encodingConfig: res.encodingConfig,
       record: res.record,
     };
