@@ -190,7 +190,7 @@ describe('Wave 42 — Discoverability, Deep-Link History & Accessibility', () =>
     const matchedHomonyms = EXCLUDED_HOMONYMS.filter((h) =>
       matchesExcludedHomonymQuery(h, normalizeQuery('false positive'))
     );
-    expect(matchedHomonyms.length).toBe(33);
+    expect(matchedHomonyms.length).toBe(46);
 
     // Central Passage predicate & TerraceTab rendering without EmptyFilterState
     expect(matchesCentralPassageQuery(normalizeQuery('central passage'))).toBe(true);
@@ -205,7 +205,7 @@ describe('Wave 42 — Discoverability, Deep-Link History & Accessibility', () =>
     render(<App />);
     const searchInput = screen.getByRole('combobox', { name: /Search entire archive/i });
     await user.type(searchInput, 'false positive');
-    const viewAllBtn = await screen.findByText(/View all 33 matches in/i);
+    const viewAllBtn = await screen.findByText(/View all 46 matches in/i);
     await user.click(viewAllBtn);
 
     await waitFor(() => {

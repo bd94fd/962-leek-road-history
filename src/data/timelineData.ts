@@ -107,6 +107,22 @@ export const TIMELINE: TimelineEvent[] = [
     sourceIds: ['sro_d1798_aston_6_2', 'tna_e322_106', 'tna_pro23_279', 'sro_d1798_aston_6_3'],
   },
   {
+    id: '1544-eaves-farm-chancery',
+    year: '1544–1551',
+    era: 'Tudor & Stuart',
+    title: 'Early Chancery & Manorial Deeds for Eaves Farmhouse, Bucknall',
+    detail:
+      'Early Chancery Proceedings (TNA C 1/1159/60-62, C 1/1405/97) and Staffordshire Record Office manorial deeds (DMW/6/46, DMW/6/91, MS 3558/180) document pre-industrial landholding at Eaves Farmhouse on the ridge above Bucknall.',
+    landmarkId: 'eaves-farmhouse-bucknall',
+    sourceIds: [
+      'tna_c1_1159_60_62_eaves_1544',
+      'tna_c1_1405_97_bucknall_chancery',
+      'sro_dmw_6_46_eaves_farm',
+      'sro_dmw_6_91_eaves_farm',
+      'tna_ms3558_180_eaves_farm',
+    ],
+  },
+  {
     id: '1556-bucknall-water-mills',
     year: '1556–1964',
     era: 'Tudor & Stuart',
@@ -132,6 +148,31 @@ export const TIMELINE: TimelineEvent[] = [
       'Victoria County History (Staffordshire Vol. 8) traces Trent Hay Farm in the Bucknall River Trent valley from 1570 through 1907, corroborated by the 1797 Abbey Mill Estate and Trent Hay deed (Staffs RO D3272/1/21/1/126), anchoring the pre-urban agricultural landscape immediately adjacent to the future Leek Road and Trent Terrace corridor.',
     landmarkId: 'trent-valley-abbey-hulton-1964',
     sourceIds: ['sro_d3272_1_21_1_126', 'vch_staffs_vol8', 'vch_staffs_vol8_hulton'],
+  },
+  {
+    id: '1618-pirehill-north-alehouses',
+    year: '1618',
+    era: 'Tudor & Stuart',
+    title: 'Pirehill North Alehouse Recognisances (Staffordshire Quarter Sessions)',
+    detail:
+      'Staffordshire Quarter Sessions Rolls (SRO Q/SR/146) preserve early Jacobean alehouse recognisances across Pirehill North Hundred, establishing primary licensing provenance for historic corridor inns in Bucknall and Hanley.',
+    landmarkId: 'travellers-rest-inn-bucknall',
+    sourceIds: ['sro_qsr146_pirehill_alehouses_1618'],
+  },
+  {
+    id: '1630-keele-sneyd-deeds-sync16',
+    year: '1630–1655',
+    era: 'Tudor & Stuart',
+    title: 'Keele Sneyd Marriage Settlement & Abbey Hulton Coal-Mine Deeds (Catalogue Leads)',
+    detail:
+      'Catalogue-level Keele Special Collections leads (originals uninspected — not proving Sneyd ownership of plot 610 or 962 Leek Road) record Ralph Sneyd’s 1630 marriage settlement covering [Abbey] Hulton, Bucknall, Milton, Sneyd Green, and “Bentily” Farm (GB 172 S S504), the 22 May 1649 “Hulton” [? recte Abbey Hulton] coal-seam deed (GB 172 SP item 1), and the 1655 Abbey Hulton manor coal-mine deed to Thomas Addams of Birches Head (GB 172 S item 41), supplemented by 1847–1849 rentals (S2080, S2086A) and later corn-mill plan (S2363).',
+    landmarkId: 'hulton-abbey-scheduled-monument',
+    sourceIds: [
+      'keele_sneyd_deeds_a_k',
+      'keele_sneyd_purchase_sp_1',
+      'keele_sneyd_estate_manorial',
+      'charles_close_os_old_series_72',
+    ],
   },
   {
     id: '1672-abbey-hulton-feoffment-land-tax',
@@ -179,6 +220,22 @@ export const TIMELINE: TimelineEvent[] = [
       'tna_ed70_3776',
       'tna_ed109_9084_3',
       'tna_ed162_2589',
+    ],
+  },
+  {
+    id: '1719-ubberley-and-shallcross-charity',
+    year: '1719–1728',
+    era: 'Georgian',
+    title:
+      'Ubberley Capital Messuage Settlement (1719) & Shallcross Free School Decree (1727–1728)',
+    detail:
+      'On 9 April 1719 Samuel Allen and Elizabeth Wood settled the capital messuage called Ubberley, Bucknall (SRO D1798/685/387). In 1727–1728 a Chancery Charitable Uses decree (TNA C 93/55/13; Board of Education ED 49/7044) formalised William Shallcross’s 1719 Free School endowment for Bucknall, Eaves, Hilton Abbey, and Blakelow, alongside corridor charities recorded in VCH Staffordshire Vol. 8 pp. 329–332.',
+    landmarkId: 'eaves-farmhouse-bucknall',
+    sourceIds: [
+      'sro_d1798_685_387_ubberley_1719',
+      'tna_c93_55_13_shallcross_charity_1727',
+      'tna_ed49_7044_shallcross_endowment',
+      'vch_staffs_vol8_pp329_332',
     ],
   },
   {
@@ -236,6 +293,23 @@ export const TIMELINE: TimelineEvent[] = [
       'sro_d3272_1_9_12_41',
       'sca_sd4842_42_22',
       'vch_staffs_vol8_turnpike',
+    ],
+  },
+  {
+    id: '1788-corridor-inns-and-licensing',
+    year: '1788–1878',
+    era: 'Georgian',
+    title: 'Bucknall Bowling Green Inn Deeds, Friendly Societies & Corridor Licensing',
+    detail:
+      'Staffordshire Record Office deeds for the Bucknall Bowling Green Inn (D3272/5/20/2/2-35, 1788–1856), 1878 sale particulars for Far Green Plough Inn and Upper Botteslow Mill (D3211/95), Pirehill North & Hanley licensing registers (D5272/1/3/2, 15, 16; D3612/8/2/1, 6), and London Gazette Friendly Society dissolutions at Travellers’ Rest (1876, 1912) and Trent Tavern (1877) anchor historic corridor public houses.',
+    landmarkId: 'travellers-rest-inn-bucknall',
+    sourceIds: [
+      'sro_d3272_5_20_2_bowling_green_inn',
+      'sro_d3211_95_plough_inn_1878',
+      'sro_d5272_1_3_2_pirehill_licensing',
+      'london_gazette_24338_travellers_rest_1876',
+      'london_gazette_24495_trent_tavern_1877',
+      'london_gazette_28646_travellers_rest_1912',
     ],
   },
   {
@@ -318,6 +392,25 @@ export const TIMELINE: TimelineEvent[] = [
       'ia_whites_1834_staffs',
       'ia_whites_1851_staffs',
       'pasttrack_21375_whites_1851',
+    ],
+  },
+  {
+    id: '1813-corridor-nonconformist-chapels',
+    year: '1813–1851',
+    era: 'Georgian',
+    title: 'Corridor Nonconformist Meeting Houses & 1851 Religious Census Returns',
+    detail:
+      'Quarter Sessions meeting-house certificates (SRO Q/SBm/Bdle 24, 1813 & 1821), Chancery trust deeds (TNA C 54/10698/1, 16352/5, 17547/39, 17407/36), and four 1851 Religious Census returns (HO 129/371/41 Bucknall Methodist New Connexion erected 1821 with 120 afternoon / 100 evening attenders; HO 129/371/13 Bucknall Wesleyan; HO 129/371/9 Northwood; HO 129/372/8 Milton) document Nonconformist growth across five corridor settlements.',
+    landmarkId: 'bucknall-methodist-pentecostal-chapels',
+    sourceIds: [
+      'sro_qsbm_bdle24_1813_chapel_cert',
+      'sro_qsbm_bdle24_1821_chapel_cert',
+      'tna_ho129_371_41_bucknall_mnc_1851',
+      'tna_ho129_371_13_bucknall_wesleyan_1851',
+      'tna_ho129_371_9_northwood_wesleyan_1851',
+      'tna_ho129_372_8_milton_wesleyan_1851',
+      'tna_c54_10698_1_chapel_trust_deed',
+      'vch_staffs_vol8_pp276_307',
     ],
   },
   {
@@ -494,6 +587,27 @@ export const TIMELINE: TimelineEvent[] = [
       'tna_ed69_623',
       'vch_staffs_vol8_schools',
       'potteries_northwood_junior_school_1957',
+    ],
+  },
+  {
+    id: '1858-hanley-cemetery-and-utilities',
+    year: '1858–1927',
+    era: 'Victorian',
+    title: 'Hanley Municipal Cemetery (1860), Bucknall Gas Supply & Municipal Utilities',
+    detail:
+      'Order in Council 22126 (10 April 1858) vested Burial Board powers in Hanley Borough Council, leading to Hanley Municipal Cemetery opening in 1860 (Grade II Chapels NHLE 1220184; Lodges NHLE 1195844, 1290460) and churchyard closures from 1866 (Gazette 22928). Companion records document 1864 Bucknall gas supply (Gazette 22913; SCA SD 2005), 1890–1891 Cemetery Road electric lighting (Gazette 26109; POWE 12/135), 1906 Leek Road sewage works land conveyance (SCA SD4842/35/2), and the 1926–1927 Stoke-on-Trent Corporation Acts.',
+    landmarkId: 'hanley-municipal-cemetery',
+    sourceIds: [
+      'london_gazette_22126_hanley_burial_board_1858',
+      'london_gazette_22928_churchyard_closures_1865',
+      'london_gazette_22913_hanley_gas_1864',
+      'london_gazette_26109_hanley_electric_1890',
+      'sca_sd4842_35_2_hanley_sewage_1906',
+      'sca_sd2005_hanley_gas_consumers',
+      'tna_powe12_135_hanley_electricity',
+      'ukla_1926_c100_stoke_corp_act',
+      'ukla_1927_c18_stoke_gas_act',
+      'nhle_1220184_hanley_cemetery_chapels',
     ],
   },
   {
@@ -694,6 +808,23 @@ export const TIMELINE: TimelineEvent[] = [
       'london_gazette_1902_bucknall_caverswall_27504',
       'vch_staffs_vol8_hanley_charter',
       'vch_staffs_vol8_turnpike',
+    ],
+  },
+  {
+    id: '1897-hanley-park-opening',
+    year: '1897',
+    era: 'Victorian',
+    title: 'Opening of Hanley Park (Thomas H. Mawson, Grade II* Registered Garden)',
+    detail:
+      'Designed by landscape architect Thomas H. Mawson (TNA WDB 86/9/27; HLG 6/852; PC10430) along the Caldon Canal, Hanley Park opened in 1897 as the western civic gateway to the Leek Road corridor and is protected today as a Grade II* Registered Park and Garden (NHLE 1001328) and Stoke-on-Trent Conservation Area 22.',
+    landmarkId: 'hanley-park-registered-garden',
+    sourceIds: [
+      'nhle_1001328_hanley_park',
+      'planning_hanley_park_conservation_22',
+      'tna_wdb86_9_27_mawson_hanley_park',
+      'tna_hlg6_852_hanley_park',
+      'tna_pc10430_hanley_park',
+      'hansard_2023_09_13_heritage_conservation',
     ],
   },
   {
@@ -1014,6 +1145,22 @@ export const TIMELINE: TimelineEvent[] = [
     ],
   },
   {
+    id: '1935-hanley-deep-and-breweries',
+    year: '1935–1939',
+    era: 'Interwar & WWII',
+    title: 'Hanley Deep Pit Edward Medal (1935) & Parker’s Burslem Brewery Transfer (1939)',
+    detail:
+      'London Gazette Issue 34192 (23 August 1935, p. 5409) recorded an Edward Medal gallantry award following a roof fall at Hanley Deep Colliery (TNA COAL 74/1309, COAL 80/1551), while Gazette Issue 34702 (6 October 1939, p. 6737) and SCA SD1273 document Parker’s Burslem Brewery’s corporate asset transfer across North Staffordshire tied houses.',
+    landmarkId: 'hanley-deep-pit-central-forest-park',
+    sourceIds: [
+      'london_gazette_34192_hanley_deep_1935',
+      'tna_coal74_1309_hanley_deep',
+      'tna_coal80_1551_hanley_deep',
+      'london_gazette_34702_parkers_brewery_1939',
+      'sca_sd1273_parkers_burslem_brewery',
+    ],
+  },
+  {
     id: '1937-lord-mayor-timmis',
     year: '1937–1939',
     era: 'Interwar & WWII',
@@ -1055,13 +1202,41 @@ export const TIMELINE: TimelineEvent[] = [
   },
   {
     id: '1941-cassel-hospital-ash-hall',
-    year: '1941–1945',
+    year: '1940–1948',
     era: 'Interwar & WWII',
-    title: 'Cassel Hospital Evacuated to Ash Hall, Bucknall',
+    title: 'Cassel Hospital Wartime Evacuation to Ash Hall, Bucknall (1940–1948)',
     detail:
-      'Wellcome Collection records document the wartime evacuation of the Cassel Hospital for Functional Nervous Disorders from Swaylands, Kent to Ash Hall, Bucknall (1941–1945), bringing pioneering psychotherapy and medical staff to the parish during WWII.',
-    landmarkId: 'st-mary-the-virgin-church-bucknall',
-    sourceIds: ['wellcome_cassel_ash_hall'],
+      'Wellcome Collection bookend reports (uhtgrsuz, 1940; wxkv7hsb, 1946/Aug 1948) and eight wartime PubMed Central BMJ and Mental Health articles (PMC2159921–PMC5092971) document the evacuation of the Cassel Hospital for Functional Nervous Disorders from Swaylands, Kent to Ash Hall, Bucknall under Medical Directors C. H. Rogerson and therapeutic-community pioneer T. F. Main until lease expiry in November 1947 and relocation to Ham Common in December 1947.',
+    landmarkId: 'ash-hall-bucknall',
+    sourceIds: [
+      'wellcome_cassel_ash_hall',
+      'wellcome_uhtgrsuz_cassel_1940',
+      'wellcome_wxkv7hsb_cassel_1946_1948',
+      'peta_cassel_hospital_archive',
+      'pmc_5092785_cassel_ash_hall',
+      'pmc_5092681_cassel_ash_hall',
+      'pmc_2057922_cassel_ash_hall',
+    ],
+  },
+  {
+    id: '1942-sneyd-colliery-disaster',
+    year: '1 Jan 1942',
+    era: 'Interwar & WWII',
+    title: 'Sneyd Colliery Explosion (57 Fatalities) & Mines Department Inquiry',
+    detail:
+      'On 1 January 1942 an explosion at Sneyd Colliery in Burslem claimed 57 North Staffordshire miners. Primary evidence is preserved across the seven-volume Mines Department inquiry (TNA POWE 8/1087–1093), disaster relief file (AST 7/586), Command Paper Cmd. 6412 (NMRS digest), six House of Commons Hansard proceedings (1925–2025), and the 1945 BEM awarded to Sneyd Collieries repairer John Edmunds (Gazette 37412).',
+    landmarkId: 'sneyd-colliery-sneyd-hill',
+    sourceIds: [
+      'tna_powe8_1087_sneyd_1942',
+      'tna_powe8_1088_sneyd_1942',
+      'tna_ast7_586_sneyd_1942',
+      'london_gazette_37412_sneyd_bem_1945',
+      'hansard_1942_01_08_sneyd_explosion',
+      'hansard_1942_02_17_sneyd_inquiry',
+      'hansard_1942_10_15_sneyd_accidents',
+      'hansard_2025_07_17_sneyd_memorial',
+      'nmrs_sneyd_1942_cmd6412',
+    ],
   },
   {
     id: '1942-wwii-bomb-damage',
@@ -1164,6 +1339,29 @@ export const TIMELINE: TimelineEvent[] = [
     ],
   },
   {
+    id: '1950-postwar-civic-renewal-clean-air',
+    year: '1950–1972',
+    era: 'Post-War',
+    title: 'Post-War Civic Renewal, Clean Air Smoke Control Orders & Corridor Post Offices',
+    detail:
+      'Primary records trace post-war transformation along Leek Road, Bentilee, Ubberley, and Bucknall New Road: 1950 atmospheric pollution correspondence with Aneurin Bevan (TNA HLG 55/58), 1951 Ubberley Road Housing Confirmation Order (HLG 23/29056), 1951–1959 Bullers Joiners Square Works plans (SRO 4531/3/1–6), 1957 Commons River Trent gas-liquor debate, 1959 Ubberley sub-post office reply (corroborated by 1966 Dawlish Drive GPO Gazette 43994 and Joiners Square Post Office file NSC 62/56), Clean Air Smoke Control Orders No. 11 (1962, Gazette 42812) and No. 7 (1966, Gazette 43910), Birches Head allotments CPOs (MAF 48/807, 847), and 1968–1972 Bucknall New Road redevelopment orders.',
+    landmarkId: 'bentilee-ubberley-postwar-estate',
+    sourceIds: [
+      'tna_hlg55_58_stoke_air_pollution_1950',
+      'tna_hlg23_29056_ubberley_housing_1951',
+      'tna_nsc62_56_joiners_sq_po_1966',
+      'tna_maf48_807_birches_head_allotments',
+      'sro_4531_3_1_bullers_joiners_sq',
+      'london_gazette_42812_smoke_control_1962',
+      'london_gazette_43910_smoke_control_1966',
+      'london_gazette_43994_ubberley_po_1966',
+      'london_gazette_45763_bucknall_new_rd_1972',
+      'hansard_1957_03_05_gas_liquor_trent',
+      'hansard_1959_01_21_ubberley_post_office',
+      'hansard_1962_07_19_clean_air_act',
+    ],
+  },
+  {
     id: '1953-st-john-abbey-hulton-milton-cpo',
     year: '1953–1957',
     era: 'Post-War',
@@ -1226,6 +1424,20 @@ export const TIMELINE: TimelineEvent[] = [
       'ea_flood_alert_033waf309',
       'london_gazette_1974_traffic_order',
       'london_gazette_1973_traffic_orders_leek_bucknall',
+    ],
+  },
+  {
+    id: '1980-pastoral-measure-and-chapels',
+    year: '1980–2013',
+    era: 'Modern',
+    title: 'All Saints / Bucknall Pastoral Measure (1980) & Corridor Chapel Registrations',
+    detail:
+      'London Gazette Issue 48195 (23 May 1980, p. 7642) formalised the Pastoral Measure 1968 Order altering the benefices of All Saints Hanley and Bucknall-cum-Bagnall, while Marriage Act 1949 s.41 notices (L-57934-250, L-58175-292, L-60658-1921733, and L-60664-1925018 on 22 October 2013) trace modern Nonconformist worship continuity including Milton Baptist Church (2–16 Meadow Street) succeeding the disused Mill Rise Road chapel.',
+    landmarkId: 'milton-baptist-chapel',
+    sourceIds: [
+      'london_gazette_48195_pastoral_measure_1980',
+      'london_gazette_57934_chapel_2006',
+      'london_gazette_60664_milton_baptist_2013',
     ],
   },
   {

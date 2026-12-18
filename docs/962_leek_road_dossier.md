@@ -191,7 +191,7 @@ Comparing `962`'s neighbours documents the Edwardian terrace fabric (note that `
   - **`964 Leek Road`** (next door): [OnTheMarket `12615548`](https://www.onthemarket.com/details/12615548/)
 
 ### D. Newly Verified Public-Domain OS Maps & CC BY-SA Corridor Photographs (Wikimedia Commons)
-Added alongside the existing archive images with full structured provenance (<!-- sync:image-count:start -->**499 verified images total**<!-- sync:image-count:end --> across the archive, <!-- sync:section-4d-summary:start -->including **223 entries** in `src/data/commonsSources.json`, **132 entries** in `src/data/pastTrackSources.json`, and **230 numbered credits** below<!-- sync:section-4d-summary:end -->):
+Added alongside the existing archive images with full structured provenance (<!-- sync:image-count:start -->**552 verified images total**<!-- sync:image-count:end --> across the archive, <!-- sync:section-4d-summary:start -->including **276 entries** in `src/data/commonsSources.json`, **132 entries** in `src/data/pastTrackSources.json`, and **230 numbered credits** below<!-- sync:section-4d-summary:end -->):
 
 <!-- sync:section-4d-credits:start -->
 1. **1836 Ordnance Survey Drawing — City of Stoke-on-Trent (OSD 346, pre-railway Bucknall & Hanley corridor)** — Henry Stevens (Draughtsman), Open Government Licence v1.0 ([Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Ordnance_Survey_Drawings_-_City_Of_Stoke_On_Trent_(OSD_346).jpg) | [Open Government Licence v1.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/1/)).
@@ -1155,7 +1155,7 @@ Links: [John Bull 1913 (IA)](https://archive.org/details/john-bull/1910-1919/191
 
 - **Bedrock:** Pennine Middle Coal Measures (mudstone, siltstone, sandstone; 309.5–318 Ma). **Superficial deposits:** Devensian glaciofluvial sand and gravel, with River Trent alluvium nearby (BGS).
 - **BGS Onshore Borehole Index (19 boreholes within 300 m of 962 Leek Road):** `SJ84NE204`–`SJ84NE213` (1971, Proposed City Works, Cromer Road — 10 open PDF scan logs at `api.bgs.ac.uk/sobi-scans/v1/borehole/scans/items/995089`–`995098`), `SJ84NE568`–`SJ84NE571` (1973, Leek Road), `SJ84NE685`–`SJ84NE687` (1974, Eastern Valley Intercepting Sewer), and `SJ84NE950`–`SJ84NE951` (1981, 1044 Leek Road). The nine 1973–1981 entries record `-1.0 m` (unrecorded depth) in the open index and are obtainable via BGS GeoRecords.
-- **Statutory Heritage & Planning Designations (22 records across the corridor):** **2 Conservation Areas** — Caldon Canal Conservation Area Ref 21 (Stoke-on-Trent City Council, `planning.data.gov.uk/entity/44014432`) and Caldon Canal Conservation Area Ref 469 (Staffordshire Moorlands, `entity/44006018`); **18 Grade II Listed Buildings** spanning Hanley, Northwood, Bucknall, Abbey Hulton, and the upper Caldon Canal corridor (`1119707`, `1245925`, `1290918`, `1291067`, `1297963`, `1281183`, `1037998`, `1297938`, `1392575`, `1195823`, `1374601`, `1188517`, `1038128`, `1038127`, `1038091`, `1188955`, `1188897`, `1374602`); and **2 Scheduled Monuments** — Hulton Abbey (`1021284`) and Simfields Moated Site (`1009965`). The A5009 corridor sits within Stoke-on-Trent AQMA (`entity/35060`) and EA Flood Alert `033WAF309` (gauging station `4040`, Bucknall).
+- **Statutory Heritage & Planning Designations (28 statutory heritage records across the corridor):** **3 Conservation Areas** — Caldon Canal Conservation Area Ref 21 (Stoke-on-Trent City Council, `planning.data.gov.uk/entity/44014432`), Hanley Park Conservation Area Ref 22 (Stoke-on-Trent City Council, `entity/44014438`), and Caldon Canal Conservation Area Ref 469 (Staffordshire Moorlands, `entity/44006018`); **1 Grade II* Registered Park and Garden** — Hanley Park (`1001328`, designed by Thomas H. Mawson, opened 1897); **22 Grade II Listed Buildings** spanning Hanley, Shelton, Northwood, Bucknall, Abbey Hulton, and the upper Caldon Canal corridor (`1119707`, `1245925`, `1290918`, `1291067`, `1297963`, `1281183`, `1037998`, `1297938`, `1392575`, `1195823`, `1374601`, `1188517`, `1038128`, `1038127`, `1038091`, `1188955`, `1188897`, `1374602`, `1220134`, `1220184`, `1195844`, `1290460`); and **2 Scheduled Monuments** — Hulton Abbey (`1021284`) and Simfields Moated Site (`1009965`). The A5009 corridor sits within Stoke-on-Trent AQMA (`entity/35060`) and EA Flood Alert `033WAF309` (gauging station `4040`, Bucknall).
 - **Mining Remediation Authority (formerly Coal Authority) 2026 layers:** **no recorded mine entry at the property**, but dense shafts lie to the west and east (Hanley & Bucknall Colliery). 962 sits **in a gap between two bands of probable shallow workings**. The Development High Risk Area layer requires a conveyancer login; order a CON29M mining search before purchase or remortgage.
 
 ````carousel
@@ -1759,3 +1759,61 @@ The following items are **unverified** and are retained here strictly as offline
   - **Late-20th-Century Leek-Branch Freight Dates:** Secondary summaries sometimes cite 1988 for final Leek-branch limestone freight; primary British Rail working timetables or archival closure notices are required before treating that date as verified.
   - **Bucknall Saw Mills / H.M. Cylinder Depot ~600 m Map-Location Conflict:** Pringle et al. (2026) Figs. 4 & 7 (`Staffordshire XII.14` 1880/1900/1924 panels at `~389740, 347520`) and Past Track `35675` (`SD1480/195-18`, Sept 1963 travelling-crane legs and gantry behind Bucknall Station) place a Bucknall Saw Mill immediately behind Bucknall Station (~600 m south-west of the current `53.0291, -2.1489` map pin). The pin remains unchanged pending direct inspection of original `Staffs RO D4452/2/3/1/1` (July 1917 Cadman lease & plan) and full `XII.14` OS sheets.
   - **Excluded Uncorroborated WWII Carmountside Air-Raid Shelters & Homonyms:** TNA Discovery returned zero primary records corroborating WWII Carmountside air-raid shelter blog claims; these remain strictly excluded alongside out-of-county war memorial and colliery homonyms (Lincolnshire Bucknall `WMO 156898`/`266061`, Cambridgeshire Milton `WMO 142326`, Banbury `WMO 251197`, Norton Green `WMO 268164`, Forest of Dean & Mansfield Berry Hill collieries, and the 1945 Portsmouth Gazette false match).
+
+### Wave 49 Corridor Archival & Geograph Plates
+
+Verified CC BY-SA 2.0 Geograph corridor photographs integrated in Wave 49 covering Hanley Deep Pit (Central Forest Park), Sneyd Colliery / Sneyd Hill, corridor flint mills, Hanley Municipal Cemetery & utilities, Hanley Park (Grade II* NHLE 1001328) & Joiners Square, Bentilee / Ubberley post-war renewal, historic corridor inns, Nonconformist chapels, and Ash Hall / Foxley farmsteads:
+
+![Travellers Rest, Milton (photographed 15 February 2007, Geograph 341300)](../public/images/commons_2007_travellers_rest_milton_341300.jpg)
+![Regeneration^ Bucknall New Road, Hanley (photographed 11 June 2011, Geograph 2455199)](../public/images/commons_2011_regeneration_bucknall_new_road_hanley_2455199.jpg)
+![Trent and Mersey Canal by Hanley Cemetery, Stoke-on-Trent (photographed 30 May 2011, Geograph 2472210)](../public/images/commons_2011_trent_and_mersey_canal_by_hanley_cemetery__2472210.jpg)
+![Hanley Cemetery and Chapels (photographed 1 October 2011, Geograph 2629398)](../public/images/commons_2011_hanley_cemetery_and_chapels_2629398.jpg)
+![The Village Tavern (photographed 12 July 2014, Geograph 4068564)](../public/images/commons_2014_the_village_tavern_4068564.jpg)
+![Houses off Dividy Road (photographed 12 July 2014, Geograph 4068692)](../public/images/commons_2014_houses_off_dividy_road_4068692.jpg)
+![The Travellers Rest (photographed 20 June 2015, Geograph 4535448)](../public/images/commons_2015_the_travellers_rest_4535448.jpg)
+![The Queen of Hearts, Lillydale Road, Bucknall (photographed 9 July 2015, Geograph 4561639)](../public/images/commons_2015_the_queen_of_hearts_lillydale_road_bucknal_4561639.jpg)
+![Gas Works Bridge No 116 (photographed 11 July 2015, Geograph 4574930)](../public/images/commons_2015_gas_works_bridge_no_116_4574930.jpg)
+![Hanley Cemetery from the Trent & Mersey Canal (photographed 26 July 2015, Geograph 4596237)](../public/images/commons_2015_hanley_cemetery_from_the_trent_mersey_cana_4596237.jpg)
+![Etruria, gas installation on A53 (photographed 24 September 2016, Geograph 5143886)](../public/images/commons_2016_etruria_gas_installation_on_a53_5143886.jpg)
+![Sneyd Green from Sneyd Hill Park (photographed 19 November 2016, Geograph 5207752)](../public/images/commons_2016_sneyd_green_from_sneyd_hill_park_5207752.jpg)
+![Holden Viaduct (photographed 1 September 2017, Geograph 5570159)](../public/images/commons_2017_holden_viaduct_5570159.jpg)
+![Allotments by the Caldon Canal (photographed 18 April 2018, Geograph 5748202)](../public/images/commons_2018_allotments_by_the_caldon_canal_5748202.jpg)
+![Central Forest Park (photographed 19 July 2018, Geograph 5881539)](../public/images/commons_2018_central_forest_park_5881539.jpg)
+![Stoke-on-Trent Gas Works, Etruria - steam engines (photographed 25 April 1974, Geograph 6250216)](../public/images/commons_1974_stoke_on_trent_gas_works_etruria_steam_eng_6250216.jpg)
+![Lake in Central Forest Park, Hanley (photographed 22 August 2018, Geograph 6727670)](../public/images/commons_2018_lake_in_central_forest_park_hanley_6727670.jpg)
+![Canal by Hanley Cemetery, Stoke-on-Trent (photographed 10 September 2014, Geograph 6937297)](../public/images/commons_2014_canal_by_hanley_cemetery_stoke_on_trent_6937297.jpg)
+![Canal by Hanley Cemetery in Stoke-on-Trent (photographed 2 September 2011, Geograph 7149758)](../public/images/commons_2011_canal_by_hanley_cemetery_in_stoke_on_trent_7149758.jpg)
+![Pithead wheel at Central Forest Park (photographed 29 March 2024, Geograph 7928041)](../public/images/commons_2024_pithead_wheel_at_central_forest_park_7928041.jpg)
+![Bucknall Pentecostal Church (photographed 15 February 2007, Geograph 339402)](../public/images/commons_2007_bucknall_pentecostal_church_339402.jpg)
+![Red Bank Farm, Milton (photographed 15 February 2007, Geograph 339296)](../public/images/commons_2007_red_bank_farm_milton_339296.jpg)
+![Bucknall Methodist Church (photographed 15 November 2009, Geograph 2449041)](../public/images/commons_2009_bucknall_methodist_church_2449041.jpg)
+![The Foxley at Milton, Stoke-on-Trent (photographed 27 May 2011, Geograph 2486300)](../public/images/commons_2011_the_foxley_at_milton_stoke_on_trent_2486300.jpg)
+![Ash Bank Road (A52) (photographed 20 June 2015, Geograph 4578302)](../public/images/commons_2015_ash_bank_road_a52_4578302.jpg)
+![The Ashbank (photographed 20 June 2015, Geograph 4578303)](../public/images/commons_2015_the_ashbank_4578303.jpg)
+![The Foxley near Milton in Stoke-on-Trent (photographed 4 September 2009, Geograph 6108652)](../public/images/commons_2009_the_foxley_near_milton_in_stoke_on_trent_6108652.jpg)
+![The remains of Bridge 17, Caldon Canal (photographed 19 September 2020, Geograph 6635747)](../public/images/commons_2020_the_remains_of_bridge_17_caldon_canal_6635747.jpg)
+![Baptist Church, Milton (photographed 15 February 2007, Geograph 339283)](../public/images/commons_2007_baptist_church_milton_339283.jpg)
+![Bagnall Road, Milton (photographed 15 February 2007, Geograph 342027)](../public/images/commons_2007_bagnall_road_milton_342027.jpg)
+![The Village Tavern, Joiner's Square (photographed 10 June 2015, Geograph 4520552)](../public/images/commons_2015_the_village_tavern_joiner_s_square_4520552.jpg)
+![Burslem, Sneyd Hill (photographed 19 November 2016, Geograph 5209142)](../public/images/commons_2016_burslem_sneyd_hill_5209142.jpg)
+![Hanley Cemetery (photographed 26 September 2012, Geograph 5706226)](../public/images/commons_2012_hanley_cemetery_5706226.jpg)
+![The Hollybush, Bentilee (photographed 4 July 2019, Geograph 6212255)](../public/images/commons_2019_the_hollybush_bentilee_6212255.jpg)
+![The Caldon Canal, between bridges 15 and 14 (photographed 22 September 2020, Geograph 6644895)](../public/images/commons_2020_the_caldon_canal_between_bridges_15_and_14_6644895.jpg)
+![Hanley Park Bandstand and Pavilion (photographed 14 February 2021, Geograph 6758938)](../public/images/commons_2021_hanley_park_bandstand_and_pavilion_6758938.jpg)
+![Trent and Mersey Canal by Hanley Cemetery (photographed 10 September 2014, Geograph 6937291)](../public/images/commons_2014_trent_and_mersey_canal_by_hanley_cemetery_6937291.jpg)
+![Arches at entrance to Central Forest Park (photographed 29 March 2024, Geograph 7928064)](../public/images/commons_2024_arches_at_entrance_to_central_forest_park_7928064.jpg)
+![Caldon Canal north of Bucknall, Stoke-on-Trent (photographed 27 May 2011, Geograph 2484121)](../public/images/commons_2011_caldon_canal_north_of_bucknall_stoke_on_tr_2484121.jpg)
+![Cross on the summit of Sneyd Hill Park (photographed 19 November 2016, Geograph 5199966)](../public/images/commons_2016_cross_on_the_summit_of_sneyd_hill_park_5199966.jpg)
+![Hanley Cemetery (photographed 26 September 2012, Geograph 5706307)](../public/images/commons_2012_hanley_cemetery_5706307.jpg)
+![Bentilee Community Centre (photographed 4 July 2019, Geograph 6212250)](../public/images/commons_2019_bentilee_community_centre_6212250.jpg)
+![Hanley Cemetery Chapels (photographed 19 January 2020, Geograph 6371060)](../public/images/commons_2020_hanley_cemetery_chapels_6371060.jpg)
+![Upper Park Bridge (photographed 25 July 2009, Geograph 1415672)](../public/images/commons_2009_upper_park_bridge_1415672.jpg)
+![Joiners Square (photographed 22 November 2012, Geograph 3234064)](../public/images/commons_2012_joiners_square_3234064.jpg)
+![Leek Road (A52) (photographed 12 July 2014, Geograph 4068561)](../public/images/commons_2014_leek_road_a52_4068561.jpg)
+![Bridge 5B, Caldon Canal, Hanley Park (photographed 16 October 2017, Geograph 5588387)](../public/images/commons_2017_bridge_5b_caldon_canal_hanley_park_5588387.jpg)
+![Caldon Canal near Joiner's Square in Stoke-on-Trent (photographed 1 September 2009, Geograph 6088528)](../public/images/commons_2009_caldon_canal_near_joiner_s_square_in_stoke_6088528.jpg)
+![Caldon Canal near Hanley Park, Stoke-on-Trent (photographed 4 September 2009, Geograph 6110390)](../public/images/commons_2009_caldon_canal_near_hanley_park_stoke_on_tre_6110390.jpg)
+![Caldon Canal in Hanley Park, Stoke-on-Trent (photographed 4 September 2009, Geograph 6110393)](../public/images/commons_2009_caldon_canal_in_hanley_park_stoke_on_trent_6110393.jpg)
+![Caldon Canal east of Hanley Park, Stoke-on-Trent (photographed 12 September 2019, Geograph 6367478)](../public/images/commons_2019_caldon_canal_east_of_hanley_park_stoke_on__6367478.jpg)
+![Caldon Canal near Joiner's Square, Stoke-on-Trent (photographed 12 September 2019, Geograph 6367562)](../public/images/commons_2019_caldon_canal_near_joiner_s_square_stoke_on_6367562.jpg)
+![Buildings on Caldon Quay (photographed 6 May 2024, Geograph 7769308)](../public/images/commons_2024_buildings_on_caldon_quay_7769308.jpg)

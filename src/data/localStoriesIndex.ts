@@ -199,7 +199,7 @@ export const STORY_SUMMARY_BASES: readonly LocalStorySummaryBase[] = [
     era: '1902–1964',
     landmarkId: 'bucknall-hospital',
     heroImageFile: 'pasttrack_1964_bucknall_hospital_gates_38833.jpg',
-    plateCount: 11,
+    plateCount: 13,
     lat: 53.0285,
     lon: -2.13518,
   },

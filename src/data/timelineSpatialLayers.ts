@@ -493,6 +493,20 @@ export const TIMELINE_SPATIAL_LAYERS: Readonly<Record<TimelineEraFilter, Timelin
         yPercent: 66,
         labelPlacement: 'right',
       },
+      {
+        landmarkId: 'eaves-farmhouse-bucknall',
+        label: 'Eaves Farm',
+        xPercent: 84,
+        yPercent: 44,
+        labelPlacement: 'left',
+      },
+      {
+        landmarkId: 'travellers-rest-inn-bucknall',
+        label: 'Corridor Inns',
+        xPercent: 72,
+        yPercent: 52,
+        labelPlacement: 'left',
+      },
     ],
     mapHandoff: {
       base: 'osm',
@@ -593,6 +607,27 @@ export const TIMELINE_SPATIAL_LAYERS: Readonly<Record<TimelineEraFilter, Timelin
         xPercent: 38,
         yPercent: 80,
         labelPlacement: 'top',
+      },
+      {
+        landmarkId: 'eaves-farmhouse-bucknall',
+        label: 'Eaves / Ubberley',
+        xPercent: 84,
+        yPercent: 44,
+        labelPlacement: 'left',
+      },
+      {
+        landmarkId: 'travellers-rest-inn-bucknall',
+        label: 'Corridor Inns',
+        xPercent: 72,
+        yPercent: 52,
+        labelPlacement: 'left',
+      },
+      {
+        landmarkId: 'bucknall-methodist-pentecostal-chapels',
+        label: 'Bucknall Chapels',
+        xPercent: 76,
+        yPercent: 38,
+        labelPlacement: 'left',
       },
     ],
     mapHandoff: {
@@ -756,6 +791,20 @@ export const TIMELINE_SPATIAL_LAYERS: Readonly<Record<TimelineEraFilter, Timelin
         xPercent: 24,
         yPercent: 78,
         labelPlacement: 'top',
+      },
+      {
+        landmarkId: 'hanley-municipal-cemetery',
+        label: 'Hanley Cemetery',
+        xPercent: 18,
+        yPercent: 64,
+        labelPlacement: 'right',
+      },
+      {
+        landmarkId: 'hanley-park-registered-garden',
+        label: 'Hanley Park',
+        xPercent: 24,
+        yPercent: 72,
+        labelPlacement: 'right',
       },
     ],
     pinsByMapFile: {
@@ -1140,6 +1189,27 @@ export const TIMELINE_SPATIAL_LAYERS: Readonly<Record<TimelineEraFilter, Timelin
         yPercent: 72,
         labelPlacement: 'left',
       },
+      {
+        landmarkId: 'ash-hall-bucknall',
+        label: 'Ash Hall (Cassel)',
+        xPercent: 88,
+        yPercent: 46,
+        labelPlacement: 'left',
+      },
+      {
+        landmarkId: 'hanley-deep-pit-central-forest-park',
+        label: 'Hanley Deep Pit',
+        xPercent: 26,
+        yPercent: 34,
+        labelPlacement: 'right',
+      },
+      {
+        landmarkId: 'sneyd-colliery-sneyd-hill',
+        label: 'Sneyd Colliery',
+        xPercent: 24,
+        yPercent: 16,
+        labelPlacement: 'right',
+      },
     ],
     pinsByMapFile: {
       'nls_1937_1961_os_25k_first_series_sj84_sj94_corridor.png': [
@@ -1291,6 +1361,13 @@ export const TIMELINE_SPATIAL_LAYERS: Readonly<Record<TimelineEraFilter, Timelin
         yPercent: 78,
         labelPlacement: 'top',
       },
+      {
+        landmarkId: 'bentilee-ubberley-postwar-estate',
+        label: 'Bentilee / Ubberley',
+        xPercent: 82,
+        yPercent: 68,
+        labelPlacement: 'left',
+      },
     ],
     pinsByMapFile: {
       'nls_1937_1961_os_25k_first_series_sj84_sj94_corridor.png': [
@@ -1377,7 +1454,7 @@ export const TIMELINE_SPATIAL_LAYERS: Readonly<Record<TimelineEraFilter, Timelin
   },
   Modern: {
     era: 'Modern',
-    heading: 'Greenway, Land Registry & Modern Terrace (1991–2026)',
+    heading: 'Greenway, Land Registry & Modern Terrace (1980–2026)',
     mapFile: 'osm_terrace_blocks_zoom.png',
     mapLabel: 'OpenStreetMap 41-Bay Terrace Zoom (Dec 2026)',
     alternateMapFiles: ['commons_2024_aerial_bucknall_park_pond.jpg', 'os_plan_964_962.png'],
@@ -1431,6 +1508,13 @@ export const TIMELINE_SPATIAL_LAYERS: Readonly<Record<TimelineEraFilter, Timelin
         xPercent: 34,
         yPercent: 72,
         labelPlacement: 'top',
+      },
+      {
+        landmarkId: 'milton-baptist-chapel',
+        label: 'Milton Baptist',
+        xPercent: 78,
+        yPercent: 16,
+        labelPlacement: 'left',
       },
     ],
     pinsByMapFile: {
