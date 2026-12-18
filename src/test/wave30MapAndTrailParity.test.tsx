@@ -277,24 +277,27 @@ describe('Wave 30 — Historic Map & Walking Trail Parity', () => {
     fireEvent.keyDown(handle, { key: '+' });
     expect(onCommit).toHaveBeenLastCalledWith(expect.objectContaining({ radius: 135 }));
 
-    await user.click(screen.getByRole('button', { name: /Large/i }));
-    expect(onCommit).toHaveBeenLastCalledWith(expect.objectContaining({ radius: 170 }));
-
-    const sizeGroup = screen.getByRole('group', { name: 'Spyglass lens size' });
-    expect(sizeGroup.className).toContain('bottom-14');
-    expect(sizeGroup.className).toContain('sm:bottom-9');
     const pillsRow = screen.getByTestId('spyglass-overlay-pills');
+    expect(pillsRow.className).toContain('hidden');
+    expect(pillsRow.className).toContain('sm:flex');
     expect(pillsRow.className).toContain('flex-wrap');
     expect(pillsRow.innerHTML).not.toContain('truncate');
     expect(pillsRow.innerHTML).not.toContain('max-w-[calc(50%-3.75rem)]');
     unmountSpyglass();
 
-    // Toolbar toggle in HistoricMapTab
+    // Toolbar toggle & relocated Spyglass lens size presets in HistoricMapTab
     render(<HistoricMapTab onSelectImage={vi.fn()} />);
     const spyglassBtn = screen.getByRole('button', { name: 'Spyglass Lens' });
     await user.click(spyglassBtn);
     expect(spyglassBtn.getAttribute('aria-pressed')).toBe('true');
-    expect(screen.getByTestId('spyglass-lens-overlay')).toBeTruthy();
+    const overlay = screen.getByTestId('spyglass-lens-overlay');
+    expect(overlay).toBeTruthy();
+
+    const sizeGroup = screen.getByRole('group', { name: 'Spyglass lens size' });
+    expect(sizeGroup).toBeTruthy();
+    await user.click(within(sizeGroup).getByRole('button', { name: /Large/i }));
+    expect(Number(overlay.dataset.spyglassRadius)).toBe(170);
+
     const comparisonSummary = screen.getByTestId('map-comparison-summary');
     expect(comparisonSummary.className).toContain('flex-wrap');
     expect(comparisonSummary.className).not.toContain('truncate');

@@ -699,7 +699,7 @@ export default function SourcesTab({
                       const hiddenCount = backlinks.length - displayed.length;
                       return (
                         <div className="print-hidden pt-2 border-t border-border-hairline/70 flex flex-wrap items-center gap-1.5">
-                          <span className="text-[11px] font-mono-ref uppercase tracking-wider text-ink-secondary mr-0.5">
+                          <span className="text-xs font-mono-ref uppercase tracking-wider text-ink-secondary mr-0.5">
                             Cited by ({backlinks.length}):
                           </span>
                           {displayed.map((link) => (
@@ -716,7 +716,7 @@ export default function SourcesTab({
                               }
                               className="inline-flex items-center gap-1 px-2 py-0.5 min-h-[28px] rounded-full bg-white border border-border-interactive text-xs text-blue-brick hover:border-potteries-brick hover:text-potteries-brick transition-colors cursor-pointer max-w-full"
                             >
-                              <span className="font-mono-ref text-[10px] uppercase text-ink-secondary shrink-0">
+                              <span className="font-mono-ref text-xs uppercase text-ink-secondary shrink-0">
                                 {link.section}
                               </span>
                               <span className="truncate max-w-[220px]">{link.label}</span>

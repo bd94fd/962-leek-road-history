@@ -1057,7 +1057,7 @@ export default function TerraceTab({
         )}
       </section>
 
-      <section className="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <section className="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
         <div className="bg-white rounded-xl border border-border-hairline p-6 space-y-3">
           <h3 className="text-xl font-medium">Edwardian Elevation &amp; Handed Pairing</h3>
           <ul className="prose-measure text-ink-secondary space-y-2 list-disc pl-5">
@@ -1120,6 +1120,8 @@ export default function TerraceTab({
                 'property_1018_listing',
               ]}
               compact
+              collapsible
+              maxVisible={3}
             />
             <EvidencePills
               items={resolveTerracePlateStubs(TERRACE_EVIDENCE.comparables)}

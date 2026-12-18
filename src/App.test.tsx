@@ -95,6 +95,8 @@ describe('962 Leek Road House History Archive — core shell, navigation & Explo
     expect(screen.getByText(/Pennine Middle Coal Measures/i)).toBeTruthy();
     expect(screen.getAllByText(/033FWF3TRENT03/i).length).toBeGreaterThan(0);
     expect(screen.getAllByText(/61283/i).length).toBeGreaterThan(0);
+    await user.click(screen.getByRole('button', { name: /13 sources · 13 Official/i }));
+    await user.click(screen.getByRole('button', { name: /Show all 13 sources/i }));
     const brownfield61283Link = screen.getByRole('link', {
       name: /Brownfield Land Register Ref 61283/i,
     });

@@ -57,7 +57,8 @@ describe('Wave 1 — Area 2: Overview geology, flood & planning citations', () =
     }
   });
 
-  it('renders all 13 geology, flood and planning citations in OverviewTab without drops', () => {
+  it('renders all 13 geology, flood and planning citations in OverviewTab without drops', async () => {
+    const user = userEvent.setup();
     render(<OverviewTab onSelectImage={vi.fn()} />);
 
     const heading = screen.getByRole('heading', {
@@ -66,13 +67,22 @@ describe('Wave 1 — Area 2: Overview geology, flood & planning citations', () =
     const section = heading.closest('div.bg-white') ?? heading.parentElement?.parentElement;
     expect(section).toBeTruthy();
 
+    await user.click(
+      within(section as HTMLElement).getByRole('button', { name: /13 sources · 13 Official/i })
+    );
+    await user.click(
+      within(section as HTMLElement).getByRole('button', { name: /Show all 13 sources/i })
+    );
+
     const overviewSourceMap: Record<string, { label: string }> = OVERVIEW_SOURCES;
     for (const id of GEOLOGY_SOURCE_IDS) {
       const source = overviewSourceMap[id];
       expect(source, `Missing ${id} in OVERVIEW_SOURCES`).toBeDefined();
       expect(
-        within(section as HTMLElement).getAllByText(source.label).length,
-        `Expected citation badge for ${id} (${source.label})`
+        within(section as HTMLElement).getAllByRole('link', {
+          name: new RegExp(source.label.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')),
+        }).length,
+        `Expected citation link for ${id} (${source.label})`
       ).toBeGreaterThan(0);
     }
   });

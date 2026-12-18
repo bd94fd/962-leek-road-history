@@ -474,7 +474,7 @@ export default function OverviewTab({
               </p>
             )}
             <div className="pt-2 border-t border-border-hairline space-y-2">
-              <CitationList sourceIds={GEOLOGY_SOURCE_IDS} compact />
+              <CitationList sourceIds={GEOLOGY_SOURCE_IDS} compact collapsible maxVisible={3} />
               <EvidencePills
                 items={OVERVIEW_EVIDENCE_STUBS.geology_mining}
                 onSelectImage={openOverviewEvidence}

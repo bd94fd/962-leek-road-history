@@ -1140,7 +1140,7 @@ export const LightboxModal = memo(function LightboxModal({
                         type="button"
                         aria-pressed={citationStyle === style.id}
                         onClick={() => setCitationStyle(style.id)}
-                        className={`px-2 py-0.5 min-h-[24px] rounded text-[11px] font-mono-ref cursor-pointer transition-colors ${
+                        className={`px-2 py-0.5 min-h-[24px] rounded text-xs font-mono-ref cursor-pointer transition-colors ${
                           citationStyle === style.id
                             ? 'bg-potteries-brick text-white'
                             : 'text-border-hairline hover:text-white'
@@ -1153,7 +1153,7 @@ export const LightboxModal = memo(function LightboxModal({
                   <button
                     type="button"
                     onClick={() => void handleCopyCitation()}
-                    className={`inline-flex items-center gap-1 px-2 py-0.5 min-h-[24px] rounded text-[11px] font-mono-ref cursor-pointer transition-colors ${
+                    className={`inline-flex items-center gap-1 px-2 py-0.5 min-h-[24px] rounded text-xs font-mono-ref cursor-pointer transition-colors ${
                       copiedCitation
                         ? 'bg-[#2B593F] text-white'
                         : 'bg-white/15 text-white hover:bg-white/25'
@@ -1190,7 +1190,7 @@ export const LightboxModal = memo(function LightboxModal({
                 data-testid="lightbox-sibling-strip"
                 className="pt-2 border-t border-white/15 space-y-1.5"
               >
-                <p className="text-[11px] font-mono-ref uppercase tracking-wider text-border-hairline">
+                <p className="text-xs font-mono-ref uppercase tracking-wider text-border-hairline">
                   More plates at this location ({siblingPlates.length})
                 </p>
                 <ul
@@ -1229,10 +1229,10 @@ export const LightboxModal = memo(function LightboxModal({
                             />
                           </span>
                           <span className="min-w-0 flex-1">
-                            <span className="block text-[10px] font-mono-ref text-[#F4D39E] truncate">
+                            <span className="block text-xs font-mono-ref text-[#F4D39E] truncate">
                               {sibling.date}
                             </span>
-                            <span className="block text-[11px] leading-tight line-clamp-2">
+                            <span className="block text-xs leading-tight line-clamp-2">
                               {sibling.caption}
                             </span>
                           </span>

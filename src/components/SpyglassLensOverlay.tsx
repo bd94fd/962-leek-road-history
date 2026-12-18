@@ -9,14 +9,23 @@ import {
 } from 'react';
 import type { SpyglassLensCoords } from '../utils/splitClip';
 
-export const SPYGLASS_RADIUS_PRESETS = [
+export interface SpyglassRadiusPreset {
+  id: 'small' | 'medium' | 'large';
+  label: 'Small' | 'Medium' | 'Large';
+  shortLabel: 'S' | 'M' | 'L';
+  radius: number;
+}
+
+const DESKTOP_SPYGLASS_PRESETS: readonly SpyglassRadiusPreset[] = [
   { id: 'small', label: 'Small', shortLabel: 'S', radius: 75 },
   { id: 'medium', label: 'Medium', shortLabel: 'M', radius: 120 },
   { id: 'large', label: 'Large', shortLabel: 'L', radius: 170 },
-] as const;
+];
 
 const MIN_SPYGLASS_RADIUS = 50;
 const MAX_SPYGLASS_RADIUS = 240;
+const EDGE_CLEARANCE_PX = 12;
+const HANDLE_BOTTOM_OVERHANG_PX = 22;
 const KEYBOARD_MOVE_STEP = 16;
 const KEYBOARD_RADIUS_STEP = 15;
 
@@ -33,8 +42,62 @@ function clampCoord(val: number, min: number, max: number): number {
   return Math.max(min, Math.min(max, Math.round(val)));
 }
 
-function clampRadius(raw: number): number {
-  return Math.max(MIN_SPYGLASS_RADIUS, Math.min(MAX_SPYGLASS_RADIUS, Math.round(raw)));
+export function getResponsiveSpyglassPresets(
+  width: number,
+  height: number
+): readonly SpyglassRadiusPreset[] {
+  if (width <= 0 || height <= 0 || (width >= 500 && height >= 440)) {
+    return DESKTOP_SPYGLASS_PRESETS;
+  }
+  // Keep centered Large ring clear of the 48px Locate Me GPS button (left: 12..60px) and bottom handle overhang
+  const maxMobileRadius = Math.max(
+    MIN_SPYGLASS_RADIUS + 32,
+    Math.min(170, Math.floor(Math.min(width - 136, height - 96) / 2))
+  );
+  const small = Math.min(75, Math.max(MIN_SPYGLASS_RADIUS, Math.round(maxMobileRadius * 0.54)));
+  const large = Math.min(170, Math.max(small + 32, maxMobileRadius));
+  const medium = Math.min(120, Math.max(small + 16, Math.round((small + large) / 2)));
+  return [
+    { id: 'small', label: 'Small', shortLabel: 'S', radius: small },
+    { id: 'medium', label: 'Medium', shortLabel: 'M', radius: medium },
+    { id: 'large', label: 'Large', shortLabel: 'L', radius: large },
+  ];
+}
+
+export function clampSpyglassLens(
+  lens: SpyglassLensCoords,
+  width: number,
+  height: number
+): SpyglassLensCoords {
+  const safeWidth = width > 0 ? width : 640;
+  const safeHeight = height > 0 ? height : 480;
+  const maxAllowedRadius = Math.max(
+    MIN_SPYGLASS_RADIUS,
+    Math.min(
+      MAX_SPYGLASS_RADIUS,
+      Math.floor(
+        Math.min(
+          safeWidth - EDGE_CLEARANCE_PX * 2,
+          safeHeight - EDGE_CLEARANCE_PX * 2 - HANDLE_BOTTOM_OVERHANG_PX
+        ) / 2
+      )
+    )
+  );
+  const radius = Math.max(MIN_SPYGLASS_RADIUS, Math.min(maxAllowedRadius, Math.round(lens.radius)));
+  const halfW = Math.round(safeWidth / 2);
+  const halfH = Math.round(safeHeight / 2);
+  const minX = Math.min(halfW, radius + EDGE_CLEARANCE_PX);
+  const maxX = Math.max(halfW, Math.round(safeWidth - radius - EDGE_CLEARANCE_PX));
+  const minY = Math.min(halfH, radius + EDGE_CLEARANCE_PX);
+  const maxY = Math.max(
+    halfH,
+    Math.round(safeHeight - radius - EDGE_CLEARANCE_PX - HANDLE_BOTTOM_OVERHANG_PX)
+  );
+  return {
+    x: clampCoord(lens.x, minX, maxX),
+    y: clampCoord(lens.y, minY, maxY),
+    radius,
+  };
 }
 
 export function SpyglassLensOverlay({
@@ -68,10 +131,7 @@ export function SpyglassLensOverlay({
   const clampLensToViewport = useCallback(
     (lens: SpyglassLensCoords): SpyglassLensCoords => {
       const { width, height } = getContainerBounds();
-      const pad = 24;
-      const x = clampCoord(lens.x, pad, Math.max(pad, width - pad));
-      const y = clampCoord(lens.y, pad, Math.max(pad, height - pad));
-      return { x, y, radius: clampRadius(lens.radius) };
+      return clampSpyglassLens(lens, width, height);
     },
     [getContainerBounds]
   );
@@ -100,7 +160,7 @@ export function SpyglassLensOverlay({
     }
   }, [value, applyDomLens]);
 
-  // Clamp lens center inside container on window resize
+  // Clamp lens center & radius inside container on window or container resize
   useEffect(() => {
     if (typeof window === 'undefined') return undefined;
     const handleResize = () => {
@@ -116,8 +176,17 @@ export function SpyglassLensOverlay({
       }
     };
     window.addEventListener('resize', handleResize);
-    return () => window.removeEventListener('resize', handleResize);
-  }, [clampLensToViewport, applyDomLens]);
+    const el = containerRef.current;
+    let observer: ResizeObserver | null = null;
+    if (el && typeof ResizeObserver !== 'undefined') {
+      observer = new ResizeObserver(handleResize);
+      observer.observe(el);
+    }
+    return () => {
+      window.removeEventListener('resize', handleResize);
+      observer?.disconnect();
+    };
+  }, [clampLensToViewport, applyDomLens, containerRef]);
 
   // Flush pending rAF on unmount
   useEffect(() => {
@@ -136,10 +205,15 @@ export function SpyglassLensOverlay({
   const computeLensFromClient = useCallback((clientX: number, clientY: number) => {
     const cached = dragRectRef.current;
     if (!cached || cached.width <= 0 || cached.height <= 0) return null;
-    const pad = 24;
-    const x = clampCoord(clientX - cached.left, pad, Math.max(pad, cached.width - pad));
-    const y = clampCoord(clientY - cached.top, pad, Math.max(pad, cached.height - pad));
-    return { x, y, radius: pendingRef.current.radius };
+    return clampSpyglassLens(
+      {
+        x: clientX - cached.left,
+        y: clientY - cached.top,
+        radius: pendingRef.current.radius,
+      },
+      cached.width,
+      cached.height
+    );
   }, []);
 
   const handlePointerDown = useCallback(
@@ -229,16 +303,6 @@ export function SpyglassLensOverlay({
     [clampLensToViewport, applyDomLens]
   );
 
-  const handleSelectPreset = useCallback(
-    (radius: number) => {
-      const next = clampLensToViewport({ ...pendingRef.current, radius });
-      pendingRef.current = next;
-      applyDomLens(next);
-      onCommitRef.current(next);
-    },
-    [clampLensToViewport, applyDomLens]
-  );
-
   return (
     <div
       ref={overlayRef}
@@ -250,12 +314,12 @@ export function SpyglassLensOverlay({
     >
       <div
         data-testid="spyglass-overlay-pills"
-        className="absolute top-3 left-14 right-3 flex flex-wrap items-start justify-between gap-1.5"
+        className="hidden sm:flex absolute top-3 left-14 right-3 flex-wrap items-start justify-between gap-1.5"
       >
-        <span className="px-2.5 sm:px-3 py-1 rounded-full bg-ink-primary/85 text-paper-bg text-xs font-semibold leading-snug shadow-floating backdrop-blur-xs border border-white/20">
+        <span className="px-3 py-1 rounded-full bg-ink-primary/85 text-paper-bg text-xs font-semibold leading-snug shadow-floating backdrop-blur-xs border border-white/20">
           Lens: {lensLabel}
         </span>
-        <span className="px-2.5 sm:px-3 py-1 rounded-full bg-paper-bg/95 text-ink-primary text-xs font-semibold leading-snug shadow-floating border border-border-hairline">
+        <span className="px-3 py-1 rounded-full bg-paper-bg/95 text-ink-primary text-xs font-semibold leading-snug shadow-floating border border-border-hairline">
           Base: {baseLabel}
         </span>
       </div>
@@ -288,37 +352,6 @@ export function SpyglassLensOverlay({
         >
           <Move className="w-3.5 h-3.5" />
         </span>
-      </div>
-
-      {/* Radius Preset Controls (Small / Medium / Large) */}
-      {/* biome-ignore lint/a11y/useSemanticElements: compact toolbar preset buttons use ARIA group */}
-      <div
-        role="group"
-        aria-label="Spyglass lens size"
-        className="pointer-events-auto absolute bottom-14 sm:bottom-9 left-1/2 -translate-x-1/2 inline-flex items-center gap-1 p-1 rounded-full bg-paper-bg/95 border border-border-hairline shadow-floating backdrop-blur-xs"
-      >
-        <span className="hidden sm:inline pl-2 pr-1 text-xs font-semibold text-ink-secondary">
-          Lens size
-        </span>
-        {SPYGLASS_RADIUS_PRESETS.map((preset) => {
-          const active = Math.abs(value.radius - preset.radius) <= 10;
-          return (
-            <button
-              key={preset.id}
-              type="button"
-              aria-pressed={active}
-              aria-label={`${preset.label} spyglass lens (${preset.radius}px radius)`}
-              onClick={() => handleSelectPreset(preset.radius)}
-              className={`px-3 py-1 min-h-[44px] sm:min-h-[32px] rounded-full text-xs font-semibold transition-colors cursor-pointer ${
-                active
-                  ? 'bg-potteries-brick text-white shadow-card'
-                  : 'text-ink-primary hover:bg-surface-muted'
-              }`}
-            >
-              {preset.label}
-            </button>
-          );
-        })}
       </div>
     </div>
   );
