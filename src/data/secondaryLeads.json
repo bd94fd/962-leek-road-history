@@ -162,6 +162,30 @@
         }
       ],
       "notes": "Quarantined secondary web lead; removed unrelated primary sourceId commons_os_six_inch_018_nw."
+    },
+    {
+      "id": "lead_londonderrys_war_proctor_1918",
+      "sourceCategory": "local_blog",
+      "sourceTitle": "Londonderry's War — \"Proctor, F (Frank)\" (4th Reserve Bn Dorsetshire Regiment, 41423)",
+      "sourceUrl": "https://londonderryswar.com/proctor-f-frank",
+      "retrievedDate": "2026-12-18",
+      "verificationStatus": "rejected",
+      "evidenceConfidence": "unconfirmed",
+      "claims": [
+        "Repeats CWGC next-of-kin wording (77 Trent Terrace, Leek Road, Hanley) rather than providing independent proof of residence, and claims a 54-day stay at Foyle Infectious Disease Hospital with cerebrospinal meningitis or Spanish flu supported only by generic footnotes [1] and [2] (disease definitions and global pandemic statistics with no medical or hospital record)."
+      ],
+      "dates": ["1918-08-15"],
+      "personalNames": ["Frank Proctor", "Amy Proctor"],
+      "placeNames": ["Trent Terrace", "Leek Road", "Hanley", "Londonderry"],
+      "localityTags": ["Trent Terrace", "962 Leek Road"],
+      "citedPrimaryReferences": [
+        {
+          "repository": "Commonwealth War Graves Commission (CWGC)",
+          "reference": "Service No. 41423 (next-of-kin note: 77 Trent Terrace, Leek Road, Hanley)",
+          "notes": "Repeats CWGC next-of-kin wording without independent residence proof; illness and Foyle Infectious Disease Hospital claims lack any contemporary primary medical or hospital record and must remain excluded."
+        }
+      ],
+      "notes": "Source-reliability guardrail (Sync #14): strictly quarantined and rejected for illness/hospital claims (54-day stay at Foyle Infectious Disease Hospital, cerebrospinal meningitis, Spanish flu) because footnotes [1] and [2] are generic definitions/global pandemic statistics with no medical or hospital record; do not treat as independent proof of Trent Terrace residence."
     }
   ]
 }
