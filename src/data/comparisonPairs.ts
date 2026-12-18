@@ -761,6 +761,56 @@ export const COMPARISON_PAIRS: readonly ComparisonPair[] = [
       after: ['commons_2011_bucknall_new_road_hanley_2455197.jpg'],
     },
   },
+  {
+    id: 'trent-sanitary-works-1931-1951-aerials',
+    title: 'Trent Sanitary Works & Caldon Canal (1931/1937 vs 18 May 1951)',
+    location: 'Joiners Square / Caldon Canal / Bucknall New Road, Hanley (SJ889470)',
+    beforeFile: 'bfa_1937_epw053358_trent_sanitary_works.jpg',
+    afterFile: 'bfa_1951_eaw036100_trent_sanitary_works_hanley.jpg',
+    beforeLabel: '1937 (Britain from Above EPW053358)',
+    afterLabel: '18 May 1951 (Britain from Above EAW036100)',
+    notes:
+      'Compare interwar 1931 and 1937 Aerofilms obliques of Trent Sanitary Works and the Caldon Canal corridor against the post-war 18 May 1951 Aerofilms sortie at the eastern edge of coverage (no Aerofilms coverage exists east of Easting 389000).',
+    landmarkId: 'limekiln-bank-1950s-aerial',
+    sourceIds: [
+      'bfa_epw036110',
+      'bfa_epw053358',
+      'bfa_eaw036100',
+      'bfa_eaw036099',
+      'bfa_eaw036096',
+    ],
+    alternates: {
+      before: [
+        'bfa_1937_epw053358_trent_sanitary_works.jpg',
+        'bfa_1931_epw036110_trent_sanitary_works_east.jpg',
+      ],
+      after: [
+        'bfa_1951_eaw036100_trent_sanitary_works_hanley.jpg',
+        'bfa_1951_eaw036099_trent_sanitary_works_environs.jpg',
+        'bfa_1951_eaw036096_trent_sanitary_works_canal.jpg',
+      ],
+    },
+  },
+  {
+    id: 'bucknall-new-road-hanley-pottery-1937-1951',
+    title: 'Bucknall New Road & Hanley Pottery (1937 vs 18 May 1951)',
+    location: 'Bucknall New Road / Hanley Pottery, Hanley (SJ888471)',
+    beforeFile: 'bfa_1937_epw053357_bucknall_new_road.jpg',
+    afterFile: 'bfa_1951_eaw036104_hanley_pottery_bucknall_new_road.jpg',
+    beforeLabel: '1937 (Britain from Above EPW053357)',
+    afterLabel: '18 May 1951 (Britain from Above EAW036104)',
+    notes:
+      'Compare the 1937 interwar Aerofilms view along Bucknall New Road against the 18 May 1951 post-war Aerofilms views over Hanley Pottery and adjoining terraced streets approaching Bucknall.',
+    landmarkId: 'limekiln-bank-1950s-aerial',
+    sourceIds: ['bfa_epw053357', 'bfa_eaw036104', 'bfa_eaw036103'],
+    alternates: {
+      before: ['bfa_1937_epw053357_bucknall_new_road.jpg'],
+      after: [
+        'bfa_1951_eaw036104_hanley_pottery_bucknall_new_road.jpg',
+        'bfa_1951_eaw036103_hanley_pottery_environs.jpg',
+      ],
+    },
+  },
 ];
 
 /**

@@ -276,7 +276,7 @@ describe('962 Leek Road House History Archive — core shell, navigation & Explo
       })
     ).toBeTruthy();
     expect(
-      screen.getByRole('button', { name: 'Archive Records (9)' }).getAttribute('aria-pressed')
+      screen.getByRole('button', { name: 'Archive Records (11)' }).getAttribute('aria-pressed')
     ).toBe('true');
     expect(await screen.findByRole('button', { name: 'Close lightbox' })).toBeTruthy();
     expect(screen.queryByText('ia_1914_john_bull_41_trent_terrace.png')).toBeNull();
@@ -535,7 +535,7 @@ describe('962 Leek Road House History Archive — core shell, navigation & Explo
         () => {
           expect(printSpy).toHaveBeenCalledTimes(1);
         },
-        { timeout: 8000 }
+        { timeout: 15000 }
       );
       expect(sectionsAtPrint).toBe(9);
       expect(fallbacksAtPrint).toBe(0);

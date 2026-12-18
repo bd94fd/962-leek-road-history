@@ -36,6 +36,11 @@ const LOSSLESS_DOCUMENTS = new Set([
   'michelin_1938_mayor_timmis.png',
   'tithe_1840s_finney_plots.png',
   'tna_ir132_6_bucknall.png',
+  'crt_1905_d4099_3_caldon_place_bridge_girder_plan.png',
+  'crt_1905_d4099_2_cauldon_bridge_raising_section.png',
+  'crt_1890_1947_bw109_1_2_6_caldon_sheet1_shelton_hanley.png',
+  'crt_1890_1947_bw109_1_2_6_caldon_sheet2_hanley_bucknall.png',
+  'crt_1890_1947_bw109_1_2_6_caldon_sheet3_milton.png',
 ]);
 
 export const THUMB_WIDTHS = [480, 640, 800, 1200, 1600];

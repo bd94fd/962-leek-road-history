@@ -11,10 +11,10 @@ const SOURCES_MAP: Record<string, SourceRecord> = SOURCES;
 
 describe('Wave 32 — Cohesive Archival Integration (Sync #10, War Memorials, Industrial Records & Bucknall Hospital / Carmountside)', () => {
   it('maintains merged Wave 32 scale counts and strictly unique source URLs', () => {
-    expect(Object.keys(SOURCES).length).toBe(916);
-    expect(SOURCES_COUNT).toBe(916);
-    expect(GALLERY_ITEMS.length).toBe(384);
-    expect(GALLERY_COUNT).toBe(384);
+    expect(Object.keys(SOURCES).length).toBe(956);
+    expect(SOURCES_COUNT).toBe(956);
+    expect(GALLERY_ITEMS.length).toBe(431);
+    expect(GALLERY_COUNT).toBe(431);
     expect(MAP_LANDMARKS.length).toBe(76);
     expect(TIMELINE.length).toBe(75);
 

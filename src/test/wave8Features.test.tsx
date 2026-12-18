@@ -425,7 +425,7 @@ describe('Wave 8 UI components', () => {
     ).toBeTruthy();
     await user.click(screen.getByRole('button', { name: /Filters & sort/i }));
     await user.click(screen.getByRole('button', { name: /1950s-1960s/i }));
-    expect(screen.getByText(/\d+ of 384 pictures/i)).toBeTruthy();
+    expect(screen.getByText(/\d+ of 431 pictures/i)).toBeTruthy();
 
     await user.click(screen.getByRole('button', { name: /All eras/i }));
     await user.click(screen.getByRole('button', { name: /Georeferenced only/i }));
@@ -471,8 +471,8 @@ describe('Wave 8 UI components', () => {
     await user.click(expandBentleyBtn);
     expect(screen.getByRole('button', { name: /Show fewer plates/i })).toBeTruthy();
 
-    // Caldon Canal 28-plate event also collapses to 6 pills with +22 hidden
-    const expandCaldonBtn = screen.getByRole('button', { name: /Show all 28 plates \(\+22\)/i });
+    // Caldon Canal 49-plate event also collapses to 6 pills with +43 hidden
+    const expandCaldonBtn = screen.getByRole('button', { name: /Show all 49 plates \(\+43\)/i });
     expect(expandCaldonBtn.getAttribute('aria-expanded')).toBe('false');
   });
 

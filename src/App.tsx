@@ -778,7 +778,7 @@ export default function App() {
 
   const waitForPrintSectionsReady = useCallback(async (expectedSections = 9) => {
     await new Promise<void>((resolve) => {
-      const deadline = Date.now() + 8000;
+      const deadline = Date.now() + 15000;
       const check = () => {
         if (!isMountedRef.current) {
           resolve();

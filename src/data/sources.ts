@@ -7854,6 +7854,365 @@ export const SOURCES = {
     archiveRef: 'ThePotteries.org Bucknall Chapel Street Methodist Church',
     url: 'https://www.thepotteries.org/church/bucknall/chapel_st.htm',
   },
+  // Wave 37 — Canal & River Trust Collections (19 verified Caldon Canal records)
+  crt_bw192_3_2_1_5_2: {
+    id: 'crt_bw192_3_2_1_5_2',
+    label: 'Canal & River Trust BW192/3/2/1/5/2 — Ivy House Bridge on the Caldon Canal (c.1900)',
+    repository: 'Canal & River Trust Collections (British Waterways Archive)',
+    sourceTier: 'primary',
+    archiveRef: 'BW192/3/2/1/5/2',
+    url: 'https://collections.canalrivertrust.org.uk/bw192.3.2.1.5.2',
+  },
+  crt_bw192_3_2_1_30_124: {
+    id: 'crt_bw192_3_2_1_30_124',
+    label:
+      'Canal & River Trust BW192/3/2/1/30/124 — Ivy House lift bridge semi-lifted, Caldon Branch (19 September 1954)',
+    repository: 'Canal & River Trust Collections (British Waterways Archive)',
+    sourceTier: 'primary',
+    archiveRef: 'BW192/3/2/1/30/124',
+    url: 'https://collections.canalrivertrust.org.uk/bw192.3.2.1.30.124',
+  },
+  crt_bw192_3_2_1_5_24: {
+    id: 'crt_bw192_3_2_1_5_24',
+    label:
+      "Canal & River Trust BW192/3/2/1/5/24 — River Trent from Caldon Canal at Bucknall (catalogued as 'Buckland', 19 September 1954)",
+    repository: 'Canal & River Trust Collections (British Waterways Archive)',
+    sourceTier: 'primary',
+    archiveRef: 'BW192/3/2/1/5/24',
+    url: 'https://collections.canalrivertrust.org.uk/bw192.3.2.1.5.24',
+  },
+  crt_bw192_3_2_1_5_25: {
+    id: 'crt_bw192_3_2_1_5_25',
+    label:
+      "Canal & River Trust BW192/3/2/1/5/25 — Meandering River Trent from Caldon Canal at Bucknall (catalogued as 'Buckland', 19 September 1954)",
+    repository: 'Canal & River Trust Collections (British Waterways Archive)',
+    sourceTier: 'primary',
+    archiveRef: 'BW192/3/2/1/5/25',
+    url: 'https://collections.canalrivertrust.org.uk/bw192.3.2.1.5.25',
+  },
+  crt_bw192_3_2_1_5_20: {
+    id: 'crt_bw192_3_2_1_5_20',
+    label:
+      'Canal & River Trust BW192/3/2/1/5/20 — Cast-iron Caldon Canal milestone (Etruria 3 Miles / Uttoxeter 17 Miles, 19 September 1954)',
+    repository: 'Canal & River Trust Collections (British Waterways Archive)',
+    sourceTier: 'primary',
+    archiveRef: 'BW192/3/2/1/5/20',
+    url: 'https://collections.canalrivertrust.org.uk/bw192.3.2.1.5.20',
+  },
+  crt_bw192_3_2_1_5_9: {
+    id: 'crt_bw192_3_2_1_5_9',
+    label:
+      'Canal & River Trust BW192/3/2/1/5/9 — British Aluminium Bridge on the Caldon Canal (19 September 1954)',
+    repository: 'Canal & River Trust Collections (British Waterways Archive)',
+    sourceTier: 'primary',
+    archiveRef: 'BW192/3/2/1/5/9',
+    url: 'https://collections.canalrivertrust.org.uk/bw192.3.2.1.5.9',
+  },
+  crt_bw192_3_2_1_5_15: {
+    id: 'crt_bw192_3_2_1_5_15',
+    label:
+      'Canal & River Trust BW192/3/2/1/5/15 — Railway swing bridge on the Caldon Canal (19 September 1954)',
+    repository: 'Canal & River Trust Collections (British Waterways Archive)',
+    sourceTier: 'primary',
+    archiveRef: 'BW192/3/2/1/5/15',
+    url: 'https://collections.canalrivertrust.org.uk/bw192.3.2.1.5.15',
+  },
+  crt_bw192_3_2_1_5_16: {
+    id: 'crt_bw192_3_2_1_5_16',
+    label:
+      "Canal & River Trust BW192/3/2/1/5/16 — Inspection boat 'Vide' on the Caldon Canal (19 September 1954)",
+    repository: 'Canal & River Trust Collections (British Waterways Archive)',
+    sourceTier: 'primary',
+    archiveRef: 'BW192/3/2/1/5/16',
+    url: 'https://collections.canalrivertrust.org.uk/bw192.3.2.1.5.16',
+  },
+  crt_bw200_1_18_10: {
+    id: 'crt_bw200_1_18_10',
+    label:
+      'Canal & River Trust BW200/1/18/10 — The Caldon Canal at Foxley Bridge and Milton Bridge No. 18 (Whitsun 1962, 4 plates)',
+    repository: 'Canal & River Trust Collections (British Waterways Archive)',
+    sourceTier: 'primary',
+    archiveRef: 'BW200/1/18/10',
+    url: 'https://collections.canalrivertrust.org.uk/bw200.1.18.10',
+  },
+  crt_bw200_1_18_16: {
+    id: 'crt_bw200_1_18_16',
+    label:
+      'Canal & River Trust BW200/1/18/16 — Canalside Milton Pottery Factory on the Caldon Canal (June 1971)',
+    repository: 'Canal & River Trust Collections (British Waterways Archive)',
+    sourceTier: 'primary',
+    archiveRef: 'BW200/1/18/16',
+    url: 'https://collections.canalrivertrust.org.uk/bw200.1.18.16',
+  },
+  crt_bw200_1_18_18: {
+    id: 'crt_bw200_1_18_18',
+    label:
+      'Canal & River Trust BW200/1/18/18 — Foxley wooden lift bridge on the Caldon Canal (June 1971, 2 plates)',
+    repository: 'Canal & River Trust Collections (British Waterways Archive)',
+    sourceTier: 'primary',
+    archiveRef: 'BW200/1/18/18',
+    url: 'https://collections.canalrivertrust.org.uk/bw200.1.18.18',
+  },
+  crt_bw192_3_2_1_5_1: {
+    id: 'crt_bw192_3_2_1_5_1',
+    label:
+      'Canal & River Trust BW192/3/2/1/5/1 — Lock gate lowered at Engine Lock launching Caldon Canal restoration (c.1973)',
+    repository: 'Canal & River Trust Collections (British Waterways Archive)',
+    sourceTier: 'primary',
+    archiveRef: 'BW192/3/2/1/5/1',
+    url: 'https://collections.canalrivertrust.org.uk/bw192.3.2.1.5.1',
+  },
+  crt_bw200_1_18_12: {
+    id: 'crt_bw200_1_18_12',
+    label: 'Canal & River Trust BW200/1/18/12 — The Caldon Canal at Etruria Junction (1969)',
+    repository: 'Canal & River Trust Collections (British Waterways Archive)',
+    sourceTier: 'primary',
+    archiveRef: 'BW200/1/18/12',
+    url: 'https://collections.canalrivertrust.org.uk/bw200.1.18.12',
+  },
+  crt_bw200_1_52_1_43: {
+    id: 'crt_bw200_1_52_1_43',
+    label: 'Canal & River Trust BW200/1/52/1/43 — Staircase locks on the Caldon Canal (1969)',
+    repository: 'Canal & River Trust Collections (British Waterways Archive)',
+    sourceTier: 'primary',
+    archiveRef: 'BW200/1/52/1/43',
+    url: 'https://collections.canalrivertrust.org.uk/bw200.1.52.1.43',
+  },
+  crt_r2768: {
+    id: 'crt_r2768',
+    label:
+      'Canal & River Trust R2768 — Caldon Canal main line at Milton (Michael Ware Collection, c.1950s)',
+    repository: 'Canal & River Trust Collections (Michael Ware Collection)',
+    sourceTier: 'primary',
+    archiveRef: 'R2768',
+    url: 'https://collections.canalrivertrust.org.uk/EXTRASIMAGE279',
+  },
+  crt_mor_2_19: {
+    id: 'crt_mor_2_19',
+    label:
+      'Canal & River Trust CRT/MOR/2/19 — Restored Caldon Canal passing under abandoned railway bridge (c.1998)',
+    repository: 'Canal & River Trust Collections',
+    sourceTier: 'primary',
+    archiveRef: 'CRT/MOR/2/19',
+    url: 'https://collections.canalrivertrust.org.uk/crt.mor.2.19',
+  },
+  crt_d4099_3: {
+    id: 'crt_d4099_3',
+    label:
+      'Canal & River Trust D4099.3 — North Staffordshire Railway reconstruction of Caldon Place Canal Bridge girder drawing (September 1905)',
+    repository: 'Canal & River Trust Collections (British Waterways Archive)',
+    sourceTier: 'primary',
+    archiveRef: 'D4099.3',
+    url: 'https://collections.canalrivertrust.org.uk/MAPSPLANSONE1414',
+  },
+  crt_d4099_2: {
+    id: 'crt_d4099_2',
+    label:
+      'Canal & River Trust D4099.2 — County Borough of Hanley section drawing of Cauldon Bridge Raising (29 September 1905)',
+    repository: 'Canal & River Trust Collections (British Waterways Archive)',
+    sourceTier: 'primary',
+    archiveRef: 'D4099.2',
+    url: 'https://collections.canalrivertrust.org.uk/d4099.2',
+  },
+  crt_bw109_1_2_6: {
+    id: 'crt_bw109_1_2_6',
+    label:
+      'Canal & River Trust BW109/1/2/6 — North Staffordshire Railway Plans of the Trent and Mersey Canal and Caldon Branch (1890–1947)',
+    repository: 'Canal & River Trust Collections (British Waterways Archive)',
+    sourceTier: 'primary',
+    archiveRef: 'BW109/1/2/6',
+    url: 'https://collections.canalrivertrust.org.uk/bw109.1.2.6',
+  },
+  // Wave 37 — Historic England / Britain from Above (Aerofilms) 21 verified post-war & interwar aerials
+  bfa_eaw036100: {
+    id: 'bfa_eaw036100',
+    label:
+      'Historic England / Britain from Above EAW036100 — Trent Sanitary Works & environs, Hanley (18 May 1951, Aerofilms)',
+    repository: 'Historic England Archive (Britain from Above / Aerofilms Collection)',
+    sourceTier: 'primary',
+    archiveRef: 'EAW036100',
+    url: 'https://www.britainfromabove.org.uk/en/image/EAW036100',
+  },
+  bfa_eaw036099: {
+    id: 'bfa_eaw036099',
+    label:
+      'Historic England / Britain from Above EAW036099 — Trent Sanitary Works & Bucknall New Road environs, Hanley (18 May 1951, Aerofilms)',
+    repository: 'Historic England Archive (Britain from Above / Aerofilms Collection)',
+    sourceTier: 'primary',
+    archiveRef: 'EAW036099',
+    url: 'https://www.britainfromabove.org.uk/en/image/EAW036099',
+  },
+  bfa_eaw036096: {
+    id: 'bfa_eaw036096',
+    label:
+      'Historic England / Britain from Above EAW036096 — Trent Sanitary Works & Caldon Canal environs, Hanley (18 May 1951, Aerofilms)',
+    repository: 'Historic England Archive (Britain from Above / Aerofilms Collection)',
+    sourceTier: 'primary',
+    archiveRef: 'EAW036096',
+    url: 'https://www.britainfromabove.org.uk/en/image/EAW036096',
+  },
+  bfa_eaw036104: {
+    id: 'bfa_eaw036104',
+    label:
+      'Historic England / Britain from Above EAW036104 — Hanley Pottery & Bucknall New Road environs, Hanley (18 May 1951, Aerofilms)',
+    repository: 'Historic England Archive (Britain from Above / Aerofilms Collection)',
+    sourceTier: 'primary',
+    archiveRef: 'EAW036104',
+    url: 'https://www.britainfromabove.org.uk/en/image/EAW036104',
+  },
+  bfa_eaw036103: {
+    id: 'bfa_eaw036103',
+    label:
+      'Historic England / Britain from Above EAW036103 — Hanley Pottery & environs, Hanley (18 May 1951, Aerofilms)',
+    repository: 'Historic England Archive (Britain from Above / Aerofilms Collection)',
+    sourceTier: 'primary',
+    archiveRef: 'EAW036103',
+    url: 'https://www.britainfromabove.org.uk/en/image/EAW036103',
+  },
+  bfa_eaw036102: {
+    id: 'bfa_eaw036102',
+    label:
+      'Historic England / Britain from Above EAW036102 — Imperial Pottery & environs, Hanley (18 May 1951, Aerofilms)',
+    repository: 'Historic England Archive (Britain from Above / Aerofilms Collection)',
+    sourceTier: 'primary',
+    archiveRef: 'EAW036102',
+    url: 'https://www.britainfromabove.org.uk/en/image/EAW036102',
+  },
+  bfa_eaw001875: {
+    id: 'bfa_eaw001875',
+    label:
+      'Historic England / Britain from Above EAW001875 — Sneyd Colliery and Brick Works, Burslem, from the south (12 July 1946, Aerofilms)',
+    repository: 'Historic England Archive (Britain from Above / Aerofilms Collection)',
+    sourceTier: 'primary',
+    archiveRef: 'EAW001875',
+    url: 'https://www.britainfromabove.org.uk/en/image/EAW001875',
+  },
+  bfa_eaw001882: {
+    id: 'bfa_eaw001882',
+    label:
+      'Historic England / Britain from Above EAW001882 — Sneyd Colliery, Brick Works and surrounding area, Burslem (12 July 1946, Aerofilms)',
+    repository: 'Historic England Archive (Britain from Above / Aerofilms Collection)',
+    sourceTier: 'primary',
+    archiveRef: 'EAW001882',
+    url: 'https://www.britainfromabove.org.uk/en/image/EAW001882',
+  },
+  bfa_eaw008522: {
+    id: 'bfa_eaw008522',
+    label:
+      'Historic England / Britain from Above EAW008522 — Elder Earthenware Works and Greyhound Racing Track, Cobridge (22 July 1947, Aerofilms)',
+    repository: 'Historic England Archive (Britain from Above / Aerofilms Collection)',
+    sourceTier: 'primary',
+    archiveRef: 'EAW008522',
+    url: 'https://www.britainfromabove.org.uk/en/image/EAW008522',
+  },
+  bfa_eaw013143: {
+    id: 'bfa_eaw013143',
+    label:
+      'Historic England / Britain from Above EAW013143 — Stoke-on-Trent railway station and the Potteries, Hartshill (4 February 1948, Aerofilms)',
+    repository: 'Historic England Archive (Britain from Above / Aerofilms Collection)',
+    sourceTier: 'primary',
+    archiveRef: 'EAW013143',
+    url: 'https://www.britainfromabove.org.uk/en/image/EAW013143',
+  },
+  bfa_epw053359: {
+    id: 'bfa_epw053359',
+    label:
+      'Historic England / Britain from Above EPW053359 — Pottery works around Broom Street and residential area, Northwood (30 May 1937, Aerofilms)',
+    repository: 'Historic England Archive (Britain from Above / Aerofilms Collection)',
+    sourceTier: 'primary',
+    archiveRef: 'EPW053359',
+    url: 'https://www.britainfromabove.org.uk/en/image/EPW053359',
+  },
+  bfa_epw053356: {
+    id: 'bfa_epw053356',
+    label:
+      'Historic England / Britain from Above EPW053356 — Fountain Square, Upper Market Square and environs, Hanley (30 May 1937, Aerofilms)',
+    repository: 'Historic England Archive (Britain from Above / Aerofilms Collection)',
+    sourceTier: 'primary',
+    archiveRef: 'EPW053356',
+    url: 'https://www.britainfromabove.org.uk/en/image/EPW053356',
+  },
+  bfa_epw053355: {
+    id: 'bfa_epw053355',
+    label:
+      'Historic England / Britain from Above EPW053355 — Port Vale Football Ground and surroundings, Hanley (30 May 1937, Aerofilms)',
+    repository: 'Historic England Archive (Britain from Above / Aerofilms Collection)',
+    sourceTier: 'primary',
+    archiveRef: 'EPW053355',
+    url: 'https://www.britainfromabove.org.uk/en/image/EPW053355',
+  },
+  bfa_epw042665: {
+    id: 'bfa_epw042665',
+    label:
+      'Historic England / Britain from Above EPW042665 — Westwood and New Mills (Flint and Stone), Hanley (August 1933, Aerofilms)',
+    repository: 'Historic England Archive (Britain from Above / Aerofilms Collection)',
+    sourceTier: 'primary',
+    archiveRef: 'EPW042665',
+    url: 'https://www.britainfromabove.org.uk/en/image/EPW042665',
+  },
+  bfa_epw042670: {
+    id: 'bfa_epw042670',
+    label:
+      'Historic England / Britain from Above EPW042670 — Stoke-on-Trent Corporation Electricity Works and flint mills beside the Caldon Canal, Hanley (August 1933, Aerofilms)',
+    repository: 'Historic England Archive (Britain from Above / Aerofilms Collection)',
+    sourceTier: 'primary',
+    archiveRef: 'EPW042670',
+    url: 'https://www.britainfromabove.org.uk/en/image/EPW042670',
+  },
+  bfa_epw042668: {
+    id: 'bfa_epw042668',
+    label:
+      'Historic England / Britain from Above EPW042668 — Central Mill (Flint and Stone), Hanley (August 1933, Aerofilms)',
+    repository: 'Historic England Archive (Britain from Above / Aerofilms Collection)',
+    sourceTier: 'primary',
+    archiveRef: 'EPW042668',
+    url: 'https://www.britainfromabove.org.uk/en/image/EPW042668',
+  },
+  bfa_epw027585: {
+    id: 'bfa_epw027585',
+    label:
+      'Historic England / Britain from Above EPW027585 — Market Square, Fountain Square and Lloyds Bank, Hanley (18 June 1929, Aerofilms)',
+    repository: 'Historic England Archive (Britain from Above / Aerofilms Collection)',
+    sourceTier: 'primary',
+    archiveRef: 'EPW027585',
+    url: 'https://www.britainfromabove.org.uk/en/image/EPW027585',
+  },
+  bfa_epw036111: {
+    id: 'bfa_epw036111',
+    label:
+      'Historic England / Britain from Above EPW036111 — Hanley Park and environs from the south-west (July 1931, Aerofilms)',
+    repository: 'Historic England Archive (Britain from Above / Aerofilms Collection)',
+    sourceTier: 'primary',
+    archiveRef: 'EPW036111',
+    url: 'https://www.britainfromabove.org.uk/en/image/EPW036111',
+  },
+  bfa_epw028008: {
+    id: 'bfa_epw028008',
+    label:
+      'Historic England / Britain from Above EPW028008 — Hanley Park, Shelton (July 1929, Aerofilms)',
+    repository: 'Historic England Archive (Britain from Above / Aerofilms Collection)',
+    sourceTier: 'primary',
+    archiveRef: 'EPW028008',
+    url: 'https://www.britainfromabove.org.uk/en/image/EPW028008',
+  },
+  bfa_epw058276: {
+    id: 'bfa_epw058276',
+    label:
+      'Historic England / Britain from Above EPW058276 — Howard Pottery, Caldon Canal and Cauldon Place Manufactory, Shelton (22 July 1938, Aerofilms)',
+    repository: 'Historic England Archive (Britain from Above / Aerofilms Collection)',
+    sourceTier: 'primary',
+    archiveRef: 'EPW058276',
+    url: 'https://www.britainfromabove.org.uk/en/image/EPW058276',
+  },
+  bfa_epw058281: {
+    id: 'bfa_epw058281',
+    label:
+      'Historic England / Britain from Above EPW058281 — Howard Pottery, Caldon Canal and environs, Shelton (22 July 1938, Aerofilms)',
+    repository: 'Historic England Archive (Britain from Above / Aerofilms Collection)',
+    sourceTier: 'primary',
+    archiveRef: 'EPW058281',
+    url: 'https://www.britainfromabove.org.uk/en/image/EPW058281',
+  },
 } as const satisfies Record<string, SourceRecord>;
 
 export type SourceId = keyof typeof SOURCES;

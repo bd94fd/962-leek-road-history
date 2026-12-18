@@ -27,6 +27,7 @@
     "optimize:images": "node scripts/optimize-images.mjs",
     "sync:commons": "node scripts/sync-commons-assets.mjs",
     "sync:pasttrack": "node scripts/sync-pasttrack-assets.mjs",
+    "sync:crt": "node scripts/sync-crt-assets.mjs",
     "sync:dossier": "node scripts/sync-dossier-captions.mjs",
     "research:geograph": "node scripts/research/query-geograph.mjs",
     "research:ia": "node scripts/research/query-internet-archive.mjs",
