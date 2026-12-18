@@ -13,8 +13,8 @@ describe('Wave 32 — Cohesive Archival Integration (Sync #10, War Memorials, In
   it('maintains merged Wave 32 scale counts and strictly unique source URLs', () => {
     expect(Object.keys(SOURCES).length).toBe(SOURCES_COUNT);
     expect(SOURCES_COUNT).toBeGreaterThanOrEqual(1012);
-    expect(GALLERY_ITEMS.length).toBe(552);
-    expect(GALLERY_COUNT).toBe(552);
+    expect(GALLERY_ITEMS.length).toBe(851);
+    expect(GALLERY_COUNT).toBe(851);
     expect(MAP_LANDMARKS.length).toBe(97);
     expect(TIMELINE.length).toBe(101);
 

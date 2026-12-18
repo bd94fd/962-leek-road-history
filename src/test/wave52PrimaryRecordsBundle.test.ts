@@ -11,10 +11,10 @@ import { TIMELINE } from '../data/timelineData';
 
 describe('Wave 52 — Bundled Integration of Remaining 6 Primary-Record Insights', () => {
   it('synchronizes canonical counts across gallery, sources, boreholes, landmarks, and timeline', () => {
-    expect(GALLERY_ITEMS).toHaveLength(552);
-    expect(GALLERY_COUNT).toBe(552);
+    expect(GALLERY_ITEMS).toHaveLength(851);
+    expect(GALLERY_COUNT).toBe(851);
     expect(Object.keys(SOURCES).length).toBe(SOURCES_COUNT);
-    expect(SOURCES_COUNT).toBe(1576);
+    expect(SOURCES_COUNT).toBe(1833);
     expect(MAP_LANDMARKS).toHaveLength(97);
     expect(STATUTORY_HERITAGE_RECORDS).toHaveLength(29);
     expect(BGS_BOREHOLES).toHaveLength(69);

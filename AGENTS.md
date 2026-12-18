@@ -35,12 +35,12 @@ npm run verify
 - Do not bypass pre-commit hooks; fix reported lint or formatting issues before committing.
 
 ## Archive Invariants & Repair Scripts
-- **Private image binaries:** Never delete or alter the **552 verified images** under `public/images/` unless explicitly updating the archive.
-- **Responsive derivatives (4166 WebP and AVIF files: 2249 WebP + 1917 AVIF):** After any image addition or change under `public/images/`, run `npm run optimize:images` to regenerate `public/images/optimized/`, `src/data/imageVariants.json`, `src/data/heroVariant.json`, `src/data/heroManifest.json`, and `src/data/exploreMedia.json`.
+- **Private image binaries:** Never delete or alter the **851 verified images** under `public/images/` unless explicitly updating the archive.
+- **Responsive derivatives (6170 WebP and AVIF files: 3362 WebP + 2808 AVIF):** After any image addition or change under `public/images/`, run `npm run optimize:images` to regenerate `public/images/optimized/`, `src/data/imageVariants.json`, `src/data/heroVariant.json`, `src/data/heroManifest.json`, and `src/data/exploreMedia.json`.
 - **Dossier captions:** After editing captions or metadata in `src/data/imageManifest.json`, run `npm run sync:dossier` to update `docs/962_leek_road_dossier.md` in place.
 - **Open dataset export (offline):** Run `npm run export:hf-dataset` to generate all 22 `.jsonl` splits, `README.md`, and `SHA256SUMS.txt` (24 allowlisted files) in `dist/hf-dataset/` (strictly excluding private image binaries and quarantined `src/data/secondaryLeads.json`).
 - **Archive scale & UI invariants:**
-  - **552 verified images** and **4166 optimized WebP and AVIF derivatives** (2249 WebP + 1917 AVIF), plus offline-capable PWA shell (`public/manifest.webmanifest` & `public/sw.js`)
+  - **851 verified images** and **6170 optimized WebP and AVIF derivatives** (3362 WebP + 2808 AVIF), plus offline-capable PWA shell (`public/manifest.webmanifest` & `public/sw.js`)
   - **41-bay terrace geometry** (21 southern bays 938/938a–978 with **962 at bay 13 from the River Trent bridge**, central passage, 20 northern bays 980–1018)
   - **15 verified local stories**, **5 curated walkthroughs** (2 Historic Map Guided Tours + 3 Explore Walking Adventures), **97 map landmarks** (6 core + 91 geo-tagged), **69 BGS onshore boreholes**, and **29 statutory heritage records** (3 Conservation Areas + 1 Grade II* Registered Park and Garden + 22 Grade II Listed Buildings + 3 Scheduled Monuments)
   - **101 timeline entries** (`Deep Time–2026`)
