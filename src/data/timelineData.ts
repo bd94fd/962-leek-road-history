@@ -414,7 +414,7 @@ export const TIMELINE: TimelineEvent[] = [
     era: 'Georgian',
     title: 'Bucknall Bowling Green Inn Deeds, Friendly Societies & Corridor Licensing',
     detail:
-      'Staffordshire Record Office deeds for the Bucknall Bowling Green Inn (D3272/5/20/2/2-35, 1788–1856), 1878 sale particulars for Far Green Plough Inn and Upper Botteslow Mill (D3211/95), Pirehill North & Hanley licensing registers (D5272/1/3/2, 15, 16; D3612/8/2/1, 6), and London Gazette Friendly Society dissolutions at Travellers’ Rest (1876, 1912) and Trent Tavern (1877) anchor historic corridor public houses.',
+      'Staffordshire Record Office deeds for the Bucknall Bowling Green Inn (D3272/5/20/2/2-35, 1788–1856), 1878 sale particulars for Far Green Plough Inn and Upper Botteslow Mill (D3211/95), Pirehill North & Hanley licensing registers (D5272/1/3/2, 15, 16; D3612/8/2/1, 6), and London Gazette Friendly Society dissolutions at Travellers’ Rest (1876, 1912) and Trent Tavern (1877) anchor historic corridor public houses. Visually verified Edwardian trade directories (University of Leicester Special Collections, p16445coll4) later list "Bowling Green inn, T. Painter, High st. Bucknall, Stoke" in Kelly’s Directory of Staffordshire (1904, printed p. 813 / PUB 813, scan p. 835) and "Bowling Green inn, Jn. Baskeyfield, High st. Bucknall, Stoke" in Kelly’s (1912, printed p. 877 / PUB 877, scan p. 882; lacks title page and preface); however, continuity of premises or licensees between these Edwardian High Street entries, the 1851 Bowling-green kept by John Johnson (White’s 1851 Directory, Past Track 21375), and the 1788–1856 SRO deeds (D3272/5/20/2/2-35) remains to be confirmed via intervening directories, licensing registers, and historic OS maps.',
     landmarkId: 'travellers-rest-inn-bucknall',
     sourceIds: [
       'sro_d3272_5_20_2_bowling_green_inn',
@@ -423,6 +423,8 @@ export const TIMELINE: TimelineEvent[] = [
       'london_gazette_24338_travellers_rest_1876',
       'london_gazette_24495_trent_tavern_1877',
       'london_gazette_28646_travellers_rest_1912',
+      'leicester_kellys_1904_staffs_p813',
+      'leicester_kellys_1912_staffs_p877',
     ],
   },
   {
@@ -1848,12 +1850,13 @@ export const TIMELINE: TimelineEvent[] = [
     era: 'Post-War',
     title: 'Bucknall Park Opens, Station Closes & Bert Bentley Survey',
     detail:
-      'Bucknall Park opened 1956 (17 acres). Regular Leek passenger trains ended 7 May 1956; Bucknall & Northwood Station closed completely 4 June 1962 (goods/mineral traffic continued on the line after passenger closure). Bert Bentley photographed Trent Terrace front and rear in 1963–64.',
+      'Bucknall Park opened 1956 (17 acres). Regular Leek passenger trains ended 7 May 1956; Bucknall & Northwood Station closed completely 4 June 1962 (goods/mineral traffic continued on the line after passenger closure). Bert Bentley photographed Trent Terrace front and rear in 1963–64, alongside nearby Bucknall streets including Ruxley Road in October 1964 (SD1480/194-04, Past Track 38933, looking west along Ruxley Road), whose Staffordshire Past Track catalogue note records: "Ruxley Road was originally known as High Street until the 1950s renaming." (secondary archive catalogue caption rather than the formal council street-renaming order, which remains to be located).',
     landmarkId: 'bucknall-northwood-station',
     sourceIds: [
       'pasttrack_38889_38886',
       'pasttrack_35675',
       'pasttrack_38374',
+      'pasttrack_38933',
       'commons_brooksbank_1962',
     ],
   },

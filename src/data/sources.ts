@@ -2094,6 +2094,8 @@ export const SOURCES = {
     sourceTier: 'primary',
     archiveRef: 'Past Track 38933 (SD1480/194-04)',
     url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=38933',
+    accessNote:
+      'Bert Bentley photograph (SD1480/194-04, October 1964, looking west along Ruxley Road). Verified Staffordshire Past Track catalogue note on ResourceID 38933: "Ruxley Road was originally known as High Street until the 1950s renaming." Provenance caveat: this is a secondary archive catalogue caption rather than the formal council street-renaming order, which remains to be located.',
   },
   pasttrack_38989: {
     id: 'pasttrack_38989',
@@ -16157,6 +16159,29 @@ export const SOURCES = {
     sourceTier: 'secondary',
     archiveRef: 'Rightmove ST1 6AT (1018 Leek Road, 1da3191a)',
     url: 'https://www.rightmove.co.uk/house-prices/details/1da3191a-4764-459c-8436-0c112146df3b',
+  },
+  leicester_kellys_1904_staffs_p813: {
+    id: 'leicester_kellys_1904_staffs_p813',
+    label:
+      'Kelly’s Directory of Staffordshire (1904), p. 813 (PUB 813) — Bowling Green Inn, High Street, Bucknall (University of Leicester Special Collections)',
+    repository: 'University of Leicester Special Collections (Historical Directories)',
+    sourceTier: 'primary',
+    archiveRef: 'p16445coll4/id/128038 · Printed p. 813 (PUB 813; digital scan p. 835)',
+    url: 'https://leicester.contentdm.oclc.org/digital/collection/p16445coll4/id/128038',
+    accessNote:
+      'Visually verified verbatim entry in Kelly’s Directory of Staffordshire (1904), printed p. 813 (PUB 813; digital scan p. 835): "Bowling Green inn, T. Painter, High st. Bucknall, Stoke". Provenance guardrail: while this Edwardian Kelly’s entry places a Bowling Green Inn on High Street, Bucknall, continuity of premises or licensees with the 1851 Bowling-green kept by John Johnson (White’s 1851 Directory, pasttrack_21375_whites_1851) and the 1788–1856 SRO deeds (D3272/5/20/2/2-35) remains to be confirmed via intervening directories, licensing registers, and historic OS maps.',
+  },
+  leicester_kellys_1912_staffs_p877: {
+    id: 'leicester_kellys_1912_staffs_p877',
+    label:
+      'Kelly’s Directory of Staffordshire (1912), p. 877 (PUB 877) — Bowling Green Inn, High Street, Bucknall (University of Leicester Special Collections)',
+    repository: 'University of Leicester Special Collections (Historical Directories)',
+    sourceTier: 'primary',
+    archiveRef:
+      'p16445coll4/id/81596 · Printed p. 877 (PUB 877; digital scan p. 882; lacks title page & preface)',
+    url: 'https://leicester.contentdm.oclc.org/digital/collection/p16445coll4/id/81596',
+    accessNote:
+      'Visually verified verbatim entry in Kelly’s Directory of Staffordshire (1912), printed p. 877 (PUB 877; digital scan p. 882; lacks title page and preface): "Bowling Green inn, Jn. Baskeyfield, High st. Bucknall, Stoke". Provenance guardrail: while this Edwardian Kelly’s entry places a Bowling Green Inn on High Street, Bucknall, continuity of premises or licensees with the 1851 Bowling-green kept by John Johnson (White’s 1851 Directory, pasttrack_21375_whites_1851) and the 1788–1856 SRO deeds (D3272/5/20/2/2-35) remains to be confirmed via intervening directories, licensing registers, and historic OS maps.',
   },
 } as const satisfies Record<string, SourceRecord>;
 

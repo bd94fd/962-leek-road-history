@@ -3398,6 +3398,48 @@
         }
       ],
       "notes": "Quarantined regional newspaper column archive."
+    },
+    {
+      "id": "lead_brewery_history_ind_coope_1961_bucknall",
+      "sourceCategory": "society_page",
+      "sourceTitle": "Brewery History Society Wiki — List of tied houses transferred to Ind Coope (South Midlands) Ltd. in 1961 (Entries 24 & 27, Bucknall)",
+      "sourceUrl": "https://breweryhistory.com/wiki/index.php/List_of_tied_houses_transferred_to_Ind_Coope_%28South_Midlands%29_Ltd._in_1961",
+      "retrievedDate": "2026-12-18",
+      "verificationStatus": "unverified",
+      "evidenceConfidence": "unconfirmed",
+      "promotedRecordId": null,
+      "claims": [
+        "Entry 24 lists 'Red Lion Inn, 266 Ruxley Road (f. High Street), Bucknall, Stoke (1)' with date freehold acquired '3rd November 1911' (footnote 1: originally acquired by Showell's Brewery Co. Ltd., or after 1914 as a subsidiary of Allsopps or successor companies).",
+        "Entry 27 lists 'Spring Cottage Inn, Ubberley Road, Bucknall, Stoke' with date freehold acquired '28th April 1955'.",
+        "Caveat: retrospective secondary compilation (not an original conveyance or licensing register), and continuity between the 1851 Red Lion (William Austin, White's 1851 Directory) and the 266 Ruxley Road (formerly High Street) premises has not yet been proved."
+      ],
+      "dates": [
+        "1911",
+        "1914",
+        "1955",
+        "1961"
+      ],
+      "personalNames": [],
+      "placeNames": [
+        "Red Lion Inn",
+        "266 Ruxley Road",
+        "High Street",
+        "Spring Cottage Inn",
+        "Ubberley Road",
+        "Bucknall",
+        "Stoke"
+      ],
+      "localityTags": [
+        "Bucknall"
+      ],
+      "citedPrimaryReferences": [
+        {
+          "repository": "Brewery History Society Wiki / Ind Coope (South Midlands) Ltd. 1961 transfer schedule (uninspected)",
+          "reference": "Entries 24 & 27 — Red Lion Inn, 266 Ruxley Road (f. High Street) (freehold 3rd November 1911; fn. 1 Showell's Brewery Co. Ltd. / post-1914 Allsopps subsidiary) & Spring Cottage Inn, Ubberley Road (freehold 28th April 1955)",
+          "notes": "Retrospective secondary compilation only, not an original conveyance or licensing register; corroborate freehold acquisition dates against original conveyances, HM Land Registry deeds, and licensing registers, and do not assume continuity between the 1851 Red Lion (William Austin, White's 1851 Directory) and the 266 Ruxley Road (formerly High Street) premises."
+        }
+      ],
+      "notes": "Quarantined secondary brewery-history compilation (Wave 56 / Sync #18): strictly excluded from primary archival registries and Hugging Face open dataset exports. Retrospective secondary compilation (not an original conveyance or licensing register); continuity between the 1851 Red Lion (William Austin, White's 1851 Directory) and the 266 Ruxley Road (formerly High Street) premises has not yet been proved."
     }
   ]
 }
