@@ -174,7 +174,26 @@ describe('scripts/lib/asset-sync.mjs', () => {
     expect(resized.finalWidth).toBe(40);
     expect(resized.finalHeight).toBe(20);
     expect(resized.resized).toBe(true);
+    expect(resized.bytes).toBe(fs.statSync(resizedOut).size);
     expect((await sharp(resizedOut).metadata()).format).toBe('jpeg');
+
+    const resizedPngOut = path.join(dir, 'resized.png');
+    const resizedPng = await validateAndNormalizeImageBuffer(pngBuffer, resizedPngOut, {
+      sourceUrl: 'https://cdn.example.org/sample-png.png',
+      limitInputPixels: 10_000,
+      maxEdgePx: 40,
+      targetFormat: 'png',
+    });
+    expect(resizedPng.originalWidth).toBe(80);
+    expect(resizedPng.originalHeight).toBe(40);
+    expect(resizedPng.finalWidth).toBe(40);
+    expect(resizedPng.finalHeight).toBe(20);
+    expect(resizedPng.resized).toBe(true);
+    expect(resizedPng.bytes).toBe(fs.statSync(resizedPngOut).size);
+    const pngDiskMeta = await sharp(resizedPngOut).metadata();
+    expect(pngDiskMeta.format).toBe('png');
+    expect(pngDiskMeta.width).toBe(40);
+    expect(pngDiskMeta.height).toBe(20);
 
     await expect(
       validateAndNormalizeImageBuffer(pngBuffer, path.join(dir, 'too-big.jpg'), {

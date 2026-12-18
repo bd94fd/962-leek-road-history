@@ -46,10 +46,11 @@ import {
   X,
 } from 'lucide-react';
 import { ARCHIVAL_PALETTE } from '../constants/archivalPalette';
-import { useAudioTourOptional } from '../contexts/audioTourTypes';
+import {
+  useAudioTourActionsOptional,
+  useAudioTourPlaybackOptional,
+} from '../contexts/audioTourTypes';
 import { findComparisonIdsForLandmark, getComparisonPairLabel } from '../data/comparisonPairsIndex';
-import { resolveEvidenceItems } from '../data/evidenceLinks';
-import { GALLERY_BY_FILE, GALLERY_ITEMS } from '../data/galleryData';
 import {
   ENRICHED_LOCAL_STORIES,
   type EnrichedLocalStory,
@@ -85,8 +86,8 @@ import {
   STATUTORY_HERITAGE_RECORDS,
   type StatutoryHeritageRecord,
 } from '../data/mapData';
+import { MAP_PLATE_ITEMS, MAP_PLATES_BY_FILE, resolveMapPlateItems } from '../data/mapPlatesIndex';
 import { MAP_PIN_FILTER_IDS } from '../data/mapRegistry';
-import { SOURCES } from '../data/sources';
 import type { GalleryItem } from '../data/types';
 import { WALKTHROUGH_SUMMARIES } from '../data/walkthroughsIndex';
 import { useRecordFocusHandoff } from '../hooks/useRecordFocusHandoff';
@@ -208,8 +209,71 @@ const COMPARISON_HISTORIC_PANE = 'comparisonHistoricPane';
 const COMPARISON_WMS_PANE = 'comparisonWmsPane';
 
 function resolveLocalPlateFileUrl(imageFile: string): string {
-  const item = GALLERY_BY_FILE.get(imageFile);
+  const item = MAP_PLATES_BY_FILE.get(imageFile);
   return resolveLocalPlateVariantUrl(item?.variant, imageFile, getCachedAvifSupport() === true);
+}
+
+function GuidedTourStopAudioButton({
+  activeTourId,
+  activeTourStopId,
+  activeTourStopStory,
+}: {
+  activeTourId: string;
+  activeTourStopId: string;
+  activeTourStopStory: EnrichedLocalStory | undefined;
+}) {
+  const audioPlayback = useAudioTourPlaybackOptional();
+  const audioActions = useAudioTourActionsOptional();
+
+  if (!audioActions?.speechAvailable || !audioPlayback) return null;
+
+  const isThisStopPlaying = activeTourStopStory
+    ? audioPlayback.activeStory?.id === activeTourStopStory.id &&
+      audioPlayback.isPlaying &&
+      !audioPlayback.isPaused
+    : audioPlayback.activeGuidedStop?.stopId === activeTourStopId &&
+      audioPlayback.isPlaying &&
+      !audioPlayback.isPaused;
+  const isThisStopActive = activeTourStopStory
+    ? audioPlayback.activeStory?.id === activeTourStopStory.id && audioPlayback.isPlaying
+    : audioPlayback.activeGuidedStop?.stopId === activeTourStopId && audioPlayback.isPlaying;
+
+  return (
+    <button
+      type="button"
+      data-testid="guided-tour-listen-btn"
+      aria-pressed={isThisStopActive}
+      onClick={() => {
+        if (isThisStopActive) {
+          audioActions.toggleMiniPlayPause();
+          return;
+        }
+        audioActions.setAutoAdvance(true);
+        if (activeTourStopStory) {
+          const trailQueue = getStoriesForAdventure(activeTourStopStory.adventureId).map(
+            (s) => s.id
+          );
+          audioActions.playStory(activeTourStopStory, trailQueue);
+        } else {
+          void audioActions.playGuidedStop(activeTourId, activeTourStopId);
+        }
+      }}
+      className={`inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[36px] rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
+        isThisStopActive
+          ? 'bg-ink-primary text-white hover:bg-potteries-brick'
+          : 'bg-potteries-brick text-white hover:bg-potteries-brick-hover'
+      }`}
+    >
+      {isThisStopPlaying ? (
+        <Pause className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+      ) : (
+        <Volume2 className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+      )}
+      <span>
+        {isThisStopPlaying ? 'Pause Audio' : isThisStopActive ? 'Resume Audio' : 'Listen'}
+      </span>
+    </button>
+  );
 }
 
 function createLocalPlateOverlay(
@@ -798,7 +862,7 @@ function HistoricMapTab({
     initialMapParams?.historic ?? initialActiveTourStop?.historicLayerId ?? 'nls-6inch'
   );
   const isOnline = useOnlineStatus();
-  const audioTour = useAudioTourOptional();
+  const audioTour = useAudioTourActionsOptional();
   const [tileMode, setTileMode] = useState<'live' | 'local'>(
     initialMapParams?.tileMode ?? (isOnline ? 'live' : 'local')
   );
@@ -873,9 +937,6 @@ function HistoricMapTab({
   const [pinFilter, setPinFilter] = useState<PinFilter>(initialMapParams?.pinFilter ?? 'All');
   const [keyword, setKeyword] = useState<string>(initialQuery ?? '');
   const [selectedId, setSelectedId] = useState<string>(
-    initialTourLandmark?.id ?? MAP_LANDMARKS[0].id
-  );
-  const [rovingMarkerId, setRovingMarkerId] = useState<string>(
     initialTourLandmark?.id ?? MAP_LANDMARKS[0].id
   );
   const [liveStatus, setLiveStatus] = useState<string>('');
@@ -1003,10 +1064,40 @@ function HistoricMapTab({
   >(new Map());
   const prevSelectedIdRef = useRef<string | null>(null);
   const selectedIdRef = useRef<string>(MAP_LANDMARKS[0].id);
-  const rovingMarkerIdRef = useRef<string>(MAP_LANDMARKS[0].id);
+  const rovingMarkerIdRef = useRef<string>(initialTourLandmark?.id ?? MAP_LANDMARKS[0].id);
+  const isPrintingRef = useRef<boolean>(isPrinting);
+  isPrintingRef.current = isPrinting;
   const filteredLandmarksRef = useRef<readonly MapLandmark[]>(MAP_LANDMARKS);
   const inspectorTabRefs = useRef<Record<string, HTMLButtonElement | null>>({});
   const locateMeBtnRef = useRef<HTMLButtonElement | null>(null);
+
+  const updateRovingMarkerId = useCallback((nextId: string) => {
+    const prevId = rovingMarkerIdRef.current;
+    if (prevId === nextId) return;
+    rovingMarkerIdRef.current = nextId;
+    if (isPrintingRef.current) return;
+
+    const applyTabIndex = (targetId: string, isTarget: boolean) => {
+      const entry = markerByIdRef.current.get(targetId);
+      if (entry) {
+        syncMarkerA11y(entry.marker, entry.landmark, {
+          isSelected: entry.isSelected,
+          isRovingTarget: isTarget,
+          trailStopNumber: entry.trailStopNumber,
+        });
+        return;
+      }
+      const clusterEntry =
+        clusterMarkerByIdRef.current.get(targetId) ?? clusterByLandmarkIdRef.current.get(targetId);
+      const clusterEl = clusterEntry?.marker.getElement?.();
+      if (clusterEl) {
+        clusterEl.setAttribute('tabindex', isTarget ? '0' : '-1');
+      }
+    };
+
+    applyTabIndex(prevId, false);
+    applyTabIndex(nextId, true);
+  }, []);
 
   const activeAdventure = useMemo(
     () => (selectedTrailId ? (getAdventureById(selectedTrailId) ?? null) : null),
@@ -1104,12 +1195,11 @@ function HistoricMapTab({
 
   selectedIdRef.current = selectedLandmark.id;
   filteredLandmarksRef.current = filteredLandmarks;
-  rovingMarkerIdRef.current = rovingMarkerId;
 
-  const selectedGalleryItem = GALLERY_BY_FILE.get(selectedLandmark.imageFile) ?? null;
+  const selectedGalleryItem = MAP_PLATES_BY_FILE.get(selectedLandmark.imageFile) ?? null;
 
   const secondaryGalleryItems = useMemo(() => {
-    return resolveEvidenceItems(selectedLandmark.secondaryImageFiles ?? []);
+    return resolveMapPlateItems(selectedLandmark.secondaryImageFiles ?? []);
   }, [selectedLandmark]);
 
   const inspectorTabs = useMemo(() => {
@@ -1185,7 +1275,7 @@ function HistoricMapTab({
   }, [activeTourStop.landmarkId, userLocation]);
 
   const activeTourGalleryItems = useMemo(() => {
-    return resolveEvidenceItems(activeTourStop.imageFiles);
+    return resolveMapPlateItems(activeTourStop.imageFiles);
   }, [activeTourStop]);
 
   const activeTourStopStory = useMemo(
@@ -1760,7 +1850,7 @@ function HistoricMapTab({
     (landmark: MapLandmark, options?: { scrollAndFocus?: boolean }) => {
       lastInternalLandmarkIdRef.current = landmark.id;
       setSelectedId(landmark.id);
-      setRovingMarkerId(landmark.id);
+      updateRovingMarkerId(landmark.id);
       setRailMode('landmark');
       setLiveStatus(`Selected ${landmark.title} (${landmark.era}). Details updated.`);
       onSelectLandmarkId?.(landmark.id);
@@ -1778,7 +1868,7 @@ function HistoricMapTab({
         );
       }
     },
-    [onSelectLandmarkId]
+    [onSelectLandmarkId, updateRovingMarkerId]
   );
 
   // Scroll & focus landmark inspector heading after directory selection or search handoff
@@ -1973,7 +2063,7 @@ function HistoricMapTab({
         const stops = getStoriesForAdventure(trailId);
         if (stops.length > 0 && !stops.some((s) => s.landmarkId === selectedIdRef.current)) {
           setSelectedId(stops[0].landmarkId);
-          setRovingMarkerId(stops[0].landmarkId);
+          updateRovingMarkerId(stops[0].landmarkId);
         }
         setLiveStatus(
           adventure
@@ -1984,7 +2074,7 @@ function HistoricMapTab({
         setLiveStatus(`Showing all ${MAP_LANDMARKS.length} map stops.`);
       }
     },
-    [onSelectTrail]
+    [onSelectTrail, updateRovingMarkerId]
   );
 
   const stopGpsTracking = useCallback((clearMarker = true) => {
@@ -2210,7 +2300,7 @@ function HistoricMapTab({
     if (!focusedItemId) {
       if (prevFocusedItemId && !tourActive) {
         setSelectedId(MAP_LANDMARKS[0].id);
-        setRovingMarkerId(MAP_LANDMARKS[0].id);
+        updateRovingMarkerId(MAP_LANDMARKS[0].id);
         setRailMode('landmark');
       }
       return;
@@ -2298,7 +2388,7 @@ function HistoricMapTab({
       return 'All';
     });
     setSelectedId(landmark.id);
-    setRovingMarkerId(landmark.id);
+    updateRovingMarkerId(landmark.id);
     setRailMode('landmark');
     setLiveStatus(`Selected ${landmark.title} (${landmark.era}). Details updated.`);
     if (focusRequestNonce > 0) {
@@ -2320,7 +2410,7 @@ function HistoricMapTab({
         }
       );
     }
-  }, [focusedItemId, focusRequestNonce, isPrinting, isActive, tourActive]);
+  }, [focusedItemId, focusRequestNonce, isPrinting, isActive, tourActive, updateRovingMarkerId]);
 
   const historicOpacityRef = useRef(historicOpacity);
   historicOpacityRef.current = historicOpacity;
@@ -3306,7 +3396,7 @@ function HistoricMapTab({
       orig.stopPropagation();
 
       const nextNode = nodes[nextIndex];
-      setRovingMarkerId(nextNode.id);
+      updateRovingMarkerId(nextNode.id);
 
       const currentEl = marker.getElement?.();
       if (currentEl) currentEl.setAttribute('tabindex', '-1');
@@ -3346,9 +3436,7 @@ function HistoricMapTab({
           el.setAttribute('tabindex', node.id === resolvedRovingId ? '0' : '-1');
         }
       }
-      if (resolvedRovingId !== rovingMarkerIdRef.current) {
-        setRovingMarkerId(resolvedRovingId);
-      }
+      rovingMarkerIdRef.current = resolvedRovingId;
     };
 
     const canProject =
@@ -3400,13 +3488,13 @@ function HistoricMapTab({
       marker.on('click', () => {
         if (measureModeRef.current !== 'off') return;
         setSelectedId(landmark.id);
-        setRovingMarkerId(landmark.id);
+        updateRovingMarkerId(landmark.id);
         setRailMode('landmark');
         setLiveStatus(`Selected ${landmark.title} (${landmark.era}). Details updated.`);
       });
 
       marker.on('focus', () => {
-        setRovingMarkerId(landmark.id);
+        updateRovingMarkerId(landmark.id);
         marker.openTooltip?.();
       });
 
@@ -3419,7 +3507,7 @@ function HistoricMapTab({
           orig.preventDefault();
           orig.stopPropagation();
           setSelectedId(landmark.id);
-          setRovingMarkerId(landmark.id);
+          updateRovingMarkerId(landmark.id);
           setRailMode('landmark');
           setLiveStatus(`Selected ${landmark.title} (${landmark.era}). Details updated.`);
           return;
@@ -3725,7 +3813,7 @@ function HistoricMapTab({
           };
           clusterMarker.on('click', activateCluster);
           clusterMarker.on('focus', () => {
-            setRovingMarkerId(node.id);
+            updateRovingMarkerId(node.id);
             clusterMarker.openTooltip?.();
           });
           clusterMarker.on('keydown', (leafletEvent: L.LeafletKeyboardEvent) => {
@@ -3824,6 +3912,7 @@ function HistoricMapTab({
     mapZoom,
     expandedClusterId,
     userLocation,
+    updateRovingMarkerId,
   ]);
 
   // Update only previously-selected and newly-selected markers in place on selection change
@@ -3922,28 +4011,6 @@ function HistoricMapTab({
     }
   }, [spottedIds, selectedTrailId, isPrinting]);
 
-  // Keep roving tabindex synchronized across mounted markers and collapsed clusters
-  useEffect(() => {
-    if (isPrinting) return;
-    for (const node of mountedInteractiveNodesRef.current) {
-      if (node.kind === 'landmark') {
-        const entry = markerByIdRef.current.get(node.id);
-        if (entry) {
-          syncMarkerA11y(entry.marker, entry.landmark, {
-            isSelected: entry.isSelected,
-            isRovingTarget: node.id === rovingMarkerId,
-            trailStopNumber: entry.trailStopNumber,
-          });
-        }
-      } else {
-        const el = node.marker.getElement?.();
-        if (el) {
-          el.setAttribute('tabindex', node.id === rovingMarkerId ? '0' : '-1');
-        }
-      }
-    }
-  }, [rovingMarkerId, isPrinting]);
-
   const activeTrailStopIndex = useMemo(() => {
     if (!selectedTrailId) return -1;
     return activeTrailStories.findIndex((story) => story.landmarkId === selectedLandmark.id);
@@ -3969,9 +4036,9 @@ function HistoricMapTab({
 
   const openPlateByFilename = useCallback(
     (filename: string) => {
-      const found = GALLERY_BY_FILE.get(filename);
+      const found = MAP_PLATES_BY_FILE.get(filename);
       if (found) {
-        onSelectImage(found, GALLERY_ITEMS);
+        onSelectImage(found, MAP_PLATE_ITEMS);
       }
     },
     [onSelectImage]
@@ -5726,61 +5793,11 @@ function HistoricMapTab({
 
                   {/* Inline Secondary Actions inside Scrollable Narrative Body */}
                   <div className="flex flex-wrap items-center gap-1.5 pt-0.5">
-                    {audioTour?.speechAvailable &&
-                      (() => {
-                        const isThisStopPlaying = activeTourStopStory
-                          ? audioTour.activeStory?.id === activeTourStopStory.id &&
-                            audioTour.isPlaying &&
-                            !audioTour.isPaused
-                          : audioTour.activeGuidedStop?.stopId === activeTourStop.id &&
-                            audioTour.isPlaying &&
-                            !audioTour.isPaused;
-                        const isThisStopActive = activeTourStopStory
-                          ? audioTour.activeStory?.id === activeTourStopStory.id &&
-                            audioTour.isPlaying
-                          : audioTour.activeGuidedStop?.stopId === activeTourStop.id &&
-                            audioTour.isPlaying;
-                        return (
-                          <button
-                            type="button"
-                            data-testid="guided-tour-listen-btn"
-                            aria-pressed={isThisStopActive}
-                            onClick={() => {
-                              if (isThisStopActive) {
-                                audioTour.toggleMiniPlayPause();
-                                return;
-                              }
-                              audioTour.setAutoAdvance(true);
-                              if (activeTourStopStory) {
-                                const trailQueue = getStoriesForAdventure(
-                                  activeTourStopStory.adventureId
-                                ).map((s) => s.id);
-                                audioTour.playStory(activeTourStopStory, trailQueue);
-                              } else {
-                                void audioTour.playGuidedStop(activeTour.id, activeTourStop.id);
-                              }
-                            }}
-                            className={`inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[36px] rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
-                              isThisStopActive
-                                ? 'bg-ink-primary text-white hover:bg-potteries-brick'
-                                : 'bg-potteries-brick text-white hover:bg-potteries-brick-hover'
-                            }`}
-                          >
-                            {isThisStopPlaying ? (
-                              <Pause className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                            ) : (
-                              <Volume2 className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                            )}
-                            <span>
-                              {isThisStopPlaying
-                                ? 'Pause Audio'
-                                : isThisStopActive
-                                  ? 'Resume Audio'
-                                  : 'Listen'}
-                            </span>
-                          </button>
-                        );
-                      })()}
+                    <GuidedTourStopAudioButton
+                      activeTourId={activeTour.id}
+                      activeTourStopId={activeTourStop.id}
+                      activeTourStopStory={activeTourStopStory}
+                    />
                     {activeTourStopStory && onOpenStory && (
                       <button
                         type="button"
@@ -5923,7 +5940,7 @@ function HistoricMapTab({
                   )}
 
                   <div className="pt-2 border-t border-surface-divider">
-                    <CitationList sourceIds={activeTourStop.sourceIds} sources={SOURCES} compact />
+                    <CitationList sourceIds={activeTourStop.sourceIds} compact />
                   </div>
                 </div>
               </div>
@@ -6125,7 +6142,7 @@ function HistoricMapTab({
                   >
                     {selectedGalleryItem && (
                       <PlateTriggerButton
-                        onClick={() => onSelectImage(selectedGalleryItem, GALLERY_ITEMS)}
+                        onClick={() => onSelectImage(selectedGalleryItem, MAP_PLATE_ITEMS)}
                         srOnlyText={`: ${selectedGalleryItem.caption}`}
                         className="flex items-center justify-center w-full bg-surface-muted p-2 border-b border-control-border relative group cursor-pointer focus-visible:outline-blue-brick focus-visible:outline-offset-[-3px]"
                       >
@@ -6188,7 +6205,7 @@ function HistoricMapTab({
                         {selectedGalleryItem && (
                           <button
                             type="button"
-                            onClick={() => onSelectImage(selectedGalleryItem, GALLERY_ITEMS)}
+                            onClick={() => onSelectImage(selectedGalleryItem, MAP_PLATE_ITEMS)}
                             className={`inline-flex items-center gap-1.5 px-3 py-2 min-h-[40px] rounded-xl text-xs font-semibold cursor-pointer ${
                               selectedLandmarkStory && onOpenStory
                                 ? 'bg-paper-bg text-ink-primary border border-control-border hover:bg-white'
@@ -6323,7 +6340,7 @@ function HistoricMapTab({
                         <button
                           key={item.file}
                           type="button"
-                          onClick={() => onSelectImage(item, GALLERY_ITEMS)}
+                          onClick={() => onSelectImage(item, MAP_PLATE_ITEMS)}
                           className="w-full text-left flex flex-col gap-2.5 p-2.5 rounded-lg bg-paper-bg border border-control-border hover:border-potteries-brick hover:bg-surface-muted/70 transition-colors cursor-pointer group focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-brick"
                         >
                           <span className="w-full min-h-[112px] max-h-44 rounded-md bg-surface-muted p-1.5 flex items-center justify-center overflow-hidden border border-surface-divider">
@@ -6365,11 +6382,7 @@ function HistoricMapTab({
                       {selectedLandmark.lat.toFixed(5)}°N,{' '}
                       {Math.abs(selectedLandmark.lon).toFixed(5)}°W
                     </p>
-                    <CitationList
-                      sourceIds={selectedLandmark.sourceIds}
-                      sources={SOURCES}
-                      compact
-                    />
+                    <CitationList sourceIds={selectedLandmark.sourceIds} compact />
                   </div>
                 )}
               </div>
@@ -6499,7 +6512,7 @@ function HistoricMapTab({
                     if (map && typeof map.setView === 'function') {
                       map.setView([view.lat, view.lon], Math.max(mapZoom, 15));
                     }
-                    const plate = GALLERY_BY_FILE.get(view.imageFile);
+                    const plate = MAP_PLATES_BY_FILE.get(view.imageFile);
                     if (plate) {
                       onSelectImage(plate, [plate]);
                     }

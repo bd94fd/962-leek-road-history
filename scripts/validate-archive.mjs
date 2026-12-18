@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { wgs84ToOsgb36EastNorth } from '../src/utils/osgb.ts';
 import { checkStorytellingIndexParity, loadTsModule } from './generate-storytelling-indexes.mjs';
+import { hydrateImageVariantsMap } from './lib/image-variant-hydration.mjs';
 import {
   createDisallowedDomainUrlRegex,
   EXCLUDED_HOMONYM_RE,
@@ -2205,7 +2206,9 @@ for (const deedSuffix of ['/1/3', '/1/13', '/1/15', '/1/16']) {
 {
   const manifestEntries = JSON.parse(manifestContent);
   const manifestByFile = new Map(manifestEntries.map((entry) => [entry.file, entry]));
-  const variantsByFile = JSON.parse(fs.readFileSync(IMAGE_VARIANTS_PATH, 'utf8'));
+  const variantsByFile = hydrateImageVariantsMap(
+    JSON.parse(fs.readFileSync(IMAGE_VARIANTS_PATH, 'utf8'))
+  );
 
   const validateStubFile = (filePath, label) => {
     if (!fs.existsSync(filePath)) {

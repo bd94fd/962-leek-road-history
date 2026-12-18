@@ -587,7 +587,7 @@ describe('Wave 28 — WCAG 2.2 Accessibility Fixes', () => {
           onJumpToSource={vi.fn()}
         />
       );
-      const exportPackBtn = screen.getByRole('button', { name: /Export pack/i });
+      const exportPackBtn = await screen.findByRole('button', { name: /Export pack/i });
       await user.click(exportPackBtn);
       await screen.findByRole('menu', { name: /Export pack format options/i });
       fireEvent.keyDown(document, { key: 'Escape' });

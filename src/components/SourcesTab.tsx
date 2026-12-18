@@ -18,7 +18,12 @@ import {
 import type { HashSourceTier, TabId } from '../utils/hashState';
 import { prefersReducedMotion } from '../utils/motion';
 import { getSourceRecordId } from '../utils/recordIds';
-import { useSavedCollection } from '../utils/savedCollection';
+import {
+  toggleSavedSource,
+  useIsSavedItem,
+  useSavedKindCount,
+  useSavedKindSet,
+} from '../utils/savedCollection';
 import { matchesQueryText, normalizeQuery } from '../utils/searchPredicates';
 import type { SourceBacklink } from '../utils/sourceBacklinks';
 import { EmptyFilterState } from './EmptyFilterState';
@@ -88,6 +93,42 @@ export interface SourcesTabProps {
 
 const MAX_VISIBLE_BACKLINKS = 4;
 
+function SavedSourcesCountLabel() {
+  const count = useSavedKindCount('source');
+  return <span>Saved only ({count})</span>;
+}
+
+function SourceSaveButton({
+  sourceId,
+  label,
+  onStatus,
+}: {
+  sourceId: string;
+  label: string;
+  onStatus: (message: string) => void;
+}) {
+  const saved = useIsSavedItem('source', sourceId);
+  return (
+    <button
+      type="button"
+      aria-pressed={saved}
+      onClick={() => {
+        const nextSaved = toggleSavedSource(sourceId);
+        onStatus(nextSaved ? `Saved ${label} to collection` : `Removed ${label} from collection`);
+      }}
+      className={`flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-3 py-1.5 min-h-[44px] sm:min-h-[40px] rounded-lg border text-xs font-semibold transition-colors cursor-pointer ${
+        saved
+          ? 'bg-potteries-brick text-white border-potteries-brick'
+          : 'bg-white text-ink-primary border-control-border hover:bg-surface-muted'
+      }`}
+    >
+      <Bookmark className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+      <span>{saved ? 'Saved' : 'Save'}</span>
+      <span className="sr-only"> {label}</span>
+    </button>
+  );
+}
+
 export default function SourcesTab({
   focusedItemId = null,
   focusRequestNonce = 0,
@@ -106,7 +147,6 @@ export default function SourcesTab({
   onNavigateTab,
 }: SourcesTabProps) {
   const isPrinting = useContext(PrintModeContext);
-  const { sourceSet, isSourceSaved, toggleSource } = useSavedCollection();
   const [internalTierFilter, setInternalTierFilter] = useState<TierFilter>('all');
   const [internalRepositoryFilter, setInternalRepositoryFilter] = useState<string>('all');
   const [internalSavedOnly, setInternalSavedOnly] = useState(false);
@@ -129,6 +169,7 @@ export default function SourcesTab({
       ? (controlledRepositoryFilter ?? 'all')
       : internalRepositoryFilter;
   const savedOnly = controlledSavedOnly ?? internalSavedOnly;
+  const sourceSet = useSavedKindSet('source', savedOnly);
   const currentPage = controlledCurrentPage ?? internalCurrentPage;
 
   const setTierFilter = useCallback(
@@ -178,10 +219,11 @@ export default function SourcesTab({
   useEffect(() => {
     if (isPrinting) return;
     let active = true;
-    import('../utils/sourceBacklinks')
-      .then(({ getSourceBacklinkIndex }) => {
+    import('../data/sourceBacklinks.json')
+      .then((mod) => {
         if (active) {
-          setBacklinkIndex(getSourceBacklinkIndex());
+          const raw = (mod.default ?? mod) as Record<string, readonly SourceBacklink[]>;
+          setBacklinkIndex(new Map(Object.entries(raw)));
         }
       })
       .catch(() => {
@@ -544,7 +586,7 @@ export default function SourcesTab({
               }`}
             >
               <Bookmark className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-              <span>Saved only ({sourceSet.size})</span>
+              <SavedSourcesCountLabel />
             </button>
 
             <ExportMenu
@@ -627,27 +669,11 @@ export default function SourcesTab({
 
                     {!isPrinting && (
                       <div className="print-hidden flex flex-wrap items-center gap-2 sm:gap-1.5 w-full sm:w-auto sm:shrink-0">
-                        <button
-                          type="button"
-                          aria-pressed={isSourceSaved(src.id)}
-                          onClick={() => {
-                            const saved = toggleSource(src.id);
-                            setLiveNotice(
-                              saved
-                                ? `Saved ${src.label} to collection`
-                                : `Removed ${src.label} from collection`
-                            );
-                          }}
-                          className={`flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-3 py-1.5 min-h-[44px] sm:min-h-[40px] rounded-lg border text-xs font-semibold transition-colors cursor-pointer ${
-                            isSourceSaved(src.id)
-                              ? 'bg-potteries-brick text-white border-potteries-brick'
-                              : 'bg-white text-ink-primary border-control-border hover:bg-surface-muted'
-                          }`}
-                        >
-                          <Bookmark className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                          <span>{isSourceSaved(src.id) ? 'Saved' : 'Save'}</span>
-                          <span className="sr-only"> {src.label}</span>
-                        </button>
+                        <SourceSaveButton
+                          sourceId={src.id}
+                          label={src.label}
+                          onStatus={setLiveNotice}
+                        />
                         {src.url && (
                           <a
                             href={src.url}

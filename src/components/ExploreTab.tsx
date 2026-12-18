@@ -22,7 +22,10 @@ import {
   X,
 } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { useAudioTourOptional } from '../contexts/audioTourTypes';
+import {
+  useAudioTourActionsOptional,
+  useAudioTourPlaybackOptional,
+} from '../contexts/audioTourTypes';
 import { findComparisonIdsForLandmark, getComparisonPairLabel } from '../data/comparisonPairsIndex';
 import { FEATURED_VIDEOS, VIDEOS_COUNT } from '../data/landingData';
 import {
@@ -308,7 +311,16 @@ export default function ExploreTab({
   } = useWalkPassport();
 
   const isOnline = useOnlineStatus();
-  const audioTour = useAudioTourOptional();
+  const audioPlayback = useAudioTourPlaybackOptional();
+  const audioActions = useAudioTourActionsOptional();
+  const hasInitialBelowFoldFilter = Boolean(
+    initialAdventureId || controlledAdventureId || initialQuery || proximityFilter !== 'all'
+  );
+  const [showBelowFold, setShowBelowFold] = useState<boolean>(hasInitialBelowFoldFilter);
+
+  useEffect(() => {
+    setShowBelowFold(true);
+  }, []);
   const fallbackOfflineTrailStatus = useOfflineTrailStatus();
   const { savingTrailId, offlineError, saveTrail, isTrailSaved } =
     externalOfflineTrailStatus ?? fallbackOfflineTrailStatus;
@@ -773,736 +785,760 @@ export default function ExploreTab({
       </section>
 
       {/* Curated "Walking Adventures" Strip */}
-      <section aria-labelledby="walking-adventures-heading" className="space-y-3.5">
-        <div className="flex items-end justify-between gap-3">
-          <div>
-            <span className="block text-micro-label text-potteries-brick">
-              Choose a heritage trail
-            </span>
-            <h2
-              id="walking-adventures-heading"
-              className="text-2xl sm:text-[1.7rem] font-semibold text-ink-primary leading-tight"
-            >
-              Walking Adventures
-            </h2>
-          </div>
-          {selectedAdventure && (
-            <button
-              type="button"
-              onClick={() => setSelectedAdventure(null)}
-              className="inline-flex items-center gap-1 px-3 py-1.5 min-h-[36px] rounded-full bg-surface-muted text-ink-primary hover:bg-border-hairline text-xs font-semibold cursor-pointer"
-            >
-              <X className="w-3.5 h-3.5" aria-hidden="true" />
-              <span>All adventures</span>
-            </button>
-          )}
-        </div>
-
-        <div className="relative flex overflow-x-auto no-scrollbar snap-x snap-mandatory gap-3.5 -mx-3.5 px-3.5 pb-1 md:mx-0 md:px-0 md:grid md:grid-cols-[repeat(auto-fit,minmax(260px,1fr))] md:overflow-visible">
-          {WALKING_ADVENTURES_INDEX.map((adventure) => {
-            const active = selectedAdventure === adventure.id;
-            const photo = getExploreMediaEntry(adventure.heroImageFile);
-            const count = adventureCounts.get(adventure.id) ?? 0;
-            const trailStats = getTrailCount(adventure.id);
-
-            return (
-              <article
-                key={adventure.id}
-                className={`relative snap-start shrink-0 w-[84vw] max-w-[320px] md:w-auto md:max-w-none rounded-2xl bg-surface-muted border transition-[border-color,box-shadow] flex flex-col ${
-                  active
-                    ? 'shadow-floating ring-2 ring-offset-2 ring-offset-paper-bg'
-                    : 'border-border-hairline shadow-card hover:shadow-floating'
-                }`}
-                style={
-                  active
-                    ? {
-                        borderColor: adventure.accentColor,
-                        boxShadow: `0 0 0 2px ${adventure.accentColor}`,
-                      }
-                    : undefined
-                }
-              >
-                {(() => {
-                  const useAdventureMatte = shouldUseExploreCardMatte(photo?.variant);
-                  return (
-                    <div
-                      className={`relative aspect-[4/3] min-h-[220px] rounded-t-2xl overflow-hidden flex flex-col justify-end p-4 group flex-1 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-[-2px] has-[:focus-visible]:outline-paper-bg ${
-                        useAdventureMatte ? 'bg-surface-muted/80' : 'bg-ink-primary'
-                      }`}
-                    >
-                      {photo && (
-                        <ResponsivePicture
-                          file={photo.file}
-                          alt=""
-                          variant={photo.variant}
-                          mode="thumbnail"
-                          sizes="(min-width: 768px) 380px, (min-width: 381px) 320px, 84vw"
-                          width={photo.variant?.width ?? 640}
-                          height={photo.variant?.height ?? 420}
-                          loading="lazy"
-                          decoding="async"
-                          pictureClassName={
-                            useAdventureMatte
-                              ? 'absolute inset-0 flex items-center justify-center p-1.5 w-full h-full'
-                              : 'absolute inset-0 block w-full h-full'
-                          }
-                          className={
-                            useAdventureMatte
-                              ? 'max-w-full max-h-full w-auto h-auto object-contain group-hover:scale-[1.02] transition-transform duration-300 motion-reduce:transform-none'
-                              : 'w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300 motion-reduce:transform-none'
-                          }
-                        />
-                      )}
-                      {!useAdventureMatte && (
-                        <div
-                          aria-hidden="true"
-                          className="absolute inset-0 bg-linear-to-t from-black/92 via-black/62 to-black/15"
-                        />
-                      )}
-
-                      <div
-                        className={`relative z-10 space-y-1.5 ${
-                          useAdventureMatte
-                            ? 'rounded-xl bg-paper-bg/95 border border-border-hairline p-2.5 text-ink-primary'
-                            : ''
-                        }`}
-                      >
-                        <div className="flex flex-wrap items-center justify-between gap-1.5">
-                          <span
-                            className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold text-white shadow-card"
-                            style={{ backgroundColor: adventure.accentColor }}
-                          >
-                            <Compass className="w-3 h-3" aria-hidden="true" />
-                            <span>{adventure.durationLabel}</span>
-                          </span>
-                          <span
-                            className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-semibold ${
-                              useAdventureMatte
-                                ? 'bg-surface-muted text-ink-primary border border-border-hairline'
-                                : 'bg-black/55 text-white backdrop-blur-xs'
-                            }`}
-                          >
-                            {count} stops
-                            {trailStats.spotted > 0 && (
-                              <span
-                                className={useAdventureMatte ? 'text-[#2B593F]' : 'text-[#C8E6C9]'}
-                              >
-                                · {trailStats.spotted}/{trailStats.total} ✓
-                              </span>
-                            )}
-                          </span>
-                        </div>
-                        <h3
-                          className={`text-lg font-medium leading-snug ${
-                            useAdventureMatte ? 'text-ink-primary' : 'text-white'
-                          }`}
-                        >
-                          <button
-                            type="button"
-                            aria-pressed={active}
-                            onClick={() =>
-                              setSelectedAdventure((prev) =>
-                                prev === adventure.id ? null : adventure.id
-                              )
-                            }
-                            className="text-left cursor-pointer focus:outline-none after:content-[''] after:absolute after:inset-0"
-                          >
-                            {adventure.title}
-                          </button>
-                        </h3>
-                        <p
-                          className={`text-copy-secondary ${
-                            useAdventureMatte ? 'text-ink-secondary' : 'text-white/95'
-                          }`}
-                        >
-                          {adventure.subtitle}
-                        </p>
-                      </div>
-                    </div>
-                  );
-                })()}
-
-                <div className="px-3.5 py-2.5 bg-surface-muted border-t border-border-hairline space-y-2">
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-ink-secondary">
-                      <span
-                        className="w-2.5 h-2.5 rounded-full shrink-0"
-                        style={{ backgroundColor: adventure.accentColor }}
-                        aria-hidden="true"
-                      />
-                      <span>
-                        {trailStats.completed
-                          ? 'Trail complete ✓'
-                          : `${trailStats.spotted}/${trailStats.total} spotted`}
-                      </span>
-                      {isTrailSaved(adventure.id) && (
-                        <span
-                          data-testid={`trail-saved-badge-${adventure.id}`}
-                          className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#EEF4F0] text-[#2B593F] border border-[#3E5C45]/30 text-xs font-semibold"
-                        >
-                          <Check className="w-3 h-3" aria-hidden="true" />
-                          <span>Saved offline</span>
-                        </span>
-                      )}
-                    </span>
-                    <div className="flex flex-wrap items-center gap-1.5 shrink-0">
-                      {audioTour?.speechAvailable &&
-                        (() => {
-                          const adventureStories = getStorySummariesForAdventure(adventure.id);
-                          const adventureStoryIds = adventureStories.map((s) => s.id);
-                          const isThisAdventureActive =
-                            audioTour.activeStory?.adventureId === adventure.id &&
-                            audioTour.isPlaying;
-                          const isThisAdventurePlaying =
-                            isThisAdventureActive && !audioTour.isPaused;
-                          return (
-                            <button
-                              type="button"
-                              data-testid={`start-audio-tour-${adventure.id}`}
-                              aria-pressed={isThisAdventureActive}
-                              onClick={() => {
-                                if (isThisAdventureActive) {
-                                  audioTour.toggleMiniPlayPause();
-                                  return;
-                                }
-                                if (adventureStoryIds.length === 0) return;
-                                audioTour.setAutoAdvance(true);
-                                void audioTour.playStoryById(
-                                  adventureStoryIds[0],
-                                  adventureStoryIds
-                                );
-                              }}
-                              className={`relative inline-flex items-center gap-1 px-2.5 py-2 min-h-[44px] rounded-xl text-xs font-semibold border transition-colors cursor-pointer shrink-0 ${
-                                isThisAdventureActive
-                                  ? 'bg-ink-primary text-white border-ink-primary hover:bg-potteries-brick'
-                                  : 'bg-white text-ink-primary border-control-border hover:bg-paper-bg'
-                              }`}
-                            >
-                              {isThisAdventurePlaying ? (
-                                <Pause className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                              ) : isThisAdventureActive ? (
-                                <Play className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                              ) : (
-                                <Volume2 className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                              )}
-                              <span>
-                                {isThisAdventurePlaying
-                                  ? 'Pause Audio'
-                                  : isThisAdventureActive
-                                    ? 'Resume Audio'
-                                    : 'Start Audio Tour'}
-                              </span>
-                              <span className="sr-only"> — {adventure.title}</span>
-                            </button>
-                          );
-                        })()}
-                      <button
-                        type="button"
-                        onClick={() => {
-                          if (onWalkTrailOnMap) {
-                            onWalkTrailOnMap(adventure.id);
-                          } else {
-                            onSelectTab('map');
-                          }
-                        }}
-                        className="inline-flex items-center gap-1 px-3 py-2 min-h-[44px] rounded-xl text-xs font-semibold text-white transition-opacity hover:opacity-90 cursor-pointer shrink-0"
-                        style={{ backgroundColor: adventure.accentColor }}
-                      >
-                        <span>Walk on Map</span>
-                        <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-                      </button>
-                    </div>
-                  </div>
-
-                  {/* Offline Saving & Secondary Trail Actions (More menu) */}
-                  {(() => {
-                    const wt = walkthroughByAdventureId.get(adventure.id);
-                    const multiStopUrl = wt ? buildMultiStopWalkingDirectionsUrl(wt.stops) : null;
-                    const saved = isTrailSaved(adventure.id);
-                    const isSaving = savingTrailId === adventure.id;
-                    const hasMoreActions = Boolean(onPrintTrail || wt || multiStopUrl);
-                    const isMenuOpen = openTrailMenuId === adventure.id;
-                    return (
-                      <div className="print-hidden flex flex-wrap items-center justify-between gap-1.5 pt-1 border-t border-border-hairline/70">
-                        <button
-                          type="button"
-                          disabled={isSaving || !isOnline}
-                          aria-busy={isSaving || undefined}
-                          onClick={() => void saveTrail(adventure.id)}
-                          className={`relative inline-flex items-center gap-1 px-2.5 py-1.5 min-h-[44px] rounded-xl text-xs font-semibold border transition-colors cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed ${
-                            saved
-                              ? 'bg-[#EEF4F0] text-[#2B593F] border-[#3E5C45]/40 hover:bg-white'
-                              : 'bg-white text-ink-primary border-control-border hover:bg-paper-bg'
-                          }`}
-                        >
-                          {saved ? (
-                            <Check className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                          ) : (
-                            <WifiOff className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                          )}
-                          <span>
-                            {isSaving ? 'Saving…' : saved ? 'Saved offline' : 'Save for offline'}
-                          </span>
-                          <span className="sr-only">— {adventure.title}</span>
-                        </button>
-                        {hasMoreActions && (
-                          <div className="relative" data-trail-more-menu>
-                            <button
-                              type="button"
-                              aria-haspopup="menu"
-                              aria-expanded={isMenuOpen}
-                              aria-controls={`trail-more-menu-${adventure.id}`}
-                              onClick={() =>
-                                setOpenTrailMenuId((prev) =>
-                                  prev === adventure.id ? null : adventure.id
-                                )
-                              }
-                              className="relative inline-flex items-center gap-1 px-2.5 py-1.5 min-h-[44px] rounded-xl text-xs font-semibold bg-white text-ink-primary border border-control-border hover:bg-paper-bg transition-colors cursor-pointer"
-                            >
-                              <MoreHorizontal className="w-4 h-4 shrink-0" aria-hidden="true" />
-                              <span>More</span>
-                              <span className="sr-only"> actions for {adventure.title}</span>
-                            </button>
-                            {isMenuOpen && (
-                              <div
-                                id={`trail-more-menu-${adventure.id}`}
-                                role="menu"
-                                aria-label={`More actions for ${adventure.title}`}
-                                className="popover-reveal-up absolute right-0 bottom-full mb-1.5 z-30 w-56 rounded-xl bg-white border border-control-border shadow-floating p-1.5 space-y-0.5"
-                              >
-                                {onPrintTrail && (
-                                  <button
-                                    type="button"
-                                    role="menuitem"
-                                    disabled={isPreparingPrint}
-                                    aria-busy={isPreparingPrint || undefined}
-                                    onClick={() => {
-                                      setOpenTrailMenuId(null);
-                                      onPrintTrail(adventure.id);
-                                    }}
-                                    className="w-full flex items-center gap-2 px-2.5 py-2 min-h-[36px] rounded-lg text-xs font-medium text-ink-primary hover:bg-surface-muted disabled:opacity-60 disabled:cursor-wait transition-colors cursor-pointer text-left"
-                                  >
-                                    <Printer
-                                      className="w-3.5 h-3.5 text-blue-brick shrink-0"
-                                      aria-hidden="true"
-                                    />
-                                    <span>{isPreparingPrint ? 'Preparing…' : 'Print Trail'}</span>
-                                    <span className="sr-only"> — {adventure.title}</span>
-                                  </button>
-                                )}
-                                {multiStopUrl && (
-                                  <a
-                                    href={multiStopUrl}
-                                    role="menuitem"
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    onClick={() => setOpenTrailMenuId(null)}
-                                    className="w-full flex items-center gap-2 px-2.5 py-2 min-h-[36px] rounded-lg text-xs font-medium text-[#1F5E5B] hover:bg-surface-muted transition-colors text-left"
-                                  >
-                                    <ExternalLink
-                                      className="w-3.5 h-3.5 shrink-0"
-                                      aria-hidden="true"
-                                    />
-                                    <span>Route in Maps</span>
-                                    <span className="sr-only">
-                                      {' '}
-                                      — {adventure.title} (opens multi-stop walking directions in
-                                      new tab)
-                                    </span>
-                                  </a>
-                                )}
-                                {wt && (
-                                  <>
-                                    <button
-                                      type="button"
-                                      role="menuitem"
-                                      onClick={() => {
-                                        setOpenTrailMenuId(null);
-                                        void handleDownloadWalkthrough(wt, 'gpx');
-                                      }}
-                                      className="w-full flex items-center gap-2 px-2.5 py-2 min-h-[36px] rounded-lg text-xs font-medium text-ink-primary hover:bg-surface-muted transition-colors cursor-pointer text-left"
-                                    >
-                                      <Download
-                                        className="w-3.5 h-3.5 text-blue-brick shrink-0"
-                                        aria-hidden="true"
-                                      />
-                                      <span>Download GPS route (GPX)</span>
-                                      <span className="sr-only"> — {adventure.title}</span>
-                                    </button>
-                                    <button
-                                      type="button"
-                                      role="menuitem"
-                                      onClick={() => {
-                                        setOpenTrailMenuId(null);
-                                        void handleDownloadWalkthrough(wt, 'geojson');
-                                      }}
-                                      className="w-full flex items-center gap-2 px-2.5 py-2 min-h-[36px] rounded-lg text-xs font-medium text-ink-primary hover:bg-surface-muted transition-colors cursor-pointer text-left"
-                                    >
-                                      <Download
-                                        className="w-3.5 h-3.5 text-blue-brick shrink-0"
-                                        aria-hidden="true"
-                                      />
-                                      <span>Download map data (GeoJSON)</span>
-                                      <span className="sr-only"> — {adventure.title}</span>
-                                    </button>
-                                  </>
-                                )}
-                              </div>
-                            )}
-                          </div>
-                        )}
-                      </div>
-                    );
-                  })()}
-                </div>
-              </article>
-            );
-          })}
-        </div>
-        {offlineError && (
-          <p role="status" aria-live="polite" className="text-xs text-potteries-brick font-medium">
-            {offlineError}
-          </p>
-        )}
-      </section>
-
-      {/* Photo-Forward Local Stories Feed */}
-      <section
-        ref={storiesSectionRef}
-        aria-labelledby="local-stories-heading"
-        className="scroll-mt-20 space-y-4"
-      >
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
-          <div>
-            <h2
-              id="local-stories-heading"
-              className="text-2xl sm:text-[1.7rem] font-bold text-ink-primary leading-tight"
-            >
-              {activeAdventureObj ? activeAdventureObj.title : 'Stories Around Every Corner'}
-            </h2>
-            <p className="text-copy-secondary text-ink-secondary mt-0.5">
-              {activeAdventureObj
-                ? activeAdventureObj.description
-                : 'Tap any story to read aloud, zoom into old photos, and stamp clues you spot today.'}
-            </p>
-          </div>
-
-          {/* biome-ignore lint/a11y/useSemanticElements: flex button toggle group uses ARIA group instead of fieldset */}
-          <div
-            className="flex flex-nowrap overflow-x-auto no-scrollbar sm:flex-wrap gap-1.5 pb-0.5 shrink-0"
-            role="group"
-            aria-label="Filter stories by walking time"
+      {showBelowFold && (
+        <>
+          <section
+            aria-labelledby="walking-adventures-heading"
+            className="explore-below-fold-section explore-adventures-section space-y-3.5"
           >
-            {PROXIMITY_FILTERS.map((filter) => {
-              const active = proximityFilter === filter.id;
-              return (
+            <div className="flex items-end justify-between gap-3">
+              <div>
+                <span className="block text-micro-label text-potteries-brick">
+                  Choose a heritage trail
+                </span>
+                <h2
+                  id="walking-adventures-heading"
+                  className="text-2xl sm:text-[1.7rem] font-semibold text-ink-primary leading-tight"
+                >
+                  Walking Adventures
+                </h2>
+              </div>
+              {selectedAdventure && (
                 <button
-                  key={filter.id}
                   type="button"
-                  aria-pressed={active}
-                  onClick={() => setProximityFilter(filter.id)}
-                  className={`shrink-0 px-3.5 py-2 min-h-[40px] rounded-full text-xs font-semibold border transition-colors cursor-pointer whitespace-nowrap ${
-                    active
-                      ? 'bg-ink-primary text-white border-ink-primary'
-                      : 'bg-white text-ink-primary border-control-border hover:bg-surface-muted'
-                  }`}
+                  onClick={() => setSelectedAdventure(null)}
+                  className="inline-flex items-center gap-1 px-3 py-1.5 min-h-[36px] rounded-full bg-surface-muted text-ink-primary hover:bg-border-hairline text-xs font-semibold cursor-pointer"
                 >
-                  {filter.label}
+                  <X className="w-3.5 h-3.5" aria-hidden="true" />
+                  <span>All adventures</span>
                 </button>
-              );
-            })}
-          </div>
-        </div>
+              )}
+            </div>
 
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
-          <SearchInput
-            id="explore-story-search"
-            value={query}
-            onChange={handleQueryChange}
-            label="Search local stories and trails"
-            placeholder="Search stories, places, or clues…"
-            clearLabel="Clear local stories search"
-            widthClass="sm:max-w-md"
-            variant="editorial"
-          />
-          <p
-            role="status"
-            aria-live="polite"
-            className={`text-xs tabular-nums text-ink-secondary ${hasActiveFilter ? '' : 'sr-only'}`}
-          >
-            Showing {filteredStories.length} of {LOCAL_STORY_SUMMARIES.length} stories
-            {normalizedQuery ? ` for “${query.trim()}”` : ''}
-          </p>
-        </div>
+            <div className="relative flex overflow-x-auto no-scrollbar snap-x snap-mandatory gap-3.5 -mx-3.5 px-3.5 pb-1 md:mx-0 md:px-0 md:grid md:grid-cols-[repeat(auto-fit,minmax(260px,1fr))] md:overflow-visible">
+              {WALKING_ADVENTURES_INDEX.map((adventure) => {
+                const active = selectedAdventure === adventure.id;
+                const photo = getExploreMediaEntry(adventure.heroImageFile);
+                const count = adventureCounts.get(adventure.id) ?? 0;
+                const trailStats = getTrailCount(adventure.id);
 
-        {filteredStories.length === 0 ? (
-          <EmptyFilterState
-            message={
-              normalizedQuery
-                ? `No local stories match “${query.trim()}” with the current filters.`
-                : 'No stories match that combination of adventure and walking time.'
-            }
-            resetLabel={`Show all ${LOCAL_STORY_SUMMARIES.length} stories`}
-            onReset={handleResetFilters}
-          />
-        ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-            {filteredStories.map((story, idx) => {
-              const photo = getExploreMediaEntry(story.heroImageFile);
-              const spotted = isSpotted(story.id);
-              const comparisonPairIds = findComparisonIdsForLandmark(story.landmarkId);
-              const hasMultipleComparisonPairs = comparisonPairIds.length > 1;
-              const isLeadCard =
-                idx === 0 && filteredStories.length >= 4 && filteredStories.length % 3 === 1;
-              return (
-                <article
-                  key={story.id}
-                  data-lead-story={isLeadCard ? 'true' : undefined}
-                  className={`relative bg-white rounded-2xl border border-border-hairline overflow-hidden shadow-card hover:shadow-floating hover:border-border-interactive transition-[border-color,box-shadow] flex flex-col group has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-blue-brick ${
-                    isLeadCard ? 'sm:col-span-2 lg:col-span-3 lg:flex-row' : ''
-                  }`}
-                >
-                  {photo &&
-                    (() => {
-                      const useMatte = shouldUseExploreCardMatte(photo.variant);
+                return (
+                  <article
+                    key={adventure.id}
+                    className={`relative snap-start shrink-0 w-[84vw] max-w-[320px] md:w-auto md:max-w-none rounded-2xl bg-surface-muted border transition-[border-color,box-shadow] flex flex-col ${
+                      active
+                        ? 'shadow-floating ring-2 ring-offset-2 ring-offset-paper-bg'
+                        : 'border-border-hairline shadow-card hover:shadow-floating'
+                    }`}
+                    style={
+                      active
+                        ? {
+                            borderColor: adventure.accentColor,
+                            boxShadow: `0 0 0 2px ${adventure.accentColor}`,
+                          }
+                        : undefined
+                    }
+                  >
+                    {(() => {
+                      const useAdventureMatte = shouldUseExploreCardMatte(photo?.variant);
                       return (
                         <div
-                          data-explore-media-mode={useMatte ? 'matte' : 'cover'}
-                          className={`relative w-full overflow-hidden shrink-0 ${
-                            useMatte ? 'bg-surface-muted/80' : 'bg-ink-primary'
-                          } ${
-                            isLeadCard
-                              ? 'aspect-[4/3] lg:w-1/2 lg:aspect-auto lg:min-h-[320px]'
-                              : 'aspect-[4/3]'
+                          className={`relative aspect-[4/3] min-h-[220px] rounded-t-2xl overflow-hidden flex flex-col justify-end p-4 group flex-1 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-[-2px] has-[:focus-visible]:outline-paper-bg ${
+                            useAdventureMatte ? 'bg-surface-muted/80' : 'bg-ink-primary'
                           }`}
                         >
-                          <ResponsivePicture
-                            file={photo.file}
-                            alt={photo.alt}
-                            variant={photo.variant}
-                            mode={isLeadCard ? 'display' : 'thumbnail'}
-                            sizes={
-                              isLeadCard
-                                ? '(min-width: 1024px) 576px, (min-width: 640px) 96vw, 96vw'
-                                : '(min-width: 1024px) 380px, (min-width: 640px) 48vw, 96vw'
-                            }
-                            width={photo.variant?.width ?? 640}
-                            height={photo.variant?.height ?? 480}
-                            loading="lazy"
-                            decoding="async"
-                            pictureClassName={
-                              useMatte
-                                ? 'flex items-center justify-center w-full h-full p-2'
-                                : 'block w-full h-full'
-                            }
-                            className={
-                              useMatte
-                                ? 'max-w-full max-h-full w-auto h-auto object-contain group-hover:scale-[1.02] transition-transform duration-300 motion-reduce:transform-none'
-                                : 'w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300 motion-reduce:transform-none'
-                            }
-                          />
-                          {!useMatte && (
+                          {photo && (
+                            <ResponsivePicture
+                              file={photo.file}
+                              alt=""
+                              variant={photo.variant}
+                              mode="thumbnail"
+                              sizes="(min-width: 768px) 380px, (min-width: 381px) 320px, 84vw"
+                              width={photo.variant?.width ?? 640}
+                              height={photo.variant?.height ?? 420}
+                              loading="lazy"
+                              decoding="async"
+                              pictureClassName={
+                                useAdventureMatte
+                                  ? 'absolute inset-0 flex items-center justify-center p-1.5 w-full h-full'
+                                  : 'absolute inset-0 block w-full h-full'
+                              }
+                              className={
+                                useAdventureMatte
+                                  ? 'max-w-full max-h-full w-auto h-auto object-contain group-hover:scale-[1.02] transition-transform duration-300 motion-reduce:transform-none'
+                                  : 'w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300 motion-reduce:transform-none'
+                              }
+                            />
+                          )}
+                          {!useAdventureMatte && (
                             <div
                               aria-hidden="true"
-                              data-testid="explore-card-scrim"
-                              className="absolute inset-x-0 bottom-0 h-20 bg-linear-to-t from-black/70 to-transparent"
+                              className="absolute inset-0 bg-linear-to-t from-black/92 via-black/62 to-black/15"
                             />
                           )}
-                          <span
-                            className={`absolute top-3 left-3 inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold tabular-nums ${
-                              useMatte
-                                ? 'bg-paper-bg/95 text-ink-primary border border-border-hairline shadow-card'
-                                : 'bg-black/70 text-white backdrop-blur-xs border border-white/15'
+
+                          <div
+                            className={`relative z-10 space-y-1.5 ${
+                              useAdventureMatte
+                                ? 'rounded-xl bg-paper-bg/95 border border-border-hairline p-2.5 text-ink-primary'
+                                : ''
                             }`}
                           >
-                            <Images
-                              className={`w-3 h-3 ${
-                                useMatte ? 'text-potteries-brick' : 'text-[#F4D39E]'
+                            <div className="flex flex-wrap items-center justify-between gap-1.5">
+                              <span
+                                className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold text-white shadow-card"
+                                style={{ backgroundColor: adventure.accentColor }}
+                              >
+                                <Compass className="w-3 h-3" aria-hidden="true" />
+                                <span>{adventure.durationLabel}</span>
+                              </span>
+                              <span
+                                className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-semibold ${
+                                  useAdventureMatte
+                                    ? 'bg-surface-muted text-ink-primary border border-border-hairline'
+                                    : 'bg-black/55 text-white backdrop-blur-xs'
+                                }`}
+                              >
+                                {count} stops
+                                {trailStats.spotted > 0 && (
+                                  <span
+                                    className={
+                                      useAdventureMatte ? 'text-[#2B593F]' : 'text-[#C8E6C9]'
+                                    }
+                                  >
+                                    · {trailStats.spotted}/{trailStats.total} ✓
+                                  </span>
+                                )}
+                              </span>
+                            </div>
+                            <h3
+                              className={`text-lg font-medium leading-snug ${
+                                useAdventureMatte ? 'text-ink-primary' : 'text-white'
                               }`}
-                              aria-hidden="true"
-                            />
-                            <span>{story.plateCount} plates</span>
-                          </span>
-                          {spotted && (
-                            <span className="absolute top-3 right-3 inline-flex items-center px-2.5 py-1 rounded-full bg-[#3E5C45] text-white text-xs font-semibold shadow-card border border-white/25">
-                              <span>Spotted ✓</span>
-                            </span>
-                          )}
-                          <span
-                            className={`absolute bottom-3 left-3 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold tabular-nums ${
-                              useMatte
-                                ? 'bg-paper-bg/95 text-ink-primary border border-border-hairline shadow-card'
-                                : 'bg-black/70 text-white backdrop-blur-xs'
-                            }`}
-                          >
-                            <Footprints
-                              className={`w-3.5 h-3.5 ${
-                                useMatte ? 'text-potteries-brick' : 'text-[#F4D39E]'
+                            >
+                              <button
+                                type="button"
+                                aria-pressed={active}
+                                onClick={() =>
+                                  setSelectedAdventure((prev) =>
+                                    prev === adventure.id ? null : adventure.id
+                                  )
+                                }
+                                className="text-left cursor-pointer focus:outline-none after:content-[''] after:absolute after:inset-0"
+                              >
+                                {adventure.title}
+                              </button>
+                            </h3>
+                            <p
+                              className={`text-copy-secondary ${
+                                useAdventureMatte ? 'text-ink-secondary' : 'text-white/95'
                               }`}
-                              aria-hidden="true"
-                            />
-                            <span>{story.walk.shortLabel}</span>
-                          </span>
-                          <span
-                            className={`absolute bottom-3 right-3 px-2.5 py-1 rounded-full text-xs font-semibold tabular-nums ${
-                              useMatte
-                                ? 'bg-paper-bg/95 text-ink-primary border border-border-hairline shadow-card'
-                                : 'bg-white/90 text-ink-primary'
-                            }`}
-                          >
-                            {story.era}
-                          </span>
+                            >
+                              {adventure.subtitle}
+                            </p>
+                          </div>
                         </div>
                       );
                     })()}
 
-                  <div
-                    className={`flex-1 flex flex-col gap-2.5 ${
-                      isLeadCard ? 'p-5 sm:p-6 lg:p-8' : 'p-4 sm:p-5'
-                    }`}
-                  >
-                    <h3
-                      className={`font-bold text-ink-primary leading-snug group-hover:text-potteries-brick transition-colors ${
-                        isLeadCard ? 'text-xl sm:text-2xl' : 'text-xl'
+                    <div className="px-3.5 py-2.5 bg-surface-muted border-t border-border-hairline space-y-2">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-ink-secondary">
+                          <span
+                            className="w-2.5 h-2.5 rounded-full shrink-0"
+                            style={{ backgroundColor: adventure.accentColor }}
+                            aria-hidden="true"
+                          />
+                          <span>
+                            {trailStats.completed
+                              ? 'Trail complete ✓'
+                              : `${trailStats.spotted}/${trailStats.total} spotted`}
+                          </span>
+                          {isTrailSaved(adventure.id) && (
+                            <span
+                              data-testid={`trail-saved-badge-${adventure.id}`}
+                              className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#EEF4F0] text-[#2B593F] border border-[#3E5C45]/30 text-xs font-semibold"
+                            >
+                              <Check className="w-3 h-3" aria-hidden="true" />
+                              <span>Saved offline</span>
+                            </span>
+                          )}
+                        </span>
+                        <div className="flex flex-wrap items-center gap-1.5 shrink-0">
+                          {audioActions?.speechAvailable &&
+                            audioPlayback &&
+                            (() => {
+                              const adventureStories = getStorySummariesForAdventure(adventure.id);
+                              const adventureStoryIds = adventureStories.map((s) => s.id);
+                              const isThisAdventureActive =
+                                audioPlayback.activeStory?.adventureId === adventure.id &&
+                                audioPlayback.isPlaying;
+                              const isThisAdventurePlaying =
+                                isThisAdventureActive && !audioPlayback.isPaused;
+                              return (
+                                <button
+                                  type="button"
+                                  data-testid={`start-audio-tour-${adventure.id}`}
+                                  aria-pressed={isThisAdventureActive}
+                                  onClick={() => {
+                                    if (isThisAdventureActive) {
+                                      audioActions.toggleMiniPlayPause();
+                                      return;
+                                    }
+                                    if (adventureStoryIds.length === 0) return;
+                                    audioActions.setAutoAdvance(true);
+                                    void audioActions.playStoryById(
+                                      adventureStoryIds[0],
+                                      adventureStoryIds
+                                    );
+                                  }}
+                                  className={`relative inline-flex items-center gap-1 px-2.5 py-2 min-h-[44px] rounded-xl text-xs font-semibold border transition-colors cursor-pointer shrink-0 ${
+                                    isThisAdventureActive
+                                      ? 'bg-ink-primary text-white border-ink-primary hover:bg-potteries-brick'
+                                      : 'bg-white text-ink-primary border-control-border hover:bg-paper-bg'
+                                  }`}
+                                >
+                                  {isThisAdventurePlaying ? (
+                                    <Pause className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                                  ) : isThisAdventureActive ? (
+                                    <Play className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                                  ) : (
+                                    <Volume2 className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                                  )}
+                                  <span>
+                                    {isThisAdventurePlaying
+                                      ? 'Pause Audio'
+                                      : isThisAdventureActive
+                                        ? 'Resume Audio'
+                                        : 'Start Audio Tour'}
+                                  </span>
+                                  <span className="sr-only"> — {adventure.title}</span>
+                                </button>
+                              );
+                            })()}
+                          <button
+                            type="button"
+                            onClick={() => {
+                              if (onWalkTrailOnMap) {
+                                onWalkTrailOnMap(adventure.id);
+                              } else {
+                                onSelectTab('map');
+                              }
+                            }}
+                            className="inline-flex items-center gap-1 px-3 py-2 min-h-[44px] rounded-xl text-xs font-semibold text-white transition-opacity hover:opacity-90 cursor-pointer shrink-0"
+                            style={{ backgroundColor: adventure.accentColor }}
+                          >
+                            <span>Walk on Map</span>
+                            <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                          </button>
+                        </div>
+                      </div>
+
+                      {/* Offline Saving & Secondary Trail Actions (More menu) */}
+                      {(() => {
+                        const wt = walkthroughByAdventureId.get(adventure.id);
+                        const multiStopUrl = wt
+                          ? buildMultiStopWalkingDirectionsUrl(wt.stops)
+                          : null;
+                        const saved = isTrailSaved(adventure.id);
+                        const isSaving = savingTrailId === adventure.id;
+                        const hasMoreActions = Boolean(onPrintTrail || wt || multiStopUrl);
+                        const isMenuOpen = openTrailMenuId === adventure.id;
+                        return (
+                          <div className="print-hidden flex flex-wrap items-center justify-between gap-1.5 pt-1 border-t border-border-hairline/70">
+                            <button
+                              type="button"
+                              disabled={isSaving || !isOnline}
+                              aria-busy={isSaving || undefined}
+                              onClick={() => void saveTrail(adventure.id)}
+                              className={`relative inline-flex items-center gap-1 px-2.5 py-1.5 min-h-[44px] rounded-xl text-xs font-semibold border transition-colors cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed ${
+                                saved
+                                  ? 'bg-[#EEF4F0] text-[#2B593F] border-[#3E5C45]/40 hover:bg-white'
+                                  : 'bg-white text-ink-primary border-control-border hover:bg-paper-bg'
+                              }`}
+                            >
+                              {saved ? (
+                                <Check className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                              ) : (
+                                <WifiOff className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                              )}
+                              <span>
+                                {isSaving
+                                  ? 'Saving…'
+                                  : saved
+                                    ? 'Saved offline'
+                                    : 'Save for offline'}
+                              </span>
+                              <span className="sr-only">— {adventure.title}</span>
+                            </button>
+                            {hasMoreActions && (
+                              <div className="relative" data-trail-more-menu>
+                                <button
+                                  type="button"
+                                  aria-haspopup="menu"
+                                  aria-expanded={isMenuOpen}
+                                  aria-controls={`trail-more-menu-${adventure.id}`}
+                                  onClick={() =>
+                                    setOpenTrailMenuId((prev) =>
+                                      prev === adventure.id ? null : adventure.id
+                                    )
+                                  }
+                                  className="relative inline-flex items-center gap-1 px-2.5 py-1.5 min-h-[44px] rounded-xl text-xs font-semibold bg-white text-ink-primary border border-control-border hover:bg-paper-bg transition-colors cursor-pointer"
+                                >
+                                  <MoreHorizontal className="w-4 h-4 shrink-0" aria-hidden="true" />
+                                  <span>More</span>
+                                  <span className="sr-only"> actions for {adventure.title}</span>
+                                </button>
+                                {isMenuOpen && (
+                                  <div
+                                    id={`trail-more-menu-${adventure.id}`}
+                                    role="menu"
+                                    aria-label={`More actions for ${adventure.title}`}
+                                    className="popover-reveal-up absolute right-0 bottom-full mb-1.5 z-30 w-56 rounded-xl bg-white border border-control-border shadow-floating p-1.5 space-y-0.5"
+                                  >
+                                    {onPrintTrail && (
+                                      <button
+                                        type="button"
+                                        role="menuitem"
+                                        disabled={isPreparingPrint}
+                                        aria-busy={isPreparingPrint || undefined}
+                                        onClick={() => {
+                                          setOpenTrailMenuId(null);
+                                          onPrintTrail(adventure.id);
+                                        }}
+                                        className="w-full flex items-center gap-2 px-2.5 py-2 min-h-[36px] rounded-lg text-xs font-medium text-ink-primary hover:bg-surface-muted disabled:opacity-60 disabled:cursor-wait transition-colors cursor-pointer text-left"
+                                      >
+                                        <Printer
+                                          className="w-3.5 h-3.5 text-blue-brick shrink-0"
+                                          aria-hidden="true"
+                                        />
+                                        <span>
+                                          {isPreparingPrint ? 'Preparing…' : 'Print Trail'}
+                                        </span>
+                                        <span className="sr-only"> — {adventure.title}</span>
+                                      </button>
+                                    )}
+                                    {multiStopUrl && (
+                                      <a
+                                        href={multiStopUrl}
+                                        role="menuitem"
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        onClick={() => setOpenTrailMenuId(null)}
+                                        className="w-full flex items-center gap-2 px-2.5 py-2 min-h-[36px] rounded-lg text-xs font-medium text-[#1F5E5B] hover:bg-surface-muted transition-colors text-left"
+                                      >
+                                        <ExternalLink
+                                          className="w-3.5 h-3.5 shrink-0"
+                                          aria-hidden="true"
+                                        />
+                                        <span>Route in Maps</span>
+                                        <span className="sr-only">
+                                          {' '}
+                                          — {adventure.title} (opens multi-stop walking directions
+                                          in new tab)
+                                        </span>
+                                      </a>
+                                    )}
+                                    {wt && (
+                                      <>
+                                        <button
+                                          type="button"
+                                          role="menuitem"
+                                          onClick={() => {
+                                            setOpenTrailMenuId(null);
+                                            void handleDownloadWalkthrough(wt, 'gpx');
+                                          }}
+                                          className="w-full flex items-center gap-2 px-2.5 py-2 min-h-[36px] rounded-lg text-xs font-medium text-ink-primary hover:bg-surface-muted transition-colors cursor-pointer text-left"
+                                        >
+                                          <Download
+                                            className="w-3.5 h-3.5 text-blue-brick shrink-0"
+                                            aria-hidden="true"
+                                          />
+                                          <span>Download GPS route (GPX)</span>
+                                          <span className="sr-only"> — {adventure.title}</span>
+                                        </button>
+                                        <button
+                                          type="button"
+                                          role="menuitem"
+                                          onClick={() => {
+                                            setOpenTrailMenuId(null);
+                                            void handleDownloadWalkthrough(wt, 'geojson');
+                                          }}
+                                          className="w-full flex items-center gap-2 px-2.5 py-2 min-h-[36px] rounded-lg text-xs font-medium text-ink-primary hover:bg-surface-muted transition-colors cursor-pointer text-left"
+                                        >
+                                          <Download
+                                            className="w-3.5 h-3.5 text-blue-brick shrink-0"
+                                            aria-hidden="true"
+                                          />
+                                          <span>Download map data (GeoJSON)</span>
+                                          <span className="sr-only"> — {adventure.title}</span>
+                                        </button>
+                                      </>
+                                    )}
+                                  </div>
+                                )}
+                              </div>
+                            )}
+                          </div>
+                        );
+                      })()}
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
+            {offlineError && (
+              <p
+                role="status"
+                aria-live="polite"
+                className="text-xs text-potteries-brick font-medium"
+              >
+                {offlineError}
+              </p>
+            )}
+          </section>
+
+          {/* Photo-Forward Local Stories Feed */}
+          <section
+            ref={storiesSectionRef}
+            aria-labelledby="local-stories-heading"
+            className="explore-below-fold-section explore-stories-section scroll-mt-20 space-y-4"
+          >
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+              <div>
+                <h2
+                  id="local-stories-heading"
+                  className="text-2xl sm:text-[1.7rem] font-bold text-ink-primary leading-tight"
+                >
+                  {activeAdventureObj ? activeAdventureObj.title : 'Stories Around Every Corner'}
+                </h2>
+                <p className="text-copy-secondary text-ink-secondary mt-0.5">
+                  {activeAdventureObj
+                    ? activeAdventureObj.description
+                    : 'Tap any story to read aloud, zoom into old photos, and stamp clues you spot today.'}
+                </p>
+              </div>
+
+              {/* biome-ignore lint/a11y/useSemanticElements: flex button toggle group uses ARIA group instead of fieldset */}
+              <div
+                className="flex flex-nowrap overflow-x-auto no-scrollbar sm:flex-wrap gap-1.5 pb-0.5 shrink-0"
+                role="group"
+                aria-label="Filter stories by walking time"
+              >
+                {PROXIMITY_FILTERS.map((filter) => {
+                  const active = proximityFilter === filter.id;
+                  return (
+                    <button
+                      key={filter.id}
+                      type="button"
+                      aria-pressed={active}
+                      onClick={() => setProximityFilter(filter.id)}
+                      className={`shrink-0 px-3.5 py-2 min-h-[40px] rounded-full text-xs font-semibold border transition-colors cursor-pointer whitespace-nowrap ${
+                        active
+                          ? 'bg-ink-primary text-white border-ink-primary'
+                          : 'bg-white text-ink-primary border-control-border hover:bg-surface-muted'
                       }`}
                     >
-                      <button
-                        type="button"
-                        onClick={() => onOpenStory(story.id, filteredStoryIds)}
-                        className="text-left cursor-pointer focus:outline-none after:content-[''] after:absolute after:inset-0"
-                      >
-                        {story.title}
-                        <span className="sr-only"> — Read story</span>
-                      </button>
-                    </h3>
-                    <p className="text-copy-secondary text-ink-secondary">{story.hook}</p>
-                    <div className="mt-auto pt-3 flex flex-wrap items-center justify-between gap-2">
-                      <span
-                        aria-hidden="true"
-                        className="inline-flex items-center gap-1.5 text-sm font-semibold text-potteries-brick"
-                      >
-                        <span>Read story</span>
-                        <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
-                      </span>
-                      {comparisonPairIds.length > 0 && onJumpToCompare && (
-                        <div className="relative z-10 flex flex-wrap items-center gap-1.5">
-                          {comparisonPairIds.map((pairId) => (
-                            <button
-                              key={pairId}
-                              type="button"
-                              onClick={(e) => {
-                                e.stopPropagation();
-                                onJumpToCompare(pairId);
-                              }}
-                              className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[40px] rounded-xl bg-paper-bg text-[#1F4E5F] border border-control-border hover:bg-surface-muted hover:border-[#1F4E5F] text-xs font-semibold cursor-pointer transition-colors"
-                            >
-                              <Columns2 className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                              <span>
-                                {hasMultipleComparisonPairs
-                                  ? `Compare: ${getComparisonPairLabel(pairId)}`
-                                  : 'Compare Then & Now'}
-                              </span>
-                            </button>
-                          ))}
-                        </div>
-                      )}
-                    </div>
-                  </div>
-                </article>
-              );
-            })}
-          </div>
-        )}
-      </section>
+                      {filter.label}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
 
-      {/* Curated Archival & Local Films Strip */}
-      <section
-        aria-labelledby="explore-films-heading"
-        className="bg-white rounded-2xl border border-border-hairline p-5 sm:p-6 space-y-4 shadow-card"
-      >
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="flex items-center gap-2.5">
-            <span className="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-potteries-brick/10 text-potteries-brick">
-              <Film className="w-5 h-5" aria-hidden="true" />
-            </span>
-            <div>
-              <h2
-                id="explore-films-heading"
-                className="text-xl font-bold text-ink-primary leading-tight"
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+              <SearchInput
+                id="explore-story-search"
+                value={query}
+                onChange={handleQueryChange}
+                label="Search local stories and trails"
+                placeholder="Search stories, places, or clues…"
+                clearLabel="Clear local stories search"
+                widthClass="sm:max-w-md"
+                variant="editorial"
+              />
+              <p
+                role="status"
+                aria-live="polite"
+                className={`text-xs tabular-nums text-ink-secondary ${hasActiveFilter ? '' : 'sr-only'}`}
               >
-                Watch Local &amp; Archive Films
-              </h2>
-              <p className="text-copy-secondary text-ink-secondary">
-                Vintage Potteries newsreels and local walking tours ({VIDEOS_COUNT} films)
+                Showing {filteredStories.length} of {LOCAL_STORY_SUMMARIES.length} stories
+                {normalizedQuery ? ` for “${query.trim()}”` : ''}
               </p>
             </div>
-          </div>
-        </div>
 
-        <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          {visibleFilms.map((video) => (
-            <li
-              key={video.url}
-              className="p-4 rounded-2xl bg-paper-bg border border-border-hairline hover:border-border-interactive transition-colors flex flex-col justify-between gap-2"
-            >
-              <div className="space-y-1">
-                <a
-                  href={video.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="min-h-[24px] py-0.5 text-copy-value font-semibold text-ink-primary hover:text-potteries-brick inline-flex items-start gap-1.5 leading-snug"
-                >
-                  <span>{video.title}</span>
-                  <ExternalLink
-                    className="w-3.5 h-3.5 shrink-0 mt-0.5 text-potteries-brick"
-                    aria-hidden="true"
-                  />
-                  <span className="sr-only"> (opens in new tab)</span>
-                </a>
-                <p className="text-copy-secondary font-medium text-potteries-brick">
-                  {video.channel}
-                </p>
-                <p className="text-copy-secondary text-ink-secondary">{video.description}</p>
+            {filteredStories.length === 0 ? (
+              <EmptyFilterState
+                message={
+                  normalizedQuery
+                    ? `No local stories match “${query.trim()}” with the current filters.`
+                    : 'No stories match that combination of adventure and walking time.'
+                }
+                resetLabel={`Show all ${LOCAL_STORY_SUMMARIES.length} stories`}
+                onReset={handleResetFilters}
+              />
+            ) : (
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                {filteredStories.map((story, idx) => {
+                  const photo = getExploreMediaEntry(story.heroImageFile);
+                  const spotted = isSpotted(story.id);
+                  const comparisonPairIds = findComparisonIdsForLandmark(story.landmarkId);
+                  const hasMultipleComparisonPairs = comparisonPairIds.length > 1;
+                  const isLeadCard =
+                    idx === 0 && filteredStories.length >= 4 && filteredStories.length % 3 === 1;
+                  return (
+                    <article
+                      key={story.id}
+                      data-lead-story={isLeadCard ? 'true' : undefined}
+                      className={`relative bg-white rounded-2xl border border-border-hairline overflow-hidden shadow-card hover:shadow-floating hover:border-border-interactive transition-[border-color,box-shadow] flex flex-col group has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-blue-brick ${
+                        isLeadCard ? 'sm:col-span-2 lg:col-span-3 lg:flex-row' : ''
+                      }`}
+                    >
+                      {photo &&
+                        (() => {
+                          const useMatte = shouldUseExploreCardMatte(photo.variant);
+                          return (
+                            <div
+                              data-explore-media-mode={useMatte ? 'matte' : 'cover'}
+                              className={`relative w-full overflow-hidden shrink-0 ${
+                                useMatte ? 'bg-surface-muted/80' : 'bg-ink-primary'
+                              } ${
+                                isLeadCard
+                                  ? 'aspect-[4/3] lg:w-1/2 lg:aspect-auto lg:min-h-[320px]'
+                                  : 'aspect-[4/3]'
+                              }`}
+                            >
+                              <ResponsivePicture
+                                file={photo.file}
+                                alt={photo.alt}
+                                variant={photo.variant}
+                                mode={isLeadCard ? 'display' : 'thumbnail'}
+                                sizes={
+                                  isLeadCard
+                                    ? '(min-width: 1024px) 576px, (min-width: 640px) 96vw, 96vw'
+                                    : '(min-width: 1024px) 380px, (min-width: 640px) 48vw, 96vw'
+                                }
+                                width={photo.variant?.width ?? 640}
+                                height={photo.variant?.height ?? 480}
+                                loading="lazy"
+                                decoding="async"
+                                pictureClassName={
+                                  useMatte
+                                    ? 'flex items-center justify-center w-full h-full p-2'
+                                    : 'block w-full h-full'
+                                }
+                                className={
+                                  useMatte
+                                    ? 'max-w-full max-h-full w-auto h-auto object-contain group-hover:scale-[1.02] transition-transform duration-300 motion-reduce:transform-none'
+                                    : 'w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300 motion-reduce:transform-none'
+                                }
+                              />
+                              {!useMatte && (
+                                <div
+                                  aria-hidden="true"
+                                  data-testid="explore-card-scrim"
+                                  className="absolute inset-x-0 bottom-0 h-20 bg-linear-to-t from-black/70 to-transparent"
+                                />
+                              )}
+                              <span
+                                className={`absolute top-3 left-3 inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold tabular-nums ${
+                                  useMatte
+                                    ? 'bg-paper-bg/95 text-ink-primary border border-border-hairline shadow-card'
+                                    : 'bg-black/70 text-white backdrop-blur-xs border border-white/15'
+                                }`}
+                              >
+                                <Images
+                                  className={`w-3 h-3 ${
+                                    useMatte ? 'text-potteries-brick' : 'text-[#F4D39E]'
+                                  }`}
+                                  aria-hidden="true"
+                                />
+                                <span>{story.plateCount} plates</span>
+                              </span>
+                              {spotted && (
+                                <span className="absolute top-3 right-3 inline-flex items-center px-2.5 py-1 rounded-full bg-[#3E5C45] text-white text-xs font-semibold shadow-card border border-white/25">
+                                  <span>Spotted ✓</span>
+                                </span>
+                              )}
+                              <span
+                                className={`absolute bottom-3 left-3 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold tabular-nums ${
+                                  useMatte
+                                    ? 'bg-paper-bg/95 text-ink-primary border border-border-hairline shadow-card'
+                                    : 'bg-black/70 text-white backdrop-blur-xs'
+                                }`}
+                              >
+                                <Footprints
+                                  className={`w-3.5 h-3.5 ${
+                                    useMatte ? 'text-potteries-brick' : 'text-[#F4D39E]'
+                                  }`}
+                                  aria-hidden="true"
+                                />
+                                <span>{story.walk.shortLabel}</span>
+                              </span>
+                              <span
+                                className={`absolute bottom-3 right-3 px-2.5 py-1 rounded-full text-xs font-semibold tabular-nums ${
+                                  useMatte
+                                    ? 'bg-paper-bg/95 text-ink-primary border border-border-hairline shadow-card'
+                                    : 'bg-white/90 text-ink-primary'
+                                }`}
+                              >
+                                {story.era}
+                              </span>
+                            </div>
+                          );
+                        })()}
+
+                      <div
+                        className={`flex-1 flex flex-col gap-2.5 ${
+                          isLeadCard ? 'p-5 sm:p-6 lg:p-8' : 'p-4 sm:p-5'
+                        }`}
+                      >
+                        <h3
+                          className={`font-bold text-ink-primary leading-snug group-hover:text-potteries-brick transition-colors ${
+                            isLeadCard ? 'text-xl sm:text-2xl' : 'text-xl'
+                          }`}
+                        >
+                          <button
+                            type="button"
+                            onClick={() => onOpenStory(story.id, filteredStoryIds)}
+                            className="text-left cursor-pointer focus:outline-none after:content-[''] after:absolute after:inset-0"
+                          >
+                            {story.title}
+                            <span className="sr-only"> — Read story</span>
+                          </button>
+                        </h3>
+                        <p className="text-copy-secondary text-ink-secondary">{story.hook}</p>
+                        <div className="mt-auto pt-3 flex flex-wrap items-center justify-between gap-2">
+                          <span
+                            aria-hidden="true"
+                            className="inline-flex items-center gap-1.5 text-sm font-semibold text-potteries-brick"
+                          >
+                            <span>Read story</span>
+                            <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
+                          </span>
+                          {comparisonPairIds.length > 0 && onJumpToCompare && (
+                            <div className="relative z-10 flex flex-wrap items-center gap-1.5">
+                              {comparisonPairIds.map((pairId) => (
+                                <button
+                                  key={pairId}
+                                  type="button"
+                                  onClick={(e) => {
+                                    e.stopPropagation();
+                                    onJumpToCompare(pairId);
+                                  }}
+                                  className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[40px] rounded-xl bg-paper-bg text-[#1F4E5F] border border-control-border hover:bg-surface-muted hover:border-[#1F4E5F] text-xs font-semibold cursor-pointer transition-colors"
+                                >
+                                  <Columns2 className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                                  <span>
+                                    {hasMultipleComparisonPairs
+                                      ? `Compare: ${getComparisonPairLabel(pairId)}`
+                                      : 'Compare Then & Now'}
+                                  </span>
+                                </button>
+                              ))}
+                            </div>
+                          )}
+                        </div>
+                      </div>
+                    </article>
+                  );
+                })}
               </div>
-            </li>
-          ))}
-        </ul>
+            )}
+          </section>
 
-        {VIDEOS_COUNT > FEATURED_VIDEOS.length && (
-          <div className="text-center pt-1 space-y-2.5">
-            {filmsLoadError && (
-              <div
-                role="alert"
-                className="mx-auto max-w-md rounded-xl border border-potteries-brick/35 bg-paper-bg px-3.5 py-2.5 text-xs text-ink-primary flex flex-wrap items-center justify-between gap-2 text-left"
-              >
-                <span>Could not load the full film list. Check your connection and try again.</span>
+          {/* Curated Archival & Local Films Strip */}
+          <section
+            aria-labelledby="explore-films-heading"
+            className="explore-below-fold-section explore-films-section bg-white rounded-2xl border border-border-hairline p-5 sm:p-6 space-y-4 shadow-card"
+          >
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="flex items-center gap-2.5">
+                <span className="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-potteries-brick/10 text-potteries-brick">
+                  <Film className="w-5 h-5" aria-hidden="true" />
+                </span>
+                <div>
+                  <h2
+                    id="explore-films-heading"
+                    className="text-xl font-bold text-ink-primary leading-tight"
+                  >
+                    Watch Local &amp; Archive Films
+                  </h2>
+                  <p className="text-copy-secondary text-ink-secondary">
+                    Vintage Potteries newsreels and local walking tours ({VIDEOS_COUNT} films)
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              {visibleFilms.map((video) => (
+                <li
+                  key={video.url}
+                  className="p-4 rounded-2xl bg-paper-bg border border-border-hairline hover:border-border-interactive transition-colors flex flex-col justify-between gap-2"
+                >
+                  <div className="space-y-1">
+                    <a
+                      href={video.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="min-h-[24px] py-0.5 text-copy-value font-semibold text-ink-primary hover:text-potteries-brick inline-flex items-start gap-1.5 leading-snug"
+                    >
+                      <span>{video.title}</span>
+                      <ExternalLink
+                        className="w-3.5 h-3.5 shrink-0 mt-0.5 text-potteries-brick"
+                        aria-hidden="true"
+                      />
+                      <span className="sr-only"> (opens in new tab)</span>
+                    </a>
+                    <p className="text-copy-secondary font-medium text-potteries-brick">
+                      {video.channel}
+                    </p>
+                    <p className="text-copy-secondary text-ink-secondary">{video.description}</p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+
+            {VIDEOS_COUNT > FEATURED_VIDEOS.length && (
+              <div className="text-center pt-1 space-y-2.5">
+                {filmsLoadError && (
+                  <div
+                    role="alert"
+                    className="mx-auto max-w-md rounded-xl border border-potteries-brick/35 bg-paper-bg px-3.5 py-2.5 text-xs text-ink-primary flex flex-wrap items-center justify-between gap-2 text-left"
+                  >
+                    <span>
+                      Could not load the full film list. Check your connection and try again.
+                    </span>
+                    <button
+                      type="button"
+                      onClick={loadAllFilms}
+                      className="inline-flex items-center px-3 py-1.5 min-h-[36px] rounded-lg text-xs font-semibold bg-potteries-brick text-white hover:bg-potteries-brick-hover transition-colors cursor-pointer shrink-0"
+                    >
+                      Retry
+                    </button>
+                  </div>
+                )}
                 <button
                   type="button"
-                  onClick={loadAllFilms}
-                  className="inline-flex items-center px-3 py-1.5 min-h-[36px] rounded-lg text-xs font-semibold bg-potteries-brick text-white hover:bg-potteries-brick-hover transition-colors cursor-pointer shrink-0"
+                  disabled={isLoadingAllFilms}
+                  aria-busy={isLoadingAllFilms || undefined}
+                  onClick={handleToggleAllFilms}
+                  className="inline-flex items-center gap-1.5 px-4 py-2.5 min-h-[44px] rounded-full bg-paper-bg text-ink-primary border border-control-border hover:bg-surface-muted disabled:opacity-60 disabled:cursor-wait text-xs font-semibold cursor-pointer"
                 >
-                  Retry
+                  <span>
+                    {isLoadingAllFilms
+                      ? 'Loading films…'
+                      : showAllFilms
+                        ? 'Show fewer films'
+                        : `Show all ${VIDEOS_COUNT} films`}
+                  </span>
                 </button>
               </div>
             )}
-            <button
-              type="button"
-              disabled={isLoadingAllFilms}
-              aria-busy={isLoadingAllFilms || undefined}
-              onClick={handleToggleAllFilms}
-              className="inline-flex items-center gap-1.5 px-4 py-2.5 min-h-[44px] rounded-full bg-paper-bg text-ink-primary border border-control-border hover:bg-surface-muted disabled:opacity-60 disabled:cursor-wait text-xs font-semibold cursor-pointer"
-            >
-              <span>
-                {isLoadingAllFilms
-                  ? 'Loading films…'
-                  : showAllFilms
-                    ? 'Show fewer films'
-                    : `Show all ${VIDEOS_COUNT} films`}
-              </span>
-            </button>
-          </div>
-        )}
-      </section>
+          </section>
+        </>
+      )}
     </div>
   );
 }

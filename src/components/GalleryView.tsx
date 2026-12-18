@@ -51,7 +51,12 @@ import {
 } from '../utils/galleryFilters';
 import type { HashGalleryViewMode, HashImageCompareMode } from '../utils/hashState';
 import { shouldUseArchivalMatte } from '../utils/mediaFraming';
-import { useSavedCollection } from '../utils/savedCollection';
+import {
+  toggleSavedPlate,
+  useIsSavedItem,
+  useSavedKindCount,
+  useSavedKindSet,
+} from '../utils/savedCollection';
 import { matchesGalleryQuery, normalizeQuery } from '../utils/searchPredicates';
 import { PrintModeContext } from './CitationList';
 import { EmptyFilterState } from './EmptyFilterState';
@@ -118,6 +123,34 @@ interface GalleryViewProps {
   onResetFilters?: () => void;
 }
 
+function SavedPlatesCountLabel() {
+  const count = useSavedKindCount('plate');
+  return <span>Saved only ({count})</span>;
+}
+
+function PlateSaveButton({ file, caption }: { file: string; caption: string }) {
+  const saved = useIsSavedItem('plate', file);
+  return (
+    <button
+      type="button"
+      aria-pressed={saved}
+      onClick={(e) => {
+        e.stopPropagation();
+        toggleSavedPlate(file);
+      }}
+      className={`inline-flex items-center gap-1 px-2 sm:px-1.5 py-1 min-h-[44px] sm:min-h-[30px] rounded-md border text-xs font-semibold whitespace-nowrap cursor-pointer transition-colors ${
+        saved
+          ? 'bg-potteries-brick text-white border-potteries-brick'
+          : 'bg-paper-bg text-ink-primary border-control-border hover:bg-surface-muted'
+      }`}
+    >
+      <Bookmark className="w-3 h-3 shrink-0" aria-hidden="true" />
+      <span>{saved ? 'Saved' : 'Save'}</span>
+      <span className="sr-only"> {caption}</span>
+    </button>
+  );
+}
+
 const GalleryView = memo(function GalleryView({
   category,
   onCategoryChange,
@@ -154,7 +187,6 @@ const GalleryView = memo(function GalleryView({
   onResetFilters,
 }: GalleryViewProps) {
   const isPrinting = useContext(PrintModeContext);
-  const { plateSet, isPlateSaved, togglePlate } = useSavedCollection();
   const galleryId = useId();
   const [internalCategory, setInternalCategory] = useState<'All' | GalleryCategory>('All');
   const [internalComparePairId, setInternalComparePairId] = useState<string | null>(null);
@@ -199,6 +231,7 @@ const GalleryView = memo(function GalleryView({
   const licenceTier = controlledLicenceTier ?? internalLicenceTier;
   const geoOnly = controlledGeoOnly ?? internalGeoOnly;
   const savedOnly = controlledSavedOnly ?? internalSavedOnly;
+  const plateSet = useSavedKindSet('plate', savedOnly);
   const eraFacet = controlledEraFacet ?? internalEraFacet;
   const selectedDecade = controlledDecade !== undefined ? controlledDecade : internalDecade;
   const rawSelectedSource = controlledSource !== undefined ? controlledSource : internalSource;
@@ -611,7 +644,7 @@ const GalleryView = memo(function GalleryView({
                     }`}
                   >
                     <Bookmark className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                    <span>Saved only ({plateSet.size})</span>
+                    <SavedPlatesCountLabel />
                   </button>
 
                   <ExportMenu
@@ -1055,23 +1088,7 @@ const GalleryView = memo(function GalleryView({
                     </div>
                     {!isPrinting && (
                       <div className="print-hidden relative z-10 mt-auto pt-2 border-t border-border-hairline/80 flex flex-wrap sm:flex-nowrap items-center gap-1.5 sm:gap-1 min-h-[36px] sm:min-h-[34px]">
-                        <button
-                          type="button"
-                          aria-pressed={isPlateSaved(item.file)}
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            togglePlate(item.file);
-                          }}
-                          className={`inline-flex items-center gap-1 px-2 sm:px-1.5 py-1 min-h-[44px] sm:min-h-[30px] rounded-md border text-xs font-semibold whitespace-nowrap cursor-pointer transition-colors ${
-                            isPlateSaved(item.file)
-                              ? 'bg-potteries-brick text-white border-potteries-brick'
-                              : 'bg-paper-bg text-ink-primary border-control-border hover:bg-surface-muted'
-                          }`}
-                        >
-                          <Bookmark className="w-3 h-3 shrink-0" aria-hidden="true" />
-                          <span>{isPlateSaved(item.file) ? 'Saved' : 'Save'}</span>
-                          <span className="sr-only"> {item.caption}</span>
-                        </button>
+                        <PlateSaveButton file={item.file} caption={item.caption} />
                         {comparisonMatch && (
                           <button
                             type="button"

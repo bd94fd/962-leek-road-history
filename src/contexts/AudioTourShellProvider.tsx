@@ -1,8 +1,15 @@
 import { lazy, type ReactNode, Suspense, useCallback, useMemo, useRef, useState } from 'react';
 import type { EnrichedLocalStory } from '../data/localStories';
 import {
+  AudioTourActionsContext,
+  type AudioTourActionsContextValue,
   AudioTourContext,
   type AudioTourContextValue,
+  type AudioTourControllerBundle,
+  AudioTourPlaybackContext,
+  type AudioTourPlaybackContextValue,
+  AudioTourProgressContext,
+  type AudioTourProgressContextValue,
   isSpeechSynthesisSupported,
 } from './audioTourTypes';
 
@@ -34,15 +41,20 @@ const LazyAudioTourEngine = lazy(() =>
   import('./AudioTourContext').then((mod) => ({ default: mod.AudioTourEngine }))
 );
 
+const IDLE_PROGRESS_VALUE: AudioTourProgressContextValue = {
+  currentSegmentIndex: 0,
+  totalSegments: 0,
+};
+
 /**
  * Lightweight root audio tour shell mounted around `<App />`.
  *
- * Keeps `<AudioTourContext.Provider>` mounted at a stable tree position (so `<App />`
- * never remounts when audio starts) while deferring the full `AudioTourContext.tsx`
- * playback engine until a visitor starts or configures audio playback.
+ * Keeps `<AudioTourContext.Provider>` and its split providers mounted at a stable tree
+ * position (so `<App />` never remounts when audio starts) while deferring the full
+ * `AudioTourContext.tsx` playback engine until a visitor starts or configures audio playback.
  */
 export function AudioTourShellProvider({ children }: { children: ReactNode }) {
-  const [controller, setController] = useState<AudioTourContextValue | null>(null);
+  const [controller, setController] = useState<AudioTourControllerBundle | null>(null);
   const [engineRequested, setEngineRequested] = useState(false);
   const pendingActionsRef = useRef<PendingAudioAction[]>([]);
   const advanceListenerRef = useRef<((storyId: string) => void) | null>(null);
@@ -54,21 +66,9 @@ export function AudioTourShellProvider({ children }: { children: ReactNode }) {
 
   const speechAvailable = isSpeechSynthesisSupported();
 
-  const idleProxyValue = useMemo<AudioTourContextValue>(
+  const idleActionsValue = useMemo<AudioTourActionsContextValue>(
     () => ({
       speechAvailable,
-      isPlaying: false,
-      isPaused: false,
-      speechRate: 1,
-      currentSegmentIndex: 0,
-      totalSegments: 0,
-      speechError: null,
-      activeStory: null,
-      activeGuidedStop: null,
-      queueStoryIds: [],
-      autoAdvance: false,
-      hasPrev: false,
-      hasNext: false,
       playStory: (story, queueIds, startIndex) => {
         enqueueAction({ type: 'playStory', story, queueIds, startIndex });
       },
@@ -107,18 +107,50 @@ export function AudioTourShellProvider({ children }: { children: ReactNode }) {
     [enqueueAction, speechAvailable]
   );
 
+  const idlePlaybackValue = useMemo<AudioTourPlaybackContextValue>(
+    () => ({
+      speechAvailable,
+      isPlaying: false,
+      isPaused: false,
+      speechRate: 1,
+      speechError: null,
+      activeStory: null,
+      activeGuidedStop: null,
+      queueStoryIds: [],
+      autoAdvance: false,
+      hasPrev: false,
+      hasNext: false,
+    }),
+    [speechAvailable]
+  );
+
+  const idleCombinedValue = useMemo<AudioTourContextValue>(
+    () => ({
+      ...idleActionsValue,
+      ...idlePlaybackValue,
+      ...IDLE_PROGRESS_VALUE,
+    }),
+    [idleActionsValue, idlePlaybackValue]
+  );
+
   return (
-    <AudioTourContext.Provider value={controller ?? idleProxyValue}>
-      {engineRequested && (
-        <Suspense fallback={null}>
-          <LazyAudioTourEngine
-            onControllerChange={setController}
-            pendingActionsRef={pendingActionsRef}
-            initialAdvanceListenerRef={advanceListenerRef}
-          />
-        </Suspense>
-      )}
-      {children}
-    </AudioTourContext.Provider>
+    <AudioTourActionsContext.Provider value={controller?.actions ?? idleActionsValue}>
+      <AudioTourPlaybackContext.Provider value={controller?.playback ?? idlePlaybackValue}>
+        <AudioTourProgressContext.Provider value={controller?.progress ?? IDLE_PROGRESS_VALUE}>
+          <AudioTourContext.Provider value={controller?.combined ?? idleCombinedValue}>
+            {engineRequested && (
+              <Suspense fallback={null}>
+                <LazyAudioTourEngine
+                  onControllerChange={setController}
+                  pendingActionsRef={pendingActionsRef}
+                  initialAdvanceListenerRef={advanceListenerRef}
+                />
+              </Suspense>
+            )}
+            {children}
+          </AudioTourContext.Provider>
+        </AudioTourProgressContext.Provider>
+      </AudioTourPlaybackContext.Provider>
+    </AudioTourActionsContext.Provider>
   );
 }

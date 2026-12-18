@@ -11,6 +11,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import zlib from 'node:zlib';
+import { hydrateImageVariantsMap } from './lib/image-variant-hydration.mjs';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 const DEFAULT_DIST_DIR = path.join(ROOT, 'dist');
@@ -21,6 +22,91 @@ const RAW_IMAGE_EXTENSIONS = new Set(['.png', '.jpg', '.jpeg']);
 const OPTIMIZED_EXTENSIONS = new Set(['.webp', '.avif']);
 export const MAX_INITIAL_JS_GZIP_BYTES = 130_000;
 export const MAX_INSTALL_PRECACHE_GZIP_BYTES = 160 * 1024;
+export const MAX_PRERENDER_HTML_RAW_BYTES = 35_000;
+export const MAX_PRERENDER_HTML_GZIP_BYTES = 7_000;
+const FORBIDDEN_PRERENDER_BELOW_FOLD_HEADINGS = [
+  'Walking Adventures',
+  'Stories Around Every Corner',
+  'Watch Local &amp; Archive Films',
+  'Watch Local & Archive Films',
+];
+const STATIC_CHUNK_CLOSURE_GUARDS = [
+  {
+    chunkPrefix: 'SourcesTab-',
+    label: 'SourcesTab',
+    forbiddenMarkers: [
+      {
+        name: 'imageManifest / galleryData',
+        marker: 'bfa_1931_epw036108_hanley_park_caldon_canal.jpg',
+        hint: 'keep SourcesTab on static sourceBacklinks.json without importing gallery/imageManifest',
+      },
+      {
+        name: 'localStories / mapData',
+        marker: 'Trent Terrace, Bucknall',
+        chunkPrefix: 'localStories-',
+        hint: 'keep SourcesTab decoupled from localStories and mapData',
+      },
+      {
+        name: 'checklistData',
+        chunkPrefix: 'checklistData-',
+        hint: 'keep SourcesTab decoupled from checklistData',
+      },
+    ],
+  },
+  {
+    chunkPrefix: 'SavedCollectionDrawer-',
+    label: 'SavedCollectionDrawer',
+    forbiddenMarkers: [
+      {
+        name: 'galleryData / imageManifest',
+        marker: 'bfa_1931_epw036108_hanley_park_caldon_canal.jpg',
+        hint: 'dynamically import galleryData in SavedCollectionDrawer only when plate items are saved',
+      },
+      {
+        name: 'comparisonPairs',
+        marker: 'Bert Bentley’s October 1964 documentary view along the east-side frontage',
+        hint: 'dynamically import comparisonPairs in SavedCollectionDrawer only when comparisons are saved',
+      },
+      {
+        name: 'sources',
+        marker: 'GRO Marriage Certificate',
+        hint: 'dynamically import sources in SavedCollectionDrawer only when sources are saved',
+      },
+    ],
+  },
+  {
+    chunkPrefix: 'HistoricMapTab-',
+    label: 'HistoricMapTab',
+    forbiddenMarkers: [
+      {
+        name: 'sources',
+        marker: 'GRO Marriage Certificate',
+        hint: 'resolve sources lazily via CitationList/lazySources instead of static sources import',
+      },
+      {
+        name: 'galleryData / imageVariants',
+        marker: 'leek962_rear_yard_2025.jpg',
+        hint: 'use scoped mapPlatesIndex instead of full galleryData/imageManifest',
+      },
+    ],
+  },
+  {
+    chunkPrefix: 'TimelineTab-',
+    label: 'TimelineTab',
+    forbiddenMarkers: [
+      {
+        name: 'sources',
+        marker: 'GRO Marriage Certificate',
+        hint: 'resolve sources lazily via CitationList/lazySources instead of static sources import',
+      },
+      {
+        name: 'galleryData / imageVariants',
+        marker: 'leek962_rear_yard_2025.jpg',
+        hint: 'use scoped timelineSpatialPlatesIndex instead of full galleryData/imageManifest',
+      },
+    ],
+  },
+];
 const FORBIDDEN_EAGER_COMPARISON_MARKERS = [
   'Bert Bentley’s October 1964 documentary view along the east-side frontage',
   'Bucknall & Leek Road Cartography (1883 vs 2026)',
@@ -89,7 +175,8 @@ function normalizeSwCacheVersion(swContent) {
 }
 
 function collectExpectedOptimizedFiles(imageVariantsPath) {
-  const variantsMap = JSON.parse(fs.readFileSync(imageVariantsPath, 'utf8'));
+  const rawVariantsMap = JSON.parse(fs.readFileSync(imageVariantsPath, 'utf8'));
+  const variantsMap = hydrateImageVariantsMap(rawVariantsMap);
   const expected = new Set();
   for (const variant of Object.values(variantsMap)) {
     if (!variant || typeof variant !== 'object') continue;
@@ -188,6 +275,34 @@ function extractInitialJsAssets(indexHtml) {
   return [...new Set(jsUrls)];
 }
 
+function extractStaticImportSpecifiers(jsContent) {
+  const imports = [];
+  const staticImportRegex = /\bimport\s*(?:[^"'`]*?\s+from\s*)?["'](\.\/[^"']+\.js)["']/g;
+  for (const match of jsContent.matchAll(staticImportRegex)) {
+    imports.push(match[1].replace(/^\.\//, ''));
+  }
+  return imports;
+}
+
+function collectStaticChunkClosure(assetsDir, entryFileName) {
+  const visited = new Set();
+  const queue = [entryFileName];
+  while (queue.length > 0) {
+    const fileName = queue.shift();
+    if (!fileName || visited.has(fileName)) continue;
+    const fullPath = path.join(assetsDir, fileName);
+    if (!fs.existsSync(fullPath) || !fs.statSync(fullPath).isFile()) continue;
+    visited.add(fileName);
+    const content = fs.readFileSync(fullPath, 'utf8');
+    for (const dep of extractStaticImportSpecifiers(content)) {
+      if (!visited.has(dep)) {
+        queue.push(dep);
+      }
+    }
+  }
+  return [...visited];
+}
+
 function extractIndexStylesheetAssets(indexHtml) {
   const cssUrls = [];
   const stylesheetRegex =
@@ -253,6 +368,25 @@ export function verifyDistDirectory({
           `dist/index.html contains ${inlineScripts.length} inline <script> tag(s), violating strict CSP (script-src 'self').`
         );
       }
+      const htmlRawBytes = Buffer.byteLength(indexHtml, 'utf8');
+      const htmlGzipBytes = zlib.gzipSync(Buffer.from(indexHtml, 'utf8')).byteLength;
+      if (htmlRawBytes > MAX_PRERENDER_HTML_RAW_BYTES) {
+        errors.push(
+          `dist/index.html raw size (${(htmlRawBytes / 1000).toFixed(2)} kB) exceeds ${(MAX_PRERENDER_HTML_RAW_BYTES / 1000).toFixed(0)} kB prerender budget.`
+        );
+      }
+      if (htmlGzipBytes > MAX_PRERENDER_HTML_GZIP_BYTES) {
+        errors.push(
+          `dist/index.html gzipped size (${(htmlGzipBytes / 1000).toFixed(2)} kB) exceeds ${(MAX_PRERENDER_HTML_GZIP_BYTES / 1000).toFixed(0)} kB prerender budget.`
+        );
+      }
+      for (const heading of FORBIDDEN_PRERENDER_BELOW_FOLD_HEADINGS) {
+        if (indexHtml.includes(heading)) {
+          errors.push(
+            `dist/index.html prerendered below-fold Explore section "${heading}"; defer below-fold sections until post-hydration.`
+          );
+        }
+      }
     }
     const localAssets = extractLocalIndexHtmlAssets(indexHtml);
     for (const assetUrl of localAssets) {
@@ -304,6 +438,35 @@ export function verifyDistDirectory({
       errors.push(
         `Initial JS gzipped size (${(initialJsGzipBytes / 1000).toFixed(2)} kB across ${initialJsAssets.length} chunk(s)) exceeds the ${(maxInitialJsGzipBytes / 1000).toFixed(0)} kB budget.`
       );
+    }
+
+    const assetsDir = path.join(distDir, 'assets');
+    if (fs.existsSync(assetsDir) && fs.statSync(assetsDir).isDirectory()) {
+      const assetFiles = fs.readdirSync(assetsDir).filter((file) => file.endsWith('.js'));
+      for (const guard of STATIC_CHUNK_CLOSURE_GUARDS) {
+        const entryChunk = assetFiles.find((file) => file.startsWith(guard.chunkPrefix));
+        if (!entryChunk) continue;
+        const closureFiles = collectStaticChunkClosure(assetsDir, entryChunk);
+        for (const check of guard.forbiddenMarkers) {
+          for (const chunkFile of closureFiles) {
+            if (check.chunkPrefix && chunkFile.startsWith(check.chunkPrefix)) {
+              errors.push(
+                `${guard.label} static chunk closure (${entryChunk}) pulled in ${check.name} (${chunkFile}); ${check.hint}.`
+              );
+              break;
+            }
+            if (check.marker) {
+              const content = fs.readFileSync(path.join(assetsDir, chunkFile), 'utf8');
+              if (content.includes(check.marker)) {
+                errors.push(
+                  `${guard.label} static chunk closure (${entryChunk} -> ${chunkFile}) leaked ${check.name}; ${check.hint}.`
+                );
+                break;
+              }
+            }
+          }
+        }
+      }
     }
   }
 

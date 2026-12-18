@@ -264,15 +264,15 @@ export async function validateAndNormalizeImageBuffer(
         withoutEnlargement: true,
       });
     }
-    outBuffer =
+    const encoded =
       resolvedFormat === 'png'
-        ? await pipeline.png().toBuffer()
-        : await pipeline.jpeg({ quality: jpegQuality, mozjpeg: true }).toBuffer();
-    if (needsResize) {
-      const outMeta = await sharp(outBuffer, { limitInputPixels }).metadata();
-      finalWidth = outMeta.width ?? finalWidth;
-      finalHeight = outMeta.height ?? finalHeight;
-    }
+        ? await pipeline.png().toBuffer({ resolveWithObject: true })
+        : await pipeline
+            .jpeg({ quality: jpegQuality, mozjpeg: true })
+            .toBuffer({ resolveWithObject: true });
+    outBuffer = encoded.data;
+    finalWidth = encoded.info.width ?? finalWidth;
+    finalHeight = encoded.info.height ?? finalHeight;
   }
 
   await fs.promises.writeFile(outputPath, outBuffer);

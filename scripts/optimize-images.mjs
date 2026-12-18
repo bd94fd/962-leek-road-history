@@ -4,6 +4,7 @@ import os from 'node:os';
 import path from 'node:path';
 import sharp from 'sharp';
 import { mapWithConcurrency } from './lib/concurrency.mjs';
+import { compactImageVariantsMap } from './lib/image-variant-hydration.mjs';
 import { resolveSafeAssetPath } from './lib/safe-asset-path.mjs';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
@@ -911,11 +912,16 @@ export async function optimizeImages(options = {}) {
     }
   }
 
-  // Deterministic sorted output for src/data/imageVariants.json
+  // Deterministic sorted output for src/data/imageVariants.json (compact hash-only format)
   const sortedVariants = Object.fromEntries(
     Object.entries(variants).sort(([a], [b]) => a.localeCompare(b))
   );
-  await fs.promises.writeFile(variantsPath, `${JSON.stringify(sortedVariants, null, 2)}\n`, 'utf8');
+  const compactSortedVariants = compactImageVariantsMap(sortedVariants);
+  await fs.promises.writeFile(
+    variantsPath,
+    `${JSON.stringify(compactSortedVariants, null, 2)}\n`,
+    'utf8'
+  );
 
   if (!sortedVariants[heroFile]) {
     throw new Error(`Hero image "${heroFile}" not found in manifest`);

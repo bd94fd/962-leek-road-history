@@ -61,7 +61,7 @@ describe('Wave 53 — Visual Craftsmanship & Product Excellence', () => {
     expect(readSavedCollection().plates).toHaveLength(2);
 
     // First click reveals inline confirmation rather than immediately wiping saved items
-    await user.click(screen.getByRole('button', { name: /^Clear$/i }));
+    await user.click(await screen.findByRole('button', { name: /^Clear$/i }));
     expect(readSavedCollection().plates).toHaveLength(2);
     expect(screen.getByRole('button', { name: /^Confirm$/i })).toBeTruthy();
 

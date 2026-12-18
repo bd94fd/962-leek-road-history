@@ -1,8 +1,11 @@
+import { hydrateImageVariantsMap, type RawImageVariantEntry } from '../utils/imageVariantHydration';
 import imageManifest from './imageManifest.json';
 import imageVariants from './imageVariants.json';
-import type { GalleryItem, ImageVariant } from './types';
+import type { GalleryItem } from './types';
 
-const variantsMap = imageVariants as Record<string, ImageVariant>;
+const variantsMap = hydrateImageVariantsMap(
+  imageVariants as unknown as Record<string, RawImageVariantEntry>
+);
 
 export const GALLERY_ITEMS: GalleryItem[] = (imageManifest as GalleryItem[]).map((item) => ({
   ...item,

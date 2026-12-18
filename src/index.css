@@ -481,9 +481,25 @@ dialog.lightbox-dialog[open]::backdrop {
     content-visibility: auto;
     contain-intrinsic-size: auto 360px;
   }
+
+  .explore-adventures-section {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 480px;
+  }
+
+  .explore-stories-section {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 1800px;
+  }
+
+  .explore-films-section {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 420px;
+  }
 }
 
-.print-section .gallery-card {
+.print-section .gallery-card,
+.print-section .explore-below-fold-section {
   content-visibility: visible;
   contain-intrinsic-size: none;
 }
@@ -544,7 +560,8 @@ dialog.lightbox-dialog[open]::backdrop {
     break-after: avoid;
   }
 
-  .gallery-card {
+  .gallery-card,
+  .explore-below-fold-section {
     content-visibility: visible;
     contain-intrinsic-size: none;
   }

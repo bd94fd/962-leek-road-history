@@ -550,6 +550,7 @@ describe('Wave 8 UI components', () => {
     expect(screen.getByText(`1 / ${CHECKLIST.length} completed`)).toBeTruthy();
     const noteBox = screen.getAllByLabelText(/Research notes/i)[0];
     await user.type(noteBox, 'Requested copy');
+    fireEvent.blur(noteBox);
     const stored = JSON.parse(localStorage.getItem('leek962-checklist') ?? '{}');
     expect(stored.version).toBe(2);
     expect(stored.notes[CHECKLIST[0].id]).toBe('Requested copy');

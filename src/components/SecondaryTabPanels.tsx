@@ -40,7 +40,7 @@ interface RetryHandle {
 export interface SecondaryTabPanelsProps {
   urlState: CanonicalUrlState;
   urlStateRef: MutableRefObject<CanonicalUrlState>;
-  lightboxFile: string | null;
+  lightboxFileRef: MutableRefObject<string | null>;
   commitUrlState: (
     patch: Partial<CanonicalUrlState>,
     historyMode?: 'push' | 'replace' | 'none'
@@ -78,7 +78,7 @@ export interface SecondaryTabPanelsProps {
 export default function SecondaryTabPanels({
   urlState,
   urlStateRef,
-  lightboxFile,
+  lightboxFileRef,
   commitUrlState,
   showingHouse,
   activeHouseSubTab,
@@ -111,9 +111,9 @@ export default function SecondaryTabPanels({
 
   const handleGalleryCategoryChange = useCallback(
     (cat: 'All' | GalleryCategory) => {
-      commitUrlState({ cat, img: lightboxFile }, 'push');
+      commitUrlState({ cat, img: lightboxFileRef.current }, 'push');
     },
-    [lightboxFile, commitUrlState]
+    [lightboxFileRef, commitUrlState]
   );
 
   const handleGalleryCompareChange = useCallback(
@@ -124,57 +124,57 @@ export default function SecondaryTabPanels({
           cmode: pairId ? urlStateRef.current.cmode : 'wipe',
           cb: pairId ? Math.max(0, Math.floor(indices?.beforeIndex ?? 0)) : 0,
           ca: pairId ? Math.max(0, Math.floor(indices?.afterIndex ?? 0)) : 0,
-          img: lightboxFile,
+          img: lightboxFileRef.current,
         },
         'push'
       );
     },
-    [lightboxFile, commitUrlState, urlStateRef]
+    [lightboxFileRef, commitUrlState, urlStateRef]
   );
 
   const handleGalleryCompareModeChange = useCallback(
     (cmode: HashImageCompareMode) => {
-      commitUrlState({ cmode, img: lightboxFile }, 'replace');
+      commitUrlState({ cmode, img: lightboxFileRef.current }, 'replace');
     },
-    [lightboxFile, commitUrlState]
+    [lightboxFileRef, commitUrlState]
   );
 
   const handleGalleryCompareBeforeIndexChange = useCallback(
     (cb: number) => {
-      commitUrlState({ cb: Math.max(0, Math.floor(cb)), img: lightboxFile }, 'replace');
+      commitUrlState({ cb: Math.max(0, Math.floor(cb)), img: lightboxFileRef.current }, 'replace');
     },
-    [lightboxFile, commitUrlState]
+    [lightboxFileRef, commitUrlState]
   );
 
   const handleGalleryCompareAfterIndexChange = useCallback(
     (ca: number) => {
-      commitUrlState({ ca: Math.max(0, Math.floor(ca)), img: lightboxFile }, 'replace');
+      commitUrlState({ ca: Math.max(0, Math.floor(ca)), img: lightboxFileRef.current }, 'replace');
     },
-    [lightboxFile, commitUrlState]
+    [lightboxFileRef, commitUrlState]
   );
 
   const handleGalleryViewModeChange = useCallback(
     (gview: HashGalleryViewMode) => {
-      commitUrlState({ gview, img: lightboxFile }, 'push');
+      commitUrlState({ gview, img: lightboxFileRef.current }, 'push');
     },
-    [lightboxFile, commitUrlState]
+    [lightboxFileRef, commitUrlState]
   );
 
   const handleSwitchGalleryViewMode = useCallback(
     (gview: HashGalleryViewMode) => {
       commitUrlState(
-        { compare: null, cmode: 'wipe', cb: 0, ca: 0, gview, img: lightboxFile },
+        { compare: null, cmode: 'wipe', cb: 0, ca: 0, gview, img: lightboxFileRef.current },
         'push'
       );
     },
-    [lightboxFile, commitUrlState]
+    [lightboxFileRef, commitUrlState]
   );
 
   const handleGallerySavedOnlyChange = useCallback(
     (saved: boolean) => {
-      commitUrlState({ gallerySaved: saved, img: lightboxFile }, 'replace');
+      commitUrlState({ gallerySaved: saved, img: lightboxFileRef.current }, 'replace');
     },
-    [lightboxFile, commitUrlState]
+    [lightboxFileRef, commitUrlState]
   );
 
   const handleSourceTierChange = useCallback(
@@ -249,23 +249,23 @@ export default function SecondaryTabPanels({
 
   const handleGallerySortChange = useCallback(
     (sort: HashGallerySort) => {
-      commitUrlState({ sort, img: lightboxFile }, 'replace');
+      commitUrlState({ sort, img: lightboxFileRef.current }, 'replace');
     },
-    [lightboxFile, commitUrlState]
+    [lightboxFileRef, commitUrlState]
   );
 
   const handleGalleryLicenceChange = useCallback(
     (lic: HashLicenceTier) => {
-      commitUrlState({ lic, img: lightboxFile }, 'replace');
+      commitUrlState({ lic, img: lightboxFileRef.current }, 'replace');
     },
-    [lightboxFile, commitUrlState]
+    [lightboxFileRef, commitUrlState]
   );
 
   const handleGalleryGeoOnlyChange = useCallback(
     (geo: boolean) => {
-      commitUrlState({ geo, img: lightboxFile }, 'replace');
+      commitUrlState({ geo, img: lightboxFileRef.current }, 'replace');
     },
-    [lightboxFile, commitUrlState]
+    [lightboxFileRef, commitUrlState]
   );
 
   const handleGalleryEraChange = useCallback(
@@ -277,12 +277,12 @@ export default function SecondaryTabPanels({
         {
           era,
           ...(shouldClearDecade ? { decade: null } : {}),
-          img: lightboxFile,
+          img: lightboxFileRef.current,
         },
         'replace'
       );
     },
-    [lightboxFile, commitUrlState, urlStateRef]
+    [lightboxFileRef, commitUrlState, urlStateRef]
   );
 
   const handleGalleryDecadeChange = useCallback(
@@ -297,19 +297,19 @@ export default function SecondaryTabPanels({
         {
           decade,
           ...(shouldClearEra ? { era: 'All' as const } : {}),
-          img: lightboxFile,
+          img: lightboxFileRef.current,
         },
         'replace'
       );
     },
-    [lightboxFile, commitUrlState, urlStateRef]
+    [lightboxFileRef, commitUrlState, urlStateRef]
   );
 
   const handleGallerySourceChange = useCallback(
     (source: string | null) => {
-      commitUrlState({ source, img: lightboxFile }, 'replace');
+      commitUrlState({ source, img: lightboxFileRef.current }, 'replace');
     },
-    [lightboxFile, commitUrlState]
+    [lightboxFileRef, commitUrlState]
   );
 
   const handleResetGalleryFilters = useCallback(() => {
@@ -324,17 +324,17 @@ export default function SecondaryTabPanels({
         source: null,
         gallerySaved: false,
         sort: 'archive',
-        img: lightboxFile,
+        img: lightboxFileRef.current,
       },
       'replace'
     );
-  }, [lightboxFile, commitUrlState]);
+  }, [lightboxFileRef, commitUrlState]);
 
   const handleTimelineEraChange = useCallback(
     (era: HashTimelineEra) => {
-      commitUrlState({ era, img: lightboxFile }, 'replace');
+      commitUrlState({ era, img: lightboxFileRef.current }, 'replace');
     },
-    [lightboxFile, commitUrlState]
+    [lightboxFileRef, commitUrlState]
   );
 
   const HouseSubNav = houseSubNavLazy.getComponent();

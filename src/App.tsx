@@ -1,23 +1,15 @@
-import {
-  Bookmark,
-  Clock,
-  Compass,
-  House,
-  Image as ImageIcon,
-  Map as MapIcon,
-  Search,
-  X,
-} from 'lucide-react';
+import { Clock, Compass, House, Image as ImageIcon, Map as MapIcon, Search, X } from 'lucide-react';
 import { Suspense, useCallback, useEffect, useMemo, useReducer, useRef, useState } from 'react';
 import { AccessibleTabList } from './components/AccessibleTabList';
 import { ArchiveSearch } from './components/ArchiveSearch';
 import ExploreTab from './components/ExploreTab';
 import { OfflineStatusBanner } from './components/OfflineStatusBanner';
 import { PrintModeContext } from './components/PrintModeContext';
+import { SavedCollectionTrigger } from './components/SavedCollectionTrigger';
 import { SourceNavigationContext } from './components/SourceNavigationContext';
 import { TabErrorBoundary } from './components/TabErrorBoundary';
 import { AudioTourShellProvider } from './contexts/AudioTourShellProvider';
-import { useAudioTourOptional } from './contexts/audioTourTypes';
+import { useAudioTourPlaybackOptional } from './contexts/audioTourTypes';
 import { GALLERY_COUNT, SOURCES_COUNT } from './data/landingData';
 import {
   getStorySummariesForAdventure,
@@ -60,7 +52,6 @@ import { useOfflineTrailStatus } from './utils/offlineTrailStatus';
 import { useOnlineStatus } from './utils/onlineStatus';
 import { getSourceRecordId } from './utils/recordIds';
 import { createRetryableLazy } from './utils/retryableLazy';
-import { useSavedCollectionCount } from './utils/savedCollectionCount';
 
 const loadAudioTourMiniPlayer = () => import('./components/AudioTourMiniPlayer');
 const loadSecondaryTabPanels = () => import('./components/SecondaryTabPanels');
@@ -282,7 +273,7 @@ function AudioTourMiniPlayerHost({
   onOpenStory: (storyId: string, queueStoryIds: readonly string[]) => void;
   onOpenGuidedStop: (tourId: string, stopId: string, landmarkId?: string) => void;
 }) {
-  const audioTour = useAudioTourOptional();
+  const audioTour = useAudioTourPlaybackOptional();
   if (
     hidden ||
     (!audioTour?.activeStory && !audioTour?.activeGuidedStop) ||
@@ -333,7 +324,6 @@ export default function App() {
     item: focusedItemId,
     q: sectionQuery,
   } = urlState;
-  const savedCollectionCount = useSavedCollectionCount();
   const [collectionDrawerOpen, setCollectionDrawerOpen] = useState(() =>
     Boolean(initialUrlState.col)
   );
@@ -1520,12 +1510,12 @@ export default function App() {
       commitUrlState(
         {
           trail,
-          img: lightboxState?.item.file ?? null,
+          img: lightboxFileRef.current,
         },
         'push'
       );
     },
-    [lightboxState, commitUrlState]
+    [commitUrlState]
   );
 
   const handleExploreWalkChange = useCallback(
@@ -1533,12 +1523,12 @@ export default function App() {
       commitUrlState(
         {
           walk,
-          img: lightboxState?.item.file ?? null,
+          img: lightboxFileRef.current,
         },
         'push'
       );
     },
-    [lightboxState, commitUrlState]
+    [commitUrlState]
   );
 
   const handleMapStateChange = useCallback(
@@ -1727,12 +1717,12 @@ export default function App() {
       commitUrlState(
         {
           img: item.file,
-          story: storyReaderState?.storyId ?? null,
+          story: storyReaderIdRef.current,
         },
         'push'
       );
     },
-    [storyReaderState, commitUrlState]
+    [commitUrlState]
   );
 
   const closeLightbox = useCallback(() => {
@@ -1742,11 +1732,11 @@ export default function App() {
     commitUrlState(
       {
         img: null,
-        story: storyReaderState?.storyId ?? null,
+        story: storyReaderIdRef.current,
       },
       'push'
     );
-  }, [storyReaderState, commitUrlState]);
+  }, [commitUrlState]);
 
   const handleLightboxViewOnMap = useCallback(
     (landmarkId: string) => {
@@ -1876,34 +1866,11 @@ export default function App() {
 
                   {/* Compact Saved Collection Tray Trigger + Mobile Search Trigger */}
                   <div className="flex items-center gap-1.5 shrink-0 md:order-3">
-                    <button
-                      type="button"
-                      data-testid="saved-collection-trigger"
-                      aria-expanded={collectionDrawerOpen}
-                      onClick={() => setCollectionDrawerOpen(true)}
-                      className={`print-hidden relative inline-flex items-center justify-center gap-1.5 px-3 min-w-[44px] min-h-[44px] md:min-h-[38px] rounded-full border text-xs font-semibold tabular-nums transition-colors cursor-pointer ${
-                        savedCollectionCount > 0 || sharedColParam
-                          ? 'bg-potteries-brick text-white border-potteries-brick hover:bg-potteries-brick-hover'
-                          : 'bg-paper-bg text-ink-primary border-control-border hover:bg-surface-muted'
-                      }`}
-                    >
-                      <Bookmark className="w-4 h-4 shrink-0" aria-hidden="true" />
-                      <span className="sr-only sm:not-sr-only">Saved</span>{' '}
-                      <span
-                        data-testid="saved-collection-badge"
-                        className={`inline-flex items-center justify-center min-w-[20px] h-[20px] px-1.5 rounded-full text-[11px] tabular-nums font-semibold ${
-                          savedCollectionCount > 0 || sharedColParam
-                            ? 'bg-white/20 text-white'
-                            : 'bg-surface-muted text-ink-secondary'
-                        }`}
-                      >
-                        {savedCollectionCount}
-                      </span>
-                      <span className="sr-only">
-                        {' '}
-                        {savedCollectionCount === 1 ? 'item' : 'items'} in collection
-                      </span>
-                    </button>
+                    <SavedCollectionTrigger
+                      collectionDrawerOpen={collectionDrawerOpen}
+                      sharedColParam={sharedColParam}
+                      onOpen={() => setCollectionDrawerOpen(true)}
+                    />
 
                     <button
                       ref={mobileSearchToggleRef}
@@ -2160,7 +2127,7 @@ export default function App() {
                         <SecondaryTabPanels
                           urlState={urlState}
                           urlStateRef={urlStateRef}
-                          lightboxFile={lightboxState?.item.file ?? null}
+                          lightboxFileRef={lightboxFileRef}
                           commitUrlState={commitUrlState}
                           showingHouse={showingHouse}
                           activeHouseSubTab={activeHouseSubTab}

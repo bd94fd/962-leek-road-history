@@ -15,7 +15,9 @@ import {
 } from 'lucide-react';
 import {
   type ChangeEvent,
+  memo,
   type KeyboardEvent as ReactKeyboardEvent,
+  type RefObject,
   useCallback,
   useContext,
   useEffect,
@@ -61,6 +63,16 @@ import { SearchInput } from './SearchInput';
 import { SearchMatchBanner } from './SearchMatchBanner';
 
 const STORAGE_KEY = 'leek962-checklist';
+const NOTE_DEBOUNCE_MS = 250;
+const EMPTY_NOTES: Record<string, string> = {};
+
+type ChecklistItem = (typeof CHECKLIST)[number];
+type UnconfirmedLead = (typeof UNCONFIRMED_LEADS)[number];
+type FollowUpTask = (typeof FOLLOW_UP_TASKS)[number];
+type SecondaryLead = (typeof SECONDARY_LEADS)[number];
+type ExcludedHomonym = (typeof EXCLUDED_HOMONYMS)[number];
+
+const CHECKLIST_BY_ID = new Map<string, ChecklistItem>(CHECKLIST.map((item) => [item.id, item]));
 
 const REPOSITORY_NAMES: Record<string, string> = {
   CWGC: 'Commonwealth War Graves Commission',
@@ -164,6 +176,422 @@ function loadInitialChecklistState(): { doneIds: string[]; notes: Record<string,
   }
 }
 
+interface ChecklistNoteEditorProps {
+  itemId: string;
+  savedNote: string;
+  resetEpoch: number;
+  pendingNotesRef: RefObject<Map<string, string>>;
+  onCommitNote: (id: string, value: string, flushStorage?: boolean) => void;
+}
+
+const ChecklistNoteEditor = memo(function ChecklistNoteEditor({
+  itemId,
+  savedNote,
+  resetEpoch,
+  pendingNotesRef,
+  onCommitNote,
+}: ChecklistNoteEditorProps) {
+  const [draft, setDraft] = useState(savedNote);
+  const draftRef = useRef(savedNote);
+  const timerRef = useRef<number | null>(null);
+  const noteId = `checklist-note-${itemId}`;
+
+  // Resynchronize local draft when parent note changes externally (e.g. restore or reset)
+  // biome-ignore lint/correctness/useExhaustiveDependencies: resetEpoch intentionally forces draft sync even when savedNote stays empty
+  useEffect(() => {
+    if (timerRef.current !== null) {
+      window.clearTimeout(timerRef.current);
+      timerRef.current = null;
+    }
+    pendingNotesRef.current.delete(itemId);
+    draftRef.current = savedNote;
+    setDraft(savedNote);
+  }, [itemId, savedNote, resetEpoch, pendingNotesRef]);
+
+  useEffect(() => {
+    return () => {
+      if (timerRef.current !== null) {
+        window.clearTimeout(timerRef.current);
+        timerRef.current = null;
+      }
+      if (pendingNotesRef.current.has(itemId)) {
+        pendingNotesRef.current.delete(itemId);
+        onCommitNote(itemId, draftRef.current, true);
+      }
+    };
+  }, [itemId, onCommitNote, pendingNotesRef]);
+
+  const handleChange = (event: ChangeEvent<HTMLTextAreaElement>) => {
+    const nextValue = event.target.value;
+    draftRef.current = nextValue;
+    setDraft(nextValue);
+    pendingNotesRef.current.set(itemId, nextValue);
+    if (timerRef.current !== null) {
+      window.clearTimeout(timerRef.current);
+    }
+    timerRef.current = window.setTimeout(() => {
+      timerRef.current = null;
+      pendingNotesRef.current.delete(itemId);
+      onCommitNote(itemId, draftRef.current, false);
+    }, NOTE_DEBOUNCE_MS);
+  };
+
+  const handleBlur = () => {
+    if (timerRef.current !== null) {
+      window.clearTimeout(timerRef.current);
+      timerRef.current = null;
+    }
+    if (pendingNotesRef.current.has(itemId)) {
+      pendingNotesRef.current.delete(itemId);
+      onCommitNote(itemId, draftRef.current, true);
+    }
+  };
+
+  return (
+    <>
+      <div className="px-4 pb-3.5 sm:pl-12 print-hidden">
+        <label
+          htmlFor={noteId}
+          className="block text-xs font-mono-ref uppercase tracking-wider text-ink-secondary mb-1"
+        >
+          Research notes
+        </label>
+        <textarea
+          id={noteId}
+          rows={2}
+          value={draft}
+          onChange={handleChange}
+          onBlur={handleBlur}
+          placeholder="Add archive reference numbers, call slips, or personal findings…"
+          className="w-full min-h-[48px] rounded-lg border border-control-border bg-white px-3 py-1.5 text-xs text-ink-primary placeholder:text-ink-secondary focus:border-blue-brick"
+        />
+      </div>
+      {draft && (
+        <div className="hidden print:block px-4 pb-3 pl-12 text-xs text-ink-primary">
+          <strong>Research notes:</strong> {draft}
+        </div>
+      )}
+    </>
+  );
+});
+
+interface ChecklistStepCardProps {
+  item: ChecklistItem;
+  checked: boolean;
+  isFocused: boolean;
+  savedNote: string;
+  resetEpoch: number;
+  pendingNotesRef: RefObject<Map<string, string>>;
+  onToggle: (id: string) => void;
+  onCommitNote: (id: string, value: string, flushStorage?: boolean) => void;
+}
+
+const ChecklistStepCard = memo(function ChecklistStepCard({
+  item,
+  checked,
+  isFocused,
+  savedNote,
+  resetEpoch,
+  pendingNotesRef,
+  onToggle,
+  onCommitNote,
+}: ChecklistStepCardProps) {
+  const isRepoVerified = item.repositoryStatus === 'verified';
+  const recordId = getChecklistRecordId(item.id);
+  const handleToggle = useCallback(() => {
+    onToggle(item.id);
+  }, [onToggle, item.id]);
+
+  return (
+    <div
+      data-record-id={recordId}
+      tabIndex={-1}
+      data-completed={checked ? 'true' : 'false'}
+      className={`scroll-target-record rounded-xl border transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-brick ${
+        isFocused
+          ? 'bg-potteries-brick/10 border-potteries-brick ring-2 ring-potteries-brick'
+          : checked
+            ? 'bg-surface-muted border-border-interactive border-l-4 border-l-potteries-brick'
+            : 'bg-paper-bg border-border-interactive hover:border-potteries-brick'
+      }`}
+    >
+      {/* biome-ignore lint/a11y/useSemanticElements: full-card interactive toggle preserves ARIA checkbox semantics */}
+      <button
+        type="button"
+        role="checkbox"
+        aria-checked={checked}
+        aria-disabled={isRepoVerified ? 'true' : undefined}
+        onClick={handleToggle}
+        className={`w-full text-left p-4 flex items-start gap-3 ${
+          isRepoVerified ? 'cursor-default' : 'cursor-pointer'
+        }`}
+      >
+        {checked ? (
+          <CircleCheck
+            className="w-5 h-5 text-potteries-brick shrink-0 mt-0.5"
+            aria-hidden="true"
+          />
+        ) : (
+          <Circle className="w-5 h-5 text-ink-secondary shrink-0 mt-0.5" aria-hidden="true" />
+        )}
+        <div className="space-y-1">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="text-xs font-mono-ref uppercase px-2 py-0.5 rounded bg-blue-brick text-white">
+              {item.priority}
+            </span>
+            {isRepoVerified && (
+              <span className="inline-flex items-center gap-1 text-xs font-mono-ref px-2 py-0.5 rounded bg-[#2B593F] text-white">
+                <Lock className="w-3 h-3" aria-hidden="true" />
+                <span>Verified in archive</span>
+              </span>
+            )}
+            <span
+              className={`text-base font-bold text-ink-primary ${checked ? 'line-through' : ''}`}
+            >
+              {item.title}
+            </span>
+          </div>
+          <p className="text-copy-meta font-mono-ref text-potteries-brick">{item.reference}</p>
+          <p className="prose-measure text-ink-secondary">{item.detail}</p>
+        </div>
+      </button>
+      <div className="px-4 pt-1.5 pb-3 pl-12 flex items-center gap-1.5 flex-wrap min-w-0">
+        <CitationList sourceIds={item.sourceIds} compact maxVisible={3} />
+      </div>
+      <ChecklistNoteEditor
+        itemId={item.id}
+        savedNote={savedNote}
+        resetEpoch={resetEpoch}
+        pendingNotesRef={pendingNotesRef}
+        onCommitNote={onCommitNote}
+      />
+    </div>
+  );
+});
+
+const UnconfirmedLeadCard = memo(function UnconfirmedLeadCard({
+  lead,
+  isFocused,
+}: {
+  lead: UnconfirmedLead;
+  isFocused: boolean;
+}) {
+  const recordId = getLeadRecordId(lead.id);
+  return (
+    <article
+      data-record-id={recordId}
+      tabIndex={-1}
+      className={`scroll-target-record rounded-xl border p-4 space-y-2 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-brick ${
+        isFocused
+          ? 'bg-potteries-brick/10 border-potteries-brick ring-2 ring-potteries-brick'
+          : 'bg-white border-control-border border-l-4 border-l-[#9A6E1C]'
+      }`}
+    >
+      <div className="flex flex-wrap items-center gap-2">
+        <span className="text-xs font-mono-ref uppercase px-2 py-0.5 rounded bg-[#9A6E1C] text-white">
+          Needs original record
+        </span>
+        <span className="text-xs font-mono-ref px-2 py-0.5 rounded bg-surface-muted text-blue-brick border border-control-border">
+          {formatRepositoryName(lead.repositoryCode)} · {lead.parish}
+        </span>
+        <span className="text-xs font-mono-ref px-2 py-0.5 rounded bg-paper-bg text-ink-secondary border border-border-hairline">
+          {formatLeadStatus(lead.transcriptionStatus)}
+        </span>
+      </div>
+      <h3 className="text-base font-medium text-ink-primary">{lead.title}</h3>
+      {lead.archiveReference.trim().toLowerCase() !== lead.title.trim().toLowerCase() && (
+        <p className="text-copy-meta font-mono-ref text-[#7A5714]">{lead.archiveReference}</p>
+      )}
+      <p className="prose-measure text-sm text-ink-secondary">{lead.summary}</p>
+      {lead.notes && (
+        <div className="bg-paper-bg border border-border-hairline rounded-lg px-3 py-2">
+          <p className="prose-measure text-ink-secondary">
+            <strong className="text-ink-primary">Still needed:</strong> {lead.notes}
+          </p>
+        </div>
+      )}
+      <div className="pt-1 flex items-center gap-1.5 flex-wrap min-w-0">
+        <CitationList sourceIds={lead.sourceIds} compact maxVisible={3} />
+      </div>
+    </article>
+  );
+});
+
+const FollowUpTaskCard = memo(function FollowUpTaskCard({
+  task,
+  isFocused,
+}: {
+  task: FollowUpTask;
+  isFocused: boolean;
+}) {
+  const recordId = getFollowUpRecordId(task.id);
+  return (
+    <article
+      data-record-id={recordId}
+      tabIndex={-1}
+      className={`scroll-target-record rounded-xl border p-4 space-y-2 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-brick ${
+        isFocused
+          ? 'bg-potteries-brick/10 border-potteries-brick ring-2 ring-potteries-brick'
+          : 'bg-white border-control-border border-l-4 border-l-ink-secondary'
+      }`}
+    >
+      <div className="flex flex-wrap items-center gap-2">
+        <span className="text-xs font-mono-ref uppercase px-2 py-0.5 rounded bg-ink-secondary text-white">
+          Open archive check
+        </span>
+        <span className="text-xs font-mono-ref px-2 py-0.5 rounded bg-surface-muted text-blue-brick border border-control-border">
+          {formatRepositoryName(task.repositoryCode)}
+          {task.relatedOldNo ? ` · ${task.relatedOldNo} Trent Terrace` : ''}
+        </span>
+      </div>
+      <h3 className="text-base font-medium text-ink-primary">{task.subject}</h3>
+      <p className="text-copy-meta font-mono-ref text-[#7A5714]">{task.archiveReference}</p>
+      <p className="prose-measure text-sm text-ink-secondary">{task.notes}</p>
+      <div className="pt-1 flex items-center gap-1.5 flex-wrap min-w-0">
+        <CitationList sourceIds={task.sourceIds} compact maxVisible={3} />
+      </div>
+    </article>
+  );
+});
+
+const SecondaryLeadCard = memo(function SecondaryLeadCard({
+  lead,
+  isFocused,
+}: {
+  lead: SecondaryLead;
+  isFocused: boolean;
+}) {
+  const recordId = getSecondaryLeadRecordId(lead.id);
+  return (
+    <article
+      data-record-id={recordId}
+      tabIndex={-1}
+      className={`scroll-target-record rounded-xl border p-4 space-y-2.5 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-brick ${
+        isFocused
+          ? 'bg-potteries-brick/10 border-potteries-brick ring-2 ring-potteries-brick'
+          : 'bg-white border-control-border border-l-4 border-l-[#7A5714]'
+      }`}
+    >
+      <div className="flex flex-wrap items-center gap-2">
+        <span className="text-xs font-mono-ref uppercase px-2 py-0.5 rounded bg-[#7A5714] text-white">
+          Unverified — Secondary Lead Only
+        </span>
+        <span className="text-xs font-mono-ref px-2 py-0.5 rounded bg-surface-muted text-blue-brick border border-control-border">
+          {SECONDARY_LEAD_CATEGORY_LABELS[lead.sourceCategory]}
+        </span>
+        <span className="text-xs font-mono-ref px-2 py-0.5 rounded bg-paper-bg text-ink-secondary border border-border-hairline">
+          {formatSecondaryVerificationStatus(lead.verificationStatus)}
+        </span>
+        <span className="text-xs font-mono-ref text-ink-secondary">
+          Retrieved {lead.retrievedDate}
+        </span>
+      </div>
+      <div className="flex flex-wrap items-start justify-between gap-2">
+        <h4 className="text-base font-semibold text-ink-primary">{lead.sourceTitle}</h4>
+        <a
+          href={lead.sourceUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center gap-1 text-xs font-mono-ref text-blue-brick hover:text-potteries-brick hover:underline shrink-0"
+        >
+          <span>Open source</span>
+          <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
+        </a>
+      </div>
+      <div className="flex flex-wrap gap-1.5">
+        {lead.localityTags.map((tag) => (
+          <span
+            key={tag}
+            className="text-xs font-mono-ref px-2 py-0.5 rounded-full bg-paper-bg text-ink-primary border border-border-hairline"
+          >
+            {tag}
+          </span>
+        ))}
+      </div>
+      <ul className="list-disc pl-5 space-y-1 text-sm text-ink-secondary prose-measure">
+        {lead.claims.map((claim) => (
+          <li key={`${lead.id}-${claim}`}>{claim}</li>
+        ))}
+      </ul>
+      {(lead.dates.length > 0 ||
+        lead.personalNames.length > 0 ||
+        lead.placeNames.length > 0 ||
+        lead.citedPrimaryReferences.length > 0) && (
+        <dl className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs bg-paper-bg border border-border-hairline rounded-lg px-3 py-2">
+          {lead.dates.length > 0 && (
+            <div>
+              <dt className="font-mono-ref uppercase text-ink-secondary">Dates mentioned</dt>
+              <dd className="text-ink-primary">{lead.dates.join(', ')}</dd>
+            </div>
+          )}
+          {lead.personalNames.length > 0 && (
+            <div>
+              <dt className="font-mono-ref uppercase text-ink-secondary">Personal names</dt>
+              <dd className="text-ink-primary">{lead.personalNames.join(', ')}</dd>
+            </div>
+          )}
+          {lead.placeNames.length > 0 && (
+            <div>
+              <dt className="font-mono-ref uppercase text-ink-secondary">Places mentioned</dt>
+              <dd className="text-ink-primary">{lead.placeNames.join(', ')}</dd>
+            </div>
+          )}
+          {lead.citedPrimaryReferences.length > 0 && (
+            <div>
+              <dt className="font-mono-ref uppercase text-ink-secondary">
+                Cited primary references
+              </dt>
+              <dd className="font-mono-ref text-[#7A5714]">
+                {lead.citedPrimaryReferences
+                  .map((ref) => `${ref.repository}: ${ref.reference}`)
+                  .join('; ')}
+              </dd>
+            </div>
+          )}
+        </dl>
+      )}
+      {lead.notes && (
+        <p className="text-xs text-ink-secondary prose-measure">
+          <strong className="text-ink-primary">Notes:</strong> {lead.notes}
+        </p>
+      )}
+    </article>
+  );
+});
+
+const ExcludedHomonymCard = memo(function ExcludedHomonymCard({
+  homonym,
+  isFocused,
+}: {
+  homonym: ExcludedHomonym;
+  isFocused: boolean;
+}) {
+  const recordId = getExcludedHomonymRecordId(homonym.name);
+  return (
+    <article
+      data-record-id={recordId}
+      tabIndex={-1}
+      className={`scroll-target-record rounded-xl border p-4 space-y-2 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-brick ${
+        isFocused
+          ? 'bg-potteries-brick/10 border-potteries-brick ring-2 ring-potteries-brick'
+          : 'bg-white border-control-border border-l-4 border-l-border-interactive'
+      }`}
+    >
+      <div className="flex flex-wrap items-center gap-1.5">
+        <span className="text-xs font-mono-ref uppercase px-2 py-0.5 rounded bg-surface-muted text-ink-primary border border-control-border">
+          Excluded Homonym
+        </span>
+        <span className="text-xs font-mono-ref text-blue-brick">
+          {homonym.location}
+          {homonym.postcode ? ` · ${homonym.postcode}` : ''}
+        </span>
+      </div>
+      <h4 className="text-base font-semibold text-ink-primary">{homonym.name}</h4>
+      <p className="text-copy-secondary text-ink-secondary">{homonym.reason}</p>
+    </article>
+  );
+});
+
 export default function ChecklistTab({
   focusedItemId,
   focusRequestNonce = 0,
@@ -184,7 +612,15 @@ export default function ChecklistTab({
   const initialState = useMemo(() => loadInitialChecklistState(), []);
   const [doneIds, setDoneIds] = useState<string[]>(initialState.doneIds);
   const [notes, setNotes] = useState<Record<string, string>>(initialState.notes);
+  const [notesResetEpoch, setNotesResetEpoch] = useState(0);
   const [storageError, setStorageError] = useState<string | null>(null);
+  const pendingNotesRef = useRef<Map<string, string>>(new Map());
+  const doneIdsRef = useRef(doneIds);
+  doneIdsRef.current = doneIds;
+  const notesRef = useRef(notes);
+  notesRef.current = notes;
+  const persistTimerRef = useRef<number | null>(null);
+  const lastPersistedJsonRef = useRef<string | null>(null);
   const [copiedBackup, setCopiedBackup] = useState(false);
   const [restoreFeedback, setRestoreFeedback] = useState<string | null>(null);
   const [confirmingReset, setConfirmingReset] = useState(false);
@@ -418,15 +854,22 @@ export default function ChecklistTab({
     (focusedHomonym ? `${focusedHomonym.name} (Excluded Homonym)` : null) ??
     (focusedSecondaryLead ? `${focusedSecondaryLead.sourceTitle} (Secondary Lead)` : null);
 
-  const persistState = useCallback((nextDone: string[], nextNotes: Record<string, string>) => {
+  const persistStateNow = useCallback((nextDone: string[], nextNotes: Record<string, string>) => {
+    if (persistTimerRef.current !== null) {
+      window.clearTimeout(persistTimerRef.current);
+      persistTimerRef.current = null;
+    }
     const payload: ChecklistStorageV2 = {
       version: 2,
       doneIds: nextDone,
       notes: nextNotes,
     };
+    const serialized = JSON.stringify(payload);
+    if (serialized === lastPersistedJsonRef.current) return;
     try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
-      setStorageError(null);
+      localStorage.setItem(STORAGE_KEY, serialized);
+      lastPersistedJsonRef.current = serialized;
+      setStorageError((prev) => (prev === null ? prev : null));
     } catch {
       setStorageError(
         'Could not save checklist progress to browser storage (storage full or restricted). Use Copy backup or Backup JSON to avoid losing notes.'
@@ -434,34 +877,109 @@ export default function ChecklistTab({
     }
   }, []);
 
+  const getMergedNotes = useCallback((): Record<string, string> => {
+    if (pendingNotesRef.current.size === 0) return notesRef.current;
+    const merged: Record<string, string> = { ...notesRef.current };
+    for (const [id, val] of pendingNotesRef.current) {
+      if (!val) {
+        delete merged[id];
+      } else {
+        merged[id] = val;
+      }
+    }
+    return merged;
+  }, []);
+
+  const flushPendingNotes = useCallback((): Record<string, string> => {
+    if (pendingNotesRef.current.size === 0) return notesRef.current;
+    const merged = getMergedNotes();
+    pendingNotesRef.current.clear();
+    notesRef.current = merged;
+    setNotes(merged);
+    persistStateNow(doneIdsRef.current, merged);
+    return merged;
+  }, [getMergedNotes, persistStateNow]);
+
+  // Persist doneIds changes immediately (e.g. checkbox toggles, restore, reset, initial v1->v2 migration)
   useEffect(() => {
-    persistState(doneIds, notes);
-  }, [doneIds, notes, persistState]);
+    persistStateNow(doneIds, notesRef.current);
+  }, [doneIds, persistStateNow]);
 
-  const isItemCompleted = (itemId: string) => {
-    const item = CHECKLIST.find((entry) => entry.id === itemId);
-    return item?.repositoryStatus === 'verified' || doneIds.includes(itemId);
-  };
+  // Debounce localStorage writes for note updates and flush on pagehide / beforeprint / unmount
+  useEffect(() => {
+    const serialized = JSON.stringify({
+      version: 2,
+      doneIds: doneIdsRef.current,
+      notes,
+    } satisfies ChecklistStorageV2);
+    if (serialized === lastPersistedJsonRef.current) return;
+    if (persistTimerRef.current !== null) {
+      window.clearTimeout(persistTimerRef.current);
+    }
+    persistTimerRef.current = window.setTimeout(() => {
+      persistTimerRef.current = null;
+      persistStateNow(doneIdsRef.current, notesRef.current);
+    }, NOTE_DEBOUNCE_MS);
+  }, [notes, persistStateNow]);
 
-  const toggleChecklist = (id: string) => {
-    const item = CHECKLIST.find((entry) => entry.id === id);
+  useEffect(() => {
+    const handleFlush = () => {
+      const merged = getMergedNotes();
+      if (pendingNotesRef.current.size > 0) {
+        pendingNotesRef.current.clear();
+        notesRef.current = merged;
+      }
+      persistStateNow(doneIdsRef.current, merged);
+    };
+    window.addEventListener('pagehide', handleFlush);
+    window.addEventListener('beforeprint', handleFlush);
+    return () => {
+      window.removeEventListener('pagehide', handleFlush);
+      window.removeEventListener('beforeprint', handleFlush);
+      handleFlush();
+    };
+  }, [getMergedNotes, persistStateNow]);
+
+  useEffect(() => {
+    if (isPrinting) {
+      flushPendingNotes();
+    }
+  }, [isPrinting, flushPendingNotes]);
+
+  const doneIdsSet = useMemo(() => new Set(doneIds), [doneIds]);
+
+  const toggleChecklist = useCallback((id: string) => {
+    const item = CHECKLIST_BY_ID.get(id);
     if (item?.repositoryStatus === 'verified') return;
     setDoneIds((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]));
-  };
+  }, []);
 
-  const updateNote = (id: string, value: string) => {
-    setNotes((prev) => {
-      if (!value) {
-        const next = { ...prev };
-        delete next[id];
-        return next;
+  const commitNote = useCallback(
+    (id: string, value: string, flushStorage = false) => {
+      const current = notesRef.current;
+      const prevVal = current[id] ?? '';
+      let nextNotes = current;
+      if (prevVal !== value) {
+        if (!value) {
+          const copy = { ...current };
+          delete copy[id];
+          nextNotes = copy;
+        } else {
+          nextNotes = { ...current, [id]: value };
+        }
+        notesRef.current = nextNotes;
+        setNotes(nextNotes);
       }
-      return { ...prev, [id]: value };
-    });
-  };
+      if (flushStorage) {
+        persistStateNow(doneIdsRef.current, nextNotes);
+      }
+    },
+    [persistStateNow]
+  );
 
   const handleCopyBackup = async () => {
-    const payload: ChecklistStorageV2 = { version: 2, doneIds, notes };
+    const resolvedNotes = flushPendingNotes();
+    const payload: ChecklistStorageV2 = { version: 2, doneIds, notes: resolvedNotes };
     const ok = await copyTextToClipboard(JSON.stringify(payload, null, 2));
     if (ok) {
       setCopiedBackup(true);
@@ -470,9 +988,10 @@ export default function ChecklistTab({
   };
 
   const handleDownloadBackup = () => {
+    const resolvedNotes = flushPendingNotes();
     downloadTextFile(
       '962-leek-road-checklist-backup.json',
-      buildChecklistJson(CHECKLIST, doneIds, notes),
+      buildChecklistJson(CHECKLIST, doneIds, resolvedNotes),
       'application/json;charset=utf-8'
     );
   };
@@ -508,8 +1027,13 @@ export default function ChecklistTab({
         throw new Error('Invalid backup format');
       }
 
+      pendingNotesRef.current.clear();
+      doneIdsRef.current = nextDone;
+      notesRef.current = nextNotes;
       setDoneIds(nextDone);
       setNotes(nextNotes);
+      setNotesResetEpoch((prev) => prev + 1);
+      persistStateNow(nextDone, nextNotes);
       setRestoreFeedback(
         `Restored ${nextDone.length} completed step${nextDone.length === 1 ? '' : 's'} and ${Object.keys(nextNotes).length} note${Object.keys(nextNotes).length === 1 ? '' : 's'}.`
       );
@@ -519,34 +1043,50 @@ export default function ChecklistTab({
   };
 
   const handleConfirmReset = () => {
+    pendingNotesRef.current.clear();
+    doneIdsRef.current = [];
+    notesRef.current = {};
     setDoneIds([]);
     setNotes({});
+    setNotesResetEpoch((prev) => prev + 1);
+    persistStateNow([], {});
     setConfirmingReset(false);
     setRestoreFeedback('Cleared local checklist progress and research notes.');
   };
 
   const handleExportCsv = () => {
+    const resolvedNotes = flushPendingNotes();
     downloadTextFile(
       '962-leek-road-archive-checklist.csv',
-      buildChecklistCsv(CHECKLIST, doneIds, notes),
+      buildChecklistCsv(CHECKLIST, doneIds, resolvedNotes),
       'text/csv;charset=utf-8'
     );
   };
 
-  const completedCount = CHECKLIST.filter((item) => isItemCompleted(item.id)).length;
+  const completedCount = useMemo(
+    () =>
+      CHECKLIST.filter((item) => item.repositoryStatus === 'verified' || doneIdsSet.has(item.id))
+        .length,
+    [doneIdsSet]
+  );
   const remainingCount = CHECKLIST.length - completedCount;
 
+  const normalizedKeyword = useMemo(() => normalizeQuery(keyword), [keyword]);
+  const notesForFiltering = normalizedKeyword ? notes : EMPTY_NOTES;
+
   const filteredItems = useMemo(() => {
-    const q = normalizeQuery(keyword);
     return CHECKLIST.filter((item) => {
-      const checked = item.repositoryStatus === 'verified' || doneIds.includes(item.id);
+      const checked = item.repositoryStatus === 'verified' || doneIdsSet.has(item.id);
       if (statusFilter === 'completed' && !checked) return false;
       if (statusFilter === 'remaining' && checked) return false;
-      if (!q) return true;
-      const noteText = notes[item.id] ?? '';
-      return matchesChecklistQuery(item, q) || matchesQueryText(noteText, q);
+      if (!normalizedKeyword) return true;
+      const noteText = notesForFiltering[item.id] ?? '';
+      return (
+        matchesChecklistQuery(item, normalizedKeyword) ||
+        matchesQueryText(noteText, normalizedKeyword)
+      );
     });
-  }, [doneIds, notes, statusFilter, keyword]);
+  }, [doneIdsSet, notesForFiltering, statusFilter, normalizedKeyword]);
 
   const parishOptions = useMemo(() => {
     const set = new Set<string>();
@@ -834,7 +1374,7 @@ export default function ChecklistTab({
             <div className="flex items-center gap-2 shrink-0">
               <button
                 type="button"
-                onClick={() => persistState(doneIds, notes)}
+                onClick={() => persistStateNow(doneIds, flushPendingNotes())}
                 className="px-2.5 py-1 min-h-[28px] rounded bg-potteries-brick text-white font-semibold hover:bg-potteries-brick-hover cursor-pointer"
               >
                 Retry save
@@ -1074,96 +1614,20 @@ export default function ChecklistTab({
         ) : (
           <div className="space-y-3">
             {filteredItems.map((item) => {
-              const isRepoVerified = item.repositoryStatus === 'verified';
-              const checked = isRepoVerified || doneIds.includes(item.id);
+              const checked = item.repositoryStatus === 'verified' || doneIdsSet.has(item.id);
               const recordId = getChecklistRecordId(item.id);
-              const isFocused = focusedItemId === recordId;
-              const noteId = `checklist-note-${item.id}`;
-              const noteValue = notes[item.id] ?? '';
               return (
-                <div
+                <ChecklistStepCard
                   key={item.id}
-                  data-record-id={recordId}
-                  tabIndex={-1}
-                  data-completed={checked ? 'true' : 'false'}
-                  className={`scroll-target-record rounded-xl border transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-brick ${
-                    isFocused
-                      ? 'bg-potteries-brick/10 border-potteries-brick ring-2 ring-potteries-brick'
-                      : checked
-                        ? 'bg-surface-muted border-border-interactive border-l-4 border-l-potteries-brick'
-                        : 'bg-paper-bg border-border-interactive hover:border-potteries-brick'
-                  }`}
-                >
-                  {/* biome-ignore lint/a11y/useSemanticElements: full-card interactive toggle preserves ARIA checkbox semantics */}
-                  <button
-                    type="button"
-                    role="checkbox"
-                    aria-checked={checked}
-                    aria-disabled={isRepoVerified ? 'true' : undefined}
-                    onClick={() => toggleChecklist(item.id)}
-                    className={`w-full text-left p-4 flex items-start gap-3 ${
-                      isRepoVerified ? 'cursor-default' : 'cursor-pointer'
-                    }`}
-                  >
-                    {checked ? (
-                      <CircleCheck
-                        className="w-5 h-5 text-potteries-brick shrink-0 mt-0.5"
-                        aria-hidden="true"
-                      />
-                    ) : (
-                      <Circle
-                        className="w-5 h-5 text-ink-secondary shrink-0 mt-0.5"
-                        aria-hidden="true"
-                      />
-                    )}
-                    <div className="space-y-1">
-                      <div className="flex flex-wrap items-center gap-2">
-                        <span className="text-xs font-mono-ref uppercase px-2 py-0.5 rounded bg-blue-brick text-white">
-                          {item.priority}
-                        </span>
-                        {isRepoVerified && (
-                          <span className="inline-flex items-center gap-1 text-xs font-mono-ref px-2 py-0.5 rounded bg-[#2B593F] text-white">
-                            <Lock className="w-3 h-3" aria-hidden="true" />
-                            <span>Verified in archive</span>
-                          </span>
-                        )}
-                        <span
-                          className={`text-base font-bold text-ink-primary ${checked ? 'line-through' : ''}`}
-                        >
-                          {item.title}
-                        </span>
-                      </div>
-                      <p className="text-copy-meta font-mono-ref text-potteries-brick">
-                        {item.reference}
-                      </p>
-                      <p className="prose-measure text-ink-secondary">{item.detail}</p>
-                    </div>
-                  </button>
-                  <div className="px-4 pt-1.5 pb-3 pl-12 flex items-center gap-1.5 flex-wrap min-w-0">
-                    <CitationList sourceIds={item.sourceIds} compact maxVisible={3} />
-                  </div>
-                  <div className="px-4 pb-3.5 sm:pl-12 print-hidden">
-                    <label
-                      htmlFor={noteId}
-                      className="block text-xs font-mono-ref uppercase tracking-wider text-ink-secondary mb-1"
-                    >
-                      Research notes
-                    </label>
-                    <textarea
-                      id={noteId}
-                      rows={2}
-                      value={noteValue}
-                      onChange={(e) => updateNote(item.id, e.target.value)}
-                      placeholder="Add archive reference numbers, call slips, or personal findings…"
-                      className="w-full min-h-[48px] rounded-lg border border-control-border bg-white px-3 py-1.5 text-xs text-ink-primary placeholder:text-ink-secondary focus:border-blue-brick"
-                    />
-                  </div>
-                  {noteValue && (
-                    <div className="hidden print:block px-4 pb-3 pl-12 text-xs text-ink-primary">
-                      <strong>Research notes:</strong> {noteValue}
-                    </div>
-                  )}
-                </div>
+                  item={item}
+                  checked={checked}
+                  isFocused={focusedItemId === recordId}
+                  savedNote={notes[item.id] ?? ''}
+                  resetEpoch={notesResetEpoch}
+                  pendingNotesRef={pendingNotesRef}
+                  onToggle={toggleChecklist}
+                  onCommitNote={commitNote}
+                />
               );
             })}
           </div>
@@ -1457,87 +1921,21 @@ export default function ChecklistTab({
           />
         ) : (
           <div className="space-y-3">
-            {filteredLeads.map((lead) => {
-              const recordId = getLeadRecordId(lead.id);
-              const isFocused = focusedItemId === recordId;
-              return (
-                <article
-                  key={lead.id}
-                  data-record-id={recordId}
-                  tabIndex={-1}
-                  className={`scroll-target-record rounded-xl border p-4 space-y-2 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-brick ${
-                    isFocused
-                      ? 'bg-potteries-brick/10 border-potteries-brick ring-2 ring-potteries-brick'
-                      : 'bg-white border-control-border border-l-4 border-l-[#9A6E1C]'
-                  }`}
-                >
-                  <div className="flex flex-wrap items-center gap-2">
-                    <span className="text-xs font-mono-ref uppercase px-2 py-0.5 rounded bg-[#9A6E1C] text-white">
-                      Needs original record
-                    </span>
-                    <span className="text-xs font-mono-ref px-2 py-0.5 rounded bg-surface-muted text-blue-brick border border-control-border">
-                      {formatRepositoryName(lead.repositoryCode)} · {lead.parish}
-                    </span>
-                    <span className="text-xs font-mono-ref px-2 py-0.5 rounded bg-paper-bg text-ink-secondary border border-border-hairline">
-                      {formatLeadStatus(lead.transcriptionStatus)}
-                    </span>
-                  </div>
-                  <h3 className="text-base font-medium text-ink-primary">{lead.title}</h3>
-                  {lead.archiveReference.trim().toLowerCase() !==
-                    lead.title.trim().toLowerCase() && (
-                    <p className="text-copy-meta font-mono-ref text-[#7A5714]">
-                      {lead.archiveReference}
-                    </p>
-                  )}
-                  <p className="prose-measure text-sm text-ink-secondary">{lead.summary}</p>
-                  {lead.notes && (
-                    <div className="bg-paper-bg border border-border-hairline rounded-lg px-3 py-2">
-                      <p className="prose-measure text-ink-secondary">
-                        <strong className="text-ink-primary">Still needed:</strong> {lead.notes}
-                      </p>
-                    </div>
-                  )}
-                  <div className="pt-1 flex items-center gap-1.5 flex-wrap min-w-0">
-                    <CitationList sourceIds={lead.sourceIds} compact maxVisible={3} />
-                  </div>
-                </article>
-              );
-            })}
+            {filteredLeads.map((lead) => (
+              <UnconfirmedLeadCard
+                key={lead.id}
+                lead={lead}
+                isFocused={focusedItemId === getLeadRecordId(lead.id)}
+              />
+            ))}
 
-            {filteredFollowUps.map((task) => {
-              const recordId = getFollowUpRecordId(task.id);
-              const isFocused = focusedItemId === recordId;
-              return (
-                <article
-                  key={task.id}
-                  data-record-id={recordId}
-                  tabIndex={-1}
-                  className={`scroll-target-record rounded-xl border p-4 space-y-2 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-brick ${
-                    isFocused
-                      ? 'bg-potteries-brick/10 border-potteries-brick ring-2 ring-potteries-brick'
-                      : 'bg-white border-control-border border-l-4 border-l-ink-secondary'
-                  }`}
-                >
-                  <div className="flex flex-wrap items-center gap-2">
-                    <span className="text-xs font-mono-ref uppercase px-2 py-0.5 rounded bg-ink-secondary text-white">
-                      Open archive check
-                    </span>
-                    <span className="text-xs font-mono-ref px-2 py-0.5 rounded bg-surface-muted text-blue-brick border border-control-border">
-                      {formatRepositoryName(task.repositoryCode)}
-                      {task.relatedOldNo ? ` · ${task.relatedOldNo} Trent Terrace` : ''}
-                    </span>
-                  </div>
-                  <h3 className="text-base font-medium text-ink-primary">{task.subject}</h3>
-                  <p className="text-copy-meta font-mono-ref text-[#7A5714]">
-                    {task.archiveReference}
-                  </p>
-                  <p className="prose-measure text-sm text-ink-secondary">{task.notes}</p>
-                  <div className="pt-1 flex items-center gap-1.5 flex-wrap min-w-0">
-                    <CitationList sourceIds={task.sourceIds} compact maxVisible={3} />
-                  </div>
-                </article>
-              );
-            })}
+            {filteredFollowUps.map((task) => (
+              <FollowUpTaskCard
+                key={task.id}
+                task={task}
+                isFocused={focusedItemId === getFollowUpRecordId(task.id)}
+              />
+            ))}
 
             {filteredSecondaryLeads.length > 0 && (
               <div className="pt-3 mt-3 border-t border-border-hairline space-y-3">
@@ -1554,116 +1952,13 @@ export default function ChecklistTab({
                   </div>
                 </div>
                 <div className="space-y-3">
-                  {filteredSecondaryLeads.map((lead) => {
-                    const recordId = getSecondaryLeadRecordId(lead.id);
-                    const isFocused = focusedItemId === recordId;
-                    return (
-                      <article
-                        key={lead.id}
-                        data-record-id={recordId}
-                        tabIndex={-1}
-                        className={`scroll-target-record rounded-xl border p-4 space-y-2.5 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-brick ${
-                          isFocused
-                            ? 'bg-potteries-brick/10 border-potteries-brick ring-2 ring-potteries-brick'
-                            : 'bg-white border-control-border border-l-4 border-l-[#7A5714]'
-                        }`}
-                      >
-                        <div className="flex flex-wrap items-center gap-2">
-                          <span className="text-xs font-mono-ref uppercase px-2 py-0.5 rounded bg-[#7A5714] text-white">
-                            Unverified — Secondary Lead Only
-                          </span>
-                          <span className="text-xs font-mono-ref px-2 py-0.5 rounded bg-surface-muted text-blue-brick border border-control-border">
-                            {SECONDARY_LEAD_CATEGORY_LABELS[lead.sourceCategory]}
-                          </span>
-                          <span className="text-xs font-mono-ref px-2 py-0.5 rounded bg-paper-bg text-ink-secondary border border-border-hairline">
-                            {formatSecondaryVerificationStatus(lead.verificationStatus)}
-                          </span>
-                          <span className="text-xs font-mono-ref text-ink-secondary">
-                            Retrieved {lead.retrievedDate}
-                          </span>
-                        </div>
-                        <div className="flex flex-wrap items-start justify-between gap-2">
-                          <h4 className="text-base font-semibold text-ink-primary">
-                            {lead.sourceTitle}
-                          </h4>
-                          <a
-                            href={lead.sourceUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1 text-xs font-mono-ref text-blue-brick hover:text-potteries-brick hover:underline shrink-0"
-                          >
-                            <span>Open source</span>
-                            <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
-                          </a>
-                        </div>
-                        <div className="flex flex-wrap gap-1.5">
-                          {lead.localityTags.map((tag) => (
-                            <span
-                              key={tag}
-                              className="text-xs font-mono-ref px-2 py-0.5 rounded-full bg-paper-bg text-ink-primary border border-border-hairline"
-                            >
-                              {tag}
-                            </span>
-                          ))}
-                        </div>
-                        <ul className="list-disc pl-5 space-y-1 text-sm text-ink-secondary prose-measure">
-                          {lead.claims.map((claim) => (
-                            <li key={`${lead.id}-${claim}`}>{claim}</li>
-                          ))}
-                        </ul>
-                        {(lead.dates.length > 0 ||
-                          lead.personalNames.length > 0 ||
-                          lead.placeNames.length > 0 ||
-                          lead.citedPrimaryReferences.length > 0) && (
-                          <dl className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs bg-paper-bg border border-border-hairline rounded-lg px-3 py-2">
-                            {lead.dates.length > 0 && (
-                              <div>
-                                <dt className="font-mono-ref uppercase text-ink-secondary">
-                                  Dates mentioned
-                                </dt>
-                                <dd className="text-ink-primary">{lead.dates.join(', ')}</dd>
-                              </div>
-                            )}
-                            {lead.personalNames.length > 0 && (
-                              <div>
-                                <dt className="font-mono-ref uppercase text-ink-secondary">
-                                  Personal names
-                                </dt>
-                                <dd className="text-ink-primary">
-                                  {lead.personalNames.join(', ')}
-                                </dd>
-                              </div>
-                            )}
-                            {lead.placeNames.length > 0 && (
-                              <div>
-                                <dt className="font-mono-ref uppercase text-ink-secondary">
-                                  Places mentioned
-                                </dt>
-                                <dd className="text-ink-primary">{lead.placeNames.join(', ')}</dd>
-                              </div>
-                            )}
-                            {lead.citedPrimaryReferences.length > 0 && (
-                              <div>
-                                <dt className="font-mono-ref uppercase text-ink-secondary">
-                                  Cited primary references
-                                </dt>
-                                <dd className="font-mono-ref text-[#7A5714]">
-                                  {lead.citedPrimaryReferences
-                                    .map((ref) => `${ref.repository}: ${ref.reference}`)
-                                    .join('; ')}
-                                </dd>
-                              </div>
-                            )}
-                          </dl>
-                        )}
-                        {lead.notes && (
-                          <p className="text-xs text-ink-secondary prose-measure">
-                            <strong className="text-ink-primary">Notes:</strong> {lead.notes}
-                          </p>
-                        )}
-                      </article>
-                    );
-                  })}
+                  {filteredSecondaryLeads.map((lead) => (
+                    <SecondaryLeadCard
+                      key={lead.id}
+                      lead={lead}
+                      isFocused={focusedItemId === getSecondaryLeadRecordId(lead.id)}
+                    />
+                  ))}
                 </div>
               </div>
             )}
@@ -1684,30 +1979,12 @@ export default function ChecklistTab({
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                   {filteredHomonyms.map((homonym) => {
                     const recordId = getExcludedHomonymRecordId(homonym.name);
-                    const isFocused = focusedItemId === recordId;
                     return (
-                      <article
+                      <ExcludedHomonymCard
                         key={recordId}
-                        data-record-id={recordId}
-                        tabIndex={-1}
-                        className={`scroll-target-record rounded-xl border p-4 space-y-2 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-brick ${
-                          isFocused
-                            ? 'bg-potteries-brick/10 border-potteries-brick ring-2 ring-potteries-brick'
-                            : 'bg-white border-control-border border-l-4 border-l-border-interactive'
-                        }`}
-                      >
-                        <div className="flex flex-wrap items-center gap-1.5">
-                          <span className="text-xs font-mono-ref uppercase px-2 py-0.5 rounded bg-surface-muted text-ink-primary border border-control-border">
-                            Excluded Homonym
-                          </span>
-                          <span className="text-xs font-mono-ref text-blue-brick">
-                            {homonym.location}
-                            {homonym.postcode ? ` · ${homonym.postcode}` : ''}
-                          </span>
-                        </div>
-                        <h4 className="text-base font-semibold text-ink-primary">{homonym.name}</h4>
-                        <p className="text-copy-secondary text-ink-secondary">{homonym.reason}</p>
-                      </article>
+                        homonym={homonym}
+                        isFocused={focusedItemId === recordId}
+                      />
                     );
                   })}
                 </div>

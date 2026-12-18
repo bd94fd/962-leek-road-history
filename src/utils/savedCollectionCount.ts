@@ -14,21 +14,38 @@ function countUniqueStrings(raw: unknown): number {
   return seen.size;
 }
 
+let cachedRawStorage: string | null | undefined;
+let cachedCount = 0;
+let fallbackCountOverride: number | null = null;
+
 function readSavedCollectionCount(): number {
   if (typeof window === 'undefined') return 0;
   try {
     const raw = window.localStorage.getItem(SAVED_COLLECTION_STORAGE_KEY);
-    if (!raw) return 0;
+    if (raw === null && fallbackCountOverride !== null) {
+      return fallbackCountOverride;
+    }
+    if (raw === cachedRawStorage) {
+      return cachedCount;
+    }
+    cachedRawStorage = raw;
+    if (!raw) {
+      cachedCount = 0;
+      return 0;
+    }
     const parsed = JSON.parse(raw) as unknown;
-    if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) return 0;
+    if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+      cachedCount = 0;
+      return 0;
+    }
     const obj = parsed as Record<string, unknown>;
-    return (
+    cachedCount =
       countUniqueStrings(obj.plates) +
       countUniqueStrings(obj.comparisons) +
-      countUniqueStrings(obj.sources)
-    );
+      countUniqueStrings(obj.sources);
+    return cachedCount;
   } catch {
-    return 0;
+    return fallbackCountOverride ?? cachedCount;
   }
 }
 
@@ -36,14 +53,25 @@ function subscribeSavedCollectionCount(listener: () => void): () => void {
   if (typeof window === 'undefined') return () => {};
   const onStorage = (event: StorageEvent) => {
     if (event.key === null || event.key === SAVED_COLLECTION_STORAGE_KEY) {
+      cachedRawStorage = undefined;
+      fallbackCountOverride = null;
       listener();
     }
   };
+  const onCustomChange = (event: Event) => {
+    cachedRawStorage = undefined;
+    if (event instanceof CustomEvent && typeof event.detail === 'number') {
+      fallbackCountOverride = event.detail;
+    } else {
+      fallbackCountOverride = null;
+    }
+    listener();
+  };
   window.addEventListener('storage', onStorage);
-  window.addEventListener(SAVED_COLLECTION_CHANGE_EVENT, listener);
+  window.addEventListener(SAVED_COLLECTION_CHANGE_EVENT, onCustomChange);
   return () => {
     window.removeEventListener('storage', onStorage);
-    window.removeEventListener(SAVED_COLLECTION_CHANGE_EVENT, listener);
+    window.removeEventListener(SAVED_COLLECTION_CHANGE_EVENT, onCustomChange);
   };
 }
 
