@@ -10,11 +10,19 @@ import {
   MapPin,
   Pause,
   Play,
+  Repeat,
   Stamp,
   Volume2,
   X,
 } from 'lucide-react';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import {
+  AudioTourProvider,
+  buildStorySpeechSegments,
+  getSpeechRateMeta,
+  useAudioTour,
+  useAudioTourOptional,
+} from '../contexts/AudioTourContext';
 import { resolveEvidenceItems } from '../data/evidenceLinks';
 import { GALLERY_BY_FILE } from '../data/galleryData';
 import {
@@ -58,49 +66,19 @@ interface StoryReaderModalProps {
   isLightboxOpen?: boolean;
 }
 
-type SpeechRate = 0.85 | 1 | 1.25 | 1.5;
-
-const SPEECH_RATES: readonly SpeechRate[] = [1, 0.85, 1.25, 1.5];
-
-function getSpeechRateMeta(rate: SpeechRate): { prefix: string; badge: string } {
-  switch (rate) {
-    case 0.85:
-      return { prefix: 'Slow ', badge: '0.85x' };
-    case 1:
-      return { prefix: 'Normal ', badge: '1.0x' };
-    case 1.25:
-      return { prefix: 'Brisk ', badge: '1.25x' };
-    case 1.5:
-      return { prefix: 'Fast ', badge: '1.5x' };
+export default function StoryReaderModal(props: StoryReaderModalProps) {
+  const existingAudioTour = useAudioTourOptional();
+  if (existingAudioTour) {
+    return <StoryReaderModalInner {...props} hasExternalAudioProvider />;
   }
-}
-
-function isSpeechSynthesisSupported(): boolean {
   return (
-    typeof window !== 'undefined' &&
-    typeof window.speechSynthesis !== 'undefined' &&
-    window.speechSynthesis !== null &&
-    typeof window.speechSynthesis.speak === 'function' &&
-    typeof window.speechSynthesis.cancel === 'function' &&
-    typeof SpeechSynthesisUtterance !== 'undefined'
+    <AudioTourProvider>
+      <StoryReaderModalInner {...props} hasExternalAudioProvider={false} />
+    </AudioTourProvider>
   );
 }
 
-function selectPreferredVoice(): SpeechSynthesisVoice | null {
-  if (!isSpeechSynthesisSupported() || typeof window.speechSynthesis.getVoices !== 'function') {
-    return null;
-  }
-  const voices = window.speechSynthesis.getVoices();
-  if (!voices || voices.length === 0) return null;
-  return (
-    voices.find((voice) => voice.lang.toLowerCase() === 'en-gb') ??
-    voices.find((voice) => voice.lang.toLowerCase().startsWith('en-gb')) ??
-    voices.find((voice) => voice.lang.toLowerCase().startsWith('en')) ??
-    null
-  );
-}
-
-export default function StoryReaderModal({
+function StoryReaderModalInner({
   story: storyProp,
   stories: storiesProp,
   storyId,
@@ -111,7 +89,8 @@ export default function StoryReaderModal({
   onShowOnMap,
   onSelectImage,
   isLightboxOpen = false,
-}: StoryReaderModalProps) {
+  hasExternalAudioProvider,
+}: StoryReaderModalProps & { hasExternalAudioProvider: boolean }) {
   const stories = useMemo<readonly EnrichedLocalStory[]>(() => {
     if (storiesProp && storiesProp.length > 0) return storiesProp;
     if (storyIds && storyIds.length > 0) {
@@ -144,35 +123,19 @@ export default function StoryReaderModal({
   const { isSpotted, toggleSpotted } = useWalkPassport();
   const spotted = isSpotted(story.id);
 
-  // Read-aloud speech synthesis state
-  const speechAvailable = isSpeechSynthesisSupported();
-  const [isPlaying, setIsPlaying] = useState(false);
-  const [isPaused, setIsPaused] = useState(false);
-  const [speechRate, setSpeechRate] = useState<SpeechRate>(1);
-  const [currentSegmentIndex, setCurrentSegmentIndex] = useState(0);
-  const [speechError, setSpeechError] = useState<string | null>(null);
-  const preferredVoiceRef = useRef<SpeechSynthesisVoice | null>(selectPreferredVoice());
-  const speechSessionRef = useRef(0);
-  const speechRateRef = useRef<SpeechRate>(1);
-  speechRateRef.current = speechRate;
+  // Persistent app-level read-aloud audio tour state
+  const audioTour = useAudioTour();
+  const speechAvailable = audioTour.speechAvailable;
+  const isCurrentStoryAudio = audioTour.activeStory?.id === story.id;
+  const isPlaying = isCurrentStoryAudio && audioTour.isPlaying;
+  const isPaused = isCurrentStoryAudio && audioTour.isPaused;
+  const speechRate = audioTour.speechRate;
+  const currentSegmentIndex = isCurrentStoryAudio ? audioTour.currentSegmentIndex : 0;
+  const speechError = isCurrentStoryAudio ? audioTour.speechError : null;
+  const autoAdvance = audioTour.autoAdvance;
   const segmentRefs = useRef<(HTMLElement | null)[]>([]);
 
-  // Refresh preferred en-GB voice when browsers load speech synthesis voices asynchronously
-  useEffect(() => {
-    if (!speechAvailable) return;
-    const synth = window.speechSynthesis;
-    const syncVoice = () => {
-      preferredVoiceRef.current = selectPreferredVoice();
-    };
-    syncVoice();
-    if (typeof synth.addEventListener === 'function') {
-      synth.addEventListener('voiceschanged', syncVoice);
-      return () => {
-        synth.removeEventListener?.('voiceschanged', syncVoice);
-      };
-    }
-    return undefined;
-  }, [speechAvailable]);
+  const queueIds = useMemo(() => stories.map((entry) => entry.id), [stories]);
 
   const currentIndex = useMemo(
     () => stories.findIndex((entry) => entry.id === story.id),
@@ -189,139 +152,52 @@ export default function StoryReaderModal({
   const trailProgressPercent =
     stories.length > 0 ? Math.round(((safeIndex + 1) / stories.length) * 100) : 100;
 
-  const speechSegments = useMemo(
-    () => [
-      story.title,
-      ...story.paragraphs,
-      `Spot it on your walk: ${story.spotToday}`,
-      `Did you know? ${story.didYouKnow}`,
-    ],
-    [story.title, story.paragraphs, story.spotToday, story.didYouKnow]
-  );
+  const speechSegments = useMemo(() => buildStorySpeechSegments(story), [story]);
 
   const estimatedMinutes = useMemo(() => {
     const words = speechSegments.join(' ').trim().split(/\s+/).filter(Boolean).length;
     return Math.max(1, Math.round(words / 155));
   }, [speechSegments]);
 
-  const stopSpeech = useCallback(() => {
-    speechSessionRef.current += 1;
-    if (isSpeechSynthesisSupported()) {
-      window.speechSynthesis.cancel();
-    }
-    setIsPlaying(false);
-    setIsPaused(false);
-    setSpeechError(null);
-    setCurrentSegmentIndex(0);
-  }, []);
-
-  const speakFromIndex = useCallback(
-    (startIndex: number, rate: SpeechRate) => {
-      if (!isSpeechSynthesisSupported()) return;
-      const sessionId = ++speechSessionRef.current;
-      setSpeechError(null);
-      window.speechSynthesis.cancel();
-
-      const speakNext = (idx: number) => {
-        if (speechSessionRef.current !== sessionId) return;
-        if (idx >= speechSegments.length) {
-          setIsPlaying(false);
-          setIsPaused(false);
-          setCurrentSegmentIndex(0);
-          return;
-        }
-        setCurrentSegmentIndex(idx);
-        const utterance = new SpeechSynthesisUtterance(speechSegments[idx]);
-        utterance.lang = 'en-GB';
-        utterance.rate = rate;
-        const preferredVoice = preferredVoiceRef.current ?? selectPreferredVoice();
-        if (preferredVoice) {
-          preferredVoiceRef.current = preferredVoice;
-          utterance.voice = preferredVoice;
-        }
-        utterance.onend = () => {
-          if (speechSessionRef.current === sessionId) {
-            speakNext(idx + 1);
-          }
-        };
-        utterance.onerror = (event) => {
-          if (speechSessionRef.current !== sessionId) return;
-          const errorCode = (event as SpeechSynthesisErrorEvent | undefined)?.error;
-          setIsPlaying(false);
-          setIsPaused(false);
-          if (errorCode !== 'canceled' && errorCode !== 'interrupted') {
-            setSpeechError(
-              'Read-aloud could not start on this device. Tap play to try again or read the story below.'
-            );
-          }
-        };
-        window.speechSynthesis.speak(utterance);
-      };
-
-      setIsPlaying(true);
-      setIsPaused(false);
-      speakNext(startIndex);
-    },
-    [speechSegments]
-  );
-
   const handleTogglePlayPause = useCallback(() => {
-    if (!speechAvailable) return;
-
-    if (isPlaying && !isPaused) {
-      // Cancel current utterance and remember currentSegmentIndex so resume works reliably across mobile browsers
-      speechSessionRef.current += 1;
-      window.speechSynthesis.cancel();
-      setIsPaused(true);
-      return;
-    }
-
-    if (isPlaying && isPaused) {
-      speakFromIndex(currentSegmentIndex, speechRateRef.current);
-      return;
-    }
-
-    if (speechError) {
-      speakFromIndex(currentSegmentIndex, speechRateRef.current);
-      return;
-    }
-
-    speakFromIndex(0, speechRateRef.current);
-  }, [speechAvailable, isPlaying, isPaused, speechError, currentSegmentIndex, speakFromIndex]);
+    audioTour.togglePlayPause(story, queueIds);
+  }, [audioTour, story, queueIds]);
 
   const handleToggleSpeed = useCallback(() => {
-    const currentIdx = SPEECH_RATES.indexOf(speechRate);
-    const nextRate: SpeechRate = SPEECH_RATES[(currentIdx + 1) % SPEECH_RATES.length];
-    setSpeechRate(nextRate);
-    speechRateRef.current = nextRate;
-    if (isPlaying && !isPaused) {
-      speakFromIndex(currentSegmentIndex, nextRate);
-    }
-  }, [speechRate, isPlaying, isPaused, currentSegmentIndex, speakFromIndex]);
+    audioTour.cycleSpeechRate();
+  }, [audioTour]);
 
   const handleClose = useCallback(() => {
-    stopSpeech();
+    // Keep audio playing in the persistent mini-player when mounted inside App's AudioTourProvider.
+    // When rendered standalone without an outer provider, stop speech so audio is not orphaned.
+    if (!hasExternalAudioProvider) {
+      audioTour.stopSpeech();
+    }
     onCloseRef.current();
-  }, [stopSpeech]);
+  }, [audioTour, hasExternalAudioProvider]);
 
   const handleNavigate = useCallback(
     (target: EnrichedLocalStory) => {
-      stopSpeech();
+      audioTour.stopSpeech();
       onNavigateRef.current?.(target);
       onNavigateIdRef.current?.(target.id);
     },
-    [stopSpeech]
+    [audioTour]
   );
 
-  // Cancel any active speech when story changes or component unmounts
+  // Sync modal stop view when auto-advance or Media Session skips to another stop
   useEffect(() => {
-    if (story.id) {
-      stopSpeech();
-    }
+    audioTour.registerStoryAdvanceListener((nextStoryId) => {
+      const target = ENRICHED_STORY_BY_ID.get(nextStoryId);
+      if (target) {
+        onNavigateRef.current?.(target);
+      }
+      onNavigateIdRef.current?.(nextStoryId);
+    });
     return () => {
-      stopSpeech();
+      audioTour.registerStoryAdvanceListener(null);
     };
-  }, [story.id, stopSpeech]);
+  }, [audioTour]);
 
   const [sourcesExpanded, setSourcesExpanded] = useState(false);
 
@@ -464,7 +340,6 @@ export default function StoryReaderModal({
               <button
                 type="button"
                 onClick={() => {
-                  stopSpeech();
                   onShowOnMap(story.landmarkId);
                 }}
                 aria-label="Show on Map"
@@ -658,24 +533,39 @@ export default function StoryReaderModal({
                       <span className="font-medium">{speechError}</span>
                       <button
                         type="button"
-                        onClick={() => speakFromIndex(currentSegmentIndex, speechRateRef.current)}
+                        onClick={() => audioTour.playStory(story, queueIds)}
                         className="inline-flex items-center gap-1 px-3 py-1.5 min-h-[36px] rounded-full bg-potteries-brick text-white font-semibold hover:bg-potteries-brick-hover transition-colors cursor-pointer shrink-0"
                       >
                         Retry
                       </button>
                     </div>
                   ) : (
-                    <p
-                      role="status"
-                      aria-live="polite"
-                      className="text-copy-secondary sm:pl-15 text-ink-secondary"
-                    >
-                      {isPlaying
-                        ? isPaused
-                          ? 'Paused — tap play to continue reading aloud.'
-                          : `Reading aloud (${currentSegmentIndex + 1} of ${speechSegments.length})…`
-                        : 'Reads the story, spot-it clue, and fact aloud together.'}
-                    </p>
+                    <div className="flex flex-wrap items-center justify-between gap-2 sm:pl-15">
+                      <p
+                        role="status"
+                        aria-live="polite"
+                        className="text-copy-secondary text-ink-secondary"
+                      >
+                        {isPlaying
+                          ? isPaused
+                            ? 'Paused — tap play to continue reading aloud.'
+                            : `Reading aloud (${currentSegmentIndex + 1} of ${speechSegments.length})…`
+                          : 'Reads the story, spot-it clue, and fact aloud together.'}
+                      </p>
+                      <button
+                        type="button"
+                        aria-pressed={autoAdvance}
+                        onClick={audioTour.toggleAutoAdvance}
+                        className={`inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[44px] sm:min-h-[34px] rounded-full text-xs font-semibold border transition-colors cursor-pointer shrink-0 ${
+                          autoAdvance
+                            ? 'bg-[#3E5C45] text-white border-[#3E5C45]'
+                            : 'bg-paper-bg text-ink-primary border-control-border hover:bg-white'
+                        }`}
+                      >
+                        <Repeat className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                        <span>Auto-advance {autoAdvance ? 'on' : 'off'}</span>
+                      </button>
+                    </div>
                   )}
                 </>
               ) : (
@@ -713,7 +603,7 @@ export default function StoryReaderModal({
                     {speechAvailable && (
                       <button
                         type="button"
-                        onClick={() => speakFromIndex(segIdx, speechRateRef.current)}
+                        onClick={() => audioTour.playStory(story, queueIds, segIdx)}
                         aria-label={`Read aloud from paragraph ${idx + 1}`}
                         title={`Listen from paragraph ${idx + 1}`}
                         className={`shrink-0 mt-0.5 inline-flex items-center justify-center w-9 h-9 rounded-full border transition-colors cursor-pointer ${

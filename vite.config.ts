@@ -43,6 +43,33 @@ function copyFilteredPublicDir(): Plugin {
   };
 }
 
+export const CORE_PRECACHE_CHUNK_PREFIXES = [
+  'HistoricMapTab',
+  'StoryReaderModal',
+  'TrailPrintSheet',
+  'leaflet-vendor',
+  'localStories',
+] as const;
+
+export function collectCorePrecacheChunks(distDir: string): string[] {
+  const assetsDir = path.join(distDir, 'assets');
+  if (!fs.existsSync(assetsDir) || !fs.statSync(assetsDir).isDirectory()) {
+    return [];
+  }
+  const files = fs.readdirSync(assetsDir).sort();
+  const matched: string[] = [];
+  for (const file of files) {
+    if (!/\.(?:js|css)$/.test(file)) continue;
+    const isCoreChunk = CORE_PRECACHE_CHUNK_PREFIXES.some(
+      (prefix) => file.startsWith(`${prefix}-`) || file.startsWith(`${prefix}.`)
+    );
+    if (isCoreChunk) {
+      matched.push(`/assets/${file}`);
+    }
+  }
+  return matched;
+}
+
 function stampServiceWorkerCacheVersion(): Plugin {
   return {
     name: 'stamp-sw-cache-version',
@@ -57,8 +84,11 @@ function stampServiceWorkerCacheVersion(): Plugin {
         .update(fs.readFileSync(indexHtmlPath))
         .digest('hex')
         .slice(0, 12);
+      const coreChunks = collectCorePrecacheChunks(distDir);
       const swContent = fs.readFileSync(distSwPath, 'utf8');
-      const stamped = swContent.replaceAll('__BUILD_CACHE_VERSION__', hash);
+      const stamped = swContent
+        .replaceAll('__BUILD_CACHE_VERSION__', hash)
+        .replaceAll('/* __PRECACHE_CORE_CHUNKS__ */ []', JSON.stringify(coreChunks));
       if (stamped !== swContent) {
         fs.writeFileSync(distSwPath, stamped, 'utf8');
       }

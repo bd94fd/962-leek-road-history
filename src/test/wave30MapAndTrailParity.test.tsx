@@ -1,0 +1,597 @@
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import vm from 'node:vm';
+import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { collectCorePrecacheChunks } from '../../vite.config';
+import { AudioTourMiniPlayer } from '../components/AudioTourMiniPlayer';
+import ExploreTab from '../components/ExploreTab';
+import { OfflineStatusBanner } from '../components/OfflineStatusBanner';
+import { SpyglassLensOverlay } from '../components/SpyglassLensOverlay';
+import StoryReaderModal from '../components/StoryReaderModal';
+import { AudioTourProvider, buildStorySpeechSegments } from '../contexts/AudioTourContext';
+import { ENRICHED_LOCAL_STORIES } from '../data/localStories';
+import { MAP_LANDMARKS } from '../data/mapData';
+import { buildHashState, parseHashState } from '../utils/hashState';
+import { collectTrailOfflineAssetUrls } from '../utils/offlineTrails';
+
+const { flyToMock, setViewMock, watchPositionMock, clearWatchMock } = vi.hoisted(() => ({
+  flyToMock: vi.fn(),
+  setViewMock: vi.fn(),
+  watchPositionMock: vi.fn(),
+  clearWatchMock: vi.fn(),
+}));
+
+vi.mock('leaflet', () => {
+  const createLayerGroup = () => ({
+    addTo: vi.fn().mockReturnThis(),
+    clearLayers: vi.fn(),
+    eachLayer: vi.fn(),
+  });
+
+  const mapMock = {
+    flyTo: flyToMock,
+    setView: setViewMock,
+    getZoom: vi.fn(() => 16),
+    getCenter: vi.fn(() => ({ lat: 53.02656, lng: -2.15276 })),
+    getSize: vi.fn(() => ({ x: 800, y: 500 })),
+    containerPointToLayerPoint: vi.fn((pt: [number, number] | { x: number; y: number }) =>
+      Array.isArray(pt) ? { x: pt[0], y: pt[1] } : pt
+    ),
+    latLngToLayerPoint: vi.fn(() => ({ x: 0, y: 0 })),
+    removeLayer: vi.fn(),
+    remove: vi.fn(),
+    on: vi.fn(),
+    off: vi.fn(),
+    invalidateSize: vi.fn(),
+  };
+
+  const tileLayer = Object.assign(
+    vi.fn(() => ({
+      addTo: vi.fn().mockReturnThis(),
+      bringToBack: vi.fn().mockReturnThis(),
+      setOpacity: vi.fn(),
+      getContainer: vi.fn(() => document.createElement('div')),
+      on: vi.fn(),
+    })),
+    {
+      wms: vi.fn(() => ({
+        addTo: vi.fn().mockReturnThis(),
+        setOpacity: vi.fn(),
+        getContainer: vi.fn(() => document.createElement('div')),
+        on: vi.fn(),
+      })),
+    }
+  );
+
+  const marker = vi.fn(() => ({
+    bindTooltip: vi.fn().mockReturnThis(),
+    bindPopup: vi.fn().mockReturnThis(),
+    on: vi.fn(),
+    setIcon: vi.fn().mockReturnThis(),
+    setZIndexOffset: vi.fn().mockReturnThis(),
+    setLatLng: vi.fn().mockReturnThis(),
+    addTo: vi.fn().mockReturnThis(),
+  }));
+
+  const polyline = vi.fn(() => ({
+    bindTooltip: vi.fn().mockReturnThis(),
+    addTo: vi.fn().mockReturnThis(),
+  }));
+
+  const polygon = vi.fn(() => ({
+    bindTooltip: vi.fn().mockReturnThis(),
+    addTo: vi.fn().mockReturnThis(),
+  }));
+
+  const circle = vi.fn(() => ({
+    setLatLng: vi.fn().mockReturnThis(),
+    setRadius: vi.fn().mockReturnThis(),
+    addTo: vi.fn().mockReturnThis(),
+  }));
+
+  const circleMarker = vi.fn(() => ({
+    bindTooltip: vi.fn().mockReturnThis(),
+    on: vi.fn(),
+    addTo: vi.fn().mockReturnThis(),
+  }));
+
+  const imageOverlay = vi.fn(() => ({
+    addTo: vi.fn().mockReturnThis(),
+    setOpacity: vi.fn(),
+    getElement: vi.fn(() => document.createElement('img')),
+    getBounds: vi.fn(() => ({ getNorthWest: () => ({ lat: 53.04, lng: -2.18 }) })),
+    on: vi.fn(),
+  }));
+
+  const divIcon = vi.fn((opts: Record<string, unknown>) => opts);
+
+  return {
+    default: {
+      map: vi.fn(() => mapMock),
+      layerGroup: vi.fn(createLayerGroup),
+      tileLayer,
+      imageOverlay,
+      marker,
+      polyline,
+      polygon,
+      circle,
+      circleMarker,
+      divIcon,
+    },
+  };
+});
+
+import HistoricMapTab from '../components/HistoricMapTab';
+import type { EnrichedLocalStory } from '../data/localStories';
+
+function PersistentAudioHarness({
+  modalOpen,
+  stories,
+  onClose,
+  onOpenStory,
+}: {
+  modalOpen: boolean;
+  stories: readonly EnrichedLocalStory[];
+  onClose: () => void;
+  onOpenStory: (storyId: string, queueIds: readonly string[]) => void;
+}) {
+  return (
+    <AudioTourProvider>
+      {modalOpen && (
+        <StoryReaderModal
+          story={stories[0]}
+          stories={stories}
+          onClose={onClose}
+          onShowOnMap={vi.fn()}
+          onSelectImage={vi.fn()}
+        />
+      )}
+      {!modalOpen && <AudioTourMiniPlayer onOpenStory={onOpenStory} />}
+    </AudioTourProvider>
+  );
+}
+
+describe('Wave 30 — Historic Map & Walking Trail Parity', () => {
+  const originalGeolocation = navigator.geolocation;
+  const originalSpeechSynthesis = window.speechSynthesis;
+  const originalMediaSession = navigator.mediaSession;
+  const originalWakeLock = (navigator as Navigator & { wakeLock?: unknown }).wakeLock;
+  const originalOnLine = navigator.onLine;
+  const tempDirs: string[] = [];
+
+  beforeEach(() => {
+    flyToMock.mockClear();
+    setViewMock.mockClear();
+    watchPositionMock.mockReset();
+    clearWatchMock.mockReset();
+    window.localStorage.clear();
+  });
+
+  afterEach(() => {
+    Object.defineProperty(navigator, 'geolocation', {
+      configurable: true,
+      value: originalGeolocation,
+    });
+    Object.defineProperty(window, 'speechSynthesis', {
+      configurable: true,
+      value: originalSpeechSynthesis,
+    });
+    Object.defineProperty(navigator, 'mediaSession', {
+      configurable: true,
+      value: originalMediaSession,
+    });
+    Object.defineProperty(navigator, 'wakeLock', {
+      configurable: true,
+      value: originalWakeLock,
+    });
+    Object.defineProperty(navigator, 'onLine', {
+      configurable: true,
+      value: originalOnLine,
+    });
+    while (tempDirs.length > 0) {
+      fs.rmSync(tempDirs.pop() as string, { recursive: true, force: true });
+    }
+  });
+
+  it('Feature 1: jumps to OS grid references from #map-search (Enter) and LiveOsgbReadout Go-to form with dismissible pin card', async () => {
+    const user = userEvent.setup();
+    render(<HistoricMapTab onSelectImage={vi.fn()} />);
+
+    const searchInput = screen.getByLabelText('Filter corridor landmarks');
+    await user.type(searchInput, 'SJ 906 471{Enter}');
+
+    expect(flyToMock.mock.calls.length + setViewMock.mock.calls.length).toBeGreaterThan(0);
+    const pinCard = screen.getByTestId('coordinate-pin-card');
+    expect(pinCard.textContent).toContain('SJ 906 471');
+    expect(screen.getByRole('button', { name: /Copy Link/i })).toBeTruthy();
+
+    await user.click(screen.getByRole('button', { name: 'Dismiss coordinate pin' }));
+    expect(screen.queryByTestId('coordinate-pin-card')).toBeNull();
+
+    // Also test inline "Go to" form inside LiveOsgbReadout
+    await user.click(screen.getByRole('button', { name: 'Go to' }));
+    const goToInput = screen.getByLabelText('OS grid reference or decimal coordinates');
+    await user.type(goToInput, '53.02656, -2.15276');
+    await user.click(screen.getByRole('button', { name: 'Jump' }));
+
+    expect(screen.getByTestId('coordinate-pin-card')).toBeTruthy();
+    expect(screen.getByTestId('coordinate-pin-card').textContent).toContain('53.02656');
+  });
+
+  it('Feature 2: supports Spyglass toolbar toggle, SpyglassLensOverlay presets/keyboard nav, and mode=spyglass hash round-trip', async () => {
+    // URL hash state round-trip
+    const parsed = parseHashState('#tab=map&mode=spyglass&era=os-1888-1913');
+    expect(parsed.tab).toBe('map');
+    expect(parsed.map?.comparisonMode).toBe('spyglass');
+    const serialized = buildHashState({
+      tab: 'map',
+      cat: 'All',
+      img: null,
+      map: {
+        base: 'osm',
+        historic: 'nls-6inch',
+        comparisonMode: 'spyglass',
+        opacity: 65,
+        splitPercent: 50,
+      },
+    });
+    expect(serialized).toContain('mode=spyglass');
+
+    // SpyglassLensOverlay keyboard & radius presets
+    const onLiveChange = vi.fn();
+    const onCommit = vi.fn();
+    const containerRef = { current: document.createElement('div') };
+    vi.spyOn(containerRef.current, 'getBoundingClientRect').mockReturnValue({
+      left: 0,
+      top: 0,
+      width: 800,
+      height: 500,
+      right: 800,
+      bottom: 500,
+      x: 0,
+      y: 0,
+      toJSON: () => ({}),
+    });
+
+    const user = userEvent.setup();
+    const { unmount: unmountSpyglass } = render(
+      <SpyglassLensOverlay
+        value={{ x: 400, y: 250, radius: 120 }}
+        lensLabel="OS 6-inch (1888–1913)"
+        baseLabel="Street Map"
+        containerRef={containerRef}
+        onPreview={onLiveChange}
+        onCommit={onCommit}
+      />
+    );
+
+    const handle = screen.getByTestId('spyglass-lens-handle');
+    handle.focus();
+    fireEvent.keyDown(handle, { key: 'ArrowRight' });
+    expect(onCommit).toHaveBeenLastCalledWith(expect.objectContaining({ x: 416, y: 250 }));
+
+    fireEvent.keyDown(handle, { key: '+' });
+    expect(onCommit).toHaveBeenLastCalledWith(expect.objectContaining({ radius: 135 }));
+
+    await user.click(screen.getByRole('button', { name: /Large/i }));
+    expect(onCommit).toHaveBeenLastCalledWith(expect.objectContaining({ radius: 170 }));
+    unmountSpyglass();
+
+    // Toolbar toggle in HistoricMapTab
+    render(<HistoricMapTab onSelectImage={vi.fn()} />);
+    const spyglassBtn = screen.getByRole('button', { name: 'Spyglass Lens' });
+    await user.click(spyglassBtn);
+    expect(spyglassBtn.getAttribute('aria-pressed')).toBe('true');
+    expect(screen.getByTestId('spyglass-lens-overlay')).toBeTruthy();
+  });
+
+  it('Feature 3: surfaces GPX, GeoJSON, and multi-stop Google Maps walking links in ExploreTab and HistoricMapTab', async () => {
+    const user = userEvent.setup();
+    render(
+      <ExploreTab
+        onOpenStory={vi.fn()}
+        onSelectTab={vi.fn()}
+        onStartGuidedWalk={vi.fn()}
+        onJumpToMapLandmark={vi.fn()}
+      />
+    );
+
+    // Every trail card exposes GPX, GeoJSON, and Google Maps walking directions
+    const gpxButtons = screen.getAllByRole('button', { name: /GPX/i });
+    const geoJsonButtons = screen.getAllByRole('button', { name: /GeoJSON/i });
+    const routeLinks = screen.getAllByRole('link', { name: /Route in Maps/i });
+    expect(gpxButtons.length).toBeGreaterThanOrEqual(3);
+    expect(geoJsonButtons.length).toBeGreaterThanOrEqual(3);
+    expect(routeLinks.length).toBeGreaterThanOrEqual(3);
+    expect(routeLinks[0].getAttribute('href')).toContain('google.com/maps/dir/');
+    expect(routeLinks[0].getAttribute('href')).toContain('travelmode=walking');
+
+    // HistoricMapTab More menu exposes corridor pin GPX & GeoJSON downloads
+    render(<HistoricMapTab onSelectImage={vi.fn()} />);
+    await user.click(screen.getByRole('button', { name: /More/i }));
+    expect(screen.getByRole('menuitem', { name: /Export Pins \(GPX\)/i })).toBeTruthy();
+    expect(screen.getByRole('menuitem', { name: /Export Pins \(GeoJSON\)/i })).toBeTruthy();
+  });
+
+  it('Feature 4: collects core chunks in vite.config, caches same-origin trail assets in sw.js PRECACHE_TRAIL, and renders offline banner', async () => {
+    // 1. Verify collectCorePrecacheChunks selects core lazy chunks only
+    const tmpDist = fs.mkdtempSync(path.join(os.tmpdir(), 'wave30-dist-'));
+    tempDirs.push(tmpDist);
+    const assetsDir = path.join(tmpDist, 'assets');
+    fs.mkdirSync(assetsDir, { recursive: true });
+    fs.writeFileSync(path.join(assetsDir, 'HistoricMapTab-abc123.js'), 'export {};');
+    fs.writeFileSync(path.join(assetsDir, 'StoryReaderModal-def456.js'), 'export {};');
+    fs.writeFileSync(path.join(assetsDir, 'leaflet-vendor-7890ab.js'), 'export {};');
+    fs.writeFileSync(path.join(assetsDir, 'TimelineTab-zzz999.js'), 'export {};');
+
+    const coreChunks = collectCorePrecacheChunks(tmpDist);
+    expect(coreChunks).toEqual([
+      '/assets/HistoricMapTab-abc123.js',
+      '/assets/StoryReaderModal-def456.js',
+      '/assets/leaflet-vendor-7890ab.js',
+    ]);
+
+    // 2. Verify public/sw.js PRECACHE_TRAIL validates same-origin /images/optimized/ only
+    const swSource = fs
+      .readFileSync(path.resolve(process.cwd(), 'public/sw.js'), 'utf8')
+      .replaceAll('__BUILD_CACHE_VERSION__', 'deadbeef1234');
+
+    const listeners = new Map<string, (event: unknown) => void>();
+    const cacheStore = new Map<string, Map<string, unknown>>();
+    const cachesMock = {
+      open: async (name: string) => {
+        let map = cacheStore.get(name);
+        if (!map) {
+          map = new Map();
+          cacheStore.set(name, map);
+        }
+        return {
+          match: async (req: string) => map.get(req),
+          put: async (req: string, res: unknown) => {
+            map.set(req, res);
+          },
+          addAll: async () => {},
+          keys: async () => [...map.keys()],
+        };
+      },
+      keys: async () => [...cacheStore.keys()],
+      delete: async (k: string) => cacheStore.delete(k),
+    };
+
+    const fetchMock = vi.fn(async () => ({ ok: true, status: 200, clone: () => ({ ok: true }) }));
+    const sandbox = {
+      self: {
+        location: { origin: 'https://example.org' },
+        addEventListener: (type: string, cb: (event: unknown) => void) => listeners.set(type, cb),
+        skipWaiting: async () => {},
+        clients: { claim: async () => {} },
+      },
+      caches: cachesMock,
+      fetch: fetchMock,
+      URL,
+      Request,
+      Response,
+      Set,
+      Promise,
+    };
+    vm.runInNewContext(swSource, sandbox);
+
+    const messageHandler = listeners.get('message');
+    expect(messageHandler).toBeDefined();
+
+    const postedMessages: unknown[] = [];
+    const waitPromises: Promise<unknown>[] = [];
+    messageHandler?.({
+      data: {
+        type: 'PRECACHE_TRAIL',
+        trailId: 'trains-and-canal',
+        urls: [
+          '/images/optimized/sample-w800.webp',
+          'https://evil.example/images/optimized/bad.webp', // cross-origin must be rejected
+          '/assets/not-an-image.js', // non-optimized path must be rejected
+        ],
+      },
+      ports: [{ postMessage: (msg: unknown) => postedMessages.push(msg) }],
+      waitUntil: (p: Promise<unknown>) => waitPromises.push(p),
+    });
+    await Promise.all(waitPromises);
+
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    expect(
+      cacheStore.get('bucknall-archive-saved-trails-v1')?.has('/images/optimized/sample-w800.webp')
+    ).toBe(true);
+    expect(postedMessages).toContainEqual(
+      expect.objectContaining({
+        type: 'PRECACHE_TRAIL_RESULT',
+        trailId: 'trains-and-canal',
+        ok: true,
+        cachedCount: 1,
+        totalCount: 1,
+      })
+    );
+
+    // 3. Verify collectTrailOfflineAssetUrls resolves optimized derivatives for a trail
+    const trailUrls = await collectTrailOfflineAssetUrls('trains-canal');
+    expect(trailUrls.length).toBeGreaterThan(0);
+    expect(trailUrls.every((u) => u.startsWith('/images/optimized/'))).toBe(true);
+
+    // 4. Verify OfflineStatusBanner renders accessible offline notice
+    render(<OfflineStatusBanner compact />);
+    expect(screen.getByTestId('offline-status-banner').textContent).toContain('You are offline');
+  });
+
+  it('Feature 5: persists audio tour across modal close, auto-advances stops, wires mediaSession/wakeLock, and shows 45m GPS arrival banner with 75m hysteresis', async () => {
+    // Mock speechSynthesis + SpeechSynthesisUtterance
+    const spokenUtterances: Array<{
+      text: string;
+      onend: ((ev: Event) => void) | null;
+      onerror: ((ev: Event) => void) | null;
+    }> = [];
+    const speakMock = vi.fn((utt) => {
+      spokenUtterances.push(utt);
+    });
+    const cancelMock = vi.fn();
+
+    class MockUtterance {
+      text: string;
+      rate = 1;
+      lang = '';
+      voice: SpeechSynthesisVoice | null = null;
+      onend: ((ev: Event) => void) | null = null;
+      onerror: ((ev: Event) => void) | null = null;
+      constructor(text: string) {
+        this.text = text;
+      }
+    }
+    vi.stubGlobal('SpeechSynthesisUtterance', MockUtterance);
+    Object.defineProperty(window, 'speechSynthesis', {
+      configurable: true,
+      value: {
+        speak: speakMock,
+        cancel: cancelMock,
+        getVoices: () => [{ lang: 'en-GB', name: 'UK English' } as SpeechSynthesisVoice],
+        addEventListener: vi.fn(),
+        removeEventListener: vi.fn(),
+      },
+    });
+
+    // Mock navigator.mediaSession and navigator.wakeLock
+    const setActionHandlerMock = vi.fn();
+    Object.defineProperty(navigator, 'mediaSession', {
+      configurable: true,
+      value: {
+        metadata: null,
+        playbackState: 'none',
+        setActionHandler: setActionHandlerMock,
+      },
+    });
+    const wakeLockReleaseMock = vi.fn(async () => {});
+    const wakeLockRequestMock = vi.fn(async () => ({ release: wakeLockReleaseMock }));
+    Object.defineProperty(navigator, 'wakeLock', {
+      configurable: true,
+      value: { request: wakeLockRequestMock },
+    });
+
+    const user = userEvent.setup();
+    const trailStories = ENRICHED_LOCAL_STORIES.filter((s) => s.adventureId === 'trains-canal');
+    const onOpenStory = vi.fn();
+    const onClose = vi.fn();
+
+    const { rerender } = render(
+      <PersistentAudioHarness
+        modalOpen={true}
+        stories={trailStories}
+        onClose={onClose}
+        onOpenStory={onOpenStory}
+      />
+    );
+    await user.click(screen.getByRole('button', { name: 'Play read-aloud' }));
+    expect(speakMock).toHaveBeenCalledTimes(1);
+    expect(setActionHandlerMock).toHaveBeenCalledWith('play', expect.any(Function));
+    expect(wakeLockRequestMock).toHaveBeenCalledWith('screen');
+
+    // Close modal -> speech must NOT be cancelled; mini-player takes over
+    cancelMock.mockClear();
+    await user.click(screen.getByRole('button', { name: 'Close story' }));
+    expect(cancelMock).not.toHaveBeenCalled();
+
+    rerender(
+      <PersistentAudioHarness
+        modalOpen={false}
+        stories={trailStories}
+        onClose={onClose}
+        onOpenStory={onOpenStory}
+      />
+    );
+    const miniPlayer = screen.getByTestId('audio-tour-mini-player');
+    expect(miniPlayer.textContent).toContain(trailStories[0].title);
+
+    // Enable Auto-advance and finish every segment of stop 1 -> should auto-advance to stop 2
+    await user.click(screen.getByRole('button', { name: 'Auto-advance off' }));
+    const totalSegments = buildStorySpeechSegments(trailStories[0]).length;
+    for (let i = 0; i < totalSegments; i += 1) {
+      act(() => {
+        spokenUtterances[spokenUtterances.length - 1].onend?.(new Event('end'));
+      });
+    }
+
+    await waitFor(() => {
+      expect(screen.getByTestId('audio-tour-mini-player').textContent).toContain(
+        trailStories[1].title
+      );
+    });
+
+    // Test 45m GPS arrival banner with 75m hysteresis in HistoricMapTab
+    let geoSuccessCb: ((pos: GeolocationPosition) => void) | null = null;
+    watchPositionMock.mockImplementation((success: (pos: GeolocationPosition) => void) => {
+      geoSuccessCb = success;
+      return 77;
+    });
+    Object.defineProperty(navigator, 'geolocation', {
+      configurable: true,
+      value: {
+        watchPosition: watchPositionMock,
+        clearWatch: clearWatchMock,
+      },
+    });
+
+    const targetLandmark = MAP_LANDMARKS.find((lm) => lm.id === trailStories[0].landmarkId);
+    if (!targetLandmark) throw new Error('Expected matching landmark for first trail story');
+    render(
+      <AudioTourProvider>
+        <HistoricMapTab onSelectImage={vi.fn()} />
+      </AudioTourProvider>
+    );
+
+    await user.click(screen.getByRole('button', { name: /Locate Me/i }));
+    expect(watchPositionMock).toHaveBeenCalled();
+
+    // Emit position right at the landmark (< 45m) -> arrival banner appears
+    act(() => {
+      geoSuccessCb?.({
+        coords: {
+          latitude: targetLandmark.lat,
+          longitude: targetLandmark.lon,
+          accuracy: 10,
+          altitude: null,
+          altitudeAccuracy: null,
+          heading: null,
+          speed: null,
+        },
+        timestamp: Date.now(),
+      } as GeolocationPosition);
+    });
+
+    const arrivalBanner = await screen.findByTestId('gps-arrival-banner');
+    expect(arrivalBanner.textContent).toContain(targetLandmark.shortTitle);
+    expect(screen.getByRole('button', { name: /Play Audio/i })).toBeTruthy();
+    expect(screen.getByRole('button', { name: /Stamp Passport/i })).toBeTruthy();
+
+    // Dismiss banner; staying within 75m should NOT re-trigger banner
+    await user.click(
+      within(arrivalBanner).getByRole('button', { name: 'Dismiss arrival notification' })
+    );
+    expect(screen.queryByTestId('gps-arrival-banner')).toBeNull();
+
+    act(() => {
+      geoSuccessCb?.({
+        coords: {
+          latitude: targetLandmark.lat + 0.0001,
+          longitude: targetLandmark.lon,
+          accuracy: 10,
+          altitude: null,
+          altitudeAccuracy: null,
+          heading: null,
+          speed: null,
+        },
+        timestamp: Date.now(),
+      } as GeolocationPosition);
+    });
+    expect(screen.queryByTestId('gps-arrival-banner')).toBeNull();
+
+    vi.unstubAllGlobals();
+  });
+});

@@ -22,6 +22,7 @@ import {
   Columns2,
   Compass,
   Copy,
+  Download,
   ExternalLink,
   Eye,
   Footprints,
@@ -29,8 +30,10 @@ import {
   Layers,
   Link2,
   LocateFixed,
+  MapPin,
   Navigation,
   Pickaxe,
+  Play,
   RotateCcw,
   Ruler,
   SlidersHorizontal,
@@ -38,6 +41,7 @@ import {
   Undo2,
   X,
 } from 'lucide-react';
+import { useAudioTourOptional } from '../contexts/AudioTourContext';
 import { findComparisonIdsForLandmark, getComparisonPairLabel } from '../data/comparisonPairsIndex';
 import { resolveEvidenceItems } from '../data/evidenceLinks';
 import { GALLERY_BY_FILE, GALLERY_ITEMS } from '../data/galleryData';
@@ -76,8 +80,10 @@ import {
 } from '../data/mapData';
 import { SOURCES } from '../data/sources';
 import type { GalleryItem } from '../data/types';
+import { WALKTHROUGH_SUMMARIES } from '../data/walkthroughsIndex';
 import { useRecordFocusHandoff } from '../hooks/useRecordFocusHandoff';
 import { copyTextToClipboard } from '../utils/citationFormat';
+import { downloadTextFile } from '../utils/dataExport';
 import {
   buildHashState,
   DEFAULT_HISTORIC_OPACITY,
@@ -92,11 +98,14 @@ import {
   type ProjectedPin,
 } from '../utils/mapClustering';
 import { prefersReducedMotion } from '../utils/motion';
+import { useOnlineStatus } from '../utils/offlineTrails';
 import {
   computePolygonAreaSqMeters,
   computePolylineDistanceMeters,
   formatAreaMetricImperial,
   formatDistanceMetricImperial,
+  type ParsedCoordinateQuery,
+  parseCoordinateQuery,
   wgs84ToOsgb36GridRef,
 } from '../utils/osgb';
 import {
@@ -106,12 +115,24 @@ import {
   normalizeQuery,
 } from '../utils/searchPredicates';
 import {
+  sanitizeExportFilename,
+  serializeLandmarksToGeoJson,
+  serializeLandmarksToGpx,
+  serializeMeasureToGeoJson,
+  serializeMeasureToGpx,
+  serializeWalkthroughToGeoJson,
+  serializeWalkthroughToGpx,
+} from '../utils/spatialExport';
+import {
   applySplitClipToLayer,
+  type ComparisonMode,
   clearHistoricLayerClip,
   type HistoricOverlayInstance,
+  type SpyglassLensCoords,
   setHistoricLayerOpacity,
 } from '../utils/splitClip';
 import {
+  buildMultiStopWalkingDirectionsUrl,
   buildWalkingDirectionsUrl,
   computeDistanceMeters,
   findNearestStop,
@@ -126,11 +147,13 @@ import { CopyActionButton } from './CopyActionButton';
 import { EmptyFilterState } from './EmptyFilterState';
 import HistoricMapPrintSummary from './HistoricMapPrintSummary';
 import { MapStatusBanner } from './MapStatusBanner';
+import { OfflineStatusBanner } from './OfflineStatusBanner';
 import { PlateTriggerButton } from './PlateTriggerButton';
 import { PrintModeContext } from './PrintModeContext';
 import { ResponsivePicture } from './ResponsivePicture';
 import { SearchInput } from './SearchInput';
 import { SplitCurtainSlider } from './SplitCurtainSlider';
+import { SpyglassLensOverlay } from './SpyglassLensOverlay';
 import { StepperControls } from './StepperControls';
 
 interface HistoricMapTabProps {
@@ -281,8 +304,10 @@ interface LiveOsgbReadoutHandle {
 
 const LiveOsgbReadout = memo(function LiveOsgbReadout({
   readoutRef,
+  onJumpToCoordinate,
 }: {
   readoutRef: RefObject<LiveOsgbReadoutHandle | null>;
+  onJumpToCoordinate?: (parsed: ParsedCoordinateQuery) => void;
 }) {
   const [coords, setCoords] = useState<{ lat: number; lon: number }>({
     lat: CORRIDOR_CENTER.lat,
@@ -291,6 +316,9 @@ const LiveOsgbReadout = memo(function LiveOsgbReadout({
   const coordsRef = useRef(coords);
   coordsRef.current = coords;
   const [copiedCoords, setCopiedCoords] = useState(false);
+  const [gotoOpen, setGotoOpen] = useState(false);
+  const [gotoInput, setGotoInput] = useState('');
+  const [gotoError, setGotoError] = useState<string | null>(null);
 
   useImperativeHandle(
     readoutRef,
@@ -305,8 +333,20 @@ const LiveOsgbReadout = memo(function LiveOsgbReadout({
 
   const gridRef = wgs84ToOsgb36GridRef(coords.lat, coords.lon, 8) ?? CORRIDOR_CENTER.gridRef;
 
+  const handleSubmitGoto = () => {
+    const parsed = parseCoordinateQuery(gotoInput);
+    if (!parsed) {
+      setGotoError('Enter a valid OS grid ref (e.g. SJ 906 471) or lat, lon pair.');
+      return;
+    }
+    setGotoError(null);
+    setGotoOpen(false);
+    setGotoInput('');
+    onJumpToCoordinate?.(parsed);
+  };
+
   return (
-    <div className="inline-flex items-center gap-1.5 font-mono-ref text-[11px] bg-white px-2 py-0.5 rounded border border-border-hairline text-blue-brick">
+    <div className="inline-flex flex-wrap items-center gap-1.5 font-mono-ref text-[11px] bg-white px-2 py-0.5 rounded border border-border-hairline text-blue-brick">
       <span data-testid="live-osgb-readout">
         OS Grid: <strong>{gridRef}</strong>
       </span>
@@ -336,6 +376,55 @@ const LiveOsgbReadout = memo(function LiveOsgbReadout({
         }}
         className="inline-flex items-center gap-0.5 min-h-[32px] sm:min-h-[28px] px-2 sm:px-1.5 py-0.5 rounded bg-paper-bg hover:bg-surface-muted text-blue-brick cursor-pointer"
       />
+      {onJumpToCoordinate && (
+        <button
+          type="button"
+          aria-expanded={gotoOpen}
+          onClick={() => {
+            setGotoOpen((prev) => !prev);
+            setGotoError(null);
+          }}
+          className="print-hidden inline-flex items-center gap-0.5 min-h-[32px] sm:min-h-[28px] px-2 sm:px-1.5 py-0.5 rounded bg-paper-bg hover:bg-surface-muted text-potteries-brick font-semibold cursor-pointer"
+        >
+          <MapPin className="w-3 h-3" aria-hidden="true" />
+          <span>Go to</span>
+        </button>
+      )}
+      {gotoOpen && onJumpToCoordinate && (
+        <form
+          onSubmit={(event) => {
+            event.preventDefault();
+            handleSubmitGoto();
+          }}
+          className="print-hidden w-full flex flex-wrap items-center gap-1.5 pt-1 border-t border-border-hairline"
+        >
+          <label htmlFor="osgb-goto-input" className="sr-only">
+            OS grid reference or decimal coordinates
+          </label>
+          <input
+            id="osgb-goto-input"
+            type="text"
+            value={gotoInput}
+            onChange={(e) => {
+              setGotoInput(e.target.value);
+              if (gotoError) setGotoError(null);
+            }}
+            placeholder="SJ 906 471 or 53.0265, -2.1527"
+            className="flex-1 min-w-[170px] px-2 py-1 min-h-[34px] rounded bg-paper-bg border border-control-border text-xs text-ink-primary"
+          />
+          <button
+            type="submit"
+            className="px-2.5 py-1 min-h-[34px] rounded bg-potteries-brick text-white text-xs font-semibold hover:bg-potteries-brick-hover cursor-pointer"
+          >
+            Jump
+          </button>
+          {gotoError && (
+            <span role="alert" className="w-full text-[11px] text-potteries-brick font-sans">
+              {gotoError}
+            </span>
+          )}
+        </form>
+      )}
     </div>
   );
 });
@@ -629,10 +718,26 @@ function HistoricMapTab({
   const [historicLayerId, setHistoricLayerId] = useState<MapComparisonLayerId>(
     initialMapParams?.historic ?? 'nls-6inch'
   );
-  const [tileMode, setTileMode] = useState<'live' | 'local'>(initialMapParams?.tileMode ?? 'live');
-  const [comparisonMode, setComparisonMode] = useState<'fade' | 'split'>(
+  const isOnline = useOnlineStatus();
+  const audioTour = useAudioTourOptional();
+  const [tileMode, setTileMode] = useState<'live' | 'local'>(
+    initialMapParams?.tileMode ?? (isOnline ? 'live' : 'local')
+  );
+  const [comparisonMode, setComparisonMode] = useState<ComparisonMode>(
     initialMapParams?.comparisonMode ?? 'fade'
   );
+  const [spyglassLens, setSpyglassLens] = useState<SpyglassLensCoords>({
+    x: 240,
+    y: 200,
+    radius: 120,
+  });
+  const [coordinatePin, setCoordinatePin] = useState<ParsedCoordinateQuery | null>(null);
+  const [copiedPinLink, setCopiedPinLink] = useState(false);
+  const [arrivalBannerStop, setArrivalBannerStop] = useState<{
+    stop: MapLandmark;
+    walk: WalkingDistanceInfo;
+  } | null>(null);
+  const suppressedArrivalIdsRef = useRef<Set<string>>(new Set());
   const [historicOpacity, setHistoricOpacity] = useState<number>(
     initialMapParams?.opacity ?? DEFAULT_HISTORIC_OPACITY
   );
@@ -723,6 +828,7 @@ function HistoricMapTab({
   const statutoryHeritageLayerRef = useRef<L.LayerGroup | null>(null);
   const spiderfyLayerRef = useRef<L.LayerGroup | null>(null);
   const userLocationLayerRef = useRef<L.LayerGroup | null>(null);
+  const coordinatePinLayerRef = useRef<L.LayerGroup | null>(null);
   const markersLayerRef = useRef<L.LayerGroup | null>(null);
   const watchIdRef = useRef<number | null>(null);
   const lastGpsFixRef = useRef<GeoPoint | null>(null);
@@ -835,6 +941,7 @@ function HistoricMapTab({
   );
 
   const q = normalizeQuery(keyword);
+  const parsedCoordinateQuery = useMemo(() => parseCoordinateQuery(keyword), [keyword]);
   const lastInternalLandmarkIdRef = useRef<string | null>(null);
 
   const filteredLandmarks = useMemo(() => {
@@ -1325,6 +1432,111 @@ function HistoricMapTab({
     onMapStateChange(currentParams, true);
   }, [buildCurrentMapUrlParams, serializeMapParamsKey, onMapStateChange, isActive]);
 
+  // Switch to cached local archival plates automatically when going offline
+  useEffect(() => {
+    if (!isOnline && tileMode === 'live') {
+      setTileMode('local');
+    }
+  }, [isOnline, tileMode]);
+
+  // 45m GPS proximity arrival detector with 75m hysteresis
+  useEffect(() => {
+    if (!isTrackingGps || !userLocation) {
+      setArrivalBannerStop(null);
+      return;
+    }
+
+    // Re-arm any previously dismissed stop once the walker moves beyond 75m from it
+    for (const suppressedId of Array.from(suppressedArrivalIdsRef.current)) {
+      const lm = LANDMARK_BY_ID.get(suppressedId);
+      if (lm) {
+        const dist = computeDistanceMeters(userLocation.lat, userLocation.lon, lm.lat, lm.lon);
+        if (dist > 75) {
+          suppressedArrivalIdsRef.current.delete(suppressedId);
+        }
+      }
+    }
+
+    if (
+      nearestStop &&
+      nearestStop.walk.meters <= 45 &&
+      !suppressedArrivalIdsRef.current.has(nearestStop.stop.id)
+    ) {
+      setArrivalBannerStop((prev) =>
+        prev?.stop.id === nearestStop.stop.id && prev.walk.meters === nearestStop.walk.meters
+          ? prev
+          : nearestStop
+      );
+      return;
+    }
+
+    setArrivalBannerStop((prev) => {
+      if (!prev) return null;
+      const dist = computeDistanceMeters(
+        userLocation.lat,
+        userLocation.lon,
+        prev.stop.lat,
+        prev.stop.lon
+      );
+      return dist > 75 ? null : prev;
+    });
+  }, [isTrackingGps, userLocation, nearestStop]);
+
+  const handleJumpToCoordinate = useCallback((parsed: ParsedCoordinateQuery) => {
+    setCoordinatePin(parsed);
+    setCopiedPinLink(false);
+    osgbReadoutRef.current?.setCoords(parsed.lat, parsed.lon);
+    const map = mapInstanceRef.current;
+    if (map && typeof map.setView === 'function') {
+      map.setView([parsed.lat, parsed.lon], parsed.recommendedZoom, {
+        animate: !prefersReducedMotion(),
+      });
+    }
+    setLiveStatus(`Jumped to ${parsed.displayLabel}.`);
+  }, []);
+
+  const handleCopyCoordinatePinLink = useCallback(async () => {
+    if (!coordinatePin || typeof window === 'undefined') return;
+    const hash = buildHashState({
+      tab: 'map',
+      cat: 'All',
+      img: null,
+      map: {
+        ...buildCurrentMapUrlParams(),
+        lat: Number(coordinatePin.lat.toFixed(5)),
+        lon: Number(coordinatePin.lon.toFixed(5)),
+        zoom: coordinatePin.recommendedZoom,
+        opacity: historicOpacityRef.current,
+      },
+    });
+    const url = `${window.location.origin}${window.location.pathname}${hash}`;
+    const ok = await copyTextToClipboard(url);
+    if (ok) {
+      setCopiedPinLink(true);
+      window.setTimeout(() => setCopiedPinLink(false), 1800);
+    }
+  }, [coordinatePin, buildCurrentMapUrlParams]);
+
+  // Render temporary coordinate lookup pin on dedicated Leaflet LayerGroup
+  useEffect(() => {
+    const group = coordinatePinLayerRef.current;
+    if (!group) return;
+    group.clearLayers();
+    if (!coordinatePin) return;
+
+    const icon = L.divIcon({
+      className: 'coordinate-lookup-pin',
+      html: `<div style="width:18px;height:18px;border-radius:9999px;background:#9B3D26;border:3px solid #FAF7F2;box-shadow:0 2px 8px rgba(0,0,0,0.45);"></div>`,
+      iconSize: [18, 18],
+      iconAnchor: [9, 9],
+    });
+    const marker = L.marker([coordinatePin.lat, coordinatePin.lon], {
+      icon,
+      title: coordinatePin.displayLabel,
+    });
+    marker.addTo(group);
+  }, [coordinatePin]);
+
   const handleCopyMapLink = useCallback(
     async (landmarkIdOverride?: string) => {
       if (typeof window === 'undefined') return;
@@ -1448,6 +1660,7 @@ function HistoricMapTab({
     statutoryHeritageLayerRef.current = L.layerGroup().addTo(map);
     spiderfyLayerRef.current = L.layerGroup().addTo(map);
     userLocationLayerRef.current = L.layerGroup().addTo(map);
+    coordinatePinLayerRef.current = L.layerGroup().addTo(map);
     markersLayerRef.current = L.layerGroup().addTo(map);
 
     // Native dual metric/imperial Leaflet scale bar
@@ -1538,6 +1751,7 @@ function HistoricMapTab({
       statutoryHeritageLayerRef.current = null;
       spiderfyLayerRef.current = null;
       userLocationLayerRef.current = null;
+      coordinatePinLayerRef.current = null;
       markersLayerRef.current = null;
       markerByIdRef.current.clear();
       clusterMarkerByIdRef.current.clear();
@@ -1857,12 +2071,15 @@ function HistoricMapTab({
   comparisonModeRef.current = comparisonMode;
   const splitPercentRef = useRef(splitPercent);
   splitPercentRef.current = splitPercent;
-  const isHistoricVisible = comparisonMode === 'split' || historicOpacity > 0;
+  const spyglassLensRef = useRef(spyglassLens);
+  spyglassLensRef.current = spyglassLens;
+  const isClippedComparison = comparisonMode === 'split' || comparisonMode === 'spyglass';
+  const isHistoricVisible = isClippedComparison || historicOpacity > 0;
 
   const handlePreviewOpacity = useCallback((next: number) => {
     historicOpacityRef.current = next;
     const layer = historicTileRef.current;
-    if (layer && comparisonModeRef.current !== 'split') {
+    if (layer && comparisonModeRef.current === 'fade') {
       setHistoricLayerOpacity(layer, next / 100);
     }
   }, []);
@@ -1872,13 +2089,41 @@ function HistoricMapTab({
     setHistoricOpacity(next);
   }, []);
 
-  const applyHistoricSplitClip = useCallback((pctOverride?: number) => {
-    applySplitClipToLayer(
-      historicTileRef.current,
-      mapInstanceRef.current,
-      comparisonModeRef.current,
-      pctOverride ?? splitPercentRef.current
-    );
+  const applyHistoricSplitClip = useCallback(
+    (pctOverride?: number, spyglassOverride?: SpyglassLensCoords) => {
+      applySplitClipToLayer(
+        historicTileRef.current,
+        mapInstanceRef.current,
+        comparisonModeRef.current,
+        pctOverride ?? splitPercentRef.current,
+        spyglassOverride ?? spyglassLensRef.current
+      );
+    },
+    []
+  );
+
+  const handlePreviewSpyglass = useCallback(
+    (nextLens: SpyglassLensCoords) => {
+      spyglassLensRef.current = nextLens;
+      applyHistoricSplitClip(undefined, nextLens);
+    },
+    [applyHistoricSplitClip]
+  );
+
+  const handleSelectComparisonMode = useCallback((nextMode: ComparisonMode) => {
+    if (nextMode === 'spyglass' && mapWrapperRef.current) {
+      const rect = mapWrapperRef.current.getBoundingClientRect();
+      if (rect.width > 0 && rect.height > 0) {
+        const centered: SpyglassLensCoords = {
+          x: Math.round(rect.width / 2),
+          y: Math.round(rect.height / 2),
+          radius: spyglassLensRef.current.radius,
+        };
+        spyglassLensRef.current = centered;
+        setSpyglassLens(centered);
+      }
+    }
+    setComparisonMode(nextMode);
   }, []);
 
   // Shared Leaflet layer mounter used by both baseTileRef (right/base slot) and historicTileRef (left/overlay slot)
@@ -1909,7 +2154,7 @@ function HistoricMapTab({
       const getEffectiveOpacity = () =>
         slot === 'base'
           ? 1
-          : comparisonModeRef.current === 'split'
+          : comparisonModeRef.current === 'split' || comparisonModeRef.current === 'spyglass'
             ? 1
             : historicOpacityRef.current / 100;
       const effectiveOpacity = getEffectiveOpacity();
@@ -1954,6 +2199,7 @@ function HistoricMapTab({
         const stillVisible =
           slot === 'base' ||
           comparisonModeRef.current === 'split' ||
+          comparisonModeRef.current === 'spyglass' ||
           historicOpacityRef.current > 0;
         if (layerRef.current === layer && stillVisible) {
           recordTileError(slot, layerDef.label);
@@ -1986,18 +2232,27 @@ function HistoricMapTab({
     mountComparisonLayer('historic', historicLayerId, map, historicTileRef, isHistoricVisible);
   }, [historicLayerId, isHistoricVisible, mountComparisonLayer]);
 
-  // Update historic overlay opacity & split curtain clip without recreating tiles
+  // Update historic overlay opacity & split/spyglass clip without recreating tiles
   useEffect(() => {
     const layer = historicTileRef.current;
     if (!layer) return;
-    setHistoricLayerOpacity(layer, comparisonMode === 'split' ? 1 : historicOpacity / 100);
-    applyHistoricSplitClip(splitPercent);
-  }, [comparisonMode, historicOpacity, splitPercent, applyHistoricSplitClip]);
+    setHistoricLayerOpacity(
+      layer,
+      comparisonMode === 'split' || comparisonMode === 'spyglass' ? 1 : historicOpacity / 100
+    );
+    applyHistoricSplitClip(splitPercent, spyglassLens);
+  }, [comparisonMode, historicOpacity, splitPercent, spyglassLens, applyHistoricSplitClip]);
 
-  // Keep split curtain clip synced while panning/zooming/resizing the Leaflet map
+  // Keep split curtain & spyglass lens clip synced while panning/zooming/resizing the Leaflet map
   useEffect(() => {
     const map = mapInstanceRef.current;
-    if (!map || comparisonMode !== 'split' || typeof map.on !== 'function') return;
+    if (
+      !map ||
+      (comparisonMode !== 'split' && comparisonMode !== 'spyglass') ||
+      typeof map.on !== 'function'
+    ) {
+      return;
+    }
     const handleMapMove = () => applyHistoricSplitClip();
     map.on('move', handleMapMove);
     map.on('moveend', handleMapMove);
@@ -3085,7 +3340,7 @@ function HistoricMapTab({
               Time Travel Map<span className="sr-only"> — Bucknall &amp; Hanley</span>
             </h2>
 
-            {/* Segmented Toggle: Split Curtain | Fade Slider */}
+            {/* Segmented Toggle: Split Curtain | Spyglass Lens | Fade Slider */}
             {/* biome-ignore lint/a11y/useSemanticElements: segmented toggle uses ARIA group instead of fieldset */}
             <div
               role="group"
@@ -3096,7 +3351,7 @@ function HistoricMapTab({
                 type="button"
                 aria-label="Split Curtain"
                 aria-pressed={comparisonMode === 'split'}
-                onClick={() => setComparisonMode('split')}
+                onClick={() => handleSelectComparisonMode('split')}
                 className={`px-2.5 py-1 min-h-[32px] rounded-full text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer ${
                   comparisonMode === 'split'
                     ? 'bg-potteries-brick text-white shadow-card'
@@ -3107,9 +3362,22 @@ function HistoricMapTab({
               </button>
               <button
                 type="button"
+                aria-label="Spyglass Lens"
+                aria-pressed={comparisonMode === 'spyglass'}
+                onClick={() => handleSelectComparisonMode('spyglass')}
+                className={`px-2.5 py-1 min-h-[32px] rounded-full text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer ${
+                  comparisonMode === 'spyglass'
+                    ? 'bg-potteries-brick text-white shadow-card'
+                    : 'text-ink-primary hover:bg-white/70'
+                }`}
+              >
+                Spyglass
+              </button>
+              <button
+                type="button"
                 aria-label="Fade Slider"
                 aria-pressed={comparisonMode === 'fade'}
-                onClick={() => setComparisonMode('fade')}
+                onClick={() => handleSelectComparisonMode('fade')}
                 className={`px-2.5 py-1 min-h-[32px] rounded-full text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer ${
                   comparisonMode === 'fade'
                     ? 'bg-potteries-brick text-white shadow-card'
@@ -3130,6 +3398,11 @@ function HistoricMapTab({
                 onPreviewOpacity={handlePreviewOpacity}
                 onCommitOpacity={handleCommitOpacity}
               />
+            ) : comparisonMode === 'spyglass' ? (
+              <span className="text-xs font-medium text-ink-primary truncate">
+                <strong className="text-potteries-brick">Lens: {activeHistoricBadgeLabel}</strong>{' '}
+                over <strong>Base: {activeBaseBadgeLabel}</strong>
+              </span>
             ) : (
               <span className="text-xs font-medium text-ink-primary truncate">
                 <strong className="text-potteries-brick">
@@ -3274,6 +3547,44 @@ function HistoricMapTab({
                         <span className="sr-only"> to current map view</span>
                       </>
                     )}
+                  </button>
+                  <button
+                    type="button"
+                    role="menuitem"
+                    onClick={() => {
+                      downloadTextFile(
+                        sanitizeExportFilename('962-leek-road-landmarks', 'gpx'),
+                        serializeLandmarksToGpx(filteredLandmarks),
+                        'application/gpx+xml;charset=utf-8'
+                      );
+                      setMoreMenuOpen(false);
+                    }}
+                    className="w-full flex items-center gap-2 px-2.5 py-2 min-h-[36px] rounded-lg text-xs font-semibold text-ink-primary hover:bg-paper-bg cursor-pointer transition-colors"
+                  >
+                    <Download
+                      className="w-3.5 h-3.5 shrink-0 text-ink-secondary"
+                      aria-hidden="true"
+                    />
+                    <span>Export Pins (GPX)</span>
+                  </button>
+                  <button
+                    type="button"
+                    role="menuitem"
+                    onClick={() => {
+                      downloadTextFile(
+                        sanitizeExportFilename('962-leek-road-landmarks', 'geojson'),
+                        serializeLandmarksToGeoJson(filteredLandmarks),
+                        'application/geo+json;charset=utf-8'
+                      );
+                      setMoreMenuOpen(false);
+                    }}
+                    className="w-full flex items-center gap-2 px-2.5 py-2 min-h-[36px] rounded-lg text-xs font-semibold text-ink-primary hover:bg-paper-bg cursor-pointer transition-colors"
+                  >
+                    <Download
+                      className="w-3.5 h-3.5 shrink-0 text-ink-secondary"
+                      aria-hidden="true"
+                    />
+                    <span>Export Pins (GeoJSON)</span>
                   </button>
                   <a
                     role="menuitem"
@@ -3826,25 +4137,55 @@ function HistoricMapTab({
             </button>
             {((measureMode === 'distance' && measurePoints.length >= 2) ||
               (measureMode === 'area' && measurePoints.length >= 3)) && (
-              <button
-                type="button"
-                onClick={() => {
-                  const summary =
-                    measureMode === 'distance'
-                      ? formatDistanceMetricImperial(computePolylineDistanceMeters(measurePoints))
-                      : formatAreaMetricImperial(computePolygonAreaSqMeters(measurePoints));
-                  void copyTextToClipboard(summary).then((ok) => {
-                    if (ok) {
-                      setCopiedMeasure(true);
-                      window.setTimeout(() => setCopiedMeasure(false), 1800);
-                    }
-                  });
-                }}
-                className="inline-flex items-center gap-1 px-2.5 py-1.5 min-h-[36px] sm:min-h-[32px] rounded bg-blue-brick text-white hover:bg-blue-brick-hover cursor-pointer"
-              >
-                {copiedMeasure ? <Check className="w-3 h-3" /> : <Copy className="w-3 h-3" />}
-                <span>{copiedMeasure ? 'Copied' : 'Copy'}</span>
-              </button>
+              <>
+                <button
+                  type="button"
+                  onClick={() => {
+                    const summary =
+                      measureMode === 'distance'
+                        ? formatDistanceMetricImperial(computePolylineDistanceMeters(measurePoints))
+                        : formatAreaMetricImperial(computePolygonAreaSqMeters(measurePoints));
+                    void copyTextToClipboard(summary).then((ok) => {
+                      if (ok) {
+                        setCopiedMeasure(true);
+                        window.setTimeout(() => setCopiedMeasure(false), 1800);
+                      }
+                    });
+                  }}
+                  className="inline-flex items-center gap-1 px-2.5 py-1.5 min-h-[36px] sm:min-h-[32px] rounded bg-blue-brick text-white hover:bg-blue-brick-hover cursor-pointer"
+                >
+                  {copiedMeasure ? <Check className="w-3 h-3" /> : <Copy className="w-3 h-3" />}
+                  <span>{copiedMeasure ? 'Copied' : 'Copy'}</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() =>
+                    downloadTextFile(
+                      sanitizeExportFilename(`measured-${measureMode}`, 'gpx'),
+                      serializeMeasureToGpx(measurePoints, measureMode),
+                      'application/gpx+xml;charset=utf-8'
+                    )
+                  }
+                  className="inline-flex items-center gap-1 px-2.5 py-1.5 min-h-[36px] sm:min-h-[32px] rounded bg-white border border-control-border text-blue-brick hover:bg-surface-muted cursor-pointer"
+                >
+                  <Download className="w-3 h-3" aria-hidden="true" />
+                  <span>GPX</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() =>
+                    downloadTextFile(
+                      sanitizeExportFilename(`measured-${measureMode}`, 'geojson'),
+                      serializeMeasureToGeoJson(measurePoints, measureMode),
+                      'application/geo+json;charset=utf-8'
+                    )
+                  }
+                  className="inline-flex items-center gap-1 px-2.5 py-1.5 min-h-[36px] sm:min-h-[32px] rounded bg-white border border-control-border text-blue-brick hover:bg-surface-muted cursor-pointer"
+                >
+                  <Download className="w-3 h-3" aria-hidden="true" />
+                  <span>GeoJSON</span>
+                </button>
+              </>
             )}
             <button
               type="button"
@@ -3859,6 +4200,140 @@ function HistoricMapTab({
           </div>
         </div>
       )}
+
+      {/* Offline Status Banner with Immediate Local Archival Plates Option */}
+      {!isOnline && (
+        <OfflineStatusBanner
+          compact
+          message="You are offline. Local archival OS plates and all corridor landmarks remain available."
+          actionLabel={tileMode === 'live' ? 'Use Local Plates' : undefined}
+          onAction={tileMode === 'live' ? () => setTileMode('local') : undefined}
+        />
+      )}
+
+      {/* Dismissible Coordinate Lookup Pin Card */}
+      {coordinatePin && (
+        <div
+          role="status"
+          aria-live="polite"
+          data-testid="coordinate-pin-card"
+          className="print-hidden flex flex-wrap items-center justify-between gap-2 px-3.5 py-2.5 rounded-lg bg-white border border-potteries-brick/45 shadow-card text-xs text-ink-primary"
+        >
+          <div className="flex flex-wrap items-center gap-2 min-w-0">
+            <MapPin className="w-4 h-4 text-potteries-brick shrink-0" aria-hidden="true" />
+            <span className="font-semibold">Pinned location:</span>
+            {coordinatePin.gridRef && (
+              <span className="font-mono-ref font-semibold text-blue-brick">
+                {coordinatePin.gridRef}
+              </span>
+            )}
+            <span className="font-mono-ref text-ink-secondary tabular-nums">
+              ({coordinatePin.lat.toFixed(5)}, {coordinatePin.lon.toFixed(5)})
+            </span>
+          </div>
+          <div className="flex items-center gap-1.5 shrink-0">
+            <button
+              type="button"
+              onClick={() => void handleCopyCoordinatePinLink()}
+              className="inline-flex items-center gap-1 px-2.5 py-1.5 min-h-[44px] sm:min-h-[32px] rounded-lg bg-paper-bg text-blue-brick border border-control-border hover:bg-surface-muted font-semibold cursor-pointer"
+            >
+              {copiedPinLink ? (
+                <>
+                  <Check className="w-3.5 h-3.5 text-[#2B593F]" aria-hidden="true" />
+                  <span>Copied Link</span>
+                </>
+              ) : (
+                <>
+                  <Link2 className="w-3.5 h-3.5" aria-hidden="true" />
+                  <span>Copy Link</span>
+                </>
+              )}
+            </button>
+            <button
+              type="button"
+              onClick={() => setCoordinatePin(null)}
+              aria-label="Dismiss coordinate pin"
+              className="inline-flex items-center gap-1 px-2.5 py-1.5 min-h-[44px] sm:min-h-[32px] rounded-lg bg-surface-muted text-ink-primary hover:bg-border-hairline font-semibold cursor-pointer"
+            >
+              <X className="w-3.5 h-3.5" aria-hidden="true" />
+              <span>Dismiss</span>
+            </button>
+          </div>
+        </div>
+      )}
+
+      {/* 45m GPS Proximity Arrival Banner */}
+      {arrivalBannerStop &&
+        (() => {
+          const arrivalStory = getStoryForLandmark(arrivalBannerStop.stop.id);
+          const stamped = arrivalStory
+            ? isSpotted(arrivalStory.id)
+            : isSpotted(arrivalBannerStop.stop.id);
+          return (
+            <div
+              role="status"
+              aria-live="polite"
+              data-testid="gps-arrival-banner"
+              className="print-hidden flex flex-wrap items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl bg-[#EEF4F0] border border-[#3E5C45]/45 text-xs text-ink-primary shadow-card"
+            >
+              <div className="flex items-center gap-2 min-w-0">
+                <LocateFixed className="w-4 h-4 text-[#2B593F] shrink-0" aria-hidden="true" />
+                <div className="min-w-0">
+                  <p className="font-semibold text-[#1F3A26] truncate">
+                    Arrived near {arrivalBannerStop.stop.shortTitle} (
+                    {arrivalBannerStop.walk.meters} m away)
+                  </p>
+                  <p className="text-[11px] text-ink-secondary truncate">
+                    {arrivalBannerStop.stop.era}
+                  </p>
+                </div>
+              </div>
+              <div className="flex flex-wrap items-center gap-1.5 shrink-0">
+                {arrivalStory && audioTour?.speechAvailable && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const trailQueue = getStoriesForAdventure(arrivalStory.adventureId).map(
+                        (s) => s.id
+                      );
+                      audioTour.playStory(arrivalStory, trailQueue);
+                    }}
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[44px] sm:min-h-[34px] rounded-lg bg-potteries-brick text-white hover:bg-potteries-brick-hover font-semibold cursor-pointer"
+                  >
+                    <Play className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                    <span>Play Audio</span>
+                  </button>
+                )}
+                {arrivalStory && (
+                  <button
+                    type="button"
+                    aria-pressed={stamped}
+                    onClick={() => toggleSpotted(arrivalStory.id)}
+                    className={`inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[44px] sm:min-h-[34px] rounded-lg font-semibold border transition-colors cursor-pointer ${
+                      stamped
+                        ? 'bg-[#3E5C45] text-white border-[#3E5C45]'
+                        : 'bg-white text-[#2B593F] border-[#3E5C45] hover:bg-paper-bg'
+                    }`}
+                  >
+                    <Stamp className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                    <span>{stamped ? 'Stamped ✓' : 'Stamp Passport'}</span>
+                  </button>
+                )}
+                <button
+                  type="button"
+                  onClick={() => {
+                    suppressedArrivalIdsRef.current.add(arrivalBannerStop.stop.id);
+                    setArrivalBannerStop(null);
+                  }}
+                  aria-label="Dismiss arrival notification"
+                  className="inline-flex items-center justify-center px-2.5 py-1.5 min-h-[44px] sm:min-h-[34px] rounded-lg bg-white text-ink-secondary border border-control-border hover:bg-paper-bg font-semibold cursor-pointer"
+                >
+                  Dismiss
+                </button>
+              </div>
+            </div>
+          );
+        })()}
 
       {/* Graceful Fallback Notice if an External Tile/WMS Endpoint Fails */}
       {tileErrorLabels.length > 0 && (
@@ -3988,6 +4463,18 @@ function HistoricMapTab({
               />
             )}
 
+            {/* Movable Circular Spyglass Lens Overlay */}
+            {comparisonMode === 'spyglass' && (
+              <SpyglassLensOverlay
+                value={spyglassLens}
+                onPreview={handlePreviewSpyglass}
+                onCommit={setSpyglassLens}
+                containerRef={mapWrapperRef}
+                lensLabel={activeHistoricBadgeLabel}
+                baseLabel={activeBaseBadgeLabel}
+              />
+            )}
+
             {/* Floating 48px Circular "Locate Me" / Live GPS Walking Toggle Button */}
             <button
               ref={locateMeBtnRef}
@@ -4063,7 +4550,10 @@ function HistoricMapTab({
               </div>
 
               {/* Live OSGB36 National Grid + WGS84 Readout (isolated child component) */}
-              <LiveOsgbReadout readoutRef={osgbReadoutRef} />
+              <LiveOsgbReadout
+                readoutRef={osgbReadoutRef}
+                onJumpToCoordinate={handleJumpToCoordinate}
+              />
             </div>
             <span className="block font-mono-ref text-[11px]">
               <span className="fine-pointer-only">
@@ -4217,18 +4707,77 @@ function HistoricMapTab({
                     </button>
                     {(() => {
                       const stopLm = LANDMARK_BY_ID.get(activeTourStop.landmarkId);
-                      if (!stopLm) return null;
+                      const tourSummary = WALKTHROUGH_SUMMARIES.find(
+                        (wt) => wt.guidedTourId === activeTour.id
+                      );
+                      const fullRouteUrl = tourSummary
+                        ? buildMultiStopWalkingDirectionsUrl(tourSummary.stops, userLocation)
+                        : null;
                       return (
-                        <a
-                          href={buildWalkingDirectionsUrl(stopLm.lat, stopLm.lon, userLocation)}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[36px] rounded-lg bg-paper-bg text-[#1F5E5B] border border-control-border hover:bg-white text-xs font-semibold"
-                        >
-                          <span>Directions</span>
-                          <ExternalLink className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                          <span className="sr-only"> (opens walking directions in new tab)</span>
-                        </a>
+                        <>
+                          {stopLm && (
+                            <a
+                              href={buildWalkingDirectionsUrl(stopLm.lat, stopLm.lon, userLocation)}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[36px] rounded-lg bg-paper-bg text-[#1F5E5B] border border-control-border hover:bg-white text-xs font-semibold"
+                            >
+                              <span>Directions</span>
+                              <ExternalLink className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                              <span className="sr-only">
+                                {' '}
+                                (opens walking directions in new tab)
+                              </span>
+                            </a>
+                          )}
+                          {fullRouteUrl && (
+                            <a
+                              href={fullRouteUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[36px] rounded-lg bg-paper-bg text-[#1F5E5B] border border-control-border hover:bg-white text-xs font-semibold"
+                            >
+                              <span>Full Route</span>
+                              <ExternalLink className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                              <span className="sr-only">
+                                {' '}
+                                (opens multi-stop tour walking route in new tab)
+                              </span>
+                            </a>
+                          )}
+                          {tourSummary && (
+                            <>
+                              <button
+                                type="button"
+                                onClick={() =>
+                                  downloadTextFile(
+                                    sanitizeExportFilename(tourSummary.title, 'gpx'),
+                                    serializeWalkthroughToGpx(tourSummary),
+                                    'application/gpx+xml;charset=utf-8'
+                                  )
+                                }
+                                className="inline-flex items-center gap-1 px-2.5 py-1.5 min-h-[36px] rounded-lg bg-paper-bg text-ink-primary border border-control-border hover:bg-white text-xs font-semibold cursor-pointer"
+                              >
+                                <Download className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                                <span>GPX</span>
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() =>
+                                  downloadTextFile(
+                                    sanitizeExportFilename(tourSummary.title, 'geojson'),
+                                    serializeWalkthroughToGeoJson(tourSummary),
+                                    'application/geo+json;charset=utf-8'
+                                  )
+                                }
+                                className="inline-flex items-center gap-1 px-2.5 py-1.5 min-h-[36px] rounded-lg bg-paper-bg text-ink-primary border border-control-border hover:bg-white text-xs font-semibold cursor-pointer"
+                              >
+                                <Download className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                                <span>GeoJSON</span>
+                              </button>
+                            </>
+                          )}
+                        </>
                       );
                     })()}
                   </div>
@@ -4745,14 +5294,43 @@ function HistoricMapTab({
               id="map-search"
               value={keyword}
               onChange={handleKeywordChange}
+              onKeyDown={(event) => {
+                if (event.key === 'Enter' && parsedCoordinateQuery) {
+                  event.preventDefault();
+                  handleJumpToCoordinate(parsedCoordinateQuery);
+                }
+              }}
               label="Filter corridor landmarks"
-              placeholder="Filter landmarks by place, era, or story…"
+              placeholder="Place, era, OS grid (SJ 906 471), or lat, lon…"
               clearLabel="Clear corridor landmarks filter"
             />
           </div>
         </div>
 
-        {filteredLandmarks.length === 0 ? (
+        {parsedCoordinateQuery && (
+          <div
+            data-testid="coordinate-search-jump"
+            className="print-hidden flex flex-wrap items-center justify-between gap-2 px-3.5 py-2.5 rounded-lg bg-paper-bg border border-potteries-brick/40 text-xs text-ink-primary"
+          >
+            <div className="flex items-center gap-2 min-w-0">
+              <MapPin className="w-4 h-4 text-potteries-brick shrink-0" aria-hidden="true" />
+              <span>
+                Coordinate recognised:{' '}
+                <strong className="font-mono-ref">{parsedCoordinateQuery.displayLabel}</strong>
+              </span>
+            </div>
+            <button
+              type="button"
+              onClick={() => handleJumpToCoordinate(parsedCoordinateQuery)}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[44px] sm:min-h-[34px] rounded-lg bg-potteries-brick text-white hover:bg-potteries-brick-hover font-semibold cursor-pointer shrink-0"
+            >
+              <MapPin className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+              <span>Jump to {parsedCoordinateQuery.displayLabel}</span>
+            </button>
+          </div>
+        )}
+
+        {filteredLandmarks.length === 0 && !parsedCoordinateQuery ? (
           <EmptyFilterState
             message="No corridor landmarks match your current search or filter."
             resetLabel="Reset filters"

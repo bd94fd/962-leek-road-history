@@ -70,11 +70,22 @@ export function setHistoricLayerOpacity(
   }
 }
 
+export type ComparisonMode = 'fade' | 'split' | 'spyglass';
+
+export interface SpyglassLensCoords {
+  /** Lens center X in map container pixels */
+  x: number;
+  /** Lens center Y in map container pixels */
+  y: number;
+  /** Lens radius in CSS pixels */
+  radius: number;
+}
+
 /**
- * Applies split-curtain CSS clip-path to a historic overlay.
+ * Applies split-curtain or spyglass circular CSS clip-path to a historic overlay.
  *
  * - For `L.TileLayer`: writes viewport-derived map-pane layer coordinates onto the tile container.
- * - For `L.ImageOverlay`: computes the polygon in the element's local coordinate space by
+ * - For `L.ImageOverlay`: computes coordinates in the element's local coordinate space by
  *   subtracting the projected NW corner (`map.latLngToLayerPoint(bounds.getNorthWest())`) so
  *   Leaflet 1.9.4's `transform: translate3d(min.x, min.y, 0)` never shifts the clip edge during
  *   drag, pan, zoom, resize, or tileerror fallback.
@@ -83,20 +94,75 @@ export function setHistoricLayerOpacity(
 export function applySplitClipToLayer(
   layer: HistoricOverlayInstance | null,
   map: L.Map | null,
-  comparisonMode: 'fade' | 'split',
-  pct: number
+  comparisonMode: ComparisonMode,
+  pct: number,
+  spyglass?: SpyglassLensCoords | null
 ): void {
   if (!layer) return;
 
   if (isLayerGroupLike(layer)) {
     layer.eachLayer((child) => {
-      applySplitClipToLayer(child as HistoricOverlayInstance, map, comparisonMode, pct);
+      applySplitClipToLayer(child as HistoricOverlayInstance, map, comparisonMode, pct, spyglass);
     });
     return;
   }
 
-  if (comparisonMode !== 'split') {
+  if (comparisonMode === 'fade') {
     clearHistoricLayerClip(layer);
+    return;
+  }
+
+  if (comparisonMode === 'spyglass') {
+    const radius = Math.max(24, Math.round(spyglass?.radius ?? 120));
+
+    if (isImageOverlayLike(layer)) {
+      const el = layer.getElement?.();
+      if (!el) return;
+
+      if (
+        map &&
+        typeof map.getSize === 'function' &&
+        typeof map.containerPointToLayerPoint === 'function' &&
+        typeof map.latLngToLayerPoint === 'function' &&
+        typeof layer.getBounds === 'function'
+      ) {
+        const size = map.getSize();
+        const cx = spyglass ? spyglass.x : size.x / 2;
+        const cy = spyglass ? spyglass.y : size.y / 2;
+        const lensLayerPt = map.containerPointToLayerPoint([cx, cy]);
+        const bounds = layer.getBounds();
+        const overlayOrigin = map.latLngToLayerPoint(bounds.getNorthWest());
+        const localX = Math.round(lensLayerPt.x - overlayOrigin.x);
+        const localY = Math.round(lensLayerPt.y - overlayOrigin.y);
+        el.style.clipPath = `circle(${radius}px at ${localX}px ${localY}px)`;
+      } else {
+        const cx = Math.round(spyglass?.x ?? 160);
+        const cy = Math.round(spyglass?.y ?? 160);
+        el.style.clipPath = `circle(${radius}px at ${cx}px ${cy}px)`;
+      }
+      return;
+    }
+
+    if (isTileLayerLike(layer)) {
+      const container = layer.getContainer?.();
+      if (!container) return;
+
+      if (
+        map &&
+        typeof map.getSize === 'function' &&
+        typeof map.containerPointToLayerPoint === 'function'
+      ) {
+        const size = map.getSize();
+        const cx = spyglass ? spyglass.x : size.x / 2;
+        const cy = spyglass ? spyglass.y : size.y / 2;
+        const lensLayerPt = map.containerPointToLayerPoint([cx, cy]);
+        container.style.clipPath = `circle(${radius}px at ${Math.round(lensLayerPt.x)}px ${Math.round(lensLayerPt.y)}px)`;
+      } else {
+        const cx = Math.round(spyglass?.x ?? 160);
+        const cy = Math.round(spyglass?.y ?? 160);
+        container.style.clipPath = `circle(${radius}px at ${cx}px ${cy}px)`;
+      }
+    }
     return;
   }
 
