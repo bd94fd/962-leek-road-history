@@ -437,9 +437,9 @@ describe('Wave 28 — WCAG 2.2 Accessibility Fixes', () => {
       const pinDots = timelineContainer.querySelectorAll('[data-testid="timeline-pin-dot"]');
       expect(pinDots.length).toBeGreaterThan(0);
       const pinLabel = pinDots[0].nextElementSibling;
-      expect(pinLabel?.className).toContain('group-focus-visible:ring-[#F8F5EE]');
+      expect(pinLabel?.className).toContain('group-focus-visible:ring-paper-bg');
       expect(pinLabel?.className).toContain('group-focus-visible:outline-2');
-      expect(pinLabel?.className).toContain('group-focus-visible:outline-[#1E1C1A]');
+      expect(pinLabel?.className).toContain('group-focus-visible:outline-ink-primary');
     });
   });
 });

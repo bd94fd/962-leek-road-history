@@ -377,9 +377,9 @@ describe('962 Leek Road House History Archive — core shell, navigation & Explo
     window.history.replaceState(null, '', '/#tab=overview');
     render(<App />);
 
-    // Overview <dl> groups contain only <dt> and <dd> children across the 2x2 hero grid and 2-col footer strip
+    // Overview <dl> group contains only <dt> and <dd> children across the unified 3-column Key Facts band
     const keyFactsDls = document.querySelectorAll('main dl');
-    expect(keyFactsDls.length).toBe(2);
+    expect(keyFactsDls.length).toBe(1);
     const groups = document.querySelectorAll('main dl > div');
     expect(groups.length).toBe(KEY_FACTS.length);
     for (const group of groups) {
@@ -572,7 +572,7 @@ describe('962 Leek Road House History Archive — core shell, navigation & Explo
     }
   });
 
-  it('uses a clean local-history masthead, moves Print Dossier into Our House, and places 6 Key Facts in a 2x2 right hero grid plus 2-col footer strip', async () => {
+  it('uses a clean local-history masthead, moves Print Dossier into Our House, and places all 6 Key Facts in a unified 3-column hairline-divided band', async () => {
     window.history.replaceState(null, '', '/#tab=overview');
     render(<App />);
 
@@ -589,13 +589,12 @@ describe('962 Leek Road House History Archive — core shell, navigation & Explo
     ).toBeTruthy();
     expect(document.body.textContent).toContain('OS Sheet XII.14');
 
-    // Overview hero Key Facts <dl> uses a 2x2 right-column grid + 2-column footer strip
+    // Overview Key Facts <dl> uses a unified 3-column hairline-divided band below the hero split
     const keyFactsDls = [...document.querySelectorAll('main dl')];
-    expect(keyFactsDls).toHaveLength(2);
+    expect(keyFactsDls).toHaveLength(1);
     expect(keyFactsDls[0].className).toContain('grid-cols-1');
     expect(keyFactsDls[0].className).toContain('sm:grid-cols-2');
-    expect(keyFactsDls[1].className).toContain('grid-cols-1');
-    expect(keyFactsDls[1].className).toContain('sm:grid-cols-2');
+    expect(keyFactsDls[0].className).toContain('lg:grid-cols-3');
 
     // Hero citation links wrap cleanly across multiple lines with full-label title tooltips
     const heroLinks = within(keyFactsDls[0] as HTMLElement).getAllByRole('link');

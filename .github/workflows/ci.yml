@@ -51,6 +51,7 @@ jobs:
           npm run check:assets
           npm run check:links
           npm run check:archive
+          npm run check:tokens
 
       - name: Build production bundle
         run: npm run build:bundle

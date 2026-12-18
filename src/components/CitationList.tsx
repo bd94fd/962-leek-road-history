@@ -11,26 +11,28 @@ export { PrintModeContext };
 const TIER_META: Record<SourceTier, { label: string; className: string }> = {
   primary: {
     label: 'Primary',
-    className: 'bg-[#9E3B2E] text-white',
+    className: 'bg-potteries-brick text-white',
   },
   official: {
     label: 'Official',
-    className: 'bg-[#2B3A4A] text-white',
+    className: 'bg-blue-brick text-white',
   },
   secondary: {
     label: 'Secondary',
-    className: 'bg-[#EFEAE0] text-[#57524C] border border-[#8C8377]/70',
+    className: 'bg-surface-muted text-ink-secondary border border-border-interactive/70',
   },
 };
 
 export function CitationList({
   sourceIds,
   compact = false,
+  variant = 'card',
   maxVisible,
   sources = OVERVIEW_SOURCES,
 }: {
   sourceIds: SourceId[];
   compact?: boolean;
+  variant?: 'card' | 'flat';
   maxVisible?: number;
   sources?: Partial<Record<SourceId, SourceRecord>>;
 }) {
@@ -88,7 +90,7 @@ export function CitationList({
       onKeyDown={handleKeyDown}
       className={`flex flex-col gap-1.5 w-full max-w-full min-w-0 text-xs ${
         compact ? 'leading-snug' : 'leading-normal'
-      } font-mono-ref text-[#57524C]`}
+      } font-mono-ref text-ink-secondary`}
     >
       <span id={listId} className="flex flex-col gap-1.5 w-full max-w-full min-w-0">
         {displayedRecords.map((src) => {
@@ -102,7 +104,11 @@ export function CitationList({
           return (
             <span
               key={id}
-              className="flex flex-col gap-1.5 w-full max-w-full min-w-0 rounded-lg bg-[#EFEAE0]/75 border border-[#DFD8CC] px-2.5 py-2"
+              className={
+                variant === 'flat'
+                  ? 'flex flex-col gap-1 w-full max-w-full min-w-0 py-0.5'
+                  : 'flex flex-col gap-1.5 w-full max-w-full min-w-0 rounded-lg bg-surface-muted/75 border border-border-hairline px-2.5 py-2'
+              }
             >
               {src.url ? (
                 <a
@@ -110,7 +116,7 @@ export function CitationList({
                   target="_blank"
                   rel="noopener noreferrer"
                   title={src.label}
-                  className="inline-flex items-center min-h-[36px] sm:min-h-[28px] min-w-[36px] sm:min-w-[28px] w-full text-left text-[#2B3A4A] hover:text-[#9E3B2E] hover:underline transition-colors whitespace-normal break-words"
+                  className="inline-flex items-center min-h-[36px] sm:min-h-[28px] min-w-[36px] sm:min-w-[28px] w-full text-left text-blue-brick hover:text-potteries-brick hover:underline transition-colors whitespace-normal break-words"
                 >
                   <span className="min-w-0 whitespace-normal break-words">
                     {src.label}
@@ -124,7 +130,7 @@ export function CitationList({
               ) : (
                 <span
                   title={nonLinkLabel}
-                  className="inline-flex items-center min-h-[36px] sm:min-h-[28px] w-full text-[#57524C] whitespace-normal break-words"
+                  className="inline-flex items-center min-h-[36px] sm:min-h-[28px] w-full text-ink-secondary whitespace-normal break-words"
                 >
                   <span className="min-w-0 whitespace-normal break-words">{nonLinkLabel}</span>
                 </span>
@@ -150,7 +156,7 @@ export function CitationList({
                     className={`print-hidden shrink-0 inline-flex items-center justify-center gap-1 min-h-[36px] sm:min-h-[28px] min-w-[36px] sm:min-w-[28px] px-2 py-1 sm:px-1.5 sm:py-0.5 rounded border text-[11px] font-normal transition-colors cursor-pointer ${
                       isCopied
                         ? 'bg-[#2B593F] text-white border-[#2B593F]'
-                        : 'bg-white text-[#2B3A4A] border-[#8C8377] hover:bg-[#EFEAE0]'
+                        : 'bg-white text-blue-brick border-border-interactive hover:bg-surface-muted'
                     }`}
                   >
                     {isCopied ? (
@@ -172,8 +178,8 @@ export function CitationList({
                       onClick={() => toggleNote(id)}
                       className={`print-hidden shrink-0 inline-flex items-center justify-center gap-1 min-h-[36px] sm:min-h-[28px] min-w-[36px] sm:min-w-[28px] px-2.5 py-1 sm:px-2 sm:py-0.5 rounded border text-[11px] font-normal transition-colors cursor-pointer ${
                         isExpanded
-                          ? 'bg-[#2B3A4A] text-white border-[#2B3A4A]'
-                          : 'bg-white text-[#2B3A4A] border-[#8C8377] hover:bg-[#EFEAE0]'
+                          ? 'bg-blue-brick text-white border-blue-brick'
+                          : 'bg-white text-blue-brick border-border-interactive hover:bg-surface-muted'
                       }`}
                     >
                       <Info className="w-3 h-3 shrink-0" aria-hidden="true" />
@@ -197,7 +203,7 @@ export function CitationList({
             aria-expanded={showAllSources}
             aria-controls={listId}
             onClick={() => setShowAllSources((prev) => !prev)}
-            className="print-hidden self-start inline-flex items-center justify-center gap-1 min-h-[36px] sm:min-h-[28px] px-2.5 py-1 sm:px-2 sm:py-0.5 rounded bg-[#FAF8F4] text-[#2B3A4A] border border-[#8C8377] hover:bg-[#EFEAE0] text-[11px] font-sans font-semibold whitespace-nowrap cursor-pointer transition-colors"
+            className="print-hidden self-start inline-flex items-center justify-center gap-1 min-h-[36px] sm:min-h-[28px] px-2.5 py-1 sm:px-2 sm:py-0.5 rounded bg-paper-bg text-blue-brick border border-border-interactive hover:bg-surface-muted text-[11px] font-sans font-semibold whitespace-nowrap cursor-pointer transition-colors"
           >
             {showAllSources
               ? 'Show fewer sources'
@@ -217,9 +223,9 @@ export function CitationList({
               key={src.id}
               id={`${instanceId}-note-${src.id}`}
               role="note"
-              className="block px-2.5 py-1.5 rounded bg-[#EFEAE0] border-l-2 border-[#9E3B2E] text-[12px] font-sans leading-relaxed text-[#1E1C1A]"
+              className="block px-2.5 py-1.5 rounded bg-surface-muted border-l-2 border-potteries-brick text-[12px] font-sans leading-relaxed text-ink-primary"
             >
-              <strong className="font-mono-ref font-semibold text-[11px] text-[#2B3A4A]">
+              <strong className="font-mono-ref font-semibold text-[11px] text-blue-brick">
                 {src.repository}
               </strong>
               {' — '}

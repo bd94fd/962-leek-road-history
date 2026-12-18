@@ -219,21 +219,21 @@ export default function OverviewTab({
       {evidenceLoadError && (
         <div
           role="alert"
-          className="print-hidden flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 rounded-lg bg-[#FDF3E7] border border-[#9E3B2E]/40 text-xs text-[#1E1C1A]"
+          className="print-hidden flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 rounded-lg bg-[#FDF3E7] border border-potteries-brick/40 text-xs text-ink-primary"
         >
           <span>{evidenceLoadError.message}</span>
           <div className="flex items-center gap-3 shrink-0">
             <button
               type="button"
               onClick={evidenceLoadError.retry}
-              className="font-semibold text-[#9E3B2E] hover:underline cursor-pointer"
+              className="font-semibold text-potteries-brick hover:underline cursor-pointer"
             >
               Retry
             </button>
             <button
               type="button"
               onClick={() => setEvidenceLoadError(null)}
-              className="font-semibold text-[#57524C] hover:underline cursor-pointer"
+              className="font-semibold text-ink-secondary hover:underline cursor-pointer"
             >
               Dismiss
             </button>
@@ -244,7 +244,7 @@ export default function OverviewTab({
       {isOverviewRecordFocused && (
         <div
           role="status"
-          className="print-hidden flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 rounded-lg bg-[#9E3B2E]/10 border border-[#9E3B2E]/35 text-xs text-[#1E1C1A]"
+          className="print-hidden flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 rounded-lg bg-potteries-brick/10 border border-potteries-brick/35 text-xs text-ink-primary"
         >
           <span>Showing matched overview record from archive search.</span>
           <div className="flex items-center gap-3 shrink-0">
@@ -252,7 +252,7 @@ export default function OverviewTab({
               <button
                 type="button"
                 onClick={onReturnToSearch}
-                className="font-semibold text-[#2B3A4A] hover:underline cursor-pointer"
+                className="font-semibold text-blue-brick hover:underline cursor-pointer"
               >
                 Return to search
               </button>
@@ -261,7 +261,7 @@ export default function OverviewTab({
               <button
                 type="button"
                 onClick={onClearFocus}
-                className="font-semibold text-[#9E3B2E] hover:underline cursor-pointer"
+                className="font-semibold text-potteries-brick hover:underline cursor-pointer"
               >
                 Dismiss highlight
               </button>
@@ -270,7 +270,7 @@ export default function OverviewTab({
         </div>
       )}
 
-      <div className="print-hidden flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white rounded-xl border border-[#DFD8CC] px-4 py-3">
+      <div className="print-hidden flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white rounded-xl border border-border-hairline px-4 py-3">
         <SearchInput
           id="overview-search"
           inputRef={searchInputRef}
@@ -281,7 +281,11 @@ export default function OverviewTab({
           clearLabel="Clear overview filter"
         />
         {isFiltering && (
-          <span className="text-xs font-mono-ref text-[#57524C]" role="status" aria-live="polite">
+          <span
+            className="text-xs font-mono-ref text-ink-secondary"
+            role="status"
+            aria-live="polite"
+          >
             {totalOverviewMatches} matching overview{' '}
             {totalOverviewMatches === 1 ? 'record' : 'records'}
           </span>
@@ -297,48 +301,48 @@ export default function OverviewTab({
       )}
 
       {!(isFiltering && totalOverviewMatches === 0) && (
-        <section className="bg-white rounded-2xl border border-[#DFD8CC] overflow-hidden shadow-xs">
-          <div className="grid grid-cols-1 lg:grid-cols-12 lg:items-stretch">
+        <section className="bg-card-surface rounded-2xl border border-border-hairline overflow-hidden shadow-card">
+          <div className="grid grid-cols-1 lg:grid-cols-12 lg:items-center">
             <div className="lg:col-span-6 bg-[#1E242B] flex flex-col">
-              <div className="flex-1 flex items-center justify-center">
-                <button
-                  type="button"
-                  onClick={handleOpenHeroLightbox}
-                  aria-label={`Inspect full-resolution facade photograph: ${HERO_GALLERY_ITEM.caption}`}
-                  style={{
-                    aspectRatio: `${HERO_GALLERY_ITEM.variant?.width ?? 760} / ${HERO_GALLERY_ITEM.variant?.height ?? 530}`,
-                  }}
-                  className="relative w-full block overflow-hidden cursor-pointer group focus-visible:outline-[#F7F4EE] focus-visible:outline-offset-[-3px]"
-                >
-                  <ResponsivePicture
-                    file={HERO_GALLERY_ITEM.file}
-                    alt={HERO_GALLERY_ITEM.alt}
-                    variant={HERO_GALLERY_ITEM.variant}
-                    mode="responsive"
-                    sizes={HERO_SIZES}
-                    width={HERO_GALLERY_ITEM.variant?.width ?? 760}
-                    height={HERO_GALLERY_ITEM.variant?.height ?? 530}
-                    decoding="sync"
-                    fetchPriority="high"
-                    pictureClassName="block w-full h-auto"
-                    className="w-full h-auto object-contain block group-hover:opacity-95 transition-opacity"
-                  />
-                </button>
-              </div>
-              <div className="bg-[#1E242B] text-[#F7F4EE] text-xs leading-relaxed px-4 py-2.5 border-t border-white/10">
+              <button
+                type="button"
+                onClick={handleOpenHeroLightbox}
+                aria-label={`Inspect full-resolution facade photograph: ${HERO_GALLERY_ITEM.caption}`}
+                style={{
+                  aspectRatio: `${HERO_GALLERY_ITEM.variant?.width ?? 760} / ${HERO_GALLERY_ITEM.variant?.height ?? 530}`,
+                }}
+                className="relative w-full block overflow-hidden cursor-pointer group focus-visible:outline-paper-bg focus-visible:outline-offset-[-3px]"
+              >
+                <ResponsivePicture
+                  file={HERO_GALLERY_ITEM.file}
+                  alt={HERO_GALLERY_ITEM.alt}
+                  variant={HERO_GALLERY_ITEM.variant}
+                  mode="responsive"
+                  sizes={HERO_SIZES}
+                  width={HERO_GALLERY_ITEM.variant?.width ?? 760}
+                  height={HERO_GALLERY_ITEM.variant?.height ?? 530}
+                  decoding="sync"
+                  fetchPriority="high"
+                  pictureClassName="block w-full h-auto"
+                  className="w-full h-auto object-contain block group-hover:opacity-95 transition-opacity"
+                />
+              </button>
+              <div className="bg-[#1E242B] text-paper-bg text-xs leading-relaxed px-4 py-2.5 border-t border-white/10">
                 Verified facade photograph showing 966, 964 and <strong>962 Leek Road</strong>{' '}
                 (number plaque visible at right edge). Select to inspect full resolution &amp;
                 provenance.
               </div>
             </div>
 
-            <div className="lg:col-span-6 p-5 sm:p-6 flex flex-col justify-start gap-4">
+            <div className="lg:col-span-6 p-5 sm:p-6 lg:p-8 flex flex-col justify-center">
               <div>
-                <span className="inline-block text-micro-label font-mono-ref px-2.5 py-1 rounded bg-[#9E3B2E]/10 text-[#9E3B2E] border border-[#9E3B2E]/15 mb-2.5">
+                <span className="inline-block text-micro-label font-mono-ref px-2.5 py-1 rounded bg-potteries-brick/10 text-potteries-brick border border-potteries-brick/15 mb-3">
                   Deep Historical Edition · Dec 2026
                 </span>
-                <h2 className="text-2xl font-semibold mb-2">Executive Headline</h2>
-                <p className="prose-measure text-[#57524C]">
+                <h2 className="text-2xl sm:text-[1.65rem] font-semibold mb-2.5">
+                  Executive Headline
+                </h2>
+                <p className="prose-measure text-ink-secondary">
                   The starting premise that <strong>962 Leek Road</strong> carried 900s numbering in
                   the 1939 Register is <strong>qualified / under review</strong> rather than
                   categorically disproven. Stoke-on-Trent street-renaming schedules and{' '}
@@ -350,39 +354,15 @@ export default function OverviewTab({
                   (pending original calendar checks) also cite 900-series Leek Road entries.
                 </p>
               </div>
-
-              {filteredPrimaryFacts.length > 0 && (
-                <dl className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                  {filteredPrimaryFacts.map((f) => {
-                    const recordId = getOverviewFactId(f.label);
-                    const isFocused = focusedItemId === recordId;
-                    return (
-                      <div
-                        key={f.label}
-                        data-record-id={recordId}
-                        tabIndex={-1}
-                        className={`scroll-target-record rounded-xl p-3 border space-y-1 min-w-0 focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2B3A4A] ${
-                          isFocused
-                            ? 'bg-[#FFFBF4] border-[#9E3B2E] ring-2 ring-[#9E3B2E]/30'
-                            : 'bg-[#F7F4EE] border-[#DFD8CC]/80'
-                        }`}
-                      >
-                        <dt className="text-micro-label text-[#57524C]">{f.label}</dt>
-                        <dd className="text-copy-value font-semibold text-[#1E1C1A]">{f.value}</dd>
-                        <dd className="min-w-0 pt-0.5">
-                          <CitationList sourceIds={f.sourceIds} compact />
-                        </dd>
-                      </div>
-                    );
-                  })}
-                </dl>
-              )}
             </div>
           </div>
 
-          {filteredFooterFacts.length > 0 && (
-            <dl className="grid grid-cols-1 sm:grid-cols-2 gap-3 px-5 sm:px-6 py-3.5 border-t border-[#DFD8CC] bg-[#F7F4EE]/60">
-              {filteredFooterFacts.map((f) => {
+          {(filteredPrimaryFacts.length > 0 || filteredFooterFacts.length > 0) && (
+            <dl
+              data-testid="overview-key-facts-band"
+              className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-px bg-border-hairline border-t border-border-hairline"
+            >
+              {[...filteredPrimaryFacts, ...filteredFooterFacts].map((f) => {
                 const recordId = getOverviewFactId(f.label);
                 const isFocused = focusedItemId === recordId;
                 return (
@@ -390,16 +370,16 @@ export default function OverviewTab({
                     key={f.label}
                     data-record-id={recordId}
                     tabIndex={-1}
-                    className={`scroll-target-record rounded-lg p-2.5 border space-y-1 min-w-0 focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2B3A4A] ${
+                    className={`scroll-target-record p-4 space-y-1.5 min-w-0 focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-blue-brick ${
                       isFocused
-                        ? 'bg-[#FFFBF4] border-[#9E3B2E] ring-2 ring-[#9E3B2E]/30'
-                        : 'bg-white/80 border-[#DFD8CC]/80'
+                        ? 'bg-paper-bg ring-2 ring-inset ring-potteries-brick'
+                        : 'bg-paper-bg/90'
                     }`}
                   >
-                    <dt className="text-micro-label text-[#57524C]">{f.label}</dt>
-                    <dd className="text-copy-value font-semibold text-[#1E1C1A]">{f.value}</dd>
+                    <dt className="text-micro-label text-ink-secondary">{f.label}</dt>
+                    <dd className="text-copy-value font-semibold text-ink-primary">{f.value}</dd>
                     <dd className="min-w-0 pt-0.5">
-                      <CitationList sourceIds={f.sourceIds} compact />
+                      <CitationList sourceIds={f.sourceIds} compact variant="flat" />
                     </dd>
                   </div>
                 );
@@ -411,7 +391,7 @@ export default function OverviewTab({
 
       {/* What the Archive Found Table */}
       {filteredAuditRows.length > 0 && (
-        <section className="bg-white rounded-xl border border-[#DFD8CC] p-6">
+        <section className="bg-card-surface rounded-2xl border border-border-hairline p-6 shadow-card">
           <h2 className="text-xl font-semibold mb-4">
             What the Archive Found: Early Assumptions vs Verified Records
           </h2>
@@ -426,20 +406,20 @@ export default function OverviewTab({
                   key={row.premise}
                   data-record-id={recordId}
                   tabIndex={-1}
-                  className={`scroll-target-record p-4 rounded-lg border grid grid-cols-1 md:grid-cols-12 gap-3 focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2B3A4A] ${
+                  className={`scroll-target-record p-4 rounded-lg border grid grid-cols-1 md:grid-cols-12 gap-3 focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-brick ${
                     isFocused
-                      ? 'bg-[#FFFBF4] border-[#9E3B2E] ring-2 ring-[#9E3B2E]/30'
-                      : 'bg-[#F7F4EE] border-[#DFD8CC]'
+                      ? 'bg-paper-bg border-potteries-brick ring-2 ring-potteries-brick/30'
+                      : 'bg-paper-bg border-border-hairline'
                   }`}
                 >
                   <div className="md:col-span-4">
-                    <span className="inline-block text-xs font-mono-ref uppercase px-2 py-0.5 rounded bg-[#9E3B2E] text-white mb-1.5">
+                    <span className="inline-block text-xs font-mono-ref uppercase px-2 py-0.5 rounded bg-potteries-brick text-white mb-1.5">
                       {row.verdict}
                     </span>
                     <p className="text-base font-semibold">{row.premise}</p>
                   </div>
                   <div className="md:col-span-8 space-y-2">
-                    <p className="prose-measure text-[#57524C]">{row.reality}</p>
+                    <p className="prose-measure text-ink-secondary">{row.reality}</p>
                     <CitationList sourceIds={row.sourceIds} compact />
                     {evidenceItems.length > 0 && (
                       <EvidencePills items={evidenceItems} onSelectImage={openOverviewEvidence} />
@@ -455,8 +435,8 @@ export default function OverviewTab({
       {/* Ground, Geology, Environment & Videos (stacked full-width) */}
       <div className="space-y-6">
         {matchingContextIds.size > 0 && (
-          <section className="bg-white rounded-xl border border-[#DFD8CC] p-6 space-y-3">
-            <div className="flex items-center gap-2 text-[#2B3A4A]">
+          <section className="bg-card-surface rounded-2xl border border-border-hairline p-6 shadow-card space-y-3">
+            <div className="flex items-center gap-2 text-blue-brick">
               <Pickaxe className="w-5 h-5" aria-hidden="true" />
               <h2 className="text-xl font-semibold">Geology, Mining &amp; Environmental Context</h2>
             </div>
@@ -464,9 +444,9 @@ export default function OverviewTab({
               <p
                 data-record-id={getOverviewContextId('bedrock')}
                 tabIndex={-1}
-                className={`scroll-target-record prose-measure text-[#57524C] rounded-lg transition-colors focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2B3A4A] ${
+                className={`scroll-target-record prose-measure text-ink-secondary rounded-lg transition-colors focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-brick ${
                   focusedItemId === getOverviewContextId('bedrock')
-                    ? 'p-2.5 bg-[#FFFBF4] border border-[#9E3B2E] ring-2 ring-[#9E3B2E]/30'
+                    ? 'p-2.5 bg-paper-bg border border-potteries-brick ring-2 ring-potteries-brick/30'
                     : ''
                 }`}
               >
@@ -479,9 +459,9 @@ export default function OverviewTab({
               <p
                 data-record-id={getOverviewContextId('mining')}
                 tabIndex={-1}
-                className={`scroll-target-record prose-measure text-[#57524C] rounded-lg transition-colors focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2B3A4A] ${
+                className={`scroll-target-record prose-measure text-ink-secondary rounded-lg transition-colors focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-brick ${
                   focusedItemId === getOverviewContextId('mining')
-                    ? 'p-2.5 bg-[#FFFBF4] border border-[#9E3B2E] ring-2 ring-[#9E3B2E]/30'
+                    ? 'p-2.5 bg-paper-bg border border-potteries-brick ring-2 ring-potteries-brick/30'
                     : ''
                 }`}
               >
@@ -495,9 +475,9 @@ export default function OverviewTab({
               <p
                 data-record-id={getOverviewContextId('flood-planning')}
                 tabIndex={-1}
-                className={`scroll-target-record prose-measure text-[#57524C] rounded-lg transition-colors focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2B3A4A] ${
+                className={`scroll-target-record prose-measure text-ink-secondary rounded-lg transition-colors focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-brick ${
                   focusedItemId === getOverviewContextId('flood-planning')
-                    ? 'p-2.5 bg-[#FFFBF4] border border-[#9E3B2E] ring-2 ring-[#9E3B2E]/30'
+                    ? 'p-2.5 bg-paper-bg border border-potteries-brick ring-2 ring-potteries-brick/30'
                     : ''
                 }`}
               >
@@ -509,7 +489,7 @@ export default function OverviewTab({
                 superseding earlier site <strong>0363</strong>.
               </p>
             )}
-            <div className="pt-2 border-t border-[#DFD8CC] space-y-2">
+            <div className="pt-2 border-t border-border-hairline space-y-2">
               <CitationList sourceIds={GEOLOGY_SOURCE_IDS} compact />
               <EvidencePills
                 items={OVERVIEW_EVIDENCE_STUBS.geology_mining}
@@ -520,13 +500,13 @@ export default function OverviewTab({
         )}
 
         {filteredVideos.length > 0 && (
-          <section className="bg-white rounded-xl border border-[#DFD8CC] p-6 flex flex-col gap-4 print:break-inside-auto">
+          <section className="bg-card-surface rounded-2xl border border-border-hairline p-6 shadow-card flex flex-col gap-4 print:break-inside-auto">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <div className="flex items-center gap-2 text-[#9E3B2E]">
+              <div className="flex items-center gap-2 text-potteries-brick">
                 <Film className="w-5 h-5" aria-hidden="true" />
                 <h2 className="text-xl font-semibold">Archival &amp; Local Films</h2>
               </div>
-              <span className="text-xs font-mono-ref text-[#57524C] shrink-0">
+              <span className="text-xs font-mono-ref text-ink-secondary shrink-0">
                 {isFiltering
                   ? `${filteredVideos.length} of ${VIDEOS.length} films`
                   : showAllFilms
@@ -549,24 +529,24 @@ export default function OverviewTab({
                     tabIndex={-1}
                     className={`${
                       isCollapsedOnScreen ? 'hidden print:block' : ''
-                    } scroll-target-record print:break-inside-avoid p-3.5 rounded-lg border space-y-1 focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2B3A4A] ${
+                    } scroll-target-record print:break-inside-avoid p-3.5 rounded-lg border space-y-1 focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-brick ${
                       isFocused
-                        ? 'bg-[#FFFBF4] border-[#9E3B2E] ring-2 ring-[#9E3B2E]/30'
-                        : 'bg-[#F7F4EE] border-[#DFD8CC]'
+                        ? 'bg-paper-bg border-potteries-brick ring-2 ring-potteries-brick/30'
+                        : 'bg-paper-bg border-border-hairline'
                     }`}
                   >
                     <a
                       href={v.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="relative min-h-[24px] py-0.5 text-copy-value font-semibold text-[#2B3A4A] hover:text-[#9E3B2E] inline-flex items-center gap-1"
+                      className="relative min-h-[24px] py-0.5 text-copy-value font-semibold text-blue-brick hover:text-potteries-brick inline-flex items-center gap-1"
                     >
                       <span>{v.title}</span>
                       <ExternalLink className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                       <span className="sr-only"> (opens in new tab)</span>
                     </a>
-                    <p className="text-copy-meta font-mono-ref text-[#9E3B2E]">{v.channel}</p>
-                    <p className="text-copy-secondary text-[#57524C]">{v.description}</p>
+                    <p className="text-copy-meta font-mono-ref text-potteries-brick">{v.channel}</p>
+                    <p className="text-copy-secondary text-ink-secondary">{v.description}</p>
                   </li>
                 );
               })}
@@ -577,14 +557,14 @@ export default function OverviewTab({
                   type="button"
                   aria-expanded={showAllFilms}
                   onClick={() => setShowAllFilms((prev) => !prev)}
-                  className="inline-flex items-center justify-center px-4 py-2 min-h-[44px] rounded-xl bg-[#F7F4EE] text-[#2B3A4A] border border-control-border hover:bg-[#EFEAE0] text-sm font-semibold cursor-pointer transition-colors"
+                  className="inline-flex items-center justify-center px-4 py-2 min-h-[44px] rounded-xl bg-paper-bg text-blue-brick border border-control-border hover:bg-surface-muted text-sm font-semibold cursor-pointer transition-colors"
                 >
                   {showAllFilms ? 'Show fewer films' : `Show all ${VIDEOS.length} films`}
                 </button>
               </div>
             )}
-            <div className="pt-3 border-t border-[#DFD8CC] flex flex-wrap items-center gap-2">
-              <span className="text-xs font-mono-ref text-[#57524C]">Shared film sources:</span>
+            <div className="pt-3 border-t border-border-hairline flex flex-wrap items-center gap-2">
+              <span className="text-xs font-mono-ref text-ink-secondary">Shared film sources:</span>
               <CitationList sourceIds={SHARED_FILM_SOURCE_IDS} compact />
             </div>
           </section>

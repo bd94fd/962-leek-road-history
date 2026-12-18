@@ -25,9 +25,9 @@ function renderWalkthroughBlock(walkthrough: Walkthrough, spottedSet: ReadonlySe
     <section
       key={walkthrough.id}
       aria-labelledby={`print-trail-${walkthrough.id}`}
-      className="print-section space-y-4 border border-[#D8CFC0] rounded-2xl bg-white p-5"
+      className="print-section space-y-4 border border-border-hairline rounded-2xl bg-white p-5"
     >
-      <header className="border-b border-[#E5DEC9] pb-3 space-y-1.5">
+      <header className="border-b border-border-hairline pb-3 space-y-1.5">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <span
             className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold text-white"
@@ -42,7 +42,7 @@ function renderWalkthroughBlock(walkthrough: Walkthrough, spottedSet: ReadonlySe
               {isGuidedTour ? 'Guided Map Tour Field Guide' : 'Walking Adventure Field Guide'}
             </span>
           </span>
-          <span className="text-xs font-mono-ref text-[#57524C] tabular-nums">
+          <span className="text-xs font-mono-ref text-ink-secondary tabular-nums">
             {walkthrough.durationLabel ? `${walkthrough.durationLabel} · ` : ''}
             {walkthrough.stops.length} {walkthrough.stops.length === 1 ? 'stop' : 'stops'} ·{' '}
             {stampedCount}/{uniqueStampIds.length} stamped
@@ -50,11 +50,11 @@ function renderWalkthroughBlock(walkthrough: Walkthrough, spottedSet: ReadonlySe
         </div>
         <h2
           id={`print-trail-${walkthrough.id}`}
-          className="text-2xl font-semibold text-[#1E1C1A] leading-tight"
+          className="text-2xl font-semibold text-ink-primary leading-tight"
         >
           {walkthrough.title}
         </h2>
-        <p className="text-sm font-medium text-[#57524C]">{walkthrough.subtitle}</p>
+        <p className="text-sm font-medium text-ink-secondary">{walkthrough.subtitle}</p>
         {adventureMeta?.description && (
           <p className="text-sm text-[#2B2723] leading-relaxed">{adventureMeta.description}</p>
         )}
@@ -79,7 +79,7 @@ function renderWalkthroughBlock(walkthrough: Walkthrough, spottedSet: ReadonlySe
           return (
             <li
               key={`${walkthrough.id}-${stop.id}`}
-              className="print-avoid-break rounded-xl border border-[#DFD8CC] bg-[#FAF8F4] p-4 space-y-2"
+              className="print-avoid-break rounded-xl border border-border-hairline bg-paper-bg p-4 space-y-2"
             >
               <div className="flex flex-wrap items-start justify-between gap-2">
                 <div className="flex items-start gap-2.5 min-w-0">
@@ -90,21 +90,21 @@ function renderWalkthroughBlock(walkthrough: Walkthrough, spottedSet: ReadonlySe
                     {index + 1}
                   </span>
                   <div className="min-w-0">
-                    <h3 className="text-base font-semibold text-[#1E1C1A] leading-snug">
+                    <h3 className="text-base font-semibold text-ink-primary leading-snug">
                       {stop.title}
                     </h3>
-                    <p className="text-xs text-[#57524C]">
+                    <p className="text-xs text-ink-secondary">
                       {stop.story?.landmark.title ?? stop.shortTitle} · {stop.era}
                     </p>
                   </div>
                 </div>
-                <div className="text-right text-xs font-mono-ref text-[#2B3A4A] tabular-nums shrink-0">
+                <div className="text-right text-xs font-mono-ref text-blue-brick tabular-nums shrink-0">
                   {stop.story ? (
                     <div>{stop.story.walk.label} from 962</div>
                   ) : (
                     <div>Guided stop {index + 1}</div>
                   )}
-                  <div className="inline-flex items-center gap-1 text-[#57524C]">
+                  <div className="inline-flex items-center gap-1 text-ink-secondary">
                     <MapPin className="w-3 h-3" aria-hidden="true" />
                     <span>
                       {gridRef} ({stop.lat.toFixed(5)}, {stop.lon.toFixed(5)})
@@ -123,8 +123,8 @@ function renderWalkthroughBlock(walkthrough: Walkthrough, spottedSet: ReadonlySe
                   </div>
                   <p className="leading-relaxed">{fieldHintBody}</p>
                 </div>
-                <div className="rounded-lg bg-white border border-[#DFD8CC] p-2.5 text-xs text-[#2B2723] space-y-1">
-                  <div className="flex items-center justify-between gap-1.5 font-semibold text-[#2B3A4A]">
+                <div className="rounded-lg bg-white border border-border-hairline p-2.5 text-xs text-[#2B2723] space-y-1">
+                  <div className="flex items-center justify-between gap-1.5 font-semibold text-blue-brick">
                     <span className="inline-flex items-center gap-1.5">
                       <Stamp className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                       <span>Stamp Book Check</span>
@@ -137,13 +137,13 @@ function renderWalkthroughBlock(walkthrough: Walkthrough, spottedSet: ReadonlySe
                       className={`inline-flex items-center justify-center w-4 h-4 rounded border ${
                         isStamped
                           ? 'bg-[#3E5C45] border-[#3E5C45] text-white'
-                          : 'border-[#57524C] bg-white'
+                          : 'border-ink-secondary bg-white'
                       }`}
                     >
                       {isStamped && <Check className="w-3 h-3" aria-hidden="true" />}
                     </span>
                   </div>
-                  <p className="leading-relaxed text-[#57524C]">{factText}</p>
+                  <p className="leading-relaxed text-ink-secondary">{factText}</p>
                 </div>
               </div>
             </li>
@@ -163,18 +163,18 @@ export default function TrailPrintSheet({ adventureId }: TrailPrintSheetProps) {
 
   return (
     <div className="space-y-6" data-testid="trail-print-sheet">
-      <div className="border-b border-[#D8CFC0] pb-3 flex flex-wrap items-baseline justify-between gap-2">
+      <div className="border-b border-border-hairline pb-3 flex flex-wrap items-baseline justify-between gap-2">
         <div>
-          <p className="text-xs font-mono-ref uppercase tracking-wider text-[#9B3D26]">
+          <p className="text-xs font-mono-ref uppercase tracking-wider text-potteries-brick">
             Bucknall &amp; the Caldon Canal — Printable Field Guide
           </p>
-          <h1 className="text-xl font-semibold text-[#1E1C1A]">
+          <h1 className="text-xl font-semibold text-ink-primary">
             {walkthroughs.length === 1
               ? walkthroughs[0].title
               : 'All Walking Adventures & Guided Tours'}
           </h1>
         </div>
-        <p className="text-xs font-mono-ref text-[#57524C]">
+        <p className="text-xs font-mono-ref text-ink-secondary">
           Start / Finish: 962 Leek Road, Bucknall (ST1 6AT · SJ 8987 4771)
         </p>
       </div>

@@ -20,9 +20,10 @@ npm run verify
 4. `npm run check:assets` — Validate `src/data/imageManifest.json` and parity across `public/images/`, `public/images/optimized/`, `src/data/imageVariants.json`, `src/data/heroVariant.json`, `src/data/heroManifest.json`, `src/data/exploreMedia.json`, `index.html`, `docs/962_leek_road_dossier.md`, `README.md`, and `DESIGN.md`.
 5. `npm run check:links` — Offline HTTPS URL, markdown link, and checklist reference validation.
 6. `npm run check:archive` — Validate `SourceId` references, forbidden domains, 41-bay terrace geometry, EPC/HMLR invariants, video parity, and `README.md` / `DESIGN.md` / `AGENTS.md` parity.
-7. `npm test` — Run the Vitest unit, security, export, and UI test suite.
-8. `npm run build:bundle` — Run `vite build` followed by `node scripts/prerender-landing.mjs` (standalone `npm run build` also runs `validate:records` and `typecheck` first).
-9. `npm run check:dist` — Verify production `dist/` output (`dist/index.html`, `dist/_headers`, `dist/sw.js`, `dist/manifest.webmanifest`, preload `imagesrcset` targets, non-empty `dist/images/optimized/`, and zero leaked raw `.png`/`.jpg`/`.jpeg` files in `dist/images/`).
+7. `npm run check:tokens` — Enforce Tailwind v4 `@theme` archival colour tokens and 3-tier elevation utilities across `src/` and `index.html`.
+8. `npm test` — Run the Vitest unit, security, export, and UI test suite.
+9. `npm run build:bundle` — Run `vite build` followed by `node scripts/prerender-landing.mjs` (standalone `npm run build` also runs `validate:records` and `typecheck` first).
+10. `npm run check:dist` — Verify production `dist/` output (`dist/index.html`, `dist/_headers`, `dist/sw.js`, `dist/manifest.webmanifest`, preload `imagesrcset` targets, non-empty `dist/images/optimized/`, and zero leaked raw `.png`/`.jpg`/`.jpeg` files in `dist/images/`).
 
 ## Pre-Commit Hooks
 - Husky (`.husky/pre-commit`) runs `npx --no-install lint-staged`, which runs `biome check --error-on-warnings --no-errors-on-unmatched` on staged `.ts`, `.tsx`, `.mjs`, `.js`, `.json`, and `.css` files.

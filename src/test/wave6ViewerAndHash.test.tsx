@@ -19,23 +19,30 @@ describe('Wave 6 — ImageComparisonViewer, GalleryView, HorizontalScrollStrip, 
     const user = userEvent.setup();
     render(<StatefulComparisonViewer />);
 
-    // Default framing is Fit (object-contain)
+    // Default framing for closely matched Pair 1 is adaptive Fill (object-cover)
     const fitBtn = screen.getByRole('button', { name: /^Fit$/i });
     const fillBtn = screen.getByRole('button', { name: /^Fill$/i });
-    expect(fitBtn.getAttribute('aria-pressed')).toBe('true');
-    expect(fillBtn.getAttribute('aria-pressed')).toBe('false');
+    expect(fillBtn.getAttribute('aria-pressed')).toBe('true');
+    expect(fitBtn.getAttribute('aria-pressed')).toBe('false');
 
     const wipeImgs = screen.getAllByRole('img');
-    expect(wipeImgs.some((img) => img.className.includes('object-contain'))).toBe(true);
+    expect(wipeImgs.some((img) => img.className.includes('object-cover'))).toBe(true);
 
-    // Switch to Fill -> object-cover
+    // Switch to Fit -> object-contain
+    await user.click(fitBtn);
+    expect(fitBtn.getAttribute('aria-pressed')).toBe('true');
+    expect(screen.getAllByRole('img').some((img) => img.className.includes('object-contain'))).toBe(
+      true
+    );
+
+    // Switch back to Fill -> object-cover
     await user.click(fillBtn);
     expect(fillBtn.getAttribute('aria-pressed')).toBe('true');
     expect(screen.getAllByRole('img').some((img) => img.className.includes('object-cover'))).toBe(
       true
     );
 
-    // Switch back to Fit
+    // Switch to Fit before Fade mode
     await user.click(fitBtn);
 
     // Switch to Fade mode

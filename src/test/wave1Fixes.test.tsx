@@ -323,11 +323,11 @@ describe('Wave 1 — Area 5: Curated & paginated Gallery, era facets, CC BY 4.0 
     render(<GalleryView onSelectImage={vi.fn()} onJumpToMap={vi.fn()} />);
     const mapBtn = screen.getAllByRole('button', { name: /^View on map$/i })[0];
     expect(mapBtn.className).toContain('min-h-[44px]');
-    expect(mapBtn.className).toContain('sm:min-h-[40px]');
+    expect(mapBtn.className).toContain('sm:min-h-[30px]');
 
     const compareBtn = screen.getAllByRole('button', { name: /^Compare$/i })[0];
     expect(compareBtn.className).toContain('min-h-[44px]');
-    expect(compareBtn.className).toContain('sm:min-h-[40px]');
+    expect(compareBtn.className).toContain('sm:min-h-[30px]');
 
     cleanup();
     const { container } = render(

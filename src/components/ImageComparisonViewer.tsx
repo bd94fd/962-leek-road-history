@@ -25,6 +25,7 @@ import {
 import { COMPARISON_PAIRS } from '../data/comparisonPairs';
 import { GALLERY_BY_FILE } from '../data/galleryData';
 import type { ComparisonPair, GalleryItem } from '../data/types';
+import { computeComparisonStageAspect, getDefaultPlateFit } from '../utils/comparisonFraming';
 import {
   clampLightboxPan,
   clampLightboxScale,
@@ -47,10 +48,9 @@ interface ImageComparisonViewerProps {
   onJumpToMap?: (landmarkId: string) => void;
 }
 
-const COMPARE_SIZES = '(min-width: 768px) 614px, 94vw';
-const COMPARE_STAGE_PROPORTIONAL_BOUNDS_CLASS =
-  'aspect-[4/3] max-h-[46vh] md:max-h-[min(56vh,460px)] w-full max-w-[calc(46vh*4/3)] md:max-w-[calc(min(56vh,460px)*4/3)] mx-auto';
-const COMPARE_SLIDER_ROW_WIDTH_CLASS = 'w-full md:max-w-[calc(min(56vh,460px)*4/3)] mx-auto';
+const COMPARE_SIZES = '(min-width: 1200px) 1080px, (min-width: 768px) 90vw, 94vw';
+const COMPARE_STAGE_HEIGHT_CAP_CLASS = 'max-h-[46vh] md:max-h-[min(43vh,420px)] w-full mx-auto';
+const COMPARE_SLIDER_ROW_WIDTH_CLASS = 'w-full mx-auto';
 
 function clampPercent(raw: number): number {
   return Math.max(0, Math.min(100, Math.round(raw)));
@@ -74,10 +74,18 @@ export default function ImageComparisonViewer({
   const [mode, setMode] = useState<CompareMode>('wipe');
   const [sliderPos, setSliderPos] = useState(50);
   const [fadeOpacity, setFadeOpacity] = useState(50);
-  const [plateFit, setPlateFit] = useState<PlateFit>('contain');
   const [showAfterInToggle, setShowAfterInToggle] = useState(false);
   const [beforeFile, setBeforeFile] = useState(activePair.beforeFile);
   const [afterFile, setAfterFile] = useState(activePair.afterFile);
+  const initialBeforeItem = GALLERY_BY_FILE.get(activePair.beforeFile);
+  const initialAfterItem = GALLERY_BY_FILE.get(activePair.afterFile);
+  const initialStageAspect = computeComparisonStageAspect(
+    initialBeforeItem?.variant,
+    initialAfterItem?.variant
+  );
+  const [plateFit, setPlateFit] = useState<PlateFit>(() =>
+    getDefaultPlateFit(initialBeforeItem?.variant, initialAfterItem?.variant, initialStageAspect)
+  );
   const [scale, setScale] = useState<number>(LIGHTBOX_MIN_SCALE);
   const [pan, setPan] = useState<LightboxPan>({ x: 0, y: 0 });
   const [isPanning, setIsPanning] = useState(false);
@@ -201,6 +209,23 @@ export default function ImageComparisonViewer({
 
   const beforeItem = GALLERY_BY_FILE.get(beforeFile) ?? GALLERY_BY_FILE.get(activePair.beforeFile);
   const afterItem = GALLERY_BY_FILE.get(afterFile) ?? GALLERY_BY_FILE.get(activePair.afterFile);
+
+  const stageAspect = useMemo(
+    () => computeComparisonStageAspect(beforeItem?.variant, afterItem?.variant),
+    [beforeItem?.variant, afterItem?.variant]
+  );
+
+  useEffect(() => {
+    const nextAspect = computeComparisonStageAspect(beforeItem?.variant, afterItem?.variant);
+    setPlateFit(getDefaultPlateFit(beforeItem?.variant, afterItem?.variant, nextAspect));
+  }, [beforeItem?.variant, afterItem?.variant]);
+
+  const stageBoundsStyle = useMemo(
+    () => ({
+      aspectRatio: String(stageAspect),
+    }),
+    [stageAspect]
+  );
 
   const beforeDisplayLabel =
     beforeFile === activePair.beforeFile
@@ -520,7 +545,7 @@ export default function ImageComparisonViewer({
   return (
     <div className="space-y-2.5">
       {/* Compact Consolidated Site Switcher & Mode/Framing/Zoom Toolbar */}
-      <div className="bg-white rounded-2xl border border-[#E6DFD3] px-2.5 sm:px-3.5 py-2">
+      <div className="bg-white rounded-2xl border border-border-hairline px-2.5 sm:px-3.5 py-2">
         <h3 className="sr-only">
           Then &amp; Now Location Comparisons ({activeIndex + 1} of {totalPairs})
         </h3>
@@ -537,7 +562,7 @@ export default function ImageComparisonViewer({
               onClick={handlePrevPair}
               disabled={activeIndex === 0}
               aria-label="Previous comparison site"
-              className="inline-flex items-center justify-center gap-1 px-2 sm:px-2.5 min-h-[36px] min-w-[36px] rounded-xl bg-[#FAF8F4] border border-control-border text-xs font-semibold text-[#1E1C1A] hover:bg-[#EFEAE0] disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer shrink-0"
+              className="inline-flex items-center justify-center gap-1 px-2 sm:px-2.5 min-h-[36px] min-w-[36px] rounded-xl bg-paper-bg border border-control-border text-xs font-semibold text-ink-primary hover:bg-surface-muted disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer shrink-0"
             >
               <ChevronLeft className="w-4 h-4 shrink-0" aria-hidden="true" />
               <span className="hidden sm:inline">Previous</span>
@@ -545,7 +570,7 @@ export default function ImageComparisonViewer({
 
             <span
               data-testid="comparison-site-counter"
-              className="px-2 py-1 rounded-lg bg-[#F7F4EE] border border-[#E6DFD3] text-[11px] font-mono-ref font-semibold text-[#57524C] tabular-nums whitespace-nowrap shrink-0"
+              className="px-2 py-1 rounded-lg bg-paper-bg border border-border-hairline text-[11px] font-mono-ref font-semibold text-ink-secondary tabular-nums whitespace-nowrap shrink-0"
             >
               {activeIndex + 1} / {totalPairs}
             </span>
@@ -557,7 +582,7 @@ export default function ImageComparisonViewer({
               id="comparison-site-select"
               value={activePair.id}
               onChange={(e) => onSelectPair(e.target.value)}
-              className="flex-1 min-w-0 min-h-[36px] px-2.5 py-1 rounded-xl bg-[#FAF8F4] border border-control-border text-xs font-semibold text-[#1E1C1A] cursor-pointer truncate"
+              className="flex-1 min-w-0 min-h-[36px] px-2.5 py-1 rounded-xl bg-paper-bg border border-control-border text-xs font-semibold text-ink-primary cursor-pointer truncate"
             >
               {COMPARISON_PAIRS.map((pair, idx) => (
                 <option key={pair.id} value={pair.id}>
@@ -571,7 +596,7 @@ export default function ImageComparisonViewer({
               onClick={handleNextPair}
               disabled={activeIndex === totalPairs - 1}
               aria-label="Next comparison site"
-              className="inline-flex items-center justify-center gap-1 px-2 sm:px-2.5 min-h-[36px] min-w-[36px] rounded-xl bg-[#FAF8F4] border border-control-border text-xs font-semibold text-[#1E1C1A] hover:bg-[#EFEAE0] disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer shrink-0"
+              className="inline-flex items-center justify-center gap-1 px-2 sm:px-2.5 min-h-[36px] min-w-[36px] rounded-xl bg-paper-bg border border-control-border text-xs font-semibold text-ink-primary hover:bg-surface-muted disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer shrink-0"
             >
               <span className="hidden sm:inline">Next</span>
               <ChevronRight className="w-4 h-4 shrink-0" aria-hidden="true" />
@@ -582,7 +607,7 @@ export default function ImageComparisonViewer({
             {/* Mode Toggle */}
             {/* biome-ignore lint/a11y/useSemanticElements: segmented mode switcher uses ARIA group */}
             <div
-              className="inline-flex items-center gap-0.5 sm:gap-1 rounded-xl bg-[#EFEAE0] p-1 border border-[#DFD8CC]"
+              className="inline-flex items-center gap-0.5 sm:gap-1 rounded-xl bg-surface-muted p-1 border border-border-hairline"
               role="group"
               aria-label="Comparison display mode"
             >
@@ -613,7 +638,7 @@ export default function ImageComparisonViewer({
                     aria-pressed={active}
                     onClick={() => setMode(opt.id)}
                     className={`inline-flex items-center gap-1 px-2 sm:px-2.5 py-1 min-h-[34px] sm:min-h-[32px] rounded-lg text-xs font-semibold cursor-pointer transition-colors ${
-                      active ? 'bg-[#1E1C1A] text-white' : 'text-[#1E1C1A] hover:bg-white/70'
+                      active ? 'bg-ink-primary text-white' : 'text-ink-primary hover:bg-white/70'
                     }`}
                   >
                     <Icon className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
@@ -635,7 +660,7 @@ export default function ImageComparisonViewer({
               {(mode === 'wipe' || mode === 'fade') && (
                 /* biome-ignore lint/a11y/useSemanticElements: framing toggle uses ARIA group */
                 <div
-                  className="inline-flex items-center gap-0.5 rounded-xl bg-[#FAF8F4] p-0.5 border border-[#DFD8CC]"
+                  className="inline-flex items-center gap-0.5 rounded-xl bg-paper-bg p-0.5 border border-border-hairline"
                   role="group"
                   aria-label="Comparison plate framing"
                 >
@@ -645,8 +670,8 @@ export default function ImageComparisonViewer({
                     onClick={() => setPlateFit('contain')}
                     className={`px-2 h-8 rounded-lg text-[11px] font-semibold cursor-pointer transition-colors ${
                       plateFit === 'contain'
-                        ? 'bg-[#2B3A4A] text-white'
-                        : 'text-[#1E1C1A] hover:bg-[#EFEAE0]'
+                        ? 'bg-blue-brick text-white'
+                        : 'text-ink-primary hover:bg-surface-muted'
                     }`}
                   >
                     Fit
@@ -657,8 +682,8 @@ export default function ImageComparisonViewer({
                     onClick={() => setPlateFit('cover')}
                     className={`px-2 h-8 rounded-lg text-[11px] font-semibold cursor-pointer transition-colors ${
                       plateFit === 'cover'
-                        ? 'bg-[#2B3A4A] text-white'
-                        : 'text-[#1E1C1A] hover:bg-[#EFEAE0]'
+                        ? 'bg-blue-brick text-white'
+                        : 'text-ink-primary hover:bg-surface-muted'
                     }`}
                   >
                     Fill
@@ -669,7 +694,7 @@ export default function ImageComparisonViewer({
               {/* Synced Zoom Toolbar */}
               {/* biome-ignore lint/a11y/useSemanticElements: zoom controls use ARIA group */}
               <div
-                className="inline-flex items-center gap-0.5 rounded-xl bg-[#FAF8F4] p-0.5 border border-[#DFD8CC]"
+                className="inline-flex items-center gap-0.5 rounded-xl bg-paper-bg p-0.5 border border-border-hairline"
                 role="group"
                 aria-label="Synchronized comparison zoom controls"
               >
@@ -678,7 +703,7 @@ export default function ImageComparisonViewer({
                   onClick={handleZoomOut}
                   disabled={scale <= LIGHTBOX_MIN_SCALE}
                   aria-label="Zoom out comparison"
-                  className="inline-flex items-center justify-center w-8 h-8 rounded-lg text-[#1E1C1A] hover:bg-[#EFEAE0] disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
+                  className="inline-flex items-center justify-center w-8 h-8 rounded-lg text-ink-primary hover:bg-surface-muted disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
                 >
                   <ZoomOut className="w-3.5 h-3.5" aria-hidden="true" />
                 </button>
@@ -686,7 +711,7 @@ export default function ImageComparisonViewer({
                   type="button"
                   onClick={handleZoomReset}
                   disabled={!isZoomed}
-                  className="inline-flex items-center gap-1 px-2 h-8 rounded-lg text-[11px] font-mono-ref font-semibold text-[#1E1C1A] hover:bg-[#EFEAE0] disabled:opacity-60 cursor-pointer tabular-nums"
+                  className="inline-flex items-center gap-1 px-2 h-8 rounded-lg text-[11px] font-mono-ref font-semibold text-ink-primary hover:bg-surface-muted disabled:opacity-60 cursor-pointer tabular-nums"
                 >
                   {isZoomed && <RotateCcw className="w-3 h-3" aria-hidden="true" />}
                   <span>{Math.round(scale * 100)}%</span>
@@ -697,7 +722,7 @@ export default function ImageComparisonViewer({
                   onClick={handleZoomIn}
                   disabled={scale >= LIGHTBOX_MAX_SCALE}
                   aria-label="Zoom in comparison"
-                  className="inline-flex items-center justify-center w-8 h-8 rounded-lg text-[#1E1C1A] hover:bg-[#EFEAE0] disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
+                  className="inline-flex items-center justify-center w-8 h-8 rounded-lg text-ink-primary hover:bg-surface-muted disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
                 >
                   <ZoomIn className="w-3.5 h-3.5" aria-hidden="true" />
                 </button>
@@ -708,13 +733,13 @@ export default function ImageComparisonViewer({
       </div>
 
       {/* Active Comparison Stage */}
-      <article className="bg-white rounded-2xl border border-[#E6DFD3] p-3 sm:p-4 space-y-2.5 sm:space-y-3 shadow-xs">
+      <article className="bg-white rounded-2xl border border-border-hairline p-3 sm:p-4 space-y-2.5 sm:space-y-3 shadow-card">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="min-w-0">
-            <p className="hidden sm:block text-[11px] font-mono-ref uppercase tracking-wider text-[#9E3B2E] truncate">
+            <p className="hidden sm:block text-[11px] font-mono-ref uppercase tracking-wider text-potteries-brick truncate">
               {activePair.location}
             </p>
-            <h4 className="text-base sm:text-xl font-bold text-[#1E1C1A] leading-tight">
+            <h4 className="text-base sm:text-xl font-bold text-ink-primary leading-tight">
               {activePair.title}
             </h4>
           </div>
@@ -735,21 +760,42 @@ export default function ImageComparisonViewer({
           <div className="print-hidden">
             {mode === 'wipe' && (
               <div className="space-y-2">
+                {/* Exterior Then / Now Label Bar (untruncated on mobile & desktop) */}
+                <div
+                  data-testid="comparison-exterior-labels"
+                  className="w-full mx-auto flex flex-wrap items-center justify-between gap-x-4 gap-y-1 px-1 text-xs font-mono-ref"
+                >
+                  <span className="inline-flex items-baseline gap-1.5 text-ink-primary">
+                    <span className="px-1.5 py-0.5 rounded bg-potteries-brick text-white text-[10px] font-semibold uppercase tracking-wider shrink-0">
+                      Then
+                    </span>
+                    <span className="font-semibold">{beforeDisplayLabel}</span>
+                  </span>
+                  <span className="inline-flex items-baseline gap-1.5 text-ink-primary">
+                    <span className="px-1.5 py-0.5 rounded bg-blue-brick text-white text-[10px] font-semibold uppercase tracking-wider shrink-0">
+                      Now
+                    </span>
+                    <span className="font-semibold">{afterDisplayLabel}</span>
+                  </span>
+                </div>
+
                 {/* biome-ignore lint/a11y/noStaticElementInteractions: pointer-capture wipe/pan stage; keyboard users use #comparison-wipe-slider */}
                 <div
                   ref={wipeStageRef}
                   data-testid="comparison-wipe-stage"
+                  data-plate-fit={plateFit}
                   onPointerDown={handleWipeStagePointerDown}
                   onPointerMove={handleWipeStagePointerMove}
                   onPointerUp={handleWipeStagePointerUp}
                   onPointerCancel={handleWipeStagePointerUp}
                   onDoubleClick={handleStageDoubleClick}
-                  className={`relative ${COMPARE_STAGE_PROPORTIONAL_BOUNDS_CLASS} rounded-xl overflow-hidden bg-[#1E1C1A] border border-[#DFD8CC] select-none touch-none ${
+                  style={stageBoundsStyle}
+                  className={`relative ${COMPARE_STAGE_HEIGHT_CAP_CLASS} rounded-xl overflow-hidden bg-ink-primary border border-border-hairline select-none touch-none ${
                     isZoomed ? (isPanning ? 'cursor-grabbing' : 'cursor-grab') : 'cursor-ew-resize'
                   }`}
                 >
                   {/* After (Right / Base) */}
-                  <div className="absolute inset-0 flex items-center justify-center bg-[#EFEAE0] overflow-hidden">
+                  <div className="absolute inset-0 flex items-center justify-center bg-ink-primary overflow-hidden">
                     <div className="w-full h-full" style={imageTransformStyle}>
                       <ResponsivePicture
                         file={afterItem.file}
@@ -768,7 +814,7 @@ export default function ImageComparisonViewer({
                   {/* Before (Left / Clipped Overlay) */}
                   <div
                     ref={wipeBeforeOverlayRef}
-                    className="absolute inset-0 flex items-center justify-center bg-[#EFEAE0] overflow-hidden"
+                    className="absolute inset-0 flex items-center justify-center bg-ink-primary overflow-hidden"
                     style={{ clipPath: `inset(0 ${100 - sliderPos}% 0 0)` }}
                   >
                     <div className="w-full h-full" style={imageTransformStyle}>
@@ -805,24 +851,10 @@ export default function ImageComparisonViewer({
                     onPointerUp={endWipeDrag}
                     onPointerCancel={endWipeDrag}
                     style={{ left: `clamp(24px, ${sliderPos}%, calc(100% - 24px))` }}
-                    className="pointer-events-auto touch-none absolute top-1/2 -translate-x-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-[#9E3B2E] text-white border-2 border-white shadow-lg flex items-center justify-center cursor-ew-resize hover:bg-[#7F301D]"
+                    className="pointer-events-auto touch-none absolute top-1/2 -translate-x-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-potteries-brick text-white border-2 border-white shadow-floating flex items-center justify-center cursor-ew-resize hover:bg-potteries-brick-hover"
                   >
                     <ArrowLeftRight className="w-5 h-5" aria-hidden="true" />
                   </div>
-
-                  {/* Curated Plate Labels (truncated cleanly on narrow mobile) */}
-                  <span
-                    title={`Then: ${beforeDisplayLabel}`}
-                    className="pointer-events-none absolute top-2.5 left-2.5 max-w-[46%] truncate px-2.5 py-1 rounded bg-[#1E1C1A]/85 text-white text-xs font-mono-ref"
-                  >
-                    Then: {beforeDisplayLabel}
-                  </span>
-                  <span
-                    title={`Now: ${afterDisplayLabel}`}
-                    className="pointer-events-none absolute top-2.5 right-2.5 max-w-[46%] truncate px-2.5 py-1 rounded bg-[#1E1C1A]/85 text-white text-xs font-mono-ref"
-                  >
-                    Now: {afterDisplayLabel}
-                  </span>
                 </div>
 
                 {/* Accessible Range Slider + Lightbox Zoom Triggers */}
@@ -831,7 +863,7 @@ export default function ImageComparisonViewer({
                 >
                   <label
                     htmlFor="comparison-wipe-slider"
-                    className="text-xs font-mono-ref text-[#57524C] shrink-0"
+                    className="text-xs font-mono-ref text-ink-secondary shrink-0"
                   >
                     Wipe position
                   </label>
@@ -847,11 +879,11 @@ export default function ImageComparisonViewer({
                     onBlur={() => commitWipePercent(pendingPercentRef.current)}
                     onKeyDown={handleSliderKeyDown}
                     aria-valuetext={`${sliderPos}% historic view, ${100 - sliderPos}% modern view`}
-                    className="flex-1 min-w-[140px] accent-[#9E3B2E] cursor-pointer"
+                    className="flex-1 min-w-[140px] accent-potteries-brick cursor-pointer"
                   />
                   <span
                     ref={wipeReadoutRef}
-                    className="text-xs font-mono-ref text-[#1E1C1A] tabular-nums w-10 text-right"
+                    className="text-xs font-mono-ref text-ink-primary tabular-nums w-10 text-right"
                   >
                     {sliderPos}%
                   </span>
@@ -860,9 +892,9 @@ export default function ImageComparisonViewer({
                       <button
                         type="button"
                         onClick={() => onSelectImage(beforeItem, [beforeItem, afterItem])}
-                        className="inline-flex items-center gap-1 px-2.5 py-1 min-h-[32px] rounded-lg bg-[#FAF8F4] border border-control-border text-[#1E1C1A] hover:bg-[#EFEAE0] text-xs font-semibold cursor-pointer"
+                        className="inline-flex items-center gap-1 px-2.5 py-1 min-h-[32px] rounded-lg bg-paper-bg border border-control-border text-ink-primary hover:bg-surface-muted text-xs font-semibold cursor-pointer"
                       >
-                        <Expand className="w-3.5 h-3.5 text-[#9E3B2E]" aria-hidden="true" />
+                        <Expand className="w-3.5 h-3.5 text-potteries-brick" aria-hidden="true" />
                         <span>Zoom Then</span>
                         <span className="sr-only">
                           {' '}
@@ -872,9 +904,9 @@ export default function ImageComparisonViewer({
                       <button
                         type="button"
                         onClick={() => onSelectImage(afterItem, [beforeItem, afterItem])}
-                        className="inline-flex items-center gap-1 px-2.5 py-1 min-h-[32px] rounded-lg bg-[#FAF8F4] border border-control-border text-[#1E1C1A] hover:bg-[#EFEAE0] text-xs font-semibold cursor-pointer"
+                        className="inline-flex items-center gap-1 px-2.5 py-1 min-h-[32px] rounded-lg bg-paper-bg border border-control-border text-ink-primary hover:bg-surface-muted text-xs font-semibold cursor-pointer"
                       >
-                        <Expand className="w-3.5 h-3.5 text-[#2B3A4A]" aria-hidden="true" />
+                        <Expand className="w-3.5 h-3.5 text-blue-brick" aria-hidden="true" />
                         <span>Zoom Now</span>
                         <span className="sr-only">
                           {' '}
@@ -889,21 +921,42 @@ export default function ImageComparisonViewer({
 
             {mode === 'fade' && (
               <div className="space-y-2">
+                {/* Exterior Then / Now Label Bar (untruncated on mobile & desktop) */}
+                <div
+                  data-testid="comparison-exterior-labels"
+                  className="w-full mx-auto flex flex-wrap items-center justify-between gap-x-4 gap-y-1 px-1 text-xs font-mono-ref"
+                >
+                  <span className="inline-flex items-baseline gap-1.5 text-ink-primary">
+                    <span className="px-1.5 py-0.5 rounded bg-potteries-brick text-white text-[10px] font-semibold uppercase tracking-wider shrink-0">
+                      Then
+                    </span>
+                    <span className="font-semibold">{beforeDisplayLabel}</span>
+                  </span>
+                  <span className="inline-flex items-baseline gap-1.5 text-ink-primary">
+                    <span className="px-1.5 py-0.5 rounded bg-blue-brick text-white text-[10px] font-semibold uppercase tracking-wider shrink-0">
+                      Now
+                    </span>
+                    <span className="font-semibold">{afterDisplayLabel}</span>
+                  </span>
+                </div>
+
                 {/* biome-ignore lint/a11y/noStaticElementInteractions: pointer-capture synced pan stage when zoomed; keyboard users use #comparison-fade-slider */}
                 <div
                   ref={activeStageRef}
                   data-testid="comparison-fade-stage"
+                  data-plate-fit={plateFit}
                   onPointerDown={startPanDrag}
                   onPointerMove={movePanDrag}
                   onPointerUp={endPanDrag}
                   onPointerCancel={endPanDrag}
                   onDoubleClick={handleStageDoubleClick}
-                  className={`relative ${COMPARE_STAGE_PROPORTIONAL_BOUNDS_CLASS} rounded-xl overflow-hidden bg-[#1E1C1A] border border-[#DFD8CC] select-none ${
+                  style={stageBoundsStyle}
+                  className={`relative ${COMPARE_STAGE_HEIGHT_CAP_CLASS} rounded-xl overflow-hidden bg-ink-primary border border-border-hairline select-none ${
                     isZoomed ? 'touch-none' : 'touch-pan-y'
                   } ${isZoomed ? (isPanning ? 'cursor-grabbing' : 'cursor-grab') : ''}`}
                 >
                   {/* Historic (Base) */}
-                  <div className="absolute inset-0 flex items-center justify-center bg-[#EFEAE0] overflow-hidden">
+                  <div className="absolute inset-0 flex items-center justify-center bg-ink-primary overflow-hidden">
                     <div className="w-full h-full" style={imageTransformStyle}>
                       <ResponsivePicture
                         file={beforeItem.file}
@@ -922,7 +975,7 @@ export default function ImageComparisonViewer({
                   {/* Modern (Crossfaded Overlay) */}
                   <div
                     data-testid="comparison-fade-overlay"
-                    className="absolute inset-0 flex items-center justify-center bg-[#EFEAE0] overflow-hidden"
+                    className="absolute inset-0 flex items-center justify-center bg-ink-primary overflow-hidden"
                     style={{ opacity: fadeOpacity / 100 }}
                   >
                     <div className="w-full h-full" style={imageTransformStyle}>
@@ -940,20 +993,6 @@ export default function ImageComparisonViewer({
                       />
                     </div>
                   </div>
-
-                  {/* Curated Plate Labels */}
-                  <span
-                    title={`Then: ${beforeDisplayLabel}`}
-                    className="pointer-events-none absolute top-2.5 left-2.5 max-w-[46%] truncate px-2.5 py-1 rounded bg-[#1E1C1A]/85 text-white text-xs font-mono-ref"
-                  >
-                    Then: {beforeDisplayLabel}
-                  </span>
-                  <span
-                    title={`Now: ${afterDisplayLabel}`}
-                    className="pointer-events-none absolute top-2.5 right-2.5 max-w-[46%] truncate px-2.5 py-1 rounded bg-[#1E1C1A]/85 text-white text-xs font-mono-ref"
-                  >
-                    Now: {afterDisplayLabel}
-                  </span>
                 </div>
 
                 {/* Accessible Fade Opacity Slider + Lightbox Zoom Triggers */}
@@ -962,7 +1001,7 @@ export default function ImageComparisonViewer({
                 >
                   <label
                     htmlFor="comparison-fade-slider"
-                    className="text-xs font-mono-ref text-[#57524C] shrink-0"
+                    className="text-xs font-mono-ref text-ink-secondary shrink-0"
                   >
                     Fade opacity
                   </label>
@@ -975,9 +1014,9 @@ export default function ImageComparisonViewer({
                     onChange={(e) => setFadeOpacity(clampPercent(Number(e.target.value)))}
                     onKeyDown={handleFadeSliderKeyDown}
                     aria-valuetext={`${fadeOpacity}% modern view, ${100 - fadeOpacity}% historic view`}
-                    className="flex-1 min-w-[140px] accent-[#9E3B2E] cursor-pointer"
+                    className="flex-1 min-w-[140px] accent-potteries-brick cursor-pointer"
                   />
-                  <span className="text-xs font-mono-ref text-[#1E1C1A] tabular-nums w-10 text-right">
+                  <span className="text-xs font-mono-ref text-ink-primary tabular-nums w-10 text-right">
                     {fadeOpacity}%
                   </span>
                   {onSelectImage && (
@@ -985,9 +1024,9 @@ export default function ImageComparisonViewer({
                       <button
                         type="button"
                         onClick={() => onSelectImage(beforeItem, [beforeItem, afterItem])}
-                        className="inline-flex items-center gap-1 px-2.5 py-1 min-h-[32px] rounded-lg bg-[#FAF8F4] border border-control-border text-[#1E1C1A] hover:bg-[#EFEAE0] text-xs font-semibold cursor-pointer"
+                        className="inline-flex items-center gap-1 px-2.5 py-1 min-h-[32px] rounded-lg bg-paper-bg border border-control-border text-ink-primary hover:bg-surface-muted text-xs font-semibold cursor-pointer"
                       >
-                        <Expand className="w-3.5 h-3.5 text-[#9E3B2E]" aria-hidden="true" />
+                        <Expand className="w-3.5 h-3.5 text-potteries-brick" aria-hidden="true" />
                         <span>Zoom Then</span>
                         <span className="sr-only">
                           {' '}
@@ -997,9 +1036,9 @@ export default function ImageComparisonViewer({
                       <button
                         type="button"
                         onClick={() => onSelectImage(afterItem, [beforeItem, afterItem])}
-                        className="inline-flex items-center gap-1 px-2.5 py-1 min-h-[32px] rounded-lg bg-[#FAF8F4] border border-control-border text-[#1E1C1A] hover:bg-[#EFEAE0] text-xs font-semibold cursor-pointer"
+                        className="inline-flex items-center gap-1 px-2.5 py-1 min-h-[32px] rounded-lg bg-paper-bg border border-control-border text-ink-primary hover:bg-surface-muted text-xs font-semibold cursor-pointer"
                       >
-                        <Expand className="w-3.5 h-3.5 text-[#2B3A4A]" aria-hidden="true" />
+                        <Expand className="w-3.5 h-3.5 text-blue-brick" aria-hidden="true" />
                         <span>Zoom Now</span>
                         <span className="sr-only">
                           {' '}
@@ -1014,7 +1053,7 @@ export default function ImageComparisonViewer({
 
             {mode === 'side-by-side' && (
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <figure className="rounded-xl border border-[#DFD8CC] overflow-hidden bg-[#F7F4EE]">
+                <figure className="rounded-xl border border-border-hairline overflow-hidden bg-paper-bg">
                   {/* biome-ignore lint/a11y/noStaticElementInteractions: pointer-capture synced pan/double-click zoom stage; explicit caption button opens lightbox */}
                   <div
                     ref={activeStageRef}
@@ -1024,7 +1063,7 @@ export default function ImageComparisonViewer({
                     onPointerUp={endPanDrag}
                     onPointerCancel={endPanDrag}
                     onDoubleClick={handleStageDoubleClick}
-                    className={`relative w-full aspect-[4/3] overflow-hidden bg-[#EFEAE0] select-none p-2 flex items-center justify-center ${
+                    className={`relative w-full aspect-[4/3] overflow-hidden bg-surface-muted select-none p-2 flex items-center justify-center ${
                       isZoomed ? 'touch-none' : 'touch-pan-y'
                     } ${isZoomed ? (isPanning ? 'cursor-grabbing' : 'cursor-grab') : ''}`}
                   >
@@ -1043,18 +1082,18 @@ export default function ImageComparisonViewer({
                       />
                     </div>
                   </div>
-                  <figcaption className="p-3 text-xs space-y-1 border-t border-[#DFD8CC]">
+                  <figcaption className="p-3 text-xs space-y-1 border-t border-border-hairline">
                     <div className="flex items-center justify-between gap-2">
-                      <span className="font-mono-ref font-semibold text-[#9E3B2E]">
+                      <span className="font-mono-ref font-semibold text-potteries-brick">
                         Then · {beforeDisplayLabel}
                       </span>
                       {onSelectImage && (
                         <button
                           type="button"
                           onClick={() => onSelectImage(beforeItem, [beforeItem, afterItem])}
-                          className="inline-flex items-center gap-1 px-2 py-1 min-h-[32px] rounded-lg bg-[#FAF8F4] border border-control-border text-[#1E1C1A] hover:bg-[#EFEAE0] text-xs font-semibold cursor-pointer shrink-0"
+                          className="inline-flex items-center gap-1 px-2 py-1 min-h-[32px] rounded-lg bg-paper-bg border border-control-border text-ink-primary hover:bg-surface-muted text-xs font-semibold cursor-pointer shrink-0"
                         >
-                          <Expand className="w-3.5 h-3.5 text-[#9E3B2E]" aria-hidden="true" />
+                          <Expand className="w-3.5 h-3.5 text-potteries-brick" aria-hidden="true" />
                           <span>Zoom Then</span>
                           <span className="sr-only">
                             — open full-screen historic plate: {beforeItem.caption}
@@ -1062,10 +1101,10 @@ export default function ImageComparisonViewer({
                         </button>
                       )}
                     </div>
-                    <p className="text-[#1E1C1A]">{beforeItem.caption}</p>
+                    <p className="text-ink-primary">{beforeItem.caption}</p>
                   </figcaption>
                 </figure>
-                <figure className="rounded-xl border border-[#DFD8CC] overflow-hidden bg-[#F7F4EE]">
+                <figure className="rounded-xl border border-border-hairline overflow-hidden bg-paper-bg">
                   {/* biome-ignore lint/a11y/noStaticElementInteractions: pointer-capture synced pan/double-click zoom stage; explicit caption button opens lightbox */}
                   <div
                     ref={secondaryStageRef}
@@ -1075,7 +1114,7 @@ export default function ImageComparisonViewer({
                     onPointerUp={endPanDrag}
                     onPointerCancel={endPanDrag}
                     onDoubleClick={handleStageDoubleClick}
-                    className={`relative w-full aspect-[4/3] overflow-hidden bg-[#EFEAE0] select-none p-2 flex items-center justify-center ${
+                    className={`relative w-full aspect-[4/3] overflow-hidden bg-surface-muted select-none p-2 flex items-center justify-center ${
                       isZoomed ? 'touch-none' : 'touch-pan-y'
                     } ${isZoomed ? (isPanning ? 'cursor-grabbing' : 'cursor-grab') : ''}`}
                   >
@@ -1094,18 +1133,18 @@ export default function ImageComparisonViewer({
                       />
                     </div>
                   </div>
-                  <figcaption className="p-3 text-xs space-y-1 border-t border-[#DFD8CC]">
+                  <figcaption className="p-3 text-xs space-y-1 border-t border-border-hairline">
                     <div className="flex items-center justify-between gap-2">
-                      <span className="font-mono-ref font-semibold text-[#2B3A4A]">
+                      <span className="font-mono-ref font-semibold text-blue-brick">
                         Now · {afterDisplayLabel}
                       </span>
                       {onSelectImage && (
                         <button
                           type="button"
                           onClick={() => onSelectImage(afterItem, [beforeItem, afterItem])}
-                          className="inline-flex items-center gap-1 px-2 py-1 min-h-[32px] rounded-lg bg-[#FAF8F4] border border-control-border text-[#1E1C1A] hover:bg-[#EFEAE0] text-xs font-semibold cursor-pointer shrink-0"
+                          className="inline-flex items-center gap-1 px-2 py-1 min-h-[32px] rounded-lg bg-paper-bg border border-control-border text-ink-primary hover:bg-surface-muted text-xs font-semibold cursor-pointer shrink-0"
                         >
-                          <Expand className="w-3.5 h-3.5 text-[#2B3A4A]" aria-hidden="true" />
+                          <Expand className="w-3.5 h-3.5 text-blue-brick" aria-hidden="true" />
                           <span>Zoom Now</span>
                           <span className="sr-only">
                             — open full-screen modern plate: {afterItem.caption}
@@ -1113,7 +1152,7 @@ export default function ImageComparisonViewer({
                         </button>
                       )}
                     </div>
-                    <p className="text-[#1E1C1A]">{afterItem.caption}</p>
+                    <p className="text-ink-primary">{afterItem.caption}</p>
                   </figcaption>
                 </figure>
               </div>
@@ -1128,8 +1167,8 @@ export default function ImageComparisonViewer({
                     onClick={() => setShowAfterInToggle(false)}
                     className={`px-3.5 py-1.5 min-h-[36px] rounded-full text-xs font-semibold border cursor-pointer ${
                       !showAfterInToggle
-                        ? 'bg-[#9E3B2E] text-white border-[#9E3B2E]'
-                        : 'bg-[#FAF8F4] text-[#1E1C1A] border-control-border'
+                        ? 'bg-potteries-brick text-white border-potteries-brick'
+                        : 'bg-paper-bg text-ink-primary border-control-border'
                     }`}
                   >
                     Then ({beforeDisplayLabel})
@@ -1140,8 +1179,8 @@ export default function ImageComparisonViewer({
                     onClick={() => setShowAfterInToggle(true)}
                     className={`px-3.5 py-1.5 min-h-[36px] rounded-full text-xs font-semibold border cursor-pointer ${
                       showAfterInToggle
-                        ? 'bg-[#2B3A4A] text-white border-[#2B3A4A]'
-                        : 'bg-[#FAF8F4] text-[#1E1C1A] border-control-border'
+                        ? 'bg-blue-brick text-white border-blue-brick'
+                        : 'bg-paper-bg text-ink-primary border-control-border'
                     }`}
                   >
                     Now ({afterDisplayLabel})
@@ -1155,7 +1194,7 @@ export default function ImageComparisonViewer({
                           afterItem,
                         ])
                       }
-                      className="inline-flex items-center gap-1 px-3 py-1.5 min-h-[36px] rounded-full bg-[#FAF8F4] border border-control-border text-[#1E1C1A] hover:bg-[#EFEAE0] text-xs font-semibold cursor-pointer"
+                      className="inline-flex items-center gap-1 px-3 py-1.5 min-h-[36px] rounded-full bg-paper-bg border border-control-border text-ink-primary hover:bg-surface-muted text-xs font-semibold cursor-pointer"
                     >
                       <Expand className="w-3.5 h-3.5" aria-hidden="true" />
                       <span>Full screen</span>
@@ -1176,7 +1215,8 @@ export default function ImageComparisonViewer({
                   onPointerUp={endPanDrag}
                   onPointerCancel={endPanDrag}
                   onDoubleClick={handleStageDoubleClick}
-                  className={`${COMPARE_STAGE_PROPORTIONAL_BOUNDS_CLASS} rounded-xl overflow-hidden bg-[#EFEAE0] border border-[#DFD8CC] p-2 flex items-center justify-center select-none ${
+                  style={stageBoundsStyle}
+                  className={`${COMPARE_STAGE_HEIGHT_CAP_CLASS} rounded-xl overflow-hidden bg-ink-primary border border-border-hairline p-2 flex items-center justify-center select-none ${
                     isZoomed ? 'touch-none' : 'touch-pan-y'
                   } ${isZoomed ? (isPanning ? 'cursor-grabbing' : 'cursor-grab') : ''}`}
                 >
@@ -1203,7 +1243,7 @@ export default function ImageComparisonViewer({
         {/* Print-Friendly Side-by-Side Output (mounted only in print mode to prevent duplicate screen fetches) */}
         {isPrinting && beforeItem && afterItem && (
           <div className="hidden print:grid grid-cols-2 gap-4">
-            <div className="border border-[#DFD8CC] p-2">
+            <div className="border border-border-hairline p-2">
               <p className="text-xs font-mono-ref font-semibold mb-1">Then: {beforeDisplayLabel}</p>
               <ResponsivePicture
                 file={beforeItem.file}
@@ -1215,7 +1255,7 @@ export default function ImageComparisonViewer({
               />
               <p className="text-xs mt-1">{beforeItem.caption}</p>
             </div>
-            <div className="border border-[#DFD8CC] p-2">
+            <div className="border border-border-hairline p-2">
               <p className="text-xs font-mono-ref font-semibold mb-1">Now: {afterDisplayLabel}</p>
               <ResponsivePicture
                 file={afterItem.file}
@@ -1232,12 +1272,12 @@ export default function ImageComparisonViewer({
 
         {/* Alternate Plate Pickers */}
         {(beforeAlternates.length > 1 || afterAlternates.length > 1) && (
-          <div className="print-hidden grid grid-cols-1 md:grid-cols-2 gap-3 pt-2 border-t border-[#EFEAE0]">
+          <div className="print-hidden grid grid-cols-1 md:grid-cols-2 gap-3 pt-2 border-t border-surface-muted">
             {beforeAlternates.length > 1 && (
               <div className="space-y-1">
                 <label
                   htmlFor="compare-before-select"
-                  className="block text-xs font-mono-ref text-[#57524C]"
+                  className="block text-xs font-mono-ref text-ink-secondary"
                 >
                   Historic (“Then”) plate:
                 </label>
@@ -1245,7 +1285,7 @@ export default function ImageComparisonViewer({
                   id="compare-before-select"
                   value={beforeFile}
                   onChange={(e) => setBeforeFile(e.target.value)}
-                  className="w-full min-h-[36px] px-2.5 py-1.5 rounded-lg bg-[#FAF8F4] border border-control-border text-xs text-[#1E1C1A]"
+                  className="w-full min-h-[36px] px-2.5 py-1.5 rounded-lg bg-paper-bg border border-control-border text-xs text-ink-primary"
                 >
                   {beforeAlternates.map((file) => {
                     const entry = GALLERY_BY_FILE.get(file);
@@ -1262,7 +1302,7 @@ export default function ImageComparisonViewer({
               <div className="space-y-1">
                 <label
                   htmlFor="compare-after-select"
-                  className="block text-xs font-mono-ref text-[#57524C]"
+                  className="block text-xs font-mono-ref text-ink-secondary"
                 >
                   Modern (“Now”) plate:
                 </label>
@@ -1270,7 +1310,7 @@ export default function ImageComparisonViewer({
                   id="compare-after-select"
                   value={afterFile}
                   onChange={(e) => setAfterFile(e.target.value)}
-                  className="w-full min-h-[36px] px-2.5 py-1.5 rounded-lg bg-[#FAF8F4] border border-control-border text-xs text-[#1E1C1A]"
+                  className="w-full min-h-[36px] px-2.5 py-1.5 rounded-lg bg-paper-bg border border-control-border text-xs text-ink-primary"
                 >
                   {afterAlternates.map((file) => {
                     const entry = GALLERY_BY_FILE.get(file);
@@ -1287,24 +1327,24 @@ export default function ImageComparisonViewer({
         )}
 
         {/* Dual Provenance & Historical Context */}
-        <div className="space-y-2.5 pt-2 border-t border-[#EFEAE0]">
-          <p className="prose-measure text-sm text-[#47423C]">{activePair.notes}</p>
+        <div className="space-y-2.5 pt-2 border-t border-surface-muted">
+          <p className="prose-measure text-sm text-ink-secondary">{activePair.notes}</p>
           {beforeItem && afterItem && (
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs font-mono-ref text-[#57524C]">
-              <div className="rounded-lg bg-[#F7F4EE] border border-[#DFD8CC] p-3 space-y-0.5">
-                <div className="font-semibold text-[#9E3B2E]">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs font-mono-ref text-ink-secondary">
+              <div className="rounded-lg bg-paper-bg border border-border-hairline p-3 space-y-0.5">
+                <div className="font-semibold text-potteries-brick">
                   Historic Plate ({beforeDisplayLabel})
                 </div>
-                <div className="text-[#1E1C1A]">{beforeItem.caption}</div>
+                <div className="text-ink-primary">{beforeItem.caption}</div>
                 <div>
                   {beforeItem.source} · {beforeItem.license}
                 </div>
               </div>
-              <div className="rounded-lg bg-[#F7F4EE] border border-[#DFD8CC] p-3 space-y-0.5">
-                <div className="font-semibold text-[#2B3A4A]">
+              <div className="rounded-lg bg-paper-bg border border-border-hairline p-3 space-y-0.5">
+                <div className="font-semibold text-blue-brick">
                   Modern Plate ({afterDisplayLabel})
                 </div>
-                <div className="text-[#1E1C1A]">{afterItem.caption}</div>
+                <div className="text-ink-primary">{afterItem.caption}</div>
                 <div>
                   {afterItem.source} · {afterItem.license}
                 </div>

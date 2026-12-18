@@ -27,13 +27,21 @@ import {
 } from '../data/localStoriesIndex';
 import type { ImageVariant, VideoLink } from '../data/types';
 import type { HashWalkProximity, TabId } from '../utils/hashState';
-import { shouldUseArchivalMatte } from '../utils/mediaFraming';
 import { prefersReducedMotion } from '../utils/motion';
 import type { WalkingProximityBand } from '../utils/walkingDistance';
 import { useWalkPassport } from '../utils/walkPassport';
 import { EmptyFilterState } from './EmptyFilterState';
 import { ResponsivePicture } from './ResponsivePicture';
 import { SearchInput } from './SearchInput';
+
+/**
+ * Explore story & walking adventure cards frame photographic plates (`profile === 'photo'`)
+ * edge-to-edge (`object-cover`) for visual cohesion, reserving uncropped archival matte mode
+ * strictly for `document-lossless` scans (maps, deeds, press cuttings).
+ */
+export function shouldUseExploreCardMatte(variant?: Pick<ImageVariant, 'profile'>): boolean {
+  return variant?.profile === 'document-lossless';
+}
 
 interface ExploreMediaEntry {
   file: string;
@@ -358,7 +366,7 @@ export default function ExploreTab({
       {/* Full-Bleed Immersive Museum-Guide Hero */}
       <section
         aria-label="Featured local history story walk"
-        className="-mx-3.5 sm:mx-0 sm:rounded-3xl overflow-hidden relative bg-[#141210] shadow-md"
+        className="-mx-3.5 sm:mx-0 sm:rounded-3xl overflow-hidden relative bg-[#141210] shadow-floating"
       >
         <div className="relative sm:min-h-[440px] lg:min-h-[480px] flex flex-col sm:justify-end">
           <div className="relative w-full aspect-[16/10] sm:aspect-auto sm:absolute sm:inset-0 sm:h-full overflow-hidden">
@@ -388,7 +396,7 @@ export default function ExploreTab({
                 <Footprints className="w-3.5 h-3.5 text-[#F4D39E]" aria-hidden="true" />
                 <span>{LOCAL_STORY_SUMMARIES.length} real stories on foot</span>
               </span>
-              <span className="px-3 py-1 rounded-full bg-[#9B3D26] text-white text-xs font-semibold shadow-xs">
+              <span className="px-3 py-1 rounded-full bg-potteries-brick text-white text-xs font-semibold shadow-card">
                 {featuredStory.walk.shortLabel}
               </span>
             </div>
@@ -397,7 +405,7 @@ export default function ExploreTab({
               Walks Through Time in Bucknall &amp; Hanley
             </h2>
 
-            <p className="text-base text-[#EAE4DA] leading-relaxed max-w-xl">
+            <p className="text-base text-surface-muted leading-relaxed max-w-xl">
               Steam trains behind the gardens, a canal bridge that lifts into the air, medieval
               monks, glowing steel furnaces, and wartime secrets—all real stories within walking
               distance.
@@ -407,7 +415,7 @@ export default function ExploreTab({
               <button
                 type="button"
                 onClick={() => onOpenStory(featuredStory.id, ALL_STORY_IDS)}
-                className="inline-flex items-center justify-center gap-2 px-5 py-3 min-h-[48px] rounded-2xl bg-[#9B3D26] text-white hover:bg-[#B54638] text-sm font-semibold transition-colors cursor-pointer shadow-sm"
+                className="inline-flex items-center justify-center gap-2 px-5 py-3 min-h-[48px] rounded-2xl bg-potteries-brick text-white hover:bg-potteries-brick-hover text-sm font-semibold transition-colors cursor-pointer shadow-card"
               >
                 <BookOpen className="w-4 h-4 shrink-0" aria-hidden="true" />
                 <span>Start a Story Walk</span>
@@ -415,7 +423,7 @@ export default function ExploreTab({
               <button
                 type="button"
                 onClick={() => onSelectTab('map')}
-                className="inline-flex items-center justify-center gap-2 px-5 py-3 min-h-[48px] rounded-2xl bg-white/15 text-white border border-white/60 hover:bg-white/25 backdrop-blur-sm text-sm font-semibold transition-colors cursor-pointer focus-visible:outline-[#F7F4EE]"
+                className="inline-flex items-center justify-center gap-2 px-5 py-3 min-h-[48px] rounded-2xl bg-white/15 text-white border border-white/60 hover:bg-white/25 backdrop-blur-sm text-sm font-semibold transition-colors cursor-pointer focus-visible:outline-paper-bg"
               >
                 <MapIcon className="w-4 h-4 shrink-0" aria-hidden="true" />
                 <span>Open Time Travel Map</span>
@@ -428,7 +436,7 @@ export default function ExploreTab({
       {/* Family Walk Stamp Book ("Explorer Passport") */}
       <section
         aria-labelledby="family-stamp-book-heading"
-        className="rounded-3xl bg-[#F2ECE0] border border-[#D8CFC0] p-4 sm:p-6 shadow-xs space-y-4"
+        className="rounded-3xl bg-surface-muted border border-border-hairline p-4 sm:p-6 shadow-card space-y-4"
       >
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="flex items-center gap-4">
@@ -467,24 +475,24 @@ export default function ExploreTab({
                 />
               </svg>
               <div className="absolute inset-0 flex flex-col items-center justify-center text-center leading-none">
-                <span className="text-base font-bold text-[#1F1C18] tabular-nums">
+                <span className="text-base font-bold text-ink-primary tabular-nums">
                   {allWalkthroughSpottedCount}/{totalWalkthroughStampCount}
                 </span>
-                <span className="text-[10px] font-semibold uppercase tracking-wide text-[#57524C] mt-0.5">
+                <span className="text-[10px] font-semibold uppercase tracking-wide text-ink-secondary mt-0.5">
                   Spotted
                 </span>
               </div>
             </div>
 
             <div className="min-w-0 space-y-1">
-              <span className="block text-micro-label text-[#9B3D26]">Explorer Passport</span>
+              <span className="block text-micro-label text-potteries-brick">Explorer Passport</span>
               <h2
                 id="family-stamp-book-heading"
-                className="text-xl sm:text-2xl font-semibold text-[#1F1C18] leading-tight"
+                className="text-xl sm:text-2xl font-semibold text-ink-primary leading-tight"
               >
                 Family Walk Stamp Book
               </h2>
-              <p className="text-copy-secondary text-[#57524C]">
+              <p className="text-copy-secondary text-ink-secondary">
                 Spot clues together on your walks
               </p>
             </div>
@@ -522,13 +530,13 @@ export default function ExploreTab({
                           ? `${trail.title} badge: ${trail.spotted} of ${trail.total} spotted (completed)`
                           : undefined
                       }
-                      className={`w-12 h-12 rounded-full flex flex-col items-center justify-center border-2 transition-[background-color,border-color,color,box-shadow] cursor-pointer shadow-inner ${
+                      className={`w-12 h-12 rounded-full flex flex-col items-center justify-center border-2 transition-[background-color,border-color,color,box-shadow] cursor-pointer shadow-card ${
                         trail.completed
-                          ? 'text-white border-white/60 shadow-sm stamp-pop'
-                          : 'bg-[#F8F5EE] text-[#57524C] border-dashed border-control-border hover:border-[#57524C]'
+                          ? 'text-white border-white/60 shadow-card stamp-pop'
+                          : 'bg-paper-bg text-ink-secondary border-dashed border-control-border hover:border-ink-secondary'
                       } ${
                         isSelected
-                          ? 'ring-2 ring-offset-2 ring-[#9B3D26] ring-offset-[#F2ECE0] border-solid border-[#9B3D26] text-[#1F1C18]'
+                          ? 'ring-2 ring-offset-2 ring-potteries-brick ring-offset-surface-muted border-solid border-potteries-brick text-ink-primary'
                           : ''
                       }`}
                       style={trail.completed ? { backgroundColor: trail.accentColor } : undefined}
@@ -544,7 +552,7 @@ export default function ExploreTab({
                         </>
                       )}
                     </button>
-                    <span className="text-[10px] font-semibold text-[#57524C] max-w-[74px] text-center leading-tight line-clamp-1">
+                    <span className="text-[10px] font-semibold text-ink-secondary max-w-[74px] text-center leading-tight line-clamp-1">
                       {trail.title.split(' ')[0].replace(/,$/, '')}
                     </span>
                   </li>
@@ -567,10 +575,10 @@ export default function ExploreTab({
                           ? `Open ${tour.title} on Historic Map (${tour.spotted} of ${tour.total} stamped, completed)`
                           : undefined
                       }
-                      className={`w-12 h-12 rounded-full flex flex-col items-center justify-center border-2 transition-[background-color,border-color,color,box-shadow] cursor-pointer shadow-inner ${
+                      className={`w-12 h-12 rounded-full flex flex-col items-center justify-center border-2 transition-[background-color,border-color,color,box-shadow] cursor-pointer shadow-card ${
                         tour.completed
-                          ? 'text-white border-white/60 shadow-sm stamp-pop'
-                          : 'bg-[#F8F5EE] text-[#1F4E5F] border-dotted border-[#1F4E5F] hover:border-[#183E4C]'
+                          ? 'text-white border-white/60 shadow-card stamp-pop'
+                          : 'bg-paper-bg text-[#1F4E5F] border-dotted border-[#1F4E5F] hover:border-[#183E4C]'
                       }`}
                       style={tour.completed ? { backgroundColor: tour.accentColor } : undefined}
                     >
@@ -598,19 +606,19 @@ export default function ExploreTab({
 
             {allWalkthroughSpottedCount > 0 &&
               (confirmingReset ? (
-                <span className="inline-flex flex-wrap items-center gap-1.5 rounded-full bg-[#9E3B2E]/10 border border-[#9E3B2E] px-3 py-1 text-xs">
-                  <span className="font-semibold text-[#9E3B2E]">Reset all stamps?</span>
+                <span className="inline-flex flex-wrap items-center gap-1.5 rounded-full bg-potteries-brick/10 border border-potteries-brick px-3 py-1 text-xs">
+                  <span className="font-semibold text-potteries-brick">Reset all stamps?</span>
                   <button
                     type="button"
                     onClick={handleConfirmResetPassport}
-                    className="px-2.5 py-1 min-h-[32px] rounded-full bg-[#9E3B2E] text-white font-semibold hover:bg-[#822F24] cursor-pointer"
+                    className="px-2.5 py-1 min-h-[32px] rounded-full bg-potteries-brick text-white font-semibold hover:bg-potteries-brick-hover cursor-pointer"
                   >
                     Confirm reset
                   </button>
                   <button
                     type="button"
                     onClick={() => setConfirmingReset(false)}
-                    className="px-2.5 py-1 min-h-[32px] rounded-full bg-white border border-control-border text-[#1E1C1A] font-semibold hover:bg-[#EFEAE0] cursor-pointer"
+                    className="px-2.5 py-1 min-h-[32px] rounded-full bg-white border border-control-border text-ink-primary font-semibold hover:bg-surface-muted cursor-pointer"
                   >
                     Cancel
                   </button>
@@ -619,7 +627,7 @@ export default function ExploreTab({
                 <button
                   type="button"
                   onClick={() => setConfirmingReset(true)}
-                  className="inline-flex items-center gap-1 px-3 py-2 min-h-[40px] rounded-full bg-[#F8F5EE] text-[#57524C] border border-control-border hover:text-[#1F1C18] hover:bg-white text-xs font-semibold transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-1 px-3 py-2 min-h-[40px] rounded-full bg-paper-bg text-ink-secondary border border-control-border hover:text-ink-primary hover:bg-white text-xs font-semibold transition-colors cursor-pointer"
                 >
                   <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
                   <span>Reset</span>
@@ -633,7 +641,7 @@ export default function ExploreTab({
           <div
             role="status"
             aria-live="polite"
-            className="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 rounded-2xl bg-white border border-control-border text-xs sm:text-sm text-[#1F1C18]"
+            className="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 rounded-2xl bg-white border border-control-border text-xs sm:text-sm text-ink-primary"
           >
             <span>
               Walk Stamp Book cleared ({undoSnapshot.length}{' '}
@@ -643,14 +651,14 @@ export default function ExploreTab({
               <button
                 type="button"
                 onClick={handleUndoResetPassport}
-                className="px-3 py-1.5 min-h-[36px] rounded-full bg-[#2B3A4A] text-white font-semibold hover:bg-[#1E2A36] cursor-pointer"
+                className="px-3 py-1.5 min-h-[36px] rounded-full bg-blue-brick text-white font-semibold hover:bg-blue-brick-hover cursor-pointer"
               >
                 Undo reset
               </button>
               <button
                 type="button"
                 onClick={() => setUndoSnapshot(null)}
-                className="px-2.5 py-1.5 min-h-[36px] rounded-full text-[#57524C] hover:text-[#1F1C18] hover:bg-[#EFEAE0] font-semibold cursor-pointer"
+                className="px-2.5 py-1.5 min-h-[36px] rounded-full text-ink-secondary hover:text-ink-primary hover:bg-surface-muted font-semibold cursor-pointer"
               >
                 Dismiss
               </button>
@@ -692,10 +700,12 @@ export default function ExploreTab({
       <section aria-labelledby="walking-adventures-heading" className="space-y-3.5">
         <div className="flex items-end justify-between gap-3">
           <div>
-            <span className="block text-micro-label text-[#9B3D26]">Choose a heritage trail</span>
+            <span className="block text-micro-label text-potteries-brick">
+              Choose a heritage trail
+            </span>
             <h2
               id="walking-adventures-heading"
-              className="text-2xl sm:text-[1.7rem] font-semibold text-[#1F1C18] leading-tight"
+              className="text-2xl sm:text-[1.7rem] font-semibold text-ink-primary leading-tight"
             >
               Walking Adventures
             </h2>
@@ -704,7 +714,7 @@ export default function ExploreTab({
             <button
               type="button"
               onClick={() => setSelectedAdventure(null)}
-              className="inline-flex items-center gap-1 px-3 py-1.5 min-h-[36px] rounded-full bg-[#EFEAE0] text-[#1F1C18] hover:bg-[#DFD8CC] text-xs font-semibold cursor-pointer"
+              className="inline-flex items-center gap-1 px-3 py-1.5 min-h-[36px] rounded-full bg-surface-muted text-ink-primary hover:bg-border-hairline text-xs font-semibold cursor-pointer"
             >
               <X className="w-3.5 h-3.5" aria-hidden="true" />
               <span>All adventures</span>
@@ -722,10 +732,10 @@ export default function ExploreTab({
             return (
               <article
                 key={adventure.id}
-                className={`snap-start shrink-0 w-[84vw] max-w-[320px] md:w-auto md:max-w-none rounded-2xl overflow-hidden bg-[#F2ECE0] border transition-[border-color,box-shadow] flex flex-col ${
+                className={`snap-start shrink-0 w-[84vw] max-w-[320px] md:w-auto md:max-w-none rounded-2xl overflow-hidden bg-surface-muted border transition-[border-color,box-shadow] flex flex-col ${
                   active
-                    ? 'shadow-md ring-2 ring-offset-2 ring-offset-[#F7F4EE]'
-                    : 'border-[#DDD3C2] shadow-xs hover:shadow-md'
+                    ? 'shadow-floating ring-2 ring-offset-2 ring-offset-paper-bg'
+                    : 'border-border-hairline shadow-card hover:shadow-floating'
                 }`}
                 style={
                   active
@@ -736,15 +746,15 @@ export default function ExploreTab({
                     : undefined
                 }
               >
-                <div
-                  className={`relative aspect-[4/3] min-h-[220px] flex flex-col justify-end p-4 group flex-1 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-[-2px] has-[:focus-visible]:outline-[#F7F4EE] ${
-                    shouldUseArchivalMatte(photo?.variant, 4 / 3) ? 'bg-[#EFEAE0]/70' : ''
-                  }`}
-                >
-                  {photo &&
-                    (() => {
-                      const useMatte = shouldUseArchivalMatte(photo.variant, 4 / 3);
-                      return (
+                {(() => {
+                  const useAdventureMatte = shouldUseExploreCardMatte(photo?.variant);
+                  return (
+                    <div
+                      className={`relative aspect-[4/3] min-h-[220px] flex flex-col justify-end p-4 group flex-1 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-[-2px] has-[:focus-visible]:outline-paper-bg ${
+                        useAdventureMatte ? 'bg-surface-muted/80' : 'bg-ink-primary'
+                      }`}
+                    >
+                      {photo && (
                         <ResponsivePicture
                           file={photo.file}
                           alt=""
@@ -756,61 +766,88 @@ export default function ExploreTab({
                           loading="lazy"
                           decoding="async"
                           pictureClassName={
-                            useMatte
+                            useAdventureMatte
                               ? 'absolute inset-0 flex items-center justify-center p-1.5 w-full h-full'
                               : 'absolute inset-0 block w-full h-full'
                           }
                           className={
-                            useMatte
+                            useAdventureMatte
                               ? 'max-w-full max-h-full w-auto h-auto object-contain group-hover:scale-[1.02] transition-transform duration-300 motion-reduce:transform-none'
                               : 'w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300 motion-reduce:transform-none'
                           }
                         />
-                      );
-                    })()}
-                  <div
-                    aria-hidden="true"
-                    className="absolute inset-0 bg-linear-to-t from-black/92 via-black/62 to-black/15"
-                  />
+                      )}
+                      {!useAdventureMatte && (
+                        <div
+                          aria-hidden="true"
+                          className="absolute inset-0 bg-linear-to-t from-black/92 via-black/62 to-black/15"
+                        />
+                      )}
 
-                  <div className="relative z-10 space-y-1.5">
-                    <div className="flex flex-wrap items-center justify-between gap-1.5">
-                      <span
-                        className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold text-white shadow-xs"
-                        style={{ backgroundColor: adventure.accentColor }}
+                      <div
+                        className={`relative z-10 space-y-1.5 ${
+                          useAdventureMatte
+                            ? 'rounded-xl bg-paper-bg/95 border border-border-hairline p-2.5 text-ink-primary'
+                            : ''
+                        }`}
                       >
-                        <Compass className="w-3 h-3" aria-hidden="true" />
-                        <span>{adventure.durationLabel}</span>
-                      </span>
-                      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-black/55 text-[11px] font-semibold text-white backdrop-blur-xs">
-                        {count} stops
-                        {trailStats.spotted > 0 && (
-                          <span className="text-[#C8E6C9]">
-                            · {trailStats.spotted}/{trailStats.total} ✓
+                        <div className="flex flex-wrap items-center justify-between gap-1.5">
+                          <span
+                            className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold text-white shadow-card"
+                            style={{ backgroundColor: adventure.accentColor }}
+                          >
+                            <Compass className="w-3 h-3" aria-hidden="true" />
+                            <span>{adventure.durationLabel}</span>
                           </span>
-                        )}
-                      </span>
+                          <span
+                            className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold ${
+                              useAdventureMatte
+                                ? 'bg-surface-muted text-ink-primary border border-border-hairline'
+                                : 'bg-black/55 text-white backdrop-blur-xs'
+                            }`}
+                          >
+                            {count} stops
+                            {trailStats.spotted > 0 && (
+                              <span
+                                className={useAdventureMatte ? 'text-[#2B593F]' : 'text-[#C8E6C9]'}
+                              >
+                                · {trailStats.spotted}/{trailStats.total} ✓
+                              </span>
+                            )}
+                          </span>
+                        </div>
+                        <h3
+                          className={`text-lg font-medium leading-snug ${
+                            useAdventureMatte ? 'text-ink-primary' : 'text-white'
+                          }`}
+                        >
+                          <button
+                            type="button"
+                            aria-pressed={active}
+                            onClick={() =>
+                              setSelectedAdventure((prev) =>
+                                prev === adventure.id ? null : adventure.id
+                              )
+                            }
+                            className="text-left cursor-pointer focus:outline-none after:content-[''] after:absolute after:inset-0"
+                          >
+                            {adventure.title}
+                          </button>
+                        </h3>
+                        <p
+                          className={`text-copy-secondary ${
+                            useAdventureMatte ? 'text-ink-secondary' : 'text-white/95'
+                          }`}
+                        >
+                          {adventure.subtitle}
+                        </p>
+                      </div>
                     </div>
-                    <h3 className="text-lg font-medium text-white leading-snug">
-                      <button
-                        type="button"
-                        aria-pressed={active}
-                        onClick={() =>
-                          setSelectedAdventure((prev) =>
-                            prev === adventure.id ? null : adventure.id
-                          )
-                        }
-                        className="text-left cursor-pointer focus:outline-none after:content-[''] after:absolute after:inset-0"
-                      >
-                        {adventure.title}
-                      </button>
-                    </h3>
-                    <p className="text-copy-secondary text-white/95">{adventure.subtitle}</p>
-                  </div>
-                </div>
+                  );
+                })()}
 
-                <div className="px-3.5 py-2.5 bg-[#F2ECE0] border-t border-[#DDD3C2] flex items-center justify-between gap-2">
-                  <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#57524C]">
+                <div className="px-3.5 py-2.5 bg-surface-muted border-t border-border-hairline flex items-center justify-between gap-2">
+                  <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-ink-secondary">
                     <span
                       className="w-2.5 h-2.5 rounded-full shrink-0"
                       style={{ backgroundColor: adventure.accentColor }}
@@ -829,7 +866,7 @@ export default function ExploreTab({
                         disabled={isPreparingPrint}
                         aria-busy={isPreparingPrint || undefined}
                         onClick={() => onPrintTrail(adventure.id)}
-                        className="inline-flex items-center gap-1 px-2.5 py-2 min-h-[44px] rounded-xl text-xs font-semibold bg-white text-[#1F1C18] border border-control-border hover:bg-[#EFEAE0] disabled:opacity-60 disabled:cursor-wait transition-colors cursor-pointer shrink-0"
+                        className="inline-flex items-center gap-1 px-2.5 py-2 min-h-[44px] rounded-xl text-xs font-semibold bg-white text-ink-primary border border-control-border hover:bg-surface-muted disabled:opacity-60 disabled:cursor-wait transition-colors cursor-pointer shrink-0"
                       >
                         <Printer className="w-3.5 h-3.5" aria-hidden="true" />
                         <span>{isPreparingPrint ? 'Preparing…' : 'Print Trail'}</span>
@@ -869,11 +906,11 @@ export default function ExploreTab({
           <div>
             <h2
               id="local-stories-heading"
-              className="text-2xl sm:text-[1.7rem] font-bold text-[#1F1C18] leading-tight"
+              className="text-2xl sm:text-[1.7rem] font-bold text-ink-primary leading-tight"
             >
               {activeAdventureObj ? activeAdventureObj.title : 'Stories Around Every Corner'}
             </h2>
-            <p className="text-copy-secondary text-[#57524C] mt-0.5">
+            <p className="text-copy-secondary text-ink-secondary mt-0.5">
               {activeAdventureObj
                 ? activeAdventureObj.description
                 : 'Tap any story to read aloud, zoom into old photos, and stamp clues you spot today.'}
@@ -896,8 +933,8 @@ export default function ExploreTab({
                   onClick={() => setProximityFilter(filter.id)}
                   className={`shrink-0 px-3.5 py-2 min-h-[40px] rounded-full text-xs font-semibold border transition-colors cursor-pointer whitespace-nowrap ${
                     active
-                      ? 'bg-[#1F1C18] text-white border-[#1F1C18]'
-                      : 'bg-white text-[#1F1C18] border-control-border hover:bg-[#EFEAE0]'
+                      ? 'bg-ink-primary text-white border-ink-primary'
+                      : 'bg-white text-ink-primary border-control-border hover:bg-surface-muted'
                   }`}
                 >
                   {filter.label}
@@ -921,7 +958,7 @@ export default function ExploreTab({
           <p
             role="status"
             aria-live="polite"
-            className={`text-xs tabular-nums text-[#57524C] ${hasActiveFilter ? '' : 'sr-only'}`}
+            className={`text-xs tabular-nums text-ink-secondary ${hasActiveFilter ? '' : 'sr-only'}`}
           >
             Showing {filteredStories.length} of {LOCAL_STORY_SUMMARIES.length} stories
             {normalizedQuery ? ` for “${query.trim()}”` : ''}
@@ -951,17 +988,18 @@ export default function ExploreTab({
                 <article
                   key={story.id}
                   data-lead-story={isLeadCard ? 'true' : undefined}
-                  className={`relative bg-white rounded-2xl border border-[#E6DFD3] overflow-hidden shadow-xs hover:shadow-md hover:border-[#C8BEB0] transition-[border-color,box-shadow] flex flex-col group has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-[#2B3A4A] ${
+                  className={`relative bg-white rounded-2xl border border-border-hairline overflow-hidden shadow-card hover:shadow-floating hover:border-border-hairline transition-[border-color,box-shadow] flex flex-col group has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-blue-brick ${
                     isLeadCard ? 'sm:col-span-2 lg:col-span-3 lg:flex-row' : ''
                   }`}
                 >
                   {photo &&
                     (() => {
-                      const useMatte = shouldUseArchivalMatte(photo.variant, 4 / 3);
+                      const useMatte = shouldUseExploreCardMatte(photo.variant);
                       return (
                         <div
+                          data-explore-media-mode={useMatte ? 'matte' : 'cover'}
                           className={`relative w-full overflow-hidden shrink-0 ${
-                            useMatte ? 'bg-[#EFEAE0]/70' : 'bg-[#1F1C18]'
+                            useMatte ? 'bg-surface-muted/80' : 'bg-ink-primary'
                           } ${
                             isLeadCard
                               ? 'aspect-[4/3] lg:w-1/2 lg:aspect-auto lg:min-h-[320px]'
@@ -993,24 +1031,55 @@ export default function ExploreTab({
                                 : 'w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300 motion-reduce:transform-none'
                             }
                           />
-                          <div
-                            aria-hidden="true"
-                            className="absolute inset-x-0 bottom-0 h-20 bg-linear-to-t from-black/70 to-transparent"
-                          />
-                          <span className="absolute top-3 left-3 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-black/70 text-white text-[11px] font-semibold tabular-nums backdrop-blur-xs border border-white/15">
-                            <Images className="w-3 h-3 text-[#F4D39E]" aria-hidden="true" />
+                          {!useMatte && (
+                            <div
+                              aria-hidden="true"
+                              data-testid="explore-card-scrim"
+                              className="absolute inset-x-0 bottom-0 h-20 bg-linear-to-t from-black/70 to-transparent"
+                            />
+                          )}
+                          <span
+                            className={`absolute top-3 left-3 inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold tabular-nums ${
+                              useMatte
+                                ? 'bg-paper-bg/95 text-ink-primary border border-border-hairline shadow-card'
+                                : 'bg-black/70 text-white backdrop-blur-xs border border-white/15'
+                            }`}
+                          >
+                            <Images
+                              className={`w-3 h-3 ${
+                                useMatte ? 'text-potteries-brick' : 'text-[#F4D39E]'
+                              }`}
+                              aria-hidden="true"
+                            />
                             <span>{story.plateCount} plates</span>
                           </span>
                           {spotted && (
-                            <span className="absolute top-3 right-3 inline-flex items-center px-2.5 py-1 rounded-full bg-[#3E5C45] text-white text-[11px] font-semibold shadow-sm border border-white/25">
+                            <span className="absolute top-3 right-3 inline-flex items-center px-2.5 py-1 rounded-full bg-[#3E5C45] text-white text-[11px] font-semibold shadow-card border border-white/25">
                               <span>Spotted ✓</span>
                             </span>
                           )}
-                          <span className="absolute bottom-3 left-3 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-black/70 text-white text-xs font-semibold tabular-nums backdrop-blur-xs">
-                            <Footprints className="w-3.5 h-3.5 text-[#F4D39E]" aria-hidden="true" />
+                          <span
+                            className={`absolute bottom-3 left-3 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold tabular-nums ${
+                              useMatte
+                                ? 'bg-paper-bg/95 text-ink-primary border border-border-hairline shadow-card'
+                                : 'bg-black/70 text-white backdrop-blur-xs'
+                            }`}
+                          >
+                            <Footprints
+                              className={`w-3.5 h-3.5 ${
+                                useMatte ? 'text-potteries-brick' : 'text-[#F4D39E]'
+                              }`}
+                              aria-hidden="true"
+                            />
                             <span>{story.walk.shortLabel}</span>
                           </span>
-                          <span className="absolute bottom-3 right-3 px-2.5 py-1 rounded-full bg-white/90 text-[#1F1C18] text-[11px] font-semibold tabular-nums">
+                          <span
+                            className={`absolute bottom-3 right-3 px-2.5 py-1 rounded-full text-[11px] font-semibold tabular-nums ${
+                              useMatte
+                                ? 'bg-paper-bg/95 text-ink-primary border border-border-hairline shadow-card'
+                                : 'bg-white/90 text-ink-primary'
+                            }`}
+                          >
                             {story.era}
                           </span>
                         </div>
@@ -1023,7 +1092,7 @@ export default function ExploreTab({
                     }`}
                   >
                     <h3
-                      className={`font-bold text-[#1F1C18] leading-snug group-hover:text-[#9B3D26] transition-colors ${
+                      className={`font-bold text-ink-primary leading-snug group-hover:text-potteries-brick transition-colors ${
                         isLeadCard ? 'text-xl sm:text-2xl' : 'text-xl'
                       }`}
                     >
@@ -1036,11 +1105,11 @@ export default function ExploreTab({
                         <span className="sr-only"> — Read story</span>
                       </button>
                     </h3>
-                    <p className="text-copy-secondary text-[#57524C]">{story.hook}</p>
+                    <p className="text-copy-secondary text-ink-secondary">{story.hook}</p>
                     <div className="mt-auto pt-3 flex flex-wrap items-center justify-between gap-2">
                       <span
                         aria-hidden="true"
-                        className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#9B3D26]"
+                        className="inline-flex items-center gap-1.5 text-sm font-semibold text-potteries-brick"
                       >
                         <span>Read story</span>
                         <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
@@ -1055,7 +1124,7 @@ export default function ExploreTab({
                                 e.stopPropagation();
                                 onJumpToCompare(pairId);
                               }}
-                              className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[40px] rounded-xl bg-[#F8F5EE] text-[#1F4E5F] border border-control-border hover:bg-[#EDE6D6] hover:border-[#1F4E5F] text-xs font-semibold cursor-pointer transition-colors"
+                              className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[40px] rounded-xl bg-paper-bg text-[#1F4E5F] border border-control-border hover:bg-surface-muted hover:border-[#1F4E5F] text-xs font-semibold cursor-pointer transition-colors"
                             >
                               <Columns2 className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                               <span>
@@ -1079,21 +1148,21 @@ export default function ExploreTab({
       {/* Curated Archival & Local Films Strip */}
       <section
         aria-labelledby="explore-films-heading"
-        className="bg-white rounded-3xl border border-[#E6DFD3] p-5 sm:p-6 space-y-4 shadow-xs"
+        className="bg-white rounded-3xl border border-border-hairline p-5 sm:p-6 space-y-4 shadow-card"
       >
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2.5">
-            <span className="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-[#9B3D26]/10 text-[#9B3D26]">
+            <span className="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-potteries-brick/10 text-potteries-brick">
               <Film className="w-5 h-5" aria-hidden="true" />
             </span>
             <div>
               <h2
                 id="explore-films-heading"
-                className="text-xl font-bold text-[#1F1C18] leading-tight"
+                className="text-xl font-bold text-ink-primary leading-tight"
               >
                 Watch Local &amp; Archive Films
               </h2>
-              <p className="text-copy-secondary text-[#57524C]">
+              <p className="text-copy-secondary text-ink-secondary">
                 Vintage Potteries newsreels and local walking tours ({VIDEOS_COUNT} films)
               </p>
             </div>
@@ -1104,24 +1173,26 @@ export default function ExploreTab({
           {visibleFilms.map((video) => (
             <li
               key={video.url}
-              className="p-4 rounded-2xl bg-[#F8F5EE] border border-[#E6DFD3] hover:border-[#C8BEB0] transition-colors flex flex-col justify-between gap-2"
+              className="p-4 rounded-2xl bg-paper-bg border border-border-hairline hover:border-border-hairline transition-colors flex flex-col justify-between gap-2"
             >
               <div className="space-y-1">
                 <a
                   href={video.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="min-h-[24px] py-0.5 text-copy-value font-semibold text-[#1F1C18] hover:text-[#9B3D26] inline-flex items-start gap-1.5 leading-snug"
+                  className="min-h-[24px] py-0.5 text-copy-value font-semibold text-ink-primary hover:text-potteries-brick inline-flex items-start gap-1.5 leading-snug"
                 >
                   <span>{video.title}</span>
                   <ExternalLink
-                    className="w-3.5 h-3.5 shrink-0 mt-0.5 text-[#9B3D26]"
+                    className="w-3.5 h-3.5 shrink-0 mt-0.5 text-potteries-brick"
                     aria-hidden="true"
                   />
                   <span className="sr-only"> (opens in new tab)</span>
                 </a>
-                <p className="text-copy-secondary font-medium text-[#9B3D26]">{video.channel}</p>
-                <p className="text-copy-secondary text-[#57524C]">{video.description}</p>
+                <p className="text-copy-secondary font-medium text-potteries-brick">
+                  {video.channel}
+                </p>
+                <p className="text-copy-secondary text-ink-secondary">{video.description}</p>
               </div>
             </li>
           ))}
@@ -1132,13 +1203,13 @@ export default function ExploreTab({
             {filmsLoadError && (
               <div
                 role="alert"
-                className="mx-auto max-w-md rounded-xl border border-[#9E3B2E]/35 bg-[#FFFBF4] px-3.5 py-2.5 text-xs text-[#1E1C1A] flex flex-wrap items-center justify-between gap-2 text-left"
+                className="mx-auto max-w-md rounded-xl border border-potteries-brick/35 bg-paper-bg px-3.5 py-2.5 text-xs text-ink-primary flex flex-wrap items-center justify-between gap-2 text-left"
               >
                 <span>Could not load the full film list. Check your connection and try again.</span>
                 <button
                   type="button"
                   onClick={loadAllFilms}
-                  className="inline-flex items-center px-3 py-1.5 min-h-[36px] rounded-lg text-xs font-semibold bg-[#9E3B2E] text-white hover:bg-[#822F24] transition-colors cursor-pointer shrink-0"
+                  className="inline-flex items-center px-3 py-1.5 min-h-[36px] rounded-lg text-xs font-semibold bg-potteries-brick text-white hover:bg-potteries-brick-hover transition-colors cursor-pointer shrink-0"
                 >
                   Retry
                 </button>
@@ -1149,7 +1220,7 @@ export default function ExploreTab({
               disabled={isLoadingAllFilms}
               aria-busy={isLoadingAllFilms || undefined}
               onClick={handleToggleAllFilms}
-              className="inline-flex items-center gap-1.5 px-4 py-2.5 min-h-[44px] rounded-full bg-[#F8F5EE] text-[#1F1C18] border border-control-border hover:bg-[#EFEAE0] disabled:opacity-60 disabled:cursor-wait text-xs font-semibold cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-4 py-2.5 min-h-[44px] rounded-full bg-paper-bg text-ink-primary border border-control-border hover:bg-surface-muted disabled:opacity-60 disabled:cursor-wait text-xs font-semibold cursor-pointer"
             >
               <span>
                 {isLoadingAllFilms

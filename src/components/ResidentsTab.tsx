@@ -184,12 +184,12 @@ export default function ResidentsTab({
 
   return (
     <section className="space-y-4">
-      <div className="bg-white rounded-xl border border-[#DFD8CC] p-6 space-y-4">
+      <div className="bg-white rounded-xl border border-border-hairline p-6 space-y-4">
         <div>
           <h2 className="text-2xl font-semibold mb-1">
             Verified Trent Terrace &amp; Leek Road Residents
           </h2>
-          <p className="prose-measure text-[#57524C]">
+          <p className="prose-measure text-ink-secondary">
             <strong>{residentStats.preCount} confirmed pre-1950s anchor households</strong> across
             low mixed odd-and-even Trent Terrace numbers spanning{' '}
             <strong>
@@ -203,7 +203,7 @@ export default function ResidentsTab({
           </p>
         </div>
 
-        <div className="print-hidden space-y-3 pt-2 border-t border-[#DFD8CC]">
+        <div className="print-hidden space-y-3 pt-2 border-t border-border-hairline">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <SearchInput
               id="residents-search"
@@ -214,7 +214,11 @@ export default function ResidentsTab({
               placeholder="Filter residents by surname, number or trade…"
               clearLabel="Clear resident filter"
             />
-            <span className="text-xs font-mono-ref text-[#57524C]" aria-live="polite" role="status">
+            <span
+              className="text-xs font-mono-ref text-ink-secondary"
+              aria-live="polite"
+              role="status"
+            >
               Showing {filteredResidents.length} of {residentStats.totalCount} verified households
             </span>
           </div>
@@ -231,8 +235,8 @@ export default function ResidentsTab({
                   onClick={() => setEraFilter(pill.id)}
                   className={`px-3.5 py-2 min-h-[40px] rounded-full text-xs font-medium border cursor-pointer transition-colors ${
                     active
-                      ? 'bg-[#2B3A4A] text-white border-[#2B3A4A]'
-                      : 'bg-[#EFEAE0] text-[#1E1C1A] border-[#8C8377] hover:bg-[#DFD8CC]'
+                      ? 'bg-blue-brick text-white border-blue-brick'
+                      : 'bg-surface-muted text-ink-primary border-border-interactive hover:bg-border-hairline'
                   }`}
                 >
                   {pill.label} ({pill.count})
@@ -246,7 +250,7 @@ export default function ResidentsTab({
       {focusedResident && (
         <div
           role="status"
-          className="print-hidden flex flex-wrap items-center justify-between gap-2 px-3.5 py-2 rounded-lg bg-[#9E3B2E]/10 border border-[#9E3B2E]/35 text-xs text-[#1E1C1A]"
+          className="print-hidden flex flex-wrap items-center justify-between gap-2 px-3.5 py-2 rounded-lg bg-potteries-brick/10 border border-potteries-brick/35 text-xs text-ink-primary"
         >
           <span>
             Showing search match: <strong>{focusedResident.label}</strong>
@@ -256,7 +260,7 @@ export default function ResidentsTab({
               <button
                 type="button"
                 onClick={onReturnToSearch}
-                className="font-semibold text-[#2B3A4A] hover:underline cursor-pointer min-h-[24px] py-0.5"
+                className="font-semibold text-blue-brick hover:underline cursor-pointer min-h-[24px] py-0.5"
               >
                 Return to search
               </button>
@@ -265,7 +269,7 @@ export default function ResidentsTab({
               <button
                 type="button"
                 onClick={onClearFocus}
-                className="font-semibold text-[#9E3B2E] hover:underline cursor-pointer min-h-[24px] py-0.5"
+                className="font-semibold text-potteries-brick hover:underline cursor-pointer min-h-[24px] py-0.5"
               >
                 Dismiss highlight
               </button>
@@ -300,34 +304,36 @@ export default function ResidentsTab({
                   key={item.recordId}
                   data-record-id={item.recordId}
                   tabIndex={-1}
-                  className={`scroll-target-record rounded-xl border p-5 space-y-2.5 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2B3A4A] ${
+                  className={`scroll-target-record rounded-xl border p-5 space-y-2.5 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-brick ${
                     isFocused
-                      ? 'bg-[#9E3B2E]/10 border-[#9E3B2E] ring-2 ring-[#9E3B2E]'
-                      : 'bg-white border-[#DFD8CC]'
+                      ? 'bg-potteries-brick/10 border-potteries-brick ring-2 ring-potteries-brick'
+                      : 'bg-white border-border-hairline'
                   }`}
                 >
                   <div className="flex items-center justify-between gap-2 flex-wrap">
                     <span
                       className={`font-mono-ref text-xs font-semibold px-2.5 py-1 rounded text-white ${
-                        isPre ? 'bg-[#2B3A4A]' : 'bg-[#1F4E5F]'
+                        isPre ? 'bg-blue-brick' : 'bg-[#1F4E5F]'
                       }`}
                     >
                       {item.badge}
                     </span>
                     {item.data.highlight && (
-                      <span className="text-xs font-semibold px-2.5 py-1 rounded bg-[#B08434]/15 text-[#755318]">
+                      <span className="text-xs font-semibold px-2.5 py-1 rounded bg-brass-gold/15 text-[#755318]">
                         {item.data.highlight}
                       </span>
                     )}
                   </div>
                   <h3 className="text-lg font-medium">{item.data.name}</h3>
-                  <p className="text-copy-meta font-medium text-[#9E3B2E]">
+                  <p className="text-copy-meta font-medium text-potteries-brick">
                     {item.data.dates} · {item.data.tradeOrRole}
                   </p>
-                  <p className="prose-measure text-[#57524C]">{item.data.biography}</p>
-                  <div className="pt-2 border-t border-[#DFD8CC] space-y-1.5 min-w-0">
+                  <p className="prose-measure text-ink-secondary">{item.data.biography}</p>
+                  <div className="pt-2 border-t border-border-hairline space-y-1.5 min-w-0">
                     <div className="flex items-start gap-1.5 flex-wrap min-w-0">
-                      <span className="text-xs font-mono-ref text-[#57524C] pt-1">Sources:</span>
+                      <span className="text-xs font-mono-ref text-ink-secondary pt-1">
+                        Sources:
+                      </span>
                       <CitationList sourceIds={item.data.sourceIds} compact maxVisible={3} />
                     </div>
                     {evidenceStubs.length > 0 && (
@@ -356,11 +362,11 @@ export default function ResidentsTab({
               <>
                 {preResidents.length > 0 && (
                   <div className="space-y-3">
-                    <div className="flex items-baseline justify-between gap-2 pb-1.5 border-b border-[#DFD8CC]">
-                      <h3 className="text-lg font-medium text-[#1E1C1A]">
+                    <div className="flex items-baseline justify-between gap-2 pb-1.5 border-b border-border-hairline">
+                      <h3 className="text-lg font-medium text-ink-primary">
                         Pre-1950s Trent Terrace
                       </h3>
-                      <span className="text-xs font-mono-ref tabular-nums text-[#57524C]">
+                      <span className="text-xs font-mono-ref tabular-nums text-ink-secondary">
                         {preResidents.length}{' '}
                         {preResidents.length === 1 ? 'household' : 'households'}
                       </span>
@@ -373,9 +379,9 @@ export default function ResidentsTab({
 
                 {postResidents.length > 0 && (
                   <div className="space-y-3">
-                    <div className="flex items-baseline justify-between gap-2 pb-1.5 border-b border-[#DFD8CC]">
-                      <h3 className="text-lg font-medium text-[#1E1C1A]">Post-1950s Leek Road</h3>
-                      <span className="text-xs font-mono-ref tabular-nums text-[#57524C]">
+                    <div className="flex items-baseline justify-between gap-2 pb-1.5 border-b border-border-hairline">
+                      <h3 className="text-lg font-medium text-ink-primary">Post-1950s Leek Road</h3>
+                      <span className="text-xs font-mono-ref tabular-nums text-ink-secondary">
                         {postResidents.length}{' '}
                         {postResidents.length === 1 ? 'household' : 'households'}
                       </span>

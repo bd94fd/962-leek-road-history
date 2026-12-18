@@ -277,31 +277,31 @@ const SoldPriceTrendChart = memo(function SoldPriceTrendChart() {
     .join(' ');
 
   return (
-    <section className="bg-white rounded-xl border border-[#DFD8CC] p-6 space-y-3">
+    <section className="bg-white rounded-xl border border-border-hairline p-6 space-y-3">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2">
-          <TrendingUp className="w-5 h-5 text-[#9E3B2E]" aria-hidden="true" />
+          <TrendingUp className="w-5 h-5 text-potteries-brick" aria-hidden="true" />
           <h2 className="text-xl font-semibold">ST1 6AT Sold-Price Trend (1995–2026)</h2>
         </div>
-        <div className="flex flex-wrap items-center gap-3 text-xs font-mono-ref text-[#57524C]">
+        <div className="flex flex-wrap items-center gap-3 text-xs font-mono-ref text-ink-secondary">
           <span className="inline-flex items-center gap-1.5">
-            <span className="w-3 h-3 rounded-full bg-[#9E3B2E]" aria-hidden="true" />
+            <span className="w-3 h-3 rounded-full bg-potteries-brick" aria-hidden="true" />
             <span>No. 962 sales</span>
           </span>
           <span className="inline-flex items-center gap-1.5">
-            <span className="w-2.5 h-2.5 rounded-full bg-[#2B3A4A]/70" aria-hidden="true" />
+            <span className="w-2.5 h-2.5 rounded-full bg-blue-brick/70" aria-hidden="true" />
             <span>Terrace latest sales</span>
           </span>
-          <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-[#F7F4EE] border border-[#DFD8CC] text-[#6F4E37]">
+          <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-paper-bg border border-border-hairline text-[#6F4E37]">
             <span
               className="w-4 h-0 border-t-2 border-dashed border-[#6F4E37]"
               aria-hidden="true"
             />
             <span>2026 avg £92,833</span>
           </span>
-          <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-[#F7F4EE] border border-[#DFD8CC] text-[#2B3A4A]">
+          <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-paper-bg border border-border-hairline text-blue-brick">
             <span
-              className="w-4 h-0 border-t-2 border-dotted border-[#2B3A4A]"
+              className="w-4 h-0 border-t-2 border-dotted border-blue-brick"
               aria-hidden="true"
             />
             <span>3-yr avg £90,100</span>
@@ -309,7 +309,7 @@ const SoldPriceTrendChart = memo(function SoldPriceTrendChart() {
         </div>
       </div>
 
-      <div className="rounded-lg bg-[#F7F4EE] border border-[#DFD8CC] p-3">
+      <div className="rounded-lg bg-paper-bg border border-border-hairline p-3">
         <div ref={chartContainerRef} className="w-full">
           {/* biome-ignore lint/a11y/useSemanticElements: interactive SVG chart uses ARIA group to expose nested data-point buttons */}
           <svg
@@ -489,7 +489,7 @@ const SoldPriceTrendChart = memo(function SoldPriceTrendChart() {
                       setHoveredChartPointId((prev) => (prev === pt.id ? null : prev))
                     }
                     onBlur={() => setHoveredChartPointId((prev) => (prev === pt.id ? null : prev))}
-                    className="cursor-pointer focus-visible:stroke-[#2B3A4A] focus-visible:stroke-[2.5]"
+                    className="cursor-pointer focus-visible:stroke-blue-brick focus-visible:stroke-[2.5]"
                   />
                   <circle
                     cx={cx}
@@ -547,7 +547,7 @@ const SoldPriceTrendChart = memo(function SoldPriceTrendChart() {
                       setHoveredChartPointId((prev) => (prev === pt.id ? null : prev))
                     }
                     onBlur={() => setHoveredChartPointId((prev) => (prev === pt.id ? null : prev))}
-                    className="cursor-pointer focus-visible:stroke-[#2B3A4A] focus-visible:stroke-[2.5]"
+                    className="cursor-pointer focus-visible:stroke-blue-brick focus-visible:stroke-[2.5]"
                   />
                   <circle
                     cx={cx}
@@ -567,14 +567,14 @@ const SoldPriceTrendChart = memo(function SoldPriceTrendChart() {
         <div
           aria-live="polite"
           role="status"
-          className="mt-2 pt-2 border-t border-[#DFD8CC] text-xs font-mono-ref text-[#2B3A4A] min-h-[20px]"
+          className="mt-2 pt-2 border-t border-border-hairline text-xs font-mono-ref text-blue-brick min-h-[20px]"
         >
           {activeChartPoint ? (
             <span>
               <strong>{activeChartPoint.label}</strong>: {activeChartPoint.detail}
             </span>
           ) : (
-            <span className="text-[#57524C]">
+            <span className="text-ink-secondary">
               Tap, hover, or Tab onto any plotted sale point to inspect its recorded price and date.
             </span>
           )}
@@ -764,9 +764,9 @@ export default function PricesTab({
     if (sortKey !== key)
       return <ArrowUpDown className="w-3.5 h-3.5 opacity-60" aria-hidden="true" />;
     return sortDir === 'asc' ? (
-      <ArrowUp className="w-3.5 h-3.5 text-[#9E3B2E]" aria-hidden="true" />
+      <ArrowUp className="w-3.5 h-3.5 text-potteries-brick" aria-hidden="true" />
     ) : (
-      <ArrowDown className="w-3.5 h-3.5 text-[#9E3B2E]" aria-hidden="true" />
+      <ArrowDown className="w-3.5 h-3.5 text-potteries-brick" aria-hidden="true" />
     );
   };
 
@@ -797,26 +797,26 @@ export default function PricesTab({
 
   return (
     <div ref={containerRef} className="space-y-6">
-      <section className="bg-white rounded-xl border border-[#DFD8CC] p-6">
+      <section className="bg-white rounded-xl border border-border-hairline p-6">
         <div className="flex flex-wrap items-baseline justify-between gap-2 mb-1">
           <h2 className="text-2xl font-semibold">962 Leek Road — Complete 4-Sale Record</h2>
           {normalizedQuery && (
-            <span className="text-xs font-mono-ref text-[#57524C] tabular-nums">
+            <span className="text-xs font-mono-ref text-ink-secondary tabular-nums">
               Showing {filteredSoldPrices962.length} of {SOLD_PRICES_962.length} sales
             </span>
           )}
         </div>
-        <p className="prose-measure text-[#57524C] mb-2">
+        <p className="prose-measure text-ink-secondary mb-2">
           HM Land Registry Price Paid Data (1995–2026). All four transactions are Freehold.
         </p>
         <div className="mb-4 flex flex-wrap items-center gap-1.5">
-          <span className="text-xs font-mono-ref text-[#57524C]">Shared dataset:</span>
+          <span className="text-xs font-mono-ref text-ink-secondary">Shared dataset:</span>
           <CitationList sourceIds={[SHARED_HMLR_SOURCE_ID]} compact />
         </div>
         {focusedSoldPrice962 && (
           <div
             role="status"
-            className="print-hidden mb-3 flex flex-wrap items-center justify-between gap-2 px-3.5 py-2 rounded-lg bg-[#9E3B2E]/10 border border-[#9E3B2E]/35 text-xs text-[#1E1C1A]"
+            className="print-hidden mb-3 flex flex-wrap items-center justify-between gap-2 px-3.5 py-2 rounded-lg bg-potteries-brick/10 border border-potteries-brick/35 text-xs text-ink-primary"
           >
             <span>
               Showing search match:{' '}
@@ -829,7 +829,7 @@ export default function PricesTab({
                 <button
                   type="button"
                   onClick={onReturnToSearch}
-                  className="font-semibold text-[#2B3A4A] hover:underline cursor-pointer min-h-[24px] py-0.5"
+                  className="font-semibold text-blue-brick hover:underline cursor-pointer min-h-[24px] py-0.5"
                 >
                   Return to search
                 </button>
@@ -838,7 +838,7 @@ export default function PricesTab({
                 <button
                   type="button"
                   onClick={onClearFocus}
-                  className="font-semibold text-[#9E3B2E] hover:underline cursor-pointer min-h-[24px] py-0.5"
+                  className="font-semibold text-potteries-brick hover:underline cursor-pointer min-h-[24px] py-0.5"
                 >
                   Dismiss highlight
                 </button>
@@ -857,15 +857,17 @@ export default function PricesTab({
                   tabIndex={isFocused ? -1 : undefined}
                   className={`p-4 rounded-lg border space-y-1.5 transition-colors ${
                     isFocused
-                      ? 'bg-[#FFF5F2] border-[#9E3B2E] ring-2 ring-[#9E3B2E]/30'
-                      : 'bg-[#F7F4EE] border-[#DFD8CC]'
+                      ? 'bg-paper-bg border-potteries-brick ring-2 ring-potteries-brick/30'
+                      : 'bg-paper-bg border-border-hairline'
                   }`}
                 >
-                  <div className="font-mono-ref text-xs text-[#57524C] tabular-nums">{s.date}</div>
-                  <div className="font-mono-ref text-2xl font-semibold text-[#9E3B2E] tabular-nums">
+                  <div className="font-mono-ref text-xs text-ink-secondary tabular-nums">
+                    {s.date}
+                  </div>
+                  <div className="font-mono-ref text-2xl font-semibold text-potteries-brick tabular-nums">
                     {s.price}
                   </div>
-                  <div className="text-copy-secondary text-[#57524C]">{s.note}</div>
+                  <div className="text-copy-secondary text-ink-secondary">{s.note}</div>
                   {extraSources.length > 0 && (
                     <div className="pt-1">
                       <CitationList sourceIds={extraSources} compact />
@@ -876,7 +878,7 @@ export default function PricesTab({
             })}
           </div>
         ) : (
-          <p className="text-xs text-[#57524C] italic">
+          <p className="text-xs text-ink-secondary italic">
             No 962 Leek Road sales match “{keyword.trim()}”.
           </p>
         )}
@@ -887,14 +889,14 @@ export default function PricesTab({
 
       <section
         ref={benchmarkRef}
-        className="bg-white rounded-xl border border-[#DFD8CC] p-6 space-y-4"
+        className="bg-white rounded-xl border border-border-hairline p-6 space-y-4"
       >
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
             <h2 className="text-xl font-semibold mb-1">
               Full Terrace Sold-Price Benchmark (ST1 6AT, 115 Sales)
             </h2>
-            <p className="prose-measure text-[#57524C]">
+            <p className="prose-measure text-ink-secondary">
               2026 postcode average: <strong className="tabular-nums">£92,833</strong> · 3-year
               terraced average: <strong className="tabular-nums">£90,100</strong>. Covers all{' '}
               <strong className="tabular-nums">{TERRACE_SALES.length}</strong> HMLR-recorded terrace
@@ -905,7 +907,7 @@ export default function PricesTab({
             <button
               type="button"
               onClick={handleExportCsv}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[34px] rounded-lg border border-[#8C8377] bg-[#F7F4EE] text-[#2B3A4A] text-xs font-mono-ref hover:bg-[#EFEAE0] cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[34px] rounded-lg border border-border-interactive bg-paper-bg text-blue-brick text-xs font-mono-ref hover:bg-surface-muted cursor-pointer"
             >
               <Download className="w-3.5 h-3.5" aria-hidden="true" />
               <span>Export CSV</span>
@@ -913,7 +915,7 @@ export default function PricesTab({
             <button
               type="button"
               onClick={handleExportJson}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[34px] rounded-lg border border-[#8C8377] bg-[#F7F4EE] text-[#2B3A4A] text-xs font-mono-ref hover:bg-[#EFEAE0] cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[34px] rounded-lg border border-border-interactive bg-paper-bg text-blue-brick text-xs font-mono-ref hover:bg-surface-muted cursor-pointer"
             >
               <Download className="w-3.5 h-3.5" aria-hidden="true" />
               <span>Export JSON</span>
@@ -923,11 +925,11 @@ export default function PricesTab({
 
         <div>
           <div className="flex flex-wrap items-center gap-1.5">
-            <span className="text-xs font-mono-ref text-[#57524C]">Shared sales source:</span>
+            <span className="text-xs font-mono-ref text-ink-secondary">Shared sales source:</span>
             <CitationList sourceIds={[SHARED_HMLR_SOURCE_ID]} compact />
           </div>
           {filteredEpcOnly.length > 0 && (
-            <div className="mt-3 rounded-lg bg-[#F7F4EE] border border-[#DFD8CC] px-3.5 py-2.5 text-copy-secondary text-[#57524C] space-y-1.5">
+            <div className="mt-3 rounded-lg bg-paper-bg border border-border-hairline px-3.5 py-2.5 text-copy-secondary text-ink-secondary space-y-1.5">
               <p className="prose-measure">
                 <strong>
                   EPC-only terrace houses (zero HMLR sales
@@ -945,7 +947,7 @@ export default function PricesTab({
                       tabIndex={isFocusedEpc ? -1 : undefined}
                       className={
                         isFocusedEpc
-                          ? 'inline-block rounded px-1.5 py-0.5 bg-[#FFF5F2] ring-2 ring-[#9E3B2E]/40 text-[#1E1C1A]'
+                          ? 'inline-block rounded px-1.5 py-0.5 bg-paper-bg ring-2 ring-potteries-brick/40 text-ink-primary'
                           : undefined
                       }
                     >
@@ -955,12 +957,12 @@ export default function PricesTab({
                         <button
                           type="button"
                           onClick={() => handleInspectHouse(entry.houseNo)}
-                          className="font-mono-ref font-semibold text-[#2B3A4A] underline decoration-dotted hover:text-[#9E3B2E] cursor-pointer"
+                          className="font-mono-ref font-semibold text-blue-brick underline decoration-dotted hover:text-potteries-brick cursor-pointer"
                         >
                           {entry.houseNo}
                         </button>
                       ) : (
-                        <strong className="font-mono-ref text-[#1E1C1A]">{entry.houseNo}</strong>
+                        <strong className="font-mono-ref text-ink-primary">{entry.houseNo}</strong>
                       )}{' '}
                       ({entry.area}, {entry.epc}
                       {entry.wallConstruction ? `, ${entry.wallConstruction}` : ''}
@@ -981,7 +983,7 @@ export default function PricesTab({
         </div>
 
         {/* Filter & Sort Controls */}
-        <div className="print-hidden flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1 pb-2 border-b border-[#DFD8CC]">
+        <div className="print-hidden flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1 pb-2 border-b border-border-hairline">
           <SearchInput
             id="prices-search"
             inputRef={searchInputRef}
@@ -994,7 +996,10 @@ export default function PricesTab({
           />
 
           <div className="flex flex-wrap items-center gap-2">
-            <label htmlFor="prices-sort-select" className="text-xs font-mono-ref text-[#57524C]">
+            <label
+              htmlFor="prices-sort-select"
+              className="text-xs font-mono-ref text-ink-secondary"
+            >
               Sort by:
             </label>
             <select
@@ -1005,7 +1010,7 @@ export default function PricesTab({
                 setSortKey(k);
                 setSortDir(d);
               }}
-              className="min-h-[40px] px-2.5 py-1.5 rounded-lg bg-[#F7F4EE] border border-[#8C8377] text-xs font-medium text-[#1E1C1A]"
+              className="min-h-[40px] px-2.5 py-1.5 rounded-lg bg-paper-bg border border-border-interactive text-xs font-medium text-ink-primary"
             >
               <option value="house:asc">House No. (Low → High)</option>
               <option value="house:desc">House No. (High → Low)</option>
@@ -1017,7 +1022,11 @@ export default function PricesTab({
               <option value="earliest:asc">Earliest Price (Low → High)</option>
               <option value="area:desc">Floor Area (Largest first)</option>
             </select>
-            <span className="text-xs font-mono-ref text-[#57524C]" aria-live="polite" role="status">
+            <span
+              className="text-xs font-mono-ref text-ink-secondary"
+              aria-live="polite"
+              role="status"
+            >
               {normalizedQuery && filteredAndSorted.length === 0 && filteredEpcOnly.length > 0
                 ? `Showing ${filteredEpcOnly.length} EPC-only ${filteredEpcOnly.length === 1 ? 'house' : 'houses'} (0 HMLR sales)`
                 : normalizedQuery &&
@@ -1032,7 +1041,7 @@ export default function PricesTab({
         {(focusedSale || focusedEpcOnly) && (
           <div
             role="status"
-            className="print-hidden flex flex-wrap items-center justify-between gap-2 px-3.5 py-2 rounded-lg bg-[#9E3B2E]/10 border border-[#9E3B2E]/35 text-xs text-[#1E1C1A]"
+            className="print-hidden flex flex-wrap items-center justify-between gap-2 px-3.5 py-2 rounded-lg bg-potteries-brick/10 border border-potteries-brick/35 text-xs text-ink-primary"
           >
             <span>
               {focusedSale ? (
@@ -1052,7 +1061,7 @@ export default function PricesTab({
                 <button
                   type="button"
                   onClick={onReturnToSearch}
-                  className="font-semibold text-[#2B3A4A] hover:underline cursor-pointer min-h-[24px] py-0.5"
+                  className="font-semibold text-blue-brick hover:underline cursor-pointer min-h-[24px] py-0.5"
                 >
                   Return to search
                 </button>
@@ -1061,7 +1070,7 @@ export default function PricesTab({
                 <button
                   type="button"
                   onClick={onClearFocus}
-                  className="font-semibold text-[#9E3B2E] hover:underline cursor-pointer min-h-[24px] py-0.5"
+                  className="font-semibold text-potteries-brick hover:underline cursor-pointer min-h-[24px] py-0.5"
                 >
                   Dismiss highlight
                 </button>
@@ -1072,7 +1081,7 @@ export default function PricesTab({
 
         {filteredAndSorted.length === 0 ? (
           filteredEpcOnly.length > 0 || filteredSoldPrices962.length > 0 ? (
-            <div className="rounded-lg border border-[#DFD8CC] bg-[#F7F4EE] px-4 py-3 text-xs text-[#57524C] flex flex-wrap items-center justify-between gap-2">
+            <div className="rounded-lg border border-border-hairline bg-paper-bg px-4 py-3 text-xs text-ink-secondary flex flex-wrap items-center justify-between gap-2">
               <span>
                 No HMLR terrace comparable rows match “{keyword.trim()}”, but matching{' '}
                 {filteredEpcOnly.length > 0 ? 'EPC-only terrace' : 'No. 962 sold-price'} record
@@ -1082,7 +1091,7 @@ export default function PricesTab({
               <button
                 type="button"
                 onClick={() => handleKeywordChange('')}
-                className="font-semibold text-[#9E3B2E] hover:underline cursor-pointer"
+                className="font-semibold text-potteries-brick hover:underline cursor-pointer"
               >
                 Reset price filter
               </button>
@@ -1102,12 +1111,12 @@ export default function PricesTab({
                 Sold-price comparables and EPC records along 938–1018 Leek Road (ST1 6AT)
               </caption>
               <thead>
-                <tr className="border-b border-[#DFD8CC] bg-[#EFEAE0] text-xs uppercase tracking-wider text-[#1E1C1A]">
+                <tr className="border-b border-border-hairline bg-surface-muted text-xs uppercase tracking-wider text-ink-primary">
                   <th scope="col" aria-sort={ariaSortFor('house')} className="p-0">
                     <button
                       type="button"
                       onClick={() => handleSort('house')}
-                      className="w-full min-h-[36px] py-2.5 px-3 inline-flex items-center gap-1 font-semibold uppercase tracking-wider cursor-pointer hover:text-[#9E3B2E] text-left"
+                      className="w-full min-h-[36px] py-2.5 px-3 inline-flex items-center gap-1 font-semibold uppercase tracking-wider cursor-pointer hover:text-potteries-brick text-left"
                     >
                       <span>House</span>
                       {renderSortIcon('house')}
@@ -1117,7 +1126,7 @@ export default function PricesTab({
                     <button
                       type="button"
                       onClick={() => handleSort('area')}
-                      className="w-full min-h-[36px] py-2.5 px-3 inline-flex items-center gap-1 font-semibold uppercase tracking-wider cursor-pointer hover:text-[#9E3B2E] text-left"
+                      className="w-full min-h-[36px] py-2.5 px-3 inline-flex items-center gap-1 font-semibold uppercase tracking-wider cursor-pointer hover:text-potteries-brick text-left"
                     >
                       <span>Area / EPC</span>
                       {renderSortIcon('area')}
@@ -1127,7 +1136,7 @@ export default function PricesTab({
                     <button
                       type="button"
                       onClick={() => handleSort('earliest')}
-                      className="w-full min-h-[36px] py-2.5 px-3 inline-flex items-center gap-1 font-semibold uppercase tracking-wider cursor-pointer hover:text-[#9E3B2E] text-left"
+                      className="w-full min-h-[36px] py-2.5 px-3 inline-flex items-center gap-1 font-semibold uppercase tracking-wider cursor-pointer hover:text-potteries-brick text-left"
                     >
                       <span>Earliest Sale</span>
                       {renderSortIcon('earliest')}
@@ -1137,7 +1146,7 @@ export default function PricesTab({
                     <button
                       type="button"
                       onClick={() => handleSort('latest')}
-                      className="w-full min-h-[36px] py-2.5 px-3 inline-flex items-center gap-1 font-semibold uppercase tracking-wider cursor-pointer hover:text-[#9E3B2E] text-left"
+                      className="w-full min-h-[36px] py-2.5 px-3 inline-flex items-center gap-1 font-semibold uppercase tracking-wider cursor-pointer hover:text-potteries-brick text-left"
                     >
                       <span>Most Recent</span>
                       {renderSortIcon('latest')}
@@ -1147,7 +1156,7 @@ export default function PricesTab({
                     <button
                       type="button"
                       onClick={() => handleSort('pricePerSqm')}
-                      className="w-full min-h-[36px] py-2.5 px-3 inline-flex items-center gap-1 font-semibold uppercase tracking-wider cursor-pointer hover:text-[#9E3B2E] text-left"
+                      className="w-full min-h-[36px] py-2.5 px-3 inline-flex items-center gap-1 font-semibold uppercase tracking-wider cursor-pointer hover:text-potteries-brick text-left"
                     >
                       <span>£/m²</span>
                       {renderSortIcon('pricePerSqm')}
@@ -1158,7 +1167,7 @@ export default function PricesTab({
                   </th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#DFD8CC]">
+              <tbody className="divide-y divide-border-hairline">
                 {filteredAndSorted.map(({ row, recordId, extraSources, pricePerSqmLabel }) => {
                   const isFocused = focusedItemId === recordId;
                   return (
@@ -1166,12 +1175,12 @@ export default function PricesTab({
                       key={row.houseNo}
                       data-record-id={recordId}
                       tabIndex={-1}
-                      className={`scroll-target-record transition-colors focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#2B3A4A] ${
+                      className={`scroll-target-record transition-colors focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-blue-brick ${
                         isFocused
-                          ? 'bg-[#9E3B2E]/15 ring-2 ring-inset ring-[#9E3B2E] font-semibold'
+                          ? 'bg-potteries-brick/15 ring-2 ring-inset ring-potteries-brick font-semibold'
                           : row.isTarget
-                            ? 'bg-[#9E3B2E]/10 font-semibold'
-                            : 'hover:bg-[#F7F4EE]'
+                            ? 'bg-potteries-brick/10 font-semibold'
+                            : 'hover:bg-paper-bg'
                       }`}
                     >
                       <th
@@ -1183,7 +1192,7 @@ export default function PricesTab({
                             type="button"
                             onClick={() => handleInspectHouse(row.houseNo)}
                             aria-label={`Inspect No. ${row.houseNo} Leek Road in Terrace Bay Inspector`}
-                            className="text-[#2B3A4A] underline decoration-dotted hover:text-[#9E3B2E] cursor-pointer min-h-[24px] py-0.5"
+                            className="text-blue-brick underline decoration-dotted hover:text-potteries-brick cursor-pointer min-h-[24px] py-0.5"
                           >
                             {row.houseNo}
                           </button>
@@ -1197,7 +1206,7 @@ export default function PricesTab({
                             {row.area} · {row.epc}
                           </span>
                           {row.epcStatus === 'expired' && (
-                            <span className="inline-flex items-center px-1.5 py-0.5 rounded text-[11px] font-mono-ref font-semibold bg-[#9E3B2E]/12 text-[#9E3B2E] border border-[#9E3B2E]/35">
+                            <span className="inline-flex items-center px-1.5 py-0.5 rounded text-[11px] font-mono-ref font-semibold bg-potteries-brick/12 text-potteries-brick border border-potteries-brick/35">
                               Expired{row.epcValidUntil ? ` (${row.epcValidUntil})` : ''}
                             </span>
                           )}
@@ -1209,10 +1218,10 @@ export default function PricesTab({
                       <td className="py-2.5 px-3 font-mono-ref text-xs tabular-nums">
                         {row.latest}
                       </td>
-                      <td className="py-2.5 px-3 font-mono-ref text-xs tabular-nums text-[#2B3A4A]">
+                      <td className="py-2.5 px-3 font-mono-ref text-xs tabular-nums text-blue-brick">
                         {pricePerSqmLabel}
                       </td>
-                      <td className="py-2.5 px-3 text-xs text-[#57524C] space-y-1">
+                      <td className="py-2.5 px-3 text-xs text-ink-secondary space-y-1">
                         <div>{row.notes}</div>
                         {extraSources.length > 0 && (
                           <CitationList sourceIds={extraSources} compact />
@@ -1237,22 +1246,22 @@ export default function PricesTab({
                   key={row.houseNo}
                   data-record-id={recordId}
                   tabIndex={-1}
-                  className={`scroll-target-record rounded-xl border p-4 space-y-2.5 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2B3A4A] ${
+                  className={`scroll-target-record rounded-xl border p-4 space-y-2.5 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-brick ${
                     isFocused
-                      ? 'bg-[#9E3B2E]/15 border-[#9E3B2E] ring-2 ring-[#9E3B2E]'
+                      ? 'bg-potteries-brick/15 border-potteries-brick ring-2 ring-potteries-brick'
                       : row.isTarget
-                        ? 'bg-[#9E3B2E]/10 border-[#9E3B2E] border-l-4'
-                        : 'bg-[#F7F4EE] border-[#8C8377]'
+                        ? 'bg-potteries-brick/10 border-potteries-brick border-l-4'
+                        : 'bg-paper-bg border-border-interactive'
                   }`}
                 >
                   <div className="flex items-center justify-between gap-2">
-                    <h3 className="font-mono-ref text-base font-semibold text-[#1E1C1A] tabular-nums">
+                    <h3 className="font-mono-ref text-base font-semibold text-ink-primary tabular-nums">
                       {onInspectHouse ? (
                         <button
                           type="button"
                           onClick={() => handleInspectHouse(row.houseNo)}
                           aria-label={`Inspect No. ${row.houseNo} Leek Road in Terrace Bay Inspector`}
-                          className="text-left text-[#2B3A4A] underline decoration-dotted hover:text-[#9E3B2E] cursor-pointer"
+                          className="text-left text-blue-brick underline decoration-dotted hover:text-potteries-brick cursor-pointer"
                         >
                           No. {row.houseNo} Leek Road
                         </button>
@@ -1260,45 +1269,45 @@ export default function PricesTab({
                         <>No. {row.houseNo} Leek Road</>
                       )}
                       {row.isTarget && (
-                        <span className="ml-2 text-xs px-2 py-0.5 rounded bg-[#9E3B2E] text-white">
+                        <span className="ml-2 text-xs px-2 py-0.5 rounded bg-potteries-brick text-white">
                           Target
                         </span>
                       )}
                     </h3>
                     <span className="inline-flex flex-wrap items-center justify-end gap-1">
-                      <span className="text-xs font-mono-ref text-[#2B3A4A] bg-white px-2 py-0.5 rounded border border-[#DFD8CC]">
+                      <span className="text-xs font-mono-ref text-blue-brick bg-white px-2 py-0.5 rounded border border-border-hairline">
                         EPC {row.epc}
                       </span>
                       {row.epcStatus === 'expired' && (
-                        <span className="text-[11px] font-mono-ref font-semibold px-1.5 py-0.5 rounded bg-[#9E3B2E]/12 text-[#9E3B2E] border border-[#9E3B2E]/35">
+                        <span className="text-[11px] font-mono-ref font-semibold px-1.5 py-0.5 rounded bg-potteries-brick/12 text-potteries-brick border border-potteries-brick/35">
                           Expired
                         </span>
                       )}
                     </span>
                   </div>
-                  <p className="text-copy-meta text-[#57524C] flex flex-wrap items-center justify-between gap-2">
+                  <p className="text-copy-meta text-ink-secondary flex flex-wrap items-center justify-between gap-2">
                     <span>
                       <strong>Area:</strong> {row.area}
                     </span>
-                    <span className="font-mono-ref text-xs text-[#2B3A4A]">
+                    <span className="font-mono-ref text-xs text-blue-brick">
                       <strong>£/m²:</strong> {pricePerSqmLabel}
                     </span>
                   </p>
                   <dl className="grid grid-cols-2 gap-2 pt-1">
-                    <div className="bg-white rounded-lg p-2.5 border border-[#DFD8CC]">
-                      <dt className="text-xs text-[#57524C]">Earliest Sale</dt>
-                      <dd className="font-mono-ref text-copy-value font-semibold text-[#1E1C1A] tabular-nums mt-0.5">
+                    <div className="bg-white rounded-lg p-2.5 border border-border-hairline">
+                      <dt className="text-xs text-ink-secondary">Earliest Sale</dt>
+                      <dd className="font-mono-ref text-copy-value font-semibold text-ink-primary tabular-nums mt-0.5">
                         {row.earliest}
                       </dd>
                     </div>
-                    <div className="bg-white rounded-lg p-2.5 border border-[#DFD8CC]">
-                      <dt className="text-xs text-[#57524C]">Most Recent</dt>
-                      <dd className="font-mono-ref text-copy-value font-semibold text-[#9E3B2E] tabular-nums mt-0.5">
+                    <div className="bg-white rounded-lg p-2.5 border border-border-hairline">
+                      <dt className="text-xs text-ink-secondary">Most Recent</dt>
+                      <dd className="font-mono-ref text-copy-value font-semibold text-potteries-brick tabular-nums mt-0.5">
                         {row.latest}
                       </dd>
                     </div>
                   </dl>
-                  <p className="text-copy-secondary text-[#57524C]">{row.notes}</p>
+                  <p className="text-copy-secondary text-ink-secondary">{row.notes}</p>
                   {extraSources.length > 0 && <CitationList sourceIds={extraSources} compact />}
                 </article>
               );

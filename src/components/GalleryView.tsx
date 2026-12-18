@@ -413,7 +413,7 @@ const GalleryView = memo(function GalleryView({
   return (
     <section className={isCompareMode ? 'space-y-2.5' : 'space-y-4'}>
       <div
-        className={`relative bg-white rounded-2xl border border-[#E6DFD3] shadow-xs ${
+        className={`relative bg-white rounded-2xl border border-border-hairline shadow-card ${
           isCompareMode ? 'p-2 sm:px-3.5 sm:py-2.5 space-y-2' : 'p-3 sm:p-4 space-y-2.5'
         }`}
       >
@@ -426,7 +426,7 @@ const GalleryView = memo(function GalleryView({
                 : 'flex flex-wrap items-baseline gap-x-2 gap-y-0.5 min-w-0'
             }
           >
-            <h2 className="text-lg sm:text-xl font-semibold text-[#1E1C1A] leading-tight sm:whitespace-nowrap">
+            <h2 className="text-lg sm:text-xl font-semibold text-ink-primary leading-tight sm:whitespace-nowrap">
               Verified Archive Gallery ({GALLERY_ITEMS.length} Images)
             </h2>
             <p className="sr-only prose-measure">
@@ -435,7 +435,7 @@ const GalleryView = memo(function GalleryView({
             </p>
             {!isCompareMode && (
               <span
-                className="text-xs font-mono-ref tabular-nums text-[#57524C] whitespace-nowrap"
+                className="text-xs font-mono-ref tabular-nums text-ink-secondary whitespace-nowrap"
                 aria-live="polite"
                 role="status"
               >
@@ -448,7 +448,7 @@ const GalleryView = memo(function GalleryView({
             {/* Segmented Mode Switch: All Plates | Then & Now */}
             {/* biome-ignore lint/a11y/useSemanticElements: segmented mode switcher uses ARIA group */}
             <div
-              className="print-hidden inline-flex items-center gap-1 rounded-xl bg-[#EFEAE0] p-1 border border-[#DFD8CC] shrink-0"
+              className="print-hidden inline-flex items-center gap-1 rounded-xl bg-surface-muted p-1 border border-border-hairline shrink-0"
               role="group"
               aria-label="Gallery view mode"
             >
@@ -457,7 +457,9 @@ const GalleryView = memo(function GalleryView({
                 aria-pressed={!isCompareMode}
                 onClick={() => setComparePair(null)}
                 className={`px-2.5 py-1.5 min-h-[36px] rounded-lg text-xs font-semibold tabular-nums cursor-pointer transition-colors whitespace-nowrap ${
-                  !isCompareMode ? 'bg-[#1E1C1A] text-white' : 'text-[#1E1C1A] hover:bg-white/70'
+                  !isCompareMode
+                    ? 'bg-ink-primary text-white'
+                    : 'text-ink-primary hover:bg-white/70'
                 }`}
               >
                 All Plates ({GALLERY_ITEMS.length})
@@ -467,7 +469,9 @@ const GalleryView = memo(function GalleryView({
                 aria-pressed={isCompareMode}
                 onClick={() => setComparePair(activeComparePairId ?? COMPARISON_PAIRS[0].id)}
                 className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 min-h-[36px] rounded-lg text-xs font-semibold tabular-nums cursor-pointer transition-colors whitespace-nowrap ${
-                  isCompareMode ? 'bg-[#9E3B2E] text-white' : 'text-[#1E1C1A] hover:bg-white/70'
+                  isCompareMode
+                    ? 'bg-potteries-brick text-white'
+                    : 'text-ink-primary hover:bg-white/70'
                 }`}
               >
                 <SplitSquareHorizontal className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
@@ -497,14 +501,14 @@ const GalleryView = memo(function GalleryView({
                   onClick={() => setFiltersOpen((prev) => !prev)}
                   className={`shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[40px] sm:min-h-[36px] rounded-xl border text-xs font-semibold cursor-pointer transition-colors whitespace-nowrap ${
                     filtersOpen || activeSecondaryFilterCount > 0
-                      ? 'bg-[#2B3A4A] text-white border-[#2B3A4A]'
-                      : 'bg-[#FAF8F4] border-control-border text-[#1E1C1A] hover:bg-[#EFEAE0]'
+                      ? 'bg-blue-brick text-white border-blue-brick'
+                      : 'bg-paper-bg border-control-border text-ink-primary hover:bg-surface-muted'
                   }`}
                 >
                   <SlidersHorizontal className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                   <span>Filters &amp; sort</span>
                   {activeSecondaryFilterCount > 0 && (
-                    <span className="inline-flex items-center justify-center min-w-[18px] h-[18px] px-1 rounded-full bg-[#9E3B2E] text-white text-[10px] font-mono-ref tabular-nums">
+                    <span className="inline-flex items-center justify-center min-w-[18px] h-[18px] px-1 rounded-full bg-potteries-brick text-white text-[10px] font-mono-ref tabular-nums">
                       {activeSecondaryFilterCount}
                     </span>
                   )}
@@ -538,12 +542,12 @@ const GalleryView = memo(function GalleryView({
               aria-modal={isMobileViewport ? 'true' : undefined}
               aria-labelledby={isMobileViewport ? `${galleryId}-filters-heading` : undefined}
               aria-label={isMobileViewport ? undefined : 'Gallery secondary filters and sort'}
-              className="print-hidden popover-reveal fixed inset-x-0 bottom-[calc(var(--mobile-bottom-nav-height,4.25rem)+env(safe-area-inset-bottom,0px))] z-40 max-h-[min(78dvh,calc(100dvh-var(--mobile-bottom-nav-height,4.25rem)-env(safe-area-inset-bottom,0px)-1rem))] w-full rounded-t-2xl sm:rounded-2xl sm:inset-x-auto sm:bottom-auto sm:absolute sm:right-4 sm:top-full sm:mt-1.5 sm:z-20 sm:w-[min(calc(100vw-2rem),34rem)] sm:max-h-[min(75dvh,36rem)] bg-white border border-control-border shadow-xl sm:shadow-lg flex flex-col overflow-hidden"
+              className="print-hidden popover-reveal fixed inset-x-0 bottom-[calc(var(--mobile-bottom-nav-height,4.25rem)+env(safe-area-inset-bottom,0px))] z-40 max-h-[min(78dvh,calc(100dvh-var(--mobile-bottom-nav-height,4.25rem)-env(safe-area-inset-bottom,0px)-1rem))] w-full rounded-t-2xl sm:rounded-2xl sm:inset-x-auto sm:bottom-auto sm:absolute sm:right-4 sm:top-full sm:mt-1.5 sm:z-20 sm:w-[min(calc(100vw-2rem),34rem)] sm:max-h-[min(75dvh,36rem)] bg-white border border-control-border shadow-modal sm:shadow-floating flex flex-col overflow-hidden"
             >
-              <div className="shrink-0 flex items-center justify-between gap-2 px-4 pt-3.5 pb-2.5 border-b border-[#EFEAE0]">
+              <div className="shrink-0 flex items-center justify-between gap-2 px-4 pt-3.5 pb-2.5 border-b border-surface-muted">
                 <span
                   id={`${galleryId}-filters-heading`}
-                  className="text-micro-label text-[#57524C]"
+                  className="text-micro-label text-ink-secondary"
                 >
                   Filter by Era &amp; Sort
                 </span>
@@ -551,7 +555,7 @@ const GalleryView = memo(function GalleryView({
                   type="button"
                   onClick={() => closeFiltersPanel(true)}
                   aria-label="Close filters and sort"
-                  className="inline-flex items-center justify-center w-8 h-8 rounded-lg text-[#57524C] hover:bg-[#EFEAE0] hover:text-[#1E1C1A] cursor-pointer"
+                  className="inline-flex items-center justify-center w-8 h-8 rounded-lg text-ink-secondary hover:bg-surface-muted hover:text-ink-primary cursor-pointer"
                 >
                   <X className="w-4 h-4" aria-hidden="true" />
                 </button>
@@ -559,7 +563,7 @@ const GalleryView = memo(function GalleryView({
 
               <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain px-4 py-3 space-y-3.5">
                 <div className="space-y-1.5">
-                  <span className="block text-xs font-semibold text-[#57524C]">Era</span>
+                  <span className="block text-xs font-semibold text-ink-secondary">Era</span>
                   {/* biome-ignore lint/a11y/useSemanticElements: era filter pills use ARIA group */}
                   <div
                     className="flex flex-wrap items-center gap-1.5"
@@ -576,8 +580,8 @@ const GalleryView = memo(function GalleryView({
                           onClick={() => handleEraChange(opt.value)}
                           className={`px-2.5 py-1.5 min-h-[40px] sm:min-h-[36px] rounded-full text-xs font-medium tabular-nums border cursor-pointer transition-colors ${
                             active
-                              ? 'bg-[#2B3A4A] text-white border-[#2B3A4A]'
-                              : 'bg-[#FAF8F4] text-[#57524C] border-control-border hover:bg-[#EFEAE0]'
+                              ? 'bg-blue-brick text-white border-blue-brick'
+                              : 'bg-paper-bg text-ink-secondary border-control-border hover:bg-surface-muted'
                           }`}
                         >
                           {opt.label}
@@ -587,11 +591,11 @@ const GalleryView = memo(function GalleryView({
                   </div>
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-2 border-t border-[#EFEAE0]">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-2 border-t border-surface-muted">
                   <div className="space-y-1">
                     <label
                       htmlFor="gallery-decade-select"
-                      className="block text-xs font-semibold text-[#57524C]"
+                      className="block text-xs font-semibold text-ink-secondary"
                     >
                       Decade
                     </label>
@@ -599,7 +603,7 @@ const GalleryView = memo(function GalleryView({
                       id="gallery-decade-select"
                       value={selectedDecade ?? ''}
                       onChange={(e) => setDecade(e.target.value || null)}
-                      className="w-full min-h-[44px] sm:min-h-[38px] px-2.5 py-1.5 rounded-lg bg-[#FAF8F4] border border-control-border text-xs font-medium text-[#1E1C1A]"
+                      className="w-full min-h-[44px] sm:min-h-[38px] px-2.5 py-1.5 rounded-lg bg-paper-bg border border-control-border text-xs font-medium text-ink-primary"
                     >
                       <option value="">All decades ({decadeOptions.length})</option>
                       {decadeOptions.map((opt) => (
@@ -612,7 +616,7 @@ const GalleryView = memo(function GalleryView({
                   <div className="space-y-1">
                     <label
                       htmlFor="gallery-source-select"
-                      className="block text-xs font-semibold text-[#57524C]"
+                      className="block text-xs font-semibold text-ink-secondary"
                     >
                       Source
                     </label>
@@ -620,7 +624,7 @@ const GalleryView = memo(function GalleryView({
                       id="gallery-source-select"
                       value={selectedSource ?? ''}
                       onChange={(e) => setSource(e.target.value || null)}
-                      className="w-full min-h-[44px] sm:min-h-[38px] px-2.5 py-1.5 rounded-lg bg-[#FAF8F4] border border-control-border text-xs font-medium text-[#1E1C1A]"
+                      className="w-full min-h-[44px] sm:min-h-[38px] px-2.5 py-1.5 rounded-lg bg-paper-bg border border-control-border text-xs font-medium text-ink-primary"
                     >
                       <option value="">All archive sources ({sourceOptions.length})</option>
                       {sourceOptions.map((opt) => (
@@ -633,7 +637,7 @@ const GalleryView = memo(function GalleryView({
                   <div className="space-y-1">
                     <label
                       htmlFor="gallery-licence-select"
-                      className="block text-xs font-semibold text-[#57524C]"
+                      className="block text-xs font-semibold text-ink-secondary"
                     >
                       Licence
                     </label>
@@ -641,7 +645,7 @@ const GalleryView = memo(function GalleryView({
                       id="gallery-licence-select"
                       value={licenceTier}
                       onChange={(e) => setLicenceTier(e.target.value as LicenceTier)}
-                      className="w-full min-h-[44px] sm:min-h-[38px] px-2.5 py-1.5 rounded-lg bg-[#FAF8F4] border border-control-border text-xs font-medium text-[#1E1C1A]"
+                      className="w-full min-h-[44px] sm:min-h-[38px] px-2.5 py-1.5 rounded-lg bg-paper-bg border border-control-border text-xs font-medium text-ink-primary"
                     >
                       {LICENCE_TIER_OPTIONS.map((opt) => (
                         <option key={opt.value} value={opt.value}>
@@ -653,7 +657,7 @@ const GalleryView = memo(function GalleryView({
                   <div className="space-y-1">
                     <label
                       htmlFor="gallery-sort-select"
-                      className="block text-xs font-semibold text-[#57524C]"
+                      className="block text-xs font-semibold text-ink-secondary"
                     >
                       Sort by
                     </label>
@@ -661,7 +665,7 @@ const GalleryView = memo(function GalleryView({
                       id="gallery-sort-select"
                       value={sortOrder}
                       onChange={(e) => setSortOrder(e.target.value as GallerySortOrder)}
-                      className="w-full min-h-[44px] sm:min-h-[38px] px-2.5 py-1.5 rounded-lg bg-[#FAF8F4] border border-control-border text-xs font-medium text-[#1E1C1A]"
+                      className="w-full min-h-[44px] sm:min-h-[38px] px-2.5 py-1.5 rounded-lg bg-paper-bg border border-control-border text-xs font-medium text-ink-primary"
                     >
                       {GALLERY_SORT_OPTIONS.map((opt) => (
                         <option key={opt.value} value={opt.value}>
@@ -672,7 +676,7 @@ const GalleryView = memo(function GalleryView({
                   </div>
                 </div>
 
-                <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-[#EFEAE0]">
+                <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-surface-muted">
                   <button
                     type="button"
                     aria-pressed={geoOnly}
@@ -680,7 +684,7 @@ const GalleryView = memo(function GalleryView({
                     className={`inline-flex items-center gap-1 px-3 py-1.5 min-h-[40px] sm:min-h-[36px] rounded-full text-xs font-medium tabular-nums border cursor-pointer transition-colors ${
                       geoOnly
                         ? 'bg-[#1F4E5F] text-white border-[#1F4E5F]'
-                        : 'bg-[#FAF8F4] text-[#1F4E5F] border-control-border hover:bg-[#EFEAE0]'
+                        : 'bg-paper-bg text-[#1F4E5F] border-control-border hover:bg-surface-muted'
                     }`}
                   >
                     <MapPin className="w-3.5 h-3.5" aria-hidden="true" />
@@ -689,24 +693,24 @@ const GalleryView = memo(function GalleryView({
                 </div>
               </div>
 
-              <div className="shrink-0 flex items-center justify-between gap-2 px-4 py-2.5 border-t border-[#EFEAE0] bg-[#FAF8F4]">
+              <div className="shrink-0 flex items-center justify-between gap-2 px-4 py-2.5 border-t border-surface-muted bg-paper-bg">
                 {hasAnyResettableFilter ? (
                   <button
                     type="button"
                     onClick={handleResetAllFilters}
-                    className="inline-flex items-center gap-1 px-3 py-1.5 min-h-[40px] sm:min-h-[36px] rounded-lg border border-control-border bg-white text-xs font-semibold text-[#9E3B2E] hover:bg-[#EFEAE0] cursor-pointer transition-colors"
+                    className="inline-flex items-center gap-1 px-3 py-1.5 min-h-[40px] sm:min-h-[36px] rounded-lg border border-control-border bg-white text-xs font-semibold text-potteries-brick hover:bg-surface-muted cursor-pointer transition-colors"
                   >
                     Reset all
                   </button>
                 ) : (
-                  <span className="text-[11px] font-mono-ref tabular-nums text-[#57524C]">
+                  <span className="text-[11px] font-mono-ref tabular-nums text-ink-secondary">
                     {filteredGallery.length} of {GALLERY_ITEMS.length} pictures
                   </span>
                 )}
                 <button
                   type="button"
                   onClick={() => closeFiltersPanel(true)}
-                  className="ml-auto inline-flex items-center justify-center px-4 py-1.5 min-h-[40px] sm:min-h-[36px] rounded-lg bg-[#2B3A4A] text-white text-xs font-semibold hover:bg-[#1E1C1A] cursor-pointer transition-colors"
+                  className="ml-auto inline-flex items-center justify-center px-4 py-1.5 min-h-[40px] sm:min-h-[36px] rounded-lg bg-blue-brick text-white text-xs font-semibold hover:bg-ink-primary cursor-pointer transition-colors"
                 >
                   Done
                 </button>
@@ -717,7 +721,7 @@ const GalleryView = memo(function GalleryView({
 
         {/* Row 2: Single non-wrapping category pill strip */}
         {!isCompareMode && (
-          <div className="print-hidden space-y-2 pt-2 border-t border-[#EFEAE0]">
+          <div className="print-hidden space-y-2 pt-2 border-t border-surface-muted">
             <HorizontalScrollStrip
               activeKey={galleryCategory}
               surfaceColor="#FFFFFF"
@@ -741,8 +745,8 @@ const GalleryView = memo(function GalleryView({
                       onClick={() => handleCategoryChange(cat)}
                       className={`shrink-0 whitespace-nowrap px-3 py-1.5 min-h-[40px] sm:min-h-[36px] rounded-full text-xs font-semibold tabular-nums border cursor-pointer transition-colors ${
                         active
-                          ? 'bg-[#1E1C1A] text-white border-[#1E1C1A]'
-                          : 'bg-[#FAF8F4] text-[#1E1C1A] border-control-border hover:bg-[#EFEAE0]'
+                          ? 'bg-ink-primary text-white border-ink-primary'
+                          : 'bg-paper-bg text-ink-primary border-control-border hover:bg-surface-muted'
                       }`}
                     >
                       {cat} ({count})
@@ -758,7 +762,7 @@ const GalleryView = memo(function GalleryView({
                 {eraFacet !== 'All' && (
                   <FilterChipButton
                     onClick={() => setEraFacet('All')}
-                    className="inline-flex items-center gap-1 px-2.5 py-1 min-h-[36px] rounded-full text-xs font-medium bg-[#2B3A4A] text-white hover:bg-[#1E1C1A] cursor-pointer transition-colors"
+                    className="inline-flex items-center gap-1 px-2.5 py-1 min-h-[36px] rounded-full text-xs font-medium bg-blue-brick text-white hover:bg-ink-primary cursor-pointer transition-colors"
                   >
                     <span>Era: {activeEraLabel}</span>
                     <X className="w-3 h-3" aria-hidden="true" />
@@ -767,7 +771,7 @@ const GalleryView = memo(function GalleryView({
                 {selectedDecade && (
                   <FilterChipButton
                     onClick={() => setDecade(null)}
-                    className="inline-flex items-center gap-1 px-2.5 py-1 min-h-[36px] rounded-full text-xs font-medium bg-[#9B3D26] text-white hover:bg-[#7F301D] cursor-pointer transition-colors"
+                    className="inline-flex items-center gap-1 px-2.5 py-1 min-h-[36px] rounded-full text-xs font-medium bg-potteries-brick text-white hover:bg-potteries-brick-hover cursor-pointer transition-colors"
                   >
                     <span>Decade: {selectedDecade}</span>
                     <X className="w-3 h-3" aria-hidden="true" />
@@ -795,7 +799,7 @@ const GalleryView = memo(function GalleryView({
                 {licenceTier !== 'All' && (
                   <FilterChipButton
                     onClick={() => setLicenceTier('All')}
-                    className="inline-flex items-center gap-1 px-2.5 py-1 min-h-[36px] rounded-full text-xs font-medium bg-[#2B3A4A] text-white hover:bg-[#1E1C1A] cursor-pointer transition-colors"
+                    className="inline-flex items-center gap-1 px-2.5 py-1 min-h-[36px] rounded-full text-xs font-medium bg-blue-brick text-white hover:bg-ink-primary cursor-pointer transition-colors"
                   >
                     <span>Licence: {activeLicenceLabel}</span>
                     <X className="w-3 h-3" aria-hidden="true" />
@@ -804,7 +808,7 @@ const GalleryView = memo(function GalleryView({
                 <button
                   type="button"
                   onClick={handleResetAllFilters}
-                  className="inline-flex items-center gap-1 px-2.5 py-1 min-h-[36px] rounded-full text-xs font-semibold text-[#9E3B2E] border border-control-border bg-[#FAF8F4] hover:bg-[#EFEAE0] cursor-pointer transition-colors"
+                  className="inline-flex items-center gap-1 px-2.5 py-1 min-h-[36px] rounded-full text-xs font-semibold text-potteries-brick border border-control-border bg-paper-bg hover:bg-surface-muted cursor-pointer transition-colors"
                 >
                   Reset all
                 </button>
@@ -817,7 +821,7 @@ const GalleryView = memo(function GalleryView({
       {isCompareMode && activeComparePairId ? (
         <Suspense
           fallback={
-            <div className="rounded-2xl border border-[#E6DFD3] bg-white p-8 text-center text-sm text-[#57524C]">
+            <div className="rounded-2xl border border-border-hairline bg-white p-8 text-center text-sm text-ink-secondary">
               Loading Then &amp; Now comparison viewer…
             </div>
           }
@@ -848,7 +852,7 @@ const GalleryView = memo(function GalleryView({
               return (
                 <figure
                   key={item.file}
-                  className="gallery-card relative flex flex-col h-full bg-white rounded-2xl border border-[#E6DFD3] overflow-hidden group hover:border-[#9E3B2E] hover:shadow-sm transition-[border-color,box-shadow]"
+                  className="gallery-card relative flex flex-col h-full bg-white rounded-2xl border border-border-hairline overflow-hidden group hover:border-potteries-brick hover:shadow-card transition-[border-color,box-shadow]"
                 >
                   <PlateTriggerButton
                     onClick={() => onSelectImage(item, filteredGallery)}
@@ -858,8 +862,8 @@ const GalleryView = memo(function GalleryView({
                     <span
                       className={
                         useMatte
-                          ? 'aspect-[4/3] w-full flex items-center justify-center bg-[#EFEAE0]/70 p-2 overflow-hidden'
-                          : 'aspect-[4/3] w-full block bg-[#EFEAE0] overflow-hidden'
+                          ? 'aspect-[4/3] w-full flex items-center justify-center bg-surface-muted/80 p-2.5 ring-1 ring-inset ring-border-hairline/80 overflow-hidden'
+                          : 'aspect-[4/3] w-full block bg-surface-muted overflow-hidden'
                       }
                     >
                       <ResponsivePicture
@@ -879,7 +883,7 @@ const GalleryView = memo(function GalleryView({
                         }
                         className={
                           useMatte
-                            ? 'max-h-full max-w-full w-auto h-auto object-contain group-hover:scale-[1.01] transition-transform duration-200 motion-reduce:transform-none motion-reduce:transition-none'
+                            ? 'max-h-full max-w-full w-auto h-auto object-contain bg-card-surface p-0.5 border border-border-hairline shadow-card group-hover:scale-[1.01] transition-transform duration-200 motion-reduce:transform-none motion-reduce:transition-none'
                             : 'h-full w-full object-cover group-hover:scale-[1.02] transition-transform duration-200 motion-reduce:transform-none motion-reduce:transition-none'
                         }
                       />
@@ -887,19 +891,19 @@ const GalleryView = memo(function GalleryView({
                   </PlateTriggerButton>
                   <figcaption
                     id={captionId}
-                    className="flex-1 flex flex-col p-2.5 sm:p-3 gap-1.5 border-t border-[#EFEAE0]"
+                    className="flex-1 flex flex-col p-2.5 sm:p-3 gap-1.5 border-t border-surface-muted"
                   >
-                    <p className="text-copy-value font-medium text-[#1E1C1A] line-clamp-2">
+                    <p className="text-copy-value font-medium text-ink-primary line-clamp-2">
                       {item.caption}
                     </p>
-                    <div className="mt-auto pt-0.5 space-y-1">
+                    <div className="pt-0.5 space-y-1">
                       <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
-                        <span className="text-xs font-mono-ref font-semibold text-[#9E3B2E]">
+                        <span className="text-xs font-mono-ref font-semibold text-potteries-brick">
                           {item.date}
                         </span>
                         <span
                           title={licenceBadge}
-                          className="text-[10px] font-mono-ref px-1.5 py-0.5 rounded bg-[#F7F4EE] text-[#57524C] border border-[#DFD8CC] whitespace-nowrap shrink-0"
+                          className="text-[10px] font-mono-ref px-1.5 py-0.5 rounded bg-paper-bg text-ink-secondary border border-border-hairline whitespace-nowrap shrink-0"
                         >
                           {licenceBadge}
                         </span>
@@ -907,46 +911,52 @@ const GalleryView = memo(function GalleryView({
                       {item.source && (
                         <p
                           title={item.source}
-                          className="text-xs leading-snug text-[#57524C] line-clamp-2"
+                          className="text-xs leading-snug text-ink-secondary line-clamp-2"
                         >
                           {item.source}
                         </p>
                       )}
                     </div>
-                    {(comparisonPair || (landmarkId && onJumpToMap)) && (
-                      <div className="print-hidden relative z-10 flex flex-wrap items-center gap-1.5 pt-1">
-                        {comparisonPair && (
-                          <button
-                            type="button"
-                            onClick={(e) => {
-                              e.stopPropagation();
-                              setComparePair(comparisonPair.id);
-                            }}
-                            className="inline-flex items-center gap-1 px-2 py-1 min-h-[44px] sm:min-h-[40px] rounded bg-[#9E3B2E]/10 text-[#9E3B2E] border border-[#9E3B2E]/75 hover:bg-[#9E3B2E] hover:text-white text-[11px] font-semibold whitespace-nowrap cursor-pointer transition-colors"
-                          >
-                            <SplitSquareHorizontal
-                              className="w-3 h-3 shrink-0"
-                              aria-hidden="true"
-                            />
-                            <span>Compare</span>
-                          </button>
-                        )}
-                        {landmarkId && onJumpToMap && (
-                          <button
-                            type="button"
-                            aria-label="View on map"
-                            onClick={(e) => {
-                              e.stopPropagation();
-                              onJumpToMap(landmarkId);
-                            }}
-                            className="inline-flex items-center gap-1 px-2 py-1 min-h-[44px] sm:min-h-[40px] rounded bg-[#1F4E5F]/10 text-[#1F4E5F] border border-[#1F4E5F]/75 hover:bg-[#1F4E5F] hover:text-white text-[11px] font-semibold whitespace-nowrap cursor-pointer transition-colors"
-                          >
-                            <MapPin className="w-3 h-3 shrink-0" aria-hidden="true" />
-                            <span>Map</span>
-                          </button>
-                        )}
-                      </div>
-                    )}
+                    <div className="print-hidden relative z-10 mt-auto pt-2 border-t border-border-hairline/80 flex flex-wrap items-center gap-1.5 min-h-[36px] sm:min-h-[34px]">
+                      {comparisonPair || (landmarkId && onJumpToMap) ? (
+                        <>
+                          {comparisonPair && (
+                            <button
+                              type="button"
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                setComparePair(comparisonPair.id);
+                              }}
+                              className="inline-flex items-center gap-1 px-2 py-1 min-h-[44px] sm:min-h-[30px] rounded-md bg-potteries-brick/10 text-potteries-brick border border-potteries-brick/75 hover:bg-potteries-brick hover:text-white text-[11px] font-semibold whitespace-nowrap cursor-pointer transition-colors"
+                            >
+                              <SplitSquareHorizontal
+                                className="w-3 h-3 shrink-0"
+                                aria-hidden="true"
+                              />
+                              <span>Compare</span>
+                            </button>
+                          )}
+                          {landmarkId && onJumpToMap && (
+                            <button
+                              type="button"
+                              aria-label="View on map"
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                onJumpToMap(landmarkId);
+                              }}
+                              className="inline-flex items-center gap-1 px-2 py-1 min-h-[44px] sm:min-h-[30px] rounded-md bg-[#1F4E5F]/10 text-[#1F4E5F] border border-[#1F4E5F]/75 hover:bg-[#1F4E5F] hover:text-white text-[11px] font-semibold whitespace-nowrap cursor-pointer transition-colors"
+                            >
+                              <MapPin className="w-3 h-3 shrink-0" aria-hidden="true" />
+                              <span>Map</span>
+                            </button>
+                          )}
+                        </>
+                      ) : (
+                        <span className="inline-flex items-center text-[11px] font-medium text-ink-secondary group-hover:text-potteries-brick transition-colors min-h-[30px]">
+                          View plate
+                        </span>
+                      )}
+                    </div>
                   </figcaption>
                 </figure>
               );
@@ -954,22 +964,22 @@ const GalleryView = memo(function GalleryView({
           </div>
 
           {!isPrinting && remainingCount > 0 && (
-            <div className="print-hidden flex flex-col sm:flex-row items-center justify-between gap-3 rounded-2xl bg-white border border-[#E6DFD3] px-4 py-3.5 shadow-xs">
-              <p className="text-xs font-mono-ref text-[#57524C]">
+            <div className="print-hidden flex flex-col sm:flex-row items-center justify-between gap-3 rounded-2xl bg-white border border-border-hairline px-4 py-3.5 shadow-card">
+              <p className="text-xs font-mono-ref text-ink-secondary">
                 Showing {visibleGallery.length} of {filteredGallery.length} pictures
               </p>
               <div className="flex flex-wrap items-center justify-center gap-2">
                 <button
                   type="button"
                   onClick={() => setVisibleCount((prev) => prev + GALLERY_PAGE_SIZE)}
-                  className="inline-flex items-center justify-center px-4 py-2 min-h-[44px] rounded-xl bg-[#1E1C1A] text-white hover:bg-[#9E3B2E] text-xs font-semibold tabular-nums cursor-pointer transition-colors"
+                  className="inline-flex items-center justify-center px-4 py-2 min-h-[44px] rounded-xl bg-ink-primary text-white hover:bg-potteries-brick text-xs font-semibold tabular-nums cursor-pointer transition-colors"
                 >
                   Show {Math.min(GALLERY_PAGE_SIZE, remainingCount)} more plates
                 </button>
                 <button
                   type="button"
                   onClick={() => setVisibleCount(filteredGallery.length)}
-                  className="inline-flex items-center justify-center px-4 py-2 min-h-[44px] sm:min-h-[38px] rounded-xl bg-[#FAF8F4] text-[#1E1C1A] border border-control-border hover:bg-[#EFEAE0] text-xs font-semibold cursor-pointer transition-colors"
+                  className="inline-flex items-center justify-center px-4 py-2 min-h-[44px] sm:min-h-[38px] rounded-xl bg-paper-bg text-ink-primary border border-control-border hover:bg-surface-muted text-xs font-semibold cursor-pointer transition-colors"
                 >
                   Show all remaining ({remainingCount})
                 </button>

@@ -15,9 +15,9 @@ export interface SearchInputProps {
 
 const INPUT_VARIANT_CLASSES: Record<NonNullable<SearchInputProps['variant']>, string> = {
   default:
-    'w-full min-h-[40px] pl-9 pr-8 py-1.5 rounded-lg bg-[#F7F4EE] border border-[#8C8377] text-sm text-[#1E1C1A] placeholder:text-[#57524C]',
+    'w-full min-h-[40px] pl-9 pr-8 py-1.5 rounded-lg bg-paper-bg border border-border-interactive text-sm text-ink-primary placeholder:text-ink-secondary',
   editorial:
-    'w-full min-h-[42px] pl-9 pr-8 py-1.5 rounded-xl bg-[#FAF8F4] border border-control-border text-sm text-[#1E1C1A] placeholder:text-[#57524C]',
+    'w-full min-h-[42px] pl-9 pr-8 py-1.5 rounded-xl bg-paper-bg border border-control-border text-sm text-ink-primary placeholder:text-ink-secondary',
 };
 
 export function SearchInput({
@@ -37,7 +37,7 @@ export function SearchInput({
         {label}
       </label>
       <Search
-        className="w-4 h-4 text-[#57524C] pointer-events-none absolute left-3 top-1/2 -translate-y-1/2"
+        className="w-4 h-4 text-ink-secondary pointer-events-none absolute left-3 top-1/2 -translate-y-1/2"
         aria-hidden="true"
       />
       <input
@@ -54,7 +54,7 @@ export function SearchInput({
           type="button"
           onClick={() => onChange('')}
           aria-label={clearLabel}
-          className="absolute right-2 top-1/2 -translate-y-1/2 p-1 text-[#57524C] hover:text-[#1E1C1A] cursor-pointer"
+          className="absolute right-2 top-1/2 -translate-y-1/2 p-1 text-ink-secondary hover:text-ink-primary cursor-pointer"
         >
           <X className="w-4 h-4" aria-hidden="true" />
         </button>

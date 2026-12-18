@@ -20,15 +20,15 @@ const SOURCES_PER_PAGE = 25;
 const TIER_META: Record<SourceTier, { label: string; badgeClassName: string }> = {
   primary: {
     label: 'Primary',
-    badgeClassName: 'bg-[#9E3B2E] text-white',
+    badgeClassName: 'bg-potteries-brick text-white',
   },
   official: {
     label: 'Official',
-    badgeClassName: 'bg-[#2B3A4A] text-white',
+    badgeClassName: 'bg-blue-brick text-white',
   },
   secondary: {
     label: 'Secondary',
-    badgeClassName: 'bg-[#EFEAE0] text-[#57524C] border border-control-border',
+    badgeClassName: 'bg-surface-muted text-ink-secondary border border-control-border',
   },
 };
 
@@ -264,18 +264,18 @@ export default function SourcesTab({
     <section
       ref={listRef}
       aria-labelledby="sources-bibliography-heading"
-      className="bg-white rounded-xl border border-[#DFD8CC] p-5 sm:p-6 space-y-5"
+      className="bg-white rounded-xl border border-border-hairline p-5 sm:p-6 space-y-5"
     >
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="space-y-1">
-          <div className="inline-flex items-center gap-1.5 text-micro-label font-mono-ref text-[#9E3B2E]">
+          <div className="inline-flex items-center gap-1.5 text-micro-label font-mono-ref text-potteries-brick">
             <BookMarked className="w-4 h-4 shrink-0" aria-hidden="true" />
             <span>Archive Bibliography</span>
           </div>
-          <h2 id="sources-bibliography-heading" className="text-2xl font-semibold text-[#1E1C1A]">
+          <h2 id="sources-bibliography-heading" className="text-2xl font-semibold text-ink-primary">
             Sources &amp; Repositories ({ALL_SOURCES.length})
           </h2>
-          <p className="prose-measure text-[#57524C]">
+          <p className="prose-measure text-ink-secondary">
             Every verified primary record, official register, and secondary reference cited across
             this archive across {repositories.length} repositories.
           </p>
@@ -283,14 +283,14 @@ export default function SourcesTab({
 
         <div className="flex flex-wrap items-center gap-2 shrink-0">
           {!isPrinting && totalPages > 1 && (
-            <span className="print-hidden font-mono-ref text-xs px-2.5 py-1 rounded-full bg-[#FAF8F4] text-[#57524C] border border-control-border tabular-nums">
+            <span className="print-hidden font-mono-ref text-xs px-2.5 py-1 rounded-full bg-paper-bg text-ink-secondary border border-control-border tabular-nums">
               Page {safePage} of {totalPages}
             </span>
           )}
           <span
             aria-live="polite"
             role="status"
-            className="font-mono-ref text-xs px-3 py-1 rounded-full bg-[#EFEAE0] text-[#2B3A4A] border border-control-border shrink-0"
+            className="font-mono-ref text-xs px-3 py-1 rounded-full bg-surface-muted text-blue-brick border border-control-border shrink-0"
           >
             {isPrinting || filteredSources.length === 0
               ? `Showing ${filteredSources.length} of ${ALL_SOURCES.length} sources`
@@ -300,7 +300,7 @@ export default function SourcesTab({
       </div>
 
       {/* Filter & Citation Toolbar */}
-      <div className="print-hidden space-y-3 pt-1 pb-3 border-b border-[#DFD8CC]">
+      <div className="print-hidden space-y-3 pt-1 pb-3 border-b border-border-hairline">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-3 items-center">
           <div className="lg:col-span-5">
             <SearchInput
@@ -322,7 +322,7 @@ export default function SourcesTab({
               id="sources-repository-filter"
               value={repositoryFilter}
               onChange={(e) => handleRepositoryFilterChange(e.target.value)}
-              className="w-full min-h-[40px] px-3 py-1.5 rounded-lg bg-[#FAF8F4] border border-control-border text-xs font-medium text-[#1E1C1A]"
+              className="w-full min-h-[40px] px-3 py-1.5 rounded-lg bg-paper-bg border border-control-border text-xs font-medium text-ink-primary"
             >
               <option value="all">All repositories ({repositories.length})</option>
               {repositories.map(([repo, count]) => (
@@ -334,12 +334,12 @@ export default function SourcesTab({
           </div>
 
           <div className="lg:col-span-3 flex items-center lg:justify-end gap-2">
-            <span className="text-xs font-mono-ref text-[#57524C] shrink-0">Cite as:</span>
+            <span className="text-xs font-mono-ref text-ink-secondary shrink-0">Cite as:</span>
             {/* biome-ignore lint/a11y/useSemanticElements: button toggle group uses ARIA group */}
             <div
               role="group"
               aria-label="Citation style"
-              className="inline-flex items-center rounded-lg bg-[#EFEAE0] p-0.5 border border-control-border"
+              className="inline-flex items-center rounded-lg bg-surface-muted p-0.5 border border-control-border"
             >
               {CITATION_STYLES.map((style) => {
                 const active = citationStyle === style.id;
@@ -351,8 +351,8 @@ export default function SourcesTab({
                     onClick={() => setCitationStyle(style.id)}
                     className={`px-2.5 py-1 min-h-[36px] rounded-md text-xs font-mono-ref font-semibold transition-colors cursor-pointer ${
                       active
-                        ? 'bg-[#2B3A4A] text-white shadow-xs'
-                        : 'text-[#1E1C1A] hover:bg-white/70'
+                        ? 'bg-blue-brick text-white shadow-card'
+                        : 'text-ink-primary hover:bg-white/70'
                     }`}
                   >
                     {style.label}
@@ -383,8 +383,8 @@ export default function SourcesTab({
                   onClick={() => handleTierFilterChange(chip.id)}
                   className={`px-3 py-1.5 min-h-[40px] rounded-full text-xs font-semibold border transition-colors cursor-pointer ${
                     active
-                      ? 'bg-[#2B3A4A] text-white border-[#2B3A4A]'
-                      : 'bg-[#EFEAE0] text-[#1E1C1A] border-control-border hover:bg-[#DFD8CC]'
+                      ? 'bg-blue-brick text-white border-blue-brick'
+                      : 'bg-surface-muted text-ink-primary border-control-border hover:bg-border-hairline'
                   }`}
                 >
                   {chip.label}
@@ -397,7 +397,7 @@ export default function SourcesTab({
             <button
               type="button"
               onClick={handleResetFilters}
-              className="px-3 py-1.5 min-h-[40px] rounded-lg bg-[#FAF8F4] border border-control-border text-xs font-semibold text-[#9E3B2E] hover:bg-[#EFEAE0] cursor-pointer transition-colors"
+              className="px-3 py-1.5 min-h-[40px] rounded-lg bg-paper-bg border border-control-border text-xs font-semibold text-potteries-brick hover:bg-surface-muted cursor-pointer transition-colors"
             >
               Reset filters
             </button>
@@ -408,7 +408,7 @@ export default function SourcesTab({
       {focusedSource && (
         <div
           role="status"
-          className="print-hidden flex flex-wrap items-center justify-between gap-2 px-3.5 py-2 rounded-lg bg-[#9E3B2E]/10 border border-[#9E3B2E]/35 text-xs text-[#1E1C1A]"
+          className="print-hidden flex flex-wrap items-center justify-between gap-2 px-3.5 py-2 rounded-lg bg-potteries-brick/10 border border-potteries-brick/35 text-xs text-ink-primary"
         >
           <span>
             Showing search match: <strong>{focusedSource.label}</strong>
@@ -418,7 +418,7 @@ export default function SourcesTab({
               <button
                 type="button"
                 onClick={onReturnToSearch}
-                className="font-semibold text-[#2B3A4A] hover:underline cursor-pointer min-h-[36px] py-0.5"
+                className="font-semibold text-blue-brick hover:underline cursor-pointer min-h-[36px] py-0.5"
               >
                 Return to search
               </button>
@@ -427,7 +427,7 @@ export default function SourcesTab({
               <button
                 type="button"
                 onClick={onClearFocus}
-                className="font-semibold text-[#9E3B2E] hover:underline cursor-pointer min-h-[36px] py-0.5"
+                className="font-semibold text-potteries-brick hover:underline cursor-pointer min-h-[36px] py-0.5"
               >
                 Dismiss highlight
               </button>
@@ -460,10 +460,10 @@ export default function SourcesTab({
                   key={src.id}
                   data-record-id={recordId}
                   tabIndex={-1}
-                  className={`scroll-target-record rounded-xl border p-4 space-y-2.5 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2B3A4A] ${
+                  className={`scroll-target-record rounded-xl border p-4 space-y-2.5 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-brick ${
                     isFocused
-                      ? 'bg-[#9E3B2E]/10 border-[#9E3B2E] ring-2 ring-[#9E3B2E]'
-                      : 'bg-[#F7F4EE]/70 border-[#DFD8CC]'
+                      ? 'bg-potteries-brick/10 border-potteries-brick ring-2 ring-potteries-brick'
+                      : 'bg-paper-bg/70 border-border-hairline'
                   }`}
                 >
                   <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3">
@@ -474,16 +474,16 @@ export default function SourcesTab({
                         >
                           {tier.label}
                         </span>
-                        <span className="text-xs font-mono-ref text-[#2B3A4A] font-semibold">
+                        <span className="text-xs font-mono-ref text-blue-brick font-semibold">
                           {src.repository}
                         </span>
                         {src.archiveRef && (
-                          <span className="text-xs font-mono-ref px-2 py-0.5 rounded bg-white border border-[#DFD8CC] text-[#57524C] break-all">
+                          <span className="text-xs font-mono-ref px-2 py-0.5 rounded bg-white border border-border-hairline text-ink-secondary break-all">
                             {src.archiveRef}
                           </span>
                         )}
                       </div>
-                      <h3 className="text-base font-semibold text-[#1E1C1A] leading-snug">
+                      <h3 className="text-base font-semibold text-ink-primary leading-snug">
                         {src.label}
                       </h3>
                     </div>
@@ -494,7 +494,7 @@ export default function SourcesTab({
                           href={src.url}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-3 py-1.5 min-h-[40px] rounded-lg bg-white text-[#2B3A4A] border border-control-border hover:bg-[#9E3B2E] hover:text-white hover:border-[#9E3B2E] text-xs font-semibold transition-colors"
+                          className="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-3 py-1.5 min-h-[40px] rounded-lg bg-white text-blue-brick border border-control-border hover:bg-potteries-brick hover:text-white hover:border-potteries-brick text-xs font-semibold transition-colors"
                         >
                           <span>Open record</span>
                           <ExternalLink className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
@@ -507,7 +507,7 @@ export default function SourcesTab({
                         className={`flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-3 py-1.5 min-h-[40px] rounded-lg border text-xs font-semibold transition-colors cursor-pointer ${
                           isCopied
                             ? 'bg-[#2B593F] text-white border-[#2B593F]'
-                            : 'bg-white text-[#2B3A4A] border-control-border hover:bg-[#EFEAE0]'
+                            : 'bg-white text-blue-brick border-control-border hover:bg-surface-muted'
                         }`}
                       >
                         {isCopied ? (
@@ -527,7 +527,7 @@ export default function SourcesTab({
                   </div>
 
                   {src.accessNote && (
-                    <p className="text-[15px] leading-relaxed text-[#57524C] bg-white/80 border border-[#DFD8CC] rounded-lg px-3.5 py-2.5">
+                    <p className="text-[15px] leading-relaxed text-ink-secondary bg-white/80 border border-border-hairline rounded-lg px-3.5 py-2.5">
                       {src.accessNote}
                     </p>
                   )}
@@ -539,19 +539,19 @@ export default function SourcesTab({
           {!isPrinting && totalPages > 1 && (
             <nav
               aria-label="Sources pagination"
-              className="print-hidden flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-[#DFD8CC]"
+              className="print-hidden flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-border-hairline"
             >
               <button
                 type="button"
                 disabled={safePage <= 1}
                 onClick={() => handlePageChange(safePage - 1)}
-                className="inline-flex items-center justify-center px-3.5 py-1.5 min-h-[40px] rounded-lg border border-control-border bg-[#FAF8F4] text-xs font-semibold text-[#2B3A4A] hover:bg-[#EFEAE0] transition-colors cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed"
+                className="inline-flex items-center justify-center px-3.5 py-1.5 min-h-[40px] rounded-lg border border-control-border bg-paper-bg text-xs font-semibold text-blue-brick hover:bg-surface-muted transition-colors cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed"
               >
                 Previous
               </button>
 
               <div className="flex items-center gap-1">
-                <span className="sm:hidden font-mono-ref text-xs text-[#57524C]">
+                <span className="sm:hidden font-mono-ref text-xs text-ink-secondary">
                   Page {safePage} of {totalPages}
                 </span>
                 <div className="hidden sm:flex items-center gap-1">
@@ -565,8 +565,8 @@ export default function SourcesTab({
                         onClick={() => handlePageChange(entry)}
                         className={`inline-flex items-center justify-center min-w-[40px] min-h-[40px] px-2.5 rounded-lg text-xs font-mono-ref font-semibold border transition-colors cursor-pointer ${
                           entry === safePage
-                            ? 'bg-[#2B3A4A] text-white border-[#2B3A4A]'
-                            : 'bg-[#FAF8F4] text-[#1E1C1A] border-control-border hover:bg-[#EFEAE0]'
+                            ? 'bg-blue-brick text-white border-blue-brick'
+                            : 'bg-paper-bg text-ink-primary border-control-border hover:bg-surface-muted'
                         }`}
                       >
                         {entry}
@@ -575,7 +575,7 @@ export default function SourcesTab({
                       <span
                         key={entry}
                         aria-hidden="true"
-                        className="px-1.5 text-xs font-mono-ref text-[#57524C]"
+                        className="px-1.5 text-xs font-mono-ref text-ink-secondary"
                       >
                         …
                       </span>
@@ -588,7 +588,7 @@ export default function SourcesTab({
                 type="button"
                 disabled={safePage >= totalPages}
                 onClick={() => handlePageChange(safePage + 1)}
-                className="inline-flex items-center justify-center px-4 py-1.5 min-h-[40px] rounded-lg bg-[#2B3A4A] text-white border border-[#2B3A4A] hover:bg-[#1E2B38] text-xs font-semibold transition-colors cursor-pointer disabled:opacity-45 disabled:bg-[#FAF8F4] disabled:text-[#57524C] disabled:border-control-border disabled:cursor-not-allowed"
+                className="inline-flex items-center justify-center px-4 py-1.5 min-h-[40px] rounded-lg bg-blue-brick text-white border border-blue-brick hover:bg-blue-brick-hover text-xs font-semibold transition-colors cursor-pointer disabled:opacity-45 disabled:bg-paper-bg disabled:text-ink-secondary disabled:border-control-border disabled:cursor-not-allowed"
               >
                 Next
               </button>

@@ -180,8 +180,8 @@ describe('962 Leek Road House History Archive — Archive search & tab workflow 
       'completedCard'
     );
     expect(completedCard.className).not.toContain('opacity-75');
-    expect(completedCard.className).toContain('bg-[#EFEAE0]');
-    expect(completedCard.className).toContain('border-l-[#9E3B2E]');
+    expect(completedCard.className).toContain('bg-surface-muted');
+    expect(completedCard.className).toContain('border-l-potteries-brick');
 
     // Status filter: Completed shows 1, Remaining shows N-1
     await user.click(screen.getByRole('button', { name: 'Completed (1)' }));
@@ -471,7 +471,7 @@ describe('962 Leek Road House History Archive — Archive search & tab workflow 
     const table = await screen.findByRole('table');
     const row956 = table.querySelector('tr[data-record-id="price-956"]') as HTMLElement;
     expect(row956).toBeTruthy();
-    expect(row956.className).toContain('ring-[#9E3B2E]');
+    expect(row956.className).toContain('ring-potteries-brick');
     // Neighboring terrace rows remain visible
     expect(table.querySelectorAll('tbody tr').length).toBeGreaterThan(10);
     // Dismissible highlight banner clears focus
