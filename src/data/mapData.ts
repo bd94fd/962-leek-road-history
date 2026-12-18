@@ -693,6 +693,9 @@ const RAW_MAP_LANDMARKS: readonly RawMapLandmark[] = [
       'pasttrack_35675',
       'pasttrack_38374',
       'sro_d997_maps_23',
+      'tna_mt6_1035_3_botteslow_junction_1901',
+      'sro_d5569_1_5_sutherland_lagbr_conveyance_1894',
+      'london_gazette_23799_botteslow_tramway_bridge_1871',
     ],
   },
   {
@@ -817,6 +820,14 @@ const RAW_MAP_LANDMARKS: readonly RawMapLandmark[] = [
       'coal_authority_2026',
       'bgs_geology',
       'sro_d997_maps_23',
+      'tna_bt31_2554_13299_hanley_bucknall_coal',
+      'tna_bt34_251_14734_hanley_colliery_liquidator',
+      'lancs_ddx1219_1_33_hanley_colliery_brickworks_1890',
+      'sro_d3272_5_20_2_51_bucknall_coal_lease_1870',
+      'ia_hunt_mineral_statistics_1868',
+      'ia_hunt_mineral_statistics_1874',
+      'london_gazette_24175_hanley_bucknall_coal_1875',
+      'london_gazette_25092_hanley_bucknall_lancaster_1882',
     ],
   },
   {
@@ -896,6 +907,11 @@ const RAW_MAP_LANDMARKS: readonly RawMapLandmark[] = [
       'london_gazette_1900_tramway',
       'ia_engineering_1948_bridge',
       'ukla_1894_railway_transfer',
+      'ukla_1813_shelton_blakeley_bucknall_turnpike',
+      'ukla_1857_newcastle_leek_roads_act',
+      'yhl_po_pb_3_plan1840_n3_leek_road_turnpike',
+      'sro_d1798_191_turnpike_tolls_1769_1827',
+      'london_gazette_27318_potteries_light_railways_no8_1901',
     ],
   },
   {
@@ -906,7 +922,17 @@ const RAW_MAP_LANDMARKS: readonly RawMapLandmark[] = [
     era: '1883–2011',
     summary:
       'Major local employer at the south-west end of the Leek Road corridor; according to local industrial history, its first casting (20 April 1883) supplied cage guides and gig pulleys to Hanley Colliery Co.',
-    sourceIds: ['pasttrack_38578', 'commons_goodwin_foundry_2007', 'thepotteries_goodwin'],
+    sourceIds: [
+      'pasttrack_38578',
+      'commons_goodwin_foundry_2007',
+      'thepotteries_goodwin',
+      'tna_bt31_1787_6777_ivy_house_colliery',
+      'tna_c16_1018_ivy_house_v_cox_1875',
+      'sro_d3447_4_10_ivy_house_mill_plant_1927_36',
+      'sro_d3447_6_7_ivy_house_mill_plans_1956',
+      'london_gazette_24587_ivy_house_winding_up_1878',
+      'london_gazette_27720_ivy_house_strike_off_1904',
+    ],
   },
   {
     id: 'bucknall-flint-mill',
@@ -927,6 +953,9 @@ const RAW_MAP_LANDMARKS: readonly RawMapLandmark[] = [
       'pasttrack_38987',
       'thepotteries_hanley_bucknall',
       'sro_d997_maps_23',
+      'sro_d3272_5_11_1_bucknall_mill_charter_c1290',
+      'sro_d3272_5_20_2_45_bucknall_mill_wayleave_1862',
+      'london_gazette_40919_trent_river_board_bucknall_1956',
     ],
   },
   {
@@ -991,6 +1020,9 @@ const RAW_MAP_LANDMARKS: readonly RawMapLandmark[] = [
       'pasttrack_31652',
       'thepotteries_goodwin',
       'vch_staffs_vol8',
+      'tna_ir132_6_126_hanley_valuation_nw',
+      'tna_ir132_6_127_hanley_valuation_sw',
+      'london_gazette_32770_stoke_corp_bill_1922',
     ],
   },
   {
@@ -1011,7 +1043,14 @@ const RAW_MAP_LANDMARKS: readonly RawMapLandmark[] = [
     era: '2014 (Geograph 4074863)',
     summary:
       'Modern road junction where the A5009 Leek Road meets the A52 at Bucknall just south of the River Trent bridge and Trent Terrace.',
-    sourceIds: ['ukla_1840_turnpike', 'vch_staffs_vol8_turnpike'],
+    sourceIds: [
+      'ukla_1840_turnpike',
+      'vch_staffs_vol8_turnpike',
+      'tna_mt6_973_11_pet_assignment_1900',
+      'tna_mt6_2460_5_pet_byelaws_1900_17',
+      'london_gazette_25997_hanley_electric_lighting_1889',
+      'ukla_1923_potteries_tramways_light_railways',
+    ],
   },
   {
     id: 'new-finney-gardens-pub',
@@ -1070,7 +1109,14 @@ const RAW_MAP_LANDMARKS: readonly RawMapLandmark[] = [
     era: '20 Sep 2009',
     summary:
       'Series of three September 2009 Geograph views (1501636, 1501676, 1501736) tracing the young River Trent through and below Bucknall Park within EA Flood Warning Area 033FWF3TRENT03.',
-    sourceIds: ['ea_flood_warning', 'thepotteries_hanley_bucknall'],
+    sourceIds: [
+      'ea_flood_warning',
+      'thepotteries_hanley_bucknall',
+      'ukla_1951_trent_river_board_act',
+      'london_gazette_34315_trent_catchment_1936',
+      'london_gazette_40919_trent_river_board_bucknall_1956',
+      'tna_hlg50_2697_trent_pollution_1954_64',
+    ],
   },
   {
     id: 'river-trent-waterside-park',
@@ -1140,6 +1186,10 @@ const RAW_MAP_LANDMARKS: readonly RawMapLandmark[] = [
       'pasttrack_38852',
       'ward_1843_ivy_house_waterworks',
       'tna_sd4842_42_72',
+      'ukla_1847_staffs_potteries_waterworks',
+      'london_gazette_20661_waterworks_bill_1846',
+      'london_gazette_22448_waterworks_ext_1860',
+      'ukla_1924_staffs_potteries_water_board',
     ],
   },
   {
@@ -1246,6 +1296,12 @@ const RAW_MAP_LANDMARKS: readonly RawMapLandmark[] = [
       'academic_klemperer_boothroyd_2004',
       'academic_lewis_2008_antiquity',
       'academic_wise_1985_hulton_abbey',
+      'wsas_vol4_p234_hen3_feet_of_fines_bukenhale',
+      'wsas_1921_hearth_tax_1666_bucknall_hulton_botteslow',
+      'sro_d1798_hm_aston_6_4_abbey_hulton_1543',
+      'sro_d1798_hm_aston_6_5_hulton_manor_1611',
+      'sro_d997_maps_1_1_sneyd_abbey_hulton_1795',
+      'keele_sneyd_s1838_hulton_manor_survey_1640',
     ],
   },
   {
@@ -1314,6 +1370,14 @@ const RAW_MAP_LANDMARKS: readonly RawMapLandmark[] = [
       'sro_bc12_13_13_bagnall_st_chad',
       'commons_geograph_5618065',
       'commons_geograph_5705042',
+      'tna_e179_177_2_lay_subsidy_1332',
+      'wsas_vol7_p198_lay_subsidy_1327',
+      'wsas_vol10_p94_lay_subsidy_1332',
+      'wsas_1921_hearth_tax_1666_bucknall_hulton_botteslow',
+      'tna_ed103_105_44_bucknall_national_school',
+      'tna_ed21_39685_bucknall_cofe_school_1922_34',
+      'sro_mdr_1_72_00_bucknall_estreats_1378_79',
+      'sro_mdr_1_40_56_00_bucknall_court_rolls_1506_45',
     ],
   },
   {
@@ -1324,7 +1388,16 @@ const RAW_MAP_LANDMARKS: readonly RawMapLandmark[] = [
     era: '2011 (Geograph 2483507)',
     summary:
       'Brick-and-masonry accommodation bridge carrying Cromer Road across the Caldon Canal within the Caldon Canal Conservation Area (Ref 21, designated 15 Dec 2022, entity 44014432) immediately west of Trent Terrace in Northwood (Roger Kidd, CC BY-SA 2.0).',
-    sourceIds: ['sro_d3191_1_2', 'tna_cou1_231', 'planning_caldon_conservation_21'],
+    sourceIds: [
+      'sro_d3191_1_2',
+      'tna_cou1_231',
+      'planning_caldon_conservation_21',
+      'tna_rail1019_15_36_caldon_bill_1796',
+      'tna_rail1019_15_41_caldon_petition_1797',
+      'sro_d3191_2_3_caldon_canal_junction_plan',
+      'priestley_1831_caldon_canal_froghall',
+      'bradshaw_1833_caldon_canal_levels',
+    ],
   },
   {
     id: 'caldon-canal-old-milemarker',
@@ -1381,6 +1454,10 @@ const RAW_MAP_LANDMARKS: readonly RawMapLandmark[] = [
       'tna_coal80_96_berry_hill',
       'tna_coal80_1292_berry_hill',
       'tna_coal80_1293_berry_hill',
+      'sro_d4452_2_2_4_1_botteslow_rents_1614_1919',
+      'sro_d1229_1_3_9_botteslow_manor_fine_1787',
+      'sca_sd4842_12_1_37_botteslow_pottery_1808',
+      'tna_coal35_165_botteslow_small_mine_1947',
     ],
   },
   {
@@ -1418,7 +1495,7 @@ const RAW_MAP_LANDMARKS: readonly RawMapLandmark[] = [
     isCoreLandmark: false,
     era: '1880–1998 / 2007–2015',
     summary:
-      'Purpose-built pavilion isolation hospital off Eaves Lane, Bucknall, founded under the 1880 Hanley, Stoke & Fenton Joint Hospital District Act (43 & 44 Vict. c. lviii, YHL/PO/PB/1/1880/43and44V1n70) and subsequent 1896–1904 Local Acts and 1921 deposited plan (YHL/PO/PB/3/plan1921/S1), opening at Bucknall in 1886 after the 1883 temporary Penkhull smallpox hospital (VCH Staffs Vol. 8 pp. 194–205). Early sanitary governance and disinfecting facilities are recorded in TNA MH 12/11499, MH 12/11508, MH 48/311, and Staffs RO 3399/Parcel 5; late-20th-century NHS vesting in North Staffordshire Combined Healthcare NHS Trust is confirmed by SI 1993/2635 and SI 1998/2972. Companion plates pair the 1902 Wellcome block plan V0047600 and October 1964 Bert Bentley views with 2007–2015 Eaves Lane photographs (Geograph 339394, 4255253, 4255269, 4255275, 4255303, 4255312, 3569677, 4397935).',
+      'Purpose-built pavilion isolation hospital off Eaves Lane, Bucknall, founded under the 1880 Hanley, Stoke & Fenton Joint Hospital District Act (43 & 44 Vict. c. lviii, YHL/PO/PB/1/1880/43and44V1n70) and subsequent 1896–1904 Local Acts and 1921 deposited plan (YHL/PO/PB/3/plan1921/S1), opening at Bucknall in 1886 after the 1883 temporary Penkhull smallpox hospital (VCH Staffs Vol. 8 pp. 194–205). Early sanitary governance and disinfecting facilities are recorded in TNA MH 12/11499, MH 12/11508, MH 48/311, and Staffs RO 3399/Parcel 5, while 1897–1963 Wellcome MOH reports document the 1897 smallpox ban, 1909 161-bed capacity, 1913 isolation pavilions (776 patients), 1939 wartime admissions (1,280 cases), and the 1963 32-bed pneumoconiosis Chest Ward; late-20th-century NHS vesting in North Staffordshire Combined Healthcare NHS Trust is confirmed by SI 1993/2635 and SI 1998/2972. Companion plates pair the 1902 Wellcome block plan V0047600 and October 1964 Bert Bentley views with 2007–2015 Eaves Lane photographs (Geograph 339394, 4255253, 4255269, 4255275, 4255303, 4255312, 3569677, 4397935).',
     sourceIds: [
       'yhl_po_pb_1_1880_43and44v1n70',
       'vch_staffs_vol8_stoke_local_gov',
@@ -1441,6 +1518,15 @@ const RAW_MAP_LANDMARKS: readonly RawMapLandmark[] = [
       'commons_2012_bucknall_hospital_4255275',
       'commons_2012_bucknall_hospital_4255312',
       'commons_2015_bucknall_hospital_wall_4397935',
+      'wellcome_hanley_moh_1897_b29410009',
+      'wellcome_stoke_rural_moh_1900_b30139892',
+      'wellcome_stoke_rural_moh_1902_b30139909',
+      'wellcome_hanley_moh_1909_b2941006x',
+      'wellcome_stoke_rural_moh_1910_b30139958',
+      'wellcome_stoke_moh_1913_b30139314',
+      'wellcome_stoke_moh_1926_b30139429',
+      'wellcome_stoke_moh_1939_b30139508',
+      'wellcome_stoke_moh_1963_b30139740',
     ],
   },
   {
@@ -1714,6 +1800,9 @@ const RAW_MAP_LANDMARKS: readonly RawMapLandmark[] = [
       'london_gazette_1964_bucknall_43370',
       'commons_geograph_5618065',
       'commons_geograph_5705042',
+      'sro_d1798_684_26_2_brookhouse_botteslow_minerals',
+      'london_gazette_23321_brookhouse_botteslow_1867',
+      'sro_qrpl_5_18_botteslow_land_tax_1781_1831',
     ],
   },
   {
@@ -1821,6 +1910,11 @@ const RAW_MAP_LANDMARKS: readonly RawMapLandmark[] = [
       'commons_geograph_5442435',
       'commons_geograph_6341104',
       'commons_geograph_339384',
+      'sro_d1798_hm37_52_abbey_hulton_leases_1639_1763',
+      'keele_sneyd_s2690_hulton_court_notice_1826',
+      'sro_d5226_61_abbey_hulton_plan_c1900',
+      'tna_ed21_15917_abbey_hulton_infants_1899_1912',
+      'tna_ed21_39672_abbey_hulton_council_school_1923_35',
     ],
   },
   {
@@ -2004,6 +2098,11 @@ const RAW_MAP_LANDMARKS: readonly RawMapLandmark[] = [
       'bgs_mra_lillydale_plans',
       'nsmg_lillydale_abandoned_plans',
       'bucknall_st_mary_mis',
+      'ia_home_office_abandoned_mines_1889',
+      'hansard_1899_05_02_ubberley_eight_hours_petition',
+      'tna_powe26_892_mossfield_inquiry_1940',
+      'tna_powe8_1053_mossfield_interim_1940',
+      'tna_coal74_8190_mossfield_scraper_1954',
     ],
   },
   {
@@ -2963,11 +3062,13 @@ export interface StatutoryHeritageRecord {
 }
 
 /**
- * 22 official statutory heritage designations across the Bucknall, Northwood,
- * and Trent Valley corridor around 962 Leek Road (ST1 6AT): 2 Conservation Areas
- * (including Caldon Canal Ref 21), 18 Historic England Grade II listed buildings,
- * and 2 Scheduled Monuments (Hulton Abbey NHLE 1021284 & Simfields Moated Site
- * NHLE 1009965), verified via planning.data.gov.uk & Historic England.
+ * 29 official statutory heritage designations across the Bucknall, Northwood,
+ * and Trent Valley corridor around 962 Leek Road (ST1 6AT): 3 Conservation Areas
+ * (Caldon Canal Refs 21 & 469, Hanley Park Ref 22), 1 Grade II* Registered Park
+ * and Garden (Hanley Park NHLE 1001328), 22 Historic England Grade II listed
+ * buildings, and 3 Scheduled Monuments (Hulton Abbey NHLE 1021284, Simfields
+ * Moated Site NHLE 1009965 & Lawn Farm Moated Site NHLE 1011060), verified via
+ * planning.data.gov.uk & Historic England.
  */
 export const STATUTORY_HERITAGE_RECORDS: readonly StatutoryHeritageRecord[] = [
   {
@@ -3337,6 +3438,19 @@ export const STATUTORY_HERITAGE_RECORDS: readonly StatutoryHeritageRecord[] = [
     url: 'https://historicengland.org.uk/listing/the-list/list-entry/1290460',
     landmarkId: 'hanley-municipal-cemetery',
     sourceId: 'nhle_1290460_hanley_cemetery_north_lodge',
+  },
+  {
+    id: 'nhle-1011060',
+    designation: 'Scheduled Monument',
+    reference: 'NHLE 1011060',
+    name: 'Lawn Farm Moated Site (Berry Hill / Fenton)',
+    lat: 53.0128,
+    lon: -2.1416,
+    distanceNote: 'Approx. 1.7 km south-south-east near Berry Hill',
+    authority: 'Historic England',
+    url: 'https://historicengland.org.uk/listing/the-list/list-entry/1011060',
+    landmarkId: 'berry-hill-colliery',
+    sourceId: 'he_scheduled_1011060_lawn_farm_moated_site',
   },
 ];
 

@@ -77,6 +77,9 @@ export const TIMELINE: TimelineEvent[] = [
       'academic_wise_1985_hulton_abbey',
       'tomkinson_1994_hulton_abbey_charter',
       'bl_cotton_ch_xi_38_1232',
+      'wsas_vol4_p234_hen3_feet_of_fines_bukenhale',
+      'wsas_vol7_p103_edw1_assize_bukenhale',
+      'sro_d3272_5_11_1_bucknall_mill_charter_c1290',
     ],
   },
   {
@@ -94,6 +97,22 @@ export const TIMELINE: TimelineEvent[] = [
       'pasttrack_21120',
       'tna_e179_344_556',
       'tna_e179_344_562',
+      'tna_e179_177_2_lay_subsidy_1332',
+      'wsas_vol7_p198_lay_subsidy_1327',
+      'wsas_vol10_p94_lay_subsidy_1332',
+      'wsas_vol11_p26_de_banco_1330_bokenhale',
+      'wsas_vol11_p133_verdun_concord_1331',
+      'wsas_vol11_p139_burgherssh_concord_1334',
+      'wsas_vol11_p211_delves_concord_1401',
+      'wsas_1921_hearth_tax_1666_bucknall_hulton_botteslow',
+      'sro_mdr_1_72_00_bucknall_estreats_1378_79',
+      'sro_mdr_1_34_35_00_bucknall_court_rolls_1401_02',
+      'sro_mdr_1_40_56_00_bucknall_court_rolls_1506_45',
+      'sro_mdr_1_1_00_bucknall_rental_1540',
+      'sro_mdr_1_3_00_bucknall_rental_1548',
+      'sro_mdr_1_78_80_00_bucknall_suit_rolls_1587_91',
+      'sro_mdr_dw1792_16_bucknall_court_roll_1628',
+      'sro_mdr_dw1743_add15a_bucknall_estreats_1805',
     ],
   },
   {
@@ -104,7 +123,14 @@ export const TIMELINE: TimelineEvent[] = [
     detail:
       'Following a 1537 Letters Patent licencing Hulton Abbey to continue (Staffs RO D1798/H.M.ASTON/6/2), the abbot and eight monks executed the Court of Augmentations surrender deed on 18 September 1538 (TNA E 322/106; 1538 monastic seal cast TNA PRO 23/279; Valor Ecclesiasticus 1535 values £87 10s 1.5d gross, £76 14s 10.5d net). Former abbey estates were granted to Sir Edward Aston by Letters Patent in 1543 (Staffs RO D1798/H.M.ASTON/6/3).',
     landmarkId: 'hulton-abbey-scheduled-monument',
-    sourceIds: ['sro_d1798_aston_6_2', 'tna_e322_106', 'tna_pro23_279', 'sro_d1798_aston_6_3'],
+    sourceIds: [
+      'sro_d1798_aston_6_2',
+      'tna_e322_106',
+      'tna_pro23_279',
+      'sro_d1798_aston_6_3',
+      'sro_d1798_hm_aston_6_4_abbey_hulton_1543',
+      'sro_d1798_hm_aston_6_5_hulton_manor_1611',
+    ],
   },
   {
     id: '1544-eaves-farm-chancery',
@@ -137,6 +163,36 @@ export const TIMELINE: TimelineEvent[] = [
       'sro_d3272_1_9_12',
       'sro_d3272_1_15_2_3_5',
       'sca_sd1395_edwards',
+      'sro_d3272_5_11_1_bucknall_mill_charter_c1290',
+      'sro_d3272_5_20_2_45_bucknall_mill_wayleave_1862',
+      'sro_d3447_4_10_ivy_house_mill_plant_1927_36',
+      'sro_d3447_6_7_ivy_house_mill_plans_1956',
+    ],
+  },
+  {
+    id: '1564-botteslow-manor-pottery-colliery',
+    year: '1564–1893',
+    era: 'Tudor & Stuart',
+    title: 'Botteslow Manor Grants, 1787–1808 Potteries & Brookhouse Colliery Leases',
+    detail:
+      'Fifteen Staffordshire Record Office and Stoke-on-Trent City Archives deeds trace Botteslow from 1564 Thomas Essex grants to Powlson and Whilton, 1614–1919 chief rents, and 1678–1751 Machin deeds through 1787 and 1807 Botteslow Manor fines (including a potwork), Thomas Broade’s 1808 pottery recovery, and 1851–1893 Brookhouse Farm / Botteslow Colliery mineral leases.',
+    landmarkId: 'brookhouse-lane-farmhouse-bucknall',
+    sourceIds: [
+      'sro_d1229_1_3_15i_botteslow_gift_1564',
+      'sro_d1229_1_3_15ii_botteslow_netherwood_1564',
+      'sro_d1229_1_3_16i_botteslow_messuage_1564',
+      'sro_d1229_1_3_16ii_botteslow_whilton_1564',
+      'sro_d4452_2_2_4_1_botteslow_rents_1614_1919',
+      'sro_d4452_1_34_8_2_botteslow_concord_1632',
+      'sro_d1229_1_3_16iv_whilton_will_1653',
+      'sro_d1798_685_385_machin_botteslow_1678_1751',
+      'sro_d4452_1_34_8_4_botteslow_lease_1698',
+      'sro_d1229_1_3_9_botteslow_manor_fine_1787',
+      'sro_d1229_1_3_11_botteslow_recovery_1807',
+      'sca_sd4842_12_1_37_botteslow_pottery_1808',
+      'sca_sd4842_12_2_18_botteslow_game_1833',
+      'sca_sd4842_12_1_22_botteslow_manor_fifth_1839',
+      'sro_d1798_684_26_2_brookhouse_botteslow_minerals',
     ],
   },
   {
@@ -192,6 +248,13 @@ export const TIMELINE: TimelineEvent[] = [
       'sro_qrpl_5_47',
       'london_gazette_1853_abbey_hulton_21495',
       'he_listed_1195823',
+      'keele_sneyd_s1838_hulton_manor_survey_1640',
+      'sro_d1798_hm37_52_abbey_hulton_leases_1639_1763',
+      'sro_d997_maps_1_1_sneyd_abbey_hulton_1795',
+      'keele_sneyd_s2690_hulton_court_notice_1826',
+      'keele_sneyd_s2690_hulton_draft_notices_1829_40',
+      'sro_d3272_1_15_2_8_bucknall_coal_lease_1848',
+      'sro_d5226_61_abbey_hulton_plan_c1900',
     ],
   },
   {
@@ -220,6 +283,10 @@ export const TIMELINE: TimelineEvent[] = [
       'tna_ed70_3776',
       'tna_ed109_9084_3',
       'tna_ed162_2589',
+      'tna_ed103_105_44_bucknall_national_school',
+      'tna_ed21_39685_bucknall_cofe_school_1922_34',
+      'tna_ed21_15917_abbey_hulton_infants_1899_1912',
+      'tna_ed21_39672_abbey_hulton_council_school_1923_35',
     ],
   },
   {
@@ -274,6 +341,12 @@ export const TIMELINE: TimelineEvent[] = [
       'sro_d3191_1_4',
       'yhl_po_pb_3_plan1797_t1',
       'london_gazette_1801_foxley_canal_15403',
+      'tna_rail1019_15_36_caldon_bill_1796',
+      'tna_rail1019_15_41_caldon_petition_1797',
+      'sro_d3191_2_3_caldon_canal_junction_plan',
+      'bnf_cary_1806_staffordshire_map',
+      'priestley_1831_caldon_canal_froghall',
+      'bradshaw_1833_caldon_canal_levels',
     ],
   },
   {
@@ -330,7 +403,7 @@ export const TIMELINE: TimelineEvent[] = [
     detail:
       'Bucknall parish landholdings recorded in the 1798 Land Tax Redemption Office quotas and assessments (TNA IR 23/79/16) and the continuous 1781–1831 Staffordshire Quarter Sessions Land Tax series (Staffs RO Q/RPL/5/22).',
     landmarkId: 'st-mary-the-virgin-church-bucknall',
-    sourceIds: ['tna_ir23_1798', 'sro_qrpl_5_22'],
+    sourceIds: ['tna_ir23_1798', 'sro_qrpl_5_22', 'sro_qrpl_5_18_botteslow_land_tax_1781_1831'],
   },
   {
     id: '1803-berry-hill-colliery-brickworks',
@@ -392,6 +465,11 @@ export const TIMELINE: TimelineEvent[] = [
       'ia_whites_1834_staffs',
       'ia_whites_1851_staffs',
       'pasttrack_21375_whites_1851',
+      'ukla_1813_shelton_blakeley_bucknall_turnpike',
+      'sro_d1798_191_turnpike_tolls_1769_1827',
+      'ukla_1825_hanley_shelton_improvement',
+      'hc_paper_1832_parliamentary_boundaries_stoke',
+      'reform_boundaries_1832_stoke_schedule',
     ],
   },
   {
@@ -421,7 +499,12 @@ export const TIMELINE: TimelineEvent[] = [
     detail:
       'Enacted Parliamentary Turnpike Act — Newcastle-under-Lyme Roads Act 1840 (3 & 4 Vict. c. 116) — authorised the improved Hanley–Bucknall–Leek turnpike corridor along what later became Abbey Road and Leek Road, establishing the highway frontage along which Trent Terrace was subsequently built.',
     landmarkId: '962-leek-road',
-    sourceIds: ['ukla_1840_turnpike', 'vch_staffs_vol8_turnpike'],
+    sourceIds: [
+      'ukla_1840_turnpike',
+      'vch_staffs_vol8_turnpike',
+      'yhl_po_pb_3_plan1840_n3_leek_road_turnpike',
+      'ukla_1857_newcastle_leek_roads_act',
+    ],
   },
   {
     id: '1841-bucknall-cum-bagnall-censuses',
@@ -458,6 +541,9 @@ export const TIMELINE: TimelineEvent[] = [
       'staffs_name_index_tithe_1845_ridgway_1248',
       'staffs_name_index_tithe_1845_ridgway_1238_1239',
       'staffs_name_index_tithe_1845_stanley_reservoir_153',
+      'tna_ir102_205_bucknall_tithe_1920',
+      'tna_ir90_32_43_bucknall_tithe_annuity',
+      'tna_ir94_32_43_bucknall_tithe_redemption',
     ],
   },
   {
@@ -472,6 +558,34 @@ export const TIMELINE: TimelineEvent[] = [
       'london_gazette_1845_northwood_20499',
       'sro_d3690_northwood_holy_trinity',
       'vch_staffs_vol8_hanley_churches',
+    ],
+  },
+  {
+    id: '1846-staffordshire-potteries-waterworks',
+    year: '1846–1928',
+    era: 'Victorian',
+    title: 'Staffordshire Potteries Waterworks & Water Board Statutory Arc',
+    detail:
+      'Beginning with the November 1846 Bill notice and 1847 deposited plans piping Wall Grange springs via Abbey Hulton, The Birches, and Northwood into Hanley, eight Local Acts (1847–1928), 1850 and 1890 Wall Grange spring and borehole deeds, and the 1860 Birches Head Reservoir extension established modern piped water across the Leek Road corridor.',
+    landmarkId: 'abbey-lane-colliery-ground-1964',
+    sourceIds: [
+      'london_gazette_20661_waterworks_bill_1846',
+      'ukla_1847_staffs_potteries_waterworks',
+      'yhl_po_pb_3_plan1847_s297_waterworks',
+      'sca_sd1256_emt6_848_waterworks_subscription_1848',
+      'ukla_1849_staffs_potteries_waterworks_ext',
+      'sro_d5569_1_2_wall_grange_springs_1850',
+      'sca_sd1256_fm8_852_waterworks_contract_1852',
+      'ukla_1853_staffs_potteries_waterworks_consol',
+      'london_gazette_22448_waterworks_ext_1860',
+      'ukla_1888_staffs_potteries_waterworks',
+      'sro_d5569_1_3_wall_grange_boreholes_1890',
+      'ukla_1912_staffs_potteries_waterworks',
+      'ukla_1922_staffs_potteries_waterworks',
+      'london_gazette_32882_water_board_bill_1923',
+      'ukla_1924_staffs_potteries_water_board',
+      'london_gazette_33331_water_board_bill_1927',
+      'ukla_1928_staffs_potteries_water_board',
     ],
   },
   {
@@ -522,6 +636,14 @@ export const TIMELINE: TimelineEvent[] = [
       'london_gazette_1869_colliery_23500',
       'ia_geological_survey_1905_north_staffs',
       'potteries_adderley_green_colliery_1925',
+      'london_gazette_22680_bucknall_new_colliery_1862',
+      'london_gazette_23044_bucknall_new_colliery_1865',
+      'london_gazette_23298_bucknall_colliery_1867',
+      'london_gazette_23321_brookhouse_botteslow_1867',
+      'ia_hunt_mineral_statistics_1868',
+      'sro_d3272_5_20_2_51_bucknall_coal_lease_1870',
+      'london_gazette_23799_botteslow_tramway_bridge_1871',
+      'ia_hunt_mineral_statistics_1874',
     ],
   },
   {
@@ -539,6 +661,12 @@ export const TIMELINE: TimelineEvent[] = [
       'london_gazette_1857_hanley_burial_22069',
       'london_gazette_1859_hanley_lga_22225',
       'vch_staffs_vol8_hanley_charter',
+      'tna_ho45_6463_hanley_incorporation_1857',
+      'tna_ho45_6577_hanley_commission_peace_1858_59',
+      'tna_mh13_84_294_wedgwood_hanley_byelaws_1869',
+      'tna_mh113_10_35_ballard_hanley_sanitary_1872',
+      'ukpga_1885_redistribution_of_seats_hanley',
+      'tna_ho128_14_hanley_county_borough_1889',
     ],
   },
   {
@@ -699,6 +827,16 @@ export const TIMELINE: TimelineEvent[] = [
       'london_gazette_1905_colliery_27779',
       'tna_bt31_23980_149770',
       'thepotteries_goodwin',
+      'tna_bt31_1787_6777_ivy_house_colliery',
+      'tna_c16_1018_ivy_house_v_cox_1875',
+      'london_gazette_24175_hanley_bucknall_coal_1875',
+      'london_gazette_24587_ivy_house_winding_up_1878',
+      'tna_bt31_2554_13299_hanley_bucknall_coal',
+      'london_gazette_24833_new_hanley_bucknall_1880',
+      'london_gazette_25092_hanley_bucknall_lancaster_1882',
+      'tna_bt34_251_14734_hanley_colliery_liquidator',
+      'lancs_ddx1219_1_33_hanley_colliery_brickworks_1890',
+      'london_gazette_27720_ivy_house_strike_off_1904',
     ],
   },
   {
@@ -730,7 +868,11 @@ export const TIMELINE: TimelineEvent[] = [
     detail:
       'London Gazette statutory notice (November 1881) advertising the Longton, Adderley Green & Bucknall Railway Bill for further powers and arrangements along the Bucknall mineral corridor.',
     landmarkId: 'bucknall-northwood-station',
-    sourceIds: ['london_gazette_1881_railway_bill'],
+    sourceIds: [
+      'london_gazette_1881_railway_bill',
+      'sro_d5569_1_5_sutherland_lagbr_conveyance_1894',
+      'tna_mt6_1035_3_botteslow_junction_1901',
+    ],
   },
   {
     id: '1883-os-six-inch-staffordshire-survey',
@@ -751,6 +893,19 @@ export const TIMELINE: TimelineEvent[] = [
       'Elijah Brookes, Machinist, of 29 Abbey Road, Hanley registered Design No. 12184 (Class 1 metal goods: toasting forks) on 2 September 1884 (TNA BT 51/7/12184 / C10158607) — the earliest verified National Archives primary tradesman/resident record along the Abbey Road corridor.',
     landmarkId: '962-leek-road',
     sourceIds: ['tna_bt51_12184'],
+  },
+  {
+    id: '1889-abandoned-mine-plans-ubberley-petition',
+    year: '1889–1899',
+    era: 'Victorian',
+    title: 'Home Office Abandoned Mine Plans & Ubberley Miners’ Eight Hours Petition',
+    detail:
+      'The 1889 Home Office List of Abandoned Mines logged deposited abandonment plans for Holly Greave & Ubberley Hall, Ubberley Hall Nos. 4 & 5 Pits, Ivy House, and Moss Fields; a decade later, on 2 May 1899, Ubberley Colliery miners petitioned the House of Commons in support of the Mines (Eight Hours) Bill.',
+    landmarkId: 'lillydale-colliery',
+    sourceIds: [
+      'ia_home_office_abandoned_mines_1889',
+      'hansard_1899_05_02_ubberley_eight_hours_petition',
+    ],
   },
   {
     id: '1893-milton-junction-aluminium-bullers',
@@ -792,7 +947,11 @@ export const TIMELINE: TimelineEvent[] = [
     detail:
       'An 1895 Order in Council gazetted in The London Gazette divided Hanley into municipal wards, placing the Abbey Road / Northwood corridor within Wellington Ward.',
     landmarkId: '962-leek-road',
-    sourceIds: ['london_gazette_1895_wellington_ward'],
+    sourceIds: [
+      'london_gazette_1895_wellington_ward',
+      'tna_ho45_9899_b18902_hanley_wards_1895',
+      'london_gazette_26624_hanley_wards_1895',
+    ],
   },
   {
     id: '1895-bucknall-tramway15-parish-orders',
@@ -808,6 +967,28 @@ export const TIMELINE: TimelineEvent[] = [
       'london_gazette_1902_bucknall_caverswall_27504',
       'vch_staffs_vol8_hanley_charter',
       'vch_staffs_vol8_turnpike',
+      'tna_mt6_655_1_north_staffs_tramways_1881_94',
+      'london_gazette_25997_hanley_electric_lighting_1889',
+      'tna_mt6_826_1_potteries_light_railway_1896_98',
+      'yhl_po_pb_1_1902_2e7n258_north_staffs_tramways',
+      'london_gazette_28083_potteries_tramways_order_1907',
+    ],
+  },
+  {
+    id: '1897-bucknall-hospital-moh-reports',
+    year: '1897–1913',
+    era: 'Victorian',
+    title: 'Bucknall Hospital & Abbey Road Public Health (MOH Reports, 1897–1913)',
+    detail:
+      'Digitized Medical Officer of Health reports trace Bucknall and Abbey Road as Trent Terrace was built: the 1897 LGB smallpox ban and 159 scarlet fever removals at Bucknall Hospital, 1900–1902 Rural District school closures and 4,808 census population, the 1909 Abbey Road street disease return and 161 hospital beds, the 1910 Bucknall Ward count of 755 houses and 10 workshops, and the 1913 hospital pavilion survey (776 patients).',
+    landmarkId: 'bucknall-hospital',
+    sourceIds: [
+      'wellcome_hanley_moh_1897_b29410009',
+      'wellcome_stoke_rural_moh_1900_b30139892',
+      'wellcome_stoke_rural_moh_1902_b30139909',
+      'wellcome_hanley_moh_1909_b2941006x',
+      'wellcome_stoke_rural_moh_1910_b30139958',
+      'wellcome_stoke_moh_1913_b30139314',
     ],
   },
   {
@@ -835,7 +1016,17 @@ export const TIMELINE: TimelineEvent[] = [
     detail:
       'The London Gazette (1900) published statutory notice of Railway No. 4 under the Potteries Light Railways (Extensions) Order, proposing electric tramway infrastructure along the Hanley–Abbey Road–Bucknall approach.',
     landmarkId: 'a5009-a52-bucknall-junction',
-    sourceIds: ['london_gazette_1900_tramway'],
+    sourceIds: [
+      'london_gazette_1900_tramway',
+      'tna_mt6_973_11_pet_assignment_1900',
+      'tna_mt6_2460_5_pet_byelaws_1900_17',
+      'london_gazette_27318_potteries_light_railways_no8_1901',
+      'tna_mt6_1732_6_pet_cars_1908',
+      'tna_mt6_1951_2_potteries_light_railway_abandonment',
+      'tna_lab2_100_ic6054_pet_arbitration_1916_17',
+      'ukla_1923_potteries_tramways_light_railways',
+      'london_gazette_32770_stoke_corp_bill_1922',
+    ],
   },
   {
     id: '1900-trent-terrace-construction',
@@ -871,7 +1062,14 @@ export const TIMELINE: TimelineEvent[] = [
     detail:
       'Every hereditament on Trent Terrace recorded with owner, occupier, rent and plot number in TNA field books IR 58/79861–80011 and record plan IR 132/6/128 (Staffordshire XII.14 SE, Bucknall).',
     landmarkId: '962-leek-road',
-    sourceIds: ['tna_ir58_valuation', 'tna_ir132_plan'],
+    sourceIds: [
+      'tna_ir58_valuation',
+      'tna_ir132_plan',
+      'tna_ir132_6_126_hanley_valuation_nw',
+      'tna_ir132_6_127_hanley_valuation_sw',
+      'tna_ho45_10625_stoke_public_health_byelaws_1910',
+      'fraser_1918_representation_people_ninth_schedule',
+    ],
   },
   {
     id: '1911-bucknall-hospital-corridor',
@@ -899,6 +1097,11 @@ export const TIMELINE: TimelineEvent[] = [
       'hansard_1956_bucknall_hospital',
       'uksi_1993_2635_nsch_trust',
       'uksi_1998_2972_nsch_trust',
+      'wellcome_hanley_moh_1897_b29410009',
+      'wellcome_hanley_moh_1909_b2941006x',
+      'wellcome_stoke_moh_1913_b30139314',
+      'wellcome_stoke_moh_1939_b30139508',
+      'wellcome_stoke_moh_1963_b30139740',
     ],
   },
   {
@@ -1027,6 +1230,8 @@ export const TIMELINE: TimelineEvent[] = [
       'vch_staffs_vol8_county_borough',
       'london_gazette_1927_lockett',
       'ukla_1921_stoke_extension_act',
+      'ukla_1923_stoke_corporation_act',
+      'london_gazette_33063_stoke_city_status_1925',
     ],
   },
   {
@@ -1038,6 +1243,16 @@ export const TIMELINE: TimelineEvent[] = [
       'The London Gazette (10 April 1923, Issue 32813, p. 2696) records a Deed of Assignment dated 30 November 1922 for George Henry Dutton, "of 215, Leek-road, Abbey Hulton, Stoke-on-Trent, Potter’s Manager, formerly carrying on business as a Grocer at 81, Trent-terrace, Hanley" — establishing No. 81 as the highest attested pre-1950s house number on the terrace.',
     landmarkId: '962-leek-road',
     sourceIds: ['london_gazette_1923_dutton', 'london_gazette_1925_gould_82_abbey_road'],
+  },
+  {
+    id: '1926-bucknall-moh-sanitation-sandholes',
+    year: '1926',
+    era: 'Interwar & WWII',
+    title: 'Bucknall Sandholes Refuse Tip, Sanitation & Infant Welfare Centre (1926 MOH)',
+    detail:
+      'Stoke-on-Trent’s 1926 Medical Officer of Health report documents 616 refuse loads tipped at Bucknall Sandholes, rural cesspit-emptying intervals, attendances at the Bucknall Infant Welfare Centre, and a local scarlet fever attack rate of 2.26 per 1,000.',
+    landmarkId: 'bucknall-hospital',
+    sourceIds: ['wellcome_stoke_moh_1926_b30139429'],
   },
   {
     id: '1930-council-repairs-tender',
@@ -1161,6 +1376,21 @@ export const TIMELINE: TimelineEvent[] = [
     ],
   },
   {
+    id: '1936-river-trent-catchment-board',
+    year: '1936–1964',
+    era: 'Interwar & WWII',
+    title: 'River Trent Catchment Board, 1951 Act & Bucknall Mill Stream Jurisdiction',
+    detail:
+      'Statutory map variations in 1936 (Strongford Bridge to Stoke Aqueduct) and 6 November 1956 (Norton-in-the-Moors to Stoke Aqueduct, explicitly naming the mill stream at Bucknall), together with the Trent River Board Act 1951 and 1954–1964 MHLG pollution files, brought the upper Trent through Bucknall under formal main-river regulation.',
+    landmarkId: 'river-trent-bucknall-park',
+    sourceIds: [
+      'london_gazette_34315_trent_catchment_1936',
+      'ukla_1951_trent_river_board_act',
+      'london_gazette_40919_trent_river_board_bucknall_1956',
+      'tna_hlg50_2697_trent_pollution_1954_64',
+    ],
+  },
+  {
     id: '1937-lord-mayor-timmis',
     year: '1937–1939',
     era: 'Interwar & WWII',
@@ -1173,6 +1403,19 @@ export const TIMELINE: TimelineEvent[] = [
       'thepotteries_timmis',
       'tna_d4452_1_9',
       'wellcome_longton_hospital_1938',
+    ],
+  },
+  {
+    id: '1938-hanley-mining-subsidence-debates',
+    year: '1938–1939',
+    era: 'Interwar & WWII',
+    title: 'Commons Debates on Hanley & Stoke-on-Trent Mining Subsidence',
+    detail:
+      'Parliamentary debates on the Coal Bill (8 February 1938) and Mining Subsidence Bill (17 February 1939) highlighted acute coal-mining subsidence across Hanley and Stoke-on-Trent, citing the £60,000 replacement cost of Hanley High School and damage to Fenton sewage works.',
+    landmarkId: 'hanley-bucknall-colliery',
+    sourceIds: [
+      'hansard_1938_02_08_coal_bill_mining_subsidence',
+      'hansard_1939_02_17_mining_subsidence_hanley_high_school',
     ],
   },
   {
@@ -1198,6 +1441,29 @@ export const TIMELINE: TimelineEvent[] = [
       'tna_t336_18_86',
       'london_gazette_1941_stanier_35095',
       'london_gazette_1941_meiklejohn_35111',
+      'wellcome_stoke_moh_1939_b30139508',
+      'tna_ho187_534_nfs_area25_wartime',
+    ],
+  },
+  {
+    id: '1940-mossfield-colliery-explosion-inquiry',
+    year: '1940',
+    era: 'Interwar & WWII',
+    title: 'Mossfield Colliery Explosion Inquiry & June 1940 Hanley Air Raid',
+    detail:
+      'Following the 21 March 1940 Mossfield Colliery explosion, HM Chief Inspector of Mines F. H. Wynne conducted a formal public inquiry at Hanley Town Hall (TNA POWE 8/1053–1060, POWE 26/892, Parliamentary Archives Command Paper & Commons statements); three months later, TNA HO 199/155 logged the 25/26 June 1940 wartime air raid on Hanley and Stoke-on-Trent.',
+    landmarkId: 'lillydale-colliery',
+    sourceIds: [
+      'hansard_1940_03_21_mossfield_colliery_explosion',
+      'hansard_1940_04_16_mossfield_inquiry_hanley_town_hall',
+      'tna_powe26_892_mossfield_inquiry_1940',
+      'tna_powe8_1053_mossfield_interim_1940',
+      'tna_powe8_1054_mossfield_proceedings_1940',
+      'tna_powe8_1055_mossfield_fireman_1940',
+      'tna_powe8_1058_mossfield_exploder_test_1940',
+      'tna_powe8_1060_mossfield_chief_inspector_1940',
+      'yhl_po_jo_10_10_1236_1068_mossfield_cmd_1940',
+      'tna_ho199_155_hanley_stoke_raid_1940',
     ],
   },
   {
@@ -1246,7 +1512,7 @@ export const TIMELINE: TimelineEvent[] = [
     detail:
       'A German bomb fell in a field to the rear of Heath House Lane immediately north of Trent Terrace on 23 August 1942, as recorded in Staffordshire Past Track 21244 alongside David Salt’s attributed recollection of sheltering in an Anderson shelter and local belief that the aircraft was aiming for the British Aluminium Works at Milton.',
     landmarkId: 'heath-house-1942-bomb',
-    sourceIds: ['pasttrack_21244'],
+    sourceIds: ['pasttrack_21244', 'tna_ho192_944_stoke_air_raid_1942'],
   },
   {
     id: '1946-timmis-obe',
@@ -1266,7 +1532,11 @@ export const TIMELINE: TimelineEvent[] = [
     detail:
       'Following the Fire Services Act 1947 transfer from the wartime National Fire Service back to local authorities, Home Office file TNA HO 187/1671 (1947–1949) documents the post-war establishment, management, and mutual reinforcement schemes of the Stoke-on-Trent County Borough Fire Brigade.',
     landmarkId: 'bucknall-war-memorial',
-    sourceIds: ['tna_ho187_1671'],
+    sourceIds: [
+      'tna_ho187_1671',
+      'tna_ho207_1146_release_requisitioned_1945_52',
+      'tna_coal35_165_botteslow_small_mine_1947',
+    ],
   },
   {
     id: '1948-a52-bridge-sawmills-sidings',
@@ -1303,6 +1573,8 @@ export const TIMELINE: TimelineEvent[] = [
       'london_gazette_1966_railway_44132',
       'tna_an155_182',
       'tna_an155_334',
+      'tna_coal74_8190_mossfield_scraper_1954',
+      'tna_os69_10486_ubberley_triangulation',
     ],
   },
   {
@@ -1389,6 +1661,20 @@ export const TIMELINE: TimelineEvent[] = [
       'pasttrack_35675',
       'pasttrack_38374',
       'commons_brooksbank_1962',
+    ],
+  },
+  {
+    id: '1959-water-board-tenders-bucknall-chest-ward',
+    year: '1959–1963',
+    era: 'Post-War',
+    title: 'Water Board Pipe Tenders & Bucknall Hospital Pneumoconiosis Chest Ward',
+    detail:
+      'Commons questions in April 1959 and June 1960 scrutinised Staffordshire Potteries Water Board cast-iron pipe tenders, while Stoke-on-Trent’s 1963 MOH report recorded Bucknall Hospital’s post-war transition with a 32-bed adult Chest Ward treating pneumoconiosis complications.',
+    landmarkId: 'bucknall-hospital',
+    sourceIds: [
+      'hansard_1959_04_14_water_board_cast_iron_pipes',
+      'hansard_1960_06_19_water_board_tenders',
+      'wellcome_stoke_moh_1963_b30139740',
     ],
   },
   {

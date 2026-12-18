@@ -507,6 +507,13 @@ export const TIMELINE_SPATIAL_LAYERS: Readonly<Record<TimelineEraFilter, Timelin
         yPercent: 52,
         labelPlacement: 'left',
       },
+      {
+        landmarkId: 'brookhouse-lane-farmhouse-bucknall',
+        label: 'Botteslow / Brookhouse',
+        xPercent: 80,
+        yPercent: 58,
+        labelPlacement: 'left',
+      },
     ],
     mapHandoff: {
       base: 'osm',
@@ -805,6 +812,20 @@ export const TIMELINE_SPATIAL_LAYERS: Readonly<Record<TimelineEraFilter, Timelin
         xPercent: 24,
         yPercent: 72,
         labelPlacement: 'right',
+      },
+      {
+        landmarkId: 'abbey-lane-colliery-ground-1964',
+        label: 'Abbey Ln / Waterworks',
+        xPercent: 58,
+        yPercent: 40,
+        labelPlacement: 'right',
+      },
+      {
+        landmarkId: 'bucknall-hospital',
+        label: 'Bucknall Hosp',
+        xPercent: 78,
+        yPercent: 38,
+        labelPlacement: 'left',
       },
     ],
     pinsByMapFile: {
@@ -1210,6 +1231,34 @@ export const TIMELINE_SPATIAL_LAYERS: Readonly<Record<TimelineEraFilter, Timelin
         yPercent: 16,
         labelPlacement: 'right',
       },
+      {
+        landmarkId: 'bucknall-hospital',
+        label: 'Bucknall Hosp',
+        xPercent: 80,
+        yPercent: 36,
+        labelPlacement: 'left',
+      },
+      {
+        landmarkId: 'river-trent-bucknall-park',
+        label: 'River Trent',
+        xPercent: 50,
+        yPercent: 64,
+        labelPlacement: 'left',
+      },
+      {
+        landmarkId: 'hanley-bucknall-colliery',
+        label: 'Hanley Colliery',
+        xPercent: 58,
+        yPercent: 34,
+        labelPlacement: 'right',
+      },
+      {
+        landmarkId: 'lillydale-colliery',
+        label: 'Mossfield / Ubberley',
+        xPercent: 68,
+        yPercent: 68,
+        labelPlacement: 'top',
+      },
     ],
     pinsByMapFile: {
       'nls_1937_1961_os_25k_first_series_sj84_sj94_corridor.png': [
@@ -1366,6 +1415,13 @@ export const TIMELINE_SPATIAL_LAYERS: Readonly<Record<TimelineEraFilter, Timelin
         label: 'Bentilee / Ubberley',
         xPercent: 82,
         yPercent: 68,
+        labelPlacement: 'left',
+      },
+      {
+        landmarkId: 'bucknall-hospital',
+        label: 'Bucknall Hosp',
+        xPercent: 80,
+        yPercent: 46,
         labelPlacement: 'left',
       },
     ],
