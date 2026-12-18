@@ -63,7 +63,14 @@ export interface SecondaryTabPanelsProps {
   onSelectTerraceBay: (house: string, options?: { replace?: boolean }) => void;
   onNavigateFromTerrace: (target: { tab: TabId; item?: string | null; q?: string | null }) => void;
   onInspectHouseFromPrices: (house: string) => void;
-  onNavigateFromSources: (target: { tab: TabId; item?: string | null; q?: string | null }) => void;
+  onNavigateFromSources: (target: {
+    tab: TabId;
+    item?: string | null;
+    storyId?: string | null;
+    img?: string | null;
+    comparePairId?: string | null;
+    q?: string | null;
+  }) => void;
   onJumpToMapLandmark: (landmarkId: string) => void;
   onJumpToCompare: (pairId: string) => void;
 }

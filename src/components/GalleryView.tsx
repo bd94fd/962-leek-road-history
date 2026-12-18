@@ -21,6 +21,7 @@ import {
 } from 'react';
 import { COMPARISON_PAIRS, findComparisonForFile } from '../data/comparisonPairs';
 import { GALLERY_ITEMS } from '../data/galleryData';
+import { LANDMARK_INDEX_BY_ID } from '../data/landmarkIndex';
 import type { GalleryCategory, GalleryItem } from '../data/types';
 import { useFocusTrap } from '../hooks/useFocusTrap';
 import { useTabSearchQuerySync } from '../hooks/useTabSearchQuerySync';
@@ -42,7 +43,7 @@ import {
   getLicenceShortBadge,
   getLicenceTier,
   isDecadeCompatibleWithEra,
-  LANDMARK_BY_GALLERY_FILE,
+  LANDMARKS_BY_GALLERY_FILE,
   LICENCE_TIER_OPTIONS,
   type LicenceTier,
   matchesGalleryEra,
@@ -172,6 +173,7 @@ const GalleryView = memo(function GalleryView({
     if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return false;
     return window.matchMedia('(max-width: 639px)').matches;
   });
+  const [openMapPickerFile, setOpenMapPickerFile] = useState<string | null>(null);
 
   useEffect(() => {
     if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return;
@@ -337,7 +339,7 @@ const GalleryView = memo(function GalleryView({
   }, []);
 
   const georeferencedCount = useMemo(
-    () => GALLERY_ITEMS.filter((item) => LANDMARK_BY_GALLERY_FILE.has(item.file)).length,
+    () => GALLERY_ITEMS.filter((item) => LANDMARKS_BY_GALLERY_FILE.has(item.file)).length,
     []
   );
 
@@ -360,7 +362,7 @@ const GalleryView = memo(function GalleryView({
         return false;
       }
       if (licenceTier !== 'All' && getLicenceTier(item.license) !== licenceTier) return false;
-      if (geoOnly && !LANDMARK_BY_GALLERY_FILE.has(item.file)) return false;
+      if (geoOnly && !LANDMARKS_BY_GALLERY_FILE.has(item.file)) return false;
       if (savedOnly && !plateSet.has(item.file)) return false;
       return matchesGalleryQuery(item, q);
     });
@@ -995,7 +997,8 @@ const GalleryView = memo(function GalleryView({
               const useMatte = shouldUseArchivalMatte(item.variant, 4 / 3);
               const captionId = `${galleryId}-caption-${idx}`;
               const comparisonPair = findComparisonForFile(item.file);
-              const landmarkId = LANDMARK_BY_GALLERY_FILE.get(item.file);
+              const landmarkIds = LANDMARKS_BY_GALLERY_FILE.get(item.file) ?? [];
+              const isMapPickerOpen = openMapPickerFile === item.file;
               const licenceBadge = getLicenceShortBadge(item.license);
               return (
                 <figure
@@ -1097,13 +1100,13 @@ const GalleryView = memo(function GalleryView({
                             <span>Compare</span>
                           </button>
                         )}
-                        {landmarkId && onJumpToMap && (
+                        {landmarkIds.length === 1 && onJumpToMap && (
                           <button
                             type="button"
                             aria-label="View on map"
                             onClick={(e) => {
                               e.stopPropagation();
-                              onJumpToMap(landmarkId);
+                              onJumpToMap(landmarkIds[0]);
                             }}
                             className="inline-flex items-center gap-1 px-2 py-1 min-h-[44px] sm:min-h-[30px] rounded-md bg-[#1F4E5F]/10 text-[#1F4E5F] border border-[#1F4E5F]/75 hover:bg-[#1F4E5F] hover:text-white text-xs font-semibold whitespace-nowrap cursor-pointer transition-colors"
                           >
@@ -1111,7 +1114,38 @@ const GalleryView = memo(function GalleryView({
                             <span>Map</span>
                           </button>
                         )}
-                        {!comparisonPair && !(landmarkId && onJumpToMap) && (
+                        {landmarkIds.length > 1 && onJumpToMap && (
+                          <div className="relative">
+                            <button
+                              type="button"
+                              aria-expanded={isMapPickerOpen}
+                              aria-label={`Map (${landmarkIds.length}) — choose a linked landmark`}
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                setOpenMapPickerFile((prev) =>
+                                  prev === item.file ? null : item.file
+                                );
+                              }}
+                              onKeyDown={(e) => {
+                                if (e.key === 'Escape' && isMapPickerOpen) {
+                                  e.stopPropagation();
+                                  setOpenMapPickerFile(null);
+                                }
+                              }}
+                              className="inline-flex items-center gap-1 px-2 py-1 min-h-[44px] sm:min-h-[30px] rounded-md bg-[#1F4E5F]/10 text-[#1F4E5F] border border-[#1F4E5F]/75 hover:bg-[#1F4E5F] hover:text-white text-xs font-semibold whitespace-nowrap cursor-pointer transition-colors"
+                            >
+                              <MapPin className="w-3 h-3 shrink-0" aria-hidden="true" />
+                              <span>Map ({landmarkIds.length})</span>
+                              <ChevronDown
+                                className={`w-3 h-3 shrink-0 transition-transform ${
+                                  isMapPickerOpen ? 'rotate-180' : ''
+                                }`}
+                                aria-hidden="true"
+                              />
+                            </button>
+                          </div>
+                        )}
+                        {!comparisonPair && !(landmarkIds.length > 0 && onJumpToMap) && (
                           <span
                             aria-hidden="true"
                             className="ml-auto inline-flex items-center gap-1 text-xs font-medium text-ink-secondary group-hover:text-potteries-brick transition-colors pointer-events-none"
@@ -1119,6 +1153,32 @@ const GalleryView = memo(function GalleryView({
                             <span>View plate</span>
                           </span>
                         )}
+                      </div>
+                    )}
+                    {!isPrinting && isMapPickerOpen && landmarkIds.length > 1 && onJumpToMap && (
+                      <div
+                        data-testid="gallery-multi-landmark-picker"
+                        className="print-hidden relative z-10 mt-1.5 pt-2 border-t border-border-hairline/70 flex flex-wrap gap-1.5"
+                      >
+                        {landmarkIds.map((lmId) => {
+                          const shortTitle = LANDMARK_INDEX_BY_ID.get(lmId)?.shortTitle ?? lmId;
+                          return (
+                            <button
+                              key={lmId}
+                              type="button"
+                              aria-label={`View ${shortTitle} on map`}
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                setOpenMapPickerFile(null);
+                                onJumpToMap(lmId);
+                              }}
+                              className="inline-flex items-center gap-1 px-2 py-1 min-h-[44px] sm:min-h-[30px] rounded-md bg-[#1F4E5F]/10 text-[#1F4E5F] border border-[#1F4E5F]/75 hover:bg-[#1F4E5F] hover:text-white text-xs font-semibold cursor-pointer transition-colors"
+                            >
+                              <MapPin className="w-3 h-3 shrink-0" aria-hidden="true" />
+                              <span>{shortTitle}</span>
+                            </button>
+                          );
+                        })}
                       </div>
                     )}
                   </figcaption>

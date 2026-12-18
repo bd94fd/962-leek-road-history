@@ -1,9 +1,11 @@
-import { cleanup, render, screen } from '@testing-library/react';
+import { cleanup, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { AudioTourMiniPlayer } from '../components/AudioTourMiniPlayer';
 import ChecklistTab from '../components/ChecklistTab';
 import { CitationList } from '../components/CitationList';
+import GalleryView from '../components/GalleryView';
+import { LightboxModal } from '../components/LightboxModal';
 import PricesTab from '../components/PricesTab';
 import ResidentsTab from '../components/ResidentsTab';
 import { SourceNavigationContext } from '../components/SourceNavigationContext';
@@ -11,7 +13,7 @@ import SourcesTab from '../components/SourcesTab';
 import TerraceTab from '../components/TerraceTab';
 import { AudioTourProvider, useAudioTour } from '../contexts/AudioTourContext';
 import { EXCLUDED_HOMONYMS } from '../data/checklistData';
-import { GALLERY_ITEMS } from '../data/galleryData';
+import { GALLERY_BY_FILE, GALLERY_ITEMS } from '../data/galleryData';
 import { LANDMARK_INDEX_BY_ID } from '../data/landmarkIndex';
 import { ENRICHED_LOCAL_STORIES } from '../data/localStories';
 import { searchArchive } from '../utils/archiveSearch';
@@ -198,11 +200,11 @@ describe('Wave 40 — Archive Discoverability & Deep-Link Hardening', () => {
     expect(options.some((o) => o.value === 'Staffordshire Past Track')).toBe(true);
   });
 
-  it('Part 5: ChecklistTab renders Excluded Homonyms with focus handoff and full repository names', async () => {
+  it('Part 5: ChecklistTab renders Excluded Homonyms with focus handoff, readable text-copy-secondary prose, and text-base headings', async () => {
     const user = userEvent.setup();
     const targetHomonym = EXCLUDED_HOMONYMS[0];
     const targetId = getExcludedHomonymRecordId(targetHomonym.name);
-    render(<ChecklistTab focusedItemId={targetId} focusRequestNonce={1} />);
+    const { container } = render(<ChecklistTab focusedItemId={targetId} focusRequestNonce={1} />);
 
     expect(screen.getAllByText(/Excluded Homonyms \(33\)/i).length).toBeGreaterThan(0);
     expect(screen.getByText(targetHomonym.name)).toBeTruthy();
@@ -210,6 +212,26 @@ describe('Wave 40 — Archive Discoverability & Deep-Link Hardening', () => {
     const homonymsChip = screen.getByRole('button', { name: /Excluded Homonyms \(33\)/i });
     await user.click(homonymsChip);
     expect(screen.getByText(targetHomonym.name)).toBeTruthy();
+
+    const intro = screen.getByText(/Same-named places and streets elsewhere in England/i);
+    expect(intro.className).toContain('text-copy-secondary');
+    expect(intro.className).toContain('max-w-[65ch]');
+    expect(intro.className).not.toContain('text-xs');
+
+    const cards = EXCLUDED_HOMONYMS.map((homonym) =>
+      container.querySelector<HTMLElement>(
+        `article[data-record-id="${getExcludedHomonymRecordId(homonym.name)}"]`
+      )
+    );
+    expect(cards).toHaveLength(EXCLUDED_HOMONYMS.length);
+    for (const card of cards) {
+      expect(card).toBeTruthy();
+      const heading = card?.querySelector('h4');
+      const reason = card?.querySelector('p');
+      expect(heading?.className).toContain('text-base');
+      expect(reason?.className).toContain('text-copy-secondary');
+      expect(reason?.className).not.toContain('text-xs');
+    }
   });
 
   it('Part 6: SourceNavigationContext wires CitationList Inspect in Sources and SourcesTab renders Cited by pills', async () => {
@@ -270,5 +292,126 @@ describe('Wave 40 — Archive Discoverability & Deep-Link Hardening', () => {
       </AudioTourProvider>
     );
     expect(screen.getByRole('button', { name: 'Start audio' })).toBeTruthy();
+  });
+
+  it('Wave 46: indexes all 26 restored zero-backlink sources and forwards comparePairId and q from SourcesTab', async () => {
+    const user = userEvent.setup();
+    const backlinks = getSourceBacklinkIndex();
+
+    const restoredSourceIds = [
+      'he_listed_1290918',
+      'he_listed_1297963',
+      'brownfield_0363',
+      'findmypast_proctor',
+      'iwm_memorial_13561_nsr_arch',
+      'smg_1919_st_pauls_railwaymen',
+      'bho_vch_botteslow',
+      'sro_d3098_14_46',
+    ];
+    for (const sid of restoredSourceIds) {
+      expect(
+        (backlinks.get(sid) ?? []).length,
+        `Expected restored source ${sid} to have at least one backlink`
+      ).toBeGreaterThan(0);
+    }
+
+    // Verify Compare backlinks exist and carry comparePairId
+    const compareEntry = Array.from(backlinks.entries()).find(([, links]) =>
+      links.some((l) => Boolean(l.comparePairId))
+    );
+    expect(compareEntry).toBeDefined();
+
+    // Verify Archive backlinks exist and carry q
+    const archiveLinks = backlinks.get('bho_vch_botteslow') ?? [];
+    expect(archiveLinks.some((l) => l.section === 'Archive' && Boolean(l.q))).toBe(true);
+
+    // Clicking an Archive pill in SourcesTab forwards q to onNavigateTab
+    const onNavigateTab = vi.fn();
+    render(<SourcesTab initialQuery="bho_vch_botteslow" onNavigateTab={onNavigateTab} />);
+    const archivePill = await screen.findByRole('button', { name: /Archive/i });
+    await user.click(archivePill);
+    expect(onNavigateTab).toHaveBeenCalledWith(
+      expect.objectContaining({
+        tab: 'sources',
+        q: expect.any(String),
+      })
+    );
+    cleanup();
+
+    // Clicking a Compare pill in SourcesTab forwards comparePairId to onNavigateTab
+    const onNavigateCompare = vi.fn();
+    const compareSourceId = compareEntry?.[0] ?? '';
+    render(<SourcesTab initialQuery={compareSourceId} onNavigateTab={onNavigateCompare} />);
+    await screen.findByText(/Cited by \(/i);
+    const moreBtn = screen.queryByRole('button', { name: /^\+\d+ more$/i });
+    if (moreBtn) {
+      await user.click(moreBtn);
+    }
+    const comparePill = await screen.findByRole('button', { name: /^Compare /i });
+    await user.click(comparePill);
+    expect(onNavigateCompare).toHaveBeenCalledWith(
+      expect.objectContaining({
+        tab: 'gallery',
+        comparePairId: expect.any(String),
+      })
+    );
+  });
+
+  it('Wave 46: maps all 4 site-specific Archive Records and exposes all 4 landmarks for coal_mine_entries_2026.png in Gallery and Lightbox', async () => {
+    const user = userEvent.setup();
+    expect(LANDMARKS_BY_GALLERY_FILE.get('tna_ir132_6_bucknall.png')).toContain('962-leek-road');
+    expect(LANDMARKS_BY_GALLERY_FILE.get('michelin_1938_mayor_timmis.png')).toContain(
+      '962-leek-road'
+    );
+    expect(LANDMARKS_BY_GALLERY_FILE.get('potteries_1907_james_moss_milton_advert.jpg')).toContain(
+      'milton-crossroads-caldon-canal'
+    );
+    expect(
+      LANDMARKS_BY_GALLERY_FILE.get('potteries_1909_british_aluminium_milton_advert.jpg')
+    ).toContain('milton-crossroads-caldon-canal');
+
+    const coalPlate = GALLERY_BY_FILE.get('coal_mine_entries_2026.png');
+    expect(coalPlate).toBeDefined();
+    const coalLandmarks = LANDMARKS_BY_GALLERY_FILE.get('coal_mine_entries_2026.png') ?? [];
+    expect(coalLandmarks.length).toBe(4);
+
+    // GalleryView exposes multi-landmark picker for coal_mine_entries_2026.png
+    const onJumpToMap = vi.fn();
+    render(
+      <GalleryView
+        initialQuery="coal_mine_entries_2026.png"
+        onSelectImage={vi.fn()}
+        onJumpToMap={onJumpToMap}
+      />
+    );
+    const pickerTrigger = screen.getByRole('button', {
+      name: /^Map \(4\) — choose a linked landmark$/i,
+    });
+    await user.click(pickerTrigger);
+    const picker = screen.getByTestId('gallery-multi-landmark-picker');
+    const lmButtons = within(picker).getAllByRole('button');
+    expect(lmButtons).toHaveLength(4);
+    await user.click(lmButtons[1]);
+    expect(onJumpToMap).toHaveBeenCalledWith(coalLandmarks[1]);
+    cleanup();
+
+    // LightboxModal renders all 4 landmark chips and jumps to each selected landmark
+    const onViewOnMap = vi.fn();
+    render(
+      <LightboxModal
+        item={coalPlate ?? null}
+        items={GALLERY_ITEMS}
+        onViewOnMap={onViewOnMap}
+        onClose={vi.fn()}
+      />
+    );
+    for (const lmId of coalLandmarks) {
+      const shortTitle = LANDMARK_INDEX_BY_ID.get(lmId)?.shortTitle ?? lmId;
+      const chip = screen.getByRole('button', { name: `View ${shortTitle} on map` });
+      expect(chip).toBeTruthy();
+    }
+    const thirdShortTitle = LANDMARK_INDEX_BY_ID.get(coalLandmarks[2])?.shortTitle ?? '';
+    await user.click(screen.getByRole('button', { name: `View ${thirdShortTitle} on map` }));
+    expect(onViewOnMap).toHaveBeenCalledWith(coalLandmarks[2]);
   });
 });

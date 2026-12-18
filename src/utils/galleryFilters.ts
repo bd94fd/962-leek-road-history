@@ -220,20 +220,6 @@ export const LANDMARKS_BY_GALLERY_FILE: ReadonlyMap<string, readonly string[]> =
 })();
 
 /**
- * Reverse lookup mapping any gallery filename referenced by `LANDMARK_INDEX`
- * (primary `imageFile` or `secondaryImageFiles`) to its primary landmark ID.
- */
-export const LANDMARK_BY_GALLERY_FILE: ReadonlyMap<string, string> = (() => {
-  const map = new Map<string, string>();
-  for (const [file, ids] of LANDMARKS_BY_GALLERY_FILE.entries()) {
-    if (ids[0]) {
-      map.set(file, ids[0]);
-    }
-  }
-  return map;
-})();
-
-/**
  * Sorts a copy of gallery items according to the selected sort order.
  */
 export function sortGalleryItems(

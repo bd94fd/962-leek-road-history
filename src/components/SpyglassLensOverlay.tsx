@@ -277,6 +277,9 @@ export function SpyglassLensOverlay({
 
   const handleKeyDown = useCallback(
     (event: ReactKeyboardEvent<HTMLDivElement>) => {
+      if (event.ctrlKey || event.metaKey || event.altKey) {
+        return;
+      }
       const current = pendingRef.current;
       let next: SpyglassLensCoords | null = null;
       if (event.key === 'ArrowLeft') {

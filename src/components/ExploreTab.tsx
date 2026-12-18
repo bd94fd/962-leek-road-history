@@ -1035,7 +1035,7 @@ export default function ExploreTab({
       <section
         ref={storiesSectionRef}
         aria-labelledby="local-stories-heading"
-        className="space-y-4"
+        className="scroll-mt-20 space-y-4"
       >
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
           <div>

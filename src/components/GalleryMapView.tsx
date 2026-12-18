@@ -598,7 +598,7 @@ export default function GalleryMapView({
                   key={plate.file}
                   type="button"
                   onClick={() => onSelectImage(plate, selectedGroup.plates)}
-                  className="w-full text-left flex items-start gap-2.5 p-2 min-h-[44px] rounded-xl border border-border-hairline bg-white hover:border-potteries-brick hover:bg-paper-bg cursor-pointer transition-colors"
+                  className="w-full text-left flex items-start gap-2.5 p-2 min-h-[44px] rounded-xl border border-control-border bg-white hover:border-potteries-brick hover:bg-paper-bg cursor-pointer transition-colors"
                 >
                   <span className="w-16 h-12 rounded-lg overflow-hidden bg-surface-muted shrink-0 block">
                     <ResponsivePicture

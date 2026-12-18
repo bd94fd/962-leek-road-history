@@ -1315,7 +1315,7 @@ export default function ChecklistTab({
                     <h3 className="text-base font-semibold text-ink-primary">
                       Excluded Homonyms ({filteredHomonyms.length})
                     </h3>
-                    <p className="text-xs text-ink-secondary">
+                    <p className="text-copy-secondary text-ink-secondary max-w-[65ch]">
                       Same-named places and streets elsewhere in England ruled out during archive
                       verification so they are never conflated with Trent Terrace, Bucknall.
                     </p>
@@ -1330,7 +1330,7 @@ export default function ChecklistTab({
                         key={recordId}
                         data-record-id={recordId}
                         tabIndex={-1}
-                        className={`scroll-target-record rounded-xl border p-3.5 space-y-1.5 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-brick ${
+                        className={`scroll-target-record rounded-xl border p-4 space-y-2 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-brick ${
                           isFocused
                             ? 'bg-potteries-brick/10 border-potteries-brick ring-2 ring-potteries-brick'
                             : 'bg-white border-control-border border-l-4 border-l-border-interactive'
@@ -1345,8 +1345,8 @@ export default function ChecklistTab({
                             {homonym.postcode ? ` · ${homonym.postcode}` : ''}
                           </span>
                         </div>
-                        <h4 className="text-sm font-semibold text-ink-primary">{homonym.name}</h4>
-                        <p className="text-xs text-ink-secondary">{homonym.reason}</p>
+                        <h4 className="text-base font-semibold text-ink-primary">{homonym.name}</h4>
+                        <p className="text-copy-secondary text-ink-secondary">{homonym.reason}</p>
                       </article>
                     );
                   })}

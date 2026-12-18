@@ -277,6 +277,31 @@ describe('Wave 30 — Historic Map & Walking Trail Parity', () => {
     fireEvent.keyDown(handle, { key: '+' });
     expect(onCommit).toHaveBeenLastCalledWith(expect.objectContaining({ radius: 135 }));
 
+    fireEvent.keyDown(handle, { key: '+', shiftKey: true });
+    expect(onCommit).toHaveBeenLastCalledWith(expect.objectContaining({ radius: 150 }));
+
+    fireEvent.keyDown(handle, { key: '_', shiftKey: true });
+    expect(onCommit).toHaveBeenLastCalledWith(expect.objectContaining({ radius: 135 }));
+
+    // Modifier-key browser zoom & history navigation shortcuts must pass through uncancelled
+    onCommit.mockClear();
+    onLiveChange.mockClear();
+    const passthroughCombos: KeyboardEventInit[] = [
+      { key: '+', ctrlKey: true, cancelable: true },
+      { key: '=', ctrlKey: true, cancelable: true },
+      { key: '-', ctrlKey: true, cancelable: true },
+      { key: '+', metaKey: true, cancelable: true },
+      { key: '-', metaKey: true, cancelable: true },
+      { key: 'ArrowLeft', altKey: true, cancelable: true },
+    ];
+    for (const init of passthroughCombos) {
+      const evt = new KeyboardEvent('keydown', { ...init, bubbles: true });
+      handle.dispatchEvent(evt);
+      expect(evt.defaultPrevented).toBe(false);
+    }
+    expect(onCommit).not.toHaveBeenCalled();
+    expect(onLiveChange).not.toHaveBeenCalled();
+
     const pillsRow = screen.getByTestId('spyglass-overlay-pills');
     expect(pillsRow.className).toContain('hidden');
     expect(pillsRow.className).toContain('sm:flex');
