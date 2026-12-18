@@ -5759,7 +5759,9 @@ function HistoricMapTab({
                 </p>
               ) : (
                 filteredStatutoryHeritage.map((rec) => {
-                  const targetLandmark = LANDMARK_BY_ID.get(rec.landmarkId);
+                  const targetLandmark = rec.landmarkId
+                    ? LANDMARK_BY_ID.get(rec.landmarkId)
+                    : undefined;
                   const recordId = `statutory-heritage-${rec.id}`;
                   const isFocused = focusedItemId === recordId;
                   return (

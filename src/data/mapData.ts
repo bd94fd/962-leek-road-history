@@ -269,8 +269,8 @@ export const LOCAL_MAP_PLATES: Readonly<Record<LocalMapPlate['layerId'], LocalMa
     label: '1902 Bucknall Hospital Architectural Block Plan (Wellcome V0047600)',
     imageFile: 'commons_1902_bucknall_hospital_plan_wellcome_v0047600.jpg',
     bounds: [
-      [53.03017, -2.13514],
-      [53.03143, -2.13246],
+      [53.027, -2.1368],
+      [53.0298, -2.132],
     ],
   },
 };
@@ -685,7 +685,6 @@ const RAW_MAP_LANDMARKS: readonly RawMapLandmark[] = [
       'tna_an155_334',
       'london_gazette_1853_biddulph_21496',
       'london_gazette_1903_railway_27619',
-      'london_gazette_1966_railway_44132',
       'ia_handbook_stations_1956',
       'hansard_2021_stoke_leek_rail',
       'commons_brooksbank_1962',
@@ -798,6 +797,7 @@ const RAW_MAP_LANDMARKS: readonly RawMapLandmark[] = [
       'london_gazette_1949_colliery_38763',
       'london_gazette_1953_colliery_39928',
       'london_gazette_1955_colliery_40662',
+      'london_gazette_1966_railway_44132',
       'ia_geological_survey_1905_north_staffs',
       'potteries_adderley_green_colliery_1925',
       'commons_geograph_331953',
@@ -1018,10 +1018,15 @@ const RAW_MAP_LANDMARKS: readonly RawMapLandmark[] = [
     title: 'The New Finney Gardens Public House (Bucknall Road)',
     category: 'Civic & Heritage',
     isCoreLandmark: false,
-    era: '2010 (Geograph 1878497)',
+    era: '2010 & 2014 (Geograph 1878497 / 4068620)',
     summary:
       'Roadside public house on Bucknall Road preserving the historic Finney Gardens name immediately south of Bucknall & Northwood Station.',
-    sourceIds: ['commons_new_finney_gardens_2010', 'thepotteries_hanley_bucknall'],
+    sourceIds: [
+      'nls_os_maps',
+      'commons_new_finney_gardens_2010',
+      'commons_geograph_4068620',
+      'thepotteries_hanley_bucknall',
+    ],
   },
   {
     id: 'werrington-road-a52-finney',
@@ -1051,7 +1056,11 @@ const RAW_MAP_LANDMARKS: readonly RawMapLandmark[] = [
     era: '3 Sep 2024',
     summary:
       'Drone aerial view of Bucknall Park Pond and surrounding woodland on the eastern flank of the Bucknall corridor (CC BY-SA 4.0).',
-    sourceIds: ['commons_bucknall_park_pond_2024', 'thepotteries_hanley_bucknall'],
+    sourceIds: [
+      'ea_flood_warning',
+      'commons_bucknall_park_pond_2024',
+      'thepotteries_hanley_bucknall',
+    ],
   },
   {
     id: 'river-trent-bucknall-park',
@@ -1140,8 +1149,8 @@ const RAW_MAP_LANDMARKS: readonly RawMapLandmark[] = [
     isCoreLandmark: false,
     era: 'October 1964',
     summary:
-      'October 1964 Bert Bentley street photograph of Holdcroft Road immediately west of the Leek Road / Trent Terrace corridor (Past Track 38887).',
-    sourceIds: ['pasttrack_38889_38886'],
+      'October 1964 Bert Bentley street photograph looking north along Holdcroft Road from the corner of Cliveden Road in Bucknall (Past Track 38887, SD1480/191-17).',
+    sourceIds: ['pasttrack_38887', 'pasttrack_38889_38886'],
   },
   {
     id: 'across-trent-valley-ridge',
@@ -1184,7 +1193,6 @@ const RAW_MAP_LANDMARKS: readonly RawMapLandmark[] = [
       'london_gazette_1951_longton_rd_310',
       'london_gazette_1955_dividy_rd_409',
       'london_gazette_1966_gladwyn_st_25',
-      'london_gazette_1975_tanners_rd_23',
       'london_gazette_1985_traffic_schedule',
       'london_gazette_1986_traffic_schedule',
       'commons_geograph_4068649',
@@ -1454,6 +1462,7 @@ const RAW_MAP_LANDMARKS: readonly RawMapLandmark[] = [
     summary:
       'Historic brick canal bridge carrying local access across the Caldon Canal between Northwood and Birches Head (Roger D Kidd, CC BY-SA 2.0).',
     sourceIds: [
+      'planning_caldon_conservation_21',
       'commons_geograph_6370228',
       'commons_2019_botany_bay_bridge_northwood_6370234',
       'commons_geograph_4578284',
@@ -1481,7 +1490,7 @@ const RAW_MAP_LANDMARKS: readonly RawMapLandmark[] = [
     era: '2015 (Geograph 5078882)',
     summary:
       'Historic pottery-works sports ground beside the Caldon Canal and Ivy House Road corridor (Brian Deegan, CC BY-SA 2.0).',
-    sourceIds: ['commons_geograph_5078882'],
+    sourceIds: ['nls_os_maps', 'commons_geograph_5078882'],
   },
   {
     id: 'bucknall-china-works',
@@ -1491,7 +1500,7 @@ const RAW_MAP_LANDMARKS: readonly RawMapLandmark[] = [
     era: '2015 (Geograph 4535434)',
     summary:
       'Pottery works premises in Bucknall village close to the River Trent bridge and Finney Gardens (JThomas, CC BY-SA 2.0).',
-    sourceIds: ['commons_geograph_4535434', 'commons_geograph_4068620'],
+    sourceIds: ['nls_os_maps', 'commons_geograph_4535434'],
   },
   {
     id: 'railway-bridge-north-bucknall',
@@ -1502,6 +1511,8 @@ const RAW_MAP_LANDMARKS: readonly RawMapLandmark[] = [
     summary:
       'Surviving Victorian brick arch bridge and wooded cutting along the disused Biddulph Valley railway trackbed north of Bucknall (Roger D Kidd, CC BY-SA 2.0).',
     sourceIds: [
+      'ukla_1854_nsr_branches',
+      'tna_an155_334',
       'commons_geograph_6341108',
       'commons_2019_railway_bridge_north_bucknall_6341155',
       'commons_geograph_2484135',
@@ -1634,7 +1645,7 @@ const RAW_MAP_LANDMARKS: readonly RawMapLandmark[] = [
     isCoreLandmark: false,
     era: '1784–1971 / 2013–2014',
     summary:
-      'Traces William Ridgway’s pre-1829 Northwood hamlet and Keelings Lane deeds (1784–1854: Staffs RO D3272/1/8/1/1-2, D3272/1/15/1/1-2, D3272/1/15/2/1, D3272/1/9/12/41; Stoke City Archives SD4842/42/15 & SD4842/42/22; London Gazette Issue 20886) alongside Northwood National, Church of England, Methodist, Council, Junior, and Nursery Schools (1857–1971: Staffs RO D812/4/68-80 Ward & Son plans, TNA C 54 trust deeds, ED 103/66/47, ED 21, ED 161/13194, and ED 69/623). Preserves the c.1957 Northwood Junior School photograph paired with Oak Street and Turner Street perimeter views. NHLE check confirms the school buildings are unlisted (only adjacent Grade II Holy Trinity Church, NHLE 1297963, is listed).',
+      'Traces William Ridgway’s pre-1829 Northwood hamlet and Keelings Lane deeds (1784–1854: Staffs RO D3272/1/8/1/1-2, D3272/1/15/1/1-2, D3272/1/15/2/1, D3272/1/9/12/41; Stoke City Archives SD4842/42/15 & SD4842/42/22; London Gazette Issue 20886) alongside Northwood National, Church of England, Methodist, Council, Junior, and Nursery Schools (1857–1971: Staffs RO D812/4/68-80 Ward & Son plans, TNA C 54 trust deeds, ED 103/66/47, ED 21, ED 161/13194, and ED 69/623). Preserves the c.1957 Northwood Junior School photograph paired with Birches Head / Grove Junior School corridor views on Oak Street and Turner Street north-northeast of the Holy Trinity Church site. NHLE check confirms the school buildings are unlisted (only adjacent Grade II Holy Trinity Church, NHLE 1297963, is listed).',
     sourceIds: [
       'sro_d812_4_68_80',
       'tna_c54_15235_1',
@@ -2078,12 +2089,12 @@ const RAW_MAP_LANDMARKS: readonly RawMapLandmark[] = [
   },
   {
     id: 'fenton-manor-station',
-    title: 'Fenton Manor Station (Biddulph Valley & Loop Line Approach)',
+    title: 'Fenton Manor Station (Biddulph Valley Line & Leek Branch)',
     category: 'Railway & Transport',
     isCoreLandmark: false,
     era: 'April 1963 (Past Track 38752)',
     summary:
-      'Junction station on the southern approach to the Biddulph Valley line and Bucknall corridor, photographed by Bert Bentley in April 1963.',
+      'North Staffordshire Railway station on the Biddulph Valley line and Leek branch south of Bucknall & Northwood, photographed by Bert Bentley in April 1963.',
     sourceIds: ['pasttrack_38752'],
   },
   {
@@ -2377,7 +2388,7 @@ const INDUSTRIAL_MINING_RAILWAY_STOPS: readonly GuidedTourStop[] = [
   {
     id: 'ind-hanley-bucknall-colliery',
     stepNumber: 1,
-    era: '1869–1905',
+    era: '1867–1932',
     title: 'Hanley & Bucknall Colliery (Fellbrook)',
     shortTitle: 'Fellbrook Colliery',
     landmarkId: 'hanley-bucknall-colliery',
@@ -2681,7 +2692,7 @@ export interface StatutoryHeritageRecord {
   designatedDate?: string;
   authority: string;
   url: string;
-  landmarkId: string;
+  landmarkId?: string;
   sourceId: SourceId;
 }
 
@@ -2714,10 +2725,9 @@ export const STATUTORY_HERITAGE_RECORDS: readonly StatutoryHeritageRecord[] = [
     name: "Hanley St Luke's Church of England Aided Primary School Infant Building",
     lat: 53.024368,
     lon: -2.167258,
-    distanceNote: 'Within 1.2 km of ST1 6AT',
+    distanceNote: 'Within 1.5 km of ST1 6AT',
     authority: 'Historic England',
     url: 'https://historicengland.org.uk/listing/the-list/list-entry/1119707',
-    landmarkId: 'northwood-school-hanley',
     sourceId: 'he_listed_1119707',
   },
   {
@@ -2727,10 +2737,9 @@ export const STATUTORY_HERITAGE_RECORDS: readonly StatutoryHeritageRecord[] = [
     name: 'Church of All Saints',
     lat: 53.01737,
     lon: -2.166566,
-    distanceNote: 'Approx. 1.4 km south-west of ST1 6AT',
+    distanceNote: 'Within 1.5 km of ST1 6AT',
     authority: 'Historic England',
     url: 'https://historicengland.org.uk/listing/the-list/list-entry/1245925',
-    landmarkId: 'cauldon-canal',
     sourceId: 'he_listed_1245925',
   },
   {
@@ -2740,10 +2749,9 @@ export const STATUTORY_HERITAGE_RECORDS: readonly StatutoryHeritageRecord[] = [
     name: 'Pot Bank in Occupation of Allied Insulators Limited',
     lat: 53.018358,
     lon: -2.170193,
-    distanceNote: 'Approx. 1.5 km south-west of ST1 6AT',
+    distanceNote: 'Within 1.5 km of ST1 6AT',
     authority: 'Historic England',
     url: 'https://historicengland.org.uk/listing/the-list/list-entry/1290918',
-    landmarkId: 'cauldon-canal',
     sourceId: 'he_listed_1290918',
   },
   {
@@ -2753,10 +2761,9 @@ export const STATUTORY_HERITAGE_RECORDS: readonly StatutoryHeritageRecord[] = [
     name: "Pair of Bottle Ovens at Johnson's Pottery",
     lat: 53.021067,
     lon: -2.16822,
-    distanceNote: 'Approx. 1.2 km south-west of ST1 6AT',
+    distanceNote: 'Within 1.5 km of ST1 6AT',
     authority: 'Historic England',
     url: 'https://historicengland.org.uk/listing/the-list/list-entry/1291067',
-    landmarkId: 'ivy-house-lift-bridge',
     sourceId: 'he_listed_1291067',
   },
   {
@@ -2766,10 +2773,9 @@ export const STATUTORY_HERITAGE_RECORDS: readonly StatutoryHeritageRecord[] = [
     name: 'Church of the Holy Trinity',
     lat: 53.029904,
     lon: -2.16754,
-    distanceNote: 'Within 1.2 km of ST1 6AT',
+    distanceNote: 'Within 1.5 km of ST1 6AT',
     authority: 'Historic England',
     url: 'https://historicengland.org.uk/listing/the-list/list-entry/1297963',
-    landmarkId: 'northwood-parish-hall-hanley',
     sourceId: 'he_listed_1297963',
   },
   {

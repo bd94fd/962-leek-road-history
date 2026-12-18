@@ -119,9 +119,9 @@ export const OVERVIEW_SOURCES = {
     label: 'Media Archive for Central England (MACE) / BFI',
     repository: 'MACE / BFI',
     sourceTier: 'secondary',
-    url: 'https://www.macearchive.org/',
+    url: 'https://www.macearchive.org/films',
     accessNote:
-      'Archive repository portal; direct film deep links are provided on each card in Archival & Local Films.',
+      'MACE film catalogue portal; direct film deep links are provided on each card in Archival & Local Films.',
   },
   youtube_local_films: {
     id: 'youtube_local_films',

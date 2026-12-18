@@ -226,7 +226,12 @@ const LOCAL_STORY_BODIES: Readonly<Record<string, LocalStoryBody>> = {
       'Stand by Ivy House Lift Bridge and look across at the foundry buildings right beside the water—imagine barges unloading iron and coal at this exact wharf in 1883.',
     didYouKnow:
       'Local industrial histories record that Goodwin’s first casting in April 1883 supplied cage guides and gig pulleys for Hanley Colliery just up the road!',
-    sourceIds: ['commons_goodwin_foundry_2007', 'thepotteries_goodwin'],
+    sourceIds: [
+      'pasttrack_38578',
+      'bfa_epw036110',
+      'commons_goodwin_foundry_2007',
+      'thepotteries_goodwin',
+    ],
   },
   'waterwheel-flint-mill': {
     galleryImageFiles: [
@@ -417,7 +422,7 @@ const LOCAL_STORY_BODIES: Readonly<Record<string, LocalStoryBody>> = {
       'potteries_1960s_bucknall_new_road_footbridge.jpg',
     ],
     paragraphs: [
-      'Two hundred years ago, travelling between Hanley, Bucknall, and Leek meant bumping over narrow, muddy lanes. In 1840, Parliament passed a special Turnpike Act to build a wide, straighter toll road right along the valley floor—creating the route we know as Leek Road today.',
+      'More than two centuries ago, travelling between Hanley, Bucknall, and Leek meant bumping over narrow, muddy lanes. Parliamentary Turnpike Acts in 1771, 1792, 1813 (Hanley & Bucknall Turnpike Trust, accounts surviving 1822–1875), and 1840 built and improved a wide, straighter toll road along the valley floor—creating the route we know as Leek Road today.',
       'For more than a century, this stretch of road was known as Abbey Road, lined with named rows such as Trent Terrace and Abbey Terrace. In the early 1950s—recorded in Stoke-on-Trent’s official March 1955 street-renaming booklet, with property deeds and numbering records catching up across the post-war decades—the council absorbed Abbey Road and its terraces into one continuous Leek Road numbered in the 900s and 1000s.',
       'After the local steam trains stopped carrying passengers in 1956, colourful buses took over. This July 1979 photo catches a classic Stoniers bus climbing the hump of Ivy House Bridge on its run between Hanley and Bucknall.',
     ],
@@ -426,6 +431,9 @@ const LOCAL_STORY_BODIES: Readonly<Record<string, LocalStoryBody>> = {
     didYouKnow:
       'In 1884, a machinist named Elijah Brookes at 29 Abbey Road (now part of Leek Road) registered Board of Trade Registered Design No. 12184 (Class 1 metal goods: toasting forks)—the earliest National Archives tradesman record on this stretch!',
     sourceIds: [
+      'yhl_po_pu_1771_11g3n135',
+      'yhl_po_pu_1792_32g3n229',
+      'sro_qrut_3_31_1_51',
       'ukla_1840_turnpike',
       'vch_staffs_vol8_turnpike',
       'thepotteries_renaming',

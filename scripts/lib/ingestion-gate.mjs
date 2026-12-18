@@ -26,6 +26,9 @@ export const EXCLUDED_HOMONYM_REGEX =
 export const EXCLUDED_TNA_IDS = Object.freeze(['C6284245', 'C5083351']);
 export const EXCLUDED_TNA_ID_REGEX = new RegExp(`\\b(?:${EXCLUDED_TNA_IDS.join('|')})\\b`, 'i');
 
+export const EXCLUDED_BANKRUPTCY_REGEX =
+  /\blondon_gazette_1975_tanners_rd_23\b|\b(?:issue\/|Issue\s+)46732\b|\bReceiving\s+Order\b|\bDebtor['’]s\s+Petition\b/i;
+
 export const DISALLOWED_DOMAINS = Object.freeze([
   'wikipedia.org',
   'geni.com',
@@ -68,6 +71,20 @@ export function isExcludedTnaId(value) {
     return false;
   }
   return EXCLUDED_TNA_ID_REGEX.test(value);
+}
+
+/**
+ * Returns true if the supplied text or URL references a blocked personal bankruptcy
+ * notice (e.g. London Gazette Issue 46732 / Receiving Order / Debtor's Petition).
+ *
+ * @param {unknown} value
+ * @returns {boolean}
+ */
+export function isExcludedBankruptcyReference(value) {
+  if (typeof value !== 'string' || !value.trim()) {
+    return false;
+  }
+  return EXCLUDED_BANKRUPTCY_REGEX.test(value);
 }
 
 /**
@@ -202,6 +219,11 @@ export function filterResearchRecords(records, options = {}) {
       if (isExcludedTnaId(value)) {
         reasons.push(`excluded_tna_id (${field}): references blocked out-of-county TNA ID`);
       }
+      if (isExcludedBankruptcyReference(value)) {
+        reasons.push(
+          `excluded_bankruptcy (${field}): references blocked personal bankruptcy notice or Issue 46732`
+        );
+      }
       if (DISALLOWED_DOMAIN_REGEX.test(value)) {
         reasons.push(`disallowed_domain (${field}): references disallowed secondary domain`);
       }
@@ -284,9 +306,14 @@ export function validateCandidateTranscription(draft, options = {}) {
     if (isExcludedTnaId(rec.sourceUrl)) {
       errors.push(`$.sourceUrl: references blocked out-of-county TNA ID in "${rec.sourceUrl}"`);
     }
+    if (isExcludedBankruptcyReference(rec.sourceUrl)) {
+      errors.push(
+        `$.sourceUrl: references blocked personal bankruptcy notice in "${rec.sourceUrl}"`
+      );
+    }
   }
 
-  // Strict homonym and excluded TNA ID exclusion across text fields
+  // Strict homonym, excluded TNA ID, and personal bankruptcy exclusion across text fields
   for (const field of ['archiveReference', 'sourceCitation', 'transcriptionText', 'notes']) {
     if (typeof rec[field] === 'string') {
       if (isExcludedHomonym(rec[field])) {
@@ -294,6 +321,9 @@ export function validateCandidateTranscription(draft, options = {}) {
       }
       if (isExcludedTnaId(rec[field])) {
         errors.push(`$.${field}: references blocked out-of-county TNA ID`);
+      }
+      if (isExcludedBankruptcyReference(rec[field])) {
+        errors.push(`$.${field}: references blocked personal bankruptcy notice or Issue 46732`);
       }
     }
   }
@@ -350,6 +380,9 @@ export function validateCandidateSecondaryLead(draft, options = {}) {
     }
     if (isExcludedTnaId(str)) {
       errors.push(`${fieldPath}: references blocked out-of-county TNA ID`);
+    }
+    if (isExcludedBankruptcyReference(str)) {
+      errors.push(`${fieldPath}: references blocked personal bankruptcy notice or Issue 46732`);
     }
     if (fieldPath !== '$.sourceUrl' && DISALLOWED_DOMAIN_REGEX.test(str)) {
       errors.push(`${fieldPath}: references disallowed secondary domain`);

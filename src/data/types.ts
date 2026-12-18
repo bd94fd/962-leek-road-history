@@ -16,6 +16,7 @@ export interface AuditCorrection {
 export const TIMELINE_ERAS = [
   'Deep Time & Early',
   'Medieval',
+  'Tudor & Stuart',
   'Georgian',
   'Victorian',
   'Edwardian & WWI',

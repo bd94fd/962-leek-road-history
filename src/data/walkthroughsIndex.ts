@@ -30,8 +30,8 @@ const WALKTHROUGH_LANDMARK_META: Readonly<
   },
   'bucknall-hospital': {
     shortTitle: 'Bucknall Hospital',
-    lat: 53.0308,
-    lon: -2.1338,
+    lat: 53.0285,
+    lon: -2.13518,
   },
   'bucknall-northwood-station': {
     shortTitle: 'Bucknall & Northwood Station',
@@ -227,7 +227,7 @@ const GUIDED_TOUR_SEEDS: readonly {
         landmarkId: 'hanley-bucknall-colliery',
         title: 'Hanley & Bucknall Colliery (Fellbrook)',
         shortTitle: 'Fellbrook Colliery',
-        era: '1869–1905',
+        era: '1867–1932',
       },
       {
         id: 'ind-berry-hill-colliery',

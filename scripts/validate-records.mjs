@@ -148,9 +148,48 @@ export function validateArchivalDataset(dataset, schema, definedSourceIds, sourc
     }
   }
 
+  const HOST_TO_EXPECTED_REPO_CODES = [
+    { hostRegex: /(?:^|\.)british-history\.ac\.uk$/i, expected: ['BHO'] },
+    { hostRegex: /(?:^|\.)earthwise\.bgs\.ac\.uk$|(?:^|\.)bgs\.ac\.uk$/i, expected: ['BGS'] },
+    { hostRegex: /(?:^|\.)keele\.ac\.uk$/i, expected: ['KEELE'] },
+    { hostRegex: /(?:^|\.)wikisource\.org$/i, expected: ['WIKISOURCE'] },
+    {
+      hostRegex: /(?:^|\.)journals\.sagepub\.com$|(?:^|\.)tandfonline\.com$/i,
+      expected: ['ACADEMIC'],
+    },
+    { hostRegex: /(?:^|\.)stoke\.gov\.uk$/i, expected: ['PLANNING', 'SCA'] },
+  ];
+
+  function normalizeRecordSourceUrl(rawUrl) {
+    if (typeof rawUrl !== 'string' || !rawUrl.trim()) return null;
+    try {
+      const parsed = new URL(rawUrl.trim());
+      parsed.hash = '';
+      parsed.hostname = parsed.hostname.toLowerCase();
+      parsed.pathname = parsed.pathname.toLowerCase().replace(/\/+$/, '') || '/';
+      const sortedParams = [...parsed.searchParams.entries()]
+        .filter(([k]) => Boolean(k))
+        .sort(([a], [b]) => a.localeCompare(b));
+      parsed.search = '';
+      for (const [k, v] of sortedParams) {
+        parsed.searchParams.append(k.toLowerCase(), v);
+      }
+      return parsed.toString();
+    } catch {
+      return rawUrl.trim().toLowerCase();
+    }
+  }
+
   // 3. Validate transcriptions
   if (Array.isArray(dataset.transcriptions)) {
     const recordIds = new Set();
+    const quarantinedSourceUrls = new Set();
+    for (const rec of dataset.transcriptions) {
+      if (rec?.recordType === 'unconfirmed_lead') {
+        const normUrl = normalizeRecordSourceUrl(rec?.sourceUrl);
+        if (normUrl) quarantinedSourceUrls.add(normUrl);
+      }
+    }
     dataset.transcriptions.forEach((record, idx) => {
       const loc = `$.transcriptions[${idx}] (${record?.id ?? 'unknown'})`;
       if (record?.id) {
@@ -169,6 +208,39 @@ export function validateArchivalDataset(dataset, schema, definedSourceIds, sourc
       }
       checkSourceIds(record?.sourceIds, loc);
       checkUrl(record?.sourceUrl, loc);
+
+      // Host-to-repositoryCode consistency guardrail
+      if (
+        typeof record?.sourceUrl === 'string' &&
+        record.sourceUrl.trim() &&
+        record?.repositoryCode
+      ) {
+        try {
+          const host = new URL(record.sourceUrl.trim()).hostname.toLowerCase();
+          for (const rule of HOST_TO_EXPECTED_REPO_CODES) {
+            if (rule.hostRegex.test(host) && !rule.expected.includes(record.repositoryCode)) {
+              errors.push(
+                `${loc}.repositoryCode: host "${host}" expects repositoryCode ${rule.expected.join(' or ')}, got "${record.repositoryCode}"`
+              );
+            }
+          }
+        } catch {
+          // Malformed URL handled by schema/link checks
+        }
+      }
+
+      // Cross-record quarantine rule: reject verified archive_slot sharing a normalized sourceUrl with an unconfirmed_lead
+      if (
+        record?.recordType === 'archive_slot' &&
+        (record?.transcriptionStatus === 'verified' || record?.evidenceConfidence === 'verified')
+      ) {
+        const normUrl = normalizeRecordSourceUrl(record?.sourceUrl);
+        if (normUrl && quarantinedSourceUrls.has(normUrl)) {
+          errors.push(
+            `${loc}.sourceUrl: verified archive_slot shares quarantined URL "${record.sourceUrl}" with an unconfirmed_lead`
+          );
+        }
+      }
 
       if (record?.relatedArchiveId && !archiveIds.has(record.relatedArchiveId)) {
         errors.push(

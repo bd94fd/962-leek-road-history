@@ -1,10 +1,6 @@
 {
   "domains": [
     {
-      "domain": "thegazette.co.uk",
-      "reason": "Bot-blocked official archive (The London Gazette)"
-    },
-    {
       "domain": "cwgc.org",
       "reason": "Bot-blocked archive (Commonwealth War Graves Commission)"
     },

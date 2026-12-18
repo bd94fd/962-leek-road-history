@@ -516,6 +516,7 @@ export const COMPARISON_PAIRS: readonly ComparisonPair[] = [
       'Compare the Edwardian postcard of Milton’s 1848 stone parish church along Leek Road against the surviving Victorian elevation photographed over a century later.',
     landmarkId: 'milton-crossroads-caldon-canal',
     sourceIds: [
+      'pasttrack_48513',
       'potteries_milton_st_philip_james',
       'commons_geograph_4518074',
       'commons_geograph_339274',
@@ -609,7 +610,11 @@ export const COMPARISON_PAIRS: readonly ComparisonPair[] = [
     notes:
       'Compare the c.1910 Edwardian postcard of Park Terrace bordering newly opened Northwood Park against the 2024 aerial view of the mature parkland and surrounding streets.',
     landmarkId: 'northwood-park-hanley',
-    sourceIds: ['potteries_northwood_park_terrace_1910', 'commons_aerial_northwood_park_2024'],
+    sourceIds: [
+      'tna_hlg49_414',
+      'potteries_northwood_park_terrace_1910',
+      'commons_aerial_northwood_park_2024',
+    ],
     alternates: {
       before: ['potteries_1910_park_terrace_northwood_postcard.jpg'],
       after: ['commons_2024_aerial_northwood_park.jpg'],
@@ -627,6 +632,7 @@ export const COMPARISON_PAIRS: readonly ComparisonPair[] = [
       'Compare the c.1953 view of the Birches Head mineral railway level crossing against modern Birches Head and Bridge 15 carrying Birches Head Road over the Caldon Canal.',
     landmarkId: 'birches-head-st-matthew-corridor',
     sourceIds: [
+      'planning_caldon_conservation_21',
       'potteries_birches_head_crossing_1953',
       'commons_geograph_3856888',
       'commons_geograph_5564170',

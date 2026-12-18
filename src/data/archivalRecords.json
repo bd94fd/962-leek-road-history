@@ -39,7 +39,7 @@
       "name": "Tanners Road (Paignton, Devon)",
       "location": "Paignton, Devon",
       "postcode": "TQ3",
-      "reason": "Out-of-county street-name homonym distinct from Tanners Road, Abbey Hulton (attested in London Gazette Issue 46732, p. 14160, 7 Nov 1975); strictly excluded."
+      "reason": "Out-of-county street-name homonym distinct from Tanners Road, Abbey Hulton, Stoke-on-Trent; strictly excluded."
     },
     {
       "name": "Sutton Dwellings Trust Estate, Trent Vale",
@@ -1108,7 +1108,7 @@
         "vch_staffs_vol3_hulton_abbey",
         "vch_staffs_vol8_hulton"
       ],
-      "transcriptionText": "Hulton Abbey: a Cistercian monastery adjacent to Leek Road, Abbey Hulton (founded 1223 by Henry de Audley; Scheduled Monument 1021284; Heritage at Risk 48270; September 2025 drone survey 2K/24866).",
+      "transcriptionText": "Hulton Abbey: a Cistercian monastery adjacent to Leek Road, Abbey Hulton (monks arrived 1219 under Henry de Audley; disputed 1223 foundation charter transcript; Scheduled Monument 1021284; Heritage at Risk 48270; September 2025 drone survey 2K/24866).",
       "notes": "Official statutory monument record anchoring the medieval Leek Road / Abbey Road corridor."
     },
     {
@@ -2575,12 +2575,12 @@
       "archiveReference": "London Gazette Issue 20647, p. 3526 (6 Oct 1846)",
       "transcriptionStatus": "verified",
       "evidenceConfidence": "verified",
-      "sourceCitation": "The London Gazette, Issue 20647, p. 3526 (6 October 1846): Ubberley / Adderley Green mining notice.",
+      "sourceCitation": "The London Gazette, Issue 20647, p. 3526 (6 October 1846): Mossfields Colliery Company partnership dissolution at Longton.",
       "sourceUrl": "https://www.thegazette.co.uk/London/issue/20647/page/3526",
       "sourceIds": [
         "london_gazette_1846_colliery_20647"
       ],
-      "transcriptionText": "London Gazette statutory notice (6 October 1846, Issue 20647, p. 3526) relating to Ubberley / Adderley Green colliery operations.",
+      "transcriptionText": "London Gazette notice (6 October 1846, Issue 20647, p. 3526) recording the partnership dissolution of the Mossfields Colliery Company at Longton, Staffordshire.",
       "notes": "Primary London Gazette notice."
     },
     {
@@ -2680,12 +2680,12 @@
       "archiveReference": "London Gazette Issue 44132, p. 10720 (4 Oct 1966)",
       "transcriptionStatus": "verified",
       "evidenceConfidence": "verified",
-      "sourceCitation": "The London Gazette, Issue 44132, p. 10720 (4 October 1966): Stoke-on-Trent railway / colliery corridor notice.",
+      "sourceCitation": "The London Gazette, Issue 44132, p. 10720 (4 October 1966): HM Land Registry freehold title application by Yardheath Developments Limited for land adjoining the south-east boundary of Mossfield Colliery, Stoke-on-Trent.",
       "sourceUrl": "https://www.thegazette.co.uk/London/issue/44132/page/10720",
       "sourceIds": [
         "london_gazette_1966_railway_44132"
       ],
-      "transcriptionText": "London Gazette notice (4 October 1966, Issue 44132, p. 10720) documenting late-1960s changes along the Stoke-on-Trent colliery and railway corridor.",
+      "transcriptionText": "London Gazette HM Land Registry notice (4 October 1966, Issue 44132, p. 10720) recording a freehold title application by Yardheath Developments Limited for land adjoining the south-east boundary of Mossfield Colliery, Stoke-on-Trent.",
       "notes": "Primary London Gazette notice."
     },
     {
@@ -3127,105 +3127,134 @@
       "evidenceConfidence": "verified",
       "sourceCitation": "Open Domesday, Bucknall (SJ9047), Pirehill Hundred, Staffordshire (Phillimore 1,34).",
       "sourceUrl": "https://opendomesday.org/place/SJ9047/bucknall/",
-      "sourceIds": ["open_domesday_bucknall"],
-      "transcriptionText": "Bucknall is recorded in the 1086 Domesday Survey in Pirehill Hundred, Staffordshire, assessed at 0.3 geld units with land for 3 ploughlands. Lord in 1066: Ketil of Bucknall; Lord and Tenant-in-chief in 1086: King William.",
+      "sourceIds": [
+        "open_domesday_bucknall",
+        "stoke_local_plan_heritage_topic_paper"
+      ],
+      "transcriptionText": "Bucknall is recorded in the 1086 Domesday Survey in Pirehill Hundred, Staffordshire, assessed at 0.33 geld units with land for 3 ploughlands (recorded as fiscal waste). Lord in 1066: Ketil (Chetel) of Bucknall; Lord and Tenant-in-chief in 1086: King William.",
       "notes": "Earliest surviving national survey record for Bucknall, 940 years before the present day."
     },
     {
       "id": "rec-hulton-abbey-1219-1538",
       "recordType": "archive_slot",
-      "repositoryCode": "TNA",
+      "repositoryCode": "BHO",
       "archiveReference": "VCH Staffordshire Vol. 3, pp. 235–237 (1219–1538)",
       "transcriptionStatus": "verified",
       "evidenceConfidence": "verified",
       "sourceCitation": "Victoria County History, Staffordshire, Vol. 3 (1970), pp. 235–237, British History Online.",
       "sourceUrl": "https://www.british-history.ac.uk/vch/staffs/vol3/pp235-237",
-      "sourceIds": ["vch_staffs_vol3_hulton_abbey", "open_domesday_bucknall"],
-      "transcriptionText": "Cistercian Abbey of St Mary at Hulton founded in 1219 by Henry de Audley (foundation charter 1223). Land at Bucknall was granted by Henry de Verdon and his wife Hawise; a 1256 royal confirmation mentions a mill and fishery. Sir James de Audley (Poitiers, 1356) was buried before the high altar. Surrendered to the Crown on 18 September 1538 (valued at £200/year, 9 monks).",
+      "sourceIds": [
+        "vch_staffs_vol3_hulton_abbey",
+        "open_domesday_bucknall",
+        "historic_england_hulton_abbey",
+        "bl_cotton_ch_xi_38_1232",
+        "tomkinson_1994_hulton_abbey_charter"
+      ],
+      "transcriptionText": "Cistercian monks arrived at Hulton Abbey in 1219 under Henry de Audley; the traditional 1223 foundation charter transcript is disputed as a likely later forgery (Tomkinson 1994; Place-Names of Staffordshire vol. II). Independent 1204 and 1272 records attest de Verdon landholding in Bucknall without proving an abbey gift, a separate 1232 charter (BL Cotton Ch XI/38) records a Mixon/Bradnop grant, and the cited 1256 royal confirmation remains unlocated. Sir James de Audley (Poitiers, 1356) was buried before the high altar; surrendered to the Crown on 18 September 1538 (valued at £200/year, 9 monks).",
       "notes": "Establishes medieval monastic landholding in Bucknall and the upper Trent valley."
     },
     {
       "id": "rec-abbey-hulton-dissolution-hearth-tax-1538-1733",
       "recordType": "archive_slot",
-      "repositoryCode": "POTTERIES",
-      "archiveReference": "thepotteries.org District 004 (1538–1733)",
+      "repositoryCode": "SRO",
+      "archiveReference": "Staffs RO D1798/H.M.ASTON/6/3 & TNA E 179/256/31 (1538–1733)",
       "transcriptionStatus": "verified",
       "evidenceConfidence": "verified",
-      "sourceCitation": "thepotteries.org, Abbey Hulton (District 004), citing 1539 Crown lease, 1611 Sneyd conveyance, and 1666 Hearth Tax.",
-      "sourceUrl": "https://www.thepotteries.org/districts/004.htm",
-      "sourceIds": ["thepotteries_abbey_hulton_early"],
+      "sourceCitation": "Staffordshire RO D1798/H.M.ASTON/6/3 (1543 Aston grant); TNA E 179/256/31 (1666 Hearth Tax); VCH Staffordshire Vol. 8 (Abbey Hulton); thepotteries.org District 004.",
+      "sourceUrl": "https://discovery.nationalarchives.gov.uk/details/r/42b9ae50-dba2-46fd-83f7-77f7efbf4573",
+      "sourceIds": [
+        "sro_d1798_aston_6_3",
+        "hearth_tax_1666",
+        "vch_staffs_vol8_hulton",
+        "thepotteries_abbey_hulton_early"
+      ],
       "transcriptionText": "Monks of Hulton Abbey produced encaustic floor tiles and pottery (14th–16th c.) and worked a coal mine at Lee Field (leased by the Crown in 1539 to Stephen Bagot). Granted to Sir Edward Aston in 1543 and conveyed in 1611 to William Sneyd of Keele. In the 1666 Hearth Tax returns, only 30 houses were listed in Hulton; Abbey Bridge over the River Trent existed by 1733.",
       "notes": "Documents the earliest recorded coal mining, pottery/tile making, and Sneyd estate ownership in the Hulton–Bucknall corridor."
     },
     {
       "id": "rec-botteslow-farm-coal-1564-1748",
       "recordType": "archive_slot",
-      "repositoryCode": "TNA",
+      "repositoryCode": "BHO",
       "archiveReference": "VCH Staffordshire Vol. 8, pp. 246–247 (1564–1748)",
       "transcriptionStatus": "verified",
       "evidenceConfidence": "verified",
       "sourceCitation": "Victoria County History, Staffordshire, Vol. 8 (1963), pp. 246–247, British History Online.",
       "sourceUrl": "https://www.british-history.ac.uk/vch/staffs/vol8/pp246-247",
-      "sourceIds": ["bho_vch_botteslow", "open_domesday_bucknall"],
+      "sourceIds": [
+        "bho_vch_botteslow",
+        "open_domesday_bucknall",
+        "hearth_tax_1666"
+      ],
       "transcriptionText": "In adjacent Botteslow township, the Machin family lived at Lower Botteslow Farm by 1564 (assessed on two hearths in 1666, and still there in 1742). By 1748 the farm was owned by Godfrey Clarke of Sutton (Derbyshire) and was already the scene of coal mining.",
       "notes": "Provides 16th–18th century rural and early coal-mining context for the Botteslow / Leek Road corridor."
     },
     {
       "id": "rec-anglo-saxon-bucknall-etymology",
-      "recordType": "archive_slot",
+      "recordType": "unconfirmed_lead",
       "repositoryCode": "PASTTRACK",
       "archiveReference": "Staffordshire Past Track ResourceID 21120",
-      "transcriptionStatus": "verified",
-      "evidenceConfidence": "verified",
+      "transcriptionStatus": "transcribed",
+      "evidenceConfidence": "unconfirmed",
       "sourceCitation": "Staffordshire Past Track, ResourceID 21120 (Bucknall).",
       "sourceUrl": "https://www.search.staffspasttrack.org.uk/details.aspx?ResourceID=21120",
-      "sourceIds": ["pasttrack_bucknall_etymology"],
+      "sourceIds": [
+        "pasttrack_bucknall_etymology"
+      ],
       "transcriptionText": "The place-name Bucknall derives from the Old English 'bucca' (buck / male deer, or personal name Bucca) and 'halh' (nook, corner of land, or remote valley), indicating an Anglo-Saxon settlement predating the 1086 Domesday Survey.",
-      "notes": "Establishes the pre-Conquest Anglo-Saxon origin of the Bucknall settlement name."
+      "notes": "Quarantined secondary local-history exhibition text (Staffordshire Past Track ResourceID 21120, dated 1086 - 2015 (c.)); does not constitute a primary Anglo-Saxon source."
     },
     {
       "id": "rec-roman-stoke-rykeneld-trent-vale",
       "recordType": "archive_slot",
-      "repositoryCode": "POTTERIES",
-      "archiveReference": "thepotteries.org — The Romans in Stoke-on-Trent (1st–4th c. AD)",
+      "repositoryCode": "SCA",
+      "archiveReference": "Stoke-on-Trent Local Plan Heritage Topic Paper (Roman 1st–4th c. AD)",
       "transcriptionStatus": "verified",
       "evidenceConfidence": "verified",
-      "sourceCitation": "thepotteries.org, The Romans in Stoke-on-Trent.",
-      "sourceUrl": "https://thepotteries.org/index_pages/romans.htm",
-      "sourceIds": ["thepotteries_romans_stoke"],
+      "sourceCitation": "Stoke-on-Trent City Council Local Plan Heritage Topic Paper; thepotteries.org, The Romans in Stoke-on-Trent.",
+      "sourceUrl": "https://www.stoke.gov.uk/download/downloads/id/3417/stoke-on-trent_local_plan_heritage_topic_paper_and_impact_assessment.pdf",
+      "sourceIds": [
+        "stoke_local_plan_heritage_topic_paper",
+        "thepotteries_romans_stoke"
+      ],
       "transcriptionText": "During Roman Britain (1st–4th centuries AD), Rykeneld Street ran from Burton-upon-Trent through Lane End and Wolstanton to the Roman fort at Chesterton and on towards Chester. At Trent Vale on the banks of the River Trent, a Roman pottery kiln was established soon after the conquest—the earliest dated pottery production in the district.",
       "notes": "Documents Roman road infrastructure and the earliest dated pottery kiln in the Potteries."
     },
     {
       "id": "rec-bronze-age-celtic-trent",
       "recordType": "archive_slot",
-      "repositoryCode": "POTTERIES",
-      "archiveReference": "thepotteries.org — Prehistoric & Celtic Origins (c. 1400–900 BC)",
+      "repositoryCode": "SCA",
+      "archiveReference": "Stoke-on-Trent Local Plan Heritage Topic Paper (Prehistoric c. 1400–900 BC)",
       "transcriptionStatus": "verified",
       "evidenceConfidence": "verified",
-      "sourceCitation": "thepotteries.org, Stoke-on-Trent Local History: The Land and Resources.",
-      "sourceUrl": "https://www.thepotteries.org/local_history/1.htm",
-      "sourceIds": ["thepotteries_prehistoric_trent"],
+      "sourceCitation": "Stoke-on-Trent City Council Local Plan Heritage Topic Paper; Klemperer & Boothroyd (2004, SMA Monograph 21); thepotteries.org Local History.",
+      "sourceUrl": "https://www.stoke.gov.uk/download/downloads/id/3417/stoke-on-trent_local_plan_heritage_topic_paper_and_impact_assessment.pdf",
+      "sourceIds": [
+        "stoke_local_plan_heritage_topic_paper",
+        "academic_klemperer_boothroyd_2004",
+        "thepotteries_prehistoric_trent"
+      ],
       "transcriptionText": "Pre-Roman occupation is attested by Bronze Age barrows (until c. 1400 BC), bronze spearheads and daggers, and Celtic place-names including Trent (Trisantona), Lyme (as in Burslem), and Penkhull.",
       "notes": "Connects the River Trent corridor to Iron Age/Celtic toponymy and Bronze Age occupation."
     },
     {
       "id": "rec-carboniferous-pennine-coal-measures",
       "recordType": "archive_slot",
-      "repositoryCode": "POTTERIES",
+      "repositoryCode": "BGS",
       "archiveReference": "BGS Earthwise — Pennine Middle Coal Measures Formation (~315–310 Ma)",
       "transcriptionStatus": "verified",
       "evidenceConfidence": "verified",
       "sourceCitation": "British Geological Survey (BGS), Pennine Middle Coal Measures Formation (Earthwise).",
       "sourceUrl": "https://earthwise.bgs.ac.uk/index.php/Pennine_Middle_Coal_Measures_Formation",
-      "sourceIds": ["bgs_earthwise_pmcm"],
+      "sourceIds": [
+        "bgs_earthwise_pmcm"
+      ],
       "transcriptionText": "The type area for the Carboniferous Pennine Middle Coal Measures Formation (Duckmantian to Bolsovian stages, ~315–310 million years ago) is the Potteries (North Staffordshire) Coalfield at Stoke-on-Trent, reaching up to 600 m in thickness and deposited in a delta-top environment with coal seams, mudstones, siltstones, and sandstones.",
       "notes": "Geological foundation of Bucknall's coal seams and the Potteries' industrial clay and ironstone."
     },
     {
       "id": "rec-hm-cylinder-depot-pringle-2026-shufflebotham-1920",
       "recordType": "archive_slot",
-      "repositoryCode": "TNA",
+      "repositoryCode": "ACADEMIC",
       "archiveReference": "BJMH 12(3):153–171 (2026) · Proc. R. Soc. Med. 13:84 (1920) · TNA WO 142/253 & MUN 5/383/1600/14",
       "transcriptionStatus": "verified",
       "evidenceConfidence": "verified",
@@ -3269,10 +3298,11 @@
       "archiveReference": "HC Deb 13 May 1881 vol. 261 cols. 404–405 · C.3241 (D/DMA 21/1/10) · C.4078 p. 34 Acc. 34 (D/DMA 21/1/12 vs D/DMA 265) · TNA POWE 7 (C11824) · NMRS & DMM u1881-03 / u44602",
       "transcriptionStatus": "verified",
       "evidenceConfidence": "verified",
-      "sourceCitation": "HM Inspectors of Mines Reports C.3241 (1881, Durham RO D/DMA 21/1/10) & C.4078 (1883, p. 34 Accident No. 34, D/DMA 21/1/12 vs legacy DMM ref D/DMA 265); TNA POWE 7 (C11824); Hansard 13 May 1881 vol. 261 cols. 404–405; NMRS, St Mary's Bucknall MIs (B55/B68), & Durham Mining Museum (u1881-03, u44602).",
+      "sourceCitation": "HM Inspectors of Mines Reports C.3241 (1881, Durham RO D/DMA 21/1/10) & C.4078 (1883, p. 34 Accident No. 34, D/DMA 21/1/12 vs legacy DMM ref D/DMA 265); NEIMME Transactions vol. XXXII (1883) abstract of Inspector Thomas Wynne's 1881 report (appendix pp. 6 & 16); TNA POWE 7 (C11824); Hansard 13 May 1881 vol. 261 cols. 404–405; NMRS, St Mary's Bucknall MIs (B55/B68), & Durham Mining Museum (u1881-03, u44602).",
       "sourceUrl": "https://nmrs.org.uk/mines-map/accidents-disasters/staffordshire/lillydale-colliery-inrush-and-explosion-hanley-1881/",
       "sourceIds": [
         "mines_inspector_1881_c3241",
+        "neimme_1883_vol32_wynne",
         "mines_inspector_1883_c4078",
         "tna_powe7_c11824",
         "hansard_1881_lilly_dale",
@@ -3280,7 +3310,7 @@
         "bucknall_st_mary_mis",
         "dmm_1883_lillydale_u44602"
       ],
-      "transcriptionText": "The 3 May 1881 Lillydale Colliery inrush and explosion caused 9 fatalities (corroborated by NMRS and Durham Mining Museum u1881-03, updating the 13 May 1881 Hansard vol. 261 cols. 404–405 interim figure of 'at least 7', which recorded that Lilly Dale worked without a certificated manager as ~12 men were normally employed and the owner had been fined £30 for negligence—owner Enoch Perrins is attributed via DMM/NMRS and 1884 C.4430 rather than Hansard; unresolved Tabiner/Phyllis spelling discrepancies noted). NMRS records distinct roles for brothers Joseph Biddulph (butty of Abbey Terrace, Leek Road) and William Biddulph (butty/inquest witness, with William's unverified 1890 manager certificate No. 940 lead), and William & Mary's 17-year-old son Samuel Biddulph (horseman killed 3 May 1881; St Mary's Bucknall MIs B55/B68 also record Elizabeth, wife of Joseph, at 22 Abbey Terrace d. 16 Oct 1890 aged 46, Joseph d. 15 Oct 1893 aged 53 at 15 Vine St, Hanley, and Samuel d. 3 May 1881 aged 17—gravestone photographs and modern Leek Road house-number equivalence remain unverified). The inquest was held at the Red Lion Inn (266 Ruxley Road, ~200 m from SJ 906 471). A second fatal accident occurred on 31 December 1883 when W. Moore (also spelled 'Moor' in North Staffs casualty lists, aged 15) fell off the cage into the sump (uninspected C.4078 p. 34, Accident No. 34, DMM u44602; exact TNA POWE 7 C11824 piece number for 1883 unconfirmed and Durham RO D/DMA 21/1/12 vs legacy DMM D/DMA 265 unreconciled).",
+      "transcriptionText": "On 3 May 1881, an inrush and explosion struck Lillydale Colliery: specialist casualty lists (NMRS and Durham Mining Museum u1881-03, citing C.3241 p. 140, Accident No. 10) record 9 named fatalities, whereas an 1883 published abstract of Inspector Thomas Wynne's 1881 report (NEIMME Transactions vol. XXXII, appendix pp. 6 & 16) prints 8 deaths and notes manager Enoch Perrins was acquitted at trial—updating the 13 May 1881 Hansard vol. 261 cols. 404–405 interim figure of 'at least 7' (which recorded that Lilly Dale worked without a certificated manager as ~12 men were normally employed and the owner had been fined £30 for negligence—owner Enoch Perrins is attributed via DMM/NMRS and 1884 C.4430 rather than Hansard; unresolved Tabiner/Phyllis spelling discrepancies noted). NMRS records distinct roles for brothers Joseph Biddulph (butty of Abbey Terrace, Leek Road) and William Biddulph (butty/inquest witness, with William's unverified 1890 manager certificate No. 940 lead), and William & Mary's 17-year-old son Samuel Biddulph (horseman killed 3 May 1881; St Mary's Bucknall MIs B55/B68 also record Elizabeth, wife of Joseph, at 22 Abbey Terrace d. 16 Oct 1890 aged 46, Joseph d. 15 Oct 1893 aged 53 at 15 Vine St, Hanley, and Samuel d. 3 May 1881 aged 17—gravestone photographs and modern Leek Road house-number equivalence remain unverified). The inquest was held at the Red Lion Inn (266 Ruxley Road, ~200 m from SJ 906 471). A second fatal accident occurred on 31 December 1883 when W. Moore (also spelled 'Moor' in North Staffs casualty lists, aged 15) fell off the cage into the sump (uninspected C.4078 p. 34, Accident No. 34, DMM u44602; exact TNA POWE 7 C11824 piece number for 1883 unconfirmed and Durham RO D/DMA 21/1/12 vs legacy DMM D/DMA 265 unreconciled).",
       "notes": "Upgrades 1881 Lillydale coverage with verified Hansard vol. 261 cols. 404–405 details, distinct Biddulph family roles and MIs B55/B68 caveats, and TNA POWE 7 (C11824) / uninspected C.4078 archival limits."
     },
     {
@@ -3322,7 +3352,7 @@
     {
       "id": "rec-keele-sneyd-bucknall-deeds-1373-1856",
       "recordType": "archive_slot",
-      "repositoryCode": "SRO",
+      "repositoryCode": "KEELE",
       "archiveReference": "Keele University Special Collections GB 172 S (Sneyd Deeds A–K: items 42–43, 168, 177–181, 187–189)",
       "transcriptionStatus": "verified",
       "evidenceConfidence": "verified",
@@ -3338,7 +3368,7 @@
     {
       "id": "rec-keele-sneyd-abbey-hulton-manorial-1680-1922",
       "recordType": "archive_slot",
-      "repositoryCode": "SRO",
+      "repositoryCode": "KEELE",
       "archiveReference": "Keele University Special Collections GB 172 S (NRA List 381: 1517, 1526, 1604, 1605, 1607, 1613, 1629, 1634, 1657–1658, 1815, 1819, 1838, 1859, 2000, 2023, 2122, 2205, 2211, 2224, 2238–2239, 2242, 2249, 2251, 2259, 2409–2413)",
       "transcriptionStatus": "verified",
       "evidenceConfidence": "verified",
@@ -3354,7 +3384,7 @@
     {
       "id": "rec-prehistoric-roman-hulton-abbey-evidence-limits",
       "recordType": "archive_slot",
-      "repositoryCode": "HE",
+      "repositoryCode": "PLANNING",
       "archiveReference": "Stoke Local Plan Heritage Topic Paper · SMA Monograph 21 (2004) · Tomkinson (1994) · BL Cotton Ch XI/38 (1232)",
       "transcriptionStatus": "verified",
       "evidenceConfidence": "verified",
@@ -3374,7 +3404,7 @@
     {
       "id": "rec-hugh-bourne-dnb-1772-1852",
       "recordType": "archive_slot",
-      "repositoryCode": "SRO",
+      "repositoryCode": "WIKISOURCE",
       "archiveReference": "DNB (1885–1900) Vol. 6: Bourne, Hugh · Bucknall Parish Registers (Staffs RO D3381)",
       "transcriptionStatus": "verified",
       "evidenceConfidence": "verified",
@@ -3433,7 +3463,7 @@
         "tna_tithe_1845",
         "ia_whites_1851_staffs"
       ],
-      "transcriptionText": "Digitized 1845 Bucknall & Bagnall tithe map exhibition (Past Track 21355, B/A/15/420, 25 KB apportionment transcript) paired with Staffordshire Name Indexes plot-level entry for Plot 823 (John James / Joseph Wilshaw, 16 perches). Visually inspected pages 236–237 of White's 1851 directory (Past Track 21375) confirm 1841 population counts — Bucknall 638, Bagnall 374, Eaves 382, Ubberley 214 (total 1,608) — alongside local trades and inns.",
+      "transcriptionText": "Digitized 1845 Bucknall & Bagnall tithe map exhibition (Past Track 21355, B/A/15/420) paired with Staffordshire Name Indexes plot-level entry for Plot 823 (John James / Joseph Wilshaw, 16 perches). Visually inspected pages 236–237 of White's 1851 directory (Past Track 21375) confirm 1841 population counts — Bucknall 638, Bagnall 374, Eaves 382, Ubberley 214 (total 1,608) — alongside local trades and inns.",
       "notes": "Links digitized Past Track 1845 tithe and 1851 directory scans directly to existing TNA tithe and Internet Archive directory records."
     },
     {
@@ -3658,7 +3688,7 @@
     {
       "id": "rec-keele-gb172-bedson-and-s3328-leads",
       "recordType": "archive_slot",
-      "repositoryCode": "SRO",
+      "repositoryCode": "KEELE",
       "archiveReference": "Keele GB 172 Bedson (SEM 19, Maps 2/3/8, Folder 66) & GB 172 S Item S3328 ([1749–]1830)",
       "transcriptionStatus": "verified",
       "evidenceConfidence": "verified",

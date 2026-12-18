@@ -647,6 +647,33 @@ for (const yearMatch of timelineContent.matchAll(/\byear:\s*'([^']+)'/g)) {
   prevTimelineYear = startYear;
 }
 
+const TIMELINE_ERA_BOUNDS = {
+  'Deep Time & Early': { min: -Infinity, max: 1065 },
+  Medieval: { min: 1066, max: 1485 },
+  'Tudor & Stuart': { min: 1485, max: 1714 },
+  Georgian: { min: 1714, max: 1837 },
+  Victorian: { min: 1837, max: 1901 },
+  'Edwardian & WWI': { min: 1900, max: 1918 },
+  'Interwar & WWII': { min: 1919, max: 1945 },
+  'Post-War': { min: 1945, max: 1979 },
+  Modern: { min: 1980, max: 2035 },
+};
+
+for (const evMatch of timelineContent.matchAll(
+  /\bid:\s*'([a-z0-9-]+)'[\s\S]*?\byear:\s*'([^']+)'[\s\S]*?\bera:\s*'([^']+)'/g
+)) {
+  const [, evId, rawYear, era] = evMatch;
+  const startYear = parseTimelineStartYear(rawYear);
+  const bounds = TIMELINE_ERA_BOUNDS[era];
+  if (bounds && Number.isFinite(startYear)) {
+    if (startYear < bounds.min || startYear > bounds.max) {
+      addError(
+        `src/data/timelineData.ts (${evId}): era "${era}" expects start year in [${bounds.min}, ${bounds.max}], got ${startYear} ("${rawYear}")`
+      );
+    }
+  }
+}
+
 const timelineErasMatch = typesContent.match(
   /export const TIMELINE_ERAS\s*=\s*\[([\s\S]*?)\]\s*as const;/
 );
@@ -806,6 +833,29 @@ const disprovenRefPatterns = [
     regex: /\b(?:C6284245|C5083351|ED\s*2\/294\/13|ED\s*21\/10857)\b/i,
     reason: 'excluded Lincolnshire Bucknall homonym TNA record (not Bucknall, Staffordshire)',
   },
+  {
+    regex: /\blondon_gazette_1975_tanners_rd_23\b|\bissue\/46732\b|\bIssue\s+46732\b/i,
+    reason: 'excluded 1975 personal bankruptcy notice (London Gazette Issue 46732)',
+  },
+  {
+    regex: /\b(?:Receiving Order|Debtor['’]s Petition)\b/i,
+    reason: 'excluded personal bankruptcy notice terminology (Receiving Order / Debtor’s Petition)',
+  },
+  {
+    regex: /\bfounded\s+1223\b/i,
+    reason:
+      'unqualified "founded 1223" Hulton Abbey claim (monks arrived 1219; 1223 charter disputed)',
+  },
+  {
+    regex: /\b0\.3\s+geld\s+units\b/i,
+    reason: 'truncated Domesday assessment "0.3 geld units" (use 0.33 geld units)',
+  },
+  {
+    regex:
+      /Fenton Manor[^.\n]{0,140}Potteries Loop Line|Potteries Loop Line[^.\n]{0,140}Fenton Manor/i,
+    reason:
+      'Fenton Manor Station misattributed to Potteries Loop Line (served Biddulph Valley line & Leek branch)',
+  },
 ];
 for (const [label, text] of [
   ['src/data/sources.ts', sourcesContent],
@@ -850,6 +900,36 @@ for (const [id, meta] of sourceMetaById.entries()) {
           addError(
             `${meta.sourceLabel} (${id}): generic series-level TNA Discovery link C13339 cannot carry sourceTier "primary"`
           );
+        }
+        const secondaryDomains = [
+          'thepotteries.org',
+          'opendomesday.org',
+          'oldvelodromes.co.uk',
+          'tandfonline.com',
+          'wikipedia.org',
+          'genuki.org.uk',
+          'gracesguide.co.uk',
+          'visionofbritain.org.uk',
+        ];
+        const lowerHost = parsed.hostname.toLowerCase();
+        if (secondaryDomains.some((dom) => lowerHost === dom || lowerHost.endsWith(`.${dom}`))) {
+          addError(
+            `${meta.sourceLabel} (${id}): secondary website/compilation domain "${lowerHost}" cannot carry sourceTier "primary"`
+          );
+        }
+        if (
+          lowerHost === 'commons.wikimedia.org' ||
+          lowerHost === 'geograph.org.uk' ||
+          lowerHost.endsWith('.geograph.org.uk')
+        ) {
+          const descriptor = `${id} ${meta.label ?? ''} ${meta.archiveRef ?? ''}`;
+          const hasPre2000Year = /\b1[5-9]\d{2}\b/.test(descriptor);
+          const hasPost2000Year = /\b20[0-2]\d\b/.test(descriptor);
+          if (hasPost2000Year && !hasPre2000Year) {
+            addError(
+              `${meta.sourceLabel} (${id}): modern post-2000 Wikimedia Commons/Geograph photograph cannot carry sourceTier "primary"`
+            );
+          }
         }
       }
     } catch {
@@ -1738,15 +1818,20 @@ for (const deedSuffix of ['/1/3', '/1/13', '/1/15', '/1/16']) {
   );
   if (shrMatch) {
     const heritageEntries = [];
-    for (const m of shrMatch[1].matchAll(
-      /id:\s*'([^']+)'[\s\S]*?lat:\s*([-\d.]+),\s*lon:\s*([-\d.]+)[\s\S]*?distanceNote:\s*'([^']+)'[\s\S]*?landmarkId:\s*'([^']+)'/g
-    )) {
+    const recordBlocks = shrMatch[1].split(/\n\s*\{\s*\n\s*id:/);
+    for (const rawBlock of recordBlocks) {
+      const block = rawBlock.includes("id: '") ? rawBlock : `id:${rawBlock}`;
+      const idM = block.match(/id:\s*'([^']+)'/);
+      const coordM = block.match(/lat:\s*([-\d.]+),\s*lon:\s*([-\d.]+)/);
+      const distM = block.match(/distanceNote:\s*'([^']+)'/);
+      if (!idM || !coordM || !distM) continue;
+      const lmM = block.match(/landmarkId:\s*'([^']+)'/);
       heritageEntries.push({
-        id: m[1],
-        lat: Number(m[2]),
-        lon: Number(m[3]),
-        distanceNote: m[4],
-        landmarkId: m[5],
+        id: idM[1],
+        lat: Number(coordM[1]),
+        lon: Number(coordM[2]),
+        distanceNote: distM[1],
+        landmarkId: lmM ? lmM[1] : undefined,
       });
     }
 
@@ -1764,13 +1849,15 @@ for (const deedSuffix of ['/1/3', '/1/13', '/1/15', '/1/16']) {
           );
         }
       }
-      const boundCoord = landmarkCoordsById.get(rec.landmarkId);
-      if (boundCoord) {
-        const boundDist = haversineMeters(rec.lat, rec.lon, boundCoord.lat, boundCoord.lon);
-        if (boundDist > 2000) {
-          addError(
-            `src/data/mapData.ts (${rec.id}): landmarkId "${rec.landmarkId}" is ${Math.round(boundDist)} m away (> 2000 m); bind to a closer corridor landmark`
-          );
+      if (rec.landmarkId) {
+        const boundCoord = landmarkCoordsById.get(rec.landmarkId);
+        if (boundCoord) {
+          const boundDist = haversineMeters(rec.lat, rec.lon, boundCoord.lat, boundCoord.lon);
+          if (boundDist > 2000) {
+            addError(
+              `src/data/mapData.ts (${rec.id}): landmarkId "${rec.landmarkId}" is ${Math.round(boundDist)} m away (> 2000 m); bind to a closer corridor landmark`
+            );
+          }
         }
       }
     }
@@ -2455,6 +2542,68 @@ for (const deedSuffix of ['/1/3', '/1/13', '/1/15', '/1/16']) {
       });
     }
   }
+  // 2b) Bucknall Hospital 1902 plate bounds containment check
+  const bucknallHospitalLandmark = mapDataMod.MAP_LANDMARKS.find(
+    (lm) => lm.id === 'bucknall-hospital'
+  );
+  const bucknallHospitalPlate = mapDataMod.LOCAL_MAP_PLATES['bucknall-hospital-1902'];
+  if (bucknallHospitalLandmark && bucknallHospitalPlate?.bounds) {
+    const [[south, west], [north, east]] = bucknallHospitalPlate.bounds;
+    if (
+      bucknallHospitalLandmark.lat < south ||
+      bucknallHospitalLandmark.lat > north ||
+      bucknallHospitalLandmark.lon < west ||
+      bucknallHospitalLandmark.lon > east
+    ) {
+      addError(
+        `src/data/mapData.ts: LOCAL_MAP_PLATES["bucknall-hospital-1902"].bounds [[${south}, ${west}], [${north}, ${east}]] does not contain bucknall-hospital landmark (${bucknallHospitalLandmark.lat}, ${bucknallHospitalLandmark.lon})`
+      );
+    }
+  }
+
+  // 2c) Unified offline WGS84 haversine proximity check for landmarks against commonsSources.json geoLat/geoLon
+  const commonsGeoPath = path.join(ROOT, 'src', 'data', 'commonsSources.json');
+  if (fs.existsSync(commonsGeoPath)) {
+    const commonsGeoEntries = JSON.parse(fs.readFileSync(commonsGeoPath, 'utf8'));
+    const geoByFile = new Map();
+    for (const entry of commonsGeoEntries) {
+      if (entry?.file && Number.isFinite(entry.geoLat) && Number.isFinite(entry.geoLon)) {
+        geoByFile.set(entry.file, {
+          lat: Number(entry.geoLat),
+          lon: Number(entry.geoLon),
+          toleranceMeters: Number.isFinite(entry.geoToleranceMeters)
+            ? Number(entry.geoToleranceMeters)
+            : 250,
+        });
+      }
+    }
+    const haversineM = (lat1, lon1, lat2, lon2) => {
+      const toRad = (deg) => (deg * Math.PI) / 180;
+      const dLat = toRad(lat2 - lat1);
+      const dLon = toRad(lon2 - lon1);
+      const a =
+        Math.sin(dLat / 2) ** 2 +
+        Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLon / 2) ** 2;
+      return 6_371_000 * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+    };
+    for (const lm of mapDataMod.MAP_LANDMARKS) {
+      const linkedFiles = [
+        ...(lm.imageFile ? [lm.imageFile] : []),
+        ...(lm.secondaryImageFiles ?? []),
+      ];
+      for (const file of linkedFiles) {
+        const geo = geoByFile.get(file);
+        if (!geo) continue;
+        const dist = haversineM(lm.lat, lm.lon, geo.lat, geo.lon);
+        if (dist > geo.toleranceMeters) {
+          addError(
+            `src/data/landmarkIndex.ts (${lm.id}): linked image "${file}" geoLat/geoLon (${geo.lat}, ${geo.lon}) is ${Math.round(dist)} m from landmark (${lm.lat}, ${lm.lon}) (> ${geo.toleranceMeters} m)`
+          );
+        }
+      }
+    }
+  }
+
   const offlineTrailsContent = fs.readFileSync(
     path.join(ROOT, 'src', 'utils', 'offlineTrails.ts'),
     'utf8'
