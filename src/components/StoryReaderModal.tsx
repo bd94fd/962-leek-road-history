@@ -424,33 +424,65 @@ function StoryReaderModalInner({
                         }
                       />
                       {!useHeroMatte && (
-                        <div
-                          data-testid="story-hero-scrim"
-                          aria-hidden="true"
-                          className="absolute inset-x-0 bottom-0 h-20 bg-linear-to-t from-black/75 to-transparent"
-                        />
+                        <>
+                          <div
+                            data-testid="story-hero-scrim"
+                            aria-hidden="true"
+                            className="absolute inset-x-0 bottom-0 h-20 bg-linear-to-t from-black/75 to-transparent"
+                          />
+                          <div className="absolute bottom-3 left-3 right-3 sm:right-32 flex flex-wrap items-center gap-1.5 pointer-events-none">
+                            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-potteries-brick text-white text-xs font-semibold shadow-card">
+                              <Footprints className="w-3.5 h-3.5" aria-hidden="true" />
+                              <span>{story.walk.shortLabel}</span>
+                            </span>
+                            <span className="px-2.5 py-1 rounded-full bg-white/92 text-ink-primary text-xs font-semibold tabular-nums shadow-card">
+                              {story.era}
+                            </span>
+                          </div>
+                        </>
                       )}
-                      <div className="absolute bottom-3 left-3 right-3 sm:right-32 flex flex-wrap items-center gap-1.5 pointer-events-none">
-                        <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-potteries-brick text-white text-xs font-semibold shadow-card">
-                          <Footprints className="w-3.5 h-3.5" aria-hidden="true" />
-                          <span>{story.walk.shortLabel}</span>
-                        </span>
-                        <span className="px-2.5 py-1 rounded-full bg-white/92 text-ink-primary text-xs font-semibold tabular-nums shadow-card">
-                          {story.era}
-                        </span>
-                      </div>
                       <button
                         type="button"
                         onClick={() => onSelectImage(heroGalleryItem, storyPhotos)}
+                        aria-label={
+                          useHeroMatte ? `Zoom photograph: ${heroGalleryItem.caption}` : undefined
+                        }
                         className="absolute inset-0 z-10 flex items-start sm:items-end justify-end p-3 cursor-pointer focus:outline-none"
                       >
-                        <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-black/75 text-white text-xs font-medium backdrop-blur-xs border border-white/15">
+                        {!useHeroMatte && (
+                          <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-black/75 text-white text-xs font-medium backdrop-blur-xs border border-white/15">
+                            <Expand className="w-3.5 h-3.5" aria-hidden="true" />
+                            <span>Tap to zoom</span>
+                            <span className="sr-only"> photograph: {heroGalleryItem.caption}</span>
+                          </span>
+                        )}
+                      </button>
+                    </div>
+                    {useHeroMatte && (
+                      <div
+                        data-testid="story-hero-matte-meta"
+                        className="flex flex-wrap items-center justify-between gap-2 px-1"
+                      >
+                        <div className="flex flex-wrap items-center gap-1.5">
+                          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-potteries-brick text-white text-xs font-semibold shadow-card">
+                            <Footprints className="w-3.5 h-3.5" aria-hidden="true" />
+                            <span>{story.walk.shortLabel}</span>
+                          </span>
+                          <span className="px-2.5 py-1 rounded-full bg-white text-ink-primary border border-border-hairline text-xs font-semibold tabular-nums shadow-card">
+                            {story.era}
+                          </span>
+                        </div>
+                        <button
+                          type="button"
+                          onClick={() => onSelectImage(heroGalleryItem, storyPhotos)}
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[36px] rounded-full bg-ink-primary text-white hover:bg-potteries-brick text-xs font-medium transition-colors cursor-pointer"
+                        >
                           <Expand className="w-3.5 h-3.5" aria-hidden="true" />
                           <span>Tap to zoom</span>
                           <span className="sr-only"> photograph: {heroGalleryItem.caption}</span>
-                        </span>
-                      </button>
-                    </div>
+                        </button>
+                      </div>
+                    )}
                     <figcaption className="px-1 text-copy-secondary text-ink-secondary">
                       <strong className="text-ink-primary">{heroGalleryItem.date}</strong> ·{' '}
                       {heroGalleryItem.caption}

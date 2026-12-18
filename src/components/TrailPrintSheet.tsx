@@ -8,6 +8,7 @@ import {
 } from '../data/walkthroughs';
 import { wgs84ToOsGrid } from '../utils/osgb';
 import { readSpottedStoryIds } from '../utils/walkPassport';
+import { PrintableCorridorMap } from './PrintableCorridorMap';
 
 export interface TrailPrintSheetProps {
   adventureId: WalkingAdventureId | 'all' | (string & {});
@@ -59,6 +60,22 @@ function renderWalkthroughBlock(walkthrough: Walkthrough, spottedSet: ReadonlySe
           <p className="text-sm text-[#2B2723] leading-relaxed">{adventureMeta.description}</p>
         )}
       </header>
+
+      <PrintableCorridorMap
+        plateKey="osm"
+        title={`${walkthrough.title} — Corridor Route`}
+        pins={walkthrough.stops.map((stop, index) => ({
+          id: `${walkthrough.id}-${stop.id}-${index}`,
+          label: `${index + 1}. ${stop.title}`,
+          badge: String(index + 1),
+          lat: stop.lat,
+          lon: stop.lon,
+          highlighted: stop.landmarkId === '962-leek-road',
+        }))}
+        showRoute
+        routeColor={walkthrough.accentColor}
+        routeDashed={walkthrough.routeDashed}
+      />
 
       <ol className="space-y-4 list-none p-0 m-0">
         {walkthrough.stops.map((stop: WalkthroughStop, index: number) => {

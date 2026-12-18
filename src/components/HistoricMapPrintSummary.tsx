@@ -1,8 +1,12 @@
 import { CORRIDOR_CENTER, GUIDED_TOURS, MAP_LANDMARKS } from '../data/mapData';
+import { PrintableCorridorMap } from './PrintableCorridorMap';
 
 export default function HistoricMapPrintSummary() {
+  const coreLandmarks = MAP_LANDMARKS.filter((lm) => lm.isCoreLandmark || lm.isTarget);
+  const plottedLandmarks = coreLandmarks.length > 0 ? coreLandmarks : MAP_LANDMARKS.slice(0, 12);
+
   return (
-    <section className="bg-white rounded-xl border border-border-hairline p-6 space-y-4">
+    <section className="bg-white rounded-2xl border border-border-hairline p-6 space-y-4">
       <h2 className="text-xl font-bold">
         Interactive Historic Map — Plotted Corridor Landmarks ({CORRIDOR_CENTER.gridRef})
       </h2>
@@ -12,6 +16,18 @@ export default function HistoricMapPrintSummary() {
         {CORRIDOR_CENTER.postcode}). Interactive NLS Ordnance Survey, OpenStreetMap, Esri Aerial,
         and British Geological Survey geology layers are available in the live web archive.
       </p>
+      <PrintableCorridorMap
+        plateKey="osm"
+        title="962 Leek Road & Bucknall Corridor Overview"
+        pins={plottedLandmarks.map((lm, index) => ({
+          id: lm.id,
+          label: lm.title,
+          badge: lm.isTarget ? '★' : String(index + 1),
+          lat: lm.lat,
+          lon: lm.lon,
+          highlighted: Boolean(lm.isTarget),
+        }))}
+      />
       <table className="w-full text-left text-xs border-collapse">
         <thead>
           <tr className="border-b border-border-hairline text-ink-secondary">

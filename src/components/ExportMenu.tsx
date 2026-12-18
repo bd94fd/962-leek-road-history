@@ -283,7 +283,7 @@ export function ExportMenu({
           role="menu"
           aria-label={`${label} format options`}
           onKeyDown={handleMenuKeyDown}
-          className={`popover-reveal absolute ${resolvedAlign === 'left' ? 'left-0' : 'right-0'} ${
+          className={`${openUpward ? 'popover-reveal-up' : 'popover-reveal'} absolute ${resolvedAlign === 'left' ? 'left-0' : 'right-0'} ${
             openUpward ? 'bottom-full mb-1.5' : 'top-full mt-1.5'
           } z-30 w-56 max-w-[calc(100vw-2rem)] rounded-xl bg-white border border-control-border shadow-floating p-1.5 space-y-0.5`}
         >

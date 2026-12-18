@@ -661,7 +661,7 @@ const GalleryView = memo(function GalleryView({
               data-testid="gallery-filters-backdrop"
               aria-hidden="true"
               onClick={() => closeFiltersPanel(true)}
-              className="print-hidden fixed inset-0 z-40 bg-black/45 sm:hidden"
+              className="print-hidden backdrop-reveal fixed inset-0 z-40 bg-black/45 sm:hidden"
             />
             {/* biome-ignore lint/a11y/useAriaPropsSupportedByRole: aria-modal is applied only when role="dialog" is active on mobile viewports */}
             <section
@@ -671,7 +671,7 @@ const GalleryView = memo(function GalleryView({
               aria-modal={isMobileViewport ? 'true' : undefined}
               aria-labelledby={isMobileViewport ? `${galleryId}-filters-heading` : undefined}
               aria-label={isMobileViewport ? undefined : 'Pictures secondary filters and sort'}
-              className="print-hidden popover-reveal fixed inset-x-0 bottom-[calc(var(--mobile-bottom-nav-height,4.25rem)+env(safe-area-inset-bottom,0px))] z-40 max-h-[min(78dvh,calc(100dvh-var(--mobile-bottom-nav-height,4.25rem)-env(safe-area-inset-bottom,0px)-1rem))] w-full rounded-t-2xl sm:rounded-2xl sm:inset-x-auto sm:bottom-auto sm:absolute sm:right-4 sm:top-full sm:mt-1.5 sm:z-20 sm:w-[min(calc(100vw-2rem),34rem)] sm:max-h-[min(75dvh,36rem)] bg-white border border-control-border shadow-modal sm:shadow-floating flex flex-col overflow-hidden"
+              className="print-hidden sheet-reveal sm:popover-reveal fixed inset-x-0 bottom-[calc(var(--mobile-bottom-nav-height,4.25rem)+env(safe-area-inset-bottom,0px))] z-40 max-h-[min(78dvh,calc(100dvh-var(--mobile-bottom-nav-height,4.25rem)-env(safe-area-inset-bottom,0px)-1rem))] w-full rounded-t-2xl sm:rounded-2xl sm:inset-x-auto sm:bottom-auto sm:absolute sm:right-4 sm:top-full sm:mt-1.5 sm:z-20 sm:w-[min(calc(100vw-2rem),34rem)] sm:max-h-[min(75dvh,36rem)] bg-white border border-control-border shadow-modal sm:shadow-floating flex flex-col overflow-hidden"
             >
               <div className="shrink-0 flex items-center justify-between gap-2 px-4 pt-3.5 pb-2.5 border-b border-surface-muted">
                 <span
@@ -968,6 +968,8 @@ const GalleryView = memo(function GalleryView({
         >
           <GalleryMapView
             items={filteredGallery}
+            eraFacet={eraFacet}
+            selectedDecade={selectedDecade ?? 'All'}
             onSelectImage={onSelectImage}
             onJumpToMap={onJumpToMap}
             onSwitchToGrid={() => setViewMode('grid')}
@@ -1052,7 +1054,7 @@ const GalleryView = memo(function GalleryView({
                       )}
                     </div>
                     {!isPrinting && (
-                      <div className="print-hidden relative z-10 mt-auto pt-2 border-t border-border-hairline/80 flex flex-wrap items-center gap-1.5 min-h-[36px] sm:min-h-[34px]">
+                      <div className="print-hidden relative z-10 mt-auto pt-2 border-t border-border-hairline/80 flex flex-wrap sm:flex-nowrap items-center gap-1.5 sm:gap-1 min-h-[36px] sm:min-h-[34px]">
                         <button
                           type="button"
                           aria-pressed={isPlateSaved(item.file)}
@@ -1060,7 +1062,7 @@ const GalleryView = memo(function GalleryView({
                             e.stopPropagation();
                             togglePlate(item.file);
                           }}
-                          className={`inline-flex items-center gap-1 px-2 py-1 min-h-[44px] sm:min-h-[30px] rounded-md border text-xs font-semibold whitespace-nowrap cursor-pointer transition-colors ${
+                          className={`inline-flex items-center gap-1 px-2 sm:px-1.5 py-1 min-h-[44px] sm:min-h-[30px] rounded-md border text-xs font-semibold whitespace-nowrap cursor-pointer transition-colors ${
                             isPlateSaved(item.file)
                               ? 'bg-potteries-brick text-white border-potteries-brick'
                               : 'bg-paper-bg text-ink-primary border-control-border hover:bg-surface-muted'
@@ -1080,7 +1082,7 @@ const GalleryView = memo(function GalleryView({
                                 afterIndex: comparisonMatch.afterIndex,
                               });
                             }}
-                            className="inline-flex items-center gap-1 px-2 py-1 min-h-[44px] sm:min-h-[30px] rounded-md bg-potteries-brick/10 text-potteries-brick border border-potteries-brick/75 hover:bg-potteries-brick hover:text-white text-xs font-semibold whitespace-nowrap cursor-pointer transition-colors"
+                            className="inline-flex items-center gap-1 px-2 sm:px-1.5 py-1 min-h-[44px] sm:min-h-[30px] rounded-md bg-potteries-brick/10 text-potteries-brick border border-potteries-brick/75 hover:bg-potteries-brick hover:text-white text-xs font-semibold whitespace-nowrap cursor-pointer transition-colors"
                           >
                             <SquareAxisVertical className="w-3 h-3 shrink-0" aria-hidden="true" />
                             <span>Compare</span>
@@ -1094,7 +1096,7 @@ const GalleryView = memo(function GalleryView({
                               e.stopPropagation();
                               onJumpToMap(landmarkIds[0]);
                             }}
-                            className="inline-flex items-center gap-1 px-2 py-1 min-h-[44px] sm:min-h-[30px] rounded-md bg-[#1F4E5F]/10 text-[#1F4E5F] border border-[#1F4E5F]/75 hover:bg-[#1F4E5F] hover:text-white text-xs font-semibold whitespace-nowrap cursor-pointer transition-colors"
+                            className="inline-flex items-center gap-1 px-2 sm:px-1.5 py-1 min-h-[44px] sm:min-h-[30px] rounded-md bg-[#1F4E5F]/10 text-[#1F4E5F] border border-[#1F4E5F]/75 hover:bg-[#1F4E5F] hover:text-white text-xs font-semibold whitespace-nowrap cursor-pointer transition-colors"
                           >
                             <MapPin className="w-3 h-3 shrink-0" aria-hidden="true" />
                             <span>Map</span>
@@ -1118,10 +1120,13 @@ const GalleryView = memo(function GalleryView({
                                   setOpenMapPickerFile(null);
                                 }
                               }}
-                              className="inline-flex items-center gap-1 px-2 py-1 min-h-[44px] sm:min-h-[30px] rounded-md bg-[#1F4E5F]/10 text-[#1F4E5F] border border-[#1F4E5F]/75 hover:bg-[#1F4E5F] hover:text-white text-xs font-semibold whitespace-nowrap cursor-pointer transition-colors"
+                              className="inline-flex items-center gap-1 px-2 sm:px-1.5 py-1 min-h-[44px] sm:min-h-[30px] rounded-md bg-[#1F4E5F]/10 text-[#1F4E5F] border border-[#1F4E5F]/75 hover:bg-[#1F4E5F] hover:text-white text-xs font-semibold whitespace-nowrap cursor-pointer transition-colors"
                             >
                               <MapPin className="w-3 h-3 shrink-0" aria-hidden="true" />
-                              <span>Map ({landmarkIds.length})</span>
+                              <span>Map</span>
+                              <span className="inline-flex items-center justify-center min-w-[18px] h-4 px-1 rounded bg-[#1F4E5F]/15 text-xs font-mono-ref font-bold tabular-nums leading-none">
+                                {landmarkIds.length}
+                              </span>
                               <ChevronDown
                                 className={`w-3 h-3 shrink-0 transition-transform ${
                                   isMapPickerOpen ? 'rotate-180' : ''

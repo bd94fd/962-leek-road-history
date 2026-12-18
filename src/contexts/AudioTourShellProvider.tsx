@@ -19,6 +19,12 @@ export type PendingAudioAction =
       queueIds?: readonly string[];
       resolve: (started: boolean) => void;
     }
+  | {
+      type: 'playGuidedStop';
+      tourId: string;
+      stopId: string;
+      resolve: (started: boolean) => void;
+    }
   | { type: 'togglePlayPause'; story: EnrichedLocalStory; queueIds?: readonly string[] }
   | { type: 'cycleSpeechRate' }
   | { type: 'toggleAutoAdvance' }
@@ -55,8 +61,10 @@ export function AudioTourShellProvider({ children }: { children: ReactNode }) {
       isPaused: false,
       speechRate: 1,
       currentSegmentIndex: 0,
+      totalSegments: 0,
       speechError: null,
       activeStory: null,
+      activeGuidedStop: null,
       queueStoryIds: [],
       autoAdvance: false,
       hasPrev: false,
@@ -68,6 +76,12 @@ export function AudioTourShellProvider({ children }: { children: ReactNode }) {
         if (!isSpeechSynthesisSupported()) return Promise.resolve(false);
         return new Promise<boolean>((resolve) => {
           enqueueAction({ type: 'playStoryById', storyId, queueIds, resolve });
+        });
+      },
+      playGuidedStop: (tourId, stopId) => {
+        if (!isSpeechSynthesisSupported()) return Promise.resolve(false);
+        return new Promise<boolean>((resolve) => {
+          enqueueAction({ type: 'playGuidedStop', tourId, stopId, resolve });
         });
       },
       togglePlayPause: (story, queueIds) => {

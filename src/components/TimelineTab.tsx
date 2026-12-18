@@ -109,45 +109,16 @@ const TimelineCardBody = memo(function TimelineCardBody({
     comparisonPairIds,
   } = meta;
 
-  if (isCompactRow) {
-    return (
-      <div className="flex items-start justify-between gap-3">
-        <div className="min-w-0 flex-1 space-y-1">
-          <div className="flex flex-wrap items-center gap-1.5">
-            <span className="text-xs font-bold tabular-nums px-2 py-0.5 rounded-full bg-ink-primary text-white">
-              {ev.year}
-            </span>
-            <span className="text-xs font-medium tabular-nums px-2 py-0.5 rounded-full bg-surface-muted text-ink-secondary">
-              {ev.era}
-            </span>
-            {walk && (
-              <span className="inline-flex items-center gap-1 text-xs font-semibold px-2 py-0.5 rounded-full bg-white border border-border-hairline text-[#1F4E5F]">
-                <Footprints className="w-3 h-3 text-potteries-brick shrink-0" aria-hidden="true" />
-                <span>{walk.shortLabel}</span>
-              </span>
-            )}
-          </div>
-          <h3 className="text-base font-medium text-ink-primary leading-snug">{ev.title}</h3>
-          <p className="text-xs text-ink-secondary line-clamp-1">{ev.detail}</p>
-        </div>
-        <button
-          type="button"
-          aria-expanded={false}
-          onClick={() => onToggleCompactExpand(ev.id)}
-          className="shrink-0 inline-flex items-center gap-1 px-2.5 py-1.5 min-h-[36px] rounded-lg bg-white border border-control-border text-xs font-semibold text-blue-brick hover:bg-surface-muted transition-colors cursor-pointer"
-        >
-          <span>Expand</span>
-          <ChevronDown className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-        </button>
-      </div>
-    );
-  }
-
+  const showCompactToggle = (isCompactRow || isExpandedFromCompact) && !isFocused;
   const hasMultiplePairs = comparisonPairIds.length > 1;
 
   return (
-    <div className="flex flex-col md:flex-row gap-4">
-      {leadPhoto && (
+    <div
+      className={
+        isCompactRow ? 'flex items-start justify-between gap-3' : 'flex flex-col md:flex-row gap-4'
+      }
+    >
+      {!isCompactRow && leadPhoto && (
         <div className="md:w-44 shrink-0">
           <button
             type="button"
@@ -184,76 +155,104 @@ const TimelineCardBody = memo(function TimelineCardBody({
         </div>
       )}
 
-      <div className="min-w-0 flex-1 space-y-2">
+      <div className={`min-w-0 flex-1 ${isCompactRow ? 'space-y-1' : 'space-y-2'}`}>
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex flex-wrap items-center gap-1.5">
-            <span className="text-xs font-bold tabular-nums px-2.5 py-0.5 rounded-full bg-ink-primary text-white">
+            <span
+              className={`text-xs font-bold tabular-nums ${isCompactRow ? 'px-2' : 'px-2.5'} py-0.5 rounded-full bg-ink-primary text-white`}
+            >
               {ev.year}
             </span>
-            <span className="text-xs font-medium tabular-nums px-2.5 py-0.5 rounded-full bg-surface-muted text-ink-secondary">
+            <span
+              className={`text-xs font-medium tabular-nums ${isCompactRow ? 'px-2' : 'px-2.5'} py-0.5 rounded-full bg-surface-muted text-ink-secondary`}
+            >
               {ev.era}
             </span>
             {walk && (
-              <span className="inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-0.5 rounded-full bg-white border border-border-hairline text-[#1F4E5F]">
+              <span
+                className={`inline-flex items-center gap-1 text-xs font-semibold ${isCompactRow ? 'px-2' : 'px-2.5'} py-0.5 rounded-full bg-white border border-border-hairline text-[#1F4E5F]`}
+              >
                 <Footprints className="w-3 h-3 text-potteries-brick shrink-0" aria-hidden="true" />
                 <span>{walk.shortLabel}</span>
               </span>
             )}
           </div>
-          {isExpandedFromCompact && !isFocused && (
+          {showCompactToggle && (
             <button
               type="button"
-              aria-expanded={true}
+              aria-expanded={!isCompactRow}
               onClick={() => onToggleCompactExpand(ev.id)}
               className="print-hidden shrink-0 inline-flex items-center gap-1 px-2.5 py-1.5 min-h-[36px] rounded-lg bg-white border border-control-border text-xs font-semibold text-blue-brick hover:bg-surface-muted transition-colors cursor-pointer"
             >
-              <span>Collapse</span>
+              <span>{isCompactRow ? 'Expand' : 'Collapse'}</span>
               <ChevronDown
-                className="w-3.5 h-3.5 shrink-0 rotate-180 transition-transform duration-150 motion-reduce:transition-none"
+                className={`w-3.5 h-3.5 shrink-0 transition-transform duration-150 motion-reduce:transition-none ${
+                  isCompactRow ? '' : 'rotate-180'
+                }`}
                 aria-hidden="true"
               />
             </button>
           )}
         </div>
 
-        <h3 className="text-lg sm:text-xl font-medium text-ink-primary leading-snug">{ev.title}</h3>
-        <p className="prose-measure text-ink-secondary">{ev.detail}</p>
+        <h3
+          className={
+            isCompactRow
+              ? 'text-base font-medium text-ink-primary leading-snug'
+              : 'text-lg sm:text-xl font-medium text-ink-primary leading-snug'
+          }
+        >
+          {ev.title}
+        </h3>
+        <p
+          className={
+            isCompactRow
+              ? 'text-xs text-ink-secondary line-clamp-1'
+              : 'prose-measure text-ink-secondary'
+          }
+        >
+          {ev.detail}
+        </p>
 
-        <div className="print-hidden flex flex-wrap items-center gap-2 pt-1">
-          {landmark && onShowOnMap && (
-            <button
-              type="button"
-              onClick={() => onShowOnMap(landmark.id, ev.era)}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[40px] rounded-xl bg-[#1F4E5F] text-white hover:bg-[#163B49] text-xs font-semibold transition-colors cursor-pointer"
-            >
-              <MapPin className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-              <span>Show on Map ({landmark.shortTitle})</span>
-            </button>
-          )}
-          {comparisonPairIds.length > 0 &&
-            onJumpToCompare &&
-            comparisonPairIds.map((pairId) => (
-              <button
-                key={pairId}
-                type="button"
-                onClick={() => onJumpToCompare(pairId)}
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[40px] rounded-xl bg-paper-bg text-[#1F4E5F] border border-control-border hover:bg-surface-muted text-xs font-semibold transition-colors cursor-pointer"
-              >
-                <Columns2 className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                <span>
-                  {hasMultiplePairs
-                    ? `Compare: ${getComparisonPairLabel(pairId)}`
-                    : 'Compare Then & Now'}
-                </span>
-              </button>
-            ))}
-        </div>
+        {!isCompactRow && (
+          <>
+            <div className="print-hidden flex flex-wrap items-center gap-2 pt-1">
+              {landmark && onShowOnMap && (
+                <button
+                  type="button"
+                  onClick={() => onShowOnMap(landmark.id, ev.era)}
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[40px] rounded-xl bg-[#1F4E5F] text-white hover:bg-[#163B49] text-xs font-semibold transition-colors cursor-pointer"
+                >
+                  <MapPin className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                  <span>Show on Map ({landmark.shortTitle})</span>
+                </button>
+              )}
+              {comparisonPairIds.length > 0 &&
+                onJumpToCompare &&
+                comparisonPairIds.map((pairId) => (
+                  <button
+                    key={pairId}
+                    type="button"
+                    onClick={() => onJumpToCompare(pairId)}
+                    className="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[40px] rounded-xl bg-paper-bg text-[#1F4E5F] border border-control-border hover:bg-surface-muted text-xs font-semibold transition-colors cursor-pointer"
+                  >
+                    <Columns2 className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                    <span>
+                      {hasMultiplePairs
+                        ? `Compare: ${getComparisonPairLabel(pairId)}`
+                        : 'Compare Then & Now'}
+                    </span>
+                  </button>
+                ))}
+            </div>
 
-        {evidenceItems.length > 0 && (
-          <EvidencePills items={evidenceItems} onSelectImage={onSelectImage} maxVisible={6} />
+            {evidenceItems.length > 0 && (
+              <EvidencePills items={evidenceItems} onSelectImage={onSelectImage} maxVisible={6} />
+            )}
+
+            <TimelineSourcesDisclosure sourceIds={ev.sourceIds} isPrinting={isPrinting} />
+          </>
         )}
-
-        <TimelineSourcesDisclosure sourceIds={ev.sourceIds} isPrinting={isPrinting} />
       </div>
     </div>
   );
@@ -442,6 +441,11 @@ export default function TimelineTab({
   } | null>(null);
   const [mobileEraMapOpen, setMobileEraMapOpen] = useState(false);
   const [mobileDrawerOpen, setMobileDrawerOpen] = useState(false);
+  const [railHasMoreBelow, setRailHasMoreBelow] = useState(false);
+  const [inlineEraCardOutOfView, setInlineEraCardOutOfView] = useState(true);
+  const eraAsideRef = useRef<HTMLElement | null>(null);
+  const eraScrollBodyRef = useRef<HTMLDivElement | null>(null);
+  const inlineShowMapBtnRef = useRef<HTMLButtonElement | null>(null);
   const mobileDrawerLauncherRef = useRef<HTMLButtonElement | null>(null);
   const mobileDrawerCloseBtnRef = useRef<HTMLButtonElement | null>(null);
   const listRef = useRef<HTMLDivElement | null>(null);
@@ -608,9 +612,75 @@ export default function TimelineTab({
 
   const mobileDrawerDialogRef = useRef<HTMLDivElement | null>(null);
 
-  // Close mobile era map drawer on Escape and restore focus to the sticky launcher button
+  // Close mobile era map drawer on Escape and restore focus to the sticky launcher button (or inline Show map fallback)
   const closeMobileDrawer = useCallback(() => {
     setMobileDrawerOpen(false);
+    const restoreFocus = () => {
+      if (mobileDrawerLauncherRef.current?.isConnected) {
+        mobileDrawerLauncherRef.current.focus();
+      } else if (inlineShowMapBtnRef.current?.isConnected) {
+        inlineShowMapBtnRef.current.focus();
+      }
+    };
+    if (typeof window !== 'undefined' && typeof window.requestAnimationFrame === 'function') {
+      window.requestAnimationFrame(restoreFocus);
+    } else {
+      restoreFocus();
+    }
+  }, []);
+
+  const syncRailScrollCue = useCallback(() => {
+    const el = eraScrollBodyRef.current;
+    if (!el) {
+      setRailHasMoreBelow(false);
+      return;
+    }
+    const overflow = el.scrollHeight - el.clientHeight;
+    if (overflow <= 6) {
+      setRailHasMoreBelow(false);
+      return;
+    }
+    setRailHasMoreBelow(el.scrollTop + el.clientHeight < el.scrollHeight - 6);
+  }, []);
+
+  useEffect(() => {
+    const el = eraScrollBodyRef.current;
+    if (!el) return;
+    syncRailScrollCue();
+    if (typeof ResizeObserver === 'function') {
+      const observer = new ResizeObserver(syncRailScrollCue);
+      observer.observe(el);
+      return () => observer.disconnect();
+    }
+    return undefined;
+  }, [syncRailScrollCue]);
+
+  useEffect(() => {
+    const aside = eraAsideRef.current;
+    if (!aside) return;
+    if (typeof IntersectionObserver === 'function') {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          const entry = entries[0];
+          if (!entry) return;
+          setInlineEraCardOutOfView(!entry.isIntersecting);
+        },
+        { threshold: 0 }
+      );
+      observer.observe(aside);
+      return () => observer.disconnect();
+    }
+    const handleScroll = () => {
+      const rect = aside.getBoundingClientRect();
+      if (rect.height === 0 && window.scrollY === 0) {
+        setInlineEraCardOutOfView(true);
+        return;
+      }
+      setInlineEraCardOutOfView(window.scrollY > 360);
+    };
+    handleScroll();
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
   const isMobileDrawerActive = !isPrinting && mobileDrawerOpen && Boolean(activeMapItem);
@@ -847,6 +917,7 @@ export default function TimelineTab({
 
           {/* Synchronized Sticky Era Map Panel (surfaced above timeline cards on mobile, bounded sticky 5-col rail on desktop) */}
           <aside
+            ref={eraAsideRef}
             aria-label="Synchronized Era Map Panel"
             className="print-hidden order-1 lg:order-2 lg:col-span-5 lg:sticky lg:top-[calc(var(--sticky-nav-height,57px)+var(--sticky-subbar-height,7.5rem)+1rem)] lg:max-h-[calc(100vh-var(--sticky-nav-height,57px)-var(--sticky-subbar-height,7.5rem)-2rem)] rounded-xl bg-paper-bg/60 border border-border-hairline flex flex-col overflow-hidden"
           >
@@ -862,6 +933,7 @@ export default function TimelineTab({
               </div>
               <div className="flex items-center gap-1.5 shrink-0">
                 <button
+                  ref={inlineShowMapBtnRef}
                   type="button"
                   aria-expanded={mobileEraMapOpen}
                   aria-controls="timeline-era-map-body"
@@ -896,176 +968,201 @@ export default function TimelineTab({
               </div>
             </div>
 
-            <div
-              id="timeline-era-map-body"
-              className={`${mobileEraMapOpen ? 'block' : 'hidden lg:block'} px-4 py-3 space-y-3 lg:flex-1 lg:min-h-0 lg:overflow-y-auto spatial-scroll`}
-            >
-              {/* Map Plate + Circular CSS Landmark Pins (scoped to active plate) */}
-              {activeMapItem && (
-                <>
-                  <div className="relative space-y-2 lg:space-y-0">
-                    <EraMapPlateStage
-                      activeMapItem={activeMapItem}
-                      activePlatePins={activePlatePins}
-                      highlightedLandmarkId={highlightedLandmarkId}
-                      activeMapHandoff={activeMapHandoff}
-                      variant="panel"
-                      onJumpToMap={onJumpToMap}
-                    />
+            <div className="relative lg:flex-1 lg:min-h-0 flex flex-col">
+              {/* biome-ignore lint/a11y/useSemanticElements: scrollable region needs role="region" for keyboard scrollability */}
+              <div
+                ref={eraScrollBodyRef}
+                id="timeline-era-map-body"
+                role="region"
+                aria-label="Era spatial context map layers and plates"
+                // biome-ignore lint/a11y/noNoninteractiveTabindex: scrollable container must be keyboard-focusable so keyboard users can scroll hidden layers into view
+                tabIndex={0}
+                onScroll={syncRailScrollCue}
+                className={`${mobileEraMapOpen ? 'block' : 'hidden lg:block'} px-4 pt-3 pb-10 space-y-3 lg:flex-1 lg:min-h-0 lg:overflow-y-auto spatial-scroll focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-blue-brick`}
+              >
+                {/* Map Plate + Circular CSS Landmark Pins (scoped to active plate) */}
+                {activeMapItem && (
+                  <>
+                    <div className="relative space-y-2 lg:space-y-0">
+                      <EraMapPlateStage
+                        activeMapItem={activeMapItem}
+                        activePlatePins={activePlatePins}
+                        highlightedLandmarkId={highlightedLandmarkId}
+                        activeMapHandoff={activeMapHandoff}
+                        variant="panel"
+                        onJumpToMap={onJumpToMap}
+                      />
 
-                    <button
-                      type="button"
-                      onClick={() => onSelectImage?.(activeMapItem, mapInspectLightboxItems)}
-                      className="w-full lg:w-auto lg:absolute lg:bottom-2 lg:right-2 px-2.5 py-1.5 min-h-[36px] lg:min-h-[32px] rounded bg-ink-primary/85 text-white text-xs font-mono-ref hover:bg-potteries-brick cursor-pointer"
-                    >
-                      Inspect map plate
-                    </button>
-                  </div>
+                      <button
+                        type="button"
+                        onClick={() => onSelectImage?.(activeMapItem, mapInspectLightboxItems)}
+                        className="w-full lg:w-auto lg:absolute lg:bottom-2 lg:right-2 px-2.5 py-1.5 min-h-[36px] lg:min-h-[32px] rounded bg-ink-primary/85 text-white text-xs font-mono-ref hover:bg-potteries-brick cursor-pointer"
+                      >
+                        Inspect map plate
+                      </button>
+                    </div>
 
-                  {/* Mobile (<lg): wrapped interactive legend strip matching numbered map badges */}
-                  {activePlatePins.length > 0 && (
-                    /* biome-ignore lint/a11y/useSemanticElements: mobile landmark legend uses ARIA group */
-                    <div
-                      data-testid="timeline-mobile-pin-legend"
-                      role="group"
-                      aria-label="Era map landmarks"
-                      className="lg:hidden flex flex-wrap items-center gap-1.5"
-                    >
-                      {activePlatePins.map((pin, idx) => {
-                        const isActivePin = pin.landmarkId === highlightedLandmarkId;
-                        return (
-                          <button
-                            key={`legend-${pin.landmarkId}`}
-                            type="button"
-                            onClick={() => onJumpToMap?.(pin.landmarkId, activeMapHandoff)}
-                            aria-label={`${idx + 1}. ${pin.label}`}
-                            className={`inline-flex items-center gap-1.5 px-2.5 py-1 min-h-[36px] rounded-full text-xs font-semibold border cursor-pointer transition-colors ${
-                              isActivePin
-                                ? 'bg-potteries-brick text-white border-potteries-brick'
-                                : 'bg-white text-ink-primary border-control-border hover:bg-surface-muted'
-                            }`}
-                          >
-                            <span
-                              aria-hidden="true"
-                              className={`inline-flex items-center justify-center w-4 h-4 rounded-full text-[10px] font-mono-ref font-semibold ${
+                    {/* Mobile (<lg): wrapped interactive legend strip matching numbered map badges */}
+                    {activePlatePins.length > 0 && (
+                      /* biome-ignore lint/a11y/useSemanticElements: mobile landmark legend uses ARIA group */
+                      <div
+                        data-testid="timeline-mobile-pin-legend"
+                        role="group"
+                        aria-label="Era map landmarks"
+                        className="lg:hidden flex flex-wrap items-center gap-1.5"
+                      >
+                        {activePlatePins.map((pin, idx) => {
+                          const isActivePin = pin.landmarkId === highlightedLandmarkId;
+                          return (
+                            <button
+                              key={`legend-${pin.landmarkId}`}
+                              type="button"
+                              onClick={() => onJumpToMap?.(pin.landmarkId, activeMapHandoff)}
+                              aria-label={`${idx + 1}. ${pin.label}`}
+                              className={`inline-flex items-center gap-1.5 px-2.5 py-1 min-h-[36px] rounded-full text-xs font-semibold border cursor-pointer transition-colors ${
                                 isActivePin
-                                  ? 'bg-white text-potteries-brick'
-                                  : 'bg-[#1F4E5F] text-white'
+                                  ? 'bg-potteries-brick text-white border-potteries-brick'
+                                  : 'bg-white text-ink-primary border-control-border hover:bg-surface-muted'
                               }`}
                             >
-                              {idx + 1}
-                            </span>
-                            <span>{pin.label}</span>
-                          </button>
-                        );
-                      })}
-                    </div>
-                  )}
-                </>
-              )}
+                              <span
+                                aria-hidden="true"
+                                className={`inline-flex items-center justify-center w-4 h-4 rounded-full text-[10px] font-mono-ref font-semibold ${
+                                  isActivePin
+                                    ? 'bg-white text-potteries-brick'
+                                    : 'bg-[#1F4E5F] text-white'
+                                }`}
+                              >
+                                {idx + 1}
+                              </span>
+                              <span>{pin.label}</span>
+                            </button>
+                          );
+                        })}
+                      </div>
+                    )}
+                  </>
+                )}
 
-              <EraMapPlateNotices
-                isAlternatePlateWithoutPins={isAlternatePlateWithoutPins}
-                isHighlightedLandmarkUnpinned={isHighlightedLandmarkUnpinned}
-                highlightedLandmark={highlightedLandmark}
-              />
+                <EraMapPlateNotices
+                  isAlternatePlateWithoutPins={isAlternatePlateWithoutPins}
+                  isHighlightedLandmarkUnpinned={isHighlightedLandmarkUnpinned}
+                  highlightedLandmark={highlightedLandmark}
+                />
 
-              {/* Map Layer Switcher */}
-              {spatialLayer.alternateMapFiles.length > 0 && (
-                <div className="space-y-1">
-                  <span className="block text-xs font-mono-ref text-ink-secondary">Map layer:</span>
-                  {/* biome-ignore lint/a11y/useSemanticElements: map layer selector uses ARIA group */}
-                  <div
-                    role="group"
-                    aria-label="Era map layers"
-                    className="flex flex-wrap items-center gap-1.5"
-                  >
-                    {[spatialLayer.mapFile, ...spatialLayer.alternateMapFiles].map((file) => {
-                      const item = GALLERY_BY_FILE.get(file);
-                      const active = activeMapFile === file;
-                      const buttonLabel = formatEraMapLayerLabel(file, item);
-                      return (
-                        <button
-                          key={file}
-                          type="button"
-                          title={item?.caption ?? buttonLabel}
-                          aria-pressed={active}
-                          onClick={() =>
-                            setOverrideMapFile(
-                              file === spatialLayer.mapFile
-                                ? null
-                                : { era: effectiveSpatialEra, file }
-                            )
-                          }
-                          className={`px-2.5 py-1 min-h-[36px] lg:min-h-[32px] rounded text-xs font-mono-ref border cursor-pointer transition-colors text-left ${
-                            active
-                              ? 'bg-blue-brick text-white border-blue-brick'
-                              : 'bg-white text-blue-brick border-control-border hover:bg-surface-muted'
-                          }`}
-                        >
-                          {buttonLabel}
-                        </button>
-                      );
-                    })}
-                  </div>
-                </div>
-              )}
-
-              <p className="text-base text-ink-secondary leading-relaxed">{spatialLayer.summary}</p>
-
-              {/* Era Plate Strip (single-row horizontal strip on desktop & mobile) */}
-              {eraStripItems.length > 0 && (
-                <div className="space-y-1.5 pt-2 border-t border-border-hairline">
-                  <span className="block text-xs font-mono-ref uppercase tracking-wider text-ink-secondary">
-                    Key Era Plates ({eraStripItems.length})
-                  </span>
-                  <HorizontalScrollStrip
-                    key={effectiveSpatialEra}
-                    alwaysScrollable
-                    surfaceColor="#F7F4EE"
-                    nudgeLabel="key era plates"
-                  >
+                {/* Map Layer Switcher */}
+                {spatialLayer.alternateMapFiles.length > 0 && (
+                  <div className="space-y-1">
+                    <span className="block text-xs font-mono-ref text-ink-secondary">
+                      Map layer:
+                    </span>
+                    {/* biome-ignore lint/a11y/useSemanticElements: map layer selector uses ARIA group */}
                     <div
-                      data-testid="timeline-era-plates-strip"
-                      className="flex items-center gap-2 w-max"
+                      role="group"
+                      aria-label="Era map layers"
+                      className="flex flex-wrap items-center gap-1.5"
                     >
-                      {eraStripItems.map((item) => {
-                        const useStripMatte = shouldUseArchivalMatte(item.variant, 4 / 3);
+                      {[spatialLayer.mapFile, ...spatialLayer.alternateMapFiles].map((file) => {
+                        const item = GALLERY_BY_FILE.get(file);
+                        const active = activeMapFile === file;
+                        const buttonLabel = formatEraMapLayerLabel(file, item);
                         return (
                           <button
-                            key={item.file}
+                            key={file}
                             type="button"
-                            onClick={() => onSelectImage?.(item, eraStripItems)}
-                            aria-label={`Inspect era plate: ${item.caption}`}
-                            className={`shrink-0 w-[92px] aspect-[4/3] rounded-lg overflow-hidden border border-control-border hover:border-potteries-brick cursor-pointer transition-colors ${
-                              useStripMatte
-                                ? 'flex items-center justify-center bg-surface-muted/80 p-1'
-                                : 'bg-surface-muted'
+                            title={item?.caption ?? buttonLabel}
+                            aria-pressed={active}
+                            onClick={() =>
+                              setOverrideMapFile(
+                                file === spatialLayer.mapFile
+                                  ? null
+                                  : { era: effectiveSpatialEra, file }
+                              )
+                            }
+                            className={`px-2.5 py-1 min-h-[36px] lg:min-h-[32px] rounded text-xs font-mono-ref border cursor-pointer transition-colors text-left ${
+                              active
+                                ? 'bg-blue-brick text-white border-blue-brick'
+                                : 'bg-white text-blue-brick border-control-border hover:bg-surface-muted'
                             }`}
                           >
-                            <ResponsivePicture
-                              file={item.file}
-                              alt={item.alt}
-                              variant={item.variant}
-                              mode="thumbnail"
-                              sizes="96px"
-                              loading="lazy"
-                              pictureClassName={
-                                useStripMatte
-                                  ? 'flex items-center justify-center w-full h-full'
-                                  : 'w-full h-full block'
-                              }
-                              className={
-                                useStripMatte
-                                  ? 'max-w-full max-h-full w-auto h-auto object-contain'
-                                  : 'w-full h-full object-cover'
-                              }
-                            />
+                            {buttonLabel}
                           </button>
                         );
                       })}
                     </div>
-                  </HorizontalScrollStrip>
+                  </div>
+                )}
+
+                <p className="text-base text-ink-secondary leading-relaxed">
+                  {spatialLayer.summary}
+                </p>
+
+                {/* Era Plate Strip (single-row horizontal strip on desktop & mobile) */}
+                {eraStripItems.length > 0 && (
+                  <div className="space-y-1.5 pt-2 border-t border-border-hairline">
+                    <span className="block text-xs font-mono-ref uppercase tracking-wider text-ink-secondary">
+                      Key Era Plates ({eraStripItems.length})
+                    </span>
+                    <HorizontalScrollStrip
+                      key={effectiveSpatialEra}
+                      alwaysScrollable
+                      surfaceColor="#F7F4EE"
+                      nudgeLabel="key era plates"
+                    >
+                      <div
+                        data-testid="timeline-era-plates-strip"
+                        className="flex items-center gap-2 w-max"
+                      >
+                        {eraStripItems.map((item) => {
+                          const useStripMatte = shouldUseArchivalMatte(item.variant, 4 / 3);
+                          return (
+                            <button
+                              key={item.file}
+                              type="button"
+                              onClick={() => onSelectImage?.(item, eraStripItems)}
+                              aria-label={`Inspect era plate: ${item.caption}`}
+                              className={`shrink-0 w-[92px] aspect-[4/3] rounded-lg overflow-hidden border border-control-border hover:border-potteries-brick cursor-pointer transition-colors ${
+                                useStripMatte
+                                  ? 'flex items-center justify-center bg-surface-muted/80 p-1'
+                                  : 'bg-surface-muted'
+                              }`}
+                            >
+                              <ResponsivePicture
+                                file={item.file}
+                                alt={item.alt}
+                                variant={item.variant}
+                                mode="thumbnail"
+                                sizes="96px"
+                                loading="lazy"
+                                pictureClassName={
+                                  useStripMatte
+                                    ? 'flex items-center justify-center w-full h-full'
+                                    : 'w-full h-full block'
+                                }
+                                className={
+                                  useStripMatte
+                                    ? 'max-w-full max-h-full w-auto h-auto object-contain'
+                                    : 'w-full h-full object-cover'
+                                }
+                              />
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </HorizontalScrollStrip>
+                  </div>
+                )}
+              </div>
+              {railHasMoreBelow && (
+                <div
+                  data-testid="timeline-rail-scroll-cue"
+                  aria-hidden="true"
+                  className="hidden lg:flex pointer-events-none absolute inset-x-0 bottom-0 h-14 bg-linear-to-t from-paper-bg via-paper-bg/92 to-transparent items-end justify-center pb-2 transition-opacity duration-150 motion-reduce:transition-none"
+                >
+                  <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-white/95 border border-border-hairline text-[11px] font-medium text-ink-secondary shadow-card">
+                    <span>More layers &amp; plates</span>
+                    <ChevronDown className="w-3 h-3 text-potteries-brick" />
+                  </span>
                 </div>
               )}
             </div>
@@ -1073,11 +1170,11 @@ export default function TimelineTab({
         </div>
       )}
 
-      {/* Sticky Mobile Era Map Launcher (<lg, clear of --mobile-bottom-nav-height) */}
-      {!isPrinting && filteredEvents.length > 0 && (
+      {/* Sticky Mobile Era Map Launcher (<lg, only shown once inline Era Spatial Context card scrolls out of view) */}
+      {!isPrinting && filteredEvents.length > 0 && inlineEraCardOutOfView && !mobileEraMapOpen && (
         <div
           data-testid="timeline-mobile-map-launcher-bar"
-          className="print-hidden lg:hidden fixed left-1/2 -translate-x-1/2 bottom-[calc(var(--mobile-bottom-nav-height,4rem)+0.75rem)] z-30 max-w-[calc(100vw-1.5rem)]"
+          className="print-hidden miniplayer-reveal lg:hidden fixed left-1/2 -translate-x-1/2 bottom-[calc(var(--mobile-bottom-nav-height,4.25rem)+0.75rem)] z-30 max-w-[calc(100vw-1.5rem)]"
         >
           <button
             ref={mobileDrawerLauncherRef}
@@ -1104,7 +1201,7 @@ export default function TimelineTab({
           aria-modal="true"
           aria-label={`Era Map Drawer — ${spatialLayer.era}`}
           data-testid="timeline-mobile-map-drawer"
-          className="print-hidden lg:hidden fixed inset-0 z-50 flex items-end justify-center bg-ink-primary/60 backdrop-blur-xs"
+          className="print-hidden backdrop-reveal lg:hidden fixed inset-0 z-50 flex items-end justify-center bg-ink-primary/60 backdrop-blur-xs"
         >
           <button
             type="button"
@@ -1115,7 +1212,7 @@ export default function TimelineTab({
           />
           <div
             ref={mobileDrawerDialogRef}
-            className="relative z-10 w-full max-w-xl max-h-[82vh] bg-paper-bg rounded-t-2xl border-t border-border-hairline shadow-modal flex flex-col overflow-hidden"
+            className="sheet-reveal relative z-10 w-full max-w-xl max-h-[82vh] bg-paper-bg rounded-t-2xl border-t border-border-hairline shadow-modal flex flex-col overflow-hidden"
           >
             <div className="shrink-0 px-4 py-3 border-b border-border-hairline flex items-center justify-between gap-2 bg-paper-bg">
               <div className="min-w-0">

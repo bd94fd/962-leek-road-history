@@ -5,12 +5,14 @@ import {
   Copy,
   Image as ImageIcon,
   LinkHorizontal,
+  Plus,
   SquareAxisVertical,
+  Tag,
   Trash2,
   Undo2,
   X,
 } from 'lucide-react';
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { COMPARISON_PAIRS } from '../data/comparisonPairs';
 import { GALLERY_BY_FILE } from '../data/galleryData';
 import { SOURCES, type SourceRecord } from '../data/sources';
@@ -27,8 +29,15 @@ import { buildHashState } from '../utils/hashState';
 import {
   decodeCollectionParam,
   encodeCollectionParam,
+  getSavedItemKey,
+  MAX_COLLECTION_DESCRIPTION_LENGTH,
+  MAX_COLLECTION_TITLE_LENGTH,
+  MAX_SAVED_ITEM_NOTE_LENGTH,
+  MAX_SAVED_ITEM_TAGS,
+  MAX_SAVED_TAG_LENGTH,
   MAX_SHARED_COLLECTION_ITEMS,
   type SavedCollectionState,
+  type SavedItemKind,
   useSavedCollection,
 } from '../utils/savedCollection';
 import { ExportMenu } from './ExportMenu';
@@ -58,6 +67,137 @@ export interface SavedCollectionDrawerProps {
   onJumpToSource: (sourceId: string) => void;
 }
 
+interface SavedItemAnnotationsProps {
+  kind: SavedItemKind;
+  id: string;
+  itemLabel: string;
+  note: string;
+  tags: readonly string[];
+  readOnly: boolean;
+  onSaveNote: (note: string) => void;
+  onSaveTags: (tags: readonly string[]) => void;
+}
+
+function SavedItemAnnotations({
+  kind,
+  id,
+  itemLabel,
+  note,
+  tags,
+  readOnly,
+  onSaveNote,
+  onSaveTags,
+}: SavedItemAnnotationsProps) {
+  const [draftNote, setDraftNote] = useState(note);
+  const [draftTag, setDraftTag] = useState('');
+
+  useEffect(() => {
+    setDraftNote(note);
+  }, [note]);
+
+  const handleAddTag = () => {
+    const clean = draftTag.replace(/\s+/g, ' ').trim().slice(0, MAX_SAVED_TAG_LENGTH);
+    if (!clean) return;
+    if (tags.length >= MAX_SAVED_ITEM_TAGS) return;
+    if (tags.some((t) => t.toLowerCase() === clean.toLowerCase())) {
+      setDraftTag('');
+      return;
+    }
+    onSaveTags([...tags, clean]);
+    setDraftTag('');
+  };
+
+  const handleRemoveTag = (tagToRemove: string) => {
+    onSaveTags(tags.filter((t) => t !== tagToRemove));
+  };
+
+  if (readOnly && !note && tags.length === 0) return null;
+
+  return (
+    <div
+      data-testid={`saved-item-annotations-${kind}-${id}`}
+      className="mt-2 pt-2 border-t border-border-hairline/70 space-y-1.5"
+    >
+      {/* Tags list + add input */}
+      <div className="flex flex-wrap items-center gap-1">
+        {tags.map((tag) => (
+          <span
+            key={tag}
+            className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-surface-muted border border-control-border text-[11px] font-medium text-ink-primary"
+          >
+            <span>{tag}</span>
+            {!readOnly && (
+              <button
+                type="button"
+                onClick={() => handleRemoveTag(tag)}
+                aria-label={`Remove tag ${tag} from ${itemLabel}`}
+                className="inline-flex items-center justify-center rounded-full text-ink-secondary hover:text-potteries-brick cursor-pointer"
+              >
+                <X className="w-3 h-3" aria-hidden="true" />
+              </button>
+            )}
+          </span>
+        ))}
+        {!readOnly && tags.length < MAX_SAVED_ITEM_TAGS && (
+          <div className="inline-flex items-center gap-1">
+            <input
+              type="text"
+              value={draftTag}
+              onChange={(event) => setDraftTag(event.target.value)}
+              onKeyDown={(event) => {
+                if (event.key === 'Enter') {
+                  event.preventDefault();
+                  handleAddTag();
+                }
+              }}
+              maxLength={MAX_SAVED_TAG_LENGTH}
+              placeholder="Add tag…"
+              aria-label={`Add tag for ${itemLabel}`}
+              className="w-24 px-2 py-0.5 rounded-md border border-control-border bg-white text-[11px] text-ink-primary placeholder:text-ink-secondary/70 focus:outline-none focus:border-blue-brick"
+            />
+            <button
+              type="button"
+              onClick={handleAddTag}
+              disabled={!draftTag.trim()}
+              aria-label={`Save tag for ${itemLabel}`}
+              className="inline-flex items-center justify-center w-6 h-6 rounded-md border border-control-border bg-white text-ink-secondary hover:text-blue-brick hover:bg-surface-muted disabled:opacity-40 cursor-pointer disabled:cursor-default transition-colors"
+            >
+              <Plus className="w-3 h-3" aria-hidden="true" />
+            </button>
+          </div>
+        )}
+      </div>
+
+      {/* Inline note */}
+      {readOnly ? (
+        note ? (
+          <p className="text-[11px] text-ink-secondary italic leading-relaxed">{note}</p>
+        ) : null
+      ) : (
+        <input
+          type="text"
+          value={draftNote}
+          onChange={(event) => setDraftNote(event.target.value)}
+          onBlur={() => {
+            if (draftNote.trim() !== note) {
+              onSaveNote(draftNote);
+            }
+          }}
+          onKeyDown={(event) => {
+            if (event.key === 'Enter') {
+              event.currentTarget.blur();
+            }
+          }}
+          maxLength={MAX_SAVED_ITEM_NOTE_LENGTH}
+          placeholder="Add research note…"
+          aria-label={`Research note for ${itemLabel}`}
+          className="w-full px-2 py-1 rounded-md border border-border-hairline bg-white text-[11px] text-ink-primary placeholder:text-ink-secondary/70 focus:outline-none focus:border-blue-brick"
+        />
+      )}
+    </div>
+  );
+}
+
 export default function SavedCollectionDrawer({
   open,
   onClose,
@@ -74,9 +214,15 @@ export default function SavedCollectionDrawer({
     clearAll,
     mergeCollection,
     replaceCollection,
+    setMeta,
+    setItemNote,
+    setItemTags,
   } = useSavedCollection();
 
   const [citationStyle, setCitationStyle] = useState<CitationStyle>('bho');
+  const [activeTagFilter, setActiveTagFilter] = useState<string | null>(null);
+  const [draftTitle, setDraftTitle] = useState(localCollection.title ?? '');
+  const [draftDescription, setDraftDescription] = useState(localCollection.description ?? '');
   const [copiedLinkNotice, setCopiedLinkNotice] = useState<string | null>(null);
   const [copyLinkFailed, setCopyLinkFailed] = useState(false);
   const [copiedCitations, setCopiedCitations] = useState(false);
@@ -178,6 +324,66 @@ export default function SavedCollectionDrawer({
   const activeTotalCount =
     resolvedPlates.length + resolvedComparisons.length + resolvedSources.length;
 
+  useEffect(() => {
+    setDraftTitle(localCollection.title ?? '');
+  }, [localCollection.title]);
+
+  useEffect(() => {
+    setDraftDescription(localCollection.description ?? '');
+  }, [localCollection.description]);
+
+  const allAvailableTags = useMemo(() => {
+    const tagMap = new Map<string, string>();
+    const tagsRecord = activeCollection.tags;
+    if (tagsRecord) {
+      for (const itemTags of Object.values(tagsRecord)) {
+        for (const tag of itemTags) {
+          const lower = tag.toLowerCase();
+          if (!tagMap.has(lower)) {
+            tagMap.set(lower, tag);
+          }
+        }
+      }
+    }
+    return Array.from(tagMap.values()).sort((a, b) => a.localeCompare(b));
+  }, [activeCollection.tags]);
+
+  useEffect(() => {
+    if (
+      activeTagFilter &&
+      !allAvailableTags.some((t) => t.toLowerCase() === activeTagFilter.toLowerCase())
+    ) {
+      setActiveTagFilter(null);
+    }
+  }, [activeTagFilter, allAvailableTags]);
+
+  const matchesTagFilter = useCallback(
+    (kind: SavedItemKind, id: string): boolean => {
+      if (!activeTagFilter) return true;
+      const itemTags = activeCollection.tags?.[getSavedItemKey(kind, id)] ?? [];
+      return itemTags.some((t) => t.toLowerCase() === activeTagFilter.toLowerCase());
+    },
+    [activeTagFilter, activeCollection.tags]
+  );
+
+  const filteredPlates = useMemo(
+    () => resolvedPlates.filter((plate) => matchesTagFilter('plate', plate.file)),
+    [resolvedPlates, matchesTagFilter]
+  );
+
+  const filteredComparisons = useMemo(
+    () => resolvedComparisons.filter((pair) => matchesTagFilter('comparison', pair.id)),
+    [resolvedComparisons, matchesTagFilter]
+  );
+
+  const filteredSources = useMemo(
+    () => resolvedSources.filter((src) => matchesTagFilter('source', src.id)),
+    [resolvedSources, matchesTagFilter]
+  );
+
+  const filteredTotalCount =
+    filteredPlates.length + filteredComparisons.length + filteredSources.length;
+
   const handleCopyShareLink = async () => {
     const encoded = encodeCollectionParam(activeCollection, MAX_SHARED_COLLECTION_ITEMS);
     if (!encoded.param) return;
@@ -253,6 +459,10 @@ export default function SavedCollectionDrawer({
         plates: resolvedPlates,
         comparisons: resolvedComparisons,
         sources: resolvedSources,
+        title: activeCollection.title,
+        description: activeCollection.description,
+        notes: activeCollection.notes,
+        tags: activeCollection.tags,
       },
       format
     );
@@ -274,6 +484,10 @@ export default function SavedCollectionDrawer({
       plates: [...localCollection.plates],
       comparisons: [...localCollection.comparisons],
       sources: [...localCollection.sources],
+      ...(localCollection.title ? { title: localCollection.title } : {}),
+      ...(localCollection.description ? { description: localCollection.description } : {}),
+      ...(localCollection.notes ? { notes: { ...localCollection.notes } } : {}),
+      ...(localCollection.tags ? { tags: { ...localCollection.tags } } : {}),
     };
     replaceCollection(decodedShared.collection, {
       validPlates: VALID_PLATE_FILES,
@@ -294,6 +508,10 @@ export default function SavedCollectionDrawer({
       plates: [...localCollection.plates],
       comparisons: [...localCollection.comparisons],
       sources: [...localCollection.sources],
+      ...(localCollection.title ? { title: localCollection.title } : {}),
+      ...(localCollection.description ? { description: localCollection.description } : {}),
+      ...(localCollection.notes ? { notes: { ...localCollection.notes } } : {}),
+      ...(localCollection.tags ? { tags: { ...localCollection.tags } } : {}),
     };
     clearAll();
     setPendingAction(null);
@@ -567,146 +785,300 @@ export default function SavedCollectionDrawer({
             </div>
           ) : (
             <>
-              {resolvedPlates.length > 0 && (
+              {/* Named Research Pack metadata (title + description) */}
+              {!isPreviewMode ? (
+                <section
+                  aria-label="Research pack details"
+                  className="p-3 rounded-xl border border-border-hairline bg-paper-bg/70 space-y-2"
+                >
+                  <input
+                    type="text"
+                    data-testid="collection-pack-title-input"
+                    value={draftTitle}
+                    onChange={(event) => setDraftTitle(event.target.value)}
+                    onBlur={() => {
+                      if (draftTitle.trim() !== (localCollection.title ?? '')) {
+                        setMeta({ title: draftTitle });
+                      }
+                    }}
+                    maxLength={MAX_COLLECTION_TITLE_LENGTH}
+                    placeholder="Name this research pack (e.g. Bucknall Colliery 1898)…"
+                    aria-label="Research pack title"
+                    className="w-full px-2.5 py-1.5 rounded-lg border border-control-border bg-white text-xs font-semibold text-ink-primary placeholder:font-normal placeholder:text-ink-secondary/75 focus:outline-none focus:border-blue-brick"
+                  />
+                  <textarea
+                    rows={2}
+                    data-testid="collection-pack-description-input"
+                    value={draftDescription}
+                    onChange={(event) => setDraftDescription(event.target.value)}
+                    onBlur={() => {
+                      if (draftDescription.trim() !== (localCollection.description ?? '')) {
+                        setMeta({ description: draftDescription });
+                      }
+                    }}
+                    maxLength={MAX_COLLECTION_DESCRIPTION_LENGTH}
+                    placeholder="Add a brief research summary or question…"
+                    aria-label="Research pack description"
+                    className="w-full px-2.5 py-1.5 rounded-lg border border-control-border bg-white text-xs text-ink-primary placeholder:text-ink-secondary/75 resize-none focus:outline-none focus:border-blue-brick"
+                  />
+                </section>
+              ) : (
+                (activeCollection.title || activeCollection.description) && (
+                  <section
+                    aria-label="Shared research pack details"
+                    className="p-3 rounded-xl border border-border-hairline bg-paper-bg/70 space-y-1"
+                  >
+                    {activeCollection.title && (
+                      <p className="text-xs font-semibold text-ink-primary">
+                        {activeCollection.title}
+                      </p>
+                    )}
+                    {activeCollection.description && (
+                      <p className="text-xs text-ink-secondary leading-relaxed">
+                        {activeCollection.description}
+                      </p>
+                    )}
+                  </section>
+                )
+              )}
+
+              {/* Tag filter chips bar */}
+              {allAvailableTags.length > 0 && (
+                /* biome-ignore lint/a11y/useSemanticElements: tag filter chip group uses ARIA group */
+                <div
+                  data-testid="collection-tag-filter-bar"
+                  role="group"
+                  aria-label="Filter saved items by tag"
+                  className="flex flex-wrap items-center gap-1.5"
+                >
+                  <span className="inline-flex items-center gap-1 text-[11px] font-mono-ref text-ink-secondary mr-0.5">
+                    <Tag className="w-3 h-3" aria-hidden="true" />
+                    <span>Tags:</span>
+                  </span>
+                  <button
+                    type="button"
+                    aria-pressed={activeTagFilter === null}
+                    onClick={() => setActiveTagFilter(null)}
+                    className={`px-2 py-0.5 rounded-full text-[11px] font-semibold cursor-pointer transition-colors border ${
+                      activeTagFilter === null
+                        ? 'bg-blue-brick text-white border-blue-brick'
+                        : 'bg-white text-ink-secondary border-control-border hover:bg-surface-muted'
+                    }`}
+                  >
+                    All ({activeTotalCount})
+                  </button>
+                  {allAvailableTags.map((tag) => {
+                    const active = activeTagFilter?.toLowerCase() === tag.toLowerCase();
+                    return (
+                      <button
+                        key={tag}
+                        type="button"
+                        aria-pressed={active}
+                        onClick={() => setActiveTagFilter(active ? null : tag)}
+                        className={`px-2 py-0.5 rounded-full text-[11px] font-semibold cursor-pointer transition-colors border ${
+                          active
+                            ? 'bg-potteries-brick text-white border-potteries-brick'
+                            : 'bg-white text-ink-primary border-control-border hover:bg-surface-muted'
+                        }`}
+                      >
+                        {tag}
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
+
+              {activeTagFilter && filteredTotalCount === 0 && (
+                <p className="text-xs text-ink-secondary text-center py-6">
+                  No saved items match tag <strong>{activeTagFilter}</strong>.
+                </p>
+              )}
+
+              {filteredPlates.length > 0 && (
                 <section aria-label="Saved pictures" className="space-y-2">
                   <h3 className="flex items-center gap-1.5 text-xs font-mono-ref uppercase tracking-wider text-ink-secondary">
                     <ImageIcon className="w-3.5 h-3.5" aria-hidden="true" />
-                    <span>Pictures ({resolvedPlates.length})</span>
+                    <span>Pictures ({filteredPlates.length})</span>
                   </h3>
                   <ul className="space-y-2">
-                    {resolvedPlates.map((plate) => (
-                      <li
-                        key={plate.file}
-                        className="flex items-start gap-2.5 p-2 rounded-xl border border-border-hairline bg-paper-bg/70 hover:border-border-interactive transition-colors"
-                      >
-                        <button
-                          type="button"
-                          onClick={() => {
-                            onJumpToPlate(plate, resolvedPlates);
-                            onClose();
-                          }}
-                          className="flex-1 min-w-0 text-left flex items-start gap-2.5 cursor-pointer group"
+                    {filteredPlates.map((plate) => {
+                      const itemKey = getSavedItemKey('plate', plate.file);
+                      return (
+                        <li
+                          key={plate.file}
+                          className="p-2 rounded-xl border border-border-hairline bg-paper-bg/70 hover:border-border-interactive transition-colors"
                         >
-                          <span className="w-14 h-11 rounded-lg overflow-hidden bg-surface-muted shrink-0 block">
-                            <ResponsivePicture
-                              file={plate.file}
-                              alt={plate.alt}
-                              variant={plate.variant}
-                              mode="thumbnail"
-                              sizes="56px"
-                              width={56}
-                              height={44}
-                              loading="lazy"
-                              className="w-full h-full object-cover"
-                            />
-                          </span>
-                          <span className="min-w-0 flex-1 space-y-0.5">
-                            <span className="block text-[11px] font-mono-ref font-semibold text-potteries-brick">
-                              {plate.date}
-                            </span>
-                            <span className="block text-xs font-medium text-ink-primary group-hover:text-potteries-brick transition-colors line-clamp-2 leading-snug">
-                              {plate.caption}
-                            </span>
-                          </span>
-                        </button>
-                        {!isPreviewMode && (
-                          <button
-                            type="button"
-                            onClick={() => removeItem('plate', plate.file)}
-                            aria-label={`Remove ${plate.caption} from saved collection`}
-                            className="shrink-0 inline-flex items-center justify-center min-w-[36px] min-h-[36px] rounded-lg text-ink-secondary hover:bg-surface-muted hover:text-potteries-brick transition-colors cursor-pointer"
-                          >
-                            <X className="w-3.5 h-3.5" aria-hidden="true" />
-                          </button>
-                        )}
-                      </li>
-                    ))}
+                          <div className="flex items-start gap-2.5">
+                            <button
+                              type="button"
+                              onClick={() => {
+                                onJumpToPlate(plate, resolvedPlates);
+                                onClose();
+                              }}
+                              className="flex-1 min-w-0 text-left flex items-start gap-2.5 cursor-pointer group"
+                            >
+                              <span className="w-14 h-11 rounded-lg overflow-hidden bg-surface-muted shrink-0 block">
+                                <ResponsivePicture
+                                  file={plate.file}
+                                  alt={plate.alt}
+                                  variant={plate.variant}
+                                  mode="thumbnail"
+                                  sizes="56px"
+                                  width={56}
+                                  height={44}
+                                  loading="lazy"
+                                  className="w-full h-full object-cover"
+                                />
+                              </span>
+                              <span className="min-w-0 flex-1 space-y-0.5">
+                                <span className="block text-[11px] font-mono-ref font-semibold text-potteries-brick">
+                                  {plate.date}
+                                </span>
+                                <span className="block text-xs font-medium text-ink-primary group-hover:text-potteries-brick transition-colors line-clamp-2 leading-snug">
+                                  {plate.caption}
+                                </span>
+                              </span>
+                            </button>
+                            {!isPreviewMode && (
+                              <button
+                                type="button"
+                                onClick={() => removeItem('plate', plate.file)}
+                                aria-label={`Remove ${plate.caption} from saved collection`}
+                                className="shrink-0 inline-flex items-center justify-center min-w-[36px] min-h-[36px] rounded-lg text-ink-secondary hover:bg-surface-muted hover:text-potteries-brick transition-colors cursor-pointer"
+                              >
+                                <X className="w-3.5 h-3.5" aria-hidden="true" />
+                              </button>
+                            )}
+                          </div>
+                          <SavedItemAnnotations
+                            kind="plate"
+                            id={plate.file}
+                            itemLabel={plate.caption}
+                            note={activeCollection.notes?.[itemKey] ?? ''}
+                            tags={activeCollection.tags?.[itemKey] ?? []}
+                            readOnly={isPreviewMode}
+                            onSaveNote={(val) => setItemNote('plate', plate.file, val)}
+                            onSaveTags={(val) => setItemTags('plate', plate.file, val)}
+                          />
+                        </li>
+                      );
+                    })}
                   </ul>
                 </section>
               )}
 
-              {resolvedComparisons.length > 0 && (
+              {filteredComparisons.length > 0 && (
                 <section aria-label="Saved Then and Now comparisons" className="space-y-2">
                   <h3 className="flex items-center gap-1.5 text-xs font-mono-ref uppercase tracking-wider text-ink-secondary">
                     <SquareAxisVertical className="w-3.5 h-3.5" aria-hidden="true" />
-                    <span>Then &amp; Now Comparisons ({resolvedComparisons.length})</span>
+                    <span>Then &amp; Now Comparisons ({filteredComparisons.length})</span>
                   </h3>
                   <ul className="space-y-2">
-                    {resolvedComparisons.map((pair) => (
-                      <li
-                        key={pair.id}
-                        className="flex items-start gap-2 p-2.5 rounded-xl border border-border-hairline bg-paper-bg/70 hover:border-border-interactive transition-colors"
-                      >
-                        <button
-                          type="button"
-                          onClick={() => {
-                            onJumpToComparison(pair.id);
-                            onClose();
-                          }}
-                          className="flex-1 min-w-0 text-left space-y-0.5 cursor-pointer group"
+                    {filteredComparisons.map((pair) => {
+                      const itemKey = getSavedItemKey('comparison', pair.id);
+                      return (
+                        <li
+                          key={pair.id}
+                          className="p-2.5 rounded-xl border border-border-hairline bg-paper-bg/70 hover:border-border-interactive transition-colors"
                         >
-                          <span className="block text-xs font-semibold text-ink-primary group-hover:text-potteries-brick transition-colors">
-                            {pair.title}
-                          </span>
-                          <span className="block text-[11px] text-ink-secondary truncate">
-                            {pair.location} · {pair.beforeLabel} vs {pair.afterLabel}
-                          </span>
-                        </button>
-                        {!isPreviewMode && (
-                          <button
-                            type="button"
-                            onClick={() => removeItem('comparison', pair.id)}
-                            aria-label={`Remove ${pair.title} from saved collection`}
-                            className="shrink-0 inline-flex items-center justify-center min-w-[36px] min-h-[36px] rounded-lg text-ink-secondary hover:bg-surface-muted hover:text-potteries-brick transition-colors cursor-pointer"
-                          >
-                            <X className="w-3.5 h-3.5" aria-hidden="true" />
-                          </button>
-                        )}
-                      </li>
-                    ))}
+                          <div className="flex items-start gap-2">
+                            <button
+                              type="button"
+                              onClick={() => {
+                                onJumpToComparison(pair.id);
+                                onClose();
+                              }}
+                              className="flex-1 min-w-0 text-left space-y-0.5 cursor-pointer group"
+                            >
+                              <span className="block text-xs font-semibold text-ink-primary group-hover:text-potteries-brick transition-colors">
+                                {pair.title}
+                              </span>
+                              <span className="block text-[11px] text-ink-secondary truncate">
+                                {pair.location} · {pair.beforeLabel} vs {pair.afterLabel}
+                              </span>
+                            </button>
+                            {!isPreviewMode && (
+                              <button
+                                type="button"
+                                onClick={() => removeItem('comparison', pair.id)}
+                                aria-label={`Remove ${pair.title} from saved collection`}
+                                className="shrink-0 inline-flex items-center justify-center min-w-[36px] min-h-[36px] rounded-lg text-ink-secondary hover:bg-surface-muted hover:text-potteries-brick transition-colors cursor-pointer"
+                              >
+                                <X className="w-3.5 h-3.5" aria-hidden="true" />
+                              </button>
+                            )}
+                          </div>
+                          <SavedItemAnnotations
+                            kind="comparison"
+                            id={pair.id}
+                            itemLabel={pair.title}
+                            note={activeCollection.notes?.[itemKey] ?? ''}
+                            tags={activeCollection.tags?.[itemKey] ?? []}
+                            readOnly={isPreviewMode}
+                            onSaveNote={(val) => setItemNote('comparison', pair.id, val)}
+                            onSaveTags={(val) => setItemTags('comparison', pair.id, val)}
+                          />
+                        </li>
+                      );
+                    })}
                   </ul>
                 </section>
               )}
 
-              {resolvedSources.length > 0 && (
+              {filteredSources.length > 0 && (
                 <section aria-label="Saved bibliography sources" className="space-y-2">
                   <h3 className="flex items-center gap-1.5 text-xs font-mono-ref uppercase tracking-wider text-ink-secondary">
                     <BookBookmark className="w-3.5 h-3.5" aria-hidden="true" />
-                    <span>Bibliography Sources ({resolvedSources.length})</span>
+                    <span>Bibliography Sources ({filteredSources.length})</span>
                   </h3>
                   <ul className="space-y-2">
-                    {resolvedSources.map((src) => (
-                      <li
-                        key={src.id}
-                        className="flex items-start gap-2 p-2.5 rounded-xl border border-border-hairline bg-paper-bg/70 hover:border-border-interactive transition-colors"
-                      >
-                        <button
-                          type="button"
-                          onClick={() => {
-                            onJumpToSource(src.id);
-                            onClose();
-                          }}
-                          className="flex-1 min-w-0 text-left space-y-0.5 cursor-pointer group"
+                    {filteredSources.map((src) => {
+                      const itemKey = getSavedItemKey('source', src.id);
+                      return (
+                        <li
+                          key={src.id}
+                          className="p-2.5 rounded-xl border border-border-hairline bg-paper-bg/70 hover:border-border-interactive transition-colors"
                         >
-                          <span className="block text-[11px] font-mono-ref text-blue-brick font-semibold">
-                            {src.repository}
-                          </span>
-                          <span className="block text-xs font-medium text-ink-primary group-hover:text-potteries-brick transition-colors line-clamp-2 leading-snug">
-                            {src.label}
-                          </span>
-                        </button>
-                        {!isPreviewMode && (
-                          <button
-                            type="button"
-                            onClick={() => removeItem('source', src.id)}
-                            aria-label={`Remove ${src.label} from saved collection`}
-                            className="shrink-0 inline-flex items-center justify-center min-w-[36px] min-h-[36px] rounded-lg text-ink-secondary hover:bg-surface-muted hover:text-potteries-brick transition-colors cursor-pointer"
-                          >
-                            <X className="w-3.5 h-3.5" aria-hidden="true" />
-                          </button>
-                        )}
-                      </li>
-                    ))}
+                          <div className="flex items-start gap-2">
+                            <button
+                              type="button"
+                              onClick={() => {
+                                onJumpToSource(src.id);
+                                onClose();
+                              }}
+                              className="flex-1 min-w-0 text-left space-y-0.5 cursor-pointer group"
+                            >
+                              <span className="block text-[11px] font-mono-ref text-blue-brick font-semibold">
+                                {src.repository}
+                              </span>
+                              <span className="block text-xs font-medium text-ink-primary group-hover:text-potteries-brick transition-colors line-clamp-2 leading-snug">
+                                {src.label}
+                              </span>
+                            </button>
+                            {!isPreviewMode && (
+                              <button
+                                type="button"
+                                onClick={() => removeItem('source', src.id)}
+                                aria-label={`Remove ${src.label} from saved collection`}
+                                className="shrink-0 inline-flex items-center justify-center min-w-[36px] min-h-[36px] rounded-lg text-ink-secondary hover:bg-surface-muted hover:text-potteries-brick transition-colors cursor-pointer"
+                              >
+                                <X className="w-3.5 h-3.5" aria-hidden="true" />
+                              </button>
+                            )}
+                          </div>
+                          <SavedItemAnnotations
+                            kind="source"
+                            id={src.id}
+                            itemLabel={src.label}
+                            note={activeCollection.notes?.[itemKey] ?? ''}
+                            tags={activeCollection.tags?.[itemKey] ?? []}
+                            readOnly={isPreviewMode}
+                            onSaveNote={(val) => setItemNote('source', src.id, val)}
+                            onSaveTags={(val) => setItemTags('source', src.id, val)}
+                          />
+                        </li>
+                      );
+                    })}
                   </ul>
                 </section>
               )}

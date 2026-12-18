@@ -1,3 +1,4 @@
+import { ARCHIVAL_PALETTE } from '../constants/archivalPalette';
 import { wgs84ToOsGrid } from '../utils/osgb';
 import { CORRIDOR_CENTER } from './corridorCenter';
 import { LANDMARK_INDEX_BY_ID } from './landmarkIndex';
@@ -582,7 +583,7 @@ export const GEOLOGY_WMS_OVERLAYS: readonly GeologyWmsOverlay[] = [
     layers: 'BGS.50k.Linear.features',
     attribution:
       'Contains <a href="https://www.bgs.ac.uk/" target="_blank" rel="noopener noreferrer">British Geological Survey<span class="sr-only"> (opens in new tab)</span></a> materials &copy; UKRI (OGL v3.0)',
-    legendColor: '#9E3B2E',
+    legendColor: ARCHIVAL_PALETTE.potteriesBrick,
     defaultOpacity: 0.85,
   },
   {
@@ -610,7 +611,7 @@ export const CORRIDOR_HIGHLIGHTS: readonly TerraceCorridorOutline[] = [
     label: 'Trent Terrace — Southern Block (Nos. 938–978, 21 bays)',
     description:
       'OSM Way 556817736. Contains 962 Leek Road at bay 13 from the River Trent bridge (9th bay south of the central passage).',
-    color: '#9E3B2E',
+    color: ARCHIVAL_PALETTE.potteriesBrick,
     coordinates: [
       [53.02602, -2.15325],
       [53.02693, -2.15243],
@@ -2964,7 +2965,7 @@ export const GUIDED_TOURS: readonly GuidedTour[] = [
     title: 'Guided Era Tour — Chronological Corridor Walkthrough',
     shortTitle: 'Chronological Era',
     subtitle: '6 stops tracing Bucknall & Trent Terrace from 1840 turnpike meadows to 2026',
-    routeColor: '#9A3412',
+    routeColor: ARCHIVAL_PALETTE.potteriesBrick,
     routeDashed: false,
     stops: CHRONOLOGICAL_ERA_STOPS,
   },
@@ -3784,6 +3785,55 @@ export function buildGeographUrl(gridSquare: string): string {
   return `https://www.geograph.org.uk/gridref/${encodeURIComponent(gridSquare)}`;
 }
 
-export function buildNlsSideBySideUrl(lat: number, lon: number): string {
-  return `https://maps.nls.uk/geo/explore/side-by-side/#zoom=16&lat=${lat.toFixed(5)}&lon=${lon.toFixed(5)}&layers=6&right=ESRIWorld`;
+const NLS_LEFT_LAYER_CODE: Partial<Record<MapComparisonLayerId, string>> = {
+  'nls-6inch': '6',
+  'nls-6inch-1st': '6',
+  'nls-25inch': '168',
+  'nls-1inch': '1',
+  'nls-popular-1919': '168',
+  'nls-land-use-1930s': '170',
+  'nls-25k': '170',
+  'nls-newpopular-1945': '170',
+  'nls-natgrid-10k': '193',
+  'nls-bgs-sheet123': '168',
+  'bucknall-hospital-1902': '168',
+  osm: 'OSM',
+  'esri-aerial': 'ESRIWorld',
+};
+
+const NLS_RIGHT_LAYER_CODE: Partial<Record<MapComparisonLayerId, string>> = {
+  'esri-aerial': 'ESRIWorld',
+  osm: 'OSM',
+  'nls-6inch': '6',
+  'nls-6inch-1st': '6',
+  'nls-25inch': '168',
+  'nls-1inch': '1',
+  'nls-popular-1919': '168',
+  'nls-land-use-1930s': '170',
+  'nls-25k': '170',
+  'nls-newpopular-1945': '170',
+  'nls-natgrid-10k': '193',
+  'nls-bgs-sheet123': '168',
+  'bucknall-hospital-1902': '168',
+};
+
+export interface NlsSideBySideUrlOptions {
+  zoom?: number;
+  leftLayerId?: MapComparisonLayerId;
+  rightLayerId?: MapComparisonLayerId;
+}
+
+export function buildNlsSideBySideUrl(
+  lat: number,
+  lon: number,
+  options?: NlsSideBySideUrlOptions
+): string {
+  const zoom =
+    typeof options?.zoom === 'number' && Number.isFinite(options.zoom)
+      ? Math.max(12, Math.min(19, Math.round(options.zoom)))
+      : 16;
+  const leftCode = (options?.leftLayerId && NLS_LEFT_LAYER_CODE[options.leftLayerId]) || '6';
+  const rightCode =
+    (options?.rightLayerId && NLS_RIGHT_LAYER_CODE[options.rightLayerId]) || 'ESRIWorld';
+  return `https://maps.nls.uk/geo/explore/side-by-side/#zoom=${zoom}&lat=${lat.toFixed(5)}&lon=${lon.toFixed(5)}&layers=${leftCode}&right=${rightCode}`;
 }

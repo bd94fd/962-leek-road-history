@@ -166,7 +166,7 @@ const GUIDED_TOUR_SEEDS: readonly {
     title: 'Guided Era Tour — Chronological Corridor Walkthrough',
     shortTitle: 'Chronological Era',
     subtitle: '6 stops tracing Bucknall & Trent Terrace from 1840 turnpike meadows to 2026',
-    accentColor: '#9A3412',
+    accentColor: '#9B3D26',
     routeDashed: false,
     stops: [
       {

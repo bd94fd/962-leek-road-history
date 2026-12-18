@@ -6,6 +6,7 @@ import type {
   ArchiveSearchOverflowMode,
 } from '../utils/archiveSearch';
 import type { TabId } from '../utils/hashState';
+import { prefersReducedMotion } from '../utils/motion';
 
 export type FlatSearchOption =
   | {
@@ -107,7 +108,7 @@ export default function ArchiveSearchPopover({
     const el = chipStripRef.current;
     if (!el) return;
     if (typeof el.scrollBy === 'function') {
-      el.scrollBy({ left: delta, behavior: 'smooth' });
+      el.scrollBy({ left: delta, behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
     } else {
       el.scrollLeft += delta;
     }

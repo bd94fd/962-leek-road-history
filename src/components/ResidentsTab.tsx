@@ -292,7 +292,7 @@ export default function ResidentsTab({
                   key={item.recordId}
                   data-record-id={item.recordId}
                   tabIndex={-1}
-                  className={`scroll-target-record rounded-xl border p-5 space-y-2.5 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-brick ${
+                  className={`scroll-target-record rounded-2xl border p-5 space-y-2.5 shadow-card transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-brick ${
                     isFocused
                       ? 'bg-potteries-brick/10 border-potteries-brick ring-2 ring-potteries-brick'
                       : 'bg-white border-border-hairline'

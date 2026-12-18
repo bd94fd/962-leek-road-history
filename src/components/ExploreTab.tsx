@@ -12,16 +12,21 @@ import {
   Images,
   Map as MapIcon,
   MoreHorizontal,
+  Pause,
+  Play,
   Printer,
   RotateCcw,
   Sparkles,
+  Volume2,
   WifiOff,
   X,
 } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { useAudioTourOptional } from '../contexts/audioTourTypes';
 import { findComparisonIdsForLandmark, getComparisonPairLabel } from '../data/comparisonPairsIndex';
 import { FEATURED_VIDEOS, VIDEOS_COUNT } from '../data/landingData';
 import {
+  getStorySummariesForAdventure,
   LOCAL_STORY_SUMMARIES,
   type LocalStorySummary,
   WALKING_ADVENTURES_INDEX,
@@ -303,6 +308,7 @@ export default function ExploreTab({
   } = useWalkPassport();
 
   const isOnline = useOnlineStatus();
+  const audioTour = useAudioTourOptional();
   const fallbackOfflineTrailStatus = useOfflineTrailStatus();
   const { savingTrailId, offlineError, saveTrail, isTrailSaved } =
     externalOfflineTrailStatus ?? fallbackOfflineTrailStatus;
@@ -437,7 +443,7 @@ export default function ExploreTab({
       {/* Full-Bleed Immersive Museum-Guide Hero */}
       <section
         aria-label="Featured local history story walk"
-        className="-mx-3.5 sm:mx-0 sm:rounded-3xl overflow-hidden relative bg-[#141210] shadow-floating"
+        className="-mx-3.5 sm:mx-0 sm:rounded-2xl overflow-hidden relative bg-[#141210] shadow-floating"
       >
         <div className="relative sm:min-h-[440px] lg:min-h-[480px] flex flex-col sm:justify-end">
           <div className="relative w-full aspect-[16/10] sm:aspect-auto sm:absolute sm:inset-0 sm:h-full overflow-hidden">
@@ -507,7 +513,7 @@ export default function ExploreTab({
       {/* Family Walk Stamp Book ("Explorer Passport") */}
       <section
         aria-labelledby="family-stamp-book-heading"
-        className="rounded-3xl bg-surface-muted border border-border-hairline p-4 sm:p-6 shadow-card space-y-4"
+        className="rounded-2xl bg-surface-muted border border-border-hairline p-4 sm:p-6 shadow-card space-y-4"
       >
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="flex items-center gap-4">
@@ -666,7 +672,7 @@ export default function ExploreTab({
                         </>
                       )}
                     </button>
-                    <span className="text-xs font-semibold text-[#1F4E5F] max-w-[88px] text-center leading-tight line-clamp-1">
+                    <span className="text-xs font-semibold text-[#1F4E5F] max-w-[116px] text-center leading-tight">
                       {badgeLabel}
                     </span>
                   </li>
@@ -939,7 +945,57 @@ export default function ExploreTab({
                         </span>
                       )}
                     </span>
-                    <div className="flex items-center gap-1.5 shrink-0">
+                    <div className="flex flex-wrap items-center gap-1.5 shrink-0">
+                      {audioTour?.speechAvailable &&
+                        (() => {
+                          const adventureStories = getStorySummariesForAdventure(adventure.id);
+                          const adventureStoryIds = adventureStories.map((s) => s.id);
+                          const isThisAdventureActive =
+                            audioTour.activeStory?.adventureId === adventure.id &&
+                            audioTour.isPlaying;
+                          const isThisAdventurePlaying =
+                            isThisAdventureActive && !audioTour.isPaused;
+                          return (
+                            <button
+                              type="button"
+                              data-testid={`start-audio-tour-${adventure.id}`}
+                              aria-pressed={isThisAdventureActive}
+                              onClick={() => {
+                                if (isThisAdventureActive) {
+                                  audioTour.toggleMiniPlayPause();
+                                  return;
+                                }
+                                if (adventureStoryIds.length === 0) return;
+                                audioTour.setAutoAdvance(true);
+                                void audioTour.playStoryById(
+                                  adventureStoryIds[0],
+                                  adventureStoryIds
+                                );
+                              }}
+                              className={`relative inline-flex items-center gap-1 px-2.5 py-2 min-h-[44px] rounded-xl text-xs font-semibold border transition-colors cursor-pointer shrink-0 ${
+                                isThisAdventureActive
+                                  ? 'bg-ink-primary text-white border-ink-primary hover:bg-potteries-brick'
+                                  : 'bg-white text-ink-primary border-control-border hover:bg-paper-bg'
+                              }`}
+                            >
+                              {isThisAdventurePlaying ? (
+                                <Pause className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                              ) : isThisAdventureActive ? (
+                                <Play className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                              ) : (
+                                <Volume2 className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                              )}
+                              <span>
+                                {isThisAdventurePlaying
+                                  ? 'Pause Audio'
+                                  : isThisAdventureActive
+                                    ? 'Resume Audio'
+                                    : 'Start Audio Tour'}
+                              </span>
+                              <span className="sr-only"> — {adventure.title}</span>
+                            </button>
+                          );
+                        })()}
                       <button
                         type="button"
                         onClick={() => {
@@ -1012,7 +1068,7 @@ export default function ExploreTab({
                                 id={`trail-more-menu-${adventure.id}`}
                                 role="menu"
                                 aria-label={`More actions for ${adventure.title}`}
-                                className="popover-reveal absolute right-0 bottom-full mb-1.5 z-30 w-56 rounded-xl bg-white border border-control-border shadow-floating p-1.5 space-y-0.5"
+                                className="popover-reveal-up absolute right-0 bottom-full mb-1.5 z-30 w-56 rounded-xl bg-white border border-control-border shadow-floating p-1.5 space-y-0.5"
                               >
                                 {onPrintTrail && (
                                   <button
@@ -1164,7 +1220,7 @@ export default function ExploreTab({
             value={query}
             onChange={handleQueryChange}
             label="Search local stories and trails"
-            placeholder="Search stories, places, or clues (e.g. Bucknall, canal, Abbey)…"
+            placeholder="Search stories, places, or clues…"
             clearLabel="Clear local stories search"
             widthClass="sm:max-w-md"
             variant="editorial"
@@ -1362,7 +1418,7 @@ export default function ExploreTab({
       {/* Curated Archival & Local Films Strip */}
       <section
         aria-labelledby="explore-films-heading"
-        className="bg-white rounded-3xl border border-border-hairline p-5 sm:p-6 space-y-4 shadow-card"
+        className="bg-white rounded-2xl border border-border-hairline p-5 sm:p-6 space-y-4 shadow-card"
       >
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2.5">

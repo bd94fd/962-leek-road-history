@@ -63,3 +63,21 @@ export function getLightboxZoomAction(
 
   return null;
 }
+
+/**
+ * Resolves a Lightbox 90-degree rotation shortcut (`Alt+R` anywhere in the dialog,
+ * or bare `r` when focus sits inside viewer controls or the image stage), ignoring
+ * Ctrl/Cmd combinations and editable targets for WCAG 2.2 SC 2.1.4 compliance.
+ */
+export function isLightboxRotateShortcut(
+  event: KeyboardEvent,
+  isViewerControlFocused: boolean
+): boolean {
+  if (event.ctrlKey || event.metaKey || isEditableTarget(event.target)) {
+    return false;
+  }
+  const isR = event.code === 'KeyR' || event.key.toLowerCase() === 'r';
+  if (!isR) return false;
+  if (event.altKey) return true;
+  return isViewerControlFocused;
+}

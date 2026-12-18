@@ -6,9 +6,10 @@ export interface EmptyFilterStateProps {
 }
 
 const CONTAINER_VARIANT_CLASSES: Record<NonNullable<EmptyFilterStateProps['variant']>, string> = {
-  inset: 'rounded-lg bg-paper-bg border border-border-interactive p-6 text-center space-y-3',
-  card: 'bg-white rounded-xl border border-border-interactive p-6 text-center space-y-3',
-  editorial: 'bg-white rounded-2xl border border-border-hairline p-6 text-center space-y-3',
+  inset: 'rounded-lg bg-paper-bg border border-border-hairline p-6 text-center space-y-3',
+  card: 'bg-white rounded-xl border border-border-hairline shadow-card p-6 text-center space-y-3',
+  editorial:
+    'bg-white rounded-2xl border border-border-hairline shadow-card p-6 text-center space-y-3',
 };
 
 const BUTTON_VARIANT_CLASSES: Record<NonNullable<EmptyFilterStateProps['variant']>, string> = {
