@@ -257,7 +257,7 @@ describe('HistoricMapTab component — core controls & inspector', () => {
     expect(onSelectImage).toHaveBeenCalledTimes(1);
     expect(onSelectImage.mock.calls[0][0].file).toBe('pasttrack_1964_bucknall_park_view.png');
 
-    await user.click(within(inspector).getByRole('button', { name: /Browse Full Gallery/i }));
+    await user.click(within(inspector).getByRole('button', { name: /Browse All Pictures/i }));
     expect(onJumpToGallery).toHaveBeenCalledTimes(1);
 
     // Pin category filter narrows the directory (re-open Layers & Filters popover if closed)
@@ -289,7 +289,9 @@ describe('HistoricMapTab component — core controls & inspector', () => {
     }
 
     // Middot separator between 2026 MRA plate buttons uses high-contrast #57524C
-    const mineEntriesBtn = screen.getByRole('button', { name: 'View 2026 MRA Mine Entries Plate' });
+    const mineEntriesBtn = screen.getByRole('button', {
+      name: 'View 2026 Mining Remediation Authority Mine Entries Plate',
+    });
     const separator = mineEntriesBtn.nextElementSibling;
     expect(separator?.textContent?.trim()).toBe('·');
     expect(separator?.className).toContain('text-ink-secondary');
@@ -321,7 +323,7 @@ describe('HistoricMapTab component — core controls & inspector', () => {
     const inspector = screen.getByRole('complementary', {
       name: 'Selected map landmark details',
     });
-    expect(inspector.className).toContain('lg:max-h-[646px]');
+    expect(inspector.className).toContain('lg:max-h-[clamp(480px,calc(100dvh-18rem),646px)]');
 
     // Default landmark (962 Leek Road) has secondary plates and sources
     const tablist = within(inspector).getByRole('tablist', { name: 'Landmark inspector sections' });
@@ -491,15 +493,17 @@ describe('HistoricMapTab component — core controls & inspector', () => {
     const wmsLayer = wmsLayerInstances[0];
 
     act(() => {
-      baseLayer.handlers.tileerror?.forEach((cb) => {
-        cb();
-      });
-      baseLayer.handlers.tileerror?.forEach((cb) => {
-        cb();
-      }); // duplicate should deduplicate
-      historicLayer.handlers.tileerror?.forEach((cb) => {
-        cb();
-      });
+      // Exceed >=3 consecutive tileerror threshold (with 0 tileloads) for base & historic layers
+      for (let i = 0; i < 4; i += 1) {
+        baseLayer.handlers.tileerror?.forEach((cb) => {
+          cb();
+        });
+      }
+      for (let i = 0; i < 3; i += 1) {
+        historicLayer.handlers.tileerror?.forEach((cb) => {
+          cb();
+        });
+      }
       wmsLayer.handlers.tileerror?.forEach((cb) => {
         cb();
       });

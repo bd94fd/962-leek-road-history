@@ -569,9 +569,9 @@ export default function GalleryMapView({
           <aside
             data-testid="gallery-map-popup"
             aria-label={`Plates at ${selectedGroup.landmark.shortTitle}`}
-            className="absolute inset-x-3 bottom-3 sm:inset-x-auto sm:right-3 sm:top-3 sm:bottom-3 sm:w-80 z-[400] rounded-2xl bg-white/95 backdrop-blur-sm border border-control-border shadow-floating flex flex-col max-h-[55%] sm:max-h-none overflow-hidden"
+            className="popover-reveal absolute inset-x-3 bottom-3 sm:inset-x-auto sm:right-3 sm:top-3 sm:bottom-3 sm:w-80 z-[400] rounded-2xl bg-white/95 backdrop-blur-sm border border-control-border shadow-floating flex flex-col max-h-[55%] sm:max-h-none overflow-hidden"
           >
-            <div className="shrink-0 flex items-start justify-between gap-2 px-3.5 py-2.5 border-b border-surface-muted bg-paper-bg">
+            <div className="shrink-0 flex items-start justify-between gap-2 px-3.5 py-2.5 border-b border-border-hairline bg-paper-bg">
               <div className="min-w-0">
                 <p className="text-xs font-mono-ref text-potteries-brick font-semibold">
                   {selectedGroup.plates.length}{' '}
@@ -586,7 +586,7 @@ export default function GalleryMapView({
                 type="button"
                 onClick={closePopup}
                 aria-label="Close landmark plates popup"
-                className="inline-flex items-center justify-center min-w-[44px] min-h-[44px] sm:min-w-[32px] sm:min-h-[32px] rounded-lg text-ink-secondary hover:bg-surface-muted hover:text-ink-primary cursor-pointer"
+                className="inline-flex items-center justify-center min-w-[44px] min-h-[44px] sm:min-w-[32px] sm:min-h-[32px] rounded-lg text-ink-secondary hover:bg-surface-muted hover:text-ink-primary transition-colors cursor-pointer"
               >
                 <X className="w-4 h-4" aria-hidden="true" />
               </button>
@@ -626,7 +626,7 @@ export default function GalleryMapView({
             </div>
 
             {onJumpToMap && (
-              <div className="shrink-0 px-3 py-2 border-t border-surface-muted bg-paper-bg">
+              <div className="shrink-0 px-3 py-2 border-t border-border-hairline bg-paper-bg">
                 <button
                   type="button"
                   onClick={() => onJumpToMap(selectedGroup.landmark.id)}

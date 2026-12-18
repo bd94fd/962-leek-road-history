@@ -46,7 +46,7 @@ const TIER_META: Record<SourceTier, { label: string; badgeClassName: string }> =
 };
 
 const CITATION_STYLES: readonly { id: CitationStyle; label: string }[] = [
-  { id: 'bho', label: 'BHO' },
+  { id: 'bho', label: 'British History Online' },
   { id: 'chicago', label: 'Chicago' },
   { id: 'mla', label: 'MLA' },
 ];
@@ -398,7 +398,7 @@ export default function SourcesTab({
     <section
       ref={listRef}
       aria-labelledby="sources-bibliography-heading"
-      className="scroll-mt-20 bg-white rounded-xl border border-border-hairline p-5 sm:p-6 space-y-5"
+      className="scroll-mt-20 bg-white rounded-2xl border border-border-hairline shadow-card p-5 sm:p-6 space-y-5"
     >
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="space-y-1">

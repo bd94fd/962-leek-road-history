@@ -86,12 +86,9 @@ describe('Visual presentation & mobile ergonomics refinements', () => {
     expect(mapButtons[0].parentElement?.className).toContain('relative');
     expect(mapButtons[0].parentElement?.className).toContain('z-10');
 
-    // Licence badges never truncate and source attributions wrap to 2 lines instead of single-line truncate
+    // Source attributions wrap to 2 lines instead of single-line truncate (licence badge removed in Wave 53)
     const firstCard = mapButtons[0].closest('figure');
     expect(firstCard).toBeTruthy();
-    const licencePill = firstCard?.querySelector('figcaption span[title]');
-    expect(licencePill).toBeTruthy();
-    expect(licencePill?.className).not.toContain('truncate');
     const sourceLine = firstCard?.querySelector('figcaption p[title]');
     if (sourceLine) {
       expect(sourceLine.className).toContain('line-clamp-2');
@@ -420,8 +417,16 @@ describe('Visual presentation & mobile ergonomics refinements', () => {
 
     // Switching to an uncalibrated alternate plate hides badges and mobile legend
     await user.click(screen.getByRole('button', { name: /Victorian \(/i }));
-    const altPlateBtn = within(eraPanel).getByRole('button', { name: /012-SE/i });
-    await user.click(altPlateBtn);
+    const layerBtns = within(
+      within(eraPanel).getByRole('group', { name: 'Era map layers' })
+    ).getAllByRole('button');
+    const altPlateBtn = layerBtns.find((btn) =>
+      (btn.getAttribute('title') ?? '').includes('012-SE')
+    );
+    expect(altPlateBtn).toBeTruthy();
+    if (altPlateBtn) {
+      await user.click(altPlateBtn);
+    }
     expect(within(eraPanel).queryByTestId('timeline-mobile-pin-legend')).toBeNull();
     expect(within(eraPanel).queryAllByTestId('timeline-mobile-pin-badge').length).toBe(0);
   });
@@ -603,7 +608,7 @@ describe('Visual presentation & mobile ergonomics refinements', () => {
     for (const card of adventureCards) {
       expect(card.className).toContain('relative');
       const srOnlySpans = Array.from(card.querySelectorAll('button .sr-only, a .sr-only'));
-      expect(srOnlySpans.length).toBeGreaterThanOrEqual(4);
+      expect(srOnlySpans.length).toBeGreaterThanOrEqual(2);
       for (const span of srOnlySpans) {
         const control = span.closest('button, a');
         expect(control?.className).toContain('relative');

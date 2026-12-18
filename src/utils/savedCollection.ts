@@ -43,6 +43,7 @@ const EMPTY_COLLECTION: SavedCollectionState = Object.freeze({
 
 const listeners = new Set<() => void>();
 let memoryFallback: SavedCollectionState = EMPTY_COLLECTION;
+let storageFallbackActive = false;
 let cachedSnapshotKey = '|||';
 let cachedSnapshot: SavedCollectionState = EMPTY_COLLECTION;
 let storageListenerAttached = false;
@@ -89,7 +90,7 @@ function collectionKey(state: SavedCollectionState): string {
 }
 
 function readRawCollection(): SavedCollectionState {
-  if (typeof window === 'undefined') {
+  if (typeof window === 'undefined' || storageFallbackActive) {
     return memoryFallback;
   }
   try {
@@ -112,8 +113,10 @@ function writeCollection(next: SavedCollectionState): void {
   if (typeof window !== 'undefined') {
     try {
       window.localStorage.setItem(SAVED_COLLECTION_STORAGE_KEY, JSON.stringify(normalized));
+      storageFallbackActive = false;
     } catch {
       // Private browsing / quota exceeded — keep in-memory fallback
+      storageFallbackActive = true;
     }
   }
   notifyListeners();
@@ -177,8 +180,10 @@ export function clearSavedCollection(): void {
   if (typeof window !== 'undefined') {
     try {
       window.localStorage.removeItem(SAVED_COLLECTION_STORAGE_KEY);
+      storageFallbackActive = false;
     } catch {
       // Storage unavailable — memory already cleared
+      storageFallbackActive = true;
     }
   }
   notifyListeners();
@@ -347,6 +352,7 @@ function subscribeCollection(listener: () => void): () => void {
     storageListenerAttached = true;
     window.addEventListener('storage', (event) => {
       if (event.key === null || event.key === SAVED_COLLECTION_STORAGE_KEY) {
+        storageFallbackActive = false;
         notifyListeners();
       }
     });

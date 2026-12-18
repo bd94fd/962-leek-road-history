@@ -17,7 +17,7 @@ import { SOURCES } from '../data/sources';
 import { TERRACE_BAYS } from '../data/terraceLedger';
 import { TIMELINE } from '../data/timelineData';
 import { searchArchive } from '../utils/archiveSearch';
-import { getLicenceShortBadge, matchesGalleryEra, sortGalleryItems } from '../utils/galleryFilters';
+import { matchesGalleryEra, sortGalleryItems } from '../utils/galleryFilters';
 import { buildHashState, DEFAULT_HISTORIC_OPACITY, parseHashState } from '../utils/hashState';
 
 afterEach(() => {
@@ -327,10 +327,7 @@ describe('Wave 1 — Area 5: Curated & paginated Gallery, era facets, CC BY 4.0 
     expect(screen.getAllByRole('figure')).toHaveLength(Math.min(expectedCombined.length, 24));
   });
 
-  it('returns CC BY 4.0 from getLicenceShortBadge and uses 44px mobile touch targets on card buttons and scroll chevrons', () => {
-    expect(getLicenceShortBadge('CC BY 4.0')).toBe('CC BY 4.0');
-    expect(getLicenceShortBadge('CC BY-SA 4.0')).toBe('CC BY-SA 4.0');
-
+  it('uses 44px mobile touch targets on card buttons and scroll chevrons', () => {
     render(<GalleryView onSelectImage={vi.fn()} onJumpToMap={vi.fn()} />);
     const mapBtn = screen.getAllByRole('button', { name: /^View on map$/i })[0];
     expect(mapBtn.className).toContain('min-h-[44px]');

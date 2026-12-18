@@ -438,10 +438,9 @@ export default function ChecklistTab({
   };
 
   const handleDownloadBackup = () => {
-    const payload: ChecklistStorageV2 = { version: 2, doneIds, notes };
     downloadTextFile(
       '962-leek-road-checklist-backup.json',
-      JSON.stringify(payload, null, 2),
+      buildChecklistJson(CHECKLIST, doneIds, notes),
       'application/json;charset=utf-8'
     );
   };
@@ -499,14 +498,6 @@ export default function ChecklistTab({
       '962-leek-road-archive-checklist.csv',
       buildChecklistCsv(CHECKLIST, doneIds, notes),
       'text/csv;charset=utf-8'
-    );
-  };
-
-  const handleExportJson = () => {
-    downloadTextFile(
-      '962-leek-road-archive-checklist.json',
-      buildChecklistJson(CHECKLIST, doneIds, notes),
-      'application/json;charset=utf-8'
     );
   };
 
@@ -677,7 +668,7 @@ export default function ChecklistTab({
 
   return (
     <div ref={listRef} className="space-y-6">
-      <section className="bg-white rounded-xl border border-border-hairline p-6 space-y-4">
+      <section className="bg-white rounded-2xl border border-border-hairline shadow-card p-6 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
             <h2 className="text-2xl font-semibold">Decisive Offline Archive Checklist</h2>
@@ -868,19 +859,6 @@ export default function ChecklistTab({
                         type="button"
                         role="menuitem"
                         onClick={() => {
-                          handleExportJson();
-                          setManageMenuOpen(false);
-                          manageTriggerRef.current?.focus();
-                        }}
-                        className="w-full flex items-center gap-2 px-2.5 py-2 min-h-[36px] rounded-lg text-xs font-medium text-ink-primary hover:bg-surface-muted cursor-pointer text-left"
-                      >
-                        <Download className="w-3.5 h-3.5 text-blue-brick" aria-hidden="true" />
-                        <span>Export JSON</span>
-                      </button>
-                      <button
-                        type="button"
-                        role="menuitem"
-                        onClick={() => {
                           handleDownloadBackup();
                           setManageMenuOpen(false);
                           manageTriggerRef.current?.focus();
@@ -888,7 +866,7 @@ export default function ChecklistTab({
                         className="w-full flex items-center gap-2 px-2.5 py-2 min-h-[36px] rounded-lg text-xs font-medium text-ink-primary hover:bg-surface-muted cursor-pointer text-left"
                       >
                         <Download className="w-3.5 h-3.5 text-blue-brick" aria-hidden="true" />
-                        <span>Backup progress</span>
+                        <span>Backup JSON</span>
                       </button>
                       <button
                         type="button"
@@ -1014,7 +992,7 @@ export default function ChecklistTab({
                         {isRepoVerified && (
                           <span className="inline-flex items-center gap-1 text-xs font-mono-ref px-2 py-0.5 rounded bg-[#2B593F] text-white">
                             <Lock className="w-3 h-3" aria-hidden="true" />
-                            <span>Verified in repository</span>
+                            <span>Verified in archive</span>
                           </span>
                         )}
                         <span
@@ -1063,7 +1041,7 @@ export default function ChecklistTab({
       {/* Leads Still Being Checked & Open Archive Checks */}
       <section
         aria-labelledby="quarantined-leads-heading"
-        className="print-hidden bg-paper-bg rounded-xl border border-control-border p-6 space-y-4"
+        className="print-hidden bg-paper-bg rounded-2xl border border-border-hairline p-6 space-y-4"
       >
         <div className="flex flex-wrap items-start justify-between gap-2">
           <div className="space-y-1">
@@ -1110,7 +1088,15 @@ export default function ChecklistTab({
                     key={chip.id}
                     type="button"
                     aria-pressed={active}
-                    onClick={() => setQueueTypeFilter(chip.id)}
+                    onClick={() => {
+                      setQueueTypeFilter(chip.id);
+                      if (
+                        (chip.id === 'followups' || chip.id === 'homonyms') &&
+                        parishFilter !== 'all'
+                      ) {
+                        setParishFilter('all');
+                      }
+                    }}
                     className={`px-3 py-1.5 min-h-[36px] rounded-full text-xs font-medium border cursor-pointer transition-colors ${
                       active
                         ? 'bg-[#7A5714] text-white border-[#7A5714]'
@@ -1125,47 +1111,55 @@ export default function ChecklistTab({
           </div>
 
           <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-            {parishOptions.length > 0 && (
-              <div className="flex flex-wrap items-center gap-1.5">
-                <span className="text-xs font-mono-ref text-ink-secondary">Parish:</span>
-                {/* biome-ignore lint/a11y/useSemanticElements: button toggle group uses ARIA group */}
-                <div
-                  className="flex flex-wrap gap-1.5"
-                  role="group"
-                  aria-label="Filter leads by parish"
-                >
-                  <button
-                    type="button"
-                    aria-pressed={parishFilter === 'all'}
-                    onClick={() => setParishFilter('all')}
-                    className={`px-2.5 py-1 min-h-[32px] rounded-full text-xs font-medium border cursor-pointer transition-colors ${
-                      parishFilter === 'all'
-                        ? 'bg-blue-brick text-white border-blue-brick'
-                        : 'bg-white text-ink-primary border-control-border hover:bg-surface-muted'
-                    }`}
+            {parishOptions.length > 0 &&
+              queueTypeFilter !== 'followups' &&
+              queueTypeFilter !== 'homonyms' && (
+                <div className="flex flex-wrap items-center gap-1.5">
+                  <span className="text-xs font-mono-ref text-ink-secondary">Parish:</span>
+                  {/* biome-ignore lint/a11y/useSemanticElements: button toggle group uses ARIA group */}
+                  <div
+                    className="flex flex-wrap gap-1.5"
+                    role="group"
+                    aria-label="Filter leads by parish"
                   >
-                    All parishes
-                  </button>
-                  {parishOptions.map((parish) => {
-                    const active = parishFilter === parish;
-                    return (
-                      <button
-                        key={parish}
-                        type="button"
-                        aria-pressed={active}
-                        onClick={() => setParishFilter(parish)}
-                        className={`px-2.5 py-1 min-h-[32px] rounded-full text-xs font-medium border cursor-pointer transition-colors ${
-                          active
-                            ? 'bg-blue-brick text-white border-blue-brick'
-                            : 'bg-white text-ink-primary border-control-border hover:bg-surface-muted'
-                        }`}
-                      >
-                        {parish}
-                      </button>
-                    );
-                  })}
+                    <button
+                      type="button"
+                      aria-pressed={parishFilter === 'all'}
+                      onClick={() => setParishFilter('all')}
+                      className={`px-2.5 py-1 min-h-[32px] rounded-full text-xs font-medium border cursor-pointer transition-colors ${
+                        parishFilter === 'all'
+                          ? 'bg-blue-brick text-white border-blue-brick'
+                          : 'bg-white text-ink-primary border-control-border hover:bg-surface-muted'
+                      }`}
+                    >
+                      All parishes
+                    </button>
+                    {parishOptions.map((parish) => {
+                      const active = parishFilter === parish;
+                      return (
+                        <button
+                          key={parish}
+                          type="button"
+                          aria-pressed={active}
+                          onClick={() => setParishFilter(parish)}
+                          className={`px-2.5 py-1 min-h-[32px] rounded-full text-xs font-medium border cursor-pointer transition-colors ${
+                            active
+                              ? 'bg-blue-brick text-white border-blue-brick'
+                              : 'bg-white text-ink-primary border-control-border hover:bg-surface-muted'
+                          }`}
+                        >
+                          {parish}
+                        </button>
+                      );
+                    })}
+                  </div>
                 </div>
-              </div>
+              )}
+            {queueTypeFilter === 'all' && parishFilter !== 'all' && (
+              <p className="w-full text-xs text-ink-secondary">
+                Parish filtering applies to Leads to Check; open archive checks and excluded
+                homonyms are hidden while filtered by parish.
+              </p>
             )}
 
             {repoOptions.length > 0 && (

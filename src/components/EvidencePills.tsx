@@ -1,4 +1,4 @@
-import { ChevronDown, ChevronUp, Image as ImageIcon } from 'lucide-react';
+import { ChevronDown, Image as ImageIcon } from 'lucide-react';
 import { useState } from 'react';
 
 export interface EvidencePillItem {
@@ -57,19 +57,17 @@ export function EvidencePills<T extends EvidencePillItem>({
           onClick={() => setExpanded((prev) => !prev)}
           className="inline-flex items-center gap-1 px-3 py-1.5 min-h-[36px] rounded-full text-xs font-semibold bg-surface-muted text-ink-primary border border-control-border hover:bg-border-hairline transition-colors cursor-pointer"
         >
-          {expanded ? (
-            <>
-              <span>Show fewer plates</span>
-              <ChevronUp className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-            </>
-          ) : (
-            <>
-              <span>
-                Show all {itemList.length} plates (+{hiddenCount})
-              </span>
-              <ChevronDown className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-            </>
-          )}
+          <span>
+            {expanded
+              ? 'Show fewer plates'
+              : `Show all ${itemList.length} plates (+${hiddenCount})`}
+          </span>
+          <ChevronDown
+            className={`w-3.5 h-3.5 shrink-0 transition-transform duration-150 motion-reduce:transition-none ${
+              expanded ? 'rotate-180' : ''
+            }`}
+            aria-hidden="true"
+          />
         </button>
       )}
     </div>

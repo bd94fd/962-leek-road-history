@@ -113,7 +113,7 @@ describe('HistoricMapTab component — layers, overlays & performance', () => {
     await user.click(moreBtn);
     expect(screen.getByRole('menuitem', { name: /Copy Link to current map view/i })).toBeTruthy();
     expect(
-      screen.getByRole('menuitem', { name: /NLS Side-by-Side/i }).getAttribute('href')
+      screen.getByRole('menuitem', { name: /Historic Maps Side-by-Side/i }).getAttribute('href')
     ).toContain('maps.nls.uk');
     await user.keyboard('{Escape}');
     expect(document.activeElement).toBe(moreBtn);
@@ -546,7 +546,7 @@ describe('HistoricMapTab component — layers, overlays & performance', () => {
     expect(mapWrapper?.className).not.toContain('h-[460px]');
 
     const refSection = screen.getByRole('region', {
-      name: 'BGS Boreholes and Statutory Heritage Reference',
+      name: 'British Geological Survey Boreholes and Statutory Heritage Reference',
     });
     const heritageCards = refSection.querySelectorAll(
       'article[data-record-id^="statutory-heritage-"]'

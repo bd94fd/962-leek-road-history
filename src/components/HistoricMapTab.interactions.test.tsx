@@ -442,7 +442,7 @@ describe('HistoricMapTab component — interactions, trails & accessibility', ()
 
     // 2026 MRA plate buttons
     const mineEntriesBtn = screen.getByRole('button', {
-      name: 'View 2026 MRA Mine Entries Plate',
+      name: 'View 2026 Mining Remediation Authority Mine Entries Plate',
     });
     const shallowWorkingsBtn = screen.getByRole('button', {
       name: 'View 2026 Shallow Workings Plate',
@@ -450,8 +450,10 @@ describe('HistoricMapTab component — interactions, trails & accessibility', ()
     expect(mineEntriesBtn.className).toContain('min-h-[36px]');
     expect(shallowWorkingsBtn.className).toContain('min-h-[36px]');
 
-    // Tile-error banner buttons
+    // Tile-error banner buttons (requires >=3 consecutive tile errors)
     act(() => {
+      tileLayerInstances[0]?.handlers.tileerror?.[0]?.();
+      tileLayerInstances[0]?.handlers.tileerror?.[0]?.();
       tileLayerInstances[0]?.handlers.tileerror?.[0]?.();
     });
     const useLocalBtn = await screen.findByRole('button', { name: 'Use Local Plates' });
@@ -498,7 +500,7 @@ describe('HistoricMapTab component — interactions, trails & accessibility', ()
     expect(
       screen.getByRole('heading', {
         level: 3,
-        name: /BGS Boreholes \(69 in Bucknall corridor\) & Statutory Heritage \(29\)/i,
+        name: /British Geological Survey Boreholes \(69 in Bucknall corridor\) & Statutory Heritage \(29\)/i,
       })
     ).toBeTruthy();
     expect(screen.getByText(/SJ84NE204/)).toBeTruthy();

@@ -400,6 +400,8 @@ export default function SecondaryTabPanels({
                       onQueryChange={onSectionQueryChange}
                       onClearFocus={onClearFocus}
                       onReturnToSearch={onReturnToSearch}
+                      onJumpToTerraceBay13={() => onSelectTerraceBay('962')}
+                      onJumpToChecklist={() => onSelectTab('checklist')}
                     />
                   )}
                   {activeTab === 'terrace' && (

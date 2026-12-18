@@ -1,4 +1,4 @@
-import { ChevronDown, ChevronUp, Columns2, Footprints, Layers, MapPin, X } from 'lucide-react';
+import { ChevronDown, Columns2, Footprints, Layers, MapPin, X } from 'lucide-react';
 import { memo, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { findComparisonIdsForLandmark, getComparisonPairLabel } from '../data/comparisonPairsIndex';
 import { resolveEvidenceItems, TIMELINE_EVIDENCE } from '../data/evidenceLinks';
@@ -207,7 +207,10 @@ const TimelineCardBody = memo(function TimelineCardBody({
               className="print-hidden shrink-0 inline-flex items-center gap-1 px-2.5 py-1.5 min-h-[36px] rounded-lg bg-white border border-control-border text-xs font-semibold text-blue-brick hover:bg-surface-muted transition-colors cursor-pointer"
             >
               <span>Collapse</span>
-              <ChevronUp className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+              <ChevronDown
+                className="w-3.5 h-3.5 shrink-0 rotate-180 transition-transform duration-150 motion-reduce:transition-none"
+                aria-hidden="true"
+              />
             </button>
           )}
         </div>
@@ -333,7 +336,7 @@ function formatEraMapLayerLabel(file: string, item?: GalleryItem): string {
   const dateLabel = item?.date?.trim() || file;
   const sheetMatch = file.match(/staffs_(\d{3}_[ns][ew])/i);
   if (sheetMatch) {
-    return `${dateLabel} · OS 6-in ${sheetMatch[1].replace('_', '-').toUpperCase()}`;
+    return `${dateLabel} · OS 6-in Map`;
   }
   const epwMatch = file.match(/(epw\d+)/i);
   if (epwMatch) {
@@ -342,9 +345,7 @@ function formatEraMapLayerLabel(file: string, item?: GalleryItem): string {
       .split(/[.,(]/)[0]
       .trim()
       .slice(0, 26);
-    return placeHint
-      ? `${dateLabel} · ${epwMatch[1].toUpperCase()} ${placeHint}`
-      : `${dateLabel} · ${epwMatch[1].toUpperCase()}`;
+    return placeHint ? `${dateLabel} · Aerial (${placeHint})` : `${dateLabel} · Aerial View`;
   }
   if (!item?.caption) return dateLabel;
   // Derive concise descriptor from caption by stripping leading date/year and trimming to first clause
@@ -682,7 +683,7 @@ export default function TimelineTab({
   }, [isPrinting]);
 
   return (
-    <section className="bg-white rounded-xl border border-border-hairline p-6 space-y-5">
+    <section className="bg-white rounded-2xl border border-border-hairline shadow-card p-6 space-y-5">
       <div>
         <h2 className="text-2xl font-semibold mb-1">Chronological History: Deep Time–2026</h2>
         <p className="prose-measure text-ink-secondary">
@@ -856,9 +857,9 @@ export default function TimelineTab({
           {/* Synchronized Sticky Era Map Panel (surfaced above timeline cards on mobile, bounded sticky 5-col rail on desktop) */}
           <aside
             aria-label="Synchronized Era Map Panel"
-            className="print-hidden order-1 lg:order-2 lg:col-span-5 lg:sticky lg:top-[calc(var(--sticky-nav-height,57px)+var(--sticky-subbar-height,7.5rem)+1rem)] lg:max-h-[calc(100vh-var(--sticky-nav-height,57px)-var(--sticky-subbar-height,7.5rem)-2rem)] rounded-2xl bg-paper-bg border border-border-hairline shadow-card flex flex-col overflow-hidden"
+            className="print-hidden order-1 lg:order-2 lg:col-span-5 lg:sticky lg:top-[calc(var(--sticky-nav-height,57px)+var(--sticky-subbar-height,7.5rem)+1rem)] lg:max-h-[calc(100vh-var(--sticky-nav-height,57px)-var(--sticky-subbar-height,7.5rem)-2rem)] rounded-xl bg-paper-bg/60 border border-border-hairline flex flex-col overflow-hidden"
           >
-            <div className="shrink-0 px-4 pt-3.5 pb-3 border-b border-border-hairline flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2 bg-paper-bg">
+            <div className="shrink-0 px-4 pt-3.5 pb-3 border-b border-border-hairline flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2 bg-paper-bg/60">
               <div className="min-w-0">
                 <span className="inline-flex items-center gap-1 text-xs font-mono-ref uppercase tracking-wider text-potteries-brick">
                   <Layers className="w-3.5 h-3.5" aria-hidden="true" />
@@ -874,14 +875,15 @@ export default function TimelineTab({
                   aria-expanded={mobileEraMapOpen}
                   aria-controls="timeline-era-map-body"
                   onClick={() => setMobileEraMapOpen((prev) => !prev)}
-                  className="lg:hidden inline-flex items-center gap-1 px-2.5 py-1.5 min-h-[36px] rounded-lg bg-white border border-border-interactive text-ink-primary text-xs font-semibold hover:bg-surface-muted cursor-pointer"
+                  className="lg:hidden inline-flex items-center gap-1 px-2.5 py-1.5 min-h-[36px] rounded-lg bg-white border border-border-interactive text-ink-primary text-xs font-semibold hover:bg-surface-muted transition-colors cursor-pointer"
                 >
                   <span>{mobileEraMapOpen ? 'Hide map' : 'Show map'}</span>
-                  {mobileEraMapOpen ? (
-                    <ChevronUp className="w-3.5 h-3.5" aria-hidden="true" />
-                  ) : (
-                    <ChevronDown className="w-3.5 h-3.5" aria-hidden="true" />
-                  )}
+                  <ChevronDown
+                    className={`w-3.5 h-3.5 transition-transform duration-150 motion-reduce:transition-none ${
+                      mobileEraMapOpen ? 'rotate-180' : ''
+                    }`}
+                    aria-hidden="true"
+                  />
                 </button>
                 {onJumpToMap && (
                   <button
@@ -1110,6 +1112,7 @@ export default function TimelineTab({
                         <button
                           key={file}
                           type="button"
+                          title={item?.caption ?? buttonLabel}
                           aria-pressed={active}
                           onClick={() =>
                             setOverrideMapFile(

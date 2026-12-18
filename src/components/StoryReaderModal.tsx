@@ -418,10 +418,13 @@ function StoryReaderModalInner({
                             : 'w-full h-full object-cover group-hover:scale-[1.01] transition-transform duration-300 motion-reduce:transform-none'
                         }
                       />
-                      <div
-                        aria-hidden="true"
-                        className="absolute inset-x-0 bottom-0 h-20 bg-linear-to-t from-black/75 to-transparent"
-                      />
+                      {!useHeroMatte && (
+                        <div
+                          data-testid="story-hero-scrim"
+                          aria-hidden="true"
+                          className="absolute inset-x-0 bottom-0 h-20 bg-linear-to-t from-black/75 to-transparent"
+                        />
+                      )}
                       <div className="absolute bottom-3 left-3 right-3 sm:right-32 flex flex-wrap items-center gap-1.5 pointer-events-none">
                         <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-potteries-brick text-white text-xs font-semibold shadow-card">
                           <Footprints className="w-3.5 h-3.5" aria-hidden="true" />
@@ -533,7 +536,7 @@ function StoryReaderModalInner({
                       <span className="font-medium">{speechError}</span>
                       <button
                         type="button"
-                        onClick={() => audioTour.playStory(story, queueIds)}
+                        onClick={() => audioTour.playStory(story, queueIds, currentSegmentIndex)}
                         className="inline-flex items-center gap-1 px-3 py-1.5 min-h-[36px] rounded-full bg-potteries-brick text-white font-semibold hover:bg-potteries-brick-hover transition-colors cursor-pointer shrink-0"
                       >
                         Retry

@@ -43,6 +43,7 @@ export interface WalkthroughProgress {
 
 const listeners = new Set<() => void>();
 let memoryFallbackIds: string[] = [];
+let storageFallbackActive = false;
 let cachedSnapshotKey = '';
 let cachedSnapshot: readonly string[] = [];
 let storageListenerAttached = false;
@@ -69,7 +70,7 @@ function sanitizeStoryIds(raw: unknown): string[] {
 }
 
 function readRawSpottedIds(): string[] {
-  if (typeof window === 'undefined') {
+  if (typeof window === 'undefined' || storageFallbackActive) {
     return [...memoryFallbackIds];
   }
   try {
@@ -92,8 +93,10 @@ function writeSpottedIds(ids: string[]): void {
   if (typeof window !== 'undefined') {
     try {
       window.localStorage.setItem(WALK_PASSPORT_STORAGE_KEY, JSON.stringify(sanitized));
+      storageFallbackActive = false;
     } catch {
       // Private browsing / storage quota exceeded — keep in-memory fallback
+      storageFallbackActive = true;
     }
   }
   notifyListeners();
@@ -126,8 +129,10 @@ function resetWalkPassport(): void {
   if (typeof window !== 'undefined') {
     try {
       window.localStorage.removeItem(WALK_PASSPORT_STORAGE_KEY);
+      storageFallbackActive = false;
     } catch {
       // Private browsing / storage unavailable — memory already cleared
+      storageFallbackActive = true;
     }
   }
   notifyListeners();
@@ -179,6 +184,7 @@ function subscribePassport(listener: () => void): () => void {
     storageListenerAttached = true;
     window.addEventListener('storage', (event) => {
       if (event.key === null || event.key === WALK_PASSPORT_STORAGE_KEY) {
+        storageFallbackActive = false;
         notifyListeners();
       }
     });

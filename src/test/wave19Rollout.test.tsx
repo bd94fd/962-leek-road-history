@@ -43,13 +43,9 @@ describe('Wave 19 Rollout — Search, Routing, Map Layers & Filter Polish', () =
     const toggleBtn = screen.getByRole('button', { name: /Filters & sort/i });
     await user.click(toggleBtn);
 
-    // Backdrop & Licence selector present
+    // Backdrop present (Licence dropdown removed in Wave 53)
     expect(screen.getByTestId('gallery-filters-backdrop')).toBeTruthy();
-    const licenceSelect = screen.getByLabelText('Licence') as HTMLSelectElement;
-    expect(licenceSelect).toBeTruthy();
-
-    await user.selectOptions(licenceSelect, 'open');
-    expect(onLicenceChange).toHaveBeenCalledWith('open');
+    expect(screen.queryByLabelText('Licence')).toBeNull();
 
     // Era pill triggers controlled callback
     await user.click(screen.getByRole('button', { name: 'Pre-1900' }));

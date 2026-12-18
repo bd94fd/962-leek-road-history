@@ -237,7 +237,7 @@ export function SpyglassLensOverlay({
   }, []);
 
   const handlePointerDown = useCallback(
-    (event: ReactPointerEvent<HTMLDivElement>) => {
+    (event: ReactPointerEvent<Element>) => {
       event.preventDefault();
       event.stopPropagation();
       const bounds = getContainerBounds();
@@ -255,7 +255,7 @@ export function SpyglassLensOverlay({
   );
 
   const handlePointerMove = useCallback(
-    (event: ReactPointerEvent<HTMLDivElement>) => {
+    (event: ReactPointerEvent<Element>) => {
       if (!isDraggingRef.current) return;
       event.preventDefault();
       event.stopPropagation();
@@ -279,7 +279,7 @@ export function SpyglassLensOverlay({
   );
 
   const finishDrag = useCallback(
-    (event: ReactPointerEvent<HTMLDivElement>) => {
+    (event: ReactPointerEvent<Element>) => {
       if (!isDraggingRef.current) return;
       isDraggingRef.current = false;
       dragRectRef.current = null;
@@ -367,7 +367,7 @@ export function SpyglassLensOverlay({
         </span>
       </div>
 
-      {/* Circular Spyglass Ring (interior passes clicks/pans through to Leaflet) */}
+      {/* Circular Spyglass Ring (interior passes clicks/pans through to Leaflet; 16px rim stroke is draggable) */}
       <div
         ref={ringRef}
         data-testid="spyglass-lens-ring"
@@ -379,6 +379,27 @@ export function SpyglassLensOverlay({
         }}
         className="pointer-events-none absolute -translate-x-1/2 -translate-y-1/2 rounded-full border-3 border-paper-bg ring-2 ring-potteries-brick shadow-floating"
       >
+        <svg
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 w-full h-full overflow-visible"
+          viewBox={`0 0 ${value.radius * 2} ${value.radius * 2}`}
+        >
+          <circle
+            data-testid="spyglass-lens-rim"
+            cx={value.radius}
+            cy={value.radius}
+            r={Math.max(value.radius - 1, 10)}
+            fill="none"
+            stroke="transparent"
+            strokeWidth={16}
+            pointerEvents="stroke"
+            onPointerDown={handlePointerDown}
+            onPointerMove={handlePointerMove}
+            onPointerUp={finishDrag}
+            onPointerCancel={finishDrag}
+            className="touch-none cursor-grab active:cursor-grabbing"
+          />
+        </svg>
         <div
           role="application"
           // biome-ignore lint/a11y/noNoninteractiveTabindex: 2D spatial drag handle uses ARIA application role and requires keyboard focus

@@ -330,7 +330,7 @@ function ChartPointMarker({
         cx={cx}
         cy={cy}
         r={isSelected ? (point.isTarget ? 7.5 : 6) : point.isTarget ? 5.5 : 4}
-        fill={point.isTarget ? '#9E3B2E' : '#2B3A4A'}
+        fill={point.isTarget ? 'var(--color-potteries-brick)' : '#2B3A4A'}
         fillOpacity={point.isTarget ? undefined : isSelected ? 1 : 0.7}
         stroke="#FFFFFF"
         strokeWidth={point.isTarget ? '1.5' : '1.25'}
@@ -422,7 +422,7 @@ const SoldPriceTrendChart = memo(function SoldPriceTrendChart() {
     .join(' ');
 
   return (
-    <section className="bg-white rounded-xl border border-border-hairline p-6 space-y-3">
+    <section className="bg-white rounded-2xl border border-border-hairline shadow-card p-6 space-y-3">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2">
           <TrendingUp className="w-5 h-5 text-potteries-brick" aria-hidden="true" />
@@ -576,7 +576,7 @@ const SoldPriceTrendChart = memo(function SoldPriceTrendChart() {
             {/* No. 962 trend polyline */}
             <polyline
               fill="none"
-              stroke="#9E3B2E"
+              stroke="var(--color-potteries-brick)"
               strokeWidth="2.5"
               points={targetPolylinePoints}
             />
@@ -834,7 +834,7 @@ export default function PricesTab({
 
   return (
     <div ref={containerRef} className="space-y-6">
-      <section className="bg-white rounded-xl border border-border-hairline p-6">
+      <section className="bg-white rounded-2xl border border-border-hairline shadow-card p-6">
         <div className="flex flex-wrap items-center justify-between gap-2 mb-1">
           <div className="flex flex-wrap items-baseline gap-2">
             <h2 className="text-2xl font-semibold">962 Leek Road — Complete 4-Sale Record</h2>
@@ -917,7 +917,7 @@ export default function PricesTab({
 
       <section
         ref={benchmarkRef}
-        className="bg-white rounded-xl border border-border-hairline p-6 space-y-4"
+        className="bg-white rounded-2xl border border-border-hairline shadow-card p-6 space-y-4"
       >
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>

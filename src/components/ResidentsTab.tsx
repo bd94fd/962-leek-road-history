@@ -197,7 +197,7 @@ export default function ResidentsTab({
 
   return (
     <section className="space-y-4">
-      <div className="bg-white rounded-xl border border-border-hairline p-6 space-y-4">
+      <div className="bg-white rounded-2xl border border-border-hairline shadow-card p-6 space-y-4">
         <div>
           <h2 className="text-2xl font-semibold mb-1">
             Verified Trent Terrace &amp; Leek Road Residents

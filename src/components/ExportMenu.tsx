@@ -65,15 +65,44 @@ export function ExportMenu({
 }: ExportMenuProps) {
   const menuId = useId();
   const [open, setOpen] = useState(false);
+  const [openUpward, setOpenUpward] = useState(false);
+  const [resolvedAlign, setResolvedAlign] = useState<'left' | 'right'>(align);
   const [exportedFormat, setExportedFormat] = useState<ExportFormat | null>(null);
+  const [exportError, setExportError] = useState<string | null>(null);
   const [statusMessage, setStatusMessage] = useState('');
   const containerRef = useRef<HTMLDivElement | null>(null);
   const menuRef = useRef<HTMLDivElement | null>(null);
   const triggerRef = useRef<HTMLButtonElement | null>(null);
   const pendingFocusRef = useRef<'first' | 'last'>('first');
 
+  const updatePopoverPlacement = useCallback(() => {
+    if (typeof window === 'undefined' || !triggerRef.current) {
+      setOpenUpward(false);
+      setResolvedAlign(align);
+      return;
+    }
+    const rect = triggerRef.current.getBoundingClientRect();
+    const isMobile = window.innerWidth < 768;
+    const bottomNavClearance = isMobile ? 84 : 16;
+    const estimatedMenuHeight = 250;
+    const estimatedMenuWidth = 236;
+    const spaceBelow = window.innerHeight - rect.bottom - bottomNavClearance;
+    const spaceAbove = rect.top - 16;
+    setOpenUpward(spaceBelow < estimatedMenuHeight && spaceAbove > spaceBelow);
+
+    if (align === 'right' && rect.right < estimatedMenuWidth) {
+      setResolvedAlign('left');
+    } else if (align === 'left' && window.innerWidth - rect.left < estimatedMenuWidth) {
+      setResolvedAlign('right');
+    } else {
+      setResolvedAlign(align);
+    }
+  }, [align]);
+
   useEffect(() => {
     if (!open) return;
+
+    updatePopoverPlacement();
 
     const focusMenuItem = () => {
       const items = Array.from(
@@ -108,14 +137,18 @@ export function ExportMenu({
     // Capture phase ensures Escape closes ExportMenu before parent dialogs/drawers (e.g. SavedCollectionDrawer)
     document.addEventListener('keydown', handleKeyDown, true);
     document.addEventListener('pointerdown', handlePointerDown);
+    window.addEventListener('resize', updatePopoverPlacement);
+    window.addEventListener('scroll', updatePopoverPlacement, true);
     return () => {
       if (rafId !== null && typeof window !== 'undefined') {
         window.cancelAnimationFrame?.(rafId);
       }
       document.removeEventListener('keydown', handleKeyDown, true);
       document.removeEventListener('pointerdown', handlePointerDown);
+      window.removeEventListener('resize', updatePopoverPlacement);
+      window.removeEventListener('scroll', updatePopoverPlacement, true);
     };
-  }, [open]);
+  }, [open, updatePopoverPlacement]);
 
   const handleTriggerKeyDown = useCallback(
     (event: ReactKeyboardEvent<HTMLButtonElement>) => {
@@ -171,7 +204,19 @@ export function ExportMenu({
     if (!content) return;
     const dateStamp = new Date().toISOString().slice(0, 10);
     const filename = `${filenamePrefix}-${dateStamp}.${opt.ext}`;
-    downloadTextFile(filename, content, opt.mime);
+    const ok = downloadTextFile(filename, content, opt.mime);
+    if (!ok) {
+      setExportedFormat(null);
+      setExportError('Download could not start in this browser.');
+      setStatusMessage(`Export failed for ${opt.label}`);
+      setOpen(false);
+      triggerRef.current?.focus();
+      window.setTimeout(() => {
+        setExportError(null);
+      }, 4000);
+      return;
+    }
+    setExportError(null);
     setExportedFormat(opt.format);
     setStatusMessage(
       `Exported ${itemCount} ${itemCount === 1 ? 'record' : 'records'} as ${opt.label}`
@@ -220,6 +265,17 @@ export function ExportMenu({
         {statusMessage}
       </span>
 
+      {exportError && (
+        <p
+          role="alert"
+          className={`absolute ${
+            resolvedAlign === 'left' ? 'left-0' : 'right-0'
+          } ${openUpward ? 'bottom-full mb-1.5' : 'top-full mt-1.5'} z-30 w-56 rounded-lg bg-[#FDF3E7] border border-potteries-brick/40 px-2.5 py-1.5 text-[11px] font-medium text-potteries-brick shadow-card`}
+        >
+          {exportError}
+        </p>
+      )}
+
       {open && (
         <div
           ref={menuRef}
@@ -227,13 +283,13 @@ export function ExportMenu({
           role="menu"
           aria-label={`${label} format options`}
           onKeyDown={handleMenuKeyDown}
-          className={`absolute ${
-            align === 'left' ? 'left-0' : 'right-0'
-          } top-full mt-1.5 z-30 w-56 rounded-xl bg-white border border-control-border shadow-floating p-1.5 space-y-0.5`}
+          className={`popover-reveal absolute ${resolvedAlign === 'left' ? 'left-0' : 'right-0'} ${
+            openUpward ? 'bottom-full mb-1.5' : 'top-full mt-1.5'
+          } z-30 w-56 max-w-[calc(100vw-2rem)] rounded-xl bg-white border border-control-border shadow-floating p-1.5 space-y-0.5`}
         >
           <p
             role="none"
-            className="px-2.5 py-1 text-[11px] font-mono-ref text-ink-secondary border-b border-surface-muted"
+            className="px-2.5 py-1 text-[11px] font-mono-ref text-ink-secondary border-b border-border-hairline"
           >
             Export {itemCount} {itemCount === 1 ? 'record' : 'records'}
           </p>
