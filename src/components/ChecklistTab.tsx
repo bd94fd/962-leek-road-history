@@ -41,6 +41,7 @@ import {
 } from '../utils/recordIds';
 import {
   matchesChecklistQuery,
+  matchesExcludedHomonymQuery,
   matchesFollowUpTaskQuery,
   matchesQueryText,
   matchesUnconfirmedLeadQuery,
@@ -234,13 +235,16 @@ export default function ChecklistTab({
     focusRequestNonce,
     onQueryChange,
     onFocusRequest: () => {
-      setInternalStatusFilter('all');
-      setInternalQueueTypeFilter('all');
-      setInternalParishFilter('all');
-      setInternalRepoFilter('all');
+      setStatusFilter('all');
+      if (!onQueueTypeFilterChange) {
+        setQueueTypeFilter('all');
+      }
+      setParishFilter('all');
+      setRepoFilter('all');
     },
   });
   const listRef = useRef<HTMLDivElement | null>(null);
+  const lastHandledFocusKeyRef = useRef<string | null>(null);
   const restoreInputRef = useRef<HTMLInputElement | null>(null);
   const manageMenuRef = useRef<HTMLDivElement | null>(null);
   const manageTriggerRef = useRef<HTMLButtonElement | null>(null);
@@ -571,14 +575,7 @@ export default function ChecklistTab({
     if (parishFilter !== 'all' || repoFilter !== 'all') return [];
     const q = normalizeQuery(keyword);
     if (!q) return EXCLUDED_HOMONYMS;
-    return EXCLUDED_HOMONYMS.filter((homonym) =>
-      matchesQueryText(
-        [homonym.name, homonym.location, homonym.postcode, homonym.reason, 'excluded homonym']
-          .filter(Boolean)
-          .join(' '),
-        q
-      )
-    );
+    return EXCLUDED_HOMONYMS.filter((homonym) => matchesExcludedHomonymQuery(homonym, q));
   }, [queueTypeFilter, parishFilter, repoFilter, keyword]);
 
   const totalQuarantinedCount =
@@ -615,7 +612,15 @@ export default function ChecklistTab({
   );
 
   useEffect(() => {
-    if (!focusedItemId || isFocusedVisible) return;
+    if (!focusedItemId) {
+      lastHandledFocusKeyRef.current = null;
+      return;
+    }
+    if (!focusedTask && !focusedLead && !focusedFollowUp && !focusedHomonym) return;
+    const focusKey = `${focusedItemId}:${focusRequestNonce}`;
+    if (lastHandledFocusKeyRef.current === focusKey) return;
+    lastHandledFocusKeyRef.current = focusKey;
+    if (isFocusedVisible) return;
     if (focusedTask) {
       setStatusFilter('all');
       setKeyword((prev) => {
@@ -644,19 +649,12 @@ export default function ChecklistTab({
       setRepoFilter('all');
       setKeyword((prev) => {
         const q = normalizeQuery(prev);
-        const text = [
-          focusedHomonym.name,
-          focusedHomonym.location,
-          focusedHomonym.postcode,
-          focusedHomonym.reason,
-        ]
-          .filter(Boolean)
-          .join(' ');
-        return q && !matchesQueryText(text, q) ? '' : prev;
+        return q && !matchesExcludedHomonymQuery(focusedHomonym, q) ? '' : prev;
       });
     }
   }, [
     focusedItemId,
+    focusRequestNonce,
     focusedTask,
     focusedLead,
     focusedFollowUp,

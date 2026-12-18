@@ -231,7 +231,7 @@ const GalleryView = memo(function GalleryView({
     focusRequestNonce,
     onQueryChange,
     onFocusRequest: () => {
-      setInternalSavedOnly(false);
+      setSavedOnly(false);
     },
   });
 

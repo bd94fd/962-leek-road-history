@@ -109,10 +109,10 @@ describe('useTabSearchQuerySync', () => {
     const input = screen.getByRole('textbox', { name: 'Tab filter' }) as HTMLInputElement;
     expect(input.value).toBe('trent');
     expect(document.activeElement).toBe(input);
-    expect(onQuerySync).toHaveBeenCalledWith('trent');
+    expect(onQuerySync).not.toHaveBeenCalled();
     expect(onFocusRequest).toHaveBeenCalledTimes(1);
 
-    // Re-rendering with the same nonce does not re-trigger focus callback
+    // Re-rendering with the same query and nonce does not fire onQuerySync or onFocusRequest
     input.blur();
     rerender(
       <QuerySyncHarness
@@ -125,9 +125,10 @@ describe('useTabSearchQuerySync', () => {
       />
     );
     expect(document.activeElement).not.toBe(input);
+    expect(onQuerySync).not.toHaveBeenCalled();
     expect(onFocusRequest).toHaveBeenCalledTimes(1);
 
-    // Incrementing nonce re-focuses and syncs updated query
+    // Changing initialQuery on rerender fires onQuerySync and re-focuses when nonce increments
     rerender(
       <QuerySyncHarness
         initialQuery="census"
@@ -140,11 +141,23 @@ describe('useTabSearchQuerySync', () => {
     );
     expect(input.value).toBe('census');
     expect(document.activeElement).toBe(input);
+    expect(onQuerySync).toHaveBeenCalledTimes(1);
+    expect(onQuerySync).toHaveBeenCalledWith('census');
     expect(onFocusRequest).toHaveBeenCalledTimes(2);
 
     // User typing fires both onUserQueryChange and onQueryChange
     await user.type(input, '!');
     expect(onUserQueryChange).toHaveBeenCalledWith('census!');
     expect(onQueryChange).toHaveBeenCalledWith('census!');
+  });
+
+  it('does not invoke onQuerySync on mount when initialQuery is null', () => {
+    const onQuerySync = vi.fn();
+    const { rerender } = render(<QuerySyncHarness initialQuery={null} onQuerySync={onQuerySync} />);
+    expect(onQuerySync).not.toHaveBeenCalled();
+
+    rerender(<QuerySyncHarness initialQuery="caldon" onQuerySync={onQuerySync} />);
+    expect(onQuerySync).toHaveBeenCalledTimes(1);
+    expect(onQuerySync).toHaveBeenCalledWith('caldon');
   });
 });

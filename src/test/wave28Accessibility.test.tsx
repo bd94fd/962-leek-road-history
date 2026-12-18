@@ -442,4 +442,34 @@ describe('Wave 28 — WCAG 2.2 Accessibility Fixes', () => {
       expect(pinLabel?.className).toContain('group-focus-visible:outline-ink-primary');
     });
   });
+
+  describe('6. Saved collection header trigger Label in Name (SC 2.5.3)', () => {
+    it('omits overriding aria-label, uses sr-only sm:not-sr-only with relative positioning, and exposes singular/plural accessible name', async () => {
+      window.localStorage.removeItem('bucknall-saved-collection-v1');
+      const { container, unmount } = render(<App />);
+
+      const trigger = screen.getByTestId('saved-collection-trigger');
+      expect(trigger.hasAttribute('aria-label')).toBe(false);
+      expect(trigger.className).toContain('relative');
+      expect(trigger.innerHTML).toContain('sr-only sm:not-sr-only');
+      expect(getButtonAccessibleName(trigger)).toBe('Saved 0 items in collection');
+      assertButtonsSatisfyLabelInName(container);
+      unmount();
+
+      window.localStorage.setItem(
+        'bucknall-saved-collection-v1',
+        JSON.stringify({
+          plates: [GALLERY_ITEMS[0].file],
+          comparisons: [],
+          sources: [],
+        })
+      );
+      const { container: savedContainer } = render(<App />);
+      const savedTrigger = screen.getByTestId('saved-collection-trigger');
+      expect(savedTrigger.hasAttribute('aria-label')).toBe(false);
+      expect(getButtonAccessibleName(savedTrigger)).toBe('Saved 1 item in collection');
+      assertButtonsSatisfyLabelInName(savedContainer);
+      window.localStorage.removeItem('bucknall-saved-collection-v1');
+    });
+  });
 });

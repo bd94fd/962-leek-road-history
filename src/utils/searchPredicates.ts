@@ -1,6 +1,15 @@
+import type { ExcludedHomonymRecord } from '../data/checklistData';
 import type { FollowUpTask, UnconfirmedLeadItem } from '../data/deriveHistory';
 import type { EnrichedLocalStory, WalkingAdventure } from '../data/localStories';
-import type { BgsBoreholeRecord, MapLandmark, StatutoryHeritageRecord } from '../data/mapData';
+import type {
+  BgsBoreholeRecord,
+  GeologyWmsOverlay,
+  HistoricAerialView,
+  HistoricOverlayLayer,
+  LocalMapPlate,
+  MapLandmark,
+  StatutoryHeritageRecord,
+} from '../data/mapData';
 import type {
   ChecklistItem,
   GalleryItem,
@@ -172,4 +181,67 @@ export function matchesStoryQuery(
     `${story.title} ${story.era} ${story.hook} ${story.paragraphs.join(' ')} ${story.spotToday} ${story.didYouKnow} ${story.landmark.title} ${adventure?.title ?? ''} ${adventure?.subtitle ?? ''} ${adventure?.description ?? ''}`,
     normalizedQuery
   );
+}
+
+export function getHistoricOverlaySearchText(layer: HistoricOverlayLayer): string {
+  return `${layer.id} ${layer.label} ${layer.shortLabel} ${layer.era} ${layer.description} ${layer.attribution} historic map overlay`;
+}
+
+export function matchesHistoricOverlayQuery(
+  layer: HistoricOverlayLayer,
+  normalizedQuery: string
+): boolean {
+  if (!normalizedQuery) return true;
+  return matchesQueryText(getHistoricOverlaySearchText(layer), normalizedQuery);
+}
+
+export function getGeologyWmsSearchText(wms: GeologyWmsOverlay): string {
+  return `${wms.id} ${wms.label} ${wms.shortLabel} ${wms.description} ${wms.layers} ${wms.attribution} geology wms`;
+}
+
+export function matchesGeologyWmsQuery(wms: GeologyWmsOverlay, normalizedQuery: string): boolean {
+  if (!normalizedQuery) return true;
+  return matchesQueryText(getGeologyWmsSearchText(wms), normalizedQuery);
+}
+
+export function getHistoricAerialViewSearchText(view: HistoricAerialView): string {
+  return `${view.id} ${view.archiveRef} ${view.year} ${view.title} ${view.viewDirection} ${view.imageFile} aerial britain from above`;
+}
+
+export function matchesHistoricAerialViewQuery(
+  view: HistoricAerialView,
+  normalizedQuery: string
+): boolean {
+  if (!normalizedQuery) return true;
+  return matchesQueryText(getHistoricAerialViewSearchText(view), normalizedQuery);
+}
+
+export function getLocalMapPlateSearchText(plate: LocalMapPlate): string {
+  const sheetText = (plate.sheets ?? []).map((s) => `${s.label} ${s.imageFile}`).join(' ');
+  return `${plate.layerId} ${plate.label} ${plate.imageFile} ${sheetText} local map plate`;
+}
+
+export function matchesLocalMapPlateQuery(plate: LocalMapPlate, normalizedQuery: string): boolean {
+  if (!normalizedQuery) return true;
+  return matchesQueryText(getLocalMapPlateSearchText(plate), normalizedQuery);
+}
+
+export function getExcludedHomonymSearchText(homonym: ExcludedHomonymRecord): string {
+  return `${homonym.name} ${homonym.location} ${homonym.postcode ?? ''} ${homonym.reason} excluded homonym false positive`;
+}
+
+export function matchesExcludedHomonymQuery(
+  homonym: ExcludedHomonymRecord,
+  normalizedQuery: string
+): boolean {
+  if (!normalizedQuery) return true;
+  return matchesQueryText(getExcludedHomonymSearchText(homonym), normalizedQuery);
+}
+
+export const TERRACE_CENTRAL_PASSAGE_SEARCH_TEXT =
+  'central passage between no. 978 and no. 980 divider';
+
+export function matchesCentralPassageQuery(normalizedQuery: string): boolean {
+  if (!normalizedQuery) return true;
+  return matchesQueryText(TERRACE_CENTRAL_PASSAGE_SEARCH_TEXT, normalizedQuery);
 }

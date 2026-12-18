@@ -32,7 +32,11 @@ import {
   getTerraceBayRecordId,
   TERRACE_PASSAGE_RECORD_ID,
 } from '../utils/recordIds';
-import { matchesQueryText, normalizeQuery } from '../utils/searchPredicates';
+import {
+  matchesCentralPassageQuery,
+  matchesQueryText,
+  normalizeQuery,
+} from '../utils/searchPredicates';
 import { CitationList, PrintModeContext } from './CitationList';
 import { EmptyFilterState } from './EmptyFilterState';
 import { EvidencePills } from './EvidencePills';
@@ -43,7 +47,7 @@ import { SearchMatchBanner } from './SearchMatchBanner';
 interface TerraceTabProps {
   onSelectImage?: (item: GalleryItem, items?: GalleryItem[]) => void;
   selectedHouse?: string;
-  onSelectHouse?: (displayLabel: string) => void;
+  onSelectHouse?: (displayLabel: string, options?: { replace?: boolean }) => void;
   focusedItemId?: string | null;
   focusRequestNonce?: number;
   initialQuery?: string | null;
@@ -107,9 +111,9 @@ export default function TerraceTab({
   );
 
   const selectHouse = useCallback(
-    (displayLabel: string) => {
+    (displayLabel: string, options?: { replace?: boolean }) => {
       if (onSelectHouse) {
-        onSelectHouse(displayLabel);
+        onSelectHouse(displayLabel, options);
       } else {
         setInternalSelectedHouse(displayLabel);
       }
@@ -153,12 +157,17 @@ export default function TerraceTab({
     return matches;
   }, [normalizedKeyword, epcOnlyByHouse, salesByHouse]);
 
+  const centralPassageMatches = useMemo(
+    () => Boolean(normalizedKeyword && matchesCentralPassageQuery(normalizedKeyword)),
+    [normalizedKeyword]
+  );
+
   useEffect(() => {
     if (!matchingBayLabels || matchingBayLabels.size === 0) return;
     if (!matchingBayLabels.has(selectedHouse)) {
       const firstMatch = TERRACE_BAYS.find((bay) => matchingBayLabels.has(bay.displayLabel));
       if (firstMatch) {
-        selectHouse(firstMatch.displayLabel);
+        selectHouse(firstMatch.displayLabel, { replace: true });
       }
     }
   }, [matchingBayLabels, selectedHouse, selectHouse]);
@@ -271,7 +280,7 @@ export default function TerraceTab({
 
     if (focusedBay) {
       lastHandledFocusKeyRef.current = requestKey;
-      selectHouse(focusedBay.displayLabel);
+      selectHouse(focusedBay.displayLabel, { replace: true });
       const focusHeading = () => {
         inspectorHeadingRef.current?.scrollIntoView?.({
           behavior: prefersReducedMotion() ? 'auto' : 'smooth',
@@ -455,7 +464,9 @@ export default function TerraceTab({
               role="status"
               aria-live="polite"
             >
-              {matchingBayLabels.size} of {TERRACE_BAYS.length} bays match “{keyword.trim()}”
+              {matchingBayLabels.size === 0 && centralPassageMatches
+                ? `Central Passage matches “${keyword.trim()}”`
+                : `${matchingBayLabels.size} of ${TERRACE_BAYS.length} bays${centralPassageMatches ? ' + Central Passage' : ''} match “${keyword.trim()}”`}
             </span>
           )}
         </div>
@@ -471,7 +482,7 @@ export default function TerraceTab({
           </SearchMatchBanner>
         )}
 
-        {matchingBayLabels !== null && matchingBayLabels.size === 0 ? (
+        {matchingBayLabels !== null && matchingBayLabels.size === 0 && !centralPassageMatches ? (
           <EmptyFilterState
             message={`No terrace bays match “${keyword.trim()}”.`}
             resetLabel="Clear terrace filter"
@@ -522,9 +533,14 @@ export default function TerraceTab({
               <div
                 ref={passageRef}
                 data-record-id={TERRACE_PASSAGE_RECORD_ID}
+                data-passage-matched={
+                  isPassageFocused || centralPassageMatches ? 'true' : undefined
+                }
                 tabIndex={-1}
                 className={`scroll-target-record py-1 rounded-lg transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-brick ${
-                  isPassageFocused ? 'bg-potteries-brick/10 ring-2 ring-potteries-brick px-2' : ''
+                  isPassageFocused || centralPassageMatches
+                    ? 'bg-potteries-brick/10 ring-2 ring-potteries-brick px-2'
+                    : ''
                 }`}
               >
                 {/* biome-ignore lint/a11y/useSemanticElements: labeled visual divider with child text cannot use void <hr> */}

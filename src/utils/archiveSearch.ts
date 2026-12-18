@@ -53,6 +53,11 @@ import {
   TERRACE_PASSAGE_RECORD_ID,
 } from './recordIds';
 import {
+  getExcludedHomonymSearchText,
+  getGeologyWmsSearchText,
+  getHistoricAerialViewSearchText,
+  getHistoricOverlaySearchText,
+  getLocalMapPlateSearchText,
   matchesBoreholeQuery,
   matchesChecklistQuery,
   matchesEpcOnlyQuery,
@@ -71,6 +76,7 @@ import {
   matchesUnconfirmedLeadQuery,
   normalizeQuery,
   type StoryAdventureMetadata,
+  TERRACE_CENTRAL_PASSAGE_SEARCH_TEXT,
   tokenizeQuery,
 } from './searchPredicates';
 
@@ -325,7 +331,7 @@ function buildSearchIndex(): IndexedProvider[] {
             title: 'Central Passage (Between No. 978 & No. 980)',
             subtitle: 'Pedestrian passage dividing Southern (21 bays) & Northern (20 bays) blocks',
           },
-          'central passage between no. 978 and no. 980 divider'
+          TERRACE_CENTRAL_PASSAGE_SEARCH_TEXT
         ),
       ],
     },
@@ -513,7 +519,7 @@ function buildSearchIndex(): IndexedProvider[] {
               subtitle: `Historic Map Overlay · ${layer.era}`,
               historicLayerId: layer.id,
             },
-            `${layer.id} ${layer.label} ${layer.shortLabel} ${layer.era} ${layer.description} historic map overlay`
+            getHistoricOverlaySearchText(layer)
           )
         ),
         ...GEOLOGY_WMS_OVERLAYS.map((wms) =>
@@ -526,7 +532,7 @@ function buildSearchIndex(): IndexedProvider[] {
               subtitle: `BGS Geology Layer · ${wms.shortLabel}`,
               wmsLayerId: wms.id,
             },
-            `${wms.id} ${wms.label} ${wms.shortLabel} ${wms.description} ${wms.layers} geology wms`
+            getGeologyWmsSearchText(wms)
           )
         ),
         ...HISTORIC_AERIAL_VIEWS.map((view) =>
@@ -539,12 +545,11 @@ function buildSearchIndex(): IndexedProvider[] {
               subtitle: `1931–1937 Aerial View · ${view.viewDirection}`,
               aerialViewId: view.id,
             },
-            `${view.id} ${view.archiveRef} ${view.year} ${view.title} ${view.viewDirection} ${view.imageFile} aerial britain from above`
+            getHistoricAerialViewSearchText(view)
           )
         ),
-        ...Object.values(LOCAL_MAP_PLATES).map((plate) => {
-          const sheetText = (plate.sheets ?? []).map((s) => `${s.label} ${s.imageFile}`).join(' ');
-          return createIndexedEntry(
+        ...Object.values(LOCAL_MAP_PLATES).map((plate) =>
+          createIndexedEntry(
             {
               id: `map-local-plate-${plate.layerId}`,
               section: 'Map',
@@ -553,9 +558,9 @@ function buildSearchIndex(): IndexedProvider[] {
               subtitle: `Local Map Plate · ${plate.imageFile}`,
               localPlateLayerId: plate.layerId,
             },
-            `${plate.layerId} ${plate.label} ${plate.imageFile} ${sheetText} local map plate`
-          );
-        }),
+            getLocalMapPlateSearchText(plate)
+          )
+        ),
       ],
     },
     {
@@ -661,7 +666,7 @@ function buildSearchIndex(): IndexedProvider[] {
             title: homonym.name,
             subtitle: `Excluded homonym · ${homonym.location}${homonym.postcode ? ` (${homonym.postcode})` : ''}`,
           },
-          `${homonym.name} ${homonym.location} ${homonym.postcode ?? ''} ${homonym.reason} excluded homonym false positive`
+          getExcludedHomonymSearchText(homonym)
         )
       ),
     },
