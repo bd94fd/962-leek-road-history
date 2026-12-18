@@ -102,6 +102,7 @@ const dataModules = [
   ['src/data/checklistData.ts', checklistContent],
   ['src/data/mapData.ts', mapDataContent],
   ['src/data/localStories.ts', localStoriesContent],
+  ['src/data/localStoriesIndex.ts', localStoriesIndexContent],
   ['src/data/comparisonPairs.ts', comparisonPairsContent],
   ['src/data/timelineSpatialLayers.ts', timelineSpatialLayersContent],
 ];
@@ -981,7 +982,7 @@ for (const [label, content] of [
   ['src/data/localStories.ts', localStoriesContent],
   ['src/data/mapData.ts', mapDataContent],
 ]) {
-  for (const block of content.split(/\n {2}\{\n/)) {
+  for (const block of content.split(/\n {2}(?:'[^']+':\s*)?\{\n/)) {
     if (
       /cheshire_east_biddulph/.test(block) &&
       /\b(?:1859|1860|1864)\b/.test(block) &&
@@ -1158,7 +1159,11 @@ try {
 
   // Verify every image filename literal across evidence, stories, comparisons, spatial layers, and mapData exists in imageManifest.json
   const evidenceFileRegex = /['"]([a-z0-9_.-]+\.(?:png|jpg))['"]/gi;
-  const accountedManifestFiles = new Set();
+  // Gallery-only reference plates intentionally not bound to a single timeline/terrace/resident record
+  const accountedManifestFiles = new Set([
+    'bfa_map_sj898477_coverage.png',
+    'sabre_1960_one_inch.png',
+  ]);
   for (const [label, text] of [
     ['src/data/evidenceLinks.ts', evidenceLinksContent],
     ['src/data/localStories.ts', localStoriesContent],

@@ -180,7 +180,6 @@ function createIndexedEntry(hit: ArchiveSearchHit, haystack: string): IndexedSea
 }
 
 let cachedIndex: IndexedProvider[] | null = null;
-let cachedIndexById: Map<string, IndexedProvider> | null = null;
 
 function buildSearchIndex(): IndexedProvider[] {
   const archiveSlotRecords = deriveArchiveSlots();
@@ -683,37 +682,11 @@ function buildSearchIndex(): IndexedProvider[] {
   ];
 
   cachedIndex = providers;
-  cachedIndexById = new Map(providers.map((provider) => [provider.id, provider]));
   return providers;
 }
 
 function getSearchIndex(): IndexedProvider[] {
   return cachedIndex ?? buildSearchIndex();
-}
-
-function getIndexedProvider(id: string): IndexedProvider {
-  if (!cachedIndexById) {
-    buildSearchIndex();
-  }
-  const provider = cachedIndexById?.get(id);
-  if (!provider) {
-    throw new Error(`[archiveSearch] Unknown search provider "${id}"`);
-  }
-  return provider;
-}
-
-function searchIndexedProviderRaw(
-  provider: IndexedProvider,
-  tokens: readonly string[]
-): ArchiveSearchHit[] {
-  const hits: ArchiveSearchHit[] = [];
-  for (let i = 0; i < provider.entries.length; i += 1) {
-    const entry = provider.entries[i];
-    if (tokens.length === 0 || matchesPreNormalizedTokens(entry.haystackLower, tokens)) {
-      hits.push(entry.hit);
-    }
-  }
-  return hits;
 }
 
 function searchIndexedProviderRanked(
@@ -742,54 +715,6 @@ function searchIndexedProviderRanked(
   if (titleMatches.length === 0 && otherMatches.length === 0) return subtitleMatches;
   return [...titleMatches, ...subtitleMatches, ...otherMatches];
 }
-
-const PROVIDER_META: ReadonlyArray<{
-  id: string;
-  section: string;
-  tab: TabId;
-  overflowMode?: ArchiveSearchOverflowMode;
-}> = [
-  { id: 'stories', section: 'Explore · Stories', tab: 'explore' },
-  { id: 'walking-trails', section: 'Explore · Walking Trails', tab: 'explore' },
-  { id: 'overview', section: 'Our House · Overview', tab: 'overview' },
-  { id: 'terrace', section: 'Our House · Terrace', tab: 'terrace' },
-  { id: 'timeline', section: 'Timeline', tab: 'timeline' },
-  { id: 'residents', section: 'Our House · Residents', tab: 'residents' },
-  { id: 'prices', section: 'Our House · Sold Prices', tab: 'prices' },
-  { id: 'gallery', section: 'Pictures', tab: 'gallery' },
-  {
-    id: 'then-and-now',
-    section: 'Pictures · Then & Now',
-    tab: 'gallery',
-    overflowMode: 'inline-expand',
-  },
-  { id: 'map', section: 'Map', tab: 'map' },
-  { id: 'guided-tours', section: 'Map · Guided Tours', tab: 'map', overflowMode: 'inline-expand' },
-  { id: 'checklist', section: 'Our House · Checklist', tab: 'checklist' },
-  { id: 'unverified-leads', section: 'Our House · Leads to Check', tab: 'checklist' },
-  {
-    id: 'archival-transcriptions',
-    section: 'Our House · Archival Transcriptions',
-    tab: 'sources',
-    overflowMode: 'section-filter',
-  },
-  {
-    id: 'archival-sources',
-    section: 'Our House · Sources',
-    tab: 'sources',
-    overflowMode: 'section-filter',
-  },
-];
-
-export const ARCHIVE_SEARCH_PROVIDERS: readonly ArchiveSearchProvider[] = PROVIDER_META.map(
-  (meta) => ({
-    ...meta,
-    search: (normalizedQuery: string) => {
-      const tokens = tokenizeQuery(normalizedQuery);
-      return searchIndexedProviderRaw(getIndexedProvider(meta.id), tokens);
-    },
-  })
-);
 
 export function searchArchive(rawQuery: string): ArchiveSearchGroup[] {
   const q = normalizeQuery(rawQuery);

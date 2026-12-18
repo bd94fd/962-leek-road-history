@@ -346,10 +346,6 @@ export const ALL_WALKTHROUGH_STAMP_IDS: readonly string[] = Array.from(
   new Set(WALKTHROUGH_SUMMARIES.flatMap((wt) => wt.stops.map((stop) => stop.stampId)))
 );
 
-export function getWalkthroughSummaryById(id: string): WalkthroughSummary | undefined {
-  return WALKTHROUGH_SUMMARIES.find((wt) => wt.id === id);
-}
-
 export function resolveCanonicalStampId(stopOrLandmarkId: string): string | null {
   for (const wt of WALKTHROUGH_SUMMARIES) {
     for (const stop of wt.stops) {

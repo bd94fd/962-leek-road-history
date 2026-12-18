@@ -1,6 +1,6 @@
 import { CORRIDOR_CENTER } from '../data/corridorCenter';
 
-export const HOME_COORDS = {
+const HOME_COORDS = {
   lat: CORRIDOR_CENTER.lat,
   lon: CORRIDOR_CENTER.lon,
   label: '962 Leek Road',
@@ -54,7 +54,7 @@ export function computeDistanceMeters(
 /**
  * Formats a distance in metres to clean UK walking notation (rounded to 10 m below 1 km, 0.1 km at/above 1 km).
  */
-export function formatDistanceLabel(meters: number): string {
+function formatDistanceLabel(meters: number): string {
   if (meters < 40) return 'Right outside';
   if (meters < 1000) {
     const rounded = Math.max(10, Math.round(meters / 10) * 10);

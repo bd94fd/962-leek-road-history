@@ -27,11 +27,11 @@ const REPO_ROOT = path.resolve(import.meta.dirname, '..', '..');
 export const FIRECRAWL_MAX_CONCURRENCY = 2;
 export const MONTHLY_PLAN_CREDITS = 1000;
 export const MONTHLY_EXTRACT_TOKENS = 15_000;
-export const DEFAULT_PER_RUN_CREDITS = 20;
+const DEFAULT_PER_RUN_CREDITS = 20;
 export const DEFAULT_PER_RUN_EXTRACT_TOKENS = 1000;
 export const MAX_CRAWL_PAGES = 5;
 export const MAX_CRAWL_DEPTH = 1;
-export const DEFAULT_LEDGER_PATH = path.join(REPO_ROOT, '.cache', 'firecrawl', 'quota-ledger.json');
+const DEFAULT_LEDGER_PATH = path.join(REPO_ROOT, '.cache', 'firecrawl', 'quota-ledger.json');
 
 export const TRANSIENT_STATUSES = new Set([429, 500, 502, 503, 504]);
 
@@ -59,7 +59,7 @@ export class QuotaError extends Error {
   }
 }
 
-export class CircuitBreakerOpenError extends Error {
+class CircuitBreakerOpenError extends Error {
   constructor(reason) {
     super(`Circuit breaker open: ${reason}`);
     this.name = 'CircuitBreakerOpenError';

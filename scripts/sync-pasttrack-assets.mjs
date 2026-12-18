@@ -1,10 +1,19 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import sharp from 'sharp';
+import {
+  AssetUrlValidationError,
+  DEFAULT_MAX_REDIRECTS,
+  DEFAULT_REQUEST_TIMEOUT_MS,
+  fetchWithRetry as fetchWithRetryShared,
+  mergeAndWriteImageManifest,
+  readBoundedResponseBuffer,
+  sleep,
+  validateAndNormalizeImageBuffer,
+  validateHttpsAllowlistedUrl,
+} from './lib/asset-sync.mjs';
 import { mapWithConcurrency } from './lib/concurrency.mjs';
-import { readBoundedResponseBuffer, readBoundedResponseText } from './lib/http-body.mjs';
+import { readBoundedResponseText } from './lib/http-body.mjs';
 import { resolveSafeAssetPath } from './lib/safe-asset-path.mjs';
-import { syncDossierCaptions } from './sync-dossier-captions.mjs';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 
@@ -19,21 +28,13 @@ export const ALLOWED_PAGE_HOSTS = new Set([
 export const ALLOWED_CDN_HOSTS = new Set(['cdn.staffordshire.gov.uk']);
 export const REQUEST_DELAY_MS = 350;
 export const DEFAULT_DOWNLOAD_CONCURRENCY = 4;
-export const REQUEST_TIMEOUT_MS = 30_000;
+export const REQUEST_TIMEOUT_MS = DEFAULT_REQUEST_TIMEOUT_MS;
 export const MAX_DOWNLOAD_BYTES = 25 * 1024 * 1024;
 export const MAX_PAGE_HTML_BYTES = 2 * 1024 * 1024;
 export const MAX_INPUT_PIXELS = 100_000_000;
-export const MAX_REDIRECTS = 3;
+export const MAX_REDIRECTS = DEFAULT_MAX_REDIRECTS;
 
-const USER_AGENT =
-  '962-leek-road-history-asset-sync/1.0 (+https://github.com/bd94fd/962-leek-road-history)';
-const REDIRECT_STATUSES = new Set([301, 302, 303, 307, 308]);
-
-function sleep(ms) {
-  return new Promise((resolve) => setTimeout(resolve, ms));
-}
-
-class PastTrackUrlError extends Error {
+class PastTrackUrlError extends AssetUrlValidationError {
   constructor(message) {
     super(message);
     this.name = 'PastTrackUrlError';
@@ -41,35 +42,17 @@ class PastTrackUrlError extends Error {
 }
 
 export function validatePastTrackUrl(rawUrl, allowedHosts) {
-  const normalized = String(rawUrl || '')
-    .trim()
-    .replace(/^\/\//, 'https://');
-  let parsed;
-  try {
-    parsed = new URL(normalized);
-  } catch {
-    throw new PastTrackUrlError(`Invalid URL "${rawUrl}"`);
-  }
-  if (parsed.protocol !== 'https:') {
-    throw new PastTrackUrlError(
-      `Disallowed URL scheme "${parsed.protocol}" for "${parsed.toString()}": only https: is permitted`
-    );
-  }
-  if (parsed.username || parsed.password) {
-    throw new PastTrackUrlError(
-      `Disallowed credentials in URL "${parsed.origin}${parsed.pathname}"`
-    );
-  }
-  const hostname = parsed.hostname.toLowerCase();
-  if (!allowedHosts.has(hostname)) {
-    throw new PastTrackUrlError(
-      `Disallowed host "${hostname}": expected one of [${[...allowedHosts].join(', ')}]`
-    );
-  }
-  if (/\/watermark\//i.test(parsed.pathname)) {
-    throw new PastTrackUrlError(`Refusing watermarked Past Track asset URL "${parsed.toString()}"`);
-  }
-  return parsed.toString();
+  return validateHttpsAllowlistedUrl(rawUrl, allowedHosts, {
+    allowProtocolRelative: true,
+    ErrorClass: PastTrackUrlError,
+    validatePathname(parsed) {
+      if (/\/watermark\//i.test(parsed.pathname)) {
+        throw new PastTrackUrlError(
+          `Refusing watermarked Past Track asset URL "${parsed.toString()}"`
+        );
+      }
+    },
+  });
 }
 
 export function extractOgImageUrl(html) {
@@ -89,55 +72,13 @@ export async function fetchWithRetry(
   fetchImpl = fetch,
   { allowedHosts = ALLOWED_PAGE_HOSTS, maxRedirects = MAX_REDIRECTS } = {}
 ) {
-  const validatedInitialUrl = validatePastTrackUrl(url, allowedHosts);
-  let lastErr = null;
-
-  for (let attempt = 1; attempt <= attempts; attempt += 1) {
-    try {
-      let currentUrl = validatedInitialUrl;
-      let res = null;
-
-      for (let redirectCount = 0; redirectCount <= maxRedirects; redirectCount += 1) {
-        res = await fetchImpl(currentUrl, {
-          headers: { 'User-Agent': USER_AGENT },
-          redirect: 'manual',
-          signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
-        });
-
-        if (!REDIRECT_STATUSES.has(res.status)) {
-          break;
-        }
-
-        const location = res.headers?.get?.('location');
-        if (!location) {
-          throw new PastTrackUrlError(
-            `Redirect HTTP ${res.status} for ${currentUrl} without Location header`
-          );
-        }
-        if (redirectCount === maxRedirects) {
-          throw new PastTrackUrlError(
-            `Exceeded maximum redirects (${maxRedirects}) starting from ${validatedInitialUrl}`
-          );
-        }
-        const resolvedNext = new URL(location, currentUrl).toString();
-        currentUrl = validatePastTrackUrl(resolvedNext, allowedHosts);
-      }
-
-      if (res.ok) return res;
-      if (![429, 502, 503, 504].includes(res.status) || attempt === attempts) {
-        throw new Error(`HTTP ${res.status} for ${currentUrl}`);
-      }
-      await sleep(attempt * 1000);
-    } catch (err) {
-      if (err instanceof PastTrackUrlError) {
-        throw err;
-      }
-      lastErr = err;
-      if (attempt === attempts) throw err;
-      await sleep(attempt * 1000);
-    }
-  }
-  throw lastErr;
+  return fetchWithRetryShared(url, attempts, fetchImpl, {
+    allowedHosts,
+    maxRedirects,
+    timeoutMs: REQUEST_TIMEOUT_MS,
+    validateUrl: validatePastTrackUrl,
+    isValidationError: (err) => err instanceof PastTrackUrlError,
+  });
 }
 
 export async function downloadPastTrackImage(
@@ -147,37 +88,25 @@ export async function downloadPastTrackImage(
   { maxBytes = MAX_DOWNLOAD_BYTES, limitInputPixels = MAX_INPUT_PIXELS } = {}
 ) {
   const res = await fetchWithRetry(imageUrl, 3, fetchImpl, { allowedHosts: ALLOWED_CDN_HOSTS });
-  const rawBuffer = await readBoundedResponseBuffer(res, maxBytes);
-  if (rawBuffer.byteLength === 0) {
-    throw new Error(`Empty response body for ${imageUrl}`);
-  }
-  const metadata = await sharp(rawBuffer, { limitInputPixels }).metadata();
-  if (!metadata.width || !metadata.height) {
-    throw new Error(`Unable to read image dimensions for ${imageUrl}`);
-  }
-  if (metadata.width * metadata.height > limitInputPixels) {
-    throw new Error(
-      `Image dimensions ${metadata.width}x${metadata.height} exceed pixel limit (${limitInputPixels})`
-    );
-  }
-
-  const targetExt = path.extname(outputPath).toLowerCase();
-  const targetFormat = targetExt === '.png' ? 'png' : 'jpeg';
-  let outBuffer = rawBuffer;
-  if (metadata.format !== targetFormat) {
-    const pipeline = sharp(rawBuffer, { limitInputPixels }).rotate();
-    outBuffer =
-      targetFormat === 'png'
-        ? await pipeline.png().toBuffer()
-        : await pipeline.jpeg({ quality: 90, mozjpeg: true }).toBuffer();
-  }
-
-  await fs.promises.writeFile(outputPath, outBuffer);
+  const rawBuffer = await readBoundedResponseBuffer(res, maxBytes, {
+    rejectEmpty: true,
+    sourceUrl: imageUrl,
+  });
+  const { originalWidth, originalHeight, bytes, format } = await validateAndNormalizeImageBuffer(
+    rawBuffer,
+    outputPath,
+    {
+      sourceUrl: imageUrl,
+      limitInputPixels,
+      targetFormat: 'auto',
+      jpegQuality: 90,
+    }
+  );
   return {
-    width: metadata.width,
-    height: metadata.height,
-    bytes: outBuffer.byteLength,
-    format: targetFormat,
+    width: originalWidth,
+    height: originalHeight,
+    bytes,
+    format,
   };
 }
 
@@ -262,30 +191,9 @@ export async function syncPastTrackAssets(options = {}) {
     }
   );
 
-  const manifestIndexByFile = new Map(manifest.map((entry, idx) => [entry.file, idx]));
-  for (const manifestEntry of syncedEntries) {
-    const existingIdx = manifestIndexByFile.get(manifestEntry.file);
-    if (existingIdx !== undefined) {
-      const existing = manifest[existingIdx];
-      const preservedSourceId = manifestEntry.sourceId ?? existing?.sourceId;
-      const preservedCategory = existing?.category ?? manifestEntry.category;
-      manifest[existingIdx] = {
-        ...manifestEntry,
-        ...(preservedCategory ? { category: preservedCategory } : {}),
-        ...(preservedSourceId ? { sourceId: preservedSourceId } : {}),
-        ...(existing?.focalPosition !== undefined ? { focalPosition: existing.focalPosition } : {}),
-        ...(existing?.disableAutoTrim !== undefined
-          ? { disableAutoTrim: existing.disableAutoTrim }
-          : {}),
-      };
-    } else {
-      manifestIndexByFile.set(manifestEntry.file, manifest.length);
-      manifest.push(manifestEntry);
-    }
-  }
-
-  await fs.promises.writeFile(manifestPath, `${JSON.stringify(manifest, null, 2)}\n`, 'utf8');
-  const dossierSync = syncDossier ? syncDossierCaptions() : { updatedCount: 0 };
+  const { dossierSync } = await mergeAndWriteImageManifest(manifestPath, manifest, syncedEntries, {
+    syncDossier,
+  });
   if (!silent) {
     console.log(
       `Synced ${syncedEntries.length} Staffordshire Past Track assets into public/images/, merged provenance into src/data/imageManifest.json (${manifest.length} total entries), and synced ${dossierSync.updatedCount} dossier caption(s).`

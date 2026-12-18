@@ -110,6 +110,109 @@ describe('scripts/research/lib.mjs', () => {
     expect(errors).toEqual(['Sample script failed: boom']);
     expect(exitCodes).toEqual([1]);
   });
+
+  it('fetches cached JSON with cache hit/miss tracking, custom headers, and errorPrefix', async () => {
+    const { fetchCachedJson, USER_AGENT } = await importScript('scripts/research/lib.mjs');
+    const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'research-lib-cache-'));
+    tempDirs.push(tmp);
+
+    let calls = 0;
+    const seenHeaders: Array<Record<string, string>> = [];
+    const mockFetch = vi.fn(async (_url: string | URL | Request, init?: RequestInit) => {
+      calls += 1;
+      seenHeaders.push((init?.headers as Record<string, string>) ?? {});
+      return new Response(JSON.stringify({ ok: true, calls }), {
+        status: 200,
+        headers: { 'content-type': 'application/json' },
+      });
+    }) as unknown as typeof fetch;
+
+    const first = await fetchCachedJson('https://example.test/data?b=2&a=1', {
+      cacheDir: tmp,
+      headers: { authorization: 'Basic dGVzdDp0ZXN0' },
+      fetchImpl: mockFetch,
+    });
+    expect(first.fromCache).toBe(false);
+    expect(first.body).toEqual({ ok: true, calls: 1 });
+    expect(first.canonicalUrl).toBe('https://example.test/data?a=1&b=2');
+    expect(seenHeaders[0]).toMatchObject({
+      'user-agent': USER_AGENT,
+      accept: 'application/json',
+      authorization: 'Basic dGVzdDp0ZXN0',
+    });
+
+    const second = await fetchCachedJson('https://example.test/data?a=1&b=2', {
+      cacheDir: tmp,
+      fetchImpl: mockFetch,
+    });
+    expect(second.fromCache).toBe(true);
+    expect(second.body).toEqual({ ok: true, calls: 1 });
+    expect(calls).toBe(1);
+
+    const failingFetch = vi.fn(
+      async () => new Response('nope', { status: 404 })
+    ) as unknown as typeof fetch;
+    await expect(
+      fetchCachedJson('https://example.test/missing', {
+        cacheDir: tmp,
+        noCache: true,
+        errorPrefix: 'CustomAPI HTTP',
+        fetchImpl: failingFetch,
+      })
+    ).rejects.toThrow('CustomAPI HTTP 404');
+  });
+
+  it('deduplicates inputs and partitions ordered successes and errors in runCachedBatchQueries', async () => {
+    const { runCachedBatchQueries } = await importScript('scripts/research/lib.mjs');
+    const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'research-lib-batch-'));
+    tempDirs.push(tmp);
+
+    const seen: string[] = [];
+    const { successes, errors } = await runCachedBatchQueries(
+      [' sj9047 ', 'SJ8947', 'SJ9047', '', 'FAIL_SQ'],
+      async (sq: string, ctx: { cache: unknown }) => {
+        seen.push(sq);
+        expect(ctx.cache).toBeDefined();
+        if (sq === 'FAIL_SQ') {
+          throw new Error('Upstream 500');
+        }
+        return { square: sq };
+      },
+      {
+        cacheDir: tmp,
+        concurrency: 2,
+        normalizeKey: (s: string) => String(s).trim().toUpperCase(),
+        errorKey: 'square',
+      }
+    );
+
+    expect(seen).toHaveLength(3);
+    expect(successes).toEqual([{ square: 'SJ9047' }, { square: 'SJ8947' }]);
+    expect(errors).toEqual([{ square: 'FAIL_SQ', error: 'Upstream 500' }]);
+  });
+
+  it('parses shared research CLI flags and script-specific extra options in parseCommonResearchArgs', async () => {
+    const { parseCommonResearchArgs } = await importScript('scripts/research/lib.mjs');
+
+    const parsed = parseCommonResearchArgs(
+      ['--json', '--no-cache', '--out', '/tmp/report.json', '--cache-ttl', '90', '--limit', '12'],
+      { limit: { type: 'string' } }
+    );
+
+    expect(parsed).toMatchObject({
+      help: false,
+      json: true,
+      noCache: true,
+      out: '/tmp/report.json',
+      cacheTtlSeconds: 90,
+    });
+    expect(parsed.values.limit).toBe('12');
+
+    const helpParsed = parseCommonResearchArgs(['-h', '--cache-ttl', 'invalid']);
+    expect(helpParsed.help).toBe(true);
+    expect(helpParsed.out).toBeNull();
+    expect(helpParsed.cacheTtlSeconds).toBeGreaterThan(0);
+  });
 });
 
 describe('research script parseArgs & CLI smoke tests', () => {

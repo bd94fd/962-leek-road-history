@@ -70,7 +70,7 @@ const NORTH_SPECS: { label: string; postalAddresses: string[]; isHighlighted?: b
   { label: '1018', postalAddresses: ['1018'], isHighlighted: true },
 ];
 
-export function buildTerraceBays(dataset: ArchivalDataset = ARCHIVAL_DATASET): TerraceBay[] {
+function buildTerraceBays(dataset: ArchivalDataset = ARCHIVAL_DATASET): TerraceBay[] {
   return [
     ...SOUTH_SPECS.map((spec, idx): TerraceBay => {
       const bayIndexFromRiver = idx + 1;

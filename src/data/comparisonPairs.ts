@@ -776,10 +776,3 @@ export function findComparisonForFile(file: string): ComparisonPair | undefined 
       pair.alternates?.after?.includes(file)
   );
 }
-
-/**
- * Returns the first matching ComparisonPair for a given Historic Map landmark ID.
- */
-export function findComparisonForLandmark(landmarkId: string): ComparisonPair | undefined {
-  return COMPARISON_PAIRS.find((pair) => pair.landmarkId === landmarkId);
-}

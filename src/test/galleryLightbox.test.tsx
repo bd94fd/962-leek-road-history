@@ -1,13 +1,9 @@
-import { fireEvent, render, screen } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { StrictMode, useState } from 'react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import App from '../App';
-import {
-  LightboxModal,
-  selectNeighborPreloadUrl,
-  shouldSkipNeighborPreload,
-} from '../components/LightboxModal';
+import { LightboxModal } from '../components/LightboxModal';
 import {
   buildAvifSrcSet,
   buildWebpSrcSet,
@@ -396,18 +392,26 @@ describe('962 Leek Road House History Archive — Gallery & Lightbox tests', () 
 
     const createdPreloads: string[] = [];
     const OriginalImage = globalThis.Image;
+    const originalInnerWidth = window.innerWidth;
     class TrackingImage {
       decoding = 'async';
+      onload: (() => void) | null = null;
+      onerror: (() => void) | null = null;
       private _src = '';
       set src(val: string) {
         this._src = val;
-        if (val) createdPreloads.push(val);
+        if (val.startsWith('data:image/avif')) {
+          queueMicrotask(() => this.onerror?.());
+        } else if (val) {
+          createdPreloads.push(val);
+        }
       }
       get src() {
         return this._src;
       }
     }
 
+    Object.defineProperty(window, 'innerWidth', { configurable: true, value: 1280 });
     vi.stubGlobal('Image', TrackingImage);
     vi.stubGlobal('requestIdleCallback', (cb: () => void) => {
       cb();
@@ -436,26 +440,38 @@ describe('962 Leek Road House History Archive — Gallery & Lightbox tests', () 
       // No neighbor preload before active image fires onLoad
       expect(createdPreloads).toHaveLength(0);
 
-      // Firing onLoad triggers idle neighbor preload using display tier (never .full.webp for >1600px images)
+      // Firing onLoad triggers idle neighbor preload using display tier (w1600 on >=768px, never .full.webp)
       fireEvent.load(img);
-      expect(createdPreloads).toHaveLength(1);
+      await waitFor(() => {
+        expect(createdPreloads).toHaveLength(1);
+      });
+      expect(createdPreloads[0]).toBe(neighborMap.variant?.w1600);
       expect(createdPreloads[0]).not.toContain('.full.');
 
-      // Viewport-tier URL helper selects w800 on <768px and w1600 on >=768px
-      expect(selectNeighborPreloadUrl(neighborMap, 390)).toBe(neighborMap.variant?.w800);
-      expect(selectNeighborPreloadUrl(neighborMap, 1280)).toBe(neighborMap.variant?.w1600);
+      // Narrow viewport (<768px) selects w800 tier for neighbor preload
+      Object.defineProperty(window, 'innerWidth', { configurable: true, value: 390 });
+      createdPreloads.length = 0;
+      rerender(
+        <LightboxModal item={neighborMap} items={[map1962, neighborMap]} onClose={() => {}} />
+      );
+      fireEvent.load(must(dialog.querySelector('picture > img'), 'lightbox img'));
+      expect(createdPreloads).toEqual([map1962.variant?.w800]);
+      Object.defineProperty(window, 'innerWidth', { configurable: true, value: 1280 });
 
       // Toggling 200% zoom upgrades <source> to native .full.webp
+      rerender(<LightboxModal item={map1962} items={[map1962, neighborMap]} onClose={() => {}} />);
       await user.click(screen.getByRole('button', { name: /Zoom image to 200%/i }));
-      expect(source.getAttribute('srcset')).toBe(map1962.variant?.full);
+      const zoomedSource = must(
+        dialog.querySelector('picture > source[type="image/webp"]'),
+        'zoomed source'
+      );
+      expect(zoomedSource.getAttribute('srcset')).toBe(map1962.variant?.full);
 
       // Save-Data / slow cellular connections suppress neighbor preloading
       Object.defineProperty(navigator, 'connection', {
         configurable: true,
         value: { saveData: true, effectiveType: '4g' },
       });
-      expect(shouldSkipNeighborPreload()).toBe(true);
-
       createdPreloads.length = 0;
       rerender(
         <LightboxModal item={neighborMap} items={[map1962, neighborMap]} onClose={() => {}} />
@@ -467,16 +483,28 @@ describe('962 Leek Road House History Archive — Gallery & Lightbox tests', () 
         configurable: true,
         value: { saveData: false, effectiveType: '3g' },
       });
-      expect(shouldSkipNeighborPreload()).toBe(true);
+      createdPreloads.length = 0;
+      rerender(<LightboxModal item={map1962} items={[map1962, neighborMap]} onClose={() => {}} />);
+      fireEvent.load(must(dialog.querySelector('picture > img'), 'lightbox img'));
+      expect(createdPreloads).toHaveLength(0);
 
       Object.defineProperty(navigator, 'connection', {
         configurable: true,
         value: undefined,
       });
-      expect(shouldSkipNeighborPreload()).toBe(false);
+      createdPreloads.length = 0;
+      rerender(
+        <LightboxModal item={neighborMap} items={[map1962, neighborMap]} onClose={() => {}} />
+      );
+      fireEvent.load(must(dialog.querySelector('picture > img'), 'lightbox img'));
+      expect(createdPreloads).toEqual([map1962.variant?.w1600]);
 
       unmount();
     } finally {
+      Object.defineProperty(window, 'innerWidth', {
+        configurable: true,
+        value: originalInnerWidth,
+      });
       vi.stubGlobal('Image', OriginalImage);
       vi.unstubAllGlobals();
     }

@@ -1,16 +1,16 @@
 // @vitest-environment node
 import { describe, expect, it } from 'vitest';
+import { CORRIDOR_CENTER } from '../data/corridorCenter';
 import { MAP_LANDMARKS } from '../data/mapData';
 import {
   computeDistanceMeters,
-  formatDistanceLabel,
   getWalkingDistanceFromHome,
-  HOME_COORDS,
+  getWalkingDistanceFromOrigin,
 } from './walkingDistance';
 
 describe('walkingDistance utility', () => {
   it('returns "Right outside" for 962 Leek Road coordinates', () => {
-    const info = getWalkingDistanceFromHome(HOME_COORDS.lat, HOME_COORDS.lon);
+    const info = getWalkingDistanceFromHome(CORRIDOR_CENTER.lat, CORRIDOR_CENTER.lon);
     expect(info.meters).toBe(0);
     expect(info.minutes).toBe(0);
     expect(info.label).toBe('Right outside');
@@ -48,9 +48,19 @@ describe('walkingDistance utility', () => {
   });
 
   it('formats distances cleanly below and above 1 km', () => {
-    expect(formatDistanceLabel(15)).toBe('Right outside');
-    expect(formatDistanceLabel(256)).toBe('260 m');
-    expect(formatDistanceLabel(1480)).toBe('1.5 km');
+    const origin = { lat: 53.02656, lon: -2.15276 };
+    // ~15 m north (< 40 m threshold) -> "Right outside"
+    expect(
+      getWalkingDistanceFromOrigin(origin, origin.lat + 0.000135, origin.lon).distanceLabel
+    ).toBe('Right outside');
+    // ~256 m north -> rounded to nearest 10 m ("260 m")
+    expect(
+      getWalkingDistanceFromOrigin(origin, origin.lat + 0.002302, origin.lon).distanceLabel
+    ).toBe('260 m');
+    // ~1480 m north -> formatted in km ("1.5 km")
+    expect(
+      getWalkingDistanceFromOrigin(origin, origin.lat + 0.01331, origin.lon).distanceLabel
+    ).toBe('1.5 km');
     expect(computeDistanceMeters(53.02656, -2.15276, 53.02656, -2.15276)).toBe(0);
   });
 });

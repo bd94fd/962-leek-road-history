@@ -1,6 +1,6 @@
 import type { ImageVariant } from '../data/types';
 
-export const ASPECT_MISMATCH_THRESHOLD = 1.25;
+const ASPECT_MISMATCH_THRESHOLD = 1.25;
 
 export type MediaVariantDimensions = Pick<ImageVariant, 'width' | 'height' | 'profile'>;
 
@@ -19,7 +19,7 @@ export function getVariantAspectRatio(variant?: MediaVariantDimensions): number 
  * Computes the symmetric aspect mismatch factor (>= 1) between an image's
  * natural dimensions and a target frame aspect ratio.
  */
-export function getAspectMismatchRatio(
+function getAspectMismatchRatio(
   variant: MediaVariantDimensions | undefined,
   frameAspectRatio: number
 ): number {

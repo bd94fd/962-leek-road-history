@@ -2,7 +2,7 @@ import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import imageManifest from '../data/imageManifest.json';
-import { GUIDED_TOUR_STOPS, MAP_LANDMARKS } from '../data/mapData';
+import { GUIDED_TOURS, MAP_LANDMARKS } from '../data/mapData';
 import { SOURCES } from '../data/sources';
 
 const { flyToMock, setViewMock, wmsLayerInstances, tileLayerInstances } = vi.hoisted(() => ({
@@ -94,9 +94,10 @@ describe('MAP_LANDMARKS & GUIDED_TOUR_STOPS data integrity', () => {
     const sourceIds = new Set(Object.keys(SOURCES));
     const landmarkIds = new Set(MAP_LANDMARKS.map((lm) => lm.id));
 
+    const guidedTourStops = GUIDED_TOURS[0].stops;
     expect(manifestFiles.size).toBe(340);
     expect(MAP_LANDMARKS.length).toBeGreaterThanOrEqual(40);
-    expect(GUIDED_TOUR_STOPS).toHaveLength(6);
+    expect(guidedTourStops).toHaveLength(6);
 
     const referencedFiles = new Set<string>();
     for (const lm of MAP_LANDMARKS) {
@@ -115,7 +116,7 @@ describe('MAP_LANDMARKS & GUIDED_TOUR_STOPS data integrity', () => {
     expect(referencedFiles.size).toBeGreaterThanOrEqual(55);
 
     // Every guided tour stop references valid landmarkId, manifest images, and SourceIds
-    GUIDED_TOUR_STOPS.forEach((stop, idx) => {
+    guidedTourStops.forEach((stop, idx) => {
       expect(stop.stepNumber).toBe(idx + 1);
       expect(landmarkIds.has(stop.landmarkId)).toBe(true);
       expect(stop.imageFiles.length).toBeGreaterThan(0);
@@ -349,7 +350,7 @@ describe('Guided Era Tour interaction in HistoricMapTab', () => {
         name: /Guided Era Tour — Chronological Corridor Walkthrough \(6 Stops\)/i,
       })
     ).toBeTruthy();
-    for (const stop of GUIDED_TOUR_STOPS) {
+    for (const stop of GUIDED_TOURS[0].stops) {
       expect(screen.getByText(new RegExp(stop.title))).toBeTruthy();
     }
   });

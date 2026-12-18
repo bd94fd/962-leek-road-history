@@ -18,7 +18,7 @@ export type ExportFormat = 'bib' | 'ris' | 'csv' | 'json';
 
 const FORMULA_TRIGGER_RE = /^[=+\-@\t\r]/;
 
-export function sanitizeCsvCell(value: unknown): string {
+function sanitizeCsvCell(value: unknown): string {
   const raw = value == null ? '' : String(value);
   const safe = FORMULA_TRIGGER_RE.test(raw) ? `'${raw}` : raw;
   if (/[",\r\n]/.test(safe)) {
@@ -27,7 +27,7 @@ export function sanitizeCsvCell(value: unknown): string {
   return safe;
 }
 
-export function toCsv(headers: readonly string[], rows: readonly (readonly unknown[])[]): string {
+function toCsv(headers: readonly string[], rows: readonly (readonly unknown[])[]): string {
   const lines: string[] = [headers.map(sanitizeCsvCell).join(',')];
   for (const row of rows) {
     lines.push(row.map(sanitizeCsvCell).join(','));
@@ -35,7 +35,7 @@ export function toCsv(headers: readonly string[], rows: readonly (readonly unkno
   return `${lines.join('\r\n')}\r\n`;
 }
 
-export function toPrettyJson(data: unknown): string {
+function toPrettyJson(data: unknown): string {
   return `${JSON.stringify(data, null, 2)}\n`;
 }
 

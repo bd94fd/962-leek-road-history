@@ -1,0 +1,247 @@
+// @vitest-environment node
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import sharp from 'sharp';
+import { afterEach, describe, expect, it } from 'vitest';
+import {
+  ASSET_SYNC_USER_AGENT,
+  AssetUrlValidationError,
+  fetchWithRetry,
+  mergeAndWriteImageManifest,
+  readBoundedResponseBuffer,
+  validateAndNormalizeImageBuffer,
+  validateHttpsAllowlistedUrl,
+} from './asset-sync.mjs';
+
+const tempDirs = [];
+
+function makeTempDir() {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'asset-sync-test-'));
+  tempDirs.push(dir);
+  return dir;
+}
+
+afterEach(() => {
+  while (tempDirs.length > 0) {
+    const dir = tempDirs.pop();
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+describe('scripts/lib/asset-sync.mjs', () => {
+  const allowedHosts = new Set(['cdn.example.org', 'archive.example.org']);
+
+  it('validates HTTPS allowlisted URLs, rejects credentials/non-HTTPS/disallowed hosts, and supports protocol-relative & pathname hooks', () => {
+    expect(validateHttpsAllowlistedUrl('https://cdn.example.org/img/a.jpg', allowedHosts)).toBe(
+      'https://cdn.example.org/img/a.jpg'
+    );
+
+    expect(() =>
+      validateHttpsAllowlistedUrl('http://cdn.example.org/img/a.jpg', allowedHosts)
+    ).toThrow(AssetUrlValidationError);
+    expect(() =>
+      validateHttpsAllowlistedUrl('https://user:pass@cdn.example.org/img/a.jpg', allowedHosts)
+    ).toThrow(/Disallowed credentials/i);
+    expect(() =>
+      validateHttpsAllowlistedUrl('https://evil.example.net/img/a.jpg', allowedHosts)
+    ).toThrow(/Disallowed host/i);
+
+    expect(
+      validateHttpsAllowlistedUrl('//cdn.example.org/img/a.jpg', allowedHosts, {
+        allowProtocolRelative: true,
+      })
+    ).toBe('https://cdn.example.org/img/a.jpg');
+
+    expect(() =>
+      validateHttpsAllowlistedUrl('https://cdn.example.org/watermark/a.jpg', allowedHosts, {
+        validatePathname(parsed) {
+          if (/\/watermark\//i.test(parsed.pathname)) {
+            throw new AssetUrlValidationError('Watermarked image rejected');
+          }
+        },
+      })
+    ).toThrow('Watermarked image rejected');
+  });
+
+  it('follows allowlisted manual redirects, rejects disallowed redirects/caps, and honors Retry-After headers', async () => {
+    const seenHeaders = [];
+    const sleepCalls = [];
+    let callCount = 0;
+
+    const mockFetch = async (_url, init) => {
+      callCount += 1;
+      seenHeaders.push(init?.headers?.['User-Agent']);
+      if (callCount === 1) {
+        return new Response(null, {
+          status: 302,
+          headers: { location: 'https://archive.example.org/file.jpg' },
+        });
+      }
+      if (callCount === 2) {
+        return new Response('rate limited', {
+          status: 429,
+          headers: { 'retry-after': '7' },
+        });
+      }
+      return new Response('ok-body', { status: 200 });
+    };
+
+    const res = await fetchWithRetry('https://cdn.example.org/start.jpg', 3, mockFetch, {
+      allowedHosts,
+      sleepImpl: async (ms) => {
+        sleepCalls.push(ms);
+      },
+    });
+
+    expect(res.status).toBe(200);
+    expect(await res.text()).toBe('ok-body');
+    expect(sleepCalls).toEqual([7000]);
+    expect(seenHeaders.every((ua) => ua === ASSET_SYNC_USER_AGENT)).toBe(true);
+
+    // Rejects redirect to disallowed host without retrying
+    let evilCalls = 0;
+    const evilRedirectFetch = async () => {
+      evilCalls += 1;
+      return new Response(null, {
+        status: 302,
+        headers: { location: 'https://attacker.example.com/steal' },
+      });
+    };
+    await expect(
+      fetchWithRetry('https://cdn.example.org/start.jpg', 3, evilRedirectFetch, {
+        allowedHosts,
+        sleepImpl: async () => {},
+      })
+    ).rejects.toThrow(/Disallowed host/i);
+    expect(evilCalls).toBe(1);
+
+    // Rejects exceeding maxRedirects
+    const loopFetch = async () =>
+      new Response(null, {
+        status: 302,
+        headers: { location: 'https://cdn.example.org/loop.jpg' },
+      });
+    await expect(
+      fetchWithRetry('https://cdn.example.org/loop.jpg', 2, loopFetch, {
+        allowedHosts,
+        maxRedirects: 2,
+        sleepImpl: async () => {},
+      })
+    ).rejects.toThrow(/Exceeded maximum redirects/i);
+  });
+
+  it('enforces streaming byte limits and optional empty-body rejection in readBoundedResponseBuffer', async () => {
+    const emptyRes = new Response(new Uint8Array(0), { status: 200 });
+    await expect(
+      readBoundedResponseBuffer(emptyRes, 1024, {
+        rejectEmpty: true,
+        sourceUrl: 'https://cdn.example.org/empty.jpg',
+      })
+    ).rejects.toThrow(/Empty response body/i);
+
+    const oversizedHeaderRes = new Response('abc', {
+      status: 200,
+      headers: { 'content-length': '5000' },
+    });
+    await expect(readBoundedResponseBuffer(oversizedHeaderRes, 1024)).rejects.toThrow(
+      /exceeds maximum allowed/i
+    );
+
+    const okRes = new Response('hello', { status: 200 });
+    const buf = await readBoundedResponseBuffer(okRes, 1024, { rejectEmpty: true });
+    expect(buf.toString('utf8')).toBe('hello');
+  });
+
+  it('validates pixel bounds, downscales oversized edges, converts formats, and writes normalized images', async () => {
+    const dir = makeTempDir();
+    const pngBuffer = await sharp({
+      create: { width: 80, height: 40, channels: 3, background: { r: 60, g: 80, b: 100 } },
+    })
+      .png()
+      .toBuffer();
+
+    const resizedOut = path.join(dir, 'resized.jpg');
+    const resized = await validateAndNormalizeImageBuffer(pngBuffer, resizedOut, {
+      sourceUrl: 'https://cdn.example.org/sample.png',
+      limitInputPixels: 10_000,
+      maxEdgePx: 40,
+      targetFormat: 'jpeg',
+      jpegQuality: 88,
+    });
+    expect(resized.originalWidth).toBe(80);
+    expect(resized.originalHeight).toBe(40);
+    expect(resized.finalWidth).toBe(40);
+    expect(resized.finalHeight).toBe(20);
+    expect(resized.resized).toBe(true);
+    expect((await sharp(resizedOut).metadata()).format).toBe('jpeg');
+
+    await expect(
+      validateAndNormalizeImageBuffer(pngBuffer, path.join(dir, 'too-big.jpg'), {
+        sourceUrl: 'https://cdn.example.org/too-big.png',
+        limitInputPixels: 100,
+      })
+    ).rejects.toThrow(/pixel limit/i);
+
+    await expect(
+      validateAndNormalizeImageBuffer(pngBuffer, path.join(dir, 'bad-limit.jpg'), {
+        limitInputPixels: 0,
+      })
+    ).rejects.toThrow(RangeError);
+  });
+
+  it('merges manifest entries by file while preserving curated fields and appending new entries', async () => {
+    const dir = makeTempDir();
+    const manifestPath = path.join(dir, 'imageManifest.json');
+    const manifest = [
+      {
+        file: 'existing.jpg',
+        caption: 'Old',
+        category: 'Maps & Aerials',
+        sourceId: 'kept_source_id',
+        focalPosition: 'center 20%',
+        disableAutoTrim: true,
+      },
+    ];
+
+    const incoming = [
+      {
+        file: 'existing.jpg',
+        caption: 'Updated',
+        category: 'Historic Photographs',
+      },
+      {
+        file: 'new.jpg',
+        caption: 'New entry',
+        category: 'Historic Photographs',
+        sourceId: 'new_source_id',
+      },
+    ];
+
+    const { manifest: merged, dossierSync } = await mergeAndWriteImageManifest(
+      manifestPath,
+      manifest,
+      incoming,
+      { syncDossier: false }
+    );
+
+    expect(dossierSync.updatedCount).toBe(0);
+    expect(merged).toHaveLength(2);
+    expect(merged[0]).toMatchObject({
+      file: 'existing.jpg',
+      caption: 'Updated',
+      category: 'Maps & Aerials',
+      sourceId: 'kept_source_id',
+      focalPosition: 'center 20%',
+      disableAutoTrim: true,
+    });
+    expect(merged[1]).toMatchObject({
+      file: 'new.jpg',
+      caption: 'New entry',
+      sourceId: 'new_source_id',
+    });
+
+    const written = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
+    expect(written).toEqual(merged);
+  });
+});

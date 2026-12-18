@@ -11,15 +11,15 @@ import {
   type WalkthroughKind,
 } from '../data/walkthroughsIndex';
 
-export const WALK_PASSPORT_STORAGE_KEY = 'bucknall-walk-passport-v1';
+const WALK_PASSPORT_STORAGE_KEY = 'bucknall-walk-passport-v1';
 
 const VALID_STORY_IDS = new Set<string>(LOCAL_STORY_SUMMARIES.map((story) => story.id));
 const VALID_STAMP_IDS = new Set<string>([
   ...LOCAL_STORY_SUMMARIES.map((story) => story.id),
   ...ALL_WALKTHROUGH_STAMP_IDS,
 ]);
-export const TOTAL_WALK_STORIES = LOCAL_STORY_SUMMARIES.length;
-export const TOTAL_WALKTHROUGH_STAMPS = ALL_WALKTHROUGH_STAMP_IDS.length;
+const TOTAL_WALK_STORIES = LOCAL_STORY_SUMMARIES.length;
+const TOTAL_WALKTHROUGH_STAMPS = ALL_WALKTHROUGH_STAMP_IDS.length;
 
 export interface TrailProgress {
   adventureId: WalkingAdventureId;
@@ -108,15 +108,7 @@ export function readSpottedStoryIds(): readonly string[] {
   return cachedSnapshot;
 }
 
-export function isStorySpotted(storyOrStopId: string): boolean {
-  const canonical = VALID_STAMP_IDS.has(storyOrStopId)
-    ? storyOrStopId
-    : resolveCanonicalStampId(storyOrStopId);
-  if (!canonical) return false;
-  return readSpottedStoryIds().includes(canonical);
-}
-
-export function toggleSpottedStory(storyOrStopId: string): boolean {
+function toggleSpottedStory(storyOrStopId: string): boolean {
   const canonical = VALID_STAMP_IDS.has(storyOrStopId)
     ? storyOrStopId
     : resolveCanonicalStampId(storyOrStopId);
@@ -128,7 +120,7 @@ export function toggleSpottedStory(storyOrStopId: string): boolean {
   return !exists;
 }
 
-export function resetWalkPassport(): void {
+function resetWalkPassport(): void {
   memoryFallbackIds = [];
   if (typeof window !== 'undefined') {
     try {
@@ -140,11 +132,11 @@ export function resetWalkPassport(): void {
   notifyListeners();
 }
 
-export function restoreSpottedStories(ids: readonly string[]): void {
+function restoreSpottedStories(ids: readonly string[]): void {
   writeSpottedIds([...ids]);
 }
 
-export function getTrailProgress(spottedSet: ReadonlySet<string>): TrailProgress[] {
+function getTrailProgress(spottedSet: ReadonlySet<string>): TrailProgress[] {
   return WALKING_ADVENTURES_INDEX.map((adventure) => {
     const trailStories = LOCAL_STORY_SUMMARIES.filter(
       (story) => story.adventureId === adventure.id
@@ -162,7 +154,7 @@ export function getTrailProgress(spottedSet: ReadonlySet<string>): TrailProgress
   });
 }
 
-export function getWalkthroughProgress(spottedSet: ReadonlySet<string>): WalkthroughProgress[] {
+function getWalkthroughProgress(spottedSet: ReadonlySet<string>): WalkthroughProgress[] {
   return WALKTHROUGH_SUMMARIES.map((wt) => {
     const uniqueStampIds = Array.from(new Set(wt.stops.map((stop) => stop.stampId)));
     const spotted = uniqueStampIds.filter((stampId) => spottedSet.has(stampId)).length;

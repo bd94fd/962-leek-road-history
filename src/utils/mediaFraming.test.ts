@@ -1,10 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import {
-  ASPECT_MISMATCH_THRESHOLD,
-  getAspectMismatchRatio,
-  getVariantAspectRatio,
-  shouldUseArchivalMatte,
-} from './mediaFraming';
+import { getVariantAspectRatio, shouldUseArchivalMatte } from './mediaFraming';
 
 describe('mediaFraming — aspect-aware archival matte framing', () => {
   it('returns contain/matte for document-lossless plates regardless of aspect ratio', () => {
@@ -58,11 +53,13 @@ describe('mediaFraming — aspect-aware archival matte framing', () => {
     );
   });
 
-  it('handles missing or invalid dimensions safely', () => {
-    expect(ASPECT_MISMATCH_THRESHOLD).toBe(1.25);
+  it('handles missing or invalid dimensions safely and enforces the 1.25x mismatch threshold', () => {
+    // Exact 1.25x mismatch stays full-bleed; slightly above 1.25x uses archival matte
+    expect(shouldUseArchivalMatte({ width: 1250, height: 1000, profile: 'photo' }, 1)).toBe(false);
+    expect(shouldUseArchivalMatte({ width: 1260, height: 1000, profile: 'photo' }, 1)).toBe(true);
     expect(getVariantAspectRatio(undefined)).toBeNull();
     expect(getVariantAspectRatio({ width: 0, height: 400, profile: 'photo' })).toBeNull();
-    expect(getAspectMismatchRatio(undefined, 4 / 3)).toBe(1);
     expect(shouldUseArchivalMatte(undefined, 4 / 3)).toBe(false);
+    expect(shouldUseArchivalMatte({ width: 800, height: 600, profile: 'photo' }, 0)).toBe(false);
   });
 });

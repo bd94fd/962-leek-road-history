@@ -80,7 +80,7 @@ export function isDecadeCompatibleWithEra(decade: string, era: HashGalleryEra): 
   }
 }
 
-export const VALID_TABS: readonly TabId[] = [
+const VALID_TABS: readonly TabId[] = [
   'explore',
   'overview',
   'timeline',
@@ -142,7 +142,7 @@ export const VALID_WALKING_TRAIL_IDS: readonly HashWalkingTrailId[] = [
   'coal-mills-secrets',
   'abbey-village',
 ];
-export const VALID_WALK_PROXIMITIES: readonly HashWalkProximity[] = [
+const VALID_WALK_PROXIMITIES: readonly HashWalkProximity[] = [
   'all',
   'doorstep',
   'short',
@@ -167,8 +167,8 @@ const VALID_IMAGE_COMPARE_MODES: readonly HashImageCompareMode[] = [
 const VALID_LICENCE_TIERS: readonly HashLicenceTier[] = ['All', 'open', 'public-domain', 'private'];
 export const DEFAULT_HISTORIC_OPACITY = 65;
 
-export const VALID_TIMELINE_ERAS: readonly HashTimelineEra[] = ['All', ...TIMELINE_ERAS];
-export const VALID_GALLERY_ERAS: readonly HashGalleryEra[] = [
+const VALID_TIMELINE_ERAS: readonly HashTimelineEra[] = ['All', ...TIMELINE_ERAS];
+const VALID_GALLERY_ERAS: readonly HashGalleryEra[] = [
   'All',
   'pre-1900',
   '1900-1949',
@@ -217,7 +217,7 @@ export function getHouseSubTab(tab: TabId): HouseSubTabId {
   return 'overview';
 }
 
-export const VALID_GALLERY_CATEGORIES: readonly ('All' | GalleryCategory)[] = [
+const VALID_GALLERY_CATEGORIES: readonly ('All' | GalleryCategory)[] = [
   'All',
   'Architecture & 962',
   'Historic Photographs',
@@ -226,7 +226,7 @@ export const VALID_GALLERY_CATEGORIES: readonly ('All' | GalleryCategory)[] = [
   'Geology & Mining',
 ];
 
-export const LANDMARK_HASHES: ReadonlySet<string> = new Set(['main-content', 'top']);
+const LANDMARK_HASHES: ReadonlySet<string> = new Set(['main-content', 'top']);
 
 /**
  * Returns true when a URL hash targets an in-page skip/landmark anchor

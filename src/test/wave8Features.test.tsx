@@ -9,7 +9,8 @@ import { LightboxModal } from '../components/LightboxModal';
 import PricesTab from '../components/PricesTab';
 import TimelineTab from '../components/TimelineTab';
 import { CHECKLIST } from '../data/checklistData';
-import { COMPARISON_PAIRS, findComparisonForLandmark } from '../data/comparisonPairs';
+import { COMPARISON_PAIRS } from '../data/comparisonPairs';
+import { findComparisonIdsForLandmark } from '../data/comparisonPairsIndex';
 import { GALLERY_ITEMS } from '../data/galleryData';
 import { GUIDED_TOURS, LOCAL_MAP_PLATES, MAP_LANDMARKS } from '../data/mapData';
 import { SOLD_PRICES_962, TERRACE_SALES } from '../data/pricesData';
@@ -17,19 +18,18 @@ import { SOURCES } from '../data/sources';
 import { TIMELINE } from '../data/timelineData';
 import { TIMELINE_SPATIAL_LAYERS } from '../data/timelineSpatialLayers';
 import { TIMELINE_ERAS } from '../data/types';
-import { ARCHIVE_SEARCH_PROVIDERS, searchArchive } from '../utils/archiveSearch';
+import { searchArchive } from '../utils/archiveSearch';
 import { formatGalleryCitation, formatSourceCitation } from '../utils/citationFormat';
 import {
   buildChecklistCsv,
   buildChecklistJson,
   buildPricesCsv,
   buildPricesJson,
-  sanitizeCsvCell,
 } from '../utils/dataExport';
 import {
+  getGalleryItemDecade,
   getLicenceTier,
   LANDMARK_BY_GALLERY_FILE,
-  parseGalleryDateYear,
   sortGalleryItems,
 } from '../utils/galleryFilters';
 import { buildHashState, parseHashState } from '../utils/hashState';
@@ -112,9 +112,14 @@ describe('Wave 8 utilities', () => {
   });
 
   it('neutralizes CSV spreadsheet formulas and builds Prices & Checklist CSV/JSON exports', () => {
-    expect(sanitizeCsvCell('=SUM(A1:A2)')).toBe("'=SUM(A1:A2)");
-    expect(sanitizeCsvCell('+cmd')).toBe("'+cmd");
-    expect(sanitizeCsvCell('hello, "world"')).toBe('"hello, ""world"""');
+    const formulaCsv = buildChecklistCsv(CHECKLIST.slice(0, 3), [], {
+      [CHECKLIST[0].id]: '=SUM(A1:A2)',
+      [CHECKLIST[1].id]: '+cmd',
+      [CHECKLIST[2].id]: 'hello, "world"',
+    });
+    expect(formulaCsv).toContain("'=SUM(A1:A2)");
+    expect(formulaCsv).toContain("'+cmd");
+    expect(formulaCsv).toContain('"hello, ""world"""');
 
     const pricesCsv = buildPricesCsv(TERRACE_SALES);
     expect(pricesCsv).toContain('House No.');
@@ -158,20 +163,20 @@ describe('Wave 8 utilities', () => {
   });
 
   it('parses gallery dates, classifies licence tiers, and sorts deterministically', () => {
-    expect(parseGalleryDateYear('15 May 1942')).toBe(1942);
-    expect(parseGalleryDateYear('c.1890s')).toBe(1890);
+    expect(getGalleryItemDecade('15 May 1942')).toBe('1940s');
+    expect(getGalleryItemDecade('c.1890s')).toBe('1890s');
     expect(getLicenceTier('CC BY-SA 2.0')).toBe('open');
     expect(getLicenceTier('Public domain')).toBe('public-domain');
     expect(getLicenceTier('Private archive copy (attributed)')).toBe('private');
 
+    const yearOf = (date: string) => {
+      const match = date.match(/\b(1[5-9]\d{2}|20\d{2})\b/);
+      return match ? Number(match[1]) : null;
+    };
     const asc = sortGalleryItems(GALLERY_ITEMS, 'date-asc');
     const desc = sortGalleryItems(GALLERY_ITEMS, 'date-desc');
-    expect(parseGalleryDateYear(asc[0].date) ?? 9999).toBeLessThanOrEqual(
-      parseGalleryDateYear(asc[10].date) ?? 9999
-    );
-    expect(parseGalleryDateYear(desc[0].date) ?? 0).toBeGreaterThanOrEqual(
-      parseGalleryDateYear(desc[10].date) ?? 0
-    );
+    expect(yearOf(asc[0].date) ?? 9999).toBeLessThanOrEqual(yearOf(asc[10].date) ?? 9999);
+    expect(yearOf(desc[0].date) ?? 0).toBeGreaterThanOrEqual(yearOf(desc[10].date) ?? 0);
     expect(LANDMARK_BY_GALLERY_FILE.size).toBeGreaterThan(25);
   });
 
@@ -235,8 +240,8 @@ describe('Wave 8 utilities', () => {
     }
   });
 
-  it('exposes modular ARCHIVE_SEARCH_PROVIDERS indexing Guided Tours and gallery licences', () => {
-    expect(ARCHIVE_SEARCH_PROVIDERS.length).toBeGreaterThanOrEqual(10);
+  it('indexes Guided Tours, gallery licences, and multiple archive sections via searchArchive', () => {
+    expect(searchArchive('Bucknall').length).toBeGreaterThanOrEqual(5);
     expect(GUIDED_TOURS.length).toBeGreaterThanOrEqual(2);
     expect(MAP_LANDMARKS.length).toBeGreaterThanOrEqual(55);
     expect(Object.keys(LOCAL_MAP_PLATES)).toEqual(
@@ -300,8 +305,8 @@ describe('Wave 8 UI components', () => {
     );
 
     expect(COMPARISON_PAIRS.length).toBeGreaterThanOrEqual(19);
-    expect(findComparisonForLandmark('962-leek-road')?.id).toBe('trent-terrace-facade');
-    expect(findComparisonForLandmark('nonexistent-landmark')).toBeUndefined();
+    expect(findComparisonIdsForLandmark('962-leek-road')[0]).toBe('trent-terrace-facade');
+    expect(findComparisonIdsForLandmark('nonexistent-landmark')).toEqual([]);
 
     const slider = screen.getByRole('slider') as HTMLInputElement;
     expect(slider.value).toBe('50');

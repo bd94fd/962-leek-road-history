@@ -7,19 +7,16 @@
  * NOT run during offline CI (`npm run verify`).
  */
 import path from 'node:path';
-import { parseArgs as nodeParseArgs } from 'node:util';
-import {
-  defaultFirecrawlPool,
-  FIRECRAWL_MAX_CONCURRENCY,
-  mapWithFirecrawlConcurrency,
-} from '../lib/firecrawl-guard.mjs';
-import {
-  createHttpCache,
-  DEFAULT_CACHE_TTL_SECONDS,
-  DEFAULT_HTTP_CACHE_DIR,
-} from '../lib/http-cache.mjs';
+import { defaultFirecrawlPool, FIRECRAWL_MAX_CONCURRENCY } from '../lib/firecrawl-guard.mjs';
+import { DEFAULT_CACHE_TTL_SECONDS, DEFAULT_HTTP_CACHE_DIR } from '../lib/http-cache.mjs';
 import { filterResearchRecords } from '../lib/ingestion-gate.mjs';
-import { fetchJson, REQUEST_TIMEOUT_MS, runMain, USER_AGENT, writeJsonFile } from './lib.mjs';
+import {
+  fetchCachedJson,
+  parseCommonResearchArgs,
+  runCachedBatchQueries,
+  runMain,
+  writeJsonFile,
+} from './lib.mjs';
 
 const DEFAULT_QUERIES = [
   '"Trent Terrace"',
@@ -53,43 +50,30 @@ Examples:
 }
 
 export function parseArgs(argv) {
-  const { values } = nodeParseArgs({
-    args: argv,
-    strict: false,
-    options: {
-      help: { type: 'boolean', short: 'h', default: false },
-      json: { type: 'boolean', default: false },
-      'no-cache': { type: 'boolean', default: false },
-      out: { type: 'string' },
-      query: { type: 'string', multiple: true },
-      rows: { type: 'string' },
-      'cache-ttl': { type: 'string' },
-    },
+  const { noCache, cacheTtlSeconds, json, out, help, values } = parseCommonResearchArgs(argv, {
+    query: { type: 'string', multiple: true },
+    rows: { type: 'string' },
   });
 
   const customQueries = Array.isArray(values.query)
     ? values.query.filter((q) => typeof q === 'string' && q.length > 0)
     : [];
 
-  const opts = {
-    queries: customQueries.length > 0 ? customQueries : [...DEFAULT_QUERIES],
-    rows: 15,
-    noCache: Boolean(values['no-cache']),
-    cacheTtlSeconds: DEFAULT_CACHE_TTL_SECONDS,
-    json: Boolean(values.json),
-    out: typeof values.out === 'string' && values.out ? values.out : null,
-    help: Boolean(values.help),
-  };
-
+  let rows = 15;
   if (typeof values.rows === 'string') {
     const parsed = Number.parseInt(values.rows, 10);
-    if (Number.isFinite(parsed) && parsed > 0) opts.rows = parsed;
+    if (Number.isFinite(parsed) && parsed > 0) rows = parsed;
   }
-  if (typeof values['cache-ttl'] === 'string') {
-    const parsed = Number.parseInt(values['cache-ttl'], 10);
-    if (Number.isFinite(parsed) && parsed >= 0) opts.cacheTtlSeconds = parsed;
-  }
-  return opts;
+
+  return {
+    queries: customQueries.length > 0 ? customQueries : [...DEFAULT_QUERIES],
+    rows,
+    noCache,
+    cacheTtlSeconds,
+    json,
+    out,
+    help,
+  };
 }
 
 export async function searchInternetArchive(
@@ -107,10 +91,6 @@ export async function searchInternetArchive(
     fetchImpl,
   } = {}
 ) {
-  const activeCache =
-    cache ??
-    createHttpCache({ cacheDir, defaultTtlSeconds: cacheTtlSeconds, ...(now ? { now } : {}) });
-
   const params = new URLSearchParams();
   params.set('q', `${query} AND mediatype:(texts)`);
   for (const field of [
@@ -129,27 +109,17 @@ export async function searchInternetArchive(
   params.set('output', 'json');
 
   const url = `${apiBaseUrl}?${params.toString()}`;
-  const cachedRes = await activeCache.getOrFetch(
-    url,
-    async (canonicalUrl) => {
-      const data = await fetchJson(canonicalUrl, {
-        userAgent: USER_AGENT,
-        timeoutMs: REQUEST_TIMEOUT_MS,
-        errorPrefix: `Internet Archive HTTP (${query})`,
-        useGuard: true,
-        maxRetries: 2,
-        circuitBreaker,
-        ...(sleep ? { sleep } : {}),
-        ...(fetchImpl ? { fetchImpl } : {}),
-      });
-      return {
-        status: 200,
-        headers: { 'content-type': 'application/json' },
-        body: data,
-      };
-    },
-    { ttlSeconds: cacheTtlSeconds, noCache }
-  );
+  const cachedRes = await fetchCachedJson(url, {
+    cache,
+    cacheDir,
+    noCache,
+    cacheTtlSeconds,
+    now,
+    errorPrefix: `Internet Archive HTTP (${query})`,
+    circuitBreaker,
+    sleep,
+    fetchImpl,
+  });
 
   const data = cachedRes.body;
   const docs = Array.isArray(data?.response?.docs) ? data.response.docs : [];
@@ -193,49 +163,24 @@ export async function searchQueries(
     fetchImpl,
   } = {}
 ) {
-  const cache = createHttpCache({
-    cacheDir,
-    defaultTtlSeconds: cacheTtlSeconds,
-    ...(now ? { now } : {}),
-  });
-  const uniqueQueries = Array.from(new Set(queries.map((q) => String(q).trim()).filter(Boolean)));
-
-  const outcomes = await mapWithFirecrawlConcurrency(
-    uniqueQueries,
-    concurrency,
-    async (query) => {
-      try {
-        return {
-          ok: true,
-          group: await searchInternetArchive(query, rows, apiBaseUrl, {
-            cache,
-            noCache,
-            cacheTtlSeconds,
-            sleep,
-            circuitBreaker,
-            fetchImpl,
-          }),
-        };
-      } catch (err) {
-        return { ok: false, query, error: err instanceof Error ? err.message : String(err) };
-      }
-    },
-    { pool }
+  const { successes: groups, errors } = await runCachedBatchQueries(
+    queries,
+    (query, ctx) => searchInternetArchive(query, rows, apiBaseUrl, ctx),
+    {
+      concurrency,
+      cacheDir,
+      noCache,
+      cacheTtlSeconds,
+      now,
+      sleep,
+      pool,
+      circuitBreaker,
+      fetchImpl,
+      errorKey: 'query',
+    }
   );
 
-  const groups = [];
-  const rejected = [];
-  const errors = [];
-  for (const outcome of outcomes) {
-    if (outcome.ok) {
-      groups.push(outcome.group);
-      if (Array.isArray(outcome.group.rejected)) {
-        rejected.push(...outcome.group.rejected);
-      }
-    } else {
-      errors.push({ query: outcome.query, error: outcome.error });
-    }
-  }
+  const rejected = groups.flatMap((group) => (Array.isArray(group.rejected) ? group.rejected : []));
   return { groups, rejected, errors };
 }
 

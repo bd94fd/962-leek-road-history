@@ -2350,8 +2350,6 @@ export const GUIDED_TOURS: readonly GuidedTour[] = [
   },
 ];
 
-export const GUIDED_TOUR_STOPS: readonly GuidedTourStop[] = GUIDED_TOURS[0].stops;
-
 export interface BgsBoreholeRecord {
   id: string;
   series: string;

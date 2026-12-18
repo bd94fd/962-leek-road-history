@@ -1,10 +1,17 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import sharp from 'sharp';
+import {
+  DEFAULT_MAX_REDIRECTS,
+  DEFAULT_REQUEST_TIMEOUT_MS,
+  fetchWithRetry as fetchWithRetryShared,
+  mergeAndWriteImageManifest,
+  readBoundedResponseBuffer as readBoundedResponseBufferShared,
+  sleep,
+  validateAndNormalizeImageBuffer,
+  validateHttpsAllowlistedUrl,
+} from './lib/asset-sync.mjs';
 import { mapWithConcurrency } from './lib/concurrency.mjs';
-import { readBoundedResponseBuffer as readBoundedResponseBufferBase } from './lib/http-body.mjs';
 import { resolveSafeAssetPath } from './lib/safe-asset-path.mjs';
-import { syncDossierCaptions } from './sync-dossier-captions.mjs';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 
@@ -13,15 +20,13 @@ const MANIFEST_PATH = path.join(ROOT, 'src', 'data', 'imageManifest.json');
 const PUBLIC_IMAGES_DIR = path.join(ROOT, 'public', 'images');
 
 const DEFAULT_API_BASE_URL = 'https://commons.wikimedia.org/w/api.php';
-const USER_AGENT =
-  '962-leek-road-history-asset-sync/1.0 (+https://github.com/bd94fd/962-leek-road-history)';
 const MAX_EDGE_PX = 4096;
-const REQUEST_TIMEOUT_MS = 30_000;
+const REQUEST_TIMEOUT_MS = DEFAULT_REQUEST_TIMEOUT_MS;
 export const MEDIAWIKI_MAX_TITLES_PER_QUERY = 50;
 export const DEFAULT_DOWNLOAD_CONCURRENCY = 4;
 export const ALLOWED_API_HOSTS = new Set(['commons.wikimedia.org']);
 export const ALLOWED_IMAGE_HOSTS = new Set(['upload.wikimedia.org']);
-export const MAX_REDIRECTS = 3;
+export const MAX_REDIRECTS = DEFAULT_MAX_REDIRECTS;
 export const MAX_DOWNLOAD_BYTES = 100 * 1024 * 1024;
 export const MAX_INPUT_PIXELS = 268_402_689;
 
@@ -34,10 +39,6 @@ const APPROVED_LICENSE_PATTERNS = [
   /^open government licence/i,
   /^ogl\s*v?(?:1\.0|3\.0)\b/i,
 ];
-
-function sleep(ms) {
-  return new Promise((resolve) => setTimeout(resolve, ms));
-}
 
 function stripHtml(value) {
   if (!value) return '';
@@ -223,40 +224,9 @@ export function chunkArray(items, chunkSize) {
   return chunks;
 }
 
-class UrlValidationError extends Error {
-  constructor(message) {
-    super(message);
-    this.name = 'UrlValidationError';
-  }
-}
-
 export function validateWikimediaUrl(rawUrl, allowedHosts) {
-  let parsed;
-  try {
-    parsed = new URL(String(rawUrl));
-  } catch {
-    throw new UrlValidationError(`Invalid URL "${rawUrl}"`);
-  }
-  if (parsed.protocol !== 'https:') {
-    throw new UrlValidationError(
-      `Disallowed URL scheme "${parsed.protocol}" for "${parsed.toString()}": only https: is permitted`
-    );
-  }
-  if (parsed.username || parsed.password) {
-    throw new UrlValidationError(
-      `Disallowed credentials in URL "${parsed.origin}${parsed.pathname}"`
-    );
-  }
-  const hostname = parsed.hostname.toLowerCase();
-  if (!allowedHosts.has(hostname)) {
-    throw new UrlValidationError(
-      `Disallowed host "${hostname}": expected one of [${[...allowedHosts].join(', ')}]`
-    );
-  }
-  return parsed.toString();
+  return validateHttpsAllowlistedUrl(rawUrl, allowedHosts);
 }
-
-const REDIRECT_STATUSES = new Set([301, 302, 303, 307, 308]);
 
 export async function fetchWithRetry(
   url,
@@ -264,60 +234,16 @@ export async function fetchWithRetry(
   fetchImpl = fetch,
   { allowedHosts = ALLOWED_API_HOSTS, maxRedirects = MAX_REDIRECTS } = {}
 ) {
-  const validatedInitialUrl = validateWikimediaUrl(url, allowedHosts);
-  let lastErr = null;
-
-  for (let attempt = 1; attempt <= attempts; attempt += 1) {
-    try {
-      let currentUrl = validatedInitialUrl;
-      let res = null;
-
-      for (let redirectCount = 0; redirectCount <= maxRedirects; redirectCount += 1) {
-        res = await fetchImpl(currentUrl, {
-          headers: { 'User-Agent': USER_AGENT },
-          redirect: 'manual',
-          signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
-        });
-
-        if (!REDIRECT_STATUSES.has(res.status)) {
-          break;
-        }
-
-        const location = res.headers?.get?.('location');
-        if (!location) {
-          throw new UrlValidationError(
-            `Redirect HTTP ${res.status} for ${currentUrl} without Location header`
-          );
-        }
-        if (redirectCount === maxRedirects) {
-          throw new UrlValidationError(
-            `Exceeded maximum redirects (${maxRedirects}) starting from ${validatedInitialUrl}`
-          );
-        }
-        const resolvedNext = new URL(location, currentUrl).toString();
-        currentUrl = validateWikimediaUrl(resolvedNext, allowedHosts);
-      }
-
-      if (res.ok) return res;
-      if (![429, 502, 503, 504].includes(res.status) || attempt === attempts) {
-        throw new Error(`HTTP ${res.status} for ${currentUrl}`);
-      }
-      const retryAfter = Number(res.headers.get('retry-after')) || attempt * 2;
-      await sleep(retryAfter * 1000);
-    } catch (err) {
-      if (err instanceof UrlValidationError) {
-        throw err;
-      }
-      lastErr = err;
-      if (attempt === attempts) throw err;
-      await sleep(attempt * 1500);
-    }
-  }
-  throw lastErr;
+  return fetchWithRetryShared(url, attempts, fetchImpl, {
+    allowedHosts,
+    maxRedirects,
+    timeoutMs: REQUEST_TIMEOUT_MS,
+    validateUrl: validateWikimediaUrl,
+  });
 }
 
 export async function readBoundedResponseBuffer(res, maxBytes = MAX_DOWNLOAD_BYTES) {
-  return readBoundedResponseBufferBase(res, maxBytes);
+  return readBoundedResponseBufferShared(res, maxBytes);
 }
 
 /**
@@ -412,49 +338,15 @@ export async function downloadAndNormalizeImage(
   }
   const res = await fetchWithRetry(imageUrl, 3, fetchImpl, { allowedHosts: ALLOWED_IMAGE_HOSTS });
   const rawBuffer = await readBoundedResponseBuffer(res, maxBytes);
-  const metadata = await sharp(rawBuffer, { limitInputPixels }).metadata();
-  if (!metadata.width || !metadata.height) {
-    throw new Error(`Unable to read image dimensions for ${imageUrl}`);
-  }
-  if (metadata.width * metadata.height > limitInputPixels) {
-    throw new Error(
-      `Image dimensions ${metadata.width}x${metadata.height} exceed pixel limit (${limitInputPixels})`
-    );
-  }
-
-  const longestEdge = Math.max(metadata.width, metadata.height);
-  const needsResize = longestEdge > MAX_EDGE_PX;
-  const needsConvert = metadata.format !== 'jpeg';
-
-  let outBuffer = rawBuffer;
-  let finalWidth = metadata.width;
-  let finalHeight = metadata.height;
-
-  if (needsResize || needsConvert) {
-    let pipeline = sharp(rawBuffer, { limitInputPixels }).rotate();
-    if (needsResize) {
-      pipeline = pipeline.resize({
-        width: MAX_EDGE_PX,
-        height: MAX_EDGE_PX,
-        fit: 'inside',
-        withoutEnlargement: true,
-      });
-    }
-    outBuffer = await pipeline.jpeg({ quality: 88, mozjpeg: true }).toBuffer();
-    const outMeta = await sharp(outBuffer, { limitInputPixels }).metadata();
-    finalWidth = outMeta.width ?? finalWidth;
-    finalHeight = outMeta.height ?? finalHeight;
-  }
-
-  await fs.promises.writeFile(outputPath, outBuffer);
-  return {
-    originalWidth: metadata.width,
-    originalHeight: metadata.height,
-    finalWidth,
-    finalHeight,
-    resized: needsResize,
-    bytes: outBuffer.length,
-  };
+  const { originalWidth, originalHeight, finalWidth, finalHeight, resized, bytes } =
+    await validateAndNormalizeImageBuffer(rawBuffer, outputPath, {
+      sourceUrl: imageUrl,
+      limitInputPixels,
+      maxEdgePx: MAX_EDGE_PX,
+      targetFormat: 'jpeg',
+      jpegQuality: 88,
+    });
+  return { originalWidth, originalHeight, finalWidth, finalHeight, resized, bytes };
 }
 
 export async function syncCommonsAssets(options = {}) {
@@ -568,30 +460,14 @@ export async function syncCommonsAssets(options = {}) {
   });
 
   // 4. Merge completed entries into imageManifest.json in original catalog order
-  const manifestIndexByFile = new Map(manifest.map((entry, idx) => [entry.file, idx]));
-  for (const manifestEntry of downloadedItems) {
-    const existingIdx = manifestIndexByFile.get(manifestEntry.file);
-    if (existingIdx !== undefined) {
-      const existing = manifest[existingIdx];
-      const preservedSourceId = manifestEntry.sourceId ?? existing?.sourceId;
-      const preservedCategory = existing?.category ?? manifestEntry.category;
-      manifest[existingIdx] = {
-        ...manifestEntry,
-        ...(preservedCategory ? { category: preservedCategory } : {}),
-        ...(preservedSourceId ? { sourceId: preservedSourceId } : {}),
-        ...(existing?.focalPosition !== undefined ? { focalPosition: existing.focalPosition } : {}),
-        ...(existing?.disableAutoTrim !== undefined
-          ? { disableAutoTrim: existing.disableAutoTrim }
-          : {}),
-      };
-    } else {
-      manifestIndexByFile.set(manifestEntry.file, manifest.length);
-      manifest.push(manifestEntry);
+  const { dossierSync } = await mergeAndWriteImageManifest(
+    manifestPath,
+    manifest,
+    downloadedItems,
+    {
+      syncDossier,
     }
-  }
-
-  await fs.promises.writeFile(manifestPath, `${JSON.stringify(manifest, null, 2)}\n`, 'utf8');
-  const dossierSync = syncDossier ? syncDossierCaptions() : { updatedCount: 0 };
+  );
   if (!silent) {
     console.log(
       `Synced ${downloadedItems.length} Wikimedia Commons assets into public/images/, merged provenance into src/data/imageManifest.json (${manifest.length} total entries), and synced ${dossierSync.updatedCount} dossier caption(s).`

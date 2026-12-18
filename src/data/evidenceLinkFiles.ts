@@ -468,12 +468,3 @@ export const HOUSE_GALLERY_FILES: Record<string, readonly string[]> = {
   '964': ['facade_966_964_962_leek_road.png', 'os_plan_964_962.png'],
   '1018': ['facade_1018_end_terrace.png', 'rear_yard_1018.png', 'floorplan_1018.png'],
 };
-
-/**
- * Verified archival plates intentionally browsed in the Gallery & Archive without a
- * dedicated timeline/resident/terrace/map link, ensuring 100% manifest coverage accounting.
- */
-export const GALLERY_ONLY_FILES: readonly string[] = [
-  'bfa_map_sj898477_coverage.png',
-  'sabre_1960_one_inch.png',
-];

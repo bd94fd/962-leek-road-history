@@ -13,7 +13,7 @@ import {
   deriveResidents,
 } from './deriveHistory';
 import { RESIDENT_SUMMARY } from './overviewData';
-import { buildTerraceBays, TERRACE_BAYS } from './terraceLedger';
+import { TERRACE_BAYS } from './terraceLedger';
 
 const REPO_ROOT = path.resolve(__dirname, '..', '..');
 const VALIDATOR_SCRIPT = path.join(REPO_ROOT, 'scripts', 'validate-records.mjs');
@@ -516,9 +516,13 @@ describe('Schema-validated archival transcription dataset & deriveHistory', () =
         bridgeArchiveType: 'tna_ir58_ir132',
       },
     });
-    const unconfirmedBays = buildTerraceBays(unconfirmedDataset);
-    expect(unconfirmedBays).toHaveLength(41);
-    expect(unconfirmedBays.every((bay) => bay.numberingBridge.status === 'unproven')).toBe(true);
+    expect(TERRACE_BAYS).toHaveLength(41);
+    expect(
+      TERRACE_BAYS.every(
+        (bay) =>
+          deriveBayNumberingBridge(bay.bayIndexFromRiver, unconfirmedDataset).status === 'unproven'
+      )
+    ).toBe(true);
 
     // Norton Green (ST6 8PE) homonym bridge must be rejected even if marked verified
     const homonymDataset = cloneDataset();
@@ -592,29 +596,27 @@ describe('Schema-validated archival transcription dataset & deriveHistory', () =
       }
     );
 
-    const resolvedBays = buildTerraceBays(verifiedDataset);
-    const bay13 = resolvedBays.find((b) => b.bayIndexFromRiver === 13);
-    const bay25 = resolvedBays.find((b) => b.bayIndexFromRiver === 25);
-    if (!bay13 || !bay25) {
-      throw new Error('Expected bays 13 and 25 to exist');
-    }
-    expect(bay13.numberingBridge).toEqual({
+    expect(deriveBayNumberingBridge(13, verifiedDataset)).toEqual({
       status: 'proven',
       pre1950sNumber: 'No. 25',
       primaryArchiveRef: 'IR 58/79861 + IR 132/6/128',
       sourceId: 'tna_ir58_valuation',
     });
-    expect(bay25.numberingBridge).toEqual({
+    expect(deriveBayNumberingBridge(25, verifiedDataset)).toEqual({
       status: 'proven',
       pre1950sNumber: 'No. 57',
       primaryArchiveRef: 'SD 1085 / SD 1222',
       sourceId: 'stoke_archives_renumbering',
     });
-    const remainingUnproven = resolvedBays.filter(
-      (b) => b.bayIndexFromRiver !== 13 && b.bayIndexFromRiver !== 25
+    const remainingBayIndices = TERRACE_BAYS.map((b) => b.bayIndexFromRiver).filter(
+      (idx) => idx !== 13 && idx !== 25
     );
-    expect(remainingUnproven).toHaveLength(39);
-    expect(remainingUnproven.every((b) => b.numberingBridge.status === 'unproven')).toBe(true);
+    expect(remainingBayIndices).toHaveLength(39);
+    expect(
+      remainingBayIndices.every(
+        (idx) => deriveBayNumberingBridge(idx, verifiedDataset).status === 'unproven'
+      )
+    ).toBe(true);
   });
 
   it('rejects prose in latestAttested and mismatched resident ID year suffixes', () => {

@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, within } from '@testing-library/react';
+import { act, fireEvent, render, renderHook, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import ExploreTab from '../components/ExploreTab';
@@ -18,12 +18,16 @@ import { TIMELINE } from '../data/timelineData';
 import { resolveTimelineMapHandoff } from '../data/timelineSpatialLayers';
 import { WALKTHROUGHS } from '../data/walkthroughs';
 import { resolveCanonicalStampId, WALKTHROUGH_SUMMARIES } from '../data/walkthroughsIndex';
-import { resetWalkPassport, restoreSpottedStories } from '../utils/walkPassport';
+import { useWalkPassport } from '../utils/walkPassport';
 
 describe('Wave 24 — Sync #6 historical accuracy, storytelling reconciliation & interactive sync', () => {
   beforeEach(() => {
     window.localStorage.clear();
-    resetWalkPassport();
+    const { result, unmount } = renderHook(() => useWalkPassport());
+    act(() => {
+      result.current.resetPassport();
+    });
+    unmount();
   });
 
   it('Workstream 1: includes Sync #6 Lillydale/Caldon sources, 782+ source count, and 1779 canal opening', () => {
@@ -59,7 +63,11 @@ describe('Wave 24 — Sync #6 historical accuracy, storytelling reconciliation &
       'nls_1888_1913_os_six_inch_2nd_ed_corridor.png'
     );
 
-    restoreSpottedStories(['steam-trains-down-the-road', '962-leek-road']);
+    const { result: passportHook, unmount: unmountPassport } = renderHook(() => useWalkPassport());
+    act(() => {
+      passportHook.current.restorePassport(['steam-trains-down-the-road', '962-leek-road']);
+    });
+    unmountPassport();
 
     const { rerender } = render(<TrailPrintSheet adventureId="trains-canal" />);
     expect(screen.getByTestId('trail-print-sheet')).toBeDefined();
@@ -90,7 +98,11 @@ describe('Wave 24 — Sync #6 historical accuracy, storytelling reconciliation &
     }
 
     // Seed only a guided-tour-only canonical stamp (962-leek-road) so Reset is still enabled
-    restoreSpottedStories(['962-leek-road']);
+    const { result: passportHook, unmount: unmountPassport } = renderHook(() => useWalkPassport());
+    act(() => {
+      passportHook.current.restorePassport(['962-leek-road']);
+    });
+    unmountPassport();
 
     const onStartGuidedWalk = vi.fn();
     render(

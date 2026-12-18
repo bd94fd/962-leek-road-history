@@ -1,46 +1,58 @@
 import { act, renderHook } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { LOCAL_STORIES, WALKING_ADVENTURES } from '../data/localStories';
-import {
-  isStorySpotted,
-  readSpottedStoryIds,
-  resetWalkPassport,
-  toggleSpottedStory,
-  useWalkPassport,
-  WALK_PASSPORT_STORAGE_KEY,
-} from './walkPassport';
+import { readSpottedStoryIds, useWalkPassport } from './walkPassport';
+
+const WALK_PASSPORT_STORAGE_KEY = 'bucknall-walk-passport-v1';
 
 describe('walkPassport persistence helper & useWalkPassport hook', () => {
   beforeEach(() => {
     localStorage.clear();
-    resetWalkPassport();
+    const { result, unmount } = renderHook(() => useWalkPassport());
+    act(() => {
+      result.current.resetPassport();
+    });
+    unmount();
   });
 
   it('persists stamped story IDs to localStorage, toggles cleanly, and ignores invalid IDs', () => {
     const firstId = LOCAL_STORIES[0].id;
     const secondId = LOCAL_STORIES[1].id;
+    const { result } = renderHook(() => useWalkPassport());
 
     expect(readSpottedStoryIds()).toEqual([]);
-    expect(isStorySpotted(firstId)).toBe(false);
+    expect(result.current.isSpotted(firstId)).toBe(false);
 
-    expect(toggleSpottedStory(firstId)).toBe(true);
-    expect(isStorySpotted(firstId)).toBe(true);
+    act(() => {
+      result.current.toggleSpotted(firstId);
+    });
+    expect(result.current.isSpotted(firstId)).toBe(true);
     expect(JSON.parse(localStorage.getItem(WALK_PASSPORT_STORAGE_KEY) ?? '[]')).toEqual([firstId]);
 
-    expect(toggleSpottedStory(secondId)).toBe(true);
+    act(() => {
+      result.current.toggleSpotted(secondId);
+    });
+    expect(result.current.isSpotted(secondId)).toBe(true);
     expect(readSpottedStoryIds()).toEqual([firstId, secondId]);
 
     // Invalid IDs are safely ignored
-    expect(toggleSpottedStory('not-a-real-story')).toBe(false);
+    act(() => {
+      result.current.toggleSpotted('not-a-real-story');
+    });
+    expect(result.current.isSpotted('not-a-real-story')).toBe(false);
     expect(readSpottedStoryIds()).toEqual([firstId, secondId]);
 
     // Toggling an already spotted story removes it
-    expect(toggleSpottedStory(firstId)).toBe(false);
-    expect(isStorySpotted(firstId)).toBe(false);
+    act(() => {
+      result.current.toggleSpotted(firstId);
+    });
+    expect(result.current.isSpotted(firstId)).toBe(false);
     expect(readSpottedStoryIds()).toEqual([secondId]);
 
     // Reset clears both storage and snapshot
-    resetWalkPassport();
+    act(() => {
+      result.current.resetPassport();
+    });
     expect(readSpottedStoryIds()).toEqual([]);
     expect(localStorage.getItem(WALK_PASSPORT_STORAGE_KEY)).toBeNull();
   });
@@ -110,10 +122,15 @@ describe('walkPassport persistence helper & useWalkPassport hook', () => {
 
     try {
       const targetId = LOCAL_STORIES[2].id;
-      expect(toggleSpottedStory(targetId)).toBe(true);
-      expect(isStorySpotted(targetId)).toBe(true);
-      expect(toggleSpottedStory(targetId)).toBe(false);
-      expect(isStorySpotted(targetId)).toBe(false);
+      const { result } = renderHook(() => useWalkPassport());
+      act(() => {
+        result.current.toggleSpotted(targetId);
+      });
+      expect(result.current.isSpotted(targetId)).toBe(true);
+      act(() => {
+        result.current.toggleSpotted(targetId);
+      });
+      expect(result.current.isSpotted(targetId)).toBe(false);
     } finally {
       getSpy.mockRestore();
       setSpy.mockRestore();

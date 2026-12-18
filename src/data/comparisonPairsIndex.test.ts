@@ -3,11 +3,10 @@ import os from 'node:os';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { describe, expect, it } from 'vitest';
-import { COMPARISON_PAIRS, findComparisonForLandmark } from './comparisonPairs';
+import { COMPARISON_PAIRS } from './comparisonPairs';
 import {
   COMPARISON_PAIR_ID_BY_LANDMARK,
   COMPARISON_PAIR_IDS_BY_LANDMARK,
-  findComparisonIdForLandmark,
   findComparisonIdsForLandmark,
 } from './comparisonPairsIndex';
 
@@ -32,19 +31,20 @@ describe('comparisonPairsIndex', () => {
 
     for (const pair of COMPARISON_PAIRS) {
       if (!pair.landmarkId) continue;
-      const expectedId = findComparisonForLandmark(pair.landmarkId)?.id;
-      expect(findComparisonIdForLandmark(pair.landmarkId)).toBe(expectedId);
+      const expectedId = COMPARISON_PAIRS.find((p) => p.landmarkId === pair.landmarkId)?.id;
+      expect(COMPARISON_PAIR_ID_BY_LANDMARK[pair.landmarkId]).toBe(expectedId);
+      expect(findComparisonIdsForLandmark(pair.landmarkId)[0]).toBe(expectedId);
       expect(findComparisonIdsForLandmark(pair.landmarkId)).toContain(pair.id);
     }
 
     // Explicit first-match and multi-pair checks for duplicate landmarkIds
     expect(COMPARISON_PAIRS).toHaveLength(31);
-    expect(findComparisonIdForLandmark('962-leek-road')).toBe('trent-terrace-facade');
+    expect(COMPARISON_PAIR_ID_BY_LANDMARK['962-leek-road']).toBe('trent-terrace-facade');
     expect(findComparisonIdsForLandmark('962-leek-road')).toEqual([
       'trent-terrace-facade',
       'leek-road-cartography',
     ]);
-    expect(findComparisonIdForLandmark('leek-road-a5009-abbey-hulton')).toBe('abbey-lane-a5009');
+    expect(COMPARISON_PAIR_ID_BY_LANDMARK['leek-road-a5009-abbey-hulton']).toBe('abbey-lane-a5009');
     expect(findComparisonIdsForLandmark('leek-road-a5009-abbey-hulton')).toEqual([
       'abbey-lane-a5009',
     ]);
@@ -56,9 +56,7 @@ describe('comparisonPairsIndex', () => {
       'caldon-canal-milton-narrowboats',
       'millrise-road-milton',
     ]);
-    expect(findComparisonIdForLandmark('unknown-landmark')).toBeUndefined();
     expect(findComparisonIdsForLandmark('unknown-landmark')).toEqual([]);
-    expect(findComparisonIdForLandmark('toString')).toBeUndefined();
     expect(findComparisonIdsForLandmark('toString')).toEqual([]);
   });
 

@@ -1,6 +1,6 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, renderHook, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import GalleryView from '../components/GalleryView';
@@ -30,16 +30,17 @@ import {
   findNearestStop,
   getWalkingDistanceFromOrigin,
 } from '../utils/walkingDistance';
-import {
-  isStorySpotted,
-  resetWalkPassport,
-  toggleSpottedStory,
-  WALK_PASSPORT_STORAGE_KEY,
-} from '../utils/walkPassport';
+import { useWalkPassport } from '../utils/walkPassport';
+
+const WALK_PASSPORT_STORAGE_KEY = 'bucknall-walk-passport-v1';
 
 afterEach(() => {
   cleanup();
-  resetWalkPassport();
+  const { result, unmount } = renderHook(() => useWalkPassport());
+  act(() => {
+    result.current.resetPassport();
+  });
+  unmount();
   localStorage.clear();
   vi.restoreAllMocks();
 });
@@ -297,13 +298,15 @@ describe('Wave 13 cohesive rollout — all 8 workstreams', () => {
     const tourStopId = WALKTHROUGHS.find((w) => w.kind === 'guided-tour')?.stops[0]?.stampId;
     expect(tourStopId).toBeTruthy();
     if (tourStopId) {
-      expect(isStorySpotted(tourStopId)).toBe(false);
+      const { result, unmount } = renderHook(() => useWalkPassport());
+      expect(result.current.isSpotted(tourStopId)).toBe(false);
       act(() => {
-        toggleSpottedStory(tourStopId);
+        result.current.toggleSpotted(tourStopId);
       });
-      expect(isStorySpotted(tourStopId)).toBe(true);
+      expect(result.current.isSpotted(tourStopId)).toBe(true);
       const stored = JSON.parse(localStorage.getItem(WALK_PASSPORT_STORAGE_KEY) ?? '[]');
       expect(stored).toContain(tourStopId);
+      unmount();
     }
 
     // Fire a storage event to ensure listeners stay clean

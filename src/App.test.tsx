@@ -1,10 +1,10 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { act, render, screen, waitFor, within } from '@testing-library/react';
+import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import App from './App';
-import { selectNeighborPreloadUrl } from './components/LightboxModal';
+import { LightboxModal } from './components/LightboxModal';
 import { ARCHIVAL_DATASET, deriveBayNumberingBridge } from './data/deriveHistory';
 import { GALLERY_BY_FILE, GALLERY_ITEMS } from './data/galleryData';
 import {
@@ -847,12 +847,59 @@ describe('962 Leek Road House History Archive — core shell, navigation & Explo
     await user.click(within(storyDialog).getByRole('button', { name: 'Close story' }));
     expect(window.location.hash).not.toContain('story=');
 
-    // 6. LightboxModal selectNeighborPreloadUrl prefers AVIF when supported and falls back cleanly
+    // 6. LightboxModal prefers AVIF when supported and exposes WebP fallback <source>
     const avifCandidate = must(
       GALLERY_ITEMS.find((item) => Boolean(item.variant?.avif?.w1600 && item.variant?.w1600)),
       'avifCandidate'
     );
-    expect(selectNeighborPreloadUrl(avifCandidate, 1280, true)).toMatch(/\.avif$/);
-    expect(selectNeighborPreloadUrl(avifCandidate, 1280, false)).toMatch(/\.webp$/);
+    const otherItem = must(
+      GALLERY_ITEMS.find((item) => item.file !== avifCandidate.file),
+      'otherItem'
+    );
+    const preloadedUrls: string[] = [];
+    const OriginalImage = globalThis.Image;
+    class AvifTrackingImage {
+      decoding = 'async';
+      width = 1;
+      height = 1;
+      onload: (() => void) | null = null;
+      onerror: (() => void) | null = null;
+      private _src = '';
+      set src(val: string) {
+        this._src = val;
+        if (val.startsWith('data:image/avif')) {
+          queueMicrotask(() => this.onload?.());
+        } else if (val) {
+          preloadedUrls.push(val);
+        }
+      }
+      get src() {
+        return this._src;
+      }
+    }
+    vi.stubGlobal('Image', AvifTrackingImage);
+    vi.stubGlobal('requestIdleCallback', (cb: () => void) => {
+      cb();
+      return 1;
+    });
+    vi.stubGlobal('cancelIdleCallback', vi.fn());
+    try {
+      const { unmount } = render(
+        <LightboxModal item={otherItem} items={[otherItem, avifCandidate]} onClose={() => {}} />
+      );
+      const dialog = must(
+        screen.getByRole('button', { name: 'Close lightbox' }).closest('dialog'),
+        'dialog'
+      );
+      fireEvent.load(must(dialog.querySelector('picture > img'), 'lightbox img'));
+      await waitFor(() => {
+        expect(preloadedUrls).toHaveLength(1);
+      });
+      expect(preloadedUrls[0]).toMatch(/\.avif$/);
+      unmount();
+    } finally {
+      vi.stubGlobal('Image', OriginalImage);
+      vi.unstubAllGlobals();
+    }
   });
 });

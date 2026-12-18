@@ -25,7 +25,7 @@ export type FlatSearchOption =
       overflowMode: ArchiveSearchOverflowMode;
     };
 
-export const ZERO_RESULT_SUGGESTIONS: readonly string[] = [
+const ZERO_RESULT_SUGGESTIONS: readonly string[] = [
   'Timmis',
   '956',
   'Ivy House',

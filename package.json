@@ -4,7 +4,7 @@
   "version": "1.0.0",
   "type": "module",
   "engines": {
-    "node": "^22.13.0 || ^24.0.0 || >=26.0.0"
+    "node": "^22.18.0 || ^24.0.0 || >=26.0.0"
   },
   "scripts": {
     "dev": "vite",
@@ -22,6 +22,7 @@
     "check:links:live": "node scripts/check-links.mjs --live",
     "check:archive": "node scripts/validate-archive.mjs",
     "check:tokens": "node scripts/check-tokens.mjs",
+    "check:exports": "node scripts/check-exports.mjs",
     "check:dist": "node scripts/check-dist.mjs",
     "optimize:images": "node scripts/optimize-images.mjs",
     "sync:commons": "node scripts/sync-commons-assets.mjs",
@@ -34,7 +35,7 @@
     "research:firecrawl": "node scripts/research/crawl-firecrawl.mjs",
     "research:secondary": "node scripts/research/discover-secondary-leads.mjs",
     "export:hf-dataset": "node scripts/export-hf-dataset.mjs",
-    "verify": "npm run validate:records && npm run typecheck && npm run check && npm run check:assets && npm run check:links && npm run check:archive && npm run check:tokens && npm test && npm run build:bundle && npm run check:dist",
+    "verify": "npm run validate:records && npm run typecheck && npm run check && npm run check:assets && npm run check:links && npm run check:archive && npm run check:tokens && npm run check:exports && npm test && npm run build:bundle && npm run check:dist",
     "preview": "vite preview",
     "prepare": "husky"
   },
