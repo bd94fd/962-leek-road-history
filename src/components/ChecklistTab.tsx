@@ -22,12 +22,23 @@ import {
   useRef,
   useState,
 } from 'react';
-import { CHECKLIST, FOLLOW_UP_TASKS, UNCONFIRMED_LEADS } from '../data/checklistData';
+import {
+  CHECKLIST,
+  EXCLUDED_HOMONYMS,
+  FOLLOW_UP_TASKS,
+  UNCONFIRMED_LEADS,
+} from '../data/checklistData';
 import { useRecordFocusHandoff } from '../hooks/useRecordFocusHandoff';
 import { useTabSearchQuerySync } from '../hooks/useTabSearchQuerySync';
 import { copyTextToClipboard } from '../utils/citationFormat';
 import { buildChecklistCsv, buildChecklistJson, downloadTextFile } from '../utils/dataExport';
-import { getChecklistRecordId, getFollowUpRecordId, getLeadRecordId } from '../utils/recordIds';
+import type { HashChecklistQueue, HashChecklistStatus } from '../utils/hashState';
+import {
+  getChecklistRecordId,
+  getExcludedHomonymRecordId,
+  getFollowUpRecordId,
+  getLeadRecordId,
+} from '../utils/recordIds';
 import {
   matchesChecklistQuery,
   matchesFollowUpTaskQuery,
@@ -43,10 +54,29 @@ import { SearchMatchBanner } from './SearchMatchBanner';
 const STORAGE_KEY = 'leek962-checklist';
 
 const REPOSITORY_NAMES: Record<string, string> = {
+  CWGC: 'Commonwealth War Graves Commission',
+  EA: 'Environment Agency',
   FRP: 'FreeREG / Parish Registers',
+  GAZETTE: 'The London Gazette',
+  HANSARD: 'UK Parliament Hansard',
+  HE: 'Historic England',
+  HMLR: 'HM Land Registry',
   IA: 'Internet Archive',
+  IWM: 'Imperial War Museums',
+  MRA: 'Midland Railway Study Centre',
+  NLS: 'National Library of Scotland',
+  PASTTRACK: 'Staffordshire Past Track',
+  PLANNING: 'Stoke-on-Trent Planning Portal',
+  POTTERIES: 'ThePotteries.org',
   SBMD: 'Staffordshire BMD',
+  SCA: 'Stoke-on-Trent City Archives',
+  SHC: 'Staffordshire History Centre',
+  SRO: 'Staffordshire Record Office',
+  TLA: 'The Local Archive / Directories',
   TNA: 'The National Archives',
+  UKLA: 'UK Legislation Archive',
+  WEB_SECONDARY: 'Secondary Web Reference',
+  WELLCOME: 'Wellcome Collection',
 };
 
 function formatRepositoryName(code: string): string {
@@ -59,8 +89,8 @@ function formatLeadStatus(status: string): string {
   return status;
 }
 
-type StatusFilter = 'all' | 'remaining' | 'completed';
-type QueueTypeFilter = 'all' | 'leads' | 'followups';
+type StatusFilter = HashChecklistStatus;
+type QueueTypeFilter = HashChecklistQueue;
 
 interface ChecklistStorageV2 {
   version: 2;
@@ -75,6 +105,14 @@ interface ChecklistTabProps {
   onQueryChange?: (query: string) => void;
   onClearFocus?: () => void;
   onReturnToSearch?: () => void;
+  statusFilter?: StatusFilter;
+  onStatusFilterChange?: (next: StatusFilter) => void;
+  queueTypeFilter?: QueueTypeFilter;
+  onQueueTypeFilterChange?: (next: QueueTypeFilter) => void;
+  parishFilter?: string | null;
+  onParishFilterChange?: (next: string | null) => void;
+  repoFilter?: string | null;
+  onRepoFilterChange?: (next: string | null) => void;
 }
 
 function loadInitialChecklistState(): { doneIds: string[]; notes: Record<string, string> } {
@@ -116,6 +154,14 @@ export default function ChecklistTab({
   onQueryChange,
   onClearFocus,
   onReturnToSearch,
+  statusFilter: controlledStatusFilter,
+  onStatusFilterChange,
+  queueTypeFilter: controlledQueueTypeFilter,
+  onQueueTypeFilterChange,
+  parishFilter: controlledParishFilter,
+  onParishFilterChange,
+  repoFilter: controlledRepoFilter,
+  onRepoFilterChange,
 }: ChecklistTabProps) {
   const isPrinting = useContext(PrintModeContext);
   const initialState = useMemo(() => loadInitialChecklistState(), []);
@@ -127,14 +173,72 @@ export default function ChecklistTab({
   const [confirmingReset, setConfirmingReset] = useState(false);
   const [manageMenuOpen, setManageMenuOpen] = useState(false);
 
-  const [statusFilter, setStatusFilter] = useState<StatusFilter>('all');
-  const [queueTypeFilter, setQueueTypeFilter] = useState<QueueTypeFilter>('all');
-  const [parishFilter, setParishFilter] = useState<string>('all');
-  const [repoFilter, setRepoFilter] = useState<string>('all');
+  const [internalStatusFilter, setInternalStatusFilter] = useState<StatusFilter>('all');
+  const [internalQueueTypeFilter, setInternalQueueTypeFilter] = useState<QueueTypeFilter>('all');
+  const [internalParishFilter, setInternalParishFilter] = useState<string>('all');
+  const [internalRepoFilter, setInternalRepoFilter] = useState<string>('all');
+
+  const statusFilter: StatusFilter = controlledStatusFilter ?? internalStatusFilter;
+  const queueTypeFilter: QueueTypeFilter = controlledQueueTypeFilter ?? internalQueueTypeFilter;
+  const parishFilter: string =
+    controlledParishFilter !== undefined ? (controlledParishFilter ?? 'all') : internalParishFilter;
+  const repoFilter: string =
+    controlledRepoFilter !== undefined ? (controlledRepoFilter ?? 'all') : internalRepoFilter;
+
+  const setStatusFilter = useCallback(
+    (next: StatusFilter) => {
+      if (onStatusFilterChange) {
+        onStatusFilterChange(next);
+      } else {
+        setInternalStatusFilter(next);
+      }
+    },
+    [onStatusFilterChange]
+  );
+
+  const setQueueTypeFilter = useCallback(
+    (next: QueueTypeFilter) => {
+      if (onQueueTypeFilterChange) {
+        onQueueTypeFilterChange(next);
+      } else {
+        setInternalQueueTypeFilter(next);
+      }
+    },
+    [onQueueTypeFilterChange]
+  );
+
+  const setParishFilter = useCallback(
+    (next: string) => {
+      if (onParishFilterChange) {
+        onParishFilterChange(next === 'all' ? null : next);
+      } else {
+        setInternalParishFilter(next);
+      }
+    },
+    [onParishFilterChange]
+  );
+
+  const setRepoFilter = useCallback(
+    (next: string) => {
+      if (onRepoFilterChange) {
+        onRepoFilterChange(next === 'all' ? null : next);
+      } else {
+        setInternalRepoFilter(next);
+      }
+    },
+    [onRepoFilterChange]
+  );
+
   const { keyword, setKeyword, handleKeywordChange, searchInputRef } = useTabSearchQuerySync({
     initialQuery,
     focusRequestNonce,
     onQueryChange,
+    onFocusRequest: () => {
+      setInternalStatusFilter('all');
+      setInternalQueueTypeFilter('all');
+      setInternalParishFilter('all');
+      setInternalRepoFilter('all');
+    },
   });
   const listRef = useRef<HTMLDivElement | null>(null);
   const restoreInputRef = useRef<HTMLInputElement | null>(null);
@@ -262,7 +366,21 @@ export default function ChecklistTab({
     [focusedItemId]
   );
 
-  const focusedLabel = focusedTask?.title ?? focusedLead?.title ?? focusedFollowUp?.subject ?? null;
+  const focusedHomonym = useMemo(
+    () =>
+      focusedItemId
+        ? (EXCLUDED_HOMONYMS.find(
+            (homonym) => getExcludedHomonymRecordId(homonym.name) === focusedItemId
+          ) ?? null)
+        : null,
+    [focusedItemId]
+  );
+
+  const focusedLabel =
+    focusedTask?.title ??
+    focusedLead?.title ??
+    focusedFollowUp?.subject ??
+    (focusedHomonym ? `${focusedHomonym.name} (Excluded Homonym)` : null);
 
   const persistState = useCallback((nextDone: string[], nextNotes: Record<string, string>) => {
     const payload: ChecklistStorageV2 = {
@@ -423,7 +541,7 @@ export default function ChecklistTab({
   }, []);
 
   const filteredLeads = useMemo(() => {
-    if (queueTypeFilter === 'followups') return [];
+    if (queueTypeFilter === 'followups' || queueTypeFilter === 'homonyms') return [];
     const q = normalizeQuery(keyword);
     return UNCONFIRMED_LEADS.filter((lead) => {
       if (parishFilter !== 'all' && lead.parish !== parishFilter) {
@@ -437,7 +555,7 @@ export default function ChecklistTab({
   }, [queueTypeFilter, parishFilter, repoFilter, keyword]);
 
   const filteredFollowUps = useMemo(() => {
-    if (queueTypeFilter === 'leads') return [];
+    if (queueTypeFilter === 'leads' || queueTypeFilter === 'homonyms') return [];
     if (parishFilter !== 'all') return [];
     const q = normalizeQuery(keyword);
     return FOLLOW_UP_TASKS.filter((task) => {
@@ -448,8 +566,25 @@ export default function ChecklistTab({
     });
   }, [queueTypeFilter, parishFilter, repoFilter, keyword]);
 
-  const totalQuarantinedCount = UNCONFIRMED_LEADS.length + FOLLOW_UP_TASKS.length;
-  const visibleQuarantinedCount = filteredLeads.length + filteredFollowUps.length;
+  const filteredHomonyms = useMemo(() => {
+    if (queueTypeFilter === 'leads' || queueTypeFilter === 'followups') return [];
+    if (parishFilter !== 'all' || repoFilter !== 'all') return [];
+    const q = normalizeQuery(keyword);
+    if (!q) return EXCLUDED_HOMONYMS;
+    return EXCLUDED_HOMONYMS.filter((homonym) =>
+      matchesQueryText(
+        [homonym.name, homonym.location, homonym.postcode, homonym.reason, 'excluded homonym']
+          .filter(Boolean)
+          .join(' '),
+        q
+      )
+    );
+  }, [queueTypeFilter, parishFilter, repoFilter, keyword]);
+
+  const totalQuarantinedCount =
+    UNCONFIRMED_LEADS.length + FOLLOW_UP_TASKS.length + EXCLUDED_HOMONYMS.length;
+  const visibleQuarantinedCount =
+    filteredLeads.length + filteredFollowUps.length + filteredHomonyms.length;
 
   const isFocusedVisible = useMemo(
     () =>
@@ -460,16 +595,22 @@ export default function ChecklistTab({
             (focusedLead &&
               filteredLeads.some((lead) => getLeadRecordId(lead.id) === focusedItemId)) ||
             (focusedFollowUp &&
-              filteredFollowUps.some((task) => getFollowUpRecordId(task.id) === focusedItemId)))
+              filteredFollowUps.some((task) => getFollowUpRecordId(task.id) === focusedItemId)) ||
+            (focusedHomonym &&
+              filteredHomonyms.some(
+                (homonym) => getExcludedHomonymRecordId(homonym.name) === focusedItemId
+              )))
       ),
     [
       focusedItemId,
       focusedTask,
       focusedLead,
       focusedFollowUp,
+      focusedHomonym,
       filteredItems,
       filteredLeads,
       filteredFollowUps,
+      filteredHomonyms,
     ]
   );
 
@@ -497,8 +638,36 @@ export default function ChecklistTab({
         const q = normalizeQuery(prev);
         return q && !matchesFollowUpTaskQuery(focusedFollowUp, q) ? '' : prev;
       });
+    } else if (focusedHomonym) {
+      setQueueTypeFilter('all');
+      setParishFilter('all');
+      setRepoFilter('all');
+      setKeyword((prev) => {
+        const q = normalizeQuery(prev);
+        const text = [
+          focusedHomonym.name,
+          focusedHomonym.location,
+          focusedHomonym.postcode,
+          focusedHomonym.reason,
+        ]
+          .filter(Boolean)
+          .join(' ');
+        return q && !matchesQueryText(text, q) ? '' : prev;
+      });
     }
-  }, [focusedItemId, focusedTask, focusedLead, focusedFollowUp, isFocusedVisible, setKeyword]);
+  }, [
+    focusedItemId,
+    focusedTask,
+    focusedLead,
+    focusedFollowUp,
+    focusedHomonym,
+    isFocusedVisible,
+    setKeyword,
+    setParishFilter,
+    setQueueTypeFilter,
+    setRepoFilter,
+    setStatusFilter,
+  ]);
 
   useRecordFocusHandoff({
     focusedItemId,
@@ -934,6 +1103,7 @@ export default function ChecklistTab({
                   { id: 'all', label: `All (${totalQuarantinedCount})` },
                   { id: 'leads', label: `Leads to Check (${UNCONFIRMED_LEADS.length})` },
                   { id: 'followups', label: `Open Checks (${FOLLOW_UP_TASKS.length})` },
+                  { id: 'homonyms', label: `Excluded Homonyms (${EXCLUDED_HOMONYMS.length})` },
                 ] as const
               ).map((chip) => {
                 const active = queueTypeFilter === chip.id;
@@ -1139,6 +1309,52 @@ export default function ChecklistTab({
                 </article>
               );
             })}
+
+            {filteredHomonyms.length > 0 && (
+              <div className="pt-3 mt-3 border-t border-border-hairline space-y-3">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div>
+                    <h3 className="text-base font-semibold text-ink-primary">
+                      Excluded Homonyms ({filteredHomonyms.length})
+                    </h3>
+                    <p className="text-xs text-ink-secondary">
+                      Same-named places and streets elsewhere in England ruled out during archive
+                      verification so they are never conflated with Trent Terrace, Bucknall.
+                    </p>
+                  </div>
+                </div>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                  {filteredHomonyms.map((homonym) => {
+                    const recordId = getExcludedHomonymRecordId(homonym.name);
+                    const isFocused = focusedItemId === recordId;
+                    return (
+                      <article
+                        key={recordId}
+                        data-record-id={recordId}
+                        tabIndex={-1}
+                        className={`scroll-target-record rounded-xl border p-3.5 space-y-1.5 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-brick ${
+                          isFocused
+                            ? 'bg-potteries-brick/10 border-potteries-brick ring-2 ring-potteries-brick'
+                            : 'bg-white border-control-border border-l-4 border-l-border-interactive'
+                        }`}
+                      >
+                        <div className="flex flex-wrap items-center gap-1.5">
+                          <span className="text-[11px] font-mono-ref uppercase px-2 py-0.5 rounded bg-surface-muted text-ink-primary border border-control-border">
+                            Excluded Homonym
+                          </span>
+                          <span className="text-[11px] font-mono-ref text-blue-brick">
+                            {homonym.location}
+                            {homonym.postcode ? ` · ${homonym.postcode}` : ''}
+                          </span>
+                        </div>
+                        <h4 className="text-sm font-semibold text-ink-primary">{homonym.name}</h4>
+                        <p className="text-xs text-ink-secondary">{homonym.reason}</p>
+                      </article>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
           </div>
         )}
       </section>

@@ -62,3 +62,10 @@ export function getStoryRecordId(id: string): string {
 export function getSourceRecordId(id: string): string {
   return `source-${id}`;
 }
+
+export function getExcludedHomonymRecordId(name: string): string {
+  return `homonym-${name
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '')}`;
+}

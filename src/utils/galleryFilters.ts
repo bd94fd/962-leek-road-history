@@ -149,12 +149,43 @@ export function getGalleryDecadeOptions(items: readonly GalleryItem[]): GalleryF
 }
 
 /**
- * Returns sorted archive-source options (alphabetical en-GB) with plate counts.
+ * Normalizes raw gallery source attribution strings into canonical repository families
+ * for facet filtering, while preserving exact raw strings on plate cards and exports.
+ */
+export function normalizeGallerySourceFamily(rawSource: string): string {
+  const trimmed = rawSource.trim();
+  if (!trimmed) return '';
+  if (trimmed.includes('Staffordshire Past Track')) {
+    return 'Staffordshire Past Track';
+  }
+  if (trimmed.startsWith('Historic England / Britain from Above')) {
+    return 'Historic England / Britain from Above';
+  }
+  if (
+    trimmed === 'Ordnance Survey (via ThePotteries.org)' ||
+    trimmed === 'Ordnance Survey / ThePotteries.org'
+  ) {
+    return 'Ordnance Survey / ThePotteries.org';
+  }
+  if (trimmed.startsWith('Wellcome Collection')) {
+    return 'Wellcome Collection';
+  }
+  if (trimmed.startsWith('ThePotteries.org')) {
+    return 'ThePotteries.org';
+  }
+  if (trimmed.startsWith('Internet Archive')) {
+    return 'Internet Archive';
+  }
+  return trimmed;
+}
+
+/**
+ * Returns sorted canonical archive-source family options (alphabetical en-GB) with plate counts.
  */
 export function getGallerySourceOptions(items: readonly GalleryItem[]): GalleryFacetOption[] {
   const counts = new Map<string, number>();
   for (const item of items) {
-    const src = item.source.trim();
+    const src = normalizeGallerySourceFamily(item.source);
     if (!src) continue;
     counts.set(src, (counts.get(src) ?? 0) + 1);
   }
@@ -164,19 +195,39 @@ export function getGallerySourceOptions(items: readonly GalleryItem[]): GalleryF
 }
 
 /**
+ * Multi-landmark reverse lookup mapping any gallery filename referenced by `LANDMARK_INDEX`
+ * (primary `imageFile` or `secondaryImageFiles`) to all associated landmark IDs.
+ */
+export const LANDMARKS_BY_GALLERY_FILE: ReadonlyMap<string, readonly string[]> = (() => {
+  const map = new Map<string, string[]>();
+  const add = (file: string, landmarkId: string) => {
+    const existing = map.get(file);
+    if (existing) {
+      if (!existing.includes(landmarkId)) {
+        existing.push(landmarkId);
+      }
+    } else {
+      map.set(file, [landmarkId]);
+    }
+  };
+  for (const landmark of LANDMARK_INDEX) {
+    add(landmark.imageFile, landmark.id);
+    for (const sec of landmark.secondaryImageFiles ?? []) {
+      add(sec, landmark.id);
+    }
+  }
+  return map;
+})();
+
+/**
  * Reverse lookup mapping any gallery filename referenced by `LANDMARK_INDEX`
- * (primary `imageFile` or `secondaryImageFiles`) to its landmark ID.
+ * (primary `imageFile` or `secondaryImageFiles`) to its primary landmark ID.
  */
 export const LANDMARK_BY_GALLERY_FILE: ReadonlyMap<string, string> = (() => {
   const map = new Map<string, string>();
-  for (const landmark of LANDMARK_INDEX) {
-    if (!map.has(landmark.imageFile)) {
-      map.set(landmark.imageFile, landmark.id);
-    }
-    for (const sec of landmark.secondaryImageFiles ?? []) {
-      if (!map.has(sec)) {
-        map.set(sec, landmark.id);
-      }
+  for (const [file, ids] of LANDMARKS_BY_GALLERY_FILE.entries()) {
+    if (ids[0]) {
+      map.set(file, ids[0]);
     }
   }
   return map;

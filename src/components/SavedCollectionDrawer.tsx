@@ -51,7 +51,8 @@ export interface SavedCollectionDrawerProps {
   onClose: () => void;
   sharedColParam?: string | null;
   onDismissSharedPreview?: () => void;
-  onJumpToPlate: (item: GalleryItem) => void;
+  onInvalidSharedCol?: () => void;
+  onJumpToPlate: (item: GalleryItem, contextItems?: GalleryItem[]) => void;
   onJumpToComparison: (pairId: string) => void;
   onJumpToSource: (sourceId: string) => void;
 }
@@ -61,6 +62,7 @@ export default function SavedCollectionDrawer({
   onClose,
   sharedColParam = null,
   onDismissSharedPreview,
+  onInvalidSharedCol,
   onJumpToPlate,
   onJumpToComparison,
   onJumpToSource,
@@ -107,6 +109,14 @@ export default function SavedCollectionDrawer({
     });
     return result.totalValid > 0 ? result : null;
   }, [sharedColParam]);
+
+  const isInvalidSharedCol = Boolean(sharedColParam && !decodedShared);
+
+  useEffect(() => {
+    if (open && isInvalidSharedCol) {
+      onInvalidSharedCol?.();
+    }
+  }, [open, isInvalidSharedCol, onInvalidSharedCol]);
 
   const isPreviewMode = Boolean(decodedShared);
   const activeCollection: SavedCollectionState = decodedShared
@@ -225,7 +235,7 @@ export default function SavedCollectionDrawer({
     onDismissSharedPreview?.();
   };
 
-  if (!open) return null;
+  if (!open || isInvalidSharedCol) return null;
 
   return (
     <div className="print-hidden fixed inset-0 z-50 flex justify-end">
@@ -425,7 +435,7 @@ export default function SavedCollectionDrawer({
                         <button
                           type="button"
                           onClick={() => {
-                            onJumpToPlate(plate);
+                            onJumpToPlate(plate, resolvedPlates);
                             onClose();
                           }}
                           className="flex-1 min-w-0 text-left flex items-start gap-2.5 cursor-pointer group"

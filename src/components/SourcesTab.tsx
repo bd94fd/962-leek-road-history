@@ -1,5 +1,5 @@
 import { BookBookmark, Bookmark, Check, Copy, ExternalLink } from 'lucide-react';
-import { useContext, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { SOURCES, type SourceRecord, type SourceTier } from '../data/sources';
 import { useRecordFocusHandoff } from '../hooks/useRecordFocusHandoff';
 import { useTabSearchQuerySync } from '../hooks/useTabSearchQuerySync';
@@ -15,10 +15,12 @@ import {
   buildSourcesRis,
   type ExportFormat,
 } from '../utils/dataExport';
+import type { HashSourceTier, TabId } from '../utils/hashState';
 import { prefersReducedMotion } from '../utils/motion';
 import { getSourceRecordId } from '../utils/recordIds';
 import { useSavedCollection } from '../utils/savedCollection';
 import { matchesQueryText, normalizeQuery } from '../utils/searchPredicates';
+import type { SourceBacklink } from '../utils/sourceBacklinks';
 import { EmptyFilterState } from './EmptyFilterState';
 import { ExportMenu } from './ExportMenu';
 import { PrintModeContext } from './PrintModeContext';
@@ -66,7 +68,23 @@ export interface SourcesTabProps {
   onQueryChange?: (query: string) => void;
   onClearFocus?: () => void;
   onReturnToSearch?: () => void;
+  tierFilter?: HashSourceTier;
+  onTierFilterChange?: (tier: HashSourceTier) => void;
+  repositoryFilter?: string | null;
+  onRepositoryFilterChange?: (repo: string | null) => void;
+  savedOnly?: boolean;
+  onSavedOnlyChange?: (saved: boolean) => void;
+  currentPage?: number;
+  onPageChange?: (page: number) => void;
+  onNavigateTab?: (target: {
+    tab: TabId;
+    item?: string | null;
+    storyId?: string | null;
+    img?: string | null;
+  }) => void;
 }
+
+const MAX_VISIBLE_BACKLINKS = 4;
 
 export default function SourcesTab({
   focusedItemId = null,
@@ -75,19 +93,102 @@ export default function SourcesTab({
   onQueryChange,
   onClearFocus,
   onReturnToSearch,
+  tierFilter: controlledTierFilter,
+  onTierFilterChange,
+  repositoryFilter: controlledRepositoryFilter,
+  onRepositoryFilterChange,
+  savedOnly: controlledSavedOnly,
+  onSavedOnlyChange,
+  currentPage: controlledCurrentPage,
+  onPageChange,
+  onNavigateTab,
 }: SourcesTabProps) {
   const isPrinting = useContext(PrintModeContext);
   const { sourceSet, isSourceSaved, toggleSource } = useSavedCollection();
-  const [tierFilter, setTierFilter] = useState<TierFilter>('all');
-  const [repositoryFilter, setRepositoryFilter] = useState<string>('all');
-  const [savedOnly, setSavedOnly] = useState(false);
+  const [internalTierFilter, setInternalTierFilter] = useState<TierFilter>('all');
+  const [internalRepositoryFilter, setInternalRepositoryFilter] = useState<string>('all');
+  const [internalSavedOnly, setInternalSavedOnly] = useState(false);
   const [citationStyle, setCitationStyle] = useState<CitationStyle>('bho');
-  const [currentPage, setCurrentPage] = useState(1);
+  const [internalCurrentPage, setInternalCurrentPage] = useState(1);
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const [liveNotice, setLiveNotice] = useState('');
+  const [backlinkIndex, setBacklinkIndex] = useState<ReadonlyMap<
+    string,
+    readonly SourceBacklink[]
+  > | null>(null);
+  const [expandedBacklinks, setExpandedBacklinks] = useState<Record<string, boolean>>({});
   const listRef = useRef<HTMLDivElement | null>(null);
   const lastHandledFocusKeyRef = useRef<string | null>(null);
   const lastSyncedPageFocusKeyRef = useRef<string | null>(null);
+
+  const tierFilter = controlledTierFilter ?? internalTierFilter;
+  const repositoryFilter =
+    controlledRepositoryFilter !== undefined
+      ? (controlledRepositoryFilter ?? 'all')
+      : internalRepositoryFilter;
+  const savedOnly = controlledSavedOnly ?? internalSavedOnly;
+  const currentPage = controlledCurrentPage ?? internalCurrentPage;
+
+  const setTierFilter = useCallback(
+    (next: TierFilter) => {
+      if (onTierFilterChange) {
+        onTierFilterChange(next);
+      } else {
+        setInternalTierFilter(next);
+      }
+    },
+    [onTierFilterChange]
+  );
+
+  const setRepositoryFilter = useCallback(
+    (next: string) => {
+      if (onRepositoryFilterChange) {
+        onRepositoryFilterChange(next === 'all' ? null : next);
+      } else {
+        setInternalRepositoryFilter(next);
+      }
+    },
+    [onRepositoryFilterChange]
+  );
+
+  const setSavedOnly = useCallback(
+    (next: boolean) => {
+      if (onSavedOnlyChange) {
+        onSavedOnlyChange(next);
+      } else {
+        setInternalSavedOnly(next);
+      }
+    },
+    [onSavedOnlyChange]
+  );
+
+  const setCurrentPage = useCallback(
+    (next: number) => {
+      if (onPageChange) {
+        onPageChange(next);
+      } else {
+        setInternalCurrentPage(next);
+      }
+    },
+    [onPageChange]
+  );
+
+  useEffect(() => {
+    if (isPrinting) return;
+    let active = true;
+    import('../utils/sourceBacklinks')
+      .then(({ getSourceBacklinkIndex }) => {
+        if (active) {
+          setBacklinkIndex(getSourceBacklinkIndex());
+        }
+      })
+      .catch(() => {
+        // Non-fatal: source cards remain usable without reverse-citation pills
+      });
+    return () => {
+      active = false;
+    };
+  }, [isPrinting]);
 
   const { keyword, setKeyword, searchInputRef, handleKeywordChange } = useTabSearchQuerySync({
     initialQuery,
@@ -97,6 +198,7 @@ export default function SourcesTab({
     onFocusRequest: () => {
       setTierFilter('all');
       setRepositoryFilter('all');
+      setSavedOnly(false);
     },
     onUserQueryChange: () => setCurrentPage(1),
   });
@@ -218,6 +320,9 @@ export default function SourcesTab({
     savedOnly,
     sourceSet,
     setKeyword,
+    setTierFilter,
+    setRepositoryFilter,
+    setSavedOnly,
   ]);
 
   // Sync current page to the page containing focusedSource once it is present in filteredSources
@@ -232,7 +337,14 @@ export default function SourcesTab({
     lastSyncedPageFocusKeyRef.current = focusKey;
     const targetPage = Math.floor(focusedIndex / SOURCES_PER_PAGE) + 1;
     setCurrentPage(targetPage);
-  }, [isPrinting, focusedItemId, focusedSource, focusRequestNonce, filteredSources]);
+  }, [
+    isPrinting,
+    focusedItemId,
+    focusedSource,
+    focusRequestNonce,
+    filteredSources,
+    setCurrentPage,
+  ]);
 
   const pageNumbers = useMemo(() => {
     if (totalPages <= 7) {
@@ -418,7 +530,7 @@ export default function SourcesTab({
               type="button"
               aria-pressed={savedOnly}
               onClick={() => {
-                setSavedOnly((prev) => !prev);
+                setSavedOnly(!savedOnly);
                 setCurrentPage(1);
               }}
               className={`inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[44px] sm:min-h-[40px] rounded-full text-xs font-semibold border transition-colors cursor-pointer tabular-nums ${
@@ -575,6 +687,59 @@ export default function SourcesTab({
                       {src.accessNote}
                     </p>
                   )}
+
+                  {!isPrinting &&
+                    (() => {
+                      const backlinks = backlinkIndex?.get(src.id) ?? [];
+                      if (backlinks.length === 0) return null;
+                      const isExpanded = Boolean(expandedBacklinks[src.id]);
+                      const displayed = isExpanded
+                        ? backlinks
+                        : backlinks.slice(0, MAX_VISIBLE_BACKLINKS);
+                      const hiddenCount = backlinks.length - displayed.length;
+                      return (
+                        <div className="print-hidden pt-2 border-t border-border-hairline/70 flex flex-wrap items-center gap-1.5">
+                          <span className="text-[11px] font-mono-ref uppercase tracking-wider text-ink-secondary mr-0.5">
+                            Cited by ({backlinks.length}):
+                          </span>
+                          {displayed.map((link) => (
+                            <button
+                              key={link.id}
+                              type="button"
+                              onClick={() =>
+                                onNavigateTab?.({
+                                  tab: link.tab,
+                                  item: link.item ?? null,
+                                  storyId: link.storyId ?? null,
+                                  img: link.img ?? null,
+                                })
+                              }
+                              className="inline-flex items-center gap-1 px-2 py-0.5 min-h-[28px] rounded-full bg-white border border-border-interactive text-xs text-blue-brick hover:border-potteries-brick hover:text-potteries-brick transition-colors cursor-pointer max-w-full"
+                            >
+                              <span className="font-mono-ref text-[10px] uppercase text-ink-secondary shrink-0">
+                                {link.section}
+                              </span>
+                              <span className="truncate max-w-[220px]">{link.label}</span>
+                            </button>
+                          ))}
+                          {backlinks.length > MAX_VISIBLE_BACKLINKS && (
+                            <button
+                              type="button"
+                              aria-expanded={isExpanded}
+                              onClick={() =>
+                                setExpandedBacklinks((prev) => ({
+                                  ...prev,
+                                  [src.id]: !prev[src.id],
+                                }))
+                              }
+                              className="inline-flex items-center px-2 py-0.5 min-h-[28px] rounded-full bg-surface-muted border border-border-hairline text-xs font-semibold text-ink-secondary hover:text-ink-primary transition-colors cursor-pointer"
+                            >
+                              {isExpanded ? 'Show fewer' : `+${hiddenCount} more`}
+                            </button>
+                          )}
+                        </div>
+                      );
+                    })()}
                 </article>
               );
             })}

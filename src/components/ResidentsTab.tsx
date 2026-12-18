@@ -40,6 +40,9 @@ interface ResidentsTabProps {
   onQueryChange?: (query: string) => void;
   onClearFocus?: () => void;
   onReturnToSearch?: () => void;
+  eraFilter?: ResidentEraFilter;
+  onEraFilterChange?: (era: ResidentEraFilter) => void;
+  onInspectHouse?: (houseNo: string) => void;
 }
 
 export default function ResidentsTab({
@@ -50,14 +53,31 @@ export default function ResidentsTab({
   onQueryChange,
   onClearFocus,
   onReturnToSearch,
+  eraFilter: controlledEraFilter,
+  onEraFilterChange,
+  onInspectHouse,
 }: ResidentsTabProps) {
   const isPrinting = useContext(PrintModeContext);
+  const [internalEraFilter, setInternalEraFilter] = useState<ResidentEraFilter>('all');
+  const eraFilter = controlledEraFilter ?? internalEraFilter;
+  const setEraFilter = useCallback(
+    (next: ResidentEraFilter) => {
+      if (onEraFilterChange) {
+        onEraFilterChange(next);
+      } else {
+        setInternalEraFilter(next);
+      }
+    },
+    [onEraFilterChange]
+  );
   const { keyword, setKeyword, searchInputRef, handleKeywordChange } = useTabSearchQuerySync({
     initialQuery,
     focusRequestNonce,
     onQueryChange,
+    onFocusRequest: () => {
+      setInternalEraFilter('all');
+    },
   });
-  const [eraFilter, setEraFilter] = useState<ResidentEraFilter>('all');
   const listRef = useRef<HTMLDivElement | null>(null);
   const evidenceRequestRef = useRef(0);
 
@@ -151,7 +171,7 @@ export default function ResidentsTab({
           : matchesModernResidentQuery(focusedResident.data, q);
       return matches ? prev : '';
     });
-  }, [eraFilter, focusedItemId, focusedResident, focusRequestNonce, setKeyword]);
+  }, [eraFilter, focusedItemId, focusedResident, focusRequestNonce, setEraFilter, setKeyword]);
 
   useRecordFocusHandoff({
     focusedItemId,
@@ -271,13 +291,26 @@ export default function ResidentsTab({
                   }`}
                 >
                   <div className="flex items-center justify-between gap-2 flex-wrap">
-                    <span
-                      className={`font-mono-ref text-xs font-semibold px-2.5 py-1 rounded text-white ${
-                        isPre ? 'bg-blue-brick' : 'bg-[#1F4E5F]'
-                      }`}
-                    >
-                      {item.badge}
-                    </span>
+                    {!isPre && onInspectHouse && !isPrinting ? (
+                      <button
+                        type="button"
+                        onClick={() => onInspectHouse(item.data.modernHouseNo)}
+                        aria-label={`Inspect ${item.data.modernHouseNo} Leek Road (Bay ${item.data.bayIndexFromRiver}) in Terrace`}
+                        title="Open this bay in Terrace"
+                        className="font-mono-ref text-xs font-semibold px-2.5 py-1 min-h-[32px] rounded text-white bg-[#1F4E5F] hover:bg-[#163B49] transition-colors cursor-pointer inline-flex items-center gap-1"
+                      >
+                        <span>{item.badge}</span>
+                        <span aria-hidden="true">→</span>
+                      </button>
+                    ) : (
+                      <span
+                        className={`font-mono-ref text-xs font-semibold px-2.5 py-1 rounded text-white ${
+                          isPre ? 'bg-blue-brick' : 'bg-[#1F4E5F]'
+                        }`}
+                      >
+                        {item.badge}
+                      </span>
+                    )}
                     {item.data.highlight && (
                       <span className="text-xs font-semibold px-2.5 py-1 rounded bg-brass-gold/15 text-[#755318]">
                         {item.data.highlight}

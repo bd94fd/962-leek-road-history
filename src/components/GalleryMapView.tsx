@@ -5,7 +5,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { CORRIDOR_CENTER } from '../data/corridorCenter';
 import { LANDMARK_INDEX, type LandmarkIndexEntry } from '../data/landmarkIndex';
 import type { GalleryItem } from '../data/types';
-import { LANDMARK_BY_GALLERY_FILE } from '../utils/galleryFilters';
+import { LANDMARKS_BY_GALLERY_FILE } from '../utils/galleryFilters';
 import { ResponsivePicture } from './ResponsivePicture';
 
 export interface GalleryMapViewProps {
@@ -53,14 +53,17 @@ export default function GalleryMapView({
     let unmapped = 0;
 
     for (const item of items) {
-      const landmarkId = LANDMARK_BY_GALLERY_FILE.get(item.file);
-      if (landmarkId && LANDMARK_BY_ID.has(landmarkId)) {
+      const landmarkIds = LANDMARKS_BY_GALLERY_FILE.get(item.file);
+      const validIds = landmarkIds?.filter((id) => LANDMARK_BY_ID.has(id)) ?? [];
+      if (validIds.length > 0) {
         mapped += 1;
-        const list = grouped.get(landmarkId);
-        if (list) {
-          list.push(item);
-        } else {
-          grouped.set(landmarkId, [item]);
+        for (const landmarkId of validIds) {
+          const list = grouped.get(landmarkId);
+          if (list) {
+            list.push(item);
+          } else {
+            grouped.set(landmarkId, [item]);
+          }
         }
       } else {
         unmapped += 1;
@@ -150,6 +153,10 @@ export default function GalleryMapView({
       marker.addTo(layerGroup);
     }
 
+    if (typeof map.invalidateSize === 'function') {
+      map.invalidateSize();
+    }
+
     if (!selectedLandmarkId) {
       if (boundsPoints.length === 1) {
         map.setView(boundsPoints[0], 16);
@@ -161,8 +168,6 @@ export default function GalleryMapView({
       }
     }
   }, [groups, selectedLandmarkId]);
-
-  const contextItems = useMemo(() => [...items], [items]);
 
   return (
     <div data-testid="gallery-map-view" className="space-y-3">
@@ -197,7 +202,7 @@ export default function GalleryMapView({
         )}
       </div>
 
-      {groups.length === 0 ? (
+      {groups.length === 0 && (
         <div className="rounded-2xl bg-white border border-border-hairline p-8 text-center space-y-3 shadow-card">
           <p className="text-sm font-semibold text-ink-primary">
             None of the {items.length} filtered {items.length === 1 ? 'plate has' : 'plates have'}{' '}
@@ -215,89 +220,92 @@ export default function GalleryMapView({
             <span>Switch to All Plates</span>
           </button>
         </div>
-      ) : (
-        <section
-          aria-label="Interactive map of filtered archival gallery plates"
-          className="relative rounded-2xl border border-border-hairline bg-white overflow-hidden shadow-card"
-        >
-          <div ref={mapContainerRef} className="w-full h-[56vh] min-h-[360px] max-h-[620px] z-0" />
+      )}
 
-          {/* Selected landmark thumbnail popup overlay */}
-          {selectedGroup && (
-            <aside
-              data-testid="gallery-map-popup"
-              aria-label={`Plates at ${selectedGroup.landmark.shortTitle}`}
-              className="absolute inset-x-3 bottom-3 sm:inset-x-auto sm:right-3 sm:top-3 sm:bottom-3 sm:w-80 z-[400] rounded-2xl bg-white/95 backdrop-blur-sm border border-control-border shadow-floating flex flex-col max-h-[55%] sm:max-h-none overflow-hidden"
-            >
-              <div className="shrink-0 flex items-start justify-between gap-2 px-3.5 py-2.5 border-b border-surface-muted bg-paper-bg">
-                <div className="min-w-0">
-                  <p className="text-xs font-mono-ref text-potteries-brick font-semibold">
-                    {selectedGroup.plates.length}{' '}
-                    {selectedGroup.plates.length === 1 ? 'matching plate' : 'matching plates'}
-                  </p>
-                  <h3 className="text-sm font-semibold text-ink-primary leading-snug">
-                    {selectedGroup.landmark.shortTitle}
-                  </h3>
-                </div>
+      <section
+        aria-label="Interactive map of filtered archival gallery plates"
+        aria-hidden={groups.length === 0 || undefined}
+        className={`relative rounded-2xl border border-border-hairline bg-white overflow-hidden shadow-card ${
+          groups.length === 0 ? 'hidden' : ''
+        }`}
+      >
+        <div ref={mapContainerRef} className="w-full h-[56vh] min-h-[360px] max-h-[620px] z-0" />
+
+        {/* Selected landmark thumbnail popup overlay */}
+        {selectedGroup && (
+          <aside
+            data-testid="gallery-map-popup"
+            aria-label={`Plates at ${selectedGroup.landmark.shortTitle}`}
+            className="absolute inset-x-3 bottom-3 sm:inset-x-auto sm:right-3 sm:top-3 sm:bottom-3 sm:w-80 z-[400] rounded-2xl bg-white/95 backdrop-blur-sm border border-control-border shadow-floating flex flex-col max-h-[55%] sm:max-h-none overflow-hidden"
+          >
+            <div className="shrink-0 flex items-start justify-between gap-2 px-3.5 py-2.5 border-b border-surface-muted bg-paper-bg">
+              <div className="min-w-0">
+                <p className="text-xs font-mono-ref text-potteries-brick font-semibold">
+                  {selectedGroup.plates.length}{' '}
+                  {selectedGroup.plates.length === 1 ? 'matching plate' : 'matching plates'}
+                </p>
+                <h3 className="text-sm font-semibold text-ink-primary leading-snug">
+                  {selectedGroup.landmark.shortTitle}
+                </h3>
+              </div>
+              <button
+                type="button"
+                onClick={() => setSelectedLandmarkId(null)}
+                aria-label="Close landmark plates popup"
+                className="inline-flex items-center justify-center min-w-[44px] min-h-[44px] sm:min-w-[32px] sm:min-h-[32px] rounded-lg text-ink-secondary hover:bg-surface-muted hover:text-ink-primary cursor-pointer"
+              >
+                <X className="w-4 h-4" aria-hidden="true" />
+              </button>
+            </div>
+
+            <div className="flex-1 min-h-0 overflow-y-auto p-2.5 space-y-2">
+              {selectedGroup.plates.map((plate) => (
+                <button
+                  key={plate.file}
+                  type="button"
+                  onClick={() => onSelectImage(plate, selectedGroup.plates)}
+                  className="w-full text-left flex items-start gap-2.5 p-2 min-h-[44px] rounded-xl border border-border-hairline bg-white hover:border-potteries-brick hover:bg-paper-bg cursor-pointer transition-colors"
+                >
+                  <span className="w-16 h-12 rounded-lg overflow-hidden bg-surface-muted shrink-0 block">
+                    <ResponsivePicture
+                      file={plate.file}
+                      alt={plate.alt}
+                      variant={plate.variant}
+                      mode="thumbnail"
+                      sizes="64px"
+                      width={64}
+                      height={48}
+                      loading="lazy"
+                      className="w-full h-full object-cover"
+                    />
+                  </span>
+                  <span className="min-w-0 flex-1 space-y-0.5">
+                    <span className="block text-[11px] font-mono-ref font-semibold text-potteries-brick">
+                      {plate.date}
+                    </span>
+                    <span className="block text-xs font-medium text-ink-primary line-clamp-2 leading-snug">
+                      {plate.caption}
+                    </span>
+                  </span>
+                </button>
+              ))}
+            </div>
+
+            {onJumpToMap && (
+              <div className="shrink-0 px-3 py-2 border-t border-surface-muted bg-paper-bg">
                 <button
                   type="button"
-                  onClick={() => setSelectedLandmarkId(null)}
-                  aria-label="Close landmark plates popup"
-                  className="inline-flex items-center justify-center min-w-[44px] min-h-[44px] sm:min-w-[32px] sm:min-h-[32px] rounded-lg text-ink-secondary hover:bg-surface-muted hover:text-ink-primary cursor-pointer"
+                  onClick={() => onJumpToMap(selectedGroup.landmark.id)}
+                  className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 min-h-[44px] sm:min-h-[36px] rounded-xl bg-[#1F4E5F] hover:bg-[#163B49] text-white text-xs font-semibold cursor-pointer transition-colors"
                 >
-                  <X className="w-4 h-4" aria-hidden="true" />
+                  <Compass className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                  <span>Open in Historic Map</span>
                 </button>
               </div>
-
-              <div className="flex-1 min-h-0 overflow-y-auto p-2.5 space-y-2">
-                {selectedGroup.plates.map((plate) => (
-                  <button
-                    key={plate.file}
-                    type="button"
-                    onClick={() => onSelectImage(plate, contextItems)}
-                    className="w-full text-left flex items-start gap-2.5 p-2 min-h-[44px] rounded-xl border border-border-hairline bg-white hover:border-potteries-brick hover:bg-paper-bg cursor-pointer transition-colors"
-                  >
-                    <span className="w-16 h-12 rounded-lg overflow-hidden bg-surface-muted shrink-0 block">
-                      <ResponsivePicture
-                        file={plate.file}
-                        alt={plate.alt}
-                        variant={plate.variant}
-                        mode="thumbnail"
-                        sizes="64px"
-                        width={64}
-                        height={48}
-                        loading="lazy"
-                        className="w-full h-full object-cover"
-                      />
-                    </span>
-                    <span className="min-w-0 flex-1 space-y-0.5">
-                      <span className="block text-[11px] font-mono-ref font-semibold text-potteries-brick">
-                        {plate.date}
-                      </span>
-                      <span className="block text-xs font-medium text-ink-primary line-clamp-2 leading-snug">
-                        {plate.caption}
-                      </span>
-                    </span>
-                  </button>
-                ))}
-              </div>
-
-              {onJumpToMap && (
-                <div className="shrink-0 px-3 py-2 border-t border-surface-muted bg-paper-bg">
-                  <button
-                    type="button"
-                    onClick={() => onJumpToMap(selectedGroup.landmark.id)}
-                    className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 min-h-[44px] sm:min-h-[36px] rounded-xl bg-[#1F4E5F] hover:bg-[#163B49] text-white text-xs font-semibold cursor-pointer transition-colors"
-                  >
-                    <Compass className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                    <span>Open in Historic Map</span>
-                  </button>
-                </div>
-              )}
-            </aside>
-          )}
-        </section>
-      )}
+            )}
+          </aside>
+        )}
+      </section>
 
       {/* Accessible keyboard landmark quick-index below map */}
       {groups.length > 0 && (

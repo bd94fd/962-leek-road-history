@@ -271,7 +271,7 @@ describe('Wave 23 — UX Resilience, Responsive Layout & 100% Photo Coverage', (
       (s) => s.id === 'statutory-heritage-caldon-and-abbey'
     );
     expect(statutoryStory).toBeDefined();
-    expect(statutoryStory?.galleryImageFiles).toHaveLength(6);
+    expect(statutoryStory?.galleryImageFiles).toHaveLength(9);
     expect(statutoryStory?.galleryImageFiles).toEqual(
       expect.arrayContaining([
         'pasttrack_1964_hulton_abbey_33113.jpg',
@@ -279,6 +279,6 @@ describe('Wave 23 — UX Resilience, Responsive Layout & 100% Photo Coverage', (
         'commons_1993_ivy_house_lift_bridge_604014.jpg',
       ])
     );
-    expect(getStorySummaryById('statutory-heritage-caldon-and-abbey')?.plateCount).toBe(7);
+    expect(getStorySummaryById('statutory-heritage-caldon-and-abbey')?.plateCount).toBe(10);
   });
 });
