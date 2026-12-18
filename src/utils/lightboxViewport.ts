@@ -3,10 +3,55 @@ import type { GalleryItem } from '../data/types';
 const ZOOM_STEPS = [1, 1.5, 2, 3, 4] as const;
 export const LIGHTBOX_MIN_SCALE = 1;
 export const LIGHTBOX_MAX_SCALE = 4;
+export const LIGHTBOX_DEFAULT_BRIGHTNESS = 100;
+export const LIGHTBOX_DEFAULT_CONTRAST = 100;
+export const LIGHTBOX_MIN_FILTER = 50;
+export const LIGHTBOX_MAX_FILTER = 200;
+
+export type LightboxRotation = 0 | 90 | 180 | 270;
 
 export interface LightboxPan {
   x: number;
   y: number;
+}
+
+export function stepLightboxRotation(current: LightboxRotation): LightboxRotation {
+  return ((current + 90) % 360) as LightboxRotation;
+}
+
+/**
+ * Builds the CSS transform string for the lightbox stage wrapper.
+ * Omits `rotate(0deg)` when rotation is 0 to preserve existing default transform assertions.
+ */
+export function buildLightboxTransform(
+  pan: LightboxPan,
+  scale: number,
+  rotation: LightboxRotation = 0
+): string {
+  const base = `translate3d(${pan.x}px, ${pan.y}px, 0) scale(${scale})`;
+  return rotation === 0 ? base : `${base} rotate(${rotation}deg)`;
+}
+
+/**
+ * Builds the CSS filter string for non-destructive archival plate inspection.
+ * Returns `undefined` when all settings are at their neutral defaults.
+ */
+export function buildLightboxFilter(
+  brightness: number,
+  contrast: number,
+  inverted: boolean
+): string | undefined {
+  const parts: string[] = [];
+  if (brightness !== LIGHTBOX_DEFAULT_BRIGHTNESS) {
+    parts.push(`brightness(${brightness}%)`);
+  }
+  if (contrast !== LIGHTBOX_DEFAULT_CONTRAST) {
+    parts.push(`contrast(${contrast}%)`);
+  }
+  if (inverted) {
+    parts.push('invert(1)');
+  }
+  return parts.length > 0 ? parts.join(' ') : undefined;
 }
 
 export function clampLightboxScale(scale: number): number {

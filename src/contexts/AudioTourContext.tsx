@@ -12,36 +12,27 @@ import { getStorySummariesForAdventure, WALKING_ADVENTURES_INDEX } from '../data
 import { getExploreMediaVariant } from '../utils/exploreMedia';
 import type { PendingAudioAction } from './AudioTourShellProvider';
 import {
+  type ActiveGuidedStop,
   AudioTourContext,
   type AudioTourContextValue,
+  getSpeechRateMeta,
   isSpeechSynthesisSupported,
+  SPEECH_RATES,
   type SpeechRate,
   useAudioTour,
   useAudioTourOptional,
 } from './audioTourTypes';
 
 export {
+  type ActiveGuidedStop,
   type AudioTourContextValue,
+  getSpeechRateMeta,
   isSpeechSynthesisSupported,
+  SPEECH_RATES,
   type SpeechRate,
   useAudioTour,
   useAudioTourOptional,
 };
-
-export const SPEECH_RATES: readonly SpeechRate[] = [1, 0.85, 1.25, 1.5];
-
-export function getSpeechRateMeta(rate: SpeechRate): { prefix: string; badge: string } {
-  switch (rate) {
-    case 0.85:
-      return { prefix: 'Slow ', badge: '0.85x' };
-    case 1:
-      return { prefix: 'Normal ', badge: '1.0x' };
-    case 1.25:
-      return { prefix: 'Brisk ', badge: '1.25x' };
-    case 1.5:
-      return { prefix: 'Fast ', badge: '1.5x' };
-  }
-}
 
 export function buildStorySpeechSegments(story: EnrichedLocalStory): string[] {
   return [
@@ -50,6 +41,12 @@ export function buildStorySpeechSegments(story: EnrichedLocalStory): string[] {
     `Spot it on your walk: ${story.spotToday}`,
     `Did you know? ${story.didYouKnow}`,
   ];
+}
+
+export function buildGuidedStopSpeechSegments(
+  stop: Pick<ActiveGuidedStop, 'stopTitle' | 'layerNote' | 'narrative'>
+): string[] {
+  return [stop.stopTitle, stop.layerNote, stop.narrative].filter((seg) => seg.trim().length > 0);
 }
 
 function selectPreferredVoice(): SpeechSynthesisVoice | null {
@@ -81,9 +78,12 @@ function useAudioTourEngineValue(): AudioTourContextValue {
   const [isPaused, setIsPaused] = useState(false);
   const [speechRate, setSpeechRate] = useState<SpeechRate>(1);
   const [currentSegmentIndex, setCurrentSegmentIndex] = useState(0);
+  const [totalSegments, setTotalSegments] = useState(0);
   const [speechError, setSpeechError] = useState<string | null>(null);
   const [activeStory, setActiveStory] = useState<EnrichedLocalStory | null>(null);
+  const [activeGuidedStop, setActiveGuidedStop] = useState<ActiveGuidedStop | null>(null);
   const [queueStoryIds, setQueueStoryIds] = useState<readonly string[]>([]);
+  const [guidedStopQueue, setGuidedStopQueue] = useState<readonly ActiveGuidedStop[]>([]);
   const [autoAdvance, setAutoAdvanceState] = useState(false);
 
   const preferredVoiceRef = useRef<SpeechSynthesisVoice | null>(selectPreferredVoice());
@@ -92,8 +92,12 @@ function useAudioTourEngineValue(): AudioTourContextValue {
   speechRateRef.current = speechRate;
   const activeStoryRef = useRef<EnrichedLocalStory | null>(null);
   activeStoryRef.current = activeStory;
+  const activeGuidedStopRef = useRef<ActiveGuidedStop | null>(null);
+  activeGuidedStopRef.current = activeGuidedStop;
   const queueStoryIdsRef = useRef<readonly string[]>([]);
   queueStoryIdsRef.current = queueStoryIds;
+  const guidedStopQueueRef = useRef<readonly ActiveGuidedStop[]>([]);
+  guidedStopQueueRef.current = guidedStopQueue;
   const autoAdvanceRef = useRef(false);
   autoAdvanceRef.current = autoAdvance;
   const isPlayingRef = useRef(false);
@@ -214,7 +218,13 @@ function useAudioTourEngineValue(): AudioTourContextValue {
     setIsPaused(false);
     setSpeechError(null);
     setCurrentSegmentIndex(0);
+    setTotalSegments(0);
     setActiveStory(null);
+    activeStoryRef.current = null;
+    setActiveGuidedStop(null);
+    activeGuidedStopRef.current = null;
+    setGuidedStopQueue([]);
+    guidedStopQueueRef.current = [];
   }, [releaseWakeLock]);
 
   // Clean up speech & wake lock on provider unmount
@@ -249,12 +259,17 @@ function useAudioTourEngineValue(): AudioTourContextValue {
             ? queueStoryIdsRef.current
             : getStorySummariesForAdventure(story.adventureId).map((s) => s.id);
 
+      setActiveGuidedStop(null);
+      activeGuidedStopRef.current = null;
+      setGuidedStopQueue([]);
+      guidedStopQueueRef.current = [];
       setActiveStory(story);
       activeStoryRef.current = story;
       setQueueStoryIds(nextQueue);
       queueStoryIdsRef.current = nextQueue;
 
       const segments = buildStorySpeechSegments(story);
+      setTotalSegments(segments.length);
       const sessionId = ++speechSessionRef.current;
       setSpeechError(null);
       try {
@@ -375,6 +390,131 @@ function useAudioTourEngineValue(): AudioTourContextValue {
     [resolveStoryById, speakStoryFromIndex]
   );
 
+  const speakGuidedStopFromIndex = useCallback(
+    (
+      stop: ActiveGuidedStop,
+      startIndex: number,
+      rate: SpeechRate,
+      queue: readonly ActiveGuidedStop[]
+    ) => {
+      if (!isSpeechSynthesisSupported()) return;
+
+      setActiveStory(null);
+      activeStoryRef.current = null;
+      setQueueStoryIds([]);
+      queueStoryIdsRef.current = [];
+      setActiveGuidedStop(stop);
+      activeGuidedStopRef.current = stop;
+      setGuidedStopQueue(queue);
+      guidedStopQueueRef.current = queue;
+
+      const segments = buildGuidedStopSpeechSegments(stop);
+      setTotalSegments(segments.length);
+      const sessionId = ++speechSessionRef.current;
+      setSpeechError(null);
+      try {
+        window.speechSynthesis.cancel();
+      } catch {
+        // Ignore cancel errors
+      }
+
+      const speakNext = (idx: number) => {
+        if (speechSessionRef.current !== sessionId) return;
+        if (idx >= segments.length) {
+          if (autoAdvanceRef.current) {
+            const currentQueue = guidedStopQueueRef.current;
+            const currentPos = currentQueue.findIndex((entry) => entry.stopId === stop.stopId);
+            const nextStop =
+              currentPos >= 0 && currentPos < currentQueue.length - 1
+                ? currentQueue[currentPos + 1]
+                : null;
+            if (nextStop) {
+              speakGuidedStopFromIndex(nextStop, 0, speechRateRef.current, currentQueue);
+              return;
+            }
+          }
+          setIsPlaying(false);
+          setIsPaused(false);
+          setCurrentSegmentIndex(0);
+          return;
+        }
+
+        setCurrentSegmentIndex(idx);
+        currentSegmentIndexRef.current = idx;
+        const utterance = new SpeechSynthesisUtterance(segments[idx]);
+        utterance.lang = 'en-GB';
+        utterance.rate = rate;
+        const preferredVoice = preferredVoiceRef.current ?? selectPreferredVoice();
+        if (preferredVoice) {
+          preferredVoiceRef.current = preferredVoice;
+          utterance.voice = preferredVoice;
+        }
+        utterance.onend = () => {
+          if (speechSessionRef.current === sessionId) {
+            speakNext(idx + 1);
+          }
+        };
+        utterance.onerror = (event) => {
+          if (speechSessionRef.current !== sessionId) return;
+          const errorCode = (event as SpeechSynthesisErrorEvent | undefined)?.error;
+          setIsPlaying(false);
+          setIsPaused(false);
+          if (errorCode !== 'canceled' && errorCode !== 'interrupted') {
+            setSpeechError(
+              'Read-aloud could not start on this device. Tap play to try again or read the stop notes below.'
+            );
+          }
+        };
+        try {
+          window.speechSynthesis.speak(utterance);
+        } catch {
+          setIsPlaying(false);
+          setIsPaused(false);
+          setSpeechError(
+            'Read-aloud could not start on this device. Tap play to try again or read the stop notes below.'
+          );
+        }
+      };
+
+      setIsPlaying(true);
+      setIsPaused(false);
+      isPlayingRef.current = true;
+      isPausedRef.current = false;
+      speakNext(startIndex);
+    },
+    []
+  );
+
+  const playGuidedStop = useCallback(
+    async (tourId: string, stopId: string): Promise<boolean> => {
+      if (!isSpeechSynthesisSupported()) return false;
+      try {
+        const { GUIDED_TOURS } = await import('../data/mapData');
+        const tour = GUIDED_TOURS.find((entry) => entry.id === tourId);
+        if (!tour) return false;
+        const queue: ActiveGuidedStop[] = tour.stops.map((stop) => ({
+          tourId: tour.id,
+          tourTitle: tour.title,
+          stopId: stop.id,
+          stopTitle: stop.title,
+          layerNote: stop.layerNote,
+          narrative: stop.narrative,
+          landmarkId: stop.landmarkId,
+        }));
+        const target = queue.find((entry) => entry.stopId === stopId);
+        if (!target) return false;
+        speakGuidedStopFromIndex(target, 0, speechRateRef.current, queue);
+        return true;
+      } catch {
+        setIsPlaying(false);
+        setIsPaused(false);
+        setSpeechError('Could not load that guided tour stop for read-aloud. Please try again.');
+        return false;
+      }
+    },
+    [speakGuidedStopFromIndex]
+  );
+
   const pauseCurrentSpeech = useCallback(() => {
     speechSessionRef.current += 1;
     if (isSpeechSynthesisSupported()) {
@@ -415,9 +555,23 @@ function useAudioTourEngineValue(): AudioTourContextValue {
 
   const toggleMiniPlayPause = useCallback(() => {
     const current = activeStoryRef.current;
-    if (!current) return;
-    togglePlayPause(current, queueStoryIdsRef.current);
-  }, [togglePlayPause]);
+    if (current) {
+      togglePlayPause(current, queueStoryIdsRef.current);
+      return;
+    }
+    const guided = activeGuidedStopRef.current;
+    if (!guided || !speechAvailable) return;
+    if (isPlayingRef.current && !isPausedRef.current) {
+      pauseCurrentSpeech();
+      return;
+    }
+    speakGuidedStopFromIndex(
+      guided,
+      currentSegmentIndexRef.current,
+      speechRateRef.current,
+      guidedStopQueueRef.current
+    );
+  }, [togglePlayPause, speechAvailable, pauseCurrentSpeech, speakGuidedStopFromIndex]);
 
   const cycleSpeechRate = useCallback(() => {
     const currentIdx = SPEECH_RATES.indexOf(speechRateRef.current);
@@ -432,8 +586,18 @@ function useAudioTourEngineValue(): AudioTourContextValue {
         nextRate,
         queueStoryIdsRef.current
       );
+      return;
     }
-  }, [speakStoryFromIndex]);
+    const guided = activeGuidedStopRef.current;
+    if (guided && isPlayingRef.current && !isPausedRef.current) {
+      speakGuidedStopFromIndex(
+        guided,
+        currentSegmentIndexRef.current,
+        nextRate,
+        guidedStopQueueRef.current
+      );
+    }
+  }, [speakStoryFromIndex, speakGuidedStopFromIndex]);
 
   const setAutoAdvance = useCallback((enabled: boolean) => {
     setAutoAdvanceState(enabled);
@@ -448,41 +612,57 @@ function useAudioTourEngineValue(): AudioTourContextValue {
     });
   }, []);
 
-  const currentQueueIndex = activeStory ? queueStoryIds.indexOf(activeStory.id) : -1;
+  const currentQueueIndex = activeStory
+    ? queueStoryIds.indexOf(activeStory.id)
+    : activeGuidedStop
+      ? guidedStopQueue.findIndex((entry) => entry.stopId === activeGuidedStop.stopId)
+      : -1;
+  const activeQueueLength = activeStory ? queueStoryIds.length : guidedStopQueue.length;
   const hasPrev = currentQueueIndex > 0;
-  const hasNext = currentQueueIndex >= 0 && currentQueueIndex < queueStoryIds.length - 1;
+  const hasNext = currentQueueIndex >= 0 && currentQueueIndex < activeQueueLength - 1;
 
   const skipByOffset = useCallback(
     (delta: -1 | 1) => {
       const current = activeStoryRef.current;
-      const queue = queueStoryIdsRef.current;
-      if (!current || queue.length === 0) return;
-      const idx = queue.indexOf(current.id);
-      const targetIdx = idx + delta;
-      if (targetIdx < 0 || targetIdx >= queue.length) return;
-      const targetId = queue[targetIdx];
-      const cached = storyCacheRef.current.get(targetId);
-      if (cached) {
-        storyAdvanceListenerRef.current?.(cached.id);
-        speakStoryFromIndex(cached, 0, speechRateRef.current, queue);
-      } else {
-        const sessionId = speechSessionRef.current;
-        void resolveStoryById(targetId).then((loaded) => {
-          if (speechSessionRef.current !== sessionId) return;
-          if (!loaded) {
-            setIsPlaying(false);
-            setIsPaused(false);
-            setSpeechError(
-              'Could not load that story while offline. Tap Retry or try again when reconnected.'
-            );
-            return;
-          }
-          storyAdvanceListenerRef.current?.(loaded.id);
-          speakStoryFromIndex(loaded, 0, speechRateRef.current, queue);
-        });
+      if (current) {
+        const queue = queueStoryIdsRef.current;
+        if (queue.length === 0) return;
+        const idx = queue.indexOf(current.id);
+        const targetIdx = idx + delta;
+        if (targetIdx < 0 || targetIdx >= queue.length) return;
+        const targetId = queue[targetIdx];
+        const cached = storyCacheRef.current.get(targetId);
+        if (cached) {
+          storyAdvanceListenerRef.current?.(cached.id);
+          speakStoryFromIndex(cached, 0, speechRateRef.current, queue);
+        } else {
+          const sessionId = speechSessionRef.current;
+          void resolveStoryById(targetId).then((loaded) => {
+            if (speechSessionRef.current !== sessionId) return;
+            if (!loaded) {
+              setIsPlaying(false);
+              setIsPaused(false);
+              setSpeechError(
+                'Could not load that story while offline. Tap Retry or try again when reconnected.'
+              );
+              return;
+            }
+            storyAdvanceListenerRef.current?.(loaded.id);
+            speakStoryFromIndex(loaded, 0, speechRateRef.current, queue);
+          });
+        }
+        return;
       }
+
+      const guided = activeGuidedStopRef.current;
+      const guidedQueue = guidedStopQueueRef.current;
+      if (!guided || guidedQueue.length === 0) return;
+      const idx = guidedQueue.findIndex((entry) => entry.stopId === guided.stopId);
+      const targetIdx = idx + delta;
+      if (targetIdx < 0 || targetIdx >= guidedQueue.length) return;
+      speakGuidedStopFromIndex(guidedQueue[targetIdx], 0, speechRateRef.current, guidedQueue);
     },
-    [resolveStoryById, speakStoryFromIndex]
+    [resolveStoryById, speakStoryFromIndex, speakGuidedStopFromIndex]
   );
 
   const skipPrevious = useCallback(() => skipByOffset(-1), [skipByOffset]);
@@ -501,7 +681,7 @@ function useAudioTourEngineValue(): AudioTourContextValue {
     const ms = navigator.mediaSession;
     if (!ms) return undefined;
 
-    if (!activeStory || !isPlaying) {
+    if ((!activeStory && !activeGuidedStop) || !isPlaying) {
       try {
         ms.playbackState = 'none';
       } catch {
@@ -513,17 +693,25 @@ function useAudioTourEngineValue(): AudioTourContextValue {
     try {
       ms.playbackState = isPaused ? 'paused' : 'playing';
       if (typeof MediaMetadata !== 'undefined') {
-        const adventure = WALKING_ADVENTURES_INDEX.find(
-          (entry) => entry.id === activeStory.adventureId
-        );
-        const heroVariant = getExploreMediaVariant(activeStory.heroImageFile);
-        const artworkSrc = heroVariant?.w480 ?? heroVariant?.w640 ?? heroVariant?.full;
-        ms.metadata = new MediaMetadata({
-          title: activeStory.title,
-          artist: adventure?.title ?? 'Bucknall & Caldon Canal Audio Tour',
-          album: '962 Leek Road Archive',
-          artwork: artworkSrc ? [{ src: artworkSrc, sizes: '480x360', type: 'image/webp' }] : [],
-        });
+        if (activeStory) {
+          const adventure = WALKING_ADVENTURES_INDEX.find(
+            (entry) => entry.id === activeStory.adventureId
+          );
+          const heroVariant = getExploreMediaVariant(activeStory.heroImageFile);
+          const artworkSrc = heroVariant?.w480 ?? heroVariant?.w640 ?? heroVariant?.full;
+          ms.metadata = new MediaMetadata({
+            title: activeStory.title,
+            artist: adventure?.title ?? 'Bucknall & Caldon Canal Audio Tour',
+            album: '962 Leek Road Archive',
+            artwork: artworkSrc ? [{ src: artworkSrc, sizes: '480x360', type: 'image/webp' }] : [],
+          });
+        } else if (activeGuidedStop) {
+          ms.metadata = new MediaMetadata({
+            title: activeGuidedStop.stopTitle,
+            artist: activeGuidedStop.tourTitle,
+            album: '962 Leek Road Archive',
+          });
+        }
       }
 
       if (typeof ms.setActionHandler === 'function') {
@@ -535,6 +723,16 @@ function useAudioTourEngineValue(): AudioTourContextValue {
               currentSegmentIndexRef.current,
               speechRateRef.current,
               queueStoryIdsRef.current
+            );
+            return;
+          }
+          const guided = activeGuidedStopRef.current;
+          if (guided) {
+            speakGuidedStopFromIndex(
+              guided,
+              currentSegmentIndexRef.current,
+              speechRateRef.current,
+              guidedStopQueueRef.current
             );
           }
         });
@@ -566,6 +764,7 @@ function useAudioTourEngineValue(): AudioTourContextValue {
     };
   }, [
     activeStory,
+    activeGuidedStop,
     isPlaying,
     isPaused,
     hasPrev,
@@ -574,6 +773,7 @@ function useAudioTourEngineValue(): AudioTourContextValue {
     skipNext,
     skipPrevious,
     speakStoryFromIndex,
+    speakGuidedStopFromIndex,
     stopSpeech,
   ]);
 
@@ -584,14 +784,17 @@ function useAudioTourEngineValue(): AudioTourContextValue {
       isPaused,
       speechRate,
       currentSegmentIndex,
+      totalSegments,
       speechError,
       activeStory,
+      activeGuidedStop,
       queueStoryIds,
       autoAdvance,
       hasPrev,
       hasNext,
       playStory,
       playStoryById,
+      playGuidedStop,
       togglePlayPause,
       toggleMiniPlayPause,
       cycleSpeechRate,
@@ -608,14 +811,17 @@ function useAudioTourEngineValue(): AudioTourContextValue {
       isPaused,
       speechRate,
       currentSegmentIndex,
+      totalSegments,
       speechError,
       activeStory,
+      activeGuidedStop,
       queueStoryIds,
       autoAdvance,
       hasPrev,
       hasNext,
       playStory,
       playStoryById,
+      playGuidedStop,
       togglePlayPause,
       toggleMiniPlayPause,
       cycleSpeechRate,
@@ -673,6 +879,9 @@ export function AudioTourEngine({
           break;
         case 'playStoryById':
           void ctrl.playStoryById(action.storyId, action.queueIds).then(action.resolve);
+          break;
+        case 'playGuidedStop':
+          void ctrl.playGuidedStop(action.tourId, action.stopId).then(action.resolve);
           break;
         case 'togglePlayPause':
           ctrl.togglePlayPause(action.story, action.queueIds);

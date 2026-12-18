@@ -45,10 +45,10 @@ const TIER_META: Record<SourceTier, { label: string; badgeClassName: string }> =
   },
 };
 
-const CITATION_STYLES: readonly { id: CitationStyle; label: string }[] = [
-  { id: 'bho', label: 'British History Online' },
-  { id: 'chicago', label: 'Chicago' },
-  { id: 'mla', label: 'MLA' },
+const CITATION_STYLES: readonly { id: CitationStyle; label: string; fullLabel: string }[] = [
+  { id: 'bho', label: 'BHO', fullLabel: 'British History Online' },
+  { id: 'chicago', label: 'Chicago', fullLabel: 'Chicago' },
+  { id: 'mla', label: 'MLA', fullLabel: 'MLA' },
 ];
 
 type TierFilter = 'all' | SourceTier;
@@ -482,8 +482,10 @@ export default function SourcesTab({
                     key={style.id}
                     type="button"
                     aria-pressed={active}
+                    aria-label={style.fullLabel}
+                    title={style.fullLabel}
                     onClick={() => setCitationStyle(style.id)}
-                    className={`px-2.5 py-1 min-h-[36px] rounded-md text-xs font-mono-ref font-semibold transition-colors cursor-pointer ${
+                    className={`px-2.5 py-1 min-h-[36px] rounded-md text-xs font-mono-ref font-semibold whitespace-nowrap transition-colors cursor-pointer ${
                       active
                         ? 'bg-blue-brick text-white shadow-card'
                         : 'text-ink-primary hover:bg-white/70'

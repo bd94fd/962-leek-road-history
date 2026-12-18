@@ -6,6 +6,11 @@ import {
 
 export { SAVED_COLLECTION_STORAGE_KEY };
 export const MAX_SHARED_COLLECTION_ITEMS = 50;
+export const MAX_COLLECTION_TITLE_LENGTH = 120;
+export const MAX_COLLECTION_DESCRIPTION_LENGTH = 500;
+export const MAX_SAVED_ITEM_NOTE_LENGTH = 500;
+export const MAX_SAVED_ITEM_TAGS = 8;
+export const MAX_SAVED_TAG_LENGTH = 32;
 
 export type SavedItemKind = 'plate' | 'comparison' | 'source';
 
@@ -13,6 +18,14 @@ export interface SavedCollectionState {
   readonly plates: readonly string[];
   readonly comparisons: readonly string[];
   readonly sources: readonly string[];
+  readonly title?: string;
+  readonly description?: string;
+  readonly notes?: Readonly<Record<string, string>>;
+  readonly tags?: Readonly<Record<string, readonly string[]>>;
+}
+
+export function getSavedItemKey(kind: SavedItemKind, id: string): string {
+  return `${kind}:${id.trim()}`;
 }
 
 export interface CollectionValidationSets {
@@ -72,21 +85,115 @@ function sanitizeIdArray(raw: unknown, validSet?: ReadonlySet<string>): readonly
   return Object.freeze(out);
 }
 
+function sanitizeText(raw: unknown, maxLength: number): string | undefined {
+  if (typeof raw !== 'string') return undefined;
+  const trimmed = raw.trim().slice(0, maxLength);
+  return trimmed.length > 0 ? trimmed : undefined;
+}
+
+function sanitizeTagList(raw: unknown): readonly string[] {
+  if (!Array.isArray(raw)) return Object.freeze([]);
+  const seenLower = new Set<string>();
+  const out: string[] = [];
+  for (const entry of raw) {
+    if (typeof entry !== 'string') continue;
+    const normalized = entry.replace(/\s+/g, ' ').trim().slice(0, MAX_SAVED_TAG_LENGTH);
+    if (!normalized) continue;
+    const lower = normalized.toLowerCase();
+    if (seenLower.has(lower)) continue;
+    seenLower.add(lower);
+    out.push(normalized);
+    if (out.length >= MAX_SAVED_ITEM_TAGS) break;
+  }
+  return Object.freeze(out);
+}
+
+function buildValidItemKeys(
+  plates: readonly string[],
+  comparisons: readonly string[],
+  sources: readonly string[]
+): Set<string> {
+  const keys = new Set<string>();
+  for (const id of plates) keys.add(getSavedItemKey('plate', id));
+  for (const id of comparisons) keys.add(getSavedItemKey('comparison', id));
+  for (const id of sources) keys.add(getSavedItemKey('source', id));
+  return keys;
+}
+
+function sanitizeNotesMap(
+  raw: unknown,
+  validKeys: ReadonlySet<string>
+): Readonly<Record<string, string>> | undefined {
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return undefined;
+  const out: Record<string, string> = {};
+  let count = 0;
+  for (const [key, value] of Object.entries(raw as Record<string, unknown>)) {
+    if (!validKeys.has(key)) continue;
+    const clean = sanitizeText(value, MAX_SAVED_ITEM_NOTE_LENGTH);
+    if (!clean) continue;
+    out[key] = clean;
+    count += 1;
+  }
+  return count > 0 ? Object.freeze(out) : undefined;
+}
+
+function sanitizeTagsMap(
+  raw: unknown,
+  validKeys: ReadonlySet<string>
+): Readonly<Record<string, readonly string[]>> | undefined {
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return undefined;
+  const out: Record<string, readonly string[]> = {};
+  let count = 0;
+  for (const [key, value] of Object.entries(raw as Record<string, unknown>)) {
+    if (!validKeys.has(key)) continue;
+    const clean = sanitizeTagList(value);
+    if (clean.length === 0) continue;
+    out[key] = clean;
+    count += 1;
+  }
+  return count > 0 ? Object.freeze(out) : undefined;
+}
+
 function normalizeCollection(
   raw: unknown,
   validation?: CollectionValidationSets
 ): SavedCollectionState {
   if (!raw || typeof raw !== 'object') return EMPTY_COLLECTION;
   const obj = raw as Record<string, unknown>;
+  const plates = sanitizeIdArray(obj.plates, validation?.validPlates);
+  const comparisons = sanitizeIdArray(obj.comparisons, validation?.validComparisons);
+  const sources = sanitizeIdArray(obj.sources, validation?.validSources);
+  const validKeys = buildValidItemKeys(plates, comparisons, sources);
+  const title = sanitizeText(obj.title, MAX_COLLECTION_TITLE_LENGTH);
+  const description = sanitizeText(obj.description, MAX_COLLECTION_DESCRIPTION_LENGTH);
+  const notes = sanitizeNotesMap(obj.notes, validKeys);
+  const tags = sanitizeTagsMap(obj.tags, validKeys);
+
   return Object.freeze({
-    plates: sanitizeIdArray(obj.plates, validation?.validPlates),
-    comparisons: sanitizeIdArray(obj.comparisons, validation?.validComparisons),
-    sources: sanitizeIdArray(obj.sources, validation?.validSources),
+    plates,
+    comparisons,
+    sources,
+    ...(title ? { title } : {}),
+    ...(description ? { description } : {}),
+    ...(notes ? { notes } : {}),
+    ...(tags ? { tags } : {}),
   });
 }
 
 function collectionKey(state: SavedCollectionState): string {
-  return `${state.plates.join(',')}|${state.comparisons.join(',')}|${state.sources.join(',')}`;
+  const notesKey = state.notes
+    ? Object.keys(state.notes)
+        .sort()
+        .map((k) => `${k}=${state.notes?.[k] ?? ''}`)
+        .join('\u001f')
+    : '';
+  const tagsKey = state.tags
+    ? Object.keys(state.tags)
+        .sort()
+        .map((k) => `${k}=${(state.tags?.[k] ?? []).join(',')}`)
+        .join('\u001f')
+    : '';
+  return `${state.plates.join(',')}|${state.comparisons.join(',')}|${state.sources.join(',')}|${state.title ?? ''}|${state.description ?? ''}|${notesKey}|${tagsKey}`;
 }
 
 function readRawCollection(): SavedCollectionState {
@@ -189,16 +296,73 @@ export function clearSavedCollection(): void {
   notifyListeners();
 }
 
+function setCollectionMeta(meta: { title?: string; description?: string }): void {
+  const current = readRawCollection();
+  writeCollection({
+    ...current,
+    title: meta.title !== undefined ? meta.title : current.title,
+    description: meta.description !== undefined ? meta.description : current.description,
+  });
+}
+
+function setSavedItemNote(kind: SavedItemKind, id: string, note: string): void {
+  const trimmedId = id.trim();
+  if (!trimmedId) return;
+  const current = readRawCollection();
+  const key = getSavedItemKey(kind, trimmedId);
+  const nextNotes: Record<string, string> = { ...(current.notes ?? {}) };
+  const clean = note.trim().slice(0, MAX_SAVED_ITEM_NOTE_LENGTH);
+  if (clean) {
+    nextNotes[key] = clean;
+  } else {
+    delete nextNotes[key];
+  }
+  writeCollection({
+    ...current,
+    notes: nextNotes,
+  });
+}
+
+function setSavedItemTags(kind: SavedItemKind, id: string, tags: readonly string[]): void {
+  const trimmedId = id.trim();
+  if (!trimmedId) return;
+  const current = readRawCollection();
+  const key = getSavedItemKey(kind, trimmedId);
+  const nextTags: Record<string, readonly string[]> = { ...(current.tags ?? {}) };
+  const clean = sanitizeTagList(tags);
+  if (clean.length > 0) {
+    nextTags[key] = clean;
+  } else {
+    delete nextTags[key];
+  }
+  writeCollection({
+    ...current,
+    tags: nextTags,
+  });
+}
+
 export function mergeSavedCollection(
   incoming: SavedCollectionState,
   validation?: CollectionValidationSets
 ): void {
   const current = readRawCollection();
   const cleanIncoming = normalizeCollection(incoming, validation);
+  const mergedNotes: Record<string, string> = {
+    ...(cleanIncoming.notes ?? {}),
+    ...(current.notes ?? {}),
+  };
+  const mergedTags: Record<string, readonly string[]> = {
+    ...(cleanIncoming.tags ?? {}),
+    ...(current.tags ?? {}),
+  };
   writeCollection({
     plates: [...current.plates, ...cleanIncoming.plates],
     comparisons: [...current.comparisons, ...cleanIncoming.comparisons],
     sources: [...current.sources, ...cleanIncoming.sources],
+    title: current.title ?? cleanIncoming.title,
+    description: current.description ?? cleanIncoming.description,
+    notes: mergedNotes,
+    tags: mergedTags,
   });
 }
 
@@ -405,6 +569,18 @@ export function useSavedCollection() {
       replaceSavedCollection(incoming, validation),
     []
   );
+  const setMeta = useCallback(
+    (meta: { title?: string; description?: string }) => setCollectionMeta(meta),
+    []
+  );
+  const setItemNote = useCallback(
+    (kind: SavedItemKind, id: string, note: string) => setSavedItemNote(kind, id, note),
+    []
+  );
+  const setItemTags = useCallback(
+    (kind: SavedItemKind, id: string, tags: readonly string[]) => setSavedItemTags(kind, id, tags),
+    []
+  );
 
   const totalCount =
     collection.plates.length + collection.comparisons.length + collection.sources.length;
@@ -425,5 +601,8 @@ export function useSavedCollection() {
     clearAll,
     mergeCollection,
     replaceCollection,
+    setMeta,
+    setItemNote,
+    setItemTags,
   };
 }

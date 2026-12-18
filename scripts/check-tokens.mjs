@@ -59,31 +59,41 @@ const ALLOWED_DOMAIN_HEX = new Set([
   // Geological strata, colliery/mining & map legend markers
   '#6F4E37',
   '#7C5A3B',
+  '#5C4738',
+  '#8A6220',
+  '#4A7C8C',
+  '#6B4E71',
+  '#3B6E8C',
   '#6D28D9',
   '#E07A5F',
   '#E6B8AF',
 ]);
 
 const INDEX_CSS = path.join(SRC_DIR, 'index.css');
+const ARCHIVAL_PALETTE_FILE = path.join(SRC_DIR, 'constants', 'archivalPalette.ts');
 
 /**
  * Extract canonical @theme hex colours from src/index.css so inline SVG fill/stroke
- * attributes using canonical palette values or domain allowlist values are permitted,
- * while off-palette hex literals are caught.
+ * attributes and TS/TSX string/template literals using canonical palette values or
+ * domain allowlist values are permitted, while off-palette hex literals are caught.
  */
-function loadThemeHexes(cssPath) {
+function loadThemePalette(cssPath) {
   const themeHexes = new Set();
-  if (!fs.existsSync(cssPath)) return themeHexes;
+  const byToken = new Map();
+  if (!fs.existsSync(cssPath)) return { themeHexes, byToken };
   const css = fs.readFileSync(cssPath, 'utf8');
   const themeMatch = css.match(/@theme\s*\{([\s\S]*?)\}/);
-  if (!themeMatch) return themeHexes;
-  for (const m of themeMatch[1].matchAll(/#([0-9a-fA-F]{3,8})\b/g)) {
-    themeHexes.add(`#${m[1].toUpperCase()}`);
+  if (!themeMatch) return { themeHexes, byToken };
+  for (const m of themeMatch[1].matchAll(/--color-([a-z0-9-]+)\s*:\s*#([0-9a-fA-F]{3,8})\b/g)) {
+    const hex = `#${m[2].toUpperCase()}`;
+    themeHexes.add(hex);
+    byToken.set(m[1], hex);
   }
-  return themeHexes;
+  return { themeHexes, byToken };
 }
 
-const ALLOWED_THEME_HEX = loadThemeHexes(INDEX_CSS);
+const { themeHexes: ALLOWED_THEME_HEX, byToken: THEME_COLOR_BY_TOKEN } =
+  loadThemePalette(INDEX_CSS);
 const ALLOWED_SVG_HEX = new Set([...ALLOWED_THEME_HEX, ...ALLOWED_DOMAIN_HEX]);
 
 const HEX_UTILITY_RE =
@@ -91,8 +101,184 @@ const HEX_UTILITY_RE =
 
 const SVG_HEX_ATTR_RE = /(?:^|[\s<])(?:fill|stroke)=["']#([0-9a-fA-F]{3,8})["']/g;
 
+const LITERAL_HEX_RE = /#([0-9a-fA-F]{3}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})(?![0-9a-fA-F_-])/g;
+
 const OFF_SCALE_SHADOW_RE =
   /(?:^|[\s"'`:])(?:[a-z0-9-]+:)*shadow(?:-(?:xs|sm|md|lg|xl|2xl|inner))?(?=[\s"'`]|$)/g;
+
+/**
+ * Convert camelCase key in archivalPalette.ts (e.g. potteriesBrick) to kebab-case @theme token (potteries-brick).
+ */
+function camelToKebab(name) {
+  return name.replace(/[A-Z]/g, (ch) => `-${ch.toLowerCase()}`);
+}
+
+/**
+ * Verify that ARCHIVAL_PALETTE in src/constants/archivalPalette.ts stays synced with @theme in src/index.css.
+ */
+function checkArchivalPaletteSync(outViolations) {
+  if (!fs.existsSync(ARCHIVAL_PALETTE_FILE)) {
+    outViolations.push({
+      file: path.relative(ROOT, ARCHIVAL_PALETTE_FILE),
+      line: 1,
+      kind: 'palette-sync',
+      token: 'ARCHIVAL_PALETTE',
+      detail: 'Missing src/constants/archivalPalette.ts — canonical palette constants are required',
+    });
+    return;
+  }
+  const rel = path.relative(ROOT, ARCHIVAL_PALETTE_FILE);
+  const src = fs.readFileSync(ARCHIVAL_PALETTE_FILE, 'utf8');
+  const blockMatch = src.match(
+    /export\s+const\s+ARCHIVAL_PALETTE\s*=\s*\{([\s\S]*?)\}\s*as\s+const/
+  );
+  if (!blockMatch) {
+    outViolations.push({
+      file: rel,
+      line: 1,
+      kind: 'palette-sync',
+      token: 'ARCHIVAL_PALETTE',
+      detail:
+        'Could not locate exported ARCHIVAL_PALETTE object in src/constants/archivalPalette.ts',
+    });
+    return;
+  }
+  const blockStartLine = src.slice(0, blockMatch.index).split(/\r?\n/).length;
+  const blockLines = blockMatch[1].split(/\r?\n/);
+  const seenTokens = new Set();
+  for (let i = 0; i < blockLines.length; i++) {
+    const m = blockLines[i].match(/^\s*([a-zA-Z0-9_]+)\s*:\s*['"]#([0-9a-fA-F]{3,8})['"]/);
+    if (!m) continue;
+    const key = m[1];
+    const hex = `#${m[2].toUpperCase()}`;
+    const tokenName = camelToKebab(key);
+    seenTokens.add(tokenName);
+    const expected = THEME_COLOR_BY_TOKEN.get(tokenName);
+    if (!expected) {
+      outViolations.push({
+        file: rel,
+        line: blockStartLine + i,
+        kind: 'palette-sync',
+        token: `${key}: ${hex}`,
+        detail: `No matching --color-${tokenName} token found in src/index.css @theme`,
+      });
+    } else if (expected !== hex) {
+      outViolations.push({
+        file: rel,
+        line: blockStartLine + i,
+        kind: 'palette-sync',
+        token: `${key}: ${hex}`,
+        detail: `ARCHIVAL_PALETTE.${key} (${hex}) does not match @theme --color-${tokenName} (${expected})`,
+      });
+    }
+  }
+  for (const [tokenName, expectedHex] of THEME_COLOR_BY_TOKEN.entries()) {
+    if (!seenTokens.has(tokenName)) {
+      outViolations.push({
+        file: rel,
+        line: blockStartLine,
+        kind: 'palette-sync',
+        token: `--color-${tokenName}`,
+        detail: `@theme --color-${tokenName} (${expectedHex}) is missing from ARCHIVAL_PALETTE`,
+      });
+    }
+  }
+}
+
+/**
+ * Extract string and template literal segments from a TS/TSX source file (skipping comments)
+ * so raw hex literals in Leaflet HTML templates, data modules, and inline styles can be checked.
+ */
+function extractStringAndTemplateSegments(content) {
+  const segments = [];
+  let i = 0;
+  let line = 1;
+  const len = content.length;
+
+  while (i < len) {
+    const ch = content[i];
+    if (ch === '\n') {
+      line += 1;
+      i += 1;
+      continue;
+    }
+    // Line comment
+    if (ch === '/' && content[i + 1] === '/') {
+      while (i < len && content[i] !== '\n') i += 1;
+      continue;
+    }
+    // Block comment
+    if (ch === '/' && content[i + 1] === '*') {
+      i += 2;
+      while (i < len && !(content[i] === '*' && content[i + 1] === '/')) {
+        if (content[i] === '\n') line += 1;
+        i += 1;
+      }
+      i += 2;
+      continue;
+    }
+    // Single or double quoted string literal
+    if (ch === "'" || ch === '"') {
+      const quote = ch;
+      const startLine = line;
+      i += 1;
+      let buf = '';
+      while (i < len && content[i] !== quote) {
+        if (content[i] === '\\') {
+          buf += content[i] + (content[i + 1] ?? '');
+          if (content[i + 1] === '\n') line += 1;
+          i += 2;
+          continue;
+        }
+        if (content[i] === '\n') {
+          line += 1;
+          break;
+        }
+        buf += content[i];
+        i += 1;
+      }
+      i += 1;
+      if (buf.includes('#')) {
+        segments.push({ text: buf, startLine });
+      }
+      continue;
+    }
+    // Template literal
+    if (ch === '`') {
+      const startLine = line;
+      i += 1;
+      let buf = '';
+      let segLine = startLine;
+      while (i < len && content[i] !== '`') {
+        if (content[i] === '\\') {
+          buf += content[i] + (content[i + 1] ?? '');
+          if (content[i + 1] === '\n') line += 1;
+          i += 2;
+          continue;
+        }
+        if (content[i] === '\n') {
+          if (buf.includes('#')) {
+            segments.push({ text: buf, startLine: segLine });
+          }
+          buf = '';
+          line += 1;
+          segLine = line;
+          i += 1;
+          continue;
+        }
+        buf += content[i];
+        i += 1;
+      }
+      if (buf.includes('#')) {
+        segments.push({ text: buf, startLine: segLine });
+      }
+      i += 1;
+      continue;
+    }
+    i += 1;
+  }
+  return segments;
+}
 
 /**
  * Collect non-test source files under src/ plus index.html.
@@ -117,10 +303,45 @@ function collectFiles(dir, out = []) {
 const files = [...collectFiles(SRC_DIR), INDEX_HTML];
 const violations = [];
 
+checkArchivalPaletteSync(violations);
+
 for (const file of files) {
   const rel = path.relative(ROOT, file);
   const content = fs.readFileSync(file, 'utf8');
   const lines = content.split(/\r?\n/);
+
+  // Check raw hex colours inside TS/TSX string & template literals (excluding archivalPalette.ts)
+  if (/\.(?:ts|tsx)$/.test(file) && path.resolve(file) !== path.resolve(ARCHIVAL_PALETTE_FILE)) {
+    const segments = extractStringAndTemplateSegments(content);
+    for (const seg of segments) {
+      // Skip URLs/hash fragments like "#tab=map", "#123" (non-colour), or Tailwind arbitrary utilities already checked below
+      LITERAL_HEX_RE.lastIndex = 0;
+      for (let m = LITERAL_HEX_RE.exec(seg.text); m !== null; m = LITERAL_HEX_RE.exec(seg.text)) {
+        const idx = m.index;
+        const before = idx > 0 ? seg.text[idx - 1] : '';
+        // Skip Tailwind arbitrary class syntax like bg-[#1F4E5F] (covered by HEX_UTILITY_RE)
+        if (before === '[') continue;
+        // Skip URLs with hash anchors like https://...#abc or #123 in prose/route refs (require 6 or 8 hex digits, or CSS colour context for 3-digit hex)
+        const digits = m[1];
+        if (digits.length === 3) {
+          const contextBefore = seg.text.slice(Math.max(0, idx - 16), idx);
+          if (!/(?:color|background|border|fill|stroke|shadow|:\s*)\s*$/i.test(contextBefore)) {
+            continue;
+          }
+        }
+        const normalizedHex = `#${digits.toUpperCase()}`;
+        if (!ALLOWED_SVG_HEX.has(normalizedHex)) {
+          violations.push({
+            file: rel,
+            line: seg.startLine,
+            kind: 'literal-hex',
+            token: normalizedHex,
+            detail: `Off-palette raw hex literal ${normalizedHex} in TS/TSX string/template — import from src/constants/archivalPalette.ts or use a canonical @theme token`,
+          });
+        }
+      }
+    }
+  }
 
   for (let i = 0; i < lines.length; i++) {
     const line = lines[i];

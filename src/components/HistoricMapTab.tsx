@@ -32,6 +32,7 @@ import {
   LocateFixed,
   MapPin,
   Navigation,
+  Pause,
   Pickaxe,
   Play,
   RotateCcw,
@@ -40,9 +41,11 @@ import {
   Stamp,
   TriangleExclamationPoint,
   Undo2,
+  Volume2,
   WifiOff,
   X,
 } from 'lucide-react';
+import { ARCHIVAL_PALETTE } from '../constants/archivalPalette';
 import { useAudioTourOptional } from '../contexts/audioTourTypes';
 import { findComparisonIdsForLandmark, getComparisonPairLabel } from '../data/comparisonPairsIndex';
 import { resolveEvidenceItems } from '../data/evidenceLinks';
@@ -579,18 +582,18 @@ const TimeTravelFadeSlider = memo(function TimeTravelFadeSlider({
 });
 
 function getPinColor(landmark: MapLandmark): string {
-  if (landmark.isTarget) return '#9E3B2E';
+  if (landmark.isTarget) return ARCHIVAL_PALETTE.potteriesBrick;
   if (landmark.category === 'Geology & Mining') return '#7C5A3B';
   if (landmark.category === 'Waterway & Canal') return '#1F5E5B';
   if (landmark.category === 'Railway & Transport') return '#5C4738';
   if (landmark.category === 'Civic & Heritage') return '#3E5C45';
-  if (landmark.isCoreLandmark) return '#2B3A4A';
+  if (landmark.isCoreLandmark) return ARCHIVAL_PALETTE.blueBrick;
   return '#4A6378';
 }
 
 function createClusterIcon(count: number, hasSelected: boolean): L.DivIcon {
   const size = count >= 10 ? 40 : 34;
-  const bg = hasSelected ? '#9E3B2E' : '#2B3A4A';
+  const bg = hasSelected ? ARCHIVAL_PALETTE.potteriesBrick : ARCHIVAL_PALETTE.blueBrick;
   const html = `
     <div style="display:flex;align-items:center;justify-content:center;width:${size}px;height:${size}px;border-radius:9999px;background:${bg};color:#FFFFFF;font-weight:700;font-size:13px;font-family:Inter,system-ui,sans-serif;border:2.5px solid #F7F4EE;box-shadow:0 2px 8px rgba(30,28,26,0.42);">
       <span>${count}</span>
@@ -632,7 +635,7 @@ function createStatutoryHeritageIcon(
       ? '#6D28D9'
       : designation === 'Conservation Area'
         ? '#1F5E5B'
-        : '#9E3B2E';
+        : ARCHIVAL_PALETTE.potteriesBrick;
   const badge =
     designation === 'Scheduled Monument'
       ? 'SM'
@@ -688,7 +691,7 @@ function createNumberedStopIcon(
 ): L.DivIcon {
   const size = isSelected ? 38 : 32;
   const ring = isSelected
-    ? 'box-shadow:0 0 0 4px #F8F5EE, 0 0 0 6px #1F1C18, 0 3px 8px rgba(31,28,24,0.45);'
+    ? `box-shadow:0 0 0 4px ${ARCHIVAL_PALETTE.paperBg}, 0 0 0 6px ${ARCHIVAL_PALETTE.inkPrimary}, 0 3px 8px rgba(31,28,24,0.45);`
     : 'box-shadow:0 0 0 2.5px #FFFFFF, 0 2px 6px rgba(31,28,24,0.38);';
   const checkBadge = isSpotted
     ? '<span style="position:absolute;top:-4px;right:-4px;width:14px;height:14px;border-radius:9999px;background:#3E5C45;color:#FFFFFF;font-size:9px;font-weight:700;display:flex;align-items:center;justify-content:center;border:1.5px solid #FFFFFF;">✓</span>'
@@ -1697,7 +1700,7 @@ function HistoricMapTab({
 
     const icon = L.divIcon({
       className: 'coordinate-lookup-pin',
-      html: `<div style="width:18px;height:18px;border-radius:9999px;background:#9B3D26;border:3px solid #FAF7F2;box-shadow:0 2px 8px rgba(0,0,0,0.45);"></div>`,
+      html: `<div style="width:18px;height:18px;border-radius:9999px;background:${ARCHIVAL_PALETTE.potteriesBrick};border:3px solid ${ARCHIVAL_PALETTE.paperBg};box-shadow:0 2px 8px rgba(0,0,0,0.45);"></div>`,
       iconSize: [18, 18],
       iconAnchor: [9, 9],
     });
@@ -2328,7 +2331,15 @@ function HistoricMapTab({
   const spyglassLensRef = useRef(spyglassLens);
   spyglassLensRef.current = spyglassLens;
   const isClippedComparison = comparisonMode === 'split' || comparisonMode === 'spyglass';
-  const isHistoricVisible = isClippedComparison || historicOpacity > 0;
+  const isSideBySide = comparisonMode === 'side-by-side';
+  const isHistoricVisible = isClippedComparison || isSideBySide || historicOpacity > 0;
+  const rightMapContainerRef = useRef<HTMLDivElement | null>(null);
+  const rightMapInstanceRef = useRef<L.Map | null>(null);
+  const rightBaseTileRef = useRef<HistoricOverlayInstance | null>(null);
+  const rightOverlaysGroupRef = useRef<L.LayerGroup | null>(null);
+  const rightWmsLayersRef = useRef<Map<string, L.TileLayer.WMS>>(new Map());
+  const isSyncingMapsRef = useRef(false);
+  const [rightMapReady, setRightMapReady] = useState(false);
 
   const handlePreviewOpacity = useCallback((next: number) => {
     historicOpacityRef.current = next;
@@ -2514,7 +2525,9 @@ function HistoricMapTab({
       const getEffectiveOpacity = () =>
         slot === 'base'
           ? 1
-          : comparisonModeRef.current === 'split' || comparisonModeRef.current === 'spyglass'
+          : comparisonModeRef.current === 'split' ||
+              comparisonModeRef.current === 'spyglass' ||
+              comparisonModeRef.current === 'side-by-side'
             ? 1
             : historicOpacityRef.current / 100;
       const effectiveOpacity = getEffectiveOpacity();
@@ -2565,6 +2578,7 @@ function HistoricMapTab({
           slot === 'base' ||
           comparisonModeRef.current === 'split' ||
           comparisonModeRef.current === 'spyglass' ||
+          comparisonModeRef.current === 'side-by-side' ||
           historicOpacityRef.current > 0;
         if (layerRef.current === layer && stillVisible) {
           tileErrorCount += 1;
@@ -2610,10 +2624,285 @@ function HistoricMapTab({
     if (!layer) return;
     setHistoricLayerOpacity(
       layer,
-      comparisonMode === 'split' || comparisonMode === 'spyglass' ? 1 : historicOpacity / 100
+      comparisonMode === 'split' ||
+        comparisonMode === 'spyglass' ||
+        comparisonMode === 'side-by-side'
+        ? 1
+        : historicOpacity / 100
     );
     applyHistoricSplitClip(splitPercent, spyglassLens);
   }, [comparisonMode, historicOpacity, splitPercent, spyglassLens, applyHistoricSplitClip]);
+
+  // Lazily mount & bidirectionally sync secondary Leaflet map when Side-by-Side mode is active
+  useEffect(() => {
+    const leftMap = mapInstanceRef.current;
+    if (leftMap && typeof leftMap.invalidateSize === 'function') {
+      window.requestAnimationFrame?.(() => {
+        leftMap.invalidateSize();
+      });
+    }
+    if (!isSideBySide || isPrinting) {
+      setRightMapReady(false);
+      return;
+    }
+    const rightContainer = rightMapContainerRef.current;
+    if (!rightContainer || !leftMap) return;
+
+    const initialCenter =
+      typeof leftMap.getCenter === 'function'
+        ? leftMap.getCenter()
+        : L.latLng(CORRIDOR_CENTER.lat, CORRIDOR_CENTER.lon);
+    const initialZoom =
+      typeof leftMap.getZoom === 'function' ? leftMap.getZoom() : CORRIDOR_CENTER.zoom;
+
+    const rightMap = L.map(rightContainer, {
+      center: initialCenter,
+      zoom: initialZoom,
+      scrollWheelZoom: false,
+      zoomControl: false,
+      attributionControl: true,
+    });
+
+    if (typeof rightMap.createPane === 'function') {
+      const basePane = rightMap.createPane(COMPARISON_BASE_PANE);
+      if (basePane) basePane.style.zIndex = '200';
+    }
+
+    const overlaysGroup = L.layerGroup().addTo(rightMap);
+    rightMapInstanceRef.current = rightMap;
+    rightOverlaysGroupRef.current = overlaysGroup;
+    setRightMapReady(true);
+
+    const createCrosshairMarker = (targetMap: L.Map) => {
+      const icon = L.divIcon({
+        className: 'side-by-side-crosshair',
+        html: `<div aria-hidden="true" style="width:22px;height:22px;border-radius:9999px;border:2px solid ${ARCHIVAL_PALETTE.potteriesBrick};background:rgba(247,244,238,0.35);box-shadow:0 0 0 1.5px #FFFFFF;display:flex;align-items:center;justify-content:center;"><span style="width:4px;height:4px;border-radius:9999px;background:${ARCHIVAL_PALETTE.potteriesBrick};"></span></div>`,
+        iconSize: [22, 22],
+        iconAnchor: [11, 11],
+      });
+      const marker = L.marker(initialCenter, {
+        icon,
+        interactive: false,
+        keyboard: false,
+        zIndexOffset: 900,
+      });
+      let mounted = false;
+      return {
+        move: (latlng: L.LatLngExpression) => {
+          marker.setLatLng(latlng);
+          if (!mounted) {
+            marker.addTo(targetMap);
+            mounted = true;
+          }
+        },
+        hide: () => {
+          if (mounted) {
+            targetMap.removeLayer(marker);
+            mounted = false;
+          }
+        },
+      };
+    };
+
+    const leftCrosshair = createCrosshairMarker(leftMap);
+    const rightCrosshair = createCrosshairMarker(rightMap);
+
+    const syncLeftToRight = () => {
+      if (isSyncingMapsRef.current) return;
+      isSyncingMapsRef.current = true;
+      try {
+        rightMap.setView(leftMap.getCenter(), leftMap.getZoom(), { animate: false });
+      } finally {
+        isSyncingMapsRef.current = false;
+      }
+    };
+
+    const syncRightToLeft = () => {
+      if (isSyncingMapsRef.current) return;
+      isSyncingMapsRef.current = true;
+      try {
+        leftMap.setView(rightMap.getCenter(), rightMap.getZoom(), { animate: false });
+      } finally {
+        isSyncingMapsRef.current = false;
+      }
+    };
+
+    const handleLeftMouseMove = (event: L.LeafletMouseEvent) => {
+      if (event?.latlng) {
+        rightCrosshair.move(event.latlng);
+      }
+    };
+    const handleLeftMouseOut = () => {
+      rightCrosshair.hide();
+    };
+    const handleRightMouseMove = (event: L.LeafletMouseEvent) => {
+      if (event?.latlng) {
+        leftCrosshair.move(event.latlng);
+        osgbReadoutRef.current?.setCoords(event.latlng.lat, event.latlng.lng);
+      }
+    };
+    const handleRightMouseOut = () => {
+      leftCrosshair.hide();
+    };
+
+    leftMap.on('move', syncLeftToRight);
+    leftMap.on('zoom', syncLeftToRight);
+    leftMap.on('mousemove', handleLeftMouseMove);
+    leftMap.on('mouseout', handleLeftMouseOut);
+
+    rightMap.on('move', syncRightToLeft);
+    rightMap.on('zoom', syncRightToLeft);
+    rightMap.on('mousemove', handleRightMouseMove);
+    rightMap.on('mouseout', handleRightMouseOut);
+
+    const handleResize = () => {
+      leftMap.invalidateSize?.();
+      rightMap.invalidateSize?.();
+    };
+    window.addEventListener('resize', handleResize);
+    window.requestAnimationFrame?.(handleResize);
+
+    return () => {
+      window.removeEventListener('resize', handleResize);
+      leftMap.off?.('move', syncLeftToRight);
+      leftMap.off?.('zoom', syncLeftToRight);
+      leftMap.off?.('mousemove', handleLeftMouseMove);
+      leftMap.off?.('mouseout', handleLeftMouseOut);
+      rightMap.off?.('move', syncRightToLeft);
+      rightMap.off?.('zoom', syncRightToLeft);
+      rightMap.off?.('mousemove', handleRightMouseMove);
+      rightMap.off?.('mouseout', handleRightMouseOut);
+      leftCrosshair.hide();
+      rightCrosshair.hide();
+      rightBaseTileRef.current = null;
+      for (const wms of rightWmsLayersRef.current.values()) {
+        rightMap.removeLayer(wms);
+      }
+      rightWmsLayersRef.current.clear();
+      rightOverlaysGroupRef.current = null;
+      rightMap.remove();
+      rightMapInstanceRef.current = null;
+      setRightMapReady(false);
+    };
+  }, [isSideBySide, isPrinting]);
+
+  // Mount baseLayerId into the secondary (right) pane when Side-by-Side mode is active
+  useEffect(() => {
+    const rightMap = rightMapInstanceRef.current;
+    if (!isSideBySide || !rightMapReady || !rightMap) return;
+    mountComparisonLayer('base', baseLayerId, rightMap, rightBaseTileRef, true);
+  }, [isSideBySide, rightMapReady, baseLayerId, mountComparisonLayer]);
+
+  // Mirror active corridor overlays & clickable landmarks onto the secondary (right) pane in Side-by-Side mode
+  useEffect(() => {
+    const rightMap = rightMapInstanceRef.current;
+    const group = rightOverlaysGroupRef.current;
+    if (!isSideBySide || !rightMapReady || !rightMap || !group) return;
+    group.clearLayers();
+
+    for (const lm of filteredLandmarks) {
+      const isSelected = selectedLandmark?.id === lm.id;
+      const marker = L.marker([lm.lat, lm.lon], {
+        icon: createPinIcon(lm, isSelected),
+        title: lm.shortTitle,
+        alt: lm.shortTitle,
+        zIndexOffset: isSelected ? 500 : lm.isTarget ? 450 : 200,
+      });
+      marker.on('click', () => handleSelectLandmark(lm, { scrollAndFocus: false }));
+      marker.addTo(group);
+    }
+
+    if (showBoreholes) {
+      for (const bh of filteredBoreholes) {
+        L.marker([bh.lat, bh.lon], {
+          icon: createBoreholeIcon(bh.depthRecorded),
+          title: `${bh.id} (${bh.year})`,
+          zIndexOffset: 360,
+        }).addTo(group);
+      }
+    }
+
+    if (showStatutoryHeritage) {
+      for (const rec of filteredStatutoryHeritage) {
+        L.marker([rec.lat, rec.lon], {
+          icon: createStatutoryHeritageIcon(rec.designation),
+          title: `${rec.reference} — ${rec.name}`,
+          zIndexOffset: 380,
+        }).addTo(group);
+      }
+    }
+
+    for (const hl of CORRIDOR_HIGHLIGHTS) {
+      L.polyline(hl.coordinates, {
+        color: hl.color,
+        weight: 5,
+        opacity: 0.78,
+      }).addTo(group);
+    }
+
+    const activeRoutePoints: [number, number][] = [];
+    let routeColor: string = ARCHIVAL_PALETTE.potteriesBrick;
+    if (tourActive) {
+      routeColor = activeTour.routeColor;
+      for (const stop of activeTourStops) {
+        const lm = LANDMARK_BY_ID.get(stop.landmarkId);
+        if (lm) activeRoutePoints.push([lm.lat, lm.lon]);
+      }
+    } else if (activeTrailId) {
+      const adv = getAdventureById(activeTrailId);
+      if (adv) routeColor = adv.accentColor;
+      for (const story of getStoriesForAdventure(activeTrailId)) {
+        const lm = LANDMARK_BY_ID.get(story.landmarkId);
+        if (lm) activeRoutePoints.push([lm.lat, lm.lon]);
+      }
+    }
+    if (activeRoutePoints.length >= 2) {
+      L.polyline(activeRoutePoints, {
+        color: routeColor,
+        weight: 3.5,
+        dashArray: '8 5',
+        opacity: 0.85,
+      }).addTo(group);
+    }
+
+    const allowExternalWms = isOnline && tileMode !== 'local';
+    const activeWmsSet = allowExternalWms ? new Set<string>(activeWmsIds) : new Set<string>();
+    for (const [id, existing] of rightWmsLayersRef.current.entries()) {
+      if (!activeWmsSet.has(id)) {
+        rightMap.removeLayer(existing);
+        rightWmsLayersRef.current.delete(id);
+      }
+    }
+    for (const wmsDef of GEOLOGY_WMS_OVERLAYS) {
+      if (!activeWmsSet.has(wmsDef.id) || rightWmsLayersRef.current.has(wmsDef.id)) continue;
+      const wmsLayer = L.tileLayer.wms(wmsDef.wmsUrl, {
+        layers: wmsDef.layers,
+        format: 'image/png',
+        transparent: true,
+        opacity: wmsDef.defaultOpacity,
+        attribution: wmsDef.attribution,
+      });
+      wmsLayer.addTo(rightMap);
+      rightWmsLayersRef.current.set(wmsDef.id, wmsLayer);
+    }
+  }, [
+    isSideBySide,
+    rightMapReady,
+    filteredLandmarks,
+    selectedLandmark?.id,
+    handleSelectLandmark,
+    showBoreholes,
+    filteredBoreholes,
+    showStatutoryHeritage,
+    filteredStatutoryHeritage,
+    tourActive,
+    activeTour,
+    activeTourStops,
+    activeTrailId,
+    isOnline,
+    tileMode,
+    activeWmsIds,
+  ]);
 
   // Keep split curtain & spyglass lens clip synced while panning/zooming/resizing the Leaflet map
   useEffect(() => {
@@ -2719,8 +3008,8 @@ function HistoricMapTab({
         zIndexOffset: 360,
       });
       const scanLink = bh.scanUrl
-        ? `<br/><a href="${bh.scanUrl}" target="_blank" rel="noopener noreferrer" style="color:#9E3B2E;font-weight:600;text-decoration:underline;">Open BGS PDF Scan ↗</a>`
-        : `<br/><a href="https://shop.bgs.ac.uk/GeoRecords/" target="_blank" rel="noopener noreferrer" style="color:#2B3A4A;font-weight:600;text-decoration:underline;">Request via BGS GeoRecords ↗</a>`;
+        ? `<br/><a href="${bh.scanUrl}" target="_blank" rel="noopener noreferrer" style="color:${ARCHIVAL_PALETTE.potteriesBrick};font-weight:600;text-decoration:underline;">Open BGS PDF Scan ↗</a>`
+        : `<br/><a href="https://shop.bgs.ac.uk/GeoRecords/" target="_blank" rel="noopener noreferrer" style="color:${ARCHIVAL_PALETTE.blueBrick};font-weight:600;text-decoration:underline;">Request via BGS GeoRecords ↗</a>`;
       marker.bindPopup?.(
         `<div style="font-family:Inter,system-ui,sans-serif;font-size:12px;line-height:1.4;"><strong>${bh.id} (${bh.year})</strong><br/>${bh.series}<br/><span style="color:#57524C;">${bh.depthLabel}</span>${scanLink}</div>`
       );
@@ -2815,7 +3104,7 @@ function HistoricMapTab({
         zIndexOffset: 380,
       });
       marker.bindPopup?.(
-        `<div style="font-family:Inter,system-ui,sans-serif;font-size:12px;line-height:1.4;"><strong>${rec.name}</strong><br/><span style="color:#57524C;">${rec.designation} · ${rec.reference}</span><br/><a href="${rec.url}" target="_blank" rel="noopener noreferrer" style="color:#9E3B2E;font-weight:600;text-decoration:underline;">Official Record (${rec.authority}) ↗</a></div>`
+        `<div style="font-family:Inter,system-ui,sans-serif;font-size:12px;line-height:1.4;"><strong>${rec.name}</strong><br/><span style="color:${ARCHIVAL_PALETTE.inkSecondary};">${rec.designation} · ${rec.reference}</span><br/><a href="${rec.url}" target="_blank" rel="noopener noreferrer" style="color:${ARCHIVAL_PALETTE.potteriesBrick};font-weight:600;text-decoration:underline;">Official Record (${rec.authority}) ↗</a></div>`
       );
       marker.bindTooltip(`${rec.reference}: ${rec.name}`, {
         direction: 'top',
@@ -2902,7 +3191,7 @@ function HistoricMapTab({
           radius: 5,
           color: '#FFFFFF',
           weight: 2,
-          fillColor: '#9E3B2E',
+          fillColor: ARCHIVAL_PALETTE.potteriesBrick,
           fillOpacity: 1,
         }).addTo(group);
       }
@@ -2910,14 +3199,14 @@ function HistoricMapTab({
 
     if (measureMode === 'area' && measurePoints.length >= 3 && typeof L.polygon === 'function') {
       L.polygon(measurePoints, {
-        color: '#9E3B2E',
+        color: ARCHIVAL_PALETTE.potteriesBrick,
         weight: 2.5,
-        fillColor: '#9E3B2E',
+        fillColor: ARCHIVAL_PALETTE.potteriesBrick,
         fillOpacity: 0.18,
       }).addTo(group);
     } else if (measurePoints.length >= 2) {
       L.polyline(measurePoints, {
-        color: '#9E3B2E',
+        color: ARCHIVAL_PALETTE.potteriesBrick,
         weight: 3,
         dashArray: '6 4',
       }).addTo(group);
@@ -3850,7 +4139,7 @@ function HistoricMapTab({
       {/* Compact Time Travel Map Header + Direct Dual-Layer Comparison Bar + Anchored Popovers */}
       <section
         aria-label="Time Travel Map Controls"
-        className="bg-white rounded-xl border border-border-hairline px-2.5 sm:px-4 py-1.5 sm:py-2 shadow-card relative z-30 space-y-1.5 sm:space-y-2"
+        className="bg-white rounded-2xl border border-border-hairline px-2.5 sm:px-4 py-1.5 sm:py-2 shadow-card relative z-30 space-y-1.5 sm:space-y-2"
       >
         <div className="flex flex-wrap lg:flex-nowrap items-center justify-between gap-1.5 sm:gap-2 lg:gap-3">
           {/* Left: Short Title, Split/Fade Toggle, Inline Opacity Slider or Split Caption */}
@@ -3905,6 +4194,19 @@ function HistoricMapTab({
               >
                 Fade
               </button>
+              <button
+                type="button"
+                aria-label="Side-by-Side Dual Panes"
+                aria-pressed={comparisonMode === 'side-by-side'}
+                onClick={() => handleSelectComparisonMode('side-by-side')}
+                className={`px-2.5 py-1 min-h-[32px] rounded-full text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer ${
+                  comparisonMode === 'side-by-side'
+                    ? 'bg-potteries-brick text-white shadow-card'
+                    : 'text-ink-primary hover:bg-white/70'
+                }`}
+              >
+                Side-by-Side
+              </button>
             </div>
 
             {comparisonMode === 'fade' ? (
@@ -3957,6 +4259,15 @@ function HistoricMapTab({
                   })}
                 </div>
               </div>
+            ) : comparisonMode === 'side-by-side' ? (
+              <span
+                data-testid="map-comparison-summary"
+                className="inline-flex flex-wrap items-baseline gap-x-1 gap-y-0.5 text-xs font-medium leading-snug text-ink-primary"
+              >
+                <strong className="text-potteries-brick">Left: {activeHistoricBadgeLabel}</strong>
+                <span>vs</span>
+                <strong>Right: {activeBaseBadgeLabel}</strong>
+              </span>
             ) : (
               <span
                 data-testid="map-comparison-summary"
@@ -4059,7 +4370,7 @@ function HistoricMapTab({
                   role="menu"
                   aria-label="More map actions"
                   onKeyDown={handleMoreMenuKeyDown}
-                  className="popover-reveal absolute left-0 sm:left-auto sm:right-0 top-full mt-1.5 w-48 max-w-[calc(100vw-2rem)] rounded-xl bg-white border border-border-hairline shadow-floating p-1.5 space-y-1 z-50"
+                  className="popover-reveal absolute left-0 sm:left-auto sm:right-0 top-full mt-1.5 w-48 max-w-[calc(100vw-2rem)] rounded-xl bg-white border border-control-border shadow-floating p-1.5 space-y-1 z-50"
                 >
                   <button
                     type="button"
@@ -4175,18 +4486,33 @@ function HistoricMapTab({
                       </>
                     );
                   })()}
-                  <a
-                    role="menuitem"
-                    href={buildNlsSideBySideUrl(CORRIDOR_CENTER.lat, CORRIDOR_CENTER.lon)}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    onClick={() => setMoreMenuOpen(false)}
-                    className="w-full flex items-center justify-between gap-2 px-2.5 py-2 min-h-[36px] rounded-lg text-xs font-semibold text-[#1F4E5F] hover:bg-paper-bg"
-                  >
-                    <span>Historic Maps Side-by-Side</span>
-                    <ExternalLink className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                    <span className="sr-only"> (opens in new tab)</span>
-                  </a>
+                  {(() => {
+                    const liveCenter = mapInstanceRef.current?.getCenter?.();
+                    const liveZoom = mapInstanceRef.current?.getZoom?.();
+                    const nlsHref = buildNlsSideBySideUrl(
+                      liveCenter?.lat ?? CORRIDOR_CENTER.lat,
+                      liveCenter?.lng ?? CORRIDOR_CENTER.lon,
+                      {
+                        zoom: liveZoom,
+                        leftLayerId: historicLayerId,
+                        rightLayerId: baseLayerId,
+                      }
+                    );
+                    return (
+                      <a
+                        role="menuitem"
+                        href={nlsHref}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={() => setMoreMenuOpen(false)}
+                        className="w-full flex items-center justify-between gap-2 px-2.5 py-2 min-h-[36px] rounded-lg text-xs font-semibold text-[#1F4E5F] hover:bg-paper-bg"
+                      >
+                        <span>Historic Maps Side-by-Side</span>
+                        <ExternalLink className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                        <span className="sr-only"> (opens in new tab)</span>
+                      </a>
+                    );
+                  })()}
                 </div>
               )}
             </div>
@@ -4204,9 +4530,13 @@ function HistoricMapTab({
               htmlFor="historic-os-select"
               className="w-12 sm:w-auto text-[11px] font-semibold text-potteries-brick whitespace-nowrap shrink-0"
             >
-              <span aria-hidden="true">{comparisonMode === 'split' ? 'Left:' : 'Overlay:'}</span>
+              <span aria-hidden="true">
+                {comparisonMode === 'split' || comparisonMode === 'side-by-side'
+                  ? 'Left:'
+                  : 'Overlay:'}
+              </span>
               <span className="sr-only">
-                {comparisonMode === 'split'
+                {comparisonMode === 'split' || comparisonMode === 'side-by-side'
                   ? 'Left comparison layer (Historic OS Map Overlay)'
                   : 'Top overlay layer (Historic OS Map Overlay)'}
               </span>
@@ -4250,9 +4580,15 @@ function HistoricMapTab({
               htmlFor="historic-base-select"
               className="w-12 sm:w-auto text-[11px] font-semibold text-blue-brick whitespace-nowrap shrink-0"
             >
-              <span aria-hidden="true">{comparisonMode === 'split' ? 'Right:' : 'Base:'}</span>
+              <span aria-hidden="true">
+                {comparisonMode === 'split' || comparisonMode === 'side-by-side'
+                  ? 'Right:'
+                  : 'Base:'}
+              </span>
               <span className="sr-only">
-                {comparisonMode === 'split' ? 'Right comparison layer' : 'Base map layer'}
+                {comparisonMode === 'split' || comparisonMode === 'side-by-side'
+                  ? 'Right comparison layer'
+                  : 'Base map layer'}
               </span>
             </label>
             <select
@@ -4285,7 +4621,7 @@ function HistoricMapTab({
             ref={layersPopoverRef}
             id="historic-map-layers-popover"
             aria-label="Layers and Filters"
-            className="popover-reveal fixed inset-x-2 bottom-[calc(4rem+env(safe-area-inset-bottom))] max-h-[min(70dvh,calc(100dvh-7.5rem))] rounded-2xl sm:absolute sm:inset-x-auto sm:bottom-auto sm:right-2 lg:right-36 sm:top-full sm:mt-2 sm:w-[380px] sm:max-w-[calc(100vw-2rem)] sm:max-h-[min(68vh,calc(100vh-14rem))] sm:rounded-xl z-40 overflow-y-auto overscroll-contain bg-white border border-border-hairline shadow-modal px-4 pb-4 pt-0 space-y-3.5"
+            className="sheet-reveal sm:popover-reveal fixed inset-x-2 bottom-[calc(var(--mobile-bottom-nav-height,4.25rem)+env(safe-area-inset-bottom,0px)+0.5rem)] max-h-[min(70dvh,calc(100dvh-7.5rem))] rounded-2xl sm:absolute sm:inset-x-auto sm:bottom-auto sm:right-2 lg:right-36 sm:top-full sm:mt-2 sm:w-[380px] sm:max-w-[calc(100vw-2rem)] sm:max-h-[min(68vh,calc(100vh-14rem))] sm:rounded-xl z-40 overflow-y-auto overscroll-contain bg-white border border-control-border shadow-modal px-4 pb-4 pt-0 space-y-3.5"
           >
             <div className="sticky top-0 z-10 -mx-4 px-4 pt-3 pb-2 bg-white border-b border-border-hairline flex items-center justify-between gap-2">
               <span className="text-xs font-bold uppercase tracking-wider text-blue-brick">
@@ -4875,9 +5211,15 @@ function HistoricMapTab({
       {arrivalBannerStop &&
         (() => {
           const arrivalStory = getStoryForLandmark(arrivalBannerStop.stop.id);
-          const stamped = arrivalStory
-            ? isSpotted(arrivalStory.id)
-            : isSpotted(arrivalBannerStop.stop.id);
+          const matchedTourStop = (() => {
+            for (const tour of GUIDED_TOURS) {
+              const stop = tour.stops.find((s) => s.landmarkId === arrivalBannerStop.stop.id);
+              if (stop) return { tourId: tour.id, stopId: stop.id };
+            }
+            return null;
+          })();
+          const stampTargetId = arrivalStory ? arrivalStory.id : arrivalBannerStop.stop.id;
+          const stamped = isSpotted(stampTargetId);
           return (
             <div
               role="status"
@@ -4898,14 +5240,21 @@ function HistoricMapTab({
                 </div>
               </div>
               <div className="flex flex-wrap items-center gap-1.5 shrink-0">
-                {arrivalStory && audioTour?.speechAvailable && (
+                {(arrivalStory || matchedTourStop) && audioTour?.speechAvailable && (
                   <button
                     type="button"
                     onClick={() => {
-                      const trailQueue = getStoriesForAdventure(arrivalStory.adventureId).map(
-                        (s) => s.id
-                      );
-                      audioTour.playStory(arrivalStory, trailQueue);
+                      if (arrivalStory) {
+                        const trailQueue = getStoriesForAdventure(arrivalStory.adventureId).map(
+                          (s) => s.id
+                        );
+                        audioTour.playStory(arrivalStory, trailQueue);
+                      } else if (matchedTourStop) {
+                        void audioTour.playGuidedStop(
+                          matchedTourStop.tourId,
+                          matchedTourStop.stopId
+                        );
+                      }
                     }}
                     className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[44px] sm:min-h-[34px] rounded-lg bg-potteries-brick text-white hover:bg-potteries-brick-hover font-semibold cursor-pointer"
                   >
@@ -4913,21 +5262,19 @@ function HistoricMapTab({
                     <span>Play Audio</span>
                   </button>
                 )}
-                {arrivalStory && (
-                  <button
-                    type="button"
-                    aria-pressed={stamped}
-                    onClick={() => toggleSpotted(arrivalStory.id)}
-                    className={`inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[44px] sm:min-h-[34px] rounded-lg font-semibold border transition-colors cursor-pointer ${
-                      stamped
-                        ? 'bg-[#3E5C45] text-white border-[#3E5C45]'
-                        : 'bg-white text-[#2B593F] border-[#3E5C45] hover:bg-paper-bg'
-                    }`}
-                  >
-                    <Stamp className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                    <span>{stamped ? 'Stamped ✓' : 'Stamp Passport'}</span>
-                  </button>
-                )}
+                <button
+                  type="button"
+                  aria-pressed={stamped}
+                  onClick={() => toggleSpotted(stampTargetId)}
+                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[44px] sm:min-h-[34px] rounded-lg font-semibold border transition-colors cursor-pointer ${
+                    stamped
+                      ? 'bg-[#3E5C45] text-white border-[#3E5C45]'
+                      : 'bg-white text-[#2B593F] border-[#3E5C45] hover:bg-paper-bg'
+                  }`}
+                >
+                  <Stamp className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                  <span>{stamped ? 'Stamped ✓' : 'Stamp Passport'}</span>
+                </button>
                 <button
                   type="button"
                   onClick={() => {
@@ -5049,16 +5396,60 @@ function HistoricMapTab({
           </a>
           <div
             ref={mapWrapperRef}
-            className="relative isolate z-0 w-full h-[clamp(360px,56svh,490px)] sm:h-[500px] lg:h-auto lg:flex-1 lg:min-h-0 bg-surface-muted"
+            data-comparison-mode={comparisonMode}
+            className={`relative isolate z-0 w-full h-[clamp(360px,56svh,490px)] sm:h-[500px] lg:h-auto lg:flex-1 lg:min-h-0 ${
+              isSideBySide
+                ? 'grid grid-cols-1 grid-rows-2 sm:grid-cols-2 sm:grid-rows-1 gap-1 bg-border-hairline'
+                : 'bg-surface-muted'
+            }`}
           >
-            {/* biome-ignore lint/a11y/useSemanticElements: Leaflet map container div exposes ARIA region landmark */}
             <div
-              ref={mapContainerRef}
-              data-testid="historic-map-canvas"
-              role="region"
-              aria-label="Interactive corridor map canvas centred on 962 Leek Road"
-              className="w-full h-full relative z-10"
-            />
+              className={
+                isSideBySide
+                  ? 'relative w-full h-full min-h-0'
+                  : 'relative w-full h-[clamp(360px,56svh,490px)] sm:h-[520px] md:h-[560px] min-h-0'
+              }
+            >
+              {/* biome-ignore lint/a11y/useSemanticElements: Leaflet map container div exposes ARIA region landmark */}
+              <div
+                ref={mapContainerRef}
+                data-testid="historic-map-canvas"
+                role="region"
+                aria-label={
+                  isSideBySide
+                    ? `Left comparison map pane showing ${activeHistoricBadgeLabel}`
+                    : 'Interactive corridor map canvas centred on 962 Leek Road'
+                }
+                className="w-full h-full relative z-10"
+              />
+              {isSideBySide && (
+                <span
+                  data-testid="side-by-side-left-badge"
+                  className="pointer-events-none absolute top-2 right-2 z-20 px-2.5 py-1 rounded-full bg-ink-primary/85 text-white text-[11px] font-mono-ref font-semibold shadow-card"
+                >
+                  Left: {activeHistoricBadgeLabel}
+                </span>
+              )}
+            </div>
+
+            {isSideBySide && (
+              <div className="relative w-full h-full min-h-0">
+                {/* biome-ignore lint/a11y/useSemanticElements: Secondary Leaflet comparison pane exposes ARIA region landmark */}
+                <div
+                  ref={rightMapContainerRef}
+                  data-testid="historic-map-canvas-right"
+                  role="region"
+                  aria-label={`Right comparison map pane showing ${activeBaseBadgeLabel}`}
+                  className="w-full h-full relative z-10"
+                />
+                <span
+                  data-testid="side-by-side-right-badge"
+                  className="pointer-events-none absolute top-2 right-2 z-20 px-2.5 py-1 rounded-full bg-blue-brick/90 text-white text-[11px] font-mono-ref font-semibold shadow-card"
+                >
+                  Right: {activeBaseBadgeLabel}
+                </span>
+              </div>
+            )}
 
             {/* Draggable Split-Screen Time-Travel Curtain Overlay with dynamic layer labels */}
             {comparisonMode === 'split' && (
@@ -5335,14 +5726,69 @@ function HistoricMapTab({
 
                   {/* Inline Secondary Actions inside Scrollable Narrative Body */}
                   <div className="flex flex-wrap items-center gap-1.5 pt-0.5">
+                    {audioTour?.speechAvailable &&
+                      (() => {
+                        const isThisStopPlaying = activeTourStopStory
+                          ? audioTour.activeStory?.id === activeTourStopStory.id &&
+                            audioTour.isPlaying &&
+                            !audioTour.isPaused
+                          : audioTour.activeGuidedStop?.stopId === activeTourStop.id &&
+                            audioTour.isPlaying &&
+                            !audioTour.isPaused;
+                        const isThisStopActive = activeTourStopStory
+                          ? audioTour.activeStory?.id === activeTourStopStory.id &&
+                            audioTour.isPlaying
+                          : audioTour.activeGuidedStop?.stopId === activeTourStop.id &&
+                            audioTour.isPlaying;
+                        return (
+                          <button
+                            type="button"
+                            data-testid="guided-tour-listen-btn"
+                            aria-pressed={isThisStopActive}
+                            onClick={() => {
+                              if (isThisStopActive) {
+                                audioTour.toggleMiniPlayPause();
+                                return;
+                              }
+                              audioTour.setAutoAdvance(true);
+                              if (activeTourStopStory) {
+                                const trailQueue = getStoriesForAdventure(
+                                  activeTourStopStory.adventureId
+                                ).map((s) => s.id);
+                                audioTour.playStory(activeTourStopStory, trailQueue);
+                              } else {
+                                void audioTour.playGuidedStop(activeTour.id, activeTourStop.id);
+                              }
+                            }}
+                            className={`inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[36px] rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
+                              isThisStopActive
+                                ? 'bg-ink-primary text-white hover:bg-potteries-brick'
+                                : 'bg-potteries-brick text-white hover:bg-potteries-brick-hover'
+                            }`}
+                          >
+                            {isThisStopPlaying ? (
+                              <Pause className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                            ) : (
+                              <Volume2 className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                            )}
+                            <span>
+                              {isThisStopPlaying
+                                ? 'Pause Audio'
+                                : isThisStopActive
+                                  ? 'Resume Audio'
+                                  : 'Listen'}
+                            </span>
+                          </button>
+                        );
+                      })()}
                     {activeTourStopStory && onOpenStory && (
                       <button
                         type="button"
                         onClick={() => onOpenStory(activeTourStopStory, ENRICHED_LOCAL_STORIES)}
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[36px] rounded-lg bg-potteries-brick text-white hover:bg-potteries-brick-hover text-xs font-semibold transition-colors cursor-pointer"
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[36px] rounded-lg bg-paper-bg text-potteries-brick border border-potteries-brick/40 hover:bg-white text-xs font-semibold transition-colors cursor-pointer"
                       >
                         <BookOpen className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                        <span>Read &amp; Listen</span>
+                        <span>Read Story</span>
                       </button>
                     )}
                     <button
@@ -5839,7 +6285,15 @@ function HistoricMapTab({
                             <span className="sr-only"> (opens in new tab)</span>
                           </a>
                           <a
-                            href={buildNlsSideBySideUrl(selectedLandmark.lat, selectedLandmark.lon)}
+                            href={buildNlsSideBySideUrl(
+                              selectedLandmark.lat,
+                              selectedLandmark.lon,
+                              {
+                                zoom: mapInstanceRef.current?.getZoom?.() ?? 17,
+                                leftLayerId: historicLayerId,
+                                rightLayerId: baseLayerId,
+                              }
+                            )}
                             target="_blank"
                             rel="noopener noreferrer"
                             className="relative inline-flex items-center justify-between px-2.5 py-2 rounded-lg bg-paper-bg border border-control-border text-blue-brick hover:border-blue-brick font-medium"

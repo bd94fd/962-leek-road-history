@@ -1,11 +1,18 @@
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
-import { Compass, Grid2x2, MapPin, X } from 'lucide-react';
+import { Compass, Grid2x2, Layers, MapPin, Sparkles, X } from 'lucide-react';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { ARCHIVAL_PALETTE, MAP_DOMAIN_ACCENTS } from '../constants/archivalPalette';
 import { CORRIDOR_CENTER } from '../data/corridorCenter';
 import { LANDMARK_INDEX, type LandmarkIndexEntry } from '../data/landmarkIndex';
+import { HISTORIC_OVERLAYS, type HistoricOverlayLayer } from '../data/mapData';
 import type { GalleryItem } from '../data/types';
-import { LANDMARKS_BY_GALLERY_FILE } from '../utils/galleryFilters';
+import { type GalleryEraFacet, LANDMARKS_BY_GALLERY_FILE } from '../utils/galleryFilters';
+import {
+  type MountedManagedLayerHandle,
+  mountManagedMapLayer,
+  suggestLayerForGalleryFilter,
+} from '../utils/leafletLayerHelper';
 import {
   clusterProjectedPins,
   computeSpiderfyPositions,
@@ -18,6 +25,8 @@ import { ResponsivePicture } from './ResponsivePicture';
 
 export interface GalleryMapViewProps {
   items: readonly GalleryItem[];
+  eraFacet?: GalleryEraFacet;
+  selectedDecade?: string;
   onSelectImage: (item: GalleryItem, contextItems: GalleryItem[]) => void;
   onJumpToMap?: (landmarkId: string) => void;
   onSwitchToGrid: () => void;
@@ -44,8 +53,8 @@ function formatClusterLabel(landmarkCount: number, plateCount: number): string {
 }
 
 function createPinIcon(count: number, isSelected: boolean): L.DivIcon {
-  const bg = isSelected ? '#A63D2F' : '#1F4E5F';
-  const ring = isSelected ? '0 0 0 3px rgba(166,61,47,0.28)' : '0 2px 6px rgba(0,0,0,0.28)';
+  const bg = isSelected ? ARCHIVAL_PALETTE.potteriesBrick : MAP_DOMAIN_ACCENTS.canalTeal;
+  const ring = isSelected ? '0 0 0 3px rgba(155,61,38,0.28)' : '0 2px 6px rgba(0,0,0,0.28)';
   const label = count > 1 ? String(count) : '•';
   return L.divIcon({
     className: 'gallery-map-pin-icon',
@@ -56,8 +65,8 @@ function createPinIcon(count: number, isSelected: boolean): L.DivIcon {
 }
 
 function createClusterIcon(plateCount: number, hasSelected: boolean): L.DivIcon {
-  const bg = hasSelected ? '#A63D2F' : '#1F4E5F';
-  const outerRing = hasSelected ? 'rgba(166,61,47,0.28)' : 'rgba(31,78,95,0.24)';
+  const bg = hasSelected ? ARCHIVAL_PALETTE.potteriesBrick : MAP_DOMAIN_ACCENTS.canalTeal;
+  const outerRing = hasSelected ? 'rgba(155,61,38,0.28)' : 'rgba(31,78,95,0.24)';
   const size = plateCount >= 100 ? 44 : 38;
   const anchor = size / 2;
   return L.divIcon({
@@ -84,12 +93,16 @@ function syncGalleryMarkerA11y(
 
 export default function GalleryMapView({
   items,
+  eraFacet = 'All',
+  selectedDecade = 'All',
   onSelectImage,
   onJumpToMap,
   onSwitchToGrid,
 }: GalleryMapViewProps) {
   const mapContainerRef = useRef<HTMLDivElement | null>(null);
   const mapRef = useRef<L.Map | null>(null);
+  const baseLayerHandleRef = useRef<MountedManagedLayerHandle | null>(null);
+  const historicLayerHandleRef = useRef<MountedManagedLayerHandle | null>(null);
   const markersLayerRef = useRef<L.LayerGroup | null>(null);
   const spiderfyLayerRef = useRef<L.LayerGroup | null>(null);
   const markerByIdRef = useRef<Map<string, L.Marker>>(new Map());
@@ -114,6 +127,36 @@ export default function GalleryMapView({
     mapZoomRef.current = mapZoom;
   }
   const [expandedClusterId, setExpandedClusterId] = useState<string | null>(null);
+  const [baseLayerId, setBaseLayerId] = useState<'osm' | 'esri-aerial'>('osm');
+  const [historicLayerId, setHistoricLayerId] = useState<HistoricOverlayLayer['id'] | null>(null);
+  const [historicOpacity, setHistoricOpacity] = useState(80);
+  const [layersPanelOpen, setLayersPanelOpen] = useState(false);
+  const [manualLayerChosen, setManualLayerChosen] = useState(false);
+  const [dismissedSuggestionKey, setDismissedSuggestionKey] = useState<string | null>(null);
+  const [historicFallbackActive, setHistoricFallbackActive] = useState(false);
+
+  const eraSuggestion = useMemo(
+    () => suggestLayerForGalleryFilter(eraFacet, selectedDecade),
+    [eraFacet, selectedDecade]
+  );
+  const suggestionKey = eraSuggestion
+    ? `${eraFacet}:${selectedDecade}:${eraSuggestion.layerId}`
+    : null;
+  const showEraSuggestion = Boolean(
+    eraSuggestion &&
+      !manualLayerChosen &&
+      (eraSuggestion.kind === 'historic'
+        ? historicLayerId !== eraSuggestion.layerId
+        : baseLayerId !== eraSuggestion.layerId) &&
+      dismissedSuggestionKey !== suggestionKey
+  );
+  const activeHistoricMeta = useMemo(
+    () =>
+      historicLayerId
+        ? (HISTORIC_OVERLAYS.find((layer) => layer.id === historicLayerId) ?? null)
+        : null,
+    [historicLayerId]
+  );
 
   const { groups, mappedPlateCount, unmappedPlateCount } = useMemo(() => {
     const grouped = new Map<string, GalleryItem[]>();
@@ -225,10 +268,12 @@ export default function GalleryMapView({
       scrollWheelZoom: false,
     });
 
-    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-      attribution: '&copy; OpenStreetMap contributors',
-      maxZoom: 19,
-    }).addTo(map);
+    if (typeof map.createPane === 'function') {
+      const basePane = map.createPane('galleryBasePane');
+      if (basePane) basePane.style.zIndex = '200';
+      const historicPane = map.createPane('galleryHistoricPane');
+      if (historicPane) historicPane.style.zIndex = '250';
+    }
 
     const spiderfyGroup = L.layerGroup().addTo(map);
     const layerGroup = L.layerGroup().addTo(map);
@@ -245,6 +290,10 @@ export default function GalleryMapView({
 
     return () => {
       map.off('zoomend', handleZoomEnd);
+      baseLayerHandleRef.current?.remove();
+      baseLayerHandleRef.current = null;
+      historicLayerHandleRef.current?.remove();
+      historicLayerHandleRef.current = null;
       markerByIdRef.current.clear();
       clusterMetaByIdRef.current.clear();
       map.remove();
@@ -253,6 +302,59 @@ export default function GalleryMapView({
       spiderfyLayerRef.current = null;
     };
   }, []);
+
+  // Mount or swap base map layer (Modern Streets vs Modern Aerial)
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map) return;
+    baseLayerHandleRef.current?.remove();
+    const pane =
+      typeof map.getPane === 'function' && map.getPane('galleryBasePane')
+        ? 'galleryBasePane'
+        : undefined;
+    baseLayerHandleRef.current = mountManagedMapLayer(baseLayerId, {
+      map,
+      pane,
+      opacity: 1,
+    });
+    return () => {
+      baseLayerHandleRef.current?.remove();
+      baseLayerHandleRef.current = null;
+    };
+  }, [baseLayerId]);
+
+  const historicOpacityRef = useRef(historicOpacity);
+  historicOpacityRef.current = historicOpacity;
+
+  // Mount or swap optional historic OS / Britain From Above / Tithe overlay
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map) return;
+    historicLayerHandleRef.current?.remove();
+    historicLayerHandleRef.current = null;
+    setHistoricFallbackActive(false);
+    if (!historicLayerId) return;
+
+    const pane =
+      typeof map.getPane === 'function' && map.getPane('galleryHistoricPane')
+        ? 'galleryHistoricPane'
+        : undefined;
+    historicLayerHandleRef.current = mountManagedMapLayer(historicLayerId, {
+      map,
+      pane,
+      opacity: historicOpacityRef.current / 100,
+      onFallbackToLocal: () => setHistoricFallbackActive(true),
+    });
+    return () => {
+      historicLayerHandleRef.current?.remove();
+      historicLayerHandleRef.current = null;
+    };
+  }, [historicLayerId]);
+
+  // Update historic overlay opacity in place without remounting tiles
+  useEffect(() => {
+    historicLayerHandleRef.current?.setOpacity(historicOpacity / 100);
+  }, [historicOpacity]);
 
   // Auto-fit bounds whenever filtered groups change
   useEffect(() => {
@@ -374,7 +476,7 @@ export default function GalleryMapView({
               [fannedLatLng.lat, fannedLatLng.lng],
             ],
             {
-              color: '#57524C',
+              color: ARCHIVAL_PALETTE.inkSecondary,
               weight: 1.5,
               dashArray,
               opacity: 0.8,
@@ -523,17 +625,191 @@ export default function GalleryMapView({
             </span>
           )}
         </div>
-        {unmappedPlateCount > 0 && (
+        <div className="flex flex-wrap items-center gap-2 shrink-0">
           <button
             type="button"
-            onClick={onSwitchToGrid}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[44px] sm:min-h-[34px] rounded-lg bg-paper-bg border border-control-border text-xs font-semibold text-ink-primary hover:bg-surface-muted cursor-pointer transition-colors"
+            data-testid="gallery-map-layers-toggle"
+            aria-expanded={layersPanelOpen}
+            aria-controls="gallery-map-layers-panel"
+            onClick={() => setLayersPanelOpen((prev) => !prev)}
+            className={`inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[44px] sm:min-h-[34px] rounded-lg border text-xs font-semibold cursor-pointer transition-colors ${
+              layersPanelOpen || historicLayerId !== null || baseLayerId === 'esri-aerial'
+                ? 'bg-potteries-brick text-white border-potteries-brick'
+                : 'bg-paper-bg border-control-border text-ink-primary hover:bg-surface-muted'
+            }`}
           >
-            <Grid2x2 className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-            <span>View all in All Plates</span>
+            <Layers className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+            <span>
+              {activeHistoricMeta ? `Layers · ${activeHistoricMeta.era}` : 'Historic Layers'}
+            </span>
           </button>
-        )}
+          {unmappedPlateCount > 0 && (
+            <button
+              type="button"
+              onClick={onSwitchToGrid}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[44px] sm:min-h-[34px] rounded-lg bg-paper-bg border border-control-border text-xs font-semibold text-ink-primary hover:bg-surface-muted cursor-pointer transition-colors"
+            >
+              <Grid2x2 className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+              <span>View all in All Plates</span>
+            </button>
+          )}
+        </div>
       </div>
+
+      {/* Dismissible one-click era suggestion chip matching active gallery era/decade filter */}
+      {showEraSuggestion && eraSuggestion && (
+        <div
+          data-testid="gallery-map-era-suggestion"
+          className="flex flex-wrap items-center justify-between gap-2 rounded-2xl bg-[#FDF6E7] border border-[#E7D09D] px-3.5 py-2 text-xs text-ink-primary"
+        >
+          <span className="inline-flex items-center gap-1.5 font-medium">
+            <Sparkles className="w-3.5 h-3.5 text-[#7A5311] shrink-0" aria-hidden="true" />
+            <span>
+              {eraSuggestion.reason} — overlay <strong>{eraSuggestion.label}</strong>?
+            </span>
+          </span>
+          <div className="flex items-center gap-1.5 shrink-0">
+            <button
+              type="button"
+              onClick={() => {
+                if (eraSuggestion.kind === 'base') {
+                  setBaseLayerId(eraSuggestion.layerId as 'osm' | 'esri-aerial');
+                  setHistoricLayerId(null);
+                } else {
+                  setHistoricLayerId(eraSuggestion.layerId as HistoricOverlayLayer['id']);
+                }
+                setManualLayerChosen(true);
+              }}
+              className="px-3 py-1.5 min-h-[36px] rounded-lg bg-potteries-brick text-white hover:bg-potteries-brick-hover font-semibold cursor-pointer transition-colors"
+            >
+              Overlay {eraSuggestion.label}
+            </button>
+            <button
+              type="button"
+              aria-label="Dismiss map era suggestion"
+              onClick={() => setDismissedSuggestionKey(suggestionKey)}
+              className="inline-flex items-center justify-center min-w-[36px] min-h-[36px] rounded-lg text-ink-secondary hover:bg-white/70 hover:text-ink-primary cursor-pointer transition-colors"
+            >
+              <X className="w-3.5 h-3.5" aria-hidden="true" />
+            </button>
+          </div>
+        </div>
+      )}
+
+      {/* Collapsible Historic Layers control panel */}
+      {layersPanelOpen && (
+        <div
+          id="gallery-map-layers-panel"
+          data-testid="gallery-map-layers-panel"
+          className="popover-reveal rounded-2xl bg-white border border-control-border p-3.5 shadow-card space-y-3"
+        >
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            {/* biome-ignore lint/a11y/useSemanticElements: segmented base map toggle uses ARIA group */}
+            <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label="Base map">
+              <span className="text-[11px] font-mono-ref uppercase tracking-wider text-ink-secondary mr-1">
+                Base:
+              </span>
+              {(
+                [
+                  { id: 'osm', label: 'Modern Streets' },
+                  { id: 'esri-aerial', label: 'Modern Aerial' },
+                ] as const
+              ).map((baseOption) => {
+                const active = baseLayerId === baseOption.id;
+                return (
+                  <button
+                    key={baseOption.id}
+                    type="button"
+                    aria-pressed={active}
+                    onClick={() => setBaseLayerId(baseOption.id)}
+                    className={`px-3 py-1.5 min-h-[44px] sm:min-h-[32px] rounded-lg text-xs font-semibold border cursor-pointer transition-colors ${
+                      active
+                        ? 'bg-ink-primary text-white border-ink-primary'
+                        : 'bg-paper-bg text-ink-primary border-control-border hover:bg-surface-muted'
+                    }`}
+                  >
+                    {baseOption.label}
+                  </button>
+                );
+              })}
+            </div>
+
+            {historicLayerId && (
+              <label className="inline-flex items-center gap-2 text-xs font-mono-ref text-ink-secondary min-h-[36px]">
+                <span>Opacity</span>
+                <input
+                  type="range"
+                  min={0}
+                  max={100}
+                  step={5}
+                  value={historicOpacity}
+                  aria-label="Historic overlay opacity"
+                  onChange={(e) => setHistoricOpacity(Number(e.target.value))}
+                  className="w-28 accent-potteries-brick cursor-pointer"
+                />
+                <span className="w-9 text-right tabular-nums font-semibold text-ink-primary">
+                  {historicOpacity}%
+                </span>
+              </label>
+            )}
+          </div>
+
+          <div className="space-y-1.5">
+            <span className="block text-[11px] font-mono-ref uppercase tracking-wider text-ink-secondary">
+              Historic Overlay (NLS OS · Britain From Above · Tithe)
+            </span>
+            {/* biome-ignore lint/a11y/useSemanticElements: historic overlay selector uses ARIA group */}
+            <div className="flex flex-wrap gap-1.5" role="group" aria-label="Historic map overlay">
+              <button
+                type="button"
+                aria-pressed={historicLayerId === null}
+                onClick={() => {
+                  setHistoricLayerId(null);
+                  setManualLayerChosen(true);
+                }}
+                className={`px-2.5 py-1.5 min-h-[44px] sm:min-h-[32px] rounded-lg text-xs font-semibold border cursor-pointer transition-colors ${
+                  historicLayerId === null
+                    ? 'bg-potteries-brick text-white border-potteries-brick'
+                    : 'bg-paper-bg text-ink-primary border-control-border hover:bg-surface-muted'
+                }`}
+              >
+                None
+              </button>
+              {HISTORIC_OVERLAYS.map((layer) => {
+                const active = historicLayerId === layer.id;
+                return (
+                  <button
+                    key={layer.id}
+                    type="button"
+                    aria-pressed={active}
+                    onClick={() => {
+                      setHistoricLayerId(layer.id);
+                      setManualLayerChosen(true);
+                    }}
+                    className={`px-2.5 py-1.5 min-h-[44px] sm:min-h-[32px] rounded-lg text-xs font-semibold border cursor-pointer transition-colors ${
+                      active
+                        ? 'bg-potteries-brick text-white border-potteries-brick'
+                        : 'bg-paper-bg text-ink-primary border-control-border hover:bg-surface-muted'
+                    }`}
+                  >
+                    <span>{layer.era}</span>
+                    <span className="hidden sm:inline font-normal opacity-85">
+                      {' '}
+                      · {layer.shortLabel}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+            {historicFallbackActive && activeHistoricMeta && (
+              <p className="text-[11px] font-mono-ref text-ink-secondary">
+                Showing bundled local archival map plate for {activeHistoricMeta.label} (offline
+                tile fallback).
+              </p>
+            )}
+          </div>
+        </div>
+      )}
 
       {groups.length === 0 && (
         <div className="rounded-2xl bg-white border border-border-hairline p-8 text-center space-y-3 shadow-card">

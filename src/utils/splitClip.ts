@@ -70,7 +70,7 @@ export function setHistoricLayerOpacity(
   }
 }
 
-export type ComparisonMode = 'fade' | 'split' | 'spyglass';
+export type ComparisonMode = 'fade' | 'split' | 'spyglass' | 'side-by-side';
 
 export interface SpyglassLensCoords {
   /** Lens center X in map container pixels */

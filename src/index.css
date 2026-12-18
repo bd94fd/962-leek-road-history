@@ -264,6 +264,20 @@ dialog.lightbox-dialog[open]::backdrop {
   animation: archive-popover-in var(--motion-duration-fast) var(--motion-ease-editorial) both;
 }
 
+.popover-reveal-up {
+  animation: archive-popover-up-in var(--motion-duration-fast) var(--motion-ease-editorial) both;
+}
+
+.sheet-reveal {
+  animation: archive-sheet-in var(--motion-duration-modal) var(--motion-ease-editorial) both;
+}
+
+@media (min-width: 640px) {
+  .sm\:popover-reveal {
+    animation: archive-popover-in var(--motion-duration-fast) var(--motion-ease-editorial) both;
+  }
+}
+
 .drawer-reveal {
   animation: archive-drawer-in var(--motion-duration-modal) var(--motion-ease-editorial) both;
 }
@@ -304,6 +318,28 @@ dialog.lightbox-dialog[open]::backdrop {
   from {
     opacity: 0;
     transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes archive-popover-up-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes archive-sheet-in {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
   }
   to {
     opacity: 1;
@@ -398,6 +434,9 @@ dialog.lightbox-dialog[open]::backdrop {
 
   .view-reveal,
   .popover-reveal,
+  .popover-reveal-up,
+  .sheet-reveal,
+  .sm\:popover-reveal,
   .drawer-reveal,
   .backdrop-reveal,
   .miniplayer-reveal,
@@ -491,6 +530,12 @@ dialog.lightbox-dialog[open]::backdrop {
   .print-avoid-break {
     /* biome-ignore lint/complexity/noImportantStyles: print stylesheet must strip box shadows */
     box-shadow: none !important;
+    break-inside: avoid;
+  }
+
+  .printable-corridor-map {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
     break-inside: avoid;
   }
 

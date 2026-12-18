@@ -12,6 +12,8 @@ import {
   LinkHorizontal,
   MapPin,
   RotateCcw,
+  RotateCw,
+  SlidersHorizontal,
   TriangleExclamationPoint,
   X,
   ZoomIn,
@@ -39,15 +41,23 @@ import {
 } from '../utils/citationFormat';
 import { LANDMARKS_BY_GALLERY_FILE } from '../utils/galleryFilters';
 import { buildHashState } from '../utils/hashState';
-import { getLightboxZoomAction } from '../utils/keyboardShortcuts';
+import { getLightboxZoomAction, isLightboxRotateShortcut } from '../utils/keyboardShortcuts';
 import {
+  buildLightboxFilter,
+  buildLightboxTransform,
   clampLightboxPan,
   clampLightboxScale,
   getLightboxDownloadFilename,
   getLightboxDownloadUrl,
+  LIGHTBOX_DEFAULT_BRIGHTNESS,
+  LIGHTBOX_DEFAULT_CONTRAST,
+  LIGHTBOX_MAX_FILTER,
   LIGHTBOX_MAX_SCALE,
+  LIGHTBOX_MIN_FILTER,
   LIGHTBOX_MIN_SCALE,
   type LightboxPan,
+  type LightboxRotation,
+  stepLightboxRotation,
   stepLightboxZoom,
 } from '../utils/lightboxViewport';
 import { useSavedCollection } from '../utils/savedCollection';
@@ -131,6 +141,12 @@ export const LightboxModal = memo(function LightboxModal({
 
   const [scale, setScale] = useState(1);
   const [pan, setPan] = useState<LightboxPan>({ x: 0, y: 0 });
+  const [rotation, setRotation] = useState<LightboxRotation>(0);
+  const rotationRef = useRef<LightboxRotation>(0);
+  const [brightness, setBrightness] = useState<number>(LIGHTBOX_DEFAULT_BRIGHTNESS);
+  const [contrast, setContrast] = useState<number>(LIGHTBOX_DEFAULT_CONTRAST);
+  const [inverted, setInverted] = useState(false);
+  const [adjustPanelOpen, setAdjustPanelOpen] = useState(false);
   const [isDragging, setIsDragging] = useState(false);
   const [loadedFile, setLoadedFile] = useState<string | null>(null);
   const [failedFile, setFailedFile] = useState<string | null>(null);
@@ -177,7 +193,7 @@ export const LightboxModal = memo(function LightboxModal({
   const applyPanDomTransform = useCallback((nextPan: LightboxPan, activeScale: number) => {
     const wrapper = transformWrapperRef.current;
     if (wrapper) {
-      wrapper.style.transform = `translate3d(${nextPan.x}px, ${nextPan.y}px, 0) scale(${activeScale})`;
+      wrapper.style.transform = buildLightboxTransform(nextPan, activeScale, rotationRef.current);
     }
   }, []);
 
@@ -193,12 +209,33 @@ export const LightboxModal = memo(function LightboxModal({
     }
   }, [pan]);
 
+  const resetAdjustments = useCallback(() => {
+    rotationRef.current = 0;
+    setRotation(0);
+    setBrightness(LIGHTBOX_DEFAULT_BRIGHTNESS);
+    setContrast(LIGHTBOX_DEFAULT_CONTRAST);
+    setInverted(false);
+  }, []);
+
+  const rotateBy = useCallback(() => {
+    setRotation((prev) => {
+      const next = stepLightboxRotation(prev);
+      rotationRef.current = next;
+      return next;
+    });
+  }, []);
+
   const resetViewport = useCallback(() => {
     cancelPendingPanFrame();
     pendingPanRef.current = { x: 0, y: 0 };
+    rotationRef.current = 0;
     applyPanDomTransform({ x: 0, y: 0 }, 1);
     setScale(1);
     setPan({ x: 0, y: 0 });
+    setRotation(0);
+    setBrightness(LIGHTBOX_DEFAULT_BRIGHTNESS);
+    setContrast(LIGHTBOX_DEFAULT_CONTRAST);
+    setInverted(false);
     setIsDragging(false);
     dragOriginRef.current = null;
   }, [applyPanDomTransform, cancelPendingPanFrame]);
@@ -386,6 +423,13 @@ export const LightboxModal = memo(function LightboxModal({
         return;
       }
 
+      const rotateAction = isLightboxRotateShortcut(event, isZoomControlFocused);
+      if (rotateAction) {
+        event.preventDefault();
+        rotateBy();
+        return;
+      }
+
       if (zoomed && !event.shiftKey) {
         const stage = stageRef.current;
         const w = stage?.clientWidth || 800;
@@ -485,6 +529,7 @@ export const LightboxModal = memo(function LightboxModal({
     onClose,
     applyScale,
     resetViewport,
+    rotateBy,
   ]);
 
   const handleStageWheel = useCallback(
@@ -648,6 +693,12 @@ export const LightboxModal = memo(function LightboxModal({
       setCopiedLink(false);
       setCopiedCitation(false);
       setMobileDetailsOpen(false);
+      rotationRef.current = 0;
+      setRotation(0);
+      setBrightness(LIGHTBOX_DEFAULT_BRIGHTNESS);
+      setContrast(LIGHTBOX_DEFAULT_CONTRAST);
+      setInverted(false);
+      setAdjustPanelOpen(false);
     }
   }, [item?.file]);
 
@@ -693,6 +744,14 @@ export const LightboxModal = memo(function LightboxModal({
   const downloadFilename = getLightboxDownloadFilename(item);
   const comparisonMatch = findComparisonForFile(item.file) ?? null;
   const detailsVisible = !isMobileViewport || mobileDetailsOpen;
+  const plateFilterCss = isImageFailed
+    ? undefined
+    : buildLightboxFilter(brightness, contrast, inverted);
+  const hasFilterAdjustments =
+    brightness !== LIGHTBOX_DEFAULT_BRIGHTNESS ||
+    contrast !== LIGHTBOX_DEFAULT_CONTRAST ||
+    inverted;
+  const hasAnyAdjustment = hasFilterAdjustments || rotation !== 0;
 
   return (
     // biome-ignore lint/a11y/useKeyWithClickEvents: native <dialog> handles Escape via onCancel and document keydown; onClick closes on backdrop click
@@ -775,6 +834,41 @@ export const LightboxModal = memo(function LightboxModal({
               >
                 <ZoomIn className="w-4 h-4" aria-hidden="true" />
               </button>
+              <button
+                type="button"
+                data-testid="lightbox-rotate-btn"
+                onClick={() => rotateBy()}
+                aria-label={
+                  rotation === 0
+                    ? 'Rotate 90° clockwise'
+                    : `Rotate 90° clockwise (currently ${rotation}°)`
+                }
+                title="Rotate 90° (Alt+R)"
+                className={`inline-flex items-center justify-center gap-1 px-2 py-2 min-w-[44px] min-h-[44px] sm:min-w-[36px] sm:min-h-[36px] rounded text-xs font-mono-ref cursor-pointer transition-colors ${
+                  rotation !== 0
+                    ? 'bg-potteries-brick text-white'
+                    : 'text-paper-bg bg-white/10 hover:bg-white/20'
+                }`}
+              >
+                <RotateCw className="w-4 h-4" aria-hidden="true" />
+                {rotation !== 0 && <span className="hidden sm:inline">{rotation}°</span>}
+              </button>
+              <button
+                type="button"
+                data-testid="lightbox-adjust-toggle"
+                aria-expanded={adjustPanelOpen}
+                aria-controls="lightbox-adjust-bar"
+                aria-label="Adjust brightness, contrast, and invert"
+                onClick={() => setAdjustPanelOpen((prev) => !prev)}
+                className={`inline-flex items-center justify-center gap-1 px-2 sm:px-2.5 py-2 min-w-[44px] min-h-[44px] sm:min-w-[36px] sm:min-h-[36px] rounded text-xs font-mono-ref cursor-pointer transition-colors ${
+                  adjustPanelOpen || hasFilterAdjustments
+                    ? 'bg-potteries-brick text-white'
+                    : 'text-paper-bg bg-white/10 hover:bg-white/20'
+                }`}
+              >
+                <SlidersHorizontal className="w-4 h-4" aria-hidden="true" />
+                <span className="hidden md:inline">Adjust</span>
+              </button>
             </div>
 
             {!isMobileViewport && (
@@ -832,6 +926,65 @@ export const LightboxModal = memo(function LightboxModal({
             </button>
           </div>
         </div>
+
+        {/* Collapsible darkroom adjustment bar (brightness, contrast, invert, reset) */}
+        {adjustPanelOpen && (
+          <div
+            id="lightbox-adjust-bar"
+            data-testid="lightbox-adjust-bar"
+            className="shrink-0 flex flex-wrap items-center gap-x-4 gap-y-2 px-3 sm:px-4 py-2 bg-[#1A1816] border-b border-white/15 text-xs font-mono-ref text-paper-bg"
+          >
+            <label className="inline-flex items-center gap-2 min-h-[36px]">
+              <span className="text-border-hairline">Brightness</span>
+              <input
+                type="range"
+                min={LIGHTBOX_MIN_FILTER}
+                max={LIGHTBOX_MAX_FILTER}
+                step={5}
+                value={brightness}
+                aria-label="Brightness"
+                onChange={(e) => setBrightness(Number(e.target.value))}
+                className="w-24 sm:w-28 accent-potteries-brick cursor-pointer"
+              />
+              <span className="w-10 text-right tabular-nums text-white">{brightness}%</span>
+            </label>
+            <label className="inline-flex items-center gap-2 min-h-[36px]">
+              <span className="text-border-hairline">Contrast</span>
+              <input
+                type="range"
+                min={LIGHTBOX_MIN_FILTER}
+                max={LIGHTBOX_MAX_FILTER}
+                step={5}
+                value={contrast}
+                aria-label="Contrast"
+                onChange={(e) => setContrast(Number(e.target.value))}
+                className="w-24 sm:w-28 accent-potteries-brick cursor-pointer"
+              />
+              <span className="w-10 text-right tabular-nums text-white">{contrast}%</span>
+            </label>
+            <button
+              type="button"
+              aria-pressed={inverted}
+              onClick={() => setInverted((prev) => !prev)}
+              className={`inline-flex items-center px-2.5 py-1.5 min-h-[36px] rounded text-xs font-mono-ref cursor-pointer transition-colors ${
+                inverted
+                  ? 'bg-potteries-brick text-white'
+                  : 'bg-white/10 text-paper-bg hover:bg-white/20'
+              }`}
+            >
+              Invert
+            </button>
+            <button
+              type="button"
+              disabled={!hasAnyAdjustment}
+              onClick={resetAdjustments}
+              className="inline-flex items-center gap-1 px-2.5 py-1.5 min-h-[36px] rounded text-xs font-mono-ref bg-white/10 text-paper-bg hover:bg-white/20 disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed transition-colors"
+            >
+              <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
+              <span>Reset</span>
+            </button>
+          </div>
+        )}
 
         {/* Stage wrapper with pinned flanking Previous/Next controls on sm+ */}
         <div className="relative flex-1 min-h-0 flex flex-col bg-black">
@@ -910,7 +1063,8 @@ export const LightboxModal = memo(function LightboxModal({
               data-testid="lightbox-transform-wrapper"
               className="m-auto shrink-0 w-full h-full flex items-center justify-center select-none"
               style={{
-                transform: `translate3d(${pan.x}px, ${pan.y}px, 0) scale(${scale})`,
+                transform: isImageFailed ? undefined : buildLightboxTransform(pan, scale, rotation),
+                filter: plateFilterCss,
                 transformOrigin: 'center center',
                 transition: isDragging ? 'none' : 'transform 140ms ease-out',
               }}
@@ -1204,11 +1358,11 @@ export const LightboxModal = memo(function LightboxModal({
               <span className="hidden sm:inline text-xs font-mono-ref text-border-hairline/80">
                 {zoomed
                   ? hasGalleryNav
-                    ? 'Alt + / - / 0 Zoom · Drag or Arrows Pan · Shift+←/→ Navigate · Esc Close'
-                    : 'Alt + / - / 0 Zoom · Drag or Arrows Pan · Esc Close'
+                    ? 'Alt + / - / 0 Zoom · Alt+R Rotate · Drag or Arrows Pan · Shift+←/→ Navigate · Esc Close'
+                    : 'Alt + / - / 0 Zoom · Alt+R Rotate · Drag or Arrows Pan · Esc Close'
                   : hasGalleryNav
-                    ? 'Alt + / - Zoom · ← / → Navigate · Esc Close'
-                    : 'Alt + / - Zoom · Esc Close'}
+                    ? 'Alt + / - Zoom · Alt+R Rotate · ← / → Navigate · Esc Close'
+                    : 'Alt + / - Zoom · Alt+R Rotate · Esc Close'}
               </span>
             </div>
 

@@ -276,18 +276,24 @@ function urlStateReducer(_prev: CanonicalUrlState, action: UrlStateAction): Cano
 function AudioTourMiniPlayerHost({
   hidden,
   onOpenStory,
+  onOpenGuidedStop,
 }: {
   hidden: boolean;
   onOpenStory: (storyId: string, queueStoryIds: readonly string[]) => void;
+  onOpenGuidedStop: (tourId: string, stopId: string, landmarkId?: string) => void;
 }) {
   const audioTour = useAudioTourOptional();
-  if (hidden || !audioTour?.activeStory || (!audioTour.isPlaying && !audioTour.speechError)) {
+  if (
+    hidden ||
+    (!audioTour?.activeStory && !audioTour?.activeGuidedStop) ||
+    (!audioTour.isPlaying && !audioTour.speechError)
+  ) {
     return null;
   }
   const AudioTourMiniPlayer = audioTourMiniPlayerLazy.getComponent();
   return (
     <Suspense fallback={null}>
-      <AudioTourMiniPlayer onOpenStory={onOpenStory} />
+      <AudioTourMiniPlayer onOpenStory={onOpenStory} onOpenGuidedStop={onOpenGuidedStop} />
     </Suspense>
   );
 }
@@ -2286,6 +2292,12 @@ export default function App() {
               <AudioTourMiniPlayerHost
                 hidden={isPrinting || Boolean(storyReaderState)}
                 onOpenStory={openStoryReader}
+                onOpenGuidedStop={(tourId, _stopId, landmarkId) => {
+                  handleStartGuidedWalk(tourId);
+                  if (landmarkId) {
+                    handleJumpToMapLandmark(landmarkId);
+                  }
+                }}
               />
             </TabErrorBoundary>
 

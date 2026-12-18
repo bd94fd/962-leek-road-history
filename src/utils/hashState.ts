@@ -34,7 +34,7 @@ export type TabId =
 export type HashMapLayerId = CanonicalMapLayerId;
 export type HashBaseLayerId = HashMapLayerId;
 export type HashHistoricLayerId = HashMapLayerId;
-export type HashComparisonMode = 'fade' | 'split' | 'spyglass';
+export type HashComparisonMode = 'fade' | 'split' | 'spyglass' | 'side-by-side';
 export type HashTileMode = 'live' | 'local';
 export type HashWmsId = CanonicalWmsId;
 export type HashPinFilter = CanonicalPinFilterId;
@@ -389,7 +389,12 @@ function parseMapParamsWithDiagnostics(
 
   const rawMode = params.get('mapMode') ?? params.get('mode');
   if (rawMode !== null) {
-    if (rawMode === 'split' || rawMode === 'fade' || rawMode === 'spyglass') {
+    if (
+      rawMode === 'split' ||
+      rawMode === 'fade' ||
+      rawMode === 'spyglass' ||
+      rawMode === 'side-by-side'
+    ) {
       result.comparisonMode = rawMode;
       hasAny = true;
     } else if (rawMode.trim() !== '') {
@@ -1064,6 +1069,7 @@ export function buildHashState(state: ArchiveUrlState): string {
         (mapParams.opacity !== undefined && mapParams.opacity !== DEFAULT_HISTORIC_OPACITY) ||
         mapParams.comparisonMode === 'split' ||
         mapParams.comparisonMode === 'spyglass' ||
+        mapParams.comparisonMode === 'side-by-side' ||
         (mapParams.splitPercent !== undefined &&
           mapParams.splitPercent !== DEFAULT_SPLIT_PERCENT) ||
         mapParams.showAerialViews === true ||
@@ -1197,7 +1203,11 @@ export function buildHashState(state: ArchiveUrlState): string {
     if (mapParams.opacity !== undefined && mapParams.opacity !== DEFAULT_HISTORIC_OPACITY) {
       params.set('opacity', String(Math.round(mapParams.opacity)));
     }
-    if (mapParams.comparisonMode === 'split' || mapParams.comparisonMode === 'spyglass') {
+    if (
+      mapParams.comparisonMode === 'split' ||
+      mapParams.comparisonMode === 'spyglass' ||
+      mapParams.comparisonMode === 'side-by-side'
+    ) {
       params.set('mode', mapParams.comparisonMode);
     }
     if (mapParams.splitPercent !== undefined && mapParams.splitPercent !== DEFAULT_SPLIT_PERCENT) {
