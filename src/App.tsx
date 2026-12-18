@@ -55,6 +55,7 @@ import {
 } from './utils/hashState';
 import { isEditableTarget, isGlobalSearchShortcut } from './utils/keyboardShortcuts';
 import { prefersReducedMotion } from './utils/motion';
+import { useOfflineTrailStatus } from './utils/offlineTrailStatus';
 import { useOnlineStatus } from './utils/onlineStatus';
 import { getSourceRecordId } from './utils/recordIds';
 import { createRetryableLazy } from './utils/retryableLazy';
@@ -1754,6 +1755,27 @@ export default function App() {
   }, [commitUrlState]);
 
   const isOnline = useOnlineStatus();
+  const offlineTrailStatus = useOfflineTrailStatus();
+  const { savedTrailCount } = offlineTrailStatus;
+  const [mapTileMode, setMapTileMode] = useState<'live' | 'local'>(() =>
+    isOnline ? 'live' : 'local'
+  );
+  const [forceLocalPlatesNonce, setForceLocalPlatesNonce] = useState(0);
+
+  const handleUseLocalMapPlates = useCallback(() => {
+    setMapTileMode('local');
+    setForceLocalPlatesNonce((prev) => prev + 1);
+  }, []);
+
+  const offlineBannerMessage =
+    savedTrailCount > 0
+      ? activeTab === 'map'
+        ? `You are offline. ${savedTrailCount} saved ${savedTrailCount === 1 ? 'trail' : 'trails'} and local archival OS plates remain ready.`
+        : `You are offline. ${savedTrailCount} saved ${savedTrailCount === 1 ? 'trail is' : 'trails are'} ready without mobile signal.`
+      : activeTab === 'map'
+        ? 'You are offline. No trails are saved for offline use yet; previously viewed pages and local archival OS plates remain available.'
+        : 'You are offline. No trails are saved for offline use yet; previously viewed pages and cached assets remain available.';
+  const showUseLocalPlatesAction = activeTab === 'map' && mapTileMode === 'live';
 
   return (
     <AudioTourShellProvider>
@@ -1915,7 +1937,13 @@ export default function App() {
               tabIndex={-1}
               className="flex-1 w-full max-w-[1200px] mx-auto px-3.5 sm:px-6 lg:px-8 py-5 sm:py-7 pb-24 md:pb-8 space-y-6 focus:outline-none"
             >
-              {!isPrinting && !isOnline && <OfflineStatusBanner />}
+              {!isPrinting && !isOnline && (
+                <OfflineStatusBanner
+                  message={offlineBannerMessage}
+                  actionLabel={showUseLocalPlatesAction ? 'Use Local Plates' : undefined}
+                  onAction={showUseLocalPlatesAction ? handleUseLocalMapPlates : undefined}
+                />
+              )}
               {!isPrinting && printError && (
                 <div
                   role="alert"
@@ -2036,6 +2064,7 @@ export default function App() {
                           onSelectAdventure={handleExploreTrailChange}
                           proximityFilter={exploreWalk}
                           onProximityFilterChange={handleExploreWalkChange}
+                          offlineTrailStatus={offlineTrailStatus}
                         />
                       </TabErrorBoundary>
                     </div>
@@ -2115,6 +2144,8 @@ export default function App() {
                             initialMapParams={mapParams}
                             onMapStateChange={handleMapStateChange}
                             onSelectLandmarkId={handleSelectMapLandmarkId}
+                            onTileModeChange={setMapTileMode}
+                            forceLocalPlatesNonce={forceLocalPlatesNonce}
                           />
                         </Suspense>
                       </TabErrorBoundary>

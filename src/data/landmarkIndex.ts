@@ -279,8 +279,6 @@ export const LANDMARK_INDEX: readonly LandmarkIndexEntry[] = [
       'commons_2013_werrington_road_bucknall_3569684.jpg',
       'commons_2022_ash_road_terrace_werrington_road_7515022.jpg',
       'commons_2009_bucknall_methodist_church_2449033.jpg',
-      'pasttrack_1916_werrington_windmill_postcard_48496.jpg',
-      'pasttrack_1944_windmill_hotel_werrington_postcard_48753.jpg',
     ],
   },
   {
@@ -628,7 +626,6 @@ export const LANDMARK_INDEX: readonly LandmarkIndexEntry[] = [
     lat: 53.023336,
     lon: -2.159926,
     imageFile: 'commons_2015_meakin_cricket_club_5078882.jpg',
-    secondaryImageFiles: ['pasttrack_1937_meakin_eagle_pottery_hanley_33292.jpg'],
   },
   {
     id: 'bucknall-china-works',
@@ -704,8 +701,6 @@ export const LANDMARK_INDEX: readonly LandmarkIndexEntry[] = [
       'crt_1971_bw200_1_18_16_milton_pottery_factory.jpg',
       'crt_1950s_r2768_caldon_canal_milton.jpg',
       'crt_1890_1947_bw109_1_2_6_caldon_sheet3_milton.png',
-      'pasttrack_1979_milton_queen_caldon_canal_17662.jpg',
-      'commons_1985_loading_johnsons_pottery_imperial_works_3318415.jpg',
       'potteries_1958_jackson_bros_milton_foundry.jpg',
       'potteries_1890_os_milton_overview.jpg',
       'potteries_1890_os_milton_caldon_trent.jpg',
@@ -738,7 +733,6 @@ export const LANDMARK_INDEX: readonly LandmarkIndexEntry[] = [
       'commons_2015_monsal_grove_northwood_5579831.jpg',
       'commons_2014_eaton_street_northwood_4279971.jpg',
       'bfa_1937_epw053359_broom_street_northwood.jpg',
-      'commons_1999_reclaimed_coal_spoil_heap_hanley_344864.jpg',
     ],
   },
   {
@@ -1019,10 +1013,6 @@ export const LANDMARK_INDEX: readonly LandmarkIndexEntry[] = [
       'potteries_1960s_bucknall_new_road_flats_2.jpg',
       'potteries_1960s_bucknall_new_road_flats_3.jpg',
       'potteries_1960s_bucknall_new_road_footbridge.jpg',
-      'commons_1970_bus_leaving_hanley_bus_station_7052508.jpg',
-      'commons_1982_bottle_kilns_dresden_mills_hanley_6437845.jpg',
-      'commons_1999_bridgewater_pottery_works_eastwood_344857.jpg',
-      'commons_1993_caldon_canal_hanley_3858.jpg',
     ],
   },
   {
@@ -1061,10 +1051,7 @@ export const LANDMARK_INDEX: readonly LandmarkIndexEntry[] = [
     lat: 53.0124,
     lon: -2.1338,
     imageFile: 'pasttrack_1964_adderley_green_bucknall_mineral_railway_38993.jpg',
-    secondaryImageFiles: [
-      'pasttrack_1964_mineral_railway_hall_hill_drive_bridge_39174.jpg',
-      'pasttrack_1950_1959_millfield_junction_adderley_green_21968.jpg',
-    ],
+    secondaryImageFiles: ['pasttrack_1964_mineral_railway_hall_hill_drive_bridge_39174.jpg'],
   },
   {
     id: 'bedford-street-locks-caldon-canal',
@@ -1079,17 +1066,7 @@ export const LANDMARK_INDEX: readonly LandmarkIndexEntry[] = [
       'commons_1993_potteries_boats_caldon_canal_604019.jpg',
       'pasttrack_1970_1972_caldon_canal_shelton_bar_17685.jpg',
       'pasttrack_1970_1972_caldon_canal_etruria_17686.jpg',
-      'pasttrack_1984_top_staircase_lock_caldon_canal_33643.jpg',
-      'commons_1978_etruria_bottom_lock_caldon_canal_4464810.jpg',
-      'commons_1978_bottom_chamber_etruria_locks_6996438.jpg',
-      'commons_1978_locks_1_and_2_caldon_canal_2464313.jpg',
       'commons_1981_bedford_street_staircase_caldon_canal_603944.jpg',
-      'commons_1986_shirleys_etruscan_bone_stone_mill_637717.jpg',
-      'commons_1993_etruria_caldon_canal_junction.jpg',
-      'commons_1999_canal_lock_etruria_344859.jpg',
-      'crt_1969_bw200_1_18_12_etruria_junction_1.jpg',
-      'crt_1969_bw200_1_18_12_etruria_junction_2.jpg',
-      'crt_1969_bw200_1_52_1_43_etruria_staircase_locks.jpg',
     ],
   },
   {
@@ -1143,8 +1120,6 @@ export const LANDMARK_INDEX: readonly LandmarkIndexEntry[] = [
       'pasttrack_1974_lichfield_street_bridge_inn_caldon_canal_17668.jpg',
       'pasttrack_1940_1960_caldon_canal_lichfield_street_513.jpg',
       'pasttrack_1972_windsor_street_botteslow_street_17687.jpg',
-      'pasttrack_1982_roebuck_hotel_leek_road_435.jpg',
-      'pasttrack_1992_royal_mail_sorting_office_leek_road_33627.jpg',
     ],
   },
 ];

@@ -2101,21 +2101,141 @@ for (const deedSuffix of ['/1/3', '/1/13', '/1/15', '/1/16']) {
   validateStubFile(HOUSE_PLATE_STUBS_PATH, 'src/data/housePlateStubs.ts');
 }
 
-// 11. Wave 40 Discoverability invariants: landmark plate resolution, Historic Photographs geo-coverage, and CRT timeline linkage
+// 11. Wave 40/43 Discoverability & spatial provenance invariants: landmark plate resolution, proximity gate, Historic Photographs geo-coverage, and CRT timeline linkage
 {
   const manifestPath = path.join(ROOT, 'src/data/imageManifest.json');
   const landmarkIndexPath = path.join(ROOT, 'src/data/landmarkIndex.ts');
   const evidenceFilesPath = path.join(ROOT, 'src/data/evidenceLinkFiles.ts');
   const manifestEntries = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
+  const manifestByFile = new Map(manifestEntries.map((entry) => [entry.file, entry]));
   const manifestFiles = new Set(manifestEntries.map((entry) => entry.file));
   const landmarkContent = fs.readFileSync(landmarkIndexPath, 'utf8');
   const evidenceContent = fs.readFileSync(evidenceFilesPath, 'utf8');
 
+  const MAX_HISTORIC_PHOTO_SITE_DISTANCE_METRES = 350;
+  const MAX_AERIAL_CORRIDOR_DISTANCE_METRES = 3500;
+
+  // Verified site coordinates for distant/corridor-wide plates (preventing re-pinning onto unrelated landmarks)
+  const VERIFIED_PLATE_SITE_COORDINATES = new Map([
+    ['pasttrack_1916_werrington_windmill_postcard_48496.jpg', { lat: 53.0252, lon: -2.0942 }],
+    ['pasttrack_1944_windmill_hotel_werrington_postcard_48753.jpg', { lat: 53.0255, lon: -2.0951 }],
+    ['pasttrack_1937_meakin_eagle_pottery_hanley_33292.jpg', { lat: 53.0236, lon: -2.1725 }],
+    ['pasttrack_1979_milton_queen_caldon_canal_17662.jpg', { lat: 53.0241, lon: -2.1642 }],
+    [
+      'commons_1985_loading_johnsons_pottery_imperial_works_3318415.jpg',
+      { lat: 53.0241, lon: -2.1642 },
+    ],
+    ['commons_1999_reclaimed_coal_spoil_heap_hanley_344864.jpg', { lat: 53.0321, lon: -2.1744 }],
+    ['commons_1970_bus_leaving_hanley_bus_station_7052508.jpg', { lat: 53.0228, lon: -2.173 }],
+    ['commons_1982_bottle_kilns_dresden_mills_hanley_6437845.jpg', { lat: 53.0211, lon: -2.1651 }],
+    ['commons_1999_bridgewater_pottery_works_eastwood_344857.jpg', { lat: 53.0214, lon: -2.1668 }],
+    ['commons_1993_caldon_canal_hanley_3858.jpg', { lat: 53.0214, lon: -2.1668 }],
+    [
+      'pasttrack_1950_1959_millfield_junction_adderley_green_21968.jpg',
+      { lat: 52.9922, lon: -2.1404 },
+    ],
+    ['pasttrack_1984_top_staircase_lock_caldon_canal_33643.jpg', { lat: 53.0193, lon: -2.1912 }],
+    ['commons_1978_etruria_bottom_lock_caldon_canal_4464810.jpg', { lat: 53.0195, lon: -2.192 }],
+    ['commons_1978_bottom_chamber_etruria_locks_6996438.jpg', { lat: 53.0195, lon: -2.192 }],
+    ['commons_1978_locks_1_and_2_caldon_canal_2464313.jpg', { lat: 53.0193, lon: -2.1914 }],
+    ['commons_1986_shirleys_etruscan_bone_stone_mill_637717.jpg', { lat: 53.0198, lon: -2.1922 }],
+    ['commons_1993_etruria_caldon_canal_junction.jpg', { lat: 53.0195, lon: -2.1924 }],
+    ['commons_1999_canal_lock_etruria_344859.jpg', { lat: 53.0195, lon: -2.192 }],
+    ['crt_1969_bw200_1_18_12_etruria_junction_1.jpg', { lat: 53.0195, lon: -2.1924 }],
+    ['crt_1969_bw200_1_18_12_etruria_junction_2.jpg', { lat: 53.0195, lon: -2.1924 }],
+    ['crt_1969_bw200_1_52_1_43_etruria_staircase_locks.jpg', { lat: 53.0193, lon: -2.1914 }],
+    ['pasttrack_1982_roebuck_hotel_leek_road_435.jpg', { lat: 53.0059, lon: -2.1774 }],
+    [
+      'pasttrack_1992_royal_mail_sorting_office_leek_road_33627.jpg',
+      { lat: 53.0108, lon: -2.1731 },
+    ],
+  ]);
+
+  const osGridToLatLon = (gridStr) => {
+    const clean = gridStr.replace(/\s+/g, '').toUpperCase();
+    const match = clean.match(/^([A-Z]{2})(\d+)$/);
+    if (!match) return null;
+    const [, letters, digits] = match;
+    if (digits.length % 2 !== 0 || digits.length < 6) return null;
+    const gridOffsets = { SJ: [300000, 300000], SK: [400000, 300000] };
+    const origin = gridOffsets[letters];
+    if (!origin) return null;
+    const half = digits.length / 2;
+    const scale = 10 ** (5 - half);
+    const E = origin[0] + Number(digits.slice(0, half)) * scale + scale / 2;
+    const N = origin[1] + Number(digits.slice(half)) * scale + scale / 2;
+
+    const a = 6377563.396;
+    const b = 6356256.909;
+    const F0 = 0.9996012717;
+    const lat0 = (49 * Math.PI) / 180;
+    const lon0 = (-2 * Math.PI) / 180;
+    const N0 = -100000;
+    const E0 = 400000;
+    const e2 = 1 - (b * b) / (a * a);
+    const n = (a - b) / (a + b);
+    const n2 = n * n;
+    const n3 = n2 * n;
+    let lat = lat0;
+    let M = 0;
+    for (let iter = 0; iter < 12; iter += 1) {
+      lat = (N - N0 - M) / (a * F0) + lat;
+      const Ma = (1 + n + (5 / 4) * n2 + (5 / 4) * n3) * (lat - lat0);
+      const Mb = (3 * n + 3 * n2 + (21 / 8) * n3) * Math.sin(lat - lat0) * Math.cos(lat + lat0);
+      const Mc =
+        ((15 / 8) * n2 + (15 / 8) * n3) * Math.sin(2 * (lat - lat0)) * Math.cos(2 * (lat + lat0));
+      const Md = (35 / 24) * n3 * Math.sin(3 * (lat - lat0)) * Math.cos(3 * (lat + lat0));
+      M = b * F0 * (Ma - Mb + Mc - Md);
+      if (Math.abs(N - N0 - M) < 0.00001) break;
+    }
+    const cosLat = Math.cos(lat);
+    const sinLat = Math.sin(lat);
+    const nu = (a * F0) / Math.sqrt(1 - e2 * sinLat * sinLat);
+    const rho = (a * F0 * (1 - e2)) / (1 - e2 * sinLat * sinLat) ** 1.5;
+    const eta2 = nu / rho - 1;
+    const tanLat = Math.tan(lat);
+    const tan2 = tanLat * tanLat;
+    const tan4 = tan2 * tan2;
+    const tan6 = tan4 * tan2;
+    const secLat = 1 / cosLat;
+    const nu3 = nu ** 3;
+    const nu5 = nu ** 5;
+    const nu7 = nu ** 7;
+    const VII = tanLat / (2 * rho * nu);
+    const VIII = (tanLat / (24 * rho * nu3)) * (5 + 3 * tan2 + eta2 - 9 * tan2 * eta2);
+    const IX = (tanLat / (720 * rho * nu5)) * (61 + 90 * tan2 + 45 * tan4);
+    const X = secLat / nu;
+    const XI = (secLat / (6 * nu3)) * (nu / rho + 2 * tan2);
+    const XII = (secLat / (120 * nu5)) * (5 + 28 * tan2 + 24 * tan4);
+    const XIIA = (secLat / (5040 * nu7)) * (61 + 662 * tan2 + 1320 * tan4 + 720 * tan6);
+    const dE = E - E0;
+    const latOSGB = lat - VII * dE ** 2 + VIII * dE ** 4 - IX * dE ** 6;
+    const lonOSGB = lon0 + X * dE - XI * dE ** 3 + XII * dE ** 5 - XIIA * dE ** 7;
+    return {
+      lat: (latOSGB * 180) / Math.PI + 0.00045,
+      lon: (lonOSGB * 180) / Math.PI - 0.00145,
+    };
+  };
+
+  const haversineMetres = (lat1, lon1, lat2, lon2) => {
+    const R = 6371000;
+    const toRad = (deg) => (deg * Math.PI) / 180;
+    const dLat = toRad(lat2 - lat1);
+    const dLon = toRad(lon2 - lon1);
+    const a =
+      Math.sin(dLat / 2) ** 2 +
+      Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLon / 2) ** 2;
+    return 2 * R * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+  };
+
+  const osGridRegex = /\b(S[JK]\s*\d{3,5}\s*\d{3,5})\b/;
   const mappedFiles = new Set();
   const landmarkBlocks = landmarkContent.split(/\n {2}\{\n/).slice(1);
   for (const block of landmarkBlocks) {
     const id = block.match(/\bid:\s*'([^']+)'/)?.[1];
     if (!id) continue;
+    const landmarkLat = Number(block.match(/\blat:\s*([0-9.-]+)/)?.[1]);
+    const landmarkLon = Number(block.match(/\blon:\s*([0-9.-]+)/)?.[1]);
     const filesInBlock = [...block.matchAll(/'([^']+\.(?:png|jpe?g|webp))'/g)].map((m) => m[1]);
     const validFiles = filesInBlock.filter((file) => manifestFiles.has(file));
     if (validFiles.length === 0) {
@@ -2123,10 +2243,59 @@ for (const deedSuffix of ['/1/3', '/1/13', '/1/15', '/1/16']) {
     }
     for (const file of validFiles) {
       mappedFiles.add(file);
+      if (!Number.isFinite(landmarkLat) || !Number.isFinite(landmarkLon)) continue;
+      const manifestEntry = manifestByFile.get(file);
+      let plateCoords = VERIFIED_PLATE_SITE_COORDINATES.get(file) ?? null;
+      if (!plateCoords && manifestEntry) {
+        const text = [manifestEntry.caption, manifestEntry.archiveRef].filter(Boolean).join(' ');
+        const gridMatch = text.match(osGridRegex);
+        if (gridMatch) {
+          plateCoords = osGridToLatLon(gridMatch[1]);
+        }
+      }
+      if (plateCoords) {
+        const distanceM = Math.round(
+          haversineMetres(landmarkLat, landmarkLon, plateCoords.lat, plateCoords.lon)
+        );
+        const maxAllowedM =
+          manifestEntry?.category === 'Historic Photographs'
+            ? MAX_HISTORIC_PHOTO_SITE_DISTANCE_METRES
+            : MAX_AERIAL_CORRIDOR_DISTANCE_METRES;
+        if (distanceM > maxAllowedM) {
+          addError(
+            `src/data/landmarkIndex.ts (${id}): plate "${file}" is mapped ${distanceM} m from its verified site coordinates (max ${maxAllowedM} m)`
+          );
+        }
+      }
     }
   }
 
-  const UNMAPPED_HISTORIC_PHOTO_ALLOWLIST = new Set();
+  // Verified distant/corridor-wide Historic Photographs kept in All Plates, search & timeline links rather than pinned to unrelated landmarks
+  const UNMAPPED_HISTORIC_PHOTO_ALLOWLIST = new Set([
+    'commons_1970_bus_leaving_hanley_bus_station_7052508.jpg',
+    'commons_1978_bottom_chamber_etruria_locks_6996438.jpg',
+    'commons_1978_etruria_bottom_lock_caldon_canal_4464810.jpg',
+    'commons_1978_locks_1_and_2_caldon_canal_2464313.jpg',
+    'commons_1982_bottle_kilns_dresden_mills_hanley_6437845.jpg',
+    'commons_1985_loading_johnsons_pottery_imperial_works_3318415.jpg',
+    'commons_1986_shirleys_etruscan_bone_stone_mill_637717.jpg',
+    'commons_1993_caldon_canal_hanley_3858.jpg',
+    'commons_1993_etruria_caldon_canal_junction.jpg',
+    'commons_1999_bridgewater_pottery_works_eastwood_344857.jpg',
+    'commons_1999_canal_lock_etruria_344859.jpg',
+    'commons_1999_reclaimed_coal_spoil_heap_hanley_344864.jpg',
+    'crt_1969_bw200_1_18_12_etruria_junction_1.jpg',
+    'crt_1969_bw200_1_18_12_etruria_junction_2.jpg',
+    'crt_1969_bw200_1_52_1_43_etruria_staircase_locks.jpg',
+    'pasttrack_1916_werrington_windmill_postcard_48496.jpg',
+    'pasttrack_1937_meakin_eagle_pottery_hanley_33292.jpg',
+    'pasttrack_1944_windmill_hotel_werrington_postcard_48753.jpg',
+    'pasttrack_1950_1959_millfield_junction_adderley_green_21968.jpg',
+    'pasttrack_1979_milton_queen_caldon_canal_17662.jpg',
+    'pasttrack_1982_roebuck_hotel_leek_road_435.jpg',
+    'pasttrack_1984_top_staircase_lock_caldon_canal_33643.jpg',
+    'pasttrack_1992_royal_mail_sorting_office_leek_road_33627.jpg',
+  ]);
   for (const entry of manifestEntries) {
     if (
       entry.category === 'Historic Photographs' &&

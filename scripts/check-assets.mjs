@@ -2,7 +2,12 @@ import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { isRawCatalogCreator as isRawCatalogCreatorString } from './sync-commons-assets.mjs';
-import { escapeMarkdownAlt, extractSection4dSlideFiles } from './sync-dossier-captions.mjs';
+import {
+  escapeMarkdownAlt,
+  extractSection4dSlideFiles,
+  formatSection4dCreditLine,
+  formatSection4dSummary,
+} from './sync-dossier-captions.mjs';
 import { validateAgainstSchema } from './validate-records.mjs';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
@@ -13,6 +18,7 @@ const MANIFEST_PATH = path.join(ROOT, 'src', 'data', 'imageManifest.json');
 const MANIFEST_SCHEMA_PATH = path.join(ROOT, 'src', 'data', 'imageManifest.schema.json');
 const COMMONS_SOURCES_PATH = path.join(ROOT, 'src', 'data', 'commonsSources.json');
 const PASTTRACK_SOURCES_PATH = path.join(ROOT, 'src', 'data', 'pastTrackSources.json');
+const CRT_SOURCES_PATH = path.join(ROOT, 'src', 'data', 'canalRiverTrustSources.json');
 const VARIANTS_PATH = path.join(ROOT, 'src', 'data', 'imageVariants.json');
 const HERO_VARIANT_PATH = path.join(ROOT, 'src', 'data', 'heroVariant.json');
 const HERO_MANIFEST_PATH = path.join(ROOT, 'src', 'data', 'heroManifest.json');
@@ -25,6 +31,7 @@ const LANDING_DATA_PATH = path.join(ROOT, 'src', 'data', 'landingData.ts');
 const OVERVIEW_EVIDENCE_PATH = path.join(ROOT, 'src', 'data', 'overviewEvidence.ts');
 const EVIDENCE_LINKS_PATH = path.join(ROOT, 'src', 'data', 'evidenceLinks.ts');
 const COMPONENTS_DIR = path.join(ROOT, 'src', 'components');
+const UTILS_DIR = path.join(ROOT, 'src', 'utils');
 const INDEX_HTML_PATH = path.join(ROOT, 'index.html');
 const PUBLIC_DIR = path.join(ROOT, 'public');
 const PUBLIC_MANIFEST_PATH = path.join(PUBLIC_DIR, 'manifest.webmanifest');
@@ -317,6 +324,10 @@ function runCheckAssets() {
     }
   });
 
+  let commonsCatalogCount = 0;
+  let pastTrackCatalogCount = 0;
+  let crtCatalogCount = 0;
+
   // 2a. Validate src/data/commonsSources.json parity with commons_* manifest files
   if (!fs.existsSync(COMMONS_SOURCES_PATH)) {
     addError('Missing catalog file: src/data/commonsSources.json');
@@ -326,6 +337,7 @@ function runCheckAssets() {
       if (!Array.isArray(commonsCatalog)) {
         addError('src/data/commonsSources.json must be a JSON array');
       } else {
+        commonsCatalogCount = commonsCatalog.length;
         const manifestByFileForCommons = new Map(manifestEntries.map((e) => [e.file, e]));
         const catalogFiles = new Set();
         commonsCatalog.forEach((entry, idx) => {
@@ -430,6 +442,7 @@ function runCheckAssets() {
       if (!Array.isArray(pastTrackCatalog)) {
         addError('src/data/pastTrackSources.json must be a JSON array');
       } else {
+        pastTrackCatalogCount = pastTrackCatalog.length;
         const manifestByFileForPt = new Map(manifestEntries.map((e) => [e.file, e]));
         const ptFiles = new Set();
         const ptResourceIds = new Set();
@@ -515,6 +528,111 @@ function runCheckAssets() {
       }
     } catch (err) {
       addError(`Failed to read/parse src/data/pastTrackSources.json: ${err.message}`);
+    }
+  }
+
+  // 2a-iii. Validate src/data/canalRiverTrustSources.json parity with crt_* manifest files
+  if (!fs.existsSync(CRT_SOURCES_PATH)) {
+    addError('Missing catalog file: src/data/canalRiverTrustSources.json');
+  } else {
+    try {
+      const crtCatalog = JSON.parse(fs.readFileSync(CRT_SOURCES_PATH, 'utf8'));
+      if (!Array.isArray(crtCatalog)) {
+        addError('src/data/canalRiverTrustSources.json must be a JSON array');
+      } else {
+        crtCatalogCount = crtCatalog.length;
+        const manifestByFileForCrt = new Map(manifestEntries.map((e) => [e.file, e]));
+        const crtFiles = new Set();
+        const crtPlateKeys = new Set();
+        crtCatalog.forEach((entry, idx) => {
+          const ctx = `src/data/canalRiverTrustSources.json[${idx}]`;
+          const file = typeof entry?.file === 'string' ? entry.file.trim() : '';
+          const recordSlug = typeof entry?.recordSlug === 'string' ? entry.recordSlug.trim() : '';
+          const plateIndex = entry?.plateIndex;
+          if (!file) {
+            addError(`${ctx}: missing or empty "file"`);
+            return;
+          }
+          if (crtFiles.has(file)) {
+            addError(`${ctx}: duplicate catalog file "${file}"`);
+          }
+          crtFiles.add(file);
+          if (!recordSlug) {
+            addError(`${ctx} (${file}): missing or empty "recordSlug"`);
+          }
+          if (!Number.isInteger(plateIndex) || plateIndex < 0) {
+            addError(`${ctx} (${file}): invalid "plateIndex" (${plateIndex})`);
+          } else if (recordSlug) {
+            const plateKey = `${recordSlug}#${plateIndex}`;
+            if (crtPlateKeys.has(plateKey)) {
+              addError(`${ctx} (${file}): duplicate recordSlug/plateIndex "${plateKey}"`);
+            } else {
+              crtPlateKeys.add(plateKey);
+            }
+          }
+          if (!manifestFiles.has(file)) {
+            addError(`${ctx}: catalog file "${file}" is missing from src/data/imageManifest.json`);
+          }
+          if (typeof entry.date !== 'string' || !UK_ARCHIVAL_DATE_REGEX.test(entry.date.trim())) {
+            addError(`${ctx} (${file}): date "${entry.date}" must match UkArchivalDate format`);
+          }
+          validateOptionalHttpsUrl(entry.sourceUrl, 'sourceUrl', `${ctx} (${file})`);
+          if (!entry.sourceUrl) {
+            addError(`${ctx} (${file}): missing required "sourceUrl"`);
+          }
+          const manifestEntry = manifestByFileForCrt.get(file);
+          if (manifestEntry) {
+            if (entry.date !== manifestEntry.date) {
+              addError(
+                `${ctx} (${file}): date "${entry.date}" does not match imageManifest.json date "${manifestEntry.date}"`
+              );
+            }
+            if (entry.creator !== manifestEntry.creator) {
+              addError(
+                `${ctx} (${file}): creator "${entry.creator}" does not match imageManifest.json creator "${manifestEntry.creator}"`
+              );
+            }
+            if (entry.license !== manifestEntry.license) {
+              addError(
+                `${ctx} (${file}): license "${entry.license}" does not match imageManifest.json license "${manifestEntry.license}"`
+              );
+            }
+            if (entry.archiveRef !== manifestEntry.archiveRef) {
+              addError(
+                `${ctx} (${file}): archiveRef "${entry.archiveRef}" does not match imageManifest.json archiveRef "${manifestEntry.archiveRef}"`
+              );
+            }
+            if (entry.sourceUrl !== manifestEntry.sourceUrl) {
+              addError(
+                `${ctx} (${file}): sourceUrl "${entry.sourceUrl}" does not match imageManifest.json sourceUrl "${manifestEntry.sourceUrl}"`
+              );
+            }
+            const catalogSourceId =
+              typeof entry.sourceId === 'string' && entry.sourceId.trim()
+                ? entry.sourceId.trim()
+                : undefined;
+            const manifestSourceId =
+              typeof manifestEntry.sourceId === 'string' && manifestEntry.sourceId.trim()
+                ? manifestEntry.sourceId.trim()
+                : undefined;
+            if (catalogSourceId !== manifestSourceId) {
+              addError(
+                `${ctx} (${file}): sourceId "${catalogSourceId ?? 'undefined'}" does not match imageManifest.json sourceId "${manifestSourceId ?? 'undefined'}"`
+              );
+            }
+          }
+        });
+
+        for (const file of manifestFiles) {
+          if (file.startsWith('crt_') && !crtFiles.has(file)) {
+            addError(
+              `src/data/canalRiverTrustSources.json: missing catalog entry for crt manifest file "${file}"`
+            );
+          }
+        }
+      }
+    } catch (err) {
+      addError(`Failed to read/parse src/data/canalRiverTrustSources.json: ${err.message}`);
     }
   }
 
@@ -940,10 +1058,22 @@ function runCheckAssets() {
       /<!-- sync:section-4d-summary:start -->([\s\S]*?)<!-- sync:section-4d-summary:end -->/
     );
     const section4dSlides = extractSection4dSlideFiles(dossierContent);
+    const manifestByFileForDossier = new Map(manifestEntries.map((entry) => [entry.file, entry]));
     if (!summaryBlockMatch) {
       addError(
         'docs/962_leek_road_dossier.md: missing sync:section-4d-summary markers in Section 4D (run "npm run sync:dossier")'
       );
+    } else {
+      const expectedSummary = formatSection4dSummary(
+        commonsCatalogCount,
+        pastTrackCatalogCount,
+        section4dSlides.length
+      );
+      if (summaryBlockMatch[1].trim() !== expectedSummary) {
+        addError(
+          `docs/962_leek_road_dossier.md: Section 4D summary is out of sync (run "npm run sync:dossier")\n      expected: ${expectedSummary}\n      actual:   ${summaryBlockMatch[1].trim()}`
+        );
+      }
     }
     if (!creditsBlockMatch) {
       addError(
@@ -958,6 +1088,17 @@ function runCheckAssets() {
         addError(
           `docs/962_leek_road_dossier.md: Section 4D has ${creditEntries.length} numbered credit(s) for ${section4dSlides.length} carousel slide(s) — run "npm run sync:dossier"`
         );
+      } else {
+        section4dSlides.forEach((slideFile, idx) => {
+          const manifestEntry = manifestByFileForDossier.get(slideFile);
+          if (!manifestEntry) return;
+          const expectedCredit = formatSection4dCreditLine(manifestEntry, idx);
+          if (creditEntries[idx] !== expectedCredit) {
+            addError(
+              `docs/962_leek_road_dossier.md: Section 4D credit #${idx + 1} for "${slideFile}" is out of sync (run "npm run sync:dossier")\n      expected: ${expectedCredit}\n      actual:   ${creditEntries[idx]}`
+            );
+          }
+        });
       }
     }
   }
@@ -987,7 +1128,8 @@ function runCheckAssets() {
     ['src/App.tsx', APP_PATH],
     ['src/data/overviewData.ts', OVERVIEW_DATA_PATH],
     ['src/data/evidenceLinks.ts', EVIDENCE_LINKS_PATH],
-    ...collectNonTestComponentFiles(COMPONENTS_DIR),
+    ...collectNonTestComponentFiles(COMPONENTS_DIR, 'src/components'),
+    ...collectNonTestComponentFiles(UTILS_DIR, 'src/utils'),
   ];
 
   for (const [label, filePath] of staticScanTargets) {
@@ -1032,7 +1174,7 @@ function runCheckAssets() {
           );
         }
       }
-      if (label === 'src/data/evidenceLinks.ts') {
+      if (label === 'src/data/evidenceLinks.ts' || label === 'src/utils/offlineTrails.ts') {
         for (const match of line.matchAll(evidenceFileLiteralRegex)) {
           const filename = match[1].trim();
           appReferencedFiles.add(filename);
@@ -1086,7 +1228,10 @@ function runCheckAssets() {
   // 6. Verify every Guided Tour stop opens with a verified photograph and no historic photo / 1930s aerial is unlinked
   const MAP_DATA_PATH = path.join(ROOT, 'src', 'data', 'mapData.ts');
   const LANDMARK_INDEX_PATH = path.join(ROOT, 'src', 'data', 'landmarkIndex.ts');
-  const UNLINKED_HISTORIC_PHOTO_ALLOWLIST = new Set([]);
+  const UNLINKED_HISTORIC_PHOTO_ALLOWLIST = new Set([
+    // Linked in src/data/evidenceLinkFiles.ts (Timeline) and intentionally excluded from unrelated Bedford Street Locks pin
+    'crt_1969_bw200_1_18_12_etruria_junction_2.jpg',
+  ]);
   const manifestByFileForCoverage = new Map(manifestEntries.map((entry) => [entry.file, entry]));
 
   if (fs.existsSync(MAP_DATA_PATH) && fs.existsSync(LOCAL_STORIES_PATH)) {
@@ -1267,7 +1412,7 @@ function runCheckAssets() {
   }
 
   console.log(
-    `Asset verification passed: ${diskFiles.size} unique images (0 SHA-256 duplicates, ${seenArchiveRefs.size} unique archiveRefs) + ${optimizedDiskFiles.size} optimized WebP/AVIF derivatives verified across public/images/, src/data/imageManifest.json, src/data/imageVariants.json, src/data/heroManifest.json, src/data/exploreMedia.json, docs/962_leek_road_dossier.md, and app sources (${appReferencedFiles.size} static app reference(s)).`
+    `Asset verification passed: ${diskFiles.size} unique images (0 SHA-256 duplicates, ${seenArchiveRefs.size} unique archiveRefs, ${commonsCatalogCount} Commons / ${pastTrackCatalogCount} Past Track / ${crtCatalogCount} CRT catalog entries) + ${optimizedDiskFiles.size} optimized WebP/AVIF derivatives verified across public/images/, src/data/imageManifest.json, src/data/imageVariants.json, src/data/heroManifest.json, src/data/exploreMedia.json, docs/962_leek_road_dossier.md, and app sources (${appReferencedFiles.size} static app reference(s)).`
   );
 }
 

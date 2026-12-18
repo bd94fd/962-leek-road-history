@@ -43,10 +43,13 @@ function copyFilteredPublicDir(): Plugin {
   };
 }
 
-export const CORE_PRECACHE_CHUNK_PREFIXES = [
+export const TRAIL_CODE_CHUNK_PREFIXES = [
   'HistoricMapTab',
+  'AppModals',
   'StoryReaderModal',
   'TrailPrintSheet',
+  'AudioTourMiniPlayer',
+  'AudioTourContext',
   'leaflet-vendor',
   'localStories',
 ] as const;
@@ -74,7 +77,36 @@ function extractStaticAssetDependencies(filePath: string): string[] {
   return deps;
 }
 
-export function collectCorePrecacheChunks(distDir: string): string[] {
+export function collectAppShellPrecacheAssets(distDir: string): string[] {
+  const indexHtmlPath = path.join(distDir, 'index.html');
+  if (!fs.existsSync(indexHtmlPath) || !fs.statSync(indexHtmlPath).isFile()) {
+    return [];
+  }
+  const indexHtml = fs.readFileSync(indexHtmlPath, 'utf8');
+  const urls = new Set<string>();
+  const regexes = [
+    /<script\b[^>]*\btype=["']module["'][^>]*\bsrc=["']([^"']+\.js)["'][^>]*>/gi,
+    /<script\b[^>]*\bsrc=["']([^"']+\.js)["'][^>]*\btype=["']module["'][^>]*>/gi,
+    /<link\b[^>]*\brel=["']modulepreload["'][^>]*\bhref=["']([^"']+\.js)["'][^>]*>/gi,
+    /<link\b[^>]*\bhref=["']([^"']+\.js)["'][^>]*\brel=["']modulepreload["'][^>]*>/gi,
+    /<link\b[^>]*\brel=["']stylesheet["'][^>]*\bhref=["']([^"']+\.css)["'][^>]*>/gi,
+    /<link\b[^>]*\bhref=["']([^"']+\.css)["'][^>]*\brel=["']stylesheet["'][^>]*>/gi,
+  ];
+  for (const regex of regexes) {
+    for (const match of indexHtml.matchAll(regex)) {
+      const rawUrl = match[1]?.trim().split(/[?#]/)[0];
+      if (!rawUrl || /^(?:https?:|data:|\/\/)/i.test(rawUrl)) continue;
+      const normalized = rawUrl.startsWith('/') ? rawUrl : `/${rawUrl.replace(/^\.\//, '')}`;
+      const diskPath = path.join(distDir, normalized.replace(/^\/+/, ''));
+      if (fs.existsSync(diskPath) && fs.statSync(diskPath).isFile()) {
+        urls.add(normalized);
+      }
+    }
+  }
+  return Array.from(urls).sort();
+}
+
+export function collectTrailCodePrecacheChunks(distDir: string): string[] {
   const assetsDir = path.join(distDir, 'assets');
   if (!fs.existsSync(assetsDir) || !fs.statSync(assetsDir).isDirectory()) {
     return [];
@@ -86,10 +118,10 @@ export function collectCorePrecacheChunks(distDir: string): string[] {
 
   for (const file of files) {
     if (!/\.(?:js|css)$/.test(file)) continue;
-    const isCoreChunk = CORE_PRECACHE_CHUNK_PREFIXES.some(
+    const isTrailChunk = TRAIL_CODE_CHUNK_PREFIXES.some(
       (prefix) => file.startsWith(`${prefix}-`) || file.startsWith(`${prefix}.`)
     );
-    if (isCoreChunk && !visited.has(file)) {
+    if (isTrailChunk && !visited.has(file)) {
       visited.add(file);
       queue.push(file);
     }
@@ -127,11 +159,13 @@ function stampServiceWorkerCacheVersion(): Plugin {
         .update(fs.readFileSync(indexHtmlPath))
         .digest('hex')
         .slice(0, 12);
-      const coreChunks = collectCorePrecacheChunks(distDir);
+      const coreChunks = collectAppShellPrecacheAssets(distDir);
+      const trailCodeChunks = collectTrailCodePrecacheChunks(distDir);
       const swContent = fs.readFileSync(distSwPath, 'utf8');
       const stamped = swContent
         .replaceAll('__BUILD_CACHE_VERSION__', hash)
-        .replaceAll('/* __PRECACHE_CORE_CHUNKS__ */ []', JSON.stringify(coreChunks));
+        .replaceAll('/* __PRECACHE_CORE_CHUNKS__ */ []', JSON.stringify(coreChunks))
+        .replaceAll('/* __PRECACHE_TRAIL_CHUNKS__ */ []', JSON.stringify(trailCodeChunks));
       if (stamped !== swContent) {
         fs.writeFileSync(distSwPath, stamped, 'utf8');
       }

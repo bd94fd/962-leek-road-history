@@ -451,6 +451,136 @@ describe('public/sw.js runtime caching and eviction behavior', () => {
     expect(imageBucket.has('/images/optimized/plate-6.480w.aaaa1111.avif')).toBe(true);
     expect(imageBucket.has('/images/optimized/plate-155.480w.aaaa1111.avif')).toBe(true);
   });
+
+  it('requires /index.html during install, tolerates a single failing core chunk, and returns synthetic offline responses on cache misses', async () => {
+    const swPath = path.resolve(import.meta.dirname, '..', 'public', 'sw.js');
+    const buildHarness = (coreChunks, fetchImpl) => {
+      const store = new Map();
+      const listeners = new Map();
+      let skipWaitingCalled = false;
+      const getBucket = (name) => {
+        if (!store.has(name)) store.set(name, new Map());
+        return store.get(name);
+      };
+      const cachesMock = {
+        async open(name) {
+          const bucket = getBucket(name);
+          return {
+            async match(req) {
+              const key = typeof req === 'string' ? req : new URL(req.url).pathname;
+              return bucket.get(key);
+            },
+            async put(req, res) {
+              const key = typeof req === 'string' ? req : new URL(req.url).pathname;
+              bucket.set(key, res);
+            },
+            async keys() {
+              return [...bucket.keys()].map((k) => new URL(k, 'https://example.test').href);
+            },
+            async delete(req) {
+              const key = typeof req === 'string' ? req : new URL(req.url).pathname;
+              return bucket.delete(key);
+            },
+          };
+        },
+        async keys() {
+          return [...store.keys()];
+        },
+        async delete(name) {
+          return store.delete(name);
+        },
+      };
+      const swCode = fs
+        .readFileSync(swPath, 'utf8')
+        .replaceAll('__BUILD_CACHE_VERSION__', 'abc123def456')
+        .replaceAll('/* __PRECACHE_CORE_CHUNKS__ */ []', JSON.stringify(coreChunks));
+
+      vm.runInNewContext(swCode, {
+        self: {
+          location: { origin: 'https://example.test' },
+          addEventListener: (type, fn) => listeners.set(type, fn),
+          skipWaiting: async () => {
+            skipWaitingCalled = true;
+          },
+          clients: { claim: async () => {} },
+        },
+        caches: cachesMock,
+        fetch: fetchImpl,
+        URL,
+        Response,
+        Promise,
+        Set,
+      });
+
+      return {
+        store,
+        wasSkipWaitingCalled: () => skipWaitingCalled,
+        async dispatchInstall() {
+          const waits = [];
+          listeners.get('install')({ waitUntil: (p) => waits.push(p) });
+          await Promise.all(waits);
+        },
+        async dispatchFetch(request) {
+          let responded = null;
+          const waits = [];
+          listeners.get('fetch')({
+            request,
+            respondWith: (p) => {
+              responded = p;
+            },
+            waitUntil: (p) => waits.push(p),
+          });
+          const res = responded ? await responded : undefined;
+          await Promise.all(waits);
+          return res;
+        },
+      };
+    };
+
+    // 1. Failing /index.html prevents self.skipWaiting()
+    const failShell = buildHarness(['/assets/index-111.js'], async () => {
+      throw new Error('offline');
+    });
+    await expect(failShell.dispatchInstall()).rejects.toThrow();
+    expect(failShell.wasSkipWaitingCalled()).toBe(false);
+
+    // 2. Single failing core chunk does not block skipWaiting or discard other cached chunks
+    const partialInstall = buildHarness(
+      ['/assets/index-111.css', '/assets/broken-222.js', '/assets/index-333.js'],
+      async (req) => {
+        const url = typeof req === 'string' ? req : req.url;
+        if (url.includes('broken-222.js')) {
+          return new Response('err', { status: 500 });
+        }
+        return new Response(`ok:${url}`, { status: 200 });
+      }
+    );
+    await partialInstall.dispatchInstall();
+    expect(partialInstall.wasSkipWaitingCalled()).toBe(true);
+    const appBucket = partialInstall.store.get('bucknall-archive-app-abc123def456');
+    expect(appBucket.has('/index.html')).toBe(true);
+    expect(appBucket.has('/assets/index-111.css')).toBe(true);
+    expect(appBucket.has('/assets/index-333.js')).toBe(true);
+    expect(appBucket.has('/assets/broken-222.js')).toBe(false);
+
+    // 3. Offline fetch misses for /assets/* and /images/optimized/* return synthetic HTTP responses without rejecting
+    const offlineFetch = buildHarness([], async () => {
+      throw new TypeError('NetworkError');
+    });
+    const assetMiss = await offlineFetch.dispatchFetch({
+      url: 'https://example.test/assets/missing-chunk.js',
+      method: 'GET',
+      mode: 'cors',
+    });
+    expect(assetMiss.status).toBe(503);
+
+    const imageMiss = await offlineFetch.dispatchFetch({
+      url: 'https://example.test/images/optimized/missing.480w.12345678.avif',
+      method: 'GET',
+      mode: 'no-cors',
+    });
+    expect(imageMiss.status).toBe(504);
+  });
 });
 
 describe('vite.config.ts filtered public copy', () => {

@@ -5,7 +5,8 @@ import vm from 'node:vm';
 import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { collectCorePrecacheChunks } from '../../vite.config';
+import { collectAppShellPrecacheAssets, collectTrailCodePrecacheChunks } from '../../vite.config';
+import App from '../App';
 import { AudioTourMiniPlayer } from '../components/AudioTourMiniPlayer';
 import ExploreTab from '../components/ExploreTab';
 import { OfflineStatusBanner } from '../components/OfflineStatusBanner';
@@ -327,28 +328,41 @@ describe('Wave 30 — Historic Map & Walking Trail Parity', () => {
     expect(screen.getByRole('menuitem', { name: /Export Pins \(GeoJSON\)/i })).toBeTruthy();
   });
 
-  it('Feature 4: collects core chunks in vite.config, caches same-origin trail assets in sw.js PRECACHE_TRAIL, and renders offline banner', async () => {
-    // 1. Verify collectCorePrecacheChunks selects core lazy chunks only
+  it('Feature 4: splits app-shell and trail-code chunks in vite.config, caches trail images + code chunks in sw.js PRECACHE_TRAIL, and renders truthful offline banner', async () => {
+    // 1. Verify collectAppShellPrecacheAssets selects index.html entry JS/CSS and collectTrailCodePrecacheChunks selects trail lazy chunks
     const tmpDist = fs.mkdtempSync(path.join(os.tmpdir(), 'wave30-dist-'));
     tempDirs.push(tmpDist);
     const assetsDir = path.join(tmpDist, 'assets');
     fs.mkdirSync(assetsDir, { recursive: true });
+    fs.writeFileSync(
+      path.join(tmpDist, 'index.html'),
+      '<!doctype html><html><head><link rel="stylesheet" href="/assets/index-111.css"><script type="module" src="/assets/index-222.js"></script></head><body></body></html>'
+    );
+    fs.writeFileSync(path.join(assetsDir, 'index-111.css'), 'body{}');
+    fs.writeFileSync(path.join(assetsDir, 'index-222.js'), 'export {};');
     fs.writeFileSync(path.join(assetsDir, 'HistoricMapTab-abc123.js'), 'export {};');
     fs.writeFileSync(path.join(assetsDir, 'StoryReaderModal-def456.js'), 'export {};');
     fs.writeFileSync(path.join(assetsDir, 'leaflet-vendor-7890ab.js'), 'export {};');
     fs.writeFileSync(path.join(assetsDir, 'TimelineTab-zzz999.js'), 'export {};');
 
-    const coreChunks = collectCorePrecacheChunks(tmpDist);
-    expect(coreChunks).toEqual([
+    expect(collectAppShellPrecacheAssets(tmpDist)).toEqual([
+      '/assets/index-111.css',
+      '/assets/index-222.js',
+    ]);
+    expect(collectTrailCodePrecacheChunks(tmpDist)).toEqual([
       '/assets/HistoricMapTab-abc123.js',
       '/assets/StoryReaderModal-def456.js',
       '/assets/leaflet-vendor-7890ab.js',
     ]);
 
-    // 2. Verify public/sw.js PRECACHE_TRAIL validates same-origin /images/optimized/ only
+    // 2. Verify public/sw.js PRECACHE_TRAIL validates same-origin /images/optimized/ only and warms TRAIL_CODE_CHUNK_URLS into APP_CACHE
     const swSource = fs
       .readFileSync(path.resolve(process.cwd(), 'public/sw.js'), 'utf8')
-      .replaceAll('__BUILD_CACHE_VERSION__', 'deadbeef1234');
+      .replaceAll('__BUILD_CACHE_VERSION__', 'deadbeef1234')
+      .replaceAll(
+        '/* __PRECACHE_TRAIL_CHUNKS__ */ []',
+        JSON.stringify(['/assets/HistoricMapTab-abc123.js'])
+      );
 
     const listeners = new Map<string, (event: unknown) => void>();
     const cacheStore = new Map<string, Map<string, unknown>>();
@@ -410,10 +424,17 @@ describe('Wave 30 — Historic Map & Walking Trail Parity', () => {
     });
     await Promise.all(waitPromises);
 
-    expect(fetchMock).toHaveBeenCalledTimes(1);
+    // 1 valid image into SAVED_TRAIL_CACHE + 1 build-stamped trail code chunk into APP_CACHE
+    expect(fetchMock).toHaveBeenCalledTimes(2);
     expect(
       cacheStore.get('bucknall-archive-saved-trails-v1')?.has('/images/optimized/sample-w800.webp')
     ).toBe(true);
+    expect(
+      cacheStore.get('bucknall-archive-app-deadbeef1234')?.has('/assets/HistoricMapTab-abc123.js')
+    ).toBe(true);
+    expect(cacheStore.get('bucknall-archive-saved-trails-v1')?.has('/assets/not-an-image.js')).toBe(
+      false
+    );
     expect(postedMessages).toContainEqual(
       expect.objectContaining({
         type: 'PRECACHE_TRAIL_RESULT',
@@ -429,9 +450,11 @@ describe('Wave 30 — Historic Map & Walking Trail Parity', () => {
     expect(trailUrls.length).toBeGreaterThan(0);
     expect(trailUrls.every((u) => u.startsWith('/images/optimized/'))).toBe(true);
 
-    // 4. Verify OfflineStatusBanner renders accessible offline notice
+    // 4. Verify OfflineStatusBanner renders accessible offline notice without falsely claiming saved trails are ready
     render(<OfflineStatusBanner compact />);
-    expect(screen.getByTestId('offline-status-banner').textContent).toContain('You are offline');
+    const bannerText = screen.getByTestId('offline-status-banner').textContent ?? '';
+    expect(bannerText).toContain('You are offline');
+    expect(bannerText).not.toMatch(/saved trails.*ready/i);
   });
 
   it('Feature 5: persists audio tour across modal close, auto-advances stops, wires mediaSession/wakeLock, and shows 45m GPS arrival banner with 75m hysteresis', async () => {
@@ -604,5 +627,28 @@ describe('Wave 30 — Historic Map & Walking Trail Parity', () => {
     expect(screen.queryByTestId('gps-arrival-banner')).toBeNull();
 
     vi.unstubAllGlobals();
+  });
+
+  it('Wave 43: renders exactly one truthful OfflineStatusBanner in App on Explore and Historic Map when offline', async () => {
+    const user = userEvent.setup();
+    const originalOnLine = navigator.onLine;
+    Object.defineProperty(navigator, 'onLine', { configurable: true, value: false });
+
+    try {
+      render(<App />);
+      const exploreBanners = await screen.findAllByTestId('offline-status-banner');
+      expect(exploreBanners).toHaveLength(1);
+      expect(exploreBanners[0].textContent).toMatch(/No trails are saved for offline use yet/i);
+      expect(exploreBanners[0].textContent).not.toMatch(/saved trail.*ready/i);
+
+      // Switch to Historic Map tab and verify still exactly one offline banner
+      const mapTabs = screen.getAllByRole('tab', { name: /^Map$/i });
+      await user.click(mapTabs[0]);
+      await waitFor(() => {
+        expect(screen.getAllByTestId('offline-status-banner')).toHaveLength(1);
+      });
+    } finally {
+      Object.defineProperty(navigator, 'onLine', { configurable: true, value: originalOnLine });
+    }
   });
 });

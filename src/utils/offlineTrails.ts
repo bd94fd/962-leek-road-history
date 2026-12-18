@@ -1,5 +1,7 @@
 import { getStorySummariesForAdventure, type WalkingAdventureId } from '../data/localStoriesIndex';
+import { detectAvifSupport } from './avifSupport';
 import { getExploreMediaVariant } from './exploreMedia';
+import { resolveLocalPlateVariantUrl } from './localPlateUrl';
 
 const OFFLINE_TRAILS_STORAGE_KEY = 'bucknall-archive:offline-trails:v1';
 export const SAVED_TRAIL_CACHE_NAME = 'bucknall-archive-saved-trails-v1';
@@ -21,7 +23,7 @@ interface StoredOfflineTrailRecord {
 
 type StoredOfflineTrailMap = Partial<Record<WalkingAdventureId, StoredOfflineTrailRecord>>;
 
-type VariantEntry = {
+type VariantRungs = {
   w800?: string;
   w640?: string;
   w480?: string;
@@ -29,9 +31,19 @@ type VariantEntry = {
   full?: string;
 };
 
-function pickMobileVariantUrl(variant: VariantEntry | undefined): string | null {
+type VariantEntry = VariantRungs & {
+  avif?: VariantRungs;
+};
+
+function pickMobileVariantUrl(
+  variant: VariantEntry | undefined,
+  preferAvif = false
+): string | null {
   if (!variant) return null;
-  const candidate = variant.w800 ?? variant.w640 ?? variant.w480 ?? variant.full;
+  const avifCandidate = preferAvif
+    ? (variant.avif?.w800 ?? variant.avif?.w640 ?? variant.avif?.w480 ?? variant.avif?.full)
+    : undefined;
+  const candidate = avifCandidate ?? variant.w800 ?? variant.w640 ?? variant.w480 ?? variant.full;
   return typeof candidate === 'string' && candidate.startsWith('/images/optimized/')
     ? candidate
     : null;
@@ -69,9 +81,10 @@ export async function collectTrailOfflineAssetUrls(
   const urls = new Set<string>();
   const resolvedHeroFiles = new Set<string>();
   const stories = getStorySummariesForAdventure(adventureId);
+  const preferAvif = await detectAvifSupport();
 
   for (const story of stories) {
-    const url = pickMobileVariantUrl(getExploreMediaVariant(story.heroImageFile));
+    const url = pickMobileVariantUrl(getExploreMediaVariant(story.heroImageFile), preferAvif);
     if (url) {
       urls.add(url);
       resolvedHeroFiles.add(story.heroImageFile);
@@ -84,7 +97,7 @@ export async function collectTrailOfflineAssetUrls(
     const variantsMap = (variantsModule.default ?? variantsModule) as Record<string, VariantEntry>;
     for (const story of stories) {
       if (!resolvedHeroFiles.has(story.heroImageFile)) {
-        const url = pickMobileVariantUrl(variantsMap[story.heroImageFile]);
+        const url = pickMobileVariantUrl(variantsMap[story.heroImageFile], preferAvif);
         if (url) {
           urls.add(url);
           resolvedHeroFiles.add(story.heroImageFile);
@@ -92,10 +105,8 @@ export async function collectTrailOfflineAssetUrls(
       }
     }
     for (const plateFile of CORE_LOCAL_MAP_PLATE_FILES) {
-      const variant = variantsMap[plateFile];
-      // Align with resolveLocalPlateFileUrl in HistoricMapTab.tsx which requests variant.full
-      const plateUrl = variant?.full ?? variant?.w1200 ?? variant?.w800;
-      if (typeof plateUrl === 'string' && plateUrl.startsWith('/images/optimized/')) {
+      const plateUrl = resolveLocalPlateVariantUrl(variantsMap[plateFile], plateFile, preferAvif);
+      if (plateUrl.startsWith('/images/optimized/')) {
         urls.add(plateUrl);
       }
     }
@@ -233,8 +244,9 @@ export async function saveTrailForOffline(
 }
 
 /**
- * Verifies stored offline trail records against the Cache API when available,
+ * Verifies stored offline trail records against the Cache API,
  * requiring every recorded asset URL for a trail to exist in SAVED_TRAIL_CACHE.
+ * Prunes incomplete records from localStorage and returns [] if Cache API is unavailable or throws.
  */
 export async function verifyStoredOfflineTrails(): Promise<WalkingAdventureId[]> {
   const stored = readStoredOfflineTrails();
@@ -242,14 +254,20 @@ export async function verifyStoredOfflineTrails(): Promise<WalkingAdventureId[]>
   if (entries.length === 0) return [];
 
   if (typeof caches === 'undefined') {
-    return entries.map(([id]) => id);
+    return [];
   }
 
   try {
     const cache = await caches.open(SAVED_TRAIL_CACHE_NAME);
     const verified: WalkingAdventureId[] = [];
+    const prunedRecords: StoredOfflineTrailMap = {};
+    let changed = false;
+
     for (const [id, record] of entries) {
-      if (!record?.urls || record.urls.length === 0) continue;
+      if (!record?.urls || record.urls.length === 0) {
+        changed = true;
+        continue;
+      }
       let allPresent = true;
       for (const url of record.urls) {
         const hit = await cache.match(url);
@@ -260,10 +278,16 @@ export async function verifyStoredOfflineTrails(): Promise<WalkingAdventureId[]>
       }
       if (allPresent) {
         verified.push(id);
+        prunedRecords[id] = record;
+      } else {
+        changed = true;
       }
+    }
+    if (changed) {
+      writeStoredOfflineTrails(prunedRecords);
     }
     return verified;
   } catch {
-    return entries.map(([id]) => id);
+    return [];
   }
 }

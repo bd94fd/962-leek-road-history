@@ -30,6 +30,10 @@ export function extractSection4dSlideFiles(dossierContent) {
   return files;
 }
 
+export function formatSection4dSummary(commonsCount, pastTrackCount, slideCount) {
+  return `including **${commonsCount} entries** in \`src/data/commonsSources.json\`, **${pastTrackCount} entries** in \`src/data/pastTrackSources.json\`, and **${slideCount} numbered credits** below`;
+}
+
 export function formatSection4dCreditLine(entry, index) {
   const caption = String(entry.caption ?? '').trim();
   const creator = String(entry.creator ?? '').trim();
