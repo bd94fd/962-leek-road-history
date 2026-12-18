@@ -1,7 +1,8 @@
-import { BookMarked, Bookmark, Check, Copy, ExternalLink } from 'lucide-react';
+import { BookBookmark, Bookmark, Check, Copy, ExternalLink } from 'lucide-react';
 import { useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { SOURCES, type SourceRecord, type SourceTier } from '../data/sources';
 import { useRecordFocusHandoff } from '../hooks/useRecordFocusHandoff';
+import { useTabSearchQuerySync } from '../hooks/useTabSearchQuerySync';
 import {
   type CitationStyle,
   copyTextToClipboard,
@@ -22,6 +23,7 @@ import { EmptyFilterState } from './EmptyFilterState';
 import { ExportMenu } from './ExportMenu';
 import { PrintModeContext } from './PrintModeContext';
 import { SearchInput } from './SearchInput';
+import { SearchMatchBanner } from './SearchMatchBanner';
 
 const ALL_SOURCES: readonly SourceRecord[] = Object.values(SOURCES);
 const SOURCES_PER_PAGE = 25;
@@ -76,7 +78,6 @@ export default function SourcesTab({
 }: SourcesTabProps) {
   const isPrinting = useContext(PrintModeContext);
   const { sourceSet, isSourceSaved, toggleSource } = useSavedCollection();
-  const [keyword, setKeyword] = useState(initialQuery ?? '');
   const [tierFilter, setTierFilter] = useState<TierFilter>('all');
   const [repositoryFilter, setRepositoryFilter] = useState<string>('all');
   const [savedOnly, setSavedOnly] = useState(false);
@@ -85,27 +86,20 @@ export default function SourcesTab({
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const [liveNotice, setLiveNotice] = useState('');
   const listRef = useRef<HTMLDivElement | null>(null);
-  const searchInputRef = useRef<HTMLInputElement | null>(null);
-  const lastQueryFocusNonceRef = useRef(0);
   const lastHandledFocusKeyRef = useRef<string | null>(null);
   const lastSyncedPageFocusKeyRef = useRef<string | null>(null);
 
-  useEffect(() => {
-    if (initialQuery !== undefined) {
-      setKeyword(initialQuery ?? '');
-      setCurrentPage(1);
-      if (
-        initialQuery != null &&
-        focusRequestNonce > 0 &&
-        lastQueryFocusNonceRef.current !== focusRequestNonce
-      ) {
-        lastQueryFocusNonceRef.current = focusRequestNonce;
-        setTierFilter('all');
-        setRepositoryFilter('all');
-        searchInputRef.current?.focus();
-      }
-    }
-  }, [initialQuery, focusRequestNonce]);
+  const { keyword, setKeyword, searchInputRef, handleKeywordChange } = useTabSearchQuerySync({
+    initialQuery,
+    focusRequestNonce,
+    onQueryChange,
+    onQuerySync: () => setCurrentPage(1),
+    onFocusRequest: () => {
+      setTierFilter('all');
+      setRepositoryFilter('all');
+    },
+    onUserQueryChange: () => setCurrentPage(1),
+  });
 
   const handlePageChange = (nextPage: number) => {
     const clamped = Math.max(1, Math.min(totalPages, nextPage));
@@ -116,12 +110,6 @@ export default function SourcesTab({
         block: 'start',
       });
     }
-  };
-
-  const handleKeywordChange = (next: string) => {
-    setKeyword(next);
-    setCurrentPage(1);
-    onQueryChange?.(next);
   };
 
   const handleRepositoryFilterChange = (next: string) => {
@@ -229,6 +217,7 @@ export default function SourcesTab({
     repositoryFilter,
     savedOnly,
     sourceSet,
+    setKeyword,
   ]);
 
   // Sync current page to the page containing focusedSource once it is present in filteredSources
@@ -300,7 +289,7 @@ export default function SourcesTab({
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="space-y-1">
           <div className="inline-flex items-center gap-1.5 text-micro-label font-mono-ref text-potteries-brick">
-            <BookMarked className="w-4 h-4 shrink-0" aria-hidden="true" />
+            <BookBookmark className="w-4 h-4 shrink-0" aria-hidden="true" />
             <span>Archive Bibliography</span>
           </div>
           <h2 id="sources-bibliography-heading" className="text-2xl font-semibold text-ink-primary">
@@ -463,34 +452,9 @@ export default function SourcesTab({
       </div>
 
       {focusedSource && (
-        <div
-          role="status"
-          className="print-hidden flex flex-wrap items-center justify-between gap-2 px-3.5 py-2 rounded-lg bg-potteries-brick/10 border border-potteries-brick/35 text-xs text-ink-primary"
-        >
-          <span>
-            Showing search match: <strong>{focusedSource.label}</strong>
-          </span>
-          <div className="flex items-center gap-3 shrink-0">
-            {onReturnToSearch && (
-              <button
-                type="button"
-                onClick={onReturnToSearch}
-                className="font-semibold text-blue-brick hover:underline cursor-pointer min-h-[36px] py-0.5"
-              >
-                Return to search
-              </button>
-            )}
-            {onClearFocus && (
-              <button
-                type="button"
-                onClick={onClearFocus}
-                className="font-semibold text-potteries-brick hover:underline cursor-pointer min-h-[36px] py-0.5"
-              >
-                Dismiss highlight
-              </button>
-            )}
-          </div>
-        </div>
+        <SearchMatchBanner onReturnToSearch={onReturnToSearch} onClearFocus={onClearFocus}>
+          Showing search match: <strong>{focusedSource.label}</strong>
+        </SearchMatchBanner>
       )}
 
       <div className="sr-only" aria-live="polite" role="status">

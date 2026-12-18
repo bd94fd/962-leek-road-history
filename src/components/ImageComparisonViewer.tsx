@@ -10,10 +10,10 @@ import {
   Expand,
   Grid2x2,
   Layers,
-  Link2,
+  LinkHorizontal,
   MapPin,
   RotateCcw,
-  SplitSquareHorizontal,
+  SquareAxisVertical,
   ZoomIn,
   ZoomOut,
 } from 'lucide-react';
@@ -751,7 +751,7 @@ export default function ImageComparisonViewer({
                     id: 'wipe',
                     label: 'Wipe Slider',
                     shortLabel: 'Wipe',
-                    icon: SplitSquareHorizontal,
+                    icon: SquareAxisVertical,
                   },
                   { id: 'fade', label: 'Fade', shortLabel: 'Fade', icon: Blend },
                   {
@@ -892,7 +892,7 @@ export default function ImageComparisonViewer({
                   </>
                 ) : (
                   <>
-                    <Link2 className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                    <LinkHorizontal className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                     <span>Copy link</span>
                   </>
                 )}

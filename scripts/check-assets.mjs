@@ -661,19 +661,21 @@ function runCheckAssets() {
           `src/data/heroVariant.json is out of sync with src/data/imageVariants.json["${HERO_FILE}"]`
         );
       }
-      if (fs.existsSync(INDEX_HTML_PATH) && fs.existsSync(LOCAL_STORIES_PATH)) {
+      if (fs.existsSync(INDEX_HTML_PATH) && fs.existsSync(LOCAL_STORIES_INDEX_PATH)) {
         const html = fs.readFileSync(INDEX_HTML_PATH, 'utf8');
-        const localStoriesSource = fs.readFileSync(LOCAL_STORIES_PATH, 'utf8');
-        const storiesStart = localStoriesSource.indexOf('export const LOCAL_STORIES');
+        const localStoriesSource = fs.readFileSync(LOCAL_STORIES_INDEX_PATH, 'utf8');
+        const storiesStart = localStoriesSource.indexOf('STORY_SUMMARY_BASES');
         if (storiesStart < 0) {
-          addError('src/data/localStories.ts: could not locate export const LOCAL_STORIES');
+          addError('src/data/localStoriesIndex.ts: could not locate STORY_SUMMARY_BASES');
         } else {
           const firstStoryHeroMatch = localStoriesSource
             .slice(storiesStart)
             .match(/heroImageFile:\s*['"]([^'"]+)['"]/);
           const landingHeroFile = firstStoryHeroMatch?.[1];
           if (!landingHeroFile) {
-            addError('src/data/localStories.ts: could not extract LOCAL_STORIES[0].heroImageFile');
+            addError(
+              'src/data/localStoriesIndex.ts: could not extract STORY_SUMMARY_BASES[0].heroImageFile'
+            );
           } else {
             const landingVariant = variantsMap[landingHeroFile];
             const landingAvif = landingVariant?.avif;
@@ -777,11 +779,13 @@ function runCheckAssets() {
     }
   }
 
-  if (fs.existsSync(LOCAL_STORIES_PATH) && variantsMap) {
-    const localStoriesContent = fs.readFileSync(LOCAL_STORIES_PATH, 'utf8');
+  if (fs.existsSync(LOCAL_STORIES_INDEX_PATH) && variantsMap) {
+    const localStoriesIndexContent = fs.readFileSync(LOCAL_STORIES_INDEX_PATH, 'utf8');
     const expectedExploreFiles = [
       ...new Set(
-        [...localStoriesContent.matchAll(/heroImageFile:\s*['"]([^'"]+)['"]/g)].map((m) => m[1])
+        [...localStoriesIndexContent.matchAll(/heroImageFile:\s*['"]([^'"]+)['"]/g)].map(
+          (m) => m[1]
+        )
       ),
     ];
     const manifestByFile = new Map(manifestEntries.map((entry) => [entry.file, entry]));
@@ -794,9 +798,14 @@ function runCheckAssets() {
           const expectedManifest = manifestByFile.get(file);
           const expectedVariant = variantsMap[file];
           const actual = exploreMedia[file];
+          if (!expectedManifest) {
+            addError(
+              `src/data/localStoriesIndex.ts: heroImageFile "${file}" does not exist in src/data/imageManifest.json`
+            );
+          }
           if (!actual) {
             addError(
-              `src/data/exploreMedia.json: missing entry for localStories heroImageFile "${file}" (run "npm run optimize:images")`
+              `src/data/exploreMedia.json: missing entry for localStoriesIndex heroImageFile "${file}" (run "npm run optimize:images")`
             );
             continue;
           }
@@ -816,41 +825,8 @@ function runCheckAssets() {
         for (const key of Object.keys(exploreMedia)) {
           if (!expectedSet.has(key)) {
             addError(
-              `src/data/exploreMedia.json: stale key "${key}" not referenced as heroImageFile in src/data/localStories.ts`
+              `src/data/exploreMedia.json: stale key "${key}" not referenced as heroImageFile in src/data/localStoriesIndex.ts`
             );
-          }
-        }
-        if (fs.existsSync(LOCAL_STORIES_INDEX_PATH)) {
-          const indexContent = fs.readFileSync(LOCAL_STORIES_INDEX_PATH, 'utf8');
-          const indexHeroFiles = [
-            ...new Set(
-              [...indexContent.matchAll(/heroImageFile:\s*['"]([^'"]+)['"]/g)].map((m) => m[1])
-            ),
-          ];
-          for (const file of indexHeroFiles) {
-            if (!manifestByFile.has(file)) {
-              addError(
-                `src/data/localStoriesIndex.ts: heroImageFile "${file}" does not exist in src/data/imageManifest.json`
-              );
-            }
-            if (!exploreMedia[file]) {
-              addError(
-                `src/data/localStoriesIndex.ts: heroImageFile "${file}" is missing from src/data/exploreMedia.json`
-              );
-            }
-            if (!expectedSet.has(file)) {
-              addError(
-                `src/data/localStoriesIndex.ts: heroImageFile "${file}" is not referenced in src/data/localStories.ts`
-              );
-            }
-          }
-          const indexHeroSet = new Set(indexHeroFiles);
-          for (const file of expectedExploreFiles) {
-            if (!indexHeroSet.has(file)) {
-              addError(
-                `src/data/localStoriesIndex.ts: missing heroImageFile "${file}" from src/data/localStories.ts`
-              );
-            }
           }
         }
       }
@@ -1118,6 +1094,9 @@ function runCheckAssets() {
       ? fs.readFileSync(LANDMARK_INDEX_PATH, 'utf8')
       : '';
     const localStoriesSrc = fs.readFileSync(LOCAL_STORIES_PATH, 'utf8');
+    const localStoriesIndexSrc = fs.existsSync(LOCAL_STORIES_INDEX_PATH)
+      ? fs.readFileSync(LOCAL_STORIES_INDEX_PATH, 'utf8')
+      : '';
 
     // 6a. Check GUIDED_TOURS stops in mapData.ts have a verified photograph at imageFiles[0]
     const tourBlockNames = ['CHRONOLOGICAL_ERA_STOPS', 'INDUSTRIAL_MINING_RAILWAY_STOPS'];
@@ -1165,7 +1144,7 @@ function runCheckAssets() {
     // 6b. Flag any unlinked Historic Photograph or Britain from Above 1930s aerial
     const linkedFiles = new Set();
     const fileLiteralRegex = /['"]([a-z0-9_.-]+\.(?:jpg|png))['"]/gi;
-    for (const src of [mapDataSrc, landmarkIndexSrc, localStoriesSrc]) {
+    for (const src of [mapDataSrc, landmarkIndexSrc, localStoriesSrc, localStoriesIndexSrc]) {
       for (const match of src.matchAll(fileLiteralRegex)) {
         linkedFiles.add(match[1]);
       }

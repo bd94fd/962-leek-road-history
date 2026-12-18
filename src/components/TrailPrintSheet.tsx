@@ -6,7 +6,7 @@ import {
   type Walkthrough,
   type WalkthroughStop,
 } from '../data/walkthroughs';
-import { wgs84ToOsGrid } from '../utils/osGrid';
+import { wgs84ToOsGrid } from '../utils/osgb';
 import { readSpottedStoryIds } from '../utils/walkPassport';
 
 export interface TrailPrintSheetProps {

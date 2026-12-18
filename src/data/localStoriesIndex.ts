@@ -33,7 +33,7 @@ export interface LocalStorySummary extends LocalStorySummaryBase {
   walk: WalkingDistanceInfo;
 }
 
-const STORY_SUMMARY_BASES: readonly LocalStorySummaryBase[] = [
+export const STORY_SUMMARY_BASES: readonly LocalStorySummaryBase[] = [
   {
     id: 'steam-trains-down-the-road',
     title: 'When Steam Trains Stopped Down the Road',

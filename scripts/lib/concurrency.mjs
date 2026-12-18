@@ -1,4 +1,3 @@
-export const FIRECRAWL_DEFAULT_CONCURRENCY = 2;
 export const FIRECRAWL_MAX_CONCURRENCY = 2;
 
 /**

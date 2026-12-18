@@ -12,6 +12,7 @@ import {
 import { OVERVIEW_EVIDENCE_STUBS, type OverviewEvidenceStub } from '../data/overviewEvidence';
 import type { GalleryItem } from '../data/types';
 import { useRecordFocusHandoff } from '../hooks/useRecordFocusHandoff';
+import { useTabSearchQuerySync } from '../hooks/useTabSearchQuerySync';
 import {
   getOverviewAuditId,
   getOverviewContextId,
@@ -24,6 +25,7 @@ import { EmptyFilterState } from './EmptyFilterState';
 import { EvidencePills } from './EvidencePills';
 import { ResponsivePicture } from './ResponsivePicture';
 import { SearchInput } from './SearchInput';
+import { SearchMatchBanner } from './SearchMatchBanner';
 
 const HERO_SIZES = '(min-width: 1024px) 600px, 100vw';
 const AUDIT_EVIDENCE_KEYS = ['audit_numbering', 'audit_os_sheet', 'audit_terrace_bays'] as const;
@@ -59,35 +61,18 @@ export default function OverviewTab({
   isPrinting = false,
 }: OverviewTabProps) {
   const overviewContainerRef = useRef<HTMLDivElement | null>(null);
-  const searchInputRef = useRef<HTMLInputElement | null>(null);
-  const lastQueryFocusNonceRef = useRef(0);
   const isMountedRef = useRef(true);
   const evidenceRequestRef = useRef(0);
-  const [keyword, setKeyword] = useState(initialQuery ?? '');
+  const { keyword, searchInputRef, handleKeywordChange } = useTabSearchQuerySync({
+    initialQuery,
+    focusRequestNonce,
+    onQueryChange,
+  });
   const [showAllFilms, setShowAllFilms] = useState(false);
   const [evidenceLoadError, setEvidenceLoadError] = useState<{
     message: string;
     retry: () => void;
   } | null>(null);
-
-  useEffect(() => {
-    if (initialQuery !== undefined) {
-      setKeyword(initialQuery ?? '');
-      if (
-        initialQuery != null &&
-        focusRequestNonce > 0 &&
-        lastQueryFocusNonceRef.current !== focusRequestNonce
-      ) {
-        lastQueryFocusNonceRef.current = focusRequestNonce;
-        searchInputRef.current?.focus();
-      }
-    }
-  }, [initialQuery, focusRequestNonce]);
-
-  const handleKeywordChange = (next: string) => {
-    setKeyword(next);
-    onQueryChange?.(next);
-  };
 
   const normalizedKeyword = normalizeQuery(keyword);
   const isFiltering = !isPrinting && normalizedKeyword.length > 0;
@@ -242,32 +227,9 @@ export default function OverviewTab({
       )}
 
       {isOverviewRecordFocused && (
-        <div
-          role="status"
-          className="print-hidden flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 rounded-lg bg-potteries-brick/10 border border-potteries-brick/35 text-xs text-ink-primary"
-        >
-          <span>Showing matched overview record from archive search.</span>
-          <div className="flex items-center gap-3 shrink-0">
-            {onReturnToSearch && (
-              <button
-                type="button"
-                onClick={onReturnToSearch}
-                className="font-semibold text-blue-brick hover:underline cursor-pointer"
-              >
-                Return to search
-              </button>
-            )}
-            {onClearFocus && (
-              <button
-                type="button"
-                onClick={onClearFocus}
-                className="font-semibold text-potteries-brick hover:underline cursor-pointer"
-              >
-                Dismiss highlight
-              </button>
-            )}
-          </div>
-        </div>
+        <SearchMatchBanner onReturnToSearch={onReturnToSearch} onClearFocus={onClearFocus}>
+          Showing matched overview record from archive search.
+        </SearchMatchBanner>
       )}
 
       <div className="print-hidden flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white rounded-xl border border-border-hairline px-4 py-3">

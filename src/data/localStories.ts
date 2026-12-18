@@ -1,22 +1,15 @@
+import { getWalkingDistanceFromHome, type WalkingDistanceInfo } from '../utils/walkingDistance';
 import {
-  computeChainedLoopWalkingTime,
-  getWalkingDistanceFromHome,
-  type WalkingDistanceInfo,
-} from '../utils/walkingDistance';
+  STORY_SUMMARY_BASES,
+  WALKING_ADVENTURES_INDEX,
+  type WalkingAdventure,
+  type WalkingAdventureId,
+} from './localStoriesIndex';
 import { MAP_LANDMARKS, type MapLandmark } from './mapData';
 import type { SourceId } from './sources';
 
-export type WalkingAdventureId = 'trains-canal' | 'coal-mills-secrets' | 'abbey-village';
-
-export interface WalkingAdventure {
-  id: WalkingAdventureId;
-  title: string;
-  subtitle: string;
-  durationLabel: string;
-  accentColor: string;
-  heroImageFile: string;
-  description: string;
-}
+export type { WalkingAdventure, WalkingAdventureId };
+export const WALKING_ADVENTURES: readonly WalkingAdventure[] = WALKING_ADVENTURES_INDEX;
 
 export interface LocalStory {
   id: string;
@@ -38,15 +31,16 @@ export interface EnrichedLocalStory extends LocalStory {
   walk: WalkingDistanceInfo;
 }
 
-export const LOCAL_STORIES: readonly LocalStory[] = [
-  {
-    id: 'steam-trains-down-the-road',
-    title: 'When Steam Trains Stopped Down the Road',
-    hook: 'For nearly a hundred years, puffing locomotives rattled right past the back gardens on their way to Biddulph and Leek.',
-    adventureId: 'trains-canal',
-    era: '1859–1962',
-    landmarkId: 'bucknall-northwood-station',
-    heroImageFile: 'commons_1962_bucknall_northwood_station.jpg',
+interface LocalStoryBody {
+  galleryImageFiles?: string[];
+  paragraphs: string[];
+  spotToday: string;
+  didYouKnow: string;
+  sourceIds: SourceId[];
+}
+
+const LOCAL_STORY_BODIES: Readonly<Record<string, LocalStoryBody>> = {
+  'steam-trains-down-the-road': {
     galleryImageFiles: [
       'pasttrack_1963_bucknall_station_35675.png',
       'pasttrack_1963_bucknall_station_south_38374.jpg',
@@ -76,14 +70,7 @@ export const LOCAL_STORIES: readonly LocalStory[] = [
       'ukla_1894_railway_transfer',
     ],
   },
-  {
-    id: 'narrowboats-caldon-canal',
-    title: 'Narrowboats & the Lift Bridge on the Caldon Canal',
-    hook: 'Opened in 1779 to carry limestone and coal, this quiet waterway still has a real steel bridge that lifts into the air for boats.',
-    adventureId: 'trains-canal',
-    era: '1779–Today',
-    landmarkId: 'ivy-house-lift-bridge',
-    heroImageFile: 'commons_2018_ivy_house_lift_bridge_no11_5748194.jpg',
+  'narrowboats-caldon-canal': {
     galleryImageFiles: [
       'commons_1993_ivy_house_lift_bridge_604014.jpg',
       'pasttrack_1930_1940_caldon_canal_johnson_boats_milton_30539.jpg',
@@ -112,14 +99,7 @@ export const LOCAL_STORIES: readonly LocalStory[] = [
       'thepotteries_goodwin',
     ],
   },
-  {
-    id: 'secret-wwi-gas-depot',
-    title: 'The Secret WWI Poison Gas Depot',
-    hook: 'During the First World War, a quiet sawmill yard just up Leek Road became a top-secret Ministry of Munitions cylinder depot.',
-    adventureId: 'coal-mills-secrets',
-    era: '1916–1920',
-    landmarkId: 'bucknall-saw-mills-gas-depot',
-    heroImageFile: 'commons_2014_leek_road_a5009_abbey_hulton_4074856.jpg',
+  'secret-wwi-gas-depot': {
     galleryImageFiles: [
       'pasttrack_1964_abbey_hulton_bucknall_signpost_38853.jpg',
       'commons_2015_abbey_hulton_low_bridge_4630742.jpg',
@@ -149,14 +129,7 @@ export const LOCAL_STORIES: readonly LocalStory[] = [
       'staffs_ro_d4452',
     ],
   },
-  {
-    id: 'coal-miners-under-bucknall',
-    title: 'Deep Underground: Coal Miners Beneath Bucknall',
-    hook: 'Long before there were streets or parks here, tropical swamps turned into thick black seams of coal—and miners dug deep shafts to fetch it.',
-    adventureId: 'coal-mills-secrets',
-    era: '1831–1905',
-    landmarkId: 'hanley-bucknall-colliery',
-    heroImageFile: 'potteries_1925_adderley_green_colliery.jpg',
+  'coal-miners-under-bucknall': {
     galleryImageFiles: [
       'pasttrack_1964_view_east_abbey_lane_38825.jpg',
       'pasttrack_1964_abbey_lane_38824.png',
@@ -202,14 +175,7 @@ export const LOCAL_STORIES: readonly LocalStory[] = [
       'bgs_geology',
     ],
   },
-  {
-    id: 'glowing-steel-ivy-house-foundry',
-    title: 'White-Hot Metal at Ivy House Foundry',
-    hook: 'In 1883, engineers beside the canal poured their very first glowing casting for a local coal mine—and the furnaces still roar today.',
-    adventureId: 'coal-mills-secrets',
-    era: '1883–Today',
-    landmarkId: 'goodwin-ivy-house-foundry',
-    heroImageFile: 'commons_2011_goodwin_transferring_molten_metal.jpg',
+  'glowing-steel-ivy-house-foundry': {
     galleryImageFiles: [
       'potteries_goodwin_foundry_casting.jpg',
       'pasttrack_1963_goodwin_foundry_ivy_house_38578.jpg',
@@ -228,14 +194,7 @@ export const LOCAL_STORIES: readonly LocalStory[] = [
       'Local industrial histories record that Goodwin’s first casting in April 1883 supplied cage guides and gig pulleys for Hanley Colliery just up the road!',
     sourceIds: ['commons_goodwin_foundry_2007', 'thepotteries_goodwin'],
   },
-  {
-    id: 'waterwheel-flint-mill',
-    title: 'The Waterwheel & Flint Mill by the River Trent',
-    hook: 'Documented Bucknall water-mills span from a 1556 Tudor mill dispute through 1795–1814 Paddock Mill and Victorian flint grinding to George Edwards’ Flint Mill in 1964.',
-    adventureId: 'coal-mills-secrets',
-    era: '1556–1964',
-    landmarkId: 'bucknall-flint-mill',
-    heroImageFile: 'pasttrack_1964_george_edwards_flint_mill_38984.jpg',
+  'waterwheel-flint-mill': {
     galleryImageFiles: [
       'pasttrack_1964_bucknall_flint_mill_38988.png',
       'commons_1883_1894_os_six_inch_staffs_018_ne.jpg',
@@ -259,14 +218,7 @@ export const LOCAL_STORIES: readonly LocalStory[] = [
       'sca_sd1395_edwards',
     ],
   },
-  {
-    id: 'when-bombs-fell-1942',
-    title: 'When a Wartime Bomb Fell Behind Heath House Lane',
-    hook: 'On an August night in 1942, a huge explosion shook the rooftops of Bucknall—leaving a giant crater in the field behind the houses.',
-    adventureId: 'coal-mills-secrets',
-    era: '23 August 1942',
-    landmarkId: 'heath-house-1942-bomb',
-    heroImageFile: 'pasttrack_1942_bomb_damage_heath_house_lane.png',
+  'when-bombs-fell-1942': {
     galleryImageFiles: [
       'commons_2018_mill_farm_railway_bridge_14a_5748234.jpg',
       'commons_2011_course_disused_railway_bucknall_2483684.jpg',
@@ -284,14 +236,7 @@ export const LOCAL_STORIES: readonly LocalStory[] = [
       'Staffordshire Past Track (Ref. 21244) pairs this 23 August 1942 photograph with David Salt’s recollection of waiting out the blast in an Anderson shelter and believing the bomber aimed at the British Aluminium Works at Milton.',
     sourceIds: ['pasttrack_21244'],
   },
-  {
-    id: 'monks-of-hulton-abbey',
-    title: 'The Medieval Monks of Hulton Abbey',
-    hook: 'Walk 20 minutes up the valley and you can step right inside the stone ruins of an 800-year-old monastery.',
-    adventureId: 'abbey-village',
-    era: '1219–1538',
-    landmarkId: 'hulton-abbey-scheduled-monument',
-    heroImageFile: 'commons_2017_hulton_abbey_5487625.jpg',
+  'monks-of-hulton-abbey': {
     galleryImageFiles: [
       'pasttrack_1964_hulton_abbey_33113.jpg',
       'commons_2015_hulton_abbey_ruins_4393300.jpg',
@@ -320,14 +265,7 @@ export const LOCAL_STORIES: readonly LocalStory[] = [
       'vch_staffs_vol8',
     ],
   },
-  {
-    id: 'finney-gardens-brass-bands',
-    title: 'Brass Bands, Rose Shows & Fun at Finney Gardens',
-    hook: 'Before Bucknall Park existed, families poured into a 16-acre Victorian pleasure garden for music contests, cricket, and flower shows.',
-    adventureId: 'abbey-village',
-    era: '1845–1964',
-    landmarkId: 'finney-gardens',
-    heroImageFile: 'pasttrack_1964_bowling_greens_terrace.png',
+  'finney-gardens-brass-bands': {
     galleryImageFiles: [
       'potteries_1898_map_finney_gardens.png',
       'pasttrack_1964_finney_gardens_police_ground.png',
@@ -351,14 +289,7 @@ export const LOCAL_STORIES: readonly LocalStory[] = [
       'stoke_annual_report_1935',
     ],
   },
-  {
-    id: 'village-school-and-st-marys',
-    title: 'Bucknall’s 300-Year-Old Village School & St Mary’s Church',
-    hook: 'High up in old Bucknall village, a 1719 promise to teach 12 poor children started a school beside a hilltop church.',
-    adventureId: 'abbey-village',
-    era: '1718–Today',
-    landmarkId: 'st-mary-the-virgin-church-bucknall',
-    heroImageFile: 'commons_2020_st_mary_church_bucknall_6493201.jpg',
+  'village-school-and-st-marys': {
     galleryImageFiles: [
       'pasttrack_1955_1956_st_marys_church_bucknall_49558.jpg',
       'pasttrack_1955_1956_rev_pearce_bucknall_49561.jpg',
@@ -399,14 +330,7 @@ export const LOCAL_STORIES: readonly LocalStory[] = [
       'vision_of_britain_bucknall',
     ],
   },
-  {
-    id: 'young-river-trent',
-    title: 'Follow the Young River Trent Through the Valley',
-    hook: 'One of England’s greatest rivers starts just a few miles north and winds right past Bucknall Park as a lively little stream.',
-    adventureId: 'abbey-village',
-    era: '1086–Today',
-    landmarkId: 'river-trent-bucknall-park',
-    heroImageFile: 'commons_2009_river_trent_bucknall_park_1501636.jpg',
+  'young-river-trent': {
     galleryImageFiles: [
       'pasttrack_1964_bucknall_road_bridge_trent_38829.jpg',
       'pasttrack_1964_river_trent_33007.jpg',
@@ -426,14 +350,7 @@ export const LOCAL_STORIES: readonly LocalStory[] = [
       'The River Trent is the third-longest river in the United Kingdom—and here in Bucknall it is still young enough to jump across in places further upstream!',
     sourceIds: ['ea_flood_warning', 'vch_staffs_vol8_hulton', 'ukla_1894_railway_transfer'],
   },
-  {
-    id: 'turnpike-road-and-buses',
-    title: 'Turnpike Road, Stoniers Buses & the Old Street Name',
-    hook: 'Before modern cars, an 1840 Act of Parliament built a toll road through the valley—and for decades this stretch wasn’t even called Leek Road.',
-    adventureId: 'trains-canal',
-    era: '1840–1979',
-    landmarkId: 'ivy-house-bridge-1979-bus',
-    heroImageFile: 'commons_1979_stoniers_bus_ivy_house_bridge_7449824.jpg',
+  'turnpike-road-and-buses': {
     galleryImageFiles: [
       'bfa_1937_epw053357_bucknall_new_road.jpg',
       'potteries_1910_park_terrace_northwood_postcard.jpg',
@@ -460,14 +377,7 @@ export const LOCAL_STORIES: readonly LocalStory[] = [
       'tna_bt51_12184',
     ],
   },
-  {
-    id: 'canal-milemarker-winding-hole',
-    title: 'The Secret Boat-Turning Pool & Cast-Iron Milemarker',
-    hook: 'How do you turn a 70-foot narrowboat around on a narrow canal? Walk five minutes to the towpath to find out!',
-    adventureId: 'trains-canal',
-    era: '1779–Today',
-    landmarkId: 'caldon-canal-birches-head-winding-hole',
-    heroImageFile: 'commons_2019_winding_hole_birches_head_6370349.jpg',
+  'canal-milemarker-winding-hole': {
     galleryImageFiles: [
       'bfa_1931_epw036108_hanley_park_caldon_canal.jpg',
       'commons_1993_ivy_house_lift_bridge_604014.jpg',
@@ -492,14 +402,7 @@ export const LOCAL_STORIES: readonly LocalStory[] = [
       'commons_birches_head_winding_hole_2019',
     ],
   },
-  {
-    id: 'bucknall-hospital-and-ash-hall',
-    title: 'Pavilion Wards at Bucknall Hospital & Ash Hall',
-    hook: 'High above Eaves Lane stood an Edwardian fever hospital—and nearby Ash Hall hosted the pioneering Cassel Hospital during the Second World War.',
-    adventureId: 'abbey-village',
-    era: '1902–1964',
-    landmarkId: 'bucknall-hospital',
-    heroImageFile: 'pasttrack_1964_bucknall_hospital_gates_38833.jpg',
+  'bucknall-hospital-and-ash-hall': {
     galleryImageFiles: [
       'pasttrack_1964_bucknall_hospital_wards_38832.jpg',
       'commons_1902_bucknall_hospital_plan_wellcome_v0047600.jpg',
@@ -523,14 +426,7 @@ export const LOCAL_STORIES: readonly LocalStory[] = [
       'wellcome_cassel_ash_hall',
     ],
   },
-  {
-    id: 'statutory-heritage-caldon-and-abbey',
-    title: 'Protected Heritage: Caldon Conservation Area & Listed Landmarks',
-    hook: 'From two Conservation Areas and 18 Grade II listed buildings to two Scheduled Monuments including Hulton Abbey (monks arrived 1219), 22 statutory designations trace the valley’s story.',
-    adventureId: 'trains-canal',
-    era: '1219–2022',
-    landmarkId: 'caldon-canal-cromer-road-bridge',
-    heroImageFile: 'commons_2011_cromer_road_bridge_northwood_2483507.jpg',
+  'statutory-heritage-caldon-and-abbey': {
     galleryImageFiles: [
       'commons_2011_caldon_canal_near_northwood_2483474.jpg',
       'commons_2019_caldon_canal_east_northwood_6342032.jpg',
@@ -556,52 +452,23 @@ export const LOCAL_STORIES: readonly LocalStory[] = [
       'tomkinson_1994_hulton_abbey_charter',
     ],
   },
-];
+};
+
+export const LOCAL_STORIES: readonly LocalStory[] = STORY_SUMMARY_BASES.map((summary) => {
+  const body = LOCAL_STORY_BODIES[summary.id];
+  if (!body) {
+    throw new Error(`localStories.ts: missing body entry for story "${summary.id}"`);
+  }
+  const { lat: _lat, lon: _lon, plateCount: _plateCount, ...header } = summary;
+  return {
+    ...header,
+    ...body,
+  };
+});
 
 const LANDMARK_BY_ID = new Map<string, MapLandmark>(
   MAP_LANDMARKS.map((landmark) => [landmark.id, landmark])
 );
-
-function deriveAdventureDurationLabel(adventureId: WalkingAdventureId): string {
-  const stops = LOCAL_STORIES.filter((story) => story.adventureId === adventureId)
-    .map((story) => LANDMARK_BY_ID.get(story.landmarkId))
-    .filter((lm): lm is MapLandmark => Boolean(lm))
-    .map((lm) => ({ lat: lm.lat, lon: lm.lon }));
-  return computeChainedLoopWalkingTime(stops).label;
-}
-
-export const WALKING_ADVENTURES: readonly WalkingAdventure[] = [
-  {
-    id: 'trains-canal',
-    title: 'Trains & Canal Walk',
-    subtitle: 'Steam engines, lift bridges & narrowboats',
-    durationLabel: deriveAdventureDurationLabel('trains-canal'),
-    accentColor: '#1F5E5B',
-    heroImageFile: 'commons_2018_ivy_house_lift_bridge_no11_5748194.jpg',
-    description:
-      'Follow the old steam railway behind the houses and stroll down to the Caldon Canal to spot the lift bridge, cast-iron milemarker, and boat-turning pool.',
-  },
-  {
-    id: 'coal-mills-secrets',
-    title: 'Coal, Mills & Wartime Secrets',
-    subtitle: 'Underground mines, glowing steel & 1917–1942 stories',
-    durationLabel: deriveAdventureDurationLabel('coal-mills-secrets'),
-    accentColor: '#9B3D26',
-    heroImageFile: 'commons_2011_goodwin_transferring_molten_metal.jpg',
-    description:
-      'Discover coal seams deep beneath your shoes, glowing steel at Ivy House Foundry, Bucknall’s river water-mills and flint mill, and wartime secrets along Leek Road.',
-  },
-  {
-    id: 'abbey-village',
-    title: 'Abbey, Park & Old Village',
-    subtitle: '800-year-old monks, brass bands & the River Trent',
-    durationLabel: deriveAdventureDurationLabel('abbey-village'),
-    accentColor: '#3E5C45',
-    heroImageFile: 'commons_2017_hulton_abbey_5487625.jpg',
-    description:
-      'Step back to medieval monks by the young River Trent, Victorian rose shows at Finney Gardens, and Bucknall’s 300-year-old village church and school.',
-  },
-];
 
 export const ENRICHED_LOCAL_STORIES: readonly EnrichedLocalStory[] = LOCAL_STORIES.map((story) => {
   const landmark = LANDMARK_BY_ID.get(story.landmarkId) ?? MAP_LANDMARKS[0];

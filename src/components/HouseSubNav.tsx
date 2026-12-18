@@ -1,9 +1,9 @@
 import {
   Archive,
-  BookMarked,
+  BookBookmark,
   BookOpen,
-  Building2,
-  Home,
+  BuildingComplex,
+  House,
   Printer,
   TrendingUp,
   Users,
@@ -25,7 +25,7 @@ const HOUSE_SUB_TABS: {
     id: 'terrace',
     label: 'Terrace (41 Bays)',
     fullTitle: 'Terrace & Architecture',
-    icon: Building2,
+    icon: BuildingComplex,
   },
   { id: 'residents', label: 'Residents', fullTitle: 'Residents', icon: Users },
   { id: 'prices', label: 'Sold Prices', fullTitle: 'Sold Prices (1995–2026)', icon: TrendingUp },
@@ -34,7 +34,7 @@ const HOUSE_SUB_TABS: {
     id: 'sources',
     label: `Sources (${SOURCES_COUNT})`,
     fullTitle: `Archival Sources (${SOURCES_COUNT})`,
-    icon: BookMarked,
+    icon: BookBookmark,
   },
 ];
 
@@ -61,7 +61,7 @@ export default function HouseSubNav({
       <div className="flex flex-wrap lg:flex-nowrap items-center justify-between gap-2 lg:gap-3">
         <div className="flex items-center gap-2 min-w-0 shrink-0">
           <span className="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-potteries-brick/10 text-potteries-brick border border-potteries-brick/15 shrink-0">
-            <Home className="w-4 h-4" aria-hidden="true" />
+            <House className="w-4 h-4" aria-hidden="true" />
           </span>
           <div className="min-w-0">
             <span className="block text-sm font-bold text-ink-primary leading-tight tracking-tight whitespace-nowrap">

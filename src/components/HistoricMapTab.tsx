@@ -13,7 +13,6 @@ import {
 } from 'react';
 import 'leaflet/dist/leaflet.css';
 import {
-  AlertTriangle,
   ArrowLeftRight,
   BookOpen,
   Camera,
@@ -28,7 +27,7 @@ import {
   Footprints,
   Image as ImageIcon,
   Layers,
-  Link2,
+  LinkHorizontal,
   LocateFixed,
   MapPin,
   Navigation,
@@ -38,6 +37,7 @@ import {
   Ruler,
   SlidersHorizontal,
   Stamp,
+  TriangleExclamationPoint,
   Undo2,
   X,
 } from 'lucide-react';
@@ -152,6 +152,7 @@ import { PlateTriggerButton } from './PlateTriggerButton';
 import { PrintModeContext } from './PrintModeContext';
 import { ResponsivePicture } from './ResponsivePicture';
 import { SearchInput } from './SearchInput';
+import { SearchMatchBanner } from './SearchMatchBanner';
 import { SplitCurtainSlider } from './SplitCurtainSlider';
 import { SpyglassLensOverlay } from './SpyglassLensOverlay';
 import { StepperControls } from './StepperControls';
@@ -3539,7 +3540,7 @@ function HistoricMapTab({
                       </>
                     ) : (
                       <>
-                        <Link2
+                        <LinkHorizontal
                           className="w-3.5 h-3.5 shrink-0 text-ink-secondary"
                           aria-hidden="true"
                         />
@@ -4244,7 +4245,7 @@ function HistoricMapTab({
                 </>
               ) : (
                 <>
-                  <Link2 className="w-3.5 h-3.5" aria-hidden="true" />
+                  <LinkHorizontal className="w-3.5 h-3.5" aria-hidden="true" />
                   <span>Copy Link</span>
                 </>
               )}
@@ -4343,7 +4344,7 @@ function HistoricMapTab({
           className="flex items-start justify-between gap-3 p-3 rounded-lg bg-[#FDF3E7] border border-[#D4A373] text-xs text-[#5C3A14]"
         >
           <div className="flex items-start gap-2">
-            <AlertTriangle
+            <TriangleExclamationPoint
               className="w-4 h-4 shrink-0 mt-0.5 text-potteries-brick"
               aria-hidden="true"
             />
@@ -4875,34 +4876,14 @@ function HistoricMapTab({
               {/* Fixed Landmark Header & Tablist */}
               <div className="shrink-0 px-4 pt-3.5 pb-2.5 border-b border-border-hairline space-y-2.5 bg-surface-muted">
                 {focusedItemId && focusedItemId === selectedLandmark.id && (
-                  <div
-                    role="status"
-                    className="print-hidden flex flex-wrap items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg bg-potteries-brick/10 border border-potteries-brick/35 text-xs text-ink-primary"
+                  <SearchMatchBanner
+                    variant="compact"
+                    dismissLabel="Dismiss"
+                    onReturnToSearch={onReturnToSearch}
+                    onClearFocus={onClearFocus}
                   >
-                    <span>
-                      Focused landmark: <strong>{selectedLandmark.shortTitle}</strong>
-                    </span>
-                    <div className="flex flex-wrap items-center gap-2 shrink-0">
-                      {onReturnToSearch && (
-                        <button
-                          type="button"
-                          onClick={onReturnToSearch}
-                          className="inline-flex items-center min-h-[36px] sm:min-h-[32px] px-2.5 py-1 rounded text-xs font-semibold text-blue-brick hover:bg-blue-brick/10 hover:underline cursor-pointer"
-                        >
-                          Return to search
-                        </button>
-                      )}
-                      {onClearFocus && (
-                        <button
-                          type="button"
-                          onClick={onClearFocus}
-                          className="inline-flex items-center min-h-[36px] sm:min-h-[32px] px-2.5 py-1 rounded text-xs font-semibold text-potteries-brick hover:bg-potteries-brick/10 hover:underline cursor-pointer"
-                        >
-                          Dismiss
-                        </button>
-                      )}
-                    </div>
-                  </div>
+                    Focused landmark: <strong>{selectedLandmark.shortTitle}</strong>
+                  </SearchMatchBanner>
                 )}
                 <div className="space-y-1.5">
                   {activeTrailStopIndex >= 0 && activeAdventure && (
@@ -4977,7 +4958,7 @@ function HistoricMapTab({
                         </>
                       ) : (
                         <>
-                          <Link2 className="w-3 h-3" aria-hidden="true" />
+                          <LinkHorizontal className="w-3 h-3" aria-hidden="true" />
                           <span className="sr-only">Copy shareable </span>
                           <span>Link</span>
                           <span className="sr-only"> to {selectedLandmark.title}</span>

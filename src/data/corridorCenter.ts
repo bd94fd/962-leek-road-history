@@ -1,6 +1,6 @@
 /**
  * Precomputed OS National Grid literals for CORRIDOR_CENTER (53.02656, -2.15276)
- * so the entry chunk does not bundle src/utils/osGrid.ts. Verified against
+ * so the entry chunk does not bundle src/utils/osgb.ts. Verified against
  * wgs84ToOsGrid(CORRIDOR_CENTER.lat, CORRIDOR_CENTER.lon) in governance tests.
  */
 export const CORRIDOR_CENTER = {

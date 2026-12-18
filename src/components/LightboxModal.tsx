@@ -1,5 +1,4 @@
 import {
-  AlertTriangle,
   Bookmark,
   Check,
   ChevronDown,
@@ -10,9 +9,10 @@ import {
   Download,
   ExternalLink,
   Info,
-  Link2,
+  LinkHorizontal,
   MapPin,
   RotateCcw,
+  TriangleExclamationPoint,
   X,
   ZoomIn,
   ZoomOut,
@@ -90,11 +90,6 @@ const AVIF_PROBE_DATA_URI =
 
 let cachedAvifSupport: boolean | null = null;
 let avifProbePromise: Promise<boolean> | null = null;
-
-export function resetAvifSupportCacheForTests(): void {
-  cachedAvifSupport = null;
-  avifProbePromise = null;
-}
 
 export function detectAvifSupport(): Promise<boolean> {
   if (cachedAvifSupport !== null) {
@@ -836,7 +831,7 @@ export const LightboxModal = memo(function LightboxModal({
                   idleLabel="Copy link"
                   idleContext="to image"
                   copiedContext="link to image"
-                  idleIcon={<Link2 className="w-4 h-4" aria-hidden="true" />}
+                  idleIcon={<LinkHorizontal className="w-4 h-4" aria-hidden="true" />}
                   copiedIcon={<Check className="w-4 h-4" aria-hidden="true" />}
                   labelClassName="hidden sm:inline"
                   onClick={() => void handleCopyLink()}
@@ -948,7 +943,10 @@ export const LightboxModal = memo(function LightboxModal({
                   role="alert"
                   className="max-w-md mx-auto rounded-xl bg-[#2A2724] border border-white/20 p-6 text-center space-y-3 text-paper-bg"
                 >
-                  <AlertTriangle className="w-8 h-8 text-[#E07A5F] mx-auto" aria-hidden="true" />
+                  <TriangleExclamationPoint
+                    className="w-8 h-8 text-[#E07A5F] mx-auto"
+                    aria-hidden="true"
+                  />
                   <p className="text-base font-semibold text-white">
                     Unable to load archival plate
                   </p>
@@ -1112,7 +1110,7 @@ export const LightboxModal = memo(function LightboxModal({
                   idleLabel="Copy link"
                   idleContext="to image"
                   copiedContext="link to image"
-                  idleIcon={<Link2 className="w-4 h-4" aria-hidden="true" />}
+                  idleIcon={<LinkHorizontal className="w-4 h-4" aria-hidden="true" />}
                   copiedIcon={<Check className="w-4 h-4" aria-hidden="true" />}
                   onClick={() => void handleCopyLink()}
                   className={`flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 min-h-[44px] rounded-lg text-xs font-mono-ref cursor-pointer transition-colors ${

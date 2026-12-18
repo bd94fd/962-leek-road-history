@@ -46,6 +46,8 @@ import {
   formatAreaMetricImperial,
   formatDistanceMetricImperial,
   haversineMeters,
+  wgs84ToOsGrid,
+  wgs84ToOsgb36EastNorth,
   wgs84ToOsgb36GridRef,
 } from '../utils/osgb';
 import { computePricePerSqm } from '../utils/priceParsers';
@@ -57,6 +59,20 @@ describe('Wave 8 utilities', () => {
     expect(wgs84ToOsgb36GridRef(53.0198, -2.1558, 6)).toBe('SJ 896 469');
     expect(wgs84ToOsgb36GridRef(53.0308, -2.1645, 6)).toBe('SJ 890 481');
     expect(wgs84ToOsgb36GridRef(51.5007, -0.1246, 6)).toBe('TQ 302 796');
+
+    for (const [lat, lon] of [
+      [53.02656, -2.15276],
+      [51.5007, -0.1246],
+    ] as const) {
+      const grid = wgs84ToOsGrid(lat, lon);
+      const en = wgs84ToOsgb36EastNorth(lat, lon);
+      expect(grid.gridRef).toBe(wgs84ToOsgb36GridRef(lat, lon, 6));
+      expect(grid.easting).toBe(Math.round(en.easting));
+      expect(grid.northing).toBe(Math.round(en.northing));
+    }
+    const oob = wgs84ToOsGrid(0, 0);
+    expect(oob.gridRef).toMatch(/^\?\? \d{3} \d{3}$/);
+    expect(oob.gridSquare).toMatch(/^\?\?\d{4}$/);
 
     const dist = haversineMeters(53.02656, -2.15276, 53.0243, -2.1536);
     expect(dist).toBeGreaterThan(240);
@@ -123,8 +139,12 @@ describe('Wave 8 utilities', () => {
   it('clamps Lightbox pan-zoom and resolves deployed WebP download URLs', () => {
     expect(clampLightboxScale(0.2)).toBe(1);
     expect(clampLightboxScale(8)).toBe(4);
+    expect(clampLightboxScale(Number.NaN)).toBe(1);
+    expect(clampLightboxScale(Number.POSITIVE_INFINITY)).toBe(1);
     expect(stepLightboxZoom(1, 'in')).toBe(1.5);
+    expect(stepLightboxZoom(4, 'in')).toBe(4);
     expect(stepLightboxZoom(2, 'out')).toBe(1.5);
+    expect(stepLightboxZoom(1, 'out')).toBe(1);
     expect(clampLightboxPan({ x: 9999, y: -9999 }, 2, 800, 600)).toEqual({ x: 400, y: -300 });
     expect(clampLightboxPan({ x: 50, y: 50 }, 1, 800, 600)).toEqual({ x: 0, y: 0 });
 

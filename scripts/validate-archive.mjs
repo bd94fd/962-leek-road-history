@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { wgs84ToOsgb36EastNorth } from '../src/utils/osgb.ts';
 import {
   createDisallowedDomainUrlRegex,
   EXCLUDED_HOMONYM_RE,
@@ -22,6 +23,7 @@ const CORRIDOR_CENTER_PATH = path.join(ROOT, 'src', 'data', 'corridorCenter.ts')
 const COMMONS_SOURCES_PATH = path.join(ROOT, 'src', 'data', 'commonsSources.json');
 const PASTTRACK_SOURCES_PATH = path.join(ROOT, 'src', 'data', 'pastTrackSources.json');
 const LOCAL_STORIES_PATH = path.join(ROOT, 'src', 'data', 'localStories.ts');
+const LOCAL_STORIES_INDEX_PATH = path.join(ROOT, 'src', 'data', 'localStoriesIndex.ts');
 const LANDING_DATA_PATH = path.join(ROOT, 'src', 'data', 'landingData.ts');
 const EVIDENCE_LINKS_PATH = path.join(ROOT, 'src', 'data', 'evidenceLinkFiles.ts');
 const OVERVIEW_EVIDENCE_PATH = path.join(ROOT, 'src', 'data', 'overviewEvidence.ts');
@@ -68,6 +70,9 @@ const pastTrackSourcesContent = fs.existsSync(PASTTRACK_SOURCES_PATH)
   ? fs.readFileSync(PASTTRACK_SOURCES_PATH, 'utf8')
   : '';
 const localStoriesContent = fs.readFileSync(LOCAL_STORIES_PATH, 'utf8');
+const localStoriesIndexContent = fs.existsSync(LOCAL_STORIES_INDEX_PATH)
+  ? fs.readFileSync(LOCAL_STORIES_INDEX_PATH, 'utf8')
+  : '';
 const landingDataContent = fs.existsSync(LANDING_DATA_PATH)
   ? fs.readFileSync(LANDING_DATA_PATH, 'utf8')
   : '';
@@ -396,80 +401,6 @@ function deriveGridSquare(gridRef) {
     .match(/^([A-Z]{2})\s*(\d{3,5})\s*(\d{3,5})$/);
   if (!m) return null;
   return `${m[1]}${m[2].slice(0, 2)}${m[3].slice(0, 2)}`;
-}
-
-function wgs84ToOsgb36EastNorth(latDeg, lonDeg) {
-  const DEG_TO_RAD = Math.PI / 180;
-  const lat = latDeg * DEG_TO_RAD;
-  const lon = lonDeg * DEG_TO_RAD;
-  const WGS84_A = 6378137.0;
-  const WGS84_B = 6356752.314245;
-  const AIRY_A = 6377563.396;
-  const AIRY_B = 6356256.909;
-  const e2Wgs = 1 - (WGS84_B * WGS84_B) / (WGS84_A * WGS84_A);
-  const sinLat = Math.sin(lat);
-  const cosLat = Math.cos(lat);
-  const nu1 = WGS84_A / Math.sqrt(1 - e2Wgs * sinLat * sinLat);
-  const x1 = nu1 * cosLat * Math.cos(lon);
-  const y1 = nu1 * cosLat * Math.sin(lon);
-  const z1 = nu1 * (1 - e2Wgs) * sinLat;
-  const scale = 1 + 20.4894e-6;
-  const rx = (-0.1502 / 3600) * DEG_TO_RAD;
-  const ry = (-0.247 / 3600) * DEG_TO_RAD;
-  const rz = (-0.8421 / 3600) * DEG_TO_RAD;
-  const x2 = -446.448 + x1 * scale - y1 * rz + z1 * ry;
-  const y2 = 125.157 + x1 * rz + y1 * scale - z1 * rx;
-  const z2 = -542.06 - x1 * ry + y1 * rx + z1 * scale;
-  const e2Airy = 1 - (AIRY_B * AIRY_B) / (AIRY_A * AIRY_A);
-  const p = Math.hypot(x2, y2);
-  let phi = Math.atan2(z2, p * (1 - e2Airy));
-  for (let i = 0; i < 6; i += 1) {
-    const sinPhi = Math.sin(phi);
-    const nu = AIRY_A / Math.sqrt(1 - e2Airy * sinPhi * sinPhi);
-    phi = Math.atan2(z2 + e2Airy * nu * sinPhi, p);
-  }
-  const lambda = Math.atan2(y2, x2);
-  const F0 = 0.9996012717;
-  const LAT0 = 49 * DEG_TO_RAD;
-  const LON0 = -2 * DEG_TO_RAD;
-  const n = (AIRY_A - AIRY_B) / (AIRY_A + AIRY_B);
-  const n2 = n * n;
-  const n3 = n2 * n;
-  const sinPhi = Math.sin(phi);
-  const cosPhi = Math.cos(phi);
-  const tanPhi = Math.tan(phi);
-  const cos3Phi = cosPhi ** 3;
-  const cos5Phi = cosPhi ** 5;
-  const tan2Phi = tanPhi * tanPhi;
-  const tan4Phi = tan2Phi * tan2Phi;
-  const nu = (AIRY_A * F0) / Math.sqrt(1 - e2Airy * sinPhi * sinPhi);
-  const rho = (AIRY_A * F0 * (1 - e2Airy)) / (1 - e2Airy * sinPhi * sinPhi) ** 1.5;
-  const eta2 = nu / rho - 1;
-  const dLat = phi - LAT0;
-  const sLat = phi + LAT0;
-  const M =
-    AIRY_B *
-    F0 *
-    ((1 + n + (5 / 4) * n2 + (5 / 4) * n3) * dLat -
-      (3 * n + 3 * n2 + (21 / 8) * n3) * Math.sin(dLat) * Math.cos(sLat) +
-      ((15 / 8) * n2 + (15 / 8) * n3) * Math.sin(2 * dLat) * Math.cos(2 * sLat) -
-      (35 / 24) * n3 * Math.sin(3 * dLat) * Math.cos(3 * sLat));
-  const dLon = lambda - LON0;
-  const northing =
-    M -
-    100000 +
-    (nu / 2) * sinPhi * cosPhi * dLon ** 2 +
-    (nu / 24) * sinPhi * cos3Phi * (5 - tan2Phi + 9 * eta2) * dLon ** 4 +
-    (nu / 720) * sinPhi * cos5Phi * (61 - 58 * tan2Phi + tan4Phi) * dLon ** 6;
-  const easting =
-    400000 +
-    nu * cosPhi * dLon +
-    (nu / 6) * cos3Phi * (nu / rho - tan2Phi) * dLon ** 3 +
-    (nu / 120) *
-      cos5Phi *
-      (5 - 18 * tan2Phi + tan4Phi + 14 * eta2 - 58 * tan2Phi * eta2) *
-      dLon ** 5;
-  return { easting, northing };
 }
 
 function parseSjGridRefCentre(gridRef) {
@@ -1231,6 +1162,7 @@ try {
   for (const [label, text] of [
     ['src/data/evidenceLinks.ts', evidenceLinksContent],
     ['src/data/localStories.ts', localStoriesContent],
+    ['src/data/localStoriesIndex.ts', localStoriesIndexContent],
     ['src/data/comparisonPairs.ts', comparisonPairsContent],
     ['src/data/timelineSpatialLayers.ts', timelineSpatialLayersContent],
     ['src/data/landmarkIndex.ts', landmarkIndexContent],
@@ -1476,14 +1408,14 @@ for (const requiredReadmeRef of [
   }
 }
 
-const walkingAdventuresBlock = localStoriesContent.match(
-  /export const WALKING_ADVENTURES[\s\S]*?=\s*\[([\s\S]*?)\n\];/
+const walkingAdventuresBlock = localStoriesIndexContent.match(
+  /export const WALKING_ADVENTURES_INDEX[\s\S]*?=\s*\[([\s\S]*?)\n\];/
 );
 if (walkingAdventuresBlock) {
   for (const titleMatch of walkingAdventuresBlock[1].matchAll(/\btitle:\s*'([^']+)'/g)) {
     if (!designContent.includes(titleMatch[1])) {
       addError(
-        `DESIGN.md: missing canonical WALKING_ADVENTURES title "${titleMatch[1]}" from src/data/localStories.ts`
+        `DESIGN.md: missing canonical WALKING_ADVENTURES_INDEX title "${titleMatch[1]}" from src/data/localStoriesIndex.ts`
       );
     }
   }
@@ -1617,8 +1549,8 @@ if (carouselBlocks.length === 0) {
 }
 
 // 13d. Verify live story, landmark, and statutory heritage counts across README.md, DESIGN.md, AGENTS.md, and dossier
-const localStoriesBlock = localStoriesContent.match(
-  /export const LOCAL_STORIES[\s\S]*?=\s*\[([\s\S]*?)\n\];/
+const localStoriesBlock = localStoriesIndexContent.match(
+  /STORY_SUMMARY_BASES[\s\S]*?=\s*\[([\s\S]*?)\n\];/
 );
 const liveStoryCount = localStoriesBlock
   ? (localStoriesBlock[1].match(/\bheroImageFile:\s*'/g) ?? []).length
@@ -1951,44 +1883,36 @@ for (const deedSuffix of ['/1/3', '/1/13', '/1/15', '/1/16']) {
         'src/data/localStoriesIndex.ts: must remain lightweight and not import localStories, landmarkIndex, or mapData'
       );
     }
-    const extractStoryFields = (src) => {
-      const map = new Map();
-      const re =
-        /\{\s*\n\s*id:\s*'([^']+)',\s*\n\s*title:\s*'([^']+)',[\s\S]*?\n\s*adventureId:\s*'([^']+)',\s*\n\s*era:\s*'([^']+)',\s*\n\s*landmarkId:\s*'([^']+)',\s*\n\s*heroImageFile:\s*'([^']+)',/g;
-      for (const m of src.matchAll(re)) {
-        map.set(m[1], {
-          title: m[2],
-          adventureId: m[3],
-          era: m[4],
-          landmarkId: m[5],
-          heroImageFile: m[6],
-        });
-      }
-      return map;
-    };
-    const fullStoriesMap = extractStoryFields(localStoriesContent);
-    const indexStoriesMap = extractStoryFields(lsiContent);
-    if (fullStoriesMap.size === 0 || indexStoriesMap.size === 0) {
+    const summaryBasesBlock = lsiContent.match(
+      /export const STORY_SUMMARY_BASES[\s\S]*?=\s*\[([\s\S]*?)\n\];/
+    );
+    const indexStoryIds = new Set(
+      summaryBasesBlock
+        ? [...summaryBasesBlock[1].matchAll(/\{\s*\n\s*id:\s*'([^']+)',\s*\n\s*title:/g)].map(
+            (m) => m[1]
+          )
+        : []
+    );
+    const bodiesBlock = localStoriesContent.match(
+      /const LOCAL_STORY_BODIES[\s\S]*?=\s*\{([\s\S]*?)\n\};/
+    );
+    const bodyStoryIds = new Set(
+      bodiesBlock ? [...bodiesBlock[1].matchAll(/\n {2}'([^']+)':\s*\{/g)].map((m) => m[1]) : []
+    );
+    if (indexStoryIds.size === 0 || bodyStoryIds.size === 0) {
       addError('11e: failed to parse story entries from localStories.ts or localStoriesIndex.ts');
     } else {
-      for (const [id, full] of fullStoriesMap.entries()) {
-        const idx = indexStoriesMap.get(id);
-        if (!idx) {
-          addError(`src/data/localStoriesIndex.ts: missing story summary "${id}"`);
-          continue;
-        }
-        for (const field of ['title', 'adventureId', 'era', 'landmarkId', 'heroImageFile']) {
-          if (idx[field] !== full[field]) {
-            addError(
-              `src/data/localStoriesIndex.ts (${id}): ${field} "${idx[field]}" !== localStories.ts "${full[field]}"`
-            );
-          }
+      for (const id of indexStoryIds) {
+        if (!bodyStoryIds.has(id)) {
+          addError(
+            `src/data/localStories.ts: missing story body "${id}" from localStoriesIndex.ts`
+          );
         }
       }
-      for (const id of indexStoriesMap.keys()) {
-        if (!fullStoriesMap.has(id)) {
+      for (const id of bodyStoryIds) {
+        if (!indexStoryIds.has(id)) {
           addError(
-            `src/data/localStoriesIndex.ts: extra story summary "${id}" not in localStories.ts`
+            `src/data/localStories.ts: extra story body "${id}" not in localStoriesIndex.ts`
           );
         }
       }
