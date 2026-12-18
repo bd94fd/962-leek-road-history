@@ -838,11 +838,13 @@ export const SOURCES = {
   },
   pasttrack_35675: {
     id: 'pasttrack_35675',
-    label: 'Staffordshire Past Track 35675 (Bucknall Station)',
-    repository: 'Staffordshire Past Track',
+    label: 'Staffordshire Past Track 35675 (Bucknall Station & Sawmill Crane, Sept 1963)',
+    repository: 'Stoke-on-Trent City Archives / Staffordshire Past Track',
     sourceTier: 'primary',
-    archiveRef: 'Past Track 35675',
+    archiveRef: 'Past Track 35675 (SD1480/195-18, September 1963, Bert Bentley)',
     url: 'https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=35675',
+    accessNote:
+      'Bert Bentley survey photograph (donor ref SD1480/195-18, Sept 1963); catalogue explicitly identifies the travelling-crane legs and gantry visible behind the station house as belonging to the sawmill immediately behind Bucknall Station.',
   },
   pasttrack_38374: {
     id: 'pasttrack_38374',
@@ -1397,11 +1399,13 @@ export const SOURCES = {
   london_gazette_1913_all_saints: {
     id: 'london_gazette_1913_all_saints',
     label:
-      'The London Gazette, Issue 28710 p. 2714 (15 Apr 1913 — Consolidated Chapelry of All Saints, Hanley)',
+      'The London Gazette, Issue 28710 p. 2714 (15 Apr 1913 — Consolidated Chapelry of All Saints, Hanley & Berry Hill Colliery Pumping Station along Leek Road)',
     repository: 'The London Gazette',
     sourceTier: 'primary',
     archiveRef: 'Issue 28710, p. 2714 (15 Apr 1913)',
     url: 'https://www.thegazette.co.uk/London/issue/28710/page/2714',
+    accessNote:
+      'Statutory boundary Order in Council tracing the Consolidated Chapelry of All Saints, Hanley along Ivy House Bridge, the Caldon Canal, Leek Road, the River Trent, and naming Berry Hill Colliery Pumping Station along Leek Road.',
   },
   london_gazette_1920_ellen_payne: {
     id: 'london_gazette_1920_ellen_payne',
@@ -6840,7 +6844,718 @@ export const SOURCES = {
     archiveRef: 'Caldon Canal Conservation Area Review (March 2012), Sections 12–13, pp. 48–58',
     url: 'https://www.stoke.gov.uk/download/downloads/id/437/caldon_canal_conservation_area_appraisal.pdf',
     accessNote:
-      'Secondary council heritage appraisal synthesising corridor housing, farm sales (citing Greenslade 1963), Foxley Bridge chemical works, and British Aluminium rolling mill (PRN 30831); wider corridor context only, not primary company records or 962 Leek Road title deeds.',
+      'Secondary council heritage appraisal synthesising corridor housing, farm sales (citing Greenslade 1963), Foxley Bridge chemical works, and British Aluminium rolling mill (PRN 30831); the publicly accessible 76-page March 2012 council PDF ends after the Norton section and omits Appendix B ("Historic Maps"). Wider corridor context only, not primary company records or 962 Leek Road title deeds.',
+  },
+  // Wave 32 — Workstream 1: Sync #10 (Ward 1843 Ivy House / John Smith Water-Works)
+  ward_1843_ivy_house_waterworks: {
+    id: 'ward_1843_ivy_house_waterworks',
+    label:
+      "John Ward, The Borough of Stoke-upon-Trent (1843), pp. 376–378 — Ivy House Paper Mill & John Smith's Water-Works",
+    repository: 'Internet Archive',
+    sourceTier: 'primary',
+    archiveRef: 'Ward (1843), pp. 376–378',
+    url: 'https://archive.org/stream/boroughstokeupo01wardgoog/boroughstokeupo01wardgoog_djvu.txt',
+    accessNote:
+      'OCR transcript inspected pending original page-image check; distinguishes Messrs. Fourdrinier’s steam-powered Ivy House Paper Mill (est. 1827, pottery copper-plate tissue and wrapping paper) from John Smith’s separate adjoining Water-Works (est. 1820, 48-hp steam engine, 36-yard well, 138 ft forcing pump to a filtration reservoir beside the windmill on the hill overlooking Hanley).',
+  },
+  // Wave 32 — Workstream 2: Corridor War Memorials & Wartime Files
+  wmo_110138_bucknall_war_memorial: {
+    id: 'wmo_110138_bucknall_war_memorial',
+    label:
+      'War Memorials Online 110138 / IWM WMR 13666 — Bucknall War Memorial (A52 Werrington Road)',
+    repository: 'War Memorials Online / Imperial War Museums',
+    sourceTier: 'official',
+    archiveRef: 'WMO 110138 / IWM WMR 13666 (SJ906474; unlisted NHLE)',
+    url: 'https://www.warmemorialsonline.org.uk/memorial/110138/',
+    accessNote:
+      'Verified Staffordshire Bucknall WWI obelisk at Marychurch Road / A52 Werrington Road junction (unlisted on NHLE; distinct from Lincolnshire Bucknall memorials WMO 156898 and WMO 266061).',
+  },
+  wmo_255614_carmountside_cwgc_screen_wall: {
+    id: 'wmo_255614_carmountside_cwgc_screen_wall',
+    label:
+      'War Memorials Online 255614 / IWM WMR 38416 — CWGC Stoke-on-Trent Crematorium Screen Wall, Carmountside',
+    repository: 'War Memorials Online / Imperial War Museums',
+    sourceTier: 'official',
+    archiveRef: 'WMO 255614 / IWM WMR 38416 (Carmountside, Leek Road, Milton; unlisted NHLE)',
+    url: 'https://www.warmemorialsonline.org.uk/memorial/255614/',
+  },
+  wmo_279947_birches_head_st_matthew_wwi: {
+    id: 'wmo_279947_birches_head_st_matthew_wwi',
+    label:
+      "War Memorials Online 279947 / IWM WMR 83860 — Men of Birches Head WWI Window, St Matthew's Church",
+    repository: 'War Memorials Online / Imperial War Museums',
+    sourceTier: 'official',
+    archiveRef: 'WMO 279947 / IWM WMR 83860 (unlisted NHLE)',
+    url: 'https://www.warmemorialsonline.org.uk/memorial/279947/',
+  },
+  wmo_283884_northwood_holy_trinity_wwi: {
+    id: 'wmo_283884_northwood_holy_trinity_wwi',
+    label:
+      'War Memorials Online 283884 / IWM WMR 83839 — Holy Trinity Church, Northwood WWI Memorial Tablet',
+    repository: 'War Memorials Online / Imperial War Museums',
+    sourceTier: 'official',
+    archiveRef: 'WMO 283884 / IWM WMR 83839 (within Grade II Holy Trinity Church, NHLE 1297963)',
+    url: 'https://www.warmemorialsonline.org.uk/memorial/283884/',
+  },
+  wmo_283885_northwood_holy_trinity_wwii: {
+    id: 'wmo_283885_northwood_holy_trinity_wwii',
+    label:
+      'War Memorials Online 283885 / IWM WMR 83841 — Holy Trinity Church, Northwood WWII Memorial Tablet',
+    repository: 'War Memorials Online / Imperial War Museums',
+    sourceTier: 'official',
+    archiveRef: 'WMO 283885 / IWM WMR 83841 (within Grade II Holy Trinity Church, NHLE 1297963)',
+    url: 'https://www.warmemorialsonline.org.uk/memorial/283885/',
+  },
+  commons_2006_bucknall_war_memorial_120594: {
+    id: 'commons_2006_bucknall_war_memorial_120594',
+    label:
+      'Wikimedia Commons / Geograph 120594 — Bucknall War Memorial (Phil Eptlett, 25 Jan 2006, CC BY-SA 2.0)',
+    repository: 'Wikimedia Commons / Geograph',
+    sourceTier: 'primary',
+    archiveRef: 'Geograph 120594 (SJ906474, 25 January 2006)',
+    url: 'https://commons.wikimedia.org/wiki/File:Bucknall_War_Memorial_-_geograph.org.uk_-_120594.jpg',
+  },
+  tna_ho207_1071: {
+    id: 'tna_ho207_1071',
+    label:
+      'TNA HO 207/1071 (1939–1940) — Stoke-on-Trent: Use of Campbell Place Tunnel as Public Air-Raid Shelter',
+    repository: 'The National Archives (Kew)',
+    sourceTier: 'primary',
+    archiveRef: 'HO 207/1071 (C3457196)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C3457196',
+  },
+  tna_ho207_1144: {
+    id: 'tna_ho207_1144',
+    label:
+      'TNA HO 207/1144 (1939–1940) — Stoke-on-Trent: Use of Slippery Pit Tunnel as Public Air-Raid Shelter',
+    repository: 'The National Archives (Kew)',
+    sourceTier: 'primary',
+    archiveRef: 'HO 207/1144 (C3457197)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C3457197',
+  },
+  tna_ho250_15_613a: {
+    id: 'tna_ho250_15_613a',
+    label:
+      'TNA HO 250/15/613A (25 Feb 1941) — ARP Gallantry Case 613A: Thomas Meiklejohn, Deputy Divisional Warden, Stoke-on-Trent',
+    repository: 'The National Archives (Kew)',
+    sourceTier: 'primary',
+    archiveRef: 'HO 250/15/613A (C14149518)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C14149518',
+  },
+  tna_ho250_15_613b: {
+    id: 'tna_ho250_15_613b',
+    label:
+      'TNA HO 250/15/613B (25 Feb 1941) — ARP Gallantry Case 613B: John Albert Steele, Head Warden, Stoke-on-Trent',
+    repository: 'The National Archives (Kew)',
+    sourceTier: 'primary',
+    archiveRef: 'HO 250/15/613B (C14149519)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C14149519',
+  },
+  tna_ho250_15_613c: {
+    id: 'tna_ho250_15_613c',
+    label:
+      'TNA HO 250/15/613C (25 Feb 1941) — ARP Gallantry Case 613C: Frank Lowe, Rescue Service, Stoke-on-Trent',
+    repository: 'The National Archives (Kew)',
+    sourceTier: 'primary',
+    archiveRef: 'HO 250/15/613C (C14149520)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C14149520',
+  },
+  tna_t336_20_32: {
+    id: 'tna_t336_20_32',
+    label:
+      'TNA T 336/20/32 (1941) — Treasury Gallantry Case 786A: Thomas Meiklejohn (Stoke-on-Trent)',
+    repository: 'The National Archives (Kew)',
+    sourceTier: 'primary',
+    archiveRef: 'T 336/20/32 (C18400030)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C18400030',
+  },
+  tna_t336_20_33: {
+    id: 'tna_t336_20_33',
+    label:
+      'TNA T 336/20/33 (1941) — Treasury Gallantry Case 786B: John Albert Steele (Stoke-on-Trent)',
+    repository: 'The National Archives (Kew)',
+    sourceTier: 'primary',
+    archiveRef: 'T 336/20/33 (C18400031)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C18400031',
+  },
+  tna_t336_20_34: {
+    id: 'tna_t336_20_34',
+    label:
+      'TNA T 336/20/34 (1941) — Treasury Gallantry Case 786C: Frank Leslie Lowe (Stoke-on-Trent)',
+    repository: 'The National Archives (Kew)',
+    sourceTier: 'primary',
+    archiveRef: 'T 336/20/34 (C18400032)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C18400032',
+  },
+  tna_t336_18_83: {
+    id: 'tna_t336_18_83',
+    label:
+      'TNA T 336/18/83 (1941) — Treasury Gallantry Case 715A: John Edgar Stanier (Etruria Gas Works, Stoke-on-Trent)',
+    repository: 'The National Archives (Kew)',
+    sourceTier: 'primary',
+    archiveRef: 'T 336/18/83 (C18396565)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C18396565',
+  },
+  tna_t336_18_84: {
+    id: 'tna_t336_18_84',
+    label:
+      'TNA T 336/18/84 (1941) — Treasury Gallantry Case 715B: John Simpson Warrilow (Etruria Gas Works, Stoke-on-Trent)',
+    repository: 'The National Archives (Kew)',
+    sourceTier: 'primary',
+    archiveRef: 'T 336/18/84 (C18396566)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C18396566',
+  },
+  tna_t336_18_85: {
+    id: 'tna_t336_18_85',
+    label:
+      'TNA T 336/18/85 (1941) — Treasury Gallantry Case 715C: Arthur Buckley (Etruria Gas Works, Stoke-on-Trent)',
+    repository: 'The National Archives (Kew)',
+    sourceTier: 'primary',
+    archiveRef: 'T 336/18/85 (C18396567)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C18396567',
+  },
+  tna_t336_18_86: {
+    id: 'tna_t336_18_86',
+    label:
+      'TNA T 336/18/86 (1941) — Treasury Gallantry Case 715D: Percy Kelsall (Etruria Gas Works, Stoke-on-Trent)',
+    repository: 'The National Archives (Kew)',
+    sourceTier: 'primary',
+    archiveRef: 'T 336/18/86 (C18396568)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C18396568',
+  },
+  tna_ho187_1671: {
+    id: 'tna_ho187_1671',
+    label:
+      'TNA HO 187/1671 (1947–1949) — Stoke-on-Trent County Borough Fire Brigades Establishment, Management & Reinforcement Schemes',
+    repository: 'The National Archives (Kew)',
+    sourceTier: 'primary',
+    archiveRef: 'HO 187/1671 (C3367862)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C3367862',
+  },
+  tna_adm157_3497_6: {
+    id: 'tna_adm157_3497_6',
+    label:
+      'TNA ADM 157/3497/6 (1914–1919) — Royal Marines Labour Corps Attestation: John Challinor (born Northwood, Hanley)',
+    repository: 'The National Archives (Kew)',
+    sourceTier: 'primary',
+    archiveRef: 'ADM 157/3497/6 (C16310250)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C16310250',
+  },
+  tna_adm157_3511_37: {
+    id: 'tna_adm157_3511_37',
+    label:
+      'TNA ADM 157/3511/37 (1914–1919) — Royal Marines Labour Corps Attestation: Joseph Bailey (born Northwood, Hanley)',
+    repository: 'The National Archives (Kew)',
+    sourceTier: 'primary',
+    archiveRef: 'ADM 157/3511/37 (C16385257)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C16385257',
+  },
+  london_gazette_1941_meiklejohn_35111: {
+    id: 'london_gazette_1941_meiklejohn_35111',
+    label:
+      'The London Gazette, Supplement 35111 p. 1641 (21 Mar 1941 — Thomas Meiklejohn GM & Civil Defence BEM Awards, Stoke-on-Trent)',
+    repository: 'The London Gazette',
+    sourceTier: 'primary',
+    archiveRef: 'Supplement Issue 35111, p. 1641 (21 Mar 1941)',
+    url: 'https://www.thegazette.co.uk/London/issue/35111/supplement/1641',
+  },
+  london_gazette_1941_stanier_35095: {
+    id: 'london_gazette_1941_stanier_35095',
+    label:
+      'The London Gazette, Supplement 35095 p. 1345 (4 Mar 1941 — John Edgar Stanier GM & Etruria Gas Works Civil Division BEM Awards)',
+    repository: 'The London Gazette',
+    sourceTier: 'primary',
+    archiveRef: 'Supplement Issue 35095, p. 1345 (4 Mar 1941)',
+    url: 'https://www.thegazette.co.uk/London/issue/35095/supplement/1345',
+  },
+  // Wave 32 — Workstream 3: Milton & Berry Hill Industrial Primary Records
+  london_gazette_1873_hardman_24036: {
+    id: 'london_gazette_1873_hardman_24036',
+    label:
+      'The London Gazette, Issue 24036 p. 5083 (18 Nov 1873 — Josiah Hardman & Co., Tar Distillers, Milton Partnership Notice)',
+    repository: 'The London Gazette',
+    sourceTier: 'primary',
+    archiveRef: 'Issue 24036, p. 5083 (18 Nov 1873)',
+    url: 'https://www.thegazette.co.uk/London/issue/24036/page/5083',
+  },
+  london_gazette_1878_hardman_24652: {
+    id: 'london_gazette_1878_hardman_24652',
+    label:
+      'The London Gazette, Issue 24652 p. 6939 (3 Dec 1878 — Josiah Hardman, Milton Anthracene Patent Petition)',
+    repository: 'The London Gazette',
+    sourceTier: 'primary',
+    archiveRef: 'Issue 24652, p. 6939 (3 Dec 1878)',
+    url: 'https://www.thegazette.co.uk/London/issue/24652/page/6939',
+  },
+  london_gazette_1897_hardman_26845: {
+    id: 'london_gazette_1897_hardman_26845',
+    label:
+      'The London Gazette, Issue 26845 p. 2270 (23 Apr 1897 — Josiah Hardman Estate Notice, d. 2 Oct 1896)',
+    repository: 'The London Gazette',
+    sourceTier: 'primary',
+    archiveRef: 'Issue 26845, p. 2270 (23 Apr 1897)',
+    url: 'https://www.thegazette.co.uk/London/issue/26845/page/2270',
+  },
+  london_gazette_1922_hardman_32738: {
+    id: 'london_gazette_1922_hardman_32738',
+    label:
+      'The London Gazette, Issue 32738 p. 6036 (1922 — Josiah Hardman Ltd & Reduced Capital Reduction Notice)',
+    repository: 'The London Gazette',
+    sourceTier: 'primary',
+    archiveRef: 'Issue 32738, p. 6036 (1922)',
+    url: 'https://www.thegazette.co.uk/London/issue/32738/page/6036',
+  },
+  tna_j13_9617_hardman: {
+    id: 'tna_j13_9617_hardman',
+    label:
+      'TNA J 13/9617 (1922) — Chancery Division: Josiah Hardman Ltd & Reduced (Capital Reduction £50,000 to £29,805)',
+    repository: 'The National Archives (Kew)',
+    sourceTier: 'primary',
+    archiveRef: 'J 13/9617 (C5052609)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C5052609',
+  },
+  sro_dw1733_c_3_96_berry_hill: {
+    id: 'sro_dw1733_c_3_96_berry_hill',
+    label:
+      'Staffs RO D(W)1733/C/3/96 (1803) — Letter from Rowley to Sneyd re Berry Hill Colliery, Stoke-on-Trent',
+    repository: 'Staffordshire Record Office (via TNA Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'D(W)1733/C/3/96 (1803)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/b9294c9c-c927-43de-8c1d-c17a9f6e8dca',
+  },
+  hansard_1946_berry_hill_new_haden: {
+    id: 'hansard_1946_berry_hill_new_haden',
+    label:
+      'House of Commons Hansard (16 Jul 1946, Vol. 425 col. 1032) — 1943 New Haden Colliery Miner Transfers to Berry Hill Colliery',
+    repository: 'UK Parliament Hansard',
+    sourceTier: 'primary',
+    archiveRef: 'HC Deb 16 July 1946, Vol. 425 col. 1032 (d0710460-778b-42a0-8c51-5cfbb3a74894)',
+    url: 'https://hansard.parliament.uk/commons/1946-07-16/debates/d0710460-778b-42a0-8c51-5cfbb3a74894',
+  },
+  london_gazette_1952_berry_hill_39592: {
+    id: 'london_gazette_1952_berry_hill_39592',
+    label:
+      'The London Gazette, Issue 39592 p. 3710 (8 Jul 1952 — Berry Hill Collieries Ltd Liquidation Notice)',
+    repository: 'The London Gazette',
+    sourceTier: 'primary',
+    archiveRef: 'Issue 39592, p. 3710 (8 Jul 1952)',
+    url: 'https://www.thegazette.co.uk/London/issue/39592/page/3710',
+  },
+  london_gazette_1956_berry_hill_40787: {
+    id: 'london_gazette_1956_berry_hill_40787',
+    label:
+      'The London Gazette, Supplement 40787 p. 3119 (25 May 1956 — Berry Hill Colliery Birthday Honours Citation)',
+    repository: 'The London Gazette',
+    sourceTier: 'primary',
+    archiveRef: 'Supplement Issue 40787, p. 3119 (25 May 1956)',
+    url: 'https://www.thegazette.co.uk/London/issue/40787/supplement/3119',
+  },
+  london_gazette_1965_berry_hill_43568: {
+    id: 'london_gazette_1965_berry_hill_43568',
+    label:
+      'The London Gazette, Issue 43568 p. 1276 (5 Feb 1965 — NCB Area Surveying Office, Berry Hill Notice)',
+    repository: 'The London Gazette',
+    sourceTier: 'primary',
+    archiveRef: 'Issue 43568, p. 1276 (5 Feb 1965)',
+    url: 'https://www.thegazette.co.uk/London/issue/43568/page/1276',
+  },
+  london_gazette_1969_berry_hill_44961: {
+    id: 'london_gazette_1969_berry_hill_44961',
+    label:
+      'The London Gazette, Issue 44961 p. 10754 (24 Oct 1969 — HM Land Registry Notice: Berry Hill Brickworks)',
+    repository: 'The London Gazette',
+    sourceTier: 'primary',
+    archiveRef: 'Issue 44961, p. 10754 (24 Oct 1969)',
+    url: 'https://www.thegazette.co.uk/London/issue/44961/page/10754',
+  },
+  london_gazette_1970_berry_hill_45024: {
+    id: 'london_gazette_1970_berry_hill_45024',
+    label:
+      'The London Gazette, Issue 45024 p. 886 (22 Jan 1970 — HM Land Registry Notice: Berry Hill Brickworks)',
+    repository: 'The London Gazette',
+    sourceTier: 'primary',
+    archiveRef: 'Issue 45024, p. 886 (22 Jan 1970)',
+    url: 'https://www.thegazette.co.uk/London/issue/45024/page/886',
+  },
+  tna_coal34_74_berry_hill: {
+    id: 'tna_coal34_74_berry_hill',
+    label: 'TNA COAL 34/74 (1949–1952) — Berry Hill Collieries Ltd, West Midlands Division',
+    repository: 'The National Archives (Kew)',
+    sourceTier: 'primary',
+    archiveRef: 'COAL 34/74 (C329459)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C329459',
+  },
+  tna_coal34_1049_berry_hill: {
+    id: 'tna_coal34_1049_berry_hill',
+    label:
+      'TNA COAL 34/1049 (1951) — Berry Hill Collieries Ltd, Stoke-on-Trent (North Staffordshire Annexe)',
+    repository: 'The National Archives (Kew)',
+    sourceTier: 'primary',
+    archiveRef: 'COAL 34/1049 (C16987008)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C16987008',
+  },
+  tna_coal35_85_berry_hill: {
+    id: 'tna_coal35_85_berry_hill',
+    label:
+      'TNA COAL 35/85 (1946–1948) — Coal Industry Nationalisation Act s. 36(2)(b) Licence Application, Berry Hill',
+    repository: 'The National Archives (Kew)',
+    sourceTier: 'primary',
+    archiveRef: 'COAL 35/85 (C14506247)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C14506247',
+  },
+  tna_coal38_944_berry_hill: {
+    id: 'tna_coal38_944_berry_hill',
+    label:
+      'TNA COAL 38/944 (1947–1951) — Berry Hill Collieries Ltd Nationalisation File (Part 1 of 2)',
+    repository: 'The National Archives (Kew)',
+    sourceTier: 'primary',
+    archiveRef: 'COAL 38/944 (C17597461)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C17597461',
+  },
+  tna_coal77_558_berry_hill: {
+    id: 'tna_coal77_558_berry_hill',
+    label:
+      'TNA COAL 77/558 (1942–1952) — Berry Hill Collieries Pithead Baths Management Committee (West Midlands)',
+    repository: 'The National Archives (Kew)',
+    sourceTier: 'primary',
+    archiveRef: 'COAL 77/558 (C5844218)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C5844218',
+  },
+  tna_coal77_559_berry_hill: {
+    id: 'tna_coal77_559_berry_hill',
+    label: 'TNA COAL 77/559 (1959–1962) — Berry Hill Colliery Closure (West Midlands)',
+    repository: 'The National Archives (Kew)',
+    sourceTier: 'primary',
+    archiveRef: 'COAL 77/559 (C5844219)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C5844219',
+  },
+  tna_coal80_95_berry_hill: {
+    id: 'tna_coal80_95_berry_hill',
+    label:
+      'TNA COAL 80/95 (1962–1963) — Berry Hill Computer Centre, Stoke-on-Trent Photographic File',
+    repository: 'The National Archives (Kew)',
+    sourceTier: 'primary',
+    archiveRef: 'COAL 80/95 (C4720366)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C4720366',
+  },
+  tna_coal80_96_berry_hill: {
+    id: 'tna_coal80_96_berry_hill',
+    label: 'TNA COAL 80/96 (1951–1956) — Berry Hill Colliery, Stoke-on-Trent Photographic File',
+    repository: 'The National Archives (Kew)',
+    sourceTier: 'primary',
+    archiveRef: 'COAL 80/96 (C4720367)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C4720367',
+  },
+  tna_coal80_1292_berry_hill: {
+    id: 'tna_coal80_1292_berry_hill',
+    label:
+      'TNA COAL 80/1292 (1977) — Berry Hill Archive Centre, Staffordshire Photographic Negatives',
+    repository: 'The National Archives (Kew)',
+    sourceTier: 'primary',
+    archiveRef: 'COAL 80/1292 (C4721562)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C4721562',
+  },
+  tna_coal80_1293_berry_hill: {
+    id: 'tna_coal80_1293_berry_hill',
+    label: 'TNA COAL 80/1293 (1951) — Berry Hill Colliery, Staffordshire Photographic Negatives',
+    repository: 'The National Archives (Kew)',
+    sourceTier: 'primary',
+    archiveRef: 'COAL 80/1293 (C4721563)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C4721563',
+  },
+  tna_bt31_4891_32518_bullers: {
+    id: 'tna_bt31_4891_32518_bullers',
+    label: 'TNA BT 31/4891/32518 (1890–1916) — Company No. 32518: Bullers Ltd Incorporation File',
+    repository: 'The National Archives (Kew)',
+    sourceTier: 'primary',
+    archiveRef: 'BT 31/4891/32518 (C4824819)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C4824819',
+  },
+  tna_bt34_726_32518_bullers: {
+    id: 'tna_bt34_726_32518_bullers',
+    label: "TNA BT 34/726/32518 (1890–1932) — Bullers Ltd Liquidator's Accounts on Dissolution",
+    repository: 'The National Archives (Kew)',
+    sourceTier: 'primary',
+    archiveRef: 'BT 34/726/32518 (C7074036)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C7074036',
+  },
+  london_gazette_1900_bullers_27186: {
+    id: 'london_gazette_1900_bullers_27186',
+    label:
+      'The London Gazette, Issue 27186 p. 2639 (24 Apr 1900 — Bullers Ltd Tipton Winding-Up Notice)',
+    repository: 'The London Gazette',
+    sourceTier: 'primary',
+    archiveRef: 'Issue 27186, p. 2639 (24 Apr 1900)',
+    url: 'https://www.thegazette.co.uk/London/issue/27186/page/2639',
+  },
+  london_gazette_1969_bullers_44772: {
+    id: 'london_gazette_1969_bullers_44772',
+    label:
+      'The London Gazette, Issue 44772 p. 856 (23 Jan 1969 — Leek New Road Traffic Order Naming Entrance to Bullers Ltd, Milton)',
+    repository: 'The London Gazette',
+    sourceTier: 'primary',
+    archiveRef: 'Issue 44772, p. 856 (23 Jan 1969)',
+    url: 'https://www.thegazette.co.uk/London/issue/44772/page/856',
+  },
+  lancs_ddx1219_1_57_bullers: {
+    id: 'lancs_ddx1219_1_57_bullers',
+    label:
+      'Lancashire Archives DDX 1219/1/57 (1909) — Bullers Ltd, Hanley Elevator & Conveyor Plan (via TNA Discovery)',
+    repository: 'Lancashire Archives (via TNA Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'DDX 1219/1/57 (1909)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/d2067895-637d-42e9-b1c1-561a1119d68b',
+  },
+  sro_4531_2_5_bullers: {
+    id: 'sro_4531_2_5_bullers',
+    label:
+      'Staffs RO 4531/2/5 (1951) — Plan of Part of Bullers Works, Milton (Kilns, Saggers, Jolliers & Stoves)',
+    repository: 'Staffordshire Record Office (via TNA Discovery)',
+    sourceTier: 'primary',
+    archiveRef: '4531/2/5 (1951)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/15bb4b89-a9e4-4fc7-979f-9d4093630ad0',
+  },
+  sro_4531_2_9_bullers: {
+    id: 'sro_4531_2_9_bullers',
+    label:
+      'Staffs RO 4531/2/9 (1966) — Layout Plan of Bullers Works, Milton (Details of Buildings)',
+    repository: 'Staffordshire Record Office (via TNA Discovery)',
+    sourceTier: 'primary',
+    archiveRef: '4531/2/9 (1966)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/d90766ff-8ae6-4276-9d01-cfe0a66cf422',
+  },
+  sro_4531_2_11_bullers: {
+    id: 'sro_4531_2_11_bullers',
+    label:
+      'Staffs RO 4531/2/11 (1960) — OS 1:1250 Plan Sheet SJ 8950E Showing Site of Bullers Works at Milton',
+    repository: 'Staffordshire Record Office (via TNA Discovery)',
+    sourceTier: 'primary',
+    archiveRef: '4531/2/11 (1960)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/a7784d5f-aa0c-434b-ad82-87f58cf77231',
+  },
+  tna_bt31_5856_41104_british_aluminium: {
+    id: 'tna_bt31_5856_41104_british_aluminium',
+    label:
+      'TNA BT 31/5856/41104 (1894–1916) — Company No. 41104: British Aluminium Company Ltd Incorporation File',
+    repository: 'The National Archives (Kew)',
+    sourceTier: 'primary',
+    archiveRef: 'BT 31/5856/41104 (C4831288)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C4831288',
+  },
+  tna_j13_3628_british_aluminium: {
+    id: 'tna_j13_3628_british_aluminium',
+    label: 'TNA J 13/3628 (1904) — Chancery Division: British Aluminium Co Ltd & Reduced',
+    repository: 'The National Archives (Kew)',
+    sourceTier: 'primary',
+    archiveRef: 'J 13/3628 (C5046596)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C5046596',
+  },
+  // Wave 32 — Workstream 4: Bucknall Hospital & Carmountside Primary Records & Photos
+  yhl_po_pb_1_1880_43and44v1n70: {
+    id: 'yhl_po_pb_1_1880_43and44v1n70',
+    label:
+      'Parliamentary Archives YHL/PO/PB/1/1880/43and44V1n70 — Local Act 43 & 44 Vict. c. lviii (1880 Hanley, Stoke & Fenton Joint Hospital District)',
+    repository: 'The National Archives (Parliamentary Archives)',
+    sourceTier: 'primary',
+    archiveRef: 'YHL/PO/PB/1/1880/43and44V1n70 (43 & 44 Vict. c. lviii)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/84ccc526-525b-465c-950d-16a921f74f7a',
+  },
+  vch_staffs_vol8_stoke_local_gov: {
+    id: 'vch_staffs_vol8_stoke_local_gov',
+    label:
+      'Victoria County History of Staffordshire Vol. 8, pp. 194–205 — Stoke-upon-Trent Local Government & Bucknall Hospital (1883 Penkhull / 1886 Bucknall Opening)',
+    repository: 'British History Online / Victoria County History',
+    sourceTier: 'secondary',
+    archiveRef: 'VCH Staffordshire Vol. 8, pp. 194–205',
+    url: 'https://www.british-history.ac.uk/vch/staffs/vol8/pp194-205',
+  },
+  tna_mh12_11499: {
+    id: 'tna_mh12_11499',
+    label:
+      'TNA MH 12/11499 (1893–1896) — Sanitary Papers: Hanley, Stoke and Fenton Joint Hospital Board',
+    repository: 'The National Archives (Kew)',
+    sourceTier: 'primary',
+    archiveRef: 'MH 12/11499 (C3286312)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C3286312',
+  },
+  yhl_po_pb_1_1896_59and60v1n19: {
+    id: 'yhl_po_pb_1_1896_59and60v1n19',
+    label:
+      'Parliamentary Archives YHL/PO/PB/1/1896/59and60V1n19 — Local Act 59 & 60 Vict. c. xxx (1896 Joint Hospital Board Order)',
+    repository: 'The National Archives (Parliamentary Archives)',
+    sourceTier: 'primary',
+    archiveRef: 'YHL/PO/PB/1/1896/59and60V1n19 (59 & 60 Vict. c. xxx)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/4b3287aa-b72a-4fad-bf3c-7de187f27586',
+  },
+  tna_mh12_11508: {
+    id: 'tna_mh12_11508',
+    label:
+      'TNA MH 12/11508 (1897–1900) — Sanitary Papers: Fenton Urban & Hanley, Stoke and Fenton Joint Hospital Board',
+    repository: 'The National Archives (Kew)',
+    sourceTier: 'primary',
+    archiveRef: 'MH 12/11508 (C3286321)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C3286321',
+  },
+  yhl_po_pb_1_1898_61and62v1n277: {
+    id: 'yhl_po_pb_1_1898_61and62v1n277',
+    label:
+      'Parliamentary Archives YHL/PO/PB/1/1898/61and62V1n277 — Local Act 61 & 62 Vict. c. ccxii (1898 Joint Hospital Board Order)',
+    repository: 'The National Archives (Parliamentary Archives)',
+    sourceTier: 'primary',
+    archiveRef: 'YHL/PO/PB/1/1898/61and62V1n277 (61 & 62 Vict. c. ccxii)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/19ef2a72-f6b3-4166-8e18-f1c2cc3bf59f',
+  },
+  yhl_po_pb_1_1902_2e7n102: {
+    id: 'yhl_po_pb_1_1902_2e7n102',
+    label:
+      'Parliamentary Archives YHL/PO/PB/1/1902/2E7n102 — Local Act 2 Edw. VII c. lxxxvi (1902 Joint Hospital Board Order)',
+    repository: 'The National Archives (Parliamentary Archives)',
+    sourceTier: 'primary',
+    archiveRef: 'YHL/PO/PB/1/1902/2E7n102 (2 Edw. VII c. lxxxvi)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/536fe97d-7fc3-4e76-8963-cb0323437d02',
+  },
+  yhl_po_pb_1_1904_4e7clxiv: {
+    id: 'yhl_po_pb_1_1904_4e7clxiv',
+    label:
+      'Parliamentary Archives YHL/PO/PB/1/1904/4E7clxiv — Local Government Board Provisional Orders Confirmation (No. 3) Act 1904 (Joint Hospital Board)',
+    repository: 'The National Archives (Parliamentary Archives)',
+    sourceTier: 'primary',
+    archiveRef: 'YHL/PO/PB/1/1904/4E7clxiv (4 Edw. VII c. clxiv)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/02695850-dd42-4467-98dd-451dafc3d869',
+  },
+  tna_mh48_311: {
+    id: 'tna_mh48_311',
+    label:
+      'TNA MH 48/311 (1904–1905) — Hanley, Stoke, Fenton and Longton Joint Hospital Board Disinfecting Station',
+    repository: 'The National Archives (Kew)',
+    sourceTier: 'primary',
+    archiveRef: 'MH 48/311 (C1870568)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C1870568',
+  },
+  yhl_po_pb_3_plan1921_s1: {
+    id: 'yhl_po_pb_3_plan1921_s1',
+    label:
+      'Parliamentary Archives YHL/PO/PB/3/plan1921/S1 (1921) — Stoke-on-Trent and Stoke Rural Joint Hospital Board Provisional Order Deposited Plan',
+    repository: 'The National Archives (Parliamentary Archives)',
+    sourceTier: 'primary',
+    archiveRef: 'YHL/PO/PB/3/plan1921/S1 (1921)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/c449b007-e9d1-480f-a2cd-2519eb3f1b10',
+  },
+  sro_3399_parcel_5_bucknall_hospital: {
+    id: 'sro_3399_parcel_5_bucknall_hospital',
+    label: 'Staffs RO 3399/Parcel 5 (1921) — Infectious Diseases Hospital, Bucknall',
+    repository: 'Staffordshire Record Office (via TNA Discovery)',
+    sourceTier: 'primary',
+    archiveRef: '3399/Parcel 5 (1921)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/fd1cc899-cc44-40cf-83e6-a2bb577cde9b',
+  },
+  uksi_1993_2635_nsch_trust: {
+    id: 'uksi_1993_2635_nsch_trust',
+    label:
+      'UK Statutory Instrument SI 1993/2635 — North Staffordshire Combined Healthcare NHS Trust (Establishment) Order 1993 (Bucknall Hospital, Eaves Lane, ST2 8LD)',
+    repository: 'legislation.gov.uk',
+    sourceTier: 'official',
+    archiveRef: 'SI 1993/2635',
+    url: 'https://www.legislation.gov.uk/uksi/1993/2635/made',
+  },
+  uksi_1998_2972_nsch_trust: {
+    id: 'uksi_1998_2972_nsch_trust',
+    label:
+      'UK Statutory Instrument SI 1998/2972 — North Staffordshire Combined Healthcare NHS Trust Amendment Order 1998 (Bucknall Hospital, ST2 8LD)',
+    repository: 'legislation.gov.uk',
+    sourceTier: 'official',
+    archiveRef: 'SI 1998/2972',
+    url: 'https://www.legislation.gov.uk/uksi/1998/2972/made',
+  },
+  tna_mh12_11200_343_carmountside: {
+    id: 'tna_mh12_11200_343_carmountside',
+    label:
+      'TNA MH 12/11200/343 (13 Apr 1861) — Poor Law Letter from Burslem Overseer Attesting Carmountside Farming Locality',
+    repository: 'The National Archives (Kew)',
+    sourceTier: 'primary',
+    archiveRef: 'MH 12/11200/343 (C14697022)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C14697022',
+  },
+  tna_os69_10481_carmountside: {
+    id: 'tna_os69_10481_carmountside',
+    label:
+      'TNA OS 69/10481 (1935–2008) — Ordnance Survey Triangulation Station SJ/95/T54 (Carmountside)',
+    repository: 'The National Archives (Kew)',
+    sourceTier: 'primary',
+    archiveRef: 'OS 69/10481 (C13376888)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/C13376888',
+  },
+  hansard_1937_carmountside_school: {
+    id: 'hansard_1937_carmountside_school',
+    label:
+      'House of Commons Hansard (9 Dec 1937 — Coal Bill Debate: £6,500 Coal-Subsidence Costs at Carmountside Senior School)',
+    repository: 'UK Parliament Hansard',
+    sourceTier: 'primary',
+    archiveRef: 'HC Deb 09 December 1937 (58b7f5b0-e418-4db2-a991-5de3d63a3fb8)',
+    url: 'https://hansard.parliament.uk/commons/1937-12-09/debates/58b7f5b0-e418-4db2-a991-5de3d63a3fb8/CoalBill',
+  },
+  sro_bc12_13_57_carmountside: {
+    id: 'sro_bc12_13_57_carmountside',
+    label:
+      'Staffs RO B/C/12/13/57 (30 Mar 1973) — Lichfield Consistory Court Faculty for Consecrated Ground at Carmountside Cemetery',
+    repository: 'Staffordshire Record Office (via TNA Discovery)',
+    sourceTier: 'primary',
+    archiveRef: 'B/C/12/13/57 (30 Mar 1973)',
+    url: 'https://discovery.nationalarchives.gov.uk/details/r/5e158d99-da01-452b-a3db-5473d2034049',
+  },
+  parks_gardens_carmountside_cemetery: {
+    id: 'parks_gardens_carmountside_cemetery',
+    label:
+      'Parks & Gardens UK — Carmountside Cemetery & Crematorium (29.7-Hectare Municipal Site Inventory)',
+    repository: 'Parks & Gardens UK',
+    sourceTier: 'official',
+    archiveRef: 'Parks & Gardens UK: carmountside-cemetery',
+    url: 'https://www.parksandgardens.org/places/carmountside-cemetery',
+  },
+  commons_2007_bucknall_hospital_339394: {
+    id: 'commons_2007_bucknall_hospital_339394',
+    label:
+      'Wikimedia Commons / Geograph 339394 — Bucknall Hospital, Eaves Lane (Steven Birks, 15 Feb 2007, CC BY-SA 2.0)',
+    repository: 'Wikimedia Commons / Geograph',
+    sourceTier: 'primary',
+    archiveRef: 'Geograph 339394 (15 February 2007)',
+    url: 'https://commons.wikimedia.org/wiki/File:Bucknall_Hospital_-_geograph.org.uk_-_339394.jpg',
+  },
+  commons_2012_bucknall_hospital_4255269: {
+    id: 'commons_2012_bucknall_hospital_4255269',
+    label:
+      'Wikimedia Commons / Geograph 4255269 — Bucknall Hospital, Eaves Lane (Jonathan Hutchins, 14 Sep 2012, CC BY-SA 2.0)',
+    repository: 'Wikimedia Commons / Geograph',
+    sourceTier: 'primary',
+    archiveRef: 'Geograph 4255269 (14 September 2012)',
+    url: 'https://commons.wikimedia.org/wiki/File:Bucknall_Hospital_-_geograph.org.uk_-_4255269.jpg',
+  },
+  commons_2012_bucknall_hospital_4255275: {
+    id: 'commons_2012_bucknall_hospital_4255275',
+    label:
+      'Wikimedia Commons / Geograph 4255275 — Bucknall Hospital, Eaves Lane (Jonathan Hutchins, 14 Sep 2012, CC BY-SA 2.0)',
+    repository: 'Wikimedia Commons / Geograph',
+    sourceTier: 'primary',
+    archiveRef: 'Geograph 4255275 (14 September 2012)',
+    url: 'https://commons.wikimedia.org/wiki/File:Bucknall_Hospital_-_geograph.org.uk_-_4255275.jpg',
+  },
+  commons_2012_bucknall_hospital_4255312: {
+    id: 'commons_2012_bucknall_hospital_4255312',
+    label:
+      'Wikimedia Commons / Geograph 4255312 — Bucknall Hospital, Eaves Lane (Jonathan Hutchins, 14 Sep 2012, CC BY-SA 2.0)',
+    repository: 'Wikimedia Commons / Geograph',
+    sourceTier: 'primary',
+    archiveRef: 'Geograph 4255312 (14 September 2012)',
+    url: 'https://commons.wikimedia.org/wiki/File:Bucknall_Hospital_-_geograph.org.uk_-_4255312.jpg',
+  },
+  commons_2015_bucknall_hospital_wall_4397935: {
+    id: 'commons_2015_bucknall_hospital_wall_4397935',
+    label:
+      'Wikimedia Commons / Geograph 4397935 — Damaged Wall, Bucknall Hospital (Stu JP, 24 Mar 2015, CC BY-SA 2.0)',
+    repository: 'Wikimedia Commons / Geograph',
+    sourceTier: 'primary',
+    archiveRef: 'Geograph 4397935 (24 March 2015)',
+    url: 'https://commons.wikimedia.org/wiki/File:Damaged_Wall,_Bucknall_Hospital_-_geograph.org.uk_-_4397935.jpg',
   },
 } as const satisfies Record<string, SourceRecord>;
 

@@ -405,6 +405,22 @@ export const TIMELINE_EVIDENCE: Record<string, readonly string[]> = {
     'commons_2014_leek_road_a5009_abbey_hulton_4074856.jpg',
     'commons_2014_course_disused_railway_4068618.jpg',
   ],
+  '1803-berry-hill-colliery-brickworks': [
+    'pasttrack_1963_bucknall_station_south_38374.jpg',
+    'commons_2006_berry_hill_stoke_120585.jpg',
+    'commons_2006_berryhill_pithead_wheels_331953.jpg',
+    'commons_2015_berryhill_pithead_wheels_4769094.jpg',
+  ],
+  '1914-corridor-war-memorials-rmlc': [
+    'commons_2006_bucknall_war_memorial_120594.jpg',
+    'commons_2019_carmountside_crematorium_6040360.jpg',
+    'commons_2014_northwood_parish_hall_3857145.jpg',
+  ],
+  '1939-stoke-wwii-shelters-arp-gallantry': [
+    'commons_2006_bucknall_war_memorial_120594.jpg',
+    'commons_2019_carmountside_crematorium_6040360.jpg',
+  ],
+  '1947-stoke-postwar-fire-service': ['commons_2006_bucknall_war_memorial_120594.jpg'],
 };
 
 /**

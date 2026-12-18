@@ -525,6 +525,11 @@ export const LANDMARK_INDEX: readonly LandmarkIndexEntry[] = [
       'commons_2012_bucknall_hospital_abbey_view_4255303.jpg',
       'commons_2013_bucknall_hospital_waiting_hall_3569677.jpg',
       'commons_1902_bucknall_hospital_plan_wellcome_v0047600.jpg',
+      'commons_2007_bucknall_hospital_339394.jpg',
+      'commons_2012_bucknall_hospital_4255269.jpg',
+      'commons_2012_bucknall_hospital_4255275.jpg',
+      'commons_2012_bucknall_hospital_4255312.jpg',
+      'commons_2015_bucknall_hospital_wall_4397935.jpg',
     ],
   },
   {
@@ -888,6 +893,13 @@ export const LANDMARK_INDEX: readonly LandmarkIndexEntry[] = [
       'pasttrack_1964_newhouse_road_werrington_38892.jpg',
       'commons_2017_newhouse_court_abbey_hulton_5442630.jpg',
     ],
+  },
+  {
+    id: 'bucknall-war-memorial',
+    shortTitle: 'Bucknall War Memorial (WMO 110138)',
+    lat: 53.024879,
+    lon: -2.143158,
+    imageFile: 'commons_2006_bucknall_war_memorial_120594.jpg',
   },
 ];
 

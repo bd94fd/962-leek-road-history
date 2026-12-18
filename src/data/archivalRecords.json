@@ -160,6 +160,54 @@
       "location": "Baddeley Green, Norton Green & Stockton Brook",
       "postcode": "ST2 / ST6 / ST9",
       "reason": "Excluded address homonym notices in London Gazette Issue 44085 p. 9120 (Baddeley Green), Issue 52018 p. 653 (Norton Green ST6 8PE), and Issue 52107 p. 7711 (Stockton Brook), plus out-of-county Milton/Caldon homonyms (London Gazette 33097, 26226; TNA YHL/PO/PB/5/65/22; DDKE/acc. 7840)."
+    },
+    {
+      "name": "Bucknall, Lincolnshire War Memorials (WMO 156898 & WMO 266061)",
+      "location": "Bucknall, Horncastle, Lincolnshire",
+      "postcode": "LN10 5DT",
+      "reason": "Out-of-county Lincolnshire parish war memorials (WMO 156898 and WMO 266061, LN10 5DT); strictly excluded from Bucknall, Stoke-on-Trent (WMO 110138 / IWM 13666)."
+    },
+    {
+      "name": "Milton, Cambridgeshire War Memorial (WMO 142326)",
+      "location": "Milton, Cambridgeshire",
+      "postcode": "CB24",
+      "reason": "Out-of-county Cambridgeshire parish war memorial (WMO 142326); strictly excluded from Milton, Stoke-on-Trent records."
+    },
+    {
+      "name": "Banbury, Oxfordshire War Memorial (WMO 251197)",
+      "location": "Banbury, Oxfordshire",
+      "postcode": "OX16 2DJ",
+      "reason": "Out-of-county Oxfordshire war memorial (WMO 251197, OX16 2DJ); strictly excluded from Staffordshire corridor memorial records."
+    },
+    {
+      "name": "Norton Green & Norton-le-Moors War Memorials (WMO 268164 & WMO 268593)",
+      "location": "Norton Green / Norton-le-Moors, Stoke-on-Trent",
+      "postcode": "ST6 8PE",
+      "reason": "Distinct northern Stoke-on-Trent parishes (Norton Green WMO 268164, ST6 8PE; Norton-le-Moors WMO 268593); strictly excluded under the Norton Green homonym guardrail."
+    },
+    {
+      "name": "Uncorroborated WWII Carmountside Air-Raid Shelters & Surname-Only TNA Hits (C14151353, C18108581)",
+      "location": "Carmountside / Unlocalised",
+      "postcode": "ST2",
+      "reason": "TNA Discovery returned zero primary records corroborating WWII Carmountside air-raid shelter blog claims, and surname-only TNA hits (C14151353, C18108581) lack verified corridor provenance; strictly excluded."
+    },
+    {
+      "name": "Out-of-County Berry Hill Collieries (Forest of Dean & Mansfield)",
+      "location": "Coleford, Gloucestershire & Mansfield, Nottinghamshire",
+      "postcode": "GL16 / NG18",
+      "reason": "Out-of-county Berry Hill colliery homonyms in the Forest of Dean (Gloucestershire) and Mansfield (Nottinghamshire); strictly excluded from Berry Hill Colliery & Brickworks, Stoke-on-Trent."
+    },
+    {
+      "name": "1945 Portsmouth Gazette False Match (Milton, Portsmouth / s.s. Loch Etive)",
+      "location": "Milton, Portsmouth, Hampshire",
+      "postcode": "PO4",
+      "reason": "False-positive 1945 London Gazette match conflating Milton, Portsmouth with British Aluminium s.s. Loch Etive; strictly excluded from British Aluminium Co. Ltd, Milton, Stoke-on-Trent."
+    },
+    {
+      "name": "Unlocalised Parent-HQ Industrial Notices (London & Worksop) & Modern Personal Bankruptcies (2003–2021)",
+      "location": "London; Worksop, Nottinghamshire; Stoke-on-Trent",
+      "postcode": "EC2 / S80 / ST1",
+      "reason": "Unlocalised London and Worksop parent-HQ corporate notices for Bullers/British Aluminium, modern 2003–2021 personal bankruptcy and probate notices, 2014–2023 administrative ephemera, and unverified HTTP 403 CWGC pages are strictly excluded."
     }
   ],
   "archives": [
@@ -1761,6 +1809,66 @@
       "notes": "Primary national health and parliamentary records for Bucknall Hospital."
     },
     {
+      "id": "cat-bucknall-hospital-statutory-foundation-1880-1921",
+      "recordType": "archive_slot",
+      "repositoryCode": "TNA",
+      "archiveReference": "YHL/PO/PB/1/1880/43and44V1n70, 1896/59and60V1n19, 1898/61and62V1n277, 1902/2E7n102, 1904/4E7clxiv, YHL/PO/PB/3/plan1921/S1; TNA MH 12/11499, MH 12/11508, MH 48/311; Staffs RO 3399/Parcel 5; VCH Vol. 8 pp. 194–205",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "Parliamentary Archives Local Acts & 1921 Plan (1880–1921), TNA MH 12/11499, MH 12/11508, MH 48/311, Staffs RO 3399/Parcel 5, and VCH Staffordshire Vol. 8 pp. 194–205.",
+      "sourceUrl": "https://discovery.nationalarchives.gov.uk/details/r/84ccc526-525b-465c-950d-16a921f74f7a",
+      "sourceIds": [
+        "yhl_po_pb_1_1880_43and44v1n70",
+        "vch_staffs_vol8_stoke_local_gov",
+        "tna_mh12_11499",
+        "yhl_po_pb_1_1896_59and60v1n19",
+        "tna_mh12_11508",
+        "yhl_po_pb_1_1898_61and62v1n277",
+        "yhl_po_pb_1_1902_2e7n102",
+        "yhl_po_pb_1_1904_4e7clxiv",
+        "tna_mh48_311",
+        "yhl_po_pb_3_plan1921_s1",
+        "sro_3399_parcel_5_bucknall_hospital"
+      ],
+      "transcriptionText": "Parliamentary Archives Local Acts (1880, 1896, 1898, 1902, 1904) and 1921 deposited plan establish the Hanley, Stoke, and Fenton (later Stoke-on-Trent and Stoke Rural) Joint Hospital Board. VCH Staffordshire Vol. 8 (pp. 194–205) dates the temporary Penkhull smallpox hospital to 1883 and the Bucknall Hospital opening to 1886. TNA MH 12/11499 (1893–1896), MH 12/11508 (1897–1900), MH 48/311 (1904–1905 disinfecting station), and Staffs RO 3399/Parcel 5 (1921) document sanitary governance and infectious-diseases facilities at Bucknall.",
+      "notes": "Establishes the full 1880–1921 statutory foundation and early sanitary administration of Bucknall Hospital."
+    },
+    {
+      "id": "cat-bucknall-hospital-nhs-trust-1993-1998",
+      "recordType": "archive_slot",
+      "repositoryCode": "UKLA",
+      "archiveReference": "SI 1993/2635 & SI 1998/2972 (North Staffordshire Combined Healthcare NHS Trust)",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "UK Statutory Instruments SI 1993/2635 and SI 1998/2972 via legislation.gov.uk.",
+      "sourceUrl": "https://www.legislation.gov.uk/uksi/1993/2635/made",
+      "sourceIds": [
+        "uksi_1993_2635_nsch_trust",
+        "uksi_1998_2972_nsch_trust"
+      ],
+      "transcriptionText": "UK Statutory Instruments SI 1993/2635 (Establishment Order 1993) and SI 1998/2972 (Amendment Order 1998) formally vest hospital accommodation and community health services at Bucknall Hospital, Eaves Lane, Bucknall, Stoke-on-Trent ST2 8LD in North Staffordshire Combined Healthcare NHS Trust.",
+      "notes": "Official statutory instruments documenting late-20th-century NHS Trust governance of Bucknall Hospital."
+    },
+    {
+      "id": "cat-carmountside-primary-1861-1973",
+      "recordType": "archive_slot",
+      "repositoryCode": "TNA",
+      "archiveReference": "TNA MH 12/11200/343 (1861); TNA OS 69/10481 (1935–2008); HC Deb 9 Dec 1937; Staffs RO B/C/12/13/57 (1973); Parks & Gardens UK",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "TNA MH 12/11200/343 (C14697022), TNA OS 69/10481 (C13376888), House of Commons Hansard 9 Dec 1937, Staffs RO B/C/12/13/57, and Parks & Gardens UK Carmountside Cemetery inventory.",
+      "sourceUrl": "https://discovery.nationalarchives.gov.uk/details/r/C14697022",
+      "sourceIds": [
+        "tna_mh12_11200_343_carmountside",
+        "tna_os69_10481_carmountside",
+        "hansard_1937_carmountside_school",
+        "sro_bc12_13_57_carmountside",
+        "parks_gardens_carmountside_cemetery"
+      ],
+      "transcriptionText": "TNA MH 12/11200/343 (13 Apr 1861) attests Carmountside as a farming locality in a Burslem Overseer Poor Law letter; TNA OS 69/10481 (1935–2008) records Ordnance Survey triangulation station SJ/95/T54 (Carmountside); HC Deb 9 Dec 1937 (Coal Bill) documents £6,500 in coal-subsidence costs at Carmountside Senior School; Staffs RO B/C/12/13/57 (30 Mar 1973) confirms Lichfield Consistory Court faculty jurisdiction over consecrated ground at Carmountside Cemetery; and Parks & Gardens UK documents the 29.7-hectare municipal cemetery and crematorium site.",
+      "notes": "Primary records spanning 1861–1973 for Carmountside; uncorroborated WWII Carmountside air-raid shelter blog claims remain excluded."
+    },
+    {
       "id": "cat-gazette-1913-all-saints",
       "recordType": "archive_slot",
       "repositoryCode": "GAZETTE",
@@ -3348,16 +3456,185 @@
       "id": "rec-pasttrack-38852-pool-house-farm-1964",
       "recordType": "archive_slot",
       "repositoryCode": "PASTTRACK",
-      "archiveReference": "Staffordshire Past Track 38852 (SD1480/188-04, October 1964)",
+      "archiveReference": "Staffordshire Past Track 38852 (SD1480/188-04, October 1964) & Ward (1843) pp. 376–378",
       "transcriptionStatus": "verified",
       "evidenceConfidence": "verified",
-      "sourceCitation": "Staffordshire Past Track ResourceID 38852 (SD1480/188-04) — Pool House Farm, Bucknall (October 1964, Bert Bentley).",
+      "sourceCitation": "Staffordshire Past Track ResourceID 38852 (SD1480/188-04) — Pool House Farm, Bucknall (October 1964, Bert Bentley), cross-checked against John Ward, The Borough of Stoke-upon-Trent (1843), pp. 376–378.",
       "sourceUrl": "https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=38852",
       "sourceIds": [
-        "pasttrack_38852"
+        "pasttrack_38852",
+        "ward_1843_ivy_house_waterworks"
       ],
-      "transcriptionText": "October 1964 Bert Bentley photograph and Past Track catalogue entry for Pool House Farm, Bucknall (SD1480/188-04), located near the bottom of Broughton Road just north of Causley Brook with Bucknall Station and sawmills behind. The catalogue records that mains water, electricity, and telephone were first connected to Pool House Farm in 1956 (scoped strictly to the farmhouse) and quotes John Ward's 1843 History of the Borough of Stoke-upon-Trent regarding the adjacent Ivy House Papermill reservoir and 36-yard-deep well.",
-      "notes": "Wider Bucknall corridor record; the 1956 utility connection applies strictly to Pool House Farm and the Ward (1843) quotation is attributed to the Past Track catalogue description pending direct inspection of Ward's original text. Does not identify 962 Leek Road or overlap the Saw Mills conveyances."
+      "transcriptionText": "October 1964 Bert Bentley photograph and Past Track catalogue entry for Pool House Farm, Bucknall (SD1480/188-04), located near the bottom of Broughton Road just north of Causley Brook with Bucknall Station and sawmills behind. The catalogue records that mains water, electricity, and telephone were first connected to Pool House Farm in 1956 (scoped strictly to the farmhouse). Direct inspection of John Ward (1843, pp. 376–378, OCR transcript pending page-image check) distinguishes two separate establishments rather than one combined hydraulic system: Messrs. Fourdrinier's steam-powered Ivy House Paper Mill (est. 1827, making pottery copper-plate tissue and wrapping paper) and John Smith's separate adjoining Water-Works (est. 1820, 48-hp steam engine, 36-yard well, and 138 ft forcing pump to a filtration reservoir beside the windmill on the hill overlooking Hanley). Ward's text does not place the 36-yard well at Pool House Farm or state that it fed a mill stream there.",
+      "notes": "Wider Bucknall corridor record; the 1956 utility connection applies strictly to Pool House Farm and Ward (1843, pp. 376–378) separates Fourdrinier's 1827 Paper Mill from John Smith's 1820 Water-Works. Does not identify 962 Leek Road or overlap the Saw Mills conveyances."
+    },
+    {
+      "id": "cat-iwm-wmo-corridor-war-memorials",
+      "recordType": "archive_slot",
+      "repositoryCode": "IWM",
+      "archiveReference": "WMO 110138/IWM 13666 (Bucknall); WMO 255614/IWM 38416 (Carmountside CWGC); WMO 279947/IWM 83860 (Birches Head St Matthew's); WMO 283884/IWM 83839 & WMO 283885/IWM 83841 (Holy Trinity Northwood)",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "War Memorials Online & Imperial War Museums War Memorials Register (WMO 110138, 255614, 279947, 283884, 283885; IWM 13666, 38416, 83860, 83839, 83841) and Geograph 120594 (Phil Eptlett, 2006).",
+      "sourceUrl": "https://www.warmemorialsonline.org.uk/memorial/110138/",
+      "sourceIds": [
+        "wmo_110138_bucknall_war_memorial",
+        "wmo_255614_carmountside_cwgc_screen_wall",
+        "wmo_279947_birches_head_st_matthew_wwi",
+        "wmo_283884_northwood_holy_trinity_wwi",
+        "wmo_283885_northwood_holy_trinity_wwii",
+        "commons_2006_bucknall_war_memorial_120594"
+      ],
+      "transcriptionText": "Five verified Staffordshire corridor war memorials: Bucknall War Memorial WWI obelisk at Marychurch Road / A52 Werrington Road (WMO 110138 / IWM 13666, SJ906474), CWGC Stoke-on-Trent Crematorium Screen Wall at Carmountside, Leek Road, Milton (WMO 255614 / IWM 38416), Men of Birches Head WWI Window at St Matthew's Church (WMO 279947 / IWM 83860), and Holy Trinity Church Northwood WWI and WWII memorial tablets (WMO 283884 / IWM 83839 and WMO 283885 / IWM 83841, housed within Grade II listed Holy Trinity Church, NHLE 1297963). NHLE API checks confirm none of the five memorials are individually listed.",
+      "notes": "Strictly excludes out-of-county and adjacent-parish homonym war memorials (logged in excludedHomonyms)."
+    },
+    {
+      "id": "cat-tna-wwi-northwood-rmlc-1914-1919",
+      "recordType": "archive_slot",
+      "repositoryCode": "TNA",
+      "archiveReference": "TNA ADM 157/3497/6 (C16310250) & ADM 157/3511/37 (C16385257)",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "The National Archives ADM 157/3497/6 (John Challinor) and ADM 157/3511/37 (Joseph Bailey), Royal Marines Labour Corps WWI Attestations.",
+      "sourceUrl": "https://discovery.nationalarchives.gov.uk/details/r/C16310250",
+      "sourceIds": [
+        "tna_adm157_3497_6",
+        "tna_adm157_3511_37"
+      ],
+      "transcriptionText": "WWI Royal Marines Labour Corps attestation files for men born in Northwood, Hanley, Staffordshire: John Challinor (ADM 157/3497/6, folios 16–21, age 49 at attestation in Birmingham) and Joseph Bailey (ADM 157/3511/37, folios 249–255, age 38 at attestation in Birmingham).",
+      "notes": "Verified Northwood, Hanley WWI service records via TNA Discovery."
+    },
+    {
+      "id": "cat-tna-wwii-stoke-shelters-gallantry-fire-1939-1949",
+      "recordType": "archive_slot",
+      "repositoryCode": "TNA",
+      "archiveReference": "TNA HO 207/1071, HO 207/1144 (1939–1940); HO 250/15/613A–C, T 336/20/32–34, T 336/18/83–86 (1941); HO 187/1671 (1947–1949)",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "The National Archives HO 207/1071, HO 207/1144, HO 250/15/613A–C, T 336/20/32–34, T 336/18/83–86, and HO 187/1671.",
+      "sourceUrl": "https://discovery.nationalarchives.gov.uk/details/r/C3457196",
+      "sourceIds": [
+        "tna_ho207_1071",
+        "tna_ho207_1144",
+        "tna_ho250_15_613a",
+        "tna_ho250_15_613b",
+        "tna_ho250_15_613c",
+        "tna_t336_20_32",
+        "tna_t336_20_33",
+        "tna_t336_20_34",
+        "tna_t336_18_83",
+        "tna_t336_18_84",
+        "tna_t336_18_85",
+        "tna_t336_18_86",
+        "tna_ho187_1671"
+      ],
+      "transcriptionText": "Thirteen net-new TNA Home Office and Treasury wartime and post-war civil defence files for Stoke-on-Trent: Region No. 9 public air-raid shelter conversion of Campbell Place tunnel (HO 207/1071) and Slippery Pit tunnel (HO 207/1144, 1939–1940); ARP and Rescue Service gallantry dossiers for Thomas Meiklejohn, John Albert Steele, and Frank Leslie Lowe (HO 250/15/613A–C and T 336/20/32–34, 1941); Etruria Gas Works gallantry dossiers for John Edgar Stanier, John Simpson Warrilow, Arthur Buckley, and Percy Kelsall (T 336/18/83–86, 1941); and post-war Stoke-on-Trent Fire Brigades establishment and reinforcement schemes (HO 187/1671, 1947–1949).",
+      "notes": "Verified net-new TNA civil defence records with zero overlap against DT 35/241 or active Loop records."
+    },
+    {
+      "id": "cat-gazette-1941-stoke-civil-defence-gallantry",
+      "recordType": "archive_slot",
+      "repositoryCode": "GAZETTE",
+      "archiveReference": "London Gazette Supplement 35095 p. 1345 (4 Mar 1941) & Supplement 35111 p. 1641 (21 Mar 1941)",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "The London Gazette Supplement Issue 35095 p. 1345 (4 March 1941) and Supplement Issue 35111 p. 1641 (21 March 1941).",
+      "sourceUrl": "https://www.thegazette.co.uk/London/issue/35111/supplement/1641",
+      "sourceIds": [
+        "london_gazette_1941_stanier_35095",
+        "london_gazette_1941_meiklejohn_35111"
+      ],
+      "transcriptionText": "Official WWII London Gazette civil defence gallantry citations for Stoke-on-Trent: Supplement 35095 (4 March 1941, p. 1345) awarding the George Medal to Deputy Gas Engineer John Edgar Stanier and Civil Division BEMs for the 16 January 1941 Etruria Corporation Gas Works raid; and Supplement 35111 (21 March 1941, p. 1641) awarding the George Medal to Deputy Divisional ARP Warden Thomas Meiklejohn and BEMs following the 11 December 1940 bombing rescue.",
+      "notes": "Companion official Gazette citations to TNA HO 250/15/613A–C, T 336/20/32–34, and T 336/18/83–86."
+    },
+    {
+      "id": "cat-josiah-hardman-milton-1873-1922",
+      "recordType": "archive_slot",
+      "repositoryCode": "GAZETTE",
+      "archiveReference": "London Gazette Issues 24036 p. 5083 (1873), 24652 p. 6939 (1878), 26845 p. 2270 (1897), 32738 p. 6036 (1922); TNA J 13/9617 (1922)",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "The London Gazette (1873, 1878, 1897, 1922) and The National Archives J 13/9617 (C5052609) for Josiah Hardman & Co. / Josiah Hardman Ltd, Milton.",
+      "sourceUrl": "https://www.thegazette.co.uk/London/issue/24036/page/5083",
+      "sourceIds": [
+        "london_gazette_1873_hardman_24036",
+        "london_gazette_1878_hardman_24652",
+        "london_gazette_1897_hardman_26845",
+        "london_gazette_1922_hardman_32738",
+        "tna_j13_9617_hardman"
+      ],
+      "transcriptionText": "Five primary records tracing Josiah Hardman's chemical and tar distilling works at Milton, Staffordshire: 18 November 1873 tar distillers partnership notice forming Josiah Hardman & Co. (Issue 24036, p. 5083); 3 December 1878 anthracene patent petition (Issue 24652, p. 6939); 23 April 1897 estate notice recording Josiah Hardman's death on 2 October 1896 (Issue 26845, p. 2270); and 1922 Chancery capital reduction of Josiah Hardman Ltd from £50,000 to £29,805 (TNA J 13/9617 and Issue 32738, p. 6036).",
+      "notes": "Primary corporate and legal records for Josiah Hardman Ltd along the Milton Caldon Canal and Leek line corridor."
+    },
+    {
+      "id": "cat-berry-hill-colliery-brickworks-1803-1977",
+      "recordType": "archive_slot",
+      "repositoryCode": "TNA",
+      "archiveReference": "Staffs RO D(W)1733/C/3/96 (1803); London Gazette 28710, 39592, 40787, 43568, 44961, 45024; Hansard 16 Jul 1946; TNA COAL 34/74, 34/1049, 35/85, 38/944, 77/558–559, 80/95–96, 80/1292–1293",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "Staffs RO D(W)1733/C/3/96, London Gazette (1913–1970), Hansard Vol. 425 col. 1032 (16 Jul 1946), and TNA COAL series (1942–1977) for Berry Hill Colliery & Brickworks, Stoke-on-Trent.",
+      "sourceUrl": "https://discovery.nationalarchives.gov.uk/details/r/C5844219",
+      "sourceIds": [
+        "sro_dw1733_c_3_96_berry_hill",
+        "london_gazette_1913_all_saints",
+        "hansard_1946_berry_hill_new_haden",
+        "london_gazette_1952_berry_hill_39592",
+        "london_gazette_1956_berry_hill_40787",
+        "london_gazette_1965_berry_hill_43568",
+        "london_gazette_1969_berry_hill_44961",
+        "london_gazette_1970_berry_hill_45024",
+        "tna_coal34_74_berry_hill",
+        "tna_coal34_1049_berry_hill",
+        "tna_coal35_85_berry_hill",
+        "tna_coal38_944_berry_hill",
+        "tna_coal77_558_berry_hill",
+        "tna_coal77_559_berry_hill",
+        "tna_coal80_95_berry_hill",
+        "tna_coal80_96_berry_hill",
+        "tna_coal80_1292_berry_hill",
+        "tna_coal80_1293_berry_hill"
+      ],
+      "transcriptionText": "Primary records spanning 1803 to 1977 for Berry Hill Colliery and Berry Hill Brickworks, Stoke-on-Trent: 1803 Rowley-to-Sneyd letter (Staffs RO D(W)1733/C/3/96); 15 April 1913 Gazette boundary notice naming Berry Hill Colliery Pumping Station along Leek Road (Issue 28710, p. 2714); 16 July 1946 Hansard debate on 1943 New Haden miner transfers (Vol. 425 col. 1032); TNA NCB nationalisation, pithead baths, closure, and photographic files (COAL 34/74, 34/1049, 35/85, 38/944, 77/558–559, 80/95–96, 80/1292–1293); 1952 liquidation (Issue 39592, p. 3710); 1956 honours (Supplement 40787, p. 3119); 1965 NCB Area Surveying Office notice (Issue 43568, p. 1276); and 1969–1970 HM Land Registry notices for Berry Hill Brickworks (Issues 44961 & 45024).",
+      "notes": "Strictly excludes out-of-county Forest of Dean and Mansfield Berry Hill colliery homonyms."
+    },
+    {
+      "id": "cat-bullers-ltd-milton-1890-1969",
+      "recordType": "archive_slot",
+      "repositoryCode": "TNA",
+      "archiveReference": "TNA BT 31/4891/32518, BT 34/726/32518; London Gazette 27186 (1900) & 44772 (1969); Lancashire Archives DDX 1219/1/57 (1909, via TNA Discovery); Staffs RO 4531/2/5, 4531/2/9, 4531/2/11 (1951–1966)",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "TNA BT 31/4891/32518, BT 34/726/32518, London Gazette Issues 27186 & 44772, Lancashire Archives DDX 1219/1/57 (via TNA Discovery), and Staffs RO 4531/2/5, 4531/2/9, 4531/2/11.",
+      "sourceUrl": "https://discovery.nationalarchives.gov.uk/details/r/C4824819",
+      "sourceIds": [
+        "tna_bt31_4891_32518_bullers",
+        "tna_bt34_726_32518_bullers",
+        "london_gazette_1900_bullers_27186",
+        "london_gazette_1969_bullers_44772",
+        "lancs_ddx1219_1_57_bullers",
+        "sro_4531_2_5_bullers",
+        "sro_4531_2_9_bullers",
+        "sro_4531_2_11_bullers"
+      ],
+      "transcriptionText": "Primary corporate, plan, and statutory records for Bullers Ltd (electrical porcelain manufacturers, Milton): 1890 incorporation and liquidator accounts (TNA BT 31/4891/32518 and BT 34/726/32518); 24 April 1900 Tipton winding-up notice (Issue 27186, p. 2639); 1909 Hanley elevator and conveyor plan (Lancashire Archives DDX 1219/1/57 via TNA Discovery); 1951–1966 Milton kilns, buildings, and OS 1:1250 SJ 8950E site plans (Staffs RO 4531/2/5, 4531/2/9, 4531/2/11); and 23 January 1969 Leek New Road Traffic Order naming the entrance to Bullers Limited at Milton (Issue 44772, p. 856).",
+      "notes": "Lancashire Archives DDX 1219/1/57 is indexed under repositoryCode TNA via TNA Discovery."
+    },
+    {
+      "id": "cat-british-aluminium-corporate-1894-1904",
+      "recordType": "archive_slot",
+      "repositoryCode": "TNA",
+      "archiveReference": "TNA BT 31/5856/41104 (1894–1916) & TNA J 13/3628 (1904)",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "The National Archives BT 31/5856/41104 (C4831288) and J 13/3628 (C5046596) for British Aluminium Company Ltd.",
+      "sourceUrl": "https://discovery.nationalarchives.gov.uk/details/r/C4831288",
+      "sourceIds": [
+        "tna_bt31_5856_41104_british_aluminium",
+        "tna_j13_3628_british_aluminium"
+      ],
+      "transcriptionText": "Primary national corporate files for British Aluminium Company Ltd: Company No. 41104 incorporation file (BT 31/5856/41104, incorporated 1894 ahead of the 1897 Milton rolling mill opening attested in Stoke City Archives SD 2018) and 1904 Chancery Division capital reduction file (J 13/3628).",
+      "notes": "Excludes the false-positive 1945 Gazette hit mixing Milton, Portsmouth with British Aluminium s.s. Loch Etive."
     }
   ],
   "followUpTasks": [
@@ -3424,6 +3701,22 @@
         "ia_ceramic_soc_v24"
       ],
       "notes": "Check Vol. 25 (1925–26) and later annual membership lists to establish the final attested year of H. F. Cooper at 38 Trent Terrace, Hanley."
+    },
+    {
+      "id": "followup-bucknall-saw-mills-location-conflict",
+      "subject": "Reconcile ~600 m Bucknall Saw Mills / H.M. Cylinder Depot map-location conflict before moving any map pin",
+      "repositoryCode": "SRO",
+      "archiveReference": "Staffs RO D4452/2/3/1/1 (July 1917 Cadman lease & plan) vs. OS Staffordshire XII.14 (1880/1900/1924) & Past Track 35675",
+      "transcriptionStatus": "pending",
+      "evidenceConfidence": "unconfirmed",
+      "sourceCitation": "Pringle et al. (2026) BJMH Figs. 4 & 7 (Staffordshire XII.14 panels at ~389740, 347520), Staffordshire Past Track 35675 (SD1480/195-18, Sept 1963), and Staffs RO D4452/2/3/1/1.",
+      "sourceUrl": "https://discovery.nationalarchives.gov.uk/details/r/e56d7617-e60e-472e-b3d4-772adfb63f37",
+      "sourceIds": [
+        "bjmh_pringle_2026_cylinder_depot",
+        "pasttrack_35675",
+        "tna_d4452_1_1"
+      ],
+      "notes": "Pringle et al. (2026) Figs. 4 & 7 (OS Staffordshire XII.14 1880/1900/1924 panels at ~389740, 347520) and Past Track 35675 (Sept 1963 travelling-crane legs behind Bucknall Station) place a Bucknall Saw Mill immediately behind Bucknall Station (~600 m south-west of the current 53.0291, -2.1489 pin). Inspect original Staffs RO D4452/2/3/1/1 July 1917 Cadman lease plan and full OS XII.14 sheets before moving any map marker."
     }
   ]
 }
