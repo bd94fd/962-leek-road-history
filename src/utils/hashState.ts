@@ -309,7 +309,8 @@ export type HashDiagnosticKind =
   | 'invalid_compare'
   | 'invalid_compare_param'
   | 'invalid_map_param'
-  | 'invalid_img';
+  | 'invalid_img'
+  | 'invalid_item';
 
 export interface HashDiagnostic {
   kind: HashDiagnosticKind;
@@ -320,6 +321,7 @@ export interface HashDiagnostic {
 export interface ParseHashOptions {
   validFiles?: ReadonlySet<string>;
   validCompareIds?: ReadonlySet<string>;
+  validItemIds?: ReadonlySet<string>;
 }
 
 export interface ParseHashStateResult {
@@ -728,7 +730,15 @@ export function parseHashStateWithDiagnostics(
     }
   }
   const story = rawStory && rawStory.trim().length > 0 ? rawStory.trim() : null;
-  const item = rawItem && rawItem.trim().length > 0 ? rawItem.trim() : null;
+  let item: string | null = null;
+  if (rawItem && rawItem.trim().length > 0) {
+    const trimmedItem = rawItem.trim();
+    if (!options?.validItemIds || options.validItemIds.has(trimmedItem)) {
+      item = trimmedItem;
+    } else {
+      diagnostics.push({ kind: 'invalid_item', param: 'item', rawValue: trimmedItem });
+    }
+  }
   const q = rawQuery && rawQuery.trim().length > 0 ? rawQuery.trim() : null;
 
   const state: ArchiveUrlState = { tab, cat, img, story, item, q, bay };

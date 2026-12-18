@@ -164,6 +164,8 @@ function describeHashDiagnostics(diagnostics: HashDiagnostic[]): string {
       return `That era filter (“${first.rawValue}”) was not recognised, so all eras are shown.`;
     case 'invalid_map_param':
       return 'Some map settings in the link were not recognised and have been reset to defaults.';
+    case 'invalid_item':
+      return `That linked record (“${first.rawValue}”) could not be found in the archive.`;
   }
 }
 
@@ -400,6 +402,7 @@ export default function App() {
   const deepLinkRequestRef = useRef(0);
   const storyDeepLinkRequestRef = useRef(0);
   const compareDeepLinkRequestRef = useRef(0);
+  const itemDeepLinkRequestRef = useRef(0);
   const queryHashTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const cancelPendingQueryHashUpdate = useCallback(() => {
@@ -617,6 +620,30 @@ export default function App() {
     [commitUrlState]
   );
 
+  const resolveDeepLinkItem = useCallback(
+    (tab: TabId, itemId: string | null | undefined) => {
+      const requestId = ++itemDeepLinkRequestRef.current;
+      if (!itemId) return;
+      import('./utils/deepLinkResolvers')
+        .then(({ hasDeepLinkItem }) => hasDeepLinkItem(tab, itemId))
+        .then((exists) => {
+          if (itemDeepLinkRequestRef.current !== requestId) return;
+          if (!exists && urlStateRef.current.tab === tab && urlStateRef.current.item === itemId) {
+            commitUrlState({ item: null }, 'replace');
+            setRouteNotice({
+              message: describeHashDiagnostics([
+                { kind: 'invalid_item', param: 'item', rawValue: itemId },
+              ]),
+            });
+          }
+        })
+        .catch(() => {
+          // Leave item param untouched on transient chunk error
+        });
+    },
+    [commitUrlState]
+  );
+
   // Clean up invalid initial deep-link URL params via history.replaceState on mount
   useEffect(() => {
     if (initialParse.shouldRewrite) {
@@ -624,7 +651,7 @@ export default function App() {
     }
   }, [initialParse, replaceUrlHash]);
 
-  // Resolve initial #img=..., #story=..., and #compare=... deep links asynchronously
+  // Resolve initial #img=..., #story=..., #compare=..., and #item=... deep links asynchronously
   useEffect(() => {
     if (initialUrlState.img) {
       resolveDeepLinkImage(initialUrlState.img);
@@ -635,13 +662,19 @@ export default function App() {
     if (initialUrlState.compare) {
       resolveDeepLinkCompare(initialUrlState.compare);
     }
+    if (initialUrlState.item) {
+      resolveDeepLinkItem(initialUrlState.tab, initialUrlState.item);
+    }
   }, [
+    initialUrlState.tab,
     initialUrlState.img,
     initialUrlState.story,
     initialUrlState.compare,
+    initialUrlState.item,
     resolveDeepLinkImage,
     resolveDeepLinkStory,
     resolveDeepLinkCompare,
+    resolveDeepLinkItem,
   ]);
 
   // Sync document title with active tab
@@ -676,6 +709,7 @@ export default function App() {
         resolveDeepLinkImage(parsed.img);
       }
       resolveDeepLinkCompare(parsed.compare);
+      resolveDeepLinkItem(parsed.tab, parsed.item);
     };
 
     window.addEventListener('hashchange', syncFromUrl);
@@ -690,6 +724,7 @@ export default function App() {
     resolveDeepLinkImage,
     resolveDeepLinkStory,
     resolveDeepLinkCompare,
+    resolveDeepLinkItem,
   ]);
 
   // Print dossier mode hooks (beforeprint/afterprint + matchMedia('print'))
@@ -884,14 +919,14 @@ export default function App() {
   );
 
   const handleSelectTerraceBay = useCallback(
-    (house: string) => {
+    (house: string, options?: { replace?: boolean }) => {
       commitUrlState(
         {
           tab: 'terrace',
           img: lightboxFileRef.current,
           bay: house,
         },
-        'push'
+        options?.replace ? 'replace' : 'push'
       );
     },
     [commitUrlState]
@@ -1002,6 +1037,7 @@ export default function App() {
 
   const handleSelectMapTrail = useCallback(
     (trailId: WalkingAdventureId | null) => {
+      if ((urlStateRef.current.map.trail ?? null) === trailId) return;
       commitUrlState(
         {
           map: {
@@ -1010,7 +1046,7 @@ export default function App() {
             ...(trailId ? { tour: null, tourStep: null } : {}),
           },
         },
-        'replace'
+        'push'
       );
     },
     [commitUrlState]
@@ -1049,7 +1085,8 @@ export default function App() {
   const handleSelectMapLandmarkId = useCallback(
     (landmarkId: string | null) => {
       if (urlStateRef.current.tab !== 'map') return;
-      commitUrlState({ item: landmarkId }, 'replace');
+      if ((urlStateRef.current.item ?? null) === landmarkId) return;
+      commitUrlState({ item: landmarkId }, 'push');
     },
     [commitUrlState]
   );
@@ -1261,8 +1298,14 @@ export default function App() {
   );
 
   const handleViewAllInSection = useCallback(
-    (tab: TabId, query: string) => {
+    (tab: TabId, query: string, providerId?: string) => {
       const trimmed = query.trim() || null;
+      const checklistQueue: HashChecklistQueue =
+        providerId === 'excluded-homonyms'
+          ? 'homonyms'
+          : providerId === 'unverified-leads'
+            ? 'leads'
+            : 'all';
       setHasNavigatedTab(true);
       setFocusRequestNonce((n) => n + 1);
       setAutoStartMapTour(false);
@@ -1290,7 +1333,7 @@ export default function App() {
           sourceSaved: false,
           sourcePage: 1,
           checklistStatus: 'all',
-          checklistQueue: 'all',
+          checklistQueue,
           checklistParish: null,
           checklistRepo: null,
           residentEra: 'all',
@@ -1380,6 +1423,11 @@ export default function App() {
 
   const handleJumpToSavedSource = useCallback(
     (sourceId: string) => {
+      deepLinkRequestRef.current += 1;
+      storyReaderIdRef.current = null;
+      setStoryReaderState(null);
+      lightboxFileRef.current = null;
+      setLightboxState(null);
       setHasNavigatedTab(true);
       setCollectionDrawerOpen(false);
       setFocusRequestNonce((n) => n + 1);
@@ -1400,10 +1448,13 @@ export default function App() {
 
   const handleJumpToCompare = useCallback(
     (pairId: string) => {
+      deepLinkRequestRef.current += 1;
       setHasNavigatedTab(true);
       setCollectionDrawerOpen(false);
       storyReaderIdRef.current = null;
       setStoryReaderState(null);
+      lightboxFileRef.current = null;
+      setLightboxState(null);
       commitUrlState(
         {
           tab: 'gallery',
@@ -1556,6 +1607,11 @@ export default function App() {
           .catch(() => {});
         return;
       }
+      deepLinkRequestRef.current += 1;
+      storyReaderIdRef.current = null;
+      setStoryReaderState(null);
+      lightboxFileRef.current = null;
+      setLightboxState(null);
       setFocusRequestNonce((n) => n + 1);
       commitUrlState(
         {
@@ -1738,16 +1794,15 @@ export default function App() {
                       type="button"
                       data-testid="saved-collection-trigger"
                       aria-expanded={collectionDrawerOpen}
-                      aria-label={`Open saved collection (${savedCollectionCount} saved)`}
                       onClick={() => setCollectionDrawerOpen(true)}
-                      className={`print-hidden inline-flex items-center justify-center gap-1.5 px-3 min-w-[44px] min-h-[44px] md:min-h-[38px] rounded-full border text-xs font-semibold tabular-nums transition-colors cursor-pointer ${
+                      className={`print-hidden relative inline-flex items-center justify-center gap-1.5 px-3 min-w-[44px] min-h-[44px] md:min-h-[38px] rounded-full border text-xs font-semibold tabular-nums transition-colors cursor-pointer ${
                         savedCollectionCount > 0 || sharedColParam
                           ? 'bg-potteries-brick text-white border-potteries-brick hover:bg-potteries-brick-hover'
                           : 'bg-paper-bg text-ink-primary border-control-border hover:bg-surface-muted'
                       }`}
                     >
                       <Bookmark className="w-4 h-4 shrink-0" aria-hidden="true" />
-                      <span className="hidden sm:inline">Saved</span>
+                      <span className="sr-only sm:not-sr-only">Saved</span>{' '}
                       <span
                         data-testid="saved-collection-badge"
                         className={`inline-flex items-center justify-center min-w-[20px] h-[20px] px-1.5 rounded-full text-[11px] tabular-nums font-semibold ${
@@ -1757,6 +1812,10 @@ export default function App() {
                         }`}
                       >
                         {savedCollectionCount}
+                      </span>
+                      <span className="sr-only">
+                        {' '}
+                        {savedCollectionCount === 1 ? 'item' : 'items'} in collection
                       </span>
                     </button>
 

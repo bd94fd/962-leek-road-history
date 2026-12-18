@@ -22,7 +22,7 @@ type SearchArchiveFn = (rawQuery: string) => ArchiveSearchGroup[];
 
 interface ArchiveSearchProps {
   onSelectHit: (hit: ArchiveSearchHit) => void;
-  onViewAllInSection: (tab: TabId, query: string) => void;
+  onViewAllInSection: (tab: TabId, query: string, providerId?: string) => void;
   onSelectGalleryItem: (item: GalleryItem) => void;
   isMobileOpen?: boolean;
   focusTrigger?: number;
@@ -274,7 +274,7 @@ export function ArchiveSearch({
           onSelectHit(option.hit);
         }
       } else {
-        onViewAllInSection(option.tab, query.trim());
+        onViewAllInSection(option.tab, query.trim(), option.providerId);
       }
     },
     [onSelectGalleryItem, onSelectHit, onViewAllInSection, query]

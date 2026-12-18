@@ -115,10 +115,10 @@ describe('Wave 40 — Archive Discoverability & Deep-Link Hardening', () => {
     expect(EXCLUDED_HOMONYMS.length).toBe(33);
 
     const transcriptionGroups = searchArchive('census');
-    const transGroup = transcriptionGroups.find((g) => g.section === 'Archival Transcriptions');
-    if (transGroup) {
-      expect(transGroup.overflowMode).toBe('inline-expand');
-    }
+    const transGroup = transcriptionGroups.find((g) => g.providerId === 'archival-transcriptions');
+    expect(transGroup).toBeDefined();
+    expect(transGroup?.section).toBe('Our House · Archival Transcriptions');
+    expect(transGroup?.overflowMode).toBe('inline-expand');
 
     const titleGroups = searchArchive('Bucknall Station');
     expect(titleGroups.length).toBeGreaterThan(0);

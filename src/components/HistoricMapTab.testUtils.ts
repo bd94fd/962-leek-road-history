@@ -278,6 +278,7 @@ export function createLeafletModuleMock(state: LeafletMockState) {
 
   const divIcon = vi.fn((opts: Record<string, unknown>) => opts);
   const point = vi.fn((x: number, y: number) => ({ x, y }));
+  const latLngBounds = vi.fn((points: [number, number][]) => ({ points }));
 
   return {
     default: {
@@ -289,6 +290,7 @@ export function createLeafletModuleMock(state: LeafletMockState) {
       polyline,
       divIcon,
       point,
+      latLngBounds,
     },
   };
 }

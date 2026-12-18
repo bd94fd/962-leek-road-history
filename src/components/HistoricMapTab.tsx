@@ -110,8 +110,11 @@ import {
 } from '../utils/osgb';
 import {
   matchesBoreholeQuery,
+  matchesGeologyWmsQuery,
+  matchesHistoricAerialViewQuery,
+  matchesHistoricOverlayQuery,
   matchesLandmarkQuery,
-  matchesQueryText,
+  matchesLocalMapPlateQuery,
   matchesStatutoryHeritageQuery,
   normalizeQuery,
 } from '../utils/searchPredicates';
@@ -971,33 +974,22 @@ function HistoricMapTab({
 
   const matchingHistoricOverlays = useMemo(() => {
     if (!q) return [];
-    return HISTORIC_OVERLAYS.filter((layer) =>
-      matchesQueryText([layer.label, layer.shortLabel, layer.era, layer.attribution].join(' '), q)
-    );
+    return HISTORIC_OVERLAYS.filter((layer) => matchesHistoricOverlayQuery(layer, q));
   }, [q]);
 
   const matchingWmsOverlays = useMemo(() => {
     if (!q) return [];
-    return GEOLOGY_WMS_OVERLAYS.filter((layer) =>
-      matchesQueryText(
-        [layer.label, layer.shortLabel, layer.description, layer.attribution].join(' '),
-        q
-      )
-    );
+    return GEOLOGY_WMS_OVERLAYS.filter((layer) => matchesGeologyWmsQuery(layer, q));
   }, [q]);
 
   const matchingAerialViews = useMemo(() => {
     if (!q) return [];
-    return HISTORIC_AERIAL_VIEWS.filter((view) =>
-      matchesQueryText([view.title, view.archiveRef, view.year, view.viewDirection].join(' '), q)
-    );
+    return HISTORIC_AERIAL_VIEWS.filter((view) => matchesHistoricAerialViewQuery(view, q));
   }, [q]);
 
   const matchingLocalPlates = useMemo(() => {
     if (!q) return [];
-    return Object.values(LOCAL_MAP_PLATES).filter((plate) =>
-      matchesQueryText([plate.label, plate.layerId, plate.imageFile].join(' '), q)
-    );
+    return Object.values(LOCAL_MAP_PLATES).filter((plate) => matchesLocalMapPlateQuery(plate, q));
   }, [q]);
 
   const totalMatchingLayersAndPlates =
@@ -1118,7 +1110,6 @@ function HistoricMapTab({
         setActiveTourId(tourOverrideId);
       }
       setSelectedTrailId(null);
-      onSelectTrail?.(null);
       setComparisonMode('fade');
       setTourStepIndex(clamped);
       setPinFilter('All');
@@ -1144,7 +1135,7 @@ function HistoricMapTab({
         }
       }
     },
-    [activeTour, activeTourId, onSelectTrail]
+    [activeTour, activeTourId]
   );
 
   const handleToggleTour = useCallback(() => {
@@ -1153,12 +1144,11 @@ function HistoricMapTab({
       setRailMode('landmark');
     } else {
       setSelectedTrailId(null);
-      onSelectTrail?.(null);
       setTourActive(true);
       setRailMode('tour');
       applyTourStop(0);
     }
-  }, [tourActive, applyTourStop, onSelectTrail]);
+  }, [tourActive, applyTourStop]);
 
   const handleExitTour = useCallback(() => {
     setTourActive(false);
@@ -1365,9 +1355,19 @@ function HistoricMapTab({
     return `${base}|${historic}|${opacity}|${mode}|${split}|${aerial}|${boreholes}|${heritage}|${tiles}|${wms}|${outline}|${pinFilterVal}|${trail}|${tour}|${tourStep}|${lat}|${lon}|${zoom}`;
   }, []);
 
+  const serializeDiscreteMapParamsKey = useCallback((params?: MapUrlParams): string => {
+    const trail = params?.trail ?? '';
+    const tour = params?.tour ?? '';
+    const tourStep = tour ? (params?.tourStep ?? 1) : '';
+    return `${trail}|${tour}|${tourStep}`;
+  }, []);
+
   // Sync map layer/tour state back to URL hash via App.tsx
   const mapParamsSyncMountedRef = useRef(false);
   const lastEmittedMapKeyRef = useRef<string>(serializeMapParamsKey(initialMapParams));
+  const lastEmittedDiscreteMapKeyRef = useRef<string>(
+    serializeDiscreteMapParamsKey(initialMapParams)
+  );
   const suppressOutboundSyncRef = useRef(false);
 
   // Reactively apply external initialMapParams updates (e.g. Global Search tour hits, browser Back/Forward)
@@ -1386,6 +1386,7 @@ function HistoricMapTab({
     }
     suppressOutboundSyncRef.current = true;
     lastEmittedMapKeyRef.current = incomingKey;
+    lastEmittedDiscreteMapKeyRef.current = serializeDiscreteMapParamsKey(initialMapParams);
 
     const incomingTourId = initialMapParams?.tour;
     const matchedTour = incomingTourId
@@ -1465,28 +1466,39 @@ function HistoricMapTab({
         });
       }
     }
-  }, [initialMapParams, serializeMapParamsKey, applyTourStop]);
+  }, [initialMapParams, serializeMapParamsKey, serializeDiscreteMapParamsKey, applyTourStop]);
 
   useEffect(() => {
     if (!onMapStateChange || !isActive) return;
     const currentParams = buildCurrentMapUrlParams();
     const currentKey = serializeMapParamsKey(currentParams);
+    const currentDiscreteKey = serializeDiscreteMapParamsKey(currentParams);
     if (!mapParamsSyncMountedRef.current) {
       mapParamsSyncMountedRef.current = true;
       lastEmittedMapKeyRef.current = currentKey;
+      lastEmittedDiscreteMapKeyRef.current = currentDiscreteKey;
       return;
     }
     if (suppressOutboundSyncRef.current) {
       suppressOutboundSyncRef.current = false;
       lastEmittedMapKeyRef.current = currentKey;
+      lastEmittedDiscreteMapKeyRef.current = currentDiscreteKey;
       return;
     }
     if (currentKey === lastEmittedMapKeyRef.current) {
       return;
     }
+    const isDiscreteChange = currentDiscreteKey !== lastEmittedDiscreteMapKeyRef.current;
     lastEmittedMapKeyRef.current = currentKey;
-    onMapStateChange(currentParams, true);
-  }, [buildCurrentMapUrlParams, serializeMapParamsKey, onMapStateChange, isActive]);
+    lastEmittedDiscreteMapKeyRef.current = currentDiscreteKey;
+    onMapStateChange(currentParams, !isDiscreteChange);
+  }, [
+    buildCurrentMapUrlParams,
+    serializeMapParamsKey,
+    serializeDiscreteMapParamsKey,
+    onMapStateChange,
+    isActive,
+  ]);
 
   // Switch to cached local archival plates automatically when going offline
   useEffect(() => {
@@ -2057,9 +2069,23 @@ function HistoricMapTab({
     disabled: isPrinting,
   });
 
+  const prevFocusedItemIdRef = useRef<string | null | undefined>(focusedItemId);
+
   // Focus & center map when navigated from global search or URL #tab=map&item=<landmark_id>
   useEffect(() => {
-    if (!focusedItemId || isPrinting || !isActive) return;
+    const prevFocusedItemId = prevFocusedItemIdRef.current;
+    prevFocusedItemIdRef.current = focusedItemId;
+
+    if (isPrinting || !isActive) return;
+
+    if (!focusedItemId) {
+      if (prevFocusedItemId && !tourActive) {
+        setSelectedId(MAP_LANDMARKS[0].id);
+        setRovingMarkerId(MAP_LANDMARKS[0].id);
+        setRailMode('landmark');
+      }
+      return;
+    }
 
     if (focusedItemId.startsWith('map-aerial-')) {
       const aerialId = focusedItemId.slice('map-aerial-'.length);
@@ -2119,7 +2145,7 @@ function HistoricMapTab({
         }
       );
     }
-  }, [focusedItemId, focusRequestNonce, isPrinting, isActive]);
+  }, [focusedItemId, focusRequestNonce, isPrinting, isActive, tourActive]);
 
   const historicOpacityRef = useRef(historicOpacity);
   historicOpacityRef.current = historicOpacity;

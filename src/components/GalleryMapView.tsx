@@ -1,7 +1,7 @@
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 import { Compass, Grid2x2, MapPin, X } from 'lucide-react';
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { CORRIDOR_CENTER } from '../data/corridorCenter';
 import { LANDMARK_INDEX, type LandmarkIndexEntry } from '../data/landmarkIndex';
 import type { GalleryItem } from '../data/types';
@@ -24,16 +24,37 @@ const LANDMARK_BY_ID = new Map<string, LandmarkIndexEntry>(
   LANDMARK_INDEX.map((entry) => [entry.id, entry])
 );
 
+type PopupOpener =
+  { kind: 'marker'; landmarkId: string } | { kind: 'chip'; element: HTMLButtonElement };
+
+function formatPinAriaLabel(shortTitle: string, count: number): string {
+  return `${shortTitle} (${count} ${count === 1 ? 'plate' : 'plates'})`;
+}
+
 function createPinIcon(count: number, isSelected: boolean): L.DivIcon {
   const bg = isSelected ? '#A63D2F' : '#1F4E5F';
   const ring = isSelected ? '0 0 0 3px rgba(166,61,47,0.28)' : '0 2px 6px rgba(0,0,0,0.28)';
   const label = count > 1 ? String(count) : '•';
   return L.divIcon({
     className: 'gallery-map-pin-icon',
-    html: `<span style="display:flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:9999px;background:${bg};color:#ffffff;font-family:var(--font-mono,monospace);font-size:12px;font-weight:700;border:2px solid #ffffff;box-shadow:${ring};cursor:pointer;">${label}</span>`,
+    html: `<span aria-hidden="true" style="display:flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:9999px;background:${bg};color:#ffffff;font-family:var(--font-mono,monospace);font-size:12px;font-weight:700;border:2px solid #ffffff;box-shadow:${ring};cursor:pointer;">${label}</span>`,
     iconSize: [30, 30],
     iconAnchor: [15, 15],
   });
+}
+
+function syncGalleryMarkerA11y(
+  marker: L.Marker,
+  shortTitle: string,
+  plateCount: number,
+  isSelected: boolean
+) {
+  const el = marker.getElement?.();
+  if (!el) return;
+  el.setAttribute('role', 'button');
+  el.setAttribute('tabindex', '0');
+  el.setAttribute('aria-label', formatPinAriaLabel(shortTitle, plateCount));
+  el.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
 }
 
 export default function GalleryMapView({
@@ -45,7 +66,12 @@ export default function GalleryMapView({
   const mapContainerRef = useRef<HTMLDivElement | null>(null);
   const mapRef = useRef<L.Map | null>(null);
   const markersLayerRef = useRef<L.LayerGroup | null>(null);
+  const markerByIdRef = useRef<Map<string, L.Marker>>(new Map());
+  const popupOpenerRef = useRef<PopupOpener | null>(null);
+  const closePopupBtnRef = useRef<HTMLButtonElement | null>(null);
   const [selectedLandmarkId, setSelectedLandmarkId] = useState<string | null>(null);
+  const selectedLandmarkIdRef = useRef<string | null>(selectedLandmarkId);
+  selectedLandmarkIdRef.current = selectedLandmarkId;
 
   const { groups, mappedPlateCount, unmappedPlateCount } = useMemo(() => {
     const grouped = new Map<string, GalleryItem[]>();
@@ -93,8 +119,58 @@ export default function GalleryMapView({
   useEffect(() => {
     if (selectedLandmarkId && !groups.some((g) => g.landmark.id === selectedLandmarkId)) {
       setSelectedLandmarkId(null);
+      popupOpenerRef.current = null;
     }
   }, [groups, selectedLandmarkId]);
+
+  const closePopup = useCallback(() => {
+    const opener = popupOpenerRef.current;
+    popupOpenerRef.current = null;
+    setSelectedLandmarkId(null);
+    const restoreFocus = () => {
+      if (!opener) return;
+      if (opener.kind === 'marker') {
+        const el = markerByIdRef.current.get(opener.landmarkId)?.getElement?.();
+        if (el?.isConnected) {
+          el.focus();
+        }
+      } else if (opener.element.isConnected) {
+        opener.element.focus();
+      }
+    };
+    if (typeof window !== 'undefined' && typeof window.requestAnimationFrame === 'function') {
+      window.requestAnimationFrame(restoreFocus);
+    } else {
+      restoreFocus();
+    }
+  }, []);
+
+  // Move focus to popup close button when a landmark popup opens
+  useEffect(() => {
+    if (!selectedGroup) return;
+    const focusClose = () => {
+      closePopupBtnRef.current?.focus();
+    };
+    if (typeof window !== 'undefined' && typeof window.requestAnimationFrame === 'function') {
+      window.requestAnimationFrame(focusClose);
+    } else {
+      focusClose();
+    }
+  }, [selectedGroup]);
+
+  // Allow Escape to dismiss the landmark popup when no modal dialog or global search popover is open
+  useEffect(() => {
+    if (!selectedLandmarkId) return;
+    const handleEscape = (event: globalThis.KeyboardEvent) => {
+      if (event.key !== 'Escape' || event.defaultPrevented) return;
+      if (document.querySelector('dialog[open]')) return;
+      if (document.getElementById('global-archive-search-results')) return;
+      event.preventDefault();
+      closePopup();
+    };
+    window.addEventListener('keydown', handleEscape);
+    return () => window.removeEventListener('keydown', handleEscape);
+  }, [selectedLandmarkId, closePopup]);
 
   // Initialize Leaflet map once
   useEffect(() => {
@@ -117,19 +193,21 @@ export default function GalleryMapView({
     markersLayerRef.current = layerGroup;
 
     return () => {
+      markerByIdRef.current.clear();
       map.remove();
       mapRef.current = null;
       markersLayerRef.current = null;
     };
   }, []);
 
-  // Sync markers and auto-fit bounds whenever filtered groups or selection change
+  // Build markers and auto-fit bounds whenever filtered groups change
   useEffect(() => {
     const map = mapRef.current;
     const layerGroup = markersLayerRef.current;
     if (!map || !layerGroup) return;
 
     layerGroup.clearLayers();
+    markerByIdRef.current.clear();
 
     if (groups.length === 0) {
       map.setView([CORRIDOR_CENTER.lat, CORRIDOR_CENTER.lon], CORRIDOR_CENTER.zoom);
@@ -140,24 +218,39 @@ export default function GalleryMapView({
     for (const group of groups) {
       const { landmark, plates } = group;
       boundsPoints.push([landmark.lat, landmark.lon]);
-      const isSelected = landmark.id === selectedLandmarkId;
+      const isSelected = landmark.id === selectedLandmarkIdRef.current;
+      const ariaLabel = formatPinAriaLabel(landmark.shortTitle, plates.length);
       const marker = L.marker([landmark.lat, landmark.lon], {
         icon: createPinIcon(plates.length, isSelected),
-        title: `${landmark.shortTitle} (${plates.length} ${plates.length === 1 ? 'plate' : 'plates'})`,
-        alt: `${landmark.shortTitle} (${plates.length} ${plates.length === 1 ? 'plate' : 'plates'})`,
+        title: ariaLabel,
+        alt: ariaLabel,
       });
 
       marker.on('click', () => {
+        popupOpenerRef.current = { kind: 'marker', landmarkId: landmark.id };
         setSelectedLandmarkId(landmark.id);
       });
+      marker.on('keydown', (leafletEvent: L.LeafletKeyboardEvent) => {
+        const orig = (leafletEvent as { originalEvent?: globalThis.KeyboardEvent })?.originalEvent;
+        if (!orig) return;
+        const key = orig.key;
+        if (key === 'Enter' || key === ' ' || key === 'Spacebar') {
+          orig.preventDefault();
+          orig.stopPropagation();
+          popupOpenerRef.current = { kind: 'marker', landmarkId: landmark.id };
+          setSelectedLandmarkId(landmark.id);
+        }
+      });
       marker.addTo(layerGroup);
+      syncGalleryMarkerA11y(marker, landmark.shortTitle, plates.length, isSelected);
+      markerByIdRef.current.set(landmark.id, marker);
     }
 
     if (typeof map.invalidateSize === 'function') {
       map.invalidateSize();
     }
 
-    if (!selectedLandmarkId) {
+    if (!selectedLandmarkIdRef.current) {
       if (boundsPoints.length === 1) {
         map.setView(boundsPoints[0], 16);
       } else {
@@ -166,6 +259,17 @@ export default function GalleryMapView({
           maxZoom: 16,
         });
       }
+    }
+  }, [groups]);
+
+  // Update live marker icons and aria-pressed in place on selection change
+  useEffect(() => {
+    for (const { landmark, plates } of groups) {
+      const marker = markerByIdRef.current.get(landmark.id);
+      if (!marker) continue;
+      const isSelected = landmark.id === selectedLandmarkId;
+      marker.setIcon(createPinIcon(plates.length, isSelected));
+      syncGalleryMarkerA11y(marker, landmark.shortTitle, plates.length, isSelected);
     }
   }, [groups, selectedLandmarkId]);
 
@@ -249,8 +353,9 @@ export default function GalleryMapView({
                 </h3>
               </div>
               <button
+                ref={closePopupBtnRef}
                 type="button"
-                onClick={() => setSelectedLandmarkId(null)}
+                onClick={closePopup}
                 aria-label="Close landmark plates popup"
                 className="inline-flex items-center justify-center min-w-[44px] min-h-[44px] sm:min-w-[32px] sm:min-h-[32px] rounded-lg text-ink-secondary hover:bg-surface-muted hover:text-ink-primary cursor-pointer"
               >
@@ -321,7 +426,8 @@ export default function GalleryMapView({
                   key={landmark.id}
                   type="button"
                   aria-pressed={active}
-                  onClick={() => {
+                  onClick={(event) => {
+                    popupOpenerRef.current = { kind: 'chip', element: event.currentTarget };
                     setSelectedLandmarkId(landmark.id);
                     mapRef.current?.setView([landmark.lat, landmark.lon], 16);
                   }}

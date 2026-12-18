@@ -38,6 +38,7 @@ export function useTabSearchQuerySync({
 }: UseTabSearchQuerySyncOptions): UseTabSearchQuerySyncResult {
   const [keyword, setKeyword] = useState(initialQuery ?? '');
   const searchInputRef = useRef<HTMLInputElement | null>(null);
+  const lastSyncedQueryRef = useRef<string>(initialQuery ?? '');
   const lastQueryFocusNonceRef = useRef(0);
   const onQuerySyncRef = useRef(onQuerySync);
   const onFocusRequestRef = useRef(onFocusRequest);
@@ -49,7 +50,10 @@ export function useTabSearchQuerySync({
     if (initialQuery !== undefined) {
       const next = initialQuery ?? '';
       setKeyword(next);
-      onQuerySyncRef.current?.(next);
+      if (next !== lastSyncedQueryRef.current) {
+        lastSyncedQueryRef.current = next;
+        onQuerySyncRef.current?.(next);
+      }
       if (
         initialQuery != null &&
         focusRequestNonce > 0 &&

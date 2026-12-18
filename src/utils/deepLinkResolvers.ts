@@ -1,4 +1,24 @@
 import type { GalleryItem } from '../data/types';
+import type { TabId } from './hashState';
+import {
+  getChecklistRecordId,
+  getEpcOnlyRecordId,
+  getExcludedHomonymRecordId,
+  getFollowUpRecordId,
+  getLeadRecordId,
+  getOverviewAuditId,
+  getOverviewContextId,
+  getOverviewFactId,
+  getOverviewVideoId,
+  getPriceRecordId,
+  getResidentRecordId,
+  getSoldPrice962RecordId,
+  getSourceRecordId,
+  getStoryRecordId,
+  getTerraceBayRecordId,
+  getTimelineRecordId,
+  TERRACE_PASSAGE_RECORD_ID,
+} from './recordIds';
 
 export interface DeepLinkImageResult {
   item: GalleryItem;
@@ -30,4 +50,89 @@ export async function loadDeepLinkStoryFallback(
 export async function hasDeepLinkComparePair(compareId: string): Promise<boolean> {
   const { COMPARISON_PAIRS } = await import('../data/comparisonPairs');
   return COMPARISON_PAIRS.some((pair) => pair.id === compareId);
+}
+
+export async function hasDeepLinkItem(tab: TabId, itemId: string): Promise<boolean> {
+  switch (tab) {
+    case 'sources': {
+      const { loadAllSources } = await import('./lazySources');
+      const sources = await loadAllSources();
+      return Object.values(sources).some(
+        (src) => src !== undefined && getSourceRecordId(src.id) === itemId
+      );
+    }
+    case 'checklist': {
+      const { CHECKLIST, EXCLUDED_HOMONYMS, FOLLOW_UP_TASKS, UNCONFIRMED_LEADS } = await import(
+        '../data/checklistData'
+      );
+      return (
+        CHECKLIST.some((item) => getChecklistRecordId(item.id) === itemId) ||
+        EXCLUDED_HOMONYMS.some((homonym) => getExcludedHomonymRecordId(homonym.name) === itemId) ||
+        UNCONFIRMED_LEADS.some((lead) => getLeadRecordId(lead.id) === itemId) ||
+        FOLLOW_UP_TASKS.some((task) => getFollowUpRecordId(task.id) === itemId)
+      );
+    }
+    case 'residents': {
+      const { RESIDENTS, MODERN_RESIDENTS } = await import('../data/residentsData');
+      return (
+        RESIDENTS.some((r) => getResidentRecordId(r.oldNo, r.name) === itemId) ||
+        MODERN_RESIDENTS.some(
+          (r) => getResidentRecordId(`${r.modernHouseNo} Leek Road`, r.name) === itemId
+        )
+      );
+    }
+    case 'terrace': {
+      if (itemId === TERRACE_PASSAGE_RECORD_ID) return true;
+      const { TERRACE_BAYS } = await import('../data/terraceLedger');
+      return TERRACE_BAYS.some((bay) => getTerraceBayRecordId(bay.displayLabel) === itemId);
+    }
+    case 'prices': {
+      const { TERRACE_SALES, SOLD_PRICES_962, TERRACE_EPC_ONLY } = await import(
+        '../data/pricesData'
+      );
+      return (
+        TERRACE_SALES.some((row) => getPriceRecordId(row.houseNo) === itemId) ||
+        SOLD_PRICES_962.some((record) => getSoldPrice962RecordId(record.date) === itemId) ||
+        TERRACE_EPC_ONLY.some((entry) => getEpcOnlyRecordId(entry.houseNo) === itemId)
+      );
+    }
+    case 'timeline': {
+      const { TIMELINE } = await import('../data/timelineData');
+      return TIMELINE.some((ev) => getTimelineRecordId(ev.id) === itemId);
+    }
+    case 'overview':
+    case 'house': {
+      const { KEY_FACTS, AUDIT_CORRECTIONS, OVERVIEW_CONTEXT_ITEMS, VIDEOS } = await import(
+        '../data/overviewData'
+      );
+      return (
+        KEY_FACTS.some((fact) => getOverviewFactId(fact.label) === itemId) ||
+        AUDIT_CORRECTIONS.some((audit) => getOverviewAuditId(audit.premise) === itemId) ||
+        OVERVIEW_CONTEXT_ITEMS.some((ctx) => getOverviewContextId(ctx.id) === itemId) ||
+        VIDEOS.some((video) => getOverviewVideoId(video.url) === itemId)
+      );
+    }
+    case 'map': {
+      const { LANDMARK_INDEX_BY_ID } = await import('../data/landmarkIndex');
+      if (LANDMARK_INDEX_BY_ID.has(itemId)) return true;
+      const { BGS_BOREHOLES, STATUTORY_HERITAGE_RECORDS, HISTORIC_AERIAL_VIEWS } = await import(
+        '../data/mapData'
+      );
+      return (
+        BGS_BOREHOLES.some((bh) => `bgs-borehole-${bh.id}` === itemId) ||
+        STATUTORY_HERITAGE_RECORDS.some((rec) => `statutory-heritage-${rec.id}` === itemId) ||
+        HISTORIC_AERIAL_VIEWS.some((view) => `map-aerial-${view.id}` === itemId)
+      );
+    }
+    case 'explore': {
+      const { LOCAL_STORY_SUMMARIES } = await import('../data/localStoriesIndex');
+      return LOCAL_STORY_SUMMARIES.some(
+        (story) => getStoryRecordId(story.id) === itemId || story.id === itemId
+      );
+    }
+    case 'gallery': {
+      const { GALLERY_BY_FILE } = await import('../data/galleryData');
+      return GALLERY_BY_FILE.has(itemId);
+    }
+  }
 }

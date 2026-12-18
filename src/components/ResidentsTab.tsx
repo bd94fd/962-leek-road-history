@@ -75,10 +75,11 @@ export default function ResidentsTab({
     focusRequestNonce,
     onQueryChange,
     onFocusRequest: () => {
-      setInternalEraFilter('all');
+      setEraFilter('all');
     },
   });
   const listRef = useRef<HTMLDivElement | null>(null);
+  const lastHandledFocusKeyRef = useRef<string | null>(null);
   const evidenceRequestRef = useRef(0);
 
   const handleSelectPlateStub = useCallback(
@@ -158,7 +159,14 @@ export default function ResidentsTab({
   );
 
   useEffect(() => {
-    if (!focusedItemId || !focusedResident || focusRequestNonce < 0) return;
+    if (!focusedItemId) {
+      lastHandledFocusKeyRef.current = null;
+      return;
+    }
+    if (!focusedResident || focusRequestNonce < 0) return;
+    const focusKey = `${focusedItemId}:${focusRequestNonce}`;
+    if (lastHandledFocusKeyRef.current === focusKey) return;
+    lastHandledFocusKeyRef.current = focusKey;
     if (eraFilter !== 'all' && focusedResident.kind !== eraFilter) {
       setEraFilter('all');
     }

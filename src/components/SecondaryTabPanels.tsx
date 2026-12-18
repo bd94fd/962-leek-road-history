@@ -60,7 +60,7 @@ export interface SecondaryTabPanelsProps {
   onSectionQueryChange: (query: string) => void;
   onClearFocus: () => void;
   onReturnToSearch?: () => void;
-  onSelectTerraceBay: (house: string) => void;
+  onSelectTerraceBay: (house: string, options?: { replace?: boolean }) => void;
   onNavigateFromTerrace: (target: { tab: TabId; item?: string | null; q?: string | null }) => void;
   onInspectHouseFromPrices: (house: string) => void;
   onNavigateFromSources: (target: { tab: TabId; item?: string | null; q?: string | null }) => void;
