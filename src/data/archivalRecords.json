@@ -747,7 +747,7 @@
         "highlight": "WWI Fallen (15 Aug 1918)"
       },
       "transcriptionText": "Private Frank Proctor (41423), 4th Reserve Bn Dorsetshire Regt, died 15 August 1918 aged 18 (inscribed \"F Proctor\" on the 1922 NSR Memorial Arch, IWM 13561); CWGC additional-information notes (reproduced via Fallen Railwaymen 47800 and A Street Near You 661673) list parents Frank and Amy Proctor at 77 Trent Terrace, Leek Road, Hanley (potentially a post-war next-of-kin address). Parents married 1897 (SRO/35/011); father Frank Procter died March 1947 aged 74, Longton (LGN/12B/093).",
-      "notes": "Unconfirmed pending primary census, directory, or electoral-register proof of the family's residence dates at 77 Trent Terrace: CWGC additional-information notes (reproduced via Fallen Railwaymen 47800 and A Street Near You 661673) list parents Frank and Amy Proctor at 77 Trent Terrace, Leek Road, Hanley, which may be a post-war next-of-kin address rather than proof that Frank lived there or moved by 1918. Verified museum records confirm \"F Proctor\" (Dorsetshire Regiment) on the 1922 NSR Memorial Arch (IWM 13561) and the Wednesday 14 May 1919 St Paul's Cathedral Order of Service booklet in the Science Museum Group Collection (1998-9566 / 2009-7188; nominal roll not yet digitised in public IIIF, accessible via NRM Inreach; retain Wednesday 14 May 1919 as the calendrically coherent SMG catalogue date since 14 May 1919 was a Wednesday whereas 12 May 1919 was a Monday, while noting that an apparent cover-image reading of \"May 12th\" requires a high-resolution visual check before quoting verbatim). CWGC blocks automated lookup with HTTP 403, Findmypast flags its linked matches as AI-generated, and TNA Discovery holds no WO 372 WWI medal index card for service number 41423."
+      "notes": "Unconfirmed pending primary census, directory, or electoral-register proof of the family's residence dates at 77 Trent Terrace: CWGC additional-information notes (reproduced via Fallen Railwaymen 47800 and A Street Near You 661673) list parents Frank and Amy Proctor at 77 Trent Terrace, Leek Road, Hanley, which may be a post-war next-of-kin address rather than proof that Frank lived there or moved by 1918. Source-reliability guardrail (Sync #14): the secondary blog page Londonderry's War — \"Proctor, F (Frank)\" (quarantined in src/data/secondaryLeads.json as lead_londonderrys_war_proctor_1918) repeats CWGC next-of-kin wording rather than providing independent proof of residence, and its claims of a 54-day stay at Foyle Infectious Disease Hospital with cerebrospinal meningitis or Spanish flu are unsubstantiated (footnotes [1] and [2] are generic definitions and global pandemic statistics with no medical or hospital record) and must remain excluded. Verified museum records confirm \"F Proctor\" (Dorsetshire Regiment) on the 1922 NSR Memorial Arch (IWM 13561) and the Wednesday 14 May 1919 St Paul's Cathedral Order of Service booklet in the Science Museum Group Collection (1998-9566 / 2009-7188; nominal roll not yet digitised in public IIIF, accessible via NRM Inreach; retain Wednesday 14 May 1919 as the calendrically coherent SMG catalogue date since 14 May 1919 was a Wednesday whereas 12 May 1919 was a Monday, while noting that an apparent cover-image reading of \"May 12th\" requires a high-resolution visual check before quoting verbatim). CWGC blocks automated lookup with HTTP 403, Findmypast flags its linked matches as AI-generated, and TNA Discovery holds no WO 372 WWI medal index card for service number 41423."
     },
     {
       "id": "res-no81-dutton-1923",
@@ -3323,7 +3323,7 @@
       "id": "rec-keele-sneyd-bucknall-deeds-1373-1856",
       "recordType": "archive_slot",
       "repositoryCode": "SRO",
-      "archiveReference": "Keele University Special Collections GB 172 S (Sneyd Deeds A–K: items 168, 177–181, 187–189)",
+      "archiveReference": "Keele University Special Collections GB 172 S (Sneyd Deeds A–K: items 42–43, 168, 177–181, 187–189)",
       "transcriptionStatus": "verified",
       "evidenceConfidence": "verified",
       "sourceCitation": "Keele University Special Collections, Sneyd Family Papers (GB 172 S), Deeds A–K Handlist (1373–1856).",
@@ -3332,24 +3332,24 @@
         "keele_sneyd_deeds_a_k",
         "hearth_tax_1666"
       ],
-      "transcriptionText": "Keele Sneyd Family Papers Bucknall deeds (GB 172 S, Deeds A–K): 26 May 1373 gift of messuage formerly held by Randolf the smith of Bucknall (item 168); 1681–1707 Bucknall & Eaves deeds with Shallcrosse variants (items 177–181); 1698 Thomas Brunt husbandman deed (distinct from the 1716 blacksmith pending proof); separate 1758 Samuel Dale farm deed; 1795–1814 Paddock Mill flint-grinding water-mill deed and 1814 sale bill; and 1835–1856 Forrester coalmining and beer shop deeds (items 187–189). Also notes that the 1666 Hearth Tax return (41 chargeable households + 29 exempt) covered Bucknall, Eaves, and Ubberley combined rather than Bucknall village alone.",
-      "notes": "Extends verified Bucknall property and craft documentation back to 1373 and corrects 1666 Hearth Tax geographic scope."
+      "transcriptionText": "Keele Sneyd Family Papers Abbey Hulton & Bucknall deeds (GB 172 S, Deeds A–K; catalogue descriptions, originals uninspected): 26 May 1373 gift of messuage formerly held by Randolf the smith of Bucknall (item 168); 1660 Abbey Mill & crofts / Hulton messuage deeds (items 42–43); 1681–1707 Bucknall & Eaves deeds with Shallcrosse variants (items 177–181); 1698 Thomas Brunt husbandman deed (distinct from the 1716 blacksmith pending proof); separate 1758 Samuel Dale farm deed; 1795–1814 Paddock Mill flint-grinding water-mill deed and 1814 sale bill; and 1835–1856 Forrester coalmining and beer shop deeds (items 187–189). Also notes that the 1666 Hearth Tax return (41 chargeable households + 29 exempt) covered Bucknall, Eaves, and Ubberley combined rather than Bucknall village alone.",
+      "notes": "Extends verified Abbey Hulton & Bucknall property and craft documentation back to 1373 (including 1660 items 42–43) and corrects 1666 Hearth Tax geographic scope. Catalogue-level leads only; originals uninspected."
     },
     {
       "id": "rec-keele-sneyd-abbey-hulton-manorial-1680-1922",
       "recordType": "archive_slot",
       "repositoryCode": "SRO",
-      "archiveReference": "Keele University Special Collections GB 172 S (NRA List 381: 1517, 1526, 1604, 1607, 1629, 1634, 1815, 1819, 1859, 2000, 2023, 2224, 2251, 2409–2413)",
+      "archiveReference": "Keele University Special Collections GB 172 S (NRA List 381: 1517, 1526, 1604, 1605, 1607, 1613, 1629, 1634, 1657–1658, 1815, 1819, 1838, 1859, 2000, 2023, 2122, 2205, 2211, 2224, 2238–2239, 2242, 2249, 2251, 2259, 2409–2413)",
       "transcriptionStatus": "verified",
       "evidenceConfidence": "verified",
-      "sourceCitation": "Keele University Special Collections, Sneyd Family Papers Estate & Manorial Handlist (GB 172 S, NRA List 381, 1680–1922).",
+      "sourceCitation": "Keele University Special Collections, Sneyd Family Papers Estate & Manorial Handlist (GB 172 S, NRA List 381, 1630s–1922).",
       "sourceUrl": "https://www.keele.ac.uk/media/k-web/k-central-services/libraries/specialcollections/pdfs/GB172S%20sneyd%20papers%20estate%20and%20manorial.pdf",
       "sourceIds": [
         "keele_sneyd_estate_manorial",
         "keele_sneyd_collection_overview"
       ],
-      "transcriptionText": "Keele Sneyd Estate & Manorial records for Abbey Hulton (GB 172 S, NRA List 381): manorial court rolls & estreats (2409–2413, 1729–1840), 1680 rental (1859), tenant list (1604), 1727 timber survey (1607), c. 1760s Trent & Mersey Canal memo (1629), 1772–1775 farm surveys (1634), 1849 & 1873 books of reference (2224, 2251), 1797–1805 weekly coal tonnage returns for Abbey Hulton & Sneyd Green (2000, 2023), 1889–1905 Shelton Iron & Steel lease papers (1517), and 1902–1922 Foxley mines records (1526, 1815, 1819).",
-      "notes": "Provides comprehensive 1680–1922 manorial, agricultural, canal, and coalmining archival retrieval routes for Abbey Hulton."
+      "transcriptionText": "Keele Sneyd Estate & Manorial catalogue items for Abbey Hulton and Bucknall (GB 172 S, NRA List 381; catalogue descriptions only, originals uninspected): S1838 ([?1630s], p. 235, imperfect survey of [Abbey] Hulton, Bucknall, Burslem & Keele); S1604 ([17th cent.], p. 221, list of tenants in Abbey Hulton, Chatterley & Willaston); S1859 (1680 rental); S1605 ([1719–1755], p. 221, copy valuation of Sneyd estate with lease abstracts, schedules & memoranda); S1607 (1727, p. 221, timber survey in Bradwell Wood, Chatterley & Abbey Hulton); S1613 (1744/45, p. 221, particular of Ralph Sneyd [d. 1733] property in Bucknall, Keele, Knutton, Norton Farm, Red Street & Wolstanton, with widow Anna's dower agreement); S2409–S2413 (2409: 1729–1840 Abbey Hulton court papers incl. Sneyd Green inhabitant lists; 2410: 1733–1765, 26 court rolls; 2411–2413: 1734–1741 & 1770–1781 estreats); S1629 (c. 1760s Trent & Mersey Canal memo); S1634 (1772–1775 farm surveys); S2205 ([1794 or later], pp. 257–258, book of reference to missing maps of Abbey Hulton [Abbey, Abbey Mill, Birches Head, Carmountside, Sneyd Green, Wood Head] & Bucknall/Chesterton); S1657–S1658 (1795 timber valuations in 'Worthington's Ground' for 'Sneyd Green Engine' and at 'Carman Side' [Carmountside] for coal engines); S2000 & S2023 (1797–1805 weekly coal tonnage returns); S2211 ([1810 or later], p. 258, plan of fields at Birches Head); S2224 (1849, p. 259, surveyor Ralph Hales, imperfect book of reference to missing Abbey Hulton map — cross-referenced to GB 172 Bedson Map 3); S2238 ([1859 or later]/1869, p. 260, imperfect Keele estate map & two books of reference cross-referenced to S2242 [1869] & S2249 [1871]); S2239 (1861, signed 1867, p. 260, map of Ralph Sneyd's property at Bucknall); S2122 (1869–1873, p. 253, rental with property descriptions, areas & tenants for Abbey Hulton & Bucknall); S2251 (1873, p. 260, book of reference to missing plan of estates in the manor of Abbey Hulton, Burslem); S2259 (1877, p. 261, plan of land at Bucknall); S1517 (1889–1905 Shelton Iron & Steel lease papers); and S1526/S1815/S1819 (1902–1922 Foxley mines records).",
+      "notes": "Catalogue-level leads only (originals uninspected — do not infer Sneyd ownership of plot 610 or 962 Leek Road until original manuscripts and the pre-1950s Trent Terrace numbering bridge are inspected). Explicit 1795 estate-map qualification: no 1795 Bucknall or Abbey Hulton estate map is identified in the online GB 172 S handlist (the 1794–1795 items are timber valuations S1657–S1658 and reference book S2205 to missing maps), so any reputed 1795 map must not be treated as verified. Remote-only, no-cost enquiry sent to Keele University Special Collections on 18 December 2026 (awaiting reply after 4 Jan 2027 reopening)."
     },
     {
       "id": "rec-prehistoric-roman-hulton-abbey-evidence-limits",
@@ -3635,6 +3635,59 @@
       ],
       "transcriptionText": "Primary national corporate files for British Aluminium Company Ltd: Company No. 41104 incorporation file (BT 31/5856/41104, incorporated 1894 ahead of the 1897 Milton rolling mill opening attested in Stoke City Archives SD 2018) and 1904 Chancery Division capital reduction file (J 13/3628).",
       "notes": "Excludes the false-positive 1945 Gazette hit mixing Milton, Portsmouth with British Aluminium s.s. Loch Etive."
+    },
+    {
+      "id": "rec-bucknall-censuses-1861-1901-finding-aids",
+      "recordType": "archive_slot",
+      "repositoryCode": "TNA",
+      "archiveReference": "TNA RG9/1933 (1861), RG10/2861 (1871; Past Track 21120 / RG10/2861/F9), RG11/2721 (1881), RG12/2169 (1891), RG13/2603 (1901)",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "FreeCEN Staffordshire Census Piece Lists (1861–1901); TNA Census Research Guide (1841–1901 street indexes); Staffordshire Past Track 21120 (donor ref 60/21370, RG10/2861/F9, transcript 563.doc).",
+      "sourceUrl": "https://www.nationalarchives.gov.uk/help-with-your-research/research-guides/census-records/",
+      "sourceIds": [
+        "freecen_1861_rg9_1933",
+        "freecen_1871_1901_bucknall_pieces",
+        "tna_census_research_guide",
+        "pasttrack_21120",
+        "pasttrack_21120_census_1871_transcript"
+      ],
+      "transcriptionText": "Verified 1861–1901 Bucknall census piece finding aids (Hanley registration sub-district; piece-level coverage rather than inspected household transcripts): RG9/1933 (1861, Stoke upon Trent: Bagnall, Bucknall, Bucknall Eaves, Hanley; 5,132 records online on FreeCEN), RG10/2861 (1871, Bagnall, Bucknall, Bucknall Eaves; 0 FreeCEN records), RG11/2721 (1881, Bucknall, Hanley, Stoke upon Trent; 0 records), RG12/2169 (1891, Bagnall, Bucknall, Hanley; 7,969 records online on FreeCEN), and RG13/2603 (1901, Bagnall, Bucknall, Stoke Rural; 0 records), paired with the TNA Census Research Guide (exact-reference lookup 1841–1901; historic street indexes archived online for 1841/1851/1861/1871/1891 and printed in TNA reading rooms for 1881/1901). Direct inspection of Staffordshire Past Track 21120 (donor ref 60/21370, RG10/2861/F9) and its companion Word transcript (563.doc) confirms Page 14 of Bucknall (Stoke on Trent, St. Mary's Bucknall), where column 1 (69–76) records census schedule numbers, not house numbers, enumerating six pre-terrace households (Barlow, Forrester, Barker, Harrison, Paxton, and John Gratton, potter glost placer) with no address link to Trent Terrace or 962 Leek Road.",
+      "notes": "Because Trent Terrace was built c.1900–1910, 1861–1891 returns provide pre-terrace Bucknall context while 1901 and 1911 are primary targets for first terrace residents. Keep all uninspected census images and enumerator sequences strictly separate from modern No. 962 Leek Road until a primary numbering bridge is verified."
+    },
+    {
+      "id": "rec-keele-gb172-bedson-and-s3328-leads",
+      "recordType": "archive_slot",
+      "repositoryCode": "SRO",
+      "archiveReference": "Keele GB 172 Bedson (SEM 19, Maps 2/3/8, Folder 66) & GB 172 S Item S3328 ([1749–]1830)",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "Keele University Special Collections, GB 172 Bedson (Sneyd Bedson: Keele estate papers and maps) & GB 172 S Household/Personal/Public/Legal Handlist (p. 331, S3328).",
+      "sourceUrl": "https://www.keele.ac.uk/media/k-web/k-central-services/libraries/specialcollections/pdfs/GB%20172%20Bedson.pdf",
+      "sourceIds": [
+        "keele_gb172_bedson_handlist",
+        "keele_sneyd_household_legal_s3328",
+        "keele_sneyd_collection_overview"
+      ],
+      "transcriptionText": "Catalogue-level Keele Special Collections estate-map and legal-title leads (originals uninspected): GB 172 Bedson SEM 19 (1875–1878, 'Burselm and Stoke XII 14' in OS first 1:2500 county series with Keele Estate markings via W E Bedson, predating the website's 1898–1900 NLS 25-inch XII.14 layer), Map 2 (1848, Estate in the township of Abbey Hulton, Burslem, imperfect), Map 3 (184[9], Estates in the lordship of Abbey Hulton, Burslem, imperfect/damaged — explicitly cross-referencing GB 172 S S2224), Map 8 (1898 or later, Abbey Hulton estate marked on OS 6\", printed), and Folder 66 (1930s, Bucknall tithe correspondence, maps, etc.); plus GB 172 S Item S3328 ([1749–]1830, undated, Household/Personal/Public/Legal handlist p. 331: Counsel's opinion relating to settlements made on property in Bucknall, Chesterton, Abbey Hulton and elsewhere, with 1749/1786 settlement extracts and 1749–1796 deed schedules).",
+      "notes": "Catalogue-level leads only (originals uninspected — do not cite as proving Sneyd ownership of plot 610 or 962 Leek Road). Follows the remote-only, no-cost research boundary (no physical visits or paid copying orders); no-cost enquiry emailed to Keele University Special Collections on 18 December 2026 (awaiting reply after 4 Jan 2027 reopening)."
+    },
+    {
+      "id": "rec-abbey-hulton-tithe-and-mellor-will-1715",
+      "recordType": "archive_slot",
+      "repositoryCode": "PASTTRACK",
+      "archiveReference": "Past Track 60/12905 (ResourceID 12855, Lichfield B/A/15) & Past Track 60/12906 (Lichfield B/C/11 1715 Mellor, Richard)",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "Staffordshire Past Track 60/12905 (ResourceID 12855, Abbey Hulton Tithe B/A/15); Staffordshire Past Track 60/12906 (Will & Inventory of Richard Mellor of Abbey Hulton, 28 Oct 1715, Lichfield B/C/11); David Horovitz (2003), The Place-Names of Staffordshire (Hob Hill, SJ 9148, 1836 OS).",
+      "sourceUrl": "https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=12855",
+      "sourceIds": [
+        "pasttrack_12855_abbey_hulton_tithe",
+        "pasttrack_12906_richard_mellor_will_1715",
+        "horovitz_2003_place_names_staffs"
+      ],
+      "transcriptionText": "Abbey Hulton Tithe Map & Apportionment (Past Track 60/12905 / ResourceID 12855, Lichfield B/A/15): distinct from the 1845 Bucknall & Bagnall tithe (B/A/15/420), covering Abbey Pool and Abbey Farm only with surrounding areas tithe-free (linked RTF apportionment transcript currently returns HTTP 404). Verified online probate transcription of the Will & Inventory of Richard Mellor of Abbey Hulton, 28 October 1715 (Past Track 60/12906, Lichfield B/C/11 1715 Mellor, Richard): requests burial at Burslem, mentions lands at 'hob Hills' (contextualised by David Horovitz 2003, Place-Names of Staffordshire: Hob Hill, SJ 9148, 1836 OS), and names son Thomas, father Thomas Mellor, wife Sarah, and father-in-law John Burgess.",
+      "notes": "Separates Abbey Hulton tithe coverage (Abbey Pool & Abbey Farm only) from Bucknall & Bagnall B/A/15/420 and documents verified 1715 Abbey Hulton probate evidence."
     }
   ],
   "followUpTasks": [
