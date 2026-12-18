@@ -120,6 +120,10 @@ const LOCAL_STORY_BODIES: Readonly<Record<string, LocalStoryBody>> = {
       'tna_cou1_231',
       'vch_staffs_vol8',
       'thepotteries_goodwin',
+      'tna_rail1019_15_36_caldon_bill_1796',
+      'tna_rail1019_15_41_caldon_petition_1797',
+      'priestley_1831_caldon_canal_froghall',
+      'bradshaw_1833_caldon_canal_levels',
     ],
   },
   'secret-wwi-gas-depot': {
@@ -199,6 +203,13 @@ const LOCAL_STORY_BODIES: Readonly<Record<string, LocalStoryBody>> = {
       'tna_sd4842_42_72',
       'coal_authority_2026',
       'bgs_geology',
+      'tna_bt31_2554_13299_hanley_bucknall_coal',
+      'ia_hunt_mineral_statistics_1868',
+      'ia_home_office_abandoned_mines_1889',
+      'hansard_1899_05_02_ubberley_eight_hours_petition',
+      'hansard_1939_02_17_mining_subsidence_hanley_high_school',
+      'tna_powe8_1053_mossfield_interim_1940',
+      'tna_powe26_892_mossfield_inquiry_1940',
     ],
   },
   'glowing-steel-ivy-house-foundry': {
@@ -231,6 +242,10 @@ const LOCAL_STORY_BODIES: Readonly<Record<string, LocalStoryBody>> = {
       'bfa_epw036110',
       'commons_goodwin_foundry_2007',
       'thepotteries_goodwin',
+      'tna_bt31_1787_6777_ivy_house_colliery',
+      'tna_c16_1018_ivy_house_v_cox_1875',
+      'sro_d3447_4_10_ivy_house_mill_plant_1927_36',
+      'sro_d3447_6_7_ivy_house_mill_plans_1956',
     ],
   },
   'waterwheel-flint-mill': {
@@ -256,6 +271,9 @@ const LOCAL_STORY_BODIES: Readonly<Record<string, LocalStoryBody>> = {
       'sro_d3272_1_9_12',
       'sro_d3272_1_15_2_3_5',
       'sca_sd1395_edwards',
+      'sro_d3272_5_11_1_bucknall_mill_charter_c1290',
+      'sro_d3272_5_20_2_45_bucknall_mill_wayleave_1862',
+      'london_gazette_40919_trent_river_board_bucknall_1956',
     ],
   },
   'when-bombs-fell-1942': {
@@ -307,6 +325,10 @@ const LOCAL_STORY_BODIES: Readonly<Record<string, LocalStoryBody>> = {
       'vch_staffs_vol3_hulton_abbey',
       'vch_staffs_vol8_hulton',
       'vch_staffs_vol8',
+      'wsas_vol4_p234_hen3_feet_of_fines_bukenhale',
+      'sro_d1798_hm_aston_6_4_abbey_hulton_1543',
+      'sro_d1798_hm_aston_6_5_hulton_manor_1611',
+      'sro_d997_maps_1_1_sneyd_abbey_hulton_1795',
     ],
   },
   'finney-gardens-brass-bands': {
@@ -377,6 +399,11 @@ const LOCAL_STORY_BODIES: Readonly<Record<string, LocalStoryBody>> = {
       'sro_d3272_1_21_2',
       'vch_staffs_vol8_schools',
       'vision_of_britain_bucknall',
+      'wsas_vol7_p198_lay_subsidy_1327',
+      'wsas_vol10_p94_lay_subsidy_1332',
+      'wsas_1921_hearth_tax_1666_bucknall_hulton_botteslow',
+      'tna_ed103_105_44_bucknall_national_school',
+      'tna_ed21_39685_bucknall_cofe_school_1922_34',
     ],
   },
   'young-river-trent': {
@@ -397,7 +424,15 @@ const LOCAL_STORY_BODIES: Readonly<Record<string, LocalStoryBody>> = {
       'Stand on the footbridges in Bucknall Park or beside Waterside Park and watch the water heading south—every drop you see is starting a 185-mile journey to the sea!',
     didYouKnow:
       'The River Trent is the third-longest river in the United Kingdom—and here in Bucknall it is still young enough to jump across in places further upstream!',
-    sourceIds: ['ea_flood_warning', 'vch_staffs_vol8_hulton', 'ukla_1894_railway_transfer'],
+    sourceIds: [
+      'ea_flood_warning',
+      'vch_staffs_vol8_hulton',
+      'ukla_1894_railway_transfer',
+      'ukla_1951_trent_river_board_act',
+      'london_gazette_34315_trent_catchment_1936',
+      'london_gazette_40919_trent_river_board_bucknall_1956',
+      'tna_hlg50_2697_trent_pollution_1954_64',
+    ],
   },
   'turnpike-road-and-buses': {
     galleryImageFiles: [
@@ -503,6 +538,11 @@ const LOCAL_STORY_BODIES: Readonly<Record<string, LocalStoryBody>> = {
       'wellcome_wxkv7hsb_cassel_1946_1948',
       'pmc_5092785_cassel_ash_hall',
       'peta_cassel_hospital_archive',
+      'wellcome_hanley_moh_1897_b29410009',
+      'wellcome_hanley_moh_1909_b2941006x',
+      'wellcome_stoke_moh_1913_b30139314',
+      'wellcome_stoke_moh_1939_b30139508',
+      'wellcome_stoke_moh_1963_b30139740',
     ],
   },
   'statutory-heritage-caldon-and-abbey': {
@@ -518,20 +558,23 @@ const LOCAL_STORY_BODIES: Readonly<Record<string, LocalStoryBody>> = {
       'crt_1890_1947_bw109_1_2_6_caldon_sheet2_hanley_bucknall.png',
     ],
     paragraphs: [
-      'Across the wider Bucknall, Northwood, and Trent Valley corridor around Trent Terrace, 22 official statutory heritage designations protect the physical evidence of the area’s past (2 Conservation Areas, 18 Grade II listed buildings, and 2 Scheduled Monuments). Closest of all is the Caldon Canal Conservation Area (Ref 21, Entity 44014432), designated by Stoke-on-Trent City Council to safeguard the historic bridges, locks, and brick towpath boundaries less than 500 metres west of Leek Road.',
-      'Within the surrounding corridor, Historic England’s National Heritage List protects 18 Grade II listed buildings—including the Pair of Bottle Ovens at Johnson’s Pottery (NHLE 1291067), the Pot Bank in Occupation of Allied Insulators Limited (NHLE 1290918), Hanley St Luke’s C of E Primary School Infant Building (NHLE 1119707), Church of All Saints (NHLE 1245925), Church of the Holy Trinity (NHLE 1297963), Eaves Farmhouse (NHLE 1281183), Brookhouse Lane Farmhouse (NHLE 1037998), and Abbey Farmhouse (NHLE 1195823).',
-      'Further north along the Trent Valley stands Hulton Abbey (NHLE 1021284), one of two nationally protected Scheduled Monuments (alongside Simfields Moated Site, NHLE 1009965), preserving the Cistercian monastery where monks arrived in 1219 under Henry de Audley (with the traditional 1223 charter now treated by historians as a likely later forgery). On the Historic Map tab, toggle the Statutory Heritage layer to plot all 22 designations at their verified Historic England and planning.data.gov.uk coordinates.',
+      'Across the wider Bucknall, Northwood, and Trent Valley corridor around Trent Terrace, 29 official statutory heritage designations protect the physical evidence of the area’s past (3 Conservation Areas, 1 Grade II* Registered Park and Garden, 22 Grade II listed buildings, and 3 Scheduled Monuments). Closest of all is the Caldon Canal Conservation Area (Ref 21, Entity 44014432), designated by Stoke-on-Trent City Council to safeguard the historic bridges, locks, and brick towpath boundaries less than 500 metres west of Leek Road.',
+      'Within the surrounding corridor, Historic England’s National Heritage List protects 22 Grade II listed buildings—including the Pair of Bottle Ovens at Johnson’s Pottery (NHLE 1291067), the Pot Bank in Occupation of Allied Insulators Limited (NHLE 1290918), Hanley St Luke’s C of E Primary School Infant Building (NHLE 1119707), Church of All Saints (NHLE 1245925), Church of the Holy Trinity (NHLE 1297963), Eaves Farmhouse (NHLE 1281183), Brookhouse Lane Farmhouse (NHLE 1037998), and Abbey Farmhouse (NHLE 1195823).',
+      'Further north along the Trent Valley stands Hulton Abbey (NHLE 1021284), one of three nationally protected Scheduled Monuments (alongside Simfields Moated Site, NHLE 1009965, and Lawn Farm Moated Site, NHLE 1011060), preserving the Cistercian monastery where monks arrived in 1219 under Henry de Audley (with the traditional 1223 charter now treated by historians as a likely later forgery). On the Historic Map tab, toggle the Statutory Heritage layer to plot all 29 designations at their verified Historic England and planning.data.gov.uk coordinates.',
     ],
     spotToday:
-      'Stand on Cromer Road Bridge over the Caldon Canal to see the red-brick towpath wall inside Conservation Area Ref 21, then switch on the Statutory Heritage layer on the Historic Map to inspect all 22 protected sites.',
+      'Stand on Cromer Road Bridge over the Caldon Canal to see the red-brick towpath wall inside Conservation Area Ref 21, then switch on the Statutory Heritage layer on the Historic Map to inspect all 29 protected sites.',
     didYouKnow:
-      'The Statutory Heritage layer plots 22 verified designations across the corridor—2 Conservation Areas (including Caldon Canal Ref 21, Entity 44014432), 18 Grade II listed buildings, and 2 Scheduled Monuments (Hulton Abbey and Simfields Moated Site).',
+      'The Statutory Heritage layer plots 29 verified designations across the corridor—3 Conservation Areas (Caldon Canal Refs 21 & 469 and Hanley Park Ref 22), 1 Grade II* Registered Park and Garden (Hanley Park), 22 Grade II listed buildings, and 3 Scheduled Monuments (Hulton Abbey, Simfields Moated Site, and Lawn Farm Moated Site).',
     sourceIds: [
       'planning_caldon_conservation_21',
       'he_listed_1119707',
       'he_listed_1291067',
       'historic_england_hulton_abbey',
       'tomkinson_1994_hulton_abbey_charter',
+      'nhle_1001328_hanley_park',
+      'planning_hanley_park_conservation_22',
+      'he_scheduled_1011060_lawn_farm_moated_site',
     ],
   },
 };

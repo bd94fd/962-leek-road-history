@@ -566,6 +566,42 @@ export const TIMELINE_EVIDENCE: Record<string, readonly string[]> = {
     'commons_2019_carmountside_crematorium_6040360.jpg',
   ],
   '1947-stoke-postwar-fire-service': ['commons_2006_bucknall_war_memorial_120594.jpg'],
+  '1564-botteslow-manor-pottery-colliery': [
+    'commons_1775_yates_north_staffordshire.jpg',
+    'commons_1818_1819_greenwood_walker_staffordshire.jpg',
+  ],
+  '1846-staffordshire-potteries-waterworks': [
+    'commons_1836_osd_346_stoke.jpg',
+    'potteries_1900_os_abbey_hulton.jpg',
+  ],
+  '1889-abandoned-mine-plans-ubberley-petition': [
+    'potteries_1880_os_hanley_bucknall_colliery.png',
+    'coal_mine_entries_2026.png',
+  ],
+  '1897-bucknall-hospital-moh-reports': [
+    'commons_1902_bucknall_hospital_plan_wellcome_v0047600.jpg',
+    'potteries_1900_os_abbey_hulton.jpg',
+  ],
+  '1926-bucknall-moh-sanitation-sandholes': [
+    'pasttrack_1964_bucknall_hospital_gates_38833.jpg',
+    'pasttrack_1964_bucknall_hospital_wards_38832.jpg',
+  ],
+  '1936-river-trent-catchment-board': [
+    'crt_1954_bw192_3_2_1_5_24_river_trent_bucknall.jpg',
+    'pasttrack_1964_bucknall_flint_mill_38988.png',
+  ],
+  '1938-hanley-mining-subsidence-debates': [
+    'potteries_1880_os_hanley_bucknall_colliery.png',
+    'coal_mine_entries_2026.png',
+  ],
+  '1940-mossfield-colliery-explosion-inquiry': [
+    'potteries_1925_adderley_green_colliery.jpg',
+    'coal_mine_entries_2026.png',
+  ],
+  '1959-water-board-tenders-bucknall-chest-ward': [
+    'pasttrack_1964_bucknall_hospital_gates_38833.jpg',
+    'pasttrack_1964_bucknall_hospital_wards_38832.jpg',
+  ],
 };
 
 /**

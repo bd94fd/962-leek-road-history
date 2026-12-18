@@ -206,7 +206,7 @@ export const STORY_SUMMARY_BASES: readonly LocalStorySummaryBase[] = [
   {
     id: 'statutory-heritage-caldon-and-abbey',
     title: 'Protected Heritage: Caldon Conservation Area & Listed Landmarks',
-    hook: 'From two Conservation Areas and 18 Grade II listed buildings to two Scheduled Monuments including Hulton Abbey (monks arrived 1219), 22 statutory designations trace the valley’s story.',
+    hook: 'From three Conservation Areas, a Grade II* Registered Park and Garden, and 22 Grade II listed buildings to three Scheduled Monuments including Hulton Abbey (monks arrived 1219), 29 statutory designations trace the valley’s story.',
     adventureId: 'trains-canal',
     era: '1219–2022',
     landmarkId: 'caldon-canal-cromer-road-bridge',
