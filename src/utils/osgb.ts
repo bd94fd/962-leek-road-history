@@ -5,6 +5,7 @@
  */
 
 const DEG_TO_RAD = Math.PI / 180;
+const RAD_TO_DEG = 180 / Math.PI;
 const EARTH_RADIUS_M = 6371008.8;
 
 // WGS84 ellipsoid
@@ -167,6 +168,220 @@ export function wgs84ToOsgb36GridRef(
 ): string | null {
   const { easting, northing } = wgs84ToOsgb36EastNorth(latDeg, lonDeg);
   return formatOsgbGridRef(easting, northing, digits);
+}
+
+export interface Wgs84Coords {
+  lat: number;
+  lon: number;
+}
+
+export interface ParsedCoordinateQuery {
+  kind: 'osgb' | 'wgs84';
+  lat: number;
+  lon: number;
+  gridRef: string | null;
+  easting?: number;
+  northing?: number;
+  precisionDigits?: 4 | 6 | 8 | 10;
+  recommendedZoom: number;
+  displayLabel: string;
+}
+
+/**
+ * Converts OSGB36 Easting & Northing (metres) back to WGS84 latitude/longitude (degrees)
+ * using the inverse Airy 1830 Transverse Mercator projection and the negated 7-parameter
+ * Helmert transformation.
+ */
+export function osgb36EastNorthToWgs84(easting: number, northing: number): Wgs84Coords {
+  const e2Airy = 1 - (AIRY_B * AIRY_B) / (AIRY_A * AIRY_A);
+  const n = (AIRY_A - AIRY_B) / (AIRY_A + AIRY_B);
+  const n2 = n * n;
+  const n3 = n2 * n;
+
+  // 1. Inverse Transverse Mercator: iteratively converge footpoint latitude phi
+  let phi = LAT0;
+  let M = 0;
+  for (let i = 0; i < 12; i += 1) {
+    phi = (northing - N0 - M) / (AIRY_A * F0) + phi;
+    const dLat = phi - LAT0;
+    const sLat = phi + LAT0;
+    const Ma = (1 + n + (5 / 4) * n2 + (5 / 4) * n3) * dLat;
+    const Mb = (3 * n + 3 * n2 + (21 / 8) * n3) * Math.sin(dLat) * Math.cos(sLat);
+    const Mc = ((15 / 8) * n2 + (15 / 8) * n3) * Math.sin(2 * dLat) * Math.cos(2 * sLat);
+    const Md = (35 / 24) * n3 * Math.sin(3 * dLat) * Math.cos(3 * sLat);
+    M = AIRY_B * F0 * (Ma - Mb + Mc - Md);
+    if (Math.abs(northing - N0 - M) < 1e-6) break;
+  }
+
+  const sinPhi = Math.sin(phi);
+  const cosPhi = Math.cos(phi);
+  const tanPhi = Math.tan(phi);
+  const tan2Phi = tanPhi * tanPhi;
+  const tan4Phi = tan2Phi * tan2Phi;
+  const tan6Phi = tan4Phi * tan2Phi;
+  const secPhi = 1 / cosPhi;
+
+  const nu = (AIRY_A * F0) / Math.sqrt(1 - e2Airy * sinPhi * sinPhi);
+  const rho = (AIRY_A * F0 * (1 - e2Airy)) / (1 - e2Airy * sinPhi * sinPhi) ** 1.5;
+  const eta2 = nu / rho - 1;
+
+  const nu3 = nu * nu * nu;
+  const nu5 = nu3 * nu * nu;
+  const nu7 = nu5 * nu * nu;
+
+  const VII = tanPhi / (2 * rho * nu);
+  const VIII = (tanPhi / (24 * rho * nu3)) * (5 + 3 * tan2Phi + eta2 - 9 * tan2Phi * eta2);
+  const IX = (tanPhi / (720 * rho * nu5)) * (61 + 90 * tan2Phi + 45 * tan4Phi);
+  const X = secPhi / nu;
+  const XI = (secPhi / (6 * nu3)) * (nu / rho + 2 * tan2Phi);
+  const XII = (secPhi / (120 * nu5)) * (5 + 28 * tan2Phi + 24 * tan4Phi);
+  const XIIA = (secPhi / (5040 * nu7)) * (61 + 662 * tan2Phi + 1320 * tan4Phi + 720 * tan6Phi);
+
+  const dE = easting - E0;
+  const dE2 = dE * dE;
+  const dE3 = dE2 * dE;
+  const dE4 = dE3 * dE;
+  const dE5 = dE4 * dE;
+  const dE6 = dE5 * dE;
+  const dE7 = dE6 * dE;
+
+  const phiOsgb = phi - VII * dE2 + VIII * dE4 - IX * dE6;
+  const lamOsgb = LON0 + X * dE - XI * dE3 + XII * dE5 - XIIA * dE7;
+
+  // 2. Airy 1830 geodetic -> 3D Cartesian
+  const sinO = Math.sin(phiOsgb);
+  const cosO = Math.cos(phiOsgb);
+  const sinL = Math.sin(lamOsgb);
+  const cosL = Math.cos(lamOsgb);
+  const nuO = AIRY_A / Math.sqrt(1 - e2Airy * sinO * sinO);
+  const x1 = nuO * cosO * cosL;
+  const y1 = nuO * cosO * sinL;
+  const z1 = nuO * (1 - e2Airy) * sinO;
+
+  // 3. Inverse 7-parameter Helmert transform OSGB36 -> WGS84 (negated constants)
+  const scaleInv = 1 - S;
+  const txInv = -TX;
+  const tyInv = -TY;
+  const tzInv = -TZ;
+  const rxInv = -RX;
+  const ryInv = -RY;
+  const rzInv = -RZ;
+
+  const x2 = txInv + x1 * scaleInv - y1 * rzInv + z1 * ryInv;
+  const y2 = tyInv + x1 * rzInv + y1 * scaleInv - z1 * rxInv;
+  const z2 = tzInv - x1 * ryInv + y1 * rxInv + z1 * scaleInv;
+
+  // 4. 3D Cartesian -> WGS84 geodetic (iterative)
+  const e2Wgs = 1 - (WGS84_B * WGS84_B) / (WGS84_A * WGS84_A);
+  const p = Math.hypot(x2, y2);
+  let latWgs = Math.atan2(z2, p * (1 - e2Wgs));
+  for (let i = 0; i < 6; i += 1) {
+    const sinW = Math.sin(latWgs);
+    const nuW = WGS84_A / Math.sqrt(1 - e2Wgs * sinW * sinW);
+    latWgs = Math.atan2(z2 + e2Wgs * nuW * sinW, p);
+  }
+  const lonWgs = Math.atan2(y2, x2);
+
+  return {
+    lat: latWgs * RAD_TO_DEG,
+    lon: lonWgs * RAD_TO_DEG,
+  };
+}
+
+/**
+ * Parses a 4-, 6-, 8-, or 10-figure British National Grid reference (e.g. `SJ 906 471`, `SJ89824771`)
+ * into WGS84 coordinates centred at the midpoint of the grid square.
+ * Rejects references containing the letter `I`, odd digit counts, or squares outside GB bounds.
+ */
+export function parseOsgbGridRefToWgs84(raw: string): ParsedCoordinateQuery | null {
+  const compact = raw.trim().toUpperCase().replace(/\s+/g, '');
+  const match = /^([A-HJ-Z])([A-HJ-Z])(\d{4}|\d{6}|\d{8}|\d{10})$/.exec(compact);
+  if (!match) return null;
+
+  const [, c1, c2, digitsStr] = match;
+  let l1 = c1.charCodeAt(0) - 65;
+  let l2 = c2.charCodeAt(0) - 65;
+  if (l1 > 7) l1 -= 1; // undo skip 'I'
+  if (l2 > 7) l2 -= 1; // undo skip 'I'
+
+  const e100k = ((l1 - 2) % 5) * 5 + (l2 % 5);
+  const n100k = 19 - Math.floor(l1 / 5) * 5 - Math.floor(l2 / 5);
+
+  if (e100k < 0 || e100k >= 7 || n100k < 0 || n100k >= 13) {
+    return null;
+  }
+
+  const precision = digitsStr.length as 4 | 6 | 8 | 10;
+  const half = precision / 2;
+  const ePart = digitsStr.slice(0, half);
+  const nPart = digitsStr.slice(half);
+  const step = 10 ** (5 - half);
+  const midpointOffset = step / 2;
+
+  const easting = e100k * 100000 + Number(ePart) * step + midpointOffset;
+  const northing = n100k * 100000 + Number(nPart) * step + midpointOffset;
+
+  if (easting < 0 || easting >= 700000 || northing < 0 || northing >= 1300000) {
+    return null;
+  }
+
+  const { lat, lon } = osgb36EastNorthToWgs84(easting, northing);
+  const formattedGrid = `${c1}${c2} ${ePart} ${nPart}`;
+  const recommendedZoom = precision === 4 ? 14 : precision === 6 ? 16 : 17;
+
+  return {
+    kind: 'osgb',
+    lat,
+    lon,
+    gridRef: formattedGrid,
+    easting,
+    northing,
+    precisionDigits: precision,
+    recommendedZoom,
+    displayLabel: formattedGrid,
+  };
+}
+
+/**
+ * Parses either a British National Grid reference (4/6/8/10-figure, case-insensitive, with or
+ * without spaces) or a decimal WGS84 `lat, lon` pair. Returns `null` for ordinary text queries.
+ */
+export function parseCoordinateQuery(raw: string): ParsedCoordinateQuery | null {
+  const trimmed = raw.trim();
+  if (!trimmed) return null;
+
+  const gridResult = parseOsgbGridRefToWgs84(trimmed);
+  if (gridResult) return gridResult;
+
+  // Decimal lat, lon pair (comma or whitespace separated, optional degree symbols)
+  const decMatch = /^([+-]?\d{1,2}(?:\.\d+)?)\s*°?\s*[,\s]\s*([+-]?\d{1,3}(?:\.\d+)?)\s*°?$/.exec(
+    trimmed
+  );
+  if (!decMatch) return null;
+
+  const lat = Number(decMatch[1]);
+  const lon = Number(decMatch[2]);
+  if (!Number.isFinite(lat) || !Number.isFinite(lon)) return null;
+  if (lat < -90 || lat > 90 || lon < -180 || lon > 180) return null;
+
+  // Require at least one decimal point or comma separator so plain year ranges like "1900 1914" never match
+  if (!trimmed.includes(',') && !decMatch[1].includes('.') && !decMatch[2].includes('.')) {
+    return null;
+  }
+
+  const gridRef = wgs84ToOsgb36GridRef(lat, lon, 8);
+  const displayLabel = gridRef
+    ? `${gridRef} (${lat.toFixed(5)}, ${lon.toFixed(5)})`
+    : `${lat.toFixed(5)}, ${lon.toFixed(5)}`;
+
+  return {
+    kind: 'wgs84',
+    lat,
+    lon,
+    gridRef,
+    recommendedZoom: 17,
+    displayLabel,
+  };
 }
 
 /**

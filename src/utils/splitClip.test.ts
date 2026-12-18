@@ -168,4 +168,42 @@ describe('splitClip utilities', () => {
     applySplitClipToLayer(layer, null, 'split', 65);
     expect(el.style.clipPath).toBe('inset(0 35% 0 0)');
   });
+
+  it('applies circular spyglass clip-path across TileLayer, ImageOverlay, and multi-sheet LayerGroup and clears in fade mode', () => {
+    const { layer: tileLayer, container } = createMockTileLayer();
+    const sheetA = createMockImageOverlay({ lat: 53.04, lng: -2.18 });
+    const sheetB = createMockImageOverlay({ lat: 53.04, lng: -2.14 });
+    const group = createMockLayerGroup([sheetA.layer, sheetB.layer]);
+
+    const map = createMockMap({
+      width: 800,
+      height: 600,
+      panOffsetX: 100,
+      panOffsetY: 50,
+      nwLayerPoints: new Map([
+        ['53.04,-2.18', { x: -100, y: -100 }],
+        ['53.04,-2.14', { x: 400, y: -100 }],
+      ]),
+    });
+
+    // Lens at container (400, 300), radius 120:
+    // layerPoint = (400 - 100, 300 - 50) = (300, 250)
+    const lens = { x: 400, y: 300, radius: 120 };
+
+    applySplitClipToLayer(tileLayer, map, 'spyglass', 50, lens);
+    expect(container.style.clipPath).toBe('circle(120px at 300px 250px)');
+
+    // Sheet A (origin -100, -100): local center = (400, 350)
+    // Sheet B (origin 400, -100): local center = (-100, 350)
+    applySplitClipToLayer(group, map, 'spyglass', 50, lens);
+    expect(sheetA.el.style.clipPath).toBe('circle(120px at 400px 350px)');
+    expect(sheetB.el.style.clipPath).toBe('circle(120px at -100px 350px)');
+
+    // Returning to fade clears circular clip-path cleanly
+    applySplitClipToLayer(tileLayer, map, 'fade', 50, lens);
+    applySplitClipToLayer(group, map, 'fade', 50, lens);
+    expect(container.style.clipPath).toBe('');
+    expect(sheetA.el.style.clipPath).toBe('');
+    expect(sheetB.el.style.clipPath).toBe('');
+  });
 });

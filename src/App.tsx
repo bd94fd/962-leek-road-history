@@ -2,9 +2,12 @@ import { Clock, Compass, Home, Image as ImageIcon, Map as MapIcon, Search, X } f
 import { Suspense, useCallback, useEffect, useMemo, useReducer, useRef, useState } from 'react';
 import { AccessibleTabList } from './components/AccessibleTabList';
 import { ArchiveSearch } from './components/ArchiveSearch';
+import { AudioTourMiniPlayer } from './components/AudioTourMiniPlayer';
 import ExploreTab from './components/ExploreTab';
+import { OfflineStatusBanner } from './components/OfflineStatusBanner';
 import { PrintModeContext } from './components/PrintModeContext';
 import { TabErrorBoundary } from './components/TabErrorBoundary';
+import { AudioTourProvider } from './contexts/AudioTourContext';
 import { GALLERY_COUNT, SOURCES_COUNT } from './data/landingData';
 import {
   getStorySummariesForAdventure,
@@ -40,6 +43,7 @@ import {
 import { isEditableTarget, isGlobalSearchShortcut } from './utils/keyboardShortcuts';
 import { loadAllSources } from './utils/lazySources';
 import { prefersReducedMotion } from './utils/motion';
+import { useOnlineStatus } from './utils/offlineTrails';
 import { createRetryableLazy } from './utils/retryableLazy';
 
 const loadHouseSubNav = () => import('./components/HouseSubNav');
@@ -1880,511 +1884,529 @@ export default function App() {
     </TabErrorBoundary>
   );
 
+  const isOnline = useOnlineStatus();
+
   return (
-    <PrintModeContext value={isPrinting}>
-      <div
-        id="top"
-        ref={topRef}
-        tabIndex={-1}
-        className="min-h-screen bg-paper-bg text-ink-primary flex flex-col overflow-x-clip focus:outline-none"
-      >
-        {/* Skip to Main Content Link */}
-        {/* biome-ignore lint/a11y/useValidAnchor: in-page landmark link prevents hash overwrite while preserving semantic anchor navigation */}
-        <a
-          href="#main-content"
-          onClick={handleSkipToMain}
-          className="print-hidden sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2.5 focus:rounded-lg focus:bg-blue-brick focus:text-white focus:text-sm focus:font-semibold focus:shadow-floating"
-        >
-          Skip to main content
-        </a>
-
-        {/* Sleek Editorial Masthead */}
-        <header className="relative z-40 border-b border-border-hairline bg-white/95 backdrop-blur-sm">
-          <div className="max-w-[1200px] mx-auto px-3.5 sm:px-6 lg:px-8 py-2.5 sm:py-3.5">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <div className="min-w-0 flex-1">
-                <p className="text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-potteries-brick truncate">
-                  Local History on Foot · Stoke-on-Trent
-                </p>
-                <h1 className="text-lg sm:text-2xl font-bold tracking-tight text-ink-primary leading-tight truncate">
-                  Bucknall &amp; the Caldon Canal
-                </h1>
-              </div>
-
-              {/* Mobile Compact Search Trigger */}
-              <div className="flex items-center gap-1.5 shrink-0 md:order-3">
-                <button
-                  ref={mobileSearchToggleRef}
-                  type="button"
-                  onClick={() => {
-                    setMobileSearchOpen((prev) => {
-                      const next = !prev;
-                      if (next) {
-                        setSearchFocusTrigger((n) => n + 1);
-                      }
-                      return next;
-                    });
-                  }}
-                  aria-expanded={mobileSearchOpen}
-                  aria-controls="mobile-archive-search-panel"
-                  aria-label={mobileSearchOpen ? 'Hide archive search' : 'Open archive search'}
-                  className="md:hidden print-hidden inline-flex items-center justify-center min-w-[44px] min-h-[44px] rounded-full bg-paper-bg text-ink-primary border border-control-border hover:bg-surface-muted transition-colors cursor-pointer"
-                >
-                  {mobileSearchOpen ? (
-                    <X className="w-4 h-4" aria-hidden="true" />
-                  ) : (
-                    <Search className="w-4 h-4" aria-hidden="true" />
-                  )}
-                </button>
-              </div>
-
-              {/* Single-instance Archive Search: inline on desktop, collapsible full-width row on mobile */}
-              <div
-                id="mobile-archive-search-panel"
-                className={
-                  mobileSearchOpen
-                    ? 'print-hidden w-full pt-1 md:pt-0 md:w-auto md:order-2'
-                    : 'print-hidden hidden md:block md:order-2'
-                }
-              >
-                <ArchiveSearch
-                  onSelectHit={handleSelectSearchHit}
-                  onViewAllInSection={handleViewAllInSection}
-                  onSelectGalleryItem={openSearchGalleryItem}
-                  isMobileOpen={mobileSearchOpen}
-                  focusTrigger={searchFocusTrigger}
-                  onRequestCloseMobile={handleCloseMobileSearch}
-                />
-              </div>
-            </div>
-          </div>
-        </header>
-
-        {/* Streamlined Sticky Top Navigation Bar (Desktop & Tablet >= md) */}
+    <AudioTourProvider>
+      <PrintModeContext value={isPrinting}>
         <div
-          ref={stickyNavRef}
-          className="print-hidden hidden md:block sticky top-0 z-30 border-b border-surface-divider bg-white/95 backdrop-blur-md"
-        >
-          <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 relative">
-            <nav
-              ref={navRef}
-              aria-label="Archive sections"
-              className="no-scrollbar overflow-x-auto py-1.5"
-            >
-              <AccessibleTabList
-                items={PRIMARY_TABS}
-                activeId={activePrimaryNav}
-                onSelect={handleSelectTab}
-                ariaLabel="Archive sections"
-                idPrefix="tab-"
-                panelIdPrefix="panel-"
-                tabRefs={primaryTabRefs}
-                className="flex items-center gap-2 w-max md:w-full"
-                getTabClassName={(active) =>
-                  `inline-flex items-center gap-2 shrink-0 min-h-[44px] px-4 py-2 rounded-full text-sm font-medium whitespace-nowrap transition-colors cursor-pointer ${
-                    active
-                      ? 'bg-potteries-brick text-white shadow-card'
-                      : 'bg-paper-bg/85 text-ink-secondary border border-control-border hover:bg-surface-muted hover:text-ink-primary'
-                  }`
-                }
-                renderTabContent={(item) => {
-                  const fullItem = PRIMARY_TABS.find((t) => t.id === item.id);
-                  const Icon = fullItem?.icon ?? Compass;
-                  return (
-                    <>
-                      <Icon className="w-4 h-4 shrink-0" aria-hidden="true" />
-                      <span>{item.label}</span>
-                    </>
-                  );
-                }}
-              />
-            </nav>
-          </div>
-        </div>
-
-        {/* Main Content Landmark */}
-        <main
-          id="main-content"
-          ref={mainRef}
+          id="top"
+          ref={topRef}
           tabIndex={-1}
-          className="flex-1 w-full max-w-[1200px] mx-auto px-3.5 sm:px-6 lg:px-8 py-5 sm:py-7 pb-24 md:pb-8 space-y-6 focus:outline-none"
+          className="min-h-screen bg-paper-bg text-ink-primary flex flex-col overflow-x-clip focus:outline-none"
         >
-          {!isPrinting && printError && (
-            <div
-              role="alert"
-              data-testid="print-error-banner"
-              className="print-hidden bg-paper-bg border border-[#E6B8AF] rounded-xl px-4 py-3 flex flex-wrap items-center justify-between gap-3 text-sm text-ink-primary"
-            >
-              <p className="font-medium text-potteries-brick-hover">{printError.message}</p>
-              <div className="flex items-center gap-2 shrink-0">
-                <button
-                  type="button"
-                  onClick={printError.retry}
-                  className="inline-flex items-center px-3 py-1.5 min-h-[34px] rounded-lg text-xs font-semibold bg-potteries-brick text-white hover:bg-potteries-brick-hover cursor-pointer"
-                >
-                  Retry print
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setPrintError(null)}
-                  className="inline-flex items-center px-3 py-1.5 min-h-[34px] rounded-lg text-xs font-semibold bg-white text-ink-secondary border border-control-border hover:bg-paper-bg cursor-pointer"
-                >
-                  Dismiss
-                </button>
-              </div>
-            </div>
-          )}
+          {/* Skip to Main Content Link */}
+          {/* biome-ignore lint/a11y/useValidAnchor: in-page landmark link prevents hash overwrite while preserving semantic anchor navigation */}
+          <a
+            href="#main-content"
+            onClick={handleSkipToMain}
+            className="print-hidden sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2.5 focus:rounded-lg focus:bg-blue-brick focus:text-white focus:text-sm focus:font-semibold focus:shadow-floating"
+          >
+            Skip to main content
+          </a>
 
-          {!isPrinting && routeNotice && (
-            <div
-              role="status"
-              aria-live="polite"
-              data-testid="route-notice-banner"
-              className="print-hidden bg-paper-bg border border-border-hairline rounded-xl px-4 py-3 flex flex-wrap items-center justify-between gap-3 text-sm text-ink-primary"
-            >
-              <p className="text-blue-brick">{routeNotice.message}</p>
-              <div className="flex items-center gap-2 shrink-0">
-                {routeNotice.actionLabel && routeNotice.actionTab && (
+          {/* Sleek Editorial Masthead */}
+          <header className="relative z-40 border-b border-border-hairline bg-white/95 backdrop-blur-sm">
+            <div className="max-w-[1200px] mx-auto px-3.5 sm:px-6 lg:px-8 py-2.5 sm:py-3.5">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="min-w-0 flex-1">
+                  <p className="text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-potteries-brick truncate">
+                    Local History on Foot · Stoke-on-Trent
+                  </p>
+                  <h1 className="text-lg sm:text-2xl font-bold tracking-tight text-ink-primary leading-tight truncate">
+                    Bucknall &amp; the Caldon Canal
+                  </h1>
+                </div>
+
+                {/* Mobile Compact Search Trigger */}
+                <div className="flex items-center gap-1.5 shrink-0 md:order-3">
                   <button
+                    ref={mobileSearchToggleRef}
                     type="button"
                     onClick={() => {
-                      const target = routeNotice.actionTab;
-                      if (target) handleSelectTab(target);
+                      setMobileSearchOpen((prev) => {
+                        const next = !prev;
+                        if (next) {
+                          setSearchFocusTrigger((n) => n + 1);
+                        }
+                        return next;
+                      });
                     }}
-                    className="inline-flex items-center px-3 py-1.5 min-h-[34px] rounded-lg text-xs font-semibold bg-blue-brick text-white hover:bg-blue-brick-hover cursor-pointer"
+                    aria-expanded={mobileSearchOpen}
+                    aria-controls="mobile-archive-search-panel"
+                    aria-label={mobileSearchOpen ? 'Hide archive search' : 'Open archive search'}
+                    className="md:hidden print-hidden inline-flex items-center justify-center min-w-[44px] min-h-[44px] rounded-full bg-paper-bg text-ink-primary border border-control-border hover:bg-surface-muted transition-colors cursor-pointer"
                   >
-                    {routeNotice.actionLabel}
+                    {mobileSearchOpen ? (
+                      <X className="w-4 h-4" aria-hidden="true" />
+                    ) : (
+                      <Search className="w-4 h-4" aria-hidden="true" />
+                    )}
                   </button>
-                )}
-                <button
-                  type="button"
-                  onClick={() => setRouteNotice(null)}
-                  className="inline-flex items-center px-3 py-1.5 min-h-[34px] rounded-lg text-xs font-semibold bg-white text-ink-secondary border border-control-border hover:bg-paper-bg cursor-pointer"
+                </div>
+
+                {/* Single-instance Archive Search: inline on desktop, collapsible full-width row on mobile */}
+                <div
+                  id="mobile-archive-search-panel"
+                  className={
+                    mobileSearchOpen
+                      ? 'print-hidden w-full pt-1 md:pt-0 md:w-auto md:order-2'
+                      : 'print-hidden hidden md:block md:order-2'
+                  }
                 >
-                  Dismiss
-                </button>
+                  <ArchiveSearch
+                    onSelectHit={handleSelectSearchHit}
+                    onViewAllInSection={handleViewAllInSection}
+                    onSelectGalleryItem={openSearchGalleryItem}
+                    isMobileOpen={mobileSearchOpen}
+                    focusTrigger={searchFocusTrigger}
+                    onRequestCloseMobile={handleCloseMobileSearch}
+                  />
+                </div>
               </div>
             </div>
-          )}
+          </header>
 
-          {isPrinting ? (
-            printTrailId ? (
-              <TabErrorBoundary
-                resetKey={`print-trail-${printTrailId}`}
-                onRetry={() => handleRetryLazy(trailPrintLazy)}
+          {/* Streamlined Sticky Top Navigation Bar (Desktop & Tablet >= md) */}
+          <div
+            ref={stickyNavRef}
+            className="print-hidden hidden md:block sticky top-0 z-30 border-b border-surface-divider bg-white/95 backdrop-blur-md"
+          >
+            <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 relative">
+              <nav
+                ref={navRef}
+                aria-label="Archive sections"
+                className="no-scrollbar overflow-x-auto py-1.5"
               >
-                <Suspense
-                  key={`print-trail-${printTrailId}-${lazyRetryTick}`}
-                  fallback={<TabLoadingFallback />}
-                >
-                  <TrailPrintSheet adventureId={printTrailId} />
-                </Suspense>
-              </TabErrorBoundary>
-            ) : (
-              <TabErrorBoundary
-                resetKey="print-dossier"
-                onRetry={() => handleRetryLazy(printDossierViewLazy)}
+                <AccessibleTabList
+                  items={PRIMARY_TABS}
+                  activeId={activePrimaryNav}
+                  onSelect={handleSelectTab}
+                  ariaLabel="Archive sections"
+                  idPrefix="tab-"
+                  panelIdPrefix="panel-"
+                  tabRefs={primaryTabRefs}
+                  className="flex items-center gap-2 w-max md:w-full"
+                  getTabClassName={(active) =>
+                    `inline-flex items-center gap-2 shrink-0 min-h-[44px] px-4 py-2 rounded-full text-sm font-medium whitespace-nowrap transition-colors cursor-pointer ${
+                      active
+                        ? 'bg-potteries-brick text-white shadow-card'
+                        : 'bg-paper-bg/85 text-ink-secondary border border-control-border hover:bg-surface-muted hover:text-ink-primary'
+                    }`
+                  }
+                  renderTabContent={(item) => {
+                    const fullItem = PRIMARY_TABS.find((t) => t.id === item.id);
+                    const Icon = fullItem?.icon ?? Compass;
+                    return (
+                      <>
+                        <Icon className="w-4 h-4 shrink-0" aria-hidden="true" />
+                        <span>{item.label}</span>
+                      </>
+                    );
+                  }}
+                />
+              </nav>
+            </div>
+          </div>
+
+          {/* Main Content Landmark */}
+          <main
+            id="main-content"
+            ref={mainRef}
+            tabIndex={-1}
+            className="flex-1 w-full max-w-[1200px] mx-auto px-3.5 sm:px-6 lg:px-8 py-5 sm:py-7 pb-24 md:pb-8 space-y-6 focus:outline-none"
+          >
+            {!isPrinting && !isOnline && <OfflineStatusBanner />}
+            {!isPrinting && printError && (
+              <div
+                role="alert"
+                data-testid="print-error-banner"
+                className="print-hidden bg-paper-bg border border-[#E6B8AF] rounded-xl px-4 py-3 flex flex-wrap items-center justify-between gap-3 text-sm text-ink-primary"
               >
-                <Suspense key={`print-dossier-${lazyRetryTick}`} fallback={<TabLoadingFallback />}>
-                  <PrintDossierView
-                    lazyRetryTick={lazyRetryTick}
-                    fallback={<TabLoadingFallback />}
-                    onSelectImage={openLightbox}
-                    onRetryLazy={handleRetryLazy}
-                    overviewLazy={overviewLazy}
-                    timelineLazy={timelineLazy}
-                    terraceLazy={terraceLazy}
-                    residentsLazy={residentsLazy}
-                    pricesLazy={pricesLazy}
-                    galleryLazy={galleryLazy}
-                    historicMapPrintLazy={historicMapPrintLazy}
-                    checklistLazy={checklistLazy}
-                    sourcesLazy={sourcesLazy}
-                    OverviewTab={OverviewTab}
-                    TimelineTab={TimelineTab}
-                    TerraceTab={TerraceTab}
-                    ResidentsTab={ResidentsTab}
-                    PricesTab={PricesTab}
-                    GalleryView={GalleryView}
-                    HistoricMapPrintSummary={HistoricMapPrintSummary}
-                    ChecklistTab={ChecklistTab}
-                    SourcesTab={SourcesTab}
-                  />
-                </Suspense>
-              </TabErrorBoundary>
-            )
-          ) : (
-            <div
-              role="tabpanel"
-              id={`panel-${activePrimaryNav}`}
-              aria-labelledby={isDesktopViewport ? `tab-${activePrimaryNav}` : undefined}
-              aria-label={isDesktopViewport ? undefined : activePrimaryTabObj.label}
-              className="space-y-5"
-            >
-              {/* Dedicated Our House Sub-Navigation Bar */}
-              {showingHouse && (
+                <p className="font-medium text-potteries-brick-hover">{printError.message}</p>
+                <div className="flex items-center gap-2 shrink-0">
+                  <button
+                    type="button"
+                    onClick={printError.retry}
+                    className="inline-flex items-center px-3 py-1.5 min-h-[34px] rounded-lg text-xs font-semibold bg-potteries-brick text-white hover:bg-potteries-brick-hover cursor-pointer"
+                  >
+                    Retry print
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setPrintError(null)}
+                    className="inline-flex items-center px-3 py-1.5 min-h-[34px] rounded-lg text-xs font-semibold bg-white text-ink-secondary border border-control-border hover:bg-paper-bg cursor-pointer"
+                  >
+                    Dismiss
+                  </button>
+                </div>
+              </div>
+            )}
+
+            {!isPrinting && routeNotice && (
+              <div
+                role="status"
+                aria-live="polite"
+                data-testid="route-notice-banner"
+                className="print-hidden bg-paper-bg border border-border-hairline rounded-xl px-4 py-3 flex flex-wrap items-center justify-between gap-3 text-sm text-ink-primary"
+              >
+                <p className="text-blue-brick">{routeNotice.message}</p>
+                <div className="flex items-center gap-2 shrink-0">
+                  {routeNotice.actionLabel && routeNotice.actionTab && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        const target = routeNotice.actionTab;
+                        if (target) handleSelectTab(target);
+                      }}
+                      className="inline-flex items-center px-3 py-1.5 min-h-[34px] rounded-lg text-xs font-semibold bg-blue-brick text-white hover:bg-blue-brick-hover cursor-pointer"
+                    >
+                      {routeNotice.actionLabel}
+                    </button>
+                  )}
+                  <button
+                    type="button"
+                    onClick={() => setRouteNotice(null)}
+                    className="inline-flex items-center px-3 py-1.5 min-h-[34px] rounded-lg text-xs font-semibold bg-white text-ink-secondary border border-control-border hover:bg-paper-bg cursor-pointer"
+                  >
+                    Dismiss
+                  </button>
+                </div>
+              </div>
+            )}
+
+            {isPrinting ? (
+              printTrailId ? (
                 <TabErrorBoundary
-                  resetKey="house-sub-nav"
-                  onRetry={() => handleRetryLazy(houseSubNavLazy)}
+                  resetKey={`print-trail-${printTrailId}`}
+                  onRetry={() => handleRetryLazy(trailPrintLazy)}
                 >
                   <Suspense
-                    key={`house-sub-nav-${lazyRetryTick}`}
-                    fallback={
-                      <div
-                        aria-hidden="true"
-                        className="print-hidden h-[58px] bg-white rounded-2xl border border-border-hairline"
-                      />
-                    }
+                    key={`print-trail-${printTrailId}-${lazyRetryTick}`}
+                    fallback={<TabLoadingFallback />}
                   >
-                    <HouseSubNav
-                      activeHouseSubTab={activeHouseSubTab}
-                      onSelectTab={handleSelectTab}
-                      houseSubTabRefs={houseSubTabRefs}
-                      isPreparingPrint={isPreparingPrint}
-                      onPrintDossier={handlePrintDossier}
+                    <TrailPrintSheet adventureId={printTrailId} />
+                  </Suspense>
+                </TabErrorBoundary>
+              ) : (
+                <TabErrorBoundary
+                  resetKey="print-dossier"
+                  onRetry={() => handleRetryLazy(printDossierViewLazy)}
+                >
+                  <Suspense
+                    key={`print-dossier-${lazyRetryTick}`}
+                    fallback={<TabLoadingFallback />}
+                  >
+                    <PrintDossierView
+                      lazyRetryTick={lazyRetryTick}
+                      fallback={<TabLoadingFallback />}
+                      onSelectImage={openLightbox}
+                      onRetryLazy={handleRetryLazy}
+                      overviewLazy={overviewLazy}
+                      timelineLazy={timelineLazy}
+                      terraceLazy={terraceLazy}
+                      residentsLazy={residentsLazy}
+                      pricesLazy={pricesLazy}
+                      galleryLazy={galleryLazy}
+                      historicMapPrintLazy={historicMapPrintLazy}
+                      checklistLazy={checklistLazy}
+                      sourcesLazy={sourcesLazy}
+                      OverviewTab={OverviewTab}
+                      TimelineTab={TimelineTab}
+                      TerraceTab={TerraceTab}
+                      ResidentsTab={ResidentsTab}
+                      PricesTab={PricesTab}
+                      GalleryView={GalleryView}
+                      HistoricMapPrintSummary={HistoricMapPrintSummary}
+                      ChecklistTab={ChecklistTab}
+                      SourcesTab={SourcesTab}
                     />
                   </Suspense>
                 </TabErrorBoundary>
-              )}
-
-              {activeTab !== 'map' && (
-                <div key={activeTab} className={hasNavigatedTab ? 'view-reveal' : undefined}>
-                  {activeTab === 'explore' && (
-                    <TabErrorBoundary
-                      resetKey="explore"
-                      title="Unable to load Explore section"
-                      retryLabel="Retry section"
+              )
+            ) : (
+              <div
+                role="tabpanel"
+                id={`panel-${activePrimaryNav}`}
+                aria-labelledby={isDesktopViewport ? `tab-${activePrimaryNav}` : undefined}
+                aria-label={isDesktopViewport ? undefined : activePrimaryTabObj.label}
+                className="space-y-5"
+              >
+                {/* Dedicated Our House Sub-Navigation Bar */}
+                {showingHouse && (
+                  <TabErrorBoundary
+                    resetKey="house-sub-nav"
+                    onRetry={() => handleRetryLazy(houseSubNavLazy)}
+                  >
+                    <Suspense
+                      key={`house-sub-nav-${lazyRetryTick}`}
+                      fallback={
+                        <div
+                          aria-hidden="true"
+                          className="print-hidden h-[58px] bg-white rounded-2xl border border-border-hairline"
+                        />
+                      }
                     >
-                      <ExploreTab
+                      <HouseSubNav
+                        activeHouseSubTab={activeHouseSubTab}
                         onSelectTab={handleSelectTab}
-                        onStartGuidedWalk={handleStartGuidedWalk}
-                        onJumpToMapLandmark={handleJumpToMapLandmark}
-                        onJumpToCompare={handleJumpToCompare}
-                        onWalkTrailOnMap={handleWalkTrailOnMap}
-                        onPrintTrail={handlePrintTrail}
+                        houseSubTabRefs={houseSubTabRefs}
                         isPreparingPrint={isPreparingPrint}
-                        onOpenStory={openStoryReader}
-                        initialQuery={sectionQuery}
-                        onQueryChange={handleSectionQueryChange}
-                        focusRequestNonce={focusRequestNonce}
-                        selectedAdventureId={exploreTrail}
-                        onSelectAdventure={handleExploreTrailChange}
-                        proximityFilter={exploreWalk}
-                        onProximityFilterChange={handleExploreWalkChange}
-                      />
-                    </TabErrorBoundary>
-                  )}
-
-                  {showingHouse && (
-                    <div
-                      role="tabpanel"
-                      id={`house-panel-${activeHouseSubTab}`}
-                      aria-labelledby={`house-tab-${activeHouseSubTab}`}
-                    >
-                      {renderActiveHouseSubTabContent()}
-                    </div>
-                  )}
-
-                  {!showingHouse && activeTab !== 'explore' && (
-                    <TabErrorBoundary
-                      resetKey={activeTab}
-                      onRetry={() => {
-                        if (activeTab === 'timeline') handleRetryLazy(timelineLazy);
-                        else if (activeTab === 'gallery') handleRetryLazy(galleryLazy);
-                      }}
-                    >
-                      <Suspense
-                        key={`${activeTab}-${lazyRetryTick}`}
-                        fallback={<TabLoadingFallback />}
-                      >
-                        {activeTab === 'timeline' && (
-                          <TimelineTab
-                            onSelectImage={openLightbox}
-                            onJumpToMap={handleJumpToMapLandmark}
-                            onJumpToCompare={handleJumpToCompare}
-                            focusedItemId={focusedItemId}
-                            focusRequestNonce={focusRequestNonce}
-                            initialQuery={sectionQuery}
-                            onQueryChange={handleSectionQueryChange}
-                            selectedEra={timelineEra}
-                            onEraChange={handleTimelineEraChange}
-                            onClearFocus={handleClearFocus}
-                            onReturnToSearch={handleReturnToSearch}
-                          />
-                        )}
-                        {activeTab === 'gallery' && (
-                          <GalleryView
-                            category={galleryCategory}
-                            onCategoryChange={handleGalleryCategoryChange}
-                            onSelectImage={openLightbox}
-                            onJumpToMap={handleJumpToMapLandmark}
-                            initialQuery={sectionQuery}
-                            onQueryChange={handleSectionQueryChange}
-                            focusRequestNonce={focusRequestNonce}
-                            comparePairId={galleryComparePairId}
-                            onComparePairChange={handleGalleryCompareChange}
-                            sortOrder={gallerySort}
-                            onSortOrderChange={handleGallerySortChange}
-                            licenceTier={galleryLicence}
-                            onLicenceTierChange={handleGalleryLicenceChange}
-                            geoOnly={galleryGeoOnly}
-                            onGeoOnlyChange={handleGalleryGeoOnlyChange}
-                            eraFacet={galleryEra}
-                            onEraFacetChange={handleGalleryEraChange}
-                            decade={galleryDecade}
-                            onDecadeChange={handleGalleryDecadeChange}
-                            source={gallerySource}
-                            onSourceChange={handleGallerySourceChange}
-                            onResetFilters={handleResetGalleryFilters}
-                          />
-                        )}
-                      </Suspense>
-                    </TabErrorBoundary>
-                  )}
-                </div>
-              )}
-
-              {hasVisitedMap && (
-                <div
-                  className={
-                    activeTab === 'map' ? (hasNavigatedTab ? 'view-reveal' : undefined) : 'hidden'
-                  }
-                  aria-hidden={activeTab !== 'map' || undefined}
-                >
-                  <TabErrorBoundary resetKey="map" onRetry={() => handleRetryLazy(historicMapLazy)}>
-                    <Suspense key={`map-${lazyRetryTick}`} fallback={<TabLoadingFallback />}>
-                      <HistoricMapTab
-                        isActive={activeTab === 'map'}
-                        onSelectImage={openLightbox}
-                        onJumpToGallery={handleJumpToGallery}
-                        onJumpToCompare={handleJumpToCompare}
-                        onOpenStory={openStoryReader}
-                        focusedItemId={activeTab === 'map' ? focusedItemId : null}
-                        focusRequestNonce={activeTab === 'map' ? focusRequestNonce : 0}
-                        initialQuery={activeTab === 'map' ? sectionQuery : undefined}
-                        onQueryChange={handleSectionQueryChange}
-                        onClearFocus={handleClearFocus}
-                        onReturnToSearch={handleReturnToSearch}
-                        autoStartTour={autoStartMapTour}
-                        activeTrailId={activeMapTrailId}
-                        onSelectTrail={handleSelectMapTrail}
-                        initialMapParams={mapParams}
-                        onMapStateChange={handleMapStateChange}
-                        onSelectLandmarkId={handleSelectMapLandmarkId}
+                        onPrintDossier={handlePrintDossier}
                       />
                     </Suspense>
                   </TabErrorBoundary>
-                </div>
-              )}
+                )}
+
+                {activeTab !== 'map' && (
+                  <div key={activeTab} className={hasNavigatedTab ? 'view-reveal' : undefined}>
+                    {activeTab === 'explore' && (
+                      <TabErrorBoundary
+                        resetKey="explore"
+                        title="Unable to load Explore section"
+                        retryLabel="Retry section"
+                      >
+                        <ExploreTab
+                          onSelectTab={handleSelectTab}
+                          onStartGuidedWalk={handleStartGuidedWalk}
+                          onJumpToMapLandmark={handleJumpToMapLandmark}
+                          onJumpToCompare={handleJumpToCompare}
+                          onWalkTrailOnMap={handleWalkTrailOnMap}
+                          onPrintTrail={handlePrintTrail}
+                          isPreparingPrint={isPreparingPrint}
+                          onOpenStory={openStoryReader}
+                          initialQuery={sectionQuery}
+                          onQueryChange={handleSectionQueryChange}
+                          focusRequestNonce={focusRequestNonce}
+                          selectedAdventureId={exploreTrail}
+                          onSelectAdventure={handleExploreTrailChange}
+                          proximityFilter={exploreWalk}
+                          onProximityFilterChange={handleExploreWalkChange}
+                        />
+                      </TabErrorBoundary>
+                    )}
+
+                    {showingHouse && (
+                      <div
+                        role="tabpanel"
+                        id={`house-panel-${activeHouseSubTab}`}
+                        aria-labelledby={`house-tab-${activeHouseSubTab}`}
+                      >
+                        {renderActiveHouseSubTabContent()}
+                      </div>
+                    )}
+
+                    {!showingHouse && activeTab !== 'explore' && (
+                      <TabErrorBoundary
+                        resetKey={activeTab}
+                        onRetry={() => {
+                          if (activeTab === 'timeline') handleRetryLazy(timelineLazy);
+                          else if (activeTab === 'gallery') handleRetryLazy(galleryLazy);
+                        }}
+                      >
+                        <Suspense
+                          key={`${activeTab}-${lazyRetryTick}`}
+                          fallback={<TabLoadingFallback />}
+                        >
+                          {activeTab === 'timeline' && (
+                            <TimelineTab
+                              onSelectImage={openLightbox}
+                              onJumpToMap={handleJumpToMapLandmark}
+                              onJumpToCompare={handleJumpToCompare}
+                              focusedItemId={focusedItemId}
+                              focusRequestNonce={focusRequestNonce}
+                              initialQuery={sectionQuery}
+                              onQueryChange={handleSectionQueryChange}
+                              selectedEra={timelineEra}
+                              onEraChange={handleTimelineEraChange}
+                              onClearFocus={handleClearFocus}
+                              onReturnToSearch={handleReturnToSearch}
+                            />
+                          )}
+                          {activeTab === 'gallery' && (
+                            <GalleryView
+                              category={galleryCategory}
+                              onCategoryChange={handleGalleryCategoryChange}
+                              onSelectImage={openLightbox}
+                              onJumpToMap={handleJumpToMapLandmark}
+                              initialQuery={sectionQuery}
+                              onQueryChange={handleSectionQueryChange}
+                              focusRequestNonce={focusRequestNonce}
+                              comparePairId={galleryComparePairId}
+                              onComparePairChange={handleGalleryCompareChange}
+                              sortOrder={gallerySort}
+                              onSortOrderChange={handleGallerySortChange}
+                              licenceTier={galleryLicence}
+                              onLicenceTierChange={handleGalleryLicenceChange}
+                              geoOnly={galleryGeoOnly}
+                              onGeoOnlyChange={handleGalleryGeoOnlyChange}
+                              eraFacet={galleryEra}
+                              onEraFacetChange={handleGalleryEraChange}
+                              decade={galleryDecade}
+                              onDecadeChange={handleGalleryDecadeChange}
+                              source={gallerySource}
+                              onSourceChange={handleGallerySourceChange}
+                              onResetFilters={handleResetGalleryFilters}
+                            />
+                          )}
+                        </Suspense>
+                      </TabErrorBoundary>
+                    )}
+                  </div>
+                )}
+
+                {hasVisitedMap && (
+                  <div
+                    className={
+                      activeTab === 'map' ? (hasNavigatedTab ? 'view-reveal' : undefined) : 'hidden'
+                    }
+                    aria-hidden={activeTab !== 'map' || undefined}
+                  >
+                    <TabErrorBoundary
+                      resetKey="map"
+                      onRetry={() => handleRetryLazy(historicMapLazy)}
+                    >
+                      <Suspense key={`map-${lazyRetryTick}`} fallback={<TabLoadingFallback />}>
+                        <HistoricMapTab
+                          isActive={activeTab === 'map'}
+                          onSelectImage={openLightbox}
+                          onJumpToGallery={handleJumpToGallery}
+                          onJumpToCompare={handleJumpToCompare}
+                          onOpenStory={openStoryReader}
+                          focusedItemId={activeTab === 'map' ? focusedItemId : null}
+                          focusRequestNonce={activeTab === 'map' ? focusRequestNonce : 0}
+                          initialQuery={activeTab === 'map' ? sectionQuery : undefined}
+                          onQueryChange={handleSectionQueryChange}
+                          onClearFocus={handleClearFocus}
+                          onReturnToSearch={handleReturnToSearch}
+                          autoStartTour={autoStartMapTour}
+                          activeTrailId={activeMapTrailId}
+                          onSelectTrail={handleSelectMapTrail}
+                          initialMapParams={mapParams}
+                          onMapStateChange={handleMapStateChange}
+                          onSelectLandmarkId={handleSelectMapLandmarkId}
+                        />
+                      </Suspense>
+                    </TabErrorBoundary>
+                  </div>
+                )}
+              </div>
+            )}
+          </main>
+
+          {/* Editorial Footer Landmark */}
+          <footer className="border-t border-border-hairline bg-white mt-4 pb-20 md:pb-0">
+            <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 text-xs text-ink-secondary">
+              <p>
+                Verified local history from Stoke-on-Trent City Archives, Staffordshire Past Track,
+                The National Archives, NLS Historic Maps &amp; Geograph UK.
+              </p>
+              {/* biome-ignore lint/a11y/useValidAnchor: in-page landmark link prevents hash overwrite while preserving semantic anchor navigation */}
+              <a
+                href="#top"
+                onClick={handleBackToTop}
+                className="print-hidden inline-flex items-center min-h-[24px] py-0.5 font-semibold text-blue-brick hover:text-potteries-brick underline shrink-0"
+              >
+                Back to top ↑
+              </a>
             </div>
+          </footer>
+
+          {/* Thumb-Friendly Mobile Bottom Navigation Bar (< md) */}
+          <nav
+            ref={mobileBottomNavRef}
+            aria-label="Mobile navigation"
+            className="print-hidden md:hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur-md border-t border-border-hairline shadow-[0_-2px_10px_rgba(30,28,26,0.06)] pb-[env(safe-area-inset-bottom)]"
+          >
+            <div className="grid grid-cols-5 max-w-lg mx-auto">
+              {PRIMARY_TABS.map(({ id, mobileLabel, fullTitle, icon: Icon }) => {
+                const active = activePrimaryNav === id;
+                return (
+                  <button
+                    key={id}
+                    type="button"
+                    title={fullTitle}
+                    aria-current={active ? 'page' : undefined}
+                    onClick={() => handleSelectTab(id)}
+                    className={`flex flex-col items-center justify-center gap-0.5 py-2 px-1 min-h-[58px] text-[11px] font-semibold transition-colors cursor-pointer relative ${
+                      active ? 'text-potteries-brick' : 'text-ink-secondary hover:text-ink-primary'
+                    }`}
+                  >
+                    {active && (
+                      <span
+                        aria-hidden="true"
+                        className="absolute top-0 inset-x-3 h-0.5 rounded-full bg-potteries-brick"
+                      />
+                    )}
+                    <Icon className="w-5 h-5 shrink-0" aria-hidden="true" />
+                    <span className="truncate max-w-full">{mobileLabel}</span>
+                  </button>
+                );
+              })}
+            </div>
+          </nav>
+
+          {/* Persistent Audio Tour Mini-Player (shown when playing/paused outside StoryReaderModal) */}
+          {!isPrinting && !storyReaderState && (
+            <AudioTourMiniPlayer onOpenStory={openStoryReader} />
           )}
-        </main>
 
-        {/* Editorial Footer Landmark */}
-        <footer className="border-t border-border-hairline bg-white mt-4 pb-20 md:pb-0">
-          <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 text-xs text-ink-secondary">
-            <p>
-              Verified local history from Stoke-on-Trent City Archives, Staffordshire Past Track,
-              The National Archives, NLS Historic Maps &amp; Geograph UK.
-            </p>
-            {/* biome-ignore lint/a11y/useValidAnchor: in-page landmark link prevents hash overwrite while preserving semantic anchor navigation */}
-            <a
-              href="#top"
-              onClick={handleBackToTop}
-              className="print-hidden inline-flex items-center min-h-[24px] py-0.5 font-semibold text-blue-brick hover:text-potteries-brick underline shrink-0"
+          {/* Full-Screen Illustrated Story Reader Modal */}
+          {storyReaderState && (
+            <TabErrorBoundary
+              resetKey={storyReaderState.storyId}
+              title="Could not open this story"
+              retryLabel="Retry story"
+              onRetry={() => handleRetryLazy(storyReaderLazy)}
+              onClose={closeStoryReader}
             >
-              Back to top ↑
-            </a>
-          </div>
-        </footer>
+              <Suspense
+                key={`story-${lazyRetryTick}`}
+                fallback={
+                  <ModalLoadingFallback label="Loading story…" onClose={closeStoryReader} />
+                }
+              >
+                <StoryReaderModal
+                  storyId={storyReaderState.storyId}
+                  storyIds={storyReaderState.storyIds}
+                  onNavigateId={navigateStoryReaderId}
+                  onClose={closeStoryReader}
+                  onShowOnMap={handleJumpToMapLandmark}
+                  onSelectImage={openLightbox}
+                  isLightboxOpen={Boolean(lightboxState)}
+                />
+              </Suspense>
+            </TabErrorBoundary>
+          )}
 
-        {/* Thumb-Friendly Mobile Bottom Navigation Bar (< md) */}
-        <nav
-          ref={mobileBottomNavRef}
-          aria-label="Mobile navigation"
-          className="print-hidden md:hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur-md border-t border-border-hairline shadow-[0_-2px_10px_rgba(30,28,26,0.06)] pb-[env(safe-area-inset-bottom)]"
-        >
-          <div className="grid grid-cols-5 max-w-lg mx-auto">
-            {PRIMARY_TABS.map(({ id, mobileLabel, fullTitle, icon: Icon }) => {
-              const active = activePrimaryNav === id;
-              return (
-                <button
-                  key={id}
-                  type="button"
-                  title={fullTitle}
-                  aria-current={active ? 'page' : undefined}
-                  onClick={() => handleSelectTab(id)}
-                  className={`flex flex-col items-center justify-center gap-0.5 py-2 px-1 min-h-[58px] text-[11px] font-semibold transition-colors cursor-pointer relative ${
-                    active ? 'text-potteries-brick' : 'text-ink-secondary hover:text-ink-primary'
-                  }`}
-                >
-                  {active && (
-                    <span
-                      aria-hidden="true"
-                      className="absolute top-0 inset-x-3 h-0.5 rounded-full bg-potteries-brick"
-                    />
-                  )}
-                  <Icon className="w-5 h-5 shrink-0" aria-hidden="true" />
-                  <span className="truncate max-w-full">{mobileLabel}</span>
-                </button>
-              );
-            })}
-          </div>
-        </nav>
-
-        {/* Full-Screen Illustrated Story Reader Modal */}
-        {storyReaderState && (
-          <TabErrorBoundary
-            resetKey={storyReaderState.storyId}
-            title="Could not open this story"
-            retryLabel="Retry story"
-            onRetry={() => handleRetryLazy(storyReaderLazy)}
-            onClose={closeStoryReader}
-          >
-            <Suspense
-              key={`story-${lazyRetryTick}`}
-              fallback={<ModalLoadingFallback label="Loading story…" onClose={closeStoryReader} />}
+          {/* Accessible Native-Dialog Lightbox Modal (lazy-loaded on demand) */}
+          {lightboxState && (
+            <TabErrorBoundary
+              resetKey={lightboxState.item.file}
+              title="Could not open this archival plate"
+              retryLabel="Retry plate"
+              onRetry={() => handleRetryLazy(lightboxLazy)}
+              onClose={closeLightbox}
             >
-              <StoryReaderModal
-                storyId={storyReaderState.storyId}
-                storyIds={storyReaderState.storyIds}
-                onNavigateId={navigateStoryReaderId}
-                onClose={closeStoryReader}
-                onShowOnMap={handleJumpToMapLandmark}
-                onSelectImage={openLightbox}
-                isLightboxOpen={Boolean(lightboxState)}
-              />
-            </Suspense>
-          </TabErrorBoundary>
-        )}
-
-        {/* Accessible Native-Dialog Lightbox Modal (lazy-loaded on demand) */}
-        {lightboxState && (
-          <TabErrorBoundary
-            resetKey={lightboxState.item.file}
-            title="Could not open this archival plate"
-            retryLabel="Retry plate"
-            onRetry={() => handleRetryLazy(lightboxLazy)}
-            onClose={closeLightbox}
-          >
-            <Suspense
-              key={`lightbox-${lazyRetryTick}`}
-              fallback={
-                <ModalLoadingFallback label="Loading archival plate…" onClose={closeLightbox} />
-              }
-            >
-              <LightboxModal
-                item={lightboxState.item}
-                items={lightboxState.items}
-                onNavigate={navigateLightbox}
-                onClose={closeLightbox}
-                onViewOnMap={handleLightboxViewOnMap}
-                onCompare={handleLightboxCompare}
-              />
-            </Suspense>
-          </TabErrorBoundary>
-        )}
-      </div>
-    </PrintModeContext>
+              <Suspense
+                key={`lightbox-${lazyRetryTick}`}
+                fallback={
+                  <ModalLoadingFallback label="Loading archival plate…" onClose={closeLightbox} />
+                }
+              >
+                <LightboxModal
+                  item={lightboxState.item}
+                  items={lightboxState.items}
+                  onNavigate={navigateLightbox}
+                  onClose={closeLightbox}
+                  onViewOnMap={handleLightboxViewOnMap}
+                  onCompare={handleLightboxCompare}
+                />
+              </Suspense>
+            </TabErrorBoundary>
+          )}
+        </div>
+      </PrintModeContext>
+    </AudioTourProvider>
   );
 }

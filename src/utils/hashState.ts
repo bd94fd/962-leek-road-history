@@ -35,7 +35,7 @@ export type HashMapLayerId =
   | 'bucknall-hospital-1902';
 export type HashBaseLayerId = HashMapLayerId;
 export type HashHistoricLayerId = HashMapLayerId;
-export type HashComparisonMode = 'fade' | 'split';
+export type HashComparisonMode = 'fade' | 'split' | 'spyglass';
 export type HashTileMode = 'live' | 'local';
 export type HashWmsId = 'bgs-bedrock' | 'bgs-superficial' | 'bgs-linear' | 'bgs-artificial';
 export type HashPinFilter =
@@ -372,7 +372,7 @@ function parseMapParamsWithDiagnostics(
 
   const rawMode = params.get('mapMode') ?? params.get('mode');
   if (rawMode !== null) {
-    if (rawMode === 'split' || rawMode === 'fade') {
+    if (rawMode === 'split' || rawMode === 'fade' || rawMode === 'spyglass') {
       result.comparisonMode = rawMode;
       hasAny = true;
     } else if (rawMode.trim() !== '') {
@@ -806,6 +806,7 @@ export function buildHashState(state: ArchiveUrlState): string {
         (mapParams.historic && mapParams.historic !== 'nls-6inch') ||
         (mapParams.opacity !== undefined && mapParams.opacity !== DEFAULT_HISTORIC_OPACITY) ||
         mapParams.comparisonMode === 'split' ||
+        mapParams.comparisonMode === 'spyglass' ||
         (mapParams.splitPercent !== undefined &&
           mapParams.splitPercent !== DEFAULT_SPLIT_PERCENT) ||
         mapParams.showAerialViews === true ||
@@ -883,8 +884,8 @@ export function buildHashState(state: ArchiveUrlState): string {
     if (mapParams.opacity !== undefined && mapParams.opacity !== DEFAULT_HISTORIC_OPACITY) {
       params.set('opacity', String(Math.round(mapParams.opacity)));
     }
-    if (mapParams.comparisonMode === 'split') {
-      params.set('mode', 'split');
+    if (mapParams.comparisonMode === 'split' || mapParams.comparisonMode === 'spyglass') {
+      params.set('mode', mapParams.comparisonMode);
     }
     if (mapParams.splitPercent !== undefined && mapParams.splitPercent !== DEFAULT_SPLIT_PERCENT) {
       const clampedSplit = Math.max(0, Math.min(100, Math.round(mapParams.splitPercent)));

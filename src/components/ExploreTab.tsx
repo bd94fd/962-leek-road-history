@@ -5,6 +5,7 @@ import {
   Check,
   Columns2,
   Compass,
+  Download,
   ExternalLink,
   Film,
   Footprints,
@@ -13,6 +14,7 @@ import {
   Printer,
   RotateCcw,
   Sparkles,
+  WifiOff,
   X,
 } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
@@ -26,11 +28,23 @@ import {
   type WalkingAdventureId,
 } from '../data/localStoriesIndex';
 import type { ImageVariant, VideoLink } from '../data/types';
+import { WALKTHROUGH_SUMMARIES } from '../data/walkthroughsIndex';
+import { downloadTextFile } from '../utils/dataExport';
 import type { HashWalkProximity, TabId } from '../utils/hashState';
 import { prefersReducedMotion } from '../utils/motion';
-import type { WalkingProximityBand } from '../utils/walkingDistance';
+import { useOfflineTrails, useOnlineStatus } from '../utils/offlineTrails';
+import {
+  sanitizeExportFilename,
+  serializeWalkthroughToGeoJson,
+  serializeWalkthroughToGpx,
+} from '../utils/spatialExport';
+import {
+  buildMultiStopWalkingDirectionsUrl,
+  type WalkingProximityBand,
+} from '../utils/walkingDistance';
 import { useWalkPassport } from '../utils/walkPassport';
 import { EmptyFilterState } from './EmptyFilterState';
+import { OfflineStatusBanner } from './OfflineStatusBanner';
 import { ResponsivePicture } from './ResponsivePicture';
 import { SearchInput } from './SearchInput';
 
@@ -266,6 +280,17 @@ export default function ExploreTab({
     resetPassport,
     restorePassport,
   } = useWalkPassport();
+
+  const isOnline = useOnlineStatus();
+  const { savingTrailId, offlineError, saveTrail, isTrailSaved } = useOfflineTrails();
+
+  const walkthroughByAdventureId = useMemo(
+    () =>
+      new Map(
+        WALKTHROUGH_SUMMARIES.filter((wt) => wt.adventureId).map((wt) => [wt.adventureId, wt])
+      ),
+    []
+  );
 
   const handleConfirmResetPassport = () => {
     const snapshot = [...spottedIds];
@@ -846,54 +871,158 @@ export default function ExploreTab({
                   );
                 })()}
 
-                <div className="px-3.5 py-2.5 bg-surface-muted border-t border-border-hairline flex items-center justify-between gap-2">
-                  <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-ink-secondary">
-                    <span
-                      className="w-2.5 h-2.5 rounded-full shrink-0"
-                      style={{ backgroundColor: adventure.accentColor }}
-                      aria-hidden="true"
-                    />
-                    <span>
-                      {trailStats.completed
-                        ? 'Trail complete ✓'
-                        : `${trailStats.spotted}/${trailStats.total} spotted`}
+                <div className="px-3.5 py-2.5 bg-surface-muted border-t border-border-hairline space-y-2">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-ink-secondary">
+                      <span
+                        className="w-2.5 h-2.5 rounded-full shrink-0"
+                        style={{ backgroundColor: adventure.accentColor }}
+                        aria-hidden="true"
+                      />
+                      <span>
+                        {trailStats.completed
+                          ? 'Trail complete ✓'
+                          : `${trailStats.spotted}/${trailStats.total} spotted`}
+                      </span>
+                      {isTrailSaved(adventure.id) && (
+                        <span
+                          data-testid={`trail-saved-badge-${adventure.id}`}
+                          className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#EEF4F0] text-[#2B593F] border border-[#3E5C45]/30 text-[11px] font-semibold"
+                        >
+                          <Check className="w-3 h-3" aria-hidden="true" />
+                          <span>Saved offline</span>
+                        </span>
+                      )}
                     </span>
-                  </span>
-                  <div className="flex items-center gap-1.5 shrink-0">
-                    {onPrintTrail && (
+                    <div className="flex items-center gap-1.5 shrink-0">
+                      {onPrintTrail && (
+                        <button
+                          type="button"
+                          disabled={isPreparingPrint}
+                          aria-busy={isPreparingPrint || undefined}
+                          onClick={() => onPrintTrail(adventure.id)}
+                          className="inline-flex items-center gap-1 px-2.5 py-2 min-h-[44px] rounded-xl text-xs font-semibold bg-white text-ink-primary border border-control-border hover:bg-surface-muted disabled:opacity-60 disabled:cursor-wait transition-colors cursor-pointer shrink-0"
+                        >
+                          <Printer className="w-3.5 h-3.5" aria-hidden="true" />
+                          <span>{isPreparingPrint ? 'Preparing…' : 'Print Trail'}</span>
+                          <span className="sr-only">— {adventure.title}</span>
+                        </button>
+                      )}
                       <button
                         type="button"
-                        disabled={isPreparingPrint}
-                        aria-busy={isPreparingPrint || undefined}
-                        onClick={() => onPrintTrail(adventure.id)}
-                        className="inline-flex items-center gap-1 px-2.5 py-2 min-h-[44px] rounded-xl text-xs font-semibold bg-white text-ink-primary border border-control-border hover:bg-surface-muted disabled:opacity-60 disabled:cursor-wait transition-colors cursor-pointer shrink-0"
+                        onClick={() => {
+                          if (onWalkTrailOnMap) {
+                            onWalkTrailOnMap(adventure.id);
+                          } else {
+                            onSelectTab('map');
+                          }
+                        }}
+                        className="inline-flex items-center gap-1 px-3 py-2 min-h-[44px] rounded-xl text-xs font-semibold text-white transition-opacity hover:opacity-90 cursor-pointer shrink-0"
+                        style={{ backgroundColor: adventure.accentColor }}
                       >
-                        <Printer className="w-3.5 h-3.5" aria-hidden="true" />
-                        <span>{isPreparingPrint ? 'Preparing…' : 'Print Trail'}</span>
-                        <span className="sr-only">— {adventure.title}</span>
+                        <span>Walk on Map</span>
+                        <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
                       </button>
-                    )}
-                    <button
-                      type="button"
-                      onClick={() => {
-                        if (onWalkTrailOnMap) {
-                          onWalkTrailOnMap(adventure.id);
-                        } else {
-                          onSelectTab('map');
-                        }
-                      }}
-                      className="inline-flex items-center gap-1 px-3 py-2 min-h-[44px] rounded-xl text-xs font-semibold text-white transition-opacity hover:opacity-90 cursor-pointer shrink-0"
-                      style={{ backgroundColor: adventure.accentColor }}
-                    >
-                      <span>Walk on Map</span>
-                      <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-                    </button>
+                    </div>
                   </div>
+
+                  {/* Offline Saving, GPX/GeoJSON Export & Multi-Stop Walking Route */}
+                  {(() => {
+                    const wt = walkthroughByAdventureId.get(adventure.id);
+                    const multiStopUrl = wt ? buildMultiStopWalkingDirectionsUrl(wt.stops) : null;
+                    const saved = isTrailSaved(adventure.id);
+                    const isSaving = savingTrailId === adventure.id;
+                    return (
+                      <div className="print-hidden flex flex-wrap items-center gap-1.5 pt-1 border-t border-border-hairline/70">
+                        <button
+                          type="button"
+                          disabled={isSaving || !isOnline}
+                          aria-busy={isSaving || undefined}
+                          onClick={() => void saveTrail(adventure.id)}
+                          className={`inline-flex items-center gap-1 px-2.5 py-1.5 min-h-[44px] rounded-xl text-xs font-semibold border transition-colors cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed ${
+                            saved
+                              ? 'bg-[#EEF4F0] text-[#2B593F] border-[#3E5C45]/40 hover:bg-white'
+                              : 'bg-white text-ink-primary border-control-border hover:bg-paper-bg'
+                          }`}
+                        >
+                          {saved ? (
+                            <Check className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                          ) : (
+                            <WifiOff className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                          )}
+                          <span>
+                            {isSaving ? 'Saving…' : saved ? 'Saved offline' : 'Save for offline'}
+                          </span>
+                          <span className="sr-only">— {adventure.title}</span>
+                        </button>
+                        {wt && (
+                          <>
+                            <button
+                              type="button"
+                              onClick={() =>
+                                downloadTextFile(
+                                  sanitizeExportFilename(wt.title, 'gpx'),
+                                  serializeWalkthroughToGpx(wt),
+                                  'application/gpx+xml;charset=utf-8'
+                                )
+                              }
+                              className="inline-flex items-center gap-1 px-2.5 py-1.5 min-h-[44px] rounded-xl text-xs font-semibold bg-white text-ink-primary border border-control-border hover:bg-paper-bg transition-colors cursor-pointer"
+                            >
+                              <Download className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                              <span>GPX</span>
+                              <span className="sr-only"> — {adventure.title}</span>
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() =>
+                                downloadTextFile(
+                                  sanitizeExportFilename(wt.title, 'geojson'),
+                                  serializeWalkthroughToGeoJson(wt),
+                                  'application/geo+json;charset=utf-8'
+                                )
+                              }
+                              className="inline-flex items-center gap-1 px-2.5 py-1.5 min-h-[44px] rounded-xl text-xs font-semibold bg-white text-ink-primary border border-control-border hover:bg-paper-bg transition-colors cursor-pointer"
+                            >
+                              <Download className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                              <span>GeoJSON</span>
+                              <span className="sr-only"> — {adventure.title}</span>
+                            </button>
+                          </>
+                        )}
+                        {multiStopUrl && (
+                          <a
+                            href={multiStopUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1 px-2.5 py-1.5 min-h-[44px] rounded-xl text-xs font-semibold bg-white text-[#1F5E5B] border border-control-border hover:bg-paper-bg transition-colors"
+                          >
+                            <span>Route in Maps</span>
+                            <ExternalLink className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                            <span className="sr-only">
+                              {' '}
+                              — {adventure.title} (opens multi-stop walking directions in new tab)
+                            </span>
+                          </a>
+                        )}
+                      </div>
+                    );
+                  })()}
                 </div>
               </article>
             );
           })}
         </div>
+        {!isOnline && (
+          <OfflineStatusBanner
+            compact
+            message="Offline mode active. Saved trails and cached local stories open without mobile signal."
+          />
+        )}
+        {offlineError && (
+          <p role="status" aria-live="polite" className="text-xs text-potteries-brick font-medium">
+            {offlineError}
+          </p>
+        )}
       </section>
 
       {/* Photo-Forward Local Stories Feed */}

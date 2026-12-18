@@ -1,11 +1,12 @@
 import { Search, X } from 'lucide-react';
-import type { RefObject } from 'react';
+import type { KeyboardEvent, RefObject } from 'react';
 
 export interface SearchInputProps {
   id: string;
   label: string;
   value: string;
   onChange: (value: string) => void;
+  onKeyDown?: (event: KeyboardEvent<HTMLInputElement>) => void;
   placeholder: string;
   clearLabel: string;
   widthClass?: string;
@@ -25,6 +26,7 @@ export function SearchInput({
   label,
   value,
   onChange,
+  onKeyDown,
   placeholder,
   clearLabel,
   widthClass = 'sm:max-w-sm',
@@ -46,6 +48,7 @@ export function SearchInput({
         type="search"
         value={value}
         onChange={(e) => onChange(e.target.value)}
+        onKeyDown={onKeyDown}
         placeholder={placeholder}
         className={INPUT_VARIANT_CLASSES[variant]}
       />

@@ -46,13 +46,17 @@ const FORBIDDEN_EAGER_ENTRY_CHECKS = [
   },
 ];
 const SW_BUILD_CACHE_PLACEHOLDER = '__BUILD_CACHE_VERSION__';
+const SW_PRECACHE_CHUNKS_PLACEHOLDER = '__PRECACHE_CORE_CHUNKS__';
 const SW_STAMPED_CACHE_REGEX = /bucknall-archive-app-[0-9a-f]{12}/g;
+const SW_STAMPED_CHUNKS_REGEX = /const CORE_CHUNK_URLS = \[[^\]]*\];/g;
 
 function normalizeSwCacheVersion(swContent) {
-  return swContent.replace(
-    SW_STAMPED_CACHE_REGEX,
-    `bucknall-archive-app-${SW_BUILD_CACHE_PLACEHOLDER}`
-  );
+  return swContent
+    .replace(SW_STAMPED_CACHE_REGEX, `bucknall-archive-app-${SW_BUILD_CACHE_PLACEHOLDER}`)
+    .replace(
+      SW_STAMPED_CHUNKS_REGEX,
+      `const CORE_CHUNK_URLS = /* ${SW_PRECACHE_CHUNKS_PLACEHOLDER} */ [];`
+    );
 }
 
 function collectExpectedOptimizedFiles(imageVariantsPath) {
@@ -246,6 +250,26 @@ export function verifyDistDirectory({
         errors.push(
           `dist/sw.js still contains unreplaced ${SW_BUILD_CACHE_PLACEHOLDER} placeholder`
         );
+      }
+      if (distSwContent.includes(SW_PRECACHE_CHUNKS_PLACEHOLDER)) {
+        errors.push(
+          `dist/sw.js still contains unreplaced ${SW_PRECACHE_CHUNKS_PLACEHOLDER} placeholder`
+        );
+      }
+      const coreChunksMatch = distSwContent.match(/\bCORE_CHUNK_URLS\s*=\s*(\[[^\]]*\])/);
+      if (coreChunksMatch) {
+        try {
+          const coreChunkUrls = JSON.parse(coreChunksMatch[1]);
+          for (const chunkUrl of coreChunkUrls) {
+            const relChunk = String(chunkUrl).replace(/^\/+/, '');
+            const fullChunk = path.join(distDir, relChunk);
+            if (!fs.existsSync(fullChunk) || !fs.statSync(fullChunk).isFile()) {
+              errors.push(`dist/sw.js CORE_CHUNK_URLS references missing asset: ${chunkUrl}`);
+            }
+          }
+        } catch (err) {
+          errors.push(`dist/sw.js CORE_CHUNK_URLS is invalid JSON (${err.message})`);
+        }
       }
       if (publicSwPath && fs.existsSync(publicSwPath)) {
         const publicSwContent = fs.readFileSync(publicSwPath, 'utf8');

@@ -1,20 +1,25 @@
 const APP_CACHE = 'bucknall-archive-app-__BUILD_CACHE_VERSION__';
 const IMAGE_CACHE = 'bucknall-archive-images-v1';
+const SAVED_TRAIL_CACHE = 'bucknall-archive-saved-trails-v1';
 const MAX_IMAGE_CACHE_ENTRIES = 150;
 const SHELL_URLS = ['/index.html'];
+const CORE_CHUNK_URLS = /* __PRECACHE_CORE_CHUNKS__ */ [];
 
 self.addEventListener('install', (event) => {
+  const precacheUrls = Array.isArray(CORE_CHUNK_URLS)
+    ? [...new Set([...SHELL_URLS, ...CORE_CHUNK_URLS])]
+    : SHELL_URLS;
   event.waitUntil(
     caches
       .open(APP_CACHE)
-      .then((cache) => cache.addAll(SHELL_URLS))
+      .then((cache) => cache.addAll(precacheUrls))
       .then(() => self.skipWaiting())
       .catch(() => self.skipWaiting())
   );
 });
 
 self.addEventListener('activate', (event) => {
-  const activeCaches = new Set([APP_CACHE, IMAGE_CACHE]);
+  const activeCaches = new Set([APP_CACHE, IMAGE_CACHE, SAVED_TRAIL_CACHE]);
   event.waitUntil(
     caches
       .keys()
@@ -25,6 +30,77 @@ self.addEventListener('activate', (event) => {
       )
       .then(() => self.clients.claim())
   );
+});
+
+self.addEventListener('message', (event) => {
+  const payload = event.data;
+  if (payload?.type !== 'PRECACHE_TRAIL') return;
+
+  const trailId = typeof payload.trailId === 'string' ? payload.trailId : '';
+  const rawUrls = Array.isArray(payload.urls) ? payload.urls : [];
+  const replyTarget = event.ports?.[0] ?? event.source;
+
+  const validUrls = [
+    ...new Set(
+      rawUrls.filter((raw) => {
+        if (typeof raw !== 'string') return false;
+        try {
+          const parsed = new URL(raw, self.location.origin);
+          // Strict same-origin policy: only cache local optimized images & plates
+          return parsed.origin === self.location.origin && isOptimizedImageAsset(parsed.pathname);
+        } catch {
+          return false;
+        }
+      })
+    ),
+  ];
+
+  const work = (async () => {
+    let cachedCount = 0;
+    let failedCount = 0;
+    try {
+      const cache = await caches.open(SAVED_TRAIL_CACHE);
+      for (const assetUrl of validUrls) {
+        try {
+          const existing = await cache.match(assetUrl);
+          if (existing) {
+            cachedCount += 1;
+            continue;
+          }
+          const response = await fetch(assetUrl);
+          if (response?.ok) {
+            await cache.put(assetUrl, response.clone());
+            cachedCount += 1;
+          } else {
+            failedCount += 1;
+          }
+        } catch {
+          failedCount += 1;
+        }
+      }
+      replyTarget?.postMessage?.({
+        type: 'PRECACHE_TRAIL_RESULT',
+        trailId,
+        ok: failedCount === 0 && cachedCount > 0,
+        cachedCount,
+        failedCount,
+        totalCount: validUrls.length,
+      });
+    } catch {
+      replyTarget?.postMessage?.({
+        type: 'PRECACHE_TRAIL_RESULT',
+        trailId,
+        ok: false,
+        cachedCount,
+        failedCount: validUrls.length - cachedCount,
+        totalCount: validUrls.length,
+      });
+    }
+  })();
+
+  if (typeof event.waitUntil === 'function') {
+    event.waitUntil(work);
+  }
 });
 
 function isHashedAppAsset(pathname) {
@@ -138,25 +214,30 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Cache-first with FIFO entry cap for content-hashed optimized images
+  // Cache-first with FIFO entry cap for content-hashed optimized images (checking protected saved trails first)
   if (isOptimizedImageAsset(url.pathname)) {
     event.respondWith(
-      caches.open(IMAGE_CACHE).then((cache) =>
-        cache.match(request).then((cached) => {
-          if (cached) return cached;
-          return fetch(request).then((response) => {
-            if (response?.ok) {
-              const copy = response.clone();
-              const cacheWrite = cache
-                .put(request, copy)
-                .then(() => trimCacheEntries(cache, MAX_IMAGE_CACHE_ENTRIES))
-                .catch(() => {});
-              if (typeof event.waitUntil === 'function') {
-                event.waitUntil(cacheWrite);
-              }
-            }
-            return response;
-          });
+      caches.open(SAVED_TRAIL_CACHE).then((savedCache) =>
+        savedCache.match(request).then((savedHit) => {
+          if (savedHit) return savedHit;
+          return caches.open(IMAGE_CACHE).then((cache) =>
+            cache.match(request).then((cached) => {
+              if (cached) return cached;
+              return fetch(request).then((response) => {
+                if (response?.ok) {
+                  const copy = response.clone();
+                  const cacheWrite = cache
+                    .put(request, copy)
+                    .then(() => trimCacheEntries(cache, MAX_IMAGE_CACHE_ENTRIES))
+                    .catch(() => {});
+                  if (typeof event.waitUntil === 'function') {
+                    event.waitUntil(cacheWrite);
+                  }
+                }
+                return response;
+              });
+            })
+          );
         })
       )
     );
