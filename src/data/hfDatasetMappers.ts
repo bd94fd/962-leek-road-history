@@ -1,4 +1,5 @@
 import type { ArchivalDataset, TranscriptionRecord } from './deriveHistory';
+import { EXCLUDED_HOMONYM_REGEX, isModernPersonalBankruptcy } from './homonymExclusions';
 import type { LocalStory, WalkingAdventure } from './localStories';
 import type {
   BgsBoreholeRecord,
@@ -63,8 +64,7 @@ export const HF_EXPORT_SPLIT_FILES = [
   'map_layers.jsonl',
 ] as const;
 
-export const EXCLUDED_HOMONYM_REGEX =
-  /ST6\s*8PE|Norton\s+Green|Ball\s+Lane|Bucknall,\s*(?:Lincolnshire|Lincs|Lindsey)|Horncastle/i;
+export { EXCLUDED_HOMONYM_REGEX };
 
 function parseGbpAmount(rawPrice: string): number {
   const match = rawPrice.match(/£\s*([\d,]+)/);
@@ -107,7 +107,7 @@ function isVerifiedResidentRecord(rec: TranscriptionRecord): boolean {
     return false;
   }
   const combined = `${rec.historicAddress?.addressAsRecorded ?? ''} ${rec.historicAddress?.postcode ?? ''} ${rec.modernAddress?.addressAsRecorded ?? ''} ${rec.modernAddress?.postcode ?? ''} ${rec.transcriptionText ?? ''} ${rec.resident.biography ?? ''}`;
-  return !EXCLUDED_HOMONYM_REGEX.test(combined);
+  return !EXCLUDED_HOMONYM_REGEX.test(combined) && !isModernPersonalBankruptcy(combined);
 }
 
 function isVerifiedArchiveSlotRecord(rec: TranscriptionRecord): boolean {
@@ -119,7 +119,7 @@ function isVerifiedArchiveSlotRecord(rec: TranscriptionRecord): boolean {
     return false;
   }
   const combined = `${rec.archiveReference ?? ''} ${rec.sourceCitation ?? ''} ${rec.transcriptionText ?? ''} ${rec.notes ?? ''}`;
-  return !EXCLUDED_HOMONYM_REGEX.test(combined);
+  return !EXCLUDED_HOMONYM_REGEX.test(combined) && !isModernPersonalBankruptcy(combined);
 }
 
 export function mapTerraceLedgerRows(bays: readonly TerraceBay[]) {

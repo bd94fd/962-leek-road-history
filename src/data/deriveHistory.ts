@@ -1,4 +1,5 @@
 import archivalRecordsJson from './archivalRecords.json';
+import { isExcludedHomonymText } from './homonymExclusions';
 import type { SourceId } from './sources';
 import type { ChecklistItem, ModernResidentRecord, ResidentRecord } from './types';
 
@@ -139,8 +140,6 @@ export interface ArchiveSlotRecord extends ArchivalProvenanceFields {
   addressAsRecorded?: string;
 }
 
-const EXCLUDED_HOMONYM_PATTERN =
-  /ST6\s*8PE|Norton\s+Green|Ball\s+Lane|Bucknall,\s*(?:Lincolnshire|Lincs|Lindsey)|Horncastle/i;
 const VALID_BRIDGE_TYPES = new Set<BridgeArchiveType>([
   'tna_ir58_ir132',
   'stoke_renumbering_schedule',
@@ -148,10 +147,6 @@ const VALID_BRIDGE_TYPES = new Set<BridgeArchiveType>([
 ]);
 
 export const ARCHIVAL_DATASET: ArchivalDataset = archivalRecordsJson as unknown as ArchivalDataset;
-
-function isExcludedHomonymText(text?: string): boolean {
-  return Boolean(text && EXCLUDED_HOMONYM_PATTERN.test(text));
-}
 
 function formatFallbackLeadTitle(record: TranscriptionRecord): string {
   const slug = record.id

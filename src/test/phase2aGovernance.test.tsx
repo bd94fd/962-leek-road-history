@@ -1,3 +1,4 @@
+import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { render, screen } from '@testing-library/react';
@@ -8,6 +9,7 @@ import { FOLLOW_UP_TASKS, UNCONFIRMED_LEADS } from '../data/checklistData';
 import { CORRIDOR_CENTER } from '../data/corridorCenter';
 import { ARCHIVAL_DATASET, deriveUnconfirmedLeads } from '../data/deriveHistory';
 import { MAP_LANDMARKS } from '../data/mapData';
+import { SECONDARY_LEADS } from '../data/secondaryLeadsData';
 import { searchArchive } from '../utils/archiveSearch';
 import { wgs84ToOsGrid, wgs84ToOsgb36EastNorth, wgs84ToOsgb36GridRef } from '../utils/osgb';
 
@@ -89,6 +91,43 @@ describe('Phase 2A — OSGB36 grid conversion, quarantined leads UI, Firecrawl c
     );
     expect(screen.getAllByText(/^Needs original record$/i)).toHaveLength(1);
     expect(screen.getAllByText(/^Open archive check$/i).length).toBe(FOLLOW_UP_TASKS.length);
+
+    // Secondary Leads filter chip & explicit quarantine badge
+    await user.click(
+      screen.getByRole('button', {
+        name: new RegExp(`Secondary Leads \\(${SECONDARY_LEADS.length}\\)`),
+      })
+    );
+    expect(screen.getAllByText(/^Unverified — Secondary Lead Only$/i).length).toBe(
+      SECONDARY_LEADS.length
+    );
+
+    // Locality filter narrows displayed secondary leads
+    await user.click(screen.getByRole('button', { name: /^Foxley$/i }));
+    const foxleyCount = SECONDARY_LEADS.filter((l) => l.localityTags.includes('Foxley')).length;
+    expect(foxleyCount).toBeGreaterThan(0);
+    expect(screen.getAllByText(/^Unverified — Secondary Lead Only$/i).length).toBe(foxleyCount);
+
+    // Archive search surfaces Secondary Leads under checklist tab only
+    const secondarySearch = searchArchive('Velodromes');
+    const secondaryGroup = secondarySearch.find((g) => g.section === 'Our House · Secondary Leads');
+    expect(secondaryGroup).toBeDefined();
+    expect(secondaryGroup?.tab).toBe('checklist');
+    expect(secondarySearch.some((g) => g.section === 'Our House · Residents')).toBe(false);
+    expect(secondarySearch.some((g) => g.section === 'Timeline')).toBe(false);
+
+    // Physical isolation from verified datasets and HF export
+    for (const rel of [
+      'src/data/deriveHistory.ts',
+      'src/data/residentsData.ts',
+      'src/data/timelineData.ts',
+      'src/utils/sourceBacklinks.ts',
+    ]) {
+      const content = fs.readFileSync(path.join(REPO_ROOT, rel), 'utf8');
+      expect(content).not.toContain('secondaryLeads');
+    }
+    const hfExport = fs.readFileSync(path.join(REPO_ROOT, 'scripts/export-hf-dataset.mjs'), 'utf8');
+    expect(hfExport).not.toMatch(/import\s+.*secondaryLeads|readFile.*secondaryLeads/);
   });
 
   it('falls back to WEB_SECONDARY, validates sourceIds against sources.ts, formats structured Firecrawl extractions, and blocks excluded TNA IDs', async () => {

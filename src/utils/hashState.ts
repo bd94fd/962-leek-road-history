@@ -48,7 +48,7 @@ export type HashGalleryEra =
 export type HashEra = HashTimelineEra | HashGalleryEra;
 export type HashSourceTier = 'all' | 'primary' | 'official' | 'secondary';
 export type HashChecklistStatus = 'all' | 'remaining' | 'completed';
-export type HashChecklistQueue = 'all' | 'leads' | 'followups' | 'homonyms';
+export type HashChecklistQueue = 'all' | 'leads' | 'followups' | 'homonyms' | 'secondary';
 export type HashResidentEra = 'all' | 'pre-1950s' | 'post-1950s';
 export type HashPriceSort = 'house' | 'area' | 'earliest' | 'latest' | 'latestDate' | 'pricePerSqm';
 export type HashSortDir = 'asc' | 'desc';
@@ -135,6 +135,7 @@ const VALID_CHECKLIST_QUEUES: readonly HashChecklistQueue[] = [
   'leads',
   'followups',
   'homonyms',
+  'secondary',
 ];
 const VALID_RESIDENT_ERAS: readonly HashResidentEra[] = ['all', 'pre-1950s', 'post-1950s'];
 const VALID_PRICE_SORTS: readonly HashPriceSort[] = [

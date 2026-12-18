@@ -23,6 +23,7 @@ import { readBoundedResponseText } from '../lib/http-body.mjs';
 import { createHttpCache } from '../lib/http-cache.mjs';
 import {
   isDisallowedUrl,
+  isExcludedBankruptcyReference,
   isExcludedHomonym,
   isExcludedTnaId,
   validateCandidateSecondaryLead,
@@ -56,12 +57,107 @@ export const CORRIDOR_LOCALITIES = [
 const ARCHIVE_REF_PATTERNS = [
   {
     repository: 'The National Archives (TNA)',
-    regex: /\b(?:IR|RG|ED|RAIL|BT|HO|WO|MH|WORK)\s*\d+\/\d+(?:\/\d+)*\b/g,
+    regex:
+      /\b(?:IR|RG|ED|RAIL|BT|HO|WO|MH|WORK|PROB|CP|DL|SC|LR)\s*\d+\/\d+(?:\/\d+)*\b|\b(?:C|E)\s+\d+\/\d+(?:\/\d+)*\b/g,
+  },
+  {
+    repository: 'Historic England (NHLE)',
+    regex: /\b(?:NHLE|List\s+Entry(?:\s+Number)?)\s*[:#]?\s*\d{6,8}\b/gi,
+  },
+  {
+    repository: 'HM Land Registry (HMLR)',
+    regex: /\bSF\d{4,7}\b/g,
+  },
+  {
+    repository: 'Ordnance Survey (OS)',
+    regex: /\bStaffordshire\s+(?:Sheet\s+)?XII\.\d+(?:\s*(?:NE|NW|SE|SW))?\b/gi,
+  },
+  {
+    repository: 'Staffordshire Parish Registers',
+    regex:
+      /\b(?:St\s+[A-Z][a-z]+(?:\s+the\s+Virgin|\s+(?:&|and)\s+St\s+[A-Z][a-z]+)?\s+parish\s+registers?|parish\s+registers?\s*\(\d{4}[–-]\d{4}\))\b/gi,
   },
   { repository: 'Staffordshire Record Office (SRO)', regex: /\bD\d{3,5}(?:\/\d+)+\b/g },
   { repository: 'Stoke-on-Trent City Archives (SCA)', regex: /\bSD\s*\d+(?:\/\d+)*\b/g },
   { repository: 'The London Archives (TLA)', regex: /\bACC\/\d+\/\d+(?:\/\d+)*\b/g },
 ];
+
+const KNOWN_CORRIDOR_PLACES = [
+  'Leek Road',
+  'Cauldon Low',
+  'Hazelhurst',
+  'Froghall',
+  'Hulton Abbey',
+  'Ivy House',
+  'Finney Gardens',
+  'River Trent',
+  'Eaves Lane',
+  'Greasley Road',
+  'Werrington Road',
+  'Marychurch Road',
+  'Foxley Lane',
+  'Foxley Hotel',
+  'Carmountside Cemetery',
+  'Carmountside Farm',
+  'Abbey Farmhouse',
+  'Birches Head Farm',
+  'Botteslow',
+  'Berry Hill',
+  'Northwood',
+  'Sneyd Green',
+  'Bagnall',
+  'Norton-in-the-Moors',
+  'Etruria',
+  'Planet Lock',
+  'Bedford Street',
+  'Milton Wharf',
+  'Rushton Grange',
+  'Burslem',
+  'Hanley',
+  'Stoke-upon-Trent',
+  'Stoke-on-Trent',
+  'Staffordshire',
+];
+
+const PERSONAL_NAME_STOPLIST = new Set([
+  'home',
+  'menu',
+  'search',
+  'contact',
+  'about',
+  'privacy',
+  'cookie',
+  'copyright',
+  'british history',
+  'historic england',
+  'national archives',
+  'county council',
+  'city council',
+  'stoke on trent',
+  'staffordshire',
+  'england',
+  'united kingdom',
+  'caldon canal',
+  'trent terrace',
+  'leek road',
+  'abbey hulton',
+  'birches head',
+  'carmountside',
+  'bucknall',
+  'milton',
+  'foxley',
+  'hanley',
+  'hulton abbey',
+  'ivy house',
+  'finney gardens',
+  'mary virgin',
+  'st mary',
+  'st philip',
+  'st james',
+  'st bartholomew',
+  'st matthew',
+  'holy trinity',
+]);
 
 export function printHelp() {
   console.log(`Usage: node scripts/research/discover-secondary-leads.mjs [options]
@@ -137,7 +233,19 @@ export function parseArgs(argv) {
   return opts;
 }
 
-function decodeHtmlEntities(text) {
+function safeFromCodePoint(code, fallback) {
+  if (
+    !Number.isInteger(code) ||
+    code < 0 ||
+    code > 0x10ffff ||
+    (code >= 0xd800 && code <= 0xdfff)
+  ) {
+    return fallback;
+  }
+  return String.fromCodePoint(code);
+}
+
+export function decodeHtmlEntities(text) {
   return String(text ?? '')
     .replace(/&amp;/gi, '&')
     .replace(/&lt;/gi, '<')
@@ -145,30 +253,45 @@ function decodeHtmlEntities(text) {
     .replace(/&quot;/gi, '"')
     .replace(/&#39;|&apos;/gi, "'")
     .replace(/&nbsp;/gi, ' ')
-    .replace(/&#(\d+);/g, (_m, code) => String.fromCharCode(Number(code)))
+    .replace(/&ndash;/gi, '–')
+    .replace(/&mdash;/gi, '—')
+    .replace(/&lsquo;|&rsquo;/gi, "'")
+    .replace(/&ldquo;|&rdquo;/gi, '"')
+    .replace(/&#x([0-9a-f]+);/gi, (match, hex) =>
+      safeFromCodePoint(Number.parseInt(hex, 16), match)
+    )
+    .replace(/&#(\d+);/g, (match, dec) => safeFromCodePoint(Number.parseInt(dec, 10), match))
     .replace(/\s+/g, ' ')
     .trim();
 }
 
-function stripTags(html) {
-  return decodeHtmlEntities(
-    String(html ?? '')
-      .replace(/<script[\s\S]*?<\/script>/gi, ' ')
-      .replace(/<style[\s\S]*?<\/style>/gi, ' ')
-      .replace(/<[^>]+>/g, ' ')
-  );
+function stripBoilerplateBlocks(html) {
+  return String(html ?? '')
+    .replace(/<script[\s\S]*?<\/script>/gi, ' ')
+    .replace(/<style[\s\S]*?<\/style>/gi, ' ')
+    .replace(/<nav\b[\s\S]*?<\/nav>/gi, ' ')
+    .replace(/<header\b[\s\S]*?<\/header>/gi, ' ')
+    .replace(/<footer\b[\s\S]*?<\/footer>/gi, ' ')
+    .replace(/<aside\b[\s\S]*?<\/aside>/gi, ' ')
+    .replace(/<svg\b[\s\S]*?<\/svg>/gi, ' ');
+}
+
+export function stripTags(html) {
+  return decodeHtmlEntities(stripBoilerplateBlocks(html).replace(/<[^>]+>/g, ' '));
 }
 
 export function extractHtmlContent(html) {
-  const titleMatch = html.match(/<title[^>]*>([\s\S]*?)<\/title>/i);
+  const raw = String(html ?? '');
+  const titleMatch = raw.match(/<title[^>]*>([\s\S]*?)<\/title>/i);
   const title = titleMatch ? decodeHtmlEntities(titleMatch[1]) : '';
   const metaDescMatch =
-    html.match(/<meta[^>]+name=["']description["'][^>]+content=["']([^"']+)["']/i) ??
-    html.match(/<meta[^>]+content=["']([^"']+)["'][^>]+name=["']description["']/i);
+    raw.match(/<meta[^>]+name=["']description["'][^>]+content=["']([^"']+)["']/i) ??
+    raw.match(/<meta[^>]+content=["']([^"']+)["'][^>]+name=["']description["']/i);
   const metaDescription = metaDescMatch ? decodeHtmlEntities(metaDescMatch[1]) : '';
 
+  const cleanedHtml = stripBoilerplateBlocks(raw);
   const paragraphs = [];
-  for (const m of html.matchAll(/<p[^>]*>([\s\S]*?)<\/p>/gi)) {
+  for (const m of cleanedHtml.matchAll(/<p[^>]*>([\s\S]*?)<\/p>/gi)) {
     const clean = stripTags(m[1]);
     if (clean.length >= 25) {
       paragraphs.push(clean);
@@ -176,7 +299,8 @@ export function extractHtmlContent(html) {
     if (paragraphs.length >= 8) break;
   }
 
-  const bodyText = paragraphs.length > 0 ? paragraphs.join(' ') : stripTags(html).slice(0, 3000);
+  const bodyText =
+    paragraphs.length > 0 ? paragraphs.join(' ') : stripTags(cleanedHtml).slice(0, 3000);
   return { title, metaDescription, paragraphs, bodyText };
 }
 
@@ -216,7 +340,7 @@ function extractDates(text) {
   return [...found].slice(0, 12);
 }
 
-function extractCitedReferences(text) {
+export function extractCitedReferences(text) {
   const refs = [];
   const seen = new Set();
   for (const { repository, regex } of ARCHIVE_REF_PATTERNS) {
@@ -232,12 +356,98 @@ function extractCitedReferences(text) {
   return refs;
 }
 
-function detectLocalities(text, fallbackLocalities = []) {
+function detectLocalities(text) {
   const lower = String(text ?? '').toLowerCase();
-  const matched = CORRIDOR_LOCALITIES.filter((loc) => lower.includes(loc.toLowerCase()));
-  if (matched.length > 0) return matched;
-  const validFallback = fallbackLocalities.filter((loc) => CORRIDOR_LOCALITIES.includes(loc));
-  return validFallback.length > 0 ? validFallback : ['Bucknall'];
+  return CORRIDOR_LOCALITIES.filter((loc) => lower.includes(loc.toLowerCase()));
+}
+
+function isLikelyPersonalName(candidate) {
+  const cleaned = candidate.replace(/\s+/g, ' ').trim();
+  if (cleaned.length < 5 || cleaned.length > 50) return false;
+  const lower = cleaned.toLowerCase();
+  if (PERSONAL_NAME_STOPLIST.has(lower)) return false;
+  if (
+    /\b(?:road|lane|street|terrace|canal|abbey|church|chapel|parish|school|farm|mill|colliery|pottery|works|bridge|lock|station|hotel|inn|cemetery|memorial|trust|society|council|county|borough|archive|library|museum|history|guide|index|page|menu|search|login|register)\b/i.test(
+      cleaned
+    )
+  ) {
+    return false;
+  }
+  return true;
+}
+
+export function extractPersonalNames(text) {
+  const input = String(text ?? '');
+  const found = [];
+  const seen = new Set();
+
+  const addCandidate = (raw) => {
+    const cleaned = String(raw ?? '')
+      .replace(/\s+/g, ' ')
+      .trim();
+    if (!isLikelyPersonalName(cleaned)) return;
+    const key = cleaned.toLowerCase();
+    if (!seen.has(key)) {
+      seen.add(key);
+      found.push(cleaned);
+    }
+  };
+
+  // 1. Titled personal names (e.g. Revd. William Adams, Sir John Sneyd, Mr. Thomas Brittain)
+  const titledRegex =
+    /\b(?:Revd?\.?|Sir|Lord|Lady|Mr\.?|Mrs\.?|Miss|Dr\.?|Capt\.?|Col\.?|Alderman|Councillor)\s+([A-Z][a-z]+(?:\s+[A-Z]\.?)?(?:\s+[A-Z][a-z]+){1,2})\b/g;
+  for (const m of input.matchAll(titledRegex)) {
+    addCandidate(m[1]);
+  }
+
+  // 2. Contextual historical roles / actions (e.g. built by Hugh Henshall, owned by Ralph Sneyd)
+  const contextualRegex =
+    /\b(?:built\s+by|owned\s+by|founded\s+by|excavated\s+by|surveyed\s+by|designed\s+by|established\s+by|purchased\s+by|erected\s+by|written\s+by|historian|rector|vicar|landlord|tenant|proprietor)\s+([A-Z][a-z]+(?:\s+[A-Z]\.?)?\s+[A-Z][a-z]+)\b/g;
+  for (const m of input.matchAll(contextualRegex)) {
+    addCandidate(m[1]);
+  }
+
+  return found.slice(0, 12);
+}
+
+export function extractPlaceNames(text, localityTags = []) {
+  const input = String(text ?? '');
+  const lower = input.toLowerCase();
+  const found = [];
+  const seen = new Set();
+
+  const addPlace = (place) => {
+    const cleaned = String(place ?? '')
+      .replace(/\s+/g, ' ')
+      .trim();
+    if (!cleaned || isExcludedHomonym(cleaned)) return;
+    const key = cleaned.toLowerCase();
+    if (!seen.has(key)) {
+      seen.add(key);
+      found.push(cleaned);
+    }
+  };
+
+  for (const place of KNOWN_CORRIDOR_PLACES) {
+    if (lower.includes(place.toLowerCase())) {
+      addPlace(place);
+    }
+  }
+
+  const featureRegex =
+    /\b([A-Z][a-z]+(?:\s+[A-Z][a-z]+){0,2}\s+(?:Road|Lane|Street|Terrace|Wharf|Lock|Bridge|Mill|Colliery|Pottery|Works|Abbey|Farm|Farmhouse|Church|Chapel|School|Cemetery|Gardens|Park|Hall|Grange|Hotel|Inn|Station|Tunnel|Canal))\b/g;
+  for (const m of input.matchAll(featureRegex)) {
+    const candidate = m[1].trim();
+    if (!/^(?:The|This|That|Our|Your|Their|Main|Old|New|Local|Public)\s+/i.test(candidate)) {
+      addPlace(candidate);
+    }
+  }
+
+  for (const loc of localityTags) {
+    addPlace(loc);
+  }
+
+  return found.length > 0 ? found.slice(0, 16) : [...localityTags];
 }
 
 function makeLeadId(canonicalUrl) {
@@ -251,14 +461,15 @@ export function buildQuarantinedLead({
   claims,
   bodyText,
   sourceCategory = 'heritage_site',
-  fallbackLocalities = [],
   retrievedDate = new Date().toISOString().slice(0, 10),
 }) {
   const canonicalUrl = canonicalizeUrl(url);
   const combined = `${title} ${claims.join(' ')} ${bodyText}`;
-  const localityTags = detectLocalities(combined, fallbackLocalities);
+  const localityTags = detectLocalities(combined);
   const dates = extractDates(combined);
   const citedPrimaryReferences = extractCitedReferences(combined);
+  const personalNames = extractPersonalNames(combined);
+  const placeNames = extractPlaceNames(combined, localityTags);
   const cleanClaims = claims
     .map((c) => c.trim())
     .filter(Boolean)
@@ -279,22 +490,35 @@ export function buildQuarantinedLead({
     retrievedDate,
     verificationStatus: 'unverified',
     evidenceConfidence: 'unconfirmed',
+    promotedRecordId: null,
     claims: cleanClaims,
     dates,
-    personalNames: [],
-    placeNames: localityTags,
+    personalNames,
+    placeNames,
     localityTags,
     citedPrimaryReferences,
     notes:
       'Harvested by direct HTTP/RSS secondary seed script; quarantined pending primary or official archive verification.',
   };
 
+  if (localityTags.length === 0) {
+    return {
+      accepted: false,
+      rejectionReason: 'no_corridor_locality_match',
+      lead,
+      reasons: ['no_corridor_locality_match: page text mentions zero eastern corridor localities'],
+    };
+  }
+
   const gateReasons = [];
   if (isDisallowedUrl(canonicalUrl)) {
     gateReasons.push(`disallowed_domain: ${canonicalUrl}`);
   }
   if (isExcludedHomonym(combined)) {
-    gateReasons.push('excluded_homonym: matched Norton Green / ST6 8PE / Lincolnshire');
+    gateReasons.push('excluded_homonym: matched excluded homonym or off-corridor locality');
+  }
+  if (isExcludedBankruptcyReference(combined)) {
+    gateReasons.push('excluded_bankruptcy: matched blocked or modern personal bankruptcy notice');
   }
   if (isExcludedTnaId(combined) || isExcludedTnaId(canonicalUrl)) {
     gateReasons.push('excluded_tna_id: matched blocked Lincolnshire TNA ID');
@@ -464,9 +688,21 @@ export async function runSecondaryHarvester(
         },
         { ttlSeconds: opts.cacheTtl, noCache: opts.noCache, keyExtra: { kind: 'secondary_seed' } }
       );
+      const status = typeof cachedEntry.status === 'number' ? cachedEntry.status : 0;
+      if (status < 200 || status >= 300) {
+        return {
+          seed,
+          ok: false,
+          httpStatus: status,
+          rejectionReason: 'http_error',
+          fromCache: cachedEntry.fromCache,
+          error: `HTTP ${status}`,
+        };
+      }
       return {
         seed,
         ok: true,
+        httpStatus: status,
         fromCache: cachedEntry.fromCache,
         text: String(cachedEntry.body ?? ''),
       };
@@ -482,7 +718,16 @@ export async function runSecondaryHarvester(
 
   for (const item of fetched) {
     if (!item.ok) {
-      rejected.push({ url: item.seed.canonicalUrl, reasons: [`fetch_error: ${item.error}`] });
+      if (item.rejectionReason === 'http_error') {
+        rejected.push({
+          url: item.seed.canonicalUrl,
+          rejectionReason: 'http_error',
+          status: item.httpStatus,
+          reasons: [`http_error: HTTP ${item.httpStatus}`],
+        });
+      } else {
+        rejected.push({ url: item.seed.canonicalUrl, reasons: [`fetch_error: ${item.error}`] });
+      }
       continue;
     }
 
@@ -501,13 +746,16 @@ export async function runSecondaryHarvester(
           claims: entry.summary ? [entry.summary] : [entry.title],
           bodyText: `${entry.title} ${entry.summary}`,
           sourceCategory: item.seed.sourceCategory ?? 'local_blog',
-          fallbackLocalities: item.seed.localities ?? [],
           retrievedDate,
         });
         if (built.accepted) {
           leads.push(built.lead);
         } else {
-          rejected.push({ url: entryUrl, reasons: built.reasons });
+          rejected.push({
+            url: entryUrl,
+            ...(built.rejectionReason ? { rejectionReason: built.rejectionReason } : {}),
+            reasons: built.reasons,
+          });
         }
       }
     } else {
@@ -521,13 +769,16 @@ export async function runSecondaryHarvester(
         claims,
         bodyText: parsed.bodyText,
         sourceCategory: item.seed.sourceCategory ?? 'heritage_site',
-        fallbackLocalities: item.seed.localities ?? [],
         retrievedDate,
       });
       if (built.accepted) {
         leads.push(built.lead);
       } else {
-        rejected.push({ url: item.seed.canonicalUrl, reasons: built.reasons });
+        rejected.push({
+          url: item.seed.canonicalUrl,
+          ...(built.rejectionReason ? { rejectionReason: built.rejectionReason } : {}),
+          reasons: built.reasons,
+        });
       }
     }
   }

@@ -307,16 +307,20 @@ describe('Hugging Face open dataset export (offline)', () => {
     }
   });
 
-  it('keeps EXCLUDED_HOMONYM_REGEX aligned with deriveHistory.ts EXCLUDED_HOMONYM_PATTERN', () => {
+  it('keeps EXCLUDED_HOMONYM_REGEX aligned via shared homonymExclusions module across deriveHistory.ts and hfDatasetMappers.ts', () => {
     const deriveHistoryPath = path.resolve(process.cwd(), 'src', 'data', 'deriveHistory.ts');
     const deriveHistorySrc = fs.readFileSync(deriveHistoryPath, 'utf8');
-    const match = deriveHistorySrc.match(
-      /const EXCLUDED_HOMONYM_PATTERN\s*=\s*\n?\s*(\/[^\n]+\/[a-z]*);/
-    );
-    expect(match).not.toBeNull();
-    expect(EXCLUDED_HOMONYM_REGEX.toString()).toBe(match?.[1]);
+    const mappersPath = path.resolve(process.cwd(), 'src', 'data', 'hfDatasetMappers.ts');
+    const mappersSrc = fs.readFileSync(mappersPath, 'utf8');
+    expect(deriveHistorySrc).toContain("from './homonymExclusions'");
+    expect(mappersSrc).toContain("from './homonymExclusions'");
+    expect(deriveHistorySrc).not.toMatch(/const EXCLUDED_HOMONYM_PATTERN\s*=/);
     expect(EXCLUDED_HOMONYM_REGEX.test('Bucknall, Lincolnshire')).toBe(true);
     expect(EXCLUDED_HOMONYM_REGEX.test('Lincolnshire Regiment')).toBe(false);
+    expect(EXCLUDED_HOMONYM_REGEX.test('Milton, Cambridgeshire')).toBe(true);
+    expect(EXCLUDED_HOMONYM_REGEX.test('County Carlow')).toBe(true);
+    expect(EXCLUDED_HOMONYM_REGEX.test('Baddeley Green')).toBe(true);
+    expect(EXCLUDED_HOMONYM_REGEX.test('Stockton Brook')).toBe(true);
   });
 
   it('keeps publish-hf-dataset.yml allowlist, workflow_call verification, relative-path check, and summary in sync', () => {

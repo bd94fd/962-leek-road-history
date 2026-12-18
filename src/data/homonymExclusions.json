@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "description": "Shared homonym and modern personal bankruptcy exclusion policy consumed by scripts/lib/ingestion-gate.mjs, src/data/deriveHistory.ts, and src/data/hfDatasetMappers.ts.",
+  "homonymPatterns": [
+    "\\bST6\\s*8PE\\b",
+    "\\bNorton\\s+Green\\b",
+    "\\bBall\\s+Lane\\b",
+    "\\bLincolnshire\\b(?!\\s+Regiment)",
+    "\\bLincs\\b",
+    "\\bLindsey\\b",
+    "\\bHorncastle\\b",
+    "\\bCambridgeshire\\b",
+    "\\bCambs\\b",
+    "\\bCounty\\s+Carlow\\b",
+    "\\bBaddeley\\s+Green\\b",
+    "\\bStockton\\s+Brook\\b"
+  ],
+  "excludedBankruptcyPatterns": [
+    "\\blondon_gazette_1975_tanners_rd_23\\b",
+    "\\b(?:issue/|Issue\\s+)46732\\b",
+    "\\bReceiving\\s+Order\\b",
+    "\\bDebtor['’]s\\s+Petition\\b"
+  ],
+  "modernPersonalBankruptcyIndicators": [
+    "\\bIndividual\\s+Insolvency\\s+Register\\b",
+    "\\bInsolvency\\s+Act\\s+1986\\b",
+    "\\bDebt\\s+Relief\\s+Order\\b",
+    "\\bBankruptcy\\s+Order\\b"
+  ],
+  "modernPersonalBankruptcyKeywords": "\\b(?:bankrupt(?:cy)?|insolven(?:cy|t))\\b",
+  "modernPersonalBankruptcyYearPattern": "\\b(?:19[89]\\d|20\\d{2})\\b"
+}

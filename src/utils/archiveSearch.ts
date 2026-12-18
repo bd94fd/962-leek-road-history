@@ -28,6 +28,7 @@ import {
 import { AUDIT_CORRECTIONS, KEY_FACTS, OVERVIEW_CONTEXT_ITEMS, VIDEOS } from '../data/overviewData';
 import { SOLD_PRICES_962, TERRACE_EPC_ONLY, TERRACE_SALES } from '../data/pricesData';
 import { MODERN_RESIDENTS, RESIDENTS } from '../data/residentsData';
+import { SECONDARY_LEAD_CATEGORY_LABELS, SECONDARY_LEADS } from '../data/secondaryLeadsData';
 import { SOURCES } from '../data/sources';
 import { TERRACE_BAYS } from '../data/terraceLedger';
 import { TIMELINE } from '../data/timelineData';
@@ -52,6 +53,7 @@ import {
   getOverviewVideoId,
   getPriceRecordId,
   getResidentRecordId,
+  getSecondaryLeadRecordId,
   getSoldPrice962RecordId,
   getSourceRecordId,
   getStoryRecordId,
@@ -65,6 +67,7 @@ import {
   getHistoricAerialViewSearchText,
   getHistoricOverlaySearchText,
   getLocalMapPlateSearchText,
+  getSecondaryLeadSearchText,
   matchesBoreholeQuery,
   matchesChecklistQuery,
   matchesEpcOnlyQuery,
@@ -76,6 +79,7 @@ import {
   matchesQueryText,
   matchesResidentQuery,
   matchesSaleQuery,
+  matchesSecondaryLeadQuery,
   matchesSoldPrice962Query,
   matchesStatutoryHeritageQuery,
   matchesStoryQuery as matchesStoryQueryBase,
@@ -100,6 +104,7 @@ export {
   matchesQueryText,
   matchesResidentQuery,
   matchesSaleQuery,
+  matchesSecondaryLeadQuery,
   matchesSoldPrice962Query,
   matchesStatutoryHeritageQuery,
   matchesTimelineQuery,
@@ -705,6 +710,24 @@ function buildSearchIndex(): IndexedProvider[] {
       ),
     },
     {
+      id: 'secondary-leads',
+      section: 'Our House · Secondary Leads',
+      tab: 'checklist',
+      overflowMode: 'section-filter',
+      entries: SECONDARY_LEADS.map((lead) =>
+        createIndexedEntry(
+          {
+            id: getSecondaryLeadRecordId(lead.id),
+            section: 'Our House · Secondary Leads',
+            tab: 'checklist',
+            title: lead.sourceTitle,
+            subtitle: `Unverified secondary lead · ${SECONDARY_LEAD_CATEGORY_LABELS[lead.sourceCategory]} · ${lead.localityTags.join(', ')}`,
+          },
+          getSecondaryLeadSearchText(lead)
+        )
+      ),
+    },
+    {
       id: 'archival-transcriptions',
       section: 'Our House · Archival Transcriptions',
       tab: 'sources',
@@ -765,8 +788,9 @@ const PROVIDER_TIE_PRIORITY: Readonly<Record<string, number>> = {
   timeline: 7,
   stories: 6,
   'walking-trails': 5,
-  checklist: 4,
-  'unverified-leads': 3,
+  checklist: 5,
+  'unverified-leads': 4,
+  'secondary-leads': 3,
   'excluded-homonyms': 2,
   'archival-transcriptions': 1,
   'archival-sources': 0,

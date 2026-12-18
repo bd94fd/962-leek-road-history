@@ -27,6 +27,7 @@ const REPO_ROOT = path.resolve(import.meta.dirname, '..', '..');
 export const FIRECRAWL_MAX_CONCURRENCY = 2;
 export const MONTHLY_PLAN_CREDITS = 1000;
 export const MONTHLY_EXTRACT_TOKENS = 15_000;
+export const DEFAULT_SAFETY_RESERVE_CREDITS = 10;
 const DEFAULT_PER_RUN_CREDITS = 20;
 export const DEFAULT_PER_RUN_EXTRACT_TOKENS = 1000;
 export const MAX_CRAWL_PAGES = 5;
@@ -59,7 +60,7 @@ export class QuotaError extends Error {
   }
 }
 
-class CircuitBreakerOpenError extends Error {
+export class CircuitBreakerOpenError extends Error {
   constructor(reason) {
     super(`Circuit breaker open: ${reason}`);
     this.name = 'CircuitBreakerOpenError';
@@ -97,13 +98,17 @@ export function createSlotPool(
       return;
     }
     await new Promise((resolve) => waiters.push(resolve));
-    active += 1;
   }
 
   function release() {
-    active -= 1;
     const next = waiters.shift();
-    if (next) next();
+    if (next) {
+      // Hand the slot directly to the next queued waiter without decrementing
+      // active so a newly arriving caller cannot steal an extra slot.
+      next();
+    } else {
+      active = Math.max(0, active - 1);
+    }
   }
 
   async function run(fn) {
@@ -251,9 +256,51 @@ function getBillingPeriodBounds(timestampMs) {
   };
 }
 
+function addUtcMonths(anchorDate, monthsToAdd) {
+  const year = anchorDate.getUTCFullYear();
+  const month = anchorDate.getUTCMonth() + monthsToAdd;
+  const day = anchorDate.getUTCDate();
+  const hours = anchorDate.getUTCHours();
+  const minutes = anchorDate.getUTCMinutes();
+  const seconds = anchorDate.getUTCSeconds();
+  const ms = anchorDate.getUTCMilliseconds();
+
+  const targetFirst = new Date(Date.UTC(year, month, 1, hours, minutes, seconds, ms));
+  const lastDayOfTargetMonth = new Date(
+    Date.UTC(targetFirst.getUTCFullYear(), targetFirst.getUTCMonth() + 1, 0)
+  ).getUTCDate();
+  return new Date(
+    Date.UTC(
+      targetFirst.getUTCFullYear(),
+      targetFirst.getUTCMonth(),
+      Math.min(day, lastDayOfTargetMonth),
+      hours,
+      minutes,
+      seconds,
+      ms
+    )
+  );
+}
+
+function advanceLiveBillingPeriod(previousEndMs, nowMs) {
+  const anchor = new Date(previousEndMs);
+  let months = 0;
+  let periodStart = anchor;
+  let periodEnd = addUtcMonths(anchor, 1);
+  while (periodEnd.getTime() <= nowMs) {
+    months += 1;
+    periodStart = periodEnd;
+    periodEnd = addUtcMonths(anchor, months + 1);
+  }
+  return {
+    billingPeriodStart: periodStart.toISOString(),
+    billingPeriodEnd: periodEnd.toISOString(),
+  };
+}
+
 /**
- * Persistent atomic JSON quota ledger with per-run and monthly free-tier ceilings
- * and automatic billing-period rollover.
+ * Persistent atomic JSON quota ledger with per-run and monthly free-tier ceilings,
+ * synchronous in-flight credit/token reservation, and live billing-period rollover.
  */
 export function createQuotaLedger({
   ledgerPath = DEFAULT_LEDGER_PATH,
@@ -268,15 +315,30 @@ export function createQuotaLedger({
   const resolvedPath = path.resolve(ledgerPath);
   let runCreditsUsed = 0;
   let runExtractTokensUsed = 0;
+  let reservedCredits = 0;
+  let reservedExtractTokens = 0;
 
-  function freshState(nowMs) {
-    const { billingPeriodStart, billingPeriodEnd } = getBillingPeriodBounds(nowMs);
+  function freshState(
+    nowMs,
+    {
+      billingPeriodStart = null,
+      billingPeriodEnd = null,
+      billingPeriodSource = 'calendar',
+      planCredits = monthlyPlanCredits,
+      planTokens = monthlyExtractTokens,
+    } = {}
+  ) {
+    const bounds =
+      billingPeriodStart && billingPeriodEnd
+        ? { billingPeriodStart, billingPeriodEnd }
+        : getBillingPeriodBounds(nowMs);
     return {
       version: 1,
-      billingPeriodStart,
-      billingPeriodEnd,
-      monthlyPlanCredits,
-      monthlyExtractTokens,
+      billingPeriodStart: bounds.billingPeriodStart,
+      billingPeriodEnd: bounds.billingPeriodEnd,
+      billingPeriodSource,
+      monthlyPlanCredits: planCredits,
+      monthlyExtractTokens: planTokens,
       creditsUsed: 0,
       extractTokensUsed: 0,
       lastReconciledAt: null,
@@ -302,17 +364,36 @@ export function createQuotaLedger({
       return freshState(nowMs);
     }
 
+    const effectivePlanCredits =
+      typeof state.monthlyPlanCredits === 'number' && Number.isFinite(state.monthlyPlanCredits)
+        ? state.monthlyPlanCredits
+        : monthlyPlanCredits;
+    const effectivePlanTokens =
+      typeof state.monthlyExtractTokens === 'number' && Number.isFinite(state.monthlyExtractTokens)
+        ? state.monthlyExtractTokens
+        : monthlyExtractTokens;
+
     const endMs = Date.parse(state.billingPeriodEnd);
     if (!Number.isFinite(endMs) || nowMs >= endMs) {
-      // New billing period started — roll over totals cleanly
+      if (state.billingPeriodSource === 'live' && Number.isFinite(endMs)) {
+        const advanced = advanceLiveBillingPeriod(endMs, nowMs);
+        return freshState(nowMs, {
+          ...advanced,
+          billingPeriodSource: 'live',
+          planCredits: effectivePlanCredits,
+          planTokens: effectivePlanTokens,
+        });
+      }
+      // New calendar billing period started — roll over totals cleanly
       return freshState(nowMs);
     }
 
     return {
       ...freshState(nowMs),
       ...state,
-      monthlyPlanCredits,
-      monthlyExtractTokens,
+      billingPeriodSource: state.billingPeriodSource === 'live' ? 'live' : 'calendar',
+      monthlyPlanCredits: effectivePlanCredits,
+      monthlyExtractTokens: effectivePlanTokens,
     };
   }
 
@@ -325,24 +406,35 @@ export function createQuotaLedger({
 
   function getSummary() {
     const state = loadState();
-    const effectiveMonthlyCredits = Math.max(0, monthlyPlanCredits - safetyReserveCredits);
-    const effectiveMonthlyTokens = Math.max(0, monthlyExtractTokens - safetyReserveTokens);
+    const effectivePlanCredits = state.monthlyPlanCredits ?? monthlyPlanCredits;
+    const effectivePlanTokens = state.monthlyExtractTokens ?? monthlyExtractTokens;
+    const effectiveMonthlyCredits = Math.max(0, effectivePlanCredits - safetyReserveCredits);
+    const effectiveMonthlyTokens = Math.max(0, effectivePlanTokens - safetyReserveTokens);
     return {
       ledgerPath: resolvedPath,
       billingPeriodStart: state.billingPeriodStart,
       billingPeriodEnd: state.billingPeriodEnd,
-      monthlyPlanCredits,
-      monthlyExtractTokens,
+      billingPeriodSource: state.billingPeriodSource ?? 'calendar',
+      monthlyPlanCredits: effectivePlanCredits,
+      monthlyExtractTokens: effectivePlanTokens,
       safetyReserveCredits,
       safetyReserveTokens,
       creditsUsed: state.creditsUsed,
-      creditsRemaining: Math.max(0, effectiveMonthlyCredits - state.creditsUsed),
+      reservedCredits,
+      creditsRemaining: Math.max(0, effectiveMonthlyCredits - state.creditsUsed - reservedCredits),
       extractTokensUsed: state.extractTokensUsed,
-      extractTokensRemaining: Math.max(0, effectiveMonthlyTokens - state.extractTokensUsed),
+      reservedExtractTokens,
+      extractTokensRemaining: Math.max(
+        0,
+        effectiveMonthlyTokens - state.extractTokensUsed - reservedExtractTokens
+      ),
       runCreditsUsed,
-      runCreditsRemaining: Math.max(0, maxRunCredits - runCreditsUsed),
+      runCreditsRemaining: Math.max(0, maxRunCredits - runCreditsUsed - reservedCredits),
       runExtractTokensUsed,
-      runExtractTokensRemaining: Math.max(0, maxRunExtractTokens - runExtractTokensUsed),
+      runExtractTokensRemaining: Math.max(
+        0,
+        maxRunExtractTokens - runExtractTokensUsed - reservedExtractTokens
+      ),
       lastReconciledAt: state.lastReconciledAt,
       updatedAt: state.updatedAt,
     };
@@ -350,27 +442,30 @@ export function createQuotaLedger({
 
   function checkBudget({ credits = 1, extractTokens = 0 } = {}) {
     const summary = getSummary();
-    if (credits > 0 && runCreditsUsed + credits > maxRunCredits) {
+    if (credits > 0 && runCreditsUsed + reservedCredits + credits > maxRunCredits) {
       throw new QuotaError(
-        `Per-run credit cap exceeded: requested ${credits} credit(s), used ${runCreditsUsed}/${maxRunCredits} in this run`,
+        `Per-run credit cap exceeded: requested ${credits} credit(s), used ${runCreditsUsed} (+${reservedCredits} reserved)/${maxRunCredits} in this run`,
         { code: 'PER_RUN_CREDIT_CAP' }
       );
     }
     if (credits > 0 && credits > summary.creditsRemaining) {
       throw new QuotaError(
-        `Monthly free-tier credit budget exceeded: requested ${credits} credit(s), only ${summary.creditsRemaining} remaining (used ${summary.creditsUsed}/${monthlyPlanCredits}, safety reserve ${safetyReserveCredits})`,
+        `Monthly free-tier credit budget exceeded: requested ${credits} credit(s), only ${summary.creditsRemaining} remaining (used ${summary.creditsUsed}, reserved ${reservedCredits}/${summary.monthlyPlanCredits}, safety reserve ${safetyReserveCredits})`,
         { code: 'MONTHLY_CREDIT_CAP' }
       );
     }
-    if (extractTokens > 0 && runExtractTokensUsed + extractTokens > maxRunExtractTokens) {
+    if (
+      extractTokens > 0 &&
+      runExtractTokensUsed + reservedExtractTokens + extractTokens > maxRunExtractTokens
+    ) {
       throw new QuotaError(
-        `Per-run extract token cap exceeded: requested ${extractTokens} token(s), used ${runExtractTokensUsed}/${maxRunExtractTokens} in this run`,
+        `Per-run extract token cap exceeded: requested ${extractTokens} token(s), used ${runExtractTokensUsed} (+${reservedExtractTokens} reserved)/${maxRunExtractTokens} in this run`,
         { code: 'PER_RUN_TOKEN_CAP' }
       );
     }
     if (extractTokens > 0 && extractTokens > summary.extractTokensRemaining) {
       throw new QuotaError(
-        `Monthly extract token budget exceeded: requested ${extractTokens} token(s), only ${summary.extractTokensRemaining} remaining (used ${summary.extractTokensUsed}/${monthlyExtractTokens}, safety reserve ${safetyReserveTokens})`,
+        `Monthly extract token budget exceeded: requested ${extractTokens} token(s), only ${summary.extractTokensRemaining} remaining (used ${summary.extractTokensUsed}, reserved ${reservedExtractTokens}/${summary.monthlyExtractTokens}, safety reserve ${safetyReserveTokens})`,
         { code: 'MONTHLY_TOKEN_CAP' }
       );
     }
@@ -387,17 +482,92 @@ export function createQuotaLedger({
     return getSummary();
   }
 
-  function reconcileLiveQuota({ remainingCredits, planCredits, remainingTokens, planTokens } = {}) {
+  function reserve({ credits = 1, extractTokens = 0 } = {}) {
+    checkBudget({ credits, extractTokens });
+    reservedCredits += credits;
+    reservedExtractTokens += extractTokens;
+    let settled = false;
+
+    function release() {
+      if (settled) return getSummary();
+      settled = true;
+      reservedCredits = Math.max(0, reservedCredits - credits);
+      reservedExtractTokens = Math.max(0, reservedExtractTokens - extractTokens);
+      return getSummary();
+    }
+
+    function commit(actualUsage = {}) {
+      if (settled) return getSummary();
+      settled = true;
+      reservedCredits = Math.max(0, reservedCredits - credits);
+      reservedExtractTokens = Math.max(0, reservedExtractTokens - extractTokens);
+      const actualCredits =
+        typeof actualUsage.credits === 'number' && Number.isFinite(actualUsage.credits)
+          ? actualUsage.credits
+          : credits;
+      const actualTokens =
+        typeof actualUsage.extractTokens === 'number' && Number.isFinite(actualUsage.extractTokens)
+          ? actualUsage.extractTokens
+          : extractTokens;
+      return recordUsage({ credits: actualCredits, extractTokens: actualTokens });
+    }
+
+    return {
+      credits,
+      extractTokens,
+      commit,
+      release,
+    };
+  }
+
+  function reconcileLiveQuota({
+    remainingCredits,
+    planCredits,
+    remainingTokens,
+    planTokens,
+    billingPeriodStart,
+    billingPeriodEnd,
+  } = {}) {
     const state = loadState();
+
+    const parsedStartMs =
+      typeof billingPeriodStart === 'string' ? Date.parse(billingPeriodStart) : Number.NaN;
+    const parsedEndMs =
+      typeof billingPeriodEnd === 'string' ? Date.parse(billingPeriodEnd) : Number.NaN;
+    let periodChanged = false;
+    if (
+      Number.isFinite(parsedStartMs) &&
+      Number.isFinite(parsedEndMs) &&
+      parsedEndMs > parsedStartMs
+    ) {
+      const normalizedStart = new Date(parsedStartMs).toISOString();
+      const normalizedEnd = new Date(parsedEndMs).toISOString();
+      if (state.billingPeriodSource === 'live' && state.billingPeriodEnd !== normalizedEnd) {
+        periodChanged = true;
+      }
+      state.billingPeriodStart = normalizedStart;
+      state.billingPeriodEnd = normalizedEnd;
+      state.billingPeriodSource = 'live';
+    }
+
+    if (typeof planCredits === 'number' && Number.isFinite(planCredits) && planCredits >= 0) {
+      state.monthlyPlanCredits = planCredits;
+    }
+    if (typeof planTokens === 'number' && Number.isFinite(planTokens) && planTokens >= 0) {
+      state.monthlyExtractTokens = planTokens;
+    }
+
     if (typeof remainingCredits === 'number' && Number.isFinite(remainingCredits)) {
-      const effectivePlan = typeof planCredits === 'number' ? planCredits : monthlyPlanCredits;
+      const effectivePlan = state.monthlyPlanCredits ?? monthlyPlanCredits;
       const impliedUsed = Math.max(0, effectivePlan - remainingCredits);
-      state.creditsUsed = Math.max(state.creditsUsed, impliedUsed);
+      state.creditsUsed = periodChanged ? impliedUsed : Math.max(state.creditsUsed, impliedUsed);
     }
     if (typeof remainingTokens === 'number' && Number.isFinite(remainingTokens)) {
-      const effectiveTokenPlan = typeof planTokens === 'number' ? planTokens : monthlyExtractTokens;
+      const effectiveTokenPlan = state.monthlyExtractTokens ?? monthlyExtractTokens;
       const impliedTokensUsed = Math.max(0, effectiveTokenPlan - remainingTokens);
-      state.extractTokensUsed = Math.max(state.extractTokensUsed, impliedTokensUsed);
+      state.extractTokensUsed = periodChanged
+        ? impliedTokensUsed
+        : Math.max(state.extractTokensUsed, impliedTokensUsed);
     }
     state.lastReconciledAt = new Date(now()).toISOString();
     saveState(state);
@@ -409,6 +579,7 @@ export function createQuotaLedger({
     loadState,
     getSummary,
     checkBudget,
+    reserve,
     recordUsage,
     reconcileLiveQuota,
   };

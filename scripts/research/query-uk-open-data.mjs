@@ -135,6 +135,10 @@ export async function queryTnaDiscovery({
     ? await enrichTnaSearchHits(deduped, {
         detailsBaseUrl,
         concurrency,
+        cacheDir,
+        noCache,
+        cacheTtlSeconds,
+        now,
         pool,
         circuitBreaker,
         sleep,

@@ -40,51 +40,6 @@
       "notes": "Quarantined secondary orientation lead replacing the defunct HTTP 404 thepotteries.org/all_areas/bucknall.htm URL; do not cite alone as primary proof."
     },
     {
-      "id": "lead_vch_hanley_milton_abbey_hulton",
-      "sourceCategory": "heritage_site",
-      "sourceTitle": "Victoria County History of Staffordshire Vol. 8 — Hanley, Bucknall, Milton & Abbey Hulton",
-      "sourceUrl": "https://www.british-history.ac.uk/vch/staffs/vol8/pp142-173",
-      "retrievedDate": "2026-04-15",
-      "verificationStatus": "unverified",
-      "evidenceConfidence": "unconfirmed",
-      "claims": [
-        "Synthesises secondary county-history notes on the Caldon Canal corridor, Hulton Abbey estate lands, Milton wharves, and the industrial villages of Bucknall, Birches Head, Carmountside, and Foxley."
-      ],
-      "dates": [
-        "1223",
-        "1777",
-        "1859",
-        "1922"
-      ],
-      "personalNames": [],
-      "placeNames": [
-        "Abbey Hulton",
-        "Milton",
-        "Bucknall",
-        "Birches Head",
-        "Carmountside",
-        "Foxley",
-        "Caldon Canal"
-      ],
-      "localityTags": [
-        "Abbey Hulton",
-        "Milton",
-        "Bucknall",
-        "Birches Head",
-        "Carmountside",
-        "Foxley",
-        "Caldon Canal"
-      ],
-      "citedPrimaryReferences": [
-        {
-          "repository": "British History Online / VCH Staffordshire Vol. 8",
-          "reference": "pp. 142–173 footnotes",
-          "notes": "Use footnotes to locate original primary charters, parish registers, and TNA series rather than citing the VCH synthesis alone as primary evidence."
-        }
-      ],
-      "notes": "Quarantined county-history secondary lead; primary citations remain required for canonical timeline and resident records."
-    },
-    {
       "id": "lead_finney_gardens_velodrome_1887_1942",
       "sourceCategory": "heritage_site",
       "sourceTitle": "Old Velodromes Track 802 — Finney Gardens Bicycle Track & 1942 Letting",
@@ -415,6 +370,3034 @@
         }
       ],
       "notes": "Quarantined civil and military index pointers from the Timmis & Trent Terrace audit; excludes homonyms and remains isolated from canonical archivalRecords.json."
+    },
+    {
+      "id": "lead_vch_staffs_vol3_hulton_abbey",
+      "sourceCategory": "heritage_site",
+      "sourceTitle": "Victoria County History of Staffordshire Vol. 3 pp. 235–237 — Houses of Cistercian Monks: The Abbey of Hulton",
+      "sourceUrl": "https://www.british-history.ac.uk/vch/staffs/vol3/pp235-237",
+      "retrievedDate": "2026-12-18",
+      "verificationStatus": "unverified",
+      "evidenceConfidence": "unconfirmed",
+      "promotedRecordId": null,
+      "claims": [
+        "Traces the Cistercian foundation of Hulton Abbey by Henry de Audley (1219/1223), its medieval estates across Bucknall, Carmountside, and Milton, and its 1538 Dissolution."
+      ],
+      "dates": [
+        "1219",
+        "1223",
+        "1538"
+      ],
+      "personalNames": [
+        "Henry de Audley"
+      ],
+      "placeNames": [
+        "Hulton Abbey",
+        "Abbey Hulton",
+        "Carmountside",
+        "Bucknall"
+      ],
+      "localityTags": [
+        "Abbey Hulton",
+        "Carmountside",
+        "Bucknall"
+      ],
+      "citedPrimaryReferences": [
+        {
+          "repository": "British History Online / VCH Staffordshire Vol. 3",
+          "reference": "pp. 235–237 footnotes (TNA SC 6, E 315, Charter Rolls)"
+        }
+      ],
+      "notes": "Quarantined VCH secondary synthesis; corroborate medieval grants against primary charters and TNA Dissolution records."
+    },
+    {
+      "id": "lead_vch_staffs_vol8_hulton_lordship",
+      "sourceCategory": "heritage_site",
+      "sourceTitle": "Victoria County History of Staffordshire Vol. 8 pp. 247–252 — Lordship and Manor of Hulton (Abbey Hulton, Milton & Foxley)",
+      "sourceUrl": "https://www.british-history.ac.uk/vch/staffs/vol8/pp247-252",
+      "retrievedDate": "2026-12-18",
+      "verificationStatus": "unverified",
+      "evidenceConfidence": "unconfirmed",
+      "promotedRecordId": null,
+      "claims": [
+        "Documents the post-Dissolution descent of the Hulton Abbey manor through the Aston and Sneyd estates, covering Abbey Hulton, Milton, Foxley, Carmountside, and the Caldon Canal corridor."
+      ],
+      "dates": [
+        "1223",
+        "1543",
+        "1611",
+        "1777",
+        "1922"
+      ],
+      "personalNames": [
+        "Ralph Sneyd"
+      ],
+      "placeNames": [
+        "Abbey Hulton",
+        "Milton",
+        "Foxley",
+        "Carmountside",
+        "Caldon Canal"
+      ],
+      "localityTags": [
+        "Abbey Hulton",
+        "Milton",
+        "Foxley",
+        "Carmountside",
+        "Caldon Canal"
+      ],
+      "citedPrimaryReferences": [
+        {
+          "repository": "British History Online / VCH Staffordshire Vol. 8",
+          "reference": "pp. 247–252 footnotes (Sneyd MSS, Keele University)"
+        }
+      ],
+      "notes": "Replaces the defunct HTTP 404 VCH pp142-173 lead; quarantined pending primary estate deed verification."
+    },
+    {
+      "id": "lead_vch_staffs_vol8_hanley_buildings_manors",
+      "sourceCategory": "heritage_site",
+      "sourceTitle": "Victoria County History of Staffordshire Vol. 8 pp. 142–154 — Hanley: Buildings, Manors and Estates (Birches Head & Bucknall)",
+      "sourceUrl": "https://www.british-history.ac.uk/vch/staffs/vol8/pp142-154",
+      "retrievedDate": "2026-12-18",
+      "verificationStatus": "unverified",
+      "evidenceConfidence": "unconfirmed",
+      "promotedRecordId": null,
+      "claims": [
+        "Surveys the growth of Hanley, Birches Head, and the eastern approach toward Bucknall and Leek Road, including 19th-century terrace expansion and manorial boundaries."
+      ],
+      "dates": [
+        "1777",
+        "1857",
+        "1910"
+      ],
+      "personalNames": [],
+      "placeNames": [
+        "Hanley",
+        "Birches Head",
+        "Bucknall",
+        "Leek Road"
+      ],
+      "localityTags": [
+        "Birches Head",
+        "Bucknall",
+        "Trent Terrace",
+        "962 Leek Road"
+      ],
+      "citedPrimaryReferences": [
+        {
+          "repository": "British History Online / VCH Staffordshire Vol. 8",
+          "reference": "pp. 142–154 footnotes"
+        }
+      ],
+      "notes": "Quarantined VCH secondary lead replacing defunct pp142-173 reference."
+    },
+    {
+      "id": "lead_vch_staffs_vol8_hanley_churches",
+      "sourceCategory": "heritage_site",
+      "sourceTitle": "Victoria County History of Staffordshire Vol. 8 pp. 154–157 — Hanley: Churches (St Matthew Birches Head)",
+      "sourceUrl": "https://www.british-history.ac.uk/vch/staffs/vol8/pp154-157",
+      "retrievedDate": "2026-12-18",
+      "verificationStatus": "unverified",
+      "evidenceConfidence": "unconfirmed",
+      "promotedRecordId": null,
+      "claims": [
+        "Summarises the ecclesiastical parishes serving Hanley and Birches Head, including St Matthew Birches Head and boundary adjustments along the eastern corridor."
+      ],
+      "dates": [
+        "1845",
+        "1894",
+        "1906"
+      ],
+      "personalNames": [],
+      "placeNames": [
+        "Hanley",
+        "Birches Head",
+        "St Matthew Birches Head"
+      ],
+      "localityTags": [
+        "Birches Head",
+        "Bucknall"
+      ],
+      "citedPrimaryReferences": [
+        {
+          "repository": "British History Online / VCH Staffordshire Vol. 8",
+          "reference": "pp. 154–157 footnotes"
+        }
+      ],
+      "notes": "Quarantined VCH church history summary."
+    },
+    {
+      "id": "lead_vch_staffs_vol8_stoke_buildings_manors",
+      "sourceCategory": "heritage_site",
+      "sourceTitle": "Victoria County History of Staffordshire Vol. 8 pp. 173–188 — Stoke-upon-Trent: Buildings, Manors and Estates (Leek Road Corridor)",
+      "sourceUrl": "https://www.british-history.ac.uk/vch/staffs/vol8/pp173-188",
+      "retrievedDate": "2026-12-18",
+      "verificationStatus": "unverified",
+      "evidenceConfidence": "unconfirmed",
+      "promotedRecordId": null,
+      "claims": [
+        "Traces turnpike roads, River Trent crossings, and industrial growth linking Stoke-upon-Trent with Bucknall and Leek Road."
+      ],
+      "dates": [
+        "1763",
+        "1832",
+        "1910"
+      ],
+      "personalNames": [],
+      "placeNames": [
+        "Stoke-upon-Trent",
+        "Leek Road",
+        "River Trent",
+        "Bucknall"
+      ],
+      "localityTags": [
+        "Bucknall",
+        "Trent Terrace",
+        "962 Leek Road",
+        "Caldon Canal"
+      ],
+      "citedPrimaryReferences": [
+        {
+          "repository": "British History Online / VCH Staffordshire Vol. 8",
+          "reference": "pp. 173–188 footnotes"
+        }
+      ],
+      "notes": "Quarantined VCH secondary lead."
+    },
+    {
+      "id": "lead_vch_staffs_vol8_nonconformity",
+      "sourceCategory": "heritage_site",
+      "sourceTitle": "Victoria County History of Staffordshire Vol. 8 pp. 276–307 — Nonconformity (Bucknall, Milton & Carmountside Chapels)",
+      "sourceUrl": "https://www.british-history.ac.uk/vch/staffs/vol8/pp276-307",
+      "retrievedDate": "2026-12-18",
+      "verificationStatus": "unverified",
+      "evidenceConfidence": "unconfirmed",
+      "promotedRecordId": null,
+      "claims": [
+        "Catalogues nonconformist chapels across Bucknall (Wesleyan 1851/1882), Milton, Birches Head, and Carmountside (1940)."
+      ],
+      "dates": [
+        "1851",
+        "1882",
+        "1940",
+        "1958"
+      ],
+      "personalNames": [],
+      "placeNames": [
+        "Bucknall",
+        "Milton",
+        "Carmountside",
+        "Birches Head"
+      ],
+      "localityTags": [
+        "Bucknall",
+        "Milton",
+        "Carmountside",
+        "Birches Head"
+      ],
+      "citedPrimaryReferences": [
+        {
+          "repository": "British History Online / VCH Staffordshire Vol. 8",
+          "reference": "pp. 276–307 footnotes"
+        }
+      ],
+      "notes": "Quarantined VCH nonconformity chapter; verify chapel dates against SRO and TNA HO 129 returns."
+    },
+    {
+      "id": "lead_vch_staffs_vol8_schools",
+      "sourceCategory": "heritage_site",
+      "sourceTitle": "Victoria County History of Staffordshire Vol. 8 pp. 307–328 — Schools (Bucknall 1719, Milton Leek Road 1874, Abbey Hulton, Birches Head & Carmountside)",
+      "sourceUrl": "https://www.british-history.ac.uk/vch/staffs/vol8/pp307-328",
+      "retrievedDate": "2026-12-18",
+      "verificationStatus": "unverified",
+      "evidenceConfidence": "unconfirmed",
+      "promotedRecordId": null,
+      "claims": [
+        "Records Bucknall endowed school (1719 Shallcross bequest), Milton Leek Road schools (1874), Birches Head R.C. School (1915), and interwar Abbey Hulton and Carmountside council schools (1900–1939)."
+      ],
+      "dates": [
+        "1719",
+        "1874",
+        "1900",
+        "1915",
+        "1939"
+      ],
+      "personalNames": [
+        "William Shallcross"
+      ],
+      "placeNames": [
+        "Bucknall",
+        "Milton",
+        "Leek Road",
+        "Abbey Hulton",
+        "Birches Head",
+        "Carmountside"
+      ],
+      "localityTags": [
+        "Bucknall",
+        "Milton",
+        "Abbey Hulton",
+        "Birches Head",
+        "Carmountside"
+      ],
+      "citedPrimaryReferences": [
+        {
+          "repository": "British History Online / VCH Staffordshire Vol. 8",
+          "reference": "pp. 307–328 footnotes (TNA ED series, school log books)"
+        }
+      ],
+      "notes": "Quarantined VCH schools chapter."
+    },
+    {
+      "id": "lead_vch_staffs_vol8_county_borough_1922",
+      "sourceCategory": "heritage_site",
+      "sourceTitle": "Victoria County History of Staffordshire Vol. 8 pp. 259–271 — County Borough of Stoke-on-Trent (1922 Expansion & Corridor Estates)",
+      "sourceUrl": "https://www.british-history.ac.uk/vch/staffs/vol8/pp259-271",
+      "retrievedDate": "2026-12-18",
+      "verificationStatus": "unverified",
+      "evidenceConfidence": "unconfirmed",
+      "promotedRecordId": null,
+      "claims": [
+        "Summarises the 1922 County Borough boundary extension incorporating Milton and Abbey Hulton and subsequent municipal housing estates at Abbey Hulton, Carmountside, and Bucknall."
+      ],
+      "dates": [
+        "1910",
+        "1922",
+        "1930s"
+      ],
+      "personalNames": [],
+      "placeNames": [
+        "Stoke-on-Trent",
+        "Abbey Hulton",
+        "Carmountside",
+        "Bucknall",
+        "Milton"
+      ],
+      "localityTags": [
+        "Abbey Hulton",
+        "Carmountside",
+        "Bucknall",
+        "Milton"
+      ],
+      "citedPrimaryReferences": [
+        {
+          "repository": "British History Online / VCH Staffordshire Vol. 8",
+          "reference": "pp. 259–271 footnotes"
+        }
+      ],
+      "notes": "Quarantined VCH municipal governance summary."
+    },
+    {
+      "id": "lead_vch_staffs_vol8_botteslow_berry_hill",
+      "sourceCategory": "heritage_site",
+      "sourceTitle": "Victoria County History of Staffordshire Vol. 8 pp. 246–247 — Botteslow and Berry Hill",
+      "sourceUrl": "https://www.british-history.ac.uk/vch/staffs/vol8/pp246-247",
+      "retrievedDate": "2026-12-18",
+      "verificationStatus": "unverified",
+      "evidenceConfidence": "unconfirmed",
+      "promotedRecordId": null,
+      "claims": [
+        "Describes Botteslow and Berry Hill Farm adjoining the southern Bucknall / River Trent valley border."
+      ],
+      "dates": [
+        "1538",
+        "1845"
+      ],
+      "personalNames": [],
+      "placeNames": [
+        "Botteslow",
+        "Berry Hill",
+        "Bucknall",
+        "River Trent"
+      ],
+      "localityTags": [
+        "Bucknall",
+        "Trent Terrace"
+      ],
+      "citedPrimaryReferences": [
+        {
+          "repository": "British History Online / VCH Staffordshire Vol. 8",
+          "reference": "pp. 246–247 footnotes"
+        }
+      ],
+      "notes": "Quarantined VCH neighbouring manor note."
+    },
+    {
+      "id": "lead_vch_staffs_vol8_charities",
+      "sourceCategory": "heritage_site",
+      "sourceTitle": "Victoria County History of Staffordshire Vol. 8 pp. 329–332 — Charities (Revd. William Adams & Joseph Bucknall)",
+      "sourceUrl": "https://www.british-history.ac.uk/vch/staffs/vol8/pp329-332",
+      "retrievedDate": "2026-12-18",
+      "verificationStatus": "unverified",
+      "evidenceConfidence": "unconfirmed",
+      "promotedRecordId": null,
+      "claims": [
+        "Records Bucknall parish charities endowed by Revd. William Adams and Joseph Bucknall."
+      ],
+      "dates": [
+        "1719",
+        "1825"
+      ],
+      "personalNames": [
+        "William Adams",
+        "Joseph Bucknall"
+      ],
+      "placeNames": [
+        "Bucknall",
+        "Stoke-upon-Trent"
+      ],
+      "localityTags": [
+        "Bucknall"
+      ],
+      "citedPrimaryReferences": [
+        {
+          "repository": "British History Online / VCH Staffordshire Vol. 8",
+          "reference": "pp. 329–332 footnotes (Charity Commission reports)"
+        }
+      ],
+      "notes": "Quarantined VCH charities summary."
+    },
+    {
+      "id": "lead_acny_bucknall_st_mary",
+      "sourceCategory": "parish_page",
+      "sourceTitle": "A Church Near You — St Mary the Virgin, Bucknall (Marychurch Road, ST2 9BJ)",
+      "sourceUrl": "https://www.achurchnearyou.com/church/4187/",
+      "retrievedDate": "2026-12-18",
+      "verificationStatus": "unverified",
+      "evidenceConfidence": "unconfirmed",
+      "promotedRecordId": null,
+      "claims": [
+        "Official Church of England parish page for St Mary the Virgin, Bucknall (ST2 9BJ, Stoke-on-Trent), the historic mother parish serving Trent Terrace and 962 Leek Road."
+      ],
+      "dates": [
+        "1856"
+      ],
+      "personalNames": [],
+      "placeNames": [
+        "St Mary the Virgin",
+        "Marychurch Road",
+        "Bucknall",
+        "Stoke-on-Trent"
+      ],
+      "localityTags": [
+        "Bucknall",
+        "Trent Terrace",
+        "962 Leek Road"
+      ],
+      "citedPrimaryReferences": [
+        {
+          "repository": "Church of England / Staffordshire Record Office",
+          "reference": "ACNY Church ID 4187; Bucknall parish registers"
+        }
+      ],
+      "notes": "Quarantined parish directory lead; verified Staffordshire Bucknall church ID 4187."
+    },
+    {
+      "id": "lead_acny_bucknall_about_us",
+      "sourceCategory": "parish_page",
+      "sourceTitle": "A Church Near You — St Mary the Virgin, Bucknall (About Us & Parish Office)",
+      "sourceUrl": "https://www.achurchnearyou.com/church/4187/about-us/",
+      "retrievedDate": "2026-12-18",
+      "verificationStatus": "unverified",
+      "evidenceConfidence": "unconfirmed",
+      "promotedRecordId": null,
+      "claims": [
+        "Provides parish office contact and historical context for St Mary the Virgin, Bucknall, Stoke-on-Trent."
+      ],
+      "dates": [],
+      "personalNames": [],
+      "placeNames": [
+        "St Mary the Virgin",
+        "Bucknall",
+        "Stoke-on-Trent"
+      ],
+      "localityTags": [
+        "Bucknall"
+      ],
+      "citedPrimaryReferences": [
+        {
+          "repository": "Church of England",
+          "reference": "ACNY Church ID 4187 About Us"
+        }
+      ],
+      "notes": "Quarantined parish contact lead."
+    },
+    {
+      "id": "lead_acny_milton_st_philip_james",
+      "sourceCategory": "parish_page",
+      "sourceTitle": "A Church Near You — St Philip & St James, Leek Road, Milton (ST2 7AJ)",
+      "sourceUrl": "https://www.achurchnearyou.com/church/4400/",
+      "retrievedDate": "2026-12-18",
+      "verificationStatus": "unverified",
+      "evidenceConfidence": "unconfirmed",
+      "promotedRecordId": null,
+      "claims": [
+        "Official Church of England parish page for St Philip & St James on Leek Road, Milton (ST2 7AJ)."
+      ],
+      "dates": [
+        "1848",
+        "1865"
+      ],
+      "personalNames": [],
+      "placeNames": [
+        "St Philip & St James",
+        "Leek Road",
+        "Milton"
+      ],
+      "localityTags": [
+        "Milton",
+        "Foxley"
+      ],
+      "citedPrimaryReferences": [
+        {
+          "repository": "Church of England / Staffordshire Record Office",
+          "reference": "ACNY Church ID 4400"
+        }
+      ],
+      "notes": "Quarantined Milton parish page."
+    },
+    {
+      "id": "lead_acny_milton_church_history",
+      "sourceCategory": "parish_page",
+      "sourceTitle": "A Church Near You — History of Milton Parish Church (St Philip & St James)",
+      "sourceUrl": "https://www.achurchnearyou.com/church/4400/page/82725/view/",
+      "retrievedDate": "2026-12-18",
+      "verificationStatus": "unverified",
+      "evidenceConfidence": "unconfirmed",
+      "promotedRecordId": null,
+      "claims": [
+        "Summarises the 1848 founding, 1865 consecration, and parish growth of St Philip & St James, Milton on Leek Road."
+      ],
+      "dates": [
+        "1848",
+        "1865",
+        "1868"
+      ],
+      "personalNames": [],
+      "placeNames": [
+        "Milton",
+        "Leek Road",
+        "St Philip & St James"
+      ],
+      "localityTags": [
+        "Milton",
+        "Foxley"
+      ],
+      "citedPrimaryReferences": [
+        {
+          "repository": "Staffordshire Record Office",
+          "reference": "Milton Parish Church history notes"
+        }
+      ],
+      "notes": "Quarantined parish history summary."
+    },
+    {
+      "id": "lead_acny_milton_parish_registers",
+      "sourceCategory": "parish_page",
+      "sourceTitle": "A Church Near You — Milton Parish Registers at Staffordshire Record Office (1865–2005)",
+      "sourceUrl": "https://www.achurchnearyou.com/church/4400/page/82727/view/",
+      "retrievedDate": "2026-12-18",
+      "verificationStatus": "unverified",
+      "evidenceConfidence": "unconfirmed",
+      "promotedRecordId": null,
+      "claims": [
+        "Inventories Milton St Philip & St James baptism, marriage, and burial registers deposited at Staffordshire Record Office covering 1865–2005."
+      ],
+      "dates": [
+        "1865",
+        "2005"
+      ],
+      "personalNames": [],
+      "placeNames": [
+        "Milton",
+        "Staffordshire Record Office"
+      ],
+      "localityTags": [
+        "Milton",
+        "Foxley"
+      ],
+      "citedPrimaryReferences": [
+        {
+          "repository": "Staffordshire Record Office",
+          "reference": "Milton Parish Registers (1865–2005)"
+        }
+      ],
+      "notes": "Quarantined parish register finding aid."
+    },
+    {
+      "id": "lead_potteries_bucknall_marychurch",
+      "sourceCategory": "parish_page",
+      "sourceTitle": "thepotteries.org — St Mary the Virgin Church, Bucknall",
+      "sourceUrl": "https://www.thepotteries.org/church/bucknall/marychurch.htm",
+      "retrievedDate": "2026-12-18",
+      "verificationStatus": "unverified",
+      "evidenceConfidence": "unconfirmed",
+      "promotedRecordId": null,
+      "claims": [
+        "Documents the 1856 rebuilding of St Mary the Virgin parish church, Bucknall, and earlier 1718 chapel fabric."
+      ],
+      "dates": [
+        "1718",
+        "1856"
+      ],
+      "personalNames": [],
+      "placeNames": [
+        "St Mary the Virgin",
+        "Bucknall",
+        "Marychurch Road"
+      ],
+      "localityTags": [
+        "Bucknall"
+      ],
+      "citedPrimaryReferences": [
+        {
+          "repository": "Staffordshire Record Office",
+          "reference": "Bucknall parish church records"
+        }
+      ],
+      "notes": "Quarantined local heritage church page."
+    },
+    {
+      "id": "lead_potteries_bucknall_chapel_st",
+      "sourceCategory": "parish_page",
+      "sourceTitle": "thepotteries.org — Chapel Street Methodist Chapel, Bucknall",
+      "sourceUrl": "https://www.thepotteries.org/church/bucknall/chapel_st.htm",
+      "retrievedDate": "2026-12-18",
+      "verificationStatus": "unverified",
+      "evidenceConfidence": "unconfirmed",
+      "promotedRecordId": null,
+      "claims": [
+        "Summarises the 19th-century Methodist chapel history on Chapel Street, Bucknall."
+      ],
+      "dates": [
+        "1851",
+        "1882"
+      ],
+      "personalNames": [],
+      "placeNames": [
+        "Chapel Street",
+        "Bucknall"
+      ],
+      "localityTags": [
+        "Bucknall"
+      ],
+      "citedPrimaryReferences": [
+        {
+          "repository": "Staffordshire Record Office",
+          "reference": "Bucknall Methodist circuit records"
+        }
+      ],
+      "notes": "Quarantined nonconformist chapel page."
+    },
+    {
+      "id": "lead_potteries_milton_church_index",
+      "sourceCategory": "parish_page",
+      "sourceTitle": "thepotteries.org — Churches of Milton Index",
+      "sourceUrl": "https://www.thepotteries.org/church/milton/index.htm",
+      "retrievedDate": "2026-12-18",
+      "verificationStatus": "unverified",
+      "evidenceConfidence": "unconfirmed",
+      "promotedRecordId": null,
+      "claims": [
+        "Indexes Anglican and nonconformist places of worship in Milton along Leek Road."
+      ],
+      "dates": [
+        "1848",
+        "1865"
+      ],
+      "personalNames": [],
+      "placeNames": [
+        "Milton",
+        "Leek Road"
+      ],
+      "localityTags": [
+        "Milton"
+      ],
+      "citedPrimaryReferences": [
+        {
+          "repository": "Staffordshire Record Office",
+          "reference": "Milton parish & chapel records"
+        }
+      ],
+      "notes": "Quarantined Milton church index."
+    },
+    {
+      "id": "lead_potteries_milton_phillip_james",
+      "sourceCategory": "parish_page",
+      "sourceTitle": "thepotteries.org — St Philip and St James Church, Milton (1848–1868)",
+      "sourceUrl": "https://www.thepotteries.org/church/milton/phillip_james.htm",
+      "retrievedDate": "2026-12-18",
+      "verificationStatus": "unverified",
+      "evidenceConfidence": "unconfirmed",
+      "promotedRecordId": null,
+      "claims": [
+        "Details Lord Norton land gift, the 13 August 1848 licence opening, 1865 consecration, and 1868 enlargement of St Philip and St James, Milton."
+      ],
+      "dates": [
+        "1848",
+        "1865",
+        "1868"
+      ],
+      "personalNames": [
+        "Lord Norton"
+      ],
+      "placeNames": [
+        "Milton",
+        "St Philip & St James",
+        "Leek Road"
+      ],
+      "localityTags": [
+        "Milton",
+        "Foxley"
+      ],
+      "citedPrimaryReferences": [
+        {
+          "repository": "Staffordshire Record Office",
+          "reference": "Milton parish consecration deeds"
+        }
+      ],
+      "notes": "Quarantined church history lead."
+    },
+    {
+      "id": "lead_genuki_bucknall_cum_bagnall",
+      "sourceCategory": "parish_page",
+      "sourceTitle": "GENUKI — Bucknall-cum-Bagnall Parish Registers & 1851 Directory Extract",
+      "sourceUrl": "https://www.genuki.org.uk/big/eng/STS/BucknallCumBagnall",
+      "retrievedDate": "2026-12-18",
+      "verificationStatus": "unverified",
+      "evidenceConfidence": "unconfirmed",
+      "promotedRecordId": null,
+      "claims": [
+        "Inventories St Mary Bucknall parish registers at Staffordshire Record Office (1758–1947), notes the 1807 separation act from Stoke-upon-Trent, and quotes White 1851 Staffordshire directory."
+      ],
+      "dates": [
+        "1758",
+        "1807",
+        "1851",
+        "1947"
+      ],
+      "personalNames": [],
+      "placeNames": [
+        "Bucknall",
+        "Bagnall",
+        "Staffordshire Record Office"
+      ],
+      "localityTags": [
+        "Bucknall",
+        "Abbey Hulton"
+      ],
+      "citedPrimaryReferences": [
+        {
+          "repository": "Staffordshire Record Office",
+          "reference": "Bucknall-cum-Bagnall parish registers (1758–1947)"
+        }
+      ],
+      "notes": "Quarantined GENUKI parish guide."
+    },
+    {
+      "id": "lead_genuki_norton_in_the_moors",
+      "sourceCategory": "parish_page",
+      "sourceTitle": "GENUKI — Norton-in-the-Moors Parish Guide (Milton & St Bartholomew Registers from 1574)",
+      "sourceUrl": "https://www.genuki.org.uk/big/eng/STS/NortonInTheMoors",
+      "retrievedDate": "2026-12-18",
+      "verificationStatus": "unverified",
+      "evidenceConfidence": "unconfirmed",
+      "promotedRecordId": null,
+      "claims": [
+        "Documents Norton-in-the-Moors mother parish covering Milton and Foxley, St Bartholomew registers from 1574, Milton 1848 chapel, and 1851 iron foundry."
+      ],
+      "dates": [
+        "1574",
+        "1848",
+        "1851"
+      ],
+      "personalNames": [],
+      "placeNames": [
+        "Norton-in-the-Moors",
+        "Milton",
+        "Foxley"
+      ],
+      "localityTags": [
+        "Milton",
+        "Foxley",
+        "Abbey Hulton"
+      ],
+      "citedPrimaryReferences": [
+        {
+          "repository": "Staffordshire Record Office",
+          "reference": "Norton-in-the-Moors parish registers (1574+)"
+        }
+      ],
+      "notes": "Quarantined GENUKI parish guide for historic Milton/Foxley records."
+    },
+    {
+      "id": "lead_genuki_burslem",
+      "sourceCategory": "parish_page",
+      "sourceTitle": "GENUKI — Burslem Parish Guide (Rural Burslem / Pre-1894 Milton Jurisdiction)",
+      "sourceUrl": "https://www.genuki.org.uk/big/eng/STS/Burslem",
+      "retrievedDate": "2026-12-18",
+      "verificationStatus": "unverified",
+      "evidenceConfidence": "unconfirmed",
+      "promotedRecordId": null,
+      "claims": [
+        "Summarises Burslem parish registers and civil divisions including the rural township of Hulton Abbey / Milton prior to 1894."
+      ],
+      "dates": [
+        "1578",
+        "1894"
+      ],
+      "personalNames": [],
+      "placeNames": [
+        "Burslem",
+        "Milton",
+        "Abbey Hulton"
+      ],
+      "localityTags": [
+        "Milton",
+        "Abbey Hulton"
+      ],
+      "citedPrimaryReferences": [
+        {
+          "repository": "Staffordshire Record Office",
+          "reference": "Burslem parish registers"
+        }
+      ],
+      "notes": "Quarantined GENUKI parish finding aid."
+    },
+    {
+      "id": "lead_red_haired_stokie_hulton_abbey",
+      "sourceCategory": "local_blog",
+      "sourceTitle": "The Red Haired Stokie — Rediscovering a Medieval Abbey (Hulton Abbey, Carmountside & Birches Head Farms)",
+      "sourceUrl": "https://www.theredhairedstokie.co.uk/rediscovering-a-medieval-abbey/",
+      "retrievedDate": "2026-12-18",
+      "verificationStatus": "unverified",
+      "evidenceConfidence": "unconfirmed",
+      "promotedRecordId": null,
+      "claims": [
+        "Traces the 1543 Aston grant, 1611–1951 Sneyd estate farms (Abbey Farm, Carmountside Farm, Birches Head Farm), WWII Carmountside shelters, and 1854–1994 Hulton Abbey excavations."
+      ],
+      "dates": [
+        "1223",
+        "1543",
+        "1611",
+        "1775",
+        "1843",
+        "1854",
+        "1951",
+        "1994"
+      ],
+      "personalNames": [
+        "John Ward"
+      ],
+      "placeNames": [
+        "Hulton Abbey",
+        "Abbey Hulton",
+        "Carmountside Farm",
+        "Birches Head Farm"
+      ],
+      "localityTags": [
+        "Abbey Hulton",
+        "Carmountside",
+        "Birches Head"
+      ],
+      "citedPrimaryReferences": [
+        {
+          "repository": "Potteries Museum & Art Gallery / Yates 1775 Map",
+          "reference": "Hulton Abbey excavation reports (1884, 1987–1994)"
+        }
+      ],
+      "notes": "Quarantined local history blog post."
+    },
+    {
+      "id": "lead_red_haired_stokie_abbey_hulton_tunnels",
+      "sourceCategory": "local_blog",
+      "sourceTitle": "The Red Haired Stokie — Are There Hidden Tunnels Beneath Abbey Hulton?",
+      "sourceUrl": "https://www.theredhairedstokie.co.uk/are-there-hidden-tunnels-beneath-abbey-hulton/",
+      "retrievedDate": "2026-12-18",
+      "verificationStatus": "unverified",
+      "evidenceConfidence": "unconfirmed",
+      "promotedRecordId": null,
+      "claims": [
+        "Examines local folklore about monastic tunnels under Abbey Hulton against documented medieval drainage culverts and coal-mining adits."
+      ],
+      "dates": [
+        "1223",
+        "1987"
+      ],
+      "personalNames": [],
+      "placeNames": [
+        "Abbey Hulton",
+        "Hulton Abbey"
+      ],
+      "localityTags": [
+        "Abbey Hulton"
+      ],
+      "citedPrimaryReferences": [
+        {
+          "repository": "Potteries Museum & Art Gallery",
+          "reference": "Hulton Abbey archaeological archive"
+        }
+      ],
+      "notes": "Quarantined local blog lead; folklore claims require primary archaeological corroboration."
+    },
+    {
+      "id": "lead_red_haired_stokie_ivy_house_trough",
+      "sourceCategory": "local_blog",
+      "sourceTitle": "The Red Haired Stokie — The Ivy House Trough, Bucknall (Eaves Lane & Greasley Road)",
+      "sourceUrl": "https://www.theredhairedstokie.co.uk/the-ivy-house-trough-bucknall-a-monument-to-man-beast-and-community/",
+      "retrievedDate": "2026-12-18",
+      "verificationStatus": "unverified",
+      "evidenceConfidence": "unconfirmed",
+      "promotedRecordId": null,
+      "claims": [
+        "Documents the Victorian horse trough at the Ivy House / Bucknall / Birches Head junction near Eaves Lane and Greasley Road."
+      ],
+      "dates": [
+        "1890s"
+      ],
+      "personalNames": [],
+      "placeNames": [
+        "Ivy House",
+        "Bucknall",
+        "Birches Head",
+        "Eaves Lane",
+        "Greasley Road"
+      ],
+      "localityTags": [
+        "Bucknall",
+        "Birches Head",
+        "Caldon Canal"
+      ],
+      "citedPrimaryReferences": [
+        {
+          "repository": "Stoke-on-Trent City Archives",
+          "reference": "Bucknall street furniture & highway records"
+        }
+      ],
+      "notes": "Quarantined local blog lead."
+    },
+    {
+      "id": "lead_red_haired_stokie_disused_mines",
+      "sourceCategory": "local_blog",
+      "sourceTitle": "The Red Haired Stokie — Disused Mines & Subsidence (Northwood, Birches Head & River Trent)",
+      "sourceUrl": "https://www.theredhairedstokie.co.uk/stoke-on-trent-is-sinking-into-the-thousands-of-disused-mines-beneath-it/",
+      "retrievedDate": "2026-12-18",
+      "verificationStatus": "unverified",
+      "evidenceConfidence": "unconfirmed",
+      "promotedRecordId": null,
+      "claims": [
+        "Discusses legacy coal-mining subsidence across Northwood, Birches Head, and the River Trent valley adjoining Bucknall."
+      ],
+      "dates": [
+        "1870s",
+        "1920s"
+      ],
+      "personalNames": [],
+      "placeNames": [
+        "Northwood",
+        "Birches Head",
+        "River Trent",
+        "Bucknall"
+      ],
+      "localityTags": [
+        "Birches Head",
+        "Bucknall"
+      ],
+      "citedPrimaryReferences": [
+        {
+          "repository": "Coal Authority / Mining Remediation Authority",
+          "reference": "North Staffordshire abandonment plans"
+        }
+      ],
+      "notes": "Quarantined local blog lead."
+    },
+    {
+      "id": "lead_red_haired_stokie_navigation_inn_froghall",
+      "sourceCategory": "local_blog",
+      "sourceTitle": "The Red Haired Stokie — The Navigation Inn, Froghall & Caldon Canal",
+      "sourceUrl": "https://www.theredhairedstokie.co.uk/navigation-inn-froghall/",
+      "retrievedDate": "2026-12-18",
+      "verificationStatus": "unverified",
+      "evidenceConfidence": "unconfirmed",
+      "promotedRecordId": null,
+      "claims": [
+        "Explores the Caldon Canal limestone traffic terminus at Froghall connecting via Milton and Bucknall to Etruria."
+      ],
+      "dates": [
+        "1777",
+        "1779"
+      ],
+      "personalNames": [],
+      "placeNames": [
+        "Froghall",
+        "Caldon Canal",
+        "Milton"
+      ],
+      "localityTags": [
+        "Caldon Canal",
+        "Milton"
+      ],
+      "citedPrimaryReferences": [
+        {
+          "repository": "Caldon & Uttoxeter Canals Trust",
+          "reference": "Caldon Canal navigation history"
+        }
+      ],
+      "notes": "Quarantined local blog lead."
+    },
+    {
+      "id": "lead_bucknall_online_past_present",
+      "sourceCategory": "local_blog",
+      "sourceTitle": "Our Bucknall — Past & Present Local History Archive",
+      "sourceUrl": "https://www.bucknallonline.co.uk/past-present",
+      "retrievedDate": "2026-12-18",
+      "verificationStatus": "unverified",
+      "evidenceConfidence": "unconfirmed",
+      "promotedRecordId": null,
+      "claims": [
+        "Community photo-comparison and local-history blog covering Bucknall village, Leek Road, local pubs, and 20th-century streetscape changes."
+      ],
+      "dates": [
+        "1900s",
+        "1950s"
+      ],
+      "personalNames": [],
+      "placeNames": [
+        "Bucknall",
+        "Leek Road"
+      ],
+      "localityTags": [
+        "Bucknall",
+        "Trent Terrace",
+        "962 Leek Road"
+      ],
+      "citedPrimaryReferences": [
+        {
+          "repository": "Our Bucknall Community Archive",
+          "reference": "Past & Present photo comparisons"
+        }
+      ],
+      "notes": "Quarantined community blog lead."
+    },
+    {
+      "id": "lead_bucknall_online_history",
+      "sourceCategory": "local_blog",
+      "sourceTitle": "Our Bucknall — Bucknall Village History (Domesday, 1666 Hearth Tax, Collieries & St Mary Church)",
+      "sourceUrl": "https://www.bucknallonline.co.uk/history",
+      "retrievedDate": "2026-12-18",
+      "verificationStatus": "unverified",
+      "evidenceConfidence": "unconfirmed",
+      "promotedRecordId": null,
+      "claims": [
+        "Summarises Bucknall in Domesday Book, 1666 Hearth Tax returns, medieval coal workings, Hanley and Bucknall Colliery, St Mary the Virgin church, and local schools."
+      ],
+      "dates": [
+        "1086",
+        "1666",
+        "1719",
+        "1856"
+      ],
+      "personalNames": [],
+      "placeNames": [
+        "Bucknall",
+        "Hanley and Bucknall Colliery",
+        "St Mary the Virgin"
+      ],
+      "localityTags": [
+        "Bucknall",
+        "Trent Terrace",
+        "962 Leek Road"
+      ],
+      "citedPrimaryReferences": [
+        {
+          "repository": "Staffordshire Record Office / TNA",
+          "reference": "Domesday Book (1086); Staffordshire Hearth Tax (1666)"
+        }
+      ],
+      "notes": "Quarantined community blog lead."
+    },
+    {
+      "id": "lead_potteries_walk_abbey_rushton",
+      "sourceCategory": "local_blog",
+      "sourceTitle": "thepotteries.org — Heritage Walk 11: Hulton Abbey to Rushton Grange",
+      "sourceUrl": "https://www.thepotteries.org/walks/11_abbey_rushton.htm",
+      "retrievedDate": "2026-12-18",
+      "verificationStatus": "unverified",
+      "evidenceConfidence": "unconfirmed",
+      "promotedRecordId": null,
+      "claims": [
+        "Walks the medieval route linking Hulton Abbey, Carmountside, and Rushton Grange with notes on surviving boundary landmarks."
+      ],
+      "dates": [
+        "1223",
+        "1538"
+      ],
+      "personalNames": [],
+      "placeNames": [
+        "Hulton Abbey",
+        "Abbey Hulton",
+        "Carmountside",
+        "Rushton Grange"
+      ],
+      "localityTags": [
+        "Abbey Hulton",
+        "Carmountside"
+      ],
+      "citedPrimaryReferences": [
+        {
+          "repository": "Potteries Heritage Walk Notes",
+          "reference": "Walk 11: Abbey Hulton to Rushton Grange"
+        }
+      ],
+      "notes": "Quarantined local walk blog."
+    },
+    {
+      "id": "lead_genuki_stoke",
+      "sourceCategory": "society_page",
+      "sourceTitle": "GENUKI — Stoke-upon-Trent Ancient Parish & Civil Registration Guide",
+      "sourceUrl": "https://www.genuki.org.uk/big/eng/STS/Stoke",
+      "retrievedDate": "2026-12-18",
+      "verificationStatus": "unverified",
+      "evidenceConfidence": "unconfirmed",
+      "promotedRecordId": null,
+      "claims": [
+        "Catalogues archival repositories, census jurisdictions, and parish boundaries for Stoke-upon-Trent ancient parish (which originally encompassed Bucknall and Hanley)."
+      ],
+      "dates": [
+        "1629",
+        "1807",
+        "1910"
+      ],
+      "personalNames": [],
+      "placeNames": [
+        "Stoke-upon-Trent",
+        "Bucknall",
+        "Hanley"
+      ],
+      "localityTags": [
+        "Bucknall",
+        "Trent Terrace",
+        "962 Leek Road"
+      ],
+      "citedPrimaryReferences": [
+        {
+          "repository": "Staffordshire Record Office",
+          "reference": "Stoke-upon-Trent parish registers (1629+)"
+        }
+      ],
+      "notes": "Quarantined genealogical society guide."
+    },
+    {
+      "id": "lead_genuki_hanley",
+      "sourceCategory": "society_page",
+      "sourceTitle": "GENUKI — Hanley Chapelry & Township Guide (Birches Head & Northwood)",
+      "sourceUrl": "https://www.genuki.org.uk/big/eng/STS/Hanley",
+      "retrievedDate": "2026-12-18",
+      "verificationStatus": "unverified",
+      "evidenceConfidence": "unconfirmed",
+      "promotedRecordId": null,
+      "claims": [
+        "Details Hanley chapelry registers, census districts, and historic boundaries bordering Birches Head and Bucknall."
+      ],
+      "dates": [
+        "1738",
+        "1857"
+      ],
+      "personalNames": [],
+      "placeNames": [
+        "Hanley",
+        "Birches Head",
+        "Bucknall"
+      ],
+      "localityTags": [
+        "Birches Head",
+        "Bucknall",
+        "Trent Terrace"
+      ],
+      "citedPrimaryReferences": [
+        {
+          "repository": "Staffordshire Record Office",
+          "reference": "Hanley St John registers"
+        }
+      ],
+      "notes": "Quarantined genealogical society guide."
+    },
+    {
+      "id": "lead_ukbmd_stoke_upon_trent",
+      "sourceCategory": "society_page",
+      "sourceTitle": "UKBMD — Stoke-upon-Trent Registration District (1837–1922)",
+      "sourceUrl": "https://www.ukbmd.org.uk/reg/districts/stoke%20upon%20trent.html",
+      "retrievedDate": "2026-12-18",
+      "verificationStatus": "unverified",
+      "evidenceConfidence": "unconfirmed",
+      "promotedRecordId": null,
+      "claims": [
+        "Maps civil registration sub-districts covering Bucknall, Hanley, and Trent Terrace from 1837 to 1922."
+      ],
+      "dates": [
+        "1837",
+        "1922"
+      ],
+      "personalNames": [],
+      "placeNames": [
+        "Stoke-upon-Trent",
+        "Bucknall",
+        "Hanley"
+      ],
+      "localityTags": [
+        "Bucknall",
+        "Trent Terrace",
+        "962 Leek Road"
+      ],
+      "citedPrimaryReferences": [
+        {
+          "repository": "General Register Office (GRO)",
+          "reference": "Stoke-upon-Trent Registration District"
+        }
+      ],
+      "notes": "Quarantined UKBMD civil registration finding aid."
+    },
+    {
+      "id": "lead_ukbmd_stoke_on_trent",
+      "sourceCategory": "society_page",
+      "sourceTitle": "UKBMD — Stoke-on-Trent Registration District (1935–Present)",
+      "sourceUrl": "https://www.ukbmd.org.uk/reg/districts/stoke%20on%20trent.html",
+      "retrievedDate": "2026-12-18",
+      "verificationStatus": "unverified",
+      "evidenceConfidence": "unconfirmed",
+      "promotedRecordId": null,
+      "claims": [
+        "Documents the unified Stoke-on-Trent Registration District from 1935 onwards covering Bucknall, Abbey Hulton, Birches Head, Carmountside, and (from 1965) Milton."
+      ],
+      "dates": [
+        "1935",
+        "1965"
+      ],
+      "personalNames": [],
+      "placeNames": [
+        "Stoke-on-Trent",
+        "Bucknall",
+        "Abbey Hulton",
+        "Milton"
+      ],
+      "localityTags": [
+        "Bucknall",
+        "Abbey Hulton",
+        "Birches Head",
+        "Carmountside",
+        "Milton"
+      ],
+      "citedPrimaryReferences": [
+        {
+          "repository": "General Register Office (GRO)",
+          "reference": "Stoke-on-Trent Registration District"
+        }
+      ],
+      "notes": "Quarantined UKBMD civil registration finding aid."
+    },
+    {
+      "id": "lead_ukbmd_leek_rd",
+      "sourceCategory": "society_page",
+      "sourceTitle": "UKBMD — Leek Registration District (Pre-1965 Milton, Foxley & Norton-in-the-Moors BMD)",
+      "sourceUrl": "https://www.ukbmd.org.uk/reg/districts/leek.html",
+      "retrievedDate": "2026-12-18",
+      "verificationStatus": "unverified",
+      "evidenceConfidence": "unconfirmed",
+      "promotedRecordId": null,
+      "claims": [
+        "Confirms that Norton-in-the-Moors (including Milton and Foxley) sat in Leek Registration District from 1837 until transferring to Stoke-on-Trent RD on 1 April 1965."
+      ],
+      "dates": [
+        "1837",
+        "1965"
+      ],
+      "personalNames": [],
+      "placeNames": [
+        "Leek",
+        "Norton-in-the-Moors",
+        "Milton",
+        "Foxley"
+      ],
+      "localityTags": [
+        "Milton",
+        "Foxley"
+      ],
+      "citedPrimaryReferences": [
+        {
+          "repository": "General Register Office (GRO)",
+          "reference": "Leek Registration District"
+        }
+      ],
+      "notes": "Quarantined UKBMD registration district guide."
+    },
+    {
+      "id": "lead_ukbmd_wolstanton_rd",
+      "sourceCategory": "society_page",
+      "sourceTitle": "UKBMD — Wolstanton Registration District (1894–1922 Milton Civil Parish BMD)",
+      "sourceUrl": "https://www.ukbmd.org.uk/reg/districts/wolstanton.html",
+      "retrievedDate": "2026-12-18",
+      "verificationStatus": "unverified",
+      "evidenceConfidence": "unconfirmed",
+      "promotedRecordId": null,
+      "claims": [
+        "Records that Milton civil parish (created 1894 from rural Burslem and abolished 1 April 1922) was registered in Wolstanton RD from 1894 to 1922."
+      ],
+      "dates": [
+        "1894",
+        "1922"
+      ],
+      "personalNames": [],
+      "placeNames": [
+        "Wolstanton",
+        "Milton",
+        "Burslem"
+      ],
+      "localityTags": [
+        "Milton",
+        "Abbey Hulton"
+      ],
+      "citedPrimaryReferences": [
+        {
+          "repository": "General Register Office (GRO)",
+          "reference": "Wolstanton Registration District"
+        }
+      ],
+      "notes": "Quarantined UKBMD registration district guide."
+    },
+    {
+      "id": "lead_ukbmd_stoke_and_wolstanton_rd",
+      "sourceCategory": "society_page",
+      "sourceTitle": "UKBMD — Stoke and Wolstanton Registration District (1922–1935 Interwar Corridor BMD)",
+      "sourceUrl": "https://www.ukbmd.org.uk/reg/districts/stoke%20and%20wolstanton.html",
+      "retrievedDate": "2026-12-18",
+      "verificationStatus": "unverified",
+      "evidenceConfidence": "unconfirmed",
+      "promotedRecordId": null,
+      "claims": [
+        "Documents the 1922–1935 Stoke and Wolstanton Registration District covering interwar births, marriages, and deaths along Trent Terrace, Bucknall, Abbey Hulton, and Milton."
+      ],
+      "dates": [
+        "1922",
+        "1935"
+      ],
+      "personalNames": [],
+      "placeNames": [
+        "Stoke-on-Trent",
+        "Wolstanton",
+        "Bucknall",
+        "Milton"
+      ],
+      "localityTags": [
+        "Trent Terrace",
+        "Bucknall",
+        "Abbey Hulton",
+        "Milton"
+      ],
+      "citedPrimaryReferences": [
+        {
+          "repository": "General Register Office (GRO)",
+          "reference": "Stoke and Wolstanton Registration District"
+        }
+      ],
+      "notes": "Quarantined UKBMD registration district guide."
+    },
+    {
+      "id": "lead_cuct_caldon_canal",
+      "sourceCategory": "society_page",
+      "sourceTitle": "Caldon & Uttoxeter Canals Trust — The Caldon Canal",
+      "sourceUrl": "https://cuct.org.uk/caldon/caldon-canal",
+      "retrievedDate": "2026-12-18",
+      "verificationStatus": "unverified",
+      "evidenceConfidence": "unconfirmed",
+      "promotedRecordId": null,
+      "claims": [
+        "Summarises the 17.5-mile Caldon Canal route from Etruria through Hanley, Ivy House, Birches Head, Milton, and Foxley toward Froghall."
+      ],
+      "dates": [
+        "1777",
+        "1779",
+        "1974"
+      ],
+      "personalNames": [],
+      "placeNames": [
+        "Caldon Canal",
+        "Etruria",
+        "Ivy House",
+        "Birches Head",
+        "Milton",
+        "Froghall"
+      ],
+      "localityTags": [
+        "Caldon Canal",
+        "Birches Head",
+        "Milton",
+        "Foxley"
+      ],
+      "citedPrimaryReferences": [
+        {
+          "repository": "Caldon & Uttoxeter Canals Trust",
+          "reference": "Caldon Canal route & restoration notes"
+        }
+      ],
+      "notes": "Quarantined canal society page."
+    },
+    {
+      "id": "lead_cuct_caldon_introduction",
+      "sourceCategory": "society_page",
+      "sourceTitle": "Caldon & Uttoxeter Canals Trust — Caldon Canal Introduction & Restoration",
+      "sourceUrl": "https://cuct.org.uk/caldon/introduction",
+      "retrievedDate": "2026-12-18",
+      "verificationStatus": "unverified",
+      "evidenceConfidence": "unconfirmed",
+      "promotedRecordId": null,
+      "claims": [
+        "Outlines the 1776 Act of Parliament, 1779 opening, postwar commercial decline, and 1974 restoration of the Caldon Canal."
+      ],
+      "dates": [
+        "1776",
+        "1779",
+        "1974"
+      ],
+      "personalNames": [],
+      "placeNames": [
+        "Caldon Canal",
+        "Stoke-on-Trent"
+      ],
+      "localityTags": [
+        "Caldon Canal",
+        "Milton",
+        "Bucknall"
+      ],
+      "citedPrimaryReferences": [
+        {
+          "repository": "Parliamentary Archives / CUCT",
+          "reference": "Caldon Canal Act (1776)"
+        }
+      ],
+      "notes": "Quarantined canal society overview."
+    },
+    {
+      "id": "lead_cuct_caldon_chronology",
+      "sourceCategory": "society_page",
+      "sourceTitle": "Caldon & Uttoxeter Canals Trust — Caldon Canal Chronology (1758–2012, including 1866 Foxley Bridge Branch)",
+      "sourceUrl": "https://cuct.org.uk/caldon/chronology",
+      "retrievedDate": "2026-12-18",
+      "verificationStatus": "unverified",
+      "evidenceConfidence": "unconfirmed",
+      "promotedRecordId": null,
+      "claims": [
+        "Provides dated milestones for the Caldon Canal from 1758 to 2012, including the 1866 Foxley Bridge to Ford Green branch canal and Johnson Brothers narrowboat runs."
+      ],
+      "dates": [
+        "1758",
+        "1779",
+        "1866",
+        "1965",
+        "1974",
+        "2012"
+      ],
+      "personalNames": [],
+      "placeNames": [
+        "Caldon Canal",
+        "Foxley",
+        "Milton"
+      ],
+      "localityTags": [
+        "Caldon Canal",
+        "Foxley",
+        "Milton"
+      ],
+      "citedPrimaryReferences": [
+        {
+          "repository": "Caldon & Uttoxeter Canals Trust",
+          "reference": "Caldon Canal Chronology (1758–2012)"
+        }
+      ],
+      "notes": "Quarantined canal chronology lead."
+    },
+    {
+      "id": "lead_cuct_cargo_boats",
+      "sourceCategory": "society_page",
+      "sourceTitle": "Caldon & Uttoxeter Canals Trust — Cargo Boats on the Caldon Canal (1965–1978 Johnson Brothers Narrowboats)",
+      "sourceUrl": "https://cuct.org.uk/caldon/cargo-boats-on-the-caldon-canal",
+      "retrievedDate": "2026-12-18",
+      "verificationStatus": "unverified",
+      "evidenceConfidence": "unconfirmed",
+      "promotedRecordId": null,
+      "claims": [
+        "Reprints the 1978 Cherry Eye article documenting Johnson Brothers narrowboats Milton Maid (1965), Milton Queen (2 July 1973), and Milton Princess (October 1978, Bedford Street locks) carrying tableware 4 miles along the Caldon Canal from Hanley to Milton."
+      ],
+      "dates": [
+        "1965",
+        "1973",
+        "1978"
+      ],
+      "personalNames": [],
+      "placeNames": [
+        "Caldon Canal",
+        "Hanley",
+        "Bedford Street",
+        "Milton"
+      ],
+      "localityTags": [
+        "Caldon Canal",
+        "Milton",
+        "Birches Head"
+      ],
+      "citedPrimaryReferences": [
+        {
+          "repository": "Caldon & Uttoxeter Canals Trust",
+          "reference": "Cherry Eye article (1978)"
+        }
+      ],
+      "notes": "Quarantined industrial canal transport lead."
+    },
+    {
+      "id": "lead_phs_abbey_hulton",
+      "sourceCategory": "society_page",
+      "sourceTitle": "Potteries Heritage Society — Abbey Hulton Local Heritage Overview",
+      "sourceUrl": "https://potteries.org.uk/abbey-hulton",
+      "retrievedDate": "2026-12-18",
+      "verificationStatus": "unverified",
+      "evidenceConfidence": "unconfirmed",
+      "promotedRecordId": null,
+      "claims": [
+        "Summarises the medieval Hulton Abbey remains, Sneyd estate agricultural landscape, and 1920s–1930s Abbey Hulton garden suburb development."
+      ],
+      "dates": [
+        "1223",
+        "1920s",
+        "1930s"
+      ],
+      "personalNames": [],
+      "placeNames": [
+        "Abbey Hulton",
+        "Hulton Abbey",
+        "Carmountside"
+      ],
+      "localityTags": [
+        "Abbey Hulton",
+        "Carmountside"
+      ],
+      "citedPrimaryReferences": [
+        {
+          "repository": "Potteries Heritage Society",
+          "reference": "Abbey Hulton heritage profile"
+        }
+      ],
+      "notes": "Quarantined local heritage society page."
+    },
+    {
+      "id": "lead_phs_conservation_areas",
+      "sourceCategory": "society_page",
+      "sourceTitle": "Potteries Heritage Society — Conservation Areas of Stoke-on-Trent (6-Mile Caldon Canal Conservation Area)",
+      "sourceUrl": "https://potteries.org.uk/conservation-areas-stoke-trent",
+      "retrievedDate": "2026-12-18",
+      "verificationStatus": "unverified",
+      "evidenceConfidence": "unconfirmed",
+      "promotedRecordId": null,
+      "claims": [
+        "Profiles Stoke-on-Trent conservation areas including the 6-mile Caldon Canal Conservation Area spanning Etruria, Hanley, Birches Head, and Milton."
+      ],
+      "dates": [
+        "1993"
+      ],
+      "personalNames": [],
+      "placeNames": [
+        "Caldon Canal",
+        "Stoke-on-Trent",
+        "Birches Head",
+        "Milton"
+      ],
+      "localityTags": [
+        "Caldon Canal",
+        "Birches Head",
+        "Milton"
+      ],
+      "citedPrimaryReferences": [
+        {
+          "repository": "Stoke-on-Trent City Council / Potteries Heritage Society",
+          "reference": "Caldon Canal Conservation Area appraisal"
+        }
+      ],
+      "notes": "Quarantined conservation society summary."
+    },
+    {
+      "id": "lead_phs_how_created_caldon_canal",
+      "sourceCategory": "society_page",
+      "sourceTitle": "Potteries Heritage Society — How They Created the Caldon Canal (Hugh Henshall & Arthur Wood Oral Histories)",
+      "sourceUrl": "https://www.potteries.org.uk/how-they-created-caldon-canal",
+      "retrievedDate": "2026-12-18",
+      "verificationStatus": "unverified",
+      "evidenceConfidence": "unconfirmed",
+      "promotedRecordId": null,
+      "claims": [
+        "Covers Hugh Henshall canal engineering, Planet Lock, Bedford Street locks, and Arthur Wood 1974 reopening oral-history recording."
+      ],
+      "dates": [
+        "1777",
+        "1779",
+        "1974"
+      ],
+      "personalNames": [
+        "Hugh Henshall",
+        "Arthur Wood"
+      ],
+      "placeNames": [
+        "Caldon Canal",
+        "Planet Lock",
+        "Bedford Street"
+      ],
+      "localityTags": [
+        "Caldon Canal",
+        "Birches Head"
+      ],
+      "citedPrimaryReferences": [
+        {
+          "repository": "Potteries Heritage Society",
+          "reference": "Arthur Wood 1974 audio oral history"
+        }
+      ],
+      "notes": "Quarantined society heritage article."
+    },
+    {
+      "id": "lead_phs_heritage_at_risk_2026",
+      "sourceCategory": "society_page",
+      "sourceTitle": "Potteries Heritage Society — Heritage at Risk in Stoke-on-Trent (2026 Report: Hulton Abbey & Caldon Canal)",
+      "sourceUrl": "https://www.potteries.org.uk/heritage-risk-stoke-trent-2026",
+      "retrievedDate": "2026-12-18",
+      "verificationStatus": "unverified",
+      "evidenceConfidence": "unconfirmed",
+      "promotedRecordId": null,
+      "claims": [
+        "Reports Historic England Heritage at Risk status for Hulton Abbey (Poor, Declining) and the Caldon Canal Conservation Area."
+      ],
+      "dates": [
+        "2026"
+      ],
+      "personalNames": [],
+      "placeNames": [
+        "Hulton Abbey",
+        "Abbey Hulton",
+        "Caldon Canal"
+      ],
+      "localityTags": [
+        "Abbey Hulton",
+        "Caldon Canal"
+      ],
+      "citedPrimaryReferences": [
+        {
+          "repository": "Historic England",
+          "reference": "Heritage at Risk Register (2026)"
+        }
+      ],
+      "notes": "Quarantined society conservation report."
+    },
+    {
+      "id": "lead_nmrs_stoke_coal_mining",
+      "sourceCategory": "society_page",
+      "sourceTitle": "Northern Mine Research Society — Coal Mining in Stoke-on-Trent (Bucknall & Hanley Collieries)",
+      "sourceUrl": "https://nmrs.org.uk/mines-map/coal-mining-in-the-british-isles/staffordshire/stoke/",
+      "retrievedDate": "2026-12-18",
+      "verificationStatus": "unverified",
+      "evidenceConfidence": "unconfirmed",
+      "promotedRecordId": null,
+      "claims": [
+        "Maps historic collieries in the North Staffordshire coalfield around Bucknall, Hanley, Abbey Hulton, and Foxley."
+      ],
+      "dates": [
+        "1860s",
+        "1920s"
+      ],
+      "personalNames": [],
+      "placeNames": [
+        "Stoke-on-Trent",
+        "Bucknall",
+        "Hanley",
+        "Abbey Hulton",
+        "Foxley"
+      ],
+      "localityTags": [
+        "Bucknall",
+        "Abbey Hulton",
+        "Foxley"
+      ],
+      "citedPrimaryReferences": [
+        {
+          "repository": "Northern Mine Research Society",
+          "reference": "Staffordshire Mines Map"
+        }
+      ],
+      "notes": "Quarantined mining society index."
+    },
+    {
+      "id": "lead_greatorme_knottystudy",
+      "sourceCategory": "society_page",
+      "sourceTitle": "North Staffordshire Railway Study Group — The Knotty (NSR Milton Junction & Potteries Loop Line)",
+      "sourceUrl": "https://greatorme.org.uk/knottystudy.htm",
+      "retrievedDate": "2026-12-18",
+      "verificationStatus": "unverified",
+      "evidenceConfidence": "unconfirmed",
+      "promotedRecordId": null,
+      "claims": [
+        "Documents the North Staffordshire Railway (Knotty) branches through Bucknall, Milton Junction, and the Potteries Loop Line."
+      ],
+      "dates": [
+        "1864",
+        "1875",
+        "1923"
+      ],
+      "personalNames": [],
+      "placeNames": [
+        "Milton",
+        "Bucknall",
+        "North Staffordshire Railway"
+      ],
+      "localityTags": [
+        "Milton",
+        "Bucknall",
+        "Foxley"
+      ],
+      "citedPrimaryReferences": [
+        {
+          "repository": "North Staffordshire Railway Study Group",
+          "reference": "NSR Potteries Loop & Leek branch notes"
+        }
+      ],
+      "notes": "Quarantined railway society page."
+    },
+    {
+      "id": "lead_potteries_abbey_hulton_district",
+      "sourceCategory": "heritage_site",
+      "sourceTitle": "thepotteries.org — Abbey Hulton District Compilation (Hulton Abbey, Sneyd Estate, Carmountside & Foxley)",
+      "sourceUrl": "https://www.thepotteries.org/districts/004.htm",
+      "retrievedDate": "2026-12-18",
+      "verificationStatus": "unverified",
+      "evidenceConfidence": "unconfirmed",
+      "promotedRecordId": null,
+      "claims": [
+        "Traces Hulton Abbey from 1223, post-Dissolution Sneyd Estate descent, Carmountside clay etymology, and transport links across Abbey Hulton, Foxley, and Birches Head."
+      ],
+      "dates": [
+        "1223",
+        "1538",
+        "1922"
+      ],
+      "personalNames": [],
+      "placeNames": [
+        "Abbey Hulton",
+        "Hulton Abbey",
+        "Carmountside",
+        "Foxley",
+        "Birches Head"
+      ],
+      "localityTags": [
+        "Abbey Hulton",
+        "Carmountside",
+        "Foxley",
+        "Birches Head"
+      ],
+      "citedPrimaryReferences": [
+        {
+          "repository": "thepotteries.org",
+          "reference": "District 004 compilation"
+        }
+      ],
+      "notes": "Quarantined local heritage district page."
+    },
+    {
+      "id": "lead_potteries_milton_district",
+      "sourceCategory": "heritage_site",
+      "sourceTitle": "thepotteries.org — Milton District Compilation (Bullers Works, Foxley Hotel & Johnson Brothers Canal Narrowboats)",
+      "sourceUrl": "https://www.thepotteries.org/districts/005.htm",
+      "retrievedDate": "2026-12-18",
+      "verificationStatus": "unverified",
+      "evidenceConfidence": "unconfirmed",
+      "promotedRecordId": null,
+      "claims": [
+        "Covers Milton parish history, Caldon Canal pottery transport by Johnson Brothers, Bullers Ltd electrical porcelain works, Foxley Hotel, and St Philip and St James church."
+      ],
+      "dates": [
+        "1848",
+        "1920",
+        "1965"
+      ],
+      "personalNames": [],
+      "placeNames": [
+        "Milton",
+        "Foxley Hotel",
+        "Caldon Canal",
+        "St Philip & St James"
+      ],
+      "localityTags": [
+        "Milton",
+        "Foxley",
+        "Caldon Canal"
+      ],
+      "citedPrimaryReferences": [
+        {
+          "repository": "thepotteries.org",
+          "reference": "District 005 compilation"
+        }
+      ],
+      "notes": "Quarantined local heritage district page."
+    },
+    {
+      "id": "lead_potteries_streets_abbey_hulton",
+      "sourceCategory": "heritage_site",
+      "sourceTitle": "thepotteries.org — Abbey Hulton Streets (Trent Terrace & Abbey Terrace 1950s Subsumption into Leek Road)",
+      "sourceUrl": "https://www.thepotteries.org/streets/abbey_hulton.htm",
+      "retrievedDate": "2026-12-18",
+      "verificationStatus": "unverified",
+      "evidenceConfidence": "unconfirmed",
+      "promotedRecordId": null,
+      "claims": [
+        "Documents early-1950s Stoke-on-Trent street renumbering subsuming Abbey Terrace and Trent Terrace into Leek Road, with 1880, 1900, and 1940 OS map comparisons."
+      ],
+      "dates": [
+        "1880",
+        "1900",
+        "1940",
+        "1950s"
+      ],
+      "personalNames": [],
+      "placeNames": [
+        "Abbey Hulton",
+        "Trent Terrace",
+        "Leek Road"
+      ],
+      "localityTags": [
+        "Abbey Hulton",
+        "Trent Terrace",
+        "962 Leek Road",
+        "Carmountside"
+      ],
+      "citedPrimaryReferences": [
+        {
+          "repository": "Stoke-on-Trent City Archives / OS Maps",
+          "reference": "1950s Street Renaming Schedule; OS 1880/1900/1940"
+        }
+      ],
+      "notes": "Quarantined street-renaming reference; verify exact house-number mappings against SD 1085."
+    },
+    {
+      "id": "lead_potteries_streets_bucknall",
+      "sourceCategory": "heritage_site",
+      "sourceTitle": "thepotteries.org — Bucknall Streets (Early-1950s Renamings)",
+      "sourceUrl": "https://www.thepotteries.org/streets/bucknall.htm",
+      "retrievedDate": "2026-12-18",
+      "verificationStatus": "unverified",
+      "evidenceConfidence": "unconfirmed",
+      "promotedRecordId": null,
+      "claims": [
+        "Catalogues 18 renamed Bucknall streets from the early-1950s Stoke-on-Trent municipal renaming programme."
+      ],
+      "dates": [
+        "1950s"
+      ],
+      "personalNames": [],
+      "placeNames": [
+        "Bucknall",
+        "Leek Road"
+      ],
+      "localityTags": [
+        "Bucknall",
+        "Trent Terrace",
+        "962 Leek Road"
+      ],
+      "citedPrimaryReferences": [
+        {
+          "repository": "Stoke-on-Trent City Archives",
+          "reference": "1950s Bucknall street renaming schedule"
+        }
+      ],
+      "notes": "Quarantined street renaming index."
+    },
+    {
+      "id": "lead_potteries_streets_milton",
+      "sourceCategory": "heritage_site",
+      "sourceTitle": "thepotteries.org — Milton Streets (Leek Road & Foxley Lane 1950s Renamings)",
+      "sourceUrl": "https://www.thepotteries.org/streets/milton.htm",
+      "retrievedDate": "2026-12-18",
+      "verificationStatus": "unverified",
+      "evidenceConfidence": "unconfirmed",
+      "promotedRecordId": null,
+      "claims": [
+        "Lists early-1950s Milton street renamings along Leek Road and Foxley Lane (including Station Road, Canal Street, Market Street, and Sneyd Street) for pre-1950s address verification."
+      ],
+      "dates": [
+        "1950s"
+      ],
+      "personalNames": [],
+      "placeNames": [
+        "Milton",
+        "Leek Road",
+        "Foxley Lane"
+      ],
+      "localityTags": [
+        "Milton",
+        "Foxley",
+        "Caldon Canal"
+      ],
+      "citedPrimaryReferences": [
+        {
+          "repository": "Stoke-on-Trent City Archives",
+          "reference": "1950s Milton street renaming schedule"
+        }
+      ],
+      "notes": "Quarantined Milton street index."
+    },
+    {
+      "id": "lead_potteries_streets_birches_head",
+      "sourceCategory": "heritage_site",
+      "sourceTitle": "thepotteries.org — Birches Head Streets (1950s Renamings)",
+      "sourceUrl": "https://www.thepotteries.org/streets/birches_head.htm",
+      "retrievedDate": "2026-12-18",
+      "verificationStatus": "unverified",
+      "evidenceConfidence": "unconfirmed",
+      "promotedRecordId": null,
+      "claims": [
+        "Records historic street renamings in Birches Head adjoining Hanley and Bucknall."
+      ],
+      "dates": [
+        "1950s"
+      ],
+      "personalNames": [],
+      "placeNames": [
+        "Birches Head",
+        "Hanley",
+        "Bucknall"
+      ],
+      "localityTags": [
+        "Birches Head",
+        "Bucknall"
+      ],
+      "citedPrimaryReferences": [
+        {
+          "repository": "Stoke-on-Trent City Archives",
+          "reference": "1950s Birches Head street schedule"
+        }
+      ],
+      "notes": "Quarantined Birches Head street index."
+    },
+    {
+      "id": "lead_potteries_streets_sneyd_green",
+      "sourceCategory": "heritage_site",
+      "sourceTitle": "thepotteries.org — Sneyd Green Streets",
+      "sourceUrl": "https://www.thepotteries.org/streets/sneyd_green.htm",
+      "retrievedDate": "2026-12-18",
+      "verificationStatus": "unverified",
+      "evidenceConfidence": "unconfirmed",
+      "promotedRecordId": null,
+      "claims": [
+        "Documents Sneyd Green street origins and 1950s renamings bordering Birches Head and Abbey Hulton."
+      ],
+      "dates": [
+        "1950s"
+      ],
+      "personalNames": [],
+      "placeNames": [
+        "Sneyd Green",
+        "Birches Head",
+        "Abbey Hulton"
+      ],
+      "localityTags": [
+        "Birches Head",
+        "Abbey Hulton"
+      ],
+      "citedPrimaryReferences": [
+        {
+          "repository": "Stoke-on-Trent City Archives",
+          "reference": "Sneyd Green street schedule"
+        }
+      ],
+      "notes": "Quarantined Sneyd Green street index."
+    },
+    {
+      "id": "lead_potteries_streets_norton",
+      "sourceCategory": "heritage_site",
+      "sourceTitle": "thepotteries.org — Norton-in-the-Moors Streets (Endon Road Formerly Leek Road)",
+      "sourceUrl": "https://www.thepotteries.org/streets/norton.htm",
+      "retrievedDate": "2026-12-18",
+      "verificationStatus": "unverified",
+      "evidenceConfidence": "unconfirmed",
+      "promotedRecordId": null,
+      "claims": [
+        "Notes historic Leek Road / Endon Road nomenclature in Norton-in-the-Moors north of Milton."
+      ],
+      "dates": [
+        "1950s"
+      ],
+      "personalNames": [],
+      "placeNames": [
+        "Norton-in-the-Moors",
+        "Leek Road",
+        "Milton"
+      ],
+      "localityTags": [
+        "Milton",
+        "Foxley"
+      ],
+      "citedPrimaryReferences": [
+        {
+          "repository": "Stoke-on-Trent City Archives",
+          "reference": "Norton street schedule"
+        }
+      ],
+      "notes": "Quarantined corridor street nomenclature reference."
+    },
+    {
+      "id": "lead_potteries_waterways_cauldon_canal",
+      "sourceCategory": "heritage_site",
+      "sourceTitle": "thepotteries.org — Waterways: The Caldon (Cauldon) Canal",
+      "sourceUrl": "https://www.thepotteries.org/waterways/cauldon_canal.htm",
+      "retrievedDate": "2026-12-18",
+      "verificationStatus": "unverified",
+      "evidenceConfidence": "unconfirmed",
+      "promotedRecordId": null,
+      "claims": [
+        "Summarises the construction, locks, wharves, and industrial heritage of the Caldon Canal through Hanley, Ivy House, and Milton."
+      ],
+      "dates": [
+        "1777",
+        "1779",
+        "1974"
+      ],
+      "personalNames": [],
+      "placeNames": [
+        "Caldon Canal",
+        "Hanley",
+        "Ivy House",
+        "Milton"
+      ],
+      "localityTags": [
+        "Caldon Canal",
+        "Milton",
+        "Birches Head"
+      ],
+      "citedPrimaryReferences": [
+        {
+          "repository": "thepotteries.org",
+          "reference": "Caldon Canal waterways dossier"
+        }
+      ],
+      "notes": "Quarantined waterways heritage summary."
+    },
+    {
+      "id": "lead_crt_caldon_canal",
+      "sourceCategory": "heritage_site",
+      "sourceTitle": "Canal & River Trust — Caldon Canal Heritage & Pottery Freight Guide",
+      "sourceUrl": "https://canalrivertrust.org.uk/canals-and-rivers/caldon-canal",
+      "retrievedDate": "2026-12-18",
+      "verificationStatus": "unverified",
+      "evidenceConfidence": "unconfirmed",
+      "promotedRecordId": null,
+      "claims": [
+        "Details the 1779 opening, 1974 restoration, and late-20th-century commercial narrowboat pottery freight on the Caldon Canal in Stoke-on-Trent."
+      ],
+      "dates": [
+        "1779",
+        "1974",
+        "1990s"
+      ],
+      "personalNames": [],
+      "placeNames": [
+        "Caldon Canal",
+        "Stoke-on-Trent",
+        "Milton"
+      ],
+      "localityTags": [
+        "Caldon Canal",
+        "Milton",
+        "Bucknall"
+      ],
+      "citedPrimaryReferences": [
+        {
+          "repository": "Canal & River Trust",
+          "reference": "Caldon Canal navigation heritage page"
+        }
+      ],
+      "notes": "Quarantined navigation trust overview."
+    },
+    {
+      "id": "lead_iwa_caldon_canal",
+      "sourceCategory": "heritage_site",
+      "sourceTitle": "Inland Waterways Association — Discover the Caldon Canal (Locks, Lift Bridges & 2003 Remediation)",
+      "sourceUrl": "https://waterways.org.uk/waterways/discover-the-waterways/caldon-canal",
+      "retrievedDate": "2026-12-18",
+      "verificationStatus": "unverified",
+      "evidenceConfidence": "unconfirmed",
+      "promotedRecordId": null,
+      "claims": [
+        "Documents Etruria staircase locks, Planet Lock, Ivy House lift bridge, and 2003 Froghall subsidence remediation works."
+      ],
+      "dates": [
+        "1779",
+        "1974",
+        "2003"
+      ],
+      "personalNames": [],
+      "placeNames": [
+        "Caldon Canal",
+        "Etruria",
+        "Planet Lock",
+        "Ivy House",
+        "Froghall"
+      ],
+      "localityTags": [
+        "Caldon Canal",
+        "Birches Head",
+        "Milton"
+      ],
+      "citedPrimaryReferences": [
+        {
+          "repository": "Inland Waterways Association",
+          "reference": "Caldon Canal waterway guide"
+        }
+      ],
+      "notes": "Quarantined waterways guide."
+    },
+    {
+      "id": "lead_graces_guide_bullers",
+      "sourceCategory": "heritage_site",
+      "sourceTitle": "Grace Guide to British Industrial History — Bullers Ltd (Milton Porcelain Insulator Works, 1920–1990)",
+      "sourceUrl": "https://www.gracesguide.co.uk/Bullers",
+      "retrievedDate": "2026-12-18",
+      "verificationStatus": "unverified",
+      "evidenceConfidence": "unconfirmed",
+      "promotedRecordId": null,
+      "claims": [
+        "Documents Bullers Ltd electrical porcelain insulator works at Milton (opened 1920, Art Studio 1934–1952) with dated London Gazette (1866–1875), The Engineer (1911, 1931), and TNA architectural plan citations."
+      ],
+      "dates": [
+        "1866",
+        "1875",
+        "1911",
+        "1920",
+        "1931",
+        "1934",
+        "1952",
+        "1990"
+      ],
+      "personalNames": [],
+      "placeNames": [
+        "Milton",
+        "Bullers Works"
+      ],
+      "localityTags": [
+        "Milton",
+        "Foxley"
+      ],
+      "citedPrimaryReferences": [
+        {
+          "repository": "London Gazette / The Engineer / TNA",
+          "reference": "Bullers Ltd citations (1866–1952)"
+        }
+      ],
+      "notes": "Quarantined industrial heritage encyclopedia entry."
+    },
+    {
+      "id": "lead_graces_guide_british_aluminium",
+      "sourceCategory": "heritage_site",
+      "sourceTitle": "Grace Guide to British Industrial History — British Aluminium Co (Milton Rolling Mills)",
+      "sourceUrl": "https://www.gracesguide.co.uk/British_Aluminium_Co",
+      "retrievedDate": "2026-12-18",
+      "verificationStatus": "unverified",
+      "evidenceConfidence": "unconfirmed",
+      "promotedRecordId": null,
+      "claims": [
+        "Documents the British Aluminium Co rolling mills at Milton alongside the Caldon Canal and NSR branch."
+      ],
+      "dates": [
+        "1894",
+        "1920s",
+        "1960s"
+      ],
+      "personalNames": [],
+      "placeNames": [
+        "Milton",
+        "Caldon Canal"
+      ],
+      "localityTags": [
+        "Milton",
+        "Caldon Canal"
+      ],
+      "citedPrimaryReferences": [
+        {
+          "repository": "Grace Guide",
+          "reference": "British Aluminium Co industrial profile"
+        }
+      ],
+      "notes": "Quarantined industrial heritage entry."
+    },
+    {
+      "id": "lead_graces_guide_nsr",
+      "sourceCategory": "heritage_site",
+      "sourceTitle": "Grace Guide to British Industrial History — North Staffordshire Railway",
+      "sourceUrl": "https://www.gracesguide.co.uk/North_Staffordshire_Railway",
+      "retrievedDate": "2026-12-18",
+      "verificationStatus": "unverified",
+      "evidenceConfidence": "unconfirmed",
+      "promotedRecordId": null,
+      "claims": [
+        "Summarises the North Staffordshire Railway (incorporated 1846, absorbed into LMS 1923) which owned the Caldon Canal and served Bucknall and Milton stations."
+      ],
+      "dates": [
+        "1846",
+        "1864",
+        "1923"
+      ],
+      "personalNames": [],
+      "placeNames": [
+        "North Staffordshire Railway",
+        "Caldon Canal",
+        "Bucknall",
+        "Milton"
+      ],
+      "localityTags": [
+        "Bucknall",
+        "Milton",
+        "Caldon Canal"
+      ],
+      "citedPrimaryReferences": [
+        {
+          "repository": "Grace Guide / TNA RAIL",
+          "reference": "North Staffordshire Railway Acts & engineering notes"
+        }
+      ],
+      "notes": "Quarantined industrial heritage entry."
+    },
+    {
+      "id": "lead_graces_guide_caldon_canal",
+      "sourceCategory": "heritage_site",
+      "sourceTitle": "Grace Guide to British Industrial History — Caldon Canal",
+      "sourceUrl": "https://www.gracesguide.co.uk/Caldon_Canal",
+      "retrievedDate": "2026-12-18",
+      "verificationStatus": "unverified",
+      "evidenceConfidence": "unconfirmed",
+      "promotedRecordId": null,
+      "claims": [
+        "Records key engineering dates and limestone/flint freight traffic on the Caldon Canal branch of the Trent and Mersey Canal."
+      ],
+      "dates": [
+        "1776",
+        "1779",
+        "1846"
+      ],
+      "personalNames": [],
+      "placeNames": [
+        "Caldon Canal",
+        "Etruria",
+        "Froghall"
+      ],
+      "localityTags": [
+        "Caldon Canal",
+        "Milton"
+      ],
+      "citedPrimaryReferences": [
+        {
+          "repository": "Grace Guide",
+          "reference": "Caldon Canal engineering summary"
+        }
+      ],
+      "notes": "Quarantined industrial heritage entry."
+    },
+    {
+      "id": "lead_blb_abbey_farmhouse_1195823",
+      "sourceCategory": "heritage_site",
+      "sourceTitle": "British Listed Buildings — Abbey Farmhouse, Abbey Hulton (NHLE 1195823)",
+      "sourceUrl": "https://britishlistedbuildings.co.uk/101195823-abbey-farmhouse-baddeley-milton-and-norton-ward",
+      "retrievedDate": "2026-12-18",
+      "verificationStatus": "unverified",
+      "evidenceConfidence": "unconfirmed",
+      "promotedRecordId": null,
+      "claims": [
+        "Mirrors Historic England Grade II listing text for Abbey Farmhouse (NHLE 1195823) near Hulton Abbey."
+      ],
+      "dates": [
+        "1700s"
+      ],
+      "personalNames": [],
+      "placeNames": [
+        "Abbey Farmhouse",
+        "Abbey Hulton"
+      ],
+      "localityTags": [
+        "Abbey Hulton"
+      ],
+      "citedPrimaryReferences": [
+        {
+          "repository": "Historic England (NHLE)",
+          "reference": "NHLE 1195823"
+        }
+      ],
+      "notes": "Quarantined mirror of statutory listing text; cite official NHLE entry for canonical records."
+    },
+    {
+      "id": "lead_blb_st_bartholomew_1195835",
+      "sourceCategory": "heritage_site",
+      "sourceTitle": "British Listed Buildings — Church of St Bartholomew, Norton-in-the-Moors (NHLE 1195835)",
+      "sourceUrl": "https://britishlistedbuildings.co.uk/101195835-church-of-st-bartholomew-baddeley-milton-and-norton-ward",
+      "retrievedDate": "2026-12-18",
+      "verificationStatus": "unverified",
+      "evidenceConfidence": "unconfirmed",
+      "promotedRecordId": null,
+      "claims": [
+        "Mirrors Historic England Grade II listing text for St Bartholomew parish church (NHLE 1195835), historic mother church for Milton and Foxley."
+      ],
+      "dates": [
+        "1738"
+      ],
+      "personalNames": [],
+      "placeNames": [
+        "Norton-in-the-Moors",
+        "Milton",
+        "Foxley"
+      ],
+      "localityTags": [
+        "Milton",
+        "Foxley"
+      ],
+      "citedPrimaryReferences": [
+        {
+          "repository": "Historic England (NHLE)",
+          "reference": "NHLE 1195835"
+        }
+      ],
+      "notes": "Quarantined listing mirror."
+    },
+    {
+      "id": "lead_blb_holy_trinity_1297963",
+      "sourceCategory": "heritage_site",
+      "sourceTitle": "British Listed Buildings — Church of the Holy Trinity, Northwood / Birches Head (NHLE 1297963)",
+      "sourceUrl": "https://britishlistedbuildings.co.uk/101297963-church-of-the-holy-trinity-birches-head-and-central-forest-park-ward",
+      "retrievedDate": "2026-12-18",
+      "verificationStatus": "unverified",
+      "evidenceConfidence": "unconfirmed",
+      "promotedRecordId": null,
+      "claims": [
+        "Mirrors Historic England Grade II listing text for Church of the Holy Trinity (NHLE 1297963) in the Birches Head / Northwood ward."
+      ],
+      "dates": [
+        "1849"
+      ],
+      "personalNames": [],
+      "placeNames": [
+        "Birches Head",
+        "Northwood"
+      ],
+      "localityTags": [
+        "Birches Head"
+      ],
+      "citedPrimaryReferences": [
+        {
+          "repository": "Historic England (NHLE)",
+          "reference": "NHLE 1297963"
+        }
+      ],
+      "notes": "Quarantined listing mirror."
+    },
+    {
+      "id": "lead_wmo_bucknall_war_memorial_110138",
+      "sourceCategory": "heritage_site",
+      "sourceTitle": "War Memorials Online — Bucknall War Memorial (WMO 110138, Marychurch Road)",
+      "sourceUrl": "https://www.warmemorialsonline.org.uk/memorial/110138/",
+      "retrievedDate": "2026-12-18",
+      "verificationStatus": "unverified",
+      "evidenceConfidence": "unconfirmed",
+      "promotedRecordId": null,
+      "claims": [
+        "Records the WWI obelisk war memorial at Marychurch Road / Werrington Road junction, Bucknall, Stoke-on-Trent (WMO 110138 / IWM 13666)."
+      ],
+      "dates": [
+        "1914",
+        "1918",
+        "1921"
+      ],
+      "personalNames": [],
+      "placeNames": [
+        "Bucknall",
+        "Marychurch Road",
+        "Werrington Road"
+      ],
+      "localityTags": [
+        "Bucknall",
+        "Trent Terrace"
+      ],
+      "citedPrimaryReferences": [
+        {
+          "repository": "Imperial War Museums / War Memorials Online",
+          "reference": "WMO 110138 / IWM 13666"
+        }
+      ],
+      "notes": "Quarantined war memorial directory entry."
+    },
+    {
+      "id": "lead_wmo_carmountside_screen_wall_255614",
+      "sourceCategory": "heritage_site",
+      "sourceTitle": "War Memorials Online — CWGC Carmountside Cemetery Screen Wall (WMO 255614)",
+      "sourceUrl": "https://www.warmemorialsonline.org.uk/memorial/255614/",
+      "retrievedDate": "2026-12-18",
+      "verificationStatus": "unverified",
+      "evidenceConfidence": "unconfirmed",
+      "promotedRecordId": null,
+      "claims": [
+        "Records the Commonwealth War Graves Commission Screen Wall at Carmountside Cemetery on Leek Road (WMO 255614)."
+      ],
+      "dates": [
+        "1939",
+        "1945"
+      ],
+      "personalNames": [],
+      "placeNames": [
+        "Carmountside Cemetery",
+        "Leek Road",
+        "Carmountside"
+      ],
+      "localityTags": [
+        "Carmountside",
+        "Abbey Hulton"
+      ],
+      "citedPrimaryReferences": [
+        {
+          "repository": "CWGC / War Memorials Online",
+          "reference": "WMO 255614"
+        }
+      ],
+      "notes": "Quarantined war memorial entry."
+    },
+    {
+      "id": "lead_wmo_birches_head_window_279947",
+      "sourceCategory": "heritage_site",
+      "sourceTitle": "War Memorials Online — Men of Birches Head WWI Window (WMO 279947)",
+      "sourceUrl": "https://www.warmemorialsonline.org.uk/memorial/279947/",
+      "retrievedDate": "2026-12-18",
+      "verificationStatus": "unverified",
+      "evidenceConfidence": "unconfirmed",
+      "promotedRecordId": null,
+      "claims": [
+        "Documents the Men of Birches Head WWI stained-glass memorial window (WMO 279947)."
+      ],
+      "dates": [
+        "1914",
+        "1918"
+      ],
+      "personalNames": [],
+      "placeNames": [
+        "Birches Head"
+      ],
+      "localityTags": [
+        "Birches Head"
+      ],
+      "citedPrimaryReferences": [
+        {
+          "repository": "War Memorials Online",
+          "reference": "WMO 279947"
+        }
+      ],
+      "notes": "Quarantined war memorial entry."
+    },
+    {
+      "id": "lead_parks_and_gardens_carmountside",
+      "sourceCategory": "heritage_site",
+      "sourceTitle": "Parks & Gardens UK — Carmountside Cemetery (29.7-Hectare Landscape on Leek Road, ST2 7AB)",
+      "sourceUrl": "https://www.parksandgardens.org/places/carmountside-cemetery",
+      "retrievedDate": "2026-12-18",
+      "verificationStatus": "unverified",
+      "evidenceConfidence": "unconfirmed",
+      "promotedRecordId": null,
+      "claims": [
+        "Records Carmountside Cemetery on Leek Road (ST2 7AB, OS Grid SJ908497) as a 29.7-hectare municipal cemetery and crematorium landscape."
+      ],
+      "dates": [
+        "1930s",
+        "1950"
+      ],
+      "personalNames": [],
+      "placeNames": [
+        "Carmountside Cemetery",
+        "Leek Road",
+        "Carmountside"
+      ],
+      "localityTags": [
+        "Carmountside",
+        "Abbey Hulton"
+      ],
+      "citedPrimaryReferences": [
+        {
+          "repository": "Staffordshire Gardens and Parks Trust",
+          "reference": "Carmountside Cemetery landscape record"
+        }
+      ],
+      "notes": "Quarantined heritage landscape entry."
+    },
+    {
+      "id": "lead_closed_pubs_carmount_1579_leek_road",
+      "sourceCategory": "heritage_site",
+      "sourceTitle": "Lost Pubs Project — The Carmount, 1579 Leek Road (Carmountside / Abbey Hulton ST2)",
+      "sourceUrl": "https://www.closedpubs.co.uk/staffordshire/stokeontrent_st2_carmount.html",
+      "retrievedDate": "2026-12-18",
+      "verificationStatus": "unverified",
+      "evidenceConfidence": "unconfirmed",
+      "promotedRecordId": null,
+      "claims": [
+        "Documents the former Carmount public house at 1579 Leek Road serving Carmountside and Abbey Hulton."
+      ],
+      "dates": [
+        "1930s",
+        "2000s"
+      ],
+      "personalNames": [],
+      "placeNames": [
+        "Leek Road",
+        "Carmountside",
+        "Abbey Hulton"
+      ],
+      "localityTags": [
+        "Carmountside",
+        "Abbey Hulton"
+      ],
+      "citedPrimaryReferences": [
+        {
+          "repository": "Lost Pubs Project",
+          "reference": "Staffordshire ST2 — The Carmount"
+        }
+      ],
+      "notes": "Quarantined social-history pub lead."
+    },
+    {
+      "id": "lead_open_domesday_bucknall_sj9047",
+      "sourceCategory": "heritage_site",
+      "sourceTitle": "Open Domesday — Bucknall, Staffordshire (OS Grid SJ9047, 1086)",
+      "sourceUrl": "https://opendomesday.org/place/SJ9047/bucknall/",
+      "retrievedDate": "2026-12-18",
+      "verificationStatus": "unverified",
+      "evidenceConfidence": "unconfirmed",
+      "promotedRecordId": null,
+      "claims": [
+        "Summarises the 1086 Domesday Book entry for Bucknall (Buchenole), Staffordshire, at OS Grid SJ9047."
+      ],
+      "dates": [
+        "1086"
+      ],
+      "personalNames": [],
+      "placeNames": [
+        "Bucknall",
+        "Staffordshire"
+      ],
+      "localityTags": [
+        "Bucknall"
+      ],
+      "citedPrimaryReferences": [
+        {
+          "repository": "The National Archives (TNA)",
+          "reference": "E 31/2/1 (Domesday Book, Staffordshire)"
+        }
+      ],
+      "notes": "Quarantined Open Domesday secondary summary."
+    },
+    {
+      "id": "lead_open_domesday_norton_sj8951",
+      "sourceCategory": "heritage_site",
+      "sourceTitle": "Open Domesday — Norton-in-the-Moors, Staffordshire (OS Grid SJ8951, 1086)",
+      "sourceUrl": "https://opendomesday.org/place/SJ8951/norton-in-the-moors/",
+      "retrievedDate": "2026-12-18",
+      "verificationStatus": "unverified",
+      "evidenceConfidence": "unconfirmed",
+      "promotedRecordId": null,
+      "claims": [
+        "Summarises the 1086 Domesday Book entry for Norton-in-the-Moors (historic parish of Milton and Foxley), Staffordshire."
+      ],
+      "dates": [
+        "1086"
+      ],
+      "personalNames": [],
+      "placeNames": [
+        "Norton-in-the-Moors",
+        "Milton",
+        "Foxley"
+      ],
+      "localityTags": [
+        "Milton",
+        "Foxley"
+      ],
+      "citedPrimaryReferences": [
+        {
+          "repository": "The National Archives (TNA)",
+          "reference": "E 31/2/1 (Domesday Book, Staffordshire)"
+        }
+      ],
+      "notes": "Quarantined Open Domesday secondary summary."
+    },
+    {
+      "id": "lead_geograph_sj9048",
+      "sourceCategory": "heritage_site",
+      "sourceTitle": "Geograph Britain & Ireland — OS 1km Grid Square SJ9048 (962 Leek Road, Trent Terrace, Abbey Hulton, Bucknall & Caldon Canal)",
+      "sourceUrl": "https://www.geograph.org.uk/gridref/SJ9048",
+      "retrievedDate": "2026-12-18",
+      "verificationStatus": "unverified",
+      "evidenceConfidence": "unconfirmed",
+      "promotedRecordId": null,
+      "claims": [
+        "Geo-tagged photographic survey of OS 1km square SJ9048 encompassing 962 Leek Road, Trent Terrace, Abbey Hulton, Bucknall, and the Caldon Canal."
+      ],
+      "dates": [
+        "2005",
+        "2025"
+      ],
+      "personalNames": [],
+      "placeNames": [
+        "Leek Road",
+        "Trent Terrace",
+        "Abbey Hulton",
+        "Bucknall",
+        "Caldon Canal"
+      ],
+      "localityTags": [
+        "962 Leek Road",
+        "Trent Terrace",
+        "Abbey Hulton",
+        "Bucknall",
+        "Caldon Canal"
+      ],
+      "citedPrimaryReferences": [
+        {
+          "repository": "Geograph Britain & Ireland",
+          "reference": "OS Grid SJ9048"
+        }
+      ],
+      "notes": "Quarantined photographic grid-square index."
+    },
+    {
+      "id": "lead_geograph_sj9049",
+      "sourceCategory": "heritage_site",
+      "sourceTitle": "Geograph Britain & Ireland — OS 1km Grid Square SJ9049 (Carmountside, Hulton Abbey & Milton)",
+      "sourceUrl": "https://www.geograph.org.uk/gridref/SJ9049",
+      "retrievedDate": "2026-12-18",
+      "verificationStatus": "unverified",
+      "evidenceConfidence": "unconfirmed",
+      "promotedRecordId": null,
+      "claims": [
+        "Geo-tagged photographic survey of OS 1km square SJ9049 covering Carmountside, Hulton Abbey, and southern Milton."
+      ],
+      "dates": [
+        "2005",
+        "2025"
+      ],
+      "personalNames": [],
+      "placeNames": [
+        "Carmountside",
+        "Hulton Abbey",
+        "Abbey Hulton",
+        "Milton"
+      ],
+      "localityTags": [
+        "Carmountside",
+        "Abbey Hulton",
+        "Milton"
+      ],
+      "citedPrimaryReferences": [
+        {
+          "repository": "Geograph Britain & Ireland",
+          "reference": "OS Grid SJ9049"
+        }
+      ],
+      "notes": "Quarantined photographic grid-square index."
+    },
+    {
+      "id": "lead_geograph_sj9050",
+      "sourceCategory": "heritage_site",
+      "sourceTitle": "Geograph Britain & Ireland — OS 1km Grid Square SJ9050 (Milton, Foxley, Leek Road & Caldon Canal)",
+      "sourceUrl": "https://www.geograph.org.uk/gridref/SJ9050",
+      "retrievedDate": "2026-12-18",
+      "verificationStatus": "unverified",
+      "evidenceConfidence": "unconfirmed",
+      "promotedRecordId": null,
+      "claims": [
+        "Geo-tagged photographic survey of OS 1km square SJ9050 covering Milton, Foxley, Leek Road, and the Caldon Canal."
+      ],
+      "dates": [
+        "2005",
+        "2025"
+      ],
+      "personalNames": [],
+      "placeNames": [
+        "Milton",
+        "Foxley",
+        "Leek Road",
+        "Caldon Canal"
+      ],
+      "localityTags": [
+        "Milton",
+        "Foxley",
+        "Caldon Canal"
+      ],
+      "citedPrimaryReferences": [
+        {
+          "repository": "Geograph Britain & Ireland",
+          "reference": "OS Grid SJ9050"
+        }
+      ],
+      "notes": "Quarantined photographic grid-square index."
+    },
+    {
+      "id": "lead_geograph_sj8948",
+      "sourceCategory": "heritage_site",
+      "sourceTitle": "Geograph Britain & Ireland — OS 1km Grid Square SJ8948 (Birches Head, Bucknall & Abbey Hulton)",
+      "sourceUrl": "https://www.geograph.org.uk/gridref/SJ8948",
+      "retrievedDate": "2026-12-18",
+      "verificationStatus": "unverified",
+      "evidenceConfidence": "unconfirmed",
+      "promotedRecordId": null,
+      "claims": [
+        "Geo-tagged photographic survey of OS 1km square SJ8948 covering Birches Head, Bucknall, and western Abbey Hulton."
+      ],
+      "dates": [
+        "2005",
+        "2025"
+      ],
+      "personalNames": [],
+      "placeNames": [
+        "Birches Head",
+        "Bucknall",
+        "Abbey Hulton"
+      ],
+      "localityTags": [
+        "Birches Head",
+        "Bucknall",
+        "Abbey Hulton"
+      ],
+      "citedPrimaryReferences": [
+        {
+          "repository": "Geograph Britain & Ireland",
+          "reference": "OS Grid SJ8948"
+        }
+      ],
+      "notes": "Quarantined photographic grid-square index."
+    },
+    {
+      "id": "lead_bbc_stoke_caldon_canal_breach",
+      "sourceCategory": "regional_article",
+      "sourceTitle": "BBC Stoke & Staffordshire — Caldon Canal Breach & Reopening",
+      "sourceUrl": "https://news.bbc.co.uk/local/stoke/hi/people_and_places/nature/newsid_8796000/8796656.stm",
+      "retrievedDate": "2026-12-18",
+      "verificationStatus": "unverified",
+      "evidenceConfidence": "unconfirmed",
+      "promotedRecordId": null,
+      "claims": [
+        "Reports embankment breach remediation and reopening along the Caldon Canal in North Staffordshire."
+      ],
+      "dates": [
+        "2010"
+      ],
+      "personalNames": [],
+      "placeNames": [
+        "Caldon Canal",
+        "Stoke-on-Trent"
+      ],
+      "localityTags": [
+        "Caldon Canal",
+        "Milton"
+      ],
+      "citedPrimaryReferences": [
+        {
+          "repository": "BBC News Stoke & Staffordshire",
+          "reference": "newsid_8796656 (2010)"
+        }
+      ],
+      "notes": "Quarantined regional news article."
+    },
+    {
+      "id": "lead_bbc_stoke_caldon_bridge_2011",
+      "sourceCategory": "regional_article",
+      "sourceTitle": "BBC News Stoke & Staffordshire — Volunteer Conservation on 200-Year-Old Caldon Canal Bridge (2011)",
+      "sourceUrl": "https://www.bbc.co.uk/news/uk-england-stoke-staffordshire-12870885",
+      "retrievedDate": "2026-12-18",
+      "verificationStatus": "unverified",
+      "evidenceConfidence": "unconfirmed",
+      "promotedRecordId": null,
+      "claims": [
+        "Documents 26 March 2011 joint Caldon & Uttoxeter Canals Trust and British Waterways conservation repairs on a 200-year-old Caldon Canal bridge."
+      ],
+      "dates": [
+        "2011"
+      ],
+      "personalNames": [],
+      "placeNames": [
+        "Caldon Canal",
+        "Stoke-on-Trent"
+      ],
+      "localityTags": [
+        "Caldon Canal",
+        "Milton"
+      ],
+      "citedPrimaryReferences": [
+        {
+          "repository": "BBC News Stoke & Staffordshire",
+          "reference": "uk-england-stoke-staffordshire-12870885 (26 March 2011)"
+        }
+      ],
+      "notes": "Quarantined regional news article."
+    },
+    {
+      "id": "lead_bbc_stoke_carmountside_cemetery_2023",
+      "sourceCategory": "regional_article",
+      "sourceTitle": "BBC News Stoke & Staffordshire — Carmountside Cemetery Expansion on Leek Road (2023)",
+      "sourceUrl": "https://www.bbc.co.uk/news/uk-england-stoke-staffordshire-67122005",
+      "retrievedDate": "2026-12-18",
+      "verificationStatus": "unverified",
+      "evidenceConfidence": "unconfirmed",
+      "promotedRecordId": null,
+      "claims": [
+        "Reports Stoke-on-Trent City Council £850,000 expansion of Carmountside Cemetery on Leek Road adding 1,489 burial plots (16 October 2023)."
+      ],
+      "dates": [
+        "2023"
+      ],
+      "personalNames": [],
+      "placeNames": [
+        "Carmountside Cemetery",
+        "Leek Road",
+        "Carmountside"
+      ],
+      "localityTags": [
+        "Carmountside",
+        "Abbey Hulton",
+        "Milton"
+      ],
+      "citedPrimaryReferences": [
+        {
+          "repository": "BBC News Stoke & Staffordshire",
+          "reference": "uk-england-stoke-staffordshire-67122005 (16 October 2023)"
+        }
+      ],
+      "notes": "Quarantined regional news article."
+    },
+    {
+      "id": "lead_fred_hughes_hulton_abbey_excavations",
+      "sourceCategory": "regional_article",
+      "sourceTitle": "thepotteries.org — Fred Hughes Lost Roads 17: Hulton Abbey Excavations (1854, 1884, 1972–1994)",
+      "sourceUrl": "https://www.thepotteries.org/walks/lost_roads/17_hulton.htm",
+      "retrievedDate": "2026-12-18",
+      "verificationStatus": "unverified",
+      "evidenceConfidence": "unconfirmed",
+      "promotedRecordId": null,
+      "claims": [
+        "Summarises Charles Lynam 1884 plan, Klemperer and Boothroyd 1987–1994 excavations at Hulton Abbey, and the monastic track through Birches Head."
+      ],
+      "dates": [
+        "1854",
+        "1884",
+        "1972",
+        "1987",
+        "1994"
+      ],
+      "personalNames": [
+        "Fred Hughes",
+        "Charles Lynam"
+      ],
+      "placeNames": [
+        "Hulton Abbey",
+        "Abbey Hulton",
+        "Birches Head"
+      ],
+      "localityTags": [
+        "Abbey Hulton",
+        "Birches Head",
+        "Carmountside"
+      ],
+      "citedPrimaryReferences": [
+        {
+          "repository": "Potteries Museum & Art Gallery / The Sentinel",
+          "reference": "Fred Hughes Lost Roads 17; Hulton Abbey excavation archive"
+        }
+      ],
+      "notes": "Quarantined regional newspaper column archive."
+    },
+    {
+      "id": "lead_fred_hughes_rushton_monks_route",
+      "sourceCategory": "regional_article",
+      "sourceTitle": "thepotteries.org — Fred Hughes Lost Roads 19: Hulton Abbey Monks Route to Rushton",
+      "sourceUrl": "https://www.thepotteries.org/walks/lost_roads/19_rushton.htm",
+      "retrievedDate": "2026-12-18",
+      "verificationStatus": "unverified",
+      "evidenceConfidence": "unconfirmed",
+      "promotedRecordId": null,
+      "claims": [
+        "Traces the medieval monastic packhorse route running north from Hulton Abbey through Carmountside and Milton."
+      ],
+      "dates": [
+        "1223",
+        "1538"
+      ],
+      "personalNames": [
+        "Fred Hughes"
+      ],
+      "placeNames": [
+        "Hulton Abbey",
+        "Abbey Hulton",
+        "Carmountside",
+        "Milton",
+        "Rushton Grange"
+      ],
+      "localityTags": [
+        "Abbey Hulton",
+        "Carmountside",
+        "Milton"
+      ],
+      "citedPrimaryReferences": [
+        {
+          "repository": "The Sentinel / thepotteries.org",
+          "reference": "Fred Hughes Lost Roads 19"
+        }
+      ],
+      "notes": "Quarantined regional newspaper column archive."
+    },
+    {
+      "id": "lead_fred_hughes_ash_jack_hayes_milton",
+      "sourceCategory": "regional_article",
+      "sourceTitle": "thepotteries.org — Fred Hughes Lost Roads 7: Hulton Abbey Waste Land & Jack Hayes Lane, Milton",
+      "sourceUrl": "https://www.thepotteries.org/walks/lost_roads/7_ash.htm",
+      "retrievedDate": "2026-12-18",
+      "verificationStatus": "unverified",
+      "evidenceConfidence": "unconfirmed",
+      "promotedRecordId": null,
+      "claims": [
+        "Examines medieval Hulton Abbey waste land boundaries and Jack Hayes Lane near Milton and Foxley."
+      ],
+      "dates": [
+        "1223",
+        "1800s"
+      ],
+      "personalNames": [
+        "Fred Hughes"
+      ],
+      "placeNames": [
+        "Hulton Abbey",
+        "Milton",
+        "Foxley"
+      ],
+      "localityTags": [
+        "Abbey Hulton",
+        "Milton",
+        "Foxley"
+      ],
+      "citedPrimaryReferences": [
+        {
+          "repository": "The Sentinel / thepotteries.org",
+          "reference": "Fred Hughes Lost Roads 7"
+        }
+      ],
+      "notes": "Quarantined regional newspaper column archive."
+    },
+    {
+      "id": "lead_fred_hughes_city_limits_milton",
+      "sourceCategory": "regional_article",
+      "sourceTitle": "thepotteries.org — Fred Hughes City Limits 10: Milton Memories, Foxley Hotel & Bullers Works",
+      "sourceUrl": "https://www.thepotteries.org/city_limits/010.htm",
+      "retrievedDate": "2026-12-18",
+      "verificationStatus": "unverified",
+      "evidenceConfidence": "unconfirmed",
+      "promotedRecordId": null,
+      "claims": [
+        "Archives Fred Hughes column on Milton social geography along Leek Road, Foxley Hotel landlord records, Bullers works, and postwar housing growth."
+      ],
+      "dates": [
+        "1920",
+        "1950s"
+      ],
+      "personalNames": [
+        "Fred Hughes"
+      ],
+      "placeNames": [
+        "Milton",
+        "Leek Road",
+        "Foxley Hotel",
+        "Foxley"
+      ],
+      "localityTags": [
+        "Milton",
+        "Foxley",
+        "Caldon Canal"
+      ],
+      "citedPrimaryReferences": [
+        {
+          "repository": "The Sentinel / thepotteries.org",
+          "reference": "Fred Hughes City Limits 10"
+        }
+      ],
+      "notes": "Quarantined regional newspaper column archive."
+    },
+    {
+      "id": "lead_fred_hughes_city_limits_birches_head",
+      "sourceCategory": "regional_article",
+      "sourceTitle": "thepotteries.org — Fred Hughes City Limits 12: Birches Head & Bucknall Road (1829)",
+      "sourceUrl": "https://www.thepotteries.org/city_limits/012.htm",
+      "retrievedDate": "2026-12-18",
+      "verificationStatus": "unverified",
+      "evidenceConfidence": "unconfirmed",
+      "promotedRecordId": null,
+      "claims": [
+        "Traces Birches Head and Bucknall Road turnpike development from 1829 onwards."
+      ],
+      "dates": [
+        "1829",
+        "1900s"
+      ],
+      "personalNames": [
+        "Fred Hughes"
+      ],
+      "placeNames": [
+        "Birches Head",
+        "Bucknall",
+        "Bucknall Road"
+      ],
+      "localityTags": [
+        "Birches Head",
+        "Bucknall"
+      ],
+      "citedPrimaryReferences": [
+        {
+          "repository": "The Sentinel / thepotteries.org",
+          "reference": "Fred Hughes City Limits 12"
+        }
+      ],
+      "notes": "Quarantined regional newspaper column archive."
+    },
+    {
+      "id": "lead_fred_hughes_city_limits_bagnall_bucknall",
+      "sourceCategory": "regional_article",
+      "sourceTitle": "thepotteries.org — Fred Hughes City Limits 24: Bagnall & Bucknall-cum-Bagnall",
+      "sourceUrl": "https://www.thepotteries.org/city_limits/024.htm",
+      "retrievedDate": "2026-12-18",
+      "verificationStatus": "unverified",
+      "evidenceConfidence": "unconfirmed",
+      "promotedRecordId": null,
+      "claims": [
+        "Explores the historic ecclesiastical and rural parish ties between Bucknall and Bagnall."
+      ],
+      "dates": [
+        "1807",
+        "1856"
+      ],
+      "personalNames": [
+        "Fred Hughes"
+      ],
+      "placeNames": [
+        "Bagnall",
+        "Bucknall"
+      ],
+      "localityTags": [
+        "Bucknall"
+      ],
+      "citedPrimaryReferences": [
+        {
+          "repository": "The Sentinel / thepotteries.org",
+          "reference": "Fred Hughes City Limits 24"
+        }
+      ],
+      "notes": "Quarantined regional newspaper column archive."
     }
   ]
 }
