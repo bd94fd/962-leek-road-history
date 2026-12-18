@@ -3327,6 +3327,37 @@
       ],
       "transcriptionText": "Digitized 1845 Bucknall & Bagnall tithe map exhibition (Past Track 21355, B/A/15/420, 25 KB apportionment transcript) paired with Staffordshire Name Indexes plot-level entry for Plot 823 (John James / Joseph Wilshaw, 16 perches). Visually inspected pages 236–237 of White's 1851 directory (Past Track 21375) confirm 1841 population counts — Bucknall 638, Bagnall 374, Eaves 382, Ubberley 214 (total 1,608) — alongside local trades and inns.",
       "notes": "Links digitized Past Track 1845 tithe and 1851 directory scans directly to existing TNA tithe and Internet Archive directory records."
+    },
+    {
+      "id": "rec-stoke-caldon-canal-caa-2012",
+      "recordType": "archive_slot",
+      "repositoryCode": "PLANNING",
+      "archiveReference": "Stoke-on-Trent City Council, Caldon Canal Conservation Area Review (March 2012), Sections 12–13, pp. 48–58",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "Stoke-on-Trent City Council, The Caldon Canal Conservation Area Review (March 2012, Sections 12–13: Northwood, Birches Head & Sneyd Green, pp. 48–58).",
+      "sourceUrl": "https://www.stoke.gov.uk/download/downloads/id/437/caldon_canal_conservation_area_appraisal.pdf",
+      "sourceIds": [
+        "stoke_caldon_canal_caa_2012",
+        "planning_caldon_conservation_21"
+      ],
+      "transcriptionText": "Secondary council heritage appraisal (March 2012, Sections 12–13, pp. 48–58) synthesising wider Caldon Canal corridor history across Northwood, Birches Head, Sneyd Green, and Foxley Bridge: 1931–1938 municipal and Sutton Dwelling Trust housing growth at Abbey Hulton; 1951 Keele/Sneyd sale of Abbey Farm, Mill Farm (corn milling until at least 1924, potters' materials into the 1930s), and Birches Head Farm (citing Greenslade 1963, p. 249); Josiah Hardman's oil and chemical works at Foxley Bridge (1867–1940, citing Greenslade 1963, p. 252); a c.1880–c.1913 vitriol manufactory; and the British Aluminium Company rolling mill (PRN 30831, operating by 1900–1960 before conversion to a Johnson Brothers pottery packing house, cleared by 1994).",
+      "notes": "Explicitly classified as a secondary council heritage synthesis for the wider Caldon Canal corridor; does not identify 962 Leek Road or overlap the Saw Mills conveyances."
+    },
+    {
+      "id": "rec-pasttrack-38852-pool-house-farm-1964",
+      "recordType": "archive_slot",
+      "repositoryCode": "PASTTRACK",
+      "archiveReference": "Staffordshire Past Track 38852 (SD1480/188-04, October 1964)",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "Staffordshire Past Track ResourceID 38852 (SD1480/188-04) — Pool House Farm, Bucknall (October 1964, Bert Bentley).",
+      "sourceUrl": "https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=38852",
+      "sourceIds": [
+        "pasttrack_38852"
+      ],
+      "transcriptionText": "October 1964 Bert Bentley photograph and Past Track catalogue entry for Pool House Farm, Bucknall (SD1480/188-04), located near the bottom of Broughton Road just north of Causley Brook with Bucknall Station and sawmills behind. The catalogue records that mains water, electricity, and telephone were first connected to Pool House Farm in 1956 (scoped strictly to the farmhouse) and quotes John Ward's 1843 History of the Borough of Stoke-upon-Trent regarding the adjacent Ivy House Papermill reservoir and 36-yard-deep well.",
+      "notes": "Wider Bucknall corridor record; the 1956 utility connection applies strictly to Pool House Farm and the Ward (1843) quotation is attributed to the Past Track catalogue description pending direct inspection of Ward's original text. Does not identify 962 Leek Road or overlap the Saw Mills conveyances."
     }
   ],
   "followUpTasks": [

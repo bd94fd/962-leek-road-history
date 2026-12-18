@@ -1,5 +1,6 @@
 import {
   AlertTriangle,
+  Bookmark,
   Check,
   ChevronDown,
   ChevronLeft,
@@ -27,6 +28,8 @@ import {
   useState,
 } from 'react';
 import { findComparisonForFile } from '../data/comparisonPairs';
+import { GALLERY_BY_FILE } from '../data/galleryData';
+import { LANDMARK_INDEX_BY_ID } from '../data/landmarkIndex';
 import type { GalleryItem } from '../data/types';
 import {
   type CitationStyle,
@@ -46,6 +49,7 @@ import {
   type LightboxPan,
   stepLightboxZoom,
 } from '../utils/lightboxViewport';
+import { useSavedCollection } from '../utils/savedCollection';
 import { CopyActionButton } from './CopyActionButton';
 import { buildAvifSrcSet, buildWebpSrcSet, ResponsivePicture } from './ResponsivePicture';
 
@@ -680,12 +684,41 @@ export const LightboxModal = memo(function LightboxModal({
     }
   }, [item?.file]);
 
+  const { isPlateSaved, togglePlate } = useSavedCollection();
+  const landmarkId = item ? (LANDMARK_BY_GALLERY_FILE.get(item.file) ?? null) : null;
+  const siblingPlates = useMemo(() => {
+    if (!landmarkId) return [];
+    const landmark = LANDMARK_INDEX_BY_ID.get(landmarkId);
+    if (!landmark) return [];
+    const files: string[] = [];
+    const seen = new Set<string>();
+    if (landmark.imageFile && !seen.has(landmark.imageFile)) {
+      seen.add(landmark.imageFile);
+      files.push(landmark.imageFile);
+    }
+    if (landmark.secondaryImageFiles) {
+      for (const secondary of landmark.secondaryImageFiles) {
+        if (secondary && !seen.has(secondary)) {
+          seen.add(secondary);
+          files.push(secondary);
+        }
+      }
+    }
+    if (files.length < 2) return [];
+    const resolved: GalleryItem[] = [];
+    for (const file of files) {
+      const entry = GALLERY_BY_FILE.get(file);
+      if (entry) resolved.push(entry);
+    }
+    return resolved.length >= 2 ? resolved : [];
+  }, [landmarkId]);
+
   if (!item) return null;
 
+  const isSaved = isPlateSaved(item.file);
   const isImageFailed = failedFile === item.file;
   const downloadUrl = getLightboxDownloadUrl(item);
   const downloadFilename = getLightboxDownloadFilename(item);
-  const landmarkId = LANDMARK_BY_GALLERY_FILE.get(item.file) ?? null;
   const comparisonPair = findComparisonForFile(item.file) ?? null;
   const detailsVisible = !isMobileViewport || mobileDetailsOpen;
 
@@ -774,6 +807,20 @@ export const LightboxModal = memo(function LightboxModal({
 
             {!isMobileViewport && (
               <>
+                <button
+                  type="button"
+                  aria-pressed={isSaved}
+                  onClick={() => togglePlate(item.file)}
+                  className={`inline-flex items-center justify-center gap-1.5 px-2 sm:px-2.5 py-2 min-w-[44px] min-h-[44px] sm:min-w-[36px] sm:min-h-[36px] rounded text-xs font-mono-ref cursor-pointer transition-colors ${
+                    isSaved
+                      ? 'bg-potteries-brick text-white'
+                      : 'text-paper-bg bg-white/10 hover:bg-white/20'
+                  }`}
+                >
+                  <Bookmark className="w-4 h-4" aria-hidden="true" />
+                  <span className="hidden sm:inline">{isSaved ? 'Saved' : 'Save'}</span>
+                </button>
+
                 <a
                   href={downloadUrl}
                   download={downloadFilename}
@@ -1038,6 +1085,19 @@ export const LightboxModal = memo(function LightboxModal({
             </dl>
             {isMobileViewport && (
               <div data-testid="lightbox-mobile-actions" className="flex items-center gap-2 pt-1">
+                <button
+                  type="button"
+                  aria-pressed={isSaved}
+                  onClick={() => togglePlate(item.file)}
+                  className={`flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 min-h-[44px] rounded-lg text-xs font-mono-ref cursor-pointer transition-colors ${
+                    isSaved
+                      ? 'bg-potteries-brick text-white'
+                      : 'text-paper-bg bg-white/10 hover:bg-white/20'
+                  }`}
+                >
+                  <Bookmark className="w-4 h-4" aria-hidden="true" />
+                  <span>{isSaved ? 'Saved' : 'Save'}</span>
+                </button>
                 <a
                   href={downloadUrl}
                   download={downloadFilename}
@@ -1154,6 +1214,65 @@ export const LightboxModal = memo(function LightboxModal({
                     : 'Alt + / - Zoom · Esc Close'}
               </span>
             </div>
+
+            {siblingPlates.length >= 2 && (
+              <div
+                data-testid="lightbox-sibling-strip"
+                className="pt-2 border-t border-white/15 space-y-1.5"
+              >
+                <p className="text-[11px] font-mono-ref uppercase tracking-wider text-border-hairline">
+                  More plates at this location ({siblingPlates.length})
+                </p>
+                <ul
+                  aria-label="More plates at this location"
+                  className="flex items-stretch gap-2 overflow-x-auto pb-1 list-none m-0 p-0"
+                >
+                  {siblingPlates.map((sibling) => {
+                    const isCurrent = sibling.file === item.file;
+                    return (
+                      <li key={sibling.file} className="shrink-0">
+                        <button
+                          type="button"
+                          aria-current={isCurrent ? 'true' : undefined}
+                          onClick={() => {
+                            if (!isCurrent) {
+                              onNavigate?.(sibling);
+                            }
+                          }}
+                          className={`flex items-center gap-2 p-1.5 min-h-[44px] w-48 rounded-lg border text-left transition-colors cursor-pointer ${
+                            isCurrent
+                              ? 'bg-potteries-brick/25 border-potteries-brick text-white'
+                              : 'bg-white/5 border-white/15 text-paper-bg hover:bg-white/15 hover:border-white/35'
+                          }`}
+                        >
+                          <span className="w-12 h-9 rounded overflow-hidden bg-black shrink-0 block">
+                            <ResponsivePicture
+                              file={sibling.file}
+                              alt={sibling.alt}
+                              variant={sibling.variant}
+                              mode="thumbnail"
+                              sizes="48px"
+                              width={48}
+                              height={36}
+                              loading="lazy"
+                              className="w-full h-full object-cover"
+                            />
+                          </span>
+                          <span className="min-w-0 flex-1">
+                            <span className="block text-[10px] font-mono-ref text-[#F4D39E] truncate">
+                              {sibling.date}
+                            </span>
+                            <span className="block text-[11px] leading-tight line-clamp-2">
+                              {sibling.caption}
+                            </span>
+                          </span>
+                        </button>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </div>
+            )}
           </div>
 
           <div className="sr-only" aria-live="polite" role="status">

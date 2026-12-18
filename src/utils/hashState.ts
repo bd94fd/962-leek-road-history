@@ -50,6 +50,8 @@ export type HashPinFilter =
 export type HashWalkingTrailId = 'trains-canal' | 'coal-mills-secrets' | 'abbey-village';
 export type HashWalkProximity = 'all' | 'doorstep' | 'short' | 'adventure';
 export type HashGallerySort = 'archive' | 'date-asc' | 'date-desc' | 'caption-asc';
+export type HashGalleryViewMode = 'grid' | 'map';
+export type HashImageCompareMode = 'wipe' | 'fade' | 'side-by-side' | 'toggle';
 export type HashLicenceTier = 'All' | 'open' | 'public-domain' | 'private';
 export type HashTimelineEra = 'All' | TimelineEvent['era'];
 export type HashGalleryEra =
@@ -154,6 +156,13 @@ const VALID_GALLERY_SORTS: readonly HashGallerySort[] = [
   'date-asc',
   'date-desc',
   'caption-asc',
+];
+const VALID_GALLERY_VIEW_MODES: readonly HashGalleryViewMode[] = ['grid', 'map'];
+const VALID_IMAGE_COMPARE_MODES: readonly HashImageCompareMode[] = [
+  'wipe',
+  'fade',
+  'side-by-side',
+  'toggle',
 ];
 const VALID_LICENCE_TIERS: readonly HashLicenceTier[] = ['All', 'open', 'public-domain', 'private'];
 export const DEFAULT_HISTORIC_OPACITY = 65;
@@ -300,6 +309,11 @@ export interface ArchiveUrlState {
   bay?: string | null;
   era?: HashEra;
   compare?: string | null;
+  cmode?: HashImageCompareMode;
+  cb?: number;
+  ca?: number;
+  gview?: HashGalleryViewMode;
+  col?: string | null;
   sort?: HashGallerySort;
   lic?: HashLicenceTier;
   geo?: boolean;
@@ -621,6 +635,11 @@ export function parseHashStateWithDiagnostics(
   const rawBay = params.get('bay') ?? params.get('house');
   const rawEra = params.get('era');
   const rawCompare = params.get('compare');
+  const rawCmode = params.get('cmode');
+  const rawCb = params.get('cb');
+  const rawCa = params.get('ca');
+  const rawGview = params.get('gview');
+  const rawCol = params.get('col');
   const rawSort = params.get('sort');
   const rawLic = params.get('lic');
   const rawGeo = params.get('geo');
@@ -676,6 +695,37 @@ export function parseHashStateWithDiagnostics(
     } else {
       diagnostics.push({ kind: 'invalid_compare', param: 'compare', rawValue: trimmedCompare });
     }
+  }
+
+  if (
+    state.compare &&
+    rawCmode &&
+    (VALID_IMAGE_COMPARE_MODES as readonly string[]).includes(rawCmode.trim()) &&
+    rawCmode.trim() !== 'wipe'
+  ) {
+    state.cmode = rawCmode.trim() as HashImageCompareMode;
+  }
+  if (state.compare && rawCb !== null && /^\d+$/.test(rawCb.trim())) {
+    const parsedCb = Number(rawCb.trim());
+    if (Number.isSafeInteger(parsedCb) && parsedCb > 0) {
+      state.cb = parsedCb;
+    }
+  }
+  if (state.compare && rawCa !== null && /^\d+$/.test(rawCa.trim())) {
+    const parsedCa = Number(rawCa.trim());
+    if (Number.isSafeInteger(parsedCa) && parsedCa > 0) {
+      state.ca = parsedCa;
+    }
+  }
+  if (
+    rawGview &&
+    (VALID_GALLERY_VIEW_MODES as readonly string[]).includes(rawGview.trim()) &&
+    rawGview.trim() !== 'grid'
+  ) {
+    state.gview = rawGview.trim() as HashGalleryViewMode;
+  }
+  if (rawCol && rawCol.trim().length > 0) {
+    state.col = rawCol.trim();
   }
 
   if (
@@ -771,6 +821,23 @@ export function buildHashState(state: ArchiveUrlState): string {
       ? state.walk
       : null;
   const compare = state.tab === 'gallery' && state.compare?.trim() ? state.compare.trim() : null;
+  const cmode =
+    compare &&
+    state.cmode &&
+    state.cmode !== 'wipe' &&
+    (VALID_IMAGE_COMPARE_MODES as readonly string[]).includes(state.cmode)
+      ? state.cmode
+      : null;
+  const cb =
+    compare && typeof state.cb === 'number' && Number.isInteger(state.cb) && state.cb > 0
+      ? String(state.cb)
+      : null;
+  const ca =
+    compare && typeof state.ca === 'number' && Number.isInteger(state.ca) && state.ca > 0
+      ? String(state.ca)
+      : null;
+  const gview = state.tab === 'gallery' && !compare && state.gview === 'map' ? 'map' : null;
+  const col = state.col?.trim() ? state.col.trim() : null;
   const sort =
     state.tab === 'gallery' && state.sort && state.sort !== 'archive' ? state.sort : null;
   const lic = state.tab === 'gallery' && state.lic && state.lic !== 'All' ? state.lic : null;
@@ -833,6 +900,11 @@ export function buildHashState(state: ArchiveUrlState): string {
     bay ||
     era ||
     compare ||
+    cmode ||
+    cb ||
+    ca ||
+    gview ||
+    col ||
     sort ||
     lic ||
     geo ||
@@ -855,6 +927,21 @@ export function buildHashState(state: ArchiveUrlState): string {
   }
   if (compare) {
     params.set('compare', compare);
+  }
+  if (cmode) {
+    params.set('cmode', cmode);
+  }
+  if (cb) {
+    params.set('cb', cb);
+  }
+  if (ca) {
+    params.set('ca', ca);
+  }
+  if (gview) {
+    params.set('gview', gview);
+  }
+  if (col) {
+    params.set('col', col);
   }
   if (sort) {
     params.set('sort', sort);

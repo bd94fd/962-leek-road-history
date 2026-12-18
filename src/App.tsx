@@ -1,4 +1,13 @@
-import { Clock, Compass, Home, Image as ImageIcon, Map as MapIcon, Search, X } from 'lucide-react';
+import {
+  Bookmark,
+  Clock,
+  Compass,
+  Home,
+  Image as ImageIcon,
+  Map as MapIcon,
+  Search,
+  X,
+} from 'lucide-react';
 import { Suspense, useCallback, useEffect, useMemo, useReducer, useRef, useState } from 'react';
 import { AccessibleTabList } from './components/AccessibleTabList';
 import { ArchiveSearch } from './components/ArchiveSearch';
@@ -26,6 +35,8 @@ import {
   type HashEra,
   type HashGalleryEra,
   type HashGallerySort,
+  type HashGalleryViewMode,
+  type HashImageCompareMode,
   type HashLicenceTier,
   type HashTimelineEra,
   type HashWalkProximity,
@@ -44,9 +55,12 @@ import { isEditableTarget, isGlobalSearchShortcut } from './utils/keyboardShortc
 import { loadAllSources } from './utils/lazySources';
 import { prefersReducedMotion } from './utils/motion';
 import { useOnlineStatus } from './utils/offlineTrails';
+import { getSourceRecordId } from './utils/recordIds';
 import { createRetryableLazy } from './utils/retryableLazy';
+import { useSavedCollection } from './utils/savedCollection';
 
 const loadHouseSubNav = () => import('./components/HouseSubNav');
+const loadSavedCollectionDrawer = () => import('./components/SavedCollectionDrawer');
 const loadPrintDossierView = () => import('./components/PrintDossierView');
 const loadLightboxModal = () => import('./components/LightboxModal');
 const loadStoryReaderModal = () => import('./components/StoryReaderModal');
@@ -76,6 +90,7 @@ export const PRINT_TAB_LOADERS = [
 ] as const;
 
 const houseSubNavLazy = createRetryableLazy(loadHouseSubNav);
+const savedCollectionDrawerLazy = createRetryableLazy(loadSavedCollectionDrawer);
 const printDossierViewLazy = createRetryableLazy(loadPrintDossierView);
 const lightboxLazy = createRetryableLazy(loadLightboxModal);
 const storyReaderLazy = createRetryableLazy(loadStoryReaderModal);
@@ -241,6 +256,11 @@ interface CanonicalUrlState {
   trail: WalkingAdventureId | null;
   walk: HashWalkProximity;
   compare: string | null;
+  cmode: HashImageCompareMode;
+  cb: number;
+  ca: number;
+  gview: HashGalleryViewMode;
+  col: string | null;
   sort: HashGallerySort;
   lic: HashLicenceTier;
   geo: boolean;
@@ -262,6 +282,11 @@ function normalizeUrlState(parsed: ArchiveUrlState): CanonicalUrlState {
     trail: parsed.trail ?? null,
     walk: parsed.walk ?? 'all',
     compare: parsed.compare ?? null,
+    cmode: parsed.cmode ?? 'wipe',
+    cb: parsed.cb ?? 0,
+    ca: parsed.ca ?? 0,
+    gview: parsed.gview ?? 'grid',
+    col: parsed.col ?? null,
     sort: parsed.sort ?? 'archive',
     lic: parsed.lic ?? 'All',
     geo: Boolean(parsed.geo),
@@ -307,6 +332,11 @@ export default function App() {
     tab: activeTab,
     cat: galleryCategory,
     compare: galleryComparePairId,
+    cmode: galleryCompareMode,
+    cb: galleryCompareBeforeIdx,
+    ca: galleryCompareAfterIdx,
+    gview: galleryViewMode,
+    col: sharedColParam,
     sort: gallerySort,
     lic: galleryLicence,
     geo: galleryGeoOnly,
@@ -320,6 +350,15 @@ export default function App() {
     item: focusedItemId,
     q: sectionQuery,
   } = urlState;
+  const { totalCount: savedCollectionCount } = useSavedCollection();
+  const [collectionDrawerOpen, setCollectionDrawerOpen] = useState(() =>
+    Boolean(initialUrlState.col)
+  );
+  useEffect(() => {
+    if (sharedColParam) {
+      setCollectionDrawerOpen(true);
+    }
+  }, [sharedColParam]);
   const timelineEra: HashTimelineEra = isHashTimelineEra(rawEra) ? rawEra : 'All';
   const galleryEra: HashGalleryEra = isHashGalleryEra(rawEra) ? rawEra : 'All';
   const activeMapTrailId: WalkingAdventureId | null = mapParams.trail ?? null;
@@ -371,6 +410,7 @@ export default function App() {
   }, []);
 
   const HouseSubNav = houseSubNavLazy.getComponent();
+  const SavedCollectionDrawer = savedCollectionDrawerLazy.getComponent();
   const PrintDossierView = printDossierViewLazy.getComponent();
   const LightboxModal = lightboxLazy.getComponent();
   const StoryReaderModal = storyReaderLazy.getComponent();
@@ -1464,12 +1504,89 @@ export default function App() {
       commitUrlState(
         {
           compare: pairId,
+          cmode: pairId ? urlStateRef.current.cmode : 'wipe',
+          cb: 0,
+          ca: 0,
           img: lightboxState?.item.file ?? null,
         },
         'push'
       );
     },
     [lightboxState, commitUrlState]
+  );
+
+  const handleGalleryCompareModeChange = useCallback(
+    (cmode: HashImageCompareMode) => {
+      commitUrlState(
+        {
+          cmode,
+          img: lightboxState?.item.file ?? null,
+        },
+        'replace'
+      );
+    },
+    [lightboxState, commitUrlState]
+  );
+
+  const handleGalleryCompareBeforeIndexChange = useCallback(
+    (cb: number) => {
+      commitUrlState(
+        {
+          cb: Math.max(0, Math.floor(cb)),
+          img: lightboxState?.item.file ?? null,
+        },
+        'replace'
+      );
+    },
+    [lightboxState, commitUrlState]
+  );
+
+  const handleGalleryCompareAfterIndexChange = useCallback(
+    (ca: number) => {
+      commitUrlState(
+        {
+          ca: Math.max(0, Math.floor(ca)),
+          img: lightboxState?.item.file ?? null,
+        },
+        'replace'
+      );
+    },
+    [lightboxState, commitUrlState]
+  );
+
+  const handleGalleryViewModeChange = useCallback(
+    (gview: HashGalleryViewMode) => {
+      commitUrlState(
+        {
+          gview,
+          img: lightboxState?.item.file ?? null,
+        },
+        'push'
+      );
+    },
+    [lightboxState, commitUrlState]
+  );
+
+  const handleDismissSharedCollectionPreview = useCallback(() => {
+    commitUrlState({ col: null }, 'replace');
+  }, [commitUrlState]);
+
+  const handleJumpToSavedSource = useCallback(
+    (sourceId: string) => {
+      setHasNavigatedTab(true);
+      setFocusRequestNonce((n) => n + 1);
+      commitUrlState(
+        {
+          tab: 'sources',
+          item: getSourceRecordId(sourceId),
+          img: null,
+          story: null,
+          q: null,
+        },
+        'push'
+      );
+    },
+    [commitUrlState]
   );
 
   const handleJumpToCompare = useCallback(
@@ -1481,6 +1598,9 @@ export default function App() {
         {
           tab: 'gallery',
           compare: pairId,
+          cmode: 'wipe',
+          cb: 0,
+          ca: 0,
           img: null,
           story: null,
           item: null,
@@ -1918,8 +2038,34 @@ export default function App() {
                   </h1>
                 </div>
 
-                {/* Mobile Compact Search Trigger */}
+                {/* Compact Saved Collection Tray Trigger + Mobile Search Trigger */}
                 <div className="flex items-center gap-1.5 shrink-0 md:order-3">
+                  <button
+                    type="button"
+                    data-testid="saved-collection-trigger"
+                    aria-expanded={collectionDrawerOpen}
+                    aria-label={`Open saved collection (${savedCollectionCount} saved)`}
+                    onClick={() => setCollectionDrawerOpen(true)}
+                    className={`print-hidden inline-flex items-center justify-center gap-1.5 px-3 min-w-[44px] min-h-[44px] md:min-h-[38px] rounded-full border text-xs font-semibold tabular-nums transition-colors cursor-pointer ${
+                      savedCollectionCount > 0 || sharedColParam
+                        ? 'bg-potteries-brick text-white border-potteries-brick hover:bg-potteries-brick-hover'
+                        : 'bg-paper-bg text-ink-primary border-control-border hover:bg-surface-muted'
+                    }`}
+                  >
+                    <Bookmark className="w-4 h-4 shrink-0" aria-hidden="true" />
+                    <span className="hidden sm:inline">Saved</span>
+                    <span
+                      data-testid="saved-collection-badge"
+                      className={`inline-flex items-center justify-center min-w-[20px] h-[20px] px-1.5 rounded-full text-[11px] tabular-nums font-semibold ${
+                        savedCollectionCount > 0 || sharedColParam
+                          ? 'bg-white/20 text-white'
+                          : 'bg-surface-muted text-ink-secondary'
+                      }`}
+                    >
+                      {savedCollectionCount}
+                    </span>
+                  </button>
+
                   <button
                     ref={mobileSearchToggleRef}
                     type="button"
@@ -2234,6 +2380,14 @@ export default function App() {
                               focusRequestNonce={focusRequestNonce}
                               comparePairId={galleryComparePairId}
                               onComparePairChange={handleGalleryCompareChange}
+                              compareMode={galleryCompareMode}
+                              onCompareModeChange={handleGalleryCompareModeChange}
+                              compareBeforeIndex={galleryCompareBeforeIdx}
+                              onCompareBeforeIndexChange={handleGalleryCompareBeforeIndexChange}
+                              compareAfterIndex={galleryCompareAfterIdx}
+                              onCompareAfterIndexChange={handleGalleryCompareAfterIndexChange}
+                              viewMode={galleryViewMode}
+                              onViewModeChange={handleGalleryViewModeChange}
                               sortOrder={gallerySort}
                               onSortOrderChange={handleGallerySortChange}
                               licenceTier={galleryLicence}
@@ -2374,6 +2528,37 @@ export default function App() {
                   onShowOnMap={handleJumpToMapLandmark}
                   onSelectImage={openLightbox}
                   isLightboxOpen={Boolean(lightboxState)}
+                />
+              </Suspense>
+            </TabErrorBoundary>
+          )}
+
+          {/* Slide-over Saved Collection Drawer (lazy-loaded on demand) */}
+          {collectionDrawerOpen && (
+            <TabErrorBoundary
+              resetKey={`saved-collection-${sharedColParam ?? 'local'}`}
+              title="Could not open saved collection"
+              retryLabel="Retry saved collection"
+              onRetry={() => handleRetryLazy(savedCollectionDrawerLazy)}
+              onClose={() => setCollectionDrawerOpen(false)}
+            >
+              <Suspense
+                key={`saved-collection-${lazyRetryTick}`}
+                fallback={
+                  <ModalLoadingFallback
+                    label="Loading saved collection…"
+                    onClose={() => setCollectionDrawerOpen(false)}
+                  />
+                }
+              >
+                <SavedCollectionDrawer
+                  open={collectionDrawerOpen}
+                  onClose={() => setCollectionDrawerOpen(false)}
+                  sharedColParam={sharedColParam}
+                  onDismissSharedPreview={handleDismissSharedCollectionPreview}
+                  onJumpToPlate={openSearchGalleryItem}
+                  onJumpToComparison={handleJumpToCompare}
+                  onJumpToSource={handleJumpToSavedSource}
                 />
               </Suspense>
             </TabErrorBoundary>

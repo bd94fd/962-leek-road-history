@@ -1,11 +1,16 @@
 import {
   ArrowLeftRight,
   Blend,
+  Bookmark,
+  Check,
+  ChevronDown,
   ChevronLeft,
   ChevronRight,
   Columns2,
   Expand,
+  Grid2x2,
   Layers,
+  Link2,
   MapPin,
   RotateCcw,
   SplitSquareHorizontal,
@@ -25,7 +30,9 @@ import {
 import { COMPARISON_PAIRS } from '../data/comparisonPairs';
 import { GALLERY_BY_FILE } from '../data/galleryData';
 import type { ComparisonPair, GalleryItem } from '../data/types';
+import { copyTextToClipboard } from '../utils/citationFormat';
 import { computeComparisonStageAspect, getDefaultPlateFit } from '../utils/comparisonFraming';
+import { buildHashState, type HashImageCompareMode } from '../utils/hashState';
 import {
   clampLightboxPan,
   clampLightboxScale,
@@ -34,11 +41,14 @@ import {
   type LightboxPan,
   stepLightboxZoom,
 } from '../utils/lightboxViewport';
+import { useSavedCollection } from '../utils/savedCollection';
+import { matchesQueryText, normalizeQuery } from '../utils/searchPredicates';
 import { CitationList } from './CitationList';
 import { PrintModeContext } from './PrintModeContext';
 import { ResponsivePicture } from './ResponsivePicture';
+import { SearchInput } from './SearchInput';
 
-type CompareMode = 'wipe' | 'fade' | 'side-by-side' | 'toggle';
+type CompareMode = HashImageCompareMode;
 type PlateFit = 'contain' | 'cover';
 
 interface ImageComparisonViewerProps {
@@ -46,6 +56,12 @@ interface ImageComparisonViewerProps {
   onSelectPair: (pairId: string) => void;
   onSelectImage?: (item: GalleryItem, contextItems: GalleryItem[]) => void;
   onJumpToMap?: (landmarkId: string) => void;
+  compareMode?: CompareMode;
+  onCompareModeChange?: (mode: CompareMode) => void;
+  beforeIndex?: number;
+  onBeforeIndexChange?: (index: number) => void;
+  afterIndex?: number;
+  onAfterIndexChange?: (index: number) => void;
 }
 
 const COMPARE_SIZES = '(min-width: 1200px) 1080px, (min-width: 768px) 90vw, 94vw';
@@ -56,13 +72,31 @@ function clampPercent(raw: number): number {
   return Math.max(0, Math.min(100, Math.round(raw)));
 }
 
+function resolvePlateAtIndex(
+  alternates: readonly string[],
+  fallbackFile: string,
+  idx?: number
+): string {
+  if (typeof idx === 'number' && Number.isInteger(idx) && idx >= 0 && idx < alternates.length) {
+    return alternates[idx];
+  }
+  return fallbackFile;
+}
+
 export default function ImageComparisonViewer({
   selectedPairId,
   onSelectPair,
   onSelectImage,
   onJumpToMap,
+  compareMode: controlledMode,
+  onCompareModeChange,
+  beforeIndex: controlledBeforeIndex,
+  onBeforeIndexChange,
+  afterIndex: controlledAfterIndex,
+  onAfterIndexChange,
 }: ImageComparisonViewerProps) {
   const isPrinting = useContext(PrintModeContext);
+  const { isComparisonSaved, toggleComparison } = useSavedCollection();
   const activeIndex = useMemo(() => {
     const idx = COMPARISON_PAIRS.findIndex((p) => p.id === selectedPairId);
     return Math.max(0, idx);
@@ -71,12 +105,67 @@ export default function ImageComparisonViewer({
   const activePair: ComparisonPair = COMPARISON_PAIRS[activeIndex] ?? COMPARISON_PAIRS[0];
   const totalPairs = COMPARISON_PAIRS.length;
 
-  const [mode, setMode] = useState<CompareMode>('wipe');
+  const beforeAlternates = useMemo(
+    () => activePair.alternates?.before ?? [activePair.beforeFile],
+    [activePair]
+  );
+  const afterAlternates = useMemo(
+    () => activePair.alternates?.after ?? [activePair.afterFile],
+    [activePair]
+  );
+
+  const [internalMode, setInternalMode] = useState<CompareMode>(controlledMode ?? 'wipe');
+  const mode: CompareMode = controlledMode ?? internalMode;
+  const setMode = useCallback(
+    (nextMode: CompareMode) => {
+      if (onCompareModeChange) {
+        onCompareModeChange(nextMode);
+      } else {
+        setInternalMode(nextMode);
+      }
+    },
+    [onCompareModeChange]
+  );
+
   const [sliderPos, setSliderPos] = useState(50);
   const [fadeOpacity, setFadeOpacity] = useState(50);
   const [showAfterInToggle, setShowAfterInToggle] = useState(false);
-  const [beforeFile, setBeforeFile] = useState(activePair.beforeFile);
-  const [afterFile, setAfterFile] = useState(activePair.afterFile);
+  const [internalBeforeFile, setInternalBeforeFile] = useState(() =>
+    resolvePlateAtIndex(beforeAlternates, activePair.beforeFile, controlledBeforeIndex)
+  );
+  const [internalAfterFile, setInternalAfterFile] = useState(() =>
+    resolvePlateAtIndex(afterAlternates, activePair.afterFile, controlledAfterIndex)
+  );
+  const beforeFile =
+    controlledBeforeIndex !== undefined
+      ? resolvePlateAtIndex(beforeAlternates, activePair.beforeFile, controlledBeforeIndex)
+      : internalBeforeFile;
+  const afterFile =
+    controlledAfterIndex !== undefined
+      ? resolvePlateAtIndex(afterAlternates, activePair.afterFile, controlledAfterIndex)
+      : internalAfterFile;
+
+  const setBeforeFile = useCallback(
+    (nextFile: string) => {
+      const idx = Math.max(0, beforeAlternates.indexOf(nextFile));
+      setInternalBeforeFile(nextFile);
+      onBeforeIndexChange?.(idx);
+    },
+    [beforeAlternates, onBeforeIndexChange]
+  );
+
+  const setAfterFile = useCallback(
+    (nextFile: string) => {
+      const idx = Math.max(0, afterAlternates.indexOf(nextFile));
+      setInternalAfterFile(nextFile);
+      onAfterIndexChange?.(idx);
+    },
+    [afterAlternates, onAfterIndexChange]
+  );
+
+  const [browserOpen, setBrowserOpen] = useState(false);
+  const [browserQuery, setBrowserQuery] = useState('');
+  const [copiedLink, setCopiedLink] = useState(false);
   const initialBeforeItem = GALLERY_BY_FILE.get(activePair.beforeFile);
   const initialAfterItem = GALLERY_BY_FILE.get(activePair.afterFile);
   const initialStageAspect = computeComparisonStageAspect(
@@ -166,8 +255,12 @@ export default function ImageComparisonViewer({
 
   useEffect(() => {
     cancelWipeRaf();
-    setBeforeFile(activePair.beforeFile);
-    setAfterFile(activePair.afterFile);
+    setInternalBeforeFile(
+      resolvePlateAtIndex(beforeAlternates, activePair.beforeFile, controlledBeforeIndex)
+    );
+    setInternalAfterFile(
+      resolvePlateAtIndex(afterAlternates, activePair.afterFile, controlledAfterIndex)
+    );
     setSliderPos(50);
     setFadeOpacity(50);
     pendingPercentRef.current = 50;
@@ -175,7 +268,16 @@ export default function ImageComparisonViewer({
     setShowAfterInToggle(false);
     setScale(LIGHTBOX_MIN_SCALE);
     setPan({ x: 0, y: 0 });
-  }, [activePair, applyWipeDomPercent, cancelWipeRaf]);
+    setCopiedLink(false);
+  }, [
+    activePair,
+    beforeAlternates,
+    afterAlternates,
+    controlledBeforeIndex,
+    controlledAfterIndex,
+    applyWipeDomPercent,
+    cancelWipeRaf,
+  ]);
 
   // Keep uncontrolled wipe DOM refs synced when state or mode changes externally
   useEffect(() => {
@@ -238,8 +340,40 @@ export default function ImageComparisonViewer({
 
   const plateFitClass = plateFit === 'contain' ? 'object-contain' : 'object-cover';
 
-  const beforeAlternates = activePair.alternates?.before ?? [activePair.beforeFile];
-  const afterAlternates = activePair.alternates?.after ?? [activePair.afterFile];
+  const filteredBrowserPairs = useMemo(() => {
+    const q = normalizeQuery(browserQuery);
+    if (!q) return COMPARISON_PAIRS;
+    return COMPARISON_PAIRS.filter((pair) =>
+      matchesQueryText(`${pair.title} ${pair.location} ${pair.notes}`, q)
+    );
+  }, [browserQuery]);
+
+  const handleCopyComparisonLink = useCallback(async () => {
+    const currentBeforeIdx = Math.max(0, beforeAlternates.indexOf(beforeFile));
+    const currentAfterIdx = Math.max(0, afterAlternates.indexOf(afterFile));
+    const hash = buildHashState({
+      tab: 'gallery',
+      cat: 'All',
+      img: null,
+      compare: activePair.id,
+      cmode: mode !== 'wipe' ? mode : undefined,
+      cb: currentBeforeIdx > 0 ? currentBeforeIdx : undefined,
+      ca: currentAfterIdx > 0 ? currentAfterIdx : undefined,
+    });
+    const base =
+      typeof window !== 'undefined'
+        ? `${window.location.origin}${window.location.pathname}${window.location.search}`
+        : '';
+    const ok = await copyTextToClipboard(`${base}${hash}`);
+    if (ok) {
+      setCopiedLink(true);
+      window.setTimeout(() => {
+        setCopiedLink(false);
+      }, 2000);
+    }
+  }, [activePair.id, mode, beforeAlternates, afterAlternates, beforeFile, afterFile]);
+
+  const isSaved = isComparisonSaved(activePair.id);
 
   const getStageDimensions = useCallback(() => {
     const el = mode === 'wipe' ? wipeStageRef.current : activeStageRef.current;
@@ -550,12 +684,12 @@ export default function ImageComparisonViewer({
           Then &amp; Now Location Comparisons ({activeIndex + 1} of {totalPairs})
         </h3>
 
-        <div className="print-hidden flex flex-col xl:flex-row xl:items-center xl:justify-between gap-2">
+        <div className="print-hidden flex flex-wrap items-center justify-between gap-2">
           {/* Inline Site Switcher Bar (Previous / Counter / Jump Select / Next) */}
           {/* biome-ignore lint/a11y/noStaticElementInteractions: ArrowLeft/ArrowRight site stepping on selector bar ignoring inputs */}
           <div
             onKeyDown={handleSelectorBarKeyDown}
-            className="flex items-center gap-1.5 min-w-0 xl:flex-1 xl:max-w-lg"
+            className="flex items-center gap-1.5 min-w-0 flex-1 basis-[360px] max-w-xl"
           >
             <button
               type="button"
@@ -582,7 +716,7 @@ export default function ImageComparisonViewer({
               id="comparison-site-select"
               value={activePair.id}
               onChange={(e) => onSelectPair(e.target.value)}
-              className="flex-1 min-w-0 min-h-[36px] px-2.5 py-1 rounded-xl bg-paper-bg border border-control-border text-xs font-semibold text-ink-primary cursor-pointer truncate"
+              className="flex-1 min-w-[160px] min-h-[36px] px-2.5 py-1 rounded-xl bg-paper-bg border border-control-border text-xs font-semibold text-ink-primary cursor-pointer truncate"
             >
               {COMPARISON_PAIRS.map((pair, idx) => (
                 <option key={pair.id} value={pair.id}>
@@ -727,9 +861,160 @@ export default function ImageComparisonViewer({
                   <ZoomIn className="w-3.5 h-3.5" aria-hidden="true" />
                 </button>
               </div>
+
+              <button
+                type="button"
+                aria-pressed={isSaved}
+                onClick={() => toggleComparison(activePair.id)}
+                className={`inline-flex items-center gap-1 px-2.5 py-1 min-h-[44px] sm:min-h-[34px] rounded-xl border text-xs font-semibold cursor-pointer transition-colors ${
+                  isSaved
+                    ? 'bg-potteries-brick text-white border-potteries-brick'
+                    : 'bg-paper-bg text-ink-primary border-control-border hover:bg-surface-muted'
+                }`}
+              >
+                <Bookmark className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                <span>{isSaved ? 'Saved' : 'Save'}</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => void handleCopyComparisonLink()}
+                className={`inline-flex items-center gap-1 px-2.5 py-1 min-h-[44px] sm:min-h-[34px] rounded-xl border text-xs font-semibold cursor-pointer transition-colors ${
+                  copiedLink
+                    ? 'bg-[#2B593F] text-white border-[#2B593F]'
+                    : 'bg-paper-bg text-ink-primary border-control-border hover:bg-surface-muted'
+                }`}
+              >
+                {copiedLink ? (
+                  <>
+                    <Check className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                    <span>Copied</span>
+                  </>
+                ) : (
+                  <>
+                    <Link2 className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                    <span>Copy link</span>
+                  </>
+                )}
+              </button>
+
+              <button
+                type="button"
+                aria-expanded={browserOpen}
+                aria-controls="comparison-site-browser"
+                onClick={() => setBrowserOpen((prev) => !prev)}
+                className={`inline-flex items-center gap-1 px-2.5 py-1 min-h-[44px] sm:min-h-[34px] rounded-xl border text-xs font-semibold cursor-pointer transition-colors ${
+                  browserOpen
+                    ? 'bg-blue-brick text-white border-blue-brick'
+                    : 'bg-paper-bg text-ink-primary border-control-border hover:bg-surface-muted'
+                }`}
+              >
+                <Grid2x2 className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                <span>Browse all {totalPairs} sites</span>
+                <ChevronDown
+                  className={`w-3.5 h-3.5 shrink-0 transition-transform ${
+                    browserOpen ? 'rotate-180' : ''
+                  }`}
+                  aria-hidden="true"
+                />
+              </button>
             </div>
           </div>
         </div>
+
+        {/* Collapsible Visual Site Browser Panel */}
+        {browserOpen && (
+          <div
+            id="comparison-site-browser"
+            data-testid="comparison-site-browser"
+            className="print-hidden mt-2.5 pt-2.5 border-t border-surface-muted space-y-2.5"
+          >
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <SearchInput
+                id="comparison-browser-search"
+                label="Filter comparison sites by title, location, or notes"
+                value={browserQuery}
+                onChange={setBrowserQuery}
+                placeholder={`Filter all ${totalPairs} sites…`}
+                clearLabel="Clear comparison site filter"
+                widthClass="flex-1 min-w-0 sm:max-w-sm"
+                variant="editorial"
+              />
+              <span className="text-xs font-mono-ref text-ink-secondary tabular-nums">
+                Showing {filteredBrowserPairs.length} of {totalPairs} sites
+              </span>
+            </div>
+
+            {filteredBrowserPairs.length === 0 ? (
+              <div className="rounded-xl bg-paper-bg border border-border-hairline p-4 text-center space-y-2">
+                <p className="text-xs text-ink-secondary">
+                  No comparison sites match &ldquo;{browserQuery}&rdquo;.
+                </p>
+                <button
+                  type="button"
+                  onClick={() => setBrowserQuery('')}
+                  className="inline-flex items-center justify-center px-3 py-1.5 min-h-[44px] sm:min-h-[34px] rounded-lg bg-white border border-control-border text-xs font-semibold text-potteries-brick hover:bg-surface-muted cursor-pointer"
+                >
+                  Reset site search
+                </button>
+              </div>
+            ) : (
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 max-h-80 overflow-y-auto pr-0.5">
+                {filteredBrowserPairs.map((pair) => {
+                  const pairIdx = COMPARISON_PAIRS.findIndex((p) => p.id === pair.id);
+                  const isCurrent = pair.id === activePair.id;
+                  const thumbItem = GALLERY_BY_FILE.get(pair.beforeFile);
+                  return (
+                    <button
+                      key={pair.id}
+                      type="button"
+                      aria-current={isCurrent ? 'true' : undefined}
+                      onClick={() => {
+                        onSelectPair(pair.id);
+                        if (
+                          typeof window !== 'undefined' &&
+                          typeof window.matchMedia === 'function' &&
+                          window.matchMedia('(max-width: 767px)').matches
+                        ) {
+                          setBrowserOpen(false);
+                        }
+                      }}
+                      className={`text-left flex items-start gap-2.5 p-2 min-h-[44px] rounded-xl border transition-colors cursor-pointer ${
+                        isCurrent
+                          ? 'bg-potteries-brick/10 border-potteries-brick ring-1 ring-potteries-brick'
+                          : 'bg-paper-bg/70 border-border-hairline hover:border-potteries-brick hover:bg-white'
+                      }`}
+                    >
+                      <span className="w-16 h-12 rounded-lg overflow-hidden bg-surface-muted shrink-0 block">
+                        {thumbItem ? (
+                          <ResponsivePicture
+                            file={thumbItem.file}
+                            alt={thumbItem.alt}
+                            variant={thumbItem.variant}
+                            mode="thumbnail"
+                            sizes="64px"
+                            width={64}
+                            height={48}
+                            loading="lazy"
+                            className="w-full h-full object-cover"
+                          />
+                        ) : null}
+                      </span>
+                      <span className="min-w-0 flex-1 space-y-0.5">
+                        <span className="block text-[10px] font-mono-ref font-semibold text-potteries-brick">
+                          #{pairIdx + 1} · {pair.location}
+                        </span>
+                        <span className="block text-xs font-semibold text-ink-primary line-clamp-2 leading-snug">
+                          {pair.title}
+                        </span>
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+            )}
+          </div>
+        )}
       </div>
 
       {/* Active Comparison Stage */}

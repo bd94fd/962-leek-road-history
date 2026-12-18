@@ -1099,8 +1099,8 @@ const RAW_MAP_LANDMARKS: readonly RawMapLandmark[] = [
     isCoreLandmark: false,
     era: 'October 1964',
     summary:
-      'October 1964 Bert Bentley survey photograph of Abbey Lane immediately north-east of Trent Terrace near the former Hanley & Bucknall Colliery ground (Past Track 38824).',
-    sourceIds: ['pasttrack_38889_38886', 'tna_sd4842_42_72'],
+      'October 1964 Bert Bentley survey photograph of Abbey Lane immediately north-east of Trent Terrace near the former Hanley & Bucknall Colliery ground (Past Track 38824). In the same October 1964 survey, Bert Bentley photographed Pool House Farm (Past Track 38852, SD1480/188-04) near the bottom of Broughton Road just north of Causley Brook with Bucknall Station and sawmills behind; the Past Track catalogue records water, electricity, and telephone first reaching that farmhouse in 1956 and quotes John Ward (1843) on the adjacent Ivy House Papermill reservoir and 36-yard-deep well (wider corridor context only; does not identify 962 Leek Road or overlap the Saw Mills conveyances).',
+    sourceIds: ['pasttrack_38889_38886', 'pasttrack_38852', 'tna_sd4842_42_72'],
   },
   {
     id: 'holdcroft-road-1964',
@@ -1591,7 +1591,7 @@ const RAW_MAP_LANDMARKS: readonly RawMapLandmark[] = [
     isCoreLandmark: false,
     era: '1820–1980 / 2013–2020',
     summary:
-      "Traces Birches Head from Hamilton Road copyhold deeds (Staffs RO D4452/1/29/1/1, 1820–1906) and No. 38 Hamilton Road 1910 Norwich Union fire insurance (D4452/1/29/1/2) through the 1930 Col. Ralph Sneyd conveyance on Birches Head Lane (D4452/4/12/5), Birches Head RC School files (TNA ED 21/16123, ED 21/39678, ED 161/13210), and St Matthew's parish creation (1932–1955 Gazette orders; Staffs RO D6671, B/C/12/8/5; Lambeth Palace ECE/11/7/88/5 and CC/ARCH/4/20/6, completed 1959). NHLE check confirms St Matthew's Church is unlisted; adjacent Caldon Canal Conservation Area Ref 21 skirts Birches Head.",
+      "Traces Birches Head from Hamilton Road copyhold deeds (Staffs RO D4452/1/29/1/1, 1820–1906) and No. 38 Hamilton Road 1910 Norwich Union fire insurance (D4452/1/29/1/2) through the 1930 Col. Ralph Sneyd conveyance on Birches Head Lane (D4452/4/12/5), Birches Head RC School files (TNA ED 21/16123, ED 21/39678, ED 161/13210), and St Matthew's parish creation (1932–1955 Gazette orders; Staffs RO D6671, B/C/12/8/5; Lambeth Palace ECE/11/7/88/5 and CC/ARCH/4/20/6, completed 1959). NHLE check confirms St Matthew's Church is unlisted; adjacent Caldon Canal Conservation Area Ref 21 skirts Birches Head, and Stoke-on-Trent City Council's March 2012 Conservation Area Review (Sections 12–13, pp. 48–58, secondary synthesis citing Greenslade 1963) summarises 1931–1938 Abbey Hulton municipal and Sutton Dwelling Trust housing growth and the 1951 Keele/Sneyd sale of Abbey Farm, Mill Farm, and Birches Head Farm (wider corridor context only; does not identify 962 Leek Road).",
     sourceIds: [
       'sro_d6671_birches_head_st_matthew',
       'lpl_ece_11_7_88_5',
@@ -1609,6 +1609,7 @@ const RAW_MAP_LANDMARKS: readonly RawMapLandmark[] = [
       'london_gazette_1952_birches_head_parish_39678',
       'london_gazette_1955_birches_head_40438',
       'planning_caldon_conservation_21',
+      'stoke_caldon_canal_caa_2012',
       'commons_geograph_3856888',
       'commons_geograph_3857134',
       'commons_geograph_3579074',
@@ -1703,10 +1704,11 @@ const RAW_MAP_LANDMARKS: readonly RawMapLandmark[] = [
     isCoreLandmark: false,
     era: '1801–2009',
     summary:
-      'Historic landmark at Foxley beside the upper Caldon Canal and Leek Road, anchored by the 1 September 1801 London Gazette notice for the Trent & Mersey Canal branch and Foxley-to-Knipersley railway (Issue 15403, p. 1077) and the early 19th-century Milton/Foxley Brook canal plan (Staffs RO D3191/1/4). Foxley Hall is not an NHLE listed building.',
+      "Historic landmark at Foxley beside the upper Caldon Canal and Leek Road, anchored by the 1 September 1801 London Gazette notice for the Trent & Mersey Canal branch and Foxley-to-Knipersley railway (Issue 15403, p. 1077) and the early 19th-century Milton/Foxley Brook canal plan (Staffs RO D3191/1/4). Stoke-on-Trent City Council's March 2012 Caldon Canal Conservation Area Review (Sections 12–13, pp. 48–58, secondary synthesis citing Greenslade 1963) further records Josiah Hardman's oil and chemical works at Foxley Bridge (1867–1940), a c.1880–c.1913 vitriol manufactory, and the British Aluminium Company rolling mill (PRN 30831, operating by 1900–1960 before conversion to a Johnson Brothers pottery packing house, cleared by 1994) — wider corridor context only, not 962 Leek Road or Saw Mills conveyances. Foxley Hall is not an NHLE listed building.",
     sourceIds: [
       'london_gazette_1801_foxley_canal_15403',
       'sro_d3191_1_4',
+      'stoke_caldon_canal_caa_2012',
       'commons_geograph_1415775',
     ],
   },

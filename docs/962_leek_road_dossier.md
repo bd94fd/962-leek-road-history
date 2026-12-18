@@ -1392,6 +1392,15 @@ From the full HM Land Registry Price Paid dataset for `ST1 6AT` (115 transaction
 
 ---
 
+## Wider Corridor Context (Caldon Canal Appraisal & Pool House Farm)
+
+Two verified wider-corridor records provide local landscape context around Birches Head, Foxley Bridge, and Bucknall without identifying 962 Leek Road or overlapping the Saw Mills conveyances:
+
+- **Caldon Canal Conservation Area Review (Stoke-on-Trent City Council, March 2012, Sections 12–13, pp. 48–58):** Secondary council heritage synthesis ([PDF](https://www.stoke.gov.uk/download/downloads/id/437/caldon_canal_conservation_area_appraisal.pdf)) summarising 1931–1938 municipal and Sutton Dwelling Trust housing growth at Abbey Hulton; the 1951 Keele/Sneyd sale of Abbey Farm, Mill Farm (corn milling until at least 1924, potters' materials into the 1930s), and Birches Head Farm (citing Greenslade 1963, p. 249); Josiah Hardman's oil and chemical works at Foxley Bridge (1867–1940, citing Greenslade 1963, p. 252); a c.1880–c.1913 vitriol manufactory; and the British Aluminium Company rolling mill (`PRN 30831`, operating by 1900–1960 before conversion to a Johnson Brothers pottery packing house, cleared by 1994).
+- **Pool House Farm, Bucknall (`Staffordshire Past Track 38852`, donor ref `SD1480/188-04`, Bert Bentley, October 1964):** Catalogue record ([Past Track 38852](https://www.search.staffspasttrack.org.uk/Details.aspx?&ResourceID=38852)) placing Pool House Farm near the bottom of Broughton Road just north of Causley Brook with Bucknall Station and sawmills behind, noting water, electricity, and telephone first reached that farmhouse in 1956 (scoped strictly to Pool House Farm) and quoting John Ward's 1843 *History of the Borough of Stoke-upon-Trent* on the adjacent Ivy House Papermill reservoir and 36-yard-deep well (attributed to the Past Track catalogue description pending direct inspection of Ward's original text).
+
+---
+
 ## Appendix: Open Verification Questions & Unverified Hypotheses (`unverified_hypothesis`)
 
 The following items are **unverified** and are retained here strictly as offline research leads rather than established facts:
