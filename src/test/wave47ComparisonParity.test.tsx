@@ -29,10 +29,12 @@ describe('Wave 47 — Before/After Comparison Viewer Parity & Wave 36–38 Cover
       />
     );
 
-    // Zoom in and move wipe slider to 72%
+    // Zoom in via More menu and move wipe slider to 72%
+    await user.click(screen.getByRole('button', { name: /^More$/i }));
     const zoomInBtn = screen.getByRole('button', { name: /Zoom in/i });
     await user.click(zoomInBtn);
     expect(screen.getByText('150%')).toBeTruthy();
+    await user.click(screen.getByRole('button', { name: /^More$/i }));
 
     const slider = screen.getByRole('slider') as HTMLInputElement;
     fireEvent.change(slider, { target: { value: '72' } });
@@ -67,7 +69,9 @@ describe('Wave 47 — Before/After Comparison Viewer Parity & Wave 36–38 Cover
         afterIndex={1}
       />
     );
+    await user.click(screen.getByRole('button', { name: /^More$/i }));
     expect(screen.getByText('150%')).toBeTruthy();
+    await user.click(screen.getByRole('button', { name: /^More$/i }));
     expect((screen.getByRole('slider') as HTMLInputElement).value).toBe('72');
 
     // Switch to a DIFFERENT pair -> zoom & slider MUST reset
@@ -84,7 +88,9 @@ describe('Wave 47 — Before/After Comparison Viewer Parity & Wave 36–38 Cover
         afterIndex={0}
       />
     );
+    await user.click(screen.getByRole('button', { name: /^More$/i }));
     expect(screen.getByText('100%')).toBeTruthy();
+    await user.click(screen.getByRole('button', { name: /^More$/i }));
     expect((screen.getByRole('slider') as HTMLInputElement).value).toBe('50');
   });
 
@@ -191,7 +197,7 @@ describe('Wave 47 — Before/After Comparison Viewer Parity & Wave 36–38 Cover
     );
   });
 
-  it('supports 2-finger pinch zoom, Home pan reset, and 44px mobile toolbar targets', () => {
+  it('supports 2-finger pinch zoom, Home pan reset, and 44px mobile toolbar targets', async () => {
     render(
       <ImageComparisonViewer
         selectedPairId={COMPARISON_PAIRS[0].id}
@@ -228,7 +234,10 @@ describe('Wave 47 — Before/After Comparison Viewer Parity & Wave 36–38 Cover
       ],
     });
     fireEvent.touchEnd(stage, { touches: [] });
+    const user = userEvent.setup();
+    await user.click(screen.getByRole('button', { name: /^More$/i }));
     expect(screen.getByText('200%')).toBeTruthy();
+    await user.click(screen.getByRole('button', { name: /^More$/i }));
 
     // Keyboard pan & Home reset on zoomed stage
     stage.focus();

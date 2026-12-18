@@ -6,6 +6,7 @@ interface TabErrorBoundaryProps {
   onClose?: () => void;
   title?: string;
   retryLabel?: string;
+  variant?: 'inline' | 'modal' | 'compact';
   children: ReactNode;
 }
 
@@ -47,12 +48,42 @@ export class TabErrorBoundary extends Component<TabErrorBoundaryProps, TabErrorB
         onClose,
         title = 'Unable to load archive section',
         retryLabel = 'Retry section',
+        variant = 'inline',
       } = this.props;
 
-      return (
+      if (variant === 'compact') {
+        return (
+          <div
+            role="alert"
+            className="print-hidden inline-flex flex-wrap items-center gap-2 rounded-xl bg-white border border-border-hairline shadow-card px-3 py-2 text-xs text-ink-primary"
+          >
+            <span className="font-semibold">{title}</span>
+            <button
+              type="button"
+              onClick={this.handleRetry}
+              className="inline-flex items-center px-2.5 py-1 min-h-[32px] rounded-lg font-semibold bg-potteries-brick text-white hover:bg-potteries-brick-hover transition-colors cursor-pointer"
+            >
+              {retryLabel}
+            </button>
+            {onClose && (
+              <button
+                type="button"
+                onClick={onClose}
+                className="inline-flex items-center px-2.5 py-1 min-h-[32px] rounded-lg font-semibold bg-paper-bg text-ink-primary border border-control-border hover:bg-surface-muted transition-colors cursor-pointer"
+              >
+                Close
+              </button>
+            )}
+          </div>
+        );
+      }
+
+      const content = (
         <section
           role="alert"
-          className="bg-white rounded-xl border border-border-hairline p-6 text-center space-y-3"
+          className={`print-hidden bg-white rounded-2xl border border-border-hairline shadow-card p-6 text-center space-y-3 ${
+            variant === 'modal' ? 'w-full max-w-md shadow-modal' : ''
+          }`}
         >
           <h2 className="text-xl font-bold text-ink-primary">{title}</h2>
           <p className="text-copy-secondary text-ink-secondary">
@@ -85,6 +116,16 @@ export class TabErrorBoundary extends Component<TabErrorBoundaryProps, TabErrorB
           </div>
         </section>
       );
+
+      if (variant === 'modal') {
+        return (
+          <div className="print-hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-ink-primary/65 backdrop-blur-xs">
+            {content}
+          </div>
+        );
+      }
+
+      return content;
     }
 
     return this.props.children;

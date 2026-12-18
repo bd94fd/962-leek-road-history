@@ -51,9 +51,7 @@ describe('962 Leek Road House History Archive — core shell, navigation & Explo
     expect(
       screen.getByRole('heading', { level: 1, name: /Bucknall & the Caldon Canal/i })
     ).toBeTruthy();
-    expect(
-      await screen.findByRole('heading', { level: 2, name: 'Executive Headline' })
-    ).toBeTruthy();
+    expect(await screen.findByRole('heading', { level: 2, name: 'Key Findings' })).toBeTruthy();
     expect(screen.getAllByText(/Nos\. 16–81/i).length).toBeGreaterThan(0);
 
     for (const fact of KEY_FACTS) {
@@ -141,7 +139,7 @@ describe('962 Leek Road House History Archive — core shell, navigation & Explo
       '/images/optimized/facade_966_964_962_leek_road.full.'
     );
     expect(must(webpSource, 'webpSource').getAttribute('sizes')).toBe(
-      '(min-width: 1024px) 600px, 100vw'
+      '(min-width: 1024px) 500px, 100vw'
     );
   });
 
@@ -171,9 +169,7 @@ describe('962 Leek Road House History Archive — core shell, navigation & Explo
     await user.keyboard('{End}');
     expect(document.activeElement).toBe(tabs[4]);
     expect(tabs[4].getAttribute('aria-selected')).toBe('true');
-    expect(
-      await screen.findByRole('heading', { level: 2, name: 'Executive Headline' })
-    ).toBeTruthy();
+    expect(await screen.findByRole('heading', { level: 2, name: 'Key Findings' })).toBeTruthy();
 
     await user.keyboard('{ArrowLeft}');
     expect(document.activeElement).toBe(tabs[3]);
@@ -208,9 +204,7 @@ describe('962 Leek Road House History Archive — core shell, navigation & Explo
     const user = userEvent.setup();
     render(<App />);
 
-    expect(
-      await screen.findByRole('heading', { level: 2, name: 'Executive Headline' })
-    ).toBeTruthy();
+    expect(await screen.findByRole('heading', { level: 2, name: 'Key Findings' })).toBeTruthy();
 
     const houseTablist = await screen.findByRole(
       'tablist',
@@ -777,9 +771,7 @@ describe('962 Leek Road House History Archive — core shell, navigation & Explo
 
     // Mobile bottom nav "House" opens Our House section cleanly
     await user.click(within(mobileNav).getByRole('button', { name: 'House' }));
-    expect(
-      await screen.findByRole('heading', { level: 2, name: 'Executive Headline' })
-    ).toBeTruthy();
+    expect(await screen.findByRole('heading', { level: 2, name: 'Key Findings' })).toBeTruthy();
   });
 
   it('preserves active tab and URL hash when activating Skip to main content or Back to top and ignores landmark hashchange', async () => {

@@ -27,7 +27,7 @@ import { ResponsivePicture } from './ResponsivePicture';
 import { SearchInput } from './SearchInput';
 import { SearchMatchBanner } from './SearchMatchBanner';
 
-const HERO_SIZES = '(min-width: 1024px) 600px, 100vw';
+const HERO_SIZES = '(min-width: 1024px) 500px, 100vw';
 const AUDIT_EVIDENCE_KEYS = ['audit_numbering', 'audit_os_sheet', 'audit_terrace_bays'] as const;
 const HERO_PRIMARY_FACT_LABELS = new Set([
   'Modern Address',
@@ -47,6 +47,8 @@ export interface OverviewTabProps {
   onQueryChange?: (query: string) => void;
   onClearFocus?: () => void;
   onReturnToSearch?: () => void;
+  onJumpToTerraceBay13?: () => void;
+  onJumpToChecklist?: () => void;
   isPrinting?: boolean;
 }
 
@@ -58,6 +60,8 @@ export default function OverviewTab({
   onQueryChange,
   onClearFocus,
   onReturnToSearch,
+  onJumpToTerraceBay13,
+  onJumpToChecklist,
   isPrinting = false,
 }: OverviewTabProps) {
   const overviewContainerRef = useRef<HTMLDivElement | null>(null);
@@ -265,7 +269,7 @@ export default function OverviewTab({
       {!(isFiltering && totalOverviewMatches === 0) && (
         <section className="bg-card-surface rounded-2xl border border-border-hairline overflow-hidden shadow-card">
           <div className="grid grid-cols-1 lg:grid-cols-12 lg:items-center">
-            <div className="lg:col-span-6 bg-[#1E242B] flex flex-col">
+            <div className="lg:col-span-5 bg-[#1E242B] flex flex-col">
               <button
                 type="button"
                 onClick={handleOpenHeroLightbox}
@@ -296,14 +300,12 @@ export default function OverviewTab({
               </div>
             </div>
 
-            <div className="lg:col-span-6 p-5 sm:p-6 lg:p-8 flex flex-col justify-center">
+            <div className="lg:col-span-7 p-5 sm:p-6 lg:p-8 flex flex-col justify-center space-y-4">
               <div>
                 <span className="inline-block text-micro-label font-mono-ref px-2.5 py-1 rounded bg-potteries-brick/10 text-potteries-brick border border-potteries-brick/15 mb-3">
                   Deep Historical Edition · Dec 2026
                 </span>
-                <h2 className="text-2xl sm:text-[1.65rem] font-semibold mb-2.5">
-                  Executive Headline
-                </h2>
+                <h2 className="text-2xl sm:text-[1.65rem] font-semibold mb-2.5">Key Findings</h2>
                 <p className="prose-measure text-ink-secondary">
                   The starting premise that <strong>962 Leek Road</strong> carried 900s numbering in
                   the 1939 Register is <strong>qualified / under review</strong> rather than
@@ -316,6 +318,37 @@ export default function OverviewTab({
                   (pending original calendar checks) also cite 900-series Leek Road entries.
                 </p>
               </div>
+
+              {!isPrinting && (onJumpToTerraceBay13 || onJumpToChecklist) && (
+                <div
+                  data-testid="overview-dossier-footer"
+                  className="print-hidden flex flex-wrap items-center justify-between gap-2.5 pt-3 border-t border-border-hairline"
+                >
+                  <span className="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-[#FDF6E7] text-[#7A5311] border border-[#E7D09D]">
+                    Qualified / Under Review
+                  </span>
+                  <div className="flex flex-wrap items-center gap-2">
+                    {onJumpToTerraceBay13 && (
+                      <button
+                        type="button"
+                        onClick={onJumpToTerraceBay13}
+                        className="inline-flex items-center px-3 py-1.5 min-h-[36px] rounded-lg text-xs font-semibold bg-paper-bg text-blue-brick border border-control-border hover:bg-surface-muted transition-colors cursor-pointer"
+                      >
+                        Terrace Bay 13
+                      </button>
+                    )}
+                    {onJumpToChecklist && (
+                      <button
+                        type="button"
+                        onClick={onJumpToChecklist}
+                        className="inline-flex items-center px-3 py-1.5 min-h-[36px] rounded-lg text-xs font-semibold bg-paper-bg text-blue-brick border border-control-border hover:bg-surface-muted transition-colors cursor-pointer"
+                      >
+                        Research Checklist
+                      </button>
+                    )}
+                  </div>
+                </div>
+              )}
             </div>
           </div>
 
@@ -436,7 +469,7 @@ export default function OverviewTab({
               >
                 <strong>Bedrock:</strong> Pennine Middle Coal Measures (mudstone, siltstone,
                 sandstone, 309.5–318 Ma) beneath Devensian glaciofluvial sand &amp; gravel and
-                nearby River Trent alluvium (BGS).
+                nearby River Trent alluvium (British Geological Survey).
               </p>
             )}
             {matchingContextIds.has('mining') && (
@@ -452,7 +485,8 @@ export default function OverviewTab({
                 <strong>Mining Remediation Authority (2026):</strong> No recorded mine entry at No.
                 962, but dense shafts lie east and west (Hanley &amp; Bucknall Colliery) and the
                 terrace sits in a narrow gap between bands of probable shallow workings. A{' '}
-                <strong>CON29M</strong> search is recommended before purchase or remortgage.
+                <strong>CON29M</strong> (official coal-mining conveyancing) search is recommended
+                before purchase or remortgage.
               </p>
             )}
             {matchingContextIds.has('flood-planning') && (

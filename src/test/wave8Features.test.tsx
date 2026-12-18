@@ -333,15 +333,17 @@ describe('Wave 8 UI components', () => {
     fireEvent.pointerUp(stage, { pointerId: 1, clientX: 300, clientY: 150 });
     expect(Number(slider.value)).toBe(75);
 
-    // Synced zoom controls work and reset back to 100%
+    // Synced zoom controls work inside More menu and reset back to 100%
+    await user.click(screen.getByRole('button', { name: /^More$/i }));
     await user.click(screen.getByRole('button', { name: 'Zoom in comparison' }));
     expect(screen.getByText('150%')).toBeTruthy();
     await user.click(screen.getByRole('button', { name: /reset comparison zoom/i }));
     expect(screen.getByText('100%')).toBeTruthy();
+    await user.click(screen.getByRole('button', { name: /^More$/i }));
 
     // Lightbox triggers work directly in Wipe mode
     await user.click(
-      screen.getByRole('button', { name: /Zoom Then.*open full-screen historic plate/i })
+      screen.getByRole('button', { name: /Full screen Then.*open full-screen historic plate/i })
     );
     expect(onSelectImage).toHaveBeenCalledTimes(1);
 
@@ -485,8 +487,11 @@ describe('Wave 8 UI components', () => {
       ).toBeTruthy();
     }
 
-    const altPlateBtn = within(eraPanel).getByRole('button', { name: /012-SE/i });
-    await user.click(altPlateBtn);
+    const altPlateBtn = within(eraPanel)
+      .getAllByRole('button')
+      .find((b) => /012-SE/i.test(b.getAttribute('title') ?? ''));
+    expect(altPlateBtn).toBeTruthy();
+    if (altPlateBtn) await user.click(altPlateBtn);
     for (const pin of TIMELINE_SPATIAL_LAYERS.Victorian.landmarks) {
       expect(
         within(eraPanel).queryByRole('button', { name: `Open ${pin.label} on Full Map` })

@@ -240,7 +240,7 @@ describe('TimelineTab — era-scoped synchronized map plate override', () => {
     const layerBtns = within(layerGroup).getAllByRole('button');
     expect(layerBtns.length).toBeGreaterThan(1);
     for (const btn of layerBtns) {
-      expect(btn.getAttribute('title')).toBeNull();
+      expect(btn.getAttribute('title')).toBeTruthy();
       expect((btn.textContent ?? '').trim().length).toBeGreaterThan(8);
     }
 

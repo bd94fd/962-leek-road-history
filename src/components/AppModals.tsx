@@ -92,6 +92,7 @@ export default function AppModals({
     <>
       {storyReaderState && (
         <TabErrorBoundary
+          variant="modal"
           resetKey={storyReaderState.storyId}
           title="Could not open this story"
           retryLabel="Retry story"
@@ -117,6 +118,7 @@ export default function AppModals({
 
       {collectionDrawerOpen && (
         <TabErrorBoundary
+          variant="modal"
           resetKey={`saved-collection-${sharedColParam ?? 'local'}`}
           title="Could not open saved collection"
           retryLabel="Retry saved collection"
@@ -148,6 +150,7 @@ export default function AppModals({
 
       {lightboxState && (
         <TabErrorBoundary
+          variant="modal"
           resetKey={lightboxState.item.file}
           title="Could not open this archival plate"
           retryLabel="Retry plate"

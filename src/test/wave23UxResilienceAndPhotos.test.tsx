@@ -52,7 +52,8 @@ describe('Wave 23 — UX Resilience, Responsive Layout & 100% Photo Coverage', (
     consoleSpy.mockRestore();
   });
 
-  it('Item 1: ExploreTab reflects isPreparingPrint on Print Trail button with aria-busy and disabled state', () => {
+  it('Item 1: ExploreTab reflects isPreparingPrint on Print Trail button with aria-busy and disabled state', async () => {
+    const user = userEvent.setup();
     render(
       <ExploreTab
         onSelectTab={vi.fn()}
@@ -65,7 +66,8 @@ describe('Wave 23 — UX Resilience, Responsive Layout & 100% Photo Coverage', (
       />
     );
 
-    const printBtn = screen.getByRole('button', { name: 'Preparing… — Trains & Canal Walk' });
+    await user.click(screen.getByRole('button', { name: 'More actions for Trains & Canal Walk' }));
+    const printBtn = screen.getByRole('menuitem', { name: 'Preparing… — Trains & Canal Walk' });
     expect(printBtn.textContent).toContain('Preparing…');
     expect(printBtn.hasAttribute('disabled')).toBe(true);
     expect(printBtn.getAttribute('aria-busy')).toBe('true');
@@ -219,11 +221,11 @@ describe('Wave 23 — UX Resilience, Responsive Layout & 100% Photo Coverage', (
       'Filter overview facts, findings, context, and films'
     );
     expect(overviewInput.getAttribute('placeholder')).toBe('Filter overview records…');
-    expect(screen.getByRole('heading', { level: 2, name: 'Executive Headline' })).toBeTruthy();
+    expect(screen.getByRole('heading', { level: 2, name: 'Key Findings' })).toBeTruthy();
 
     await user.type(overviewInput, 'zzznomatch999');
     expect(screen.getByText(/No overview records match “zzznomatch999”/i)).toBeTruthy();
-    expect(screen.queryByRole('heading', { level: 2, name: 'Executive Headline' })).toBeNull();
+    expect(screen.queryByRole('heading', { level: 2, name: 'Key Findings' })).toBeNull();
     unmountOverview();
 
     render(<SourcesTab />);

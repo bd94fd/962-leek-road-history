@@ -281,10 +281,15 @@ function useAudioTourEngineValue(): AudioTourContextValue {
                 return;
               }
               void resolveStoryById(nextStoryId).then((loadedNext) => {
-                if (speechSessionRef.current !== sessionId || !loadedNext) {
+                if (speechSessionRef.current !== sessionId) {
+                  return;
+                }
+                if (!loadedNext) {
                   setIsPlaying(false);
                   setIsPaused(false);
-                  setCurrentSegmentIndex(0);
+                  setSpeechError(
+                    'Could not load the next story while offline. Tap Retry or try again when reconnected.'
+                  );
                   return;
                 }
                 storyAdvanceListenerRef.current?.(loadedNext.id);
@@ -356,7 +361,14 @@ function useAudioTourEngineValue(): AudioTourContextValue {
     async (storyId: string, queueIds?: readonly string[]): Promise<boolean> => {
       if (!isSpeechSynthesisSupported()) return false;
       const story = await resolveStoryById(storyId);
-      if (!story) return false;
+      if (!story) {
+        setIsPlaying(false);
+        setIsPaused(false);
+        setSpeechError(
+          'Could not load that story for read-aloud. Check your connection and try again.'
+        );
+        return false;
+      }
       speakStoryFromIndex(story, 0, speechRateRef.current, queueIds);
       return true;
     },
@@ -449,15 +461,28 @@ function useAudioTourEngineValue(): AudioTourContextValue {
       const targetIdx = idx + delta;
       if (targetIdx < 0 || targetIdx >= queue.length) return;
       const targetId = queue[targetIdx];
-      storyAdvanceListenerRef.current?.(targetId);
       const cached = storyCacheRef.current.get(targetId);
       if (cached) {
+        storyAdvanceListenerRef.current?.(cached.id);
         speakStoryFromIndex(cached, 0, speechRateRef.current, queue);
       } else {
-        void playStoryById(targetId, queue);
+        const sessionId = speechSessionRef.current;
+        void resolveStoryById(targetId).then((loaded) => {
+          if (speechSessionRef.current !== sessionId) return;
+          if (!loaded) {
+            setIsPlaying(false);
+            setIsPaused(false);
+            setSpeechError(
+              'Could not load that story while offline. Tap Retry or try again when reconnected.'
+            );
+            return;
+          }
+          storyAdvanceListenerRef.current?.(loaded.id);
+          speakStoryFromIndex(loaded, 0, speechRateRef.current, queue);
+        });
       }
     },
-    [playStoryById, speakStoryFromIndex]
+    [resolveStoryById, speakStoryFromIndex]
   );
 
   const skipPrevious = useCallback(() => skipByOffset(-1), [skipByOffset]);

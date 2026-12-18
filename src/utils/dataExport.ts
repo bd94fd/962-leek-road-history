@@ -531,7 +531,9 @@ export function downloadTextFile(
   anchor.click();
   document.body.removeChild(anchor);
   if (typeof URL.revokeObjectURL === 'function') {
-    URL.revokeObjectURL(url);
+    setTimeout(() => {
+      URL.revokeObjectURL(url);
+    }, 60_000);
   }
   return true;
 }

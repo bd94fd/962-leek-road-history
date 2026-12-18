@@ -40,7 +40,6 @@ import {
   getGalleryDecadeOptions,
   getGalleryItemDecade,
   getGallerySourceOptions,
-  getLicenceShortBadge,
   getLicenceTier,
   isDecadeCompatibleWithEra,
   LANDMARKS_BY_GALLERY_FILE,
@@ -361,7 +360,6 @@ const GalleryView = memo(function GalleryView({
     (selectedSource ? 1 : 0) +
     (licenceTier !== 'All' ? 1 : 0) +
     (geoOnly ? 1 : 0) +
-    (savedOnly ? 1 : 0) +
     (sortOrder !== 'archive' ? 1 : 0);
 
   const filteredGallery = useMemo(() => {
@@ -541,7 +539,7 @@ const GalleryView = memo(function GalleryView({
             <div
               className="print-hidden flex sm:inline-flex w-full sm:w-auto max-w-full items-center gap-0.5 sm:gap-1 rounded-xl bg-surface-muted p-1 border border-border-hairline sm:shrink-0"
               role="group"
-              aria-label="Gallery view mode"
+              aria-label="Pictures view mode"
             >
               <button
                 type="button"
@@ -672,7 +670,7 @@ const GalleryView = memo(function GalleryView({
               role={isMobileViewport ? 'dialog' : undefined}
               aria-modal={isMobileViewport ? 'true' : undefined}
               aria-labelledby={isMobileViewport ? `${galleryId}-filters-heading` : undefined}
-              aria-label={isMobileViewport ? undefined : 'Gallery secondary filters and sort'}
+              aria-label={isMobileViewport ? undefined : 'Pictures secondary filters and sort'}
               className="print-hidden popover-reveal fixed inset-x-0 bottom-[calc(var(--mobile-bottom-nav-height,4.25rem)+env(safe-area-inset-bottom,0px))] z-40 max-h-[min(78dvh,calc(100dvh-var(--mobile-bottom-nav-height,4.25rem)-env(safe-area-inset-bottom,0px)-1rem))] w-full rounded-t-2xl sm:rounded-2xl sm:inset-x-auto sm:bottom-auto sm:absolute sm:right-4 sm:top-full sm:mt-1.5 sm:z-20 sm:w-[min(calc(100vw-2rem),34rem)] sm:max-h-[min(75dvh,36rem)] bg-white border border-control-border shadow-modal sm:shadow-floating flex flex-col overflow-hidden"
             >
               <div className="shrink-0 flex items-center justify-between gap-2 px-4 pt-3.5 pb-2.5 border-b border-surface-muted">
@@ -761,26 +759,6 @@ const GalleryView = memo(function GalleryView({
                       {sourceOptions.map((opt) => (
                         <option key={opt.value} value={opt.value}>
                           {opt.value} ({opt.count})
-                        </option>
-                      ))}
-                    </select>
-                  </div>
-                  <div className="space-y-1">
-                    <label
-                      htmlFor="gallery-licence-select"
-                      className="block text-xs font-semibold text-ink-secondary"
-                    >
-                      Licence
-                    </label>
-                    <select
-                      id="gallery-licence-select"
-                      value={licenceTier}
-                      onChange={(e) => setLicenceTier(e.target.value as LicenceTier)}
-                      className="w-full min-h-[44px] sm:min-h-[38px] px-2.5 py-1.5 rounded-lg bg-paper-bg border border-control-border text-xs font-medium text-ink-primary"
-                    >
-                      {LICENCE_TIER_OPTIONS.map((opt) => (
-                        <option key={opt.value} value={opt.value}>
-                          {opt.label}
                         </option>
                       ))}
                     </select>
@@ -1011,11 +989,10 @@ const GalleryView = memo(function GalleryView({
               const comparisonMatch = findComparisonForFile(item.file);
               const landmarkIds = LANDMARKS_BY_GALLERY_FILE.get(item.file) ?? [];
               const isMapPickerOpen = openMapPickerFile === item.file;
-              const licenceBadge = getLicenceShortBadge(item.license);
               return (
                 <figure
                   key={item.file}
-                  className="gallery-card relative flex flex-col h-full bg-white rounded-2xl border border-border-hairline overflow-hidden group hover:border-potteries-brick hover:shadow-card transition-[border-color,box-shadow]"
+                  className="gallery-card relative flex flex-col h-full bg-white rounded-2xl border border-border-hairline shadow-card overflow-hidden group hover:border-potteries-brick hover:shadow-floating transition-[border-color,box-shadow]"
                 >
                   <PlateTriggerButton
                     onClick={() => onSelectImage(item, filteredGallery)}
@@ -1063,12 +1040,6 @@ const GalleryView = memo(function GalleryView({
                       <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
                         <span className="text-xs font-mono-ref font-semibold text-potteries-brick">
                           {item.date}
-                        </span>
-                        <span
-                          title={licenceBadge}
-                          className="text-xs font-mono-ref px-1.5 py-0.5 rounded bg-paper-bg text-ink-secondary border border-border-hairline whitespace-nowrap shrink-0"
-                        >
-                          {licenceBadge}
                         </span>
                       </div>
                       {item.source && (

@@ -384,7 +384,7 @@ export default function TerraceTab({
 
   return (
     <div className="space-y-6">
-      <section className="bg-white rounded-xl border border-border-hairline p-6 space-y-4">
+      <section className="bg-white rounded-2xl border border-border-hairline shadow-card p-6 space-y-4">
         <div className="flex items-center gap-2">
           <Layers className="w-5 h-5 text-potteries-brick" aria-hidden="true" />
           <h2 className="text-2xl font-semibold">Terrace Block Geometry (21 + 20 Bays)</h2>
@@ -798,7 +798,7 @@ export default function TerraceTab({
                 <p className="prose-measure text-copy-secondary text-ink-secondary border-t border-border-hairline pt-2.5">
                   <strong>Pre-1950s Trent Terrace number:</strong>{' '}
                   {selectedBay.numberingBridge.status === 'unproven'
-                    ? 'Unproven — awaiting TNA IR 58 / 1950s renumbering schedule.'
+                    ? 'Unproven — awaiting the 1910 National Archives land-valuation records (TNA IR 58) or 1950s renumbering schedule.'
                     : selectedBay.numberingBridge.pre1950sNumber}
                 </p>
 
@@ -1058,7 +1058,7 @@ export default function TerraceTab({
       </section>
 
       <section className="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
-        <div className="bg-white rounded-xl border border-border-hairline p-6 space-y-3">
+        <div className="bg-white rounded-2xl border border-border-hairline shadow-card p-6 space-y-3">
           <h3 className="text-xl font-medium">Edwardian Elevation &amp; Handed Pairing</h3>
           <ul className="prose-measure text-ink-secondary space-y-2 list-disc pl-5">
             <li>
@@ -1083,7 +1083,7 @@ export default function TerraceTab({
             onSelectImage={onSelectImage ? handleSelectPlateStub : undefined}
           />
         </div>
-        <div className="bg-white rounded-xl border border-border-hairline p-6 space-y-3">
+        <div className="bg-white rounded-2xl border border-border-hairline shadow-card p-6 space-y-3">
           <h3 className="text-xl font-medium">Comparable Interior Layouts (Nos. 956 &amp; 1018)</h3>
           <ul className="prose-measure text-ink-secondary space-y-2 list-disc pl-5">
             <li>

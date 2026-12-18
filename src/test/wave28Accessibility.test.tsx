@@ -219,8 +219,8 @@ describe('Wave 28 — WCAG 2.2 Accessibility Fixes', () => {
       );
       await user.click(screen.getByRole('button', { name: /Side-by-Side/i }));
       assertButtonsSatisfyLabelInName(container);
-      expect(screen.getByRole('button', { name: /^Zoom Then —/i })).toBeTruthy();
-      expect(screen.getByRole('button', { name: /^Zoom Now —/i })).toBeTruthy();
+      expect(screen.getByRole('button', { name: /^Full screen Then —/i })).toBeTruthy();
+      expect(screen.getByRole('button', { name: /^Full screen Now —/i })).toBeTruthy();
     });
 
     it('satisfies SC 2.5.3 on LightboxModal and HistoricMapTab copy buttons in idle and Copied states', async () => {
@@ -246,13 +246,13 @@ describe('Wave 28 — WCAG 2.2 Accessibility Fixes', () => {
         const { container: mapContainer } = render(<HistoricMapTab onSelectImage={vi.fn()} />);
         assertButtonsSatisfyLabelInName(mapContainer);
         const copyCoordsBtn = screen.getByRole('button', {
-          name: 'Copy OSGB36 grid reference and coordinates',
+          name: 'Copy National Grid reference and coordinates',
         });
         await user.click(copyCoordsBtn);
         await waitFor(() => {
           expect(
             screen.getByRole('button', {
-              name: 'Copied OSGB36 grid reference and coordinates',
+              name: 'Copied National Grid reference and coordinates',
             })
           ).toBeTruthy();
         });
@@ -382,7 +382,7 @@ describe('Wave 28 — WCAG 2.2 Accessibility Fixes', () => {
       fireEvent.keyDown(trigger, { key: 'ArrowDown' });
       const menu = screen.getByRole('menu', { name: 'Manage checklist data' });
       const items = within(menu).getAllByRole('menuitem');
-      expect(items).toHaveLength(5);
+      expect(items).toHaveLength(4);
 
       await waitFor(() => {
         expect(document.activeElement).toBe(items[0]);
@@ -392,11 +392,11 @@ describe('Wave 28 — WCAG 2.2 Accessibility Fixes', () => {
       fireEvent.keyDown(menu, { key: 'ArrowDown' });
       expect(document.activeElement).toBe(items[1]);
       fireEvent.keyDown(menu, { key: 'End' });
-      expect(document.activeElement).toBe(items[4]);
+      expect(document.activeElement).toBe(items[3]);
       fireEvent.keyDown(menu, { key: 'ArrowDown' });
       expect(document.activeElement).toBe(items[0]);
       fireEvent.keyDown(menu, { key: 'ArrowUp' });
-      expect(document.activeElement).toBe(items[4]);
+      expect(document.activeElement).toBe(items[3]);
       fireEvent.keyDown(menu, { key: 'Home' });
       expect(document.activeElement).toBe(items[0]);
 
@@ -410,11 +410,11 @@ describe('Wave 28 — WCAG 2.2 Accessibility Fixes', () => {
       const reopenedMenu = screen.getByRole('menu', { name: 'Manage checklist data' });
       const reopenedItems = within(reopenedMenu).getAllByRole('menuitem');
       await waitFor(() => {
-        expect(document.activeElement).toBe(reopenedItems[4]);
+        expect(document.activeElement).toBe(reopenedItems[3]);
       });
 
       // Activating Reset progress moves focus into inline confirmation controls
-      await user.click(reopenedItems[4]);
+      await user.click(reopenedItems[3]);
       const confirmBtn = screen.getByRole('button', { name: 'Confirm' });
       expect(document.activeElement).toBe(confirmBtn);
 
