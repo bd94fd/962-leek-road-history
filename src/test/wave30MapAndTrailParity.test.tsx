@@ -328,6 +328,126 @@ describe('Wave 30 — Historic Map & Walking Trail Parity', () => {
     expect(comparisonSummary.className).not.toContain('truncate');
   });
 
+  it('Wave 47: preserves grab-offset drag, interior pointer passthrough, polite live announcements, mobile deep-link centering, and non-stealing pointerdown popover dismissal', async () => {
+    const user = userEvent.setup();
+    const container = document.createElement('div');
+    document.body.appendChild(container);
+    const containerRef = { current: container };
+    vi.spyOn(container, 'getBoundingClientRect').mockReturnValue({
+      left: 0,
+      top: 0,
+      width: 800,
+      height: 500,
+      right: 800,
+      bottom: 500,
+      x: 0,
+      y: 0,
+      toJSON: () => ({}),
+    });
+
+    const onCommit = vi.fn();
+    const { rerender, unmount } = render(
+      <SpyglassLensOverlay
+        value={{ x: 400, y: 250, radius: 120 }}
+        lensLabel="OS 6-inch (1888–1913)"
+        baseLabel="Street Map"
+        containerRef={containerRef}
+        onCommit={onCommit}
+      />
+    );
+
+    // Interior ring lets clicks/pans pass through to Leaflet; handle is 44px mobile touch target
+    const ring = screen.getByTestId('spyglass-lens-ring');
+    expect(ring.className).toContain('pointer-events-none');
+    const handle = screen.getByTestId('spyglass-lens-handle');
+    expect(handle.className).toContain('pointer-events-auto');
+    expect(handle.className).toContain('touch-none');
+    expect(handle.className).toContain('min-w-[44px]');
+    expect(handle.className).toContain('min-h-[44px]');
+
+    // Grab-offset drag: pointerDown on bottom handle (400, 370) must NOT jump center to (400, 370)
+    fireEvent.pointerDown(handle, { clientX: 400, clientY: 370, pointerId: 1 });
+    const overlay = screen.getByTestId('spyglass-lens-overlay');
+    expect(Number(overlay.dataset.spyglassX)).toBe(400);
+    expect(Number(overlay.dataset.spyglassY)).toBe(250);
+
+    fireEvent.pointerMove(handle, { clientX: 420, clientY: 360, pointerId: 1 });
+    fireEvent.pointerUp(handle, { clientX: 420, clientY: 360, pointerId: 1 });
+    expect(onCommit).toHaveBeenLastCalledWith({ x: 420, y: 240, radius: 120 });
+
+    // Polite live status announcements on keyboard move, resize, and external radius preset change
+    const liveStatus = screen.getByTestId('spyglass-live-status');
+    expect(liveStatus.getAttribute('aria-live')).toBe('polite');
+    fireEvent.keyDown(handle, { key: 'ArrowLeft' });
+    expect(liveStatus.textContent).toMatch(/Spyglass lens moved:.*radius 120 pixels/i);
+    fireEvent.keyDown(handle, { key: '+' });
+    expect(liveStatus.textContent).toMatch(/Spyglass lens resized:.*radius 135 pixels/i);
+
+    rerender(
+      <SpyglassLensOverlay
+        value={{ x: 404, y: 240, radius: 75 }}
+        lensLabel="OS 6-inch (1888–1913)"
+        baseLabel="Street Map"
+        containerRef={containerRef}
+        onCommit={onCommit}
+      />
+    );
+    expect(liveStatus.textContent).toMatch(/Spyglass lens resized:.*radius 75 pixels/i);
+    unmount();
+    container.remove();
+
+    // Mobile deep-link (#tab=map&mode=spyglass) centers & clamps lens to 360px container bounds on mount
+    const rectSpy = vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockReturnValue({
+      left: 0,
+      top: 0,
+      width: 360,
+      height: 420,
+      right: 360,
+      bottom: 420,
+      x: 0,
+      y: 0,
+      toJSON: () => ({}),
+    });
+    try {
+      const { unmount: unmountMap } = render(
+        <HistoricMapTab onSelectImage={vi.fn()} initialMapParams={{ comparisonMode: 'spyglass' }} />
+      );
+      const mobileOverlay = screen.getByTestId('spyglass-lens-overlay');
+      const mobileX = Number(mobileOverlay.dataset.spyglassX);
+      const mobileY = Number(mobileOverlay.dataset.spyglassY);
+      const mobileR = Number(mobileOverlay.dataset.spyglassRadius);
+      expect(mobileX).toBe(180);
+      expect(mobileY).toBe(210);
+      expect(mobileX - mobileR).toBeGreaterThanOrEqual(12);
+      expect(mobileX + mobileR).toBeLessThanOrEqual(348);
+
+      // Outside pointerdown closes Layers & Filters popover without stealing focus back to toggle button
+      const layersBtn = screen.getByRole('button', { name: /Layers & Filters/i });
+      await user.click(layersBtn);
+      expect(layersBtn.getAttribute('aria-expanded')).toBe('true');
+
+      const outsideTarget = document.createElement('button');
+      outsideTarget.textContent = 'Outside control';
+      document.body.appendChild(outsideTarget);
+      outsideTarget.focus();
+      fireEvent.pointerDown(outsideTarget);
+      expect(layersBtn.getAttribute('aria-expanded')).toBe('false');
+      expect(document.activeElement).toBe(outsideTarget);
+      outsideTarget.remove();
+
+      // Escape still closes Layers & Filters popover and returns focus to the toggle button
+      await user.click(layersBtn);
+      expect(layersBtn.getAttribute('aria-expanded')).toBe('true');
+      fireEvent.keyDown(window, { key: 'Escape' });
+      expect(layersBtn.getAttribute('aria-expanded')).toBe('false');
+      expect(document.activeElement).toBe(layersBtn);
+
+      unmountMap();
+    } finally {
+      rectSpy.mockRestore();
+    }
+  });
+
   it('Feature 3: surfaces GPX, GeoJSON, and multi-stop Google Maps walking links in ExploreTab and HistoricMapTab', async () => {
     const user = userEvent.setup();
     render(

@@ -1187,10 +1187,10 @@ function HistoricMapTab({
     }
   }, []);
 
-  // Close Layers & Filters popover or More menu on outside click
+  // Close Layers & Filters popover or More menu on outside pointerdown
   useEffect(() => {
     if (!layersPopoverOpen && !moreMenuOpen) return;
-    const handlePointerDown = (event: MouseEvent) => {
+    const handlePointerDown = (event: PointerEvent) => {
       const target = event.target as Node | null;
       if (!target) return;
       if (
@@ -1201,7 +1201,6 @@ function HistoricMapTab({
         !comparisonBarRef.current?.contains(target)
       ) {
         setLayersPopoverOpen(false);
-        layersBtnRef.current?.focus();
       }
       if (
         moreMenuOpen &&
@@ -1212,8 +1211,8 @@ function HistoricMapTab({
         setMoreMenuOpen(false);
       }
     };
-    document.addEventListener('mousedown', handlePointerDown);
-    return () => document.removeEventListener('mousedown', handlePointerDown);
+    document.addEventListener('pointerdown', handlePointerDown);
+    return () => document.removeEventListener('pointerdown', handlePointerDown);
   }, [layersPopoverOpen, moreMenuOpen]);
 
   // Allow Escape to dismiss More menu, Layers & Filters popover, Spiderfy, Measure Tool, or Guided Era Tour
@@ -2272,30 +2271,71 @@ function HistoricMapTab({
     [applyHistoricSplitClip, mapViewportSize.height, mapViewportSize.width]
   );
 
-  const handleSelectComparisonMode = useCallback((nextMode: ComparisonMode) => {
-    if (nextMode === 'spyglass' && mapWrapperRef.current) {
-      const rect = mapWrapperRef.current.getBoundingClientRect();
-      if (rect.width > 0 && rect.height > 0) {
-        const presets = getResponsiveSpyglassPresets(rect.width, rect.height);
-        const mediumRadius = presets[1].radius;
-        const currentRadius = spyglassLensRef.current.radius;
-        const nextRadius =
-          currentRadius === 120 || currentRadius > presets[2].radius ? mediumRadius : currentRadius;
-        const centered = clampSpyglassLens(
-          {
-            x: Math.round(rect.width / 2),
-            y: Math.round(rect.height / 2),
-            radius: nextRadius,
-          },
-          rect.width,
-          rect.height
-        );
-        spyglassLensRef.current = centered;
-        setSpyglassLens(centered);
+  const centerSpyglassLensInViewport = useCallback((): boolean => {
+    const rect = mapWrapperRef.current?.getBoundingClientRect();
+    const width = rect && rect.width > 0 ? rect.width : mapViewportSize.width;
+    const height = rect && rect.height > 0 ? rect.height : mapViewportSize.height;
+    if (width <= 0 || height <= 0) {
+      return false;
+    }
+    const presets = getResponsiveSpyglassPresets(width, height);
+    const mediumRadius = presets[1].radius;
+    const currentRadius = spyglassLensRef.current.radius;
+    const nextRadius =
+      currentRadius === 120 || currentRadius > presets[2].radius ? mediumRadius : currentRadius;
+    const centered = clampSpyglassLens(
+      {
+        x: Math.round(width / 2),
+        y: Math.round(height / 2),
+        radius: nextRadius,
+      },
+      width,
+      height
+    );
+    spyglassLensRef.current = centered;
+    setSpyglassLens(centered);
+    applyHistoricSplitClip(undefined, centered);
+    return rect !== undefined && rect.width > 0 && rect.height > 0;
+  }, [applyHistoricSplitClip, mapViewportSize.height, mapViewportSize.width]);
+
+  const prevComparisonModeRef = useRef<ComparisonMode | null>(null);
+  const pendingSpyglassCenterRef = useRef(false);
+
+  useEffect(() => {
+    const enteringSpyglass =
+      comparisonMode === 'spyglass' && prevComparisonModeRef.current !== 'spyglass';
+    prevComparisonModeRef.current = comparisonMode;
+    if (enteringSpyglass) {
+      const measured = centerSpyglassLensInViewport();
+      pendingSpyglassCenterRef.current = !measured;
+    } else if (comparisonMode !== 'spyglass') {
+      pendingSpyglassCenterRef.current = false;
+    }
+  }, [comparisonMode, centerSpyglassLensInViewport]);
+
+  useEffect(() => {
+    if (
+      comparisonMode === 'spyglass' &&
+      pendingSpyglassCenterRef.current &&
+      mapViewportSize.width > 0 &&
+      mapViewportSize.height > 0
+    ) {
+      const measured = centerSpyglassLensInViewport();
+      if (measured) {
+        pendingSpyglassCenterRef.current = false;
       }
     }
-    setComparisonMode(nextMode);
-  }, []);
+  }, [comparisonMode, mapViewportSize.width, mapViewportSize.height, centerSpyglassLensInViewport]);
+
+  const handleSelectComparisonMode = useCallback(
+    (nextMode: ComparisonMode) => {
+      if (nextMode === 'spyglass') {
+        centerSpyglassLensInViewport();
+      }
+      setComparisonMode(nextMode);
+    },
+    [centerSpyglassLensInViewport]
+  );
 
   // Shared Leaflet layer mounter used by both baseTileRef (right/base slot) and historicTileRef (left/overlay slot)
   const mountComparisonLayer = useCallback(
@@ -3447,15 +3487,23 @@ function HistoricMapTab({
     () => ALL_MAP_LAYERS.find((l) => l.id === historicLayerId) ?? ALL_MAP_LAYERS[0],
     [historicLayerId]
   );
-  const nls6InchSheetCount = LOCAL_MAP_PLATES['nls-6inch'].sheets?.length ?? 0;
-  const activeHistoricBadgeLabel =
-    historicLayerId === 'nls-6inch' && tileMode === 'local' && nls6InchSheetCount > 0
-      ? `OS 6-inch (${nls6InchSheetCount} Sheets)`
-      : activeHistoricOverlay.shortLabel;
-  const activeBaseBadgeLabel =
-    baseLayerId === 'nls-6inch' && tileMode === 'local' && nls6InchSheetCount > 0
-      ? `OS 6-inch (${nls6InchSheetCount} Sheets)`
-      : activeBaseLayer.shortLabel;
+  const formatActiveLayerBadgeLabel = (
+    layerId: MapComparisonLayerId,
+    shortLabel: string
+  ): string => {
+    if (tileMode === 'local') {
+      const sheetCount = LOCAL_MAP_PLATES[layerId]?.sheets?.length ?? 0;
+      if (sheetCount > 0) {
+        return `${shortLabel} (${sheetCount} ${sheetCount === 1 ? 'Sheet' : 'Sheets'})`;
+      }
+    }
+    return shortLabel;
+  };
+  const activeHistoricBadgeLabel = formatActiveLayerBadgeLabel(
+    historicLayerId,
+    activeHistoricOverlay.shortLabel
+  );
+  const activeBaseBadgeLabel = formatActiveLayerBadgeLabel(baseLayerId, activeBaseLayer.shortLabel);
 
   const handleSwapComparisonLayers = useCallback(() => {
     setHistoricLayerId(baseLayerId);

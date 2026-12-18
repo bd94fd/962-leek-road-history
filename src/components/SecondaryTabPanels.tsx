@@ -117,13 +117,13 @@ export default function SecondaryTabPanels({
   );
 
   const handleGalleryCompareChange = useCallback(
-    (pairId: string | null) => {
+    (pairId: string | null, indices?: { beforeIndex?: number; afterIndex?: number }) => {
       commitUrlState(
         {
           compare: pairId,
           cmode: pairId ? urlStateRef.current.cmode : 'wipe',
-          cb: 0,
-          ca: 0,
+          cb: pairId ? Math.max(0, Math.floor(indices?.beforeIndex ?? 0)) : 0,
+          ca: pairId ? Math.max(0, Math.floor(indices?.afterIndex ?? 0)) : 0,
           img: lightboxFile,
         },
         'push'

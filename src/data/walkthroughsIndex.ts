@@ -9,6 +9,7 @@ import {
  * full 800-line landmarkIndex.ts into the initial Explore entry bundle.
  * Verified 1:1 against LANDMARK_INDEX_BY_ID in unit tests.
  */
+// BEGIN GENERATED: WALKTHROUGH_LANDMARK_META
 const WALKTHROUGH_LANDMARK_META: Readonly<
   Record<string, { shortTitle: string; lat: number; lon: number }>
 > = {
@@ -103,6 +104,7 @@ const WALKTHROUGH_LANDMARK_META: Readonly<
     lon: -2.142219,
   },
 };
+// END GENERATED: WALKTHROUGH_LANDMARK_META
 
 export type WalkthroughKind = 'walking-trail' | 'guided-tour';
 
@@ -149,6 +151,7 @@ for (const story of LOCAL_STORY_SUMMARIES) {
   }
 }
 
+// BEGIN GENERATED: GUIDED_TOUR_SEEDS
 const GUIDED_TOUR_SEEDS: readonly {
   id: string;
   title: string;
@@ -264,6 +267,7 @@ const GUIDED_TOUR_SEEDS: readonly {
     ],
   },
 ];
+// END GENERATED: GUIDED_TOUR_SEEDS
 
 /**
  * Legacy guided-tour stop IDs previously persisted in localStorage before

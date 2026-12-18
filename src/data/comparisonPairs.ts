@@ -203,6 +203,10 @@ export const COMPARISON_PAIRS: readonly ComparisonPair[] = [
     alternates: {
       before: [
         'commons_1993_ivy_house_lift_bridge_604014.jpg',
+        'crt_1954_bw192_3_2_1_30_124_ivy_house_lift_bridge.jpg',
+        'pasttrack_1963_canal_lift_bridge_ivy_house_road_38315.jpg',
+        'pasttrack_1960_1970_canal_bridge_ivy_house_road_21981.jpg',
+        'crt_1900_bw192_3_2_1_5_2_ivy_house_bridge.jpg',
         'bfa_1933_epw042669_electricity_works_caldon_canal.jpg',
         'bfa_1933_epw042671_phoenix_chemical_works.jpg',
       ],
@@ -566,6 +570,8 @@ export const COMPARISON_PAIRS: readonly ComparisonPair[] = [
     alternates: {
       before: [
         'pasttrack_1930_1940_caldon_canal_johnson_boats_milton_30539.jpg',
+        'crt_1950s_r2768_caldon_canal_milton.jpg',
+        'crt_1954_bw192_3_2_1_5_9_british_aluminium_bridge.jpg',
         'commons_1985_johnson_narrowboats_milton_3318467.jpg',
       ],
       after: ['commons_2011_canal_disused_railway_milton_2488125.jpg'],
@@ -665,7 +671,11 @@ export const COMPARISON_PAIRS: readonly ComparisonPair[] = [
     landmarkId: 'cauldon-canal',
     sourceIds: ['bfa_epw036108', 'commons_2024_aerial_hanley_park', 'commons_geograph_7487625'],
     alternates: {
-      before: ['bfa_1931_epw036108_hanley_park_caldon_canal.jpg'],
+      before: [
+        'bfa_1931_epw036108_hanley_park_caldon_canal.jpg',
+        'pasttrack_1963_caldon_canal_hanley_park_35801.jpg',
+        'pasttrack_1963_caldon_canal_hanley_park_38353.jpg',
+      ],
       after: [
         'commons_2024_aerial_hanley_park.jpg',
         'commons_2023_hanley_park_caldon_canal_7487625.jpg',
@@ -690,7 +700,11 @@ export const COMPARISON_PAIRS: readonly ComparisonPair[] = [
       'commons_geograph_2486980',
     ],
     alternates: {
-      before: ['pasttrack_1964_caldon_canal_milton_bridge_33171.jpg'],
+      before: [
+        'pasttrack_1964_caldon_canal_milton_bridge_33171.jpg',
+        'crt_1962_bw200_1_18_10_foxley_milton_1.jpg',
+        'crt_1962_bw200_1_18_10_foxley_milton_2.jpg',
+      ],
       after: [
         'commons_2024_bridge_18_caldon_canal_7770328.jpg',
         'commons_2023_milton_bridge_caldon_canal_7637895.jpg',
@@ -811,18 +825,199 @@ export const COMPARISON_PAIRS: readonly ComparisonPair[] = [
       ],
     },
   },
+  {
+    id: 'trent-terrace-rightmove-frontages',
+    title: 'Trent Terrace Front Elevations (2006–2007 vs 2020–2026)',
+    location: '950–970 Leek Road (Trent Terrace Southern Bays)',
+    beforeFile: 'rightmove_2006_2007_962_leek_road_front_facade.jpg',
+    afterFile: 'rightmove_2026_966_leek_road_front_facade.jpg',
+    beforeLabel: '2006–2007 (962 Leek Road, Rightmove)',
+    afterLabel: 'Mar 2026 (966 Leek Road, Rightmove)',
+    notes:
+      'Compare the 2006–2007 Rightmove front elevation of 962 Leek Road (Bay 13) against 2020–2026 Rightmove street-facing facades across neighbouring southern Trent Terrace bays (Nos. 950, 952, 966, 968, and 970).',
+    landmarkId: '962-leek-road',
+    sourceIds: [
+      'epc_962',
+      'property_962_listing',
+      'property_966_listing',
+      'property_970_listing',
+      'property_968_listing',
+      'property_950_listing',
+      'property_952_listing',
+    ],
+    alternates: {
+      before: ['rightmove_2006_2007_962_leek_road_front_facade.jpg'],
+      after: [
+        'rightmove_2026_966_leek_road_front_facade.jpg',
+        'rightmove_2026_970_leek_road_front_facade.jpg',
+        'rightmove_2021_968_leek_road_front_facade.jpg',
+        'rightmove_2021_950_leek_road_front_facade.jpg',
+        'rightmove_2020_952_leek_road_front_facade.jpg',
+      ],
+    },
+  },
+  {
+    id: 'trent-terrace-rightmove-interiors-gardens',
+    title: 'Trent Terrace Rear Elevations, Gardens & Interiors (2006–2007 vs 2020–2026)',
+    location: '950–970 Leek Road (Trent Terrace Rear Yards & Outbuildings)',
+    beforeFile: 'rightmove_2006_2007_962_leek_road_conservatory.jpg',
+    afterFile: 'rightmove_2026_970_leek_road_rear_elevation.jpg',
+    beforeLabel: '2006–2007 (962 Leek Road Conservatory, Rightmove)',
+    afterLabel: 'Jun 2026 (970 Leek Road Rear Elevation, Rightmove)',
+    notes:
+      'Compare 2006–2007 Rightmove interior and rear conservatory views of 962 Leek Road against 2020–2026 rear elevations, canted bay windows, long gardens backing onto the Biddulph Valley line, and surviving brick double outbuildings across Nos. 950–970.',
+    landmarkId: '962-leek-road',
+    sourceIds: [
+      'epc_962',
+      'property_962_listing',
+      'property_970_listing',
+      'property_966_listing',
+      'property_968_listing',
+      'property_950_listing',
+      'property_952_listing',
+    ],
+    alternates: {
+      before: [
+        'rightmove_2006_2007_962_leek_road_conservatory.jpg',
+        'rightmove_2006_2007_962_leek_road_front_reception.jpg',
+        'rightmove_2006_2007_962_leek_road_front_bedroom.jpg',
+        'rightmove_2006_2007_962_leek_road_kitchen.jpg',
+      ],
+      after: [
+        'rightmove_2026_970_leek_road_rear_elevation.jpg',
+        'rightmove_2026_966_leek_road_rear_bay_window.jpg',
+        'rightmove_2021_968_leek_road_rear_outbuilding.jpg',
+        'rightmove_2021_950_leek_road_rear_garden.jpg',
+        'rightmove_2020_952_leek_road_rear_garden_outbuilding.jpg',
+      ],
+    },
+  },
+  {
+    id: 'caldon-canal-bucknall-trent-valley-1954',
+    title: 'River Trent Valley from Caldon Canal (1954 vs 2015)',
+    location: 'Caldon Canal Towpath overlooking Bucknall & River Trent Valley',
+    beforeFile: 'crt_1954_bw192_3_2_1_5_24_river_trent_bucknall.jpg',
+    afterFile: 'commons_2015_trent_valley_from_caldon_canal_6868726.jpg',
+    beforeLabel: '19 Sep 1954 (CRT Inspection BW192/3/2/1/5/24)',
+    afterLabel: '2 Aug 2015 (Trent Valley from Caldon Canal)',
+    notes:
+      'Compare the 19 September 1954 British Waterways inspection photographs of the meandering River Trent valley and cast-iron canal milestone from the Caldon Canal towpath at Bucknall against modern valley views from the same reach.',
+    landmarkId: 'trent-valley-abbey-hulton-1964',
+    sourceIds: [
+      'crt_bw192_3_2_1_5_24',
+      'crt_bw192_3_2_1_5_25',
+      'crt_bw192_3_2_1_5_20',
+      'commons_geograph_6868726',
+    ],
+    alternates: {
+      before: [
+        'crt_1954_bw192_3_2_1_5_24_river_trent_bucknall.jpg',
+        'crt_1954_bw192_3_2_1_5_25_river_trent_bucknall_valley.jpg',
+        'crt_1954_bw192_3_2_1_5_20_caldon_canal_milestone.jpg',
+      ],
+      after: [
+        'commons_2015_trent_valley_from_caldon_canal_6868726.jpg',
+        'commons_2015_trent_valley_caldon_canal_6868760.jpg',
+      ],
+    },
+  },
+  {
+    id: 'foxley-lift-bridge-caldon-canal',
+    title: 'Foxley Lift Bridge (No. 17) & Milton Reach (1962 vs 2009–2024)',
+    location: 'Foxley Bridge No. 17 & Milton Reach, Caldon Canal',
+    beforeFile: 'crt_1962_bw200_1_18_10_foxley_milton_3.jpg',
+    afterFile: 'commons_2009_the_foxley_1415775.jpg',
+    beforeLabel: 'Jun 1962 (Foxley Lift Bridge, CRT BW200/1/18/10)',
+    afterLabel: '25 Jul 2009 (The Foxley, Milton)',
+    notes:
+      'Compare Whitsun 1962 and June 1971 Canal & River Trust archival views of the pre-restoration wooden Foxley Lift Bridge No. 17 against the modern Foxley canal corridor and Milton reach.',
+    landmarkId: 'the-foxley-milton',
+    sourceIds: [
+      'crt_bw200_1_18_10',
+      'crt_bw200_1_18_18',
+      'commons_geograph_1415775',
+      'commons_geograph_7770328',
+    ],
+    alternates: {
+      before: [
+        'crt_1962_bw200_1_18_10_foxley_milton_3.jpg',
+        'crt_1962_bw200_1_18_10_foxley_milton_4.jpg',
+        'crt_1971_bw200_1_18_18_foxley_lift_bridge_1.jpg',
+        'crt_1971_bw200_1_18_18_foxley_lift_bridge_2.jpg',
+      ],
+      after: [
+        'commons_2009_the_foxley_1415775.jpg',
+        'commons_2024_bridge_18_caldon_canal_7770328.jpg',
+      ],
+    },
+  },
+  {
+    id: 'caldon-canal-bedford-botteslow-hanley',
+    title: 'Caldon Canal at Bedford Street & Botteslow Bridge (1963 vs 2012–2015)',
+    location: 'Bedford Street Lock & Botteslow Street Bridge, Hanley',
+    beforeFile: 'pasttrack_1963_bedford_street_lock_mellors_millers_38342.jpg',
+    afterFile: 'commons_2012_lichfield_street_caldon_canal_3022072.jpg',
+    beforeLabel: 'Oct 1963 (Bedford Street Lock, Bert Bentley 38342)',
+    afterLabel: '2012 (Caldon Canal, Hanley Reach)',
+    notes:
+      'Compare Bert Bentley’s August–October 1963 photographs of Bedford Street Lock, Mellor’s Millers, and Botteslow Street Bridge on the Caldon Canal against the regenerated modern Hanley canal corridor.',
+    landmarkId: 'leek-road-corridor-south-2014',
+    sourceIds: [
+      'pasttrack_38342',
+      'pasttrack_38343',
+      'pasttrack_38377',
+      'commons_geograph_3022072',
+    ],
+    alternates: {
+      before: [
+        'pasttrack_1963_bedford_street_lock_mellors_millers_38342.jpg',
+        'pasttrack_1963_caldon_canal_bedford_street_bridge_38343.jpg',
+        'pasttrack_1963_caldon_canal_botteslow_street_bridge_38377.jpg',
+      ],
+      after: [
+        'commons_2012_lichfield_street_caldon_canal_3022072.jpg',
+        'commons_2015_joiners_square_caldon_canal_5576721.jpg',
+      ],
+    },
+  },
 ];
 
+export interface ComparisonFileMatch {
+  pair: ComparisonPair;
+  beforeIndex: number;
+  afterIndex: number;
+}
+
 /**
- * Returns the first matching ComparisonPair for a given gallery filename
- * (checking primary before/after files and alternates).
+ * Primary-first resolver for a given gallery filename.
+ * Prioritises pairs where `file` is the primary `beforeFile` or `afterFile`
+ * so primary plates are never shadowed by earlier alternates, then falls back
+ * to the first pair containing `file` in `alternates.before` or `alternates.after`.
  */
-export function findComparisonForFile(file: string): ComparisonPair | undefined {
-  return COMPARISON_PAIRS.find(
-    (pair) =>
-      pair.beforeFile === file ||
-      pair.afterFile === file ||
-      pair.alternates?.before?.includes(file) ||
-      pair.alternates?.after?.includes(file)
-  );
+export function findComparisonForFile(file: string): ComparisonFileMatch | undefined {
+  for (const pair of COMPARISON_PAIRS) {
+    if (pair.beforeFile === file) {
+      const beforeList = pair.alternates?.before?.length
+        ? pair.alternates.before
+        : [pair.beforeFile];
+      const idx = beforeList.indexOf(file);
+      return { pair, beforeIndex: Math.max(idx, 0), afterIndex: 0 };
+    }
+    if (pair.afterFile === file) {
+      const afterList = pair.alternates?.after?.length ? pair.alternates.after : [pair.afterFile];
+      const idx = afterList.indexOf(file);
+      return { pair, beforeIndex: 0, afterIndex: Math.max(idx, 0) };
+    }
+  }
+  for (const pair of COMPARISON_PAIRS) {
+    const beforeIdx = pair.alternates?.before?.indexOf(file) ?? -1;
+    if (beforeIdx >= 0) {
+      return { pair, beforeIndex: beforeIdx, afterIndex: 0 };
+    }
+    const afterIdx = pair.alternates?.after?.indexOf(file) ?? -1;
+    if (afterIdx >= 0) {
+      return { pair, beforeIndex: 0, afterIndex: afterIdx };
+    }
+  }
+  return undefined;
 }

@@ -175,7 +175,10 @@ describe('Wave 12 Rollout — UI Ergonomics, Sources, Lightbox, Copy, Search & W
 
     const compareBtn = screen.getByRole('button', { name: /Compare Then & Now/i });
     await user.click(compareBtn);
-    expect(onCompare).toHaveBeenCalledWith('trent-terrace-facade');
+    expect(onCompare).toHaveBeenCalledWith('trent-terrace-facade', {
+      beforeIndex: 0,
+      afterIndex: 0,
+    });
 
     // Zoom in, then ArrowRight pans (does NOT navigate), while Shift+ArrowRight navigates
     await user.click(screen.getByRole('button', { name: /Zoom in/i }));

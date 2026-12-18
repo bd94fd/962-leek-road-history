@@ -59,7 +59,7 @@ interface LightboxModalProps {
   items?: GalleryItem[];
   onNavigate?: (item: GalleryItem) => void;
   onViewOnMap?: (landmarkId: string) => void;
-  onCompare?: (pairId: string) => void;
+  onCompare?: (pairId: string, indices?: { beforeIndex?: number; afterIndex?: number }) => void;
   onClose: () => void;
 }
 
@@ -691,7 +691,7 @@ export const LightboxModal = memo(function LightboxModal({
   const isImageFailed = failedFile === item.file;
   const downloadUrl = getLightboxDownloadUrl(item);
   const downloadFilename = getLightboxDownloadFilename(item);
-  const comparisonPair = findComparisonForFile(item.file) ?? null;
+  const comparisonMatch = findComparisonForFile(item.file) ?? null;
   const detailsVisible = !isMobileViewport || mobileDetailsOpen;
 
   return (
@@ -1127,10 +1127,15 @@ export const LightboxModal = memo(function LightboxModal({
                       </button>
                     );
                   })}
-                {comparisonPair && onCompare && (
+                {comparisonMatch && onCompare && (
                   <button
                     type="button"
-                    onClick={() => onCompare(comparisonPair.id)}
+                    onClick={() =>
+                      onCompare(comparisonMatch.pair.id, {
+                        beforeIndex: comparisonMatch.beforeIndex,
+                        afterIndex: comparisonMatch.afterIndex,
+                      })
+                    }
                     className="inline-flex items-center gap-1.5 px-2.5 py-1 min-h-[32px] rounded-lg bg-potteries-brick hover:bg-potteries-brick-hover text-white text-xs font-semibold cursor-pointer transition-colors"
                   >
                     <Columns2 className="w-3.5 h-3.5" aria-hidden="true" />

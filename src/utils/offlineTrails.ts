@@ -3,18 +3,14 @@ import { detectAvifSupport } from './avifSupport';
 import { getExploreMediaVariant } from './exploreMedia';
 import { resolveLocalPlateVariantUrl } from './localPlateUrl';
 
-const OFFLINE_TRAILS_STORAGE_KEY = 'bucknall-archive:offline-trails:v1';
-export const SAVED_TRAIL_CACHE_NAME = 'bucknall-archive-saved-trails-v1';
-
-/**
- * Core local OS archival map plates cached with every offline walking trail so
- * HistoricMapTab renders immediately without external tile timeouts when offline.
- */
-const CORE_LOCAL_MAP_PLATE_FILES = [
+const CORE_LOCAL_MAP_PLATES = [
   'osm_corridor_overview.png',
   'nls_1888_1913_os_six_inch_2nd_ed_corridor.png',
   'nls_1898_1900_os_25inch_staffs_xii_14_corridor.png',
 ] as const;
+
+const OFFLINE_TRAILS_STORAGE_KEY = 'bucknall-archive:offline-trails:v1';
+export const SAVED_TRAIL_CACHE_NAME = 'bucknall-archive-saved-trails-v1';
 
 interface StoredOfflineTrailRecord {
   savedAt: string;
@@ -104,7 +100,7 @@ export async function collectTrailOfflineAssetUrls(
         }
       }
     }
-    for (const plateFile of CORE_LOCAL_MAP_PLATE_FILES) {
+    for (const plateFile of CORE_LOCAL_MAP_PLATES) {
       const plateUrl = resolveLocalPlateVariantUrl(variantsMap[plateFile], plateFile, preferAvif);
       if (plateUrl.startsWith('/images/optimized/')) {
         urls.add(plateUrl);

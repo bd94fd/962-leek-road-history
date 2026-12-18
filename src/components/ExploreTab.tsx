@@ -608,8 +608,7 @@ export default function ExploreTab({
                 );
               })}
               {guidedTourProgress.map((tour) => {
-                const badgeLabel =
-                  tour.walkthroughId === 'chronological-era' ? 'Era Tour' : 'Mining Tour';
+                const badgeLabel = tour.shortTitle;
                 return (
                   <li
                     key={tour.walkthroughId}
@@ -771,7 +770,7 @@ export default function ExploreTab({
           )}
         </div>
 
-        <div className="relative flex overflow-x-auto no-scrollbar snap-x snap-mandatory gap-3.5 -mx-3.5 px-3.5 pb-1 md:mx-0 md:px-0 md:grid md:grid-cols-3 md:overflow-visible">
+        <div className="relative flex overflow-x-auto no-scrollbar snap-x snap-mandatory gap-3.5 -mx-3.5 px-3.5 pb-1 md:mx-0 md:px-0 md:grid md:grid-cols-[repeat(auto-fit,minmax(260px,1fr))] md:overflow-visible">
           {WALKING_ADVENTURES_INDEX.map((adventure) => {
             const active = selectedAdventure === adventure.id;
             const photo = getExploreMediaEntry(adventure.heroImageFile);

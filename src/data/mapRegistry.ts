@@ -1,0 +1,55 @@
+/**
+ * Lightweight canonical registry of Historic Map layer IDs, BGS WMS IDs,
+ * pin filter categories, walking adventure IDs, and core offline map plates.
+ *
+ * Intentionally has zero imports so eager entry chunks (`hashState.ts`,
+ * `offlineTrails.ts`, `localStoriesIndex.ts`) can derive allowlists and types
+ * without pulling heavy map/landmark/story datasets into the landing bundle.
+ */
+
+const BASE_LAYER_IDS = ['osm', 'esri-aerial'] as const;
+
+const HISTORIC_OVERLAY_IDS = [
+  'nls-6inch',
+  'nls-6inch-1st',
+  'nls-25inch',
+  'nls-1inch',
+  'nls-popular-1919',
+  'nls-land-use-1930s',
+  'nls-25k',
+  'nls-newpopular-1945',
+  'nls-natgrid-10k',
+  'nls-bgs-sheet123',
+  'bucknall-hospital-1902',
+] as const;
+
+export const ALL_MAP_LAYER_IDS = [...HISTORIC_OVERLAY_IDS, ...BASE_LAYER_IDS] as const;
+
+export const WMS_LAYER_IDS = [
+  'bgs-bedrock',
+  'bgs-superficial',
+  'bgs-linear',
+  'bgs-artificial',
+] as const;
+
+export const MAP_PIN_FILTER_IDS = [
+  'All',
+  'Core Landmark',
+  'Terrace & Architecture',
+  'Historic Photo',
+  'Geology & Mining',
+  'Waterway & Canal',
+  'Railway & Transport',
+  'Civic & Heritage',
+] as const;
+
+export const WALKING_ADVENTURE_IDS = [
+  'trains-canal',
+  'coal-mills-secrets',
+  'abbey-village',
+] as const;
+
+export type CanonicalMapLayerId = (typeof ALL_MAP_LAYER_IDS)[number];
+export type CanonicalWmsId = (typeof WMS_LAYER_IDS)[number];
+export type CanonicalPinFilterId = (typeof MAP_PIN_FILTER_IDS)[number];
+export type CanonicalWalkingAdventureId = (typeof WALKING_ADVENTURE_IDS)[number];

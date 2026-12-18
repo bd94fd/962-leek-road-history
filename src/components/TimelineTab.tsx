@@ -1,4 +1,4 @@
-import { ChevronDown, ChevronUp, Columns2, Footprints, Layers, MapPin } from 'lucide-react';
+import { ChevronDown, ChevronUp, Columns2, Footprints, Layers, MapPin, X } from 'lucide-react';
 import { memo, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { findComparisonIdsForLandmark, getComparisonPairLabel } from '../data/comparisonPairsIndex';
 import { resolveEvidenceItems, TIMELINE_EVIDENCE } from '../data/evidenceLinks';
@@ -329,6 +329,37 @@ function getPinLabelPositionClasses(placement: SpatialPinLabelPlacement = 'top')
   }
 }
 
+function formatEraMapLayerLabel(file: string, item?: GalleryItem): string {
+  const dateLabel = item?.date?.trim() || file;
+  const sheetMatch = file.match(/staffs_(\d{3}_[ns][ew])/i);
+  if (sheetMatch) {
+    return `${dateLabel} · OS 6-in ${sheetMatch[1].replace('_', '-').toUpperCase()}`;
+  }
+  const epwMatch = file.match(/(epw\d+)/i);
+  if (epwMatch) {
+    const placeHint = item?.caption
+      .replace(/^.*?—\s*/, '')
+      .split(/[.,(]/)[0]
+      .trim()
+      .slice(0, 26);
+    return placeHint
+      ? `${dateLabel} · ${epwMatch[1].toUpperCase()} ${placeHint}`
+      : `${dateLabel} · ${epwMatch[1].toUpperCase()}`;
+  }
+  if (!item?.caption) return dateLabel;
+  // Derive concise descriptor from caption by stripping leading date/year and trimming to first clause
+  const stripped = item.caption
+    .replace(/^\s*(?:circa\s+|c\.\s*)?\d{4}(?:[–-]\d{2,4})?\s*/i, '')
+    .replace(
+      /^(?:January|February|March|April|May|June|July|August|September|October|November|December)\s+\d{4}\s*/i,
+      ''
+    )
+    .replace(/^[-–—:·,\s]+/, '');
+  const shortClause = stripped.split(/[—–(]/)[0].trim();
+  const compact = shortClause.length > 28 ? `${shortClause.slice(0, 27).trimEnd()}…` : shortClause;
+  return compact ? `${dateLabel} · ${compact}` : dateLabel;
+}
+
 function TimelineSourcesDisclosure({
   sourceIds,
   isPrinting,
@@ -421,6 +452,9 @@ export default function TimelineTab({
     file: string;
   } | null>(null);
   const [mobileEraMapOpen, setMobileEraMapOpen] = useState(false);
+  const [mobileDrawerOpen, setMobileDrawerOpen] = useState(false);
+  const mobileDrawerLauncherRef = useRef<HTMLButtonElement | null>(null);
+  const mobileDrawerCloseBtnRef = useRef<HTMLButtonElement | null>(null);
   const listRef = useRef<HTMLDivElement | null>(null);
   const lastHandledFocusKeyRef = useRef<string | null>(null);
 
@@ -569,12 +603,44 @@ export default function TimelineTab({
     return [activeMapItem, ...uniqueRest];
   }, [activeMapItem, eraStripItems]);
   const highlightedLandmarkId = activeEvent?.landmarkId;
+  const highlightedLandmark = highlightedLandmarkId
+    ? (LANDMARKS_BY_ID.get(highlightedLandmarkId) ?? null)
+    : null;
   const activePlatePins =
     activeMapFile === spatialLayer.mapFile
       ? spatialLayer.landmarks
       : (spatialLayer.pinsByMapFile?.[activeMapFile] ?? []);
   const isAlternatePlateWithoutPins =
     activeMapFile !== spatialLayer.mapFile && activePlatePins.length === 0;
+  const isHighlightedLandmarkUnpinned =
+    Boolean(highlightedLandmarkId) &&
+    activePlatePins.length > 0 &&
+    !activePlatePins.some((pin) => pin.landmarkId === highlightedLandmarkId);
+
+  // Close mobile era map drawer on Escape and restore focus to the sticky launcher button
+  const closeMobileDrawer = useCallback(() => {
+    setMobileDrawerOpen(false);
+    if (typeof window !== 'undefined' && typeof window.requestAnimationFrame === 'function') {
+      window.requestAnimationFrame(() => {
+        mobileDrawerLauncherRef.current?.focus();
+      });
+    } else {
+      mobileDrawerLauncherRef.current?.focus();
+    }
+  }, []);
+
+  useEffect(() => {
+    if (!mobileDrawerOpen) return;
+    mobileDrawerCloseBtnRef.current?.focus();
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        closeMobileDrawer();
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [mobileDrawerOpen, closeMobileDrawer]);
 
   const hasFilters = selectedEra !== 'All' || keyword.trim().length > 0;
   const stickyEraBarRef = useRef<HTMLDivElement | null>(null);
@@ -790,7 +856,7 @@ export default function TimelineTab({
           {/* Synchronized Sticky Era Map Panel (surfaced above timeline cards on mobile, bounded sticky 5-col rail on desktop) */}
           <aside
             aria-label="Synchronized Era Map Panel"
-            className="print-hidden order-1 lg:order-2 lg:col-span-5 lg:sticky lg:top-[calc(var(--sticky-nav-height,57px)+7.5rem)] lg:max-h-[calc(100vh-var(--sticky-nav-height,57px)-8.5rem)] rounded-2xl bg-paper-bg border border-border-hairline shadow-card flex flex-col overflow-hidden"
+            className="print-hidden order-1 lg:order-2 lg:col-span-5 lg:sticky lg:top-[calc(var(--sticky-nav-height,57px)+var(--sticky-subbar-height,7.5rem)+1rem)] lg:max-h-[calc(100vh-var(--sticky-nav-height,57px)-var(--sticky-subbar-height,7.5rem)-2rem)] rounded-2xl bg-paper-bg border border-border-hairline shadow-card flex flex-col overflow-hidden"
           >
             <div className="shrink-0 px-4 pt-3.5 pb-3 border-b border-border-hairline flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2 bg-paper-bg">
               <div className="min-w-0">
@@ -900,9 +966,12 @@ export default function TimelineTab({
                                 <button
                                   key={pin.landmarkId}
                                   type="button"
+                                  aria-label={`Open ${pin.label} on Full Map`}
                                   onClick={() => onJumpToMap?.(pin.landmarkId, activeMapHandoff)}
                                   style={{ left: `${pin.xPercent}%`, top: `${pin.yPercent}%` }}
-                                  className="hidden lg:inline-flex items-center justify-center absolute -translate-x-1/2 -translate-y-1/2 cursor-pointer group focus-visible:outline-none"
+                                  className={`hidden lg:inline-flex items-center justify-center min-w-[24px] min-h-[24px] absolute -translate-x-1/2 -translate-y-1/2 cursor-pointer group focus-visible:outline-none ${
+                                    isActivePin ? 'z-20' : 'z-10'
+                                  }`}
                                 >
                                   <span
                                     aria-hidden="true"
@@ -914,6 +983,7 @@ export default function TimelineTab({
                                     }`}
                                   />
                                   <span
+                                    aria-hidden="true"
                                     data-placement={placement}
                                     className={`absolute ${getPinLabelPositionClasses(placement)} px-1.5 py-0.5 rounded text-xs font-mono-ref font-semibold shadow-floating whitespace-nowrap transition-transform group-hover:scale-105 group-focus-visible:ring-2 group-focus-visible:ring-paper-bg group-focus-visible:outline-2 group-focus-visible:outline-offset-2 group-focus-visible:outline-ink-primary ${
                                       isActivePin
@@ -1009,44 +1079,56 @@ export default function TimelineTab({
                 </p>
               )}
 
+              {isHighlightedLandmarkUnpinned && highlightedLandmark && (
+                <p
+                  role="status"
+                  data-testid="timeline-unpinned-landmark-note"
+                  className="text-xs text-ink-secondary bg-white/85 border border-border-hairline rounded-lg px-2.5 py-1.5 leading-snug"
+                >
+                  Showing overview plate —{' '}
+                  <strong className="text-ink-primary">{highlightedLandmark.shortTitle}</strong> is
+                  not pinned on this plate. Use <strong>Full Map</strong> to inspect its exact
+                  location.
+                </p>
+              )}
+
               {/* Map Layer Switcher */}
               {spatialLayer.alternateMapFiles.length > 0 && (
-                <div className="flex flex-wrap items-center gap-1.5">
-                  <span className="text-xs font-mono-ref text-ink-secondary">Map layer:</span>
-                  {[spatialLayer.mapFile, ...spatialLayer.alternateMapFiles].map((file) => {
-                    const item = GALLERY_BY_FILE.get(file);
-                    const active = activeMapFile === file;
-                    const sheetMatch = file.match(/staffs_(\d{3}_[ns][ew])/i);
-                    const epwMatch = file.match(/(epw\d+)/i);
-                    const baseLabel = item ? item.date : file;
-                    const buttonLabel = sheetMatch
-                      ? `${baseLabel} (${sheetMatch[1].replace('_', '-').toUpperCase()})`
-                      : epwMatch
-                        ? `${baseLabel} (${epwMatch[1].toUpperCase()})`
-                        : baseLabel;
-                    return (
-                      <button
-                        key={file}
-                        type="button"
-                        aria-pressed={active}
-                        title={item?.caption ?? file}
-                        onClick={() =>
-                          setOverrideMapFile(
-                            file === spatialLayer.mapFile
-                              ? null
-                              : { era: effectiveSpatialEra, file }
-                          )
-                        }
-                        className={`px-2.5 py-1 min-h-[36px] lg:min-h-[32px] rounded text-xs font-mono-ref border cursor-pointer transition-colors ${
-                          active
-                            ? 'bg-blue-brick text-white border-blue-brick'
-                            : 'bg-white text-blue-brick border-control-border hover:bg-surface-muted'
-                        }`}
-                      >
-                        {buttonLabel}
-                      </button>
-                    );
-                  })}
+                <div className="space-y-1">
+                  <span className="block text-xs font-mono-ref text-ink-secondary">Map layer:</span>
+                  {/* biome-ignore lint/a11y/useSemanticElements: map layer selector uses ARIA group */}
+                  <div
+                    role="group"
+                    aria-label="Era map layers"
+                    className="flex flex-wrap items-center gap-1.5"
+                  >
+                    {[spatialLayer.mapFile, ...spatialLayer.alternateMapFiles].map((file) => {
+                      const item = GALLERY_BY_FILE.get(file);
+                      const active = activeMapFile === file;
+                      const buttonLabel = formatEraMapLayerLabel(file, item);
+                      return (
+                        <button
+                          key={file}
+                          type="button"
+                          aria-pressed={active}
+                          onClick={() =>
+                            setOverrideMapFile(
+                              file === spatialLayer.mapFile
+                                ? null
+                                : { era: effectiveSpatialEra, file }
+                            )
+                          }
+                          className={`px-2.5 py-1 min-h-[36px] lg:min-h-[32px] rounded text-xs font-mono-ref border cursor-pointer transition-colors text-left ${
+                            active
+                              ? 'bg-blue-brick text-white border-blue-brick'
+                              : 'bg-white text-blue-brick border-control-border hover:bg-surface-muted'
+                          }`}
+                        >
+                          {buttonLabel}
+                        </button>
+                      );
+                    })}
+                  </div>
                 </div>
               )}
 
@@ -1109,6 +1191,210 @@ export default function TimelineTab({
               )}
             </div>
           </aside>
+        </div>
+      )}
+
+      {/* Sticky Mobile Era Map Launcher (<lg, clear of --mobile-bottom-nav-height) */}
+      {!isPrinting && filteredEvents.length > 0 && (
+        <div
+          data-testid="timeline-mobile-map-launcher-bar"
+          className="print-hidden lg:hidden fixed left-1/2 -translate-x-1/2 bottom-[calc(var(--mobile-bottom-nav-height,4rem)+0.75rem)] z-30 max-w-[calc(100vw-1.5rem)]"
+        >
+          <button
+            ref={mobileDrawerLauncherRef}
+            type="button"
+            data-testid="timeline-mobile-map-launcher"
+            aria-haspopup="dialog"
+            aria-expanded={mobileDrawerOpen}
+            onClick={() => setMobileDrawerOpen(true)}
+            className="inline-flex items-center gap-2 px-4 py-2.5 min-h-[44px] rounded-full bg-ink-primary text-white border border-white/20 shadow-floating hover:bg-potteries-brick text-xs font-semibold cursor-pointer transition-colors"
+          >
+            <Layers className="w-4 h-4 text-paper-bg shrink-0" aria-hidden="true" />
+            <span className="truncate max-w-[240px]">
+              Era Map · {spatialLayer.era}
+              {highlightedLandmark ? ` · ${highlightedLandmark.shortTitle}` : ''}
+            </span>
+          </button>
+        </div>
+      )}
+
+      {/* Accessible Mobile Era Map Drawer (<lg) */}
+      {!isPrinting && mobileDrawerOpen && activeMapItem && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={`Era Map Drawer — ${spatialLayer.era}`}
+          data-testid="timeline-mobile-map-drawer"
+          className="print-hidden lg:hidden fixed inset-0 z-50 flex items-end justify-center bg-ink-primary/60 backdrop-blur-xs"
+        >
+          <button
+            type="button"
+            aria-label="Close era map drawer backdrop"
+            tabIndex={-1}
+            onClick={closeMobileDrawer}
+            className="absolute inset-0 w-full h-full cursor-default"
+          />
+          <div className="relative z-10 w-full max-w-xl max-h-[82vh] bg-paper-bg rounded-t-2xl border-t border-border-hairline shadow-modal flex flex-col overflow-hidden">
+            <div className="shrink-0 px-4 py-3 border-b border-border-hairline flex items-center justify-between gap-2 bg-paper-bg">
+              <div className="min-w-0">
+                <span className="inline-flex items-center gap-1 text-xs font-mono-ref uppercase tracking-wider text-potteries-brick">
+                  <Layers className="w-3.5 h-3.5" aria-hidden="true" />
+                  <span>Era Map · {spatialLayer.era}</span>
+                </span>
+                <h3 className="text-sm font-semibold text-ink-primary leading-snug truncate">
+                  {spatialLayer.heading}
+                </h3>
+              </div>
+              <button
+                ref={mobileDrawerCloseBtnRef}
+                type="button"
+                aria-label="Close era map drawer"
+                onClick={closeMobileDrawer}
+                className="shrink-0 inline-flex items-center justify-center min-w-[44px] min-h-[44px] rounded-full bg-white border border-control-border text-ink-primary hover:bg-surface-muted cursor-pointer"
+              >
+                <X className="w-4 h-4" aria-hidden="true" />
+              </button>
+            </div>
+            <div className="flex-1 min-h-0 overflow-y-auto px-4 py-3 space-y-3">
+              <div className="relative rounded-xl overflow-hidden border border-border-hairline bg-surface-muted">
+                <ResponsivePicture
+                  file={activeMapItem.file}
+                  alt={activeMapItem.alt}
+                  variant={activeMapItem.variant}
+                  mode="display"
+                  sizes="94vw"
+                  pictureClassName="w-full block"
+                  className="w-full max-h-[280px] object-contain"
+                />
+                {activePlatePins.map((pin, idx) => {
+                  const isActivePin = pin.landmarkId === highlightedLandmarkId;
+                  return (
+                    <span
+                      key={`drawer-badge-${pin.landmarkId}`}
+                      aria-hidden="true"
+                      style={{ left: `${pin.xPercent}%`, top: `${pin.yPercent}%` }}
+                      className={`pointer-events-none absolute -translate-x-1/2 -translate-y-1/2 w-5 h-5 rounded-full border-2 border-white shadow-floating flex items-center justify-center text-[10px] font-mono-ref font-semibold leading-none ${
+                        isActivePin
+                          ? 'bg-potteries-brick text-white scale-110'
+                          : 'bg-[#1F4E5F] text-white'
+                      }`}
+                    >
+                      {idx + 1}
+                    </span>
+                  );
+                })}
+              </div>
+
+              <div className="flex flex-wrap items-center gap-2">
+                {onJumpToMap && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      closeMobileDrawer();
+                      onJumpToMap(
+                        highlightedLandmarkId ??
+                          spatialLayer.landmarks[0]?.landmarkId ??
+                          '962-leek-road',
+                        activeMapHandoff
+                      );
+                    }}
+                    className="inline-flex items-center gap-1.5 px-3 py-2 min-h-[44px] rounded-xl bg-[#1F4E5F] text-white text-xs font-semibold hover:bg-[#163B49] cursor-pointer"
+                  >
+                    <MapPin className="w-3.5 h-3.5" aria-hidden="true" />
+                    <span>Open Full Map</span>
+                  </button>
+                )}
+                {onSelectImage && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      closeMobileDrawer();
+                      onSelectImage(activeMapItem, mapInspectLightboxItems);
+                    }}
+                    className="inline-flex items-center gap-1.5 px-3 py-2 min-h-[44px] rounded-xl bg-white border border-control-border text-ink-primary text-xs font-semibold hover:bg-surface-muted cursor-pointer"
+                  >
+                    <span>Inspect map plate</span>
+                  </button>
+                )}
+              </div>
+
+              {activePlatePins.length > 0 && (
+                /* biome-ignore lint/a11y/useSemanticElements: mobile drawer landmark list uses ARIA group */
+                <div
+                  role="group"
+                  aria-label="Era map drawer landmarks"
+                  className="flex flex-wrap items-center gap-1.5"
+                >
+                  {activePlatePins.map((pin, idx) => {
+                    const isActivePin = pin.landmarkId === highlightedLandmarkId;
+                    return (
+                      <button
+                        key={`drawer-legend-${pin.landmarkId}`}
+                        type="button"
+                        onClick={() => {
+                          closeMobileDrawer();
+                          onJumpToMap?.(pin.landmarkId, activeMapHandoff);
+                        }}
+                        aria-label={`Open ${pin.label} on Full Map`}
+                        className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 min-h-[40px] rounded-full text-xs font-semibold border cursor-pointer transition-colors ${
+                          isActivePin
+                            ? 'bg-potteries-brick text-white border-potteries-brick'
+                            : 'bg-white text-ink-primary border-control-border hover:bg-surface-muted'
+                        }`}
+                      >
+                        <span
+                          aria-hidden="true"
+                          className={`inline-flex items-center justify-center w-4 h-4 rounded-full text-[10px] font-mono-ref font-semibold ${
+                            isActivePin
+                              ? 'bg-white text-potteries-brick'
+                              : 'bg-[#1F4E5F] text-white'
+                          }`}
+                        >
+                          {idx + 1}
+                        </span>
+                        <span>{pin.label}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
+
+              {spatialLayer.alternateMapFiles.length > 0 && (
+                /* biome-ignore lint/a11y/useSemanticElements: drawer map layer switcher uses ARIA group */
+                <div
+                  role="group"
+                  aria-label="Drawer era map layers"
+                  className="flex flex-wrap items-center gap-1.5"
+                >
+                  {[spatialLayer.mapFile, ...spatialLayer.alternateMapFiles].map((file) => {
+                    const item = GALLERY_BY_FILE.get(file);
+                    const active = activeMapFile === file;
+                    return (
+                      <button
+                        key={`drawer-layer-${file}`}
+                        type="button"
+                        aria-pressed={active}
+                        onClick={() =>
+                          setOverrideMapFile(
+                            file === spatialLayer.mapFile
+                              ? null
+                              : { era: effectiveSpatialEra, file }
+                          )
+                        }
+                        className={`px-2.5 py-1.5 min-h-[40px] rounded text-xs font-mono-ref border cursor-pointer transition-colors text-left ${
+                          active
+                            ? 'bg-blue-brick text-white border-blue-brick'
+                            : 'bg-white text-blue-brick border-control-border hover:bg-surface-muted'
+                        }`}
+                      >
+                        {formatEraMapLayerLabel(file, item)}
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
+            </div>
+          </div>
         </div>
       )}
     </section>

@@ -7,6 +7,7 @@ import { COMPARISON_PAIRS } from './comparisonPairs';
 import {
   COMPARISON_PAIR_ID_BY_LANDMARK,
   COMPARISON_PAIR_IDS_BY_LANDMARK,
+  COMPARISON_PAIR_SHORT_LABELS,
   findComparisonIdsForLandmark,
 } from './comparisonPairsIndex';
 
@@ -37,12 +38,17 @@ describe('comparisonPairsIndex', () => {
       expect(findComparisonIdsForLandmark(pair.landmarkId)).toContain(pair.id);
     }
 
-    // Explicit first-match and multi-pair checks for duplicate landmarkIds
-    expect(COMPARISON_PAIRS).toHaveLength(33);
+    // Dynamic parity across all pairs & short labels (no hardcoded pair count)
+    expect(COMPARISON_PAIRS.length).toBeGreaterThanOrEqual(38);
+    expect(Object.keys(COMPARISON_PAIR_SHORT_LABELS).sort()).toEqual(
+      COMPARISON_PAIRS.map((p) => p.id).sort()
+    );
     expect(COMPARISON_PAIR_ID_BY_LANDMARK['962-leek-road']).toBe('trent-terrace-facade');
     expect(findComparisonIdsForLandmark('962-leek-road')).toEqual([
       'trent-terrace-facade',
       'leek-road-cartography',
+      'trent-terrace-rightmove-frontages',
+      'trent-terrace-rightmove-interiors-gardens',
     ]);
     expect(COMPARISON_PAIR_ID_BY_LANDMARK['leek-road-a5009-abbey-hulton']).toBe('abbey-lane-a5009');
     expect(findComparisonIdsForLandmark('leek-road-a5009-abbey-hulton')).toEqual([

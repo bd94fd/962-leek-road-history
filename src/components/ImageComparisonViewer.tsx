@@ -20,6 +20,7 @@ import {
 import {
   type KeyboardEvent as ReactKeyboardEvent,
   type PointerEvent as ReactPointerEvent,
+  type TouchEvent as ReactTouchEvent,
   useCallback,
   useContext,
   useEffect,
@@ -208,6 +209,12 @@ export default function ImageComparisonViewer({
     stageHeight: number;
   } | null>(null);
 
+  // Touch pinch-to-zoom & double-tap zoom refs
+  const pinchStartDistRef = useRef<number | null>(null);
+  const pinchStartScaleRef = useRef<number>(LIGHTBOX_MIN_SCALE);
+  const lastTouchTapRef = useRef<{ time: number; x: number; y: number } | null>(null);
+  const prevPairIdRef = useRef<string>(activePair.id);
+
   const cancelWipeRaf = useCallback(() => {
     if (wipeRafIdRef.current !== null && typeof window !== 'undefined') {
       window.cancelAnimationFrame?.(wipeRafIdRef.current);
@@ -254,14 +261,11 @@ export default function ImageComparisonViewer({
     [applyWipeDomPercent]
   );
 
+  // Reset comparison controls and zoom/pan ONLY when switching to a different site pair
   useEffect(() => {
+    if (prevPairIdRef.current === activePair.id) return;
+    prevPairIdRef.current = activePair.id;
     cancelWipeRaf();
-    setInternalBeforeFile(
-      resolvePlateAtIndex(beforeAlternates, activePair.beforeFile, controlledBeforeIndex)
-    );
-    setInternalAfterFile(
-      resolvePlateAtIndex(afterAlternates, activePair.afterFile, controlledAfterIndex)
-    );
     setSliderPos(50);
     setFadeOpacity(50);
     pendingPercentRef.current = 50;
@@ -270,14 +274,50 @@ export default function ImageComparisonViewer({
     setScale(LIGHTBOX_MIN_SCALE);
     setPan({ x: 0, y: 0 });
     setCopiedLink(false);
+  }, [activePair.id, applyWipeDomPercent, cancelWipeRaf]);
+
+  // Sync controlled alternate plate indices without resetting zoom, pan, slider, fade, or toggle state
+  const prevControlledSyncRef = useRef({
+    beforeFile: activePair.beforeFile,
+    afterFile: activePair.afterFile,
+    beforeIndex: controlledBeforeIndex,
+    afterIndex: controlledAfterIndex,
+  });
+  useEffect(() => {
+    const prev = prevControlledSyncRef.current;
+    if (
+      prev.beforeFile === activePair.beforeFile &&
+      prev.afterFile === activePair.afterFile &&
+      prev.beforeIndex === controlledBeforeIndex &&
+      prev.afterIndex === controlledAfterIndex
+    ) {
+      return;
+    }
+    prevControlledSyncRef.current = {
+      beforeFile: activePair.beforeFile,
+      afterFile: activePair.afterFile,
+      beforeIndex: controlledBeforeIndex,
+      afterIndex: controlledAfterIndex,
+    };
+    const nextBefore = resolvePlateAtIndex(
+      beforeAlternates,
+      activePair.beforeFile,
+      controlledBeforeIndex
+    );
+    const nextAfter = resolvePlateAtIndex(
+      afterAlternates,
+      activePair.afterFile,
+      controlledAfterIndex
+    );
+    setInternalBeforeFile((curr) => (curr === nextBefore ? curr : nextBefore));
+    setInternalAfterFile((curr) => (curr === nextAfter ? curr : nextAfter));
   }, [
-    activePair,
+    activePair.beforeFile,
+    activePair.afterFile,
     beforeAlternates,
     afterAlternates,
     controlledBeforeIndex,
     controlledAfterIndex,
-    applyWipeDomPercent,
-    cancelWipeRaf,
   ]);
 
   // Keep uncontrolled wipe DOM refs synced when state or mode changes externally
@@ -318,9 +358,24 @@ export default function ImageComparisonViewer({
     [beforeItem?.variant, afterItem?.variant]
   );
 
+  const prevPlateVariantsRef = useRef({
+    before: beforeItem?.variant,
+    after: afterItem?.variant,
+  });
   useEffect(() => {
+    if (
+      prevPlateVariantsRef.current.before === beforeItem?.variant &&
+      prevPlateVariantsRef.current.after === afterItem?.variant
+    ) {
+      return;
+    }
+    prevPlateVariantsRef.current = {
+      before: beforeItem?.variant,
+      after: afterItem?.variant,
+    };
     const nextAspect = computeComparisonStageAspect(beforeItem?.variant, afterItem?.variant);
-    setPlateFit(getDefaultPlateFit(beforeItem?.variant, afterItem?.variant, nextAspect));
+    const nextFit = getDefaultPlateFit(beforeItem?.variant, afterItem?.variant, nextAspect);
+    setPlateFit((prev) => (prev === nextFit ? prev : nextFit));
   }, [beforeItem?.variant, afterItem?.variant]);
 
   const stageWidthStyle = useMemo(
@@ -574,6 +629,7 @@ export default function ImageComparisonViewer({
 
   const handleWipeStagePointerDown = useCallback(
     (event: ReactPointerEvent<HTMLDivElement>) => {
+      if (pinchStartDistRef.current !== null) return;
       if (scale > LIGHTBOX_MIN_SCALE) {
         event.preventDefault();
         startPanDrag(event);
@@ -582,6 +638,110 @@ export default function ImageComparisonViewer({
       startWipeDrag(event);
     },
     [scale, startPanDrag, startWipeDrag]
+  );
+
+  const handleStageTouchStart = useCallback(
+    (event: ReactTouchEvent<HTMLDivElement>) => {
+      if (event.touches.length === 2) {
+        // Cancel any active single-finger wipe or pan drag when a 2nd finger joins
+        if (wipeDragActiveRef.current) {
+          wipeDragActiveRef.current = false;
+          wipeDragRectRef.current = null;
+          cancelWipeRaf();
+        }
+        if (panDragRef.current?.active) {
+          panDragRef.current = null;
+          setIsPanning(false);
+        }
+        lastTouchTapRef.current = null;
+        const dx = event.touches[0].clientX - event.touches[1].clientX;
+        const dy = event.touches[0].clientY - event.touches[1].clientY;
+        const dist = Math.hypot(dx, dy);
+        if (dist > 0) {
+          pinchStartDistRef.current = dist;
+          pinchStartScaleRef.current = scaleRef.current;
+        }
+        return;
+      }
+
+      if (event.touches.length === 1) {
+        const touch = event.touches[0];
+        const now = Date.now();
+        const prev = lastTouchTapRef.current;
+        if (
+          prev &&
+          now - prev.time <= 300 &&
+          Math.hypot(touch.clientX - prev.x, touch.clientY - prev.y) <= 36
+        ) {
+          lastTouchTapRef.current = null;
+          if (wipeDragActiveRef.current) {
+            wipeDragActiveRef.current = false;
+            wipeDragRectRef.current = null;
+            cancelWipeRaf();
+          }
+          handleStageDoubleClick();
+        } else {
+          lastTouchTapRef.current = { time: now, x: touch.clientX, y: touch.clientY };
+        }
+      }
+    },
+    [cancelWipeRaf, handleStageDoubleClick]
+  );
+
+  const handleStageTouchMove = useCallback(
+    (event: ReactTouchEvent<HTMLDivElement>) => {
+      if (event.touches.length === 2 && pinchStartDistRef.current !== null) {
+        const dx = event.touches[0].clientX - event.touches[1].clientX;
+        const dy = event.touches[0].clientY - event.touches[1].clientY;
+        const dist = Math.hypot(dx, dy);
+        if (dist > 0) {
+          updateScale((pinchStartScaleRef.current * dist) / pinchStartDistRef.current);
+        }
+      }
+    },
+    [updateScale]
+  );
+
+  const handleStageTouchEnd = useCallback((event: ReactTouchEvent<HTMLDivElement>) => {
+    if (event.touches.length < 2) {
+      pinchStartDistRef.current = null;
+    }
+  }, []);
+
+  const handleStageKeyDown = useCallback(
+    (event: ReactKeyboardEvent<HTMLDivElement>) => {
+      if (scale <= LIGHTBOX_MIN_SCALE) return;
+      if (event.ctrlKey || event.metaKey || event.altKey) return;
+      if (event.target !== event.currentTarget) return;
+
+      const PAN_STEP_PX = 60;
+      const { width, height } = getStageDimensions();
+      if (event.key === 'ArrowUp') {
+        event.preventDefault();
+        setPan((prev) =>
+          clampLightboxPan({ x: prev.x, y: prev.y + PAN_STEP_PX }, scale, width, height)
+        );
+      } else if (event.key === 'ArrowDown') {
+        event.preventDefault();
+        setPan((prev) =>
+          clampLightboxPan({ x: prev.x, y: prev.y - PAN_STEP_PX }, scale, width, height)
+        );
+      } else if (event.key === 'ArrowLeft') {
+        event.preventDefault();
+        setPan((prev) =>
+          clampLightboxPan({ x: prev.x + PAN_STEP_PX, y: prev.y }, scale, width, height)
+        );
+      } else if (event.key === 'ArrowRight') {
+        event.preventDefault();
+        setPan((prev) =>
+          clampLightboxPan({ x: prev.x - PAN_STEP_PX, y: prev.y }, scale, width, height)
+        );
+      } else if (event.key === 'Home') {
+        event.preventDefault();
+        setPan({ x: 0, y: 0 });
+      }
+    },
+    [scale, getStageDimensions]
   );
 
   const handleWipeStagePointerMove = useCallback(
@@ -705,7 +865,7 @@ export default function ImageComparisonViewer({
               onClick={handlePrevPair}
               disabled={activeIndex === 0}
               aria-label="Previous comparison site"
-              className="inline-flex items-center justify-center gap-1 px-2 sm:px-2.5 min-h-[36px] min-w-[36px] rounded-xl bg-paper-bg border border-control-border text-xs font-semibold text-ink-primary hover:bg-surface-muted disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer shrink-0"
+              className="inline-flex items-center justify-center gap-1 px-2 sm:px-2.5 min-h-[44px] min-w-[44px] sm:min-h-[36px] sm:min-w-[36px] rounded-xl bg-paper-bg border border-control-border text-xs font-semibold text-ink-primary hover:bg-surface-muted disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer shrink-0"
             >
               <ChevronLeft className="w-4 h-4 shrink-0" aria-hidden="true" />
               <span className="hidden sm:inline">Previous</span>
@@ -725,7 +885,7 @@ export default function ImageComparisonViewer({
               id="comparison-site-select"
               value={activePair.id}
               onChange={(e) => onSelectPair(e.target.value)}
-              className="flex-1 min-w-[160px] min-h-[36px] px-2.5 py-1 rounded-xl bg-paper-bg border border-control-border text-xs font-semibold text-ink-primary cursor-pointer truncate"
+              className="flex-1 min-w-[160px] min-h-[44px] sm:min-h-[36px] px-2.5 py-1 rounded-xl bg-paper-bg border border-control-border text-xs font-semibold text-ink-primary cursor-pointer truncate"
             >
               {COMPARISON_PAIRS.map((pair, idx) => (
                 <option key={pair.id} value={pair.id}>
@@ -739,7 +899,7 @@ export default function ImageComparisonViewer({
               onClick={handleNextPair}
               disabled={activeIndex === totalPairs - 1}
               aria-label="Next comparison site"
-              className="inline-flex items-center justify-center gap-1 px-2 sm:px-2.5 min-h-[36px] min-w-[36px] rounded-xl bg-paper-bg border border-control-border text-xs font-semibold text-ink-primary hover:bg-surface-muted disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer shrink-0"
+              className="inline-flex items-center justify-center gap-1 px-2 sm:px-2.5 min-h-[44px] min-w-[44px] sm:min-h-[36px] sm:min-w-[36px] rounded-xl bg-paper-bg border border-control-border text-xs font-semibold text-ink-primary hover:bg-surface-muted disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer shrink-0"
             >
               <span className="hidden sm:inline">Next</span>
               <ChevronRight className="w-4 h-4 shrink-0" aria-hidden="true" />
@@ -780,7 +940,7 @@ export default function ImageComparisonViewer({
                     type="button"
                     aria-pressed={active}
                     onClick={() => setMode(opt.id)}
-                    className={`inline-flex items-center gap-1 px-2 sm:px-2.5 py-1 min-h-[34px] sm:min-h-[32px] rounded-lg text-xs font-semibold cursor-pointer transition-colors ${
+                    className={`inline-flex items-center gap-1 px-2 sm:px-2.5 py-1 min-h-[44px] sm:min-h-[32px] rounded-lg text-xs font-semibold cursor-pointer transition-colors ${
                       active ? 'bg-ink-primary text-white' : 'text-ink-primary hover:bg-white/70'
                     }`}
                   >
@@ -811,7 +971,7 @@ export default function ImageComparisonViewer({
                     type="button"
                     aria-pressed={plateFit === 'contain'}
                     onClick={() => setPlateFit('contain')}
-                    className={`px-2 h-8 rounded-lg text-xs font-semibold cursor-pointer transition-colors ${
+                    className={`px-2.5 sm:px-2 min-h-[44px] sm:min-h-0 sm:h-8 rounded-lg text-xs font-semibold cursor-pointer transition-colors ${
                       plateFit === 'contain'
                         ? 'bg-blue-brick text-white'
                         : 'text-ink-primary hover:bg-surface-muted'
@@ -823,7 +983,7 @@ export default function ImageComparisonViewer({
                     type="button"
                     aria-pressed={plateFit === 'cover'}
                     onClick={() => setPlateFit('cover')}
-                    className={`px-2 h-8 rounded-lg text-xs font-semibold cursor-pointer transition-colors ${
+                    className={`px-2.5 sm:px-2 min-h-[44px] sm:min-h-0 sm:h-8 rounded-lg text-xs font-semibold cursor-pointer transition-colors ${
                       plateFit === 'cover'
                         ? 'bg-blue-brick text-white'
                         : 'text-ink-primary hover:bg-surface-muted'
@@ -846,7 +1006,7 @@ export default function ImageComparisonViewer({
                   onClick={handleZoomOut}
                   disabled={scale <= LIGHTBOX_MIN_SCALE}
                   aria-label="Zoom out comparison"
-                  className="inline-flex items-center justify-center w-8 h-8 rounded-lg text-ink-primary hover:bg-surface-muted disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
+                  className="inline-flex items-center justify-center min-w-[44px] min-h-[44px] sm:min-w-0 sm:min-h-0 sm:w-8 sm:h-8 rounded-lg text-ink-primary hover:bg-surface-muted disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
                 >
                   <ZoomOut className="w-3.5 h-3.5" aria-hidden="true" />
                 </button>
@@ -854,7 +1014,7 @@ export default function ImageComparisonViewer({
                   type="button"
                   onClick={handleZoomReset}
                   disabled={!isZoomed}
-                  className="inline-flex items-center gap-1 px-2 h-8 rounded-lg text-xs font-mono-ref font-semibold text-ink-primary hover:bg-surface-muted disabled:opacity-60 cursor-pointer tabular-nums"
+                  className="inline-flex items-center gap-1 px-2 min-h-[44px] sm:min-h-0 sm:h-8 rounded-lg text-xs font-mono-ref font-semibold text-ink-primary hover:bg-surface-muted disabled:opacity-60 cursor-pointer tabular-nums"
                 >
                   {isZoomed && <RotateCcw className="w-3 h-3" aria-hidden="true" />}
                   <span>{Math.round(scale * 100)}%</span>
@@ -865,7 +1025,7 @@ export default function ImageComparisonViewer({
                   onClick={handleZoomIn}
                   disabled={scale >= LIGHTBOX_MAX_SCALE}
                   aria-label="Zoom in comparison"
-                  className="inline-flex items-center justify-center w-8 h-8 rounded-lg text-ink-primary hover:bg-surface-muted disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
+                  className="inline-flex items-center justify-center min-w-[44px] min-h-[44px] sm:min-w-0 sm:min-h-0 sm:w-8 sm:h-8 rounded-lg text-ink-primary hover:bg-surface-muted disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
                 >
                   <ZoomIn className="w-3.5 h-3.5" aria-hidden="true" />
                 </button>
@@ -1074,18 +1234,30 @@ export default function ImageComparisonViewer({
                   </span>
                 </div>
 
-                {/* biome-ignore lint/a11y/noStaticElementInteractions: pointer-capture wipe/pan stage; keyboard users use #comparison-wipe-slider */}
                 <div
                   ref={wipeStageRef}
                   data-testid="comparison-wipe-stage"
                   data-plate-fit={plateFit}
+                  role="application"
+                  // biome-ignore lint/a11y/noNoninteractiveTabindex: zoomed comparison stage supports Arrow-key and Home panning when magnified
+                  tabIndex={0}
+                  aria-label={
+                    isZoomed
+                      ? `${activePair.title} wipe comparison stage, zoomed to ${Math.round(scale * 100)}%. Use arrow keys to pan and Home to centre.`
+                      : `${activePair.title} wipe comparison stage`
+                  }
                   onPointerDown={handleWipeStagePointerDown}
                   onPointerMove={handleWipeStagePointerMove}
                   onPointerUp={handleWipeStagePointerUp}
                   onPointerCancel={handleWipeStagePointerUp}
+                  onTouchStart={handleStageTouchStart}
+                  onTouchMove={handleStageTouchMove}
+                  onTouchEnd={handleStageTouchEnd}
+                  onTouchCancel={handleStageTouchEnd}
+                  onKeyDown={handleStageKeyDown}
                   onDoubleClick={handleStageDoubleClick}
                   style={stageBoundsStyle}
-                  className={`relative ${COMPARE_STAGE_HEIGHT_CAP_CLASS} rounded-xl overflow-hidden bg-ink-primary border border-border-hairline select-none touch-none ${
+                  className={`relative ${COMPARE_STAGE_HEIGHT_CAP_CLASS} rounded-xl overflow-hidden bg-ink-primary border border-border-hairline select-none touch-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-potteries-brick ${
                     isZoomed ? (isPanning ? 'cursor-grabbing' : 'cursor-grab') : 'cursor-ew-resize'
                   }`}
                 >
@@ -1237,18 +1409,30 @@ export default function ImageComparisonViewer({
                   </span>
                 </div>
 
-                {/* biome-ignore lint/a11y/noStaticElementInteractions: pointer-capture synced pan stage when zoomed; keyboard users use #comparison-fade-slider */}
                 <div
                   ref={activeStageRef}
                   data-testid="comparison-fade-stage"
                   data-plate-fit={plateFit}
+                  role="application"
+                  // biome-ignore lint/a11y/noNoninteractiveTabindex: zoomed comparison stage supports Arrow-key and Home panning when magnified
+                  tabIndex={0}
+                  aria-label={
+                    isZoomed
+                      ? `${activePair.title} fade comparison stage, zoomed to ${Math.round(scale * 100)}%. Use arrow keys to pan and Home to centre.`
+                      : `${activePair.title} fade comparison stage`
+                  }
                   onPointerDown={startPanDrag}
                   onPointerMove={movePanDrag}
                   onPointerUp={endPanDrag}
                   onPointerCancel={endPanDrag}
+                  onTouchStart={handleStageTouchStart}
+                  onTouchMove={handleStageTouchMove}
+                  onTouchEnd={handleStageTouchEnd}
+                  onTouchCancel={handleStageTouchEnd}
+                  onKeyDown={handleStageKeyDown}
                   onDoubleClick={handleStageDoubleClick}
                   style={stageBoundsStyle}
-                  className={`relative ${COMPARE_STAGE_HEIGHT_CAP_CLASS} rounded-xl overflow-hidden bg-ink-primary border border-border-hairline select-none ${
+                  className={`relative ${COMPARE_STAGE_HEIGHT_CAP_CLASS} rounded-xl overflow-hidden bg-ink-primary border border-border-hairline select-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-potteries-brick ${
                     isZoomed ? 'touch-none' : 'touch-pan-y'
                   } ${isZoomed ? (isPanning ? 'cursor-grabbing' : 'cursor-grab') : ''}`}
                 >
@@ -1352,16 +1536,28 @@ export default function ImageComparisonViewer({
             {mode === 'side-by-side' && (
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <figure className="rounded-xl border border-border-hairline overflow-hidden bg-paper-bg">
-                  {/* biome-ignore lint/a11y/noStaticElementInteractions: pointer-capture synced pan/double-click zoom stage; explicit caption button opens lightbox */}
                   <div
                     ref={activeStageRef}
                     data-testid="comparison-side-before-stage"
+                    role="application"
+                    // biome-ignore lint/a11y/noNoninteractiveTabindex: zoomed comparison stage supports Arrow-key and Home panning when magnified
+                    tabIndex={0}
+                    aria-label={
+                      isZoomed
+                        ? `${activePair.title} historic plate, zoomed to ${Math.round(scale * 100)}%. Use arrow keys to pan and Home to centre.`
+                        : `${activePair.title} historic plate`
+                    }
                     onPointerDown={startPanDrag}
                     onPointerMove={movePanDrag}
                     onPointerUp={endPanDrag}
                     onPointerCancel={endPanDrag}
+                    onTouchStart={handleStageTouchStart}
+                    onTouchMove={handleStageTouchMove}
+                    onTouchEnd={handleStageTouchEnd}
+                    onTouchCancel={handleStageTouchEnd}
+                    onKeyDown={handleStageKeyDown}
                     onDoubleClick={handleStageDoubleClick}
-                    className={`relative w-full aspect-[4/3] overflow-hidden bg-surface-muted select-none p-2 flex items-center justify-center ${
+                    className={`relative w-full aspect-[4/3] overflow-hidden bg-surface-muted select-none p-2 flex items-center justify-center focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-potteries-brick ${
                       isZoomed ? 'touch-none' : 'touch-pan-y'
                     } ${isZoomed ? (isPanning ? 'cursor-grabbing' : 'cursor-grab') : ''}`}
                   >
@@ -1403,16 +1599,28 @@ export default function ImageComparisonViewer({
                   </figcaption>
                 </figure>
                 <figure className="rounded-xl border border-border-hairline overflow-hidden bg-paper-bg">
-                  {/* biome-ignore lint/a11y/noStaticElementInteractions: pointer-capture synced pan/double-click zoom stage; explicit caption button opens lightbox */}
                   <div
                     ref={secondaryStageRef}
                     data-testid="comparison-side-after-stage"
+                    role="application"
+                    // biome-ignore lint/a11y/noNoninteractiveTabindex: zoomed comparison stage supports Arrow-key and Home panning when magnified
+                    tabIndex={0}
+                    aria-label={
+                      isZoomed
+                        ? `${activePair.title} modern plate, zoomed to ${Math.round(scale * 100)}%. Use arrow keys to pan and Home to centre.`
+                        : `${activePair.title} modern plate`
+                    }
                     onPointerDown={startPanDrag}
                     onPointerMove={movePanDrag}
                     onPointerUp={endPanDrag}
                     onPointerCancel={endPanDrag}
+                    onTouchStart={handleStageTouchStart}
+                    onTouchMove={handleStageTouchMove}
+                    onTouchEnd={handleStageTouchEnd}
+                    onTouchCancel={handleStageTouchEnd}
+                    onKeyDown={handleStageKeyDown}
                     onDoubleClick={handleStageDoubleClick}
-                    className={`relative w-full aspect-[4/3] overflow-hidden bg-surface-muted select-none p-2 flex items-center justify-center ${
+                    className={`relative w-full aspect-[4/3] overflow-hidden bg-surface-muted select-none p-2 flex items-center justify-center focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-potteries-brick ${
                       isZoomed ? 'touch-none' : 'touch-pan-y'
                     } ${isZoomed ? (isPanning ? 'cursor-grabbing' : 'cursor-grab') : ''}`}
                   >
@@ -1504,17 +1712,29 @@ export default function ImageComparisonViewer({
                     </button>
                   )}
                 </div>
-                {/* biome-ignore lint/a11y/noStaticElementInteractions: pointer-capture synced pan/double-click zoom stage; toolbar Full screen button opens lightbox */}
                 <div
                   ref={activeStageRef}
                   data-testid="comparison-toggle-stage"
+                  role="application"
+                  // biome-ignore lint/a11y/noNoninteractiveTabindex: zoomed comparison stage supports Arrow-key and Home panning when magnified
+                  tabIndex={0}
+                  aria-label={
+                    isZoomed
+                      ? `${activePair.title} toggle comparison stage, zoomed to ${Math.round(scale * 100)}%. Use arrow keys to pan and Home to centre.`
+                      : `${activePair.title} toggle comparison stage`
+                  }
                   onPointerDown={startPanDrag}
                   onPointerMove={movePanDrag}
                   onPointerUp={endPanDrag}
                   onPointerCancel={endPanDrag}
+                  onTouchStart={handleStageTouchStart}
+                  onTouchMove={handleStageTouchMove}
+                  onTouchEnd={handleStageTouchEnd}
+                  onTouchCancel={handleStageTouchEnd}
+                  onKeyDown={handleStageKeyDown}
                   onDoubleClick={handleStageDoubleClick}
                   style={stageBoundsStyle}
-                  className={`${COMPARE_STAGE_HEIGHT_CAP_CLASS} rounded-xl overflow-hidden bg-ink-primary border border-border-hairline p-2 flex items-center justify-center select-none ${
+                  className={`${COMPARE_STAGE_HEIGHT_CAP_CLASS} rounded-xl overflow-hidden bg-ink-primary border border-border-hairline p-2 flex items-center justify-center select-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-potteries-brick ${
                     isZoomed ? 'touch-none' : 'touch-pan-y'
                   } ${isZoomed ? (isPanning ? 'cursor-grabbing' : 'cursor-grab') : ''}`}
                 >

@@ -6,6 +6,7 @@ import {
   useCallback,
   useEffect,
   useRef,
+  useState,
 } from 'react';
 import type { SpyglassLensCoords } from '../utils/splitClip';
 
@@ -114,10 +115,13 @@ export function SpyglassLensOverlay({
   const dragRectRef = useRef<{ left: number; top: number; width: number; height: number } | null>(
     null
   );
+  const grabOffsetRef = useRef<{ dx: number; dy: number }>({ dx: 0, dy: 0 });
   const rafIdRef = useRef<number | null>(null);
   const pendingRef = useRef<SpyglassLensCoords>(value);
+  const prevRadiusRef = useRef<number>(value.radius);
   const onCommitRef = useRef(onCommit);
   const onPreviewRef = useRef(onPreview);
+  const [liveAnnouncement, setLiveAnnouncement] = useState('');
   onCommitRef.current = onCommit;
   onPreviewRef.current = onPreview;
 
@@ -132,6 +136,18 @@ export function SpyglassLensOverlay({
     (lens: SpyglassLensCoords): SpyglassLensCoords => {
       const { width, height } = getContainerBounds();
       return clampSpyglassLens(lens, width, height);
+    },
+    [getContainerBounds]
+  );
+
+  const announceLensChange = useCallback(
+    (lens: SpyglassLensCoords, action: 'moved' | 'resized') => {
+      const { width, height } = getContainerBounds();
+      const xPct = Math.round((lens.x / Math.max(1, width)) * 100);
+      const yPct = Math.round((lens.y / Math.max(1, height)) * 100);
+      setLiveAnnouncement(
+        `Spyglass lens ${action}: ${xPct}% across, ${yPct}% down, radius ${lens.radius} pixels.`
+      );
     },
     [getContainerBounds]
   );
@@ -152,13 +168,17 @@ export function SpyglassLensOverlay({
     onPreviewRef.current?.(lens);
   }, []);
 
-  // Keep DOM synced when value changes externally
+  // Keep DOM synced when value changes externally, and announce preset radius changes
   useEffect(() => {
     if (!isDraggingRef.current) {
       pendingRef.current = value;
       applyDomLens(value);
     }
-  }, [value, applyDomLens]);
+    if (value.radius !== prevRadiusRef.current) {
+      prevRadiusRef.current = value.radius;
+      announceLensChange(value, 'resized');
+    }
+  }, [value, applyDomLens, announceLensChange]);
 
   // Clamp lens center & radius inside container on window or container resize
   useEffect(() => {
@@ -207,8 +227,8 @@ export function SpyglassLensOverlay({
     if (!cached || cached.width <= 0 || cached.height <= 0) return null;
     return clampSpyglassLens(
       {
-        x: clientX - cached.left,
-        y: clientY - cached.top,
+        x: clientX - cached.left - grabOffsetRef.current.dx,
+        y: clientY - cached.top - grabOffsetRef.current.dy,
         radius: pendingRef.current.radius,
       },
       cached.width,
@@ -222,16 +242,16 @@ export function SpyglassLensOverlay({
       event.stopPropagation();
       const bounds = getContainerBounds();
       dragRectRef.current = bounds;
+      const pointerX = event.clientX - bounds.left;
+      const pointerY = event.clientY - bounds.top;
+      grabOffsetRef.current = {
+        dx: pointerX - pendingRef.current.x,
+        dy: pointerY - pendingRef.current.y,
+      };
       isDraggingRef.current = true;
       event.currentTarget.setPointerCapture?.(event.pointerId);
-
-      const next = computeLensFromClient(event.clientX, event.clientY);
-      if (next) {
-        pendingRef.current = next;
-        applyDomLens(next);
-      }
     },
-    [getContainerBounds, computeLensFromClient, applyDomLens]
+    [getContainerBounds]
   );
 
   const handlePointerMove = useCallback(
@@ -263,6 +283,7 @@ export function SpyglassLensOverlay({
       if (!isDraggingRef.current) return;
       isDraggingRef.current = false;
       dragRectRef.current = null;
+      grabOffsetRef.current = { dx: 0, dy: 0 };
       if (rafIdRef.current !== null && typeof window !== 'undefined') {
         window.cancelAnimationFrame?.(rafIdRef.current);
         rafIdRef.current = null;
@@ -282,28 +303,37 @@ export function SpyglassLensOverlay({
       }
       const current = pendingRef.current;
       let next: SpyglassLensCoords | null = null;
+      let action: 'moved' | 'resized' | null = null;
       if (event.key === 'ArrowLeft') {
         next = clampLensToViewport({ ...current, x: current.x - KEYBOARD_MOVE_STEP });
+        action = 'moved';
       } else if (event.key === 'ArrowRight') {
         next = clampLensToViewport({ ...current, x: current.x + KEYBOARD_MOVE_STEP });
+        action = 'moved';
       } else if (event.key === 'ArrowUp') {
         next = clampLensToViewport({ ...current, y: current.y - KEYBOARD_MOVE_STEP });
+        action = 'moved';
       } else if (event.key === 'ArrowDown') {
         next = clampLensToViewport({ ...current, y: current.y + KEYBOARD_MOVE_STEP });
+        action = 'moved';
       } else if (event.key === '+' || event.key === '=') {
         next = clampLensToViewport({ ...current, radius: current.radius + KEYBOARD_RADIUS_STEP });
+        action = 'resized';
       } else if (event.key === '-' || event.key === '_') {
         next = clampLensToViewport({ ...current, radius: current.radius - KEYBOARD_RADIUS_STEP });
+        action = 'resized';
       }
 
-      if (next) {
+      if (next && action) {
         event.preventDefault();
         pendingRef.current = next;
+        prevRadiusRef.current = next.radius;
         applyDomLens(next);
         onCommitRef.current(next);
+        announceLensChange(next, action);
       }
     },
-    [clampLensToViewport, applyDomLens]
+    [clampLensToViewport, applyDomLens, announceLensChange]
   );
 
   return (
@@ -316,6 +346,16 @@ export function SpyglassLensOverlay({
       className="print-hidden absolute inset-0 z-20 pointer-events-none select-none"
     >
       <div
+        role="status"
+        aria-live="polite"
+        aria-atomic="true"
+        data-testid="spyglass-live-status"
+        className="sr-only"
+      >
+        {liveAnnouncement}
+      </div>
+
+      <div
         data-testid="spyglass-overlay-pills"
         className="hidden sm:flex absolute top-3 left-14 right-3 flex-wrap items-start justify-between gap-1.5"
       >
@@ -327,34 +367,34 @@ export function SpyglassLensOverlay({
         </span>
       </div>
 
-      {/* Circular Spyglass Ring & Draggable Handle */}
+      {/* Circular Spyglass Ring (interior passes clicks/pans through to Leaflet) */}
       <div
         ref={ringRef}
-        role="application"
-        // biome-ignore lint/a11y/noNoninteractiveTabindex: 2D spatial drag handle uses ARIA application role and requires keyboard focus
-        tabIndex={0}
-        aria-label={`Spyglass lens comparing ${lensLabel} over ${baseLabel}. Use arrow keys to move lens and plus or minus keys to resize.`}
-        aria-roledescription="draggable spyglass lens"
-        data-testid="spyglass-lens-handle"
-        onPointerDown={handlePointerDown}
-        onPointerMove={handlePointerMove}
-        onPointerUp={finishDrag}
-        onPointerCancel={finishDrag}
-        onKeyDown={handleKeyDown}
+        data-testid="spyglass-lens-ring"
         style={{
           left: `${value.x}px`,
           top: `${value.y}px`,
           width: `${value.radius * 2}px`,
           height: `${value.radius * 2}px`,
         }}
-        className="pointer-events-auto touch-none absolute -translate-x-1/2 -translate-y-1/2 rounded-full border-3 border-paper-bg ring-2 ring-potteries-brick shadow-floating cursor-grab active:cursor-grabbing focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink-primary"
+        className="pointer-events-none absolute -translate-x-1/2 -translate-y-1/2 rounded-full border-3 border-paper-bg ring-2 ring-potteries-brick shadow-floating"
       >
-        <span
-          aria-hidden="true"
-          className="absolute -bottom-3.5 left-1/2 -translate-x-1/2 inline-flex items-center justify-center w-8 h-8 rounded-full bg-potteries-brick text-white border-2 border-paper-bg shadow-floating"
+        <div
+          role="application"
+          // biome-ignore lint/a11y/noNoninteractiveTabindex: 2D spatial drag handle uses ARIA application role and requires keyboard focus
+          tabIndex={0}
+          aria-label={`Spyglass lens comparing ${lensLabel} over ${baseLabel}. Use arrow keys to move lens and plus or minus keys to resize.`}
+          aria-roledescription="draggable spyglass lens"
+          data-testid="spyglass-lens-handle"
+          onPointerDown={handlePointerDown}
+          onPointerMove={handlePointerMove}
+          onPointerUp={finishDrag}
+          onPointerCancel={finishDrag}
+          onKeyDown={handleKeyDown}
+          className="pointer-events-auto touch-none absolute -bottom-[22px] sm:-bottom-4 left-1/2 -translate-x-1/2 inline-flex items-center justify-center min-w-[44px] min-h-[44px] sm:min-w-0 sm:min-h-0 sm:w-8 sm:h-8 rounded-full bg-potteries-brick text-white border-2 border-paper-bg shadow-floating cursor-grab active:cursor-grabbing focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink-primary"
         >
-          <Move className="w-3.5 h-3.5" />
-        </span>
+          <Move className="w-4 h-4 sm:w-3.5 sm:h-3.5" aria-hidden="true" />
+        </div>
       </div>
     </div>
   );

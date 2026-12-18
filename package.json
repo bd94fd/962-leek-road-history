@@ -29,6 +29,7 @@
     "sync:pasttrack": "node scripts/sync-pasttrack-assets.mjs",
     "sync:crt": "node scripts/sync-crt-assets.mjs",
     "sync:dossier": "node scripts/sync-dossier-captions.mjs",
+    "sync:storytelling-indexes": "node scripts/generate-storytelling-indexes.mjs",
     "research:geograph": "node scripts/research/query-geograph.mjs",
     "research:ia": "node scripts/research/query-internet-archive.mjs",
     "research:uk-gov": "node scripts/research/query-uk-open-data.mjs",

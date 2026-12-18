@@ -3,8 +3,9 @@ import {
   getWalkingDistanceFromHome,
   type WalkingDistanceInfo,
 } from '../utils/walkingDistance';
+import type { CanonicalWalkingAdventureId } from './mapRegistry';
 
-export type WalkingAdventureId = 'trains-canal' | 'coal-mills-secrets' | 'abbey-village';
+export type WalkingAdventureId = CanonicalWalkingAdventureId;
 
 export interface WalkingAdventure {
   id: WalkingAdventureId;

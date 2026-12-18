@@ -216,4 +216,84 @@ describe('TimelineTab — era-scoped synchronized map plate override', () => {
       vi.unstubAllGlobals();
     }
   });
+
+  it('Wave 47: binds sticky era panel to --sticky-subbar-height, expands desktop pin hit targets & action names, groups descriptive map layers, and opens/closes accessible mobile drawer', async () => {
+    const user = userEvent.setup();
+    render(<TimelineTab onJumpToMap={vi.fn()} onSelectImage={vi.fn()} />);
+
+    // 1. Dynamic sticky offset & max-height bound to --sticky-subbar-height
+    const eraPanel = screen.getByRole('complementary', { name: 'Synchronized Era Map Panel' });
+    expect(eraPanel.className).toContain('--sticky-subbar-height');
+    expect(eraPanel.className).toContain(
+      'lg:max-h-[calc(100vh-var(--sticky-nav-height,57px)-var(--sticky-subbar-height,7.5rem)-2rem)]'
+    );
+
+    // 2. Desktop pin hit targets >= 24px, action-oriented aria-label, z-index layering
+    const desktopPin = within(eraPanel).getByRole('button', {
+      name: 'Open 962 Leek Rd on Full Map',
+    });
+    expect(desktopPin.className).toContain('min-w-[24px]');
+    expect(desktopPin.className).toContain('min-h-[24px]');
+
+    // 3. Map Layer Switcher wrapped in role="group" with descriptive labels (no bare hover-only title)
+    const layerGroup = within(eraPanel).getByRole('group', { name: 'Era map layers' });
+    const layerBtns = within(layerGroup).getAllByRole('button');
+    expect(layerBtns.length).toBeGreaterThan(1);
+    for (const btn of layerBtns) {
+      expect(btn.getAttribute('title')).toBeNull();
+      expect((btn.textContent ?? '').trim().length).toBeGreaterThan(8);
+    }
+
+    // 4. Sticky mobile map launcher opens accessible drawer and Escape restores focus to launcher
+    const launcherBar = screen.getByTestId('timeline-mobile-map-launcher-bar');
+    expect(launcherBar.className).toContain('--mobile-bottom-nav-height');
+    const launcherBtn = screen.getByTestId('timeline-mobile-map-launcher');
+    await user.click(launcherBtn);
+    const drawer = screen.getByTestId('timeline-mobile-map-drawer');
+    expect(drawer.getAttribute('role')).toBe('dialog');
+    expect(drawer.getAttribute('aria-modal')).toBe('true');
+
+    fireEvent.keyDown(window, { key: 'Escape' });
+    expect(screen.queryByTestId('timeline-mobile-map-drawer')).toBeNull();
+    await act(async () => {
+      await new Promise((r) => setTimeout(r, 20));
+    });
+    expect(document.activeElement).toBe(launcherBtn);
+  });
+
+  it('Wave 47: pins every own-era timeline event landmark, avoids bottom-right Inspect collisions, and defines mapHandoffByFile for all alternate plates', () => {
+    // Every timeline event with a landmarkId is pinned in its own era
+    for (const ev of TIMELINE) {
+      if (!ev.landmarkId) continue;
+      const eraLayer = TIMELINE_SPATIAL_LAYERS[ev.era];
+      const pinnedIds = new Set(eraLayer.landmarks.map((p) => p.landmarkId));
+      expect(pinnedIds.has(ev.landmarkId), `${ev.era} missing ${ev.landmarkId} (${ev.id})`).toBe(
+        true
+      );
+    }
+
+    // Victorian Finney Gardens labelPlacement is not 'bottom' and no pin collides with bottom-right button
+    const victorianFinney = TIMELINE_SPATIAL_LAYERS.Victorian.landmarks.find(
+      (p) => p.landmarkId === 'finney-gardens'
+    );
+    expect(victorianFinney?.labelPlacement).not.toBe('bottom');
+
+    for (const [era, layer] of Object.entries(TIMELINE_SPATIAL_LAYERS)) {
+      for (const pin of layer.landmarks) {
+        expect(pin.xPercent).toBeGreaterThanOrEqual(5);
+        expect(pin.xPercent).toBeLessThanOrEqual(95);
+        expect(pin.yPercent).toBeGreaterThanOrEqual(5);
+        expect(pin.yPercent).toBeLessThanOrEqual(95);
+        // Bottom-right Inspect map plate safe zone
+        expect(pin.xPercent > 65 && pin.yPercent > 82, `${era}:${pin.landmarkId}`).toBe(false);
+      }
+      // Every alternateMapFile has an explicit mapHandoffByFile entry
+      for (const altFile of layer.alternateMapFiles) {
+        expect(
+          layer.mapHandoffByFile && Object.hasOwn(layer.mapHandoffByFile, altFile),
+          `${era} missing mapHandoffByFile for ${altFile}`
+        ).toBe(true);
+      }
+    }
+  });
 });

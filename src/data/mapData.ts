@@ -2222,6 +2222,7 @@ const CHRONOLOGICAL_ERA_STOPS: readonly GuidedTourStop[] = [
     layerNote: 'OS 6-inch (75% opacity) + Coal Seams & Made Ground layers',
     imageFiles: [
       'pasttrack_1964_adderley_green_mineral_railway_38857.jpg',
+      'commons_2014_course_disused_railway_4068618.jpg',
       'potteries_1880_os_hanley_bucknall_colliery.png',
       'commons_1883_1894_os_six_inch_staffs_012_sw.jpg',
       'potteries_goodwin_foundry_casting.jpg',
@@ -2252,6 +2253,7 @@ const CHRONOLOGICAL_ERA_STOPS: readonly GuidedTourStop[] = [
     layerNote: 'Close-up · OS 6-inch (80% opacity) + Trent Terrace Footprint',
     imageFiles: [
       'facade_966_964_962_leek_road.png',
+      'pasttrack_1964_trent_terrace_front.png',
       'ia_1913_john_bull_16_trent_terrace.png',
       'ia_1914_john_bull_41_trent_terrace.png',
       'tna_ir132_6_bucknall.png',
@@ -2319,6 +2321,7 @@ const CHRONOLOGICAL_ERA_STOPS: readonly GuidedTourStop[] = [
     layerNote: 'OS 6-inch (40% opacity) over Aerial Satellite + Terrace Footprint',
     imageFiles: [
       'commons_1962_bucknall_northwood_station.jpg',
+      'commons_2020_bucknall_northwood_station_6486867.jpg',
       'pasttrack_1964_trent_terrace_front.png',
       'pasttrack_1964_trent_terrace_rear.png',
       'pasttrack_1963_bucknall_station_35675.png',
@@ -2355,6 +2358,7 @@ const CHRONOLOGICAL_ERA_STOPS: readonly GuidedTourStop[] = [
     layerNote: 'Aerial Satellite (0% historic overlay) + Trent Terrace Footprint',
     imageFiles: [
       'commons_2024_aerial_bucknall_park_pond.jpg',
+      'pasttrack_1964_bucknall_park_view.png',
       'commons_2021_ivy_house_lift_bridge_6868887.jpg',
       'coal_mine_entries_2026.png',
       'coal_shallow_workings_2026.png',
@@ -2388,6 +2392,7 @@ const INDUSTRIAL_MINING_RAILWAY_STOPS: readonly GuidedTourStop[] = [
     layerNote: 'OS 6-inch (80% opacity) + BGS Coal Seams & Artificial Ground',
     imageFiles: [
       'pasttrack_1964_view_east_abbey_lane_38825.jpg',
+      'commons_2014_anchor_road_adderley_green_4068718.jpg',
       'potteries_1880_os_hanley_bucknall_colliery.png',
       'coal_shallow_workings_2026.png',
       'potteries_goodwin_foundry_casting.jpg',
@@ -2417,6 +2422,7 @@ const INDUSTRIAL_MINING_RAILWAY_STOPS: readonly GuidedTourStop[] = [
     layerNote: 'OS 6-inch (75% opacity) + BGS Bedrock & Coal Seams',
     imageFiles: [
       'pasttrack_1963_bucknall_station_south_38374.jpg',
+      'commons_2006_berry_hill_stoke_120585.jpg',
       'coal_mine_entries_2026.png',
       'bgs_geology_st1_6at.png',
     ],
