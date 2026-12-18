@@ -4,11 +4,15 @@ import { describe, expect, it, vi } from 'vitest';
 import App from '../App';
 import { ArchiveSearch } from '../components/ArchiveSearch';
 import ChecklistTab from '../components/ChecklistTab';
+import { CitationList } from '../components/CitationList';
 import ExploreTab from '../components/ExploreTab';
+import { ExportMenu } from '../components/ExportMenu';
 import GalleryView from '../components/GalleryView';
 import HistoricMapTab from '../components/HistoricMapTab';
 import ImageComparisonViewer from '../components/ImageComparisonViewer';
 import { LightboxModal } from '../components/LightboxModal';
+import SavedCollectionDrawer from '../components/SavedCollectionDrawer';
+import SourcesTab from '../components/SourcesTab';
 import TimelineTab from '../components/TimelineTab';
 import { COMPARISON_PAIRS } from '../data/comparisonPairs';
 import { GALLERY_ITEMS } from '../data/galleryData';
@@ -470,6 +474,130 @@ describe('Wave 28 — WCAG 2.2 Accessibility Fixes', () => {
       expect(getButtonAccessibleName(savedTrigger)).toBe('Saved 1 item in collection');
       assertButtonsSatisfyLabelInName(savedContainer);
       window.localStorage.removeItem('bucknall-saved-collection-v1');
+    });
+  });
+
+  describe('7. Wave 46 — Button border contrast (SC 1.4.11) & ExportMenu WAI-ARIA menu navigation (SC 4.1.2, 2.4.3)', () => {
+    it('ensures interactive buttons in SourcesTab, CitationList, and ImageComparisonViewer do not use border-border-hairline', async () => {
+      const { container: citationContainer, unmount: unmountCitation } = render(
+        <CitationList sourceIds={['hmlr_price_paid', 'epc_962']} collapsible />
+      );
+      const toggleBtn = citationContainer.querySelector<HTMLButtonElement>(
+        '[data-testid="citation-disclosure-toggle"]'
+      );
+      expect(toggleBtn?.className).toContain('border-control-border');
+      expect(toggleBtn?.className).not.toContain('border-border-hairline');
+      unmountCitation();
+
+      const { container: sourcesContainer, unmount: unmountSources } = render(<SourcesTab />);
+      await screen.findAllByText(/Cited by \(/i);
+      for (const btn of Array.from(sourcesContainer.querySelectorAll('button'))) {
+        expect(btn.className).not.toContain('border-border-hairline');
+      }
+      unmountSources();
+
+      const { container: compareContainer, unmount: unmountCompare } = render(
+        <ImageComparisonViewer selectedPairId={COMPARISON_PAIRS[0].id} onSelectPair={vi.fn()} />
+      );
+      for (const btn of Array.from(compareContainer.querySelectorAll('button'))) {
+        expect(btn.className).not.toContain('border-border-hairline');
+      }
+      unmountCompare();
+    });
+
+    it('supports WAI-ARIA ArrowDown/ArrowUp/Home/End/Tab navigation, focus return, status announcement, and nested SavedCollectionDrawer Escape isolation in ExportMenu', async () => {
+      const user = userEvent.setup();
+      const buildContent = vi.fn(() => '@misc{test}');
+      const createObjectUrlSpy = vi
+        .spyOn(URL, 'createObjectURL')
+        .mockReturnValue('blob:test-export');
+      const revokeObjectUrlSpy = vi.spyOn(URL, 'revokeObjectURL').mockImplementation(() => {});
+
+      const { unmount } = render(
+        <ExportMenu
+          label="Export"
+          itemCount={3}
+          filenamePrefix="test-archive"
+          buildContent={buildContent}
+        />
+      );
+
+      const trigger = screen.getByRole('button', { name: 'Export' });
+      trigger.focus();
+
+      // ArrowDown opens menu and focuses first menuitem (BibTeX)
+      fireEvent.keyDown(trigger, { key: 'ArrowDown' });
+      const menu = await screen.findByRole('menu', { name: 'Export format options' });
+      const items = within(menu).getAllByRole('menuitem');
+      expect(items).toHaveLength(4);
+      const countEl = within(menu).getByText('Export 3 records');
+      expect(countEl.getAttribute('role')).toBe('none');
+
+      await waitFor(() => {
+        expect(document.activeElement).toBe(items[0]);
+      });
+
+      // ArrowDown, End, Home, ArrowUp wrap-around
+      fireEvent.keyDown(menu, { key: 'ArrowDown' });
+      expect(document.activeElement).toBe(items[1]);
+      fireEvent.keyDown(menu, { key: 'End' });
+      expect(document.activeElement).toBe(items[3]);
+      fireEvent.keyDown(menu, { key: 'ArrowDown' });
+      expect(document.activeElement).toBe(items[0]);
+      fireEvent.keyDown(menu, { key: 'ArrowUp' });
+      expect(document.activeElement).toBe(items[3]);
+      fireEvent.keyDown(menu, { key: 'Home' });
+      expect(document.activeElement).toBe(items[0]);
+
+      // Selecting format closes menu, announces status, and restores focus to trigger
+      await user.click(items[0]);
+      expect(screen.queryByRole('menu')).toBeNull();
+      expect(document.activeElement).toBe(trigger);
+      expect(screen.getByRole('status').textContent).toContain('BibTeX (.bib)');
+
+      // ArrowUp on closed trigger opens menu and focuses last item (JSON)
+      fireEvent.keyDown(trigger, { key: 'ArrowUp' });
+      const reopenedMenu = await screen.findByRole('menu', { name: 'Export format options' });
+      const reopenedItems = within(reopenedMenu).getAllByRole('menuitem');
+      await waitFor(() => {
+        expect(document.activeElement).toBe(reopenedItems[3]);
+      });
+
+      // Tab closes menu without trapping focus
+      fireEvent.keyDown(reopenedMenu, { key: 'Tab' });
+      expect(screen.queryByRole('menu')).toBeNull();
+      unmount();
+
+      // Nested Escape inside SavedCollectionDrawer closes only ExportMenu and keeps drawer open
+      window.localStorage.setItem(
+        'bucknall-saved-collection-v1',
+        JSON.stringify({
+          plates: [GALLERY_ITEMS[0].file],
+          comparisons: [],
+          sources: [],
+        })
+      );
+      const onCloseDrawer = vi.fn();
+      render(
+        <SavedCollectionDrawer
+          open={true}
+          onClose={onCloseDrawer}
+          onJumpToPlate={vi.fn()}
+          onJumpToComparison={vi.fn()}
+          onJumpToSource={vi.fn()}
+        />
+      );
+      const exportPackBtn = screen.getByRole('button', { name: /Export pack/i });
+      await user.click(exportPackBtn);
+      await screen.findByRole('menu', { name: /Export pack format options/i });
+      fireEvent.keyDown(document, { key: 'Escape' });
+      expect(screen.queryByRole('menu')).toBeNull();
+      expect(onCloseDrawer).not.toHaveBeenCalled();
+      expect(document.activeElement).toBe(exportPackBtn);
+
+      window.localStorage.removeItem('bucknall-saved-collection-v1');
+      createObjectUrlSpy.mockRestore();
+      revokeObjectUrlSpy.mockRestore();
     });
   });
 });

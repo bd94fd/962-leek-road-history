@@ -1,8 +1,15 @@
-import { CHECKLIST } from '../data/checklistData';
+import { CHECKLIST, FOLLOW_UP_TASKS, UNCONFIRMED_LEADS } from '../data/checklistData';
+import { COMPARISON_PAIRS } from '../data/comparisonPairs';
+import { deriveArchiveSlots } from '../data/deriveHistory';
 import { GALLERY_ITEMS } from '../data/galleryData';
 import { ENRICHED_LOCAL_STORIES } from '../data/localStories';
-import { MAP_LANDMARKS } from '../data/mapData';
-import { AUDIT_CORRECTIONS, KEY_FACTS, VIDEOS } from '../data/overviewData';
+import {
+  BGS_BOREHOLES,
+  HISTORIC_AERIAL_VIEWS,
+  MAP_LANDMARKS,
+  STATUTORY_HERITAGE_RECORDS,
+} from '../data/mapData';
+import { AUDIT_CORRECTIONS, GEOLOGY_SOURCE_IDS, KEY_FACTS, VIDEOS } from '../data/overviewData';
 import { SOLD_PRICES_962, TERRACE_EPC_ONLY, TERRACE_SALES } from '../data/pricesData';
 import { MODERN_RESIDENTS, RESIDENTS } from '../data/residentsData';
 import type { SourceId } from '../data/sources';
@@ -11,7 +18,10 @@ import type { TabId } from './hashState';
 import {
   getChecklistRecordId,
   getEpcOnlyRecordId,
+  getFollowUpRecordId,
+  getLeadRecordId,
   getOverviewAuditId,
+  getOverviewContextId,
   getOverviewFactId,
   getOverviewVideoId,
   getPriceRecordId,
@@ -28,6 +38,8 @@ export interface SourceBacklink {
   item?: string | null;
   storyId?: string | null;
   img?: string | null;
+  comparePairId?: string | null;
+  q?: string | null;
 }
 
 let cachedIndex: ReadonlyMap<string, readonly SourceBacklink[]> | null = null;
@@ -216,6 +228,100 @@ function buildSourceBacklinkIndex(): ReadonlyMap<string, readonly SourceBacklink
       tab: 'gallery',
       img: plate.file,
     });
+  }
+
+  for (const rec of STATUTORY_HERITAGE_RECORDS) {
+    const item = `statutory-heritage-${rec.id}`;
+    add(rec.sourceId, {
+      id: item,
+      label: `${rec.name} (${rec.reference})`,
+      section: 'Map',
+      tab: 'map',
+      item,
+    });
+  }
+
+  for (const bh of BGS_BOREHOLES) {
+    const item = `bgs-borehole-${bh.id}`;
+    add(bh.sourceId, {
+      id: item,
+      label: `BGS Borehole ${bh.id}`,
+      section: 'Map',
+      tab: 'map',
+      item,
+    });
+  }
+
+  for (const view of HISTORIC_AERIAL_VIEWS) {
+    const item = `map-aerial-${view.id}`;
+    add(view.sourceId, {
+      id: item,
+      label: `${view.year} Aerial · ${view.title}`,
+      section: 'Map',
+      tab: 'map',
+      item,
+    });
+  }
+
+  const floodPlanningItem = getOverviewContextId('flood-planning');
+  for (const sid of GEOLOGY_SOURCE_IDS) {
+    add(sid, {
+      id: floodPlanningItem,
+      label: 'Geology, Mining & Flood Context',
+      section: 'Overview',
+      tab: 'overview',
+      item: floodPlanningItem,
+    });
+  }
+
+  for (const task of FOLLOW_UP_TASKS) {
+    const item = getFollowUpRecordId(task.id);
+    for (const sid of task.sourceIds) {
+      add(sid, {
+        id: item,
+        label: task.subject,
+        section: 'Checklist',
+        tab: 'checklist',
+        item,
+      });
+    }
+  }
+
+  for (const lead of UNCONFIRMED_LEADS) {
+    const item = getLeadRecordId(lead.id);
+    for (const sid of lead.sourceIds) {
+      add(sid, {
+        id: item,
+        label: lead.title,
+        section: 'Checklist',
+        tab: 'checklist',
+        item,
+      });
+    }
+  }
+
+  for (const pair of COMPARISON_PAIRS) {
+    for (const sid of pair.sourceIds) {
+      add(sid, {
+        id: `compare-${pair.id}`,
+        label: pair.title,
+        section: 'Compare',
+        tab: 'gallery',
+        comparePairId: pair.id,
+      });
+    }
+  }
+
+  for (const rec of deriveArchiveSlots()) {
+    for (const sid of rec.sourceIds) {
+      add(sid, {
+        id: `archive-slot-${rec.id}`,
+        label: `${rec.repositoryCode} · ${rec.archiveReference}`,
+        section: 'Archive',
+        tab: 'sources',
+        q: rec.archiveReference,
+      });
+    }
   }
 
   cachedIndex = map;

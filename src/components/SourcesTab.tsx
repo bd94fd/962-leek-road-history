@@ -81,6 +81,8 @@ export interface SourcesTabProps {
     item?: string | null;
     storyId?: string | null;
     img?: string | null;
+    comparePairId?: string | null;
+    q?: string | null;
   }) => void;
 }
 
@@ -396,7 +398,7 @@ export default function SourcesTab({
     <section
       ref={listRef}
       aria-labelledby="sources-bibliography-heading"
-      className="bg-white rounded-xl border border-border-hairline p-5 sm:p-6 space-y-5"
+      className="scroll-mt-20 bg-white rounded-xl border border-border-hairline p-5 sm:p-6 space-y-5"
     >
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="space-y-1">
@@ -712,6 +714,8 @@ export default function SourcesTab({
                                   item: link.item ?? null,
                                   storyId: link.storyId ?? null,
                                   img: link.img ?? null,
+                                  comparePairId: link.comparePairId ?? null,
+                                  q: link.q ?? null,
                                 })
                               }
                               className="inline-flex items-center gap-1 px-2 py-0.5 min-h-[28px] rounded-full bg-white border border-border-interactive text-xs text-blue-brick hover:border-potteries-brick hover:text-potteries-brick transition-colors cursor-pointer max-w-full"
@@ -732,7 +736,7 @@ export default function SourcesTab({
                                   [src.id]: !prev[src.id],
                                 }))
                               }
-                              className="inline-flex items-center px-2 py-0.5 min-h-[28px] rounded-full bg-surface-muted border border-border-hairline text-xs font-semibold text-ink-secondary hover:text-ink-primary transition-colors cursor-pointer"
+                              className="inline-flex items-center px-2 py-0.5 min-h-[28px] rounded-full bg-surface-muted border border-control-border text-xs font-semibold text-ink-secondary hover:text-ink-primary transition-colors cursor-pointer"
                             >
                               {isExpanded ? 'Show fewer' : `+${hiddenCount} more`}
                             </button>

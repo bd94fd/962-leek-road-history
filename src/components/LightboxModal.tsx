@@ -37,7 +37,7 @@ import {
   copyTextToClipboard,
   formatGalleryCitation,
 } from '../utils/citationFormat';
-import { LANDMARK_BY_GALLERY_FILE } from '../utils/galleryFilters';
+import { LANDMARKS_BY_GALLERY_FILE } from '../utils/galleryFilters';
 import { buildHashState } from '../utils/hashState';
 import { getLightboxZoomAction } from '../utils/keyboardShortcuts';
 import {
@@ -652,22 +652,27 @@ export const LightboxModal = memo(function LightboxModal({
   }, [item?.file]);
 
   const { isPlateSaved, togglePlate } = useSavedCollection();
-  const landmarkId = item ? (LANDMARK_BY_GALLERY_FILE.get(item.file) ?? null) : null;
+  const landmarkIds = useMemo(
+    () => (item ? (LANDMARKS_BY_GALLERY_FILE.get(item.file) ?? []) : []),
+    [item]
+  );
   const siblingPlates = useMemo(() => {
-    if (!landmarkId) return [];
-    const landmark = LANDMARK_INDEX_BY_ID.get(landmarkId);
-    if (!landmark) return [];
+    if (landmarkIds.length === 0) return [];
     const files: string[] = [];
     const seen = new Set<string>();
-    if (landmark.imageFile && !seen.has(landmark.imageFile)) {
-      seen.add(landmark.imageFile);
-      files.push(landmark.imageFile);
-    }
-    if (landmark.secondaryImageFiles) {
-      for (const secondary of landmark.secondaryImageFiles) {
-        if (secondary && !seen.has(secondary)) {
-          seen.add(secondary);
-          files.push(secondary);
+    for (const lmId of landmarkIds) {
+      const landmark = LANDMARK_INDEX_BY_ID.get(lmId);
+      if (!landmark) continue;
+      if (landmark.imageFile && !seen.has(landmark.imageFile)) {
+        seen.add(landmark.imageFile);
+        files.push(landmark.imageFile);
+      }
+      if (landmark.secondaryImageFiles) {
+        for (const secondary of landmark.secondaryImageFiles) {
+          if (secondary && !seen.has(secondary)) {
+            seen.add(secondary);
+            files.push(secondary);
+          }
         }
       }
     }
@@ -678,7 +683,7 @@ export const LightboxModal = memo(function LightboxModal({
       if (entry) resolved.push(entry);
     }
     return resolved.length >= 2 ? resolved : [];
-  }, [landmarkId]);
+  }, [landmarkIds]);
 
   if (!item) return null;
 
@@ -1095,16 +1100,33 @@ export const LightboxModal = memo(function LightboxModal({
             )}
             <div className="pt-1 flex flex-wrap items-center justify-between gap-2">
               <div className="flex flex-wrap items-center gap-2">
-                {landmarkId && onViewOnMap && (
+                {landmarkIds.length === 1 && onViewOnMap && (
                   <button
                     type="button"
-                    onClick={() => onViewOnMap(landmarkId)}
-                    className="inline-flex items-center gap-1.5 px-2.5 py-1 min-h-[32px] rounded-lg bg-[#1F4E5F] hover:bg-[#183E4C] text-white text-xs font-semibold cursor-pointer transition-colors"
+                    onClick={() => onViewOnMap(landmarkIds[0])}
+                    className="inline-flex items-center gap-1.5 px-2.5 py-1 min-h-[44px] sm:min-h-[32px] rounded-lg bg-[#1F4E5F] hover:bg-[#183E4C] text-white text-xs font-semibold cursor-pointer transition-colors"
                   >
                     <MapPin className="w-3.5 h-3.5" aria-hidden="true" />
                     <span>View on map</span>
                   </button>
                 )}
+                {landmarkIds.length > 1 &&
+                  onViewOnMap &&
+                  landmarkIds.map((lmId) => {
+                    const shortTitle = LANDMARK_INDEX_BY_ID.get(lmId)?.shortTitle ?? lmId;
+                    return (
+                      <button
+                        key={lmId}
+                        type="button"
+                        aria-label={`View ${shortTitle} on map`}
+                        onClick={() => onViewOnMap(lmId)}
+                        className="inline-flex items-center gap-1.5 px-2.5 py-1 min-h-[44px] sm:min-h-[32px] rounded-lg bg-[#1F4E5F] hover:bg-[#183E4C] text-white text-xs font-semibold cursor-pointer transition-colors"
+                      >
+                        <MapPin className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                        <span>{shortTitle}</span>
+                      </button>
+                    );
+                  })}
                 {comparisonPair && onCompare && (
                   <button
                     type="button"

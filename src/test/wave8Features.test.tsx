@@ -29,7 +29,7 @@ import {
 import {
   getGalleryItemDecade,
   getLicenceTier,
-  LANDMARK_BY_GALLERY_FILE,
+  LANDMARKS_BY_GALLERY_FILE,
   sortGalleryItems,
 } from '../utils/galleryFilters';
 import { buildHashState, parseHashState } from '../utils/hashState';
@@ -177,7 +177,7 @@ describe('Wave 8 utilities', () => {
     const desc = sortGalleryItems(GALLERY_ITEMS, 'date-desc');
     expect(yearOf(asc[0].date) ?? 9999).toBeLessThanOrEqual(yearOf(asc[10].date) ?? 9999);
     expect(yearOf(desc[0].date) ?? 0).toBeGreaterThanOrEqual(yearOf(desc[10].date) ?? 0);
-    expect(LANDMARK_BY_GALLERY_FILE.size).toBeGreaterThan(25);
+    expect(LANDMARKS_BY_GALLERY_FILE.size).toBeGreaterThan(25);
   });
 
   it('round-trips Wave 8 URL hash parameters for Timeline, Gallery, and Historic Map', () => {

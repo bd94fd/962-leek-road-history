@@ -991,7 +991,7 @@ export default function ImageComparisonViewer({
                       className={`text-left flex items-start gap-2.5 p-2 min-h-[44px] rounded-xl border transition-colors cursor-pointer ${
                         isCurrent
                           ? 'bg-potteries-brick/10 border-potteries-brick ring-1 ring-potteries-brick'
-                          : 'bg-paper-bg/70 border-border-hairline hover:border-potteries-brick hover:bg-white'
+                          : 'bg-paper-bg/70 border-control-border hover:border-potteries-brick hover:bg-white'
                       }`}
                     >
                       <span className="w-16 h-12 rounded-lg overflow-hidden bg-surface-muted shrink-0 block">

@@ -146,6 +146,56 @@ for (const file of files) {
       }
     }
   }
+
+  // 3. Enforce WCAG 2.2 SC 1.4.11 non-text contrast: interactive <button> elements must not use border-border-hairline
+  if (file.endsWith('.tsx')) {
+    let idx = 0;
+    while (idx < content.length) {
+      const start = content.indexOf('<button', idx);
+      if (start === -1) break;
+      const nextChar = content[start + 7] ?? '';
+      if (!/[\s/>]/.test(nextChar)) {
+        idx = start + 7;
+        continue;
+      }
+      // Scan to closing '>' of opening <button ...> tag, skipping JSX {...} expressions and quoted strings
+      let pos = start + 7;
+      let braceDepth = 0;
+      let quote = null;
+      while (pos < content.length) {
+        const ch = content[pos];
+        if (quote) {
+          if (ch === '\\') {
+            pos += 2;
+            continue;
+          }
+          if (ch === quote) quote = null;
+        } else if (ch === '"' || ch === "'" || ch === '`') {
+          quote = ch;
+        } else if (ch === '{') {
+          braceDepth += 1;
+        } else if (ch === '}' && braceDepth > 0) {
+          braceDepth -= 1;
+        } else if (ch === '>' && braceDepth === 0) {
+          break;
+        }
+        pos += 1;
+      }
+      const openTag = content.slice(start, pos + 1);
+      if (/\bborder-border-hairline\b/.test(openTag)) {
+        const lineNum = content.slice(0, start).split(/\r?\n/).length;
+        violations.push({
+          file: rel,
+          line: lineNum,
+          kind: 'button-border-contrast',
+          token: 'border-border-hairline',
+          detail:
+            'Interactive <button> uses low-contrast "border-border-hairline" (fails WCAG 2.2 SC 1.4.11) — use "border-control-border" instead',
+        });
+      }
+      idx = pos + 1;
+    }
+  }
 }
 
 if (violations.length > 0) {

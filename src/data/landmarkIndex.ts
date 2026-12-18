@@ -32,6 +32,8 @@ export const LANDMARK_INDEX: readonly LandmarkIndexEntry[] = [
       'rightmove_2006_2007_962_leek_road_front_bedroom.jpg',
       'rightmove_2006_2007_962_leek_road_kitchen.jpg',
       'rightmove_2006_2007_962_leek_road_conservatory.jpg',
+      'tna_ir132_6_bucknall.png',
+      'michelin_1938_mayor_timmis.png',
     ],
   },
   {
@@ -704,6 +706,8 @@ export const LANDMARK_INDEX: readonly LandmarkIndexEntry[] = [
       'potteries_1958_jackson_bros_milton_foundry.jpg',
       'potteries_1890_os_milton_overview.jpg',
       'potteries_1890_os_milton_caldon_trent.jpg',
+      'potteries_1907_james_moss_milton_advert.jpg',
+      'potteries_1909_british_aluminium_milton_advert.jpg',
     ],
   },
   {

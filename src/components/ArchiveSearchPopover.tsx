@@ -1,4 +1,5 @@
-import type { RefObject } from 'react';
+import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { type RefObject, useCallback, useEffect, useRef, useState } from 'react';
 import type {
   ArchiveSearchGroup,
   ArchiveSearchHit,
@@ -45,6 +46,7 @@ export interface ArchiveSearchPopoverProps {
   activeIndex: number;
   searchError: boolean;
   waitingForSearch: boolean;
+  isCompactViewport?: boolean;
   optionIndexByKey: ReadonlyMap<string, FlatSearchOption>;
   optionRefs: RefObject<Array<HTMLDivElement | null>>;
   onRetrySearch: () => void;
@@ -64,12 +66,53 @@ export default function ArchiveSearchPopover({
   activeIndex,
   searchError,
   waitingForSearch,
+  isCompactViewport = false,
   optionIndexByKey,
   optionRefs,
   onRetrySearch,
   onSetActiveIndex,
   onActivateOption,
 }: ArchiveSearchPopoverProps) {
+  const chipStripRef = useRef<HTMLDivElement | null>(null);
+  const [canScrollLeft, setCanScrollLeft] = useState(false);
+  const [canScrollRight, setCanScrollRight] = useState(false);
+
+  const syncChipScrollState = useCallback(() => {
+    const el = chipStripRef.current;
+    if (!el) {
+      setCanScrollLeft(false);
+      setCanScrollRight(false);
+      return;
+    }
+    const maxScroll = el.scrollWidth - el.clientWidth;
+    setCanScrollLeft(el.scrollLeft > 4);
+    setCanScrollRight(maxScroll - el.scrollLeft > 4);
+  }, []);
+
+  useEffect(() => {
+    if (allGroups.length <= 1 || !query.trim()) {
+      setCanScrollLeft(false);
+      setCanScrollRight(false);
+      return;
+    }
+    syncChipScrollState();
+    const el = chipStripRef.current;
+    if (!el || typeof ResizeObserver !== 'function') return;
+    const observer = new ResizeObserver(syncChipScrollState);
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [syncChipScrollState, allGroups.length, query]);
+
+  const scrollChipsBy = useCallback((delta: number) => {
+    const el = chipStripRef.current;
+    if (!el) return;
+    if (typeof el.scrollBy === 'function') {
+      el.scrollBy({ left: delta, behavior: 'smooth' });
+    } else {
+      el.scrollLeft += delta;
+    }
+  }, []);
+
   return (
     <>
       {searchError ? (
@@ -98,18 +141,24 @@ export default function ArchiveSearchPopover({
             <span>
               {totalHits} {totalHits === 1 ? 'match' : 'matches'} for “{query.trim()}”
             </span>
-            <span className="text-[11px] text-ink-secondary">
-              ↑↓ Navigate · Enter Open · Esc Close
-            </span>
+            {!isCompactViewport && (
+              <span className="text-[11px] text-ink-secondary">
+                ↑↓ Navigate · Enter Open · Esc Close
+              </span>
+            )}
           </div>
 
           {allGroups.length > 1 && (
             <div className="shrink-0 relative bg-paper-bg">
               {/* biome-ignore lint/a11y/useSemanticElements: horizontal filter chips inside combobox popover use ARIA group */}
               <div
+                ref={chipStripRef}
                 role="group"
                 aria-label="Filter search results by section"
-                className="px-3 py-1.5 pr-8 flex flex-nowrap items-center gap-1.5 overflow-x-auto no-scrollbar"
+                onScroll={syncChipScrollState}
+                className={`py-1.5 flex flex-nowrap items-center gap-1.5 overflow-x-auto no-scrollbar ${
+                  canScrollLeft ? 'pl-9' : 'pl-3'
+                } ${canScrollRight ? 'pr-9' : 'pr-3'}`}
               >
                 <button
                   type="button"
@@ -144,10 +193,40 @@ export default function ArchiveSearchPopover({
                   );
                 })}
               </div>
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-y-0 right-0 w-8 bg-linear-to-l from-paper-bg to-transparent"
-              />
+              {canScrollLeft && (
+                <>
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-y-0 left-0 w-10 bg-linear-to-r from-paper-bg via-paper-bg/90 to-transparent"
+                  />
+                  <button
+                    type="button"
+                    aria-label="Scroll section filters left"
+                    onMouseDown={(e) => e.preventDefault()}
+                    onClick={() => scrollChipsBy(-180)}
+                    className="absolute inset-y-0 left-1 my-auto h-7 w-7 inline-flex items-center justify-center rounded-full bg-white border border-control-border text-ink-primary hover:bg-surface-muted shadow-card cursor-pointer"
+                  >
+                    <ChevronLeft className="w-3.5 h-3.5" aria-hidden="true" />
+                  </button>
+                </>
+              )}
+              {canScrollRight && (
+                <>
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-y-0 right-0 w-10 bg-linear-to-l from-paper-bg via-paper-bg/90 to-transparent"
+                  />
+                  <button
+                    type="button"
+                    aria-label="Scroll section filters right"
+                    onMouseDown={(e) => e.preventDefault()}
+                    onClick={() => scrollChipsBy(180)}
+                    className="absolute inset-y-0 right-1 my-auto h-7 w-7 inline-flex items-center justify-center rounded-full bg-white border border-control-border text-ink-primary hover:bg-surface-muted shadow-card cursor-pointer"
+                  >
+                    <ChevronRight className="w-3.5 h-3.5" aria-hidden="true" />
+                  </button>
+                </>
+              )}
             </div>
           )}
 

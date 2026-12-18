@@ -177,6 +177,52 @@ for (const [label, content] of dataModules) {
   totalSourceBlocks += checkSourceIdReferences(content, label);
 }
 
+// 2b. Verify src/utils/sourceBacklinks.ts indexes every active dataset that cites SourceIds
+{
+  const backlinksPath = path.join(ROOT, 'src', 'utils', 'sourceBacklinks.ts');
+  if (!fs.existsSync(backlinksPath)) {
+    addError('src/utils/sourceBacklinks.ts: missing source backlink index module');
+  } else {
+    const backlinksContent = fs.readFileSync(backlinksPath, 'utf8');
+    const requiredBacklinkDatasets = [
+      'TIMELINE',
+      'RESIDENTS',
+      'MODERN_RESIDENTS',
+      'SOLD_PRICES_962',
+      'TERRACE_SALES',
+      'TERRACE_EPC_ONLY',
+      'KEY_FACTS',
+      'AUDIT_CORRECTIONS',
+      'VIDEOS',
+      'GEOLOGY_SOURCE_IDS',
+      'CHECKLIST',
+      'FOLLOW_UP_TASKS',
+      'UNCONFIRMED_LEADS',
+      'ENRICHED_LOCAL_STORIES',
+      'MAP_LANDMARKS',
+      'STATUTORY_HERITAGE_RECORDS',
+      'BGS_BOREHOLES',
+      'HISTORIC_AERIAL_VIEWS',
+      'GALLERY_ITEMS',
+      'COMPARISON_PAIRS',
+      'deriveArchiveSlots',
+    ];
+    for (const datasetSymbol of requiredBacklinkDatasets) {
+      const symbolRe = new RegExp(`\\b${datasetSymbol}\\b`);
+      if (!symbolRe.test(backlinksContent)) {
+        addError(
+          `src/utils/sourceBacklinks.ts: cited dataset "${datasetSymbol}" is not indexed in buildSourceBacklinkIndex()`
+        );
+      }
+    }
+    if (/\bsecondaryLeads\b/.test(backlinksContent)) {
+      addError(
+        'src/utils/sourceBacklinks.ts: must not index quarantined src/data/secondaryLeads.json'
+      );
+    }
+  }
+}
+
 // 3. Verify zero wikipedia.org or geni.com URLs across data & dossier
 const forbiddenDomainRegex = createDisallowedDomainUrlRegex();
 for (const [label, text] of [

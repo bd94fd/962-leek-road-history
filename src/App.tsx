@@ -1574,6 +1574,8 @@ export default function App() {
       item?: string | null;
       storyId?: string | null;
       img?: string | null;
+      comparePairId?: string | null;
+      q?: string | null;
     }) => {
       setHasNavigatedTab(true);
       setAutoStartMapTour(false);
@@ -1599,13 +1601,35 @@ export default function App() {
       if (target.img) {
         const imgFile = target.img;
         import('./data/galleryData')
-          .then(({ GALLERY_BY_FILE }) => {
+          .then(({ GALLERY_BY_FILE, GALLERY_ITEMS }) => {
             const found = GALLERY_BY_FILE.get(imgFile);
             if (found) {
-              openLightbox(found, [found]);
+              openLightbox(found, GALLERY_ITEMS);
             }
           })
           .catch(() => {});
+        return;
+      }
+      if (target.comparePairId) {
+        storyReaderIdRef.current = null;
+        setStoryReaderState(null);
+        lightboxFileRef.current = null;
+        setLightboxState(null);
+        commitUrlState(
+          {
+            tab: 'gallery',
+            compare: target.comparePairId,
+            cmode: 'wipe',
+            cb: 0,
+            ca: 0,
+            img: null,
+            story: null,
+            item: null,
+            q: null,
+            col: null,
+          },
+          'push'
+        );
         return;
       }
       deepLinkRequestRef.current += 1;
@@ -1620,7 +1644,7 @@ export default function App() {
           item: target.item ?? null,
           img: null,
           story: null,
-          q: null,
+          q: target.q ?? null,
           col: null,
           ...(target.tab === 'map'
             ? {

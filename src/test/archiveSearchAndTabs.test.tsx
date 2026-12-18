@@ -2,6 +2,7 @@ import { act, fireEvent, render, screen, waitFor, within } from '@testing-librar
 import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it } from 'vitest';
 import App from '../App';
+import ArchiveSearchPopover from '../components/ArchiveSearchPopover';
 import { CHECKLIST } from '../data/checklistData';
 import { MAP_LANDMARKS } from '../data/mapData';
 import { TERRACE_EPC_ONLY } from '../data/pricesData';
@@ -701,5 +702,97 @@ describe('962 Leek Road House History Archive — Archive search & tab workflow 
       const hits = searchArchive(query);
       expect(hits.length, `Expected searchArchive("${query}") to return hits`).toBeGreaterThan(0);
     }
+  });
+
+  it('Wave 46: enforces numeric word boundaries, ranks sections by relevance, enriches gallery/terrace haystacks, and hides mobile keyboard hints', () => {
+    // 1. "962" ranks Our House · Overview / Terrace first and excludes 1962 digit-substring noise
+    const groups962 = searchArchive('962');
+    expect(groups962.length).toBeGreaterThan(0);
+    expect(['overview', 'terrace']).toContain(groups962[0].providerId);
+    const all962Titles = groups962.flatMap((g) => g.hits.map((h) => h.title));
+    expect(all962Titles.some((t) => /1962/i.test(t) && !/\b962\b/.test(t))).toBe(false);
+
+    // 2. "964" eliminates 1964 digit-substring noise while keeping exact No. 964 hits
+    const groups964 = searchArchive('964');
+    const total964Hits = groups964.reduce((sum, g) => sum + g.hits.length, 0);
+    expect(total964Hits).toBeGreaterThan(0);
+    expect(total964Hits).toBeLessThan(30);
+    expect(groups964.some((g) => g.providerId === 'terrace')).toBe(true);
+
+    // 3. "ST2 9" excludes SI 1993/2635 false matches
+    const groupsSt29 = searchArchive('ST2 9');
+    const allSt29Text = groupsSt29.flatMap((g) => g.hits.map((h) => `${h.title} ${h.subtitle}`));
+    expect(allSt29Text.some((text) => /1993\/2635/.test(text))).toBe(false);
+
+    // 4. "Timmis" ranks Our House · Residents ahead of Timeline
+    const groupsTimmis = searchArchive('Timmis');
+    expect(groupsTimmis[0]?.providerId).toBe('residents');
+    const timelineIdx = groupsTimmis.findIndex((g) => g.providerId === 'timeline');
+    expect(timelineIdx).toBeGreaterThan(0);
+
+    // 5. Enriched gallery haystack matches linked LANDMARK_INDEX shortTitle ("Finney Gardens")
+    const finneyGroups = searchArchive('Finney Gardens');
+    const finneyGallery = finneyGroups.find((g) => g.providerId === 'gallery');
+    expect(finneyGallery && finneyGallery.hits.length > 0).toBe(true);
+
+    // 6. Enriched terrace haystack matches TERRACE_SALES ("65,000"), MODERN_RESIDENTS ("Billings"), and normalized 938/a EPC-only metadata
+    const terrace65k = searchArchive('65,000').find((g) => g.providerId === 'terrace');
+    expect(terrace65k && terrace65k.hits.length > 0).toBe(true);
+    const terraceBillings = searchArchive('Billings').find((g) => g.providerId === 'terrace');
+    expect(terraceBillings && terraceBillings.hits.length > 0).toBe(true);
+    const epc938 = TERRACE_EPC_ONLY.find((e) => e.houseNo === '938');
+    if (epc938) {
+      const terrace938Epc = searchArchive(epc938.epcRef).find((g) => g.providerId === 'terrace');
+      expect(terrace938Epc?.hits.some((h) => h.title.includes('938'))).toBe(true);
+    }
+
+    // 7. ArchiveSearchPopover hides desktop keyboard hints on compact/mobile viewports
+    const sampleGroups = searchArchive('Bucknall');
+    const optionRefs = { current: [] as Array<HTMLDivElement | null> };
+    const { rerender } = render(
+      <ArchiveSearchPopover
+        query="Bucknall"
+        groups={sampleGroups}
+        allGroups={sampleGroups}
+        selectedSection="all"
+        onSelectSection={() => {}}
+        onSelectSuggestion={() => {}}
+        expandedProviders={new Set()}
+        totalHits={sampleGroups.reduce((s, g) => s + g.hits.length, 0)}
+        activeIndex={0}
+        searchError={false}
+        waitingForSearch={false}
+        isCompactViewport={false}
+        optionIndexByKey={new Map()}
+        optionRefs={optionRefs}
+        onRetrySearch={() => {}}
+        onSetActiveIndex={() => {}}
+        onActivateOption={() => {}}
+      />
+    );
+    expect(screen.getByText(/↑↓ Navigate · Enter Open · Esc Close/)).toBeTruthy();
+
+    rerender(
+      <ArchiveSearchPopover
+        query="Bucknall"
+        groups={sampleGroups}
+        allGroups={sampleGroups}
+        selectedSection="all"
+        onSelectSection={() => {}}
+        onSelectSuggestion={() => {}}
+        expandedProviders={new Set()}
+        totalHits={sampleGroups.reduce((s, g) => s + g.hits.length, 0)}
+        activeIndex={0}
+        searchError={false}
+        waitingForSearch={false}
+        isCompactViewport={true}
+        optionIndexByKey={new Map()}
+        optionRefs={optionRefs}
+        onRetrySearch={() => {}}
+        onSetActiveIndex={() => {}}
+        onActivateOption={() => {}}
+      />
+    );
+    expect(screen.queryByText(/↑↓ Navigate · Enter Open · Esc Close/)).toBeNull();
   });
 });

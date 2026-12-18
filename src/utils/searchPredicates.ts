@@ -33,6 +33,82 @@ export function tokenizeQuery(normalizedQuery: string): string[] {
   return cleaned.split(/\s+/).filter(Boolean);
 }
 
+function isAsciiDigit(code: number): boolean {
+  return code >= 48 && code <= 57;
+}
+
+function isAsciiLowerAlpha(code: number): boolean {
+  return code >= 97 && code <= 122;
+}
+
+function isAsciiAlnum(code: number): boolean {
+  return isAsciiDigit(code) || isAsciiLowerAlpha(code);
+}
+
+/**
+ * Matches a single lowercased token against a lowercased haystack.
+ * - Pure alphabetic tokens use substring matching so incremental prefix typing works.
+ * - Numeric and alphanumeric reference tokens (containing any digit, e.g. `962`, `964`,
+ *   `ST2`, `9`, `938/a`, `65,000`) enforce digit/word boundaries so `962` does not match
+ *   `1962`, `964` does not match `1964`, and `ST2 9` does not match `SI 1993/2635`.
+ */
+export function matchesTokenInHaystack(lowercasedHaystack: string, token: string): boolean {
+  if (!token) return true;
+  let hasDigit = false;
+  let hasLetter = false;
+  for (let i = 0; i < token.length; i += 1) {
+    const code = token.charCodeAt(i);
+    if (isAsciiDigit(code)) hasDigit = true;
+    else if (isAsciiLowerAlpha(code)) hasLetter = true;
+  }
+
+  if (!hasDigit) {
+    return lowercasedHaystack.includes(token);
+  }
+
+  const firstCode = token.charCodeAt(0);
+  const lastCode = token.charCodeAt(token.length - 1);
+  const startsWithDigit = isAsciiDigit(firstCode);
+  const endsWithDigit = isAsciiDigit(lastCode);
+  const startsWithAlnum = isAsciiAlnum(firstCode);
+  const endsWithAlnum = isAsciiAlnum(lastCode);
+
+  let fromIndex = 0;
+  while (fromIndex <= lowercasedHaystack.length - token.length) {
+    const idx = lowercasedHaystack.indexOf(token, fromIndex);
+    if (idx === -1) return false;
+
+    const prevCode = idx > 0 ? lowercasedHaystack.charCodeAt(idx - 1) : -1;
+    const nextIdx = idx + token.length;
+    const nextCode =
+      nextIdx < lowercasedHaystack.length ? lowercasedHaystack.charCodeAt(nextIdx) : -1;
+
+    const leftOk =
+      prevCode === -1
+        ? true
+        : hasLetter && startsWithAlnum
+          ? !isAsciiAlnum(prevCode)
+          : startsWithDigit
+            ? !isAsciiDigit(prevCode)
+            : true;
+
+    const rightOk =
+      nextCode === -1
+        ? true
+        : endsWithDigit
+          ? !isAsciiDigit(nextCode)
+          : hasLetter && endsWithAlnum
+            ? !isAsciiAlnum(nextCode)
+            : true;
+
+    if (leftOk && rightOk) {
+      return true;
+    }
+    fromIndex = idx + 1;
+  }
+  return false;
+}
+
 /**
  * Fast pre-tokenized AND matcher against an already-lowercased haystack string.
  */
@@ -41,7 +117,7 @@ export function matchesPreNormalizedTokens(
   tokens: readonly string[]
 ): boolean {
   for (let i = 0; i < tokens.length; i += 1) {
-    if (!lowercasedHaystack.includes(tokens[i])) {
+    if (!matchesTokenInHaystack(lowercasedHaystack, tokens[i])) {
       return false;
     }
   }

@@ -1,5 +1,12 @@
 import { Check, ChevronDown, Download } from 'lucide-react';
-import { useEffect, useId, useRef, useState } from 'react';
+import {
+  type KeyboardEvent as ReactKeyboardEvent,
+  useCallback,
+  useEffect,
+  useId,
+  useRef,
+  useState,
+} from 'react';
 import { downloadTextFile, type ExportFormat } from '../utils/dataExport';
 
 export interface ExportMenuProps {
@@ -59,14 +66,35 @@ export function ExportMenu({
   const menuId = useId();
   const [open, setOpen] = useState(false);
   const [exportedFormat, setExportedFormat] = useState<ExportFormat | null>(null);
+  const [statusMessage, setStatusMessage] = useState('');
   const containerRef = useRef<HTMLDivElement | null>(null);
+  const menuRef = useRef<HTMLDivElement | null>(null);
   const triggerRef = useRef<HTMLButtonElement | null>(null);
+  const pendingFocusRef = useRef<'first' | 'last'>('first');
 
   useEffect(() => {
     if (!open) return;
+
+    const focusMenuItem = () => {
+      const items = Array.from(
+        menuRef.current?.querySelectorAll<HTMLElement>('[role="menuitem"]') ?? []
+      );
+      if (items.length === 0) return;
+      const target = pendingFocusRef.current === 'last' ? items[items.length - 1] : items[0];
+      target?.focus();
+    };
+
+    let rafId: number | null = null;
+    if (typeof window !== 'undefined' && typeof window.requestAnimationFrame === 'function') {
+      rafId = window.requestAnimationFrame(focusMenuItem);
+    } else {
+      focusMenuItem();
+    }
+
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
         event.preventDefault();
+        event.stopPropagation();
         setOpen(false);
         triggerRef.current?.focus();
       }
@@ -77,13 +105,65 @@ export function ExportMenu({
         setOpen(false);
       }
     };
-    document.addEventListener('keydown', handleKeyDown);
+    // Capture phase ensures Escape closes ExportMenu before parent dialogs/drawers (e.g. SavedCollectionDrawer)
+    document.addEventListener('keydown', handleKeyDown, true);
     document.addEventListener('pointerdown', handlePointerDown);
     return () => {
-      document.removeEventListener('keydown', handleKeyDown);
+      if (rafId !== null && typeof window !== 'undefined') {
+        window.cancelAnimationFrame?.(rafId);
+      }
+      document.removeEventListener('keydown', handleKeyDown, true);
       document.removeEventListener('pointerdown', handlePointerDown);
     };
   }, [open]);
+
+  const handleTriggerKeyDown = useCallback(
+    (event: ReactKeyboardEvent<HTMLButtonElement>) => {
+      if (itemCount <= 0) return;
+      if (event.key === 'ArrowDown') {
+        event.preventDefault();
+        pendingFocusRef.current = 'first';
+        setOpen(true);
+      } else if (event.key === 'ArrowUp') {
+        event.preventDefault();
+        pendingFocusRef.current = 'last';
+        setOpen(true);
+      }
+    },
+    [itemCount]
+  );
+
+  const handleMenuKeyDown = useCallback((event: ReactKeyboardEvent<HTMLDivElement>) => {
+    const items = Array.from(
+      menuRef.current?.querySelectorAll<HTMLElement>('[role="menuitem"]') ?? []
+    );
+    if (items.length === 0) return;
+    const currentIndex = items.indexOf(document.activeElement as HTMLElement);
+
+    if (event.key === 'ArrowDown') {
+      event.preventDefault();
+      const nextIndex = currentIndex >= 0 ? (currentIndex + 1) % items.length : 0;
+      items[nextIndex]?.focus();
+    } else if (event.key === 'ArrowUp') {
+      event.preventDefault();
+      const prevIndex =
+        currentIndex >= 0 ? (currentIndex - 1 + items.length) % items.length : items.length - 1;
+      items[prevIndex]?.focus();
+    } else if (event.key === 'Home') {
+      event.preventDefault();
+      items[0]?.focus();
+    } else if (event.key === 'End') {
+      event.preventDefault();
+      items[items.length - 1]?.focus();
+    } else if (event.key === 'Escape') {
+      event.preventDefault();
+      event.stopPropagation();
+      setOpen(false);
+      triggerRef.current?.focus();
+    } else if (event.key === 'Tab') {
+      setOpen(false);
+    }
+  }, []);
 
   const handleSelectFormat = (opt: (typeof FORMAT_OPTIONS)[number]) => {
     if (itemCount <= 0) return;
@@ -93,7 +173,11 @@ export function ExportMenu({
     const filename = `${filenamePrefix}-${dateStamp}.${opt.ext}`;
     downloadTextFile(filename, content, opt.mime);
     setExportedFormat(opt.format);
+    setStatusMessage(
+      `Exported ${itemCount} ${itemCount === 1 ? 'record' : 'records'} as ${opt.label}`
+    );
     setOpen(false);
+    triggerRef.current?.focus();
     window.setTimeout(() => {
       setExportedFormat((current) => (current === opt.format ? null : current));
     }, 1800);
@@ -108,7 +192,11 @@ export function ExportMenu({
         aria-expanded={open}
         aria-controls={menuId}
         aria-haspopup="menu"
-        onClick={() => setOpen((prev) => !prev)}
+        onClick={() => {
+          pendingFocusRef.current = 'first';
+          setOpen((prev) => !prev);
+        }}
+        onKeyDown={handleTriggerKeyDown}
         className={
           buttonClassName ??
           'inline-flex items-center justify-center gap-1.5 px-3 py-1.5 min-h-[44px] sm:min-h-[36px] rounded-xl border border-control-border bg-paper-bg text-xs font-semibold text-ink-primary hover:bg-surface-muted disabled:opacity-45 disabled:cursor-not-allowed cursor-pointer transition-colors whitespace-nowrap'
@@ -128,16 +216,25 @@ export function ExportMenu({
         />
       </button>
 
+      <span role="status" aria-live="polite" className="sr-only">
+        {statusMessage}
+      </span>
+
       {open && (
         <div
+          ref={menuRef}
           id={menuId}
           role="menu"
           aria-label={`${label} format options`}
+          onKeyDown={handleMenuKeyDown}
           className={`absolute ${
             align === 'left' ? 'left-0' : 'right-0'
           } top-full mt-1.5 z-30 w-56 rounded-xl bg-white border border-control-border shadow-floating p-1.5 space-y-0.5`}
         >
-          <p className="px-2.5 py-1 text-[11px] font-mono-ref text-ink-secondary border-b border-surface-muted">
+          <p
+            role="none"
+            className="px-2.5 py-1 text-[11px] font-mono-ref text-ink-secondary border-b border-surface-muted"
+          >
             Export {itemCount} {itemCount === 1 ? 'record' : 'records'}
           </p>
           {FORMAT_OPTIONS.map((opt) => (
@@ -145,6 +242,7 @@ export function ExportMenu({
               key={opt.format}
               type="button"
               role="menuitem"
+              tabIndex={-1}
               onClick={() => handleSelectFormat(opt)}
               className="w-full text-left flex flex-col px-2.5 py-2 min-h-[44px] sm:min-h-[38px] rounded-lg hover:bg-surface-muted focus-visible:bg-surface-muted cursor-pointer transition-colors"
             >

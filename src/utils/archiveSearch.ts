@@ -7,6 +7,7 @@ import {
 import { COMPARISON_PAIRS } from '../data/comparisonPairs';
 import { deriveArchiveSlots } from '../data/deriveHistory';
 import imageManifest from '../data/imageManifest.json';
+import { LANDMARK_INDEX_BY_ID } from '../data/landmarkIndex';
 import {
   ENRICHED_LOCAL_STORIES,
   type EnrichedLocalStory,
@@ -30,8 +31,14 @@ import { MODERN_RESIDENTS, RESIDENTS } from '../data/residentsData';
 import { SOURCES } from '../data/sources';
 import { TERRACE_BAYS } from '../data/terraceLedger';
 import { TIMELINE } from '../data/timelineData';
-import type { GalleryItem, TerraceEpcOnlyRecord } from '../data/types';
+import type {
+  GalleryItem,
+  ModernResidentRecord,
+  TerraceEpcOnlyRecord,
+  TerraceSale,
+} from '../data/types';
 import { WALKTHROUGHS } from '../data/walkthroughs';
+import { LANDMARKS_BY_GALLERY_FILE } from './galleryFilters';
 import type { HashHistoricLayerId, HashMapLayerId, HashWmsId, TabId } from './hashState';
 import {
   getChecklistRecordId,
@@ -73,6 +80,7 @@ import {
   matchesStatutoryHeritageQuery,
   matchesStoryQuery as matchesStoryQueryBase,
   matchesTimelineQuery,
+  matchesTokenInHaystack,
   matchesUnconfirmedLeadQuery,
   normalizeQuery,
   type StoryAdventureMetadata,
@@ -198,6 +206,16 @@ function buildSearchIndex(): IndexedProvider[] {
   const epcOnlyByHouse = new Map<string, TerraceEpcOnlyRecord>(
     TERRACE_EPC_ONLY.map((entry) => [entry.houseNo, entry])
   );
+  const salesByHouse = new Map<string, TerraceSale>(TERRACE_SALES.map((row) => [row.houseNo, row]));
+  const modernResidentsByHouse = new Map<string, ModernResidentRecord[]>();
+  for (const resident of MODERN_RESIDENTS) {
+    const existing = modernResidentsByHouse.get(resident.modernHouseNo);
+    if (existing) {
+      existing.push(resident);
+    } else {
+      modernResidentsByHouse.set(resident.modernHouseNo, [resident]);
+    }
+  }
 
   const providers: IndexedProvider[] = [
     {
@@ -308,10 +326,22 @@ function buildSearchIndex(): IndexedProvider[] {
         ...TERRACE_BAYS.map((bay) => {
           const blockLabel = bay.block === 'south' ? 'Southern Block' : 'Northern Block';
           const postalJoined = bay.postalAddresses.join(' / ');
-          const epcOnly = epcOnlyByHouse.get(bay.displayLabel);
+          const normalizedHouseNo = bay.displayLabel === '938/a' ? '938' : bay.displayLabel;
+          const epcOnly = epcOnlyByHouse.get(normalizedHouseNo);
           const epcExtra = epcOnly
-            ? `EPC-only ${epcOnly.epcRef} ${epcOnly.epcValidUntil ?? ''} ${epcOnly.wallConstruction ?? ''}`
+            ? `EPC-only ${epcOnly.area} ${epcOnly.epc} ${epcOnly.epcStatus} ${epcOnly.epcRef} ${epcOnly.epcValidUntil ?? ''} ${epcOnly.wallConstruction ?? ''} ${epcOnly.notes}`
             : '';
+          const sale = salesByHouse.get(normalizedHouseNo);
+          const saleExtra = sale
+            ? `${sale.area} ${sale.epc} ${sale.epcStatus ?? ''} ${sale.epcValidUntil ?? ''} ${sale.earliest} ${sale.latest} ${sale.notes}`
+            : '';
+          const residents = modernResidentsByHouse.get(normalizedHouseNo) ?? [];
+          const residentsExtra = residents
+            .map(
+              (r) =>
+                `${r.name} ${r.dates} ${r.tradeOrRole} ${r.biography} ${r.highlight ?? ''} ${r.addressAsRecorded ?? ''}`
+            )
+            .join(' ');
           return createIndexedEntry(
             {
               id: getTerraceBayRecordId(bay.displayLabel),
@@ -320,7 +350,7 @@ function buildSearchIndex(): IndexedProvider[] {
               title: `No. ${postalJoined} Leek Road`,
               subtitle: `${blockLabel} · Bay ${bay.bayIndexFromRiver} of 41`,
             },
-            `No. ${postalJoined} ${bay.displayLabel} Leek Road ${blockLabel} Bay ${bay.bayIndexFromRiver} of 41 ${bay.isTarget ? 'target property 962' : ''} ${epcExtra}`
+            `No. ${postalJoined} ${bay.displayLabel} Leek Road ${blockLabel} Bay ${bay.bayIndexFromRiver} of 41 ${bay.isTarget ? 'target property 962' : ''} ${epcExtra} ${saleExtra} ${residentsExtra}`
           );
         }),
         createIndexedEntry(
@@ -434,8 +464,12 @@ function buildSearchIndex(): IndexedProvider[] {
       section: 'Pictures',
       tab: 'gallery',
       overflowMode: 'section-filter',
-      entries: (imageManifest as ManifestSearchItem[]).map((item) =>
-        createIndexedEntry(
+      entries: (imageManifest as ManifestSearchItem[]).map((item) => {
+        const linkedLandmarkTitles = (LANDMARKS_BY_GALLERY_FILE.get(item.file) ?? [])
+          .map((id) => LANDMARK_INDEX_BY_ID.get(id)?.shortTitle ?? '')
+          .filter(Boolean)
+          .join(' ');
+        return createIndexedEntry(
           {
             id: `gallery-${item.file}`,
             section: 'Pictures',
@@ -444,9 +478,9 @@ function buildSearchIndex(): IndexedProvider[] {
             subtitle: `${item.category} · ${item.date}`,
             galleryFile: item.file,
           },
-          `${item.caption} ${item.alt} ${item.category} ${item.source} ${item.date} ${item.creator ?? ''} ${item.license} ${item.archiveRef ?? ''} ${item.file}`
-        )
-      ),
+          `${item.caption} ${item.alt} ${item.category} ${item.source} ${item.date} ${item.creator ?? ''} ${item.license} ${item.archiveRef ?? ''} ${item.file} ${linkedLandmarkTitles}`
+        );
+      }),
     },
     {
       id: 'then-and-now',
@@ -719,32 +753,136 @@ function getSearchIndex(): IndexedProvider[] {
   return cachedIndex ?? buildSearchIndex();
 }
 
+const PROVIDER_TIE_PRIORITY: Readonly<Record<string, number>> = {
+  overview: 15,
+  terrace: 14,
+  residents: 13,
+  prices: 12,
+  map: 11,
+  gallery: 10,
+  'then-and-now': 9,
+  'guided-tours': 8,
+  timeline: 7,
+  stories: 6,
+  'walking-trails': 5,
+  checklist: 4,
+  'unverified-leads': 3,
+  'excluded-homonyms': 2,
+  'archival-transcriptions': 1,
+  'archival-sources': 0,
+};
+
+function isWordCharCode(code: number): boolean {
+  return (code >= 48 && code <= 57) || (code >= 97 && code <= 122);
+}
+
+function hasWholeWordOccurrence(text: string, needle: string): boolean {
+  if (!needle) return false;
+  let fromIndex = 0;
+  while (fromIndex <= text.length - needle.length) {
+    const idx = text.indexOf(needle, fromIndex);
+    if (idx === -1) return false;
+    const leftOk = idx === 0 || !isWordCharCode(text.charCodeAt(idx - 1));
+    const rightIdx = idx + needle.length;
+    const rightOk = rightIdx === text.length || !isWordCharCode(text.charCodeAt(rightIdx));
+    if (leftOk && rightOk) return true;
+    fromIndex = idx + 1;
+  }
+  return false;
+}
+
+function scoreEntryMatch(
+  entry: IndexedSearchEntry,
+  phrase: string,
+  tokens: readonly string[],
+  providerId: string
+): number {
+  let score = 0;
+  const title = entry.titleLower;
+  const subtitle = entry.subtitleLower;
+
+  if (title === phrase) {
+    score += 130;
+  } else if (hasWholeWordOccurrence(title, phrase)) {
+    score += 85;
+  } else if (matchesTokenInHaystack(title, phrase)) {
+    score += 65;
+  } else if (tokens.length > 1 && matchesPreNormalizedTokens(title, tokens)) {
+    score += 58;
+  }
+
+  let titleWholeWordTokens = 0;
+  for (let i = 0; i < tokens.length; i += 1) {
+    if (hasWholeWordOccurrence(title, tokens[i])) {
+      titleWholeWordTokens += 1;
+    }
+  }
+  score += Math.min(titleWholeWordTokens * 12, 36);
+
+  // Primary-entity bonuses so exact house numbers, postcodes, and resident names outrank mentions
+  if (providerId === 'residents') {
+    const namePart = title.includes('— ') ? title.slice(title.indexOf('— ') + 2) : title;
+    if (
+      hasWholeWordOccurrence(namePart, phrase) ||
+      tokens.some((t) => hasWholeWordOccurrence(namePart, t))
+    ) {
+      score += 24;
+    }
+  } else if (providerId === 'terrace') {
+    if (titleWholeWordTokens > 0 && tokens.some((t) => /^\d/.test(t))) {
+      score += 26;
+    }
+  } else if (providerId === 'overview') {
+    if (titleWholeWordTokens > 0 && tokens.some((t) => /\d/.test(t))) {
+      score += 28;
+    }
+  } else if (providerId === 'prices') {
+    if (titleWholeWordTokens > 0 && tokens.some((t) => /^\d/.test(t))) {
+      score += 16;
+    }
+  }
+
+  if (score === 0) {
+    if (hasWholeWordOccurrence(subtitle, phrase)) {
+      score += 40;
+    } else if (matchesTokenInHaystack(subtitle, phrase)) {
+      score += 32;
+    } else if (tokens.length > 1 && matchesPreNormalizedTokens(subtitle, tokens)) {
+      score += 26;
+    } else {
+      score += 12;
+      if (tokens.every((t) => hasWholeWordOccurrence(entry.haystackLower, t))) {
+        score += 6;
+      }
+    }
+  }
+
+  return score;
+}
+
 function searchIndexedProviderRanked(
   provider: IndexedProvider,
   phrase: string,
   tokens: readonly string[]
-): ArchiveSearchHit[] {
-  const exactTitleMatches: ArchiveSearchHit[] = [];
-  const allTokenTitleMatches: ArchiveSearchHit[] = [];
-  const subtitleMatches: ArchiveSearchHit[] = [];
-  const otherMatches: ArchiveSearchHit[] = [];
-  const hasMultipleTokens = tokens.length > 1;
+): { hits: ArchiveSearchHit[]; bestScore: number } {
+  const scored: { hit: ArchiveSearchHit; score: number; order: number }[] = [];
 
   for (let i = 0; i < provider.entries.length; i += 1) {
     const entry = provider.entries[i];
     if (!matchesPreNormalizedTokens(entry.haystackLower, tokens)) continue;
-    if (entry.titleLower.includes(phrase)) {
-      exactTitleMatches.push(entry.hit);
-    } else if (hasMultipleTokens && tokens.every((t) => entry.titleLower.includes(t))) {
-      allTokenTitleMatches.push(entry.hit);
-    } else if (entry.subtitleLower.includes(phrase)) {
-      subtitleMatches.push(entry.hit);
-    } else {
-      otherMatches.push(entry.hit);
-    }
+    const score = scoreEntryMatch(entry, phrase, tokens, provider.id);
+    scored.push({ hit: entry.hit, score, order: i });
   }
 
-  return [...exactTitleMatches, ...allTokenTitleMatches, ...subtitleMatches, ...otherMatches];
+  if (scored.length === 0) {
+    return { hits: [], bestScore: 0 };
+  }
+
+  scored.sort((a, b) => b.score - a.score || a.order - b.order);
+  return {
+    hits: scored.map((s) => s.hit),
+    bestScore: scored[0].score,
+  };
 }
 
 export function searchArchive(rawQuery: string): ArchiveSearchGroup[] {
@@ -754,19 +892,35 @@ export function searchArchive(rawQuery: string): ArchiveSearchGroup[] {
   if (tokens.length === 0) return [];
 
   const index = getSearchIndex();
-  const groups: ArchiveSearchGroup[] = [];
+  const scoredGroups: {
+    group: ArchiveSearchGroup;
+    bestScore: number;
+    tiePriority: number;
+    order: number;
+  }[] = [];
+
   for (let i = 0; i < index.length; i += 1) {
     const provider = index[i];
-    const hits = searchIndexedProviderRanked(provider, q, tokens);
+    const { hits, bestScore } = searchIndexedProviderRanked(provider, q, tokens);
     if (hits.length > 0) {
-      groups.push({
-        providerId: provider.id,
-        section: provider.section,
-        tab: provider.tab,
-        overflowMode: provider.overflowMode,
-        hits,
+      scoredGroups.push({
+        group: {
+          providerId: provider.id,
+          section: provider.section,
+          tab: provider.tab,
+          overflowMode: provider.overflowMode,
+          hits,
+        },
+        bestScore,
+        tiePriority: PROVIDER_TIE_PRIORITY[provider.id] ?? 0,
+        order: i,
       });
     }
   }
-  return groups;
+
+  scoredGroups.sort(
+    (a, b) => b.bestScore - a.bestScore || b.tiePriority - a.tiePriority || a.order - b.order
+  );
+
+  return scoredGroups.map((item) => item.group);
 }
