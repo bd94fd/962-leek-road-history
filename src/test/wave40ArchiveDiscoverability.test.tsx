@@ -114,7 +114,7 @@ describe('Wave 40 — Archive Discoverability & Deep-Link Hardening', () => {
     const homonymGroup = homonymGroups.find((g) => g.section === 'Our House · Excluded Homonyms');
     expect(homonymGroup).toBeDefined();
     expect(homonymGroup?.hits.length).toBeGreaterThan(0);
-    expect(EXCLUDED_HOMONYMS.length).toBe(33);
+    expect(EXCLUDED_HOMONYMS.length).toBe(46);
 
     const transcriptionGroups = searchArchive('census');
     const transGroup = transcriptionGroups.find((g) => g.providerId === 'archival-transcriptions');
@@ -206,10 +206,10 @@ describe('Wave 40 — Archive Discoverability & Deep-Link Hardening', () => {
     const targetId = getExcludedHomonymRecordId(targetHomonym.name);
     const { container } = render(<ChecklistTab focusedItemId={targetId} focusRequestNonce={1} />);
 
-    expect(screen.getAllByText(/Excluded Homonyms \(33\)/i).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/Excluded Homonyms \(46\)/i).length).toBeGreaterThan(0);
     expect(screen.getByText(targetHomonym.name)).toBeTruthy();
 
-    const homonymsChip = screen.getByRole('button', { name: /Excluded Homonyms \(33\)/i });
+    const homonymsChip = screen.getByRole('button', { name: /Excluded Homonyms \(46\)/i });
     await user.click(homonymsChip);
     expect(screen.getByText(targetHomonym.name)).toBeTruthy();
 

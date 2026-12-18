@@ -465,7 +465,7 @@ describe('HistoricMapTab component — interactions, trails & accessibility', ()
     const sourceIds = new Set(Object.keys(SOURCES));
     const landmarkIds = new Set(MAP_LANDMARKS.map((l) => l.id));
 
-    expect(MAP_LANDMARKS).toHaveLength(85);
+    expect(MAP_LANDMARKS).toHaveLength(97);
     expect(BGS_BOREHOLES).toHaveLength(19);
     const openPdfBoreholes = BGS_BOREHOLES.filter((b) => b.depthRecorded);
     const unrecordedBoreholes = BGS_BOREHOLES.filter((b) => !b.depthRecorded);
@@ -484,7 +484,7 @@ describe('HistoricMapTab component — interactions, trails & accessibility', ()
       }
     }
 
-    expect(STATUTORY_HERITAGE_RECORDS).toHaveLength(22);
+    expect(STATUTORY_HERITAGE_RECORDS).toHaveLength(28);
     for (const rec of STATUTORY_HERITAGE_RECORDS) {
       expect(sourceIds.has(rec.sourceId)).toBe(true);
       if (rec.landmarkId) {
@@ -498,7 +498,7 @@ describe('HistoricMapTab component — interactions, trails & accessibility', ()
     expect(
       screen.getByRole('heading', {
         level: 3,
-        name: /BGS Boreholes \(19 within 300 m\) & Statutory Heritage \(22\)/i,
+        name: /BGS Boreholes \(19 within 300 m\) & Statutory Heritage \(28\)/i,
       })
     ).toBeTruthy();
     expect(screen.getByText(/SJ84NE204/)).toBeTruthy();

@@ -827,6 +827,18 @@
       "w640": "/images/optimized/commons_1970s_hanley_railway_station.640w.f129c246.avif"
     }
   },
+  "commons_1974_stoke_on_trent_gas_works_etruria_steam_eng_6250216.jpg": {
+    "width": 640,
+    "height": 430,
+    "profile": "photo",
+    "full": "/images/optimized/commons_1974_stoke_on_trent_gas_works_etruria_steam_eng_6250216.full.e41a5398.webp",
+    "thumbNative": "/images/optimized/commons_1974_stoke_on_trent_gas_works_etruria_steam_eng_6250216.thumb.cd04af87.webp",
+    "w480": "/images/optimized/commons_1974_stoke_on_trent_gas_works_etruria_steam_eng_6250216.480w.d107f0f8.webp",
+    "avif": {
+      "thumbNative": "/images/optimized/commons_1974_stoke_on_trent_gas_works_etruria_steam_eng_6250216.thumb.32d95786.avif",
+      "w480": "/images/optimized/commons_1974_stoke_on_trent_gas_works_etruria_steam_eng_6250216.480w.e62831eb.avif"
+    }
+  },
   "commons_1978_bottom_chamber_etruria_locks_6996438.jpg": {
     "width": 768,
     "height": 1024,
@@ -1201,6 +1213,30 @@
       "w480": "/images/optimized/commons_2007_ash_hall_bucknall_335671.480w.8d6f4c17.avif"
     }
   },
+  "commons_2007_bagnall_road_milton_342027.jpg": {
+    "width": 640,
+    "height": 461,
+    "profile": "photo",
+    "full": "/images/optimized/commons_2007_bagnall_road_milton_342027.full.46f2db4b.webp",
+    "thumbNative": "/images/optimized/commons_2007_bagnall_road_milton_342027.thumb.da6dbab2.webp",
+    "w480": "/images/optimized/commons_2007_bagnall_road_milton_342027.480w.f28b2be1.webp",
+    "avif": {
+      "thumbNative": "/images/optimized/commons_2007_bagnall_road_milton_342027.thumb.768a9329.avif",
+      "w480": "/images/optimized/commons_2007_bagnall_road_milton_342027.480w.8c04a3e8.avif"
+    }
+  },
+  "commons_2007_baptist_church_milton_339283.jpg": {
+    "width": 640,
+    "height": 480,
+    "profile": "photo",
+    "full": "/images/optimized/commons_2007_baptist_church_milton_339283.full.b34939ab.webp",
+    "thumbNative": "/images/optimized/commons_2007_baptist_church_milton_339283.thumb.af4376b9.webp",
+    "w480": "/images/optimized/commons_2007_baptist_church_milton_339283.480w.5f9dd495.webp",
+    "avif": {
+      "thumbNative": "/images/optimized/commons_2007_baptist_church_milton_339283.thumb.a6856663.avif",
+      "w480": "/images/optimized/commons_2007_baptist_church_milton_339283.480w.e8832876.avif"
+    }
+  },
   "commons_2007_bucknall_hospital_339394.jpg": {
     "width": 640,
     "height": 421,
@@ -1211,6 +1247,18 @@
     "avif": {
       "thumbNative": "/images/optimized/commons_2007_bucknall_hospital_339394.thumb.8c26267c.avif",
       "w480": "/images/optimized/commons_2007_bucknall_hospital_339394.480w.d8647323.avif"
+    }
+  },
+  "commons_2007_bucknall_pentecostal_church_339402.jpg": {
+    "width": 640,
+    "height": 436,
+    "profile": "photo",
+    "full": "/images/optimized/commons_2007_bucknall_pentecostal_church_339402.full.115a1c6e.webp",
+    "thumbNative": "/images/optimized/commons_2007_bucknall_pentecostal_church_339402.thumb.96272e05.webp",
+    "w480": "/images/optimized/commons_2007_bucknall_pentecostal_church_339402.480w.4c572cb2.webp",
+    "avif": {
+      "thumbNative": "/images/optimized/commons_2007_bucknall_pentecostal_church_339402.thumb.065ff425.avif",
+      "w480": "/images/optimized/commons_2007_bucknall_pentecostal_church_339402.480w.0dfa1293.avif"
     }
   },
   "commons_2007_caldon_canal_abbey_hulton_591182.jpg": {
@@ -1333,6 +1381,18 @@
       "w480": "/images/optimized/commons_2007_milton_crossroads_339274.480w.5940c3cc.avif"
     }
   },
+  "commons_2007_red_bank_farm_milton_339296.jpg": {
+    "width": 640,
+    "height": 480,
+    "profile": "photo",
+    "full": "/images/optimized/commons_2007_red_bank_farm_milton_339296.full.8342e19b.webp",
+    "thumbNative": "/images/optimized/commons_2007_red_bank_farm_milton_339296.thumb.6b07a588.webp",
+    "w480": "/images/optimized/commons_2007_red_bank_farm_milton_339296.480w.a37e15b8.webp",
+    "avif": {
+      "thumbNative": "/images/optimized/commons_2007_red_bank_farm_milton_339296.thumb.310a9981.avif",
+      "w480": "/images/optimized/commons_2007_red_bank_farm_milton_339296.480w.73db02ea.avif"
+    }
+  },
   "commons_2007_st_john_abbey_hulton_534233.jpg": {
     "width": 640,
     "height": 480,
@@ -1355,6 +1415,18 @@
     "avif": {
       "thumbNative": "/images/optimized/commons_2007_stone_cottage_jack_hays_lane_339376.thumb.c805f1cf.avif",
       "w480": "/images/optimized/commons_2007_stone_cottage_jack_hays_lane_339376.480w.be58fd3b.avif"
+    }
+  },
+  "commons_2007_travellers_rest_milton_341300.jpg": {
+    "width": 640,
+    "height": 503,
+    "profile": "photo",
+    "full": "/images/optimized/commons_2007_travellers_rest_milton_341300.full.a9938351.webp",
+    "thumbNative": "/images/optimized/commons_2007_travellers_rest_milton_341300.thumb.3635865b.webp",
+    "w480": "/images/optimized/commons_2007_travellers_rest_milton_341300.480w.67ddf16b.webp",
+    "avif": {
+      "thumbNative": "/images/optimized/commons_2007_travellers_rest_milton_341300.thumb.f49dbd4b.avif",
+      "w480": "/images/optimized/commons_2007_travellers_rest_milton_341300.480w.398d29b7.avif"
     }
   },
   "commons_2008_bottle_kilns_bullers_hanley_5110790.jpg": {
@@ -1391,6 +1463,76 @@
       "w800": "/images/optimized/commons_2009_bucknall_methodist_church_2449033.800w.5f9d7659.avif",
       "w1200": "/images/optimized/commons_2009_bucknall_methodist_church_2449033.1200w.106ec5da.avif",
       "w1600": "/images/optimized/commons_2009_bucknall_methodist_church_2449033.1600w.d658fcee.avif"
+    }
+  },
+  "commons_2009_bucknall_methodist_church_2449041.jpg": {
+    "width": 2400,
+    "height": 1800,
+    "profile": "photo",
+    "full": "/images/optimized/commons_2009_bucknall_methodist_church_2449041.full.44766dda.webp",
+    "w480": "/images/optimized/commons_2009_bucknall_methodist_church_2449041.480w.74ffd92a.webp",
+    "w640": "/images/optimized/commons_2009_bucknall_methodist_church_2449041.640w.8d28dd91.webp",
+    "w800": "/images/optimized/commons_2009_bucknall_methodist_church_2449041.800w.ec8187bc.webp",
+    "w1200": "/images/optimized/commons_2009_bucknall_methodist_church_2449041.1200w.aeb34e07.webp",
+    "w1600": "/images/optimized/commons_2009_bucknall_methodist_church_2449041.1600w.c25825e1.webp",
+    "avif": {
+      "full": "/images/optimized/commons_2009_bucknall_methodist_church_2449041.full.8647d2d4.avif",
+      "w480": "/images/optimized/commons_2009_bucknall_methodist_church_2449041.480w.f91a61ab.avif",
+      "w640": "/images/optimized/commons_2009_bucknall_methodist_church_2449041.640w.59c232e7.avif",
+      "w800": "/images/optimized/commons_2009_bucknall_methodist_church_2449041.800w.6bfbee98.avif",
+      "w1200": "/images/optimized/commons_2009_bucknall_methodist_church_2449041.1200w.40ca0d18.avif",
+      "w1600": "/images/optimized/commons_2009_bucknall_methodist_church_2449041.1600w.24b6393b.avif"
+    }
+  },
+  "commons_2009_caldon_canal_in_hanley_park_stoke_on_trent_6110393.jpg": {
+    "width": 1440,
+    "height": 960,
+    "profile": "photo",
+    "full": "/images/optimized/commons_2009_caldon_canal_in_hanley_park_stoke_on_trent_6110393.full.d9ead203.webp",
+    "w480": "/images/optimized/commons_2009_caldon_canal_in_hanley_park_stoke_on_trent_6110393.480w.95e18aa8.webp",
+    "w640": "/images/optimized/commons_2009_caldon_canal_in_hanley_park_stoke_on_trent_6110393.640w.5dd09075.webp",
+    "w800": "/images/optimized/commons_2009_caldon_canal_in_hanley_park_stoke_on_trent_6110393.800w.364a5e36.webp",
+    "w1200": "/images/optimized/commons_2009_caldon_canal_in_hanley_park_stoke_on_trent_6110393.1200w.b0f27f7e.webp",
+    "avif": {
+      "full": "/images/optimized/commons_2009_caldon_canal_in_hanley_park_stoke_on_trent_6110393.full.c2d7f249.avif",
+      "w480": "/images/optimized/commons_2009_caldon_canal_in_hanley_park_stoke_on_trent_6110393.480w.70aff238.avif",
+      "w640": "/images/optimized/commons_2009_caldon_canal_in_hanley_park_stoke_on_trent_6110393.640w.12e067aa.avif",
+      "w800": "/images/optimized/commons_2009_caldon_canal_in_hanley_park_stoke_on_trent_6110393.800w.18a57c94.avif",
+      "w1200": "/images/optimized/commons_2009_caldon_canal_in_hanley_park_stoke_on_trent_6110393.1200w.f57c63b5.avif"
+    }
+  },
+  "commons_2009_caldon_canal_near_hanley_park_stoke_on_tre_6110390.jpg": {
+    "width": 1440,
+    "height": 960,
+    "profile": "photo",
+    "full": "/images/optimized/commons_2009_caldon_canal_near_hanley_park_stoke_on_tre_6110390.full.9665792b.webp",
+    "w480": "/images/optimized/commons_2009_caldon_canal_near_hanley_park_stoke_on_tre_6110390.480w.4c6ea948.webp",
+    "w640": "/images/optimized/commons_2009_caldon_canal_near_hanley_park_stoke_on_tre_6110390.640w.161ef168.webp",
+    "w800": "/images/optimized/commons_2009_caldon_canal_near_hanley_park_stoke_on_tre_6110390.800w.54b1f2ac.webp",
+    "w1200": "/images/optimized/commons_2009_caldon_canal_near_hanley_park_stoke_on_tre_6110390.1200w.568e51ff.webp",
+    "avif": {
+      "full": "/images/optimized/commons_2009_caldon_canal_near_hanley_park_stoke_on_tre_6110390.full.298ede24.avif",
+      "w480": "/images/optimized/commons_2009_caldon_canal_near_hanley_park_stoke_on_tre_6110390.480w.63f2a6ab.avif",
+      "w640": "/images/optimized/commons_2009_caldon_canal_near_hanley_park_stoke_on_tre_6110390.640w.c7cf2615.avif",
+      "w800": "/images/optimized/commons_2009_caldon_canal_near_hanley_park_stoke_on_tre_6110390.800w.2f817e7c.avif",
+      "w1200": "/images/optimized/commons_2009_caldon_canal_near_hanley_park_stoke_on_tre_6110390.1200w.f98208df.avif"
+    }
+  },
+  "commons_2009_caldon_canal_near_joiner_s_square_in_stoke_6088528.jpg": {
+    "width": 1440,
+    "height": 960,
+    "profile": "photo",
+    "full": "/images/optimized/commons_2009_caldon_canal_near_joiner_s_square_in_stoke_6088528.full.da0bd460.webp",
+    "w480": "/images/optimized/commons_2009_caldon_canal_near_joiner_s_square_in_stoke_6088528.480w.4036c8a7.webp",
+    "w640": "/images/optimized/commons_2009_caldon_canal_near_joiner_s_square_in_stoke_6088528.640w.c7a6a3f4.webp",
+    "w800": "/images/optimized/commons_2009_caldon_canal_near_joiner_s_square_in_stoke_6088528.800w.5811e89b.webp",
+    "w1200": "/images/optimized/commons_2009_caldon_canal_near_joiner_s_square_in_stoke_6088528.1200w.e7bab08f.webp",
+    "avif": {
+      "full": "/images/optimized/commons_2009_caldon_canal_near_joiner_s_square_in_stoke_6088528.full.7e40cda2.avif",
+      "w480": "/images/optimized/commons_2009_caldon_canal_near_joiner_s_square_in_stoke_6088528.480w.c9889617.avif",
+      "w640": "/images/optimized/commons_2009_caldon_canal_near_joiner_s_square_in_stoke_6088528.640w.116c1a1c.avif",
+      "w800": "/images/optimized/commons_2009_caldon_canal_near_joiner_s_square_in_stoke_6088528.800w.5d6d4d53.avif",
+      "w1200": "/images/optimized/commons_2009_caldon_canal_near_joiner_s_square_in_stoke_6088528.1200w.3750cf39.avif"
     }
   },
   "commons_2009_disused_railway_bridge_river_trent_1500192.jpg": {
@@ -1500,6 +1642,35 @@
     "avif": {
       "thumbNative": "/images/optimized/commons_2009_the_foxley_1415775.thumb.11f4c36c.avif",
       "w480": "/images/optimized/commons_2009_the_foxley_1415775.480w.648770aa.avif"
+    }
+  },
+  "commons_2009_the_foxley_near_milton_in_stoke_on_trent_6108652.jpg": {
+    "width": 1440,
+    "height": 960,
+    "profile": "photo",
+    "full": "/images/optimized/commons_2009_the_foxley_near_milton_in_stoke_on_trent_6108652.full.ce8d21b0.webp",
+    "w480": "/images/optimized/commons_2009_the_foxley_near_milton_in_stoke_on_trent_6108652.480w.0c4ba8b4.webp",
+    "w640": "/images/optimized/commons_2009_the_foxley_near_milton_in_stoke_on_trent_6108652.640w.b0173c2c.webp",
+    "w800": "/images/optimized/commons_2009_the_foxley_near_milton_in_stoke_on_trent_6108652.800w.d54bb169.webp",
+    "w1200": "/images/optimized/commons_2009_the_foxley_near_milton_in_stoke_on_trent_6108652.1200w.11a41a5a.webp",
+    "avif": {
+      "full": "/images/optimized/commons_2009_the_foxley_near_milton_in_stoke_on_trent_6108652.full.c0c42875.avif",
+      "w480": "/images/optimized/commons_2009_the_foxley_near_milton_in_stoke_on_trent_6108652.480w.55b2878a.avif",
+      "w640": "/images/optimized/commons_2009_the_foxley_near_milton_in_stoke_on_trent_6108652.640w.85671e79.avif",
+      "w800": "/images/optimized/commons_2009_the_foxley_near_milton_in_stoke_on_trent_6108652.800w.464125f6.avif",
+      "w1200": "/images/optimized/commons_2009_the_foxley_near_milton_in_stoke_on_trent_6108652.1200w.b7a411f0.avif"
+    }
+  },
+  "commons_2009_upper_park_bridge_1415672.jpg": {
+    "width": 640,
+    "height": 480,
+    "profile": "photo",
+    "full": "/images/optimized/commons_2009_upper_park_bridge_1415672.full.424206ee.webp",
+    "thumbNative": "/images/optimized/commons_2009_upper_park_bridge_1415672.thumb.ca556f52.webp",
+    "w480": "/images/optimized/commons_2009_upper_park_bridge_1415672.480w.0a3e63e4.webp",
+    "avif": {
+      "thumbNative": "/images/optimized/commons_2009_upper_park_bridge_1415672.thumb.0d6fc5ab.avif",
+      "w480": "/images/optimized/commons_2009_upper_park_bridge_1415672.480w.15705a3e.avif"
     }
   },
   "commons_2010_caldon_canal_hanley_park_1682606.jpg": {
@@ -1617,6 +1788,20 @@
       "w800": "/images/optimized/commons_2011_caldon_canal_near_northwood_2483474.800w.7efafd3f.avif"
     }
   },
+  "commons_2011_caldon_canal_north_of_bucknall_stoke_on_tr_2484121.jpg": {
+    "width": 800,
+    "height": 582,
+    "profile": "photo",
+    "full": "/images/optimized/commons_2011_caldon_canal_north_of_bucknall_stoke_on_tr_2484121.full.718059cf.webp",
+    "thumbNative": "/images/optimized/commons_2011_caldon_canal_north_of_bucknall_stoke_on_tr_2484121.thumb.4d6c022e.webp",
+    "w480": "/images/optimized/commons_2011_caldon_canal_north_of_bucknall_stoke_on_tr_2484121.480w.3683668a.webp",
+    "w640": "/images/optimized/commons_2011_caldon_canal_north_of_bucknall_stoke_on_tr_2484121.640w.1809314b.webp",
+    "avif": {
+      "thumbNative": "/images/optimized/commons_2011_caldon_canal_north_of_bucknall_stoke_on_tr_2484121.thumb.43e923f6.avif",
+      "w480": "/images/optimized/commons_2011_caldon_canal_north_of_bucknall_stoke_on_tr_2484121.480w.bbe590d7.avif",
+      "w640": "/images/optimized/commons_2011_caldon_canal_north_of_bucknall_stoke_on_tr_2484121.640w.807fff2c.avif"
+    }
+  },
   "commons_2011_caldon_canal_northwood_2483503.jpg": {
     "width": 800,
     "height": 577,
@@ -1669,6 +1854,23 @@
       "thumbNative": "/images/optimized/commons_2011_caldon_canal_south_milton_2486095.thumb.b820c2db.avif",
       "w480": "/images/optimized/commons_2011_caldon_canal_south_milton_2486095.480w.b791923f.avif",
       "w640": "/images/optimized/commons_2011_caldon_canal_south_milton_2486095.640w.95b438ff.avif"
+    }
+  },
+  "commons_2011_canal_by_hanley_cemetery_in_stoke_on_trent_7149758.jpg": {
+    "width": 1600,
+    "height": 900,
+    "profile": "photo",
+    "full": "/images/optimized/commons_2011_canal_by_hanley_cemetery_in_stoke_on_trent_7149758.full.abcbcc15.webp",
+    "w480": "/images/optimized/commons_2011_canal_by_hanley_cemetery_in_stoke_on_trent_7149758.480w.860c984b.webp",
+    "w640": "/images/optimized/commons_2011_canal_by_hanley_cemetery_in_stoke_on_trent_7149758.640w.7c5996d8.webp",
+    "w800": "/images/optimized/commons_2011_canal_by_hanley_cemetery_in_stoke_on_trent_7149758.800w.46ba72b3.webp",
+    "w1200": "/images/optimized/commons_2011_canal_by_hanley_cemetery_in_stoke_on_trent_7149758.1200w.4cd18835.webp",
+    "avif": {
+      "full": "/images/optimized/commons_2011_canal_by_hanley_cemetery_in_stoke_on_trent_7149758.full.d23034f4.avif",
+      "w480": "/images/optimized/commons_2011_canal_by_hanley_cemetery_in_stoke_on_trent_7149758.480w.d326c1ba.avif",
+      "w640": "/images/optimized/commons_2011_canal_by_hanley_cemetery_in_stoke_on_trent_7149758.640w.bc795c1d.avif",
+      "w800": "/images/optimized/commons_2011_canal_by_hanley_cemetery_in_stoke_on_trent_7149758.800w.f54f3b53.avif",
+      "w1200": "/images/optimized/commons_2011_canal_by_hanley_cemetery_in_stoke_on_trent_7149758.1200w.a31b0a46.avif"
     }
   },
   "commons_2011_canal_disused_railway_milton_2488125.jpg": {
@@ -1808,6 +2010,21 @@
       "w1600": "/images/optimized/commons_2011_goodwin_transferring_molten_metal.1600w.2a6fb339.avif"
     }
   },
+  "commons_2011_hanley_cemetery_and_chapels_2629398.jpg": {
+    "width": 1200,
+    "height": 900,
+    "profile": "photo",
+    "full": "/images/optimized/commons_2011_hanley_cemetery_and_chapels_2629398.full.e175cb8e.webp",
+    "w480": "/images/optimized/commons_2011_hanley_cemetery_and_chapels_2629398.480w.54c0bb0f.webp",
+    "w640": "/images/optimized/commons_2011_hanley_cemetery_and_chapels_2629398.640w.a573e0c6.webp",
+    "w800": "/images/optimized/commons_2011_hanley_cemetery_and_chapels_2629398.800w.6a2989f0.webp",
+    "avif": {
+      "full": "/images/optimized/commons_2011_hanley_cemetery_and_chapels_2629398.full.9253922d.avif",
+      "w480": "/images/optimized/commons_2011_hanley_cemetery_and_chapels_2629398.480w.8fee1fde.avif",
+      "w640": "/images/optimized/commons_2011_hanley_cemetery_and_chapels_2629398.640w.51a1abd7.avif",
+      "w800": "/images/optimized/commons_2011_hanley_cemetery_and_chapels_2629398.800w.9de8b959.avif"
+    }
+  },
   "commons_2011_ivy_house_lift_bridge_east_2482205.jpg": {
     "width": 800,
     "height": 530,
@@ -1848,6 +2065,52 @@
       "thumbNative": "/images/optimized/commons_2011_overgrown_railway_north_bucknall_2484242.thumb.7a1a6ce7.avif",
       "w480": "/images/optimized/commons_2011_overgrown_railway_north_bucknall_2484242.480w.3e9cc6bd.avif",
       "w640": "/images/optimized/commons_2011_overgrown_railway_north_bucknall_2484242.640w.e57e884b.avif"
+    }
+  },
+  "commons_2011_regeneration_bucknall_new_road_hanley_2455199.jpg": {
+    "width": 2400,
+    "height": 1800,
+    "profile": "photo",
+    "full": "/images/optimized/commons_2011_regeneration_bucknall_new_road_hanley_2455199.full.4bb6e8ad.webp",
+    "w480": "/images/optimized/commons_2011_regeneration_bucknall_new_road_hanley_2455199.480w.f4aa447e.webp",
+    "w640": "/images/optimized/commons_2011_regeneration_bucknall_new_road_hanley_2455199.640w.f140cf68.webp",
+    "w800": "/images/optimized/commons_2011_regeneration_bucknall_new_road_hanley_2455199.800w.1d100e01.webp",
+    "w1200": "/images/optimized/commons_2011_regeneration_bucknall_new_road_hanley_2455199.1200w.1f8d2d71.webp",
+    "w1600": "/images/optimized/commons_2011_regeneration_bucknall_new_road_hanley_2455199.1600w.7685d8a1.webp",
+    "avif": {
+      "full": "/images/optimized/commons_2011_regeneration_bucknall_new_road_hanley_2455199.full.471e4164.avif",
+      "w480": "/images/optimized/commons_2011_regeneration_bucknall_new_road_hanley_2455199.480w.0a6f173d.avif",
+      "w640": "/images/optimized/commons_2011_regeneration_bucknall_new_road_hanley_2455199.640w.0d1debd2.avif",
+      "w800": "/images/optimized/commons_2011_regeneration_bucknall_new_road_hanley_2455199.800w.433ef4d7.avif",
+      "w1200": "/images/optimized/commons_2011_regeneration_bucknall_new_road_hanley_2455199.1200w.51002f17.avif",
+      "w1600": "/images/optimized/commons_2011_regeneration_bucknall_new_road_hanley_2455199.1600w.ada0caac.avif"
+    }
+  },
+  "commons_2011_the_foxley_at_milton_stoke_on_trent_2486300.jpg": {
+    "width": 640,
+    "height": 477,
+    "profile": "photo",
+    "full": "/images/optimized/commons_2011_the_foxley_at_milton_stoke_on_trent_2486300.full.81329cfa.webp",
+    "thumbNative": "/images/optimized/commons_2011_the_foxley_at_milton_stoke_on_trent_2486300.thumb.364af9be.webp",
+    "w480": "/images/optimized/commons_2011_the_foxley_at_milton_stoke_on_trent_2486300.480w.797f2398.webp",
+    "avif": {
+      "thumbNative": "/images/optimized/commons_2011_the_foxley_at_milton_stoke_on_trent_2486300.thumb.113044db.avif",
+      "w480": "/images/optimized/commons_2011_the_foxley_at_milton_stoke_on_trent_2486300.480w.1534dba4.avif"
+    }
+  },
+  "commons_2011_trent_and_mersey_canal_by_hanley_cemetery__2472210.jpg": {
+    "width": 1024,
+    "height": 645,
+    "profile": "photo",
+    "full": "/images/optimized/commons_2011_trent_and_mersey_canal_by_hanley_cemetery__2472210.full.bc6fef98.webp",
+    "w480": "/images/optimized/commons_2011_trent_and_mersey_canal_by_hanley_cemetery__2472210.480w.2923c3ab.webp",
+    "w640": "/images/optimized/commons_2011_trent_and_mersey_canal_by_hanley_cemetery__2472210.640w.19a2544b.webp",
+    "w800": "/images/optimized/commons_2011_trent_and_mersey_canal_by_hanley_cemetery__2472210.800w.ec9636b6.webp",
+    "avif": {
+      "full": "/images/optimized/commons_2011_trent_and_mersey_canal_by_hanley_cemetery__2472210.full.74b58327.avif",
+      "w480": "/images/optimized/commons_2011_trent_and_mersey_canal_by_hanley_cemetery__2472210.480w.b88aab30.avif",
+      "w640": "/images/optimized/commons_2011_trent_and_mersey_canal_by_hanley_cemetery__2472210.640w.a322b24a.avif",
+      "w800": "/images/optimized/commons_2011_trent_and_mersey_canal_by_hanley_cemetery__2472210.800w.843d34f6.avif"
     }
   },
   "commons_2012_bucknall_hospital_4255253.jpg": {
@@ -1943,6 +2206,42 @@
       "w800": "/images/optimized/commons_2012_bucknall_hospital_abbey_view_4255303.800w.663d701e.avif",
       "w1200": "/images/optimized/commons_2012_bucknall_hospital_abbey_view_4255303.1200w.7530652b.avif",
       "w1600": "/images/optimized/commons_2012_bucknall_hospital_abbey_view_4255303.1600w.94cfe1ba.avif"
+    }
+  },
+  "commons_2012_hanley_cemetery_5706226.jpg": {
+    "width": 640,
+    "height": 480,
+    "profile": "photo",
+    "full": "/images/optimized/commons_2012_hanley_cemetery_5706226.full.31e668f7.webp",
+    "thumbNative": "/images/optimized/commons_2012_hanley_cemetery_5706226.thumb.9d28edb8.webp",
+    "w480": "/images/optimized/commons_2012_hanley_cemetery_5706226.480w.3719388b.webp",
+    "avif": {
+      "thumbNative": "/images/optimized/commons_2012_hanley_cemetery_5706226.thumb.90a17bfe.avif",
+      "w480": "/images/optimized/commons_2012_hanley_cemetery_5706226.480w.ebf8e413.avif"
+    }
+  },
+  "commons_2012_hanley_cemetery_5706307.jpg": {
+    "width": 640,
+    "height": 480,
+    "profile": "photo",
+    "full": "/images/optimized/commons_2012_hanley_cemetery_5706307.full.466a1a77.webp",
+    "thumbNative": "/images/optimized/commons_2012_hanley_cemetery_5706307.thumb.63cc7384.webp",
+    "w480": "/images/optimized/commons_2012_hanley_cemetery_5706307.480w.498f4320.webp",
+    "avif": {
+      "thumbNative": "/images/optimized/commons_2012_hanley_cemetery_5706307.thumb.5ff4b2ec.avif",
+      "w480": "/images/optimized/commons_2012_hanley_cemetery_5706307.480w.76408e71.avif"
+    }
+  },
+  "commons_2012_joiners_square_3234064.jpg": {
+    "width": 604,
+    "height": 453,
+    "profile": "photo",
+    "full": "/images/optimized/commons_2012_joiners_square_3234064.full.b70e572d.webp",
+    "thumbNative": "/images/optimized/commons_2012_joiners_square_3234064.thumb.0b359850.webp",
+    "w480": "/images/optimized/commons_2012_joiners_square_3234064.480w.84dff90d.webp",
+    "avif": {
+      "thumbNative": "/images/optimized/commons_2012_joiners_square_3234064.thumb.d0de1bac.avif",
+      "w480": "/images/optimized/commons_2012_joiners_square_3234064.480w.3d5e5fc7.avif"
     }
   },
   "commons_2012_lichfield_street_caldon_canal_3022072.jpg": {
@@ -2210,6 +2509,21 @@
       "w1200": "/images/optimized/commons_2014_brookhouse_lane_bucknall_4189097.1200w.3c81abc2.avif"
     }
   },
+  "commons_2014_canal_by_hanley_cemetery_stoke_on_trent_6937297.jpg": {
+    "width": 960,
+    "height": 1280,
+    "profile": "photo",
+    "full": "/images/optimized/commons_2014_canal_by_hanley_cemetery_stoke_on_trent_6937297.full.d060b211.webp",
+    "w480": "/images/optimized/commons_2014_canal_by_hanley_cemetery_stoke_on_trent_6937297.480w.b803ebd3.webp",
+    "w640": "/images/optimized/commons_2014_canal_by_hanley_cemetery_stoke_on_trent_6937297.640w.73ede77b.webp",
+    "w800": "/images/optimized/commons_2014_canal_by_hanley_cemetery_stoke_on_trent_6937297.800w.4d7e3816.webp",
+    "avif": {
+      "full": "/images/optimized/commons_2014_canal_by_hanley_cemetery_stoke_on_trent_6937297.full.f5a71fbb.avif",
+      "w480": "/images/optimized/commons_2014_canal_by_hanley_cemetery_stoke_on_trent_6937297.480w.444b3aff.avif",
+      "w640": "/images/optimized/commons_2014_canal_by_hanley_cemetery_stoke_on_trent_6937297.640w.9e7e3053.avif",
+      "w800": "/images/optimized/commons_2014_canal_by_hanley_cemetery_stoke_on_trent_6937297.800w.a7850829.avif"
+    }
+  },
   "commons_2014_course_disused_railway_4068618.jpg": {
     "width": 640,
     "height": 480,
@@ -2263,6 +2577,18 @@
       "w1200": "/images/optimized/commons_2014_fox_and_duck_birches_head_3857134.1200w.e97495ea.avif"
     }
   },
+  "commons_2014_houses_off_dividy_road_4068692.jpg": {
+    "width": 640,
+    "height": 480,
+    "profile": "photo",
+    "full": "/images/optimized/commons_2014_houses_off_dividy_road_4068692.full.4f259933.webp",
+    "thumbNative": "/images/optimized/commons_2014_houses_off_dividy_road_4068692.thumb.6d738a22.webp",
+    "w480": "/images/optimized/commons_2014_houses_off_dividy_road_4068692.480w.eb828023.webp",
+    "avif": {
+      "thumbNative": "/images/optimized/commons_2014_houses_off_dividy_road_4068692.thumb.c1510187.avif",
+      "w480": "/images/optimized/commons_2014_houses_off_dividy_road_4068692.480w.fdac9178.avif"
+    }
+  },
   "commons_2014_ivy_house_bascule_bridge_4074871.jpg": {
     "width": 1024,
     "height": 768,
@@ -2291,6 +2617,18 @@
       "w480": "/images/optimized/commons_2014_leek_road_a5009_abbey_hulton_4074856.480w.f7d7c110.avif",
       "w640": "/images/optimized/commons_2014_leek_road_a5009_abbey_hulton_4074856.640w.069a49bf.avif",
       "w800": "/images/optimized/commons_2014_leek_road_a5009_abbey_hulton_4074856.800w.78fda584.avif"
+    }
+  },
+  "commons_2014_leek_road_a52_4068561.jpg": {
+    "width": 640,
+    "height": 480,
+    "profile": "photo",
+    "full": "/images/optimized/commons_2014_leek_road_a52_4068561.full.922a4749.webp",
+    "thumbNative": "/images/optimized/commons_2014_leek_road_a52_4068561.thumb.60768c45.webp",
+    "w480": "/images/optimized/commons_2014_leek_road_a52_4068561.480w.e65e4ff4.webp",
+    "avif": {
+      "thumbNative": "/images/optimized/commons_2014_leek_road_a52_4068561.thumb.c18a8d87.avif",
+      "w480": "/images/optimized/commons_2014_leek_road_a52_4068561.480w.253be9e1.avif"
     }
   },
   "commons_2014_leek_road_a52_4068614.jpg": {
@@ -2392,6 +2730,35 @@
       "w1200": "/images/optimized/commons_2014_the_birches_head_3856888.1200w.40e04a27.avif"
     }
   },
+  "commons_2014_the_village_tavern_4068564.jpg": {
+    "width": 640,
+    "height": 480,
+    "profile": "photo",
+    "full": "/images/optimized/commons_2014_the_village_tavern_4068564.full.6a8e34bd.webp",
+    "thumbNative": "/images/optimized/commons_2014_the_village_tavern_4068564.thumb.8855604f.webp",
+    "w480": "/images/optimized/commons_2014_the_village_tavern_4068564.480w.139fd3fe.webp",
+    "avif": {
+      "thumbNative": "/images/optimized/commons_2014_the_village_tavern_4068564.thumb.b3ba2aa7.avif",
+      "w480": "/images/optimized/commons_2014_the_village_tavern_4068564.480w.8576d6fd.avif"
+    }
+  },
+  "commons_2014_trent_and_mersey_canal_by_hanley_cemetery_6937291.jpg": {
+    "width": 1440,
+    "height": 960,
+    "profile": "photo",
+    "full": "/images/optimized/commons_2014_trent_and_mersey_canal_by_hanley_cemetery_6937291.full.b62bb843.webp",
+    "w480": "/images/optimized/commons_2014_trent_and_mersey_canal_by_hanley_cemetery_6937291.480w.13ba5274.webp",
+    "w640": "/images/optimized/commons_2014_trent_and_mersey_canal_by_hanley_cemetery_6937291.640w.d6cf0214.webp",
+    "w800": "/images/optimized/commons_2014_trent_and_mersey_canal_by_hanley_cemetery_6937291.800w.a76e5cc6.webp",
+    "w1200": "/images/optimized/commons_2014_trent_and_mersey_canal_by_hanley_cemetery_6937291.1200w.7d9b9f2b.webp",
+    "avif": {
+      "full": "/images/optimized/commons_2014_trent_and_mersey_canal_by_hanley_cemetery_6937291.full.57048354.avif",
+      "w480": "/images/optimized/commons_2014_trent_and_mersey_canal_by_hanley_cemetery_6937291.480w.3c9a23ab.avif",
+      "w640": "/images/optimized/commons_2014_trent_and_mersey_canal_by_hanley_cemetery_6937291.640w.498b2bad.avif",
+      "w800": "/images/optimized/commons_2014_trent_and_mersey_canal_by_hanley_cemetery_6937291.800w.b556c4fa.avif",
+      "w1200": "/images/optimized/commons_2014_trent_and_mersey_canal_by_hanley_cemetery_6937291.1200w.7c8cc06a.avif"
+    }
+  },
   "commons_2014_trent_tavern_bucknall_4068633.jpg": {
     "width": 640,
     "height": 480,
@@ -2431,6 +2798,18 @@
     "avif": {
       "thumbNative": "/images/optimized/commons_2015_abbey_hulton_low_bridge_4630742.thumb.6437bf3e.avif",
       "w480": "/images/optimized/commons_2015_abbey_hulton_low_bridge_4630742.480w.ce7c2304.avif"
+    }
+  },
+  "commons_2015_ash_bank_road_a52_4578302.jpg": {
+    "width": 640,
+    "height": 480,
+    "profile": "photo",
+    "full": "/images/optimized/commons_2015_ash_bank_road_a52_4578302.full.6a03db98.webp",
+    "thumbNative": "/images/optimized/commons_2015_ash_bank_road_a52_4578302.thumb.68820cc8.webp",
+    "w480": "/images/optimized/commons_2015_ash_bank_road_a52_4578302.480w.e7560cba.webp",
+    "avif": {
+      "thumbNative": "/images/optimized/commons_2015_ash_bank_road_a52_4578302.thumb.5fd54e8e.avif",
+      "w480": "/images/optimized/commons_2015_ash_bank_road_a52_4578302.480w.958f4591.avif"
     }
   },
   "commons_2015_baling_hay_off_eaves_lane_4574213.jpg": {
@@ -2581,6 +2960,33 @@
     "avif": {
       "thumbNative": "/images/optimized/commons_2015_fenton_park_miners_poem_4769080.thumb.90145c86.avif",
       "w480": "/images/optimized/commons_2015_fenton_park_miners_poem_4769080.480w.abd21799.avif"
+    }
+  },
+  "commons_2015_gas_works_bridge_no_116_4574930.jpg": {
+    "width": 1024,
+    "height": 815,
+    "profile": "photo",
+    "full": "/images/optimized/commons_2015_gas_works_bridge_no_116_4574930.full.6454dddf.webp",
+    "w480": "/images/optimized/commons_2015_gas_works_bridge_no_116_4574930.480w.a4dce22d.webp",
+    "w640": "/images/optimized/commons_2015_gas_works_bridge_no_116_4574930.640w.969f26fd.webp",
+    "w800": "/images/optimized/commons_2015_gas_works_bridge_no_116_4574930.800w.0709b274.webp",
+    "avif": {
+      "full": "/images/optimized/commons_2015_gas_works_bridge_no_116_4574930.full.9d18bc12.avif",
+      "w480": "/images/optimized/commons_2015_gas_works_bridge_no_116_4574930.480w.363092f1.avif",
+      "w640": "/images/optimized/commons_2015_gas_works_bridge_no_116_4574930.640w.73616e66.avif",
+      "w800": "/images/optimized/commons_2015_gas_works_bridge_no_116_4574930.800w.9e357c0d.avif"
+    }
+  },
+  "commons_2015_hanley_cemetery_from_the_trent_mersey_cana_4596237.jpg": {
+    "width": 640,
+    "height": 427,
+    "profile": "photo",
+    "full": "/images/optimized/commons_2015_hanley_cemetery_from_the_trent_mersey_cana_4596237.full.f85a9cc2.webp",
+    "thumbNative": "/images/optimized/commons_2015_hanley_cemetery_from_the_trent_mersey_cana_4596237.thumb.2eec7ff0.webp",
+    "w480": "/images/optimized/commons_2015_hanley_cemetery_from_the_trent_mersey_cana_4596237.480w.7fa90c36.webp",
+    "avif": {
+      "thumbNative": "/images/optimized/commons_2015_hanley_cemetery_from_the_trent_mersey_cana_4596237.thumb.0772be68.avif",
+      "w480": "/images/optimized/commons_2015_hanley_cemetery_from_the_trent_mersey_cana_4596237.480w.86a9cc56.avif"
     }
   },
   "commons_2015_hulton_abbey_foundations_4393311.jpg": {
@@ -2771,6 +3177,59 @@
       "w1200": "/images/optimized/commons_2015_st_philip_st_james_milton_4518074.1200w.7a889d7d.avif"
     }
   },
+  "commons_2015_the_ashbank_4578303.jpg": {
+    "width": 640,
+    "height": 480,
+    "profile": "photo",
+    "full": "/images/optimized/commons_2015_the_ashbank_4578303.full.d075cb53.webp",
+    "thumbNative": "/images/optimized/commons_2015_the_ashbank_4578303.thumb.5ee90add.webp",
+    "w480": "/images/optimized/commons_2015_the_ashbank_4578303.480w.09e8a94a.webp",
+    "avif": {
+      "thumbNative": "/images/optimized/commons_2015_the_ashbank_4578303.thumb.c4cfe1c8.avif",
+      "w480": "/images/optimized/commons_2015_the_ashbank_4578303.480w.8beb6389.avif"
+    }
+  },
+  "commons_2015_the_queen_of_hearts_lillydale_road_bucknal_4561639.jpg": {
+    "width": 640,
+    "height": 428,
+    "profile": "photo",
+    "full": "/images/optimized/commons_2015_the_queen_of_hearts_lillydale_road_bucknal_4561639.full.31e62b8d.webp",
+    "thumbNative": "/images/optimized/commons_2015_the_queen_of_hearts_lillydale_road_bucknal_4561639.thumb.ed76f442.webp",
+    "w480": "/images/optimized/commons_2015_the_queen_of_hearts_lillydale_road_bucknal_4561639.480w.5d5e8e90.webp",
+    "avif": {
+      "thumbNative": "/images/optimized/commons_2015_the_queen_of_hearts_lillydale_road_bucknal_4561639.thumb.7ca0aa39.avif",
+      "w480": "/images/optimized/commons_2015_the_queen_of_hearts_lillydale_road_bucknal_4561639.480w.6e2961b4.avif"
+    }
+  },
+  "commons_2015_the_travellers_rest_4535448.jpg": {
+    "width": 640,
+    "height": 480,
+    "profile": "photo",
+    "full": "/images/optimized/commons_2015_the_travellers_rest_4535448.full.b90fc3fc.webp",
+    "thumbNative": "/images/optimized/commons_2015_the_travellers_rest_4535448.thumb.986a18f4.webp",
+    "w480": "/images/optimized/commons_2015_the_travellers_rest_4535448.480w.ea69c3d5.webp",
+    "avif": {
+      "thumbNative": "/images/optimized/commons_2015_the_travellers_rest_4535448.thumb.481e69cb.avif",
+      "w480": "/images/optimized/commons_2015_the_travellers_rest_4535448.480w.d8c65fd8.avif"
+    }
+  },
+  "commons_2015_the_village_tavern_joiner_s_square_4520552.jpg": {
+    "width": 1600,
+    "height": 1200,
+    "profile": "photo",
+    "full": "/images/optimized/commons_2015_the_village_tavern_joiner_s_square_4520552.full.09fbf725.webp",
+    "w480": "/images/optimized/commons_2015_the_village_tavern_joiner_s_square_4520552.480w.c42aa7b7.webp",
+    "w640": "/images/optimized/commons_2015_the_village_tavern_joiner_s_square_4520552.640w.c7a634de.webp",
+    "w800": "/images/optimized/commons_2015_the_village_tavern_joiner_s_square_4520552.800w.8bff0b4c.webp",
+    "w1200": "/images/optimized/commons_2015_the_village_tavern_joiner_s_square_4520552.1200w.1497a89d.webp",
+    "avif": {
+      "full": "/images/optimized/commons_2015_the_village_tavern_joiner_s_square_4520552.full.32bbf8b2.avif",
+      "w480": "/images/optimized/commons_2015_the_village_tavern_joiner_s_square_4520552.480w.774a13c9.avif",
+      "w640": "/images/optimized/commons_2015_the_village_tavern_joiner_s_square_4520552.640w.9e1c342c.avif",
+      "w800": "/images/optimized/commons_2015_the_village_tavern_joiner_s_square_4520552.800w.0ee73f9d.avif",
+      "w1200": "/images/optimized/commons_2015_the_village_tavern_joiner_s_square_4520552.1200w.27be22d4.avif"
+    }
+  },
   "commons_2015_track_to_simfields_bucknall_4578296.jpg": {
     "width": 640,
     "height": 480,
@@ -2844,6 +3303,82 @@
       "w800": "/images/optimized/commons_2016_all_saints_joiners_square_30719115083.800w.6efb7bfb.avif"
     }
   },
+  "commons_2016_burslem_sneyd_hill_5209142.jpg": {
+    "width": 2400,
+    "height": 1794,
+    "profile": "photo",
+    "full": "/images/optimized/commons_2016_burslem_sneyd_hill_5209142.full.f581ab35.webp",
+    "w480": "/images/optimized/commons_2016_burslem_sneyd_hill_5209142.480w.5cac2b7a.webp",
+    "w640": "/images/optimized/commons_2016_burslem_sneyd_hill_5209142.640w.9e4f6fff.webp",
+    "w800": "/images/optimized/commons_2016_burslem_sneyd_hill_5209142.800w.531afc75.webp",
+    "w1200": "/images/optimized/commons_2016_burslem_sneyd_hill_5209142.1200w.63744c8f.webp",
+    "w1600": "/images/optimized/commons_2016_burslem_sneyd_hill_5209142.1600w.9953b000.webp",
+    "avif": {
+      "full": "/images/optimized/commons_2016_burslem_sneyd_hill_5209142.full.ef9bb8d6.avif",
+      "w480": "/images/optimized/commons_2016_burslem_sneyd_hill_5209142.480w.d4201d90.avif",
+      "w640": "/images/optimized/commons_2016_burslem_sneyd_hill_5209142.640w.fdf4deb8.avif",
+      "w800": "/images/optimized/commons_2016_burslem_sneyd_hill_5209142.800w.7e18f746.avif",
+      "w1200": "/images/optimized/commons_2016_burslem_sneyd_hill_5209142.1200w.b31a3813.avif",
+      "w1600": "/images/optimized/commons_2016_burslem_sneyd_hill_5209142.1600w.3d85b420.avif"
+    }
+  },
+  "commons_2016_cross_on_the_summit_of_sneyd_hill_park_5199966.jpg": {
+    "width": 2400,
+    "height": 1792,
+    "profile": "photo",
+    "full": "/images/optimized/commons_2016_cross_on_the_summit_of_sneyd_hill_park_5199966.full.10fcca4e.webp",
+    "w480": "/images/optimized/commons_2016_cross_on_the_summit_of_sneyd_hill_park_5199966.480w.2eeab068.webp",
+    "w640": "/images/optimized/commons_2016_cross_on_the_summit_of_sneyd_hill_park_5199966.640w.29915f8e.webp",
+    "w800": "/images/optimized/commons_2016_cross_on_the_summit_of_sneyd_hill_park_5199966.800w.e451bf52.webp",
+    "w1200": "/images/optimized/commons_2016_cross_on_the_summit_of_sneyd_hill_park_5199966.1200w.acf0e652.webp",
+    "w1600": "/images/optimized/commons_2016_cross_on_the_summit_of_sneyd_hill_park_5199966.1600w.4856df5f.webp",
+    "avif": {
+      "full": "/images/optimized/commons_2016_cross_on_the_summit_of_sneyd_hill_park_5199966.full.54fe062d.avif",
+      "w480": "/images/optimized/commons_2016_cross_on_the_summit_of_sneyd_hill_park_5199966.480w.d2bb9322.avif",
+      "w640": "/images/optimized/commons_2016_cross_on_the_summit_of_sneyd_hill_park_5199966.640w.16a328f5.avif",
+      "w800": "/images/optimized/commons_2016_cross_on_the_summit_of_sneyd_hill_park_5199966.800w.b4b2dfc3.avif",
+      "w1200": "/images/optimized/commons_2016_cross_on_the_summit_of_sneyd_hill_park_5199966.1200w.0476c487.avif",
+      "w1600": "/images/optimized/commons_2016_cross_on_the_summit_of_sneyd_hill_park_5199966.1600w.4f2a1692.avif"
+    }
+  },
+  "commons_2016_etruria_gas_installation_on_a53_5143886.jpg": {
+    "width": 1800,
+    "height": 2400,
+    "profile": "photo",
+    "full": "/images/optimized/commons_2016_etruria_gas_installation_on_a53_5143886.full.fa6a44c7.webp",
+    "w480": "/images/optimized/commons_2016_etruria_gas_installation_on_a53_5143886.480w.f0a53aff.webp",
+    "w640": "/images/optimized/commons_2016_etruria_gas_installation_on_a53_5143886.640w.d5559185.webp",
+    "w800": "/images/optimized/commons_2016_etruria_gas_installation_on_a53_5143886.800w.a3f1549b.webp",
+    "w1200": "/images/optimized/commons_2016_etruria_gas_installation_on_a53_5143886.1200w.108f57c5.webp",
+    "w1600": "/images/optimized/commons_2016_etruria_gas_installation_on_a53_5143886.1600w.5fde3766.webp",
+    "avif": {
+      "full": "/images/optimized/commons_2016_etruria_gas_installation_on_a53_5143886.full.664cef76.avif",
+      "w480": "/images/optimized/commons_2016_etruria_gas_installation_on_a53_5143886.480w.e4b7ef15.avif",
+      "w640": "/images/optimized/commons_2016_etruria_gas_installation_on_a53_5143886.640w.1b62d7ad.avif",
+      "w800": "/images/optimized/commons_2016_etruria_gas_installation_on_a53_5143886.800w.3f9b652c.avif",
+      "w1200": "/images/optimized/commons_2016_etruria_gas_installation_on_a53_5143886.1200w.3e82ce38.avif",
+      "w1600": "/images/optimized/commons_2016_etruria_gas_installation_on_a53_5143886.1600w.b8e6e9e7.avif"
+    }
+  },
+  "commons_2016_sneyd_green_from_sneyd_hill_park_5207752.jpg": {
+    "width": 2400,
+    "height": 1671,
+    "profile": "photo",
+    "full": "/images/optimized/commons_2016_sneyd_green_from_sneyd_hill_park_5207752.full.5ec1b60e.webp",
+    "w480": "/images/optimized/commons_2016_sneyd_green_from_sneyd_hill_park_5207752.480w.e767606f.webp",
+    "w640": "/images/optimized/commons_2016_sneyd_green_from_sneyd_hill_park_5207752.640w.563ddc42.webp",
+    "w800": "/images/optimized/commons_2016_sneyd_green_from_sneyd_hill_park_5207752.800w.8231fe38.webp",
+    "w1200": "/images/optimized/commons_2016_sneyd_green_from_sneyd_hill_park_5207752.1200w.557d10b5.webp",
+    "w1600": "/images/optimized/commons_2016_sneyd_green_from_sneyd_hill_park_5207752.1600w.19cdc7c6.webp",
+    "avif": {
+      "full": "/images/optimized/commons_2016_sneyd_green_from_sneyd_hill_park_5207752.full.40eb7690.avif",
+      "w480": "/images/optimized/commons_2016_sneyd_green_from_sneyd_hill_park_5207752.480w.4d1a3244.avif",
+      "w640": "/images/optimized/commons_2016_sneyd_green_from_sneyd_hill_park_5207752.640w.5f2158e5.avif",
+      "w800": "/images/optimized/commons_2016_sneyd_green_from_sneyd_hill_park_5207752.800w.8171df39.avif",
+      "w1200": "/images/optimized/commons_2016_sneyd_green_from_sneyd_hill_park_5207752.1200w.f7bddce9.avif",
+      "w1600": "/images/optimized/commons_2016_sneyd_green_from_sneyd_hill_park_5207752.1600w.74a4817b.avif"
+    }
+  },
   "commons_2017_across_trent_valley_5579837.jpg": {
     "width": 1280,
     "height": 960,
@@ -2878,6 +3413,25 @@
       "w1200": "/images/optimized/commons_2017_birches_head_bridge_15_5564170.1200w.9e81b8dd.avif"
     }
   },
+  "commons_2017_bridge_5b_caldon_canal_hanley_park_5588387.jpg": {
+    "width": 2400,
+    "height": 1602,
+    "profile": "photo",
+    "full": "/images/optimized/commons_2017_bridge_5b_caldon_canal_hanley_park_5588387.full.8db26487.webp",
+    "w480": "/images/optimized/commons_2017_bridge_5b_caldon_canal_hanley_park_5588387.480w.fae4942a.webp",
+    "w640": "/images/optimized/commons_2017_bridge_5b_caldon_canal_hanley_park_5588387.640w.3c5e427b.webp",
+    "w800": "/images/optimized/commons_2017_bridge_5b_caldon_canal_hanley_park_5588387.800w.722cb75a.webp",
+    "w1200": "/images/optimized/commons_2017_bridge_5b_caldon_canal_hanley_park_5588387.1200w.4d236198.webp",
+    "w1600": "/images/optimized/commons_2017_bridge_5b_caldon_canal_hanley_park_5588387.1600w.17ecc41f.webp",
+    "avif": {
+      "full": "/images/optimized/commons_2017_bridge_5b_caldon_canal_hanley_park_5588387.full.1e85f04d.avif",
+      "w480": "/images/optimized/commons_2017_bridge_5b_caldon_canal_hanley_park_5588387.480w.d6ed8b32.avif",
+      "w640": "/images/optimized/commons_2017_bridge_5b_caldon_canal_hanley_park_5588387.640w.92b24112.avif",
+      "w800": "/images/optimized/commons_2017_bridge_5b_caldon_canal_hanley_park_5588387.800w.733a8a49.avif",
+      "w1200": "/images/optimized/commons_2017_bridge_5b_caldon_canal_hanley_park_5588387.1200w.9f43fa08.avif",
+      "w1600": "/images/optimized/commons_2017_bridge_5b_caldon_canal_hanley_park_5588387.1600w.e5e8338a.avif"
+    }
+  },
   "commons_2017_bucknall_old_road_northwood_5404973.jpg": {
     "width": 1600,
     "height": 1200,
@@ -2910,6 +3464,23 @@
       "w640": "/images/optimized/commons_2017_dyke_street_northwood_5405134.640w.7a3fe9cf.avif",
       "w800": "/images/optimized/commons_2017_dyke_street_northwood_5405134.800w.b9145004.avif",
       "w1200": "/images/optimized/commons_2017_dyke_street_northwood_5405134.1200w.a053ea12.avif"
+    }
+  },
+  "commons_2017_holden_viaduct_5570159.jpg": {
+    "width": 1600,
+    "height": 1600,
+    "profile": "photo",
+    "full": "/images/optimized/commons_2017_holden_viaduct_5570159.full.6145ab4c.webp",
+    "w480": "/images/optimized/commons_2017_holden_viaduct_5570159.480w.4089a3bb.webp",
+    "w640": "/images/optimized/commons_2017_holden_viaduct_5570159.640w.f8d1deed.webp",
+    "w800": "/images/optimized/commons_2017_holden_viaduct_5570159.800w.d6cf1616.webp",
+    "w1200": "/images/optimized/commons_2017_holden_viaduct_5570159.1200w.3f565c3a.webp",
+    "avif": {
+      "full": "/images/optimized/commons_2017_holden_viaduct_5570159.full.7d2e0816.avif",
+      "w480": "/images/optimized/commons_2017_holden_viaduct_5570159.480w.5980008f.avif",
+      "w640": "/images/optimized/commons_2017_holden_viaduct_5570159.640w.03129b0e.avif",
+      "w800": "/images/optimized/commons_2017_holden_viaduct_5570159.800w.e34b9bad.avif",
+      "w1200": "/images/optimized/commons_2017_holden_viaduct_5570159.1200w.7e5c6de5.avif"
     }
   },
   "commons_2017_hulton_abbey_5487625.jpg": {
@@ -3071,6 +3642,25 @@
       "w1600": "/images/optimized/commons_2018_abbey_farm_first_pipe_bridge_5748270.1600w.f9506b4f.avif"
     }
   },
+  "commons_2018_allotments_by_the_caldon_canal_5748202.jpg": {
+    "width": 2400,
+    "height": 1602,
+    "profile": "photo",
+    "full": "/images/optimized/commons_2018_allotments_by_the_caldon_canal_5748202.full.43c9733a.webp",
+    "w480": "/images/optimized/commons_2018_allotments_by_the_caldon_canal_5748202.480w.a49a4aaa.webp",
+    "w640": "/images/optimized/commons_2018_allotments_by_the_caldon_canal_5748202.640w.1092606b.webp",
+    "w800": "/images/optimized/commons_2018_allotments_by_the_caldon_canal_5748202.800w.4346efef.webp",
+    "w1200": "/images/optimized/commons_2018_allotments_by_the_caldon_canal_5748202.1200w.54f39302.webp",
+    "w1600": "/images/optimized/commons_2018_allotments_by_the_caldon_canal_5748202.1600w.775a3086.webp",
+    "avif": {
+      "full": "/images/optimized/commons_2018_allotments_by_the_caldon_canal_5748202.full.0e3e69aa.avif",
+      "w480": "/images/optimized/commons_2018_allotments_by_the_caldon_canal_5748202.480w.a3d90500.avif",
+      "w640": "/images/optimized/commons_2018_allotments_by_the_caldon_canal_5748202.640w.cb10c372.avif",
+      "w800": "/images/optimized/commons_2018_allotments_by_the_caldon_canal_5748202.800w.4871563b.avif",
+      "w1200": "/images/optimized/commons_2018_allotments_by_the_caldon_canal_5748202.1200w.d6a11204.avif",
+      "w1600": "/images/optimized/commons_2018_allotments_by_the_caldon_canal_5748202.1600w.be668675.avif"
+    }
+  },
   "commons_2018_bucknall_northwood_station_site.jpg": {
     "width": 960,
     "height": 720,
@@ -3084,6 +3674,25 @@
       "w480": "/images/optimized/commons_2018_bucknall_northwood_station_site.480w.a0a0ed66.avif",
       "w640": "/images/optimized/commons_2018_bucknall_northwood_station_site.640w.e708b322.avif",
       "w800": "/images/optimized/commons_2018_bucknall_northwood_station_site.800w.4754f642.avif"
+    }
+  },
+  "commons_2018_central_forest_park_5881539.jpg": {
+    "width": 2400,
+    "height": 1800,
+    "profile": "photo",
+    "full": "/images/optimized/commons_2018_central_forest_park_5881539.full.5185a399.webp",
+    "w480": "/images/optimized/commons_2018_central_forest_park_5881539.480w.f740c799.webp",
+    "w640": "/images/optimized/commons_2018_central_forest_park_5881539.640w.0cc6fa15.webp",
+    "w800": "/images/optimized/commons_2018_central_forest_park_5881539.800w.3ffff17c.webp",
+    "w1200": "/images/optimized/commons_2018_central_forest_park_5881539.1200w.462d4ae0.webp",
+    "w1600": "/images/optimized/commons_2018_central_forest_park_5881539.1600w.01128c7f.webp",
+    "avif": {
+      "full": "/images/optimized/commons_2018_central_forest_park_5881539.full.c00f60ce.avif",
+      "w480": "/images/optimized/commons_2018_central_forest_park_5881539.480w.fd9711a3.avif",
+      "w640": "/images/optimized/commons_2018_central_forest_park_5881539.640w.3e748386.avif",
+      "w800": "/images/optimized/commons_2018_central_forest_park_5881539.800w.fb7db29b.avif",
+      "w1200": "/images/optimized/commons_2018_central_forest_park_5881539.1200w.1726ea06.avif",
+      "w1600": "/images/optimized/commons_2018_central_forest_park_5881539.1600w.6b046b9f.avif"
     }
   },
   "commons_2018_former_milton_station_building.jpg": {
@@ -3118,6 +3727,25 @@
       "w800": "/images/optimized/commons_2018_ivy_house_lift_bridge_no11_5748194.800w.675805ce.avif",
       "w1200": "/images/optimized/commons_2018_ivy_house_lift_bridge_no11_5748194.1200w.1073a42d.avif",
       "w1600": "/images/optimized/commons_2018_ivy_house_lift_bridge_no11_5748194.1600w.656aae19.avif"
+    }
+  },
+  "commons_2018_lake_in_central_forest_park_hanley_6727670.jpg": {
+    "width": 2400,
+    "height": 1800,
+    "profile": "photo",
+    "full": "/images/optimized/commons_2018_lake_in_central_forest_park_hanley_6727670.full.231347c1.webp",
+    "w480": "/images/optimized/commons_2018_lake_in_central_forest_park_hanley_6727670.480w.343728fa.webp",
+    "w640": "/images/optimized/commons_2018_lake_in_central_forest_park_hanley_6727670.640w.45418a28.webp",
+    "w800": "/images/optimized/commons_2018_lake_in_central_forest_park_hanley_6727670.800w.8d62a5cd.webp",
+    "w1200": "/images/optimized/commons_2018_lake_in_central_forest_park_hanley_6727670.1200w.60239cdd.webp",
+    "w1600": "/images/optimized/commons_2018_lake_in_central_forest_park_hanley_6727670.1600w.ea4c2798.webp",
+    "avif": {
+      "full": "/images/optimized/commons_2018_lake_in_central_forest_park_hanley_6727670.full.13b0588e.avif",
+      "w480": "/images/optimized/commons_2018_lake_in_central_forest_park_hanley_6727670.480w.146a5302.avif",
+      "w640": "/images/optimized/commons_2018_lake_in_central_forest_park_hanley_6727670.640w.c64ba802.avif",
+      "w800": "/images/optimized/commons_2018_lake_in_central_forest_park_hanley_6727670.800w.81f85166.avif",
+      "w1200": "/images/optimized/commons_2018_lake_in_central_forest_park_hanley_6727670.1200w.a678f709.avif",
+      "w1600": "/images/optimized/commons_2018_lake_in_central_forest_park_hanley_6727670.1600w.aedff3cd.avif"
     }
   },
   "commons_2018_mill_farm_railway_bridge_14a_5748234.jpg": {
@@ -3175,6 +3803,23 @@
       "w800": "/images/optimized/commons_2018_river_trent_northwood_abbey_hulton_5748224.800w.1c7acc1d.avif",
       "w1200": "/images/optimized/commons_2018_river_trent_northwood_abbey_hulton_5748224.1200w.559ea60f.avif",
       "w1600": "/images/optimized/commons_2018_river_trent_northwood_abbey_hulton_5748224.1600w.9571cc98.avif"
+    }
+  },
+  "commons_2019_bentilee_community_centre_6212250.jpg": {
+    "width": 1600,
+    "height": 1200,
+    "profile": "photo",
+    "full": "/images/optimized/commons_2019_bentilee_community_centre_6212250.full.3891e364.webp",
+    "w480": "/images/optimized/commons_2019_bentilee_community_centre_6212250.480w.08a04fc0.webp",
+    "w640": "/images/optimized/commons_2019_bentilee_community_centre_6212250.640w.e6dcee52.webp",
+    "w800": "/images/optimized/commons_2019_bentilee_community_centre_6212250.800w.f4a4be6b.webp",
+    "w1200": "/images/optimized/commons_2019_bentilee_community_centre_6212250.1200w.315e3999.webp",
+    "avif": {
+      "full": "/images/optimized/commons_2019_bentilee_community_centre_6212250.full.ae94a246.avif",
+      "w480": "/images/optimized/commons_2019_bentilee_community_centre_6212250.480w.1f563f7b.avif",
+      "w640": "/images/optimized/commons_2019_bentilee_community_centre_6212250.640w.90067107.avif",
+      "w800": "/images/optimized/commons_2019_bentilee_community_centre_6212250.800w.511569d7.avif",
+      "w1200": "/images/optimized/commons_2019_bentilee_community_centre_6212250.1200w.62b89c48.avif"
     }
   },
   "commons_2019_birches_head_bridge_15_6372217.jpg": {
@@ -3258,6 +3903,40 @@
       "w480": "/images/optimized/commons_2019_caldon_canal_east_northwood_6342032.480w.8500eb40.avif",
       "w640": "/images/optimized/commons_2019_caldon_canal_east_northwood_6342032.640w.278d82cb.avif",
       "w800": "/images/optimized/commons_2019_caldon_canal_east_northwood_6342032.800w.b3ce4487.avif"
+    }
+  },
+  "commons_2019_caldon_canal_east_of_hanley_park_stoke_on__6367478.jpg": {
+    "width": 1280,
+    "height": 960,
+    "profile": "photo",
+    "full": "/images/optimized/commons_2019_caldon_canal_east_of_hanley_park_stoke_on__6367478.full.121b7c9c.webp",
+    "w480": "/images/optimized/commons_2019_caldon_canal_east_of_hanley_park_stoke_on__6367478.480w.70b22080.webp",
+    "w640": "/images/optimized/commons_2019_caldon_canal_east_of_hanley_park_stoke_on__6367478.640w.920ba8e5.webp",
+    "w800": "/images/optimized/commons_2019_caldon_canal_east_of_hanley_park_stoke_on__6367478.800w.ff5f36aa.webp",
+    "w1200": "/images/optimized/commons_2019_caldon_canal_east_of_hanley_park_stoke_on__6367478.1200w.3448af89.webp",
+    "avif": {
+      "full": "/images/optimized/commons_2019_caldon_canal_east_of_hanley_park_stoke_on__6367478.full.a7c91c0e.avif",
+      "w480": "/images/optimized/commons_2019_caldon_canal_east_of_hanley_park_stoke_on__6367478.480w.dab5b857.avif",
+      "w640": "/images/optimized/commons_2019_caldon_canal_east_of_hanley_park_stoke_on__6367478.640w.cbadf53d.avif",
+      "w800": "/images/optimized/commons_2019_caldon_canal_east_of_hanley_park_stoke_on__6367478.800w.13aac479.avif",
+      "w1200": "/images/optimized/commons_2019_caldon_canal_east_of_hanley_park_stoke_on__6367478.1200w.ddc8bddc.avif"
+    }
+  },
+  "commons_2019_caldon_canal_near_joiner_s_square_stoke_on_6367562.jpg": {
+    "width": 1440,
+    "height": 1080,
+    "profile": "photo",
+    "full": "/images/optimized/commons_2019_caldon_canal_near_joiner_s_square_stoke_on_6367562.full.e73c93f4.webp",
+    "w480": "/images/optimized/commons_2019_caldon_canal_near_joiner_s_square_stoke_on_6367562.480w.737f229c.webp",
+    "w640": "/images/optimized/commons_2019_caldon_canal_near_joiner_s_square_stoke_on_6367562.640w.76900538.webp",
+    "w800": "/images/optimized/commons_2019_caldon_canal_near_joiner_s_square_stoke_on_6367562.800w.447414c6.webp",
+    "w1200": "/images/optimized/commons_2019_caldon_canal_near_joiner_s_square_stoke_on_6367562.1200w.84fec68f.webp",
+    "avif": {
+      "full": "/images/optimized/commons_2019_caldon_canal_near_joiner_s_square_stoke_on_6367562.full.f840f23f.avif",
+      "w480": "/images/optimized/commons_2019_caldon_canal_near_joiner_s_square_stoke_on_6367562.480w.f0fb3a52.avif",
+      "w640": "/images/optimized/commons_2019_caldon_canal_near_joiner_s_square_stoke_on_6367562.640w.c27af110.avif",
+      "w800": "/images/optimized/commons_2019_caldon_canal_near_joiner_s_square_stoke_on_6367562.800w.800c5b71.avif",
+      "w1200": "/images/optimized/commons_2019_caldon_canal_near_joiner_s_square_stoke_on_6367562.1200w.4b1ba9be.avif"
     }
   },
   "commons_2019_caldon_canal_northwood_6342028.jpg": {
@@ -3441,6 +4120,23 @@
       "w1200": "/images/optimized/commons_2019_railway_bridge_north_bucknall_6341155.1200w.6118eeea.avif"
     }
   },
+  "commons_2019_the_hollybush_bentilee_6212255.jpg": {
+    "width": 1600,
+    "height": 1200,
+    "profile": "photo",
+    "full": "/images/optimized/commons_2019_the_hollybush_bentilee_6212255.full.43925854.webp",
+    "w480": "/images/optimized/commons_2019_the_hollybush_bentilee_6212255.480w.1ef41d29.webp",
+    "w640": "/images/optimized/commons_2019_the_hollybush_bentilee_6212255.640w.3e767465.webp",
+    "w800": "/images/optimized/commons_2019_the_hollybush_bentilee_6212255.800w.12c74efd.webp",
+    "w1200": "/images/optimized/commons_2019_the_hollybush_bentilee_6212255.1200w.b02b6e6b.webp",
+    "avif": {
+      "full": "/images/optimized/commons_2019_the_hollybush_bentilee_6212255.full.80132f76.avif",
+      "w480": "/images/optimized/commons_2019_the_hollybush_bentilee_6212255.480w.b4166ba0.avif",
+      "w640": "/images/optimized/commons_2019_the_hollybush_bentilee_6212255.640w.881eab58.avif",
+      "w800": "/images/optimized/commons_2019_the_hollybush_bentilee_6212255.800w.38601f2b.avif",
+      "w1200": "/images/optimized/commons_2019_the_hollybush_bentilee_6212255.1200w.3dd96cfb.avif"
+    }
+  },
   "commons_2019_winding_hole_birches_head_6370349.jpg": {
     "width": 1440,
     "height": 960,
@@ -3549,6 +4245,25 @@
       "w1600": "/images/optimized/commons_2020_disused_railway_bridge_eaton_park_6487779.1600w.34d32125.avif"
     }
   },
+  "commons_2020_hanley_cemetery_chapels_6371060.jpg": {
+    "width": 2000,
+    "height": 1333,
+    "profile": "photo",
+    "full": "/images/optimized/commons_2020_hanley_cemetery_chapels_6371060.full.08406514.webp",
+    "w480": "/images/optimized/commons_2020_hanley_cemetery_chapels_6371060.480w.6999b3f1.webp",
+    "w640": "/images/optimized/commons_2020_hanley_cemetery_chapels_6371060.640w.cefada51.webp",
+    "w800": "/images/optimized/commons_2020_hanley_cemetery_chapels_6371060.800w.57b2f5ab.webp",
+    "w1200": "/images/optimized/commons_2020_hanley_cemetery_chapels_6371060.1200w.020277ba.webp",
+    "w1600": "/images/optimized/commons_2020_hanley_cemetery_chapels_6371060.1600w.e2fbd4dd.webp",
+    "avif": {
+      "full": "/images/optimized/commons_2020_hanley_cemetery_chapels_6371060.full.8cd1ad8e.avif",
+      "w480": "/images/optimized/commons_2020_hanley_cemetery_chapels_6371060.480w.d5f1e812.avif",
+      "w640": "/images/optimized/commons_2020_hanley_cemetery_chapels_6371060.640w.dcc256f4.avif",
+      "w800": "/images/optimized/commons_2020_hanley_cemetery_chapels_6371060.800w.e6a0adf2.avif",
+      "w1200": "/images/optimized/commons_2020_hanley_cemetery_chapels_6371060.1200w.303acfda.avif",
+      "w1600": "/images/optimized/commons_2020_hanley_cemetery_chapels_6371060.1600w.fa09eb6b.avif"
+    }
+  },
   "commons_2020_st_mary_church_bucknall_6493201.jpg": {
     "width": 2000,
     "height": 1333,
@@ -3566,6 +4281,59 @@
       "w800": "/images/optimized/commons_2020_st_mary_church_bucknall_6493201.800w.bc5d754b.avif",
       "w1200": "/images/optimized/commons_2020_st_mary_church_bucknall_6493201.1200w.71fbbf99.avif",
       "w1600": "/images/optimized/commons_2020_st_mary_church_bucknall_6493201.1600w.290338bb.avif"
+    }
+  },
+  "commons_2020_the_caldon_canal_between_bridges_15_and_14_6644895.jpg": {
+    "width": 1600,
+    "height": 1200,
+    "profile": "photo",
+    "full": "/images/optimized/commons_2020_the_caldon_canal_between_bridges_15_and_14_6644895.full.5d1d0e2f.webp",
+    "w480": "/images/optimized/commons_2020_the_caldon_canal_between_bridges_15_and_14_6644895.480w.236fc1e8.webp",
+    "w640": "/images/optimized/commons_2020_the_caldon_canal_between_bridges_15_and_14_6644895.640w.29c4ec59.webp",
+    "w800": "/images/optimized/commons_2020_the_caldon_canal_between_bridges_15_and_14_6644895.800w.734165d4.webp",
+    "w1200": "/images/optimized/commons_2020_the_caldon_canal_between_bridges_15_and_14_6644895.1200w.00b84f5d.webp",
+    "avif": {
+      "full": "/images/optimized/commons_2020_the_caldon_canal_between_bridges_15_and_14_6644895.full.11e4c9ed.avif",
+      "w480": "/images/optimized/commons_2020_the_caldon_canal_between_bridges_15_and_14_6644895.480w.f120ab2b.avif",
+      "w640": "/images/optimized/commons_2020_the_caldon_canal_between_bridges_15_and_14_6644895.640w.175fad6d.avif",
+      "w800": "/images/optimized/commons_2020_the_caldon_canal_between_bridges_15_and_14_6644895.800w.0019a3d4.avif",
+      "w1200": "/images/optimized/commons_2020_the_caldon_canal_between_bridges_15_and_14_6644895.1200w.9573ea9e.avif"
+    }
+  },
+  "commons_2020_the_remains_of_bridge_17_caldon_canal_6635747.jpg": {
+    "width": 1600,
+    "height": 1200,
+    "profile": "photo",
+    "full": "/images/optimized/commons_2020_the_remains_of_bridge_17_caldon_canal_6635747.full.3bb75d12.webp",
+    "w480": "/images/optimized/commons_2020_the_remains_of_bridge_17_caldon_canal_6635747.480w.63686400.webp",
+    "w640": "/images/optimized/commons_2020_the_remains_of_bridge_17_caldon_canal_6635747.640w.78da3bf2.webp",
+    "w800": "/images/optimized/commons_2020_the_remains_of_bridge_17_caldon_canal_6635747.800w.805377e7.webp",
+    "w1200": "/images/optimized/commons_2020_the_remains_of_bridge_17_caldon_canal_6635747.1200w.6a6566dd.webp",
+    "avif": {
+      "full": "/images/optimized/commons_2020_the_remains_of_bridge_17_caldon_canal_6635747.full.9315ec35.avif",
+      "w480": "/images/optimized/commons_2020_the_remains_of_bridge_17_caldon_canal_6635747.480w.d5f5b538.avif",
+      "w640": "/images/optimized/commons_2020_the_remains_of_bridge_17_caldon_canal_6635747.640w.e1697b6b.avif",
+      "w800": "/images/optimized/commons_2020_the_remains_of_bridge_17_caldon_canal_6635747.800w.5397670b.avif",
+      "w1200": "/images/optimized/commons_2020_the_remains_of_bridge_17_caldon_canal_6635747.1200w.64c82ce4.avif"
+    }
+  },
+  "commons_2021_hanley_park_bandstand_and_pavilion_6758938.jpg": {
+    "width": 2000,
+    "height": 1383,
+    "profile": "photo",
+    "full": "/images/optimized/commons_2021_hanley_park_bandstand_and_pavilion_6758938.full.75f524a2.webp",
+    "w480": "/images/optimized/commons_2021_hanley_park_bandstand_and_pavilion_6758938.480w.791647da.webp",
+    "w640": "/images/optimized/commons_2021_hanley_park_bandstand_and_pavilion_6758938.640w.1602e4dc.webp",
+    "w800": "/images/optimized/commons_2021_hanley_park_bandstand_and_pavilion_6758938.800w.c4b7454d.webp",
+    "w1200": "/images/optimized/commons_2021_hanley_park_bandstand_and_pavilion_6758938.1200w.91422f6c.webp",
+    "w1600": "/images/optimized/commons_2021_hanley_park_bandstand_and_pavilion_6758938.1600w.46c88624.webp",
+    "avif": {
+      "full": "/images/optimized/commons_2021_hanley_park_bandstand_and_pavilion_6758938.full.13beeb25.avif",
+      "w480": "/images/optimized/commons_2021_hanley_park_bandstand_and_pavilion_6758938.480w.3e254c26.avif",
+      "w640": "/images/optimized/commons_2021_hanley_park_bandstand_and_pavilion_6758938.640w.39351928.avif",
+      "w800": "/images/optimized/commons_2021_hanley_park_bandstand_and_pavilion_6758938.800w.3173f137.avif",
+      "w1200": "/images/optimized/commons_2021_hanley_park_bandstand_and_pavilion_6758938.1200w.588997eb.avif",
+      "w1600": "/images/optimized/commons_2021_hanley_park_bandstand_and_pavilion_6758938.1600w.8983b0fd.avif"
     }
   },
   "commons_2021_ivy_house_lift_bridge_6868887.jpg": {
@@ -3718,6 +4486,25 @@
       "w1600": "/images/optimized/commons_2024_aerial_northwood_park.1600w.f5f57dff.avif"
     }
   },
+  "commons_2024_arches_at_entrance_to_central_forest_park_7928064.jpg": {
+    "width": 2400,
+    "height": 1800,
+    "profile": "photo",
+    "full": "/images/optimized/commons_2024_arches_at_entrance_to_central_forest_park_7928064.full.3b90e5e5.webp",
+    "w480": "/images/optimized/commons_2024_arches_at_entrance_to_central_forest_park_7928064.480w.0bd8c5e6.webp",
+    "w640": "/images/optimized/commons_2024_arches_at_entrance_to_central_forest_park_7928064.640w.23c8e0cf.webp",
+    "w800": "/images/optimized/commons_2024_arches_at_entrance_to_central_forest_park_7928064.800w.3cbe663f.webp",
+    "w1200": "/images/optimized/commons_2024_arches_at_entrance_to_central_forest_park_7928064.1200w.1fefe681.webp",
+    "w1600": "/images/optimized/commons_2024_arches_at_entrance_to_central_forest_park_7928064.1600w.4c243580.webp",
+    "avif": {
+      "full": "/images/optimized/commons_2024_arches_at_entrance_to_central_forest_park_7928064.full.5aa2a910.avif",
+      "w480": "/images/optimized/commons_2024_arches_at_entrance_to_central_forest_park_7928064.480w.175cf5c2.avif",
+      "w640": "/images/optimized/commons_2024_arches_at_entrance_to_central_forest_park_7928064.640w.9b4629a7.avif",
+      "w800": "/images/optimized/commons_2024_arches_at_entrance_to_central_forest_park_7928064.800w.1937095e.avif",
+      "w1200": "/images/optimized/commons_2024_arches_at_entrance_to_central_forest_park_7928064.1200w.2fdf14a6.avif",
+      "w1600": "/images/optimized/commons_2024_arches_at_entrance_to_central_forest_park_7928064.1600w.985cd549.avif"
+    }
+  },
   "commons_2024_bridge_14_caldon_canal_7770331.jpg": {
     "width": 2400,
     "height": 1800,
@@ -3756,6 +4543,25 @@
       "w1600": "/images/optimized/commons_2024_bridge_18_caldon_canal_7770328.1600w.52eb213e.avif"
     }
   },
+  "commons_2024_buildings_on_caldon_quay_7769308.jpg": {
+    "width": 2400,
+    "height": 1800,
+    "profile": "photo",
+    "full": "/images/optimized/commons_2024_buildings_on_caldon_quay_7769308.full.032bac43.webp",
+    "w480": "/images/optimized/commons_2024_buildings_on_caldon_quay_7769308.480w.a3e57bbf.webp",
+    "w640": "/images/optimized/commons_2024_buildings_on_caldon_quay_7769308.640w.b1fdc62a.webp",
+    "w800": "/images/optimized/commons_2024_buildings_on_caldon_quay_7769308.800w.5d1901ef.webp",
+    "w1200": "/images/optimized/commons_2024_buildings_on_caldon_quay_7769308.1200w.56871e1b.webp",
+    "w1600": "/images/optimized/commons_2024_buildings_on_caldon_quay_7769308.1600w.bad7bdb8.webp",
+    "avif": {
+      "full": "/images/optimized/commons_2024_buildings_on_caldon_quay_7769308.full.786a761c.avif",
+      "w480": "/images/optimized/commons_2024_buildings_on_caldon_quay_7769308.480w.94edc6ba.avif",
+      "w640": "/images/optimized/commons_2024_buildings_on_caldon_quay_7769308.640w.3369aa24.avif",
+      "w800": "/images/optimized/commons_2024_buildings_on_caldon_quay_7769308.800w.09d0d814.avif",
+      "w1200": "/images/optimized/commons_2024_buildings_on_caldon_quay_7769308.1200w.60a269b5.avif",
+      "w1600": "/images/optimized/commons_2024_buildings_on_caldon_quay_7769308.1600w.81b99284.avif"
+    }
+  },
   "commons_2024_caldon_canal_northwood_7769322.jpg": {
     "width": 2400,
     "height": 1800,
@@ -3773,6 +4579,25 @@
       "w800": "/images/optimized/commons_2024_caldon_canal_northwood_7769322.800w.13897294.avif",
       "w1200": "/images/optimized/commons_2024_caldon_canal_northwood_7769322.1200w.45f8547c.avif",
       "w1600": "/images/optimized/commons_2024_caldon_canal_northwood_7769322.1600w.0d1ac632.avif"
+    }
+  },
+  "commons_2024_pithead_wheel_at_central_forest_park_7928041.jpg": {
+    "width": 2400,
+    "height": 1817,
+    "profile": "photo",
+    "full": "/images/optimized/commons_2024_pithead_wheel_at_central_forest_park_7928041.full.85a237a6.webp",
+    "w480": "/images/optimized/commons_2024_pithead_wheel_at_central_forest_park_7928041.480w.2226944a.webp",
+    "w640": "/images/optimized/commons_2024_pithead_wheel_at_central_forest_park_7928041.640w.b1d6a592.webp",
+    "w800": "/images/optimized/commons_2024_pithead_wheel_at_central_forest_park_7928041.800w.f734639c.webp",
+    "w1200": "/images/optimized/commons_2024_pithead_wheel_at_central_forest_park_7928041.1200w.bce9e119.webp",
+    "w1600": "/images/optimized/commons_2024_pithead_wheel_at_central_forest_park_7928041.1600w.61d87192.webp",
+    "avif": {
+      "full": "/images/optimized/commons_2024_pithead_wheel_at_central_forest_park_7928041.full.eabab14a.avif",
+      "w480": "/images/optimized/commons_2024_pithead_wheel_at_central_forest_park_7928041.480w.bda6d256.avif",
+      "w640": "/images/optimized/commons_2024_pithead_wheel_at_central_forest_park_7928041.640w.191c5eb0.avif",
+      "w800": "/images/optimized/commons_2024_pithead_wheel_at_central_forest_park_7928041.800w.7dbe8991.avif",
+      "w1200": "/images/optimized/commons_2024_pithead_wheel_at_central_forest_park_7928041.1200w.ebfa689d.avif",
+      "w1600": "/images/optimized/commons_2024_pithead_wheel_at_central_forest_park_7928041.1600w.9b8bd605.avif"
     }
   },
   "commons_2025_aerial_northwood_community_sport.jpg": {

@@ -589,7 +589,11 @@ function createBoreholeIcon(hasScan: boolean): L.DivIcon {
 }
 
 function createStatutoryHeritageIcon(
-  designation: 'Conservation Area' | 'Grade II Listed Building' | 'Scheduled Monument'
+  designation:
+    | 'Conservation Area'
+    | 'Grade II Listed Building'
+    | 'Grade II* Registered Park and Garden'
+    | 'Scheduled Monument'
 ): L.DivIcon {
   const bg =
     designation === 'Scheduled Monument'
@@ -598,7 +602,13 @@ function createStatutoryHeritageIcon(
         ? '#1F5E5B'
         : '#9E3B2E';
   const badge =
-    designation === 'Scheduled Monument' ? 'SM' : designation === 'Conservation Area' ? 'CA' : 'II';
+    designation === 'Scheduled Monument'
+      ? 'SM'
+      : designation === 'Conservation Area'
+        ? 'CA'
+        : designation === 'Grade II* Registered Park and Garden'
+          ? 'II*'
+          : 'II';
   const html = `
     <div style="display:flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:6px;background:${bg};color:#FFFFFF;font-weight:700;font-size:10px;font-family:Inter,system-ui,sans-serif;border:2px solid #FFFFFF;box-shadow:0 2px 6px rgba(30,28,26,0.42);">
       <span>${badge}</span>

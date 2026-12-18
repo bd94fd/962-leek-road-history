@@ -480,11 +480,13 @@ const LOCAL_STORY_BODIES: Readonly<Record<string, LocalStoryBody>> = {
       'wellcome_1941_cassel_hospital_ash_hall.jpg',
       'wellcome_1943_cassel_hospital_ash_hall.jpg',
       'wellcome_1945_cassel_hospital_ash_hall.jpg',
+      'commons_2015_ash_bank_road_a52_4578302.jpg',
+      'commons_2015_the_ashbank_4578303.jpg',
     ],
     paragraphs: [
       'Built on airy high ground off Eaves Lane to serve Hanley, Stoke, and Fenton, Bucknall Hospital was designed around detached brick pavilion wards so fresh hillside air could circulate between patients with scarlet fever, diphtheria, and typhoid. The 1902 Wellcome Collection architectural block plan (V0047600) maps every ward, administrative block, and laundry yard on the ridge.',
       'In October 1964, local photographer Bert Bentley recorded the hospital’s stone gateposts and long single-storey wards still standing in active NHS use—the very same month he photographed Trent Terrace and Bucknall village. Modern redevelopment replaced the wards after 2013, leaving the archival photographs and 1902 block plan as a vivid record of local public health.',
-      'Bucknall’s medical story also reaches a short distance east to Ash Hall, which during the Second World War became the evacuated home of the Cassel Hospital for Functional Nervous Disorders (relocated from Penshurst, Kent). Documented in the Wellcome Collection annual reports (1941, 1943, and 1945), Ash Hall gave Bucknall a quiet but pioneering role in twentieth-century British psychiatric care.',
+      'Bucknall’s medical story also reaches a short distance east to Ash Hall, which during the Second World War became the evacuated home of the Cassel Hospital for Functional Nervous Disorders (relocated from Penshurst, Kent). Documented from its 1940 evacuation (Wellcome uhtgrsuz) through its November 1947 lease expiry and December 1947 move to Ham Common (Wellcome wxkv7hsb), plus eight wartime BMJ and Mental Health articles under Medical Directors C. H. Rogerson and therapeutic-community pioneer T. F. Main, Ash Hall gave Bucknall a quiet but pioneering role in twentieth-century British psychiatric care.',
     ],
     spotToday:
       'Walk up Eaves Lane from Bucknall village toward the former hospital ridge overlooking the Trent Valley, and open the Historic Map tab to toggle the 1902 Bucknall Hospital Block Plan overlay directly over modern streets.',
@@ -497,6 +499,10 @@ const LOCAL_STORY_BODIES: Readonly<Record<string, LocalStoryBody>> = {
       'commons_2007_bucknall_hospital_339394',
       'commons_2007_ash_hall_bucknall_335671',
       'wellcome_cassel_ash_hall',
+      'wellcome_uhtgrsuz_cassel_1940',
+      'wellcome_wxkv7hsb_cassel_1946_1948',
+      'pmc_5092785_cassel_ash_hall',
+      'peta_cassel_hospital_archive',
     ],
   },
   'statutory-heritage-caldon-and-abbey': {

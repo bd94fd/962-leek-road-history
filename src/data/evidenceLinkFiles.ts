@@ -507,6 +507,49 @@ export const TIMELINE_EVIDENCE: Record<string, readonly string[]> = {
     'commons_2014_leek_road_a5009_abbey_hulton_4074856.jpg',
     'commons_2014_course_disused_railway_4068618.jpg',
   ],
+  '1544-eaves-farm-chancery': ['commons_2007_red_bank_farm_milton_339296.jpg'],
+  '1618-pirehill-north-alehouses': ['commons_2015_the_travellers_rest_4535448.jpg'],
+  '1630-keele-sneyd-deeds-sync16': ['commons_1775_yates_north_staffordshire.jpg'],
+  '1719-ubberley-and-shallcross-charity': ['commons_2015_ash_bank_road_a52_4578302.jpg'],
+  '1788-corridor-inns-and-licensing': [
+    'commons_2015_the_travellers_rest_4535448.jpg',
+    'commons_2015_the_village_tavern_joiner_s_square_4520552.jpg',
+    'commons_2007_travellers_rest_milton_341300.jpg',
+  ],
+  '1813-corridor-nonconformist-chapels': [
+    'commons_2009_bucknall_methodist_church_2449041.jpg',
+    'commons_2007_bucknall_pentecostal_church_339402.jpg',
+    'commons_2007_baptist_church_milton_339283.jpg',
+  ],
+  '1858-hanley-cemetery-and-utilities': [
+    'commons_2020_hanley_cemetery_chapels_6371060.jpg',
+    'commons_2011_hanley_cemetery_and_chapels_2629398.jpg',
+    'commons_1974_stoke_on_trent_gas_works_etruria_steam_eng_6250216.jpg',
+  ],
+  '1897-hanley-park-opening': [
+    'commons_2021_hanley_park_bandstand_and_pavilion_6758938.jpg',
+    'commons_2017_bridge_5b_caldon_canal_hanley_park_5588387.jpg',
+    'commons_2009_upper_park_bridge_1415672.jpg',
+  ],
+  '1935-hanley-deep-and-breweries': [
+    'commons_2024_pithead_wheel_at_central_forest_park_7928041.jpg',
+    'commons_2018_central_forest_park_5881539.jpg',
+    'commons_2015_the_village_tavern_joiner_s_square_4520552.jpg',
+  ],
+  '1942-sneyd-colliery-disaster': [
+    'commons_2016_sneyd_green_from_sneyd_hill_park_5207752.jpg',
+    'commons_2016_cross_on_the_summit_of_sneyd_hill_park_5199966.jpg',
+    'commons_2017_holden_viaduct_5570159.jpg',
+  ],
+  '1950-postwar-civic-renewal-clean-air': [
+    'commons_2019_bentilee_community_centre_6212250.jpg',
+    'commons_2011_regeneration_bucknall_new_road_hanley_2455199.jpg',
+    'commons_2018_allotments_by_the_caldon_canal_5748202.jpg',
+  ],
+  '1980-pastoral-measure-and-chapels': [
+    'commons_2007_baptist_church_milton_339283.jpg',
+    'commons_2009_bucknall_methodist_church_2449041.jpg',
+  ],
   '1803-berry-hill-colliery-brickworks': [
     'pasttrack_1963_bucknall_station_south_38374.jpg',
     'commons_2006_berry_hill_stoke_120585.jpg',
