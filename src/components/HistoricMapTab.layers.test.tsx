@@ -570,4 +570,90 @@ describe('HistoricMapTab component — layers, overlays & performance', () => {
       expect(paragraphs[1]?.className).not.toContain('text-sm');
     }
   });
+
+  it('Wave 55: switches baseLayerId & reveals under fade on osm/esri-aerial plate chips, handles borehole/heritage focus handoff at zoom 17 with 44x44px ARIA markers, and computes dynamic BGS counts', async () => {
+    const user = userEvent.setup();
+    const { BGS_BOREHOLES, STATUTORY_HERITAGE_RECORDS } = await import('../data/mapData');
+    const expectedScans = BGS_BOREHOLES.filter((bh) => Boolean(bh.scanUrl)).length;
+    const expectedGeoRecords = BGS_BOREHOLES.length - expectedScans;
+
+    const firstBh = BGS_BOREHOLES[0];
+    const firstHeritage = STATUTORY_HERITAGE_RECORDS[0];
+
+    const { rerender } = render(
+      <HistoricMapTab
+        onSelectImage={vi.fn()}
+        focusedItemId={`bgs-borehole-${firstBh.id}`}
+        focusRequestNonce={1}
+      />
+    );
+
+    // Dynamic BGS PDF scan / GeoRecords counts match BGS_BOREHOLES
+    expect(
+      screen.getByText(
+        new RegExp(
+          `${expectedScans} open PDF scan logs across SJ84NE & SJ94NW \\+ ${expectedGeoRecords} GeoRecords entries`,
+          'i'
+        )
+      )
+    ).toBeTruthy();
+
+    // Borehole focus handoff activates borehole layer and pans to zoom 17
+    expect(leafletState.setViewMock).toHaveBeenCalledWith(
+      [firstBh.lat, firstBh.lon],
+      17,
+      expect.anything()
+    );
+
+    // Borehole markers use 44x44px hitboxes and ARIA button semantics
+    const boreholeMarkers = markerInstances.filter(
+      (m) =>
+        (m.options?.icon as { className?: string } | undefined)?.className ===
+        'leek962-borehole-pin'
+    );
+    expect(boreholeMarkers.length).toBeGreaterThan(0);
+    expect(
+      (boreholeMarkers[0].options?.icon as { iconSize?: [number, number] } | undefined)?.iconSize
+    ).toEqual([44, 44]);
+    expect(boreholeMarkers[0].element.getAttribute('role')).toBe('button');
+
+    // Statutory heritage focus handoff activates heritage layer and pans to zoom 17
+    leafletState.setViewMock.mockClear();
+    rerender(
+      <HistoricMapTab
+        onSelectImage={vi.fn()}
+        focusedItemId={`statutory-heritage-${firstHeritage.id}`}
+        focusRequestNonce={2}
+      />
+    );
+    expect(leafletState.setViewMock).toHaveBeenCalledWith(
+      [firstHeritage.lat, firstHeritage.lon],
+      17,
+      expect.anything()
+    );
+    const heritageMarkers = markerInstances.filter(
+      (m) =>
+        (m.options?.icon as { className?: string } | undefined)?.className ===
+        'leek962-heritage-pin'
+    );
+    expect(heritageMarkers.length).toBeGreaterThan(0);
+    expect(
+      (heritageMarkers[0].options?.icon as { iconSize?: [number, number] } | undefined)?.iconSize
+    ).toEqual([44, 44]);
+    expect(heritageMarkers[0].element.getAttribute('role')).toBe('button');
+
+    // Clicking esri-aerial local plate search chip sets baseLayerId and reveals under fade (opacity 0)
+    const esriPlate = LOCAL_MAP_PLATES['esri-aerial'];
+    const searchInput = document.getElementById('map-search') as HTMLInputElement;
+    expect(searchInput).toBeTruthy();
+    await user.type(searchInput, esriPlate.label);
+    const aerialPlateChip = screen.getByRole('button', {
+      name: esriPlate.label,
+    });
+    await user.click(aerialPlateChip);
+    const baseSelect = document.getElementById('historic-base-select') as HTMLSelectElement;
+    const opacitySlider = screen.getByLabelText(/Time-Travel Opacity/i) as HTMLInputElement;
+    expect(baseSelect.value).toBe('esri-aerial');
+    expect(opacitySlider.value).toBe('0');
+  });
 });

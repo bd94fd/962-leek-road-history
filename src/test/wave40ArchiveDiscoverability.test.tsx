@@ -139,7 +139,6 @@ describe('Wave 40 — Archive Discoverability & Deep-Link Hardening', () => {
       'commons_1993_etruria_caldon_canal_junction.jpg',
       'commons_1999_bridgewater_pottery_works_eastwood_344857.jpg',
       'commons_1999_canal_lock_etruria_344859.jpg',
-      'commons_1999_reclaimed_coal_spoil_heap_hanley_344864.jpg',
       'crt_1969_bw200_1_18_12_etruria_junction_1.jpg',
       'crt_1969_bw200_1_18_12_etruria_junction_2.jpg',
       'crt_1969_bw200_1_52_1_43_etruria_staircase_locks.jpg',
@@ -179,6 +178,72 @@ describe('Wave 40 — Archive Discoverability & Deep-Link Hardening', () => {
 
     const hanleyPark = LANDMARK_INDEX_BY_ID.get('hanley-park-caldon-canal');
     expect(hanleyPark?.secondaryImageFiles).toContain('commons_2024_aerial_hanley_park.jpg');
+
+    // Wave 55: Six Wave 49 landmarks paired with verified pre-2000 archival plates
+    expect(
+      LANDMARK_INDEX_BY_ID.get('hanley-deep-pit-central-forest-park')?.secondaryImageFiles
+    ).toContain('commons_1999_reclaimed_coal_spoil_heap_hanley_344864.jpg');
+    expect(
+      LANDMARK_INDEX_BY_ID.get('botteslow-bucknall-mill-corridor')?.secondaryImageFiles
+    ).toEqual(
+      expect.arrayContaining([
+        'pasttrack_1963_caldon_canal_botteslow_street_bridge_38377.jpg',
+        'pasttrack_1972_windsor_street_botteslow_street_17687.jpg',
+      ])
+    );
+    expect(LANDMARK_INDEX_BY_ID.get('hanley-park-registered-garden')?.secondaryImageFiles).toEqual(
+      expect.arrayContaining([
+        'pasttrack_1963_caldon_canal_hanley_park_35801.jpg',
+        'bfa_1931_epw036108_hanley_park_caldon_canal.jpg',
+      ])
+    );
+    expect(LANDMARK_INDEX_BY_ID.get('joiners-square-caldon-gateway')?.secondaryImageFiles).toEqual(
+      expect.arrayContaining([
+        'pasttrack_1974_lichfield_street_joiners_square_17667.jpg',
+        'pasttrack_1900_1901_mouldmakers_joiners_square_16266.jpg',
+      ])
+    );
+    expect(
+      LANDMARK_INDEX_BY_ID.get('bentilee-ubberley-postwar-estate')?.secondaryImageFiles
+    ).toEqual(
+      expect.arrayContaining([
+        'potteries_1960s_bucknall_new_road_clearance.jpg',
+        'pasttrack_1964_adderley_green_bucknall_mineral_railway_38993.jpg',
+      ])
+    );
+    expect(
+      LANDMARK_INDEX_BY_ID.get('bucknall-methodist-pentecostal-chapels')?.secondaryImageFiles
+    ).toEqual(
+      expect.arrayContaining([
+        'pasttrack_1964_ruxley_road_methodist_chapel_38934.jpg',
+        'pasttrack_1964_townsend_chapel_bucknall_38831.jpg',
+      ])
+    );
+
+    // Wave 55: Three transport landmarks paired with verified 2014–2025 modern photos without duplicating imageFile
+    const ivyBus = LANDMARK_INDEX_BY_ID.get('ivy-house-bridge-1979-bus');
+    expect(ivyBus?.secondaryImageFiles).toEqual(
+      expect.arrayContaining([
+        'commons_2018_ivy_house_lift_bridge_no11_5748194.jpg',
+        'commons_2014_ivy_house_bascule_bridge_4074871.jpg',
+      ])
+    );
+    expect(ivyBus?.secondaryImageFiles).not.toContain(ivyBus?.imageFile);
+
+    const hanleyStation = LANDMARK_INDEX_BY_ID.get('hanley-railway-station');
+    expect(hanleyStation?.secondaryImageFiles).toContain(
+      'commons_2025_hanley_railway_station_site.jpg'
+    );
+    expect(hanleyStation?.secondaryImageFiles).not.toContain(hanleyStation?.imageFile);
+
+    const mineralRail = LANDMARK_INDEX_BY_ID.get('adderley-green-bucknall-mineral-railway');
+    expect(mineralRail?.secondaryImageFiles).toEqual(
+      expect.arrayContaining([
+        'commons_2014_path_anchor_road_adderley_green_4068716.jpg',
+        'commons_2014_anchor_road_adderley_green_4068718.jpg',
+      ])
+    );
+    expect(mineralRail?.secondaryImageFiles).not.toContain(mineralRail?.imageFile);
   });
 
   it('Part 5: normalizes gallery source families while keeping raw item.source untouched', () => {

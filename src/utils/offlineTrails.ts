@@ -1,23 +1,22 @@
-import { getStorySummariesForAdventure, type WalkingAdventureId } from '../data/localStoriesIndex';
+import type { WalkingAdventureId } from '../data/localStoriesIndex';
+import type { CanonicalGuidedTourId } from '../data/mapRegistry';
 import { detectAvifSupport } from './avifSupport';
 import { getExploreMediaVariant } from './exploreMedia';
 import { resolveLocalPlateVariantUrl } from './localPlateUrl';
 
-const CORE_LOCAL_MAP_PLATES = [
-  'osm_corridor_overview.png',
-  'nls_1888_1913_os_six_inch_2nd_ed_corridor.png',
-  'nls_1898_1900_os_25inch_staffs_xii_14_corridor.png',
-] as const;
+export type OfflineWalkthroughId = WalkingAdventureId | CanonicalGuidedTourId;
 
 const OFFLINE_TRAILS_STORAGE_KEY = 'bucknall-archive:offline-trails:v1';
 export const SAVED_TRAIL_CACHE_NAME = 'bucknall-archive-saved-trails-v1';
+const DIRECT_CACHE_CONCURRENCY = 6;
+const SW_PRECACHE_TIMEOUT_MS = 60_000;
 
 interface StoredOfflineTrailRecord {
   savedAt: string;
   urls: string[];
 }
 
-type StoredOfflineTrailMap = Partial<Record<WalkingAdventureId, StoredOfflineTrailRecord>>;
+type StoredOfflineTrailMap = Partial<Record<OfflineWalkthroughId, StoredOfflineTrailRecord>>;
 
 type VariantRungs = {
   w800?: string;
@@ -67,50 +66,89 @@ function writeStoredOfflineTrails(records: StoredOfflineTrailMap): void {
   }
 }
 
-/**
- * Collects the same-origin `/images/optimized/` URLs for a walking trail's story hero images
- * and core local OS archival map plates (matching HistoricMapTab's `.full` local plate URLs).
- */
-export async function collectTrailOfflineAssetUrls(
-  adventureId: WalkingAdventureId
-): Promise<string[]> {
-  const urls = new Set<string>();
-  const resolvedHeroFiles = new Set<string>();
-  const stories = getStorySummariesForAdventure(adventureId);
+interface TieredOfflineAssetUrls {
+  requiredUrls: string[];
+  galleryUrls: string[];
+}
+
+async function collectTieredTrailOfflineAssetUrls(
+  walkthroughId: OfflineWalkthroughId
+): Promise<TieredOfflineAssetUrls> {
+  const requiredSet = new Set<string>();
+  const gallerySet = new Set<string>();
   const preferAvif = await detectAvifSupport();
 
-  for (const story of stories) {
-    const url = pickMobileVariantUrl(getExploreMediaVariant(story.heroImageFile), preferAvif);
-    if (url) {
-      urls.add(url);
-      resolvedHeroFiles.add(story.heroImageFile);
-    }
-  }
+  const [variantsModule, mapDataModule, walkthroughsModule] = await Promise.all([
+    import('../data/imageVariants.json').catch(() => null),
+    import('../data/mapData').catch(() => null),
+    import('../data/walkthroughs').catch(() => null),
+  ]);
 
-  // Lazily load full imageVariants.json so entry bundle stays lean while resolving map plates
-  try {
-    const variantsModule = await import('../data/imageVariants.json');
-    const variantsMap = (variantsModule.default ?? variantsModule) as Record<string, VariantEntry>;
-    for (const story of stories) {
-      if (!resolvedHeroFiles.has(story.heroImageFile)) {
-        const url = pickMobileVariantUrl(variantsMap[story.heroImageFile], preferAvif);
-        if (url) {
-          urls.add(url);
-          resolvedHeroFiles.add(story.heroImageFile);
+  const variantsMap = (variantsModule?.default ?? variantsModule ?? {}) as Record<
+    string,
+    VariantEntry
+  >;
+
+  const resolveMobileImage = (file: string): string | null =>
+    pickMobileVariantUrl(getExploreMediaVariant(file), preferAvif) ??
+    pickMobileVariantUrl(variantsMap[file], preferAvif);
+
+  // Tier 1a: All local map plates (including multi-sheet plates) from LOCAL_MAP_PLATES
+  if (mapDataModule?.LOCAL_MAP_PLATES) {
+    for (const plate of Object.values(mapDataModule.LOCAL_MAP_PLATES)) {
+      const plateFiles = [
+        plate.imageFile,
+        ...(plate.sheets?.map((sheet) => sheet.imageFile) ?? []),
+      ];
+      for (const plateFile of plateFiles) {
+        const plateUrl = resolveLocalPlateVariantUrl(variantsMap[plateFile], plateFile, preferAvif);
+        if (plateUrl.startsWith('/images/optimized/')) {
+          requiredSet.add(plateUrl);
         }
       }
     }
-    for (const plateFile of CORE_LOCAL_MAP_PLATES) {
-      const plateUrl = resolveLocalPlateVariantUrl(variantsMap[plateFile], plateFile, preferAvif);
-      if (plateUrl.startsWith('/images/optimized/')) {
-        urls.add(plateUrl);
-      }
-    }
-  } catch {
-    // Fall back to already-collected exploreMedia URLs if dynamic import fails
   }
 
-  return Array.from(urls);
+  // Tier 1b & Tier 2: Walkthrough stop heroes, guided tour stop photos, and story gallery images
+  const walkthrough = walkthroughsModule?.getWalkthroughById(walkthroughId);
+  if (walkthrough) {
+    for (const stop of walkthrough.stops) {
+      if (stop.story?.heroImageFile) {
+        const heroUrl = resolveMobileImage(stop.story.heroImageFile);
+        if (heroUrl) requiredSet.add(heroUrl);
+      }
+      if (stop.tourStop?.imageFiles) {
+        for (const stopFile of stop.tourStop.imageFiles) {
+          const stopUrl = resolveMobileImage(stopFile);
+          if (stopUrl) requiredSet.add(stopUrl);
+        }
+      }
+      if (stop.story?.galleryImageFiles) {
+        for (const galleryFile of stop.story.galleryImageFiles) {
+          const galleryUrl = resolveMobileImage(galleryFile);
+          if (galleryUrl && !requiredSet.has(galleryUrl)) {
+            gallerySet.add(galleryUrl);
+          }
+        }
+      }
+    }
+  }
+
+  return {
+    requiredUrls: Array.from(requiredSet),
+    galleryUrls: Array.from(gallerySet),
+  };
+}
+
+/**
+ * Collects the same-origin `/images/optimized/` URLs for any walking trail or guided tour:
+ * all local map plates from `LOCAL_MAP_PLATES`, stop hero/tour photos, and story `galleryImageFiles`.
+ */
+export async function collectTrailOfflineAssetUrls(
+  walkthroughId: OfflineWalkthroughId
+): Promise<string[]> {
+  const { requiredUrls, galleryUrls } = await collectTieredTrailOfflineAssetUrls(walkthroughId);
+  return [...requiredUrls, ...galleryUrls];
 }
 
 export interface SaveTrailOfflineResult {
@@ -121,7 +159,7 @@ export interface SaveTrailOfflineResult {
 }
 
 async function precacheViaServiceWorker(
-  trailId: WalkingAdventureId,
+  trailId: string,
   urls: string[]
 ): Promise<SaveTrailOfflineResult | null> {
   if (typeof navigator === 'undefined' || !('serviceWorker' in navigator)) {
@@ -145,7 +183,7 @@ async function precacheViaServiceWorker(
   }
 
   return new Promise<SaveTrailOfflineResult | null>((resolve) => {
-    const timeoutId = window.setTimeout(() => resolve(null), 15000);
+    const timeoutId = window.setTimeout(() => resolve(null), SW_PRECACHE_TIMEOUT_MS);
     if (typeof MessageChannel !== 'undefined') {
       const channel = new MessageChannel();
       channel.port1.onmessage = (event) => {
@@ -187,23 +225,32 @@ async function precacheDirectlyInCacheApi(urls: string[]): Promise<SaveTrailOffl
     return { ok: false, cachedCount: 0, totalCount: urls.length, viaServiceWorker: false };
   }
   let cachedCount = 0;
+  let quotaExceeded = false;
   try {
     const cache = await caches.open(SAVED_TRAIL_CACHE_NAME);
-    for (const url of urls) {
-      try {
-        const existing = await cache.match(url);
-        if (existing) {
-          cachedCount += 1;
-          continue;
-        }
-        const response = await fetch(url);
-        if (response?.ok) {
-          await cache.put(url, response.clone());
-          cachedCount += 1;
-        }
-      } catch {
-        // Ignore individual asset failure
-      }
+    for (let i = 0; i < urls.length && !quotaExceeded; i += DIRECT_CACHE_CONCURRENCY) {
+      const batch = urls.slice(i, i + DIRECT_CACHE_CONCURRENCY);
+      await Promise.all(
+        batch.map(async (url) => {
+          if (quotaExceeded) return;
+          try {
+            const existing = await cache.match(url);
+            if (existing) {
+              cachedCount += 1;
+              return;
+            }
+            const response = await fetch(url);
+            if (response?.ok) {
+              await cache.put(url, response.clone());
+              cachedCount += 1;
+            }
+          } catch (err) {
+            if (err instanceof DOMException && err.name === 'QuotaExceededError') {
+              quotaExceeded = true;
+            }
+          }
+        })
+      );
     }
   } catch {
     return { ok: false, cachedCount, totalCount: urls.length, viaServiceWorker: false };
@@ -217,36 +264,65 @@ async function precacheDirectlyInCacheApi(urls: string[]): Promise<SaveTrailOffl
 }
 
 /**
- * Saves a walking trail's optimized story photos and core local OS map plates for offline use.
+ * Saves any walking trail or guided tour for offline use in two tiers:
+ * Tier 1 (required): all 13 local map plates, hero images, and tour stop photos.
+ * Tier 2 (gallery): mobile-sized story `galleryImageFiles` with bounded concurrency.
  */
 export async function saveTrailForOffline(
-  adventureId: WalkingAdventureId
+  walkthroughId: OfflineWalkthroughId
 ): Promise<SaveTrailOfflineResult> {
-  const urls = await collectTrailOfflineAssetUrls(adventureId);
-  if (urls.length === 0) {
+  const { requiredUrls, galleryUrls } = await collectTieredTrailOfflineAssetUrls(walkthroughId);
+  const totalCount = requiredUrls.length + galleryUrls.length;
+  if (requiredUrls.length === 0) {
     return { ok: false, cachedCount: 0, totalCount: 0, viaServiceWorker: false };
   }
 
-  const swResult = await precacheViaServiceWorker(adventureId, urls);
-  const result = swResult ?? (await precacheDirectlyInCacheApi(urls));
+  const tier1Sw = await precacheViaServiceWorker(walkthroughId, requiredUrls);
+  const tier1Result = tier1Sw ?? (await precacheDirectlyInCacheApi(requiredUrls));
 
-  if (result.ok) {
-    const stored = readStoredOfflineTrails();
-    stored[adventureId] = { savedAt: new Date().toISOString(), urls };
-    writeStoredOfflineTrails(stored);
+  if (!tier1Result.ok) {
+    return {
+      ok: false,
+      cachedCount: tier1Result.cachedCount,
+      totalCount,
+      viaServiceWorker: tier1Result.viaServiceWorker,
+    };
   }
 
-  return result;
+  let tier2Result: SaveTrailOfflineResult = {
+    ok: true,
+    cachedCount: 0,
+    totalCount: 0,
+    viaServiceWorker: tier1Result.viaServiceWorker,
+  };
+
+  if (galleryUrls.length > 0) {
+    const tier2Sw = await precacheViaServiceWorker(`${walkthroughId}:gallery`, galleryUrls);
+    tier2Result = tier2Sw ?? (await precacheDirectlyInCacheApi(galleryUrls));
+  }
+
+  // Record all URLs if tier 2 fully succeeded; otherwise keep tier 1 intact without corrupting saved state
+  const storedUrls = tier2Result.ok ? [...requiredUrls, ...galleryUrls] : requiredUrls;
+  const stored = readStoredOfflineTrails();
+  stored[walkthroughId] = { savedAt: new Date().toISOString(), urls: storedUrls };
+  writeStoredOfflineTrails(stored);
+
+  return {
+    ok: true,
+    cachedCount: tier1Result.cachedCount + tier2Result.cachedCount,
+    totalCount,
+    viaServiceWorker: tier1Result.viaServiceWorker && tier2Result.viaServiceWorker,
+  };
 }
 
 /**
- * Verifies stored offline trail records against the Cache API,
- * requiring every recorded asset URL for a trail to exist in SAVED_TRAIL_CACHE.
+ * Verifies stored offline walkthrough records against the Cache API,
+ * requiring every recorded asset URL to exist in SAVED_TRAIL_CACHE.
  * Prunes incomplete records from localStorage and returns [] if Cache API is unavailable or throws.
  */
-export async function verifyStoredOfflineTrails(): Promise<WalkingAdventureId[]> {
+export async function verifyStoredOfflineTrails(): Promise<OfflineWalkthroughId[]> {
   const stored = readStoredOfflineTrails();
-  const entries = Object.entries(stored) as [WalkingAdventureId, StoredOfflineTrailRecord][];
+  const entries = Object.entries(stored) as [OfflineWalkthroughId, StoredOfflineTrailRecord][];
   if (entries.length === 0) return [];
 
   if (typeof caches === 'undefined') {
@@ -255,7 +331,7 @@ export async function verifyStoredOfflineTrails(): Promise<WalkingAdventureId[]>
 
   try {
     const cache = await caches.open(SAVED_TRAIL_CACHE_NAME);
-    const verified: WalkingAdventureId[] = [];
+    const verified: OfflineWalkthroughId[] = [];
     const prunedRecords: StoredOfflineTrailMap = {};
     let changed = false;
 

@@ -36,11 +36,11 @@ export const MAP_PIN_FILTER_IDS = [
   'All',
   'Core Landmark',
   'Terrace & Architecture',
-  'Historic Photo',
-  'Geology & Mining',
   'Waterway & Canal',
   'Railway & Transport',
   'Civic & Heritage',
+  'Historic Photo',
+  'Geology & Mining',
 ] as const;
 
 export const WALKING_ADVENTURE_IDS = [
@@ -49,7 +49,10 @@ export const WALKING_ADVENTURE_IDS = [
   'abbey-village',
 ] as const;
 
+export const GUIDED_TOUR_IDS = ['chronological-era', 'industrial-mining-railway'] as const;
+
 export type CanonicalMapLayerId = (typeof ALL_MAP_LAYER_IDS)[number];
 export type CanonicalWmsId = (typeof WMS_LAYER_IDS)[number];
 export type CanonicalPinFilterId = (typeof MAP_PIN_FILTER_IDS)[number];
 export type CanonicalWalkingAdventureId = (typeof WALKING_ADVENTURE_IDS)[number];
+export type CanonicalGuidedTourId = (typeof GUIDED_TOUR_IDS)[number];

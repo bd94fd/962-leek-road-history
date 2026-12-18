@@ -3,6 +3,7 @@ import {
   ChevronDown,
   ChevronLeft,
   ChevronRight,
+  Columns2,
   Compass,
   Expand,
   Footprints,
@@ -23,12 +24,14 @@ import {
   useAudioTour,
   useAudioTourOptional,
 } from '../contexts/AudioTourContext';
+import { findComparisonIdsForLandmark, getComparisonPairLabel } from '../data/comparisonPairsIndex';
 import { resolveEvidenceItems } from '../data/evidenceLinks';
 import { GALLERY_BY_FILE } from '../data/galleryData';
 import {
   ENRICHED_LOCAL_STORIES,
   type EnrichedLocalStory,
   getAdventureById,
+  type WalkingAdventureId,
 } from '../data/localStories';
 import type { GalleryItem } from '../data/types';
 import { shouldUseArchivalMatte } from '../utils/mediaFraming';
@@ -61,7 +64,8 @@ interface StoryReaderModalProps {
   onNavigate?: (story: EnrichedLocalStory) => void;
   onNavigateId?: (storyId: string) => void;
   onClose: () => void;
-  onShowOnMap: (landmarkId: string) => void;
+  onShowOnMap: (landmarkId: string, trailId?: WalkingAdventureId) => void;
+  onJumpToCompare?: (pairId: string) => void;
   onSelectImage: (item: GalleryItem, items?: GalleryItem[]) => void;
   isLightboxOpen?: boolean;
 }
@@ -87,6 +91,7 @@ function StoryReaderModalInner({
   onNavigateId,
   onClose,
   onShowOnMap,
+  onJumpToCompare,
   onSelectImage,
   isLightboxOpen = false,
   hasExternalAudioProvider,
@@ -340,7 +345,7 @@ function StoryReaderModalInner({
               <button
                 type="button"
                 onClick={() => {
-                  onShowOnMap(story.landmarkId);
+                  onShowOnMap(story.landmarkId, story.adventureId);
                 }}
                 aria-label="Show on Map"
                 className="inline-flex items-center gap-1.5 px-3 py-2 min-h-[44px] sm:min-h-[40px] rounded-full bg-[#1F5E5B] text-white hover:bg-[#174846] text-xs font-semibold transition-colors cursor-pointer shadow-card"
@@ -465,6 +470,33 @@ function StoryReaderModalInner({
               <p className="font-serif italic font-normal text-base sm:text-lg text-ink-secondary leading-relaxed">
                 {story.hook}
               </p>
+              {(() => {
+                const comparisonPairIds = findComparisonIdsForLandmark(story.landmarkId);
+                if (!onJumpToCompare || comparisonPairIds.length === 0) return null;
+                const hasMultiple = comparisonPairIds.length > 1;
+                return (
+                  <div
+                    data-testid="story-reader-compare-actions"
+                    className="flex flex-wrap items-center gap-2 pt-1"
+                  >
+                    {comparisonPairIds.map((pairId) => (
+                      <button
+                        key={pairId}
+                        type="button"
+                        onClick={() => onJumpToCompare(pairId)}
+                        className="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[44px] rounded-xl bg-paper-bg text-[#1F4E5F] border border-control-border hover:bg-surface-muted hover:border-[#1F4E5F] text-xs font-semibold cursor-pointer transition-colors"
+                      >
+                        <Columns2 className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                        <span>
+                          {hasMultiple
+                            ? `Compare: ${getComparisonPairLabel(pairId)}`
+                            : 'Compare Then & Now'}
+                        </span>
+                      </button>
+                    ))}
+                  </div>
+                );
+              })()}
             </div>
 
             {/* "Listen Together" Read-Aloud Audio Player */}

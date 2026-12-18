@@ -40,6 +40,7 @@ import {
   Stamp,
   TriangleExclamationPoint,
   Undo2,
+  WifiOff,
   X,
 } from 'lucide-react';
 import { useAudioTourOptional } from '../contexts/audioTourTypes';
@@ -59,6 +60,7 @@ import {
   ALL_MAP_LAYERS,
   BASE_LAYERS,
   BGS_BOREHOLES,
+  type BgsBoreholeRecord,
   buildGeographUrl,
   buildMapillaryUrl,
   buildNlsSideBySideUrl,
@@ -78,7 +80,9 @@ import {
   type MapLandmark,
   type MapPinCategory,
   STATUTORY_HERITAGE_RECORDS,
+  type StatutoryHeritageRecord,
 } from '../data/mapData';
+import { MAP_PIN_FILTER_IDS } from '../data/mapRegistry';
 import { SOURCES } from '../data/sources';
 import type { GalleryItem } from '../data/types';
 import { WALKTHROUGH_SUMMARIES } from '../data/walkthroughsIndex';
@@ -101,6 +105,8 @@ import {
   type ProjectedPin,
 } from '../utils/mapClustering';
 import { prefersReducedMotion } from '../utils/motion';
+import { useOfflineTrailStatus } from '../utils/offlineTrailStatus';
+import type { OfflineWalkthroughId } from '../utils/offlineTrails';
 import { useOnlineStatus } from '../utils/onlineStatus';
 import {
   computePolygonAreaSqMeters,
@@ -166,6 +172,9 @@ import {
   SpyglassLensOverlay,
 } from './SpyglassLensOverlay';
 import { StepperControls } from './StepperControls';
+
+const getBoreholeRecordId = (boreholeId: string): string => `bgs-borehole-${boreholeId}`;
+const getStatutoryHeritageRecordId = (recordId: string): string => `statutory-heritage-${recordId}`;
 
 interface HistoricMapTabProps {
   onSelectImage: (item: GalleryItem, items?: GalleryItem[]) => void;
@@ -271,34 +280,48 @@ function syncAerialMarkerA11y(marker: L.Marker, view: HistoricAerialView, isRovi
   );
 }
 
+function syncBoreholeMarkerA11y(marker: L.Marker, bh: BgsBoreholeRecord, isRovingTarget: boolean) {
+  const el = marker.getElement?.();
+  if (!el) return;
+  el.setAttribute('role', 'button');
+  el.setAttribute('tabindex', isRovingTarget ? '0' : '-1');
+  el.setAttribute(
+    'aria-label',
+    `${bh.id} (${bh.year}) BGS borehole — ${bh.series}, ${bh.depthLabel}`
+  );
+}
+
+function syncStatutoryHeritageMarkerA11y(
+  marker: L.Marker,
+  rec: StatutoryHeritageRecord,
+  isRovingTarget: boolean
+) {
+  const el = marker.getElement?.();
+  if (!el) return;
+  el.setAttribute('role', 'button');
+  el.setAttribute('tabindex', isRovingTarget ? '0' : '-1');
+  el.setAttribute('aria-label', `${rec.designation} (${rec.reference}) — ${rec.name}`);
+}
+
 type PinFilter = 'All' | MapPinCategory;
 
-const PIN_FILTERS: readonly PinFilter[] = [
-  'All',
-  'Core Landmark',
-  'Terrace & Architecture',
-  'Waterway & Canal',
-  'Railway & Transport',
-  'Civic & Heritage',
-  'Historic Photo',
-  'Geology & Mining',
-];
+const PIN_FILTERS: readonly PinFilter[] = MAP_PIN_FILTER_IDS;
 
 const ADVENTURE_STOP_COUNTS: ReadonlyMap<WalkingAdventureId, number> = new Map(
   WALKING_ADVENTURES.map((adventure) => [adventure.id, getStoriesForAdventure(adventure.id).length])
 );
 
-const PIN_FILTER_COUNTS: Readonly<Record<PinFilter, number>> = {
-  All: MAP_LANDMARKS.length,
-  'Core Landmark': MAP_LANDMARKS.filter((l) => l.category === 'Core Landmark').length,
-  'Terrace & Architecture': MAP_LANDMARKS.filter((l) => l.category === 'Terrace & Architecture')
-    .length,
-  'Waterway & Canal': MAP_LANDMARKS.filter((l) => l.category === 'Waterway & Canal').length,
-  'Railway & Transport': MAP_LANDMARKS.filter((l) => l.category === 'Railway & Transport').length,
-  'Civic & Heritage': MAP_LANDMARKS.filter((l) => l.category === 'Civic & Heritage').length,
-  'Historic Photo': MAP_LANDMARKS.filter((l) => l.category === 'Historic Photo').length,
-  'Geology & Mining': MAP_LANDMARKS.filter((l) => l.category === 'Geology & Mining').length,
-};
+const PIN_FILTER_COUNTS: Readonly<Record<PinFilter, number>> = Object.fromEntries(
+  MAP_PIN_FILTER_IDS.map((filter) => [
+    filter,
+    filter === 'All'
+      ? MAP_LANDMARKS.length
+      : MAP_LANDMARKS.filter((l) => l.category === filter).length,
+  ])
+) as Readonly<Record<PinFilter, number>>;
+
+const BOREHOLE_PDF_SCAN_COUNT = BGS_BOREHOLES.filter((bh) => Boolean(bh.scanUrl)).length;
+const BOREHOLE_GEORECORDS_COUNT = BGS_BOREHOLES.length - BOREHOLE_PDF_SCAN_COUNT;
 
 const LANDMARK_BY_ID: ReadonlyMap<string, MapLandmark> = new Map(
   MAP_LANDMARKS.map((landmark) => [landmark.id, landmark])
@@ -584,15 +607,16 @@ function createClusterIcon(count: number, hasSelected: boolean): L.DivIcon {
 function createBoreholeIcon(hasScan: boolean): L.DivIcon {
   const bg = hasScan ? '#2B593F' : '#8A6220';
   const html = `
-    <div style="display:flex;align-items:center;justify-content:center;width:22px;height:22px;">
+    <div style="display:flex;align-items:center;justify-content:center;width:44px;height:44px;">
       <div style="width:12px;height:12px;transform:rotate(45deg);background:${bg};border:2px solid #FFFFFF;box-shadow:0 1px 4px rgba(30,28,26,0.42);"></div>
     </div>
   `;
   return L.divIcon({
     className: 'leek962-borehole-pin',
     html,
-    iconSize: [22, 22],
-    iconAnchor: [11, 11],
+    iconSize: [44, 44],
+    iconAnchor: [22, 22],
+    popupAnchor: [0, -14],
   });
 }
 
@@ -618,15 +642,18 @@ function createStatutoryHeritageIcon(
           ? 'II*'
           : 'II';
   const html = `
-    <div style="display:flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:6px;background:${bg};color:#FFFFFF;font-weight:700;font-size:10px;font-family:Inter,system-ui,sans-serif;border:2px solid #FFFFFF;box-shadow:0 2px 6px rgba(30,28,26,0.42);">
-      <span>${badge}</span>
+    <div style="display:flex;align-items:center;justify-content:center;width:44px;height:44px;">
+      <div style="display:flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:6px;background:${bg};color:#FFFFFF;font-weight:700;font-size:10px;font-family:Inter,system-ui,sans-serif;border:2px solid #FFFFFF;box-shadow:0 2px 6px rgba(30,28,26,0.42);">
+        <span>${badge}</span>
+      </div>
     </div>
   `;
   return L.divIcon({
     className: 'leek962-heritage-pin',
     html,
-    iconSize: [28, 28],
-    iconAnchor: [14, 14],
+    iconSize: [44, 44],
+    iconAnchor: [22, 22],
+    popupAnchor: [0, -18],
   });
 }
 
@@ -739,16 +766,33 @@ function HistoricMapTab({
   spottedIdsRef.current = spottedIds;
   const referenceSectionRef = useRef<HTMLElement | null>(null);
 
-  const initialValidTour =
-    initialMapParams?.tour && GUIDED_TOURS.some((t) => t.id === initialMapParams.tour)
-      ? initialMapParams.tour
-      : GUIDED_TOURS[0].id;
+  const initialMatchedTour = initialMapParams?.tour
+    ? GUIDED_TOURS.find((t) => t.id === initialMapParams.tour)
+    : undefined;
+  const initialValidTour = initialMatchedTour?.id ?? GUIDED_TOURS[0].id;
+  const initialTourStepIndex = (() => {
+    const tour = initialMatchedTour ?? GUIDED_TOURS[0];
+    const step = initialMapParams?.tourStep;
+    if (!step || step < 1) return 0;
+    return Math.max(0, Math.min(tour.stops.length - 1, step - 1));
+  })();
+  const initialActiveTourStop = initialMatchedTour
+    ? initialMatchedTour.stops[initialTourStepIndex]
+    : undefined;
+  const initialTourLandmark = initialActiveTourStop
+    ? (LANDMARK_BY_ID.get(initialActiveTourStop.landmarkId) ?? MAP_LANDMARKS[0])
+    : undefined;
+
+  const { savingTrailId, isTrailSaved, saveTrail } = useOfflineTrailStatus();
+  const boreholeMarkersByIdRef = useRef<Map<string, L.Marker>>(new Map());
+  const statutoryHeritageMarkersByIdRef = useRef<Map<string, L.Marker>>(new Map());
+  const pendingOverlayPopupIdRef = useRef<string | null>(null);
 
   const [baseLayerId, setBaseLayerId] = useState<MapComparisonLayerId>(
-    initialMapParams?.base ?? 'osm'
+    initialMapParams?.base ?? initialActiveTourStop?.baseLayerId ?? 'osm'
   );
   const [historicLayerId, setHistoricLayerId] = useState<MapComparisonLayerId>(
-    initialMapParams?.historic ?? 'nls-6inch'
+    initialMapParams?.historic ?? initialActiveTourStop?.historicLayerId ?? 'nls-6inch'
   );
   const isOnline = useOnlineStatus();
   const audioTour = useAudioTourOptional();
@@ -787,7 +831,7 @@ function HistoricMapTab({
   } | null>(null);
   const suppressedArrivalIdsRef = useRef<Set<string>>(new Set());
   const [historicOpacity, setHistoricOpacity] = useState<number>(
-    initialMapParams?.opacity ?? DEFAULT_HISTORIC_OPACITY
+    initialMapParams?.opacity ?? initialActiveTourStop?.historicOpacity ?? DEFAULT_HISTORIC_OPACITY
   );
   const [splitPercent, setSplitPercent] = useState<number>(
     initialMapParams?.splitPercent ?? DEFAULT_SPLIT_PERCENT
@@ -796,11 +840,13 @@ function HistoricMapTab({
     activeTrailId ?? initialMapParams?.trail ?? null
   );
   const [mapViewport, setMapViewport] = useState<{ lat: number; lon: number; zoom: number }>({
-    lat: initialMapParams?.lat ?? CORRIDOR_CENTER.lat,
-    lon: initialMapParams?.lon ?? CORRIDOR_CENTER.lon,
-    zoom: initialMapParams?.zoom ?? CORRIDOR_CENTER.zoom,
+    lat: initialMapParams?.lat ?? initialTourLandmark?.lat ?? CORRIDOR_CENTER.lat,
+    lon: initialMapParams?.lon ?? initialTourLandmark?.lon ?? CORRIDOR_CENTER.lon,
+    zoom: initialMapParams?.zoom ?? initialActiveTourStop?.zoom ?? CORRIDOR_CENTER.zoom,
   });
-  const [mapZoom, setMapZoom] = useState<number>(initialMapParams?.zoom ?? CORRIDOR_CENTER.zoom);
+  const [mapZoom, setMapZoom] = useState<number>(
+    initialMapParams?.zoom ?? initialActiveTourStop?.zoom ?? CORRIDOR_CENTER.zoom
+  );
   const [expandedClusterId, setExpandedClusterId] = useState<string | null>(null);
   const [showBoreholes, setShowBoreholes] = useState<boolean>(
     initialMapParams?.showBoreholes ?? false
@@ -816,29 +862,28 @@ function HistoricMapTab({
   } | null>(null);
   const [gpsFollowPaused, setGpsFollowPaused] = useState<boolean>(false);
   const [activeWmsIds, setActiveWmsIds] = useState<GeologyWmsOverlay['id'][]>(
-    initialMapParams?.wms ?? []
+    initialMapParams?.wms ?? (initialActiveTourStop ? [...initialActiveTourStop.activeWmsIds] : [])
   );
   const [showTerraceOutline, setShowTerraceOutline] = useState<boolean>(
-    initialMapParams?.outline ?? true
+    initialMapParams?.outline ?? initialActiveTourStop?.showTerraceOutline ?? true
   );
   const [pinFilter, setPinFilter] = useState<PinFilter>(initialMapParams?.pinFilter ?? 'All');
   const [keyword, setKeyword] = useState<string>(initialQuery ?? '');
-  const [selectedId, setSelectedId] = useState<string>(MAP_LANDMARKS[0].id);
-  const [rovingMarkerId, setRovingMarkerId] = useState<string>(MAP_LANDMARKS[0].id);
+  const [selectedId, setSelectedId] = useState<string>(
+    initialTourLandmark?.id ?? MAP_LANDMARKS[0].id
+  );
+  const [rovingMarkerId, setRovingMarkerId] = useState<string>(
+    initialTourLandmark?.id ?? MAP_LANDMARKS[0].id
+  );
   const [liveStatus, setLiveStatus] = useState<string>('');
   const [tileErrors, setTileErrors] = useState<Record<string, string>>({});
   const [locationStatus, setLocationStatus] = useState<string | null>(null);
   const [isLocating, setIsLocating] = useState<boolean>(false);
   const [activeTourId, setActiveTourId] = useState<string>(initialValidTour);
-  const [tourActive, setTourActive] = useState<boolean>(Boolean(initialMapParams?.tour));
-  const [tourStepIndex, setTourStepIndex] = useState<number>(() => {
-    const step = initialMapParams?.tourStep;
-    const tour = GUIDED_TOURS.find((t) => t.id === initialValidTour) ?? GUIDED_TOURS[0];
-    if (!step || step < 1) return 0;
-    return Math.max(0, Math.min(tour.stops.length - 1, step - 1));
-  });
+  const [tourActive, setTourActive] = useState<boolean>(Boolean(initialMatchedTour));
+  const [tourStepIndex, setTourStepIndex] = useState<number>(initialTourStepIndex);
   const [railMode, setRailMode] = useState<'tour' | 'landmark'>(
-    initialMapParams?.tour ? 'tour' : 'landmark'
+    initialMatchedTour ? 'tour' : 'landmark'
   );
   const [inspectorTab, setInspectorTab] = useState<'overview' | 'plates' | 'sources'>('overview');
   const [copiedMapLink, setCopiedMapLink] = useState(false);
@@ -1505,16 +1550,18 @@ function HistoricMapTab({
       }
     } else if (hadExplicitCoordsRef.current) {
       hadExplicitCoordsRef.current = false;
-      setMapViewport({
-        lat: CORRIDOR_CENTER.lat,
-        lon: CORRIDOR_CENTER.lon,
-        zoom: CORRIDOR_CENTER.zoom,
-      });
-      const map = mapInstanceRef.current;
-      if (map && typeof map.setView === 'function') {
-        map.setView([CORRIDOR_CENTER.lat, CORRIDOR_CENTER.lon], CORRIDOR_CENTER.zoom, {
-          animate: false,
+      if (!matchedTour) {
+        setMapViewport({
+          lat: CORRIDOR_CENTER.lat,
+          lon: CORRIDOR_CENTER.lon,
+          zoom: CORRIDOR_CENTER.zoom,
         });
+        const map = mapInstanceRef.current;
+        if (map && typeof map.setView === 'function') {
+          map.setView([CORRIDOR_CENTER.lat, CORRIDOR_CENTER.lon], CORRIDOR_CENTER.zoom, {
+            animate: false,
+          });
+        }
       }
     }
   }, [initialMapParams, serializeMapParamsKey, serializeDiscreteMapParamsKey, applyTourStop]);
@@ -2182,6 +2229,52 @@ function HistoricMapTab({
       return;
     }
 
+    if (focusedItemId.startsWith('bgs-borehole-')) {
+      const bh = BGS_BOREHOLES.find((entry) => getBoreholeRecordId(entry.id) === focusedItemId);
+      if (!bh) return;
+      setTourActive(false);
+      setShowBoreholes(true);
+      setLiveStatus(`Focused BGS borehole: ${bh.id} (${bh.year}) — ${bh.series}.`);
+      const map = mapInstanceRef.current;
+      if (map && typeof map.setView === 'function') {
+        map.setView([bh.lat, bh.lon], 17, {
+          animate: !prefersReducedMotion(),
+        });
+      }
+      const existingMarker = boreholeMarkersByIdRef.current.get(bh.id);
+      if (existingMarker) {
+        pendingOverlayPopupIdRef.current = null;
+        existingMarker.openPopup?.();
+      } else {
+        pendingOverlayPopupIdRef.current = focusedItemId;
+      }
+      return;
+    }
+
+    if (focusedItemId.startsWith('statutory-heritage-')) {
+      const rec = STATUTORY_HERITAGE_RECORDS.find(
+        (entry) => getStatutoryHeritageRecordId(entry.id) === focusedItemId
+      );
+      if (!rec) return;
+      setTourActive(false);
+      setShowStatutoryHeritage(true);
+      setLiveStatus(`Focused statutory heritage: ${rec.name} (${rec.designation}).`);
+      const map = mapInstanceRef.current;
+      if (map && typeof map.setView === 'function') {
+        map.setView([rec.lat, rec.lon], 17, {
+          animate: !prefersReducedMotion(),
+        });
+      }
+      const existingMarker = statutoryHeritageMarkersByIdRef.current.get(rec.id);
+      if (existingMarker) {
+        pendingOverlayPopupIdRef.current = null;
+        existingMarker.openPopup?.();
+      } else {
+        pendingOverlayPopupIdRef.current = focusedItemId;
+      }
+      return;
+    }
+
     const landmark = LANDMARK_BY_ID.get(focusedItemId);
     if (!landmark) return;
 
@@ -2607,14 +2700,18 @@ function HistoricMapTab({
     }
   }, [activeAdventure, activeTrailStories, tourActive, activeTour, activeTourStops]);
 
-  // Sync geocoded BGS Onshore Boreholes (69) layer
+  // Sync geocoded BGS Onshore Boreholes (69) layer (44x44px hitboxes + roving keyboard nav)
   useEffect(() => {
     const group = boreholesLayerRef.current;
     if (!group || isPrinting) return;
     group.clearLayers();
+    boreholeMarkersByIdRef.current.clear();
     if (!showBoreholes) return;
 
-    for (const bh of BGS_BOREHOLES) {
+    const boreholeMarkers: Array<{ marker: L.Marker; bh: BgsBoreholeRecord }> = [];
+
+    for (let idx = 0; idx < filteredBoreholes.length; idx++) {
+      const bh = filteredBoreholes[idx];
       const marker = L.marker([bh.lat, bh.lon], {
         icon: createBoreholeIcon(bh.depthRecorded),
         title: `${bh.id} (${bh.year}) — ${bh.series}`,
@@ -2631,18 +2728,86 @@ function HistoricMapTab({
         direction: 'top',
         offset: [0, -10],
       });
-      marker.addTo(group);
-    }
-  }, [showBoreholes, isPrinting]);
+      marker.on('focus', () => {
+        for (let j = 0; j < boreholeMarkers.length; j++) {
+          const el = boreholeMarkers[j].marker.getElement?.();
+          if (el) el.setAttribute('tabindex', j === idx ? '0' : '-1');
+        }
+        marker.openTooltip?.();
+      });
+      marker.on('keydown', (leafletEvent: L.LeafletKeyboardEvent) => {
+        const orig = (leafletEvent as { originalEvent?: globalThis.KeyboardEvent })?.originalEvent;
+        if (!orig) return;
+        const key = orig.key;
 
-  // Sync geocoded Statutory Heritage Designations (7) layer
+        if (key === 'Enter' || key === ' ' || key === 'Spacebar') {
+          orig.preventDefault();
+          orig.stopPropagation();
+          marker.openPopup?.();
+          setLiveStatus(`Opened BGS borehole ${bh.id} (${bh.year}) popup.`);
+          return;
+        }
+
+        let nextIndex: number | null = null;
+        if (key === 'ArrowRight' || key === 'ArrowDown') {
+          nextIndex = (idx + 1) % boreholeMarkers.length;
+        } else if (key === 'ArrowLeft' || key === 'ArrowUp') {
+          nextIndex = (idx - 1 + boreholeMarkers.length) % boreholeMarkers.length;
+        } else if (key === 'Home') {
+          nextIndex = 0;
+        } else if (key === 'End') {
+          nextIndex = boreholeMarkers.length - 1;
+        }
+
+        if (nextIndex === null) return;
+        orig.preventDefault();
+        orig.stopPropagation();
+
+        const currentEl = marker.getElement?.();
+        if (currentEl) currentEl.setAttribute('tabindex', '-1');
+        const nextEntry = boreholeMarkers[nextIndex];
+        const nextEl = nextEntry?.marker.getElement?.();
+        if (nextEl) {
+          nextEl.setAttribute('tabindex', '0');
+          nextEl.focus();
+        }
+        nextEntry?.marker.openTooltip?.();
+
+        const map = mapInstanceRef.current;
+        if (map && nextEntry && typeof map.panTo === 'function') {
+          const bounds = map.getBounds?.();
+          if (!bounds?.contains([nextEntry.bh.lat, nextEntry.bh.lon])) {
+            map.panTo([nextEntry.bh.lat, nextEntry.bh.lon], {
+              animate: !prefersReducedMotion(),
+            });
+          }
+        }
+      });
+
+      marker.addTo(group);
+      syncBoreholeMarkerA11y(marker, bh, idx === 0);
+      boreholeMarkers.push({ marker, bh });
+      boreholeMarkersByIdRef.current.set(bh.id, marker);
+
+      if (pendingOverlayPopupIdRef.current === getBoreholeRecordId(bh.id)) {
+        pendingOverlayPopupIdRef.current = null;
+        marker.openPopup?.();
+      }
+    }
+  }, [showBoreholes, filteredBoreholes, isPrinting]);
+
+  // Sync geocoded Statutory Heritage Designations (29) layer (44x44px hitboxes + roving keyboard nav)
   useEffect(() => {
     const group = statutoryHeritageLayerRef.current;
     if (!group || isPrinting) return;
     group.clearLayers();
+    statutoryHeritageMarkersByIdRef.current.clear();
     if (!showStatutoryHeritage) return;
 
-    for (const rec of STATUTORY_HERITAGE_RECORDS) {
+    const heritageMarkers: Array<{ marker: L.Marker; rec: StatutoryHeritageRecord }> = [];
+
+    for (let idx = 0; idx < filteredStatutoryHeritage.length; idx++) {
+      const rec = filteredStatutoryHeritage[idx];
       const marker = L.marker([rec.lat, rec.lon], {
         icon: createStatutoryHeritageIcon(rec.designation),
         title: `${rec.reference} — ${rec.name}`,
@@ -2656,9 +2821,73 @@ function HistoricMapTab({
         direction: 'top',
         offset: [0, -14],
       });
+      marker.on('focus', () => {
+        for (let j = 0; j < heritageMarkers.length; j++) {
+          const el = heritageMarkers[j].marker.getElement?.();
+          if (el) el.setAttribute('tabindex', j === idx ? '0' : '-1');
+        }
+        marker.openTooltip?.();
+      });
+      marker.on('keydown', (leafletEvent: L.LeafletKeyboardEvent) => {
+        const orig = (leafletEvent as { originalEvent?: globalThis.KeyboardEvent })?.originalEvent;
+        if (!orig) return;
+        const key = orig.key;
+
+        if (key === 'Enter' || key === ' ' || key === 'Spacebar') {
+          orig.preventDefault();
+          orig.stopPropagation();
+          marker.openPopup?.();
+          setLiveStatus(`Opened statutory heritage ${rec.name} popup.`);
+          return;
+        }
+
+        let nextIndex: number | null = null;
+        if (key === 'ArrowRight' || key === 'ArrowDown') {
+          nextIndex = (idx + 1) % heritageMarkers.length;
+        } else if (key === 'ArrowLeft' || key === 'ArrowUp') {
+          nextIndex = (idx - 1 + heritageMarkers.length) % heritageMarkers.length;
+        } else if (key === 'Home') {
+          nextIndex = 0;
+        } else if (key === 'End') {
+          nextIndex = heritageMarkers.length - 1;
+        }
+
+        if (nextIndex === null) return;
+        orig.preventDefault();
+        orig.stopPropagation();
+
+        const currentEl = marker.getElement?.();
+        if (currentEl) currentEl.setAttribute('tabindex', '-1');
+        const nextEntry = heritageMarkers[nextIndex];
+        const nextEl = nextEntry?.marker.getElement?.();
+        if (nextEl) {
+          nextEl.setAttribute('tabindex', '0');
+          nextEl.focus();
+        }
+        nextEntry?.marker.openTooltip?.();
+
+        const map = mapInstanceRef.current;
+        if (map && nextEntry && typeof map.panTo === 'function') {
+          const bounds = map.getBounds?.();
+          if (!bounds?.contains([nextEntry.rec.lat, nextEntry.rec.lon])) {
+            map.panTo([nextEntry.rec.lat, nextEntry.rec.lon], {
+              animate: !prefersReducedMotion(),
+            });
+          }
+        }
+      });
+
       marker.addTo(group);
+      syncStatutoryHeritageMarkerA11y(marker, rec, idx === 0);
+      heritageMarkers.push({ marker, rec });
+      statutoryHeritageMarkersByIdRef.current.set(rec.id, marker);
+
+      if (pendingOverlayPopupIdRef.current === getStatutoryHeritageRecordId(rec.id)) {
+        pendingOverlayPopupIdRef.current = null;
+        marker.openPopup?.();
+      }
     }
-  }, [showStatutoryHeritage, isPrinting]);
+  }, [showStatutoryHeritage, filteredStatutoryHeritage, isPrinting]);
 
   // Sync interactive Measure Tool geometry (Distance polyline or Area polygon)
   useEffect(() => {
@@ -3884,46 +4113,68 @@ function HistoricMapTab({
                       </>
                     )}
                   </button>
-                  <button
-                    type="button"
-                    role="menuitem"
-                    disabled={filteredLandmarks.length === 0}
-                    onClick={() => {
-                      downloadTextFile(
-                        sanitizeExportFilename('962-leek-road-landmarks', 'gpx'),
-                        serializeLandmarksToGpx(filteredLandmarks),
-                        'application/gpx+xml;charset=utf-8'
-                      );
-                      setMoreMenuOpen(false);
-                    }}
-                    className="w-full flex items-center gap-2 px-2.5 py-2 min-h-[36px] rounded-lg text-xs font-semibold text-ink-primary hover:bg-paper-bg disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer transition-colors"
-                  >
-                    <Download
-                      className="w-3.5 h-3.5 shrink-0 text-ink-secondary"
-                      aria-hidden="true"
-                    />
-                    <span>Export Pins (GPX)</span>
-                  </button>
-                  <button
-                    type="button"
-                    role="menuitem"
-                    disabled={filteredLandmarks.length === 0}
-                    onClick={() => {
-                      downloadTextFile(
-                        sanitizeExportFilename('962-leek-road-landmarks', 'geojson'),
-                        serializeLandmarksToGeoJson(filteredLandmarks),
-                        'application/geo+json;charset=utf-8'
-                      );
-                      setMoreMenuOpen(false);
-                    }}
-                    className="w-full flex items-center gap-2 px-2.5 py-2 min-h-[36px] rounded-lg text-xs font-semibold text-ink-primary hover:bg-paper-bg disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer transition-colors"
-                  >
-                    <Download
-                      className="w-3.5 h-3.5 shrink-0 text-ink-secondary"
-                      aria-hidden="true"
-                    />
-                    <span>Export Pins (GeoJSON)</span>
-                  </button>
+                  {(() => {
+                    const activeExportLayers = {
+                      ...(showBoreholes ? { boreholes: filteredBoreholes } : {}),
+                      ...(showStatutoryHeritage
+                        ? { statutoryHeritage: filteredStatutoryHeritage }
+                        : {}),
+                      ...(showAerialViews ? { aerialViews: HISTORIC_AERIAL_VIEWS } : {}),
+                    };
+                    const totalExportableFeatures =
+                      filteredLandmarks.length +
+                      (showBoreholes ? filteredBoreholes.length : 0) +
+                      (showStatutoryHeritage ? filteredStatutoryHeritage.length : 0) +
+                      (showAerialViews ? HISTORIC_AERIAL_VIEWS.length : 0);
+                    return (
+                      <>
+                        <button
+                          type="button"
+                          role="menuitem"
+                          disabled={totalExportableFeatures === 0}
+                          onClick={() => {
+                            downloadTextFile(
+                              sanitizeExportFilename('962-leek-road-landmarks', 'gpx'),
+                              serializeLandmarksToGpx(
+                                filteredLandmarks,
+                                undefined,
+                                activeExportLayers
+                              ),
+                              'application/gpx+xml;charset=utf-8'
+                            );
+                            setMoreMenuOpen(false);
+                          }}
+                          className="w-full flex items-center gap-2 px-2.5 py-2 min-h-[36px] rounded-lg text-xs font-semibold text-ink-primary hover:bg-paper-bg disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer transition-colors"
+                        >
+                          <Download
+                            className="w-3.5 h-3.5 shrink-0 text-ink-secondary"
+                            aria-hidden="true"
+                          />
+                          <span>Export Pins (GPX)</span>
+                        </button>
+                        <button
+                          type="button"
+                          role="menuitem"
+                          disabled={totalExportableFeatures === 0}
+                          onClick={() => {
+                            downloadTextFile(
+                              sanitizeExportFilename('962-leek-road-landmarks', 'geojson'),
+                              serializeLandmarksToGeoJson(filteredLandmarks, activeExportLayers),
+                              'application/geo+json;charset=utf-8'
+                            );
+                            setMoreMenuOpen(false);
+                          }}
+                          className="w-full flex items-center gap-2 px-2.5 py-2 min-h-[36px] rounded-lg text-xs font-semibold text-ink-primary hover:bg-paper-bg disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer transition-colors"
+                        >
+                          <Download
+                            className="w-3.5 h-3.5 shrink-0 text-ink-secondary"
+                            aria-hidden="true"
+                          />
+                          <span>Export Pins (GeoJSON)</span>
+                        </button>
+                      </>
+                    );
+                  })()}
                   <a
                     role="menuitem"
                     href={buildNlsSideBySideUrl(CORRIDOR_CENTER.lat, CORRIDOR_CENTER.lon)}
@@ -4129,7 +4380,7 @@ function HistoricMapTab({
                 </button>
               </div>
 
-              {/* Geocoded BGS Boreholes (19) & Statutory Heritage (7) Layer Toggles */}
+              {/* Geocoded BGS Boreholes (69) & Statutory Heritage (29) Layer Toggles */}
               <div className="flex items-center justify-between gap-2">
                 <span className="text-[11px] font-semibold text-ink-secondary">
                   Geocoded Layers
@@ -5034,9 +5285,40 @@ function HistoricMapTab({
                   </span>
                 </div>
 
-                <h3 className="text-base font-medium text-ink-primary leading-snug">
-                  {activeTourStop.title}
-                </h3>
+                <div className="flex items-start justify-between gap-2">
+                  <h3 className="text-base font-medium text-ink-primary leading-snug">
+                    {activeTourStop.title}
+                  </h3>
+                  {(() => {
+                    const tourOfflineId = activeTour.id as OfflineWalkthroughId;
+                    const saved = isTrailSaved(tourOfflineId);
+                    const isSaving = savingTrailId === tourOfflineId;
+                    return (
+                      <button
+                        type="button"
+                        data-testid="guided-tour-offline-save"
+                        disabled={isSaving || !isOnline}
+                        aria-busy={isSaving || undefined}
+                        onClick={() => void saveTrail(tourOfflineId)}
+                        className={`shrink-0 inline-flex items-center gap-1 px-2.5 py-1.5 min-h-[36px] rounded-lg text-xs font-semibold border transition-colors cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed ${
+                          saved
+                            ? 'bg-[#EEF4F0] text-[#2B593F] border-[#3E5C45]/40 hover:bg-white'
+                            : 'bg-white text-ink-primary border-control-border hover:bg-paper-bg'
+                        }`}
+                      >
+                        {saved ? (
+                          <Check className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                        ) : (
+                          <WifiOff className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                        )}
+                        <span>
+                          {isSaving ? 'Saving…' : saved ? 'Saved offline' : 'Save for offline'}
+                        </span>
+                        <span className="sr-only">— {activeTour.title}</span>
+                      </button>
+                    );
+                  })()}
+                </div>
               </div>
 
               {/* Internally Scrollable Tour Narrative, Actions, Plates & Citations */}
@@ -5785,7 +6067,12 @@ function HistoricMapTab({
                   type="button"
                   onClick={() => {
                     setTileMode('local');
-                    if (plate.layerId !== 'osm' && plate.layerId !== 'esri-aerial') {
+                    if (plate.layerId === 'osm' || plate.layerId === 'esri-aerial') {
+                      setBaseLayerId(plate.layerId);
+                      if (comparisonMode === 'fade') {
+                        setHistoricOpacity(0);
+                      }
+                    } else {
                       setHistoricLayerId(plate.layerId);
                       setHistoricOpacity((prev) => Math.max(prev, 80));
                     }
@@ -5871,9 +6158,9 @@ function HistoricMapTab({
           </h3>
           <p className="prose-measure text-copy-secondary text-ink-secondary">
             Verified official British Geological Survey onshore borehole index entries across the
-            Bucknall corridor (60 open PDF scan logs across SJ84NE &amp; SJ94NW + 9 GeoRecords
-            entries without listed depths) and statutory heritage designations via
-            planning.data.gov.uk &amp; Historic England.
+            Bucknall corridor ({BOREHOLE_PDF_SCAN_COUNT} open PDF scan logs across SJ84NE &amp;
+            SJ94NW + {BOREHOLE_GEORECORDS_COUNT} GeoRecords entries without listed depths) and
+            statutory heritage designations via planning.data.gov.uk &amp; Historic England.
           </p>
         </div>
 

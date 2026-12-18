@@ -296,4 +296,54 @@ describe('TimelineTab — era-scoped synchronized map plate override', () => {
       }
     }
   });
+
+  it('Wave 55: renders aspect-ratio-locked plate framing, alternate-plate notice, and traps Tab/Shift+Tab focus inside mobile Era Map Drawer', async () => {
+    const user = userEvent.setup();
+    render(
+      <TimelineTab selectedEra="Deep Time & Early" onJumpToMap={vi.fn()} onSelectImage={vi.fn()} />
+    );
+
+    const launcherBtn = screen.getByTestId('timeline-mobile-map-launcher');
+    await user.click(launcherBtn);
+
+    const drawer = screen.getByTestId('timeline-mobile-map-drawer');
+    expect(within(drawer).getByTestId('timeline-drawer-plate-inner')).toBeTruthy();
+
+    // Switch to an alternate plate without calibrated pins inside the drawer and verify alternate-plate notice renders
+    const drawerLayerGroup = within(drawer).getByRole('group', { name: 'Drawer era map layers' });
+    const drawerLayerBtns = within(drawerLayerGroup).getAllByRole('button');
+    // Click alternate plates until an unpinned alternate plate renders the notice
+    let sawAlternateNotice = false;
+    for (const btn of drawerLayerBtns) {
+      if (btn.getAttribute('aria-pressed') === 'false') {
+        await user.click(btn);
+        if (within(drawer).queryByTestId('timeline-drawer-alternate-plate-note')) {
+          sawAlternateNotice = true;
+          break;
+        }
+      }
+    }
+    expect(sawAlternateNotice).toBe(true);
+    expect(
+      within(drawer).getByText(/Corridor pin overlays are calibrated to the primary era map plate/i)
+    ).toBeTruthy();
+
+    // Verify focus trap cycles Tab and Shift+Tab inside drawer
+    const focusables = Array.from(
+      drawer.querySelectorAll<HTMLElement>(
+        'button:not([disabled]):not([tabindex="-1"]), a[href]:not([tabindex="-1"]), [tabindex]:not([tabindex="-1"])'
+      )
+    );
+    expect(focusables.length).toBeGreaterThanOrEqual(2);
+    const first = focusables[0];
+    const last = focusables[focusables.length - 1];
+
+    last.focus();
+    fireEvent.keyDown(document, { key: 'Tab' });
+    expect(document.activeElement).toBe(first);
+
+    first.focus();
+    fireEvent.keyDown(document, { key: 'Tab', shiftKey: true });
+    expect(document.activeElement).toBe(last);
+  });
 });

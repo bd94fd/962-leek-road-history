@@ -80,6 +80,7 @@ export interface SecondaryLead {
 export interface ComparisonPair {
   id: string;
   title: string;
+  shortLabel?: string;
   location: string;
   beforeFile: string;
   afterFile: string;

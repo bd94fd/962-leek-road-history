@@ -8,20 +8,21 @@ import { SOURCES, type SourceId } from '../data/sources';
 import { TIMELINE } from '../data/timelineData';
 import {
   resolveTimelineMapHandoff,
-  type SpatialPinLabelPlacement,
   TIMELINE_SPATIAL_LAYERS,
   type TimelineEraFilter,
 } from '../data/timelineSpatialLayers';
 import { type GalleryItem, TIMELINE_ERAS, type TimelineEvent } from '../data/types';
+import { useFocusTrap } from '../hooks/useFocusTrap';
 import { useRecordFocusHandoff } from '../hooks/useRecordFocusHandoff';
 import { useTabSearchQuerySync } from '../hooks/useTabSearchQuerySync';
 import type { MapUrlParams } from '../utils/hashState';
-import { getVariantAspectRatio, shouldUseArchivalMatte } from '../utils/mediaFraming';
+import { shouldUseArchivalMatte } from '../utils/mediaFraming';
 import { getTimelineRecordId } from '../utils/recordIds';
 import { matchesTimelineQuery, normalizeQuery } from '../utils/searchPredicates';
 import { getWalkingDistanceFromHome, type WalkingDistanceInfo } from '../utils/walkingDistance';
 import { CitationList, PrintModeContext } from './CitationList';
 import { EmptyFilterState } from './EmptyFilterState';
+import { EraMapPlateNotices, EraMapPlateStage } from './EraMapPlateStage';
 import { EvidencePills } from './EvidencePills';
 import { HorizontalScrollStrip } from './HorizontalScrollStrip';
 import { ResponsivePicture } from './ResponsivePicture';
@@ -319,19 +320,6 @@ const TimelineCard = memo(function TimelineCard({
   );
 });
 
-function getPinLabelPositionClasses(placement: SpatialPinLabelPlacement = 'top'): string {
-  switch (placement) {
-    case 'bottom':
-      return 'top-full left-1/2 -translate-x-1/2 mt-1.5';
-    case 'left':
-      return 'right-full top-1/2 -translate-y-1/2 mr-1.5';
-    case 'right':
-      return 'left-full top-1/2 -translate-y-1/2 ml-1.5';
-    default:
-      return 'bottom-full left-1/2 -translate-x-1/2 mb-1.5';
-  }
-}
-
 function formatEraMapLayerLabel(file: string, item?: GalleryItem): string {
   const dateLabel = item?.date?.trim() || file;
   const sheetMatch = file.match(/staffs_(\d{3}_[ns][ew])/i);
@@ -618,20 +606,23 @@ export default function TimelineTab({
     activePlatePins.length > 0 &&
     !activePlatePins.some((pin) => pin.landmarkId === highlightedLandmarkId);
 
+  const mobileDrawerDialogRef = useRef<HTMLDivElement | null>(null);
+
   // Close mobile era map drawer on Escape and restore focus to the sticky launcher button
   const closeMobileDrawer = useCallback(() => {
     setMobileDrawerOpen(false);
-    if (typeof window !== 'undefined' && typeof window.requestAnimationFrame === 'function') {
-      window.requestAnimationFrame(() => {
-        mobileDrawerLauncherRef.current?.focus();
-      });
-    } else {
-      mobileDrawerLauncherRef.current?.focus();
-    }
   }, []);
 
+  const isMobileDrawerActive = !isPrinting && mobileDrawerOpen && Boolean(activeMapItem);
+
+  useFocusTrap({
+    active: isMobileDrawerActive,
+    containerRef: mobileDrawerDialogRef,
+    returnFocusRef: mobileDrawerLauncherRef,
+  });
+
   useEffect(() => {
-    if (!mobileDrawerOpen) return;
+    if (!isMobileDrawerActive) return;
     mobileDrawerCloseBtnRef.current?.focus();
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
@@ -641,7 +632,7 @@ export default function TimelineTab({
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [mobileDrawerOpen, closeMobileDrawer]);
+  }, [isMobileDrawerActive, closeMobileDrawer]);
 
   const hasFilters = selectedEra !== 'All' || keyword.trim().length > 0;
   const stickyEraBarRef = useRef<HTMLDivElement | null>(null);
@@ -910,189 +901,74 @@ export default function TimelineTab({
               className={`${mobileEraMapOpen ? 'block' : 'hidden lg:block'} px-4 py-3 space-y-3 lg:flex-1 lg:min-h-0 lg:overflow-y-auto spatial-scroll`}
             >
               {/* Map Plate + Circular CSS Landmark Pins (scoped to active plate) */}
-              {activeMapItem &&
-                (() => {
-                  const rawMapAspect = getVariantAspectRatio(activeMapItem.variant);
-                  const frameAspect =
-                    rawMapAspect !== null ? Math.min(2.2, Math.max(0.85, rawMapAspect)) : 4 / 3;
-                  const useMapMatte =
-                    shouldUseArchivalMatte(activeMapItem.variant, frameAspect) ||
-                    (rawMapAspect !== null && rawMapAspect < 1.45);
-                  const innerFrameStyle =
-                    useMapMatte && rawMapAspect !== null
-                      ? {
-                          aspectRatio: `${activeMapItem.variant?.width} / ${activeMapItem.variant?.height}`,
-                          height: rawMapAspect < frameAspect ? '100%' : 'auto',
-                          width: rawMapAspect >= frameAspect ? '100%' : 'auto',
-                        }
-                      : undefined;
-                  return (
-                    <>
-                      <div className="relative space-y-2 lg:space-y-0">
-                        <div
-                          data-testid="timeline-era-map-frame"
-                          style={{ aspectRatio: String(frameAspect) }}
-                          className={`relative w-full max-h-[320px] lg:max-h-[248px] rounded-xl overflow-hidden border border-border-hairline ${
-                            useMapMatte
-                              ? 'flex items-center justify-center bg-surface-muted/80 p-1.5'
-                              : 'bg-surface-muted'
-                          }`}
-                        >
-                          <div
-                            className={
-                              useMapMatte && innerFrameStyle
-                                ? 'relative max-w-full max-h-full'
-                                : 'relative w-full h-full'
-                            }
-                            style={innerFrameStyle}
+              {activeMapItem && (
+                <>
+                  <div className="relative space-y-2 lg:space-y-0">
+                    <EraMapPlateStage
+                      activeMapItem={activeMapItem}
+                      activePlatePins={activePlatePins}
+                      highlightedLandmarkId={highlightedLandmarkId}
+                      activeMapHandoff={activeMapHandoff}
+                      variant="panel"
+                      onJumpToMap={onJumpToMap}
+                    />
+
+                    <button
+                      type="button"
+                      onClick={() => onSelectImage?.(activeMapItem, mapInspectLightboxItems)}
+                      className="w-full lg:w-auto lg:absolute lg:bottom-2 lg:right-2 px-2.5 py-1.5 min-h-[36px] lg:min-h-[32px] rounded bg-ink-primary/85 text-white text-xs font-mono-ref hover:bg-potteries-brick cursor-pointer"
+                    >
+                      Inspect map plate
+                    </button>
+                  </div>
+
+                  {/* Mobile (<lg): wrapped interactive legend strip matching numbered map badges */}
+                  {activePlatePins.length > 0 && (
+                    /* biome-ignore lint/a11y/useSemanticElements: mobile landmark legend uses ARIA group */
+                    <div
+                      data-testid="timeline-mobile-pin-legend"
+                      role="group"
+                      aria-label="Era map landmarks"
+                      className="lg:hidden flex flex-wrap items-center gap-1.5"
+                    >
+                      {activePlatePins.map((pin, idx) => {
+                        const isActivePin = pin.landmarkId === highlightedLandmarkId;
+                        return (
+                          <button
+                            key={`legend-${pin.landmarkId}`}
+                            type="button"
+                            onClick={() => onJumpToMap?.(pin.landmarkId, activeMapHandoff)}
+                            aria-label={`${idx + 1}. ${pin.label}`}
+                            className={`inline-flex items-center gap-1.5 px-2.5 py-1 min-h-[36px] rounded-full text-xs font-semibold border cursor-pointer transition-colors ${
+                              isActivePin
+                                ? 'bg-potteries-brick text-white border-potteries-brick'
+                                : 'bg-white text-ink-primary border-control-border hover:bg-surface-muted'
+                            }`}
                           >
-                            <ResponsivePicture
-                              file={activeMapItem.file}
-                              alt={activeMapItem.alt}
-                              variant={activeMapItem.variant}
-                              mode="display"
-                              sizes="(min-width: 1024px) 420px, 92vw"
-                              pictureClassName="w-full h-full block"
-                              className={
-                                useMapMatte
-                                  ? 'w-full h-full object-contain'
-                                  : 'w-full h-full object-cover'
-                              }
-                            />
-
-                            {/* Desktop: circular CSS dot + staggered label button */}
-                            {activePlatePins.map((pin) => {
-                              const isActivePin = pin.landmarkId === highlightedLandmarkId;
-                              const placement = pin.labelPlacement ?? 'top';
-                              return (
-                                <button
-                                  key={pin.landmarkId}
-                                  type="button"
-                                  aria-label={`Open ${pin.label} on Full Map`}
-                                  onClick={() => onJumpToMap?.(pin.landmarkId, activeMapHandoff)}
-                                  style={{ left: `${pin.xPercent}%`, top: `${pin.yPercent}%` }}
-                                  className={`hidden lg:inline-flex items-center justify-center min-w-[24px] min-h-[24px] absolute -translate-x-1/2 -translate-y-1/2 cursor-pointer group focus-visible:outline-none ${
-                                    isActivePin ? 'z-20' : 'z-10'
-                                  }`}
-                                >
-                                  <span
-                                    aria-hidden="true"
-                                    data-testid="timeline-pin-dot"
-                                    className={`block rounded-full border-2 border-white shadow-floating transition-transform group-hover:scale-110 ${
-                                      isActivePin
-                                        ? 'w-3.5 h-3.5 bg-potteries-brick'
-                                        : 'w-3 h-3 bg-[#1F4E5F]'
-                                    }`}
-                                  />
-                                  <span
-                                    aria-hidden="true"
-                                    data-placement={placement}
-                                    className={`absolute ${getPinLabelPositionClasses(placement)} px-1.5 py-0.5 rounded text-xs font-mono-ref font-semibold shadow-floating whitespace-nowrap transition-transform group-hover:scale-105 group-focus-visible:ring-2 group-focus-visible:ring-paper-bg group-focus-visible:outline-2 group-focus-visible:outline-offset-2 group-focus-visible:outline-ink-primary ${
-                                      isActivePin
-                                        ? 'bg-potteries-brick text-white ring-2 ring-white'
-                                        : 'bg-ink-primary/85 text-white group-hover:bg-potteries-brick'
-                                    }`}
-                                  >
-                                    {pin.label}
-                                  </span>
-                                </button>
-                              );
-                            })}
-
-                            {/* Mobile (<lg): numbered circular map badges paired with legend strip below */}
-                            {activePlatePins.map((pin, idx) => {
-                              const isActivePin = pin.landmarkId === highlightedLandmarkId;
-                              return (
-                                <span
-                                  key={`badge-${pin.landmarkId}`}
-                                  aria-hidden="true"
-                                  data-testid="timeline-mobile-pin-badge"
-                                  style={{ left: `${pin.xPercent}%`, top: `${pin.yPercent}%` }}
-                                  className={`lg:hidden pointer-events-none absolute -translate-x-1/2 -translate-y-1/2 w-5 h-5 rounded-full border-2 border-white shadow-floating flex items-center justify-center text-[10px] font-mono-ref font-semibold leading-none ${
-                                    isActivePin
-                                      ? 'bg-potteries-brick text-white scale-110'
-                                      : 'bg-[#1F4E5F] text-white'
-                                  }`}
-                                >
-                                  {idx + 1}
-                                </span>
-                              );
-                            })}
-                          </div>
-                        </div>
-
-                        <button
-                          type="button"
-                          onClick={() => onSelectImage?.(activeMapItem, mapInspectLightboxItems)}
-                          className="w-full lg:w-auto lg:absolute lg:bottom-2 lg:right-2 px-2.5 py-1.5 min-h-[36px] lg:min-h-[32px] rounded bg-ink-primary/85 text-white text-xs font-mono-ref hover:bg-potteries-brick cursor-pointer"
-                        >
-                          Inspect map plate
-                        </button>
-                      </div>
-
-                      {/* Mobile (<lg): wrapped interactive legend strip matching numbered map badges */}
-                      {activePlatePins.length > 0 && (
-                        /* biome-ignore lint/a11y/useSemanticElements: mobile landmark legend uses ARIA group */
-                        <div
-                          data-testid="timeline-mobile-pin-legend"
-                          role="group"
-                          aria-label="Era map landmarks"
-                          className="lg:hidden flex flex-wrap items-center gap-1.5"
-                        >
-                          {activePlatePins.map((pin, idx) => {
-                            const isActivePin = pin.landmarkId === highlightedLandmarkId;
-                            return (
-                              <button
-                                key={`legend-${pin.landmarkId}`}
-                                type="button"
-                                onClick={() => onJumpToMap?.(pin.landmarkId, activeMapHandoff)}
-                                aria-label={`${idx + 1}. ${pin.label}`}
-                                className={`inline-flex items-center gap-1.5 px-2.5 py-1 min-h-[36px] rounded-full text-xs font-semibold border cursor-pointer transition-colors ${
-                                  isActivePin
-                                    ? 'bg-potteries-brick text-white border-potteries-brick'
-                                    : 'bg-white text-ink-primary border-control-border hover:bg-surface-muted'
-                                }`}
-                              >
-                                <span
-                                  aria-hidden="true"
-                                  className={`inline-flex items-center justify-center w-4 h-4 rounded-full text-[10px] font-mono-ref font-semibold ${
-                                    isActivePin
-                                      ? 'bg-white text-potteries-brick'
-                                      : 'bg-[#1F4E5F] text-white'
-                                  }`}
-                                >
-                                  {idx + 1}
-                                </span>
-                                <span>{pin.label}</span>
-                              </button>
-                            );
-                          })}
-                        </div>
-                      )}
-                    </>
-                  );
-                })()}
-
-              {isAlternatePlateWithoutPins && (
-                <p className="text-xs text-ink-secondary bg-white/80 border border-border-hairline rounded-lg px-2.5 py-1.5 leading-snug">
-                  Corridor pin overlays are calibrated to the primary era map plate — use{' '}
-                  <strong>Full Map</strong> or <strong>Inspect map plate</strong> to explore this
-                  alternate plate.
-                </p>
+                            <span
+                              aria-hidden="true"
+                              className={`inline-flex items-center justify-center w-4 h-4 rounded-full text-[10px] font-mono-ref font-semibold ${
+                                isActivePin
+                                  ? 'bg-white text-potteries-brick'
+                                  : 'bg-[#1F4E5F] text-white'
+                              }`}
+                            >
+                              {idx + 1}
+                            </span>
+                            <span>{pin.label}</span>
+                          </button>
+                        );
+                      })}
+                    </div>
+                  )}
+                </>
               )}
 
-              {isHighlightedLandmarkUnpinned && highlightedLandmark && (
-                <p
-                  role="status"
-                  data-testid="timeline-unpinned-landmark-note"
-                  className="text-xs text-ink-secondary bg-white/85 border border-border-hairline rounded-lg px-2.5 py-1.5 leading-snug"
-                >
-                  Showing overview plate —{' '}
-                  <strong className="text-ink-primary">{highlightedLandmark.shortTitle}</strong> is
-                  not pinned on this plate. Use <strong>Full Map</strong> to inspect its exact
-                  location.
-                </p>
-              )}
+              <EraMapPlateNotices
+                isAlternatePlateWithoutPins={isAlternatePlateWithoutPins}
+                isHighlightedLandmarkUnpinned={isHighlightedLandmarkUnpinned}
+                highlightedLandmark={highlightedLandmark}
+              />
 
               {/* Map Layer Switcher */}
               {spatialLayer.alternateMapFiles.length > 0 && (
@@ -1237,7 +1113,10 @@ export default function TimelineTab({
             onClick={closeMobileDrawer}
             className="absolute inset-0 w-full h-full cursor-default"
           />
-          <div className="relative z-10 w-full max-w-xl max-h-[82vh] bg-paper-bg rounded-t-2xl border-t border-border-hairline shadow-modal flex flex-col overflow-hidden">
+          <div
+            ref={mobileDrawerDialogRef}
+            className="relative z-10 w-full max-w-xl max-h-[82vh] bg-paper-bg rounded-t-2xl border-t border-border-hairline shadow-modal flex flex-col overflow-hidden"
+          >
             <div className="shrink-0 px-4 py-3 border-b border-border-hairline flex items-center justify-between gap-2 bg-paper-bg">
               <div className="min-w-0">
                 <span className="inline-flex items-center gap-1 text-xs font-mono-ref uppercase tracking-wider text-potteries-brick">
@@ -1259,34 +1138,14 @@ export default function TimelineTab({
               </button>
             </div>
             <div className="flex-1 min-h-0 overflow-y-auto px-4 py-3 space-y-3">
-              <div className="relative rounded-xl overflow-hidden border border-border-hairline bg-surface-muted">
-                <ResponsivePicture
-                  file={activeMapItem.file}
-                  alt={activeMapItem.alt}
-                  variant={activeMapItem.variant}
-                  mode="display"
-                  sizes="94vw"
-                  pictureClassName="w-full block"
-                  className="w-full max-h-[280px] object-contain"
-                />
-                {activePlatePins.map((pin, idx) => {
-                  const isActivePin = pin.landmarkId === highlightedLandmarkId;
-                  return (
-                    <span
-                      key={`drawer-badge-${pin.landmarkId}`}
-                      aria-hidden="true"
-                      style={{ left: `${pin.xPercent}%`, top: `${pin.yPercent}%` }}
-                      className={`pointer-events-none absolute -translate-x-1/2 -translate-y-1/2 w-5 h-5 rounded-full border-2 border-white shadow-floating flex items-center justify-center text-[10px] font-mono-ref font-semibold leading-none ${
-                        isActivePin
-                          ? 'bg-potteries-brick text-white scale-110'
-                          : 'bg-[#1F4E5F] text-white'
-                      }`}
-                    >
-                      {idx + 1}
-                    </span>
-                  );
-                })}
-              </div>
+              <EraMapPlateStage
+                activeMapItem={activeMapItem}
+                activePlatePins={activePlatePins}
+                highlightedLandmarkId={highlightedLandmarkId}
+                activeMapHandoff={activeMapHandoff}
+                variant="drawer"
+                onJumpToMap={onJumpToMap}
+              />
 
               <div className="flex flex-wrap items-center gap-2">
                 {onJumpToMap && (
@@ -1320,6 +1179,13 @@ export default function TimelineTab({
                   </button>
                 )}
               </div>
+
+              <EraMapPlateNotices
+                isAlternatePlateWithoutPins={isAlternatePlateWithoutPins}
+                isHighlightedLandmarkUnpinned={isHighlightedLandmarkUnpinned}
+                highlightedLandmark={highlightedLandmark}
+                testIdPrefix="timeline-drawer"
+              />
 
               {activePlatePins.length > 0 && (
                 /* biome-ignore lint/a11y/useSemanticElements: mobile drawer landmark list uses ARIA group */

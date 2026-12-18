@@ -25,6 +25,7 @@ import {
   LOCAL_STORY_SUMMARIES,
   type WalkingAdventureId,
 } from './data/localStoriesIndex';
+import { GUIDED_TOUR_IDS } from './data/mapRegistry';
 import type { GalleryCategory, GalleryItem } from './data/types';
 import type { ArchiveSearchHit } from './utils/archiveSearch';
 import {
@@ -1009,26 +1010,38 @@ export default function App() {
     [commitUrlState, cancelPendingQueryHashUpdate, replaceUrlHash]
   );
 
+  const buildCleanTourLaunchMapParams = useCallback(
+    (currentMap: MapUrlParams, tourId?: string, tourStep = 1): MapUrlParams => {
+      const resolvedTourId =
+        tourId && (GUIDED_TOUR_IDS as readonly string[]).includes(tourId)
+          ? tourId
+          : GUIDED_TOUR_IDS[0];
+      return {
+        ...(currentMap.tileMode ? { tileMode: currentMap.tileMode } : {}),
+        tour: resolvedTourId,
+        tourStep,
+        trail: null,
+      };
+    },
+    []
+  );
+
   const handleStartGuidedWalk = useCallback(
     (tourId?: string) => {
       setHasNavigatedTab(true);
-      setAutoStartMapTour(!tourId);
+      setAutoStartMapTour(false);
       commitUrlState(
         {
           tab: 'map',
           img: null,
           item: null,
           q: null,
-          map: {
-            ...urlStateRef.current.map,
-            trail: null,
-            ...(tourId ? { tour: tourId, tourStep: 1 } : {}),
-          },
+          map: buildCleanTourLaunchMapParams(urlStateRef.current.map, tourId, 1),
         },
         'push'
       );
     },
-    [commitUrlState]
+    [commitUrlState, buildCleanTourLaunchMapParams]
   );
 
   const handleWalkTrailOnMap = useCallback(
@@ -1173,12 +1186,11 @@ export default function App() {
       }
 
       if (hit.tourId) {
-        const nextMap: MapUrlParams = {
-          ...urlStateRef.current.map,
-          tour: hit.tourId,
-          tourStep: hit.tourStep ?? 1,
-          trail: null,
-        };
+        const nextMap = buildCleanTourLaunchMapParams(
+          urlStateRef.current.map,
+          hit.tourId,
+          hit.tourStep ?? 1
+        );
         commitUrlState(
           {
             tab: 'map',
@@ -1291,6 +1303,8 @@ export default function App() {
           : null;
 
       const targetItemId = hit.focusTargetId ?? hit.id;
+      const isBoreholeHit = targetItemId.startsWith('bgs-borehole-');
+      const isStatutoryHeritageHit = targetItemId.startsWith('statutory-heritage-');
       setFocusRequestNonce((n) => n + 1);
       commitUrlState(
         {
@@ -1303,6 +1317,8 @@ export default function App() {
             ? {
                 map: {
                   ...urlStateRef.current.map,
+                  ...(isBoreholeHit ? { showBoreholes: true } : {}),
+                  ...(isStatutoryHeritageHit ? { showStatutoryHeritage: true } : {}),
                   trail: null,
                   tour: null,
                   tourStep: null,
@@ -1313,7 +1329,7 @@ export default function App() {
         'push'
       );
     },
-    [commitUrlState]
+    [commitUrlState, buildCleanTourLaunchMapParams]
   );
 
   const handleViewAllInSection = useCallback(

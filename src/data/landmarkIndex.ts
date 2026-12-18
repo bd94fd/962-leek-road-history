@@ -408,6 +408,10 @@ export const LANDMARK_INDEX: readonly LandmarkIndexEntry[] = [
     lat: 53.02414,
     lon: -2.15844,
     imageFile: 'commons_1979_stoniers_bus_ivy_house_bridge_7449824.jpg',
+    secondaryImageFiles: [
+      'commons_2018_ivy_house_lift_bridge_no11_5748194.jpg',
+      'commons_2014_ivy_house_bascule_bridge_4074871.jpg',
+    ],
   },
   {
     id: 'a5009-a52-bucknall-junction',
@@ -1269,6 +1273,7 @@ export const LANDMARK_INDEX: readonly LandmarkIndexEntry[] = [
       'potteries_1960s_bucknall_new_road_flats_2.jpg',
       'potteries_1960s_bucknall_new_road_flats_3.jpg',
       'potteries_1960s_bucknall_new_road_footbridge.jpg',
+      'commons_2025_hanley_railway_station_site.jpg',
     ],
   },
   {
@@ -1307,7 +1312,11 @@ export const LANDMARK_INDEX: readonly LandmarkIndexEntry[] = [
     lat: 53.00775,
     lon: -2.12677,
     imageFile: 'pasttrack_1964_adderley_green_bucknall_mineral_railway_38993.jpg',
-    secondaryImageFiles: ['pasttrack_1964_mineral_railway_hall_hill_drive_bridge_39174.jpg'],
+    secondaryImageFiles: [
+      'pasttrack_1964_mineral_railway_hall_hill_drive_bridge_39174.jpg',
+      'commons_2014_path_anchor_road_adderley_green_4068716.jpg',
+      'commons_2014_anchor_road_adderley_green_4068718.jpg',
+    ],
   },
   {
     id: 'bedford-street-locks-caldon-canal',
@@ -1390,6 +1399,7 @@ export const LANDMARK_INDEX: readonly LandmarkIndexEntry[] = [
       'commons_2024_arches_at_entrance_to_central_forest_park_7928064.jpg',
       'commons_2018_central_forest_park_5881539.jpg',
       'commons_2018_lake_in_central_forest_park_hanley_6727670.jpg',
+      'commons_1999_reclaimed_coal_spoil_heap_hanley_344864.jpg',
     ],
   },
   {
@@ -1413,6 +1423,8 @@ export const LANDMARK_INDEX: readonly LandmarkIndexEntry[] = [
     secondaryImageFiles: [
       'commons_2011_caldon_canal_north_of_bucknall_stoke_on_tr_2484121.jpg',
       'commons_2007_bagnall_road_milton_342027.jpg',
+      'pasttrack_1963_caldon_canal_botteslow_street_bridge_38377.jpg',
+      'pasttrack_1972_windsor_street_botteslow_street_17687.jpg',
     ],
   },
   {
@@ -1515,6 +1527,8 @@ export const LANDMARK_INDEX: readonly LandmarkIndexEntry[] = [
       'commons_2016_hanley_park_pavilion_geograph_5183531.jpg',
       'flickr_29333544505_mawson_plan_hanley_park.jpg',
       'flickr_8149094138_map_of_hanley_park.jpg',
+      'pasttrack_1963_caldon_canal_hanley_park_35801.jpg',
+      'bfa_1931_epw036108_hanley_park_caldon_canal.jpg',
     ],
   },
   {
@@ -1528,6 +1542,8 @@ export const LANDMARK_INDEX: readonly LandmarkIndexEntry[] = [
       'commons_2009_caldon_canal_near_joiner_s_square_in_stoke_6088528.jpg',
       'commons_2019_caldon_canal_near_joiner_s_square_stoke_on_6367562.jpg',
       'commons_2024_buildings_on_caldon_quay_7769308.jpg',
+      'pasttrack_1974_lichfield_street_joiners_square_17667.jpg',
+      'pasttrack_1900_1901_mouldmakers_joiners_square_16266.jpg',
     ],
   },
   {
@@ -1541,6 +1557,8 @@ export const LANDMARK_INDEX: readonly LandmarkIndexEntry[] = [
       'commons_2014_houses_off_dividy_road_4068692.jpg',
       'commons_2011_regeneration_bucknall_new_road_hanley_2455199.jpg',
       'commons_2018_allotments_by_the_caldon_canal_5748202.jpg',
+      'potteries_1960s_bucknall_new_road_clearance.jpg',
+      'pasttrack_1964_adderley_green_bucknall_mineral_railway_38993.jpg',
     ],
   },
   {
@@ -1568,7 +1586,11 @@ export const LANDMARK_INDEX: readonly LandmarkIndexEntry[] = [
     lat: 53.02836,
     lon: -2.1344,
     imageFile: 'commons_2009_bucknall_methodist_church_2449041.jpg',
-    secondaryImageFiles: ['commons_2007_bucknall_pentecostal_church_339402.jpg'],
+    secondaryImageFiles: [
+      'commons_2007_bucknall_pentecostal_church_339402.jpg',
+      'pasttrack_1964_ruxley_road_methodist_chapel_38934.jpg',
+      'pasttrack_1964_townsend_chapel_bucknall_38831.jpg',
+    ],
   },
   {
     id: 'milton-baptist-chapel',

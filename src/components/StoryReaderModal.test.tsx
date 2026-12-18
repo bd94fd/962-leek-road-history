@@ -228,4 +228,65 @@ describe('StoryReaderModal — Listen Together, Spot-It Stamp & Trail Navigation
       expect(btn.querySelector('div, p, h1, h2, h3, h4, section, article')).toBeNull();
     }
   });
+
+  it('Wave 55: renders Then & Now comparison buttons when linked, omits when unlinked, and forwards story.adventureId to onShowOnMap', async () => {
+    const user = userEvent.setup();
+    const onJumpToCompare = vi.fn();
+    const onShowOnMap = vi.fn();
+
+    // Pick a story whose landmarkId has a matching comparison pair (e.g. bucknall-railway-station / ivy-house-bridge)
+    const { ENRICHED_LOCAL_STORIES } = await import('../data/localStories');
+    const { COMPARISON_PAIR_ID_BY_LANDMARK } = await import('../data/comparisonPairsIndex');
+    const storyWithPair = ENRICHED_LOCAL_STORIES.find((s) =>
+      Boolean(COMPARISON_PAIR_ID_BY_LANDMARK[s.landmarkId])
+    );
+    const storyWithoutPair = ENRICHED_LOCAL_STORIES.find(
+      (s) => !COMPARISON_PAIR_ID_BY_LANDMARK[s.landmarkId]
+    );
+    expect(storyWithPair).toBeDefined();
+    expect(storyWithoutPair).toBeDefined();
+
+    if (!storyWithPair || !storyWithoutPair) return;
+
+    const { rerender } = render(
+      <StoryReaderModal
+        story={storyWithPair}
+        stories={[storyWithPair, storyWithoutPair]}
+        onNavigate={vi.fn()}
+        onClose={vi.fn()}
+        onShowOnMap={onShowOnMap}
+        onSelectImage={vi.fn()}
+        onJumpToCompare={onJumpToCompare}
+      />
+    );
+
+    const compareContainer = screen.getByTestId('story-reader-compare-actions');
+    const compareButtons = Array.from(compareContainer.querySelectorAll('button'));
+    expect(compareButtons.length).toBeGreaterThanOrEqual(1);
+    for (const btn of compareButtons) {
+      expect(btn.querySelector('div, p, h1, h2, h3, h4, section, article')).toBeNull();
+    }
+    await user.click(compareButtons[0]);
+    expect(onJumpToCompare).toHaveBeenCalledWith(
+      COMPARISON_PAIR_ID_BY_LANDMARK[storyWithPair.landmarkId]
+    );
+
+    // Show on Map forwards story.adventureId
+    await user.click(screen.getByRole('button', { name: /Show on Map/i }));
+    expect(onShowOnMap).toHaveBeenCalledWith(storyWithPair.landmarkId, storyWithPair.adventureId);
+
+    // Story without comparison pair hides Then & Now buttons
+    rerender(
+      <StoryReaderModal
+        story={storyWithoutPair}
+        stories={[storyWithPair, storyWithoutPair]}
+        onNavigate={vi.fn()}
+        onClose={vi.fn()}
+        onShowOnMap={onShowOnMap}
+        onSelectImage={vi.fn()}
+        onJumpToCompare={onJumpToCompare}
+      />
+    );
+    expect(screen.queryByTestId('story-reader-compare-actions')).toBeNull();
+  });
 });
