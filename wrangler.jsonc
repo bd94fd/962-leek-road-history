@@ -1,0 +1,8 @@
+{
+  // Minimal static-asset configuration for Cloudflare Workers Builds / Pages previews
+  "name": "962-leek-road-history",
+  "compatibility_date": "2026-04-01",
+  "assets": {
+    "directory": "./dist"
+  }
+}

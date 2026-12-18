@@ -1,0 +1,176 @@
+import { X } from 'lucide-react';
+import { Suspense } from 'react';
+import type { GalleryItem } from '../data/types';
+import { createRetryableLazy } from '../utils/retryableLazy';
+import { TabErrorBoundary } from './TabErrorBoundary';
+
+const savedCollectionDrawerLazy = createRetryableLazy(() => import('./SavedCollectionDrawer'));
+const lightboxLazy = createRetryableLazy(() => import('./LightboxModal'));
+const storyReaderLazy = createRetryableLazy(() => import('./StoryReaderModal'));
+
+interface RetryHandle {
+  retry: () => void;
+}
+
+function ModalLoadingFallback({ label, onClose }: { label: string; onClose: () => void }) {
+  return (
+    <div
+      role="status"
+      aria-live="polite"
+      data-testid="modal-loading-fallback"
+      className="print-hidden fixed inset-0 z-50 flex items-center justify-center bg-ink-primary/60 backdrop-blur-xs p-4"
+    >
+      <div className="bg-white rounded-2xl border border-border-hairline shadow-modal px-5 py-4 flex items-center gap-4 max-w-sm w-full">
+        <span
+          aria-hidden="true"
+          className="w-5 h-5 rounded-full border-2 border-border-hairline border-t-potteries-brick animate-spin motion-reduce:animate-none shrink-0"
+        />
+        <span className="text-sm font-medium text-ink-primary flex-1">{label}</span>
+        <button
+          type="button"
+          onClick={onClose}
+          aria-label="Close loading overlay"
+          className="inline-flex items-center justify-center w-8 h-8 rounded-lg text-ink-secondary hover:text-ink-primary hover:bg-paper-bg cursor-pointer shrink-0"
+        >
+          <X className="w-4 h-4" aria-hidden="true" />
+        </button>
+      </div>
+    </div>
+  );
+}
+
+export interface AppModalsProps {
+  lazyRetryTick: number;
+  onRetryLazy: (handle: RetryHandle) => void;
+  storyReaderState: { storyId: string; storyIds: readonly string[] } | null;
+  onNavigateStoryReaderId: (storyId: string) => void;
+  onCloseStoryReader: () => void;
+  onJumpToMapLandmark: (landmarkId: string) => void;
+  openLightbox: (item: GalleryItem, items?: GalleryItem[]) => void;
+  collectionDrawerOpen: boolean;
+  onCloseCollectionDrawer: () => void;
+  sharedColParam: string | null;
+  onDismissSharedCollectionPreview: () => void;
+  onInvalidSharedCol: () => void;
+  onJumpToSavedPlate: (item: GalleryItem, items?: GalleryItem[]) => void;
+  onJumpToCompare: (pairId: string) => void;
+  onJumpToSavedSource: (sourceId: string) => void;
+  lightboxState: { item: GalleryItem; items?: GalleryItem[] } | null;
+  onNavigateLightbox: (item: GalleryItem) => void;
+  onCloseLightbox: () => void;
+  onLightboxViewOnMap: (landmarkId: string) => void;
+  onLightboxCompare: (pairId: string) => void;
+}
+
+export default function AppModals({
+  lazyRetryTick,
+  onRetryLazy,
+  storyReaderState,
+  onNavigateStoryReaderId,
+  onCloseStoryReader,
+  onJumpToMapLandmark,
+  openLightbox,
+  collectionDrawerOpen,
+  onCloseCollectionDrawer,
+  sharedColParam,
+  onDismissSharedCollectionPreview,
+  onInvalidSharedCol,
+  onJumpToSavedPlate,
+  onJumpToCompare,
+  onJumpToSavedSource,
+  lightboxState,
+  onNavigateLightbox,
+  onCloseLightbox,
+  onLightboxViewOnMap,
+  onLightboxCompare,
+}: AppModalsProps) {
+  const SavedCollectionDrawer = savedCollectionDrawerLazy.getComponent();
+  const LightboxModal = lightboxLazy.getComponent();
+  const StoryReaderModal = storyReaderLazy.getComponent();
+
+  return (
+    <>
+      {storyReaderState && (
+        <TabErrorBoundary
+          resetKey={storyReaderState.storyId}
+          title="Could not open this story"
+          retryLabel="Retry story"
+          onRetry={() => onRetryLazy(storyReaderLazy)}
+          onClose={onCloseStoryReader}
+        >
+          <Suspense
+            key={`story-${lazyRetryTick}`}
+            fallback={<ModalLoadingFallback label="Loading story…" onClose={onCloseStoryReader} />}
+          >
+            <StoryReaderModal
+              storyId={storyReaderState.storyId}
+              storyIds={storyReaderState.storyIds}
+              onNavigateId={onNavigateStoryReaderId}
+              onClose={onCloseStoryReader}
+              onShowOnMap={onJumpToMapLandmark}
+              onSelectImage={openLightbox}
+              isLightboxOpen={Boolean(lightboxState)}
+            />
+          </Suspense>
+        </TabErrorBoundary>
+      )}
+
+      {collectionDrawerOpen && (
+        <TabErrorBoundary
+          resetKey={`saved-collection-${sharedColParam ?? 'local'}`}
+          title="Could not open saved collection"
+          retryLabel="Retry saved collection"
+          onRetry={() => onRetryLazy(savedCollectionDrawerLazy)}
+          onClose={onCloseCollectionDrawer}
+        >
+          <Suspense
+            key={`saved-collection-${lazyRetryTick}`}
+            fallback={
+              <ModalLoadingFallback
+                label="Loading saved collection…"
+                onClose={onCloseCollectionDrawer}
+              />
+            }
+          >
+            <SavedCollectionDrawer
+              open={collectionDrawerOpen}
+              onClose={onCloseCollectionDrawer}
+              sharedColParam={sharedColParam}
+              onDismissSharedPreview={onDismissSharedCollectionPreview}
+              onInvalidSharedCol={onInvalidSharedCol}
+              onJumpToPlate={onJumpToSavedPlate}
+              onJumpToComparison={onJumpToCompare}
+              onJumpToSource={onJumpToSavedSource}
+            />
+          </Suspense>
+        </TabErrorBoundary>
+      )}
+
+      {lightboxState && (
+        <TabErrorBoundary
+          resetKey={lightboxState.item.file}
+          title="Could not open this archival plate"
+          retryLabel="Retry plate"
+          onRetry={() => onRetryLazy(lightboxLazy)}
+          onClose={onCloseLightbox}
+        >
+          <Suspense
+            key={`lightbox-${lazyRetryTick}`}
+            fallback={
+              <ModalLoadingFallback label="Loading archival plate…" onClose={onCloseLightbox} />
+            }
+          >
+            <LightboxModal
+              item={lightboxState.item}
+              items={lightboxState.items}
+              onNavigate={onNavigateLightbox}
+              onClose={onCloseLightbox}
+              onViewOnMap={onLightboxViewOnMap}
+              onCompare={onLightboxCompare}
+            />
+          </Suspense>
+        </TabErrorBoundary>
+      )}
+    </>
+  );
+}

@@ -58,6 +58,13 @@ describe('Wave 25 — Historical Sync #7 & CI/CD Hardening', () => {
       'utf8'
     );
     expect(workflow).not.toContain('name: cloudflare-pages-dist');
+    expect(workflow).toContain('check-credentials:');
+    expect(workflow).toContain('timeout-minutes: 5');
+    expect(workflow).toContain("if: needs.check-credentials.outputs.configured == 'true'");
+    expect(workflow).toContain('needs: [check-credentials, build]');
+    expect(workflow).toContain(
+      "if: needs.check-credentials.outputs.configured == 'true' && needs.build.result == 'success'"
+    );
     expect(workflow).toContain('bundle_artifact_name:');
     expect(workflow).toContain('retention-days: 14');
     expect(workflow).toMatch(/name:\s*\$\{\{\s*needs\.build\.outputs\.bundle_artifact_name\s*\}\}/);

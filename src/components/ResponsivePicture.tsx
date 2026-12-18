@@ -5,7 +5,7 @@ import {
   useContext,
 } from 'react';
 import type { ImageVariant } from '../data/types';
-import { PrintModeContext } from './CitationList';
+import { PrintModeContext } from './PrintModeContext';
 
 export type PictureMode = 'thumbnail' | 'responsive' | 'display' | 'full';
 

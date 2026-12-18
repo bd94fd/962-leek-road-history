@@ -11,13 +11,13 @@ import {
 import { Suspense, useCallback, useEffect, useMemo, useReducer, useRef, useState } from 'react';
 import { AccessibleTabList } from './components/AccessibleTabList';
 import { ArchiveSearch } from './components/ArchiveSearch';
-import { AudioTourMiniPlayer } from './components/AudioTourMiniPlayer';
 import ExploreTab from './components/ExploreTab';
 import { OfflineStatusBanner } from './components/OfflineStatusBanner';
 import { PrintModeContext } from './components/PrintModeContext';
 import { SourceNavigationContext } from './components/SourceNavigationContext';
 import { TabErrorBoundary } from './components/TabErrorBoundary';
-import { AudioTourProvider } from './contexts/AudioTourContext';
+import { AudioTourShellProvider } from './contexts/AudioTourShellProvider';
+import { useAudioTourOptional } from './contexts/audioTourTypes';
 import { GALLERY_COUNT, SOURCES_COUNT } from './data/landingData';
 import {
   getStorySummariesForAdventure,
@@ -36,7 +36,6 @@ import {
   type HashChecklistStatus,
   type HashDiagnostic,
   type HashEra,
-  type HashGalleryEra,
   type HashGallerySort,
   type HashGalleryViewMode,
   type HashImageCompareMode,
@@ -45,12 +44,8 @@ import {
   type HashResidentEra,
   type HashSortDir,
   type HashSourceTier,
-  type HashTimelineEra,
   type HashWalkProximity,
   type HouseSubTabId,
-  isDecadeCompatibleWithEra,
-  isHashGalleryEra,
-  isHashTimelineEra,
   isHouseTab,
   isLandmarkHash,
   type MapUrlParams,
@@ -59,59 +54,25 @@ import {
   type TabId,
 } from './utils/hashState';
 import { isEditableTarget, isGlobalSearchShortcut } from './utils/keyboardShortcuts';
-import { loadAllSources } from './utils/lazySources';
 import { prefersReducedMotion } from './utils/motion';
-import { useOnlineStatus } from './utils/offlineTrails';
+import { useOnlineStatus } from './utils/onlineStatus';
 import { getSourceRecordId } from './utils/recordIds';
 import { createRetryableLazy } from './utils/retryableLazy';
-import { useSavedCollection } from './utils/savedCollection';
+import { useSavedCollectionCount } from './utils/savedCollectionCount';
 
-const loadHouseSubNav = () => import('./components/HouseSubNav');
-const loadSavedCollectionDrawer = () => import('./components/SavedCollectionDrawer');
-const loadPrintDossierView = () => import('./components/PrintDossierView');
-const loadLightboxModal = () => import('./components/LightboxModal');
-const loadStoryReaderModal = () => import('./components/StoryReaderModal');
-const loadOverviewTab = () => import('./components/OverviewTab');
-const loadTimelineTab = () => import('./components/TimelineTab');
-const loadTerraceTab = () => import('./components/TerraceTab');
-const loadResidentsTab = () => import('./components/ResidentsTab');
-const loadPricesTab = () => import('./components/PricesTab');
-const loadGalleryView = () => import('./components/GalleryView');
+const loadAudioTourMiniPlayer = () => import('./components/AudioTourMiniPlayer');
+const loadSecondaryTabPanels = () => import('./components/SecondaryTabPanels');
+const loadAppModals = () => import('./components/AppModals');
 const loadHistoricMapTab = () => import('./components/HistoricMapTab');
-const loadHistoricMapPrintSummary = () => import('./components/HistoricMapPrintSummary');
+const loadPrintDossierView = () => import('./components/PrintDossierView');
 const loadTrailPrintSheet = () => import('./components/TrailPrintSheet');
-const loadChecklistTab = () => import('./components/ChecklistTab');
-const loadSourcesTab = () => import('./components/SourcesTab');
 
-const PRINT_TAB_LOADERS = [
-  loadPrintDossierView,
-  loadOverviewTab,
-  loadTimelineTab,
-  loadTerraceTab,
-  loadResidentsTab,
-  loadPricesTab,
-  loadGalleryView,
-  loadHistoricMapPrintSummary,
-  loadChecklistTab,
-  loadSourcesTab,
-] as const;
-
-const houseSubNavLazy = createRetryableLazy(loadHouseSubNav);
-const savedCollectionDrawerLazy = createRetryableLazy(loadSavedCollectionDrawer);
-const printDossierViewLazy = createRetryableLazy(loadPrintDossierView);
-const lightboxLazy = createRetryableLazy(loadLightboxModal);
-const storyReaderLazy = createRetryableLazy(loadStoryReaderModal);
-const overviewLazy = createRetryableLazy(loadOverviewTab);
-const timelineLazy = createRetryableLazy(loadTimelineTab);
-const terraceLazy = createRetryableLazy(loadTerraceTab);
-const residentsLazy = createRetryableLazy(loadResidentsTab);
-const pricesLazy = createRetryableLazy(loadPricesTab);
-const galleryLazy = createRetryableLazy(loadGalleryView);
+const audioTourMiniPlayerLazy = createRetryableLazy(loadAudioTourMiniPlayer);
+const secondaryTabPanelsLazy = createRetryableLazy(loadSecondaryTabPanels);
+const appModalsLazy = createRetryableLazy(loadAppModals);
 const historicMapLazy = createRetryableLazy(loadHistoricMapTab);
-const historicMapPrintLazy = createRetryableLazy(loadHistoricMapPrintSummary);
+const printDossierViewLazy = createRetryableLazy(loadPrintDossierView);
 const trailPrintLazy = createRetryableLazy(loadTrailPrintSheet);
-const checklistLazy = createRetryableLazy(loadChecklistTab);
-const sourcesLazy = createRetryableLazy(loadSourcesTab);
 
 const PRIMARY_TABS: {
   id: PrimaryNavId;
@@ -206,33 +167,6 @@ function describeHashDiagnostics(diagnostics: HashDiagnostic[]): string {
   }
 }
 
-function ModalLoadingFallback({ label, onClose }: { label: string; onClose: () => void }) {
-  return (
-    <div
-      role="status"
-      aria-live="polite"
-      data-testid="modal-loading-fallback"
-      className="print-hidden fixed inset-0 z-50 flex items-center justify-center bg-ink-primary/60 backdrop-blur-xs p-4"
-    >
-      <div className="bg-white rounded-2xl border border-border-hairline shadow-modal px-5 py-4 flex items-center gap-4 max-w-sm w-full">
-        <span
-          aria-hidden="true"
-          className="w-5 h-5 rounded-full border-2 border-border-hairline border-t-potteries-brick animate-spin motion-reduce:animate-none shrink-0"
-        />
-        <span className="text-sm font-medium text-ink-primary flex-1">{label}</span>
-        <button
-          type="button"
-          onClick={onClose}
-          aria-label="Close loading overlay"
-          className="inline-flex items-center justify-center w-8 h-8 rounded-lg text-ink-secondary hover:text-ink-primary hover:bg-paper-bg cursor-pointer shrink-0"
-        >
-          <X className="w-4 h-4" aria-hidden="true" />
-        </button>
-      </div>
-    </div>
-  );
-}
-
 function TabLoadingFallback() {
   return (
     <div
@@ -253,7 +187,7 @@ function TabLoadingFallback() {
   );
 }
 
-interface CanonicalUrlState {
+export interface CanonicalUrlState {
   tab: TabId;
   cat: 'All' | GalleryCategory;
   img: string | null;
@@ -335,6 +269,25 @@ function urlStateReducer(_prev: CanonicalUrlState, action: UrlStateAction): Cano
   return action.state;
 }
 
+function AudioTourMiniPlayerHost({
+  hidden,
+  onOpenStory,
+}: {
+  hidden: boolean;
+  onOpenStory: (storyId: string, queueStoryIds: readonly string[]) => void;
+}) {
+  const audioTour = useAudioTourOptional();
+  if (hidden || !audioTour?.activeStory || !audioTour.isPlaying) {
+    return null;
+  }
+  const AudioTourMiniPlayer = audioTourMiniPlayerLazy.getComponent();
+  return (
+    <Suspense fallback={null}>
+      <AudioTourMiniPlayer onOpenStory={onOpenStory} />
+    </Suspense>
+  );
+}
+
 export default function App() {
   const initialParse = useMemo(() => {
     if (typeof window === 'undefined') {
@@ -363,39 +316,14 @@ export default function App() {
 
   const {
     tab: activeTab,
-    cat: galleryCategory,
-    compare: galleryComparePairId,
-    cmode: galleryCompareMode,
-    cb: galleryCompareBeforeIdx,
-    ca: galleryCompareAfterIdx,
-    gview: galleryViewMode,
     col: sharedColParam,
-    sort: gallerySort,
-    lic: galleryLicence,
-    geo: galleryGeoOnly,
-    decade: galleryDecade,
-    source: gallerySource,
-    gallerySaved,
-    sourceTier,
-    sourceRepo,
-    sourceSaved,
-    sourcePage,
-    checklistStatus,
-    checklistQueue,
-    checklistParish,
-    checklistRepo,
-    residentEra,
-    priceSort,
-    priceDir,
-    era: rawEra,
     trail: exploreTrail,
     walk: exploreWalk,
     map: mapParams,
-    bay: selectedBay,
     item: focusedItemId,
     q: sectionQuery,
   } = urlState;
-  const { totalCount: savedCollectionCount } = useSavedCollection();
+  const savedCollectionCount = useSavedCollectionCount();
   const [collectionDrawerOpen, setCollectionDrawerOpen] = useState(() =>
     Boolean(initialUrlState.col)
   );
@@ -406,8 +334,6 @@ export default function App() {
       setCollectionDrawerOpen(false);
     }
   }, [sharedColParam]);
-  const timelineEra: HashTimelineEra = isHashTimelineEra(rawEra) ? rawEra : 'All';
-  const galleryEra: HashGalleryEra = isHashGalleryEra(rawEra) ? rawEra : 'All';
   const activeMapTrailId: WalkingAdventureId | null = mapParams.trail ?? null;
 
   const [hasNavigatedTab, setHasNavigatedTab] = useState(false);
@@ -456,22 +382,11 @@ export default function App() {
     setLazyRetryTick((n) => n + 1);
   }, []);
 
-  const HouseSubNav = houseSubNavLazy.getComponent();
-  const SavedCollectionDrawer = savedCollectionDrawerLazy.getComponent();
-  const PrintDossierView = printDossierViewLazy.getComponent();
-  const LightboxModal = lightboxLazy.getComponent();
-  const StoryReaderModal = storyReaderLazy.getComponent();
-  const OverviewTab = overviewLazy.getComponent();
-  const TimelineTab = timelineLazy.getComponent();
-  const TerraceTab = terraceLazy.getComponent();
-  const ResidentsTab = residentsLazy.getComponent();
-  const PricesTab = pricesLazy.getComponent();
-  const GalleryView = galleryLazy.getComponent();
+  const SecondaryTabPanels = secondaryTabPanelsLazy.getComponent();
+  const AppModals = appModalsLazy.getComponent();
   const HistoricMapTab = historicMapLazy.getComponent();
-  const HistoricMapPrintSummary = historicMapPrintLazy.getComponent();
+  const PrintDossierView = printDossierViewLazy.getComponent();
   const TrailPrintSheet = trailPrintLazy.getComponent();
-  const ChecklistTab = checklistLazy.getComponent();
-  const SourcesTab = sourcesLazy.getComponent();
 
   const isMountedRef = useRef(true);
   const topRef = useRef<HTMLDivElement | null>(null);
@@ -598,12 +513,12 @@ export default function App() {
         setLightboxState(null);
         return;
       }
-      import('./data/galleryData')
-        .then(({ GALLERY_BY_FILE, GALLERY_ITEMS }) => {
+      import('./utils/deepLinkResolvers')
+        .then(({ loadDeepLinkImage }) => loadDeepLinkImage(imgFile))
+        .then((result) => {
           if (deepLinkRequestRef.current !== requestId) return;
-          const found = GALLERY_BY_FILE.get(imgFile);
-          if (found) {
-            setLightboxState({ item: found, items: GALLERY_ITEMS });
+          if (result) {
+            setLightboxState(result);
           } else {
             setLightboxState(null);
             if (urlStateRef.current.img === imgFile) {
@@ -645,11 +560,11 @@ export default function App() {
         setStoryReaderState(quick);
         return;
       }
-      import('./data/localStories')
-        .then(({ ENRICHED_LOCAL_STORIES }) => {
+      import('./utils/deepLinkResolvers')
+        .then(({ loadDeepLinkStoryFallback }) => loadDeepLinkStoryFallback(storyId, ALL_STORY_IDS))
+        .then((result) => {
           if (storyDeepLinkRequestRef.current !== requestId) return;
-          const found = ENRICHED_LOCAL_STORIES.find((s) => s.id === storyId);
-          if (!found) {
+          if (!result) {
             setStoryReaderState(null);
             if (urlStateRef.current.story === storyId) {
               commitUrlState({ story: null }, 'replace');
@@ -661,13 +576,7 @@ export default function App() {
             });
             return;
           }
-          const trailIds = ENRICHED_LOCAL_STORIES.filter(
-            (s) => s.adventureId === found.adventureId
-          ).map((s) => s.id);
-          setStoryReaderState({
-            storyId: found.id,
-            storyIds: trailIds.length > 0 ? trailIds : ALL_STORY_IDS,
-          });
+          setStoryReaderState(result);
         })
         .catch(() => {
           if (storyDeepLinkRequestRef.current !== requestId) return;
@@ -689,10 +598,10 @@ export default function App() {
     (compareId: string | null | undefined) => {
       const requestId = ++compareDeepLinkRequestRef.current;
       if (!compareId) return;
-      import('./data/comparisonPairs')
-        .then(({ COMPARISON_PAIRS }) => {
+      import('./utils/deepLinkResolvers')
+        .then(({ hasDeepLinkComparePair }) => hasDeepLinkComparePair(compareId))
+        .then((exists) => {
           if (compareDeepLinkRequestRef.current !== requestId) return;
-          const exists = COMPARISON_PAIRS.some((pair) => pair.id === compareId);
           if (!exists && urlStateRef.current.compare === compareId) {
             commitUrlState({ compare: null }, 'replace');
             setRouteNotice({
@@ -787,10 +696,14 @@ export default function App() {
   useEffect(() => {
     const handleBeforePrint = () => {
       if (!printTrailIdRef.current) {
-        for (const loader of PRINT_TAB_LOADERS) {
-          loader().catch(() => {});
-        }
-        loadAllSources().catch(() => {});
+        import('./components/tabLoaders')
+          .then(({ PRINT_TAB_LOADERS }) => {
+            for (const loader of PRINT_TAB_LOADERS) {
+              loader().catch(() => {});
+            }
+          })
+          .catch(() => {});
+        import('./utils/lazySources').then((m) => m.loadAllSources()).catch(() => {});
       }
       setIsPrinting(true);
     };
@@ -823,126 +736,30 @@ export default function App() {
     };
   }, []);
 
-  const waitForPrintSectionsReady = useCallback(async (expectedSections = 9) => {
-    await new Promise<void>((resolve) => {
-      const deadline = Date.now() + 15000;
-      const check = () => {
-        if (!isMountedRef.current) {
-          resolve();
-          return;
-        }
-        const sections = document.querySelectorAll('.print-section').length;
-        const fallbacks = document.querySelectorAll('[data-testid="tab-loading-fallback"]').length;
-        if ((sections >= expectedSections && fallbacks === 0) || Date.now() >= deadline) {
-          resolve();
-          return;
-        }
-        if (typeof window !== 'undefined' && typeof window.requestAnimationFrame === 'function') {
-          window.requestAnimationFrame(check);
-        } else {
-          setTimeout(check, 16);
-        }
-      };
-      if (typeof window !== 'undefined' && typeof window.requestAnimationFrame === 'function') {
-        window.requestAnimationFrame(check);
-      } else {
-        setTimeout(check, 16);
-      }
-    });
-
-    if (!isMountedRef.current) return;
-
-    const images = Array.from(document.querySelectorAll<HTMLImageElement>('.print-section img'));
-    if (images.length === 0) return;
-
-    const imageTimeoutMs = 2500;
-    const waitForImage = (img: HTMLImageElement): Promise<void> => {
-      const decodeImage = (): Promise<void> => {
-        if (typeof img.decode === 'function') {
-          return img.decode().catch(() => {});
-        }
-        return Promise.resolve();
-      };
-
-      if (img.complete) {
-        return decodeImage();
-      }
-
-      return new Promise<void>((resolve) => {
-        const settle = () => {
-          img.removeEventListener('load', settle);
-          img.removeEventListener('error', settle);
-          void decodeImage().finally(resolve);
-        };
-        img.addEventListener('load', settle, { once: true });
-        img.addEventListener('error', settle, { once: true });
-      });
-    };
-
-    let timeoutId: ReturnType<typeof setTimeout> | undefined;
-    try {
-      await Promise.race([
-        Promise.allSettled(images.map(waitForImage)),
-        new Promise<void>((resolve) => {
-          timeoutId = setTimeout(resolve, imageTimeoutMs);
-        }),
-      ]);
-    } finally {
-      if (timeoutId !== undefined) {
-        clearTimeout(timeoutId);
-      }
-    }
-  }, []);
-
   const handlePrintDossier = useCallback(async () => {
     if (isPreparingPrint) return;
     setPrintError(null);
     setIsPreparingPrint(true);
     try {
-      const settled = await Promise.allSettled(PRINT_TAB_LOADERS.map((loader) => loader()));
-      if (!isMountedRef.current) return;
-      if (settled.some((result) => result.status === 'rejected')) {
-        setIsPrinting(false);
-        setPrintError({
-          message: 'Some printable dossier sections could not be loaded. Please try again.',
-          retry: () => {
-            void handlePrintDossier();
-          },
-        });
-        return;
-      }
-      printTrailIdRef.current = null;
-      setPrintTrailId(null);
-      setIsPrinting(true);
-      await waitForPrintSectionsReady(9);
-      if (!isMountedRef.current) return;
-      try {
-        window.print();
-      } catch {
-        setIsPrinting(false);
-        setPrintError({
-          message: 'Your browser could not open the print dialog. Please try again.',
-          retry: () => {
-            void handlePrintDossier();
-          },
-        });
-      }
-    } catch {
-      if (isMountedRef.current) {
-        setIsPrinting(false);
-        setPrintError({
-          message: 'Unable to prepare the printable dossier. Please try again.',
-          retry: () => {
-            void handlePrintDossier();
-          },
-        });
-      }
+      const { runPrintDossier } = await import('./utils/printWorkflow');
+      await runPrintDossier({
+        isMounted: () => isMountedRef.current,
+        clearPrintTrailId: () => {
+          printTrailIdRef.current = null;
+          setPrintTrailId(null);
+        },
+        setIsPrinting,
+        setPrintError,
+        onRetry: () => {
+          void handlePrintDossier();
+        },
+      });
     } finally {
       if (isMountedRef.current) {
         setIsPreparingPrint(false);
       }
     }
-  }, [isPreparingPrint, waitForPrintSectionsReady]);
+  }, [isPreparingPrint]);
 
   const handlePrintTrail = useCallback(
     async (adventureId: WalkingAdventureId) => {
@@ -950,45 +767,28 @@ export default function App() {
       setPrintError(null);
       setIsPreparingPrint(true);
       try {
-        await loadTrailPrintSheet();
-        if (!isMountedRef.current) return;
-        printTrailIdRef.current = adventureId;
-        setPrintTrailId(adventureId);
-        setIsPrinting(true);
-        await waitForPrintSectionsReady(1);
-        if (!isMountedRef.current) return;
-        try {
-          window.print();
-        } catch {
-          printTrailIdRef.current = null;
-          setIsPrinting(false);
-          setPrintTrailId(null);
-          setPrintError({
-            message: 'Your browser could not open the print dialog for this trail sheet.',
-            retry: () => {
-              void handlePrintTrail(adventureId);
-            },
-          });
-        }
-      } catch {
-        if (isMountedRef.current) {
-          printTrailIdRef.current = null;
-          setIsPrinting(false);
-          setPrintTrailId(null);
-          setPrintError({
-            message: 'Unable to load the printable trail sheet. Please try again.',
-            retry: () => {
-              void handlePrintTrail(adventureId);
-            },
-          });
-        }
+        const { runPrintTrail } = await import('./utils/printWorkflow');
+        await runPrintTrail({
+          adventureId,
+          loadTrailPrintSheet,
+          isMounted: () => isMountedRef.current,
+          setPrintTrailId: (id) => {
+            printTrailIdRef.current = id;
+            setPrintTrailId(id);
+          },
+          setIsPrinting,
+          setPrintError,
+          onRetry: () => {
+            void handlePrintTrail(adventureId);
+          },
+        });
       } finally {
         if (isMountedRef.current) {
           setIsPreparingPrint(false);
         }
       }
     },
-    [isPreparingPrint, waitForPrintSectionsReady]
+    [isPreparingPrint]
   );
 
   // Sync CSS custom property --sticky-nav-height with sticky navigation bar height (WCAG 2.4.11)
@@ -1556,104 +1356,6 @@ export default function App() {
     topRef.current?.focus({ preventScroll: true });
   }, []);
 
-  const handleGalleryCategoryChange = useCallback(
-    (cat: 'All' | GalleryCategory) => {
-      commitUrlState(
-        {
-          cat,
-          img: lightboxState?.item.file ?? null,
-        },
-        'push'
-      );
-    },
-    [lightboxState, commitUrlState]
-  );
-
-  const handleGalleryCompareChange = useCallback(
-    (pairId: string | null) => {
-      commitUrlState(
-        {
-          compare: pairId,
-          cmode: pairId ? urlStateRef.current.cmode : 'wipe',
-          cb: 0,
-          ca: 0,
-          img: lightboxState?.item.file ?? null,
-        },
-        'push'
-      );
-    },
-    [lightboxState, commitUrlState]
-  );
-
-  const handleGalleryCompareModeChange = useCallback(
-    (cmode: HashImageCompareMode) => {
-      commitUrlState(
-        {
-          cmode,
-          img: lightboxState?.item.file ?? null,
-        },
-        'replace'
-      );
-    },
-    [lightboxState, commitUrlState]
-  );
-
-  const handleGalleryCompareBeforeIndexChange = useCallback(
-    (cb: number) => {
-      commitUrlState(
-        {
-          cb: Math.max(0, Math.floor(cb)),
-          img: lightboxState?.item.file ?? null,
-        },
-        'replace'
-      );
-    },
-    [lightboxState, commitUrlState]
-  );
-
-  const handleGalleryCompareAfterIndexChange = useCallback(
-    (ca: number) => {
-      commitUrlState(
-        {
-          ca: Math.max(0, Math.floor(ca)),
-          img: lightboxState?.item.file ?? null,
-        },
-        'replace'
-      );
-    },
-    [lightboxState, commitUrlState]
-  );
-
-  const handleGalleryViewModeChange = useCallback(
-    (gview: HashGalleryViewMode) => {
-      commitUrlState(
-        {
-          gview,
-          img: lightboxState?.item.file ?? null,
-        },
-        'push'
-      );
-    },
-    [lightboxState, commitUrlState]
-  );
-
-  const handleSwitchGalleryViewMode = useCallback(
-    (gview: HashGalleryViewMode) => {
-      commitUrlState(
-        {
-          compare: null,
-          cmode: 'wipe',
-          cb: 0,
-          ca: 0,
-          gview,
-          img: lightboxState?.item.file ?? null,
-        },
-        'push'
-      );
-    },
-    [lightboxState, commitUrlState]
-  );
-
   const handleCloseCollectionDrawer = useCallback(() => {
     setCollectionDrawerOpen(false);
     if (urlStateRef.current.col) {
@@ -1721,196 +1423,6 @@ export default function App() {
     [commitUrlState]
   );
 
-  const handleGallerySavedOnlyChange = useCallback(
-    (saved: boolean) => {
-      commitUrlState(
-        {
-          gallerySaved: saved,
-          img: lightboxState?.item.file ?? null,
-        },
-        'replace'
-      );
-    },
-    [lightboxState, commitUrlState]
-  );
-
-  const handleSourceTierChange = useCallback(
-    (tier: HashSourceTier) => {
-      commitUrlState({ sourceTier: tier, sourcePage: 1 }, 'replace');
-    },
-    [commitUrlState]
-  );
-
-  const handleSourceRepoChange = useCallback(
-    (repo: string | null) => {
-      commitUrlState({ sourceRepo: repo, sourcePage: 1 }, 'replace');
-    },
-    [commitUrlState]
-  );
-
-  const handleSourceSavedChange = useCallback(
-    (saved: boolean) => {
-      commitUrlState({ sourceSaved: saved, sourcePage: 1 }, 'replace');
-    },
-    [commitUrlState]
-  );
-
-  const handleSourcePageChange = useCallback(
-    (page: number) => {
-      commitUrlState({ sourcePage: Math.max(1, Math.floor(page)) }, 'replace');
-    },
-    [commitUrlState]
-  );
-
-  const handleChecklistStatusChange = useCallback(
-    (status: HashChecklistStatus) => {
-      commitUrlState({ checklistStatus: status }, 'replace');
-    },
-    [commitUrlState]
-  );
-
-  const handleChecklistQueueChange = useCallback(
-    (queue: HashChecklistQueue) => {
-      commitUrlState({ checklistQueue: queue }, 'replace');
-    },
-    [commitUrlState]
-  );
-
-  const handleChecklistParishChange = useCallback(
-    (parish: string | null) => {
-      commitUrlState({ checklistParish: parish }, 'replace');
-    },
-    [commitUrlState]
-  );
-
-  const handleChecklistRepoChange = useCallback(
-    (repo: string | null) => {
-      commitUrlState({ checklistRepo: repo }, 'replace');
-    },
-    [commitUrlState]
-  );
-
-  const handleResidentEraChange = useCallback(
-    (era: HashResidentEra) => {
-      commitUrlState({ residentEra: era }, 'replace');
-    },
-    [commitUrlState]
-  );
-
-  const handlePriceSortChange = useCallback(
-    (key: HashPriceSort, dir: HashSortDir) => {
-      commitUrlState({ priceSort: key, priceDir: dir }, 'replace');
-    },
-    [commitUrlState]
-  );
-
-  const handleGallerySortChange = useCallback(
-    (sort: HashGallerySort) => {
-      commitUrlState(
-        {
-          sort,
-          img: lightboxState?.item.file ?? null,
-        },
-        'replace'
-      );
-    },
-    [lightboxState, commitUrlState]
-  );
-
-  const handleGalleryLicenceChange = useCallback(
-    (lic: HashLicenceTier) => {
-      commitUrlState(
-        {
-          lic,
-          img: lightboxState?.item.file ?? null,
-        },
-        'replace'
-      );
-    },
-    [lightboxState, commitUrlState]
-  );
-
-  const handleGalleryGeoOnlyChange = useCallback(
-    (geo: boolean) => {
-      commitUrlState(
-        {
-          geo,
-          img: lightboxState?.item.file ?? null,
-        },
-        'replace'
-      );
-    },
-    [lightboxState, commitUrlState]
-  );
-
-  const handleGalleryEraChange = useCallback(
-    (era: HashGalleryEra) => {
-      const currentDecade = urlStateRef.current.decade;
-      const shouldClearDecade =
-        era !== 'All' && currentDecade && !isDecadeCompatibleWithEra(currentDecade, era);
-      commitUrlState(
-        {
-          era,
-          ...(shouldClearDecade ? { decade: null } : {}),
-          img: lightboxState?.item.file ?? null,
-        },
-        'replace'
-      );
-    },
-    [lightboxState, commitUrlState]
-  );
-
-  const handleGalleryDecadeChange = useCallback(
-    (decade: string | null) => {
-      const currentEra = urlStateRef.current.era;
-      const shouldClearEra =
-        decade &&
-        isHashGalleryEra(currentEra) &&
-        currentEra !== 'All' &&
-        !isDecadeCompatibleWithEra(decade, currentEra);
-      commitUrlState(
-        {
-          decade,
-          ...(shouldClearEra ? { era: 'All' as const } : {}),
-          img: lightboxState?.item.file ?? null,
-        },
-        'replace'
-      );
-    },
-    [lightboxState, commitUrlState]
-  );
-
-  const handleGallerySourceChange = useCallback(
-    (source: string | null) => {
-      commitUrlState(
-        {
-          source,
-          img: lightboxState?.item.file ?? null,
-        },
-        'replace'
-      );
-    },
-    [lightboxState, commitUrlState]
-  );
-
-  const handleResetGalleryFilters = useCallback(() => {
-    commitUrlState(
-      {
-        cat: 'All',
-        era: 'All',
-        q: null,
-        lic: 'All',
-        geo: false,
-        decade: null,
-        source: null,
-        gallerySaved: false,
-        sort: 'archive',
-        img: lightboxState?.item.file ?? null,
-      },
-      'replace'
-    );
-  }, [lightboxState, commitUrlState]);
-
   const handleExploreTrailChange = useCallback(
     (trail: WalkingAdventureId | null) => {
       commitUrlState(
@@ -1932,19 +1444,6 @@ export default function App() {
           img: lightboxState?.item.file ?? null,
         },
         'push'
-      );
-    },
-    [lightboxState, commitUrlState]
-  );
-
-  const handleTimelineEraChange = useCallback(
-    (era: HashTimelineEra) => {
-      commitUrlState(
-        {
-          era,
-          img: lightboxState?.item.file ?? null,
-        },
-        'replace'
       );
     },
     [lightboxState, commitUrlState]
@@ -2198,117 +1697,10 @@ export default function App() {
     );
   }, [commitUrlState]);
 
-  const renderActiveHouseSubTabContent = () => (
-    <TabErrorBoundary
-      resetKey={activeTab}
-      onRetry={() => {
-        if (activeTab === 'overview' || activeTab === 'house') handleRetryLazy(overviewLazy);
-        else if (activeTab === 'terrace') handleRetryLazy(terraceLazy);
-        else if (activeTab === 'residents') handleRetryLazy(residentsLazy);
-        else if (activeTab === 'prices') handleRetryLazy(pricesLazy);
-        else if (activeTab === 'checklist') handleRetryLazy(checklistLazy);
-        else if (activeTab === 'sources') handleRetryLazy(sourcesLazy);
-      }}
-    >
-      <Suspense key={`${activeTab}-${lazyRetryTick}`} fallback={<TabLoadingFallback />}>
-        {(activeTab === 'overview' || activeTab === 'house') && (
-          <OverviewTab
-            onSelectImage={openLightbox}
-            focusedItemId={focusedItemId}
-            focusRequestNonce={focusRequestNonce}
-            initialQuery={sectionQuery}
-            onQueryChange={handleSectionQueryChange}
-            onClearFocus={handleClearFocus}
-            onReturnToSearch={handleReturnToSearch}
-          />
-        )}
-        {activeTab === 'terrace' && (
-          <TerraceTab
-            onSelectImage={openLightbox}
-            selectedHouse={selectedBay}
-            onSelectHouse={handleSelectTerraceBay}
-            focusedItemId={focusedItemId}
-            focusRequestNonce={focusRequestNonce}
-            initialQuery={sectionQuery}
-            onQueryChange={handleSectionQueryChange}
-            onClearFocus={handleClearFocus}
-            onReturnToSearch={handleReturnToSearch}
-            onNavigateTab={handleNavigateFromTerrace}
-          />
-        )}
-        {activeTab === 'residents' && (
-          <ResidentsTab
-            onSelectImage={openLightbox}
-            focusedItemId={focusedItemId}
-            focusRequestNonce={focusRequestNonce}
-            initialQuery={sectionQuery}
-            onQueryChange={handleSectionQueryChange}
-            onClearFocus={handleClearFocus}
-            onReturnToSearch={handleReturnToSearch}
-            eraFilter={residentEra}
-            onEraFilterChange={handleResidentEraChange}
-            onInspectHouse={handleInspectHouseFromPrices}
-          />
-        )}
-        {activeTab === 'prices' && (
-          <PricesTab
-            focusedItemId={focusedItemId}
-            focusRequestNonce={focusRequestNonce}
-            initialQuery={sectionQuery}
-            onQueryChange={handleSectionQueryChange}
-            onClearFocus={handleClearFocus}
-            onReturnToSearch={handleReturnToSearch}
-            onInspectHouse={handleInspectHouseFromPrices}
-            sortKey={priceSort}
-            sortDir={priceDir}
-            onSortChange={handlePriceSortChange}
-          />
-        )}
-        {activeTab === 'checklist' && (
-          <ChecklistTab
-            focusedItemId={focusedItemId}
-            focusRequestNonce={focusRequestNonce}
-            initialQuery={sectionQuery}
-            onQueryChange={handleSectionQueryChange}
-            onClearFocus={handleClearFocus}
-            onReturnToSearch={handleReturnToSearch}
-            statusFilter={checklistStatus}
-            onStatusFilterChange={handleChecklistStatusChange}
-            queueTypeFilter={checklistQueue}
-            onQueueTypeFilterChange={handleChecklistQueueChange}
-            parishFilter={checklistParish}
-            onParishFilterChange={handleChecklistParishChange}
-            repoFilter={checklistRepo}
-            onRepoFilterChange={handleChecklistRepoChange}
-          />
-        )}
-        {activeTab === 'sources' && (
-          <SourcesTab
-            focusedItemId={focusedItemId}
-            focusRequestNonce={focusRequestNonce}
-            initialQuery={sectionQuery}
-            onQueryChange={handleSectionQueryChange}
-            onClearFocus={handleClearFocus}
-            onReturnToSearch={handleReturnToSearch}
-            tierFilter={sourceTier}
-            onTierFilterChange={handleSourceTierChange}
-            repositoryFilter={sourceRepo}
-            onRepositoryFilterChange={handleSourceRepoChange}
-            savedOnly={sourceSaved}
-            onSavedOnlyChange={handleSourceSavedChange}
-            currentPage={sourcePage}
-            onPageChange={handleSourcePageChange}
-            onNavigateTab={handleNavigateFromSources}
-          />
-        )}
-      </Suspense>
-    </TabErrorBoundary>
-  );
-
   const isOnline = useOnlineStatus();
 
   return (
-    <AudioTourProvider>
+    <AudioTourShellProvider>
       <SourceNavigationContext value={handleJumpToSavedSource}>
         <PrintModeContext value={isPrinting}>
           <div
@@ -2550,24 +1942,6 @@ export default function App() {
                         fallback={<TabLoadingFallback />}
                         onSelectImage={openLightbox}
                         onRetryLazy={handleRetryLazy}
-                        overviewLazy={overviewLazy}
-                        timelineLazy={timelineLazy}
-                        terraceLazy={terraceLazy}
-                        residentsLazy={residentsLazy}
-                        pricesLazy={pricesLazy}
-                        galleryLazy={galleryLazy}
-                        historicMapPrintLazy={historicMapPrintLazy}
-                        checklistLazy={checklistLazy}
-                        sourcesLazy={sourcesLazy}
-                        OverviewTab={OverviewTab}
-                        TimelineTab={TimelineTab}
-                        TerraceTab={TerraceTab}
-                        ResidentsTab={ResidentsTab}
-                        PricesTab={PricesTab}
-                        GalleryView={GalleryView}
-                        HistoricMapPrintSummary={HistoricMapPrintSummary}
-                        ChecklistTab={ChecklistTab}
-                        SourcesTab={SourcesTab}
                       />
                     </Suspense>
                   </TabErrorBoundary>
@@ -2580,138 +1954,72 @@ export default function App() {
                   aria-label={isDesktopViewport ? undefined : activePrimaryTabObj.label}
                   className="space-y-5"
                 >
-                  {/* Dedicated Our House Sub-Navigation Bar */}
-                  {showingHouse && (
+                  {activeTab === 'explore' && (
+                    <div key="explore" className={hasNavigatedTab ? 'view-reveal' : undefined}>
+                      <TabErrorBoundary
+                        resetKey="explore"
+                        title="Unable to load Explore section"
+                        retryLabel="Retry section"
+                      >
+                        <ExploreTab
+                          onSelectTab={handleSelectTab}
+                          onStartGuidedWalk={handleStartGuidedWalk}
+                          onJumpToMapLandmark={handleJumpToMapLandmark}
+                          onJumpToCompare={handleJumpToCompare}
+                          onWalkTrailOnMap={handleWalkTrailOnMap}
+                          onPrintTrail={handlePrintTrail}
+                          isPreparingPrint={isPreparingPrint}
+                          onOpenStory={openStoryReader}
+                          initialQuery={sectionQuery}
+                          onQueryChange={handleSectionQueryChange}
+                          focusRequestNonce={focusRequestNonce}
+                          selectedAdventureId={exploreTrail}
+                          onSelectAdventure={handleExploreTrailChange}
+                          proximityFilter={exploreWalk}
+                          onProximityFilterChange={handleExploreWalkChange}
+                        />
+                      </TabErrorBoundary>
+                    </div>
+                  )}
+
+                  {activeTab !== 'explore' && activeTab !== 'map' && (
                     <TabErrorBoundary
-                      resetKey="house-sub-nav"
-                      onRetry={() => handleRetryLazy(houseSubNavLazy)}
+                      resetKey={`secondary-tabs-${activeTab}`}
+                      onRetry={() => handleRetryLazy(secondaryTabPanelsLazy)}
                     >
                       <Suspense
-                        key={`house-sub-nav-${lazyRetryTick}`}
-                        fallback={
-                          <div
-                            aria-hidden="true"
-                            className="print-hidden h-[58px] bg-white rounded-2xl border border-border-hairline"
-                          />
-                        }
+                        key={`secondary-tabs-${lazyRetryTick}`}
+                        fallback={<TabLoadingFallback />}
                       >
-                        <HouseSubNav
+                        <SecondaryTabPanels
+                          urlState={urlState}
+                          urlStateRef={urlStateRef}
+                          lightboxFile={lightboxState?.item.file ?? null}
+                          commitUrlState={commitUrlState}
+                          showingHouse={showingHouse}
                           activeHouseSubTab={activeHouseSubTab}
-                          onSelectTab={handleSelectTab}
+                          hasNavigatedTab={hasNavigatedTab}
+                          lazyRetryTick={lazyRetryTick}
+                          fallback={<TabLoadingFallback />}
+                          onRetryLazy={handleRetryLazy}
                           houseSubTabRefs={houseSubTabRefs}
                           isPreparingPrint={isPreparingPrint}
                           onPrintDossier={handlePrintDossier}
+                          onSelectTab={handleSelectTab}
+                          openLightbox={openLightbox}
+                          focusRequestNonce={focusRequestNonce}
+                          onSectionQueryChange={handleSectionQueryChange}
+                          onClearFocus={handleClearFocus}
+                          onReturnToSearch={handleReturnToSearch}
+                          onSelectTerraceBay={handleSelectTerraceBay}
+                          onNavigateFromTerrace={handleNavigateFromTerrace}
+                          onInspectHouseFromPrices={handleInspectHouseFromPrices}
+                          onNavigateFromSources={handleNavigateFromSources}
+                          onJumpToMapLandmark={handleJumpToMapLandmark}
+                          onJumpToCompare={handleJumpToCompare}
                         />
                       </Suspense>
                     </TabErrorBoundary>
-                  )}
-
-                  {activeTab !== 'map' && (
-                    <div key={activeTab} className={hasNavigatedTab ? 'view-reveal' : undefined}>
-                      {activeTab === 'explore' && (
-                        <TabErrorBoundary
-                          resetKey="explore"
-                          title="Unable to load Explore section"
-                          retryLabel="Retry section"
-                        >
-                          <ExploreTab
-                            onSelectTab={handleSelectTab}
-                            onStartGuidedWalk={handleStartGuidedWalk}
-                            onJumpToMapLandmark={handleJumpToMapLandmark}
-                            onJumpToCompare={handleJumpToCompare}
-                            onWalkTrailOnMap={handleWalkTrailOnMap}
-                            onPrintTrail={handlePrintTrail}
-                            isPreparingPrint={isPreparingPrint}
-                            onOpenStory={openStoryReader}
-                            initialQuery={sectionQuery}
-                            onQueryChange={handleSectionQueryChange}
-                            focusRequestNonce={focusRequestNonce}
-                            selectedAdventureId={exploreTrail}
-                            onSelectAdventure={handleExploreTrailChange}
-                            proximityFilter={exploreWalk}
-                            onProximityFilterChange={handleExploreWalkChange}
-                          />
-                        </TabErrorBoundary>
-                      )}
-
-                      {showingHouse && (
-                        <div
-                          role="tabpanel"
-                          id={`house-panel-${activeHouseSubTab}`}
-                          aria-labelledby={`house-tab-${activeHouseSubTab}`}
-                        >
-                          {renderActiveHouseSubTabContent()}
-                        </div>
-                      )}
-
-                      {!showingHouse && activeTab !== 'explore' && (
-                        <TabErrorBoundary
-                          resetKey={activeTab}
-                          onRetry={() => {
-                            if (activeTab === 'timeline') handleRetryLazy(timelineLazy);
-                            else if (activeTab === 'gallery') handleRetryLazy(galleryLazy);
-                          }}
-                        >
-                          <Suspense
-                            key={`${activeTab}-${lazyRetryTick}`}
-                            fallback={<TabLoadingFallback />}
-                          >
-                            {activeTab === 'timeline' && (
-                              <TimelineTab
-                                onSelectImage={openLightbox}
-                                onJumpToMap={handleJumpToMapLandmark}
-                                onJumpToCompare={handleJumpToCompare}
-                                focusedItemId={focusedItemId}
-                                focusRequestNonce={focusRequestNonce}
-                                initialQuery={sectionQuery}
-                                onQueryChange={handleSectionQueryChange}
-                                selectedEra={timelineEra}
-                                onEraChange={handleTimelineEraChange}
-                                onClearFocus={handleClearFocus}
-                                onReturnToSearch={handleReturnToSearch}
-                              />
-                            )}
-                            {activeTab === 'gallery' && (
-                              <GalleryView
-                                category={galleryCategory}
-                                onCategoryChange={handleGalleryCategoryChange}
-                                onSelectImage={openLightbox}
-                                onJumpToMap={handleJumpToMapLandmark}
-                                initialQuery={sectionQuery}
-                                onQueryChange={handleSectionQueryChange}
-                                focusRequestNonce={focusRequestNonce}
-                                comparePairId={galleryComparePairId}
-                                onComparePairChange={handleGalleryCompareChange}
-                                compareMode={galleryCompareMode}
-                                onCompareModeChange={handleGalleryCompareModeChange}
-                                compareBeforeIndex={galleryCompareBeforeIdx}
-                                onCompareBeforeIndexChange={handleGalleryCompareBeforeIndexChange}
-                                compareAfterIndex={galleryCompareAfterIdx}
-                                onCompareAfterIndexChange={handleGalleryCompareAfterIndexChange}
-                                viewMode={galleryViewMode}
-                                onViewModeChange={handleGalleryViewModeChange}
-                                onSwitchViewMode={handleSwitchGalleryViewMode}
-                                sortOrder={gallerySort}
-                                onSortOrderChange={handleGallerySortChange}
-                                licenceTier={galleryLicence}
-                                onLicenceTierChange={handleGalleryLicenceChange}
-                                geoOnly={galleryGeoOnly}
-                                onGeoOnlyChange={handleGalleryGeoOnlyChange}
-                                savedOnly={gallerySaved}
-                                onSavedOnlyChange={handleGallerySavedOnlyChange}
-                                eraFacet={galleryEra}
-                                onEraFacetChange={handleGalleryEraChange}
-                                decade={galleryDecade}
-                                onDecadeChange={handleGalleryDecadeChange}
-                                source={gallerySource}
-                                onSourceChange={handleGallerySourceChange}
-                                onResetFilters={handleResetGalleryFilters}
-                              />
-                            )}
-                          </Suspense>
-                        </TabErrorBoundary>
-                      )}
-                    </div>
                   )}
 
                   {hasVisitedMap && (
@@ -2811,100 +2119,41 @@ export default function App() {
               </div>
             </nav>
 
-            {/* Persistent Audio Tour Mini-Player (shown when playing/paused outside StoryReaderModal) */}
-            {!isPrinting && !storyReaderState && (
-              <AudioTourMiniPlayer onOpenStory={openStoryReader} />
-            )}
+            {/* Persistent Audio Tour Mini-Player (lazy-loaded only when playing/paused outside StoryReaderModal) */}
+            <AudioTourMiniPlayerHost
+              hidden={isPrinting || Boolean(storyReaderState)}
+              onOpenStory={openStoryReader}
+            />
 
-            {/* Full-Screen Illustrated Story Reader Modal */}
-            {storyReaderState && (
-              <TabErrorBoundary
-                resetKey={storyReaderState.storyId}
-                title="Could not open this story"
-                retryLabel="Retry story"
-                onRetry={() => handleRetryLazy(storyReaderLazy)}
-                onClose={closeStoryReader}
-              >
-                <Suspense
-                  key={`story-${lazyRetryTick}`}
-                  fallback={
-                    <ModalLoadingFallback label="Loading story…" onClose={closeStoryReader} />
-                  }
-                >
-                  <StoryReaderModal
-                    storyId={storyReaderState.storyId}
-                    storyIds={storyReaderState.storyIds}
-                    onNavigateId={navigateStoryReaderId}
-                    onClose={closeStoryReader}
-                    onShowOnMap={handleJumpToMapLandmark}
-                    onSelectImage={openLightbox}
-                    isLightboxOpen={Boolean(lightboxState)}
-                  />
-                </Suspense>
-              </TabErrorBoundary>
-            )}
-
-            {/* Slide-over Saved Collection Drawer (lazy-loaded on demand) */}
-            {collectionDrawerOpen && (
-              <TabErrorBoundary
-                resetKey={`saved-collection-${sharedColParam ?? 'local'}`}
-                title="Could not open saved collection"
-                retryLabel="Retry saved collection"
-                onRetry={() => handleRetryLazy(savedCollectionDrawerLazy)}
-                onClose={() => setCollectionDrawerOpen(false)}
-              >
-                <Suspense
-                  key={`saved-collection-${lazyRetryTick}`}
-                  fallback={
-                    <ModalLoadingFallback
-                      label="Loading saved collection…"
-                      onClose={handleCloseCollectionDrawer}
-                    />
-                  }
-                >
-                  <SavedCollectionDrawer
-                    open={collectionDrawerOpen}
-                    onClose={handleCloseCollectionDrawer}
-                    sharedColParam={sharedColParam}
-                    onDismissSharedPreview={handleDismissSharedCollectionPreview}
-                    onInvalidSharedCol={handleInvalidSharedCol}
-                    onJumpToPlate={handleJumpToSavedPlate}
-                    onJumpToComparison={handleJumpToCompare}
-                    onJumpToSource={handleJumpToSavedSource}
-                  />
-                </Suspense>
-              </TabErrorBoundary>
-            )}
-
-            {/* Accessible Native-Dialog Lightbox Modal (lazy-loaded on demand) */}
-            {lightboxState && (
-              <TabErrorBoundary
-                resetKey={lightboxState.item.file}
-                title="Could not open this archival plate"
-                retryLabel="Retry plate"
-                onRetry={() => handleRetryLazy(lightboxLazy)}
-                onClose={closeLightbox}
-              >
-                <Suspense
-                  key={`lightbox-${lazyRetryTick}`}
-                  fallback={
-                    <ModalLoadingFallback label="Loading archival plate…" onClose={closeLightbox} />
-                  }
-                >
-                  <LightboxModal
-                    item={lightboxState.item}
-                    items={lightboxState.items}
-                    onNavigate={navigateLightbox}
-                    onClose={closeLightbox}
-                    onViewOnMap={handleLightboxViewOnMap}
-                    onCompare={handleLightboxCompare}
-                  />
-                </Suspense>
-              </TabErrorBoundary>
+            {(storyReaderState || collectionDrawerOpen || lightboxState) && (
+              <Suspense fallback={null}>
+                <AppModals
+                  lazyRetryTick={lazyRetryTick}
+                  onRetryLazy={handleRetryLazy}
+                  storyReaderState={storyReaderState}
+                  onNavigateStoryReaderId={navigateStoryReaderId}
+                  onCloseStoryReader={closeStoryReader}
+                  onJumpToMapLandmark={handleJumpToMapLandmark}
+                  openLightbox={openLightbox}
+                  collectionDrawerOpen={collectionDrawerOpen}
+                  onCloseCollectionDrawer={handleCloseCollectionDrawer}
+                  sharedColParam={sharedColParam}
+                  onDismissSharedCollectionPreview={handleDismissSharedCollectionPreview}
+                  onInvalidSharedCol={handleInvalidSharedCol}
+                  onJumpToSavedPlate={handleJumpToSavedPlate}
+                  onJumpToCompare={handleJumpToCompare}
+                  onJumpToSavedSource={handleJumpToSavedSource}
+                  lightboxState={lightboxState}
+                  onNavigateLightbox={navigateLightbox}
+                  onCloseLightbox={closeLightbox}
+                  onLightboxViewOnMap={handleLightboxViewOnMap}
+                  onLightboxCompare={handleLightboxCompare}
+                />
+              </Suspense>
             )}
           </div>
         </PrintModeContext>
       </SourceNavigationContext>
-    </AudioTourProvider>
+    </AudioTourShellProvider>
   );
 }
