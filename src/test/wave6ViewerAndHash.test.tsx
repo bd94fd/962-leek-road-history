@@ -237,4 +237,108 @@ describe('Wave 6 — ImageComparisonViewer, GalleryView, HorizontalScrollStrip, 
       expect(p.map?.historic).toBe(layer.id);
     }
   });
+
+  it('round-trips Wave 31 comparison state (cmode, cb, ca), gview, and col while omitting defaults and rejecting invalid values', () => {
+    const defaultGalleryHash = buildHashState({
+      tab: 'gallery',
+      cat: 'All',
+      img: null,
+      compare: COMPARISON_PAIRS[0].id,
+      gview: 'grid',
+      cmode: 'wipe',
+      cb: 0,
+      ca: 0,
+    });
+    expect(defaultGalleryHash).toBe(`#tab=gallery&compare=${COMPARISON_PAIRS[0].id}`);
+
+    const richCompareHash = buildHashState({
+      tab: 'gallery',
+      cat: 'All',
+      img: null,
+      compare: COMPARISON_PAIRS[0].id,
+      cmode: 'fade',
+      cb: 2,
+      ca: 1,
+      col: 'p:foo.jpg,c:bar',
+    });
+    expect(richCompareHash).toContain('cmode=fade');
+    expect(richCompareHash).toContain('cb=2');
+    expect(richCompareHash).toContain('ca=1');
+    expect(richCompareHash).toContain('col=');
+
+    const parsed = parseHashState(richCompareHash);
+    expect(parsed.cmode).toBe('fade');
+    expect(parsed.cb).toBe(2);
+    expect(parsed.ca).toBe(1);
+    expect(parsed.col).toBe('p:foo.jpg,c:bar');
+
+    const mapViewHash = buildHashState({
+      tab: 'gallery',
+      cat: 'All',
+      img: null,
+      gview: 'map',
+    });
+    expect(mapViewHash).toBe('#tab=gallery&gview=map');
+    expect(parseHashState(mapViewHash).gview).toBe('map');
+
+    const invalidParsed = parseHashState(
+      '#tab=gallery&gview=bogus&cmode=invalid&cb=-4&ca=notanumber'
+    );
+    expect(invalidParsed.gview).toBeUndefined();
+    expect(invalidParsed.cmode).toBeUndefined();
+    expect(invalidParsed.cb).toBeUndefined();
+    expect(invalidParsed.ca).toBeUndefined();
+  });
+
+  it('opens the collapsible visual comparison site browser, filters by keyword, selects a site, and copies shareable comparison links', async () => {
+    const user = userEvent.setup();
+    const writeText = vi.fn().mockResolvedValue(undefined);
+    Object.defineProperty(navigator, 'clipboard', {
+      value: { writeText },
+      configurable: true,
+    });
+
+    const onSelectPair = vi.fn();
+    render(
+      <ImageComparisonViewer
+        selectedPairId={COMPARISON_PAIRS[0].id}
+        onSelectPair={onSelectPair}
+        compareMode="side-by-side"
+        beforeIndex={0}
+        afterIndex={0}
+      />
+    );
+
+    // Open visual browser panel
+    const browseBtn = screen.getByRole('button', { name: /Browse all \d+ sites/i });
+    expect(browseBtn.getAttribute('aria-expanded')).toBe('false');
+    await user.click(browseBtn);
+    expect(browseBtn.getAttribute('aria-expanded')).toBe('true');
+
+    const browserPanel = screen.getByTestId('comparison-site-browser');
+    expect(browserPanel).toBeDefined();
+
+    const searchInput = screen.getByRole('searchbox', { name: /Filter comparison sites/i });
+    const targetPair = COMPARISON_PAIRS[COMPARISON_PAIRS.length - 1];
+    await user.type(searchInput, targetPair.title.slice(0, 12));
+
+    const matchCard = screen.getByRole('button', {
+      name: new RegExp(targetPair.title.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i'),
+    });
+    await user.click(matchCard);
+    expect(onSelectPair).toHaveBeenCalledWith(targetPair.id);
+
+    // Empty search feedback
+    await user.clear(searchInput);
+    await user.type(searchInput, 'zzzz-no-such-site-999');
+    expect(screen.getByText(/No comparison sites match/i)).toBeDefined();
+
+    // Copy link writes canonical hash with pair + cmode=side-by-side
+    const copyBtn = screen.getByRole('button', { name: /^Copy link$/i });
+    await user.click(copyBtn);
+    expect(writeText).toHaveBeenCalledTimes(1);
+    const copiedUrl = writeText.mock.calls[0][0] as string;
+    expect(copiedUrl).toContain(`compare=${COMPARISON_PAIRS[0].id}`);
+    expect(copiedUrl).toContain('cmode=side-by-side');
+  });
 });

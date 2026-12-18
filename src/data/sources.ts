@@ -6831,6 +6831,17 @@ export const SOURCES = {
     archiveRef: 'Geograph 3022052',
     url: 'https://commons.wikimedia.org/wiki/File:Bridge_14A,_Caldon_Canal_-_geograph.org.uk_-_3022052.jpg',
   },
+  stoke_caldon_canal_caa_2012: {
+    id: 'stoke_caldon_canal_caa_2012',
+    label:
+      'Stoke-on-Trent City Council, The Caldon Canal Conservation Area Review (March 2012, Sections 12–13: Northwood, Birches Head & Sneyd Green, pp. 48–58)',
+    repository: 'Stoke-on-Trent City Council',
+    sourceTier: 'secondary',
+    archiveRef: 'Caldon Canal Conservation Area Review (March 2012), Sections 12–13, pp. 48–58',
+    url: 'https://www.stoke.gov.uk/download/downloads/id/437/caldon_canal_conservation_area_appraisal.pdf',
+    accessNote:
+      'Secondary council heritage appraisal synthesising corridor housing, farm sales (citing Greenslade 1963), Foxley Bridge chemical works, and British Aluminium rolling mill (PRN 30831); wider corridor context only, not primary company records or 962 Leek Road title deeds.',
+  },
 } as const satisfies Record<string, SourceRecord>;
 
 export type SourceId = keyof typeof SOURCES;

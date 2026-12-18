@@ -1,4 +1,4 @@
-import { BookMarked, Check, Copy, ExternalLink } from 'lucide-react';
+import { BookMarked, Bookmark, Check, Copy, ExternalLink } from 'lucide-react';
 import { useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { SOURCES, type SourceRecord, type SourceTier } from '../data/sources';
 import { useRecordFocusHandoff } from '../hooks/useRecordFocusHandoff';
@@ -7,10 +7,19 @@ import {
   copyTextToClipboard,
   formatSourceCitation,
 } from '../utils/citationFormat';
+import {
+  buildSourcesBibtex,
+  buildSourcesCsv,
+  buildSourcesJson,
+  buildSourcesRis,
+  type ExportFormat,
+} from '../utils/dataExport';
 import { prefersReducedMotion } from '../utils/motion';
 import { getSourceRecordId } from '../utils/recordIds';
+import { useSavedCollection } from '../utils/savedCollection';
 import { matchesQueryText, normalizeQuery } from '../utils/searchPredicates';
 import { EmptyFilterState } from './EmptyFilterState';
+import { ExportMenu } from './ExportMenu';
 import { PrintModeContext } from './PrintModeContext';
 import { SearchInput } from './SearchInput';
 
@@ -66,9 +75,11 @@ export default function SourcesTab({
   onReturnToSearch,
 }: SourcesTabProps) {
   const isPrinting = useContext(PrintModeContext);
+  const { sourceSet, isSourceSaved, toggleSource } = useSavedCollection();
   const [keyword, setKeyword] = useState(initialQuery ?? '');
   const [tierFilter, setTierFilter] = useState<TierFilter>('all');
   const [repositoryFilter, setRepositoryFilter] = useState<string>('all');
+  const [savedOnly, setSavedOnly] = useState(false);
   const [citationStyle, setCitationStyle] = useState<CitationStyle>('bho');
   const [currentPage, setCurrentPage] = useState(1);
   const [copiedId, setCopiedId] = useState<string | null>(null);
@@ -126,6 +137,7 @@ export default function SourcesTab({
   const handleResetFilters = () => {
     setTierFilter('all');
     setRepositoryFilter('all');
+    setSavedOnly(false);
     handleKeywordChange('');
   };
 
@@ -163,9 +175,10 @@ export default function SourcesTab({
     return ALL_SOURCES.filter((src) => {
       if (tierFilter !== 'all' && src.sourceTier !== tierFilter) return false;
       if (repositoryFilter !== 'all' && src.repository !== repositoryFilter) return false;
+      if (savedOnly && !sourceSet.has(src.id)) return false;
       return matchesSourceQuery(src, q);
     });
-  }, [isPrinting, keyword, tierFilter, repositoryFilter]);
+  }, [isPrinting, keyword, tierFilter, repositoryFilter, savedOnly, sourceSet]);
 
   const totalPages = Math.max(1, Math.ceil(filteredSources.length / SOURCES_PER_PAGE));
   const safePage = Math.min(currentPage, totalPages);
@@ -201,11 +214,22 @@ export default function SourcesTab({
     if (repositoryFilter !== 'all' && focusedSource.repository !== repositoryFilter) {
       setRepositoryFilter('all');
     }
+    if (savedOnly && !sourceSet.has(focusedSource.id)) {
+      setSavedOnly(false);
+    }
     setKeyword((prev) => {
       const q = normalizeQuery(prev);
       return q && !matchesSourceQuery(focusedSource, q) ? '' : prev;
     });
-  }, [focusedItemId, focusedSource, focusRequestNonce, tierFilter, repositoryFilter]);
+  }, [
+    focusedItemId,
+    focusedSource,
+    focusRequestNonce,
+    tierFilter,
+    repositoryFilter,
+    savedOnly,
+    sourceSet,
+  ]);
 
   // Sync current page to the page containing focusedSource once it is present in filteredSources
   useEffect(() => {
@@ -258,7 +282,14 @@ export default function SourcesTab({
   };
 
   const hasFilters =
-    tierFilter !== 'all' || repositoryFilter !== 'all' || keyword.trim().length > 0;
+    tierFilter !== 'all' || repositoryFilter !== 'all' || savedOnly || keyword.trim().length > 0;
+
+  const handleBuildSourcesExport = (format: ExportFormat) => {
+    if (format === 'bib') return buildSourcesBibtex(filteredSources);
+    if (format === 'ris') return buildSourcesRis(filteredSources);
+    if (format === 'csv') return buildSourcesCsv(filteredSources);
+    return buildSourcesJson(filteredSources);
+  };
 
   return (
     <section
@@ -393,15 +424,41 @@ export default function SourcesTab({
             })}
           </div>
 
-          {hasFilters && (
+          <div className="flex flex-wrap items-center gap-2">
             <button
               type="button"
-              onClick={handleResetFilters}
-              className="px-3 py-1.5 min-h-[40px] rounded-lg bg-paper-bg border border-control-border text-xs font-semibold text-potteries-brick hover:bg-surface-muted cursor-pointer transition-colors"
+              aria-pressed={savedOnly}
+              onClick={() => {
+                setSavedOnly((prev) => !prev);
+                setCurrentPage(1);
+              }}
+              className={`inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[44px] sm:min-h-[40px] rounded-full text-xs font-semibold border transition-colors cursor-pointer tabular-nums ${
+                savedOnly
+                  ? 'bg-potteries-brick text-white border-potteries-brick'
+                  : 'bg-paper-bg text-ink-primary border-control-border hover:bg-surface-muted'
+              }`}
             >
-              Reset filters
+              <Bookmark className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+              <span>Saved only ({sourceSet.size})</span>
             </button>
-          )}
+
+            <ExportMenu
+              label="Export"
+              itemCount={filteredSources.length}
+              filenamePrefix="962-leek-road-sources"
+              buildContent={handleBuildSourcesExport}
+            />
+
+            {hasFilters && (
+              <button
+                type="button"
+                onClick={handleResetFilters}
+                className="px-3 py-1.5 min-h-[44px] sm:min-h-[40px] rounded-lg bg-paper-bg border border-control-border text-xs font-semibold text-potteries-brick hover:bg-surface-muted cursor-pointer transition-colors"
+              >
+                Reset filters
+              </button>
+            )}
+          </div>
         </div>
       </div>
 
@@ -488,42 +545,65 @@ export default function SourcesTab({
                       </h3>
                     </div>
 
-                    <div className="print-hidden flex flex-wrap items-center gap-2 sm:gap-1.5 w-full sm:w-auto sm:shrink-0">
-                      {src.url && (
-                        <a
-                          href={src.url}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-3 py-1.5 min-h-[40px] rounded-lg bg-white text-blue-brick border border-control-border hover:bg-potteries-brick hover:text-white hover:border-potteries-brick text-xs font-semibold transition-colors"
+                    {!isPrinting && (
+                      <div className="print-hidden flex flex-wrap items-center gap-2 sm:gap-1.5 w-full sm:w-auto sm:shrink-0">
+                        <button
+                          type="button"
+                          aria-pressed={isSourceSaved(src.id)}
+                          onClick={() => {
+                            const saved = toggleSource(src.id);
+                            setLiveNotice(
+                              saved
+                                ? `Saved ${src.label} to collection`
+                                : `Removed ${src.label} from collection`
+                            );
+                          }}
+                          className={`flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-3 py-1.5 min-h-[44px] sm:min-h-[40px] rounded-lg border text-xs font-semibold transition-colors cursor-pointer ${
+                            isSourceSaved(src.id)
+                              ? 'bg-potteries-brick text-white border-potteries-brick'
+                              : 'bg-white text-ink-primary border-control-border hover:bg-surface-muted'
+                          }`}
                         >
-                          <span>Open record</span>
-                          <ExternalLink className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                          <span className="sr-only"> (opens in new tab)</span>
-                        </a>
-                      )}
-                      <button
-                        type="button"
-                        onClick={() => void handleCopyCitation(src)}
-                        className={`flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-3 py-1.5 min-h-[40px] rounded-lg border text-xs font-semibold transition-colors cursor-pointer ${
-                          isCopied
-                            ? 'bg-[#2B593F] text-white border-[#2B593F]'
-                            : 'bg-white text-blue-brick border-control-border hover:bg-surface-muted'
-                        }`}
-                      >
-                        {isCopied ? (
-                          <>
-                            <Check className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                            <span>Copied</span>
-                          </>
-                        ) : (
-                          <>
-                            <Copy className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                            <span>Copy {citationStyle.toUpperCase()}</span>
-                          </>
+                          <Bookmark className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                          <span>{isSourceSaved(src.id) ? 'Saved' : 'Save'}</span>
+                          <span className="sr-only"> {src.label}</span>
+                        </button>
+                        {src.url && (
+                          <a
+                            href={src.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-3 py-1.5 min-h-[40px] rounded-lg bg-white text-blue-brick border border-control-border hover:bg-potteries-brick hover:text-white hover:border-potteries-brick text-xs font-semibold transition-colors"
+                          >
+                            <span>Open record</span>
+                            <ExternalLink className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                            <span className="sr-only"> (opens in new tab)</span>
+                          </a>
                         )}
-                        <span className="sr-only"> citation for {src.label}</span>
-                      </button>
-                    </div>
+                        <button
+                          type="button"
+                          onClick={() => void handleCopyCitation(src)}
+                          className={`flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-3 py-1.5 min-h-[40px] rounded-lg border text-xs font-semibold transition-colors cursor-pointer ${
+                            isCopied
+                              ? 'bg-[#2B593F] text-white border-[#2B593F]'
+                              : 'bg-white text-blue-brick border-control-border hover:bg-surface-muted'
+                          }`}
+                        >
+                          {isCopied ? (
+                            <>
+                              <Check className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                              <span>Copied</span>
+                            </>
+                          ) : (
+                            <>
+                              <Copy className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                              <span>Copy {citationStyle.toUpperCase()}</span>
+                            </>
+                          )}
+                          <span className="sr-only"> citation for {src.label}</span>
+                        </button>
+                      </div>
+                    )}
                   </div>
 
                   {src.accessNote && (

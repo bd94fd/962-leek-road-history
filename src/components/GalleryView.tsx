@@ -1,4 +1,12 @@
-import { ChevronDown, MapPin, SlidersHorizontal, SplitSquareHorizontal, X } from 'lucide-react';
+import {
+  Bookmark,
+  ChevronDown,
+  Map as MapIcon,
+  MapPin,
+  SlidersHorizontal,
+  SplitSquareHorizontal,
+  X,
+} from 'lucide-react';
 import {
   lazy,
   memo,
@@ -16,6 +24,13 @@ import { GALLERY_ITEMS } from '../data/galleryData';
 import type { GalleryCategory, GalleryItem } from '../data/types';
 import { useFocusTrap } from '../hooks/useFocusTrap';
 import {
+  buildGalleryBibtex,
+  buildGalleryCsv,
+  buildGalleryJson,
+  buildGalleryRis,
+  type ExportFormat,
+} from '../utils/dataExport';
+import {
   GALLERY_ERA_OPTIONS,
   GALLERY_SORT_OPTIONS,
   type GalleryEraFacet,
@@ -32,10 +47,13 @@ import {
   matchesGalleryEra,
   sortGalleryItems,
 } from '../utils/galleryFilters';
+import type { HashGalleryViewMode, HashImageCompareMode } from '../utils/hashState';
 import { shouldUseArchivalMatte } from '../utils/mediaFraming';
+import { useSavedCollection } from '../utils/savedCollection';
 import { matchesGalleryQuery, normalizeQuery } from '../utils/searchPredicates';
 import { PrintModeContext } from './CitationList';
 import { EmptyFilterState } from './EmptyFilterState';
+import { ExportMenu } from './ExportMenu';
 import { FilterChipButton } from './FilterChipButton';
 import { HorizontalScrollStrip } from './HorizontalScrollStrip';
 import { PlateTriggerButton } from './PlateTriggerButton';
@@ -43,6 +61,7 @@ import { ResponsivePicture } from './ResponsivePicture';
 import { SearchInput } from './SearchInput';
 
 const ImageComparisonViewer = lazy(() => import('./ImageComparisonViewer'));
+const GalleryMapView = lazy(() => import('./GalleryMapView'));
 
 const GALLERY_CATEGORIES: ('All' | GalleryCategory)[] = [
   'All',
@@ -68,6 +87,14 @@ interface GalleryViewProps {
   focusRequestNonce?: number;
   comparePairId?: string | null;
   onComparePairChange?: (pairId: string | null) => void;
+  compareMode?: HashImageCompareMode;
+  onCompareModeChange?: (mode: HashImageCompareMode) => void;
+  compareBeforeIndex?: number;
+  onCompareBeforeIndexChange?: (index: number) => void;
+  compareAfterIndex?: number;
+  onCompareAfterIndexChange?: (index: number) => void;
+  viewMode?: HashGalleryViewMode;
+  onViewModeChange?: (mode: HashGalleryViewMode) => void;
   sortOrder?: GallerySortOrder;
   onSortOrderChange?: (sort: GallerySortOrder) => void;
   licenceTier?: LicenceTier;
@@ -93,6 +120,14 @@ const GalleryView = memo(function GalleryView({
   focusRequestNonce = 0,
   comparePairId: controlledComparePairId,
   onComparePairChange,
+  compareMode,
+  onCompareModeChange,
+  compareBeforeIndex,
+  onCompareBeforeIndexChange,
+  compareAfterIndex,
+  onCompareAfterIndexChange,
+  viewMode: controlledViewMode,
+  onViewModeChange,
   sortOrder: controlledSortOrder,
   onSortOrderChange,
   licenceTier: controlledLicenceTier,
@@ -108,12 +143,15 @@ const GalleryView = memo(function GalleryView({
   onResetFilters,
 }: GalleryViewProps) {
   const isPrinting = useContext(PrintModeContext);
+  const { plateSet, isPlateSaved, togglePlate } = useSavedCollection();
   const galleryId = useId();
   const [internalCategory, setInternalCategory] = useState<'All' | GalleryCategory>('All');
   const [internalComparePairId, setInternalComparePairId] = useState<string | null>(null);
+  const [internalViewMode, setInternalViewMode] = useState<HashGalleryViewMode>('grid');
   const [internalSortOrder, setInternalSortOrder] = useState<GallerySortOrder>('archive');
   const [internalLicenceTier, setInternalLicenceTier] = useState<LicenceTier>('All');
   const [internalGeoOnly, setInternalGeoOnly] = useState(false);
+  const [savedOnly, setSavedOnly] = useState(false);
   const [internalDecade, setInternalDecade] = useState<string | null>(null);
   const [internalSource, setInternalSource] = useState<string | null>(null);
   const [internalEraFacet, setInternalEraFacet] = useState<GalleryEraFacet>('All');
@@ -149,7 +187,17 @@ const GalleryView = memo(function GalleryView({
   const eraFacet = controlledEraFacet ?? internalEraFacet;
   const selectedDecade = controlledDecade !== undefined ? controlledDecade : internalDecade;
   const selectedSource = controlledSource !== undefined ? controlledSource : internalSource;
+  const viewMode = controlledViewMode ?? internalViewMode;
   const isCompareMode = Boolean(activeComparePairId);
+  const isMapView = !isCompareMode && !isPrinting && viewMode === 'map';
+
+  const setViewMode = (next: HashGalleryViewMode) => {
+    if (onViewModeChange) {
+      onViewModeChange(next);
+    } else {
+      setInternalViewMode(next);
+    }
+  };
 
   const [keyword, setKeyword] = useState(initialQuery ?? '');
   const searchInputRef = useRef<HTMLInputElement | null>(null);
@@ -286,6 +334,7 @@ const GalleryView = memo(function GalleryView({
     (selectedSource ? 1 : 0) +
     (licenceTier !== 'All' ? 1 : 0) +
     (geoOnly ? 1 : 0) +
+    (savedOnly ? 1 : 0) +
     (sortOrder !== 'archive' ? 1 : 0);
 
   const filteredGallery = useMemo(() => {
@@ -297,6 +346,7 @@ const GalleryView = memo(function GalleryView({
       if (selectedSource && item.source.trim() !== selectedSource) return false;
       if (licenceTier !== 'All' && getLicenceTier(item.license) !== licenceTier) return false;
       if (geoOnly && !LANDMARK_BY_GALLERY_FILE.has(item.file)) return false;
+      if (savedOnly && !plateSet.has(item.file)) return false;
       return matchesGalleryQuery(item, q);
     });
     return sortGalleryItems(matched, sortOrder);
@@ -307,6 +357,8 @@ const GalleryView = memo(function GalleryView({
     selectedSource,
     licenceTier,
     geoOnly,
+    savedOnly,
+    plateSet,
     keyword,
     sortOrder,
   ]);
@@ -322,6 +374,7 @@ const GalleryView = memo(function GalleryView({
     selectedSource,
     licenceTier,
     geoOnly,
+    savedOnly,
     keyword,
     sortOrder,
   ]);
@@ -377,7 +430,8 @@ const GalleryView = memo(function GalleryView({
     Boolean(selectedDecade) ||
     Boolean(selectedSource) ||
     licenceTier !== 'All' ||
-    geoOnly;
+    geoOnly ||
+    savedOnly;
   const hasAnyResettableFilter =
     galleryCategory !== 'All' ||
     hasActiveFacetChips ||
@@ -386,6 +440,7 @@ const GalleryView = memo(function GalleryView({
 
   const handleResetAllFilters = () => {
     setKeyword('');
+    setSavedOnly(false);
     if (onResetFilters) {
       onResetFilters();
     } else {
@@ -398,6 +453,13 @@ const GalleryView = memo(function GalleryView({
       setGeoOnly(false);
       setSortOrder('archive');
     }
+  };
+
+  const handleBuildGalleryExport = (format: ExportFormat) => {
+    if (format === 'bib') return buildGalleryBibtex(filteredGallery);
+    if (format === 'ris') return buildGalleryRis(filteredGallery);
+    if (format === 'csv') return buildGalleryCsv(filteredGallery);
+    return buildGalleryJson(filteredGallery);
   };
 
   const handleCategoryChange = (cat: 'All' | GalleryCategory) => {
@@ -445,7 +507,7 @@ const GalleryView = memo(function GalleryView({
           </div>
 
           <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto sm:flex-initial sm:justify-end">
-            {/* Segmented Mode Switch: All Plates | Then & Now */}
+            {/* Segmented Mode Switch: All Plates | Map View | Then & Now */}
             {/* biome-ignore lint/a11y/useSemanticElements: segmented mode switcher uses ARIA group */}
             <div
               className="print-hidden inline-flex items-center gap-1 rounded-xl bg-surface-muted p-1 border border-border-hairline shrink-0"
@@ -454,10 +516,13 @@ const GalleryView = memo(function GalleryView({
             >
               <button
                 type="button"
-                aria-pressed={!isCompareMode}
-                onClick={() => setComparePair(null)}
-                className={`px-2.5 py-1.5 min-h-[36px] rounded-lg text-xs font-semibold tabular-nums cursor-pointer transition-colors whitespace-nowrap ${
-                  !isCompareMode
+                aria-pressed={!isCompareMode && !isMapView}
+                onClick={() => {
+                  setComparePair(null);
+                  setViewMode('grid');
+                }}
+                className={`px-2.5 py-1.5 min-h-[44px] sm:min-h-[36px] rounded-lg text-xs font-semibold tabular-nums cursor-pointer transition-colors whitespace-nowrap ${
+                  !isCompareMode && !isMapView
                     ? 'bg-ink-primary text-white'
                     : 'text-ink-primary hover:bg-white/70'
                 }`}
@@ -466,9 +531,23 @@ const GalleryView = memo(function GalleryView({
               </button>
               <button
                 type="button"
+                aria-pressed={isMapView}
+                onClick={() => {
+                  setComparePair(null);
+                  setViewMode('map');
+                }}
+                className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 min-h-[44px] sm:min-h-[36px] rounded-lg text-xs font-semibold tabular-nums cursor-pointer transition-colors whitespace-nowrap ${
+                  isMapView ? 'bg-[#1F4E5F] text-white' : 'text-ink-primary hover:bg-white/70'
+                }`}
+              >
+                <MapIcon className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                <span>Map View</span>
+              </button>
+              <button
+                type="button"
                 aria-pressed={isCompareMode}
                 onClick={() => setComparePair(activeComparePairId ?? COMPARISON_PAIRS[0].id)}
-                className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 min-h-[36px] rounded-lg text-xs font-semibold tabular-nums cursor-pointer transition-colors whitespace-nowrap ${
+                className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 min-h-[44px] sm:min-h-[36px] rounded-lg text-xs font-semibold tabular-nums cursor-pointer transition-colors whitespace-nowrap ${
                   isCompareMode
                     ? 'bg-potteries-brick text-white'
                     : 'text-ink-primary hover:bg-white/70'
@@ -480,7 +559,7 @@ const GalleryView = memo(function GalleryView({
             </div>
 
             {!isCompareMode && (
-              <div className="print-hidden flex items-center gap-2 w-full sm:w-auto sm:flex-initial min-w-0">
+              <div className="print-hidden flex flex-wrap items-center gap-2 w-full sm:w-auto sm:flex-initial min-w-0">
                 <SearchInput
                   id="gallery-search"
                   inputRef={searchInputRef}
@@ -489,8 +568,29 @@ const GalleryView = memo(function GalleryView({
                   onChange={handleKeywordChange}
                   placeholder="Search pictures…"
                   clearLabel="Clear gallery search"
-                  widthClass="flex-1 min-w-0 sm:w-56 md:w-64 md:max-w-sm"
+                  widthClass="flex-1 min-w-0 sm:w-48 md:w-56 md:max-w-sm"
                   variant="editorial"
+                />
+
+                <button
+                  type="button"
+                  aria-pressed={savedOnly}
+                  onClick={() => setSavedOnly((prev) => !prev)}
+                  className={`shrink-0 inline-flex items-center gap-1.5 px-2.5 py-1.5 min-h-[44px] sm:min-h-[36px] rounded-xl border text-xs font-semibold tabular-nums cursor-pointer transition-colors whitespace-nowrap ${
+                    savedOnly
+                      ? 'bg-potteries-brick text-white border-potteries-brick'
+                      : 'bg-paper-bg border-control-border text-ink-primary hover:bg-surface-muted'
+                  }`}
+                >
+                  <Bookmark className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                  <span>Saved only ({plateSet.size})</span>
+                </button>
+
+                <ExportMenu
+                  label="Export"
+                  itemCount={filteredGallery.length}
+                  filenamePrefix="962-leek-road-gallery"
+                  buildContent={handleBuildGalleryExport}
                 />
 
                 <button
@@ -796,6 +896,16 @@ const GalleryView = memo(function GalleryView({
                     <X className="w-3 h-3" aria-hidden="true" />
                   </FilterChipButton>
                 )}
+                {savedOnly && (
+                  <FilterChipButton
+                    onClick={() => setSavedOnly(false)}
+                    className="inline-flex items-center gap-1 px-2.5 py-1 min-h-[36px] rounded-full text-xs font-medium bg-potteries-brick text-white hover:bg-potteries-brick-hover cursor-pointer transition-colors"
+                  >
+                    <Bookmark className="w-3 h-3" aria-hidden="true" />
+                    <span>Saved only</span>
+                    <X className="w-3 h-3" aria-hidden="true" />
+                  </FilterChipButton>
+                )}
                 {licenceTier !== 'All' && (
                   <FilterChipButton
                     onClick={() => setLicenceTier('All')}
@@ -831,6 +941,27 @@ const GalleryView = memo(function GalleryView({
             onSelectPair={(pairId) => setComparePair(pairId)}
             onSelectImage={onSelectImage}
             onJumpToMap={onJumpToMap}
+            compareMode={compareMode}
+            onCompareModeChange={onCompareModeChange}
+            beforeIndex={compareBeforeIndex}
+            onBeforeIndexChange={onCompareBeforeIndexChange}
+            afterIndex={compareAfterIndex}
+            onAfterIndexChange={onCompareAfterIndexChange}
+          />
+        </Suspense>
+      ) : isMapView ? (
+        <Suspense
+          fallback={
+            <div className="rounded-2xl border border-border-hairline bg-white p-8 text-center text-sm text-ink-secondary">
+              Loading gallery map view…
+            </div>
+          }
+        >
+          <GalleryMapView
+            items={filteredGallery}
+            onSelectImage={onSelectImage}
+            onJumpToMap={onJumpToMap}
+            onSwitchToGrid={() => setViewMode('grid')}
           />
         </Suspense>
       ) : filteredGallery.length === 0 ? (
@@ -917,46 +1048,65 @@ const GalleryView = memo(function GalleryView({
                         </p>
                       )}
                     </div>
-                    <div className="print-hidden relative z-10 mt-auto pt-2 border-t border-border-hairline/80 flex flex-wrap items-center gap-1.5 min-h-[36px] sm:min-h-[34px]">
-                      {comparisonPair || (landmarkId && onJumpToMap) ? (
-                        <>
-                          {comparisonPair && (
-                            <button
-                              type="button"
-                              onClick={(e) => {
-                                e.stopPropagation();
-                                setComparePair(comparisonPair.id);
-                              }}
-                              className="inline-flex items-center gap-1 px-2 py-1 min-h-[44px] sm:min-h-[30px] rounded-md bg-potteries-brick/10 text-potteries-brick border border-potteries-brick/75 hover:bg-potteries-brick hover:text-white text-[11px] font-semibold whitespace-nowrap cursor-pointer transition-colors"
-                            >
-                              <SplitSquareHorizontal
-                                className="w-3 h-3 shrink-0"
-                                aria-hidden="true"
-                              />
-                              <span>Compare</span>
-                            </button>
-                          )}
-                          {landmarkId && onJumpToMap && (
-                            <button
-                              type="button"
-                              aria-label="View on map"
-                              onClick={(e) => {
-                                e.stopPropagation();
-                                onJumpToMap(landmarkId);
-                              }}
-                              className="inline-flex items-center gap-1 px-2 py-1 min-h-[44px] sm:min-h-[30px] rounded-md bg-[#1F4E5F]/10 text-[#1F4E5F] border border-[#1F4E5F]/75 hover:bg-[#1F4E5F] hover:text-white text-[11px] font-semibold whitespace-nowrap cursor-pointer transition-colors"
-                            >
-                              <MapPin className="w-3 h-3 shrink-0" aria-hidden="true" />
-                              <span>Map</span>
-                            </button>
-                          )}
-                        </>
-                      ) : (
-                        <span className="inline-flex items-center text-[11px] font-medium text-ink-secondary group-hover:text-potteries-brick transition-colors min-h-[30px]">
-                          View plate
-                        </span>
-                      )}
-                    </div>
+                    {!isPrinting && (
+                      <div className="print-hidden relative z-10 mt-auto pt-2 border-t border-border-hairline/80 flex flex-wrap items-center gap-1.5 min-h-[36px] sm:min-h-[34px]">
+                        <button
+                          type="button"
+                          aria-pressed={isPlateSaved(item.file)}
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            togglePlate(item.file);
+                          }}
+                          className={`inline-flex items-center gap-1 px-2 py-1 min-h-[44px] sm:min-h-[30px] rounded-md border text-[11px] font-semibold whitespace-nowrap cursor-pointer transition-colors ${
+                            isPlateSaved(item.file)
+                              ? 'bg-potteries-brick text-white border-potteries-brick'
+                              : 'bg-paper-bg text-ink-primary border-control-border hover:bg-surface-muted'
+                          }`}
+                        >
+                          <Bookmark className="w-3 h-3 shrink-0" aria-hidden="true" />
+                          <span>{isPlateSaved(item.file) ? 'Saved' : 'Save'}</span>
+                          <span className="sr-only"> {item.caption}</span>
+                        </button>
+                        {comparisonPair && (
+                          <button
+                            type="button"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              setComparePair(comparisonPair.id);
+                            }}
+                            className="inline-flex items-center gap-1 px-2 py-1 min-h-[44px] sm:min-h-[30px] rounded-md bg-potteries-brick/10 text-potteries-brick border border-potteries-brick/75 hover:bg-potteries-brick hover:text-white text-[11px] font-semibold whitespace-nowrap cursor-pointer transition-colors"
+                          >
+                            <SplitSquareHorizontal
+                              className="w-3 h-3 shrink-0"
+                              aria-hidden="true"
+                            />
+                            <span>Compare</span>
+                          </button>
+                        )}
+                        {landmarkId && onJumpToMap && (
+                          <button
+                            type="button"
+                            aria-label="View on map"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              onJumpToMap(landmarkId);
+                            }}
+                            className="inline-flex items-center gap-1 px-2 py-1 min-h-[44px] sm:min-h-[30px] rounded-md bg-[#1F4E5F]/10 text-[#1F4E5F] border border-[#1F4E5F]/75 hover:bg-[#1F4E5F] hover:text-white text-[11px] font-semibold whitespace-nowrap cursor-pointer transition-colors"
+                          >
+                            <MapPin className="w-3 h-3 shrink-0" aria-hidden="true" />
+                            <span>Map</span>
+                          </button>
+                        )}
+                        {!comparisonPair && !(landmarkId && onJumpToMap) && (
+                          <span
+                            aria-hidden="true"
+                            className="ml-auto inline-flex items-center gap-1 text-[11px] font-medium text-ink-secondary group-hover:text-potteries-brick transition-colors pointer-events-none"
+                          >
+                            <span>View plate</span>
+                          </span>
+                        )}
+                      </div>
+                    )}
                   </figcaption>
                 </figure>
               );
