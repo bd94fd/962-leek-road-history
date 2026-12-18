@@ -1,15 +1,15 @@
 # Bucknall & the Caldon Canal — Local History on Foot & 962 Leek Road Archive
 
-A mobile-first, offline-capable PWA local-history walking guide, 15-story read-aloud reader, 340-image archival gallery, and complete 15-section house-history dossier tracing **Bucknall, Hanley, Abbey Hulton, the Caldon Canal**, and **962 Leek Road** (formerly **Trent Terrace**, Stoke-on-Trent, `ST1 6AT`) from Domesday (`1066`) to `2026`.
+A mobile-first, offline-capable PWA local-history walking guide, 15-story read-aloud reader, 384-image archival gallery, and complete 15-section house-history dossier tracing **Bucknall, Hanley, Abbey Hulton, the Caldon Canal**, and **962 Leek Road** (formerly **Trent Terrace**, Stoke-on-Trent, `ST1 6AT`) from Domesday (`1066`) to `2026`.
 
 ## What's Inside
 - **`src/`** — React 19 + TypeScript + Vite + Tailwind CSS v4 mobile-first local history & house-archive web app (with `public/manifest.webmanifest` & `public/sw.js` PWA shell) featuring:
   - **Explore (`src/data/localStories.ts`, `StoryReaderModal.tsx`)** — Full-bleed heritage hero, 3 curated **Walking Adventures** (part of the unified **5-walkthrough** registry with printable trail sheets), persistent **Family Walk Stamp Book**, and 15 photo-forward, read-aloud local history stories with a full-screen Story Reader modal (**Listen Together** audio narration, *What to spot today*, *Did you know?*, *Show on Map*, collapsible *Archive sources*) plus curated Archival & Local Films
   - **Time Travel Map** — Interactive Leaflet map with Today↔1888 OS opacity slider, BGS geology layers, marker clustering, live GPS location tracking, 2 Guided Tours (6-stop Guided Era Tour + 6-stop Industrial Mining & Railway Tour), and direct *Read Full Story* links
-  - **340-Image Pictures Gallery** — Clean 2-column mobile / 3–4 column desktop visual grid with full-screen Lightbox
+  - **384-Image Pictures Gallery** — Clean 2-column mobile / 3–4 column desktop visual grid with full-screen Lightbox
   - **Illustrated Timeline (Deep Time–2026)** — Clean chronological rail with `Show on Map` links and collapsible `Sources`
   - **Our House** — Dedicated research section for 962 Leek Road / Trent Terrace (Print Dossier, Overview & Audit, 41-Bay Terrace Visualiser, WWI & Civic Resident Biographies, 31-Year HM Land Registry Sold-Price Tracker, and Archive Checklist)
-- **`public/images/`** — All **340 verified historic photographs, Ordnance Survey maps, aerials, floorplans, geology/mining layers, and archive screenshots**
+- **`public/images/`** — All **384 verified historic photographs, Ordnance Survey maps, aerials, floorplans, geology/mining layers, and archive screenshots**
 - **`docs/962_leek_road_dossier.md`** — Complete Deep Historical Edition dossier
 - **`DESIGN.md`** — Native **Google Stitch** design-system specification
 
@@ -48,7 +48,7 @@ npm run verify
 - `npm run check:tokens` — Enforce Tailwind v4 `@theme` archival colour tokens and 3-tier elevation utilities (`shadow-card`, `shadow-floating`, `shadow-modal`) across `src/` and `index.html`.
 - `npm run check:exports` — Statically verify that every runtime export in production `src/` modules has at least one non-test caller (preventing dead or test-only exports).
 - `npm run check:dist` — Verify production `dist/` output (`dist/index.html`, `dist/_headers`, non-empty `dist/images/optimized/`, and zero leaked raw `.png`/`.jpg`/`.jpeg` files in `dist/images/`).
-- `npm run optimize:images` — Generate responsive WebP and AVIF derivatives (2695 files: 1446 WebP + 1249 AVIF) in `public/images/optimized/` and update `src/data/imageVariants.json`, `src/data/heroVariant.json`, `src/data/heroManifest.json`, and `src/data/exploreMedia.json`.
+- `npm run optimize:images` — Generate responsive WebP and AVIF derivatives (2968 files: 1598 WebP + 1370 AVIF) in `public/images/optimized/` and update `src/data/imageVariants.json`, `src/data/heroVariant.json`, `src/data/heroManifest.json`, and `src/data/exploreMedia.json`.
 - `npm run sync:commons` — Download and normalize Wikimedia Commons assets from `src/data/commonsSources.json` into `public/images/`, update `src/data/imageManifest.json` with UK dates and canonical licences, and sync dossier captions.
 - `npm run sync:pasttrack` — Fetch unwatermarked `og:image` JPEGs from `src/data/pastTrackSources.json` into `public/images/`, merge attributed Staffordshire Past Track provenance into `src/data/imageManifest.json`, and sync dossier captions.
 - `npm run sync:dossier` — Synchronise local image alt captions in `docs/962_leek_road_dossier.md` in place from `src/data/imageManifest.json`.

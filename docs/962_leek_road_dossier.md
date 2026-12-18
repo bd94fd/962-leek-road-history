@@ -191,7 +191,7 @@ Comparing `962`'s neighbours documents the Edwardian terrace fabric (note that `
   - **`964 Leek Road`** (next door): [OnTheMarket `12615548`](https://www.onthemarket.com/details/12615548/)
 
 ### D. Newly Verified Public-Domain OS Maps & CC BY-SA Corridor Photographs (Wikimedia Commons)
-Added alongside the existing archive images with full structured provenance (<!-- sync:image-count:start -->**340 verified images total**<!-- sync:image-count:end --> across the archive, <!-- sync:section-4d-summary:start -->including **193 entries** in `src/data/commonsSources.json`, **92 entries** in `src/data/pastTrackSources.json`, and **230 numbered credits** below<!-- sync:section-4d-summary:end -->):
+Added alongside the existing archive images with full structured provenance (<!-- sync:image-count:start -->**384 verified images total**<!-- sync:image-count:end --> across the archive, <!-- sync:section-4d-summary:start -->including **206 entries** in `src/data/commonsSources.json`, **105 entries** in `src/data/pastTrackSources.json`, and **230 numbered credits** below<!-- sync:section-4d-summary:end -->):
 
 <!-- sync:section-4d-credits:start -->
 1. **1836 Ordnance Survey Drawing — City of Stoke-on-Trent (OSD 346, pre-railway Bucknall & Hanley corridor)** — Henry Stevens (Draughtsman), Open Government Licence v1.0 ([Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Ordnance_Survey_Drawings_-_City_Of_Stoke_On_Trent_(OSD_346).jpg) | [Open Government Licence v1.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/1/)).
@@ -1333,6 +1333,94 @@ Before Trent Terrace was built around 1900–1910, the narrow valley strip betwe
 ![14 September 2012 eastern view across Bucknall Hospital wards off Eaves Lane (Geograph 4255312)](../public/images/commons_2012_bucknall_hospital_4255312.jpg)
 <!-- slide -->
 ![24 March 2015 view of the damaged perimeter boundary wall at Bucknall Hospital, Eaves Lane (Geograph 4397935)](../public/images/commons_2015_bucknall_hospital_wall_4397935.jpg)
+<!-- slide -->
+![1974 photograph of The Brook House, Bucknall (built c.1636, recorded prior to dismantling) (13145)](../public/images/pasttrack_1974_brook_house_bucknall_13145.jpg)
+<!-- slide -->
+![1974 exterior view of two pottery calcining ovens on Werrington Road, Bucknall (15362)](../public/images/pasttrack_1974_pottery_calcining_ovens_werrington_road_15362.jpg)
+<!-- slide -->
+![1972 photograph of a 19th-century corner shop in Northwood, Stoke-on-Trent (6654)](../public/images/pasttrack_1972_shop_northwood_6654.jpg)
+<!-- slide -->
+![1985 photograph of public sculpture at 21 Bucknall New Road, Hanley (35085)](../public/images/pasttrack_1985_public_sculpture_bucknall_new_road_35085.jpg)
+<!-- slide -->
+![1979 view of the Milton Queen pottery narrowboat on the Caldon Canal at Johnsons Pottery, Hanley (17662)](../public/images/pasttrack_1979_milton_queen_caldon_canal_17662.jpg)
+<!-- slide -->
+![1974 view of Lichfield Street and the Bridge Inn beside the Caldon Canal bridge, Hanley (17668)](../public/images/pasttrack_1974_lichfield_street_bridge_inn_caldon_canal_17668.jpg)
+<!-- slide -->
+![1974 view along Lichfield Street looking towards Joiners Square and Victoria Road, Hanley (17667)](../public/images/pasttrack_1974_lichfield_street_joiners_square_17667.jpg)
+<!-- slide -->
+![1972 view of Windsor Street from the top of Botteslow Street, Hanley (17687)](../public/images/pasttrack_1972_windsor_street_botteslow_street_17687.jpg)
+<!-- slide -->
+![1974–1975 photograph of Hanley Power Station on Ridgway Road beside Hanley Park (built 1894) (6657)](../public/images/pasttrack_1974_1975_hanley_power_station_ridgway_road_6657.jpg)
+<!-- slide -->
+![c.1970s view of The Lake in Hanley Park (opened 1897) near Caldon Canal Bridges 5a and 6 (46013)](../public/images/pasttrack_1970s_lake_hanley_park_caldon_canal_46013.jpg)
+<!-- slide -->
+![1984 view of the Top Staircase Lock on the Caldon Canal at Cliffe Vale, Etruria (33643)](../public/images/pasttrack_1984_top_staircase_lock_caldon_canal_33643.jpg)
+<!-- slide -->
+![1992 photograph of the Royal Mail Delivery and Sorting Office on Leek Road, Stoke-on-Trent (33627)](../public/images/pasttrack_1992_royal_mail_sorting_office_leek_road_33627.jpg)
+<!-- slide -->
+![1982 Historic Buildings Survey photograph of The Roebuck Hotel, 16 Leek Road, Stoke (built c.1848–1857) (435)](../public/images/pasttrack_1982_roebuck_hotel_leek_road_435.jpg)
+<!-- slide -->
+![13 September 1982 view of surviving brick bottle kilns at the former Dresden Mills pottery works, Hanley (Geograph 6437845)](../public/images/commons_1982_bottle_kilns_dresden_mills_hanley_6437845.jpg)
+<!-- slide -->
+![1985 view of loading finished ware onto a Caldon Canal narrowboat at Johnson Brothers Imperial Works, Hanley (Geograph 3318415)](../public/images/commons_1985_loading_johnsons_pottery_imperial_works_3318415.jpg)
+<!-- slide -->
+![May 1993 view along the Caldon Canal industrial corridor at Hanley (Geograph 3858)](../public/images/commons_1993_caldon_canal_hanley_3858.jpg)
+<!-- slide -->
+![April 1978 view of Etruria Bottom Lock on the Caldon Canal near Etruria Junction (Geograph 4464810)](../public/images/commons_1978_etruria_bottom_lock_caldon_canal_4464810.jpg)
+<!-- slide -->
+![27 May 1978 view of the bottom lock chamber at Etruria Locks on the Caldon Canal (Geograph 6996438)](../public/images/commons_1978_bottom_chamber_etruria_locks_6996438.jpg)
+<!-- slide -->
+![27 May 1978 view of Locks 1 and 2 on the Caldon Canal at Etruria (Geograph 2464313)](../public/images/commons_1978_locks_1_and_2_caldon_canal_2464313.jpg)
+<!-- slide -->
+![September 1981 view of the Bedford Street Staircase locks on the Caldon Canal, Etruria (Geograph 603944)](../public/images/commons_1981_bedford_street_staircase_caldon_canal_603944.jpg)
+<!-- slide -->
+![6 July 1986 view of Shirley’s 1857 Etruscan Bone and Stone Mill beside the Caldon Canal at Etruria (Geograph 637717)](../public/images/commons_1986_shirleys_etruscan_bone_stone_mill_637717.jpg)
+<!-- slide -->
+![May 1993 view of Etruria canal junction and industrial buildings along the Caldon Canal (Commons:Etruria.jpg)](../public/images/commons_1993_etruria_caldon_canal_junction.jpg)
+<!-- slide -->
+![14 September 1999 view of the Bridgewater Pottery Works beside the Caldon Canal at Eastwood, Hanley (Geograph 344857)](../public/images/commons_1999_bridgewater_pottery_works_eastwood_344857.jpg)
+<!-- slide -->
+![14 September 1999 view of a canal lock chamber and balance beams at Etruria on the Caldon Canal (Geograph 344859)](../public/images/commons_1999_canal_lock_etruria_344859.jpg)
+<!-- slide -->
+![31 August 1970 photograph of a PMT bus departing Hanley Bus Station along the Hanley–Bucknall corridor (Geograph 7052508)](../public/images/commons_1970_bus_leaving_hanley_bus_station_7052508.jpg)
+<!-- slide -->
+![16 September 1999 view of the reclaimed coal spoil heap at Central Forest Park, Hanley (Geograph 344864)](../public/images/commons_1999_reclaimed_coal_spoil_heap_hanley_344864.jpg)
+<!-- slide -->
+![1963–1964 Bert Bentley view of the Roman Catholic Junior School block on Abbey Lane, Abbey Hulton](../public/images/potteries_1963_1964_abbey_lane_rc_junior_school.jpg)
+<!-- slide -->
+![1963–1964 Bert Bentley view west along Abbey Lane from Abbey Road with Abbey Hulton Infants School on the right](../public/images/potteries_1963_1964_abbey_lane_infants_school.jpg)
+<!-- slide -->
+![1963–1964 Bert Bentley photograph of the Church of Our Lady & St Benedict and Presbytery on Abbey Lane, Abbey Hulton](../public/images/potteries_1963_1964_abbey_lane_st_benedict_church.jpg)
+<!-- slide -->
+![1963–1964 Bert Bentley view north-east along Abbey Lane from Chapter Walk with Our Lady & St Benedict on the right](../public/images/potteries_1963_1964_abbey_lane_st_benedict_chapter_walk.jpg)
+<!-- slide -->
+![May 1958 photograph of Jackson Bros (Milton) Ltd, Aluminium & Bronze Founders (established 1910), Milton](../public/images/potteries_1958_jackson_bros_milton_foundry.jpg)
+<!-- slide -->
+![1890 Ordnance Survey map extract of Milton showing the village, Caldon Canal, and surrounding farmland](../public/images/potteries_1890_os_milton_overview.jpg)
+<!-- slide -->
+![1890 Ordnance Survey close-up map extract of Milton showing the Caldon Canal, River Trent, and early mills](../public/images/potteries_1890_os_milton_caldon_trent.jpg)
+<!-- slide -->
+![1907 Staffordshire Sentinel Business Reference Guide advertisement for James Moss, Builder, Contractor & Wheelwright, Milton](../public/images/potteries_1907_james_moss_milton_advert.jpg)
+<!-- slide -->
+![1909 trade advertisement for the British Aluminium Company Ltd listing its rolling mills at Milton, Staffordshire](../public/images/potteries_1909_british_aluminium_milton_advert.jpg)
+<!-- slide -->
+![19th-century illustration of Abbey Hulton Corn Mill on the River Trent (published 1904 in William Adams, an Old English Potter)](../public/images/potteries_1904_abbey_hulton_corn_mill.jpg)
+<!-- slide -->
+![c.1960s Peter Longshaw photograph of clearance at the top of Bucknall New Road looking towards Waterloo Road and St Luke’s School](../public/images/potteries_1960s_bucknall_new_road_clearance.jpg)
+<!-- slide -->
+![c.1960s Peter Longshaw view (1 of 3) of tower flats under construction at the top of Bucknall New Road, Hanley](../public/images/potteries_1960s_bucknall_new_road_flats_1.jpg)
+<!-- slide -->
+![c.1960s Peter Longshaw view (2 of 3) of tower flats construction flanking the top of Bucknall New Road, Hanley](../public/images/potteries_1960s_bucknall_new_road_flats_2.jpg)
+<!-- slide -->
+![c.1960s Peter Longshaw view (3 of 3) of multi-storey flats rising along Bucknall New Road, Hanley](../public/images/potteries_1960s_bucknall_new_road_flats_3.jpg)
+<!-- slide -->
+![c.1960s Peter Longshaw photograph of the pedestrian footbridge under construction across Bucknall New Road looking towards Hanley](../public/images/potteries_1960s_bucknall_new_road_footbridge.jpg)
+<!-- slide -->
+![July 2001 Steve Birks front elevation photograph of St Mary the Virgin Parish Church (Marychurch), Bucknall](../public/images/potteries_2001_st_mary_church_bucknall_front.jpg)
+<!-- slide -->
+![July 2001 Steve Birks side elevation photograph of St Mary the Virgin Parish Church and churchyard, Bucknall](../public/images/potteries_2001_st_mary_church_bucknall_side.jpg)
+<!-- slide -->
+![c.2001 ThePotteries.org record of Bucknall Methodist Church, Chapel Street (1992 photograph by Sean Simms, archived August 2001 by Steve Birks)](../public/images/potteries_2001_bucknall_methodist_church_chapel_st.jpg)
 ````
 
 *(Note: Past Track `38374`, Bucknall & Northwood Station looking south towards Berry Hill spoil tip, is embedded in Section 4A item 5.)*

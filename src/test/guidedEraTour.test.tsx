@@ -95,7 +95,7 @@ describe('MAP_LANDMARKS & GUIDED_TOUR_STOPS data integrity', () => {
     const landmarkIds = new Set(MAP_LANDMARKS.map((lm) => lm.id));
 
     const guidedTourStops = GUIDED_TOURS[0].stops;
-    expect(manifestFiles.size).toBe(340);
+    expect(manifestFiles.size).toBe(384);
     expect(MAP_LANDMARKS.length).toBeGreaterThanOrEqual(40);
     expect(guidedTourStops).toHaveLength(6);
 
