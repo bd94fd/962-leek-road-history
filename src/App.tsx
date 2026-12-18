@@ -280,7 +280,7 @@ function AudioTourMiniPlayerHost({
   onOpenStory: (storyId: string, queueStoryIds: readonly string[]) => void;
 }) {
   const audioTour = useAudioTourOptional();
-  if (hidden || !audioTour?.activeStory || !audioTour.isPlaying) {
+  if (hidden || !audioTour?.activeStory || (!audioTour.isPlaying && !audioTour.speechError)) {
     return null;
   }
   const AudioTourMiniPlayer = audioTourMiniPlayerLazy.getComponent();
@@ -771,6 +771,24 @@ export default function App() {
       mql?.removeEventListener?.('change', handleMediaChange);
     };
   }, []);
+
+  const handleExitPrintView = useCallback(() => {
+    printTrailIdRef.current = null;
+    setIsPrinting(false);
+    setPrintTrailId(null);
+    setIsPreparingPrint(false);
+  }, []);
+
+  useEffect(() => {
+    if (!isPrinting || isPreparingPrint) return;
+    const handleWindowFocus = () => {
+      handleExitPrintView();
+    };
+    window.addEventListener('focus', handleWindowFocus);
+    return () => {
+      window.removeEventListener('focus', handleWindowFocus);
+    };
+  }, [isPrinting, isPreparingPrint, handleExitPrintView]);
 
   const handlePrintDossier = useCallback(async () => {
     if (isPreparingPrint) return;
@@ -1899,14 +1917,16 @@ export default function App() {
                         : 'print-hidden hidden md:block md:order-2'
                     }
                   >
-                    <ArchiveSearch
-                      onSelectHit={handleSelectSearchHit}
-                      onViewAllInSection={handleViewAllInSection}
-                      onSelectGalleryItem={openSearchGalleryItem}
-                      isMobileOpen={mobileSearchOpen}
-                      focusTrigger={searchFocusTrigger}
-                      onRequestCloseMobile={handleCloseMobileSearch}
-                    />
+                    <TabErrorBoundary variant="compact" resetKey="archive-search">
+                      <ArchiveSearch
+                        onSelectHit={handleSelectSearchHit}
+                        onViewAllInSection={handleViewAllInSection}
+                        onSelectGalleryItem={openSearchGalleryItem}
+                        isMobileOpen={mobileSearchOpen}
+                        focusTrigger={searchFocusTrigger}
+                        onRequestCloseMobile={handleCloseMobileSearch}
+                      />
+                    </TabErrorBoundary>
                   </div>
                 </div>
               </div>
@@ -2027,36 +2047,48 @@ export default function App() {
               )}
 
               {isPrinting ? (
-                printTrailId ? (
-                  <TabErrorBoundary
-                    resetKey={`print-trail-${printTrailId}`}
-                    onRetry={() => handleRetryLazy(trailPrintLazy)}
-                  >
-                    <Suspense
-                      key={`print-trail-${printTrailId}-${lazyRetryTick}`}
-                      fallback={<TabLoadingFallback />}
+                <>
+                  <div className="print-hidden mb-4 flex items-center justify-between gap-3 rounded-xl border border-border-hairline bg-paper-bg px-4 py-2.5 text-sm text-ink-secondary">
+                    <span>Print preview active.</span>
+                    <button
+                      type="button"
+                      onClick={handleExitPrintView}
+                      className="inline-flex items-center px-3 py-1.5 min-h-[36px] rounded-lg text-xs font-semibold bg-white text-ink-primary border border-control-border hover:bg-paper-bg cursor-pointer transition-colors"
                     >
-                      <TrailPrintSheet adventureId={printTrailId} />
-                    </Suspense>
-                  </TabErrorBoundary>
-                ) : (
-                  <TabErrorBoundary
-                    resetKey="print-dossier"
-                    onRetry={() => handleRetryLazy(printDossierViewLazy)}
-                  >
-                    <Suspense
-                      key={`print-dossier-${lazyRetryTick}`}
-                      fallback={<TabLoadingFallback />}
+                      Exit print view
+                    </button>
+                  </div>
+                  {printTrailId ? (
+                    <TabErrorBoundary
+                      resetKey={`print-trail-${printTrailId}`}
+                      onRetry={() => handleRetryLazy(trailPrintLazy)}
                     >
-                      <PrintDossierView
-                        lazyRetryTick={lazyRetryTick}
+                      <Suspense
+                        key={`print-trail-${printTrailId}-${lazyRetryTick}`}
                         fallback={<TabLoadingFallback />}
-                        onSelectImage={openLightbox}
-                        onRetryLazy={handleRetryLazy}
-                      />
-                    </Suspense>
-                  </TabErrorBoundary>
-                )
+                      >
+                        <TrailPrintSheet adventureId={printTrailId} />
+                      </Suspense>
+                    </TabErrorBoundary>
+                  ) : (
+                    <TabErrorBoundary
+                      resetKey="print-dossier"
+                      onRetry={() => handleRetryLazy(printDossierViewLazy)}
+                    >
+                      <Suspense
+                        key={`print-dossier-${lazyRetryTick}`}
+                        fallback={<TabLoadingFallback />}
+                      >
+                        <PrintDossierView
+                          lazyRetryTick={lazyRetryTick}
+                          fallback={<TabLoadingFallback />}
+                          onSelectImage={openLightbox}
+                          onRetryLazy={handleRetryLazy}
+                        />
+                      </Suspense>
+                    </TabErrorBoundary>
+                  )}
+                </>
               ) : (
                 <div
                   role="tabpanel"
@@ -2233,11 +2265,13 @@ export default function App() {
               </div>
             </nav>
 
-            {/* Persistent Audio Tour Mini-Player (lazy-loaded only when playing/paused outside StoryReaderModal) */}
-            <AudioTourMiniPlayerHost
-              hidden={isPrinting || Boolean(storyReaderState)}
-              onOpenStory={openStoryReader}
-            />
+            {/* Persistent Audio Tour Mini-Player (lazy-loaded only when playing/paused/errored outside StoryReaderModal) */}
+            <TabErrorBoundary variant="compact" resetKey="audio-tour-mini-player">
+              <AudioTourMiniPlayerHost
+                hidden={isPrinting || Boolean(storyReaderState)}
+                onOpenStory={openStoryReader}
+              />
+            </TabErrorBoundary>
 
             {(storyReaderState || collectionDrawerOpen || lightboxState) && (
               <Suspense fallback={null}>

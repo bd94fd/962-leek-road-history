@@ -459,19 +459,22 @@ describe('Wave 30 — Historic Map & Walking Trail Parity', () => {
       />
     );
 
-    // Every trail card exposes GPX, GeoJSON, and Google Maps walking directions
-    const gpxButtons = screen.getAllByRole('button', { name: /GPX/i });
-    const geoJsonButtons = screen.getAllByRole('button', { name: /GeoJSON/i });
-    const routeLinks = screen.getAllByRole('link', { name: /Route in Maps/i });
-    expect(gpxButtons.length).toBeGreaterThanOrEqual(3);
-    expect(geoJsonButtons.length).toBeGreaterThanOrEqual(3);
-    expect(routeLinks.length).toBeGreaterThanOrEqual(3);
-    expect(routeLinks[0].getAttribute('href')).toContain('google.com/maps/dir/');
-    expect(routeLinks[0].getAttribute('href')).toContain('travelmode=walking');
+    // Every trail card exposes GPX, GeoJSON, and Google Maps walking directions inside its More menu
+    const trailMoreButtons = screen.getAllByRole('button', { name: /^More/i });
+    expect(trailMoreButtons.length).toBeGreaterThanOrEqual(3);
+    for (const moreBtn of trailMoreButtons.slice(0, 3)) {
+      await user.click(moreBtn);
+      expect(screen.getByRole('menuitem', { name: /GPX/i })).toBeTruthy();
+      expect(screen.getByRole('menuitem', { name: /GeoJSON/i })).toBeTruthy();
+      const routeLink = screen.getByRole('menuitem', { name: /Route in Maps/i });
+      expect(routeLink.getAttribute('href')).toContain('google.com/maps/dir/');
+      expect(routeLink.getAttribute('href')).toContain('travelmode=walking');
+      await user.click(moreBtn);
+    }
 
     // HistoricMapTab More menu exposes corridor pin GPX & GeoJSON downloads
-    render(<HistoricMapTab onSelectImage={vi.fn()} />);
-    await user.click(screen.getByRole('button', { name: /More/i }));
+    const { container: mapContainer } = render(<HistoricMapTab onSelectImage={vi.fn()} />);
+    await user.click(within(mapContainer).getByRole('button', { name: /More/i }));
     expect(screen.getByRole('menuitem', { name: /Export Pins \(GPX\)/i })).toBeTruthy();
     expect(screen.getByRole('menuitem', { name: /Export Pins \(GeoJSON\)/i })).toBeTruthy();
   });

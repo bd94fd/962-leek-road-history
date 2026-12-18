@@ -13,6 +13,7 @@ import {
 } from 'react';
 import 'leaflet/dist/leaflet.css';
 import {
+  AlertTriangle,
   ArrowLeftRight,
   BookOpen,
   Camera,
@@ -328,6 +329,7 @@ const LiveOsgbReadout = memo(function LiveOsgbReadout({
   const coordsRef = useRef(coords);
   coordsRef.current = coords;
   const [copiedCoords, setCopiedCoords] = useState(false);
+  const [copyCoordsFailed, setCopyCoordsFailed] = useState(false);
   const [gotoOpen, setGotoOpen] = useState(false);
   const [gotoInput, setGotoInput] = useState('');
   const [gotoError, setGotoError] = useState<string | null>(null);
@@ -370,9 +372,11 @@ const LiveOsgbReadout = memo(function LiveOsgbReadout({
       </span>
       <CopyActionButton
         copied={copiedCoords}
+        copyFailed={copyCoordsFailed}
         idleLabel="Copy"
-        idleContext="OSGB36 grid reference and coordinates"
-        copiedContext="OSGB36 grid reference and coordinates"
+        idleContext="National Grid reference and coordinates"
+        copiedContext="National Grid reference and coordinates"
+        failedContext="National Grid reference and coordinates"
         idleIcon={<Copy className="w-3 h-3" aria-hidden="true" />}
         copiedIcon={<Check className="w-3 h-3 text-[#2B593F]" aria-hidden="true" />}
         onClick={() => {
@@ -381,8 +385,12 @@ const LiveOsgbReadout = memo(function LiveOsgbReadout({
           const text = `${grid} (${latest.lat.toFixed(5)}, ${latest.lon.toFixed(5)})`;
           void copyTextToClipboard(text).then((ok) => {
             if (ok) {
+              setCopyCoordsFailed(false);
               setCopiedCoords(true);
               window.setTimeout(() => setCopiedCoords(false), 1800);
+            } else {
+              setCopyCoordsFailed(true);
+              window.setTimeout(() => setCopyCoordsFailed(false), 2200);
             }
           });
         }}
@@ -772,6 +780,7 @@ function HistoricMapTab({
   });
   const [coordinatePin, setCoordinatePin] = useState<ParsedCoordinateQuery | null>(null);
   const [copiedPinLink, setCopiedPinLink] = useState(false);
+  const [copyPinLinkFailed, setCopyPinLinkFailed] = useState(false);
   const [arrivalBannerStop, setArrivalBannerStop] = useState<{
     stop: MapLandmark;
     walk: WalkingDistanceInfo;
@@ -833,10 +842,15 @@ function HistoricMapTab({
   );
   const [inspectorTab, setInspectorTab] = useState<'overview' | 'plates' | 'sources'>('overview');
   const [copiedMapLink, setCopiedMapLink] = useState(false);
+  const [copyMapLinkFailed, setCopyMapLinkFailed] = useState(false);
   const [copiedInspectorLink, setCopiedInspectorLink] = useState(false);
+  const [copyInspectorLinkFailed, setCopyInspectorLinkFailed] = useState(false);
   const [measureMode, setMeasureMode] = useState<MeasureMode>('off');
   const [measurePoints, setMeasurePoints] = useState<[number, number][]>([]);
   const [copiedMeasure, setCopiedMeasure] = useState(false);
+  const [copyMeasureFailed, setCopyMeasureFailed] = useState(false);
+  const [mobileTourNarrativeOpen, setMobileTourNarrativeOpen] = useState(false);
+  const consecutiveGpsErrorsRef = useRef(0);
   const [layersPopoverOpen, setLayersPopoverOpen] = useState(false);
   const [moreMenuOpen, setMoreMenuOpen] = useState(false);
   const [showAerialViews, setShowAerialViews] = useState<boolean>(
@@ -1144,7 +1158,8 @@ function HistoricMapTab({
         setActiveTourId(tourOverrideId);
       }
       setSelectedTrailId(null);
-      setComparisonMode('fade');
+      setMeasureMode('off');
+      setMeasurePoints([]);
       setTourStepIndex(clamped);
       setPinFilter('All');
       setSelectedId(targetLandmark.id);
@@ -1175,9 +1190,12 @@ function HistoricMapTab({
   const handleToggleTour = useCallback(() => {
     if (tourActive) {
       setTourActive(false);
+      setMobileTourNarrativeOpen(false);
       setRailMode('landmark');
     } else {
       setSelectedTrailId(null);
+      setMeasureMode('off');
+      setMeasurePoints([]);
       setTourActive(true);
       setRailMode('tour');
       applyTourStop(0);
@@ -1613,8 +1631,13 @@ function HistoricMapTab({
     const url = `${window.location.origin}${window.location.pathname}${hash}`;
     const ok = await copyTextToClipboard(url);
     if (ok) {
+      setCopyPinLinkFailed(false);
       setCopiedPinLink(true);
       window.setTimeout(() => setCopiedPinLink(false), 1800);
+    } else {
+      setCopyPinLinkFailed(true);
+      setLiveStatus('Could not copy link to clipboard.');
+      window.setTimeout(() => setCopyPinLinkFailed(false), 2200);
     }
   }, [coordinatePin, buildCurrentMapUrlParams]);
 
@@ -1655,11 +1678,22 @@ function HistoricMapTab({
       const ok = await copyTextToClipboard(url);
       if (ok) {
         if (landmarkIdOverride) {
+          setCopyInspectorLinkFailed(false);
           setCopiedInspectorLink(true);
           window.setTimeout(() => setCopiedInspectorLink(false), 1800);
         } else {
+          setCopyMapLinkFailed(false);
           setCopiedMapLink(true);
           window.setTimeout(() => setCopiedMapLink(false), 1800);
+        }
+      } else {
+        setLiveStatus('Could not copy link to clipboard.');
+        if (landmarkIdOverride) {
+          setCopyInspectorLinkFailed(true);
+          window.setTimeout(() => setCopyInspectorLinkFailed(false), 2200);
+        } else {
+          setCopyMapLinkFailed(true);
+          window.setTimeout(() => setCopyMapLinkFailed(false), 2200);
         }
       }
     },
@@ -1914,6 +1948,7 @@ function HistoricMapTab({
     }
     watchIdRef.current = null;
     lastGpsFixRef.current = null;
+    consecutiveGpsErrorsRef.current = 0;
     setIsTrackingGps(false);
     setIsLocating(false);
     setGpsFollowPaused(false);
@@ -1927,7 +1962,7 @@ function HistoricMapTab({
   useEffect(() => {
     if (!isActive || isPrinting) {
       if (watchIdRef.current !== null || isTrackingGpsRef.current) {
-        stopGpsTracking(false);
+        stopGpsTracking(true);
       }
     }
   }, [isActive, isPrinting, stopGpsTracking]);
@@ -1939,6 +1974,7 @@ function HistoricMapTab({
   }, [stopGpsTracking]);
 
   const applyGpsPosition = useCallback((position: GeolocationPosition) => {
+    consecutiveGpsErrorsRef.current = 0;
     setIsLocating(false);
     const { latitude, longitude, accuracy } = position.coords;
     const prevFix = lastGpsFixRef.current;
@@ -2011,16 +2047,26 @@ function HistoricMapTab({
     setGpsFollowPaused(false);
     setLocationStatus('Finding your location…');
 
+    const isWatching = typeof navigator.geolocation.watchPosition === 'function';
+    consecutiveGpsErrorsRef.current = 0;
+
     const onError = (error: GeolocationPositionError) => {
-      stopGpsTracking(false);
       if (error && error.code === 1) {
+        stopGpsTracking(true);
         setLocationStatus(
           'Location access was declined — enable location in your browser settings if you’d like to see yourself on the map.'
         );
-      } else {
+        return;
+      }
+      consecutiveGpsErrorsRef.current += 1;
+      if (!isWatching || consecutiveGpsErrorsRef.current >= 3) {
+        stopGpsTracking(false);
         setLocationStatus(
           'Couldn’t determine your location right now — you can still browse all stops on the map.'
         );
+      } else {
+        setIsLocating(false);
+        setLocationStatus('Waiting for a clearer GPS signal — live walking mode is still active.');
       }
     };
 
@@ -2030,7 +2076,7 @@ function HistoricMapTab({
       maximumAge: 15000,
     };
 
-    if (typeof navigator.geolocation.watchPosition === 'function') {
+    if (isWatching) {
       setIsTrackingGps(true);
       watchIdRef.current = navigator.geolocation.watchPosition(
         applyGpsPosition,
@@ -2415,7 +2461,12 @@ function HistoricMapTab({
 
       const layer = L.tileLayer(layerDef.url, tileOptions);
       let fallbackMounted = false;
-      layer.on('tileload', () => clearTileError(slot));
+      let tileLoadCount = 0;
+      let tileErrorCount = 0;
+      layer.on('tileload', () => {
+        tileLoadCount += 1;
+        clearTileError(slot);
+      });
       layer.on('tileerror', () => {
         const stillVisible =
           slot === 'base' ||
@@ -2423,13 +2474,20 @@ function HistoricMapTab({
           comparisonModeRef.current === 'spyglass' ||
           historicOpacityRef.current > 0;
         if (layerRef.current === layer && stillVisible) {
-          recordTileError(slot, layerDef.label);
-          if (!fallbackMounted) {
-            const fallback = createLocalPlateOverlay(layerId, getEffectiveOpacity(), paneName);
-            if (fallback) {
-              fallbackMounted = true;
-              map.removeLayer(layer);
-              finalizeMounted(fallback);
+          tileErrorCount += 1;
+          const totalTiles = tileLoadCount + tileErrorCount;
+          const exceededThreshold =
+            (tileErrorCount >= 3 && tileLoadCount === 0) ||
+            (totalTiles >= 4 && tileErrorCount / totalTiles > 0.5);
+          if (exceededThreshold) {
+            recordTileError(slot, layerDef.label);
+            if (!fallbackMounted) {
+              const fallback = createLocalPlateOverlay(layerId, getEffectiveOpacity(), paneName);
+              if (fallback) {
+                fallbackMounted = true;
+                map.removeLayer(layer);
+                finalizeMounted(fallback);
+              }
             }
           }
         }
@@ -3798,7 +3856,9 @@ function HistoricMapTab({
                     className={`w-full flex items-center gap-2 px-2.5 py-2 min-h-[36px] rounded-lg text-xs font-semibold cursor-pointer transition-colors ${
                       copiedMapLink
                         ? 'bg-[#2B593F] text-white'
-                        : 'text-ink-primary hover:bg-paper-bg'
+                        : copyMapLinkFailed
+                          ? 'bg-potteries-brick text-white'
+                          : 'text-ink-primary hover:bg-paper-bg'
                     }`}
                   >
                     {copiedMapLink ? (
@@ -3806,6 +3866,12 @@ function HistoricMapTab({
                         <Check className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                         <span>Copied Link</span>
                         <span className="sr-only"> to current map view</span>
+                      </>
+                    ) : copyMapLinkFailed ? (
+                      <>
+                        <AlertTriangle className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                        <span>Copy failed</span>
+                        <span className="sr-only"> for current map view link</span>
                       </>
                     ) : (
                       <>
@@ -3821,6 +3887,7 @@ function HistoricMapTab({
                   <button
                     type="button"
                     role="menuitem"
+                    disabled={filteredLandmarks.length === 0}
                     onClick={() => {
                       downloadTextFile(
                         sanitizeExportFilename('962-leek-road-landmarks', 'gpx'),
@@ -3829,7 +3896,7 @@ function HistoricMapTab({
                       );
                       setMoreMenuOpen(false);
                     }}
-                    className="w-full flex items-center gap-2 px-2.5 py-2 min-h-[36px] rounded-lg text-xs font-semibold text-ink-primary hover:bg-paper-bg cursor-pointer transition-colors"
+                    className="w-full flex items-center gap-2 px-2.5 py-2 min-h-[36px] rounded-lg text-xs font-semibold text-ink-primary hover:bg-paper-bg disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer transition-colors"
                   >
                     <Download
                       className="w-3.5 h-3.5 shrink-0 text-ink-secondary"
@@ -3840,6 +3907,7 @@ function HistoricMapTab({
                   <button
                     type="button"
                     role="menuitem"
+                    disabled={filteredLandmarks.length === 0}
                     onClick={() => {
                       downloadTextFile(
                         sanitizeExportFilename('962-leek-road-landmarks', 'geojson'),
@@ -3848,7 +3916,7 @@ function HistoricMapTab({
                       );
                       setMoreMenuOpen(false);
                     }}
-                    className="w-full flex items-center gap-2 px-2.5 py-2 min-h-[36px] rounded-lg text-xs font-semibold text-ink-primary hover:bg-paper-bg cursor-pointer transition-colors"
+                    className="w-full flex items-center gap-2 px-2.5 py-2 min-h-[36px] rounded-lg text-xs font-semibold text-ink-primary hover:bg-paper-bg disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer transition-colors"
                   >
                     <Download
                       className="w-3.5 h-3.5 shrink-0 text-ink-secondary"
@@ -3864,7 +3932,7 @@ function HistoricMapTab({
                     onClick={() => setMoreMenuOpen(false)}
                     className="w-full flex items-center justify-between gap-2 px-2.5 py-2 min-h-[36px] rounded-lg text-xs font-semibold text-[#1F4E5F] hover:bg-paper-bg"
                   >
-                    <span>NLS Side-by-Side</span>
+                    <span>Historic Maps Side-by-Side</span>
                     <ExternalLink className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                     <span className="sr-only"> (opens in new tab)</span>
                   </a>
@@ -3878,7 +3946,7 @@ function HistoricMapTab({
         <div
           ref={comparisonBarRef}
           data-testid="map-dual-layer-bar"
-          className="grid grid-cols-[minmax(0,1fr)_auto] sm:flex sm:flex-nowrap items-center gap-1.5 sm:gap-2 pt-1.5 border-t border-surface-muted"
+          className="grid grid-cols-[minmax(0,1fr)_auto] sm:flex sm:flex-nowrap items-center gap-1.5 sm:gap-2 pt-1.5 border-t border-border-hairline"
         >
           <div className="col-start-1 row-start-1 sm:col-auto sm:row-auto flex items-center gap-1.5 min-w-0 sm:flex-1">
             <label
@@ -3968,7 +4036,7 @@ function HistoricMapTab({
             aria-label="Layers and Filters"
             className="popover-reveal fixed inset-x-2 bottom-[calc(4rem+env(safe-area-inset-bottom))] max-h-[min(70dvh,calc(100dvh-7.5rem))] rounded-2xl sm:absolute sm:inset-x-auto sm:bottom-auto sm:right-2 lg:right-36 sm:top-full sm:mt-2 sm:w-[380px] sm:max-w-[calc(100vw-2rem)] sm:max-h-[min(68vh,calc(100vh-14rem))] sm:rounded-xl z-40 overflow-y-auto overscroll-contain bg-white border border-border-hairline shadow-modal px-4 pb-4 pt-0 space-y-3.5"
           >
-            <div className="sticky top-0 z-10 -mx-4 px-4 pt-3 pb-2 bg-white border-b border-surface-muted flex items-center justify-between gap-2">
+            <div className="sticky top-0 z-10 -mx-4 px-4 pt-3 pb-2 bg-white border-b border-border-hairline flex items-center justify-between gap-2">
               <span className="text-xs font-bold uppercase tracking-wider text-blue-brick">
                 Layers &amp; Filters
               </span>
@@ -4209,7 +4277,7 @@ function HistoricMapTab({
             </div>
 
             {/* Section 3: Measure Tools */}
-            <div className="flex items-center justify-between gap-2 pt-2.5 border-t border-surface-muted">
+            <div className="flex items-center justify-between gap-2 pt-2.5 border-t border-border-hairline">
               <span className="text-[11px] font-semibold text-ink-secondary">Measure on Map</span>
               {/* biome-ignore lint/a11y/useSemanticElements: measure mode toggle group uses ARIA group */}
               <div className="flex gap-1" role="group" aria-label="Map measurement tool">
@@ -4217,8 +4285,12 @@ function HistoricMapTab({
                   type="button"
                   aria-pressed={measureMode === 'distance'}
                   onClick={() => {
-                    setMeasureMode((prev) => (prev === 'distance' ? 'off' : 'distance'));
+                    const nextMode = measureMode === 'distance' ? 'off' : 'distance';
+                    setMeasureMode(nextMode);
                     setMeasurePoints([]);
+                    if (nextMode !== 'off') {
+                      setLayersPopoverOpen(false);
+                    }
                   }}
                   className={`inline-flex items-center gap-1 px-2.5 py-1 min-h-[32px] rounded-lg text-xs font-semibold border whitespace-nowrap transition-colors cursor-pointer ${
                     measureMode === 'distance'
@@ -4233,8 +4305,12 @@ function HistoricMapTab({
                   type="button"
                   aria-pressed={measureMode === 'area'}
                   onClick={() => {
-                    setMeasureMode((prev) => (prev === 'area' ? 'off' : 'area'));
+                    const nextMode = measureMode === 'area' ? 'off' : 'area';
+                    setMeasureMode(nextMode);
                     setMeasurePoints([]);
+                    if (nextMode !== 'off') {
+                      setLayersPopoverOpen(false);
+                    }
                   }}
                   className={`inline-flex items-center gap-1 px-2.5 py-1 min-h-[32px] rounded-lg text-xs font-semibold border whitespace-nowrap transition-colors cursor-pointer ${
                     measureMode === 'area'
@@ -4248,7 +4324,7 @@ function HistoricMapTab({
             </div>
 
             {/* Section 4: Underground Colliery & Geology Layers */}
-            <div className="space-y-2 pt-2.5 border-t border-surface-muted">
+            <div className="space-y-2 pt-2.5 border-t border-border-hairline">
               <div className="flex items-center gap-1.5 text-[11px] font-semibold text-blue-brick">
                 <Pickaxe className="w-3.5 h-3.5" aria-hidden="true" />
                 <span>Underground Colliery &amp; Geology Layers</span>
@@ -4304,7 +4380,7 @@ function HistoricMapTab({
                   onClick={() => openPlateByFilename('coal_mine_entries_2026.png')}
                   className="inline-flex items-center min-h-[36px] sm:min-h-[32px] px-2 py-1 rounded text-potteries-brick hover:bg-potteries-brick/10 hover:underline font-medium cursor-pointer"
                 >
-                  View 2026 MRA Mine Entries Plate
+                  View 2026 Mining Remediation Authority Mine Entries Plate
                 </button>
                 <span aria-hidden="true" className="text-ink-secondary">
                   ·
@@ -4417,15 +4493,32 @@ function HistoricMapTab({
                         : formatAreaMetricImperial(computePolygonAreaSqMeters(measurePoints));
                     void copyTextToClipboard(summary).then((ok) => {
                       if (ok) {
+                        setCopyMeasureFailed(false);
                         setCopiedMeasure(true);
                         window.setTimeout(() => setCopiedMeasure(false), 1800);
+                      } else {
+                        setCopyMeasureFailed(true);
+                        setLiveStatus('Could not copy measurement to clipboard.');
+                        window.setTimeout(() => setCopyMeasureFailed(false), 2200);
                       }
                     });
                   }}
-                  className="inline-flex items-center gap-1 px-2.5 py-1.5 min-h-[36px] sm:min-h-[32px] rounded bg-blue-brick text-white hover:bg-blue-brick-hover cursor-pointer"
+                  className={`inline-flex items-center gap-1 px-2.5 py-1.5 min-h-[36px] sm:min-h-[32px] rounded text-white cursor-pointer transition-colors ${
+                    copyMeasureFailed
+                      ? 'bg-potteries-brick hover:bg-potteries-brick-hover'
+                      : 'bg-blue-brick hover:bg-blue-brick-hover'
+                  }`}
                 >
-                  {copiedMeasure ? <Check className="w-3 h-3" /> : <Copy className="w-3 h-3" />}
-                  <span>{copiedMeasure ? 'Copied' : 'Copy'}</span>
+                  {copiedMeasure ? (
+                    <Check className="w-3 h-3" aria-hidden="true" />
+                  ) : copyMeasureFailed ? (
+                    <AlertTriangle className="w-3 h-3" aria-hidden="true" />
+                  ) : (
+                    <Copy className="w-3 h-3" aria-hidden="true" />
+                  )}
+                  <span>
+                    {copiedMeasure ? 'Copied' : copyMeasureFailed ? 'Copy failed' : 'Copy'}
+                  </span>
                 </button>
                 <button
                   type="button"
@@ -4501,6 +4594,11 @@ function HistoricMapTab({
                 <>
                   <Check className="w-3.5 h-3.5 text-[#2B593F]" aria-hidden="true" />
                   <span>Copied Link</span>
+                </>
+              ) : copyPinLinkFailed ? (
+                <>
+                  <AlertTriangle className="w-3.5 h-3.5 text-potteries-brick" aria-hidden="true" />
+                  <span>Copy failed</span>
                 </>
               ) : (
                 <>
@@ -4679,7 +4777,7 @@ function HistoricMapTab({
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
         <section
           aria-label="Interactive corridor map"
-          className="lg:col-span-8 bg-white rounded-xl border border-surface-divider overflow-hidden shadow-card flex flex-col lg:h-[646px]"
+          className="lg:col-span-8 bg-white rounded-2xl border border-border-hairline overflow-hidden shadow-card flex flex-col lg:h-[clamp(480px,calc(100dvh-18rem),646px)]"
         >
           {/* biome-ignore lint/a11y/useValidAnchor: in-page landmark link prevents hash overwrite while preserving semantic anchor navigation */}
           <a
@@ -4761,26 +4859,44 @@ function HistoricMapTab({
           {tourActive && (
             <nav
               aria-label="Mobile era tour controls"
-              className="lg:hidden px-3 py-2.5 bg-paper-bg border-t-2 border-potteries-brick flex flex-wrap items-center justify-between gap-2"
+              className="lg:hidden px-3 py-2.5 bg-paper-bg border-t-2 border-potteries-brick space-y-2"
             >
-              <div className="min-w-0 flex flex-wrap items-center gap-1.5 text-xs font-mono-ref">
-                <span className="px-2 py-0.5 rounded bg-potteries-brick text-white font-semibold whitespace-nowrap">
-                  Stop {activeTourStop.stepNumber}/{activeTourStops.length}
-                </span>
-                <span className="text-ink-primary font-semibold">{activeTourStop.era}</span>
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="min-w-0 flex flex-wrap items-center gap-1.5 text-xs font-mono-ref">
+                  <span className="px-2 py-0.5 rounded bg-potteries-brick text-white font-semibold whitespace-nowrap">
+                    Stop {activeTourStop.stepNumber}/{activeTourStops.length}
+                  </span>
+                  <span className="text-ink-primary font-semibold">{activeTourStop.era}</span>
+                </div>
+                <div className="flex items-center gap-1.5 shrink-0">
+                  <button
+                    type="button"
+                    aria-expanded={mobileTourNarrativeOpen}
+                    onClick={() => setMobileTourNarrativeOpen((prev) => !prev)}
+                    className="inline-flex items-center gap-1 px-2.5 py-1.5 min-h-[36px] rounded-lg bg-white border border-control-border text-xs font-semibold text-blue-brick hover:bg-surface-muted transition-colors cursor-pointer"
+                  >
+                    <span>{mobileTourNarrativeOpen ? 'Hide' : 'Notes'}</span>
+                  </button>
+                  <StepperControls
+                    onPrev={() => applyTourStop(tourStepIndex - 1)}
+                    onNext={() => applyTourStop(tourStepIndex + 1)}
+                    canPrev={tourStepIndex > 0}
+                    canNext={tourStepIndex < activeTourStops.length - 1}
+                    prevLabel="Prev"
+                    nextLabel="Next"
+                    prevAriaLabel="Previous tour stop"
+                    nextAriaLabel="Next tour stop"
+                    size="md"
+                    className="flex items-center gap-1.5 shrink-0"
+                  />
+                </div>
               </div>
-              <StepperControls
-                onPrev={() => applyTourStop(tourStepIndex - 1)}
-                onNext={() => applyTourStop(tourStepIndex + 1)}
-                canPrev={tourStepIndex > 0}
-                canNext={tourStepIndex < activeTourStops.length - 1}
-                prevLabel="Prev"
-                nextLabel="Next"
-                prevAriaLabel="Previous tour stop"
-                nextAriaLabel="Next tour stop"
-                size="md"
-                className="flex items-center gap-1.5 shrink-0"
-              />
+              {mobileTourNarrativeOpen && (
+                <div className="view-reveal pt-2 border-t border-border-hairline space-y-1 text-xs text-ink-secondary">
+                  <p className="font-semibold text-ink-primary">{activeTourStop.title}</p>
+                  <p className="leading-relaxed">{activeTourStop.narrative}</p>
+                </div>
+              )}
             </nav>
           )}
 
@@ -4819,7 +4935,8 @@ function HistoricMapTab({
               <span className="fine-pointer-only">
                 Arrow keys move pins · Enter/Space selects ·{' '}
               </span>
-              Maps: OpenStreetMap · Esri · NLS · British Geological Survey (OGL v3.0)
+              Maps: OpenStreetMap · Esri · National Library of Scotland · British Geological Survey
+              (OGL v3.0)
             </span>
           </div>
         </section>
@@ -4832,7 +4949,7 @@ function HistoricMapTab({
           aria-label={
             tourActive && railMode === 'tour' ? 'Guided Era Tour' : 'Selected map landmark details'
           }
-          className="scroll-target-record lg:col-span-4 bg-white rounded-xl border border-surface-divider overflow-hidden shadow-card flex flex-col lg:h-[646px] lg:max-h-[646px] print:h-auto print:max-h-none print:overflow-visible focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-brick"
+          className="scroll-target-record lg:col-span-4 bg-white rounded-2xl border border-border-hairline overflow-hidden shadow-card flex flex-col lg:h-[clamp(480px,calc(100dvh-18rem),646px)] lg:max-h-[clamp(480px,calc(100dvh-18rem),646px)] print:h-auto print:max-h-none print:overflow-visible focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-brick"
         >
           {/* Consolidated Top Utility Row when Guided Era Tour is Active */}
           {tourActive && (
@@ -5206,7 +5323,9 @@ function HistoricMapTab({
                       className={`shrink-0 inline-flex items-center gap-1 px-2.5 py-1 min-h-[36px] sm:min-h-[32px] rounded-md border text-[11px] font-mono-ref cursor-pointer transition-colors ${
                         copiedInspectorLink
                           ? 'bg-[#2B593F] text-white border-[#2B593F]'
-                          : 'bg-paper-bg text-blue-brick border-control-border hover:bg-white'
+                          : copyInspectorLinkFailed
+                            ? 'bg-potteries-brick text-white border-potteries-brick'
+                            : 'bg-paper-bg text-blue-brick border-control-border hover:bg-white'
                       }`}
                     >
                       {copiedInspectorLink ? (
@@ -5214,6 +5333,12 @@ function HistoricMapTab({
                           <Check className="w-3 h-3" aria-hidden="true" />
                           <span>Copied</span>
                           <span className="sr-only"> link to {selectedLandmark.title}</span>
+                        </>
+                      ) : copyInspectorLinkFailed ? (
+                        <>
+                          <AlertTriangle className="w-3 h-3" aria-hidden="true" />
+                          <span>Copy failed</span>
+                          <span className="sr-only"> for {selectedLandmark.title} link</span>
                         </>
                       ) : (
                         <>
@@ -5374,7 +5499,7 @@ function HistoricMapTab({
                             onClick={onJumpToGallery}
                             className="inline-flex items-center gap-1.5 px-3 py-2 min-h-[40px] rounded-xl bg-paper-bg text-blue-brick border border-control-border hover:bg-white text-xs font-semibold cursor-pointer"
                           >
-                            <span>Browse Full Gallery</span>
+                            <span>Browse All Pictures</span>
                           </button>
                         )}
                         <a
@@ -5437,7 +5562,7 @@ function HistoricMapTab({
                             rel="noopener noreferrer"
                             className="relative inline-flex items-center justify-between px-2.5 py-2 rounded-lg bg-paper-bg border border-control-border text-blue-brick hover:border-blue-brick font-medium"
                           >
-                            <span>NLS Side-by-Side</span>
+                            <span>Historic Maps Side-by-Side</span>
                             <ExternalLink className="w-3 h-3 shrink-0" aria-hidden="true" />
                             <span className="sr-only"> (opens in new tab)</span>
                           </a>
@@ -5518,7 +5643,7 @@ function HistoricMapTab({
       </div>
 
       {/* Accessible Keyboard-Navigable Landmark & Corridor Photo Directory */}
-      <section className="bg-white rounded-xl border border-surface-divider p-5 sm:p-6 space-y-4">
+      <section className="bg-white rounded-2xl border border-border-hairline shadow-card p-5 sm:p-6 space-y-4">
         <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
           <div>
             <h3 className="text-lg font-medium text-ink-primary">
@@ -5736,13 +5861,13 @@ function HistoricMapTab({
       {/* BGS Onshore Boreholes & Statutory Heritage Reference Panel */}
       <section
         ref={referenceSectionRef}
-        aria-label="BGS Boreholes and Statutory Heritage Reference"
-        className="bg-white rounded-xl border border-surface-divider p-5 sm:p-6 space-y-5"
+        aria-label="British Geological Survey Boreholes and Statutory Heritage Reference"
+        className="bg-white rounded-2xl border border-border-hairline shadow-card p-5 sm:p-6 space-y-5"
       >
         <div>
           <h3 className="text-lg font-bold text-ink-primary">
-            BGS Boreholes ({BGS_BOREHOLES.length} in Bucknall corridor) &amp; Statutory Heritage (
-            {STATUTORY_HERITAGE_RECORDS.length})
+            British Geological Survey Boreholes ({BGS_BOREHOLES.length} in Bucknall corridor) &amp;
+            Statutory Heritage ({STATUTORY_HERITAGE_RECORDS.length})
           </h3>
           <p className="prose-measure text-copy-secondary text-ink-secondary">
             Verified official British Geological Survey onshore borehole index entries across the

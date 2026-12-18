@@ -64,8 +64,32 @@ const ALLOWED_DOMAIN_HEX = new Set([
   '#E6B8AF',
 ]);
 
+const INDEX_CSS = path.join(SRC_DIR, 'index.css');
+
+/**
+ * Extract canonical @theme hex colours from src/index.css so inline SVG fill/stroke
+ * attributes using canonical palette values or domain allowlist values are permitted,
+ * while off-palette hex literals are caught.
+ */
+function loadThemeHexes(cssPath) {
+  const themeHexes = new Set();
+  if (!fs.existsSync(cssPath)) return themeHexes;
+  const css = fs.readFileSync(cssPath, 'utf8');
+  const themeMatch = css.match(/@theme\s*\{([\s\S]*?)\}/);
+  if (!themeMatch) return themeHexes;
+  for (const m of themeMatch[1].matchAll(/#([0-9a-fA-F]{3,8})\b/g)) {
+    themeHexes.add(`#${m[1].toUpperCase()}`);
+  }
+  return themeHexes;
+}
+
+const ALLOWED_THEME_HEX = loadThemeHexes(INDEX_CSS);
+const ALLOWED_SVG_HEX = new Set([...ALLOWED_THEME_HEX, ...ALLOWED_DOMAIN_HEX]);
+
 const HEX_UTILITY_RE =
   /(?:^|[\s"'`:])(?:[a-z0-9-]+:)*(?:bg|text|border|border-[trblxy]|ring|ring-offset|outline|accent|fill|stroke|from|via|to|decoration|divide|placeholder|caret|shadow)-\[#([0-9a-fA-F]{3,8})\](?:\/[0-9]{1,3})?/g;
+
+const SVG_HEX_ATTR_RE = /(?:^|[\s<])(?:fill|stroke)=["']#([0-9a-fA-F]{3,8})["']/g;
 
 const OFF_SCALE_SHADOW_RE =
   /(?:^|[\s"'`:])(?:[a-z0-9-]+:)*shadow(?:-(?:xs|sm|md|lg|xl|2xl|inner))?(?=[\s"'`]|$)/g;
@@ -116,6 +140,23 @@ for (const file of files) {
           token: m[0].trim(),
           detail: `Unapproved arbitrary hex utility ${hex} — use a semantic @theme token from src/index.css`,
         });
+      }
+    }
+
+    // Check inline JSX SVG fill="#..." / stroke="#..." attributes (skip Leaflet template HTML strings)
+    if (file.endsWith('.tsx') && !line.includes('`')) {
+      SVG_HEX_ATTR_RE.lastIndex = 0;
+      for (let m = SVG_HEX_ATTR_RE.exec(line); m !== null; m = SVG_HEX_ATTR_RE.exec(line)) {
+        const hex = `#${m[1].toUpperCase()}`;
+        if (!ALLOWED_SVG_HEX.has(hex)) {
+          violations.push({
+            file: rel,
+            line: i + 1,
+            kind: 'svg-hex',
+            token: m[0].trim(),
+            detail: `Unapproved inline SVG hex ${hex} — use a CSS variable (var(--color-...)) or canonical @theme token`,
+          });
+        }
       }
     }
 

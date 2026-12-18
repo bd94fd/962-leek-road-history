@@ -19,7 +19,8 @@ describe('Wave 6 — ImageComparisonViewer, GalleryView, HorizontalScrollStrip, 
     const user = userEvent.setup();
     render(<StatefulComparisonViewer />);
 
-    // Default framing for closely matched Pair 1 is adaptive Fill (object-cover)
+    // Default framing for closely matched Pair 1 is adaptive Fill (object-cover) inside More menu
+    await user.click(screen.getByRole('button', { name: /^More$/i }));
     const fitBtn = screen.getByRole('button', { name: /^Fit$/i });
     const fillBtn = screen.getByRole('button', { name: /^Fill$/i });
     expect(fillBtn.getAttribute('aria-pressed')).toBe('true');
@@ -42,8 +43,9 @@ describe('Wave 6 — ImageComparisonViewer, GalleryView, HorizontalScrollStrip, 
       true
     );
 
-    // Switch to Fit before Fade mode
+    // Switch to Fit before Fade mode and close More menu
     await user.click(fitBtn);
+    await user.click(screen.getByRole('button', { name: /^More$/i }));
 
     // Switch to Fade mode
     const fadeBtn = screen.getByRole('button', { name: /^Fade$/i });
@@ -126,7 +128,8 @@ describe('Wave 6 — ImageComparisonViewer, GalleryView, HorizontalScrollStrip, 
     // Wipe stage always applies touch-none so touch drags never surrender to browser gestures
     expect(wipeStage.className).toContain('touch-none');
 
-    // Zoom in via Zoom In control -> stage retains touch-none for drag-panning
+    // Zoom in via More menu Zoom In control -> stage retains touch-none for drag-panning
+    await user.click(screen.getByRole('button', { name: /^More$/i }));
     const zoomInBtn = screen.getByRole('button', { name: /Zoom in/i });
     await user.click(zoomInBtn);
     expect(wipeStage.className).toContain('touch-none');
@@ -309,16 +312,20 @@ describe('Wave 6 — ImageComparisonViewer, GalleryView, HorizontalScrollStrip, 
       />
     );
 
-    // Open visual browser panel
-    const browseBtn = screen.getByRole('button', { name: /Browse all \d+ sites/i });
-    expect(browseBtn.getAttribute('aria-expanded')).toBe('false');
+    // Open visual browser panel from More menu
+    await user.click(screen.getByRole('button', { name: /^More$/i }));
+    const browseBtn = screen.getByRole('menuitem', { name: /Browse all \d+ sites/i });
     await user.click(browseBtn);
-    expect(browseBtn.getAttribute('aria-expanded')).toBe('true');
 
     const browserPanel = screen.getByTestId('comparison-site-browser');
     expect(browserPanel).toBeDefined();
 
     const searchInput = screen.getByRole('searchbox', { name: /Filter comparison sites/i });
+    // Empty search feedback
+    await user.type(searchInput, 'zzzz-no-such-site-999');
+    expect(screen.getByText(/No comparison sites match/i)).toBeDefined();
+
+    await user.clear(searchInput);
     const targetPair = COMPARISON_PAIRS[COMPARISON_PAIRS.length - 1];
     await user.type(searchInput, targetPair.title.slice(0, 12));
 
@@ -327,14 +334,12 @@ describe('Wave 6 — ImageComparisonViewer, GalleryView, HorizontalScrollStrip, 
     });
     await user.click(matchCard);
     expect(onSelectPair).toHaveBeenCalledWith(targetPair.id);
-
-    // Empty search feedback
-    await user.clear(searchInput);
-    await user.type(searchInput, 'zzzz-no-such-site-999');
-    expect(screen.getByText(/No comparison sites match/i)).toBeDefined();
+    // Selecting a site closes the browser drawer cleanly on all viewports
+    expect(screen.queryByTestId('comparison-site-browser')).toBeNull();
 
     // Copy link writes canonical hash with pair + cmode=side-by-side
-    const copyBtn = screen.getByRole('button', { name: /^Copy link$/i });
+    await user.click(screen.getByRole('button', { name: /^More$/i }));
+    const copyBtn = screen.getByRole('menuitem', { name: /^Copy link$/i });
     await user.click(copyBtn);
     expect(writeText).toHaveBeenCalledTimes(1);
     const copiedUrl = writeText.mock.calls[0][0] as string;

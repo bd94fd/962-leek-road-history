@@ -1,9 +1,10 @@
 import type { WalkingAdventureId } from '../data/localStoriesIndex';
+import { loadAllSources } from './lazySources';
 
 export async function waitForPrintSectionsReady(
   isMounted: () => boolean,
   expectedSections = 9
-): Promise<void> {
+): Promise<boolean> {
   await new Promise<void>((resolve) => {
     const deadline = Date.now() + 15000;
     const check = () => {
@@ -30,10 +31,15 @@ export async function waitForPrintSectionsReady(
     }
   });
 
-  if (!isMounted()) return;
+  if (!isMounted()) return false;
+
+  const hasSectionError = document.querySelector('.print-section [role="alert"]') !== null;
+  if (hasSectionError) {
+    return false;
+  }
 
   const images = Array.from(document.querySelectorAll<HTMLImageElement>('.print-section img'));
-  if (images.length === 0) return;
+  if (images.length === 0) return true;
 
   const imageTimeoutMs = 2500;
   const waitForImage = (img: HTMLImageElement): Promise<void> => {
@@ -72,6 +78,9 @@ export async function waitForPrintSectionsReady(
       clearTimeout(timeoutId);
     }
   }
+
+  if (!isMounted()) return false;
+  return document.querySelector('.print-section [role="alert"]') === null;
 }
 
 export async function runPrintDossier(opts: {
@@ -83,9 +92,15 @@ export async function runPrintDossier(opts: {
 }): Promise<void> {
   try {
     const { PRINT_TAB_LOADERS } = await import('../components/tabLoaders');
-    const settled = await Promise.allSettled(PRINT_TAB_LOADERS.map((loader) => loader()));
+    const [sourcesResult, ...settled] = await Promise.allSettled([
+      loadAllSources(),
+      ...PRINT_TAB_LOADERS.map((loader) => loader()),
+    ]);
     if (!opts.isMounted()) return;
-    if (settled.some((result) => result.status === 'rejected')) {
+    if (
+      sourcesResult.status === 'rejected' ||
+      settled.some((result) => result.status === 'rejected')
+    ) {
       opts.setIsPrinting(false);
       opts.setPrintError({
         message: 'Some printable dossier sections could not be loaded. Please try again.',
@@ -95,8 +110,16 @@ export async function runPrintDossier(opts: {
     }
     opts.clearPrintTrailId();
     opts.setIsPrinting(true);
-    await waitForPrintSectionsReady(opts.isMounted, 9);
+    const ready = await waitForPrintSectionsReady(opts.isMounted, 9);
     if (!opts.isMounted()) return;
+    if (!ready) {
+      opts.setIsPrinting(false);
+      opts.setPrintError({
+        message: 'Some printable dossier sections could not be rendered. Please try again.',
+        retry: opts.onRetry,
+      });
+      return;
+    }
     try {
       window.print();
     } catch {
@@ -131,8 +154,17 @@ export async function runPrintTrail(opts: {
     if (!opts.isMounted()) return;
     opts.setPrintTrailId(opts.adventureId);
     opts.setIsPrinting(true);
-    await waitForPrintSectionsReady(opts.isMounted, 1);
+    const ready = await waitForPrintSectionsReady(opts.isMounted, 1);
     if (!opts.isMounted()) return;
+    if (!ready) {
+      opts.setPrintTrailId(null);
+      opts.setIsPrinting(false);
+      opts.setPrintError({
+        message: 'Unable to render the printable trail sheet. Please try again.',
+        retry: opts.onRetry,
+      });
+      return;
+    }
     try {
       window.print();
     } catch {

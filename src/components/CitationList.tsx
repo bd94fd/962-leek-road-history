@@ -1,4 +1,4 @@
-import { BookOpen, Check, ChevronDown, ChevronUp, Copy, ExternalLink, Info } from 'lucide-react';
+import { BookOpen, Check, ChevronDown, Copy, ExternalLink, Info } from 'lucide-react';
 import { type KeyboardEvent as ReactKeyboardEvent, useContext, useId, useState } from 'react';
 import { OVERVIEW_SOURCES } from '../data/overviewSources';
 import type { SourceId, SourceRecord, SourceTier } from '../data/sources';
@@ -142,11 +142,12 @@ export function CitationList({
             {resolvedRecords.length === 1 ? '1 source' : `${resolvedRecords.length} sources`}
             {tierSummary ? ` · ${tierSummary}` : ''}
           </span>
-          {isExpandedList ? (
-            <ChevronUp className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-          ) : (
-            <ChevronDown className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-          )}
+          <ChevronDown
+            className={`w-3.5 h-3.5 shrink-0 transition-transform duration-150 motion-reduce:transition-none ${
+              isExpandedList ? 'rotate-180' : ''
+            }`}
+            aria-hidden="true"
+          />
         </button>
       )}
 
@@ -273,11 +274,12 @@ export function CitationList({
                       >
                         <Info className="w-3 h-3 shrink-0" aria-hidden="true" />
                         <span>Note</span>
-                        {isExpanded ? (
-                          <ChevronUp className="w-3 h-3 shrink-0" aria-hidden="true" />
-                        ) : (
-                          <ChevronDown className="w-3 h-3 shrink-0" aria-hidden="true" />
-                        )}
+                        <ChevronDown
+                          className={`w-3 h-3 shrink-0 transition-transform duration-150 motion-reduce:transition-none ${
+                            isExpanded ? 'rotate-180' : ''
+                          }`}
+                          aria-hidden="true"
+                        />
                       </button>
                     )}
                   </span>

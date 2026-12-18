@@ -26,7 +26,7 @@ describe('Wave 39 — Visual Polish & Sync #11 1845 Tithe-Index Integration', ()
   it('renders GalleryView with mobile-safe segmented switcher, full-width mobile search, and readable plate captions & pagination', () => {
     const { container } = render(<GalleryView onSelectImage={vi.fn()} />);
 
-    const modeSwitcher = screen.getByRole('group', { name: 'Gallery view mode' });
+    const modeSwitcher = screen.getByRole('group', { name: 'Pictures view mode' });
     expect(modeSwitcher.className).toContain('w-full');
     expect(modeSwitcher.className).toContain('sm:w-auto');
     expect(modeSwitcher.className).toContain('max-w-full');
@@ -70,11 +70,14 @@ describe('Wave 39 — Visual Polish & Sync #11 1845 Tithe-Index Integration', ()
     expect(wipeStage.className).toContain('max-h-[min(58vh,540px)]');
     expect(wipeStage.style.maxWidth).toContain('calc(min(58vh, 540px) *');
 
-    // Secondary toolbar allows wrapping on narrow mobile viewports
-    const zoomInBtn = screen.getByRole('button', { name: /Zoom in/i });
-    const toolbar = zoomInBtn.closest('div.flex-wrap');
+    // Consolidated More menu exposes Zoom in without overflowing narrow viewports
+    const moreBtn = screen.getByRole('button', { name: /^More$/i });
+    const toolbar = moreBtn.closest('div.flex-wrap');
     expect(toolbar).toBeTruthy();
     expect(toolbar?.className).toContain('max-w-full');
+    await user.click(moreBtn);
+    expect(screen.getByRole('button', { name: /Zoom in/i })).toBeTruthy();
+    await user.click(moreBtn);
 
     // Fade mode also enforces proportional maxWidth
     await user.click(screen.getByRole('button', { name: /^Fade$/i }));

@@ -12,6 +12,7 @@ import {
   Layers,
   LinkHorizontal,
   MapPin,
+  MoreHorizontal,
   RotateCcw,
   SquareAxisVertical,
   ZoomIn,
@@ -168,6 +169,8 @@ export default function ImageComparisonViewer({
   const [browserOpen, setBrowserOpen] = useState(false);
   const [browserQuery, setBrowserQuery] = useState('');
   const [copiedLink, setCopiedLink] = useState(false);
+  const [moreMenuOpen, setMoreMenuOpen] = useState(false);
+  const moreMenuRef = useRef<HTMLDivElement | null>(null);
   const initialBeforeItem = GALLERY_BY_FILE.get(activePair.beforeFile);
   const initialAfterItem = GALLERY_BY_FILE.get(activePair.afterFile);
   const initialStageAspect = computeComparisonStageAspect(
@@ -214,6 +217,26 @@ export default function ImageComparisonViewer({
   const pinchStartScaleRef = useRef<number>(LIGHTBOX_MIN_SCALE);
   const lastTouchTapRef = useRef<{ time: number; x: number; y: number } | null>(null);
   const prevPairIdRef = useRef<string>(activePair.id);
+
+  useEffect(() => {
+    if (!moreMenuOpen) return;
+    const handlePointerDown = (event: MouseEvent) => {
+      if (moreMenuRef.current && !moreMenuRef.current.contains(event.target as Node)) {
+        setMoreMenuOpen(false);
+      }
+    };
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setMoreMenuOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', handlePointerDown);
+    document.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.removeEventListener('mousedown', handlePointerDown);
+      document.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [moreMenuOpen]);
 
   const cancelWipeRaf = useCallback(() => {
     if (wipeRafIdRef.current !== null && typeof window !== 'undefined') {
@@ -906,7 +929,7 @@ export default function ImageComparisonViewer({
             </button>
           </div>
 
-          <div className="flex flex-wrap items-center gap-1.5 justify-between sm:justify-end xl:shrink-0">
+          <div className="flex flex-wrap items-center gap-1.5 justify-between sm:justify-end xl:shrink-0 max-w-full">
             {/* Mode Toggle */}
             {/* biome-ignore lint/a11y/useSemanticElements: segmented mode switcher uses ARIA group */}
             <div
@@ -926,7 +949,7 @@ export default function ImageComparisonViewer({
                   {
                     id: 'side-by-side',
                     label: 'Side-by-Side',
-                    shortLabel: 'Split',
+                    shortLabel: 'Side-by-Side',
                     icon: Columns2,
                   },
                   { id: 'toggle', label: 'Toggle', shortLabel: 'Toggle', icon: Layers },
@@ -958,135 +981,174 @@ export default function ImageComparisonViewer({
               })}
             </div>
 
-            <div className="inline-flex flex-wrap items-center gap-1.5 max-w-full">
-              {/* Fit / Fill Framing Toggle (Wipe & Fade modes) */}
-              {(mode === 'wipe' || mode === 'fade') && (
-                /* biome-ignore lint/a11y/useSemanticElements: framing toggle uses ARIA group */
-                <div
-                  className="inline-flex items-center gap-0.5 rounded-xl bg-paper-bg p-0.5 border border-border-hairline"
-                  role="group"
-                  aria-label="Comparison plate framing"
-                >
-                  <button
-                    type="button"
-                    aria-pressed={plateFit === 'contain'}
-                    onClick={() => setPlateFit('contain')}
-                    className={`px-2.5 sm:px-2 min-h-[44px] sm:min-h-0 sm:h-8 rounded-lg text-xs font-semibold cursor-pointer transition-colors ${
-                      plateFit === 'contain'
-                        ? 'bg-blue-brick text-white'
-                        : 'text-ink-primary hover:bg-surface-muted'
-                    }`}
-                  >
-                    Fit
-                  </button>
-                  <button
-                    type="button"
-                    aria-pressed={plateFit === 'cover'}
-                    onClick={() => setPlateFit('cover')}
-                    className={`px-2.5 sm:px-2 min-h-[44px] sm:min-h-0 sm:h-8 rounded-lg text-xs font-semibold cursor-pointer transition-colors ${
-                      plateFit === 'cover'
-                        ? 'bg-blue-brick text-white'
-                        : 'text-ink-primary hover:bg-surface-muted'
-                    }`}
-                  >
-                    Fill
-                  </button>
-                </div>
-              )}
-
-              {/* Synced Zoom Toolbar */}
-              {/* biome-ignore lint/a11y/useSemanticElements: zoom controls use ARIA group */}
-              <div
-                className="inline-flex items-center gap-0.5 rounded-xl bg-paper-bg p-0.5 border border-border-hairline"
-                role="group"
-                aria-label="Synchronized comparison zoom controls"
-              >
-                <button
-                  type="button"
-                  onClick={handleZoomOut}
-                  disabled={scale <= LIGHTBOX_MIN_SCALE}
-                  aria-label="Zoom out comparison"
-                  className="inline-flex items-center justify-center min-w-[44px] min-h-[44px] sm:min-w-0 sm:min-h-0 sm:w-8 sm:h-8 rounded-lg text-ink-primary hover:bg-surface-muted disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
-                >
-                  <ZoomOut className="w-3.5 h-3.5" aria-hidden="true" />
-                </button>
-                <button
-                  type="button"
-                  onClick={handleZoomReset}
-                  disabled={!isZoomed}
-                  className="inline-flex items-center gap-1 px-2 min-h-[44px] sm:min-h-0 sm:h-8 rounded-lg text-xs font-mono-ref font-semibold text-ink-primary hover:bg-surface-muted disabled:opacity-60 cursor-pointer tabular-nums"
-                >
-                  {isZoomed && <RotateCcw className="w-3 h-3" aria-hidden="true" />}
-                  <span>{Math.round(scale * 100)}%</span>
-                  <span className="sr-only">, reset comparison zoom</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={handleZoomIn}
-                  disabled={scale >= LIGHTBOX_MAX_SCALE}
-                  aria-label="Zoom in comparison"
-                  className="inline-flex items-center justify-center min-w-[44px] min-h-[44px] sm:min-w-0 sm:min-h-0 sm:w-8 sm:h-8 rounded-lg text-ink-primary hover:bg-surface-muted disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
-                >
-                  <ZoomIn className="w-3.5 h-3.5" aria-hidden="true" />
-                </button>
-              </div>
-
+            <div className="relative" ref={moreMenuRef}>
               <button
                 type="button"
-                aria-pressed={isSaved}
-                onClick={() => toggleComparison(activePair.id)}
+                aria-haspopup="menu"
+                aria-expanded={moreMenuOpen}
+                aria-controls="comparison-more-menu"
+                onClick={() => setMoreMenuOpen((prev) => !prev)}
                 className={`inline-flex items-center gap-1 px-2.5 py-1 min-h-[44px] sm:min-h-[34px] rounded-xl border text-xs font-semibold cursor-pointer transition-colors ${
-                  isSaved
-                    ? 'bg-potteries-brick text-white border-potteries-brick'
-                    : 'bg-paper-bg text-ink-primary border-control-border hover:bg-surface-muted'
-                }`}
-              >
-                <Bookmark className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                <span>{isSaved ? 'Saved' : 'Save'}</span>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => void handleCopyComparisonLink()}
-                className={`inline-flex items-center gap-1 px-2.5 py-1 min-h-[44px] sm:min-h-[34px] rounded-xl border text-xs font-semibold cursor-pointer transition-colors ${
-                  copiedLink
-                    ? 'bg-[#2B593F] text-white border-[#2B593F]'
-                    : 'bg-paper-bg text-ink-primary border-control-border hover:bg-surface-muted'
-                }`}
-              >
-                {copiedLink ? (
-                  <>
-                    <Check className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                    <span>Copied</span>
-                  </>
-                ) : (
-                  <>
-                    <LinkHorizontal className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                    <span>Copy link</span>
-                  </>
-                )}
-              </button>
-
-              <button
-                type="button"
-                aria-expanded={browserOpen}
-                aria-controls="comparison-site-browser"
-                onClick={() => setBrowserOpen((prev) => !prev)}
-                className={`inline-flex items-center gap-1 px-2.5 py-1 min-h-[44px] sm:min-h-[34px] rounded-xl border text-xs font-semibold cursor-pointer transition-colors ${
-                  browserOpen
+                  moreMenuOpen || browserOpen
                     ? 'bg-blue-brick text-white border-blue-brick'
                     : 'bg-paper-bg text-ink-primary border-control-border hover:bg-surface-muted'
                 }`}
               >
-                <Grid2x2 className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                <span>Browse all {totalPairs} sites</span>
-                <ChevronDown
-                  className={`w-3.5 h-3.5 shrink-0 transition-transform ${
-                    browserOpen ? 'rotate-180' : ''
-                  }`}
-                  aria-hidden="true"
-                />
+                <MoreHorizontal className="w-4 h-4 shrink-0" aria-hidden="true" />
+                <span>More</span>
               </button>
+
+              {moreMenuOpen && (
+                <div
+                  id="comparison-more-menu"
+                  role="menu"
+                  aria-label="More comparison controls"
+                  className="popover-reveal absolute right-0 top-full mt-1.5 z-30 w-64 max-w-[calc(100vw-2rem)] rounded-xl bg-white border border-control-border shadow-floating p-2.5 space-y-2"
+                >
+                  {(mode === 'wipe' || mode === 'fade') && (
+                    <div className="flex items-center justify-between gap-2 pb-2 border-b border-border-hairline">
+                      <span className="text-xs font-semibold text-ink-secondary">Framing</span>
+                      {/* biome-ignore lint/a11y/useSemanticElements: framing toggle uses ARIA group */}
+                      <div
+                        className="inline-flex items-center gap-0.5 rounded-lg bg-paper-bg p-0.5 border border-border-hairline"
+                        role="group"
+                        aria-label="Comparison plate framing"
+                      >
+                        <button
+                          type="button"
+                          aria-pressed={plateFit === 'contain'}
+                          onClick={() => setPlateFit('contain')}
+                          className={`px-2.5 min-h-[32px] rounded-md text-xs font-semibold cursor-pointer transition-colors ${
+                            plateFit === 'contain'
+                              ? 'bg-blue-brick text-white'
+                              : 'text-ink-primary hover:bg-surface-muted'
+                          }`}
+                        >
+                          Fit
+                        </button>
+                        <button
+                          type="button"
+                          aria-pressed={plateFit === 'cover'}
+                          onClick={() => setPlateFit('cover')}
+                          className={`px-2.5 min-h-[32px] rounded-md text-xs font-semibold cursor-pointer transition-colors ${
+                            plateFit === 'cover'
+                              ? 'bg-blue-brick text-white'
+                              : 'text-ink-primary hover:bg-surface-muted'
+                          }`}
+                        >
+                          Fill
+                        </button>
+                      </div>
+                    </div>
+                  )}
+
+                  <div className="flex items-center justify-between gap-2 pb-2 border-b border-border-hairline">
+                    <span className="text-xs font-semibold text-ink-secondary">Zoom</span>
+                    {/* biome-ignore lint/a11y/useSemanticElements: zoom controls use ARIA group */}
+                    <div
+                      className="inline-flex items-center gap-0.5 rounded-lg bg-paper-bg p-0.5 border border-border-hairline"
+                      role="group"
+                      aria-label="Synchronized comparison zoom controls"
+                    >
+                      <button
+                        type="button"
+                        onClick={handleZoomOut}
+                        disabled={scale <= LIGHTBOX_MIN_SCALE}
+                        aria-label="Zoom out comparison"
+                        className="inline-flex items-center justify-center w-8 h-8 rounded-md text-ink-primary hover:bg-surface-muted disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer transition-colors"
+                      >
+                        <ZoomOut className="w-3.5 h-3.5" aria-hidden="true" />
+                      </button>
+                      <button
+                        type="button"
+                        onClick={handleZoomReset}
+                        disabled={!isZoomed}
+                        className="inline-flex items-center gap-1 px-2 h-8 rounded-md text-xs font-mono-ref font-semibold text-ink-primary hover:bg-surface-muted disabled:opacity-60 cursor-pointer tabular-nums transition-colors"
+                      >
+                        {isZoomed && <RotateCcw className="w-3 h-3" aria-hidden="true" />}
+                        <span>{Math.round(scale * 100)}%</span>
+                        <span className="sr-only">, reset comparison zoom</span>
+                      </button>
+                      <button
+                        type="button"
+                        onClick={handleZoomIn}
+                        disabled={scale >= LIGHTBOX_MAX_SCALE}
+                        aria-label="Zoom in comparison"
+                        className="inline-flex items-center justify-center w-8 h-8 rounded-md text-ink-primary hover:bg-surface-muted disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer transition-colors"
+                      >
+                        <ZoomIn className="w-3.5 h-3.5" aria-hidden="true" />
+                      </button>
+                    </div>
+                  </div>
+
+                  <div className="space-y-0.5">
+                    <button
+                      type="button"
+                      role="menuitemcheckbox"
+                      aria-checked={isSaved}
+                      onClick={() => toggleComparison(activePair.id)}
+                      className={`w-full flex items-center gap-2 px-2.5 py-2 min-h-[36px] rounded-lg text-xs font-semibold cursor-pointer transition-colors text-left ${
+                        isSaved
+                          ? 'bg-potteries-brick text-white'
+                          : 'text-ink-primary hover:bg-surface-muted'
+                      }`}
+                    >
+                      <Bookmark className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                      <span>{isSaved ? 'Saved' : 'Save'}</span>
+                    </button>
+
+                    <button
+                      type="button"
+                      role="menuitem"
+                      onClick={() => void handleCopyComparisonLink()}
+                      className={`w-full flex items-center gap-2 px-2.5 py-2 min-h-[36px] rounded-lg text-xs font-semibold cursor-pointer transition-colors text-left ${
+                        copiedLink
+                          ? 'bg-[#2B593F] text-white'
+                          : 'text-ink-primary hover:bg-surface-muted'
+                      }`}
+                    >
+                      {copiedLink ? (
+                        <>
+                          <Check className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                          <span>Copied</span>
+                        </>
+                      ) : (
+                        <>
+                          <LinkHorizontal className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                          <span>Copy link</span>
+                        </>
+                      )}
+                    </button>
+
+                    <button
+                      type="button"
+                      role="menuitem"
+                      aria-expanded={browserOpen}
+                      aria-controls="comparison-site-browser"
+                      onClick={() => {
+                        setBrowserOpen((prev) => !prev);
+                        setMoreMenuOpen(false);
+                      }}
+                      className={`w-full flex items-center justify-between gap-2 px-2.5 py-2 min-h-[36px] rounded-lg text-xs font-semibold cursor-pointer transition-colors text-left ${
+                        browserOpen
+                          ? 'bg-blue-brick text-white'
+                          : 'text-ink-primary hover:bg-surface-muted'
+                      }`}
+                    >
+                      <span className="inline-flex items-center gap-2">
+                        <Grid2x2 className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                        <span>Browse all {totalPairs} sites</span>
+                      </span>
+                      <ChevronDown
+                        className={`w-3.5 h-3.5 shrink-0 transition-transform duration-150 motion-reduce:transition-none ${
+                          browserOpen ? 'rotate-180' : ''
+                        }`}
+                        aria-hidden="true"
+                      />
+                    </button>
+                  </div>
+                </div>
+              )}
             </div>
           </div>
         </div>
@@ -1096,7 +1158,7 @@ export default function ImageComparisonViewer({
           <div
             id="comparison-site-browser"
             data-testid="comparison-site-browser"
-            className="print-hidden mt-2.5 pt-2.5 border-t border-surface-muted space-y-2.5"
+            className="print-hidden view-reveal mt-2.5 pt-2.5 border-t border-border-hairline space-y-2.5"
           >
             <div className="flex flex-wrap items-center justify-between gap-2">
               <SearchInput
@@ -1122,7 +1184,7 @@ export default function ImageComparisonViewer({
                 <button
                   type="button"
                   onClick={() => setBrowserQuery('')}
-                  className="inline-flex items-center justify-center px-3 py-1.5 min-h-[44px] sm:min-h-[34px] rounded-lg bg-white border border-control-border text-xs font-semibold text-potteries-brick hover:bg-surface-muted cursor-pointer"
+                  className="inline-flex items-center justify-center px-3 py-1.5 min-h-[44px] sm:min-h-[34px] rounded-lg bg-white border border-control-border text-xs font-semibold text-potteries-brick hover:bg-surface-muted transition-colors cursor-pointer"
                 >
                   Reset site search
                 </button>
@@ -1140,13 +1202,7 @@ export default function ImageComparisonViewer({
                       aria-current={isCurrent ? 'true' : undefined}
                       onClick={() => {
                         onSelectPair(pair.id);
-                        if (
-                          typeof window !== 'undefined' &&
-                          typeof window.matchMedia === 'function' &&
-                          window.matchMedia('(max-width: 767px)').matches
-                        ) {
-                          setBrowserOpen(false);
-                        }
+                        setBrowserOpen(false);
                       }}
                       className={`text-left flex items-start gap-2.5 p-2 min-h-[44px] rounded-xl border transition-colors cursor-pointer ${
                         isCurrent
@@ -1363,7 +1419,7 @@ export default function ImageComparisonViewer({
                         className="inline-flex items-center gap-1 px-2.5 py-1 min-h-[32px] rounded-lg bg-paper-bg border border-control-border text-ink-primary hover:bg-surface-muted text-xs font-semibold cursor-pointer"
                       >
                         <Expand className="w-3.5 h-3.5 text-potteries-brick" aria-hidden="true" />
-                        <span>Zoom Then</span>
+                        <span>Full screen Then</span>
                         <span className="sr-only">
                           {' '}
                           — open full-screen historic plate: {beforeItem.caption}
@@ -1375,7 +1431,7 @@ export default function ImageComparisonViewer({
                         className="inline-flex items-center gap-1 px-2.5 py-1 min-h-[32px] rounded-lg bg-paper-bg border border-control-border text-ink-primary hover:bg-surface-muted text-xs font-semibold cursor-pointer"
                       >
                         <Expand className="w-3.5 h-3.5 text-blue-brick" aria-hidden="true" />
-                        <span>Zoom Now</span>
+                        <span>Full screen Now</span>
                         <span className="sr-only">
                           {' '}
                           — open full-screen modern plate: {afterItem.caption}
@@ -1509,7 +1565,7 @@ export default function ImageComparisonViewer({
                         className="inline-flex items-center gap-1 px-2.5 py-1 min-h-[32px] rounded-lg bg-paper-bg border border-control-border text-ink-primary hover:bg-surface-muted text-xs font-semibold cursor-pointer"
                       >
                         <Expand className="w-3.5 h-3.5 text-potteries-brick" aria-hidden="true" />
-                        <span>Zoom Then</span>
+                        <span>Full screen Then</span>
                         <span className="sr-only">
                           {' '}
                           — open full-screen historic plate: {beforeItem.caption}
@@ -1521,7 +1577,7 @@ export default function ImageComparisonViewer({
                         className="inline-flex items-center gap-1 px-2.5 py-1 min-h-[32px] rounded-lg bg-paper-bg border border-control-border text-ink-primary hover:bg-surface-muted text-xs font-semibold cursor-pointer"
                       >
                         <Expand className="w-3.5 h-3.5 text-blue-brick" aria-hidden="true" />
-                        <span>Zoom Now</span>
+                        <span>Full screen Now</span>
                         <span className="sr-only">
                           {' '}
                           — open full-screen modern plate: {afterItem.caption}
@@ -1588,7 +1644,7 @@ export default function ImageComparisonViewer({
                           className="inline-flex items-center gap-1 px-2 py-1 min-h-[32px] rounded-lg bg-paper-bg border border-control-border text-ink-primary hover:bg-surface-muted text-xs font-semibold cursor-pointer shrink-0"
                         >
                           <Expand className="w-3.5 h-3.5 text-potteries-brick" aria-hidden="true" />
-                          <span>Zoom Then</span>
+                          <span>Full screen Then</span>
                           <span className="sr-only">
                             — open full-screen historic plate: {beforeItem.caption}
                           </span>
@@ -1651,7 +1707,7 @@ export default function ImageComparisonViewer({
                           className="inline-flex items-center gap-1 px-2 py-1 min-h-[32px] rounded-lg bg-paper-bg border border-control-border text-ink-primary hover:bg-surface-muted text-xs font-semibold cursor-pointer shrink-0"
                         >
                           <Expand className="w-3.5 h-3.5 text-blue-brick" aria-hidden="true" />
-                          <span>Zoom Now</span>
+                          <span>Full screen Now</span>
                           <span className="sr-only">
                             — open full-screen modern plate: {afterItem.caption}
                           </span>

@@ -64,27 +64,6 @@ export function getLicenceTier(license: ImageLicense): Exclude<LicenceTier, 'All
   return 'private';
 }
 
-export function getLicenceShortBadge(license: ImageLicense): string {
-  switch (license) {
-    case 'CC BY 4.0':
-    case 'CC BY-SA 2.0':
-    case 'CC BY-SA 4.0':
-      return license;
-    case 'ODbL 1.0 / CC BY-SA 2.0':
-      return 'ODbL / CC';
-    case 'Open Government Licence v1.0':
-      return 'OGL v1.0';
-    case 'Open Government Licence v3.0':
-      return 'OGL v3.0';
-    case 'No restrictions':
-      return 'No restrictions';
-    case 'Public domain':
-      return 'Public domain';
-    default:
-      return 'Private archive';
-  }
-}
-
 /**
  * Deterministically parses a representative 4-digit year from archival date strings
  * such as `'1883–1894'`, `'c.1950s'`, `'October 1964'`, `'6 June 2017'`, `'2022–2023'`.

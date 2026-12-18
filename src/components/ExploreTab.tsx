@@ -11,6 +11,7 @@ import {
   Footprints,
   Images,
   Map as MapIcon,
+  MoreHorizontal,
   Printer,
   RotateCcw,
   Sparkles,
@@ -173,8 +174,29 @@ export default function ExploreTab({
   const isMountedRef = useRef(true);
   const [confirmingReset, setConfirmingReset] = useState(false);
   const [undoSnapshot, setUndoSnapshot] = useState<string[] | null>(null);
+  const [openTrailMenuId, setOpenTrailMenuId] = useState<WalkingAdventureId | null>(null);
   const undoTimerRef = useRef<number | null>(null);
   const storiesSectionRef = useRef<HTMLElement | null>(null);
+
+  useEffect(() => {
+    if (!openTrailMenuId) return;
+    const handlePointerDown = (event: MouseEvent) => {
+      const target = event.target as HTMLElement | null;
+      if (target?.closest('[data-trail-more-menu]')) return;
+      setOpenTrailMenuId(null);
+    };
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setOpenTrailMenuId(null);
+      }
+    };
+    document.addEventListener('mousedown', handlePointerDown);
+    document.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.removeEventListener('mousedown', handlePointerDown);
+      document.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [openTrailMenuId]);
 
   useEffect(() => {
     isMountedRef.current = true;
@@ -506,8 +528,8 @@ export default function ExploreTab({
                   cx="38"
                   cy="38"
                   r={RING_RADIUS}
-                  fill="#F8F5EE"
-                  stroke="#DDD3C2"
+                  fill="var(--color-paper-bg)"
+                  stroke="var(--color-border-hairline)"
                   strokeWidth="6"
                 />
                 <circle
@@ -780,7 +802,7 @@ export default function ExploreTab({
             return (
               <article
                 key={adventure.id}
-                className={`relative snap-start shrink-0 w-[84vw] max-w-[320px] md:w-auto md:max-w-none rounded-2xl overflow-hidden bg-surface-muted border transition-[border-color,box-shadow] flex flex-col ${
+                className={`relative snap-start shrink-0 w-[84vw] max-w-[320px] md:w-auto md:max-w-none rounded-2xl bg-surface-muted border transition-[border-color,box-shadow] flex flex-col ${
                   active
                     ? 'shadow-floating ring-2 ring-offset-2 ring-offset-paper-bg'
                     : 'border-border-hairline shadow-card hover:shadow-floating'
@@ -798,7 +820,7 @@ export default function ExploreTab({
                   const useAdventureMatte = shouldUseExploreCardMatte(photo?.variant);
                   return (
                     <div
-                      className={`relative aspect-[4/3] min-h-[220px] flex flex-col justify-end p-4 group flex-1 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-[-2px] has-[:focus-visible]:outline-paper-bg ${
+                      className={`relative aspect-[4/3] min-h-[220px] rounded-t-2xl overflow-hidden flex flex-col justify-end p-4 group flex-1 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-[-2px] has-[:focus-visible]:outline-paper-bg ${
                         useAdventureMatte ? 'bg-surface-muted/80' : 'bg-ink-primary'
                       }`}
                     >
@@ -918,19 +940,6 @@ export default function ExploreTab({
                       )}
                     </span>
                     <div className="flex items-center gap-1.5 shrink-0">
-                      {onPrintTrail && (
-                        <button
-                          type="button"
-                          disabled={isPreparingPrint}
-                          aria-busy={isPreparingPrint || undefined}
-                          onClick={() => onPrintTrail(adventure.id)}
-                          className="relative inline-flex items-center gap-1 px-2.5 py-2 min-h-[44px] rounded-xl text-xs font-semibold bg-white text-ink-primary border border-control-border hover:bg-surface-muted disabled:opacity-60 disabled:cursor-wait transition-colors cursor-pointer shrink-0"
-                        >
-                          <Printer className="w-3.5 h-3.5" aria-hidden="true" />
-                          <span>{isPreparingPrint ? 'Preparing…' : 'Print Trail'}</span>
-                          <span className="sr-only">— {adventure.title}</span>
-                        </button>
-                      )}
                       <button
                         type="button"
                         onClick={() => {
@@ -949,14 +958,16 @@ export default function ExploreTab({
                     </div>
                   </div>
 
-                  {/* Offline Saving, GPX/GeoJSON Export & Multi-Stop Walking Route */}
+                  {/* Offline Saving & Secondary Trail Actions (More menu) */}
                   {(() => {
                     const wt = walkthroughByAdventureId.get(adventure.id);
                     const multiStopUrl = wt ? buildMultiStopWalkingDirectionsUrl(wt.stops) : null;
                     const saved = isTrailSaved(adventure.id);
                     const isSaving = savingTrailId === adventure.id;
+                    const hasMoreActions = Boolean(onPrintTrail || wt || multiStopUrl);
+                    const isMenuOpen = openTrailMenuId === adventure.id;
                     return (
-                      <div className="print-hidden flex flex-wrap items-center gap-1.5 pt-1 border-t border-border-hairline/70">
+                      <div className="print-hidden flex flex-wrap items-center justify-between gap-1.5 pt-1 border-t border-border-hairline/70">
                         <button
                           type="button"
                           disabled={isSaving || !isOnline}
@@ -978,42 +989,111 @@ export default function ExploreTab({
                           </span>
                           <span className="sr-only">— {adventure.title}</span>
                         </button>
-                        {wt && (
-                          <>
+                        {hasMoreActions && (
+                          <div className="relative" data-trail-more-menu>
                             <button
                               type="button"
-                              onClick={() => void handleDownloadWalkthrough(wt, 'gpx')}
+                              aria-haspopup="menu"
+                              aria-expanded={isMenuOpen}
+                              aria-controls={`trail-more-menu-${adventure.id}`}
+                              onClick={() =>
+                                setOpenTrailMenuId((prev) =>
+                                  prev === adventure.id ? null : adventure.id
+                                )
+                              }
                               className="relative inline-flex items-center gap-1 px-2.5 py-1.5 min-h-[44px] rounded-xl text-xs font-semibold bg-white text-ink-primary border border-control-border hover:bg-paper-bg transition-colors cursor-pointer"
                             >
-                              <Download className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                              <span>GPX</span>
-                              <span className="sr-only"> — {adventure.title}</span>
+                              <MoreHorizontal className="w-4 h-4 shrink-0" aria-hidden="true" />
+                              <span>More</span>
+                              <span className="sr-only"> actions for {adventure.title}</span>
                             </button>
-                            <button
-                              type="button"
-                              onClick={() => void handleDownloadWalkthrough(wt, 'geojson')}
-                              className="relative inline-flex items-center gap-1 px-2.5 py-1.5 min-h-[44px] rounded-xl text-xs font-semibold bg-white text-ink-primary border border-control-border hover:bg-paper-bg transition-colors cursor-pointer"
-                            >
-                              <Download className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                              <span>GeoJSON</span>
-                              <span className="sr-only"> — {adventure.title}</span>
-                            </button>
-                          </>
-                        )}
-                        {multiStopUrl && (
-                          <a
-                            href={multiStopUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="relative inline-flex items-center gap-1 px-2.5 py-1.5 min-h-[44px] rounded-xl text-xs font-semibold bg-white text-[#1F5E5B] border border-control-border hover:bg-paper-bg transition-colors"
-                          >
-                            <span>Route in Maps</span>
-                            <ExternalLink className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                            <span className="sr-only">
-                              {' '}
-                              — {adventure.title} (opens multi-stop walking directions in new tab)
-                            </span>
-                          </a>
+                            {isMenuOpen && (
+                              <div
+                                id={`trail-more-menu-${adventure.id}`}
+                                role="menu"
+                                aria-label={`More actions for ${adventure.title}`}
+                                className="popover-reveal absolute right-0 bottom-full mb-1.5 z-30 w-56 rounded-xl bg-white border border-control-border shadow-floating p-1.5 space-y-0.5"
+                              >
+                                {onPrintTrail && (
+                                  <button
+                                    type="button"
+                                    role="menuitem"
+                                    disabled={isPreparingPrint}
+                                    aria-busy={isPreparingPrint || undefined}
+                                    onClick={() => {
+                                      setOpenTrailMenuId(null);
+                                      onPrintTrail(adventure.id);
+                                    }}
+                                    className="w-full flex items-center gap-2 px-2.5 py-2 min-h-[36px] rounded-lg text-xs font-medium text-ink-primary hover:bg-surface-muted disabled:opacity-60 disabled:cursor-wait transition-colors cursor-pointer text-left"
+                                  >
+                                    <Printer
+                                      className="w-3.5 h-3.5 text-blue-brick shrink-0"
+                                      aria-hidden="true"
+                                    />
+                                    <span>{isPreparingPrint ? 'Preparing…' : 'Print Trail'}</span>
+                                    <span className="sr-only"> — {adventure.title}</span>
+                                  </button>
+                                )}
+                                {multiStopUrl && (
+                                  <a
+                                    href={multiStopUrl}
+                                    role="menuitem"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    onClick={() => setOpenTrailMenuId(null)}
+                                    className="w-full flex items-center gap-2 px-2.5 py-2 min-h-[36px] rounded-lg text-xs font-medium text-[#1F5E5B] hover:bg-surface-muted transition-colors text-left"
+                                  >
+                                    <ExternalLink
+                                      className="w-3.5 h-3.5 shrink-0"
+                                      aria-hidden="true"
+                                    />
+                                    <span>Route in Maps</span>
+                                    <span className="sr-only">
+                                      {' '}
+                                      — {adventure.title} (opens multi-stop walking directions in
+                                      new tab)
+                                    </span>
+                                  </a>
+                                )}
+                                {wt && (
+                                  <>
+                                    <button
+                                      type="button"
+                                      role="menuitem"
+                                      onClick={() => {
+                                        setOpenTrailMenuId(null);
+                                        void handleDownloadWalkthrough(wt, 'gpx');
+                                      }}
+                                      className="w-full flex items-center gap-2 px-2.5 py-2 min-h-[36px] rounded-lg text-xs font-medium text-ink-primary hover:bg-surface-muted transition-colors cursor-pointer text-left"
+                                    >
+                                      <Download
+                                        className="w-3.5 h-3.5 text-blue-brick shrink-0"
+                                        aria-hidden="true"
+                                      />
+                                      <span>Download GPS route (GPX)</span>
+                                      <span className="sr-only"> — {adventure.title}</span>
+                                    </button>
+                                    <button
+                                      type="button"
+                                      role="menuitem"
+                                      onClick={() => {
+                                        setOpenTrailMenuId(null);
+                                        void handleDownloadWalkthrough(wt, 'geojson');
+                                      }}
+                                      className="w-full flex items-center gap-2 px-2.5 py-2 min-h-[36px] rounded-lg text-xs font-medium text-ink-primary hover:bg-surface-muted transition-colors cursor-pointer text-left"
+                                    >
+                                      <Download
+                                        className="w-3.5 h-3.5 text-blue-brick shrink-0"
+                                        aria-hidden="true"
+                                      />
+                                      <span>Download map data (GeoJSON)</span>
+                                      <span className="sr-only"> — {adventure.title}</span>
+                                    </button>
+                                  </>
+                                )}
+                              </div>
+                            )}
+                          </div>
                         )}
                       </div>
                     );
@@ -1122,7 +1202,7 @@ export default function ExploreTab({
                 <article
                   key={story.id}
                   data-lead-story={isLeadCard ? 'true' : undefined}
-                  className={`relative bg-white rounded-2xl border border-border-hairline overflow-hidden shadow-card hover:shadow-floating hover:border-border-hairline transition-[border-color,box-shadow] flex flex-col group has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-blue-brick ${
+                  className={`relative bg-white rounded-2xl border border-border-hairline overflow-hidden shadow-card hover:shadow-floating hover:border-border-interactive transition-[border-color,box-shadow] flex flex-col group has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-blue-brick ${
                     isLeadCard ? 'sm:col-span-2 lg:col-span-3 lg:flex-row' : ''
                   }`}
                 >
@@ -1307,7 +1387,7 @@ export default function ExploreTab({
           {visibleFilms.map((video) => (
             <li
               key={video.url}
-              className="p-4 rounded-2xl bg-paper-bg border border-border-hairline hover:border-border-hairline transition-colors flex flex-col justify-between gap-2"
+              className="p-4 rounded-2xl bg-paper-bg border border-border-hairline hover:border-border-interactive transition-colors flex flex-col justify-between gap-2"
             >
               <div className="space-y-1">
                 <a

@@ -122,7 +122,8 @@ describe('Wave 29 — Visual Craftsmanship Rollout', () => {
     expect(within(footer).getByRole('button', { name: /6\./i })).toBeTruthy();
   });
 
-  it('computes adaptive 4:3–16:9 comparison stage aspect, <=18% Fill vs >18% Fit defaults, and exterior Then/Now bar', () => {
+  it('computes adaptive 4:3–16:9 comparison stage aspect, <=18% Fill vs >18% Fit defaults, and exterior Then/Now bar', async () => {
+    const user = userEvent.setup();
     // Aspect clamping bounds
     expect(
       computeComparisonStageAspect(
@@ -176,6 +177,7 @@ describe('Wave 29 — Visual Craftsmanship Rollout', () => {
 
     render(<ImageComparisonViewer selectedPairId={pair6.id} onSelectPair={vi.fn()} />);
 
+    await user.click(screen.getByRole('button', { name: /^More$/i }));
     const fitBtn = screen.getByRole('button', { name: /^Fit$/i });
     const fillBtn = screen.getByRole('button', { name: /^Fill$/i });
     expect(fitBtn.getAttribute('aria-pressed')).toBe(

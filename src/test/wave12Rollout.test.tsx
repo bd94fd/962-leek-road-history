@@ -217,8 +217,7 @@ describe('Wave 12 Rollout — UI Ergonomics, Sources, Lightbox, Copy, Search & W
     await user.click(manageBtn);
     expect(manageBtn.getAttribute('aria-expanded')).toBe('true');
     expect(screen.getByRole('menuitem', { name: /Export CSV/i })).toBeTruthy();
-    expect(screen.getByRole('menuitem', { name: /Export JSON/i })).toBeTruthy();
-    expect(screen.getByRole('menuitem', { name: /Backup progress/i })).toBeTruthy();
+    expect(screen.getByRole('menuitem', { name: /Backup JSON/i })).toBeTruthy();
     expect(screen.getByRole('menuitem', { name: /Restore/i })).toBeTruthy();
 
     unmount();
