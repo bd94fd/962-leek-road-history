@@ -202,11 +202,11 @@ describe('Wave 10 — Workstream 5: CitationList Disclosure, Residents Era Group
     expect(screen.getByRole('heading', { level: 3, name: 'Pre-1950s Trent Terrace' })).toBeTruthy();
     expect(screen.getByRole('heading', { level: 3, name: 'Post-1950s Leek Road' })).toBeTruthy();
 
-    // Alderman Timmis's card shows 3 citations initially with Show all 8 sources toggle
+    // Alderman Timmis's card shows 3 citations initially with Show all 15 sources toggle
     const timmisHeading = screen.getByRole('heading', { name: /Alderman George James Timmis/i });
     const timmisCard = timmisHeading.closest('article') as HTMLElement;
     expect(await within(timmisCard).findAllByRole('link')).toHaveLength(3);
-    expect(within(timmisCard).getByRole('button', { name: /Show all 8 sources/i })).toBeTruthy();
+    expect(within(timmisCard).getByRole('button', { name: /Show all 15 sources/i })).toBeTruthy();
 
     // Filtering by era hides the era group subheadings
     await user.click(screen.getByRole('button', { name: /^Pre-1950s \(/i }));
@@ -216,7 +216,7 @@ describe('Wave 10 — Workstream 5: CitationList Disclosure, Residents Era Group
   it('caps staffs-ro citations at 3 on ChecklistTab and deduplicates quarantined lead subtitles', () => {
     render(<ChecklistTab />);
 
-    const staffsButton = screen.getByRole('button', { name: /Show all 22 sources/i });
+    const staffsButton = screen.getByRole('button', { name: /Show all 23 sources/i });
     expect(staffsButton).toBeTruthy();
 
     // Verify deriveUnconfirmedLeads produces distinct titles that do not duplicate archiveReference

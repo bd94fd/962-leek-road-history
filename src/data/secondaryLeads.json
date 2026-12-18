@@ -14,10 +14,22 @@
       "claims": [
         "Summarises the historic parish of Bucknall-cum-Bagnall, the 1807 statutory division of Stoke-upon-Trent parish, and the ecclesiastical history of St Mary the Virgin, Bucknall."
       ],
-      "dates": ["1718", "1807", "1856"],
+      "dates": [
+        "1718",
+        "1807",
+        "1856"
+      ],
       "personalNames": [],
-      "placeNames": ["Bucknall", "Bagnall", "Stoke-upon-Trent"],
-      "localityTags": ["Bucknall", "Trent Terrace", "962 Leek Road"],
+      "placeNames": [
+        "Bucknall",
+        "Bagnall",
+        "Stoke-upon-Trent"
+      ],
+      "localityTags": [
+        "Bucknall",
+        "Trent Terrace",
+        "962 Leek Road"
+      ],
       "citedPrimaryReferences": [
         {
           "repository": "Staffordshire Record Office / Lambeth Palace Library",
@@ -38,7 +50,12 @@
       "claims": [
         "Synthesises secondary county-history notes on the Caldon Canal corridor, Hulton Abbey estate lands, Milton wharves, and the industrial villages of Bucknall, Birches Head, Carmountside, and Foxley."
       ],
-      "dates": ["1223", "1777", "1859", "1922"],
+      "dates": [
+        "1223",
+        "1777",
+        "1859",
+        "1922"
+      ],
       "personalNames": [],
       "placeNames": [
         "Abbey Hulton",
@@ -78,10 +95,23 @@
       "claims": [
         "Bicycle racing took place at Finney Gardens up to Whit Monday 1887 (1-mile and 3-mile open handicaps), with the site put up for sale in 1890, reopening in 1922 as Stoke-on-Trent Constabulary Sports Club, and advertised to let in the Staffordshire Advertiser on 14 February 1942 (about 15 acres with bowling green, race and bicycle track, football and cricket ground, boating, and three greenhouses)."
       ],
-      "dates": ["1887", "1890", "1922", "1942"],
+      "dates": [
+        "1887",
+        "1890",
+        "1922",
+        "1942"
+      ],
       "personalNames": [],
-      "placeNames": ["Finney Gardens", "Bucknall", "Stoke-on-Trent"],
-      "localityTags": ["Bucknall", "Trent Terrace", "962 Leek Road"],
+      "placeNames": [
+        "Finney Gardens",
+        "Bucknall",
+        "Stoke-on-Trent"
+      ],
+      "localityTags": [
+        "Bucknall",
+        "Trent Terrace",
+        "962 Leek Road"
+      ],
       "citedPrimaryReferences": [
         {
           "repository": "Staffordshire Advertiser / British Newspaper Archive",
@@ -102,10 +132,20 @@
       "claims": [
         "In 1874, a Hanley Cricket Club vs Clowns match at Finney Gardens attracted up to 5,000 spectators; the study also discusses 19th-century Potteries public health and lead-poisoning statistics."
       ],
-      "dates": ["1874", "1898"],
+      "dates": [
+        "1874",
+        "1898"
+      ],
       "personalNames": [],
-      "placeNames": ["Finney Gardens", "Hanley", "Stoke-on-Trent"],
-      "localityTags": ["Bucknall", "Trent Terrace"],
+      "placeNames": [
+        "Finney Gardens",
+        "Hanley",
+        "Stoke-on-Trent"
+      ],
+      "localityTags": [
+        "Bucknall",
+        "Trent Terrace"
+      ],
       "citedPrimaryReferences": [
         {
           "repository": "Taylor & Francis / International Journal of the History of Sport",
@@ -126,10 +166,29 @@
       "claims": [
         "Ivy House Paper Mill was established by Henry and George Henry Fourdrinier (1827–1854), purchased by Thomas Brittain & Son in 1855, amalgamated as Brittains Ltd in 1890, rebuilt after 1906 for transfer paper coating, expanded with a Commercial Road warehouse in 1924, and demolished in 2012."
       ],
-      "dates": ["1827", "1855", "1890", "1906", "1924", "2012"],
-      "personalNames": ["Henry Fourdrinier", "George Henry Fourdrinier", "Thomas Brittain"],
-      "placeNames": ["Ivy House", "Hanley", "Caldon Canal", "Commercial Road"],
-      "localityTags": ["Caldon Canal", "Bucknall"],
+      "dates": [
+        "1827",
+        "1855",
+        "1890",
+        "1906",
+        "1924",
+        "2012"
+      ],
+      "personalNames": [
+        "Henry Fourdrinier",
+        "George Henry Fourdrinier",
+        "Thomas Brittain"
+      ],
+      "placeNames": [
+        "Ivy House",
+        "Hanley",
+        "Caldon Canal",
+        "Commercial Road"
+      ],
+      "localityTags": [
+        "Caldon Canal",
+        "Bucknall"
+      ],
       "citedPrimaryReferences": [
         {
           "repository": "Staffordshire Past Track / Stoke-on-Trent City Archives",
@@ -150,10 +209,24 @@
       "claims": [
         "Built in 1859 alongside the Caldon Canal opposite Goodwin's Foundry, J. & G. Meakin's Eagle Pottery produced over 1 million pieces of white granite ware per week in the 1950s, converted to gas-fired kilns by the 1960s, closed in 2004, and was demolished in 2005 for Waterside housing."
       ],
-      "dates": ["1859", "1950s", "1960s", "2004", "2005"],
+      "dates": [
+        "1859",
+        "1950s",
+        "1960s",
+        "2004",
+        "2005"
+      ],
       "personalNames": [],
-      "placeNames": ["Eagle Pottery", "Ivy House", "Hanley", "Caldon Canal"],
-      "localityTags": ["Caldon Canal", "Bucknall"],
+      "placeNames": [
+        "Eagle Pottery",
+        "Ivy House",
+        "Hanley",
+        "Caldon Canal"
+      ],
+      "localityTags": [
+        "Caldon Canal",
+        "Bucknall"
+      ],
       "citedPrimaryReferences": [
         {
           "repository": "Stoke-on-Trent City Archives / OS 25-inch Plans",
@@ -174,10 +247,23 @@
       "claims": [
         "Repeats CWGC next-of-kin wording (77 Trent Terrace, Leek Road, Hanley) rather than providing independent proof of residence, and claims a 54-day stay at Foyle Infectious Disease Hospital with cerebrospinal meningitis or Spanish flu supported only by generic footnotes [1] and [2] (disease definitions and global pandemic statistics with no medical or hospital record)."
       ],
-      "dates": ["1918-08-15"],
-      "personalNames": ["Frank Proctor", "Amy Proctor"],
-      "placeNames": ["Trent Terrace", "Leek Road", "Hanley", "Londonderry"],
-      "localityTags": ["Trent Terrace", "962 Leek Road"],
+      "dates": [
+        "1918-08-15"
+      ],
+      "personalNames": [
+        "Frank Proctor",
+        "Amy Proctor"
+      ],
+      "placeNames": [
+        "Trent Terrace",
+        "Leek Road",
+        "Hanley",
+        "Londonderry"
+      ],
+      "localityTags": [
+        "Trent Terrace",
+        "962 Leek Road"
+      ],
       "citedPrimaryReferences": [
         {
           "repository": "Commonwealth War Graves Commission (CWGC)",
@@ -199,10 +285,21 @@
         "Entry B19 records a memorial inscription for George Twigg, died 24 June 1850 aged 31.",
         "Entry B25 records a memorial inscription for John Brownsword, died 14 August 1850 aged 68."
       ],
-      "dates": ["1850-06-24", "1850-08-14"],
-      "personalNames": ["George Twigg", "John Brownsword"],
-      "placeNames": ["Bucknall", "St Mary the Virgin Churchyard"],
-      "localityTags": ["Bucknall"],
+      "dates": [
+        "1850-06-24",
+        "1850-08-14"
+      ],
+      "personalNames": [
+        "George Twigg",
+        "John Brownsword"
+      ],
+      "placeNames": [
+        "Bucknall",
+        "St Mary the Virgin Churchyard"
+      ],
+      "localityTags": [
+        "Bucknall"
+      ],
       "citedPrimaryReferences": [
         {
           "repository": "Staffordshire Record Office / St Mary the Virgin Bucknall Parish Registers",
@@ -223,10 +320,18 @@
       "claims": [
         "An 1835 Pigot directory scan lead lists 'John Brownsword, Bucknall' under Blacksmiths on p. 42."
       ],
-      "dates": ["1835"],
-      "personalNames": ["John Brownsword"],
-      "placeNames": ["Bucknall"],
-      "localityTags": ["Bucknall"],
+      "dates": [
+        "1835"
+      ],
+      "personalNames": [
+        "John Brownsword"
+      ],
+      "placeNames": [
+        "Bucknall"
+      ],
+      "localityTags": [
+        "Bucknall"
+      ],
       "citedPrimaryReferences": [
         {
           "repository": "University of Leicester Special Collections / Pigot & Co. (1835)",
@@ -235,6 +340,81 @@
         }
       ],
       "notes": "Quarantined secondary directory lead (Sync #17): strictly excluded from primary archival registries and Hugging Face dataset exports pending primary corroboration."
+    },
+    {
+      "id": "lead_w_callear_whitley_council_1918_1919",
+      "sourceCategory": "society_page",
+      "sourceTitle": "National Council of the Pottery Industry (Whitley Council) 1918–1919 — W. Callear, United Ovenmen's Society",
+      "sourceUrl": "https://archive.org/details/reportpotter00natiuoft",
+      "retrievedDate": "2026-12-18",
+      "verificationStatus": "unverified",
+      "evidenceConfidence": "unconfirmed",
+      "claims": [
+        "Lists W. Callear of the United Ovenmen's Society as an operatives' representative on the National Council of the Pottery Industry (Whitley Council) in 1918–1919; street address is omitted so identity with the Callear household at Trent Terrace remains unconfirmed."
+      ],
+      "dates": [
+        "1918",
+        "1919"
+      ],
+      "personalNames": [
+        "W. Callear"
+      ],
+      "placeNames": [
+        "Stoke-on-Trent",
+        "Hanley"
+      ],
+      "localityTags": [
+        "Trent Terrace",
+        "Bucknall"
+      ],
+      "citedPrimaryReferences": [
+        {
+          "repository": "Internet Archive",
+          "reference": "reportpotter00natiuoft & managementmenrec00bloo (1918–1919)",
+          "notes": "Quarantined because neither publication prints a street address linking W. Callear to Trent Terrace."
+        }
+      ],
+      "notes": "Quarantined occupational lead from the Timmis & Trent Terrace resident audit; do not promote to archivalRecords.json without independent address corroboration."
+    },
+    {
+      "id": "lead_staffs_bmd_sentinel_trent_terrace_unlinked",
+      "sourceCategory": "heritage_site",
+      "sourceTitle": "Staffordshire BMD & Sentinel Great War Index — Unlinked Civil & Military Pointers (Brereton, Dutton, Proctor)",
+      "sourceUrl": "https://www.staffordshirebmd.org.uk/",
+      "retrievedDate": "2026-12-18",
+      "verificationStatus": "unverified",
+      "evidenceConfidence": "unconfirmed",
+      "claims": [
+        "Unlinked Staffordshire BMD and Sentinel Great War Index entries for Sam Brereton, George Henry Dutton, and the Proctor household lack street-level Trent Terrace house numbers and require offline certificate or electoral register proof before promotion."
+      ],
+      "dates": [
+        "1914",
+        "1918",
+        "1923"
+      ],
+      "personalNames": [
+        "Sam Brereton",
+        "George Henry Dutton",
+        "Proctor"
+      ],
+      "placeNames": [
+        "Bucknall",
+        "Hanley",
+        "Stoke-on-Trent"
+      ],
+      "localityTags": [
+        "Trent Terrace",
+        "Bucknall",
+        "962 Leek Road"
+      ],
+      "citedPrimaryReferences": [
+        {
+          "repository": "Staffordshire BMD / Sentinel Great War Index",
+          "reference": "Unlinked civil registration & WWI index pointers (Brereton, Dutton, Proctor)",
+          "notes": "Quarantined pending offline GRO certificate or electoral-register address match."
+        }
+      ],
+      "notes": "Quarantined civil and military index pointers from the Timmis & Trent Terrace audit; excludes homonyms and remains isolated from canonical archivalRecords.json."
     }
   ]
 }

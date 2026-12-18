@@ -2549,7 +2549,7 @@ function HistoricMapTab({
     }
   }, [activeAdventure, activeTrailStories, tourActive, activeTour, activeTourStops]);
 
-  // Sync geocoded BGS Onshore Boreholes (19) layer
+  // Sync geocoded BGS Onshore Boreholes (69) layer
   useEffect(() => {
     const group = boreholesLayerRef.current;
     if (!group || isPrinting) return;
@@ -2564,7 +2564,7 @@ function HistoricMapTab({
         zIndexOffset: 360,
       });
       const scanLink = bh.scanUrl
-        ? `<br/><a href="${bh.scanUrl}" target="_blank" rel="noopener noreferrer" style="color:#9E3B2E;font-weight:600;text-decoration:underline;">Open 1971 BGS PDF Scan ↗</a>`
+        ? `<br/><a href="${bh.scanUrl}" target="_blank" rel="noopener noreferrer" style="color:#9E3B2E;font-weight:600;text-decoration:underline;">Open BGS PDF Scan ↗</a>`
         : `<br/><a href="https://shop.bgs.ac.uk/GeoRecords/" target="_blank" rel="noopener noreferrer" style="color:#2B3A4A;font-weight:600;text-decoration:underline;">Request via BGS GeoRecords ↗</a>`;
       marker.bindPopup?.(
         `<div style="font-family:Inter,system-ui,sans-serif;font-size:12px;line-height:1.4;"><strong>${bh.id} (${bh.year})</strong><br/>${bh.series}<br/><span style="color:#57524C;">${bh.depthLabel}</span>${scanLink}</div>`
@@ -5733,7 +5733,7 @@ function HistoricMapTab({
         ) : null}
       </section>
 
-      {/* BGS Onshore Boreholes (19) & Statutory Heritage (6) Reference Panel */}
+      {/* BGS Onshore Boreholes & Statutory Heritage Reference Panel */}
       <section
         ref={referenceSectionRef}
         aria-label="BGS Boreholes and Statutory Heritage Reference"
@@ -5741,14 +5741,14 @@ function HistoricMapTab({
       >
         <div>
           <h3 className="text-lg font-bold text-ink-primary">
-            BGS Boreholes ({BGS_BOREHOLES.length} within 300 m) &amp; Statutory Heritage (
+            BGS Boreholes ({BGS_BOREHOLES.length} in Bucknall corridor) &amp; Statutory Heritage (
             {STATUTORY_HERITAGE_RECORDS.length})
           </h3>
           <p className="prose-measure text-copy-secondary text-ink-secondary">
-            Verified official British Geological Survey onshore borehole index entries within 300 m
-            of 962 Leek Road (10 open 1971 PDF scan logs + 9 GeoRecords entries without listed
-            depths) and statutory heritage designations via planning.data.gov.uk &amp; Historic
-            England.
+            Verified official British Geological Survey onshore borehole index entries across the
+            Bucknall corridor (60 open PDF scan logs across SJ84NE &amp; SJ94NW + 9 GeoRecords
+            entries without listed depths) and statutory heritage designations via
+            planning.data.gov.uk &amp; Historic England.
           </p>
         </div>
 
@@ -5840,7 +5840,7 @@ function HistoricMapTab({
           {/* BGS Onshore Boreholes */}
           <div className="space-y-3">
             <h4 className="text-xs font-mono-ref uppercase tracking-wider font-semibold text-blue-brick">
-              BGS Onshore Boreholes within 300 m (
+              BGS Onshore Boreholes — Bucknall Corridor (
               {q ? `${filteredBoreholes.length} of ${BGS_BOREHOLES.length}` : BGS_BOREHOLES.length})
             </h4>
             <div className="space-y-2 max-h-[460px] overflow-y-auto pr-1">
@@ -5887,7 +5887,7 @@ function HistoricMapTab({
                             rel="noopener noreferrer"
                             className="inline-flex items-center gap-1 text-xs font-semibold text-potteries-brick hover:underline"
                           >
-                            <span>Open 1971 BGS PDF Scan</span>
+                            <span>Open BGS PDF Scan</span>
                             <ExternalLink className="w-3 h-3" aria-hidden="true" />
                           </a>
                         ) : (

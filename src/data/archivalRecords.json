@@ -427,6 +427,7 @@
         "D4452/2/3/1/4",
         "D4452/2/3/1/5",
         "D4452/2/3/1/6",
+        "D4452/2/3/1/7",
         "D4452/2/3/1/8",
         "D4452/2/3/1/9",
         "D4452/2/3/1/10",
@@ -453,6 +454,7 @@
         "tna_d4452_1_4",
         "tna_d4452_1_5",
         "tna_d4452_1_6",
+        "tna_d4452_1_7",
         "tna_d4452_1_8",
         "tna_d4452_1_9",
         "tna_d4452_1_10",
@@ -754,10 +756,10 @@
       "id": "res-no61-timmis-1911-1960",
       "recordType": "resident_attestation",
       "repositoryCode": "SCA",
-      "archiveReference": "Who's Who in Staffordshire (1934); SCA SD 1680/3/1 (Jun 1938); Longton Hospital Report 1938 (27 Jan 1939, b31695358); London Gazette 37617 pp. 3119 & 3124 (18 Jun 1946); Smokeless Air (1949); Stoke Health Report (1960); TNA RG 14 (XW76-CBT); Staffs BMD HAN/062/040, SRO/46/046, SR/002/090, 235/01/007, STO/08C/049",
+      "archiveReference": "Who's Who in Staffordshire (1934); SCA SD 1680/3/1 (Jun 1938); NSRI Annual Report 1938 (p. 18 & leaf 118, b31699352); Incorporated Accountants' Journal (May 1938, leaf 30); Longton Hospital Report 1938 (27 Jan 1939, b31695358); London Gazette 37617 pp. 3119 & 3124 (18 Jun 1946); NSAS Annual Reports 1947–48 (b20277362), Handbooks & Yearbooks 1947–57 (b20278524), Harrogate Delegate List 1949 (b20277647) & Smokeless Air (1949); Stoke Health Reports 1960 (p. 10) & 1961 (p. 8, b30139727); TNA RG 14 (XW76-CBT); Staffs BMD HAN/062/040, SRO/46/046, SR/002/090, 235/01/007, STO/08C/049",
       "transcriptionStatus": "verified",
       "evidenceConfidence": "verified",
-      "sourceCitation": "Who's Who in Staffordshire (1934), Stoke City Archives Michelin Index SD 1680/3/1 (June 1938), Longton Hospital Annual Report 1938 (27 January 1939, Wellcome b31695358), The London Gazette Issue 37617 pp. 3119 & 3124 (18 June 1946), Smokeless Air (1949, p. 535), Stoke-on-Trent Annual Health Report (1960, p. 10), TNA RG 14 (FamilySearch ARK XW76-CBT), and Staffordshire BMD (HAN/062/040, SRO/46/046, SR/002/090, 235/01/007, STO/08C/049).",
+      "sourceCitation": "Who's Who in Staffordshire (1934), Stoke City Archives Michelin Index SD 1680/3/1 (June 1938), North Staffordshire Royal Infirmary Annual Report 1938 (Wellcome b31699352, p. 18 & leaf 118), The Incorporated Accountants' Journal (May 1938, leaf 30), Longton Hospital Annual Report 1938 (27 January 1939, Wellcome b31695358), The London Gazette Issue 37617 pp. 3119 & 3124 (18 June 1946), National Smoke Abatement Society Annual Reports 1947–48 (b20277362), Handbooks & Yearbooks 1947–57 (b20278524), Harrogate Conference Delegate List 1949 (b20277647), Smokeless Air (1949, p. 535), Stoke-on-Trent Annual Health Reports (1960 p. 10; 1961 p. 8, b30139727), TNA RG 14 (FamilySearch ARK XW76-CBT), and Staffordshire BMD (HAN/062/040, SRO/46/046, SR/002/090, 235/01/007, STO/08C/049).",
       "sourceUrl": "https://www.thegazette.co.uk/London/issue/37617/supplement/3124",
       "sourceIds": [
         "thepotteries_timmis",
@@ -767,7 +769,14 @@
         "wellcome_smokeless_air_1949",
         "wellcome_stoke_health_1960",
         "tna_1911_census_timmis",
-        "staffs_bmd"
+        "staffs_bmd",
+        "wellcome_stoke_health_1961_b30139727",
+        "wellcome_nsri_1938_pottery_queen_timmis",
+        "wellcome_nsri_1938_mayoral_ball_timmis",
+        "wellcome_nsas_yearbooks_1947_1957_timmis",
+        "wellcome_nsas_harrogate_1949_timmis",
+        "wellcome_nsas_annual_reports_1947_1948_timmis",
+        "ia_incorporated_accountants_1938_05_timmis"
       ],
       "historicAddress": {
         "pre1950sNumber": "No. 61",
@@ -784,10 +793,10 @@
         "earliestAttested": "1911",
         "latestAttested": "1960-12",
         "tradeOrRole": "Trade Union District Secretary, J.P., O.B.E. · Lord Mayor (1937–38) & Deputy Lord Mayor (1939)",
-        "biography": "Born 1881 in Hanley (HAN/062/040, mother's maiden name Steventon), educated at Bucknall & Hanley, married Gladys Jones in 1905 (Stoke civil marriage, SRO/46/046; Gladys d. 1960 aged 74, STO/08C/049). Son George Leslie Timmis was born in 1909 in Stoke Rural (SR/002/090) and married Gertrude Mountford in 1932 at Bucknall Ebenezer Methodist Church, Ruxley Road (235/01/007). Listed in Bucknall in 1911 and at 61 Trent Terrace in 1934. Stoke RDC (1918–21), Stoke City Council (from 1921), Chairman of Juvenile Employment (1924), J.P., Lord Mayor of Stoke-on-Trent (1937–38), served as Deputy Lord Mayor on 27 January 1939 (Longton Hospital Annual Report 1938, Wellcome b31695358), appointed O.B.E. (published 18 June 1946), Vice-President of the National Smoke Abatement Society (chaired Hanley Town Hall meeting, 1949), and served continuously on Stoke-on-Trent's Health Committee through December 1960 (absent from 1961–1964 reports).",
+        "biography": "Born 1881 in Hanley (HAN/062/040, mother's maiden name Steventon), educated at Bucknall & Hanley, married Gladys Jones in 1905 (Stoke civil marriage, SRO/46/046; Gladys d. 1960 aged 74, STO/08C/049). Son George Leslie Timmis was born in 1909 in Stoke Rural (SR/002/090) and married Gertrude Mountford in 1932 at Bucknall Ebenezer Methodist Church, Ruxley Road (235/01/007). Listed in Bucknall in 1911 and at 61 Trent Terrace in 1934. Stoke RDC (1918–21), Stoke City Council (from 1921), Chairman of Juvenile Employment (1924), J.P., and Lord Mayor of Stoke-on-Trent (1937–38). During the mayoralty, Lady Mayoress Mrs. G. J. Timmis officiated at the June 1938 Pottery Queen selection and Alderman Timmis contributed his Mayoral Ball donation to the North Staffordshire Royal Infirmary (NSRI Report 1938, b31699352 pp. 18 & leaf 118), sending an apology for indisposition in May 1938 (Incorporated Accountants' Journal, leaf 30) and serving as Deputy Lord Mayor on 27 January 1939 (Longton Hospital Report 1938, b31695358). Appointed O.B.E. (published 18 June 1946), he led clean-air reform for a decade as Vice-President of the National Smoke Abatement Society (1947–1957, b20277362 & b20278524), Stoke-on-Trent delegate at the 1949 Harrogate Conference (b20277647, leaf 332), West Midlands Division Chairman (1952), co-organiser of the 1952–53 Penkhull AGM, and recipient of a 1954 pioneer tribute. Served continuously on Stoke-on-Trent's Health Committee through December 1960 and exited the committee prior to December 1961 (confirmed absent in 1961 Health Report b30139727 p. 8 and 1962–1972 reports).",
         "highlight": "Lord Mayor (1937–38) · Deputy Lord Mayor (1939) · O.B.E. (1946)"
       },
-      "transcriptionText": "Timmis, Alderman George James, J.P., O.B.E., 61 Trent Terrace, Hanley (1934); Lord Mayor of Stoke-on-Trent 1937–38 (SD 1680/3/1); Deputy Lord Mayor 27 January 1939 (Longton Hospital Report 1938, b31695358); O.B.E. Birthday Honours published 18 June 1946 (London Gazette 37617); Health Committee through December 1960 (Stoke-on-Trent Annual Health Report 1960, p. 10)."
+      "transcriptionText": "Timmis, Alderman George James, J.P., O.B.E., 61 Trent Terrace, Hanley (1934); Lord Mayor of Stoke-on-Trent 1937–38 (SD 1680/3/1); Lady Mayoress Gladys Timmis Pottery Queen selection (Jun 1938) & Mayoral Ball donation (NSRI 1938, b31699352); May 1938 journal apology (sim_accountancy_1938-05_49_8); Deputy Lord Mayor 27 January 1939 (b31695358); O.B.E. 18 June 1946 (London Gazette 37617); NSAS Vice-President 1947–57, 1949 Harrogate delegate, 1952 West Midlands Chairman, 1952–53 Penkhull AGM & 1954 pioneer tribute (b20277362, b20277647, b20278524); Health Committee through December 1960 (p. 10), exited by December 1961 (b30139727, p. 8)."
     },
     {
       "id": "res-no77-proctor-1918-1947",
@@ -4442,6 +4451,408 @@
         "sro_d1798_684_26_2_brookhouse_botteslow_minerals"
       ],
       "transcriptionText": "Fifteen Botteslow Manor, pottery, and mineral deeds spanning 1564 to 1919 across Staffordshire Record Office and Stoke-on-Trent City Archives: 1564 Thomas Essex grants to Richard Powlson and Robert Whilton (D1229/1/3/15–16), 1614–1919 Botteslow & Berry Hill Farm chief/ground rents (D4452/2/2/4/1), 1632 Lovatt/Fenton v Broad final concord (D4452/1/34/8/2), 1653 will of Thomas Whilton (D1229/1/3/16(iv)), 1678–1751 Machin deeds and 1698 Broad-to-Machin lease (D1798/685/385, D4452/1/34/8/4), 1787 and 1807 Botteslow Manor fines including a potwork (D1229/1/3/9, 11), Hilary Term 1808 Thomas Broade recovery including one pottery in Little Fenton, Fenton Vivian & Botteslow (SD4842/12/1/37), 1833 game/fish agreement (SD4842/12/2/18), 1839 one-fifth manor conveyance (SD4842/12/1/22), and 1851–1893 Brookhouse Farm / Botteslow Colliery mineral lease bundle (D1798/684/26/2)."
+    },
+    {
+      "id": "rec-bgs-corridor-boreholes-sj84ne-sj94nw",
+      "recordType": "archive_slot",
+      "repositoryCode": "BGS",
+      "archiveReference": "BGS SOBI SJ84NE13, SJ94NW1, SJ84NE214–223, SJ84NE2118–2120, SJ84NE2721–2722, SJ94NW156–162, SJ84NE1610/1612–1621, SJ84NE158–164, SJ94NW404–411",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "British Geological Survey Onshore Borehole Index (OGC API & SOBI Scans): 50 verified open-PDF borehole logs across SJ84NE & SJ94NW flanking 962 Leek Road.",
+      "sourceUrl": "https://api.bgs.ac.uk/sobi-scans/v1/borehole/scans/items/994893",
+      "sourceIds": [
+        "bgs_borehole_sj84ne13_northwood_colliery",
+        "bgs_borehole_sj94nw1_new_ubberley_colliery",
+        "bgs_boreholes_1965_canal_bridge_cromer",
+        "bgs_boreholes_1968_ivy_house_canal_bridge",
+        "bgs_boreholes_1984_ivy_house_drawbridge",
+        "bgs_boreholes_1990_trent_service_station",
+        "bgs_boreholes_ce_school_bucknall",
+        "bgs_boreholes_1980_caldon_canal_stoke",
+        "bgs_boreholes_stoke_site_7",
+        "bgs_boreholes_2002_stoke_uids"
+      ],
+      "transcriptionText": "50 verified open-PDF BGS borehole logs spanning the Bucknall corridor across SJ84NE and SJ94NW, including deep colliery shafts Northwood Colliery No. 1 Pit (SJ84NE13, 705.92 m) and New Ubberley Colliery (SJ94NW1, 389.15 m), plus 48 bridge, canal, service station, school, and site-investigation logs (1965–2002 and undated)."
+    },
+    {
+      "id": "rec-bgs-memoir-1998-sheet-123",
+      "recordType": "archive_slot",
+      "repositoryCode": "IA",
+      "archiveReference": "BGS Memoir Sheet 123 (Rees & Wilson, 1998; IA geologyofcountry0000rees)",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "J. G. Rees & A. A. Wilson (1998), Geology of the country around Stoke-on-Trent: Memoir for 1:50 000 Geological Sheet 123 (British Geological Survey / Internet Archive).",
+      "sourceUrl": "https://archive.org/details/geologyofcountry0000rees",
+      "sourceIds": [
+        "bgs_memoir_1998_stoke_sheet_123"
+      ],
+      "transcriptionText": "Authoritative modern BGS geological memoir for Sheet 123 (Stoke-on-Trent), documenting the Carboniferous Pennine Middle Coal Measures, Etruria Formation, and structural geology underlying Bucknall, Northwood, and the River Trent valley."
+    },
+    {
+      "id": "rec-staffs-gazetteers-1817-1904-bucknall",
+      "recordType": "archive_slot",
+      "repositoryCode": "IA",
+      "archiveReference": "Pitt (1817) pp. 373–374; Erdeswick & Harwood (1820) leaf 74; Shaw (1829/1900) pp. 29 & 76; Gorton (1833) Vol. 1 p. 327; Parliamentary Gazetteer (1851) p. 348; Wilson (1870) Vols. 1–2; Bartholomew (1904) p. 124",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "Seven page-verified Staffordshire gazetteers and histories (1817–1904) on Internet Archive and Wellcome Collection covering Bucknall, Eaves, and Bagnall.",
+      "sourceUrl": "https://archive.org/details/topographicalhis00pittrich/page/n400/mode/1up",
+      "sourceIds": [
+        "ia_pitt_1817_topographical_staffs_bucknall",
+        "ia_erdeswick_harwood_1820_survey_staffs_bucknall",
+        "ia_shaw_1829_history_staffs_potteries_bucknall",
+        "wellcome_gorton_1833_topographical_dict_bucknall",
+        "ia_parliamentary_gazetteer_1851_bucknall",
+        "ia_wilson_1870_imperial_gazetteer_bucknall",
+        "ia_bartholomew_1904_survey_gazetteer_bucknall"
+      ],
+      "transcriptionText": "Demographic and topographical sequence for Bucknall, Staffordshire (1817–1904): Pitt (1817) records 1811 population 344 across 76 inhabited and 4 uninhabited houses (76 families), 1718 church fresco inscriptions, and the 1805 Act; Erdeswick & Harwood (1820) trace Sir John Verdon as lord of Bucknall; Gorton (1833) names Rev. Edward Powys; Parliamentary Gazetteer (1851) records 574 inhabitants in 1831, 150 houses, and two daily schools; Wilson (1870) details Eaves (pop. 248, 50 houses) and Bagnall (pop. 424, 75 houses); Bartholomew (1904) lists Bucknall & Northwood NSR station and Bucknall-cum-Bagnall parish."
+    },
+    {
+      "id": "rec-ivy-house-paper-mill-1827-2012",
+      "recordType": "archive_slot",
+      "repositoryCode": "SRO",
+      "archiveReference": "LG 16015/18968/23292; TNA B 3/1669–1670; Hansard 1837 & 1839; Staffs RO D4452/1/10/2/1, D3272/1/17/4/36–37, D6325, D3447/4/11–12, /4/20–21, /4/43–44, /31; Sheffield WWM/Misc/203; Pottery Gazette Vol. 31 p. 127",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "18 primary archival, parliamentary, Gazette, and trade-journal records (1807–1966) documenting Fourdrinier and Brittains Ltd at Ivy House Paper Mill alongside thepotteries.org local history summary.",
+      "sourceUrl": "https://discovery.nationalarchives.gov.uk/details/r/39a5fa1f-1d60-4815-a378-7ce38f4ba30f",
+      "sourceIds": [
+        "london_gazette_16015_fourdrinier_1807",
+        "tna_b3_1669_fourdrinier_bankruptcy_1810",
+        "tna_b3_1670_fourdrinier_bankruptcy_1810",
+        "sro_d4452_1_10_2_1_ivy_house_mill",
+        "london_gazette_18968_fourdrinier_1832",
+        "hansard_1837_06_15_fourdriniers_patent",
+        "hansard_1839_04_25_fourdriniers_claim",
+        "sheffield_wwm_misc_203_fourdrinier",
+        "sro_d3272_1_17_4_36_37_ivy_house_mill_leases",
+        "london_gazette_23292_ivy_house_mill_1867",
+        "sro_d6325_brittains_ivy_house",
+        "ia_pottery_gazette_v31_p127_brittains_1906",
+        "sro_d3447_4_20_brittains_plant",
+        "sro_d3447_4_11_brittains_valuation",
+        "sro_d3447_4_21_brittains_plant",
+        "sro_d3447_4_12_brittains_valuation",
+        "sro_d3447_31_brittains_records",
+        "sro_d3447_4_43_44_brittains_registers",
+        "thepotteries_ivy_house_mill"
+      ],
+      "transcriptionText": "Primary documentary record of Ivy House Paper Mill on the Caldon Canal southern gateway: Fourdrinier paper-making patent, 1810 bankruptcy files (B 3/1669–1670), 1837 and 1839 Hansard patent compensation debates, 1852–53 Smith/Fourdrinier counterpart leases and machinery schedule (D3272/1/17/4/36–37), 1867 partnership notice, 1906 Pottery Gazette pottery-tissue notice, and Brittains Ltd plant registers and valuations (D3447 & D6325)."
+    },
+    {
+      "id": "rec-eagle-pottery-ivy-house-1859-2004",
+      "recordType": "archive_slot",
+      "repositoryCode": "WELLCOME",
+      "archiveReference": "LG 24757 p. 5279 (1879); TNA BT 31/4984/33335; Pottery Gazette Vols. 31, 32, 33 (pp. 75 & 1201), 37, 38; UK Parl. Paper Cd. 5219 (1910) p. 40; Ceramic Society Vol. 20 p. 25; TNA LAB 36/318",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "11 primary records (1879–1968) documenting J. & G. Meakin Ltd at Eagle Pottery, Hanley alongside thepotteries.org summary. Note: TNA Discovery catalogues BT 31/4984/33335 as \"L and G Meakin, Ltd.\" rather than \"J. & G. Meakin, Ltd.\".",
+      "sourceUrl": "https://archive.org/details/b21353049/page/40/mode/1up",
+      "sourceIds": [
+        "london_gazette_24757_meakin_1879",
+        "tna_bt31_4984_33335_meakin_ltd",
+        "ia_pottery_gazette_v31_p960_meakin_1906",
+        "ia_pottery_gazette_v32_p978_meakin_1907",
+        "ia_pottery_gazette_v33_p75_meakin_1908",
+        "ia_pottery_gazette_v33_p1201_meakin_fire_1908",
+        "wellcome_cd5219_1910_meakin_lead_glazes",
+        "ia_pottery_gazette_v37_p1342_meakin_1912",
+        "ia_pottery_gazette_v38_p211_meakin_1913",
+        "ia_ceramic_society_v20_p25_meakin",
+        "tna_lab36_318_meakin_1967_68",
+        "thepotteries_eagle_pottery"
+      ],
+      "transcriptionText": "Primary documentary record of J. & G. Meakin Ltd (Eagle Pottery, Hanley): 1879 London Gazette partnership notice, Companies Registration Office file BT 31/4984/33335 (indexed in TNA Discovery with the catalogue transcription caveat \"L and G Meakin, Ltd.\" rather than \"J. & G. Meakin, Ltd.\"), 1906–1913 Pottery Gazette trade/design notices and 12 September 1908 packing-house fire report, G. E. Meakin's 1910 sworn parliamentary testimony on lead glazes and dust (Cd. 5219 p. 40), 1920–21 Ceramic Society technical proceedings, and 1967–68 Ministry of Labour file LAB 36/318."
+    },
+    {
+      "id": "rec-hallfield-marl-bucknall-flint-mill-1865-1906",
+      "recordType": "archive_slot",
+      "repositoryCode": "SRO",
+      "archiveReference": "Staffs RO D3272/1/17/4/39 (1865); Pottery Gazette Vol. 31 p. 846 (1906); Staffs RO D4452/2/3/1/7 (1924)",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "Staffordshire Record Office D3272/1/17/4/39 (1865 Hallfield marl lease) & D4452/2/3/1/7 (1924 Homer estate declaration), plus The Pottery Gazette Vol. 31 (1906) p. 846 (George Edwards, Bucknall Flint Mill).",
+      "sourceUrl": "https://discovery.nationalarchives.gov.uk/details/r/891d3ab0-bdf2-4049-a50a-167d2184ffe6",
+      "sourceIds": [
+        "sro_d3272_1_17_4_39_hallfield_marl_lease_1865",
+        "ia_pottery_gazette_v31_p846_bucknall_flint_mill_1906",
+        "tna_d4452_1_7"
+      ],
+      "transcriptionText": "1865 fifteen-year counterpart lease with plan (Smith/Lockett, D3272/1/17/4/39) for marl and clay strata at Hallfield adjoining the old Hanley–Bucknall road; 1906 Pottery Gazette creditor entry for George Edwards of Bucknall Flint Mill; and 1924 Homer estate statutory declaration (D4452/2/3/1/7) completing the D4452/2/3/1/1–19 Abbey Road / Leek Road deed sequence."
+    },
+    {
+      "id": "rec-river-trent-caldon-canal-1883-1964",
+      "recordType": "archive_slot",
+      "repositoryCode": "HANSARD",
+      "archiveReference": "Staffs RO 4974/B/4/39 (1883–87); SCA SD4842/35/2 (1906); Hansard HC Vol. 450 (1948), Vol. 563 (Jan 1957), Vol. 566 (Mar 1957); West Yorkshire C299 (1960–64)",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "Staffordshire RO 4974/B/4/39, Stoke City Archives SD4842/35/2, UK Parliament Hansard (1948 & 1957), and West Yorkshire Archive Service C299.",
+      "sourceUrl": "https://hansard.parliament.uk/commons/1957-01-22/debates/066e5ff2-f483-4110-87e1-8bd513efa93f/HanleySewageWorks",
+      "sourceIds": [
+        "sro_4974_b_4_39_caldon_dane_feeder",
+        "sca_sd4842_35_2_hanley_sewage_1906",
+        "hansard_1948_05_12_river_board_trent",
+        "hansard_1957_01_22_hanley_sewage_works",
+        "hansard_1957_01_22_gas_liquor_effluent",
+        "hansard_1957_03_05_gas_liquor_trent",
+        "wyas_c299_caldon_canal_1960_64"
+      ],
+      "transcriptionText": "Waterway and environmental archive for the Caldon Canal and upper River Trent: 1883–87 Caldon Canal Dane Feeder file (4974/B/4/39), 1906 Hanley Sewage Works conveyance (SD4842/35/2), four 1948 and 1957 Commons debates documenting severe gas-liquor effluent and Hanley Sewage Works capacity limits along the eastern valley of the River Trent, and 1960–64 Caldon Canal preservation records (C299)."
+    },
+    {
+      "id": "rec-bucknall-probate-wills-1651-1841",
+      "recordType": "archive_slot",
+      "repositoryCode": "TNA",
+      "archiveReference": "TNA PROB 11/217/647 (1651); IR 26/354/844 (1803); IR 26/359/280 (1809); PROB 11/1951/135 (1841)",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "The National Archives, Kew — PCC Wills (PROB 11) and Death Duty Registers (IR 26) for Bucknall, Staffordshire (1651–1841).",
+      "sourceUrl": "https://discovery.nationalarchives.gov.uk/details/r/D784814",
+      "sourceIds": [
+        "tna_prob11_217_647_george_fenton_1651",
+        "tna_ir26_354_844_daniel_dale_1803",
+        "tna_ir26_359_280_samuel_dale_1809",
+        "tna_prob11_1951_135_hannah_empson_1841"
+      ],
+      "transcriptionText": "Four primary Bucknall, Staffordshire testamentary records: Will of George Fenton, Husbandman (proved 18 July 1651, PROB 11/217/647); Administration of Daniel Dale, Yeoman (25 October 1803, IR 26/354/844); Will of Samuel Dale, Gentleman (28 October 1809, proved at Lichfield, IR 26/359/280); and Will of Hannah Empson, Widow (8 September 1841, PROB 11/1951/135)."
+    },
+    {
+      "id": "rec-bucknall-early-deeds-chancery-1504-1856",
+      "recordType": "archive_slot",
+      "repositoryCode": "TNA",
+      "archiveReference": "TNA C 1/344/67, C 1/822/58–59, E 326/7234, C 6/42/91, C 6/79/126, C 11/1749/74, C 11/1770/78; Staffs RO D1798/164, D1798/H.M.ASTON/6/6, D4731/6/1–7, D3272/5/20/2/2–35; Cheshire DMW/6/46; SCA SD1256/EMT7/807B",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "13 primary Tudor, Stuart, and Georgian deeds, manorial rolls, and Chancery suits for Bucknall, Abbey Hulton, Bucknall Eaves, and Ivy House (1504–1856).",
+      "sourceUrl": "https://discovery.nationalarchives.gov.uk/details/r/C7467107",
+      "sourceIds": [
+        "tna_c1_344_67_bucknall_chancery_1504",
+        "tna_c1_822_58_59_bucknall_chancery_1533",
+        "tna_e326_7234_hulton_abbey_grant_1538",
+        "sro_d1798_164_manor_of_bucknall_deeds",
+        "sro_d1798_hm_aston_6_6_bucknall_1611",
+        "sro_dmw_6_46_eaves_farm",
+        "tna_c6_42_91_bucknall_chancery_1659",
+        "sro_d4731_6_1_7_bucknall_deeds_1661",
+        "tna_c6_79_126_bucknall_chancery_1670",
+        "tna_c11_1749_74_bucknall_chancery_1731",
+        "tna_c11_1770_78_bucknall_chancery_1731",
+        "sro_d3272_5_20_2_bowling_green_inn",
+        "sca_sd1256_emt7_807b_ivy_house_court_1807"
+      ],
+      "transcriptionText": "Thirteen primary land-tenure and Chancery records spanning 1504 to 1856 across Bucknall, Abbey Hulton (including pre-Dissolution grant E 326/7234, 1538–39), Manor of Bucknall deeds and court roll abstracts (D1798/164, 1590–1805), Bucknall Eaves (DMW/6/46 & D4731/6/1–7), Bowling Green Inn plots (D3272/5/20/2/2–35), and 1807 Ivy House Court (SD1256/EMT7/807B)."
+    },
+    {
+      "id": "rec-bucknall-compendia-chetwynd-lewis-1679-1848",
+      "recordType": "archive_slot",
+      "repositoryCode": "BHO",
+      "archiveReference": "Samuel Lewis (1848) pp. 424–428 (BHO); Walter Chetwynd (1679) / WSAS NS Vol. XII (1909) p. 30",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "Samuel Lewis (1848), A Topographical Dictionary of England pp. 424–428 (British History Online) and Walter Chetwynd (1679), History of Pirehill Hundred in William Salt Archaeological Society NS Vol. XII (1909), p. 30.",
+      "sourceUrl": "https://www.british-history.ac.uk/topographical-dict/england/pp424-428",
+      "sourceIds": [
+        "bho_lewis_1848_bucknall_staffs",
+        "ia_chetwynd_1679_pirehill_wsas_1909"
+      ],
+      "transcriptionText": "Printed manorial and topographical compendia documenting Bucknall's descent within Pirehill Hundred (Chetwynd 1679 / WSAS 1909 p. 30) and mid-19th-century parish status, chapelry, and coal-district setting (Lewis 1848 pp. 424–428)."
+    },
+    {
+      "id": "rec-bucknall-censuses-1861-1901",
+      "recordType": "archive_slot",
+      "repositoryCode": "TNA",
+      "archiveReference": "TNA RG 9/1933 (1861), RG 10/2861 (1871), RG 11/2721 (1881), RG 12/2169 (1891), RG 13/2603 (1901)",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "The National Archives, Kew — Hanley Sub-District Decennial Census Pieces for Bucknall, Staffordshire (1861–1901).",
+      "sourceUrl": "https://discovery.nationalarchives.gov.uk/details/r/C3099968",
+      "sourceIds": [
+        "tna_rg9_1933_census_1861_bucknall",
+        "tna_rg10_2861_census_1871_bucknall",
+        "tna_rg11_2721_census_1881_bucknall",
+        "tna_rg12_2169_census_1891_bucknall",
+        "tna_rg13_2603_census_1901_bucknall"
+      ],
+      "transcriptionText": "Five verified Staffordshire Hanley sub-district census pieces extending Bucknall decennial census coverage fifty years beyond 1851 HO 107/2004: 1861 (RG 9/1933), 1871 (RG 10/2861), 1881 (RG 11/2721), 1891 (RG 12/2169), and 1901 (RG 13/2603)."
+    },
+    {
+      "id": "rec-bucknall-military-pow-service-files",
+      "recordType": "archive_slot",
+      "repositoryCode": "TNA",
+      "archiveReference": "TNA ADM 188/95/89210, ADM 188/287/174684, ADM 188/304/182357, ADM 188/954/43807, ADM 157/2803/53, ADM 362/55/110, WO 416/60/359",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "The National Archives, Kew — Royal Navy, Royal Marines, and WWII German POW Service Files for Bucknall, Staffordshire natives (1874–1945).",
+      "sourceUrl": "https://discovery.nationalarchives.gov.uk/details/r/C16643753",
+      "sourceIds": [
+        "tna_adm188_95_89210_charles_dutton",
+        "tna_adm188_287_174684_arthur_oates",
+        "tna_adm188_304_182357_joseph_oates",
+        "tna_adm188_954_43807_george_lymer",
+        "tna_adm157_2803_53_bertram_padfield",
+        "tna_adm362_55_110_samuel_barlow",
+        "tna_wo416_60_359_george_caton_pow"
+      ],
+      "transcriptionText": "Seven verified TNA service files confirming Bucknall, Staffordshire birthplaces: Royal Navy ratings Charles Henry Dutton, Arthur Oates, Joseph Oates, George James Lymer, and Samuel Barlow; Royal Marine Bertram James Padfield (1920); and WWII German POW card for Pte George Caton, RASC, held at Stalag XVIIIA Wolfsberg (WO 416/60/359)."
+    },
+    {
+      "id": "rec-bucknall-gazette-traders-estates-1889-1977",
+      "recordType": "archive_slot",
+      "repositoryCode": "GAZETTE",
+      "archiveReference": "London Gazette Issues 25967 p. 4658 (1889), 33850 suppl. p. 4980 (1932), 40063 p. 112 (1954), 47181 p. 4058 (1977)",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "The London Gazette (1889–1977) — Official notices for Werrington Road, Ubberley Farm Estates (Bucknall) Ltd, and Baileys Garage Ltd (rear of Leek Road, Bucknall).",
+      "sourceUrl": "https://www.thegazette.co.uk/London/issue/25967/page/4658",
+      "sourceIds": [
+        "london_gazette_25967_austin_bucknall_1889",
+        "london_gazette_33850_washington_bucknall_1932",
+        "london_gazette_40063_ubberley_farm_estates_1954",
+        "london_gazette_47181_baileys_garage_leek_rd_1977"
+      ],
+      "transcriptionText": "Four pre-2000 London Gazette notices documenting Bucknall commerce and land tenure: William John Austin of Werrington Road (23 August 1889), George Washington of 79 Werrington Road (29 July 1932), Ubberley Farm Estates (Bucknall) Ltd winding-up (1 January 1954), and HM Land Registry notice for land at the rear of Leek Road, Bucknall held by Baileys Garage Ltd (24 March 1977)."
+    },
+    {
+      "id": "rec-bucknall-parish-chapels-religious-census-1629-1964",
+      "recordType": "archive_slot",
+      "repositoryCode": "TNA",
+      "archiveReference": "Staffs RO DW3222/157/1–12, Q/SBm/Bdle 24, D6640; TNA HO 129/371/11–13 & 41, C 54/19531/21; SCA SD 2012; SPRS 1629–1812; LG 42925 & 43397",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "13 primary parish, Religious Census, chapel trust-deed, parish register, and Marriage Act records for Bucknall-cum-Bagnall and Abbey Hulton (1629–1964).",
+      "sourceUrl": "https://discovery.nationalarchives.gov.uk/details/r/C17370007",
+      "sourceIds": [
+        "sro_dw3222_157_1_12_bucknall_separation_1807",
+        "sro_qsbm_bdle24_1821_chapel_cert",
+        "tna_ho129_371_11_bucknall_st_mary_1851",
+        "tna_ho129_371_12_bagnall_chapel_1851",
+        "tna_ho129_371_13_bucknall_wesleyan_1851",
+        "tna_ho129_371_41_bucknall_mnc_1851",
+        "tna_c54_19531_21_mossfield_methodist_1891",
+        "sca_sd2012_corridor_chapels",
+        "sro_d6640_st_john_abbey_hulton_registers",
+        "ia_sprs_bucknall_cum_bagnall_registers_1762_1812",
+        "ia_sprs_stoke_upon_trent_registers_1629_1754",
+        "london_gazette_42925_bethesda_bucknall_1963",
+        "london_gazette_43397_new_elim_bucknall_1964"
+      ],
+      "transcriptionText": "Thirteen primary ecclesiastical records tracing Bucknall parish life from the 1629–1812 Staffordshire Parish Register Society volumes and 1807 Stoke Rectory separation papers (DW3222/157/1–12), through the 1821 chapel certificate and all four 1851 Religious Census returns (HO 129/371/11–13 & 41), 1891 Mossfield Methodist trust deed (C 54/19531/21), Abbey Hulton St John registers (D6640), and 1963–64 London Gazette notices for Bethesda Mission and New Elim Church on Bucknall Old Road."
+    },
+    {
+      "id": "rec-bucknall-abbey-hulton-schools-charities-1727-1976",
+      "recordType": "archive_slot",
+      "repositoryCode": "TNA",
+      "archiveReference": "TNA C 93/55/13; Griffith (1860); Staffs RO D812/1/122–127; TNA ED 21/15919, 39673, 39674, 60998, 61007–61009, ED 161/13192, ED 69/616",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "12 primary educational and charitable records spanning 1727–1976 for Bucknall and Abbey Hulton schools.",
+      "sourceUrl": "https://discovery.nationalarchives.gov.uk/details/r/C5088419",
+      "sourceIds": [
+        "tna_c93_55_13_shallcross_charity_1727",
+        "ia_griffith_1860_free_schools_staffs_bucknall",
+        "sro_d812_1_122_127_bucknall_school_plans",
+        "tna_ed21_15919_bucknall_ce_school",
+        "tna_ed21_61008_bucknall_ce_school",
+        "tna_ed161_13192_corridor_school",
+        "tna_ed21_61009_bucknall_chapel_st_school",
+        "tna_ed21_61007_corridor_school",
+        "tna_ed21_39673_abbey_hulton_junior_school",
+        "tna_ed21_39674_abbey_hulton_senior_school",
+        "tna_ed21_60998_abbey_hulton_council_school",
+        "tna_ed69_616_corridor_school"
+      ],
+      "transcriptionText": "Twelve primary school and charity records linking the 1727–28 Chancery Charitable Uses decree (C 93/55/13) and George Griffith's 1860 charity compendium (Shallcross 1719 & Pare 1732 endowments) to Charles Palmer's 1866–71 Bucknall National School plans (D812/1/122–127) and nine TNA ED 21, ED 161, and ED 69 school files across Bucknall and Abbey Hulton."
+    },
+    {
+      "id": "rec-finney-gardens-victorian-periodicals-1879-1899",
+      "recordType": "archive_slot",
+      "repositoryCode": "IA",
+      "archiveReference": "New York Clipper (15 Apr 1882 & 15 Jul 1899); The British Lithographer Vol. 1 (1891–92) p. 332; Gardeners' Chronicle Vols. XIII & XIV (1893)",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "Five contemporary Victorian periodicals (1879–1899) on Internet Archive documenting Finney Gardens athletics, employer galas, and A. Barker's commercial nursery.",
+      "sourceUrl": "https://archive.org/details/per_new-york-clipper_new-york-clipper_1899-07-15_47_20/page/n9/mode/2up",
+      "sourceIds": [
+        "ia_ny_clipper_1882_finney_handicap_1879",
+        "ia_british_lithographer_1891_finney_gala",
+        "ia_gardeners_chronicle_1893_v13_finney",
+        "ia_gardeners_chronicle_1893_v14_finney",
+        "ia_ny_clipper_1899_finney_hurst_bacon"
+      ],
+      "transcriptionText": "Contemporary Victorian press evidence for Finney Gardens: Price's 120-yard cash-prize handicap on 3 May 1879 (New York Clipper 15 April 1882), Messrs. Allbut & Daniel's ~1,000-visitor annual sports gala with the Hanley Excelsior Prize Band (The British Lithographer 1891–92 p. 332), A. Barker's nursery and pleasure grounds notices (Gardeners' Chronicle 1893 Vols. XIII p. 636 & XIV p. 272), and Len Hurst vs F. E. Bacon's 10-mile championship race before 1,500 spectators on 26 June 1899 (New York Clipper 15 July 1899)."
+    },
+    {
+      "id": "rec-wwi-cylinder-depot-trade-journals-1919-1920",
+      "recordType": "archive_slot",
+      "repositoryCode": "IA",
+      "archiveReference": "The Builder Vol. 117 (1919) p. 1065; The Electrical Journal Vol. 83 (1919) p. 782; The Engineer Vol. 129 (1920) p. 2",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "Three digitized trade journals (1919–1920) advertising government surplus gas cylinders at Cylinder Depot, Abbey Road, Hanley, Staffs.",
+      "sourceUrl": "https://archive.org/details/the-builder-london-117/page/1065/mode/2up",
+      "sourceIds": [
+        "ia_the_builder_1919_v117_cylinder_depot",
+        "ia_electrical_journal_1919_v83_cylinder_depot",
+        "ia_the_engineer_1920_v129_cylinder_depot"
+      ],
+      "transcriptionText": "Post-Armistice trade press notices in The Builder (Vol. 117, 1919, p. 1065), The Electrical Journal (Vol. 83, 1919, p. 782), and The Engineer (Vol. 129, Jan–Jun 1920, p. 2) advertising government surplus gas cylinders for inspection at Cylinder Depot, Abbey Road, Hanley, Staffs."
+    },
+    {
+      "id": "rec-statutory-gazette-transport-canal-1905-1991",
+      "recordType": "archive_slot",
+      "repositoryCode": "GAZETTE",
+      "archiveReference": "London Gazette Issues 27797 p. 3697 (1905), 45253 p. 13680 (1970), 45325 p. 2561 (1971), 52622 p. 11919 (1991)",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "The London Gazette (1905–1991) — Statutory railway, canal water abstraction, and canal bridge weight-limit notices across the Bucknall and Birches Head corridor.",
+      "sourceUrl": "https://www.thegazette.co.uk/London/issue/27797/page/3697",
+      "sourceIds": [
+        "london_gazette_27797_light_railway_1905",
+        "london_gazette_45253_caldon_abstraction_1970",
+        "london_gazette_45325_birches_head_weight_1971",
+        "london_gazette_52622_birches_head_metric_1991"
+      ],
+      "transcriptionText": "Four statutory London Gazette notices: 23 May 1905 Light Railway Commissioners application for Bucknall and Adderley Green branches (27797 p. 3697); 15 December 1970 Caldon Canal industrial water abstraction at Eastwood Road, Hanley (45253 p. 13680); 19 March 1971 Birches Head & Red Hills canal bridge weight limits and Leek Road diversion corridor (45325 p. 2561); and 5 August 1991 Birches Head bridge 7.5-tonne metric weight restriction (52622 p. 11919)."
+    },
+    {
+      "id": "rec-statutory-local-acts-1921-1923",
+      "recordType": "archive_slot",
+      "repositoryCode": "UKLA",
+      "archiveReference": "11 & 12 Geo. 5 c. cxvii (1921); 13 & 14 Geo. 5 c. cvii (1923)",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "UK Local Acts — North Staffordshire Railway Act 1921 (11 & 12 Geo. 5 c. cxvii) and Stoke-on-Trent Corporation Act 1923 (13 & 14 Geo. 5 c. cvii).",
+      "sourceUrl": "https://www.legislation.gov.uk/ukla/Geo5/11-12/117/contents/enacted",
+      "sourceIds": [
+        "ukla_1921_north_staffordshire_railway_act",
+        "ukla_1923_stoke_corporation_act"
+      ],
+      "transcriptionText": "Two interwar Local Acts governing corridor rail and municipal powers: North Staffordshire Railway Act 1921 (11 & 12 Geo. 5 c. cxvii) and Stoke-on-Trent Corporation Act 1923 (13 & 14 Geo. 5 c. cvii)."
+    },
+    {
+      "id": "rec-hansard-corridor-debates-1855-2020",
+      "recordType": "archive_slot",
+      "repositoryCode": "HANSARD",
+      "archiveReference": "Hansard HC/HL Debates: 1855-06-27, 1902-03-03, 1907-03-27, 1923-07-31, 1937-03-03, 1963-03-27, 1968-07-22, 2020-01-23, 2020-10-07",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "UK Parliament Historic & Current Hansard (1855–2020) — Nine parliamentary debates covering Bucknall parishes, colliery petitions, omnibus regulation, Caldon Canal preservation, rail reopening, and Bucknall Park flooding.",
+      "sourceUrl": "https://hansard.parliament.uk/commons/1963-03-27/debates/27ec870c-3d0f-455b-bd11-75f75865d7fe/",
+      "sourceIds": [
+        "hansard_1855_06_27_formation_of_parishes",
+        "hansard_1902_03_03_mines_eight_hours_bucknall",
+        "hansard_1907_03_27_coal_mines_eight_hours_bucknall",
+        "hansard_1923_07_31_stoke_corporation_clause_107",
+        "hansard_1937_03_03_north_staffs_road_transport",
+        "hansard_1963_03_27_caldon_canal_closure",
+        "hansard_1968_07_22_transport_bill_caldon_lords",
+        "hansard_2020_01_23_north_staffs_transport",
+        "hansard_2020_10_07_flooding_staffordshire_bucknall"
+      ],
+      "transcriptionText": "Nine parliamentary debates spanning 1855 to 2020: Formation of Parishes Bill (1855), Bucknall Colliery eight-hours petitions (1902 & 1907), Stoke-on-Trent Corporation Bill Clause 107 omnibus regulation (1923), North Staffordshire Road Transport Board Bill (1937), Caldon Canal closure and Transport Bill Lords Amendments 274–275 cruiseway debates (1963 & 1968), Bucknall Park rail reopening debate (23 January 2020), and Bucknall Park & Hulton Abbey Park flooding debate (7 October 2020)."
     }
   ],
   "followUpTasks": [
@@ -4482,17 +4893,18 @@
       "relatedOldNo": "No. 61",
       "subject": "G. J. Timmis post-1960 exit from 61 Trent Terrace & death registration (son George Leslie Timmis resolved)",
       "repositoryCode": "TNA",
-      "archiveReference": "Stoke Health Report 1960 (b30139715) -> 1939 Register / Electoral Registers / GRO",
+      "archiveReference": "Stoke Health Reports 1960 (b30139715 p. 10) & 1961 (b30139727 p. 8) -> Offline GRO Death Index / Evening Sentinel / Electoral Registers",
       "transcriptionStatus": "pending",
       "evidenceConfidence": "unconfirmed",
-      "sourceCitation": "Stoke-on-Trent Annual Health Report (1960, p. 10), Who's Who in Staffordshire (1934), and Staffordshire BMD (SR/002/090; 235/01/007).",
+      "sourceCitation": "Stoke-on-Trent Annual Health Reports (1960 p. 10; 1961 p. 8, Wellcome b30139727), Who's Who in Staffordshire (1934), and Staffordshire BMD (SR/002/090; 235/01/007).",
       "sourceUrl": "https://archive.org/details/b30139715/page/10/mode/1up",
       "sourceIds": [
         "wellcome_stoke_health_1960",
         "thepotteries_timmis",
-        "staffs_bmd"
+        "staffs_bmd",
+        "wellcome_stoke_health_1961_b30139727"
       ],
-      "notes": "Son George Leslie Timmis resolved (b. 1909 Stoke Rural, SR/002/090; m. Gertrude Mountford 1932 at Bucknall Ebenezer Methodist Church, 235/01/007). Remaining offline check: confirm exact date Alderman G. J. Timmis left 61 Trent Terrace and verify his post-1960 GRO death registration."
+      "notes": "Son George Leslie Timmis resolved (b. 1909 Stoke Rural, SR/002/090; m. Gertrude Mountford 1932 at Bucknall Ebenezer Methodist Church, 235/01/007). Alderman G. J. Timmis's exit from Stoke-on-Trent's Health Committee is confirmed by December 1961 (Wellcome b30139727 p. 8). Completed negative-search audit: 1962–1972 Stoke-on-Trent MOH reports (Wellcome b30139739–b30139867), The London Gazette (1955–1995), and Staffordshire BMD (1960–1985) returned zero death notices for George James Timmis. Remaining offline checks: GRO death index, Evening Sentinel obituary, and post-1960 electoral registers for 61 Trent Terrace."
     },
     {
       "id": "followup-ceramic-society-later-vols",

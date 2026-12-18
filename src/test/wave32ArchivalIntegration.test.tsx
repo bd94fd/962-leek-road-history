@@ -16,7 +16,7 @@ describe('Wave 32 — Cohesive Archival Integration (Sync #10, War Memorials, In
     expect(GALLERY_ITEMS.length).toBe(552);
     expect(GALLERY_COUNT).toBe(552);
     expect(MAP_LANDMARKS.length).toBe(97);
-    expect(TIMELINE.length).toBe(96);
+    expect(TIMELINE.length).toBe(101);
 
     const urls = new Map<string, string>();
     for (const [id, src] of Object.entries(SOURCES_MAP)) {

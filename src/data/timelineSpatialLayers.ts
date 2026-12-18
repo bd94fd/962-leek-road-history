@@ -636,6 +636,13 @@ export const TIMELINE_SPATIAL_LAYERS: Readonly<Record<TimelineEraFilter, Timelin
         yPercent: 38,
         labelPlacement: 'left',
       },
+      {
+        landmarkId: 'ivy-house-lift-bridge',
+        label: 'Ivy House Mill',
+        xPercent: 26,
+        yPercent: 60,
+        labelPlacement: 'left',
+      },
     ],
     mapHandoff: {
       base: 'osm',
@@ -804,6 +811,13 @@ export const TIMELINE_SPATIAL_LAYERS: Readonly<Record<TimelineEraFilter, Timelin
         label: 'Hanley Cemetery',
         xPercent: 18,
         yPercent: 64,
+        labelPlacement: 'right',
+      },
+      {
+        landmarkId: 'st-mary-the-virgin-church-bucknall',
+        label: 'St Mary’s Church',
+        xPercent: 64,
+        yPercent: 58,
         labelPlacement: 'right',
       },
       {
@@ -1174,6 +1188,13 @@ export const TIMELINE_SPATIAL_LAYERS: Readonly<Record<TimelineEraFilter, Timelin
         xPercent: 24,
         yPercent: 34,
         labelPlacement: 'top',
+      },
+      {
+        landmarkId: 'river-trent-bridge-railway',
+        label: 'Trent Bridge',
+        xPercent: 46,
+        yPercent: 54,
+        labelPlacement: 'left',
       },
       {
         landmarkId: 'bucknall-saw-mills-gas-depot',

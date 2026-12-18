@@ -265,8 +265,8 @@ describe('Wave 13 cohesive rollout — all 8 workstreams', () => {
       expect(count / MAP_LANDMARKS.length).toBeLessThanOrEqual(0.45);
     }
 
-    // All 19 BGS boreholes & 7 statutory heritage records have valid lat/lon
-    expect(BGS_BOREHOLES).toHaveLength(19);
+    // All 69 BGS boreholes & 29 statutory heritage records have valid lat/lon
+    expect(BGS_BOREHOLES).toHaveLength(69);
     for (const bh of BGS_BOREHOLES) {
       expect(bh.lat).toBeGreaterThan(53.0);
       expect(bh.lat).toBeLessThan(53.06);

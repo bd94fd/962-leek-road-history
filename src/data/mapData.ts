@@ -643,7 +643,7 @@ const RAW_MAP_LANDMARKS: readonly RawMapLandmark[] = [
     isTarget: true,
     era: 'c.1900–2026',
     summary:
-      'Target property at bay 13 from the River Trent bridge in the 41-bay Edwardian red-brick terrace (21 southern + 20 northern bays, formerly Trent Terrace until the early 1950s). Backs directly onto the former Biddulph Valley mineral railway within the Stoke-on-Trent AQMA (entity 35060) and 300 m of 19 BGS onshore boreholes.',
+      'Target property at bay 13 from the River Trent bridge in the 41-bay Edwardian red-brick terrace (21 southern + 20 northern bays, formerly Trent Terrace until the early 1950s). Backs directly onto the former Biddulph Valley mineral railway within the Stoke-on-Trent AQMA (entity 35060) and the 69-borehole Bucknall BGS onshore corridor.',
     sourceIds: [
       'osm_terrace',
       'epc_962',
@@ -718,6 +718,7 @@ const RAW_MAP_LANDMARKS: readonly RawMapLandmark[] = [
       'tna_d4452_1_4',
       'tna_d4452_1_5',
       'tna_d4452_1_6',
+      'tna_d4452_1_7',
       'tna_d4452_1_8',
       'tna_d4452_1_9',
       'hmso_munitions_vol11',
@@ -738,6 +739,9 @@ const RAW_MAP_LANDMARKS: readonly RawMapLandmark[] = [
       'london_gazette_1980_liquidator',
       'london_gazette_1981_sawmills_final',
       'tna_d4452_1_2',
+      'ia_the_builder_1919_v117_cylinder_depot',
+      'ia_electrical_journal_1919_v83_cylinder_depot',
+      'ia_the_engineer_1920_v129_cylinder_depot',
     ],
   },
   {
@@ -747,12 +751,17 @@ const RAW_MAP_LANDMARKS: readonly RawMapLandmark[] = [
     isCoreLandmark: true,
     era: '1845–1964',
     summary:
-      'Originally "Sandy Finney" and "Big Finney" tithe plots (1845), developed by Theophilus Cartlidge into 16-acre pleasure grounds hosting 1877 brass band contests, athletic grounds, and later Bucknall Park directly east of Trent Terrace.',
+      'Originally "Sandy Finney" and "Big Finney" tithe plots (1845), developed by Theophilus Cartlidge into 16-acre pleasure grounds hosting 1877 brass band contests, Price’s 1879 cash-prize handicap, Allbut & Daniel’s ~1,000-visitor 1891–92 gala, A. Barker’s 1893 nursery, Len Hurst vs F. E. Bacon’s 1899 10-mile race (1,500 spectators), and later Bucknall Park directly east of Trent Terrace.',
     sourceIds: [
       'thepotteries_hanley_bucknall',
       'musical_times_1877_finney',
       'the_builder_1899_finney',
       'stoke_annual_report_1935',
+      'ia_ny_clipper_1882_finney_handicap_1879',
+      'ia_british_lithographer_1891_finney_gala',
+      'ia_gardeners_chronicle_1893_v13_finney',
+      'ia_gardeners_chronicle_1893_v14_finney',
+      'ia_ny_clipper_1899_finney_hurst_bacon',
     ],
   },
   {
@@ -858,6 +867,11 @@ const RAW_MAP_LANDMARKS: readonly RawMapLandmark[] = [
       'bfa_epw058281',
       'bfa_epw036111',
       'bfa_epw028008',
+      'sro_4974_b_4_39_caldon_dane_feeder',
+      'wyas_c299_caldon_canal_1960_64',
+      'hansard_1963_03_27_caldon_canal_closure',
+      'hansard_1968_07_22_transport_bill_caldon_lords',
+      'london_gazette_45253_caldon_abstraction_1970',
     ],
   },
   // Additional geo-tagged corridor photographs & architecture pins from imageManifest.json
@@ -912,6 +926,11 @@ const RAW_MAP_LANDMARKS: readonly RawMapLandmark[] = [
       'yhl_po_pb_3_plan1840_n3_leek_road_turnpike',
       'sro_d1798_191_turnpike_tolls_1769_1827',
       'london_gazette_27318_potteries_light_railways_no8_1901',
+      'sca_sd4842_35_2_hanley_sewage_1906',
+      'hansard_1948_05_12_river_board_trent',
+      'hansard_1957_01_22_hanley_sewage_works',
+      'hansard_1957_01_22_gas_liquor_effluent',
+      'hansard_1957_03_05_gas_liquor_trent',
     ],
   },
   {
@@ -956,6 +975,8 @@ const RAW_MAP_LANDMARKS: readonly RawMapLandmark[] = [
       'sro_d3272_5_11_1_bucknall_mill_charter_c1290',
       'sro_d3272_5_20_2_45_bucknall_mill_wayleave_1862',
       'london_gazette_40919_trent_river_board_bucknall_1956',
+      'sro_d3272_1_17_4_39_hallfield_marl_lease_1865',
+      'ia_pottery_gazette_v31_p846_bucknall_flint_mill_1906',
     ],
   },
   {
@@ -985,7 +1006,7 @@ const RAW_MAP_LANDMARKS: readonly RawMapLandmark[] = [
     isCoreLandmark: false,
     era: '2026 Official Layer',
     summary:
-      'No recorded mine entry directly at No. 962, but dense shafts lie east and west, 19 BGS onshore boreholes lie within 300 m (including 10 open 1971 PDF scan logs at Cromer Road), and Trent Terrace sits in a narrow gap between probable shallow coal workings. Toggle BGS Bedrock, Coal Seams & Artificial Ground layers above or inspect the Borehole & Heritage Reference Panel below.',
+      'No recorded mine entry directly at No. 962, but dense shafts lie east and west, 69 BGS onshore boreholes span the Bucknall corridor (including 60 open PDF scan logs and deep colliery shafts SJ84NE13 and SJ94NW1), and Trent Terrace sits in a narrow gap between probable shallow coal workings. Toggle BGS Bedrock, Coal Seams & Artificial Ground layers above or inspect the Borehole & Heritage Reference Panel below.',
     sourceIds: [
       'pasttrack_38888',
       'coal_authority_2026',
@@ -994,6 +1015,9 @@ const RAW_MAP_LANDMARKS: readonly RawMapLandmark[] = [
       'bgs_boreholes_1973_leek_rd',
       'bgs_boreholes_1974_sewer',
       'bgs_boreholes_1981_1044',
+      'bgs_borehole_sj84ne13_northwood_colliery',
+      'bgs_borehole_sj94nw1_new_ubberley_colliery',
+      'bgs_memoir_1998_stoke_sheet_123',
       'brownfield_61283',
     ],
   },
@@ -1005,7 +1029,7 @@ const RAW_MAP_LANDMARKS: readonly RawMapLandmark[] = [
     isCoreLandmark: false,
     era: '2015 (Geograph 6868887)',
     summary:
-      'Steel lift bridge over the Caldon Canal directly beside Goodwin’s Ivy House Foundry at the southern industrial gateway of the Leek Road corridor (Roger D Kidd, CC BY-SA 2.0).',
+      'Steel lift bridge over the Caldon Canal directly beside Goodwin’s Ivy House Foundry and the historic Fourdrinier / Brittains Ivy House Paper Mill (1807–1966) at the southern industrial gateway of the Leek Road corridor (Roger D Kidd, CC BY-SA 2.0).',
     sourceIds: [
       'commons_ivy_house_lift_bridge_2015',
       'commons_geograph_600707',
@@ -1023,6 +1047,10 @@ const RAW_MAP_LANDMARKS: readonly RawMapLandmark[] = [
       'tna_ir132_6_126_hanley_valuation_nw',
       'tna_ir132_6_127_hanley_valuation_sw',
       'london_gazette_32770_stoke_corp_bill_1922',
+      'sro_d3272_1_17_4_36_37_ivy_house_mill_leases',
+      'sro_d4452_1_10_2_1_ivy_house_mill',
+      'sro_d6325_brittains_ivy_house',
+      'ia_pottery_gazette_v31_p127_brittains_1906',
     ],
   },
   {
@@ -1378,6 +1406,17 @@ const RAW_MAP_LANDMARKS: readonly RawMapLandmark[] = [
       'tna_ed21_39685_bucknall_cofe_school_1922_34',
       'sro_mdr_1_72_00_bucknall_estreats_1378_79',
       'sro_mdr_1_40_56_00_bucknall_court_rolls_1506_45',
+      'sro_dw3222_157_1_12_bucknall_separation_1807',
+      'tna_ho129_371_11_bucknall_st_mary_1851',
+      'tna_ho129_371_12_bagnall_chapel_1851',
+      'ia_sprs_bucknall_cum_bagnall_registers_1762_1812',
+      'ia_sprs_stoke_upon_trent_registers_1629_1754',
+      'tna_c93_55_13_shallcross_charity_1727',
+      'ia_griffith_1860_free_schools_staffs_bucknall',
+      'sro_d812_1_122_127_bucknall_school_plans',
+      'tna_ed21_15919_bucknall_ce_school',
+      'tna_ed21_61008_bucknall_ce_school',
+      'tna_ed21_61009_bucknall_chapel_st_school',
     ],
   },
   {
@@ -1575,8 +1614,16 @@ const RAW_MAP_LANDMARKS: readonly RawMapLandmark[] = [
     isCoreLandmark: false,
     era: '2015 (Geograph 5078882)',
     summary:
-      'Historic pottery-works sports ground beside the Caldon Canal and Ivy House Road corridor (Brian Deegan, CC BY-SA 2.0).',
-    sourceIds: ['nls_os_maps', 'commons_geograph_5078882'],
+      'Historic pottery-works sports ground beside the Caldon Canal and Ivy House Road corridor linked to J. & G. Meakin Ltd’s Eagle Pottery (1879 Gazette, BT 31/4984/33335, 1906–1913 Pottery Gazette, 1910 Cd. 5219 testimony, and 1967–68 TNA LAB 36/318; Brian Deegan, CC BY-SA 2.0).',
+    sourceIds: [
+      'nls_os_maps',
+      'commons_geograph_5078882',
+      'london_gazette_24757_meakin_1879',
+      'tna_bt31_4984_33335_meakin_ltd',
+      'ia_pottery_gazette_v33_p1201_meakin_fire_1908',
+      'wellcome_cd5219_1910_meakin_lead_glazes',
+      'tna_lab36_318_meakin_1967_68',
+    ],
   },
   {
     id: 'bucknall-china-works',
@@ -1951,8 +1998,15 @@ const RAW_MAP_LANDMARKS: readonly RawMapLandmark[] = [
     isCoreLandmark: false,
     era: '1953–c.1956 / 2007',
     summary:
-      'Postwar parish church serving the Abbey Hulton estate, documented in Lambeth Palace Library Church Commissioners architectural plans by R. Scrivener and Sons (CC/ARCH/4/20/1, 1953–c.1956) and photographed in August 2007 (Geograph 534233).',
-    sourceIds: ['lpl_cc_arch_4_20_1', 'commons_geograph_534233'],
+      'Postwar parish church serving the Abbey Hulton estate, documented in Lambeth Palace Library Church Commissioners architectural plans by R. Scrivener and Sons (CC/ARCH/4/20/1, 1953–c.1956), Staffs RO D6640 parish registers, and nearby Abbey Hulton school files (TNA ED 21/39673, ED 21/39674, ED 21/60998; photographed August 2007, Geograph 534233).',
+    sourceIds: [
+      'lpl_cc_arch_4_20_1',
+      'commons_geograph_534233',
+      'sro_d6640_st_john_abbey_hulton_registers',
+      'tna_ed21_39673_abbey_hulton_junior_school',
+      'tna_ed21_39674_abbey_hulton_senior_school',
+      'tna_ed21_60998_abbey_hulton_council_school',
+    ],
   },
   {
     id: 'st-benedict-rc-church-abbey-hulton',
@@ -2929,7 +2983,7 @@ export const GUIDED_TOURS: readonly GuidedTour[] = [
 export interface BgsBoreholeRecord {
   id: string;
   series: string;
-  year: number;
+  year: number | string;
   location: string;
   lat: number;
   lon: number;
@@ -2961,11 +3015,63 @@ const BGS_BOREHOLE_COORDS: Readonly<Record<string, { lat: number; lon: number }>
   SJ84NE687: { lat: 53.028376, lon: -2.154428 },
   SJ84NE950: { lat: 53.028471, lon: -2.15085 },
   SJ84NE951: { lat: 53.02856, lon: -2.151149 },
+  // Wave 52 — 50 verified open-PDF boreholes across SJ84NE & SJ94NW (OSGB36 -> WGS84)
+  SJ84NE13: { lat: 53.025838, lon: -2.160978 },
+  SJ94NW1: { lat: 53.018489, lon: -2.14306 },
+  SJ84NE214: { lat: 53.02836, lon: -2.157856 },
+  SJ84NE215: { lat: 53.02839, lon: -2.157657 },
+  SJ84NE216: { lat: 53.02842, lon: -2.157458 },
+  SJ84NE217: { lat: 53.02845, lon: -2.157259 },
+  SJ84NE218: { lat: 53.024134, lon: -2.15784 },
+  SJ84NE219: { lat: 53.02416, lon: -2.1578 },
+  SJ84NE220: { lat: 53.024186, lon: -2.15776 },
+  SJ84NE221: { lat: 53.02411, lon: -2.15788 },
+  SJ84NE222: { lat: 53.024084, lon: -2.15792 },
+  SJ84NE223: { lat: 53.02415, lon: -2.1579 },
+  SJ84NE2118: { lat: 53.023954, lon: -2.158287 },
+  SJ84NE2119: { lat: 53.02399, lon: -2.15821 },
+  SJ84NE2120: { lat: 53.024026, lon: -2.158133 },
+  SJ84NE2721: { lat: 53.022776, lon: -2.15135 },
+  SJ84NE2722: { lat: 53.023064, lon: -2.151306 },
+  SJ94NW156: { lat: 53.022801, lon: -2.145609 },
+  SJ94NW157: { lat: 53.022906, lon: -2.145411 },
+  SJ94NW158: { lat: 53.023011, lon: -2.145212 },
+  SJ94NW159: { lat: 53.023117, lon: -2.145014 },
+  SJ94NW160: { lat: 53.023222, lon: -2.144816 },
+  SJ94NW161: { lat: 53.023327, lon: -2.144617 },
+  SJ94NW162: { lat: 53.023432, lon: -2.144419 },
+  SJ84NE1610: { lat: 53.030435, lon: -2.152196 },
+  SJ84NE1612: { lat: 53.03057, lon: -2.152062 },
+  SJ84NE1613: { lat: 53.030705, lon: -2.151929 },
+  SJ84NE1614: { lat: 53.03084, lon: -2.151795 },
+  SJ84NE1615: { lat: 53.030975, lon: -2.151661 },
+  SJ84NE1616: { lat: 53.03111, lon: -2.151528 },
+  SJ84NE1617: { lat: 53.031245, lon: -2.151394 },
+  SJ84NE1618: { lat: 53.03138, lon: -2.15126 },
+  SJ84NE1619: { lat: 53.031515, lon: -2.151126 },
+  SJ84NE1620: { lat: 53.03165, lon: -2.150993 },
+  SJ84NE1621: { lat: 53.031785, lon: -2.150859 },
+  SJ84NE158: { lat: 53.023239, lon: -2.155153 },
+  SJ84NE159: { lat: 53.0233, lon: -2.154532 },
+  SJ84NE160: { lat: 53.02336, lon: -2.153911 },
+  SJ84NE161: { lat: 53.023421, lon: -2.15329 },
+  SJ84NE162: { lat: 53.023482, lon: -2.152669 },
+  SJ84NE163: { lat: 53.023542, lon: -2.152048 },
+  SJ84NE164: { lat: 53.023603, lon: -2.151427 },
+  SJ94NW404: { lat: 53.024416, lon: -2.148746 },
+  SJ94NW405: { lat: 53.024648, lon: -2.148257 },
+  SJ94NW406: { lat: 53.024879, lon: -2.147768 },
+  SJ94NW407: { lat: 53.025111, lon: -2.147279 },
+  SJ94NW408: { lat: 53.025343, lon: -2.146789 },
+  SJ94NW409: { lat: 53.025575, lon: -2.1463 },
+  SJ94NW410: { lat: 53.025806, lon: -2.145811 },
+  SJ94NW411: { lat: 53.026038, lon: -2.145322 },
 };
 
 /**
- * 19 BGS onshore boreholes within 300 m of 962 Leek Road (ST1 6AT),
- * queried from the official BGS Onshore Borehole Index (OGC API).
+ * 69 BGS onshore boreholes across the Bucknall corridor (SJ84NE & SJ94NW),
+ * queried from the official BGS Onshore Borehole Index (OGC API) — 60 open PDF scan logs
+ * plus 9 unrecorded-depth GeoRecords entries within 300 m of 962 Leek Road (ST1 6AT).
  * Kept separate from MAP_LANDMARKS as a toggleable geocoded subsurface layer.
  */
 export const BGS_BOREHOLES: readonly BgsBoreholeRecord[] = [
@@ -3038,6 +3144,218 @@ export const BGS_BOREHOLES: readonly BgsBoreholeRecord[] = [
       accessNote: 'Depth not listed in open index; request log via BGS GeoRecords.',
       landmarkId: '1018-leek-road-end-terrace',
       sourceId: 'bgs_boreholes_1981_1044' as SourceId,
+    };
+  }),
+  {
+    id: 'SJ84NE13',
+    series: 'Northwood Colliery No. 1 Pit',
+    year: 'Undated',
+    location: 'Northwood Colliery (OSGB 389300,347610 · ~558 m W of 962 Leek Road)',
+    lat: BGS_BOREHOLE_COORDS.SJ84NE13.lat,
+    lon: BGS_BOREHOLE_COORDS.SJ84NE13.lon,
+    depthLabel: '705.92 m · Open PDF scan log',
+    depthRecorded: true,
+    scanUrl: 'https://api.bgs.ac.uk/sobi-scans/v1/borehole/scans/items/994893',
+    accessNote: 'Deep colliery shaft log (705.92 m); open BGS SOBI scan PDF available.',
+    landmarkId: 'hanley-bucknall-colliery',
+    sourceId: 'bgs_borehole_sj84ne13_northwood_colliery' as SourceId,
+  },
+  {
+    id: 'SJ94NW1',
+    series: 'New Ubberley Colliery, Bucknall',
+    year: 'Undated',
+    location: 'New Ubberley Colliery (OSGB 390500,346790 · ~1,122 m SE of 962 Leek Road)',
+    lat: BGS_BOREHOLE_COORDS.SJ94NW1.lat,
+    lon: BGS_BOREHOLE_COORDS.SJ94NW1.lon,
+    depthLabel: '389.15 m · Open PDF scan log',
+    depthRecorded: true,
+    scanUrl: 'https://api.bgs.ac.uk/sobi-scans/v1/borehole/scans/items/183606',
+    accessNote: 'Deep colliery shaft log (389.15 m); open BGS SOBI scan PDF available.',
+    landmarkId: 'bentilee-ubberley-postwar-estate',
+    sourceId: 'bgs_borehole_sj94nw1_new_ubberley_colliery' as SourceId,
+  },
+  ...Array.from({ length: 4 }, (_, i) => {
+    const num = 214 + i;
+    const itemId = 995099 + i;
+    const id = `SJ84NE${num}`;
+    const coords = BGS_BOREHOLE_COORDS[id];
+    return {
+      id,
+      series: 'Canal Bridge, Cromer Road',
+      year: 1965,
+      location: 'Cromer Road Canal Bridge, Northwood (Bucknall corridor)',
+      lat: coords.lat,
+      lon: coords.lon,
+      depthLabel: '12.19–14.96 m · Open PDF scan log',
+      depthRecorded: true,
+      scanUrl: `https://api.bgs.ac.uk/sobi-scans/v1/borehole/scans/items/${itemId}`,
+      accessNote: 'Open BGS SOBI scan PDF available directly via BGS API.',
+      landmarkId: 'caldon-canal-cromer-road-bridge',
+      sourceId: 'bgs_boreholes_1965_canal_bridge_cromer' as SourceId,
+    };
+  }),
+  ...Array.from({ length: 6 }, (_, i) => {
+    const num = 218 + i;
+    const itemId = 995103 + i;
+    const id = `SJ84NE${num}`;
+    const coords = BGS_BOREHOLE_COORDS[id];
+    return {
+      id,
+      series: 'Ivy House Canal Bridge',
+      year: 1968,
+      location: 'Ivy House Canal Bridge, Caldon Canal (Bucknall corridor)',
+      lat: coords.lat,
+      lon: coords.lon,
+      depthLabel: '12.34–17.37 m · Open PDF scan log',
+      depthRecorded: true,
+      scanUrl: `https://api.bgs.ac.uk/sobi-scans/v1/borehole/scans/items/${itemId}`,
+      accessNote: 'Open BGS SOBI scan PDF available directly via BGS API.',
+      landmarkId: 'ivy-house-lift-bridge',
+      sourceId: 'bgs_boreholes_1968_ivy_house_canal_bridge' as SourceId,
+    };
+  }),
+  ...Array.from({ length: 3 }, (_, i) => {
+    const num = 2118 + i;
+    const itemId = 997003 + i;
+    const id = `SJ84NE${num}`;
+    const coords = BGS_BOREHOLE_COORDS[id];
+    return {
+      id,
+      series: `Ivy House Drawbridge BH${i + 1}`,
+      year: 1984,
+      location: 'Ivy House Drawbridge (~685 m SW of 962 Leek Road)',
+      lat: coords.lat,
+      lon: coords.lon,
+      depthLabel: '30.0 m · Open PDF scan log',
+      depthRecorded: true,
+      scanUrl: `https://api.bgs.ac.uk/sobi-scans/v1/borehole/scans/items/${itemId}`,
+      accessNote: 'Open BGS SOBI scan PDF available directly via BGS API.',
+      landmarkId: 'ivy-house-lift-bridge',
+      sourceId: 'bgs_boreholes_1984_ivy_house_drawbridge' as SourceId,
+    };
+  }),
+  ...(
+    [
+      { num: 2721, itemId: 18181959, label: 'Trent Service Station Bucknall 1', depth: '5.7 m' },
+      { num: 2722, itemId: 18181960, label: 'Trent Service Station Bucknall 2', depth: '6.5 m' },
+    ] as const
+  ).map(({ num, itemId, label, depth }) => {
+    const id = `SJ84NE${num}`;
+    const coords = BGS_BOREHOLE_COORDS[id];
+    return {
+      id,
+      series: label,
+      year: 1990,
+      location: 'Trent Service Station, Leek Road / A52 Bucknall junction',
+      lat: coords.lat,
+      lon: coords.lon,
+      depthLabel: `${depth} · Open PDF scan log`,
+      depthRecorded: true,
+      scanUrl: `https://api.bgs.ac.uk/sobi-scans/v1/borehole/scans/items/${itemId}`,
+      accessNote: 'Open BGS SOBI scan PDF available directly via BGS API.',
+      landmarkId: 'a5009-a52-bucknall-junction',
+      sourceId: 'bgs_boreholes_1990_trent_service_station' as SourceId,
+    };
+  }),
+  ...Array.from({ length: 7 }, (_, i) => {
+    const num = 156 + i;
+    const itemId = 183761 + i;
+    const id = `SJ94NW${num}`;
+    const coords = BGS_BOREHOLE_COORDS[id];
+    return {
+      id,
+      series: `C of E School, Bucknall ${i + 1}`,
+      year: 'Undated',
+      location: 'Bucknall C of E School / St Mary parish corridor (SJ94NW)',
+      lat: coords.lat,
+      lon: coords.lon,
+      depthLabel: '21.33–30.48 m · Open PDF scan log',
+      depthRecorded: true,
+      scanUrl: `https://api.bgs.ac.uk/sobi-scans/v1/borehole/scans/items/${itemId}`,
+      accessNote: 'Open BGS SOBI scan PDF available directly via BGS API.',
+      landmarkId: 'st-mary-the-virgin-church-bucknall',
+      sourceId: 'bgs_boreholes_ce_school_bucknall' as SourceId,
+    };
+  }),
+  ...(
+    [
+      { num: 1610, itemId: 996495, suffix: 'P1' },
+      { num: 1612, itemId: 996497, suffix: 'P3' },
+      { num: 1613, itemId: 996498, suffix: 'P4' },
+      { num: 1614, itemId: 996499, suffix: 'P5' },
+      { num: 1615, itemId: 996500, suffix: 'P6' },
+      { num: 1616, itemId: 996501, suffix: 'P7' },
+      { num: 1617, itemId: 996502, suffix: 'P8' },
+      { num: 1618, itemId: 996503, suffix: 'P9' },
+      { num: 1619, itemId: 996504, suffix: 'P10' },
+      { num: 1620, itemId: 996505, suffix: 'P11' },
+      { num: 1621, itemId: 996506, suffix: 'P11A' },
+    ] as const
+  ).map(({ num, itemId, suffix }) => {
+    const id = `SJ84NE${num}`;
+    const coords = BGS_BOREHOLE_COORDS[id];
+    return {
+      id,
+      series: `Caldon Canal Stoke ${suffix}`,
+      year: 1980,
+      location: 'Caldon Canal corridor, Northwood / Birches Head (SJ84NE)',
+      lat: coords.lat,
+      lon: coords.lon,
+      depthLabel: '3.0–30.0 m · Open PDF scan log',
+      depthRecorded: true,
+      scanUrl: `https://api.bgs.ac.uk/sobi-scans/v1/borehole/scans/items/${itemId}`,
+      accessNote: 'Open BGS SOBI scan PDF available directly via BGS API.',
+      landmarkId: 'cauldon-canal',
+      sourceId: 'bgs_boreholes_1980_caldon_canal_stoke' as SourceId,
+    };
+  }),
+  ...Array.from({ length: 7 }, (_, i) => {
+    const num = 158 + i;
+    const itemId = 995043 + i;
+    const id = `SJ84NE${num}`;
+    const coords = BGS_BOREHOLE_COORDS[id];
+    return {
+      id,
+      series: `Stoke Site 7 BH${i + 1}`,
+      year: 'Undated',
+      location: 'River Trent valley / Bucknall southern corridor (SJ84NE)',
+      lat: coords.lat,
+      lon: coords.lon,
+      depthLabel: '4.57–16.76 m · Open PDF scan log',
+      depthRecorded: true,
+      scanUrl: `https://api.bgs.ac.uk/sobi-scans/v1/borehole/scans/items/${itemId}`,
+      accessNote: 'Open BGS SOBI scan PDF available directly via BGS API.',
+      landmarkId: 'river-trent-bridge-railway',
+      sourceId: 'bgs_boreholes_stoke_site_7' as SourceId,
+    };
+  }),
+  ...(
+    [
+      { num: 404, itemId: 16104545, label: "Stoke UID's 10" },
+      { num: 405, itemId: 16104546, label: "Stoke UID's WS 17" },
+      { num: 406, itemId: 16104547, label: "Stoke UID's WS 18" },
+      { num: 407, itemId: 16104570, label: "Stoke UID's WS 19" },
+      { num: 408, itemId: 16104571, label: "Stoke UID's WS 20" },
+      { num: 409, itemId: 16104572, label: "Stoke UID's WS 21" },
+      { num: 410, itemId: 16104573, label: "Stoke UID's WS 22" },
+      { num: 411, itemId: 16104575, label: "Stoke UID's WS 23" },
+    ] as const
+  ).map(({ num, itemId, label }) => {
+    const id = `SJ94NW${num}`;
+    const coords = BGS_BOREHOLE_COORDS[id];
+    return {
+      id,
+      series: label,
+      year: 2002,
+      location: 'Bucknall Park / Eastern Trent corridor (SJ94NW)',
+      lat: coords.lat,
+      lon: coords.lon,
+      depthLabel: '0.6–6.0 m · Open PDF scan log',
+      depthRecorded: true,
+      scanUrl: `https://api.bgs.ac.uk/sobi-scans/v1/borehole/scans/items/${itemId}`,
+      accessNote: 'Open BGS SOBI scan PDF available directly via BGS API.',
+      landmarkId: 'finney-gardens',
+      sourceId: 'bgs_boreholes_2002_stoke_uids' as SourceId,
     };
   }),
 ];
