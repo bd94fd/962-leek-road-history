@@ -53,7 +53,7 @@ export const TIMELINE: TimelineEvent[] = [
     detail:
       'Held in 1066 by Ketil (also rendered Chetel) of Bucknall and by 1086 directly by King William (Pirehill Hundred, 0.33 geld units, 3 ploughlands; recorded as fiscal "waste", which in Domesday denotes nil taxable assessment rather than necessarily total depopulation).',
     landmarkId: 'st-mary-the-virgin-church-bucknall',
-    sourceIds: ['open_domesday_bucknall'],
+    sourceIds: ['open_domesday_bucknall', 'stoke_local_plan_heritage_topic_paper'],
   },
   {
     id: '1223-hulton-abbey',
@@ -99,7 +99,7 @@ export const TIMELINE: TimelineEvent[] = [
   {
     id: '1537-hulton-abbey-dissolution-aston',
     year: '1537–1543',
-    era: 'Medieval',
+    era: 'Tudor & Stuart',
     title: 'Hulton Abbey Dissolution, Surrender Deed & Aston Grant',
     detail:
       'Following a 1537 Letters Patent licencing Hulton Abbey to continue (Staffs RO D1798/H.M.ASTON/6/2), the abbot and eight monks executed the Court of Augmentations surrender deed on 18 September 1538 (TNA E 322/106; 1538 monastic seal cast TNA PRO 23/279; Valor Ecclesiasticus 1535 values £87 10s 1.5d gross, £76 14s 10.5d net). Former abbey estates were granted to Sir Edward Aston by Letters Patent in 1543 (Staffs RO D1798/H.M.ASTON/6/3).',
@@ -109,7 +109,7 @@ export const TIMELINE: TimelineEvent[] = [
   {
     id: '1556-bucknall-water-mills',
     year: '1556–1964',
-    era: 'Medieval',
+    era: 'Tudor & Stuart',
     title: 'Bucknall Water-Mills, Paddock Mill & George Edwards’ Flint Mill',
     detail:
       'Water-milling in Bucknall is documented from Tudor Chancery proceedings (TNA C 1/1402/86-89, 1556–1558, Bucknall v Bucknall over a water-mill drowning a coalmine), a 1608 licence to alienate a water mill and lands across Abbey Hulton, Bucknall, and Milton (Staffs RO D1798/H.M.ASTON/18/14), and Keele Sneyd Papers 1795–1814 deeds and an 1814 sale bill for Paddock Mill flint-grinding water-mill (GB 172 S). By 1846 Ridgway/Kinnersley deeds (D3272/1/9/12/1-40) record the Bucknall watermill used for grinding flint, its dam, and Wheatley close, followed by 1854–1862 Bucknall Mill flint-mill leases among Ridgway, Taylor & Pearl, Rigby & Co, and Meakin detailing Pool Bank, Mill Pool, and labourer cottages (D3272/1/15/2/3-5). Later 19th–20th century business records of Geoffrey Edwards & Son, flint grinders (Stoke-on-Trent City Archives SD 1395), link directly to George Edwards’ Flint Mill on the River Trent mill race near Finney Gardens, photographed c.1964 before road realignment.',
@@ -126,7 +126,7 @@ export const TIMELINE: TimelineEvent[] = [
   {
     id: '1570-trent-hay-farm',
     year: '1570–1907',
-    era: 'Medieval',
+    era: 'Tudor & Stuart',
     title: 'Trent Hay Farm & Valley Agricultural Landscape',
     detail:
       'Victoria County History (Staffordshire Vol. 8) traces Trent Hay Farm in the Bucknall River Trent valley from 1570 through 1907, corroborated by the 1797 Abbey Mill Estate and Trent Hay deed (Staffs RO D3272/1/21/1/126), anchoring the pre-urban agricultural landscape immediately adjacent to the future Leek Road and Trent Terrace corridor.',
@@ -136,7 +136,7 @@ export const TIMELINE: TimelineEvent[] = [
   {
     id: '1672-abbey-hulton-feoffment-land-tax',
     year: '1672–1922',
-    era: 'Medieval',
+    era: 'Tudor & Stuart',
     title: 'Abbey Hulton Feoffment, Sneyd Manorial & Colliery Archive & Land Tax',
     detail:
       'Post-Dissolution landholding across Abbey Hulton and Bucknall is documented in the 11 March 1672/1673 feoffment of Houldin Farm (Staffs RO D4452/4/12/1), Keele Sneyd Family Papers (GB 172 S, catalogue-level leads — originals uninspected, not proving Sneyd ownership of plot 610 or 962 Leek Road) covering 1660 Abbey Mill & crofts / Hulton messuage deeds (Deeds A–K items 42–43), Bucknall & Eaves Shallcrosse deeds (1681–1707, items 177–181), a 1698 Thomas Brunt husbandman deed (distinct from the 1716 blacksmith pending proof), a 1758 Samuel Dale farm deed, Estate & Manorial items (NRA List 381: S1838 [?1630s] imperfect Abbey Hulton/Bucknall survey, S1604 [17th cent.] Abbey Hulton/Chatterley/Willaston tenant list, 1680 rental S1859, S1605 [1719–1755] Sneyd estate valuation, S1607 1727 timber survey, S1613 1744/45 Ralph Sneyd Bucknall/Keele/Norton Farm particular & widow Anna’s dower agreement, S2409–S2413 1729–1840 court papers/26 court rolls/estreats incl. Sneyd Green inhabitant lists, S1629 c.1760s canal memo, S1634 1772–1775 farm surveys, S2205 [1794+] book of reference to missing Abbey Hulton & Bucknall maps, S1657–S1658 1795 timber valuations for Sneyd Green Engine & Carmountside coal engines, S2000/S2023 1797–1805 coal tonnage returns, S2211 [1810+] Birches Head fields plan, S2224 1849 Ralph Hales reference book to missing Abbey Hulton map, S2238 [1859+]/1869 map & reference books cross-referenced to S2242/S2249, S2239 1861/1867 Ralph Sneyd Bucknall map, S2122 1869–1873 Abbey Hulton/Bucknall rental, S2251 1873 reference book to missing Abbey Hulton plan, S2259 1877 Bucknall land plan, S1517 Shelton Iron & Steel, and S1526/S1815/S1819 Foxley mines), Legal item S3328 ([1749–]1830 counsel’s opinion on settlements in Bucknall, Chesterton & Abbey Hulton with 1749–1796 deed schedules), and GB 172 Bedson estate maps (SEM 19 1875–1878 XII.14 OS 1:2500 with Keele markings via W E Bedson, Map 2 1848 Abbey Hulton township, Map 3 184[9] companion to S2224, Map 8 1898+ OS 6", Folder 66 1930s Bucknall tithe correspondence; note that no 1795 Bucknall/Abbey Hulton estate map is identified in the online handlist), alongside Quarter Sessions Land Tax rolls (1781–1831, Q/RPL/5/47), the 1853 Gazette notice (Issue 21495), and Grade II Abbey Farmhouse (NHLE 1195823).',
@@ -308,7 +308,7 @@ export const TIMELINE: TimelineEvent[] = [
     era: 'Georgian',
     title: 'Turnpike Trust Accounts, 1830 Bucknall Bridge & White’s Directories',
     detail:
-      'Following the 1813 Hanley and Bucknall Turnpike Act (53 Geo. III c. 135), annual accounts of the Newcastle-under-Lyme & Leek Turnpike Trust survive for 1823–1875 (Staffs RO Q/RUt/3/31/1-51), flanked by 1862 and 1864 London Gazette trust notices. Bucknall Bridge over the River Trent was rebuilt in 1830 (VCH Vol. 8), and William White’s 1834 and visually inspected 1851 Staffordshire Directory pages 236–237 (Past Track 21375) confirm 1841 population counts (Bucknall 638, Bagnall 374, Eaves 382, Ubberley 214; total 1,608) alongside village trades, inns, and mills.',
+      'Following the 1813 Hanley and Bucknall Turnpike Act (53 Geo. III c. 135), annual accounts of the Hanley & Bucknall Turnpike Trust survive for 1822–1875 (Staffs RO Q/RUt/3/31/1-51), flanked by 1862 and 1864 London Gazette trust notices. Bucknall Bridge over the River Trent was rebuilt in 1830 (VCH Vol. 8), and William White’s 1834 and visually inspected 1851 Staffordshire Directory pages 236–237 (Past Track 21375) confirm 1841 population counts (Bucknall 638, Bagnall 374, Eaves 382, Ubberley 214; total 1,608) alongside village trades, inns, and mills.',
     landmarkId: 'river-trent-bridge-railway',
     sourceIds: [
       'sro_qrut_3_31_1_51',
@@ -855,7 +855,7 @@ export const TIMELINE: TimelineEvent[] = [
   {
     id: '1917-abbey-road-deeds-liquidation',
     year: '1917–1981',
-    era: 'Interwar & WWII',
+    era: 'Edwardian & WWI',
     title: 'Staffordshire Record Office Abbey Road / Leek Road Deeds & Liquidation',
     detail:
       'Deed series D4452/2/3/1/1–19 covering Bucknall Saw Mills and Abbey Road / Leek Road, Bucknall: the July 1917 Cadman lease (/1/1) and 1917 lease (/1/2), 1924–1938 deed schedules (/1/3, Homer/Cadman/Cowlishaw/Bucknall Saw Mills Ltd), interim 1920s–1960s estate conveyances and leases (/1/4, /1/5, /1/6, /1/8, /1/12, /1/18), 28 July 1938 Abbey Road dedication deed to Stoke-on-Trent Corporation (£21, /1/9), 31 January 1963 Abbey Road conveyance (/1/10) and 15 May 1964 Leek Road conveyance (/1/11) recording the adjacent parcel’s conveyancing wording shift after the early-1950s (by Nov 1953) street renaming, 1965–1969 conveyances to Bridgwood, Clover Dairies, Kelsall, Hardy (/1/15 reciting "Leek Road (formerly Abbey Road)"), and Tunstall (/1/13–17, /1/19), and the 1980–1981 company liquidation (London Gazette Issues 48276 & 48542).',
@@ -904,7 +904,7 @@ export const TIMELINE: TimelineEvent[] = [
     era: 'Interwar & WWII',
     title: 'George Henry Dutton at 81 Trent Terrace (Deed of Assignment)',
     detail:
-      'The London Gazette (10 April 1923, Issue 32813, p. 2696) records a Deed of Assignment dated 30 November 1922 for George Henry Dutton, "Potter’s Manager, formerly carrying on business as a Grocer at 215 Leek Road, Abbey Hulton", residing at 81 Trent Terrace — establishing No. 81 as the highest attested pre-1950s house number on the terrace.',
+      'The London Gazette (10 April 1923, Issue 32813, p. 2696) records a Deed of Assignment dated 30 November 1922 for George Henry Dutton, "of 215, Leek-road, Abbey Hulton, Stoke-on-Trent, Potter’s Manager, formerly carrying on business as a Grocer at 81, Trent-terrace, Hanley" — establishing No. 81 as the highest attested pre-1950s house number on the terrace.',
     landmarkId: '962-leek-road',
     sourceIds: ['london_gazette_1923_dutton', 'london_gazette_1925_gould_82_abbey_road'],
   },
@@ -1079,7 +1079,7 @@ export const TIMELINE: TimelineEvent[] = [
     era: 'Post-War',
     title: 'Alderman George James Timmis Appointed O.B.E.',
     detail:
-      'Alderman George James Timmis, J.P. (61 Trent Terrace; Lord Mayor 1937–38; trade union District Secretary) was appointed Officer of the Order of the British Empire (O.B.E.) in the Birthday Honours, gazetted on 18 June 1946 (London Gazette Supplement 37617, p. 3125; formally gazetted 24 June 1946).',
+      'Alderman George James Timmis, J.P. (61 Trent Terrace; Lord Mayor 1937–38; trade union District Secretary) was appointed Officer of the Order of the British Empire (O.B.E.) in the Birthday Honours, gazetted on 18 June 1946 (London Gazette Supplement 37617, p. 3124; formally gazetted 24 June 1946).',
     landmarkId: '962-leek-road',
     sourceIds: ['london_gazette_1946_timmis_obe'],
   },
@@ -1113,7 +1113,7 @@ export const TIMELINE: TimelineEvent[] = [
     era: 'Post-War',
     title: 'Mossfield & Adderley Green Colliery Liquidations & Mineral Line Closures',
     detail:
-      'Following coal nationalisation, TNA National Coal Board files trace Mossfield Colliery Ltd’s vesting, compensation unit NS/557, safety committee, and closure (COAL 36/634, COAL 34/1497, COAL 77/4823, COAL 77/4824; NCB photographs COAL 80/1489/1 & 80/687/1), alongside London Gazette liquidation and corridor notices (1949 Issue 38763, 1953 Supplement 39928, 1955 Issue 40662, 1966 Issue 44132). British Railways London Midland Region closure files subsequently document the withdrawal of mineral branches from Botteslow Junction to Adderley Green (TNA AN 155/182, 1964–1965) and Heath Junction to Brunswick Wharf (TNA AN 155/334, 1967–1968).',
+      'Following coal nationalisation, TNA National Coal Board files trace Mossfield Colliery Ltd’s vesting, compensation unit NS/557, safety committee, and closure (COAL 36/634, COAL 34/1497, COAL 77/4823, COAL 77/4824; NCB photographs COAL 80/1489/1 & 80/687/1), alongside London Gazette liquidation notices (1949 Issue 38763, 1953 Supplement 39928, 1955 Issue 40662) and a 1966 HM Land Registry freehold application by Yardheath Developments Limited for land adjoining the south-east boundary of Mossfield Colliery (Issue 44132, p. 10720). British Railways London Midland Region closure files subsequently document the withdrawal of mineral branches from Botteslow Junction to Adderley Green (TNA AN 155/182, 1964–1965) and Heath Junction to Brunswick Wharf (TNA AN 155/334, 1967–1968).',
     landmarkId: 'hanley-bucknall-colliery',
     sourceIds: [
       'tna_coal36_634',
@@ -1154,7 +1154,6 @@ export const TIMELINE: TimelineEvent[] = [
       'london_gazette_1951_longton_rd_310',
       'london_gazette_1955_dividy_rd_409',
       'london_gazette_1966_gladwyn_st_25',
-      'london_gazette_1975_tanners_rd_23',
       'london_gazette_1985_traffic_schedule',
       'london_gazette_1986_traffic_schedule',
       'tna_d4452_1_10',

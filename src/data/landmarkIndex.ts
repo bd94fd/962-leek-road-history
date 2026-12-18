@@ -265,6 +265,7 @@ export const LANDMARK_INDEX: readonly LandmarkIndexEntry[] = [
     lat: 53.02343,
     lon: -2.15381,
     imageFile: 'commons_2010_new_finney_gardens_1878497.jpg',
+    secondaryImageFiles: ['commons_2014_new_finney_gardens_pub_4068620.jpg'],
   },
   {
     id: 'werrington-road-a52-finney',
@@ -365,8 +366,8 @@ export const LANDMARK_INDEX: readonly LandmarkIndexEntry[] = [
   {
     id: 'holdcroft-road-1964',
     shortTitle: '1964 Holdcroft Road',
-    lat: 53.0252,
-    lon: -2.1552,
+    lat: 53.0309,
+    lon: -2.1355,
     imageFile: 'pasttrack_1964_holdcroft_road_38887.jpg',
     secondaryImageFiles: [
       'pasttrack_1964_hanley_high_school_causley_brook_38980.jpg',
@@ -575,8 +576,8 @@ export const LANDMARK_INDEX: readonly LandmarkIndexEntry[] = [
   {
     id: 'bucknall-hospital',
     shortTitle: 'Bucknall Hospital',
-    lat: 53.0308,
-    lon: -2.1338,
+    lat: 53.0285,
+    lon: -2.13518,
     imageFile: 'pasttrack_1964_bucknall_hospital_gates_38833.jpg',
     secondaryImageFiles: [
       'pasttrack_1964_bucknall_hospital_wards_38832.jpg',
@@ -635,7 +636,6 @@ export const LANDMARK_INDEX: readonly LandmarkIndexEntry[] = [
     lat: 53.023547,
     lon: -2.149402,
     imageFile: 'commons_2015_bucknall_china_works_4535434.jpg',
-    secondaryImageFiles: ['commons_2014_new_finney_gardens_pub_4068620.jpg'],
   },
   {
     id: 'railway-bridge-north-bucknall',
@@ -667,8 +667,8 @@ export const LANDMARK_INDEX: readonly LandmarkIndexEntry[] = [
   {
     id: 'milton-railway-station',
     shortTitle: 'Milton Station',
-    lat: 53.0496,
-    lon: -2.1372,
+    lat: 53.05083,
+    lon: -2.15139,
     imageFile: 'pasttrack_1964_milton_station_entrance_33178.jpg',
     secondaryImageFiles: [
       'pasttrack_1964_milton_station_platform_33141.jpg',
@@ -682,8 +682,8 @@ export const LANDMARK_INDEX: readonly LandmarkIndexEntry[] = [
   {
     id: 'milton-crossroads-caldon-canal',
     shortTitle: 'Milton Crossroads & Canal',
-    lat: 53.0498,
-    lon: -2.1401,
+    lat: 53.04863,
+    lon: -2.14479,
     imageFile: 'pasttrack_1964_caldon_canal_milton_bridge_33171.jpg',
     secondaryImageFiles: [
       'potteries_1900s_st_philip_st_james_milton_postcard.jpg',
@@ -713,8 +713,8 @@ export const LANDMARK_INDEX: readonly LandmarkIndexEntry[] = [
   {
     id: 'hardmans-tar-works-milton-leek-line',
     shortTitle: 'Hardman’s & Milton Works',
-    lat: 53.0442,
-    lon: -2.1384,
+    lat: 53.0418,
+    lon: -2.14906,
     imageFile: 'pasttrack_1900_1910_hardmans_railway_bridge_milton_30530.jpg',
     secondaryImageFiles: [
       'pasttrack_1900_1910_hardmans_locomotive_leek_line_milton_31632.jpg',
@@ -728,8 +728,8 @@ export const LANDMARK_INDEX: readonly LandmarkIndexEntry[] = [
   {
     id: 'northwood-park-hanley',
     shortTitle: 'Northwood Park (1907)',
-    lat: 53.0309,
-    lon: -2.1626,
+    lat: 53.02815,
+    lon: -2.16589,
     imageFile: 'potteries_1910_park_terrace_northwood_postcard.jpg',
     secondaryImageFiles: [
       'commons_2017_bucknall_old_road_northwood_5404973.jpg',
@@ -742,8 +742,8 @@ export const LANDMARK_INDEX: readonly LandmarkIndexEntry[] = [
   {
     id: 'northwood-school-hanley',
     shortTitle: 'Northwood School (1857–1971)',
-    lat: 53.0282,
-    lon: -2.1656,
+    lat: 53.029904,
+    lon: -2.16754,
     imageFile: 'potteries_1957_northwood_junior_school.jpg',
     secondaryImageFiles: [
       'commons_2013_oak_street_northwood_3579086.jpg',
@@ -1004,8 +1004,8 @@ export const LANDMARK_INDEX: readonly LandmarkIndexEntry[] = [
   {
     id: 'hanley-railway-station',
     shortTitle: 'Hanley Railway Station (Loop Line)',
-    lat: 53.0274,
-    lon: -2.1726,
+    lat: 53.0257,
+    lon: -2.1805,
     imageFile: 'pasttrack_1963_hanley_station_38312.jpg',
     secondaryImageFiles: [
       'pasttrack_1963_hanley_station_38311.jpg',
@@ -1024,8 +1024,8 @@ export const LANDMARK_INDEX: readonly LandmarkIndexEntry[] = [
   {
     id: 'cobridge-station-and-tunnel',
     shortTitle: 'Cobridge Station & Tunnel (Loop Line)',
-    lat: 53.0359,
-    lon: -2.1852,
+    lat: 53.0386,
+    lon: -2.18505,
     imageFile: 'pasttrack_1963_cobridge_station_moorcroft_pottery_35746.jpg',
     secondaryImageFiles: [
       'pasttrack_1963_cobridge_tunnel_loop_line_35728.jpg',
@@ -1036,8 +1036,8 @@ export const LANDMARK_INDEX: readonly LandmarkIndexEntry[] = [
   {
     id: 'burslem-railway-station',
     shortTitle: 'Burslem Railway Station (Loop Line)',
-    lat: 53.0439,
-    lon: -2.1955,
+    lat: 53.0467,
+    lon: -2.19262,
     imageFile: 'pasttrack_1963_burslem_railway_station_35403.jpg',
     secondaryImageFiles: [
       'commons_1962_burslem_railway_station_1952820.jpg',
@@ -1047,23 +1047,23 @@ export const LANDMARK_INDEX: readonly LandmarkIndexEntry[] = [
   {
     id: 'fenton-manor-station',
     shortTitle: 'Fenton Manor Station',
-    lat: 53.0082,
-    lon: -2.1635,
+    lat: 53.0047,
+    lon: -2.164,
     imageFile: 'pasttrack_1963_fenton_manor_station_38752.jpg',
   },
   {
     id: 'adderley-green-bucknall-mineral-railway',
     shortTitle: 'Adderley Green–Bucknall Mineral Railway',
-    lat: 53.0124,
-    lon: -2.1338,
+    lat: 53.00775,
+    lon: -2.12677,
     imageFile: 'pasttrack_1964_adderley_green_bucknall_mineral_railway_38993.jpg',
     secondaryImageFiles: ['pasttrack_1964_mineral_railway_hall_hill_drive_bridge_39174.jpg'],
   },
   {
     id: 'bedford-street-locks-caldon-canal',
     shortTitle: 'Bedford Street & Planet Locks',
-    lat: 53.0188,
-    lon: -2.1851,
+    lat: 53.0153,
+    lon: -2.1833,
     imageFile: 'pasttrack_1963_bedford_street_lock_mellors_millers_38342.jpg',
     secondaryImageFiles: [
       'pasttrack_1963_caldon_canal_bedford_street_bridge_38343.jpg',
@@ -1078,8 +1078,8 @@ export const LANDMARK_INDEX: readonly LandmarkIndexEntry[] = [
   {
     id: 'hanley-park-caldon-canal',
     shortTitle: 'Hanley Park & Botteslow Caldon Canal',
-    lat: 53.0169,
-    lon: -2.1768,
+    lat: 53.01437,
+    lon: -2.1758,
     imageFile: 'pasttrack_1963_caldon_canal_hanley_park_35801.jpg',
     secondaryImageFiles: [
       'pasttrack_1963_caldon_canal_hanley_park_38353.jpg',
@@ -1105,8 +1105,8 @@ export const LANDMARK_INDEX: readonly LandmarkIndexEntry[] = [
   {
     id: 'ash-hall-bucknall',
     shortTitle: 'Ash Hall (WWII Cassel Hospital)',
-    lat: 53.0256,
-    lon: -2.1197,
+    lat: 53.02344,
+    lon: -2.1087,
     imageFile: 'commons_2007_ash_hall_bucknall_335671.jpg',
     secondaryImageFiles: [
       'wellcome_1941_cassel_hospital_ash_hall.jpg',

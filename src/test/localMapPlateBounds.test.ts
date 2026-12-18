@@ -63,21 +63,21 @@ describe('LOCAL_MAP_PLATES Web Mercator bounds regression', () => {
     }
   );
 
-  it('bucknall-hospital-1902 spans a plausible ~180 m x ~140 m architectural footprint at Eaves Lane', () => {
+  it('bucknall-hospital-1902 spans the Eaves Lane hospital campus footprint centered near (53.0284, -2.1344)', () => {
     const [[south, west], [north, east]] = LOCAL_MAP_PLATES['bucknall-hospital-1902'].bounds;
     const midLat = (south + north) / 2;
     const midLon = (west + east) / 2;
 
-    // Centered on the Eaves Lane hospital site (53.0308, -2.1338)
-    expect(Math.abs(midLat - 53.0308)).toBeLessThan(0.0005);
-    expect(Math.abs(midLon - -2.1338)).toBeLessThan(0.0005);
+    // Centered on the Eaves Lane hospital site (53.0284, -2.1344)
+    expect(Math.abs(midLat - 53.0284)).toBeLessThan(0.0005);
+    expect(Math.abs(midLon - -2.1344)).toBeLessThan(0.0005);
 
     const heightMetres = (north - south) * 111_320;
     const widthMetres = (east - west) * 111_320 * Math.cos((midLat * Math.PI) / 180);
 
-    expect(widthMetres).toBeGreaterThan(155);
-    expect(widthMetres).toBeLessThan(205);
-    expect(heightMetres).toBeGreaterThan(120);
-    expect(heightMetres).toBeLessThan(165);
+    expect(widthMetres).toBeGreaterThan(280);
+    expect(widthMetres).toBeLessThan(360);
+    expect(heightMetres).toBeGreaterThan(280);
+    expect(heightMetres).toBeLessThan(350);
   });
 });

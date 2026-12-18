@@ -422,21 +422,55 @@ export function mapWalkingAdventureRows(adventures: readonly WalkingAdventure[])
   }));
 }
 
+function normalizeArchiveSourceUrl(rawUrl?: string): string | null {
+  if (!rawUrl?.trim()) return null;
+  try {
+    const parsed = new URL(rawUrl.trim());
+    parsed.hash = '';
+    parsed.hostname = parsed.hostname.toLowerCase();
+    parsed.pathname = parsed.pathname.toLowerCase().replace(/\/+$/, '') || '/';
+    const sortedParams = [...parsed.searchParams.entries()]
+      .filter(([k]) => Boolean(k))
+      .sort(([a], [b]) => a.localeCompare(b));
+    parsed.search = '';
+    for (const [k, v] of sortedParams) {
+      parsed.searchParams.append(k.toLowerCase(), v);
+    }
+    return parsed.toString();
+  } catch {
+    return rawUrl.trim().toLowerCase();
+  }
+}
+
 export function mapArchivalCatalogueRows(dataset: ArchivalDataset) {
-  return dataset.transcriptions.filter(isVerifiedArchiveSlotRecord).map((rec) => ({
-    id: rec.id,
-    record_type: rec.recordType,
-    repository_code: rec.repositoryCode,
-    archive_reference: rec.archiveReference,
-    transcription_status: rec.transcriptionStatus,
-    evidence_confidence: rec.evidenceConfidence,
-    source_citation: rec.sourceCitation,
-    source_url: rec.sourceUrl ?? null,
-    source_ids: rec.sourceIds ?? [],
-    transcription_text: rec.transcriptionText ?? null,
-    notes: rec.notes ?? null,
-    related_archive_id: rec.relatedArchiveId ?? null,
-  }));
+  const quarantinedUrls = new Set(
+    dataset.transcriptions
+      .filter((rec) => rec.recordType === 'unconfirmed_lead')
+      .map((rec) => normalizeArchiveSourceUrl(rec.sourceUrl))
+      .filter((u): u is string => Boolean(u))
+  );
+
+  return dataset.transcriptions
+    .filter((rec) => {
+      if (!isVerifiedArchiveSlotRecord(rec)) return false;
+      const normUrl = normalizeArchiveSourceUrl(rec.sourceUrl);
+      if (normUrl && quarantinedUrls.has(normUrl)) return false;
+      return true;
+    })
+    .map((rec) => ({
+      id: rec.id,
+      record_type: rec.recordType,
+      repository_code: rec.repositoryCode,
+      archive_reference: rec.archiveReference,
+      transcription_status: rec.transcriptionStatus,
+      evidence_confidence: rec.evidenceConfidence,
+      source_citation: rec.sourceCitation,
+      source_url: rec.sourceUrl ?? null,
+      source_ids: rec.sourceIds ?? [],
+      transcription_text: rec.transcriptionText ?? null,
+      notes: rec.notes ?? null,
+      related_archive_id: rec.relatedArchiveId ?? null,
+    }));
 }
 
 export function mapExcludedHomonymRows(dataset: ArchivalDataset) {
@@ -519,7 +553,7 @@ export function mapStatutoryHeritageRows(records: readonly StatutoryHeritageReco
     designated_date: rec.designatedDate ?? null,
     authority: rec.authority,
     url: rec.url,
-    landmark_id: rec.landmarkId,
+    landmark_id: rec.landmarkId ?? null,
     source_id: rec.sourceId,
   }));
 }

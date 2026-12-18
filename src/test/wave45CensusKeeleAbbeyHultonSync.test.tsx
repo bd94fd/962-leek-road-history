@@ -32,7 +32,7 @@ describe('Wave 45 — Notion Research Syncs #12–#15 (Census, Keele Estate & Ab
     }
 
     expect(SOURCES_COUNT).toBe(Object.keys(SOURCES).length);
-    expect(SOURCES_COUNT).toBe(1026);
+    expect(SOURCES_COUNT).toBe(1025);
   });
 
   it('integrates Sync #12–#14 Keele GB 172 S, GB 172 Bedson, 1795 map qualification, and census finding aids', () => {

@@ -387,6 +387,7 @@ export async function syncCommonsAssets(options = {}) {
   );
 
   // 2. Validate ALL licences fail-closed BEFORE downloading any image
+  let catalogCoordsUpdated = false;
   const preparedItems = catalog.map((item) => {
     const info = infoByTitle.get(item.commonsTitle);
     const meta = info.extmetadata ?? {};
@@ -406,6 +407,20 @@ export async function syncCommonsAssets(options = {}) {
       item.licenseUrlFallback,
       apiLicense
     );
+
+    const parsedLat = Number(stripHtml(meta.GPSLatitude?.value));
+    const parsedLon = Number(stripHtml(meta.GPSLongitude?.value));
+    if (
+      Number.isFinite(parsedLat) &&
+      Number.isFinite(parsedLon) &&
+      Math.abs(parsedLat) <= 90 &&
+      Math.abs(parsedLon) <= 180 &&
+      (item.geoLat === undefined || item.geoLon === undefined)
+    ) {
+      item.geoLat = Number(parsedLat.toFixed(6));
+      item.geoLon = Number(parsedLon.toFixed(6));
+      catalogCoordsUpdated = true;
+    }
 
     return {
       item,
@@ -427,6 +442,10 @@ export async function syncCommonsAssets(options = {}) {
       },
     };
   });
+
+  if (catalogCoordsUpdated) {
+    fs.writeFileSync(catalogPath, `${JSON.stringify(catalog, null, 2)}\n`);
+  }
 
   // 3. Download and normalize images with bounded concurrency while preserving catalog order
   let completedCount = 0;

@@ -10,7 +10,11 @@ import {
   OutboundUrlError,
   TRANSIENT_STATUSES,
 } from './lib/firecrawl-guard.mjs';
-import { isDisallowedUrl, isExcludedHomonym } from './lib/ingestion-gate.mjs';
+import {
+  isDisallowedUrl,
+  isExcludedBankruptcyReference,
+  isExcludedHomonym,
+} from './lib/ingestion-gate.mjs';
 import { isDisallowedHostname, isExcludedTnaId, parseSourcesContent } from './lib/provenance.mjs';
 import { resolveTnaRecordHierarchy } from './lib/tna-discovery.mjs';
 
@@ -23,7 +27,10 @@ export const CHECK_LINKS_PER_HOST_CONCURRENCY = 2;
 const REQUEST_TIMEOUT_MS = 10_000;
 const TNA_DETAILS_REGEX =
   /^https:\/\/discovery\.nationalarchives\.gov\.uk\/details\/r\/([A-Za-z0-9-]+)\/?$/;
+export const GAZETTE_URL_REGEX =
+  /^https:\/\/(?:www\.)?thegazette\.co\.uk\/(?:(London|Edinburgh|Belfast)\/issue\/(\d+)(?:\/(?:supplement\/\d+\/)?page\/(\d+))?|notice\/(\d+))(?:\/data\.json)?\/?$/i;
 export const TNA_RATE_LIMIT_DELAY_MS = 250;
+export const GAZETTE_RATE_LIMIT_DELAY_MS = 250;
 export { drainResponseBody };
 
 export function loadAllowlistDomains(allowlistPath = ALLOWLIST_PATH) {
@@ -62,8 +69,26 @@ export function buildUniqueLinksMap(links) {
     } catch {
       canonical = String(item.url).trim();
     }
-    if (!uniqueByUrl.has(canonical)) {
-      uniqueByUrl.set(canonical, { ...item, canonicalUrl: canonical });
+    const loc = item.location ? String(item.location) : undefined;
+    const label =
+      typeof item.linkLabel === 'string' && item.linkLabel.trim()
+        ? item.linkLabel.trim()
+        : undefined;
+    const existing = uniqueByUrl.get(canonical);
+    if (!existing) {
+      uniqueByUrl.set(canonical, {
+        ...item,
+        canonicalUrl: canonical,
+        locations: loc ? [loc] : [],
+        linkLabels: label ? [label] : [],
+      });
+    } else {
+      if (loc && !existing.locations.includes(loc)) {
+        existing.locations.push(loc);
+      }
+      if (label && !existing.linkLabels.includes(label)) {
+        existing.linkLabels.push(label);
+      }
     }
   }
   return uniqueByUrl;
@@ -189,7 +214,7 @@ export function scanMarkdownDocument({ filePath, label, validateExternalUrl, add
 
       if (/^https?:\/\//i.test(dest) || dest.startsWith('//')) {
         urlCount += 1;
-        validateExternalUrl(dest, loc);
+        validateExternalUrl(dest, loc, { linkLabel });
         continue;
       }
 
@@ -325,7 +350,17 @@ export function collectRepoExternalLinks(rootDir = ROOT) {
       Boolean(options.skipLive) ||
       /\{[zxy]\}|\$\{/.test(trimmed) ||
       /\/WMSServer\/?$/i.test(parsed.pathname);
-    externalLinks.push({ url: trimmed, hostname, location, skipLive });
+    const linkLabel =
+      typeof options.linkLabel === 'string' && options.linkLabel.trim()
+        ? options.linkLabel.trim()
+        : undefined;
+    externalLinks.push({
+      url: trimmed,
+      hostname,
+      location,
+      skipLive,
+      ...(linkLabel ? { linkLabel } : {}),
+    });
   }
 
   // 1. Parse docs/962_leek_road_dossier.md, README.md, and DESIGN.md
@@ -731,6 +766,29 @@ function citableRefMatchesArchiveRef(citableReference, archiveRef) {
   return false;
 }
 
+/**
+ * Extracts specific slash-delimited archival call numbers from a Markdown link label
+ * (e.g. "BT 31/3216/18760", "D3272/1/21/1/126", "YHL/PO/PU/1/1792/32G3n229") while
+ * ignoring generic or series-level labels (e.g. "Staffs RO D4452", "1880 Act").
+ */
+export function extractTnaReferenceTokensFromLabel(label) {
+  const cleaned = String(label ?? '')
+    .replace(/[`*_~]/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+  if (!cleaned) return [];
+  const matches = [];
+  const tokenRegex =
+    /\b(?:[A-Z]{1,4}\s+\d+\/\d+(?:\/[A-Za-z0-9-]+)*|[A-Z][A-Za-z0-9()]*\/[A-Za-z0-9.-]+(?:\/[A-Za-z0-9.-]+)+)\b/g;
+  for (const m of cleaned.matchAll(tokenRegex)) {
+    const token = m[0].trim();
+    if (token && !matches.includes(token)) {
+      matches.push(token);
+    }
+  }
+  return matches;
+}
+
 export async function probeTnaDiscoveryUrl(
   item,
   recordId,
@@ -780,11 +838,31 @@ export async function probeTnaDiscoveryUrl(
         }
       );
       status = res.status;
+      if (status === 204) {
+        await drainResponseBody(res);
+        return {
+          ok: false,
+          status: 204,
+          error: `TNA API returned HTTP 204 No Content for ${recordId} (${apiUrl})`,
+        };
+      }
       if (!res.ok) {
         await drainResponseBody(res);
         return { ok: false, status: res.status, error: `TNA API HTTP ${res.status} (${apiUrl})` };
       }
-      data = await res.json();
+      if (typeof res.text === 'function') {
+        const rawText = (await res.text()).trim();
+        if (!rawText) {
+          return {
+            ok: false,
+            status,
+            error: `TNA API returned empty response body for ${recordId} (${apiUrl})`,
+          };
+        }
+        data = JSON.parse(rawText);
+      } else {
+        data = await res.json();
+      }
       tnaCache.set(recordId, data);
     }
     const citableRef = String(data?.citableReference || '').trim();
@@ -803,6 +881,23 @@ export async function probeTnaDiscoveryUrl(
           status,
           error: `TNA Discovery ${recordId} citableReference "${citableRef}" does not match declared archiveRef "${declared}"`,
         };
+      }
+    }
+    const linkLabels = Array.isArray(item?.linkLabels)
+      ? item.linkLabels
+      : item?.linkLabel
+        ? [item.linkLabel]
+        : [];
+    for (const label of linkLabels) {
+      const tokens = extractTnaReferenceTokensFromLabel(label);
+      for (const token of tokens) {
+        if (!citableRefMatchesArchiveRef(citableRef, token)) {
+          return {
+            ok: false,
+            status,
+            error: `TNA Discovery ${recordId} citableReference "${citableRef}" does not match markdown label "${token}"`,
+          };
+        }
       }
     }
     // Check direct metadata and parent hierarchy for out-of-county homonyms
@@ -960,17 +1055,149 @@ function getHostKey(item, targetUrl) {
   }
 }
 
+export async function probeGazetteUrl(item, circuitBreaker, options = {}) {
+  const {
+    timeoutMs = REQUEST_TIMEOUT_MS,
+    baseDelayMs = 500,
+    fetchImpl = globalThis.fetch,
+    lookup,
+    sleepFn = sleep,
+    expectedKeywords = item?.expectedKeywords,
+  } = options;
+  const rawUrl = String(item?.canonicalUrl ?? item?.url ?? '').trim();
+  if (isExcludedBankruptcyReference(rawUrl)) {
+    return {
+      ok: false,
+      status: 200,
+      error: `Gazette URL matches excluded personal bankruptcy reference (${rawUrl})`,
+    };
+  }
+  const apiUrl = /\/data\.json\/?$/i.test(rawUrl)
+    ? rawUrl.replace(/\/+$/, '')
+    : `${rawUrl.replace(/\/+$/, '')}/data.json`;
+  const headers = {
+    'user-agent':
+      '962-leek-road-history-link-checker/1.0 (+https://github.com/bd94fd/962-leek-road-history)',
+    accept: 'application/json',
+  };
+  try {
+    const res = await fetchWithGuard(
+      apiUrl,
+      { method: 'GET', headers },
+      {
+        timeoutMs,
+        maxRetries: 2,
+        baseDelayMs,
+        circuitBreaker,
+        fetchImpl,
+        ...(lookup ? { lookup } : {}),
+        sleep: sleepFn,
+      }
+    );
+    if (res.status === 204) {
+      await drainResponseBody(res);
+      return {
+        ok: false,
+        status: 204,
+        error: `Gazette JSON API returned HTTP 204 No Content (${apiUrl})`,
+      };
+    }
+    if (!res.ok) {
+      await drainResponseBody(res);
+      return {
+        ok: false,
+        status: res.status,
+        error: `Gazette JSON API HTTP ${res.status} (${apiUrl})`,
+      };
+    }
+    let data;
+    if (typeof res.text === 'function') {
+      const rawText = (await res.text()).trim();
+      if (!rawText) {
+        return {
+          ok: false,
+          status: res.status,
+          error: `Gazette JSON API returned empty body (${apiUrl})`,
+        };
+      }
+      data = JSON.parse(rawText);
+    } else {
+      data = await res.json();
+    }
+    if (!data || typeof data !== 'object') {
+      return {
+        ok: false,
+        status: res.status,
+        error: `Gazette JSON API returned non-object payload (${apiUrl})`,
+      };
+    }
+    if (Array.isArray(data.entry) && data.entry.length === 0) {
+      return {
+        ok: false,
+        status: res.status,
+        error: `Gazette JSON API returned 0 entries (${apiUrl})`,
+      };
+    }
+    const serialized = JSON.stringify(data);
+    if (isExcludedBankruptcyReference(serialized)) {
+      return {
+        ok: false,
+        status: res.status,
+        error: `Gazette JSON payload matches excluded personal bankruptcy reference (${apiUrl})`,
+      };
+    }
+    if (Array.isArray(expectedKeywords) && expectedKeywords.length > 0) {
+      const lower = serialized.toLowerCase();
+      const matched = expectedKeywords.some((kw) => lower.includes(String(kw).toLowerCase()));
+      if (!matched) {
+        return {
+          ok: false,
+          status: res.status,
+          error: `Gazette JSON payload did not match any expected subject keyword [${expectedKeywords.join(', ')}] (${apiUrl})`,
+        };
+      }
+    }
+    return { ok: true, status: res.status };
+  } catch (err) {
+    if (err?.code === 'HTTP_402' || err?.code === 'CIRCUIT_OPEN') {
+      throw err;
+    }
+    return { ok: false, status: 0, error: `Gazette API error: ${err.message}` };
+  }
+}
+
+export async function runGazetteQueue(gazetteToCheck, circuitBreaker, options = {}) {
+  const {
+    gazetteDelayMs = GAZETTE_RATE_LIMIT_DELAY_MS,
+    sleepFn = sleep,
+    probeOptions = {},
+  } = options;
+  const results = [];
+  for (let i = 0; i < gazetteToCheck.length; i += 1) {
+    const item = gazetteToCheck[i];
+    if (i > 0 && gazetteDelayMs > 0) {
+      await sleepFn(gazetteDelayMs);
+    }
+    const result = await probeGazetteUrl(item, circuitBreaker, probeOptions);
+    results.push({ item, result });
+  }
+  return results;
+}
+
 export async function runLiveLinkChecks({
   standardToCheck,
   tnaToCheck,
+  gazetteToCheck = [],
   sourceArchiveRefsByUrl,
   circuitBreaker = createCircuitBreaker(),
   concurrency = CHECK_LINKS_CONCURRENCY,
   perHostConcurrency = CHECK_LINKS_PER_HOST_CONCURRENCY,
   tnaDelayMs = TNA_RATE_LIMIT_DELAY_MS,
+  gazetteDelayMs = GAZETTE_RATE_LIMIT_DELAY_MS,
   sleepFn = sleep,
   probeOptions = {},
   tnaProbeOptions = {},
+  gazetteProbeOptions = {},
 }) {
   const hostPools = new Map();
   const getHostPool = (hostKey) => {
@@ -982,7 +1209,7 @@ export async function runLiveLinkChecks({
     return pool;
   };
 
-  const [standardResults, tnaResults] = await Promise.all([
+  const [standardResults, tnaResults, gazetteResults] = await Promise.all([
     standardToCheck.length > 0
       ? mapWithConcurrency(standardToCheck, concurrency, async (item) => {
           const targetUrl = item.canonicalUrl ?? item.url;
@@ -1000,11 +1227,18 @@ export async function runLiveLinkChecks({
           probeOptions: tnaProbeOptions,
         })
       : Promise.resolve([]),
+    gazetteToCheck.length > 0
+      ? runGazetteQueue(gazetteToCheck, circuitBreaker, {
+          gazetteDelayMs,
+          sleepFn,
+          probeOptions: gazetteProbeOptions,
+        })
+      : Promise.resolve([]),
   ]);
 
   const passed = [];
   const failed = [];
-  for (const { item, result } of [...standardResults, ...tnaResults]) {
+  for (const { item, result } of [...standardResults, ...tnaResults, ...gazetteResults]) {
     if (result.ok) {
       passed.push({ ...item, status: result.status });
     } else {
@@ -1067,11 +1301,14 @@ async function runCli() {
   }
 
   const tnaToCheck = [];
+  const gazetteToCheck = [];
   const standardToCheck = [];
   for (const item of toCheck) {
     const tnaMatch = item.url.match(TNA_DETAILS_REGEX);
     if (tnaMatch) {
       tnaToCheck.push({ item, recordId: tnaMatch[1] });
+    } else if (GAZETTE_URL_REGEX.test(item.url)) {
+      gazetteToCheck.push(item);
     } else {
       standardToCheck.push(item);
     }
@@ -1081,6 +1318,7 @@ async function runCli() {
   const { passed, failed } = await runLiveLinkChecks({
     standardToCheck,
     tnaToCheck,
+    gazetteToCheck,
     sourceArchiveRefsByUrl,
     circuitBreaker,
   });

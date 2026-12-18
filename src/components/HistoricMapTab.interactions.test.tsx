@@ -487,7 +487,9 @@ describe('HistoricMapTab component — interactions, trails & accessibility', ()
     expect(STATUTORY_HERITAGE_RECORDS).toHaveLength(22);
     for (const rec of STATUTORY_HERITAGE_RECORDS) {
       expect(sourceIds.has(rec.sourceId)).toBe(true);
-      expect(landmarkIds.has(rec.landmarkId)).toBe(true);
+      if (rec.landmarkId) {
+        expect(landmarkIds.has(rec.landmarkId)).toBe(true);
+      }
       expect(rec.url).toMatch(/^https:\/\//);
     }
 

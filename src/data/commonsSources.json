@@ -561,7 +561,7 @@
     "creatorFallback": "Chris Beaver",
     "licenseFallback": "CC BY-SA 2.0",
     "licenseUrlFallback": "https://creativecommons.org/licenses/by-sa/2.0/",
-    "caption": "Ruins of Hulton Abbey (founded 1223 by Henry de Audley) along the Leek Road corridor in Abbey Hulton (Geograph 4393300)",
+    "caption": "Ruins of Hulton Abbey (monks arrived 1219; disputed 1223 Henry de Audley foundation charter transcript) along the Leek Road corridor in Abbey Hulton (Geograph 4393300)",
     "alt": "Colour March 2015 photograph of the excavated masonry footings and stone outlines of Hulton Abbey set in mown parkland near Leek Road, Abbey Hulton"
   },
   {
@@ -604,8 +604,8 @@
     "dateFallback": "1883–1894",
     "creatorFallback": "Ordnance Survey",
     "licenseFallback": "Public domain",
-    "caption": "1883–1894 Ordnance Survey Six-Inch Sheet Staffordshire 012-SE (eastern Bucknall, Eaves Lane & Bucknall Hospital)",
-    "alt": "Monochrome 1883–1894 Ordnance Survey Six-Inch sheet Staffordshire 012-SE covering eastern Bucknall, Eaves Lane, Great Eaves Farm and the Bucknall Hospital site",
+    "caption": "1883–1894 Ordnance Survey Six-Inch Sheet Staffordshire 012-SE (Armshead, Cellarhead, Washerwall & Werrington)",
+    "alt": "Monochrome 1883–1894 Ordnance Survey Six-Inch sheet Staffordshire 012-SE covering Armshead, Cellarhead, Washerwall and Werrington east of Bucknall",
     "sourceId": "commons_os_six_inch_012_se"
   },
   {
@@ -618,8 +618,8 @@
     "dateFallback": "1883–1894",
     "creatorFallback": "Ordnance Survey",
     "licenseFallback": "Public domain",
-    "caption": "1883–1894 Ordnance Survey Six-Inch Sheet Staffordshire 018-NW (Hanley, Ivy House, Caldon Canal & Berry Hill Colliery)",
-    "alt": "Monochrome 1883–1894 Ordnance Survey Six-Inch sheet Staffordshire 018-NW detailing Hanley, Ivy House, the Caldon Canal, Berry Hill Colliery and southern Leek Road",
+    "caption": "1883–1894 Ordnance Survey Six-Inch Sheet Staffordshire 018-NW (Boothen, Fenton, Mount Pleasant & Oak Hill)",
+    "alt": "Monochrome 1883–1894 Ordnance Survey Six-Inch sheet Staffordshire 018-NW detailing Boothen, Fenton, Mount Pleasant and Oak Hill south of Hanley",
     "sourceId": "commons_os_six_inch_018_nw"
   },
   {
@@ -644,7 +644,7 @@
     "source": "Wellcome Collection / Wikimedia Commons",
     "archiveRef": "Wellcome V0047600",
     "dateFallback": "1902",
-    "creatorFallback": "Wellcome Collection (after 1902 hospital block plan)",
+    "creatorFallback": "Elijah Jones (architect; Wellcome Collection V0047600, 1902 hospital block plan)",
     "licenseFallback": "CC BY 4.0",
     "licenseUrlFallback": "https://creativecommons.org/licenses/by/4.0/",
     "caption": "1902 Architectural block plan of Hanley, Stoke & Fenton Joint Infectious Diseases Hospital, Bucknall (Wellcome V0047600)",
@@ -947,9 +947,11 @@
     "creatorFallback": "JThomas",
     "licenseFallback": "CC BY-SA 2.0",
     "licenseUrlFallback": "https://creativecommons.org/licenses/by-sa/2.0/",
-    "caption": "The New Finney Gardens public house on Werrington Road, Bucknall, July 2014 (Geograph 4068620)",
-    "alt": "Colour street photograph of The New Finney Gardens public house exterior, frontage and car park near the Leek Road and Werrington Road junction in Bucknall",
-    "sourceId": "commons_geograph_4068620"
+    "caption": "The New Finney Gardens public house on Bucknall Road, Bucknall, July 2014 (Geograph 4068620)",
+    "alt": "Colour street photograph of The New Finney Gardens public house exterior, frontage and car park on Bucknall Road in Bucknall",
+    "sourceId": "commons_geograph_4068620",
+    "geoLat": 53.023138,
+    "geoLon": -2.154305
   },
   {
     "file": "commons_1983_cobridge_station_site_3311600.jpg",
@@ -1098,7 +1100,9 @@
     "licenseFallback": "CC BY-SA 2.0",
     "licenseUrlFallback": "https://creativecommons.org/licenses/by-sa/2.0/",
     "caption": "Bucknall Hospital entrance and Victorian brick buildings on Eaves Lane, September 2012 (Geograph 4255253)",
-    "alt": "Colour photograph taken in September 2012 showing the surviving red-brick buildings and main drive of Bucknall Hospital on Eaves Lane in Bucknall"
+    "alt": "Colour photograph taken in September 2012 showing the surviving red-brick buildings and main drive of Bucknall Hospital on Eaves Lane in Bucknall",
+    "geoLat": 53.028499,
+    "geoLon": -2.13518
   },
   {
     "file": "commons_2012_bucknall_hospital_abbey_view_4255303.jpg",
@@ -1128,7 +1132,9 @@
     "licenseFallback": "CC BY-SA 2.0",
     "licenseUrlFallback": "https://creativecommons.org/licenses/by-sa/2.0/",
     "caption": "Waiting Hall pavilion at Bucknall Hospital on Eaves Lane, July 2013 (Geograph 3569677)",
-    "alt": "Colour architectural photograph taken in July 2013 showing the brick Waiting Hall building inside the grounds of Bucknall Hospital in Bucknall"
+    "alt": "Colour architectural photograph taken in July 2013 showing the brick Waiting Hall building inside the grounds of Bucknall Hospital in Bucknall",
+    "geoLat": 53.028223,
+    "geoLon": -2.133554
   },
   {
     "file": "commons_2017_ruxley_road_bucknall_5442403.jpg",
@@ -1383,7 +1389,9 @@
     "licenseFallback": "CC BY-SA 2.0",
     "licenseUrlFallback": "https://creativecommons.org/licenses/by-sa/2.0/",
     "caption": "20 February 2019 view of the disused Stoke–Leek railway station site at Milton",
-    "alt": "Winter 2019 photograph looking along the overgrown trackbed and surviving structures of the disused 1867 North Staffordshire Railway station at Milton"
+    "alt": "Winter 2019 photograph looking along the overgrown trackbed and surviving structures of the disused 1867 North Staffordshire Railway station at Milton",
+    "geoLat": 53.050833,
+    "geoLon": -2.151389
   },
   {
     "file": "commons_2011_canal_disused_railway_milton_2488125.jpg",
@@ -1682,8 +1690,11 @@
     "creatorFallback": "David Weston",
     "licenseFallback": "CC BY-SA 2.0",
     "licenseUrlFallback": "https://creativecommons.org/licenses/by-sa/2.0/",
-    "caption": "1 August 2013 view of Oak Street on the Northwood School perimeter in Birches Head / Northwood",
-    "alt": "August 2013 street photograph along traditional red-brick terraced housing on Oak Street near Northwood School in Hanley"
+    "caption": "1 August 2013 view of Oak Street in Birches Head (Grove Junior School corridor, north-northeast of the historic Northwood School and Holy Trinity Church site)",
+    "alt": "August 2013 street photograph along traditional red-brick terraced housing on Oak Street in Birches Head near Grove Junior School, north-northeast of the historic Northwood School site in Hanley",
+    "geoLat": 53.032949,
+    "geoLon": -2.164137,
+    "geoToleranceMeters": 500
   },
   {
     "file": "commons_2014_turner_street_northwood_3856112.jpg",
@@ -1697,8 +1708,11 @@
     "creatorFallback": "David Weston",
     "licenseFallback": "CC BY-SA 2.0",
     "licenseUrlFallback": "https://creativecommons.org/licenses/by-sa/2.0/",
-    "caption": "21 February 2014 view of Turner Street adjacent to Northwood School and Holy Trinity Church",
-    "alt": "February 2014 street photograph looking along Turner Street in Northwood / Birches Head near the historic Northwood School site"
+    "caption": "21 February 2014 view of Turner Street in Birches Head (Grove Junior School corridor, north-northeast of the historic Northwood School and Holy Trinity Church site)",
+    "alt": "February 2014 street photograph looking along Turner Street in Birches Head near Grove Junior School, north-northeast of the historic Northwood School and Holy Trinity Church site",
+    "geoLat": 53.032949,
+    "geoLon": -2.164286,
+    "geoToleranceMeters": 500
   },
   {
     "file": "commons_2017_st_mary_church_bucknall_5618065.jpg",
@@ -2593,7 +2607,9 @@
     "licenseFallback": "CC BY-SA 2.0",
     "licenseUrlFallback": "https://creativecommons.org/licenses/by-sa/2.0/",
     "caption": "14 May 2023 towpath view of the Caldon Canal passing through Hanley Park (Geograph 7487625)",
-    "alt": "May 2023 photograph of the Caldon Canal waterway, stone footbridge, and tree-lined towpath inside Hanley Park, Stoke-on-Trent"
+    "alt": "May 2023 photograph of the Caldon Canal waterway, stone footbridge, and tree-lined towpath inside Hanley Park, Stoke-on-Trent",
+    "geoLat": 53.014234,
+    "geoLon": -2.174798
   },
   {
     "file": "commons_2024_bridge_18_caldon_canal_7770328.jpg",
@@ -2743,7 +2759,10 @@
     "licenseFallback": "CC BY-SA 2.0",
     "licenseUrlFallback": "https://creativecommons.org/licenses/by-sa/2.0/",
     "caption": "15 February 2007 corner view at Milton Crossroads on Leek Road (Geograph 339274)",
-    "alt": "February 2007 photograph of the corner building at Milton Crossroads where Leek Road meets Millrise Road and Bagnall Road"
+    "alt": "February 2007 photograph of the corner building at Milton Crossroads where Leek Road meets Millrise Road and Bagnall Road",
+    "geoLat": 53.04983,
+    "geoLon": -2.1401,
+    "geoToleranceMeters": 400
   },
   {
     "file": "commons_2017_birches_head_bridge_15_5564170.jpg",
@@ -2983,7 +3002,10 @@
     "licenseFallback": "CC BY-SA 2.0",
     "licenseUrlFallback": "https://creativecommons.org/licenses/by-sa/2.0/",
     "caption": "September 1981 view of the Bedford Street Staircase locks on the Caldon Canal, Etruria (Geograph 603944)",
-    "alt": "September 1981 photograph by David Stowell showing the Bedford Street Staircase lock chambers on the Caldon Canal in Stoke-on-Trent"
+    "alt": "September 1981 photograph by David Stowell showing the Bedford Street Staircase lock chambers on the Caldon Canal in Stoke-on-Trent",
+    "geoLat": 53.0179,
+    "geoLon": -2.19,
+    "geoToleranceMeters": 600
   },
   {
     "file": "commons_1986_shirleys_etruscan_bone_stone_mill_637717.jpg",
@@ -3102,7 +3124,9 @@
     "licenseFallback": "CC BY-SA 2.0",
     "licenseUrlFallback": "https://creativecommons.org/licenses/by-sa/2.0/",
     "caption": "3 August 1962 view south-east across Burslem Railway Station towards Hanley and Etruria on the Potteries Loop Line (Geograph 1952820)",
-    "alt": "Monochrome August 1962 railway photograph looking south-east along the platforms and tracks of Burslem Station towards Etruria on the Potteries Loop Line"
+    "alt": "Monochrome August 1962 railway photograph looking south-east along the platforms and tracks of Burslem Station towards Etruria on the Potteries Loop Line",
+    "geoLat": 53.046928,
+    "geoLon": -2.192383
   },
   {
     "file": "commons_1906_nsr_express_locomotive_no_19.jpg",
@@ -3188,7 +3212,9 @@
     "licenseFallback": "CC BY-SA 2.0",
     "licenseUrlFallback": "https://creativecommons.org/licenses/by-sa/2.0/",
     "caption": "May 1993 view of Planet Lock on the Caldon Canal above Bedford Street Staircase Locks (Geograph 603962)",
-    "alt": "Colour May 1993 photograph showing Planet Lock chamber, timber balance beams and brick canal surroundings in Hanley"
+    "alt": "Colour May 1993 photograph showing Planet Lock chamber, timber balance beams and brick canal surroundings in Hanley",
+    "geoLat": 53.0152,
+    "geoLon": -2.184
   },
   {
     "file": "commons_1993_potteries_boats_caldon_canal_604019.jpg",
@@ -3263,7 +3289,9 @@
     "licenseFallback": "CC BY-SA 2.0",
     "licenseUrlFallback": "https://creativecommons.org/licenses/by-sa/2.0/",
     "caption": "4 September 2009 view of a narrowboat leaving Planet Lock on the Caldon Canal near Shelton (Geograph 6110622)",
-    "alt": "Colour September 2009 photograph of a painted leisure narrowboat emerging from Planet Lock gates along the Caldon Canal near Shelton"
+    "alt": "Colour September 2009 photograph of a painted leisure narrowboat emerging from Planet Lock gates along the Caldon Canal near Shelton",
+    "geoLat": 53.0153,
+    "geoLon": -2.183299
   },
   {
     "file": "commons_2010_caldon_canal_hanley_park_1682606.jpg",
@@ -3278,7 +3306,9 @@
     "licenseFallback": "CC BY-SA 2.0",
     "licenseUrlFallback": "https://creativecommons.org/licenses/by-sa/2.0/",
     "caption": "26 January 2010 view of the Caldon Canal curving through Hanley Park from Bridge 5A (Geograph 1682606)",
-    "alt": "Colour winter January 2010 photograph looking along the Caldon Canal and towpath from Bridge 5A towards Bridge 5B in Hanley Park"
+    "alt": "Colour winter January 2010 photograph looking along the Caldon Canal and towpath from Bridge 5A towards Bridge 5B in Hanley Park",
+    "geoLat": 53.01437,
+    "geoLon": -2.1758
   },
   {
     "file": "commons_2007_ash_hall_bucknall_335671.jpg",
@@ -3293,7 +3323,9 @@
     "licenseFallback": "CC BY-SA 2.0",
     "licenseUrlFallback": "https://creativecommons.org/licenses/by-sa/2.0/",
     "caption": "11 February 2007 view of Ash Hall, Bucknall—wartime home of the Cassel Hospital (Geograph 335671)",
-    "alt": "Colour February 2007 photograph of Ash Hall mansion in Bucknall built by Job Meigh in 1837 and used as the Cassel Hospital during WWII"
+    "alt": "Colour February 2007 photograph of Ash Hall mansion in Bucknall built by Job Meigh in 1837 and used as the Cassel Hospital during WWII",
+    "geoLat": 53.02344,
+    "geoLon": -2.1087
   },
   {
     "file": "commons_2017_st_mary_church_bucknall_1.jpg",

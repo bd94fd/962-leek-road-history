@@ -375,7 +375,7 @@ export const TIMELINE_SPATIAL_LAYERS: Readonly<Record<TimelineEraFilter, Timelin
   },
   Medieval: {
     era: 'Medieval',
-    heading: 'Medieval Bucknall & Hulton Abbey (1066–1674)',
+    heading: 'Medieval Bucknall & Hulton Abbey (1066–1485)',
     mapFile: 'commons_1775_yates_north_staffordshire.jpg',
     mapLabel: 'William Yates Map of North Staffordshire (1775)',
     alternateMapFiles: ['commons_1818_1819_greenwood_walker_staffordshire.jpg'],
@@ -418,6 +418,70 @@ export const TIMELINE_SPATIAL_LAYERS: Readonly<Record<TimelineEraFilter, Timelin
       {
         landmarkId: 'bucknall-flint-mill',
         label: 'Flint Mill',
+        xPercent: 50,
+        yPercent: 64,
+        labelPlacement: 'left',
+      },
+      {
+        landmarkId: 'st-mary-the-virgin-church-bucknall',
+        label: 'Bucknall Village',
+        xPercent: 62,
+        yPercent: 66,
+        labelPlacement: 'right',
+      },
+    ],
+    mapHandoff: {
+      base: 'osm',
+      historic: 'nls-1inch',
+      opacity: 75,
+      wms: [],
+      showAerialViews: false,
+    },
+    mapHandoffByFile: {
+      'commons_1818_1819_greenwood_walker_staffordshire.jpg': {
+        historic: 'nls-1inch',
+        opacity: 75,
+      },
+    },
+  },
+  'Tudor & Stuart': {
+    era: 'Tudor & Stuart',
+    heading: 'Tudor & Stuart Dissolution, Water-Mills & Estates (1485–1714)',
+    mapFile: 'commons_1775_yates_north_staffordshire.jpg',
+    mapLabel: 'William Yates Map of North Staffordshire (1775)',
+    alternateMapFiles: ['commons_1818_1819_greenwood_walker_staffordshire.jpg'],
+    summary:
+      'Following the 1538 Dissolution of Hulton Abbey and 1543 Aston grant, Tudor and Stuart deeds document Bucknall water-mills, Trent Hay Farm, Houldin Farm, and Sneyd manorial estates.',
+    eraPlateFiles: [
+      'commons_1775_yates_north_staffordshire.jpg',
+      'commons_2017_hulton_abbey_5487625.jpg',
+      'pasttrack_1964_george_edwards_flint_mill_38984.jpg',
+    ],
+    landmarks: [
+      {
+        landmarkId: 'hulton-abbey-scheduled-monument',
+        label: 'Hulton Abbey',
+        xPercent: 64,
+        yPercent: 28,
+        labelPlacement: 'top',
+      },
+      {
+        landmarkId: 'abbey-farmhouse-abbey-hulton',
+        label: 'Abbey Farm',
+        xPercent: 56,
+        yPercent: 22,
+        labelPlacement: 'left',
+      },
+      {
+        landmarkId: 'trent-valley-abbey-hulton-1964',
+        label: 'Trent Valley',
+        xPercent: 54,
+        yPercent: 38,
+        labelPlacement: 'right',
+      },
+      {
+        landmarkId: 'bucknall-flint-mill',
+        label: 'Water-Mill',
         xPercent: 50,
         yPercent: 64,
         labelPlacement: 'left',
