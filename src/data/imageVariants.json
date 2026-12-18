@@ -606,6 +606,18 @@
       "thumbNative": "/images/optimized/commons_2006_berryhill_pithead_wheels_331953.thumb.cc19dca7.avif"
     }
   },
+  "commons_2006_bucknall_war_memorial_120594.jpg": {
+    "width": 640,
+    "height": 480,
+    "profile": "photo",
+    "full": "/images/optimized/commons_2006_bucknall_war_memorial_120594.full.69be6280.webp",
+    "thumbNative": "/images/optimized/commons_2006_bucknall_war_memorial_120594.thumb.ac5cc1fd.webp",
+    "w480": "/images/optimized/commons_2006_bucknall_war_memorial_120594.480w.05e8b241.webp",
+    "avif": {
+      "thumbNative": "/images/optimized/commons_2006_bucknall_war_memorial_120594.thumb.3ae2b969.avif",
+      "w480": "/images/optimized/commons_2006_bucknall_war_memorial_120594.480w.b949bac2.avif"
+    }
+  },
   "commons_2006_carmountside_cemetery_197894.jpg": {
     "width": 640,
     "height": 480,
@@ -640,6 +652,18 @@
     "avif": {
       "thumbNative": "/images/optimized/commons_2006_st_benedict_abbey_hulton_197901.thumb.34770c28.avif",
       "w480": "/images/optimized/commons_2006_st_benedict_abbey_hulton_197901.480w.ccbd44cd.avif"
+    }
+  },
+  "commons_2007_bucknall_hospital_339394.jpg": {
+    "width": 640,
+    "height": 421,
+    "profile": "photo",
+    "full": "/images/optimized/commons_2007_bucknall_hospital_339394.full.7988578e.webp",
+    "thumbNative": "/images/optimized/commons_2007_bucknall_hospital_339394.thumb.cde1ed7c.webp",
+    "w480": "/images/optimized/commons_2007_bucknall_hospital_339394.480w.d2ea7d02.webp",
+    "avif": {
+      "thumbNative": "/images/optimized/commons_2007_bucknall_hospital_339394.thumb.8c26267c.avif",
+      "w480": "/images/optimized/commons_2007_bucknall_hospital_339394.480w.d8647323.avif"
     }
   },
   "commons_2007_caldon_canal_abbey_hulton_591182.jpg": {
@@ -1250,6 +1274,63 @@
       "w1600": "/images/optimized/commons_2012_bucknall_hospital_4255253.1600w.6a04ae2b.avif"
     }
   },
+  "commons_2012_bucknall_hospital_4255269.jpg": {
+    "width": 2400,
+    "height": 1800,
+    "profile": "photo",
+    "full": "/images/optimized/commons_2012_bucknall_hospital_4255269.full.2104fefb.webp",
+    "w480": "/images/optimized/commons_2012_bucknall_hospital_4255269.480w.e1e372bc.webp",
+    "w640": "/images/optimized/commons_2012_bucknall_hospital_4255269.640w.a091ff19.webp",
+    "w800": "/images/optimized/commons_2012_bucknall_hospital_4255269.800w.3160774c.webp",
+    "w1200": "/images/optimized/commons_2012_bucknall_hospital_4255269.1200w.17dfbab2.webp",
+    "w1600": "/images/optimized/commons_2012_bucknall_hospital_4255269.1600w.88029ac6.webp",
+    "avif": {
+      "full": "/images/optimized/commons_2012_bucknall_hospital_4255269.full.27afb9ca.avif",
+      "w480": "/images/optimized/commons_2012_bucknall_hospital_4255269.480w.667a9fe5.avif",
+      "w640": "/images/optimized/commons_2012_bucknall_hospital_4255269.640w.a0dabef6.avif",
+      "w800": "/images/optimized/commons_2012_bucknall_hospital_4255269.800w.5f5b8cfa.avif",
+      "w1200": "/images/optimized/commons_2012_bucknall_hospital_4255269.1200w.64c66fb9.avif",
+      "w1600": "/images/optimized/commons_2012_bucknall_hospital_4255269.1600w.587e4ae1.avif"
+    }
+  },
+  "commons_2012_bucknall_hospital_4255275.jpg": {
+    "width": 2400,
+    "height": 1800,
+    "profile": "photo",
+    "full": "/images/optimized/commons_2012_bucknall_hospital_4255275.full.3568ec22.webp",
+    "w480": "/images/optimized/commons_2012_bucknall_hospital_4255275.480w.02dbab60.webp",
+    "w640": "/images/optimized/commons_2012_bucknall_hospital_4255275.640w.e362f0d3.webp",
+    "w800": "/images/optimized/commons_2012_bucknall_hospital_4255275.800w.b935d955.webp",
+    "w1200": "/images/optimized/commons_2012_bucknall_hospital_4255275.1200w.033b5220.webp",
+    "w1600": "/images/optimized/commons_2012_bucknall_hospital_4255275.1600w.c943409f.webp",
+    "avif": {
+      "full": "/images/optimized/commons_2012_bucknall_hospital_4255275.full.a57a5da1.avif",
+      "w480": "/images/optimized/commons_2012_bucknall_hospital_4255275.480w.5e364b55.avif",
+      "w640": "/images/optimized/commons_2012_bucknall_hospital_4255275.640w.0f8949e8.avif",
+      "w800": "/images/optimized/commons_2012_bucknall_hospital_4255275.800w.11317bb1.avif",
+      "w1200": "/images/optimized/commons_2012_bucknall_hospital_4255275.1200w.545f7b2b.avif",
+      "w1600": "/images/optimized/commons_2012_bucknall_hospital_4255275.1600w.57e84bbb.avif"
+    }
+  },
+  "commons_2012_bucknall_hospital_4255312.jpg": {
+    "width": 2400,
+    "height": 1800,
+    "profile": "photo",
+    "full": "/images/optimized/commons_2012_bucknall_hospital_4255312.full.5f333e4c.webp",
+    "w480": "/images/optimized/commons_2012_bucknall_hospital_4255312.480w.6800d4c4.webp",
+    "w640": "/images/optimized/commons_2012_bucknall_hospital_4255312.640w.183127b0.webp",
+    "w800": "/images/optimized/commons_2012_bucknall_hospital_4255312.800w.a752d790.webp",
+    "w1200": "/images/optimized/commons_2012_bucknall_hospital_4255312.1200w.79ea1d50.webp",
+    "w1600": "/images/optimized/commons_2012_bucknall_hospital_4255312.1600w.b6955c1c.webp",
+    "avif": {
+      "full": "/images/optimized/commons_2012_bucknall_hospital_4255312.full.b81a2777.avif",
+      "w480": "/images/optimized/commons_2012_bucknall_hospital_4255312.480w.dffeee35.avif",
+      "w640": "/images/optimized/commons_2012_bucknall_hospital_4255312.640w.f8883de2.avif",
+      "w800": "/images/optimized/commons_2012_bucknall_hospital_4255312.800w.51dd8d9f.avif",
+      "w1200": "/images/optimized/commons_2012_bucknall_hospital_4255312.1200w.0452f223.avif",
+      "w1600": "/images/optimized/commons_2012_bucknall_hospital_4255312.1600w.445062f7.avif"
+    }
+  },
   "commons_2012_bucknall_hospital_abbey_view_4255303.jpg": {
     "width": 2400,
     "height": 1800,
@@ -1791,6 +1872,18 @@
     "avif": {
       "thumbNative": "/images/optimized/commons_2015_bucknall_china_works_4535434.thumb.5a5ffafd.avif",
       "w480": "/images/optimized/commons_2015_bucknall_china_works_4535434.480w.54692f8c.avif"
+    }
+  },
+  "commons_2015_bucknall_hospital_wall_4397935.jpg": {
+    "width": 640,
+    "height": 419,
+    "profile": "photo",
+    "full": "/images/optimized/commons_2015_bucknall_hospital_wall_4397935.full.e303b062.webp",
+    "thumbNative": "/images/optimized/commons_2015_bucknall_hospital_wall_4397935.thumb.7b9f1d58.webp",
+    "w480": "/images/optimized/commons_2015_bucknall_hospital_wall_4397935.480w.e00d325e.webp",
+    "avif": {
+      "thumbNative": "/images/optimized/commons_2015_bucknall_hospital_wall_4397935.thumb.b6c0bd82.avif",
+      "w480": "/images/optimized/commons_2015_bucknall_hospital_wall_4397935.480w.44053988.avif"
     }
   },
   "commons_2015_caldon_canal_birches_head_6868687.jpg": {

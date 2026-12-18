@@ -400,7 +400,7 @@ describe('Wave 8 UI components', () => {
     ).toBeTruthy();
     await user.click(screen.getByRole('button', { name: /Filters & sort/i }));
     await user.click(screen.getByRole('button', { name: /1950s-1960s/i }));
-    expect(screen.getByText(/\d+ of 334 pictures/i)).toBeTruthy();
+    expect(screen.getByText(/\d+ of 340 pictures/i)).toBeTruthy();
 
     await user.click(screen.getByRole('button', { name: /All eras/i }));
     await user.click(screen.getByRole('button', { name: /Georeferenced only/i }));

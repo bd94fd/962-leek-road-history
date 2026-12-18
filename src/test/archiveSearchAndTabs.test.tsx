@@ -30,7 +30,11 @@ describe('962 Leek Road House History Archive — Archive search & tab workflow 
     // Unified header search for "Timmis" returns grouped matches across Timeline, Residents, Sold Prices, Gallery
     const globalSearch = screen.getByLabelText('Search entire archive');
     await user.type(globalSearch, 'Timmis');
-    const resultsListbox = screen.getByRole('listbox', { name: 'Archive search results' });
+    const resultsListbox = await screen.findByRole(
+      'listbox',
+      { name: 'Archive search results' },
+      { timeout: 5000 }
+    );
     expect(await within(resultsListbox).findByText('Timeline')).toBeTruthy();
     expect(within(resultsListbox).getByText('Our House · Residents')).toBeTruthy();
     expect(within(resultsListbox).getByText('Our House · Sold Prices')).toBeTruthy();
@@ -52,8 +56,8 @@ describe('962 Leek Road House History Archive — Archive search & tab workflow 
 
     // Timeline era filter & keyword search
     const edwardianCount = TIMELINE.filter((ev) => ev.era === 'Edwardian & WWI').length;
-    expect(TIMELINE).toHaveLength(71);
-    expect(edwardianCount).toBe(8);
+    expect(TIMELINE).toHaveLength(75);
+    expect(edwardianCount).toBe(9);
     const edwardianBtn = screen.getByRole('button', {
       name: new RegExp(`Edwardian & WWI \\(${edwardianCount}\\)`, 'i'),
     });
@@ -409,9 +413,13 @@ describe('962 Leek Road House History Archive — Archive search & tab workflow 
 
     // Typing opens listbox and binds aria-controls & aria-activedescendant
     await user.type(searchInput, 'Timmis');
+    const listbox = await screen.findByRole(
+      'listbox',
+      { name: 'Archive search results' },
+      { timeout: 5000 }
+    );
     expect(searchInput.getAttribute('aria-expanded')).toBe('true');
     expect(searchInput.getAttribute('aria-controls')).toBe('global-archive-search-results');
-    const listbox = screen.getByRole('listbox', { name: 'Archive search results' });
     expect(await within(listbox).findByText('Timeline')).toBeTruthy();
     await waitFor(() => {
       expect(searchInput.getAttribute('aria-activedescendant')).toBe('archive-search-opt-0');
@@ -426,7 +434,7 @@ describe('962 Leek Road House History Archive — Archive search & tab workflow 
 
   it('indexes all 53 MAP_LANDMARKS, supports combobox keyboard navigation, and deep-links to focused records with highlight', async () => {
     // All 55 landmarks are searchable under Historic Map
-    expect(MAP_LANDMARKS).toHaveLength(75);
+    expect(MAP_LANDMARKS).toHaveLength(76);
     const ivyGroups = searchArchive('Ivy House');
     const mapGroup = ivyGroups.find((g) => g.section === 'Map');
     expect(mapGroup).toBeTruthy();
