@@ -111,6 +111,7 @@ import {
 import {
   matchesBoreholeQuery,
   matchesLandmarkQuery,
+  matchesQueryText,
   matchesStatutoryHeritageQuery,
   normalizeQuery,
 } from '../utils/searchPredicates';
@@ -968,6 +969,43 @@ function HistoricMapTab({
     [isPrinting, q]
   );
 
+  const matchingHistoricOverlays = useMemo(() => {
+    if (!q) return [];
+    return HISTORIC_OVERLAYS.filter((layer) =>
+      matchesQueryText([layer.label, layer.shortLabel, layer.era, layer.attribution].join(' '), q)
+    );
+  }, [q]);
+
+  const matchingWmsOverlays = useMemo(() => {
+    if (!q) return [];
+    return GEOLOGY_WMS_OVERLAYS.filter((layer) =>
+      matchesQueryText(
+        [layer.label, layer.shortLabel, layer.description, layer.attribution].join(' '),
+        q
+      )
+    );
+  }, [q]);
+
+  const matchingAerialViews = useMemo(() => {
+    if (!q) return [];
+    return HISTORIC_AERIAL_VIEWS.filter((view) =>
+      matchesQueryText([view.title, view.archiveRef, view.year, view.viewDirection].join(' '), q)
+    );
+  }, [q]);
+
+  const matchingLocalPlates = useMemo(() => {
+    if (!q) return [];
+    return Object.values(LOCAL_MAP_PLATES).filter((plate) =>
+      matchesQueryText([plate.label, plate.layerId, plate.imageFile].join(' '), q)
+    );
+  }, [q]);
+
+  const totalMatchingLayersAndPlates =
+    matchingHistoricOverlays.length +
+    matchingWmsOverlays.length +
+    matchingAerialViews.length +
+    matchingLocalPlates.length;
+
   const selectedLandmark = useMemo(() => {
     return (
       filteredLandmarks.find((l) => l.id === selectedId) ??
@@ -1334,6 +1372,9 @@ function HistoricMapTab({
 
   // Reactively apply external initialMapParams updates (e.g. Global Search tour hits, browser Back/Forward)
   const inboundSyncMountedRef = useRef(false);
+  const hadExplicitCoordsRef = useRef<boolean>(
+    initialMapParams?.lat != null && initialMapParams?.lon != null
+  );
   useEffect(() => {
     if (!inboundSyncMountedRef.current) {
       inboundSyncMountedRef.current = true;
@@ -1401,6 +1442,7 @@ function HistoricMapTab({
     }
 
     if (initialMapParams?.lat != null && initialMapParams?.lon != null) {
+      hadExplicitCoordsRef.current = true;
       const nextLat = Number(initialMapParams.lat.toFixed(5));
       const nextLon = Number(initialMapParams.lon.toFixed(5));
       const nextZoom = initialMapParams.zoom ?? CORRIDOR_CENTER.zoom;
@@ -1408,6 +1450,19 @@ function HistoricMapTab({
       const map = mapInstanceRef.current;
       if (map && typeof map.setView === 'function') {
         map.setView([nextLat, nextLon], nextZoom, { animate: false });
+      }
+    } else if (hadExplicitCoordsRef.current) {
+      hadExplicitCoordsRef.current = false;
+      setMapViewport({
+        lat: CORRIDOR_CENTER.lat,
+        lon: CORRIDOR_CENTER.lon,
+        zoom: CORRIDOR_CENTER.zoom,
+      });
+      const map = mapInstanceRef.current;
+      if (map && typeof map.setView === 'function') {
+        map.setView([CORRIDOR_CENTER.lat, CORRIDOR_CENTER.lon], CORRIDOR_CENTER.zoom, {
+          animate: false,
+        });
       }
     }
   }, [initialMapParams, serializeMapParamsKey, applyTourStop]);
@@ -5318,7 +5373,114 @@ function HistoricMapTab({
           </div>
         )}
 
-        {filteredLandmarks.length === 0 && !parsedCoordinateQuery ? (
+        {q && totalMatchingLayersAndPlates > 0 && (
+          <div
+            data-testid="map-matching-layers"
+            className="print-hidden rounded-xl bg-paper-bg border border-control-border p-3.5 space-y-2.5"
+          >
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <p className="text-xs font-semibold uppercase tracking-wider text-blue-brick">
+                Matching Map Layers, Aerial Viewpoints &amp; Local Plates (
+                {totalMatchingLayersAndPlates})
+              </p>
+              <span className="text-[11px] font-mono-ref text-ink-secondary">
+                Click any match to activate on the map
+              </span>
+            </div>
+            <div className="flex flex-wrap gap-1.5">
+              {matchingHistoricOverlays.map((layer) => {
+                const active = historicLayerId === layer.id;
+                return (
+                  <button
+                    key={`hist-${layer.id}`}
+                    type="button"
+                    onClick={() => {
+                      setHistoricLayerId(layer.id);
+                      setHistoricOpacity((prev) => Math.max(prev, 70));
+                    }}
+                    className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 min-h-[34px] rounded-lg border text-xs font-medium cursor-pointer transition-colors ${
+                      active
+                        ? 'bg-blue-brick text-white border-blue-brick'
+                        : 'bg-white text-ink-primary border-control-border hover:bg-surface-muted'
+                    }`}
+                  >
+                    <Layers className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                    <span>{layer.label}</span>
+                  </button>
+                );
+              })}
+              {matchingWmsOverlays.map((layer) => {
+                const active = activeWmsIds.includes(layer.id);
+                return (
+                  <button
+                    key={`wms-${layer.id}`}
+                    type="button"
+                    onClick={() => {
+                      setActiveWmsIds((prev) =>
+                        prev.includes(layer.id) ? prev : [...prev, layer.id]
+                      );
+                    }}
+                    className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 min-h-[34px] rounded-lg border text-xs font-medium cursor-pointer transition-colors ${
+                      active
+                        ? 'bg-blue-brick text-white border-blue-brick'
+                        : 'bg-white text-ink-primary border-control-border hover:bg-surface-muted'
+                    }`}
+                  >
+                    <Pickaxe className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                    <span>{layer.label}</span>
+                  </button>
+                );
+              })}
+              {matchingAerialViews.map((view) => (
+                <button
+                  key={`aerial-${view.id}`}
+                  type="button"
+                  onClick={() => {
+                    setShowAerialViews(true);
+                    const map = mapInstanceRef.current;
+                    if (map && typeof map.setView === 'function') {
+                      map.setView([view.lat, view.lon], Math.max(mapZoom, 15));
+                    }
+                    const plate = GALLERY_BY_FILE.get(view.imageFile);
+                    if (plate) {
+                      onSelectImage(plate, [plate]);
+                    }
+                  }}
+                  className="inline-flex items-center gap-1.5 px-2.5 py-1.5 min-h-[34px] rounded-lg border border-control-border bg-white text-ink-primary hover:bg-surface-muted text-xs font-medium cursor-pointer transition-colors"
+                >
+                  <Camera
+                    className="w-3.5 h-3.5 shrink-0 text-potteries-brick"
+                    aria-hidden="true"
+                  />
+                  <span>
+                    {view.archiveRef} ({view.year}) — {view.title}
+                  </span>
+                </button>
+              ))}
+              {matchingLocalPlates.map((plate) => (
+                <button
+                  key={`plate-${plate.layerId}`}
+                  type="button"
+                  onClick={() => {
+                    setTileMode('local');
+                    if (plate.layerId !== 'osm' && plate.layerId !== 'esri-aerial') {
+                      setHistoricLayerId(plate.layerId);
+                      setHistoricOpacity((prev) => Math.max(prev, 80));
+                    }
+                  }}
+                  className="inline-flex items-center gap-1.5 px-2.5 py-1.5 min-h-[34px] rounded-lg border border-control-border bg-white text-ink-primary hover:bg-surface-muted text-xs font-medium cursor-pointer transition-colors"
+                >
+                  <ImageIcon className="w-3.5 h-3.5 shrink-0 text-blue-brick" aria-hidden="true" />
+                  <span>{plate.label}</span>
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {filteredLandmarks.length === 0 &&
+        !parsedCoordinateQuery &&
+        totalMatchingLayersAndPlates === 0 ? (
           <EmptyFilterState
             message="No corridor landmarks match your current search or filter."
             resetLabel="Reset filters"
@@ -5330,7 +5492,7 @@ function HistoricMapTab({
               }
             }}
           />
-        ) : (
+        ) : filteredLandmarks.length > 0 ? (
           <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
             {filteredLandmarks.map((landmark) => {
               const active = landmark.id === selectedLandmark.id;
@@ -5371,7 +5533,7 @@ function HistoricMapTab({
               );
             })}
           </ul>
-        )}
+        ) : null}
       </section>
 
       {/* BGS Onshore Boreholes (19) & Statutory Heritage (6) Reference Panel */}

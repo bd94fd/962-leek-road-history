@@ -15,6 +15,7 @@ import { AudioTourMiniPlayer } from './components/AudioTourMiniPlayer';
 import ExploreTab from './components/ExploreTab';
 import { OfflineStatusBanner } from './components/OfflineStatusBanner';
 import { PrintModeContext } from './components/PrintModeContext';
+import { SourceNavigationContext } from './components/SourceNavigationContext';
 import { TabErrorBoundary } from './components/TabErrorBoundary';
 import { AudioTourProvider } from './contexts/AudioTourContext';
 import { GALLERY_COUNT, SOURCES_COUNT } from './data/landingData';
@@ -31,6 +32,8 @@ import {
   buildHashState,
   getHouseSubTab,
   getPrimaryNavId,
+  type HashChecklistQueue,
+  type HashChecklistStatus,
   type HashDiagnostic,
   type HashEra,
   type HashGalleryEra,
@@ -38,6 +41,10 @@ import {
   type HashGalleryViewMode,
   type HashImageCompareMode,
   type HashLicenceTier,
+  type HashPriceSort,
+  type HashResidentEra,
+  type HashSortDir,
+  type HashSourceTier,
   type HashTimelineEra,
   type HashWalkProximity,
   type HouseSubTabId,
@@ -190,6 +197,8 @@ function describeHashDiagnostics(diagnostics: HashDiagnostic[]): string {
       return 'That photograph could not be found in the archive. Showing the Pictures gallery instead.';
     case 'invalid_compare':
       return 'That Then & Now comparison could not be found. Showing the Pictures gallery instead.';
+    case 'invalid_compare_param':
+      return 'Some comparison settings in the link were not recognised and have been reset to defaults.';
     case 'invalid_era':
       return `That era filter (“${first.rawValue}”) was not recognised, so all eras are shown.`;
     case 'invalid_map_param':
@@ -266,6 +275,18 @@ interface CanonicalUrlState {
   geo: boolean;
   decade: string | null;
   source: string | null;
+  gallerySaved: boolean;
+  sourceTier: HashSourceTier;
+  sourceRepo: string | null;
+  sourceSaved: boolean;
+  sourcePage: number;
+  checklistStatus: HashChecklistStatus;
+  checklistQueue: HashChecklistQueue;
+  checklistParish: string | null;
+  checklistRepo: string | null;
+  residentEra: HashResidentEra;
+  priceSort: HashPriceSort;
+  priceDir: HashSortDir;
   map: MapUrlParams;
 }
 
@@ -292,6 +313,18 @@ function normalizeUrlState(parsed: ArchiveUrlState): CanonicalUrlState {
     geo: Boolean(parsed.geo),
     decade: parsed.decade ?? null,
     source: parsed.source ?? null,
+    gallerySaved: Boolean(parsed.gallerySaved),
+    sourceTier: parsed.sourceTier ?? 'all',
+    sourceRepo: parsed.sourceRepo ?? null,
+    sourceSaved: Boolean(parsed.sourceSaved),
+    sourcePage: parsed.sourcePage ?? 1,
+    checklistStatus: parsed.checklistStatus ?? 'all',
+    checklistQueue: parsed.checklistQueue ?? 'all',
+    checklistParish: parsed.checklistParish ?? null,
+    checklistRepo: parsed.checklistRepo ?? null,
+    residentEra: parsed.residentEra ?? 'all',
+    priceSort: parsed.priceSort ?? 'house',
+    priceDir: parsed.priceDir ?? 'asc',
     map: parsed.map ?? {},
   };
 }
@@ -342,6 +375,18 @@ export default function App() {
     geo: galleryGeoOnly,
     decade: galleryDecade,
     source: gallerySource,
+    gallerySaved,
+    sourceTier,
+    sourceRepo,
+    sourceSaved,
+    sourcePage,
+    checklistStatus,
+    checklistQueue,
+    checklistParish,
+    checklistRepo,
+    residentEra,
+    priceSort,
+    priceDir,
     era: rawEra,
     trail: exploreTrail,
     walk: exploreWalk,
@@ -357,6 +402,8 @@ export default function App() {
   useEffect(() => {
     if (sharedColParam) {
       setCollectionDrawerOpen(true);
+    } else {
+      setCollectionDrawerOpen(false);
     }
   }, [sharedColParam]);
   const timelineEra: HashTimelineEra = isHashTimelineEra(rawEra) ? rawEra : 'All';
@@ -1019,6 +1066,7 @@ export default function App() {
       setHasNavigatedTab(true);
       setAutoStartMapTour(false);
       setRouteNotice(null);
+      setCollectionDrawerOpen(false);
       commitUrlState(
         {
           tab: resolvedTab,
@@ -1026,6 +1074,7 @@ export default function App() {
           story: storyReaderIdRef.current,
           item: null,
           q: null,
+          col: null,
           ...(resolvedTab === 'gallery' ? { compare: null } : {}),
         },
         'push'
@@ -1253,10 +1302,14 @@ export default function App() {
           {
             tab: 'gallery',
             compare: hit.comparePairId,
+            cmode: 'wipe',
+            cb: 0,
+            ca: 0,
             img: null,
             story: null,
             item: null,
             q: null,
+            col: null,
           },
           'push'
         );
@@ -1420,12 +1473,29 @@ export default function App() {
           img: null,
           item: null,
           q: trimmed,
+          col: null,
           compare: null,
+          cmode: 'wipe',
+          cb: 0,
+          ca: 0,
+          gview: 'grid',
           cat: 'All',
           lic: 'All',
           geo: false,
           decade: null,
           source: null,
+          gallerySaved: false,
+          sourceTier: 'all',
+          sourceRepo: null,
+          sourceSaved: false,
+          sourcePage: 1,
+          checklistStatus: 'all',
+          checklistQueue: 'all',
+          checklistParish: null,
+          checklistRepo: null,
+          residentEra: 'all',
+          priceSort: 'house',
+          priceDir: 'asc',
           era: 'All',
           trail: null,
           walk: 'all',
@@ -1567,6 +1637,41 @@ export default function App() {
     [lightboxState, commitUrlState]
   );
 
+  const handleSwitchGalleryViewMode = useCallback(
+    (gview: HashGalleryViewMode) => {
+      commitUrlState(
+        {
+          compare: null,
+          cmode: 'wipe',
+          cb: 0,
+          ca: 0,
+          gview,
+          img: lightboxState?.item.file ?? null,
+        },
+        'push'
+      );
+    },
+    [lightboxState, commitUrlState]
+  );
+
+  const handleCloseCollectionDrawer = useCallback(() => {
+    setCollectionDrawerOpen(false);
+    if (urlStateRef.current.col) {
+      commitUrlState({ col: null }, 'replace');
+    }
+  }, [commitUrlState]);
+
+  const handleInvalidSharedCol = useCallback(() => {
+    setCollectionDrawerOpen(false);
+    if (urlStateRef.current.col) {
+      commitUrlState({ col: null }, 'replace');
+    }
+    setRouteNotice({
+      message:
+        'That shared collection link could not be loaded or contained no recognised archive items.',
+    });
+  }, [commitUrlState]);
+
   const handleDismissSharedCollectionPreview = useCallback(() => {
     commitUrlState({ col: null }, 'replace');
   }, [commitUrlState]);
@@ -1574,6 +1679,7 @@ export default function App() {
   const handleJumpToSavedSource = useCallback(
     (sourceId: string) => {
       setHasNavigatedTab(true);
+      setCollectionDrawerOpen(false);
       setFocusRequestNonce((n) => n + 1);
       commitUrlState(
         {
@@ -1582,6 +1688,7 @@ export default function App() {
           img: null,
           story: null,
           q: null,
+          col: null,
         },
         'push'
       );
@@ -1592,6 +1699,7 @@ export default function App() {
   const handleJumpToCompare = useCallback(
     (pairId: string) => {
       setHasNavigatedTab(true);
+      setCollectionDrawerOpen(false);
       storyReaderIdRef.current = null;
       setStoryReaderState(null);
       commitUrlState(
@@ -1605,9 +1713,93 @@ export default function App() {
           story: null,
           item: null,
           q: null,
+          col: null,
         },
         'push'
       );
+    },
+    [commitUrlState]
+  );
+
+  const handleGallerySavedOnlyChange = useCallback(
+    (saved: boolean) => {
+      commitUrlState(
+        {
+          gallerySaved: saved,
+          img: lightboxState?.item.file ?? null,
+        },
+        'replace'
+      );
+    },
+    [lightboxState, commitUrlState]
+  );
+
+  const handleSourceTierChange = useCallback(
+    (tier: HashSourceTier) => {
+      commitUrlState({ sourceTier: tier, sourcePage: 1 }, 'replace');
+    },
+    [commitUrlState]
+  );
+
+  const handleSourceRepoChange = useCallback(
+    (repo: string | null) => {
+      commitUrlState({ sourceRepo: repo, sourcePage: 1 }, 'replace');
+    },
+    [commitUrlState]
+  );
+
+  const handleSourceSavedChange = useCallback(
+    (saved: boolean) => {
+      commitUrlState({ sourceSaved: saved, sourcePage: 1 }, 'replace');
+    },
+    [commitUrlState]
+  );
+
+  const handleSourcePageChange = useCallback(
+    (page: number) => {
+      commitUrlState({ sourcePage: Math.max(1, Math.floor(page)) }, 'replace');
+    },
+    [commitUrlState]
+  );
+
+  const handleChecklistStatusChange = useCallback(
+    (status: HashChecklistStatus) => {
+      commitUrlState({ checklistStatus: status }, 'replace');
+    },
+    [commitUrlState]
+  );
+
+  const handleChecklistQueueChange = useCallback(
+    (queue: HashChecklistQueue) => {
+      commitUrlState({ checklistQueue: queue }, 'replace');
+    },
+    [commitUrlState]
+  );
+
+  const handleChecklistParishChange = useCallback(
+    (parish: string | null) => {
+      commitUrlState({ checklistParish: parish }, 'replace');
+    },
+    [commitUrlState]
+  );
+
+  const handleChecklistRepoChange = useCallback(
+    (repo: string | null) => {
+      commitUrlState({ checklistRepo: repo }, 'replace');
+    },
+    [commitUrlState]
+  );
+
+  const handleResidentEraChange = useCallback(
+    (era: HashResidentEra) => {
+      commitUrlState({ residentEra: era }, 'replace');
+    },
+    [commitUrlState]
+  );
+
+  const handlePriceSortChange = useCallback(
+    (key: HashPriceSort, dir: HashSortDir) => {
+      commitUrlState({ priceSort: key, priceDir: dir }, 'replace');
     },
     [commitUrlState]
   );
@@ -1711,6 +1903,7 @@ export default function App() {
         geo: false,
         decade: null,
         source: null,
+        gallerySaved: false,
         sort: 'archive',
         img: lightboxState?.item.file ?? null,
       },
@@ -1803,6 +1996,91 @@ export default function App() {
       );
     },
     [commitUrlState]
+  );
+
+  const handleJumpToSavedPlate = useCallback(
+    (item: GalleryItem, items?: GalleryItem[]) => {
+      deepLinkRequestRef.current += 1;
+      lightboxFileRef.current = item.file;
+      setCollectionDrawerOpen(false);
+      setRouteNotice(null);
+      setLightboxState({ item, items });
+      commitUrlState(
+        {
+          img: item.file,
+          story: storyReaderIdRef.current,
+          col: null,
+        },
+        'push'
+      );
+    },
+    [commitUrlState]
+  );
+
+  const handleNavigateFromSources = useCallback(
+    (target: {
+      tab: TabId;
+      item?: string | null;
+      storyId?: string | null;
+      img?: string | null;
+    }) => {
+      setHasNavigatedTab(true);
+      setAutoStartMapTour(false);
+      if (target.storyId) {
+        const resolved = resolveStoryIdsForHash(target.storyId);
+        if (resolved) {
+          storyReaderIdRef.current = resolved.storyId;
+          setStoryReaderState(resolved);
+          commitUrlState(
+            {
+              tab: 'explore',
+              story: resolved.storyId,
+              img: null,
+              item: null,
+              q: null,
+              col: null,
+            },
+            'push'
+          );
+          return;
+        }
+      }
+      if (target.img) {
+        const imgFile = target.img;
+        import('./data/galleryData')
+          .then(({ GALLERY_BY_FILE }) => {
+            const found = GALLERY_BY_FILE.get(imgFile);
+            if (found) {
+              openLightbox(found, [found]);
+            }
+          })
+          .catch(() => {});
+        return;
+      }
+      setFocusRequestNonce((n) => n + 1);
+      commitUrlState(
+        {
+          tab: target.tab,
+          item: target.item ?? null,
+          img: null,
+          story: null,
+          q: null,
+          col: null,
+          ...(target.tab === 'map'
+            ? {
+                map: {
+                  ...urlStateRef.current.map,
+                  trail: null,
+                  tour: null,
+                  tourStep: null,
+                },
+              }
+            : {}),
+        },
+        'push'
+      );
+    },
+    [commitUrlState, openLightbox]
   );
 
   const openSearchGalleryItem = useCallback(
@@ -1967,6 +2245,9 @@ export default function App() {
             onQueryChange={handleSectionQueryChange}
             onClearFocus={handleClearFocus}
             onReturnToSearch={handleReturnToSearch}
+            eraFilter={residentEra}
+            onEraFilterChange={handleResidentEraChange}
+            onInspectHouse={handleInspectHouseFromPrices}
           />
         )}
         {activeTab === 'prices' && (
@@ -1978,6 +2259,9 @@ export default function App() {
             onClearFocus={handleClearFocus}
             onReturnToSearch={handleReturnToSearch}
             onInspectHouse={handleInspectHouseFromPrices}
+            sortKey={priceSort}
+            sortDir={priceDir}
+            onSortChange={handlePriceSortChange}
           />
         )}
         {activeTab === 'checklist' && (
@@ -1988,6 +2272,14 @@ export default function App() {
             onQueryChange={handleSectionQueryChange}
             onClearFocus={handleClearFocus}
             onReturnToSearch={handleReturnToSearch}
+            statusFilter={checklistStatus}
+            onStatusFilterChange={handleChecklistStatusChange}
+            queueTypeFilter={checklistQueue}
+            onQueueTypeFilterChange={handleChecklistQueueChange}
+            parishFilter={checklistParish}
+            onParishFilterChange={handleChecklistParishChange}
+            repoFilter={checklistRepo}
+            onRepoFilterChange={handleChecklistRepoChange}
           />
         )}
         {activeTab === 'sources' && (
@@ -1998,6 +2290,15 @@ export default function App() {
             onQueryChange={handleSectionQueryChange}
             onClearFocus={handleClearFocus}
             onReturnToSearch={handleReturnToSearch}
+            tierFilter={sourceTier}
+            onTierFilterChange={handleSourceTierChange}
+            repositoryFilter={sourceRepo}
+            onRepositoryFilterChange={handleSourceRepoChange}
+            savedOnly={sourceSaved}
+            onSavedOnlyChange={handleSourceSavedChange}
+            currentPage={sourcePage}
+            onPageChange={handleSourcePageChange}
+            onNavigateTab={handleNavigateFromSources}
           />
         )}
       </Suspense>
@@ -2008,590 +2309,602 @@ export default function App() {
 
   return (
     <AudioTourProvider>
-      <PrintModeContext value={isPrinting}>
-        <div
-          id="top"
-          ref={topRef}
-          tabIndex={-1}
-          className="min-h-screen bg-paper-bg text-ink-primary flex flex-col overflow-x-clip focus:outline-none"
-        >
-          {/* Skip to Main Content Link */}
-          {/* biome-ignore lint/a11y/useValidAnchor: in-page landmark link prevents hash overwrite while preserving semantic anchor navigation */}
-          <a
-            href="#main-content"
-            onClick={handleSkipToMain}
-            className="print-hidden sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2.5 focus:rounded-lg focus:bg-blue-brick focus:text-white focus:text-sm focus:font-semibold focus:shadow-floating"
-          >
-            Skip to main content
-          </a>
-
-          {/* Sleek Editorial Masthead */}
-          <header className="relative z-40 border-b border-border-hairline bg-white/95 backdrop-blur-sm">
-            <div className="max-w-[1200px] mx-auto px-3.5 sm:px-6 lg:px-8 py-2.5 sm:py-3.5">
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <div className="min-w-0 flex-1">
-                  <p className="text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-potteries-brick truncate">
-                    Local History on Foot · Stoke-on-Trent
-                  </p>
-                  <h1 className="text-lg sm:text-2xl font-bold tracking-tight text-ink-primary leading-tight truncate">
-                    Bucknall &amp; the Caldon Canal
-                  </h1>
-                </div>
-
-                {/* Compact Saved Collection Tray Trigger + Mobile Search Trigger */}
-                <div className="flex items-center gap-1.5 shrink-0 md:order-3">
-                  <button
-                    type="button"
-                    data-testid="saved-collection-trigger"
-                    aria-expanded={collectionDrawerOpen}
-                    aria-label={`Open saved collection (${savedCollectionCount} saved)`}
-                    onClick={() => setCollectionDrawerOpen(true)}
-                    className={`print-hidden inline-flex items-center justify-center gap-1.5 px-3 min-w-[44px] min-h-[44px] md:min-h-[38px] rounded-full border text-xs font-semibold tabular-nums transition-colors cursor-pointer ${
-                      savedCollectionCount > 0 || sharedColParam
-                        ? 'bg-potteries-brick text-white border-potteries-brick hover:bg-potteries-brick-hover'
-                        : 'bg-paper-bg text-ink-primary border-control-border hover:bg-surface-muted'
-                    }`}
-                  >
-                    <Bookmark className="w-4 h-4 shrink-0" aria-hidden="true" />
-                    <span className="hidden sm:inline">Saved</span>
-                    <span
-                      data-testid="saved-collection-badge"
-                      className={`inline-flex items-center justify-center min-w-[20px] h-[20px] px-1.5 rounded-full text-[11px] tabular-nums font-semibold ${
-                        savedCollectionCount > 0 || sharedColParam
-                          ? 'bg-white/20 text-white'
-                          : 'bg-surface-muted text-ink-secondary'
-                      }`}
-                    >
-                      {savedCollectionCount}
-                    </span>
-                  </button>
-
-                  <button
-                    ref={mobileSearchToggleRef}
-                    type="button"
-                    onClick={() => {
-                      setMobileSearchOpen((prev) => {
-                        const next = !prev;
-                        if (next) {
-                          setSearchFocusTrigger((n) => n + 1);
-                        }
-                        return next;
-                      });
-                    }}
-                    aria-expanded={mobileSearchOpen}
-                    aria-controls="mobile-archive-search-panel"
-                    aria-label={mobileSearchOpen ? 'Hide archive search' : 'Open archive search'}
-                    className="md:hidden print-hidden inline-flex items-center justify-center min-w-[44px] min-h-[44px] rounded-full bg-paper-bg text-ink-primary border border-control-border hover:bg-surface-muted transition-colors cursor-pointer"
-                  >
-                    {mobileSearchOpen ? (
-                      <X className="w-4 h-4" aria-hidden="true" />
-                    ) : (
-                      <Search className="w-4 h-4" aria-hidden="true" />
-                    )}
-                  </button>
-                </div>
-
-                {/* Single-instance Archive Search: inline on desktop, collapsible full-width row on mobile */}
-                <div
-                  id="mobile-archive-search-panel"
-                  className={
-                    mobileSearchOpen
-                      ? 'print-hidden w-full pt-1 md:pt-0 md:w-auto md:order-2'
-                      : 'print-hidden hidden md:block md:order-2'
-                  }
-                >
-                  <ArchiveSearch
-                    onSelectHit={handleSelectSearchHit}
-                    onViewAllInSection={handleViewAllInSection}
-                    onSelectGalleryItem={openSearchGalleryItem}
-                    isMobileOpen={mobileSearchOpen}
-                    focusTrigger={searchFocusTrigger}
-                    onRequestCloseMobile={handleCloseMobileSearch}
-                  />
-                </div>
-              </div>
-            </div>
-          </header>
-
-          {/* Streamlined Sticky Top Navigation Bar (Desktop & Tablet >= md) */}
+      <SourceNavigationContext value={handleJumpToSavedSource}>
+        <PrintModeContext value={isPrinting}>
           <div
-            ref={stickyNavRef}
-            className="print-hidden hidden md:block sticky top-0 z-30 border-b border-surface-divider bg-white/95 backdrop-blur-md"
-          >
-            <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 relative">
-              <nav
-                ref={navRef}
-                aria-label="Archive sections"
-                className="no-scrollbar overflow-x-auto py-1.5"
-              >
-                <AccessibleTabList
-                  items={PRIMARY_TABS}
-                  activeId={activePrimaryNav}
-                  onSelect={handleSelectTab}
-                  ariaLabel="Archive sections"
-                  idPrefix="tab-"
-                  panelIdPrefix="panel-"
-                  tabRefs={primaryTabRefs}
-                  className="flex items-center gap-2 w-max md:w-full"
-                  getTabClassName={(active) =>
-                    `inline-flex items-center gap-2 shrink-0 min-h-[44px] px-4 py-2 rounded-full text-sm font-medium whitespace-nowrap transition-colors cursor-pointer ${
-                      active
-                        ? 'bg-potteries-brick text-white shadow-card'
-                        : 'bg-paper-bg/85 text-ink-secondary border border-control-border hover:bg-surface-muted hover:text-ink-primary'
-                    }`
-                  }
-                  renderTabContent={(item) => {
-                    const fullItem = PRIMARY_TABS.find((t) => t.id === item.id);
-                    const Icon = fullItem?.icon ?? Compass;
-                    return (
-                      <>
-                        <Icon className="w-4 h-4 shrink-0" aria-hidden="true" />
-                        <span>{item.label}</span>
-                      </>
-                    );
-                  }}
-                />
-              </nav>
-            </div>
-          </div>
-
-          {/* Main Content Landmark */}
-          <main
-            id="main-content"
-            ref={mainRef}
+            id="top"
+            ref={topRef}
             tabIndex={-1}
-            className="flex-1 w-full max-w-[1200px] mx-auto px-3.5 sm:px-6 lg:px-8 py-5 sm:py-7 pb-24 md:pb-8 space-y-6 focus:outline-none"
+            className="min-h-screen bg-paper-bg text-ink-primary flex flex-col overflow-x-clip focus:outline-none"
           >
-            {!isPrinting && !isOnline && <OfflineStatusBanner />}
-            {!isPrinting && printError && (
-              <div
-                role="alert"
-                data-testid="print-error-banner"
-                className="print-hidden bg-paper-bg border border-[#E6B8AF] rounded-xl px-4 py-3 flex flex-wrap items-center justify-between gap-3 text-sm text-ink-primary"
-              >
-                <p className="font-medium text-potteries-brick-hover">{printError.message}</p>
-                <div className="flex items-center gap-2 shrink-0">
-                  <button
-                    type="button"
-                    onClick={printError.retry}
-                    className="inline-flex items-center px-3 py-1.5 min-h-[34px] rounded-lg text-xs font-semibold bg-potteries-brick text-white hover:bg-potteries-brick-hover cursor-pointer"
-                  >
-                    Retry print
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setPrintError(null)}
-                    className="inline-flex items-center px-3 py-1.5 min-h-[34px] rounded-lg text-xs font-semibold bg-white text-ink-secondary border border-control-border hover:bg-paper-bg cursor-pointer"
-                  >
-                    Dismiss
-                  </button>
-                </div>
-              </div>
-            )}
+            {/* Skip to Main Content Link */}
+            {/* biome-ignore lint/a11y/useValidAnchor: in-page landmark link prevents hash overwrite while preserving semantic anchor navigation */}
+            <a
+              href="#main-content"
+              onClick={handleSkipToMain}
+              className="print-hidden sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2.5 focus:rounded-lg focus:bg-blue-brick focus:text-white focus:text-sm focus:font-semibold focus:shadow-floating"
+            >
+              Skip to main content
+            </a>
 
-            {!isPrinting && routeNotice && (
-              <div
-                role="status"
-                aria-live="polite"
-                data-testid="route-notice-banner"
-                className="print-hidden bg-paper-bg border border-border-hairline rounded-xl px-4 py-3 flex flex-wrap items-center justify-between gap-3 text-sm text-ink-primary"
-              >
-                <p className="text-blue-brick">{routeNotice.message}</p>
-                <div className="flex items-center gap-2 shrink-0">
-                  {routeNotice.actionLabel && routeNotice.actionTab && (
+            {/* Sleek Editorial Masthead */}
+            <header className="relative z-40 border-b border-border-hairline bg-white/95 backdrop-blur-sm">
+              <div className="max-w-[1200px] mx-auto px-3.5 sm:px-6 lg:px-8 py-2.5 sm:py-3.5">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="min-w-0 flex-1">
+                    <p className="text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-potteries-brick truncate">
+                      Local History on Foot · Stoke-on-Trent
+                    </p>
+                    <h1 className="text-lg sm:text-2xl font-bold tracking-tight text-ink-primary leading-tight truncate">
+                      Bucknall &amp; the Caldon Canal
+                    </h1>
+                  </div>
+
+                  {/* Compact Saved Collection Tray Trigger + Mobile Search Trigger */}
+                  <div className="flex items-center gap-1.5 shrink-0 md:order-3">
                     <button
                       type="button"
-                      onClick={() => {
-                        const target = routeNotice.actionTab;
-                        if (target) handleSelectTab(target);
-                      }}
-                      className="inline-flex items-center px-3 py-1.5 min-h-[34px] rounded-lg text-xs font-semibold bg-blue-brick text-white hover:bg-blue-brick-hover cursor-pointer"
+                      data-testid="saved-collection-trigger"
+                      aria-expanded={collectionDrawerOpen}
+                      aria-label={`Open saved collection (${savedCollectionCount} saved)`}
+                      onClick={() => setCollectionDrawerOpen(true)}
+                      className={`print-hidden inline-flex items-center justify-center gap-1.5 px-3 min-w-[44px] min-h-[44px] md:min-h-[38px] rounded-full border text-xs font-semibold tabular-nums transition-colors cursor-pointer ${
+                        savedCollectionCount > 0 || sharedColParam
+                          ? 'bg-potteries-brick text-white border-potteries-brick hover:bg-potteries-brick-hover'
+                          : 'bg-paper-bg text-ink-primary border-control-border hover:bg-surface-muted'
+                      }`}
                     >
-                      {routeNotice.actionLabel}
+                      <Bookmark className="w-4 h-4 shrink-0" aria-hidden="true" />
+                      <span className="hidden sm:inline">Saved</span>
+                      <span
+                        data-testid="saved-collection-badge"
+                        className={`inline-flex items-center justify-center min-w-[20px] h-[20px] px-1.5 rounded-full text-[11px] tabular-nums font-semibold ${
+                          savedCollectionCount > 0 || sharedColParam
+                            ? 'bg-white/20 text-white'
+                            : 'bg-surface-muted text-ink-secondary'
+                        }`}
+                      >
+                        {savedCollectionCount}
+                      </span>
                     </button>
-                  )}
-                  <button
-                    type="button"
-                    onClick={() => setRouteNotice(null)}
-                    className="inline-flex items-center px-3 py-1.5 min-h-[34px] rounded-lg text-xs font-semibold bg-white text-ink-secondary border border-control-border hover:bg-paper-bg cursor-pointer"
+
+                    <button
+                      ref={mobileSearchToggleRef}
+                      type="button"
+                      onClick={() => {
+                        setMobileSearchOpen((prev) => {
+                          const next = !prev;
+                          if (next) {
+                            setSearchFocusTrigger((n) => n + 1);
+                          }
+                          return next;
+                        });
+                      }}
+                      aria-expanded={mobileSearchOpen}
+                      aria-controls="mobile-archive-search-panel"
+                      aria-label={mobileSearchOpen ? 'Hide archive search' : 'Open archive search'}
+                      className="md:hidden print-hidden inline-flex items-center justify-center min-w-[44px] min-h-[44px] rounded-full bg-paper-bg text-ink-primary border border-control-border hover:bg-surface-muted transition-colors cursor-pointer"
+                    >
+                      {mobileSearchOpen ? (
+                        <X className="w-4 h-4" aria-hidden="true" />
+                      ) : (
+                        <Search className="w-4 h-4" aria-hidden="true" />
+                      )}
+                    </button>
+                  </div>
+
+                  {/* Single-instance Archive Search: inline on desktop, collapsible full-width row on mobile */}
+                  <div
+                    id="mobile-archive-search-panel"
+                    className={
+                      mobileSearchOpen
+                        ? 'print-hidden w-full pt-1 md:pt-0 md:w-auto md:order-2'
+                        : 'print-hidden hidden md:block md:order-2'
+                    }
                   >
-                    Dismiss
-                  </button>
+                    <ArchiveSearch
+                      onSelectHit={handleSelectSearchHit}
+                      onViewAllInSection={handleViewAllInSection}
+                      onSelectGalleryItem={openSearchGalleryItem}
+                      isMobileOpen={mobileSearchOpen}
+                      focusTrigger={searchFocusTrigger}
+                      onRequestCloseMobile={handleCloseMobileSearch}
+                    />
+                  </div>
                 </div>
               </div>
-            )}
+            </header>
 
-            {isPrinting ? (
-              printTrailId ? (
-                <TabErrorBoundary
-                  resetKey={`print-trail-${printTrailId}`}
-                  onRetry={() => handleRetryLazy(trailPrintLazy)}
+            {/* Streamlined Sticky Top Navigation Bar (Desktop & Tablet >= md) */}
+            <div
+              ref={stickyNavRef}
+              className="print-hidden hidden md:block sticky top-0 z-30 border-b border-surface-divider bg-white/95 backdrop-blur-md"
+            >
+              <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 relative">
+                <nav
+                  ref={navRef}
+                  aria-label="Archive sections"
+                  className="no-scrollbar overflow-x-auto py-1.5"
                 >
-                  <Suspense
-                    key={`print-trail-${printTrailId}-${lazyRetryTick}`}
-                    fallback={<TabLoadingFallback />}
-                  >
-                    <TrailPrintSheet adventureId={printTrailId} />
-                  </Suspense>
-                </TabErrorBoundary>
-              ) : (
-                <TabErrorBoundary
-                  resetKey="print-dossier"
-                  onRetry={() => handleRetryLazy(printDossierViewLazy)}
+                  <AccessibleTabList
+                    items={PRIMARY_TABS}
+                    activeId={activePrimaryNav}
+                    onSelect={handleSelectTab}
+                    ariaLabel="Archive sections"
+                    idPrefix="tab-"
+                    panelIdPrefix="panel-"
+                    tabRefs={primaryTabRefs}
+                    className="flex items-center gap-2 w-max md:w-full"
+                    getTabClassName={(active) =>
+                      `inline-flex items-center gap-2 shrink-0 min-h-[44px] px-4 py-2 rounded-full text-sm font-medium whitespace-nowrap transition-colors cursor-pointer ${
+                        active
+                          ? 'bg-potteries-brick text-white shadow-card'
+                          : 'bg-paper-bg/85 text-ink-secondary border border-control-border hover:bg-surface-muted hover:text-ink-primary'
+                      }`
+                    }
+                    renderTabContent={(item) => {
+                      const fullItem = PRIMARY_TABS.find((t) => t.id === item.id);
+                      const Icon = fullItem?.icon ?? Compass;
+                      return (
+                        <>
+                          <Icon className="w-4 h-4 shrink-0" aria-hidden="true" />
+                          <span>{item.label}</span>
+                        </>
+                      );
+                    }}
+                  />
+                </nav>
+              </div>
+            </div>
+
+            {/* Main Content Landmark */}
+            <main
+              id="main-content"
+              ref={mainRef}
+              tabIndex={-1}
+              className="flex-1 w-full max-w-[1200px] mx-auto px-3.5 sm:px-6 lg:px-8 py-5 sm:py-7 pb-24 md:pb-8 space-y-6 focus:outline-none"
+            >
+              {!isPrinting && !isOnline && <OfflineStatusBanner />}
+              {!isPrinting && printError && (
+                <div
+                  role="alert"
+                  data-testid="print-error-banner"
+                  className="print-hidden bg-paper-bg border border-[#E6B8AF] rounded-xl px-4 py-3 flex flex-wrap items-center justify-between gap-3 text-sm text-ink-primary"
                 >
-                  <Suspense
-                    key={`print-dossier-${lazyRetryTick}`}
-                    fallback={<TabLoadingFallback />}
-                  >
-                    <PrintDossierView
-                      lazyRetryTick={lazyRetryTick}
-                      fallback={<TabLoadingFallback />}
-                      onSelectImage={openLightbox}
-                      onRetryLazy={handleRetryLazy}
-                      overviewLazy={overviewLazy}
-                      timelineLazy={timelineLazy}
-                      terraceLazy={terraceLazy}
-                      residentsLazy={residentsLazy}
-                      pricesLazy={pricesLazy}
-                      galleryLazy={galleryLazy}
-                      historicMapPrintLazy={historicMapPrintLazy}
-                      checklistLazy={checklistLazy}
-                      sourcesLazy={sourcesLazy}
-                      OverviewTab={OverviewTab}
-                      TimelineTab={TimelineTab}
-                      TerraceTab={TerraceTab}
-                      ResidentsTab={ResidentsTab}
-                      PricesTab={PricesTab}
-                      GalleryView={GalleryView}
-                      HistoricMapPrintSummary={HistoricMapPrintSummary}
-                      ChecklistTab={ChecklistTab}
-                      SourcesTab={SourcesTab}
-                    />
-                  </Suspense>
-                </TabErrorBoundary>
-              )
-            ) : (
-              <div
-                role="tabpanel"
-                id={`panel-${activePrimaryNav}`}
-                aria-labelledby={isDesktopViewport ? `tab-${activePrimaryNav}` : undefined}
-                aria-label={isDesktopViewport ? undefined : activePrimaryTabObj.label}
-                className="space-y-5"
-              >
-                {/* Dedicated Our House Sub-Navigation Bar */}
-                {showingHouse && (
+                  <p className="font-medium text-potteries-brick-hover">{printError.message}</p>
+                  <div className="flex items-center gap-2 shrink-0">
+                    <button
+                      type="button"
+                      onClick={printError.retry}
+                      className="inline-flex items-center px-3 py-1.5 min-h-[34px] rounded-lg text-xs font-semibold bg-potteries-brick text-white hover:bg-potteries-brick-hover cursor-pointer"
+                    >
+                      Retry print
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setPrintError(null)}
+                      className="inline-flex items-center px-3 py-1.5 min-h-[34px] rounded-lg text-xs font-semibold bg-white text-ink-secondary border border-control-border hover:bg-paper-bg cursor-pointer"
+                    >
+                      Dismiss
+                    </button>
+                  </div>
+                </div>
+              )}
+
+              {!isPrinting && routeNotice && (
+                <div
+                  role="status"
+                  aria-live="polite"
+                  data-testid="route-notice-banner"
+                  className="print-hidden bg-paper-bg border border-border-hairline rounded-xl px-4 py-3 flex flex-wrap items-center justify-between gap-3 text-sm text-ink-primary"
+                >
+                  <p className="text-blue-brick">{routeNotice.message}</p>
+                  <div className="flex items-center gap-2 shrink-0">
+                    {routeNotice.actionLabel && routeNotice.actionTab && (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          const target = routeNotice.actionTab;
+                          if (target) handleSelectTab(target);
+                        }}
+                        className="inline-flex items-center px-3 py-1.5 min-h-[34px] rounded-lg text-xs font-semibold bg-blue-brick text-white hover:bg-blue-brick-hover cursor-pointer"
+                      >
+                        {routeNotice.actionLabel}
+                      </button>
+                    )}
+                    <button
+                      type="button"
+                      onClick={() => setRouteNotice(null)}
+                      className="inline-flex items-center px-3 py-1.5 min-h-[34px] rounded-lg text-xs font-semibold bg-white text-ink-secondary border border-control-border hover:bg-paper-bg cursor-pointer"
+                    >
+                      Dismiss
+                    </button>
+                  </div>
+                </div>
+              )}
+
+              {isPrinting ? (
+                printTrailId ? (
                   <TabErrorBoundary
-                    resetKey="house-sub-nav"
-                    onRetry={() => handleRetryLazy(houseSubNavLazy)}
+                    resetKey={`print-trail-${printTrailId}`}
+                    onRetry={() => handleRetryLazy(trailPrintLazy)}
                   >
                     <Suspense
-                      key={`house-sub-nav-${lazyRetryTick}`}
-                      fallback={
-                        <div
-                          aria-hidden="true"
-                          className="print-hidden h-[58px] bg-white rounded-2xl border border-border-hairline"
-                        />
-                      }
+                      key={`print-trail-${printTrailId}-${lazyRetryTick}`}
+                      fallback={<TabLoadingFallback />}
                     >
-                      <HouseSubNav
-                        activeHouseSubTab={activeHouseSubTab}
-                        onSelectTab={handleSelectTab}
-                        houseSubTabRefs={houseSubTabRefs}
-                        isPreparingPrint={isPreparingPrint}
-                        onPrintDossier={handlePrintDossier}
+                      <TrailPrintSheet adventureId={printTrailId} />
+                    </Suspense>
+                  </TabErrorBoundary>
+                ) : (
+                  <TabErrorBoundary
+                    resetKey="print-dossier"
+                    onRetry={() => handleRetryLazy(printDossierViewLazy)}
+                  >
+                    <Suspense
+                      key={`print-dossier-${lazyRetryTick}`}
+                      fallback={<TabLoadingFallback />}
+                    >
+                      <PrintDossierView
+                        lazyRetryTick={lazyRetryTick}
+                        fallback={<TabLoadingFallback />}
+                        onSelectImage={openLightbox}
+                        onRetryLazy={handleRetryLazy}
+                        overviewLazy={overviewLazy}
+                        timelineLazy={timelineLazy}
+                        terraceLazy={terraceLazy}
+                        residentsLazy={residentsLazy}
+                        pricesLazy={pricesLazy}
+                        galleryLazy={galleryLazy}
+                        historicMapPrintLazy={historicMapPrintLazy}
+                        checklistLazy={checklistLazy}
+                        sourcesLazy={sourcesLazy}
+                        OverviewTab={OverviewTab}
+                        TimelineTab={TimelineTab}
+                        TerraceTab={TerraceTab}
+                        ResidentsTab={ResidentsTab}
+                        PricesTab={PricesTab}
+                        GalleryView={GalleryView}
+                        HistoricMapPrintSummary={HistoricMapPrintSummary}
+                        ChecklistTab={ChecklistTab}
+                        SourcesTab={SourcesTab}
                       />
                     </Suspense>
                   </TabErrorBoundary>
-                )}
-
-                {activeTab !== 'map' && (
-                  <div key={activeTab} className={hasNavigatedTab ? 'view-reveal' : undefined}>
-                    {activeTab === 'explore' && (
-                      <TabErrorBoundary
-                        resetKey="explore"
-                        title="Unable to load Explore section"
-                        retryLabel="Retry section"
-                      >
-                        <ExploreTab
-                          onSelectTab={handleSelectTab}
-                          onStartGuidedWalk={handleStartGuidedWalk}
-                          onJumpToMapLandmark={handleJumpToMapLandmark}
-                          onJumpToCompare={handleJumpToCompare}
-                          onWalkTrailOnMap={handleWalkTrailOnMap}
-                          onPrintTrail={handlePrintTrail}
-                          isPreparingPrint={isPreparingPrint}
-                          onOpenStory={openStoryReader}
-                          initialQuery={sectionQuery}
-                          onQueryChange={handleSectionQueryChange}
-                          focusRequestNonce={focusRequestNonce}
-                          selectedAdventureId={exploreTrail}
-                          onSelectAdventure={handleExploreTrailChange}
-                          proximityFilter={exploreWalk}
-                          onProximityFilterChange={handleExploreWalkChange}
-                        />
-                      </TabErrorBoundary>
-                    )}
-
-                    {showingHouse && (
-                      <div
-                        role="tabpanel"
-                        id={`house-panel-${activeHouseSubTab}`}
-                        aria-labelledby={`house-tab-${activeHouseSubTab}`}
-                      >
-                        {renderActiveHouseSubTabContent()}
-                      </div>
-                    )}
-
-                    {!showingHouse && activeTab !== 'explore' && (
-                      <TabErrorBoundary
-                        resetKey={activeTab}
-                        onRetry={() => {
-                          if (activeTab === 'timeline') handleRetryLazy(timelineLazy);
-                          else if (activeTab === 'gallery') handleRetryLazy(galleryLazy);
-                        }}
-                      >
-                        <Suspense
-                          key={`${activeTab}-${lazyRetryTick}`}
-                          fallback={<TabLoadingFallback />}
-                        >
-                          {activeTab === 'timeline' && (
-                            <TimelineTab
-                              onSelectImage={openLightbox}
-                              onJumpToMap={handleJumpToMapLandmark}
-                              onJumpToCompare={handleJumpToCompare}
-                              focusedItemId={focusedItemId}
-                              focusRequestNonce={focusRequestNonce}
-                              initialQuery={sectionQuery}
-                              onQueryChange={handleSectionQueryChange}
-                              selectedEra={timelineEra}
-                              onEraChange={handleTimelineEraChange}
-                              onClearFocus={handleClearFocus}
-                              onReturnToSearch={handleReturnToSearch}
-                            />
-                          )}
-                          {activeTab === 'gallery' && (
-                            <GalleryView
-                              category={galleryCategory}
-                              onCategoryChange={handleGalleryCategoryChange}
-                              onSelectImage={openLightbox}
-                              onJumpToMap={handleJumpToMapLandmark}
-                              initialQuery={sectionQuery}
-                              onQueryChange={handleSectionQueryChange}
-                              focusRequestNonce={focusRequestNonce}
-                              comparePairId={galleryComparePairId}
-                              onComparePairChange={handleGalleryCompareChange}
-                              compareMode={galleryCompareMode}
-                              onCompareModeChange={handleGalleryCompareModeChange}
-                              compareBeforeIndex={galleryCompareBeforeIdx}
-                              onCompareBeforeIndexChange={handleGalleryCompareBeforeIndexChange}
-                              compareAfterIndex={galleryCompareAfterIdx}
-                              onCompareAfterIndexChange={handleGalleryCompareAfterIndexChange}
-                              viewMode={galleryViewMode}
-                              onViewModeChange={handleGalleryViewModeChange}
-                              sortOrder={gallerySort}
-                              onSortOrderChange={handleGallerySortChange}
-                              licenceTier={galleryLicence}
-                              onLicenceTierChange={handleGalleryLicenceChange}
-                              geoOnly={galleryGeoOnly}
-                              onGeoOnlyChange={handleGalleryGeoOnlyChange}
-                              eraFacet={galleryEra}
-                              onEraFacetChange={handleGalleryEraChange}
-                              decade={galleryDecade}
-                              onDecadeChange={handleGalleryDecadeChange}
-                              source={gallerySource}
-                              onSourceChange={handleGallerySourceChange}
-                              onResetFilters={handleResetGalleryFilters}
-                            />
-                          )}
-                        </Suspense>
-                      </TabErrorBoundary>
-                    )}
-                  </div>
-                )}
-
-                {hasVisitedMap && (
-                  <div
-                    className={
-                      activeTab === 'map' ? (hasNavigatedTab ? 'view-reveal' : undefined) : 'hidden'
-                    }
-                    aria-hidden={activeTab !== 'map' || undefined}
-                  >
+                )
+              ) : (
+                <div
+                  role="tabpanel"
+                  id={`panel-${activePrimaryNav}`}
+                  aria-labelledby={isDesktopViewport ? `tab-${activePrimaryNav}` : undefined}
+                  aria-label={isDesktopViewport ? undefined : activePrimaryTabObj.label}
+                  className="space-y-5"
+                >
+                  {/* Dedicated Our House Sub-Navigation Bar */}
+                  {showingHouse && (
                     <TabErrorBoundary
-                      resetKey="map"
-                      onRetry={() => handleRetryLazy(historicMapLazy)}
+                      resetKey="house-sub-nav"
+                      onRetry={() => handleRetryLazy(houseSubNavLazy)}
                     >
-                      <Suspense key={`map-${lazyRetryTick}`} fallback={<TabLoadingFallback />}>
-                        <HistoricMapTab
-                          isActive={activeTab === 'map'}
-                          onSelectImage={openLightbox}
-                          onJumpToGallery={handleJumpToGallery}
-                          onJumpToCompare={handleJumpToCompare}
-                          onOpenStory={openStoryReader}
-                          focusedItemId={activeTab === 'map' ? focusedItemId : null}
-                          focusRequestNonce={activeTab === 'map' ? focusRequestNonce : 0}
-                          initialQuery={activeTab === 'map' ? sectionQuery : undefined}
-                          onQueryChange={handleSectionQueryChange}
-                          onClearFocus={handleClearFocus}
-                          onReturnToSearch={handleReturnToSearch}
-                          autoStartTour={autoStartMapTour}
-                          activeTrailId={activeMapTrailId}
-                          onSelectTrail={handleSelectMapTrail}
-                          initialMapParams={mapParams}
-                          onMapStateChange={handleMapStateChange}
-                          onSelectLandmarkId={handleSelectMapLandmarkId}
+                      <Suspense
+                        key={`house-sub-nav-${lazyRetryTick}`}
+                        fallback={
+                          <div
+                            aria-hidden="true"
+                            className="print-hidden h-[58px] bg-white rounded-2xl border border-border-hairline"
+                          />
+                        }
+                      >
+                        <HouseSubNav
+                          activeHouseSubTab={activeHouseSubTab}
+                          onSelectTab={handleSelectTab}
+                          houseSubTabRefs={houseSubTabRefs}
+                          isPreparingPrint={isPreparingPrint}
+                          onPrintDossier={handlePrintDossier}
                         />
                       </Suspense>
                     </TabErrorBoundary>
-                  </div>
-                )}
+                  )}
+
+                  {activeTab !== 'map' && (
+                    <div key={activeTab} className={hasNavigatedTab ? 'view-reveal' : undefined}>
+                      {activeTab === 'explore' && (
+                        <TabErrorBoundary
+                          resetKey="explore"
+                          title="Unable to load Explore section"
+                          retryLabel="Retry section"
+                        >
+                          <ExploreTab
+                            onSelectTab={handleSelectTab}
+                            onStartGuidedWalk={handleStartGuidedWalk}
+                            onJumpToMapLandmark={handleJumpToMapLandmark}
+                            onJumpToCompare={handleJumpToCompare}
+                            onWalkTrailOnMap={handleWalkTrailOnMap}
+                            onPrintTrail={handlePrintTrail}
+                            isPreparingPrint={isPreparingPrint}
+                            onOpenStory={openStoryReader}
+                            initialQuery={sectionQuery}
+                            onQueryChange={handleSectionQueryChange}
+                            focusRequestNonce={focusRequestNonce}
+                            selectedAdventureId={exploreTrail}
+                            onSelectAdventure={handleExploreTrailChange}
+                            proximityFilter={exploreWalk}
+                            onProximityFilterChange={handleExploreWalkChange}
+                          />
+                        </TabErrorBoundary>
+                      )}
+
+                      {showingHouse && (
+                        <div
+                          role="tabpanel"
+                          id={`house-panel-${activeHouseSubTab}`}
+                          aria-labelledby={`house-tab-${activeHouseSubTab}`}
+                        >
+                          {renderActiveHouseSubTabContent()}
+                        </div>
+                      )}
+
+                      {!showingHouse && activeTab !== 'explore' && (
+                        <TabErrorBoundary
+                          resetKey={activeTab}
+                          onRetry={() => {
+                            if (activeTab === 'timeline') handleRetryLazy(timelineLazy);
+                            else if (activeTab === 'gallery') handleRetryLazy(galleryLazy);
+                          }}
+                        >
+                          <Suspense
+                            key={`${activeTab}-${lazyRetryTick}`}
+                            fallback={<TabLoadingFallback />}
+                          >
+                            {activeTab === 'timeline' && (
+                              <TimelineTab
+                                onSelectImage={openLightbox}
+                                onJumpToMap={handleJumpToMapLandmark}
+                                onJumpToCompare={handleJumpToCompare}
+                                focusedItemId={focusedItemId}
+                                focusRequestNonce={focusRequestNonce}
+                                initialQuery={sectionQuery}
+                                onQueryChange={handleSectionQueryChange}
+                                selectedEra={timelineEra}
+                                onEraChange={handleTimelineEraChange}
+                                onClearFocus={handleClearFocus}
+                                onReturnToSearch={handleReturnToSearch}
+                              />
+                            )}
+                            {activeTab === 'gallery' && (
+                              <GalleryView
+                                category={galleryCategory}
+                                onCategoryChange={handleGalleryCategoryChange}
+                                onSelectImage={openLightbox}
+                                onJumpToMap={handleJumpToMapLandmark}
+                                initialQuery={sectionQuery}
+                                onQueryChange={handleSectionQueryChange}
+                                focusRequestNonce={focusRequestNonce}
+                                comparePairId={galleryComparePairId}
+                                onComparePairChange={handleGalleryCompareChange}
+                                compareMode={galleryCompareMode}
+                                onCompareModeChange={handleGalleryCompareModeChange}
+                                compareBeforeIndex={galleryCompareBeforeIdx}
+                                onCompareBeforeIndexChange={handleGalleryCompareBeforeIndexChange}
+                                compareAfterIndex={galleryCompareAfterIdx}
+                                onCompareAfterIndexChange={handleGalleryCompareAfterIndexChange}
+                                viewMode={galleryViewMode}
+                                onViewModeChange={handleGalleryViewModeChange}
+                                onSwitchViewMode={handleSwitchGalleryViewMode}
+                                sortOrder={gallerySort}
+                                onSortOrderChange={handleGallerySortChange}
+                                licenceTier={galleryLicence}
+                                onLicenceTierChange={handleGalleryLicenceChange}
+                                geoOnly={galleryGeoOnly}
+                                onGeoOnlyChange={handleGalleryGeoOnlyChange}
+                                savedOnly={gallerySaved}
+                                onSavedOnlyChange={handleGallerySavedOnlyChange}
+                                eraFacet={galleryEra}
+                                onEraFacetChange={handleGalleryEraChange}
+                                decade={galleryDecade}
+                                onDecadeChange={handleGalleryDecadeChange}
+                                source={gallerySource}
+                                onSourceChange={handleGallerySourceChange}
+                                onResetFilters={handleResetGalleryFilters}
+                              />
+                            )}
+                          </Suspense>
+                        </TabErrorBoundary>
+                      )}
+                    </div>
+                  )}
+
+                  {hasVisitedMap && (
+                    <div
+                      className={
+                        activeTab === 'map'
+                          ? hasNavigatedTab
+                            ? 'view-reveal'
+                            : undefined
+                          : 'hidden'
+                      }
+                      aria-hidden={activeTab !== 'map' || undefined}
+                    >
+                      <TabErrorBoundary
+                        resetKey="map"
+                        onRetry={() => handleRetryLazy(historicMapLazy)}
+                      >
+                        <Suspense key={`map-${lazyRetryTick}`} fallback={<TabLoadingFallback />}>
+                          <HistoricMapTab
+                            isActive={activeTab === 'map'}
+                            onSelectImage={openLightbox}
+                            onJumpToGallery={handleJumpToGallery}
+                            onJumpToCompare={handleJumpToCompare}
+                            onOpenStory={openStoryReader}
+                            focusedItemId={activeTab === 'map' ? focusedItemId : null}
+                            focusRequestNonce={activeTab === 'map' ? focusRequestNonce : 0}
+                            initialQuery={activeTab === 'map' ? sectionQuery : undefined}
+                            onQueryChange={handleSectionQueryChange}
+                            onClearFocus={handleClearFocus}
+                            onReturnToSearch={handleReturnToSearch}
+                            autoStartTour={autoStartMapTour}
+                            activeTrailId={activeMapTrailId}
+                            onSelectTrail={handleSelectMapTrail}
+                            initialMapParams={mapParams}
+                            onMapStateChange={handleMapStateChange}
+                            onSelectLandmarkId={handleSelectMapLandmarkId}
+                          />
+                        </Suspense>
+                      </TabErrorBoundary>
+                    </div>
+                  )}
+                </div>
+              )}
+            </main>
+
+            {/* Editorial Footer Landmark */}
+            <footer className="border-t border-border-hairline bg-white mt-4 pb-20 md:pb-0">
+              <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 text-xs text-ink-secondary">
+                <p>
+                  Verified local history from Stoke-on-Trent City Archives, Staffordshire Past
+                  Track, The National Archives, NLS Historic Maps &amp; Geograph UK.
+                </p>
+                {/* biome-ignore lint/a11y/useValidAnchor: in-page landmark link prevents hash overwrite while preserving semantic anchor navigation */}
+                <a
+                  href="#top"
+                  onClick={handleBackToTop}
+                  className="print-hidden inline-flex items-center min-h-[24px] py-0.5 font-semibold text-blue-brick hover:text-potteries-brick underline shrink-0"
+                >
+                  Back to top ↑
+                </a>
               </div>
+            </footer>
+
+            {/* Thumb-Friendly Mobile Bottom Navigation Bar (< md) */}
+            <nav
+              ref={mobileBottomNavRef}
+              aria-label="Mobile navigation"
+              className="print-hidden md:hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur-md border-t border-border-hairline shadow-[0_-2px_10px_rgba(30,28,26,0.06)] pb-[env(safe-area-inset-bottom)]"
+            >
+              <div className="grid grid-cols-5 max-w-lg mx-auto">
+                {PRIMARY_TABS.map(({ id, mobileLabel, fullTitle, icon: Icon }) => {
+                  const active = activePrimaryNav === id;
+                  return (
+                    <button
+                      key={id}
+                      type="button"
+                      title={fullTitle}
+                      aria-current={active ? 'page' : undefined}
+                      onClick={() => handleSelectTab(id)}
+                      className={`flex flex-col items-center justify-center gap-0.5 py-2 px-1 min-h-[58px] text-[11px] font-semibold transition-colors cursor-pointer relative ${
+                        active
+                          ? 'text-potteries-brick'
+                          : 'text-ink-secondary hover:text-ink-primary'
+                      }`}
+                    >
+                      {active && (
+                        <span
+                          aria-hidden="true"
+                          className="absolute top-0 inset-x-3 h-0.5 rounded-full bg-potteries-brick"
+                        />
+                      )}
+                      <Icon className="w-5 h-5 shrink-0" aria-hidden="true" />
+                      <span className="truncate max-w-full">{mobileLabel}</span>
+                    </button>
+                  );
+                })}
+              </div>
+            </nav>
+
+            {/* Persistent Audio Tour Mini-Player (shown when playing/paused outside StoryReaderModal) */}
+            {!isPrinting && !storyReaderState && (
+              <AudioTourMiniPlayer onOpenStory={openStoryReader} />
             )}
-          </main>
 
-          {/* Editorial Footer Landmark */}
-          <footer className="border-t border-border-hairline bg-white mt-4 pb-20 md:pb-0">
-            <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 text-xs text-ink-secondary">
-              <p>
-                Verified local history from Stoke-on-Trent City Archives, Staffordshire Past Track,
-                The National Archives, NLS Historic Maps &amp; Geograph UK.
-              </p>
-              {/* biome-ignore lint/a11y/useValidAnchor: in-page landmark link prevents hash overwrite while preserving semantic anchor navigation */}
-              <a
-                href="#top"
-                onClick={handleBackToTop}
-                className="print-hidden inline-flex items-center min-h-[24px] py-0.5 font-semibold text-blue-brick hover:text-potteries-brick underline shrink-0"
+            {/* Full-Screen Illustrated Story Reader Modal */}
+            {storyReaderState && (
+              <TabErrorBoundary
+                resetKey={storyReaderState.storyId}
+                title="Could not open this story"
+                retryLabel="Retry story"
+                onRetry={() => handleRetryLazy(storyReaderLazy)}
+                onClose={closeStoryReader}
               >
-                Back to top ↑
-              </a>
-            </div>
-          </footer>
-
-          {/* Thumb-Friendly Mobile Bottom Navigation Bar (< md) */}
-          <nav
-            ref={mobileBottomNavRef}
-            aria-label="Mobile navigation"
-            className="print-hidden md:hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur-md border-t border-border-hairline shadow-[0_-2px_10px_rgba(30,28,26,0.06)] pb-[env(safe-area-inset-bottom)]"
-          >
-            <div className="grid grid-cols-5 max-w-lg mx-auto">
-              {PRIMARY_TABS.map(({ id, mobileLabel, fullTitle, icon: Icon }) => {
-                const active = activePrimaryNav === id;
-                return (
-                  <button
-                    key={id}
-                    type="button"
-                    title={fullTitle}
-                    aria-current={active ? 'page' : undefined}
-                    onClick={() => handleSelectTab(id)}
-                    className={`flex flex-col items-center justify-center gap-0.5 py-2 px-1 min-h-[58px] text-[11px] font-semibold transition-colors cursor-pointer relative ${
-                      active ? 'text-potteries-brick' : 'text-ink-secondary hover:text-ink-primary'
-                    }`}
-                  >
-                    {active && (
-                      <span
-                        aria-hidden="true"
-                        className="absolute top-0 inset-x-3 h-0.5 rounded-full bg-potteries-brick"
-                      />
-                    )}
-                    <Icon className="w-5 h-5 shrink-0" aria-hidden="true" />
-                    <span className="truncate max-w-full">{mobileLabel}</span>
-                  </button>
-                );
-              })}
-            </div>
-          </nav>
-
-          {/* Persistent Audio Tour Mini-Player (shown when playing/paused outside StoryReaderModal) */}
-          {!isPrinting && !storyReaderState && (
-            <AudioTourMiniPlayer onOpenStory={openStoryReader} />
-          )}
-
-          {/* Full-Screen Illustrated Story Reader Modal */}
-          {storyReaderState && (
-            <TabErrorBoundary
-              resetKey={storyReaderState.storyId}
-              title="Could not open this story"
-              retryLabel="Retry story"
-              onRetry={() => handleRetryLazy(storyReaderLazy)}
-              onClose={closeStoryReader}
-            >
-              <Suspense
-                key={`story-${lazyRetryTick}`}
-                fallback={
-                  <ModalLoadingFallback label="Loading story…" onClose={closeStoryReader} />
-                }
-              >
-                <StoryReaderModal
-                  storyId={storyReaderState.storyId}
-                  storyIds={storyReaderState.storyIds}
-                  onNavigateId={navigateStoryReaderId}
-                  onClose={closeStoryReader}
-                  onShowOnMap={handleJumpToMapLandmark}
-                  onSelectImage={openLightbox}
-                  isLightboxOpen={Boolean(lightboxState)}
-                />
-              </Suspense>
-            </TabErrorBoundary>
-          )}
-
-          {/* Slide-over Saved Collection Drawer (lazy-loaded on demand) */}
-          {collectionDrawerOpen && (
-            <TabErrorBoundary
-              resetKey={`saved-collection-${sharedColParam ?? 'local'}`}
-              title="Could not open saved collection"
-              retryLabel="Retry saved collection"
-              onRetry={() => handleRetryLazy(savedCollectionDrawerLazy)}
-              onClose={() => setCollectionDrawerOpen(false)}
-            >
-              <Suspense
-                key={`saved-collection-${lazyRetryTick}`}
-                fallback={
-                  <ModalLoadingFallback
-                    label="Loading saved collection…"
-                    onClose={() => setCollectionDrawerOpen(false)}
+                <Suspense
+                  key={`story-${lazyRetryTick}`}
+                  fallback={
+                    <ModalLoadingFallback label="Loading story…" onClose={closeStoryReader} />
+                  }
+                >
+                  <StoryReaderModal
+                    storyId={storyReaderState.storyId}
+                    storyIds={storyReaderState.storyIds}
+                    onNavigateId={navigateStoryReaderId}
+                    onClose={closeStoryReader}
+                    onShowOnMap={handleJumpToMapLandmark}
+                    onSelectImage={openLightbox}
+                    isLightboxOpen={Boolean(lightboxState)}
                   />
-                }
-              >
-                <SavedCollectionDrawer
-                  open={collectionDrawerOpen}
-                  onClose={() => setCollectionDrawerOpen(false)}
-                  sharedColParam={sharedColParam}
-                  onDismissSharedPreview={handleDismissSharedCollectionPreview}
-                  onJumpToPlate={openSearchGalleryItem}
-                  onJumpToComparison={handleJumpToCompare}
-                  onJumpToSource={handleJumpToSavedSource}
-                />
-              </Suspense>
-            </TabErrorBoundary>
-          )}
+                </Suspense>
+              </TabErrorBoundary>
+            )}
 
-          {/* Accessible Native-Dialog Lightbox Modal (lazy-loaded on demand) */}
-          {lightboxState && (
-            <TabErrorBoundary
-              resetKey={lightboxState.item.file}
-              title="Could not open this archival plate"
-              retryLabel="Retry plate"
-              onRetry={() => handleRetryLazy(lightboxLazy)}
-              onClose={closeLightbox}
-            >
-              <Suspense
-                key={`lightbox-${lazyRetryTick}`}
-                fallback={
-                  <ModalLoadingFallback label="Loading archival plate…" onClose={closeLightbox} />
-                }
+            {/* Slide-over Saved Collection Drawer (lazy-loaded on demand) */}
+            {collectionDrawerOpen && (
+              <TabErrorBoundary
+                resetKey={`saved-collection-${sharedColParam ?? 'local'}`}
+                title="Could not open saved collection"
+                retryLabel="Retry saved collection"
+                onRetry={() => handleRetryLazy(savedCollectionDrawerLazy)}
+                onClose={() => setCollectionDrawerOpen(false)}
               >
-                <LightboxModal
-                  item={lightboxState.item}
-                  items={lightboxState.items}
-                  onNavigate={navigateLightbox}
-                  onClose={closeLightbox}
-                  onViewOnMap={handleLightboxViewOnMap}
-                  onCompare={handleLightboxCompare}
-                />
-              </Suspense>
-            </TabErrorBoundary>
-          )}
-        </div>
-      </PrintModeContext>
+                <Suspense
+                  key={`saved-collection-${lazyRetryTick}`}
+                  fallback={
+                    <ModalLoadingFallback
+                      label="Loading saved collection…"
+                      onClose={handleCloseCollectionDrawer}
+                    />
+                  }
+                >
+                  <SavedCollectionDrawer
+                    open={collectionDrawerOpen}
+                    onClose={handleCloseCollectionDrawer}
+                    sharedColParam={sharedColParam}
+                    onDismissSharedPreview={handleDismissSharedCollectionPreview}
+                    onInvalidSharedCol={handleInvalidSharedCol}
+                    onJumpToPlate={handleJumpToSavedPlate}
+                    onJumpToComparison={handleJumpToCompare}
+                    onJumpToSource={handleJumpToSavedSource}
+                  />
+                </Suspense>
+              </TabErrorBoundary>
+            )}
+
+            {/* Accessible Native-Dialog Lightbox Modal (lazy-loaded on demand) */}
+            {lightboxState && (
+              <TabErrorBoundary
+                resetKey={lightboxState.item.file}
+                title="Could not open this archival plate"
+                retryLabel="Retry plate"
+                onRetry={() => handleRetryLazy(lightboxLazy)}
+                onClose={closeLightbox}
+              >
+                <Suspense
+                  key={`lightbox-${lazyRetryTick}`}
+                  fallback={
+                    <ModalLoadingFallback label="Loading archival plate…" onClose={closeLightbox} />
+                  }
+                >
+                  <LightboxModal
+                    item={lightboxState.item}
+                    items={lightboxState.items}
+                    onNavigate={navigateLightbox}
+                    onClose={closeLightbox}
+                    onViewOnMap={handleLightboxViewOnMap}
+                    onCompare={handleLightboxCompare}
+                  />
+                </Suspense>
+              </TabErrorBoundary>
+            )}
+          </div>
+        </PrintModeContext>
+      </SourceNavigationContext>
     </AudioTourProvider>
   );
 }

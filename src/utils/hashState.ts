@@ -57,6 +57,12 @@ export type HashTimelineEra = 'All' | TimelineEvent['era'];
 export type HashGalleryEra =
   'All' | 'pre-1900' | '1900-1949' | '1950s-1960s' | '1970s-1990s' | '2000s-2020s';
 export type HashEra = HashTimelineEra | HashGalleryEra;
+export type HashSourceTier = 'all' | 'primary' | 'official' | 'secondary';
+export type HashChecklistStatus = 'all' | 'remaining' | 'completed';
+export type HashChecklistQueue = 'all' | 'leads' | 'followups' | 'homonyms';
+export type HashResidentEra = 'all' | 'pre-1950s' | 'post-1950s';
+export type HashPriceSort = 'house' | 'area' | 'earliest' | 'latest' | 'latestDate' | 'pricePerSqm';
+export type HashSortDir = 'asc' | 'desc';
 
 /**
  * Checks whether a specific decade (e.g. '1960s') falls within a coarse era facet.
@@ -165,6 +171,24 @@ const VALID_IMAGE_COMPARE_MODES: readonly HashImageCompareMode[] = [
   'toggle',
 ];
 const VALID_LICENCE_TIERS: readonly HashLicenceTier[] = ['All', 'open', 'public-domain', 'private'];
+const VALID_SOURCE_TIERS: readonly HashSourceTier[] = ['all', 'primary', 'official', 'secondary'];
+const VALID_CHECKLIST_STATUSES: readonly HashChecklistStatus[] = ['all', 'remaining', 'completed'];
+const VALID_CHECKLIST_QUEUES: readonly HashChecklistQueue[] = [
+  'all',
+  'leads',
+  'followups',
+  'homonyms',
+];
+const VALID_RESIDENT_ERAS: readonly HashResidentEra[] = ['all', 'pre-1950s', 'post-1950s'];
+const VALID_PRICE_SORTS: readonly HashPriceSort[] = [
+  'house',
+  'area',
+  'earliest',
+  'latest',
+  'latestDate',
+  'pricePerSqm',
+];
+const VALID_SORT_DIRS: readonly HashSortDir[] = ['asc', 'desc'];
 export const DEFAULT_HISTORIC_OPACITY = 65;
 
 const VALID_TIMELINE_ERAS: readonly HashTimelineEra[] = ['All', ...TIMELINE_ERAS];
@@ -280,7 +304,12 @@ export interface MapUrlParams {
 }
 
 export type HashDiagnosticKind =
-  'invalid_tab' | 'invalid_era' | 'invalid_compare' | 'invalid_map_param' | 'invalid_img';
+  | 'invalid_tab'
+  | 'invalid_era'
+  | 'invalid_compare'
+  | 'invalid_compare_param'
+  | 'invalid_map_param'
+  | 'invalid_img';
 
 export interface HashDiagnostic {
   kind: HashDiagnosticKind;
@@ -319,6 +348,18 @@ export interface ArchiveUrlState {
   geo?: boolean;
   decade?: string | null;
   source?: string | null;
+  gallerySaved?: boolean;
+  sourceTier?: HashSourceTier;
+  sourceRepo?: string | null;
+  sourceSaved?: boolean;
+  sourcePage?: number;
+  checklistStatus?: HashChecklistStatus;
+  checklistQueue?: HashChecklistQueue;
+  checklistParish?: string | null;
+  checklistRepo?: string | null;
+  residentEra?: HashResidentEra;
+  priceSort?: HashPriceSort;
+  priceDir?: HashSortDir;
   trail?: HashWalkingTrailId | null;
   walk?: HashWalkProximity;
   map?: MapUrlParams;
@@ -647,16 +688,35 @@ export function parseHashStateWithDiagnostics(
   const rawSource = params.get('source');
   const rawTrail = params.get('trail')?.trim() ?? null;
   const rawWalk = params.get('walk')?.trim() ?? null;
+  const rawSaved = params.get('saved')?.trim() ?? null;
+  const rawTier = params.get('tier')?.trim() ?? null;
+  const rawRepo = params.get('repo')?.trim() ?? null;
+  const rawPage = params.get('page')?.trim() ?? null;
+  const rawStatus = params.get('status')?.trim() ?? null;
+  const rawQueue = params.get('queue')?.trim() ?? null;
+  const rawParish = params.get('parish')?.trim() ?? null;
+  const rawDir = params.get('dir')?.trim() ?? null;
 
   if (rawTab !== null && rawTab.trim() !== '' && !isValidTab(rawTab)) {
     diagnostics.push({ kind: 'invalid_tab', param: 'tab', rawValue: rawTab });
   }
 
-  const normalizedTab: TabId = isValidTab(rawTab)
-    ? rawTab === 'house'
-      ? 'overview'
-      : rawTab
-    : 'explore';
+  const bay = normalizeTerraceBayParam(rawBay);
+
+  let normalizedTab: TabId;
+  if (isValidTab(rawTab)) {
+    normalizedTab = rawTab === 'house' ? 'overview' : rawTab;
+  } else if (!rawTab || rawTab.trim() === '') {
+    if (rawCompare && rawCompare.trim().length > 0) {
+      normalizedTab = 'gallery';
+    } else if (bay !== null) {
+      normalizedTab = 'terrace';
+    } else {
+      normalizedTab = 'explore';
+    }
+  } else {
+    normalizedTab = 'explore';
+  }
   const tab: TabId = normalizedTab;
   const cat: 'All' | GalleryCategory = isValidCategory(rawCat) ? rawCat : 'All';
   let img: string | null = null;
@@ -670,14 +730,19 @@ export function parseHashStateWithDiagnostics(
   const story = rawStory && rawStory.trim().length > 0 ? rawStory.trim() : null;
   const item = rawItem && rawItem.trim().length > 0 ? rawItem.trim() : null;
   const q = rawQuery && rawQuery.trim().length > 0 ? rawQuery.trim() : null;
-  const bay = normalizeTerraceBayParam(rawBay);
 
   const state: ArchiveUrlState = { tab, cat, img, story, item, q, bay };
 
-  if (rawEra && rawEra.trim().length > 0 && rawEra !== 'All') {
+  if (rawEra && rawEra.trim().length > 0 && rawEra !== 'All' && rawEra !== 'all') {
     if (tab === 'gallery') {
       if (isHashGalleryEra(rawEra)) {
         state.era = rawEra;
+      } else {
+        diagnostics.push({ kind: 'invalid_era', param: 'era', rawValue: rawEra });
+      }
+    } else if (tab === 'residents') {
+      if ((VALID_RESIDENT_ERAS as readonly string[]).includes(rawEra)) {
+        state.residentEra = rawEra as HashResidentEra;
       } else {
         diagnostics.push({ kind: 'invalid_era', param: 'era', rawValue: rawEra });
       }
@@ -697,24 +762,44 @@ export function parseHashStateWithDiagnostics(
     }
   }
 
-  if (
-    state.compare &&
-    rawCmode &&
-    (VALID_IMAGE_COMPARE_MODES as readonly string[]).includes(rawCmode.trim()) &&
-    rawCmode.trim() !== 'wipe'
-  ) {
-    state.cmode = rawCmode.trim() as HashImageCompareMode;
-  }
-  if (state.compare && rawCb !== null && /^\d+$/.test(rawCb.trim())) {
-    const parsedCb = Number(rawCb.trim());
-    if (Number.isSafeInteger(parsedCb) && parsedCb > 0) {
-      state.cb = parsedCb;
+  if (rawCmode !== null && rawCmode.trim() !== '') {
+    const trimmedCmode = rawCmode.trim();
+    if ((VALID_IMAGE_COMPARE_MODES as readonly string[]).includes(trimmedCmode)) {
+      if (state.compare && trimmedCmode !== 'wipe') {
+        state.cmode = trimmedCmode as HashImageCompareMode;
+      }
+    } else {
+      diagnostics.push({ kind: 'invalid_compare_param', param: 'cmode', rawValue: rawCmode });
     }
   }
-  if (state.compare && rawCa !== null && /^\d+$/.test(rawCa.trim())) {
-    const parsedCa = Number(rawCa.trim());
-    if (Number.isSafeInteger(parsedCa) && parsedCa > 0) {
-      state.ca = parsedCa;
+  if (rawCb !== null && rawCb.trim() !== '') {
+    const trimmedCb = rawCb.trim();
+    if (/^\d+$/.test(trimmedCb)) {
+      const parsedCb = Number(trimmedCb);
+      if (Number.isSafeInteger(parsedCb)) {
+        if (state.compare && parsedCb > 0) {
+          state.cb = parsedCb;
+        }
+      } else {
+        diagnostics.push({ kind: 'invalid_compare_param', param: 'cb', rawValue: rawCb });
+      }
+    } else {
+      diagnostics.push({ kind: 'invalid_compare_param', param: 'cb', rawValue: rawCb });
+    }
+  }
+  if (rawCa !== null && rawCa.trim() !== '') {
+    const trimmedCa = rawCa.trim();
+    if (/^\d+$/.test(trimmedCa)) {
+      const parsedCa = Number(trimmedCa);
+      if (Number.isSafeInteger(parsedCa)) {
+        if (state.compare && parsedCa > 0) {
+          state.ca = parsedCa;
+        }
+      } else {
+        diagnostics.push({ kind: 'invalid_compare_param', param: 'ca', rawValue: rawCa });
+      }
+    } else {
+      diagnostics.push({ kind: 'invalid_compare_param', param: 'ca', rawValue: rawCa });
     }
   }
   if (
@@ -729,6 +814,7 @@ export function parseHashStateWithDiagnostics(
   }
 
   if (
+    tab !== 'prices' &&
     rawSort &&
     (VALID_GALLERY_SORTS as readonly string[]).includes(rawSort) &&
     rawSort !== 'archive'
@@ -746,6 +832,64 @@ export function parseHashStateWithDiagnostics(
   }
   if (rawSource && rawSource.trim().length > 0) {
     state.source = rawSource.trim();
+  }
+  if (tab === 'gallery' && (rawSaved === '1' || rawSaved === 'true')) {
+    state.gallerySaved = true;
+  }
+  if (tab === 'sources') {
+    if (
+      rawTier &&
+      (VALID_SOURCE_TIERS as readonly string[]).includes(rawTier) &&
+      rawTier !== 'all'
+    ) {
+      state.sourceTier = rawTier as HashSourceTier;
+    }
+    if (rawRepo && rawRepo !== 'all') {
+      state.sourceRepo = rawRepo;
+    }
+    if (rawSaved === '1' || rawSaved === 'true') {
+      state.sourceSaved = true;
+    }
+    if (rawPage && /^\d+$/.test(rawPage)) {
+      const parsedPage = Number(rawPage);
+      if (Number.isSafeInteger(parsedPage) && parsedPage > 1) {
+        state.sourcePage = parsedPage;
+      }
+    }
+  }
+  if (tab === 'checklist') {
+    if (
+      rawStatus &&
+      (VALID_CHECKLIST_STATUSES as readonly string[]).includes(rawStatus) &&
+      rawStatus !== 'all'
+    ) {
+      state.checklistStatus = rawStatus as HashChecklistStatus;
+    }
+    if (
+      rawQueue &&
+      (VALID_CHECKLIST_QUEUES as readonly string[]).includes(rawQueue) &&
+      rawQueue !== 'all'
+    ) {
+      state.checklistQueue = rawQueue as HashChecklistQueue;
+    }
+    if (rawParish && rawParish !== 'all') {
+      state.checklistParish = rawParish;
+    }
+    if (rawRepo && rawRepo !== 'all') {
+      state.checklistRepo = rawRepo;
+    }
+  }
+  if (tab === 'prices') {
+    if (
+      rawSort &&
+      (VALID_PRICE_SORTS as readonly string[]).includes(rawSort) &&
+      rawSort !== 'house'
+    ) {
+      state.priceSort = rawSort as HashPriceSort;
+    }
+    if (rawDir && (VALID_SORT_DIRS as readonly string[]).includes(rawDir) && rawDir !== 'asc') {
+      state.priceDir = rawDir as HashSortDir;
+    }
   }
   if (tab === 'explore') {
     if (rawTrail && (VALID_WALKING_TRAIL_IDS as readonly string[]).includes(rawTrail)) {
@@ -849,6 +993,78 @@ export function buildHashState(state: ArchiveUrlState): string {
   const source =
     state.tab === 'gallery' && state.source && state.source.trim().length > 0
       ? state.source.trim()
+      : null;
+  const gallerySaved = state.tab === 'gallery' && state.gallerySaved ? '1' : null;
+  const sourceTier =
+    state.tab === 'sources' &&
+    state.sourceTier &&
+    state.sourceTier !== 'all' &&
+    (VALID_SOURCE_TIERS as readonly string[]).includes(state.sourceTier)
+      ? state.sourceTier
+      : null;
+  const sourceRepo =
+    state.tab === 'sources' &&
+    state.sourceRepo &&
+    state.sourceRepo.trim().length > 0 &&
+    state.sourceRepo.trim() !== 'all'
+      ? state.sourceRepo.trim()
+      : null;
+  const sourceSaved = state.tab === 'sources' && state.sourceSaved ? '1' : null;
+  const sourcePage =
+    state.tab === 'sources' &&
+    typeof state.sourcePage === 'number' &&
+    Number.isInteger(state.sourcePage) &&
+    state.sourcePage > 1
+      ? String(state.sourcePage)
+      : null;
+  const checklistStatus =
+    state.tab === 'checklist' &&
+    state.checklistStatus &&
+    state.checklistStatus !== 'all' &&
+    (VALID_CHECKLIST_STATUSES as readonly string[]).includes(state.checklistStatus)
+      ? state.checklistStatus
+      : null;
+  const checklistQueue =
+    state.tab === 'checklist' &&
+    state.checklistQueue &&
+    state.checklistQueue !== 'all' &&
+    (VALID_CHECKLIST_QUEUES as readonly string[]).includes(state.checklistQueue)
+      ? state.checklistQueue
+      : null;
+  const checklistParish =
+    state.tab === 'checklist' &&
+    state.checklistParish &&
+    state.checklistParish.trim().length > 0 &&
+    state.checklistParish.trim() !== 'all'
+      ? state.checklistParish.trim()
+      : null;
+  const checklistRepo =
+    state.tab === 'checklist' &&
+    state.checklistRepo &&
+    state.checklistRepo.trim().length > 0 &&
+    state.checklistRepo.trim() !== 'all'
+      ? state.checklistRepo.trim()
+      : null;
+  const residentEra =
+    state.tab === 'residents' &&
+    state.residentEra &&
+    state.residentEra !== 'all' &&
+    (VALID_RESIDENT_ERAS as readonly string[]).includes(state.residentEra)
+      ? state.residentEra
+      : null;
+  const priceSort =
+    state.tab === 'prices' &&
+    state.priceSort &&
+    state.priceSort !== 'house' &&
+    (VALID_PRICE_SORTS as readonly string[]).includes(state.priceSort)
+      ? state.priceSort
+      : null;
+  const priceDir =
+    state.tab === 'prices' &&
+    state.priceDir &&
+    state.priceDir !== 'asc' &&
+    (VALID_SORT_DIRS as readonly string[]).includes(state.priceDir)
+      ? state.priceDir
       : null;
 
   const mapParams = state.tab === 'map' ? state.map : undefined;
@@ -958,8 +1174,44 @@ export function buildHashState(state: ArchiveUrlState): string {
   if (source) {
     params.set('source', source);
   }
+  if (gallerySaved) {
+    params.set('saved', gallerySaved);
+  }
   if (era) {
     params.set('era', era);
+  }
+  if (residentEra) {
+    params.set('era', residentEra);
+  }
+  if (sourceTier) {
+    params.set('tier', sourceTier);
+  }
+  if (sourceRepo) {
+    params.set('repo', sourceRepo);
+  }
+  if (sourceSaved) {
+    params.set('saved', sourceSaved);
+  }
+  if (sourcePage) {
+    params.set('page', sourcePage);
+  }
+  if (checklistStatus) {
+    params.set('status', checklistStatus);
+  }
+  if (checklistQueue) {
+    params.set('queue', checklistQueue);
+  }
+  if (checklistParish) {
+    params.set('parish', checklistParish);
+  }
+  if (checklistRepo) {
+    params.set('repo', checklistRepo);
+  }
+  if (priceSort) {
+    params.set('sort', priceSort);
+  }
+  if (priceDir) {
+    params.set('dir', priceDir);
   }
   if (mapParams) {
     if (mapParams.base && mapParams.base !== 'osm') {

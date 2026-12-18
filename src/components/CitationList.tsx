@@ -1,10 +1,11 @@
-import { Check, ChevronDown, ChevronUp, Copy, ExternalLink, Info } from 'lucide-react';
+import { BookOpen, Check, ChevronDown, ChevronUp, Copy, ExternalLink, Info } from 'lucide-react';
 import { type KeyboardEvent as ReactKeyboardEvent, useContext, useId, useState } from 'react';
 import { OVERVIEW_SOURCES } from '../data/overviewSources';
 import type { SourceId, SourceRecord, SourceTier } from '../data/sources';
 import { copyTextToClipboard, formatSourceCitation } from '../utils/citationFormat';
 import { useResolvedSources } from '../utils/lazySources';
 import { PrintModeContext } from './PrintModeContext';
+import { SourceNavigationContext } from './SourceNavigationContext';
 
 export { PrintModeContext };
 
@@ -51,6 +52,7 @@ export function CitationList({
   sources?: Partial<Record<SourceId, SourceRecord>>;
 }) {
   const isPrinting = useContext(PrintModeContext);
+  const onInspectSource = useContext(SourceNavigationContext);
   const instanceId = useId();
   const [expandedIds, setExpandedIds] = useState<Record<string, boolean>>({});
   const [showAllSources, setShowAllSources] = useState(false);
@@ -191,6 +193,19 @@ export function CitationList({
                   </span>
 
                   <span className="print-hidden inline-flex items-center gap-1 shrink-0">
+                    {onInspectSource && (
+                      <button
+                        type="button"
+                        onClick={() => onInspectSource(src.id)}
+                        aria-label={`Inspect ${src.label} in Sources`}
+                        title="Inspect in Sources"
+                        className="print-hidden shrink-0 inline-flex items-center justify-center gap-1 min-h-[36px] sm:min-h-[28px] min-w-[36px] sm:min-w-[28px] px-2 py-1 sm:px-1.5 sm:py-0.5 rounded border text-xs font-normal bg-white text-blue-brick border-border-interactive hover:bg-surface-muted transition-colors cursor-pointer"
+                      >
+                        <BookOpen className="w-3 h-3 shrink-0" aria-hidden="true" />
+                        <span className="hidden sm:inline">Sources</span>
+                      </button>
+                    )}
+
                     <button
                       type="button"
                       onClick={() => void handleCopyCitation(src)}

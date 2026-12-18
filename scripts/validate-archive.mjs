@@ -2101,6 +2101,53 @@ for (const deedSuffix of ['/1/3', '/1/13', '/1/15', '/1/16']) {
   validateStubFile(HOUSE_PLATE_STUBS_PATH, 'src/data/housePlateStubs.ts');
 }
 
+// 11. Wave 40 Discoverability invariants: landmark plate resolution, Historic Photographs geo-coverage, and CRT timeline linkage
+{
+  const manifestPath = path.join(ROOT, 'src/data/imageManifest.json');
+  const landmarkIndexPath = path.join(ROOT, 'src/data/landmarkIndex.ts');
+  const evidenceFilesPath = path.join(ROOT, 'src/data/evidenceLinkFiles.ts');
+  const manifestEntries = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
+  const manifestFiles = new Set(manifestEntries.map((entry) => entry.file));
+  const landmarkContent = fs.readFileSync(landmarkIndexPath, 'utf8');
+  const evidenceContent = fs.readFileSync(evidenceFilesPath, 'utf8');
+
+  const mappedFiles = new Set();
+  const landmarkBlocks = landmarkContent.split(/\n {2}\{\n/).slice(1);
+  for (const block of landmarkBlocks) {
+    const id = block.match(/\bid:\s*'([^']+)'/)?.[1];
+    if (!id) continue;
+    const filesInBlock = [...block.matchAll(/'([^']+\.(?:png|jpe?g|webp))'/g)].map((m) => m[1]);
+    const validFiles = filesInBlock.filter((file) => manifestFiles.has(file));
+    if (validFiles.length === 0) {
+      addError(`src/data/landmarkIndex.ts (${id}): landmark resolves to 0 valid gallery plates`);
+    }
+    for (const file of validFiles) {
+      mappedFiles.add(file);
+    }
+  }
+
+  const UNMAPPED_HISTORIC_PHOTO_ALLOWLIST = new Set();
+  for (const entry of manifestEntries) {
+    if (
+      entry.category === 'Historic Photographs' &&
+      !mappedFiles.has(entry.file) &&
+      !UNMAPPED_HISTORIC_PHOTO_ALLOWLIST.has(entry.file)
+    ) {
+      addError(
+        `src/data/landmarkIndex.ts: Historic Photographs plate "${entry.file}" is not geo-mapped to any landmark`
+      );
+    }
+    if (
+      /^crt_.*\.(?:jpe?g|png)$/i.test(entry.file) &&
+      !evidenceContent.includes(`'${entry.file}'`)
+    ) {
+      addError(
+        `src/data/evidenceLinkFiles.ts: Wave 37 CRT plate "${entry.file}" is not linked in TIMELINE_EVIDENCE`
+      );
+    }
+  }
+}
+
 if (errors.length > 0) {
   console.error(`Archive validation failed with ${errors.length} error(s):`);
   for (const err of errors) {

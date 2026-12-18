@@ -26,7 +26,9 @@ import { buildHashState, type TabId } from '../utils/hashState';
 import { getVariantAspectRatio, shouldUseArchivalMatte } from '../utils/mediaFraming';
 import { prefersReducedMotion } from '../utils/motion';
 import {
+  getEpcOnlyRecordId,
   getPriceRecordId,
+  getResidentRecordId,
   getTerraceBayRecordId,
   TERRACE_PASSAGE_RECORD_ID,
 } from '../utils/recordIds';
@@ -807,6 +809,25 @@ export default function TerraceTab({
                       </p>
                       <p className="text-copy-secondary text-ink-secondary">{resident.biography}</p>
                       <CitationList sourceIds={resident.sourceIds} compact collapsible />
+                      {onNavigateTab && (
+                        <div className="print-hidden pt-1">
+                          <button
+                            type="button"
+                            onClick={() =>
+                              onNavigateTab({
+                                tab: 'residents',
+                                item: getResidentRecordId(
+                                  `${resident.modernHouseNo} Leek Road`,
+                                  resident.name
+                                ),
+                              })
+                            }
+                            className="inline-flex items-center min-h-[32px] px-3 py-1 rounded-full text-xs font-semibold bg-paper-bg text-[#1F4E5F] border border-[#1F4E5F]/30 hover:bg-surface-muted cursor-pointer transition-colors"
+                          >
+                            View {resident.name} in Residents →
+                          </button>
+                        </div>
+                      )}
                     </div>
                   )
                 )}
@@ -877,13 +898,18 @@ export default function TerraceTab({
                     </span>
                     <button
                       type="button"
-                      onClick={() =>
+                      onClick={() => {
+                        const hasEpcOnly = TERRACE_EPC_ONLY.some(
+                          (entry) => entry.houseNo === normalizedSelected
+                        );
                         onNavigateTab(
                           selectedSale
                             ? { tab: 'prices', item: getPriceRecordId(normalizedSelected) }
-                            : { tab: 'prices' }
-                        )
-                      }
+                            : hasEpcOnly
+                              ? { tab: 'prices', item: getEpcOnlyRecordId(normalizedSelected) }
+                              : { tab: 'prices' }
+                        );
+                      }}
                       className="inline-flex items-center min-h-[32px] px-3 py-1 rounded-full text-xs font-semibold bg-white text-blue-brick border border-control-border hover:bg-surface-muted cursor-pointer transition-colors"
                     >
                       View in Sold Prices
@@ -897,10 +923,27 @@ export default function TerraceTab({
                     </button>
                     <button
                       type="button"
-                      onClick={() => onNavigateTab({ tab: 'residents' })}
+                      onClick={() => {
+                        const matchedResident = MODERN_RESIDENTS.find(
+                          (r) => r.modernHouseNo === normalizedSelected
+                        );
+                        onNavigateTab(
+                          matchedResident
+                            ? {
+                                tab: 'residents',
+                                item: getResidentRecordId(
+                                  `${matchedResident.modernHouseNo} Leek Road`,
+                                  matchedResident.name
+                                ),
+                              }
+                            : { tab: 'residents' }
+                        );
+                      }}
                       className="inline-flex items-center min-h-[32px] px-3 py-1 rounded-full text-xs font-semibold bg-white text-blue-brick border border-control-border hover:bg-surface-muted cursor-pointer transition-colors"
                     >
-                      Pre-1950s Residents
+                      {MODERN_RESIDENTS.some((r) => r.modernHouseNo === normalizedSelected)
+                        ? 'View Matched Resident'
+                        : 'Pre-1950s Residents'}
                     </button>
                     <button
                       type="button"

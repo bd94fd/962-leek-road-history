@@ -53,6 +53,9 @@ const LOCAL_STORY_BODIES: Readonly<Record<string, LocalStoryBody>> = {
       'commons_2014_course_disused_railway_4068618.jpg',
       'commons_1883_1894_os_six_inch_staffs_012_sw.jpg',
       'commons_1883_1894_os_six_inch_staffs_012_se.jpg',
+      'crt_1954_bw192_3_2_1_5_15_railway_swing_bridge.jpg',
+      'crt_1998_crt_mor_2_19_caldon_canal_railway_bridge.jpg',
+      'bfa_1933_epw042665_westwood_new_mills_caldon_canal.jpg',
     ],
     paragraphs: [
       'Imagine standing near the bottom of Bucknall and hearing a sharp whistle echo across the valley. In August 1859, the North Staffordshire Railway opened the Biddulph Valley line right behind the houses, first hauling heavy wagons of coal and ironstone, and from 1 June 1864 welcoming families onto the platforms of Bucknall & Northwood Station.',
@@ -95,6 +98,12 @@ const LOCAL_STORY_BODIES: Readonly<Record<string, LocalStoryBody>> = {
       'commons_1993_caldon_canal_hanley_3858.jpg',
       'commons_1993_etruria_caldon_canal_junction.jpg',
       'commons_1999_canal_lock_etruria_344859.jpg',
+      'crt_1900_bw192_3_2_1_5_2_ivy_house_bridge.jpg',
+      'crt_1954_bw192_3_2_1_30_124_ivy_house_lift_bridge.jpg',
+      'crt_1954_bw192_3_2_1_5_16_inspection_boat_vide.jpg',
+      'crt_1973_bw192_3_2_1_5_1_engine_lock_restoration.jpg',
+      'crt_1969_bw200_1_18_12_etruria_junction_1.jpg',
+      'crt_1969_bw200_1_52_1_43_etruria_staircase_locks.jpg',
     ],
     paragraphs: [
       'Just across from Leek Road runs the Caldon Canal—a branch of the Trent & Mersey Canal that opened in 1779 (per Canal & River Trust history) to bring limestone from the Staffordshire hills straight into the Potteries. Long before lorries existed, painted wooden narrowboats pulled by horses glided slowly along this towpath laden with stone, flint, and coal.',
@@ -154,6 +163,8 @@ const LOCAL_STORY_BODIES: Readonly<Record<string, LocalStoryBody>> = {
       'coal_mine_entries_2026.png',
       'coal_shallow_workings_2026.png',
       'commons_1999_reclaimed_coal_spoil_heap_hanley_344864.jpg',
+      'bfa_1933_epw042670_electricity_works_flint_mills_caldon_canal.jpg',
+      'bfa_1933_epw042668_central_flint_mill_hanley.jpg',
     ],
     paragraphs: [
       'More than 300 million years ago, Bucknall was a steamy prehistoric swamp whose fallen giant ferns became the Pennine Middle Coal Measures. By 1831, coal-masters notices already list William and John Forrister working Bucknall coal, followed in the 1856 and 1884 official Mineral Statistics by collieries at Brownfield, Townsend, Ubberley Hall, Standing’s Bucknall, Hanley & Bucknall, and Lillydale.',
@@ -201,6 +212,10 @@ const LOCAL_STORY_BODIES: Readonly<Record<string, LocalStoryBody>> = {
       'commons_1982_bottle_kilns_dresden_mills_hanley_6437845.jpg',
       'commons_1999_bridgewater_pottery_works_eastwood_344857.jpg',
       'potteries_1958_jackson_bros_milton_foundry.jpg',
+      'crt_1954_bw192_3_2_1_5_9_british_aluminium_bridge.jpg',
+      'crt_1971_bw200_1_18_16_milton_pottery_factory.jpg',
+      'bfa_1938_epw058276_howard_pottery_cauldon_place_canal.jpg',
+      'bfa_1938_epw058281_howard_pottery_caldon_canal_shelton.jpg',
     ],
     paragraphs: [
       'Right beside the Caldon Canal at the bottom of Leek Road sits one of the most remarkable working places in the neighbourhood: R. Goodwin & Sons’ Ivy House Foundry. According to local industrial history, when it opened in 1883, its first casting—poured on 20 April 1883—was 15 cage guides and 3 gig pulleys for the Hanley Colliery Company.',
@@ -425,6 +440,9 @@ const LOCAL_STORY_BODIES: Readonly<Record<string, LocalStoryBody>> = {
       'commons_2003_caldon_canal_replica_milemarker_6076505.jpg',
       'commons_2019_caldon_canal_old_milemarker_6077232.jpg',
       'commons_2019_caldon_canal_east_northwood_6342032.jpg',
+      'crt_1954_bw192_3_2_1_5_20_caldon_canal_milestone.jpg',
+      'crt_1962_bw200_1_18_10_foxley_milton_1.jpg',
+      'crt_1971_bw200_1_18_18_foxley_lift_bridge_1.jpg',
     ],
     paragraphs: [
       'Here is a great canal puzzle: a traditional narrowboat is only 7 feet wide, but it can be up to 70 feet long—longer than two double-decker buses! On a narrow canal like the Caldon, you simply cannot do a U-turn.',
@@ -481,6 +499,9 @@ const LOCAL_STORY_BODIES: Readonly<Record<string, LocalStoryBody>> = {
       'pasttrack_1964_hulton_abbey_33113.jpg',
       'potteries_1957_northwood_junior_school.jpg',
       'commons_1993_ivy_house_lift_bridge_604014.jpg',
+      'crt_1905_d4099_3_caldon_place_bridge_girder_plan.png',
+      'crt_1905_d4099_2_cauldon_bridge_raising_section.png',
+      'crt_1890_1947_bw109_1_2_6_caldon_sheet2_hanley_bucknall.png',
     ],
     paragraphs: [
       'Across the wider Bucknall, Northwood, and Trent Valley corridor around Trent Terrace, 22 official statutory heritage designations protect the physical evidence of the area’s past (2 Conservation Areas, 18 Grade II listed buildings, and 2 Scheduled Monuments). Closest of all is the Caldon Canal Conservation Area (Ref 21, Entity 44014432), designated by Stoke-on-Trent City Council to safeguard the historic bridges, locks, and brick towpath boundaries less than 500 metres west of Leek Road.',

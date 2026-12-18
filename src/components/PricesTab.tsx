@@ -36,6 +36,9 @@ interface PricesTabProps {
   onClearFocus?: () => void;
   onReturnToSearch?: () => void;
   onInspectHouse?: (displayLabel: string) => void;
+  sortKey?: SortKey;
+  sortDir?: SortDir;
+  onSortChange?: (key: SortKey, dir: SortDir) => void;
 }
 
 const SHARED_HMLR_SOURCE_ID: SourceId = 'hmlr_price_paid';
@@ -623,6 +626,9 @@ export default function PricesTab({
   onClearFocus,
   onReturnToSearch,
   onInspectHouse,
+  sortKey: controlledSortKey,
+  sortDir: controlledSortDir,
+  onSortChange,
 }: PricesTabProps) {
   const isPrinting = useContext(PrintModeContext);
   const showDesktopTable = useIsDesktopOrPrint(isPrinting);
@@ -631,8 +637,19 @@ export default function PricesTab({
     focusRequestNonce,
     onQueryChange,
   });
-  const [sortKey, setSortKey] = useState<SortKey>('house');
-  const [sortDir, setSortDir] = useState<SortDir>('asc');
+  const [internalSortKey, setInternalSortKey] = useState<SortKey>('house');
+  const [internalSortDir, setInternalSortDir] = useState<SortDir>('asc');
+  const sortKey = controlledSortKey ?? internalSortKey;
+  const sortDir = controlledSortDir ?? internalSortDir;
+
+  const applySort = (nextKey: SortKey, nextDir: SortDir) => {
+    if (onSortChange) {
+      onSortChange(nextKey, nextDir);
+    } else {
+      setInternalSortKey(nextKey);
+      setInternalSortDir(nextDir);
+    }
+  };
   const containerRef = useRef<HTMLDivElement | null>(null);
   const benchmarkRef = useRef<HTMLElement | null>(null);
 
@@ -684,10 +701,9 @@ export default function PricesTab({
 
   const handleSort = (key: SortKey) => {
     if (sortKey === key) {
-      setSortDir((prev) => (prev === 'asc' ? 'desc' : 'asc'));
+      applySort(key, sortDir === 'asc' ? 'desc' : 'asc');
     } else {
-      setSortKey(key);
-      setSortDir(key === 'house' ? 'asc' : 'desc');
+      applySort(key, key === 'house' ? 'asc' : 'desc');
     }
   };
 
@@ -819,12 +835,24 @@ export default function PricesTab({
   return (
     <div ref={containerRef} className="space-y-6">
       <section className="bg-white rounded-xl border border-border-hairline p-6">
-        <div className="flex flex-wrap items-baseline justify-between gap-2 mb-1">
-          <h2 className="text-2xl font-semibold">962 Leek Road — Complete 4-Sale Record</h2>
-          {normalizedQuery && (
-            <span className="text-xs font-mono-ref text-ink-secondary tabular-nums">
-              Showing {filteredSoldPrices962.length} of {SOLD_PRICES_962.length} sales
-            </span>
+        <div className="flex flex-wrap items-center justify-between gap-2 mb-1">
+          <div className="flex flex-wrap items-baseline gap-2">
+            <h2 className="text-2xl font-semibold">962 Leek Road — Complete 4-Sale Record</h2>
+            {normalizedQuery && (
+              <span className="text-xs font-mono-ref text-ink-secondary tabular-nums">
+                Showing {filteredSoldPrices962.length} of {SOLD_PRICES_962.length} sales
+              </span>
+            )}
+          </div>
+          {onInspectHouse && !isPrinting && (
+            <button
+              type="button"
+              onClick={() => handleInspectHouse('962')}
+              className="print-hidden inline-flex items-center gap-1 min-h-[34px] px-3 py-1 rounded-full text-xs font-semibold bg-paper-bg text-blue-brick border border-control-border hover:bg-surface-muted hover:text-potteries-brick transition-colors cursor-pointer"
+            >
+              <span>Inspect Bay 13 in Terrace</span>
+              <span aria-hidden="true">→</span>
+            </button>
           )}
         </div>
         <p className="prose-measure text-ink-secondary mb-2">
@@ -1007,8 +1035,7 @@ export default function PricesTab({
               value={`${sortKey}:${sortDir}`}
               onChange={(e) => {
                 const [k, d] = e.target.value.split(':') as [SortKey, SortDir];
-                setSortKey(k);
-                setSortDir(d);
+                applySort(k, d);
               }}
               className="min-h-[40px] px-2.5 py-1.5 rounded-lg bg-paper-bg border border-border-interactive text-xs font-medium text-ink-primary"
             >

@@ -1,4 +1,9 @@
-import { CHECKLIST, FOLLOW_UP_TASKS, UNCONFIRMED_LEADS } from '../data/checklistData';
+import {
+  CHECKLIST,
+  EXCLUDED_HOMONYMS,
+  FOLLOW_UP_TASKS,
+  UNCONFIRMED_LEADS,
+} from '../data/checklistData';
 import { COMPARISON_PAIRS } from '../data/comparisonPairs';
 import { deriveArchiveSlots } from '../data/deriveHistory';
 import imageManifest from '../data/imageManifest.json';
@@ -31,6 +36,7 @@ import type { HashHistoricLayerId, HashMapLayerId, HashWmsId, TabId } from './ha
 import {
   getChecklistRecordId,
   getEpcOnlyRecordId,
+  getExcludedHomonymRecordId,
   getFollowUpRecordId,
   getLeadRecordId,
   getOverviewAuditId,
@@ -642,10 +648,28 @@ function buildSearchIndex(): IndexedProvider[] {
       ],
     },
     {
+      id: 'excluded-homonyms',
+      section: 'Our House · Excluded Homonyms',
+      tab: 'checklist',
+      overflowMode: 'section-filter',
+      entries: EXCLUDED_HOMONYMS.map((homonym) =>
+        createIndexedEntry(
+          {
+            id: getExcludedHomonymRecordId(homonym.name),
+            section: 'Our House · Excluded Homonyms',
+            tab: 'checklist',
+            title: homonym.name,
+            subtitle: `Excluded homonym · ${homonym.location}${homonym.postcode ? ` (${homonym.postcode})` : ''}`,
+          },
+          `${homonym.name} ${homonym.location} ${homonym.postcode ?? ''} ${homonym.reason} excluded homonym false positive`
+        )
+      ),
+    },
+    {
       id: 'archival-transcriptions',
       section: 'Our House · Archival Transcriptions',
       tab: 'sources',
-      overflowMode: 'section-filter',
+      overflowMode: 'inline-expand',
       entries: archiveSlotRecords.map((rec) =>
         createIndexedEntry(
           {
@@ -667,6 +691,7 @@ function buildSearchIndex(): IndexedProvider[] {
       overflowMode: 'section-filter',
       entries: Object.values(SOURCES).map((src) => {
         const ref = 'archiveRef' in src ? (src.archiveRef ?? '') : '';
+        const accessNote = 'accessNote' in src ? (src.accessNote ?? '') : '';
         return createIndexedEntry(
           {
             id: getSourceRecordId(src.id),
@@ -675,7 +700,7 @@ function buildSearchIndex(): IndexedProvider[] {
             title: src.label,
             subtitle: `${src.repository}${ref ? ` · ${ref}` : ''}`,
           },
-          `${src.id} ${src.label} ${src.repository} ${ref} ${src.sourceTier}`
+          `${src.id} ${src.label} ${src.repository} ${ref} ${src.sourceTier} ${accessNote}`
         );
       }),
     },
@@ -694,15 +719,19 @@ function searchIndexedProviderRanked(
   phrase: string,
   tokens: readonly string[]
 ): ArchiveSearchHit[] {
-  const titleMatches: ArchiveSearchHit[] = [];
+  const exactTitleMatches: ArchiveSearchHit[] = [];
+  const allTokenTitleMatches: ArchiveSearchHit[] = [];
   const subtitleMatches: ArchiveSearchHit[] = [];
   const otherMatches: ArchiveSearchHit[] = [];
+  const hasMultipleTokens = tokens.length > 1;
 
   for (let i = 0; i < provider.entries.length; i += 1) {
     const entry = provider.entries[i];
     if (!matchesPreNormalizedTokens(entry.haystackLower, tokens)) continue;
     if (entry.titleLower.includes(phrase)) {
-      titleMatches.push(entry.hit);
+      exactTitleMatches.push(entry.hit);
+    } else if (hasMultipleTokens && tokens.every((t) => entry.titleLower.includes(t))) {
+      allTokenTitleMatches.push(entry.hit);
     } else if (entry.subtitleLower.includes(phrase)) {
       subtitleMatches.push(entry.hit);
     } else {
@@ -710,10 +739,7 @@ function searchIndexedProviderRanked(
     }
   }
 
-  if (titleMatches.length === 0 && subtitleMatches.length === 0) return otherMatches;
-  if (subtitleMatches.length === 0 && otherMatches.length === 0) return titleMatches;
-  if (titleMatches.length === 0 && otherMatches.length === 0) return subtitleMatches;
-  return [...titleMatches, ...subtitleMatches, ...otherMatches];
+  return [...exactTitleMatches, ...allTokenTitleMatches, ...subtitleMatches, ...otherMatches];
 }
 
 export function searchArchive(rawQuery: string): ArchiveSearchGroup[] {

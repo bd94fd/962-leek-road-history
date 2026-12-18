@@ -20,7 +20,14 @@ const app = (
 
 const parsed = parseHashState(window.location.hash);
 const isDefaultExploreHash =
-  parsed.tab === 'explore' && !parsed.img && !parsed.story && !parsed.item && !parsed.q;
+  parsed.tab === 'explore' &&
+  !parsed.img &&
+  !parsed.story &&
+  !parsed.item &&
+  !parsed.q &&
+  !parsed.col &&
+  !parsed.trail &&
+  !parsed.walk;
 
 if (rootEl.hasChildNodes() && isDefaultExploreHash) {
   hydrateRoot(rootEl, app);

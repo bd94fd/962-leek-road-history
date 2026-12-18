@@ -46,6 +46,7 @@ import {
   LICENCE_TIER_OPTIONS,
   type LicenceTier,
   matchesGalleryEra,
+  normalizeGallerySourceFamily,
   sortGalleryItems,
 } from '../utils/galleryFilters';
 import type { HashGalleryViewMode, HashImageCompareMode } from '../utils/hashState';
@@ -96,12 +97,15 @@ interface GalleryViewProps {
   onCompareAfterIndexChange?: (index: number) => void;
   viewMode?: HashGalleryViewMode;
   onViewModeChange?: (mode: HashGalleryViewMode) => void;
+  onSwitchViewMode?: (mode: HashGalleryViewMode) => void;
   sortOrder?: GallerySortOrder;
   onSortOrderChange?: (sort: GallerySortOrder) => void;
   licenceTier?: LicenceTier;
   onLicenceTierChange?: (lic: LicenceTier) => void;
   geoOnly?: boolean;
   onGeoOnlyChange?: (geo: boolean) => void;
+  savedOnly?: boolean;
+  onSavedOnlyChange?: (saved: boolean) => void;
   eraFacet?: GalleryEraFacet;
   onEraFacetChange?: (era: GalleryEraFacet) => void;
   decade?: string | null;
@@ -129,12 +133,15 @@ const GalleryView = memo(function GalleryView({
   onCompareAfterIndexChange,
   viewMode: controlledViewMode,
   onViewModeChange,
+  onSwitchViewMode,
   sortOrder: controlledSortOrder,
   onSortOrderChange,
   licenceTier: controlledLicenceTier,
   onLicenceTierChange,
   geoOnly: controlledGeoOnly,
   onGeoOnlyChange,
+  savedOnly: controlledSavedOnly,
+  onSavedOnlyChange,
   eraFacet: controlledEraFacet,
   onEraFacetChange,
   decade: controlledDecade,
@@ -152,7 +159,7 @@ const GalleryView = memo(function GalleryView({
   const [internalSortOrder, setInternalSortOrder] = useState<GallerySortOrder>('archive');
   const [internalLicenceTier, setInternalLicenceTier] = useState<LicenceTier>('All');
   const [internalGeoOnly, setInternalGeoOnly] = useState(false);
-  const [savedOnly, setSavedOnly] = useState(false);
+  const [internalSavedOnly, setInternalSavedOnly] = useState(false);
   const [internalDecade, setInternalDecade] = useState<string | null>(null);
   const [internalSource, setInternalSource] = useState<string | null>(null);
   const [internalEraFacet, setInternalEraFacet] = useState<GalleryEraFacet>('All');
@@ -185,12 +192,22 @@ const GalleryView = memo(function GalleryView({
   const sortOrder = controlledSortOrder ?? internalSortOrder;
   const licenceTier = controlledLicenceTier ?? internalLicenceTier;
   const geoOnly = controlledGeoOnly ?? internalGeoOnly;
+  const savedOnly = controlledSavedOnly ?? internalSavedOnly;
   const eraFacet = controlledEraFacet ?? internalEraFacet;
   const selectedDecade = controlledDecade !== undefined ? controlledDecade : internalDecade;
-  const selectedSource = controlledSource !== undefined ? controlledSource : internalSource;
+  const rawSelectedSource = controlledSource !== undefined ? controlledSource : internalSource;
+  const selectedSource = rawSelectedSource ? normalizeGallerySourceFamily(rawSelectedSource) : null;
   const viewMode = controlledViewMode ?? internalViewMode;
   const isCompareMode = Boolean(activeComparePairId);
   const isMapView = !isCompareMode && !isPrinting && viewMode === 'map';
+
+  const setSavedOnly = (next: boolean) => {
+    if (onSavedOnlyChange) {
+      onSavedOnlyChange(next);
+    } else {
+      setInternalSavedOnly(next);
+    }
+  };
 
   const setViewMode = (next: HashGalleryViewMode) => {
     if (onViewModeChange) {
@@ -200,10 +217,22 @@ const GalleryView = memo(function GalleryView({
     }
   };
 
+  const switchViewMode = (next: HashGalleryViewMode) => {
+    if (onSwitchViewMode) {
+      onSwitchViewMode(next);
+    } else {
+      setComparePair(null);
+      setViewMode(next);
+    }
+  };
+
   const { keyword, setKeyword, searchInputRef, handleKeywordChange } = useTabSearchQuerySync({
     initialQuery,
     focusRequestNonce,
     onQueryChange,
+    onFocusRequest: () => {
+      setInternalSavedOnly(false);
+    },
   });
 
   const setComparePair = (nextPairId: string | null) => {
@@ -327,7 +356,9 @@ const GalleryView = memo(function GalleryView({
       if (galleryCategory !== 'All' && item.category !== galleryCategory) return false;
       if (eraFacet !== 'All' && !matchesGalleryEra(item.date, eraFacet)) return false;
       if (selectedDecade && getGalleryItemDecade(item.date) !== selectedDecade) return false;
-      if (selectedSource && item.source.trim() !== selectedSource) return false;
+      if (selectedSource && normalizeGallerySourceFamily(item.source) !== selectedSource) {
+        return false;
+      }
       if (licenceTier !== 'All' && getLicenceTier(item.license) !== licenceTier) return false;
       if (geoOnly && !LANDMARK_BY_GALLERY_FILE.has(item.file)) return false;
       if (savedOnly && !plateSet.has(item.file)) return false;
@@ -501,10 +532,7 @@ const GalleryView = memo(function GalleryView({
               <button
                 type="button"
                 aria-pressed={!isCompareMode && !isMapView}
-                onClick={() => {
-                  setComparePair(null);
-                  setViewMode('grid');
-                }}
+                onClick={() => switchViewMode('grid')}
                 className={`flex-1 sm:flex-initial inline-flex items-center justify-center px-1.5 sm:px-2.5 py-1.5 min-h-[44px] sm:min-h-[36px] rounded-lg text-xs font-semibold tabular-nums cursor-pointer transition-colors whitespace-nowrap ${
                   !isCompareMode && !isMapView
                     ? 'bg-ink-primary text-white'
@@ -516,10 +544,7 @@ const GalleryView = memo(function GalleryView({
               <button
                 type="button"
                 aria-pressed={isMapView}
-                onClick={() => {
-                  setComparePair(null);
-                  setViewMode('map');
-                }}
+                onClick={() => switchViewMode('map')}
                 className={`flex-1 sm:flex-initial inline-flex items-center justify-center gap-1 sm:gap-1.5 px-1.5 sm:px-2.5 py-1.5 min-h-[44px] sm:min-h-[36px] rounded-lg text-xs font-semibold tabular-nums cursor-pointer transition-colors whitespace-nowrap ${
                   isMapView ? 'bg-[#1F4E5F] text-white' : 'text-ink-primary hover:bg-white/70'
                 }`}
@@ -566,7 +591,7 @@ const GalleryView = memo(function GalleryView({
                   <button
                     type="button"
                     aria-pressed={savedOnly}
-                    onClick={() => setSavedOnly((prev) => !prev)}
+                    onClick={() => setSavedOnly(!savedOnly)}
                     className={`shrink-0 inline-flex items-center gap-1.5 px-2.5 py-1.5 min-h-[44px] sm:min-h-[36px] rounded-xl border text-xs font-semibold tabular-nums cursor-pointer transition-colors whitespace-nowrap ${
                       savedOnly
                         ? 'bg-potteries-brick text-white border-potteries-brick'
