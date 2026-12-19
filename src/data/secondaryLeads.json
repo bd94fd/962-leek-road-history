@@ -5737,6 +5737,86 @@
         }
       ],
       "notes": "Wave 5 corridor lead; quarantined pending primary archive verification."
+    },
+    {
+      "id": "lead_bham_cadbury_xms489_7a_1293_buckenhale",
+      "sourceCategory": "heritage_site",
+      "sourceTitle": "University of Birmingham Cadbury Research Library XMS489/7a — Exchange of premises in Buckenhale and Maplenhurst (26 August 1293)",
+      "sourceUrl": "https://calmview.bham.ac.uk/Record.aspx?src=CalmView.Catalog&id=XMS489%2F7a",
+      "retrievedDate": "2026-12-19",
+      "verificationStatus": "unverified",
+      "evidenceConfidence": "unconfirmed",
+      "promotedRecordId": null,
+      "claims": [
+        "Medieval Latin deed dated Wednesday after St Bartholomew, 21 Edw. I (26 August 1293), endorsed 'Carta de Buckenall', recording an exchange of premises in Buckenhale and Maplenhurst by Robert de Buckenhale, clerk, to Henry son of Richard de Obylegh.",
+        "Describes land and a messuage formerly of John Duggel', held as Theobald de Verdon enfeoffed Robert, attested by six named witnesses."
+      ],
+      "dates": [
+        "1293-08-26"
+      ],
+      "personalNames": [
+        "Robert de Buckenhale",
+        "Henry son of Richard de Obylegh",
+        "John Duggel'",
+        "Theobald de Verdon"
+      ],
+      "placeNames": [
+        "Buckenhale",
+        "Bucknall",
+        "Maplenhurst"
+      ],
+      "localityTags": [
+        "Bucknall"
+      ],
+      "citedPrimaryReferences": [
+        {
+          "repository": "University of Birmingham, Cadbury Research Library",
+          "reference": "XMS489/7a (Wednesday after St Bartholomew, 21 Edw. I = 26 Aug 1293; endorsed 'Carta de Buckenall')",
+          "notes": "Catalogue unreachable from automated sandbox verifier; original deed uninspected. No-cost digital-access enquiry sent 19 Dec 2026."
+        }
+      ],
+      "notes": "Wave 71 (Notion Sync #22) quarantined medieval deed lead; catalogue unreachable from automated sandbox verifier and original deed uninspected (no-cost digital-access enquiry sent 19 Dec 2026)."
+    },
+    {
+      "id": "lead_hagger_1998_de_verdun_thesis_bucknall",
+      "sourceCategory": "regional_article",
+      "sourceTitle": "Mark Hagger (1998), The de Verdun Family in England, Ireland and Wales, 1066–1316: A Study (University of St Andrews PhD thesis)",
+      "sourceUrl": "https://research-repository.st-andrews.ac.uk/handle/10023/2731",
+      "retrievedDate": "2026-12-19",
+      "verificationStatus": "unverified",
+      "evidenceConfidence": "unconfirmed",
+      "promotedRecordId": null,
+      "claims": [
+        "Discusses a 1204 dower-dispute tenement in Bucknall (citing WSAS Vol. 3, Pt. 1, pp. 170–171) and summarises the 1316–1332 Alveton (Alton, Staffordshire) estate partition in Table 2.1 (p. 122).",
+        "Includes Table 5.4 (p. 238) on the Bucknall/Darlaston cadet branch with an explicit caveat that the cadet-branch reconstruction is conjectural."
+      ],
+      "dates": [
+        "1204",
+        "1316",
+        "1332",
+        "1998"
+      ],
+      "personalNames": [
+        "Mark Hagger",
+        "Theobald de Verdon"
+      ],
+      "placeNames": [
+        "Bucknall",
+        "Alveton",
+        "Alton",
+        "Darlaston"
+      ],
+      "localityTags": [
+        "Bucknall"
+      ],
+      "citedPrimaryReferences": [
+        {
+          "repository": "University of St Andrews Research Repository",
+          "reference": "Handle 10023/2731 (PhD thesis, 1998): WSAS Vol. 3, Pt. 1, pp. 170–171; Table 2.1 (p. 122); Table 5.4 (p. 238, conjectural)",
+          "notes": "Secondary academic thesis; PDF unreachable from automated sandbox verifier. Verify underlying WSAS Vol. 3, Pt. 1, pp. 170–171 directly and treat Table 5.4 (p. 238) as conjectural."
+        }
+      ],
+      "notes": "Wave 71 (Notion Sync #22) quarantined secondary scholarly lead; PDF unreachable from automated sandbox verifier and Table 5.4 (p. 238) for the Bucknall/Darlaston cadet branch is explicitly conjectural."
     }
   ]
 }
