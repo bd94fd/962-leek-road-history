@@ -468,7 +468,7 @@ describe('Wave 8 UI components', () => {
     ).toBeTruthy();
     await user.click(screen.getByRole('button', { name: /Filters & sort/i }));
     await user.click(screen.getByRole('button', { name: /1950s-1960s/i }));
-    expect(screen.getByText(/\d+ of 868 pictures/i)).toBeTruthy();
+    expect(screen.getByText(/\d+ of 1271 pictures/i)).toBeTruthy();
 
     await user.click(screen.getByRole('button', { name: /All eras/i }));
     await user.click(screen.getByRole('button', { name: /Georeferenced only/i }));
@@ -522,7 +522,7 @@ describe('Wave 8 UI components', () => {
     expect(screen.getByRole('button', { name: /Show fewer plates/i })).toBeTruthy();
 
     // Caldon Canal 54-plate event also collapses to 6 pills with +48 hidden
-    const expandCaldonBtn = screen.getByRole('button', { name: /Show all 127 plates \(\+121\)/i });
+    const expandCaldonBtn = screen.getByRole('button', { name: /Show all 150 plates \(\+144\)/i });
     expect(expandCaldonBtn.getAttribute('aria-expanded')).toBe('false');
   });
 

@@ -155,6 +155,27 @@ export function normalizeGallerySourceFamily(rawSource: string): string {
   if (trimmed.startsWith('Internet Archive')) {
     return 'Internet Archive';
   }
+  if (
+    trimmed === 'Geograph Britain and Ireland / Wikimedia Commons' ||
+    trimmed === 'Wikimedia Commons / Geograph'
+  ) {
+    return 'Wikimedia Commons / Geograph';
+  }
+  if (
+    trimmed === 'Bibliothèque nationale de France / Wikimedia Commons' ||
+    trimmed === 'Wikimedia Commons / Bibliothèque nationale de France'
+  ) {
+    return 'Wikimedia Commons / Bibliothèque nationale de France';
+  }
+  if (
+    trimmed === 'British Library / Wikimedia Commons' ||
+    trimmed === 'Wikimedia Commons / British Library'
+  ) {
+    return 'Wikimedia Commons / British Library';
+  }
+  if (trimmed.startsWith('Rightmove Sold House Prices')) {
+    return 'Rightmove Sold House Prices Archive';
+  }
   return trimmed;
 }
 

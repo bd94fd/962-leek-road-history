@@ -3054,6 +3054,22 @@ const RAW_MAP_LANDMARKS: readonly RawMapLandmark[] = [
       'Caldon Canal towpath along the Northwood–Bucknall valley edge (SJ 895 479), contrasting the September 1954 British Waterways inspection view with the wooded modern canal reach.',
     sourceIds: ['crt_bw192_3_2_1_5_24', 'commons_2023_caldon_canal_northwood_7491267'],
   },
+  {
+    id: 'st-bartholomew-norton-in-the-moors',
+    title: 'Church of St Bartholomew, Norton-in-the-Moors (NHLE 1195835)',
+    category: 'Civic & Heritage',
+    isCoreLandmark: false,
+    era: 'Pre-1800 / Listed 1951 (Grade II)',
+    summary:
+      'Grade II listed parish church of Norton-in-the-Moors (SJ 893 514, NHLE 1195835, listed 2 October 1951), documented in the 1843 Tithe Award (IR 29/32/162), 1851 Religious Census (HO 129/372/2), and Staffordshire CRO parish registers from 1576.',
+    sourceIds: [
+      'nhle_1195835_st_bartholomew_norton',
+      'tna_ho129_372_2_norton_1851',
+      'sro_norton_parish_d3525_d6710',
+      'commons_2022_st_bartholomew_norton_7375703',
+      'commons_2006_st_bartholomew_norton_488691',
+    ],
+  },
 ];
 
 export const MAP_LANDMARKS: readonly MapLandmark[] = RAW_MAP_LANDMARKS.map((landmark) => {
@@ -4248,6 +4264,19 @@ export const STATUTORY_HERITAGE_RECORDS: readonly StatutoryHeritageRecord[] = [
     url: 'https://historicengland.org.uk/listing/the-list/list-entry/1011060',
     landmarkId: 'berry-hill-colliery',
     sourceId: 'he_scheduled_1011060_lawn_farm_moated_site',
+  },
+  {
+    id: 'nhle-1195835',
+    designation: 'Grade II Listed Building',
+    reference: 'NHLE 1195835',
+    name: 'Church of St Bartholomew, Norton-in-the-Moors',
+    lat: 53.060487,
+    lon: -2.159572,
+    distanceNote: 'Approx. 3.8 km north on the northern parish corridor (SJ 893 514)',
+    authority: 'Historic England',
+    url: 'https://historicengland.org.uk/listing/the-list/list-entry/1195835',
+    landmarkId: 'st-bartholomew-norton-in-the-moors',
+    sourceId: 'nhle_1195835_st_bartholomew_norton',
   },
 ];
 

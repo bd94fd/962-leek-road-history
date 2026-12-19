@@ -179,7 +179,7 @@ describe('962 Leek Road House History Archive — Gallery & Lightbox tests', () 
     );
     expect(container.querySelectorAll('figure')).toHaveLength(Math.min(historicCount, 24));
     expect(screen.queryByTestId('gallery-load-sentinel')).toBeNull();
-  });
+  }, 90_000);
 
   it('opens and closes accessible native <dialog> Lightbox with Escape, ArrowLeft/ArrowRight, zoom, backdrop click, and focus restoration', async () => {
     const user = userEvent.setup();

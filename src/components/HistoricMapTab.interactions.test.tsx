@@ -513,7 +513,7 @@ describe('HistoricMapTab component — interactions, trails & accessibility', ()
     expect(
       screen.getByRole('heading', {
         level: 3,
-        name: /Geological Boreholes & Listed Heritage Records \(98\)/i,
+        name: /Geological Boreholes & Listed Heritage Records \(99\)/i,
       })
     ).toBeTruthy();
     expect(screen.getByText(/SJ84NE204/)).toBeTruthy();

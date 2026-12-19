@@ -274,7 +274,7 @@ describe('Wave 13 cohesive rollout — all 8 workstreams', () => {
       expect(bh.lon).toBeLessThan(-2.1);
     }
 
-    expect(STATUTORY_HERITAGE_RECORDS).toHaveLength(29);
+    expect(STATUTORY_HERITAGE_RECORDS).toHaveLength(30);
     expect(STATUTORY_HERITAGE_RECORDS.some((r) => r.id === 'hulton-abbey-1021284')).toBe(true);
     for (const rec of STATUTORY_HERITAGE_RECORDS) {
       expect(rec.lat).toBeGreaterThan(53.0);
