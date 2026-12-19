@@ -8,81 +8,30 @@ import { SOURCES } from '../data/sources';
 const { flyToMock, setViewMock, wmsLayerInstances, tileLayerInstances } = vi.hoisted(() => ({
   flyToMock: vi.fn(),
   setViewMock: vi.fn(),
-  wmsLayerInstances: [] as Array<{ url: string; options: Record<string, unknown> }>,
+  wmsLayerInstances: [] as Array<{
+    url: string;
+    options: Record<string, unknown>;
+    handlers: Record<string, (() => void)[]>;
+  }>,
   tileLayerInstances: [] as Array<{
     url: string;
     options: Record<string, unknown>;
     opacity: number;
+    container: HTMLDivElement;
+    handlers: Record<string, (() => void)[]>;
   }>,
 }));
 
-vi.mock('leaflet', () => {
-  const createLayerGroup = () => ({
-    addTo: vi.fn().mockReturnThis(),
-    clearLayers: vi.fn(),
-  });
-
-  const mapMock = {
-    flyTo: flyToMock,
-    setView: setViewMock,
-    getZoom: vi.fn(() => 16),
-    removeLayer: vi.fn(),
-    remove: vi.fn(),
-  };
-
-  const tileLayer = Object.assign(
-    vi.fn((url: string, options: Record<string, unknown> = {}) => {
-      const record = {
-        url,
-        options,
-        opacity: typeof options.opacity === 'number' ? options.opacity : 1,
-      };
-      tileLayerInstances.push(record);
-      return {
-        addTo: vi.fn().mockReturnThis(),
-        bringToBack: vi.fn().mockReturnThis(),
-        setOpacity: vi.fn((val: number) => {
-          record.opacity = val;
-        }),
-        on: vi.fn(),
-      };
-    }),
-    {
-      wms: vi.fn((url: string, options: Record<string, unknown> = {}) => {
-        wmsLayerInstances.push({ url, options });
-        return {
-          addTo: vi.fn().mockReturnThis(),
-          on: vi.fn(),
-        };
-      }),
-    }
+vi.mock('leaflet', async () => {
+  const { createLeafletMockState, createLeafletModuleMock } = await import(
+    '../components/HistoricMapTab.testUtils'
   );
-
-  const marker = vi.fn(() => ({
-    bindTooltip: vi.fn().mockReturnThis(),
-    on: vi.fn(),
-    setIcon: vi.fn().mockReturnThis(),
-    setZIndexOffset: vi.fn().mockReturnThis(),
-    addTo: vi.fn().mockReturnThis(),
-  }));
-
-  const polyline = vi.fn(() => ({
-    bindTooltip: vi.fn().mockReturnThis(),
-    addTo: vi.fn().mockReturnThis(),
-  }));
-
-  const divIcon = vi.fn((opts: Record<string, unknown>) => opts);
-
-  return {
-    default: {
-      map: vi.fn(() => mapMock),
-      layerGroup: vi.fn(createLayerGroup),
-      tileLayer,
-      marker,
-      polyline,
-      divIcon,
-    },
-  };
+  const state = createLeafletMockState();
+  state.flyToMock = flyToMock;
+  state.setViewMock = setViewMock;
+  state.wmsLayerInstances = wmsLayerInstances;
+  state.tileLayerInstances = tileLayerInstances;
+  return createLeafletModuleMock(state);
 });
 
 import { PrintModeContext } from '../components/CitationList';

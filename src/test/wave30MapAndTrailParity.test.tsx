@@ -25,104 +25,14 @@ const { flyToMock, setViewMock, watchPositionMock, clearWatchMock } = vi.hoisted
   clearWatchMock: vi.fn(),
 }));
 
-vi.mock('leaflet', () => {
-  const createLayerGroup = () => ({
-    addTo: vi.fn().mockReturnThis(),
-    clearLayers: vi.fn(),
-    eachLayer: vi.fn(),
-  });
-
-  const mapMock = {
-    flyTo: flyToMock,
-    setView: setViewMock,
-    getZoom: vi.fn(() => 16),
-    getCenter: vi.fn(() => ({ lat: 53.02656, lng: -2.15276 })),
-    getSize: vi.fn(() => ({ x: 800, y: 500 })),
-    containerPointToLayerPoint: vi.fn((pt: [number, number] | { x: number; y: number }) =>
-      Array.isArray(pt) ? { x: pt[0], y: pt[1] } : pt
-    ),
-    latLngToLayerPoint: vi.fn(() => ({ x: 0, y: 0 })),
-    removeLayer: vi.fn(),
-    remove: vi.fn(),
-    on: vi.fn(),
-    off: vi.fn(),
-    invalidateSize: vi.fn(),
-  };
-
-  const tileLayer = Object.assign(
-    vi.fn(() => ({
-      addTo: vi.fn().mockReturnThis(),
-      bringToBack: vi.fn().mockReturnThis(),
-      setOpacity: vi.fn(),
-      getContainer: vi.fn(() => document.createElement('div')),
-      on: vi.fn(),
-    })),
-    {
-      wms: vi.fn(() => ({
-        addTo: vi.fn().mockReturnThis(),
-        setOpacity: vi.fn(),
-        getContainer: vi.fn(() => document.createElement('div')),
-        on: vi.fn(),
-      })),
-    }
+vi.mock('leaflet', async () => {
+  const { createLeafletMockState, createLeafletModuleMock } = await import(
+    '../components/HistoricMapTab.testUtils'
   );
-
-  const marker = vi.fn(() => ({
-    bindTooltip: vi.fn().mockReturnThis(),
-    bindPopup: vi.fn().mockReturnThis(),
-    on: vi.fn(),
-    setIcon: vi.fn().mockReturnThis(),
-    setZIndexOffset: vi.fn().mockReturnThis(),
-    setLatLng: vi.fn().mockReturnThis(),
-    addTo: vi.fn().mockReturnThis(),
-  }));
-
-  const polyline = vi.fn(() => ({
-    bindTooltip: vi.fn().mockReturnThis(),
-    addTo: vi.fn().mockReturnThis(),
-  }));
-
-  const polygon = vi.fn(() => ({
-    bindTooltip: vi.fn().mockReturnThis(),
-    addTo: vi.fn().mockReturnThis(),
-  }));
-
-  const circle = vi.fn(() => ({
-    setLatLng: vi.fn().mockReturnThis(),
-    setRadius: vi.fn().mockReturnThis(),
-    addTo: vi.fn().mockReturnThis(),
-  }));
-
-  const circleMarker = vi.fn(() => ({
-    bindTooltip: vi.fn().mockReturnThis(),
-    on: vi.fn(),
-    addTo: vi.fn().mockReturnThis(),
-  }));
-
-  const imageOverlay = vi.fn(() => ({
-    addTo: vi.fn().mockReturnThis(),
-    setOpacity: vi.fn(),
-    getElement: vi.fn(() => document.createElement('img')),
-    getBounds: vi.fn(() => ({ getNorthWest: () => ({ lat: 53.04, lng: -2.18 }) })),
-    on: vi.fn(),
-  }));
-
-  const divIcon = vi.fn((opts: Record<string, unknown>) => opts);
-
-  return {
-    default: {
-      map: vi.fn(() => mapMock),
-      layerGroup: vi.fn(createLayerGroup),
-      tileLayer,
-      imageOverlay,
-      marker,
-      polyline,
-      polygon,
-      circle,
-      circleMarker,
-      divIcon,
-    },
-  };
+  const state = createLeafletMockState();
+  state.flyToMock = flyToMock;
+  state.setViewMock = setViewMock;
+  return createLeafletModuleMock(state);
 });
 
 import HistoricMapTab from '../components/HistoricMapTab';

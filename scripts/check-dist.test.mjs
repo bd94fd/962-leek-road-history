@@ -729,4 +729,63 @@ describe('vite.config.ts filtered public copy', () => {
       true
     );
   });
+
+  it('verifies dist/audio/ parity against audioManifestPath (missing, 0-byte, and orphan MP3s)', () => {
+    const { root, distDir, variantsPath } = createFixtureDist();
+    const audioDir = path.join(distDir, 'audio');
+    fs.mkdirSync(path.join(audioDir, 'male'), { recursive: true });
+    fs.mkdirSync(path.join(audioDir, 'female'), { recursive: true });
+
+    const audioManifestPath = path.join(root, 'audioManifest.json');
+    fs.writeFileSync(
+      audioManifestPath,
+      JSON.stringify({
+        tracks: {
+          'story:one': {
+            male: { src: '/audio/male/one.mp3', durationSec: 10 },
+            female: { src: '/audio/female/one.mp3', durationSec: 10 },
+          },
+        },
+      })
+    );
+
+    // Valid audio files
+    fs.writeFileSync(path.join(audioDir, 'male', 'one.mp3'), Buffer.from('ID3-male'));
+    fs.writeFileSync(path.join(audioDir, 'female', 'one.mp3'), Buffer.from('ID3-female'));
+    const ok = verifyDistDirectory({
+      distDir,
+      publicHeadersPath: null,
+      imageVariantsPath: variantsPath,
+      audioManifestPath,
+    });
+    expect(ok.errors).toEqual([]);
+
+    // 0-byte file, missing file, and orphan MP3
+    fs.writeFileSync(path.join(audioDir, 'male', 'one.mp3'), Buffer.alloc(0));
+    fs.unlinkSync(path.join(audioDir, 'female', 'one.mp3'));
+    fs.writeFileSync(path.join(audioDir, 'male', 'orphan.mp3'), Buffer.from('ID3-orphan'));
+    const bad = verifyDistDirectory({
+      distDir,
+      publicHeadersPath: null,
+      imageVariantsPath: variantsPath,
+      audioManifestPath,
+    });
+    expect(bad.errors.some((e) => e.includes('Empty (0-byte) audio MP3'))).toBe(true);
+    expect(bad.errors.some((e) => e.includes('Missing expected audio MP3'))).toBe(true);
+    expect(bad.errors.some((e) => e.includes('Unexpected extra orphan MP3'))).toBe(true);
+  });
+
+  it('fails when requireStaticChunkGuards is enabled and guarded chunk prefixes are missing', () => {
+    const { distDir, variantsPath } = createFixtureDist();
+    const result = verifyDistDirectory({
+      distDir,
+      publicHeadersPath: null,
+      imageVariantsPath: variantsPath,
+      requireStaticChunkGuards: true,
+    });
+    expect(result.errors.some((e) => e.includes('SourcesTab-'))).toBe(true);
+    expect(result.errors.some((e) => e.includes('SavedCollectionDrawer-'))).toBe(true);
+    expect(result.errors.some((e) => e.includes('HistoricMapTab-'))).toBe(true);
+    expect(result.errors.some((e) => e.includes('TimelineTab-'))).toBe(true);
+  });
 });

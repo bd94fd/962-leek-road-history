@@ -18,6 +18,7 @@ const DEFAULT_DIST_DIR = path.join(ROOT, 'dist');
 const DEFAULT_PUBLIC_HEADERS_PATH = path.join(ROOT, 'public', '_headers');
 const DEFAULT_PUBLIC_SW_PATH = path.join(ROOT, 'public', 'sw.js');
 const DEFAULT_IMAGE_VARIANTS_PATH = path.join(ROOT, 'src', 'data', 'imageVariants.json');
+const DEFAULT_AUDIO_MANIFEST_PATH = path.join(ROOT, 'src', 'data', 'audioManifest.json');
 const RAW_IMAGE_EXTENSIONS = new Set(['.png', '.jpg', '.jpeg']);
 const OPTIMIZED_EXTENSIONS = new Set(['.webp', '.avif']);
 export const MAX_INITIAL_JS_GZIP_BYTES = 115_000;
@@ -369,9 +370,13 @@ export function verifyDistDirectory({
   imageVariantsPath = path.resolve(distDir) === path.resolve(DEFAULT_DIST_DIR)
     ? DEFAULT_IMAGE_VARIANTS_PATH
     : null,
+  audioManifestPath = path.resolve(distDir) === path.resolve(DEFAULT_DIST_DIR)
+    ? DEFAULT_AUDIO_MANIFEST_PATH
+    : null,
   requirePrerender = path.resolve(distDir) === path.resolve(DEFAULT_DIST_DIR),
   requireFontPreloads = path.resolve(distDir) === path.resolve(DEFAULT_DIST_DIR),
   requirePwaAssets = path.resolve(distDir) === path.resolve(DEFAULT_DIST_DIR),
+  requireStaticChunkGuards = path.resolve(distDir) === path.resolve(DEFAULT_DIST_DIR),
   maxInitialJsGzipBytes = MAX_INITIAL_JS_GZIP_BYTES,
   maxInstallPrecacheGzipBytes = MAX_INSTALL_PRECACHE_GZIP_BYTES,
   maxDistFileCount = MAX_DIST_FILE_COUNT,
@@ -518,7 +523,14 @@ export function verifyDistDirectory({
       const assetFiles = fs.readdirSync(assetsDir).filter((file) => file.endsWith('.js'));
       for (const guard of STATIC_CHUNK_CLOSURE_GUARDS) {
         const entryChunk = assetFiles.find((file) => file.startsWith(guard.chunkPrefix));
-        if (!entryChunk) continue;
+        if (!entryChunk) {
+          if (requireStaticChunkGuards) {
+            errors.push(
+              `Missing required guarded chunk "${guard.chunkPrefix}*" in dist/assets/ for ${guard.label}.`
+            );
+          }
+          continue;
+        }
         const closureFiles = collectStaticChunkClosure(assetsDir, entryChunk);
         if (typeof guard.maxGzipBytes === 'number' && guard.maxGzipBytes > 0) {
           let closureGzipBytes = 0;
@@ -567,6 +579,59 @@ export function verifyDistDirectory({
       const publicHeadersContent = fs.readFileSync(publicHeadersPath, 'utf8');
       if (distHeadersContent !== publicHeadersContent) {
         errors.push(`dist/_headers does not match ${publicHeadersPath}`);
+      }
+    }
+  }
+
+  if (audioManifestPath) {
+    if (!fs.existsSync(audioManifestPath)) {
+      errors.push(`Missing audio manifest file: ${audioManifestPath}`);
+    } else {
+      let audioManifest;
+      try {
+        audioManifest = JSON.parse(fs.readFileSync(audioManifestPath, 'utf8'));
+      } catch (err) {
+        errors.push(`Failed to parse audio manifest (${audioManifestPath}): ${err.message}`);
+      }
+      if (audioManifest && typeof audioManifest === 'object' && !Array.isArray(audioManifest)) {
+        const tracks = audioManifest.tracks ?? {};
+        const expectedAudioFiles = new Set();
+        const distAudioDir = path.join(distDir, 'audio');
+        for (const [trackId, voices] of Object.entries(tracks)) {
+          for (const voiceKey of ['male', 'female']) {
+            const src = voices?.[voiceKey]?.src;
+            if (typeof src !== 'string' || !src.startsWith('/audio/')) {
+              errors.push(
+                `audioManifest (${trackId}.${voiceKey}): invalid or missing /audio/ src "${src}"`
+              );
+              continue;
+            }
+            const relAudio = src.slice('/audio/'.length);
+            expectedAudioFiles.add(relAudio);
+            const distAudioFile = path.join(distAudioDir, relAudio);
+            if (!fs.existsSync(distAudioFile) || !fs.statSync(distAudioFile).isFile()) {
+              errors.push(`Missing expected audio MP3 in dist/audio/: ${relAudio}`);
+            } else if (fs.statSync(distAudioFile).size === 0) {
+              errors.push(`Empty (0-byte) audio MP3 in dist/audio/: ${relAudio}`);
+            }
+          }
+        }
+        if (fs.existsSync(distAudioDir) && fs.statSync(distAudioDir).isDirectory()) {
+          const walkAudioMp3s = (dir, prefix = '') => {
+            for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+              const rel = prefix ? `${prefix}/${entry.name}` : entry.name;
+              const full = path.join(dir, entry.name);
+              if (entry.isDirectory()) {
+                walkAudioMp3s(full, rel);
+              } else if (entry.isFile() && entry.name.endsWith('.mp3')) {
+                if (!expectedAudioFiles.has(rel)) {
+                  errors.push(`Unexpected extra orphan MP3 in dist/audio/: ${rel}`);
+                }
+              }
+            }
+          };
+          walkAudioMp3s(distAudioDir);
+        }
       }
     }
   }

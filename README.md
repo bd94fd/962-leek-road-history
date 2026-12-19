@@ -55,6 +55,7 @@ npm run verify
 - `npm run sync:dossier` — Synchronise local image alt captions in `docs/962_leek_road_dossier.md` in place from `src/data/imageManifest.json`.
 - `npm run sync:storytelling-indexes` — Deterministically regenerate the lightweight eager storytelling indexes (`src/data/comparisonPairsIndex.ts`, `src/data/walkthroughsIndex.ts`, `src/data/sourceBacklinks.json`, `src/data/mapPlatesIndex.json`, and `src/data/timelineSpatialPlatesIndex.json`) via `scripts/generate-storytelling-indexes.mjs` (`--backlinks` regenerates backlinks; `--check` verifies zero drift).
 - `npm test` (`npm run test`) — Run the Vitest UI & data test suite.
+- `npm run test:smoke` — Run the fast `<App />` shell smoke test suite (`src/App.test.tsx`, `src/test/wave13AppSmoke.test.tsx`, `src/test/wave62AppFlowsSmoke.test.tsx`, and `src/test/wave70OfflineMapBannerSmoke.test.tsx`).
 - `npm run build:bundle` — Run `node scripts/generate-storytelling-indexes.mjs --backlinks` followed by the Vite production bundle (`vite build`) and the static landing-shell prerender (`node scripts/prerender-landing.mjs`) without re-running pre-build validation checks.
 - `npm run build` — Run `npm run validate:records`, `npm run typecheck`, and `npm run build:bundle`.
 - `npm run prepare` — Install Husky Git hooks locally (executed automatically by `npm install`).

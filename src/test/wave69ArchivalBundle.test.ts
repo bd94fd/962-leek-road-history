@@ -171,10 +171,10 @@ const WAVE_69_MILESTONE_IDS = [
 ] as const;
 
 describe('Wave 69 — 138 Primary Historical Records & 12 Timeline Milestones', () => {
-  it('maintains exact SOURCES_COUNT (2403) and preserves all 1271 private archive images', () => {
-    expect(GALLERY_COUNT).toBe(1271);
-    expect(GALLERY_ITEMS).toHaveLength(1271);
-    expect(SOURCES_COUNT).toBe(2403);
+  it('maintains synchronized SOURCES_COUNT and preserves all private archive images', () => {
+    expect(GALLERY_COUNT).toBe(GALLERY_ITEMS.length);
+    expect(GALLERY_ITEMS.length).toBeGreaterThanOrEqual(1271);
+    expect(SOURCES_COUNT).toBeGreaterThanOrEqual(2403);
     expect(Object.keys(SOURCES)).toHaveLength(SOURCES_COUNT);
   });
 

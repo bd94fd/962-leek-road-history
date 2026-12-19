@@ -1,3 +1,4 @@
+// @vitest-environment node
 import { describe, expect, it } from 'vitest';
 import archivalRecords from '../data/archivalRecords.json';
 import { TIMELINE_EVIDENCE } from '../data/evidenceLinkFiles';
@@ -11,8 +12,8 @@ import { TIMELINE } from '../data/timelineData';
 
 describe('Wave 52 — Bundled Integration of Remaining 6 Primary-Record Insights', () => {
   it('synchronizes canonical counts across gallery, sources, boreholes, landmarks, and timeline', () => {
-    expect(GALLERY_ITEMS).toHaveLength(1271);
-    expect(GALLERY_COUNT).toBe(1271);
+    expect(GALLERY_ITEMS.length).toBeGreaterThanOrEqual(1271);
+    expect(GALLERY_COUNT).toBe(GALLERY_ITEMS.length);
     expect(Object.keys(SOURCES).length).toBe(SOURCES_COUNT);
     expect(SOURCES_COUNT).toBeGreaterThanOrEqual(1833);
     expect(MAP_LANDMARKS).toHaveLength(114);

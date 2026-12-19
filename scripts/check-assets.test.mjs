@@ -1,8 +1,15 @@
+// @vitest-environment node
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
-import { validateSourceCatalog } from './check-assets.mjs';
+import {
+  RETIRED_640W_FILE_RE,
+  validateAudioManifest,
+  validateDocImageCountMentions,
+  validateImageVariantDerivatives,
+  validateSourceCatalog,
+} from './check-assets.mjs';
 
 const tempDirs = [];
 
@@ -223,5 +230,132 @@ describe('validateSourceCatalog', () => {
       'src/data/canalRiverTrustSources.json[1]: catalog file "crt_2.jpg" is missing from src/data/imageManifest.json',
       'src/data/canalRiverTrustSources.json[1] (crt_2.jpg): missing required "sourceUrl"',
     ]);
+  });
+});
+
+describe('check-assets Wave 70 hardened validators', () => {
+  it('matches hyphenated gallery image counts in README.md and DESIGN.md and flags stale counts', () => {
+    const errors = [];
+    const doc = [
+      'A 1271-image archival gallery for Bucknall.',
+      'Explore the 1271-Image Pictures Gallery and 1271-Image Gallery.',
+    ].join('\n');
+    const matches = validateDocImageCountMentions(doc, 'README.md', 1271, (m) => errors.push(m));
+    expect(matches).toBe(3);
+    expect(errors).toEqual([]);
+
+    const staleErrors = [];
+    const staleDoc = 'A 999-image archival gallery and 999-Image Gallery.';
+    const staleMatches = validateDocImageCountMentions(staleDoc, 'DESIGN.md', 1271, (m) =>
+      staleErrors.push(m)
+    );
+    expect(staleMatches).toBe(2);
+    expect(staleErrors).toHaveLength(2);
+  });
+
+  it('enforces AVIF presence by profile and rejects retired w640 derivatives', () => {
+    const disk = new Set([
+      'a.full.webp',
+      'a.480w.webp',
+      'a.480w.avif',
+      'a.640w.webp',
+      'a.640w.avif',
+    ]);
+
+    const missingAvifErrors = [];
+    validateImageVariantDerivatives({
+      file: 'a.jpg',
+      variant: { profile: 'photo', full: '/images/optimized/a.full.webp' },
+      optimizedDiskFiles: disk,
+      referencedOptimizedFiles: new Set(),
+      addError: (m) => missingAvifErrors.push(m),
+    });
+    expect(missingAvifErrors.some((e) => e.includes('missing required non-empty avif'))).toBe(true);
+
+    const photoNoFullAvifErrors = [];
+    validateImageVariantDerivatives({
+      file: 'a.jpg',
+      variant: {
+        profile: 'photo',
+        full: '/images/optimized/a.full.webp',
+        w640: '/images/optimized/a.640w.webp',
+        avif: { w480: '/images/optimized/a.480w.avif', w640: '/images/optimized/a.640w.avif' },
+      },
+      optimizedDiskFiles: disk,
+      referencedOptimizedFiles: new Set(),
+      addError: (m) => photoNoFullAvifErrors.push(m),
+    });
+    expect(photoNoFullAvifErrors.some((e) => e.includes('.w640'))).toBe(true);
+    expect(photoNoFullAvifErrors.some((e) => e.includes('.avif.w640'))).toBe(true);
+    expect(photoNoFullAvifErrors.some((e) => e.includes('avif.full'))).toBe(true);
+
+    // document-lossless allows omitting avif.full as long as an AVIF thumbnail exists
+    const docOkErrors = [];
+    validateImageVariantDerivatives({
+      file: 'doc.png',
+      variant: {
+        profile: 'document-lossless',
+        full: '/images/optimized/a.full.webp',
+        avif: { w480: '/images/optimized/a.480w.avif' },
+      },
+      optimizedDiskFiles: disk,
+      referencedOptimizedFiles: new Set(),
+      addError: (m) => docOkErrors.push(m),
+    });
+    expect(docOkErrors).toEqual([]);
+
+    expect(RETIRED_640W_FILE_RE.test('plate-640w.webp')).toBe(true);
+    expect(RETIRED_640W_FILE_RE.test('plate.640w.abc123.avif')).toBe(true);
+    expect(RETIRED_640W_FILE_RE.test('plate.480w.abc123.avif')).toBe(false);
+  });
+
+  it('validates audioManifest.json presence, /audio/ prefix, non-zero MP3 bytes, and track-key parity', () => {
+    const dir = makeTempDir();
+    const audioDir = path.join(dir, 'public', 'audio');
+    fs.mkdirSync(path.join(audioDir, 'male'), { recursive: true });
+    fs.mkdirSync(path.join(audioDir, 'female'), { recursive: true });
+
+    const missingErrors = [];
+    validateAudioManifest({
+      audioManifestPath: path.join(dir, 'missing.json'),
+      publicAudioDir: audioDir,
+      expectedTrackKeys: new Set(['story:a']),
+      addError: (m) => missingErrors.push(m),
+    });
+    expect(missingErrors[0]).toContain('Missing required src/data/audioManifest.json');
+
+    const manifestPath = path.join(dir, 'audioManifest.json');
+    fs.writeFileSync(path.join(audioDir, 'male', 'a.mp3'), Buffer.alloc(0)); // 0 bytes
+    fs.writeFileSync(path.join(audioDir, 'female', 'a.mp3'), Buffer.from('ID3...'));
+    fs.writeFileSync(
+      manifestPath,
+      JSON.stringify({
+        tracks: {
+          'story:a': {
+            male: { src: '/audio/male/a.mp3', durationSec: 12 },
+            female: { src: 'female/a.mp3', durationSec: 12 }, // missing /audio/ prefix
+          },
+          'story:extra': {
+            male: { src: '/audio/male/missing.mp3', durationSec: 10 },
+            female: { src: '/audio/female/a.mp3', durationSec: 10 },
+          },
+        },
+      })
+    );
+
+    const errors = [];
+    validateAudioManifest({
+      audioManifestPath: manifestPath,
+      publicAudioDir: audioDir,
+      expectedTrackKeys: new Set(['story:a', 'guided:tour1:stop1']),
+      addError: (m) => errors.push(m),
+    });
+    expect(errors.some((e) => e.includes('missing expected track key "guided:tour1:stop1"'))).toBe(
+      true
+    );
+    expect(errors.some((e) => e.includes('unexpected track key "story:extra"'))).toBe(true);
+    expect(errors.some((e) => e.includes('empty (0-byte) MP3'))).toBe(true);
+    expect(errors.some((e) => e.includes('must start with "/audio/"'))).toBe(true);
+    expect(errors.some((e) => e.includes('missing MP3 file on disk'))).toBe(true);
   });
 });

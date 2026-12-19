@@ -17,6 +17,7 @@
     "build:bundle": "node scripts/generate-storytelling-indexes.mjs --backlinks && vite build && node scripts/prerender-landing.mjs",
     "build": "npm run validate:records && npm run typecheck && npm run build:bundle",
     "test": "vitest run",
+    "test:smoke": "vitest run src/App.test.tsx src/test/wave13AppSmoke.test.tsx src/test/wave62AppFlowsSmoke.test.tsx src/test/wave70OfflineMapBannerSmoke.test.tsx",
     "check:assets": "node scripts/check-assets.mjs",
     "check:links": "node scripts/check-links.mjs",
     "check:links:live": "node scripts/check-links.mjs --live",

@@ -155,25 +155,145 @@ export function extractMarkdownHeadings(markdownContent) {
   return slugs;
 }
 
-function stripTrailingUrlPunctuation(rawUrl) {
+const SHARED_URL_REGEX = /\bhttps?:\/\/[^\s'"`<>]+/gi;
+
+export function stripTrailingUrlPunctuation(rawUrl) {
   let cleaned = String(rawUrl ?? '').trim();
-  while (/[.,;:!?]$/.test(cleaned)) {
-    cleaned = cleaned.slice(0, -1);
-  }
-  // Balance trailing closing parentheses not matched by an opening parenthesis
-  while (cleaned.endsWith(')')) {
-    const opens = (cleaned.match(/\(/g) ?? []).length;
-    const closes = (cleaned.match(/\)/g) ?? []).length;
-    if (closes > opens) {
+  let prev;
+  do {
+    prev = cleaned;
+    while (/[.,;:!?]$/.test(cleaned)) {
       cleaned = cleaned.slice(0, -1);
-    } else {
-      break;
     }
-  }
+    // Balance trailing closing parentheses not matched by an opening parenthesis
+    while (cleaned.endsWith(')')) {
+      const opens = (cleaned.match(/\(/g) ?? []).length;
+      const closes = (cleaned.match(/\)/g) ?? []).length;
+      if (closes > opens) {
+        cleaned = cleaned.slice(0, -1);
+      } else {
+        break;
+      }
+    }
+  } while (cleaned !== prev);
   return cleaned;
 }
 
-function loadSpaHashValidators(rootDir) {
+function extractBalancedBlock(src, startIndex, openChar, closeChar) {
+  let depth = 0;
+  let quote = null;
+  for (let i = startIndex; i < src.length; i += 1) {
+    const ch = src[i];
+    if (quote) {
+      if (ch === '\\') {
+        i += 1;
+        continue;
+      }
+      if (ch === quote) quote = null;
+      continue;
+    }
+    if (ch === '/' && src[i + 1] === '/') {
+      while (i < src.length && src[i] !== '\n') i += 1;
+      continue;
+    }
+    if (ch === '/' && src[i + 1] === '*') {
+      i += 2;
+      while (i < src.length && !(src[i] === '*' && src[i + 1] === '/')) i += 1;
+      i += 1;
+      continue;
+    }
+    if (ch === "'" || ch === '"' || ch === '`') {
+      quote = ch;
+      continue;
+    }
+    if (ch === openChar) {
+      depth += 1;
+    } else if (ch === closeChar) {
+      depth -= 1;
+      if (depth === 0) {
+        return src.slice(startIndex + 1, i);
+      }
+    }
+  }
+  return null;
+}
+
+function extractConstArrayBlock(src, constName) {
+  const declRe = new RegExp(`(?:export\\s+)?const\\s+${constName}\\b[^=]*=\\s*\\[`);
+  const match = declRe.exec(src);
+  if (!match) return null;
+  const openIdx = match.index + match[0].length - 1;
+  return extractBalancedBlock(src, openIdx, '[', ']');
+}
+
+function extractTopLevelArrayObjectIds(arrayBody) {
+  const ids = [];
+  if (!arrayBody) return ids;
+  let braceDepth = 0;
+  let bracketDepth = 0;
+  let quote = null;
+  let i = 0;
+  while (i < arrayBody.length) {
+    const ch = arrayBody[i];
+    if (quote) {
+      if (ch === '\\') {
+        i += 2;
+        continue;
+      }
+      if (ch === quote) quote = null;
+      i += 1;
+      continue;
+    }
+    if (ch === '/' && arrayBody[i + 1] === '/') {
+      while (i < arrayBody.length && arrayBody[i] !== '\n') i += 1;
+      continue;
+    }
+    if (ch === '/' && arrayBody[i + 1] === '*') {
+      i += 2;
+      while (i < arrayBody.length && !(arrayBody[i] === '*' && arrayBody[i + 1] === '/')) i += 1;
+      i += 2;
+      continue;
+    }
+    if (ch === "'" || ch === '"' || ch === '`') {
+      quote = ch;
+      i += 1;
+      continue;
+    }
+    if (ch === '{') {
+      braceDepth += 1;
+      i += 1;
+      continue;
+    }
+    if (ch === '}') {
+      braceDepth = Math.max(0, braceDepth - 1);
+      i += 1;
+      continue;
+    }
+    if (ch === '[') {
+      bracketDepth += 1;
+      i += 1;
+      continue;
+    }
+    if (ch === ']') {
+      bracketDepth = Math.max(0, bracketDepth - 1);
+      i += 1;
+      continue;
+    }
+    if (braceDepth === 1 && bracketDepth === 0) {
+      const rest = arrayBody.slice(i);
+      const idMatch = /^id\s*:\s*['"]([a-z0-9_-]+)['"]/i.exec(rest);
+      if (idMatch && (i === 0 || !/[A-Za-z0-9_$]/.test(arrayBody[i - 1]))) {
+        ids.push(idMatch[1]);
+        i += idMatch[0].length;
+        continue;
+      }
+    }
+    i += 1;
+  }
+  return ids;
+}
+
+export function loadSpaHashValidators(rootDir) {
   const validTabs = new Set([
     'explore',
     'overview',
@@ -218,31 +338,95 @@ function loadSpaHashValidators(rootDir) {
   }
 
   const validStoryIds = new Set();
-  const storiesPath = path.join(rootDir, 'src', 'data', 'localStories.ts');
-  if (fs.existsSync(storiesPath)) {
-    const src = fs.readFileSync(storiesPath, 'utf8');
-    for (const m of src.matchAll(/\bid:\s*['"]([a-z0-9_-]+)['"]/gi)) {
-      validStoryIds.add(m[1]);
+  const storiesIndexPath = path.join(rootDir, 'src', 'data', 'localStoriesIndex.ts');
+  if (fs.existsSync(storiesIndexPath)) {
+    const src = fs.readFileSync(storiesIndexPath, 'utf8');
+    const basesBlock = extractConstArrayBlock(src, 'STORY_SUMMARY_BASES');
+    for (const id of extractTopLevelArrayObjectIds(basesBlock)) {
+      validStoryIds.add(id);
     }
   }
 
   const validLandmarkIds = new Set();
-  for (const rel of ['src/data/landmarkIndex.ts', 'src/data/mapData.ts']) {
-    const p = path.join(rootDir, rel);
-    if (fs.existsSync(p)) {
-      const src = fs.readFileSync(p, 'utf8');
-      for (const m of src.matchAll(/\bid:\s*['"]([a-z0-9_-]+)['"]/gi)) {
-        validLandmarkIds.add(m[1]);
+  const landmarkIndexPath = path.join(rootDir, 'src', 'data', 'landmarkIndex.ts');
+  if (fs.existsSync(landmarkIndexPath)) {
+    const src = fs.readFileSync(landmarkIndexPath, 'utf8');
+    const block = extractConstArrayBlock(src, 'LANDMARK_INDEX');
+    for (const id of extractTopLevelArrayObjectIds(block)) {
+      validLandmarkIds.add(id);
+    }
+  }
+  const mapDataPath = path.join(rootDir, 'src', 'data', 'mapData.ts');
+  if (fs.existsSync(mapDataPath)) {
+    const src = fs.readFileSync(mapDataPath, 'utf8');
+    const rawBlock = extractConstArrayBlock(src, 'RAW_MAP_LANDMARKS');
+    for (const id of extractTopLevelArrayObjectIds(rawBlock)) {
+      validLandmarkIds.add(id);
+    }
+    const directBlock = extractConstArrayBlock(src, 'MAP_LANDMARKS');
+    for (const id of extractTopLevelArrayObjectIds(directBlock)) {
+      validLandmarkIds.add(id);
+    }
+  }
+
+  const validTrailIds = new Set();
+  const validTourIds = new Set();
+  const mapRegistryPath = path.join(rootDir, 'src', 'data', 'mapRegistry.ts');
+  if (fs.existsSync(mapRegistryPath)) {
+    const src = fs.readFileSync(mapRegistryPath, 'utf8');
+    const trailBlock = extractConstArrayBlock(src, 'WALKING_ADVENTURE_IDS');
+    if (trailBlock) {
+      for (const m of trailBlock.matchAll(/['"]([a-z0-9_-]+)['"]/gi)) {
+        validTrailIds.add(m[1]);
+      }
+    }
+    const tourBlock = extractConstArrayBlock(src, 'GUIDED_TOUR_IDS');
+    if (tourBlock) {
+      for (const m of tourBlock.matchAll(/['"]([a-z0-9_-]+)['"]/gi)) {
+        validTourIds.add(m[1]);
       }
     }
   }
 
-  return { validTabs, validImageFiles, validStoryIds, validLandmarkIds };
+  const validCompareIds = new Set();
+  const comparisonPairsPath = path.join(rootDir, 'src', 'data', 'comparisonPairs.ts');
+  if (fs.existsSync(comparisonPairsPath)) {
+    const src = fs.readFileSync(comparisonPairsPath, 'utf8');
+    const block = extractConstArrayBlock(src, 'COMPARISON_PAIRS');
+    for (const id of extractTopLevelArrayObjectIds(block)) {
+      validCompareIds.add(id);
+    }
+  }
+  if (validCompareIds.size > 0) {
+    validCompareIds.add('custom');
+  }
+
+  const validSourceIds = new Set();
+  for (const rel of ['src/data/overviewSources.ts', 'src/data/sources.ts']) {
+    const p = path.join(rootDir, rel);
+    if (fs.existsSync(p)) {
+      const parsed = parseSourcesContent(fs.readFileSync(p, 'utf8'), rel);
+      for (const id of parsed.definedSourceIds) {
+        validSourceIds.add(id);
+      }
+    }
+  }
+
+  return {
+    validTabs,
+    validImageFiles,
+    validStoryIds,
+    validLandmarkIds,
+    validTrailIds,
+    validTourIds,
+    validCompareIds,
+    validSourceIds,
+  };
 }
 
-function validateSpaHashRoute(dest, loc, spaValidators, addError) {
+export function validateSpaHashRoute(dest, loc, spaValidators, addError) {
   const fragment = dest.slice(1);
-  if (!/(?:^|&)(?:tab|img|story|landmark|item)=/i.test(fragment)) {
+  if (!/(?:^|&)(?:tab|img|story|landmark|item|pin|trail|tour|compare|source)=/i.test(fragment)) {
     return false;
   }
   const params = new URLSearchParams(fragment);
@@ -273,6 +457,55 @@ function validateSpaHashRoute(dest, loc, spaValidators, addError) {
     !spaValidators.validLandmarkIds.has(landmark)
   ) {
     addError(`${loc}: invalid SPA hash route landmark "${landmark}" in "${dest}"`);
+  }
+  const pin = params.get('pin');
+  if (pin !== null) {
+    const parts = pin.trim().split(',');
+    const lat = parts.length === 2 && parts[0].trim() !== '' ? Number(parts[0].trim()) : Number.NaN;
+    const lon = parts.length === 2 && parts[1].trim() !== '' ? Number(parts[1].trim()) : Number.NaN;
+    if (
+      parts.length !== 2 ||
+      !Number.isFinite(lat) ||
+      !Number.isFinite(lon) ||
+      lat < -90 ||
+      lat > 90 ||
+      lon < -180 ||
+      lon > 180
+    ) {
+      addError(`${loc}: invalid SPA hash route pin "${pin}" in "${dest}"`);
+    }
+  }
+  const trail = params.get('trail');
+  if (
+    trail !== null &&
+    spaValidators?.validTrailIds?.size > 0 &&
+    !spaValidators.validTrailIds.has(trail)
+  ) {
+    addError(`${loc}: invalid SPA hash route trail "${trail}" in "${dest}"`);
+  }
+  const tour = params.get('tour');
+  if (
+    tour !== null &&
+    spaValidators?.validTourIds?.size > 0 &&
+    !spaValidators.validTourIds.has(tour)
+  ) {
+    addError(`${loc}: invalid SPA hash route tour "${tour}" in "${dest}"`);
+  }
+  const compare = params.get('compare');
+  if (
+    compare !== null &&
+    spaValidators?.validCompareIds?.size > 0 &&
+    !spaValidators.validCompareIds.has(compare)
+  ) {
+    addError(`${loc}: invalid SPA hash route compare "${compare}" in "${dest}"`);
+  }
+  const source = params.get('source');
+  if (
+    source !== null &&
+    spaValidators?.validSourceIds?.size > 0 &&
+    !spaValidators.validSourceIds.has(source)
+  ) {
+    addError(`${loc}: invalid SPA hash route source "${source}" in "${dest}"`);
   }
   const item = params.get('item');
   if (item !== null) {
@@ -417,10 +650,12 @@ export function scanMarkdownDocument({
     }
 
     const withoutMdLinks = line.replace(/!?\[[^\]]*\]\(((?:[^()\\]|\\.|(?:\([^()]*\)))*)\)/g, '');
-    const bareUrlRegex = /\bhttps?:\/\/[^\s)>"'`]+/gi;
-    for (const match of withoutMdLinks.matchAll(bareUrlRegex)) {
-      urlCount += 1;
-      validateExternalUrl(stripTrailingUrlPunctuation(match[0]), loc);
+    for (const match of withoutMdLinks.matchAll(SHARED_URL_REGEX)) {
+      const cleaned = stripTrailingUrlPunctuation(match[0]);
+      if (cleaned) {
+        urlCount += 1;
+        validateExternalUrl(cleaned, loc);
+      }
     }
   });
 
@@ -470,6 +705,12 @@ function collectDynamicDataFiles(dataDir, prefix = 'src/data') {
 /**
  * Extracts and validates all external URLs from repository sources.
  */
+const XML_NAMESPACE_URLS = new Set([
+  'http://www.w3.org/2000/svg',
+  'http://www.w3.org/1999/xlink',
+  'http://www.topografix.com/GPX/1/1',
+]);
+
 export function collectRepoExternalLinks(rootDir = ROOT) {
   const dossierPath = path.join(rootDir, 'docs', '962_leek_road_dossier.md');
   const readmePath = path.join(rootDir, 'README.md');
@@ -504,6 +745,9 @@ export function collectRepoExternalLinks(rootDir = ROOT) {
     const trimmed = rawUrl.trim();
     if (!trimmed) {
       addError(`${location}: empty URL`);
+      return;
+    }
+    if (XML_NAMESPACE_URLS.has(trimmed)) {
       return;
     }
     if (/\s/.test(trimmed)) {
@@ -621,11 +865,11 @@ export function collectRepoExternalLinks(rootDir = ROOT) {
     }
 
     const lines = content.split(/\r?\n/);
-    const literalUrlRegex = /\bhttps?:\/\/[^\s'"`<>)]+/gi;
     lines.forEach((line, idx) => {
-      for (const match of line.matchAll(literalUrlRegex)) {
-        if (!seenVideoUrls.has(match[0].trim())) {
-          validateExternalUrl(match[0], `src/data/overviewData.ts:${idx + 1}`);
+      for (const match of line.matchAll(SHARED_URL_REGEX)) {
+        const cleaned = stripTrailingUrlPunctuation(match[0]);
+        if (cleaned && !seenVideoUrls.has(cleaned)) {
+          validateExternalUrl(cleaned, `src/data/overviewData.ts:${idx + 1}`);
         }
       }
     });
@@ -643,11 +887,11 @@ export function collectRepoExternalLinks(rootDir = ROOT) {
       landingUrlIdx += 1;
     }
     const landingLines = landingContent.split(/\r?\n/);
-    const literalUrlRegex = /\bhttps?:\/\/[^\s'"`<>)]+/gi;
     landingLines.forEach((line, idx) => {
-      for (const match of line.matchAll(literalUrlRegex)) {
-        if (!seenLandingUrls.has(match[0].trim())) {
-          validateExternalUrl(match[0], `src/data/landingData.ts:${idx + 1}`);
+      for (const match of line.matchAll(SHARED_URL_REGEX)) {
+        const cleaned = stripTrailingUrlPunctuation(match[0]);
+        if (cleaned && !seenLandingUrls.has(cleaned)) {
+          validateExternalUrl(cleaned, `src/data/landingData.ts:${idx + 1}`);
         }
       }
     });
@@ -655,10 +899,12 @@ export function collectRepoExternalLinks(rootDir = ROOT) {
   if (fs.existsSync(comparisonPairsIndexPath)) {
     const cmpIndexContent = fs.readFileSync(comparisonPairsIndexPath, 'utf8');
     const cmpIndexLines = cmpIndexContent.split(/\r?\n/);
-    const literalUrlRegex = /\bhttps?:\/\/[^\s'"`<>)]+/gi;
     cmpIndexLines.forEach((line, idx) => {
-      for (const match of line.matchAll(literalUrlRegex)) {
-        validateExternalUrl(match[0], `src/data/comparisonPairsIndex.ts:${idx + 1}`);
+      for (const match of line.matchAll(SHARED_URL_REGEX)) {
+        const cleaned = stripTrailingUrlPunctuation(match[0]);
+        if (cleaned) {
+          validateExternalUrl(cleaned, `src/data/comparisonPairsIndex.ts:${idx + 1}`);
+        }
       }
     });
   }
@@ -673,7 +919,6 @@ export function collectRepoExternalLinks(rootDir = ROOT) {
     const content = fs.readFileSync(filePath, 'utf8');
     const lines = content.split(/\r?\n/);
     const urlPropRegex = /\burl\s*:\s*['"`]([^'"`]*)['"`]/g;
-    const literalUrlRegex = /\bhttps?:\/\/[^\s'"`<>]+/gi;
     lines.forEach((line, idx) => {
       const seenOnLine = new Set();
       for (const match of line.matchAll(urlPropRegex)) {
@@ -682,7 +927,7 @@ export function collectRepoExternalLinks(rootDir = ROOT) {
         sourceUrlCount += 1;
         validateExternalUrl(candidate, `${fileLabel}:${idx + 1}`);
       }
-      for (const match of line.matchAll(literalUrlRegex)) {
+      for (const match of line.matchAll(SHARED_URL_REGEX)) {
         const candidate = stripTrailingUrlPunctuation(match[0]);
         if (candidate && !seenOnLine.has(candidate)) {
           seenOnLine.add(candidate);
@@ -694,9 +939,15 @@ export function collectRepoExternalLinks(rootDir = ROOT) {
 
     const parsed = parseSourcesContent(content, fileLabel);
     for (const [urlKey, refs] of parsed.archiveRefsByUrl.entries()) {
-      const existing = sourceArchiveRefsByUrl.get(urlKey) ?? [];
+      let canonicalKey;
+      try {
+        canonicalKey = canonicalizeUrl(urlKey);
+      } catch {
+        canonicalKey = String(urlKey).trim();
+      }
+      const existing = sourceArchiveRefsByUrl.get(canonicalKey) ?? [];
       existing.push(...refs);
-      sourceArchiveRefsByUrl.set(urlKey, existing);
+      sourceArchiveRefsByUrl.set(canonicalKey, existing);
     }
   }
 
@@ -707,13 +958,15 @@ export function collectRepoExternalLinks(rootDir = ROOT) {
   if (fs.existsSync(mapDataPath)) {
     const content = fs.readFileSync(mapDataPath, 'utf8');
     const lines = content.split(/\r?\n/);
-    const literalUrlRegex = /\bhttps?:\/\/[^\s'"`<>)]+/gi;
     lines.forEach((line, idx) => {
-      for (const match of line.matchAll(literalUrlRegex)) {
-        mapUrlCount += 1;
-        validateExternalUrl(match[0], `src/data/mapData.ts:${idx + 1}`, {
-          normalizeTemplate: true,
-        });
+      for (const match of line.matchAll(SHARED_URL_REGEX)) {
+        const cleaned = stripTrailingUrlPunctuation(match[0]);
+        if (cleaned) {
+          mapUrlCount += 1;
+          validateExternalUrl(cleaned, `src/data/mapData.ts:${idx + 1}`, {
+            normalizeTemplate: true,
+          });
+        }
       }
     });
     const sobiLoopMatch = content.match(
@@ -736,10 +989,12 @@ export function collectRepoExternalLinks(rootDir = ROOT) {
   if (fs.existsSync(localStoriesPath)) {
     const content = fs.readFileSync(localStoriesPath, 'utf8');
     const lines = content.split(/\r?\n/);
-    const literalUrlRegex = /\bhttps?:\/\/[^\s'"`<>)]+/gi;
     lines.forEach((line, idx) => {
-      for (const match of line.matchAll(literalUrlRegex)) {
-        validateExternalUrl(match[0], `src/data/localStories.ts:${idx + 1}`);
+      for (const match of line.matchAll(SHARED_URL_REGEX)) {
+        const cleaned = stripTrailingUrlPunctuation(match[0]);
+        if (cleaned) {
+          validateExternalUrl(cleaned, `src/data/localStories.ts:${idx + 1}`);
+        }
       }
     });
   }
@@ -942,9 +1197,8 @@ export function collectRepoExternalLinks(rootDir = ROOT) {
     } else {
       const content = fs.readFileSync(filePath, 'utf8');
       const lines = content.split(/\r?\n/);
-      const literalUrlRegex = /\bhttps?:\/\/[^\s'"`<>)]+/gi;
       lines.forEach((line, idx) => {
-        for (const match of line.matchAll(literalUrlRegex)) {
+        for (const match of line.matchAll(SHARED_URL_REGEX)) {
           const cleaned = stripTrailingUrlPunctuation(match[0]);
           if (cleaned) {
             validateExternalUrl(cleaned, `${label}:${idx + 1}`, { normalizeTemplate: true });
@@ -954,10 +1208,16 @@ export function collectRepoExternalLinks(rootDir = ROOT) {
     }
   }
 
-  // 5. Parse src/App.tsx and non-test src/components/ for external links
+  // 5. Parse src/App.tsx and non-test src/{components,utils,contexts,hooks}/ for external links
+  const utilsDir = path.join(rootDir, 'src', 'utils');
+  const contextsDir = path.join(rootDir, 'src', 'contexts');
+  const hooksDir = path.join(rootDir, 'src', 'hooks');
   const appAndComponentTargets = [
     ['src/App.tsx', appPath],
     ...collectNonTestTsFiles(componentsDir, 'src/components'),
+    ...collectNonTestTsFiles(utilsDir, 'src/utils'),
+    ...collectNonTestTsFiles(contextsDir, 'src/contexts'),
+    ...collectNonTestTsFiles(hooksDir, 'src/hooks'),
   ];
   for (const [label, filePath] of appAndComponentTargets) {
     if (!fs.existsSync(filePath)) {
@@ -966,10 +1226,12 @@ export function collectRepoExternalLinks(rootDir = ROOT) {
     }
     const content = fs.readFileSync(filePath, 'utf8');
     const lines = content.split(/\r?\n/);
-    const literalUrlRegex = /\bhttps?:\/\/[^\s'"`<>)]+/gi;
     lines.forEach((line, idx) => {
-      for (const match of line.matchAll(literalUrlRegex)) {
-        validateExternalUrl(match[0], `${label}:${idx + 1}`);
+      for (const match of line.matchAll(SHARED_URL_REGEX)) {
+        const cleaned = stripTrailingUrlPunctuation(match[0]);
+        if (cleaned) {
+          validateExternalUrl(cleaned, `${label}:${idx + 1}`, { normalizeTemplate: true });
+        }
       }
     });
   }
@@ -1133,7 +1395,18 @@ export async function probeTnaDiscoveryUrl(
         error: `TNA API returned empty citableReference for ${recordId}`,
       };
     }
-    const declaredRefs = sourceArchiveRefsByUrl.get(item.url) ?? [];
+    let lookupKey = item?.canonicalUrl;
+    if (!lookupKey && item?.url) {
+      try {
+        lookupKey = canonicalizeUrl(item.url);
+      } catch {
+        lookupKey = String(item.url).trim();
+      }
+    }
+    const declaredRefs =
+      (lookupKey ? sourceArchiveRefsByUrl.get(lookupKey) : undefined) ??
+      sourceArchiveRefsByUrl.get(item?.url) ??
+      [];
     for (const declared of declaredRefs) {
       if (!citableRefMatchesArchiveRef(citableRef, declared)) {
         return {
@@ -1323,6 +1596,7 @@ export async function probeGazetteUrl(item, circuitBreaker, options = {}) {
     lookup,
     sleepFn = sleep,
     expectedKeywords = item?.expectedKeywords,
+    maxResponseBytes = DEFAULT_MAX_JSON_BYTES,
   } = options;
   const rawUrl = String(item?.canonicalUrl ?? item?.url ?? '').trim();
   if (isExcludedBankruptcyReference(rawUrl)) {
@@ -1371,8 +1645,12 @@ export async function probeGazetteUrl(item, circuitBreaker, options = {}) {
       };
     }
     let data;
-    if (typeof res.text === 'function') {
-      const rawText = (await res.text()).trim();
+    if (
+      (res.body && typeof res.body.getReader === 'function') ||
+      typeof res.arrayBuffer === 'function' ||
+      typeof res.text === 'function'
+    ) {
+      const rawText = (await readBoundedResponseText(res, maxResponseBytes)).trim();
       if (!rawText) {
         return {
           ok: false,

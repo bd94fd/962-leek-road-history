@@ -424,7 +424,11 @@ describe('Wave 61 — Competitor Parity & Natural British Audio Tours', () => {
         }
       >;
 
-      expect(Object.keys(tracks).length).toBe(27);
+      const expectedTrackCount =
+        ENRICHED_LOCAL_STORIES.length +
+        GUIDED_TOURS.reduce((sum, tour) => sum + tour.stops.length, 0);
+      expect(Object.keys(tracks).length).toBe(expectedTrackCount);
+      expect(Object.keys(tracks).length).toBeGreaterThanOrEqual(27);
 
       for (const story of ENRICHED_LOCAL_STORIES) {
         const key = `story:${story.id}`;

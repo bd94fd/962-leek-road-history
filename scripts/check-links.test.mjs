@@ -9,9 +9,12 @@ import {
   extractMarkdownHeadings,
   extractTnaReferenceTokensFromLabel,
   findUnusedAllowlistDomains,
+  loadSpaHashValidators,
   probeGazetteUrl,
   probeTnaDiscoveryUrl,
   scanMarkdownDocument,
+  stripTrailingUrlPunctuation,
+  validateSpaHashRoute,
 } from './check-links.mjs';
 import { createCircuitBreaker } from './lib/firecrawl-guard.mjs';
 
@@ -291,5 +294,120 @@ describe('check-links markdown & allowlist helpers', () => {
     );
     expect(passed.ok).toBe(true);
     expect(passed.status).toBe(200);
+  });
+
+  it('loads exact landmark and story IDs (excluding WALKING_ADVENTURES_INDEX) and validates active SPA hash params', () => {
+    const validators = loadSpaHashValidators(process.cwd());
+    expect(validators.validLandmarkIds.size).toBe(114);
+    expect(validators.validLandmarkIds.has('962-leek-road')).toBe(true);
+    expect(validators.validLandmarkIds.has('nls-6inch')).toBe(false);
+    expect(validators.validStoryIds.size).toBe(15);
+    expect(validators.validStoryIds.has('steam-trains-down-the-road')).toBe(true);
+    expect(validators.validStoryIds.has('trains-canal')).toBe(false);
+    expect(validators.validTrailIds.has('trains-canal')).toBe(true);
+    expect(validators.validTourIds.has('chronological-era')).toBe(true);
+    expect(validators.validCompareIds.has('custom')).toBe(true);
+    expect(validators.validSourceIds.size).toBeGreaterThan(0);
+
+    const errors = [];
+    const addError = (msg) => errors.push(msg);
+
+    expect(
+      validateSpaHashRoute(
+        '#tab=map&pin=53.02656,-2.15276&trail=trains-canal&tour=chronological-era&compare=custom&landmark=962-leek-road',
+        'DOC.md:1',
+        validators,
+        addError
+      )
+    ).toBe(true);
+    expect(errors).toEqual([]);
+
+    validateSpaHashRoute(
+      '#tab=map&pin=999,0&trail=bad-trail&tour=bad-tour&compare=bad-compare&source=bad-source',
+      'DOC.md:2',
+      validators,
+      addError
+    );
+    expect(errors).toHaveLength(5);
+    expect(errors.some((e) => e.includes('pin'))).toBe(true);
+    expect(errors.some((e) => e.includes('trail'))).toBe(true);
+    expect(errors.some((e) => e.includes('tour'))).toBe(true);
+    expect(errors.some((e) => e.includes('compare'))).toBe(true);
+    expect(errors.some((e) => e.includes('source'))).toBe(true);
+  });
+
+  it('preserves balanced parentheses in URLs and scans src/utils, src/contexts, and src/hooks', () => {
+    expect(
+      stripTrailingUrlPunctuation(
+        'https://commons.wikimedia.org/wiki/File:Bucknall_(geograph_123).jpg).'
+      )
+    ).toBe('https://commons.wikimedia.org/wiki/File:Bucknall_(geograph_123).jpg');
+
+    const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'check-links-targets-'));
+    try {
+      for (const rel of [
+        [
+          'src/utils/u.ts',
+          `export const U = 'https://commons.wikimedia.org/wiki/File:Test_(1).jpg';`,
+        ],
+        ['src/contexts/c.tsx', `export const C = 'https://example.org/from-context';`],
+        ['src/hooks/h.ts', `export const H = 'https://example.org/from-hook';`],
+      ]) {
+        const full = path.join(tmpDir, rel[0]);
+        fs.mkdirSync(path.dirname(full), { recursive: true });
+        fs.writeFileSync(full, `${rel[1]}\n`, 'utf8');
+      }
+      const collected = collectRepoExternalLinks(tmpDir);
+      const urls = collected.externalLinks.map((l) => l.url);
+      expect(urls).toContain('https://commons.wikimedia.org/wiki/File:Test_(1).jpg');
+      expect(urls).toContain('https://example.org/from-context');
+      expect(urls).toContain('https://example.org/from-hook');
+    } finally {
+      fs.rmSync(tmpDir, { recursive: true, force: true });
+    }
+  });
+
+  it('looks up canonicalUrl in sourceArchiveRefsByUrl for TNA probes and enforces bounded Gazette response size', async () => {
+    const breaker = createCircuitBreaker();
+    const refsByCanonical = new Map([
+      ['https://discovery.nationalarchives.gov.uk/details/r/C13339', ['RG 14/16522']],
+    ]);
+    const mismatch = await probeTnaDiscoveryUrl(
+      {
+        url: 'https://discovery.nationalarchives.gov.uk/details/r/C13339/',
+        canonicalUrl: 'https://discovery.nationalarchives.gov.uk/details/r/C13339',
+      },
+      'C13339',
+      refsByCanonical,
+      breaker,
+      {
+        fetchImpl: async () => ({
+          ok: true,
+          status: 200,
+          text: async () => JSON.stringify({ citableReference: 'WRONG 99/1', title: 'Other' }),
+        }),
+        lookup: async () => [{ address: '1.1.1.1', family: 4 }],
+        sleepFn: async () => {},
+      }
+    );
+    expect(mismatch.ok).toBe(false);
+    expect(mismatch.error).toContain('does not match declared archiveRef');
+
+    const oversized = await probeGazetteUrl(
+      { url: 'https://www.thegazette.co.uk/London/issue/26090/page/5122' },
+      breaker,
+      {
+        maxResponseBytes: 32,
+        fetchImpl: async () => ({
+          ok: true,
+          status: 200,
+          text: async () => JSON.stringify({ entry: [{ title: 'A'.repeat(200) }] }),
+        }),
+        lookup: async () => [{ address: '1.1.1.1', family: 4 }],
+        sleepFn: async () => {},
+      }
+    );
+    expect(oversized.ok).toBe(false);
+    expect(oversized.error).toContain('exceeds maximum allowed');
   });
 });

@@ -312,12 +312,42 @@ describe('Hugging Face open dataset export (offline)', () => {
         }
       }
 
-      // Archival catalogue split includes only verified archive_slot entries and zero homonyms
+      // Archival catalogue split includes only verified archive_slot entries
       for (const row of rowsByFile['archival_catalogue.jsonl']) {
         expect(row.record_type).toBe('archive_slot');
         expect(row.transcription_status).toBe('verified');
         expect(row.evidence_confidence).toBe('verified');
-        expect(JSON.stringify(row)).not.toMatch(/ST6\s*8PE|Norton\s+Green/i);
+      }
+
+      // Enforce zero excluded homonyms across all 24 exported JSONL splits
+      // (skipping excluded_homonyms.jsonl which intentionally documents exclusions)
+      const CALDON_UPPER_CORRIDOR_SPLITS = new Set([
+        'image_manifest.jsonl',
+        'landmarks.jsonl',
+        'sources.jsonl',
+        'statutory_heritage.jsonl',
+        'timeline.jsonl',
+        'timeline_spatial_layers.jsonl',
+      ]);
+      for (const splitFile of HF_EXPORT_SPLIT_FILES) {
+        if (splitFile === 'excluded_homonyms.jsonl') continue;
+        for (const row of rowsByFile[splitFile]) {
+          let serialized = JSON.stringify(row).replace(
+            /\([^)]*\b(?:exclude|distinct from)\b[^)]*\)/gi,
+            ''
+          );
+          if (
+            CALDON_UPPER_CORRIDOR_SPLITS.has(splitFile) &&
+            /caldon\s+canal|stockton-brook-top-lock-group|ia_vch_stafford_vol1_1908_p64_p338|1374601|1188517|1038128|1038127|1038091|1188955|1188897/i.test(
+              serialized
+            )
+          ) {
+            serialized = serialized.replace(/\bStockton\s+Brook\b/gi, '');
+          }
+          expect(serialized, `${splitFile} row matched EXCLUDED_HOMONYM_REGEX`).not.toMatch(
+            EXCLUDED_HOMONYM_REGEX
+          );
+        }
       }
 
       // Image manifest split includes required non-binary creator metadata
