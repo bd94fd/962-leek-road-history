@@ -108,7 +108,7 @@
         },
         "promotedRecordId": {
           "type": ["string", "null"],
-          "pattern": "^[a-z0-9_]+$"
+          "pattern": "^[a-z0-9_-]+$"
         },
         "notes": { "type": "string" }
       },
@@ -124,7 +124,7 @@
               "promotedRecordId": {
                 "type": "string",
                 "minLength": 1,
-                "pattern": "^[a-z0-9_]+$"
+                "pattern": "^[a-z0-9_-]+$"
               }
             }
           },

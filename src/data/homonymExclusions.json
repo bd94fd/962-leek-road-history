@@ -13,7 +13,13 @@
     "\\bCambs\\b",
     "\\bCounty\\s+Carlow\\b",
     "\\bBaddeley\\s+Green\\b",
-    "\\bStockton\\s+Brook\\b"
+    "\\bStockton\\s+Brook\\b",
+    "\\bMilton\\s+Regis\\b",
+    "\\bMilton(?:,\\s*|\\s+in\\s+)Kent\\b",
+    "\\b(?:Little|Over|Middle)\\s+Hulton\\b",
+    "\\bNorthwood(?:,\\s*|\\s+)(?:Shrewsbury|Ruislip|Middlesex)\\b",
+    "\\bMossfield(?:,\\s*|\\s+)Oban\\b",
+    "\\bBlakelow(?:,\\s*|\\s+)(?:Swynnerton|Cheshire)\\b"
   ],
   "excludedBankruptcyPatterns": [
     "\\blondon_gazette_1975_tanners_rd_23\\b",

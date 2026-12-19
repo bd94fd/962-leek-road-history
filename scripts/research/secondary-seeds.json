@@ -46,9 +46,9 @@
       "localities": ["Birches Head", "Bucknall", "Trent Terrace", "962 Leek Road"]
     },
     {
-      "id": "vch_staffs_vol8_stoke_buildings_manors",
-      "title": "British History Online — VCH Staffordshire Vol. 8 pp. 173–188 (Stoke-upon-Trent: Buildings, manors and estates)",
-      "url": "https://www.british-history.ac.uk/vch/staffs/vol8/pp173-188",
+      "id": "vch_staffs_vol8_bucknall_botteslow_manors",
+      "title": "British History Online — VCH Staffordshire Vol. 8 pp. 246–247 (Bucknall, Botteslow & Berry Hill Manors)",
+      "url": "https://www.british-history.ac.uk/vch/staffs/vol8/pp246-247",
       "type": "html",
       "sourceCategory": "heritage_site",
       "localities": ["Bucknall", "Trent Terrace", "962 Leek Road", "Caldon Canal"]
@@ -244,6 +244,126 @@
       "type": "html",
       "sourceCategory": "regional_article",
       "localities": ["Carmountside", "Abbey Hulton", "Milton"]
+    },
+    {
+      "id": "cuct_rss",
+      "title": "Caldon & Uttoxeter Canals Trust — News & Heritage RSS Feed",
+      "url": "https://cuct.org.uk/rss.xml",
+      "type": "rss",
+      "sourceCategory": "society_page",
+      "localities": ["Caldon Canal", "Milton", "Foxley", "Birches Head"]
+    },
+    {
+      "id": "potteries_heritage_society_rss",
+      "title": "Potteries Heritage Society — News & Articles RSS Feed",
+      "url": "https://www.potteries.org.uk/rss.xml",
+      "type": "rss",
+      "sourceCategory": "society_page",
+      "localities": ["Abbey Hulton", "Bucknall", "Caldon Canal", "Birches Head"]
+    },
+    {
+      "id": "nmrs_rss",
+      "title": "Northern Mine Research Society — Mining Heritage RSS Feed",
+      "url": "https://nmrs.org.uk/feed/",
+      "type": "rss",
+      "sourceCategory": "society_page",
+      "localities": ["Bucknall", "Milton", "Abbey Hulton"]
+    },
+    {
+      "id": "bbc_stoke_staffordshire_rss",
+      "title": "BBC News — Stoke & Staffordshire Regional RSS Feed",
+      "url": "https://feeds.bbci.co.uk/news/england/stoke_and_staffordshire/rss.xml",
+      "type": "rss",
+      "sourceCategory": "regional_article",
+      "localities": ["Bucknall", "Abbey Hulton", "Milton", "Birches Head", "Carmountside"]
+    },
+    {
+      "id": "taking_stock_abbey_hulton",
+      "title": "Taking Stock — Our Lady and St Benedict, Abbey Hulton",
+      "url": "https://taking-stock.org.uk/building/abbey-hutton-our-lady-and-st-benedict/",
+      "type": "html",
+      "sourceCategory": "parish_page",
+      "localities": ["Abbey Hulton"]
+    },
+    {
+      "id": "taking_stock_birches_head",
+      "title": "Taking Stock — St George and St Martin, Birches Head",
+      "url": "https://taking-stock.org.uk/building/stoke-on-trent-st-george-and-st-martin/",
+      "type": "html",
+      "sourceCategory": "parish_page",
+      "localities": ["Birches Head", "Abbey Hulton"]
+    },
+    {
+      "id": "taking_stock_bucknall_maria_goretti",
+      "title": "Taking Stock — St Maria Goretti, Bucknall",
+      "url": "https://taking-stock.org.uk/building/stoke-on-trent-bucknall-st-maria-goretti/",
+      "type": "html",
+      "sourceCategory": "parish_page",
+      "localities": ["Bucknall", "Abbey Hulton"]
+    },
+    {
+      "id": "nsrsg_chronology",
+      "title": "North Staffordshire Railway Study Group — Historical Chronology",
+      "url": "https://www.nsrsg.org.uk/chronology.php",
+      "type": "html",
+      "sourceCategory": "society_page",
+      "localities": ["Bucknall", "Milton"]
+    },
+    {
+      "id": "wishful_thinking_milton_mis",
+      "title": "Wishful Thinking — Milton & Carmountside Memorial Inscriptions",
+      "url": "https://places.wishful-thinking.org.uk/STS/Milton/MIs.html",
+      "type": "html",
+      "sourceCategory": "parish_page",
+      "localities": ["Milton", "Carmountside"]
+    },
+    {
+      "id": "wishful_thinking_norton_mis",
+      "title": "Wishful Thinking — Norton-in-the-Moors Memorial Inscriptions",
+      "url": "https://places.wishful-thinking.org.uk/STS/NortonintheMoors/MIs.html",
+      "type": "html",
+      "sourceCategory": "parish_page",
+      "localities": ["Milton"]
+    },
+    {
+      "id": "wishful_thinking_bagnall_mis",
+      "title": "Wishful Thinking — Bagnall St Chad's Memorial Inscriptions",
+      "url": "https://places.wishful-thinking.org.uk/STS/Bagnall/MIs.html",
+      "type": "html",
+      "sourceCategory": "parish_page",
+      "localities": ["Bucknall", "Abbey Hulton"]
+    },
+    {
+      "id": "workhouses_stoke_upon_trent",
+      "title": "Workhouses.org.uk — Stoke-upon-Trent Poor Law Parish & Workhouse",
+      "url": "https://www.workhouses.org.uk/StokeUponTrent/",
+      "type": "html",
+      "sourceCategory": "heritage_site",
+      "localities": ["Bucknall"]
+    },
+    {
+      "id": "workhouses_leek",
+      "title": "Workhouses.org.uk — The Workhouse in Leek, Staffordshire",
+      "url": "https://www.workhouses.org.uk/Leek/",
+      "type": "html",
+      "sourceCategory": "heritage_site",
+      "localities": ["Milton"]
+    },
+    {
+      "id": "workhouses_wolstanton",
+      "title": "Workhouses.org.uk — The Workhouse in Wolstanton & Burslem",
+      "url": "https://www.workhouses.org.uk/Wolstanton/",
+      "type": "html",
+      "sourceCategory": "heritage_site",
+      "localities": ["Milton", "Birches Head"]
+    },
+    {
+      "id": "vch_staffs_vol8_fenton",
+      "title": "British History Online — VCH Staffordshire Vol. 8 pp. 205–224 (Fenton)",
+      "url": "https://www.british-history.ac.uk/vch/staffs/vol8/pp205-224",
+      "type": "html",
+      "sourceCategory": "heritage_site",
+      "localities": ["Bucknall", "Milton", "Caldon Canal"]
     }
   ]
 }

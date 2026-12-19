@@ -482,7 +482,12 @@ export function validateSecondaryLeadsDataset(
 
   const archivalRecordIds = new Set(
     Array.isArray(archivalDataset?.transcriptions)
-      ? archivalDataset.transcriptions.map((r) => r?.id).filter(Boolean)
+      ? archivalDataset.transcriptions
+          .filter(
+            (r) => r?.transcriptionStatus === 'verified' || r?.evidenceConfidence === 'verified'
+          )
+          .map((r) => r?.id)
+          .filter(Boolean)
       : []
   );
 
