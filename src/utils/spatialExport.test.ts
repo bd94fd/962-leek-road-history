@@ -8,7 +8,6 @@ import {
 } from '../data/mapData';
 import { WALKTHROUGH_SUMMARIES } from '../data/walkthroughsIndex';
 import {
-  escapeXml,
   sanitizeExportFilename,
   serializeLandmarksToGeoJson,
   serializeLandmarksToGpx,
@@ -17,12 +16,17 @@ import {
   serializeWalkthroughToGeoJson,
   serializeWalkthroughToGpx,
 } from './spatialExport';
-import { buildMultiStopWalkingDirectionsUrl, MAX_GOOGLE_MAPS_WAYPOINTS } from './walkingDistance';
+import { buildMultiStopWalkingDirectionsUrl } from './walkingDistance';
 
 describe('spatialExport GPX 1.1 & GeoJSON serializers', () => {
   it('escapes XML special characters and sanitizes filenames', () => {
-    expect(escapeXml(`Trains & Canal <"Walk"> '1899'`)).toBe(
-      'Trains &amp; Canal &lt;&quot;Walk&quot;&gt; &apos;1899&apos;'
+    const sampleWalkthrough = WALKTHROUGH_SUMMARIES[0];
+    const gpxWithSpecialChars = serializeWalkthroughToGpx({
+      ...sampleWalkthrough,
+      title: `Trains & Canal <"Walk"> '1899'`,
+    });
+    expect(gpxWithSpecialChars).toContain(
+      '<name>Trains &amp; Canal &lt;&quot;Walk&quot;&gt; &apos;1899&apos;</name>'
     );
     expect(sanitizeExportFilename('Trains & Canal Walk!', 'gpx')).toBe('trains-canal-walk.gpx');
     expect(sanitizeExportFilename('   ', 'geojson')).toBe('bucknall-archive.geojson');
@@ -126,8 +130,7 @@ describe('spatialExport GPX 1.1 & GeoJSON serializers', () => {
     expect(parsedUrl.searchParams.get('origin')).toBe('53.020000,-2.150000');
     expect(parsedUrl.searchParams.get('destination')).toBe('53.033000,-2.163000');
     const waypoints = (parsedUrl.searchParams.get('waypoints') ?? '').split('|').filter(Boolean);
-    expect(waypoints).toHaveLength(MAX_GOOGLE_MAPS_WAYPOINTS);
-    expect(MAX_GOOGLE_MAPS_WAYPOINTS).toBe(9);
+    expect(waypoints).toHaveLength(9);
   });
 
   it('Wave 55: serializes boreholes, statutory heritage, and aerial views into GPX 1.1 and RFC 7946 GeoJSON with layer tags', () => {

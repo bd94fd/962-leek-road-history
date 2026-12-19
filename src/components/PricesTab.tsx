@@ -24,17 +24,12 @@ import { CitationList, PrintModeContext } from './CitationList';
 import { EmptyFilterState } from './EmptyFilterState';
 import { SearchInput } from './SearchInput';
 import { SearchMatchBanner } from './SearchMatchBanner';
+import type { TabFocusQueryProps } from './tabFocusQueryProps';
 
 type SortKey = 'house' | 'area' | 'earliest' | 'latest' | 'latestDate' | 'pricePerSqm';
 type SortDir = 'asc' | 'desc';
 
-interface PricesTabProps {
-  focusedItemId?: string | null;
-  focusRequestNonce?: number;
-  initialQuery?: string | null;
-  onQueryChange?: (query: string) => void;
-  onClearFocus?: () => void;
-  onReturnToSearch?: () => void;
+interface PricesTabProps extends TabFocusQueryProps {
   onInspectHouse?: (displayLabel: string) => void;
   sortKey?: SortKey;
   sortDir?: SortDir;

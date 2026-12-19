@@ -3,7 +3,7 @@ import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import ExploreTab from '../components/ExploreTab';
 import ImageComparisonViewer from '../components/ImageComparisonViewer';
-import { LightboxModal } from '../components/LightboxModal';
+import LightboxModal from '../components/LightboxModal';
 import StoryReaderModal from '../components/StoryReaderModal';
 import TimelineTab from '../components/TimelineTab';
 import TrailPrintSheet from '../components/TrailPrintSheet';

@@ -43,17 +43,12 @@ import { EvidencePills } from './EvidencePills';
 import { ResponsivePicture } from './ResponsivePicture';
 import { SearchInput } from './SearchInput';
 import { SearchMatchBanner } from './SearchMatchBanner';
+import type { TabFocusQueryProps } from './tabFocusQueryProps';
 
-interface TerraceTabProps {
+interface TerraceTabProps extends TabFocusQueryProps {
   onSelectImage?: (item: GalleryItem, items?: GalleryItem[]) => void;
   selectedHouse?: string;
   onSelectHouse?: (displayLabel: string, options?: { replace?: boolean }) => void;
-  focusedItemId?: string | null;
-  focusRequestNonce?: number;
-  initialQuery?: string | null;
-  onQueryChange?: (query: string) => void;
-  onClearFocus?: () => void;
-  onReturnToSearch?: () => void;
   onNavigateTab?: (target: { tab: TabId; item?: string | null; q?: string | null }) => void;
 }
 
@@ -610,7 +605,7 @@ export default function TerraceTab({
                     <h3
                       ref={inspectorHeadingRef}
                       tabIndex={-1}
-                      className="text-xl font-bold text-ink-primary focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-brick"
+                      className="text-xl font-bold text-ink-primary focus:outline-hidden focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-brick"
                     >
                       {selectedBay.postalAddresses.join(' / ')} Leek Road
                       {selectedBay.isTarget && ' (Target Property)'}

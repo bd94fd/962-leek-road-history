@@ -49,7 +49,7 @@ const IDLE_PROGRESS_VALUE: AudioTourProgressContextValue = {
 /**
  * Lightweight root audio tour shell mounted around `<App />`.
  *
- * Keeps `<AudioTourContext.Provider>` and its split providers mounted at a stable tree
+ * Keeps `<AudioTourContext>` and its split providers mounted at a stable tree
  * position (so `<App />` never remounts when audio starts) while deferring the full
  * `AudioTourContext.tsx` playback engine until a visitor starts or configures audio playback.
  */
@@ -134,10 +134,10 @@ export function AudioTourShellProvider({ children }: { children: ReactNode }) {
   );
 
   return (
-    <AudioTourActionsContext.Provider value={controller?.actions ?? idleActionsValue}>
-      <AudioTourPlaybackContext.Provider value={controller?.playback ?? idlePlaybackValue}>
-        <AudioTourProgressContext.Provider value={controller?.progress ?? IDLE_PROGRESS_VALUE}>
-          <AudioTourContext.Provider value={controller?.combined ?? idleCombinedValue}>
+    <AudioTourActionsContext value={controller?.actions ?? idleActionsValue}>
+      <AudioTourPlaybackContext value={controller?.playback ?? idlePlaybackValue}>
+        <AudioTourProgressContext value={controller?.progress ?? IDLE_PROGRESS_VALUE}>
+          <AudioTourContext value={controller?.combined ?? idleCombinedValue}>
             {engineRequested && (
               <Suspense fallback={null}>
                 <LazyAudioTourEngine
@@ -148,9 +148,9 @@ export function AudioTourShellProvider({ children }: { children: ReactNode }) {
               </Suspense>
             )}
             {children}
-          </AudioTourContext.Provider>
-        </AudioTourProgressContext.Provider>
-      </AudioTourPlaybackContext.Provider>
-    </AudioTourActionsContext.Provider>
+          </AudioTourContext>
+        </AudioTourProgressContext>
+      </AudioTourPlaybackContext>
+    </AudioTourActionsContext>
   );
 }

@@ -1,11 +1,11 @@
 import { cleanup, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { AudioTourMiniPlayer } from '../components/AudioTourMiniPlayer';
+import AudioTourMiniPlayer from '../components/AudioTourMiniPlayer';
 import ChecklistTab from '../components/ChecklistTab';
 import { CitationList } from '../components/CitationList';
 import GalleryView from '../components/GalleryView';
-import { LightboxModal } from '../components/LightboxModal';
+import LightboxModal from '../components/LightboxModal';
 import PricesTab from '../components/PricesTab';
 import ResidentsTab from '../components/ResidentsTab';
 import { SourceNavigationContext } from '../components/SourceNavigationContext';

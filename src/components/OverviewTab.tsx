@@ -26,6 +26,7 @@ import { EvidencePills } from './EvidencePills';
 import { ResponsivePicture } from './ResponsivePicture';
 import { SearchInput } from './SearchInput';
 import { SearchMatchBanner } from './SearchMatchBanner';
+import type { TabFocusQueryProps } from './tabFocusQueryProps';
 
 const HERO_SIZES = '(min-width: 1024px) 500px, 100vw';
 const AUDIT_EVIDENCE_KEYS = ['audit_numbering', 'audit_os_sheet', 'audit_terrace_bays'] as const;
@@ -39,14 +40,8 @@ const HERO_PRIMARY_FACTS = KEY_FACTS.filter((fact) => HERO_PRIMARY_FACT_LABELS.h
 const HERO_FOOTER_FACTS = KEY_FACTS.filter((fact) => !HERO_PRIMARY_FACT_LABELS.has(fact.label));
 const SHARED_FILM_SOURCE_IDS = Array.from(new Set(VIDEOS.flatMap((v) => v.sourceIds)));
 
-export interface OverviewTabProps {
+export interface OverviewTabProps extends TabFocusQueryProps {
   onSelectImage: (item: GalleryItem, items?: GalleryItem[]) => void;
-  focusedItemId?: string | null;
-  focusRequestNonce?: number;
-  initialQuery?: string | null;
-  onQueryChange?: (query: string) => void;
-  onClearFocus?: () => void;
-  onReturnToSearch?: () => void;
   onJumpToTerraceBay13?: () => void;
   onJumpToChecklist?: () => void;
   isPrinting?: boolean;
@@ -365,7 +360,7 @@ export default function OverviewTab({
                     key={f.label}
                     data-record-id={recordId}
                     tabIndex={-1}
-                    className={`scroll-target-record p-4 space-y-1.5 min-w-0 focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-blue-brick ${
+                    className={`scroll-target-record p-4 space-y-1.5 min-w-0 focus:outline-hidden focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-blue-brick ${
                       isFocused
                         ? 'bg-paper-bg ring-2 ring-inset ring-potteries-brick'
                         : 'bg-paper-bg/90'
@@ -401,7 +396,7 @@ export default function OverviewTab({
                   key={row.premise}
                   data-record-id={recordId}
                   tabIndex={-1}
-                  className={`scroll-target-record p-4 rounded-lg border grid grid-cols-1 md:grid-cols-12 gap-3 focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-brick ${
+                  className={`scroll-target-record p-4 rounded-lg border grid grid-cols-1 md:grid-cols-12 gap-3 focus:outline-hidden focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-brick ${
                     isFocused
                       ? 'bg-paper-bg border-potteries-brick ring-2 ring-potteries-brick/30'
                       : 'bg-paper-bg border-border-hairline'
@@ -461,7 +456,7 @@ export default function OverviewTab({
               <p
                 data-record-id={getOverviewContextId('bedrock')}
                 tabIndex={-1}
-                className={`scroll-target-record prose-measure text-ink-secondary rounded-lg transition-colors focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-brick ${
+                className={`scroll-target-record prose-measure text-ink-secondary rounded-lg transition-colors focus:outline-hidden focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-brick ${
                   focusedItemId === getOverviewContextId('bedrock')
                     ? 'p-2.5 bg-paper-bg border border-potteries-brick ring-2 ring-potteries-brick/30'
                     : ''
@@ -476,7 +471,7 @@ export default function OverviewTab({
               <p
                 data-record-id={getOverviewContextId('mining')}
                 tabIndex={-1}
-                className={`scroll-target-record prose-measure text-ink-secondary rounded-lg transition-colors focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-brick ${
+                className={`scroll-target-record prose-measure text-ink-secondary rounded-lg transition-colors focus:outline-hidden focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-brick ${
                   focusedItemId === getOverviewContextId('mining')
                     ? 'p-2.5 bg-paper-bg border border-potteries-brick ring-2 ring-potteries-brick/30'
                     : ''
@@ -493,7 +488,7 @@ export default function OverviewTab({
               <p
                 data-record-id={getOverviewContextId('flood-planning')}
                 tabIndex={-1}
-                className={`scroll-target-record prose-measure text-ink-secondary rounded-lg transition-colors focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-brick ${
+                className={`scroll-target-record prose-measure text-ink-secondary rounded-lg transition-colors focus:outline-hidden focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-brick ${
                   focusedItemId === getOverviewContextId('flood-planning')
                     ? 'p-2.5 bg-paper-bg border border-potteries-brick ring-2 ring-potteries-brick/30'
                     : ''
@@ -547,7 +542,7 @@ export default function OverviewTab({
                     tabIndex={-1}
                     className={`${
                       isCollapsedOnScreen ? 'hidden print:block' : ''
-                    } scroll-target-record print:break-inside-avoid p-3.5 rounded-lg border space-y-1 focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-brick ${
+                    } scroll-target-record print:break-inside-avoid p-3.5 rounded-lg border space-y-1 focus:outline-hidden focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-brick ${
                       isFocused
                         ? 'bg-paper-bg border-potteries-brick ring-2 ring-potteries-brick/30'
                         : 'bg-paper-bg border-border-hairline'

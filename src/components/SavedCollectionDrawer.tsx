@@ -170,7 +170,7 @@ function SavedItemAnnotations({
               maxLength={MAX_SAVED_TAG_LENGTH}
               placeholder="Add tag…"
               aria-label={`Add tag for ${itemLabel}`}
-              className="w-24 px-2 py-0.5 rounded-md border border-control-border bg-white text-[11px] text-ink-primary placeholder:text-ink-secondary/70 focus:outline-none focus:border-blue-brick"
+              className="w-24 px-2 py-0.5 rounded-md border border-control-border bg-white text-[11px] text-ink-primary placeholder:text-ink-secondary/70 focus:outline-hidden focus:border-blue-brick"
             />
             <button
               type="button"
@@ -208,7 +208,7 @@ function SavedItemAnnotations({
           maxLength={MAX_SAVED_ITEM_NOTE_LENGTH}
           placeholder="Add research note…"
           aria-label={`Research note for ${itemLabel}`}
-          className="w-full px-2 py-1 rounded-md border border-border-hairline bg-white text-[11px] text-ink-primary placeholder:text-ink-secondary/70 focus:outline-none focus:border-blue-brick"
+          className="w-full px-2 py-1 rounded-md border border-border-hairline bg-white text-[11px] text-ink-primary placeholder:text-ink-secondary/70 focus:outline-hidden focus:border-blue-brick"
         />
       )}
     </div>
@@ -902,7 +902,7 @@ export default function SavedCollectionDrawer({
                     maxLength={MAX_COLLECTION_TITLE_LENGTH}
                     placeholder="Name this research pack (e.g. Bucknall Colliery 1898)…"
                     aria-label="Research pack title"
-                    className="w-full px-2.5 py-1.5 rounded-lg border border-control-border bg-white text-xs font-semibold text-ink-primary placeholder:font-normal placeholder:text-ink-secondary/75 focus:outline-none focus:border-blue-brick"
+                    className="w-full px-2.5 py-1.5 rounded-lg border border-control-border bg-white text-xs font-semibold text-ink-primary placeholder:font-normal placeholder:text-ink-secondary/75 focus:outline-hidden focus:border-blue-brick"
                   />
                   <textarea
                     rows={2}
@@ -917,7 +917,7 @@ export default function SavedCollectionDrawer({
                     maxLength={MAX_COLLECTION_DESCRIPTION_LENGTH}
                     placeholder="Add a brief research summary or question…"
                     aria-label="Research pack description"
-                    className="w-full px-2.5 py-1.5 rounded-lg border border-control-border bg-white text-xs text-ink-primary placeholder:text-ink-secondary/75 resize-none focus:outline-none focus:border-blue-brick"
+                    className="w-full px-2.5 py-1.5 rounded-lg border border-control-border bg-white text-xs text-ink-primary placeholder:text-ink-secondary/75 resize-none focus:outline-hidden focus:border-blue-brick"
                   />
                 </section>
               ) : (

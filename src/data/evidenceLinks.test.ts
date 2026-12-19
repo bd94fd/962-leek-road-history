@@ -3,10 +3,10 @@ import { describe, expect, it } from 'vitest';
 import {
   HOUSE_GALLERY_FILES,
   RESIDENT_EVIDENCE,
-  resolveEvidenceItems,
   TERRACE_EVIDENCE,
   TIMELINE_EVIDENCE,
-} from './evidenceLinks';
+} from './evidenceLinkFiles';
+import { resolveEvidenceItems } from './evidenceLinks';
 
 const GALLERY_ONLY_FILES: readonly string[] = [
   'bfa_map_sj898477_coverage.png',

@@ -7,7 +7,7 @@ import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { collectAppShellPrecacheAssets, collectTrailCodePrecacheChunks } from '../../vite.config';
 import App from '../App';
-import { AudioTourMiniPlayer } from '../components/AudioTourMiniPlayer';
+import AudioTourMiniPlayer from '../components/AudioTourMiniPlayer';
 import ExploreTab from '../components/ExploreTab';
 import { OfflineStatusBanner } from '../components/OfflineStatusBanner';
 import { SpyglassLensOverlay } from '../components/SpyglassLensOverlay';
@@ -16,7 +16,7 @@ import { AudioTourProvider, buildStorySpeechSegments } from '../contexts/AudioTo
 import { ENRICHED_LOCAL_STORIES } from '../data/localStories';
 import { MAP_LANDMARKS } from '../data/mapData';
 import { buildHashState, parseHashState } from '../utils/hashState';
-import { collectTrailOfflineAssetUrls } from '../utils/offlineTrails';
+import { saveTrailForOffline } from '../utils/offlineTrails';
 
 const { flyToMock, setViewMock, watchPositionMock, clearWatchMock } = vi.hoisted(() => ({
   flyToMock: vi.fn(),
@@ -596,10 +596,37 @@ describe('Wave 30 — Historic Map & Walking Trail Parity', () => {
       })
     );
 
-    // 3. Verify collectTrailOfflineAssetUrls resolves optimized derivatives for a trail
-    const trailUrls = await collectTrailOfflineAssetUrls('trains-canal');
-    expect(trailUrls.length).toBeGreaterThan(0);
-    expect(trailUrls.every((u) => u.startsWith('/images/optimized/'))).toBe(true);
+    // 3. Verify saveTrailForOffline caches optimized derivatives for a trail
+    const capturedUrls: string[] = [];
+    const originalCaches = globalThis.caches;
+    const originalFetch = globalThis.fetch;
+    Object.defineProperty(globalThis, 'caches', {
+      configurable: true,
+      value: {
+        open: vi.fn(async () => ({
+          match: vi.fn(async () => undefined),
+          put: vi.fn(async (url: string) => {
+            capturedUrls.push(url);
+          }),
+        })),
+      },
+    });
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async () => ({ ok: true, clone: () => ({ ok: true }) }))
+    );
+    try {
+      const saveResult = await saveTrailForOffline('trains-canal');
+      expect(saveResult.ok).toBe(true);
+      expect(capturedUrls.length).toBeGreaterThan(0);
+      expect(capturedUrls.every((u) => u.startsWith('/images/optimized/'))).toBe(true);
+    } finally {
+      Object.defineProperty(globalThis, 'caches', {
+        configurable: true,
+        value: originalCaches,
+      });
+      vi.stubGlobal('fetch', originalFetch);
+    }
 
     // 4. Verify OfflineStatusBanner renders accessible offline notice without falsely claiming saved trails are ready
     render(<OfflineStatusBanner compact />);

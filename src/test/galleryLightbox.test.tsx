@@ -3,7 +3,7 @@ import userEvent from '@testing-library/user-event';
 import { StrictMode, useState } from 'react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import App from '../App';
-import { LightboxModal } from '../components/LightboxModal';
+import LightboxModal from '../components/LightboxModal';
 import {
   buildAvifSrcSet,
   buildWebpSrcSet,

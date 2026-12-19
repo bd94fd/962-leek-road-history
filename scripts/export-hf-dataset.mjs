@@ -293,7 +293,7 @@ export async function exportHfDataset({ outDir = DEFAULT_OUT_DIR } = {}) {
     importTsModule(path.join(ROOT, 'src', 'data', 'localStories.ts')),
     importTsModule(path.join(ROOT, 'src', 'data', 'comparisonPairs.ts')),
     importTsModule(path.join(ROOT, 'src', 'data', 'timelineSpatialLayers.ts')),
-    importTsModule(path.join(ROOT, 'src', 'data', 'evidenceLinks.ts')),
+    importTsModule(path.join(ROOT, 'src', 'data', 'evidenceLinkFiles.ts')),
     importTsModule(path.join(ROOT, 'src', 'data', 'overviewData.ts')),
     importTsModule(path.join(ROOT, 'src', 'data', 'walkthroughs.ts')),
     importTsModule(path.join(ROOT, 'src', 'data', 'hfDatasetMappers.ts')),

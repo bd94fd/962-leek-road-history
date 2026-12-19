@@ -30,6 +30,40 @@ function isTileLayerLike(layer: unknown): layer is L.TileLayer {
   );
 }
 
+type ClipTarget =
+  | { kind: 'imageOverlay'; element: HTMLElement; layer: L.ImageOverlay }
+  | { kind: 'tileLayer'; element: HTMLElement; layer: L.TileLayer };
+
+function resolveClipTarget(
+  layer: Exclude<HistoricOverlayInstance, L.LayerGroup>
+): ClipTarget | null {
+  if (isImageOverlayLike(layer)) {
+    const element = layer.getElement?.();
+    return element ? { kind: 'imageOverlay', element, layer } : null;
+  }
+  if (isTileLayerLike(layer)) {
+    const element = layer.getContainer?.();
+    return element ? { kind: 'tileLayer', element, layer } : null;
+  }
+  return null;
+}
+
+function canProjectTarget(target: ClipTarget, map: L.Map | null): map is L.Map {
+  if (
+    !map ||
+    typeof map.getSize !== 'function' ||
+    typeof map.containerPointToLayerPoint !== 'function'
+  ) {
+    return false;
+  }
+  if (target.kind === 'imageOverlay') {
+    return (
+      typeof map.latLngToLayerPoint === 'function' && typeof target.layer.getBounds === 'function'
+    );
+  }
+  return true;
+}
+
 /**
  * Clears CSS clip-path on a historic overlay (single TileLayer, ImageOverlay, or multi-sheet LayerGroup).
  */
@@ -41,13 +75,9 @@ export function clearHistoricLayerClip(layer: HistoricOverlayInstance | null): v
     });
     return;
   }
-  const el = isTileLayerLike(layer)
-    ? layer.getContainer?.()
-    : isImageOverlayLike(layer)
-      ? layer.getElement?.()
-      : null;
-  if (el) {
-    el.style.clipPath = '';
+  const target = resolveClipTarget(layer);
+  if (target) {
+    target.element.style.clipPath = '';
   }
 }
 
@@ -112,109 +142,52 @@ export function applySplitClipToLayer(
     return;
   }
 
+  const target = resolveClipTarget(layer);
+  if (!target) return;
+
   if (comparisonMode === 'spyglass') {
     const radius = Math.max(24, Math.round(spyglass?.radius ?? 120));
 
-    if (isImageOverlayLike(layer)) {
-      const el = layer.getElement?.();
-      if (!el) return;
-
-      if (
-        map &&
-        typeof map.getSize === 'function' &&
-        typeof map.containerPointToLayerPoint === 'function' &&
-        typeof map.latLngToLayerPoint === 'function' &&
-        typeof layer.getBounds === 'function'
-      ) {
-        const size = map.getSize();
-        const cx = spyglass ? spyglass.x : size.x / 2;
-        const cy = spyglass ? spyglass.y : size.y / 2;
-        const lensLayerPt = map.containerPointToLayerPoint([cx, cy]);
-        const bounds = layer.getBounds();
-        const overlayOrigin = map.latLngToLayerPoint(bounds.getNorthWest());
-        const localX = Math.round(lensLayerPt.x - overlayOrigin.x);
-        const localY = Math.round(lensLayerPt.y - overlayOrigin.y);
-        el.style.clipPath = `circle(${radius}px at ${localX}px ${localY}px)`;
-      } else {
-        const cx = Math.round(spyglass?.x ?? 160);
-        const cy = Math.round(spyglass?.y ?? 160);
-        el.style.clipPath = `circle(${radius}px at ${cx}px ${cy}px)`;
-      }
-      return;
-    }
-
-    if (isTileLayerLike(layer)) {
-      const container = layer.getContainer?.();
-      if (!container) return;
-
-      if (
-        map &&
-        typeof map.getSize === 'function' &&
-        typeof map.containerPointToLayerPoint === 'function'
-      ) {
-        const size = map.getSize();
-        const cx = spyglass ? spyglass.x : size.x / 2;
-        const cy = spyglass ? spyglass.y : size.y / 2;
-        const lensLayerPt = map.containerPointToLayerPoint([cx, cy]);
-        container.style.clipPath = `circle(${radius}px at ${Math.round(lensLayerPt.x)}px ${Math.round(lensLayerPt.y)}px)`;
-      } else {
-        const cx = Math.round(spyglass?.x ?? 160);
-        const cy = Math.round(spyglass?.y ?? 160);
-        container.style.clipPath = `circle(${radius}px at ${cx}px ${cy}px)`;
-      }
+    if (canProjectTarget(target, map)) {
+      const size = map.getSize();
+      const cx = spyglass ? spyglass.x : size.x / 2;
+      const cy = spyglass ? spyglass.y : size.y / 2;
+      const lensLayerPt = map.containerPointToLayerPoint([cx, cy]);
+      const origin =
+        target.kind === 'imageOverlay'
+          ? map.latLngToLayerPoint(target.layer.getBounds().getNorthWest())
+          : { x: 0, y: 0 };
+      const localX = Math.round(lensLayerPt.x - origin.x);
+      const localY = Math.round(lensLayerPt.y - origin.y);
+      target.element.style.clipPath = `circle(${radius}px at ${localX}px ${localY}px)`;
+    } else {
+      const cx = Math.round(spyglass?.x ?? 160);
+      const cy = Math.round(spyglass?.y ?? 160);
+      target.element.style.clipPath = `circle(${radius}px at ${cx}px ${cy}px)`;
     }
     return;
   }
 
   const clampedPct = Math.max(0, Math.min(100, pct));
 
-  if (isImageOverlayLike(layer)) {
-    const el = layer.getElement?.();
-    if (!el) return;
+  if (canProjectTarget(target, map)) {
+    const size = map.getSize();
+    const viewNW = map.containerPointToLayerPoint([0, 0]);
+    const viewSE = map.containerPointToLayerPoint(size);
+    const curtainLayerX = viewNW.x + (viewSE.x - viewNW.x) * (clampedPct / 100);
 
-    if (
-      map &&
-      typeof map.getSize === 'function' &&
-      typeof map.containerPointToLayerPoint === 'function' &&
-      typeof map.latLngToLayerPoint === 'function' &&
-      typeof layer.getBounds === 'function'
-    ) {
-      const size = map.getSize();
-      const viewNW = map.containerPointToLayerPoint([0, 0]);
-      const viewSE = map.containerPointToLayerPoint(size);
-      const curtainLayerX = viewNW.x + (viewSE.x - viewNW.x) * (clampedPct / 100);
-
-      const bounds = layer.getBounds();
-      const overlayOrigin = map.latLngToLayerPoint(bounds.getNorthWest());
-
+    if (target.kind === 'imageOverlay') {
+      const overlayOrigin = map.latLngToLayerPoint(target.layer.getBounds().getNorthWest());
       const localLeft = Math.round(viewNW.x - overlayOrigin.x);
       const localTop = Math.round(viewNW.y - overlayOrigin.y);
       const localRight = Math.round(curtainLayerX - overlayOrigin.x);
       const localBottom = Math.round(viewSE.y - overlayOrigin.y);
-
-      el.style.clipPath = `polygon(${localLeft}px ${localTop}px, ${localRight}px ${localTop}px, ${localRight}px ${localBottom}px, ${localLeft}px ${localBottom}px)`;
+      target.element.style.clipPath = `polygon(${localLeft}px ${localTop}px, ${localRight}px ${localTop}px, ${localRight}px ${localBottom}px, ${localLeft}px ${localBottom}px)`;
     } else {
-      el.style.clipPath = `inset(0 ${100 - clampedPct}% 0 0)`;
+      const clipX = Math.round(curtainLayerX);
+      target.element.style.clipPath = `polygon(${viewNW.x}px ${viewNW.y}px, ${clipX}px ${viewNW.y}px, ${clipX}px ${viewSE.y}px, ${viewNW.x}px ${viewSE.y}px)`;
     }
-    return;
-  }
-
-  if (isTileLayerLike(layer)) {
-    const container = layer.getContainer?.();
-    if (!container) return;
-
-    if (
-      map &&
-      typeof map.getSize === 'function' &&
-      typeof map.containerPointToLayerPoint === 'function'
-    ) {
-      const size = map.getSize();
-      const nw = map.containerPointToLayerPoint([0, 0]);
-      const se = map.containerPointToLayerPoint(size);
-      const clipX = Math.round(nw.x + (se.x - nw.x) * (clampedPct / 100));
-      container.style.clipPath = `polygon(${nw.x}px ${nw.y}px, ${clipX}px ${nw.y}px, ${clipX}px ${se.y}px, ${nw.x}px ${se.y}px)`;
-    } else {
-      container.style.clipPath = `inset(0 ${100 - clampedPct}% 0 0)`;
-    }
+  } else {
+    target.element.style.clipPath = `inset(0 ${100 - clampedPct}% 0 0)`;
   }
 }

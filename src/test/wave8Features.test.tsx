@@ -5,7 +5,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import ChecklistTab from '../components/ChecklistTab';
 import GalleryView from '../components/GalleryView';
 import ImageComparisonViewer from '../components/ImageComparisonViewer';
-import { LightboxModal } from '../components/LightboxModal';
+import LightboxModal from '../components/LightboxModal';
 import PricesTab from '../components/PricesTab';
 import TimelineTab from '../components/TimelineTab';
 import { CHECKLIST } from '../data/checklistData';
@@ -45,7 +45,6 @@ import {
   computePolylineDistanceMeters,
   formatAreaMetricImperial,
   formatDistanceMetricImperial,
-  haversineMeters,
   wgs84ToOsGrid,
   wgs84ToOsgb36EastNorth,
   wgs84ToOsgb36GridRef,
@@ -74,7 +73,10 @@ describe('Wave 8 utilities', () => {
     expect(oob.gridRef).toMatch(/^\?\? \d{3} \d{3}$/);
     expect(oob.gridSquare).toMatch(/^\?\?\d{4}$/);
 
-    const dist = haversineMeters(53.02656, -2.15276, 53.0243, -2.1536);
+    const dist = computePolylineDistanceMeters([
+      [53.02656, -2.15276],
+      [53.0243, -2.1536],
+    ]);
     expect(dist).toBeGreaterThan(240);
     expect(dist).toBeLessThan(280);
 

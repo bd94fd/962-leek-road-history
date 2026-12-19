@@ -8,7 +8,7 @@ import { resolveLocalPlateVariantUrl } from './localPlateUrl';
 export type OfflineWalkthroughId = WalkingAdventureId | CanonicalGuidedTourId;
 
 const OFFLINE_TRAILS_STORAGE_KEY = 'bucknall-archive:offline-trails:v1';
-export const SAVED_TRAIL_CACHE_NAME = 'bucknall-archive-saved-trails-v1';
+const SAVED_TRAIL_CACHE_NAME = 'bucknall-archive-saved-trails-v1';
 const DIRECT_CACHE_CONCURRENCY = 6;
 const SW_PRECACHE_TIMEOUT_MS = 60_000;
 
@@ -141,17 +141,6 @@ async function collectTieredTrailOfflineAssetUrls(
     requiredUrls: Array.from(requiredSet),
     galleryUrls: Array.from(gallerySet),
   };
-}
-
-/**
- * Collects the same-origin `/images/optimized/` URLs for any walking trail or guided tour:
- * all local map plates from `LOCAL_MAP_PLATES`, stop hero/tour photos, and story `galleryImageFiles`.
- */
-export async function collectTrailOfflineAssetUrls(
-  walkthroughId: OfflineWalkthroughId
-): Promise<string[]> {
-  const { requiredUrls, galleryUrls } = await collectTieredTrailOfflineAssetUrls(walkthroughId);
-  return [...requiredUrls, ...galleryUrls];
 }
 
 export interface SaveTrailOfflineResult {

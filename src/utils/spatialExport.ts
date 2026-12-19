@@ -15,7 +15,7 @@ export interface SpatialExportLayers {
 /**
  * Escapes XML special characters so GPX text nodes remain strictly well-formed.
  */
-export function escapeXml(value: string): string {
+function escapeXml(value: string): string {
   return value
     .replaceAll('&', '&amp;')
     .replaceAll('<', '&lt;')

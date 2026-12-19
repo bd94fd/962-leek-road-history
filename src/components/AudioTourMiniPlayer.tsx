@@ -54,7 +54,7 @@ function MiniPlayerRetryButton() {
   );
 }
 
-export function AudioTourMiniPlayer({ onOpenStory, onOpenGuidedStop }: AudioTourMiniPlayerProps) {
+function AudioTourMiniPlayer({ onOpenStory, onOpenGuidedStop }: AudioTourMiniPlayerProps) {
   const {
     activeStory,
     activeGuidedStop,

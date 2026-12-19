@@ -159,9 +159,9 @@ describe('TimelineTab — era-scoped synchronized map plate override', () => {
 
     try {
       const { rerender, unmount } = render(
-        <PrintModeContext.Provider value={false}>
+        <PrintModeContext value={false}>
           <TimelineTab />
-        </PrintModeContext.Provider>
+        </PrintModeContext>
       );
 
       const stickyBar = screen.getByTestId('timeline-sticky-era-bar');
@@ -192,17 +192,17 @@ describe('TimelineTab — era-scoped synchronized map plate override', () => {
 
       // Print mode clears --sticky-subbar-height
       rerender(
-        <PrintModeContext.Provider value={true}>
+        <PrintModeContext value={true}>
           <TimelineTab />
-        </PrintModeContext.Provider>
+        </PrintModeContext>
       );
       expect(document.documentElement.style.getPropertyValue('--sticky-subbar-height')).toBe('');
 
       // Restore normal mode and verify unmount cleanup
       rerender(
-        <PrintModeContext.Provider value={false}>
+        <PrintModeContext value={false}>
           <TimelineTab />
-        </PrintModeContext.Provider>
+        </PrintModeContext>
       );
       expect(document.documentElement.style.getPropertyValue('--sticky-subbar-height')).toBe(
         '148px'

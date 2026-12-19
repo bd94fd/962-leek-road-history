@@ -56,7 +56,7 @@ import { SearchInput } from './SearchInput';
  * archival matte mode for `document-lossless` scans and panoramic/mismatched photos
  * whose aspect ratio exceeds the 1.25x archival threshold against the card frame.
  */
-export function shouldUseExploreCardMatte(
+function shouldUseExploreCardMatte(
   variant?: Pick<ImageVariant, 'profile'> & Partial<Pick<ImageVariant, 'width' | 'height'>>,
   frameAspectRatio = 4 / 3
 ): boolean {
@@ -924,7 +924,7 @@ export default function ExploreTab({
                                     prev === adventure.id ? null : adventure.id
                                   )
                                 }
-                                className="text-left cursor-pointer focus:outline-none after:content-[''] after:absolute after:inset-0"
+                                className="text-left cursor-pointer focus:outline-hidden after:content-[''] after:absolute after:inset-0"
                               >
                                 {adventure.title}
                               </button>
@@ -1401,7 +1401,7 @@ export default function ExploreTab({
                           <button
                             type="button"
                             onClick={() => onOpenStory(story.id, filteredStoryIds)}
-                            className="text-left cursor-pointer focus:outline-none after:content-[''] after:absolute after:inset-0"
+                            className="text-left cursor-pointer focus:outline-hidden after:content-[''] after:absolute after:inset-0"
                           >
                             {story.title}
                             <span className="sr-only"> — Read story</span>

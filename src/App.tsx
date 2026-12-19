@@ -948,6 +948,23 @@ export default function App() {
     [commitUrlState]
   );
 
+  const buildResetMapParams = useCallback(
+    (overrides?: Partial<MapUrlParams>): MapUrlParams => ({
+      ...urlStateRef.current.map,
+      trail: null,
+      tour: null,
+      tourStep: null,
+      ...overrides,
+    }),
+    []
+  );
+
+  const commitWithLightbox = useCallback(
+    (patch: Partial<CanonicalUrlState>, historyMode: 'push' | 'replace' | 'none' = 'push') =>
+      commitUrlState({ ...patch, img: lightboxFileRef.current }, historyMode),
+    [commitUrlState]
+  );
+
   const handleNavigateFromTerrace = useCallback(
     (target: { tab: TabId; item?: string | null; q?: string | null }) => {
       const nextItem = target.item ?? null;
@@ -961,21 +978,12 @@ export default function App() {
           img: null,
           item: nextItem,
           q: nextQ,
-          ...(target.tab === 'map'
-            ? {
-                map: {
-                  ...urlStateRef.current.map,
-                  trail: null,
-                  tour: null,
-                  tourStep: null,
-                },
-              }
-            : {}),
+          ...(target.tab === 'map' ? { map: buildResetMapParams() } : {}),
         },
         'push'
       );
     },
-    [commitUrlState]
+    [commitUrlState, buildResetMapParams]
   );
 
   const handleJumpToGallery = useCallback(() => {
@@ -1050,17 +1058,12 @@ export default function App() {
           img: null,
           item: null,
           q: null,
-          map: {
-            ...urlStateRef.current.map,
-            trail: trailId,
-            tour: null,
-            tourStep: null,
-          },
+          map: buildResetMapParams({ trail: trailId }),
         },
         'push'
       );
     },
-    [commitUrlState]
+    [commitUrlState, buildResetMapParams]
   );
 
   const handleSelectMapTrail = useCallback(
@@ -1096,18 +1099,12 @@ export default function App() {
           story: null,
           item: landmarkId,
           q: null,
-          map: {
-            ...urlStateRef.current.map,
-            trail: null,
-            tour: null,
-            tourStep: null,
-            ...mapOverrides,
-          },
+          map: buildResetMapParams(mapOverrides),
         },
         'push'
       );
     },
-    [commitUrlState]
+    [commitUrlState, buildResetMapParams]
   );
 
   const handleSelectMapLandmarkId = useCallback(
@@ -1209,14 +1206,10 @@ export default function App() {
             story: null,
             item: null,
             q: null,
-            map: {
-              ...urlStateRef.current.map,
+            map: buildResetMapParams({
               historic: hit.historicLayerId,
               opacity: Math.max(urlStateRef.current.map.opacity ?? 70, 70),
-              tour: null,
-              tourStep: null,
-              trail: null,
-            },
+            }),
           },
           'push'
         );
@@ -1235,13 +1228,7 @@ export default function App() {
             story: null,
             item: null,
             q: null,
-            map: {
-              ...urlStateRef.current.map,
-              wms: nextWms,
-              tour: null,
-              tourStep: null,
-              trail: null,
-            },
+            map: buildResetMapParams({ wms: nextWms }),
           },
           'push'
         );
@@ -1257,13 +1244,7 @@ export default function App() {
             story: null,
             item: hit.id,
             q: null,
-            map: {
-              ...urlStateRef.current.map,
-              showAerialViews: true,
-              tour: null,
-              tourStep: null,
-              trail: null,
-            },
+            map: buildResetMapParams({ showAerialViews: true }),
           },
           'push'
         );
@@ -1278,15 +1259,11 @@ export default function App() {
             story: null,
             item: null,
             q: null,
-            map: {
-              ...urlStateRef.current.map,
+            map: buildResetMapParams({
               tileMode: 'local',
               historic: hit.localPlateLayerId,
               opacity: Math.max(urlStateRef.current.map.opacity ?? 80, 80),
-              tour: null,
-              tourStep: null,
-              trail: null,
-            },
+            }),
           },
           'push'
         );
@@ -1311,21 +1288,17 @@ export default function App() {
           ...(bayFromHit ? { bay: bayFromHit } : {}),
           ...(hit.tab === 'map'
             ? {
-                map: {
-                  ...urlStateRef.current.map,
+                map: buildResetMapParams({
                   ...(isBoreholeHit ? { showBoreholes: true } : {}),
                   ...(isStatutoryHeritageHit ? { showStatutoryHeritage: true } : {}),
-                  trail: null,
-                  tour: null,
-                  tourStep: null,
-                },
+                }),
               }
             : {}),
         },
         'push'
       );
     },
-    [commitUrlState, buildCleanTourLaunchMapParams]
+    [commitUrlState, buildCleanTourLaunchMapParams, buildResetMapParams]
   );
 
   const handleViewAllInSection = useCallback(
@@ -1373,18 +1346,12 @@ export default function App() {
           era: 'All',
           trail: null,
           walk: 'all',
-          map: {
-            ...urlStateRef.current.map,
-            pinFilter: 'All',
-            trail: null,
-            tour: null,
-            tourStep: null,
-          },
+          map: buildResetMapParams({ pinFilter: 'All' }),
         },
         'push'
       );
     },
-    [commitUrlState]
+    [commitUrlState, buildResetMapParams]
   );
 
   const handleClearFocus = useCallback(() => {
@@ -1507,28 +1474,16 @@ export default function App() {
 
   const handleExploreTrailChange = useCallback(
     (trail: WalkingAdventureId | null) => {
-      commitUrlState(
-        {
-          trail,
-          img: lightboxFileRef.current,
-        },
-        'push'
-      );
+      commitWithLightbox({ trail }, 'push');
     },
-    [commitUrlState]
+    [commitWithLightbox]
   );
 
   const handleExploreWalkChange = useCallback(
     (walk: HashWalkProximity) => {
-      commitUrlState(
-        {
-          walk,
-          img: lightboxFileRef.current,
-        },
-        'push'
-      );
+      commitWithLightbox({ walk }, 'push');
     },
-    [commitUrlState]
+    [commitWithLightbox]
   );
 
   const handleMapStateChange = useCallback(
@@ -1676,21 +1631,12 @@ export default function App() {
           story: null,
           q: target.q ?? null,
           col: null,
-          ...(target.tab === 'map'
-            ? {
-                map: {
-                  ...urlStateRef.current.map,
-                  trail: null,
-                  tour: null,
-                  tourStep: null,
-                },
-              }
-            : {}),
+          ...(target.tab === 'map' ? { map: buildResetMapParams() } : {}),
         },
         'push'
       );
     },
-    [commitUrlState, openLightbox]
+    [commitUrlState, openLightbox, buildResetMapParams]
   );
 
   const openSearchGalleryItem = useCallback(
@@ -1839,7 +1785,7 @@ export default function App() {
             id="top"
             ref={topRef}
             tabIndex={-1}
-            className="min-h-screen bg-paper-bg text-ink-primary flex flex-col overflow-x-clip focus:outline-none"
+            className="min-h-screen bg-paper-bg text-ink-primary flex flex-col overflow-x-clip focus:outline-hidden"
           >
             {/* Skip to Main Content Link */}
             {/* biome-ignore lint/a11y/useValidAnchor: in-page landmark link prevents hash overwrite while preserving semantic anchor navigation */}
@@ -1968,7 +1914,7 @@ export default function App() {
               id="main-content"
               ref={mainRef}
               tabIndex={-1}
-              className="flex-1 w-full max-w-[1200px] mx-auto px-3.5 sm:px-6 lg:px-8 py-5 sm:py-7 pb-24 md:pb-8 space-y-6 focus:outline-none"
+              className="flex-1 w-full max-w-[1200px] mx-auto px-3.5 sm:px-6 lg:px-8 py-5 sm:py-7 pb-24 md:pb-8 space-y-6 focus:outline-hidden"
             >
               {!isPrinting && !isOnline && (
                 <OfflineStatusBanner

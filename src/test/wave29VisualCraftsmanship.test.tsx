@@ -3,22 +3,17 @@ import { resolve } from 'node:path';
 import { cleanup, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import ExploreTab, { shouldUseExploreCardMatte } from '../components/ExploreTab';
+import ExploreTab from '../components/ExploreTab';
 import GalleryView from '../components/GalleryView';
 import HistoricMapTab from '../components/HistoricMapTab';
 import ImageComparisonViewer from '../components/ImageComparisonViewer';
 import OverviewTab from '../components/OverviewTab';
-import StoryReaderModal, { formatExtraPhotoCaption } from '../components/StoryReaderModal';
+import StoryReaderModal from '../components/StoryReaderModal';
 import TimelineTab from '../components/TimelineTab';
 import { COMPARISON_PAIRS } from '../data/comparisonPairs';
 import { GALLERY_BY_FILE } from '../data/galleryData';
 import { ENRICHED_LOCAL_STORIES } from '../data/localStories';
-import {
-  computeComparisonStageAspect,
-  getDefaultPlateFit,
-  MAX_COMPARISON_ASPECT,
-  MIN_COMPARISON_ASPECT,
-} from '../utils/comparisonFraming';
+import { computeComparisonStageAspect, getDefaultPlateFit } from '../utils/comparisonFraming';
 import { shouldUseArchivalMatte } from '../utils/mediaFraming';
 
 afterEach(() => {
@@ -130,13 +125,13 @@ describe('Wave 29 — Visual Craftsmanship Rollout', () => {
         { profile: 'photo', width: 600, height: 800 },
         { profile: 'photo', width: 600, height: 800 }
       )
-    ).toBeCloseTo(MIN_COMPARISON_ASPECT, 4);
+    ).toBeCloseTo(4 / 3, 4);
     expect(
       computeComparisonStageAspect(
         { profile: 'photo', width: 2400, height: 800 },
         { profile: 'photo', width: 2400, height: 800 }
       )
-    ).toBeCloseTo(MAX_COMPARISON_ASPECT, 4);
+    ).toBeCloseTo(16 / 9, 4);
 
     // Closely matched plates (<=18% worst-case crop) default to Fill ('cover')
     const matchedAspect = computeComparisonStageAspect(
@@ -199,13 +194,6 @@ describe('Wave 29 — Visual Craftsmanship Rollout', () => {
   });
 
   it('deduplicates repeated date prefixes in Story Reader extra photo strip and avoids block + line-clamp-2 conflict', () => {
-    expect(
-      formatExtraPhotoCaption('c. 1898–1900', 'c. 1898–1900 — OS 25-inch map showing Trent Terrace')
-    ).toBe('c. 1898–1900 — OS 25-inch map showing Trent Terrace');
-    expect(formatExtraPhotoCaption('1964', 'Caldon Canal lock gates')).toBe(
-      '1964 · Caldon Canal lock gates'
-    );
-
     const storyWithExtras = ENRICHED_LOCAL_STORIES.find(
       (s) => (s.galleryImageFiles?.length ?? 0) > 0
     );
@@ -232,6 +220,12 @@ describe('Wave 29 — Visual Craftsmanship Rollout', () => {
     for (const span of clampedSpans) {
       expect(span.className).not.toContain('block');
       expect(span.parentElement?.className).toContain('p-2.5');
+      // Verify no caption duplicates its leading date prefix (e.g. "1964 · 1964")
+      const text = span.textContent?.trim() ?? '';
+      const dotParts = text.split(' · ');
+      if (dotParts.length >= 2) {
+        expect(dotParts[1].toLowerCase().startsWith(dotParts[0].toLowerCase())).toBe(false);
+      }
     }
   });
 
@@ -264,15 +258,14 @@ describe('Wave 29 — Visual Craftsmanship Rollout', () => {
   });
 
   it('frames standard photographic Explore cards edge-to-edge while matting document-lossless scans and panoramic photos (>1.25x mismatch)', () => {
-    expect(shouldUseExploreCardMatte({ profile: 'photo' })).toBe(false);
-    expect(shouldUseExploreCardMatte({ profile: 'photo', width: 1280, height: 836 })).toBe(false);
-    expect(shouldUseExploreCardMatte({ profile: 'photo', width: 502, height: 470 })).toBe(false);
-    expect(shouldUseExploreCardMatte({ profile: 'photo', width: 640, height: 337 })).toBe(true);
-    expect(shouldUseExploreCardMatte({ profile: 'document-lossless' })).toBe(true);
-    expect(shouldUseExploreCardMatte(undefined)).toBe(false);
-
-    // Gallery/Timeline shared helper still mattes tall portrait photos
+    // Gallery/Timeline shared helper still mattes tall portrait photos and document scans
     expect(shouldUseArchivalMatte({ profile: 'photo', width: 600, height: 900 }, 4 / 3)).toBe(true);
+    expect(
+      shouldUseArchivalMatte({ profile: 'document-lossless', width: 1200, height: 900 }, 4 / 3)
+    ).toBe(true);
+    expect(shouldUseArchivalMatte({ profile: 'photo', width: 1280, height: 836 }, 4 / 3)).toBe(
+      false
+    );
 
     const { container } = render(
       <ExploreTab

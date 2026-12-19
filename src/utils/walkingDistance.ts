@@ -3,15 +3,9 @@ import {
   buildMultiStopWalkingDirectionsUrl,
   buildWalkingDirectionsUrl,
   type GeoPoint,
-  MAX_GOOGLE_MAPS_WAYPOINTS,
 } from './walkingDirectionsUrl';
 
-export {
-  buildMultiStopWalkingDirectionsUrl,
-  buildWalkingDirectionsUrl,
-  type GeoPoint,
-  MAX_GOOGLE_MAPS_WAYPOINTS,
-};
+export { buildMultiStopWalkingDirectionsUrl, buildWalkingDirectionsUrl, type GeoPoint };
 
 const HOME_COORDS = {
   lat: CORRIDOR_CENTER.lat,

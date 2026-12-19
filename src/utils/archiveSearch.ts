@@ -68,51 +68,15 @@ import {
   getHistoricOverlaySearchText,
   getLocalMapPlateSearchText,
   getSecondaryLeadSearchText,
-  matchesBoreholeQuery,
-  matchesChecklistQuery,
-  matchesEpcOnlyQuery,
-  matchesFollowUpTaskQuery,
-  matchesGalleryQuery,
-  matchesLandmarkQuery,
-  matchesModernResidentQuery,
   matchesPreNormalizedTokens,
-  matchesQueryText,
-  matchesResidentQuery,
-  matchesSaleQuery,
-  matchesSecondaryLeadQuery,
-  matchesSoldPrice962Query,
-  matchesStatutoryHeritageQuery,
-  matchesStoryQuery as matchesStoryQueryBase,
-  matchesTimelineQuery,
   matchesTokenInHaystack,
-  matchesUnconfirmedLeadQuery,
   normalizeQuery,
   type StoryAdventureMetadata,
   TERRACE_CENTRAL_PASSAGE_SEARCH_TEXT,
   tokenizeQuery,
 } from './searchPredicates';
 
-export {
-  matchesBoreholeQuery,
-  matchesChecklistQuery,
-  matchesEpcOnlyQuery,
-  matchesFollowUpTaskQuery,
-  matchesGalleryQuery,
-  matchesLandmarkQuery,
-  matchesModernResidentQuery,
-  matchesPreNormalizedTokens,
-  matchesQueryText,
-  matchesResidentQuery,
-  matchesSaleQuery,
-  matchesSecondaryLeadQuery,
-  matchesSoldPrice962Query,
-  matchesStatutoryHeritageQuery,
-  matchesTimelineQuery,
-  matchesUnconfirmedLeadQuery,
-  normalizeQuery,
-  type StoryAdventureMetadata,
-  tokenizeQuery,
-};
+export type { StoryAdventureMetadata };
 
 export type ArchiveSearchOverflowMode = 'section-filter' | 'inline-expand';
 
@@ -182,18 +146,6 @@ interface IndexedProvider {
 const ADVENTURE_BY_ID = new Map<WalkingAdventureId, WalkingAdventure>(
   WALKING_ADVENTURES.map((adventure) => [adventure.id, adventure])
 );
-
-export function matchesStoryQuery(
-  story: EnrichedLocalStory,
-  normalizedQuery: string,
-  adventure?: StoryAdventureMetadata
-): boolean {
-  return matchesStoryQueryBase(
-    story,
-    normalizedQuery,
-    adventure ?? ADVENTURE_BY_ID.get(story.adventureId)
-  );
-}
 
 function createIndexedEntry(hit: ArchiveSearchHit, haystack: string): IndexedSearchEntry {
   return {

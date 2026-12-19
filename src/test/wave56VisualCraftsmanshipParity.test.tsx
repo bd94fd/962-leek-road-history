@@ -1,14 +1,22 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react';
+import {
+  act,
+  cleanup,
+  fireEvent,
+  render,
+  renderHook,
+  screen,
+  within,
+} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { AudioTourMiniPlayer } from '../components/AudioTourMiniPlayer';
+import AudioTourMiniPlayer from '../components/AudioTourMiniPlayer';
 import { EmptyFilterState } from '../components/EmptyFilterState';
 import ExploreTab from '../components/ExploreTab';
 import GalleryView from '../components/GalleryView';
 import HistoricMapPrintSummary from '../components/HistoricMapPrintSummary';
-import { LightboxModal } from '../components/LightboxModal';
+import LightboxModal from '../components/LightboxModal';
 import { PrintableCorridorMap } from '../components/PrintableCorridorMap';
 import SavedCollectionDrawer from '../components/SavedCollectionDrawer';
 import SourcesTab from '../components/SourcesTab';
@@ -33,12 +41,27 @@ import {
   stepLightboxRotation,
 } from '../utils/lightboxViewport';
 import {
-  clearSavedCollection,
-  readSavedCollection,
-  SAVED_COLLECTION_STORAGE_KEY,
+  type SavedCollectionState,
   toggleSavedPlate,
   toggleSavedSource,
+  useSavedCollection,
 } from '../utils/savedCollection';
+import { SAVED_COLLECTION_STORAGE_KEY } from '../utils/savedCollectionCount';
+
+function readCollection(): SavedCollectionState {
+  const { result, unmount } = renderHook(() => useSavedCollection());
+  const snap = result.current.collection;
+  unmount();
+  return snap;
+}
+
+function clearCollection(): void {
+  const { result, unmount } = renderHook(() => useSavedCollection());
+  act(() => {
+    result.current.clearAll();
+  });
+  unmount();
+}
 
 const ROOT = path.resolve(__dirname, '../..');
 
@@ -49,7 +72,7 @@ function readRepoFile(relPath: string): string {
 describe('Wave 56 — Visual Craftsmanship & Competitor Parity (all 11 features)', () => {
   beforeEach(() => {
     window.localStorage.clear();
-    clearSavedCollection();
+    clearCollection();
   });
 
   afterEach(() => {
@@ -120,14 +143,14 @@ describe('Wave 56 — Visual Craftsmanship & Competitor Parity (all 11 features)
     };
 
     render(
-      <AudioTourContext.Provider value={audioMock}>
+      <AudioTourContext value={audioMock}>
         <ExploreTab
           onSelectTab={vi.fn()}
           onStartGuidedWalk={vi.fn()}
           onJumpToMapLandmark={vi.fn()}
           onOpenStory={vi.fn()}
         />
-      </AudioTourContext.Provider>
+      </AudioTourContext>
     );
 
     expect(screen.getByPlaceholderText('Search stories, places, or clues…')).toBeTruthy();
@@ -279,9 +302,9 @@ describe('Wave 56 — Visual Craftsmanship & Competitor Parity (all 11 features)
     };
 
     render(
-      <AudioTourContext.Provider value={audio}>
+      <AudioTourContext value={audio}>
         <AudioTourMiniPlayer onOpenStory={vi.fn()} onOpenGuidedStop={onOpenGuidedStop} />
-      </AudioTourContext.Provider>
+      </AudioTourContext>
     );
 
     expect(screen.getByText(/Segment 2 of 4/)).toBeTruthy();
@@ -420,8 +443,8 @@ describe('Wave 56 — Visual Craftsmanship & Competitor Parity (all 11 features)
       SAVED_COLLECTION_STORAGE_KEY,
       JSON.stringify({ plates: [plate.file], comparisons: [], sources: [sourceId] })
     );
-    expect(readSavedCollection().plates).toEqual([plate.file]);
-    expect(readSavedCollection().title).toBeUndefined();
+    expect(readCollection().plates).toEqual([plate.file]);
+    expect(readCollection().title).toBeUndefined();
 
     render(
       <SavedCollectionDrawer
@@ -448,7 +471,7 @@ describe('Wave 56 — Visual Craftsmanship & Competitor Parity (all 11 features)
     await user.type(noteInput, 'Confirm against 1898 OS 25-inch');
     fireEvent.blur(noteInput);
 
-    const saved = readSavedCollection();
+    const saved = readCollection();
     expect(saved.title).toBe('Bucknall Colliery 1898');
     expect(saved.description).toBe('Cross-checking shaft positions and cottages');
     expect(saved.tags?.[`plate:${plate.file}`]).toEqual(['Colliery']);
@@ -503,7 +526,7 @@ describe('Wave 56 — Visual Craftsmanship & Competitor Parity (all 11 features)
 
     // Removing the plate prunes its orphaned notes & tags
     toggleSavedPlate(plate.file);
-    const afterRemove = readSavedCollection();
+    const afterRemove = readCollection();
     expect(afterRemove.notes?.[`plate:${plate.file}`]).toBeUndefined();
     expect(afterRemove.tags?.[`plate:${plate.file}`]).toBeUndefined();
 

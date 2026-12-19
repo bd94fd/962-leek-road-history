@@ -95,7 +95,7 @@ export function EraMapPlateStage({
                 aria-label={`Open ${pin.label} on Full Map`}
                 onClick={() => onJumpToMap?.(pin.landmarkId, activeMapHandoff)}
                 style={{ left: `${pin.xPercent}%`, top: `${pin.yPercent}%` }}
-                className={`hidden lg:inline-flex items-center justify-center min-w-[24px] min-h-[24px] absolute -translate-x-1/2 -translate-y-1/2 cursor-pointer group focus-visible:outline-none ${
+                className={`hidden lg:inline-flex items-center justify-center min-w-[24px] min-h-[24px] absolute -translate-x-1/2 -translate-y-1/2 cursor-pointer group focus-visible:outline-hidden ${
                   isActivePin ? 'z-20' : 'z-10'
                 }`}
               >

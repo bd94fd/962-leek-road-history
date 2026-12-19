@@ -90,6 +90,7 @@ import { MAP_PLATE_ITEMS, MAP_PLATES_BY_FILE, resolveMapPlateItems } from '../da
 import { MAP_PIN_FILTER_IDS } from '../data/mapRegistry';
 import type { GalleryItem } from '../data/types';
 import { WALKTHROUGH_SUMMARIES } from '../data/walkthroughsIndex';
+import { useDropdownMenu } from '../hooks/useDropdownMenu';
 import { useRecordFocusHandoff } from '../hooks/useRecordFocusHandoff';
 import { detectAvifSupport, getCachedAvifSupport } from '../utils/avifSupport';
 import { copyTextToClipboard } from '../utils/citationFormat';
@@ -176,21 +177,16 @@ import {
   SpyglassLensOverlay,
 } from './SpyglassLensOverlay';
 import { StepperControls } from './StepperControls';
+import type { TabFocusQueryProps } from './tabFocusQueryProps';
 
 const getBoreholeRecordId = (boreholeId: string): string => `bgs-borehole-${boreholeId}`;
 const getStatutoryHeritageRecordId = (recordId: string): string => `statutory-heritage-${recordId}`;
 
-interface HistoricMapTabProps {
+interface HistoricMapTabProps extends TabFocusQueryProps {
   onSelectImage: (item: GalleryItem, items?: GalleryItem[]) => void;
   onJumpToGallery?: () => void;
   onJumpToCompare?: (pairId: string) => void;
   onOpenStory?: (story: EnrichedLocalStory, stories: readonly EnrichedLocalStory[]) => void;
-  focusedItemId?: string | null;
-  focusRequestNonce?: number;
-  initialQuery?: string | null;
-  onQueryChange?: (query: string) => void;
-  onClearFocus?: () => void;
-  onReturnToSearch?: () => void;
   autoStartTour?: boolean;
   isActive?: boolean;
   activeTrailId?: WalkingAdventureId | null;
@@ -211,6 +207,102 @@ const COMPARISON_WMS_PANE = 'comparisonWmsPane';
 function resolveLocalPlateFileUrl(imageFile: string): string {
   const item = MAP_PLATES_BY_FILE.get(imageFile);
   return resolveLocalPlateVariantUrl(item?.variant, imageFile, getCachedAvifSupport() === true);
+}
+
+function setMapView(
+  map: L.Map | null,
+  lat: number,
+  lon: number,
+  zoom: number,
+  animate = !prefersReducedMotion()
+): void {
+  if (map && typeof map.setView === 'function') {
+    map.setView([lat, lon], zoom, { animate });
+  }
+}
+
+function bindMarkerKeyDown(
+  marker: L.Marker,
+  onActivate: () => void,
+  onKeyDown: (event: globalThis.KeyboardEvent) => void
+): void {
+  marker.on('keydown', (leafletEvent: L.LeafletKeyboardEvent) => {
+    const orig = (leafletEvent as { originalEvent?: globalThis.KeyboardEvent })?.originalEvent;
+    if (!orig) return;
+    if (orig.key === 'Enter' || orig.key === ' ' || orig.key === 'Spacebar') {
+      orig.preventDefault();
+      orig.stopPropagation();
+      onActivate();
+      return;
+    }
+    onKeyDown(orig);
+  });
+}
+
+function ComparisonLayerOptions() {
+  return (
+    <>
+      <optgroup label="Historic Maps">
+        {HISTORIC_OVERLAYS.map((layer) => (
+          <option key={layer.id} value={layer.id}>
+            {layer.label}
+          </option>
+        ))}
+      </optgroup>
+      <optgroup label="Modern Maps">
+        {BASE_LAYERS.map((layer) => (
+          <option key={layer.id} value={layer.id}>
+            {layer.label}
+          </option>
+        ))}
+      </optgroup>
+    </>
+  );
+}
+
+function SpatialExportButtons({
+  onExportGpx,
+  onExportGeoJson,
+  className,
+  iconClassName,
+  gpxLabel = 'GPX',
+  geojsonLabel = 'GeoJSON',
+  role,
+  disabled,
+}: {
+  onExportGpx: () => void;
+  onExportGeoJson: () => void;
+  className: string;
+  iconClassName: string;
+  gpxLabel?: string;
+  geojsonLabel?: string;
+  role?: 'menuitem';
+  disabled?: boolean;
+}) {
+  return (
+    <>
+      <button
+        type="button"
+        role={role}
+        disabled={disabled}
+        onClick={onExportGpx}
+        className={className}
+      >
+        <Download className={iconClassName} aria-hidden="true" />
+        <span>{gpxLabel}</span>
+      </button>
+      <button
+        type="button"
+        role={role}
+        disabled={disabled}
+        onClick={onExportGeoJson}
+        className={className}
+      >
+        <Download className={iconClassName} aria-hidden="true" />
+        <span>{geojsonLabel}</span>
+      </button>
+    </>
+  );
 }
 
 function GuidedTourStopAudioButton({
@@ -1353,14 +1445,13 @@ function HistoricMapTab({
     }
   }, []);
 
-  // Close Layers & Filters popover or More menu on outside pointerdown
+  // Close Layers & Filters popover on outside pointerdown
   useEffect(() => {
-    if (!layersPopoverOpen && !moreMenuOpen) return;
+    if (!layersPopoverOpen) return;
     const handlePointerDown = (event: PointerEvent) => {
       const target = event.target as Node | null;
       if (!target) return;
       if (
-        layersPopoverOpen &&
         layersPopoverRef.current &&
         !layersPopoverRef.current.contains(target) &&
         !layersBtnRef.current?.contains(target) &&
@@ -1368,18 +1459,10 @@ function HistoricMapTab({
       ) {
         setLayersPopoverOpen(false);
       }
-      if (
-        moreMenuOpen &&
-        moreMenuRef.current &&
-        !moreMenuRef.current.contains(target) &&
-        !moreBtnRef.current?.contains(target)
-      ) {
-        setMoreMenuOpen(false);
-      }
     };
     document.addEventListener('pointerdown', handlePointerDown);
     return () => document.removeEventListener('pointerdown', handlePointerDown);
-  }, [layersPopoverOpen, moreMenuOpen]);
+  }, [layersPopoverOpen]);
 
   // Allow Escape to dismiss More menu, Layers & Filters popover, Spiderfy, Measure Tool, or Guided Era Tour
   useEffect(() => {
@@ -1417,49 +1500,15 @@ function HistoricMapTab({
     return () => window.removeEventListener('keydown', handleEscape);
   }, [moreMenuOpen, layersPopoverOpen, expandedClusterId, tourActive, measureMode, handleExitTour]);
 
-  // Focus the first menuitem when the More menu opens
-  useEffect(() => {
-    if (!moreMenuOpen) return;
-    const focusFirst = () => {
-      const firstItem = moreMenuRef.current?.querySelector<HTMLElement>('[role="menuitem"]');
-      firstItem?.focus();
-    };
-    if (typeof window !== 'undefined' && typeof window.requestAnimationFrame === 'function') {
-      const rafId = window.requestAnimationFrame(focusFirst);
-      return () => window.cancelAnimationFrame?.(rafId);
-    }
-    focusFirst();
-  }, [moreMenuOpen]);
-
-  const handleMoreMenuKeyDown = useCallback((event: KeyboardEvent<HTMLDivElement>) => {
-    const items = Array.from(
-      moreMenuRef.current?.querySelectorAll<HTMLElement>('[role="menuitem"]') ?? []
-    );
-    if (items.length === 0) return;
-    const currentIndex = items.indexOf(document.activeElement as HTMLElement);
-
-    if (event.key === 'ArrowDown') {
-      event.preventDefault();
-      const nextIndex = currentIndex >= 0 ? (currentIndex + 1) % items.length : 0;
-      items[nextIndex]?.focus();
-    } else if (event.key === 'ArrowUp') {
-      event.preventDefault();
-      const prevIndex =
-        currentIndex >= 0 ? (currentIndex - 1 + items.length) % items.length : items.length - 1;
-      items[prevIndex]?.focus();
-    } else if (event.key === 'Home') {
-      event.preventDefault();
-      items[0]?.focus();
-    } else if (event.key === 'End') {
-      event.preventDefault();
-      items[items.length - 1]?.focus();
-    } else if (event.key === 'Escape') {
-      event.preventDefault();
-      event.stopPropagation();
-      setMoreMenuOpen(false);
-      moreBtnRef.current?.focus();
-    }
-  }, []);
+  const { handleMenuKeyDown: handleMoreMenuKeyDown } = useDropdownMenu({
+    open: moreMenuOpen,
+    onClose: () => setMoreMenuOpen(false),
+    menuRef: moreMenuRef,
+    triggerRef: moreBtnRef,
+    outsideEvent: 'pointerdown',
+    closeOnTab: false,
+    closeOnDocumentEscape: false,
+  });
 
   const recordTileError = useCallback((layerKey: string, layerLabel: string) => {
     setTileErrors((prev) =>
@@ -1745,14 +1794,42 @@ function HistoricMapTab({
     setCoordinatePin(parsed);
     setCopiedPinLink(false);
     osgbReadoutRef.current?.setCoords(parsed.lat, parsed.lon);
-    const map = mapInstanceRef.current;
-    if (map && typeof map.setView === 'function') {
-      map.setView([parsed.lat, parsed.lon], parsed.recommendedZoom, {
-        animate: !prefersReducedMotion(),
-      });
-    }
+    setMapView(mapInstanceRef.current, parsed.lat, parsed.lon, parsed.recommendedZoom);
     setLiveStatus(`Jumped to ${parsed.displayLabel}.`);
   }, []);
+
+  const copyWithFeedback = useCallback(
+    async (
+      text: string,
+      setCopied: (value: boolean) => void,
+      setFailed: (value: boolean) => void,
+      failureMessage: string
+    ) => {
+      const ok = await copyTextToClipboard(text);
+      if (ok) {
+        setFailed(false);
+        setCopied(true);
+        window.setTimeout(() => setCopied(false), 1800);
+      } else {
+        setFailed(true);
+        setLiveStatus(failureMessage);
+        window.setTimeout(() => setFailed(false), 2200);
+      }
+    },
+    []
+  );
+
+  const focusMapRecord = useCallback(
+    (lat: number, lon: number, statusMessage: string, zoom = 17) => {
+      setMapView(mapInstanceRef.current, lat, lon, zoom);
+      mapWrapperRef.current?.scrollIntoView?.({
+        behavior: prefersReducedMotion() ? 'auto' : 'smooth',
+        block: 'nearest',
+      });
+      setLiveStatus(statusMessage);
+    },
+    []
+  );
 
   const handleCopyCoordinatePinLink = useCallback(async () => {
     if (!coordinatePin || typeof window === 'undefined') return;
@@ -1769,17 +1846,13 @@ function HistoricMapTab({
       },
     });
     const url = `${window.location.origin}${window.location.pathname}${hash}`;
-    const ok = await copyTextToClipboard(url);
-    if (ok) {
-      setCopyPinLinkFailed(false);
-      setCopiedPinLink(true);
-      window.setTimeout(() => setCopiedPinLink(false), 1800);
-    } else {
-      setCopyPinLinkFailed(true);
-      setLiveStatus('Could not copy link to clipboard.');
-      window.setTimeout(() => setCopyPinLinkFailed(false), 2200);
-    }
-  }, [coordinatePin, buildCurrentMapUrlParams]);
+    await copyWithFeedback(
+      url,
+      setCopiedPinLink,
+      setCopyPinLinkFailed,
+      'Could not copy link to clipboard.'
+    );
+  }, [coordinatePin, buildCurrentMapUrlParams, copyWithFeedback]);
 
   // Render temporary coordinate lookup pin on dedicated Leaflet LayerGroup
   useEffect(() => {
@@ -1815,29 +1888,14 @@ function HistoricMapTab({
         },
       });
       const url = `${window.location.origin}${window.location.pathname}${hash}`;
-      const ok = await copyTextToClipboard(url);
-      if (ok) {
-        if (landmarkIdOverride) {
-          setCopyInspectorLinkFailed(false);
-          setCopiedInspectorLink(true);
-          window.setTimeout(() => setCopiedInspectorLink(false), 1800);
-        } else {
-          setCopyMapLinkFailed(false);
-          setCopiedMapLink(true);
-          window.setTimeout(() => setCopiedMapLink(false), 1800);
-        }
-      } else {
-        setLiveStatus('Could not copy link to clipboard.');
-        if (landmarkIdOverride) {
-          setCopyInspectorLinkFailed(true);
-          window.setTimeout(() => setCopyInspectorLinkFailed(false), 2200);
-        } else {
-          setCopyMapLinkFailed(true);
-          window.setTimeout(() => setCopyMapLinkFailed(false), 2200);
-        }
-      }
+      await copyWithFeedback(
+        url,
+        landmarkIdOverride ? setCopiedInspectorLink : setCopiedMapLink,
+        landmarkIdOverride ? setCopyInspectorLinkFailed : setCopyMapLinkFailed,
+        'Could not copy link to clipboard.'
+      );
     },
-    [selectedLandmark.id, buildCurrentMapUrlParams]
+    [selectedLandmark.id, buildCurrentMapUrlParams, copyWithFeedback]
   );
 
   const handleToggleWms = useCallback((id: GeologyWmsOverlay['id']) => {
@@ -1858,15 +1916,12 @@ function HistoricMapTab({
         setInspectorFocusRequest((n) => n + 1);
       }
       const map = mapInstanceRef.current;
-      if (map && typeof map.setView === 'function') {
-        map.setView(
-          [landmark.lat, landmark.lon],
-          Math.max(map.getZoom?.() ?? CORRIDOR_CENTER.zoom, 16),
-          {
-            animate: !prefersReducedMotion(),
-          }
-        );
-      }
+      setMapView(
+        map,
+        landmark.lat,
+        landmark.lon,
+        Math.max(map?.getZoom?.() ?? CORRIDOR_CENTER.zoom, 16)
+      );
     },
     [onSelectLandmarkId, updateRovingMarkerId]
   );
@@ -1896,12 +1951,12 @@ function HistoricMapTab({
     lastInternalLandmarkIdRef.current = null;
     setSelectedId(target.id);
     onSelectLandmarkId?.(null);
-    const map = mapInstanceRef.current;
-    if (map && typeof map.setView === 'function') {
-      map.setView([CORRIDOR_CENTER.lat, CORRIDOR_CENTER.lon], CORRIDOR_CENTER.zoom, {
-        animate: !prefersReducedMotion(),
-      });
-    }
+    setMapView(
+      mapInstanceRef.current,
+      CORRIDOR_CENTER.lat,
+      CORRIDOR_CENTER.lon,
+      CORRIDOR_CENTER.zoom
+    );
   }, [onSelectLandmarkId]);
 
   // Initialize Leaflet map once
@@ -2150,10 +2205,8 @@ function HistoricMapTab({
         })
         .addTo(group);
     }
-    if (!gpsFollowPausedRef.current && map && typeof map.setView === 'function') {
-      map.setView([latitude, longitude], Math.max(map.getZoom?.() ?? 16, 16), {
-        animate: !prefersReducedMotion(),
-      });
+    if (!gpsFollowPausedRef.current) {
+      setMapView(map, latitude, longitude, Math.max(map?.getZoom?.() ?? 16, 16));
     }
     osgbReadoutRef.current?.setCoords(latitude, longitude);
     const accNote = Number.isFinite(accuracy) ? ` (±${Math.round(accuracy)} m)` : '';
@@ -2232,11 +2285,7 @@ function HistoricMapTab({
     if (!userLocation) return;
     setGpsFollowPaused(false);
     const map = mapInstanceRef.current;
-    if (map && typeof map.setView === 'function') {
-      map.setView([userLocation.lat, userLocation.lon], Math.max(map.getZoom?.() ?? 16, 16), {
-        animate: !prefersReducedMotion(),
-      });
-    }
+    setMapView(map, userLocation.lat, userLocation.lon, Math.max(map?.getZoom?.() ?? 16, 16));
   }, [userLocation]);
 
   // Auto-start Guided Era Tour when launched from Explore "Start Guided Walk"
@@ -2313,12 +2362,7 @@ function HistoricMapTab({
       setTourActive(false);
       setShowAerialViews(true);
       setLiveStatus(`Focused historic aerial view: ${aerial.title} (${aerial.year}).`);
-      const map = mapInstanceRef.current;
-      if (map && typeof map.setView === 'function') {
-        map.setView([aerial.lat, aerial.lon], 16, {
-          animate: !prefersReducedMotion(),
-        });
-      }
+      setMapView(mapInstanceRef.current, aerial.lat, aerial.lon, 16);
       return;
     }
 
@@ -2328,12 +2372,7 @@ function HistoricMapTab({
       setTourActive(false);
       setShowBoreholes(true);
       setLiveStatus(`Focused BGS borehole: ${bh.id} (${bh.year}) — ${bh.series}.`);
-      const map = mapInstanceRef.current;
-      if (map && typeof map.setView === 'function') {
-        map.setView([bh.lat, bh.lon], 17, {
-          animate: !prefersReducedMotion(),
-        });
-      }
+      setMapView(mapInstanceRef.current, bh.lat, bh.lon, 17);
       const existingMarker = boreholeMarkersByIdRef.current.get(bh.id);
       if (existingMarker) {
         pendingOverlayPopupIdRef.current = null;
@@ -2352,12 +2391,7 @@ function HistoricMapTab({
       setTourActive(false);
       setShowStatutoryHeritage(true);
       setLiveStatus(`Focused statutory heritage: ${rec.name} (${rec.designation}).`);
-      const map = mapInstanceRef.current;
-      if (map && typeof map.setView === 'function') {
-        map.setView([rec.lat, rec.lon], 17, {
-          animate: !prefersReducedMotion(),
-        });
-      }
+      setMapView(mapInstanceRef.current, rec.lat, rec.lon, 17);
       const existingMarker = statutoryHeritageMarkersByIdRef.current.get(rec.id);
       if (existingMarker) {
         pendingOverlayPopupIdRef.current = null;
@@ -2401,15 +2435,12 @@ function HistoricMapTab({
     }
 
     const map = mapInstanceRef.current;
-    if (map && typeof map.setView === 'function') {
-      map.setView(
-        [landmark.lat, landmark.lon],
-        Math.max(map.getZoom?.() ?? CORRIDOR_CENTER.zoom, 16),
-        {
-          animate: !prefersReducedMotion(),
-        }
-      );
-    }
+    setMapView(
+      map,
+      landmark.lat,
+      landmark.lon,
+      Math.max(map?.getZoom?.() ?? CORRIDOR_CENTER.zoom, 16)
+    );
   }, [focusedItemId, focusRequestNonce, isPrinting, isActive, tourActive, updateRovingMarkerId]);
 
   const historicOpacityRef = useRef(historicOpacity);
@@ -3449,21 +3480,12 @@ function HistoricMapTab({
           typeof map.layerPointToLatLng === 'function'
       );
 
-    const mountLandmarkMarker = (
-      landmark: MapLandmark,
-      targetGroup: L.LayerGroup,
-      overrideLatLng?: [number, number]
-    ) => {
+    const buildLandmarkMarkerMeta = (landmark: MapLandmark) => {
       const isSelected = landmark.id === activeSelectedId;
       const isRovingTarget = landmark.id === rovingMarkerIdRef.current;
       const trailInfo = selectedTrailId ? trailStoryByLandmarkId.get(landmark.id) : undefined;
       const trailAccentColor = activeAdventure?.accentColor;
       const spotted = trailInfo ? spottedIdsRef.current.has(trailInfo.story.id) : false;
-      const icon =
-        trailInfo && trailAccentColor
-          ? createNumberedStopIcon(trailInfo.stopNumber, trailAccentColor, isSelected, spotted)
-          : createPinIcon(landmark, isSelected);
-
       const walk = userLocation
         ? getWalkingDistanceFromOrigin(userLocation, landmark.lat, landmark.lon)
         : (LANDMARK_WALK_BY_ID.get(landmark.id) ??
@@ -3472,27 +3494,55 @@ function HistoricMapTab({
       const tooltipLabel = trailInfo
         ? `Stop ${trailInfo.stopNumber}: ${landmark.shortTitle} · ${walkText}`
         : `${landmark.shortTitle} (${landmark.era}) · ${walkText}`;
+      const zIndexOffset = isSelected ? 500 : landmark.isTarget ? 300 : 100;
+      const createIcon = () =>
+        trailInfo && trailAccentColor
+          ? createNumberedStopIcon(trailInfo.stopNumber, trailAccentColor, isSelected, spotted)
+          : createPinIcon(landmark, isSelected);
+      return {
+        isSelected,
+        isRovingTarget,
+        trailInfo,
+        trailAccentColor,
+        spotted,
+        tooltipLabel,
+        zIndexOffset,
+        createIcon,
+      };
+    };
 
+    const mountLandmarkMarker = (
+      landmark: MapLandmark,
+      targetGroup: L.LayerGroup,
+      overrideLatLng?: [number, number]
+    ) => {
+      const meta = buildLandmarkMarkerMeta(landmark);
       const coords: [number, number] = overrideLatLng ?? [landmark.lat, landmark.lon];
       const marker = L.marker(coords, {
-        icon,
-        title: trailInfo ? `Stop ${trailInfo.stopNumber}: ${landmark.title}` : landmark.title,
+        icon: meta.createIcon(),
+        title: meta.trailInfo
+          ? `Stop ${meta.trailInfo.stopNumber}: ${landmark.title}`
+          : landmark.title,
         alt: landmark.title,
         keyboard: false,
-        zIndexOffset: isSelected ? 500 : landmark.isTarget ? 300 : 100,
+        zIndexOffset: meta.zIndexOffset,
       });
 
-      marker.bindTooltip(tooltipLabel, {
+      marker.bindTooltip(meta.tooltipLabel, {
         direction: 'top',
         offset: [0, -24],
       });
 
-      marker.on('click', () => {
-        if (measureModeRef.current !== 'off') return;
+      const selectLandmarkNode = () => {
         setSelectedId(landmark.id);
         updateRovingMarkerId(landmark.id);
         setRailMode('landmark');
         setLiveStatus(`Selected ${landmark.title} (${landmark.era}). Details updated.`);
+      };
+
+      marker.on('click', () => {
+        if (measureModeRef.current !== 'off') return;
+        selectLandmarkNode();
       });
 
       marker.on('focus', () => {
@@ -3500,29 +3550,15 @@ function HistoricMapTab({
         marker.openTooltip?.();
       });
 
-      marker.on('keydown', (leafletEvent: L.LeafletKeyboardEvent) => {
-        const orig = (leafletEvent as { originalEvent?: globalThis.KeyboardEvent })?.originalEvent;
-        if (!orig) return;
-        const key = orig.key;
-
-        if (key === 'Enter' || key === ' ' || key === 'Spacebar') {
-          orig.preventDefault();
-          orig.stopPropagation();
-          setSelectedId(landmark.id);
-          updateRovingMarkerId(landmark.id);
-          setRailMode('landmark');
-          setLiveStatus(`Selected ${landmark.title} (${landmark.era}). Details updated.`);
-          return;
-        }
-
+      bindMarkerKeyDown(marker, selectLandmarkNode, (orig) => {
         handleInteractiveNodeKeyDown(landmark.id, marker, orig);
       });
 
       marker.addTo(targetGroup);
       syncMarkerA11y(marker, landmark, {
-        isSelected,
-        isRovingTarget,
-        trailStopNumber: trailInfo?.stopNumber,
+        isSelected: meta.isSelected,
+        isRovingTarget: meta.isRovingTarget,
+        trailStopNumber: meta.trailInfo?.stopNumber,
       });
 
       markerByIdRef.current.set(landmark.id, {
@@ -3530,12 +3566,12 @@ function HistoricMapTab({
         landmark,
         lat: coords[0],
         lon: coords[1],
-        tooltipLabel,
-        trailStopNumber: trailInfo?.stopNumber,
-        trailAccentColor,
-        storyId: trailInfo?.story.id,
-        spotted,
-        isSelected,
+        tooltipLabel: meta.tooltipLabel,
+        trailStopNumber: meta.trailInfo?.stopNumber,
+        trailAccentColor: meta.trailAccentColor,
+        storyId: meta.trailInfo?.story.id,
+        spotted: meta.spotted,
+        isSelected: meta.isSelected,
       });
       mountedInteractiveNodesRef.current.push({
         id: landmark.id,
@@ -3558,11 +3594,7 @@ function HistoricMapTab({
         return;
       }
 
-      const isSelected = landmark.id === activeSelectedId;
-      const isRovingTarget = landmark.id === rovingMarkerIdRef.current;
-      const trailInfo = selectedTrailId ? trailStoryByLandmarkId.get(landmark.id) : undefined;
-      const trailAccentColor = activeAdventure?.accentColor;
-      const spotted = trailInfo ? spottedIdsRef.current.has(trailInfo.story.id) : false;
+      const meta = buildLandmarkMarkerMeta(landmark);
 
       if (existing.lat !== coords[0] || existing.lon !== coords[1]) {
         existing.marker.setLatLng?.(coords);
@@ -3571,41 +3603,29 @@ function HistoricMapTab({
       }
 
       const iconChanged =
-        existing.trailStopNumber !== trailInfo?.stopNumber ||
-        existing.trailAccentColor !== trailAccentColor ||
-        existing.spotted !== spotted ||
-        existing.isSelected !== isSelected;
+        existing.trailStopNumber !== meta.trailInfo?.stopNumber ||
+        existing.trailAccentColor !== meta.trailAccentColor ||
+        existing.spotted !== meta.spotted ||
+        existing.isSelected !== meta.isSelected;
       if (iconChanged) {
-        const icon =
-          trailInfo && trailAccentColor
-            ? createNumberedStopIcon(trailInfo.stopNumber, trailAccentColor, isSelected, spotted)
-            : createPinIcon(landmark, isSelected);
-        existing.marker.setIcon(icon);
-        existing.marker.setZIndexOffset(isSelected ? 500 : landmark.isTarget ? 300 : 100);
-        existing.trailStopNumber = trailInfo?.stopNumber;
-        existing.trailAccentColor = trailAccentColor;
-        existing.storyId = trailInfo?.story.id;
-        existing.spotted = spotted;
-        existing.isSelected = isSelected;
+        existing.marker.setIcon(meta.createIcon());
+        existing.marker.setZIndexOffset(meta.zIndexOffset);
+        existing.trailStopNumber = meta.trailInfo?.stopNumber;
+        existing.trailAccentColor = meta.trailAccentColor;
+        existing.storyId = meta.trailInfo?.story.id;
+        existing.spotted = meta.spotted;
+        existing.isSelected = meta.isSelected;
       }
 
-      const walk = userLocation
-        ? getWalkingDistanceFromOrigin(userLocation, landmark.lat, landmark.lon)
-        : (LANDMARK_WALK_BY_ID.get(landmark.id) ??
-          getWalkingDistanceFromHome(landmark.lat, landmark.lon));
-      const walkText = userLocation ? `${walk.label} from you` : walk.shortLabel;
-      const tooltipLabel = trailInfo
-        ? `Stop ${trailInfo.stopNumber}: ${landmark.shortTitle} · ${walkText}`
-        : `${landmark.shortTitle} (${landmark.era}) · ${walkText}`;
-      if (existing.tooltipLabel !== tooltipLabel) {
-        existing.marker.setTooltipContent?.(tooltipLabel);
-        existing.tooltipLabel = tooltipLabel;
+      if (existing.tooltipLabel !== meta.tooltipLabel) {
+        existing.marker.setTooltipContent?.(meta.tooltipLabel);
+        existing.tooltipLabel = meta.tooltipLabel;
       }
 
       syncMarkerA11y(existing.marker, landmark, {
-        isSelected,
-        isRovingTarget,
-        trailStopNumber: trailInfo?.stopNumber,
+        isSelected: meta.isSelected,
+        isRovingTarget: meta.isRovingTarget,
+        trailStopNumber: meta.trailInfo?.stopNumber,
       });
       mountedInteractiveNodesRef.current.push({
         id: landmark.id,
@@ -3617,6 +3637,11 @@ function HistoricMapTab({
     };
 
     const hasRemoveLayer = typeof group.removeLayer === 'function';
+    const clearMarkersWithoutRemoveLayer = () => {
+      group.clearLayers();
+      markerByIdRef.current.clear();
+      clusterMarkerByIdRef.current.clear();
+    };
 
     if (canProject && map) {
       const projected: ProjectedPin<MapLandmark>[] = filteredLandmarks.map((landmark) => {
@@ -3652,6 +3677,31 @@ function HistoricMapTab({
         opacity: number;
       }[] = [];
 
+      const fanOutSpiderfyPins = (
+        pins: ProjectedPin<MapLandmark>[],
+        centerPoint: { x: number; y: number },
+        hubLatLng: [number, number],
+        dashArray: string,
+        opacity: number,
+        radiusPx?: number
+      ) => {
+        const offsets = computeSpiderfyPositions(centerPoint, pins.length, radiusPx);
+        pins.forEach((pin, idx) => {
+          const offset = offsets[idx];
+          const fannedLatLng = map.layerPointToLatLng(L.point(offset.x, offset.y));
+          desiredSpiderfyLines.push({
+            from: hubLatLng,
+            to: [fannedLatLng.lat, fannedLatLng.lng],
+            dashArray,
+            opacity,
+          });
+          desiredLandmarks.set(pin.item.id, {
+            landmark: pin.item,
+            overrideLatLng: [fannedLatLng.lat, fannedLatLng.lng],
+          });
+        });
+      };
+
       const radius = getClusterRadiusForZoom(mapZoom);
       if (radius === 0) {
         const { coincidentGroups, standalonePins } = findCoincidentPinGroups(projected, 5);
@@ -3663,21 +3713,7 @@ function HistoricMapTab({
           const cy = groupPins.reduce((acc, p) => acc + p.y, 0) / groupPins.length;
           const hubLat = groupPins.reduce((acc, p) => acc + p.lat, 0) / groupPins.length;
           const hubLon = groupPins.reduce((acc, p) => acc + p.lon, 0) / groupPins.length;
-          const offsets = computeSpiderfyPositions({ x: cx, y: cy }, groupPins.length, 32);
-          groupPins.forEach((pin, idx) => {
-            const offset = offsets[idx];
-            const fannedLatLng = map.layerPointToLatLng(L.point(offset.x, offset.y));
-            desiredSpiderfyLines.push({
-              from: [hubLat, hubLon],
-              to: [fannedLatLng.lat, fannedLatLng.lng],
-              dashArray: '3 3',
-              opacity: 0.75,
-            });
-            desiredLandmarks.set(pin.item.id, {
-              landmark: pin.item,
-              overrideLatLng: [fannedLatLng.lat, fannedLatLng.lng],
-            });
-          });
+          fanOutSpiderfyPins(groupPins, { x: cx, y: cy }, [hubLat, hubLon], '3 3', 0.75, 32);
         }
       } else {
         const nodes = clusterProjectedPins(projected, radius);
@@ -3685,21 +3721,13 @@ function HistoricMapTab({
           if (node.kind === 'single') {
             desiredLandmarks.set(node.pin.item.id, { landmark: node.pin.item });
           } else if (expandedClusterId === node.id) {
-            const offsets = computeSpiderfyPositions({ x: node.x, y: node.y }, node.pins.length);
-            node.pins.forEach((pin, idx) => {
-              const offset = offsets[idx];
-              const fannedLatLng = map.layerPointToLatLng(L.point(offset.x, offset.y));
-              desiredSpiderfyLines.push({
-                from: [node.lat, node.lon],
-                to: [fannedLatLng.lat, fannedLatLng.lng],
-                dashArray: '4 3',
-                opacity: 0.8,
-              });
-              desiredLandmarks.set(pin.item.id, {
-                landmark: pin.item,
-                overrideLatLng: [fannedLatLng.lat, fannedLatLng.lng],
-              });
-            });
+            fanOutSpiderfyPins(
+              node.pins,
+              { x: node.x, y: node.y },
+              [node.lat, node.lon],
+              '4 3',
+              0.8
+            );
           } else {
             desiredClusters.set(node.id, {
               id: node.id,
@@ -3737,9 +3765,7 @@ function HistoricMapTab({
       }
 
       if (!hasRemoveLayer) {
-        group.clearLayers();
-        markerByIdRef.current.clear();
-        clusterMarkerByIdRef.current.clear();
+        clearMarkersWithoutRemoveLayer();
       } else {
         for (const [id, entry] of markerByIdRef.current.entries()) {
           if (!desiredLandmarks.has(id)) {
@@ -3807,9 +3833,7 @@ function HistoricMapTab({
               setExpandedClusterId(node.id);
               setLiveStatus(`Expanded cluster of ${targetCount} landmarks.`);
             } else if (typeof map.setView === 'function') {
-              map.setView([targetLat, targetLon], Math.min(18, currentZoom + 2), {
-                animate: !prefersReducedMotion(),
-              });
+              setMapView(map, targetLat, targetLon, Math.min(18, currentZoom + 2));
               setLiveStatus(`Zoomed into cluster of ${targetCount} landmarks.`);
             }
           };
@@ -3818,16 +3842,7 @@ function HistoricMapTab({
             updateRovingMarkerId(node.id);
             clusterMarker.openTooltip?.();
           });
-          clusterMarker.on('keydown', (leafletEvent: L.LeafletKeyboardEvent) => {
-            const orig = (leafletEvent as { originalEvent?: globalThis.KeyboardEvent })
-              ?.originalEvent;
-            if (!orig) return;
-            if (orig.key === 'Enter' || orig.key === ' ' || orig.key === 'Spacebar') {
-              orig.preventDefault();
-              orig.stopPropagation();
-              activateCluster();
-              return;
-            }
+          bindMarkerKeyDown(clusterMarker, activateCluster, (orig) => {
             handleInteractiveNodeKeyDown(node.id, clusterMarker, orig);
           });
           clusterMarker.addTo(group);
@@ -3881,9 +3896,7 @@ function HistoricMapTab({
     }
 
     if (!hasRemoveLayer) {
-      group.clearLayers();
-      markerByIdRef.current.clear();
-      clusterMarkerByIdRef.current.clear();
+      clearMarkersWithoutRemoveLayer();
     } else {
       for (const [id, entry] of clusterMarkerByIdRef.current.entries()) {
         group.removeLayer(entry.marker);
@@ -4078,54 +4091,50 @@ function HistoricMapTab({
         }
         marker.openTooltip?.();
       });
-      marker.on('keydown', (leafletEvent: L.LeafletKeyboardEvent) => {
-        const orig = (leafletEvent as { originalEvent?: globalThis.KeyboardEvent })?.originalEvent;
-        if (!orig) return;
-        const key = orig.key;
-
-        if (key === 'Enter' || key === ' ' || key === 'Spacebar') {
-          orig.preventDefault();
-          orig.stopPropagation();
+      bindMarkerKeyDown(
+        marker,
+        () => {
           openPlateByFilename(view.imageFile);
           setLiveStatus(`Opened ${view.archiveRef} (${view.year}) aerial view plate.`);
-          return;
-        }
+        },
+        (orig) => {
+          const key = orig.key;
+          let nextIndex: number | null = null;
+          if (key === 'ArrowRight' || key === 'ArrowDown') {
+            nextIndex = (idx + 1) % aerialMarkers.length;
+          } else if (key === 'ArrowLeft' || key === 'ArrowUp') {
+            nextIndex = (idx - 1 + aerialMarkers.length) % aerialMarkers.length;
+          } else if (key === 'Home') {
+            nextIndex = 0;
+          } else if (key === 'End') {
+            nextIndex = aerialMarkers.length - 1;
+          }
 
-        let nextIndex: number | null = null;
-        if (key === 'ArrowRight' || key === 'ArrowDown') {
-          nextIndex = (idx + 1) % aerialMarkers.length;
-        } else if (key === 'ArrowLeft' || key === 'ArrowUp') {
-          nextIndex = (idx - 1 + aerialMarkers.length) % aerialMarkers.length;
-        } else if (key === 'Home') {
-          nextIndex = 0;
-        } else if (key === 'End') {
-          nextIndex = aerialMarkers.length - 1;
-        }
+          if (nextIndex === null) return;
+          orig.preventDefault();
+          orig.stopPropagation();
 
-        if (nextIndex === null) return;
-        orig.preventDefault();
-        orig.stopPropagation();
+          const currentEl = marker.getElement?.();
+          if (currentEl) currentEl.setAttribute('tabindex', '-1');
+          const nextEntry = aerialMarkers[nextIndex];
+          const nextEl = nextEntry?.marker.getElement?.();
+          if (nextEl) {
+            nextEl.setAttribute('tabindex', '0');
+            nextEl.focus();
+          }
+          nextEntry?.marker.openTooltip?.();
 
-        const currentEl = marker.getElement?.();
-        if (currentEl) currentEl.setAttribute('tabindex', '-1');
-        const nextEntry = aerialMarkers[nextIndex];
-        const nextEl = nextEntry?.marker.getElement?.();
-        if (nextEl) {
-          nextEl.setAttribute('tabindex', '0');
-          nextEl.focus();
-        }
-        nextEntry?.marker.openTooltip?.();
-
-        const map = mapInstanceRef.current;
-        if (map && nextEntry && typeof map.panTo === 'function') {
-          const bounds = map.getBounds?.();
-          if (!bounds?.contains([nextEntry.view.lat, nextEntry.view.lon])) {
-            map.panTo([nextEntry.view.lat, nextEntry.view.lon], {
-              animate: !prefersReducedMotion(),
-            });
+          const map = mapInstanceRef.current;
+          if (map && nextEntry && typeof map.panTo === 'function') {
+            const bounds = map.getBounds?.();
+            if (!bounds?.contains([nextEntry.view.lat, nextEntry.view.lon])) {
+              map.panTo([nextEntry.view.lat, nextEntry.view.lon], {
+                animate: !prefersReducedMotion(),
+              });
+            }
           }
         }
-      });
+      );
 
       marker.addTo(group);
       syncAerialMarkerA11y(marker, view, idx === 0);
@@ -4507,52 +4516,34 @@ function HistoricMapTab({
                       (showStatutoryHeritage ? filteredStatutoryHeritage.length : 0) +
                       (showAerialViews ? HISTORIC_AERIAL_VIEWS.length : 0);
                     return (
-                      <>
-                        <button
-                          type="button"
-                          role="menuitem"
-                          disabled={totalExportableFeatures === 0}
-                          onClick={() => {
-                            downloadTextFile(
-                              sanitizeExportFilename('962-leek-road-landmarks', 'gpx'),
-                              serializeLandmarksToGpx(
-                                filteredLandmarks,
-                                undefined,
-                                activeExportLayers
-                              ),
-                              'application/gpx+xml;charset=utf-8'
-                            );
-                            setMoreMenuOpen(false);
-                          }}
-                          className="w-full flex items-center gap-2 px-2.5 py-2 min-h-[36px] rounded-lg text-xs font-semibold text-ink-primary hover:bg-paper-bg disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer transition-colors"
-                        >
-                          <Download
-                            className="w-3.5 h-3.5 shrink-0 text-ink-secondary"
-                            aria-hidden="true"
-                          />
-                          <span>Export Pins (GPX)</span>
-                        </button>
-                        <button
-                          type="button"
-                          role="menuitem"
-                          disabled={totalExportableFeatures === 0}
-                          onClick={() => {
-                            downloadTextFile(
-                              sanitizeExportFilename('962-leek-road-landmarks', 'geojson'),
-                              serializeLandmarksToGeoJson(filteredLandmarks, activeExportLayers),
-                              'application/geo+json;charset=utf-8'
-                            );
-                            setMoreMenuOpen(false);
-                          }}
-                          className="w-full flex items-center gap-2 px-2.5 py-2 min-h-[36px] rounded-lg text-xs font-semibold text-ink-primary hover:bg-paper-bg disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer transition-colors"
-                        >
-                          <Download
-                            className="w-3.5 h-3.5 shrink-0 text-ink-secondary"
-                            aria-hidden="true"
-                          />
-                          <span>Export Pins (GeoJSON)</span>
-                        </button>
-                      </>
+                      <SpatialExportButtons
+                        role="menuitem"
+                        disabled={totalExportableFeatures === 0}
+                        gpxLabel="Export Pins (GPX)"
+                        geojsonLabel="Export Pins (GeoJSON)"
+                        className="w-full flex items-center gap-2 px-2.5 py-2 min-h-[36px] rounded-lg text-xs font-semibold text-ink-primary hover:bg-paper-bg disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer transition-colors"
+                        iconClassName="w-3.5 h-3.5 shrink-0 text-ink-secondary"
+                        onExportGpx={() => {
+                          downloadTextFile(
+                            sanitizeExportFilename('962-leek-road-landmarks', 'gpx'),
+                            serializeLandmarksToGpx(
+                              filteredLandmarks,
+                              undefined,
+                              activeExportLayers
+                            ),
+                            'application/gpx+xml;charset=utf-8'
+                          );
+                          setMoreMenuOpen(false);
+                        }}
+                        onExportGeoJson={() => {
+                          downloadTextFile(
+                            sanitizeExportFilename('962-leek-road-landmarks', 'geojson'),
+                            serializeLandmarksToGeoJson(filteredLandmarks, activeExportLayers),
+                            'application/geo+json;charset=utf-8'
+                          );
+                          setMoreMenuOpen(false);
+                        }}
+                      />
                     );
                   })()}
                   {(() => {
@@ -4616,20 +4607,7 @@ function HistoricMapTab({
               onChange={(e) => setHistoricLayerId(e.target.value as MapComparisonLayerId)}
               className="w-full min-w-0 px-2 py-1 min-h-[36px] rounded-lg text-xs font-semibold bg-paper-bg text-ink-primary border border-control-border focus:border-blue-brick cursor-pointer truncate"
             >
-              <optgroup label="Historic Maps">
-                {HISTORIC_OVERLAYS.map((layer) => (
-                  <option key={layer.id} value={layer.id}>
-                    {layer.label}
-                  </option>
-                ))}
-              </optgroup>
-              <optgroup label="Modern Maps">
-                {BASE_LAYERS.map((layer) => (
-                  <option key={layer.id} value={layer.id}>
-                    {layer.label}
-                  </option>
-                ))}
-              </optgroup>
+              <ComparisonLayerOptions />
             </select>
           </div>
 
@@ -4666,20 +4644,7 @@ function HistoricMapTab({
               onChange={(e) => setBaseLayerId(e.target.value as MapComparisonLayerId)}
               className="w-full min-w-0 px-2 py-1 min-h-[36px] rounded-lg text-xs font-semibold bg-paper-bg text-ink-primary border border-control-border focus:border-blue-brick cursor-pointer truncate"
             >
-              <optgroup label="Historic Maps">
-                {HISTORIC_OVERLAYS.map((layer) => (
-                  <option key={layer.id} value={layer.id}>
-                    {layer.label}
-                  </option>
-                ))}
-              </optgroup>
-              <optgroup label="Modern Maps">
-                {BASE_LAYERS.map((layer) => (
-                  <option key={layer.id} value={layer.id}>
-                    {layer.label}
-                  </option>
-                ))}
-              </optgroup>
+              <ComparisonLayerOptions />
             </select>
           </div>
         </div>
@@ -5147,17 +5112,12 @@ function HistoricMapTab({
                       measureMode === 'distance'
                         ? formatDistanceMetricImperial(computePolylineDistanceMeters(measurePoints))
                         : formatAreaMetricImperial(computePolygonAreaSqMeters(measurePoints));
-                    void copyTextToClipboard(summary).then((ok) => {
-                      if (ok) {
-                        setCopyMeasureFailed(false);
-                        setCopiedMeasure(true);
-                        window.setTimeout(() => setCopiedMeasure(false), 1800);
-                      } else {
-                        setCopyMeasureFailed(true);
-                        setLiveStatus('Could not copy measurement to clipboard.');
-                        window.setTimeout(() => setCopyMeasureFailed(false), 2200);
-                      }
-                    });
+                    void copyWithFeedback(
+                      summary,
+                      setCopiedMeasure,
+                      setCopyMeasureFailed,
+                      'Could not copy measurement to clipboard.'
+                    );
                   }}
                   className={`inline-flex items-center gap-1 px-2.5 py-1.5 min-h-[36px] sm:min-h-[32px] rounded text-white cursor-pointer transition-colors ${
                     copyMeasureFailed
@@ -5176,34 +5136,24 @@ function HistoricMapTab({
                     {copiedMeasure ? 'Copied' : copyMeasureFailed ? 'Copy failed' : 'Copy'}
                   </span>
                 </button>
-                <button
-                  type="button"
-                  onClick={() =>
+                <SpatialExportButtons
+                  className="inline-flex items-center gap-1 px-2.5 py-1.5 min-h-[36px] sm:min-h-[32px] rounded bg-white border border-control-border text-blue-brick hover:bg-surface-muted cursor-pointer"
+                  iconClassName="w-3 h-3"
+                  onExportGpx={() =>
                     downloadTextFile(
                       sanitizeExportFilename(`measured-${measureMode}`, 'gpx'),
                       serializeMeasureToGpx(measurePoints, measureMode),
                       'application/gpx+xml;charset=utf-8'
                     )
                   }
-                  className="inline-flex items-center gap-1 px-2.5 py-1.5 min-h-[36px] sm:min-h-[32px] rounded bg-white border border-control-border text-blue-brick hover:bg-surface-muted cursor-pointer"
-                >
-                  <Download className="w-3 h-3" aria-hidden="true" />
-                  <span>GPX</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() =>
+                  onExportGeoJson={() =>
                     downloadTextFile(
                       sanitizeExportFilename(`measured-${measureMode}`, 'geojson'),
                       serializeMeasureToGeoJson(measurePoints, measureMode),
                       'application/geo+json;charset=utf-8'
                     )
                   }
-                  className="inline-flex items-center gap-1 px-2.5 py-1.5 min-h-[36px] sm:min-h-[32px] rounded bg-white border border-control-border text-blue-brick hover:bg-surface-muted cursor-pointer"
-                >
-                  <Download className="w-3 h-3" aria-hidden="true" />
-                  <span>GeoJSON</span>
-                </button>
+                />
               </>
             )}
             <button
@@ -5660,7 +5610,7 @@ function HistoricMapTab({
           aria-label={
             tourActive && railMode === 'tour' ? 'Guided Era Tour' : 'Selected map landmark details'
           }
-          className="scroll-target-record lg:col-span-4 bg-white rounded-2xl border border-border-hairline overflow-hidden shadow-card flex flex-col lg:h-[clamp(480px,calc(100dvh-18rem),646px)] lg:max-h-[clamp(480px,calc(100dvh-18rem),646px)] print:h-auto print:max-h-none print:overflow-visible focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-brick"
+          className="scroll-target-record lg:col-span-4 bg-white rounded-2xl border border-border-hairline overflow-hidden shadow-card flex flex-col lg:h-[clamp(480px,calc(100dvh-18rem),646px)] lg:max-h-[clamp(480px,calc(100dvh-18rem),646px)] print:h-auto print:max-h-none print:overflow-visible focus:outline-hidden focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-brick"
         >
           {/* Consolidated Top Utility Row when Guided Era Tour is Active */}
           {tourActive && (
@@ -5870,36 +5820,24 @@ function HistoricMapTab({
                             </a>
                           )}
                           {tourSummary && (
-                            <>
-                              <button
-                                type="button"
-                                onClick={() =>
-                                  downloadTextFile(
-                                    sanitizeExportFilename(tourSummary.title, 'gpx'),
-                                    serializeWalkthroughToGpx(tourSummary),
-                                    'application/gpx+xml;charset=utf-8'
-                                  )
-                                }
-                                className="inline-flex items-center gap-1 px-2.5 py-1.5 min-h-[36px] rounded-lg bg-paper-bg text-ink-primary border border-control-border hover:bg-white text-xs font-semibold cursor-pointer"
-                              >
-                                <Download className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                                <span>GPX</span>
-                              </button>
-                              <button
-                                type="button"
-                                onClick={() =>
-                                  downloadTextFile(
-                                    sanitizeExportFilename(tourSummary.title, 'geojson'),
-                                    serializeWalkthroughToGeoJson(tourSummary),
-                                    'application/geo+json;charset=utf-8'
-                                  )
-                                }
-                                className="inline-flex items-center gap-1 px-2.5 py-1.5 min-h-[36px] rounded-lg bg-paper-bg text-ink-primary border border-control-border hover:bg-white text-xs font-semibold cursor-pointer"
-                              >
-                                <Download className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                                <span>GeoJSON</span>
-                              </button>
-                            </>
+                            <SpatialExportButtons
+                              className="inline-flex items-center gap-1 px-2.5 py-1.5 min-h-[36px] rounded-lg bg-paper-bg text-ink-primary border border-control-border hover:bg-white text-xs font-semibold cursor-pointer"
+                              iconClassName="w-3.5 h-3.5 shrink-0"
+                              onExportGpx={() =>
+                                downloadTextFile(
+                                  sanitizeExportFilename(tourSummary.title, 'gpx'),
+                                  serializeWalkthroughToGpx(tourSummary),
+                                  'application/gpx+xml;charset=utf-8'
+                                )
+                              }
+                              onExportGeoJson={() =>
+                                downloadTextFile(
+                                  sanitizeExportFilename(tourSummary.title, 'geojson'),
+                                  serializeWalkthroughToGeoJson(tourSummary),
+                                  'application/geo+json;charset=utf-8'
+                                )
+                              }
+                            />
                           )}
                         </>
                       );
@@ -6059,7 +5997,7 @@ function HistoricMapTab({
                     <h3
                       ref={inspectorHeadingRef}
                       tabIndex={-1}
-                      className="text-lg font-bold text-ink-primary leading-snug rounded focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-brick"
+                      className="text-lg font-bold text-ink-primary leading-snug rounded focus:outline-hidden focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-brick"
                     >
                       {selectedLandmark.title}
                     </h3>
@@ -6358,7 +6296,7 @@ function HistoricMapTab({
                             />
                           </span>
                           <span className="min-w-0 w-full space-y-1">
-                            <span className="block text-xs font-semibold text-ink-primary group-hover:text-potteries-brick break-words leading-snug">
+                            <span className="block text-xs font-semibold text-ink-primary group-hover:text-potteries-brick wrap-break-word leading-snug">
                               {item.archiveRef || item.date}
                             </span>
                             <span className="block text-xs text-ink-secondary line-clamp-2 leading-snug">
@@ -6692,17 +6630,9 @@ function HistoricMapTab({
                           type="button"
                           onClick={() => {
                             setShowStatutoryHeritage(true);
-                            const map = mapInstanceRef.current;
-                            if (map && typeof map.setView === 'function') {
-                              map.setView([rec.lat, rec.lon], 17, {
-                                animate: !prefersReducedMotion(),
-                              });
-                            }
-                            mapWrapperRef.current?.scrollIntoView?.({
-                              behavior: prefersReducedMotion() ? 'auto' : 'smooth',
-                              block: 'nearest',
-                            });
-                            setLiveStatus(
+                            focusMapRecord(
+                              rec.lat,
+                              rec.lon,
                               `Focused statutory heritage record ${rec.reference} (${rec.name}) on the map.`
                             );
                           }}
@@ -6786,17 +6716,11 @@ function HistoricMapTab({
                           type="button"
                           onClick={() => {
                             setShowBoreholes(true);
-                            const map = mapInstanceRef.current;
-                            if (map && typeof map.setView === 'function') {
-                              map.setView([bh.lat, bh.lon], 17, {
-                                animate: !prefersReducedMotion(),
-                              });
-                            }
-                            mapWrapperRef.current?.scrollIntoView?.({
-                              behavior: prefersReducedMotion() ? 'auto' : 'smooth',
-                              block: 'nearest',
-                            });
-                            setLiveStatus(`Focused BGS borehole ${bh.id} (${bh.year}) on the map.`);
+                            focusMapRecord(
+                              bh.lat,
+                              bh.lon,
+                              `Focused BGS borehole ${bh.id} (${bh.year}) on the map.`
+                            );
                           }}
                           className="text-xs font-semibold text-[#1F4E5F] hover:underline cursor-pointer"
                         >

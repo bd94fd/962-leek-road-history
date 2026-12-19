@@ -1,7 +1,7 @@
 import {
-  type MutableRefObject,
   type KeyboardEvent as ReactKeyboardEvent,
   type ReactNode,
+  type RefObject,
   useCallback,
   useRef,
 } from 'react';
@@ -20,7 +20,7 @@ export interface AccessibleTabListProps<T extends string> {
   idPrefix: string;
   panelIdPrefix?: string;
   className?: string;
-  tabRefs?: MutableRefObject<Partial<Record<T, HTMLButtonElement | null>>>;
+  tabRefs?: RefObject<Partial<Record<T, HTMLButtonElement | null>>>;
   getTabClassName: (active: boolean) => string;
   renderTabContent: (item: AccessibleTabItem<T>, active: boolean) => ReactNode;
 }

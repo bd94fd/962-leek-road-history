@@ -122,7 +122,7 @@ function selectNeighborPreloadUrl(
   return webpFallback;
 }
 
-export const LightboxModal = memo(function LightboxModal({
+const LightboxModal = memo(function LightboxModal({
   item,
   items,
   onNavigate,

@@ -291,4 +291,69 @@ describe('research script parseArgs & CLI smoke tests', () => {
     }
     expect(exitCode).toBe(1);
   });
+
+  it('parses positive integer flags, formats shared help options, emits JSON/summaries, and guards direct execution', async () => {
+    const {
+      parsePositiveIntFlag,
+      COMMON_RESEARCH_HELP_OPTIONS,
+      emitJsonOrSummary,
+      runIfDirectExecution,
+    } = await importScript('scripts/research/lib.mjs');
+
+    expect(parsePositiveIntFlag('25', 10)).toBe(25);
+    expect(parsePositiveIntFlag('0', 10)).toBe(10);
+    expect(parsePositiveIntFlag('-3', 10)).toBe(10);
+    expect(parsePositiveIntFlag('', 10)).toBe(10);
+    expect(parsePositiveIntFlag('abc', 10)).toBe(10);
+    expect(parsePositiveIntFlag(undefined, 10)).toBe(10);
+
+    expect(COMMON_RESEARCH_HELP_OPTIONS).toContain('--no-cache');
+    expect(COMMON_RESEARCH_HELP_OPTIONS).toContain('--cache-ttl <sec>');
+    expect(COMMON_RESEARCH_HELP_OPTIONS).toContain('--json');
+    expect(COMMON_RESEARCH_HELP_OPTIONS).toContain('--out <path>');
+    expect(COMMON_RESEARCH_HELP_OPTIONS).toContain('--help, -h');
+
+    const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'research-lib-emit-'));
+    try {
+      const outPath = path.join(tmpDir, 'out.json');
+      const logs: string[] = [];
+      const summary = vi.fn();
+
+      // --json + --out still writes the file and prints JSON without calling printSummary
+      const savedJson = emitJsonOrSummary(
+        { ok: true, count: 2 },
+        { out: outPath, json: true },
+        summary,
+        { log: (msg: string) => logs.push(msg) }
+      );
+      expect(savedJson).toBe(path.resolve(outPath));
+      expect(JSON.parse(fs.readFileSync(outPath, 'utf8'))).toEqual({ ok: true, count: 2 });
+      expect(summary).not.toHaveBeenCalled();
+      expect(JSON.parse(logs[0])).toEqual({ ok: true, count: 2 });
+
+      // Summary mode invokes printSummary and logs saved path
+      logs.length = 0;
+      const outPath2 = path.join(tmpDir, 'summary.json');
+      emitJsonOrSummary({ ok: true }, { out: outPath2, json: false }, summary, {
+        log: (msg: string) => logs.push(msg),
+      });
+      expect(summary).toHaveBeenCalledTimes(1);
+      expect(logs[0]).toContain(`Saved JSON report to ${path.resolve(outPath2)}`);
+    } finally {
+      fs.rmSync(tmpDir, { recursive: true, force: true });
+    }
+
+    // runIfDirectExecution skips when argv1 does not match and runs when it matches
+    const skippedMain = vi.fn(async () => {});
+    expect(
+      runIfDirectExecution('/tmp/script.mjs', skippedMain, 'Failed', { argv1: '/tmp/other.mjs' })
+    ).toBeUndefined();
+    expect(skippedMain).not.toHaveBeenCalled();
+
+    const ranMain = vi.fn(async () => {});
+    await runIfDirectExecution(path.resolve('/tmp/script.mjs'), ranMain, 'Failed', {
+      argv1: '/tmp/script.mjs',
+    });
+    expect(ranMain).toHaveBeenCalledTimes(1);
+  });
 });

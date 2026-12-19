@@ -36,6 +36,7 @@ import {
   SECONDARY_LEADS,
   type SecondarySourceCategory,
 } from '../data/secondaryLeadsData';
+import { useDropdownMenu } from '../hooks/useDropdownMenu';
 import { useRecordFocusHandoff } from '../hooks/useRecordFocusHandoff';
 import { useTabSearchQuerySync } from '../hooks/useTabSearchQuerySync';
 import { copyTextToClipboard } from '../utils/citationFormat';
@@ -61,6 +62,7 @@ import { CitationList, PrintModeContext } from './CitationList';
 import { EmptyFilterState } from './EmptyFilterState';
 import { SearchInput } from './SearchInput';
 import { SearchMatchBanner } from './SearchMatchBanner';
+import type { TabFocusQueryProps } from './tabFocusQueryProps';
 
 const STORAGE_KEY = 'leek962-checklist';
 const NOTE_DEBOUNCE_MS = 250;
@@ -127,13 +129,7 @@ interface ChecklistStorageV2 {
   notes: Record<string, string>;
 }
 
-interface ChecklistTabProps {
-  focusedItemId?: string | null;
-  focusRequestNonce?: number;
-  initialQuery?: string | null;
-  onQueryChange?: (query: string) => void;
-  onClearFocus?: () => void;
-  onReturnToSearch?: () => void;
+interface ChecklistTabProps extends TabFocusQueryProps {
   statusFilter?: StatusFilter;
   onStatusFilterChange?: (next: StatusFilter) => void;
   queueTypeFilter?: QueueTypeFilter;
@@ -710,45 +706,20 @@ export default function ChecklistTab({
   const pendingMenuFocusRef = useRef<'first' | 'last'>('first');
   const restoreManageTriggerOnResetExitRef = useRef(false);
 
-  useEffect(() => {
-    if (!manageMenuOpen) return;
-    const focusMenuItem = () => {
-      const items = Array.from(
-        manageMenuRef.current?.querySelectorAll<HTMLElement>('[role="menuitem"]') ?? []
-      );
-      if (items.length === 0) return;
-      const target = pendingMenuFocusRef.current === 'last' ? items[items.length - 1] : items[0];
-      target?.focus();
-    };
-    let rafId: number | null = null;
-    if (typeof window !== 'undefined' && typeof window.requestAnimationFrame === 'function') {
-      rafId = window.requestAnimationFrame(focusMenuItem);
-    } else {
-      focusMenuItem();
-    }
+  const closeManageMenu = useCallback(() => {
+    setManageMenuOpen(false);
+  }, []);
 
-    const handlePointerDown = (event: MouseEvent) => {
-      if (manageMenuRef.current && !manageMenuRef.current.contains(event.target as Node)) {
-        setManageMenuOpen(false);
-      }
-    };
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') {
-        event.preventDefault();
-        setManageMenuOpen(false);
-        manageTriggerRef.current?.focus();
-      }
-    };
-    document.addEventListener('mousedown', handlePointerDown);
-    document.addEventListener('keydown', handleKeyDown);
-    return () => {
-      if (rafId !== null) {
-        window.cancelAnimationFrame?.(rafId);
-      }
-      document.removeEventListener('mousedown', handlePointerDown);
-      document.removeEventListener('keydown', handleKeyDown);
-    };
-  }, [manageMenuOpen]);
+  const { handleMenuKeyDown: handleManageMenuKeyDown } = useDropdownMenu({
+    open: manageMenuOpen,
+    onClose: closeManageMenu,
+    menuRef: manageMenuRef,
+    triggerRef: manageTriggerRef,
+    initialFocusRef: pendingMenuFocusRef,
+    closeOnTab: true,
+    closeOnDocumentEscape: true,
+    outsideEvent: 'mousedown',
+  });
 
   useEffect(() => {
     if (confirmingReset) {
@@ -769,38 +740,6 @@ export default function ChecklistTab({
       event.preventDefault();
       pendingMenuFocusRef.current = 'last';
       setManageMenuOpen(true);
-    }
-  }, []);
-
-  const handleManageMenuKeyDown = useCallback((event: ReactKeyboardEvent<HTMLDivElement>) => {
-    const items = Array.from(
-      manageMenuRef.current?.querySelectorAll<HTMLElement>('[role="menuitem"]') ?? []
-    );
-    if (items.length === 0) return;
-    const currentIndex = items.indexOf(document.activeElement as HTMLElement);
-
-    if (event.key === 'ArrowDown') {
-      event.preventDefault();
-      const nextIndex = currentIndex >= 0 ? (currentIndex + 1) % items.length : 0;
-      items[nextIndex]?.focus();
-    } else if (event.key === 'ArrowUp') {
-      event.preventDefault();
-      const prevIndex =
-        currentIndex >= 0 ? (currentIndex - 1 + items.length) % items.length : items.length - 1;
-      items[prevIndex]?.focus();
-    } else if (event.key === 'Home') {
-      event.preventDefault();
-      items[0]?.focus();
-    } else if (event.key === 'End') {
-      event.preventDefault();
-      items[items.length - 1]?.focus();
-    } else if (event.key === 'Escape') {
-      event.preventDefault();
-      event.stopPropagation();
-      setManageMenuOpen(false);
-      manageTriggerRef.current?.focus();
-    } else if (event.key === 'Tab') {
-      setManageMenuOpen(false);
     }
   }, []);
 

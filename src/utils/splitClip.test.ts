@@ -206,4 +206,46 @@ describe('splitClip utilities', () => {
     expect(sheetA.el.style.clipPath).toBe('');
     expect(sheetB.el.style.clipPath).toBe('');
   });
+
+  it('preserves split-mode rounding differences for fractional coordinates on image overlays vs tile layers', () => {
+    const { layer: tileLayer, container } = createMockTileLayer();
+    const { layer: imageLayer, el } = createMockImageOverlay({ lat: 53.035, lng: -2.165 });
+    const map = createMockMap({
+      width: 801,
+      height: 601,
+      panOffsetX: 10.4,
+      panOffsetY: 20.6,
+      nwLayerPoints: new Map([['53.035,-2.165', { x: -100.3, y: -50.2 }]]),
+    });
+
+    // Tile layer: viewNW = (-10.4, -20.6), viewSE = (790.6, 580.4)
+    // curtainLayerX at 33% = -10.4 + 801 * 0.33 = 253.93 -> clipX = Math.round(253.93) = 254
+    // nw.x, nw.y, and se.y remain unrounded for tile layers
+    applySplitClipToLayer(tileLayer, map, 'split', 33);
+    expect(container.style.clipPath).toBe(
+      'polygon(-10.4px -20.6px, 254px -20.6px, 254px 580.4px, -10.4px 580.4px)'
+    );
+
+    // Image overlay: all four local coordinates are rounded
+    // localLeft = round(-10.4 - -100.3) = 90
+    // localTop = round(-20.6 - -50.2) = 30
+    // localRight = round(253.93 - -100.3) = 354
+    // localBottom = round(580.4 - -50.2) = 631
+    applySplitClipToLayer(imageLayer, map, 'split', 33);
+    expect(el.style.clipPath).toBe('polygon(90px 30px, 354px 30px, 354px 631px, 90px 631px)');
+  });
+
+  it('falls back cleanly when map is null for tile layers and spyglass mode', () => {
+    const { layer: tileLayer, container } = createMockTileLayer();
+    const { layer: imageLayer, el } = createMockImageOverlay({ lat: 53.03, lng: -2.15 });
+
+    applySplitClipToLayer(tileLayer, null, 'split', 40);
+    expect(container.style.clipPath).toBe('inset(0 60% 0 0)');
+
+    applySplitClipToLayer(tileLayer, null, 'spyglass', 50, null);
+    expect(container.style.clipPath).toBe('circle(120px at 160px 160px)');
+
+    applySplitClipToLayer(imageLayer, null, 'spyglass', 50, { x: 222.6, y: 144.2, radius: 16 });
+    expect(el.style.clipPath).toBe('circle(24px at 223px 144px)');
+  });
 });

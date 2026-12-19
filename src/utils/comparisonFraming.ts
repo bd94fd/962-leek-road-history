@@ -1,9 +1,9 @@
 import type { MediaVariantDimensions } from './mediaFraming';
 import { getVariantAspectRatio } from './mediaFraming';
 
-export const MIN_COMPARISON_ASPECT = 4 / 3;
-export const MAX_COMPARISON_ASPECT = 16 / 9;
-export const AUTO_FILL_MAX_CROP_PERCENT = 18;
+const MIN_COMPARISON_ASPECT = 4 / 3;
+const MAX_COMPARISON_ASPECT = 16 / 9;
+const AUTO_FILL_MAX_CROP_PERCENT = 18;
 
 export type ComparisonPlateFit = 'contain' | 'cover';
 
@@ -36,7 +36,7 @@ export function computeComparisonStageAspect(
  * Computes the percentage (0–100) of a single plate's area that would be cropped
  * under `object-cover` (Fill) inside a container with `stageAspect`.
  */
-export function computePlateCropPercent(
+function computePlateCropPercent(
   variant: MediaVariantDimensions | undefined,
   stageAspect: number
 ): number {
@@ -51,7 +51,7 @@ export function computePlateCropPercent(
 /**
  * Computes the worst-case Fill crop percentage across both active plates.
  */
-export function computeWorstCaseCropPercent(
+function computeWorstCaseCropPercent(
   beforeVariant: MediaVariantDimensions | undefined,
   afterVariant: MediaVariantDimensions | undefined,
   stageAspect: number

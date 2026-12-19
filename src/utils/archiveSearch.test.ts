@@ -5,6 +5,8 @@ import { ENRICHED_LOCAL_STORIES, WALKING_ADVENTURES } from '../data/localStories
 import { TERRACE_SALES } from '../data/pricesData';
 import { RESIDENTS } from '../data/residentsData';
 import { TIMELINE } from '../data/timelineData';
+import { searchArchive } from './archiveSearch';
+import { buildHashState, parseHashState } from './hashState';
 import {
   matchesGalleryQuery,
   matchesResidentQuery,
@@ -12,9 +14,7 @@ import {
   matchesStoryQuery,
   matchesTimelineQuery,
   normalizeQuery,
-  searchArchive,
-} from './archiveSearch';
-import { buildHashState, parseHashState } from './hashState';
+} from './searchPredicates';
 
 describe('archiveSearch predicates', () => {
   it('normalizes whitespace and casing', () => {

@@ -7,8 +7,9 @@ import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { COMPARISON_PAIRS } from './comparisonPairs';
 import { ARCHIVAL_DATASET, deriveModernResidents, deriveResidents } from './deriveHistory';
-import { TIMELINE_EVIDENCE } from './evidenceLinks';
-import { EXCLUDED_HOMONYM_REGEX, HF_EXPORT_SPLIT_FILES } from './hfDatasetMappers';
+import { TIMELINE_EVIDENCE } from './evidenceLinkFiles';
+import { HF_EXPORT_SPLIT_FILES } from './hfDatasetMappers';
+import { EXCLUDED_HOMONYM_REGEX } from './homonymExclusions';
 
 const HF_EXPORT_ALLOWED_FILES = [...HF_EXPORT_SPLIT_FILES, 'README.md', 'SHA256SUMS.txt'] as const;
 

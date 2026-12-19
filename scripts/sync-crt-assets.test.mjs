@@ -1,9 +1,15 @@
 // @vitest-environment node
 import fs from 'node:fs';
-import os from 'node:os';
 import path from 'node:path';
 import sharp from 'sharp';
 import { afterEach, describe, expect, it } from 'vitest';
+import {
+  assertPathTraversalRejected,
+  assertSkipExistingPreservesCuratedFields,
+  createOversizedStreamFetch,
+  createTempDirTracker,
+  createTestJpegBuffer,
+} from './lib/asset-sync-test-helpers.mjs';
 import {
   downloadCrtImage,
   extractCrtImageUrls,
@@ -12,20 +18,9 @@ import {
   validateCrtUrl,
 } from './sync-crt-assets.mjs';
 
-const tempDirs = [];
+const { makeTempDir, cleanup } = createTempDirTracker('sync-crt-test-');
 
-function makeTempDir() {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'sync-crt-test-'));
-  tempDirs.push(dir);
-  return dir;
-}
-
-afterEach(() => {
-  while (tempDirs.length > 0) {
-    const dir = tempDirs.pop();
-    fs.rmSync(dir, { recursive: true, force: true });
-  }
-});
+afterEach(cleanup);
 
 describe('sync-crt-assets', () => {
   it('validates CRT HTTPS host allowlist and rejects non-HTTPS, credentials, and foreign hosts', () => {
@@ -80,11 +75,11 @@ describe('sync-crt-assets', () => {
 
   it('writes PNG bytes for .png targets and JPEG bytes for .jpg targets', async () => {
     const dir = makeTempDir();
-    const jpegBuffer = await sharp({
-      create: { width: 16, height: 12, channels: 3, background: { r: 70, g: 80, b: 90 } },
-    })
-      .jpeg()
-      .toBuffer();
+    const jpegBuffer = await createTestJpegBuffer({
+      width: 16,
+      height: 12,
+      background: { r: 70, g: 80, b: 90 },
+    });
 
     const mockFetch = async () => new Response(jpegBuffer, { status: 200 });
     const imgUrl =
@@ -103,162 +98,84 @@ describe('sync-crt-assets', () => {
   });
 
   it('skips existing files when skipExisting is true and preserves curated manifest fields', async () => {
-    const dir = makeTempDir();
-    const imagesDir = path.join(dir, 'images');
-    fs.mkdirSync(imagesDir, { recursive: true });
-
-    const existingFile = path.join(imagesDir, 'crt_1900_sample.jpg');
-    fs.writeFileSync(existingFile, Buffer.from([0xff, 0xd8, 0xff, 0xe0]));
-
-    const catalogPath = path.join(dir, 'canalRiverTrustSources.json');
-    const manifestPath = path.join(dir, 'imageManifest.json');
-
-    fs.writeFileSync(
-      catalogPath,
-      JSON.stringify([
-        {
-          recordSlug: 'bw192.3.2.1.5.2',
-          plateIndex: 0,
-          file: 'crt_1900_sample.jpg',
-          caption: 'Updated CRT caption for Ivy House Bridge',
-          alt: 'Detailed archival description exceeding forty characters for schema validation compliance',
-          category: 'Historic Photographs',
-          source: 'Canal & River Trust Collections',
-          archiveRef: 'BW192/3/2/1/5/2',
-          date: 'c.1900',
-          creator: 'British Waterways Archive / Canal & River Trust Collections',
-          license: 'Private archive copy (attributed)',
-          sourceUrl: 'https://collections.canalrivertrust.org.uk/bw192.3.2.1.5.2',
-        },
-      ])
-    );
-
-    fs.writeFileSync(
-      manifestPath,
-      JSON.stringify([
-        {
-          file: 'crt_1900_sample.jpg',
-          caption: 'Old CRT caption',
-          alt: 'Detailed archival description exceeding forty characters for schema validation compliance',
-          category: 'Archive Records',
-          source: 'Canal & River Trust Collections',
-          archiveRef: 'BW192/3/2/1/5/2',
-          sourceId: 'crt_bw192_3_2_1_5_2',
-          date: 'c.1900',
-          creator: 'British Waterways Archive / Canal & River Trust Collections',
-          license: 'Private archive copy (attributed)',
-          sourceUrl: 'https://collections.canalrivertrust.org.uk/bw192.3.2.1.5.2',
-          focalPosition: 'center 25%',
-          disableAutoTrim: true,
-        },
-      ])
-    );
-
-    let fetchCalls = 0;
-    const mockFetch = async () => {
-      fetchCalls += 1;
-      throw new Error('fetch should not be called when skipExisting is true');
-    };
-
-    const result = await syncCrtAssets({
-      catalogPath,
-      manifestPath,
-      publicImagesDir: imagesDir,
-      fetchImpl: mockFetch,
-      skipExisting: true,
-      delayMs: 0,
-      syncDossier: false,
-      silent: true,
-    });
-
-    expect(fetchCalls).toBe(0);
-    expect(result.syncedCount).toBe(1);
-    const merged = result.manifest[0];
-    expect(merged.category).toBe('Archive Records');
-    expect(merged.sourceId).toBe('crt_bw192_3_2_1_5_2');
-    expect(merged.focalPosition).toBe('center 25%');
-    expect(merged.disableAutoTrim).toBe(true);
-  });
-
-  it('rejects path traversal and unsafe filenames before any network fetch', async () => {
-    const dir = makeTempDir();
-    const imagesDir = path.join(dir, 'images');
-    fs.mkdirSync(imagesDir, { recursive: true });
-    const manifestPath = path.join(dir, 'imageManifest.json');
-    fs.writeFileSync(manifestPath, JSON.stringify([]));
-
-    let fetchCalls = 0;
-    const mockFetch = async () => {
-      fetchCalls += 1;
-      throw new Error('fetch should not be called');
-    };
-
-    for (const unsafeFile of ['../escape.jpg', 'nested/file.jpg', '/tmp/abs.jpg']) {
-      const catalogPath = path.join(dir, 'canalRiverTrustSources.json');
-      fs.writeFileSync(
-        catalogPath,
-        JSON.stringify([
-          {
-            recordSlug: 'bw192.3.2.1.5.2',
-            plateIndex: 0,
-            file: unsafeFile,
-            caption: 'Traversal test',
-            alt: 'Detailed archival description exceeding forty characters for schema validation compliance',
-            category: 'Historic Photographs',
-            source: 'Canal & River Trust Collections',
-            archiveRef: 'BW192/3/2/1/5/2',
-            date: 'c.1900',
-            creator: 'British Waterways Archive / Canal & River Trust Collections',
-            license: 'Private archive copy (attributed)',
-            sourceUrl: 'https://collections.canalrivertrust.org.uk/bw192.3.2.1.5.2',
-          },
-        ])
-      );
-
-      await expect(
+    await assertSkipExistingPreservesCuratedFields({
+      dir: makeTempDir(),
+      catalogFilename: 'canalRiverTrustSources.json',
+      file: 'crt_1900_sample.jpg',
+      existingBytes: Buffer.from([0xff, 0xd8, 0xff, 0xe0]),
+      catalogEntry: {
+        recordSlug: 'bw192.3.2.1.5.2',
+        plateIndex: 0,
+        file: 'crt_1900_sample.jpg',
+        caption: 'Updated CRT caption for Ivy House Bridge',
+        alt: 'Detailed archival description exceeding forty characters for schema validation compliance',
+        category: 'Historic Photographs',
+        source: 'Canal & River Trust Collections',
+        archiveRef: 'BW192/3/2/1/5/2',
+        date: 'c.1900',
+        creator: 'British Waterways Archive / Canal & River Trust Collections',
+        license: 'Private archive copy (attributed)',
+        sourceUrl: 'https://collections.canalrivertrust.org.uk/bw192.3.2.1.5.2',
+      },
+      existingManifestEntry: {
+        file: 'crt_1900_sample.jpg',
+        caption: 'Old CRT caption',
+        alt: 'Detailed archival description exceeding forty characters for schema validation compliance',
+        category: 'Archive Records',
+        source: 'Canal & River Trust Collections',
+        archiveRef: 'BW192/3/2/1/5/2',
+        sourceId: 'crt_bw192_3_2_1_5_2',
+        date: 'c.1900',
+        creator: 'British Waterways Archive / Canal & River Trust Collections',
+        license: 'Private archive copy (attributed)',
+        sourceUrl: 'https://collections.canalrivertrust.org.uk/bw192.3.2.1.5.2',
+        focalPosition: 'center 25%',
+        disableAutoTrim: true,
+      },
+      runSync: (opts) =>
         syncCrtAssets({
-          catalogPath,
-          manifestPath,
-          publicImagesDir: imagesDir,
-          fetchImpl: mockFetch,
+          ...opts,
+          skipExisting: true,
           delayMs: 0,
           syncDossier: false,
           silent: true,
-        })
-      ).rejects.toThrow(/Unsafe asset filename|Invalid asset filename/i);
-    }
+        }),
+    });
+  });
 
-    expect(fetchCalls).toBe(0);
+  it('rejects path traversal and unsafe filenames before any network fetch', async () => {
+    await assertPathTraversalRejected({
+      dir: makeTempDir(),
+      catalogFilename: 'canalRiverTrustSources.json',
+      unsafeFiles: ['../escape.jpg', 'nested/file.jpg', '/tmp/abs.jpg'],
+      buildCatalogEntry: (unsafeFile) => ({
+        recordSlug: 'bw192.3.2.1.5.2',
+        plateIndex: 0,
+        file: unsafeFile,
+        caption: 'Traversal test',
+        alt: 'Detailed archival description exceeding forty characters for schema validation compliance',
+        category: 'Historic Photographs',
+        source: 'Canal & River Trust Collections',
+        archiveRef: 'BW192/3/2/1/5/2',
+        date: 'c.1900',
+        creator: 'British Waterways Archive / Canal & River Trust Collections',
+        license: 'Private archive copy (attributed)',
+        sourceUrl: 'https://collections.canalrivertrust.org.uk/bw192.3.2.1.5.2',
+      }),
+      runSync: (opts) =>
+        syncCrtAssets({
+          ...opts,
+          delayMs: 0,
+          syncDossier: false,
+          silent: true,
+        }),
+    });
   });
 
   it('aborts and cancels oversized streaming responses early in downloadCrtImage', async () => {
     const dir = makeTempDir();
     const tmpOut = path.join(dir, 'crt_oversized.jpg');
-
-    let bytesRead = 0;
-    let cancelled = false;
-    let chunkCount = 0;
-    const mockFetch = async () => {
-      const stream = new ReadableStream(
-        {
-          pull(controller) {
-            if (chunkCount >= 100) {
-              controller.close();
-              return;
-            }
-            chunkCount += 1;
-            const chunk = new Uint8Array(1024).fill(0xff);
-            bytesRead += chunk.byteLength;
-            controller.enqueue(chunk);
-          },
-          cancel() {
-            cancelled = true;
-          },
-        },
-        { highWaterMark: 0 }
-      );
-      return new Response(stream, { status: 200 });
-    };
+    const { mockFetch, state } = createOversizedStreamFetch();
 
     await expect(
       downloadCrtImage(
@@ -269,8 +186,8 @@ describe('sync-crt-assets', () => {
       )
     ).rejects.toThrow(/exceeds maximum allowed/i);
 
-    expect(bytesRead).toBeLessThanOrEqual(2048);
-    expect(cancelled).toBe(true);
+    expect(state.bytesRead).toBeLessThanOrEqual(2048);
+    expect(state.cancelled).toBe(true);
     expect(fs.existsSync(tmpOut)).toBe(false);
   });
 
@@ -279,11 +196,11 @@ describe('sync-crt-assets', () => {
     const imagesDir = path.join(dir, 'images');
     fs.mkdirSync(imagesDir, { recursive: true });
 
-    const jpegBuffer = await sharp({
-      create: { width: 14, height: 14, channels: 3, background: { r: 60, g: 70, b: 80 } },
-    })
-      .jpeg()
-      .toBuffer();
+    const jpegBuffer = await createTestJpegBuffer({
+      width: 14,
+      height: 14,
+      background: { r: 60, g: 70, b: 80 },
+    });
 
     const items = [0, 1, 2].map((plateIndex) => ({
       recordSlug: 'bw200.1.18.10',

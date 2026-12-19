@@ -10,7 +10,7 @@ import { ExportMenu } from '../components/ExportMenu';
 import GalleryView from '../components/GalleryView';
 import HistoricMapTab from '../components/HistoricMapTab';
 import ImageComparisonViewer from '../components/ImageComparisonViewer';
-import { LightboxModal } from '../components/LightboxModal';
+import LightboxModal from '../components/LightboxModal';
 import SavedCollectionDrawer from '../components/SavedCollectionDrawer';
 import SourcesTab from '../components/SourcesTab';
 import TimelineTab from '../components/TimelineTab';

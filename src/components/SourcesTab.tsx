@@ -31,6 +31,7 @@ import { ExportMenu } from './ExportMenu';
 import { PrintModeContext } from './PrintModeContext';
 import { SearchInput } from './SearchInput';
 import { SearchMatchBanner } from './SearchMatchBanner';
+import type { TabFocusQueryProps } from './tabFocusQueryProps';
 
 const ALL_SOURCES: readonly SourceRecord[] = Object.values(SOURCES);
 const SOURCES_PER_PAGE = 25;
@@ -66,13 +67,7 @@ function matchesSourceQuery(source: SourceRecord, normalizedQuery: string): bool
   );
 }
 
-export interface SourcesTabProps {
-  focusedItemId?: string | null;
-  focusRequestNonce?: number;
-  initialQuery?: string | null;
-  onQueryChange?: (query: string) => void;
-  onClearFocus?: () => void;
-  onReturnToSearch?: () => void;
+export interface SourcesTabProps extends TabFocusQueryProps {
   tierFilter?: HashSourceTier;
   onTierFilterChange?: (tier: HashSourceTier) => void;
   repositoryFilter?: string | null;

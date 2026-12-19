@@ -1,5 +1,3 @@
-export const FIRECRAWL_MAX_CONCURRENCY = 2;
-
 /**
  * Zero-dependency bounded concurrency pool with deterministic output ordering.
  *
