@@ -49,6 +49,7 @@ import {
   serializeWalkthroughToGpx,
 } from '../../utils/spatialExport';
 import type { ComparisonMode, SpyglassLensCoords } from '../../utils/splitClip';
+import { HorizontalScrollStrip } from '../HorizontalScrollStrip';
 import {
   ComparisonLayerOptions,
   SpatialExportButtons,
@@ -278,133 +279,157 @@ export function HistoricMapToolbar({
       className="bg-white rounded-2xl border border-border-hairline px-2.5 sm:px-4 py-2 sm:py-2.5 shadow-card relative z-30 space-y-2"
     >
       {/* Clean Default Tap & See Row: Simple 1900 vs Today Toggle, Look Around You, More Map Tools */}
-      <div className="flex flex-nowrap overflow-x-auto no-scrollbar sm:flex-wrap items-center justify-between gap-1.5 sm:gap-2">
-        <div className="flex flex-nowrap sm:flex-wrap items-center gap-1.5 sm:gap-3 shrink-0">
-          <h2 className="sr-only sm:not-sr-only text-base sm:text-lg font-semibold text-ink-primary leading-tight whitespace-nowrap">
-            Time Travel Map<span className="sr-only"> — Bucknall &amp; Hanley</span>
-          </h2>
+      <HorizontalScrollStrip surfaceColor="#FFFFFF" nudgeLabel="map controls">
+        <div className="flex flex-nowrap sm:flex-wrap items-center justify-between gap-1 sm:gap-2 min-w-full w-max sm:w-full">
+          <div className="flex flex-nowrap sm:flex-wrap items-center gap-1 sm:gap-3 shrink-0">
+            <h2 className="sr-only sm:not-sr-only text-base sm:text-lg font-semibold text-ink-primary leading-tight whitespace-nowrap">
+              Time Travel Map<span className="sr-only"> — Bucknall &amp; Hanley</span>
+            </h2>
 
-          {/* One Simple "1900 vs Today" Toggle */}
-          {/* biome-ignore lint/a11y/useSemanticElements: segmented toggle uses ARIA group instead of fieldset */}
-          <div
-            role="group"
-            aria-label="1900 vs Today map view"
-            className="inline-flex p-0.5 rounded-full bg-surface-muted border border-control-border shrink-0"
-          >
-            <button
-              type="button"
-              aria-pressed={!isShowingTodayOnly}
-              onClick={() => {
-                onSelectComparisonMode('fade');
-                setHistoricLayerId('nls-6inch');
-                setHistoricOpacity(85);
-                setLiveStatus('Showing c. 1900 Ordnance Survey map over today.');
-              }}
-              className={`px-2.5 sm:px-3 py-1.5 min-h-[44px] sm:min-h-[36px] rounded-full text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer ${
-                !isShowingTodayOnly
-                  ? 'bg-potteries-brick text-white shadow-card'
-                  : 'text-ink-primary hover:bg-white/70'
-              }`}
+            {/* One Simple "1900 vs Today" Toggle */}
+            {/* biome-ignore lint/a11y/useSemanticElements: segmented toggle uses ARIA group instead of fieldset */}
+            <div
+              role="group"
+              aria-label="1900 vs Today map view"
+              className="inline-flex p-0.5 rounded-full bg-surface-muted border border-control-border shrink-0"
             >
-              1900 Map
-            </button>
-            <button
-              type="button"
-              aria-pressed={isShowingTodayOnly}
-              onClick={() => {
-                onSelectComparisonMode('fade');
-                setHistoricOpacity(0);
-                setLiveStatus('Showing modern map of Bucknall and Leek Road.');
-              }}
-              className={`px-2.5 sm:px-3 py-1.5 min-h-[44px] sm:min-h-[36px] rounded-full text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer ${
-                isShowingTodayOnly
-                  ? 'bg-[#1F5E5B] text-white shadow-card'
-                  : 'text-ink-primary hover:bg-white/70'
-              }`}
-            >
-              Today
-            </button>
-          </div>
-        </div>
-
-        <div className="flex flex-nowrap sm:flex-wrap items-center gap-1.5 shrink-0">
-          <button
-            type="button"
-            aria-expanded={lookAroundOpen}
-            onClick={onToggleLookAround}
-            className={`inline-flex items-center justify-center gap-1.5 px-2.5 sm:px-3 py-1.5 min-h-[44px] sm:min-h-[36px] rounded-full text-xs font-semibold whitespace-nowrap border transition-colors cursor-pointer ${
-              lookAroundOpen
-                ? 'bg-[#1F5E5B] text-white border-[#1F5E5B]'
-                : 'bg-paper-bg text-[#1F5E5B] border-control-border hover:bg-surface-muted'
-            }`}
-          >
-            <Compass className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-            <span>Look Around You</span>
-          </button>
-
-          <button
-            type="button"
-            aria-expanded={moreToolsOpen}
-            aria-controls="historic-map-advanced-tools"
-            onClick={onToggleMoreTools}
-            className={`inline-flex items-center justify-center gap-1.5 px-2.5 sm:px-3 py-1.5 min-h-[44px] sm:min-h-[36px] rounded-full text-xs font-semibold whitespace-nowrap border transition-colors cursor-pointer ${
-              moreToolsOpen
-                ? 'bg-ink-primary text-white border-ink-primary'
-                : 'bg-paper-bg text-ink-primary border-control-border hover:bg-surface-muted'
-            }`}
-          >
-            <SlidersHorizontal className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-            <span>More map tools</span>
-            {(activeLayerFilterCount > 0 || tourActive) && (
-              <span
-                data-testid="more-tools-active-count"
-                className="inline-flex items-center justify-center min-w-[18px] h-[18px] px-1 rounded-full bg-potteries-brick text-white text-xs font-mono-ref"
+              <button
+                type="button"
+                aria-pressed={!isShowingTodayOnly}
+                onClick={() => {
+                  onSelectComparisonMode('fade');
+                  setHistoricLayerId('nls-6inch');
+                  setHistoricOpacity(85);
+                  setLiveStatus('Showing c. 1900 Ordnance Survey map over today.');
+                }}
+                className={`px-2 sm:px-3 py-1.5 min-h-[44px] sm:min-h-[36px] rounded-full text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer ${
+                  !isShowingTodayOnly
+                    ? 'bg-potteries-brick text-white shadow-card'
+                    : 'text-ink-primary hover:bg-white/70'
+                }`}
               >
-                {activeLayerFilterCount + (tourActive ? 1 : 0)}
-              </span>
-            )}
-            <ChevronDown
-              className={`w-3.5 h-3.5 transition-transform ${moreToolsOpen ? 'rotate-180' : ''}`}
-              aria-hidden="true"
-            />
-          </button>
-        </div>
-      </div>
+                1900 Map
+              </button>
+              <button
+                type="button"
+                aria-pressed={isShowingTodayOnly}
+                onClick={() => {
+                  onSelectComparisonMode('fade');
+                  setHistoricOpacity(0);
+                  setLiveStatus('Showing modern map of Bucknall and Leek Road.');
+                }}
+                className={`px-2 sm:px-3 py-1.5 min-h-[44px] sm:min-h-[36px] rounded-full text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer ${
+                  isShowingTodayOnly
+                    ? 'bg-[#1F5E5B] text-white shadow-card'
+                    : 'text-ink-primary hover:bg-white/70'
+                }`}
+              >
+                Today
+              </button>
+            </div>
+          </div>
 
-      {/* Colour-Coded Local Theme Pills */}
-      {/* biome-ignore lint/a11y/useSemanticElements: horizontal pill group uses ARIA group instead of fieldset */}
-      <div
-        role="group"
-        aria-label="Filter map pins by local theme"
-        className="flex flex-nowrap overflow-x-auto no-scrollbar sm:flex-wrap items-center gap-1.5 pb-0.5"
-      >
-        {SIMPLE_MAP_THEMES.map((theme) => {
-          const active = pinFilter === theme.id;
-          return (
+          <div className="flex flex-nowrap sm:flex-wrap items-center gap-1 sm:gap-1.5 shrink-0">
             <button
-              key={theme.id}
               type="button"
-              aria-pressed={active}
-              onClick={() => {
-                setPinFilter(theme.id);
-                setLiveStatus(`Map filter: ${theme.label}.`);
-              }}
-              className={`shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[44px] sm:min-h-[34px] rounded-full text-xs font-semibold border transition-colors cursor-pointer whitespace-nowrap ${
-                active
-                  ? 'bg-ink-primary text-white border-ink-primary shadow-card'
+              aria-label="Look Around You"
+              aria-expanded={lookAroundOpen}
+              onClick={onToggleLookAround}
+              className={`inline-flex items-center justify-center gap-1 sm:gap-1.5 px-2 sm:px-3 py-1.5 min-h-[44px] sm:min-h-[36px] rounded-full text-xs font-semibold whitespace-nowrap border transition-colors cursor-pointer ${
+                lookAroundOpen
+                  ? 'bg-[#1F5E5B] text-white border-[#1F5E5B]'
+                  : 'bg-paper-bg text-[#1F5E5B] border-control-border hover:bg-surface-muted'
+              }`}
+            >
+              <Compass className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+              <span className="sm:hidden" aria-hidden="true">
+                Look Around
+              </span>
+              <span className="hidden sm:inline" aria-hidden="true">
+                Look Around You
+              </span>
+            </button>
+
+            <button
+              type="button"
+              aria-label={
+                activeLayerFilterCount > 0 || tourActive
+                  ? `More map tools (${activeLayerFilterCount + (tourActive ? 1 : 0)} active)`
+                  : 'More map tools'
+              }
+              aria-expanded={moreToolsOpen}
+              aria-controls="historic-map-advanced-tools"
+              onClick={onToggleMoreTools}
+              className={`inline-flex items-center justify-center gap-1 sm:gap-1.5 px-2 sm:px-3 py-1.5 min-h-[44px] sm:min-h-[36px] rounded-full text-xs font-semibold whitespace-nowrap border transition-colors cursor-pointer ${
+                moreToolsOpen
+                  ? 'bg-ink-primary text-white border-ink-primary'
                   : 'bg-paper-bg text-ink-primary border-control-border hover:bg-surface-muted'
               }`}
             >
-              <span
-                className="w-2.5 h-2.5 rounded-full shrink-0 border border-white/60"
-                style={{ backgroundColor: theme.dotColor }}
+              <SlidersHorizontal className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+              <span className="sm:hidden" aria-hidden="true">
+                Tools
+              </span>
+              <span className="hidden sm:inline" aria-hidden="true">
+                More map tools
+              </span>
+              {(activeLayerFilterCount > 0 || tourActive) && (
+                <span
+                  data-testid="more-tools-active-count"
+                  className="inline-flex items-center justify-center min-w-[18px] h-[18px] px-1 rounded-full bg-potteries-brick text-white text-xs font-mono-ref"
+                >
+                  {activeLayerFilterCount + (tourActive ? 1 : 0)}
+                </span>
+              )}
+              <ChevronDown
+                className={`w-3.5 h-3.5 transition-transform ${moreToolsOpen ? 'rotate-180' : ''}`}
                 aria-hidden="true"
               />
-              <span>{theme.label}</span>
             </button>
-          );
-        })}
-      </div>
+          </div>
+        </div>
+      </HorizontalScrollStrip>
+
+      {/* Colour-Coded Local Theme Pills */}
+      <HorizontalScrollStrip
+        activeKey={pinFilter}
+        surfaceColor="#FFFFFF"
+        nudgeLabel="map theme filters"
+      >
+        {/* biome-ignore lint/a11y/useSemanticElements: horizontal pill group uses ARIA group instead of fieldset */}
+        <div
+          role="group"
+          aria-label="Filter map pins by local theme"
+          className="flex flex-nowrap sm:flex-wrap items-center gap-1.5 pb-0.5 w-max sm:w-auto"
+        >
+          {SIMPLE_MAP_THEMES.map((theme) => {
+            const active = pinFilter === theme.id;
+            return (
+              <button
+                key={theme.id}
+                type="button"
+                aria-pressed={active}
+                onClick={() => {
+                  setPinFilter(theme.id);
+                  setLiveStatus(`Map filter: ${theme.label}.`);
+                }}
+                className={`shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[44px] sm:min-h-[34px] rounded-full text-xs font-semibold border transition-colors cursor-pointer whitespace-nowrap ${
+                  active
+                    ? 'bg-ink-primary text-white border-ink-primary shadow-card'
+                    : 'bg-paper-bg text-ink-primary border-control-border hover:bg-surface-muted'
+                }`}
+              >
+                <span
+                  className="w-2.5 h-2.5 rounded-full shrink-0 border border-white/60"
+                  style={{ backgroundColor: theme.dotColor }}
+                  aria-hidden="true"
+                />
+                <span>{theme.label}</span>
+              </button>
+            );
+          })}
+        </div>
+      </HorizontalScrollStrip>
 
       {/* Collapsed-by-Default Advanced Map Tools */}
       {moreToolsOpen && (

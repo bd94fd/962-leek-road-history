@@ -620,4 +620,40 @@ describe('HistoricMapTab component — core controls & inspector', () => {
       expect(srcset).not.toContain('1600w');
     }
   });
+
+  it('Wave 80: wraps Map controls and theme filter rows in HorizontalScrollStrip with #FFFFFF edge fades and concise mobile button labels', () => {
+    render(<HistoricMapTab onSelectImage={vi.fn()} />);
+
+    // Concise mobile labels ('Look Around', 'Tools') keep full accessible names ('Look Around You', 'More map tools')
+    const lookAroundBtn = screen.getByRole('button', { name: 'Look Around You' });
+    expect(lookAroundBtn.textContent).toContain('Look Around');
+    expect(lookAroundBtn.textContent).toContain('Look Around You');
+
+    const moreToolsBtn = screen.getByRole('button', { name: 'More map tools' });
+    expect(moreToolsBtn.textContent).toContain('Tools');
+    expect(moreToolsBtn.textContent).toContain('More map tools');
+
+    // Theme filter row is wrapped in HorizontalScrollStrip with sm:overflow-visible and #FFFFFF fade overlays
+    const themeGroup = screen.getByRole('group', { name: 'Filter map pins by local theme' });
+    const themeScroller = themeGroup.parentElement as HTMLDivElement;
+    expect(themeScroller.className).toContain('overflow-x-auto');
+    expect(themeScroller.className).toContain('sm:overflow-visible');
+
+    Object.defineProperty(themeScroller, 'scrollWidth', { configurable: true, value: 747 });
+    Object.defineProperty(themeScroller, 'clientWidth', { configurable: true, value: 340 });
+    Object.defineProperty(themeScroller, 'scrollLeft', {
+      configurable: true,
+      writable: true,
+      value: 0,
+    });
+    fireEvent.scroll(themeScroller);
+
+    const themeWrapper = themeScroller.parentElement as HTMLDivElement;
+    const fades = [
+      ...themeWrapper.querySelectorAll<HTMLDivElement>(':scope > div[aria-hidden="true"]'),
+    ];
+    expect(fades).toHaveLength(1);
+    expect(fades[0].className).toContain('sm:hidden');
+    expect(fades[0].style.background).toContain('linear-gradient');
+  });
 });
