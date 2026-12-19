@@ -85,12 +85,10 @@ describe('962 Leek Road House History Archive — core shell, navigation & Explo
     expect(epcCitationLink.getAttribute('rel')).toContain('noopener');
     expect(epcCitationLink.textContent).toContain('(opens in new tab)');
 
-    expect(
-      screen.getByRole('heading', {
-        level: 2,
-        name: 'What the Archive Found: Early Assumptions vs Verified Records',
-      })
-    ).toBeTruthy();
+    const auditDisclosure = screen.getByTestId('overview-how-we-verified') as HTMLDetailsElement;
+    expect(auditDisclosure.open).toBe(false);
+    expect(screen.getByText(/How we verified this/i)).toBeTruthy();
+    fireEvent.click(auditDisclosure.querySelector('summary') as HTMLElement);
     for (const row of AUDIT_CORRECTIONS) {
       expect(screen.getByText(row.premise)).toBeTruthy();
     }
@@ -150,18 +148,18 @@ describe('962 Leek Road House History Archive — core shell, navigation & Explo
     );
   });
 
-  it('supports WAI-ARIA tablist keyboard navigation (ArrowRight/ArrowLeft/Home/End) across all 5 primary tabs', async () => {
+  it('supports WAI-ARIA tablist keyboard navigation (ArrowRight/ArrowLeft/Home/End) across all 3 primary tabs', async () => {
     const user = userEvent.setup();
     render(<App />);
 
     const tablist = screen.getByRole('tablist', { name: 'Archive sections' });
     const tabs = within(tablist).getAllByRole('tab');
-    expect(tabs).toHaveLength(5);
+    expect(tabs).toHaveLength(3);
     expect(tabs[0].getAttribute('aria-selected')).toBe('true');
     expect(tabs[0].getAttribute('tabindex')).toBe('0');
     expect(tabs[1].getAttribute('tabindex')).toBe('-1');
 
-    // Keyboard roving tabindex: ArrowRight -> Map, End -> Our House, ArrowLeft -> Timeline, ArrowLeft -> Pictures, Home -> Explore
+    // Keyboard roving tabindex: ArrowRight -> Map, End -> 962 & Archive, ArrowLeft -> Map, Home -> Stories
     tabs[0].focus();
     await user.keyboard('{ArrowRight}');
     expect(document.activeElement).toBe(tabs[1]);
@@ -174,28 +172,17 @@ describe('962 Leek Road House History Archive — core shell, navigation & Explo
     ).toBeTruthy();
 
     await user.keyboard('{End}');
-    expect(document.activeElement).toBe(tabs[4]);
-    expect(tabs[4].getAttribute('aria-selected')).toBe('true');
+    expect(document.activeElement).toBe(tabs[2]);
+    expect(tabs[2].getAttribute('aria-selected')).toBe('true');
     expect(await screen.findByRole('heading', { level: 2, name: 'Key Findings' })).toBeTruthy();
 
     await user.keyboard('{ArrowLeft}');
-    expect(document.activeElement).toBe(tabs[3]);
+    expect(document.activeElement).toBe(tabs[1]);
     expect(
-      await screen.findByRole(
-        'heading',
-        { level: 2, name: 'Chronological History: Deep Time–2026' },
-        { timeout: 10000 }
-      )
-    ).toBeTruthy();
-
-    await user.keyboard('{ArrowLeft}');
-    expect(document.activeElement).toBe(tabs[2]);
-    expect(
-      await screen.findByRole(
-        'heading',
-        { level: 2, name: `Verified Archive Gallery (${GALLERY_ITEMS.length} Images)` },
-        { timeout: 10000 }
-      )
+      await screen.findByRole('heading', {
+        level: 2,
+        name: /Time Travel Map — Bucknall & Hanley/i,
+      })
     ).toBeTruthy();
 
     await user.keyboard('{Home}');
@@ -206,7 +193,7 @@ describe('962 Leek Road House History Archive — core shell, navigation & Explo
     expect(screen.getByRole('tabpanel')).toBeTruthy();
   });
 
-  it('switches across all 6 Our House sub-tabs starting at /#tab=overview and renders verified residents', async () => {
+  it('switches across all 8 962 & Archive sub-tabs starting at /#tab=overview and renders verified residents', async () => {
     window.history.replaceState(null, '', '/#tab=overview');
     const user = userEvent.setup();
     render(<App />);
@@ -215,13 +202,13 @@ describe('962 Leek Road House History Archive — core shell, navigation & Explo
 
     const houseTablist = await screen.findByRole(
       'tablist',
-      { name: 'Our House sections' },
+      { name: '962 & Archive sections' },
       { timeout: 5000 }
     );
     const houseTabs = within(houseTablist).getAllByRole('tab');
-    expect(houseTabs).toHaveLength(6);
+    expect(houseTabs).toHaveLength(8);
     expect(
-      within(houseTablist).getByRole('tab', { name: 'Overview' }).getAttribute('aria-selected')
+      within(houseTablist).getByRole('tab', { name: '962 Overview' }).getAttribute('aria-selected')
     ).toBe('true');
 
     const houseTabExpectations: {
@@ -238,6 +225,16 @@ describe('962 Leek Road House History Archive — core shell, navigation & Explo
         tabName: 'Residents',
         heading: 'Verified Trent Terrace & Leek Road Residents',
         content: /George Henry Dutton/i,
+      },
+      {
+        tabName: /^Pictures \(/,
+        heading: `Verified Archive Gallery (${GALLERY_ITEMS.length} Images)`,
+        content: /Verified Archive Gallery/i,
+      },
+      {
+        tabName: 'Timeline',
+        heading: 'Story Chapters by Era',
+        content: /Deep Time/i,
       },
       {
         tabName: 'Sold Prices',
@@ -407,7 +404,7 @@ describe('962 Leek Road House History Archive — core shell, navigation & Explo
       'tab'
     );
     const inactiveTabs = tabs.filter((t) => t.getAttribute('aria-selected') === 'false');
-    expect(inactiveTabs.length).toBe(4);
+    expect(inactiveTabs.length).toBe(2);
     for (const tab of inactiveTabs) {
       expect(tab.className).toContain('border-control-border');
       expect(tab.className).not.toContain('border-[#8C8377]/70');
@@ -680,7 +677,7 @@ describe('962 Leek Road House History Archive — core shell, navigation & Explo
     const initialPanel = must(document.querySelector('[role="tabpanel"]'), 'initialPanel');
     expect(initialPanel.querySelector('.view-reveal')).toBeNull();
 
-    await user.click(screen.getByRole('tab', { name: /House/i }));
+    await user.click(screen.getByRole('tab', { name: /962 & Archive/i }));
     const nextPanel = must(document.querySelector('[role="tabpanel"]'), 'nextPanel');
     expect(nextPanel.querySelector('.view-reveal')).toBeTruthy();
   });
@@ -707,7 +704,7 @@ describe('962 Leek Road House History Archive — core shell, navigation & Explo
       Object.defineProperty(nav, 'clientWidth', { configurable: true, value: 360 });
 
       scrollIntoViewMock.mockClear();
-      await user.click(screen.getByRole('tab', { name: 'Timeline' }));
+      await user.click(screen.getByRole('tab', { name: '962 & Archive' }));
       expect(scrollIntoViewMock).toHaveBeenCalledWith(
         expect.objectContaining({ behavior: 'auto' })
       );
@@ -721,24 +718,23 @@ describe('962 Leek Road House History Archive — core shell, navigation & Explo
     const user = userEvent.setup();
     render(<App />);
 
-    // Default landing view is Explore with editorial local-history hero & Walking Adventures
+    // Default landing view is Explore with editorial local-history hero & Stories Around Every Corner
     expect(
       screen.getByRole('heading', { level: 2, name: /Walks Through Time in Bucknall & Hanley/i })
     ).toBeTruthy();
-    expect(screen.getByRole('heading', { level: 2, name: /Walking Adventures/i })).toBeTruthy();
     expect(
       screen.getByRole('heading', { level: 2, name: /Stories Around Every Corner/i })
     ).toBeTruthy();
+    await user.click(screen.getByTestId('trails-passport-toggle'));
+    expect(screen.getByRole('heading', { level: 2, name: /Walking Adventures/i })).toBeTruthy();
 
-    // Mobile bottom nav bar renders all 5 primary destinations
+    // Mobile bottom nav bar renders all 3 primary destinations
     const mobileNav = screen.getByRole('navigation', { name: 'Mobile navigation' });
     expect(
-      within(mobileNav).getByRole('button', { name: 'Explore' }).getAttribute('aria-current')
+      within(mobileNav).getByRole('button', { name: 'Stories' }).getAttribute('aria-current')
     ).toBe('page');
     expect(within(mobileNav).getByRole('button', { name: 'Map' })).toBeTruthy();
-    expect(within(mobileNav).getByRole('button', { name: 'Pictures' })).toBeTruthy();
-    expect(within(mobileNav).getByRole('button', { name: 'Timeline' })).toBeTruthy();
-    expect(within(mobileNav).getByRole('button', { name: 'House' })).toBeTruthy();
+    expect(within(mobileNav).getByRole('button', { name: '962 & Archive' })).toBeTruthy();
 
     // Filter stories by walking proximity
     const under5Btn = screen.getByRole('button', { name: 'Under 5 min' });
@@ -751,8 +747,8 @@ describe('962 Leek Road House History Archive — core shell, navigation & Explo
     await user.click(readStoryButtons[0]);
 
     const dialog = await screen.findByRole('dialog');
-    expect(within(dialog).getByText(/What to spot today/i)).toBeTruthy();
-    expect(within(dialog).getByText(/Did you know\?/i)).toBeTruthy();
+    expect(within(dialog).getByText(/Look for this today/i)).toBeTruthy();
+    expect(within(dialog).getByText(/Quick Fact · Show a Kid/i)).toBeTruthy();
     expect(within(dialog).getByText(/Archive sources/i)).toBeTruthy();
 
     // Navigate to Next story inside the Story Reader
@@ -770,19 +766,20 @@ describe('962 Leek Road House History Archive — core shell, navigation & Explo
       })
     ).toBeTruthy();
 
-    // Timeline renders inline archival photographs and Show on Map buttons
-    await user.click(within(mobileNav).getByRole('button', { name: 'Timeline' }));
+    // Mobile bottom nav "962 & Archive" opens 962 & Archive section cleanly, including Timeline sub-tab
+    await user.click(within(mobileNav).getByRole('button', { name: '962 & Archive' }));
+    expect(await screen.findByRole('heading', { level: 2, name: 'Key Findings' })).toBeTruthy();
+
+    const houseTablist = await screen.findByRole('tablist', { name: '962 & Archive sections' });
+    await user.click(within(houseTablist).getByRole('tab', { name: 'Timeline' }));
     expect(
       await screen.findByRole('heading', {
         level: 2,
-        name: 'Chronological History: Deep Time–2026',
+        name: 'Story Chapters by Era',
       })
     ).toBeTruthy();
+    await user.click(screen.getByTestId('timeline-full-chronology-btn'));
     expect(screen.getAllByRole('button', { name: /Show on Map/i }).length).toBeGreaterThan(0);
-
-    // Mobile bottom nav "House" opens Our House section cleanly
-    await user.click(within(mobileNav).getByRole('button', { name: 'House' }));
-    expect(await screen.findByRole('heading', { level: 2, name: 'Key Findings' })).toBeTruthy();
   });
 
   it('preserves active tab and URL hash when activating Skip to main content or Back to top and ignores landmark hashchange', async () => {

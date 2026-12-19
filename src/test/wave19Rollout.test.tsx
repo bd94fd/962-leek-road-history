@@ -317,6 +317,7 @@ describe('Wave 19 Rollout — Search, Routing, Map Layers & Filter Polish', () =
     );
 
     await screen.findByRole('heading', { name: /Stories Around Every Corner/i });
+    await user.click(screen.getByTestId('trails-passport-toggle'));
     const canalBadge = screen.getByRole('button', { name: /Filter by Trains & Canal/i });
     expect(canalBadge.getAttribute('aria-pressed')).toBe('false');
     await user.click(canalBadge);

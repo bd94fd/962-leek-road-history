@@ -13,11 +13,12 @@ import {
   Pause,
   Play,
   Printer,
+  SlidersHorizontal,
   Volume2,
   WifiOff,
   X,
 } from 'lucide-react';
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { type ReactNode, useEffect, useMemo, useRef, useState } from 'react';
 import {
   useAudioTourActionsOptional,
   useAudioTourPlaybackOptional,
@@ -47,6 +48,56 @@ import { ResponsivePicture } from './ResponsivePicture';
 import { SearchInput } from './SearchInput';
 
 type ProximityFilter = 'all' | WalkingProximityBand;
+type StoryThemeId = 'all' | 'canal' | 'industry' | 'village' | 'corridor';
+
+const STORY_THEMES: readonly {
+  id: StoryThemeId;
+  label: string;
+  storyIds: readonly string[] | null;
+}[] = [
+  { id: 'all', label: 'All themes', storyIds: null },
+  {
+    id: 'canal',
+    label: 'Caldon Canal & Trent',
+    storyIds: [
+      'narrowboats-caldon-canal',
+      'canal-milemarker-winding-hole',
+      'statutory-heritage-caldon-and-abbey',
+      'young-river-trent',
+    ],
+  },
+  {
+    id: 'industry',
+    label: 'Railways, Coal & Foundry',
+    storyIds: [
+      'steam-trains-down-the-road',
+      'coal-miners-under-bucknall',
+      'glowing-steel-ivy-house-foundry',
+      'waterwheel-flint-mill',
+      'secret-wwi-gas-depot',
+    ],
+  },
+  {
+    id: 'village',
+    label: 'Bucknall Village & Abbey',
+    storyIds: [
+      'village-school-and-st-marys',
+      'monks-of-hulton-abbey',
+      'finney-gardens-brass-bands',
+      'bucknall-hospital-and-ash-hall',
+    ],
+  },
+  {
+    id: 'corridor',
+    label: 'Leek Road & Wartime',
+    storyIds: [
+      'turnpike-road-and-buses',
+      'when-bombs-fell-1942',
+      'secret-wwi-gas-depot',
+      'steam-trains-down-the-road',
+    ],
+  },
+];
 
 function StoryCompareMenu({
   storyId,
@@ -88,7 +139,7 @@ function StoryCompareMenu({
           e.stopPropagation();
           handleTriggerKeyDown(e);
         }}
-        className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[40px] rounded-xl bg-paper-bg text-[#1F4E5F] border border-control-border hover:bg-surface-muted hover:border-[#1F4E5F] text-xs font-semibold cursor-pointer transition-colors whitespace-nowrap"
+        className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[44px] sm:min-h-[40px] rounded-xl bg-paper-bg text-[#1F4E5F] border border-control-border hover:bg-surface-muted hover:border-[#1F4E5F] text-xs font-semibold cursor-pointer transition-colors whitespace-nowrap"
       >
         <Columns2 className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
         <span>{`Compare (${pairIds.length})`}</span>
@@ -337,6 +388,11 @@ export interface ExploreBelowFoldProps {
   isPreparingPrint: boolean;
   onOpenStory: (storyId: string, storyIds: readonly string[]) => void;
   onJumpToCompare?: (pairId: string) => void;
+  passportSection?: ReactNode;
+  trailsPassportOpen?: boolean;
+  setTrailsPassportOpen?: (next: boolean | ((prev: boolean) => boolean)) => void;
+  passportSpottedCount?: number;
+  passportTotalCount?: number;
 }
 
 export default function ExploreBelowFold({
@@ -359,8 +415,22 @@ export default function ExploreBelowFold({
   isPreparingPrint,
   onOpenStory,
   onJumpToCompare,
+  passportSection,
+  trailsPassportOpen: controlledTrailsPassportOpen,
+  setTrailsPassportOpen: setControlledTrailsPassportOpen,
+  passportSpottedCount = 0,
+  passportTotalCount = 0,
 }: ExploreBelowFoldProps) {
   const [query, setQuery] = useState<string>(initialQuery ?? '');
+  const [themeFilter, setThemeFilter] = useState<StoryThemeId>('all');
+  const [mobileFiltersOpen, setMobileFiltersOpen] = useState<boolean>(() =>
+    Boolean(initialQuery || proximityFilter !== 'all')
+  );
+  const [internalTrailsPassportOpen, setInternalTrailsPassportOpen] = useState<boolean>(() =>
+    Boolean(selectedAdventure)
+  );
+  const trailsPassportOpen = controlledTrailsPassportOpen ?? internalTrailsPassportOpen;
+  const setTrailsPassportOpen = setControlledTrailsPassportOpen ?? setInternalTrailsPassportOpen;
   const [fullMatcher, setFullMatcher] = useState<FullStoryMatcher | null>(null);
   const [showAllFilms, setShowAllFilms] = useState(false);
   const [allFilms, setAllFilms] = useState<readonly VideoLink[] | null>(null);
@@ -369,6 +439,7 @@ export default function ExploreBelowFold({
   const [openTrailMenuId, setOpenTrailMenuId] = useState<WalkingAdventureId | null>(null);
   const isMountedRef = useRef(true);
   const storiesSectionRef = useRef<HTMLElement | null>(null);
+  const trailsDrawerRef = useRef<HTMLElement | null>(null);
 
   const audioPlayback = useAudioTourPlaybackOptional();
   const audioActions = useAudioTourActionsOptional();
@@ -500,9 +571,15 @@ export default function ExploreBelowFold({
     return fullMatcher(normalizedQuery);
   }, [normalizedQuery, fullMatcher]);
 
+  const activeThemeStoryIds = useMemo(() => {
+    const theme = STORY_THEMES.find((entry) => entry.id === themeFilter);
+    return theme?.storyIds ? new Set(theme.storyIds) : null;
+  }, [themeFilter]);
+
   const filteredStories = useMemo(() => {
     return LOCAL_STORY_SUMMARIES.filter((story) => {
       if (selectedAdventure && story.adventureId !== selectedAdventure) return false;
+      if (activeThemeStoryIds && !activeThemeStoryIds.has(story.id)) return false;
       if (proximityFilter !== 'all' && story.walk.band !== proximityFilter) return false;
       if (normalizedQuery) {
         if (matchedStoryIds) {
@@ -513,7 +590,7 @@ export default function ExploreBelowFold({
       }
       return true;
     });
-  }, [selectedAdventure, proximityFilter, normalizedQuery, matchedStoryIds]);
+  }, [selectedAdventure, activeThemeStoryIds, proximityFilter, normalizedQuery, matchedStoryIds]);
 
   const filteredStoryIds = useMemo(
     () => filteredStories.map((story) => story.id),
@@ -525,7 +602,7 @@ export default function ExploreBelowFold({
     : null;
 
   const hasActiveFilter = Boolean(
-    selectedAdventure || proximityFilter !== 'all' || normalizedQuery
+    selectedAdventure || themeFilter !== 'all' || proximityFilter !== 'all' || normalizedQuery
   );
 
   const handleQueryChange = (next: string) => {
@@ -535,342 +612,106 @@ export default function ExploreBelowFold({
 
   const handleResetFilters = () => {
     setSelectedAdventure(null);
+    setThemeFilter('all');
     setProximityFilter('all');
     setQuery('');
     onQueryChange?.('');
   };
 
   const visibleFilms = showAllFilms && allFilms ? allFilms : FEATURED_VIDEOS;
+  const showMobileSearchAndProximity =
+    mobileFiltersOpen || Boolean(normalizedQuery) || proximityFilter !== 'all';
 
   return (
     <>
-      <section
-        aria-labelledby="walking-adventures-heading"
-        className="explore-below-fold-section explore-adventures-section space-y-3.5"
-      >
-        <div className="flex items-end justify-between gap-3">
-          <div>
-            <span className="block text-micro-label text-potteries-brick">
-              Choose a heritage trail
-            </span>
-            <h2
-              id="walking-adventures-heading"
-              className="text-2xl sm:text-[1.7rem] font-semibold text-ink-primary leading-tight"
-            >
-              Walking Adventures
-            </h2>
-          </div>
-          {selectedAdventure && (
-            <button
-              type="button"
-              onClick={() => setSelectedAdventure(null)}
-              className="inline-flex items-center gap-1 px-3 py-1.5 min-h-[36px] rounded-full bg-surface-muted text-ink-primary hover:bg-border-hairline text-xs font-semibold cursor-pointer"
-            >
-              <X className="w-3.5 h-3.5" aria-hidden="true" />
-              <span>All adventures</span>
-            </button>
-          )}
-        </div>
-
-        <div className="relative flex overflow-x-auto no-scrollbar snap-x snap-mandatory gap-3.5 -mx-3.5 px-3.5 pb-1 md:mx-0 md:px-0 md:grid md:grid-cols-[repeat(auto-fit,minmax(260px,1fr))] md:overflow-visible">
-          {WALKING_ADVENTURES_INDEX.map((adventure) => {
-            const active = selectedAdventure === adventure.id;
-            const photo = getExploreMediaEntry(adventure.heroImageFile);
-            const count = adventureCounts.get(adventure.id) ?? 0;
-            const trailStats = getTrailCount(adventure.id);
-
-            return (
-              <article
-                key={adventure.id}
-                className={`relative snap-start shrink-0 w-[84vw] max-w-[320px] md:w-auto md:max-w-none rounded-2xl bg-surface-muted border transition-[border-color,box-shadow] flex flex-col ${
-                  active
-                    ? 'shadow-floating ring-2 ring-offset-2 ring-offset-paper-bg'
-                    : 'border-border-hairline shadow-card hover:shadow-floating'
-                }`}
-                style={
-                  active
-                    ? {
-                        borderColor: adventure.accentColor,
-                        boxShadow: `0 0 0 2px ${adventure.accentColor}`,
-                      }
-                    : undefined
-                }
-              >
-                {(() => {
-                  const useAdventureMatte = shouldUseExploreCardMatte(photo?.variant);
-                  return (
-                    <div
-                      className={`relative aspect-[4/3] min-h-[220px] rounded-t-2xl overflow-hidden flex flex-col justify-end p-4 group flex-1 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-[-2px] has-[:focus-visible]:outline-paper-bg ${
-                        useAdventureMatte ? 'bg-surface-muted/80' : 'bg-ink-primary'
-                      }`}
-                    >
-                      {photo && (
-                        <ResponsivePicture
-                          file={photo.file}
-                          alt=""
-                          variant={photo.variant}
-                          mode="thumbnail"
-                          sizes="(min-width: 768px) 380px, (min-width: 381px) 320px, 84vw"
-                          width={photo.variant?.width ?? 640}
-                          height={photo.variant?.height ?? 420}
-                          loading="lazy"
-                          decoding="async"
-                          pictureClassName={
-                            useAdventureMatte
-                              ? 'absolute inset-0 flex items-center justify-center p-1.5 w-full h-full'
-                              : 'absolute inset-0 block w-full h-full'
-                          }
-                          className={
-                            useAdventureMatte
-                              ? 'max-w-full max-h-full w-auto h-auto object-contain group-hover:scale-[1.02] transition-transform duration-300 motion-reduce:transform-none'
-                              : 'w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300 motion-reduce:transform-none'
-                          }
-                        />
-                      )}
-                      {!useAdventureMatte && (
-                        <div
-                          aria-hidden="true"
-                          className="absolute inset-0 bg-linear-to-t from-black/92 via-black/62 to-black/15"
-                        />
-                      )}
-
-                      <div
-                        className={`relative z-10 space-y-1.5 ${
-                          useAdventureMatte
-                            ? 'rounded-xl bg-paper-bg/95 border border-border-hairline p-2.5 text-ink-primary'
-                            : ''
-                        }`}
-                      >
-                        <div className="flex flex-wrap items-center justify-between gap-1.5">
-                          <span
-                            className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold text-white shadow-card"
-                            style={{ backgroundColor: adventure.accentColor }}
-                          >
-                            <Compass className="w-3 h-3" aria-hidden="true" />
-                            <span>{adventure.durationLabel}</span>
-                          </span>
-                          <span
-                            className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-semibold ${
-                              useAdventureMatte
-                                ? 'bg-surface-muted text-ink-primary border border-border-hairline'
-                                : 'bg-black/55 text-white backdrop-blur-xs'
-                            }`}
-                          >
-                            {count} stops
-                            {trailStats.spotted > 0 && (
-                              <span
-                                className={useAdventureMatte ? 'text-[#2B593F]' : 'text-[#C8E6C9]'}
-                              >
-                                · {trailStats.spotted}/{trailStats.total} ✓
-                              </span>
-                            )}
-                          </span>
-                        </div>
-                        <h3
-                          className={`text-lg font-medium leading-snug ${
-                            useAdventureMatte ? 'text-ink-primary' : 'text-white'
-                          }`}
-                        >
-                          <button
-                            type="button"
-                            aria-pressed={active}
-                            onClick={() =>
-                              setSelectedAdventure((prev) =>
-                                prev === adventure.id ? null : adventure.id
-                              )
-                            }
-                            className="text-left cursor-pointer focus:outline-hidden after:content-[''] after:absolute after:inset-0"
-                          >
-                            {adventure.title}
-                          </button>
-                        </h3>
-                        <p
-                          className={`text-copy-secondary ${
-                            useAdventureMatte ? 'text-ink-secondary' : 'text-white/95'
-                          }`}
-                        >
-                          {adventure.subtitle}
-                        </p>
-                      </div>
-                    </div>
-                  );
-                })()}
-
-                <div className="px-3.5 py-2.5 bg-surface-muted border-t border-border-hairline space-y-2">
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-ink-secondary">
-                      <span
-                        className="w-2.5 h-2.5 rounded-full shrink-0"
-                        style={{ backgroundColor: adventure.accentColor }}
-                        aria-hidden="true"
-                      />
-                      <span>
-                        {trailStats.completed
-                          ? 'Trail complete ✓'
-                          : `${trailStats.spotted}/${trailStats.total} spotted`}
-                      </span>
-                      {isTrailSaved(adventure.id) && (
-                        <span
-                          data-testid={`trail-saved-badge-${adventure.id}`}
-                          className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#EEF4F0] text-[#2B593F] border border-[#3E5C45]/30 text-xs font-semibold"
-                        >
-                          <Check className="w-3 h-3" aria-hidden="true" />
-                          <span>Saved offline</span>
-                        </span>
-                      )}
-                    </span>
-                    <div className="flex flex-wrap items-center gap-1.5 shrink-0">
-                      {audioActions?.speechAvailable &&
-                        audioPlayback &&
-                        (() => {
-                          const adventureStories = getStorySummariesForAdventure(adventure.id);
-                          const adventureStoryIds = adventureStories.map((s) => s.id);
-                          const isThisAdventureActive =
-                            audioPlayback.activeStory?.adventureId === adventure.id &&
-                            audioPlayback.isPlaying;
-                          const isThisAdventurePlaying =
-                            isThisAdventureActive && !audioPlayback.isPaused;
-                          return (
-                            <button
-                              type="button"
-                              data-testid={`start-audio-tour-${adventure.id}`}
-                              aria-pressed={isThisAdventureActive}
-                              onClick={() => {
-                                if (isThisAdventureActive) {
-                                  audioActions.toggleMiniPlayPause();
-                                  return;
-                                }
-                                if (adventureStoryIds.length === 0) return;
-                                audioActions.setAutoAdvance(true);
-                                void audioActions.playStoryById(
-                                  adventureStoryIds[0],
-                                  adventureStoryIds
-                                );
-                              }}
-                              className={`relative inline-flex items-center gap-1 px-2.5 py-2 min-h-[44px] rounded-xl text-xs font-semibold border transition-colors cursor-pointer shrink-0 ${
-                                isThisAdventureActive
-                                  ? 'bg-ink-primary text-white border-ink-primary hover:bg-potteries-brick'
-                                  : 'bg-white text-ink-primary border-control-border hover:bg-paper-bg'
-                              }`}
-                            >
-                              {isThisAdventurePlaying ? (
-                                <Pause className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                              ) : isThisAdventureActive ? (
-                                <Play className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                              ) : (
-                                <Volume2 className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                              )}
-                              <span>
-                                {isThisAdventurePlaying
-                                  ? 'Pause Audio'
-                                  : isThisAdventureActive
-                                    ? 'Resume Audio'
-                                    : 'Start Audio Tour'}
-                              </span>
-                              <span className="sr-only"> — {adventure.title}</span>
-                            </button>
-                          );
-                        })()}
-                      <button
-                        type="button"
-                        onClick={() => {
-                          if (onWalkTrailOnMap) {
-                            onWalkTrailOnMap(adventure.id);
-                          } else {
-                            onSelectTab('map');
-                          }
-                        }}
-                        className="inline-flex items-center gap-1 px-3 py-2 min-h-[44px] rounded-xl text-xs font-semibold text-white transition-opacity hover:opacity-90 cursor-pointer shrink-0"
-                        style={{ backgroundColor: adventure.accentColor }}
-                      >
-                        <span>Walk on Map</span>
-                        <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-                      </button>
-                    </div>
-                  </div>
-
-                  {/* Offline Saving & Secondary Trail Actions (More menu) */}
-                  {(() => {
-                    const wt = walkthroughByAdventureId.get(adventure.id);
-                    const multiStopUrl = wt ? buildMultiStopWalkingDirectionsUrl(wt.stops) : null;
-                    const saved = isTrailSaved(adventure.id);
-                    const isSaving = savingTrailId === adventure.id;
-                    const hasMoreActions = Boolean(onPrintTrail || wt || multiStopUrl);
-                    const isMenuOpen = openTrailMenuId === adventure.id;
-                    return (
-                      <div className="print-hidden flex flex-wrap items-center justify-between gap-1.5 pt-1 border-t border-border-hairline/70">
-                        <button
-                          type="button"
-                          disabled={isSaving || !isOnline}
-                          aria-busy={isSaving || undefined}
-                          onClick={() => void saveTrail(adventure.id)}
-                          className={`relative inline-flex items-center gap-1 px-2.5 py-1.5 min-h-[44px] rounded-xl text-xs font-semibold border transition-colors cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed ${
-                            saved
-                              ? 'bg-[#EEF4F0] text-[#2B593F] border-[#3E5C45]/40 hover:bg-white'
-                              : 'bg-white text-ink-primary border-control-border hover:bg-paper-bg'
-                          }`}
-                        >
-                          {saved ? (
-                            <Check className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                          ) : (
-                            <WifiOff className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                          )}
-                          <span>
-                            {isSaving ? 'Saving…' : saved ? 'Saved offline' : 'Save for offline'}
-                          </span>
-                          <span className="sr-only">— {adventure.title}</span>
-                        </button>
-                        {hasMoreActions && (
-                          <TrailMoreMenu
-                            adventureId={adventure.id}
-                            adventureTitle={adventure.title}
-                            isOpen={isMenuOpen}
-                            onOpenChange={(nextOpen) =>
-                              setOpenTrailMenuId(nextOpen ? adventure.id : null)
-                            }
-                            onPrintTrail={onPrintTrail}
-                            isPreparingPrint={isPreparingPrint}
-                            multiStopUrl={multiStopUrl}
-                            walkthrough={wt}
-                            onDownloadWalkthrough={handleDownloadWalkthrough}
-                          />
-                        )}
-                      </div>
-                    );
-                  })()}
-                </div>
-              </article>
-            );
-          })}
-        </div>
-        {offlineError && (
-          <p role="status" aria-live="polite" className="text-xs text-potteries-brick font-medium">
-            {offlineError}
-          </p>
-        )}
-      </section>
-
-      {/* Photo-Forward Local Stories Feed */}
+      {/* Photo-Forward Local Stories Feed (First below compact Hero) */}
       <section
         ref={storiesSectionRef}
         aria-labelledby="local-stories-heading"
-        className="explore-below-fold-section explore-stories-section scroll-mt-20 space-y-4"
+        className="explore-below-fold-section explore-stories-section scroll-mt-20 space-y-2.5 sm:space-y-4"
       >
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
-          <div>
+        <div className="flex flex-nowrap sm:flex-wrap items-center sm:items-end justify-between gap-2 sm:gap-3">
+          <div className="min-w-0">
             <h2
               id="local-stories-heading"
-              className="text-2xl sm:text-[1.7rem] font-bold text-ink-primary leading-tight"
+              className="text-lg sm:text-[1.7rem] font-bold text-ink-primary leading-tight truncate sm:whitespace-normal"
             >
               {activeAdventureObj ? activeAdventureObj.title : 'Stories Around Every Corner'}
             </h2>
-            <p className="text-copy-secondary text-ink-secondary mt-0.5">
+            <p className="hidden sm:block text-copy-secondary text-ink-secondary mt-0.5">
               {activeAdventureObj
                 ? activeAdventureObj.description
                 : 'Tap any story to read aloud, zoom into old photos, and stamp clues you spot today.'}
             </p>
           </div>
 
+          <div className="flex items-center gap-1.5 shrink-0">
+            <button
+              type="button"
+              aria-expanded={showMobileSearchAndProximity}
+              aria-controls="explore-mobile-filters"
+              onClick={() => setMobileFiltersOpen((prev) => !prev)}
+              className={`sm:hidden inline-flex items-center gap-1.5 px-3 py-2 min-h-[44px] rounded-full text-xs font-semibold border transition-colors cursor-pointer whitespace-nowrap ${
+                showMobileSearchAndProximity
+                  ? 'bg-ink-primary text-white border-ink-primary'
+                  : 'bg-paper-bg text-ink-primary border-control-border hover:bg-surface-muted'
+              }`}
+            >
+              <SlidersHorizontal className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+              <span>Filter</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setTrailsPassportOpen(true);
+                trailsDrawerRef.current?.scrollIntoView?.({
+                  behavior: prefersReducedMotion() ? 'auto' : 'smooth',
+                  block: 'start',
+                });
+              }}
+              className="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 min-h-[40px] rounded-full bg-surface-muted text-ink-primary border border-control-border hover:bg-paper-bg text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap"
+            >
+              <Compass className="w-3.5 h-3.5 text-potteries-brick shrink-0" aria-hidden="true" />
+              <span>
+                Trails &amp; Passport
+                {passportTotalCount > 0 ? ` (${passportSpottedCount}/${passportTotalCount})` : ''}
+              </span>
+            </button>
+          </div>
+        </div>
+
+        {/* Local Theme Pills for Quick Scanning */}
+        {/* biome-ignore lint/a11y/useSemanticElements: flex button toggle group uses ARIA group instead of fieldset */}
+        <div
+          className="flex flex-nowrap overflow-x-auto no-scrollbar sm:flex-wrap gap-1.5 pb-0.5"
+          role="group"
+          aria-label="Filter stories by local theme"
+        >
+          {STORY_THEMES.map((theme) => {
+            const active = themeFilter === theme.id;
+            return (
+              <button
+                key={theme.id}
+                type="button"
+                aria-pressed={active}
+                onClick={() => setThemeFilter(theme.id)}
+                className={`shrink-0 px-3.5 py-2 min-h-[44px] sm:min-h-[40px] rounded-full text-xs font-semibold border transition-colors cursor-pointer whitespace-nowrap ${
+                  active
+                    ? 'bg-potteries-brick text-white border-potteries-brick'
+                    : 'bg-paper-bg text-ink-primary border-control-border hover:bg-surface-muted'
+                }`}
+              >
+                {theme.label}
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Walking Time & Search Bar (always visible on sm+, expandable via Filter button on mobile) */}
+        <div
+          id="explore-mobile-filters"
+          className={`${showMobileSearchAndProximity ? 'flex' : 'hidden sm:flex'} flex-col gap-2.5`}
+        >
           {/* biome-ignore lint/a11y/useSemanticElements: flex button toggle group uses ARIA group instead of fieldset */}
           <div
             className="flex flex-nowrap overflow-x-auto no-scrollbar sm:flex-wrap gap-1.5 pb-0.5 shrink-0"
@@ -885,7 +726,7 @@ export default function ExploreBelowFold({
                   type="button"
                   aria-pressed={active}
                   onClick={() => setProximityFilter(filter.id)}
-                  className={`shrink-0 px-3.5 py-2 min-h-[40px] rounded-full text-xs font-semibold border transition-colors cursor-pointer whitespace-nowrap ${
+                  className={`shrink-0 px-3.5 py-2 min-h-[44px] sm:min-h-[40px] rounded-full text-xs font-semibold border transition-colors cursor-pointer whitespace-nowrap ${
                     active
                       ? 'bg-ink-primary text-white border-ink-primary'
                       : 'bg-white text-ink-primary border-control-border hover:bg-surface-muted'
@@ -896,27 +737,27 @@ export default function ExploreBelowFold({
               );
             })}
           </div>
-        </div>
 
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
-          <SearchInput
-            id="explore-story-search"
-            value={query}
-            onChange={handleQueryChange}
-            label="Search local stories and trails"
-            placeholder="Search stories, places, or clues…"
-            clearLabel="Clear local stories search"
-            widthClass="sm:max-w-md"
-            variant="editorial"
-          />
-          <p
-            role="status"
-            aria-live="polite"
-            className={`text-xs tabular-nums text-ink-secondary ${hasActiveFilter ? '' : 'sr-only'}`}
-          >
-            Showing {filteredStories.length} of {LOCAL_STORY_SUMMARIES.length} stories
-            {normalizedQuery ? ` for “${query.trim()}”` : ''}
-          </p>
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+            <SearchInput
+              id="explore-story-search"
+              value={query}
+              onChange={handleQueryChange}
+              label="Search local stories and trails"
+              placeholder="Search stories, places, or clues…"
+              clearLabel="Clear local stories search"
+              widthClass="sm:max-w-md"
+              variant="editorial"
+            />
+            <p
+              role="status"
+              aria-live="polite"
+              className={`text-xs tabular-nums text-ink-secondary ${hasActiveFilter ? '' : 'sr-only'}`}
+            >
+              Showing {filteredStories.length} of {LOCAL_STORY_SUMMARIES.length} stories
+              {normalizedQuery ? ` for “${query.trim()}”` : ''}
+            </p>
+          </div>
         </div>
 
         {filteredStories.length === 0 ? (
@@ -942,6 +783,7 @@ export default function ExploreBelowFold({
                 <article
                   key={story.id}
                   data-lead-story={isLeadCard ? 'true' : undefined}
+                  data-testid={idx === 0 ? 'explore-first-story-card' : undefined}
                   className={`relative bg-white rounded-2xl border border-border-hairline overflow-hidden shadow-card hover:shadow-floating hover:border-control-border transition-[border-color,box-shadow] flex flex-col group has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-blue-brick ${
                     isLeadCard ? 'sm:col-span-2 lg:col-span-3 lg:flex-row' : ''
                   }`}
@@ -1005,7 +847,9 @@ export default function ExploreBelowFold({
                               }`}
                               aria-hidden="true"
                             />
-                            <span>{story.plateCount} plates</span>
+                            <span>
+                              {story.plateCount} {story.plateCount === 1 ? 'photo' : 'photos'}
+                            </span>
                           </span>
                           {spotted && (
                             <span className="absolute top-3 right-3 inline-flex items-center px-2.5 py-1 rounded-full bg-[#3E5C45] text-white text-xs font-semibold shadow-card border border-white/25">
@@ -1084,7 +928,7 @@ export default function ExploreBelowFold({
                                 e.stopPropagation();
                                 onJumpToCompare(comparisonPairIds[0]);
                               }}
-                              className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[40px] rounded-xl bg-paper-bg text-[#1F4E5F] border border-control-border hover:bg-surface-muted hover:border-[#1F4E5F] text-xs font-semibold cursor-pointer transition-colors"
+                              className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[44px] sm:min-h-[40px] rounded-xl bg-paper-bg text-[#1F4E5F] border border-control-border hover:bg-surface-muted hover:border-[#1F4E5F] text-xs font-semibold cursor-pointer transition-colors"
                             >
                               <Columns2 className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                               <span>Compare Then &amp; Now</span>
@@ -1097,6 +941,380 @@ export default function ExploreBelowFold({
                 </article>
               );
             })}
+          </div>
+        )}
+      </section>
+
+      {/* Secondary Collapsible Trails & Passport Drawer (Walking Adventures + Explorer Passport) */}
+      <section
+        ref={trailsDrawerRef}
+        aria-labelledby="trails-passport-drawer-heading"
+        data-testid="trails-passport-drawer"
+        className="explore-below-fold-section rounded-2xl bg-white border border-border-hairline shadow-card overflow-hidden"
+      >
+        <div className="flex flex-wrap items-center justify-between gap-3 px-4 sm:px-5 py-3.5 bg-paper-bg/70">
+          <div className="min-w-0">
+            <span className="block text-micro-label text-potteries-brick">
+              Walking Routes &amp; Stamps
+            </span>
+            <h2
+              id="trails-passport-drawer-heading"
+              className="text-lg sm:text-xl font-semibold text-ink-primary leading-tight"
+            >
+              Trails &amp; Passport
+            </h2>
+            <p className="text-xs text-ink-secondary mt-0.5">
+              {WALKING_ADVENTURES_INDEX.length} curated walking adventures
+              {passportTotalCount > 0
+                ? ` · ${passportSpottedCount}/${passportTotalCount} clues stamped`
+                : ''}
+            </p>
+          </div>
+          <button
+            type="button"
+            data-testid="trails-passport-toggle"
+            aria-expanded={trailsPassportOpen}
+            aria-controls="trails-passport-drawer-body"
+            onClick={() => setTrailsPassportOpen((prev) => !prev)}
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[44px] rounded-full bg-white text-ink-primary border border-control-border hover:bg-surface-muted text-xs font-semibold transition-colors cursor-pointer shrink-0"
+          >
+            <span>{trailsPassportOpen ? 'Hide Trails & Passport' : 'Open Trails & Passport'}</span>
+            <ChevronDown
+              className={getRotatingChevronClass(trailsPassportOpen, 'w-4 h-4')}
+              aria-hidden="true"
+            />
+          </button>
+        </div>
+
+        {trailsPassportOpen && (
+          <div
+            id="trails-passport-drawer-body"
+            className="p-4 sm:p-5 border-t border-border-hairline space-y-6"
+          >
+            {passportSection}
+
+            <section
+              aria-labelledby="walking-adventures-heading"
+              className="explore-adventures-section space-y-3.5"
+            >
+              <div className="flex items-end justify-between gap-3">
+                <div>
+                  <span className="block text-micro-label text-potteries-brick">
+                    Choose a heritage trail
+                  </span>
+                  <h2
+                    id="walking-adventures-heading"
+                    className="text-2xl sm:text-[1.7rem] font-semibold text-ink-primary leading-tight"
+                  >
+                    Walking Adventures
+                  </h2>
+                </div>
+                {selectedAdventure && (
+                  <button
+                    type="button"
+                    onClick={() => setSelectedAdventure(null)}
+                    className="inline-flex items-center gap-1 px-3 py-1.5 min-h-[44px] sm:min-h-[36px] rounded-full bg-surface-muted text-ink-primary hover:bg-border-hairline text-xs font-semibold cursor-pointer"
+                  >
+                    <X className="w-3.5 h-3.5" aria-hidden="true" />
+                    <span>All adventures</span>
+                  </button>
+                )}
+              </div>
+
+              <div className="relative flex overflow-x-auto no-scrollbar snap-x snap-mandatory gap-3.5 -mx-3.5 px-3.5 pb-1 md:mx-0 md:px-0 md:grid md:grid-cols-[repeat(auto-fit,minmax(260px,1fr))] md:overflow-visible">
+                {WALKING_ADVENTURES_INDEX.map((adventure) => {
+                  const active = selectedAdventure === adventure.id;
+                  const photo = getExploreMediaEntry(adventure.heroImageFile);
+                  const count = adventureCounts.get(adventure.id) ?? 0;
+                  const trailStats = getTrailCount(adventure.id);
+
+                  return (
+                    <article
+                      key={adventure.id}
+                      className={`relative snap-start shrink-0 w-[84vw] max-w-[320px] md:w-auto md:max-w-none rounded-2xl bg-surface-muted border transition-[border-color,box-shadow] flex flex-col ${
+                        active
+                          ? 'shadow-floating ring-2 ring-offset-2 ring-offset-paper-bg'
+                          : 'border-border-hairline shadow-card hover:shadow-floating'
+                      }`}
+                      style={
+                        active
+                          ? {
+                              borderColor: adventure.accentColor,
+                              boxShadow: `0 0 0 2px ${adventure.accentColor}`,
+                            }
+                          : undefined
+                      }
+                    >
+                      {(() => {
+                        const useAdventureMatte = shouldUseExploreCardMatte(photo?.variant);
+                        return (
+                          <div
+                            className={`relative aspect-[4/3] min-h-[220px] rounded-t-2xl overflow-hidden flex flex-col justify-end p-4 group flex-1 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-[-2px] has-[:focus-visible]:outline-paper-bg ${
+                              useAdventureMatte ? 'bg-surface-muted/80' : 'bg-ink-primary'
+                            }`}
+                          >
+                            {photo && (
+                              <ResponsivePicture
+                                file={photo.file}
+                                alt=""
+                                variant={photo.variant}
+                                mode="thumbnail"
+                                sizes="(min-width: 768px) 380px, (min-width: 381px) 320px, 84vw"
+                                width={photo.variant?.width ?? 640}
+                                height={photo.variant?.height ?? 420}
+                                loading="lazy"
+                                decoding="async"
+                                pictureClassName={
+                                  useAdventureMatte
+                                    ? 'absolute inset-0 flex items-center justify-center p-1.5 w-full h-full'
+                                    : 'absolute inset-0 block w-full h-full'
+                                }
+                                className={
+                                  useAdventureMatte
+                                    ? 'max-w-full max-h-full w-auto h-auto object-contain group-hover:scale-[1.02] transition-transform duration-300 motion-reduce:transform-none'
+                                    : 'w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300 motion-reduce:transform-none'
+                                }
+                              />
+                            )}
+                            {!useAdventureMatte && (
+                              <div
+                                aria-hidden="true"
+                                className="absolute inset-0 bg-linear-to-t from-black/92 via-black/62 to-black/15"
+                              />
+                            )}
+
+                            <div
+                              className={`relative z-10 space-y-1.5 ${
+                                useAdventureMatte
+                                  ? 'rounded-xl bg-paper-bg/95 border border-border-hairline p-2.5 text-ink-primary'
+                                  : ''
+                              }`}
+                            >
+                              <div className="flex flex-wrap items-center justify-between gap-1.5">
+                                <span
+                                  className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold text-white shadow-card"
+                                  style={{ backgroundColor: adventure.accentColor }}
+                                >
+                                  <Compass className="w-3 h-3" aria-hidden="true" />
+                                  <span>{adventure.durationLabel}</span>
+                                </span>
+                                <span
+                                  className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-semibold ${
+                                    useAdventureMatte
+                                      ? 'bg-surface-muted text-ink-primary border border-border-hairline'
+                                      : 'bg-black/55 text-white backdrop-blur-xs'
+                                  }`}
+                                >
+                                  {count} stops
+                                  {trailStats.spotted > 0 && (
+                                    <span
+                                      className={
+                                        useAdventureMatte ? 'text-[#2B593F]' : 'text-[#C8E6C9]'
+                                      }
+                                    >
+                                      · {trailStats.spotted}/{trailStats.total} ✓
+                                    </span>
+                                  )}
+                                </span>
+                              </div>
+                              <h3
+                                className={`text-lg font-medium leading-snug ${
+                                  useAdventureMatte ? 'text-ink-primary' : 'text-white'
+                                }`}
+                              >
+                                <button
+                                  type="button"
+                                  aria-pressed={active}
+                                  onClick={() =>
+                                    setSelectedAdventure((prev) =>
+                                      prev === adventure.id ? null : adventure.id
+                                    )
+                                  }
+                                  className="text-left cursor-pointer focus:outline-hidden after:content-[''] after:absolute after:inset-0"
+                                >
+                                  {adventure.title}
+                                </button>
+                              </h3>
+                              <p
+                                className={`text-copy-secondary ${
+                                  useAdventureMatte ? 'text-ink-secondary' : 'text-white/95'
+                                }`}
+                              >
+                                {adventure.subtitle}
+                              </p>
+                            </div>
+                          </div>
+                        );
+                      })()}
+
+                      <div className="px-3.5 py-2.5 bg-surface-muted border-t border-border-hairline space-y-2">
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                          <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-ink-secondary">
+                            <span
+                              className="w-2.5 h-2.5 rounded-full shrink-0"
+                              style={{ backgroundColor: adventure.accentColor }}
+                              aria-hidden="true"
+                            />
+                            <span>
+                              {trailStats.completed
+                                ? 'Trail complete ✓'
+                                : `${trailStats.spotted}/${trailStats.total} spotted`}
+                            </span>
+                            {isTrailSaved(adventure.id) && (
+                              <span
+                                data-testid={`trail-saved-badge-${adventure.id}`}
+                                className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#EEF4F0] text-[#2B593F] border border-[#3E5C45]/30 text-xs font-semibold"
+                              >
+                                <Check className="w-3 h-3" aria-hidden="true" />
+                                <span>Saved offline</span>
+                              </span>
+                            )}
+                          </span>
+                          <div className="flex flex-wrap items-center gap-1.5 shrink-0">
+                            {audioActions?.speechAvailable &&
+                              audioPlayback &&
+                              (() => {
+                                const adventureStories = getStorySummariesForAdventure(
+                                  adventure.id
+                                );
+                                const adventureStoryIds = adventureStories.map((s) => s.id);
+                                const isThisAdventureActive =
+                                  audioPlayback.activeStory?.adventureId === adventure.id &&
+                                  audioPlayback.isPlaying;
+                                const isThisAdventurePlaying =
+                                  isThisAdventureActive && !audioPlayback.isPaused;
+                                return (
+                                  <button
+                                    type="button"
+                                    data-testid={`start-audio-tour-${adventure.id}`}
+                                    aria-pressed={isThisAdventureActive}
+                                    onClick={() => {
+                                      if (isThisAdventureActive) {
+                                        audioActions.toggleMiniPlayPause();
+                                        return;
+                                      }
+                                      if (adventureStoryIds.length === 0) return;
+                                      audioActions.setAutoAdvance(true);
+                                      void audioActions.playStoryById(
+                                        adventureStoryIds[0],
+                                        adventureStoryIds
+                                      );
+                                    }}
+                                    className={`relative inline-flex items-center gap-1 px-2.5 py-2 min-h-[44px] rounded-xl text-xs font-semibold border transition-colors cursor-pointer shrink-0 ${
+                                      isThisAdventureActive
+                                        ? 'bg-ink-primary text-white border-ink-primary hover:bg-potteries-brick'
+                                        : 'bg-white text-ink-primary border-control-border hover:bg-paper-bg'
+                                    }`}
+                                  >
+                                    {isThisAdventurePlaying ? (
+                                      <Pause className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                                    ) : isThisAdventureActive ? (
+                                      <Play className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                                    ) : (
+                                      <Volume2
+                                        className="w-3.5 h-3.5 shrink-0"
+                                        aria-hidden="true"
+                                      />
+                                    )}
+                                    <span>
+                                      {isThisAdventurePlaying
+                                        ? 'Pause Audio'
+                                        : isThisAdventureActive
+                                          ? 'Resume Audio'
+                                          : 'Start Audio Tour'}
+                                    </span>
+                                    <span className="sr-only"> — {adventure.title}</span>
+                                  </button>
+                                );
+                              })()}
+                            <button
+                              type="button"
+                              onClick={() => {
+                                if (onWalkTrailOnMap) {
+                                  onWalkTrailOnMap(adventure.id);
+                                } else {
+                                  onSelectTab('map');
+                                }
+                              }}
+                              className="inline-flex items-center gap-1 px-3 py-2 min-h-[44px] rounded-xl text-xs font-semibold text-white transition-opacity hover:opacity-90 cursor-pointer shrink-0"
+                              style={{ backgroundColor: adventure.accentColor }}
+                            >
+                              <span>Walk on Map</span>
+                              <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                            </button>
+                          </div>
+                        </div>
+
+                        {/* Offline Saving & Secondary Trail Actions (More menu) */}
+                        {(() => {
+                          const wt = walkthroughByAdventureId.get(adventure.id);
+                          const multiStopUrl = wt
+                            ? buildMultiStopWalkingDirectionsUrl(wt.stops)
+                            : null;
+                          const saved = isTrailSaved(adventure.id);
+                          const isSaving = savingTrailId === adventure.id;
+                          const hasMoreActions = Boolean(onPrintTrail || wt || multiStopUrl);
+                          const isMenuOpen = openTrailMenuId === adventure.id;
+                          return (
+                            <div className="print-hidden flex flex-wrap items-center justify-between gap-1.5 pt-1 border-t border-border-hairline/70">
+                              <button
+                                type="button"
+                                disabled={isSaving || !isOnline}
+                                aria-busy={isSaving || undefined}
+                                onClick={() => void saveTrail(adventure.id)}
+                                className={`relative inline-flex items-center gap-1 px-2.5 py-1.5 min-h-[44px] rounded-xl text-xs font-semibold border transition-colors cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed ${
+                                  saved
+                                    ? 'bg-[#EEF4F0] text-[#2B593F] border-[#3E5C45]/40 hover:bg-white'
+                                    : 'bg-white text-ink-primary border-control-border hover:bg-paper-bg'
+                                }`}
+                              >
+                                {saved ? (
+                                  <Check className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                                ) : (
+                                  <WifiOff className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                                )}
+                                <span>
+                                  {isSaving
+                                    ? 'Saving…'
+                                    : saved
+                                      ? 'Saved offline'
+                                      : 'Save for offline'}
+                                </span>
+                                <span className="sr-only">— {adventure.title}</span>
+                              </button>
+                              {hasMoreActions && (
+                                <TrailMoreMenu
+                                  adventureId={adventure.id}
+                                  adventureTitle={adventure.title}
+                                  isOpen={isMenuOpen}
+                                  onOpenChange={(nextOpen) =>
+                                    setOpenTrailMenuId(nextOpen ? adventure.id : null)
+                                  }
+                                  onPrintTrail={onPrintTrail}
+                                  isPreparingPrint={isPreparingPrint}
+                                  multiStopUrl={multiStopUrl}
+                                  walkthrough={wt}
+                                  onDownloadWalkthrough={handleDownloadWalkthrough}
+                                />
+                              )}
+                            </div>
+                          );
+                        })()}
+                      </div>
+                    </article>
+                  );
+                })}
+              </div>
+              {offlineError && (
+                <p
+                  role="status"
+                  aria-live="polite"
+                  className="text-xs text-potteries-brick font-medium"
+                >
+                  {offlineError}
+                </p>
+              )}
+            </section>
           </div>
         )}
       </section>

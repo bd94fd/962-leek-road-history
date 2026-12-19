@@ -11,6 +11,7 @@ describe('TimelineTab — era-scoped synchronized map plate override', () => {
   it('clears manual alternate map plate override when hovering an event from a different era in All mode and does not resurrect it on return', async () => {
     const user = userEvent.setup();
     render(<TimelineTab />);
+    await user.click(screen.getByTestId('timeline-full-chronology-btn'));
 
     const mapPanel = screen.getByLabelText(/Synchronized Era Map/i);
     const allLayer = TIMELINE_SPATIAL_LAYERS.All;
@@ -104,7 +105,9 @@ describe('TimelineTab — era-scoped synchronized map plate override', () => {
 
     // Search focus handoff in 'All' mode clears any override and switches to focused event's era primary plate
     rerender(<TimelineTab selectedEra="All" onEraChange={onEraChange} />);
-    const allAlts = within(mapPanel)
+    await user.click(screen.getByTestId('timeline-full-chronology-btn'));
+    const allMapPanel = screen.getByLabelText(/Synchronized Era Map/i);
+    const allAlts = within(allMapPanel)
       .getAllByRole('button')
       .filter((btn) => btn.getAttribute('aria-pressed') === 'false');
     await user.click(allAlts[0]);
@@ -120,9 +123,11 @@ describe('TimelineTab — era-scoped synchronized map plate override', () => {
       />
     );
     const medievalPrimary = TIMELINE_SPATIAL_LAYERS.Medieval.mapFile;
-    expect(within(mapPanel).getAllByRole('img')[0].getAttribute('src') ?? '').toContain(
-      medievalPrimary.replace(/\.[^.]+$/, '')
-    );
+    expect(
+      within(screen.getByLabelText(/Synchronized Era Map/i))
+        .getAllByRole('img')[0]
+        .getAttribute('src') ?? ''
+    ).toContain(medievalPrimary.replace(/\.[^.]+$/, ''));
   });
 
   it('syncs --sticky-subbar-height via ResizeObserver, clears in print mode, and cleans up on unmount (WCAG 2.4.11)', () => {
@@ -164,6 +169,7 @@ describe('TimelineTab — era-scoped synchronized map plate override', () => {
         </PrintModeContext>
       );
 
+      fireEvent.click(screen.getByTestId('timeline-full-chronology-btn'));
       const stickyBar = screen.getByTestId('timeline-sticky-era-bar');
       expect(observeMock).toHaveBeenCalledWith(stickyBar);
       expect(document.documentElement.style.getPropertyValue('--sticky-subbar-height')).toBe(
@@ -220,6 +226,7 @@ describe('TimelineTab — era-scoped synchronized map plate override', () => {
   it('Wave 47: binds sticky era panel to --sticky-subbar-height, expands desktop pin hit targets & action names, groups descriptive map layers, and opens/closes accessible mobile drawer', async () => {
     const user = userEvent.setup();
     render(<TimelineTab onJumpToMap={vi.fn()} onSelectImage={vi.fn()} />);
+    await user.click(screen.getByTestId('timeline-full-chronology-btn'));
 
     // 1. Dynamic sticky offset & max-height bound to --sticky-subbar-height
     const eraPanel = screen.getByRole('complementary', { name: 'Synchronized Era Map Panel' });

@@ -476,6 +476,8 @@ export default function SecondaryTabPanels({
                   if (activeTab === 'overview' || activeTab === 'house') onRetryLazy(overviewLazy);
                   else if (activeTab === 'terrace') onRetryLazy(terraceLazy);
                   else if (activeTab === 'residents') onRetryLazy(residentsLazy);
+                  else if (activeTab === 'gallery') onRetryLazy(galleryLazy);
+                  else if (activeTab === 'timeline') onRetryLazy(timelineLazy);
                   else if (activeTab === 'prices') onRetryLazy(pricesLazy);
                   else if (activeTab === 'checklist') onRetryLazy(checklistLazy);
                   else if (activeTab === 'sources') onRetryLazy(sourcesLazy);
@@ -506,6 +508,61 @@ export default function SecondaryTabPanels({
                       eraFilter={urlState.residentEra}
                       onEraFilterChange={handleResidentEraChange}
                       onInspectHouse={onInspectHouseFromPrices}
+                    />
+                  )}
+                  {activeTab === 'timeline' && (
+                    <TimelineTab
+                      onSelectImage={openLightbox}
+                      onJumpToMap={onJumpToMapLandmark}
+                      onJumpToCompare={onJumpToCompare}
+                      {...sharedTabFocusQueryProps}
+                      selectedEra={timelineEra}
+                      onEraChange={handleTimelineEraChange}
+                    />
+                  )}
+                  {activeTab === 'gallery' && (
+                    <GalleryView
+                      category={urlState.cat}
+                      onCategoryChange={handleGalleryCategoryChange}
+                      onSelectImage={openLightbox}
+                      onJumpToMap={onJumpToMapLandmark}
+                      onJumpToTimelineEvent={onJumpToTimelineEvent}
+                      initialQuery={sectionQuery}
+                      onQueryChange={onSectionQueryChange}
+                      focusRequestNonce={focusRequestNonce}
+                      comparePairId={urlState.compare}
+                      onComparePairChange={handleGalleryCompareChange}
+                      compareMode={urlState.cmode}
+                      onCompareModeChange={handleGalleryCompareModeChange}
+                      compareBeforeIndex={typeof urlState.cb === 'number' ? urlState.cb : 0}
+                      onCompareBeforeIndexChange={handleGalleryCompareBeforeIndexChange}
+                      compareAfterIndex={typeof urlState.ca === 'number' ? urlState.ca : 0}
+                      onCompareAfterIndexChange={handleGalleryCompareAfterIndexChange}
+                      customCompareBeforeFile={typeof urlState.cb === 'string' ? urlState.cb : null}
+                      customCompareAfterFile={typeof urlState.ca === 'string' ? urlState.ca : null}
+                      onCustomCompareBeforeFileChange={handleGalleryCustomCompareBeforeChange}
+                      onCustomCompareAfterFileChange={handleGalleryCustomCompareAfterChange}
+                      comparePosition={urlState.cpos}
+                      onComparePositionChange={handleGalleryComparePositionChange}
+                      onStartCustomCompare={handleStartCustomCompare}
+                      viewMode={urlState.gview}
+                      onViewModeChange={handleGalleryViewModeChange}
+                      onSwitchViewMode={handleSwitchGalleryViewMode}
+                      sortOrder={urlState.sort}
+                      onSortOrderChange={handleGallerySortChange}
+                      licenceTier={urlState.lic}
+                      onLicenceTierChange={handleGalleryLicenceChange}
+                      geoOnly={urlState.geo}
+                      onGeoOnlyChange={handleGalleryGeoOnlyChange}
+                      savedOnly={urlState.gallerySaved}
+                      onSavedOnlyChange={handleGallerySavedOnlyChange}
+                      eraFacet={galleryEra}
+                      onEraFacetChange={handleGalleryEraChange}
+                      decade={urlState.decade}
+                      onDecadeChange={handleGalleryDecadeChange}
+                      source={urlState.source}
+                      onSourceChange={handleGallerySourceChange}
+                      onResetFilters={handleResetGalleryFilters}
                     />
                   )}
                   {activeTab === 'prices' && (
@@ -551,74 +608,6 @@ export default function SecondaryTabPanels({
                 </Suspense>
               </TabErrorBoundary>
             </div>
-          )}
-
-          {!showingHouse && (
-            <TabErrorBoundary
-              resetKey={activeTab}
-              onRetry={() => {
-                if (activeTab === 'timeline') onRetryLazy(timelineLazy);
-                else if (activeTab === 'gallery') onRetryLazy(galleryLazy);
-              }}
-            >
-              <Suspense key={`${activeTab}-${lazyRetryTick}`} fallback={fallback}>
-                {activeTab === 'timeline' && (
-                  <TimelineTab
-                    onSelectImage={openLightbox}
-                    onJumpToMap={onJumpToMapLandmark}
-                    onJumpToCompare={onJumpToCompare}
-                    {...sharedTabFocusQueryProps}
-                    selectedEra={timelineEra}
-                    onEraChange={handleTimelineEraChange}
-                  />
-                )}
-                {activeTab === 'gallery' && (
-                  <GalleryView
-                    category={urlState.cat}
-                    onCategoryChange={handleGalleryCategoryChange}
-                    onSelectImage={openLightbox}
-                    onJumpToMap={onJumpToMapLandmark}
-                    onJumpToTimelineEvent={onJumpToTimelineEvent}
-                    initialQuery={sectionQuery}
-                    onQueryChange={onSectionQueryChange}
-                    focusRequestNonce={focusRequestNonce}
-                    comparePairId={urlState.compare}
-                    onComparePairChange={handleGalleryCompareChange}
-                    compareMode={urlState.cmode}
-                    onCompareModeChange={handleGalleryCompareModeChange}
-                    compareBeforeIndex={typeof urlState.cb === 'number' ? urlState.cb : 0}
-                    onCompareBeforeIndexChange={handleGalleryCompareBeforeIndexChange}
-                    compareAfterIndex={typeof urlState.ca === 'number' ? urlState.ca : 0}
-                    onCompareAfterIndexChange={handleGalleryCompareAfterIndexChange}
-                    customCompareBeforeFile={typeof urlState.cb === 'string' ? urlState.cb : null}
-                    customCompareAfterFile={typeof urlState.ca === 'string' ? urlState.ca : null}
-                    onCustomCompareBeforeFileChange={handleGalleryCustomCompareBeforeChange}
-                    onCustomCompareAfterFileChange={handleGalleryCustomCompareAfterChange}
-                    comparePosition={urlState.cpos}
-                    onComparePositionChange={handleGalleryComparePositionChange}
-                    onStartCustomCompare={handleStartCustomCompare}
-                    viewMode={urlState.gview}
-                    onViewModeChange={handleGalleryViewModeChange}
-                    onSwitchViewMode={handleSwitchGalleryViewMode}
-                    sortOrder={urlState.sort}
-                    onSortOrderChange={handleGallerySortChange}
-                    licenceTier={urlState.lic}
-                    onLicenceTierChange={handleGalleryLicenceChange}
-                    geoOnly={urlState.geo}
-                    onGeoOnlyChange={handleGalleryGeoOnlyChange}
-                    savedOnly={urlState.gallerySaved}
-                    onSavedOnlyChange={handleGallerySavedOnlyChange}
-                    eraFacet={galleryEra}
-                    onEraFacetChange={handleGalleryEraChange}
-                    decade={urlState.decade}
-                    onDecadeChange={handleGalleryDecadeChange}
-                    source={urlState.source}
-                    onSourceChange={handleGallerySourceChange}
-                    onResetFilters={handleResetGalleryFilters}
-                  />
-                )}
-              </Suspense>
-            </TabErrorBoundary>
           )}
         </div>
       )}

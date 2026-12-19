@@ -1,4 +1,4 @@
-import { ExternalLink, Film, Pickaxe } from 'lucide-react';
+import { ChevronDown, ExternalLink, Film, Pickaxe } from 'lucide-react';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   AUDIT_CORRECTIONS,
@@ -197,9 +197,19 @@ export default function OverviewTab({
   }, [onSelectImage]);
 
   const isOverviewRecordFocused = Boolean(focusedItemId?.startsWith('overview-'));
+  const isAuditFocused = Boolean(focusedItemId?.startsWith('overview-audit-'));
+  const [auditOpen, setAuditOpen] = useState<boolean>(() => isAuditFocused);
+  const isAuditExpanded =
+    isPrinting || isAuditFocused || (isFiltering && filteredAuditRows.length > 0) || auditOpen;
+
+  useEffect(() => {
+    if (isAuditFocused) {
+      setAuditOpen(true);
+    }
+  }, [isAuditFocused]);
 
   return (
-    <div ref={overviewContainerRef} className="space-y-8">
+    <div ref={overviewContainerRef} className="space-y-6 sm:space-y-8">
       {evidenceLoadError && (
         <div
           role="alert"
@@ -210,14 +220,14 @@ export default function OverviewTab({
             <button
               type="button"
               onClick={evidenceLoadError.retry}
-              className="font-semibold text-potteries-brick hover:underline cursor-pointer"
+              className="min-h-[44px] sm:min-h-0 px-2 font-semibold text-potteries-brick hover:underline cursor-pointer"
             >
               Retry
             </button>
             <button
               type="button"
               onClick={() => setEvidenceLoadError(null)}
-              className="font-semibold text-ink-secondary hover:underline cursor-pointer"
+              className="min-h-[44px] sm:min-h-0 px-2 font-semibold text-ink-secondary hover:underline cursor-pointer"
             >
               Dismiss
             </button>
@@ -229,36 +239,6 @@ export default function OverviewTab({
         <SearchMatchBanner onReturnToSearch={onReturnToSearch} onClearFocus={onClearFocus}>
           Showing matched overview record from archive search.
         </SearchMatchBanner>
-      )}
-
-      <div className="print-hidden flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white rounded-xl border border-border-hairline px-4 py-3">
-        <SearchInput
-          id="overview-search"
-          inputRef={searchInputRef}
-          label="Filter overview facts, findings, context, and films"
-          value={keyword}
-          onChange={handleKeywordChange}
-          placeholder="Filter overview records…"
-          clearLabel="Clear overview filter"
-        />
-        {isFiltering && (
-          <span
-            className="text-xs font-mono-ref text-ink-secondary"
-            role="status"
-            aria-live="polite"
-          >
-            {totalOverviewMatches} matching overview{' '}
-            {totalOverviewMatches === 1 ? 'record' : 'records'}
-          </span>
-        )}
-      </div>
-
-      {isFiltering && totalOverviewMatches === 0 && (
-        <EmptyFilterState
-          message={`No overview records match “${keyword.trim()}”.`}
-          resetLabel="Clear overview filter"
-          onReset={() => handleKeywordChange('')}
-        />
       )}
 
       {!(isFiltering && totalOverviewMatches === 0) && (
@@ -298,19 +278,19 @@ export default function OverviewTab({
             <div className="lg:col-span-7 p-5 sm:p-6 lg:p-8 flex flex-col justify-center space-y-4">
               <div>
                 <span className="inline-block text-micro-label font-mono-ref px-2.5 py-1 rounded bg-potteries-brick/10 text-potteries-brick border border-potteries-brick/15 mb-3">
-                  Deep Historical Edition · Dec 2026
+                  962 Leek Road · Bay 13 of Trent Terrace
                 </span>
                 <h2 className="text-2xl sm:text-[1.65rem] font-semibold mb-2.5">Key Findings</h2>
                 <p className="prose-measure text-ink-secondary">
-                  The starting premise that <strong>962 Leek Road</strong> carried 900s numbering in
-                  the 1939 Register is <strong>qualified / under review</strong> rather than
-                  categorically disproven. Stoke-on-Trent street-renaming schedules and{' '}
-                  {RESIDENT_SUMMARY.count} confirmed {RESIDENT_SUMMARY.minYear}–
-                  {RESIDENT_SUMMARY.maxYear} resident records confirm the terrace was known as{' '}
-                  <strong>Trent Terrace</strong> (low mixed odd/even numbers spanning Nos.{' '}
+                  <strong>962 Leek Road</strong> stands at <strong>Bay 13</strong> of{' '}
+                  <strong>Trent Terrace</strong>, a Victorian red-brick row on the Hanley–Bucknall
+                  corridor. Stoke-on-Trent street-renaming schedules and {RESIDENT_SUMMARY.count}{' '}
+                  confirmed {RESIDENT_SUMMARY.minYear}–{RESIDENT_SUMMARY.maxYear} resident records
+                  show the row was known as Trent Terrace (low mixed odd/even numbers spanning Nos.{' '}
                   {RESIDENT_SUMMARY.minNo}–{RESIDENT_SUMMARY.maxNo}) until the{' '}
-                  <strong>early 1950s</strong>, while derivative 1931–1939 probate card-index leads
-                  (pending original calendar checks) also cite 900-series Leek Road entries.
+                  <strong>early 1950s</strong>. Whether No. 962 already carried 900s numbering in
+                  the 1939 Register remains <strong>qualified / under review</strong> while
+                  derivative 1931–1939 probate card-index leads await original calendar checks.
                 </p>
               </div>
 
@@ -327,7 +307,7 @@ export default function OverviewTab({
                       <button
                         type="button"
                         onClick={onJumpToTerraceBay13}
-                        className="inline-flex items-center px-3 py-1.5 min-h-[36px] rounded-lg text-xs font-semibold bg-paper-bg text-blue-brick border border-control-border hover:bg-surface-muted transition-colors cursor-pointer"
+                        className="inline-flex items-center px-3 py-1.5 min-h-[44px] sm:min-h-[36px] rounded-lg text-xs font-semibold bg-paper-bg text-blue-brick border border-control-border hover:bg-surface-muted transition-colors cursor-pointer"
                       >
                         Terrace Bay 13
                       </button>
@@ -336,7 +316,7 @@ export default function OverviewTab({
                       <button
                         type="button"
                         onClick={onJumpToChecklist}
-                        className="inline-flex items-center px-3 py-1.5 min-h-[36px] rounded-lg text-xs font-semibold bg-paper-bg text-blue-brick border border-control-border hover:bg-surface-muted transition-colors cursor-pointer"
+                        className="inline-flex items-center px-3 py-1.5 min-h-[44px] sm:min-h-[36px] rounded-lg text-xs font-semibold bg-paper-bg text-blue-brick border border-control-border hover:bg-surface-muted transition-colors cursor-pointer"
                       >
                         Research Checklist
                       </button>
@@ -379,68 +359,121 @@ export default function OverviewTab({
         </section>
       )}
 
-      {/* What the Archive Found Table */}
+      <div className="print-hidden flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white rounded-xl border border-border-hairline px-4 py-3">
+        <SearchInput
+          id="overview-search"
+          inputRef={searchInputRef}
+          label="Filter overview facts, findings, context, and films"
+          value={keyword}
+          onChange={handleKeywordChange}
+          placeholder="Filter overview records…"
+          clearLabel="Clear overview filter"
+        />
+        {isFiltering && (
+          <span
+            className="text-xs font-mono-ref text-ink-secondary"
+            role="status"
+            aria-live="polite"
+          >
+            {totalOverviewMatches} matching overview{' '}
+            {totalOverviewMatches === 1 ? 'record' : 'records'}
+          </span>
+        )}
+      </div>
+
+      {isFiltering && totalOverviewMatches === 0 && (
+        <EmptyFilterState
+          message={`No overview records match “${keyword.trim()}”.`}
+          resetLabel="Clear overview filter"
+          onReset={() => handleKeywordChange('')}
+        />
+      )}
+
+      {/* How we verified this (Collapsed by default; auto-expands for search focus or print) */}
       {filteredAuditRows.length > 0 && (
-        <section className="bg-white rounded-2xl border border-border-hairline p-6 shadow-card">
-          <h2 className="text-xl font-semibold mb-4">
-            What the Archive Found: Early Assumptions vs Verified Records
-          </h2>
-          <div className="space-y-3">
-            {filteredAuditRows.map(({ row, idx }) => {
-              const evidenceKey = AUDIT_EVIDENCE_KEYS[idx];
-              const evidenceItems = evidenceKey ? OVERVIEW_EVIDENCE_STUBS[evidenceKey] : [];
-              const recordId = getOverviewAuditId(row.premise);
-              const isFocused = focusedItemId === recordId;
-              return (
-                <div
-                  key={row.premise}
-                  data-record-id={recordId}
-                  tabIndex={-1}
-                  className={`scroll-target-record p-4 rounded-lg border grid grid-cols-1 md:grid-cols-12 gap-3 focus:outline-hidden focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-brick ${
-                    isFocused
-                      ? 'bg-paper-bg border-potteries-brick ring-2 ring-potteries-brick/30'
-                      : 'bg-paper-bg border-border-hairline'
-                  }`}
-                >
-                  <div className="md:col-span-4">
-                    <span className="inline-block text-xs font-mono-ref uppercase px-2 py-0.5 rounded bg-potteries-brick text-white mb-1.5">
-                      {row.verdict}
-                    </span>
-                    <p className="text-base font-semibold">{row.premise}</p>
+        <section className="bg-white rounded-2xl border border-border-hairline shadow-card overflow-hidden">
+          <details
+            data-testid="overview-how-we-verified"
+            open={isAuditExpanded}
+            onToggle={(event) => {
+              setAuditOpen(event.currentTarget.open);
+            }}
+            className="group"
+          >
+            <summary className="list-none flex items-center justify-between gap-3 px-5 sm:px-6 py-4 min-h-[44px] cursor-pointer hover:bg-paper-bg/60 transition-colors">
+              <div className="min-w-0">
+                <span className="block text-micro-label text-potteries-brick">
+                  Archive Audit &amp; Corrections
+                </span>
+                <h2 className="text-lg sm:text-xl font-semibold text-ink-primary leading-snug">
+                  How we verified this ({filteredAuditRows.length} checked records)
+                </h2>
+              </div>
+              <ChevronDown
+                className="w-5 h-5 shrink-0 text-ink-secondary transition-transform duration-200 group-open:rotate-180 motion-reduce:transition-none"
+                aria-hidden="true"
+              />
+            </summary>
+            <div className="px-5 sm:px-6 pb-6 pt-2 border-t border-border-hairline space-y-3">
+              <p className="text-sm text-ink-secondary">
+                What the Archive Found: Early Assumptions vs Verified Records
+              </p>
+              {filteredAuditRows.map(({ row, idx }) => {
+                const evidenceKey = AUDIT_EVIDENCE_KEYS[idx];
+                const evidenceItems = evidenceKey ? OVERVIEW_EVIDENCE_STUBS[evidenceKey] : [];
+                const recordId = getOverviewAuditId(row.premise);
+                const isFocused = focusedItemId === recordId;
+                return (
+                  <div
+                    key={row.premise}
+                    data-record-id={recordId}
+                    tabIndex={-1}
+                    className={`scroll-target-record p-4 rounded-lg border grid grid-cols-1 md:grid-cols-12 gap-3 focus:outline-hidden focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-brick ${
+                      isFocused
+                        ? 'bg-paper-bg border-potteries-brick ring-2 ring-potteries-brick/30'
+                        : 'bg-paper-bg border-border-hairline'
+                    }`}
+                  >
+                    <div className="md:col-span-4">
+                      <span className="inline-block text-xs font-mono-ref uppercase px-2 py-0.5 rounded bg-potteries-brick text-white mb-1.5">
+                        {row.verdict}
+                      </span>
+                      <p className="text-base font-semibold">{row.premise}</p>
+                    </div>
+                    <div className="md:col-span-8 space-y-2.5">
+                      {(() => {
+                        const segments = row.reality
+                          .split(
+                            /(?=However, 1930s|Caution on 978 Trent Terrace|Definitive resolution requires)/
+                          )
+                          .map((part) => part.trim())
+                          .filter(Boolean);
+                        if (segments.length <= 1) {
+                          return <p className="prose-measure text-ink-secondary">{row.reality}</p>;
+                        }
+                        return (
+                          <div className="space-y-2" data-testid="audit-structured-prose">
+                            {segments.map((segment) => (
+                              <p
+                                key={segment.slice(0, 32)}
+                                className="prose-measure text-ink-secondary"
+                              >
+                                {segment}
+                              </p>
+                            ))}
+                          </div>
+                        );
+                      })()}
+                      <CitationList sourceIds={row.sourceIds} compact collapsible />
+                      {evidenceItems.length > 0 && (
+                        <EvidencePills items={evidenceItems} onSelectImage={openOverviewEvidence} />
+                      )}
+                    </div>
                   </div>
-                  <div className="md:col-span-8 space-y-2.5">
-                    {(() => {
-                      const segments = row.reality
-                        .split(
-                          /(?=However, 1930s|Caution on 978 Trent Terrace|Definitive resolution requires)/
-                        )
-                        .map((part) => part.trim())
-                        .filter(Boolean);
-                      if (segments.length <= 1) {
-                        return <p className="prose-measure text-ink-secondary">{row.reality}</p>;
-                      }
-                      return (
-                        <div className="space-y-2" data-testid="audit-structured-prose">
-                          {segments.map((segment) => (
-                            <p
-                              key={segment.slice(0, 32)}
-                              className="prose-measure text-ink-secondary"
-                            >
-                              {segment}
-                            </p>
-                          ))}
-                        </div>
-                      );
-                    })()}
-                    <CitationList sourceIds={row.sourceIds} compact collapsible />
-                    {evidenceItems.length > 0 && (
-                      <EvidencePills items={evidenceItems} onSelectImage={openOverviewEvidence} />
-                    )}
-                  </div>
-                </div>
-              );
-            })}
-          </div>
+                );
+              })}
+            </div>
+          </details>
         </section>
       )}
 

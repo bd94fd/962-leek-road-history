@@ -1687,8 +1687,9 @@ if (!navLineMatch) {
     );
   }
   for (const requiredTab of [
-    'Explore',
-    'Our House',
+    'Stories',
+    'Map',
+    '962 & Archive',
     'Overview',
     'Timeline',
     'Terrace',

@@ -61,7 +61,8 @@ describe('962 Leek Road House History Archive — Gallery & Lightbox tests', () 
         expect(item.alt.trim().toLowerCase()).not.toBe(item.caption.trim().toLowerCase());
       }
 
-      await user.click(screen.getByRole('tab', { name: `Pictures (${totalGallery})` }));
+      await user.click(screen.getByRole('tab', { name: '962 & Archive' }));
+      await user.click(await screen.findByRole('tab', { name: `Pictures (${totalGallery})` }));
       await screen.findByRole('button', { name: `All (${totalGallery})` });
 
       const categoryCounts: [string, number][] = [
@@ -128,7 +129,8 @@ describe('962 Leek Road House History Archive — Gallery & Lightbox tests', () 
     expect(matteStems.size).toBeGreaterThan(0);
     expect(matteStems.size).toBeLessThan(totalGallery);
 
-    await user.click(screen.getByRole('tab', { name: `Pictures (${totalGallery})` }));
+    await user.click(screen.getByRole('tab', { name: '962 & Archive' }));
+    await user.click(await screen.findByRole('tab', { name: `Pictures (${totalGallery})` }));
     await screen.findByRole('button', { name: `All (${totalGallery})` });
 
     const initialFigures = Array.from(container.querySelectorAll('figure'));
@@ -523,7 +525,10 @@ describe('962 Leek Road House History Archive — Gallery & Lightbox tests', () 
     const user = userEvent.setup();
     render(<App />);
 
-    await user.click(screen.getByRole('tab', { name: `Pictures (${GALLERY_ITEMS.length})` }));
+    await user.click(screen.getByRole('tab', { name: '962 & Archive' }));
+    await user.click(
+      await screen.findByRole('tab', { name: `Pictures (${GALLERY_ITEMS.length})` })
+    );
     await screen.findByRole('button', { name: `All (${GALLERY_ITEMS.length})` });
 
     const figures = screen.getAllByRole('figure');
@@ -676,7 +681,7 @@ describe('962 Leek Road House History Archive — Gallery & Lightbox tests', () 
     ).toBeTruthy();
 
     // Check Overview Films scroll container print-unclipping classes & Lightbox broken-image fallback
-    await user.click(await screen.findByRole('tab', { name: 'Overview' }, { timeout: 5000 }));
+    await user.click(await screen.findByRole('tab', { name: '962 Overview' }, { timeout: 5000 }));
     const filmsList = await screen.findByRole('list', { name: 'Archival and local films list' });
     expect(filmsList.className).toContain('print:max-h-none');
     expect(filmsList.className).toContain('print:overflow-visible');

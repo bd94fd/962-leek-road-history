@@ -487,6 +487,7 @@ describe('Wave 8 UI components', () => {
     const user = userEvent.setup();
     const onSelectImage = vi.fn();
     render(<TimelineTab onSelectImage={onSelectImage} onJumpToMap={vi.fn()} />);
+    await user.click(screen.getByTestId('timeline-full-chronology-btn'));
 
     expect(screen.getByText(TIMELINE_SPATIAL_LAYERS.All.heading)).toBeTruthy();
     await user.click(screen.getByRole('button', { name: /Victorian \(/i }));

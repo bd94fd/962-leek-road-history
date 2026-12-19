@@ -434,10 +434,12 @@ describe('Wave 28 — WCAG 2.2 Accessibility Fixes', () => {
           onOpenStory={vi.fn()}
         />
       );
+      fireEvent.click(within(exploreContainer).getByTestId('trails-passport-toggle'));
       expect(exploreContainer.innerHTML).not.toContain('border-[#1F4E5F]/55');
       expect(exploreContainer.innerHTML).toContain('border-[#1F4E5F]');
 
       const { container: timelineContainer } = render(<TimelineTab />);
+      fireEvent.click(within(timelineContainer).getByTestId('timeline-full-chronology-btn'));
       const pinDots = timelineContainer.querySelectorAll('[data-testid="timeline-pin-dot"]');
       expect(pinDots.length).toBeGreaterThan(0);
       const pinLabel = pinDots[0].nextElementSibling;

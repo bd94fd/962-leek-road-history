@@ -1,0 +1,319 @@
+import { BookOpen, Compass, Eye, Footprints, Loader2, MapPin, Navigation, X } from 'lucide-react';
+import { useCallback, useMemo, useState } from 'react';
+import { CORRIDOR_CENTER } from '../data/corridorCenter';
+import { ENRICHED_LOCAL_STORIES } from '../data/localStories';
+import { getExploreMediaEntry } from '../utils/exploreMedia';
+import { getWalkingDistanceFromOrigin } from '../utils/walkingDistance';
+import { ResponsivePicture } from './ResponsivePicture';
+
+interface LocalAnchor {
+  id: string;
+  label: string;
+  shortLabel: string;
+  lat: number;
+  lon: number;
+}
+
+/**
+ * Real verified local Bucknall & Potteries landmarks with exact coordinates
+ * from CORRIDOR_CENTER, STORY_SUMMARY_BASES, and landmarkIndex.ts.
+ */
+const LOCAL_ANCHORS: readonly LocalAnchor[] = [
+  {
+    id: '962-trent-terrace',
+    label: '962 / Trent Terrace',
+    shortLabel: '962 / Trent Terrace',
+    lat: CORRIDOR_CENTER.lat,
+    lon: CORRIDOR_CENTER.lon,
+  },
+  {
+    id: 'caldon-canal-ivy-house',
+    label: 'Caldon Canal / Ivy House',
+    shortLabel: 'Caldon Canal',
+    lat: 53.02235,
+    lon: -2.16097,
+  },
+  {
+    id: 'bucknall-village-st-marys',
+    label: 'Bucknall Village / St Mary’s',
+    shortLabel: 'Bucknall Village',
+    lat: 53.024517,
+    lon: -2.142219,
+  },
+  {
+    id: 'loop-line-station',
+    label: 'Loop Line / Bucknall Station',
+    shortLabel: 'Loop Line',
+    lat: 53.0243,
+    lon: -2.1536,
+  },
+  {
+    id: 'berry-hill',
+    label: 'Berry Hill / Eaton Park',
+    shortLabel: 'Berry Hill',
+    lat: 53.0169,
+    lon: -2.1429,
+  },
+  {
+    id: 'milton',
+    label: 'Milton',
+    shortLabel: 'Milton',
+    lat: 53.04863,
+    lon: -2.14479,
+  },
+  {
+    id: 'abbey-hulton',
+    label: 'Abbey Hulton',
+    shortLabel: 'Abbey Hulton',
+    lat: 53.039,
+    lon: -2.1427,
+  },
+];
+
+const ALL_STORY_IDS: readonly string[] = ENRICHED_LOCAL_STORIES.map((story) => story.id);
+
+export interface LookAroundYouPanelProps {
+  onOpenStory: (storyId: string, storyIds: readonly string[]) => void;
+  onShowOnMap?: (landmarkId: string) => void;
+  onClose?: () => void;
+  compact?: boolean;
+}
+
+export default function LookAroundYouPanel({
+  onOpenStory,
+  onShowOnMap,
+  onClose,
+  compact = false,
+}: LookAroundYouPanelProps) {
+  const [selectedAnchorId, setSelectedAnchorId] = useState<string>(LOCAL_ANCHORS[0].id);
+  const [gpsCoords, setGpsCoords] = useState<{ lat: number; lon: number } | null>(null);
+  const [gpsLoading, setGpsLoading] = useState(false);
+  const [gpsMessage, setGpsMessage] = useState<string | null>(null);
+
+  const activeAnchor = useMemo(
+    () => LOCAL_ANCHORS.find((anchor) => anchor.id === selectedAnchorId) ?? LOCAL_ANCHORS[0],
+    [selectedAnchorId]
+  );
+
+  const origin = useMemo(
+    () =>
+      gpsCoords
+        ? { lat: gpsCoords.lat, lon: gpsCoords.lon, label: 'your current spot' }
+        : { lat: activeAnchor.lat, lon: activeAnchor.lon, label: activeAnchor.label },
+    [gpsCoords, activeAnchor]
+  );
+
+  const closestStories = useMemo(() => {
+    return ENRICHED_LOCAL_STORIES.map((story) => {
+      const walk = getWalkingDistanceFromOrigin(origin, story.landmark.lat, story.landmark.lon);
+      return { story, walk };
+    })
+      .sort((a, b) => a.walk.meters - b.walk.meters)
+      .slice(0, 3);
+  }, [origin]);
+
+  const handleUseMyLocation = useCallback(() => {
+    if (typeof navigator === 'undefined' || !navigator.geolocation) {
+      setGpsMessage(
+        'Location isn’t available on this device — tap any local landmark above instead.'
+      );
+      return;
+    }
+    setGpsLoading(true);
+    setGpsMessage(null);
+    navigator.geolocation.getCurrentPosition(
+      (position) => {
+        setGpsCoords({
+          lat: position.coords.latitude,
+          lon: position.coords.longitude,
+        });
+        setGpsLoading(false);
+        setGpsMessage('Showing the 3 closest verified stories to your current spot.');
+      },
+      () => {
+        setGpsLoading(false);
+        setGpsMessage(
+          'Could not read GPS right now — pick any nearby Bucknall landmark above instead.'
+        );
+      },
+      { enableHighAccuracy: false, timeout: 8000, maximumAge: 60_000 }
+    );
+  }, []);
+
+  return (
+    <section
+      aria-labelledby="look-around-you-heading"
+      data-testid="look-around-you-panel"
+      className={`rounded-2xl bg-surface-muted border border-border-hairline shadow-card space-y-4 ${
+        compact ? 'p-3.5 sm:p-4' : 'p-4 sm:p-6'
+      }`}
+    >
+      <div className="flex items-start justify-between gap-3">
+        <div className="space-y-1 min-w-0">
+          <span className="inline-flex items-center gap-1.5 text-micro-label text-[#1F4E5F]">
+            <Compass className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+            <span>30-Second Local Compass</span>
+          </span>
+          <h2
+            id="look-around-you-heading"
+            className="text-xl sm:text-2xl font-semibold text-ink-primary leading-tight"
+          >
+            Look Around You
+          </h2>
+          <p className="text-copy-secondary text-ink-secondary">
+            Tap where you are standing — or use GPS — to see the 3 closest true stories and what to
+            spot on the pavement today.
+          </p>
+        </div>
+        {onClose && (
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Close Look Around You"
+            className="inline-flex items-center justify-center min-w-[44px] min-h-[44px] rounded-full bg-paper-bg text-ink-primary border border-control-border hover:bg-white transition-colors cursor-pointer shrink-0"
+          >
+            <X className="w-4 h-4" aria-hidden="true" />
+          </button>
+        )}
+      </div>
+
+      {/* "I'm near..." Local Landmark Buttons + Optional GPS */}
+      <div className="space-y-2">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <span className="text-xs font-semibold uppercase tracking-wider text-ink-secondary">
+            I’m near…
+          </span>
+          <button
+            type="button"
+            onClick={handleUseMyLocation}
+            disabled={gpsLoading}
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[44px] sm:min-h-[36px] rounded-full bg-white text-[#1F4E5F] border border-control-border hover:bg-paper-bg text-xs font-semibold transition-colors cursor-pointer disabled:opacity-60"
+          >
+            {gpsLoading ? (
+              <Loader2 className="w-3.5 h-3.5 animate-spin motion-reduce:animate-none" />
+            ) : (
+              <Navigation className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+            )}
+            <span>{gpsLoading ? 'Locating…' : 'Use my location'}</span>
+          </button>
+        </div>
+
+        {/* biome-ignore lint/a11y/useSemanticElements: compact local landmark selector uses ARIA group */}
+        <div
+          role="group"
+          aria-label="Choose a nearby Bucknall landmark"
+          className="flex flex-wrap gap-1.5"
+        >
+          {LOCAL_ANCHORS.map((anchor) => {
+            const active = !gpsCoords && anchor.id === activeAnchor.id;
+            return (
+              <button
+                key={anchor.id}
+                type="button"
+                aria-pressed={active}
+                onClick={() => {
+                  setGpsCoords(null);
+                  setGpsMessage(null);
+                  setSelectedAnchorId(anchor.id);
+                }}
+                className={`px-3 py-2 min-h-[44px] sm:min-h-[38px] rounded-full text-xs font-semibold border transition-colors cursor-pointer ${
+                  active
+                    ? 'bg-potteries-brick text-white border-potteries-brick shadow-card'
+                    : 'bg-white text-ink-primary border-control-border hover:bg-paper-bg'
+                }`}
+              >
+                {anchor.label}
+              </button>
+            );
+          })}
+        </div>
+
+        {gpsMessage && (
+          <p role="status" aria-live="polite" className="text-xs font-medium text-[#1F4E5F]">
+            {gpsMessage}
+          </p>
+        )}
+      </div>
+
+      {/* 3 Closest Verified Stories */}
+      <div className="space-y-2.5">
+        <p className="text-xs font-semibold text-ink-secondary">
+          3 closest true stories from <strong className="text-ink-primary">{origin.label}</strong>:
+        </p>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+          {closestStories.map(({ story, walk }) => {
+            const photo = getExploreMediaEntry(story.heroImageFile);
+            return (
+              <article
+                key={story.id}
+                data-testid={`look-around-card-${story.id}`}
+                className="bg-white rounded-2xl border border-border-hairline overflow-hidden shadow-card flex flex-col"
+              >
+                {photo && (
+                  <div className="relative aspect-[16/10] w-full bg-[#141210] overflow-hidden shrink-0">
+                    <ResponsivePicture
+                      file={photo.file}
+                      alt={photo.alt}
+                      variant={photo.variant}
+                      mode="thumbnail"
+                      sizes="(min-width: 768px) 340px, 95vw"
+                      loading="lazy"
+                      decoding="async"
+                      pictureClassName="block w-full h-full"
+                      className="w-full h-full object-cover"
+                    />
+                    <span className="absolute bottom-2 left-2 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-black/75 text-white text-xs font-semibold tabular-nums backdrop-blur-xs">
+                      <Footprints className="w-3 h-3 text-[#F4D39E]" aria-hidden="true" />
+                      <span>{walk.shortLabel}</span>
+                    </span>
+                    <span className="absolute bottom-2 right-2 px-2 py-0.5 rounded-full bg-white/92 text-ink-primary text-xs font-semibold tabular-nums">
+                      {story.era}
+                    </span>
+                  </div>
+                )}
+
+                <div className="p-3.5 flex-1 flex flex-col gap-2.5">
+                  <h3 className="text-base font-bold text-ink-primary leading-snug">
+                    {story.title}
+                  </h3>
+
+                  {/* Verified "Look for this today" pavement clue */}
+                  <div className="rounded-xl bg-[#EEF4F0] border border-[#3E5C45]/35 p-2.5 space-y-1 flex-1">
+                    <span className="inline-flex items-center gap-1 text-xs font-bold uppercase tracking-wide text-[#2B593F]">
+                      <Eye className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                      <span>Look for this today</span>
+                    </span>
+                    <p className="text-xs text-[#1F3A26] leading-relaxed">{story.spotToday}</p>
+                  </div>
+
+                  <div className="flex flex-wrap items-center gap-2 pt-1">
+                    <button
+                      type="button"
+                      onClick={() => onOpenStory(story.id, ALL_STORY_IDS)}
+                      className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 min-h-[44px] rounded-xl bg-potteries-brick text-white hover:bg-potteries-brick-hover text-xs font-semibold transition-colors cursor-pointer"
+                    >
+                      <BookOpen className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                      <span>Read the story</span>
+                    </button>
+                    {onShowOnMap && (
+                      <button
+                        type="button"
+                        onClick={() => onShowOnMap(story.landmarkId)}
+                        aria-label={`Show ${story.title} on Map`}
+                        className="inline-flex items-center justify-center gap-1 px-3 py-2 min-h-[44px] rounded-xl bg-paper-bg text-[#1F4E5F] border border-control-border hover:bg-surface-muted text-xs font-semibold transition-colors cursor-pointer"
+                      >
+                        <MapPin className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                        <span>Map</span>
+                      </button>
+                    )}
+                  </div>
+                </div>
+              </article>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+  );
+}

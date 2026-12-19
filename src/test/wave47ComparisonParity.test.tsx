@@ -258,7 +258,7 @@ describe('Wave 47 — Before/After Comparison Viewer Parity & Wave 36–38 Cover
     }
   });
 
-  it('renders tour.shortTitle dynamically in ExploreTab Walk Passport including for a 3rd guided tour', () => {
+  it('renders tour.shortTitle dynamically in ExploreTab Walk Passport including for a 3rd guided tour', async () => {
     const spy = vi.spyOn(walkPassportModule, 'useWalkPassport').mockReturnValue({
       spottedIds: new Set(['962-leek-road']),
       isSpotted: () => false,
@@ -317,6 +317,7 @@ describe('Wave 47 — Before/After Comparison Viewer Parity & Wave 36–38 Cover
           onOpenStory={vi.fn()}
         />
       );
+      fireEvent.click(await screen.findByTestId('trails-passport-toggle'));
       expect(screen.getByText('Chronological Era')).toBeTruthy();
       expect(screen.getByText('Mining & Rail')).toBeTruthy();
       expect(screen.getByText('Canal Heritage')).toBeTruthy();

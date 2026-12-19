@@ -58,11 +58,11 @@ describe('Wave 10 — Workstream 1: Overview Hero Spread & Slim HouseSubNav', ()
       />
     );
 
-    const subTablist = screen.getByRole('tablist', { name: /Our House/i });
-    expect(within(subTablist).getAllByRole('tab')).toHaveLength(6);
+    const subTablist = screen.getByRole('tablist', { name: /962 & Archive/i });
+    expect(within(subTablist).getAllByRole('tab')).toHaveLength(8);
     expect(screen.getByRole('button', { name: 'Print Dossier' })).toBeTruthy();
 
-    const brandLabel = screen.getByText('962 Leek Road');
+    const brandLabel = screen.getByText('962 & Archive');
     expect(brandLabel.tagName).toBe('SPAN');
   });
 });
@@ -112,7 +112,7 @@ describe('Wave 10 — Workstreams 2 & 3: Editorial Type Scale, GPU Motion & Read
     expect(container.innerHTML).toContain('group-open:rotate-180');
   });
 
-  it('removes broad transition-all from ExploreTab and GalleryView and converts ExploreTab eyebrows to spans', () => {
+  it('removes broad transition-all from ExploreTab and GalleryView and converts ExploreTab eyebrows to spans', async () => {
     const { container: exploreContainer } = render(
       <ExploreTab
         onSelectTab={vi.fn()}
@@ -122,6 +122,7 @@ describe('Wave 10 — Workstreams 2 & 3: Editorial Type Scale, GPU Motion & Read
       />
     );
     expect(exploreContainer.innerHTML).not.toContain('transition-all');
+    fireEvent.click(await screen.findByTestId('trails-passport-toggle'));
     const passportLabel = screen.getByText('Explorer Passport');
     expect(passportLabel.tagName.toLowerCase()).toBe('span');
 

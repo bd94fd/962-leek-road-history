@@ -130,6 +130,7 @@ describe('Wave 24 — Sync #6 historical accuracy, storytelling reconciliation &
       />
     );
 
+    await user.click(await screen.findByTestId('trails-passport-toggle'));
     const guidedTourBadge = screen.getByRole('button', { name: /Open Guided Era Tour/i });
     await user.click(guidedTourBadge);
     expect(onStartGuidedWalk).toHaveBeenCalledWith('chronological-era');
@@ -282,6 +283,7 @@ describe('Wave 24 — Sync #6 historical accuracy, storytelling reconciliation &
     // Multi-pair comparison buttons rendered in TimelineTab for 962-leek-road
     const onJumpToCompare = vi.fn();
     render(<TimelineTab onJumpToCompare={onJumpToCompare} />);
+    await user.click(screen.getByTestId('timeline-full-chronology-btn'));
     const terraceEvent = TIMELINE.find((ev) => ev.landmarkId === '962-leek-road');
     expect(terraceEvent).toBeDefined();
     const timelineEvent = screen.getAllByText(terraceEvent?.title ?? '')[0].closest('article');

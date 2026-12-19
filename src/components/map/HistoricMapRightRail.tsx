@@ -718,7 +718,7 @@ export function HistoricMapRightRail({
                         className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 min-h-[48px] rounded-xl bg-potteries-brick text-white hover:bg-potteries-brick-hover text-xs font-semibold cursor-pointer shadow-card"
                       >
                         <BookOpen className="w-4 h-4 shrink-0" aria-hidden="true" />
-                        <span>Read &amp; Listen</span>
+                        <span>Read the story</span>
                       </button>
                     )}
                     {activeTrailStopIndex >= 0 && activeTrailStories.length > 1 && (

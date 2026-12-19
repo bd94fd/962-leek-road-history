@@ -160,6 +160,8 @@ describe('HistoricMapTab component — core controls & inspector', () => {
     const onJumpToGallery = vi.fn();
 
     render(<HistoricMapTab onSelectImage={onSelectImage} onJumpToGallery={onJumpToGallery} />);
+    const moreToolsBtn = screen.queryByRole('button', { name: /More map tools/i });
+    if (moreToolsBtn?.getAttribute('aria-expanded') === 'false') fireEvent.click(moreToolsBtn);
 
     expect(
       screen.getByRole('heading', {
@@ -282,6 +284,8 @@ describe('HistoricMapTab component — core controls & inspector', () => {
     const onSelectImage = vi.fn();
 
     render(<HistoricMapTab onSelectImage={onSelectImage} />);
+    const moreToolsBtn = screen.queryByRole('button', { name: /More map tools/i });
+    if (moreToolsBtn?.getAttribute('aria-expanded') === 'false') fireEvent.click(moreToolsBtn);
 
     // Open Layers & Filters popover to verify opacity presets and 2026 MRA plate buttons
     await user.click(screen.getByRole('button', { name: /Layers & Filters/i }));
@@ -324,6 +328,8 @@ describe('HistoricMapTab component — core controls & inspector', () => {
     const onSelectImage = vi.fn();
 
     render(<HistoricMapTab onSelectImage={onSelectImage} />);
+    const moreToolsBtn = screen.queryByRole('button', { name: /More map tools/i });
+    if (moreToolsBtn?.getAttribute('aria-expanded') === 'false') fireEvent.click(moreToolsBtn);
 
     const inspector = screen.getByRole('complementary', {
       name: 'Selected map landmark details',
@@ -425,6 +431,7 @@ describe('HistoricMapTab component — core controls & inspector', () => {
       });
 
       setViewMock.mockClear();
+      await user.click(screen.getByRole('button', { name: /More map tools/i }));
       await user.click(screen.getByRole('button', { name: 'Center on 962' }));
       expect(setViewMock).toHaveBeenCalledWith(
         [CORRIDOR_CENTER.lat, CORRIDOR_CENTER.lon],
@@ -445,6 +452,8 @@ describe('HistoricMapTab component — core controls & inspector', () => {
   it('updates only previously-selected and newly-selected markers in place without calling L.marker again', async () => {
     const user = userEvent.setup();
     render(<HistoricMapTab onSelectImage={vi.fn()} />);
+    const moreToolsBtn = screen.queryByRole('button', { name: /More map tools/i });
+    if (moreToolsBtn?.getAttribute('aria-expanded') === 'false') fireEvent.click(moreToolsBtn);
 
     expect(markerInstances).toHaveLength(MAP_LANDMARKS.length);
     const initialMarkerCalls = markerMock.mock.calls.length;
@@ -485,6 +494,8 @@ describe('HistoricMapTab component — core controls & inspector', () => {
   it('surfaces deduplicated tileerror warnings for base, NLS historic, and BGS WMS layers and dismisses cleanly', async () => {
     const user = userEvent.setup();
     render(<HistoricMapTab onSelectImage={vi.fn()} />);
+    const moreToolsBtn = screen.queryByRole('button', { name: /More map tools/i });
+    if (moreToolsBtn?.getAttribute('aria-expanded') === 'false') fireEvent.click(moreToolsBtn);
 
     // Enable BGS Bedrock WMS overlay inside Layers & Filters > Research & GIS Tools so a WMS layer is mounted
     await user.click(screen.getByRole('button', { name: /Layers & Filters/i }));
@@ -530,6 +541,8 @@ describe('HistoricMapTab component — core controls & inspector', () => {
   it('updates the inspector and switches out of the Guided Era Tour rail when a Leaflet marker is clicked directly', async () => {
     const user = userEvent.setup();
     render(<HistoricMapTab onSelectImage={vi.fn()} />);
+    const moreToolsBtn = screen.queryByRole('button', { name: /More map tools/i });
+    if (moreToolsBtn?.getAttribute('aria-expanded') === 'false') fireEvent.click(moreToolsBtn);
 
     // Enter Guided Era Tour mode first (docked rail switches from landmark inspector to tour panel)
     await user.click(screen.getByRole('button', { name: 'Guided Era Tour' }));
@@ -557,6 +570,8 @@ describe('HistoricMapTab component — core controls & inspector', () => {
   it('detaches the historic tile layer at 0% opacity, avoids creating new historic layers while hidden, suppresses stale tileerrors, and reattaches above 0%', async () => {
     const user = userEvent.setup();
     render(<HistoricMapTab onSelectImage={vi.fn()} />);
+    const moreToolsBtn = screen.queryByRole('button', { name: /More map tools/i });
+    if (moreToolsBtn?.getAttribute('aria-expanded') === 'false') fireEvent.click(moreToolsBtn);
 
     const initialHistoricLayer = tileLayerInstances[1];
     const savedCallbacks = [...(initialHistoricLayer.handlers.tileerror ?? [])];

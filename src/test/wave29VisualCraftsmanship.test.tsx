@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { cleanup, render, screen, waitFor, within } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import ExploreTab from '../components/ExploreTab';
@@ -68,6 +68,10 @@ describe('Wave 29 — Visual Craftsmanship Rollout', () => {
 
   it('bounds Timeline sticky rail height, compacts desktop map frame to 248px, and uses HorizontalScrollStrip for Key Era Plates', () => {
     const { container } = render(<TimelineTab />);
+    const fullBtn = container.querySelector(
+      '[data-testid="timeline-full-chronology-btn"]'
+    ) as HTMLButtonElement | null;
+    if (fullBtn) fireEvent.click(fullBtn);
 
     const aside = container.querySelector('aside') as HTMLElement;
     expect(aside).toBeTruthy();
@@ -92,6 +96,7 @@ describe('Wave 29 — Visual Craftsmanship Rollout', () => {
     const user = userEvent.setup();
     render(<HistoricMapTab onSelectImage={vi.fn()} />);
 
+    await user.click(screen.getByRole('button', { name: /More map tools/i }));
     await user.click(screen.getByRole('button', { name: 'Guided Era Tour' }));
 
     const tourAside = screen.getByRole('complementary', { name: 'Guided Era Tour' });
@@ -276,15 +281,18 @@ describe('Wave 29 — Visual Craftsmanship Rollout', () => {
       />
     );
 
-    // First story card (standard photo ratio) renders full-bleed object-cover without archival matte
+    // Standard photographic story cards render full-bleed object-cover without archival matte
     const storyCards = await waitFor(() => {
       const cards = [...container.querySelectorAll('article')];
       expect(cards.length).toBeGreaterThan(0);
       return cards;
     });
-    const firstCardImg = storyCards[0].querySelector('img');
-    expect(firstCardImg?.className).toContain('object-cover');
-    expect(firstCardImg?.className).not.toContain('object-contain');
+    const coverCardImg = storyCards
+      .map((card) => card.querySelector('[data-explore-media-mode="cover"] img'))
+      .find(Boolean);
+    expect(coverCardImg).toBeTruthy();
+    expect(coverCardImg?.className).toContain('object-cover');
+    expect(coverCardImg?.className).not.toContain('object-contain');
 
     // 1962 Bucknall & Northwood station panoramic photo (640x337) renders uncropped on archival matte in its story card
     const stationImg = container.querySelector(

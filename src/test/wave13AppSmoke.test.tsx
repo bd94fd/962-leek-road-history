@@ -74,7 +74,7 @@ describe('Wave 13 App-level shell smoke tests', () => {
     ).toBeTruthy();
     const houseTablist = await screen.findByRole(
       'tablist',
-      { name: 'Our House sections' },
+      { name: '962 & Archive sections' },
       { timeout: 5000 }
     );
     expect(
@@ -88,6 +88,7 @@ describe('Wave 13 App-level shell smoke tests', () => {
     const user = userEvent.setup();
     render(<App />);
 
+    await user.click(await screen.findByTestId('trails-passport-toggle'));
     const walkButtons = await screen.findAllByRole('button', { name: /Walk on Map/i });
     expect(walkButtons.length).toBeGreaterThan(0);
     await user.click(walkButtons[0]);
@@ -163,6 +164,7 @@ describe('Wave 13 App-level shell smoke tests', () => {
 
     try {
       render(<App />);
+      await user.click(await screen.findByTestId('trails-passport-toggle'));
       const moreBtns = await screen.findAllByRole('button', {
         name: /More actions for/i,
       });

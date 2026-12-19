@@ -74,9 +74,9 @@ const SILENT_WAV_DATA_URI =
 export function buildStorySpeechSegments(story: EnrichedLocalStory): string[] {
   return [
     story.title,
+    `Quick fact: ${story.didYouKnow}`,
+    `Look for this today: ${story.spotToday}`,
     ...story.paragraphs,
-    `Spot it on your walk: ${story.spotToday}`,
-    `Did you know? ${story.didYouKnow}`,
   ];
 }
 

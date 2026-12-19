@@ -1,4 +1,5 @@
 import {
+  BookOpen,
   Check,
   ChevronDown,
   ChevronLeft,
@@ -12,7 +13,9 @@ import {
   Pause,
   Play,
   Repeat,
+  Share2,
   Stamp,
+  Users,
   Volume2,
   X,
 } from 'lucide-react';
@@ -27,19 +30,23 @@ import {
 import { findComparisonIdsForLandmark, getComparisonPairLabel } from '../data/comparisonPairsIndex';
 import { resolveEvidenceItems } from '../data/evidenceLinks';
 import { GALLERY_BY_FILE } from '../data/galleryData';
+import { findGlossaryTermsInText } from '../data/localGlossary';
 import {
   ENRICHED_LOCAL_STORIES,
   type EnrichedLocalStory,
   getAdventureById,
   type WalkingAdventureId,
 } from '../data/localStories';
-import type { GalleryItem } from '../data/types';
+import { RESIDENTS } from '../data/residentsData';
+import type { GalleryItem, ResidentRecord } from '../data/types';
 import { useBodyScrollLock } from '../hooks/useBodyScrollLock';
+import { copyTextToClipboard } from '../utils/citationFormat';
 import { shouldUseArchivalMatte } from '../utils/mediaFraming';
 import { DESKTOP_MODAL_RADIUS_CLASS } from '../utils/overlayPrimitives';
 import { useWalkPassport } from '../utils/walkPassport';
 import { CitationList } from './CitationList';
 import { HorizontalScrollStrip } from './HorizontalScrollStrip';
+import { InlineThenNowCompare } from './InlineThenNowCompare';
 import { ResponsivePicture } from './ResponsivePicture';
 
 function formatExtraPhotoCaption(date: string, caption: string): string {
@@ -57,6 +64,38 @@ function formatExtraPhotoCaption(date: string, caption: string): string {
 const ENRICHED_STORY_BY_ID = new Map<string, EnrichedLocalStory>(
   ENRICHED_LOCAL_STORIES.map((entry) => [entry.id, entry])
 );
+
+const STORY_RESIDENT_KEYWORDS: Record<string, readonly string[]> = {
+  'coal-miners-under-bucknall': ['miner', 'collier', 'coal', 'pit'],
+  'steam-trains-down-the-road': ['rail', 'engine', 'guard', 'driver', 'clerk', 'carter'],
+  'glowing-steel-ivy-house-foundry': ['iron', 'moulder', 'foundry', 'smith', 'engineer', 'fitter'],
+  'waterwheel-flint-mill': ['potter', 'miller', 'flint', 'crusher', 'clay', 'kiln'],
+  'narrowboats-caldon-canal': ['boat', 'canal', 'wharf', 'carter', 'labourer'],
+  'turnpike-road-and-buses': ['driver', 'carrier', 'grocer', 'shop', 'keeper', 'post'],
+};
+
+function selectVerifiedResidentsForStory(story: EnrichedLocalStory): readonly ResidentRecord[] {
+  const keywords = STORY_RESIDENT_KEYWORDS[story.id] ?? [];
+  const matched: ResidentRecord[] = [];
+  if (keywords.length > 0) {
+    for (const resident of RESIDENTS) {
+      const haystack = `${resident.tradeOrRole} ${resident.biography}`.toLowerCase();
+      if (keywords.some((kw) => haystack.includes(kw))) {
+        matched.push(resident);
+      }
+      if (matched.length >= 2) break;
+    }
+  }
+  if (matched.length < 2) {
+    for (const resident of RESIDENTS) {
+      if (!matched.includes(resident)) {
+        matched.push(resident);
+      }
+      if (matched.length >= 2) break;
+    }
+  }
+  return matched;
+}
 
 interface StoryReaderModalProps {
   story?: EnrichedLocalStory;
@@ -211,6 +250,72 @@ function StoryReaderModalInner({
   }, [audioTour]);
 
   const [sourcesExpanded, setSourcesExpanded] = useState(false);
+  const [shareStatus, setShareStatus] = useState<string | null>(null);
+  const [activeGlossaryTerm, setActiveGlossaryTerm] = useState<string | null>(null);
+  const sourcesDetailsRef = useRef<HTMLDetailsElement | null>(null);
+
+  const comparisonPairIds = useMemo(
+    () => findComparisonIdsForLandmark(story.landmarkId),
+    [story.landmarkId]
+  );
+
+  const glossaryMatches = useMemo(() => {
+    const combinedText = [
+      story.title,
+      story.hook,
+      ...story.paragraphs,
+      story.spotToday,
+      story.didYouKnow,
+    ].join(' ');
+    return findGlossaryTermsInText(combinedText);
+  }, [story]);
+
+  const storyResidents = useMemo(() => selectVerifiedResidentsForStory(story), [story]);
+
+  useEffect(() => {
+    if (!story.id) return;
+    setActiveGlossaryTerm(null);
+    setShareStatus(null);
+  }, [story.id]);
+
+  const handleShareStory = useCallback(async () => {
+    const shareUrl =
+      typeof window !== 'undefined'
+        ? `${window.location.origin}${window.location.pathname}#tab=explore&story=${encodeURIComponent(story.id)}`
+        : `#tab=explore&story=${encodeURIComponent(story.id)}`;
+    if (typeof navigator !== 'undefined' && typeof navigator.share === 'function') {
+      try {
+        await navigator.share({
+          title: `${story.title} — 962 Leek Road & Bucknall History`,
+          text: story.hook,
+          url: shareUrl,
+        });
+        setShareStatus('Story shared');
+        return;
+      } catch (err) {
+        if (err instanceof DOMException && err.name === 'AbortError') {
+          return;
+        }
+      }
+    }
+    const copied = await copyTextToClipboard(shareUrl);
+    setShareStatus(copied ? 'Story link copied' : 'Copy link from address bar');
+  }, [story.hook, story.id, story.title]);
+
+  useEffect(() => {
+    if (!shareStatus || typeof window === 'undefined') return;
+    const timer = window.setTimeout(() => setShareStatus(null), 2600);
+    return () => window.clearTimeout(timer);
+  }, [shareStatus]);
+
+  const handleJumpToSources = useCallback(() => {
+    setSourcesExpanded(true);
+    const detailsEl = sourcesDetailsRef.current;
+    if (detailsEl) {
+      detailsEl.open = true;
+      detailsEl.scrollIntoView?.({ behavior: 'smooth', block: 'nearest' });
+    }
+  }, []);
 
   const heroGalleryItem = GALLERY_BY_FILE.get(story.heroImageFile) ?? null;
 
@@ -297,8 +402,8 @@ function StoryReaderModalInner({
     });
   }, [isPlaying, currentSegmentIndex]);
 
-  const spotItSegmentIndex = story.paragraphs.length + 1;
-  const didYouKnowSegmentIndex = story.paragraphs.length + 2;
+  const didYouKnowSegmentIndex = 1;
+  const spotItSegmentIndex = 2;
   const isSpotItActive = isPlaying && currentSegmentIndex === spotItSegmentIndex;
   const isDidYouKnowActive = isPlaying && currentSegmentIndex === didYouKnowSegmentIndex;
 
@@ -346,7 +451,21 @@ function StoryReaderModalInner({
               </p>
             </div>
 
-            <div className="flex items-center gap-2 shrink-0">
+            <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+              <button
+                type="button"
+                onClick={() => void handleShareStory()}
+                aria-label={`Share story: ${story.title}`}
+                className="inline-flex items-center gap-1.5 px-3 py-2 min-h-[44px] sm:min-h-[40px] rounded-full bg-surface-muted text-ink-primary hover:bg-white border border-control-border text-xs font-semibold transition-colors cursor-pointer"
+              >
+                {shareStatus ? (
+                  <Check className="w-3.5 h-3.5 shrink-0 text-[#3E5C45]" aria-hidden="true" />
+                ) : (
+                  <Share2 className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                )}
+                <span className="hidden sm:inline">{shareStatus ? 'Copied' : 'Share'}</span>
+              </button>
+
               <button
                 type="button"
                 onClick={() => {
@@ -385,9 +504,11 @@ function StoryReaderModalInner({
           </div>
         </header>
 
-        {/* Visually hidden polite announcer for stop changes */}
+        {/* Visually hidden polite announcer for stop changes and share status */}
         <div role="status" aria-live="polite" className="sr-only">
-          Stop {safeIndex + 1} of {stories.length}: {story.title}
+          {shareStatus
+            ? `${shareStatus}: ${story.title}`
+            : `Stop ${safeIndex + 1} of ${stories.length}: ${story.title}`}
         </div>
 
         {/* Scrollable Illustrated Story Body */}
@@ -480,7 +601,7 @@ function StoryReaderModalInner({
                         <button
                           type="button"
                           onClick={() => onSelectImage(heroGalleryItem, storyPhotos)}
-                          className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[36px] rounded-full bg-ink-primary text-white hover:bg-potteries-brick text-xs font-medium transition-colors cursor-pointer"
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[44px] sm:min-h-[36px] rounded-full bg-ink-primary text-white hover:bg-potteries-brick text-xs font-medium transition-colors cursor-pointer"
                         >
                           <Expand className="w-3.5 h-3.5" aria-hidden="true" />
                           <span>Tap to zoom</span>
@@ -507,14 +628,22 @@ function StoryReaderModalInner({
               <p className="font-serif italic font-normal text-base sm:text-lg text-ink-secondary leading-relaxed">
                 {story.hook}
               </p>
-              {(() => {
-                const comparisonPairIds = findComparisonIdsForLandmark(story.landmarkId);
-                if (!onJumpToCompare || comparisonPairIds.length === 0) return null;
-                const hasMultiple = comparisonPairIds.length > 1;
-                return (
+              <div className="flex flex-wrap items-center gap-2 pt-1">
+                <button
+                  type="button"
+                  onClick={handleJumpToSources}
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[44px] sm:min-h-[36px] rounded-full bg-surface-muted text-ink-secondary hover:text-ink-primary hover:bg-white border border-control-border text-xs font-semibold transition-colors cursor-pointer"
+                >
+                  <BookOpen
+                    className="w-3.5 h-3.5 shrink-0 text-potteries-brick"
+                    aria-hidden="true"
+                  />
+                  <span>{story.sourceIds.length} verified sources</span>
+                </button>
+                {onJumpToCompare && comparisonPairIds.length > 0 && (
                   <div
                     data-testid="story-reader-compare-actions"
-                    className="flex flex-wrap items-center gap-2 pt-1"
+                    className="flex flex-wrap items-center gap-2"
                   >
                     {comparisonPairIds.map((pairId) => (
                       <button
@@ -525,15 +654,15 @@ function StoryReaderModalInner({
                       >
                         <Columns2 className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                         <span>
-                          {hasMultiple
+                          {comparisonPairIds.length > 1
                             ? `Compare: ${getComparisonPairLabel(pairId)}`
                             : 'Compare Then & Now'}
                         </span>
                       </button>
                     ))}
                   </div>
-                );
-              })()}
+                )}
+              </div>
             </div>
 
             {/* "Listen Together" Read-Aloud Audio Player */}
@@ -606,7 +735,7 @@ function StoryReaderModalInner({
                       <button
                         type="button"
                         onClick={() => audioTour.playStory(story, queueIds, currentSegmentIndex)}
-                        className="inline-flex items-center gap-1 px-3 py-1.5 min-h-[36px] rounded-full bg-potteries-brick text-white font-semibold hover:bg-potteries-brick-hover transition-colors cursor-pointer shrink-0"
+                        className="inline-flex items-center gap-1 px-3 py-1.5 min-h-[44px] sm:min-h-[36px] rounded-full bg-potteries-brick text-white font-semibold hover:bg-potteries-brick-hover transition-colors cursor-pointer shrink-0"
                       >
                         Retry
                       </button>
@@ -651,52 +780,32 @@ function StoryReaderModalInner({
               )}
             </section>
 
-            {/* Read-Aloud Story Paragraphs */}
-            <div className="space-y-3 text-[16.5px] sm:text-[17px] leading-[1.72] text-[#2B2723]">
-              {story.paragraphs.map((paragraph, idx) => {
-                const segIdx = idx + 1;
-                const isActiveSegment =
-                  (isPlaying || Boolean(speechError)) && currentSegmentIndex === segIdx;
-                return (
-                  <div
-                    key={paragraph}
-                    ref={(el) => {
-                      segmentRefs.current[segIdx] = el;
-                    }}
-                    aria-current={isActiveSegment ? 'true' : undefined}
-                    data-active-segment={isActiveSegment ? 'true' : undefined}
-                    className={`flex items-start gap-2.5 rounded-r-xl border-l-4 transition-[background-color,border-color] duration-200 ${
-                      isActiveSegment
-                        ? 'border-[#1F5E5B] bg-[#1F5E5B]/8 pl-3.5 pr-2.5 py-2 text-ink-primary'
-                        : 'border-transparent pl-0 py-0.5'
-                    }`}
-                  >
-                    <p className="flex-1 min-w-0 m-0">{paragraph}</p>
-                    {speechAvailable && (
-                      <button
-                        type="button"
-                        onClick={() => audioTour.playStory(story, queueIds, segIdx)}
-                        aria-label={`Read aloud from paragraph ${idx + 1}`}
-                        title={`Listen from paragraph ${idx + 1}`}
-                        className={`shrink-0 mt-0.5 inline-flex items-center justify-center w-9 h-9 rounded-full border transition-colors cursor-pointer ${
-                          isActiveSegment
-                            ? 'bg-[#1F5E5B] text-white border-[#1F5E5B]'
-                            : 'bg-surface-muted text-[#1F5E5B] border-control-border hover:bg-[#1F5E5B] hover:text-white'
-                        }`}
-                      >
-                        <Volume2 className="w-4 h-4" aria-hidden="true" />
-                      </button>
-                    )}
-                  </div>
-                );
-              })}
-            </div>
+            {/* Quick Fact · Show a Kid Callout (above paragraph 1 for immediate family sharing) */}
+            <section
+              ref={(el) => {
+                segmentRefs.current[didYouKnowSegmentIndex] = el;
+              }}
+              aria-current={isDidYouKnowActive ? 'true' : undefined}
+              data-active-segment={isDidYouKnowActive ? 'true' : undefined}
+              className={`rounded-2xl bg-[#FDF3E7] border p-4 sm:p-5 space-y-1.5 transition-[border-color,box-shadow] duration-200 ${
+                isDidYouKnowActive
+                  ? 'border-[#E7D09D] border-l-4 border-l-potteries-brick ring-2 ring-potteries-brick/20'
+                  : 'border-[#E7D09D]'
+              }`}
+            >
+              <div className="flex items-center gap-2 text-[#7A5714]">
+                <Lightbulb className="w-4 h-4 shrink-0" aria-hidden="true" />
+                <h3 className="text-micro-label font-sans">Quick Fact · Show a Kid</h3>
+              </div>
+              <p className="text-copy-secondary text-[#3A2B12]">{story.didYouKnow}</p>
+            </section>
 
-            {/* Interactive "Spot It on Your Walk" Ink-Stamp Card (Forest Moss) */}
+            {/* Interactive "Look for this today" Ink-Stamp Card (above paragraph 1) */}
             <section
               ref={(el) => {
                 segmentRefs.current[spotItSegmentIndex] = el;
               }}
+              aria-current={isSpotItActive ? 'true' : undefined}
               data-active-segment={isSpotItActive ? 'true' : undefined}
               aria-labelledby="spot-it-heading"
               className={`rounded-2xl bg-[#EEF4F0] border-2 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center gap-4 shadow-card transition-[border-color,box-shadow] duration-200 ${
@@ -709,7 +818,7 @@ function StoryReaderModalInner({
                 <div className="flex items-center gap-2 text-[#3E5C45]">
                   <Compass className="w-4 h-4 shrink-0" aria-hidden="true" />
                   <h3 id="spot-it-heading" className="text-micro-label font-sans">
-                    What to spot today · Spot it on your walk
+                    Look for this today · Spot it on your walk
                   </h3>
                 </div>
                 <p className="text-copy-secondary text-[#1F3A26]">{story.spotToday}</p>
@@ -739,24 +848,152 @@ function StoryReaderModalInner({
               </button>
             </section>
 
-            {/* Did You Know Callout */}
-            <section
-              ref={(el) => {
-                segmentRefs.current[didYouKnowSegmentIndex] = el;
-              }}
-              data-active-segment={isDidYouKnowActive ? 'true' : undefined}
-              className={`rounded-2xl bg-[#FDF3E7] border p-4 sm:p-5 space-y-1.5 transition-[border-color,box-shadow] duration-200 ${
-                isDidYouKnowActive
-                  ? 'border-[#E7D09D] border-l-4 border-l-potteries-brick ring-2 ring-potteries-brick/20'
-                  : 'border-[#E7D09D]'
-              }`}
-            >
-              <div className="flex items-center gap-2 text-[#7A5714]">
-                <Lightbulb className="w-4 h-4 shrink-0" aria-hidden="true" />
-                <h3 className="text-micro-label font-sans">Did you know?</h3>
-              </div>
-              <p className="text-copy-secondary text-[#3A2B12]">{story.didYouKnow}</p>
-            </section>
+            {/* Read-Aloud Story Paragraphs */}
+            <div className="space-y-3 text-[16.5px] sm:text-[17px] leading-[1.72] text-[#2B2723]">
+              {story.paragraphs.map((paragraph, idx) => {
+                const segIdx = idx + 3;
+                const isActiveSegment =
+                  (isPlaying || Boolean(speechError)) && currentSegmentIndex === segIdx;
+                return (
+                  <div
+                    key={paragraph}
+                    ref={(el) => {
+                      segmentRefs.current[segIdx] = el;
+                    }}
+                    aria-current={isActiveSegment ? 'true' : undefined}
+                    data-active-segment={isActiveSegment ? 'true' : undefined}
+                    className={`flex items-start gap-2.5 rounded-r-xl border-l-4 transition-[background-color,border-color] duration-200 ${
+                      isActiveSegment
+                        ? 'border-[#1F5E5B] bg-[#1F5E5B]/8 pl-3.5 pr-2.5 py-2 text-ink-primary'
+                        : 'border-transparent pl-0 py-0.5'
+                    }`}
+                  >
+                    <p className="flex-1 min-w-0 m-0">{paragraph}</p>
+                    {speechAvailable && (
+                      <button
+                        type="button"
+                        onClick={() => audioTour.playStory(story, queueIds, segIdx)}
+                        aria-label={`Read aloud from paragraph ${idx + 1}`}
+                        title={`Listen from paragraph ${idx + 1}`}
+                        className={`shrink-0 mt-0.5 inline-flex items-center justify-center w-11 h-11 sm:w-9 sm:h-9 rounded-full border transition-colors cursor-pointer ${
+                          isActiveSegment
+                            ? 'bg-[#1F5E5B] text-white border-[#1F5E5B]'
+                            : 'bg-surface-muted text-[#1F5E5B] border-control-border hover:bg-[#1F5E5B] hover:text-white'
+                        }`}
+                      >
+                        <Volume2 className="w-4 h-4" aria-hidden="true" />
+                      </button>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+
+            {/* Inline Finger-Swipe Then & Now Comparison */}
+            {comparisonPairIds.length > 0 && (
+              <InlineThenNowCompare
+                pairId={comparisonPairIds[0]}
+                onOpenFullCompare={onJumpToCompare}
+              />
+            )}
+
+            {/* Factual Census & Directory Snapshot: Who Lived Nearby */}
+            {storyResidents.length > 0 && (
+              <section
+                aria-labelledby="who-lived-here-heading"
+                className="rounded-2xl bg-white border border-border-hairline p-4 sm:p-5 space-y-3 shadow-card"
+              >
+                <div className="flex items-center gap-2 text-[#1F4E5F]">
+                  <Users className="w-4 h-4 shrink-0" aria-hidden="true" />
+                  <h3 id="who-lived-here-heading" className="text-micro-label font-sans">
+                    Who Lived Nearby? · Verified 1891–1932 Census &amp; Directories
+                  </h3>
+                </div>
+                <p className="text-xs text-ink-secondary">
+                  Real neighbours recorded in Trent Terrace along Leek Road in verified census
+                  returns and Kelly&apos;s trade directories:
+                </p>
+                <ul className="space-y-2.5">
+                  {storyResidents.map((resident) => (
+                    <li
+                      key={`${resident.oldNo}-${resident.name}`}
+                      className="rounded-xl bg-paper-bg border border-border-hairline p-3 space-y-1"
+                    >
+                      <div className="flex flex-wrap items-baseline justify-between gap-2">
+                        <span className="text-sm font-semibold text-ink-primary">
+                          {resident.name}
+                        </span>
+                        <span className="text-xs font-semibold text-potteries-brick tabular-nums">
+                          {resident.oldNo}, Trent Terrace · {resident.dates}
+                        </span>
+                      </div>
+                      <p className="text-xs font-medium text-[#1F5E5B]">{resident.tradeOrRole}</p>
+                      <p className="text-xs text-ink-secondary leading-relaxed">
+                        {resident.biography}
+                      </p>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            )}
+
+            {/* Local Words Explained (Potteries & North Staffordshire Glossary) */}
+            {glossaryMatches.length > 0 && (
+              <section
+                aria-labelledby="local-words-heading"
+                className="rounded-2xl bg-surface-muted border border-border-hairline p-4 sm:p-5 space-y-3"
+              >
+                <div className="space-y-0.5">
+                  <h3
+                    id="local-words-heading"
+                    className="text-micro-label text-potteries-brick font-sans"
+                  >
+                    Local Words Explained
+                  </h3>
+                  <p className="text-xs text-ink-secondary">
+                    Tap any Potteries or archive word to read what it means here in Bucknall.
+                  </p>
+                </div>
+                <div className="flex flex-wrap gap-2">
+                  {glossaryMatches.map((entry) => {
+                    const isOpen = activeGlossaryTerm === entry.term;
+                    return (
+                      <button
+                        key={entry.term}
+                        type="button"
+                        aria-expanded={isOpen}
+                        onClick={() =>
+                          setActiveGlossaryTerm((prev) => (prev === entry.term ? null : entry.term))
+                        }
+                        className={`px-3 py-1.5 min-h-[44px] sm:min-h-[40px] rounded-full text-xs font-semibold border transition-colors cursor-pointer ${
+                          isOpen
+                            ? 'bg-[#1F5E5B] text-white border-[#1F5E5B]'
+                            : 'bg-white text-ink-primary border-control-border hover:bg-paper-bg'
+                        }`}
+                      >
+                        {entry.term}
+                      </button>
+                    );
+                  })}
+                </div>
+                {activeGlossaryTerm &&
+                  (() => {
+                    const selected = glossaryMatches.find((e) => e.term === activeGlossaryTerm);
+                    if (!selected) return null;
+                    return (
+                      <section
+                        aria-label={`Meaning of ${selected.term}`}
+                        className="rounded-xl bg-white border border-border-hairline p-3 space-y-1 text-xs"
+                      >
+                        <p className="font-semibold text-ink-primary">{selected.term}</p>
+                        <p className="text-ink-secondary leading-relaxed">
+                          {selected.plainEnglish}
+                        </p>
+                      </section>
+                    );
+                  })()}
+              </section>
+            )}
 
             {/* Extra Archival Photographs Strip */}
             {extraPhotos.length > 0 && (
@@ -825,6 +1062,7 @@ function StoryReaderModalInner({
 
             {/* Quiet Collapsible Archive Sources Footer */}
             <details
+              ref={sourcesDetailsRef}
               className="group pt-4 border-t border-border-hairline text-xs"
               onToggle={(event) => {
                 if (event.currentTarget.open) {
@@ -832,7 +1070,7 @@ function StoryReaderModalInner({
                 }
               }}
             >
-              <summary className="list-none flex items-center justify-between gap-2 text-ink-secondary hover:text-ink-primary font-medium cursor-pointer py-1">
+              <summary className="list-none flex items-center justify-between gap-2 min-h-[44px] text-ink-secondary hover:text-ink-primary font-medium cursor-pointer py-1">
                 <span>Archive sources ({story.sourceIds.length})</span>
                 <ChevronDown
                   className="w-4 h-4 shrink-0 transition-transform duration-200 group-open:rotate-180 motion-reduce:transition-none"

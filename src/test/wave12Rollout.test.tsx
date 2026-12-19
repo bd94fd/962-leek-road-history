@@ -46,6 +46,7 @@ describe('Wave 12 Rollout — UI Ergonomics, Sources, Lightbox, Copy, Search & W
   it('Workstream 1: renders sticky era bar, Detailed/Compact density toggle, collapsed mobile Era Spatial Context, and >= 36px touch targets in TimelineTab', async () => {
     const user = userEvent.setup();
     render(<TimelineTab onSelectImage={vi.fn()} onJumpToMap={vi.fn()} />);
+    await user.click(screen.getByTestId('timeline-full-chronology-btn'));
 
     expect(screen.getByTestId('timeline-sticky-era-bar')).toBeTruthy();
 
@@ -243,6 +244,7 @@ describe('Wave 12 Rollout — UI Ergonomics, Sources, Lightbox, Copy, Search & W
       />
     );
 
+    await user.click(await screen.findByTestId('trails-passport-toggle'));
     await user.click(screen.getByRole('button', { name: /^Reset$/i }));
     expect(screen.getByRole('button', { name: /Confirm reset/i })).toBeTruthy();
     await user.click(screen.getByRole('button', { name: /Confirm reset/i }));
