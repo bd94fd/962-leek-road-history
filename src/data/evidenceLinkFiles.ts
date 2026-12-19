@@ -948,6 +948,23 @@ export const TIMELINE_EVIDENCE: Record<string, readonly string[]> = {
     'pasttrack_1964_bucknall_hospital_gates_38833.jpg',
     'pasttrack_1964_bucknall_hospital_wards_38832.jpg',
   ],
+  '1355-bucknall-inquisition-post-mortem': ['commons_1775_yates_north_staffordshire.jpg'],
+  '1537-hulton-abbey-ministers-accounts-chancery': [
+    'commons_2015_hulton_abbey_foundations_4393311.jpg',
+    'commons_2015_hulton_abbey_stone_blocks_4393327.jpg',
+  ],
+  '1584-bucknall-clergy-succession-pcc-wills': ['commons_2020_st_mary_church_bucknall_6493201.jpg'],
+  '1834-stoke-poor-law-union-sanitary-orders': ['commons_2017_st_mary_church_bucknall_5618065.jpg'],
+  '1842-july-hanley-colliery-stoppages': ['potteries_1880_os_hanley_bucknall_colliery.png'],
+  '1842-aug-hanley-crown-bank-riots': ['potteries_1880_os_hanley_bucknall_colliery.png'],
+  '1842-oct-stafford-special-commission': ['potteries_1880_os_hanley_bucknall_colliery.png'],
+  '1864-potteries-factory-acts-extension': ['potteries_1880_os_hanley_bucknall_colliery.png'],
+  '1893-potteries-lead-poisoning-inquiry': ['potteries_1880_os_hanley_bucknall_colliery.png'],
+  '1919-hanley-milton-omnibus-route-3': ['potteries_1940_os_abbey_hulton.png'],
+  '1932-potteries-silicosis-welfare-regulations': [
+    'potteries_1880_os_hanley_bucknall_colliery.png',
+  ],
+  '1959-leek-road-widening-safety-debate': ['potteries_1940_os_abbey_hulton.png'],
 };
 
 /**

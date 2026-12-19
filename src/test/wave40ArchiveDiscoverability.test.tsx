@@ -271,10 +271,14 @@ describe('Wave 40 — Archive Discoverability & Deep-Link Hardening', () => {
     const targetId = getExcludedHomonymRecordId(targetHomonym.name);
     const { container } = render(<ChecklistTab focusedItemId={targetId} focusRequestNonce={1} />);
 
-    expect(screen.getAllByText(/Lookalike Places \(49\)/i).length).toBeGreaterThan(0);
+    const expectedLookalikeRegex = new RegExp(
+      `Lookalike Places \\(${EXCLUDED_HOMONYMS.length}\\)`,
+      'i'
+    );
+    expect(screen.getAllByText(expectedLookalikeRegex).length).toBeGreaterThan(0);
     expect(screen.getByText(targetHomonym.name)).toBeTruthy();
 
-    const homonymsChip = screen.getByRole('button', { name: /Lookalike Places \(49\)/i });
+    const homonymsChip = screen.getByRole('button', { name: expectedLookalikeRegex });
     await user.click(homonymsChip);
     expect(screen.getByText(targetHomonym.name)).toBeTruthy();
 

@@ -304,6 +304,54 @@
       "location": "DR Congo / Tamil Nadu, India",
       "postcode": "N/A",
       "reason": "International homonyms excluded from Stanley Reservoir (Stanley Pool, Staffordshire Moorlands) Caldon Canal feeder records."
+    },
+    {
+      "name": "London Gazette Issue 20144, p. 2597 (1842 — Lancaster Special Commission at Liverpool)",
+      "location": "Liverpool, Lancashire",
+      "postcode": "N/A",
+      "reason": "Out-of-county 1842 Special Commission notice for Lancashire (sitting at Liverpool), excluded from the Staffordshire Potteries / Stafford Special Commission corpus."
+    },
+    {
+      "name": "TNA HO 45/268 (1842 — Unconfirmed Staffordshire provenance)",
+      "location": "Non-Staffordshire / Unconfirmed",
+      "postcode": "N/A",
+      "reason": "Excluded from 1842 Staffordshire Potteries disturbances bundle because Staffordshire/Hanley provenance is unconfirmed in TNA catalogue metadata."
+    },
+    {
+      "name": "TNA HO 52 Wiltshire Bucknall Estcourt correspondence",
+      "location": "Wiltshire",
+      "postcode": "N/A",
+      "reason": "Surname/place homonym (Thomas Grimston Bucknall Estcourt MP, Wiltshire correspondence), unrelated to Bucknall, Staffordshire."
+    },
+    {
+      "name": "Bucknall, Shropshire (incl. TNA WO 69/14/87)",
+      "location": "Bucknell / Bucknall, Shropshire",
+      "postcode": "N/A",
+      "reason": "Out-of-county Shropshire homonym excluded from Bucknall, Staffordshire military and civil-order registries."
+    },
+    {
+      "name": "Bucknall, Lincolnshire (CCEd locKey=8018, TNA PROB 11/125/318, WO 97/1226/153)",
+      "location": "Bucknall, Lindsey, Lincolnshire",
+      "postcode": "N/A",
+      "reason": "Out-of-county Lincolnshire parish homonym strictly excluded from Diocese of Coventry & Lichfield, PCC probate, and military records for Bucknall, Staffordshire."
+    },
+    {
+      "name": "TNA MH 14/74 (Stoke Damerel, Devon) & MH 12/14023/414 (Kidderminster)",
+      "location": "Devon / Worcestershire",
+      "postcode": "N/A",
+      "reason": "Out-of-county Poor Law homonyms (Stoke Damerel, Devon; Kidderminster Union) excluded from Stoke-upon-Trent 425 Poor Law Union records."
+    },
+    {
+      "name": "TNA PROB 11/334/264 (Himley Hall), E 134/9Chas1/Mich41 & Lancashire DL 1/DL 4 Hulton suits",
+      "location": "South Staffordshire / Lancashire",
+      "postcode": "N/A",
+      "reason": "Out-of-corridor estate and Lancashire Little/Over/Middle Hulton suits excluded from Abbey Hulton and Bucknall, North Staffordshire primary records."
+    },
+    {
+      "name": "TNA WO 69/81/126 (Gloucestershire), MH 55/2711, HO 45/13724 & surname-only periodicals",
+      "location": "National / Out-of-County",
+      "postcode": "N/A",
+      "reason": "Excluded out-of-county military/national health files (WO 69/81/126, MH 55/2711, HO 45/13724), inaccessible URL childrensemploym0008grea, and surname-only periodical hits (collieryguardian1061unse p. 153, collectionsfor1921stafuoft)."
     }
   ],
   "archives": [
@@ -5236,6 +5284,365 @@
         "bfi_1901_congregation_at_hanley_old_church"
       ],
       "transcriptionText": "Documentary BFI Player moving-image citations for Congregation at Hanley Old Church (c.1901) and Stoke-on-Trent City Status Ceremony (1925), retained as documentary source-only records because BFI Player serves only a fallback icon without a film still."
+    },
+    {
+      "id": "w69_track_a_tna_ho_assi_ts_1842_unrest",
+      "recordType": "archive_slot",
+      "repositoryCode": "TNA",
+      "archiveReference": "TNA HO 45/260, HO 45/260a, HO 45/270A, HO 45/431, HO 45/647, HO 41/16–17, ASSI 6/6, TS 11/596–602/1961 (1840–1844)",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "The National Archives, Kew — Home Office Disturbance Papers & Entry Books, Oxford Circuit Special Commission (ASSI 6/6), and Treasury Solicitor Prosecution Files (TS 11/596–602/1961).",
+      "sourceUrl": "https://discovery.nationalarchives.gov.uk/details/r/C764585",
+      "sourceIds": [
+        "tna_ho45_260_staffs_1842_disturbances",
+        "tna_ho45_260a_staffs_1842_chartist_leader",
+        "tna_ho45_270a_staffs_1842_strikes",
+        "tna_ho45_431_staffs_1843_disturbances",
+        "tna_ho45_647_staffs_1844_coal_miners",
+        "tna_ho41_16_disturbance_entry_book_1840_1842",
+        "tna_ho41_17_disturbance_entry_book_1842_1843",
+        "tna_assi6_6_hanley_special_commission_1842",
+        "tna_ts11_596_staffs_riots_1842",
+        "tna_ts11_597_1955_staffs_riots_1842",
+        "tna_ts11_597_1956_staffs_riots_1842",
+        "tna_ts11_598_staffs_riots_1842",
+        "tna_ts11_599_staffs_riots_1842",
+        "tna_ts11_600_staffs_riots_1842",
+        "tna_ts11_601_staffs_riots_1842",
+        "tna_ts11_602_1961_staffs_riots_1842"
+      ],
+      "transcriptionText": "Catalogue-verified TNA Home Office, Assizes, and Treasury Solicitor corpus documenting the 1842 Staffordshire Potteries colliers strike and Hanley Chartist riots, Stafford Special Commission indictments and depositions (ASSI 6/6), Treasury Solicitor briefs (TS 11/596–602/1961), and 1843–1844 coal-miner union and Truck System follow-up (HO 45/431, HO 45/647). Framed strictly as wider Hanley/Shelton/Bucknall coalfield corridor context predating Trent Terrace (c. 1900–1910)."
+    },
+    {
+      "id": "w69_track_a_tna_ho18_mh12_1842_petitions",
+      "recordType": "archive_slot",
+      "repositoryCode": "TNA",
+      "archiveReference": "TNA HO 18/89/62, 90/27, 94/18, 95/22, 95/41, 116/13, 118/18, 129/34, 131/51 & MH 12/11196/302, 317 (1842–1844)",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "The National Archives, Kew — Home Office Criminal Petitions (Stafford Special Assizes Oct 1842) and Poor Law Union correspondence (MH 12/11196).",
+      "sourceUrl": "https://discovery.nationalarchives.gov.uk/details/r/C20039447",
+      "sourceIds": [
+        "tna_ho18_89_62_james_slack_1842",
+        "tna_ho18_90_27_william_spilsbury_1842",
+        "tna_ho18_94_18_jervis_phillips_1842",
+        "tna_ho18_95_22_daniel_steele_1842",
+        "tna_ho18_95_41_joseph_whiston_1842",
+        "tna_ho18_116_13_charles_simpson_1843",
+        "tna_ho18_118_18_joseph_capper_1843_1844",
+        "tna_ho18_129_34_henry_gibson_1844",
+        "tna_ho18_131_51_george_nixon_1844",
+        "tna_mh12_11196_302_stoke_1842_aug",
+        "tna_mh12_11196_317_weale_lowndes_1842_sep"
+      ],
+      "transcriptionText": "Catalogue-verified TNA Home Office criminal petitions for nine October 1842 Stafford Special Assizes convicts from Hanley, Shelton, Stoke, and Lane End — including James Slack (HO 18/89/62, 10 years transportation for setting fire to Earl Granville's Stoke office), William Spilsbury, Jervis Phillips, Daniel Steele, Joseph Whiston, Charles Simpson, Joseph Capper, Henry Gibson, and George Nixon — paired with August–September 1842 Poor Law correspondence (MH 12/11196/302 & 317) on Stoke-upon-Trent distress and Clerk Joseph Lowndes's pauperism reports."
+    },
+    {
+      "id": "w69_track_a_gazette_hansard_1842_1843",
+      "recordType": "archive_slot",
+      "repositoryCode": "HANSARD",
+      "archiveReference": "London Gazette Issue 20129 p. 2211 (13 Aug 1842); HC Deb Vols. 64–68 (Jul 1842–May 1843)",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "The London Gazette (13 Aug 1842 Supplement) and UK Parliament Historic Hansard (Vols. 64, 65, 66, 67, 68).",
+      "sourceUrl": "https://api.parliament.uk/historic-hansard/commons/1842/jul/21/distress-re-assembling-of-parliament",
+      "sourceIds": [
+        "gazette_1842_20129_p2211_royal_proclamation",
+        "hansard_1842_07_01_vol64_c876_potteries_distress",
+        "hansard_1842_07_21_vol65_c433_hanley_collieries",
+        "hansard_1843_02_21_vol66_c1040_tindal_stafford",
+        "hansard_1843_02_28_vol67_c73_ashley_potteries",
+        "hansard_1843_03_28_vol68_c80_stafford_trial",
+        "hansard_1843_05_01_vol68_c1132_special_commission_costs"
+      ],
+      "transcriptionText": "Full-text digitized parliamentary and statutory records: Queen Victoria’s Royal Proclamation of 13 August 1842 (London Gazette Issue 20129 p. 2211, £50 reward against riotous assemblies entering mines, mills, and manufactories) and six House of Commons debates (Jul 1842–May 1843) recording Longton/Potteries distress, strikers stopping every colliery within ten miles of Hanley (encompassing Bucknall), Potteries house-burnings reported by Scriven and Lowndes, Chief Justice Tindal’s Stafford charge, the March 1843 Stafford trial, and £17,500 in Special Commission law charges."
+    },
+    {
+      "id": "w69_track_a_ia_state_trials_cooper_1842",
+      "recordType": "archive_slot",
+      "repositoryCode": "IA",
+      "archiveReference": "State Trials, New Series, Vol. IV (1892), cols. 1249–1318 & App. E; Life of Thomas Cooper (1872), Ch. XVIII, pp. 186–196",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "Internet Archive digitized full-text official State Trials Vol. IV (reportsofstatetr00grea) and Thomas Cooper autobiography (lifethomascoope02coopgoog).",
+      "sourceUrl": "https://archive.org/details/reportsofstatetr00grea",
+      "sourceIds": [
+        "ia_state_trials_ns_vol4_1892_cooper_tindal",
+        "ia_life_of_thomas_cooper_1872_crown_bank"
+      ],
+      "transcriptionText": "Full-text digitized trial and eyewitness records: Reports of State Trials, New Series, Vol. IV (1892) printing The Queen v. Cooper, Ellis, Capper & Richards (March 1843 Stafford trial) and Chief Justice Tindal’s October 1842 Stafford charge, paired with Thomas Cooper’s 1872 eyewitness account (Ch. XVIII, pp. 186–196) of the 14–15 August 1842 Crown Bank Hanley meeting and burning of Lord Granville’s agent’s house."
+    },
+    {
+      "id": "w69_track_b_tna_ho45_potteries_lead_1864_1906",
+      "recordType": "archive_slot",
+      "repositoryCode": "TNA",
+      "archiveReference": "TNA HO 45/7570, HO 45/9851–9853/B12393E, HO 45/9933/B26610, HO 45/9988/X74420, HO 45/10420/R69 (1864–1906)",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "The National Archives, Kew — Home Office Registered Papers on Potteries Factory Acts, special rules, lead poisoning, Lady Inspector appointment, and inquests (catalogue-level leads).",
+      "sourceUrl": "https://discovery.nationalarchives.gov.uk/details/r/C4739974",
+      "sourceIds": [
+        "tna_ho45_7570_potteries_factory_acts_1864_1866",
+        "tna_ho45_9851_b12393e_potteries_lead_vol1",
+        "tna_ho45_9852_b12393e_potteries_lead_vol2",
+        "tna_ho45_9853_b12393e_potteries_lead_vol3",
+        "tna_ho45_9933_b26610_potteries_lady_inspector",
+        "tna_ho45_9988_x74420_potteries_lead_inquests",
+        "tna_ho45_10420_r69_lead_poisoning_return"
+      ],
+      "transcriptionText": "Catalogue-level TNA Kew Home Office leads (1864–1906) documenting the extension of Factory Acts and special rules to Staffordshire potteries (HO 45/7570), three volumes on Potteries lead poisoning (HO 45/9851–9853/B12393E), appointment of a Lady Inspector (HO 45/9933/B26610), lead-poisoning inquests (HO 45/9988/X74420), and 1900–1906 Earthenware and China Works returns (HO 45/10420/R69). Wider Potteries occupational context for Trent Terrace households."
+    },
+    {
+      "id": "w69_track_b_tna_pin12_lab_silicosis_1923_1959",
+      "recordType": "archive_slot",
+      "repositoryCode": "TNA",
+      "archiveReference": "TNA PIN 12/25–26, PIN 12/82, LAB 2/2152/SHW529084 (8, 28, 31), LAB 62/36, LAB 14/270, 1014, 577, 653 (1923–1959)",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "The National Archives, Kew — Ministry of Pensions & National Insurance (PIN 12) and Ministry of Labour (LAB 2, LAB 62, LAB 14) pottery silicosis and health/welfare files (catalogue-level leads).",
+      "sourceUrl": "https://discovery.nationalarchives.gov.uk/details/r/C2021138",
+      "sourceIds": [
+        "tna_pin12_25_diseases_pottery_workers",
+        "tna_pin12_26_silicosis_committee_pottery",
+        "tna_pin12_82_silicosis_medical_scheme_pottery",
+        "tna_lab2_2152_shw529084_8_silicosis_draft_1930",
+        "tna_lab2_2152_shw529084_28_bpmf_silicosis_1931",
+        "tna_lab2_2152_shw529084_31_silicosis_agreement_1932",
+        "tna_lab62_36_silicosis_pottery_1942_1943",
+        "tna_lab14_270_draft_pottery_welfare_1938_1947",
+        "tna_lab14_1014_pottery_welfare_inquiry_1949",
+        "tna_lab14_577_pottery_jsc_1954_1959",
+        "tna_lab14_653_pottery_pilot_survey_1956_1958"
+      ],
+      "transcriptionText": "Catalogue-level TNA Kew leads (1923–1959) tracing pottery silicosis compensation committees (PIN 12/25–26), the Silicosis and Asbestosis Medical Arrangements Scheme (PIN 12/82), 1930–1932 employer/operative conferences on draft silicosis regulations (LAB 2/2152/SHW529084/8, 28, 31), wartime silicosis reports (LAB 62/36), the 1946–1949 draft Pottery Health and Welfare Special Regulations and Public Inquiry (LAB 14/270, LAB 14/1014), and 1954–1959 Joint Standing Committee and Industrial Health Advisory Committee pilot survey files (LAB 14/577, LAB 14/653)."
+    },
+    {
+      "id": "w69_track_b_sca_sd4842_silicosis_registers",
+      "recordType": "archive_slot",
+      "repositoryCode": "SCA",
+      "archiveReference": "Stoke-on-Trent City Archives SD4842/1/61 (1930s–1940s)",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "Stoke-on-Trent City Archives (via TNA Discovery) — Bundle of pottery workers registers under the Silicosis and Asbestosis (Medical Arrangements) Scheme (catalogue-level lead).",
+      "sourceUrl": "https://discovery.nationalarchives.gov.uk/details/r/571f75c4-bad1-4bea-aade-29bd7d98c94e",
+      "sourceIds": [
+        "sca_sd4842_1_61_pottery_silicosis_registers"
+      ],
+      "transcriptionText": "Catalogue-level local archive lead at Stoke-on-Trent City Archives (SD4842/1/61): bundle of 1930s–1940s pottery workers medical examination registers kept under the Silicosis and Asbestosis (Medical Arrangements) Scheme."
+    },
+    {
+      "id": "w69_track_b_wellcome_potteries_health_reports_1843_1899",
+      "recordType": "archive_slot",
+      "repositoryCode": "WELLCOME",
+      "archiveReference": "Wellcome qf2g94xt (1843), ue2au54w (1863–1864), x8jwujfw (1864), yb4b65uj (1892), px3u7h7w / C.7240 (1893), tfgdgda4 (1899)",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "Wellcome Collection full-text digitized parliamentary inquiries and occupational medicine monographs (Scriven, Boothroyd, Arlidge, Potteries Committee C.7240, Burton).",
+      "sourceUrl": "https://wellcomecollection.org/works/px3u7h7w",
+      "sourceIds": [
+        "wellcome_qf2g94xt_1843_childrens_employment",
+        "wellcome_ue2au54w_1863_childrens_employment",
+        "wellcome_x8jwujfw_1864_arlidge_stoke_mortality",
+        "wellcome_yb4b65uj_1892_arlidge_occupations",
+        "wellcome_px3u7h7w_1893_potteries_inquiry_c7240",
+        "wellcome_tfgdgda4_1899_burton_lead_pottery"
+      ],
+      "transcriptionText": "Full-text digitized Wellcome Collection reports (1843–1899): 1842 Children’s Employment Commission (Scriven p. 10, 150 Staffordshire Potteries children), 1862 Commission First Report (Hanley Mayor Benjamin Boothroyd p. xi & Elijah Jones pp. xxv–xxvii), J. T. Arlidge’s 1864 Stoke-upon-Trent mortality study (Hanley pop. 16,848; 481 deaths; 1,353 male potters aged 20+, p. 14) and 1892 Hygiene of Occupations (dippers & glost-placers p. 310; potters’ asthma p. 338), the 1893 Potteries Committee of Inquiry (C.7240: 42% bronchitis mortality in Stoke & Hanley; Thomas Edwards on 150–200°F oven-drawing heat), and William Burton’s 1899 Hanley potbanks dry-glaze PbO% assays (Dr Folker p. 55)."
+    },
+    {
+      "id": "w69_track_b_ukla_gazette_hansard_pottery_regs_1864_1950",
+      "recordType": "archive_slot",
+      "repositoryCode": "UKLA",
+      "archiveReference": "27 & 28 Vict. c. 48 (1864); S.I. 1950/65; London Gazette 33829, 38097, 38518, 38822 (1932–1950); HC Deb 1913, 1948, 1949, 1950",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "UK Legislation (legislation.gov.uk), The London Gazette statutory notices, and UK Parliament Hansard debates (1913–1950).",
+      "sourceUrl": "https://www.legislation.gov.uk/uksi/1950/65/regulation/1/made",
+      "sourceIds": [
+        "ukpga_1864_c48_factory_acts_extension",
+        "gazette_1932_33829_p3414_pottery_silicosis_regs",
+        "gazette_1947_38097_p4807_pottery_health_regs",
+        "gazette_1949_38518_p388_draft_pottery_welfare_regs",
+        "gazette_1950_38822_p417_pottery_welfare_regs",
+        "uksi_1950_65_pottery_health_welfare_regs",
+        "hansard_1913_05_01_vol52_potteries_lead_poisoning",
+        "hansard_1948_05_11_vol450_stoke_silicosis",
+        "hansard_1949_02_01_vol460_north_staffs_pneumoconiosis",
+        "hansard_1950_07_13_vol477_north_staffs_disabled_men"
+      ],
+      "transcriptionText": "Full-text digitized statutory and parliamentary record: Factory Acts Extension Act 1864 (27 & 28 Vict. c. 48), London Gazette notices for the 1932 Pottery (Silicosis) Regulations (33829 p. 3414), 1947 Pottery (Health) Special Regulations (38097 p. 4807), 1949 draft code (38518 p. 388), and 1950 Pottery (Health and Welfare) Special Regulations (38822 p. 417; S.I. 1950/65), corroborated by Commons debates on 1913 lead-poisoning returns (McKenna & Josiah Wedgwood), 73 Stoke-on-Trent Silicosis Medical Board certifications in 1947 (33 in pottery, Dr Barnett Stross, 11 May 1948), 23 pneumoconiosis cases among 28 examined North Staffordshire miners (1 Feb 1949), and unemployed disabled men in North Staffordshire (A. Edward Davies, 13 Jul 1950)."
+    },
+    {
+      "id": "w69_track_c_poor_law_board_of_health_1834_1912",
+      "recordType": "archive_slot",
+      "repositoryCode": "TNA",
+      "archiveReference": "TNA MH 12 (Stoke-on-Trent 425: 11458–11459, 11503–11504), MH 32/22, MH 13/84/64 & 136; London Gazette 26583, 28252, 28671 (1834–1912)",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "The National Archives, Kew (MH 12, MH 32, MH 13) and The London Gazette Local Government Board Orders (1894, 1909, 1912).",
+      "sourceUrl": "https://discovery.nationalarchives.gov.uk/details/r/C122913",
+      "sourceIds": [
+        "tna_mh12_stoke_425_subseries",
+        "tna_mh12_11458_stoke_union_1834_1838",
+        "tna_mh12_11459_stoke_union_1839_1841",
+        "tna_mh12_11503_hanley_sanitary_1893_1896",
+        "tna_mh12_11504_hanley_sanitary_1897_1900",
+        "tna_mh32_22_farnall_midland_1848_1852",
+        "tna_mh13_84_64_gbh_stoke_hanley_1853",
+        "tna_mh13_84_136_gbh_stoke_hanley_1854",
+        "gazette_1894_26583_p7649_stoke_union_order",
+        "gazette_1909_28252_p3767_workhouse_stocktaker",
+        "gazette_1912_28671_p9486_workhouse_nurses"
+      ],
+      "transcriptionText": "Verified Stoke-upon-Trent 425 Poor Law Union and sanitary governance corpus: TNA MH 12 subseries (30+ vols., 1834–1900) including founding/operational volumes (MH 12/11458–11459) and Hanley sanitary papers (MH 12/11503–11504), Assistant Commissioner H. B. Farnall correspondence (MH 32/22), General Board of Health correspondence to Stoke, Hanley, and Shelton (MH 13/84/64 & 136, 1853–1854), and full-text London Gazette Local Government Board Orders constituting the Stoke-upon-Trent Union (26583 p. 7649, 1894) and regulating Workhouse Stocktaker (28252 p. 3767, 1909) and Workhouse Nurses (28671 p. 9486, 1912)."
+    },
+    {
+      "id": "w69_track_c_cced_clergy_parish_boundaries_1540_1865",
+      "recordType": "archive_slot",
+      "repositoryCode": "ACADEMIC",
+      "archiveReference": "CCEd Location IDs 3031, 2874, 2937, 12008, 3114 (Diocese of Coventry & Lichfield, 1540–1835); London Gazette 20435 p. 206 & 23014 p. 4464 (1845, 1865)",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "Clergy of the Church of England Database (CCEd, Diocese of Coventry & Lichfield) and The London Gazette ecclesiastical boundary Orders in Council.",
+      "sourceUrl": "https://theclergydatabase.org.uk/jsp/locations/DisplayLocation.jsp?locKey=2874",
+      "sourceIds": [
+        "cced_loc_3031_bucknall_chapel_1540_1716",
+        "cced_loc_2874_bucknall_parish_1716_1835",
+        "cced_loc_2937_hanley_st_john_1740_1835",
+        "cced_loc_12008_bucknall_chapelry_school_1639",
+        "cced_loc_3114_bucknall_school_1767",
+        "gazette_1845_20435_p206_cobridge_bucknall_boundary",
+        "gazette_1865_23014_p4464_cobridge_bucknall_boundary"
+      ],
+      "transcriptionText": "Verified Lichfield episcopal register entries via CCEd for Bucknall chapel (locKey 3031, 11 entries incl. Thomas Wood 1584, Thomas Shawe 1597–1639, Samuel Lea 1712), Bucknall parish (locKey 2874, 22 entries incl. William Adey 1733, Hugh Boulton 1755–1777, Edward Powys 1818–1830 Rector), Hanley St John (locKey 2937, 11 entries incl. John Middleton 1740–1802, R. E. Aitkens 1830), and Bucknall schools (locKeys 12008 & 3114: John Bett 1639, Hugh Bolton 1767), paired with 1845 (20435 p. 206) and 1865 (23014 p. 4464) Orders in Council adjusting the Cobridge / Abbey Hulton / Bucknall-cum-Bagnall boundaries."
+    },
+    {
+      "id": "w69_track_c_hanley_pcc_wills_1810_1849",
+      "recordType": "archive_slot",
+      "repositoryCode": "TNA",
+      "archiveReference": "TNA PROB 11/1508/20, 1622/359, 1939/320, 2015/243, 2092/154 (1810–1849)",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "The National Archives, Kew — Prerogative Court of Canterbury (PROB 11) wills for Hanley, Staffordshire.",
+      "sourceUrl": "https://discovery.nationalarchives.gov.uk/details/r/D130028",
+      "sourceIds": [
+        "tna_prob11_1508_20_george_taylor_hanley_1810",
+        "tna_prob11_1622_359_john_mare_hanley_1819",
+        "tna_prob11_1939_320_ralph_leigh_hanley_1841",
+        "tna_prob11_2015_243_thomas_cox_hanley_1845",
+        "tna_prob11_2092_154_rev_aitkens_hanley_1849"
+      ],
+      "transcriptionText": "Verified TNA PROB 11 wills for five Hanley residents: George Taylor, potter (1810, D202195), John Mare, gentleman (1819, D235444), Ralph Leigh, attorney at law (1841, D68649), Thomas Cox, mercer (1845, D92095), and Rev. Robert Ellis Aitkens, beneficed curate of Hanley (1849, D130028; cross-linked to CCEd PersonID 8307)."
+    },
+    {
+      "id": "w69_track_c_chancery_monastic_duchy_1504_1853",
+      "recordType": "archive_slot",
+      "repositoryCode": "TNA",
+      "archiveReference": "TNA C 1/277/30, 374/73, 1058/64-65, 1236/6-7; C 2/Eliz/M9/44; C 3/185/3; C 11/846/152, 2260/32; C 54/14621/6; SC 6/HENVIII/7428, 3353; DL 30/240/1 (1504–1853)",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "The National Archives, Kew — Chancery pleadings & Close Rolls, Exchequer Ministers Accounts (Hulton Abbey dissolution), and Duchy of Lancaster Court Rolls.",
+      "sourceUrl": "https://discovery.nationalarchives.gov.uk/details/r/C5979401",
+      "sourceIds": [
+        "tna_c1_277_30_alleyn_v_abbot_hulton_1504",
+        "tna_c1_374_73_walkelate_v_neke_1504",
+        "tna_c1_1058_64_65_rowley_v_cradoke_1538",
+        "tna_c1_1236_6_7_hanley_v_bolde_1544",
+        "tna_c2_eliz_m9_44_machem_v_cradock_bucknall",
+        "tna_c3_185_3_vyse_v_egerton_botteslow",
+        "tna_c11_846_152_boulton_v_prichard_1715",
+        "tna_c11_2260_32_colclough_v_sudell_1740",
+        "tna_c54_14621_6_botteslow_pilkington_charity_1853",
+        "tna_sc6_henviii_7428_hulton_abbey_1537_1539",
+        "tna_sc6_henviii_3353_hulton_abbey_1538_1540",
+        "tna_dl30_240_1_duchy_court_rolls_1649_1650"
+      ],
+      "transcriptionText": "Twelve catalogue-verified TNA Kew records spanning 1504–1853 for Bucknall, Botteslow, Hulton Abbey, and Hanley: Tudor Chancery suits (C 1/277/30 Alleyn v Abbot of Hulton; C 1/374/73; C 1/1058/64-65; C 1/1236/6-7; C 2/Eliz/M9/44 Machem v Cradock; C 3/185/3 Botteslow), Hulton Abbey dissolution Ministers Accounts (SC 6/HENVIII/7428 & 3353, 1537–1540), Duchy of Lancaster Court Rolls for Botteslow, Hanley, Shelton, Penkhull & Newcastle-under-Lyme (DL 30/240/1, 1649–1650), Georgian yeoman suits (C 11/846/152 Hugh Boulton; C 11/2260/32 Ralph Colclough), and 1853 Close Roll charitable trust deed at Botteslow for Pilkington’s Charity (C 54/14621/6)."
+    },
+    {
+      "id": "w69_track_d_tna_lpl_military_church_1805_1956",
+      "recordType": "archive_slot",
+      "repositoryCode": "TNA",
+      "archiveReference": "TNA WO 416/353/151, ADM 363/588/141, WO 69/1/387, ADM 158/53/5/35, WO 69/150/103, ADM 188 (7 files), ADM 157/3052/11; LPL CC/ARCH/4/20/11 (1805–1956)",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "The National Archives, Kew (WO 416, WO 69, ADM 363, ADM 158, ADM 188, ADM 157) and Lambeth Palace Library (CC/ARCH/4/20/11).",
+      "sourceUrl": "https://discovery.nationalarchives.gov.uk/details/r/C17827746",
+      "sourceIds": [
+        "tna_wo416_353_151_gilbert_talbot_pow",
+        "tna_adm363_588_141_samuel_barlow_rn",
+        "tna_wo69_1_387_william_buxton_rha_1805",
+        "tna_adm158_53_5_35_thomas_keeling_rm",
+        "tna_wo69_150_103_robert_proctor_ra_1847",
+        "tna_adm188_98_90830_joseph_trickett_1875",
+        "tna_adm188_186_135800_james_kay_1885",
+        "tna_adm188_344_198600_john_bayley_1898",
+        "tna_adm188_1107_101045_jesse_best_1904",
+        "tna_adm188_913_23065_jesse_best_1914",
+        "tna_adm188_1095_1491_john_newbrooks_1905",
+        "tna_adm188_1063_22583_thomas_hodgkinson_1916",
+        "tna_adm157_3052_11_james_smith_rm_1897",
+        "lpl_cc_arch_4_20_11_bucknall_church_hall_1956"
+      ],
+      "transcriptionText": "Fourteen verified TNA and Lambeth Palace Library records for Bucknall, Northwood, Hanley, and Milton: WWII POW Driver Gilbert Bernard Talbot (WO 416/353/151, Stalag XXIB Schubin), RN service register for Samuel Barlow of Bucknall (ADM 363/588/141), Royal Artillery/Marines files for William Buxton (1805), Thomas Keeling (Northwood), Robert Proctor (Hanley, 1847), and James Smith (Milton/Hanley, 1897), seven Northwood and Milton Royal Navy ADM 188 service records (Trickett, Kay, Bayley, Best 1904/1914, Newbrooks, Hodgkinson), and Church Commissioners plans for 1956 Bucknall Church Hall (CC/ARCH/4/20/11, Rev. E. K. Victor Pearce & R. Scrivener & Sons)."
+    },
+    {
+      "id": "w69_track_d_ia_periodicals_wsas_1355_1918",
+      "recordType": "archive_slot",
+      "repositoryCode": "IA",
+      "archiveReference": "Pottery Gazette Vol. 35 p. 312; Ceramic Society Vol. 17 p. 21; VCH Stafford Vol. 1 pp. 64 & 338; WSAS Vols. III, XV, 1913, 1916, 1917",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "Internet Archive digitized periodicals, county history, and William Salt Archaeological Society collections.",
+      "sourceUrl": "https://archive.org/details/collectionsforhi03staf_4/page/367/mode/1up",
+      "sourceIds": [
+        "ia_pottery_gazette_vol35_1910_p312_ashworth",
+        "ia_ceramic_society_vol17_1918_p21_preston",
+        "ia_vch_stafford_vol1_1908_p64_p338",
+        "ia_wsas_vol3_1882_p323_subsidy_1583",
+        "ia_wsas_vol15_1894_p365_p391_final_concords",
+        "ia_wsas_1913_p367_bucknall_ipm_1355",
+        "ia_wsas_1916_p111_badecanwell_bucknall",
+        "ia_wsas_1917_p154_stephen_de_ireton"
+      ],
+      "transcriptionText": "Eight full-text digitized Internet Archive volumes documenting Bucknall and corridor history: 1355 Inquisition Post Mortem taken at Bucknall before John de Swynnerton (WSAS 1913 p. 367), 1583 Subsidy Roll (WSAS Vol. III p. 323, Franciscus Byddolph), Elizabethan Final Concords (WSAS Vol. XV pp. 365 & 391), Anglo-Saxon Badecanwell commentary (WSAS 1916 p. 111), Stephen de Ireton pedigree (WSAS 1917 p. 154), VCH Stafford Vol. 1 (1908, pp. 64 & 338: glacial Trent valley & 1801 population 16,414), Pottery Gazette Vol. 35 (1910, p. 312: Mr. Ashworth funeral at Bucknall), and Transactions of the Ceramic Society Vol. 17 (1917–1918, p. 21: D. Preston, 35 High Street, Bucknall)."
+    },
+    {
+      "id": "w69_track_d_gazette_corridor_transport_parish_1839_1937",
+      "recordType": "archive_slot",
+      "repositoryCode": "GAZETTE",
+      "archiveReference": "London Gazette Issues 19792, 22787, 22790, 26684, 31656, 32360, 34448 (1839–1937)",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "The London Gazette — Seven verified pre-1960 statutory notices for railways, highways, canals, tramways, omnibus Route No. 3, and ecclesiastical districts.",
+      "sourceUrl": "https://www.thegazette.co.uk/London/issue/31656/page/14444",
+      "sourceIds": [
+        "gazette_1839_19792_p2316_corridor_railway_notice",
+        "gazette_1863_22787_p5315_pirehill_highway_district",
+        "gazette_1863_22790_p5614_abbey_hulton_canal_rail",
+        "gazette_1895_26684_p6922_botteslow_tramways",
+        "gazette_1919_31656_p14444_omnibus_route_3",
+        "gazette_1921_32360_p4818_st_jude_hanley_boundary",
+        "gazette_1937_34448_p6743_abbey_hulton_curacy"
+      ],
+      "transcriptionText": "Seven verified London Gazette notices (1839–1937): 1839 proposed railway via Hanley, Bucknall, Abbey Hulton, and Bagnall (19792 p. 2316), 1863 Pirehill Highway District provisional order (22787 p. 5315) and Abbey Hulton canal/railway notices (22790 pp. 5614 & 5618), 1895 Potteries Extension Tramways passing places at Botteslow Road (26684 p. 6922), 25 November 1919 Stoke-on-Trent Corporation Omnibus Route No. 3 via Bucknall Road, Leek Road Junction, and Abbey Hulton to Milton (31656 p. 14444), 1921 St. Jude Hanley boundary at Fenton/Botteslow Road (32360 p. 4818), and 1937 Ecclesiastical Commissioners curacy grant for the new Abbey Hulton Estate (34448 p. 6743)."
+    },
+    {
+      "id": "w69_track_d_hansard_leek_road_remploy_clean_air_1949_2020",
+      "recordType": "archive_slot",
+      "repositoryCode": "HANSARD",
+      "archiveReference": "HC Deb 22 Mar 1949 vol. 463; 22 Jul 1959 vol. 609; 20 Oct 2020 vol. 682",
+      "transcriptionStatus": "verified",
+      "evidenceConfidence": "verified",
+      "sourceCitation": "UK Parliament Hansard — House of Commons debates on Remploy Factory Leek Road (1949), Stoke–Milton Leek Road widening & casualties (1959), and Local Clean Air Targets (2020).",
+      "sourceUrl": "https://hansard.parliament.uk/commons/1959-07-22/debates/58be8279-5909-4c53-8b77-43b0191edc9e/Stoke-MiltonRoad",
+      "sourceIds": [
+        "hansard_1949_03_22_vol463_remploy_leek_road",
+        "hansard_1959_07_22_vol609_stoke_milton_road",
+        "hansard_2020_10_20_vol682_local_clean_air_bucknall"
+      ],
+      "transcriptionText": "Three verified House of Commons Hansard debates directly referencing the Leek Road / Bucknall corridor: Dr. Barnett Stross on disabled workers at the Remploy Factory, Leek Road, Hanley (22 Mar 1949, vol. 463); the 22 July 1959 exchange (vol. 609) on the 1938 Leek Road widening plan (£40,000 + £10,000 grants) and 432 recorded casualties between Stoke and Milton; and the 20 October 2020 Westminster Hall debate (vol. 682) on Local Clean Air Targets citing Bucknall/Bentilee and reopening the Stoke-to-Leek railway line."
     }
   ],
   "followUpTasks": [

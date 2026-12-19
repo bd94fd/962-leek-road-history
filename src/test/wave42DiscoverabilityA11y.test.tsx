@@ -186,11 +186,11 @@ describe('Wave 42 — Discoverability, Deep-Link History & Accessibility', () =>
     expect(matchedPlates.length).toBe(plateHits.length);
     expect(matchedPlates.length).toBeGreaterThan(0);
 
-    // Shared predicate parity for Excluded Homonyms ('false positive' matches all 33)
+    // Shared predicate parity for Excluded Homonyms ('false positive' matches all entries)
     const matchedHomonyms = EXCLUDED_HOMONYMS.filter((h) =>
       matchesExcludedHomonymQuery(h, normalizeQuery('false positive'))
     );
-    expect(matchedHomonyms.length).toBe(49);
+    expect(matchedHomonyms.length).toBe(EXCLUDED_HOMONYMS.length);
 
     // Central Passage predicate & TerraceTab rendering without EmptyFilterState
     expect(matchesCentralPassageQuery(normalizeQuery('central passage'))).toBe(true);
@@ -205,7 +205,9 @@ describe('Wave 42 — Discoverability, Deep-Link History & Accessibility', () =>
     render(<App />);
     const searchInput = screen.getByRole('combobox', { name: /Search entire archive/i });
     await user.type(searchInput, 'false positive');
-    const viewAllBtn = await screen.findByText(/View all 49 matches in/i);
+    const viewAllBtn = await screen.findByText(
+      new RegExp(`View all ${EXCLUDED_HOMONYMS.length} matches in`, 'i')
+    );
     await user.click(viewAllBtn);
 
     await waitFor(() => {

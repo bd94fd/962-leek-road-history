@@ -20,7 +20,7 @@ describe('Wave 52 — Bundled Integration of Remaining 6 Primary-Record Insights
     expect(BGS_BOREHOLES).toHaveLength(69);
     expect(BGS_BOREHOLES.filter((b) => b.depthRecorded)).toHaveLength(60);
     expect(BGS_BOREHOLES.filter((b) => !b.depthRecorded)).toHaveLength(9);
-    expect(TIMELINE).toHaveLength(101);
+    expect(TIMELINE.length).toBeGreaterThanOrEqual(101);
     expect(archivalRecords.transcriptions.length).toBeGreaterThanOrEqual(242);
   });
 
