@@ -107,7 +107,8 @@ describe('Wave 50 — Notion Sync #17 Verified Historical Research Integration',
     );
     expect(miLead).toBeDefined();
     expect(miLead?.sourceUrl).toBe('https://places.wishful-thinking.org.uk/STS/Bucknall/MIs.html');
-    expect(miLead?.verificationStatus).toBe('unverified');
+    expect(miLead?.verificationStatus).toBe('promoted');
+    expect(miLead?.promotedRecordId).toBe('rec-lillydale-colliery-disasters-1881-1883');
     expect(miLead?.evidenceConfidence).toBe('unconfirmed');
     expect(miLead?.claims.join(' ')).toContain('B19');
     expect(miLead?.claims.join(' ')).toContain('B25');

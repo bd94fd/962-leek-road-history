@@ -310,7 +310,7 @@ describe('scripts/lib/asset-sync.mjs', () => {
     expect(merged[0]).toMatchObject({
       file: 'existing.jpg',
       caption: 'Updated',
-      category: 'Maps & Aerials',
+      category: 'Historic Photographs',
       sourceId: 'kept_source_id',
       focalPosition: 'center 20%',
       disableAutoTrim: true,

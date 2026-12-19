@@ -27,6 +27,7 @@ import {
   getPriceRecordId,
   getResidentRecordId,
   getSoldPrice962RecordId,
+  getSourceRecordId,
   getTimelineRecordId,
 } from './recordIds';
 
@@ -319,7 +320,8 @@ function buildSourceBacklinkIndex(): ReadonlyMap<string, readonly SourceBacklink
         label: `${rec.repositoryCode} · ${rec.archiveReference}`,
         section: 'Archive',
         tab: 'sources',
-        q: rec.archiveReference,
+        item: getSourceRecordId(sid),
+        ...(rec.sourceIds.length > 1 ? { q: `archive-slot:${rec.id}` } : {}),
       });
     }
   }

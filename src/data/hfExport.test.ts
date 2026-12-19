@@ -46,11 +46,11 @@ describe('Hugging Face open dataset export (offline)', () => {
       const producedFiles = fs.readdirSync(tmpDir);
       expect(producedFiles.sort()).toEqual([...expectedFiles].sort());
 
-      // Strict allowlist + zero binary files (including .avif)
+      // Strict allowlist + zero binary files (including .avif, .svg, and audio)
       const allowlist = new Set<string>(HF_EXPORT_ALLOWED_FILES);
       for (const file of producedFiles) {
         expect(allowlist.has(file), `Unexpected file in HF export: ${file}`).toBe(true);
-        expect(file).not.toMatch(/\.(png|jpg|jpeg|webp|avif|gif|pdf)$/i);
+        expect(file).not.toMatch(/\.(png|jpg|jpeg|webp|avif|gif|svg|mp3|wav|ogg|pdf)$/i);
       }
 
       // Validate SHA256SUMS.txt covers all 24 JSONL splits + README.md with exact SHA-256 digests
@@ -193,10 +193,47 @@ describe('Hugging Face open dataset export (offline)', () => {
       );
       expect(landmarksWithSecondary.length).toBeGreaterThan(0);
 
-      // Comparison pairs emit null-safe landmark_id (never undefined)
+      // Comparison pairs emit null-safe landmark_id and short_label (never undefined)
       for (const row of rowsByFile['comparison_pairs.jsonl']) {
         expect(row).toHaveProperty('landmark_id');
         expect(row.landmark_id === null || typeof row.landmark_id === 'string').toBe(true);
+        expect(row).toHaveProperty('short_label');
+        expect(row.short_label === null || typeof row.short_label === 'string').toBe(true);
+      }
+
+      // Timeline spatial layers emit map_handoff, map_handoff_by_file, pins_by_map_file
+      for (const row of rowsByFile['timeline_spatial_layers.jsonl']) {
+        expect(row).toHaveProperty('map_handoff');
+        expect(row).toHaveProperty('map_handoff_by_file');
+        expect(row).toHaveProperty('pins_by_map_file');
+      }
+
+      // Guided tour and walking adventures emit short_title
+      for (const row of rowsByFile['guided_tour.jsonl']) {
+        expect(typeof row.short_title).toBe('string');
+      }
+      for (const row of rowsByFile['walking_adventures.jsonl']) {
+        expect(typeof row.short_title).toBe('string');
+      }
+
+      // Geology WMS map layers emit wms_version (null-safe)
+      const wmsRows = rowsByFile['map_layers.jsonl'].filter((r) => r.layer_kind === 'geology_wms');
+      expect(wmsRows.length).toBeGreaterThan(0);
+      for (const row of wmsRows) {
+        expect(row).toHaveProperty('wms_version');
+        expect(row.wms_version === null || typeof row.wms_version === 'string').toBe(true);
+      }
+      expect(wmsRows.some((r) => typeof r.wms_version === 'string')).toBe(true);
+
+      // Quarantine check: zero secondaryLeads.json lead IDs may appear in any exported JSONL split
+      const secondaryLeadsRaw = JSON.parse(
+        fs.readFileSync(path.resolve(process.cwd(), 'src', 'data', 'secondaryLeads.json'), 'utf8')
+      ) as { leads: Array<{ id: string }> };
+      const allExportedText = HF_EXPORT_SPLIT_FILES.map((f) =>
+        fs.readFileSync(path.join(tmpDir, f), 'utf8')
+      ).join('\n');
+      for (const lead of secondaryLeadsRaw.leads) {
+        expect(allExportedText).not.toContain(`"${lead.id}"`);
       }
 
       // Guided tour split spans both chronological-era and industrial-mining-railway tours with metadata & WGS84 coordinates
@@ -399,6 +436,11 @@ describe('Hugging Face open dataset export (offline)', () => {
     expect(workflowContent).toMatch(/rel="\$\{file#dist\/hf-dataset\/\}"/);
     expect(workflowContent).not.toContain('base=$(basename "$file")');
     expect(workflowContent).toContain('steps.verify-export.outputs.summary_files');
+    expect(workflowContent).toContain('*.svg');
+    expect(workflowContent).toContain('*.mp3');
+    expect(workflowContent).toContain('*.wav');
+    expect(workflowContent).toContain('*.ogg');
+    expect(workflowContent).toContain('secondaryLeads.json');
 
     const autoMergePath = path.resolve(
       process.cwd(),

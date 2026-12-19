@@ -1850,6 +1850,14 @@ for (const [docLabel, docText] of [
       `${docLabel}: missing live map landmark count ("${totalLandmarkCount} map landmarks")`
     );
   }
+  for (const m of docText.matchAll(/\b(\d[\d,]*)\s+map landmarks\b/gi)) {
+    const mentioned = Number(m[1].replace(/,/g, ''));
+    if (mentioned !== totalLandmarkCount) {
+      addError(
+        `${docLabel}: stale map landmark count "${m[0]}" (expected "${totalLandmarkCount} map landmarks")`
+      );
+    }
+  }
 }
 if (liveStatutoryCount > 0) {
   for (const [docLabel, docText] of [
@@ -3128,6 +3136,176 @@ for (const deedSuffix of ['/1/3', '/1/13', '/1/15', '/1/16']) {
     ) {
       addError(
         `src/data/timelineSpatialLayers.ts: Maps & Aerials plate "${entry.file}" is not linked in any timeline era, map layer, landmark, evidence link, or comparison pair`
+      );
+    }
+  }
+
+  // 6) Wave 65: All occurrences of historic map overlay counts in README.md / DESIGN.md / AGENTS.md
+  const liveHistoricOverlayCount = mapDataMod.HISTORIC_OVERLAYS.length;
+  for (const [docLabel, docText] of [
+    ['README.md', readmeContent],
+    ['DESIGN.md', designContent],
+    ['AGENTS.md', agentsContent],
+  ]) {
+    for (const m of docText.matchAll(/\b(\d[\d,]*)\s+historic map overlays\b/gi)) {
+      const mentioned = Number(m[1].replace(/,/g, ''));
+      if (mentioned !== liveHistoricOverlayCount) {
+        addError(
+          `${docLabel}: stale historic map overlay count "${m[0]}" (expected "${liveHistoricOverlayCount} historic map overlays")`
+        );
+      }
+    }
+  }
+
+  // 7) Wave 65: Archive backlink resolution in src/data/sourceBacklinks.json
+  const backlinksPath = path.join(ROOT, 'src', 'data', 'sourceBacklinks.json');
+  if (fs.existsSync(backlinksPath)) {
+    const backlinksJson = JSON.parse(fs.readFileSync(backlinksPath, 'utf8'));
+    const archivalJson = JSON.parse(
+      fs.readFileSync(path.join(ROOT, 'src', 'data', 'archivalRecords.json'), 'utf8')
+    );
+    const verifiedArchiveSlotMap = new Map(
+      (archivalJson.transcriptions ?? [])
+        .filter((r) => r.recordType === 'archive_slot')
+        .map((r) => [r.id.toLowerCase(), new Set(r.sourceIds ?? [])])
+    );
+    for (const [sid, links] of Object.entries(backlinksJson)) {
+      for (const link of links ?? []) {
+        if (link.tab !== 'sources' || link.section !== 'Archive') continue;
+        const hasCanonicalItem = typeof link.item === 'string' && link.item.startsWith('source-');
+        const hasStructuredSlotQ =
+          typeof link.q === 'string' && link.q.toLowerCase().startsWith('archive-slot:');
+        if (!hasCanonicalItem && !hasStructuredSlotQ) {
+          addError(
+            `src/data/sourceBacklinks.json (${sid} -> ${link.id}): Archive backlink must use canonical item or archive-slot:<id> filter (got q="${link.q ?? ''}")`
+          );
+        }
+        if (hasStructuredSlotQ) {
+          const slotId = link.q.slice('archive-slot:'.length).trim().toLowerCase();
+          const slotSources = verifiedArchiveSlotMap.get(slotId);
+          if (!slotSources?.has(sid)) {
+            addError(
+              `src/data/sourceBacklinks.json (${sid} -> ${link.id}): archive-slot query "${link.q}" does not resolve to source "${sid}"`
+            );
+          }
+        }
+      }
+    }
+  }
+
+  // 8) Wave 65: Official repository tier consistency & modern Geograph photo tier guard
+  const sourcesMod = await loadTsModule(path.join(ROOT, 'src', 'data', 'sources.ts'));
+  const allSourcesList = Object.values(sourcesMod.SOURCES);
+  const OFFICIAL_ONLY_REPOS = new Set([
+    'The London Gazette',
+    'Historic England / Britain from Above (Aerofilms)',
+    'UK Parliament Hansard',
+    'UK Parliament (Hansard)',
+    'legislation.gov.uk (The National Archives)',
+    'legislation.gov.uk (UK Local Acts)',
+  ]);
+  const SECONDARY_PHOTO_REPOS = new Set([
+    'Geograph Britain and Ireland / Wikimedia Commons',
+    'Wikimedia Commons / Geograph',
+  ]);
+  for (const src of allSourcesList) {
+    if (OFFICIAL_ONLY_REPOS.has(src.repository) && src.sourceTier !== 'official') {
+      addError(
+        `src/data/sources.ts (${src.id}): repository "${src.repository}" must use sourceTier "official" (got "${src.sourceTier}")`
+      );
+    }
+    if (SECONDARY_PHOTO_REPOS.has(src.repository) && src.sourceTier === 'primary') {
+      addError(
+        `src/data/sources.ts (${src.id}): modern Geograph/Commons repository "${src.repository}" must not use sourceTier "primary"`
+      );
+    }
+  }
+
+  // 9) Wave 65: Secondary leads URL deduplication against verified archive_slot sources
+  const secondaryLeadsPath = path.join(ROOT, 'src', 'data', 'secondaryLeads.json');
+  if (fs.existsSync(secondaryLeadsPath)) {
+    const leadsJson = JSON.parse(fs.readFileSync(secondaryLeadsPath, 'utf8'));
+    const archivalJson = JSON.parse(
+      fs.readFileSync(path.join(ROOT, 'src', 'data', 'archivalRecords.json'), 'utf8')
+    );
+    const verifiedArchiveSlotSourceIds = new Set();
+    for (const rec of archivalJson.transcriptions ?? []) {
+      if (
+        rec.recordType === 'archive_slot' &&
+        rec.transcriptionStatus === 'verified' &&
+        rec.evidenceConfidence === 'verified'
+      ) {
+        for (const sid of rec.sourceIds ?? []) verifiedArchiveSlotSourceIds.add(sid);
+      }
+    }
+    const citedSourceUrls = new Map();
+    for (const src of allSourcesList) {
+      if (verifiedArchiveSlotSourceIds.has(src.id) && src.url) {
+        citedSourceUrls.set(src.url.replace(/\/+$/, '').toLowerCase(), src.id);
+      }
+    }
+    for (const lead of leadsJson.leads ?? []) {
+      if (lead.verificationStatus !== 'unverified') continue;
+      const normUrl = String(lead.sourceUrl ?? '')
+        .replace(/\/+$/, '')
+        .toLowerCase();
+      if (citedSourceUrls.has(normUrl)) {
+        addError(
+          `src/data/secondaryLeads.json (${lead.id}): unverified lead shares URL "${lead.sourceUrl}" already cited by verified archive_slot source "${citedSourceUrls.get(normUrl)}"`
+        );
+      }
+    }
+  }
+
+  // 10) Wave 65: Borehole stated distance accuracy (within 50 m of haversine from 962 Leek Road)
+  const haversineMeters = (lat1, lon1, lat2, lon2) => {
+    const toRad = (deg) => (deg * Math.PI) / 180;
+    const R = 6371000;
+    const dLat = toRad(lat2 - lat1);
+    const dLon = toRad(lon2 - lon1);
+    const a =
+      Math.sin(dLat / 2) ** 2 +
+      Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLon / 2) ** 2;
+    return 2 * R * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+  };
+  for (const bh of mapDataMod.BGS_BOREHOLES ?? []) {
+    const distMatch = String(bh.location ?? '').match(/~([\d,]+)\s*m\b/i);
+    if (!distMatch) continue;
+    const statedMeters = Number(distMatch[1].replace(/,/g, ''));
+    const actualMeters = Math.round(haversineMeters(53.02656, -2.15276, bh.lat, bh.lon));
+    if (Math.abs(statedMeters - actualMeters) > 50) {
+      addError(
+        `src/data/mapData.ts (${bh.id}): stated distance ~${statedMeters} m differs from haversine distance ${actualMeters} m by more than 50 m`
+      );
+    }
+  }
+
+  // 11) Wave 65: Dossier Section 9 timeline row count & Section 11 live source total
+  const timelineMod = await loadTsModule(path.join(ROOT, 'src', 'data', 'timelineData.ts'));
+  const liveTimelineCount = timelineMod.TIMELINE.length;
+  const liveSourcesCount = allSourcesList.length;
+  const sec9Idx = dossierContent.indexOf('## 9. Timeline of the Site');
+  const sec10Idx = dossierContent.indexOf('## 10. Trent Terrace Residents');
+  if (sec9Idx !== -1 && sec10Idx !== -1) {
+    const sec9Body = dossierContent.slice(sec9Idx, sec10Idx);
+    const tableRows = sec9Body.split(/\r?\n/).filter((line) => line.startsWith('| **'));
+    if (tableRows.length !== liveTimelineCount) {
+      addError(
+        `docs/962_leek_road_dossier.md (Section 9): expected ${liveTimelineCount} timeline rows matching src/data/timelineData.ts (found ${tableRows.length})`
+      );
+    }
+  }
+  const sec11Idx = dossierContent.indexOf('## 11. Geology, Coal Mining & Ground');
+  const sec12Idx = dossierContent.indexOf('## 12. Updated Archive Order List');
+  if (sec11Idx !== -1 && sec12Idx !== -1) {
+    const sec11Body = dossierContent.slice(sec11Idx, sec12Idx);
+    const liveSourcesFormatted = liveSourcesCount.toLocaleString('en-GB');
+    if (
+      !sec11Body.includes(liveSourcesFormatted) &&
+      !sec11Body.includes(String(liveSourcesCount))
+    ) {
+      addError(
+        `docs/962_leek_road_dossier.md (Section 11): missing live source total (${liveSourcesFormatted} from src/data/sources.ts)`
       );
     }
   }

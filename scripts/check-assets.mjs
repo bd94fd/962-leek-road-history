@@ -353,6 +353,58 @@ async function runCheckAssets() {
     }
   }
 
+  const seenAlts = new Map();
+  const DISALLOWED_SOURCE_VARIANTS = new Map([
+    ['Geograph Britain and Ireland / Wikimedia Commons', 'Wikimedia Commons / Geograph'],
+    ['Wikimedia Commons / British Library', 'British Library / Wikimedia Commons'],
+    [
+      'Wikimedia Commons / Bibliothèque nationale de France',
+      'Bibliothèque nationale de France / Wikimedia Commons',
+    ],
+    [
+      'Wikimedia Commons / Yale Center for British Art',
+      'Yale Center for British Art / Wikimedia Commons',
+    ],
+    [
+      'Wikimedia Commons / The National Churches Trust',
+      'The National Churches Trust / Wikimedia Commons',
+    ],
+    ['Historic England / Britain from Above', 'Historic England / Britain from Above (Aerofilms)'],
+    ['Rightmove Sold House Prices (ST1 6AT)', 'Rightmove Sold House Prices Archive'],
+    ['ThePotteries.org Local Archive (Steven Birks)', 'ThePotteries.org'],
+    ['ThePotteries.org (Steven Birks Local History Archive)', 'ThePotteries.org'],
+    ['ThePotteries.org Local Heritage Archive (Steven Birks)', 'ThePotteries.org'],
+    ['ThePotteries.org Local Archive', 'ThePotteries.org'],
+    ['ThePotteries.org Local Heritage Archive (Steven Birks / Sean Simms)', 'ThePotteries.org'],
+    ['ThePotteries.org Photo of the Week 076 (Ewart Morris)', 'ThePotteries.org'],
+    ['ThePotteries.org (Peter Longshaw late-1960s collection)', 'ThePotteries.org'],
+    ['ThePotteries.org (from William Adams, an Old English Potter, 1904)', 'ThePotteries.org'],
+    ['Staffordshire Sentinel Business Reference Guide (via ThePotteries.org)', 'ThePotteries.org'],
+    ['ThePotteries.org / Stoke Sentinel Archive (Bert Bentley)', 'ThePotteries.org'],
+  ]);
+  const ANNOTATED_FILENAME_YEAR_EXCEPTIONS = new Set([
+    'commons_2007_ivy_house_road_lift_bridge_hanley_geograph_34457.jpg',
+    'commons_2019_old_milemarker_by_the_caldon_canal_milton_geogra.jpg',
+    'commons_2019_replica_milemarker_by_the_caldon_canal_stoke_on.jpg',
+    'commons_2019_old_milemarker_by_the_caldon_canal_etruria_junct.jpg',
+    'commons_2007_canal_footbridge_in_etruria_geograph_315835.jpg',
+    'commons_2007_etruria_staircase_lock_geograph_315836.jpg',
+    'commons_2019_botteslow_road_bridge_near_hanley_stoke_on_trent.jpg',
+    'commons_2019_canal_at_planet_lock_near_shelton_stoke_on_trent.jpg',
+    'commons_2008_dsc08449_hanley_railway_station.jpg',
+    'commons_2019_new_footbridge_across_the_caldon_canal_near_hanl.jpg',
+    'commons_2020_caldon_canal_by_stoke_on_trent_college_geograph.jpg',
+    'commons_2019_caldon_canal_near_joiner_s_square_in_stoke_on_tr.jpg',
+    'commons_2008_birches_head_pub.jpg',
+    'commons_2021_lake_in_central_forest_park_hanley_geograph_6727.jpg',
+    'nrm_1930s_1993_8117_lms_staffordshire_potteries_poster.jpg',
+    'nrm_1930s_1986_9095_lms_north_stafford_hotel_poster.jpg',
+    'nrm_1950s_1983_5236_56031_daily_herald_shelton_works.jpg',
+    'nrm_1950s_1983_5236_56033_daily_herald_shelton_works.jpg',
+    'nrm_undated_1986_8856_nsr_rudyard_lake_poster.jpg',
+    'potteries_photo_wk_2010_sids_oct_2009.jpg',
+  ]);
+
   manifestEntries.forEach((entry, index) => {
     const ctx = `src/data/imageManifest.json[${index}]`;
     if (!entry || typeof entry !== 'object') {
@@ -395,6 +447,70 @@ async function runCheckAssets() {
       }
       if (trimmedCaption && trimmedAlt.toLowerCase() === trimmedCaption.toLowerCase()) {
         addError(`${ctx} (${file || 'unknown'}): "alt" must be distinct from "caption"`);
+      }
+      const altKey = trimmedAlt.toLowerCase();
+      if (seenAlts.has(altKey)) {
+        addError(
+          `${ctx} (${file || 'unknown'}): duplicate "alt" text (already used by "${seenAlts.get(altKey)}")`
+        );
+      } else {
+        seenAlts.set(altKey, file);
+      }
+      if (
+        /\btaken on\s+(?:January|February|March|April|May|June|July|August|September|October|November|December)\s+\d{4}\b/i.test(
+          trimmedAlt
+        )
+      ) {
+        addError(
+          `${ctx} (${file || 'unknown'}): grammatical error in "alt" ("taken on <Month YYYY>" — use "taken in <Month YYYY>")`
+        );
+      }
+    }
+
+    if (typeof entry.caption === 'string') {
+      const cap = entry.caption.trim();
+      if (/^Collection\s*[—–-]/i.test(cap)) {
+        addError(
+          `${ctx} (${file || 'unknown'}): generic placeholder caption "${cap}" must be rewritten to a descriptive title`
+        );
+      }
+      if (/—\s*ThePotteries\.org local history archive\b/i.test(cap)) {
+        addError(
+          `${ctx} (${file || 'unknown'}): raw-slug ThePotteries.org caption "${cap}" must be rewritten to a descriptive title`
+        );
+      }
+    }
+
+    if (
+      typeof entry.creator === 'string' &&
+      /\bUnknown\s+author\s+Unknown\s+author\b/i.test(entry.creator)
+    ) {
+      addError(`${ctx} (${file || 'unknown'}): duplicated creator token in "${entry.creator}"`);
+    }
+
+    if (typeof entry.source === 'string') {
+      const srcVal = entry.source.trim();
+      if (DISALLOWED_SOURCE_VARIANTS.has(srcVal)) {
+        addError(
+          `${ctx} (${file || 'unknown'}): non-canonical source "${srcVal}" — use "${DISALLOWED_SOURCE_VARIANTS.get(srcVal)}"`
+        );
+      }
+      if (/^Wellcome Collection \(IIIF /i.test(srcVal)) {
+        addError(
+          `${ctx} (${file || 'unknown'}): Wellcome IIIF ID leaked into source "${srcVal}" — use "Wellcome Collection" and keep IIIF ID in archiveRef`
+        );
+      }
+    }
+
+    if (file && typeof entry.date === 'string' && !ANNOTATED_FILENAME_YEAR_EXCEPTIONS.has(file)) {
+      const yearMatch = file.match(/(?:^|[_-])((?:1[5-9]|20)\d{2})(?:[_.-]|$)/);
+      if (yearMatch) {
+        const slugYear = yearMatch[1];
+        if (entry.date.trim() === 'Undated' || !entry.date.includes(slugYear)) {
+          addError(
+            `${ctx} (${file}): unannotated filename-year mismatch (slug year ${slugYear}, manifest date "${entry.date}")`
+          );
+        }
       }
     }
 
@@ -1189,6 +1305,110 @@ async function runCheckAssets() {
       addError(
         `${docLabel}: missing live optimized derivative count (${liveOptimizedCount} from public/images/optimized/)`
       );
+    }
+    // Check ALL numeric mentions of derivatives and verified images (prevent stale duplicates)
+    for (const m of docContent.matchAll(
+      /\b(\d[\d,]*)\s+(?:optimized\s+WebP\s+and\s+AVIF\s+derivatives|WebP\s+and\s+AVIF\s+files|files:\s*\d[\d,]*\s+WebP)/gi
+    )) {
+      const mentioned = Number(m[1].replace(/,/g, ''));
+      if (mentioned !== liveOptimizedCount) {
+        addError(
+          `${docLabel}: stale optimized derivative count "${m[0]}" (expected ${liveOptimizedCount})`
+        );
+      }
+    }
+    for (const m of docContent.matchAll(
+      /\b(\d[\d,]*)\s+(?:verified\s+(?:local\s+)?(?:images|historic\s+photographs)|-image\s+archival\s+gallery|-Image\s+Pictures\s+Gallery)/gi
+    )) {
+      const mentioned = Number(m[1].replace(/,/g, ''));
+      if (mentioned !== liveImageCount) {
+        addError(`${docLabel}: stale verified image count "${m[0]}" (expected ${liveImageCount})`);
+      }
+    }
+  }
+
+  // 5a-ii. Reject any verified ../public/images/ embed inside the dossier unverified appendix
+  if (fs.existsSync(DOSSIER_PATH)) {
+    const dossierText = fs.readFileSync(DOSSIER_PATH, 'utf8');
+    const appendixHeading = '## Appendix: Open Verification Questions & Unverified Hypotheses';
+    const appendixIdx = dossierText.indexOf(appendixHeading);
+    if (appendixIdx !== -1) {
+      const appendixBody = dossierText.slice(appendixIdx);
+      const strayEmbeds = [
+        ...appendixBody.matchAll(/!\[[^\]]*\]\(\.\.\/public\/images\/([^)\s]+)\)/g),
+      ];
+      if (strayEmbeds.length > 0) {
+        addError(
+          `docs/962_leek_road_dossier.md: found ${strayEmbeds.length} verified image embed(s) inside the unverified Appendix (first: ${strayEmbeds[0][1]})`
+        );
+      }
+    }
+  }
+
+  // 5a-iii. Validate src/data/audioManifest.json parity against public/audio/
+  const AUDIO_MANIFEST_PATH = path.join(ROOT, 'src', 'data', 'audioManifest.json');
+  const PUBLIC_AUDIO_DIR = path.join(ROOT, 'public', 'audio');
+  if (fs.existsSync(AUDIO_MANIFEST_PATH)) {
+    const audioManifest = JSON.parse(fs.readFileSync(AUDIO_MANIFEST_PATH, 'utf8'));
+    const referencedAudioFiles = new Set();
+    const tracks = audioManifest?.tracks ?? {};
+    for (const [trackId, voices] of Object.entries(tracks)) {
+      for (const voiceKey of ['male', 'female']) {
+        const track = voices?.[voiceKey];
+        if (!track || typeof track.src !== 'string') {
+          addError(`src/data/audioManifest.json (${trackId}.${voiceKey}): missing track src`);
+          continue;
+        }
+        const relAudio = track.src.replace(/^\/audio\//, '');
+        referencedAudioFiles.add(relAudio);
+        const diskAudioPath = path.join(PUBLIC_AUDIO_DIR, relAudio);
+        if (!fs.existsSync(diskAudioPath)) {
+          addError(
+            `src/data/audioManifest.json (${trackId}.${voiceKey}): missing MP3 file on disk at public/audio/${relAudio}`
+          );
+        }
+        if (
+          typeof track.durationSec !== 'number' ||
+          !Number.isFinite(track.durationSec) ||
+          track.durationSec <= 0
+        ) {
+          addError(
+            `src/data/audioManifest.json (${trackId}.${voiceKey}): durationSec must be a positive number`
+          );
+        }
+        if (Array.isArray(track.segments)) {
+          let prevEnd = -0.01;
+          for (let sIdx = 0; sIdx < track.segments.length; sIdx += 1) {
+            const seg = track.segments[sIdx];
+            if (
+              typeof seg?.startSec !== 'number' ||
+              typeof seg?.endSec !== 'number' ||
+              seg.startSec < prevEnd - 0.05 ||
+              seg.endSec <= seg.startSec ||
+              seg.endSec > track.durationSec + 0.1
+            ) {
+              addError(
+                `src/data/audioManifest.json (${trackId}.${voiceKey}.segments[${sIdx}]): non-monotonic or out-of-range timestamps (${seg?.startSec}..${seg?.endSec} vs duration ${track.durationSec})`
+              );
+            }
+            prevEnd = seg?.endSec ?? prevEnd;
+          }
+        }
+      }
+    }
+    for (const voiceDir of ['male', 'female']) {
+      const fullVoiceDir = path.join(PUBLIC_AUDIO_DIR, voiceDir);
+      if (fs.existsSync(fullVoiceDir)) {
+        for (const f of fs.readdirSync(fullVoiceDir)) {
+          if (!f.endsWith('.mp3')) continue;
+          const rel = `${voiceDir}/${f}`;
+          if (!referencedAudioFiles.has(rel)) {
+            addError(
+              `public/audio/${rel}: orphaned MP3 file not referenced in src/data/audioManifest.json`
+            );
+          }
+        }
+      }
     }
   }
 

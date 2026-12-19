@@ -154,7 +154,7 @@ export async function assertSkipExistingPreservesCuratedFields({
   expect(fetchCalls).toBe(0);
   expect(result.syncedCount).toBe(1);
   const merged = result.manifest[0];
-  expect(merged.category).toBe(existingManifestEntry.category);
+  expect(merged.category).toBe(catalogEntry.category ?? existingManifestEntry.category);
   expect(merged.sourceId).toBe(existingManifestEntry.sourceId);
   expect(merged.focalPosition).toBe(existingManifestEntry.focalPosition);
   expect(merged.disableAutoTrim).toBe(existingManifestEntry.disableAutoTrim);

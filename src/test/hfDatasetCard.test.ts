@@ -48,7 +48,7 @@ function getYamlList(frontmatter: string, key: string): string[] {
 }
 
 describe('Hugging Face Dataset Card YAML frontmatter', () => {
-  it('emits a valid lowercase license_name slug and valid frontmatter for all 22 splits', async () => {
+  it('emits a valid lowercase license_name slug and valid frontmatter for all 24 splits', async () => {
     const mod = (await import(
       pathToFileURL(path.join(REPO_ROOT, 'scripts', 'export-hf-dataset.mjs')).href
     )) as {
@@ -63,32 +63,38 @@ describe('Hugging Face Dataset Card YAML frontmatter', () => {
     const card = mod.buildDatasetCard({
       counts: {
         terraceLedger: 41,
-        timeline: 67,
+        timeline: 101,
         residents: 9,
-        sources: 661,
-        landmarks: 70,
+        sources: 2263,
+        landmarks: 114,
         prices: 31,
         guidedTour: 12,
-        imageManifest: 305,
+        imageManifest: 1271,
         localStories: 15,
         walkingAdventures: 3,
-        archivalCatalogue: 146,
+        archivalCatalogue: 234,
         excludedHomonyms: 3,
         archives: 8,
         followUpTasks: 4,
-        bgsBoreholes: 19,
-        statutoryHeritage: 22,
-        comparisonPairs: 20,
-        timelineSpatialLayers: 7,
+        bgsBoreholes: 69,
+        statutoryHeritage: 30,
+        comparisonPairs: 58,
+        timelineSpatialLayers: 10,
         historicAerialViews: 6,
         videos: 20,
         walkthroughs: 27,
-        mapLayers: 13,
+        mapLayers: 24,
+        keyFacts: 12,
+        auditCorrections: 8,
       },
       residentSpan: '1911–1983',
-      licenseSummary: [{ license: 'CC BY-SA 2.0', count: 305 }],
+      licenseSummary: [{ license: 'CC BY-SA 2.0', count: 1271 }],
       exportedAt: '2026-12-17T00:00:00.000Z',
     });
+
+    expect(card).not.toContain('undefined');
+    expect(card).not.toContain('within 300 m');
+    expect(card).toContain('1,107 m');
 
     const frontmatter = extractFrontmatter(card);
     const prettyName = getYamlScalar(frontmatter, 'pretty_name');

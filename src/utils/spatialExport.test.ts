@@ -177,4 +177,46 @@ describe('spatialExport GPX 1.1 & GeoJSON serializers', () => {
       5
     );
   });
+
+  it('Wave 65: preserves secondaryImageFiles, borehole/heritage/aerial metadata in GeoJSON and emits GPX <link> elements', () => {
+    const landmarkWithSecondary =
+      MAP_LANDMARKS.find((lm) => (lm.secondaryImageFiles?.length ?? 0) > 0) ?? MAP_LANDMARKS[0];
+    const borehole = BGS_BOREHOLES.find((b) => Boolean(b.scanUrl)) ?? BGS_BOREHOLES[0];
+    const heritage = STATUTORY_HERITAGE_RECORDS[0];
+    const aerial = HISTORIC_AERIAL_VIEWS[0];
+    const layers = {
+      boreholes: [borehole],
+      statutoryHeritage: [heritage],
+      aerialViews: [aerial],
+    };
+
+    const gpx = serializeLandmarksToGpx([landmarkWithSecondary], 'Wave 65 Links', layers);
+    expect(borehole.scanUrl).toBeDefined();
+    expect(gpx).toContain(`<link href="${(borehole.scanUrl ?? '').replace(/&/g, '&amp;')}">`);
+    expect(gpx).toContain(`<link href="${heritage.url.replace(/&/g, '&amp;')}">`);
+    expect(gpx).not.toMatch(/&(?!amp;|lt;|gt;|quot;|apos;)/);
+
+    const geo = JSON.parse(serializeLandmarksToGeoJson([landmarkWithSecondary], layers)) as {
+      features: Array<{ properties: Record<string, unknown> }>;
+    };
+    const byLayer = (name: string) => geo.features.find((f) => f.properties.layer === name);
+
+    const lmProps = byLayer('landmark')?.properties;
+    expect(lmProps?.secondaryImageFiles).toEqual(landmarkWithSecondary.secondaryImageFiles ?? []);
+
+    const bhProps = byLayer('borehole')?.properties;
+    expect(bhProps?.location).toBe(borehole.location);
+    expect(bhProps?.accessNote).toBe(borehole.accessNote ?? null);
+    expect(bhProps?.landmarkId).toBe(borehole.landmarkId ?? null);
+    expect(bhProps?.sourceId).toBe(borehole.sourceId ?? null);
+
+    const shProps = byLayer('statutory-heritage')?.properties;
+    expect(shProps?.distanceNote).toBe(heritage.distanceNote);
+    expect(shProps?.designatedDate).toBe(heritage.designatedDate);
+    expect(shProps?.landmarkId).toBe(heritage.landmarkId ?? null);
+    expect(shProps?.sourceId).toBe(heritage.sourceId ?? null);
+
+    const avProps = byLayer('aerial-view')?.properties;
+    expect(avProps?.imageFile).toBe(aerial.imageFile ?? null);
+  });
 });

@@ -352,7 +352,7 @@ export async function mergeAndWriteImageManifest(
     if (existingIdx !== undefined) {
       const existing = manifest[existingIdx];
       const preservedSourceId = manifestEntry.sourceId ?? existing?.sourceId;
-      const preservedCategory = existing?.category ?? manifestEntry.category;
+      const preservedCategory = manifestEntry.category ?? existing?.category;
       manifest[existingIdx] = {
         ...manifestEntry,
         ...(preservedCategory ? { category: preservedCategory } : {}),

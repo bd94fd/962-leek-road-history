@@ -110,7 +110,7 @@ export const OVERVIEW_SOURCES = {
     id: 'london_gazette_1923_dutton',
     label: 'The London Gazette, Issue 32813 p. 2696 (1923)',
     repository: 'The London Gazette',
-    sourceTier: 'primary',
+    sourceTier: 'official',
     archiveRef: 'Issue 32813, p. 2696',
     url: 'https://www.thegazette.co.uk/London/issue/32813/page/2696',
   },
@@ -118,7 +118,7 @@ export const OVERVIEW_SOURCES = {
     id: 'mace_archive',
     label: 'Media Archive for Central England (MACE) / BFI',
     repository: 'MACE / BFI',
-    sourceTier: 'secondary',
+    sourceTier: 'primary',
     url: 'https://www.macearchive.org/films',
     accessNote:
       'MACE film catalogue portal; direct film deep links are provided on each card in Archival & Local Films.',

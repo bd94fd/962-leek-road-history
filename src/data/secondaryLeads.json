@@ -238,7 +238,7 @@
       "sourceTitle": "Bucknall Memorial Inscriptions (places.wishful-thinking.org.uk) — Entries B19 (George Twigg, 1850) & B25 (John Brownsword, 1850)",
       "sourceUrl": "https://places.wishful-thinking.org.uk/STS/Bucknall/MIs.html",
       "retrievedDate": "2026-12-18",
-      "verificationStatus": "unverified",
+      "verificationStatus": "promoted",
       "evidenceConfidence": "unconfirmed",
       "claims": [
         "Entry B19 records a memorial inscription for George Twigg, died 24 June 1850 aged 31.",
@@ -266,7 +266,8 @@
           "notes": "Online memorial inscription transcript only; corroborate dates and personal identities against original parish registers, census returns, or probate records before linking to 1845 tithe individuals (George Twigg, Plots 1168/1177; John Brownsword, Plot 1177)."
         }
       ],
-      "notes": "Quarantined secondary personal-identification lead (Sync #17): never promote to primary archival registries or Hugging Face dataset exports until corroborated against original parish registers, census returns, or probate records."
+      "notes": "URL cited via bucknall_st_mary_mis in archivalRecords.json (rec-lillydale-colliery-disasters-1881-1883); individual Twigg/Brownsword 1850 parish register corroboration remains tracked offline and this secondaryLeads.json entry remains quarantined from HF dataset exports.",
+      "promotedRecordId": "rec-lillydale-colliery-disasters-1881-1883"
     },
     {
       "id": "lead_pigot_1835_staffs_brownsword_blacksmith",
@@ -420,9 +421,9 @@
       "sourceTitle": "Victoria County History of Staffordshire Vol. 8 pp. 247–252 — Lordship and Manor of Hulton (Abbey Hulton, Milton & Foxley)",
       "sourceUrl": "https://www.british-history.ac.uk/vch/staffs/vol8/pp247-252",
       "retrievedDate": "2026-12-18",
-      "verificationStatus": "unverified",
+      "verificationStatus": "promoted",
       "evidenceConfidence": "unconfirmed",
-      "promotedRecordId": null,
+      "promotedRecordId": "rec-abbey-hulton-dissolution-hearth-tax-1538-1733",
       "claims": [
         "Documents the post-Dissolution descent of the Hulton Abbey manor through the Aston and Sneyd estates, covering Abbey Hulton, Milton, Foxley, Carmountside, and the Caldon Canal corridor."
       ],
@@ -456,7 +457,7 @@
           "reference": "pp. 247–252 footnotes (Sneyd MSS, Keele University)"
         }
       ],
-      "notes": "Replaces the defunct HTTP 404 VCH pp142-173 lead; quarantined pending primary estate deed verification."
+      "notes": "Promoted and cited via vch_staffs_vol8_hulton in archivalRecords.json (rec-abbey-hulton-dissolution-hearth-tax-1538-1733 and cat-he-hulton-abbey-1021284); secondaryLeads.json entry remains quarantined from HF dataset exports."
     },
     {
       "id": "lead_vch_staffs_vol8_hanley_buildings_manors",
@@ -2194,9 +2195,9 @@
       "sourceTitle": "thepotteries.org — Abbey Hulton District Compilation (Hulton Abbey, Sneyd Estate, Carmountside & Foxley)",
       "sourceUrl": "https://www.thepotteries.org/districts/004.htm",
       "retrievedDate": "2026-12-18",
-      "verificationStatus": "unverified",
+      "verificationStatus": "promoted",
       "evidenceConfidence": "unconfirmed",
-      "promotedRecordId": null,
+      "promotedRecordId": "rec-abbey-hulton-dissolution-hearth-tax-1538-1733",
       "claims": [
         "Traces Hulton Abbey from 1223, post-Dissolution Sneyd Estate descent, Carmountside clay etymology, and transport links across Abbey Hulton, Foxley, and Birches Head."
       ],
@@ -2225,7 +2226,7 @@
           "reference": "District 004 compilation"
         }
       ],
-      "notes": "Quarantined local heritage district page."
+      "notes": "Promoted and cited via thepotteries_abbey_hulton_early in archivalRecords.json (rec-abbey-hulton-dissolution-hearth-tax-1538-1733); secondaryLeads.json entry remains quarantined from HF dataset exports."
     },
     {
       "id": "lead_potteries_milton_district",

@@ -38,7 +38,7 @@ describe('sync-commons-assets', () => {
     expect(normalizeLicense('CC BY-SA 3.0')).toBe('CC BY-SA 3.0');
   });
 
-  it('preserves curated focalPosition, disableAutoTrim, sourceId, and category during manifest merge', async () => {
+  it('preserves curated focalPosition, disableAutoTrim, and sourceId while preferring incoming catalog category during manifest merge', async () => {
     const dir = makeTempDir();
     const imagesDir = path.join(dir, 'images');
     fs.mkdirSync(imagesDir, { recursive: true });
@@ -131,7 +131,7 @@ describe('sync-commons-assets', () => {
     expect(result.syncedCount).toBe(1);
     const merged = result.manifest[0];
     expect(merged.license).toBe('CC BY 3.0');
-    expect(merged.category).toBe('Maps & Aerials');
+    expect(merged.category).toBe('Historic Photographs');
     expect(merged.sourceId).toBe('preserved_source_id');
     expect(merged.focalPosition).toBe('center 25%');
     expect(merged.disableAutoTrim).toBe(true);
@@ -139,6 +139,11 @@ describe('sync-commons-assets', () => {
 
   it('falls back to clean creatorFallback for raw library catalog strings under 140 chars and omits licenseUrl for Public domain / CC0', async () => {
     expect(isRawCatalogCreator('[Stevens, Henry] - Draughtsman')).toBe(true);
+    expect(isRawCatalogCreator('Unknown author Unknown author')).toBe(true);
+    expect(normalizeCreator('Unknown author Unknown author', 'Unknown author')).toBe(
+      'Unknown author'
+    );
+    expect(normalizeCreator('Unknown author Unknown author', undefined)).toBe('Unknown author');
     expect(
       isRawCatalogCreator(
         'Greenwood, Charles Greenwood, John, 1791-1867 J. & C. Walker (Firm) Walker, John, 1786-1873 Creighton, Richard Neele, Josiah'

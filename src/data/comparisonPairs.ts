@@ -1203,6 +1203,7 @@ export const COMPARISON_PAIRS: readonly ComparisonPair[] = [
     sourceIds: [
       'commons_1978_etruria_bottom_lock_4464810',
       'commons_etruria_staircase_lock_geograph_315836',
+      'crt_caldon_canal_history',
     ],
   },
   {
@@ -1287,7 +1288,11 @@ export const COMPARISON_PAIRS: readonly ComparisonPair[] = [
     notes:
       'Compare the c.1900 Edwardian postcard of Thomas Mawson’s Hanley Park pavilion and bandstand terrace against the surviving terracotta pavilion photographed in November 2016.',
     landmarkId: 'hanley-park-registered-garden',
-    sourceIds: ['thepotteries_parks_hanley_3', 'commons_hanley_park_pavilion_geograph_5183531'],
+    sourceIds: [
+      'thepotteries_parks_hanley_3',
+      'commons_hanley_park_pavilion_geograph_5183531',
+      'nhle_1001328_hanley_park',
+    ],
   },
   {
     id: 'hanley-park-lake-boathouse',
@@ -1301,7 +1306,11 @@ export const COMPARISON_PAIRS: readonly ComparisonPair[] = [
     notes:
       'Compare the c.1900 Edwardian postcard of Hanley Park’s boating lake and lakeside boathouse against the surviving lakeside elevation more than a century later.',
     landmarkId: 'hanley-park-registered-garden',
-    sourceIds: ['thepotteries_parks_hanley_2', 'commons_hanley_park_boathouse_geograph_5183328'],
+    sourceIds: [
+      'thepotteries_parks_hanley_2',
+      'commons_hanley_park_boathouse_geograph_5183328',
+      'nhle_1001328_hanley_park',
+    ],
   },
   {
     id: 'abbey-level-crossing-hulton',
